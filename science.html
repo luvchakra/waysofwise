@@ -25,6 +25,7 @@ h1{font:400 clamp(34px,6vw,52px)/1.05 'Fredoka',sans-serif;margin:0 0 8px;text-w
 header p{margin:0 0 26px;font:700 clamp(17px,2.2vw,20px)/1.35 Kalam,cursive;color:#fff3b8}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px}
 .s{display:grid;grid-template-columns:38% 1fr;gap:14px;padding:14px;border-radius:18px;background:var(--card);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.s.soon ol.plan{opacity:.75}
 .s.soon{background:transparent;border:1.5px dashed #46604f;box-shadow:none;grid-template-columns:1fr}
 .poster{aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#000;display:block}
 .poster img{width:100%;height:100%;object-fit:cover;display:block}
@@ -49,8 +50,8 @@ header p{margin:0 0 26px;font:700 clamp(17px,2.2vw,20px)/1.35 Kalam,cursive;colo
 {
 const SEASONS = [
  {n: 1, theme: 'Superstitions of Gully No. 7', eps: 10},
- {n: 2, theme: 'Kitchen and Food Myths', eps: 10},
- {n: 3, theme: 'Body and Health Myths', eps: 10},
+ {n: 2, theme: 'Omens at Home', eps: 10, plan: ['Seven Years for One Mirror', 'The Left Eye Alert', 'Pair Mat Hilao', 'Dahi-Cheeni Before the Exam', "Who's Remembering Pappu?", "Don't Step Over Me!", 'The Kajal Shield', 'Whistle and the Snakes Will Come', 'The Lucky Sofa Cushion', 'Forwarded Many Times']},
+ {n: 3, theme: 'Nature, Night and Sky', eps: 10, plan: ['The Peepal Tree at Midnight', 'Milk for the Snake', 'The Frog Wedding', 'When the Earth Shook', 'Lightning Never Strikes Twice', 'Fish, Milk and Mean Words', 'Crack! Pop! Arthritis?', 'The Miracle Copper Bracelet', 'The Haunted Haveli', 'Your Stars Today']},
  {n: 4, theme: 'WhatsApp Forwards on Trial', eps: 10},
  {n: 5, theme: 'Sky, Stars and Stories', eps: 10},
  {n: 6, theme: 'Lucky Numbers and Luck', eps: 10},
@@ -66,7 +67,7 @@ const grid = document.getElementById('grid');
 fetch('science.json').then(r => r.json()).then(list => {
  grid.innerHTML = SEASONS.map(s => {
   const eps = list.filter(e => e && (e.season || 1) === s.n).sort((a, b) => a.n - b.n).map(e => ON ? e : {...e, src: e.artifact, page: (e.artifact || '').split('#')[0]}), page = ok(eps[0] && eps[0].page);
-  if (!eps.length || !page) return `<section class="s soon"><div><small>Season ${s.n} · ${s.eps} episodes planned</small><h2>${esc(s.theme)}</h2><p>Coming soon</p></div></section>`;
+  if (!eps.length || !page) return `<section class="s soon"><div><small>Season ${s.n} · ${s.eps} episodes planned</small><h2>${esc(s.theme)}</h2>${s.plan ? `<ol class="plan">${s.plan.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}<p>Coming soon</p></div></section>`;
   return `<section class="s"><a class="poster" href="${esc(page)}"><img src="${esc(eps[0].poster)}" alt="" loading="lazy"></a><div><small>Season ${s.n} · ${eps.length} of ${s.eps} episodes</small><h2>${esc(s.theme)}</h2>
    <ol>${eps.map(e => `<li><a href="${esc(ok(e.src) || page)}">${esc(e.title)}</a></li>`).join('')}</ol><a class="go" href="${esc(page)}">Watch Season ${s.n} &rarr;</a></div></section>`;
  }).join('');
