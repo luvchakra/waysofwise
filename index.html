@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Ways of the Wise</title>
-<meta name="claude:search" content="The Ways of the Wise: a home page for two reels-style animated story series. The Ways of Whisker follows a calm alley cat who lives by the Tao. The Way of Vedas follows Baba and Baby, a Bengali father and daughter who explore the Rig Veda. Pick a series to open its swipeable feed of episodes.">
+<meta name="claude:search" content="The Ways of the Wise: a home page for three reels-style animated story series. The Ways of Whisker follows a calm alley cat who lives by the Tao. The Way of Vedas follows Baba and Baby, a Bengali father and daughter who explore the Rig Veda. The Ways of Science follows Kaalu, a black cat with lab glasses, and Tara as they test superstitions with science. Pick a series to open its swipeable feed of episodes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Kalam:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -44,6 +44,10 @@ a.show:hover,a.show:focus-visible{transform:translateY(-3px);box-shadow:0 0 0 3p
    <div class="poster"><img src="img/vedas/ep01.webp" alt="Baba and Baby on a Kolkata rooftop at night"></div>
    <div><small id="cv">Episodes</small><h2>The Way of Vedas</h2><p>Baba and Baby, a Bengali father and daughter, find the Rig Veda in everyday life.</p><span class="go">Watch &rarr;</span></div>
   </a>
+  <a class="show" href="science.html">
+   <div class="poster"><img src="img/science/ep01.webp" alt="Kaalu the black cat in his lab glasses"></div>
+   <div><small id="cs">Episodes</small><h2>The Ways of Science</h2><p>Kaalu, a black cat with lab glasses, and Tara, who always asks "How do we know?", test superstitions with simple science.</p><span class="go">Watch &rarr;</span></div>
+  </a>
  </div>
 </main>
 <script>
@@ -51,7 +55,7 @@ const count = (file, id) => fetch(file).then(r => r.json()).then(l => {
   const n = l.filter(e => e && (e.video || e.src)).length;
   document.getElementById(id).textContent = n + (n === 1 ? ' episode' : ' episodes');
 }).catch(() => {});
-count('episodes.json', 'cw'); count('vedas.json', 'cv');
+count('episodes.json', 'cw'); count('vedas.json', 'cv'); count('science.json', 'cs');
 </script>
 </body>
 </html>

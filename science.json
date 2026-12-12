@@ -1,0 +1,32 @@
+[
+ {
+  "id": "wos01",
+  "n": 1,
+  "title": "The Cat Who Ruined Everything",
+  "len": "2:48",
+  "src": "season.html?series=science&s=1#wos01",
+  "poster": "img/science/ep01.webp",
+  "blurb": "A black cat crosses Pappu Chacha's scooter, and his whole bad day gets blamed on Kaalu. Tara asks \"How do we know?\" and Kaalu's Lab counts the good days nobody remembers.",
+  "nugget": "Coincidence is not cause. Count before you conclude.",
+  "source": "Confirmation bias; black cat folklore",
+  "season": 1,
+  "page": "season.html?series=science&s=1",
+  "video": "wos01.mp4",
+  "artifact": "https://claude.ai/artifact/XVDbKrrw9NkCFCEDw4ZpWR#s01"
+ },
+ {
+  "id": "wos02",
+  "n": 2,
+  "title": "Achoo! Journey Cancelled",
+  "len": "2:30",
+  "src": "season.html?series=science&s=1#wos02",
+  "poster": "img/science/ep02.webp",
+  "blurb": "The family is dressed up for a wedding when Pappu Chacha sneezes at the door. Everyone sits down. Then he steps into the sunlight and sneezes again. And again. Kaalu's Lab explains the nose's alarm system and the photic sneeze reflex.",
+  "nugget": "Your nose is cleaning house, not reading the future.",
+  "source": "Sneeze reflex; photic sneeze reflex (ACHOO syndrome); Bourouiba, MIT, sneeze clouds",
+  "season": 1,
+  "page": "season.html?series=science&s=1",
+  "video": "wos02.mp4",
+  "artifact": "https://claude.ai/artifact/XVDbKrrw9NkCFCEDw4ZpWR#s02"
+ }
+]
