@@ -11,6 +11,7 @@ It is a copy of the claude.ai artifact pages, adapted to run on GitHub Pages.
 | `whisker.html` | Whisker season shelf |
 | `season.html?s=N` | Reels-style feed for Whisker season N (swipe up, seek bar, full screen, Auto next and Audio only toggles remembered per browser, lock-screen controls). Add `#ep05` to open an episode |
 | `vedas.html` | Vedas season shelf (episodes still open on claude.ai) |
+| `admin.html` | Paywall settings: per episode, video and audio can each be Free (default) or Members. Password protected |
 
 ## Data
 
@@ -44,3 +45,10 @@ The videos are not in this repository. `config.js` decides where they come from:
 - Lock-screen and notification controls (title, poster, play/pause, 10 s skips, next/previous) come from the Media Session API.
 - In video mode, when the page goes to the background the feed switches to the soundtrack at the same moment and back to video on return. Auto next keeps going in the background.
 - iPhone Safari often pauses video when the phone locks, before the page can switch; Audio only mode is the reliable way to listen with the screen off there.
+
+## Paywall (Vercel functions)
+
+- `api/video.js` gives each episode a short-lived link (`<id>.mp4` or `<id>.m4a`), or 402 when that part is for members.
+- `api/paywall.js` reads the flags (public) and saves them (admin password only).
+- Flags live in Vercel Edge Config under the key `paywall`, e.g. `{"ep05": {"video": true}}`. Anything not listed is free.
+- `lib/shared.js` lists the environment variables. `isMember()` there is where a login/subscription check goes; for now nobody is a member, so a part marked Members is closed to everyone.
