@@ -20,8 +20,12 @@ It is a copy of the claude.ai artifact pages, adapted to run on GitHub Pages.
 
 ## Videos
 
-The videos are not in this repository. `config.js` sets `VIDEO_BASE`, the URL folder that holds
-`ep01.mp4`, `ep02.mp4`, ... Change that one line to move the videos to another host.
+The videos are not in this repository. `config.js` decides where they come from:
+
+- `VIDEO_BASE`: a public URL folder holding `ep01.mp4`, `ep02.mp4`, ...
+- `VIDEO_API`: for a paywall later. When set, the page asks this endpoint for each episode
+  (`?id=ep05`) and expects `{"url": "...", "ttl": 300}` with a short-lived signed link, or 401/402
+  when the viewer may not watch. Videos can then sit in a private bucket.
 
 ## Adding an episode
 

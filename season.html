@@ -123,7 +123,17 @@ const I = {
 const feed = document.getElementById('feed'), grid = document.getElementById('grid'), drawer = document.getElementById('drawer');
 const toastEl = document.getElementById('toast');
 const HERE = Math.max(1, parseInt(new URLSearchParams(location.search).get('s'), 10) || 1), PAGES = {};
-const VBASE = (window.WOTW && window.WOTW.VIDEO_BASE) || '';
+const VBASE = (window.WOTW && window.WOTW.VIDEO_BASE) || '', VAPI = (window.WOTW && window.WOTW.VIDEO_API) || '';
+/* Where an episode's video comes from. With VIDEO_API set, the page asks that endpoint for a short-lived
+   link ({url} or an error such as 401/402 when a paywall says no); otherwise it uses VIDEO_BASE + file name. */
+const vcache = {};
+async function videoUrl(e){
+ if (!VAPI) return VBASE + e.video;
+ const c = vcache[e.id]; if (c && c.exp > Date.now()) return c.url;
+ const r = await fetch(VAPI + (VAPI.includes('?') ? '&' : '?') + 'id=' + encodeURIComponent(e.id), {credentials: 'include'});
+ if (!r.ok) throw {code: 'locked', status: r.status};
+ const j = await r.json(); vcache[e.id] = {url: j.url, exp: Date.now() + ((j.ttl || 300) - 30) * 1000}; return j.url;
+}
 document.title = `The Ways of Whisker · Season ${HERE}`;
 const PER = 12, seasonOf = e => Math.ceil(e.n / PER), epIn = e => e.n - (seasonOf(e) - 1) * PER;
 let ALL = [], EPS = [], SEASON = HERE, io = null, cur = -1, muted = false, unlocked = false, DL = null, tt;
@@ -185,7 +195,9 @@ function activate(k){
  try { history.replaceState(null, '', '#' + EPS[k].id); } catch(e){}
  const st = slide(k).querySelector('.stage'), e = EPS[k];
  const v = document.createElement('video');
- v.src = e.src; v.poster = e.poster; v.playsInline = true; v.preload = 'auto'; v.muted = muted;
+ videoUrl(e).then(u => { if (cur === k && v.isConnected){ v.src = u; if (unlocked) v.play().catch(() => { v.muted = true; muted = true; syncSound(); v.play().catch(() => {}); }); } })
+  .catch(err => toast(err && (err.status === 401 || err.status === 402) ? 'This episode is for members. Sign in or subscribe to watch.' : 'Could not load the video. Reload and try again.'));
+ v.poster = e.poster; v.playsInline = true; v.preload = 'auto'; v.muted = muted;
  v.setAttribute('disablepictureinpicture', ''); v.setAttribute('controlslist', 'nofullscreen');
  st.insertBefore(v, st.querySelector('.tap'));
  const bar = st.querySelector('.bar i');
@@ -193,7 +205,6 @@ function activate(k){
  v.addEventListener('play', () => { st.classList.add('playing'); document.body.classList.add('vplay'); });
  v.addEventListener('pause', () => { st.classList.remove('playing'); document.body.classList.remove('vplay'); });
  v.addEventListener('ended', () => { if (k + 1 < EPS.length) go(k + 1); else feed.querySelector('.fin-s')?.scrollIntoView({behavior: 'smooth'}); });
- if (unlocked) v.play().catch(() => { v.muted = true; muted = true; syncSound(); v.play().catch(() => {}); });
 }
 function go(k){ if (k >= EPS.length){ feed.querySelector('.fin-s')?.scrollIntoView({behavior: 'smooth'}); return; } k = Math.max(0, k); slide(k).scrollIntoView({behavior: 'smooth'}); }
 function syncSound(){ feed.querySelectorAll('.snd').forEach(b => b.innerHTML = (muted ? I.mute : I.snd) + '<span>Sound</span>'); }
@@ -243,8 +254,8 @@ async function bigScreen(){
  } catch(e){ toast('This view does not allow full screen. The feed already fills the page. Open it in its own tab for more room.'); }
 }
 async function download(k, btn){
- const e = EPS[k]; if (btn.disabled) return;
- if (!DL){ const a = document.createElement('a'); a.href = e.src; a.target = '_blank'; a.rel = 'noopener'; a.download = ''; document.body.append(a); a.click(); a.remove(); return; }
+ const e = EPS[k]; if (btn.disabled) return; e.src = await videoUrl(e).catch(() => e.src);
+ if (!DL){ const a = document.createElement('a'); a.href = await videoUrl(e).catch(() => ''); a.target = '_blank'; a.rel = 'noopener'; a.download = ''; document.body.append(a); a.click(); a.remove(); return; }
  btn.disabled = true; btn.classList.add('busy'); const lab = btn.querySelector('span');
  try {
   const r = await fetch(e.src); if (!r.ok) throw {code: 'fetch'};
@@ -285,7 +296,7 @@ document.getElementById('close').addEventListener('click', () => drawer.classLis
 grid.addEventListener('click', ev => { const b = ev.target.closest('button[data-id]'); if (!b) return; drawer.classList.remove('on'); unlocked = true; const e = ALL.find(x => x.id === b.dataset.id); openSeason(seasonOf(e), e.id); });
 document.getElementById('seas').addEventListener('click', ev => { const b = ev.target.closest('button[data-season]'); if (b) openSeason(+b.dataset.season); });
 setTimeout(() => document.getElementById('hint').style.opacity = 0, 6000);
-fetch('episodes.json').then(r => r.json()).then(list => { ALL = list.filter(e => e && e.video).map(e => ({...e, src: VBASE + e.video})).sort((a, b) => a.n - b.n); for (const e of ALL) PAGES[seasonOf(e)] = 'season.html?s=' + seasonOf(e); if (!PAGES[HERE]) PAGES[HERE] = 'season.html?s=' + HERE; const h = ALL.find(e => '#' + e.id === location.hash); SEASON = HERE; render(); if (h) openSeason(SEASON, h.id); })
+fetch('episodes.json').then(r => r.json()).then(list => { ALL = list.filter(e => e && e.video).map(e => ({...e, src: VAPI ? '' : VBASE + e.video})).sort((a, b) => a.n - b.n); for (const e of ALL) PAGES[seasonOf(e)] = 'season.html?s=' + seasonOf(e); if (!PAGES[HERE]) PAGES[HERE] = 'season.html?s=' + HERE; const h = ALL.find(e => '#' + e.id === location.hash); SEASON = HERE; render(); if (h) openSeason(SEASON, h.id); })
  .catch(() => { feed.innerHTML = '<div class="empty">Could not load the episode list. Reload the page.</div>'; });
 (async () => { try { DL = await window.claude?.use?.('downloads'); } catch(e){ DL = null; } if (DL) document.body.classList.remove('nodl'); })();
 }
