@@ -9,12 +9,12 @@ It is a copy of the claude.ai artifact pages, adapted to run on GitHub Pages.
 | --- | --- |
 | `index.html` | Home page: pick a series |
 | `whisker.html` | Whisker season shelf |
-| `season.html?s=N` | Reels-style feed for Whisker season N (swipe up, seek bar, full screen, Auto next on/off remembered per browser). Add `#ep05` to open an episode |
+| `season.html?s=N` | Reels-style feed for Whisker season N (swipe up, seek bar, full screen, Auto next and Audio only toggles remembered per browser, lock-screen controls). Add `#ep05` to open an episode |
 | `vedas.html` | Vedas season shelf (episodes still open on claude.ai) |
 
 ## Data
 
-- `episodes.json`: every Whisker episode. `season` picks its season page, `video` is the file name of its video, `poster` its still.
+- `episodes.json`: every Whisker episode. `season` picks its season page, `video` is the file name of its video, `poster` its still, and optional `audio` a smaller audio-only file (e.g. `ep05.m4a`) used by Audio only mode.
 - `vedas.json`: Vedas episodes (links to claude.ai pages).
 - `img/`: posters.
 
@@ -37,3 +37,10 @@ The videos are not in this repository. `config.js` decides where they come from:
 
 - The Instagram Post button is left out: it needs the Claude desktop app.
 - Download HD opens the video file in a new tab instead of using the Claude save dialog.
+
+## Audio only and background play
+
+- **Audio only** (headphones button) plays the soundtrack over the poster. It uses `audio` when an episode lists one, otherwise the video file.
+- Lock-screen and notification controls (title, poster, play/pause, 10 s skips, next/previous) come from the Media Session API.
+- In video mode, when the page goes to the background the feed switches to the soundtrack at the same moment and back to video on return. Auto next keeps going in the background.
+- iPhone Safari often pauses video when the phone locks, before the page can switch; Audio only mode is the reliable way to listen with the screen off there.

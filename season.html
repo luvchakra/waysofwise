@@ -28,6 +28,8 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
 .meta small{display:block;color:var(--acc);font-weight:600;font-size:13px}
 .meta h2{font:400 clamp(24px,3.4vh,32px)/1.1 'Yatra One',serif;margin:4px 0 6px;text-wrap:balance}
 .meta p{margin:0;font:700 17px/1.3 Kalam,cursive;color:#ffe6c0}
+.stage audio{display:none}.audb[aria-pressed=true]{background:var(--acc);color:#2b1a1e}
+.stage.aonly::before{content:'\266A  Audio only';position:absolute;z-index:3;left:50%;top:45%;transform:translateX(-50%);padding:8px 14px;border-radius:99px;background:rgba(20,10,18,.7);color:#ffe6c0;font:700 15px Inter,system-ui,sans-serif;pointer-events:none}
 .rail{position:absolute;right:10px;bottom:max(26px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;align-items:center}
 .act{width:48px;height:48px;border-radius:50%;border:0;background:rgba(20,10,18,.55);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(4px)}
 .act:hover,.act:focus-visible{background:var(--acc);color:#2b1a1e;outline:none}
@@ -120,22 +122,27 @@ const I = {
  mute:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>',
  auto:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l10 7-10 7z" fill="currentColor"/><path d="M19 5v14"/></svg>',
  autoOff:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l10 7-10 7z" fill="currentColor" opacity=".7"/><path d="M19 5v14"/><path d="M3 21L21 3"/></svg>',
+ head:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg>',
  play:'<svg width="32" height="36" viewBox="0 0 30 34"><path d="M0 0L30 17L0 34Z" fill="#2b1a1e"/></svg>'
 };
 const feed = document.getElementById('feed'), grid = document.getElementById('grid'), drawer = document.getElementById('drawer');
 const toastEl = document.getElementById('toast');
 let auto = true; try { auto = localStorage.getItem('wotw.autonext') !== '0'; } catch(e){}
+let audioMode = false; try { audioMode = localStorage.getItem('wotw.audio') === '1'; } catch(e){}
+let bgAudio = false, userPaused = false;
+const AUD = document.createElement('audio'); AUD.setAttribute('playsinline', '');
 const HERE = Math.max(1, parseInt(new URLSearchParams(location.search).get('s'), 10) || 1), PAGES = {};
 const VBASE = (window.WOTW && window.WOTW.VIDEO_BASE) || '', VAPI = (window.WOTW && window.WOTW.VIDEO_API) || '';
 /* Where an episode's video comes from. With VIDEO_API set, the page asks that endpoint for a short-lived
    link ({url} or an error such as 401/402 when a paywall says no); otherwise it uses VIDEO_BASE + file name. */
 const vcache = {};
-async function videoUrl(e){
- if (!VAPI) return VBASE + e.video;
- const c = vcache[e.id]; if (c && c.exp > Date.now()) return c.url;
- const r = await fetch(VAPI + (VAPI.includes('?') ? '&' : '?') + 'id=' + encodeURIComponent(e.id), {credentials: 'include'});
+async function videoUrl(e, kind){
+ const aud = kind === 'audio' && e.audio, key = e.id + (aud ? ':a' : '');
+ if (!VAPI) return VBASE + (aud ? e.audio : e.video);
+ const c = vcache[key]; if (c && c.exp > Date.now()) return c.url;
+ const r = await fetch(VAPI + (VAPI.includes('?') ? '&' : '?') + 'id=' + encodeURIComponent(e.id) + (aud ? '&kind=audio' : ''), {credentials: 'include'});
  if (!r.ok) throw {code: 'locked', status: r.status};
- const j = await r.json(); vcache[e.id] = {url: j.url, exp: Date.now() + ((j.ttl || 300) - 30) * 1000}; return j.url;
+ const j = await r.json(); vcache[key] = {url: j.url, exp: Date.now() + ((j.ttl || 300) - 30) * 1000}; return j.url;
 }
 document.title = `The Ways of Whisker · Season ${HERE}`;
 const PER = 12, seasonOf = e => Math.ceil(e.n / PER), epIn = e => e.n - (seasonOf(e) - 1) * PER;
@@ -151,6 +158,7 @@ function slideHTML(e, k){
   <div class="rail">
    <button class="act snd" aria-label="Sound on or off">${muted ? I.mute : I.snd}<span>Sound</span></button>
    <button class="act autob" aria-label="Auto-play next episode" aria-pressed="${auto}">${auto ? I.auto : I.autoOff}<span>${auto ? 'Auto next on' : 'Auto next off'}</span></button>
+   <button class="act audb" aria-label="Audio only" aria-pressed="${audioMode}">${I.head}<span>${audioMode ? 'Audio only: on' : 'Audio only: off'}</span></button>
    <button class="act fsb" aria-label="Full screen">${I.fs}<span>Full screen</span></button>
    <button class="act dlb" aria-label="Download ${esc(e.title)}">${I.dl}<span>Download HD</span></button>
   </div><div class="skip l">&#9664;&#9664;<br>10 s</div><div class="skip r">&#9654;&#9654;<br>10 s</div><div class="clock"></div><div class="bar" role="slider" tabindex="0" aria-label="Seek in ${esc(e.title)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i><b></b></div></div></section>`;
@@ -177,7 +185,7 @@ function render(){
  grid.innerHTML = [HERE].map(x => { const list = ALL.filter(e => seasonOf(e) === x);
   return `<h4>Season ${x}<small>${list.length} episode${list.length === 1 ? '' : 's'}</small></h4><div class="grid">` + list.map(e => `<button data-id="${esc(e.id)}"><span class="th"><img src="${esc(e.poster)}" alt="" loading="lazy"><em>${esc(e.len)}</em></span><b>${epIn(e)}. ${esc(e.title)}</b></button>`).join('') + `</div>`; }).join('');
  EPS = ALL.filter(e => seasonOf(e) === SEASON);
- if (cur >= 0){ const v = feed.querySelector('video'); if (v){ v.pause(); v.remove(); } }
+ if (cur >= 0){ const v = feed.querySelector('video,audio'); if (v){ v.pause(); v.remove(); } }
  cur = -1;
  feed.innerHTML = EPS.map(slideHTML).join('') + finHTML();
  feed.scrollTop = 0;
@@ -191,25 +199,70 @@ function openSeason(x, id){
  if (k > 0) slide(k).scrollIntoView(); else feed.scrollTop = 0;
 }
 function slide(k){ return feed.querySelector(`.slide[data-i="${k}"]`); }
-function activate(k){
- if (k === cur) return;
- if (cur >= 0){ const old = slide(cur); const v = old && old.querySelector('video'); if (v){ v.pause(); v.remove(); } old && old.querySelector('.stage').classList.remove('playing'); }
+function activate(k, opt = {}){
+ if (k === cur && !opt.force) return;
+ if (cur >= 0){ const old = slide(cur); const m = old && old.querySelector('video,audio'); if (m){ m.pause(); m.remove(); } old && old.querySelector('.stage').classList.remove('playing', 'aonly'); }
  cur = k;
  grid.querySelectorAll('button[data-id]').forEach(b => b.setAttribute('aria-current', b.dataset.id === EPS[k].id ? 'true' : 'false'));
  try { history.replaceState(null, '', '#' + EPS[k].id); } catch(e){}
- const st = slide(k).querySelector('.stage'), e = EPS[k];
- const v = document.createElement('video');
- videoUrl(e).then(u => { if (cur === k && v.isConnected){ v.src = u; if (unlocked) v.play().catch(() => { v.muted = true; muted = true; syncSound(); v.play().catch(() => {}); }); } })
-  .catch(err => toast(err && (err.status === 401 || err.status === 402) ? 'This episode is for members. Sign in or subscribe to watch.' : 'Could not load the video. Reload and try again.'));
- v.poster = e.poster; v.playsInline = true; v.preload = 'auto'; v.muted = muted;
- v.setAttribute('disablepictureinpicture', ''); v.setAttribute('controlslist', 'nofullscreen');
+ const st = slide(k).querySelector('.stage'), e = EPS[k], useAudio = audioMode || bgAudio;
+ let v;
+ if (useAudio){ v = AUD; v.removeAttribute('src'); }
+ else {
+  v = document.createElement('video'); v.poster = e.poster; v.playsInline = true;
+  v.setAttribute('disablepictureinpicture', ''); v.setAttribute('controlslist', 'nofullscreen');
+ }
+ v.preload = 'auto'; v.muted = muted;
+ st.classList.toggle('aonly', useAudio);
  st.insertBefore(v, st.querySelector('.tap'));
- const bar = st.querySelector('.bar i');
- v.addEventListener('timeupdate', () => paint(st, v));
- v.addEventListener('play', () => { st.classList.add('playing'); document.body.classList.add('vplay'); });
- v.addEventListener('pause', () => { st.classList.remove('playing'); document.body.classList.remove('vplay'); });
- v.addEventListener('ended', () => { if (!auto) return; if (k + 1 < EPS.length) go(k + 1); else feed.querySelector('.fin-s')?.scrollIntoView({behavior: 'smooth'}); });
+ const play = opt.play ?? unlocked, at = opt.at || 0;
+ videoUrl(e, useAudio ? 'audio' : 'video').then(u => {
+  if (cur !== k || !v.isConnected) return;
+  v.src = at ? u + '#t=' + at.toFixed(2) : u;
+  if (play) v.play().catch(() => { if (useAudio) return; v.muted = true; muted = true; syncSound(); v.play().catch(() => {}); });
+ }).catch(err => toast(err && (err.status === 401 || err.status === 402) ? 'This episode is for members. Sign in or subscribe to watch.' : 'Could not load the video. Reload and try again.'));
+ v.ontimeupdate = () => { paint(st, v); posState(v); };
+ v.onplay = () => { userPaused = false; st.classList.add('playing'); document.body.classList.add('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'playing'; };
+ v.onpause = () => { st.classList.remove('playing'); document.body.classList.remove('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'paused'; };
+ v.onended = () => {
+  if (!auto) return;
+  if (k + 1 >= EPS.length){ feed.querySelector('.fin-s')?.scrollIntoView({behavior: 'smooth'}); return; }
+  if (document.hidden || useAudio){ activate(k + 1, {play: true}); slide(k + 1).scrollIntoView(); } // keep playing with the screen off
+  else go(k + 1);
+ };
+ setMeta(e);
 }
+/* ---------- audio only, lock screen and background play ---------- */
+function media(){ return cur >= 0 ? slide(cur)?.querySelector('video,audio') : null; }
+function reopen(opt){ const m = media(), at = m ? m.currentTime : 0, playing = m ? (!m.paused || !userPaused) && unlocked : false; activate(cur, {force: true, at, play: playing, ...opt}); }
+function setMeta(e){
+ if (!('mediaSession' in navigator)) return;
+ try {
+  const art = new URL(e.poster, location.href).href;
+  navigator.mediaSession.metadata = new MediaMetadata({title: e.title, artist: 'The Ways of Whisker', album: `Season ${seasonOf(e)} · Episode ${epIn(e)}`, artwork: [{src: art, sizes: '540x960', type: 'image/jpeg'}]});
+ } catch(err){}
+}
+function posState(v){
+ if (!('mediaSession' in navigator) || !v.duration || !isFinite(v.duration)) return;
+ try { navigator.mediaSession.setPositionState({duration: v.duration, position: Math.min(v.currentTime, v.duration), playbackRate: v.playbackRate || 1}); } catch(err){}
+}
+if ('mediaSession' in navigator){
+ const h = (a, f) => { try { navigator.mediaSession.setActionHandler(a, f); } catch(err){} };
+ const jump = n => { if (n < 0 || n >= EPS.length) return; if (document.hidden){ activate(n, {play: true}); slide(n).scrollIntoView(); } else { unlocked = true; go(n); } };
+ h('play', () => { unlocked = true; media()?.play().catch(() => {}); });
+ h('pause', () => { userPaused = true; media()?.pause(); });
+ h('seekbackward', () => seekBy(-10));
+ h('seekforward', () => seekBy(10));
+ h('seekto', d => { const m = media(); if (m && d.seekTime != null) m.currentTime = d.seekTime; });
+ h('previoustrack', () => jump(cur - 1));
+ h('nexttrack', () => jump(cur + 1));
+}
+document.addEventListener('visibilitychange', () => {
+ if (audioMode || cur < 0) return;
+ if (document.hidden){ const m = media(); if (m && m.tagName === 'VIDEO' && unlocked && !userPaused){ bgAudio = true; reopen({play: true}); } }
+ else if (bgAudio){ bgAudio = false; reopen(); }
+});
+function syncAudio(){ feed.querySelectorAll('.audb').forEach(b => { b.setAttribute('aria-pressed', audioMode); b.querySelector('span').textContent = audioMode ? 'Audio only: on' : 'Audio only: off'; }); }
 function go(k){ if (k >= EPS.length){ feed.querySelector('.fin-s')?.scrollIntoView({behavior: 'smooth'}); return; } k = Math.max(0, k); slide(k).scrollIntoView({behavior: 'smooth'}); }
 function syncAuto(){ feed.querySelectorAll('.autob').forEach(b => { b.setAttribute('aria-pressed', auto); b.innerHTML = (auto ? I.auto : I.autoOff) + `<span>${auto ? 'Auto next on' : 'Auto next off'}</span>`; }); }
 function syncSound(){ feed.querySelectorAll('.snd').forEach(b => b.innerHTML = (muted ? I.mute : I.snd) + '<span>Sound</span>'); }
@@ -221,7 +274,7 @@ function paint(st, v){
 }
 let seekTip;
 function seekBy(d, side){
- const st = slide(cur)?.querySelector('.stage'), v = st?.querySelector('video'); if (!v || !v.duration) return;
+ const st = slide(cur)?.querySelector('.stage'), v = st?.querySelector('video,audio'); if (!v || !v.duration) return;
  v.currentTime = Math.max(0, Math.min(v.duration - 0.2, v.currentTime + d)); paint(st, v);
  st.classList.add('seeking'); clearTimeout(seekTip); seekTip = setTimeout(() => st.classList.remove('seeking'), 1200);
  if (side){ const k = st.querySelector('.skip.' + side); k.classList.add('on'); clearTimeout(k._t); k._t = setTimeout(() => k.classList.remove('on'), 450); }
@@ -238,7 +291,7 @@ function tapAt(ev){
 feed.addEventListener('pointerdown', ev => {
  const bar = ev.target.closest('.bar'); if (!bar) return;
  const st = bar.closest('.stage'), s = st.closest('.slide'); if (+s.dataset.i !== cur) return;
- const v = st.querySelector('video'); if (!v) return;
+ const v = st.querySelector('video,audio'); if (!v) return;
  ev.preventDefault(); bar.setPointerCapture(ev.pointerId); bar.classList.add('drag'); st.classList.add('seeking'); clearTimeout(seekTip);
  const set = e => { const r = bar.getBoundingClientRect(); const f = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); if (v.duration){ v.currentTime = f * v.duration; paint(st, v); } };
  set(ev);
@@ -246,9 +299,9 @@ feed.addEventListener('pointerdown', ev => {
  bar.addEventListener('pointermove', move); bar.addEventListener('pointerup', up); bar.addEventListener('pointercancel', up);
 });
 function toggle(){
- const v = slide(cur)?.querySelector('video'); if (!v) return;
+ const v = slide(cur)?.querySelector('video,audio'); if (!v) return;
  unlocked = true; document.getElementById('hint').style.opacity = 0;
- if (v.paused) v.play().catch(() => {}); else v.pause();
+ if (v.paused) v.play().catch(() => {}); else { userPaused = true; v.pause(); }
 }
 async function bigScreen(){
  const root = document.documentElement;
@@ -282,8 +335,9 @@ feed.addEventListener('click', ev => {
  if (k !== cur) return;
  if (ev.target.closest('.bar')) return;
  if (ev.target.closest('.tap')) return tapAt(ev);
+ if (ev.target.closest('.audb')){ audioMode = !audioMode; bgAudio = false; try { localStorage.setItem('wotw.audio', audioMode ? '1' : '0'); } catch(e){} unlocked = true; syncAudio(); reopen(); toast(audioMode ? 'Audio only: the story keeps playing with the screen off.' : 'Back to video.'); return; }
  if (ev.target.closest('.autob')){ auto = !auto; try { localStorage.setItem('wotw.autonext', auto ? '1' : '0'); } catch(e){} syncAuto(); toast(auto ? 'Auto next is on: the next episode starts when one ends.' : 'Auto next is off: each episode stops at the end. Swipe up for the next.'); return; }
- if (ev.target.closest('.snd')){ muted = !muted; const v = slide(cur).querySelector('video'); if (v) v.muted = muted; unlocked = true; syncSound(); if (v && v.paused) v.play().catch(()=>{}); return; }
+ if (ev.target.closest('.snd')){ muted = !muted; const v = slide(cur).querySelector('video,audio'); if (v) v.muted = muted; unlocked = true; syncSound(); if (v && v.paused) v.play().catch(()=>{}); return; }
  if (ev.target.closest('.fsb')) return bigScreen();
  const d = ev.target.closest('.dlb'); if (d) return download(k, d);
 });
