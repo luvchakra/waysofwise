@@ -1,6 +1,6 @@
 # The Ways of the Wise
 
-Static website for two animated story series: **The Ways of Whisker** and **The Way of Vedas**.
+Static website for three animated story series: **The Ways of Whisker**, **The Way of Vedas** and **The Ways of Science**.
 It is a copy of the claude.ai artifact pages, adapted to run on GitHub Pages.
 
 ## Pages
@@ -11,12 +11,14 @@ It is a copy of the claude.ai artifact pages, adapted to run on GitHub Pages.
 | `whisker.html` | Whisker season shelf |
 | `season.html?s=N` | Reels-style feed for Whisker season N (swipe up, seek bar, full screen, Auto next and Audio only toggles remembered per browser, lock-screen controls). Add `#ep05` to open an episode |
 | `vedas.html` | Vedas season shelf (episodes still open on claude.ai) |
+| `science.html` | Science season shelf. Episodes open on claude.ai until `SCIENCE_ON_SITE` is true in `config.js`, then in `season.html?series=science&s=N` |
 | `admin.html` | Paywall settings: per episode, video and audio can each be Free (default) or Members. Password protected |
 
 ## Data
 
 - `episodes.json`: every Whisker episode. `season` picks its season page, `video` is the file name of its video, `poster` its still, and optional `audio` a smaller audio-only file (e.g. `ep05.m4a`) used by Audio only mode.
 - `vedas.json`: Vedas episodes (links to claude.ai pages).
+- `science.json`: Science episodes. `id` is `wos01`, `wos02`, ...; the video API serves them from `science/<id>.mp4` in R2.
 - `img/`: posters.
 
 ## Videos
