@@ -58,7 +58,7 @@ const SEASONS = [
  {n: 9, theme: 'The Epics: Ramayana and Mahabharata', eps: 12},
  {n: 10, theme: "The Bhagavad Gita: Baby's Life Coach", eps: 8}];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ok = u => /^https:\/\/claude\.ai\/artifact\/[A-Za-z0-9#_-]+$/.test(u || '') ? u : '';
+const ok = u => /^season\.html\?series=vedas&s=\d+(#[a-z0-9]+)?$/.test(u || '') ? u : '';
 const grid = document.getElementById('grid');
 fetch('vedas.json').then(r => r.json()).then(list => {
  grid.innerHTML = SEASONS.map(s => {

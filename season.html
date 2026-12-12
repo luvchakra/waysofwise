@@ -134,7 +134,9 @@ let auto = true; try { auto = localStorage.getItem('wotw.autonext') !== '0'; } c
 let audioMode = false; try { audioMode = localStorage.getItem('wotw.audio') === '1'; } catch(e){}
 let bgAudio = false, userPaused = false, LOCK = {};
 const AUD = document.createElement('audio'); AUD.setAttribute('playsinline', '');
-const HERE = Math.max(1, parseInt(new URLSearchParams(location.search).get('s'), 10) || 1), PAGES = {};
+const QS = new URLSearchParams(location.search), HERE = Math.max(1, parseInt(QS.get('s'), 10) || 1), PAGES = {};
+const SERIES = QS.get('series') === 'vedas' ? 'vedas' : 'whisker', VEDAS = SERIES === 'vedas';
+const SHOW = VEDAS ? 'The Way of Vedas' : 'The Ways of Whisker', DATA = VEDAS ? 'vedas.json' : 'episodes.json', QSER = VEDAS ? '&series=vedas' : '';
 const VBASE = (window.WOTW && window.WOTW.VIDEO_BASE) || '', VAPI = (window.WOTW && window.WOTW.VIDEO_API) || '';
 /* Where an episode's video comes from. With VIDEO_API set, the page asks that endpoint for a short-lived
    link ({url} or an error such as 401/402 when a paywall says no); otherwise it uses VIDEO_BASE + file name. */
@@ -148,8 +150,9 @@ async function videoUrl(e, kind){
  if (!r.ok) throw {code: 'locked', status: r.status};
  const j = await r.json(); vcache[key] = {url: j.url, exp: Date.now() + ((j.ttl || 300) - 30) * 1000}; return j.url;
 }
-document.title = `The Ways of Whisker · Season ${HERE}`;
-const PER = 12, seasonOf = e => Math.ceil(e.n / PER), epIn = e => e.n - (seasonOf(e) - 1) * PER;
+document.title = `${SHOW} · Season ${HERE}`;
+document.querySelector('header.top h1').textContent = SHOW;
+const PER = 12, seasonOf = e => VEDAS ? (e.season || 1) : Math.ceil(e.n / PER), epIn = e => VEDAS ? e.n : e.n - (seasonOf(e) - 1) * PER;
 let ALL = [], EPS = [], SEASON = HERE, io = null, cur = -1, muted = false, unlocked = false, DL = null, tt;
 const toast = t => { toastEl.textContent = t; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('on'), 3200); };
 
@@ -170,12 +173,12 @@ function slideHTML(e, k){
 function seasons(){ return Object.keys(PAGES).map(Number).sort((a, b) => a - b); }
 const goSeason = (x, label) => x === HERE ? `<button data-season="${x}">${label}</button>` : `<a class="btn" href="${esc(PAGES[x])}">${label}</a>`;
 function finHTML(){
- const nx = seasons().find(x => x > SEASON), n = EPS.length, done = n >= PER;
+ const nx = seasons().find(x => x > SEASON), n = EPS.length, done = VEDAS ? !!nx : n >= PER;
  const last = EPS[n - 1];
  const head = done ? `Season ${SEASON} complete` : `That's all of Season ${SEASON} so far`;
  const body = done
-  ? `${n} stories from the alley, one small lesson at a time. Thank you for walking with Whisker and Tiger.`
-  : `New episodes of Season ${SEASON} are on the way. Whisker is curled up on his cardboard, waiting quietly.`;
+  ? (VEDAS ? `${n} episodes with Baby, Baba and Ma. Thank you for listening along.` : `${n} stories from the alley, one small lesson at a time. Thank you for walking with Whisker and Tiger.`)
+  : (VEDAS ? `New episodes of Season ${SEASON} are on the way.` : `New episodes of Season ${SEASON} are on the way. Whisker is curled up on his cardboard, waiting quietly.`);
  const next = nx
   ? `<p class="nx">Season ${nx} continues on its own page.</p>` + goSeason(nx, `Start Season ${nx}`)
   : (done ? `<p class="nx">Season ${SEASON + 1} is on its way.</p>` : '') + goSeason(seasons()[0], `Watch from Season ${seasons()[0]}`);
@@ -252,7 +255,7 @@ function setMeta(e){
  if (!('mediaSession' in navigator)) return;
  try {
   const art = new URL(e.poster, location.href).href;
-  navigator.mediaSession.metadata = new MediaMetadata({title: e.title, artist: 'The Ways of Whisker', album: `Season ${seasonOf(e)} · Episode ${epIn(e)}`, artwork: [{src: art, sizes: '540x960', type: 'image/jpeg'}]});
+  navigator.mediaSession.metadata = new MediaMetadata({title: e.title, artist: SHOW, album: `Season ${seasonOf(e)} · Episode ${epIn(e)}`, artwork: [{src: art, sizes: '540x960', type: 'image/jpeg'}]});
  } catch(err){}
 }
 function posState(v){
@@ -334,7 +337,7 @@ async function download(k, btn){
   for(;;){ const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length;
    lab.textContent = total ? `Preparing ${Math.round(got / total * 100)}%` : `Preparing ${Math.round(got / 1048576)} MB`; }
   lab.textContent = 'Saving';
-  await DL.save({filename: `The Ways of Whisker S${seasonOf(e)}E${String(epIn(e)).padStart(2, '0')} - ${e.title}.mp4`, data: new Blob(parts, {type: 'video/mp4'})});
+  await DL.save({filename: `${SHOW} S${seasonOf(e)}E${String(epIn(e)).padStart(2, '0')} - ${e.title}.mp4`, data: new Blob(parts, {type: 'video/mp4'})});
   toast('Saved the 1080x1920 video, ready for Instagram.');
  } catch(err){
   const c = err && err.code;
@@ -369,7 +372,7 @@ document.getElementById('close').addEventListener('click', () => drawer.classLis
 grid.addEventListener('click', ev => { const b = ev.target.closest('button[data-id]'); if (!b) return; drawer.classList.remove('on'); unlocked = true; const e = ALL.find(x => x.id === b.dataset.id); openSeason(seasonOf(e), e.id); });
 document.getElementById('seas').addEventListener('click', ev => { const b = ev.target.closest('button[data-season]'); if (b) openSeason(+b.dataset.season); });
 setTimeout(() => document.getElementById('hint').style.opacity = 0, 6000);
-Promise.all([fetch('episodes.json').then(r => r.json()), VAPI ? fetch('/api/paywall').then(r => r.ok ? r.json() : {}).catch(() => ({})) : {}]).then(([list, lock]) => { LOCK = lock || {}; ALL = list.filter(e => e && e.video).map(e => ({...e, src: VAPI ? '' : VBASE + e.video})).sort((a, b) => a.n - b.n); for (const e of ALL) PAGES[seasonOf(e)] = 'season.html?s=' + seasonOf(e); if (!PAGES[HERE]) PAGES[HERE] = 'season.html?s=' + HERE; const h = ALL.find(e => '#' + e.id === location.hash); SEASON = HERE; render(); if (h) openSeason(SEASON, h.id); })
+Promise.all([fetch(DATA).then(r => r.json()), VAPI ? fetch('/api/paywall').then(r => r.ok ? r.json() : {}).catch(() => ({})) : {}]).then(([list, lock]) => { LOCK = lock || {}; ALL = list.filter(e => e && e.video).map(e => ({...e, src: VAPI ? '' : VBASE + e.video})).sort((a, b) => a.n - b.n); for (const e of ALL) PAGES[seasonOf(e)] = 'season.html?s=' + seasonOf(e) + QSER; if (!PAGES[HERE]) PAGES[HERE] = 'season.html?s=' + HERE + QSER; const h = ALL.find(e => '#' + e.id === location.hash); SEASON = HERE; render(); if (h) openSeason(SEASON, h.id); })
  .catch(() => { feed.innerHTML = '<div class="empty">Could not load the episode list. Reload the page.</div>'; });
 (async () => { try { DL = await window.claude?.use?.('downloads'); } catch(e){ DL = null; } if (DL) document.body.classList.remove('nodl'); })();
 }

@@ -7,11 +7,13 @@ const TTL = 600;
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   const id = String(req.query.id || ''), kind = req.query.kind === 'audio' ? 'audio' : 'video';
-  if (!/^ep\d{2,3}$/.test(id)) return res.status(400).json({error: 'bad id'});
+  // Whisker: ep05 -> ep05.mp4. Vedas: v01 / s2e01 -> vedas/v01.mp4 (Vedas has no paywall switches yet: always free)
+  const whisker = /^ep\d{2,3}$/.test(id), vedas = /^(v\d{2}|s\d{1,2}e\d{2})$/.test(id);
+  if (!whisker && !vedas) return res.status(400).json({error: 'bad id'});
   let flags = {};
   try { flags = await getPaywall(); } catch(e){ return res.status(503).json({error: 'paywall settings unavailable'}); }
   if (flags[id] && flags[id][kind] && !(await isMember(req))) return res.status(402).json({error: 'members only', locked: true, kind});
-  const key = `${id}.${kind === 'audio' ? 'm4a' : 'mp4'}`, E = process.env;
+  const key = `${vedas ? 'vedas/' : ''}${id}.${kind === 'audio' ? 'm4a' : 'mp4'}`, E = process.env;
   if (E.R2_ACCOUNT_ID && E.R2_ACCESS_KEY_ID && E.R2_SECRET_ACCESS_KEY && E.R2_BUCKET){
     const url = presign({accountId: E.R2_ACCOUNT_ID, accessKeyId: E.R2_ACCESS_KEY_ID, secret: E.R2_SECRET_ACCESS_KEY, bucket: E.R2_BUCKET, key, expires: TTL});
     return res.status(200).json({url, ttl: TTL});

@@ -3,53 +3,57 @@
   "id": "v01",
   "n": 1,
   "title": "Who Switched On the Universe?",
-  "len": "5:43",
-  "src": "https://claude.ai/artifact/TUSUdzKepACqobeEGqCeiR#v01",
+  "len": "6:31",
+  "src": "season.html?series=vedas&s=1#v01",
   "poster": "img/vedas/ep01.jpg",
   "blurb": "A load-shedding night on the rooftop. Baby asks Baba who switched on the universe, and the Rig Veda's Hymn of Creation answers with a plot twist.",
   "nugget": "Even the Rig Veda says \"who knows?\" Asking is the flex.",
   "source": "Rig Veda 10.129.1, 4, 6, 7 (Nasadiya Sukta)",
   "season": 1,
-  "page": "https://claude.ai/artifact/TUSUdzKepACqobeEGqCeiR"
+  "page": "season.html?series=vedas&s=1",
+  "video": "v01.mp4"
  },
  {
   "id": "v02",
   "n": 2,
   "title": "The Loot Box Trap",
   "len": "6:13",
-  "src": "https://claude.ai/artifact/TUSUdzKepACqobeEGqCeiR#v02",
-  "poster": "img/vedas/ep01.jpg",
+  "src": "season.html?series=vedas&s=1#v02",
+  "poster": "img/vedas/ep02.jpg",
   "blurb": "Baby blows her Puja money on loot boxes and gets a cabbage hat. Baba finds a 3,000-year-old gambler's song in the Rig Veda, and Ma finishes the verse.",
   "nugget": "Don't spin. Grow your own field.",
   "source": "Rig Veda 10.34.3, 7, 10, 13 (Aksha Sukta, the Gambler's Lament)",
   "season": 1,
-  "page": "https://claude.ai/artifact/TUSUdzKepACqobeEGqCeiR"
+  "page": "season.html?series=vedas&s=1",
+  "video": "v02.mp4"
  },
  {
   "id": "v03",
   "n": 3,
   "title": "The Tiffin Box Rule",
   "len": "6:10",
-  "src": "https://claude.ai/artifact/TUSUdzKepACqobeEGqCeiR#v03",
-  "poster": "img/vedas/ep01.jpg",
+  "src": "season.html?series=vedas&s=1#v03",
+  "poster": "img/vedas/ep03.jpg",
   "blurb": "Cooking day in Baby's Kitchen. A new boy at school never brings tiffin, and a 3,000-year-old hymn says riches roll like chariot wheels. Ma packs three fish fries.",
   "nugget": "Eat alone, sin alone. Wheels turn, so share while it's your turn.",
   "source": "Rig Veda 10.117.1, 4, 5, 6 (the hymn in praise of giving)",
   "season": 1,
-  "page": "https://claude.ai/artifact/TUSUdzKepACqobeEGqCeiR"
+  "page": "season.html?series=vedas&s=1",
+  "video": "v03.mp4"
  },
  {
   "id": "v04",
   "n": 4,
   "title": "One Truth, Many Names",
   "len": "6:10",
-  "src": "https://claude.ai/artifact/TUSUdzKepACqobeEGqCeiR#v04",
-  "poster": "img/vedas/ep01.jpg",
+  "src": "season.html?series=vedas&s=1#v04",
+  "poster": "img/vedas/ep04.jpg",
   "blurb": "Christmas lights on Park Street, a group chat fight about whose god is real, and a plate of phuchka. The Rig Veda's most famous line settles it, and Ma adds two birds on one tree.",
   "nugget": "Truth is one; the wise call it by many names. Don't fight over the name.",
   "source": "Rig Veda 1.164.46 and 1.164.20 (Dirghatamas)",
   "season": 1,
-  "page": "https://claude.ai/artifact/TUSUdzKepACqobeEGqCeiR"
+  "page": "season.html?series=vedas&s=1",
+  "video": "v04.mp4"
  },
  {
   "id": "v05",
@@ -57,12 +61,13 @@
   "n": 5,
   "title": "Same Vibe, Same Team",
   "len": "5:42",
-  "src": "https://claude.ai/artifact/TUSUdzKepACqobeEGqCeiR#v05",
-  "poster": "img/vedas/ep01.jpg",
+  "src": "season.html?series=vedas&s=1#v05",
+  "poster": "img/vedas/ep05.jpg",
   "blurb": "The building kids fight over the Saraswati Puja decorations until Baby learns the Rig Veda's very last words. Ma finishes the verse and hands out brooms.",
   "nugget": "Move together, speak together. Same vibe, same team.",
   "source": "Rig Veda 10.191.2, 3, 4 (Samjnana Sukta, the last hymn)",
-  "page": "https://claude.ai/artifact/TUSUdzKepACqobeEGqCeiR"
+  "page": "season.html?series=vedas&s=1",
+  "video": "v05.mp4"
  },
  {
   "id": "v06",
@@ -70,12 +75,13 @@
   "n": 6,
   "title": "Operation Sunrise",
   "len": "5:49",
-  "src": "https://claude.ai/artifact/TUSUdzKepACqobeEGqCeiR#v06",
-  "poster": "img/vedas/ep01.jpg",
+  "src": "season.html?series=vedas&s=1#v06",
+  "poster": "img/vedas/ep06.jpg",
   "blurb": "Baby bets Baba she can wake up for sunrise at Prinsep Ghat. Ushas, the Dawn, shows up on time. Ma already knew the verse.",
   "nugget": "Every morning is a new save file.",
   "source": "Rig Veda 1.113.1, 16 (hymn to Ushas, the Dawn)",
-  "page": "https://claude.ai/artifact/TUSUdzKepACqobeEGqCeiR"
+  "page": "season.html?series=vedas&s=1",
+  "video": "v06.mp4"
  },
  {
   "id": "v07",
@@ -83,12 +89,13 @@
   "n": 7,
   "title": "The River Roll Call",
   "len": "5:53",
-  "src": "https://claude.ai/artifact/TUSUdzKepACqobeEGqCeiR#v07",
-  "poster": "img/vedas/ep01.jpg",
+  "src": "season.html?series=vedas&s=1#v07",
+  "poster": "img/vedas/ep07.jpg",
   "blurb": "A Hooghly ferry ride turns into a 3,000-year-old map quest. Ganga is on the list, the rivers run east to west, and one river is missing.",
   "nugget": "People who sing to a river don't throw bottles in it.",
   "source": "Rig Veda 10.75.5 (Nadistuti Sukta, the hymn in praise of rivers)",
-  "page": "https://claude.ai/artifact/TUSUdzKepACqobeEGqCeiR"
+  "page": "season.html?series=vedas&s=1",
+  "video": "v07.mp4"
  },
  {
   "id": "v08",
@@ -96,12 +103,13 @@
   "n": 8,
   "title": "Who's Out There?",
   "len": "6:52",
-  "src": "https://claude.ai/artifact/TUSUdzKepACqobeEGqCeiR#v08",
-  "poster": "img/vedas/ep01.jpg",
+  "src": "season.html?series=vedas&s=1#v08",
+  "poster": "img/vedas/ep08.jpg",
   "blurb": "Strange sounds in the Sundarbans night turn Baby into a sound detective, with a 3,000-year-old hymn to the Lady of the Forest. Ma, half asleep, fills in the verse Baba skipped.",
   "nugget": "Listen before you panic. The forest is not ours; we are its guests.",
   "source": "Rig Veda 10.146.3, 5, 6 (Aranyani Sukta, hymn to the Lady of the Forest)",
-  "page": "https://claude.ai/artifact/TUSUdzKepACqobeEGqCeiR"
+  "page": "season.html?series=vedas&s=1",
+  "video": "v08.mp4"
  },
  {
   "id": "v09",
@@ -109,12 +117,13 @@
   "n": 9,
   "title": "The Frog Choir",
   "len": "6:42",
-  "src": "https://claude.ai/artifact/TUSUdzKepACqobeEGqCeiR#v09",
-  "poster": "img/vedas/ep01.jpg",
+  "src": "season.html?series=vedas&s=1#v09",
+  "poster": "img/vedas/ep09.jpg",
   "blurb": "Monsoon exam week, a poem that won't stick, and a pond of very loud frogs. The Rig Veda's frog hymn turns out to be a memory hack, and Ma knows the half Baba forgot.",
   "nugget": "Call and response. Repeat it like the frogs, and it sticks forever.",
   "source": "Rig Veda 7.103.1, 5 (Manduka Sukta, the hymn of the frogs)",
-  "page": "https://claude.ai/artifact/TUSUdzKepACqobeEGqCeiR"
+  "page": "season.html?series=vedas&s=1",
+  "video": "v09.mp4"
  },
  {
   "id": "v10",
@@ -122,25 +131,27 @@
   "n": 10,
   "title": "The First Word",
   "len": "6:36",
-  "src": "https://claude.ai/artifact/TUSUdzKepACqobeEGqCeiR#v10",
-  "poster": "img/vedas/ep01.jpg",
+  "src": "season.html?series=vedas&s=1#v10",
+  "poster": "img/vedas/ep10.jpg",
   "blurb": "Grandpa's old trunk hides a 30-year-old treasure hunt that starts with the first word of the Rig Veda. Ma gives the clue that cracks it. Season 1 finale.",
   "nugget": "The Rig Veda begins with fire, and its first hymn ends with a father: be easy to come to.",
   "source": "Rig Veda 1.1.1, 8, 9 (the first hymn, to Agni)",
-  "page": "https://claude.ai/artifact/TUSUdzKepACqobeEGqCeiR"
+  "page": "season.html?series=vedas&s=1",
+  "video": "v10.mp4"
  },
  {
   "id": "s2e01",
   "season": 2,
   "n": 1,
   "title": "Heard, Not Written",
-  "len": "6:43",
-  "src": "https://claude.ai/artifact/EPUFnNKGSKsFXA6AotTPqP#s2e01",
+  "len": "6:37",
+  "src": "season.html?series=vedas&s=2#s2e01",
   "poster": "img/vedas/s2e01.jpg",
   "blurb": "Baby finds a palm-leaf bundle in Grandpa's trunk and learns the Vedas were first heard, not written. Shruti and Smriti get sorted into two piles, and Ma shares the second half of the verse.",
   "nugget": "Shruti is what was heard. Smriti is what was remembered and retold.",
   "source": "Rig Veda 10.71.3 (Jnana Sukta, the hymn of knowledge)",
-  "page": "https://claude.ai/artifact/EPUFnNKGSKsFXA6AotTPqP"
+  "page": "season.html?series=vedas&s=2",
+  "video": "s2e01.mp4"
  },
  {
   "id": "s2e02",
@@ -148,12 +159,13 @@
   "n": 2,
   "title": "The World's Oldest Hard Drive",
   "len": "6:06",
-  "src": "https://claude.ai/artifact/EPUFnNKGSKsFXA6AotTPqP#s2e02",
-  "poster": "img/vedas/s2e01.jpg",
+  "src": "season.html?series=vedas&s=2#s2e02",
+  "poster": "img/vedas/s2e02.jpg",
   "blurb": "A game of telephone at Rhea's party scrambles one sentence in twelve whispers. So how did the Rig Veda survive 3,000 years word for word? Baba shows the chanting patterns, and Ma counts all eleven.",
   "nugget": "The Vedas weren't stored on paper. They were stored on people, with error correction built in.",
   "source": "Rig Veda 1.1.1 in Samhita, Pada, Krama, Jata and Ghana patterns; UNESCO 2003",
-  "page": "https://claude.ai/artifact/EPUFnNKGSKsFXA6AotTPqP"
+  "page": "season.html?series=vedas&s=2",
+  "video": "s2e02.mp4"
  },
  {
   "id": "s2e03",
@@ -161,12 +173,13 @@
   "n": 3,
   "title": "How Old Is Old?",
   "len": "5:51",
-  "src": "https://claude.ai/artifact/EPUFnNKGSKsFXA6AotTPqP#s2e03",
-  "poster": "img/vedas/s2e01.jpg",
+  "src": "season.html?series=vedas&s=2#s2e03",
+  "poster": "img/vedas/s2e03.jpg",
   "blurb": "Rohan and Baby fight over how old the Rig Veda is, so the family holds a courtroom. The tradition and the historians both get heard, and Ma shares a dawn verse about people long before us.",
   "nugget": "Two answers, two questions. The tradition says where the Vedas come from; historians say when people began to chant them.",
   "source": "Rig Veda 1.113.11 (hymn to Ushas, rishi Kutsa Angirasa)",
-  "page": "https://claude.ai/artifact/EPUFnNKGSKsFXA6AotTPqP"
+  "page": "season.html?series=vedas&s=2",
+  "video": "s2e03.mp4"
  },
  {
   "id": "s2e04",
@@ -174,12 +187,13 @@
   "n": 4,
   "title": "One Veda, Four Boxes",
   "len": "5:34",
-  "src": "https://claude.ai/artifact/EPUFnNKGSKsFXA6AotTPqP#s2e04",
-  "poster": "img/vedas/s2e01.jpg",
+  "src": "season.html?series=vedas&s=2#s2e04",
+  "poster": "img/vedas/s2e04.jpg",
   "blurb": "Baby's group project is falling apart, so Baba tells how Vyasa split one enormous Veda into four and gave each to a student. Ma adds the riddle hymn's four quarters of Speech.",
   "nugget": "One giant job, four experts, one storyteller. Even the Veda needed a team.",
   "source": "Vishnu Purana 3.4 (Wilson); Rig Veda 1.164.45 (riddle hymn, rishi Dirghatamas)",
-  "page": "https://claude.ai/artifact/EPUFnNKGSKsFXA6AotTPqP"
+  "page": "season.html?series=vedas&s=2",
+  "video": "s2e04.mp4"
  },
  {
   "id": "s2e05",
@@ -187,12 +201,13 @@
   "n": 5,
   "title": "The Four Floors of a Veda",
   "len": "6:02",
-  "src": "https://claude.ai/artifact/EPUFnNKGSKsFXA6AotTPqP#s2e05",
-  "poster": "img/vedas/s2e01.jpg",
+  "src": "season.html?series=vedas&s=2#s2e05",
+  "poster": "img/vedas/s2e05.jpg",
   "blurb": "Delivering puja invitations floor by floor, Baby learns a Veda is built like Shanti Apartments: Samhita, Brahmana, Aranyaka and Upanishad. On the roof, Ma reveals where the school assembly prayer comes from.",
   "nugget": "A Veda is a building with four floors, and you climb it by the stairs.",
   "source": "Brihadaranyaka Upanishad 1.3.28 (Asato ma); callbacks to Rig Veda 1.1.1 and 10.129",
-  "page": "https://claude.ai/artifact/EPUFnNKGSKsFXA6AotTPqP"
+  "page": "season.html?series=vedas&s=2",
+  "video": "s2e05.mp4"
  },
  {
   "id": "s2e06",
@@ -200,12 +215,13 @@
   "n": 6,
   "title": "Mandala, Sukta, Rik",
   "len": "6:30",
-  "src": "https://claude.ai/artifact/EPUFnNKGSKsFXA6AotTPqP#s2e06",
-  "poster": "img/vedas/s2e01.jpg",
+  "src": "season.html?series=vedas&s=2#s2e06",
+  "poster": "img/vedas/s2e06.jpg",
   "blurb": "A post office clerk demands a PIN code, and Baby cracks the Rig Veda's own address system: Book, Hymn, Verse. Baba finally finishes her treasure hunt for the last word of the oldest book, and Ma shares the hymn's credits.",
   "nugget": "Every verse of the Rig Veda has an address. It starts with fire and ends with \"live well together\".",
   "source": "Rig Veda 10.191.4 (Samjnana Sukta, rishi Samvanana); callbacks to 1.1.1 and 10.129.6",
-  "page": "https://claude.ai/artifact/EPUFnNKGSKsFXA6AotTPqP"
+  "page": "season.html?series=vedas&s=2",
+  "video": "s2e06.mp4"
  },
  {
   "id": "s2e07",
@@ -213,12 +229,13 @@
   "n": 7,
   "title": "Six Helpers of the Veda",
   "len": "6:37",
-  "src": "https://claude.ai/artifact/EPUFnNKGSKsFXA6AotTPqP#s2e07",
-  "poster": "img/vedas/s2e01.jpg",
+  "src": "season.html?series=vedas&s=2#s2e07",
+  "poster": "img/vedas/s2e07.jpg",
   "blurb": "Baby and Rohan's secret language falls apart in four days. Baba shows why the Veda didn't: six helpers called the Vedangas. Ma pictures them as the body of the Veda.",
   "nugget": "Sound, beat, grammar, meaning, time and rules: six helpers kept the Veda alive.",
   "source": "Mundaka Upanishad 1.1.5; Paniniya Shiksha (paraphrase)",
-  "page": "https://claude.ai/artifact/EPUFnNKGSKsFXA6AotTPqP"
+  "page": "season.html?series=vedas&s=2",
+  "video": "s2e07.mp4"
  },
  {
   "id": "s2e08",
@@ -226,11 +243,12 @@
   "n": 8,
   "title": "From Palm Leaf to Pixel",
   "len": "6:37",
-  "src": "https://claude.ai/artifact/EPUFnNKGSKsFXA6AotTPqP#s2e08",
-  "poster": "img/vedas/s2e01.jpg",
+  "src": "season.html?series=vedas&s=2#s2e08",
+  "poster": "img/vedas/s2e08.jpg",
   "blurb": "Season finale. Grandpa's palm-leaf bundle goes to the Asiatic Society, and the librarian finds a family secret inside. Baba traces the Veda from voice to pixel, and Ma shares a verse about the imperishable letter.",
   "nugget": "The carrier changed: voice, leaf, paper, print, pixel. The words didn't.",
   "source": "Rig Veda 1.164.39 (rishi Dirghatamas); UNESCO Memory of the World: Rigveda manuscripts, BORI",
-  "page": "https://claude.ai/artifact/EPUFnNKGSKsFXA6AotTPqP"
+  "page": "season.html?series=vedas&s=2",
+  "video": "s2e08.mp4"
  }
 ]

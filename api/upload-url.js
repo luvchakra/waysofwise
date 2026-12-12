@@ -11,7 +11,7 @@ module.exports = async (req, res) => {
   const a = crypto.createHash('sha256').update(want).digest(), b = crypto.createHash('sha256').update(String(req.headers['x-upload-key'] || '')).digest();
   if (req.method !== 'POST' || !crypto.timingSafeEqual(a, b)) return res.status(401).json({error: 'no'});
   const key = String(req.query.key || '');
-  if (!/^ep\d{2,3}\.(mp4|m4a)$/.test(key)) return res.status(400).json({error: 'bad key'});
+  if (!/^(ep\d{2,3}|vedas\/(v\d{2}|s\d{1,2}e\d{2}))\.(mp4|m4a)$/.test(key)) return res.status(400).json({error: 'bad key'});
   if (!(E.R2_ACCOUNT_ID && E.R2_ACCESS_KEY_ID && E.R2_SECRET_ACCESS_KEY && E.R2_BUCKET)) return res.status(503).json({error: 'R2 not configured'});
   return res.status(200).json({url: presign({accountId: E.R2_ACCOUNT_ID, accessKeyId: E.R2_ACCESS_KEY_ID, secret: E.R2_SECRET_ACCESS_KEY, bucket: E.R2_BUCKET, key, expires: 900, method: 'PUT'})});
 };
