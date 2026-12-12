@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · Paywall</title>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#170f19;--ink:#f6eadb;--mute:#c7b3a8;--acc:#f29a2e;--card:#2a1d2c;--lock:#e0566b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:28px 16px 110px}
+h1{font:400 clamp(30px,5vw,42px)/1.1 'Yatra One',serif;margin:0 0 6px}
+p.sub{margin:0 0 22px;color:var(--mute)}
+a{color:var(--acc)}
+div.login{display:flex;flex-wrap:wrap;gap:10px;background:var(--card);padding:16px;border-radius:14px}
+input[type=password]{flex:1 1 220px;font:16px Inter,sans-serif;padding:11px 12px;border-radius:10px;border:1.5px solid #5a4558;background:#1d1420;color:var(--ink)}
+button{font:700 15px Inter,sans-serif;padding:11px 16px;border-radius:99px;border:0;background:var(--acc);color:#2b1a1e;cursor:pointer;min-height:44px}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid #5a4558}
+button:focus-visible,input:focus-visible,label.sw:focus-within{outline:3px solid #fff;outline-offset:2px}
+.msg{margin:12px 0;color:var(--mute)}.msg.err{color:#ff9aa8}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 8px}
+.tools .count{color:var(--mute);margin-left:auto}
+h2{font:400 24px/1.2 'Yatra One',serif;margin:26px 0 10px}
+.row{display:grid;grid-template-columns:44px 1fr auto auto;gap:12px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--card);margin-bottom:8px}
+.row img{width:44px;height:78px;object-fit:cover;border-radius:8px;display:block}
+.row b{display:block;font-weight:600}.row small{color:var(--mute)}
+label.sw{display:grid;justify-items:center;gap:2px;cursor:pointer;font-size:12px;color:var(--mute);min-width:76px}
+label.sw input{position:absolute;opacity:0;pointer-events:none}
+label.sw i{width:46px;height:26px;border-radius:99px;background:#3e2d40;position:relative;transition:background .2s}
+label.sw i::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#f6eadb;transition:left .2s}
+label.sw input:checked + i{background:var(--lock)}label.sw input:checked + i::after{left:23px}
+label.sw em{font-style:normal}label.sw input:checked ~ em{color:#ffb3bf;font-weight:700}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px;background:rgba(23,15,25,.95);border-top:1px solid #3e2d40;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+.bar span{color:var(--mute)}
+[hidden]{display:none!important}
+@media(max-width:520px){.row{grid-template-columns:40px 1fr;}.row .sws{grid-column:1/-1;display:flex;gap:18px;justify-content:flex-end}}
+@media(prefers-reduced-motion:reduce){label.sw i,label.sw i::after{transition:none}}
+</style>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script src="auth.js"></script>
+</head>
+<body>
+<main>
+ <h1>Paywall settings</h1>
+ <p class="sub">Choose which episodes need a membership, separately for video and audio. Everything is free unless you switch it on here. <a href="index.html">Back to the site</a></p>
+ <div class="login" id="login"><span>Sign in with your admin email on the <a href="account.html">account page</a>, then come back here.</span></div>
+ <div class="msg" id="msg" role="status"></div>
+ <section id="panel" hidden>
+  <div class="tools"><button type="button" class="ghost" id="allFree">Make everything free</button><span class="count" id="count"></span></div>
+  <div id="list"></div>
+ </section>
+</main>
+<div class="bar" id="bar" hidden><span id="dirty">No changes</span><button type="button" class="ghost" id="undo">Undo changes</button><button type="button" id="save">Save</button></div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PER = 12;
+let KEY = '', EPS = [], saved = {}, flags = {};
+const msg = (t, err) => { $('msg').textContent = t; $('msg').className = 'msg' + (err ? ' err' : ''); };
+const api = (path, opt = {}) => fetch(path, {...opt, headers: {Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', ...(opt.headers || {})}});
+const clone = o => JSON.parse(JSON.stringify(o));
+const same = (a, b) => JSON.stringify(norm(a)) === JSON.stringify(norm(b));
+function norm(m){ const o = {}; for (const k of Object.keys(m).sort()){ const v = m[k] || {}; if (v.video || v.audio) o[k] = {video: !!v.video, audio: !!v.audio}; } return o; }
+
+async function open(){
+ msg('Checking…');
+ KEY = await window.WOTW_AUTH.token();
+ if (!KEY){ msg(''); return; }
+ const r = await api('/api/paywall?check=1').catch(() => null);
+ if (!r || r.status !== 200){ msg(r && r.status === 401 ? 'This account is not an admin.' : 'The admin service is not reachable.', true); return; }
+ const [eps, pw] = await Promise.all([fetch('episodes.json').then(r => r.json()), fetch('/api/paywall', {cache: 'no-store'}).then(r => r.ok ? r.json() : Promise.reject(r.status))]).catch(e => { msg('Could not load the paywall settings (' + e + '). ', true); return [null]; });
+ if (!eps) return;
+ EPS = eps.filter(e => e && e.video).sort((a, b) => a.n - b.n); saved = norm(pw); flags = clone(saved);
+ $('login').hidden = true; $('panel').hidden = false; $('bar').hidden = false; msg(''); render();
+}
+function render(){
+ const seasons = [...new Set(EPS.map(e => Math.ceil(e.n / PER)))];
+ $('list').innerHTML = seasons.map(s => `<h2>Season ${s}</h2>` + EPS.filter(e => Math.ceil(e.n / PER) === s).map(e => {
+  const f = flags[e.id] || {}, ep = e.n - (s - 1) * PER;
+  const sw = (kind, label) => `<label class="sw"><input type="checkbox" data-id="${esc(e.id)}" data-kind="${kind}" ${f[kind] ? 'checked' : ''} aria-label="${label} of ${esc(e.title)} for members only"><i></i><em>${label}: ${f[kind] ? 'Members' : 'Free'}</em></label>`;
+  return `<div class="row"><img src="${esc(e.poster)}" alt="" loading="lazy"><div><b>${esc(e.title)}</b><small>Episode ${ep} · ${esc(e.len)}</small></div><div class="sws" style="display:contents">${sw('video', 'Video')}${sw('audio', 'Audio')}</div></div>`;
+ }).join('')).join('');
+ status();
+}
+function status(){
+ const n = Object.values(norm(flags)), v = n.filter(x => x.video).length, a = n.filter(x => x.audio).length;
+ $('count').textContent = `Members only: ${v} video, ${a} audio. All others free.`;
+ const d = !same(flags, saved); $('dirty').textContent = d ? 'Unsaved changes' : 'No changes'; $('save').disabled = !d; $('undo').disabled = !d;
+}
+$('list').addEventListener('change', ev => {
+ const c = ev.target.closest('input[data-id]'); if (!c) return;
+ const f = flags[c.dataset.id] = flags[c.dataset.id] || {}; f[c.dataset.kind] = c.checked;
+ c.parentElement.querySelector('em').textContent = (c.dataset.kind === 'video' ? 'Video' : 'Audio') + ': ' + (c.checked ? 'Members' : 'Free');
+ status();
+});
+$('allFree').addEventListener('click', () => { flags = {}; render(); });
+$('undo').addEventListener('click', () => { flags = clone(saved); render(); });
+$('save').addEventListener('click', async () => {
+ $('save').disabled = true; $('dirty').textContent = 'Saving…';
+ const r = await api('/api/paywall', {method: 'POST', body: JSON.stringify({flags: norm(flags)})}).catch(() => null);
+ if (r && r.ok){ saved = norm(await r.json()); flags = clone(saved); render(); $('dirty').textContent = 'Saved. Viewers see the change on their next episode.'; }
+ else { const t = r ? (await r.json().catch(() => ({}))).error : 'network error'; $('dirty').textContent = 'Not saved: ' + (t || 'error'); $('save').disabled = false; }
+});
+window.addEventListener('beforeunload', ev => { if (!$('panel').hidden && !same(flags, saved)){ ev.preventDefault(); ev.returnValue = ''; } });
+open();
+}
+</script>
+</body>
+</html>

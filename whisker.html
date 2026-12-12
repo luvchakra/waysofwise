@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ways of Whisker</title>
+<meta name="claude:search" content="The Ways of Whisker: the season shelf for Whisker, a calm alley cat who lives by the Tao, and Tiger, the young cat who learns from him. Pick a season to open its own reels-style feed of animated episodes, each ending with a lesson and its source in the Tao Te Ching or Zen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Kalam:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm storybook, same dusk palette as the feeds
+   IDEA: a shelf of season boxes, like Grandpa's trunk of labelled bundles
+   PICTURE: each released season shows its poster; planned seasons are quiet outlines
+   COLOUR and TYPE: dusk plum ground, saffron accent; Yatra One titles, Kalam lines, Inter UI
+   LAYOUT: header, then a grid of season cards; each opens that season's own page */
+:root{color-scheme:dark;--bg:#170f19;--ink:#f6eadb;--mute:#c7b3a8;--acc:#f29a2e;--card:#2a1d2c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+body{background:radial-gradient(120% 70% at 50% 0%,#3a2440 0%,var(--bg) 70%) fixed;min-height:100dvh}
+main{max-width:1100px;margin:auto;padding:clamp(24px,5vh,56px) 18px 48px}
+nav.top{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+nav.top a{padding:6px 12px;border-radius:99px;background:rgba(20,10,18,.6);color:var(--acc);font-weight:600;font-size:14px;text-decoration:none}
+nav.top a:hover,nav.top a:focus-visible{background:var(--acc);color:#2b1a1e;outline:none}
+h1{font:400 clamp(34px,6vw,52px)/1.05 'Yatra One',serif;margin:0 0 8px;text-wrap:balance}
+header p{margin:0 0 26px;font:700 clamp(17px,2.2vw,20px)/1.35 Kalam,cursive;color:#ffe6c0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px}
+.s{display:grid;grid-template-columns:38% 1fr;gap:14px;padding:14px;border-radius:18px;background:var(--card);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.s.soon{background:transparent;border:1.5px dashed #5a4558;box-shadow:none;grid-template-columns:1fr}
+.poster{aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#000;display:block}
+.poster img{width:100%;height:100%;object-fit:cover;display:block}
+.s small{display:block;color:var(--acc);font-weight:700;font-size:13px}
+.s h2{font:400 24px/1.15 'Yatra One',serif;margin:4px 0 6px;text-wrap:balance}
+.s p{margin:0 0 10px;color:var(--mute);font-size:14px}
+.s ol{margin:0 0 12px;padding-left:20px;font-size:14px}
+.s ol a{color:var(--ink)}
+.go{display:inline-block;padding:9px 16px;border-radius:99px;background:var(--acc);color:#2b1a1e;font-weight:700;font-size:14px;text-decoration:none}
+.go:hover,.go:focus-visible{outline:3px solid #fff}
+.empty{color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+ <nav class="top"><a href="index.html">&#8962; The Ways of the Wise</a><a href="vedas.html">The Way of Vedas &rarr;</a></nav>
+ <header><h1>The Ways of Whisker</h1><p>Whisker and Tiger, season by season. Each season opens on its own page.</p></header>
+ <div class="grid" id="grid"><p class="empty">Loading seasons…</p></div>
+</main>
+<script>
+{
+const SEASONS = [
+ {n: 1, theme: 'The Mud Settles: first lessons of the alley', eps: 12},
+ {n: 2, theme: 'Storms and Roots: courage, letting go and healing', eps: 12},
+ {n: 3, theme: 'The Quiet Heart: empathy, faith and simple joys', eps: 12},
+ {n: 4, theme: 'Soft and Strong: yielding, habits and few words', eps: 12},
+ {n: 5, theme: 'New stories from the alley', eps: 12}];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const grid = document.getElementById('grid');
+fetch('episodes.json').then(r => r.json()).then(list => {
+ grid.innerHTML = SEASONS.map(s => {
+  const eps = list.filter(e => e && (e.season || 1) === s.n).sort((a, b) => a.n - b.n), page = 'season.html?s=' + s.n;
+  if (!eps.length || !page) return `<section class="s soon"><div><small>Season ${s.n} · ${s.eps} episodes planned</small><h2>${esc(s.theme)}</h2><p>Coming soon</p></div></section>`;
+  return `<section class="s"><a class="poster" href="${esc(page)}"><img src="${esc(eps[0].poster)}" alt="" loading="lazy"></a><div><small>Season ${s.n} · ${eps.length} of ${s.eps} episodes</small><h2>${esc(s.theme)}</h2>
+   <ol>${eps.map(e => `<li><a href="${esc(page + '#' + e.id)}">${esc(e.title)}</a></li>`).join('')}</ol><a class="go" href="${esc(page)}">Watch Season ${s.n} &rarr;</a></div></section>`;
+ }).join('');
+}).catch(() => { grid.innerHTML = '<p class="empty">Could not load the seasons. Reload the page.</p>'; });
+}
+</script>
+</body>
+</html>
