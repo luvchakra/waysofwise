@@ -58,11 +58,13 @@ const SEASONS = [
  {n: 9, theme: 'The Epics: Ramayana and Mahabharata', eps: 12},
  {n: 10, theme: "The Bhagavad Gita: Baby's Life Coach", eps: 8}];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ok = u => /^season\.html\?series=vedas&s=\d+(#[a-z0-9]+)?$/.test(u || '') ? u : '';
+/* Until the Vedas videos are in R2, episodes open on claude.ai (field "artifact"); set VEDAS_ON_SITE in config.js to switch to the site's own feed. */
+const ON = !!(window.WOTW && window.WOTW.VEDAS_ON_SITE);
+const ok = u => (ON ? /^season\.html\?series=vedas&s=\d+(#[a-z0-9]+)?$/ : /^https:\/\/claude\.ai\/artifact\/[A-Za-z0-9]+(#[a-z0-9]+)?$/).test(u || '') ? u : '';
 const grid = document.getElementById('grid');
 fetch('vedas.json').then(r => r.json()).then(list => {
  grid.innerHTML = SEASONS.map(s => {
-  const eps = list.filter(e => e && (e.season || 1) === s.n).sort((a, b) => a.n - b.n), page = ok(eps[0] && eps[0].page);
+  const eps = list.filter(e => e && (e.season || 1) === s.n).sort((a, b) => a.n - b.n).map(e => ON ? e : {...e, src: e.artifact, page: (e.artifact || '').split('#')[0]}), page = ok(eps[0] && eps[0].page);
   if (!eps.length || !page) return `<section class="s soon"><div><small>Season ${s.n} · ${s.eps} episodes planned</small><h2>${esc(s.theme)}</h2><p>Coming soon</p></div></section>`;
   return `<section class="s"><a class="poster" href="${esc(page)}"><img src="${esc(eps[0].poster)}" alt="" loading="lazy"></a><div><small>Season ${s.n} · ${eps.length} of ${s.eps} episodes</small><h2>${esc(s.theme)}</h2>
    <ol>${eps.map(e => `<li><a href="${esc(ok(e.src) || page)}">${esc(e.title)}</a></li>`).join('')}</ol><a class="go" href="${esc(page)}">Watch Season ${s.n} &rarr;</a></div></section>`;
