@@ -118,5 +118,20 @@
   "page": "season.html?series=science&s=1",
   "video": "wos08.mp4",
   "artifact": "https://claude.ai/artifact/XVDbKrrw9NkCFCEDw4ZpWR#s08"
+ },
+ {
+  "id": "wos10",
+  "n": 10,
+  "title": "The Miracle Baba of Gully No. 7",
+  "len": "2:57",
+  "src": "season.html?series=science&s=1#wos10",
+  "poster": "img/science/ep10.webp",
+  "blurb": "Chamatkari Baba sets up a tent in the gully, turns lemons blood-red and walks on hot coals. For ₹5,100 he'll remove all bad luck, including Kaalu. Tara, Dadi and Kaalu hold a Science Mela.",
+  "nugget": "Ask \"How do we know?\" It's your superpower.",
+  "source": "Curcumin (turmeric) as a natural pH indicator, turning red in alkaline lime (chuna); physics of fire walking (embers and ash are poor heat conductors, brief contact); \"scientific temper\" coined by Jawaharlal Nehru in *The Discovery of India* (1946); Article 51A(h) of the Constitution of India.",
+  "season": 1,
+  "page": "season.html?series=science&s=1",
+  "video": "wos10.mp4",
+  "artifact": "https://claude.ai/artifact/XVDbKrrw9NkCFCEDw4ZpWR#s10"
  }
 ]
