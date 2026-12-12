@@ -134,6 +134,34 @@
   "video": "wos11.mp4"
  },
  {
+  "id": "wos12",
+  "n": 2,
+  "title": "The Left Eye Alert",
+  "len": "2:24",
+  "src": "season.html?series=science&s=2#wos12",
+  "poster": "img/science/ep12.webp",
+  "blurb": "Pappu's left eye starts twitching the night before a big order arrives, so he cancels the order. Tara counts his cups of chai instead, and Kaalu shows it's a tired eyelid muscle, not a fortune teller.",
+  "nugget": "Check the boring explanation first.",
+  "source": "Eyelid myokymia: harmless twitching of the muscle around the eye, linked to tiredness, stress, caffeine and screen time; see a doctor if it lasts weeks or spreads",
+  "season": 2,
+  "page": "season.html?series=science&s=2",
+  "video": "wos12.mp4"
+ },
+ {
+  "id": "wos13",
+  "n": 3,
+  "title": "Pair Mat Hilao",
+  "len": "2:16",
+  "src": "season.html?series=science&s=2#wos13",
+  "poster": "img/science/ep13.webp",
+  "blurb": "Tara jiggles her legs while studying, and Pappu panics that the shop's cash box will empty. So Kaalu runs a shop-wide leg-shaking experiment.",
+  "nugget": "Good manners don't need scary stories.",
+  "source": "Fidgeting as non-exercise activity thermogenesis (NEAT, James Levine, Mayo Clinic); restless legs syndrome and low iron",
+  "season": 2,
+  "page": "season.html?series=science&s=2",
+  "video": "wos13.mp4"
+ },
+ {
   "id": "wos15",
   "n": 5,
   "title": "Who's Remembering Pappu?",
@@ -160,6 +188,20 @@
   "season": 2,
   "page": "season.html?series=science&s=2",
   "video": "wos16.mp4"
+ },
+ {
+  "id": "wos18",
+  "n": 8,
+  "title": "Whistle and the Snakes Will Come",
+  "len": "2:13",
+  "src": "season.html?series=science&s=2#wos18",
+  "poster": "img/science/ep18.webp",
+  "blurb": "Tara learns to whistle and can't stop. Pappu is sure every snake in the district is on its way. Kaalu asks the important question: how would the snake even hear it?",
+  "nugget": "Ask how it would even work.",
+  "source": "Snakes have no outer ears or eardrums; they sense ground vibrations and low sounds through the jaw and inner ear; a high whistle is far outside their best hearing",
+  "season": 2,
+  "page": "season.html?series=science&s=2",
+  "video": "wos18.mp4"
  },
  {
   "id": "wos19",
@@ -232,6 +274,20 @@
   "video": "wos23.mp4"
  },
  {
+  "id": "wos25",
+  "n": 5,
+  "title": "Lightning Never Strikes Twice",
+  "len": "2:49",
+  "src": "season.html?series=science&s=3#wos25",
+  "poster": "img/science/ep25.webp",
+  "blurb": "A storm catches Pappu in the open fields and he runs for the biggest tree, while Dadi covers every mirror at home. Kaalu explains why lone trees are the worst shelter, why lightning does strike twice, and how the free Damini app warns you.",
+  "nugget": "When safety is at stake, follow the tested advice.",
+  "source": "Lightning deaths in India (NCRB); tall isolated objects are struck most; towers are hit many times a year; Damini lightning-alert app (IITM Pune, Ministry of Earth Sciences)",
+  "season": 3,
+  "page": "season.html?series=science&s=3",
+  "video": "wos25.mp4"
+ },
+ {
   "id": "wos27",
   "n": 7,
   "title": "Crack! Pop! Arthritis?",
@@ -258,5 +314,19 @@
   "season": 3,
   "page": "season.html?series=science&s=3",
   "video": "wos28.mp4"
+ },
+ {
+  "id": "wos29",
+  "n": 9,
+  "title": "The Haunted Haveli",
+  "len": "2:54",
+  "src": "season.html?series=science&s=3#wos29",
+  "poster": "img/science/ep29.webp",
+  "blurb": "Pappu spends one night guarding the old haveli for a bet and comes back white as milk: shadows, a weight on his chest, and he couldn't move. Tara, Dadi and Kaalu spend the next night there with a torch and the LAB BOOK.",
+  "nugget": "Strange experiences are real. Strange explanations need proof.",
+  "source": "Sleep paralysis (about 1 in 12 people at least once); pareidolia; old wood creaking as it cools; carbon monoxide from coal angithis in closed rooms",
+  "season": 3,
+  "page": "season.html?series=science&s=3",
+  "video": "wos29.mp4"
  }
 ]
