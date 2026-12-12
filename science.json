@@ -118,5 +118,61 @@
   "page": "season.html?series=science&s=1",
   "video": "wos08.mp4",
   "artifact": "https://claude.ai/artifact/XVDbKrrw9NkCFCEDw4ZpWR#s08"
+ },
+ {
+  "id": "wos11",
+  "n": 1,
+  "title": "Seven Years for One Mirror",
+  "len": "2:32",
+  "src": "season.html?series=science&s=2#wos11",
+  "poster": "img/science/ep11.webp",
+  "blurb": "Pappu knocks Dadi's old mirror off the wall while dancing with a broom and books seven years of bad luck in his diary. Kaalu's Lab shows what a mirror really is, and Dadi remembers when one cost more than a cow.",
+  "nugget": "Keep the useful advice. Drop the scary story.",
+  "source": "Glass-shard safety; mirrors were costly silvered glass until the 19th century; the Roman idea that life renews every seven years",
+  "season": 2,
+  "page": "season.html?series=science&s=2",
+  "video": "wos11.mp4"
+ },
+ {
+  "id": "wos15",
+  "n": 5,
+  "title": "Who's Remembering Pappu?",
+  "len": "2:45",
+  "src": "season.html?series=science&s=2#wos15",
+  "poster": "img/science/ep15.webp",
+  "blurb": "Pappu gets hiccups after gulping a cold drink and calls everyone he knows to find out who's thinking of him. Tara turns it into an experiment, and Kaalu's Lab explains the diaphragm's little twitch.",
+  "nugget": "If a claim can't be checked, it can't be trusted.",
+  "source": "Hiccups as diaphragm spasms with sudden vocal-cord closure; triggers such as fizzy drinks and swallowed air; testable (falsifiable) claims",
+  "season": 2,
+  "page": "season.html?series=science&s=2",
+  "video": "wos15.mp4"
+ },
+ {
+  "id": "wos20",
+  "n": 10,
+  "title": "Forwarded Many Times",
+  "len": "2:48",
+  "src": "season.html?series=science&s=2#wos20",
+  "poster": "img/science/ep20.webp",
+  "blurb": "A forward on the family WhatsApp group says gravity will switch off at 9:42 pm. Pappu ties the furniture down while Tara, Dadi and Kaalu open the Gully No. 7 Fact-Check Desk. The Season 2 finale.",
+  "nugget": "Before you forward, find the source.",
+  "source": "Lateral reading (Stanford History Education Group); reverse image search; PIB Fact Check and independent fact-checkers; planetary alignment and tides",
+  "season": 2,
+  "page": "season.html?series=science&s=2",
+  "video": "wos20.mp4"
+ },
+ {
+  "id": "wos28",
+  "n": 8,
+  "title": "The Miracle Copper Bracelet",
+  "len": "2:33",
+  "src": "season.html?series=science&s=3#wos28",
+  "poster": "img/science/ep28.webp",
+  "blurb": "Pappu's cousin Bunty sells magnetic copper bracelets at ₹999 and half the gully swears their knees feel better. Tara runs a blind trial with real and fake bracelets.",
+  "nugget": "No comparison group, no conclusion.",
+  "source": "Richmond et al., PLOS ONE 2013: copper and magnetic bracelets no better than placebo; placebo effect; blind trials",
+  "season": 3,
+  "page": "season.html?series=science&s=3",
+  "video": "wos28.mp4"
  }
 ]
