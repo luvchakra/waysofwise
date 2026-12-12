@@ -46,9 +46,11 @@ The videos are not in this repository. `config.js` decides where they come from:
 - In video mode, when the page goes to the background the feed switches to the soundtrack at the same moment and back to video on return. Auto next keeps going in the background.
 - iPhone Safari often pauses video when the phone locks, before the page can switch; Audio only mode is the reliable way to listen with the screen off there.
 
-## Paywall (Vercel functions)
+## Paywall, sign-in and members
 
-- `api/video.js` gives each episode a short-lived link (`<id>.mp4` or `<id>.m4a`), or 402 when that part is for members.
-- `api/paywall.js` reads the flags (public) and saves them (admin password only).
-- Flags live in Vercel Edge Config under the key `paywall`, e.g. `{"ep05": {"video": true}}`. Anything not listed is free.
-- `lib/shared.js` lists the environment variables. `isMember()` there is where a login/subscription check goes; for now nobody is a member, so a part marked Members is closed to everyone.
+- Viewers sign in on `account.html` with an emailed link (Supabase Auth). `auth.js` holds the session and sends its token to the API.
+- `api/video.js` gives each episode a short-lived signed R2 link (`<id>.mp4` or `<id>.m4a`), or 402 when that part is for members.
+- `api/paywall.js` reads the flags (public) and saves them (Supabase admins only, from `admin.html`).
+- Supabase project `uunbndrocnohsicgiqdm`: table `profiles` (one row per signed-in viewer: `is_admin`, `membership_status`, `member_until`, payment provider ids), table `paywall` (per-episode `video_locked`, `audio_locked`), functions `is_member()`, `is_admin()`, `get_paywall()`, `set_paywall()`, `my_account()`.
+- `isMember()` in `lib/shared.js` is the single subscriber check. It asks Supabase `is_member()`: an active membership (or admin). When Razorpay/Stripe is added, its webhook only needs to set `membership_status = 'active'` and `member_until` on the viewer's profile.
+- Environment variables on Vercel: `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`. `UPLOAD_KEY` only while loading files (`api/upload-url.js`).

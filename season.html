@@ -105,9 +105,11 @@ body.fs.calm header.top,body.fs.calm .rail,body.fs.calm .meta,body.fs.calm .bar,
 body.fs.calm,body.fs.calm .tap{cursor:none}
 </style>
 <script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script src="auth.js"></script>
 </head>
 <body>
-<header class="top"><div><div class="ttl"><span><h1>The Ways of Whisker</h1><a class="pg pg0" href="index.html">&#8962; The Ways of the Wise</a></span><nav class="seas" id="seas" aria-label="Seasons"></nav></div>
+<header class="top"><div><div class="ttl"><span><h1>The Ways of Whisker</h1><a class="pg pg0" href="index.html">&#8962; The Ways of the Wise</a><a class="pg" href="account.html">Account</a></span><nav class="seas" id="seas" aria-label="Seasons"></nav></div>
  <button class="act" id="list" aria-label="All episodes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="4" width="6" height="7" rx="1"/><rect x="14" y="4" width="6" height="7" rx="1"/><rect x="4" y="14" width="6" height="7" rx="1"/><rect x="14" y="14" width="6" height="7" rx="1"/></svg></button></div></header>
 <main class="feed" id="feed"><div class="empty">Loading episodes…</div></main>
 <div class="hint" id="hint">Swipe up for the next episode · double-tap the sides to skip 10 s</div>
@@ -137,11 +139,12 @@ const VBASE = (window.WOTW && window.WOTW.VIDEO_BASE) || '', VAPI = (window.WOTW
 /* Where an episode's video comes from. With VIDEO_API set, the page asks that endpoint for a short-lived
    link ({url} or an error such as 401/402 when a paywall says no); otherwise it uses VIDEO_BASE + file name. */
 const vcache = {};
+async function authHeader(){ const t = window.WOTW_AUTH ? await window.WOTW_AUTH.token() : ''; return t ? {Authorization: 'Bearer ' + t} : {}; }
 async function videoUrl(e, kind){
  const aud = kind === 'audio' && !!(VAPI || e.audio), key = e.id + (aud ? ':a' : '');
  if (!VAPI) return VBASE + (aud ? e.audio : e.video);
  const c = vcache[key]; if (c && c.exp > Date.now()) return c.url;
- const r = await fetch(VAPI + (VAPI.includes('?') ? '&' : '?') + 'id=' + encodeURIComponent(e.id) + (aud ? '&kind=audio' : ''), {credentials: 'include'});
+ const r = await fetch(VAPI + (VAPI.includes('?') ? '&' : '?') + 'id=' + encodeURIComponent(e.id) + (aud ? '&kind=audio' : ''), {headers: await authHeader()});
  if (!r.ok) throw {code: 'locked', status: r.status};
  const j = await r.json(); vcache[key] = {url: j.url, exp: Date.now() + ((j.ttl || 300) - 30) * 1000}; return j.url;
 }
@@ -236,8 +239,8 @@ function activate(k, opt = {}){
 /* ---------- audio only, lock screen and background play ---------- */
 function lockMsg(e, a){
  const f = LOCK[e.id] || {};
- if (a) return f.video ? 'This episode is for members. Sign in or subscribe to listen.' : 'The audio of this episode is for members. The video is free: turn off Audio only to watch.';
- return f.audio ? 'This episode is for members. Sign in or subscribe to watch.' : 'The video of this episode is for members. Its audio is free: tap the headphones to listen.';
+ if (a) return f.video ? 'This episode is for members. Sign in on the Account page (top of the screen) to listen.' : 'The audio of this episode is for members. The video is free: turn off Audio only to watch.';
+ return f.audio ? 'This episode is for members. Sign in on the Account page (top of the screen) to watch.' : 'The video of this episode is for members. Its audio is free: tap the headphones to listen.';
 }
 function lockChip(e){
  const f = LOCK[e.id]; if (!f || !(f.video || f.audio)) return '';
