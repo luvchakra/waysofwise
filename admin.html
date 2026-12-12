@@ -72,7 +72,7 @@ async function open(){
  if (!KEY){ msg(''); return; }
  const r = await api('/api/paywall?check=1').catch(() => null);
  if (!r || r.status !== 200){ msg(r && r.status === 401 ? 'This account is not an admin.' : 'The admin service is not reachable.', true); return; }
- const [eps, pw] = await Promise.all([fetch('episodes.json').then(r => r.json()), fetch('/api/paywall', {cache: 'no-store'}).then(r => r.ok ? r.json() : Promise.reject(r.status))]).catch(e => { msg('Could not load the paywall settings (' + e + '). ', true); return [null]; });
+ const [eps, pw] = await Promise.all([fetch('episodes.json').then(r => r.json()), fetch('/api/paywall?fresh=1', {cache: 'no-store'}).then(r => r.ok ? r.json() : Promise.reject(r.status))]).catch(e => { msg('Could not load the paywall settings (' + e + '). ', true); return [null]; });
  if (!eps) return;
  EPS = eps.filter(e => e && e.video).sort((a, b) => a.n - b.n); saved = norm(pw); flags = clone(saved);
  $('login').hidden = true; $('panel').hidden = false; $('bar').hidden = false; msg(''); render();

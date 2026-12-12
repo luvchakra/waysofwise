@@ -7,7 +7,8 @@ module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method === 'GET'){
     if (req.query.check) return (await isAdmin(req)) ? res.status(200).json({ok: true}) : res.status(401).json({error: 'not an admin'});
-    try { return res.status(200).json(await getPaywall()); } catch(e){ return res.status(503).json({error: 'paywall settings unavailable'}); }
+    // public list: let Vercel's edge serve it for 30 s, then refresh in the background
+    try { const v = await getPaywall(!!req.query.fresh); res.setHeader('Cache-Control', req.query.fresh ? 'no-store' : 'public, max-age=0, s-maxage=30, stale-while-revalidate=600'); return res.status(200).json(v); } catch(e){ return res.status(503).json({error: 'paywall settings unavailable'}); }
   }
   if (req.method !== 'POST') return res.status(405).json({error: 'method'});
   let body = req.body; if (typeof body === 'string') try { body = JSON.parse(body); } catch(e){ body = null; }

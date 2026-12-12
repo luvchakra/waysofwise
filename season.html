@@ -107,7 +107,6 @@ body.fs.calm header.top,body.fs.calm .rail,body.fs.calm .meta,body.fs.calm .bar,
 body.fs.calm,body.fs.calm .tap{cursor:none}
 </style>
 <script src="config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script src="auth.js"></script>
 </head>
 <body>
@@ -230,6 +229,8 @@ function activate(k, opt = {}){
   v.src = at ? u + '#t=' + at.toFixed(2) : u;
   if (play) v.play().catch(() => { if (useAudio) return; v.muted = true; muted = true; syncSound(); v.play().catch(() => {}); });
  }).catch(err => toast(err && (err.status === 401 || err.status === 402) ? lockMsg(e, useAudio) : 'Could not load the video. Reload and try again.'));
+ // ask for the next episode's link now, so swiping up starts it without waiting for the server
+ if (EPS[k + 1]) videoUrl(EPS[k + 1], useAudio ? 'audio' : 'video').catch(() => {});
  v.ontimeupdate = () => { paint(st, v); posState(v); };
  v.onplay = () => { userPaused = false; st.classList.add('playing'); document.body.classList.add('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'playing'; };
  v.onpause = () => { st.classList.remove('playing'); document.body.classList.remove('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'paused'; };
@@ -256,7 +257,7 @@ function reopen(opt){ const m = media(), at = m ? m.currentTime : 0, playing = m
 function setMeta(e){
  if (!('mediaSession' in navigator)) return;
  try {
-  const art = new URL(e.poster, location.href).href;
+  const art = new URL(e.poster.replace(/\.webp$/, '.jpg'), location.href).href;
   navigator.mediaSession.metadata = new MediaMetadata({title: e.title, artist: SHOW, album: `Season ${seasonOf(e)} · Episode ${epIn(e)}`, artwork: [{src: art, sizes: '540x960', type: 'image/jpeg'}]});
  } catch(err){}
 }
