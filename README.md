@@ -9,7 +9,7 @@ It is a copy of the claude.ai artifact pages, adapted to run on GitHub Pages.
 | --- | --- |
 | `index.html` | Home page: pick a series |
 | `whisker.html` | Whisker season shelf |
-| `season.html?s=N` | Reels-style feed for Whisker season N (swipe up, seek bar, full screen). Add `#ep05` to open an episode |
+| `season.html?s=N` | Reels-style feed for Whisker season N (swipe up, seek bar, full screen, Auto next on/off remembered per browser). Add `#ep05` to open an episode |
 | `vedas.html` | Vedas season shelf (episodes still open on claude.ai) |
 
 ## Data

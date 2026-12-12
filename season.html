@@ -118,10 +118,13 @@ const I = {
  fs:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
  snd:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg>',
  mute:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>',
+ auto:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l10 7-10 7z" fill="currentColor"/><path d="M19 5v14"/></svg>',
+ autoOff:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l10 7-10 7z" fill="currentColor" opacity=".7"/><path d="M19 5v14"/><path d="M3 21L21 3"/></svg>',
  play:'<svg width="32" height="36" viewBox="0 0 30 34"><path d="M0 0L30 17L0 34Z" fill="#2b1a1e"/></svg>'
 };
 const feed = document.getElementById('feed'), grid = document.getElementById('grid'), drawer = document.getElementById('drawer');
 const toastEl = document.getElementById('toast');
+let auto = true; try { auto = localStorage.getItem('wotw.autonext') !== '0'; } catch(e){}
 const HERE = Math.max(1, parseInt(new URLSearchParams(location.search).get('s'), 10) || 1), PAGES = {};
 const VBASE = (window.WOTW && window.WOTW.VIDEO_BASE) || '', VAPI = (window.WOTW && window.WOTW.VIDEO_API) || '';
 /* Where an episode's video comes from. With VIDEO_API set, the page asks that endpoint for a short-lived
@@ -147,6 +150,7 @@ function slideHTML(e, k){
   <div class="meta"><small>Season ${seasonOf(e)} · Episode ${epIn(e)} · ${esc(e.len)}</small><h2>${esc(e.title)}</h2><p>${esc(e.nugget)}</p></div>
   <div class="rail">
    <button class="act snd" aria-label="Sound on or off">${muted ? I.mute : I.snd}<span>Sound</span></button>
+   <button class="act autob" aria-label="Auto-play next episode" aria-pressed="${auto}">${auto ? I.auto : I.autoOff}<span>${auto ? 'Auto next on' : 'Auto next off'}</span></button>
    <button class="act fsb" aria-label="Full screen">${I.fs}<span>Full screen</span></button>
    <button class="act dlb" aria-label="Download ${esc(e.title)}">${I.dl}<span>Download HD</span></button>
   </div><div class="skip l">&#9664;&#9664;<br>10 s</div><div class="skip r">&#9654;&#9654;<br>10 s</div><div class="clock"></div><div class="bar" role="slider" tabindex="0" aria-label="Seek in ${esc(e.title)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i><b></b></div></div></section>`;
@@ -204,9 +208,10 @@ function activate(k){
  v.addEventListener('timeupdate', () => paint(st, v));
  v.addEventListener('play', () => { st.classList.add('playing'); document.body.classList.add('vplay'); });
  v.addEventListener('pause', () => { st.classList.remove('playing'); document.body.classList.remove('vplay'); });
- v.addEventListener('ended', () => { if (k + 1 < EPS.length) go(k + 1); else feed.querySelector('.fin-s')?.scrollIntoView({behavior: 'smooth'}); });
+ v.addEventListener('ended', () => { if (!auto) return; if (k + 1 < EPS.length) go(k + 1); else feed.querySelector('.fin-s')?.scrollIntoView({behavior: 'smooth'}); });
 }
 function go(k){ if (k >= EPS.length){ feed.querySelector('.fin-s')?.scrollIntoView({behavior: 'smooth'}); return; } k = Math.max(0, k); slide(k).scrollIntoView({behavior: 'smooth'}); }
+function syncAuto(){ feed.querySelectorAll('.autob').forEach(b => { b.setAttribute('aria-pressed', auto); b.innerHTML = (auto ? I.auto : I.autoOff) + `<span>${auto ? 'Auto next on' : 'Auto next off'}</span>`; }); }
 function syncSound(){ feed.querySelectorAll('.snd').forEach(b => b.innerHTML = (muted ? I.mute : I.snd) + '<span>Sound</span>'); }
 const mmss = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
 function paint(st, v){
@@ -277,6 +282,7 @@ feed.addEventListener('click', ev => {
  if (k !== cur) return;
  if (ev.target.closest('.bar')) return;
  if (ev.target.closest('.tap')) return tapAt(ev);
+ if (ev.target.closest('.autob')){ auto = !auto; try { localStorage.setItem('wotw.autonext', auto ? '1' : '0'); } catch(e){} syncAuto(); toast(auto ? 'Auto next is on: the next episode starts when one ends.' : 'Auto next is off: each episode stops at the end. Swipe up for the next.'); return; }
  if (ev.target.closest('.snd')){ muted = !muted; const v = slide(cur).querySelector('video'); if (v) v.muted = muted; unlocked = true; syncSound(); if (v && v.paused) v.play().catch(()=>{}); return; }
  if (ev.target.closest('.fsb')) return bigScreen();
  const d = ev.target.closest('.dlb'); if (d) return download(k, d);
