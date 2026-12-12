@@ -370,5 +370,19 @@
   "season": 3,
   "page": "season.html?series=science&s=3",
   "video": "wos29.mp4"
+ },
+ {
+  "id": "wos30",
+  "n": 10,
+  "title": "Your Stars Today",
+  "len": "2:57",
+  "src": "season.html?series=science&s=3#wos30",
+  "poster": "img/science/ep30.webp",
+  "blurb": "Pappu plans his whole day by the newspaper horoscope. Tara runs a famous 1949 experiment on the whole gully: everyone gets a \"personal\" reading and says it's spot on, until she shows they all got the same one. The Season 3 finale.",
+  "nugget": "If it fits everyone, it tells you nothing.",
+  "source": "Bertram Forer's 1949 experiment and the Barnum (Forer) effect; Shawn Carlson's double-blind astrology test (Nature, 1985)",
+  "season": 3,
+  "page": "season.html?series=science&s=3",
+  "video": "wos30.mp4"
  }
 ]
