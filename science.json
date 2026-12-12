@@ -288,6 +288,20 @@
   "video": "wos23.mp4"
  },
  {
+  "id": "wos24",
+  "n": 4,
+  "title": "When the Earth Shook",
+  "len": "2:26",
+  "src": "season.html?series=science&s=3#wos24",
+  "poster": "img/science/ep24.webp",
+  "blurb": "A small tremor rattles the steel plates in Pappu's shop and he blames an angry serpent. Dadi says it's a story. Tara pulls out a map of the Himalayas and a plate of biscuits.",
+  "nugget": "Big events have big, measurable causes.",
+  "source": "Plate tectonics; the Indian plate moves north about 4-5 cm a year, building the Himalayas; seismographs; Drop, Cover, Hold On (NDMA)",
+  "season": 3,
+  "page": "season.html?series=science&s=3",
+  "video": "wos24.mp4"
+ },
+ {
   "id": "wos25",
   "n": 5,
   "title": "Lightning Never Strikes Twice",
