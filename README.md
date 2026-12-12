@@ -53,4 +53,4 @@ The videos are not in this repository. `config.js` decides where they come from:
 - `api/paywall.js` reads the flags (public) and saves them (Supabase admins only, from `admin.html`).
 - Supabase project `uunbndrocnohsicgiqdm`: table `profiles` (one row per signed-in viewer: `is_admin`, `membership_status`, `member_until`, payment provider ids), table `paywall` (per-episode `video_locked`, `audio_locked`), functions `is_member()`, `is_admin()`, `get_paywall()`, `set_paywall()`, `my_account()`.
 - `isMember()` in `lib/shared.js` is the single subscriber check. It asks Supabase `is_member()`: an active membership (or admin). When Razorpay/Stripe is added, its webhook only needs to set `membership_status = 'active'` and `member_until` on the viewer's profile.
-- Environment variables on Vercel: `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`. `UPLOAD_KEY` only while loading files (`api/upload-url.js`).
+- Environment variables on Vercel: `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`.
