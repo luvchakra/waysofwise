@@ -162,6 +162,20 @@
   "video": "wos13.mp4"
  },
  {
+  "id": "wos14",
+  "n": 4,
+  "title": "Dahi-Cheeni Before the Exam",
+  "len": "2:25",
+  "src": "season.html?series=science&s=2#wos14",
+  "poster": "img/science/ep14.webp",
+  "blurb": "Tara's maths olympiad is tomorrow and Pappu buys five kilos of curd. Tara wants to know which part actually helps: the dahi, the cheeni, or the studying.",
+  "nugget": "A ritual can calm you. Only practice can teach you.",
+  "source": "Pre-performance rituals reduce anxiety (Brooks et al., 2016); glucose as quick brain fuel; the testing effect and spaced practice",
+  "season": 2,
+  "page": "season.html?series=science&s=2",
+  "video": "wos14.mp4"
+ },
+ {
   "id": "wos15",
   "n": 5,
   "title": "Who's Remembering Pappu?",
