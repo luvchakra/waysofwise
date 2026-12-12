@@ -302,6 +302,20 @@
   "video": "wos25.mp4"
  },
  {
+  "id": "wos26",
+  "n": 6,
+  "title": "Fish, Milk and Mean Words",
+  "len": "2:19",
+  "src": "season.html?series=science&s=3#wos26",
+  "poster": "img/science/ep26.webp",
+  "blurb": "Tara's new classmate Meher has white patches on her hands, and an aunty at a wedding refuses to sit next to her. Meanwhile Pappu panics over fish curry and a glass of lassi.",
+  "nugget": "A myth that blames people hurts real people.",
+  "source": "Vitiligo is an autoimmune condition affecting about 0.5-2% of people; not contagious and not caused by food combinations; World Vitiligo Day, 25 June",
+  "season": 3,
+  "page": "season.html?series=science&s=3",
+  "video": "wos26.mp4"
+ },
+ {
   "id": "wos27",
   "n": 7,
   "title": "Crack! Pop! Arthritis?",
