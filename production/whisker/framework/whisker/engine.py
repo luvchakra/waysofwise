@@ -38,8 +38,29 @@ CAST = {
 }
 
 # Instagram Reels safe zone (1080x1920): keep text clear of top bar, right-hand buttons
-# and the bottom caption/username area.
-SAFE = dict(top=260, bottom=1480, left=70, right=930)
+# and the bottom caption/username area. The margins are shared by every series in production/safe-zones.json
+# (see production/CAPTIONS.md and production/whisker/SAFE-ZONES.md); the numbers here are never looser than it.
+SAFE = dict(top=270, bottom=1248, left=70, right=930)
+CAP_TOP_Y = 330          # baseline of the first caption line in 'top' mode: cap height starts ~15%, as in all 48 episodes
+CAP_MAX_LINES = 4        # Whisker exception (shared rule is 2); longer lines shrink the font instead of growing down
+CAP_MIN_SIZE = 40
+
+
+def _load_safe():
+    import json
+    here = os.path.dirname(os.path.abspath(__file__))
+    for up in range(2, 6):   # framework/whisker -> production/
+        f = os.path.join(here, *(['..'] * up), 'safe-zones.json')
+        if os.path.exists(f):
+            z = json.load(open(f))['instagram_reels']; W, H = 1080, 1920
+            SAFE['top'] = max(SAFE['top'], round(z['top'] * H))
+            SAFE['left'] = max(SAFE['left'], round(z['left'] * W))
+            SAFE['right'] = min(SAFE['right'], round((1 - z['right']) * W))
+            SAFE['bottom'] = min(SAFE['bottom'], round((1 - z.get('bottom_soft', z['bottom'])) * H))
+            return f
+
+
+_load_safe()
 
 
 def ease(a, b, t0=None, t1=None):
@@ -357,6 +378,17 @@ def _wrap(ctx, text, maxw):
     return lines
 
 
+def caption_size(ctx, text, italic=False, size=48):
+    """Caption font size: 48 px, shrunk (not below CAP_MIN_SIZE) until the text fits in CAP_MAX_LINES lines."""
+    slant = cairo.FONT_SLANT_ITALIC if italic else cairo.FONT_SLANT_NORMAL
+    while size > CAP_MIN_SIZE:
+        ctx.select_font_face('Inter', slant, cairo.FONT_WEIGHT_BOLD); ctx.set_font_size(size)
+        if len(_wrap(ctx, text, SAFE['right'] - SAFE['left'])) <= CAP_MAX_LINES:
+            break
+        size -= 2
+    return size
+
+
 def text_block(ctx, text, font, size, y, color, alpha=1.0, maxw=None, weight=cairo.FONT_WEIGHT_NORMAL,
                slant=cairo.FONT_SLANT_NORMAL, outline=8, lh=1.25, anchor='top', cx=None):
     if alpha <= 0.01 or not text:
@@ -451,8 +483,9 @@ def overlays(ctx, ep, s, tl):
         if -0.1 < t0 < l['dur'] + 0.25:
             a = smooth((t0 + 0.1) / 0.15) * (1 - smooth((t0 - l['dur']) / 0.25))
             pos = s.sub or ep.sub
-            y = SAFE['top'] + 70 if pos == 'top' else SAFE['bottom'] - 60
-            text_block(ctx, l['text'], 'Inter', 48, y, CAST[l['spk']]['sub'], a, weight=cairo.FONT_WEIGHT_BOLD,
+            y = CAP_TOP_Y if pos == 'top' else SAFE['bottom'] - 20
+            size = caption_size(ctx, l['text'], l['spk'] == 'narrator')
+            text_block(ctx, l['text'], 'Inter', size, y, CAST[l['spk']]['sub'], a, weight=cairo.FONT_WEIGHT_BOLD,
                        outline=9, lh=1.28, anchor='top' if pos == 'top' else 'bottom',
                        slant=cairo.FONT_SLANT_ITALIC if l['spk'] == 'narrator' else cairo.FONT_SLANT_NORMAL)
 
