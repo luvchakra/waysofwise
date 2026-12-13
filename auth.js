@@ -56,6 +56,8 @@
   async function google(){ const sb = await need(); const {error} = await sb.auth.signInWithOAuth({provider: 'google', options: {redirectTo: BACK(), queryParams: {prompt: 'select_account'}}}); if (error) throw error; }
   async function resetPassword(email){ const sb = await need(); const {error} = await sb.auth.resetPasswordForEmail(email, {redirectTo: BACK()}); if (error) throw error; }
   async function setPassword(password){ const sb = await need(); const {error} = await sb.auth.updateUser({password}); if (error) throw error; }
+  /* Profile picture: one of the preset animals in img/avatars/ (kept in the account's user metadata, so it follows the viewer to every device) */
+  async function setAvatar(id){ if (!/^[a-z]{2,16}$/.test(id)) throw new Error('bad avatar'); const sb = await need(); const {error} = await sb.auth.updateUser({data: {avatar: id}}); if (error) throw error; }
   async function user(){ const sb = await client(); if (!sb) return null; try { const {data} = await sb.auth.getSession(); return (data && data.session && data.session.user) || null; } catch(e){ return null; } }
   /* Which sign-in ways are on. Public endpoint; kept for the visit so the Google button never shows when Google is off. */
   let SET = null;
@@ -69,5 +71,5 @@
   async function onChange(f){ const sb = await client(); if (sb) sb.auth.onAuthStateChange(f); }
   // pages that already loaded the library (account, admin) start the client now so an emailed sign-in link is picked up
   if (window.supabase) client();
-  window.WOTW_AUTH = {client, token, account, signIn, signUp, logIn, google, resetPassword, setPassword, user, settings, signOut, onChange};
+  window.WOTW_AUTH = {client, token, account, signIn, signUp, logIn, google, resetPassword, setPassword, user, settings, setAvatar, signOut, onChange};
 })();

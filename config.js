@@ -35,11 +35,16 @@ window.WOTW = {
   } catch(e){}
   function session(){ try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); return s && s.refresh_token ? s : null; } catch(e){ return null; } }
   C.session = session;
+  C.AVATARS = ['whisker', 'tiger', 'kaalu', 'owl', 'elephant', 'monkey', 'panda', 'bunny', 'fox', 'frog', 'lion', 'puppy'];   // img/avatars/<id>.svg
+  C.avatarSrc = function(id){ return C.AVATARS.indexOf(id) >= 0 ? '/img/avatars/' + id + '.svg' : ''; };
+  C.paintIcon = function(){ paintIcon(); };
   function paintIcon(){
     var s = session(), u = s && s.user, a = document.querySelectorAll('a.icon[href$="/account"]');
     if (!s || !a.length) return;
     var md = (u && u.user_metadata) || {}, nm = md.display_name || md.given_name || md.full_name || (u && u.email) || '?';
+    var av = C.avatarSrc(md.avatar);
     for (var i = 0; i < a.length; i++){
+      if (av){ a[i].innerHTML = '<img src="' + av + '" alt="" width="34" height="34" style="width:34px;height:34px;border-radius:50%;display:block">'; a[i].setAttribute('aria-label', 'Your account (signed in)'); continue; }
       a[i].innerHTML = '<span style="width:32px;height:32px;border-radius:50%;background:#ffd166;color:#3a2400;display:grid;place-items:center;font:800 16px/1 \'Baloo 2\',Inter,sans-serif">' + String(nm).trim().charAt(0).toUpperCase().replace(/[<&>"']/g, '?') + '</span>';
       a[i].setAttribute('aria-label', 'Your account (signed in)');
     }
