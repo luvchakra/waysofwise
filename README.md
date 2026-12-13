@@ -59,7 +59,8 @@ The videos are not in this repository. `config.js` decides where they come from:
 ## Paywall, sign-in and members
 
 - Viewers sign in on `account.html` with an emailed link (Supabase Auth). `auth.js` holds the session and sends its token to the API.
-- `api/video.js` gives each episode a short-lived signed R2 link (`<id>.mp4` or `<id>.m4a`), or 402 when that part is for members.
+- Signed-out visitors get only the landing page (`index.html` shows it when this browser holds no sign-in) and can't play anything. `gate.js data-guard` sends them from the series, episode and library pages back to it, remembering the page; a shared `/e/<id>` link keeps its preview and works the same way, and signing in on `account.html` goes straight back to the remembered episode.
+- `api/video.js` gives each episode a short-lived signed R2 link (`<id>.mp4` or `<id>.m4a`), 401 when the viewer is not signed in (token checked against Supabase's JWT keys, or `/auth/v1/user`), or 402 when that part is for members.
 - `api/paywall.js` reads the flags (public) and saves them (Supabase admins only, from `admin.html`).
 - Supabase project `uunbndrocnohsicgiqdm`: table `profiles` (one row per signed-in viewer: `is_admin`, `membership_status`, `member_until`, payment provider ids), table `paywall` (per-episode `video_locked`, `audio_locked`), functions `is_member()`, `is_admin()`, `get_paywall()`, `set_paywall()`, `my_account()`.
 - `isMember()` in `lib/shared.js` is the single subscriber check. It asks Supabase `is_member()`: an active membership (or admin). When Razorpay/Stripe is added, its webhook only needs to set `membership_status = 'active'` and `member_until` on the viewer's profile.
