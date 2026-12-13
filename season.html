@@ -142,13 +142,26 @@ body.vplay header.top .pg,body.vplay header.top .seas{opacity:0;visibility:hidde
 body.fs header.top,body.fs .rail,body.fs .meta,body.fs .ctl,body.fs .shade,body.fs .big,body.fs .hint{transition:opacity .9s ease,visibility .9s}
 body.fs.calm header.top,body.fs.calm .rail,body.fs.calm .meta,body.fs.calm .ctl,body.fs.calm .shade,body.fs.calm .big,body.fs.calm .hint,body.fs.calm .clock{opacity:0!important;visibility:hidden;pointer-events:none!important}
 body.fs.calm,body.fs.calm .tap{cursor:none}
+
+/* top bar: back to the series page, the series name with its season chips (one swipeable row), and the episode list */
+.top>div{gap:10px;align-items:flex-start!important;padding:calc(10px + env(safe-area-inset-top)) 10px 10px!important;background:linear-gradient(180deg,rgba(10,4,10,.55),transparent)}
+.top .ttl{flex:1;gap:8px!important;overflow:hidden;padding-top:4px!important}
+.top h1{font-size:19px!important;line-height:1.15!important;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.seas{overflow-x:auto;scrollbar-width:none;max-width:100%;flex-wrap:nowrap}
+.seas::-webkit-scrollbar{display:none}
+.seas a,.seas button{flex:none;white-space:nowrap;padding:7px 12px!important;border-radius:8px!important}
+.seas button[aria-pressed=true]{background:var(--ink)!important;color:var(--bg)!important}
+a.act{text-decoration:none;pointer-events:auto;flex:none}
+.top .act{width:44px;height:44px}
+header.top .bk{transition:opacity .3s,visibility .3s}
+body.vplay header.top .bk{opacity:0;visibility:hidden;pointer-events:none}
 </style>
 <script src="config.js"></script>
 <script src="auth.js"></script>
 <script src="progress.js"></script>
 </head>
 <body>
-<header class="top"><div><div class="ttl"><span><h1>The Ways of Whisker</h1><a class="pg pg0" href="index.html">&#8962; The Ways of the Wise</a><a class="pg" href="library.html">Your library</a><a class="pg" href="account.html">Account</a></span><nav class="seas" id="seas" aria-label="Seasons"></nav></div>
+<header class="top"><div><a class="act bk" id="bk" href="whisker.html" aria-label="Back to the series"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a><div class="ttl"><h1>The Ways of Whisker</h1><nav class="seas" id="seas" aria-label="Seasons"></nav></div>
  <button class="act" id="list" aria-label="All episodes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="4" width="6" height="7" rx="1"/><rect x="14" y="4" width="6" height="7" rx="1"/><rect x="4" y="14" width="6" height="7" rx="1"/><rect x="14" y="14" width="6" height="7" rx="1"/></svg></button></div></header>
 <main class="feed" id="feed"><div class="empty">Loading episodes…</div></main>
 <div class="hint" id="hint">Swipe up for the next episode · double-tap the sides to skip 10 s</div>
@@ -207,6 +220,7 @@ async function videoUrl(e, kind){
 }
 document.title = `${SHOW} · Season ${HERE}`;
 document.querySelector('header.top h1').textContent = SHOW;
+document.getElementById('bk').href = (SCIENCE ? 'science' : VEDAS ? 'vedas' : 'whisker') + '.html#s' + HERE;
 const PER = 12, seasonOf = e => VEDAS ? (e.season || 1) : Math.ceil(e.n / PER), epIn = e => VEDAS ? e.n : e.n - (seasonOf(e) - 1) * PER;
 let ALL = [], EPS = [], SEASON = HERE, io = null, cur = -1, muted = false, unlocked = false, DL = null, tt;
 const toast = t => { toastEl.textContent = t; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('on'), 3200); };

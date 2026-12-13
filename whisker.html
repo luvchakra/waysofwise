@@ -15,61 +15,76 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Kalam:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script src="config.js"></script>
+<script src="auth.js"></script>
+<script src="progress.js"></script>
+<script src="browse.js"></script>
 <style>
-/* VOICE: warm storybook, same dusk palette as the feeds
-   IDEA: a shelf of season boxes, like Grandpa's trunk of labelled bundles
-   PICTURE: each released season shows its poster; planned seasons are quiet outlines
-   COLOUR and TYPE: dusk plum ground, saffron accent; Yatra One titles, Kalam lines, Inter UI
-   LAYOUT: header, then a grid of season cards; each opens that season's own page */
-:root{color-scheme:dark;--bg:#170f19;--ink:#f6eadb;--mute:#c7b3a8;--acc:#f29a2e;--card:#2a1d2c}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
-body{background:radial-gradient(120% 70% at 50% 0%,#3a2440 0%,var(--bg) 70%) fixed;min-height:100dvh}
-main{max-width:1100px;margin:auto;padding:clamp(24px,5vh,56px) 18px 48px}
-nav.top{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-nav.top a{padding:6px 12px;border-radius:99px;background:rgba(20,10,18,.6);color:var(--acc);font-weight:600;font-size:14px;text-decoration:none}
-nav.top a:hover,nav.top a:focus-visible{background:var(--acc);color:#2b1a1e;outline:none}
-h1{font:400 clamp(34px,6vw,52px)/1.05 'Yatra One',serif;margin:0 0 8px;text-wrap:balance}
-header p{margin:0 0 26px;font:700 clamp(17px,2.2vw,20px)/1.35 Kalam,cursive;color:#ffe6c0}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px}
-.s{display:grid;grid-template-columns:38% 1fr;gap:14px;padding:14px;border-radius:18px;background:var(--card);box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.s.soon{background:transparent;border:1.5px dashed #5a4558;box-shadow:none;grid-template-columns:1fr}
-.poster{aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#000;display:block}
-.poster img{width:100%;height:100%;object-fit:cover;display:block}
-.s small{display:block;color:var(--acc);font-weight:700;font-size:13px}
-.s h2{font:400 24px/1.15 'Yatra One',serif;margin:4px 0 6px;text-wrap:balance}
-.s p{margin:0 0 10px;color:var(--mute);font-size:14px}
-.s ol{margin:0 0 12px;padding-left:20px;font-size:14px}
-.s ol a{color:var(--ink)}
-.go{display:inline-block;padding:9px 16px;border-radius:99px;background:var(--acc);color:#2b1a1e;font-weight:700;font-size:14px;text-decoration:none}
-.go:hover,.go:focus-visible{outline:3px solid #fff}
-.empty{color:var(--mute)}
+/* Series page: a channel-style header, sticky season chips, then each season as a grid of episode cards */
+.hero{position:relative;overflow:hidden;padding:22px var(--pad) 16px}
+.hero .bg{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(28px) saturate(1.2);opacity:.35;z-index:-1}
+.hero::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,var(--bg))}
+.hero .in{display:flex;gap:16px;align-items:center}
+.hero .av{flex:none;width:84px;height:84px;border-radius:50%;overflow:hidden;background:var(--card);box-shadow:0 0 0 3px rgba(242,154,46,.6)}
+.hero .av img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.hero h1{margin:0;font:400 clamp(26px,6.5vw,44px)/1.08 'Yatra One',serif;text-wrap:balance}
+.hero .ct{margin:4px 0 0;color:var(--mute);font-size:14px}
+.hero .line{margin:12px 0 14px;font:700 17px/1.35 Kalam,cursive;color:#ffe6c0;max-width:640px}
+.hero .acts{display:flex;gap:8px;flex-wrap:wrap}
+.sea{scroll-margin-top:calc(var(--bar) + 64px);margin-top:18px}
+.sea h2{margin:0 var(--pad) 2px;font:700 18px/1.25 Inter,sans-serif}
+.sea h2 span{display:block;color:var(--acc);font:700 12px/1.4 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.sea>p{margin:0 var(--pad) 12px;color:var(--mute);font-size:13.5px}
+.later{margin:28px var(--pad) 0}
+.later>h2{margin:0 0 8px;font:700 18px/1.25 Inter,sans-serif}
+.soon{padding:12px 0;border-top:1px solid var(--line);scroll-margin-top:calc(var(--bar) + 64px)}
+.soon span{color:var(--mute);font:700 12px/1.4 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.soon h3{margin:2px 0 0;font:600 16px/1.3 Inter,sans-serif}
+.soon ol{margin:8px 0 0;padding-left:20px;color:var(--mute);font-size:14px;columns:2 200px}
 </style>
 </head>
 <body>
-<main>
- <nav class="top"><a href="index.html">&#8962; The Ways of the Wise</a><a href="vedas.html">The Way of Vedas &rarr;</a><a href="science.html">The Ways of Science &rarr;</a></nav>
- <header><h1>The Ways of Whisker</h1><p>Whisker and Tiger, season by season. Each season opens on its own page.</p></header>
- <div class="grid" id="grid"><p class="empty">Loading seasons…</p></div>
+<header class="appbar"><a class="back" href="index.html" aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a class="brand" href="index.html" aria-label="The Ways of the Wise, home"><i>W</i><span>The Ways of the Wise</span></a><nav class="toplinks" aria-label="Site"><a href="index.html">Home</a><a href="whisker.html" aria-current="page">Whisker</a><a href="vedas.html">Vedas</a><a href="science.html">Science</a><a href="library.html">Library</a></nav><a class="icon" href="account.html" aria-label="Account"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a></header>
+<main class="page">
+ <section class="hero"><img class="bg" id="bg" alt="" src="img/ep01.webp"><div class="in"><span class="av"><img src="img/ep01.webp" alt=""></span><div><h1>The Ways of Whisker</h1><p class="ct" id="ct">&nbsp;</p></div></div>
+  <p class="line">Whisker, a calm alley cat who lives by the Tao, and Tiger, the young cat who learns from him. Two-minute stories, one small lesson each.</p><div class="acts"><a class="btn acc" id="play" href="#">&#9654; <span id="playt">Play</span></a></div></section>
+ <nav class="chips stick" id="chips" aria-label="Seasons"></nav>
+ <div id="list"><p class="empty">Loading episodes…</p></div>
 </main>
+<nav class="tabbar" aria-label="Site"><a href="index.html"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="whisker.html" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l4 4h8l4-4v9a8 7 0 01-16 0z"/><circle cx="9" cy="12.5" r="1" fill="currentColor"/><circle cx="15" cy="12.5" r="1" fill="currentColor"/></svg><span>Whisker</span></a><a href="vedas.html"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1 6.5-1 9 1 2.5-2 6-2 9-1v13c-3-1-6.5-1-9 1-2.5-2-6-2-9-1z"/><path d="M12 6.5v13"/></svg><span>Vedas</span></a><a href="science.html"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.4 9.3A1.8 1.8 0 006.2 21h11.6a1.8 1.8 0 001.6-2.7L14 9V3"/><path d="M7.5 15h9"/></svg><span>Science</span></a><a href="library.html"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M20 7v10"/><path d="M8 9.5l4.5 2.5L8 14.5z" fill="currentColor"/></svg><span>Library</span></a></nav>
 <script>
 {
+const KEY = 'whisker';
 const SEASONS = [
  {n: 1, theme: 'The Mud Settles: first lessons of the alley', eps: 12},
  {n: 2, theme: 'Storms and Roots: courage, letting go and healing', eps: 12},
  {n: 3, theme: 'The Quiet Heart: empathy, faith and simple joys', eps: 12},
  {n: 4, theme: 'Soft and Strong: yielding, habits and few words', eps: 12},
  {n: 5, theme: 'New stories from the alley', eps: 12}];
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const grid = document.getElementById('grid');
-fetch('episodes.json').then(r => r.json()).then(list => {
- grid.innerHTML = SEASONS.map(s => {
-  const eps = list.filter(e => e && (e.season || 1) === s.n).sort((a, b) => a.n - b.n), page = 'season.html?s=' + s.n;
-  if (!eps.length || !page) return `<section class="s soon"><div><small>Season ${s.n} · ${s.eps} episodes planned</small><h2>${esc(s.theme)}</h2><p>Coming soon</p></div></section>`;
-  return `<section class="s"><a class="poster" href="${esc(page)}"><img src="${esc(eps[0].poster)}" alt="" loading="lazy"></a><div><small>Season ${s.n} · ${eps.length} of ${s.eps} episodes</small><h2>${esc(s.theme)}</h2>
-   <ol>${eps.map(e => `<li><a href="${esc(page + '#' + e.id)}">${esc(e.title)}</a></li>`).join('')}</ol><a class="go" href="${esc(page)}">Watch Season ${s.n} &rarr;</a></div></section>`;
- }).join('');
-}).catch(() => { grid.innerHTML = '<p class="empty">Could not load the seasons. Reload the page.</p>'; });
+const B = window.WOTW_BROWSE, P = window.WOTW_PROG, esc = B.esc, $ = id => document.getElementById(id);
+B.load(KEY).then(l => {
+ if (!l.length){ $('list').innerHTML = '<p class="empty">Could not load the episodes. Reload the page.</p>'; return; }
+ const by = n => l.filter(e => e.s === n), live = SEASONS.filter(s => by(s.n).length);
+ $('ct').textContent = `${l.length} episodes · ${live.length} season${live.length > 1 ? 's' : ''} out · ${SEASONS.length - live.length} on the way`;
+ $('chips').innerHTML = SEASONS.map(s => `<a href="#s${s.n}" class="${by(s.n).length ? '' : 'off'}">Season ${s.n}</a>`).join('');
+ const soon = SEASONS.filter(s => !by(s.n).length);
+ $('list').innerHTML = live.map(s => {
+  const eps = by(s.n);
+  return `<section class="sea" id="s${s.n}"><h2><span>Season ${s.n}</span>${esc(s.theme)}</h2><p>${eps.length} of ${s.eps} episodes</p><div class="grid">${eps.map(e => B.card(e, `Episode ${e.ep}`)).join('')}</div></section>`;
+ }).join('') + (soon.length ? `<section class="later"><h2>On the way</h2>${soon.map(s => `<div class="soon" id="s${s.n}"><span>Season ${s.n} · ${s.eps} episodes planned</span><h3>${esc(s.theme)}</h3>${s.plan ? `<ol>${s.plan.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}</div>`).join('')}</section>` : '');
+ /* Play: the episode this viewer is part-way through, else the first one not finished */
+ const g = id => P && P.get(id), mid = l.find(e => g(e.id) && !g(e.id).c && g(e.id).p > 5), next = mid || l.find(e => !(g(e.id) && g(e.id).c)) || l[0];
+ const pl = $('play'); pl.href = next.url; if (/^https:/.test(next.url)){ pl.target = '_blank'; pl.rel = 'noopener'; }
+ $('playt').textContent = mid ? `Resume S${next.s} E${next.ep}` : next === l[0] ? 'Play from the start' : `Play S${next.s} E${next.ep}`;
+ /* highlight the chip of the season in view */
+ const chips = [...$('chips').children];
+ if ('IntersectionObserver' in window){
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting){ chips.forEach(c => c.toggleAttribute('aria-current', c.getAttribute('href') === '#' + en.target.id)); const c = chips.find(c => c.hasAttribute('aria-current')); c && c.scrollIntoView({block: 'nearest', inline: 'nearest'}); } }), {rootMargin: '-45% 0px -50% 0px'});
+  document.querySelectorAll('.sea,.soon').forEach(s => io.observe(s));
+ }
+ if (location.hash) document.querySelector(location.hash.replace(/[^#a-z0-9]/gi, ''))?.scrollIntoView();
+});
 }
 </script>
 </body>
