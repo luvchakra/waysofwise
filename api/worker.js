@@ -1,7 +1,7 @@
 /* /api/worker  (Claude's cloud sessions; token in header X-Worker-Token or ?t=, checked against the hash in worker_access)
    presign: POST {op: 'presign', method: 'GET'|'PUT', keys: [...]}  or  GET ?op=presign&method=PUT&keys=a,b
             -> {urls: [...]}  short-lived R2 links (1 hour), so media can be uploaded or fetched from a session
-            without a temporary deployment.
+            without a temporary deployment. Add compact=1 for {base, query, sigs: [[date, signature], ...]}.
    dub:     POST {op: 'dub', job, n, voice}  or  GET ?op=dub&job=&n=&voice=  -> same answer as /api/dub
             (makes one line with the saved Sarvam key).
    GET is there because Claude's sessions can only reach the site through a fetch tool that sends plain GETs.
@@ -23,5 +23,10 @@ module.exports = async (req, res) => {
   const keys = (Array.isArray(b.keys) ? b.keys : String(b.keys || '').split(',')).filter(Boolean).slice(0, 200);
   if (!keys.length || !keys.every(okKey)) return res.status(400).json({error: 'bad keys'});
   const E = process.env;
-  return res.status(200).json({urls: keys.map(key => presign({accountId: E.R2_ACCOUNT_ID, accessKeyId: E.R2_ACCESS_KEY_ID, secret: E.R2_SECRET_ACCESS_KEY, bucket: E.R2_BUCKET, key, expires: 3600, method}))});
+  const urls = keys.map(key => presign({accountId: E.R2_ACCOUNT_ID, accessKeyId: E.R2_ACCESS_KEY_ID, secret: E.R2_SECRET_ACCESS_KEY, bucket: E.R2_BUCKET, key, expires: 3600, method}));
+  // compact=1: the shared part of the link once, then only [date, signature] per key, so a session can sign
+  // hundreds of files without reading hundreds of full links.
+  if (b.compact){ const u = new URL(urls[0]); u.searchParams.delete('X-Amz-Date'); u.searchParams.delete('X-Amz-Signature'); u.pathname = u.pathname.slice(0, u.pathname.length - keys[0].length);
+    return res.status(200).json({base: u.origin + u.pathname, query: u.search.slice(1), sigs: urls.map(x => { const q = new URL(x).searchParams; return [q.get('X-Amz-Date'), q.get('X-Amz-Signature')]; })}); }
+  return res.status(200).json({urls});
 };
