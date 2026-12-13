@@ -10,7 +10,7 @@
    On account.html (load it after auth.js) a fresh sign-in goes on to the remembered page. */
 (function(){
   var C = window.WOTW || {}, ref = (C.SUPABASE_URL || '').replace(/^https:\/\//, '').split('.')[0], NK = 'wotw.next', HOUR = 36e5;
-  var signed = false; try { signed = !!localStorage.getItem('sb-' + ref + '-auth-token'); } catch(e){}
+  var signed = false; try { signed = C.session ? !!C.session() : !!localStorage.getItem('sb-' + ref + '-auth-token'); } catch(e){}
   function setNext(u){ try { if (/^\/(?!\/)/.test(u)) localStorage.setItem(NK, JSON.stringify({u: u, t: Date.now()})); } catch(e){} }
   function pending(){ try { var x = JSON.parse(localStorage.getItem(NK) || 'null'); return x && x.u && Date.now() - x.t < HOUR ? x.u : ''; } catch(e){ return ''; } }
   function goNext(){ var u = pending(); if (!u) return false; try { localStorage.removeItem(NK); } catch(e){} location.replace(u); return true; }
