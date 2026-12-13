@@ -4,32 +4,63 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your account · The Ways of the Wise</title>
-<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Yatra+One&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <style>
-:root{color-scheme:dark;--bg:#170f19;--ink:#f6eadb;--mute:#c7b3a8;--acc:#f29a2e;--card:#2a1d2c}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
-main{max-width:560px;margin:auto;padding:20px 18px 40px}
-h1{font:400 clamp(30px,6vw,42px)/1.1 'Yatra One',serif;margin:0 0 8px}
-p{color:var(--mute)}a{color:var(--acc)}
-.card{background:var(--card);border-radius:16px;padding:18px;margin:18px 0}
-form{display:flex;flex-wrap:wrap;gap:10px}
-input{flex:1 1 240px;font:16px Inter,sans-serif;padding:11px 12px;border-radius:10px;border:1.5px solid #5a4558;background:#1d1420;color:var(--ink)}
-button{font:700 15px Inter,sans-serif;padding:11px 18px;border-radius:99px;border:0;background:var(--acc);color:#2b1a1e;cursor:pointer;min-height:44px}
-button.ghost{background:transparent;color:var(--ink);border:1.5px solid #5a4558}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.msg{min-height:1.5em}.msg.err{color:#ff9aa8}
-a.btn{display:inline-block;font:700 15px Inter,sans-serif;padding:11px 18px;border-radius:99px;background:var(--acc);color:#2b1a1e;text-decoration:none}
+/* Account: the viewer's own, private profile. A bright profile card with an inline name editor,
+   colourful stat tiles, big shortcut tiles (Library, Admin portal for admins), sign out at the bottom. */
+body{background:radial-gradient(90% 45% at 0% 0%,rgba(255,159,67,.18),transparent 60%),radial-gradient(80% 40% at 100% 10%,rgba(142,125,255,.2),transparent 60%),var(--bg) fixed}
+main{max-width:620px;margin:auto;padding:18px var(--pad) 40px}
+h1{margin:0 0 14px;font:800 clamp(28px,7vw,40px)/1.05 'Baloo 2',sans-serif}
 .mute{color:var(--mute)}
-.prof{display:flex;gap:14px;align-items:center;margin-bottom:14px}.prof b{font-size:20px}
-.av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--acc);color:#2b1a1e;display:grid;place-items:center;font:700 24px Inter,sans-serif}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:0 0 16px}
-.stats div{background:#1d1420;border-radius:12px;padding:10px 12px}.stats dt{font-size:13px;color:var(--mute)}.stats dd{margin:0;font-weight:700;font-size:18px}
-a.btn.adm{background:#6fbdb5}
-.pill{display:inline-block;padding:3px 10px;border-radius:99px;background:#3e2d40;font-size:14px;font-weight:600}
-.pill.on{background:#2f6b45}
-[hidden]{display:none!important}
+.msg{min-height:1.4em;margin:8px 0 0;font-size:14px;color:var(--mute)}.msg.err{color:#ff9aa8}
+input{width:100%;font:16px Inter,sans-serif;padding:12px 14px;border-radius:14px;border:2px solid rgba(255,255,255,.18);background:rgba(0,0,0,.25);color:#fff}
+input:focus{outline:none;border-color:#ffd166}
+.go{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border:0;border-radius:99px;background:#ffd166;color:#3a2400;font:800 17px/1 'Baloo 2',sans-serif;cursor:pointer;box-shadow:0 4px 0 #c99a2e;text-decoration:none}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 #c99a2e}
+/* signed out */
+.hello{border-radius:26px;padding:22px 18px;background:linear-gradient(140deg,#5b3fd6,#9b4fc9 60%,#d9578f);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.hello h2{margin:0 0 4px;font:800 26px/1.1 'Baloo 2',sans-serif}
+.hello p{margin:0 0 16px;color:#f3e6ff}
+.hello form{display:grid;gap:10px}
+/* profile card */
+.me{position:relative;border-radius:28px;padding:20px 18px 18px;background:linear-gradient(140deg,#f7882f,#ef5d8a 55%,#8e5cf0);box-shadow:0 14px 30px rgba(0,0,0,.35);overflow:hidden;isolation:isolate}
+.me::after{content:'';position:absolute;z-index:-1;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.12)}
+.top{display:flex;gap:14px;align-items:center}
+.av{flex:none;width:78px;height:78px;border-radius:50%;background:#fff;color:#ef5d8a;display:grid;place-items:center;font:800 38px/1 'Baloo 2',sans-serif;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.nm{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nm b{font:800 clamp(22px,6vw,30px)/1.1 'Baloo 2',sans-serif;color:#fff;word-break:break-word}
+.nm b.ph{opacity:.85;font-style:italic}
+.pen{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;display:grid;place-items:center;cursor:pointer}
+.pen:hover{background:rgba(255,255,255,.35)}
+.em{display:block;color:#fff3ea;font-size:14px;opacity:.9;word-break:break-all}
+.edit{display:flex;gap:8px;margin-top:14px}
+.edit input{flex:1}
+.edit .go{min-height:46px;padding:0 18px}
+.edit .x{flex:none;width:46px;border:0;border-radius:50%;background:rgba(255,255,255,.22);color:#fff;font-size:18px;cursor:pointer}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.95);color:#3a1d33;font:800 14px/1 Inter,sans-serif}
+.badge.adm{background:#2b1a1e;color:#ffd166}
+.badge.free{background:rgba(0,0,0,.25);color:#fff}
+.priv{margin:12px 0 0;font-size:13px;color:#fff3ea;opacity:.9}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0 0;padding:0}
+.stats div{--c:#f7882f;border-radius:20px;padding:14px;background:color-mix(in srgb,var(--c) 22%,var(--card));border:2px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.stats div:nth-child(2){--c:#8e7dff}.stats div:nth-child(3){--c:#22b8a9}.stats div:nth-child(4){--c:#ff6b8b}.stats div:nth-child(5){--c:#ffd166;grid-column:1/-1}
+.stats dt{font:700 13px/1.2 Inter,sans-serif;color:var(--mute)}
+.stats dd{margin:4px 0 0;font:800 30px/1 'Baloo 2',sans-serif;color:#fff}
+.stats dd small{font:700 13px Inter,sans-serif;color:var(--mute);margin-left:4px}
+/* shortcuts */
+.tiles{display:grid;gap:10px;margin-top:16px}
+.tile{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:22px;background:var(--card);color:var(--ink);text-decoration:none;border:2px solid rgba(255,255,255,.06)}
+.tile:hover{border-color:rgba(255,255,255,.2)}
+.tile i{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:#8e7dff;color:#fff;font-style:normal}
+.tile.adm i{background:#22b8a9}
+.tile b{display:block;font:800 19px/1.15 'Baloo 2',sans-serif}
+.tile small{display:block;color:var(--mute);font-size:13.5px;line-height:1.3}
+.tile .ar{margin-left:auto;color:var(--mute);font-size:22px}
+.out{display:block;margin:22px auto 0;min-height:46px;padding:0 22px;border-radius:99px;border:2px solid rgba(255,255,255,.18);background:transparent;color:var(--ink);font:700 15px Inter,sans-serif;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </style>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
@@ -40,23 +71,29 @@ a.btn.adm{background:#6fbdb5}
 <header class="appbar"><a class="brand" href="index.html" aria-label="The Ways of the Wise, home"><i>W</i><span>The Ways of the Wise</span></a><nav class="toplinks" aria-label="Site"><a href="index.html">Home</a><a href="whisker.html">Whisker</a><a href="vedas.html">Vedas</a><a href="science.html">Science</a><a href="library.html">Library</a></nav><a class="icon" href="account.html" aria-label="Account" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a></header>
 <main>
  <h1>Your account</h1>
- <p>Sign in to watch episodes marked for members.</p>
- <section class="card" id="out" hidden>
-  <form id="f"><input type="email" id="email" placeholder="you@example.com" autocomplete="email" aria-label="Email address" required><button>Email me a sign-in link</button></form>
-  <p class="msg" id="msg" role="status"></p>
+ <section class="hello" id="out" hidden>
+  <h2>Welcome!</h2>
+  <p>Sign in to keep your place in every story on all your devices, and to watch member episodes.</p>
+  <form id="f"><input type="email" id="email" placeholder="you@example.com" autocomplete="email" aria-label="Email address" required><button class="go">Email me a sign-in link</button></form>
+  <p class="msg" id="msg" role="status" style="color:#f3e6ff"></p>
  </section>
- <section class="card" id="in" hidden>
-  <div class="prof"><span class="av" id="av" aria-hidden="true"></span><div><b id="pname"></b><br><span class="mute" id="who"></span></div></div>
-  <dl class="stats"><div><dt>Member since</dt><dd id="joined">–</dd></div><div><dt>Episodes watched</dt><dd id="watched">–</dd></div><div><dt>Finished</dt><dd id="finished">–</dd></div><div><dt>Minutes watched</dt><dd id="minutes">–</dd></div><div><dt>Episodes shared</dt><dd id="shared">–</dd></div></dl>
-  <form id="nf"><input id="dn" maxlength="40" placeholder="Your name" aria-label="Your name" autocomplete="name"><button class="ghost">Save name</button></form>
-  <p class="msg" id="nmsg" role="status">Only you see your name and details. Episodes you share always come from The Ways of the Wise.</p>
-  <p>Membership: <span class="pill" id="mem"></span></p>
-  <p id="memnote"></p>
-  <p><a class="btn" href="library.html">Open your library</a> <span style="color:var(--mute)">history, resume points, shared with you</span></p>
-  <p id="adm" hidden><a class="btn adm" href="admin.html">Admin portal</a> <span class="mute">paywall settings for every episode</span></p>
-  <button class="ghost" id="out-b">Sign out</button>
- </section>
+ <div id="in" hidden>
+  <section class="me">
+   <div class="top"><span class="av" id="av" aria-hidden="true"></span><div><div class="nm"><b id="pname"></b><button class="pen" id="pen" type="button" aria-label="Edit your name"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div><span class="em" id="who"></span></div></div>
+   <form class="edit" id="nf" hidden><input id="dn" maxlength="40" placeholder="Your name" aria-label="Your name" autocomplete="name"><button class="go">Save</button><button class="x" type="button" id="nx" aria-label="Cancel">&#10005;</button></form>
+   <p class="msg" id="nmsg" role="status" hidden style="color:#fff"></p>
+   <div class="badges"><span class="badge" id="mem"></span><span class="badge free" id="memnote" hidden></span></div>
+   <p class="priv">Only you can see this page. Episodes you share always come from The Ways of the Wise.</p>
+  </section>
+  <dl class="stats"><div><dt>Episodes watched</dt><dd id="watched">–</dd></div><div><dt>Finished</dt><dd id="finished">–</dd></div><div><dt>Minutes watched</dt><dd id="minutes">–</dd></div><div><dt>Episodes shared</dt><dd id="shared">–</dd></div><div><dt>Member since</dt><dd id="joined">–</dd></div></dl>
+  <nav class="tiles" aria-label="Shortcuts">
+   <a class="tile" href="library.html"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M20 7v10"/><path d="M8 9.5l4.5 2.5L8 14.5z" fill="currentColor"/></svg></i><span><b>Your library</b><small>History, resume points and episodes shared with you</small></span><span class="ar">&rsaquo;</span></a>
+   <a class="tile adm" id="adm" href="admin.html" hidden><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i><span><b>Admin portal</b><small>Paywall settings for every episode</small></span><span class="ar">&rsaquo;</span></a>
+  </nav>
+  <button class="out" id="out-b" type="button">Sign out</button>
+ </div>
 </main>
+<nav class="tabbar" aria-label="Site"><a href="index.html"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="whisker.html"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l4 4h8l4-4v9a8 7 0 01-16 0z"/><circle cx="9" cy="12.5" r="1" fill="currentColor"/><circle cx="15" cy="12.5" r="1" fill="currentColor"/></svg><span>Whisker</span></a><a href="vedas.html"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1 6.5-1 9 1 2.5-2 6-2 9-1v13c-3-1-6.5-1-9 1-2.5-2-6-2-9-1z"/><path d="M12 6.5v13"/></svg><span>Vedas</span></a><a href="science.html"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.4 9.3A1.8 1.8 0 006.2 21h11.6a1.8 1.8 0 001.6-2.7L14 9V3"/><path d="M7.5 15h9"/></svg><span>Science</span></a><a href="library.html"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M20 7v10"/><path d="M8 9.5l4.5 2.5L8 14.5z" fill="currentColor"/></svg><span>Library</span></a></nav>
 <script>
 {
 const $ = id => document.getElementById(id), A = window.WOTW_AUTH;
@@ -67,16 +104,17 @@ async function show(){
  if (!a.signed_in) return;
  $('who').textContent = a.email || '';
  profile(a.email || '');
- const m = a.is_member; $('mem').textContent = a.is_admin ? 'Admin (all episodes open)' : m ? 'Active' : 'Not a member yet';
- $('mem').className = 'pill' + (m ? ' on' : '');
- $('memnote').textContent = m ? (a.member_until ? 'Open until ' + new Date(a.member_until).toLocaleDateString() + '.' : '') : 'Memberships open soon. Free episodes play for everyone.';
+ const m = a.is_member; $('mem').textContent = a.is_admin ? '\u2605 Admin \u00b7 every episode open' : m ? '\u2605 Member' : 'Free account';
+ $('mem').className = 'badge' + (a.is_admin ? ' adm' : '');
+ const note = m ? (a.member_until ? 'Open until ' + new Date(a.member_until).toLocaleDateString() : '') : 'Memberships open soon';
+ $('memnote').textContent = note; $('memnote').hidden = !note || a.is_admin;
  $('adm').hidden = !a.is_admin;
  // after signing in: send up any history from before, and record share links opened while signed out
  const P = window.WOTW_PROG;
  if (P){ P.flush(); P.claim(); }
 }
 /* the viewer's own profile: only they see it (my_profile() returns nothing about anyone else) */
-function paintName(name, email){ $('pname').textContent = name || 'Add your name'; $('av').textContent = ((name || email || '?').trim()[0] || '?').toUpperCase(); }
+function paintName(name, email){ $('pname').textContent = name || 'Add your name'; $('pname').className = name ? '' : 'ph'; $('av').textContent = ((name || email || '?').trim()[0] || '?').toUpperCase(); }
 async function profile(email){
  paintName('', email);
  const P = window.WOTW_PROG; if (!P) return;
@@ -85,11 +123,18 @@ async function profile(email){
   paintName(p.display_name, email); $('dn').value = p.display_name || '';
   if (p.joined) $('joined').textContent = new Date(p.joined).toLocaleDateString(undefined, {month: 'short', year: 'numeric'});
   for (const k of ['watched', 'finished', 'minutes', 'shared']) $(k).textContent = p[k] ?? 0;
+  if (!p.display_name) $('pname').onclick = openEdit;
  } catch(e){}
 }
+/* inline name editor: the pencil opens it, Save or Enter stores it, the cross or Escape closes it */
+function openEdit(){ $('nf').hidden = false; $('nmsg').hidden = true; $('dn').focus(); $('dn').select(); }
+function closeEdit(){ $('nf').hidden = true; }
+$('pen').addEventListener('click', () => $('nf').hidden ? openEdit() : closeEdit());
+$('nx').addEventListener('click', closeEdit);
+$('dn').addEventListener('keydown', ev => { if (ev.key === 'Escape') closeEdit(); });
 $('nf').addEventListener('submit', async ev => {
- ev.preventDefault(); const n = $('nmsg');
- try { const v = await window.WOTW_PROG.rpc('set_display_name', {name: $('dn').value}); paintName(v, $('who').textContent); n.className = 'msg'; n.textContent = v ? 'Saved.' : 'Name removed.'; }
+ ev.preventDefault(); const n = $('nmsg'); n.hidden = false;
+ try { const v = await window.WOTW_PROG.rpc('set_display_name', {name: $('dn').value}); paintName(v, $('who').textContent); closeEdit(); n.className = 'msg'; n.textContent = v ? 'Saved.' : 'Name removed.'; setTimeout(() => { n.hidden = true; }, 2500); }
  catch(e){ n.className = 'msg err'; n.textContent = 'Could not save your name. Try again.'; }
 });
 $('f').addEventListener('submit', async ev => {
