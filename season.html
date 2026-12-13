@@ -296,8 +296,12 @@ function shareText(e){ return `"${e.nugget}" \u2014 ${e.title}, ${SHOW}`; }
 function openShare(e){
  shareE = e; const m = media(), at = m && !m.ended ? m.currentTime : 0;
  if (!window.WOTW_SHARE){ copyLink(); return; }
+ /* the episode stays paused while the share sheet is open (also when the viewer hops to WhatsApp and back);
+    userPaused keeps the hidden-tab background audio from starting it. Closing the sheet resumes it if it was playing. */
+ const was = !!(m && !m.paused && !m.ended), k = cur; if (m && !m.paused){ userPaused = true; m.pause(); }
  WOTW_SHARE.open({title: e.title, nugget: e.nugget || '', show: SHOW, len: e.len, series: SERIES, poster: e.poster, at,
-  urlFor: t => PROG ? PROG.shareUrl(e.id, t, myCode) : location.href});
+  urlFor: t => PROG ? PROG.shareUrl(e.id, t, myCode) : location.href,
+  onClose: () => { const v = media(); if (was && cur === k && v && v.paused){ userPaused = false; v.play().catch(() => {}); } }});
  shareCode(e).then(() => WOTW_SHARE.refresh());
 }
 function shareLink(){ const sh = document.getElementById('sheet'), lab = sh.querySelector('label'), at = !lab.hidden && lab.querySelector('input').checked ? +lab.dataset.at : 0; return PROG ? PROG.shareUrl(shareE.id, at, myCode) : location.href; }
