@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ways of the Wise</title>
+<meta name="claude:search" content="The Ways of the Wise: a home page for two reels-style animated story series. The Ways of Whisker follows a calm alley cat who lives by the Tao. The Way of Vedas follows Baba and Baby, a Bengali father and daughter who explore the Rig Veda. Pick a series to open its swipeable feed of episodes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Kalam:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#170f19;--ink:#f6eadb;--mute:#c7b3a8;--acc:#f29a2e;--sup:#6fbdb5;--card:#2a1d2c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+body{background:radial-gradient(120% 70% at 50% 0%,#3a2440 0%,var(--bg) 70%) fixed;min-height:100dvh}
+main{max-width:980px;margin:auto;padding:clamp(28px,6vh,64px) 18px 48px}
+header{text-align:center;margin-bottom:clamp(22px,4vh,40px)}
+h1{font:400 clamp(36px,6vw,58px)/1.05 'Yatra One',serif;margin:0 0 10px;text-wrap:balance}
+header p{margin:0;font:700 clamp(17px,2.2vw,21px)/1.35 Kalam,cursive;color:#ffe6c0}
+.shows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+a.show{display:grid;grid-template-columns:42% 1fr;gap:16px;align-items:end;padding:14px;border-radius:18px;background:var(--card);color:inherit;text-decoration:none;
+ box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .2s,box-shadow .2s}
+a.show:hover,a.show:focus-visible{transform:translateY(-3px);box-shadow:0 0 0 3px var(--acc),0 14px 34px rgba(0,0,0,.45);outline:none}
+.poster{aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#000}
+.poster img{width:100%;height:100%;object-fit:cover;display:block}
+.show small{display:block;color:var(--acc);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.show h2{font:400 clamp(24px,3vw,30px)/1.1 'Yatra One',serif;margin:6px 0 8px;text-wrap:balance}
+.show p{margin:0 0 14px;color:var(--mute);font-size:15px}
+.go{display:inline-block;padding:8px 14px;border-radius:99px;background:var(--acc);color:#2b1a1e;font-weight:700;font-size:14px}
+@media(prefers-reduced-motion:reduce){a.show{transition:none}}
+</style>
+</head>
+<body>
+<main>
+ <header>
+  <h1>The Ways of the Wise</h1>
+  <p>Old wisdom, told as short stories. Pick a series.</p>
+ </header>
+ <div class="shows">
+  <a class="show" href="whisker.html">
+   <div class="poster"><img src="img/ep01.jpg" alt="Whisker the alley cat at dusk"></div>
+   <div><small id="cw">Episodes</small><h2>The Ways of Whisker</h2><p>Whisker, a calm alley cat who lives by the Tao, and Tiger, the young cat who learns from him.</p><span class="go">Watch &rarr;</span></div>
+  </a>
+  <a class="show" href="vedas.html">
+   <div class="poster"><img src="img/vedas/ep01.jpg" alt="Baba and Baby on a Kolkata rooftop at night"></div>
+   <div><small id="cv">Episodes</small><h2>The Way of Vedas</h2><p>Baba and Baby, a Bengali father and daughter, find the Rig Veda in everyday life.</p><span class="go">Watch &rarr;</span></div>
+  </a>
+ </div>
+</main>
+<script>
+const count = (file, id) => fetch(file).then(r => r.json()).then(l => {
+  const n = l.filter(e => e && (e.video || e.src)).length;
+  document.getElementById(id).textContent = n + (n === 1 ? ' episode' : ' episodes');
+}).catch(() => {});
+count('episodes.json', 'cw'); count('vedas.json', 'cv');
+</script>
+</body>
+</html>

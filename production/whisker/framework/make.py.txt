@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""Usage:
+  python3 make.py stories/ep02.py sheet            # contact sheet of one frame per shot -> out/<id>/sheet.jpg
+  python3 make.py stories/ep02.py stills 12.5 40   # specific frames
+  python3 make.py stories/ep02.py video [jobs]     # full render: out/<id>/<id>_1080.mp4, <id>_720.mp4, poster.jpg
+  python3 make.py stories/ep02.py reel [jobs]      # FAST: one 1080p ~22 MB file encoded while frames render
+                                                   # (gallery + Instagram copy, no master, no re-encode): out/<id>/<id>.mp4
+"""
+import sys, os, subprocess, importlib.util
+from multiprocessing import Process
+ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, ROOT)
+from whisker.engine import render_frame, FPS, W, H
+from PIL import Image
+
+
+def load(path):
+    spec = importlib.util.spec_from_file_location('story', path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.EP.build()
+
+
+def seg(story, a, b, out, br=None):
+    ep = load(story)
+    enc = ['-preset', 'medium', '-crf', '17'] if br is None else \
+        ['-vf', 'hqdn3d=3:3:6:6', '-preset', 'medium', '-b:v', f'{br}k', '-maxrate', f'{int(br * 1.6)}k',
+         '-bufsize', f'{br * 3}k', '-x264-params', 'keyint=48:scenecut=0']
+    p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}',
+                          '-r', str(FPS), '-i', '-', '-c:v', 'libx264', *enc,
+                          '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
+    for f in range(a, b):
+        p.stdin.write(render_frame(ep, f).tobytes())
+    p.stdin.close()
+    p.wait()
+
+
+def main():
+    story, mode = sys.argv[1], sys.argv[2]
+    ep = load(story)
+    out = os.path.join(ROOT, 'out', ep.id)
+    os.makedirs(out, exist_ok=True)
+    print(f'{ep.id}: {len(ep.shots)} shots, {ep.total:.1f}s')
+    for s in ep.shots:
+        print(f'  {s.start:6.2f} {s.dur:5.2f}  {s.name}')
+    if mode == 'stills':
+        for t in map(float, sys.argv[3:]):
+            Image.fromarray(render_frame(ep, int(t * FPS))).save(f'{out}/still_{t:06.2f}.jpg', quality=88)
+    elif mode == 'sheet':
+        for s in ep.shots:   # smoke-test every shot at several moments so a crash shows here, not mid-render
+            for k in (0.02, 0.25, 0.5, 0.75, 0.98):
+                render_frame(ep, int((s.start + s.dur * k) * FPS))
+        ims = [Image.fromarray(render_frame(ep, int((s.start + s.dur * 0.6) * FPS))).resize((270, 480)) for s in ep.shots]
+        cols = 6
+        rows = (len(ims) + cols - 1) // cols
+        S = Image.new('RGB', (270 * cols, 480 * rows))
+        for i, im in enumerate(ims):
+            S.paste(im, ((i % cols) * 270, (i // cols) * 480))
+        S.save(f'{out}/sheet.jpg', quality=85)
+        print(f'{out}/sheet.jpg')
+    elif mode == 'reel':
+        jobs = int(sys.argv[3]) if len(sys.argv) > 3 else os.cpu_count()
+        from whisker.score import build_audio
+        n = int(ep.total * FPS)
+        br = min(2600, int(22 * 8 * 1024 / ep.total - 140))
+        q = -(-n // jobs)
+        q += (-q) % 48          # segment cuts on keyframes so the copy-join is clean
+        procs, parts = [], []
+        for i in range(jobs):
+            a, b = i * q, min(n, (i + 1) * q)
+            if a >= b:
+                break
+            p = Process(target=seg, args=(story, a, b, f'{out}/seg{i}.mp4', br))
+            p.start()
+            procs.append(p); parts.append(f'seg{i}.mp4')
+        build_audio(ep, f'{out}/mix.wav')
+        for p in procs:
+            p.join()
+        if any(p.exitcode for p in procs):
+            sys.exit('render failed; nothing muxed')
+        with open(f'{out}/list.txt', 'w') as f:
+            f.writelines(f"file '{x}'\n" for x in parts)
+        final = f'{out}/{ep.id}.mp4'
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', f'{out}/list.txt', '-i',
+                        f'{out}/mix.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '128k',
+                        '-movflags', '+faststart', '-shortest', final], check=True)
+        got = int(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-count_packets', '-show_entries',
+                                  'stream=nb_read_packets', '-of', 'csv=p=0', final], capture_output=True, text=True).stdout.strip())
+        if got != n:
+            sys.exit(f'frame count {got} != expected {n}')
+        poster_t = next((s.start + s.dur * 0.5 for s in ep.shots if s.name not in ('title', 'end', 'source', 'season')), 5)
+        Image.fromarray(render_frame(ep, int(poster_t * FPS))).resize((540, 960)).save(f'{out}/poster.jpg', quality=82)
+        for x in parts:
+            os.remove(f'{out}/{x}')
+        print('done', final, f'{ep.total:.1f}s', os.path.getsize(final))
+    elif mode == 'video':
+        jobs = int(sys.argv[3]) if len(sys.argv) > 3 else os.cpu_count()
+        from whisker.score import build_audio
+        n = int(ep.total * FPS)
+        q = n // jobs + 1
+        procs = []
+        for i in range(jobs):
+            a, b = i * q, min(n, (i + 1) * q)
+            p = Process(target=seg, args=(story, a, b, f'{out}/seg{i}.mp4'))
+            p.start()
+            procs.append(p)
+        build_audio(ep, f'{out}/mix.wav')
+        for p in procs:
+            p.join()
+        bad = [i for i, p in enumerate(procs) if p.exitcode != 0]
+        if bad:
+            sys.exit(f'render failed in segment(s) {bad}; nothing muxed')
+        with open(f'{out}/list.txt', 'w') as f:
+            for i in range(jobs):
+                f.write(f"file 'seg{i}.mp4'\n")
+        final = f'{out}/{ep.id}_1080.mp4'
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', f'{out}/list.txt', '-i',
+                        f'{out}/mix.wav', '-c:v', 'libx264', '-preset', 'slow', '-crf', '21', '-pix_fmt', 'yuv420p',
+                        '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', final], check=True)
+        # gallery copy: 720p, ~1.9 Mbps, fits the 32 MiB artifact limit for reels up to ~2 minutes
+        vf = 'scale=720:1280:flags=lanczos,hqdn3d=1.5:1.5:3:3'
+        br = str(int(min(1900, 30 * 8 * 1024 / max(ep.total, 1) - 140))) + 'k'
+        small = f'{out}/{ep.id}_720.mp4'
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', final, '-vf', vf, '-c:v', 'libx264', '-preset', 'slow',
+                        '-b:v', br, '-pass', '1', '-passlogfile', f'{out}/p', '-an', '-f', 'mp4', '/dev/null'], check=True)
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', final, '-vf', vf, '-c:v', 'libx264', '-preset', 'slow',
+                        '-b:v', br, '-pass', '2', '-passlogfile', f'{out}/p', '-c:a', 'aac', '-b:a', '128k',
+                        '-movflags', '+faststart', small], check=True)
+        got = int(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-count_packets', '-show_entries',
+                                  'stream=nb_read_packets', '-of', 'csv=p=0', final], capture_output=True, text=True).stdout.strip())
+        if got != n:
+            sys.exit(f'frame count {got} != expected {n}: video would be out of sync')
+        poster_t = next((s.start + s.dur * 0.5 for s in ep.shots if s.name not in ('title', 'end', 'source')), 5)
+        Image.fromarray(render_frame(ep, int(poster_t * FPS))).resize((540, 960)).save(f'{out}/poster.jpg', quality=82)
+        for i in range(jobs):
+            os.remove(f'{out}/seg{i}.mp4')
+        print('done', final, small)
+
+
+if __name__ == '__main__':
+    main()

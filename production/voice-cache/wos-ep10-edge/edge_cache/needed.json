@@ -1,0 +1,42 @@
+[
+ {
+  "key": "c19fb743c5ec9ee4",
+  "text": "Chah-chah.",
+  "voice": "en-US-AnaNeural",
+  "rate": "-8%",
+  "pitch": "-4Hz",
+  "volume": "-5%"
+ },
+ {
+  "key": "6d729b7d7659be91",
+  "text": "Turmeric on the lemon... and a knife dipped in choo-naa.",
+  "voice": "en-US-AnaNeural",
+  "rate": "+6%",
+  "pitch": "+2Hz",
+  "volume": "+0%"
+ },
+ {
+  "key": "0d343177e6039e0f",
+  "text": "Ta-da! A bleeding lemon!",
+  "voice": "en-US-AnaNeural",
+  "rate": "+6%",
+  "pitch": "+6Hz",
+  "volume": "+6%"
+ },
+ {
+  "key": "ca9f33204d4dd313",
+  "text": "Chah-chah!",
+  "voice": "en-US-AnaNeural",
+  "rate": "+6%",
+  "pitch": "+6Hz",
+  "volume": "+6%"
+ },
+ {
+  "key": "7ab5f3f1e3e3b67b",
+  "text": "That's my line!",
+  "voice": "en-US-AnaNeural",
+  "rate": "+0%",
+  "pitch": "+6Hz",
+  "volume": "+4%"
+ }
+]
