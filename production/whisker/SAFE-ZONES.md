@@ -1,0 +1,43 @@
+# Whisker captions: Instagram safe zones
+
+Every Whisker episode is a 1080x1920 (9:16) video with the English captions burned in. Episodes are
+posted to Instagram Reels as well as played on the site, so the captions must stay clear of the parts of the
+frame that Instagram covers, and off the characters.
+
+## The rule (all new and re-made episodes)
+
+| Zone | Height | Width | What goes there |
+| --- | --- | --- | --- |
+| Top | 0-14% | full | Nothing. Instagram shows the profile, follow button and title here. |
+| Caption band | 14-31% | 6-94% | Captions: at most 4 lines, centred, white with a dark outline/shadow. First line at 14.8% (y = 284 px). |
+| Picture | 31-65% | full | The characters and the action. No captions. Keep faces out of the right 13% between 40% and 65%. |
+| Right rail | 40-65% | 87-100% | Nothing important. Instagram's like/comment/share buttons sit here. |
+| Bottom | 65-100% | full | Background only. Instagram's caption, audio line and labels cover it. |
+
+- Narrator lines in italics, character lines upright (the Hindi captions follow the same split).
+- Longer lines wrap to a fourth line rather than growing into the picture; split a line that needs five.
+- Title card and closing lesson card are full-frame designs and may use 14-56%, still never the top 14% or bottom 35%.
+- Stage the scene so characters stand in the 31-65% picture band, with props (not faces) under the caption band.
+
+## Checking an episode before upload
+
+```
+pip install rapidocr_onnxruntime pillow
+python3 production/safe_zones.py ep49.mp4
+```
+
+It reads the burned-in text once a second and lists any text in a no-text zone with its time. Exit code 1 means
+something needs fixing. Shop signs and other painted text in the scene also show up; check those by eye.
+
+## Status of the existing 48 episodes (checked 2026-12-13)
+
+All 48 published episodes were measured (episode 1 frame by frame, the rest from their posters): captions sit at
+14.8-30.5% of the height and 6-86% of the width, inside the caption band, with the cats below. No re-render
+was needed. Whisker has no caption-free masters in the cloud, so moving burned-in text would mean painting it out
+of every frame.
+
+## Site player
+
+`season.html` `capPlace()` puts the Hindi caption band over the English one at 12.5-32% of the displayed
+picture (closing card 23.5-55.5%). If the caption band above changes, change `capPlace()` and the Hindi
+`.vtt` `line:` settings with it.
