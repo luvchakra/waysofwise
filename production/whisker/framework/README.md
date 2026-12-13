@@ -8,8 +8,9 @@ Everything is free and runs in the container: art is drawn by code (pycairo), vo
 2. Copy `stories/ep01_mud.py` to `stories/epNN_slug.py`. Change `Episode(...)`, the `EP.lines([...])` script and the `EP.shot(...)` list.
 3. `python3 make.py stories/epNN_slug.py sheet`, then look at `out/epNN/sheet.jpg` (one frame per shot). Fix framing.
 4. `python3 make.py stories/epNN_slug.py video 4` (about 10 to 12 minutes for 110 s). Run it in the background.
-5. Outputs in `out/epNN/`: `epNN_1080.mp4` (Instagram), `epNN_720.mp4` and `poster.jpg` (gallery).
-6. Copy the 1080 file to `/mnt/project-files/whisker-reels/`, then add the 720 file, the poster and a row in `EPS` to the gallery artifact (see below).
+5. Check captions against the Instagram safe zones: `python3 ../../safe_zones.py out/epNN/epNN_1080.mp4 --series whisker` (exit 1 = fix before upload; rules in `../SAFE-ZONES.md`).
+6. Outputs in `out/epNN/`: `epNN_1080.mp4` (Instagram), `epNN_720.mp4` and `poster.jpg` (gallery).
+7. Copy the 1080 file to `/mnt/project-files/whisker-reels/`, then add the 720 file, the poster and a row in `EPS` to the gallery artifact (see below).
 
 ## Story file cheat sheet
 - `Episode(id, title, nugget, nugget_sub, source, tod='dusk'|'sunset'|'morning'|'night', rain=True, sub='top'|'bottom')`

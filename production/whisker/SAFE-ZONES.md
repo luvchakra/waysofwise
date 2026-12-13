@@ -19,6 +19,17 @@ frame that Instagram covers, and off the characters.
 - Title card and closing lesson card are full-frame designs and may use 14-56%, still never the top 14% or bottom 35%.
 - Stage the scene so characters stand in the 31-65% picture band, with props (not faces) under the caption band.
 
+## Where the renderer enforces it
+
+`production/whisker/framework/whisker/engine.py`:
+
+- `SAFE` (text margins) starts at top 270, bottom 1248, left 70, right 930 px and is tightened, never loosened, by
+  `production/safe-zones.json` when the engine loads (`_load_safe()`).
+- Captions in `sub='top'` mode start at `CAP_TOP_Y` = 330 px (baseline of the first line), the same place as the 48
+  published episodes. `sub='bottom'` puts the last line at the bottom of the lower picture band (65%), never lower.
+- `caption_size()` keeps every caption within `CAP_MAX_LINES` = 4 lines: a longer line shrinks the font from 48 px
+  (down to 40 px) instead of growing into the picture.
+
 ## Checking an episode before upload
 
 ```
