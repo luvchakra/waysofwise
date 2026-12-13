@@ -1,8 +1,9 @@
 /* POST /api/invite   (admins only: Authorization: Bearer <Supabase token>)
    body {"email": "a@b.com", "tier": "pilot", "days": 30 | null, "note": "school pilot", "send": true}
    Saves the invite in Supabase (admin_invite), then, when send is true, emails it:
-   * SMTP_HOST, SMTP_USER, SMTP_PASSWORD set (Vercel env, see lib/mail.js; GoDaddy: smtpout.secureserver.net:465):
-     a friendly invite email from that mailbox.
+   * normally: the mailbox saved on the admin page (Admin portal -> Email settings), sent by the Supabase Edge
+     Function supabase/functions/send-email (it alone reads the password, from Supabase Vault).
+   * optional fallback: SMTP_HOST, SMTP_USER, SMTP_PASSWORD in Vercel env (lib/mail.js) take over when set.
    * otherwise: a Supabase sign-in link to that address (Supabase's own mailer, which is rate limited and,
      without custom SMTP, only delivers to the project's team members). The admin page always also offers
      WhatsApp, the admin's own email app and a copyable link, so an invite never depends on this.
@@ -29,6 +30,18 @@ function emailHtml(link, email){
 async function viaSmtp(to, link){
   await mail.send({to, subject: "You're invited to be a Pilot of The Ways of the Wise", html: emailHtml(link, to),
     text: `You're invited to be a Pilot of The Ways of the Wise! Every video and audio story is open for you. Sign in with ${to} here: ${link}`});
+}
+
+async function viaEdge(token, to, link){
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 25000);
+  try {
+    const r = await fetch(`${SB_URL}/functions/v1/send-email`, {method: 'POST', signal: c.signal,
+      headers: {Authorization: `Bearer ${token}`, apikey: SB_KEY, 'Content-Type': 'application/json'},
+      body: JSON.stringify({kind: 'invite', to, link})});
+    const j = await r.json().catch(() => ({}));
+    return r.status === 404 ? {sent: false, code: 'not_configured'} : j;
+  } catch(e){ return {sent: false, error: 'the email service did not answer'}; }
+  finally { clearTimeout(t); }
 }
 
 async function viaSupabase(to, origin){
@@ -63,7 +76,13 @@ module.exports = async (req, res) => {
   if (b.send){
     try {
       if (mail.ready()){ await viaSmtp(email, link); out.email = {sent: true, via: 'smtp'}; }
-      else { await viaSupabase(email, origin); out.email = {sent: true, via: 'supabase'}; }
+      else {
+        // the mailbox saved on the admin page (Email settings), sent by the send-email Edge Function
+        const r = await viaEdge(token, email, link);
+        if (r.sent) out.email = {sent: true, via: 'admin-smtp'};
+        else if (r.code === 'not_configured'){ await viaSupabase(email, origin); out.email = {sent: true, via: 'supabase'}; }
+        else out.email = {sent: false, via: 'admin-smtp', error: r.error || 'email not sent'};
+      }
     } catch(e){ out.email = {sent: false, via: mail.ready() ? 'smtp' : 'supabase', error: e.message}; }
   }
   return res.status(200).json(out);
