@@ -7,7 +7,7 @@ const TTL = 600;
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   const id = String(req.query.id || ''), kind = req.query.kind === 'audio' ? 'audio' : 'video';
-  // Whisker: ep05 -> ep05.mp4. Vedas: v01 / s2e01 -> vedas/v01.mp4 (Vedas has no paywall switches yet: always free)
+  // Whisker: ep05 -> ep05.mp4. Vedas: v01 / s2e01 -> vedas/v01.mp4. Paywall switches work for every series (supabase/004)
   // Science: wos01 -> science/wos01.mp4
   const whisker = /^ep\d{2,3}$/.test(id), vedas = /^(v\d{2}|s\d{1,2}e\d{2})$/.test(id), science = /^wos\d{2,3}$/.test(id);
   if (!whisker && !vedas && !science) return res.status(400).json({error: 'bad id'});
