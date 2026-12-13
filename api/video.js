@@ -1,9 +1,11 @@
-/* GET /api/video?id=ep05&kind=video|audio[&lang=hi]
+/* GET /api/video?id=ep05&kind=video|audio[&lang=hi][&download=1]
    Answers {url, ttl} with a short-lived link. 401 when the viewer is not signed in (signed-out visitors
    can't play anything), 402 when that episode's video or audio is behind the paywall and the
    viewer is not a member. Files: <id>.mp4 for video, <id>.m4a for audio. A dubbed language lives under its
-   code in front of the same name: hi/ep01.mp4, hi/vedas/v01.mp4. Same sign-in and paywall rules as English. */
-const {getPaywall, isMember, signedIn, presign} = require('../lib/shared.js');
+   code in front of the same name: hi/ep01.mp4, hi/vedas/v01.mp4. Same sign-in and paywall rules as English.
+   download=1 is for platform admins only (is_admin, i.e. admin_emails): 403 for anyone else. It answers a link that
+   saves the file (Content-Disposition: attachment). Downloads are offered only on the admin page, never in the player. */
+const {getPaywall, isMember, isAdmin, signedIn, presign} = require('../lib/shared.js');
 const TTL = 600;
 
 module.exports = async (req, res) => {
@@ -14,15 +16,21 @@ module.exports = async (req, res) => {
   // Science: wos01 -> science/wos01.mp4
   const whisker = /^ep\d{2,3}$/.test(id), vedas = /^(v\d{2}|s\d{1,2}e\d{2})$/.test(id), science = /^wos\d{2,3}$/.test(id);
   if (!whisker && !vedas && !science) return res.status(400).json({error: 'bad id'});
+  const dl = req.query.download === '1' || req.query.download === 'true';
+  if (dl && !(await isAdmin(req))) return res.status(403).json({error: 'downloads are for admins only'});
   let flags = {};
-  try { flags = await getPaywall(); } catch(e){ return res.status(503).json({error: 'paywall settings unavailable'}); }
-  if (flags[id] && flags[id][kind]){ if (!(await isMember(req))) return res.status(402).json({error: 'members only', locked: true, kind}); }
+  if (!dl) try { flags = await getPaywall(); } catch(e){ return res.status(503).json({error: 'paywall settings unavailable'}); }
+  if (dl); // admin download: the paywall doesn't apply
+  else if (flags[id] && flags[id][kind]){ if (!(await isMember(req))) return res.status(402).json({error: 'members only', locked: true, kind}); }
   else if (!(await signedIn(req))) return res.status(401).json({error: 'join free or sign in to watch', join: true});
   const key = `${lang ? lang + '/' : ''}${vedas ? 'vedas/' : science ? 'science/' : ''}${id}.${kind === 'audio' ? 'm4a' : 'mp4'}`, E = process.env;
   if (E.R2_ACCOUNT_ID && E.R2_ACCESS_KEY_ID && E.R2_SECRET_ACCESS_KEY && E.R2_BUCKET){
-    const url = presign({accountId: E.R2_ACCOUNT_ID, accessKeyId: E.R2_ACCESS_KEY_ID, secret: E.R2_SECRET_ACCESS_KEY, bucket: E.R2_BUCKET, key, expires: TTL});
+    const name = `waysofwise-${lang ? lang + '-' : ''}${id}.${kind === 'audio' ? 'm4a' : 'mp4'}`;
+    const url = presign({accountId: E.R2_ACCOUNT_ID, accessKeyId: E.R2_ACCESS_KEY_ID, secret: E.R2_SECRET_ACCESS_KEY, bucket: E.R2_BUCKET, key, expires: TTL,
+      disposition: dl ? `attachment; filename="${name}"` : undefined});
     return res.status(200).json({url, ttl: TTL});
   }
+  if (dl) return res.status(503).json({error: 'downloads need R2 storage'});
   if (E.PUBLIC_VIDEO_BASE) return res.status(200).json({url: E.PUBLIC_VIDEO_BASE.replace(/\/?$/, '/') + key, ttl: TTL});
   return res.status(503).json({error: 'video storage not configured'});
 };
