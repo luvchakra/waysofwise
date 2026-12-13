@@ -442,16 +442,29 @@ function parseVTT(txt){
 }
 function dubCaps(st, e, lang){
  const box = st.querySelector('.dcap'); if (!box) return;
- box.classList.remove('on'); st._cues = null;
- const src = lang !== 'en' && DCAPS && e.langs[lang].vtt; if (!src) return;
+ box.classList.remove('on'); st._cues = null; box._c = null;
+ const src = lang !== 'en' && e.langs[lang].vtt; if (!src) return;   // cues load even with captions off: the band still hides the English text
  (vttCache[src] ||= fetch(src).then(r => r.ok ? r.text() : '').then(parseVTT).catch(() => [])).then(c => { st._cues = c; });
 }
 function capAt(st, t){
  const box = st.querySelector('.dcap'); if (!box) return;
  const c = st._cues && st._cues.find(q => t >= q.a && t < q.z);
  if (!c){ box.classList.remove('on'); box._c = null; return; }
- if (box._c !== c){ box._c = c; box.textContent = c.text; box.classList.toggle('low', c.low); }
+ const fresh = box._c !== c || box._w !== innerWidth + 'x' + innerHeight;
+ if (box._c !== c){ box._c = c; box.textContent = DCAPS ? c.text : ''; box.classList.toggle('low', c.low); }
  box.classList.add('on');
+ if (fresh){ box._w = innerWidth + 'x' + innerHeight; capPlace(st, box, c.low); }
+}
+// Put the band over the burned-in English text, measured on the picture itself (the video is letterboxed with
+// object-fit:contain, so stage percentages drift on tall phones). English captions sit at 14.5-30.5% of the frame
+// height; the closing lesson card at 25-54%.
+function capPlace(st, box, low){
+ const v = st.querySelector('video'), p = box.offsetParent; if (!v || !p) return;
+ const pr = p.getBoundingClientRect(), r = v.getBoundingClientRect();
+ const vw = v.videoWidth || 1080, vh = v.videoHeight || 1920, sc = Math.min(r.width / vw, r.height / vh), dw = vw * sc, dh = vh * sc;
+ const ox = r.left - pr.left + (r.width - dw) / 2, oy = r.top - pr.top + (r.height - dh) / 2;
+ box.style.left = ox + dw * .04 + 'px'; box.style.right = (pr.width - ox - dw) + dw * .04 + 'px';
+ box.style.top = oy + dh * (low ? .235 : .125) + 'px'; box.style.minHeight = dh * (low ? .32 : .195) + 'px';
 }
 function langMenu(st, e){
  st.querySelector('.lgm')?.remove();
