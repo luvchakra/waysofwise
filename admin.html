@@ -100,6 +100,17 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
 .ua{display:grid;grid-template-columns:1fr auto;gap:3px 10px;padding:11px 2px;border-top:1px solid rgba(255,255,255,.07)}
 .ua b{font:600 14.5px/1.3 Inter,sans-serif;overflow-wrap:anywhere}
 .ua small{grid-column:1/-1;color:var(--mute);font-size:12.5px}
+
+/* email templates & hook */
+.hk{display:inline-block;padding:4px 10px;border-radius:99px;font:700 12px/1.2 Inter,sans-serif;background:rgba(255,255,255,.08);color:var(--mute)}
+.hk.on{background:rgba(91,209,127,.2);color:#9fe0b4}
+.steps{margin:8px 0 12px;padding-left:20px;color:var(--mute);font-size:14px}.steps li{margin:4px 0}.steps b{color:var(--ink)}
+.url{display:flex;gap:6px;align-items:center;margin:6px 0;padding:8px 10px;border-radius:12px;background:var(--bg);font:600 12.5px/1.3 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.url button{flex:none;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:6px 10px;font:700 12px/1 Inter,sans-serif;cursor:pointer}
+.inv textarea{width:100%;min-height:220px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:500 13px/1.45 ui-monospace,Menlo,monospace;resize:vertical}
+.inv textarea:focus{outline:none;border-color:#ffd166}
+.prev{width:100%;height:420px;border:0;border-radius:16px;background:#fff7ec;margin-top:10px}
+.ph{color:var(--mute);font-size:12.5px;line-height:1.5}.ph code{background:var(--bg);padding:1px 5px;border-radius:6px;color:var(--ink)}
 /* offers & pilots */
 .card{border-radius:22px;padding:16px;background:var(--card);margin-bottom:14px}
 .card h2{margin:0 0 2px;font:800 22px/1.15 'Baloo 2',sans-serif}
@@ -221,7 +232,33 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
     <div class="row2"><button type="button" class="sv" id="mSave">Save settings</button><button type="button" class="ts" id="mTest">Send test email</button></div>
    </form>
    <div class="out" id="mOut" role="status" hidden></div>
-   <p class="tip">Use port 465 (SSL): the email service blocks ports 25 and 587. Sign-up and magic-link emails are sent by Supabase itself; to send those from this mailbox too, enter the same details once in Supabase under Authentication, Emails, SMTP Settings.</p>
+   <p class="tip">Use port 465 (SSL): the email service blocks ports 25 and 587.</p>
+  </div>
+  <div class="card">
+   <h2>Sign-in emails <span class="hk" id="hkState">Not connected</span></h2>
+   <p>Send every sign-up, magic link and password email from your mailbox with the templates below, instead of Supabase's limited mailer.</p>
+   <ol class="steps">
+    <li>In Supabase, open <b>Authentication, Hooks</b>, add a <b>Send Email</b> hook, choose <b>HTTPS</b> and use this URL:
+     <div class="url"><span id="hkUrl">https://uunbndrocnohsicgiqdm.supabase.co/functions/v1/send-email</span><button type="button" id="hkCopy">Copy</button></div></li>
+    <li>Press <b>Generate secret</b>, copy it, and paste it below. Save here first, then turn the hook on in Supabase.</li>
+   </ol>
+   <form class="inv" autocomplete="off" novalidate><label>Hook secret<input type="password" id="hkSecret" autocomplete="new-password" placeholder="v1,whsec_..."></label>
+    <div class="row2"><button type="button" class="sv" id="hkSave">Save hook secret</button></div></form>
+   <div class="out" id="hkOut" role="status" hidden></div>
+  </div>
+  <div class="card">
+   <h2>Email templates</h2>
+   <p>Edit what each email says. The preview shows it with sample details.</p>
+   <form class="inv" autocomplete="off" novalidate>
+    <label>Template<select id="tKind"></select></label>
+    <label>Subject<input type="text" id="tSubj" maxlength="200"></label>
+    <label>Body (HTML)<textarea id="tHtml" spellcheck="false"></textarea></label>
+    <p class="ph">Placeholders: <code>{{ .ConfirmationURL }}</code> the button link, <code>{{ .Token }}</code> the 6-digit code, <code>{{ .Email }}</code>, <code>{{ .NewEmail }}</code>, <code>{{ .SiteURL }}</code>.</p>
+    <div class="row2"><button type="button" class="sv" id="tSave">Save template</button><button type="button" class="ts" id="tTest">Send me a test</button></div>
+    <div class="row2"><button type="button" id="tReset" style="background:transparent;border:2px solid var(--line);color:var(--ink)">Reset to default</button></div>
+   </form>
+   <div class="out" id="tOut" role="status" hidden></div>
+   <iframe class="prev" id="tPrev" title="Email preview" sandbox=""></iframe>
   </div>
  </section>
 </main>
@@ -244,7 +281,7 @@ async function call(fn, args){
  const {data, error} = await sb.rpc(fn, args || {}); if (error) throw new Error(error.message); return data;
 }
 const SUB = {paywall: 'Choose which episodes need a membership, for video and audio separately. Everything is free unless you switch it on.',
- offers: 'Invite pilots to test every episode, and manage the offers people can join.', usage: 'How people are using the site: who watches, what, and how much.', email: 'Set up the mailbox the site sends its emails from.'};
+ offers: 'Invite pilots to test every episode, and manage the offers people can join.', usage: 'How people are using the site: who watches, what, and how much.', email: 'Set up the mailbox the site sends from, and what each email says.'};
 let mailLoaded = false, useLoaded = false, DAYS = 30;
 const SER_NAME = {whisker: 'Whisker', vedas: 'Vedas', science: 'Science'}, SER_C = {whisker: '#f29a2e', vedas: '#8e7dff', science: '#22b8a9'};
 const num = n => Number(n || 0).toLocaleString();
@@ -295,9 +332,63 @@ function fillMail(c){
  $('mSaved').hidden = !c.has_password; $('mPass').placeholder = c.has_password ? 'Type a new password to replace it' : 'Mailbox password';
 }
 async function loadMail(){
- try { fillMail(await call('admin_email_settings')); if (!$('mHost').value) $('mHost').value = 'smtpout.secureserver.net'; }
+ loadTpls();
+ try { const c = await call('admin_email_settings'); fillMail(c); hookState(c); if (!$('mHost').value) $('mHost').value = 'smtpout.secureserver.net'; }
  catch(e){ mout('Could not load the email settings: ' + e.message + '. The database may still need its update for email.', 'err'); }
 }
+
+/* sign-in email hook + templates */
+let TPLS = [];
+const tout = (t, k) => { const o = $('tOut'); o.hidden = !t; o.textContent = t; o.className = 'out' + (k ? ' ' + k : ''); };
+const hout = (t, k) => { const o = $('hkOut'); o.hidden = !t; o.textContent = t; o.className = 'out' + (k ? ' ' + k : ''); };
+const SAMPLE = {ConfirmationURL: 'https://waysofwise.com/account.html#sample-link', Token: '123456', Email: 'friend@example.com', NewEmail: 'new@example.com', SiteURL: 'https://waysofwise.com', TokenHash: 'sample', RedirectTo: 'https://waysofwise.com/account.html'};
+const fillT = (t, html) => String(t || '').replace(/\{\{\s*\.(\w+)\s*\}\}/g, (m, k) => k in SAMPLE ? (html ? esc(SAMPLE[k]) : SAMPLE[k]) : '');
+function hookState(c){ const on = !!(c && c.has_hook_secret); $('hkState').textContent = on ? 'Secret saved' : 'Not connected'; $('hkState').className = 'hk' + (on ? ' on' : ''); }
+function showTpl(){
+ const t = TPLS.find(x => x.kind === $('tKind').value); if (!t) return;
+ $('tSubj').value = t.subject; $('tHtml').value = t.html; preview();
+}
+function preview(){ $('tPrev').srcdoc = '<!DOCTYPE html><meta charset="utf-8"><body style="margin:0">' + fillT($('tHtml').value, true); }
+async function loadTpls(){
+ try { TPLS = await call('admin_email_templates') || []; }
+ catch(e){ tout('Could not load templates: ' + e.message + '. The database may still need its update for templates.', 'err'); return; }
+ const cur = $('tKind').value;
+ $('tKind').innerHTML = TPLS.map(t => `<option value="${esc(t.kind)}">${esc(t.name)}${t.edited ? ' (edited)' : ''}</option>`).join('');
+ if (cur && TPLS.some(t => t.kind === cur)) $('tKind').value = cur;
+ showTpl();
+}
+$('tKind').addEventListener('change', () => { tout(''); showTpl(); });
+let PT = 0; $('tHtml').addEventListener('input', () => { clearTimeout(PT); PT = setTimeout(preview, 250); });
+$('tSave').addEventListener('click', async () => {
+ $('tSave').disabled = true;
+ try { TPLS = await call('admin_save_email_template', {kind: $('tKind').value, subject: $('tSubj').value, html: $('tHtml').value}); await loadTpls(); tout('Template saved. New emails use it right away.', 'ok'); }
+ catch(e){ tout('Not saved: ' + e.message, 'err'); }
+ $('tSave').disabled = false;
+});
+$('tReset').addEventListener('click', async ev => {
+ const b = ev.currentTarget; if (!b.dataset.armed){ b.dataset.armed = 1; b.textContent = 'Tap again to reset this template'; setTimeout(() => { delete b.dataset.armed; b.textContent = 'Reset to default'; }, 4000); return; }
+ delete b.dataset.armed; b.textContent = 'Reset to default';
+ try { await call('admin_save_email_template', {kind: $('tKind').value, reset: true}); await loadTpls(); tout('Back to the default template.', 'ok'); }
+ catch(e){ tout('Not reset: ' + e.message, 'err'); }
+});
+$('tTest').addEventListener('click', async () => {
+ $('tTest').disabled = true; tout('Sending a test of the saved template…');
+ try {
+  const sb = await window.WOTW_AUTH.client(); if (!sb) throw new Error('Sign-in service not reachable');
+  const {data, error} = await sb.functions.invoke('send-email', {body: {kind: 'template_test', template: $('tKind').value}});
+  let j = data; if (error){ try { j = await error.context.json(); } catch(x){ j = {error: error.message}; } }
+  tout(j && j.sent ? 'Test sent to ' + j.to + '. It uses the saved version, so save first if you changed it.' : 'Not sent: ' + ((j && j.error) || 'unknown error'), j && j.sent ? 'ok' : 'err');
+ } catch(e){ tout('Not sent: ' + e.message, 'err'); }
+ $('tTest').disabled = false;
+});
+$('hkCopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('hkUrl').textContent); $('hkCopy').textContent = 'Copied'; } catch(e){ $('hkCopy').textContent = 'Select it'; } setTimeout(() => $('hkCopy').textContent = 'Copy', 2000); });
+$('hkSave').addEventListener('click', async () => {
+ const v = $('hkSecret').value.trim(); if (!/^(v1,)?whsec_[A-Za-z0-9+/=]{16,}$/.test(v)){ hout('Paste the secret Supabase generated. It starts with v1,whsec_', 'err'); return; }
+ $('hkSave').disabled = true;
+ try { hookState(await call('admin_save_hook_secret', {secret: v})); $('hkSecret').value = ''; hout('Saved. Now turn the Send Email hook on in Supabase, then try a magic link to check it.', 'ok'); }
+ catch(e){ hout('Not saved: ' + e.message, 'err'); }
+ $('hkSave').disabled = false;
+});
 $('tabMail').addEventListener('click', () => tab('email'));
 $('tabUse').addEventListener('click', () => tab('usage'));
 $('rng').addEventListener('click', ev => { const b = ev.target.closest('button[data-d]'); if (b) loadUsage(+b.dataset.d); });
