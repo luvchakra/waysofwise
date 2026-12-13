@@ -41,6 +41,12 @@ The videos are not in this repository. `config.js` decides where they come from:
 - The Instagram Post button is left out: it needs the Claude desktop app.
 - Download HD opens the video file in a new tab instead of using the Claude save dialog.
 
+## Player controls (all series, all episodes)
+
+- **One tap** on the video plays or pauses it straight away (also in full screen). A quick **double tap** on the left or right third skips 10 s back or forward and keeps playing.
+- A YouTube-style **control bar** sits at the bottom of every episode: play/pause button, elapsed time, a large seek bar you can drag, and the episode length.
+- These live in `season.html` (`.ctl`, `tapAt()`, `ppIcon()`), which every series feed uses, so new episodes and new series get them automatically.
+
 ## Audio only and background play
 
 - **Audio only** (headphones button) plays the soundtrack over the poster. It uses `audio` when an episode lists one, otherwise the video file.

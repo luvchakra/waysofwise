@@ -26,14 +26,14 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
    clipping captions and art; contain shows the whole frame with thin bands above and below */
 .stage img,.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,transparent 16%,transparent 58%,rgba(10,4,10,.85) 100%)}
-.meta{position:absolute;left:16px;right:84px;bottom:max(22px,env(safe-area-inset-bottom));pointer-events:none}
+.meta{position:absolute;left:16px;right:84px;bottom:calc(64px + env(safe-area-inset-bottom));pointer-events:none}
 .meta small{display:block;color:var(--acc);font-weight:600;font-size:13px}
 .meta h2{font:400 clamp(24px,3.4vh,32px)/1.1 'Yatra One',serif;margin:4px 0 6px;text-wrap:balance}
 .meta p{margin:0;font:700 17px/1.3 Kalam,cursive;color:#ffe6c0}
 .stage audio{display:none}.audb[aria-pressed=true]{background:var(--acc);color:#2b1a1e}
 .stage.aonly::before{content:'\266A  Audio only';position:absolute;z-index:3;left:50%;top:45%;transform:translateX(-50%);padding:8px 14px;border-radius:99px;background:rgba(20,10,18,.7);color:#ffe6c0;font:700 15px Inter,system-ui,sans-serif;pointer-events:none}
 .lockc{display:inline-block;margin:4px 0 2px;padding:2px 9px;border-radius:99px;background:rgba(224,86,107,.9);color:#fff;font:700 12px Inter,system-ui,sans-serif}
-.rail{position:absolute;right:10px;bottom:max(26px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;align-items:center}
+.rail{position:absolute;right:10px;bottom:calc(68px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;align-items:center}
 .act{width:48px;height:48px;border-radius:50%;border:0;background:rgba(20,10,18,.55);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(4px)}
 @media (hover:hover){.act:hover{background:var(--acc);color:#2b1a1e}}
 .act:focus-visible{background:var(--acc);color:#2b1a1e;outline:none}
@@ -45,13 +45,18 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
 .tap{position:absolute;inset:0;border:0;background:transparent;cursor:pointer}
 .big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:86px;height:86px;border-radius:50%;background:rgba(242,154,46,.92);display:grid;place-items:center;pointer-events:none;transition:opacity .2s}
 .playing .big{opacity:0}
-.bar{position:absolute;left:0;right:0;bottom:0;height:22px;cursor:pointer;touch-action:none;z-index:2}
-.bar::before{content:'';position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.22);transition:height .15s}
-.bar i{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--acc);transition:height .15s}
-.bar b{position:absolute;bottom:-5px;left:0;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--acc);transform:scale(0);transition:transform .15s;pointer-events:none}
+/* YouTube-style control bar: play/pause, time, seek bar, length. Always at the bottom; one tap anywhere on the video also plays/pauses */
+.ctl{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;gap:10px;padding:6px 14px calc(8px + env(safe-area-inset-bottom)) 6px;background:linear-gradient(0deg,rgba(10,4,10,.75),transparent)}
+.ppb{flex:none;width:48px;height:48px;border:0;border-radius:50%;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer}
+.ppb:focus-visible{outline:3px solid #fff}
+.ctl .ct{flex:none;font:600 13px/1 Inter,sans-serif;color:#fff;font-variant-numeric:tabular-nums;min-width:34px}
+.bar{position:relative;flex:1;height:36px;cursor:pointer;touch-action:none}
+.bar::before{content:'';position:absolute;left:0;right:0;bottom:16px;height:4px;background:rgba(255,255,255,.22);transition:height .15s}
+.bar i{position:absolute;left:0;bottom:16px;height:4px;width:0;background:var(--acc);transition:height .15s}
+.bar b{position:absolute;bottom:11px;left:0;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--acc);transform:scale(0);transition:transform .15s;pointer-events:none}
 .bar:hover::before,.bar:hover i,.bar.drag::before,.bar.drag i{height:6px}
-.bar:hover b,.bar.drag b,.stage:not(.playing) .bar b{transform:scale(1)}
-.clock{position:absolute;left:16px;bottom:28px;z-index:2;font:600 13px/1 Inter,sans-serif;background:rgba(20,10,18,.75);padding:4px 8px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none}
+.bar b{transform:scale(1)}.bar.drag b{transform:scale(1.25)}
+.clock{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom));z-index:2;font:600 13px/1 Inter,sans-serif;background:rgba(20,10,18,.75);padding:4px 8px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none}
 .stage.seeking .clock{opacity:1}
 .skip{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:96px;height:96px;border-radius:50%;background:rgba(20,10,18,.6);display:grid;place-items:center;font:700 15px/1.1 Inter,sans-serif;text-align:center;opacity:0;pointer-events:none;transition:opacity .35s}
 .skip.l{left:8%}.skip.r{right:8%}.skip.on{opacity:1;transition:none}
@@ -104,8 +109,8 @@ body.vplay header.top .pg,body.vplay header.top .seas{opacity:0;visibility:hidde
 .fin .nx{font-size:14px;margin-bottom:12px}
 
 /* full screen: after a few quiet seconds every control fades away and only the video shows; a tap brings them back */
-body.fs header.top,body.fs .rail,body.fs .meta,body.fs .bar,body.fs .shade,body.fs .big,body.fs .hint{transition:opacity .9s ease,visibility .9s}
-body.fs.calm header.top,body.fs.calm .rail,body.fs.calm .meta,body.fs.calm .bar,body.fs.calm .shade,body.fs.calm .big,body.fs.calm .hint,body.fs.calm .clock{opacity:0!important;visibility:hidden;pointer-events:none!important}
+body.fs header.top,body.fs .rail,body.fs .meta,body.fs .ctl,body.fs .shade,body.fs .big,body.fs .hint{transition:opacity .9s ease,visibility .9s}
+body.fs.calm header.top,body.fs.calm .rail,body.fs.calm .meta,body.fs.calm .ctl,body.fs.calm .shade,body.fs.calm .big,body.fs.calm .hint,body.fs.calm .clock{opacity:0!important;visibility:hidden;pointer-events:none!important}
 body.fs.calm,body.fs.calm .tap{cursor:none}
 </style>
 <script src="config.js"></script>
@@ -129,7 +134,9 @@ const I = {
  auto:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l10 7-10 7z" fill="currentColor"/><path d="M19 5v14"/></svg>',
  autoOff:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l10 7-10 7z" fill="currentColor" opacity=".7"/><path d="M19 5v14"/><path d="M3 21L21 3"/></svg>',
  head:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg>',
- play:'<svg width="32" height="36" viewBox="0 0 30 34"><path d="M0 0L30 17L0 34Z" fill="#2b1a1e"/></svg>'
+ play:'<svg width="32" height="36" viewBox="0 0 30 34"><path d="M0 0L30 17L0 34Z" fill="#2b1a1e"/></svg>',
+ ppPlay:'<svg width="26" height="26" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>',
+ ppPause:'<svg width="26" height="26" viewBox="0 0 24 24"><rect x="5.5" y="4.5" width="4.5" height="15" rx="1" fill="currentColor"/><rect x="14" y="4.5" width="4.5" height="15" rx="1" fill="currentColor"/></svg>'
 };
 const feed = document.getElementById('feed'), grid = document.getElementById('grid'), drawer = document.getElementById('drawer');
 const toastEl = document.getElementById('toast');
@@ -173,7 +180,7 @@ function slideHTML(e, k){
    <button class="act audb" aria-label="Audio only" aria-pressed="${audioMode}">${I.head}<span>${audioMode ? 'Audio only: on' : 'Audio only: off'}</span></button>
    <button class="act fsb" aria-label="Full screen">${I.fs}<span>Full screen</span></button>
    <button class="act dlb" aria-label="Download ${esc(e.title)}">${I.dl}<span>Download HD</span></button>
-  </div><div class="skip l">&#9664;&#9664;<br>10 s</div><div class="skip r">&#9654;&#9654;<br>10 s</div><div class="clock"></div><div class="bar" role="slider" tabindex="0" aria-label="Seek in ${esc(e.title)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i><b></b></div></div></section>`;
+  </div><div class="skip l">&#9664;&#9664;<br>10 s</div><div class="skip r">&#9654;&#9654;<br>10 s</div><div class="clock"></div><div class="ctl"><button class="ppb" aria-label="Play">${I.ppPlay}</button><span class="ct cur">0:00</span><div class="bar" role="slider" tabindex="0" aria-label="Seek in ${esc(e.title)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i><b></b></div><span class="ct len">${esc(e.len)}</span></div></div></section>`;
 }
 function seasons(){ return Object.keys(PAGES).map(Number).sort((a, b) => a - b); }
 const goSeason = (x, label) => x === HERE ? `<button data-season="${x}">${label}</button>` : `<a class="btn" href="${esc(PAGES[x])}">${label}</a>`;
@@ -236,8 +243,8 @@ function activate(k, opt = {}){
  // ask for the next episode's link now, so swiping up starts it without waiting for the server
  if (EPS[k + 1]) videoUrl(EPS[k + 1], useAudio ? 'audio' : 'video').catch(() => {});
  v.ontimeupdate = () => { paint(st, v); posState(v); };
- v.onplay = () => { userPaused = false; st.classList.add('playing'); document.body.classList.add('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'playing'; };
- v.onpause = () => { st.classList.remove('playing'); document.body.classList.remove('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'paused'; };
+ v.onplay = () => { userPaused = false; ppIcon(st, true); st.classList.add('playing'); document.body.classList.add('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'playing'; };
+ v.onpause = () => { ppIcon(st, false); st.classList.remove('playing'); document.body.classList.remove('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'paused'; };
  v.onended = () => {
   if (!auto) return;
   if (k + 1 >= EPS.length){ feed.querySelector('.fin-s')?.scrollIntoView({behavior: 'smooth'}); return; }
@@ -294,7 +301,9 @@ function paint(st, v){
  const p = v.duration ? v.currentTime / v.duration * 100 : 0, b = st.querySelector('.bar');
  b.querySelector('i').style.width = p + '%'; b.querySelector('b').style.left = p + '%'; b.setAttribute('aria-valuenow', Math.round(p));
  st.querySelector('.clock').textContent = mmss(v.currentTime) + ' / ' + mmss(v.duration);
+ st.querySelector('.ct.cur').textContent = mmss(v.currentTime); if (v.duration) st.querySelector('.ct.len').textContent = mmss(v.duration);
 }
+function ppIcon(st, on){ const b = st.querySelector('.ppb'); if (b){ b.innerHTML = on ? I.ppPause : I.ppPlay; b.setAttribute('aria-label', on ? 'Pause' : 'Play'); } }
 let seekTip;
 function seekBy(d, side){
  const st = slide(cur)?.querySelector('.stage'), v = st?.querySelector('video,audio'); if (!v || !v.duration) return;
@@ -302,14 +311,13 @@ function seekBy(d, side){
  st.classList.add('seeking'); clearTimeout(seekTip); seekTip = setTimeout(() => st.classList.remove('seeking'), 1200);
  if (side){ const k = st.querySelector('.skip.' + side); k.classList.add('on'); clearTimeout(k._t); k._t = setTimeout(() => k.classList.remove('on'), 450); }
 }
-let lastTap = 0, tapTimer;
+let lastTap = 0, lastSide = '', skipping = false;
 function tapAt(ev){
  const r = ev.target.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, side = x < 0.33 ? 'l' : x > 0.67 ? 'r' : '';
- const now = Date.now();
- if (side && now - lastTap < 300){ clearTimeout(tapTimer); lastTap = now; unlocked = true; return seekBy(side === 'l' ? -10 : 10, side); }
- lastTap = now;
- if (!side) return toggle();
- clearTimeout(tapTimer); tapTimer = setTimeout(toggle, 300);
+ const now = Date.now(), quick = side && side === lastSide && now - lastTap < 320;
+ lastTap = now; lastSide = side;
+ if (quick){ if (!skipping) toggle(); skipping = true; unlocked = true; return seekBy(side === 'l' ? -10 : 10, side); } // double tap: undo the pause, skip 10 s
+ skipping = false; toggle();
 }
 feed.addEventListener('pointerdown', ev => {
  const bar = ev.target.closest('.bar'); if (!bar) return;
@@ -358,6 +366,7 @@ feed.addEventListener('click', ev => {
  if (k !== cur) return;
  if (ev.target.closest('.bar')) return;
  if (ev.target.closest('.tap')) return tapAt(ev);
+ if (ev.target.closest('.ppb')) return toggle();
  if (ev.target.closest('.audb')){ audioMode = !audioMode; bgAudio = false; try { localStorage.setItem('wotw.audio', audioMode ? '1' : '0'); } catch(e){} unlocked = true; syncAudio(); reopen(); toast(audioMode ? 'Audio only: the story keeps playing with the screen off.' : 'Back to video.'); return; }
  if (ev.target.closest('.autob')){ auto = !auto; try { localStorage.setItem('wotw.autonext', auto ? '1' : '0'); } catch(e){} syncAuto(); toast(auto ? 'Auto next is on: the next episode starts when one ends.' : 'Auto next is off: each episode stops at the end. Swipe up for the next.'); return; }
  if (ev.target.closest('.snd')){ muted = !muted; const v = slide(cur).querySelector('video,audio'); if (v) v.muted = muted; unlocked = true; syncSound(); if (v && v.paused) v.play().catch(()=>{}); return; }
@@ -393,7 +402,7 @@ Promise.all([fetch(DATA).then(r => r.json()), VAPI ? fetch('/api/paywall').then(
  const wake = () => { B.classList.remove('calm'); if (B.classList.contains('fs')) arm(); };
  document.addEventListener('fullscreenchange', () => { B.classList.toggle('fs', !!document.fullscreenElement); B.classList.remove('calm'); if (document.fullscreenElement){ document.activeElement?.blur?.(); arm(); } else clearTimeout(t); });
  // while hidden, the first tap only brings the controls back
- document.addEventListener('click', ev => { if (B.classList.contains('calm')){ ev.stopPropagation(); ev.preventDefault(); } wake(); }, true);
+ document.addEventListener('click', ev => { if (B.classList.contains('calm') && !ev.target.closest('.tap')){ ev.stopPropagation(); ev.preventDefault(); } wake(); }, true);
  document.addEventListener('pointermove', ev => { if (ev.pointerType === 'mouse') wake(); }, {passive: true});
  document.addEventListener('keydown', wake);
 }
