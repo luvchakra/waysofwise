@@ -116,7 +116,7 @@ function paint(lib){
  $('hist').innerHTML = html ? html + '</div>' : '<p class="empty">Nothing yet. Episodes you play show up here, and pick up where you left off.</p>';
  const sh = (lib && lib.shared_with_me || []).filter(s => CAT[s.id]);
  $('s-shared').hidden = !sh.length;
- $('shared').innerHTML = sh.map(s => card(CAT[s.id], m[s.id], {at: s.at_s, sub: `from ${s.from} · ${ago(Date.parse(s.at))}`})).join('');
+ $('shared').innerHTML = sh.map(s => card(CAT[s.id], m[s.id], {at: s.at_s, sub: `${CAT[s.id].show} · shared ${ago(Date.parse(s.at))}`})).join('');
  const mine = (lib && lib.my_shares || []).filter(s => CAT[s.id]);
  $('s-mine').hidden = !mine.length;
  $('mine').innerHTML = mine.map(s => card(CAT[s.id], m[s.id], {sub: s.opens ? `opened by ${s.opens} friend${s.opens === 1 ? '' : 's'}` : `shared ${s.times > 1 ? s.times + ' times' : ago(Date.parse(s.at))}`})).join('');
@@ -136,7 +136,7 @@ async function load(){
   await P.flush(); await P.claim();
   const lib = await P.rpc('my_library');
   const a = lib && lib.account || {};
-  $('who').textContent = a.email ? 'Signed in as ' + (a.display_name ? a.display_name + ' (' + a.email + ')' : a.email) : '';
+  $('who').textContent = a.email ? 'Signed in as ' + a.email : '';
   paint(lib);
  } catch(e){
   if (e.status === 401){ signed = false; $('cta').hidden = false; $('who').textContent = 'On this browser only.'; paint(null); }
