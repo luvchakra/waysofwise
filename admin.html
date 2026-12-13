@@ -153,6 +153,16 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
 .pl .acts button.rv{border-color:rgba(224,86,107,.5);color:#ffb3bf}
 .empty{color:var(--mute);padding:10px 2px}
 .tip{color:var(--mute);font-size:13px;margin:10px 0 0}
+.inv textarea.bl{min-height:130px;font:500 14px/1.5 Inter,sans-serif}
+.inv .fileb input{min-height:0;padding:10px 12px;font:500 14px/1.2 Inter,sans-serif}
+.bsum{margin:0;color:var(--mute);font-size:13.5px}
+.br{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:9px 2px;border-top:1px solid rgba(255,255,255,.07);font-size:14px}
+.br b{font:600 14px/1.3 Inter,sans-serif;overflow-wrap:anywhere}.br small{grid-column:1/-1;color:var(--mute);font-size:12.5px}
+.br .st{justify-self:end;padding:3px 9px;border-radius:99px;font:700 12px/1.2 Inter,sans-serif;background:rgba(255,255,255,.08);color:var(--mute)}
+.br .st.ok{background:rgba(91,209,127,.2);color:#9fe0b4}.br .st.err{background:rgba(224,86,107,.18);color:#ffb3bf}.br .st.go{background:rgba(255,209,102,.18);color:#ffe3a3}
+.br button{grid-column:1/-1;justify-self:start;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:5px 11px;min-height:32px;font:600 12.5px/1 Inter,sans-serif;cursor:pointer}
+.bprog{margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--ink);font-size:14px}
+.bprog button{border:1.5px solid rgba(224,86,107,.5);background:transparent;color:#ffb3bf;border-radius:99px;padding:6px 12px;min-height:34px;font:600 13px/1 Inter,sans-serif;cursor:pointer}
 </style>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
@@ -182,7 +192,7 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
     <label>Email<input type="email" id="invEmail" inputmode="email" placeholder="friend@example.com" required></label>
     <div class="two">
      <label>Access for<select id="invDays"><option value="">No end date</option><option value="30">30 days</option><option value="60">60 days</option><option value="90">90 days</option><option value="180">6 months</option></select></label>
-     <label>WhatsApp no. (optional)<input type="tel" id="invPhone" inputmode="tel" placeholder="+91 98765 43210"></label>
+     <label>WhatsApp no. (optional)<input type="tel" id="invPhone" inputmode="tel" placeholder="98765 43210 (+91 if no code)"></label>
     </div>
     <label>Note for you (optional)<input type="text" id="invNote" maxlength="80" placeholder="e.g. school pilot"></label>
     <div class="go">
@@ -194,6 +204,25 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
    </form>
    <div class="out" id="invOut" role="status" hidden></div>
    <p class="tip">Email invite sends a friendly invite from the mailbox in the Email tab. If it doesn't arrive, use WhatsApp or your own email app: the invite works the same way.</p>
+  </div>
+  <div class="card">
+   <h2>Invite many at once</h2>
+   <p>Paste email addresses, one per line or separated by commas. You can put a WhatsApp number after each email. Or upload a CSV file.</p>
+   <form class="inv" id="bulkForm" autocomplete="off" novalidate>
+    <label>Emails<textarea id="bulkList" class="bl" spellcheck="false" placeholder="asha@example.com, 98765 43210&#10;ravi@example.com&#10;meena@example.com"></textarea></label>
+    <div class="two">
+     <label>Access for<select id="bulkDays"><option value="">No end date</option><option value="30" selected>30 days</option><option value="60">60 days</option><option value="90">90 days</option><option value="180">6 months</option></select></label>
+     <label>Note for you (optional)<input type="text" id="bulkNote" maxlength="80" placeholder="e.g. school pilot"></label>
+    </div>
+    <label class="fileb">Upload a CSV or text file<input type="file" id="bulkFile" accept=".csv,.txt,text/csv,text/plain"></label>
+    <p class="bsum" id="bulkSum">No addresses yet.</p>
+    <div class="go">
+     <button type="button" class="em" id="bulkSend" disabled>Email all</button>
+     <button type="button" class="cp" id="bulkSave" disabled>Save only</button>
+    </div>
+   </form>
+   <div id="bulkOut"></div>
+   <p class="tip">Emails go out one every few seconds so the mailbox stays trusted. Keep this page open until it finishes. Up to 100 at a time. "Save only" adds them as Pilots without an email, so you can send each one by WhatsApp from the list below.</p>
   </div>
   <div class="card">
    <h2>Pilots</h2>
@@ -256,7 +285,7 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
     <label>Template<select id="tKind"></select></label>
     <label>Subject<input type="text" id="tSubj" maxlength="200"></label>
     <label>Body (HTML)<textarea id="tHtml" spellcheck="false"></textarea></label>
-    <p class="ph">Placeholders: <code>{{ .ConfirmationURL }}</code> the button link, <code>{{ .Token }}</code> the 6-digit code, <code>{{ .Email }}</code>, <code>{{ .NewEmail }}</code>, <code>{{ .SiteURL }}</code>.</p>
+    <p class="ph">Placeholders: <code>{{ .ConfirmationURL }}</code> the button link, <code>{{ .Token }}</code> the 6-digit code, <code>{{ .Email }}</code>, <code>{{ .NewEmail }}</code>, <code>{{ .SiteURL }}</code>, <code>{{ .Access }}</code> how long a Pilot's free access lasts (Pilot invite only).</p>
     <div class="row2"><button type="button" class="sv" id="tSave">Save template</button><button type="button" class="ts" id="tTest">Send me a test</button></div>
     <div class="row2"><button type="button" id="tReset" style="background:transparent;border:2px solid var(--line);color:var(--ink)">Reset to default</button></div>
    </form>
@@ -292,7 +321,10 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let KEY = '', TIERS = [], PILOTS = [], PF = 'active', loaded = false;
 const LINK = location.origin + '/invite';
-const text = email => `\u{1F31F} You're invited to be a Pilot of The Ways of the Wise!\n\nShort animated stories with big little lessons. As a Pilot, every video and audio story is open for you to try.\n\nSign in with ${email} here and everything unlocks by itself:\n${LINK}`;
+const longDay = d => new Date(d).toLocaleDateString('en-IN', {day: 'numeric', month: 'long', year: 'numeric'});
+/* how long the free Pilot access lasts: from a number of days (new invite) or an end date (existing pilot) */
+const access = (days, until) => days ? `free for ${days} days, until ${longDay(Date.now() + days * 864e5)}` : until ? `free until ${longDay(until)}` : 'free, with no end date';
+const text = (email, acc) => `Hello,\n\nYou've been invited to try The Ways of the Wise as a Pilot: short animated stories with big little lessons, for kids and families.\n\nAs a Pilot you can watch and listen to every story in every series. Your access is ${acc || access(0)}.\n\nSign in with ${email} here and everything is open for you:\n${LINK}`;
 const day = d => d ? new Date(d).toLocaleDateString(undefined, {day: 'numeric', month: 'short', year: 'numeric'}) : '';
 const out = (t, kind) => { const o = $('invOut'); o.hidden = !t; o.textContent = t; o.className = 'out' + (kind ? ' ' + kind : ''); };
 const timed = (url, opt = {}) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 15000); return fetch(url, {...opt, signal: c.signal}).finally(() => clearTimeout(t)); };
@@ -390,7 +422,7 @@ async function loadMail(){
 let TPLS = [];
 const tout = (t, k) => { const o = $('tOut'); o.hidden = !t; o.textContent = t; o.className = 'out' + (k ? ' ' + k : ''); };
 const hout = (t, k) => { const o = $('hkOut'); o.hidden = !t; o.textContent = t; o.className = 'out' + (k ? ' ' + k : ''); };
-const SAMPLE = {ConfirmationURL: 'https://waysofwise.com/account.html#sample-link', Token: '123456', Email: 'friend@example.com', NewEmail: 'new@example.com', SiteURL: 'https://waysofwise.com', TokenHash: 'sample', RedirectTo: 'https://waysofwise.com/account.html'};
+const SAMPLE = {ConfirmationURL: 'https://waysofwise.com/account.html#sample-link', Token: '123456', Email: 'friend@example.com', NewEmail: 'new@example.com', SiteURL: 'https://waysofwise.com', TokenHash: 'sample', RedirectTo: 'https://waysofwise.com/account.html', Access: 'free for 30 days, until 12 January 2027'};
 const fillT = (t, html) => String(t || '').replace(/\{\{\s*\.(\w+)\s*\}\}/g, (m, k) => k in SAMPLE ? (html ? esc(SAMPLE[k]) : SAMPLE[k]) : '');
 function hookState(c){ const on = !!(c && c.has_hook_secret); $('hkState').textContent = on ? 'Secret saved' : 'Not connected'; $('hkState').className = 'hk' + (on ? ' on' : ''); }
 function showTpl(){
@@ -512,8 +544,9 @@ $('pf').addEventListener('click', ev => { const b = ev.target.closest('button[da
 $('pilots').addEventListener('click', async ev => {
  const b = ev.target.closest('button[data-act]'); if (!b) return;
  const e = b.dataset.e, a = b.dataset.act;
- if (a === 'wa') return whatsapp(e, '');
- if (a === 'mail') return mailApp(e);
+ const pp = (PILOTS || []).find(x => x.email === e) || {};
+ if (a === 'wa') return whatsapp(e, '', null, access(0, pp.until));
+ if (a === 'mail') return mailApp(e, access(0, pp.until));
  if (a === 'revoke'){
   if (!confirmLite(b, 'Tap to confirm')) return;
   b.disabled = true;
@@ -523,18 +556,27 @@ $('pilots').addEventListener('click', async ev => {
  if (a === 'restore'){ $('invEmail').value = e; $('invEmail').scrollIntoView({behavior: 'smooth', block: 'center'}); $('invEmail').focus(); }
 });
 
-function whatsapp(email, phone, win){
- const n = String(phone || '').replace(/\D/g, '');
- const url = `https://wa.me/${n}?text=${encodeURIComponent(text(email))}`;
+/* a WhatsApp number without a country code is taken as Indian (+91) */
+function waNumber(phone){
+ let n = String(phone || '').trim(); const plus = n.startsWith('+'); n = n.replace(/\D/g, '');
+ if (!n || plus) return n;
+ if (n.startsWith('00')) return n.slice(2);
+ if (n.length === 11 && n.startsWith('0')) n = n.slice(1);
+ return n.length === 10 ? '91' + n : n;
+}
+function whatsapp(email, phone, win, acc){
+ const n = waNumber(phone);
+ const url = `https://wa.me/${n}?text=${encodeURIComponent(text(email, acc))}`;
  if (win) win.location.href = url; else window.open(url, '_blank', 'noopener');
 }
-function mailApp(email){
- location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent("You're invited to be a Pilot of The Ways of the Wise")}&body=${encodeURIComponent(text(email))}`;
+function mailApp(email, acc){
+ location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent("Your invitation to The Ways of the Wise")}&body=${encodeURIComponent(text(email, acc))}`;
 }
-async function save(send){
+async function save(send, o){
+ o = o || {email: $('invEmail').value.trim(), days: +$('invDays').value || null, note: $('invNote').value.trim() || null};
  KEY = (await window.WOTW_AUTH.token()) || KEY;
  const r = await timed('/api/invite', {method: 'POST', headers: {Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json'},
-  body: JSON.stringify({email: $('invEmail').value.trim(), tier: 'pilot', days: +$('invDays').value || null, note: $('invNote').value.trim() || null, send})});
+  body: JSON.stringify({email: o.email, tier: 'pilot', days: o.days, note: o.note, send})});
  const j = await r.json().catch(() => ({}));
  if (!r.ok) throw new Error(j.error || 'could not save the invite (' + r.status + ')');
  return j;
@@ -546,20 +588,100 @@ document.querySelector('.go').addEventListener('click', async ev => {
  const go = b.dataset.go;
  // open the WhatsApp tab now, while the tap still counts, so the browser doesn't block it
  const win = go === 'wa' ? window.open('', '_blank') : null;
- document.querySelectorAll('.go button').forEach(x => x.disabled = true);
+ document.querySelectorAll('#invForm .go button').forEach(x => x.disabled = true);
  out('Saving the invite…');
  try {
-  const j = await save(go === 'send');
+  const j = await save(go === 'send'), acc = access(+$('invDays').value || 0);
   if (go === 'send') out(j.email && j.email.sent ? `Invite saved and a sign-in email is on its way to ${email}. Once they sign in, everything is open for them.` : `Invite saved, but the email could not be sent (${(j.email && j.email.error) || 'email not set up'}). Send it by WhatsApp or your email app instead.`, j.email && j.email.sent ? 'ok' : 'err');
-  if (go === 'wa'){ whatsapp(email, $('invPhone').value, win); out(`Invite saved. WhatsApp is open with the message for ${email}.`, 'ok'); }
-  if (go === 'mail'){ mailApp(email); out(`Invite saved. Your email app has the message ready for ${email}.`, 'ok'); }
-  if (go === 'copy'){ try { await navigator.clipboard.writeText(text(email)); out('Invite saved and the message is copied. Paste it anywhere.', 'ok'); } catch(e){ out('Invite saved. Copy this message:\n\n' + text(email), 'ok'); } }
+  if (go === 'wa'){ whatsapp(email, $('invPhone').value, win, acc); out(`Invite saved. WhatsApp is open with the message for ${email}.`, 'ok'); }
+  if (go === 'mail'){ mailApp(email, acc); out(`Invite saved. Your email app has the message ready for ${email}.`, 'ok'); }
+  if (go === 'copy'){ try { await navigator.clipboard.writeText(text(email, acc)); out('Invite saved and the message is copied. Paste it anywhere.', 'ok'); } catch(e){ out('Invite saved. Copy this message:\n\n' + text(email, acc), 'ok'); } }
   PILOTS = await call('admin_invites').catch(() => PILOTS); TIERS = await call('admin_tiers').catch(() => TIERS); drawPilots(); drawTiers();
  } catch(e){
   if (win) win.close();
   out(e.name === 'AbortError' ? 'The server took too long. Try again.' : 'Not saved: ' + e.message, 'err');
  }
- document.querySelectorAll('.go button').forEach(x => x.disabled = false);
+ document.querySelectorAll('#invForm .go button').forEach(x => x.disabled = false);
+});
+/* ---- bulk invites: parse, then save (and email) one by one, paced so the mailbox keeps a good reputation ---- */
+const MAXB = 100, GAP = 4000;
+let BULK = [], RUN = null;
+function parseBulk(raw){
+ const seen = new Set(), rows = []; let dup = 0, bad = 0;
+ for (const line of String(raw || '').split(/\r?\n/)){
+  const emails = line.match(/[^\s,;<>"']+@[^\s,;<>"']+\.[^\s,;<>"']+/g) || [];
+  if (!emails.length){ if (/\S/.test(line) && !/^\s*(e-?mail|name|phone)/i.test(line)) bad++; continue; }
+  const rest = emails.reduce((t, e) => t.replace(e, ' '), line);
+  const ph = (rest.match(/\+?\d[\d\s().-]{8,}\d/) || [''])[0];
+  emails.forEach((e, i) => {
+   e = e.toLowerCase().replace(/[.)]+$/, '');
+   if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(e)){ bad++; return; }
+   if (seen.has(e)){ dup++; return; }
+   seen.add(e); rows.push({email: e, phone: emails.length === 1 ? ph.trim() : '', st: '', msg: ''});
+  });
+ }
+ return {rows, dup, bad};
+}
+function bulkPreview(){
+ if (RUN) return;
+ const {rows, dup, bad} = parseBulk($('bulkList').value);
+ BULK = rows.slice(0, MAXB);
+ const bits = [`${rows.length} address${rows.length === 1 ? '' : 'es'} found`];
+ if (dup) bits.push(`${dup} repeated, skipped`);
+ if (bad) bits.push(`${bad} line${bad === 1 ? '' : 's'} without a valid email, skipped`);
+ if (rows.length > MAXB) bits.push(`only the first ${MAXB} will be sent this time`);
+ const ph = BULK.filter(r => r.phone).length; if (ph) bits.push(`${ph} with a WhatsApp number`);
+ $('bulkSum').textContent = rows.length ? bits.join(' · ') + '.' : (bad ? bits.slice(1).join(' · ') + '.' : 'No addresses yet.');
+ $('bulkSend').disabled = $('bulkSave').disabled = !BULK.length;
+ $('bulkSend').textContent = BULK.length ? `Email all ${BULK.length}` : 'Email all';
+ $('bulkOut').innerHTML = '';
+}
+function bulkDraw(){
+ const L = {ok: 'Sent', saved: 'Saved', err: 'Failed', go: 'Sending…', '': 'Waiting'};
+ const done = BULK.filter(r => r.st === 'ok' || r.st === 'saved').length, bad = BULK.filter(r => r.st === 'err').length;
+ $('bulkOut').innerHTML = `<div class="bprog" role="status"><span>${RUN ? 'Working' : 'Finished'}: ${done} done${bad ? `, ${bad} failed` : ''}, ${BULK.length - done - bad} left.</span>${RUN ? '<button type="button" id="bulkStop">Stop</button>' : ''}</div>` +
+  BULK.map((r, i) => `<div class="br"><b>${esc(r.email)}</b><span class="st ${r.st === 'saved' ? 'ok' : esc(r.st)}">${L[r.st]}</span>${r.msg ? `<small>${esc(r.msg)}</small>` : ''}${(r.st === 'ok' || r.st === 'saved') && r.phone ? `<button type="button" data-bwa="${i}">WhatsApp ${esc(r.phone)}</button>` : ''}</div>`).join('');
+}
+async function bulkRun(send){
+ if (RUN || !BULK.length) return;
+ const days = +$('bulkDays').value || null, note = $('bulkNote').value.trim() || null;
+ RUN = {stop: false, acc: access(days || 0)};
+ $('bulkSend').disabled = $('bulkSave').disabled = $('bulkList').disabled = $('bulkFile').disabled = true;
+ for (const r of BULK){ if (r.st !== 'ok' && r.st !== 'saved'){ r.st = ''; r.msg = ''; } }
+ bulkDraw();
+ let first = true;
+ for (const r of BULK){
+  if (RUN.stop) break;
+  if (r.st === 'ok' || r.st === 'saved') continue;
+  if (send && !first) await new Promise(ok => setTimeout(ok, GAP));
+  if (RUN.stop) break;
+  first = false; r.st = 'go'; bulkDraw();
+  try {
+   const j = await save(send, {email: r.email, days, note});
+   if (!send) r.st = 'saved';
+   else if (j.email && j.email.sent) r.st = 'ok';
+   else { r.st = 'err'; r.msg = 'Saved as a Pilot, but the email was not sent: ' + ((j.email && j.email.error) || 'email not set up') + '.'; }
+  } catch(e){ r.st = 'err'; r.msg = e.name === 'AbortError' ? 'The server took too long.' : 'Not saved: ' + e.message; }
+  bulkDraw();
+ }
+ const acc = RUN.acc; RUN = null;
+ $('bulkList').disabled = $('bulkFile').disabled = false; $('bulkSend').disabled = $('bulkSave').disabled = false;
+ $('bulkOut').dataset.acc = acc;
+ bulkDraw();
+ PILOTS = await call('admin_invites').catch(() => PILOTS); TIERS = await call('admin_tiers').catch(() => TIERS); drawPilots(); drawTiers();
+}
+$('bulkList').addEventListener('input', bulkPreview);
+$('bulkFile').addEventListener('change', async () => {
+ const f = $('bulkFile').files[0]; if (!f) return;
+ if (f.size > 512 * 1024){ $('bulkSum').textContent = 'That file is too big. Use a CSV under 500 KB.'; return; }
+ const t = await f.text(); $('bulkList').value = ($('bulkList').value.trim() ? $('bulkList').value.trim() + '\n' : '') + t; $('bulkFile').value = ''; bulkPreview();
+});
+$('bulkSend').addEventListener('click', () => bulkRun(true));
+$('bulkSave').addEventListener('click', () => bulkRun(false));
+$('bulkOut').addEventListener('click', ev => {
+ if (ev.target.id === 'bulkStop' && RUN){ RUN.stop = true; ev.target.disabled = true; ev.target.textContent = 'Stopping…'; return; }
+ const b = ev.target.closest('button[data-bwa]'); if (!b) return;
+ const r = BULK[+b.dataset.bwa]; if (r) whatsapp(r.email, r.phone, null, $('bulkOut').dataset.acc || access(+$('bulkDays').value || 0));
 });
 window.WOTW_OFFERS = {ready(k){ KEY = k; if (location.hash === '#offers') tab('offers'); if (location.hash === '#email') tab('email'); if (location.hash === '#usage') tab('usage'); if (location.hash === '#voices') tab('voices'); }};
 }
