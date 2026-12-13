@@ -72,7 +72,8 @@ async function settings() {
   return data || {};
 }
 // Spam filters score bare HTML fragments, missing plain text and unusual headers, so every email goes out as a
-// full HTML document with a plain-text part, a preheader, Reply-To, and (for invites) List-Unsubscribe.
+// full HTML document with a plain-text part, a preheader and Reply-To. No List-Unsubscribe: these are one-to-one
+// service emails, and that header makes Gmail file them under Promotions.
 function documentOf(html: string, subject: string) {
   if (/^\s*(<!doctype|<html)/i.test(html)) return html;
   const pre = textOf(html).split("\n").map((l) => l.trim()).filter((l) => l && !/^(https?:|The Ways of the Wise$)/.test(l)).slice(0, 2).join(" ").slice(0, 140);
@@ -80,7 +81,7 @@ function documentOf(html: string, subject: string) {
     `<meta name="color-scheme" content="light"><title>${esc(subject)}</title></head><body style="margin:0;padding:0;background:#fff7ec">` +
     `<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#fff7ec;font-size:1px;line-height:1px">${esc(pre)}</div>${html}</body></html>`;
 }
-async function deliver(cfg: any, to: string, subject: string, html: string, opts: { invite?: boolean } = {}) {
+async function deliver(cfg: any, to: string, subject: string, html: string) {
   if (!cfg.host || !cfg.username || !cfg.password) throw Object.assign(new Error("Email is not set up yet. Fill in Email settings on the admin page."), { status: 409, code: "not_configured" });
   const port = Number(cfg.port) || 465;
   if (port === 25 || port === 587) throw Object.assign(new Error(`Port ${port} is blocked here. Use port 465 (SSL).`), { status: 400, code: "port" });
@@ -91,9 +92,7 @@ async function deliver(cfg: any, to: string, subject: string, html: string, opts
     connectionTimeout: 10000, greetingTimeout: 10000, socketTimeout: 15000, disableFileAccess: true, disableUrlAccess: true,
   });
   const subj = subject.replace(/[\r\n]+/g, " ");
-  const headers: Record<string, string> = {};
-  if (opts.invite) headers["List-Unsubscribe"] = `<mailto:${fromAddr}?subject=Unsubscribe>`;
-  else headers["Auto-Submitted"] = "auto-generated";
+  const headers: Record<string, string> = { "Auto-Submitted": "auto-generated" };
   try { await t.sendMail({ from, to, replyTo: fromAddr, subject: subj, html: documentOf(html, subj), text: textOf(html), headers }); }
   catch (e) {
     const [code, error] = reason(e);
@@ -166,7 +165,7 @@ Deno.serve(async (req) => {
       m = render(cfg, tk, { ConfirmationURL: "https://waysofwise.com/account.html#sample-link", Token: "123456", TokenHash: "sample", Email: to, NewEmail: to, SiteURL: "https://waysofwise.com", RedirectTo: "https://waysofwise.com/account.html" });
       m.subject = "[Test] " + m.subject;
     } else m = { subject: "Test email from The Ways of the Wise", html: `<p style="font-family:Arial,sans-serif;font-size:16px">&#127775; Your email settings work. Emails will be sent from <b>${esc(fromAddr)}</b>.</p>` };
-    await deliver(cfg, to, m.subject, m.html, { invite: kind === "invite" || body.template === "pilot_invite" });
+    await deliver(cfg, to, m.subject, m.html);
     return json({ sent: true, to });
   } catch (e) {
     return json({ sent: false, code: (e as any).code || "send", error: (e as Error).message }, (e as any).status || 500);
