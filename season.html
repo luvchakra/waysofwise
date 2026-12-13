@@ -39,7 +39,8 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
 .meta h2{font:400 clamp(24px,3.4vh,32px)/1.1 'Yatra One',serif;margin:4px 0 6px;text-wrap:balance}
 .meta p{margin:0;font:700 17px/1.3 Kalam,cursive;color:#ffe6c0}
 .stage audio{display:none}.audb[aria-pressed=true]{background:var(--acc);color:#2b1a1e}
-.stage.aonly::before{content:'\266A  Audio only';position:absolute;z-index:3;left:50%;top:45%;transform:translateX(-50%);padding:8px 14px;border-radius:99px;background:rgba(20,10,18,.7);color:#ffe6c0;font:700 15px Inter,system-ui,sans-serif;pointer-events:none}
+.stage canvas.tf{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.stage.aonly::before{content:'\266A  Audio only';position:absolute;z-index:3;left:14px;top:calc(96px + env(safe-area-inset-top));padding:8px 14px;border-radius:99px;background:rgba(20,10,18,.7);color:#ffe6c0;font:700 15px Inter,system-ui,sans-serif;pointer-events:none}
 .lockc{display:inline-block;margin:4px 0 2px;padding:2px 9px;border-radius:99px;background:rgba(224,86,107,.9);color:#fff;font:700 12px Inter,system-ui,sans-serif}
 .rail{position:absolute;right:10px;bottom:calc(68px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;align-items:center}
 .act{width:48px;height:48px;border-radius:50%;border:0;background:rgba(20,10,18,.55);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(4px)}
@@ -159,6 +160,8 @@ header.top .bk{transition:opacity .3s,visibility .3s}
 <script src="progress.js"></script>
 <script src="gate.js" data-guard></script>
 <link rel="manifest" href="/manifest.webmanifest">
+<script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e});</script>
+
 <meta name="theme-color" content="#1a1020">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/img/app/apple-180.png">
@@ -167,6 +170,7 @@ header.top .bk{transition:opacity .3s,visibility .3s}
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ways of Wise">
 <script src="install.js" defer></script>
+<script src="share.js" defer></script>
 </head>
 <body>
 <header class="top"><div><a class="act bk" id="bk" href="/whisker" aria-label="Back to the series"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a><div class="ttl"><h1>The Ways of Whisker</h1><nav class="seas" id="seas" aria-label="Seasons"></nav></div>
@@ -219,7 +223,7 @@ const VBASE = (window.WOTW && window.WOTW.VIDEO_BASE) || '', VAPI = (window.WOTW
 const vcache = {};
 async function authHeader(){ const t = window.WOTW_AUTH ? await window.WOTW_AUTH.token() : ''; return t ? {Authorization: 'Bearer ' + t} : {}; }
 async function videoUrl(e, kind){
- const aud = kind === 'audio' && !!(VAPI || e.audio), key = e.id + (aud ? ':a' : '');
+ const aud = kind === 'audio' && !!e.audio, key = e.id + (aud ? ':a' : '');
  if (!VAPI) return VBASE + (aud ? e.audio : e.video);
  const c = vcache[key]; if (c && c.exp > Date.now()) return c.url;
  const r = await fetch(VAPI + (VAPI.includes('?') ? '&' : '?') + 'id=' + encodeURIComponent(e.id) + (aud ? '&kind=audio' : ''), {headers: await authHeader()});
@@ -267,12 +271,11 @@ async function shareCode(e){
 }
 function shareText(e){ return `"${e.nugget}" \u2014 ${e.title}, ${SHOW}`; }
 function openShare(e){
- shareE = e; const sh = document.getElementById('sheet'), m = media(), at = m && !m.ended ? m.currentTime : 0;
- sh.querySelector('h3').textContent = e.title; sh.querySelector('q').textContent = e.nugget || '';
- const lab = sh.querySelector('label'); lab.hidden = at < 5; lab.querySelector('span').textContent = 'Start at ' + mmss(at); lab.querySelector('input').checked = false; lab.dataset.at = at;
- sh.querySelector('.nat').hidden = !navigator.share;
- sh.classList.add('on'); fillShare(); sh.querySelector('.wa').focus();
- shareCode(e).then(fillShare);
+ shareE = e; const m = media(), at = m && !m.ended ? m.currentTime : 0;
+ if (!window.WOTW_SHARE){ copyLink(); return; }
+ WOTW_SHARE.open({title: e.title, nugget: e.nugget || '', show: SHOW, len: e.len, series: SERIES, poster: e.poster, at,
+  urlFor: t => PROG ? PROG.shareUrl(e.id, t, myCode) : location.href});
+ shareCode(e).then(() => WOTW_SHARE.refresh());
 }
 function shareLink(){ const sh = document.getElementById('sheet'), lab = sh.querySelector('label'), at = !lab.hidden && lab.querySelector('input').checked ? +lab.dataset.at : 0; return PROG ? PROG.shareUrl(shareE.id, at, myCode) : location.href; }
 function fillShare(){
@@ -321,7 +324,7 @@ function openSeason(x, id){
 function slide(k){ return feed.querySelector(`.slide[data-i="${k}"]`); }
 function activate(k, opt = {}){
  if (k === cur && !opt.force) return;
- if (cur >= 0){ const old = slide(cur); const m = old && old.querySelector('video,audio'); if (m){ if (PROG && m.currentTime > 0 && EPS[cur]) PROG.tick(EPS[cur], m.currentTime, m.duration); m.pause(); m.remove(); } old && old.querySelectorAll('.nudge,.nextin').forEach(n => n.remove()); clearInterval(nextT); old && old.querySelector('.stage').classList.remove('playing', 'aonly'); }
+ if (cur >= 0){ const old = slide(cur); const m = old && old.querySelector('video,audio'); if (m){ if (PROG && m.currentTime > 0 && EPS[cur]) PROG.tick(EPS[cur], m.currentTime, m.duration); m.pause(); m.remove(); } old && old.querySelectorAll('.nudge,.nextin,.tf').forEach(n => n.remove()); clearInterval(nextT); old && old.querySelector('.stage').classList.remove('playing', 'aonly'); }
  cur = k;
  grid.querySelectorAll('button[data-id]').forEach(b => b.setAttribute('aria-current', b.dataset.id === EPS[k].id ? 'true' : 'false'));
  try { history.replaceState(null, '', CLEAN + '#' + EPS[k].id); } catch(e){}
@@ -333,6 +336,7 @@ function activate(k, opt = {}){
   v.setAttribute('disablepictureinpicture', ''); v.setAttribute('controlslist', 'nofullscreen');
  }
  v.preload = 'auto'; v.muted = muted;
+ if (useAudio) titlePage(st, e, k);
  st.classList.toggle('aonly', useAudio);
  st.insertBefore(v, st.querySelector('.tap'));
  const play = opt.play ?? unlocked;
@@ -343,6 +347,7 @@ function activate(k, opt = {}){
  videoUrl(e, useAudio ? 'audio' : 'video').then(u => {
   if (cur !== k || !v.isConnected) return;
   v.src = at ? u + '#t=' + at.toFixed(2) : u;
+  if (at) v.addEventListener('loadedmetadata', () => { if (Math.abs(v.currentTime - at) > 0.5) v.currentTime = at; }, {once: true});
   if (play) v.play().catch(() => { if (useAudio) return; v.muted = true; muted = true; syncSound(); v.play().catch(() => {}); });
  }).catch(err => {
   // signed out (or the sign-in ran out): back to the landing page, then straight back here after signing in
@@ -380,6 +385,25 @@ function lockChip(e){
  return `<span class="lockc">&#128274; ${f.video && f.audio ? 'Members' : f.video ? 'Video for members · audio free' : 'Audio for members · video free'}</span>`;
 }
 function media(){ return cur >= 0 ? slide(cur)?.querySelector('video,audio') : null; }
+/* audio only: show the episode's title page (the opening frame of its video) instead of a mid-story frame.
+   A detached video loads just that moment, it is painted onto a canvas, then the video is dropped. */
+const TITLE_AT = SERIES === 'vedas' ? 5.5 : 3;
+function titlePage(st, e, k){
+ videoUrl(e, 'video').then(u => {
+  if (cur !== k) return;
+  const t = document.createElement('video'); t.muted = true; t.playsInline = true; t.preload = 'auto';
+  const done = () => { t.removeAttribute('src'); t.load(); };
+  t.onseeked = () => {
+   if (cur !== k || !st.classList.contains('aonly')) return done();
+   const c = document.createElement('canvas'); c.className = 'tf'; c.width = t.videoWidth || 540; c.height = t.videoHeight || 960;
+   try { c.getContext('2d').drawImage(t, 0, 0, c.width, c.height); st.querySelector('.tf')?.remove(); st.querySelector('img').after(c); } catch(err){}
+   done();
+  };
+  t.onloadedmetadata = () => { t.currentTime = Math.min(TITLE_AT, (t.duration || 10) / 2); };
+  t.onerror = done;
+  t.src = u;
+ }).catch(() => {});   // locked video: the poster stays
+}
 function reopen(opt){ const m = media(), at = m ? m.currentTime : 0, playing = m ? (!m.paused || !userPaused) && unlocked : false; activate(cur, {force: true, at, play: playing, ...opt}); }
 function setMeta(e){
  if (!('mediaSession' in navigator)) return;
