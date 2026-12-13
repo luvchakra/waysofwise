@@ -10,8 +10,8 @@
 <meta property="og:site_name" content="The Ways of the Wise">
 <meta property="og:title" content="The Ways of the Wise">
 <meta property="og:description" content="Swipe through short animated stories, each ending with one lesson worth keeping.">
-<meta property="og:image" content="https://waysofwise.vercel.app/img/ep01.jpg">
-<meta property="og:url" content="https://waysofwise.vercel.app/">
+<meta property="og:image" content="https://waysofwise.com/img/ep01.jpg">
+<meta property="og:url" content="https://waysofwise.com/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Kalam:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -158,8 +158,10 @@ header.top .bk{transition:opacity .3s,visibility .3s}
 <script src="config.js"></script>
 <script src="auth.js"></script>
 <script src="progress.js"></script>
+<script src="gate.js" data-guard></script>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#1a1020">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/img/app/apple-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/app/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -168,7 +170,7 @@ header.top .bk{transition:opacity .3s,visibility .3s}
 <script src="install.js" defer></script>
 </head>
 <body>
-<header class="top"><div><a class="act bk" id="bk" href="whisker.html" aria-label="Back to the series"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a><div class="ttl"><h1>The Ways of Whisker</h1><nav class="seas" id="seas" aria-label="Seasons"></nav></div>
+<header class="top"><div><a class="act bk" id="bk" href="/whisker" aria-label="Back to the series"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a><div class="ttl"><h1>The Ways of Whisker</h1><nav class="seas" id="seas" aria-label="Seasons"></nav></div>
  <button class="act" id="list" aria-label="All episodes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="4" width="6" height="7" rx="1"/><rect x="14" y="4" width="6" height="7" rx="1"/><rect x="4" y="14" width="6" height="7" rx="1"/><rect x="14" y="14" width="6" height="7" rx="1"/></svg></button></div></header>
 <main class="feed" id="feed"><div class="empty">Loading episodes…</div></main>
 <div class="hint" id="hint">Swipe up for the next episode · double-tap the sides to skip 10 s</div>
@@ -227,7 +229,7 @@ async function videoUrl(e, kind){
 }
 document.title = `${SHOW} · Season ${HERE}`;
 document.querySelector('header.top h1').textContent = SHOW;
-document.getElementById('bk').href = (SCIENCE ? 'science' : VEDAS ? 'vedas' : 'whisker') + '.html#s' + HERE;
+document.getElementById('bk').href = '/' + (SCIENCE ? 'science' : VEDAS ? 'vedas' : 'whisker') + '#s' + HERE;
 const PER = 12, seasonOf = e => VEDAS ? (e.season || 1) : Math.ceil(e.n / PER), epIn = e => VEDAS ? e.n : e.n - (seasonOf(e) - 1) * PER;
 let ALL = [], EPS = [], SEASON = HERE, io = null, cur = -1, muted = false, unlocked = false, DL = null, tt;
 const toast = t => { toastEl.textContent = t; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('on'), 3200); };
@@ -345,7 +347,11 @@ function activate(k, opt = {}){
   v.src = at ? u + '#t=' + at.toFixed(2) : u;
   if (at) v.addEventListener('loadedmetadata', () => { if (Math.abs(v.currentTime - at) > 0.5) v.currentTime = at; }, {once: true});
   if (play) v.play().catch(() => { if (useAudio) return; v.muted = true; muted = true; syncSound(); v.play().catch(() => {}); });
- }).catch(err => toast(err && (err.status === 401 || err.status === 402) ? lockMsg(e, useAudio) : 'Could not load the video. Reload and try again.'));
+ }).catch(err => {
+  // signed out (or the sign-in ran out): back to the landing page, then straight back here after signing in
+  if (err && err.status === 401){ if (window.WOTW_GATE) window.WOTW_GATE.setNext(location.pathname + location.search + location.hash); toast('Please sign in to watch.'); setTimeout(() => location.replace('/account?mode=login'), 1200); return; }
+  toast(err && err.status === 402 ? lockMsg(e, useAudio) : 'Could not load the video. Reload and try again.');
+ });
  // ask for the next episode's link now, so swiping up starts it without waiting for the server
  if (EPS[k + 1]) videoUrl(EPS[k + 1], useAudio ? 'audio' : 'video').catch(() => {});
  v.ontimeupdate = () => { paint(st, v); posState(v); if (PROG && v.currentTime > 0) PROG.tick(e, v.currentTime, v.duration); };
@@ -535,7 +541,7 @@ document.getElementById('close').addEventListener('click', () => drawer.classLis
 grid.addEventListener('click', ev => { const b = ev.target.closest('button[data-id]'); if (!b) return; drawer.classList.remove('on'); unlocked = true; const e = ALL.find(x => x.id === b.dataset.id); openSeason(seasonOf(e), e.id); });
 document.getElementById('seas').addEventListener('click', ev => { const b = ev.target.closest('button[data-season]'); if (b) openSeason(+b.dataset.season); });
 setTimeout(() => document.getElementById('hint').style.opacity = 0, 6000);
-Promise.all([fetch(DATA).then(r => r.json()), VAPI ? fetch('/api/paywall').then(r => r.ok ? r.json() : {}).catch(() => ({})) : {}]).then(([list, lock]) => { LOCK = lock || {}; ALL = list.filter(e => e && e.video).map(e => ({...e, src: VAPI ? '' : VBASE + e.video})).sort((a, b) => a.n - b.n); for (const e of ALL) PAGES[seasonOf(e)] = 'season.html?s=' + seasonOf(e) + QSER; if (!PAGES[HERE]) PAGES[HERE] = 'season.html?s=' + HERE + QSER; const h = ALL.find(e => '#' + e.id === location.hash); SEASON = HERE; if (h) startId = h.id; if (h && PROG && PARAM_R) PROG.noteRef(h.id, PARAM_R, PARAM_T); render(); if (h) openSeason(SEASON, h.id); if (PROG) PROG.pull().then(ok => ok && paintBars()); })
+Promise.all([fetch(DATA).then(r => r.json()), VAPI ? fetch('/api/paywall').then(r => r.ok ? r.json() : {}).catch(() => ({})) : {}]).then(([list, lock]) => { LOCK = lock || {}; ALL = list.filter(e => e && e.video).map(e => ({...e, src: VAPI ? '' : VBASE + e.video})).sort((a, b) => a.n - b.n); for (const e of ALL) PAGES[seasonOf(e)] = '/season?s=' + seasonOf(e) + QSER; if (!PAGES[HERE]) PAGES[HERE] = '/season?s=' + HERE + QSER; const h = ALL.find(e => '#' + e.id === location.hash); SEASON = HERE; if (h) startId = h.id; if (h && PROG && PARAM_R) PROG.noteRef(h.id, PARAM_R, PARAM_T); render(); if (h) openSeason(SEASON, h.id); if (PROG) PROG.pull().then(ok => ok && paintBars()); })
  .catch(() => { feed.innerHTML = '<div class="empty">Could not load the episode list. Reload the page.</div>'; });
 (async () => { try { DL = await window.claude?.use?.('downloads'); } catch(e){ DL = null; } if (DL) document.body.classList.remove('nodl'); })();
 }

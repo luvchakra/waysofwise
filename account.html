@@ -20,9 +20,14 @@ input:focus{outline:none;border-color:#ffd166}
 .go:active{transform:translateY(3px);box-shadow:0 1px 0 #c99a2e}
 /* signed out */
 .hello{border-radius:26px;padding:22px 18px;background:linear-gradient(140deg,#5b3fd6,#9b4fc9 60%,#d9578f);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.amark{width:60px;height:60px;margin:0 0 10px;filter:drop-shadow(0 6px 16px rgba(242,133,42,.3))}
 .hello h2{margin:0 0 4px;font:800 26px/1.1 'Baloo 2',sans-serif}
 .hello p{margin:0 0 16px;color:#f3e6ff}
 .hello form{display:grid;gap:12px}
+.loading{display:flex;align-items:center;justify-content:center;gap:12px;min-height:160px;border-radius:26px;background:var(--card);color:var(--mute);font:700 17px 'Baloo 2',Inter,sans-serif}
+.spin{width:26px;height:26px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#ffd166;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;margin:0 0 18px;border-radius:99px;background:rgba(0,0,0,.22)}
 .tabs button{min-height:46px;border:0;border-radius:99px;background:transparent;color:#f3e6ff;font:800 17px/1 'Baloo 2',sans-serif;cursor:pointer}
 .tabs button[aria-selected=true]{background:#fff;color:#5b3fd6;box-shadow:0 3px 0 rgba(0,0,0,.18)}
@@ -86,9 +91,11 @@ input:focus{outline:none;border-color:#ffd166}
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script src="auth.js"></script>
+<script src="gate.js"></script>
 <script src="progress.js"></script>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#1a1020">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/img/app/apple-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/app/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -97,12 +104,14 @@ input:focus{outline:none;border-color:#ffd166}
 <script src="install.js" defer></script>
 </head>
 <body>
-<header class="appbar"><a class="brand" href="index.html" aria-label="The Ways of the Wise, home"><i>W</i><span>The Ways of the Wise</span></a><nav class="toplinks" aria-label="Site"><a href="index.html">Home</a><a href="whisker.html">Whisker</a><a href="vedas.html">Vedas</a><a href="science.html">Science</a><a href="library.html">Library</a></nav><a class="icon" href="account.html" aria-label="Account" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a></header>
+<header class="appbar"><a class="brand" href="/" aria-label="The Ways of the Wise, home"><img src="/img/logo/mark.svg" alt="" width="30" height="30"><span>The Ways of the Wise</span></a><nav class="toplinks" aria-label="Site"><a href="/">Home</a><a href="/whisker">Whisker</a><a href="/vedas">Vedas</a><a href="/science">Science</a><a href="/library">Library</a></nav><a class="icon" href="/account" aria-label="Account" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a></header>
 <main>
  <h1>Your account</h1>
+ <div class="loading" id="loading" role="status"><span class="spin" aria-hidden="true"></span>Checking your account…</div>
  <section class="hello" id="out" hidden>
   <div class="tabs" role="tablist" aria-label="Join or log in"><button type="button" role="tab" id="t-signup" data-mode="signup">Join free</button><button type="button" role="tab" id="t-login" data-mode="login">Log in</button></div>
   <div id="formbox">
+   <img class="amark" src="/img/logo/mark.svg" alt="" width="60" height="60">
    <h2 id="ah">Join The Ways of the Wise</h2>
    <p id="ap">Make a free account to keep your place in every story, on every device.</p>
    <button type="button" class="gbtn" id="g" hidden><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Continue with Google</span></button>
@@ -141,22 +150,30 @@ input:focus{outline:none;border-color:#ffd166}
   </section>
   <dl class="stats"><div><dt>Episodes watched</dt><dd id="watched">–</dd></div><div><dt>Finished</dt><dd id="finished">–</dd></div><div><dt>Minutes watched</dt><dd id="minutes">–</dd></div><div><dt>Episodes shared</dt><dd id="shared">–</dd></div><div><dt>Member since</dt><dd id="joined">–</dd></div></dl>
   <nav class="tiles" aria-label="Shortcuts">
-   <a class="tile" href="library.html"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M20 7v10"/><path d="M8 9.5l4.5 2.5L8 14.5z" fill="currentColor"/></svg></i><span><b>Your library</b><small>History, resume points and episodes shared with you</small></span><span class="ar">&rsaquo;</span></a>
-   <a class="tile adm" id="adm" href="admin.html" hidden><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i><span><b>Admin portal</b><small>Paywall, offers and pilot invites</small></span><span class="ar">&rsaquo;</span></a>
+   <a class="tile" href="/library"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M20 7v10"/><path d="M8 9.5l4.5 2.5L8 14.5z" fill="currentColor"/></svg></i><span><b>Your library</b><small>History, resume points and episodes shared with you</small></span><span class="ar">&rsaquo;</span></a>
+   <a class="tile adm" id="adm" href="/admin" hidden><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i><span><b>Admin portal</b><small>Paywall, offers and pilot invites</small></span><span class="ar">&rsaquo;</span></a>
   </nav>
   <button class="out" id="out-b" type="button">Sign out</button>
  </div>
 </main>
-<nav class="tabbar" aria-label="Site"><a href="index.html"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="whisker.html"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l4 4h8l4-4v9a8 7 0 01-16 0z"/><circle cx="9" cy="12.5" r="1" fill="currentColor"/><circle cx="15" cy="12.5" r="1" fill="currentColor"/></svg><span>Whisker</span></a><a href="vedas.html"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1 6.5-1 9 1 2.5-2 6-2 9-1v13c-3-1-6.5-1-9 1-2.5-2-6-2-9-1z"/><path d="M12 6.5v13"/></svg><span>Vedas</span></a><a href="science.html"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.4 9.3A1.8 1.8 0 006.2 21h11.6a1.8 1.8 0 001.6-2.7L14 9V3"/><path d="M7.5 15h9"/></svg><span>Science</span></a><a href="library.html"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M20 7v10"/><path d="M8 9.5l4.5 2.5L8 14.5z" fill="currentColor"/></svg><span>Library</span></a></nav>
+<nav class="tabbar" aria-label="Site"><a href="/"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="/whisker"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l4 4h8l4-4v9a8 7 0 01-16 0z"/><circle cx="9" cy="12.5" r="1" fill="currentColor"/><circle cx="15" cy="12.5" r="1" fill="currentColor"/></svg><span>Whisker</span></a><a href="/vedas"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1 6.5-1 9 1 2.5-2 6-2 9-1v13c-3-1-6.5-1-9 1-2.5-2-6-2-9-1z"/><path d="M12 6.5v13"/></svg><span>Vedas</span></a><a href="/science"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.4 9.3A1.8 1.8 0 006.2 21h11.6a1.8 1.8 0 001.6-2.7L14 9V3"/><path d="M7.5 15h9"/></svg><span>Science</span></a><a href="/library"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M20 7v10"/><path d="M8 9.5l4.5 2.5L8 14.5z" fill="currentColor"/></svg><span>Library</span></a></nav>
 <script>
 {
 const $ = id => document.getElementById(id), A = window.WOTW_AUTH;
 const msg = (t, err) => { $('msg').textContent = t; $('msg').className = 'msg' + (err ? ' err' : ''); };
 async function show(){
+ const had = !!(window.WOTW.session && window.WOTW.session());
  const a = await A.account();
+ $('loading').hidden = true;
  if (RECOVER && a.signed_in) return showRecover();
  $('out').hidden = !!a.signed_in; $('in').hidden = !a.signed_in;
- if (!a.signed_in) return;
+ if (!a.signed_in){
+  const last = localStorage.getItem('wotw.lastEmail');
+  if (last && !$('email').value) $('email').value = last;
+  if (had){ setMode('login'); msg('Your sign-in ran out on this device. Please log in again.', true); }
+  return;
+ }
+ localStorage.setItem('wotw.hasAccount', '1'); if (a.email) localStorage.setItem('wotw.lastEmail', a.email);
  $('who').textContent = a.email || '';
  profile(a.email || '');
  const m = a.is_member, pilot = !a.is_admin && a.tier_name; $('mem').textContent = a.is_admin ? '\u2605 Admin \u00b7 every episode open' : pilot ? '\u2605 ' + a.tier_name + ' \u00b7 every episode open' : m ? '\u2605 Member' : 'Free account';
@@ -276,6 +293,6 @@ if (A.onChange) A.onChange(ev => { if (ev === 'PASSWORD_RECOVERY') return showRe
 show();
 }
 </script>
-<nav class="tabbar" aria-label="Site"><a href="index.html"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="whisker.html"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l4 4h8l4-4v9a8 7 0 01-16 0z"/><circle cx="9" cy="12.5" r="1" fill="currentColor"/><circle cx="15" cy="12.5" r="1" fill="currentColor"/></svg><span>Whisker</span></a><a href="vedas.html"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1 6.5-1 9 1 2.5-2 6-2 9-1v13c-3-1-6.5-1-9 1-2.5-2-6-2-9-1z"/><path d="M12 6.5v13"/></svg><span>Vedas</span></a><a href="science.html"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.4 9.3A1.8 1.8 0 006.2 21h11.6a1.8 1.8 0 001.6-2.7L14 9V3"/><path d="M7.5 15h9"/></svg><span>Science</span></a><a href="library.html"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M20 7v10"/><path d="M8 9.5l4.5 2.5L8 14.5z" fill="currentColor"/></svg><span>Library</span></a></nav>
+<nav class="tabbar" aria-label="Site"><a href="/"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="/whisker"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l4 4h8l4-4v9a8 7 0 01-16 0z"/><circle cx="9" cy="12.5" r="1" fill="currentColor"/><circle cx="15" cy="12.5" r="1" fill="currentColor"/></svg><span>Whisker</span></a><a href="/vedas"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1 6.5-1 9 1 2.5-2 6-2 9-1v13c-3-1-6.5-1-9 1-2.5-2-6-2-9-1z"/><path d="M12 6.5v13"/></svg><span>Vedas</span></a><a href="/science"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.4 9.3A1.8 1.8 0 006.2 21h11.6a1.8 1.8 0 001.6-2.7L14 9V3"/><path d="M7.5 15h9"/></svg><span>Science</span></a><a href="/library"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M20 7v10"/><path d="M8 9.5l4.5 2.5L8 14.5z" fill="currentColor"/></svg><span>Library</span></a></nav>
 </body>
 </html>

@@ -12,21 +12,21 @@ function catalog(){
   let cfg = ''; try { cfg = fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8'); } catch(e){}
   const on = k => new RegExp(k + '\\s*:\\s*true').test(cfg);
   CAT = {};
-  for (const e of read('episodes.json')) if (e && e.video) CAT[e.id] = {...e, show: 'The Ways of Whisker', page: `season.html?s=${Math.ceil(e.n / 12)}`};
-  for (const e of read('science.json')) if (e && e.video) CAT[e.id] = {...e, show: 'The Ways of Science', page: on('SCIENCE_ON_SITE') ? `season.html?s=${e.season || 1}&series=science` : '', ext: e.artifact};
-  for (const e of read('vedas.json')) if (e && e.video) CAT[e.id] = {...e, show: 'The Way of Vedas', page: on('VEDAS_ON_SITE') ? `season.html?s=${e.season || 1}&series=vedas` : '', ext: e.artifact};
+  for (const e of read('episodes.json')) if (e && e.video) CAT[e.id] = {...e, show: 'The Ways of Whisker', page: `/season?s=${Math.ceil(e.n / 12)}`};
+  for (const e of read('science.json')) if (e && e.video) CAT[e.id] = {...e, show: 'The Ways of Science', page: on('SCIENCE_ON_SITE') ? `/season?s=${e.season || 1}&series=science` : '', ext: e.artifact};
+  for (const e of read('vedas.json')) if (e && e.video) CAT[e.id] = {...e, show: 'The Way of Vedas', page: on('VEDAS_ON_SITE') ? `/season?s=${e.season || 1}&series=vedas` : '', ext: e.artifact};
   return CAT;
 }
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 module.exports = (req, res) => {
   const id = String(req.query.id || '').toLowerCase(), e = catalog()[id];
-  const host = String(req.headers['x-forwarded-host'] || req.headers.host || 'waysofwise.vercel.app').replace(/[^a-z0-9.:-]/gi, '');
+  const host = String(req.headers['x-forwarded-host'] || req.headers.host || 'waysofwise.com').replace(/[^a-z0-9.:-]/gi, '');
   const origin = `${req.headers['x-forwarded-proto'] === 'http' ? 'http' : 'https'}://${host}`;
   if (!e){ res.setHeader('Cache-Control', 'public, max-age=300'); res.writeHead(302, {Location: origin + '/'}); return res.end(); }
   const t = Math.max(0, Math.floor(+req.query.t || 0)), r = /^[a-z0-9]{8}$/.test(req.query.r || '') ? req.query.r : '';
   const q = (t ? `&t=${t}` : '') + (r ? `&r=${r}` : '');
-  const to = e.page ? `${origin}/${e.page}${q}#${e.id}` : /^https:\/\/claude\.ai\/artifact\/[A-Za-z0-9]+(#[a-z0-9]+)?$/.test(e.ext || '') ? e.ext : origin + '/';
+  const to = e.page ? `${origin}${e.page}${q}#${e.id}` : /^https:\/\/claude\.ai\/artifact\/[A-Za-z0-9]+(#[a-z0-9]+)?$/.test(e.ext || '') ? e.ext : origin + '/';
   const img = origin + '/' + String(e.poster || 'img/ep01.webp').replace(/\.webp$/, '.jpg');
   const mm = Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
   const title = `${e.title} · ${e.show}`, desc = `\u201C${e.nugget || ''}\u201D ${e.len ? '· a ' + e.len + ' story' : ''}${t ? ' · starts at ' + mm : ''}`.trim();

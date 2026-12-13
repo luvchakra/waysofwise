@@ -18,7 +18,7 @@ img{display:block}
  display:flex;align-items:center;gap:6px;background:rgba(23,15,25,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
 .brand{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;font:400 20px/1 'Yatra One',serif;white-space:nowrap;margin-right:auto}
 .brand{min-width:0;overflow:hidden}.brand span{overflow:hidden;text-overflow:ellipsis}
-.brand i{flex:none;width:30px;height:30px;border-radius:9px;background:var(--acc);color:#2b1a1e;display:grid;place-items:center;font:400 18px/1 'Yatra One',serif;font-style:normal}
+.brand img{flex:none;width:32px;height:32px;filter:drop-shadow(0 2px 6px rgba(242,133,42,.3))}
 .back{flex:none;width:44px;height:44px;margin-left:-10px;border-radius:50%;display:grid;place-items:center;color:var(--ink)}
 .icon{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink);text-decoration:none}
 .icon:hover,.back:hover{background:rgba(255,255,255,.08)}

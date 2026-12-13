@@ -1,8 +1,8 @@
 /* Minimal service worker so the site can be installed as an app.
    Only touches same-origin page, script, style and image requests.
    Never touches /api/, share links (/e/), videos, Supabase or anything on another origin. */
-const C = 'wotw-v1';
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['/', '/site.css', '/browse.js', '/img/app/icon-192.png']).catch(() => {}))); });
+const C = 'wotw-v3';
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['/', '/site.css', '/browse.js', '/img/app/icon-192.png', '/img/logo/mark.svg']).catch(() => {}))); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);

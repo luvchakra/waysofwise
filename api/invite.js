@@ -1,13 +1,15 @@
 /* POST /api/invite   (admins only: Authorization: Bearer <Supabase token>)
    body {"email": "a@b.com", "tier": "pilot", "days": 30 | null, "note": "school pilot", "send": true}
    Saves the invite in Supabase (admin_invite), then, when send is true, emails it:
-   * RESEND_API_KEY set (Vercel env, plus optional INVITE_FROM like "The Ways of the Wise <hello@yourdomain>"):
-     a friendly invite email through Resend.
+   * normally: the mailbox saved on the admin page (Admin portal -> Email settings), sent by the Supabase Edge
+     Function supabase/functions/send-email (it alone reads the password, from Supabase Vault).
+   * optional fallback: SMTP_HOST, SMTP_USER, SMTP_PASSWORD in Vercel env (lib/mail.js) take over when set.
    * otherwise: a Supabase sign-in link to that address (Supabase's own mailer, which is rate limited and,
      without custom SMTP, only delivers to the project's team members). The admin page always also offers
      WhatsApp, the admin's own email app and a copyable link, so an invite never depends on this.
    Answers {invite, link, email: {sent, via, error}}. */
 const {rpc, bearer, SB_URL, SB_KEY} = require('../lib/shared.js');
+const mail = require('../lib/mail.js');
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -15,7 +17,7 @@ function emailHtml(link, email){
   return `<!DOCTYPE html><html><body style="margin:0;background:#fff7ec;font-family:Arial,Helvetica,sans-serif;color:#2b1a2e">
 <div style="max-width:520px;margin:0 auto;padding:28px 20px">
  <div style="background:#2a1b2e;border-radius:24px;padding:28px 24px;color:#f6eadb">
-  <div style="font-size:40px;line-height:1">&#127775;</div>
+  <img src="https://waysofwise.com/img/logo/mark-192.png" width="72" height="72" alt="The Ways of the Wise" style="display:block;width:72px;height:72px;border:0">
   <h1 style="margin:12px 0 6px;font-size:28px;line-height:1.15;color:#ffd166">You're invited to be a Pilot!</h1>
   <p style="margin:0 0 14px;font-size:16px;line-height:1.5">The Ways of the Wise is a home for short animated stories with big little lessons. As a Pilot, every video and every audio story in every series is open for you to try.</p>
   <p style="margin:0 0 20px;font-size:16px;line-height:1.5">Sign in with <b>${esc(email)}</b> and everything unlocks by itself.</p>
@@ -25,22 +27,25 @@ function emailHtml(link, email){
 </div></body></html>`;
 }
 
-async function viaResend(to, link){
-  const r = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: {Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json'},
-    body: JSON.stringify({
-      from: process.env.INVITE_FROM || 'The Ways of the Wise <onboarding@resend.dev>',
-      to: [to], subject: "You're invited to be a Pilot of The Ways of the Wise",
-      html: emailHtml(link, to),
-      text: `You're invited to be a Pilot of The Ways of the Wise! Every video and audio story is open for you. Sign in with ${to} here: ${link}`
-    })
-  });
-  if (!r.ok) throw new Error(`email service ${r.status} ${(await r.text()).slice(0, 160)}`);
+async function viaSmtp(to, link){
+  await mail.send({to, subject: "You're invited to be a Pilot of The Ways of the Wise", html: emailHtml(link, to),
+    text: `You're invited to be a Pilot of The Ways of the Wise! Every video and audio story is open for you. Sign in with ${to} here: ${link}`});
+}
+
+async function viaEdge(token, to, link){
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 25000);
+  try {
+    const r = await fetch(`${SB_URL}/functions/v1/send-email`, {method: 'POST', signal: c.signal,
+      headers: {Authorization: `Bearer ${token}`, apikey: SB_KEY, 'Content-Type': 'application/json'},
+      body: JSON.stringify({kind: 'invite', to, link})});
+    const j = await r.json().catch(() => ({}));
+    return r.status === 404 ? {sent: false, code: 'not_configured'} : j;
+  } catch(e){ return {sent: false, error: 'the email service did not answer'}; }
+  finally { clearTimeout(t); }
 }
 
 async function viaSupabase(to, origin){
-  const r = await fetch(`${SB_URL}/auth/v1/otp?redirect_to=${encodeURIComponent(origin + '/account.html')}`, {
+  const r = await fetch(`${SB_URL}/auth/v1/otp?redirect_to=${encodeURIComponent(origin + '/account')}`, {
     method: 'POST', headers: {apikey: SB_KEY, 'Content-Type': 'application/json'},
     body: JSON.stringify({email: to, create_user: true})
   });
@@ -64,15 +69,21 @@ module.exports = async (req, res) => {
     const m = /admins only|42501/.test(e.message) ? 'admins only' : (e.message.match(/"message":"([^"]+)"/) || [])[1] || 'could not save the invite';
     return res.status(/admins only/.test(m) ? 403 : e.status === 401 ? 401 : 400).json({error: m});
   }
-  const host = String(req.headers['x-forwarded-host'] || req.headers.host || 'waysofwise.vercel.app').replace(/[^a-z0-9.:-]/gi, '');
+  const host = String(req.headers['x-forwarded-host'] || req.headers.host || 'waysofwise.com').replace(/[^a-z0-9.:-]/gi, '');
   const origin = `${req.headers['x-forwarded-proto'] === 'http' ? 'http' : 'https'}://${host}`;
-  const link = `${origin}/invite.html`;
+  const link = `${origin}/invite`;
   const out = {invite, link, email: {sent: false, via: null}};
   if (b.send){
     try {
-      if (process.env.RESEND_API_KEY){ await viaResend(email, link); out.email = {sent: true, via: 'resend'}; }
-      else { await viaSupabase(email, origin); out.email = {sent: true, via: 'supabase'}; }
-    } catch(e){ out.email = {sent: false, via: process.env.RESEND_API_KEY ? 'resend' : 'supabase', error: e.message}; }
+      if (mail.ready()){ await viaSmtp(email, link); out.email = {sent: true, via: 'smtp'}; }
+      else {
+        // the mailbox saved on the admin page (Email settings), sent by the send-email Edge Function
+        const r = await viaEdge(token, email, link);
+        if (r.sent) out.email = {sent: true, via: 'admin-smtp'};
+        else if (r.code === 'not_configured'){ await viaSupabase(email, origin); out.email = {sent: true, via: 'supabase'}; }
+        else out.email = {sent: false, via: 'admin-smtp', error: r.error || 'email not sent'};
+      }
+    } catch(e){ out.email = {sent: false, via: mail.ready() ? 'smtp' : 'supabase', error: e.message}; }
   }
   return res.status(200).json(out);
 };

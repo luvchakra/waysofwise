@@ -2,6 +2,31 @@
   "regions": [
     "bom1"
   ],
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/:path((?:e|api)/.*|sw\\.js|manifest\\.webmanifest|robots\\.txt)",
+      "has": [
+        {
+          "type": "host",
+          "value": "waysofwise.vercel.app"
+        }
+      ],
+      "destination": "https://waysofwise.com/:path",
+      "permanent": true
+    },
+    {
+      "source": "/:path((?!handoff(?:\\.html)?$).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "waysofwise.vercel.app"
+        }
+      ],
+      "destination": "/handoff?to=/:path",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/e/:id",

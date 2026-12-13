@@ -1,6 +1,6 @@
 /* Sign-in for viewers (Supabase Auth: email + password, emailed magic link, or Google). Needs config.js first.
    The Supabase library (~220 KB) is loaded only when needed: video pages just read the saved session token,
-   and load the library only to refresh an expired token. account.html and admin.html load it up front.
+   and load the library only to refresh an expired token. /account and /admin load it up front.
    window.WOTW_AUTH.token()   -> the viewer's access token, or '' when signed out
    window.WOTW_AUTH.account() -> {signed_in, email, is_admin, is_member, membership_status, member_until}
    window.WOTW_AUTH.signIn(email)              -> emails a magic sign-in link
@@ -9,7 +9,7 @@
    window.WOTW_AUTH.settings()                 -> {google, signup, autoconfirm} from Supabase (which sign-in ways are switched on)
    window.WOTW_AUTH.user()                     -> the signed-in Supabase user (with user_metadata), or null
    window.WOTW_AUTH.signOut(), .onChange(fn)
-   Every sign-in comes back to account.html (add it to Supabase -> Authentication -> URL Configuration -> Redirect URLs). */
+   Every sign-in comes back to /account (add it to Supabase -> Authentication -> URL Configuration -> Redirect URLs). */
 (function(){
   const C = window.WOTW || {}, LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
   const REF = (C.SUPABASE_URL || '').replace(/^https:\/\//, '').split('.')[0], KEY = `sb-${REF}-auth-token`;
@@ -39,10 +39,10 @@
   }
   async function signIn(email){
     const sb = await client(); if (!sb) throw new Error('Sign-in is not available');
-    const {error} = await sb.auth.signInWithOtp({email, options: {emailRedirectTo: location.origin + '/account.html', shouldCreateUser: true}});
+    const {error} = await sb.auth.signInWithOtp({email, options: {emailRedirectTo: location.origin + '/account', shouldCreateUser: true}});
     if (error) throw error;
   }
-  const BACK = () => location.origin + '/account.html';
+  const BACK = () => location.origin + '/account';
   async function need(){ const sb = await client(); if (!sb) throw new Error('Sign-in is not available right now. Check your internet and try again.'); return sb; }
   async function signUp(name, email, password){
     const sb = await need();
