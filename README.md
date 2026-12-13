@@ -79,4 +79,4 @@ The videos are not in this repository. `config.js` decides where they come from:
 - **Join free** (name, email, password) and **Log in** tabs, plus **Continue with Google**, "Email me a magic link instead" and "Forgot password?". Child-friendly wording and big buttons, and friendly error messages.
 - The Google button only appears when Google is switched on in Supabase: the page reads Supabase's public `/auth/v1/settings`.
 - Every sign-in returns to `account.html`. The name typed on the Join form, or the one Google gives, becomes the profile name on the first visit.
-- Supabase settings this needs: Authentication -> URL Configuration -> Site URL `https://waysofwise.vercel.app` and Redirect URL `https://waysofwise.vercel.app/account.html`. For Google, see the steps in PR 33.
+- Supabase settings this needs: Authentication -> URL Configuration -> Site URL `https://waysofwise.com` and Redirect URLs `https://waysofwise.com/**` (plus `https://*-ways-of-wise.vercel.app/**` for previews). For Google, see the steps in PR 33.

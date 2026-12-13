@@ -21,7 +21,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 
 module.exports = (req, res) => {
   const id = String(req.query.id || '').toLowerCase(), e = catalog()[id];
-  const host = String(req.headers['x-forwarded-host'] || req.headers.host || 'waysofwise.vercel.app').replace(/[^a-z0-9.:-]/gi, '');
+  const host = String(req.headers['x-forwarded-host'] || req.headers.host || 'waysofwise.com').replace(/[^a-z0-9.:-]/gi, '');
   const origin = `${req.headers['x-forwarded-proto'] === 'http' ? 'http' : 'https'}://${host}`;
   if (!e){ res.setHeader('Cache-Control', 'public, max-age=300'); res.writeHead(302, {Location: origin + '/'}); return res.end(); }
   const t = Math.max(0, Math.floor(+req.query.t || 0)), r = /^[a-z0-9]{8}$/.test(req.query.r || '') ? req.query.r : '';
