@@ -171,7 +171,7 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
   <label class="pick"><span>Series</span><select id="series" aria-label="Series"><option value="all">All series</option><option value="whisker">The Ways of Whisker</option><option value="vedas">The Way of Vedas</option><option value="science">The Ways of Science</option></select></label>
   <div class="sum"><div><b id="nv">0</b><small>videos for members</small></div><div><b id="na">0</b><small>audios for members</small></div><div><b id="nf">0</b><small>episodes fully free</small></div></div>
   <p class="all" id="all"></p>
-  <div class="filt"><button type="button" data-f="all" aria-pressed="true">All episodes</button><button type="button" data-f="locked" aria-pressed="false">Members only</button><span class="sp"></span><button type="button" class="ghost" id="allFree">Make this series free</button></div>
+  <div class="filt"><button type="button" data-f="all" aria-pressed="true">All episodes</button><button type="button" data-f="locked" aria-pressed="false">Members only</button><span class="sp"></span><button type="button" class="ghost" id="allFree">Make this series free</button><button type="button" class="ghost" id="allPaid">Make this series paid</button></div>
   <div id="list"></div>
  </section>
  <section id="offers" hidden>
@@ -570,6 +570,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PER = 12;
 let KEY = '', EPS = [], ALL = {}, SER = 'all', saved = {}, flags = {};
+let CLEAN = new Set(); // episodes with a clean (no on-screen text) file in R2, from /api/video?list=clean
 const msg = (t, err) => { $('msg').textContent = t; $('msg').className = 'msg' + (err ? ' err' : ''); };
 /* every request gives up after 15 s, so no button or message can hang */
 const timed = (url, opt = {}) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 15000); return fetch(url, {...opt, signal: c.signal}).finally(() => clearTimeout(t)); };
@@ -593,12 +594,13 @@ async function open(){
  try { const k = localStorage.getItem('wotw.admin.series'); if (ALL[k]) SER = k; } catch(e){}
  $('series').value = SER; EPS = ALL[SER]; bulkLabel();
  saved = norm(pw); flags = clone(saved);
+ api('/api/video?list=clean', {cache: 'no-store'}).then(r => r.ok ? r.json() : {ids: []}).then(j => { CLEAN = new Set(j.ids || []); if (CLEAN.size) render(); }).catch(() => {});
  $('login').hidden = true; $('panel').hidden = false; $('bar').hidden = false; $('atabs').hidden = false; msg(''); render();
  window.WOTW_OFFERS && window.WOTW_OFFERS.ready(KEY);
 }
 let FILTER = 'all'; const OPEN = {all: new Set(['whisker:1']), whisker: new Set(['whisker:1']), vedas: new Set(['vedas:1']), science: new Set(['science:1'])};
 const SNAME = {whisker: 'Whisker', vedas: 'Vedas', science: 'Science'};
-function bulkLabel(){ $('allFree').textContent = SER === 'all' ? 'Make everything free' : 'Make this series free'; delete $('allFree').dataset.armed; }
+function bulkLabel(){ $('allFree').textContent = SER === 'all' ? 'Make everything free' : 'Make this series free'; delete $('allFree').dataset.armed; $('allPaid').textContent = SER === 'all' ? 'Make everything paid' : 'Make this series paid'; delete $('allPaid').dataset.armed; }
 const isLocked = e => !!((flags[e.id] || {}).video || (flags[e.id] || {}).audio);
 function render(){
  const y = scrollY;
@@ -608,7 +610,9 @@ function render(){
   const on = !!(flags[e.id] || {})[kind], was = !!(saved[e.id] || {})[kind];
   return `<button type="button" class="tg${on !== was ? ' chg' : ''}" data-id="${esc(e.id)}" data-kind="${kind}" aria-pressed="${on}" aria-label="${label} of ${esc(e.title)}: ${on ? 'members only' : 'free'}">${label}: ${on ? 'Members' : 'Free'}</button>`; };
  /* downloads live only here, on the admin page; /api/video?download=1 refuses anyone who is not an admin */
- const dlx = (e, kind) => kind === 'audio' && !e.audio ? '' : `<button type="button" class="dlx" data-dl="${kind}" data-id="${esc(e.id)}" aria-label="Download the ${kind} of ${esc(e.title)}">&#8595; ${kind === 'video' ? 'MP4' : 'M4A'}</button>`;
+ const dlx = (e, kind) => kind === 'audio' ? (e.audio ? `<button type="button" class="dlx" data-dl="audio" data-id="${esc(e.id)}" aria-label="Download the audio of ${esc(e.title)}">&#8595; M4A</button>` : '')
+  : `<button type="button" class="dlx" data-dl="video" data-id="${esc(e.id)}" aria-label="Download ${esc(e.title)} with on-screen text">&#8595; MP4 with text</button>`
+  + (CLEAN.has(e.id) ? `<button type="button" class="dlx" data-dl="video" data-v="clean" data-id="${esc(e.id)}" aria-label="Download ${esc(e.title)} clean, no on-screen text">&#8595; MP4 clean</button>` : '');
  $('list').innerHTML = seasons.map(s => {
   const eps = EPS.filter(e => e.g === s), [sk, sn] = s.split(':'), lk = eps.filter(isLocked).length, hasAudio = eps.some(e => e.audio);
   const shown = FILTER === 'locked' ? eps.filter(isLocked) : eps;
@@ -623,7 +627,7 @@ function render(){
 async function download(btn){
  if (btn.disabled) return; const was = btn.innerHTML; btn.disabled = true; btn.textContent = '…';
  try {
-  const r = await api(`/api/video?id=${encodeURIComponent(btn.dataset.id)}&kind=${btn.dataset.dl}&download=1`, {cache: 'no-store'});
+  const r = await api(`/api/video?id=${encodeURIComponent(btn.dataset.id)}&kind=${btn.dataset.dl}&download=1${btn.dataset.v ? '&variant=' + btn.dataset.v : ''}`, {cache: 'no-store'});
   const j = await r.json().catch(() => ({}));
   if (!r.ok || !j.url) throw new Error(j.error || 'error ' + r.status);
   const a = document.createElement('a'); a.href = j.url; a.rel = 'noopener'; document.body.append(a); a.click(); a.remove();
@@ -654,6 +658,11 @@ $('list').addEventListener('click', ev => {
 });
 document.querySelector('.filt').addEventListener('click', ev => { const b = ev.target.closest('button[data-f]'); if (!b) return; FILTER = b.dataset.f; document.querySelectorAll('.filt [data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); });
 $('series').addEventListener('change', () => { SER = $('series').value; EPS = ALL[SER] || []; bulkLabel(); try { localStorage.setItem('wotw.admin.series', SER); } catch(e){} render(); });
+$('allPaid').addEventListener('click', () => {
+ const b = $('allPaid');
+ if (SER === 'all' && !b.dataset.armed){ b.dataset.armed = 1; b.textContent = 'Tap again: every episode paid'; setTimeout(() => { if (b.dataset.armed) bulkLabel(); }, 4000); return; }
+ for (const e of EPS) flags[e.id] = {video: true, audio: !!e.audio}; bulkLabel(); render();
+});
 $('allFree').addEventListener('click', () => {
  const b = $('allFree');
  if (SER === 'all' && !b.dataset.armed){ b.dataset.armed = 1; b.textContent = 'Tap again: every episode free'; setTimeout(() => { if (b.dataset.armed) bulkLabel(); }, 4000); return; }
