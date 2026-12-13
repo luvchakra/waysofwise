@@ -23,16 +23,20 @@ frame that Instagram covers, and off the characters.
 
 ```
 pip install rapidocr_onnxruntime pillow
-python3 production/safe_zones.py ep49.mp4
+python3 production/safe_zones.py ep49.mp4 --series whisker
 ```
 
-It reads the burned-in text once a second and lists any text in a no-text zone with its time. Exit code 1 means
-something needs fixing. Shop signs and other painted text in the scene also show up; check those by eye.
+It reads the margins from `production/safe-zones.json` (shared by all series, see `production/CAPTIONS.md`), reads the
+burned-in text once a second and lists any text under Instagram's UI (error, exit code 1) or in the soft bottom band
+(warning). `--series whisker` allows 4 caption lines instead of the shared 2; moments with more lines are listed but
+don't fail (the title and lesson cards always show up there). Shop signs and other painted text also show up; check
+those by eye.
 
 ## Status of the existing 48 episodes (checked 2026-12-13)
 
 All 48 published episodes were measured (episode 1 frame by frame, the rest from their posters): captions sit at
-14.8-30.5% of the height and 6-86% of the width, inside the caption band, with the cats below. No re-render
+14.8-30.5% of the height and 6-86% of the width, inside the caption band, with the cats below. A few long
+narrator lines run to 5 lines (still above 31%); new episodes should split those. No re-render
 was needed. Whisker has no caption-free masters in the cloud, so moving burned-in text would mean painting it out
 of every frame.
 

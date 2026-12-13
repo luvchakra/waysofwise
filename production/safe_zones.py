@@ -1,30 +1,42 @@
 """Check burned-in text in a vertical (9:16) episode against the Instagram Reels safe zones.
 
-Usage:  python3 production/safe_zones.py episode.mp4 [more.mp4 ...] [--fps 1] [--json out.json]
+Usage:  python3 production/safe_zones.py episode.mp4 [more.mp4 ...] [--series whisker|vedas|science] [--fps 1] [--json out.json]
 Needs:  ffmpeg, pip install rapidocr_onnxruntime pillow
 
-Zones, as fractions of the frame (Meta's Reels guidance for 1080x1920):
-  top    0-14%       profile name, follow button, reel title         -> no text
-  bottom 65-100%     caption, audio line, like/comment/share labels  -> no text
-  right  87-100% of the width, 40-65% of the height (the action rail) -> no text
-  sides  keep 6% from the left and right edges
-Captions belong in the CAPTION BAND (14-31% of the height, 6-94% of the width) unless the series spec
-says otherwise. Text found elsewhere is reported with its time so it can be fixed before upload.
-Scene text that is part of the picture (shop signs, the title card) also shows up; the report marks
-boxes outside the band so a person can tell the two apart.
-Exit code 1 when any text falls in a no-text zone, so it can gate an upload script."""
+Margins are read from production/safe-zones.json (all series), as fractions of the frame:
+  top 14%, left 6%, right 13% (action rail), bottom 22%   -> error: Instagram's UI covers it
+  bottom 22-35%                                           -> warning: allowed only when no other slot is free
+More lines on screen at once than rules.max_lines is reported (Whisker: --series whisker allows 4).
+Scene text painted into the picture (shop signs, title cards) also shows up; check those by eye.
+Exit code 1 when any text falls under Instagram's UI (errors only), so it can gate an upload script."""
 import sys, os, json, glob, subprocess, tempfile
 
-TOP, BOTTOM, SIDE = 0.14, 0.65, 0.06
-RAIL_X, RAIL_Y0, RAIL_Y1 = 0.87, 0.40, 0.65
-BAND = (0.14, 0.315)
+# Margins come from production/safe-zones.json (shared by every series) when it is there; these are the fallbacks.
+Z = {'top': 0.14, 'bottom': 0.22, 'bottom_soft': 0.35, 'left': 0.06, 'right': 0.13}
+MAX_LINES = 2
+SERIES = {'whisker': {'max_lines': 4, 'note': 'Whisker exception: top slot, up to 4 lines (production/whisker/SAFE-ZONES.md)'}}
+_cfg = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'safe-zones.json')
+if os.path.exists(_cfg):
+    _j = json.load(open(_cfg))
+    Z.update({k: v for k, v in _j.get('instagram_reels', {}).items() if not k.startswith('_')})
+    MAX_LINES = _j.get('rules', {}).get('max_lines', MAX_LINES)
 
 def zone(y0, y1, x0, x1):
-    if y0 < TOP: return 'top'
-    if y1 > BOTTOM: return 'bottom'
-    if x1 > RAIL_X and y1 > RAIL_Y0: return 'rail'
-    if x0 < SIDE or x1 > 1 - SIDE: return 'edge'
-    return None
+    """(level, name): level 'error' for text under Instagram's UI, 'warn' for the soft bottom band, None if fine."""
+    if y0 < Z['top']: return 'error', 'top'
+    if y1 > 1 - Z['bottom']: return 'error', 'bottom'
+    if x1 > 1 - Z['right']: return 'error', 'right'
+    if x0 < Z['left']: return 'error', 'left'
+    if y1 > 1 - Z['bottom_soft']: return 'warn', 'bottom_soft'
+    return None, None
+
+def rows(bs):
+    """Number of text lines among boxes seen at one moment (OCR may split one line into several boxes)."""
+    n, last = 0, -1.0
+    for c in sorted((b['y0'] + b['y1']) / 2 for b in bs):
+        if c - last > 0.012: n += 1
+        last = c
+    return n
 
 def boxes(src, fps):
     from rapidocr_onnxruntime import RapidOCR
@@ -40,23 +52,34 @@ def boxes(src, fps):
     return out
 
 def main():
-    a = sys.argv[1:]; fps = 1.0; js = None
-    if '--fps' in a: i = a.index('--fps'); fps = float(a[i + 1]); del a[i:i + 2]
-    if '--json' in a: i = a.index('--json'); js = a[i + 1]; del a[i:i + 2]
-    bad, report = 0, {}
+    a = sys.argv[1:]; fps = 1.0; js = None; series = None
+    for flag in ('--fps', '--json', '--series'):
+        if flag in a:
+            i = a.index(flag); v = a[i + 1]; del a[i:i + 2]
+            if flag == '--fps': fps = float(v)
+            elif flag == '--json': js = v
+            else: series = v.lower()
+    max_lines = SERIES.get(series, {}).get('max_lines', MAX_LINES)
+    if series in SERIES: print(SERIES[series]['note'])
+    errors, report = 0, {}
     for src in a:
         bx = boxes(src, fps); probs = []
         for b in bx:
-            z = zone(b['y0'], b['y1'], b['x0'], b['x1'])
-            if z: probs.append({**b, 'zone': z})
-        inband = [b for b in bx if b['y0'] >= BAND[0] - .01 and b['y1'] <= BAND[1] + .01]
-        report[src] = {'text_boxes': len(bx), 'in_caption_band': len(inband), 'problems': probs}
-        print(f"{os.path.basename(src)}: {len(bx)} text boxes, {len(inband)} in the caption band, {len(probs)} in no-text zones")
+            lvl, z = zone(b['y0'], b['y1'], b['x0'], b['x1'])
+            if lvl: probs.append({**b, 'level': lvl, 'zone': z})
+        per_t = {}
+        for b in bx: per_t.setdefault(b['t'], []).append(b)
+        long = sorted(t for t, v in per_t.items() if rows(v) > max_lines)
+        errs = [p for p in probs if p['level'] == 'error']
+        report[src] = {'text_boxes': len(bx), 'errors': errs, 'warnings': [p for p in probs if p['level'] == 'warn'], 'over_max_lines_at': long}
+        print(f"{os.path.basename(src)}: {len(bx)} text boxes, {len(errs)} errors, {len(probs) - len(errs)} warnings, "
+              f"{len(long)} moments with more than {max_lines} lines")
         for p in probs[:40]:
-            print(f"   {int(p['t'] // 60)}:{p['t'] % 60:04.1f}  {p['zone']:6s} y {p['y0']:.3f}-{p['y1']:.3f} x {p['x0']:.2f}-{p['x1']:.2f}  {p['text']}")
-        bad += len(probs)
+            print(f"   {int(p['t'] // 60)}:{p['t'] % 60:04.1f}  {p['level']:5s} {p['zone']:11s} y {p['y0']:.3f}-{p['y1']:.3f} x {p['x0']:.2f}-{p['x1']:.2f}  {p['text']}")
+        if long: print('   more than %d lines at: %s' % (max_lines, ', '.join(f'{int(t // 60)}:{int(t % 60):02d}' for t in long[:20])))
+        errors += len(errs)
     if js: json.dump(report, open(js, 'w'), ensure_ascii=False, indent=1)
-    sys.exit(1 if bad else 0)
+    sys.exit(1 if errors else 0)
 
 if __name__ == '__main__':
     main()
