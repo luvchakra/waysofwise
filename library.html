@@ -63,11 +63,11 @@ h3{font:600 14px Inter,sans-serif;color:var(--mute);margin:18px 0 10px;text-tran
 <script src="install.js" defer></script>
 </head>
 <body>
-<header class="appbar"><a class="brand" href="index.html" aria-label="The Ways of the Wise, home"><img src="/img/logo/mark.svg" alt="" width="30" height="30"><span>The Ways of the Wise</span></a><nav class="toplinks" aria-label="Site"><a href="index.html">Home</a><a href="whisker.html">Whisker</a><a href="vedas.html">Vedas</a><a href="science.html">Science</a><a href="library.html" aria-current="page">Library</a></nav><a class="icon" href="account.html" aria-label="Account"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a></header>
+<header class="appbar"><a class="brand" href="/" aria-label="The Ways of the Wise, home"><img src="/img/logo/mark.svg" alt="" width="30" height="30"><span>The Ways of the Wise</span></a><nav class="toplinks" aria-label="Site"><a href="/">Home</a><a href="/whisker">Whisker</a><a href="/vedas">Vedas</a><a href="/science">Science</a><a href="/library" aria-current="page">Library</a></nav><a class="icon" href="/account" aria-label="Account"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a></header>
 <main>
  <h1>Your library</h1>
  <p class="who" id="who"></p>
- <div class="cta" id="cta" hidden><p>Sign in to keep your history, resume points and shared episodes on every phone and computer.</p><a class="btn" href="account.html">Sign in</a></div>
+ <div class="cta" id="cta" hidden><p>Sign in to keep your history, resume points and shared episodes on every phone and computer.</p><a class="btn" href="/account">Sign in</a></div>
  <section id="s-cont" hidden><h2>Continue watching</h2><div class="row" id="cont"></div></section>
  <section id="s-shared" hidden><h2>Shared with you</h2><div class="row" id="shared"></div></section>
  <section id="s-hist"><h2>History <small id="hn"></small><button class="btn ghost" id="clear" hidden>Clear all history</button></h2><div id="hist"><p class="empty">Loading…</p></div></section>
@@ -86,9 +86,9 @@ let tt; const toast = t => { $('toast').textContent = t; $('toast').classList.ad
 async function catalog(){
  const get = f => fetch(f).then(r => r.json()).catch(() => []);
  const [w, s, v] = await Promise.all([get('episodes.json'), get('science.json'), get('vedas.json')]), M = {};
- for (const e of w) if (e && e.video) M[e.id] = {...e, show: 'Whisker', url: `season.html?s=${Math.ceil(e.n / 12)}#${e.id}`};
- for (const e of s) if (e && e.video) M[e.id] = {...e, show: 'Science', url: C.SCIENCE_ON_SITE ? `season.html?s=${e.season || 1}&series=science#${e.id}` : e.artifact};
- for (const e of v) if (e && e.video) M[e.id] = {...e, show: 'Vedas', url: C.VEDAS_ON_SITE ? `season.html?s=${e.season || 1}&series=vedas#${e.id}` : e.artifact};
+ for (const e of w) if (e && e.video) M[e.id] = {...e, show: 'Whisker', url: `/season?s=${Math.ceil(e.n / 12)}#${e.id}`};
+ for (const e of s) if (e && e.video) M[e.id] = {...e, show: 'Science', url: C.SCIENCE_ON_SITE ? `/season?s=${e.season || 1}&series=science#${e.id}` : e.artifact};
+ for (const e of v) if (e && e.video) M[e.id] = {...e, show: 'Vedas', url: C.VEDAS_ON_SITE ? `/season?s=${e.season || 1}&series=vedas#${e.id}` : e.artifact};
  return M;
 }
 function ago(ms){
@@ -98,7 +98,7 @@ function ago(ms){
 }
 function card(e, x, opt = {}){
  const f = x && x.d ? Math.min(1, x.p / x.d) : 0, at = opt.at != null ? opt.at : (x && !x.c && x.p > 5 ? x.p : 0);
- const href = e.url && at && /^season\.html/.test(e.url) ? e.url.replace('#', '&t=' + Math.floor(at) + '#') : e.url;
+ const href = e.url && at && /^\/season\b/.test(e.url) ? e.url.replace('#', '&t=' + Math.floor(at) + '#') : e.url;
  const badge = x && x.c ? '<em class="seen">Watched</em>' : `<em>${esc(e.len || '')}</em>`;
  return `<div class="card"><a href="${esc(href || '#')}"><span class="th"><img src="${esc(e.poster)}" alt="" loading="lazy">${badge}${f > 0.02 && !(x && x.c) ? `<span class="pb"><i style="width:${(f * 100).toFixed(1)}%"></i></span>` : ''}</span>
   <b>${esc(e.title)}</b><small>${esc(opt.sub || e.show)}</small></a>${opt.rm ? `<button class="x" data-rm="${esc(e.id)}" aria-label="Remove ${esc(e.title)} from history">&#10005;</button>` : ''}</div>`;
@@ -163,6 +163,6 @@ document.addEventListener('click', async ev => {
 load();
 }
 </script>
-<nav class="tabbar" aria-label="Site"><a href="index.html"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="whisker.html"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l4 4h8l4-4v9a8 7 0 01-16 0z"/><circle cx="9" cy="12.5" r="1" fill="currentColor"/><circle cx="15" cy="12.5" r="1" fill="currentColor"/></svg><span>Whisker</span></a><a href="vedas.html"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1 6.5-1 9 1 2.5-2 6-2 9-1v13c-3-1-6.5-1-9 1-2.5-2-6-2-9-1z"/><path d="M12 6.5v13"/></svg><span>Vedas</span></a><a href="science.html"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.4 9.3A1.8 1.8 0 006.2 21h11.6a1.8 1.8 0 001.6-2.7L14 9V3"/><path d="M7.5 15h9"/></svg><span>Science</span></a><a href="library.html" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M20 7v10"/><path d="M8 9.5l4.5 2.5L8 14.5z" fill="currentColor"/></svg><span>Library</span></a></nav>
+<nav class="tabbar" aria-label="Site"><a href="/"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="/whisker"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l4 4h8l4-4v9a8 7 0 01-16 0z"/><circle cx="9" cy="12.5" r="1" fill="currentColor"/><circle cx="15" cy="12.5" r="1" fill="currentColor"/></svg><span>Whisker</span></a><a href="/vedas"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1 6.5-1 9 1 2.5-2 6-2 9-1v13c-3-1-6.5-1-9 1-2.5-2-6-2-9-1z"/><path d="M12 6.5v13"/></svg><span>Vedas</span></a><a href="/science"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.4 9.3A1.8 1.8 0 006.2 21h11.6a1.8 1.8 0 001.6-2.7L14 9V3"/><path d="M7.5 15h9"/></svg><span>Science</span></a><a href="/library" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M20 7v10"/><path d="M8 9.5l4.5 2.5L8 14.5z" fill="currentColor"/></svg><span>Library</span></a></nav>
 </body>
 </html>

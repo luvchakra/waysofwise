@@ -2,6 +2,7 @@
   "regions": [
     "bom1"
   ],
+  "cleanUrls": true,
   "redirects": [
     {
       "source": "/:path((?:e|api)/.*|sw\\.js|manifest\\.webmanifest|robots\\.txt)",
@@ -15,14 +16,14 @@
       "permanent": true
     },
     {
-      "source": "/:path((?!handoff\\.html$).*)",
+      "source": "/:path((?!handoff(?:\\.html)?$).*)",
       "has": [
         {
           "type": "host",
           "value": "waysofwise.vercel.app"
         }
       ],
-      "destination": "/handoff.html?to=/:path",
+      "destination": "/handoff?to=/:path",
       "permanent": false
     }
   ],

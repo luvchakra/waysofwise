@@ -1,4 +1,4 @@
-/* Who may watch. Signed-out visitors get only the landing page (index.html) and can't play anything; api/video.js
+/* Who may watch. Signed-out visitors get only the landing page (/) and can't play anything; api/video.js
    refuses them too. A shared /e/<id> link still shows its preview, then lands here: the episode is remembered,
    and signing in goes straight back to it.
    Needs config.js first. Tiny and synchronous, so a gated page never flashes before it moves on.
@@ -7,7 +7,7 @@
    window.WOTW_GATE.in            true when this browser holds a sign-in
    window.WOTW_GATE.setNext(url)  where to go after the next sign-in (kept for an hour)
    window.WOTW_GATE.pending()     the remembered page, or ''
-   On account.html (load it after auth.js) a fresh sign-in goes on to the remembered page. */
+   On /account (load it after auth.js) a fresh sign-in goes on to the remembered page. */
 (function(){
   var C = window.WOTW || {}, ref = (C.SUPABASE_URL || '').replace(/^https:\/\//, '').split('.')[0], NK = 'wotw.next', HOUR = 36e5;
   var signed = false; try { signed = C.session ? !!C.session() : !!localStorage.getItem('sb-' + ref + '-auth-token'); } catch(e){}
