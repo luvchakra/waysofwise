@@ -170,6 +170,7 @@ header.top .bk{transition:opacity .3s,visibility .3s}
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ways of Wise">
 <script src="install.js" defer></script>
+<script src="share.js" defer></script>
 </head>
 <body>
 <header class="top"><div><a class="act bk" id="bk" href="/whisker" aria-label="Back to the series"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a><div class="ttl"><h1>The Ways of Whisker</h1><nav class="seas" id="seas" aria-label="Seasons"></nav></div>
@@ -270,12 +271,11 @@ async function shareCode(e){
 }
 function shareText(e){ return `"${e.nugget}" \u2014 ${e.title}, ${SHOW}`; }
 function openShare(e){
- shareE = e; const sh = document.getElementById('sheet'), m = media(), at = m && !m.ended ? m.currentTime : 0;
- sh.querySelector('h3').textContent = e.title; sh.querySelector('q').textContent = e.nugget || '';
- const lab = sh.querySelector('label'); lab.hidden = at < 5; lab.querySelector('span').textContent = 'Start at ' + mmss(at); lab.querySelector('input').checked = false; lab.dataset.at = at;
- sh.querySelector('.nat').hidden = !navigator.share;
- sh.classList.add('on'); fillShare(); sh.querySelector('.wa').focus();
- shareCode(e).then(fillShare);
+ shareE = e; const m = media(), at = m && !m.ended ? m.currentTime : 0;
+ if (!window.WOTW_SHARE){ copyLink(); return; }
+ WOTW_SHARE.open({title: e.title, nugget: e.nugget || '', show: SHOW, len: e.len, series: SERIES, poster: e.poster, at,
+  urlFor: t => PROG ? PROG.shareUrl(e.id, t, myCode) : location.href});
+ shareCode(e).then(() => WOTW_SHARE.refresh());
 }
 function shareLink(){ const sh = document.getElementById('sheet'), lab = sh.querySelector('label'), at = !lab.hidden && lab.querySelector('input').checked ? +lab.dataset.at : 0; return PROG ? PROG.shareUrl(shareE.id, at, myCode) : location.href; }
 function fillShare(){
