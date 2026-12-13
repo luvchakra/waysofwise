@@ -309,6 +309,12 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
    <div id="vJobs"></div>
    <div class="out" id="vRun" role="status" hidden></div>
   </div>
+  <div class="card">
+   <h2>Claude's worker access</h2>
+   <p>Lets Claude make voices with the saved key and upload or fetch episode files on its own, without this page. Claude holds the access token; only a fingerprint of it is stored here.</p>
+   <p id="wState">Checking…</p>
+   <div class="row2"><button type="button" class="ts" id="wOff" hidden>Turn off Claude's worker access</button></div>
+  </div>
  </section>
 </main>
 <div class="bar" id="bar" hidden><span id="dirty">No changes</span><button type="button" class="ghost" id="undo">Undo</button><button type="button" id="save">Save changes</button></div>
@@ -338,7 +344,13 @@ let mailLoaded = false, useLoaded = false, voiceLoaded = false, DAYS = 30;
 /* Voices tab: the Sarvam key (Vault, via admin_save_voice_key) and dub jobs from dubs/<job>.json run through /api/dub */
 const DUB_JOBS = ['ep01-hi', 'ep02-hi', 'ep03-hi', 'ep04-hi', 'ep05-hi', 'ep06-hi', 'ep07-hi', 'ep08-hi', 'ep09-hi', 'ep10-hi', 'ep11-hi', 'ep12-hi'];
 const vout = (id, t, k) => { const o = $(id); o.hidden = !t; o.textContent = t; o.className = 'out' + (k ? ' ' + k : ''); };
+async function loadWorker(){
+ try { const w = await call('admin_worker_status'); $('wState').textContent = w && w.on ? `On since ${new Date(w.updated_at).toLocaleString()}.` : 'Off. Claude will ask you before turning it back on.'; $('wOff').hidden = !(w && w.on); }
+ catch(e){ $('wState').textContent = 'Could not check: ' + e.message; }
+}
+$('wOff').addEventListener('click', async () => { $('wOff').disabled = true; try { await call('admin_worker_off'); await loadWorker(); } catch(e){ $('wState').textContent = 'Could not turn it off: ' + e.message; } finally { $('wOff').disabled = false; } });
 async function loadVoices(){
+ loadWorker();
  try { const c = await call('admin_voice_settings'); $('vKey').placeholder = c && c.has_key ? 'Key saved. Paste a new one to replace it.' : 'Paste the key from your Sarvam dashboard'; }
  catch(e){ vout('vOut', 'Could not load the voice settings: ' + e.message + '. The database may still need its update for voices.', 'err'); }
  $('vJobs').innerHTML = DUB_JOBS.map(j => `<div class="row2"><button type="button" class="ts" data-job="${esc(j)}">Make voices: ${esc(j)}</button></div>`).join('');

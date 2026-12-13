@@ -40,6 +40,10 @@
     "api/dub.js": {
       "includeFiles": "dubs/*.json",
       "maxDuration": 60
+    },
+    "api/worker.js": {
+      "includeFiles": "dubs/*.json",
+      "maxDuration": 60
     }
   },
   "headers": [
