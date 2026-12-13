@@ -50,7 +50,10 @@ for _k in ('pappu', 'tara', 'dadi'):   # dressed-up variants (episode 2 wedding)
 
 # Instagram Reels safe zone (1080x1920): keep text clear of top bar, right-hand buttons
 # and the bottom caption/username area.
-SAFE = dict(top=260, bottom=1480, left=70, right=930)
+# Margins and caption slots come from production/safe-zones.json (shared by every series), see wos/safezone.py.
+from . import safezone
+CLEAN = os.environ.get('WOS_CLEAN') == '1'   # WOS_CLEAN=1 renders with no overlay text at all
+SAFE = safezone.SAFE
 
 
 def ease(a, b, t0=None, t1=None):
@@ -458,6 +461,8 @@ def source_card(ctx, quotes, tl, dur):
 
 def overlays(ctx, ep, s, tl):
     ctx.identity_matrix()
+    if CLEAN:   # clean master: no titles, captions or cards (admin 'MP4 clean' download)
+        return
     if s.name == 'title':
         a = smooth((tl - 0.2) / 0.6) * (1 - smooth((tl - (s.dur - TITLE_OUT)) / 0.6))
         words = ep.title.split()
@@ -499,16 +504,125 @@ def overlays(ctx, ep, s, tl):
     if s.card:
         a = smooth(tl / 0.6) * (1 - smooth((tl - 2.3) / 0.7))
         text_block(ctx, s.card, 'Kalam', 64, 640, '#fff2dc', a, weight=cairo.FONT_WEIGHT_BOLD, outline=9)
-    for lid, st in s.line_at:
-        l = ep.L[lid]
-        t0 = tl - st
-        if -0.1 < t0 < l['dur'] + 0.25:
-            a = smooth((t0 + 0.1) / 0.15) * (1 - smooth((t0 - l['dur']) / 0.25))
-            pos = s.sub or ep.sub
-            y = SAFE['top'] + 70 if pos == 'top' else SAFE['bottom'] - 60
-            text_block(ctx, l['text'], 'Inter', 48, y, CAST[l['spk']]['sub'], a, weight=cairo.FONT_WEIGHT_BOLD,
-                       outline=9, lh=1.28, anchor='top' if pos == 'top' else 'bottom',
-                       slant=cairo.FONT_SLANT_ITALIC if l['spk'] == 'narrator' else cairo.FONT_SLANT_NORMAL)
+    if s.line_at:
+        slot = caption_slot(ep, s)
+        for lid, st in s.line_at:
+            l = ep.L[lid]
+            t0 = tl - st
+            if -0.1 < t0 < l['dur'] + 0.25:
+                a = smooth((t0 + 0.1) / 0.15) * (1 - smooth((t0 - l['dur']) / 0.25))
+                caption(ctx, l['text'], l['spk'], slot, a)
+
+
+# ---------------------------------------------------------------- captions in the safe zone
+CAP_FONT, CAP_LH = 'Inter', 1.28
+
+
+def caption_fit(ctx, text, spk):
+    """Font size and wrapped lines: start at 50 px, shrink to the spec's minimum to stay within max_lines;
+    a very long line may take one extra line rather than go below the minimum."""
+    slant = cairo.FONT_SLANT_ITALIC if spk == 'narrator' else cairo.FONT_SLANT_NORMAL
+    ctx.select_font_face(CAP_FONT, slant, cairo.FONT_WEIGHT_BOLD)
+    maxw = SAFE['right'] - SAFE['left'] - 2 * safezone.PLATE['pad_px'][1]
+    lo, ml = safezone.RULES.get('min_font_px', 44), safezone.RULES.get('max_lines', 2)
+    for size in range(50, lo - 1, -2):
+        ctx.set_font_size(size)
+        lines = _wrap(ctx, text, maxw)
+        if len(lines) <= ml:
+            break
+    w = max(ctx.text_extents(ln).x_advance for ln in lines)
+    return size, lines, w, slant
+
+
+def caption_box(ctx, text, spk, slot, align='center'):
+    size, lines, w, slant = caption_fit(ctx, text, spk)
+    py, px = safezone.PLATE['pad_px']
+    bh = len(lines) * size * CAP_LH
+    y = safezone.slot_y(slot, bh)
+    cx = safezone.caption_cx(align, w + 2 * px)
+    return (cx - w / 2 - px, y - py, cx + w / 2 + px, y + bh + py), size, lines, slant, y, cx
+
+
+def caption(ctx, text, spk, place, a):
+    if a <= 0.01:
+        return
+    (x0, y0, x1, y1), size, lines, slant, y, cx = caption_box(ctx, text, spk, *place)
+    r = safezone.PLATE['radius_px']
+    ctx.new_sub_path()
+    ctx.arc(x1 - r, y0 + r, r, -math.pi / 2, 0)
+    ctx.arc(x1 - r, y1 - r, r, 0, math.pi / 2)
+    ctx.arc(x0 + r, y1 - r, r, math.pi / 2, math.pi)
+    ctx.arc(x0 + r, y0 + r, r, math.pi, 1.5 * math.pi)
+    ctx.close_path()
+    setc(ctx, (0, 0, 0, safezone.PLATE['opacity'] * a))
+    ctx.fill()
+    ctx.select_font_face(CAP_FONT, slant, cairo.FONT_WEIGHT_BOLD)
+    ctx.set_font_size(size)
+    for i, ln in enumerate(lines):
+        e = ctx.text_extents(ln)
+        ctx.move_to(cx - e.x_advance / 2, y + size * 0.86 + i * size * CAP_LH)
+        ctx.text_path(ln)
+    setc(ctx, (0.08, 0.05, 0.04, 0.7 * a))
+    ctx.set_line_width(6)
+    ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    ctx.stroke_preserve()
+    setc(ctx, CAST[spk]['sub'], a)
+    ctx.fill()
+
+
+def _scene(ep, s, tl, actors=True):
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+    ctx = cairo.Context(surf)
+    cx, cy, z = s.cam.at(tl, s.dur)
+    ctx.translate(W / 2, H / 2)
+    ctx.scale(z, z)
+    ctx.translate(-cx, -cy)
+    keep = s.actors
+    if not actors:
+        s.actors = []
+    try:
+        draw_set(ctx, ep, s, tl, s.start + tl)
+    finally:
+        s.actors = keep
+    surf.flush()
+    return np.ndarray((H, W, 4), np.uint8, surf.get_data()).copy()
+
+
+def caption_slot(ep, s):
+    """(slot, align) for a shot's captions, cached per shot. Story override: EP.shot(..., sub=<slot name>)."""
+    if getattr(s, '_slot', None):
+        return s._slot
+    want = s.sub or ep.sub
+    if want in safezone.SLOT and (s.sub or want not in safezone.LEGACY):
+        s._slot = (want, 'center')
+        return s._slot
+    masks, faces = [], []
+    if s.actors:
+        for k in (0.1, 0.35, 0.6, 0.9):
+            tl = s.dur * k
+            full = _scene(ep, s, tl, True).astype(np.int16)
+            for i in range(len(s.actors)):   # one actor at a time, so each gets its own head box
+                keep = s.actors
+                s.actors = keep[:i] + keep[i + 1:]
+                try:
+                    m = np.abs(full - _scene(ep, s, tl, True).astype(np.int16)).max(axis=2) > 24
+                finally:
+                    s.actors = keep
+                masks.append(m)
+                ys = np.where(m.any(axis=1))[0]
+                if len(ys):
+                    f = np.zeros_like(m)
+                    top = ys[0]
+                    f[top:top + max(40, int((ys[-1] - top) * 0.3))] = True   # the top ~30% of a character: head and face
+                    faces.append(f & m)
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, 8, 8)
+    ctx = cairo.Context(surf)
+    longest = max((ep.L[i] for i, _ in s.line_at), key=lambda l: len(l['text']))
+
+    def box(slot, align):   # the shot's longest line, so every line of the shot fits where it is placed
+        return caption_box(ctx, longest['text'], longest['spk'], slot, align)[0]
+    s._slot, s._slot_scores = safezone.choose(masks, box, faces)
+    return s._slot
 
 
 # ---------------------------------------------------------------- post-processing
