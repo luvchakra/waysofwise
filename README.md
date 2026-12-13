@@ -37,6 +37,7 @@ The videos are not in this repository. `config.js` decides where they come from:
 1. Upload `epNN.mp4` to the video host.
 2. Add `img/epNN.jpg`.
 3. Add a row to `episodes.json` with `id`, `n`, `title`, `len`, `poster`, `nugget`, `season` and `video`.
+4. Burned-in captions must sit in the Instagram Reels safe zones (Whisker: `production/whisker/SAFE-ZONES.md`). Check the video first with `python3 production/safe_zones.py epNN.mp4`; it exits 1 if any text falls where Instagram covers the frame.
 
 ## Differences from the claude.ai version
 
