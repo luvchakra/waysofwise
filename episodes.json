@@ -11,7 +11,8 @@
   "card": 1,
   "season": 1,
   "video": "ep01.mp4",
-  "audio": "ep01.m4a"
+  "audio": "ep01.m4a",
+  "langs": {"hi": {"name": "हिंदी", "title": "मिट्टी बैठने दो", "nugget": "गंदे पानी को बस छोड़ दो। वो अपने आप साफ़ हो जाता है।", "vtt": "/captions/hi/ep01.vtt"}}
  },
  {
   "id": "ep02",
