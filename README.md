@@ -73,3 +73,10 @@ The videos are not in this repository. `config.js` decides where they come from:
 - Supabase (`supabase/002_library.sql`, applied to the live project): `watch_progress` (one row per viewer per episode: position, duration, finished, plays, first and last watched, hidden), `shares`, `share_opens`, `entitlements` (purchases, filled by the payment webhook later), plus `profiles.share_code`; `003_profile_platform_shares.sql` keeps sharer names out of shares and adds `my_profile()` (the viewer's own name, email, join date and watch stats, shown only to them on the Account page, with an Admin portal button for admins). Functions: `save_progress(items)`, `my_progress()`, `my_library()`, `note_share()`, `claim_share()`, `hide_history()`. Row-level security everywhere; viewers only see their own rows.
 - Share button on every episode (and a "Share this lesson" prompt with a 5 s pause before Auto next): WhatsApp, Telegram, X, the phone's own share sheet, or copy the link, optionally starting at the current time. The message is the episode's one-line lesson. Episodes are always presented as coming from The Ways of the Wise: shared episodes never show who sent them.
 - Every page has Open Graph tags; `/e/<id>` previews show the episode poster, title and lesson (posters need a `.jpg` beside the `.webp`).
+
+## Join and log in (account.html)
+
+- **Join free** (name, email, password) and **Log in** tabs, plus **Continue with Google**, "Email me a magic link instead" and "Forgot password?". Child-friendly wording and big buttons, and friendly error messages.
+- The Google button only appears when Google is switched on in Supabase: the page reads Supabase's public `/auth/v1/settings`.
+- Every sign-in returns to `account.html`. The name typed on the Join form, or the one Google gives, becomes the profile name on the first visit.
+- Supabase settings this needs: Authentication -> URL Configuration -> Site URL `https://waysofwise.vercel.app` and Redirect URL `https://waysofwise.vercel.app/account.html`. For Google, see the steps in PR 33.
