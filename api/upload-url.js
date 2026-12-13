@@ -12,3 +12,4 @@ module.exports = (req, res) => {
   for (const key of keys) out[key] = presign({accountId: E.R2_ACCOUNT_ID, accessKeyId: E.R2_ACCESS_KEY_ID, secret: E.R2_SECRET_ACCESS_KEY, bucket: E.R2_BUCKET, key, expires: 3600, method: 'PUT'});
   res.status(200).json(out);
 };
+// retry 2106
