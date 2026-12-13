@@ -204,6 +204,20 @@
   "video": "wos16.mp4"
  },
  {
+  "id": "wos17",
+  "n": 7,
+  "title": "The Kajal Shield",
+  "len": "2:21",
+  "src": "season.html?series=science&s=2#wos17",
+  "poster": "img/science/ep17.webp",
+  "blurb": "Lallan's new baby arrives in the gully and an aunty reaches for the surma. Tara wants to know what's inside it first. The episode where an old custom hides a real danger.",
+  "nugget": "Old isn't automatically safe. Check what's inside.",
+  "source": "Some traditional surma and kohl contain lead (lead sulphide); no known safe level of lead for children (WHO); doctors advise putting nothing in a baby's eyes",
+  "season": 2,
+  "page": "season.html?series=science&s=2",
+  "video": "wos17.mp4"
+ },
+ {
   "id": "wos18",
   "n": 8,
   "title": "Whistle and the Snakes Will Come",
