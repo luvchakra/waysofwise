@@ -28,6 +28,8 @@ input:focus{outline:none;border-color:#ffd166}
 .spin{width:26px;height:26px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#ffd166;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}}
+html.out .tabbar,html.out .toplinks{display:none!important}html.out body{padding-bottom:0}
+.device{margin:-6px 0 14px;font-size:14px;line-height:1.4;opacity:.9;text-align:center}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;margin:0 0 18px;border-radius:99px;background:rgba(0,0,0,.22)}
 .tabs button{min-height:46px;border:0;border-radius:99px;background:transparent;color:#f3e6ff;font:800 17px/1 'Baloo 2',sans-serif;cursor:pointer}
 .tabs button[aria-selected=true]{background:#fff;color:#5b3fd6;box-shadow:0 3px 0 rgba(0,0,0,.18)}
@@ -105,6 +107,7 @@ input:focus{outline:none;border-color:#ffd166}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script src="auth.js"></script>
 <script src="gate.js"></script>
+<script>if(!(window.WOTW_GATE&&WOTW_GATE.in))document.documentElement.classList.add('out')</script>
 <script src="progress.js"></script>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#1a1020">
@@ -123,6 +126,7 @@ input:focus{outline:none;border-color:#ffd166}
  <div class="loading" id="loading" role="status"><span class="spin" aria-hidden="true"></span>Checking your account…</div>
  <section class="hello" id="out" hidden>
   <div class="tabs" role="tablist" aria-label="Join or log in"><button type="button" role="tab" id="t-signup" data-mode="signup">Join free</button><button type="button" role="tab" id="t-login" data-mode="login">Log in</button></div>
+  <p class="device" id="device">Already signed in on another phone or computer? Each one logs in once, with the same email.</p>
   <div id="formbox">
    <img class="amark" src="/img/logo/mark.svg" alt="" width="60" height="60">
    <h2 id="ah">Join The Ways of the Wise</h2>
@@ -183,7 +187,7 @@ async function show(){
  const a = await A.account();
  $('loading').hidden = true;
  if (RECOVER && a.signed_in) return showRecover();
- $('out').hidden = !!a.signed_in; $('in').hidden = !a.signed_in;
+ $('out').hidden = !!a.signed_in; $('in').hidden = !a.signed_in; document.documentElement.classList.toggle('out', !a.signed_in);
  if (!a.signed_in){
   const last = localStorage.getItem('wotw.lastEmail');
   if (last && !$('email').value) $('email').value = last;
@@ -262,7 +266,7 @@ const TXT = {
 function friendly(e){
  const m = String((e && (e.code || e.message)) || e || '').toLowerCase();
  if (/already|exists|registered/.test(m)) return 'You already have an account with this email. Tap Log in instead.';
- if (/invalid login|invalid_credentials|invalid grant/.test(m)) return "That email and password don't match. Try again, or get a magic link.";
+ if (/invalid login|invalid_credentials|invalid grant/.test(m)) return "That email and password don't match. Tap \u201cForgot password?\u201d to choose a new one, or get a magic link.";
  if (/not confirmed|email_not_confirmed/.test(m)) return 'Please confirm your email first: tap the link we sent you. Or get a magic link.';
  if (/rate|too many|security purposes|over_email_send_rate_limit/.test(m)) return 'Too many tries in a row. Wait a minute, then try again.';
  if (/weak|password should|at least/.test(m)) return 'Choose a longer password: at least 8 letters or numbers.';
@@ -283,8 +287,8 @@ function setMode(m){
  $('g').querySelector('span').textContent = m === 'signup' ? 'Join with Google' : 'Continue with Google';
  msg('');
 }
-function showSent(email, text){ $('formbox').hidden = true; document.querySelector('.tabs').hidden = true; $('sent').hidden = false; $('sentto').textContent = email; if (text) $('sentp').innerHTML = text; $('again').focus(); }
-$('again').addEventListener('click', () => { $('sent').hidden = true; document.querySelector('.tabs').hidden = false; $('formbox').hidden = false; $('sentp').innerHTML = 'We sent a link to <b id="sentto"></b>. Tap it and you will come straight back here, signed in.'; $('email').focus(); });
+function showSent(email, text){ $('formbox').hidden = true; document.querySelector('.tabs').hidden = true; $('device').hidden = true; $('sent').hidden = false; $('sentto').textContent = email; if (text) $('sentp').innerHTML = text; $('again').focus(); }
+$('again').addEventListener('click', () => { $('sent').hidden = true; document.querySelector('.tabs').hidden = false; $('device').hidden = false; $('formbox').hidden = false; $('sentp').innerHTML = 'We sent a link to <b id="sentto"></b>. Tap it and you will come straight back here, signed in.'; $('email').focus(); });
 document.querySelector('.tabs').addEventListener('click', ev => { const b = ev.target.closest('[data-mode]'); if (b) setMode(b.dataset.mode); });
 $('magic').addEventListener('click', () => setMode(MODE === 'magic' ? 'login' : 'magic'));
 $('forgot').addEventListener('click', () => setMode('forgot'));
@@ -328,6 +332,5 @@ if (A.onChange) A.onChange(ev => { if (ev === 'PASSWORD_RECOVERY') return showRe
 show();
 }
 </script>
-<nav class="tabbar" aria-label="Site"><a href="/"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="/whisker"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l4 4h8l4-4v9a8 7 0 01-16 0z"/><circle cx="9" cy="12.5" r="1" fill="currentColor"/><circle cx="15" cy="12.5" r="1" fill="currentColor"/></svg><span>Whisker</span></a><a href="/vedas"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1 6.5-1 9 1 2.5-2 6-2 9-1v13c-3-1-6.5-1-9 1-2.5-2-6-2-9-1z"/><path d="M12 6.5v13"/></svg><span>Vedas</span></a><a href="/science"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.4 9.3A1.8 1.8 0 006.2 21h11.6a1.8 1.8 0 001.6-2.7L14 9V3"/><path d="M7.5 15h9"/></svg><span>Science</span></a><a href="/library"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M20 7v10"/><path d="M8 9.5l4.5 2.5L8 14.5z" fill="currentColor"/></svg><span>Library</span></a></nav>
 </body>
 </html>
