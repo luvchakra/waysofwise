@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ways of Whisker</title>
+<meta name="claude:search" content="A reels-style feed of short animated episodes about Whisker, a calm alley cat who follows the Tao, and Tiger, the young cat who learns from him. Swipe up or scroll for the next episode, like Instagram Reels or YouTube Shorts; drag the progress bar or double-tap the sides to skip 10 seconds; with download, full screen, an episode list and a Post to Instagram button. Warm dusk colours with a painted Indian alley feel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Kalam:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, unhurried storybook, but used like a phone reel feed
+   IDEA: an Instagram Reels feed for one alley's stories, swipe up for the next lesson
+   PICTURE: each vertical episode fills the screen height; dusk ground fills the sides
+   COLOUR and TYPE: dusk plum ground, saffron accent, turquoise support; Yatra One titles, Kalam nuggets, Inter UI
+   LAYOUT: full-height snap feed; title and nugget bottom-left, action rail on the right, episode drawer */
+:root{color-scheme:dark;--bg:#170f19;--ink:#f6eadb;--mute:#c7b3a8;--acc:#f29a2e;--sup:#6fbdb5;--card:#2a1d2c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+.feed{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;
+ background:radial-gradient(120% 70% at 50% 0%,#3a2440 0%,var(--bg) 70%)}
+.feed::-webkit-scrollbar{display:none}
+.slide{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center}
+.stage{position:relative;height:100dvh;max-width:100vw;aspect-ratio:9/16;background:#000;overflow:hidden}
+@media(min-aspect-ratio:9/16){.stage{border-radius:0}}
+.stage img,.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,transparent 16%,transparent 58%,rgba(10,4,10,.85) 100%)}
+.meta{position:absolute;left:16px;right:84px;bottom:max(22px,env(safe-area-inset-bottom));pointer-events:none}
+.meta small{display:block;color:var(--acc);font-weight:600;font-size:13px}
+.meta h2{font:400 clamp(24px,3.4vh,32px)/1.1 'Yatra One',serif;margin:4px 0 6px;text-wrap:balance}
+.meta p{margin:0;font:700 17px/1.3 Kalam,cursive;color:#ffe6c0}
+.rail{position:absolute;right:10px;bottom:max(26px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;align-items:center}
+.act{width:48px;height:48px;border-radius:50%;border:0;background:rgba(20,10,18,.55);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(4px)}
+.act:hover,.act:focus-visible{background:var(--acc);color:#2b1a1e;outline:none}
+.act[disabled]{opacity:.6;cursor:progress}
+.act span{position:absolute;right:56px;white-space:nowrap;font-size:13px;background:rgba(20,10,18,.8);padding:3px 8px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s}
+.act:hover span,.act:focus-visible span,.act.busy span{opacity:1}
+.nodl .dlb{display:none}
+.tap{position:absolute;inset:0;border:0;background:transparent;cursor:pointer}
+.big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:86px;height:86px;border-radius:50%;background:rgba(242,154,46,.92);display:grid;place-items:center;pointer-events:none;transition:opacity .2s}
+.playing .big{opacity:0}
+.bar{position:absolute;left:0;right:0;bottom:0;height:22px;cursor:pointer;touch-action:none;z-index:2}
+.bar::before{content:'';position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.22);transition:height .15s}
+.bar i{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--acc);transition:height .15s}
+.bar b{position:absolute;bottom:-5px;left:0;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--acc);transform:scale(0);transition:transform .15s;pointer-events:none}
+.bar:hover::before,.bar:hover i,.bar.drag::before,.bar.drag i{height:6px}
+.bar:hover b,.bar.drag b,.stage:not(.playing) .bar b{transform:scale(1)}
+.clock{position:absolute;left:16px;bottom:28px;z-index:2;font:600 13px/1 Inter,sans-serif;background:rgba(20,10,18,.75);padding:4px 8px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none}
+.stage.seeking .clock{opacity:1}
+.skip{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:96px;height:96px;border-radius:50%;background:rgba(20,10,18,.6);display:grid;place-items:center;font:700 15px/1.1 Inter,sans-serif;text-align:center;opacity:0;pointer-events:none;transition:opacity .35s}
+.skip.l{left:8%}.skip.r{right:8%}.skip.on{opacity:1;transition:none}
+.top{position:fixed;z-index:5;left:0;right:0;top:0;display:flex;justify-content:center;pointer-events:none}
+.top div{width:min(100vw,calc(100dvh*9/16));display:flex;justify-content:space-between;align-items:center;padding:12px 14px}
+.top h1{margin:0;font:400 22px/1 'Yatra One',serif;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.top button{pointer-events:auto}
+.hint{position:fixed;z-index:4;left:50%;bottom:110px;transform:translateX(-50%);background:rgba(20,10,18,.75);padding:8px 14px;border-radius:99px;font-size:14px;transition:opacity .6s;pointer-events:none}
+.toast{position:fixed;z-index:9;left:50%;top:64px;transform:translateX(-50%);background:var(--card);padding:8px 14px;border-radius:10px;font-size:14px;max-width:90vw;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+.pg{pointer-events:auto;display:inline-block;margin-left:10px;padding:5px 11px;border-radius:99px;background:rgba(20,10,18,.6);color:var(--acc);font:600 13px/1.2 Inter,sans-serif;text-decoration:none;vertical-align:middle;backdrop-filter:blur(4px)}
+.pg0{margin-left:0}
+.top h1{margin:0 0 6px!important}
+.pg:hover,.pg:focus-visible{background:var(--acc);color:#2b1a1e;outline:none}
+.seas{display:flex;gap:6px;pointer-events:auto}
+.seas button{border:0;border-radius:99px;padding:5px 11px;font:600 13px/1 Inter,system-ui,sans-serif;background:rgba(20,10,18,.6);color:var(--ink);cursor:pointer;backdrop-filter:blur(4px)}
+.seas button[aria-pressed=true]{background:var(--acc);color:#2b1a1e}
+.top .ttl{display:flex;flex-direction:column;gap:8px;align-items:flex-start;padding:0;width:auto}
+.drawer h4{font:400 22px 'Yatra One',serif;margin:26px auto 12px;max-width:1100px;color:var(--acc)}
+.drawer h4 small{font:14px Inter,system-ui,sans-serif;color:var(--mute);margin-left:8px}
+.fin{text-align:center;padding:30px}
+.fin h2{font:400 30px/1.2 'Yatra One',serif;margin:0 0 8px}
+.fin p{color:var(--mute);margin:0 0 20px}
+.seas a{border-radius:99px;padding:5px 11px;font:600 13px/1 Inter,system-ui,sans-serif;background:rgba(20,10,18,.6);color:var(--ink);text-decoration:none;backdrop-filter:blur(4px)}
+.fin a.btn{display:inline-block;text-decoration:none}
+.fin button,.fin a.btn{border:0;border-radius:99px;padding:12px 22px;font:600 16px Inter,system-ui,sans-serif;background:var(--acc);color:#2b1a1e;cursor:pointer}
+.drawer{position:fixed;z-index:8;inset:0;background:rgba(10,5,12,.92);display:none;overflow-y:auto;padding:70px max(4vw,14px) 30px}
+.drawer.on{display:block}
+.drawer h3{font:400 26px 'Yatra One',serif;margin:0 0 14px;max-width:1100px;margin-inline:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px;max-width:1100px;margin:auto}
+.grid button{border:0;padding:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.grid .th{position:relative;display:block;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:var(--card)}
+.grid img{width:100%;height:100%;object-fit:cover;display:block}
+.grid em{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.7);font-style:normal;font-size:12px;padding:1px 6px;border-radius:5px}
+.grid b{display:block;font-size:14px;margin-top:6px;line-height:1.3}
+.grid button[aria-current=true] .th{box-shadow:0 0 0 3px var(--acc)}
+.grid button:focus-visible{outline:3px solid var(--acc);border-radius:10px}
+.close{position:fixed;top:14px;right:14px}
+.empty{height:100dvh;display:grid;place-items:center;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){.act span,.big,.hint,.toast{transition:none}}
+/* while a video plays, hide the series links and season tabs so the captions show; they come back on pause */
+header.top .pg,header.top .seas{transition:opacity .3s,visibility .3s}
+body.vplay header.top .pg,body.vplay header.top .seas{opacity:0;visibility:hidden;pointer-events:none}
+.fin{position:relative;max-width:min(92vw,calc(100dvh*9/16));}
+.finp{position:absolute;inset:-40vh -10vw;width:calc(100% + 20vw);height:calc(100% + 80vh);object-fit:cover;opacity:.16;filter:blur(6px);z-index:-1;pointer-events:none}
+.fin .paw{color:var(--acc);font-size:28px;margin-bottom:6px}
+.fin p{max-width:520px;margin-inline:auto;text-wrap:pretty}
+.fin h2{text-wrap:balance}
+.fin .sig{text-wrap:balance;font:italic 600 18px/1.4 'Cormorant Garamond',Georgia,serif;color:#ffcf8a;margin:4px auto 18px}
+.fin .nx{font-size:14px;margin-bottom:12px}
+
+/* full screen: after a few quiet seconds every control fades away and only the video shows; a tap brings them back */
+body.fs header.top,body.fs .rail,body.fs .meta,body.fs .bar,body.fs .shade,body.fs .big,body.fs .hint{transition:opacity .9s ease,visibility .9s}
+body.fs.calm header.top,body.fs.calm .rail,body.fs.calm .meta,body.fs.calm .bar,body.fs.calm .shade,body.fs.calm .big,body.fs.calm .hint,body.fs.calm .clock{opacity:0!important;visibility:hidden;pointer-events:none!important}
+body.fs.calm,body.fs.calm .tap{cursor:none}
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<header class="top"><div><div class="ttl"><span><h1>The Ways of Whisker</h1><a class="pg pg0" href="index.html">&#8962; The Ways of the Wise</a></span><nav class="seas" id="seas" aria-label="Seasons"></nav></div>
+ <button class="act" id="list" aria-label="All episodes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="4" width="6" height="7" rx="1"/><rect x="14" y="4" width="6" height="7" rx="1"/><rect x="4" y="14" width="6" height="7" rx="1"/><rect x="14" y="14" width="6" height="7" rx="1"/></svg></button></div></header>
+<main class="feed" id="feed"><div class="empty">Loading episodes…</div></main>
+<div class="hint" id="hint">Swipe up for the next episode · double-tap the sides to skip 10 s</div>
+<div class="toast" id="toast" role="status"></div>
+<section class="drawer" id="drawer" aria-label="All episodes"><button class="act close" id="close" aria-label="Close">✕</button><h3>All episodes</h3><div id="grid"></div></section>
+<script>
+{
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const I = {
+ dl:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
+ fs:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+ snd:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg>',
+ mute:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>',
+ play:'<svg width="32" height="36" viewBox="0 0 30 34"><path d="M0 0L30 17L0 34Z" fill="#2b1a1e"/></svg>'
+};
+const feed = document.getElementById('feed'), grid = document.getElementById('grid'), drawer = document.getElementById('drawer');
+const toastEl = document.getElementById('toast');
+const HERE = Math.max(1, parseInt(new URLSearchParams(location.search).get('s'), 10) || 1), PAGES = {};
+const VBASE = (window.WOTW && window.WOTW.VIDEO_BASE) || '', VAPI = (window.WOTW && window.WOTW.VIDEO_API) || '';
+/* Where an episode's video comes from. With VIDEO_API set, the page asks that endpoint for a short-lived
+   link ({url} or an error such as 401/402 when a paywall says no); otherwise it uses VIDEO_BASE + file name. */
+const vcache = {};
+async function videoUrl(e){
+ if (!VAPI) return VBASE + e.video;
+ const c = vcache[e.id]; if (c && c.exp > Date.now()) return c.url;
+ const r = await fetch(VAPI + (VAPI.includes('?') ? '&' : '?') + 'id=' + encodeURIComponent(e.id), {credentials: 'include'});
+ if (!r.ok) throw {code: 'locked', status: r.status};
+ const j = await r.json(); vcache[e.id] = {url: j.url, exp: Date.now() + ((j.ttl || 300) - 30) * 1000}; return j.url;
+}
+document.title = `The Ways of Whisker · Season ${HERE}`;
+const PER = 12, seasonOf = e => Math.ceil(e.n / PER), epIn = e => e.n - (seasonOf(e) - 1) * PER;
+let ALL = [], EPS = [], SEASON = HERE, io = null, cur = -1, muted = false, unlocked = false, DL = null, tt;
+const toast = t => { toastEl.textContent = t; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('on'), 3200); };
+
+function slideHTML(e, k){
+ return `<section class="slide" data-k="${ALL.indexOf(e)}" data-i="${k}" id="${esc(e.id)}"><div class="stage">
+  <img src="${esc(e.poster)}" alt="" loading="${k < 2 ? 'eager' : 'lazy'}">
+  <button class="tap" aria-label="Play or pause ${esc(e.title)}"></button>
+  <div class="shade"></div><div class="big">${I.play}</div>
+  <div class="meta"><small>Season ${seasonOf(e)} · Episode ${epIn(e)} · ${esc(e.len)}</small><h2>${esc(e.title)}</h2><p>${esc(e.nugget)}</p></div>
+  <div class="rail">
+   <button class="act snd" aria-label="Sound on or off">${muted ? I.mute : I.snd}<span>Sound</span></button>
+   <button class="act fsb" aria-label="Full screen">${I.fs}<span>Full screen</span></button>
+   <button class="act dlb" aria-label="Download ${esc(e.title)}">${I.dl}<span>Download HD</span></button>
+  </div><div class="skip l">&#9664;&#9664;<br>10 s</div><div class="skip r">&#9654;&#9654;<br>10 s</div><div class="clock"></div><div class="bar" role="slider" tabindex="0" aria-label="Seek in ${esc(e.title)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i><b></b></div></div></section>`;
+}
+function seasons(){ return Object.keys(PAGES).map(Number).sort((a, b) => a - b); }
+const goSeason = (x, label) => x === HERE ? `<button data-season="${x}">${label}</button>` : `<a class="btn" href="${esc(PAGES[x])}">${label}</a>`;
+function finHTML(){
+ const nx = seasons().find(x => x > SEASON), n = EPS.length, done = n >= PER;
+ const last = EPS[n - 1];
+ const head = done ? `Season ${SEASON} complete` : `That's all of Season ${SEASON} so far`;
+ const body = done
+  ? `${n} stories from the alley, one small lesson at a time. Thank you for walking with Whisker and Tiger.`
+  : `New episodes of Season ${SEASON} are on the way. Whisker is curled up on his cardboard, waiting quietly.`;
+ const next = nx
+  ? `<p class="nx">Season ${nx} continues on its own page.</p>` + goSeason(nx, `Start Season ${nx}`)
+  : (done ? `<p class="nx">Season ${SEASON + 1} is on its way.</p>` : '') + goSeason(seasons()[0], `Watch from Season ${seasons()[0]}`);
+ return `<section class="slide fin-s" data-fin="1"><div class="fin">` + (last ? `<img class="finp" src="${esc(last.poster)}" alt="">` : '')
+  + `<div class="paw">&#10022;</div><h2>${head}</h2><p>${body}</p><p class="sig">&ldquo;The river does not hurry, yet it reaches the sea.&rdquo;</p>` + next + `</div></section>`;
+}
+function render(){
+ if (!ALL.length){ feed.innerHTML = '<div class="empty">No episodes yet.</div>'; return; }
+ const ss = seasons();
+ document.getElementById('seas').innerHTML = ss.length > 1 ? ss.map(x => x === HERE ? `<button data-season="${x}" aria-pressed="true">Season ${x}</button>` : `<a href="${esc(PAGES[x])}">Season ${x}</a>`).join('') : '';
+ grid.innerHTML = [HERE].map(x => { const list = ALL.filter(e => seasonOf(e) === x);
+  return `<h4>Season ${x}<small>${list.length} episode${list.length === 1 ? '' : 's'}</small></h4><div class="grid">` + list.map(e => `<button data-id="${esc(e.id)}"><span class="th"><img src="${esc(e.poster)}" alt="" loading="lazy"><em>${esc(e.len)}</em></span><b>${epIn(e)}. ${esc(e.title)}</b></button>`).join('') + `</div>`; }).join('');
+ EPS = ALL.filter(e => seasonOf(e) === SEASON);
+ if (cur >= 0){ const v = feed.querySelector('video'); if (v){ v.pause(); v.remove(); } }
+ cur = -1;
+ feed.innerHTML = EPS.map(slideHTML).join('') + finHTML();
+ feed.scrollTop = 0;
+ if (io) io.disconnect();
+ io = new IntersectionObserver(es => { for (const x of es) if (x.isIntersecting && x.intersectionRatio > 0.6 && x.target.dataset.i) activate(+x.target.dataset.i); }, {root: feed, threshold: [0.6]});
+ feed.querySelectorAll('.slide[data-i]').forEach(s => io.observe(s));
+}
+function openSeason(x, id){
+ if (x !== HERE){ return; } if (!EPS.length){ SEASON = HERE; render(); }
+ const k = id ? EPS.findIndex(e => e.id === id) : 0;
+ if (k > 0) slide(k).scrollIntoView(); else feed.scrollTop = 0;
+}
+function slide(k){ return feed.querySelector(`.slide[data-i="${k}"]`); }
+function activate(k){
+ if (k === cur) return;
+ if (cur >= 0){ const old = slide(cur); const v = old && old.querySelector('video'); if (v){ v.pause(); v.remove(); } old && old.querySelector('.stage').classList.remove('playing'); }
+ cur = k;
+ grid.querySelectorAll('button[data-id]').forEach(b => b.setAttribute('aria-current', b.dataset.id === EPS[k].id ? 'true' : 'false'));
+ try { history.replaceState(null, '', '#' + EPS[k].id); } catch(e){}
+ const st = slide(k).querySelector('.stage'), e = EPS[k];
+ const v = document.createElement('video');
+ videoUrl(e).then(u => { if (cur === k && v.isConnected){ v.src = u; if (unlocked) v.play().catch(() => { v.muted = true; muted = true; syncSound(); v.play().catch(() => {}); }); } })
+  .catch(err => toast(err && (err.status === 401 || err.status === 402) ? 'This episode is for members. Sign in or subscribe to watch.' : 'Could not load the video. Reload and try again.'));
+ v.poster = e.poster; v.playsInline = true; v.preload = 'auto'; v.muted = muted;
+ v.setAttribute('disablepictureinpicture', ''); v.setAttribute('controlslist', 'nofullscreen');
+ st.insertBefore(v, st.querySelector('.tap'));
+ const bar = st.querySelector('.bar i');
+ v.addEventListener('timeupdate', () => paint(st, v));
+ v.addEventListener('play', () => { st.classList.add('playing'); document.body.classList.add('vplay'); });
+ v.addEventListener('pause', () => { st.classList.remove('playing'); document.body.classList.remove('vplay'); });
+ v.addEventListener('ended', () => { if (k + 1 < EPS.length) go(k + 1); else feed.querySelector('.fin-s')?.scrollIntoView({behavior: 'smooth'}); });
+}
+function go(k){ if (k >= EPS.length){ feed.querySelector('.fin-s')?.scrollIntoView({behavior: 'smooth'}); return; } k = Math.max(0, k); slide(k).scrollIntoView({behavior: 'smooth'}); }
+function syncSound(){ feed.querySelectorAll('.snd').forEach(b => b.innerHTML = (muted ? I.mute : I.snd) + '<span>Sound</span>'); }
+const mmss = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+function paint(st, v){
+ const p = v.duration ? v.currentTime / v.duration * 100 : 0, b = st.querySelector('.bar');
+ b.querySelector('i').style.width = p + '%'; b.querySelector('b').style.left = p + '%'; b.setAttribute('aria-valuenow', Math.round(p));
+ st.querySelector('.clock').textContent = mmss(v.currentTime) + ' / ' + mmss(v.duration);
+}
+let seekTip;
+function seekBy(d, side){
+ const st = slide(cur)?.querySelector('.stage'), v = st?.querySelector('video'); if (!v || !v.duration) return;
+ v.currentTime = Math.max(0, Math.min(v.duration - 0.2, v.currentTime + d)); paint(st, v);
+ st.classList.add('seeking'); clearTimeout(seekTip); seekTip = setTimeout(() => st.classList.remove('seeking'), 1200);
+ if (side){ const k = st.querySelector('.skip.' + side); k.classList.add('on'); clearTimeout(k._t); k._t = setTimeout(() => k.classList.remove('on'), 450); }
+}
+let lastTap = 0, tapTimer;
+function tapAt(ev){
+ const r = ev.target.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, side = x < 0.33 ? 'l' : x > 0.67 ? 'r' : '';
+ const now = Date.now();
+ if (side && now - lastTap < 300){ clearTimeout(tapTimer); lastTap = now; unlocked = true; return seekBy(side === 'l' ? -10 : 10, side); }
+ lastTap = now;
+ if (!side) return toggle();
+ clearTimeout(tapTimer); tapTimer = setTimeout(toggle, 300);
+}
+feed.addEventListener('pointerdown', ev => {
+ const bar = ev.target.closest('.bar'); if (!bar) return;
+ const st = bar.closest('.stage'), s = st.closest('.slide'); if (+s.dataset.i !== cur) return;
+ const v = st.querySelector('video'); if (!v) return;
+ ev.preventDefault(); bar.setPointerCapture(ev.pointerId); bar.classList.add('drag'); st.classList.add('seeking'); clearTimeout(seekTip);
+ const set = e => { const r = bar.getBoundingClientRect(); const f = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); if (v.duration){ v.currentTime = f * v.duration; paint(st, v); } };
+ set(ev);
+ const move = e => set(e), up = () => { bar.classList.remove('drag'); seekTip = setTimeout(() => st.classList.remove('seeking'), 900); bar.removeEventListener('pointermove', move); bar.removeEventListener('pointerup', up); bar.removeEventListener('pointercancel', up); };
+ bar.addEventListener('pointermove', move); bar.addEventListener('pointerup', up); bar.addEventListener('pointercancel', up);
+});
+function toggle(){
+ const v = slide(cur)?.querySelector('video'); if (!v) return;
+ unlocked = true; document.getElementById('hint').style.opacity = 0;
+ if (v.paused) v.play().catch(() => {}); else v.pause();
+}
+async function bigScreen(){
+ const root = document.documentElement;
+ try {
+  if (document.fullscreenElement){ await document.exitFullscreen(); return; }
+  if (!document.fullscreenEnabled) throw 0;
+  await root.requestFullscreen();
+ } catch(e){ toast('This view does not allow full screen. The feed already fills the page. Open it in its own tab for more room.'); }
+}
+async function download(k, btn){
+ const e = EPS[k]; if (btn.disabled) return; e.src = await videoUrl(e).catch(() => e.src);
+ if (!DL){ const a = document.createElement('a'); a.href = await videoUrl(e).catch(() => ''); a.target = '_blank'; a.rel = 'noopener'; a.download = ''; document.body.append(a); a.click(); a.remove(); return; }
+ btn.disabled = true; btn.classList.add('busy'); const lab = btn.querySelector('span');
+ try {
+  const r = await fetch(e.src); if (!r.ok) throw {code: 'fetch'};
+  const total = +r.headers.get('content-length') || 0, rd = r.body.getReader(), parts = []; let got = 0;
+  for(;;){ const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length;
+   lab.textContent = total ? `Preparing ${Math.round(got / total * 100)}%` : `Preparing ${Math.round(got / 1048576)} MB`; }
+  lab.textContent = 'Saving';
+  await DL.save({filename: `The Ways of Whisker S${seasonOf(e)}E${String(epIn(e)).padStart(2, '0')} - ${e.title}.mp4`, data: new Blob(parts, {type: 'video/mp4'})});
+  toast('Saved the 1080x1920 video, ready for Instagram.');
+ } catch(err){
+  const c = err && err.code;
+  toast(c === 'declined' ? 'Download cancelled.' : c === 'rate_limited' ? 'Another download prompt is open. Try again in a moment.'
+   : c === 'host_unavailable' ? 'This app cannot save files. Open the page in a browser on a computer.' : c === 'fetch' ? 'Could not load the video. Reload and try again.' : 'Download is not available here right now.');
+ } finally { lab.textContent = 'Download HD'; btn.disabled = false; btn.classList.remove('busy'); }
+}
+feed.addEventListener('click', ev => {
+ const sb = ev.target.closest('button[data-season]'); if (sb){ unlocked = true; return openSeason(+sb.dataset.season); }
+ const s = ev.target.closest('.slide[data-i]'); if (!s) return; const k = +s.dataset.i;
+ if (k !== cur) return;
+ if (ev.target.closest('.bar')) return;
+ if (ev.target.closest('.tap')) return tapAt(ev);
+ if (ev.target.closest('.snd')){ muted = !muted; const v = slide(cur).querySelector('video'); if (v) v.muted = muted; unlocked = true; syncSound(); if (v && v.paused) v.play().catch(()=>{}); return; }
+ if (ev.target.closest('.fsb')) return bigScreen();
+ const d = ev.target.closest('.dlb'); if (d) return download(k, d);
+});
+document.addEventListener('keydown', ev => {
+ if (drawer.classList.contains('on')){ if (ev.key === 'Escape') drawer.classList.remove('on'); return; }
+ if (['ArrowDown', 'PageDown', 'j'].includes(ev.key)){ ev.preventDefault(); go(cur + 1); }
+ else if (['ArrowUp', 'PageUp', 'k'].includes(ev.key)){ ev.preventDefault(); go(cur - 1); }
+ else if (ev.key === ' '){ ev.preventDefault(); toggle(); }
+ else if (ev.key === 'ArrowLeft'){ ev.preventDefault(); seekBy(-10, 'l'); }
+ else if (ev.key === 'ArrowRight'){ ev.preventDefault(); seekBy(10, 'r'); }
+ else if (ev.key === 'm'){ feed.querySelector(`.slide[data-i="${cur}"] .snd`)?.click(); }
+ else if (ev.key === 'f'){ bigScreen(); }
+});
+document.getElementById('list').addEventListener('click', () => { drawer.classList.add('on'); grid.querySelector('[aria-current=true]')?.focus(); });
+document.getElementById('close').addEventListener('click', () => drawer.classList.remove('on'));
+grid.addEventListener('click', ev => { const b = ev.target.closest('button[data-id]'); if (!b) return; drawer.classList.remove('on'); unlocked = true; const e = ALL.find(x => x.id === b.dataset.id); openSeason(seasonOf(e), e.id); });
+document.getElementById('seas').addEventListener('click', ev => { const b = ev.target.closest('button[data-season]'); if (b) openSeason(+b.dataset.season); });
+setTimeout(() => document.getElementById('hint').style.opacity = 0, 6000);
+fetch('episodes.json').then(r => r.json()).then(list => { ALL = list.filter(e => e && e.video).map(e => ({...e, src: VAPI ? '' : VBASE + e.video})).sort((a, b) => a.n - b.n); for (const e of ALL) PAGES[seasonOf(e)] = 'season.html?s=' + seasonOf(e); if (!PAGES[HERE]) PAGES[HERE] = 'season.html?s=' + HERE; const h = ALL.find(e => '#' + e.id === location.hash); SEASON = HERE; render(); if (h) openSeason(SEASON, h.id); })
+ .catch(() => { feed.innerHTML = '<div class="empty">Could not load the episode list. Reload the page.</div>'; });
+(async () => { try { DL = await window.claude?.use?.('downloads'); } catch(e){ DL = null; } if (DL) document.body.classList.remove('nodl'); })();
+}
+</script>
+<script>
+{ // full screen calm mode
+ const B = document.body, IDLE = 2500; let t;
+ const busy = () => document.querySelector('.drawer.on, .igd.on, .bar.drag');
+ const calm = () => { if (B.classList.contains('fs') && !busy()) B.classList.add('calm'); else arm(); };
+ const arm = () => { clearTimeout(t); t = setTimeout(calm, IDLE); };
+ const wake = () => { B.classList.remove('calm'); if (B.classList.contains('fs')) arm(); };
+ document.addEventListener('fullscreenchange', () => { B.classList.toggle('fs', !!document.fullscreenElement); B.classList.remove('calm'); if (document.fullscreenElement){ document.activeElement?.blur?.(); arm(); } else clearTimeout(t); });
+ // while hidden, the first tap only brings the controls back
+ document.addEventListener('click', ev => { if (B.classList.contains('calm')){ ev.stopPropagation(); ev.preventDefault(); } wake(); }, true);
+ document.addEventListener('pointermove', ev => { if (ev.pointerType === 'mouse') wake(); }, {passive: true});
+ document.addEventListener('keydown', wake);
+}
+</script>
+</body>
+</html>

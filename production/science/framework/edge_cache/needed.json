@@ -1,0 +1,26 @@
+[
+ {
+  "key": "a2ef1828ea98a61f",
+  "text": "Hmm... Chah-chah?",
+  "voice": "en-US-AnaNeural",
+  "rate": "-8%",
+  "pitch": "-4Hz",
+  "volume": "-5%"
+ },
+ {
+  "key": "467f008740ca7bb6",
+  "text": "Yay! Chah-chah, you did it!",
+  "voice": "en-US-AnaNeural",
+  "rate": "+6%",
+  "pitch": "+6Hz",
+  "volume": "+6%"
+ },
+ {
+  "key": "05be95b39a50d5f6",
+  "text": "Achoo!",
+  "voice": "en-US-AnaNeural",
+  "rate": "+8%",
+  "pitch": "+8Hz",
+  "volume": "+8%"
+ }
+]
