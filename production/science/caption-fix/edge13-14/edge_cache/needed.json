@@ -1,0 +1,74 @@
+[
+ {
+  "key": "4c2923529f770009",
+  "text": "Okay, Chah-chah.",
+  "voice": "en-US-AnaNeural",
+  "rate": "-8%",
+  "pitch": "-4Hz",
+  "volume": "-5%"
+ },
+ {
+  "key": "458333916a4917bd",
+  "text": "Full marks!",
+  "voice": "en-US-AnaNeural",
+  "rate": "+6%",
+  "pitch": "+6Hz",
+  "volume": "+6%"
+ },
+ {
+  "key": "721cf6c6f6a63f3b",
+  "text": "Shaking legs.",
+  "voice": "en-US-AnaNeural",
+  "rate": "-6%",
+  "pitch": "-12Hz",
+  "volume": "+0%"
+ },
+ {
+  "key": "35fd6a8e271d7bbe",
+  "text": "Chah-chah... the duh-hee, the chee-nee, or the studying?",
+  "voice": "en-US-AnaNeural",
+  "rate": "-8%",
+  "pitch": "-4Hz",
+  "volume": "-5%"
+ },
+ {
+  "key": "d24838d30c4f0f25",
+  "text": "How do we know which part works?",
+  "voice": "en-US-AnaNeural",
+  "rate": "-4%",
+  "pitch": "-4Hz",
+  "volume": "+0%"
+ },
+ {
+  "key": "aa294315bde318cc",
+  "text": "Just one spoon, Dah-dee!",
+  "voice": "en-US-AnaNeural",
+  "rate": "+6%",
+  "pitch": "+6Hz",
+  "volume": "+6%"
+ },
+ {
+  "key": "090a8e351a1ba151",
+  "text": "Bye!",
+  "voice": "en-US-AnaNeural",
+  "rate": "+6%",
+  "pitch": "+2Hz",
+  "volume": "+0%"
+ },
+ {
+  "key": "3f332cf576acadc5",
+  "text": "Gold medal!",
+  "voice": "en-US-AnaNeural",
+  "rate": "+6%",
+  "pitch": "+2Hz",
+  "volume": "+0%"
+ },
+ {
+  "key": "59ed500302b42dcf",
+  "text": "Thank you, practice papers!",
+  "voice": "en-US-AnaNeural",
+  "rate": "+6%",
+  "pitch": "+6Hz",
+  "volume": "+6%"
+ }
+]
