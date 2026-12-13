@@ -1,41 +1,8 @@
 {
-  "regions": [
-    "bom1"
-  ],
+  "regions": ["bom1"],
   "headers": [
-    {
-      "source": "/img/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=604800, stale-while-revalidate=2592000"
-        }
-      ]
-    },
-    {
-      "source": "/(.*)\\.(js|json|html)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=300, stale-while-revalidate=86400"
-        }
-      ]
-    },
-    {
-      "source": "/",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=300, stale-while-revalidate=86400"
-        }
-      ]
-    }
-  ],
-  "functions": {
-    "api/push-r2.js": {
-      "includeFiles": "_up/**",
-      "maxDuration": 60,
-      "memory": 1024
-    }
-  }
+    {"source": "/img/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=2592000"}]},
+    {"source": "/(.*)\\.(js|json|html)", "headers": [{"key": "Cache-Control", "value": "public, max-age=300, stale-while-revalidate=86400"}]},
+    {"source": "/", "headers": [{"key": "Cache-Control", "value": "public, max-age=300, stale-while-revalidate=86400"}]}
+  ]
 }
