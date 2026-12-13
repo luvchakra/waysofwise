@@ -37,6 +37,57 @@ _MAP = [('cʰ', 'tʃʰ'), ('c', 'tʃ'), ('ɟʰ', 'dʒʰ'), ('ɟ', 'dʒ'), ('aː'
 _cache = {}
 # hand-tuned sounds that beat the automatic ones (Kunal, 2026-12-12: "Chacha" still not everyday Hindi):
 # both syllables long and full, stress on the first, the second keeps a light stress so it isn't swallowed.
+# Added from season 1 episodes 3-10 (2026-12-12)
+WORDS.update({
+    'aa': 'आ',
+    'achaar': 'अचार',
+    'aryabhata': 'आर्यभट',
+    'babaji': 'बाबाजी',
+    'babas': 'बाबा',
+    'bandh': 'बंद',
+    'bechara': 'बेचारा',
+    'bua': 'बुआ',
+    'chai': 'चाय',
+    'chamatkar': 'चमत्कार',
+    'chamatkari': 'चमत्कारी',
+    'chhalni': 'छलनी',
+    'chuna': 'चूना',
+    'dahi': 'दही',
+    'diwali': 'दिवाली',
+    'ek': 'एक',
+    'gulak': 'गुल्लक',
+    'haldi': 'हल्दी',
+    'hazaar': 'हज़ार',
+    'ho': 'हो',
+    'jaao': 'जाओ',
+    'jai': 'जय',
+    'kamar': 'कमर',
+    'karo': 'करो',
+    'ketu': 'केतु',
+    'khana': 'खाना',
+    'lakshmi': 'लक्ष्मी',
+    'lallan': 'लल्लन',
+    'maa': 'माँ',
+    'mela': 'मेला',
+    'meri': 'मेरी',
+    'mithai': 'मिठाई',
+    'paan': 'पान',
+    'paisa': 'पैसा',
+    'pakka': 'पक्का',
+    'raha': 'रहा',
+    'rahu': 'राहु',
+    'ruko': 'रुको',
+    'samosa': 'समोसा',
+    'samosas': 'समोसे',
+    'shanti': 'शांति',
+    'shikanji': 'शिकंजी',
+    'suno': 'सुनो',
+    'tulsi': 'तुलसी',
+    'ustad': 'उस्ताद',
+    'vahana': 'वाहन',
+    'vastu': 'वास्तु',
+})
+
 FIXED = {'chacha': 'tʃˈɑːtʃˌɑː'}
 
 

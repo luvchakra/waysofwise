@@ -1,6 +1,9 @@
 {
   "_doc": "Shared caption/text safe zones for every series (Whisker, Vedas, Science). Coordinates are fractions of a 1080x1920 (9:16) frame. Every renderer and every caption/overlay tool must read this file; see production/CAPTIONS.md.",
-  "frame": {"w": 1080, "h": 1920},
+  "frame": {
+    "w": 1080,
+    "h": 1920
+  },
   "instagram_reels": {
     "_doc": "Areas covered by Instagram/Reels/Shorts UI. Nothing readable may go here.",
     "top": 0.14,
@@ -11,22 +14,55 @@
   },
   "text_area": {
     "_doc": "Where captions, titles and cards may be drawn: inside the Reels safe area. bottom_soft: keep the lowest caption line above it unless no other slot is free.",
-    "x0": 0.06, "x1": 0.87, "y0": 0.14, "y1": 0.78, "y1_soft": 0.65
+    "x0": 0.06,
+    "x1": 0.87,
+    "y0": 0.14,
+    "y1": 0.78,
+    "y1_soft": 0.65
   },
   "caption_slots": [
-    {"name": "top",       "y0": 0.14, "y1": 0.27},
-    {"name": "upper_mid", "y0": 0.27, "y1": 0.40},
-    {"name": "lower_mid", "y0": 0.52, "y1": 0.65},
-    {"name": "low",       "y0": 0.65, "y1": 0.78}
+    {
+      "name": "top",
+      "y0": 0.14,
+      "y1": 0.27
+    },
+    {
+      "name": "upper_mid",
+      "y0": 0.27,
+      "y1": 0.4
+    },
+    {
+      "name": "lower_mid",
+      "y0": 0.52,
+      "y1": 0.65
+    },
+    {
+      "name": "low",
+      "y0": 0.65,
+      "y1": 0.78
+    }
   ],
   "rules": {
     "max_lines": 2,
     "min_font_px": 44,
     "max_font_px": 64,
     "shrink_long_lines": true,
-    "backing_plate": {"color": "#000000", "opacity": 0.45, "radius_px": 24, "pad_px": [14, 26]},
+    "backing_plate": {
+      "color": "#000000",
+      "opacity": 0.45,
+      "radius_px": 24,
+      "pad_px": [
+        14,
+        26
+      ]
+    },
     "avoid_main_content": "Pick, per shot, the first caption slot (in caption_slots order) whose box overlaps the shot's main-content box (characters, faces, diagrams, on-screen labels) by less than 5% of the caption area. If none qualifies, use the slot with the least overlap and keep the backing plate.",
     "keep_slot_for_shot": "A caption keeps the same slot for the whole shot so it doesn't jump between lines of the same scene.",
     "title_and_end_cards": "Title, source and lesson cards are laid out inside text_area too; their art may fill the frame but their words may not enter the instagram_reels margins."
+  },
+  "tall_phone": {
+    "_doc": "A 9:16 video filling a tall phone (19.5:9 to 21:9) loses about 12% on each side. Words (captions, titles, cards) stay inside x0..x1 so nothing is cut off.",
+    "x0": 0.148,
+    "x1": 0.852
   }
 }

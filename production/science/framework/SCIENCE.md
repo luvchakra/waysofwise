@@ -60,7 +60,9 @@ The voice chain is the same as Whisker's: dry, compressor and limiter, line leve
 ## Captions: Instagram Reels safe zones (Kunal, 2026-12-13)
 Captions must stay inside the Instagram safe area and off the main picture. The rule is shared by every series and lives in
 `production/safe-zones.json` (see `production/CAPTIONS.md`); `wos/safezone.py` reads it, so change margins or slots there, not here.
-- Text area: x 65-940, y 269-1498 (1080x1920). Nothing in the top 14%, the bottom 22%, the left 6% or the right 13% (button rail).
+- Text area: y 269-1498 (1080x1920); nothing in the top 14%, the bottom 22%, the left 6% or the right 13% (button rail).
+- Words also stay within x 160-920 (`tall_phone` in the JSON, `TEXT_SAFE` in engine.py): a 9:16 video that fills a
+  20:9 phone loses about 12% per side, which cut captions off before.
 - Four caption slots: `top` (14-27%), `upper_mid` (27-40%), `lower_mid` (52-65%), `low` (65-78%).
 - Per shot, `caption_slot()` renders the shot with and without each actor at four moments, so it knows where every
   character and every head is. It takes the first slot (centred, then pushed left, then right) that covers under 5% of
@@ -76,5 +78,12 @@ Captions must stay inside the Instagram safe area and off the main picture. The 
 `out/<id>-clean/<id>.mp4`. Signs and chalk drawn into the art stay. Upload it to R2 `clean/science/<id>.mp4`; the
 admin page then offers "MP4 clean". Upload the captioned one to `science/<id>.mp4`.
 
+## Re-captioning finished episodes (splice.py)
+`python3 splice.py stories/epNN_x.py finished.mp4 out_dir 4` redraws only the frames that show text, once each, and writes
+`out_dir/<id>.mp4` (new captions) and `out_dir/clean/<id>.mp4` (no text) with the finished video's other frames and audio
+copied as they are (`engine.render_pair` gives both from one scene render). It refuses if the story's length no longer matches
+the video. `batch.sh 1 2 3 ...` runs it over episodes (paths inside). About 25 minutes per episode on 4 cores (~80% of frames have text).
+
 ## Render time in the cloud
 About 25-30 minutes per episode with `reel 4` on a 4-core container (the lab/chalkboard part is the slowest).
+All 30 story files are in stories/ (ep04 and ep24 import their own extra modules; extra10.py belongs to ep10).

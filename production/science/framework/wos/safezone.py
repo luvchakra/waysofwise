@@ -32,6 +32,8 @@ PATH = _find()
 SPEC = json.load(open(PATH, encoding='utf-8')) if PATH else _DEFAULT
 TA = SPEC['text_area']
 SAFE = dict(top=round(TA['y0'] * H), bottom=round(TA['y1'] * H), left=round(TA['x0'] * W), right=round(TA['x1'] * W))
+_TP = SPEC.get('tall_phone', {'x0': 0.148, 'x1': 0.852})   # 9:16 video filling a 20:9 phone loses ~12% per side
+TEXT_X = dict(left=max(SAFE['left'], round(_TP['x0'] * W)), right=min(SAFE['right'], round(_TP['x1'] * W)))
 SLOTS = [(s['name'], round(s['y0'] * H), round(s['y1'] * H)) for s in SPEC['caption_slots']]
 SLOT = {n: (a, b) for n, a, b in SLOTS}
 RULES = SPEC.get('rules', _DEFAULT['rules'])
@@ -53,12 +55,12 @@ ALIGNS = ('center', 'left', 'right')
 
 
 def caption_cx(align, w):
-    """Centre x of a caption block w px wide (plate included): centred in the text area, or pushed to its left/right edge."""
+    """Centre x of a caption block w px wide (plate included): centred across TEXT_X, or pushed to its left/right edge."""
     if align == 'left':
-        return SAFE['left'] + w / 2
+        return TEXT_X['left'] + w / 2
     if align == 'right':
-        return SAFE['right'] - w / 2
-    return (SAFE['left'] + SAFE['right']) / 2
+        return TEXT_X['right'] - w / 2
+    return (TEXT_X['left'] + TEXT_X['right']) / 2
 
 
 def choose(masks, boxes_for, faces=()):
