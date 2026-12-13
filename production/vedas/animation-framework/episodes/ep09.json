@@ -1,0 +1,886 @@
+{
+ "id": "ep09",
+ "title": "The Frog Choir",
+ "shots": [
+  {
+   "bg": "monsoon",
+   "music": "mystic",
+   "cam": [
+    [
+     1.2,
+     0.5,
+     0.6
+    ],
+    [
+     1.05,
+     0.5,
+     0.55
+    ]
+   ],
+   "lead": 1.0,
+   "cap_y": 250,
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby",
+     "sfx": "twinkle",
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Episode 9: The Frog Choir",
+     "pause": 1.2,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "monsoon",
+   "music": "fun",
+   "cam": [
+    [
+     1.3,
+     0.5,
+     0.62
+    ],
+    [
+     1.35,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 200,
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "It had rained for three days straight. The street outside was a river.",
+     "sfx": "whoosh",
+     "tts": "[neutral]It had rained for three days straight. [wonder]The street outside was a river."
+    },
+    {
+     "who": "narr",
+     "say": "The pond behind Shanti Apartments had become a frog nightclub.",
+     "tts": "The pond behind Shanti Apartments had become a frog nightclub.",
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "GWAAK. GWAAK. GWAAK-GWAAK.",
+     "tts": "Gwaak. Gwaak. Gwaak, gwaak.",
+     "sfx": "boing",
+     "pause": 0.8,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.05,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.3,
+     "s": 0.95,
+     "expr": "wail",
+     "prop": "book"
+    },
+    "baba": {
+     "x": 0.72,
+     "s": 1.0,
+     "expr": "soft",
+     "prop": "glass"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "I CAN'T. I have to memorise The Daffodils by tomorrow, and the frogs are literally screaming.",
+     "tts": "[upset]I can't! [neutral]I have to memorise The Daffodils by tomorrow, and the frogs are literally screaming.",
+     "hop": true
+    },
+    {
+     "who": "baby",
+     "say": "How am I supposed to wander lonely as a cloud when there's a frog concert outside?",
+     "set": {
+      "baby": {
+       "expr": "confused"
+      }
+     },
+     "pause": 0.6,
+     "mood": "curious"
+    },
+    {
+     "who": "baba",
+     "say": "What if the frogs are trying to help you?",
+     "set": {
+      "baba": {
+       "expr": "smug"
+      }
+     },
+     "mood": "curious"
+    },
+    {
+     "who": "baby",
+     "say": "Baba. The frogs are not helping. The frogs are the main villains of my life.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "pause": 0.6,
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "In the Rig Veda, frogs are not villains. They have their own hymn.",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "tts": "[warm]In the Rig Veda, frogs are not villains. [mystery]They have their own hymn."
+    },
+    {
+     "who": "baby",
+     "say": "You're making that up.",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "Book 7, Hymn 103. The Hymn of the Frogs.",
+     "tts": "Book seven, hymn one oh three. The hymn of the frogs.",
+     "sfx": "gong",
+     "pause": 0.6,
+     "mood": "mystery"
+    },
+    {
+     "who": "baby",
+     "say": "A whole Rig Veda hymn. About FROGS. Okay. I need to hear this.",
+     "tts": "A whole Rig Veda hymn. About frogs. Okay. I need to hear this.",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     },
+     "pause": 0.8,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "mystic",
+   "cam": [
+    [
+     1.05,
+     0.5,
+     0.62
+    ],
+    [
+     1.1,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.3,
+     "s": 0.95,
+     "expr": "neutral",
+     "prop": "book"
+    },
+    "baba": {
+     "x": 0.72,
+     "s": 1.0,
+     "expr": "soft",
+     "prop": "glass"
+    }
+   },
+   "beats": [
+    {
+     "who": "baba",
+     "say": "Verse 1. All year, the frogs lie silent, like priests keeping a vow.",
+     "tts": "[mystery]Verse one. [warm]All year, the frogs lie silent, like priests keeping a vow."
+    },
+    {
+     "who": "baba",
+     "say": "Then Parjanya, the rain, arrives. And boom. They raise their voices.",
+     "sfx": "powerup",
+     "pause": 0.4,
+     "mood": "warm"
+    },
+    {
+     "who": "narr",
+     "say": "GWAAK, agreed the pond.",
+     "tts": "Gwaak, agreed the pond.",
+     "sfx": "boing",
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "Verse 2. When the rain falls on them, lying dry in the pond, their calls rise together, like cows mooing for their calves.",
+     "tts": "[mystery]Verse two. [warm]When the rain falls on them, lying dry in the pond, their calls rise together, like cows mooing for their calves.",
+     "pause": 0.6
+    },
+    {
+     "who": "baby",
+     "say": "So the frogs were in silent mode all summer, and the rain turned their notifications back on.",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "pause": 0.8,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "mystic",
+   "cam": [
+    [
+     1.06,
+     0.5,
+     0.62
+    ],
+    [
+     1.14,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.3,
+     "s": 0.95,
+     "expr": "neutral",
+     "prop": "book"
+    },
+    "baba": {
+     "x": 0.72,
+     "s": 1.0,
+     "expr": "soft"
+    }
+   },
+   "beats": [
+    {
+     "who": "baba",
+     "say": "Now verse 5. This one is for you.",
+     "tts": "[mystery]Now verse five. [warm]This one is for you.",
+     "pause": 0.4
+    },
+    {
+     "who": "baba",
+     "say": "When one frog repeats the call of another, like a student repeating the words of the teacher.",
+     "sfx": "gong",
+     "pause": 0.6,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "The Rig Veda compared frogs to... students?",
+     "set": {
+      "baby": {
+       "expr": "confused"
+      }
+     },
+     "tts": "[small]The Rig Veda compared frogs to... [curious]students?"
+    },
+    {
+     "who": "baba",
+     "say": "Because that's how students learned the Vedas. No books. No phones.",
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "The teacher said a line. The students repeated it. Call and response, exactly like the frogs.",
+     "pause": 0.4,
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "For thousands of years, the Vedas were passed down like this. By memory. From mouth to ear.",
+     "pause": 0.6,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Wait. No book? The whole Rig Veda? Ten thousand verses?",
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     },
+     "hop": true,
+     "tts": "[surprised]Wait. [curious]No book? The whole Rig Veda? Ten thousand verses?"
+    },
+    {
+     "who": "baba",
+     "say": "Every syllable. They chanted the words forwards, backwards, in pairs, in zigzags, so not a single sound could change.",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "UNESCO calls Vedic chanting a masterpiece of the world's heritage.",
+     "pause": 0.6,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "So the frogs are... doing Veda class?",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     },
+     "tts": "[small]So the frogs are... [curious]doing Veda class?"
+    },
+    {
+     "who": "baba",
+     "say": "The poet Vasishtha thought so. Want to try it?",
+     "set": {
+      "baba": {
+       "expr": "grin"
+      }
+     },
+     "pause": 0.8,
+     "tts": "[mystery]The poet Vasishtha thought so. [curious]Want to try it?"
+    }
+   ]
+  },
+  {
+   "bg": "monsoon",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.05,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cap_box": true,
+   "cast": {
+    "baby": {
+     "x": 0.3,
+     "s": 0.92,
+     "expr": "grin",
+     "prop": "phone_rec"
+    },
+    "baba": {
+     "x": 0.72,
+     "s": 0.98,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Experiment time. Frog Study, Day 1.",
+     "tts": "Experiment time. Frog study, day one.",
+     "sfx": "powerup",
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "That big one goes GWAAK. That one goes gwak-gwak. The tiny one goes eep. Then the big one again.",
+     "tts": "That big one goes gwaak. That one goes gwak gwak. The tiny one goes eep. Then the big one again.",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     },
+     "pause": 0.6,
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Baba, there's a pattern! They take turns! The big one leads, and the others answer!",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     },
+     "hop": true,
+     "sfx": "pop",
+     "mood": "excited"
+    },
+    {
+     "who": "baby",
+     "say": "It's literally a group project where everyone actually does their part!",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "pause": 0.6,
+     "mood": "excited"
+    },
+    {
+     "who": "baba",
+     "say": "Frog teacher. Frog students. Now your turn. I'm the big frog.",
+     "set": {
+      "baba": {
+       "expr": "grin"
+      }
+     },
+     "pause": 0.6,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.06,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.3,
+     "s": 0.95,
+     "expr": "smile"
+    },
+    "baba": {
+     "x": 0.72,
+     "s": 1.0,
+     "expr": "smug",
+     "prop": "book"
+    }
+   },
+   "beats": [
+    {
+     "who": "baba",
+     "say": "I wandered lonely as a cloud.",
+     "tts": "I wandered lonely as a cloud.",
+     "sfx": "boing",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "I wandered lonely as a cloud.",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "That floats on high o'er vales and hills.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "That floats on high o'er vales and hills.",
+     "pause": 0.6,
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Again. Faster. Then Baby led and Baba answered. Then they did it backwards, line by line, like the old Veda students.",
+     "sfx": "whoosh",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      },
+      "baba": {
+       "expr": "laugh"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "They laughed so much that Ma came out to check if someone was injured.",
+     "pause": 0.6,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.55,
+     0.62
+    ],
+    [
+     1.05,
+     0.55,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.22,
+     "s": 0.9,
+     "expr": "laugh"
+    },
+    "baba": {
+     "x": 0.52,
+     "s": 0.95,
+     "expr": "laugh",
+     "prop": "book"
+    },
+    "ma": {
+     "x": 0.84,
+     "s": 0.92,
+     "expr": "smug",
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "ma",
+     "say": "Frog method? You two forgot the best part.",
+     "tts": "[curious]Frog method? [warm]You two forgot the best part."
+    },
+    {
+     "who": "baby",
+     "say": "Ma, there's MORE?",
+     "tts": "Ma, there's more?",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     },
+     "hop": true,
+     "mood": "curious"
+    },
+    {
+     "who": "ma",
+     "say": "The second half of verse 5. Then all of you are perfect together, like the parts of one body, when you sing well over the waters.",
+     "tts": "[mystery]The second half of verse five. [warm]Then all of you are perfect together, like the parts of one body, when you sing well over the waters.",
+     "set": {
+      "ma": {
+       "expr": "soft"
+      }
+     },
+     "sfx": "gong"
+    },
+    {
+     "who": "ma",
+     "say": "One frog alone is noise. Many frogs in turn is music.",
+     "pause": 0.4,
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "Your Baba always forgets that half.",
+     "set": {
+      "ma": {
+       "expr": "grin"
+      },
+      "baba": {
+       "expr": "sad"
+      }
+     },
+     "sfx": "boing",
+     "pause": 0.6,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Ma just ended you, Baba.",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "pause": 1.0,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.08,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 1.05,
+     "expr": "smug",
+     "prop": "book"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Twenty minutes later, Baby closed the book and recited the whole first stanza. Perfectly.",
+     "sfx": "twinkle",
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "No way. NO WAY. Frog method works.",
+     "tts": "[neutral]No way. [excited]No way! [neutral]Frog method works.",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "hop": true,
+     "sfx": "pop"
+    },
+    {
+     "who": "baba",
+     "say": "Three thousand years of testing. Proven technology.",
+     "pause": 1.0,
+     "tts": "[wonder]Three thousand years of testing. [warm]Proven technology."
+    }
+   ]
+  },
+  {
+   "bg": "school",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.06,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.3,
+     "s": 0.95,
+     "expr": "grin",
+     "prop": "book"
+    },
+    "rhea": {
+     "x": 0.56,
+     "s": 0.88,
+     "expr": "laugh",
+     "z": -1
+    },
+    "rohan": {
+     "x": 0.8,
+     "s": 0.9,
+     "expr": "grin",
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "The next day: full marks in recitation.",
+     "sfx": "powerup",
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "And I taught the frog method to Rhea and Rohan. We did it in the school bus.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "rhea",
+     "say": "I WANDERED LONELY AS A CLOUD!",
+     "tts": "I wandered lonely as a cloud!",
+     "hop": true,
+     "mood": "excited"
+    },
+    {
+     "who": "rohan",
+     "say": "I WANDERED LONELY AS A CLOUD!",
+     "tts": "I wandered lonely as a cloud!",
+     "hop": true,
+     "mood": "excited"
+    },
+    {
+     "who": "baby",
+     "say": "The bus uncle was not having a good time.",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "sfx": "boing",
+     "pause": 1.0,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "monsoon",
+   "music": "mystic",
+   "cam": [
+    [
+     1.05,
+     0.5,
+     0.62
+    ],
+    [
+     1.0,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cap_box": true,
+   "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 1.0,
+     "expr": "soft"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "That night, it rained again. GWAAK. GWAAK. Gwak-gwak. Eep.",
+     "tts": "That night, it rained again. Gwaak. Gwaak. Gwak gwak. Eep.",
+     "pause": 0.8,
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Thank you, teachers.",
+     "pause": 1.4,
+     "mood": "neutral"
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verses",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "RV 7.103.1",
+   "refl": "Rig Veda · Mandala 7 · Sukta 103 · Rik 1 (first half)",
+   "dur": 13,
+   "deva": "संवत्सरं शशयाना\nब्राह्मणा व्रतचारिणः",
+   "iast": "saṃvatsaraṃ śaśayānā\nbrāhmaṇā vratacāriṇaḥ",
+   "meaning": "Lying quiet for a whole year, like priests keeping a vow,"
+  },
+  {
+   "ref": "RV 7.103.1",
+   "refl": "Rig Veda · Mandala 7 · Sukta 103 · Rik 1 (second half)",
+   "dur": 13,
+   "deva": "वाचं पर्जन्यजिन्वितां\nप्र मण्डूका अवादिषुः",
+   "iast": "vācaṃ parjanyajinvitāṃ\npra maṇḍūkā avādiṣuḥ",
+   "meaning": "the frogs have raised their voices, stirred by Parjanya, the rain."
+  },
+  {
+   "ref": "RV 7.103.5",
+   "refl": "Rig Veda · Mandala 7 · Sukta 103 · Rik 5 (first half)",
+   "dur": 13,
+   "deva": "यदेषामन्यो अन्यस्य वाचं\nशाक्तस्येव वदति शिक्षमाणः",
+   "iast": "yad eṣām anyo anyasya vācaṃ\nśāktasyeva vadati śikṣamāṇaḥ",
+   "meaning": "When one repeats the call of another, like a student repeating the words of the teacher,"
+  },
+  {
+   "ref": "RV 7.103.5",
+   "refl": "Rig Veda · Mandala 7 · Sukta 103 · Rik 5 (second half, Ma's)",
+   "dur": 13,
+   "deva": "सर्वं तदेषां समृधेव पर्व\nयत्सुवाचो वदथनाध्यप्सु",
+   "iast": "sarvaṃ tad eṣāṃ samṛdheva parva\nyat suvāco vadathanādhy apsu",
+   "meaning": "then all of you are perfect together, like the parts of one body, when you sing well over the waters."
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "Call and response.",
+    "Repeat it like the frogs, and it sticks forever."
+   ],
+   "dur": 7
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Frog method: one person says a line of a poem, the other repeats. Swap. Then try it backwards.",
+    "Pattern hunt: listen to frogs, birds or crickets for five minutes. Do they take turns?",
+    "What does your family remember and pass on without writing it down?"
+   ],
+   "dur": 12
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: The First Word",
+   "sub": "Thank you, teachers",
+   "dur": 5,
+   "music": "fun"
+  }
+ ]
+}

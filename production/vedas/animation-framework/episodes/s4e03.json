@@ -1,0 +1,964 @@
+{
+ "id": "s4e03",
+ "title": "The Dogs Who Sang for Food",
+ "shots": [
+  {
+   "bg": "s4e03_door",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.06,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 1.0,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby. Season 4: The Song Book",
+     "tts": "Baba and Baby. Season 4: The Song Book",
+     "mood": "neutral",
+     "sfx": "twinkle",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "Episode 3: The Dogs Who Sang for Food",
+     "tts": "Episode three: The Dogs Who Sang for Food.",
+     "mood": "wonder",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "stairs",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.16,
+     "s": 0.72,
+     "expr": "happy",
+     "y": 0.9
+    },
+    "tublu": {
+     "x": 0.39,
+     "s": 0.74,
+     "expr": "grin",
+     "prop": "s4e03_tiffin",
+     "y": 0.9
+    },
+    "mishti": {
+     "x": 0.62,
+     "s": 0.72,
+     "expr": "smile",
+     "y": 0.9
+    },
+    "bonny": {
+     "x": 0.85,
+     "s": 0.72,
+     "expr": "happy",
+     "y": 0.9
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "After Durga Puja, Tublu had one favourite week of the year. For one reason only.",
+     "mood": "tease"
+    },
+    {
+     "who": "tublu",
+     "say": "Sweets. Every flat. Every family. Sweets.",
+     "tts": "[excited]Sweets! [sure]Every flat. Every family. [excited]Sweets!",
+     "hop": true,
+     "sfx": "pop"
+    },
+    {
+     "who": "narr",
+     "say": "The Shanti Apartments rule was simple. Visit every flat, touch the elders' feet, sing one song. Get sweets.",
+     "mood": "warm"
+    },
+    {
+     "who": "narr",
+     "say": "Sandesh. Rosogolla. Coconut naru. And sweet yoghurt from the Senguptas, if you were lucky.",
+     "mood": "wonder",
+     "pause": 0.6
+    },
+    {
+     "who": "mishti",
+     "say": "And we're singing Shuktara-di's autumn song. Slowly.",
+     "mood": "sure",
+     "set": {
+      "mishti": {
+       "expr": "smug"
+      }
+     },
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "bg": "s4e03_door",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.06,
+     0.45,
+     0.55
+    ]
+   ],
+   "cast": {
+    "tublu": {
+     "x": 0.17,
+     "s": 0.66,
+     "expr": "grin",
+     "prop": "s4e03_tiffin",
+     "y": 0.92
+    },
+    "baby": {
+     "x": 0.37,
+     "s": 0.66,
+     "expr": "happy",
+     "y": 0.92
+    },
+    "mishti": {
+     "x": 0.57,
+     "s": 0.64,
+     "expr": "smile",
+     "y": 0.93,
+     "z": -1
+    },
+    "bonny": {
+     "x": 0.27,
+     "s": 0.62,
+     "expr": "happy",
+     "y": 0.95,
+     "z": -2
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "At the first flat, they sang it beautifully.",
+     "mood": "warm",
+     "sfx": "twinkle"
+    },
+    {
+     "hold": 3.0,
+     "set": {
+      "baby": {
+       "expr": "sleepy"
+      },
+      "mishti": {
+       "expr": "sleepy"
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "Mrs Ghosh clapped, and gave them four sandesh each.",
+     "mood": "warm",
+     "set": {
+      "baby": {
+       "expr": "happy"
+      },
+      "mishti": {
+       "expr": "happy"
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "By the fourth flat, Tublu was singing twice as fast.",
+     "mood": "tease",
+     "set": {
+      "tublu": {
+       "expr": "grin"
+      }
+     },
+     "sfx": "whoosh"
+    },
+    {
+     "who": "narr",
+     "say": "By the sixth flat, it sounded like this.",
+     "mood": "tease",
+     "pause": 0.3
+    },
+    {
+     "who": "tublu",
+     "say": "Autumnleavessunshine goldenskyokay thankyousweetsplease!",
+     "tts": "[excited]Autumn leaves sunshine golden sky okay thank you sweets please!",
+     "sfx": "whoosh",
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "bg": "s4e03_door",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "tublu": {
+     "x": 0.2,
+     "s": 0.7,
+     "expr": "grin",
+     "prop": "s4e03_tiffin",
+     "y": 0.92
+    },
+    "baby": {
+     "x": 0.42,
+     "s": 0.68,
+     "expr": "confused",
+     "y": 0.93
+    }
+   },
+   "beats": [
+    {
+     "who": "dutta",
+     "say": "What was that? Was that a song, or a train announcement?",
+     "tts": "[surprised]What was that? [tease]Was that a song, or a train announcement?",
+     "set": {
+      "dutta": {
+       "x": 0.76,
+       "s": 0.95,
+       "expr": "confused",
+       "enter": true
+      }
+     },
+     "sfx": "sting"
+    },
+    {
+     "who": "tublu",
+     "say": "It was a song, Uncle.",
+     "mood": "sure",
+     "set": {
+      "tublu": {
+       "expr": "grin"
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "Mr Dutta gave them one naru each. Very. Slowly.",
+     "mood": "tease",
+     "set": {
+      "dutta": {
+       "expr": "smug"
+      }
+     },
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "stairs",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.2,
+     "s": 0.75,
+     "expr": "think",
+     "y": 0.9
+    },
+    "tublu": {
+     "x": 0.42,
+     "s": 0.72,
+     "expr": "grin",
+     "prop": "s4e03_tiffin",
+     "y": 0.92
+    },
+    "mishti": {
+     "x": 0.6,
+     "s": 0.7,
+     "expr": "smile",
+     "y": 0.94,
+     "z": -1
+    },
+    "bonny": {
+     "x": 0.32,
+     "s": 0.66,
+     "expr": "happy",
+     "y": 0.97,
+     "z": -2
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba was waiting at the top of the stairs. The tiffin boxes were full. The song was destroyed.",
+     "mood": "tease",
+     "set": {
+      "baba": {
+       "x": 0.8,
+       "s": 0.95,
+       "expr": "smile",
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "How did it go?",
+     "mood": "warm"
+    },
+    {
+     "who": "tublu",
+     "say": "Amazing.",
+     "tts": "[laugh]Amazing.",
+     "set": {
+      "tublu": {
+       "expr": "laugh"
+      }
+     }
+    },
+    {
+     "who": "mishti",
+     "say": "Mr Dutta said we sounded like a train announcement.",
+     "mood": "small",
+     "set": {
+      "mishti": {
+       "expr": "sad"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "There's a story about this in the Upanishads. About singing just for food. And it's really funny.",
+     "tts": "[tease]There's a story about this in the Upanishads. [warm]About singing just for food. [laugh]And it's really funny."
+    },
+    {
+     "who": "bonny",
+     "say": "The Upanishads are funny?",
+     "mood": "surprised",
+     "set": {
+      "bonny": {
+       "expr": "surprised"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "This bit is. It's in the Chandogya Upanishad, part of the Sama Veda. The singing Veda. So of course, its joke is about singing.",
+     "mood": "warm",
+     "pause": 0.6
+    },
+    {
+     "who": "baby",
+     "say": "Go.",
+     "mood": "excited",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "s4e03_village",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.55
+    ],
+    [
+     1.1,
+     0.45,
+     0.62
+    ]
+   ],
+   "beats": [
+    {
+     "who": "baba",
+     "say": "There was a student called Baka Dalbhya. One morning, he went to the edge of a village to study his chants.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baba",
+     "say": "And while he was sitting there, a white dog appeared.",
+     "mood": "mystery",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "baby",
+     "say": "A dog! Sarama's family again!",
+     "tts": "[excited]A dog! [laugh]Sarama's family again!"
+    },
+    {
+     "who": "baba",
+     "say": "Then some hungry dogs came to the white dog. Sir, please sing for us, so we can get food.",
+     "mood": "tease"
+    },
+    {
+     "who": "baba",
+     "say": "The white dog said: come back here tomorrow morning.",
+     "mood": "mystery",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s4e03_parade",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.04,
+     0.48,
+     0.53
+    ]
+   ],
+   "beats": [
+    {
+     "who": "baba",
+     "say": "Next morning, the student came back to watch. The dogs lined up, each one holding the tail of the dog in front in its mouth.",
+     "mood": "wonder"
+    },
+    {
+     "who": "baba",
+     "say": "And they marched in a circle, exactly like the priests who walked around the fire singing the Sama Veda at the big ceremonies.",
+     "mood": "tease",
+     "sfx": "boing"
+    },
+    {
+     "who": "mishti",
+     "say": "Dogs doing a priest parade!",
+     "tts": "[laugh]Dogs doing a priest parade!"
+    },
+    {
+     "who": "baba",
+     "say": "Then they sat down, and began the chant with a long hum, like the Sama singers. And this is what they sang.",
+     "mood": "mystery",
+     "pause": 0.6
+    },
+    {
+     "who": "baba",
+     "say": "Om! Let us eat! Om! Let us drink! Om! May the god Varuna, Prajapati and Savitar bring food here!",
+     "tts": "[mystery]Om! Let us eat! Om! Let us drink! [proud]Om! May the god Varuna, Prajapati and Savitar bring food here!",
+     "sfx": "gong"
+    },
+    {
+     "who": "baba",
+     "say": "O Lord of food, bring food here! Bring it! Bring it! Om!",
+     "tts": "[proud]O Lord of food, bring food here! [excited]Bring it! Bring it! [mystery]Om!",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "stairs",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.2,
+     "s": 0.75,
+     "expr": "laugh",
+     "y": 0.9
+    },
+    "tublu": {
+     "x": 0.42,
+     "s": 0.72,
+     "expr": "grin",
+     "prop": "s4e03_tiffin",
+     "y": 0.92
+    },
+    "mishti": {
+     "x": 0.6,
+     "s": 0.7,
+     "expr": "laugh",
+     "y": 0.94,
+     "z": -1
+    },
+    "bonny": {
+     "x": 0.32,
+     "s": 0.66,
+     "expr": "laugh",
+     "y": 0.97,
+     "z": -2
+    },
+    "baba": {
+     "x": 0.8,
+     "s": 0.95,
+     "expr": "laugh"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "The kids were rolling on the stairs.",
+     "mood": "laugh",
+     "sfx": "boing",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      },
+      "mishti": {
+       "expr": "laugh"
+      },
+      "bonny": {
+       "expr": "laugh"
+      }
+     }
+    },
+    {
+     "who": "bonny",
+     "say": "That's Tublu! That's literally Tublu!",
+     "tts": "[laugh]That's Tublu! That's literally Tublu!"
+    },
+    {
+     "who": "tublu",
+     "say": "I don't hold anyone's tail in my mouth.",
+     "mood": "proud",
+     "set": {
+      "tublu": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "He said it with great dignity, still holding his tiffin box.",
+     "mood": "tease",
+     "pause": 0.8
+    },
+    {
+     "who": "baby",
+     "say": "But wait. Why is that in a holy book? It's a joke.",
+     "tts": "[thinking]But wait. [curious]Why is that in a holy book? It's a joke.",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Scholars still argue about that. Some say it's a joke about priests who sang only for fees and food. Others find a deeper meaning, about food and life. The Upanishad doesn't explain. It just moves on.",
+     "mood": "warm",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "bg": "stairs",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.2,
+     "s": 0.75,
+     "expr": "think",
+     "y": 0.9
+    },
+    "mishti": {
+     "x": 0.42,
+     "s": 0.7,
+     "expr": "smile",
+     "y": 0.93
+    },
+    "baba": {
+     "x": 0.8,
+     "s": 0.95,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "ma",
+     "say": "I think it's both. But your Grandpa always said the dogs are a mirror.",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "x": 0.6,
+       "s": 0.92,
+       "expr": "smile",
+       "y": 0.88,
+       "z": -1,
+       "enter": true
+      }
+     },
+     "sfx": "pop"
+    },
+    {
+     "who": "ma",
+     "say": "Look at the dogs. The march, the hum, the Om. Perfect form. But all they thought about was the food.",
+     "mood": "tease"
+    },
+    {
+     "who": "mishti",
+     "say": "Like us at the sixth flat.",
+     "mood": "small",
+     "set": {
+      "mishti": {
+       "expr": "sad"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "Exactly. The Sama Veda is the Veda of song. A song sung without heart, just to get something, is like...",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Dogs doing a priest parade.",
+     "mood": "tease",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "It's not wrong to want sweets. Hungry is honest. But if you only sing for the reward, you lose the best part.",
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "Remember what Krishna says in the Gita? Among the Vedas, I am the Sama Veda. The song itself is the treasure.",
+     "mood": "mystery",
+     "set": {
+      "ma": {
+       "expr": "soft"
+      }
+     },
+     "sfx": "twinkle",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s4e03_door_top",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "tublu": {
+     "x": 0.17,
+     "s": 0.66,
+     "expr": "neutral",
+     "prop": "s4e03_tiffin",
+     "y": 0.92
+    },
+    "baby": {
+     "x": 0.37,
+     "s": 0.66,
+     "expr": "happy",
+     "y": 0.92
+    },
+    "mishti": {
+     "x": 0.57,
+     "s": 0.64,
+     "expr": "smile",
+     "y": 0.93,
+     "z": -1
+    },
+    "bonny": {
+     "x": 0.27,
+     "s": 0.62,
+     "expr": "happy",
+     "y": 0.95,
+     "z": -2
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "There were still four flats left on the top floor.",
+     "mood": "neutral"
+    },
+    {
+     "who": "mishti",
+     "say": "Slow. Like Shuktara-di taught us. Like we mean it.",
+     "mood": "sure",
+     "set": {
+      "mishti": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "They sang it slowly. Every word. Bonny even closed her eyes at the high note.",
+     "mood": "wonder",
+     "set": {
+      "bonny": {
+       "expr": "sleepy"
+      },
+      "baby": {
+       "expr": "sleepy"
+      },
+      "mishti": {
+       "expr": "sleepy"
+      },
+      "tublu": {
+       "expr": "sleepy"
+      }
+     }
+    },
+    {
+     "hold": 3.5
+    },
+    {
+     "who": "narr",
+     "say": "Old Mrs Chakraborty, who was eighty-five, had tears in her eyes.",
+     "mood": "warm",
+     "set": {
+      "s4e03_dida": {
+       "x": 0.8,
+       "s": 0.92,
+       "expr": "soft",
+       "enter": true
+      },
+      "bonny": {
+       "expr": "soft"
+      },
+      "baby": {
+       "expr": "soft"
+      },
+      "mishti": {
+       "expr": "soft"
+      },
+      "tublu": {
+       "expr": "soft"
+      }
+     }
+    },
+    {
+     "who": "s4e03_dida",
+     "say": "My husband used to sing that song. Every autumn. Thank you.",
+     "mood": "sad"
+    },
+    {
+     "who": "narr",
+     "say": "She came back with a whole plate of homemade coconut naru, still warm.",
+     "mood": "warm",
+     "set": {
+      "s4e03_dida": {
+       "prop": "s4e03_naru",
+       "expr": "smile"
+      }
+     },
+     "sfx": "twinkle",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "stairs",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.9,
+     "expr": "happy"
+    },
+    "tublu": {
+     "x": 0.71,
+     "s": 0.9,
+     "expr": "think",
+     "prop": "s4e03_tiffin"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Walking back down, Tublu was quiet for a long time.",
+     "mood": "warm"
+    },
+    {
+     "who": "tublu",
+     "say": "That was the best one. And not because of the naru.",
+     "tts": "[thinking]That was the best one. [warm]And not because of the naru."
+    },
+    {
+     "who": "baby",
+     "say": "Good boy, Tublu. Om.",
+     "tts": "[tease]Good boy, Tublu. [laugh]Om.",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     }
+    },
+    {
+     "who": "tublu",
+     "say": "Don't.",
+     "mood": "upset",
+     "set": {
+      "tublu": {
+       "expr": "smug"
+      }
+     },
+     "sfx": "boing",
+     "pause": 1.2
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verse",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "Chandogya 1.12.5",
+   "refl": "Chandogya Upanishad 1.12.5 · the dogs' chant",
+   "dur": 13,
+   "deva": "ओ३मदा३मों३पिबा३मों३\nदेवो वरुणः प्रजापतिः",
+   "iast": "o3m adā3m o3m pibā3m o3m\ndevo varuṇaḥ prajāpatiḥ",
+   "meaning": "Om, let us eat! Om, let us drink! Om! May the god Varuna, Prajapati"
+  },
+  {
+   "ref": "Chandogya 1.12.5",
+   "refl": "Chandogya Upanishad 1.12.5 · second half",
+   "dur": 13,
+   "deva": "सविता२न्नमिहा२हरद्\nअन्नपते३ऽन्नमिहा२हरा२हरो३मिति",
+   "iast": "savitā2nnam ihā2harad\nannapate3 'nnam ihā2harā2haro3m iti",
+   "meaning": "and Savitar bring food here! Lord of food, bring food here, bring it, bring it, Om!"
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "The dogs had perfect form but were thinking only about food.",
+    "Sing for the song, not just for the sweets."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Sing a song you always rush (like Happy Birthday) slowly, thinking about every word.",
+    "Sing for an older person in your family or building. Ask if it reminds them of anything.",
+    "Find a funny story that's really making a serious point."
+   ],
+   "dur": 12
+  },
+  {
+   "kind": "text",
+   "kicker": "Sources",
+   "lines": [
+    "Chandogya Upanishad 1.12.1-5 (Sama Veda). The numbers in the Sanskrit mark long, sung vowels. Gita 10.22.",
+    "Callbacks: Sarama (S3 Ep 1), the Upanishad floor (S2 Ep 5), Where Music Was Born (S4 Ep 2)."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: The Boy Who Told the Truth About His Dad",
+   "sub": "Season 4 · Ep 4",
+   "dur": 6,
+   "music": "fun"
+  }
+ ]
+}

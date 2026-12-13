@@ -1,0 +1,962 @@
+{
+ "id": "ep02",
+ "title": "The Loot Box Trap",
+ "shots": [
+  {
+   "bg": "stairs",
+   "music": "fun",
+   "cam": [
+    [
+     1.2,
+     0.5,
+     0.4
+    ],
+    [
+     1.05,
+     0.5,
+     0.45
+    ]
+   ],
+   "lead": 1.0,
+   "cap_y": 420,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby",
+     "sfx": "twinkle",
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Episode 2: The Loot Box Trap",
+     "pause": 1.2,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "stairs",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.6
+    ],
+    [
+     1.06,
+     0.5,
+     0.6
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 1.2,
+     "expr": "sad",
+     "prop": "phone_spin"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Saturday afternoon. Shanti Apartments, third floor.",
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Baby was sitting on the stairs... staring at her phone like it had betrayed her.",
+     "pause": 1.0,
+     "tts": "[mystery]Baby was sitting on the stairs... [neutral]staring at her phone like it had betrayed her."
+    }
+   ]
+  },
+  {
+   "bg": "stairs",
+   "music": "fun",
+   "cam": [
+    [
+     1.05,
+     0.5,
+     0.62
+    ],
+    [
+     1.1,
+     0.5,
+     0.62
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "sad",
+     "prop": "phone_spin"
+    }
+   },
+   "beats": [
+    {
+     "who": "baba",
+     "say": "What happened? Why the face?",
+     "set": {
+      "baba": {
+       "x": 0.73,
+       "s": 1.0,
+       "expr": "smile",
+       "prop": "bag",
+       "enter": true
+      }
+     },
+     "sfx": "pop",
+     "tts": "[surprised]What happened? [curious]Why the face?"
+    },
+    {
+     "who": "baba",
+     "say": "Did your favourite K-pop band break up?",
+     "set": {
+      "baba": {
+       "expr": "grin"
+      }
+     },
+     "mood": "curious"
+    },
+    {
+     "who": "baby",
+     "say": "Worse.",
+     "set": {
+      "baby": {
+       "expr": "wail"
+      }
+     },
+     "pause": 0.8,
+     "mood": "disappointed"
+    },
+    {
+     "who": "baby",
+     "say": "I spent ALL my Puja money... on the Mega Crate.",
+     "tts": "[small]I spent all my pooja money... [neutral]on the Mega Crate.",
+     "set": {
+      "baby": {
+       "expr": "sad"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Twelve spins. And no Golden Dragon.",
+     "pause": 0.8,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "stairs",
+   "music": "fun",
+   "cam": [
+    [
+     1.05,
+     0.5,
+     0.62
+    ],
+    [
+     1.12,
+     0.45,
+     0.64
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "sad",
+     "prop": "phone_cabbage"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "surprised",
+     "prop": "bag"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "I got four potions... and a hat that looks like a cabbage.",
+     "sfx": "boing",
+     "pause": 0.8,
+     "tts": "[small]I got four potions... [tease]and a hat that looks like a cabbage."
+    },
+    {
+     "who": "baba",
+     "say": "How much?",
+     "set": {
+      "baba": {
+       "expr": "neutral"
+      }
+     },
+     "mood": "curious"
+    },
+    {
+     "who": "baby",
+     "say": "Two thousand rupees.",
+     "set": {
+      "baby": {
+       "expr": "wail"
+      }
+     },
+     "pause": 1.2,
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "The bar said 'almost there'. So I thought... one more spin.",
+     "set": {
+      "baby": {
+       "expr": "sad",
+       "prop": "phone_spin"
+      }
+     },
+     "tts": "[neutral]The bar said 'almost there'. [small]So I thought... [neutral]one more spin."
+    },
+    {
+     "who": "baby",
+     "say": "Then one more. I'm so cooked.",
+     "tts": "[neutral]Then one more. [disappointed]I'm so cooked."
+    },
+    {
+     "who": "baba",
+     "say": "Honestly... the hat is kind of a slay.",
+     "set": {
+      "baba": {
+       "expr": "smug"
+      },
+      "baby": {
+       "prop": "phone_cabbage"
+      }
+     },
+     "pause": 0.6,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "BABA!",
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     },
+     "hop": true,
+     "sfx": "boing",
+     "mood": "upset"
+    },
+    {
+     "who": "baba",
+     "say": "Sorry, sorry.",
+     "set": {
+      "baba": {
+       "expr": "grin"
+      },
+      "baby": {
+       "expr": "sad"
+      }
+     },
+     "mood": "laugh"
+    }
+   ]
+  },
+  {
+   "bg": "stairs",
+   "music": "mystic",
+   "cam": [
+    [
+     1.1,
+     0.5,
+     0.6
+    ],
+    [
+     1.16,
+     0.5,
+     0.6
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "confused"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "soft"
+    }
+   },
+   "beats": [
+    {
+     "who": "baba",
+     "say": "There is a hymn in the Rig Veda... about exactly this feeling.",
+     "pause": 0.8,
+     "tts": "[mystery]There is a hymn in the Rig Veda... [warm]about exactly this feeling."
+    },
+    {
+     "who": "baby",
+     "say": "About loot boxes? Baba, they didn't even have Wi-Fi.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "tts": "[curious]About loot boxes? [neutral]Baba, they didn't even have Wi-Fi."
+    },
+    {
+     "who": "baba",
+     "say": "No Wi-Fi. But they had dice.",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "sfx": "pop",
+     "pause": 1.0,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "ancient",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.45
+    ],
+    [
+     1.12,
+     0.5,
+     0.42
+    ]
+   ],
+   "cap_y": 900,
+   "beats": [
+    {
+     "who": "baba",
+     "say": "Book 10. Hymn 34. A gambler tells his own story.",
+     "tts": "[mystery]Book ten. Hymn thirty-four. [warm]A gambler tells his own story.",
+     "pause": 1.0
+    },
+    {
+     "who": "baba",
+     "say": "In verse 7, he says the dice have hooks.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baba",
+     "say": "They trick you. They hurt you.",
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "And they are coated... with honey.",
+     "sfx": "sting",
+     "pause": 1.2,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "stairs",
+   "music": "fun",
+   "cam": [
+    [
+     1.05,
+     0.5,
+     0.62
+    ],
+    [
+     1.1,
+     0.5,
+     0.62
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "think"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Coated with honey? Like... sweet at first?",
+     "tts": "[curious]Coated with honey? [small]Like... [curious]sweet at first?"
+    },
+    {
+     "who": "baba",
+     "say": "Sweet at first. 'Almost there.' 'One more spin.'",
+     "set": {
+      "baba": {
+       "expr": "smug"
+      }
+     },
+     "pause": 0.8,
+     "mood": "warm"
+    },
+    {
+     "who": "narr",
+     "say": "Her phone flashed: LIMITED TIME! ONE SPIN LEFT FOR BONUS!",
+     "set": {
+      "baby": {
+       "expr": "surprised",
+       "prop": "phone_spin"
+      }
+     },
+     "sfx": "whoosh",
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Okay. That's actually sus.",
+     "set": {
+      "baby": {
+       "expr": "confused"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "It's giving... honey.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "pause": 1.0,
+     "tts": "[small]It's giving... [neutral]honey."
+    }
+   ]
+  },
+  {
+   "bg": "ancient",
+   "music": "mystic",
+   "cam": [
+    [
+     1.12,
+     0.5,
+     0.42
+    ],
+    [
+     1.0,
+     0.5,
+     0.48
+    ]
+   ],
+   "cap_y": 900,
+   "beats": [
+    {
+     "who": "baba",
+     "say": "In verse 3, the gambler's wife pushes him away.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baba",
+     "say": "When he is in trouble... nobody comforts him.",
+     "pause": 0.8,
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "And in verse 10, his mother cries for her son...",
+     "mood": "mystery"
+    },
+    {
+     "who": "baba",
+     "say": "who wanders, with no home.",
+     "pause": 1.2,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "stairs",
+   "music": "mystic",
+   "cam": [
+    [
+     1.08,
+     0.5,
+     0.62
+    ],
+    [
+     1.14,
+     0.5,
+     0.62
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "sad"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "soft"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Bro lost everything.",
+     "pause": 0.6,
+     "mood": "disappointed"
+    },
+    {
+     "who": "baba",
+     "say": "Bro lost everything. Not in one day, Baby.",
+     "tts": "[disappointed]Bro lost everything. [warm]Not in one day, Baby."
+    },
+    {
+     "who": "baba",
+     "say": "One spin at a time.",
+     "pause": 1.4,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "So how does it end? Does he get the Golden Dragon?",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     },
+     "mood": "curious"
+    },
+    {
+     "who": "baba",
+     "say": "Better.",
+     "set": {
+      "baba": {
+       "expr": "grin"
+      }
+     },
+     "sfx": "twinkle",
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "cosmos",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.1,
+     0.5,
+     0.5
+    ]
+   ],
+   "cap_y": 880,
+   "beats": [
+    {
+     "who": "baba",
+     "say": "In verse 13, the god Savitar gives him advice.",
+     "pause": 0.8,
+     "mood": "mystery"
+    },
+    {
+     "who": "baba",
+     "say": "Do not play with dice. Grow your own field.",
+     "sfx": "gong",
+     "pause": 1.0,
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "Be happy with what you earn... and value it.",
+     "pause": 1.2,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "stairs",
+   "music": "fun",
+   "cam": [
+    [
+     1.05,
+     0.5,
+     0.62
+    ],
+    [
+     1.12,
+     0.5,
+     0.62
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "confused"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Grow my field? Baba, we live on the third floor.",
+     "tts": "[curious]Grow my field? [neutral]Baba, we live on the third floor."
+    },
+    {
+     "who": "baba",
+     "say": "Your field is anything you grow with your own effort.",
+     "set": {
+      "baba": {
+       "expr": "soft"
+      }
+     },
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "Your drawing. Your football. Your savings jar.",
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "The game says the prize comes from luck.",
+     "set": {
+      "baba": {
+       "expr": "think"
+      }
+     },
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "The Rig Veda says the real prize is what you grow.",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "pause": 1.0,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "So I paid two thousand rupees... for a cabbage hat.",
+     "set": {
+      "baby": {
+       "expr": "sad",
+       "prop": "phone_cabbage"
+      }
+     },
+     "tts": "[small]So I paid two thousand rupees... [tease]for a cabbage hat."
+    },
+    {
+     "who": "baba",
+     "say": "And you learned a three thousand year old lesson. That's a discount.",
+     "set": {
+      "baba": {
+       "expr": "grin"
+      }
+     },
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "You're glazing the Rig Veda so hard right now.",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "sfx": "boing",
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "Somebody has to.",
+     "set": {
+      "baba": {
+       "expr": "smug"
+      }
+     },
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "Come. Let's switch off in-app purchases. Together.",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      },
+      "baby": {
+       "expr": "happy",
+       "prop": "phone_settings"
+      }
+     },
+     "sfx": "powerdown",
+     "pause": 1.0,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "kitchen",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.55,
+     0.42
+    ],
+    [
+     1.08,
+     0.55,
+     0.45
+    ]
+   ],
+   "cap_y": 180,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "That night, on the fridge...",
+     "pause": 0.6,
+     "mood": "mystery"
+    },
+    {
+     "who": "narr",
+     "say": "a golden dragon. Wearing a cabbage hat.",
+     "sfx": "twinkle",
+     "tts": "[neutral]a golden dragon. [tease]Wearing a cabbage hat."
+    },
+    {
+     "who": "narr",
+     "say": "Underneath: Don't spin. Grow.",
+     "pause": 1.2,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "kitchen",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.6
+    ],
+    [
+     1.05,
+     0.5,
+     0.6
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.24,
+     "s": 0.9,
+     "expr": "smile"
+    },
+    "baba": {
+     "x": 0.78,
+     "s": 0.95,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "ma",
+     "say": "Verse 13. Nice.",
+     "set": {
+      "ma": {
+       "x": 0.52,
+       "s": 0.9,
+       "expr": "smile",
+       "z": -1,
+       "y": 0.86,
+       "enter": true
+      }
+     },
+     "sfx": "pop",
+     "tts": "[mystery]Verse 13. [warm]Nice."
+    },
+    {
+     "who": "ma",
+     "say": "But you two always forget the second half.",
+     "set": {
+      "ma": {
+       "expr": "smug"
+      },
+      "baba": {
+       "expr": "surprised"
+      }
+     },
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "There are your cows, gambler. There is your wife.",
+     "set": {
+      "ma": {
+       "expr": "soft"
+      }
+     },
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "That's what the god Savitar says.",
+     "pause": 0.6,
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "The real treasure... is the people waiting at home.",
+     "pause": 1.2,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Ma knows the WHOLE verse?!",
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     },
+     "hop": true,
+     "sfx": "boing",
+     "mood": "surprised"
+    },
+    {
+     "who": "baba",
+     "say": "Ma always knows the whole verse.",
+     "set": {
+      "baba": {
+       "expr": "grin"
+      }
+     },
+     "mood": "mystery"
+    },
+    {
+     "who": "baby",
+     "say": "Ma is lowkey the final boss.",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "mood": "tease"
+    },
+    {
+     "who": "ma",
+     "say": "Always have been. Now, dinner.",
+     "set": {
+      "ma": {
+       "expr": "grin"
+      }
+     },
+     "pause": 1.0,
+     "mood": "warm"
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verses",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "RV 10.34.7",
+   "refl": "Rig Veda · Mandala 10 · Sukta 34 · Rik 7 (second half)",
+   "dur": 13,
+   "deva": "कुमारदेष्णा जयतः पुनर्हणो\nमध्वा सम्पृक्ताः कितवस्य बर्हणा",
+   "iast": "kumāradeṣṇā jayataḥ punarhaṇo\nmadhvā sampṛktāḥ kitavasya barhaṇā",
+   "meaning": "Like a child's gifts, they give and then take back. Coated with honey, the dice are the gambler's ruin."
+  },
+  {
+   "ref": "RV 10.34.3",
+   "refl": "Rig Veda · Mandala 10 · Sukta 34 · Rik 3 (first half)",
+   "dur": 13,
+   "deva": "द्वेष्टि श्वश्रूरप जाया रुणद्धि\nन नाथितो विन्दते मर्डितारम्",
+   "iast": "dveṣṭi śvaśrūr apa jāyā ruṇaddhi\nna nāthito vindate marḍitāram",
+   "meaning": "My wife's mother hates me, my wife pushes me away. In my trouble, I find no one to comfort me."
+  },
+  {
+   "ref": "RV 10.34.10",
+   "refl": "Rig Veda · Mandala 10 · Sukta 34 · Rik 10 (first half)",
+   "dur": 13,
+   "deva": "जाया तप्यते कितवस्य हीना\nमाता पुत्रस्य चरतः क्व स्वित्",
+   "iast": "jāyā tapyate kitavasya hīnā\nmātā putrasya carataḥ kva svit",
+   "meaning": "The gambler's wife is left alone and grieving. His mother grieves for her son, wandering who knows where."
+  },
+  {
+   "ref": "RV 10.34.13",
+   "refl": "Rig Veda · Mandala 10 · Sukta 34 · Rik 13 (first half)",
+   "dur": 13,
+   "deva": "अक्षैर्मा दीव्यः कृषिमित्कृषस्व\nवित्ते रमस्व बहु मन्यमानः",
+   "iast": "akṣair mā dīvyaḥ kṛṣim it kṛṣasva\nvitte ramasva bahu manyamānaḥ",
+   "meaning": "Do not play with dice. Cultivate your field. Enjoy what you earn, and value it highly."
+  },
+  {
+   "ref": "RV 10.34.13",
+   "refl": "Rig Veda · Mandala 10 · Sukta 34 · Rik 13 (second half)",
+   "dur": 13,
+   "deva": "तत्र गावः कितव तत्र जाया\nतन्मे वि चष्टे सवितायमर्यः",
+   "iast": "tatra gāvaḥ kitava tatra jāyā\ntan me vi caṣṭe savitāyam aryaḥ",
+   "meaning": "There are your cows, gambler, there is your wife. This is what the noble Savitar told me."
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "Don't spin.",
+    "Grow your own field."
+   ],
+   "dur": 7
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Spot the honey: find three tricks in a game that make you want to spend.",
+    "Grow your field: pick one thing to grow for 30 days and track it."
+   ],
+   "dur": 10
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: The Tiffin Box Rule",
+   "sub": "Don't spin. Grow!",
+   "dur": 5,
+   "music": "fun"
+  }
+ ]
+}

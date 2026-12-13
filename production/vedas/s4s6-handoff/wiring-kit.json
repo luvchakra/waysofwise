@@ -1,0 +1,962 @@
+[
+ {
+  "id": "s4e03",
+  "story": "stories/s4e03-the-dogs-who-sang-for-food.md",
+  "json": "baba-and-baby/animation-framework/episodes/s4e03.json",
+  "ext": "baba-and-baby/animation-framework/bbanim/ext/s4e03.py (only if you need new scenes/props/cast)",
+  "master": "baba-and-baby/videos/s4e03-the-dogs-who-sang-for-food.mp4",
+  "season_page": {
+   "slug": "45ce3b3b-809c-4650-b6c0-8f60afbbf1e3",
+   "url": "https://claude.ai/artifact/9cxKNV34oNd3MMbknJEpFc"
+  },
+  "season_vedas_json_entry": {
+   "id": "s4e03",
+   "season": 4,
+   "n": 3,
+   "title": "The Dogs Who Sang for Food",
+   "len": "M:SS",
+   "src": "vedas/s4e03.mp4",
+   "poster": "vedas/s4e03.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "The dogs had perfect form but were thinking only about food. Sing for the song, not just for the sweets.",
+   "source": "Chandogya Upanishad 1.12"
+  },
+  "hub_vedas_json_entry": {
+   "id": "s4e03",
+   "season": 4,
+   "n": 3,
+   "title": "The Dogs Who Sang for Food",
+   "len": "M:SS",
+   "src": "https://claude.ai/artifact/9cxKNV34oNd3MMbknJEpFc#s4e03",
+   "poster": "vedas/s4e01.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "The dogs had perfect form but were thinking only about food. Sing for the song, not just for the sweets.",
+   "source": "Chandogya Upanishad 1.12",
+   "page": "https://claude.ai/artifact/9cxKNV34oNd3MMbknJEpFc"
+  },
+  "admin_ig_row": {
+   "series": "vedas",
+   "id": "s4e03",
+   "season": 4,
+   "n": 3,
+   "title": "The Dogs Who Sang for Food",
+   "len": "M:SS",
+   "poster": "posters/s4e03.jpg",
+   "page": "https://claude.ai/artifact/9cxKNV34oNd3MMbknJEpFc#s4e03",
+   "master": "baba-and-baby/videos/s4e03-the-dogs-who-sang-for-food.mp4",
+   "caption": "TODO: hook line + exactly 5 hashtags, first #BabaAndBaby"
+  }
+ },
+ {
+  "id": "s4e04",
+  "story": "stories/s4e04-the-boy-who-told-the-truth.md",
+  "json": "baba-and-baby/animation-framework/episodes/s4e04.json",
+  "ext": "baba-and-baby/animation-framework/bbanim/ext/s4e04.py (only if you need new scenes/props/cast)",
+  "master": "baba-and-baby/videos/s4e04-the-boy-who-told-the-truth.mp4",
+  "season_page": {
+   "slug": "45ce3b3b-809c-4650-b6c0-8f60afbbf1e3",
+   "url": "https://claude.ai/artifact/9cxKNV34oNd3MMbknJEpFc"
+  },
+  "season_vedas_json_entry": {
+   "id": "s4e04",
+   "season": 4,
+   "n": 4,
+   "title": "The Boy Who Told the Truth About His Dad",
+   "len": "M:SS",
+   "src": "vedas/s4e04.mp4",
+   "poster": "vedas/s4e04.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "Satyakama didn't have a father's name to give. He had the truth, and that was enough to open the door.",
+   "source": "Chandogya Upanishad 4.4-9"
+  },
+  "hub_vedas_json_entry": {
+   "id": "s4e04",
+   "season": 4,
+   "n": 4,
+   "title": "The Boy Who Told the Truth About His Dad",
+   "len": "M:SS",
+   "src": "https://claude.ai/artifact/9cxKNV34oNd3MMbknJEpFc#s4e04",
+   "poster": "vedas/s4e01.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "Satyakama didn't have a father's name to give. He had the truth, and that was enough to open the door.",
+   "source": "Chandogya Upanishad 4.4-9",
+   "page": "https://claude.ai/artifact/9cxKNV34oNd3MMbknJEpFc"
+  },
+  "admin_ig_row": {
+   "series": "vedas",
+   "id": "s4e04",
+   "season": 4,
+   "n": 4,
+   "title": "The Boy Who Told the Truth About His Dad",
+   "len": "M:SS",
+   "poster": "posters/s4e04.jpg",
+   "page": "https://claude.ai/artifact/9cxKNV34oNd3MMbknJEpFc#s4e04",
+   "master": "baba-and-baby/videos/s4e04-the-boy-who-told-the-truth.mp4",
+   "caption": "TODO: hook line + exactly 5 hashtags, first #BabaAndBaby"
+  }
+ },
+ {
+  "id": "s4e05",
+  "story": "stories/s4e05-the-man-under-the-cart.md",
+  "json": "baba-and-baby/animation-framework/episodes/s4e05.json",
+  "ext": "baba-and-baby/animation-framework/bbanim/ext/s4e05.py (only if you need new scenes/props/cast)",
+  "master": "baba-and-baby/videos/s4e05-the-man-under-the-cart.mp4",
+  "season_page": {
+   "slug": "45ce3b3b-809c-4650-b6c0-8f60afbbf1e3",
+   "url": "https://claude.ai/artifact/9cxKNV34oNd3MMbknJEpFc"
+  },
+  "season_vedas_json_entry": {
+   "id": "s4e05",
+   "season": 4,
+   "n": 5,
+   "title": "The Man Under the Cart",
+   "len": "M:SS",
+   "src": "vedas/s4e05.mp4",
+   "poster": "vedas/s4e05.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "The wisest man in the land was under a cart, and he couldn't be bought. Wisdom hides in unexpected places; ask humbly, and listen.",
+   "source": "Chandogya Upanishad 4.1-3"
+  },
+  "hub_vedas_json_entry": {
+   "id": "s4e05",
+   "season": 4,
+   "n": 5,
+   "title": "The Man Under the Cart",
+   "len": "M:SS",
+   "src": "https://claude.ai/artifact/9cxKNV34oNd3MMbknJEpFc#s4e05",
+   "poster": "vedas/s4e01.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "The wisest man in the land was under a cart, and he couldn't be bought. Wisdom hides in unexpected places; ask humbly, and listen.",
+   "source": "Chandogya Upanishad 4.1-3",
+   "page": "https://claude.ai/artifact/9cxKNV34oNd3MMbknJEpFc"
+  },
+  "admin_ig_row": {
+   "series": "vedas",
+   "id": "s4e05",
+   "season": 4,
+   "n": 5,
+   "title": "The Man Under the Cart",
+   "len": "M:SS",
+   "poster": "posters/s4e05.jpg",
+   "page": "https://claude.ai/artifact/9cxKNV34oNd3MMbknJEpFc#s4e05",
+   "master": "baba-and-baby/videos/s4e05-the-man-under-the-cart.mp4",
+   "caption": "TODO: hook line + exactly 5 hashtags, first #BabaAndBaby"
+  }
+ },
+ {
+  "id": "s4e06",
+  "story": "stories/s4e06-the-salt-in-the-water.md",
+  "json": "baba-and-baby/animation-framework/episodes/s4e06.json",
+  "ext": "baba-and-baby/animation-framework/bbanim/ext/s4e06.py (only if you need new scenes/props/cast)",
+  "master": "baba-and-baby/videos/s4e06-the-salt-in-the-water.mp4",
+  "season_page": {
+   "slug": "45ce3b3b-809c-4650-b6c0-8f60afbbf1e3",
+   "url": "https://claude.ai/artifact/9cxKNV34oNd3MMbknJEpFc"
+  },
+  "season_vedas_json_entry": {
+   "id": "s4e06",
+   "season": 4,
+   "n": 6,
+   "title": "The Salt in the Water",
+   "len": "M:SS",
+   "src": "vedas/s4e06.mp4",
+   "poster": "vedas/s4e06.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "You can't see the salt, but it's in every drop. You can't see the seed's essence, but a whole banyan stands on it. Tat tvam asi: you are that.",
+   "source": "Chandogya Upanishad 6.8.7, 6.12-13"
+  },
+  "hub_vedas_json_entry": {
+   "id": "s4e06",
+   "season": 4,
+   "n": 6,
+   "title": "The Salt in the Water",
+   "len": "M:SS",
+   "src": "https://claude.ai/artifact/9cxKNV34oNd3MMbknJEpFc#s4e06",
+   "poster": "vedas/s4e01.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "You can't see the salt, but it's in every drop. You can't see the seed's essence, but a whole banyan stands on it. Tat tvam asi: you are that.",
+   "source": "Chandogya Upanishad 6.8.7, 6.12-13",
+   "page": "https://claude.ai/artifact/9cxKNV34oNd3MMbknJEpFc"
+  },
+  "admin_ig_row": {
+   "series": "vedas",
+   "id": "s4e06",
+   "season": 4,
+   "n": 6,
+   "title": "The Salt in the Water",
+   "len": "M:SS",
+   "poster": "posters/s4e06.jpg",
+   "page": "https://claude.ai/artifact/9cxKNV34oNd3MMbknJEpFc#s4e06",
+   "master": "baba-and-baby/videos/s4e06-the-salt-in-the-water.mp4",
+   "caption": "TODO: hook line + exactly 5 hashtags, first #BabaAndBaby"
+  }
+ },
+ {
+  "id": "s4e07",
+  "story": "stories/s4e07-the-mystery-spirit.md",
+  "json": "baba-and-baby/animation-framework/episodes/s4e07.json",
+  "ext": "baba-and-baby/animation-framework/bbanim/ext/s4e07.py (only if you need new scenes/props/cast)",
+  "master": "baba-and-baby/videos/s4e07-the-mystery-spirit.mp4",
+  "season_page": {
+   "slug": "45ce3b3b-809c-4650-b6c0-8f60afbbf1e3",
+   "url": "https://claude.ai/artifact/9cxKNV34oNd3MMbknJEpFc"
+  },
+  "season_vedas_json_entry": {
+   "id": "s4e07",
+   "season": 4,
+   "n": 7,
+   "title": "The Mystery Spirit",
+   "len": "M:SS",
+   "src": "vedas/s4e07.mp4",
+   "poster": "vedas/s4e07.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "Agni couldn't burn one blade of grass on his own. Every power comes from somewhere, so say thank you to everyone who made it happen.",
+   "source": "Kena Upanishad 1.1, 3.1-4.3"
+  },
+  "hub_vedas_json_entry": {
+   "id": "s4e07",
+   "season": 4,
+   "n": 7,
+   "title": "The Mystery Spirit",
+   "len": "M:SS",
+   "src": "https://claude.ai/artifact/9cxKNV34oNd3MMbknJEpFc#s4e07",
+   "poster": "vedas/s4e01.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "Agni couldn't burn one blade of grass on his own. Every power comes from somewhere, so say thank you to everyone who made it happen.",
+   "source": "Kena Upanishad 1.1, 3.1-4.3",
+   "page": "https://claude.ai/artifact/9cxKNV34oNd3MMbknJEpFc"
+  },
+  "admin_ig_row": {
+   "series": "vedas",
+   "id": "s4e07",
+   "season": 4,
+   "n": 7,
+   "title": "The Mystery Spirit",
+   "len": "M:SS",
+   "poster": "posters/s4e07.jpg",
+   "page": "https://claude.ai/artifact/9cxKNV34oNd3MMbknJEpFc#s4e07",
+   "master": "baba-and-baby/videos/s4e07-the-mystery-spirit.mp4",
+   "caption": "TODO: hook line + exactly 5 hashtags, first #BabaAndBaby"
+  }
+ },
+ {
+  "id": "s5e01",
+  "story": "stories/s5e01-the-partridge-problem.md (write it)",
+  "json": "baba-and-baby/animation-framework/episodes/s5e01.json",
+  "ext": "baba-and-baby/animation-framework/bbanim/ext/s5e01.py (only if you need new scenes/props/cast)",
+  "master": "baba-and-baby/videos/s5e01-the-partridge-problem.mp4",
+  "season_page": {
+   "slug": "95bdca4c-cf35-4eab-bd0b-f0851e81dce5",
+   "url": "https://claude.ai/artifact/KVTix3tqTeFXtNBWX5VrVA"
+  },
+  "season_vedas_json_entry": {
+   "id": "s5e01",
+   "season": 5,
+   "n": 1,
+   "title": "The Partridge Problem",
+   "len": "M:SS",
+   "src": "vedas/s5e01.mp4",
+   "poster": "vedas/s5e01.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "TODO from story",
+   "source": "Vishnu Purana 3.5"
+  },
+  "hub_vedas_json_entry": {
+   "id": "s5e01",
+   "season": 5,
+   "n": 1,
+   "title": "The Partridge Problem",
+   "len": "M:SS",
+   "src": "https://claude.ai/artifact/KVTix3tqTeFXtNBWX5VrVA#s5e01",
+   "poster": "vedas/s5e01.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "TODO from story",
+   "source": "Vishnu Purana 3.5",
+   "page": "https://claude.ai/artifact/KVTix3tqTeFXtNBWX5VrVA"
+  },
+  "admin_ig_row": {
+   "series": "vedas",
+   "id": "s5e01",
+   "season": 5,
+   "n": 1,
+   "title": "The Partridge Problem",
+   "len": "M:SS",
+   "poster": "posters/s5e01.jpg",
+   "page": "https://claude.ai/artifact/KVTix3tqTeFXtNBWX5VrVA#s5e01",
+   "master": "baba-and-baby/videos/s5e01-the-partridge-problem.mp4",
+   "caption": "TODO: hook line + exactly 5 hashtags, first #BabaAndBaby"
+  }
+ },
+ {
+  "id": "s5e02",
+  "story": "stories/s5e02-the-fish-that-grew.md (write it)",
+  "json": "baba-and-baby/animation-framework/episodes/s5e02.json",
+  "ext": "baba-and-baby/animation-framework/bbanim/ext/s5e02.py (only if you need new scenes/props/cast)",
+  "master": "baba-and-baby/videos/s5e02-the-fish-that-grew.mp4",
+  "season_page": {
+   "slug": "95bdca4c-cf35-4eab-bd0b-f0851e81dce5",
+   "url": "https://claude.ai/artifact/KVTix3tqTeFXtNBWX5VrVA"
+  },
+  "season_vedas_json_entry": {
+   "id": "s5e02",
+   "season": 5,
+   "n": 2,
+   "title": "The Fish That Grew",
+   "len": "M:SS",
+   "src": "vedas/s5e02.mp4",
+   "poster": "vedas/s5e02.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "TODO from story",
+   "source": "Shatapatha Brahmana 1.8.1.1-10"
+  },
+  "hub_vedas_json_entry": {
+   "id": "s5e02",
+   "season": 5,
+   "n": 2,
+   "title": "The Fish That Grew",
+   "len": "M:SS",
+   "src": "https://claude.ai/artifact/KVTix3tqTeFXtNBWX5VrVA#s5e02",
+   "poster": "vedas/s5e01.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "TODO from story",
+   "source": "Shatapatha Brahmana 1.8.1.1-10",
+   "page": "https://claude.ai/artifact/KVTix3tqTeFXtNBWX5VrVA"
+  },
+  "admin_ig_row": {
+   "series": "vedas",
+   "id": "s5e02",
+   "season": 5,
+   "n": 2,
+   "title": "The Fish That Grew",
+   "len": "M:SS",
+   "poster": "posters/s5e02.jpg",
+   "page": "https://claude.ai/artifact/KVTix3tqTeFXtNBWX5VrVA#s5e02",
+   "master": "baba-and-baby/videos/s5e02-the-fish-that-grew.mp4",
+   "caption": "TODO: hook line + exactly 5 hashtags, first #BabaAndBaby"
+  }
+ },
+ {
+  "id": "s5e03",
+  "story": "stories/s5e03-dont-be-greedy-bro.md (write it)",
+  "json": "baba-and-baby/animation-framework/episodes/s5e03.json",
+  "ext": "baba-and-baby/animation-framework/bbanim/ext/s5e03.py (only if you need new scenes/props/cast)",
+  "master": "baba-and-baby/videos/s5e03-dont-be-greedy-bro.mp4",
+  "season_page": {
+   "slug": "95bdca4c-cf35-4eab-bd0b-f0851e81dce5",
+   "url": "https://claude.ai/artifact/KVTix3tqTeFXtNBWX5VrVA"
+  },
+  "season_vedas_json_entry": {
+   "id": "s5e03",
+   "season": 5,
+   "n": 3,
+   "title": "Don't Be Greedy, Bro",
+   "len": "M:SS",
+   "src": "vedas/s5e03.mp4",
+   "poster": "vedas/s5e03.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "TODO from story",
+   "source": "Isha Upanishad 1"
+  },
+  "hub_vedas_json_entry": {
+   "id": "s5e03",
+   "season": 5,
+   "n": 3,
+   "title": "Don't Be Greedy, Bro",
+   "len": "M:SS",
+   "src": "https://claude.ai/artifact/KVTix3tqTeFXtNBWX5VrVA#s5e03",
+   "poster": "vedas/s5e01.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "TODO from story",
+   "source": "Isha Upanishad 1",
+   "page": "https://claude.ai/artifact/KVTix3tqTeFXtNBWX5VrVA"
+  },
+  "admin_ig_row": {
+   "series": "vedas",
+   "id": "s5e03",
+   "season": 5,
+   "n": 3,
+   "title": "Don't Be Greedy, Bro",
+   "len": "M:SS",
+   "poster": "posters/s5e03.jpg",
+   "page": "https://claude.ai/artifact/KVTix3tqTeFXtNBWX5VrVA#s5e03",
+   "master": "baba-and-baby/videos/s5e03-dont-be-greedy-bro.mp4",
+   "caption": "TODO: hook line + exactly 5 hashtags, first #BabaAndBaby"
+  }
+ },
+ {
+  "id": "s5e04",
+  "story": "stories/s5e04-graduation-day.md (write it)",
+  "json": "baba-and-baby/animation-framework/episodes/s5e04.json",
+  "ext": "baba-and-baby/animation-framework/bbanim/ext/s5e04.py (only if you need new scenes/props/cast)",
+  "master": "baba-and-baby/videos/s5e04-graduation-day.mp4",
+  "season_page": {
+   "slug": "95bdca4c-cf35-4eab-bd0b-f0851e81dce5",
+   "url": "https://claude.ai/artifact/KVTix3tqTeFXtNBWX5VrVA"
+  },
+  "season_vedas_json_entry": {
+   "id": "s5e04",
+   "season": 5,
+   "n": 4,
+   "title": "Graduation Day",
+   "len": "M:SS",
+   "src": "vedas/s5e04.mp4",
+   "poster": "vedas/s5e04.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "TODO from story",
+   "source": "Taittiriya Upanishad 1.11"
+  },
+  "hub_vedas_json_entry": {
+   "id": "s5e04",
+   "season": 5,
+   "n": 4,
+   "title": "Graduation Day",
+   "len": "M:SS",
+   "src": "https://claude.ai/artifact/KVTix3tqTeFXtNBWX5VrVA#s5e04",
+   "poster": "vedas/s5e01.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "TODO from story",
+   "source": "Taittiriya Upanishad 1.11",
+   "page": "https://claude.ai/artifact/KVTix3tqTeFXtNBWX5VrVA"
+  },
+  "admin_ig_row": {
+   "series": "vedas",
+   "id": "s5e04",
+   "season": 5,
+   "n": 4,
+   "title": "Graduation Day",
+   "len": "M:SS",
+   "poster": "posters/s5e04.jpg",
+   "page": "https://claude.ai/artifact/KVTix3tqTeFXtNBWX5VrVA#s5e04",
+   "master": "baba-and-baby/videos/s5e04-graduation-day.mp4",
+   "caption": "TODO: hook line + exactly 5 hashtags, first #BabaAndBaby"
+  }
+ },
+ {
+  "id": "s5e05",
+  "story": "stories/s5e05-five-layers-of-baby.md (write it)",
+  "json": "baba-and-baby/animation-framework/episodes/s5e05.json",
+  "ext": "baba-and-baby/animation-framework/bbanim/ext/s5e05.py (only if you need new scenes/props/cast)",
+  "master": "baba-and-baby/videos/s5e05-five-layers-of-baby.mp4",
+  "season_page": {
+   "slug": "95bdca4c-cf35-4eab-bd0b-f0851e81dce5",
+   "url": "https://claude.ai/artifact/KVTix3tqTeFXtNBWX5VrVA"
+  },
+  "season_vedas_json_entry": {
+   "id": "s5e05",
+   "season": 5,
+   "n": 5,
+   "title": "Five Layers of Baby",
+   "len": "M:SS",
+   "src": "vedas/s5e05.mp4",
+   "poster": "vedas/s5e05.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "TODO from story",
+   "source": "Taittiriya Upanishad 2.1-5, 3.1-6"
+  },
+  "hub_vedas_json_entry": {
+   "id": "s5e05",
+   "season": 5,
+   "n": 5,
+   "title": "Five Layers of Baby",
+   "len": "M:SS",
+   "src": "https://claude.ai/artifact/KVTix3tqTeFXtNBWX5VrVA#s5e05",
+   "poster": "vedas/s5e01.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "TODO from story",
+   "source": "Taittiriya Upanishad 2.1-5, 3.1-6",
+   "page": "https://claude.ai/artifact/KVTix3tqTeFXtNBWX5VrVA"
+  },
+  "admin_ig_row": {
+   "series": "vedas",
+   "id": "s5e05",
+   "season": 5,
+   "n": 5,
+   "title": "Five Layers of Baby",
+   "len": "M:SS",
+   "poster": "posters/s5e05.jpg",
+   "page": "https://claude.ai/artifact/KVTix3tqTeFXtNBWX5VrVA#s5e05",
+   "master": "baba-and-baby/videos/s5e05-five-layers-of-baby.mp4",
+   "caption": "TODO: hook line + exactly 5 hashtags, first #BabaAndBaby"
+  }
+ },
+ {
+  "id": "s5e06",
+  "story": "stories/s5e06-lead-me-from-fake-to-real.md (write it)",
+  "json": "baba-and-baby/animation-framework/episodes/s5e06.json",
+  "ext": "baba-and-baby/animation-framework/bbanim/ext/s5e06.py (only if you need new scenes/props/cast)",
+  "master": "baba-and-baby/videos/s5e06-lead-me-from-fake-to-real.mp4",
+  "season_page": {
+   "slug": "95bdca4c-cf35-4eab-bd0b-f0851e81dce5",
+   "url": "https://claude.ai/artifact/KVTix3tqTeFXtNBWX5VrVA"
+  },
+  "season_vedas_json_entry": {
+   "id": "s5e06",
+   "season": 5,
+   "n": 6,
+   "title": "Lead Me From Fake to Real",
+   "len": "M:SS",
+   "src": "vedas/s5e06.mp4",
+   "poster": "vedas/s5e06.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "TODO from story",
+   "source": "Brihadaranyaka Upanishad 1.3.28"
+  },
+  "hub_vedas_json_entry": {
+   "id": "s5e06",
+   "season": 5,
+   "n": 6,
+   "title": "Lead Me From Fake to Real",
+   "len": "M:SS",
+   "src": "https://claude.ai/artifact/KVTix3tqTeFXtNBWX5VrVA#s5e06",
+   "poster": "vedas/s5e01.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "TODO from story",
+   "source": "Brihadaranyaka Upanishad 1.3.28",
+   "page": "https://claude.ai/artifact/KVTix3tqTeFXtNBWX5VrVA"
+  },
+  "admin_ig_row": {
+   "series": "vedas",
+   "id": "s5e06",
+   "season": 5,
+   "n": 6,
+   "title": "Lead Me From Fake to Real",
+   "len": "M:SS",
+   "poster": "posters/s5e06.jpg",
+   "page": "https://claude.ai/artifact/KVTix3tqTeFXtNBWX5VrVA#s5e06",
+   "master": "baba-and-baby/videos/s5e06-lead-me-from-fake-to-real.mp4",
+   "caption": "TODO: hook line + exactly 5 hashtags, first #BabaAndBaby"
+  }
+ },
+ {
+  "id": "s5e07",
+  "story": "stories/s5e07-the-cow-prize-debate.md (write it)",
+  "json": "baba-and-baby/animation-framework/episodes/s5e07.json",
+  "ext": "baba-and-baby/animation-framework/bbanim/ext/s5e07.py (only if you need new scenes/props/cast)",
+  "master": "baba-and-baby/videos/s5e07-the-cow-prize-debate.mp4",
+  "season_page": {
+   "slug": "95bdca4c-cf35-4eab-bd0b-f0851e81dce5",
+   "url": "https://claude.ai/artifact/KVTix3tqTeFXtNBWX5VrVA"
+  },
+  "season_vedas_json_entry": {
+   "id": "s5e07",
+   "season": 5,
+   "n": 7,
+   "title": "The Cow Prize Debate",
+   "len": "M:SS",
+   "src": "vedas/s5e07.mp4",
+   "poster": "vedas/s5e07.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "TODO from story",
+   "source": "Brihadaranyaka Upanishad 3.1, 3.6, 3.8"
+  },
+  "hub_vedas_json_entry": {
+   "id": "s5e07",
+   "season": 5,
+   "n": 7,
+   "title": "The Cow Prize Debate",
+   "len": "M:SS",
+   "src": "https://claude.ai/artifact/KVTix3tqTeFXtNBWX5VrVA#s5e07",
+   "poster": "vedas/s5e01.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "TODO from story",
+   "source": "Brihadaranyaka Upanishad 3.1, 3.6, 3.8",
+   "page": "https://claude.ai/artifact/KVTix3tqTeFXtNBWX5VrVA"
+  },
+  "admin_ig_row": {
+   "series": "vedas",
+   "id": "s5e07",
+   "season": 5,
+   "n": 7,
+   "title": "The Cow Prize Debate",
+   "len": "M:SS",
+   "poster": "posters/s5e07.jpg",
+   "page": "https://claude.ai/artifact/KVTix3tqTeFXtNBWX5VrVA#s5e07",
+   "master": "baba-and-baby/videos/s5e07-the-cow-prize-debate.mp4",
+   "caption": "TODO: hook line + exactly 5 hashtags, first #BabaAndBaby"
+  }
+ },
+ {
+  "id": "s5e08",
+  "story": "stories/s5e08-da-da-da.md (write it)",
+  "json": "baba-and-baby/animation-framework/episodes/s5e08.json",
+  "ext": "baba-and-baby/animation-framework/bbanim/ext/s5e08.py (only if you need new scenes/props/cast)",
+  "master": "baba-and-baby/videos/s5e08-da-da-da.mp4",
+  "season_page": {
+   "slug": "95bdca4c-cf35-4eab-bd0b-f0851e81dce5",
+   "url": "https://claude.ai/artifact/KVTix3tqTeFXtNBWX5VrVA"
+  },
+  "season_vedas_json_entry": {
+   "id": "s5e08",
+   "season": 5,
+   "n": 8,
+   "title": "Da Da Da",
+   "len": "M:SS",
+   "src": "vedas/s5e08.mp4",
+   "poster": "vedas/s5e08.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "TODO from story",
+   "source": "Brihadaranyaka Upanishad 5.2"
+  },
+  "hub_vedas_json_entry": {
+   "id": "s5e08",
+   "season": 5,
+   "n": 8,
+   "title": "Da Da Da",
+   "len": "M:SS",
+   "src": "https://claude.ai/artifact/KVTix3tqTeFXtNBWX5VrVA#s5e08",
+   "poster": "vedas/s5e01.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "TODO from story",
+   "source": "Brihadaranyaka Upanishad 5.2",
+   "page": "https://claude.ai/artifact/KVTix3tqTeFXtNBWX5VrVA"
+  },
+  "admin_ig_row": {
+   "series": "vedas",
+   "id": "s5e08",
+   "season": 5,
+   "n": 8,
+   "title": "Da Da Da",
+   "len": "M:SS",
+   "poster": "posters/s5e08.jpg",
+   "page": "https://claude.ai/artifact/KVTix3tqTeFXtNBWX5VrVA#s5e08",
+   "master": "baba-and-baby/videos/s5e08-da-da-da.mp4",
+   "caption": "TODO: hook line + exactly 5 hashtags, first #BabaAndBaby"
+  }
+ },
+ {
+  "id": "s5e09",
+  "story": "stories/s5e09-the-boy-who-argued-with-death.md (write it)",
+  "json": "baba-and-baby/animation-framework/episodes/s5e09.json",
+  "ext": "baba-and-baby/animation-framework/bbanim/ext/s5e09.py (only if you need new scenes/props/cast)",
+  "master": "baba-and-baby/videos/s5e09-the-boy-who-argued-with-death.mp4",
+  "season_page": {
+   "slug": "95bdca4c-cf35-4eab-bd0b-f0851e81dce5",
+   "url": "https://claude.ai/artifact/KVTix3tqTeFXtNBWX5VrVA"
+  },
+  "season_vedas_json_entry": {
+   "id": "s5e09",
+   "season": 5,
+   "n": 9,
+   "title": "The Boy Who Argued With Death",
+   "len": "M:SS",
+   "src": "vedas/s5e09.mp4",
+   "poster": "vedas/s5e09.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "TODO from story",
+   "source": "Katha Upanishad 1.1, 1.3.3-14"
+  },
+  "hub_vedas_json_entry": {
+   "id": "s5e09",
+   "season": 5,
+   "n": 9,
+   "title": "The Boy Who Argued With Death",
+   "len": "M:SS",
+   "src": "https://claude.ai/artifact/KVTix3tqTeFXtNBWX5VrVA#s5e09",
+   "poster": "vedas/s5e01.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "TODO from story",
+   "source": "Katha Upanishad 1.1, 1.3.3-14",
+   "page": "https://claude.ai/artifact/KVTix3tqTeFXtNBWX5VrVA"
+  },
+  "admin_ig_row": {
+   "series": "vedas",
+   "id": "s5e09",
+   "season": 5,
+   "n": 9,
+   "title": "The Boy Who Argued With Death",
+   "len": "M:SS",
+   "poster": "posters/s5e09.jpg",
+   "page": "https://claude.ai/artifact/KVTix3tqTeFXtNBWX5VrVA#s5e09",
+   "master": "baba-and-baby/videos/s5e09-the-boy-who-argued-with-death.mp4",
+   "caption": "TODO: hook line + exactly 5 hashtags, first #BabaAndBaby"
+  }
+ },
+ {
+  "id": "s6e01",
+  "story": "stories/s6e01-mother-earths-biggest-fan.md (write it)",
+  "json": "baba-and-baby/animation-framework/episodes/s6e01.json",
+  "ext": "baba-and-baby/animation-framework/bbanim/ext/s6e01.py (only if you need new scenes/props/cast)",
+  "master": "baba-and-baby/videos/s6e01-mother-earths-biggest-fan.mp4",
+  "season_page": {
+   "slug": "78e23426-c242-4f97-8275-2ab2311f1007",
+   "url": "https://claude.ai/artifact/FvnBPoasSnsCn4V1mpetRt"
+  },
+  "season_vedas_json_entry": {
+   "id": "s6e01",
+   "season": 6,
+   "n": 1,
+   "title": "Mother Earth's Biggest Fan",
+   "len": "M:SS",
+   "src": "vedas/s6e01.mp4",
+   "poster": "vedas/s6e01.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "TODO from story",
+   "source": "Atharva Veda 12.1"
+  },
+  "hub_vedas_json_entry": {
+   "id": "s6e01",
+   "season": 6,
+   "n": 1,
+   "title": "Mother Earth's Biggest Fan",
+   "len": "M:SS",
+   "src": "https://claude.ai/artifact/FvnBPoasSnsCn4V1mpetRt#s6e01",
+   "poster": "vedas/s6e01.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "TODO from story",
+   "source": "Atharva Veda 12.1",
+   "page": "https://claude.ai/artifact/FvnBPoasSnsCn4V1mpetRt"
+  },
+  "admin_ig_row": {
+   "series": "vedas",
+   "id": "s6e01",
+   "season": 6,
+   "n": 1,
+   "title": "Mother Earth's Biggest Fan",
+   "len": "M:SS",
+   "poster": "posters/s6e01.jpg",
+   "page": "https://claude.ai/artifact/FvnBPoasSnsCn4V1mpetRt#s6e01",
+   "master": "baba-and-baby/videos/s6e01-mother-earths-biggest-fan.mp4",
+   "caption": "TODO: hook line + exactly 5 hashtags, first #BabaAndBaby"
+  }
+ },
+ {
+  "id": "s6e02",
+  "story": "stories/s6e02-family-group-chat-peace-treaty.md (write it)",
+  "json": "baba-and-baby/animation-framework/episodes/s6e02.json",
+  "ext": "baba-and-baby/animation-framework/bbanim/ext/s6e02.py (only if you need new scenes/props/cast)",
+  "master": "baba-and-baby/videos/s6e02-family-group-chat-peace-treaty.mp4",
+  "season_page": {
+   "slug": "78e23426-c242-4f97-8275-2ab2311f1007",
+   "url": "https://claude.ai/artifact/FvnBPoasSnsCn4V1mpetRt"
+  },
+  "season_vedas_json_entry": {
+   "id": "s6e02",
+   "season": 6,
+   "n": 2,
+   "title": "Family Group Chat Peace Treaty",
+   "len": "M:SS",
+   "src": "vedas/s6e02.mp4",
+   "poster": "vedas/s6e02.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "TODO from story",
+   "source": "Atharva Veda 3.30"
+  },
+  "hub_vedas_json_entry": {
+   "id": "s6e02",
+   "season": 6,
+   "n": 2,
+   "title": "Family Group Chat Peace Treaty",
+   "len": "M:SS",
+   "src": "https://claude.ai/artifact/FvnBPoasSnsCn4V1mpetRt#s6e02",
+   "poster": "vedas/s6e01.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "TODO from story",
+   "source": "Atharva Veda 3.30",
+   "page": "https://claude.ai/artifact/FvnBPoasSnsCn4V1mpetRt"
+  },
+  "admin_ig_row": {
+   "series": "vedas",
+   "id": "s6e02",
+   "season": 6,
+   "n": 2,
+   "title": "Family Group Chat Peace Treaty",
+   "len": "M:SS",
+   "poster": "posters/s6e02.jpg",
+   "page": "https://claude.ai/artifact/FvnBPoasSnsCn4V1mpetRt#s6e02",
+   "master": "baba-and-baby/videos/s6e02-family-group-chat-peace-treaty.mp4",
+   "caption": "TODO: hook line + exactly 5 hashtags, first #BabaAndBaby"
+  }
+ },
+ {
+  "id": "s6e03",
+  "story": "stories/s6e03-varuna-is-the-third-person-in-the-room.md (write it)",
+  "json": "baba-and-baby/animation-framework/episodes/s6e03.json",
+  "ext": "baba-and-baby/animation-framework/bbanim/ext/s6e03.py (only if you need new scenes/props/cast)",
+  "master": "baba-and-baby/videos/s6e03-varuna-is-the-third-person-in-the-room.mp4",
+  "season_page": {
+   "slug": "78e23426-c242-4f97-8275-2ab2311f1007",
+   "url": "https://claude.ai/artifact/FvnBPoasSnsCn4V1mpetRt"
+  },
+  "season_vedas_json_entry": {
+   "id": "s6e03",
+   "season": 6,
+   "n": 3,
+   "title": "Varuna Is the Third Person in the Room",
+   "len": "M:SS",
+   "src": "vedas/s6e03.mp4",
+   "poster": "vedas/s6e03.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "TODO from story",
+   "source": "Atharva Veda 4.16"
+  },
+  "hub_vedas_json_entry": {
+   "id": "s6e03",
+   "season": 6,
+   "n": 3,
+   "title": "Varuna Is the Third Person in the Room",
+   "len": "M:SS",
+   "src": "https://claude.ai/artifact/FvnBPoasSnsCn4V1mpetRt#s6e03",
+   "poster": "vedas/s6e01.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "TODO from story",
+   "source": "Atharva Veda 4.16",
+   "page": "https://claude.ai/artifact/FvnBPoasSnsCn4V1mpetRt"
+  },
+  "admin_ig_row": {
+   "series": "vedas",
+   "id": "s6e03",
+   "season": 6,
+   "n": 3,
+   "title": "Varuna Is the Third Person in the Room",
+   "len": "M:SS",
+   "poster": "posters/s6e03.jpg",
+   "page": "https://claude.ai/artifact/FvnBPoasSnsCn4V1mpetRt#s6e03",
+   "master": "baba-and-baby/videos/s6e03-varuna-is-the-third-person-in-the-room.mp4",
+   "caption": "TODO: hook line + exactly 5 hashtags, first #BabaAndBaby"
+  }
+ },
+ {
+  "id": "s6e04",
+  "story": "stories/s6e04-the-plant-doctors.md (write it)",
+  "json": "baba-and-baby/animation-framework/episodes/s6e04.json",
+  "ext": "baba-and-baby/animation-framework/bbanim/ext/s6e04.py (only if you need new scenes/props/cast)",
+  "master": "baba-and-baby/videos/s6e04-the-plant-doctors.mp4",
+  "season_page": {
+   "slug": "78e23426-c242-4f97-8275-2ab2311f1007",
+   "url": "https://claude.ai/artifact/FvnBPoasSnsCn4V1mpetRt"
+  },
+  "season_vedas_json_entry": {
+   "id": "s6e04",
+   "season": 6,
+   "n": 4,
+   "title": "The Plant Doctors",
+   "len": "M:SS",
+   "src": "vedas/s6e04.mp4",
+   "poster": "vedas/s6e04.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "TODO from story",
+   "source": "Atharva Veda 8.7"
+  },
+  "hub_vedas_json_entry": {
+   "id": "s6e04",
+   "season": 6,
+   "n": 4,
+   "title": "The Plant Doctors",
+   "len": "M:SS",
+   "src": "https://claude.ai/artifact/FvnBPoasSnsCn4V1mpetRt#s6e04",
+   "poster": "vedas/s6e01.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "TODO from story",
+   "source": "Atharva Veda 8.7",
+   "page": "https://claude.ai/artifact/FvnBPoasSnsCn4V1mpetRt"
+  },
+  "admin_ig_row": {
+   "series": "vedas",
+   "id": "s6e04",
+   "season": 6,
+   "n": 4,
+   "title": "The Plant Doctors",
+   "len": "M:SS",
+   "poster": "posters/s6e04.jpg",
+   "page": "https://claude.ai/artifact/FvnBPoasSnsCn4V1mpetRt#s6e04",
+   "master": "baba-and-baby/videos/s6e04-the-plant-doctors.mp4",
+   "caption": "TODO: hook line + exactly 5 hashtags, first #BabaAndBaby"
+  }
+ },
+ {
+  "id": "s6e05",
+  "story": "stories/s6e05-what-is-time.md (write it)",
+  "json": "baba-and-baby/animation-framework/episodes/s6e05.json",
+  "ext": "baba-and-baby/animation-framework/bbanim/ext/s6e05.py (only if you need new scenes/props/cast)",
+  "master": "baba-and-baby/videos/s6e05-what-is-time.mp4",
+  "season_page": {
+   "slug": "78e23426-c242-4f97-8275-2ab2311f1007",
+   "url": "https://claude.ai/artifact/FvnBPoasSnsCn4V1mpetRt"
+  },
+  "season_vedas_json_entry": {
+   "id": "s6e05",
+   "season": 6,
+   "n": 5,
+   "title": "What Is Time?",
+   "len": "M:SS",
+   "src": "vedas/s6e05.mp4",
+   "poster": "vedas/s6e05.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "TODO from story",
+   "source": "Atharva Veda 19.53-54"
+  },
+  "hub_vedas_json_entry": {
+   "id": "s6e05",
+   "season": 6,
+   "n": 5,
+   "title": "What Is Time?",
+   "len": "M:SS",
+   "src": "https://claude.ai/artifact/FvnBPoasSnsCn4V1mpetRt#s6e05",
+   "poster": "vedas/s6e01.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "TODO from story",
+   "source": "Atharva Veda 19.53-54",
+   "page": "https://claude.ai/artifact/FvnBPoasSnsCn4V1mpetRt"
+  },
+  "admin_ig_row": {
+   "series": "vedas",
+   "id": "s6e05",
+   "season": 6,
+   "n": 5,
+   "title": "What Is Time?",
+   "len": "M:SS",
+   "poster": "posters/s6e05.jpg",
+   "page": "https://claude.ai/artifact/FvnBPoasSnsCn4V1mpetRt#s6e05",
+   "master": "baba-and-baby/videos/s6e05-what-is-time.mp4",
+   "caption": "TODO: hook line + exactly 5 hashtags, first #BabaAndBaby"
+  }
+ },
+ {
+  "id": "s6e06",
+  "story": "stories/s6e06-truth-alone-wins.md (write it)",
+  "json": "baba-and-baby/animation-framework/episodes/s6e06.json",
+  "ext": "baba-and-baby/animation-framework/bbanim/ext/s6e06.py (only if you need new scenes/props/cast)",
+  "master": "baba-and-baby/videos/s6e06-truth-alone-wins.mp4",
+  "season_page": {
+   "slug": "78e23426-c242-4f97-8275-2ab2311f1007",
+   "url": "https://claude.ai/artifact/FvnBPoasSnsCn4V1mpetRt"
+  },
+  "season_vedas_json_entry": {
+   "id": "s6e06",
+   "season": 6,
+   "n": 6,
+   "title": "Truth Alone Wins",
+   "len": "M:SS",
+   "src": "vedas/s6e06.mp4",
+   "poster": "vedas/s6e06.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "TODO from story",
+   "source": "Mundaka Upanishad 3.1.6"
+  },
+  "hub_vedas_json_entry": {
+   "id": "s6e06",
+   "season": 6,
+   "n": 6,
+   "title": "Truth Alone Wins",
+   "len": "M:SS",
+   "src": "https://claude.ai/artifact/FvnBPoasSnsCn4V1mpetRt#s6e06",
+   "poster": "vedas/s6e01.jpg",
+   "blurb": "TODO: one or two sentences",
+   "nugget": "TODO from story",
+   "source": "Mundaka Upanishad 3.1.6",
+   "page": "https://claude.ai/artifact/FvnBPoasSnsCn4V1mpetRt"
+  },
+  "admin_ig_row": {
+   "series": "vedas",
+   "id": "s6e06",
+   "season": 6,
+   "n": 6,
+   "title": "Truth Alone Wins",
+   "len": "M:SS",
+   "poster": "posters/s6e06.jpg",
+   "page": "https://claude.ai/artifact/FvnBPoasSnsCn4V1mpetRt#s6e06",
+   "master": "baba-and-baby/videos/s6e06-truth-alone-wins.mp4",
+   "caption": "TODO: hook line + exactly 5 hashtags, first #BabaAndBaby"
+  }
+ }
+]

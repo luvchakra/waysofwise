@@ -1,0 +1,667 @@
+{
+ "id": "s3e04",
+ "title": "The Boy Tied to the Post",
+ "shots": [
+  {
+   "bg": "post_dawn",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.06,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 1.0,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby. Season 3: Legends and Rebels",
+     "tts": "Baba and Baby. Season 3: Legends and Rebels",
+     "mood": "neutral",
+     "sfx": "twinkle",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "Episode 4: The Boy Tied to the Post",
+     "tts": "Episode four: The Boy Tied to the Post.",
+     "mood": "wonder",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "lift_dark",
+   "music": "none",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.32,
+     "s": 0.92,
+     "expr": "scared",
+     "lit": true
+    },
+    "tublu": {
+     "x": 0.72,
+     "s": 0.88,
+     "expr": "scared",
+     "lit": true
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "The Shanti Apartments lift was older than Baba, with a metal grille door and a fan like a helicopter.",
+     "mood": "tease"
+    },
+    {
+     "who": "narr",
+     "say": "On Thursday evening, between the second and third floors... it stopped.",
+     "mood": "mystery",
+     "sfx": "powerdown",
+     "pause": 0.8
+    },
+    {
+     "who": "narr",
+     "say": "Then the light went out.",
+     "mood": "whisper",
+     "fx": {
+      "dark": 0.78
+     },
+     "sfx": "sting",
+     "pause": 1.0
+    },
+    {
+     "who": "tublu",
+     "say": "Okay. Okay. Okay okay okay.",
+     "mood": "small",
+     "set": {
+      "tublu": {
+       "expr": "scared"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Tublu. Breathe.",
+     "mood": "warm"
+    },
+    {
+     "who": "tublu",
+     "say": "I AM breathing! I'm breathing too much! They'll find our skeletons in 2090!",
+     "tts": "[upset]I am breathing! [shocked]I'm breathing too much! [wail]They'll find our skeletons in twenty ninety!",
+     "set": {
+      "tublu": {
+       "expr": "wail"
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "Baby's heart was thumping too. It was very dark and very hot. But she remembered something Baba always said in a power cut. First, use your voice.",
+     "mood": "warm",
+     "pause": 0.8
+    },
+    {
+     "who": "baby",
+     "say": "HELLO! WE'RE STUCK IN THE LIFT! SECOND FLOOR! BABY AND TUBLU!",
+     "tts": "[excited]Hello! We're stuck in the lift! [sure]Second floor! Baby and Tublu!",
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     },
+     "hop": true,
+     "sfx": "boing",
+     "pause": 1.2
+    },
+    {
+     "who": "narr",
+     "say": "Silence. Then, from far below, a voice.",
+     "mood": "mystery",
+     "pause": 0.6
+    },
+    {
+     "who": "dutta",
+     "say": "Who's there? Baby? Don't worry! I'm calling Haru-da! Stay calm!",
+     "tts": "[surprised]Who's there? Baby? [sure]Don't worry! I'm calling Haru-da! [warm]Stay calm!"
+    },
+    {
+     "who": "narr",
+     "say": "It took forty minutes for Haru-da the liftman to wind the lift down by hand. Baby talked the whole time. To Tublu. To Ma, on the stairs outside. And once, quietly... to nobody in particular.",
+     "mood": "warm",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "kitchen",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "sad"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "soft"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "I kept shouting. Even when nobody answered. Is that weird?",
+     "mood": "small"
+    },
+    {
+     "who": "baba",
+     "say": "It's the opposite of weird. There's a boy in the Rig Veda who did exactly that. His words are still chanted, three thousand years later.",
+     "mood": "warm",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Tell me.",
+     "mood": "curious",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "It's a serious story, Baby. Not all of it is happy. But it ends well. Okay?",
+     "mood": "warm",
+     "pause": 0.6
+    },
+    {
+     "who": "baby",
+     "say": "Okay.",
+     "mood": "small",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "ancient",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.08,
+     0.5,
+     0.55
+    ]
+   ],
+   "beats": [
+    {
+     "who": "baba",
+     "say": "A king called Harishchandra badly wanted a son. He made a terrible promise to the god Varuna: if I get a son, I will give him to you.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baba",
+     "say": "His son Rohita was born. And the king kept saying: not yet. Not yet.",
+     "mood": "disappointed"
+    },
+    {
+     "who": "baby",
+     "say": "That's a horrible promise.",
+     "mood": "upset"
+    },
+    {
+     "who": "baba",
+     "say": "Rohita ran away to the forest. There he paid a poor man, Ajigarta, a hundred cows for his middle son, Shunahshepa, to take his place.",
+     "mood": "sad",
+     "pause": 0.8
+    },
+    {
+     "who": "baby",
+     "say": "His own dad... sold him?",
+     "mood": "shocked",
+     "pause": 0.6
+    },
+    {
+     "who": "baba",
+     "say": "Yes. That's the darkest part. The boy was tied to a wooden post, and nobody would help him. So he thought: I will call on the gods.",
+     "mood": "sad"
+    },
+    {
+     "who": "baby",
+     "say": "So he used his voice.",
+     "mood": "small",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "kitchen",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "sad"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "soft"
+    }
+   },
+   "beats": [
+    {
+     "who": "baba",
+     "say": "He made up hymns, right there, and called on god after god. The first one starts with my favourite question in the whole Rig Veda.",
+     "mood": "warm",
+     "set": {
+      "baba": {
+       "expr": "soft"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Whose dear name, of all the gods, shall we call on now? Who will give us back, so that I may see my father and my mother?",
+     "mood": "wonder",
+     "sfx": "twinkle",
+     "pause": 1.4
+    },
+    {
+     "who": "baby",
+     "say": "He still wanted to see his dad. Even after what his dad did.",
+     "mood": "sad",
+     "set": {
+      "baby": {
+       "expr": "sad"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Even then.",
+     "mood": "warm",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "kitchen",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "sad"
+    },
+    "baba": {
+     "x": 0.75,
+     "s": 0.95,
+     "expr": "soft"
+    }
+   },
+   "beats": [
+    {
+     "who": "ma",
+     "say": "Do you know what happened with each verse, Baby?",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "x": 0.52,
+       "s": 0.92,
+       "expr": "soft",
+       "y": 0.88,
+       "z": -1,
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "Your Grandpa told me this on a long power-cut night. With every verse the boy chanted, one of his ropes loosened.",
+     "mood": "mystery"
+    },
+    {
+     "who": "ma",
+     "say": "Every verse, one knot. And when he sang the last verses to Ushas, the Dawn, the last rope fell away.",
+     "mood": "wonder",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "baby",
+     "say": "Ushas. Operation Sunrise. The dawn came for him.",
+     "tts": "[whisper]Ushas. [surprised]Operation Sunrise. [wonder]The dawn came for him.",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     },
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "post_dawn",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.55
+    ],
+    [
+     1.12,
+     0.55,
+     0.6
+    ]
+   ],
+   "beats": [
+    {
+     "who": "baba",
+     "say": "And the hymn remembers him. Verse 13: Shunahshepa, bound to three wooden posts, called out. May King Varuna set him free. May he loosen the ropes.",
+     "mood": "mystery",
+     "pause": 1.2
+    },
+    {
+     "who": "baby",
+     "say": "So what happened to him after?",
+     "mood": "curious"
+    },
+    {
+     "who": "ma",
+     "say": "Remember Vishvamitra, who talked to the rivers? He was there. He took the boy as his own son, and gave him a new name. Devarata. Given by the gods.",
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "The boy who was sold by one father was chosen by another.",
+     "mood": "wonder",
+     "sfx": "gong",
+     "pause": 1.4
+    }
+   ]
+  },
+  {
+   "bg": "kitchen",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "think"
+    },
+    "baba": {
+     "x": 0.75,
+     "s": 0.95,
+     "expr": "soft"
+    },
+    "ma": {
+     "x": 0.52,
+     "s": 0.92,
+     "expr": "smile",
+     "y": 0.88,
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Baba. The knots coming loose. Is that real? Or is it a story way of saying something?",
+     "mood": "thinking",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "What do you think?",
+     "mood": "warm",
+     "pause": 1.0
+    },
+    {
+     "who": "narr",
+     "say": "She thought about the lift. About the dark. About how, every time she shouted and someone answered, the fear in her chest got a little looser.",
+     "mood": "warm",
+     "pause": 0.8
+    },
+    {
+     "who": "baby",
+     "say": "I think when you call for help, and you keep calling, things start to loosen. Inside first. Then outside.",
+     "mood": "wonder",
+     "set": {
+      "baby": {
+       "expr": "soft"
+      }
+     },
+     "pause": 0.8
+    },
+    {
+     "who": "baba",
+     "say": "That is a very good reading.",
+     "mood": "proud",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "stairs",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.32,
+     "s": 0.95,
+     "expr": "happy",
+     "prop": "poster"
+    },
+    "tublu": {
+     "x": 0.75,
+     "s": 0.85,
+     "expr": "happy"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "The next day, Baby and Tublu made a sign for the lift.",
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "If you are stuck: don't panic. Shout your name and floor. Keep shouting. Someone will come.",
+     "mood": "sure",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "And at the bottom: every call loosens one knot. Shunahshepa, Rig Veda, Book 1.",
+     "tts": "[warm]And at the bottom: every call loosens one knot. [sure]Shunahshepa, Rig Veda, Book one.",
+     "pause": 0.8
+    },
+    {
+     "who": "narr",
+     "say": "The alarm was fixed that same week. The secretary said it was because of the sign. Baby said it was because of the shouting.",
+     "mood": "laugh",
+     "sfx": "pop",
+     "pause": 1.2
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verse",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "RV 1.24.1",
+   "refl": "Rig Veda · Mandala 1 · Sukta 24 · Rik 1 · rishi Shunahshepa",
+   "dur": 13,
+   "deva": "कस्य नूनं कतमस्यामृतानां\nमनामहे चारु देवस्य नाम",
+   "iast": "kasya nūnaṃ katamasyāmṛtānāṃ\nmanāmahe cāru devasya nāma",
+   "meaning": "Whose dear name, of which of the immortal gods, shall we call on now?"
+  },
+  {
+   "ref": "RV 1.24.1",
+   "refl": "Rig Veda 1.24.1 · second half",
+   "dur": 13,
+   "deva": "को नो मह्या अदितये पुनर्दात्\nपितरं च दृशेयं मातरं च",
+   "iast": "ko no mahyā aditaye punar dāt\npitaraṃ ca dṛśeyaṃ mātaraṃ ca",
+   "meaning": "Who will give us back to the great Aditi, so that I may see my father and my mother?"
+  },
+  {
+   "ref": "RV 1.24.13",
+   "refl": "Rig Veda 1.24.13",
+   "dur": 13,
+   "deva": "शुनःशेपो ह्यह्वद्गृभीतस्\nत्रिष्वादित्यं द्रुपदेषु बद्धः",
+   "iast": "śunaḥśepo hy ahvad gṛbhītas\ntriṣv ādityaṃ drupadeṣu baddhaḥ",
+   "meaning": "Shunahshepa, seized and bound to three wooden posts, called on the son of Aditi."
+  },
+  {
+   "ref": "RV 1.24.13",
+   "refl": "Rig Veda 1.24.13 · second half",
+   "dur": 13,
+   "deva": "अवैनं राजा वरुणः ससृज्याद्\nविद्वाँ अदब्धो वि मुमोक्तु पाशान्",
+   "iast": "avainaṃ rājā varuṇaḥ sasṛjyād\nvidvāṁ adabdho vi mumoktu pāśān",
+   "meaning": "May King Varuna set him free; wise and never deceived, may he loosen the ropes."
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "When you're stuck, use your voice and keep calling.",
+    "Every call loosens one knot."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Make a family plan: what do you do if you're stuck in a lift or lost in a crowd?",
+    "Learn two phone numbers by heart and say them without looking.",
+    "Shunahshepa got a new name, Devarata. What does your name mean?"
+   ],
+   "dur": 12
+  },
+  {
+   "kind": "text",
+   "kicker": "Sources",
+   "lines": [
+    "Rig Veda 1.24.1, 1.24.13 (hymns of Shunahshepa, RV 1.24-30).",
+    "The story: Aitareya Brahmana 7.13-18 (paraphrase). Callbacks: Operation Sunrise (S1 Ep 6), the Brahmana floor (S2 Ep 5)."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: The Three Brothers",
+   "sub": "Season 3 · Ep 5",
+   "dur": 6,
+   "music": "fun"
+  }
+ ]
+}

@@ -1,0 +1,803 @@
+{
+ "id": "s2e06",
+ "title": "Mandala, Sukta, Rik",
+ "shots": [
+  {
+   "bg": "address",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.5
+    ]
+   ],
+   "lead": 1.0,
+   "cap_y": 180,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby. Season 2: The Origin Files",
+     "tts": "Baba and Baby. Season two: The Origin Files.",
+     "sfx": "twinkle",
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Episode 6: Mandala, Sukta, Rik",
+     "tts": "Episode six: Mandala, Sukta, Rik.",
+     "teach": true,
+     "pause": 1.2,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "postoffice",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.05,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.27,
+     "s": 0.92,
+     "expr": "smug",
+     "prop": "letter"
+    },
+    "clerk": {
+     "x": 0.62,
+     "s": 0.95,
+     "expr": "neutral",
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "A post office in Kolkata. Baby is posting a New Year card to Grandpa's oldest friend.",
+     "sfx": "pop",
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "To Ashok Banerjee, near the Big Mango Tree, Shantiniketan. Done!",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "tts": "[neutral]To Ashok Banerjee, near the Big Mango Tree, Shantiniketan. [excited]Done!"
+    },
+    {
+     "who": "clerk",
+     "say": "PIN code?",
+     "set": {
+      "clerk": {
+       "expr": "think"
+      }
+     },
+     "pause": 0.4,
+     "mood": "curious"
+    },
+    {
+     "who": "baby",
+     "say": "It's near the big mango tree. Everyone knows that tree.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "clerk",
+     "say": "Madam, Shantiniketan has four thousand mango trees.",
+     "set": {
+      "clerk": {
+       "expr": "smug"
+      }
+     },
+     "sfx": "boing",
+     "pause": 0.6,
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "Seven, three, one, two, three, five.",
+     "set": {
+      "baba": {
+       "x": 0.84,
+       "s": 0.95,
+       "expr": "grin",
+       "prop": "phone_pin",
+       "enter": true
+      }
+     },
+     "pause": 0.6,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "postoffice",
+   "music": "mystic",
+   "cam": [
+    [
+     1.08,
+     0.5,
+     0.66
+    ],
+    [
+     1.12,
+     0.5,
+     0.66
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "surprised"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "soft"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "How did you know that?",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     },
+     "mood": "curious"
+    },
+    {
+     "who": "baba",
+     "say": "Your Grandpa wrote to Ashok every New Year for fifty years. I used to carry the letters.",
+     "set": {
+      "baba": {
+       "expr": "soft"
+      }
+     },
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "Six numbers, and the postman knows exactly where to go. The region. Then the district. Then the exact post office.",
+     "pause": 0.6,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Wait. That's like when you say Rig Veda ten, one twenty-nine, six!",
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     },
+     "hop": true,
+     "sfx": "sting",
+     "tts": "[surprised]Wait. [excited]That's like when you say Rig Veda ten, one twenty-nine, six!"
+    },
+    {
+     "who": "baba",
+     "say": "Feluda's back.",
+     "set": {
+      "baba": {
+       "expr": "grin"
+      }
+     },
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Topshe. Explain.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "sfx": "boing",
+     "pause": 0.6,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "address",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.55
+    ],
+    [
+     1.06,
+     0.5,
+     0.6
+    ]
+   ],
+   "cap_y": 180,
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "baba",
+     "say": "The Rig Veda has an address for every single line. Three numbers.",
+     "sfx": "gong",
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "The first is the Mandala. It means circle, but think of it as a Book. There are ten.",
+     "teach": true,
+     "tts": "[warm]The first is the Mandala. [mystery]It means circle, but think of it as a Book. [warm]There are ten."
+    },
+    {
+     "who": "baba",
+     "say": "The second is the Sukta. A hymn. One thousand and twenty-eight of them.",
+     "teach": true,
+     "tts": "[warm]The second is the Sukta. [mystery]A hymn. [warm]One thousand and twenty-eight of them."
+    },
+    {
+     "who": "baba",
+     "say": "And the third is the Rik. A single verse. About ten and a half thousand.",
+     "teach": true,
+     "pause": 0.6,
+     "tts": "[warm]And the third is the Rik. [mystery]A single verse. [warm]About ten and a half thousand."
+    },
+    {
+     "who": "baby",
+     "say": "So ten, one twenty-nine, six is Book 10, Hymn 129, verse 6.",
+     "tts": "So ten, one twenty-nine, six is book ten, hymn one twenty-nine, verse six.",
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "That's OUR verse! The rooftop. Who really knows where it all came from?",
+     "tts": "[excited]That's our verse! [neutral]The rooftop. [curious]Who really knows where it all came from?",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "baba",
+     "say": "Same address. Anyone in the world who opens a Rig Veda finds those words in the same place.",
+     "pause": 0.4,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "So it's a PIN code for a thought.",
+     "tts": "So it's a pin code for a thought.",
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "That is the best description I've ever heard.",
+     "pause": 0.8,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "shelf10",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.5
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.25,
+     "y": 1.02,
+     "s": 0.8,
+     "expr": "happy"
+    },
+    "baba": {
+     "x": 0.78,
+     "y": 1.02,
+     "s": 0.85,
+     "expr": "smile",
+     "prop": "redbook"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "At home, Grandpa's Rig Veda comes off the shelf: ten fat volumes, lined up like train carriages.",
+     "sfx": "whoosh",
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "The books aren't random. Books 2 to 7 are the family books. Each belongs to one family of rishis.",
+     "tts": "The books aren't random. Books two to seven are the family books. Each belongs to one family of rishis.",
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "Book 3 is Vishvamitra's family. Book 7 is Vasishtha's.",
+     "tts": "Book three is Vishvamitra's family. Book seven is Vasishtha's.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baby",
+     "say": "Vasishtha! The frog choir guy!",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "hop": true,
+     "sfx": "boing",
+     "mood": "excited"
+    },
+    {
+     "who": "baba",
+     "say": "Book 9 is the strangest. Every hymn in it is for Soma, the sacred drink.",
+     "tts": "Book nine is the strangest. Every hymn in it is for Soma, the sacred drink.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baby",
+     "say": "A whole book about one drink? That's a smoothie fandom.",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "pause": 0.4,
+     "tts": "[curious]A whole book about one drink? [neutral]That's a smoothie fandom."
+    },
+    {
+     "who": "baba",
+     "say": "And Book 10 has the big questions. Creation. The gambler. The forest. And the last hymn.",
+     "tts": "[mystery]And book ten has the big questions. [warm]Creation. The gambler. [wonder]The forest. [mystery]And the last hymn.",
+     "set": {
+      "baba": {
+       "expr": "think"
+      }
+     },
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.55,
+     0.62
+    ],
+    [
+     1.05,
+     0.55,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "smug",
+     "prop": "notebook"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "neutral",
+     "prop": "redbook"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "For Baba. A treasure hunt. Clue 1: find the last word of the oldest book.",
+     "tts": "For Baba. A treasure hunt. Clue one: find the last word of the oldest book.",
+     "sfx": "sting",
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "You never finished it.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "mood": "disappointed"
+    },
+    {
+     "who": "baba",
+     "say": "I was busy.",
+     "set": {
+      "baba": {
+       "expr": "confused"
+      }
+     },
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "For five episodes.",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "sfx": "boing",
+     "pause": 0.6,
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "Last Book: 10. Last hymn: 191. It has four verses. So the last verse is 10.191.4.",
+     "tts": "[mystery]Last book: ten. Last hymn: one ninety-one. [warm]It has four verses. [mystery]So the last verse is ten, one ninety-one, four.",
+     "set": {
+      "baba": {
+       "expr": "think"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "And the last word is: susahasati.",
+     "tts": "And the last word is... susahasati.",
+     "sfx": "gong",
+     "pause": 0.4,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "What does it mean?",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     },
+     "mood": "curious"
+    },
+    {
+     "who": "baba",
+     "say": "So that you may live well together.",
+     "set": {
+      "baba": {
+       "expr": "soft"
+      }
+     },
+     "sfx": "twinkle",
+     "pause": 1.0,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "mystic",
+   "cam": [
+    [
+     1.05,
+     0.55,
+     0.62
+    ],
+    [
+     1.1,
+     0.55,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.22,
+     "s": 0.9,
+     "expr": "happy",
+     "prop": "notebook"
+    },
+    "baba": {
+     "x": 0.52,
+     "s": 0.95,
+     "expr": "smile"
+    },
+    "ma": {
+     "x": 0.84,
+     "s": 0.92,
+     "expr": "soft",
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "ma",
+     "say": "And how does the very first hymn start?",
+     "sfx": "powerup",
+     "mood": "mystery"
+    },
+    {
+     "who": "baby",
+     "say": "Agni! I praise Agni. Grandpa's treasure hunt!",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "tts": "[excited]Agni! [neutral]I praise Agni. [excited]Grandpa's treasure hunt!"
+    },
+    {
+     "who": "ma",
+     "say": "So the oldest book begins with fire, and ends with living well together.",
+     "set": {
+      "ma": {
+       "expr": "smile"
+      }
+     },
+     "mood": "mystery"
+    },
+    {
+     "who": "ma",
+     "say": "First the family lights the lamp. Then everyone sits down to eat. My Ma used to say that's why the Rig Veda is shaped like a home.",
+     "pause": 0.6,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "That's so wholesome I need a minute.",
+     "set": {
+      "baby": {
+       "expr": "wail"
+      }
+     },
+     "sfx": "boing",
+     "pause": 0.6,
+     "mood": "neutral"
+    },
+    {
+     "who": "ma",
+     "say": "And every hymn has a little label, like a jam jar. Old lists called the Anukramani.",
+     "set": {
+      "ma": {
+       "expr": "grin"
+      }
+     },
+     "tts": "[mystery]And every hymn has a little label, like a jam jar. [warm]Old lists called the Anukramani."
+    },
+    {
+     "who": "ma",
+     "say": "Three things for every hymn. Who saw it: the rishi. Who it speaks to: the deity. And its rhythm: the meter.",
+     "tts": "[mystery]Three things for every hymn. Who saw it: the rishi. [warm]Who it speaks to: the deity. And its rhythm: the meter."
+    },
+    {
+     "who": "baby",
+     "say": "Like song credits? Artist, topic, beat?",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     },
+     "mood": "curious"
+    },
+    {
+     "who": "ma",
+     "say": "Exactly. For this last hymn, the rishi is Samvanana. It speaks to Agni first, and then to togetherness itself.",
+     "set": {
+      "ma": {
+       "expr": "happy"
+      }
+     },
+     "tts": "[warm]Exactly. [mystery]For this last hymn, the rishi is Samvanana. [warm]It speaks to Agni first, and then to togetherness itself."
+    },
+    {
+     "who": "ma",
+     "say": "And its beat is mostly Anushtubh. Eight syllables a line.",
+     "pause": 0.6,
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "Your Ma knows the credits of every hymn. I only know the addresses.",
+     "set": {
+      "baba": {
+       "expr": "grin"
+      }
+     },
+     "tts": "[mystery]Your Ma knows the credits of every hymn. [warm]I only know the addresses."
+    },
+    {
+     "who": "ma",
+     "say": "You know the addresses. I know who lives there.",
+     "set": {
+      "ma": {
+       "expr": "smug"
+      }
+     },
+     "sfx": "twinkle",
+     "pause": 1.0,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "fun",
+   "cam": [
+    [
+     1.08,
+     0.45,
+     0.64
+    ],
+    [
+     1.12,
+     0.45,
+     0.64
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "smug",
+     "prop": "notebook"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Rig Veda. Ten Books. One thousand and twenty-eight hymns. About ten and a half thousand verses.",
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "First word: Agni. Fire. Last word: susahasati. Live well together.",
+     "pause": 0.6,
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Baba. Treasure hunt complete. You get one sandesh.",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "sfx": "pop",
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "Only one?",
+     "set": {
+      "baba": {
+       "expr": "sad"
+      }
+     },
+     "mood": "curious"
+    },
+    {
+     "who": "baby",
+     "say": "You took five episodes.",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "sfx": "boing",
+     "pause": 1.2,
+     "mood": "neutral"
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verse",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "RV 10.191.4",
+   "refl": "Rig Veda · Mandala 10 · Sukta 191 · Rik 4",
+   "dur": 13,
+   "deva": "समानी व आकूतिः\nसमाना हृदयानि वः",
+   "iast": "samānī va ākūtiḥ\nsamānā hṛdayāni vaḥ",
+   "meaning": "One be your purpose. One be your hearts."
+  },
+  {
+   "ref": "RV 10.191.4",
+   "refl": "Rig Veda · the very last verse",
+   "dur": 13,
+   "deva": "समानमस्तु वो मनो\nयथा वः सुसहासति",
+   "iast": "samānam astu vo mano\nyathā vaḥ susahāsati",
+   "meaning": "One be your mind, so that you may live well together."
+  },
+  {
+   "kind": "text",
+   "kicker": "The address system",
+   "lines": [
+    "Mandala = Book (10). Sukta = Hymn (1,028). Rik = Verse (about 10,550).",
+    "Books 2-7: family books. Book 9: all Soma. Book 10: the big questions.",
+    "The Anukramani lists each hymn's rishi, deity and meter."
+   ],
+   "dur": 12
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "Every verse of the Rig Veda has an address, like a PIN code for a thought.",
+    "It starts with fire and ends with \"live well together\"."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Decode it: what is at RV 1.1.1? RV 10.129.6? RV 7.103.1?",
+    "Write your home address as three numbers, biggest to smallest.",
+    "Song credits: write the rishi, deity and beat of your favourite song."
+   ],
+   "dur": 12
+  },
+  {
+   "kind": "text",
+   "kicker": "Sources",
+   "lines": [
+    "Rig Veda 10.191.4 (Samjnana Sukta, rishi Samvanana).",
+    "Callbacks: RV 1.1.1, 10.129.6, 7.103 and 10.191 (Season 1)."
+   ],
+   "dur": 7
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: Six Helpers of the Veda",
+   "sub": "Season 2 · The Origin Files",
+   "dur": 5,
+   "music": "fun"
+  }
+ ]
+}

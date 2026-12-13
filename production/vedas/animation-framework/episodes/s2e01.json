@@ -1,0 +1,758 @@
+{
+ "id": "s2e01",
+ "title": "Heard, Not Written",
+ "shots": [
+  {
+   "bg": "palmleaf",
+   "music": "mystic",
+   "cam": [
+    [
+     1.2,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.5
+    ]
+   ],
+   "lead": 1.0,
+   "cap_y": 250,
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby. Season 2: The Origin Files",
+     "tts": "Baba and Baby. Season two: The Origin Files.",
+     "sfx": "twinkle",
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Episode 1: Heard, Not Written",
+     "tts": "Episode one: Heard, not written.",
+     "pause": 1.2,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "loft",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.06,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cap_box": true,
+   "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 1.0,
+     "expr": "smug",
+     "prop": "torch"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "One week after the treasure hunt, Baby climbed back into the loft. Alone. With a torch and a sticker that said DETECTIVE.",
+     "tts": "One week after the treasure hunt, Baby climbed back into the loft. Alone. With a torch and a sticker that said detective.",
+     "pause": 0.6,
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Case file: The Origin Files. Question one. Where did the Rig Veda even come from?",
+     "pause": 0.6,
+     "tts": "[neutral]Case file: The Origin Files. Question one. [curious]Where did the Rig Veda even come from?"
+    },
+    {
+     "who": "narr",
+     "say": "Under the cloth at the very bottom of Grandpa's trunk, her fingers touched something hard and flat.",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     },
+     "sfx": "whoosh",
+     "pause": 0.8,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "palmleaf",
+   "music": "mystic",
+   "cam": [
+    [
+     1.05,
+     0.5,
+     0.55
+    ],
+    [
+     1.18,
+     0.5,
+     0.55
+    ]
+   ],
+   "cap_y": 190,
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "A bundle in faded red cloth. Long, thin strips of dried leaf between two wooden boards. Tiny writing scratched into every strip.",
+     "sfx": "twinkle",
+     "pause": 0.6,
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "BABA! I FOUND AN ANCIENT ARTIFACT. THIS IS NOT A DRILL.",
+     "tts": "Baba! I found an ancient artifact! This is not a drill!",
+     "sfx": "pop",
+     "pause": 0.8,
+     "mood": "excited"
+    }
+   ]
+  },
+  {
+   "bg": "loft",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.06,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cap_box": true,
+   "cast": {
+    "baby": {
+     "x": 0.28,
+     "s": 0.92,
+     "expr": "shock"
+    },
+    "baba": {
+     "x": 0.74,
+     "s": 0.98,
+     "expr": "surprised"
+    }
+   },
+   "beats": [
+    {
+     "who": "baba",
+     "say": "A palm-leaf manuscript. Before paper was common here, people scratched letters into dried palm leaves with a metal pen, and rubbed soot into the lines.",
+     "set": {
+      "baba": {
+       "expr": "soft"
+      }
+     },
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Is it the Rig Veda? The ORIGINAL? Did Grandpa own the ORIGINAL RIG VEDA?",
+     "tts": "Is it the Rig Veda? The original? Did Grandpa own the original Rig Veda?",
+     "hop": true,
+     "mood": "curious"
+    },
+    {
+     "who": "baba",
+     "say": "Here's the plot twist of Season 2. There is no original Rig Veda written on anything.",
+     "tts": "Here's the plot twist of season two. There is no original Rig Veda written on anything.",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "sfx": "gong",
+     "pause": 0.6,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Then who wrote it?",
+     "set": {
+      "baby": {
+       "expr": "confused"
+      }
+     },
+     "mood": "curious"
+    },
+    {
+     "who": "baba",
+     "say": "Nobody wrote it. At first, it was heard.",
+     "set": {
+      "baba": {
+       "expr": "soft"
+      }
+     },
+     "pause": 1.2,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "bookpiles",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.05,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.28,
+     "s": 0.92,
+     "expr": "think"
+    },
+    "baba": {
+     "x": 0.74,
+     "s": 0.98,
+     "expr": "smile",
+     "prop": "book"
+    }
+   },
+   "beats": [
+    {
+     "who": "baba",
+     "say": "Our books come in two big families. This family is called Shruti. It means: what is heard.",
+     "sfx": "powerup",
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "The Vedas, and the Upanishads inside them. The tradition says the rishis didn't make up these words. They heard them. They saw them, deep in their minds.",
+     "pause": 0.4,
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "That's why a rishi is called a mantra-drashta. A seer of mantras. Not a writer. A seer.",
+     "pause": 0.6,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Like they downloaded it.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "Something like that. And this family is called Smriti. What is remembered. The Ramayana. The Mahabharata. The Puranas.",
+     "set": {
+      "baba": {
+       "expr": "soft"
+      }
+     },
+     "tts": "[warm]Something like that. And this family is called Smriti. [surprised]What is remembered. [warm]The Ramayana. The Mahabharata. The Puranas."
+    },
+    {
+     "who": "baba",
+     "say": "Great teachers remembered the old teachings, explained them, and told them as stories.",
+     "pause": 0.6,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "So Shruti is the original upload, and Smriti is the fan-made content?",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "sfx": "boing",
+     "mood": "curious"
+    },
+    {
+     "who": "baba",
+     "say": "Careful. Smriti is not fake. Shruti is the song. Smriti is the teacher who sings it slowly, tells you what each line means, and acts it out with a bow and arrow.",
+     "set": {
+      "baba": {
+       "expr": "think"
+      }
+     },
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Okay, that's way cooler.",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     },
+     "pause": 0.6,
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "One special case: the Bhagavad Gita. It sits inside the Mahabharata, so it's Smriti. But people respect it almost like Shruti.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "The Gita is the crossover episode. Noted.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "pause": 1.0,
+     "mood": "neutral"
+    }
+   ],
+   "cap_box": true
+  },
+  {
+   "bg": "bookpiles",
+   "music": "fun",
+   "cam": [
+    [
+     1.08,
+     0.5,
+     0.6
+    ],
+    [
+     1.0,
+     0.5,
+     0.6
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 1.0,
+     "expr": "grin",
+     "prop": "book"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baby sorted every book in the house. Two piles. Sticky-note labels.",
+     "sfx": "whoosh",
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Rig Veda: Shruti. Ramayana: Smriti. Bhagavata Purana: Smriti, because Purana. Upanishads: Shruti, because they're inside the Vedas.",
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Bengali Recipes, 1982.",
+     "tts": "Bengali recipes, nineteen eighty two.",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "That one is neither.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Debatable. Ma's fish curry is literally sacred.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "sfx": "boing",
+     "pause": 0.8,
+     "mood": "neutral"
+    }
+   ],
+   "cap_box": true
+  },
+  {
+   "bg": "seers",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.55
+    ],
+    [
+     1.12,
+     0.5,
+     0.6
+    ]
+   ],
+   "cap_y": 200,
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Wait. If the rishis heard it, how do we know? Is there proof?",
+     "pause": 0.4,
+     "tts": "[surprised]Wait. [curious]If the rishis heard it, how do we know? Is there proof?"
+    },
+    {
+     "who": "baba",
+     "say": "The Rig Veda talks about it itself. Book 10, Hymn 71. The Hymn of Knowledge. Verse 3.",
+     "tts": "[warm]The Rig Veda talks about it itself. [mystery]Book ten, hymn seventy one. The hymn of knowledge. Verse three.",
+     "sfx": "gong",
+     "pause": 0.6
+    },
+    {
+     "who": "baba",
+     "say": "Through worship, they followed the path of Speech... and found her already living inside the rishis.",
+     "pause": 1.2,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.06,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.28,
+     "s": 0.92,
+     "expr": "surprised"
+    },
+    "baba": {
+     "x": 0.74,
+     "s": 0.98,
+     "expr": "soft"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "So Speech is like a person. And she moved into the rishis. Like a WiFi signal that only some routers pick up.",
+     "tts": "So speech is like a person. And she moved into the rishis. Like a wifi signal that only some routers pick up.",
+     "hop": true,
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "That's... actually not a bad way to put it.",
+     "set": {
+      "baba": {
+       "expr": "grin"
+      }
+     },
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "And then what? She just stayed inside them?",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     },
+     "pause": 0.6,
+     "mood": "curious"
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.55,
+     0.62
+    ],
+    [
+     1.05,
+     0.55,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.22,
+     "s": 0.9,
+     "expr": "think"
+    },
+    "baba": {
+     "x": 0.52,
+     "s": 0.95,
+     "expr": "soft"
+    },
+    "ma": {
+     "x": 0.84,
+     "s": 0.92,
+     "expr": "smug",
+     "z": -1,
+     "prop": "spoon"
+    }
+   },
+   "beats": [
+    {
+     "who": "ma",
+     "say": "Then they brought her out and spread her everywhere.",
+     "sfx": "gong",
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "That's the second half of the same verse. They carried her and shared her in many places, and seven singers praise her together.",
+     "set": {
+      "ma": {
+       "expr": "soft"
+      }
+     },
+     "tts": "[mystery]That's the second half of the same verse. [warm]They carried her and shared her in many places, and seven singers praise her together."
+    },
+    {
+     "who": "ma",
+     "say": "Speech was never meant to stay inside one person. She was meant to be shared.",
+     "set": {
+      "ma": {
+       "expr": "soft"
+      },
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "sfx": "boing",
+     "tts": "[disappointed]Speech was never meant to stay inside one person. [warm]She was meant to be shared."
+    },
+    {
+     "who": "baba",
+     "say": "And that's why we can still hear her today.",
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "Three thousand years later. In our living room.",
+     "set": {
+      "ma": {
+       "expr": "smug"
+      }
+     },
+     "pause": 0.6,
+     "tts": "[wonder]Three thousand years later. [warm]In our living room."
+    },
+    {
+     "who": "baby",
+     "say": "So the rishis heard it, and then they didn't keep it. They shared it. Out loud. That's why it's called heard. Everyone after them heard it too, from someone else's voice.",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "ma",
+     "say": "Exactly. For a very long time, the Veda lived in voices, not on paper.",
+     "set": {
+      "ma": {
+       "expr": "smile"
+      }
+     },
+     "pause": 1.0,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.08,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.28,
+     "s": 0.92,
+     "expr": "confused"
+    },
+    "baba": {
+     "x": 0.74,
+     "s": 0.98,
+     "expr": "think",
+     "prop": "book"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Then why does Grandpa have a palm-leaf bundle?",
+     "mood": "curious"
+    },
+    {
+     "who": "narr",
+     "say": "Baba lifted the top leaf and squinted at the letters. Old Bengali script. He read a little. Then he went very quiet.",
+     "sfx": "whoosh",
+     "pause": 0.8,
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "I'm not completely sure yet. But it's not the Rig Veda.",
+     "pause": 0.4,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "THEN WHAT IS IT?",
+     "tts": "Then what is it?",
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     },
+     "hop": true,
+     "sfx": "pop",
+     "mood": "curious"
+    },
+    {
+     "who": "baba",
+     "say": "That is the last case of this season. First, you need to learn how a book with no paper survived for thousands of years.",
+     "set": {
+      "baba": {
+       "expr": "smug"
+      }
+     },
+     "pause": 0.8,
+     "tts": "[warm]That is the last case of this season. [mystery]First, you need to learn how a book with no paper survived for thousands of years."
+    },
+    {
+     "who": "baby",
+     "say": "This family is giving cliffhanger energy, and I am NOT okay.",
+     "tts": "This family is giving cliffhanger energy, and I am not okay.",
+     "set": {
+      "baby": {
+       "expr": "wail"
+      }
+     },
+     "sfx": "boing",
+     "pause": 1.2,
+     "mood": "neutral"
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verse",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "RV 10.71.3",
+   "refl": "Rig Veda · Mandala 10 · Sukta 71 · Rik 3 (first half)",
+   "dur": 13,
+   "deva": "यज्ञेन वाचः पदवीयमायन्\nतामन्वविन्दन्नृषिषु प्रविष्टाम्",
+   "iast": "yajñena vācaḥ padavīyam āyan\ntām anv avindann ṛṣiṣu praviṣṭām",
+   "meaning": "Through worship they followed the path of Speech, and found her already dwelling in the rishis."
+  },
+  {
+   "ref": "RV 10.71.3",
+   "refl": "Rig Veda · Mandala 10 · Sukta 71 · Rik 3 (second half, Ma's)",
+   "dur": 13,
+   "deva": "तामाभृत्या व्यदधुः पुरुत्रा\nतां सप्त रेभा अभि सं नवन्ते",
+   "iast": "tām ābhṛtyā vy adadhuḥ purutrā\ntāṃ sapta rebhā abhi saṃ navante",
+   "meaning": "They brought her out and spread her in many places; the seven singers praise her together."
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "Shruti is what was heard. Smriti is what was remembered and retold.",
+    "Both are how the wisdom reached you."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Two piles: sort the books at home into original and retold.",
+    "Telephone game: whisper a sentence around five people. Does it arrive unchanged?",
+    "Ask an elder: what did they learn only by hearing it?"
+   ],
+   "dur": 12
+  },
+  {
+   "kind": "text",
+   "kicker": "Sources",
+   "lines": [
+    "Rig Veda 10.71.3, Jnana Sukta (rishi Brihaspati).",
+    "Sanskrit checked against the Rig Veda Samhita text at sacred-texts.com."
+   ],
+   "dur": 7
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: The World's Oldest Hard Drive",
+   "sub": "Season 2 · The Origin Files",
+   "dur": 5,
+   "music": "fun"
+  }
+ ]
+}

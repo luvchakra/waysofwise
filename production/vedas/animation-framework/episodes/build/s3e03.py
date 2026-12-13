@@ -1,0 +1,88 @@
+import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
+from episodes.build.dsl import *
+ROOF = {"baby": c(0.5, 0.9, "think"), "rohan": c(0.15, 0.78, "smug", y=1.02, z=-1), "tublu": c(0.85, 0.72, "confused", y=1.02, z=-1), "twins": c(0.3, 0.62, "neutral", y=0.9, z=-2)}
+S = [
+ title_shot("tenkings", "Baba & Baby. Season 3: Legends and Rebels", "Episode 3: The Battle of Ten Kings", "Episode three: The Battle of Ten Kings."),
+ shot("tugfield", [
+   b("N", "The poster went up on Monday. Winter sports. Tug of war. Sunday, four p.m.", "neutral", sfx="pop"),
+   b("N", "By Tuesday, ten buildings had joined into one giant team. Twenty kids, including the Maitra Mansion boys, with arms like bridges.", "mystery"),
+   b("N", "They called themselves... the Mega Team.", "mystery", sfx="sting", pause=1.0),
+  ], cam=[[1.0, 0.5, 0.4], [1.08, 0.5, 0.5]]),
+ shot("rooftop_day", [
+   b("N", "Shanti Apartments had six kids. Baby, Tublu, Mishti, Bonny, Rohan, and the Ghosh twins, who were six.", "neutral"),
+   b("rohan", "It's over. Statistically, it's over. They have twenty kids. We have six, and two of them are the size of a water bottle.", tts="[disappointed]It's over. [sure]Statistically, it's over. [tease]They have twenty kids. We have six, and two of them are the size of a water bottle."),
+   b("B", "I bet all my Puja chocolates that we win.", "proud", set={"baby": {"expr": "smug"}}, sfx="sting", pause=0.8),
+   b("N", "There was a gasp. Baby's Puja chocolate stash was legendary. It had survived since October.", "mystery"),
+   b("F", "All of them?", "surprised", set={"baba": {"enter": True}}, pause=0.4),
+   b("B", "All of them. Because this has happened before. Hasn't it, Baba? Ten against one?", tts="[sure]All of them. [mystery]Because this has happened before. [curious]Hasn't it, Baba? Ten against one?"),
+   b("F", "The Battle of the Ten Kings. Book 7. Pull up a bucket, everyone.", tts="[tease]The Battle of the Ten Kings. [sure]Book seven. [warm]Pull up a bucket, everyone.", set={"baba": {"expr": "smile"}}, sfx="gong", pause=1.0),
+  ], cast=dict(ROOF, baba=c(0.78, 0.95, "surprised", y=0.9, z=-1))),
+ shot("tenkings", [
+   b("F", "Long ago, in the land of seven rivers, there was a king named Sudas. His people were the Bharatas, and his own clan, the Tritsus.", "mystery"),
+   b("F", "His adviser was the rishi Vasishtha.", "warm"),
+   b("B", "Vasishtha! The frog choir guy!", tts="[surprised]Vasishtha! [excited]The frog choir guy!"),
+   b("F", "Same rishi. Now, Sudas was doing well. Too well, for some people. So ten kings joined together against him.", "sure"),
+   b("tublu", "The original Mega Team.", "upset"),
+   b("F", "They met Sudas near a river called the Parushni. Today it's called the Ravi, in Punjab.", "neutral"),
+   b("F", "The hymns say the alliance even tried to break the river's banks to flood Sudas out... and the river turned against them instead.", "mystery", sfx="whoosh"),
+  ], cam=[[1.0, 0.5, 0.5], [1.1, 0.55, 0.55]]),
+ shot("rooftop_day", [
+   b("F", "Here is how Vasishtha's family remembered it, in Book 7, Hymn 83.", "sure"),
+   b("F", "Ten kings joined together... and could not defeat Sudas in battle. The praise of the people at the offering came true. The gods were with them when they called.", "wonder", sfx="twinkle", pause=1.2),
+   b("bonny", "But how? He had fewer people.", "curious"),
+   b("F", "The next verse gives a clue. Sudas's people wore white, wore their hair in braids, and were skilled in song. They called out to the gods all together.", "mystery"),
+   b("rohan", "They won by... singing?", tts="[thinking]They won by... [surprised]singing?", set={"rohan": {"expr": "confused"}}),
+   b("F", "They won by being one team. Ten kings, ten plans, ten egos. One king, one people, one voice.", "sure", set={"baba": {"expr": "smile"}}, pause=0.6),
+   b("F", "Who do you think stays together when it gets hard?", "curious", pause=1.0),
+  ], cast=dict(ROOF, baba=c(0.78, 0.95, "smile", y=0.9, z=-1))),
+ shot("rooftop_day", [
+   b("M", "And remember the frogs, Baby.", "tease", set={"ma": {"enter": True}}, sfx="pop"),
+   b("B", "The frogs?", "curious", set={"baby": {"expr": "confused"}}),
+   b("M", "The frog hymn is Vasishtha's family too. Book 7, Hymn 103. What did the frogs do?", "warm"),
+   b("B", "Call and response. One croaks, the others repeat. All in rhythm.", tts="[thinking]Call and response. [sure]One croaks, the others repeat. All in rhythm."),
+   b("M", "And what does a tug-of-war team need?", "tease", set={"ma": {"expr": "smug"}}),
+   b("M", "Your Grandpa was the anchor of the Presidency College tug team. Three years unbeaten. He said it was never about the strongest arms.", "warm"),
+   b("M", "It was about everyone pulling at exactly the same moment.", "sure", pause=1.0),
+   b("B", "Ma. You just gave us the whole strategy.", tts="[surprised]Ma. [excited]You just gave us the whole strategy!", set={"baby": {"expr": "shock"}}, hop=True, sfx="gong", pause=0.8),
+  ], cast={"baby": c(0.29, 0.95, "think"), "ma": c(0.73, 0.95, "smile", "tea"), "rohan": c(0.5, 0.66, "neutral", y=0.9, z=-2)}),
+ shot("rooftop_eve", [
+   b("N", "They practised every evening, with an old rope from the water tank. Mishti, the loudest, was the caller.", "neutral"),
+   b("mishti", "ONE!", "excited", tts="[excited]One!", set={"mishti": {"expr": "laugh"}}),
+   b("B", "PULL!", tts="[excited]Pull!", hop=True, set={"baby": {"expr": "grin"}}),
+   b("mishti", "TWO!", tts="[excited]Two!"),
+   b("B", "PULL!", tts="[excited]Pull!", hop=True),
+   b("N", "The twins in front, low to the ground. Tublu at the back as the anchor, just like Grandpa.", "proud", pause=0.8),
+  ], cast={"baby": c(0.35, 0.9, "grin", "rope"), "mishti": c(0.75, 0.85, "happy"), "tublu": c(0.12, 0.7, "smug", "rope", y=1.02, z=-1)}, music="fun"),
+ shot("tugfield", [
+   b("N", "Sunday, four o'clock. The Mega Team arrived. Twenty-two of them. Laughing.", "mystery", sfx="sting"),
+   b("maitra", "Six? You brought SIX?", tts="[laugh]Six? [tease]You brought six?", set={"maitra": {"expr": "laugh"}}),
+   b("B", "Six and a half. The twins count as one and a quarter each.", "tease", set={"baby": {"expr": "smug"}}, pause=0.6),
+   b("N", "The whistle blew.", "neutral", sfx="pop"),
+   b("N", "The Mega Team pulled hard. Very hard. But each building pulled at a different time.", "tease"),
+   b("mishti", "ONE!", tts="[excited]One!"),
+   b("B", "PULL!", tts="[excited]Pull!", hop=True),
+   b("maitra", "Pull NOW! No, NOW! Who's at the back?!", tts="[upset]Pull now! [angry]No, now! [shocked]Who's at the back?!", set={"maitra": {"expr": "shock"}}),
+   b("mishti", "THREE!", tts="[excited]Three!"),
+   b("B", "PULL!", tts="[excited]Pull!", hop=True, sfx="whoosh"),
+   b("N", "The ribbon crossed the line.", "wonder", sfx="gong", pause=1.0),
+   b("N", "For one second nobody believed it. Then every balcony of Shanti Apartments went completely wild. Mr Dutta blew a conch.", "excited", set={"baby": {"expr": "laugh"}}, pause=1.0),
+  ], cast={"baby": c(0.3, 0.95, "think", "rope"), "maitra": c(0.76, 0.9, "smug", "rope"), "mishti": c(0.12, 0.7, "happy", y=1.02, z=-1)}, music="fun"),
+ shot("tugfield", [
+   b("maitra", "What was that chant? It was kind of... sick.", tts="[small]What was that chant? [surprised]It was kind of... sick.", set={"maitra": {"expr": "soft"}}),
+   b("N", "Baby thought for a second. Then she did what Sudas did after his battle, in Book 7, Hymn 18. She gave gifts.", "warm", set={"baby": {"expr": "soft", "prop": "shoebox"}}),
+   b("B", "Chocolates for everyone. Both teams. Next year, we teach you the chant.", "warm", set={"baby": {"expr": "happy"}}),
+   b("rohan", "You WON the bet. Why are you giving them away?", tts="[surprised]You won the bet. [curious]Why are you giving them away?", set={"rohan": {"enter": True}}),
+   b("B", "Because next year, I want a Mega Team that pulls together. That's a better match.", "proud", sfx="twinkle", pause=1.2),
+  ], cast={"baby": c(0.5, 0.95, "think"), "maitra": c(0.82, 0.85, "smile", y=1.0, z=-1), "rohan": c(0.17, 0.8, "confused", y=1.0, z=-1)}),
+]
+CARDS = [
+ drop(),
+ verse("RV 7.83.7", "Rig Veda · Mandala 7 · Sukta 83 · Rik 7 · rishi Vasishtha", "दश राजानः समिता अयज्यवः\nसुदासमिन्द्रावरुणा न युयुधुः", "daśa rājānaḥ samitā ayajyavaḥ\nsudāsam indrāvaruṇā na yuyudhuḥ", "Ten kings who did not worship, joined together, could not defeat Sudas in battle, O Indra and Varuna."),
+ verse("RV 7.83.7", "Rig Veda 7.83.7 · second half", "सत्या नृणामद्मसदामुपस्तुतिर्\nदेवा एषामभवन्देवहूतिषु", "satyā nṛṇām admasadām upastutir\ndevā eṣām abhavan devahūtiṣu", "The praise of the men at the offering came true; the gods were with them when they called."),
+ text("More from Book 7 (Paraphrase)", ["RV 7.83.8: the white-robed Tritsus, with braided hair and skilled in song, called out together.", "RV 7.18: the battle by the Parushni (the Ravi). The allies tried to break the banks and were swept away; Sudas gave gifts after."], 13),
+ text("Nugget", ["Ten teams pulling at ten different times lose to one team pulling at the same time.", "Same rhythm, same rope, same win."]),
+ text("Explore with Baby", ["Clap together as a family: first with no signal, then with someone calling one, two, three.", "Find the Ravi on a map. Which two countries does it flow through?", "Next time you win, find one way to share it with the other side."]),
+ text("Sources", ["Rig Veda 7.83.7 (quoted); 7.83.8 and 7.18 (paraphrase). Rishi: Vasishtha.", "Callbacks: Same Vibe, Same Team (S1 Ep 5), The Frog Choir (S1 Ep 9), Vishvamitra (S3 Ep 2)."]),
+ nxt("Next: The Boy Tied to the Post", "Season 3 · Ep 4"),
+]
+save("s3e03", "The Battle of Ten Kings", S, CARDS)

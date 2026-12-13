@@ -1,0 +1,834 @@
+{
+ "id": "ep05",
+ "title": "Same Vibe, Same Team",
+ "shots": [
+  {
+   "bg": "hall",
+   "music": "fun",
+   "cam": [
+    [
+     1.2,
+     0.5,
+     0.3
+    ],
+    [
+     1.05,
+     0.5,
+     0.4
+    ]
+   ],
+   "lead": 1.0,
+   "cap_y": 420,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby",
+     "sfx": "twinkle",
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Episode 5: Same Vibe, Same Team",
+     "pause": 1.2,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "hall",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.6
+    ],
+    [
+     1.05,
+     0.5,
+     0.6
+    ]
+   ],
+   "cap_y": 200,
+   "cast": {
+    "tublu": {
+     "x": 0.14,
+     "s": 0.72,
+     "expr": "smug",
+     "y": 0.97
+    },
+    "mishti": {
+     "x": 0.38,
+     "s": 0.72,
+     "expr": "smug",
+     "y": 0.97
+    },
+    "bonny": {
+     "x": 0.62,
+     "s": 0.66,
+     "expr": "happy",
+     "y": 0.98
+    },
+    "baby": {
+     "x": 0.86,
+     "s": 0.72,
+     "expr": "sad",
+     "y": 0.97,
+     "prop": "garland"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Every year, the kids of Shanti Apartments decorated the hall for Saraswati Puja.",
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Every year, it was chaos. This year... it was a war.",
+     "sfx": "sting",
+     "pause": 0.8,
+     "tts": "[neutral]Every year, it was chaos. [mystery]This year... [neutral]it was a war."
+    },
+    {
+     "who": "tublu",
+     "say": "I'm the leader, because I'm the oldest.",
+     "set": {
+      "tublu": {
+       "expr": "grin"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "mishti",
+     "say": "I'm the leader, because I have the best Pinterest board.",
+     "set": {
+      "mishti": {
+       "expr": "smug"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "bonny",
+     "say": "I'm not doing anything unless we use my K-pop playlist.",
+     "set": {
+      "bonny": {
+       "expr": "laugh"
+      }
+     },
+     "sfx": "boing",
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Baby, holding a roll of marigolds, looked like she wanted to leave the planet.",
+     "set": {
+      "baby": {
+       "expr": "wail"
+      }
+     },
+     "pause": 1.0,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "fun",
+   "cam": [
+    [
+     1.05,
+     0.5,
+     0.62
+    ],
+    [
+     1.1,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "neutral",
+     "prop": "laptop"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Baba. I'm quitting Saraswati Puja.",
+     "set": {
+      "baby": {
+       "x": 0.29,
+       "s": 0.95,
+       "expr": "sad",
+       "prop": "garland",
+       "enter": true
+      }
+     },
+     "sfx": "whoosh",
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "You can't quit a goddess, Baby.",
+     "set": {
+      "baba": {
+       "expr": "smug"
+      }
+     },
+     "mood": "disappointed"
+    },
+    {
+     "who": "baby",
+     "say": "I'm quitting the DECORATION. Everyone wants to be the boss.",
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     },
+     "hop": true,
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Tublu wants space. Mishti wants aesthetic beige. Bonny just keeps playing music.",
+     "set": {
+      "baby": {
+       "expr": "confused"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "It's giving NPC energy. All of them.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "And what do you want?",
+     "set": {
+      "baba": {
+       "expr": "think",
+       "prop": null
+      }
+     },
+     "mood": "curious"
+    },
+    {
+     "who": "baby",
+     "say": "Obviously a hot pink theme. But that's not the point.",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "sfx": "boing",
+     "pause": 0.8,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "mystic",
+   "cam": [
+    [
+     1.1,
+     0.5,
+     0.62
+    ],
+    [
+     1.16,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "think",
+     "prop": "garland"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "soft"
+    }
+   },
+   "beats": [
+    {
+     "who": "baba",
+     "say": "Do you want to know the very last thing the Rig Veda says?",
+     "mood": "curious"
+    },
+    {
+     "who": "baby",
+     "say": "The last thing? Like... the final boss level?",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     },
+     "tts": "[curious]The last thing? [small]Like... [tease]the final boss level?"
+    },
+    {
+     "who": "baba",
+     "say": "The very last hymn. Book 10, Hymn 191.",
+     "tts": "The very last hymn. Book ten, hymn one ninety-one.",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "mood": "mystery"
+    },
+    {
+     "who": "baba",
+     "say": "After more than a thousand hymns about gods, fire, dawn and creation...",
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "the Rig Veda ends with this.",
+     "pause": 1.0,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "circle",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.1,
+     0.5,
+     0.52
+    ]
+   ],
+   "cap_y": 260,
+   "beats": [
+    {
+     "who": "baba",
+     "say": "Move together.",
+     "sfx": "gong",
+     "pause": 0.6,
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "Speak together.",
+     "pause": 0.6,
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "Let your minds be in tune.",
+     "pause": 1.0,
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "Just as the gods of old sat together, in harmony, and shared.",
+     "pause": 0.8,
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "Verse 3: let your purpose be the same. Your meeting the same. Your thoughts united.",
+     "pause": 0.8,
+     "tts": "[mystery]Verse 3: let your purpose be the same. [warm]Your meeting the same. Your thoughts united."
+    },
+    {
+     "who": "baba",
+     "say": "Verse 4: let your intentions be one. Let your hearts be one.",
+     "pause": 1.2,
+     "tts": "[mystery]Verse 4: let your intentions be one. [warm]Let your hearts be one."
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "mystic",
+   "cam": [
+    [
+     1.05,
+     0.5,
+     0.62
+    ],
+    [
+     1.12,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "soft",
+     "prop": "garland"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "So the Rig Veda's final message is... teamwork makes the dream work?",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "tts": "[small]So the Rig Veda's final message is... [curious]teamwork makes the dream work?"
+    },
+    {
+     "who": "baba",
+     "say": "Yes. But notice something.",
+     "set": {
+      "baba": {
+       "expr": "think"
+      }
+     },
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "It doesn't say: everyone must do what the oldest says.",
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "It says: speak together. Everyone talks. Everyone listens.",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "tts": "[mystery]It says: speak together. [warm]Everyone talks. Everyone listens."
+    },
+    {
+     "who": "baba",
+     "say": "And you find one shared purpose.",
+     "pause": 0.8,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "But everyone wants a different theme!",
+     "set": {
+      "baby": {
+       "expr": "confused"
+      }
+     },
+     "mood": "excited"
+    },
+    {
+     "who": "baba",
+     "say": "Who is the Puja for?",
+     "set": {
+      "baba": {
+       "expr": "smug"
+      }
+     },
+     "pause": 0.8,
+     "mood": "curious"
+    },
+    {
+     "who": "baby",
+     "say": "Goddess Saraswati. Goddess of learning. Music. Art.",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     },
+     "pause": 0.8,
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "So?",
+     "pause": 1.0,
+     "mood": "curious"
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "fun",
+   "cam": [
+    [
+     1.1,
+     0.5,
+     0.62
+    ],
+    [
+     1.16,
+     0.45,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "surprised",
+     "prop": "garland"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Oh. OH.",
+     "hop": true,
+     "sfx": "twinkle",
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Space for Tublu, because science is learning!",
+     "set": {
+      "baby": {
+       "expr": "happy"
+      }
+     },
+     "mood": "excited"
+    },
+    {
+     "who": "baby",
+     "say": "Beige and flowers for Mishti, because art!",
+     "mood": "excited"
+    },
+    {
+     "who": "baby",
+     "say": "And Bonny's music, because she is literally the goddess of music!",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "mood": "excited"
+    },
+    {
+     "who": "baby",
+     "say": "Baba, everyone's idea is the same idea!",
+     "hop": true,
+     "sfx": "pop",
+     "mood": "excited"
+    },
+    {
+     "who": "baba",
+     "say": "And pink?",
+     "set": {
+      "baba": {
+       "expr": "grin"
+      }
+     },
+     "mood": "curious"
+    },
+    {
+     "who": "baby",
+     "say": "Pink is for the lotus she sits on. Obviously. I'm a genius.",
+     "set": {
+      "baby": {
+       "expr": "smug",
+       "x": 0.29
+      }
+     },
+     "sfx": "whoosh",
+     "pause": 0.8,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "hall_done",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.4
+    ],
+    [
+     1.08,
+     0.5,
+     0.42
+    ]
+   ],
+   "cap_y": 820,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Two hours later. The official inspection.",
+     "sfx": "twinkle",
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Paper planets. Beige drapes. Marigolds. A giant pink lotus.",
+     "pause": 0.8,
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "And on the chart paper, in four different handwritings: Move together. Speak together.",
+     "pause": 1.2,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "hall_done",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.04,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 200,
+   "cast": {
+    "tublu": {
+     "x": 0.14,
+     "s": 0.72,
+     "expr": "happy",
+     "y": 0.97
+    },
+    "mishti": {
+     "x": 0.38,
+     "s": 0.72,
+     "expr": "happy",
+     "y": 0.97
+    },
+    "bonny": {
+     "x": 0.62,
+     "s": 0.66,
+     "expr": "happy",
+     "y": 0.98
+    },
+    "baby": {
+     "x": 0.86,
+     "s": 0.72,
+     "expr": "grin",
+     "y": 0.97
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Well? Rate it.",
+     "sfx": "pop",
+     "tts": "[curious]Well? [neutral]Rate it."
+    },
+    {
+     "who": "narr",
+     "say": "Baba looked around for a long, long moment.",
+     "pause": 1.0,
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "It ate. No crumbs.",
+     "silent": false,
+     "mood": "warm"
+    },
+    {
+     "who": "narr",
+     "say": "The kids screamed.",
+     "set": {
+      "tublu": {
+       "expr": "shock"
+      },
+      "mishti": {
+       "expr": "shock"
+      },
+      "bonny": {
+       "expr": "shock"
+      },
+      "baby": {
+       "expr": "shock"
+      }
+     },
+     "sfx": "scream",
+     "pause": 0.8,
+     "mood": "neutral"
+    },
+    {
+     "who": "ma",
+     "say": "Verse 4 has one more line, you know.",
+     "set": {
+      "ma": {
+       "x": 0.5,
+       "s": 0.82,
+       "y": 0.9,
+       "z": -1,
+       "expr": "smile",
+       "enter": true
+      },
+      "tublu": {
+       "expr": "surprised"
+      },
+      "mishti": {
+       "expr": "surprised"
+      },
+      "bonny": {
+       "expr": "surprised"
+      },
+      "baby": {
+       "expr": "surprised"
+      }
+     },
+     "mood": "mystery"
+    },
+    {
+     "who": "ma",
+     "say": "Let your minds be one... so that you may live happily together.",
+     "set": {
+      "ma": {
+       "expr": "soft"
+      }
+     },
+     "pause": 0.8,
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "So. Together. Who is cleaning up all this glitter?",
+     "set": {
+      "ma": {
+       "expr": "smug"
+      },
+      "baby": {
+       "expr": "wail"
+      },
+      "tublu": {
+       "expr": "sad"
+      },
+      "mishti": {
+       "expr": "sad"
+      },
+      "bonny": {
+       "expr": "sad"
+      }
+     },
+     "sfx": "boing",
+     "pause": 1.2,
+     "tts": "[warm]So. Together. [curious]Who is cleaning up all this glitter?"
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verses",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "RV 10.191.2",
+   "refl": "Rig Veda · Mandala 10 · Sukta 191 · Rik 2 (first half)",
+   "dur": 13,
+   "deva": "सं गच्छध्वं सं वदध्वं\nसं वो मनांसि जानताम्",
+   "iast": "saṃ gacchadhvaṃ saṃ vadadhvaṃ\nsaṃ vo manāṃsi jānatām",
+   "meaning": "Move together. Speak together. Let your minds be in tune."
+  },
+  {
+   "ref": "RV 10.191.2",
+   "refl": "Rig Veda · Mandala 10 · Sukta 191 · Rik 2 (second half)",
+   "dur": 13,
+   "deva": "देवा भागं यथा पूर्वे\nसंजानाना उपासते",
+   "iast": "devā bhāgaṃ yathā pūrve\nsaṃjānānā upāsate",
+   "meaning": "Just as the gods of old, in harmony, sat together to share their portion."
+  },
+  {
+   "ref": "RV 10.191.3",
+   "refl": "Rig Veda · Mandala 10 · Sukta 191 · Rik 3 (first half)",
+   "dur": 13,
+   "deva": "समानो मन्त्रः समितिः समानी\nसमानं मनः सह चित्तमेषाम्",
+   "iast": "samāno mantraḥ samitiḥ samānī\nsamānaṃ manaḥ saha cittam eṣām",
+   "meaning": "Common be your counsel, common your assembly, common your mind, and united your thoughts."
+  },
+  {
+   "ref": "RV 10.191.4",
+   "refl": "Rig Veda · Mandala 10 · Sukta 191 · Rik 4 (first half)",
+   "dur": 13,
+   "deva": "समानी व आकूतिः\nसमाना हृदयानि वः",
+   "iast": "samānī va ākūtiḥ\nsamānā hṛdayāni vaḥ",
+   "meaning": "Let your intentions be one. Let your hearts be one."
+  },
+  {
+   "ref": "RV 10.191.4",
+   "refl": "Rig Veda · Mandala 10 · Sukta 191 · Rik 4 (second half)",
+   "dur": 13,
+   "deva": "समानमस्तु वो मनो\nयथा वः सुसहासति",
+   "iast": "samānam astu vo mano\nyathā vaḥ susahāsati",
+   "meaning": "Let your minds be one, so that you may live happily together."
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "The Rig Veda's last words: move together, speak together.",
+    "Same vibe, same team."
+   ],
+   "dur": 7
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Same purpose test: when your group argues, ask who or what it is for. Look for what everyone's ideas share.",
+    "Speak together: hold a family meeting where everyone gets two minutes, no interrupting."
+   ],
+   "dur": 10
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: Operation Sunrise",
+   "sub": "Same vibe, same team!",
+   "dur": 5,
+   "music": "fun"
+  }
+ ]
+}

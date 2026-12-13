@@ -1,0 +1,681 @@
+{
+ "id": "s2e05",
+ "title": "The Four Floors of a Veda",
+ "shots": [
+  {
+   "bg": "building",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.5
+    ]
+   ],
+   "lead": 1.0,
+   "cap_y": 180,
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby. Season 2: The Origin Files",
+     "tts": "Baba and Baby. Season two: The Origin Files.",
+     "sfx": "twinkle",
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Episode 5: The Four Floors of a Veda",
+     "tts": "Episode five: The four floors of a Veda.",
+     "pause": 1.2,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.55,
+     0.62
+    ],
+    [
+     1.05,
+     0.55,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.22,
+     "s": 0.9,
+     "expr": "sad",
+     "prop": "newspaper"
+    },
+    "baba": {
+     "x": 0.52,
+     "s": 0.95,
+     "expr": "neutral",
+     "prop": "laptop"
+    },
+    "ma": {
+     "x": 0.84,
+     "s": 0.92,
+     "expr": "smug",
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "ma",
+     "say": "Four floors. Every flat gets one Saraswati Puja invitation. No skipping the Ghoshes.",
+     "sfx": "powerup",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "The Ghoshes talk for forty minutes, Ma.",
+     "set": {
+      "baby": {
+       "expr": "wail"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "ma",
+     "say": "Then you will listen for forty minutes. Take Bonny with you.",
+     "set": {
+      "ma": {
+       "expr": "grin"
+      }
+     },
+     "sfx": "boing",
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "Wait. Four floors? Baby, a Veda is also built like a building with four floors.",
+     "set": {
+      "baba": {
+       "expr": "surprised"
+      }
+     },
+     "tts": "[surprised]Wait. [curious]Four floors? [warm]Baby, a Veda is also built like a building with four floors."
+    },
+    {
+     "who": "baby",
+     "say": "Is this a lesson? I have a delivery job.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "tts": "[curious]Is this a lesson? [neutral]I have a delivery job."
+    },
+    {
+     "who": "baba",
+     "say": "It's a lesson AND a delivery job. I'm coming with you.",
+     "tts": "It's a lesson and a delivery job. I'm coming with you.",
+     "set": {
+      "baba": {
+       "expr": "grin"
+      }
+     },
+     "pause": 0.8,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "stairs",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.06,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "bonny": {
+     "x": 0.2,
+     "s": 0.75,
+     "expr": "smile"
+    },
+    "baby": {
+     "x": 0.48,
+     "s": 0.9,
+     "expr": "neutral"
+    },
+    "baba": {
+     "x": 0.78,
+     "s": 0.98,
+     "expr": "soft"
+    }
+   },
+   "beats": [
+    {
+     "who": "baba",
+     "say": "Ground floor. The Samhita. The collection of mantras, the hymns themselves.",
+     "sfx": "gong",
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "When we say Rig Veda 1.1.1, I praise Agni, that's the Samhita. The foundation. Everything else rests on it.",
+     "tts": "When we say Rig Veda one point one point one, I praise Agni, that's the Samhita. The foundation. Everything else rests on it.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "So everything we did in Season 1 was ground floor?",
+     "tts": "So everything we did in season one was ground floor?",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     },
+     "mood": "curious"
+    },
+    {
+     "who": "baba",
+     "say": "All of it. Ground floor.",
+     "pause": 0.4,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Bonny, no lift. We're taking the stairs. It's educational.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "sfx": "boing",
+     "pause": 0.6,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "building",
+   "music": "fun",
+   "cam": [
+    [
+     1.35,
+     0.5,
+     0.55
+    ],
+    [
+     1.4,
+     0.5,
+     0.55
+    ]
+   ],
+   "cap_y": 180,
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "First floor. Mr. Ghosh took the invitation and explained exactly how to fold a paper boat. And why modern boats are not real boats.",
+     "tts": "First floor. Mister Ghosh took the invitation and explained exactly how to fold a paper boat. And why modern boats are not real boats.",
+     "sfx": "whoosh",
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Twenty-two minutes later, they escaped.",
+     "sfx": "boing",
+     "pause": 0.6,
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "First floor. The Brahmanas. Like Mr. Ghosh, they explain HOW to do everything: each ritual, step by step. And while they explain, they tell long stories.",
+     "tts": "First floor. The Brahmanas. Like Mister Ghosh, they explain how to do everything: each ritual, step by step. And while they explain, they tell long stories.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "So the first floor is a user manual with a podcast inside it.",
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "That's rude to Mr. Ghosh. But accurate.",
+     "tts": "That's rude to Mister Ghosh. But accurate.",
+     "pause": 0.8,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "building",
+   "music": "mystic",
+   "cam": [
+    [
+     1.35,
+     0.5,
+     0.42
+    ],
+    [
+     1.4,
+     0.5,
+     0.42
+    ]
+   ],
+   "cap_y": 880,
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Second floor. Very quiet. Old Mrs. Mitra's balcony was so full of plants it looked like a small forest. They sat. Nobody spoke. A sparrow landed on a fern.",
+     "tts": "[neutral]Second floor. Very quiet. [wonder]Old Missus Mitra's balcony was so full of plants it looked like a small forest. [neutral]They sat. Nobody spoke. A sparrow landed on a fern.",
+     "pause": 0.8
+    },
+    {
+     "who": "baba",
+     "say": "The Aranyakas. Aranya means forest. Remember the Lady of the Forest? These are the forest books.",
+     "sfx": "twinkle",
+     "tts": "[warm]The Aranyakas. [wonder]Aranya means forest. [curious]Remember the Lady of the Forest? [wonder]These are the forest books."
+    },
+    {
+     "who": "baba",
+     "say": "They don't just ask how to do the ritual. They ask: what does it mean? What's happening inside you?",
+     "pause": 0.4,
+     "tts": "[warm]They don't just ask how to do the ritual. [curious]They ask: what does it mean? What's happening inside you?"
+    },
+    {
+     "who": "baby",
+     "say": "So it's the thinking floor.",
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "The thinking floor.",
+     "pause": 1.0,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "rooftop_lit",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.06,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "bonny": {
+     "x": 0.2,
+     "s": 0.75,
+     "expr": "surprised"
+    },
+    "baby": {
+     "x": 0.48,
+     "s": 0.9,
+     "expr": "surprised"
+    },
+    "baba": {
+     "x": 0.78,
+     "s": 0.98,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "And then the terrace door. The same rooftop where, a whole season ago, Baby asked who switched on the universe.",
+     "sfx": "whoosh",
+     "pause": 0.6,
+     "tts": "[neutral]And then the terrace door. [wonder]The same rooftop where, a whole season ago, Baby asked who switched on the universe."
+    },
+    {
+     "who": "baba",
+     "say": "The top floor. The Upanishads. The big questions. Who am I? What is real? What was there before everything?",
+     "sfx": "gong",
+     "tts": "[warm]The top floor. The Upanishads. The big questions. [curious]Who am I? [surprised]What is real? [curious]What was there before everything?"
+    },
+    {
+     "who": "baba",
+     "say": "They come at the end of each Veda, so they're also called Vedanta. The end of the Veda. The view from the roof.",
+     "pause": 0.6,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Wait. The hymn about before the beginning, in Season 1...",
+     "tts": "[surprised]Wait. [small]The hymn about before the beginning, in season one...",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "That one is on the ground floor, in the Samhita. But it asks a rooftop question. The big questions start downstairs. By the roof, you're ready to really look at them.",
+     "set": {
+      "baba": {
+       "expr": "soft"
+      }
+     },
+     "mood": "warm"
+    },
+    {
+     "who": "bonny",
+     "say": "Baby. Are there any songs on the roof?",
+     "pause": 0.8,
+     "tts": "[neutral]Baby. [curious]Are there any songs on the roof?"
+    }
+   ]
+  },
+  {
+   "bg": "rooftop_lit",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.55,
+     0.62
+    ],
+    [
+     1.05,
+     0.55,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.22,
+     "s": 0.9,
+     "expr": "confused"
+    },
+    "baba": {
+     "x": 0.52,
+     "s": 0.95,
+     "expr": "smile"
+    },
+    "ma": {
+     "x": 0.84,
+     "s": 0.92,
+     "expr": "surprised",
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "ma",
+     "say": "One more for the Chatterjees on the third floor. Oh! Is this a lesson?",
+     "sfx": "boing",
+     "tts": "[warm]One more for the Chatterjees on the third floor. [excited]Oh! [curious]Is this a lesson?"
+    },
+    {
+     "who": "baby",
+     "say": "The four floors of a Veda. We're on the roof. The Upanishads.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "ma",
+     "say": "Then has he told you about the song you sing every morning at school assembly?",
+     "set": {
+      "ma": {
+       "expr": "smug"
+      }
+     },
+     "mood": "curious"
+    },
+    {
+     "who": "baby",
+     "say": "Asato ma sad gamaya?",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     },
+     "mood": "disappointed"
+    },
+    {
+     "who": "ma",
+     "say": "Lead me from the unreal to the real. From darkness to light. From death to immortality.",
+     "set": {
+      "ma": {
+       "expr": "soft"
+      }
+     },
+     "sfx": "gong",
+     "pause": 0.6,
+     "tts": "[warm]Lead me from the unreal to the real. [wonder]From darkness to light. [warm]From death to immortality."
+    },
+    {
+     "who": "ma",
+     "say": "That's the Brihadaranyaka Upanishad, chapter 1, section 3, verse 28. And it means: the great forest book.",
+     "tts": "That's the Brihadaranyaka Upanishad, chapter one, section three, verse twenty eight. And it means: the great forest book.",
+     "mood": "mystery"
+    },
+    {
+     "who": "ma",
+     "say": "It's an Upanishad and a forest book at the same time. And it's the last part of a huge Brahmana of the White Yajur Veda.",
+     "pause": 0.4,
+     "tts": "[mystery]It's an Upanishad and a forest book at the same time. [warm]And it's the last part of a huge Brahmana of the White Yajur Veda."
+    },
+    {
+     "who": "baby",
+     "say": "So it's on, like, three floors at once?",
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     },
+     "hop": true,
+     "mood": "curious"
+    },
+    {
+     "who": "ma",
+     "say": "It's the staircase. The floors aren't separate buildings. You walk up from one to the next.",
+     "pause": 0.4,
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "Your Ma taught me that one, years ago.",
+     "set": {
+      "baba": {
+       "expr": "think"
+      }
+     },
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "And you taught me the frogs. Fair trade.",
+     "set": {
+      "ma": {
+       "expr": "soft"
+      },
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "sfx": "boing",
+     "pause": 1.0,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "rooftop_lit",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.08,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "bonny": {
+     "x": 0.24,
+     "s": 0.75,
+     "expr": "smile"
+    },
+    "baby": {
+     "x": 0.56,
+     "s": 0.95,
+     "expr": "soft"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "I've been singing a rooftop song every morning since Class 1. And I had no idea I was on the roof.",
+     "tts": "I've been singing a rooftop song every morning since class one. And I had no idea I was on the roof.",
+     "pause": 0.8,
+     "mood": "neutral"
+    },
+    {
+     "who": "bonny",
+     "say": "Can we go down now? My shoes hurt.",
+     "tts": "[curious]Can we go down now? [neutral]My shoes hurt."
+    },
+    {
+     "who": "baby",
+     "say": "Bonny. Your shoes are on the wrong feet.",
+     "set": {
+      "baby": {
+       "expr": "confused"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "bonny",
+     "say": "I know. I'm on the thinking floor.",
+     "set": {
+      "bonny": {
+       "expr": "smug"
+      },
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "sfx": "boing",
+     "pause": 1.4,
+     "mood": "neutral"
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verse",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "BU 1.3.28",
+   "refl": "Brihadaranyaka Upanishad · Chapter 1 · Section 3 · Verse 28 (Ma's)",
+   "dur": 13,
+   "deva": "असतो मा सद्गमय\nतमसो मा ज्योतिर्गमय",
+   "iast": "asato mā sad gamaya\ntamaso mā jyotir gamaya",
+   "meaning": "Lead me from the unreal to the real. Lead me from darkness to light."
+  },
+  {
+   "ref": "BU 1.3.28",
+   "refl": "Brihadaranyaka Upanishad · Chapter 1 · Section 3 · Verse 28",
+   "dur": 11,
+   "deva": "मृत्योर्मामृतं गमय",
+   "iast": "mṛtyor māmṛtaṃ gamaya",
+   "meaning": "Lead me from death to immortality."
+  },
+  {
+   "kind": "text",
+   "kicker": "The four floors",
+   "lines": [
+    "Samhita: the hymns and mantras.",
+    "Brahmana: how to do the rituals, with stories.",
+    "Aranyaka: the forest books, on inner meaning.",
+    "Upanishad (Vedanta): the big questions."
+   ],
+   "dur": 11
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "A Veda is a building with four floors, and you climb it by the stairs.",
+    "The big questions start downstairs. You see them best from the roof."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Map your building: which room is the foundation? The thinking floor? The roof?",
+    "Assembly secret: where does your school's morning song come from?",
+    "Darkness to light: what confusing thing became clear to you this year?"
+   ],
+   "dur": 12
+  },
+  {
+   "kind": "text",
+   "kicker": "Sources",
+   "lines": [
+    "Brihadaranyaka Upanishad 1.3.28 (Shukla Yajur Veda).",
+    "Callbacks: Rig Veda 1.1.1 and 10.129."
+   ],
+   "dur": 7
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: Mandala, Sukta, Rik",
+   "sub": "Season 2 · The Origin Files",
+   "dur": 5,
+   "music": "fun"
+  }
+ ]
+}

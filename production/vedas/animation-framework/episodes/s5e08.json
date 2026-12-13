@@ -1,0 +1,973 @@
+{
+ "id": "s5e08",
+ "title": "Da Da Da",
+ "shots": [
+  {
+   "bg": "s5e08_storm",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.06,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 1.0,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby. Season 5: The Action Manual",
+     "tts": "Baba and Baby. Season 5: The Action Manual",
+     "mood": "neutral",
+     "sfx": "twinkle",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "Episode 8: Da Da Da",
+     "tts": "Episode eight: Da, Da, Da.",
+     "mood": "wonder",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "s5e08_storm",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {},
+   "beats": [
+    {
+     "who": "narr",
+     "say": "At five forty in the afternoon, the sky over Kolkata went the colour of a bruise.",
+     "mood": "mystery"
+    },
+    {
+     "who": "narr",
+     "say": "The April storm. Kalbaishakhi. Baby ran up to the roof to rescue her plants.",
+     "mood": "excited",
+     "set": {
+      "baby": {
+       "x": 0.5,
+       "s": 1.15,
+       "expr": "scared",
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "The wind came like a train. Somebody's bedsheet flew past like a ghost.",
+     "mood": "excited",
+     "sfx": "whoosh"
+    },
+    {
+     "who": "narr",
+     "say": "Then, the first crack of thunder.",
+     "mood": "whisper",
+     "sfx": "s5e08_crack",
+     "sfx_at": 0.6,
+     "pause": 1.6,
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Nope. Nope. Nope.",
+     "tts": "[shocked]Nope. Nope. [wail]Nope!",
+     "hop": true
+    },
+    {
+     "who": "narr",
+     "say": "She dropped the tulsi pot and ran back down with only the chilli plant.",
+     "mood": "laugh",
+     "sfx": "boing",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s5e08_stairs",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "mishti": {
+     "x": 0.27,
+     "s": 0.8,
+     "expr": "shock",
+     "y": 0.92
+    },
+    "bonny": {
+     "x": 0.73,
+     "s": 0.8,
+     "expr": "shock",
+     "y": 0.92
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Halfway down the stairs, the lights went out.",
+     "mood": "whisper",
+     "sfx": "powerdown",
+     "pause": 0.6
+    },
+    {
+     "who": "mishti",
+     "say": "Power cut!",
+     "mood": "shocked"
+    },
+    {
+     "who": "bonny",
+     "say": "The lift! Someone's stuck in the lift!",
+     "mood": "shocked",
+     "hop": true
+    },
+    {
+     "who": "narr",
+     "say": "It was Haru-da, the liftman, stuck between two floors.",
+     "mood": "disappointed",
+     "pause": 0.6
+    },
+    {
+     "who": "narr",
+     "say": "Soon half the building was sitting on the stairs. The Ghosh twins brought biscuits.",
+     "mood": "warm"
+    },
+    {
+     "who": "narr",
+     "say": "Mrs Chakraborty, who was eighty-one, sat on the bottom step in her shawl, looking very small.",
+     "mood": "sad",
+     "set": {
+      "s5e08_chakra": {
+       "x": 0.5,
+       "s": 0.82,
+       "expr": "sad",
+       "y": 0.94,
+       "z": -1,
+       "enter": true
+      }
+     },
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "bg": "s5e08_stairs",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "tublu": {
+     "x": 0.27,
+     "s": 0.85,
+     "expr": "wail",
+     "y": 0.92
+    },
+    "bonny": {
+     "x": 0.73,
+     "s": 0.82,
+     "expr": "confused",
+     "y": 0.92
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "And Tublu, who was seven, was having the tantrum of the century.",
+     "mood": "tease",
+     "sfx": "sting"
+    },
+    {
+     "who": "tublu",
+     "say": "My game was SAVING! It was at ninety-nine percent! The WiFi DIED! I'm going to lose EVERYTHING!",
+     "tts": "[whine]My game was saving! [upset]It was at ninety-nine percent! [wail]The WiFi died! I'm going to lose everything!",
+     "set": {
+      "tublu": {
+       "expr": "wail"
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "He kicked the step. He threw his slipper. It hit Bonny.",
+     "mood": "laugh",
+     "sfx": "boing",
+     "set": {
+      "bonny": {
+       "expr": "shock"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Bro. Lock in.",
+     "tts": "[tease]Bro. [sure]Lock in.",
+     "set": {
+      "baby": {
+       "x": 0.5,
+       "s": 0.9,
+       "expr": "smug",
+       "y": 0.94,
+       "z": 1,
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "Then the thunder came again, long and low. The window rattled.",
+     "mood": "mystery",
+     "sfx": "s5e08_thunder",
+     "pause": 1.4
+    },
+    {
+     "who": "narr",
+     "say": "Da... da... da...",
+     "tts": "[whisper]Da... da... da...",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s5e08_stairs",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "think"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile",
+     "prop": "torch"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Did you hear that? It sounded like it was saying something.",
+     "tts": "[surprised]Did you hear that? [curious]It sounded like it was saying something."
+    },
+    {
+     "who": "baba",
+     "say": "It was. It's been saying the same thing for about three thousand years.",
+     "mood": "mystery",
+     "set": {
+      "baba": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Remember Yajnavalkya? The sage who walked off with King Janaka's thousand cows?",
+     "mood": "tease"
+    },
+    {
+     "who": "baby",
+     "say": "The cow prize guy. Obviously.",
+     "mood": "proud",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "He's the star of the Brihadaranyaka Upanishad, from the White Yajur Veda. And near the end, there's a very short story.",
+     "mood": "warm",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s5e08_prajapati",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.48
+    ],
+    [
+     1.08,
+     0.5,
+     0.55
+    ]
+   ],
+   "beats": [
+    {
+     "who": "baba",
+     "say": "Prajapati, the father of all creatures, had three kinds of children. The gods. The humans. And the asuras, the demons.",
+     "mood": "mystery",
+     "sfx": "gong"
+    },
+    {
+     "who": "baba",
+     "say": "All three studied with him. At the end, they said: please, teach us something.",
+     "mood": "warm"
+    },
+    {
+     "who": "rohan",
+     "say": "Like a final exam.",
+     "mood": "curious"
+    },
+    {
+     "who": "baba",
+     "say": "First the gods came. And Prajapati said just one syllable. Da. Then he asked: did you understand?",
+     "tts": "[mystery]First the gods came. And Prajapati said just one syllable. [whisper]Da. [curious]Then he asked: did you understand?",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "baby",
+     "say": "That's it? Da? That's like replying k to a really long message.",
+     "tts": "[surprised]That's it? Da? [tease]That's like replying kay to a really long message.",
+     "sfx": "pop"
+    },
+    {
+     "who": "baba",
+     "say": "The gods said: we understood. You told us damyata. Control yourselves. The gods had everything, and never stopped.",
+     "tts": "[sure]The gods said: we understood. You told us damyata. [mystery]Control yourselves. [warm]The gods had everything, and never stopped.",
+     "pause": 0.6
+    },
+    {
+     "who": "narr",
+     "say": "Tublu looked at his slipper.",
+     "mood": "tease",
+     "pause": 0.8
+    },
+    {
+     "who": "baba",
+     "say": "Then the humans came. Da. And they heard datta. Give. Because humans are always holding on to things. Mine, mine, mine.",
+     "tts": "[warm]Then the humans came. [whisper]Da. [mystery]And they heard datta. Give. [tease]Because humans are always holding on to things. Mine, mine, mine."
+    },
+    {
+     "who": "bonny",
+     "say": "And the demons?",
+     "mood": "curious"
+    },
+    {
+     "who": "baba",
+     "say": "The asuras came last. Da. And they heard dayadhvam. Be kind. Because the asuras were cruel.",
+     "tts": "[mystery]The asuras came last. [whisper]Da. [mystery]And they heard dayadhvam. Be kind. [sad]Because the asuras were cruel."
+    },
+    {
+     "who": "baba",
+     "say": "And each time, Prajapati said: Om. Yes. You have understood.",
+     "mood": "warm",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s5e08_three",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.06,
+     0.5,
+     0.56
+    ]
+   ],
+   "beats": [
+    {
+     "who": "baby",
+     "say": "One syllable. Three answers.",
+     "mood": "wonder"
+    },
+    {
+     "who": "baba",
+     "say": "Each one heard exactly what they needed. And the thunder still repeats it.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baba",
+     "say": "Da, da, da. Control yourselves. Give. Be kind.",
+     "tts": "[whisper]Da, da, da. [mystery]Control yourselves. Give. Be kind.",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "Right on cue, the thunder rolled again.",
+     "mood": "excited",
+     "sfx": "s5e08_crack",
+     "sfx_at": 0.4,
+     "pause": 1.4
+    },
+    {
+     "who": "twins",
+     "say": "Aaaah! The biscuits!",
+     "tts": "[wail]Aaaah! [upset]The biscuits!",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s5e08_stairs",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {},
+   "beats": [
+    {
+     "who": "narr",
+     "say": "From the lift shaft, very faintly, Haru-da called for help.",
+     "mood": "mystery"
+    },
+    {
+     "who": "dutta",
+     "say": "The manual crank is in the machine room. I need two people and a torch.",
+     "mood": "sure",
+     "set": {
+      "dutta": {
+       "x": 0.73,
+       "s": 0.9,
+       "expr": "neutral",
+       "prop": "lantern",
+       "y": 0.92,
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "Baba went. Rohan's father went. Mishti's dad brought his tool bag. Somebody's mother made tea.",
+     "mood": "excited"
+    },
+    {
+     "who": "narr",
+     "say": "Twenty minutes later, the doors opened, and Haru-da stepped out, sweaty and grinning.",
+     "mood": "excited",
+     "sfx": "twinkle",
+     "set": {
+      "haru": {
+       "x": 0.27,
+       "s": 0.92,
+       "expr": "happy",
+       "y": 0.92,
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "Everyone clapped.",
+     "mood": "laugh",
+     "pause": 0.6
+    },
+    {
+     "who": "baby",
+     "say": "Datta. Give. Everybody gave something.",
+     "tts": "[whisper]Datta. [wonder]Give. Everybody gave something.",
+     "set": {
+      "baby": {
+       "x": 0.5,
+       "s": 0.82,
+       "expr": "happy",
+       "y": 0.95,
+       "z": 1,
+       "enter": true
+      }
+     },
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s5e08_stairs",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "tublu": {
+     "x": 0.27,
+     "s": 0.85,
+     "expr": "sad",
+     "y": 0.92
+    },
+    "bonny": {
+     "x": 0.73,
+     "s": 0.82,
+     "expr": "neutral",
+     "y": 0.92
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Meanwhile, Tublu had gone very quiet. He picked up his slipper.",
+     "mood": "warm"
+    },
+    {
+     "who": "tublu",
+     "say": "Sorry I threw my slipper, Bonny. The game can restart. It's fine.",
+     "tts": "[small]Sorry I threw my slipper, Bonny. [sure]The game can restart. It's fine."
+    },
+    {
+     "who": "bonny",
+     "say": "Okay. Biscuit?",
+     "mood": "warm",
+     "set": {
+      "bonny": {
+       "expr": "smile"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Damyata. Control yourself. He actually did it.",
+     "tts": "[whisper]Damyata. Control yourself. [surprised]He actually did it.",
+     "set": {
+      "baby": {
+       "x": 0.5,
+       "s": 0.9,
+       "expr": "surprised",
+       "y": 0.95,
+       "z": 1,
+       "enter": true
+      }
+     },
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s5e08_stairs",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "s5e08_chakra": {
+     "x": 0.73,
+     "s": 0.95,
+     "expr": "sad"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "And Baby noticed Mrs Chakraborty, shivering on the bottom step. Nobody had spoken to her in half an hour.",
+     "mood": "sad"
+    },
+    {
+     "who": "narr",
+     "say": "Baby sat down next to her, and gave her the last two biscuits.",
+     "mood": "warm",
+     "set": {
+      "baby": {
+       "x": 0.29,
+       "s": 0.95,
+       "expr": "soft",
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Mrs Chakraborty, what's the biggest storm you remember?",
+     "mood": "curious"
+    },
+    {
+     "who": "narr",
+     "say": "Mrs Chakraborty told her about the cyclone of her childhood, when her father carried her to school on his shoulders through the flood.",
+     "mood": "wonder",
+     "set": {
+      "s5e08_chakra": {
+       "expr": "smile"
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "It was a very good story. Baby asked four follow-up questions.",
+     "mood": "laugh",
+     "set": {
+      "baby": {
+       "expr": "happy"
+      }
+     },
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "kitchen",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "think"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "At eight fifteen, the power came back. Tublu's game had, in fact, saved.",
+     "mood": "laugh",
+     "sfx": "powerup"
+    },
+    {
+     "who": "ma",
+     "say": "I heard you all on the stairs. Do you know the last line of that story? Your Grandpa loved it.",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "x": 0.73,
+       "s": 0.95,
+       "expr": "smile",
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "After the thunder, the verse says: therefore, learn these three. Self-control. Giving. Kindness.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baby",
+     "say": "Damam, danam, dayam. For everybody. Not just gods, or humans, or demons.",
+     "tts": "[wonder]Damam, danam, dayam. [sure]For everybody. Not just gods, or humans, or demons."
+    },
+    {
+     "who": "ma",
+     "say": "Because every one of us is a bit of all three.",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "expr": "soft"
+      }
+     },
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "kitchen",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "think"
+    }
+   },
+   "beats": [
+    {
+     "who": "ma",
+     "say": "And a lovely thing: a hundred years ago, the poet T. S. Eliot ended one of the most famous English poems with these words.",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "x": 0.73,
+       "s": 0.95,
+       "expr": "smile",
+       "prop": "s5e08_poem",
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Datta. Dayadhvam. Damyata. Shantih, shantih, shantih.",
+     "tts": "[wonder]Datta. Dayadhvam. Damyata. [whisper]Shantih, shantih, shantih.",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Peace, peace, peace. From the Kolkata thunder to an English poem.",
+     "mood": "proud"
+    },
+    {
+     "who": "ma",
+     "say": "Well. From Prajapati's thunder. But yes.",
+     "tts": "[tease]Well. From Prajapati's thunder. [laugh]But yes.",
+     "set": {
+      "ma": {
+       "expr": "laugh"
+      }
+     },
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "bedroom",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 1.15,
+     "expr": "smile",
+     "prop": "s5e08_manual"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "That night, Baby opened THE ACTION MANUAL and wrote:",
+     "mood": "warm",
+     "sfx": "pop"
+    },
+    {
+     "who": "baby",
+     "say": "Rule eight. When the thunder says da, check which one you need. Control yourself. Give. Be kind. Probably all three.",
+     "tts": "[proud]Rule eight. [mystery]When the thunder says da, check which one you need. [sure]Control yourself. Give. Be kind. [tease]Probably all three.",
+     "pause": 1.0
+    },
+    {
+     "who": "narr",
+     "say": "From the street below came the sound of Bhulu, barking at the dripping trees.",
+     "mood": "warm",
+     "pause": 0.6
+    },
+    {
+     "who": "narr",
+     "say": "Then, suddenly, it stopped.",
+     "mood": "whisper",
+     "set": {
+      "baby": {
+       "expr": "confused"
+      }
+     },
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "s5e08_gate",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.1,
+     0.3,
+     0.6
+    ]
+   ],
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "The next morning, Bhulu's food bowl by the gate was still full.",
+     "mood": "sad",
+     "pause": 1.6
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verse",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "BU 5.2.1",
+   "refl": "Brihadaranyaka Upanishad 5.2.1",
+   "dur": 13,
+   "deva": "तेभ्यो हैतदक्षरमुवाच\nद इति",
+   "iast": "tebhyo haitad akṣaram uvāca\nda iti",
+   "meaning": "To them (the gods) he said the syllable: \"Da\"."
+  },
+  {
+   "ref": "BU 5.2.3",
+   "refl": "Brihadaranyaka Upanishad 5.2.3",
+   "dur": 13,
+   "deva": "तदेतदेवैषा दैवी वागनुवदति\nस्तनयित्नुर्द द द इति",
+   "iast": "tad etad evaiṣā daivī vāg anuvadati\nstanayitnur da da da iti",
+   "meaning": "The divine voice, the thunder, repeats it: \"Da, Da, Da\"."
+  },
+  {
+   "ref": "BU 5.2.3",
+   "refl": "Brihadaranyaka Upanishad 5.2.3",
+   "dur": 13,
+   "deva": "दाम्यत दत्त दयध्वमिति",
+   "iast": "dāmyata datta dayadhvam iti",
+   "meaning": "Control yourselves. Give. Be kind."
+  },
+  {
+   "ref": "BU 5.2.3",
+   "refl": "Brihadaranyaka Upanishad 5.2.3 · Ma's line",
+   "dur": 13,
+   "deva": "तदेतत्त्रयं शिक्षेद्\nदमं दानं दयामिति",
+   "iast": "tad etat trayaṃ śikṣed\ndamaṃ dānaṃ dayām iti",
+   "meaning": "So learn these three: self-control, giving, kindness."
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "The thunder says only \"Da\".",
+    "Everyone hears what they need: control yourself, give, be kind. Listen for yours."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Next storm, at every thunderclap, say which Da you need today.",
+    "Make a chart: Control, Give, Kind. Add one thing a day.",
+    "Ask the oldest person you know about their biggest storm. Ask four follow-up questions."
+   ],
+   "dur": 12
+  },
+  {
+   "kind": "text",
+   "kicker": "Sources",
+   "lines": [
+    "Brihadaranyaka Upanishad 5.2.1-3 (White Yajur Veda). T. S. Eliot, The Waste Land (1922), last lines.",
+    "Callbacks: The Cow Prize Debate (S5 Ep 7), Lead Me From Fake to Real (S5 Ep 6)."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: The Boy Who Argued With Death",
+   "sub": "Season 5 · Ep 9 · Finale",
+   "dur": 6,
+   "music": "fun"
+  }
+ ]
+}

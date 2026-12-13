@@ -1,0 +1,754 @@
+{
+ "id": "ep08",
+ "title": "Who's Out There?",
+ "shots": [
+  {
+   "bg": "camp",
+   "music": "mystic",
+   "cam": [
+    [
+     1.2,
+     0.5,
+     0.35
+    ],
+    [
+     1.05,
+     0.5,
+     0.4
+    ]
+   ],
+   "lead": 1.0,
+   "cap_y": 300,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby",
+     "sfx": "twinkle",
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Episode 8: Who's Out There?",
+     "pause": 1.2,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "camp",
+   "music": "mystic",
+   "cam": [
+    [
+     1.25,
+     0.22,
+     0.5
+    ],
+    [
+     1.3,
+     0.22,
+     0.5
+    ]
+   ],
+   "cap_y": 200,
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "The Sundarbans eco-camp had three rules, painted on a wooden board.",
+     "pause": 0.6,
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "One. Stay inside the fence after dark. Two. No loud music.",
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Three. Respect the forest. It was here first.",
+     "sfx": "gong",
+     "pause": 0.8,
+     "tts": "[neutral]Three. [wonder]Respect the forest. [neutral]It was here first."
+    },
+    {
+     "who": "baby",
+     "say": "Rule three is lowkey threatening.",
+     "pause": 1.0,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "camp",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.05,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.3,
+     "s": 0.95,
+     "expr": "neutral",
+     "prop": "torch"
+    },
+    "baba": {
+     "x": 0.7,
+     "s": 1.0,
+     "expr": "soft"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "First night. Ma was asleep in the hut. Baba and Baby sat on the bamboo porch, looking at the forest across the creek.",
+     "pause": 0.6,
+     "tts": "[neutral]First night. Ma was asleep in the hut. [wonder]Baba and Baby sat on the bamboo porch, looking at the forest across the creek."
+    },
+    {
+     "who": "narr",
+     "say": "In the day, it was full of crabs waving their claws like tiny DJs. Now it was just... black. A big, breathing black.",
+     "tts": "[neutral]In the day, it was full of crabs waving their claws like tiny D Jays. [mystery]Now it was just... [neutral]black. A big, breathing black.",
+     "pause": 1.0
+    },
+    {
+     "who": "narr",
+     "say": "Krrrrr. Krrrrr. Krrrrr.",
+     "tts": "Krrr. Krrr. Krrr.",
+     "sfx": "whoosh",
+     "set": {
+      "baby": {
+       "expr": "scared"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "What was that.",
+     "mood": "surprised"
+    },
+    {
+     "who": "narr",
+     "say": "Tok. Tok. Tok.",
+     "tts": "Tock. Tock. Tock.",
+     "sfx": "boing",
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "BABA. WHAT WAS THAT.",
+     "tts": "[excited]Baba! [surprised]What was that!",
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     },
+     "hop": true
+    },
+    {
+     "who": "narr",
+     "say": "Far away, something went hoooo. Then something splashed.",
+     "tts": "Far away, something went hooo. Then something splashed.",
+     "pause": 0.6,
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Okay, I'm officially cooked. There's a tiger. There's definitely a tiger.",
+     "set": {
+      "baby": {
+       "expr": "wail"
+      }
+     },
+     "tts": "[disappointed]Okay, I'm officially cooked. [neutral]There's a tiger. There's definitely a tiger."
+    },
+    {
+     "who": "baby",
+     "say": "Tell Ma I loved her and she can have my Stanley cup.",
+     "sfx": "boing",
+     "pause": 1.0,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "camp",
+   "music": "mystic",
+   "cam": [
+    [
+     1.05,
+     0.5,
+     0.62
+    ],
+    [
+     1.1,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.3,
+     "s": 0.95,
+     "expr": "scared",
+     "prop": "torch"
+    },
+    "baba": {
+     "x": 0.7,
+     "s": 1.0,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "baba",
+     "say": "Baby, a poet in the Rig Veda wrote about exactly this feeling. Sitting at the edge of a dark forest, hearing sounds, getting the chills.",
+     "tts": "[warm]Baby, a poet in the Rig Veda wrote about exactly this feeling. [wonder]Sitting at the edge of a dark forest, hearing sounds, getting the chills."
+    },
+    {
+     "who": "baby",
+     "say": "There's a Rig Veda episode for THIS?",
+     "tts": "There's a Rig Veda episode for this?",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     },
+     "mood": "curious"
+    },
+    {
+     "who": "baba",
+     "say": "Book 10, Hymn 146. A hymn to Aranyani, the Lady of the Forest.",
+     "tts": "Book ten, hymn one forty six. A hymn to Aranyani, the Lady of the Forest.",
+     "sfx": "gong",
+     "pause": 0.4,
+     "mood": "mystery"
+    },
+    {
+     "who": "baba",
+     "say": "The poet calls out: Lady of the Forest, you who vanish into the distance, why don't you ask the way to the village? Aren't you afraid?",
+     "set": {
+      "baba": {
+       "expr": "soft"
+      }
+     },
+     "tts": "[mystery]The poet calls out: Lady of the Forest, you who vanish into the distance, why don't you ask the way to the village? [curious]Aren't you afraid?"
+    },
+    {
+     "who": "baby",
+     "say": "She should be. I would be.",
+     "set": {
+      "baby": {
+       "expr": "sad"
+      }
+     },
+     "pause": 0.6,
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "But listen. The poet doesn't run away. He listens.",
+     "pause": 0.4,
+     "tts": "[warm]But listen. [mystery]The poet doesn't run away. [warm]He listens."
+    },
+    {
+     "who": "baba",
+     "say": "In verse 2, the crickets call and answer each other. He says it's like the forest lady moving along with little tinkling bells.",
+     "tts": "[mystery]In verse two, the crickets call and answer each other. [wonder]He says it's like the forest lady moving along with little tinkling bells.",
+     "sfx": "twinkle",
+     "pause": 0.8
+    },
+    {
+     "who": "narr",
+     "say": "Krrrrr. Krrrrr. Went the forest.",
+     "tts": "[neutral]Krrr. Krrr. [wonder]Went the forest."
+    },
+    {
+     "who": "baby",
+     "say": "Wait. Is that... just crickets?",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     },
+     "pause": 0.8,
+     "tts": "[surprised]Wait. [small]Is that... [curious]just crickets?"
+    }
+   ]
+  },
+  {
+   "bg": "camp",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.06,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.3,
+     "s": 0.95,
+     "expr": "grin",
+     "prop": "phone_rec"
+    },
+    "baba": {
+     "x": 0.7,
+     "s": 1.0,
+     "expr": "grin"
+    }
+   },
+   "beats": [
+    {
+     "who": "baba",
+     "say": "New mission. We're sound detectives. Every noise gets identified. No guessing tiger.",
+     "sfx": "powerup",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Case file one. Krrrrr. Suspect: crickets.",
+     "tts": "Case file one. Krrr. Suspect: crickets.",
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "Confirmed. Hundreds of them. Maybe thousands.",
+     "pause": 0.4,
+     "tts": "[warm]Confirmed. Hundreds of them. [thinking]Maybe thousands."
+    },
+    {
+     "who": "baby",
+     "say": "Case file two. Tok, tok, tok.",
+     "tts": "Case file two. Tock, tock, tock.",
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "See that lantern? A fisherman, knocking his oar on the side of his boat.",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "tts": "[curious]See that lantern? [warm]A fisherman, knocking his oar on the side of his boat."
+    },
+    {
+     "who": "baba",
+     "say": "The poet heard that too. In verse 4, someone calls a cow, someone cuts wood, and the person in the forest at evening thinks: somebody screamed!",
+     "tts": "The poet heard that too. In verse four, someone calls a cow, someone cuts wood, and the person in the forest at evening thinks: somebody screamed!",
+     "pause": 0.6,
+     "mood": "mystery"
+    },
+    {
+     "who": "baby",
+     "say": "The poet got scared of a guy cutting wood? Okay, that's very relatable.",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "sfx": "boing",
+     "pause": 0.6,
+     "tts": "[curious]The poet got scared of a guy cutting wood? [neutral]Okay, that's very relatable."
+    },
+    {
+     "who": "narr",
+     "say": "Hoooo.",
+     "tts": "Hooo.",
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Case file three.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "An owl. A spotted owlet, probably. They're tiny.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Tiny? It sounds like a whole villain.",
+     "set": {
+      "baby": {
+       "expr": "confused"
+      }
+     },
+     "pause": 1.0,
+     "tts": "[curious]Tiny? [neutral]It sounds like a whole villain."
+    }
+   ]
+  },
+  {
+   "bg": "camp",
+   "music": "mystic",
+   "cam": [
+    [
+     1.06,
+     0.5,
+     0.62
+    ],
+    [
+     1.0,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.3,
+     "s": 0.95,
+     "expr": "think"
+    },
+    "baba": {
+     "x": 0.7,
+     "s": 1.0,
+     "expr": "soft"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "They listened for a long time. The forest didn't sound like a horror movie anymore. It sounded like a busy city where everybody talked at once.",
+     "pause": 1.0,
+     "tts": "[neutral]They listened for a long time. [wonder]The forest didn't sound like a horror movie anymore. [neutral]It sounded like a busy city where everybody talked at once."
+    },
+    {
+     "who": "baby",
+     "say": "Baba, what about tigers, though? For real.",
+     "tts": "[curious]Baba, what about tigers, though? [neutral]For real."
+    },
+    {
+     "who": "baba",
+     "say": "For real? The Sundarbans has real tigers, and they are dangerous. That's why rule one exists, and we follow it.",
+     "pause": 0.4,
+     "tts": "[curious]For real? [warm]The Sundarbans has real tigers, and they are dangerous. That's why rule one exists, and we follow it."
+    },
+    {
+     "who": "baba",
+     "say": "But verse 5 says: the Lady of the Forest never kills, unless someone comes to attack.",
+     "tts": "But verse five says: the Lady of the Forest never kills, unless someone comes to attack.",
+     "sfx": "gong",
+     "mood": "disappointed"
+    },
+    {
+     "who": "baba",
+     "say": "You eat the sweet fruit, and rest as you like.",
+     "pause": 0.8,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "So the forest isn't evil. It's just... not ours. If we respect it and don't mess with it, it's chill.",
+     "set": {
+      "baby": {
+       "expr": "soft"
+      }
+     },
+     "tts": "[wonder]So the forest isn't evil. [small]It's just... [neutral]not ours. If we respect it and don't mess with it, it's chill."
+    },
+    {
+     "who": "baba",
+     "say": "Exactly. And verse 6 is the best one. The poet calls her the mother of all wild creatures.",
+     "tts": "[warm]Exactly. [mystery]And verse six is the best one. The poet calls her the mother of all wild creatures.",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Sweet-smelling. Full of food, though nobody farms there.",
+     "pause": 1.0,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Mother of wild creatures. So the crabs, the owl, the crickets, the tigers... they're all her kids.",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     },
+     "tts": "[neutral]Mother of wild creatures. [small]So the crabs, the owl, the crickets, the tigers... [neutral]they're all her kids."
+    },
+    {
+     "who": "baba",
+     "say": "And we're the guests.",
+     "set": {
+      "baba": {
+       "expr": "soft"
+      }
+     },
+     "pause": 1.2,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "camp",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.05,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.3,
+     "s": 0.95,
+     "expr": "soft",
+     "prop": "phone_rec"
+    },
+    "baba": {
+     "x": 0.7,
+     "s": 1.0,
+     "expr": "soft"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baby saved her recording. She named it: Aranyani's Playlist. Sundarbans, Night 1.",
+     "tts": "Baby saved her recording. She named it: Aranyani's playlist. Sundarbans, night one.",
+     "sfx": "twinkle",
+     "pause": 0.6,
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Baba? I'm not scared anymore. I'm just... impressed.",
+     "pause": 0.8,
+     "tts": "[curious]Baba? [neutral]I'm not scared anymore. [small]I'm just... [neutral]impressed."
+    },
+    {
+     "who": "narr",
+     "say": "Krrrrr, said the forest. It sounded a lot like applause.",
+     "tts": "[wonder]Krrr, said the forest. [neutral]It sounded a lot like applause.",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "camp",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.55,
+     0.62
+    ],
+    [
+     1.05,
+     0.55,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.22,
+     "s": 0.9,
+     "expr": "soft"
+    },
+    "baba": {
+     "x": 0.52,
+     "s": 0.95,
+     "expr": "soft"
+    },
+    "ma": {
+     "x": 0.84,
+     "s": 0.92,
+     "expr": "sleepy",
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "From the hut came a sleepy voice.",
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "ma",
+     "say": "You two skipped verse 3.",
+     "tts": "You two skipped verse three.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baby",
+     "say": "Ma? You were AWAKE?",
+     "tts": "Ma? You were awake?",
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     },
+     "hop": true,
+     "sfx": "pop",
+     "mood": "curious"
+    },
+    {
+     "who": "ma",
+     "say": "Verse 3. At evening, it seems like cows are grazing out there. Like a house stands in the trees.",
+     "tts": "[mystery]Verse three. [warm]At evening, it seems like cows are grazing out there. Like a house stands in the trees."
+    },
+    {
+     "who": "ma",
+     "say": "Like the forest lady is letting the carts go home.",
+     "pause": 0.4,
+     "mood": "wonder"
+    },
+    {
+     "who": "ma",
+     "say": "The poet heard the forest, and it sounded like a village. Like home.",
+     "pause": 0.6,
+     "tts": "[mystery]The poet heard the forest, and it sounded like a village. [warm]Like home."
+    },
+    {
+     "who": "ma",
+     "say": "Your Baba always forgets that one. Now sleep. Both of you.",
+     "set": {
+      "ma": {
+       "expr": "smug"
+      },
+      "baba": {
+       "expr": "sad"
+      }
+     },
+     "sfx": "boing",
+     "pause": 0.6,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Ma's lowkey the final boss.",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "mood": "tease"
+    },
+    {
+     "who": "baba",
+     "say": "Always has been.",
+     "set": {
+      "baba": {
+       "expr": "grin"
+      }
+     },
+     "pause": 1.2,
+     "mood": "warm"
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verses",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "RV 10.146.3",
+   "refl": "Rig Veda · Mandala 10 · Sukta 146 · Rik 3 (Ma's verse)",
+   "dur": 13,
+   "deva": "उत गाव इवादन्त्युत\nवेश्मेव दृश्यते",
+   "iast": "uta gāva ivādanty uta\nveśmeva dṛśyate",
+   "meaning": "It seems as if cows are grazing there, and a house seems to appear."
+  },
+  {
+   "ref": "RV 10.146.5",
+   "refl": "Rig Veda · Mandala 10 · Sukta 146 · Rik 5 (first half)",
+   "dur": 13,
+   "deva": "न वा अरण्यानिर्हन्त्य्\nअन्यश्चेन्नाभिगच्छति",
+   "iast": "na vā araṇyānir hanty\nanyaś cen nābhigacchati",
+   "meaning": "The Lady of the Forest never kills, unless someone comes to attack."
+  },
+  {
+   "ref": "RV 10.146.6",
+   "refl": "Rig Veda · Mandala 10 · Sukta 146 · Rik 6 (first half)",
+   "dur": 13,
+   "deva": "आञ्जनगन्धिं सुरभिं\nबह्वन्नामकृषीवलाम्",
+   "iast": "āñjanagandhiṃ surabhim\nbahvannām akṛṣīvalām",
+   "meaning": "Fragrant with balm, sweet-smelling, full of food, though no one farms there."
+  },
+  {
+   "ref": "RV 10.146.6",
+   "refl": "Rig Veda · Mandala 10 · Sukta 146 · Rik 6 (second half)",
+   "dur": 13,
+   "deva": "प्राहं मृगाणां मातरम्\nअरण्यानिमशंसिषम्",
+   "iast": "prāham mṛgāṇām mātaram\naraṇyānim aśaṃsiṣam",
+   "meaning": "I have praised the Lady of the Forest, the mother of all wild creatures."
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "Listen before you panic.",
+    "The forest is not ours. We are its guests."
+   ],
+   "dur": 7
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Sound detective: sit outside for 10 minutes after dark. Name every sound you hear.",
+    "Fear check: is the thing that scares you dangerous, or just unknown?",
+    "Wild family: list five creatures of the Sundarbans. Who are Aranyani's kids?"
+   ],
+   "dur": 12
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: The Frog Choir",
+   "sub": "Mother of wild creatures",
+   "dur": 5,
+   "music": "fun"
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baba and Baby admin</title>
+<meta name="claude:search" content="A private production admin page for the Baba and Baby story videos. The first section is voice casting: each character has a card of playable voice samples, labelled with the voice name and settings, with the current pick marked. A second section, Instagram, lists every Vedas episode with its caption and hashtags to edit and a Post to Instagram control that sends the full-quality video to the posting helper.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8ef,#1b1410);--card:light-dark(#ffffff,#271d17);--ink:light-dark(#2a1a10,#f6ead9);--mute:light-dark(#7a6250,#b9a58f);--sf:#e8731c;--sf2:light-dark(#fde3c8,#4a2c16);--line:light-dark(#efdcc6,#3a2b21);--ok:#1f7a5a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--sf);color:#fff;padding:22px 16px 0}
+.w{max-width:1240px;margin:0 auto}
+h1{font:800 clamp(30px,6vw,46px)/1.05 "Baloo 2",sans-serif;margin:0}
+header p{margin:6px 0 14px;opacity:.92;max-width:60ch}
+nav{display:flex;gap:6px;overflow-x:auto}
+nav a{flex:none;color:#fff;text-decoration:none;padding:10px 16px;border-radius:12px 12px 0 0;font-weight:600;min-height:44px}
+nav a[aria-current]{background:var(--bg);color:var(--ink)}
+nav a.soon{opacity:.65}
+main{padding:22px 16px 60px}
+h2{font:800 clamp(26px,4vw,36px)/1.1 "Baloo 2",sans-serif;margin:0 0 6px}
+.lead{color:var(--mute);max-width:70ch;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:16px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.c h3{font:700 24px/1.1 "Baloo 2",sans-serif;margin:0}
+.c .d{color:var(--mute);font-size:14px;margin:2px 0 8px}
+.c q{display:block;font-style:italic;font-size:14px;background:var(--sf2);border-radius:10px;padding:8px 10px;margin-bottom:10px}
+.o{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.o button{width:44px;height:44px;border-radius:50%;border:0;background:var(--sf);color:#fff;font-size:18px;cursor:pointer}
+.o button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.o b{display:block;font-weight:600;font-size:15px;line-height:1.3}
+.o small{color:var(--mute);font-size:13px;overflow-wrap:anywhere}
+.tag{display:inline-block;background:var(--ok);color:#fff;font-size:12px;font-weight:600;border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.num{font-weight:800;color:var(--sf);margin-right:4px}
+.o{grid-template-columns:48px minmax(0,1fr) auto}
+.sel{min-height:40px;padding:6px 12px;border-radius:10px;border:2px solid var(--sf);background:transparent;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.sel[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.sel:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.o.picked{background:var(--sf2);border-radius:10px;padding-inline:6px}
+.st{font-size:13px;color:var(--mute);margin:8px 0 0;min-height:1.3em}
+.st.ok{color:var(--ok);font-weight:600}
+#sum{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 18px;font-size:15px}
+.note{margin-top:22px;color:var(--mute);font-size:14px;max-width:75ch}
+</style>
+<link rel="stylesheet" href="admin-ig.css"></head><body>
+<header><div class="w"><a class="back" href="https://claude.ai/artifact/7pXq1MiUiW5LX5GK6ioovQ">&larr; Back to The Ways of the Wise</a><h1>Baba and Baby admin</h1><p>The admin side of the video site: production tools and Instagram posting. Private to you.</p>
+<nav id="nav"><a href="#voices" aria-current="page">Voice casting</a><a href="#instagram">Instagram</a></nav></div></header>
+<main class="w" id="voices">
+<h2>Voice casting</h2>
+<p class="lead">Tap play to hear each option say a typical line for that character, with emotion. A green "In use" tag marks what the videos use now. Press <b>Select</b> on the option you prefer for each character. Your choice is saved here straight away, and I read your picks from this page to re-render the episodes.</p>
+<p id="sum">Your picks: loading…</p>
+<div class="grid" id="g">Loading voices…</div>
+<p class="note">All voices are free. Kokoro runs offline. edge-tts voices are Microsoft neural voices, and the children's ones are recorded from real children. Pitch is in Hz and pace in percent for edge-tts. For Kokoro, pitch and speed are multipliers.</p>
+</main>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cur=null,curBtn=null;
+const g=document.getElementById('g');
+fetch('cast.json').then(r=>r.json()).then(data=>{
+ g.innerHTML=data.map(c=>`<section class="c" id="v-${esc(c.key)}"><h3>${esc(c.name)}</h3><p class="d">${esc(c.desc)}</p><q>${esc(c.line)}</q>${c.options.map(o=>`<div class="o"><button data-f="${esc(o.file)}" aria-label="Play ${esc(c.name)} option ${o.n}">▶</button><div><b><span class="num">${o.n}</span>${esc(o.label)}${o.current?'<span class="tag">In use</span>':''}</b><small>${esc(o.engine)} · ${esc(o.settings)}</small></div><button class="sel" data-k="${esc(c.key)}" data-n="${o.n}" aria-pressed="false">Select</button></div>`).join('')}<p class="st" id="st-${esc(c.key)}"></p></section>`).join('');
+DATA=data;paint();
+}).catch(()=>{g.textContent='Could not load the voice list.'});
+let DATA=[],picks={},db=null;const sum=document.getElementById('sum');
+function paint(){
+ for(const b of g.querySelectorAll('.sel')){const on=picks[b.dataset.k]==+b.dataset.n;b.setAttribute('aria-pressed',on);b.textContent=on?'✓ Selected':'Select';b.closest('.o').classList.toggle('picked',on)}
+ if(!DATA.length)return;
+ const done=DATA.filter(c=>picks[c.key]);
+ sum.textContent=done.length?`Your picks (${done.length} of ${DATA.length}): `+done.map(c=>`${c.name} ${picks[c.key]}`).join(', '):`No picks yet. Choose one option per character.`;
+}
+const tm=setTimeout(()=>{if(!db)sum.textContent='Saving is not available in this view. Tell me your picks in the chat instead.'},10000);
+(async()=>{
+ try{db=await window.claude?.use?.('db')}catch(e){db=null}
+ if(!db){clearTimeout(tm);sum.textContent='Saving is not available in this view. Tell me your picks in the chat instead.';return}
+ db.collection('picks').onSnapshot(q=>{clearTimeout(tm);picks={};for(const d of q.docs){const v=d.data();if(v&&v.option)picks[d.id]=v.option}paint()},()=>{clearTimeout(tm);sum.textContent='Could not load saved picks.'});
+})();
+g.addEventListener('click',async e=>{
+ const b=e.target.closest('.sel');if(!b)return;
+ const st=document.getElementById('st-'+b.dataset.k);
+ if(!db){st.textContent='Saving is not available here.';return}
+ const k=b.dataset.k,n=+b.dataset.n,c=DATA.find(x=>x.key===k),o=c.options.find(x=>x.n===n);
+ picks[k]=n;paint();st.className='st';st.textContent='Saving…';
+ try{await db.doc('picks/'+k).set({option:n,label:o.label,settings:o.engine+' · '+o.settings,at:new Date().toString()});st.className='st ok';st.textContent=`Saved: option ${n}`}
+ catch(err){st.className='st';st.textContent='Could not save. Please try again.'}
+});
+g.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-f]');if(!b)return;
+ if(curBtn===b&&cur&&!cur.paused){cur.pause();b.textContent='▶';return}
+ if(cur){cur.pause();curBtn.textContent='▶'}
+ cur=new Audio(b.dataset.f);curBtn=b;b.textContent='❚❚';
+ cur.onended=()=>{b.textContent='▶'};
+ cur.play().catch(()=>{b.textContent='▶'});
+});
+}
+</script>
+<main class="w" id="instagram" hidden>
+<h2>Instagram</h2>
+<p class="lead">Post each episode as a Reel on the Vedas Instagram account. The full-quality video is sent from the project files to the helper on your computer, which posts it through Instagram's official API. Posting works when this page is open in the Claude desktop app on that computer.</p>
+<div class="igs" id="igStatus"></div>
+<div class="igbar" role="group" aria-label="Show episodes"><button class="igf" data-f="all" aria-pressed="true">All</button><button class="igf" data-f="todo" aria-pressed="false">Not posted</button><button class="igf" data-f="done" aria-pressed="false">Posted</button><span class="igcount" id="igCount"></span></div>
+<div id="igList"><p class="lead">Loading episodes…</p></div>
+</main>
+<script src="admin-ig.js"></script>
+</body></html>
