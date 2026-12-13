@@ -134,7 +134,7 @@ input:focus{outline:none;border-color:#ffd166}
   <dl class="stats"><div><dt>Episodes watched</dt><dd id="watched">–</dd></div><div><dt>Finished</dt><dd id="finished">–</dd></div><div><dt>Minutes watched</dt><dd id="minutes">–</dd></div><div><dt>Episodes shared</dt><dd id="shared">–</dd></div><div><dt>Member since</dt><dd id="joined">–</dd></div></dl>
   <nav class="tiles" aria-label="Shortcuts">
    <a class="tile" href="library.html"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M20 7v10"/><path d="M8 9.5l4.5 2.5L8 14.5z" fill="currentColor"/></svg></i><span><b>Your library</b><small>History, resume points and episodes shared with you</small></span><span class="ar">&rsaquo;</span></a>
-   <a class="tile adm" id="adm" href="admin.html" hidden><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i><span><b>Admin portal</b><small>Paywall settings for every episode</small></span><span class="ar">&rsaquo;</span></a>
+   <a class="tile adm" id="adm" href="admin.html" hidden><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i><span><b>Admin portal</b><small>Paywall, offers and pilot invites</small></span><span class="ar">&rsaquo;</span></a>
   </nav>
   <button class="out" id="out-b" type="button">Sign out</button>
  </div>
@@ -151,9 +151,9 @@ async function show(){
  if (!a.signed_in) return;
  $('who').textContent = a.email || '';
  profile(a.email || '');
- const m = a.is_member; $('mem').textContent = a.is_admin ? '\u2605 Admin \u00b7 every episode open' : m ? '\u2605 Member' : 'Free account';
+ const m = a.is_member, pilot = !a.is_admin && a.tier_name; $('mem').textContent = a.is_admin ? '\u2605 Admin \u00b7 every episode open' : pilot ? '\u2605 ' + a.tier_name + ' \u00b7 every episode open' : m ? '\u2605 Member' : 'Free account';
  $('mem').className = 'badge' + (a.is_admin ? ' adm' : '');
- const note = m ? (a.member_until ? 'Open until ' + new Date(a.member_until).toLocaleDateString() : '') : 'Memberships open soon';
+ const until = pilot ? a.tier_until : a.member_until, note = m ? (until ? 'Open until ' + new Date(until).toLocaleDateString() : pilot ? 'Thanks for testing with us!' : '') : 'Memberships open soon';
  $('memnote').textContent = note; $('memnote').hidden = !note || a.is_admin;
  $('adm').hidden = !a.is_admin;
  // after signing in: send up any history from before, and record share links opened while signed out
