@@ -4,56 +4,85 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Admin · Paywall</title>
-<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Admin portal · The Ways of the Wise</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Yatra+One&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 <style>
-:root{color-scheme:dark;--bg:#170f19;--ink:#f6eadb;--mute:#c7b3a8;--acc:#f29a2e;--card:#2a1d2c;--lock:#e0566b}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
-main{max-width:860px;margin:auto;padding:28px 16px 110px}
-h1{font:400 clamp(30px,5vw,42px)/1.1 'Yatra One',serif;margin:0 0 6px}
-p.sub{margin:0 0 22px;color:var(--mute)}
-a{color:var(--acc)}
-div.login{display:flex;flex-wrap:wrap;gap:10px;background:var(--card);padding:16px;border-radius:14px}
-input[type=password]{flex:1 1 220px;font:16px Inter,sans-serif;padding:11px 12px;border-radius:10px;border:1.5px solid #5a4558;background:#1d1420;color:var(--ink)}
-button{font:700 15px Inter,sans-serif;padding:11px 16px;border-radius:99px;border:0;background:var(--acc);color:#2b1a1e;cursor:pointer;min-height:44px}
-button.ghost{background:transparent;color:var(--ink);border:1.5px solid #5a4558}
-button:focus-visible,input:focus-visible,label.sw:focus-within{outline:3px solid #fff;outline-offset:2px}
+/* Admin portal: paywall switches, organised by series and season. Summary first, then a filter,
+   then each season as a section you can fold, with season-wide buttons and one row per episode. */
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+main{max-width:860px;margin:auto;padding:18px var(--pad) 30px}
+h1{margin:0;font:800 clamp(28px,7vw,40px)/1.05 'Baloo 2',sans-serif}
+p.sub{margin:4px 0 16px;color:var(--mute);font-size:15px}
 .msg{margin:12px 0;color:var(--mute)}.msg.err{color:#ff9aa8}
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 8px}
-.tools .count{color:var(--mute);margin-left:auto}
-h2{font:400 24px/1.2 'Yatra One',serif;margin:26px 0 10px}
-.row{display:grid;grid-template-columns:44px 1fr auto auto;gap:12px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--card);margin-bottom:8px}
-.row img{width:44px;height:78px;object-fit:cover;border-radius:8px;display:block}
-.row b{display:block;font-weight:600}.row small{color:var(--mute)}
-label.sw{display:grid;justify-items:center;gap:2px;cursor:pointer;font-size:12px;color:var(--mute);min-width:76px}
-label.sw input{position:absolute;opacity:0;pointer-events:none}
-label.sw i{width:46px;height:26px;border-radius:99px;background:#3e2d40;position:relative;transition:background .2s}
-label.sw i::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#f6eadb;transition:left .2s}
-label.sw input:checked + i{background:var(--lock)}label.sw input:checked + i::after{left:23px}
-label.sw em{font-style:normal}label.sw input:checked ~ em{color:#ffb3bf;font-weight:700}
-.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px;background:rgba(23,15,25,.95);border-top:1px solid #3e2d40;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
-.bar span{color:var(--mute)}
-[hidden]{display:none!important}
-@media(max-width:520px){.row{grid-template-columns:40px 1fr;}.row .sws{grid-column:1/-1;display:flex;gap:18px;justify-content:flex-end}}
-@media(prefers-reduced-motion:reduce){label.sw i,label.sw i::after{transition:none}}
+.login{border-radius:20px;padding:16px;background:var(--card)}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sum div{--c:#e0566b;border-radius:18px;padding:12px;background:color-mix(in srgb,var(--c) 20%,var(--card));border:2px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.sum div:nth-child(2){--c:#8e7dff}.sum div:nth-child(3){--c:#22b8a9}
+.sum b{display:block;font:800 28px/1 'Baloo 2',sans-serif}
+.sum small{color:var(--mute);font:600 12.5px/1.25 Inter,sans-serif}
+.tabs{display:flex;gap:8px;margin:18px 0 6px;overflow-x:auto;scrollbar-width:none}
+.tabs button,.filt button{flex:none;border:0;border-radius:99px;padding:10px 16px;background:rgba(255,255,255,.09);color:var(--ink);font:700 14px/1 Inter,sans-serif;cursor:pointer;min-height:42px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.filt{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:10px 0 4px}
+.filt button{padding:8px 13px;min-height:36px;font-size:13px}
+.filt button[aria-pressed=true]{background:#e0566b;color:#fff}
+.filt .sp{flex:1}
+.filt .ghost{background:transparent;border:1.5px solid var(--line)}
+details.sea{margin-top:12px;border-radius:20px;background:var(--card);overflow:hidden}
+details.sea>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer}
+details.sea>summary::-webkit-details-marker{display:none}
+details.sea>summary::after{content:'';margin-left:4px;width:10px;height:10px;border-right:2.5px solid var(--mute);border-bottom:2.5px solid var(--mute);transform:rotate(45deg);transition:transform .2s}
+details.sea[open]>summary::after{transform:rotate(-135deg)}
+summary b{font:800 19px/1.1 'Baloo 2',sans-serif}
+summary small{color:var(--mute);font-size:13px}
+summary .lk{margin-left:auto;padding:4px 10px;border-radius:99px;background:rgba(224,86,107,.18);color:#ffb3bf;font:700 12.5px/1.2 Inter,sans-serif;white-space:nowrap}
+summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
+.bulk{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+.bulk button{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:6px 11px;font:600 12.5px/1 Inter,sans-serif;cursor:pointer;min-height:34px}
+.ep{display:grid;grid-template-columns:40px 1fr;gap:4px 12px;align-items:center;padding:10px 16px;border-top:1px solid rgba(255,255,255,.06)}
+.ep img{grid-row:span 2;width:40px;height:71px;object-fit:cover;border-radius:8px}
+.ep b{font:600 14.5px/1.25 Inter,sans-serif}
+.ep b small{display:block;color:var(--mute);font-weight:500;font-size:12.5px}
+.sws{display:flex;gap:8px;flex-wrap:wrap}
+.tg{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:99px;padding:7px 12px 7px 9px;min-height:36px;background:rgba(47,107,69,.3);color:#c9f0d5;font:700 13px/1 Inter,sans-serif;cursor:pointer}
+.tg::before{content:'';width:9px;height:9px;border-radius:50%;background:#5bd17f}
+.tg[aria-pressed=true]{background:rgba(224,86,107,.25);color:#ffc2cc}
+.tg[aria-pressed=true]::before{background:#e0566b}
+.tg.chg{box-shadow:0 0 0 2px #ffd166}
+@media(min-width:620px){.ep{grid-template-columns:40px 1fr auto}.ep img{grid-row:auto}}
+.note{margin-top:12px;border-radius:20px;padding:16px;background:var(--card);color:var(--mute)}
+.note b{color:var(--ink)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(23,15,25,.96);border-top:1px solid var(--line);display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.bar span{color:var(--mute);font-size:14px}
+.bar.d span{color:#ffd166;font-weight:700}
+.bar button{border:0;border-radius:99px;padding:0 20px;min-height:44px;font:800 16px/1 'Baloo 2',sans-serif;cursor:pointer;background:#ffd166;color:#3a2400}
+.bar button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);font:700 14px Inter,sans-serif}
+.bar button:disabled{opacity:.45;cursor:default}
 </style>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script src="auth.js"></script>
 </head>
 <body>
+<header class="appbar"><a class="back" href="account.html" aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a class="brand" href="index.html" aria-label="The Ways of the Wise, home"><i>W</i><span>The Ways of the Wise</span></a><nav class="toplinks" aria-label="Site"><a href="index.html">Home</a><a href="whisker.html">Whisker</a><a href="vedas.html">Vedas</a><a href="science.html">Science</a><a href="library.html">Library</a></nav><a class="icon" href="account.html" aria-label="Account" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a></header>
 <main>
- <h1>Paywall settings</h1>
- <p class="sub">Choose which episodes need a membership, separately for video and audio. Everything is free unless you switch it on here. <a href="index.html">Back to the site</a></p>
- <div class="login" id="login"><span>Sign in with your admin email on the <a href="account.html">account page</a>, then come back here.</span></div>
+ <h1>Admin portal</h1>
+ <p class="sub">Choose which episodes need a membership, for video and audio separately. Everything is free unless you switch it on.</p>
+ <div class="login" id="login">Sign in with your admin email on the <a href="account.html">account page</a>, then come back here.</div>
  <div class="msg" id="msg" role="status"></div>
  <section id="panel" hidden>
-  <div class="tools"><button type="button" class="ghost" id="allFree">Make everything free</button><span class="count" id="count"></span></div>
-  <div id="list"></div>
+  <div class="sum"><div><b id="nv">0</b><small>videos for members</small></div><div><b id="na">0</b><small>audios for members</small></div><div><b id="nf">0</b><small>episodes fully free</small></div></div>
+  <nav class="tabs" id="tabs" aria-label="Series"><button type="button" data-t="whisker" aria-pressed="true">Whisker</button><button type="button" data-t="vedas" aria-pressed="false">Vedas</button><button type="button" data-t="science" aria-pressed="false">Science</button></nav>
+  <div id="t-whisker">
+   <div class="filt"><button type="button" data-f="all" aria-pressed="true">All episodes</button><button type="button" data-f="locked" aria-pressed="false">Members only</button><span class="sp"></span><button type="button" class="ghost" id="allFree">Make everything free</button></div>
+   <div id="list"></div>
+  </div>
+  <div id="t-vedas" hidden><div class="note"><b>The Way of Vedas</b> · <span id="cv"></span> episodes, all free. Paywall switches for this series need a small database update first. Ask Claude when you want them.</div></div>
+  <div id="t-science" hidden><div class="note"><b>The Ways of Science</b> · <span id="cs"></span> episodes, all free. Paywall switches for this series need a small database update first. Ask Claude when you want them.</div></div>
  </section>
 </main>
-<div class="bar" id="bar" hidden><span id="dirty">No changes</span><button type="button" class="ghost" id="undo">Undo changes</button><button type="button" id="save">Save</button></div>
+<div class="bar" id="bar" hidden><span id="dirty">No changes</span><button type="button" class="ghost" id="undo">Undo</button><button type="button" id="save">Save changes</button></div>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -77,26 +106,35 @@ async function open(){
  EPS = eps.filter(e => e && e.video).sort((a, b) => a.n - b.n); saved = norm(pw); flags = clone(saved);
  $('login').hidden = true; $('panel').hidden = false; $('bar').hidden = false; msg(''); render();
 }
+let FILTER = 'all'; const OPEN = new Set([1]);
 function render(){
  const seasons = [...new Set(EPS.map(e => Math.ceil(e.n / PER)))];
- $('list').innerHTML = seasons.map(s => `<h2>Season ${s}</h2>` + EPS.filter(e => Math.ceil(e.n / PER) === s).map(e => {
-  const f = flags[e.id] || {}, ep = e.n - (s - 1) * PER;
-  const sw = (kind, label) => `<label class="sw"><input type="checkbox" data-id="${esc(e.id)}" data-kind="${kind}" ${f[kind] ? 'checked' : ''} aria-label="${label} of ${esc(e.title)} for members only"><i></i><em>${label}: ${f[kind] ? 'Members' : 'Free'}</em></label>`;
-  return `<div class="row"><img src="${esc(e.poster)}" alt="" loading="lazy"><div><b>${esc(e.title)}</b><small>Episode ${ep} · ${esc(e.len)}</small></div><div class="sws" style="display:contents">${sw('video', 'Video')}${sw('audio', 'Audio')}</div></div>`;
- }).join('')).join('');
+ const tg = (e, kind, label) => { const on = !!(flags[e.id] || {})[kind], was = !!(saved[e.id] || {})[kind];
+  return `<button type="button" class="tg${on !== was ? ' chg' : ''}" data-id="${esc(e.id)}" data-kind="${kind}" aria-pressed="${on}" aria-label="${label} of ${esc(e.title)}: ${on ? 'members only' : 'free'}">${label}: ${on ? 'Members' : 'Free'}</button>`; };
+ $('list').innerHTML = seasons.map(s => {
+  const eps = EPS.filter(e => Math.ceil(e.n / PER) === s), lk = eps.filter(e => (flags[e.id] || {}).video || (flags[e.id] || {}).audio).length;
+  const shown = FILTER === 'locked' ? eps.filter(e => (flags[e.id] || {}).video || (flags[e.id] || {}).audio) : eps;
+  if (FILTER === 'locked' && !shown.length) return '';
+  return `<details class="sea" data-s="${s}"${OPEN.has(s) || FILTER === 'locked' ? ' open' : ''}><summary><span><b>Season ${s}</b><br><small>${eps.length} episodes</small></span><span class="lk${lk ? '' : ' zero'}">${lk ? lk + ' for members' : 'All free'}</span></summary>
+   <div class="bulk"><button type="button" data-bulk="video" data-s="${s}">Members: all videos</button><button type="button" data-bulk="audio" data-s="${s}">Members: all audio</button><button type="button" data-bulk="free" data-s="${s}">Season free</button></div>`
+   + shown.map(e => `<div class="ep"><img src="${esc(e.poster)}" alt="" loading="lazy"><b>${esc(e.title)}<small>Episode ${e.n - (s - 1) * PER} · ${esc(e.len)}</small></b><div class="sws">${tg(e, 'video', 'Video')}${tg(e, 'audio', 'Audio')}</div></div>`).join('') + '</details>';
+ }).join('') || '<div class="note">No episodes are for members right now. Everything is free.</div>';
  status();
 }
 function status(){
- const n = Object.values(norm(flags)), v = n.filter(x => x.video).length, a = n.filter(x => x.audio).length;
- $('count').textContent = `Members only: ${v} video, ${a} audio. All others free.`;
- const d = !same(flags, saved); $('dirty').textContent = d ? 'Unsaved changes' : 'No changes'; $('save').disabled = !d; $('undo').disabled = !d;
+ const n = norm(flags), vals = Object.values(n);
+ $('nv').textContent = vals.filter(x => x.video).length; $('na').textContent = vals.filter(x => x.audio).length; $('nf').textContent = EPS.length - vals.length;
+ const d = !same(flags, saved); $('bar').classList.toggle('d', d); $('dirty').textContent = d ? 'Unsaved changes' : 'No changes'; $('save').disabled = !d; $('undo').disabled = !d;
 }
-$('list').addEventListener('change', ev => {
- const c = ev.target.closest('input[data-id]'); if (!c) return;
- const f = flags[c.dataset.id] = flags[c.dataset.id] || {}; f[c.dataset.kind] = c.checked;
- c.parentElement.querySelector('em').textContent = (c.dataset.kind === 'video' ? 'Video' : 'Audio') + ': ' + (c.checked ? 'Members' : 'Free');
- status();
+$('list').addEventListener('toggle', ev => { const d = ev.target.closest('details.sea'); if (d && FILTER === 'all') d.open ? OPEN.add(+d.dataset.s) : OPEN.delete(+d.dataset.s); }, true);
+$('list').addEventListener('click', ev => {
+ const t = ev.target.closest('button.tg'), b = ev.target.closest('button[data-bulk]');
+ if (t){ const f = flags[t.dataset.id] = flags[t.dataset.id] || {}; f[t.dataset.kind] = !f[t.dataset.kind]; render(); return; }
+ if (b){ const s = +b.dataset.s; for (const e of EPS.filter(e => Math.ceil(e.n / PER) === s)){ const f = flags[e.id] = flags[e.id] || {}; if (b.dataset.bulk === 'free'){ f.video = false; f.audio = false; } else f[b.dataset.bulk] = true; } render(); }
 });
+document.querySelector('.filt').addEventListener('click', ev => { const b = ev.target.closest('button[data-f]'); if (!b) return; FILTER = b.dataset.f; document.querySelectorAll('.filt [data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); });
+$('tabs').addEventListener('click', ev => { const b = ev.target.closest('button[data-t]'); if (!b) return; for (const x of $('tabs').children){ x.setAttribute('aria-pressed', x === b); $('t-' + x.dataset.t).hidden = x !== b; } });
+Promise.all(['vedas.json', 'science.json'].map(f => fetch(f).then(r => r.json()).then(l => l.filter(e => e && e.video).length).catch(() => '–'))).then(([v, s]) => { $('cv').textContent = v; $('cs').textContent = s; });
 $('allFree').addEventListener('click', () => { flags = {}; render(); });
 $('undo').addEventListener('click', () => { flags = clone(saved); render(); });
 $('save').addEventListener('click', async () => {
