@@ -4,15 +4,26 @@
   ],
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/:path((?:e|api)/.*|sw\\.js|manifest\\.webmanifest|robots\\.txt)",
       "has": [
         {
           "type": "host",
           "value": "waysofwise.vercel.app"
         }
       ],
-      "destination": "https://waysofwise.com/:path*",
+      "destination": "https://waysofwise.com/:path",
       "permanent": true
+    },
+    {
+      "source": "/:path((?!handoff\\.html$).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "waysofwise.vercel.app"
+        }
+      ],
+      "destination": "/handoff.html?to=/:path",
+      "permanent": false
     }
   ],
   "rewrites": [
