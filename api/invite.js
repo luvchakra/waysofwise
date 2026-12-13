@@ -18,9 +18,9 @@ function emailHtml(link, email){
 <div style="max-width:520px;margin:0 auto;padding:28px 20px">
  <div style="background:#2a1b2e;border-radius:24px;padding:28px 24px;color:#f6eadb">
   <img src="https://waysofwise.com/img/logo/mark-192.png" width="72" height="72" alt="The Ways of the Wise" style="display:block;width:72px;height:72px;border:0">
-  <h1 style="margin:12px 0 6px;font-size:28px;line-height:1.15;color:#ffd166">You're invited to be a Pilot!</h1>
+  <h1 style="margin:12px 0 6px;font-size:28px;line-height:1.15;color:#ffd166">You're invited to be a Pilot</h1>
   <p style="margin:0 0 14px;font-size:16px;line-height:1.5">The Ways of the Wise is a home for short animated stories with big little lessons. As a Pilot, every video and every audio story in every series is open for you to try.</p>
-  <p style="margin:0 0 20px;font-size:16px;line-height:1.5">Sign in with <b>${esc(email)}</b> and everything unlocks by itself.</p>
+  <p style="margin:0 0 20px;font-size:16px;line-height:1.5">Sign in with <b>${esc(email)}</b> to start.</p>
   <a href="${esc(link)}" style="display:inline-block;background:#ffd166;color:#3a2400;text-decoration:none;font-weight:bold;font-size:18px;padding:14px 26px;border-radius:999px">Start watching</a>
  </div>
  <p style="margin:16px 4px 0;font-size:13px;color:#7a6a78">You got this because the team at The Ways of the Wise invited this address. Not expecting it? You can ignore this email.</p>
@@ -54,8 +54,8 @@ function emailHtml(link, email){
 }
 
 async function viaSmtp(to, link){
-  await mail.send({to, subject: "You're invited to be a Pilot of The Ways of the Wise", html: emailHtml(link, to),
-    text: `You're invited to be a Pilot of The Ways of the Wise! Every video and audio story is open for you. Sign in with ${to} here: ${link}`});
+  await mail.send({to, subject: "Your invitation to The Ways of the Wise", html: emailHtml(link, to),
+    text: `You're invited to be a Pilot of The Ways of the Wise. Every video and audio story is open for you. Sign in with ${to} here: ${link}`});
 }
 
 async function viaEdge(token, to, link){
