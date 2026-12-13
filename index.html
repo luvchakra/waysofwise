@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Ways of the Wise</title>
 <meta name="claude:search" content="The Ways of the Wise: a home page for three reels-style animated story series. The Ways of Whisker follows a calm alley cat who lives by the Tao. The Way of Vedas follows Baba and Baby, a Bengali father and daughter who explore the Rig Veda. The Ways of Science follows Kaalu, a black cat with lab glasses, and Tara as they test superstitions with science. Pick a series to open its swipeable feed of episodes.">
+<meta name="description" content="Old wisdom, told as short animated stories: Whisker the Taoist alley cat, Baba and Baby in the Rig Veda, and Kaalu testing superstitions with science.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Ways of the Wise">
+<meta property="og:title" content="The Ways of the Wise">
+<meta property="og:description" content="Old wisdom, told as short animated stories: Whisker the Taoist alley cat, Baba and Baby in the Rig Veda, and Kaalu testing superstitions with science.">
+<meta property="og:image" content="https://waysofwise.vercel.app/img/ep01.jpg">
+<meta property="og:url" content="https://waysofwise.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Kalam:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -25,9 +33,23 @@ a.show:hover,a.show:focus-visible{transform:translateY(-3px);box-shadow:0 0 0 3p
 .show small{display:block;color:var(--acc);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
 .show h2{font:400 clamp(24px,3vw,30px)/1.1 'Yatra One',serif;margin:6px 0 8px;text-wrap:balance}
 .show p{margin:0 0 14px;color:var(--mute);font-size:15px}
+.you{display:flex;justify-content:flex-end;gap:8px;margin:-8px 0 14px}
+.you a{padding:6px 12px;border-radius:99px;background:rgba(20,10,18,.6);color:var(--acc);font-weight:600;font-size:14px;text-decoration:none}
+.you a:hover,.you a:focus-visible{background:var(--acc);color:#2b1a1e;outline:none}
+.cont{display:flex;gap:14px;align-items:center;margin:0 0 22px;padding:12px;border-radius:16px;background:var(--card);color:inherit;text-decoration:none;box-shadow:0 0 0 2px rgba(242,154,46,.5)}
+.cont:hover,.cont:focus-visible{box-shadow:0 0 0 3px var(--acc);outline:none}
+.cont .th{position:relative;flex:none;width:64px;aspect-ratio:9/16;border-radius:8px;overflow:hidden;background:#000}
+.cont img{width:100%;height:100%;object-fit:cover;display:block}
+.cont .th i{position:absolute;left:0;bottom:0;height:3px;background:#e0566b}
+.cont small{display:block;color:var(--acc);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.cont b{display:block;font:400 22px/1.15 'Yatra One',serif}
+.cont span.m{color:var(--mute);font-size:14px}
 .go{display:inline-block;padding:8px 14px;border-radius:99px;background:var(--acc);color:#2b1a1e;font-weight:700;font-size:14px}
 @media(prefers-reduced-motion:reduce){a.show{transition:none}}
 </style>
+<script src="config.js"></script>
+<script src="auth.js"></script>
+<script src="progress.js"></script>
 </head>
 <body>
 <main>
@@ -35,6 +57,8 @@ a.show:hover,a.show:focus-visible{transform:translateY(-3px);box-shadow:0 0 0 3p
   <h1>The Ways of the Wise</h1>
   <p>Old wisdom, told as short stories. Pick a series.</p>
  </header>
+ <nav class="you"><a href="library.html">Your library</a><a href="account.html">Account</a></nav>
+ <a class="cont" id="cont" hidden></a>
  <div class="shows">
   <a class="show" href="whisker.html">
    <div class="poster"><img src="img/ep01.webp" alt="Whisker the alley cat at dusk"></div>
@@ -55,6 +79,16 @@ const count = (file, id) => fetch(file).then(r => r.json()).then(l => {
   const n = l.filter(e => e && (e.video || e.src)).length;
   document.getElementById(id).textContent = n + (n === 1 ? ' episode' : ' episodes');
 }).catch(() => {});
+/* Continue watching: straight from this browser's saved progress, no network */
+{
+ const P = window.WOTW_PROG, x = P && P.recent(10).find(x => !x.c && x.p > 5 && x.pg && x.title && /^season\.html\?[^#]*#[a-z0-9]+$/.test(x.pg));
+ if (x){
+  const el = document.getElementById('cont'), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const mm = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+  el.href = x.pg; el.hidden = false;
+  el.innerHTML = `<span class="th"><img src="${esc(x.poster)}" alt=""><i style="width:${x.d ? Math.min(100, x.p / x.d * 100).toFixed(1) : 0}%"></i></span><span><small>Continue watching</small><b>${esc(x.title)}</b><span class="m">${mm(x.p)}${x.d ? ' of ' + mm(x.d) : ''} · tap to pick up where you left off</span></span>`;
+ }
+}
 count('episodes.json', 'cw'); count('vedas.json', 'cv'); count('science.json', 'cs');
 </script>
 </body>
