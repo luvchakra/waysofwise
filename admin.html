@@ -171,7 +171,7 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
   <label class="pick"><span>Series</span><select id="series" aria-label="Series"><option value="all">All series</option><option value="whisker">The Ways of Whisker</option><option value="vedas">The Way of Vedas</option><option value="science">The Ways of Science</option></select></label>
   <div class="sum"><div><b id="nv">0</b><small>videos for members</small></div><div><b id="na">0</b><small>audios for members</small></div><div><b id="nf">0</b><small>episodes fully free</small></div></div>
   <p class="all" id="all"></p>
-  <div class="filt"><button type="button" data-f="all" aria-pressed="true">All episodes</button><button type="button" data-f="locked" aria-pressed="false">Members only</button><span class="sp"></span><button type="button" class="ghost" id="allFree">Make this series free</button></div>
+  <div class="filt"><button type="button" data-f="all" aria-pressed="true">All episodes</button><button type="button" data-f="locked" aria-pressed="false">Members only</button><span class="sp"></span><button type="button" class="ghost" id="allFree">Make this series free</button><button type="button" class="ghost" id="allPaid">Make this series paid</button></div>
   <div id="list"></div>
  </section>
  <section id="offers" hidden>
@@ -598,7 +598,7 @@ async function open(){
 }
 let FILTER = 'all'; const OPEN = {all: new Set(['whisker:1']), whisker: new Set(['whisker:1']), vedas: new Set(['vedas:1']), science: new Set(['science:1'])};
 const SNAME = {whisker: 'Whisker', vedas: 'Vedas', science: 'Science'};
-function bulkLabel(){ $('allFree').textContent = SER === 'all' ? 'Make everything free' : 'Make this series free'; delete $('allFree').dataset.armed; }
+function bulkLabel(){ $('allFree').textContent = SER === 'all' ? 'Make everything free' : 'Make this series free'; delete $('allFree').dataset.armed; $('allPaid').textContent = SER === 'all' ? 'Make everything paid' : 'Make this series paid'; delete $('allPaid').dataset.armed; }
 const isLocked = e => !!((flags[e.id] || {}).video || (flags[e.id] || {}).audio);
 function render(){
  const y = scrollY;
@@ -654,6 +654,11 @@ $('list').addEventListener('click', ev => {
 });
 document.querySelector('.filt').addEventListener('click', ev => { const b = ev.target.closest('button[data-f]'); if (!b) return; FILTER = b.dataset.f; document.querySelectorAll('.filt [data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); });
 $('series').addEventListener('change', () => { SER = $('series').value; EPS = ALL[SER] || []; bulkLabel(); try { localStorage.setItem('wotw.admin.series', SER); } catch(e){} render(); });
+$('allPaid').addEventListener('click', () => {
+ const b = $('allPaid');
+ if (SER === 'all' && !b.dataset.armed){ b.dataset.armed = 1; b.textContent = 'Tap again: every episode paid'; setTimeout(() => { if (b.dataset.armed) bulkLabel(); }, 4000); return; }
+ for (const e of EPS) flags[e.id] = {video: true, audio: !!e.audio}; bulkLabel(); render();
+});
 $('allFree').addEventListener('click', () => {
  const b = $('allFree');
  if (SER === 'all' && !b.dataset.armed){ b.dataset.armed = 1; b.textContent = 'Tap again: every episode free'; setTimeout(() => { if (b.dataset.armed) bulkLabel(); }, 4000); return; }
