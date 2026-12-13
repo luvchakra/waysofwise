@@ -1,4 +1,5 @@
-/* POST /api/dub {job: 'ep01-hi', n: 3, voice: 'rohan'}  (admins only, Authorization: Bearer <admin sign-in>)
+/* POST /api/dub {job: 'ep01-hi', n: 3, voice: 'rohan'}  (admins only, Authorization: Bearer <admin sign-in>;
+   or Claude's worker, header X-Worker-Token, see api/worker.js)
    Makes one line of a dub with Sarvam Bulbul and saves it to R2 as <lang>/work/<episode>/<role>-<voice>/lNN.wav.
    The job (lines, moods, pace, pitch, voices to try) is dubs/<job>.json. The API key is the one saved on the
    admin page (Voices tab); the server asks the database for it with the admin's own sign-in, so it never
@@ -9,8 +10,12 @@ const job = id => { if (!/^[a-z0-9-]{3,40}$/.test(id || '')) return null; try { 
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
-  const t = bearer(req); if (!t) return res.status(401).json({error: 'sign in first'});
-  let admin = false; try { admin = (await rpc('is_admin', {}, t)) === true; } catch(e){}
+  // Either an admin's sign-in (the Voices tab) or Claude's worker token (see api/worker.js).
+  const w = String(req.headers['x-worker-token'] || ''), t = w ? '' : bearer(req);
+  let admin = false;
+  if (w){ try { admin = w.length >= 32 && (await rpc('worker_ok', {p_token: w})) === true; } catch(e){} }
+  else if (t){ try { admin = (await rpc('is_admin', {}, t)) === true; } catch(e){} }
+  else return res.status(401).json({error: 'sign in first'});
   if (!admin) return res.status(403).json({error: 'admins only'});
   if (req.method === 'GET'){ const j = job(req.query.job); return j ? res.status(200).json(j) : res.status(404).json({error: 'no such job'}); }
   if (req.method !== 'POST') return res.status(405).end();
@@ -18,7 +23,7 @@ module.exports = async (req, res) => {
   const j = job(b.job); if (!j) return res.status(404).json({error: 'no such job'});
   const line = j.lines.find(l => l.n === Number(b.n)); if (!line) return res.status(400).json({error: 'no such line'});
   const voice = String(b.voice || ''); if (!(j.cast[line.role] || []).includes(voice)) return res.status(400).json({error: 'voice not in this job'});
-  let key = ''; try { key = await rpc('admin_voice_key', {}, t); } catch(e){ return res.status(502).json({error: 'could not read the voice settings'}); }
+  let key = ''; try { key = w ? await rpc('worker_voice_key', {p_token: w}) : await rpc('admin_voice_key', {}, t); } catch(e){ return res.status(502).json({error: 'could not read the voice settings'}); }
   if (!key) return res.status(400).json({error: 'save the Sarvam API key first'});
   const pitch = Math.max(-0.5, Math.min(0.5, (line.pitch || 0) + ((j.role_pitch || {})[line.role] || 0)));
   const ask = body => fetch('https://api.sarvam.ai/text-to-speech', {method: 'POST', headers: {'api-subscription-key': key, 'Content-Type': 'application/json'}, body: JSON.stringify(body)});
