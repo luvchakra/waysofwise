@@ -10,7 +10,7 @@ It is a copy of the claude.ai artifact pages, adapted to run on GitHub Pages.
 | `index.html` | Home page: pick a series |
 | `whisker.html` | Whisker season shelf |
 | `season.html?s=N` | Reels-style feed for Whisker season N (swipe up, seek bar, full screen, Auto next and Audio only toggles remembered per browser, lock-screen controls). Add `#ep05` to open an episode |
-| `vedas.html` | Vedas season shelf (episodes still open on claude.ai) |
+| `vedas.html` | Vedas season shelf. Episodes play in `season.html?series=vedas&s=N` (`VEDAS_ON_SITE` in `config.js`; false sends them back to claude.ai) |
 | `science.html` | Science season shelf. Episodes open on claude.ai until `SCIENCE_ON_SITE` is true in `config.js`, then in `season.html?series=science&s=N` |
 | `library.html` | Your library: Continue watching, Shared with you, History (by day, remove or clear), Your shares, Purchases |
 | `/e/<id>` | Short share link (`api/e.js`): link preview for WhatsApp/Instagram/X, then opens the episode. `?t=42` starts at 0:42, `?r=<code>` says who shared it |
@@ -19,7 +19,7 @@ It is a copy of the claude.ai artifact pages, adapted to run on GitHub Pages.
 ## Data
 
 - `episodes.json`: every Whisker episode. `season` picks its season page, `video` is the file name of its video, `poster` its still, and optional `audio` a smaller audio-only file (e.g. `ep05.m4a`) used by Audio only mode.
-- `vedas.json`: Vedas episodes (links to claude.ai pages).
+- `vedas.json`: Vedas episodes. `id` is `v01`...`v10` (Season 1) and `s2e01`... (Season 2); the video API serves them from `vedas/<id>.mp4` in R2. `artifact` keeps the old claude.ai link.
 - `science.json`: Science episodes. `id` is `wos01`, `wos02`, ...; the video API serves them from `science/<id>.mp4` in R2.
 - `img/`: posters.
 

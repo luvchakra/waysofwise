@@ -9,7 +9,7 @@
 window.WOTW = {
   VIDEO_API: '/api/video',
   VIDEO_BASE: '',
-  VEDAS_ON_SITE: false, // true once the Vedas videos are uploaded to R2 (vedas/<id>.mp4)
+  VEDAS_ON_SITE: true, // true once the Vedas videos are uploaded to R2 (vedas/<id>.mp4, e.g. vedas/v01.mp4, vedas/s2e01.mp4)
   SCIENCE_ON_SITE: true, // true once the Science videos are uploaded to R2 (science/<id>.mp4, e.g. science/wos01.mp4)
   SUPABASE_URL: 'https://uunbndrocnohsicgiqdm.supabase.co',
   SUPABASE_KEY: 'sb_publishable_nd3-B_p48ErIHqVgA9-D6w_Al_xJkoi'
