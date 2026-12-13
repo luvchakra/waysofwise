@@ -4,12 +4,33 @@
    viewer is not a member. Files: <id>.mp4 for video, <id>.m4a for audio. A dubbed language lives under its
    code in front of the same name: hi/ep01.mp4, hi/vedas/v01.mp4. Same sign-in and paywall rules as English.
    download=1 is for platform admins only (is_admin, i.e. admin_emails): 403 for anyone else. It answers a link that
-   saves the file (Content-Disposition: attachment). Downloads are offered only on the admin page, never in the player. */
+   saves the file (Content-Disposition: attachment). Downloads are offered only on the admin page, never in the player.
+   &variant=clean (with download=1) gives the version with no on-screen text, kept under clean/ in front of the same
+   name: clean/ep01.mp4, clean/vedas/v01.mp4, clean/science/wos01.mp4. Answers 404 when there is no clean file yet.
+   GET /api/video?list=clean (admins only) answers {ids: [...]}: the episodes that have a clean file. */
 const {getPaywall, isMember, isAdmin, signedIn, presign} = require('../lib/shared.js');
 const TTL = 600;
 
+const r2 = () => { const E = process.env; return E.R2_ACCOUNT_ID && E.R2_ACCESS_KEY_ID && E.R2_SECRET_ACCESS_KEY && E.R2_BUCKET ? {accountId: E.R2_ACCOUNT_ID, accessKeyId: E.R2_ACCESS_KEY_ID, secret: E.R2_SECRET_ACCESS_KEY, bucket: E.R2_BUCKET} : null; };
+async function cleanIds(c){
+  const ids = []; let token = '';
+  for (let page = 0; page < 10; page++){
+    const query = {'list-type': '2', prefix: 'clean/'}; if (token) query['continuation-token'] = token;
+    const r = await fetch(presign({...c, key: '', expires: 60, query})); if (!r.ok) throw new Error('list ' + r.status);
+    const x = await r.text();
+    for (const m of x.matchAll(/<Key>clean\/(?:vedas\/|science\/)?([a-z0-9]+)\.mp4<\/Key>/g)) ids.push(m[1]);
+    const t = /<NextContinuationToken>([^<]+)</.exec(x); if (!t || !/<IsTruncated>true/.test(x)) break; token = t[1].replace(/&amp;/g, '&');
+  }
+  return ids;
+}
+
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
+  if (req.query.list === 'clean'){
+    if (!(await isAdmin(req))) return res.status(403).json({error: 'admins only'});
+    const c = r2(); if (!c) return res.status(200).json({ids: []});
+    try { return res.status(200).json({ids: await cleanIds(c)}); } catch(e){ return res.status(502).json({error: 'could not list clean files'}); }
+  }
   const id = String(req.query.id || ''), kind = req.query.kind === 'audio' ? 'audio' : 'video';
   const lang = /^[a-z]{2}$/.test(req.query.lang || '') && req.query.lang !== 'en' ? req.query.lang : '';
   // Whisker: ep05 -> ep05.mp4. Vedas: v01 / s2e01 -> vedas/v01.mp4. Paywall switches work for every series (supabase/004)
@@ -23,11 +44,14 @@ module.exports = async (req, res) => {
   if (dl); // admin download: the paywall doesn't apply
   else if (flags[id] && flags[id][kind]){ if (!(await isMember(req))) return res.status(402).json({error: 'members only', locked: true, kind}); }
   else if (!(await signedIn(req))) return res.status(401).json({error: 'join free or sign in to watch', join: true});
-  const key = `${lang ? lang + '/' : ''}${vedas ? 'vedas/' : science ? 'science/' : ''}${id}.${kind === 'audio' ? 'm4a' : 'mp4'}`, E = process.env;
+  const clean = dl && req.query.variant === 'clean' && kind === 'video';
+  const key = `${clean ? 'clean/' : ''}${lang ? lang + '/' : ''}${vedas ? 'vedas/' : science ? 'science/' : ''}${id}.${kind === 'audio' ? 'm4a' : 'mp4'}`, E = process.env;
   if (E.R2_ACCOUNT_ID && E.R2_ACCESS_KEY_ID && E.R2_SECRET_ACCESS_KEY && E.R2_BUCKET){
-    const name = `waysofwise-${lang ? lang + '-' : ''}${id}.${kind === 'audio' ? 'm4a' : 'mp4'}`;
+    const name = `waysofwise-${lang ? lang + '-' : ''}${id}${clean ? '-clean' : dl && kind === 'video' ? '-text' : ''}.${kind === 'audio' ? 'm4a' : 'mp4'}`;
     const url = presign({accountId: E.R2_ACCOUNT_ID, accessKeyId: E.R2_ACCESS_KEY_ID, secret: E.R2_SECRET_ACCESS_KEY, bucket: E.R2_BUCKET, key, expires: TTL,
       disposition: dl ? `attachment; filename="${name}"` : undefined});
+    if (clean){ const h = await fetch(presign({accountId: E.R2_ACCOUNT_ID, accessKeyId: E.R2_ACCESS_KEY_ID, secret: E.R2_SECRET_ACCESS_KEY, bucket: E.R2_BUCKET, key, expires: 60, method: 'HEAD'}), {method: 'HEAD'}).catch(() => null);
+      if (!h || h.status === 404) return res.status(404).json({error: 'no clean version of this episode yet'}); }
     return res.status(200).json({url, ttl: TTL});
   }
   if (dl) return res.status(503).json({error: 'downloads need R2 storage'});
