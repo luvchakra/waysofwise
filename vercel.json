@@ -1,8 +1,92 @@
 {
-  "regions": ["bom1"],
+  "regions": [
+    "bom1"
+  ],
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/:path((?:e|api)/.*|sw\\.js|manifest\\.webmanifest|robots\\.txt)",
+      "has": [
+        {
+          "type": "host",
+          "value": "waysofwise.vercel.app"
+        }
+      ],
+      "destination": "https://waysofwise.com/:path",
+      "permanent": true
+    },
+    {
+      "source": "/:path((?!handoff(?:\\.html)?$).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "waysofwise.vercel.app"
+        }
+      ],
+      "destination": "/handoff?to=/:path",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/e/:id",
+      "destination": "/api/e?id=:id"
+    }
+  ],
+  "functions": {
+    "api/e.js": {
+      "includeFiles": "{config.js,episodes.json,science.json,vedas.json}"
+    }
+  },
   "headers": [
-    {"source": "/img/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=2592000"}]},
-    {"source": "/(.*)\\.(js|json|html)", "headers": [{"key": "Cache-Control", "value": "public, max-age=300, stale-while-revalidate=86400"}]},
-    {"source": "/", "headers": [{"key": "Cache-Control", "value": "public, max-age=300, stale-while-revalidate=86400"}]}
+    {
+      "source": "/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(js|json|html|css)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/manifest.webmanifest",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    }
   ]
 }

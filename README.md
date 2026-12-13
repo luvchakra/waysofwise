@@ -7,17 +7,19 @@ It is a copy of the claude.ai artifact pages, adapted to run on GitHub Pages.
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Home page: pick a series |
-| `whisker.html` | Whisker season shelf |
-| `season.html?s=N` | Reels-style feed for Whisker season N (swipe up, seek bar, full screen, Auto next and Audio only toggles remembered per browser, lock-screen controls). Add `#ep05` to open an episode |
-| `vedas.html` | Vedas season shelf (episodes still open on claude.ai) |
-| `science.html` | Science season shelf. Episodes open on claude.ai until `SCIENCE_ON_SITE` is true in `config.js`, then in `season.html?series=science&s=N` |
-| `admin.html` | Paywall settings: per episode, video and audio can each be Free (default) or Members. Password protected |
+| `/` | Home page: pick a series |
+| `/whisker` | Whisker season shelf |
+| `/season?s=N` | Reels-style feed for Whisker season N (swipe up, seek bar, full screen, Auto next and Audio only toggles remembered per browser, lock-screen controls). Add `#ep05` to open an episode |
+| `/vedas` | Vedas season shelf. Episodes play in `/season?series=vedas&s=N` (`VEDAS_ON_SITE` in `config.js`; false sends them back to claude.ai) |
+| `/science` | Science season shelf. Episodes open on claude.ai until `SCIENCE_ON_SITE` is true in `config.js`, then in `/season?series=science&s=N` |
+| `/library` | Your library: Continue watching, Shared with you, History (by day, remove or clear), Your shares, Purchases |
+| `/e/<id>` | Short share link (`api/e.js`): link preview for WhatsApp/Instagram/X, then opens the episode. `?t=42` starts at 0:42, `?r=<code>` says who shared it |
+| `/admin` | Paywall settings: per episode, video and audio can each be Free (default) or Members. Password protected |
 
 ## Data
 
 - `episodes.json`: every Whisker episode. `season` picks its season page, `video` is the file name of its video, `poster` its still, and optional `audio` a smaller audio-only file (e.g. `ep05.m4a`) used by Audio only mode.
-- `vedas.json`: Vedas episodes (links to claude.ai pages).
+- `vedas.json`: Vedas episodes. `id` is `v01`...`v10` (Season 1) and `s2e01`... (Season 2); the video API serves them from `vedas/<id>.mp4` in R2. `artifact` keeps the old claude.ai link.
 - `science.json`: Science episodes. `id` is `wos01`, `wos02`, ...; the video API serves them from `science/<id>.mp4` in R2.
 - `img/`: posters.
 
@@ -45,7 +47,7 @@ The videos are not in this repository. `config.js` decides where they come from:
 
 - **One tap** on the video plays or pauses it straight away (also in full screen). A quick **double tap** on the left or right third skips 10 s back or forward and keeps playing.
 - A YouTube-style **control bar** sits at the bottom of every episode: play/pause button, elapsed time, a large seek bar you can drag, and the episode length.
-- These live in `season.html` (`.ctl`, `tapAt()`, `ppIcon()`), which every series feed uses, so new episodes and new series get them automatically.
+- These live in `/season` (`.ctl`, `tapAt()`, `ppIcon()`), which every series feed uses, so new episodes and new series get them automatically.
 
 ## Audio only and background play
 
@@ -56,10 +58,30 @@ The videos are not in this repository. `config.js` decides where they come from:
 
 ## Paywall, sign-in and members
 
-- Viewers sign in on `account.html` with an emailed link (Supabase Auth). `auth.js` holds the session and sends its token to the API.
-- `api/video.js` gives each episode a short-lived signed R2 link (`<id>.mp4` or `<id>.m4a`), or 402 when that part is for members.
-- `api/paywall.js` reads the flags (public) and saves them (Supabase admins only, from `admin.html`).
+- Viewers sign in on `/account` with an emailed link (Supabase Auth). `auth.js` holds the session and sends its token to the API.
+- Signed-out visitors get only the landing page (`/` shows it when this browser holds no sign-in) and can't play anything. `gate.js data-guard` sends them from the series, episode and library pages back to it, remembering the page; a shared `/e/<id>` link keeps its preview and works the same way, and signing in on `/account` goes straight back to the remembered episode.
+- `api/video.js` gives each episode a short-lived signed R2 link (`<id>.mp4` or `<id>.m4a`), 401 when the viewer is not signed in (token checked against Supabase's JWT keys, or `/auth/v1/user`), or 402 when that part is for members.
+- `api/paywall.js` reads the flags (public) and saves them (Supabase admins only, from `/admin`).
 - Supabase project `uunbndrocnohsicgiqdm`: table `profiles` (one row per signed-in viewer: `is_admin`, `membership_status`, `member_until`, payment provider ids), table `paywall` (per-episode `video_locked`, `audio_locked`), functions `is_member()`, `is_admin()`, `get_paywall()`, `set_paywall()`, `my_account()`.
 - `isMember()` in `lib/shared.js` is the single subscriber check. It asks Supabase `is_member()`: an active membership (or admin). When Razorpay/Stripe is added, its webhook only needs to set `membership_status = 'active'` and `member_until` on the viewer's profile.
 - Videos live in the private R2 bucket `waysofwise-media-apac` (Asia-Pacific, close to viewers in India).
 - Environment variables on Vercel: `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`.
+
+## Watch history, resume and sharing
+
+- `progress.js` keeps every episode's position in the browser (`wotw.prog`), so resume is instant and works signed out. The feed picks up where you left off, the episode list shows red progress bars and "Watched", and the home page shows "Continue watching".
+- Signed-in viewers sync to Supabase in batches: every 20 s while something changed, on pause, end and swipe, and when the page is hidden or closed (`keepalive`). One call carries every changed episode; history from before signing in goes up on the first sign-in.
+- Supabase (`supabase/002_library.sql`, applied to the live project): `watch_progress` (one row per viewer per episode: position, duration, finished, plays, first and last watched, hidden), `shares`, `share_opens`, `entitlements` (purchases, filled by the payment webhook later), plus `profiles.share_code`; `003_profile_platform_shares.sql` keeps sharer names out of shares and adds `my_profile()` (the viewer's own name, email, join date and watch stats, shown only to them on the Account page, with an Admin portal button for admins). Functions: `save_progress(items)`, `my_progress()`, `my_library()`, `note_share()`, `claim_share()`, `hide_history()`. Row-level security everywhere; viewers only see their own rows.
+- Share button on every episode (and a "Share this lesson" prompt with a 5 s pause before Auto next): WhatsApp, Telegram, X, the phone's own share sheet, or copy the link, optionally starting at the current time. The message is the episode's one-line lesson. Episodes are always presented as coming from The Ways of the Wise: shared episodes never show who sent them.
+- Every page has Open Graph tags; `/e/<id>` previews show the episode poster, title and lesson (posters need a `.jpg` beside the `.webp`).
+
+## Join and log in (/account)
+
+- **Join free** (name, email, password) and **Log in** tabs, plus **Continue with Google**, "Email me a magic link instead" and "Forgot password?". Child-friendly wording and big buttons, and friendly error messages.
+- The Google button only appears when Google is switched on in Supabase: the page reads Supabase's public `/auth/v1/settings`.
+- Every sign-in returns to `/account`. The name typed on the Join form, or the one Google gives, becomes the profile name on the first visit.
+- Supabase settings this needs: Authentication -> URL Configuration -> Site URL `https://waysofwise.com` and Redirect URLs `https://waysofwise.com/**` (plus `https://*-ways-of-wise.vercel.app/**` for previews). For Google, see the steps in PR 33.
+
+## Moving sign-ins to waysofwise.com
+
+Browsers keep sign-ins per web address. `waysofwise.vercel.app` now sends pages through `/handoff` (a temporary redirect, see `vercel.json`), which carries a signed-in viewer's session and resume points to `waysofwise.com` in the URL fragment. `config.js` stores them there and cleans the address bar. Share links (`/e/`) and `/api/` still redirect straight to waysofwise.com.

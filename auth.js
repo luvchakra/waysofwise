@@ -1,9 +1,15 @@
-/* Sign-in for viewers (Supabase email link). Needs config.js first.
+/* Sign-in for viewers (Supabase Auth: email + password, emailed magic link, or Google). Needs config.js first.
    The Supabase library (~220 KB) is loaded only when needed: video pages just read the saved session token,
-   and load the library only to refresh an expired token. account.html and admin.html load it up front.
+   and load the library only to refresh an expired token. /account and /admin load it up front.
    window.WOTW_AUTH.token()   -> the viewer's access token, or '' when signed out
    window.WOTW_AUTH.account() -> {signed_in, email, is_admin, is_member, membership_status, member_until}
-   window.WOTW_AUTH.signIn(email), .signOut(), .onChange(fn) */
+   window.WOTW_AUTH.signIn(email)              -> emails a magic sign-in link
+   window.WOTW_AUTH.signUp(name, email, pw)    -> {needsConfirm}  (needsConfirm: a confirmation email was sent)
+   window.WOTW_AUTH.logIn(email, pw), .google(), .resetPassword(email), .setPassword(pw)
+   window.WOTW_AUTH.settings()                 -> {google, signup, autoconfirm} from Supabase (which sign-in ways are switched on)
+   window.WOTW_AUTH.user()                     -> the signed-in Supabase user (with user_metadata), or null
+   window.WOTW_AUTH.signOut(), .onChange(fn)
+   Every sign-in comes back to /account (add it to Supabase -> Authentication -> URL Configuration -> Redirect URLs). */
 (function(){
   const C = window.WOTW || {}, LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
   const REF = (C.SUPABASE_URL || '').replace(/^https:\/\//, '').split('.')[0], KEY = `sb-${REF}-auth-token`;
@@ -33,12 +39,35 @@
   }
   async function signIn(email){
     const sb = await client(); if (!sb) throw new Error('Sign-in is not available');
-    const {error} = await sb.auth.signInWithOtp({email, options: {emailRedirectTo: location.origin + '/account.html', shouldCreateUser: true}});
+    const {error} = await sb.auth.signInWithOtp({email, options: {emailRedirectTo: location.origin + '/account', shouldCreateUser: true}});
     if (error) throw error;
+  }
+  const BACK = () => location.origin + '/account';
+  async function need(){ const sb = await client(); if (!sb) throw new Error('Sign-in is not available right now. Check your internet and try again.'); return sb; }
+  async function signUp(name, email, password){
+    const sb = await need();
+    const {data, error} = await sb.auth.signUp({email, password, options: {emailRedirectTo: BACK(), data: {display_name: name || ''}}});
+    if (error) throw error;
+    // Supabase answers a sign-up for an email that already has an account with a user that has no identities
+    if (data && data.user && Array.isArray(data.user.identities) && !data.user.identities.length) throw Object.assign(new Error('already registered'), {code: 'user_already_exists'});
+    return {needsConfirm: !(data && data.session)};
+  }
+  async function logIn(email, password){ const sb = await need(); const {error} = await sb.auth.signInWithPassword({email, password}); if (error) throw error; }
+  async function google(){ const sb = await need(); const {error} = await sb.auth.signInWithOAuth({provider: 'google', options: {redirectTo: BACK(), queryParams: {prompt: 'select_account'}}}); if (error) throw error; }
+  async function resetPassword(email){ const sb = await need(); const {error} = await sb.auth.resetPasswordForEmail(email, {redirectTo: BACK()}); if (error) throw error; }
+  async function setPassword(password){ const sb = await need(); const {error} = await sb.auth.updateUser({password}); if (error) throw error; }
+  async function user(){ const sb = await client(); if (!sb) return null; try { const {data} = await sb.auth.getSession(); return (data && data.session && data.session.user) || null; } catch(e){ return null; } }
+  /* Which sign-in ways are on. Public endpoint; kept for the visit so the Google button never shows when Google is off. */
+  let SET = null;
+  function settings(){
+    if (!SET) SET = fetch(`${C.SUPABASE_URL}/auth/v1/settings`, {headers: {apikey: C.SUPABASE_KEY}}).then(r => r.ok ? r.json() : {})
+      .then(j => ({google: !!(j.external && j.external.google), signup: !j.disable_signup, autoconfirm: !!j.mailer_autoconfirm, email: !(j.external && j.external.email === false)}))
+      .catch(() => ({google: false, signup: true, autoconfirm: false, email: true}));
+    return SET;
   }
   async function signOut(){ const sb = await client(); if (sb) await sb.auth.signOut(); }
   async function onChange(f){ const sb = await client(); if (sb) sb.auth.onAuthStateChange(f); }
   // pages that already loaded the library (account, admin) start the client now so an emailed sign-in link is picked up
   if (window.supabase) client();
-  window.WOTW_AUTH = {client, token, account, signIn, signOut, onChange};
+  window.WOTW_AUTH = {client, token, account, signIn, signUp, logIn, google, resetPassword, setPassword, user, settings, signOut, onChange};
 })();

@@ -1,0 +1,44 @@
+/* Shared helpers for the browsing pages: the episode catalogue, safe links and the 9:16 episode card.
+   Needs config.js first; progress.js is optional (resume bars and "seen" badges show when it is there). No libraries. */
+(function(){
+  const C = window.WOTW || {};
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const SERIES = {
+    whisker: {name: 'The Ways of Whisker', short: 'Whisker', file: 'episodes.json', page: '/whisker', on: true, per: 12,
+      line: 'A calm alley cat who lives by the Tao, and Tiger, the young cat who learns from him.'},
+    vedas: {name: 'The Way of Vedas', short: 'Vedas', file: 'vedas.json', page: '/vedas', on: !!C.VEDAS_ON_SITE,
+      line: 'Baba and Baby, a Bengali father and daughter, find the Rig Veda in everyday life.'},
+    science: {name: 'The Ways of Science', short: 'Science', file: 'science.json', page: '/science', on: !!C.SCIENCE_ON_SITE,
+      line: 'Kaalu, a black cat with lab glasses, and Tara test superstitions with simple science.'}
+  };
+  /* where an episode plays: the site's own player, or (until a series is on the site) its claude.ai page */
+  const okSite = (key, u) => (key === 'whisker' ? /^\/season\?s=\d+(#[a-z0-9]+)?$/ : new RegExp('^\\/season\\?series=' + key + '&s=\\d+(#[a-z0-9]+)?$')).test(u || '');
+  const okArt = u => /^https:\/\/claude\.ai\/artifact\/[A-Za-z0-9]+(#[a-z0-9]+)?$/.test(u || '');
+  function season(key, e){ return key === 'whisker' ? Math.ceil(e.n / 12) : (e.season || 1); }
+  function url(key, e){
+    const S = SERIES[key];
+    if (key === 'whisker') return `/season?s=${season(key, e)}#${e.id}`;
+    if (S.on) return okSite(key, e.src) ? e.src : `/season?series=${key}&s=${season(key, e)}#${e.id}`;
+    return okArt(e.artifact) ? e.artifact : '';
+  }
+  const cache = {};
+  function load(key){
+    const S = SERIES[key];
+    return cache[key] || (cache[key] = fetch(S.file).then(r => r.json()).then(l => l.filter(e => e && e.video)
+      .map(e => ({...e, series: key, s: season(key, e), ep: key === 'whisker' ? e.n - (season(key, e) - 1) * 12 : e.n, url: url(key, e)}))
+      .sort((a, b) => a.s - b.s || a.n - b.n)).catch(() => []));
+  }
+  const mmss = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+  /* one episode card; sub is the grey line under the title */
+  function card(e, sub, opt = {}){
+    const P = window.WOTW_PROG, x = P && P.get(e.id), href = e.url;
+    if (!href) return '';
+    const pct = x && !x.c && x.d && x.p > 5 ? Math.min(100, x.p / x.d * 100) : 0;
+    const ext = /^https:/.test(href) ? ' target="_blank" rel="noopener"' : '';
+    return `<a class="ep" href="${esc(href)}"${ext}><span class="th"><img src="${esc(e.poster)}" alt="" loading="${opt.eager ? 'eager' : 'lazy'}" decoding="async">`
+      + (x && x.c ? '<em class="seen">Watched</em>' : '') + (e.len ? `<em>${esc(e.len)}</em>` : '')
+      + (pct ? `<span class="pb"><i style="width:${pct.toFixed(1)}%"></i></span>` : '')
+      + `</span><b>${esc(e.title)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</a>`;
+  }
+  window.WOTW_BROWSE = {SERIES, load, card, esc, mmss};
+})();
