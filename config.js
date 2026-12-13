@@ -1,6 +1,6 @@
 /* Site settings for The Ways of the Wise.
    VIDEO_API:  '/api/video' (the Vercel function in api/video.js). For each episode it checks the paywall
-               flags set on admin.html and answers {"url": "<short-lived link>", "ttl": 600}, or 402 when
+               flags set on /admin and answers {"url": "<short-lived link>", "ttl": 600}, or 402 when
                that episode's video or audio is for members. The page never sees a permanent video URL.
    VIDEO_BASE: used only when VIDEO_API is '' (e.g. a plain static host): a public folder URL (ending in /)
                holding ep01.mp4, ep02.mp4 ... (the "video" names in episodes.json).
@@ -16,7 +16,7 @@ window.WOTW = {
 };
 
 /* Sign-in state shared by every page (no libraries, runs before anything else):
-   1. Domain move: waysofwise.vercel.app/handoff.html passes a signed-in viewer's session (and resume points)
+   1. Domain move: waysofwise.vercel.app/handoff passes a signed-in viewer's session (and resume points)
       to waysofwise.com in the URL fragment (#...&wotw_handoff=...; a fragment never reaches any server).
       Here it is stored the way Supabase stores it and removed from the address bar, so nobody has to sign in again.
    2. The account icon in the top bar shows the viewer's initial when signed in, so it matches the Account page. */
@@ -36,7 +36,7 @@ window.WOTW = {
   function session(){ try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); return s && s.refresh_token ? s : null; } catch(e){ return null; } }
   C.session = session;
   function paintIcon(){
-    var s = session(), u = s && s.user, a = document.querySelectorAll('a.icon[href$="account.html"]');
+    var s = session(), u = s && s.user, a = document.querySelectorAll('a.icon[href$="/account"]');
     if (!s || !a.length) return;
     var md = (u && u.user_metadata) || {}, nm = md.display_name || md.given_name || md.full_name || (u && u.email) || '?';
     for (var i = 0; i < a.length; i++){
