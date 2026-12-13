@@ -120,12 +120,13 @@ html.out .tabbar,html.out .toplinks{display:none!important}html.out body{padding
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ways of Wise">
 <script src="install.js" defer></script>
+<link rel="stylesheet" href="/loader.css">
 </head>
 <body>
 <header class="appbar"><a class="brand" href="/" aria-label="The Ways of the Wise, home"><img src="/img/logo/mark.svg" alt="" width="30" height="30"><span>The Ways of the Wise</span></a><nav class="toplinks" aria-label="Site"><a href="/">Home</a><a href="/whisker">Whisker</a><a href="/vedas">Vedas</a><a href="/science">Science</a><a href="/library">Library</a></nav><a class="icon" href="/account" aria-label="Account" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a></header>
 <main>
  <h1>Your account</h1>
- <div class="loading" id="loading" role="status"><span class="spin" aria-hidden="true"></span>Checking your account…</div>
+ <div class="loading" id="loading" role="status" aria-label="Checking your account"><div class="wl" aria-hidden="true"><img src="/img/logo/mark.svg" alt="" width="60" height="60"></div></div>
  <section class="hello" id="out" hidden>
   <div class="tabs" role="tablist" aria-label="Join or log in"><button type="button" role="tab" id="t-signup" data-mode="signup">Join free</button><button type="button" role="tab" id="t-login" data-mode="login">Log in</button></div>
   <p class="device" id="device">Already signed in on another phone or computer? Each one logs in once, with the same email.</p>

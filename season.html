@@ -184,11 +184,12 @@ header.top .bk{transition:opacity .3s,visibility .3s}
 <meta name="apple-mobile-web-app-title" content="Ways of Wise">
 <script src="install.js" defer></script>
 <script src="share.js" defer></script>
+<link rel="stylesheet" href="/loader.css">
 </head>
 <body>
 <header class="top"><div><a class="act bk" id="bk" href="/whisker" aria-label="Back to the series"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a><div class="ttl"><h1>The Ways of Whisker</h1><nav class="seas" id="seas" aria-label="Seasons"></nav></div>
  <button class="act" id="list" aria-label="All episodes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="4" width="6" height="7" rx="1"/><rect x="14" y="4" width="6" height="7" rx="1"/><rect x="4" y="14" width="6" height="7" rx="1"/><rect x="14" y="14" width="6" height="7" rx="1"/></svg></button></div></header>
-<main class="feed" id="feed"><div class="empty">Loading episodes…</div></main>
+<main class="feed" id="feed"><div class="empty"><div class="wl" role="status" aria-label="Loading"><img src="/img/logo/mark.svg" alt="" width="60" height="60"></div></div></main>
 <div class="hint" id="hint">Swipe up for the next episode · double-tap the sides to skip 10 s</div>
 <div class="toast" id="toast" role="status"></div>
 <section class="drawer" id="drawer" aria-label="All episodes"><button class="act close" id="close" aria-label="Close">✕</button><h3>All episodes</h3><div id="grid"></div></section>
