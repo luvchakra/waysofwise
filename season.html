@@ -360,7 +360,7 @@ function activate(k, opt = {}){
  if (useAudio){ v = AUD; v.removeAttribute('src'); }
  else {
   v = document.createElement('video'); v.poster = e.poster; v.playsInline = true;
-  v.setAttribute('disablepictureinpicture', ''); v.setAttribute('controlslist', 'nofullscreen');
+  v.setAttribute('controlslist', 'nofullscreen'); // picture-in-picture stays allowed: it shows just the 9:16 video, no page or black sides
  }
  v.preload = 'auto'; v.muted = muted;
  if (useAudio) titlePage(st, e, k);
@@ -510,10 +510,16 @@ if ('mediaSession' in navigator){
  h('seekto', d => { const m = media(); if (m && d.seekTime != null) m.currentTime = d.seekTime; });
  h('previoustrack', () => jump(cur - 1));
  h('nexttrack', () => jump(cur + 1));
+ h('enterpictureinpicture', () => pip()); // Android Chrome: leaving the app while a video plays opens the video itself in picture-in-picture
 }
+/* picture-in-picture on the video element itself, so the floating window has the video's own 9:16 shape */
+function pip(){ const m = media(); if (!m || m.tagName !== 'VIDEO' || !document.pictureInPictureEnabled || document.pictureInPictureElement === m) return Promise.resolve(); return m.requestPictureInPicture().catch(() => {}); }
 document.addEventListener('visibilitychange', () => {
  if (audioMode || cur < 0) return;
- if (document.hidden){ const m = media(); if (m && m.tagName === 'VIDEO' && unlocked && !userPaused){ bgAudio = true; reopen({play: true}); } }
+ // a video in picture-in-picture keeps playing as video; only switch to background audio when it isn't floating
+ // (Android opens the window just after the page hides, so wait a moment there; elsewhere switch at once, as timers may stop)
+ if (document.hidden){ const go_ = () => { const m = media(); if (document.hidden && !document.pictureInPictureElement && m && m.tagName === 'VIDEO' && unlocked && !userPaused){ bgAudio = true; reopen({play: true}); } };
+  if (/Android/i.test(navigator.userAgent) && document.pictureInPictureEnabled) setTimeout(go_, 500); else go_(); }
  else if (bgAudio){ bgAudio = false; reopen(); }
 });
 function syncAudio(){ feed.querySelectorAll('.audb').forEach(b => { b.setAttribute('aria-pressed', audioMode); b.querySelector('span').textContent = audioMode ? 'Audio only: on' : 'Audio only: off'; }); }
