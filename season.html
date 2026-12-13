@@ -33,6 +33,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
 /* contain, not cover: on phones taller than 9:16 (most 19.5:9 and 20:9 screens) cover cut ~10% off each side,
    clipping captions and art; contain shows the whole frame with thin bands above and below */
 .stage img,.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.stage{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,transparent 16%,transparent 58%,rgba(10,4,10,.85) 100%)}
 .meta{position:absolute;left:16px;right:84px;bottom:calc(64px + env(safe-area-inset-bottom));pointer-events:none}
 .meta small{display:block;color:var(--acc);font-weight:600;font-size:13px}
@@ -360,7 +361,7 @@ function activate(k, opt = {}){
  if (useAudio){ v = AUD; v.removeAttribute('src'); }
  else {
   v = document.createElement('video'); v.poster = e.poster; v.playsInline = true;
-  v.setAttribute('controlslist', 'nofullscreen'); // picture-in-picture stays allowed: it shows just the 9:16 video, no page or black sides
+  v.setAttribute('controlslist', 'nodownload nofullscreen noremoteplayback'); v.disableRemotePlayback = true; v.draggable = false; // picture-in-picture stays allowed: it shows just the 9:16 video, no page or black sides
  }
  v.preload = 'auto'; v.muted = muted;
  if (useAudio) titlePage(st, e, k);
@@ -383,6 +384,20 @@ function activate(k, opt = {}){
   if (err && err.status === 401){ if (window.WOTW_GATE) window.WOTW_GATE.setNext(location.pathname + location.search + location.hash); toast('Please sign in to watch.'); setTimeout(() => location.replace('/account?mode=login'), 1200); return; }
   toast(err && err.status === 402 ? lockMsg(e, useAudio) : 'Could not load the video. Reload and try again.');
  });
+ // links to the files are short-lived (a few minutes, so a copied link soon stops working): when one runs out
+ // mid-episode the next request fails, so fetch a fresh link and carry on from the same moment
+ let fixes = 0;
+ v.onerror = () => {
+  if (cur !== k || !v.isConnected || !v.getAttribute('src') || fixes++ > 2) return;
+  const t = v.currentTime || at, want = !userPaused && (play || t > 0);
+  for (const key of Object.keys(vcache)) if (key === e.id || key.startsWith(e.id + ':')) delete vcache[key];
+  videoUrl(e, useAudio ? 'audio' : 'video', lang).then(u => {
+   if (cur !== k || !v.isConnected) return;
+   v.addEventListener('loadedmetadata', () => { if (t) v.currentTime = t; if (want) v.play().catch(() => {}); }, {once: true});
+   v.src = u;
+  }).catch(() => {});
+ };
+ v.addEventListener('playing', () => { fixes = 0; }, {once: true});
  // ask for the next episode's link now, so swiping up starts it without waiting for the server
  if (EPS[k + 1]) videoUrl(EPS[k + 1], useAudio ? 'audio' : 'video', langOf(EPS[k + 1])).catch(() => {});
  v.ontimeupdate = () => { paint(st, v); capAt(st, v.currentTime); posState(v); if (PROG && v.currentTime > 0) PROG.tick(e, v.currentTime, v.duration); };
@@ -573,6 +588,9 @@ async function bigScreen(){
   await root.requestFullscreen();
  } catch(e){ toast('This view does not allow full screen. The feed already fills the page. Open it in its own tab for more room.'); }
 }
+/* no "Save video as…": the long-press / right-click menu is off on the player, and media can't be dragged out */
+feed.addEventListener('contextmenu', ev => { if (ev.target.closest('.stage')) ev.preventDefault(); });
+feed.addEventListener('dragstart', ev => { if (ev.target.closest('.stage')) ev.preventDefault(); });
 feed.addEventListener('click', ev => {
  const sb = ev.target.closest('button[data-season]'); if (sb){ unlocked = true; return openSeason(+sb.dataset.season); }
  const s = ev.target.closest('.slide[data-i]'); if (!s) return; const k = +s.dataset.i;

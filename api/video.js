@@ -9,7 +9,7 @@
    name: clean/ep01.mp4, clean/vedas/v01.mp4, clean/science/wos01.mp4. Answers 404 when there is no clean file yet.
    GET /api/video?list=clean (admins only) answers {ids: [...]}: the episodes that have a clean file. */
 const {getPaywall, isMember, isAdmin, signedIn, presign} = require('../lib/shared.js');
-const TTL = 600;
+const TTL = 180; // short-lived: a copied link stops working within minutes; the player fetches a fresh one when needed
 
 const r2 = () => { const E = process.env; return E.R2_ACCOUNT_ID && E.R2_ACCESS_KEY_ID && E.R2_SECRET_ACCESS_KEY && E.R2_BUCKET ? {accountId: E.R2_ACCOUNT_ID, accessKeyId: E.R2_ACCESS_KEY_ID, secret: E.R2_SECRET_ACCESS_KEY, bucket: E.R2_BUCKET} : null; };
 async function cleanIds(c){
@@ -31,6 +31,9 @@ module.exports = async (req, res) => {
     const c = r2(); if (!c) return res.status(200).json({ids: []});
     try { return res.status(200).json({ids: await cleanIds(c)}); } catch(e){ return res.status(502).json({error: 'could not list clean files'}); }
   }
+  // only the site's own pages may ask for links: browsers mark cross-site requests, so other sites can't embed or scrape it
+  const sfs = req.headers['sec-fetch-site'];
+  if (sfs && sfs !== 'same-origin' && sfs !== 'none') return res.status(403).json({error: 'not allowed'});
   const id = String(req.query.id || ''), kind = req.query.kind === 'audio' ? 'audio' : 'video';
   const lang = /^[a-z]{2}$/.test(req.query.lang || '') && req.query.lang !== 'en' ? req.query.lang : '';
   // Whisker: ep05 -> ep05.mp4. Vedas: v01 / s2e01 -> vedas/v01.mp4. Paywall switches work for every series (supabase/004)
