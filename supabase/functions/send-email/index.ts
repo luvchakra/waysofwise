@@ -9,7 +9,8 @@
 //
 // POST body (admins, with their Supabase token):
 //   {"kind": "test", "to": "optional@address"}   a short test email (defaults to the admin's own email)
-//   {"kind": "invite", "to": "a@b.com", "link": "https://.../invite.html"}   the Pilot invite email (template pilot_invite)
+//   {"kind": "invite", "to": "a@b.com", "link": "https://.../invite", "access": "free for 30 days, until 12 January 2027"}
+//      the Pilot invite email (template pilot_invite; access fills {{ .Access }})
 //   {"kind": "template_test", "template": "recovery", "to": "optional"}   that template with sample values
 // Answers {sent: true} or {sent: false, error: "<short plain reason>", code}.
 import nodemailer from "npm:nodemailer@6.10.1";
@@ -159,10 +160,11 @@ Deno.serve(async (req) => {
     const cfg = await settings();
     const fromAddr = cfg.from_email || cfg.username || "";
     let m: { subject: string; html: string };
-    if (kind === "invite") m = render(cfg, "pilot_invite", { ConfirmationURL: link, Email: to, SiteURL: new URL(link).origin });
+    const accessText = String(body.access || "").replace(/[^\p{L}\p{N} ,.\-]/gu, "").slice(0, 120) || "free, with no end date";
+    if (kind === "invite") m = render(cfg, "pilot_invite", { ConfirmationURL: link, Email: to, SiteURL: new URL(link).origin, Access: accessText });
     else if (kind === "template_test") {
       const tk = String(body.template || "");
-      m = render(cfg, tk, { ConfirmationURL: "https://waysofwise.com/account.html#sample-link", Token: "123456", TokenHash: "sample", Email: to, NewEmail: to, SiteURL: "https://waysofwise.com", RedirectTo: "https://waysofwise.com/account.html" });
+      m = render(cfg, tk, { ConfirmationURL: "https://waysofwise.com/account.html#sample-link", Token: "123456", TokenHash: "sample", Email: to, NewEmail: to, SiteURL: "https://waysofwise.com", RedirectTo: "https://waysofwise.com/account.html", Access: "free for 30 days, until 12 January 2027" });
       m.subject = "[Test] " + m.subject;
     } else m = { subject: "Test email from The Ways of the Wise", html: `<p style="font-family:Arial,sans-serif;font-size:16px">&#127775; Your email settings work. Emails will be sent from <b>${esc(fromAddr)}</b>.</p>` };
     await deliver(cfg, to, m.subject, m.html);
