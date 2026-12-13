@@ -46,6 +46,8 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
 .lgm button[aria-checked=true]{background:var(--acc);color:#2b1a1e}
 .lgm button:hover,.lgm button:focus-visible{outline:2px solid var(--acc)}
 .lgm hr{border:0;border-top:1px solid rgba(255,255,255,.12);margin:6px 4px}
+.lgchip{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;margin:6px 0 2px;padding:6px 12px;border:0;border-radius:99px;background:rgba(255,255,255,.16);color:#fff;font:700 14px/1.2 Inter,'Noto Sans Devanagari',system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
+.lgchip:hover,.lgchip:focus-visible{background:var(--acc);color:#2b1a1e;outline:none}.lgchip svg{flex:none}
 .dcap{position:absolute;z-index:1;left:5%;right:5%;top:12.5%;min-height:16%;display:none;place-items:center;padding:10px 14px;border-radius:16px;background:rgba(24,12,20,.45);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);pointer-events:none;
  color:#fff8ec;font:600 clamp(16px,2.35vh,22px)/1.45 'Noto Sans Devanagari','Mukta',Inter,system-ui,sans-serif;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.6);text-wrap:balance}
 .dcap.on{display:grid}.dcap.low{top:25%}.dcap.n{font-style:normal}
@@ -228,6 +230,9 @@ let bgAudio = false, userPaused = false, LOCK = {};
 const LANGS = {en: 'English', hi: 'हिंदी'};
 let LANG = 'en', DCAPS = true; try { LANG = localStorage.getItem('wotw.lang') || 'en'; DCAPS = localStorage.getItem('wotw.dcaps') !== '0'; } catch(e){}
 const langOf = e => LANG !== 'en' && e.langs && e.langs[LANG] ? LANG : 'en';
+const GLOBE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg>';
+/* the chip under the title: one tap to the other language (or the menu when an episode has more than two) */
+const chipText = e => { const l = langOf(e), names = Object.keys(e.langs); return GLOBE + (l !== 'en' ? 'Watch in English' : names.length === 1 ? `${e.langs[names[0]].name || LANGS[names[0]]} में देखें` : 'Change language'); };
 const tr = (e, f) => { const l = langOf(e); return l !== 'en' && e.langs[l][f] || e[f]; };
 const AUD = document.createElement('audio'); AUD.setAttribute('playsinline', '');
 const QS = new URLSearchParams(location.search), HERE = Math.max(1, parseInt(QS.get('s'), 10) || 1), PAGES = {};
@@ -260,7 +265,7 @@ function slideHTML(e, k){
   <img src="${esc(e.poster)}" alt="" loading="${k < 2 ? 'eager' : 'lazy'}">
   <button class="tap" aria-label="Play or pause ${esc(e.title)}"></button>
   <div class="shade"></div>
-  <div class="meta"><small>Season ${seasonOf(e)} · Episode ${epIn(e)} · ${esc(e.len)}</small>${lockChip(e)}<h2>${esc(tr(e, 'title'))}</h2><p>${esc(tr(e, 'nugget'))}</p></div>${e.langs ? '<div class="dcap" aria-live="polite"></div>' : ''}
+  <div class="meta"><small>Season ${seasonOf(e)} · Episode ${epIn(e)} · ${esc(e.len)}</small>${lockChip(e)}${e.langs ? `<button class="lgchip" aria-label="Change language">${chipText(e)}</button>` : ''}<h2>${esc(tr(e, 'title'))}</h2><p>${esc(tr(e, 'nugget'))}</p></div>${e.langs ? '<div class="dcap" aria-live="polite"></div>' : ''}
   <div class="rail">
    <button class="act shb" aria-label="Share ${esc(e.title)}">${I.share}<span>Share</span></button>
    <button class="act snd" aria-label="Sound on or off">${muted ? I.mute : I.snd}<span>Sound</span></button>
@@ -461,6 +466,7 @@ function setLang(l, e){
  feed.querySelectorAll('.slide[data-i]').forEach(s => {
   const x = EPS[+s.dataset.i]; if (!x) return;
   s.querySelector('.meta h2').textContent = tr(x, 'title'); s.querySelector('.meta p').textContent = tr(x, 'nugget');
+  const c = s.querySelector('.lgchip'); if (c) c.innerHTML = chipText(x);
   const b = s.querySelector('.lgb'); if (b){ const on = langOf(x) !== 'en'; b.setAttribute('aria-pressed', on); b.querySelector('b').textContent = on ? 'A' : 'अ'; b.querySelector('span').textContent = 'Language: ' + (LANGS[langOf(x)] || langOf(x)); }
  });
  unlocked = true; reopen();
@@ -576,6 +582,7 @@ feed.addEventListener('click', ev => {
  if (lb){ const st = slide(k).querySelector('.stage'), e = EPS[k]; st.querySelector('.lgm')?.remove();
   if (lb.dataset.dcaps){ DCAPS = !DCAPS; try { localStorage.setItem('wotw.dcaps', DCAPS ? '1' : '0'); } catch(err){} dubCaps(st, e, langOf(e)); toast(DCAPS ? 'Captions on.' : 'Captions off.'); return; }
   if (lb.dataset.lang !== langOf(e)) setLang(lb.dataset.lang, e); return; }
+ if (ev.target.closest('.lgchip')){ const e = EPS[k], ls = Object.keys(e.langs); if (ls.length === 1) return setLang(langOf(e) === 'en' ? ls[0] : 'en', e); return langMenu(slide(k).querySelector('.stage'), e); }
  if (ev.target.closest('.lgb')){ const st = slide(k).querySelector('.stage'); return st.querySelector('.lgm') ? st.querySelector('.lgm').remove() : langMenu(st, EPS[k]); }
  if (ev.target.closest('.fsb')) return bigScreen();
  if (ev.target.closest('.shb, .nudge')){ unlocked = true; clearInterval(nextT); slide(k).querySelector('.nextin')?.remove(); return openShare(EPS[k]); }
