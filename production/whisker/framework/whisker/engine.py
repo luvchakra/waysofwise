@@ -392,7 +392,7 @@ def fit_size(ctx, text, font, size, max_lines, min_size, outline=9, weight=cairo
         n = len(_wrap(ctx, text, maxw))
         if n <= max_lines:
             return sz, n
-    if text not in _TOO_LONG:
+    if max_lines > 1 and text not in _TOO_LONG:
         _TOO_LONG.add(text)
         print(f'  caption needs {n} lines even at {min_size}px, split it: {text[:60]}...', file=sys.stderr)
     return min_size, n
@@ -442,7 +442,7 @@ def source_card(ctx, quotes, tl, dur):
     ctx.set_font_size(size)
     h = 0
     for i, (q, r) in enumerate(quotes):
-        h += len(_wrap(ctx, '\u201c' + q + '\u201d', SAFE['right'] - SAFE['left'])) * size * 1.22 + 26 + 48 + (70 if i < len(quotes) - 1 else 0)
+        h += len(_wrap(ctx, '\u201c' + q + '\u201d', SAFE['right'] - SAFE['left'] - 2 * 11 - 16)) * size * 1.22 + 26 + 48 + (70 if i < len(quotes) - 1 else 0)
     y = max(520, 960 - h / 2)
     for i, (q, r) in enumerate(quotes):
         ai = a * smooth((tl - 0.5 - 0.9 * i) / 0.9)
@@ -461,7 +461,9 @@ def overlays(ctx, ep, s, tl):
         half = len(words) // 2 if len(words) > 3 else 0
         top, big = (' '.join(words[:half]), ' '.join(words[half:])) if half else ('', ep.title)
         text_block(ctx, top, 'Yatra One', 70, 470, '#fff1d6', a, outline=10)
-        bsz, bn = fit_size(ctx, big, 'Yatra One', 116, 2, 84, outline=14, weight=cairo.FONT_WEIGHT_NORMAL)
+        bsz, bn = fit_size(ctx, big, 'Yatra One', 116, 1, 92, outline=14, weight=cairo.FONT_WEIGHT_NORMAL)
+        if bn > 1:   # keep a short title on one line if a slightly smaller size does it; otherwise two lines
+            bsz, bn = fit_size(ctx, big, 'Yatra One', 116, 2, 84, outline=14, weight=cairo.FONT_WEIGHT_NORMAL)
         text_block(ctx, big, 'Yatra One', bsz, 600, '#ffe0a6', a, outline=14, lh=1.05)
         text_block(ctx, ep.subtitle, 'Kalam', 50, 600 + bsz * 1.05 * bn + 10, '#fff6e6',
                    a * smooth((tl - 0.5) / 0.7), outline=8)
