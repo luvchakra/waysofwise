@@ -12,6 +12,8 @@ It is a copy of the claude.ai artifact pages, adapted to run on GitHub Pages.
 | `season.html?s=N` | Reels-style feed for Whisker season N (swipe up, seek bar, full screen, Auto next and Audio only toggles remembered per browser, lock-screen controls). Add `#ep05` to open an episode |
 | `vedas.html` | Vedas season shelf (episodes still open on claude.ai) |
 | `science.html` | Science season shelf. Episodes open on claude.ai until `SCIENCE_ON_SITE` is true in `config.js`, then in `season.html?series=science&s=N` |
+| `library.html` | Your library: Continue watching, Shared with you, History (by day, remove or clear), Your shares, Purchases |
+| `/e/<id>` | Short share link (`api/e.js`): link preview for WhatsApp/Instagram/X, then opens the episode. `?t=42` starts at 0:42, `?r=<code>` says who shared it |
 | `admin.html` | Paywall settings: per episode, video and audio can each be Free (default) or Members. Password protected |
 
 ## Data
@@ -63,3 +65,11 @@ The videos are not in this repository. `config.js` decides where they come from:
 - `isMember()` in `lib/shared.js` is the single subscriber check. It asks Supabase `is_member()`: an active membership (or admin). When Razorpay/Stripe is added, its webhook only needs to set `membership_status = 'active'` and `member_until` on the viewer's profile.
 - Videos live in the private R2 bucket `waysofwise-media-apac` (Asia-Pacific, close to viewers in India).
 - Environment variables on Vercel: `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`.
+
+## Watch history, resume and sharing
+
+- `progress.js` keeps every episode's position in the browser (`wotw.prog`), so resume is instant and works signed out. The feed picks up where you left off, the episode list shows red progress bars and "Watched", and the home page shows "Continue watching".
+- Signed-in viewers sync to Supabase in batches: every 20 s while something changed, on pause, end and swipe, and when the page is hidden or closed (`keepalive`). One call carries every changed episode; history from before signing in goes up on the first sign-in.
+- Supabase (`supabase/002_library.sql`, applied to the live project): `watch_progress` (one row per viewer per episode: position, duration, finished, plays, first and last watched, hidden), `shares`, `share_opens`, `entitlements` (purchases, filled by the payment webhook later), plus `profiles.display_name` and `profiles.share_code`. Functions: `save_progress(items)`, `my_progress()`, `my_library()`, `note_share()`, `claim_share()`, `hide_history()`, `set_display_name()`. Row-level security everywhere; viewers only see their own rows.
+- Share button on every episode (and a "Share this lesson" prompt with a 5 s pause before Auto next): WhatsApp, Telegram, X, the phone's own share sheet, or copy the link, optionally starting at the current time. The message is the episode's one-line lesson.
+- Every page has Open Graph tags; `/e/<id>` previews show the episode poster, title and lesson (posters need a `.jpg` beside the `.webp`).
