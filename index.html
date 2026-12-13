@@ -14,82 +14,118 @@
 <meta property="og:url" content="https://waysofwise.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Kalam:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--bg:#170f19;--ink:#f6eadb;--mute:#c7b3a8;--acc:#f29a2e;--sup:#6fbdb5;--card:#2a1d2c}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
-body{background:radial-gradient(120% 70% at 50% 0%,#3a2440 0%,var(--bg) 70%) fixed;min-height:100dvh}
-main{max-width:980px;margin:auto;padding:clamp(28px,6vh,64px) 18px 48px}
-header{text-align:center;margin-bottom:clamp(22px,4vh,40px)}
-h1{font:400 clamp(36px,6vw,58px)/1.05 'Yatra One',serif;margin:0 0 10px;text-wrap:balance}
-header p{margin:0;font:700 clamp(17px,2.2vw,21px)/1.35 Kalam,cursive;color:#ffe6c0}
-.shows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
-a.show{display:grid;grid-template-columns:42% 1fr;gap:16px;align-items:end;padding:14px;border-radius:18px;background:var(--card);color:inherit;text-decoration:none;
- box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .2s,box-shadow .2s}
-a.show:hover,a.show:focus-visible{transform:translateY(-3px);box-shadow:0 0 0 3px var(--acc),0 14px 34px rgba(0,0,0,.45);outline:none}
-.poster{aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#000}
-.poster img{width:100%;height:100%;object-fit:cover;display:block}
-.show small{display:block;color:var(--acc);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
-.show h2{font:400 clamp(24px,3vw,30px)/1.1 'Yatra One',serif;margin:6px 0 8px;text-wrap:balance}
-.show p{margin:0 0 14px;color:var(--mute);font-size:15px}
-.you{display:flex;justify-content:flex-end;gap:8px;margin:-8px 0 14px}
-.you a{padding:6px 12px;border-radius:99px;background:rgba(20,10,18,.6);color:var(--acc);font-weight:600;font-size:14px;text-decoration:none}
-.you a:hover,.you a:focus-visible{background:var(--acc);color:#2b1a1e;outline:none}
-.cont{display:flex;gap:14px;align-items:center;margin:0 0 22px;padding:12px;border-radius:16px;background:var(--card);color:inherit;text-decoration:none;box-shadow:0 0 0 2px rgba(242,154,46,.5)}
-.cont:hover,.cont:focus-visible{box-shadow:0 0 0 3px var(--acc);outline:none}
-.cont .th{position:relative;flex:none;width:64px;aspect-ratio:9/16;border-radius:8px;overflow:hidden;background:#000}
-.cont img{width:100%;height:100%;object-fit:cover;display:block}
-.cont .th i{position:absolute;left:0;bottom:0;height:3px;background:#e0566b}
-.cont small{display:block;color:var(--acc);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
-.cont b{display:block;font:400 22px/1.15 'Yatra One',serif}
-.cont span.m{color:var(--mute);font-size:14px}
-.go{display:inline-block;padding:8px 14px;border-radius:99px;background:var(--acc);color:#2b1a1e;font-weight:700;font-size:14px}
-@media(prefers-reduced-motion:reduce){a.show{transition:none}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Yatra+One&family=Kalam:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script src="browse.js"></script>
+<link rel="stylesheet" href="site.css">
 <script src="config.js"></script>
 <script src="auth.js"></script>
 <script src="progress.js"></script>
+<script src="browse.js"></script>
+<style>
+/* Home, for children and families: a friendly hello, three big character tiles, a bright "keep watching" card,
+   then one colourful shelf per series. Rounded Baloo 2 headings, big tap targets, no extra libraries. */
+body{background:radial-gradient(90% 50% at 0% 0%,rgba(255,159,67,.20),transparent 60%),radial-gradient(80% 45% at 100% 8%,rgba(142,125,255,.22),transparent 60%),radial-gradient(90% 40% at 50% 100%,rgba(46,196,182,.14),transparent 60%),var(--bg) fixed}
+.k{font-family:'Baloo 2',Inter,system-ui,sans-serif}
+.hi{padding:20px var(--pad) 4px}
+.hi h1{margin:0;font:800 clamp(30px,8vw,48px)/1.05 'Baloo 2',sans-serif;letter-spacing:-.01em}
+.hi h1 span{background:linear-gradient(90deg,#ffb347,#ff7eb3 55%,#a99bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hi p{margin:4px 0 0;font:600 18px/1.35 'Baloo 2',sans-serif;color:var(--mute)}
+/* character tiles */
+.pals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px var(--pad) 4px}
+.pal{--c:#ff9f43;position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px 12px;border-radius:24px;text-decoration:none;color:#fff;text-align:center;
+ background:linear-gradient(160deg,color-mix(in srgb,var(--c) 92%,#fff) 0%,var(--c) 45%,color-mix(in srgb,var(--c) 70%,#000) 100%);
+ box-shadow:0 6px 0 color-mix(in srgb,var(--c) 55%,#000),0 14px 26px rgba(0,0,0,.35);transition:transform .15s,box-shadow .15s}
+.pal:active{transform:translateY(4px);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 55%,#000),0 8px 16px rgba(0,0,0,.3)}
+@media(hover:hover){.pal:hover{transform:translateY(-3px) rotate(-1deg)}}
+.pal.w{--c:#f7882f}.pal.v{--c:#7b61ff}.pal.s{--c:#14a89a}
+.face{display:block;width:min(24vw,104px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:#000;border:4px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.face img{width:100%;height:100%;object-fit:cover;object-position:var(--x) var(--y);transform:scale(var(--z));transform-origin:var(--x) var(--y)}
+.pal .t{display:flex;flex-direction:column;align-items:center;gap:3px}
+.pal b{font:800 clamp(16px,4.6vw,22px)/1.05 'Baloo 2',sans-serif;text-shadow:0 2px 0 rgba(0,0,0,.18)}
+.pal small{font:700 12px/1.2 Inter,sans-serif;opacity:.92}
+.pal i{position:absolute;top:-8px;right:-4px;font-style:normal;font:800 12px/1 Inter,sans-serif;background:#fff;color:#2b1a1e;padding:5px 8px;border-radius:99px;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+/* keep watching / start here card */
+.feat{position:relative;display:flex;gap:14px;align-items:center;margin:20px var(--pad) 0;padding:12px;border-radius:26px;overflow:hidden;isolation:isolate;color:inherit;text-decoration:none;
+ background:linear-gradient(120deg,#3b2a5c,#5a2d55);box-shadow:0 0 0 2px rgba(255,255,255,.08) inset,0 14px 30px rgba(0,0,0,.35)}
+.feat .bg{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(22px) saturate(1.4);opacity:.45;z-index:-1}
+.feat .th{position:relative;flex:none;width:min(32vw,150px);aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#000;border:3px solid #fff;transform:rotate(-2deg);box-shadow:0 8px 20px rgba(0,0,0,.45)}
+.feat .th img{width:100%;height:100%;object-fit:cover}
+.feat small{display:inline-block;background:#ffd166;color:#3a2400;font:800 12px/1 Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:6px 10px;border-radius:99px}
+.feat h2{margin:8px 0 4px;font:800 clamp(22px,6vw,34px)/1.05 'Baloo 2',sans-serif;text-wrap:balance}
+.feat p{margin:0 0 12px;color:#f1e4f0;font-size:14px;line-height:1.4;max-width:520px}
+.feat .go{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px 0 8px;border-radius:99px;background:#ffd166;color:#3a2400;font:800 17px/1 'Baloo 2',sans-serif;box-shadow:0 4px 0 #c99a2e}
+.feat .go b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#3a2400;color:#ffd166;font-size:14px}
+.feat .pb{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.3)}.feat .pb i{display:block;height:100%;background:var(--red)}
+@media(min-width:900px){.feat{padding:18px;gap:28px}.feat .th{width:170px}.pals{gap:18px}.pal{flex-direction:row;justify-content:center;gap:16px;padding:16px;text-align:left}.pal .t{align-items:flex-start}}
+/* colourful shelves */
+.shelf{--c:#f7882f}.shelf.w{--c:#f7882f}.shelf.v{--c:#8e7dff}.shelf.s{--c:#22b8a9}.shelf.c{--c:#ff6b8b}
+.shead h2{font:800 22px/1.1 'Baloo 2',sans-serif}
+.shead .av{width:46px;height:46px;border:3px solid var(--c)}
+.shead .more{border:0;background:var(--c);color:#fff;font-weight:800;padding:9px 14px;box-shadow:0 3px 0 color-mix(in srgb,var(--c) 55%,#000)}
+.shelf .ep .th{border-radius:18px;box-shadow:0 0 0 3px transparent}
+.shelf .ep:hover .th,.shelf .ep:focus-visible .th{box-shadow:0 0 0 3px var(--c)}
+.shelf .ep b{font-size:14.5px}
+.bye{text-align:center;margin:34px var(--pad) 8px;color:var(--mute);font:600 16px/1.4 'Baloo 2',sans-serif}
+@media(prefers-reduced-motion:reduce){.pal{transition:none}}
+</style>
 </head>
 <body>
-<main>
- <header>
-  <h1>The Ways of the Wise</h1>
-  <p>Old wisdom, told as short stories. Pick a series.</p>
- </header>
- <nav class="you"><a href="library.html">Your library</a><a href="account.html">Account</a></nav>
- <a class="cont" id="cont" hidden></a>
- <div class="shows">
-  <a class="show" href="whisker.html">
-   <div class="poster"><img src="img/ep01.webp" alt="Whisker the alley cat at dusk"></div>
-   <div><small id="cw">Episodes</small><h2>The Ways of Whisker</h2><p>Whisker, a calm alley cat who lives by the Tao, and Tiger, the young cat who learns from him.</p><span class="go">Watch &rarr;</span></div>
-  </a>
-  <a class="show" href="vedas.html">
-   <div class="poster"><img src="img/vedas/ep01.webp" alt="Baba and Baby on a Kolkata rooftop at night"></div>
-   <div><small id="cv">Episodes</small><h2>The Way of Vedas</h2><p>Baba and Baby, a Bengali father and daughter, find the Rig Veda in everyday life.</p><span class="go">Watch &rarr;</span></div>
-  </a>
-  <a class="show" href="science.html">
-   <div class="poster"><img src="img/science/ep01.webp" alt="Kaalu the black cat in his lab glasses"></div>
-   <div><small id="cs">Episodes</small><h2>The Ways of Science</h2><p>Kaalu, a black cat with lab glasses, and Tara, who always asks "How do we know?", test superstitions with simple science.</p><span class="go">Watch &rarr;</span></div>
-  </a>
- </div>
+<header class="appbar"><a class="brand" href="index.html" aria-label="The Ways of the Wise, home"><i>W</i><span>The Ways of the Wise</span></a><nav class="toplinks" aria-label="Site"><a href="index.html" aria-current="page">Home</a><a href="whisker.html">Whisker</a><a href="vedas.html">Vedas</a><a href="science.html">Science</a><a href="library.html">Library</a></nav><a class="icon" href="account.html" aria-label="Account"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a></header>
+<main class="page">
+ <section class="hi"><h1 id="hello">Hello! <span>It&#39;s story time.</span></h1><p>Which friend's story shall we watch today?</p></section>
+ <nav class="pals" aria-label="Series">
+  <a class="pal w" href="whisker.html"><span class="face" style="--x:47%;--y:87%;--z:2.6"><img src="img/ep01.webp" alt=""></span><span class="t"><b>Whisker</b><small>the calm alley cat</small></span><i id="nw">48</i></a>
+  <a class="pal v" href="vedas.html"><span class="face" style="--x:50%;--y:86%;--z:1.35"><img src="img/vedas/ep01.webp" alt=""></span><span class="t"><b>Baba &amp; Baby</b><small>stories from the Vedas</small></span><i id="nv">18</i></a>
+  <a class="pal s" href="science.html"><span class="face" style="--x:51%;--y:65%;--z:2.4"><img src="img/science/ep01.webp" alt=""></span><span class="t"><b>Kaalu &amp; Tara</b><small>science detectives</small></span><i id="ns">28</i></a>
+ </nav>
+ <a class="feat" id="feat" href="season.html?s=1#ep01"><img class="bg" src="img/ep01.webp" alt=""><span class="th"><img id="fi" src="img/ep01.webp" alt="" fetchpriority="high"></span><div><small id="fk">Start here</small><h2 id="ft">Waiting for the Mud to Settle</h2><p id="fp">Whisker's very first story. Two minutes, one small lesson.</p><span class="go"><b>&#9654;</b><span id="fb">Play</span></span></div></a>
+ <section class="shelf c" id="s-cont" hidden><div class="shead"><h2>More to finish</h2><a class="more" href="library.html">Library</a></div><div class="row" id="cont"></div></section>
+ <div id="shelves"></div>
+ <p class="bye">New stories arrive every week. Come back soon!</p>
 </main>
+<nav class="tabbar" aria-label="Site"><a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="whisker.html"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l4 4h8l4-4v9a8 7 0 01-16 0z"/><circle cx="9" cy="12.5" r="1" fill="currentColor"/><circle cx="15" cy="12.5" r="1" fill="currentColor"/></svg><span>Whisker</span></a><a href="vedas.html"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1 6.5-1 9 1 2.5-2 6-2 9-1v13c-3-1-6.5-1-9 1-2.5-2-6-2-9-1z"/><path d="M12 6.5v13"/></svg><span>Vedas</span></a><a href="science.html"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.4 9.3A1.8 1.8 0 006.2 21h11.6a1.8 1.8 0 001.6-2.7L14 9V3"/><path d="M7.5 15h9"/></svg><span>Science</span></a><a href="library.html"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M20 7v10"/><path d="M8 9.5l4.5 2.5L8 14.5z" fill="currentColor"/></svg><span>Library</span></a></nav>
 <script>
-const count = (file, id) => fetch(file).then(r => r.json()).then(l => {
-  const n = l.filter(e => e && (e.video || e.src)).length;
-  document.getElementById(id).textContent = n + (n === 1 ? ' episode' : ' episodes');
-}).catch(() => {});
-/* Continue watching: straight from this browser's saved progress, no network */
 {
- const P = window.WOTW_PROG, x = P && P.recent(10).find(x => !x.c && x.p > 5 && x.pg && x.title && /^season\.html\?[^#]*#[a-z0-9]+$/.test(x.pg));
- if (x){
-  const el = document.getElementById('cont'), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const mm = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
-  el.href = x.pg; el.hidden = false;
-  el.innerHTML = `<span class="th"><img src="${esc(x.poster)}" alt=""><i style="width:${x.d ? Math.min(100, x.p / x.d * 100).toFixed(1) : 0}%"></i></span><span><small>Continue watching</small><b>${esc(x.title)}</b><span class="m">${mm(x.p)}${x.d ? ' of ' + mm(x.d) : ''} · tap to pick up where you left off</span></span>`;
+const B = window.WOTW_BROWSE, P = window.WOTW_PROG, esc = B.esc;
+const $ = id => document.getElementById(id);
+const KEYS = ['whisker', 'vedas', 'science'];
+const TITLE = {whisker: "Whisker's stories", vedas: "Baba & Baby's stories", science: "Kaalu & Tara's experiments"};
+{ const h = new Date().getHours(); $('hello').firstChild.textContent = (h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening') + '! '; }
+/* placeholders keep the page from jumping while the lists load */
+$('shelves').innerHTML = KEYS.map(k => `<section class="shelf ${k[0]}" id="sh-${k}"><a class="shead" href="${B.SERIES[k].page}"><span class="av"></span><span><h2>${esc(TITLE[k])}</h2><small>&nbsp;</small></span><span class="more">See all</span></a><div class="row">${'<span class="ep"><span class="th"></span></span>'.repeat(6)}</div></section>`).join('');
+const draw = lists => {
+ const all = {}; lists.forEach(l => l.forEach(e => all[e.id] = e));
+ lists.forEach((l, i) => {
+  const k = KEYS[i], S = B.SERIES[k], el = $('sh-' + k);
+  if (!l.length){ el.hidden = true; return; }
+  const seasons = new Set(l.map(e => e.s)).size;
+  /* start from the first episode this viewer has not finished, so the shelf moves along with them */
+  const at = Math.max(0, l.findIndex(e => !(P && P.get(e.id) && P.get(e.id).c)));
+  const pick = l.slice(at, at + 14).concat(at + 14 > l.length ? l.slice(0, Math.min(at, at + 14 - l.length)) : []);
+  el.querySelector('.av').innerHTML = `<img src="${esc(l[0].poster)}" alt="">`;
+  el.querySelector('small').textContent = `${S.name} · ${l.length} episodes`;
+  $('n' + k[0]).textContent = l.length;
+  el.querySelector('.row').innerHTML = pick.map(e => B.card(e, `Season ${e.s} · Episode ${e.ep}`)).join('');
+ });
+ /* Continue watching and the big card at the top */
+ const rec = P ? P.recent(20).filter(x => all[x.id] && !x.c && x.p > 5) : [];
+ if (rec.length){
+  $('s-cont').hidden = rec.length < 2;
+  $('cont').innerHTML = rec.slice(1).map(x => { const e = all[x.id]; return B.card(e, `${B.SERIES[e.series].short} · ${B.mmss(x.p)}${x.d ? ' of ' + B.mmss(x.d) : ''}`); }).join('');
+  const x = rec[0], e = all[x.id], f = $('feat');
+  f.href = e.url; f.querySelector('.bg').src = $('fi').src = e.poster;
+  $('fk').textContent = 'Keep watching'; $('ft').textContent = e.title;
+  $('fp').textContent = `${B.SERIES[e.series].name} · Season ${e.s}, Episode ${e.ep}`;
+  $('fb').textContent = 'Carry on from ' + B.mmss(x.p);
+  const pb = f.querySelector('.th .pb') || f.querySelector('.th').appendChild(Object.assign(document.createElement('span'), {className: 'pb', innerHTML: '<i></i>'}));
+  pb.firstChild.style.width = x.d ? Math.min(100, x.p / x.d * 100).toFixed(1) + '%' : '0';
  }
+};
+const ready = Promise.all(KEYS.map(B.load)).then(lists => (draw(lists), lists));
+/* signed in: bring in progress from other devices, then redraw once */
+if (P && P.signedIn && P.signedIn()) Promise.all([ready, P.pull()]).then(([lists, ch]) => { if (ch) draw(lists); });
 }
-count('episodes.json', 'cw'); count('vedas.json', 'cv'); count('science.json', 'cs');
 </script>
 </body>
 </html>
