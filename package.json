@@ -1,0 +1,8 @@
+{
+  "name": "waysofwise",
+  "private": true,
+  "description": "Static site plus Vercel functions. The only dependency is nodemailer, used by api/invite.js to send email through SMTP (GoDaddy).",
+  "dependencies": {
+    "nodemailer": "10.6.6"
+  }
+}

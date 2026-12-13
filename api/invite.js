@@ -1,13 +1,14 @@
 /* POST /api/invite   (admins only: Authorization: Bearer <Supabase token>)
    body {"email": "a@b.com", "tier": "pilot", "days": 30 | null, "note": "school pilot", "send": true}
    Saves the invite in Supabase (admin_invite), then, when send is true, emails it:
-   * RESEND_API_KEY set (Vercel env, plus optional INVITE_FROM like "The Ways of the Wise <hello@yourdomain>"):
-     a friendly invite email through Resend.
+   * SMTP_HOST, SMTP_USER, SMTP_PASSWORD set (Vercel env, see lib/mail.js; GoDaddy: smtpout.secureserver.net:465):
+     a friendly invite email from that mailbox.
    * otherwise: a Supabase sign-in link to that address (Supabase's own mailer, which is rate limited and,
      without custom SMTP, only delivers to the project's team members). The admin page always also offers
      WhatsApp, the admin's own email app and a copyable link, so an invite never depends on this.
    Answers {invite, link, email: {sent, via, error}}. */
 const {rpc, bearer, SB_URL, SB_KEY} = require('../lib/shared.js');
+const mail = require('../lib/mail.js');
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -25,18 +26,9 @@ function emailHtml(link, email){
 </div></body></html>`;
 }
 
-async function viaResend(to, link){
-  const r = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: {Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json'},
-    body: JSON.stringify({
-      from: process.env.INVITE_FROM || 'The Ways of the Wise <onboarding@resend.dev>',
-      to: [to], subject: "You're invited to be a Pilot of The Ways of the Wise",
-      html: emailHtml(link, to),
-      text: `You're invited to be a Pilot of The Ways of the Wise! Every video and audio story is open for you. Sign in with ${to} here: ${link}`
-    })
-  });
-  if (!r.ok) throw new Error(`email service ${r.status} ${(await r.text()).slice(0, 160)}`);
+async function viaSmtp(to, link){
+  await mail.send({to, subject: "You're invited to be a Pilot of The Ways of the Wise", html: emailHtml(link, to),
+    text: `You're invited to be a Pilot of The Ways of the Wise! Every video and audio story is open for you. Sign in with ${to} here: ${link}`});
 }
 
 async function viaSupabase(to, origin){
@@ -70,9 +62,9 @@ module.exports = async (req, res) => {
   const out = {invite, link, email: {sent: false, via: null}};
   if (b.send){
     try {
-      if (process.env.RESEND_API_KEY){ await viaResend(email, link); out.email = {sent: true, via: 'resend'}; }
+      if (mail.ready()){ await viaSmtp(email, link); out.email = {sent: true, via: 'smtp'}; }
       else { await viaSupabase(email, origin); out.email = {sent: true, via: 'supabase'}; }
-    } catch(e){ out.email = {sent: false, via: process.env.RESEND_API_KEY ? 'resend' : 'supabase', error: e.message}; }
+    } catch(e){ out.email = {sent: false, via: mail.ready() ? 'smtp' : 'supabase', error: e.message}; }
   }
   return res.status(200).json(out);
 };
