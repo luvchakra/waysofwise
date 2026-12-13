@@ -1,0 +1,228 @@
+{
+ "id": "ep01-hi",
+ "episode": "ep01",
+ "lang": "hi",
+ "language_code": "hi-IN",
+ "model": "bulbul:v3",
+ "note": "Lines and start times follow captions/hi/ep01.vtt (polished script). Each role is made in every voice listed in cast, so the best one can be picked.",
+ "cast": {
+  "W": [
+   "rohan",
+   "aditya",
+   "anand"
+  ],
+  "N": [
+   "priya",
+   "ritu"
+  ],
+  "T": [
+   "kavya",
+   "suhani"
+  ]
+ },
+ "role_pitch": {
+  "T": 0.3
+ },
+ "lines": [
+  {
+   "n": 0,
+   "at": 7.5,
+   "role": "N",
+   "text": "बारिश रुके घंटा हो गया था। पर गली में अब भी टप-टप हो रही थी।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 1,
+   "at": 12.0,
+   "role": "N",
+   "text": "पुराने नीले ड्रम के पास, एक गत्ते पर, पसरा था... व्हिस्कर।",
+   "pace": 0.88,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "slow, a pause before Whisker"
+  },
+  {
+   "n": 2,
+   "at": 18.0,
+   "role": "T",
+   "text": "व्हिस्कर! ब्रूनो मेरी मछली का सिर उठा ले गया! वही, जो आंटी ने मेरे लिए ऊपर से फेंका था!",
+   "pace": 1.15,
+   "pitch": 0.15,
+   "temperature": 0.85,
+   "mood": "upset, out of breath"
+  },
+  {
+   "n": 3,
+   "at": 25.0,
+   "role": "T",
+   "text": "और देखो! वहीं बैठकर मज़े से खा रहा है!",
+   "pace": 1.1,
+   "pitch": 0.1,
+   "temperature": 0.8,
+   "mood": "indignant"
+  },
+  {
+   "n": 4,
+   "at": 29.5,
+   "role": "W",
+   "text": "तो अब तुम क्या करोगे?",
+   "pace": 0.92,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "calm, a little amused"
+  },
+  {
+   "n": 5,
+   "at": 33.0,
+   "role": "T",
+   "text": "जाकर छीन लूँगा! उसके कान पर पंजा मारूँगा! पर... वो तो मुझसे बड़ा है। तुम ही कोई अक़्ल की बात बताओ ना। जल्दी!",
+   "pace": 1.1,
+   "pitch": 0.1,
+   "temperature": 0.9,
+   "mood": "angry, then deflates at \"पर...\""
+  },
+  {
+   "n": 6,
+   "at": 43.0,
+   "role": "W",
+   "text": "ज़रा इसमें झाँको। क्या दिख रहा है?",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "gentle"
+  },
+  {
+   "n": 7,
+   "at": 46.5,
+   "role": "T",
+   "text": "कीचड़। बस कीचड़।",
+   "pace": 0.95,
+   "pitch": -0.05,
+   "temperature": 0.7,
+   "mood": "grumpy"
+  },
+  {
+   "n": 8,
+   "at": 49.6,
+   "role": "W",
+   "text": "तो इसे साफ़ कर दो।",
+   "pace": 0.92,
+   "pitch": 0.05,
+   "temperature": 0.65,
+   "mood": "smiling"
+  },
+  {
+   "n": 9,
+   "at": 53.0,
+   "role": "T",
+   "text": "अरे, हो ही नहीं रहा!",
+   "pace": 1.1,
+   "pitch": 0.15,
+   "temperature": 0.85,
+   "mood": "frustrated"
+  },
+  {
+   "n": 10,
+   "at": 56.5,
+   "role": "W",
+   "text": "बस, बैठ जाओ।",
+   "pace": 0.85,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "soft, slow"
+  },
+  {
+   "n": 11,
+   "at": 60.0,
+   "role": "N",
+   "text": "तो टाइगर बैठ गया। दीवार पर एक कौआ आकर बैठा। चाय वाले का नल टपकता रहा। और धीरे-धीरे, बहुत धीरे-धीरे, मिट्टी नीचे बैठने लगी।",
+   "pace": 0.85,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "slow, peaceful, with pauses"
+  },
+  {
+   "n": 12,
+   "at": 72.4,
+   "role": "T",
+   "text": "अरे... इसमें तो मैं दिख रहा हूँ!",
+   "pace": 0.95,
+   "pitch": 0.15,
+   "temperature": 0.85,
+   "mood": "surprised, delighted"
+  },
+  {
+   "n": 13,
+   "at": 76.0,
+   "role": "W",
+   "text": "पानी को तुम साफ़ नहीं कर सकते थे। बस उसे छेड़ना छोड़ सकते थे।",
+   "pace": 0.92,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "warm"
+  },
+  {
+   "n": 14,
+   "at": 82.0,
+   "role": "T",
+   "text": "तो... मेरी मछली तो गई।",
+   "pace": 0.88,
+   "pitch": -0.1,
+   "temperature": 0.7,
+   "mood": "sad"
+  },
+  {
+   "n": 15,
+   "at": 86.5,
+   "role": "W",
+   "text": "हाँ, गया तो बस मछली का एक सिर। ग़ुस्से में दौड़ पड़ते, तो सिर भी जाता... और तुम्हारा एक कान भी। अब पानी साफ़ है। फिर से देखो।",
+   "pace": 0.95,
+   "pitch": 0.05,
+   "temperature": 0.7,
+   "mood": "warm, playful on \"एक कान भी\""
+  },
+  {
+   "n": 16,
+   "at": 97.6,
+   "role": "T",
+   "text": "ब्रूनो हमेशा बारिश के बाद आता है। और आंटी रोज़ उसी वक़्त फेंकती हैं। कल मैं पहले ही खिड़की के नीचे जाकर बैठ जाऊँगा। आंटी के फेंकने से पहले। बाद में नहीं।",
+   "pace": 1.0,
+   "pitch": 0.05,
+   "temperature": 0.75,
+   "mood": "thinking, then determined"
+  },
+  {
+   "n": 17,
+   "at": 112.7,
+   "role": "W",
+   "text": "नदी कभी हड़बड़ी नहीं करती, छोटू। फिर भी समंदर तक पहुँच ही जाती है।",
+   "pace": 0.9,
+   "pitch": 0.05,
+   "temperature": 0.6,
+   "mood": "proud, smiling"
+  },
+  {
+   "n": 18,
+   "at": 119.8,
+   "role": "N",
+   "text": "अगली शाम जब ब्रूनो पहुँचा, तो वहाँ पहले से कोई बैठा था। एक छोटा-सा धारीदार बिल्ला, एकदम चुपचाप। आँखें ऐसी शांत, जैसे बारिश के बाद ठहरा हुआ पानी।",
+   "pace": 0.92,
+   "pitch": 0.0,
+   "temperature": 0.55,
+   "mood": "storyteller, quiet ending"
+  },
+  {
+   "n": 19,
+   "at": 131.8,
+   "role": "N",
+   "text": "गंदे पानी को बस छोड़ दो। वो अपने आप साफ़ हो जाता है।",
+   "pace": 0.85,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "the lesson, slow"
+  }
+ ]
+}
