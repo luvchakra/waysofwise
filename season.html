@@ -22,7 +22,9 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
 .slide{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center}
 .stage{position:relative;height:100dvh;max-width:100vw;aspect-ratio:9/16;background:#000;overflow:hidden}
 @media(min-aspect-ratio:9/16){.stage{border-radius:0}}
-.stage img,.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+/* contain, not cover: on phones taller than 9:16 (most 19.5:9 and 20:9 screens) cover cut ~10% off each side,
+   clipping captions and art; contain shows the whole frame with thin bands above and below */
+.stage img,.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,transparent 16%,transparent 58%,rgba(10,4,10,.85) 100%)}
 .meta{position:absolute;left:16px;right:84px;bottom:max(22px,env(safe-area-inset-bottom));pointer-events:none}
 .meta small{display:block;color:var(--acc);font-weight:600;font-size:13px}
