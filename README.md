@@ -85,3 +85,7 @@ The videos are not in this repository. `config.js` decides where they come from:
 ## Moving sign-ins to waysofwise.com
 
 Browsers keep sign-ins per web address. `waysofwise.vercel.app` now sends pages through `/handoff` (a temporary redirect, see `vercel.json`), which carries a signed-in viewer's session and resume points to `waysofwise.com` in the URL fragment. `config.js` stores them there and cleans the address bar. Share links (`/e/`) and `/api/` still redirect straight to waysofwise.com.
+
+## Profile pictures
+
+Signed-in viewers tap the round picture on the Account page and pick one of 12 original animal faces (`img/avatars/*.svg`, listed in `config.js` `AVATARS`), or their first letter. The choice is saved in the account's Supabase user metadata (`avatar`), so it follows them to every device without a database change. It shows on the Account page, the top-bar account icon on every page and the Library header. There are no photo uploads, which keeps it safe for children.

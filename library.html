@@ -147,6 +147,8 @@ async function load(){
   const lib = await P.rpc('my_library');
   const a = lib && lib.account || {};
   $('who').textContent = a.email ? 'Signed in as ' + (a.display_name || a.email) : '';
+  const s = window.WOTW.session && window.WOTW.session(), av = s && s.user && window.WOTW.avatarSrc((s.user.user_metadata || {}).avatar);
+  if (av && a.email) $('who').insertAdjacentHTML('afterbegin', `<img src="${av}" alt="" width="28" height="28" style="width:28px;height:28px;border-radius:50%;vertical-align:middle;margin-right:8px;display:inline-block">`);
   paint(lib);
  } catch(e){
   if (e.status === 401){ signed = false; $('cta').hidden = false; $('who').textContent = 'On this browser only.'; paint(null); }

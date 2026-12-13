@@ -5,7 +5,7 @@
   "cleanUrls": true,
   "redirects": [
     {
-      "source": "/:path((?:e|api)/.*|sw\\.js|manifest\\.webmanifest|robots\\.txt)",
+      "source": "/:path((?:e|api|img)/.*|.*\\.(?:svg|png|jpg|jpeg|webp|ico|js|css|json|webmanifest|txt|xml|mp4|m4a))",
       "has": [
         {
           "type": "host",
