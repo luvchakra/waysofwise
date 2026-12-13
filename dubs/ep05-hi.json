@@ -1,0 +1,245 @@
+{
+ "id": "ep05-hi",
+ "episode": "ep05",
+ "lang": "hi",
+ "language_code": "hi-IN",
+ "model": "bulbul:v3",
+ "note": "Lines and start times follow captions/hi/ep05.vtt.",
+ "cast": {
+  "N": [
+   "priya"
+  ],
+  "T": [
+   "kavya"
+  ],
+  "W": [
+   "anand"
+  ]
+ },
+ "role_pitch": {
+  "T": 0.3,
+  "W": -0.3
+ },
+ "lines": [
+  {
+   "n": 0,
+   "at": 7.25,
+   "role": "N",
+   "text": "मिठाई की दुकान के पीछे, हलवाई ने काँच का एक पुराना मर्तबान फेंक दिया। उसकी तली में पड़ी थी एक सूखी मछली, सुनहरी और कुरकुरी।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 1,
+   "at": 16.75,
+   "role": "N",
+   "text": "टाइगर को उसकी ख़ुशबू तीन दीवार दूर से आ गई।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 2,
+   "at": 21.25,
+   "role": "N",
+   "text": "मर्तबान का मुँह सँकरा था, पर टाइगर का पंजा छोटा था। अंदर गया। नीचे, और नीचे, जब तक नाख़ूनों ने मछली को जकड़ नहीं लिया।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 3,
+   "at": 30.5,
+   "role": "N",
+   "text": "टाइगर ने खींचा। पंजा बाहर नहीं आया।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 4,
+   "at": 35.25,
+   "role": "N",
+   "text": "टाइगर ने झटका दिया, मरोड़ा, और मर्तबान को घसीटते हुए आधी गली तक ले गया। ब्रूनो इतना हँसा कि खाँसने लगा।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 5,
+   "at": 43.25,
+   "role": "T",
+   "text": "व्हिस्कर! मर्तबान ने मुझे पकड़ लिया!",
+   "pace": 1.15,
+   "pitch": 0.0,
+   "temperature": 0.9,
+   "mood": "young, eager"
+  },
+  {
+   "n": 6,
+   "at": 47.25,
+   "role": "N",
+   "text": "व्हिस्कर बिना जल्दी किए नीचे आया, और बहुत देर तक मर्तबान को देखता रहा।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 7,
+   "at": 54.25,
+   "role": "W",
+   "text": "मर्तबान ने कुछ नहीं पकड़ा है। अपना पंजा खोलो।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 8,
+   "at": 59.25,
+   "role": "T",
+   "text": "पर फिर तो मछली गिर जाएगी!",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 9,
+   "at": 62.0,
+   "role": "W",
+   "text": "हाँ।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 10,
+   "at": 64.0,
+   "role": "T",
+   "text": "पर मुझे मछली चाहिए!",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 11,
+   "at": 67.25,
+   "role": "W",
+   "text": "और मछली की वजह से ही तो तुम फँसे हो।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 12,
+   "at": 71.75,
+   "role": "W",
+   "text": "बंद पंजा मुँह से बड़ा होता है। खुला पंजा आराम से फिसलकर बाहर आ जाता है।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 13,
+   "at": 79.75,
+   "role": "N",
+   "text": "कहीं बहुत गहरे से एक आह भरकर, टाइगर ने नाख़ून खोले। मछली गिरी। पंजा आज़ाद हो गया।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 14,
+   "at": 88.75,
+   "role": "T",
+   "text": "अब मेरे पास कुछ नहीं है।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 15,
+   "at": 91.75,
+   "role": "W",
+   "text": "अच्छा?",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 16,
+   "at": 95.5,
+   "role": "N",
+   "text": "टाइगर ने चारों ओर देखा। पत्थरों पर धूप गुनगुनी थी। मेघ पराठे का टुकड़ा बाँटने चली आ रही थी। एक मिनट पहले तक, पूरी दुनिया एक मर्तबान जितनी छोटी थी।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 17,
+   "at": 107.25,
+   "role": "T",
+   "text": "मुझे तो सूखी मछली इतनी पसंद भी नहीं। बस वो वहाँ थी, इसलिए चाहिए थी।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 18,
+   "at": 114.0,
+   "role": "W",
+   "text": "ज़्यादातर चाहतें ऐसी ही होती हैं। जितना कसकर पकड़ो, उतना ही वो हमें जकड़ लेती हैं।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 19,
+   "at": 121.75,
+   "role": "N",
+   "text": "टाइगर ने पराठे के तीन टुकड़े किए। तीनों ने धूप में बैठकर खाया, और वो काफ़ी था।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 20,
+   "at": 129.25,
+   "role": "N",
+   "text": "बाद में, मछली अपने आप बाहर गिर गई। टाइगर ने उसे देखा, और एक गौरैया को ले जाने दिया।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 21,
+   "at": 137.0,
+   "role": "N",
+   "text": "पंजा खोलो। तुम्हारे पास पहले से काफ़ी है।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  }
+ ]
+}

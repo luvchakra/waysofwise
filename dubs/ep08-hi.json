@@ -1,0 +1,275 @@
+{
+ "id": "ep08-hi",
+ "episode": "ep08",
+ "lang": "hi",
+ "language_code": "hi-IN",
+ "model": "bulbul:v3",
+ "note": "Lines and start times follow captions/hi/ep08.vtt.",
+ "cast": {
+  "N": [
+   "priya"
+  ],
+  "T": [
+   "kavya"
+  ],
+  "W": [
+   "anand"
+  ]
+ },
+ "role_pitch": {
+  "T": 0.3,
+  "W": -0.3
+ },
+ "lines": [
+  {
+   "n": 0,
+   "at": 7.25,
+   "role": "N",
+   "text": "तूफ़ान के बाद, टाइगर को कूड़ेदानों के पीछे एक गिरा हुआ घोंसला मिला।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 1,
+   "at": 13.25,
+   "role": "N",
+   "text": "उसमें बैठा था गौरैया का एक नन्हा-सा चूज़ा, उड़ने के लिए बहुत छोटा।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 2,
+   "at": 18.25,
+   "role": "N",
+   "text": "गली की हर बिल्ली जानती थी कि गौरैया का चूज़ा किसलिए होता है। टाइगर भी जानता था।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 3,
+   "at": 26.0,
+   "role": "N",
+   "text": "वो चूँ-चूँ करने लगा, जैसे पूरी बिल्ली को डराकर भगा देगा। टाइगर बैठ गया।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 4,
+   "at": 33.5,
+   "role": "T",
+   "text": "मैं इसे रखूँगा। इसका नाम छोटू है। अब ये मेरा है।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 5,
+   "at": 40.0,
+   "role": "W",
+   "text": "अच्छा?",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 6,
+   "at": 42.75,
+   "role": "N",
+   "text": "टाइगर ने छोटू को रोटी के चूरे खिलाए।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 7,
+   "at": 47.5,
+   "role": "N",
+   "text": "और पूरी रात उसके चारों ओर लिपटकर सोया, ताकि वो गरम रहे।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 8,
+   "at": 52.25,
+   "role": "N",
+   "text": "फिर कालू सूँघता हुआ आया, भूखी नज़रों के साथ।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 9,
+   "at": 57.25,
+   "role": "N",
+   "text": "उसके आधे क़द के टाइगर ने ऐसी ज़ोर से फुफकार मारी, कि कालू पीछे हट गया।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 10,
+   "at": 63.5,
+   "role": "W",
+   "text": "प्यार ऐसा ही करता है। छोटी बिल्लियों को बहुत बड़ा बना देता है।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 11,
+   "at": 69.5,
+   "role": "N",
+   "text": "छोटू के पंख निकल आए। वो फुदकने लगा, और फिर फड़फड़ाने लगा।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 12,
+   "at": 75.0,
+   "role": "N",
+   "text": "एक सुबह, वो उड़कर नीले ड्रम के किनारे पर जा बैठा। नीम के पेड़ पर दूसरी गौरैयाँ पुकार रही थीं।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 13,
+   "at": 82.25,
+   "role": "T",
+   "text": "ये चला जाएगा। व्हिस्कर, मेरी मदद करो!",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 14,
+   "at": 86.75,
+   "role": "T",
+   "text": "मैं इसे टोकरी में रख सकता हूँ। हमेशा के लिए सुरक्षित रखूँगा।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 15,
+   "at": 92.25,
+   "role": "W",
+   "text": "अपना पंजा आगे करो। अब मुट्ठी बनाओ। कसकर पकड़ो।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 16,
+   "at": 98.5,
+   "role": "W",
+   "text": "क्या इस पर कुछ बैठ सकता है?",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 17,
+   "at": 102.5,
+   "role": "N",
+   "text": "टाइगर ने भिंचे हुए पंजे को देखा। फिर धीरे से उसे खोल दिया।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 18,
+   "at": 108.5,
+   "role": "W",
+   "text": "प्यार पिंजरा नहीं है, छोटू। पिंजरा चिड़िया को क़ैद रखता है। खुला पंजा वो जगह है, जहाँ चिड़िया ख़ुद लौटकर आना चुनती है।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 19,
+   "at": 119.75,
+   "role": "N",
+   "text": "टाइगर गौरैया के बगल में चढ़ा, और सबसे बहादुरी का काम किया।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 20,
+   "at": 125.5,
+   "role": "T",
+   "text": "जाओ। कोई बात नहीं। जाओ।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 21,
+   "at": 131.0,
+   "role": "N",
+   "text": "छोटू उठा, डगमगाया, हवा को पकड़ा, और नीम की हरियाली में ग़ायब हो गया।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 22,
+   "at": 139.25,
+   "role": "N",
+   "text": "उस शाम, जब टाइगर ड्रम पर ख़ालीपन महसूस करता लेटा था, कुछ छोटा और भूरा आकर उसकी नाक के पास बैठ गया।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 23,
+   "at": 148.75,
+   "role": "N",
+   "text": "वो अगली शाम भी आया। और उसके बाद वाली शाम भी।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 24,
+   "at": 154.5,
+   "role": "N",
+   "text": "जो प्यार जकड़ता है, वो पिंजरा बन जाता है। जो प्यार खुलता है, वो घर बन जाता है।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  }
+ ]
+}

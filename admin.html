@@ -302,7 +302,7 @@ const SUB = {paywall: 'Choose which episodes need a membership, for video and au
  offers: 'Invite pilots to test every episode, and manage the offers people can join.', usage: 'How people are using the site: who watches, what, and how much.', email: 'Set up the mailbox the site sends from, and what each email says.', voices: 'The voice service for dubbed episodes (Hindi and more), and the voice-making jobs.'};
 let mailLoaded = false, useLoaded = false, voiceLoaded = false, DAYS = 30;
 /* Voices tab: the Sarvam key (Vault, via admin_save_voice_key) and dub jobs from dubs/<job>.json run through /api/dub */
-const DUB_JOBS = ['ep01-hi'];
+const DUB_JOBS = ['ep01-hi', 'ep02-hi', 'ep03-hi', 'ep04-hi', 'ep05-hi', 'ep06-hi', 'ep07-hi', 'ep08-hi', 'ep09-hi', 'ep10-hi', 'ep11-hi', 'ep12-hi'];
 const vout = (id, t, k) => { const o = $(id); o.hidden = !t; o.textContent = t; o.className = 'out' + (k ? ' ' + k : ''); };
 async function loadVoices(){
  try { const c = await call('admin_voice_settings'); $('vKey').placeholder = c && c.has_key ? 'Key saved. Paste a new one to replace it.' : 'Paste the key from your Sarvam dashboard'; }

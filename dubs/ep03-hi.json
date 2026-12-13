@@ -1,0 +1,305 @@
+{
+ "id": "ep03-hi",
+ "episode": "ep03",
+ "lang": "hi",
+ "language_code": "hi-IN",
+ "model": "bulbul:v3",
+ "note": "Lines and start times follow captions/hi/ep03.vtt.",
+ "cast": {
+  "N": [
+   "priya"
+  ],
+  "T": [
+   "kavya"
+  ],
+  "W": [
+   "anand"
+  ]
+ },
+ "role_pitch": {
+  "T": 0.3,
+  "W": -0.3
+ },
+ "lines": [
+  {
+   "n": 0,
+   "at": 7.0,
+   "role": "N",
+   "text": "गली के आख़िर में एक पीला घर था, जिसमें शीशे की एक बड़ी खिड़की थी। और उस खिड़की में रहता था... सुल्तान।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 1,
+   "at": 14.75,
+   "role": "N",
+   "text": "चीनी मिट्टी की तश्तरी में मलाई। लाल मख़मल का गद्दा। और चाँदी की एक नन्ही-सी घंटी।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 2,
+   "at": 21.5,
+   "role": "N",
+   "text": "टाइगर रोज़ उसे देखने लगा था। हर दिन।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 3,
+   "at": 26.25,
+   "role": "T",
+   "text": "ये ठीक नहीं है। मलाई। मख़मल। घंटी! मैं उससे तेज़ दौड़ता हूँ। और मुझे मिलती है बासी रोटी।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 4,
+   "at": 35.0,
+   "role": "W",
+   "text": "जब से तुमने वो खिड़की देखनी शुरू की है, क्या तुम्हारी रोटी का स्वाद ख़राब हो गया है?",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 5,
+   "at": 41.75,
+   "role": "T",
+   "text": "हाँ, सच में। आजकल तो हर चीज़ का।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 6,
+   "at": 46.25,
+   "role": "W",
+   "text": "आज रात मेरे साथ चलना।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 7,
+   "at": 49.75,
+   "role": "N",
+   "text": "जब चाँद ऊपर चढ़ आया, व्हिस्कर टाइगर को टीन की छतों के पार ले गया।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 8,
+   "at": 55.5,
+   "role": "N",
+   "text": "नीचे, शाम की बारिश का हर गड्ढा, अपने अंदर एक छोटा-सा चाँदी का चाँद लिए बैठा था।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 9,
+   "at": 61.5,
+   "role": "W",
+   "text": "देखो। कितने चाँद हैं?",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 10,
+   "at": 65.25,
+   "role": "T",
+   "text": "एक बड़े गड्ढे में।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 11,
+   "at": 67.5,
+   "role": "T",
+   "text": "एक बाल्टी में।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 12,
+   "at": 69.0,
+   "role": "T",
+   "text": "एक ड्रम के गड्ढे में।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 13,
+   "at": 71.5,
+   "role": "T",
+   "text": "एक मेघ के पानी वाले कटोरे में।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 14,
+   "at": 74.0,
+   "role": "T",
+   "text": "दर्जनों!",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 15,
+   "at": 77.0,
+   "role": "W",
+   "text": "बाल्टी वाला चाँद क्या शहर के उस पार वाली झील के चाँद से छोटा है?",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 16,
+   "at": 83.5,
+   "role": "T",
+   "text": "नहीं। चाँद तो एक ही है।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 17,
+   "at": 87.25,
+   "role": "W",
+   "text": "हम्म। अब उधर देखो।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 18,
+   "at": 91.25,
+   "role": "N",
+   "text": "मख़मल का गद्दा ख़ाली था। सुल्तान शीशे से चिपका बैठा था, ऊपर खुले आसमान को ताकता हुआ।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 19,
+   "at": 99.5,
+   "role": "T",
+   "text": "वो... हमें देख रहा है।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 20,
+   "at": 103.25,
+   "role": "W",
+   "text": "हर रात।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 21,
+   "at": 105.25,
+   "role": "W",
+   "text": "वो कभी किसी छत पर नहीं चला। कभी बारिश को महसूस नहीं किया। उसके पास एक घंटी है, और एक दरवाज़ा जो कभी खुलता नहीं।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 22,
+   "at": 115.0,
+   "role": "N",
+   "text": "टाइगर बहुत देर तक चुप रहा।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 23,
+   "at": 120.0,
+   "role": "T",
+   "text": "मैं उसकी खिड़की देखने में इतना खोया रहा, कि अपना आसमान देखना ही भूल गया।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 24,
+   "at": 126.75,
+   "role": "W",
+   "text": "जलन एक चोर है, छोटू। वो दूसरे के पास जो है, वो नहीं छीनती। वो छीनती है, जो तुम्हारे पास है।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 25,
+   "at": 136.0,
+   "role": "N",
+   "text": "अगली सुबह, टाइगर ने धूप में बैठकर बासी रोटी खाई। और वो बिल्कुल ठीक लगी।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 26,
+   "at": 143.0,
+   "role": "N",
+   "text": "फिर टाइगर उछलता हुआ पीले घर तक गया, और शीशे के आर-पार सुल्तान से नाक मिलाई। जैसे कोई अपने दोस्त से मिलता है।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 27,
+   "at": 152.25,
+   "role": "N",
+   "text": "पूरा चाँद तुम्हारे अपने गड्ढे में पहले से है।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  }
+ ]
+}
