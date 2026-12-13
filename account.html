@@ -60,6 +60,8 @@ html.out .tabbar,html.out .toplinks{display:none!important}html.out body{padding
 .av::after{content:'';position:absolute;right:-2px;bottom:-2px;width:28px;height:28px;border-radius:50%;background:#ffd166 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233a2400' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16z'/%3E%3C/svg%3E") center/15px no-repeat;border:3px solid #ef5d8a}
 .pick{margin-top:14px;padding:14px;border-radius:22px;background:rgba(255,255,255,.95);color:#3a1d33}
 .pick .pt{display:block;margin:0 0 10px;font:800 20px/1.1 'Baloo 2',sans-serif;text-align:center}
+.pick .ps{margin:14px 0 8px;font:800 15px/1.2 'Baloo 2',sans-serif;color:#7a4a6e;text-align:left}
+.pick .ps:first-of-type{margin-top:4px}
 .avs{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px;justify-items:center}
 .avs button{width:64px;height:64px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;transition:transform .15s}
 .avs button:hover{transform:scale(1.08)}
@@ -165,7 +167,7 @@ html.out .tabbar,html.out .toplinks{display:none!important}html.out body{padding
    <div class="top"><button type="button" class="av" id="av" aria-label="Change your picture" aria-expanded="false" aria-controls="pick"></button><div><div class="nm"><b id="pname"></b><button class="pen" id="pen" type="button" aria-label="Edit your name"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div><span class="em" id="who"></span></div></div>
    <div class="pick" id="pick" hidden role="group" aria-label="Pick your picture">
     <b class="pt">Pick your picture!</b>
-    <div class="avs"><button type="button" data-av="whisker" aria-label="Grey cat"><img src="/img/avatars/whisker.svg" alt="" width="64" height="64" loading="lazy"></button><button type="button" data-av="tiger" aria-label="Orange kitten"><img src="/img/avatars/tiger.svg" alt="" width="64" height="64" loading="lazy"></button><button type="button" data-av="kaalu" aria-label="Cat with glasses"><img src="/img/avatars/kaalu.svg" alt="" width="64" height="64" loading="lazy"></button><button type="button" data-av="owl" aria-label="Owl"><img src="/img/avatars/owl.svg" alt="" width="64" height="64" loading="lazy"></button><button type="button" data-av="elephant" aria-label="Elephant"><img src="/img/avatars/elephant.svg" alt="" width="64" height="64" loading="lazy"></button><button type="button" data-av="monkey" aria-label="Monkey"><img src="/img/avatars/monkey.svg" alt="" width="64" height="64" loading="lazy"></button><button type="button" data-av="panda" aria-label="Panda"><img src="/img/avatars/panda.svg" alt="" width="64" height="64" loading="lazy"></button><button type="button" data-av="bunny" aria-label="Bunny"><img src="/img/avatars/bunny.svg" alt="" width="64" height="64" loading="lazy"></button><button type="button" data-av="fox" aria-label="Fox"><img src="/img/avatars/fox.svg" alt="" width="64" height="64" loading="lazy"></button><button type="button" data-av="frog" aria-label="Frog"><img src="/img/avatars/frog.svg" alt="" width="64" height="64" loading="lazy"></button><button type="button" data-av="lion" aria-label="Lion"><img src="/img/avatars/lion.svg" alt="" width="64" height="64" loading="lazy"></button><button type="button" data-av="puppy" aria-label="Puppy"><img src="/img/avatars/puppy.svg" alt="" width="64" height="64" loading="lazy"></button><button type="button" data-av="" class="ini" aria-label="Use my first letter"><span id="ini">A</span></button></div>
+    <div id="avsec"></div>
    </div>
    <form class="edit" id="nf" hidden><input id="dn" maxlength="40" placeholder="Your name" aria-label="Your name" autocomplete="name"><button class="go">Save</button><button class="x" type="button" id="nx" aria-label="Cancel">&#10005;</button></form>
    <p class="msg" id="nmsg" role="status" hidden style="color:#fff"></p>
@@ -212,6 +214,15 @@ async function show(){
 }
 /* the viewer's own profile: only they see it (my_profile() returns nothing about anyone else) */
 let AVATAR = '', INITIAL = '?';
+/* the picker: one section per series (its characters), then the animals and the first-letter tile.
+   The list lives in config.js (AVATAR_SECTIONS, made by production/avatars/make_avatars.py) */
+(function buildPicker(){
+ const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+ const secs = window.WOTW.AVATAR_SECTIONS || [];
+ $('avsec').innerHTML = secs.map((s, k) => `<p class="ps">${esc(s.title)}</p><div class="avs">` +
+  s.items.map(([id, label]) => `<button type="button" data-av="${esc(id)}" aria-label="${esc(label)}" title="${esc(label)}"><img src="/img/avatars/${esc(id)}.svg" alt="" width="64" height="64" loading="lazy"></button>`).join('') +
+  (k === secs.length - 1 ? '<button type="button" data-av="" class="ini" aria-label="Use my first letter"><span id="ini">A</span></button>' : '') + '</div>').join('');
+})();
 function paintAv(){
  const src = window.WOTW.avatarSrc(AVATAR);
  $('av').innerHTML = src ? `<img src="${src}" alt="">` : INITIAL;
@@ -219,7 +230,7 @@ function paintAv(){
  document.querySelectorAll('#pick [data-av]').forEach(b => b.setAttribute('aria-pressed', b.dataset.av === (src ? AVATAR : '')));
 }
 function paintName(name, email){ $('pname').textContent = name || 'Add your name'; $('pname').className = name ? '' : 'ph'; INITIAL = ((name || email || '?').trim()[0] || '?').toUpperCase(); paintAv(); }
-/* profile picture: tap the round picture, tap an animal, done (saved straight away) */
+/* profile picture: tap the round picture, tap a character or an animal, done (saved straight away) */
 $('av').addEventListener('click', () => { const open = $('pick').hidden; $('pick').hidden = !open; $('av').setAttribute('aria-expanded', open); if (open) ($('pick').querySelector('[aria-pressed=true]') || $('pick').querySelector('button')).focus(); });
 $('pick').addEventListener('click', async ev => {
  const b = ev.target.closest('[data-av]'); if (!b) return;

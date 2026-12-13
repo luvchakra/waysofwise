@@ -35,7 +35,9 @@ window.WOTW = {
   } catch(e){}
   function session(){ try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); return s && s.refresh_token ? s : null; } catch(e){ return null; } }
   C.session = session;
-  C.AVATARS = ['whisker', 'tiger', 'kaalu', 'owl', 'elephant', 'monkey', 'panda', 'bunny', 'fox', 'frog', 'lion', 'puppy'];   // img/avatars/<id>.svg
+  /* AVATAR_SECTIONS: written by production/avatars/make_avatars.py (edit CAST/SECTIONS there, then re-run) */
+  C.AVATAR_SECTIONS = [{"title": "The Ways of Whisker", "items": [["whisker", "Whisker, the wise grey cat"], ["tiger", "Tiger, the orange kitten"], ["megh", "Megh, the thin grey cat"], ["mithu", "Mithu, the white kitten"], ["sultan", "Sultan, the fluffy house cat"], ["bruno", "Bruno, the big brown cat"]]}, {"title": "The Way of Vedas", "items": [["baby", "Baby"], ["baba", "Baba"], ["ma", "Ma"]]}, {"title": "The Ways of Science", "items": [["tara", "Tara, with the Lab Book"], ["pappu", "Pappu chacha"], ["dadi", "Dadi"], ["kaalu", "Kaalu, the lab cat"]]}, {"title": "Animals", "items": [["owl", "Owl"], ["elephant", "Elephant"], ["monkey", "Monkey"], ["panda", "Panda"], ["bunny", "Bunny"], ["fox", "Fox"], ["frog", "Frog"], ["lion", "Lion"], ["puppy", "Puppy"]]}];
+  C.AVATARS = [].concat.apply([], C.AVATAR_SECTIONS.map(function(s){ return s.items.map(function(i){ return i[0]; }); }));   // img/avatars/<id>.svg
   C.avatarSrc = function(id){ return C.AVATARS.indexOf(id) >= 0 ? '/img/avatars/' + id + '.svg' : ''; };
   C.paintIcon = function(){ paintIcon(); };
   function paintIcon(){
