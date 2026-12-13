@@ -1,0 +1,304 @@
+{
+ "id": "ep12-hi",
+ "episode": "ep12",
+ "lang": "hi",
+ "language_code": "hi-IN",
+ "model": "bulbul:v3",
+ "note": "Lines and start times follow captions/hi/ep12.vtt.",
+ "cast": {
+  "N": [
+   "priya"
+  ],
+  "T": [
+   "kavya"
+  ],
+  "W": [
+   "anand"
+  ],
+  "M": [
+   "simran"
+  ],
+  "K": [
+   "suhani"
+  ],
+  "H": [
+   "ratan"
+  ]
+ },
+ "role_pitch": {
+  "T": 0.3,
+  "K": 0.35
+ },
+ "lines": [
+  {
+   "n": 0,
+   "at": 6.75,
+   "role": "N",
+   "text": "गली की हर बिल्ली किसी न किसी चीज़ में माहिर थी।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 1,
+   "at": 10.5,
+   "role": "N",
+   "text": "कालू अँधेरे में चूहा पकड़ सकता था।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 2,
+   "at": 13.75,
+   "role": "N",
+   "text": "मेघ को रसोई की हर खिड़की पता थी।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 3,
+   "at": 16.75,
+   "role": "N",
+   "text": "ब्रूनो किसी भी कुत्ते को डराकर भगा सकता था।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 4,
+   "at": 19.5,
+   "role": "N",
+   "text": "नन्हा मिठू भी किसी भी दरार से निकल जाता था।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 5,
+   "at": 23.5,
+   "role": "T",
+   "text": "और मैं किस काम का हूँ? मैं चूहे नहीं पकड़ सकता। कुत्तों को नहीं डरा सकता। मैं बेकार हूँ।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 6,
+   "at": 31.25,
+   "role": "N",
+   "text": "गली के आख़िर में, एक ट्रक आकर रुका।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 7,
+   "at": 35.0,
+   "role": "M",
+   "text": "ये लोग गली ख़ाली कर रहे हैं!",
+   "pace": 1.0,
+   "pitch": 0.0,
+   "temperature": 0.7,
+   "mood": "natural"
+  },
+  {
+   "n": 8,
+   "at": 37.75,
+   "role": "N",
+   "text": "आदमी हर काम की चीज़ ले गए। चमचमाते स्टील के ड्रम। नई टोकरियाँ। ताँबे का पाइप।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 9,
+   "at": 44.25,
+   "role": "N",
+   "text": "फिर उनमें से एक पुराने नीले ड्रम के पास आया। और उसे ठोकर मारी।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 10,
+   "at": 49.25,
+   "role": "H",
+   "text": "ये बेकार है। छोड़ दो इसे!",
+   "pace": 1.0,
+   "pitch": 0.0,
+   "temperature": 0.7,
+   "mood": "natural"
+  },
+  {
+   "n": 11,
+   "at": 53.25,
+   "role": "N",
+   "text": "ट्रक घरघराता हुआ चला गया।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 12,
+   "at": 56.75,
+   "role": "N",
+   "text": "और उस रात, बारिश आई। तेज़, ठंडी, और तिरछी।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 13,
+   "at": 62.0,
+   "role": "N",
+   "text": "बस एक ही सूखी जगह बची थी। पुराना पिचका हुआ ड्रम, करवट लेकर पड़ा हुआ।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 14,
+   "at": 68.25,
+   "role": "N",
+   "text": "अंदर गई मेघ। फिर मिठू, कालू, टपकता हुआ। ब्रूनो, सबको दबाता हुआ। टाइगर। और सबसे आख़िर में, व्हिस्कर।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 15,
+   "at": 76.5,
+   "role": "N",
+   "text": "हर बिल्ली, गरम और सूखी, उस एक चीज़ के अंदर, जिसे किसी ने नहीं चाहा था।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 16,
+   "at": 81.75,
+   "role": "T",
+   "text": "हम्म।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 17,
+   "at": 84.25,
+   "role": "N",
+   "text": "पर बादल ज़ोर से गरज रहे थे, और मिठू बहुत छोटा था।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 18,
+   "at": 88.5,
+   "role": "N",
+   "text": "टाइगर गरज से लड़ नहीं सकता था। तो टाइगर ने वही किया, जो उसे आता था।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 19,
+   "at": 94.0,
+   "role": "N",
+   "text": "काँपते बिलौटे के चारों ओर लिपट गया, और घुरघुराने लगा। धीमे और एक-सा, पूरी रात।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 20,
+   "at": 100.75,
+   "role": "K",
+   "text": "सबसे अच्छी नींद! टाइगर की वजह से गरज डरावनी नहीं लगी।",
+   "pace": 1.0,
+   "pitch": 0.0,
+   "temperature": 0.7,
+   "mood": "natural"
+  },
+  {
+   "n": 21,
+   "at": 108.0,
+   "role": "T",
+   "text": "आदमियों को लगा ये बेकार है। और फिर इसी ने हम सबको बचाया।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 22,
+   "at": 113.5,
+   "role": "W",
+   "text": "टेढ़ा पेड़ कभी काटा नहीं जाता। इसलिए वो जीता है, और सबसे ज़्यादा छाँव देता है।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 23,
+   "at": 120.75,
+   "role": "T",
+   "text": "मुझे हमेशा लगा, काम का होने का मतलब है, उन चीज़ों में अच्छा होना जिनमें बाक़ी अच्छे हैं।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 24,
+   "at": 126.5,
+   "role": "W",
+   "text": "काम की चीज़ का काम सब जानते हैं। बेकार चीज़ का काम बहुत कम लोग जानते हैं।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 25,
+   "at": 133.5,
+   "role": "W",
+   "text": "तुम बेकार नहीं हो, छोटू। तुम बस ऐसे तरीक़े से काम के हो, जिसका कोई नाम नहीं है।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 26,
+   "at": 141.75,
+   "role": "N",
+   "text": "अपनी क़ीमत किसी और के पैमाने से मत नापो।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  }
+ ]
+}

@@ -1,0 +1,267 @@
+{
+ "id": "ep11-hi",
+ "episode": "ep11",
+ "lang": "hi",
+ "language_code": "hi-IN",
+ "model": "bulbul:v3",
+ "note": "Lines and start times follow captions/hi/ep11.vtt.",
+ "cast": {
+  "N": [
+   "priya"
+  ],
+  "T": [
+   "kavya"
+  ],
+  "W": [
+   "anand"
+  ],
+  "B": [
+   "rahul"
+  ]
+ },
+ "role_pitch": {
+  "T": 0.3
+ },
+ "lines": [
+  {
+   "n": 0,
+   "at": 7.25,
+   "role": "N",
+   "text": "टाइगर को पूरे मोहल्ले की सबसे सुंदर चीज़ मिली थी। एक सुनहरा बोतल का ढक्कन, जिसके बीच में लाल तारा था।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 1,
+   "at": 15.75,
+   "role": "N",
+   "text": "घर लौटते पूरे रास्ते, टाइगर उस पल की कल्पना करता रहा। व्हिस्कर की आँखें फैल जाएँगी। शायद वो घुरघुराने भी लगे।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 2,
+   "at": 24.5,
+   "role": "T",
+   "text": "तुम्हारे लिए!",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 3,
+   "at": 27.25,
+   "role": "N",
+   "text": "व्हिस्कर ने आँखें खोलीं। ढक्कन को देखा। टाइगर को देखा।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 4,
+   "at": 32.75,
+   "role": "W",
+   "text": "शुक्रिया।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 5,
+   "at": 35.0,
+   "role": "N",
+   "text": "और फिर आँखें बंद कर लीं। बस इतना ही।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 6,
+   "at": 43.5,
+   "role": "N",
+   "text": "टाइगर कूड़ेदानों के पीछे जाकर बैठ गया, और इतना मुँह फुलाया कि ब्रूनो का भी ध्यान चला गया।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 7,
+   "at": 50.0,
+   "role": "B",
+   "text": "तुम्हें क्या हुआ?",
+   "pace": 1.0,
+   "pitch": 0.0,
+   "temperature": 0.7,
+   "mood": "natural"
+  },
+  {
+   "n": 8,
+   "at": 52.25,
+   "role": "T",
+   "text": "मैंने व्हिस्कर को दुनिया का सबसे अच्छा तोहफ़ा दिया, और उसे फ़र्क़ ही नहीं पड़ा।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 9,
+   "at": 57.75,
+   "role": "B",
+   "text": "तुमने वो उसे ख़ुश करने के लिए दिया था? या इसलिए कि वो तुमसे अच्छी-अच्छी बातें कहे?",
+   "pace": 1.0,
+   "pitch": 0.0,
+   "temperature": 0.7,
+   "mood": "natural"
+  },
+  {
+   "n": 10,
+   "at": 64.0,
+   "role": "N",
+   "text": "टाइगर ने मुँह खोला, और पाया कि कोई अच्छा जवाब था ही नहीं।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 11,
+   "at": 70.25,
+   "role": "T",
+   "text": "तुम्हें पसंद नहीं आया।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 12,
+   "at": 72.5,
+   "role": "W",
+   "text": "तुम्हें क्या उम्मीद थी?",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 13,
+   "at": 75.25,
+   "role": "T",
+   "text": "मुझे उम्मीद थी कि तुम ख़ुश होगे! कहोगे कि ये कमाल का है!",
+   "pace": 1.15,
+   "pitch": 0.0,
+   "temperature": 0.9,
+   "mood": "young, eager"
+  },
+  {
+   "n": 14,
+   "at": 80.5,
+   "role": "W",
+   "text": "अच्छा। तो तोहफ़े के साथ एक धागा बँधा था। और जब मैंने वो धागा तुम्हारी मर्ज़ी से नहीं खींचा, तो तुम्हें चोट लगी।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 15,
+   "at": 90.5,
+   "role": "T",
+   "text": "मैं बस चाहता था कि इसकी कोई अहमियत हो।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 16,
+   "at": 95.0,
+   "role": "W",
+   "text": "सूरज को देखो। क्या वो कल उगने से पहले शुक्रिया का इंतज़ार करता है?",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 17,
+   "at": 101.75,
+   "role": "T",
+   "text": "नहीं।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 18,
+   "at": 103.5,
+   "role": "W",
+   "text": "क्या वो कम गरम है, क्योंकि कोई उसे शुक्रिया नहीं कहता?",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 19,
+   "at": 109.5,
+   "role": "N",
+   "text": "फिर व्हिस्कर ज़रा-सा खिसका। और टाइगर ने देखा कि गत्ते के कोने में क्या दबा रखा था। एक नीला कंचा। एक पंख। एक रिबन। एक बटन। एक नन्ही घंटी।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 20,
+   "at": 121.25,
+   "role": "N",
+   "text": "हर वो चीज़, जो टाइगर कभी उसके लिए लाया था। और सबसे ऊपर, सुनहरा ढक्कन।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 21,
+   "at": 129.0,
+   "role": "T",
+   "text": "तुमने इन्हें रखा। सबको।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 22,
+   "at": 133.25,
+   "role": "W",
+   "text": "जब तुम खुले दिल से देते हो, तो कभी पता नहीं होता कि तोहफ़ा कहाँ जाकर पहुँचेगा। यही तो इसकी ख़ूबसूरती है।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 23,
+   "at": 142.0,
+   "role": "N",
+   "text": "ऐसे दो, जैसे सूरज चमकता है।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  }
+ ]
+}

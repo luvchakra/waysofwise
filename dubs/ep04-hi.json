@@ -1,0 +1,300 @@
+{
+ "id": "ep04-hi",
+ "episode": "ep04",
+ "lang": "hi",
+ "language_code": "hi-IN",
+ "model": "bulbul:v3",
+ "note": "Lines and start times follow captions/hi/ep04.vtt.",
+ "cast": {
+  "N": [
+   "priya"
+  ],
+  "T": [
+   "kavya"
+  ],
+  "W": [
+   "anand"
+  ],
+  "M": [
+   "simran"
+  ],
+  "B": [
+   "rahul"
+  ]
+ },
+ "role_pitch": {
+  "T": 0.3
+ },
+ "lines": [
+  {
+   "n": 0,
+   "at": 7.0,
+   "role": "N",
+   "text": "टाइगर कबाड़ के ढेर से लौटा, कान चपटे किए, और दुम नीचे लटकाए।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 1,
+   "at": 12.5,
+   "role": "T",
+   "text": "मेघ से मेरी दोस्ती ख़त्म!",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 2,
+   "at": 14.75,
+   "role": "W",
+   "text": "ख़त्म?",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 3,
+   "at": 16.5,
+   "role": "T",
+   "text": "मैंने सुना उसे। कबाड़ के पीछे, ब्रूनो से बातें कर रही थी। ब्रूनो से, सोचो!",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 4,
+   "at": 24.25,
+   "role": "T",
+   "text": "\"टाइगर तो बड़ा बुद्धू है।\"",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 5,
+   "at": 27.0,
+   "role": "T",
+   "text": "बिल्कुल यही शब्द। और फिर उसने मुर्गी की हड्डी ब्रूनो को दे दी।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 6,
+   "at": 32.75,
+   "role": "T",
+   "text": "वही, जो मैं आज सुबह उसके लिए छोड़कर आया था।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 7,
+   "at": 37.25,
+   "role": "N",
+   "text": "व्हिस्कर कुछ देर कुछ नहीं बोला। छतों के ऊपर एक पतंग तैरती रही।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 8,
+   "at": 43.0,
+   "role": "N",
+   "text": "फिर उसने एक पंजा उठाया, और आसमान की ओर इशारा किया।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 9,
+   "at": 47.5,
+   "role": "W",
+   "text": "वो क्या है?",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 10,
+   "at": 49.5,
+   "role": "T",
+   "text": "तुम्हारा पंजा।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 11,
+   "at": 51.0,
+   "role": "W",
+   "text": "फिर से देखो।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 12,
+   "at": 53.75,
+   "role": "N",
+   "text": "टाइगर ने पंजे की सीध में देखा। तारों और सूखते कपड़ों के पार, हल्के आधे चाँद तक।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 13,
+   "at": 60.75,
+   "role": "T",
+   "text": "चाँद। और क्या।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 14,
+   "at": 64.5,
+   "role": "W",
+   "text": "फिर भी पहले तुम्हें मेरा पंजा दिखा। शब्द भी पंजों जैसे होते हैं, किसी चीज़ की ओर इशारा करते हैं। तुमने पंजे को काट खाया, और ये देखा ही नहीं कि वो किधर इशारा कर रहा था।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 15,
+   "at": 74.75,
+   "role": "W",
+   "text": "जाओ। उससे कुछ मत पूछना। बस देखना।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 16,
+   "at": 79.75,
+   "role": "N",
+   "text": "टाइगर दबे पाँव वापस गया, और एक पुराने टायर और टूटी कुर्सी के बीच की दरार से झाँका।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 17,
+   "at": 86.0,
+   "role": "N",
+   "text": "ब्रूनो करवट लेकर पड़ा था। एक टाँग सूजी हुई, फटी पन्नी में लिपटी। वो मुश्किल से सिर उठा पा रहा था।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 18,
+   "at": 94.0,
+   "role": "M",
+   "text": "खा लो। ऐसे में तुम शिकार नहीं कर सकते।",
+   "pace": 1.0,
+   "pitch": 0.0,
+   "temperature": 0.7,
+   "mood": "natural"
+  },
+  {
+   "n": 19,
+   "at": 97.25,
+   "role": "B",
+   "text": "वो धारीदार छोटू तुम्हारे लिए खाना क्यों छोड़ता रहता है? उसे पता नहीं कि तुम उसे आगे दे देती हो?",
+   "pace": 1.0,
+   "pitch": 0.0,
+   "temperature": 0.7,
+   "mood": "natural"
+  },
+  {
+   "n": 20,
+   "at": 104.5,
+   "role": "M",
+   "text": "टाइगर तो बड़ा बुद्धू है। हर रोज़ अपना नाश्ता दे देता है, और सोचता है किसी को पता नहीं चलता।",
+   "pace": 1.0,
+   "pitch": 0.0,
+   "temperature": 0.7,
+   "mood": "natural"
+  },
+  {
+   "n": 21,
+   "at": 114.5,
+   "role": "M",
+   "text": "तुमने कभी उससे अच्छा बर्ताव किया होता, तो वो तुम्हें भी दे देता। इसीलिए तो मुझे वो इतना प्यारा है।",
+   "pace": 1.0,
+   "pitch": 0.0,
+   "temperature": 0.7,
+   "mood": "natural"
+  },
+  {
+   "n": 22,
+   "at": 121.5,
+   "role": "N",
+   "text": "टाइगर एकदम स्थिर बैठा रहा। फिर बाहर निकला, बाद के लिए बचाई रोटी नीचे रखी, और ब्रूनो की तरफ़ सरका दी।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 23,
+   "at": 130.0,
+   "role": "N",
+   "text": "पहली बार, ब्रूनो के पास कहने को कुछ नहीं था।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 24,
+   "at": 135.5,
+   "role": "T",
+   "text": "आधे वाक्य की वजह से, मैंने एक दोस्त लगभग खो दिया था।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 25,
+   "at": 140.75,
+   "role": "W",
+   "text": "ज़्यादातर झगड़े आधे वाक्य पर ही होते हैं। बाक़ी आधा सुन लो, तो बहुत कम झगड़े बचते हैं।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 26,
+   "at": 149.0,
+   "role": "N",
+   "text": "उँगली के पार देखो, चाँद की ओर।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  }
+ ]
+}
