@@ -51,8 +51,6 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
 .act:focus-visible span,.act.busy span{opacity:1}
 .nodl .dlb{display:none}
 .tap{position:absolute;inset:0;border:0;background:transparent;cursor:pointer}
-.big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:86px;height:86px;border-radius:50%;background:rgba(242,154,46,.92);display:grid;place-items:center;pointer-events:none;transition:opacity .2s}
-.playing .big{opacity:0}
 /* YouTube-style control bar: play/pause, time, seek bar, length. Always at the bottom; one tap anywhere on the video also plays/pauses */
 .ctl{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;gap:10px;padding:6px 14px calc(8px + env(safe-area-inset-bottom)) 6px;background:linear-gradient(0deg,rgba(10,4,10,.75),transparent)}
 .ppb{flex:none;width:48px;height:48px;border:0;border-radius:50%;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer}
@@ -126,7 +124,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
 .nudge:focus-visible{outline:3px solid #fff}
 .nextin{position:absolute;z-index:3;left:50%;top:calc(40% + 58px);transform:translateX(-50%);padding:4px 10px;border-radius:99px;background:rgba(20,10,18,.75);font:600 13px Inter,sans-serif;white-space:nowrap;pointer-events:none}
 .empty{height:100dvh;display:grid;place-items:center;color:var(--mute)}
-@media(prefers-reduced-motion:reduce){.act span,.big,.hint,.toast{transition:none}}
+@media(prefers-reduced-motion:reduce){.act span,.hint,.toast{transition:none}}
 /* while a video plays, hide the series links and season tabs so the captions show; they come back on pause */
 header.top .pg,header.top .seas{transition:opacity .3s,visibility .3s}
 body.vplay header.top .pg,body.vplay header.top .seas{opacity:0;visibility:hidden;pointer-events:none}
@@ -139,8 +137,8 @@ body.vplay header.top .pg,body.vplay header.top .seas{opacity:0;visibility:hidde
 .fin .nx{font-size:14px;margin-bottom:12px}
 
 /* full screen: after a few quiet seconds every control fades away and only the video shows; a tap brings them back */
-body.fs header.top,body.fs .rail,body.fs .meta,body.fs .ctl,body.fs .shade,body.fs .big,body.fs .hint{transition:opacity .9s ease,visibility .9s}
-body.fs.calm header.top,body.fs.calm .rail,body.fs.calm .meta,body.fs.calm .ctl,body.fs.calm .shade,body.fs.calm .big,body.fs.calm .hint,body.fs.calm .clock{opacity:0!important;visibility:hidden;pointer-events:none!important}
+body.fs header.top,body.fs .rail,body.fs .meta,body.fs .ctl,body.fs .shade,body.fs .hint{transition:opacity .9s ease,visibility .9s}
+body.fs.calm header.top,body.fs.calm .rail,body.fs.calm .meta,body.fs.calm .ctl,body.fs.calm .shade,body.fs.calm .hint,body.fs.calm .clock{opacity:0!important;visibility:hidden;pointer-events:none!important}
 body.fs.calm,body.fs.calm .tap{cursor:none}
 
 /* top bar: back to the series page, the series name with its season chips (one swipeable row), and the episode list */
@@ -229,7 +227,7 @@ function slideHTML(e, k){
  return `<section class="slide" data-k="${ALL.indexOf(e)}" data-i="${k}" id="${esc(e.id)}"><div class="stage">
   <img src="${esc(e.poster)}" alt="" loading="${k < 2 ? 'eager' : 'lazy'}">
   <button class="tap" aria-label="Play or pause ${esc(e.title)}"></button>
-  <div class="shade"></div><div class="big">${I.play}</div>
+  <div class="shade"></div>
   <div class="meta"><small>Season ${seasonOf(e)} · Episode ${epIn(e)} · ${esc(e.len)}</small>${lockChip(e)}<h2>${esc(e.title)}</h2><p>${esc(e.nugget)}</p></div>
   <div class="rail">
    <button class="act shb" aria-label="Share ${esc(e.title)}">${I.share}<span>Share</span></button>
