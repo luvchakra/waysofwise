@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Ways of Whisker</title>
-<meta name="claude:search" content="A reels-style feed of short animated episodes about Whisker, a calm alley cat who follows the Tao, and Tiger, the young cat who learns from him. Swipe up or scroll for the next episode, like Instagram Reels or YouTube Shorts; drag the progress bar or double-tap the sides to skip 10 seconds; with download, full screen, an episode list and a Post to Instagram button. Warm dusk colours with a painted Indian alley feel.">
+<meta name="claude:search" content="A reels-style feed of short animated episodes about Whisker, a calm alley cat who follows the Tao, and Tiger, the young cat who learns from him. Swipe up or scroll for the next episode, like Instagram Reels or YouTube Shorts; drag the progress bar or double-tap the sides to skip 10 seconds; with full screen, an episode list and a Post to Instagram button. Warm dusk colours with a painted Indian alley feel.">
 <meta name="description" content="Swipe through short animated stories, each ending with one lesson worth keeping.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Ways of the Wise">
@@ -63,7 +63,6 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
 .act span{position:absolute;right:56px;white-space:nowrap;font-size:13px;background:rgba(20,10,18,.8);padding:3px 8px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s}
 @media (hover:hover){.act:hover span{opacity:1}}
 .act:focus-visible span,.act.busy span{opacity:1}
-.nodl .dlb{display:none}
 .tap{position:absolute;inset:0;border:0;background:transparent;cursor:pointer}
 /* YouTube-style control bar: play/pause, time, seek bar, length. Always at the bottom; one tap anywhere on the video also plays/pauses */
 .ctl{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;gap:10px;padding:6px 14px calc(8px + env(safe-area-inset-bottom)) 6px;background:linear-gradient(0deg,rgba(10,4,10,.75),transparent)}
@@ -258,7 +257,7 @@ document.title = `${SHOW} · Season ${HERE}`;
 document.querySelector('header.top h1').textContent = SHOW;
 document.getElementById('bk').href = '/' + (SCIENCE ? 'science' : VEDAS ? 'vedas' : 'whisker') + '#s' + HERE;
 const PER = 12, seasonOf = e => VEDAS ? (e.season || 1) : Math.ceil(e.n / PER), epIn = e => VEDAS ? e.n : e.n - (seasonOf(e) - 1) * PER;
-let ALL = [], EPS = [], SEASON = HERE, io = null, cur = -1, muted = false, unlocked = false, DL = null, tt;
+let ALL = [], EPS = [], SEASON = HERE, io = null, cur = -1, muted = false, unlocked = false, tt;
 const toast = t => { toastEl.textContent = t; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('on'), 3200); };
 
 function slideHTML(e, k){
@@ -274,7 +273,6 @@ function slideHTML(e, k){
    ${e.langs ? `<button class="act lgb" aria-label="Language" aria-haspopup="true" aria-pressed="${langOf(e) !== 'en'}"><b>${langOf(e) === 'en' ? 'अ' : 'A'}</b><span>Language: ${esc(LANGS[langOf(e)] || langOf(e))}</span></button>` : ''}
    <button class="act audb" aria-label="Audio only" aria-pressed="${audioMode}">${I.head}<span>${audioMode ? 'Audio only: on' : 'Audio only: off'}</span></button>
    <button class="act fsb" aria-label="Full screen">${I.fs}<span>Full screen</span></button>
-   <button class="act dlb" aria-label="Download ${esc(e.title)}">${I.dl}<span>Download HD</span></button>
   </div><div class="skip l">&#9664;&#9664;<br>10 s</div><div class="skip r">&#9654;&#9654;<br>10 s</div><div class="clock"></div><div class="ctl"><button class="ppb" aria-label="Play">${I.ppPlay}</button><span class="ct cur">0:00</span><div class="bar" role="slider" tabindex="0" aria-label="Seek in ${esc(e.title)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i><b></b></div><span class="ct len">${esc(e.len)}</span></div></div></section>`;
 }
 /* ---------- watch progress (progress.js keeps it in the browser and syncs it for signed-in viewers) ---------- */
@@ -564,24 +562,6 @@ async function bigScreen(){
   await root.requestFullscreen();
  } catch(e){ toast('This view does not allow full screen. The feed already fills the page. Open it in its own tab for more room.'); }
 }
-async function download(k, btn){
- const e = EPS[k]; if (btn.disabled) return; e.src = await videoUrl(e).catch(() => e.src);
- if (!DL){ const a = document.createElement('a'); a.href = await videoUrl(e).catch(() => ''); a.target = '_blank'; a.rel = 'noopener'; a.download = ''; document.body.append(a); a.click(); a.remove(); return; }
- btn.disabled = true; btn.classList.add('busy'); const lab = btn.querySelector('span');
- try {
-  const r = await fetch(e.src); if (!r.ok) throw {code: 'fetch'};
-  const total = +r.headers.get('content-length') || 0, rd = r.body.getReader(), parts = []; let got = 0;
-  for(;;){ const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length;
-   lab.textContent = total ? `Preparing ${Math.round(got / total * 100)}%` : `Preparing ${Math.round(got / 1048576)} MB`; }
-  lab.textContent = 'Saving';
-  await DL.save({filename: `${SHOW} S${seasonOf(e)}E${String(epIn(e)).padStart(2, '0')} - ${e.title}.mp4`, data: new Blob(parts, {type: 'video/mp4'})});
-  toast('Saved the 1080x1920 video, ready for Instagram.');
- } catch(err){
-  const c = err && err.code;
-  toast(c === 'declined' ? 'Download cancelled.' : c === 'rate_limited' ? 'Another download prompt is open. Try again in a moment.'
-   : c === 'host_unavailable' ? 'This app cannot save files. Open the page in a browser on a computer.' : c === 'fetch' ? 'Could not load the video. Reload and try again.' : 'Download is not available here right now.');
- } finally { lab.textContent = 'Download HD'; btn.disabled = false; btn.classList.remove('busy'); }
-}
 feed.addEventListener('click', ev => {
  const sb = ev.target.closest('button[data-season]'); if (sb){ unlocked = true; return openSeason(+sb.dataset.season); }
  const s = ev.target.closest('.slide[data-i]'); if (!s) return; const k = +s.dataset.i;
@@ -600,7 +580,6 @@ feed.addEventListener('click', ev => {
  if (ev.target.closest('.lgb')){ const st = slide(k).querySelector('.stage'); return st.querySelector('.lgm') ? st.querySelector('.lgm').remove() : langMenu(st, EPS[k]); }
  if (ev.target.closest('.fsb')) return bigScreen();
  if (ev.target.closest('.shb, .nudge')){ unlocked = true; clearInterval(nextT); slide(k).querySelector('.nextin')?.remove(); return openShare(EPS[k]); }
- const d = ev.target.closest('.dlb'); if (d) return download(k, d);
 });
 document.addEventListener('keydown', ev => {
  if (document.getElementById('sheet').classList.contains('on')) return;
@@ -633,7 +612,6 @@ document.getElementById('seas').addEventListener('click', ev => { const b = ev.t
 setTimeout(() => document.getElementById('hint').style.opacity = 0, 6000);
 Promise.all([fetch(DATA).then(r => r.json()), VAPI ? fetch('/api/paywall').then(r => r.ok ? r.json() : {}).catch(() => ({})) : {}]).then(([list, lock]) => { LOCK = lock || {}; ALL = list.filter(e => e && e.video).map(e => ({...e, src: VAPI ? '' : VBASE + e.video})).sort((a, b) => a.n - b.n); for (const e of ALL) PAGES[seasonOf(e)] = '/season?s=' + seasonOf(e) + QSER; if (!PAGES[HERE]) PAGES[HERE] = '/season?s=' + HERE + QSER; const h = ALL.find(e => '#' + e.id === location.hash); SEASON = HERE; if (h) startId = h.id; if (h && PROG && PARAM_R) PROG.noteRef(h.id, PARAM_R, PARAM_T); render(); if (h) openSeason(SEASON, h.id); if (PROG) PROG.pull().then(ok => ok && paintBars()); })
  .catch(() => { feed.innerHTML = '<div class="empty">Could not load the episode list. Reload the page.</div>'; });
-(async () => { try { DL = await window.claude?.use?.('downloads'); } catch(e){ DL = null; } if (DL) document.body.classList.remove('nodl'); })();
 }
 </script>
 <script>

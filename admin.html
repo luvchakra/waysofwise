@@ -57,6 +57,8 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
 .tg[aria-pressed=true]{background:rgba(224,86,107,.25);color:#ffc2cc}
 .tg[aria-pressed=true]::before{background:#e0566b}
 .tg.chg{box-shadow:0 0 0 2px #ffd166}
+.dlx{display:inline-flex;align-items:center;gap:5px;border:2px solid var(--line);border-radius:99px;padding:5px 11px;min-height:36px;background:transparent;color:var(--ink);font:700 13px/1 Inter,sans-serif;cursor:pointer}
+.dlx[disabled]{opacity:.6;cursor:progress}
 @media(min-width:620px){.ep{grid-template-columns:40px 1fr auto}.ep img{grid-row:auto}}
 .note{margin-top:12px;border-radius:20px;padding:16px;background:var(--card);color:var(--mute)}
 .note b{color:var(--ink)}
@@ -605,16 +607,28 @@ function render(){
   if (kind === 'audio' && !e.audio) return '';
   const on = !!(flags[e.id] || {})[kind], was = !!(saved[e.id] || {})[kind];
   return `<button type="button" class="tg${on !== was ? ' chg' : ''}" data-id="${esc(e.id)}" data-kind="${kind}" aria-pressed="${on}" aria-label="${label} of ${esc(e.title)}: ${on ? 'members only' : 'free'}">${label}: ${on ? 'Members' : 'Free'}</button>`; };
+ /* downloads live only here, on the admin page; /api/video?download=1 refuses anyone who is not an admin */
+ const dlx = (e, kind) => kind === 'audio' && !e.audio ? '' : `<button type="button" class="dlx" data-dl="${kind}" data-id="${esc(e.id)}" aria-label="Download the ${kind} of ${esc(e.title)}">&#8595; ${kind === 'video' ? 'MP4' : 'M4A'}</button>`;
  $('list').innerHTML = seasons.map(s => {
   const eps = EPS.filter(e => e.g === s), [sk, sn] = s.split(':'), lk = eps.filter(isLocked).length, hasAudio = eps.some(e => e.audio);
   const shown = FILTER === 'locked' ? eps.filter(isLocked) : eps;
   if (FILTER === 'locked' && !shown.length) return '';
   return `<details class="sea" data-s="${s}"${open.has(s) || FILTER === 'locked' ? ' open' : ''}><summary><span><b>${SER === 'all' ? SNAME[sk] + ' · ' : ''}Season ${sn}</b><br><small>${eps.length} episode${eps.length > 1 ? 's' : ''}</small></span><span class="lk${lk ? '' : ' zero'}">${lk ? lk + ' for members' : 'All free'}</span></summary>
    <div class="bulk"><button type="button" data-bulk="video" data-s="${s}">Members: all videos</button>${hasAudio ? `<button type="button" data-bulk="audio" data-s="${s}">Members: all audio</button>` : ''}<button type="button" data-bulk="free" data-s="${s}">Season free</button></div>`
-   + shown.map(e => `<div class="ep"><img src="${esc(e.poster)}" alt="" loading="lazy"><b>${esc(e.title)}<small>Episode ${e.ep}${e.len ? ' · ' + esc(e.len) : ''}</small></b><div class="sws">${tg(e, 'video', 'Video')}${tg(e, 'audio', 'Audio')}</div></div>`).join('') + '</details>';
+   + shown.map(e => `<div class="ep"><img src="${esc(e.poster)}" alt="" loading="lazy"><b>${esc(e.title)}<small>Episode ${e.ep}${e.len ? ' · ' + esc(e.len) : ''}</small></b><div class="sws">${tg(e, 'video', 'Video')}${tg(e, 'audio', 'Audio')}${dlx(e, 'video')}${dlx(e, 'audio')}</div></div>`).join('') + '</details>';
  }).join('') || (SER === 'all' ? `<div class="note">No episodes are for members right now. Everything is free.</div>` : `<div class="note">No ${esc($('series').selectedOptions[0].textContent.replace(/ \(\d+\)$/, ''))} episodes are for members right now. Everything in this series is free.</div>`);
  status();
  if (Math.abs(scrollY - y) > 1) scrollTo(0, y);
+}
+async function download(btn){
+ if (btn.disabled) return; const was = btn.innerHTML; btn.disabled = true; btn.textContent = '…';
+ try {
+  const r = await api(`/api/video?id=${encodeURIComponent(btn.dataset.id)}&kind=${btn.dataset.dl}&download=1`, {cache: 'no-store'});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.url) throw new Error(j.error || 'error ' + r.status);
+  const a = document.createElement('a'); a.href = j.url; a.rel = 'noopener'; document.body.append(a); a.click(); a.remove();
+ } catch(e){ msg('Download failed: ' + e.message, true); }
+ finally { btn.disabled = false; btn.innerHTML = was; }
 }
 function status(){
  const f = id => (flags[id] || {});
@@ -625,6 +639,8 @@ function status(){
 }
 $('list').addEventListener('toggle', ev => { const d = ev.target.closest('details.sea'); if (d && FILTER === 'all') d.open ? OPEN[SER].add(d.dataset.s) : OPEN[SER].delete(d.dataset.s); }, true);
 $('list').addEventListener('click', ev => {
+ const dl = ev.target.closest('button.dlx');
+ if (dl){ download(dl); return; }
  const t = ev.target.closest('button.tg'), b = ev.target.closest('button[data-bulk]');
  if (t){
   const id = t.dataset.id, k = t.dataset.kind, f = flags[id] = flags[id] || {}; f[k] = !f[k];
