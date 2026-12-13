@@ -36,6 +36,10 @@
   "functions": {
     "api/e.js": {
       "includeFiles": "{config.js,episodes.json,science.json,vedas.json}"
+    },
+    "api/dub.js": {
+      "includeFiles": "dubs/*.json",
+      "maxDuration": 60
     }
   },
   "headers": [
