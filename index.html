@@ -11,6 +11,8 @@
 <meta property="og:title" content="The Ways of the Wise">
 <meta property="og:description" content="Old wisdom, told as short animated stories: Whisker the Taoist alley cat, Baba and Baby in the Rig Veda, and Kaalu testing superstitions with science.">
 <meta property="og:image" content="https://waysofwise.vercel.app/img/ep01.jpg">
+<meta name="twitter:title" content="The Ways of the Wise">
+<meta name="twitter:image" content="https://waysofwise.vercel.app/img/ep01.jpg">
 <meta property="og:url" content="https://waysofwise.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -66,10 +68,22 @@ body{background:radial-gradient(90% 50% at 0% 0%,rgba(255,159,67,.20),transparen
 .shelf .ep b{font-size:14.5px}
 .bye{text-align:center;margin:34px var(--pad) 8px;color:var(--mute);font:600 16px/1.4 'Baloo 2',sans-serif}
 @media(prefers-reduced-motion:reduce){.pal{transition:none}}
+/* share */
+button.icon{background:none;border:0;cursor:pointer;font:inherit}
+.tell{display:flex;gap:14px;align-items:center;margin:18px var(--pad) 6px;padding:16px;border-radius:22px;background:linear-gradient(135deg,#2bb3a3,#6c5ce7);box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.tell .em{font-size:40px;line-height:1;flex:none}
+.tell h2{margin:0;font:800 21px/1.15 'Baloo 2',system-ui,sans-serif;color:#fff}
+.tell p{margin:2px 0 10px;color:rgba(255,255,255,.9);font-size:14px}
+.tell .sb{display:flex;flex-wrap:wrap;gap:8px}
+.tell .sb>*{border:0;border-radius:999px;padding:9px 16px;font:700 15px 'Baloo 2',system-ui,sans-serif;cursor:pointer;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.tell .go1{background:#ffd166;color:#2a1600;box-shadow:0 3px 0 #c9971f}
+.tell .wa{background:#25d366;color:#06301a}
+.tell .cp{background:rgba(255,255,255,.2);color:#fff}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#fff;color:#1a1020;padding:10px 18px;border-radius:999px;font-weight:700;z-index:50;box-shadow:0 6px 20px rgba(0,0,0,.35)}
 </style>
 </head>
 <body>
-<header class="appbar"><a class="brand" href="index.html" aria-label="The Ways of the Wise, home"><i>W</i><span>The Ways of the Wise</span></a><nav class="toplinks" aria-label="Site"><a href="index.html" aria-current="page">Home</a><a href="whisker.html">Whisker</a><a href="vedas.html">Vedas</a><a href="science.html">Science</a><a href="library.html">Library</a></nav><a class="icon" href="account.html" aria-label="Account"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a></header>
+<header class="appbar"><a class="brand" href="index.html" aria-label="The Ways of the Wise, home"><i>W</i><span>The Ways of the Wise</span></a><nav class="toplinks" aria-label="Site"><a href="index.html" aria-current="page">Home</a><a href="whisker.html">Whisker</a><a href="vedas.html">Vedas</a><a href="science.html">Science</a><a href="library.html">Library</a></nav><button class="icon" id="shr" type="button" aria-label="Share this site"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><a class="icon" href="account.html" aria-label="Account"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a></header>
 <main class="page">
  <section class="hi"><h1 id="hello">Hello! <span>It&#39;s story time.</span></h1><p>Which friend's story shall we watch today?</p></section>
  <nav class="pals" aria-label="Series">
@@ -79,6 +93,7 @@ body{background:radial-gradient(90% 50% at 0% 0%,rgba(255,159,67,.20),transparen
  </nav>
  <a class="feat" id="feat" href="season.html?s=1#ep01"><img class="bg" src="img/ep01.webp" alt=""><span class="th"><img id="fi" src="img/ep01.webp" alt="" fetchpriority="high"></span><div><small id="fk">Start here</small><h2 id="ft">Waiting for the Mud to Settle</h2><p id="fp">Whisker's very first story. Two minutes, one small lesson.</p><span class="go"><b>&#9654;</b><span id="fb">Play</span></span></div></a>
  <section class="shelf c" id="s-cont" hidden><div class="shead"><h2>More to finish</h2><a class="more" href="library.html">Library</a></div><div class="row" id="cont"></div></section>
+<section class="tell" aria-label="Share with a friend"><span class="em" aria-hidden="true">💌</span><div><h2>Share with a friend</h2><p>Know a child who loves stories? Send them the site.</p><div class="sb"><button type="button" class="go1" id="shr2">Share</button><a class="wa" id="wa" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="cp" id="cp">Copy link</button></div></div></section>
  <div id="shelves"></div>
  <p class="bye">New stories arrive every week. Come back soon!</p>
 </main>
@@ -123,6 +138,19 @@ const draw = lists => {
 const ready = Promise.all(KEYS.map(B.load)).then(lists => (draw(lists), lists));
 /* signed in: bring in progress from other devices, then redraw once */
 if (P && P.signedIn && P.signedIn()) Promise.all([ready, P.pull()]).then(([lists, ch]) => { if (ch) draw(lists); });
+}
+</script>
+<script>
+{
+const url = 'https://waysofwise.vercel.app/', title = 'The Ways of the Wise';
+const text = 'Short animated stories for kids, each with one small lesson worth keeping. Watch free:';
+const $ = id => document.getElementById(id);
+$('wa').href = 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + url);
+const toast = m => { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.append(t); setTimeout(() => t.remove(), 2200); };
+const copy = async () => { try { await navigator.clipboard.writeText(url); } catch { const i = document.createElement('input'); i.value = url; document.body.append(i); i.select(); document.execCommand('copy'); i.remove(); } toast('Link copied'); };
+const share = async () => { if (navigator.share){ try { await navigator.share({title, text, url}); } catch {} } else copy(); };
+$('shr').onclick = share; $('shr2').onclick = share; $('cp').onclick = copy;
+if (!navigator.share) $('shr2').hidden = true;
 }
 </script>
 </body>
