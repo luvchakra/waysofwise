@@ -45,7 +45,7 @@ async function viaEdge(token, to, link){
 }
 
 async function viaSupabase(to, origin){
-  const r = await fetch(`${SB_URL}/auth/v1/otp?redirect_to=${encodeURIComponent(origin + '/account.html')}`, {
+  const r = await fetch(`${SB_URL}/auth/v1/otp?redirect_to=${encodeURIComponent(origin + '/account')}`, {
     method: 'POST', headers: {apikey: SB_KEY, 'Content-Type': 'application/json'},
     body: JSON.stringify({email: to, create_user: true})
   });
@@ -71,7 +71,7 @@ module.exports = async (req, res) => {
   }
   const host = String(req.headers['x-forwarded-host'] || req.headers.host || 'waysofwise.com').replace(/[^a-z0-9.:-]/gi, '');
   const origin = `${req.headers['x-forwarded-proto'] === 'http' ? 'http' : 'https'}://${host}`;
-  const link = `${origin}/invite.html`;
+  const link = `${origin}/invite`;
   const out = {invite, link, email: {sent: false, via: null}};
   if (b.send){
     try {
