@@ -1,0 +1,735 @@
+{
+ "id": "s2e03",
+ "title": "How Old Is Old?",
+ "shots": [
+  {
+   "bg": "twosides",
+   "music": "mystic",
+   "cam": [
+    [
+     1.04,
+     0.5,
+     0.5
+    ],
+    [
+     1.0,
+     0.5,
+     0.5
+    ]
+   ],
+   "lead": 1.0,
+   "cap_y": 180,
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby. Season 2: The Origin Files",
+     "tts": "Baba and Baby. Season two: The Origin Files.",
+     "sfx": "twinkle",
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Episode 3: How Old Is Old?",
+     "tts": "Episode three: How old is old?",
+     "pause": 1.2,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "school",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.05,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "rohan": {
+     "x": 0.22,
+     "s": 0.9,
+     "expr": "grin",
+     "prop": "tiffin"
+    },
+    "rhea": {
+     "x": 0.5,
+     "s": 0.88,
+     "expr": "smug",
+     "z": -1
+    },
+    "baby": {
+     "x": 0.78,
+     "s": 0.92,
+     "expr": "smug"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Group project: The Oldest Things in the World. Baby and Rohan picked the Rig Veda. By lunch, they were fighting.",
+     "sfx": "powerup",
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "rohan",
+     "say": "My uncle said the Vedas are like a MILLION years old.",
+     "tts": "My uncle said the Vedas are like a million years old.",
+     "mood": "neutral"
+    },
+    {
+     "who": "rhea",
+     "say": "My cousin said they were written in 1500 BC.",
+     "tts": "My cousin said they were written in fifteen hundred B C.",
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "They weren't WRITTEN, Rhea. They were HEARD. Season 2, Episode 1. Keep up.",
+     "tts": "They weren't written, Rhea. They were heard. Season two, episode one. Keep up.",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "sfx": "boing",
+     "mood": "neutral"
+    },
+    {
+     "who": "rohan",
+     "say": "So how old are they, then?",
+     "set": {
+      "rohan": {
+       "expr": "confused"
+      }
+     },
+     "mood": "curious"
+    },
+    {
+     "who": "baby",
+     "say": "...I'll get back to you.",
+     "set": {
+      "baby": {
+       "expr": "sad"
+      }
+     },
+     "pause": 1.0,
+     "tts": "[small]... [neutral]I'll get back to you."
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.06,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.28,
+     "s": 0.92,
+     "expr": "think",
+     "prop": "book"
+    },
+    "baba": {
+     "x": 0.74,
+     "s": 0.98,
+     "expr": "soft",
+     "prop": "glass"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Baba. I need a number. How old is the Rig Veda? Exactly.",
+     "tts": "[neutral]Baba. I need a number. [curious]How old is the Rig Veda? [neutral]Exactly."
+    },
+    {
+     "who": "baba",
+     "say": "Exactly? That's the one thing nobody can tell you.",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "tts": "[curious]Exactly? [warm]That's the one thing nobody can tell you."
+    },
+    {
+     "who": "baby",
+     "say": "BABA.",
+     "tts": "Baba!",
+     "set": {
+      "baby": {
+       "expr": "wail"
+      }
+     },
+     "hop": true,
+     "mood": "excited"
+    },
+    {
+     "who": "baba",
+     "say": "But I can give you two answers. And you listen to both before you decide anything. Deal?",
+     "tts": "[warm]But I can give you two answers. And you listen to both before you decide anything. [curious]Deal?"
+    },
+    {
+     "who": "baby",
+     "say": "This feels like a trap. Deal.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "pause": 0.8,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.55,
+     0.62
+    ],
+    [
+     1.05,
+     0.55,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.22,
+     "s": 0.9,
+     "expr": "smug"
+    },
+    "baba": {
+     "x": 0.52,
+     "s": 0.95,
+     "expr": "soft"
+    },
+    "ma": {
+     "x": 0.84,
+     "s": 0.92,
+     "expr": "grin",
+     "z": -1,
+     "prop": "spoon"
+    }
+   },
+   "beats": [
+    {
+     "who": "ma",
+     "say": "Then let's do this properly. Courtroom. Order, order! Judge Baby presiding.",
+     "sfx": "gong",
+     "tts": "[warm]Then let's do this properly. Courtroom. [excited]Order, order! [warm]Judge Baby presiding."
+    },
+    {
+     "who": "narr",
+     "say": "Baby sat up very straight. She had always wanted to be a judge.",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "ma",
+     "say": "First witness: the tradition.",
+     "set": {
+      "ma": {
+       "expr": "smug"
+      }
+     },
+     "pause": 0.6,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "seers",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.55
+    ],
+    [
+     1.1,
+     0.5,
+     0.6
+    ]
+   ],
+   "cap_y": 200,
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "baba",
+     "say": "Your Honour. The tradition says the Vedas are apaurusheya. Not made by any person.",
+     "sfx": "gong",
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "Like the laws of nature. Gravity wasn't invented the day Newton noticed it.",
+     "pause": 0.4,
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "The Vedas were always there, says the tradition. The rishis saw them, and passed them on.",
+     "pause": 0.4,
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "So asking when the Vedas were made is like asking when gravity was made.",
+     "pause": 1.0,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "twosides",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.06,
+     0.55,
+     0.5
+    ]
+   ],
+   "cap_y": 180,
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "ma",
+     "say": "Second witness: the historians.",
+     "sfx": "powerup",
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "Your Honour. Historians study the language, the rivers, the animals and the tools in the Rig Veda, and compare them with other evidence.",
+     "pause": 0.4,
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "Most say its core was composed roughly between 1500 and 1200 BCE.",
+     "tts": "Most say its core was composed roughly between fifteen hundred and twelve hundred B C E.",
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "The main Upanishads, around 800 to 300 BCE. The Puranas, over many centuries, from about 300 to 1500 CE.",
+     "tts": "The main Upanishads, around eight hundred to three hundred B C E. The Puranas, over many centuries, from about three hundred to fifteen hundred C E.",
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "And scholars argue about these numbers. A lot.",
+     "pause": 1.0,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.55,
+     0.62
+    ],
+    [
+     1.05,
+     0.55,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.22,
+     "s": 0.9,
+     "expr": "think"
+    },
+    "baba": {
+     "x": 0.52,
+     "s": 0.95,
+     "expr": "smug"
+    },
+    "ma": {
+     "x": 0.84,
+     "s": 0.92,
+     "expr": "smile",
+     "z": -1,
+     "prop": "spoon"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Objection. Both witnesses are Baba.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "ma",
+     "say": "Overruled. Both witnesses are very handsome.",
+     "set": {
+      "ma": {
+       "expr": "grin"
+      }
+     },
+     "sfx": "boing",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Okay. The tradition is answering a different question. It's about the SOURCE of the Vedas.",
+     "tts": "Okay. The tradition is answering a different question. It's about the source of the Vedas.",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "The historians are saying when people started CHANTING them, from evidence. So they're not even fighting. They're measuring different things.",
+     "tts": "The historians are saying when people started chanting them, from evidence. So they're not even fighting. They're measuring different things.",
+     "pause": 0.6,
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "Your Honour. That is a very wise judgment.",
+     "set": {
+      "baba": {
+       "expr": "soft"
+      }
+     },
+     "sfx": "twinkle",
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "Either way, the Rig Veda is more than three thousand years old as a chanted text. One of the oldest texts in the world still used every day.",
+     "pause": 0.8,
+     "tts": "[wonder]Either way, the Rig Veda is more than three thousand years old as a chanted text. [warm]One of the oldest texts in the world still used every day."
+    }
+   ]
+  },
+  {
+   "bg": "ghat_dawn",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.55
+    ],
+    [
+     1.1,
+     0.5,
+     0.55
+    ]
+   ],
+   "cap_y": 200,
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Three thousand years. I can't even imagine that.",
+     "tts": "[wonder]Three thousand years. [disappointed]I can't even imagine that."
+    },
+    {
+     "who": "ma",
+     "say": "The Rig Veda can. Book 1, Hymn 113, verse 11. The poet is looking at the Dawn, just like you did at Prinsep Ghat.",
+     "tts": "[warm]The Rig Veda can. [mystery]Book one, hymn one thirteen, verse eleven. The poet is looking at the Dawn, just like you did at Prinsep ghat.",
+     "sfx": "gong",
+     "pause": 0.4
+    },
+    {
+     "who": "ma",
+     "say": "The mortals who saw the earlier Dawn have gone. Now she is seen by us.",
+     "pause": 0.4,
+     "tts": "[disappointed]The mortals who saw the earlier Dawn have gone. [warm]Now she is seen by us."
+    },
+    {
+     "who": "ma",
+     "say": "And those who will see her in the future are coming.",
+     "pause": 1.4,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.55,
+     0.62
+    ],
+    [
+     1.05,
+     0.55,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.22,
+     "s": 0.9,
+     "expr": "surprised"
+    },
+    "baba": {
+     "x": 0.52,
+     "s": 0.95,
+     "expr": "soft"
+    },
+    "ma": {
+     "x": 0.84,
+     "s": 0.92,
+     "expr": "soft",
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "So the poet knew. People before him watched the same sunrise. And we would too. He was talking to us. Three thousand years in advance.",
+     "pause": 0.6,
+     "tts": "[neutral]So the poet knew. [wonder]People before him watched the same sunrise. [neutral]And we would too. He was talking to us. [wonder]Three thousand years in advance."
+    },
+    {
+     "who": "ma",
+     "say": "And one day, some kid will watch the dawn and think about you.",
+     "pause": 0.8,
+     "mood": "wonder"
+    },
+    {
+     "who": "baby",
+     "say": "Okay, that's lowkey the most beautiful and the most scary thing I've heard.",
+     "set": {
+      "baby": {
+       "expr": "wail"
+      }
+     },
+     "mood": "wonder"
+    },
+    {
+     "who": "baba",
+     "say": "That's my favourite verse in the whole hymn.",
+     "set": {
+      "baba": {
+       "expr": "think"
+      }
+     },
+     "mood": "mystery"
+    },
+    {
+     "who": "ma",
+     "say": "Mine too. My father read it to me at the ghat when I was your age.",
+     "set": {
+      "ma": {
+       "expr": "soft"
+      },
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "sfx": "boing",
+     "pause": 1.0,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "school",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.05,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.3,
+     "s": 0.92,
+     "expr": "grin",
+     "prop": "book"
+    },
+    "rohan": {
+     "x": 0.7,
+     "s": 0.9,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Friday. Their poster: The Tradition on the left. The Historians on the right.",
+     "sfx": "powerup",
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Both sides deserve to be heard.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "rohan",
+     "say": "The Dawn doesn't care. She shows up anyway.",
+     "set": {
+      "rohan": {
+       "expr": "grin"
+      }
+     },
+     "pause": 0.6,
+     "tts": "[wonder]The Dawn doesn't care. [neutral]She shows up anyway."
+    },
+    {
+     "who": "narr",
+     "say": "Rohan's uncle was in the audience. He clapped the loudest.",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      },
+      "rohan": {
+       "expr": "laugh"
+      }
+     },
+     "sfx": "twinkle",
+     "pause": 1.2,
+     "mood": "neutral"
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verse",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "RV 1.113.11",
+   "refl": "Rig Veda · Mandala 1 · Sukta 113 · Rik 11 (first half, Ma's)",
+   "dur": 13,
+   "deva": "ईयुष्टे ये पूर्वतरामपश्यन्\nव्युच्छन्तीमुषसं मर्त्यासः",
+   "iast": "īyuṣ ṭe ye pūrvatarām apaśyan\nvyucchantīm uṣasaṃ martyāsaḥ",
+   "meaning": "Gone are the mortals who saw the earlier Dawn shining forth."
+  },
+  {
+   "ref": "RV 1.113.11",
+   "refl": "Rig Veda · Mandala 1 · Sukta 113 · Rik 11 (second half)",
+   "dur": 13,
+   "deva": "अस्माभिरू नु प्रतिचक्ष्याभूद्\nओ ते यन्ति ये अपरीषु पश्यान्",
+   "iast": "asmābhir ū nu praticakṣyābhūd\no te yanti ye aparīṣu paśyān",
+   "meaning": "Now she has become visible to us; and those are coming who will see her in days to come."
+  },
+  {
+   "kind": "text",
+   "kicker": "Two answers",
+   "lines": [
+    "Tradition: the Vedas are apaurusheya, not made by any person. The rishis saw them.",
+    "Historians: Rig Veda core c. 1500-1200 BCE. Main Upanishads c. 800-300 BCE. Puranas c. 300-1500 CE."
+   ],
+   "dur": 10
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "Two answers, two questions.",
+    "The tradition says where the Vedas come from. Historians say when people began to chant them."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Courtroom: hold a family debate where each side gets one full minute.",
+    "Timeline: mark today, the Taj Mahal and the Rig Veda on one long line.",
+    "Dawn letter: write two lines to a kid who will see the sunrise 3,000 years from now."
+   ],
+   "dur": 12
+  },
+  {
+   "kind": "text",
+   "kicker": "Sources",
+   "lines": [
+    "Rig Veda 1.113.11, hymn to Ushas (rishi Kutsa).",
+    "Dates: approximate ranges used by most historians; scholars differ."
+   ],
+   "dur": 7
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: One Veda, Four Boxes",
+   "sub": "Season 2 · The Origin Files",
+   "dur": 5,
+   "music": "fun"
+  }
+ ]
+}

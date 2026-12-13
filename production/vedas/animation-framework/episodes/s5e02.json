@@ -1,0 +1,971 @@
+{
+ "id": "s5e02",
+ "title": "The Fish That Grew",
+ "shots": [
+  {
+   "bg": "s5e02_jars",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.06,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 1.0,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby. Season 5: The Action Manual",
+     "tts": "Baba and Baby. Season 5: The Action Manual",
+     "mood": "neutral",
+     "sfx": "twinkle",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "Episode 2: The Fish That Grew",
+     "tts": "Episode two: The Fish That Grew.",
+     "mood": "wonder",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "s5e02_fair",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.32,
+     "s": 0.95,
+     "expr": "think"
+    },
+    "tublu": {
+     "x": 0.72,
+     "s": 0.8,
+     "expr": "happy",
+     "y": 0.98
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "The Kali Puja fair had one last night. Baby had one last coupon.",
+     "tts": "[neutral]The Kali Puja fair had one last night. [tease]Baby had one last coupon."
+    },
+    {
+     "who": "narr",
+     "say": "She spent it on the ring toss. First ring. Bounced off. Second ring. Bounced off.",
+     "mood": "tease",
+     "sfx": "boing"
+    },
+    {
+     "who": "narr",
+     "say": "Third ring. It spun... it wobbled... and dropped right over a bottle!",
+     "tts": "[mystery]Third ring. It spun... it wobbled... [excited]and dropped right over a bottle!",
+     "sfx": "twinkle",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     }
+    },
+    {
+     "who": "tublu",
+     "say": "No way!",
+     "mood": "shocked",
+     "set": {
+      "tublu": {
+       "expr": "shock"
+      }
+     },
+     "hop": true
+    },
+    {
+     "who": "baby",
+     "say": "Way.",
+     "mood": "proud",
+     "set": {
+      "baby": {
+       "expr": "smug",
+       "prop": "s5e02_bag"
+      }
+     },
+     "sfx": "pop"
+    },
+    {
+     "who": "narr",
+     "say": "The prize: a bag of water, with a grey fish the size of her fingernail.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "I'm naming him Tiny.",
+     "mood": "proud",
+     "set": {
+      "baby": {
+       "expr": "happy"
+      }
+     },
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "bedroom",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "happy",
+     "prop": "s5e02_glass"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Tiny lived in a glass on Baby's desk.",
+     "mood": "warm"
+    },
+    {
+     "who": "narr",
+     "say": "On the fourth morning, Baby frowned at the glass.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baby",
+     "say": "Baba. Is it me, or is Tiny... bigger?",
+     "tts": "[curious]Baba. [thinking]Is it me, or is Tiny... [surprised]bigger?",
+     "set": {
+      "baby": {
+       "expr": "confused"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "That fish has been working out.",
+     "mood": "tease",
+     "set": {
+      "baba": {
+       "x": 0.73,
+       "s": 1.0,
+       "expr": "smile",
+       "enter": true
+      }
+     },
+     "pause": 0.8
+    },
+    {
+     "who": "narr",
+     "say": "A week later, Tiny was the length of Baby's hand. He moved into a red bucket.",
+     "mood": "tease",
+     "set": {
+      "baby": {
+       "prop": "s5e02_bucket",
+       "expr": "shock"
+      }
+     },
+     "sfx": "whoosh"
+    },
+    {
+     "who": "baby",
+     "say": "New name. Not-So-Tiny. Baba, this fish is speedrunning growing up.",
+     "tts": "[sure]New name. Not-So-Tiny. [whine]Baba, this fish is speedrunning growing up."
+    },
+    {
+     "who": "baba",
+     "say": "Fair fish are often baby carp. Give them space and food, and they grow fast.",
+     "mood": "warm",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s5e02_bath",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.55
+    ],
+    [
+     1.06,
+     0.5,
+     0.58
+    ]
+   ],
+   "cast": {},
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Not-So-Tiny moved into the bathtub. That lasted exactly one evening.",
+     "mood": "tease"
+    },
+    {
+     "who": "narr",
+     "say": "Ma went in to wash her hair, and found a fish looking up at her.",
+     "mood": "mystery",
+     "set": {
+      "ma": {
+       "x": 0.3,
+       "s": 0.95,
+       "expr": "shock",
+       "enter": true
+      }
+     },
+     "sfx": "sting"
+    },
+    {
+     "who": "narr",
+     "say": "Ma didn't scream. She just gave Baba a very long, very silent look.",
+     "mood": "laugh",
+     "pause": 1.2
+    },
+    {
+     "who": "baba",
+     "say": "Okay. New plan.",
+     "mood": "small",
+     "set": {
+      "baba": {
+       "x": 0.75,
+       "s": 1.0,
+       "expr": "scared",
+       "enter": true
+      }
+     },
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s5e02_tank",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.24,
+     "s": 0.92,
+     "expr": "happy",
+     "prop": "s5e02_bucket"
+    },
+    "dutta": {
+     "x": 0.52,
+     "s": 0.85,
+     "expr": "smile",
+     "y": 0.92,
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "The new plan was Mr Dutta's old cement tank behind the building. Water lilies. And mosquitoes.",
+     "mood": "warm"
+    },
+    {
+     "who": "dutta",
+     "say": "A fish? Excellent. Fish eat mosquito larvae. He can pay his rent in mosquitoes.",
+     "tts": "[surprised]A fish? [excited]Excellent. [sure]Fish eat mosquito larvae. [tease]He can pay his rent in mosquitoes.",
+     "set": {
+      "dutta": {
+       "expr": "happy"
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "Baby tipped the bucket. Not-So-Tiny shot into the tank and vanished under a lily pad.",
+     "mood": "wonder",
+     "set": {
+      "baby": {
+       "prop": null
+      }
+     },
+     "sfx": "pop"
+    },
+    {
+     "who": "baby",
+     "say": "He's going to outgrow this too, isn't he.",
+     "mood": "disappointed",
+     "set": {
+      "baby": {
+       "expr": "sad"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Probably. Funny thing. There's a story exactly like this. About three thousand years old.",
+     "tts": "[thinking]Probably. [mystery]Funny thing. There's a story exactly like this. About three thousand years old.",
+     "set": {
+      "baba": {
+       "x": 0.78,
+       "s": 1.0,
+       "expr": "smile",
+       "enter": true
+      }
+     },
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "lane_flood",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "happy"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile"
+    }
+   },
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "That night, it rained. Kolkata rain. The lane became a brown river, and a plastic chair floated past, like it had somewhere to be.",
+     "tts": "[mystery]That night, it rained. Kolkata rain. [neutral]The lane became a brown river, [laugh]and a plastic chair floated past, like it had somewhere to be."
+    },
+    {
+     "who": "baby",
+     "say": "Okay. Story. Now. It's raining, it's atmospheric, I'm ready.",
+     "tts": "[sure]Okay. Story. Now. [excited]It's raining, it's atmospheric, I'm ready."
+    },
+    {
+     "who": "baba",
+     "say": "It's in the Shatapatha Brahmana, a book of the White Yajur Veda. The horse one, from last week.",
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "In it, there's a man called Manu.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baby",
+     "say": "Like a menu?",
+     "mood": "tease",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Like the first human.",
+     "mood": "warm",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s5e02_manu",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.07,
+     0.5,
+     0.53
+    ]
+   ],
+   "beats": [
+    {
+     "who": "baba",
+     "say": "One morning, Manu was washing his hands, when a fish came into his hands.",
+     "mood": "mystery",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "baba",
+     "say": "A tiny fish. And it spoke. Rear me, and I will save you.",
+     "tts": "[wonder]A tiny fish. And it spoke. [mystery]Rear me, and I will save you."
+    },
+    {
+     "who": "baby",
+     "say": "Bro was negotiating.",
+     "mood": "laugh"
+    },
+    {
+     "who": "baba",
+     "say": "Manu said, save me from what? The fish said, a flood will carry away all these creatures. I will save you from that.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baba",
+     "say": "So Manu asked. How do I look after you?",
+     "mood": "tease"
+    },
+    {
+     "who": "baby",
+     "say": "Valid.",
+     "mood": "sure",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s5e02_jars",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.56
+    ]
+   ],
+   "beats": [
+    {
+     "who": "baba",
+     "say": "The fish said, while we are small, there is great danger for us. Fish eats fish.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baba",
+     "say": "Keep me in a jar. When I outgrow it, dig a pit. When I outgrow that, take me to the sea.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Jar. Pit. Sea. Glass. Bucket. Tank. Baba, that's literally Not-So-Tiny!",
+     "tts": "[thinking]Jar. Pit. Sea. [surprised]Glass. Bucket. Tank. [excited]Baba, that's literally Not-So-Tiny!",
+     "sfx": "pop",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s5e02_ship",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.55
+    ],
+    [
+     1.1,
+     0.45,
+     0.6
+    ]
+   ],
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "baba",
+     "say": "The fish grew huge, so Manu took it to the sea. It told him when the flood would come, and to build a ship.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baba",
+     "say": "When the waters rose, the fish swam up to the ship. And Manu tied the ship's rope to the fish's horn.",
+     "mood": "wonder",
+     "sfx": "whoosh"
+    },
+    {
+     "who": "baby",
+     "say": "The fish had a horn?!",
+     "mood": "shocked"
+    },
+    {
+     "who": "baba",
+     "say": "In this story, yes. And it pulled the ship all the way to the northern mountain.",
+     "tts": "[tease]In this story, yes. [wonder]And it pulled the ship all the way to the northern mountain.",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s5e02_mountain",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.07,
+     0.5,
+     0.53
+    ]
+   ],
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "baba",
+     "say": "I have saved you, said the fish. Tie the ship to a tree. Come down slowly, as the water goes down.",
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "The flood swept everything else away. But Manu was saved.",
+     "mood": "mystery",
+     "sfx": "gong"
+    },
+    {
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "bg": "lane_flood",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.27,
+     "s": 0.92,
+     "expr": "happy"
+    },
+    "baba": {
+     "x": 0.76,
+     "s": 1.0,
+     "expr": "smile"
+    }
+   },
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "ma",
+     "say": "Do you know what I love about that version? It's the oldest one, right there in a Veda book.",
+     "tts": "[warm]Do you know what I love about that version? [mystery]It's the oldest one, right there in a Veda book.",
+     "set": {
+      "ma": {
+       "x": 0.52,
+       "s": 0.9,
+       "expr": "smile",
+       "y": 0.88,
+       "z": -1,
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "Later, in the Puranas, the fish becomes Matsya, the first avatar of Vishnu. You'll meet him again one day, Baby.",
+     "mood": "mystery"
+    },
+    {
+     "who": "ma",
+     "say": "But in this telling, the fish doesn't even have a name.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "It's just a fish?",
+     "mood": "surprised",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "Just a small fish who asked for help. And someone said yes. Your Grandpa taught me that.",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "expr": "soft"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "And Manu gave us our word for human. Manava. Manushya. We're all Manu's children.",
+     "mood": "proud"
+    },
+    {
+     "who": "baby",
+     "say": "So the small one you protect... might be the one who saves you.",
+     "mood": "wonder",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "That's the rule.",
+     "mood": "warm",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s5e02_tank_clean",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.24,
+     "s": 0.92,
+     "expr": "happy"
+    },
+    "dutta": {
+     "x": 0.52,
+     "s": 0.85,
+     "expr": "smile",
+     "prop": "torch",
+     "y": 0.92,
+     "z": -1
+    },
+    "baba": {
+     "x": 0.78,
+     "s": 1.0,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Two weeks later, the lane was dry. But now the whole building was worried about dengue mosquitoes.",
+     "tts": "[neutral]Two weeks later, the lane was dry. [disappointed]But now the whole building was worried about dengue mosquitoes."
+    },
+    {
+     "who": "dutta",
+     "say": "No larvae. Not one. Your fish ate them all.",
+     "tts": "[surprised]No larvae. Not one. [proud]Your fish ate them all.",
+     "set": {
+      "dutta": {
+       "expr": "happy"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "He paid his rent!",
+     "mood": "proud",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "hop": true
+    },
+    {
+     "who": "baba",
+     "say": "Cities do this too. Little fish in ponds, eating mosquito larvae. Small fish, protecting a big city.",
+     "mood": "warm",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s5e02_pond",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.3,
+     "s": 0.92,
+     "expr": "smile",
+     "prop": "s5e02_bucket"
+    },
+    "tublu": {
+     "x": 0.6,
+     "s": 0.78,
+     "expr": "smile",
+     "y": 0.98,
+     "z": -1
+    },
+    "mishti": {
+     "x": 0.8,
+     "s": 0.72,
+     "expr": "smile",
+     "y": 0.98,
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "When he outgrew the tank, the kids carried him to the park pond. A very serious procession.",
+     "mood": "tease"
+    },
+    {
+     "who": "narr",
+     "say": "Baby tipped the bucket. The fish flicked his tail once, and was gone.",
+     "mood": "wonder",
+     "set": {
+      "baby": {
+       "prop": null,
+       "expr": "soft"
+      }
+     },
+     "sfx": "twinkle"
+    },
+    {
+     "who": "baby",
+     "say": "He's in his sea now.",
+     "mood": "warm",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "bedroom",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.92,
+     "expr": "think",
+     "prop": "s5e02_manual"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "That night, Baby opened The Action Manual.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Rule two. Protect the small. The small one you help might be the one who saves you.",
+     "mood": "proud",
+     "set": {
+      "baby": {
+       "expr": "smile"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Also. Never put a fish in Ma's bathtub.",
+     "mood": "laugh",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Next week. Diwali sale.",
+     "mood": "mystery",
+     "set": {
+      "baba": {
+       "x": 0.73,
+       "s": 1.0,
+       "expr": "smile",
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Shopping?!",
+     "mood": "excited",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     },
+     "hop": true
+    },
+    {
+     "who": "baba",
+     "say": "Greed. We'll see.",
+     "mood": "tease",
+     "pause": 1.4
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verse",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "SB 1.8.1.1",
+   "refl": "Shatapatha Brahmana · 1.8.1.1",
+   "dur": 13,
+   "deva": "तस्यावनेनिजानस्य\nमत्स्यः पाणी आपेदे",
+   "iast": "tasyāvanenijānasya\nmatsyaḥ pāṇī āpede",
+   "meaning": "As he was washing, a fish came into his hands."
+  },
+  {
+   "ref": "SB 1.8.1.2",
+   "refl": "Shatapatha Brahmana · 1.8.1.2",
+   "dur": 13,
+   "deva": "स हास्मै वाचमुवाद\nबिभृहि मा पारयिष्यामि त्वा",
+   "iast": "sa hāsmai vācam uvāda\nbibhṛhi mā pārayiṣyāmi tvā",
+   "meaning": "It spoke to him: Rear me, and I will save you!"
+  },
+  {
+   "ref": "SB 1.8.1.3",
+   "refl": "Shatapatha Brahmana · 1.8.1.3 (part)",
+   "dur": 13,
+   "deva": "यावद्वै क्षुल्लका भवामः\nउत मत्स्य एव मत्स्यं गिलति",
+   "iast": "yāvad vai kṣullakā bhavāmaḥ\nuta matsya eva matsyaṃ gilati",
+   "meaning": "While we are small, danger is great for us: fish swallows fish."
+  },
+  {
+   "ref": "SB 1.8.1.5",
+   "refl": "Shatapatha Brahmana · 1.8.1.5",
+   "dur": 13,
+   "deva": "तस्य शृङ्गे नावः पाशं प्रतिमुमोच\nतेनैतमुत्तरं गिरिमतिदुद्राव",
+   "iast": "tasya śṛṅge nāvaḥ pāśam pratimumoca\ntenaitam uttaraṃ girim atidudrāva",
+   "meaning": "To its horn he tied the ship's rope, and so he sped to the northern mountain."
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "Protect the small.",
+    "The small one you help might be the one who saves you."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Jar, pit, sea: what does something small you look after need as it grows?",
+    "After rain, empty standing water in pots and saucers with a grown-up.",
+    "Ask a grandparent about a big Kolkata flood. How did people help?"
+   ],
+   "dur": 12
+  },
+  {
+   "kind": "text",
+   "kicker": "Sources",
+   "lines": [
+    "Shatapatha Brahmana 1.8.1.1-6 (White Yajur Veda; Eggeling's translation). The Puranas later tell this fish as Matsya (Season 8).",
+    "Callback: The Partridge Problem (S5 Ep 1)."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: Don't Be Greedy, Bro",
+   "sub": "Season 5 · Ep 3",
+   "dur": 6,
+   "music": "fun"
+  }
+ ]
+}

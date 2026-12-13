@@ -1,0 +1,936 @@
+{
+ "id": "ep04",
+ "title": "One Truth, Many Names",
+ "shots": [
+  {
+   "bg": "parkstreet",
+   "music": "fun",
+   "cam": [
+    [
+     1.2,
+     0.5,
+     0.3
+    ],
+    [
+     1.05,
+     0.5,
+     0.4
+    ]
+   ],
+   "lead": 1.0,
+   "cap_y": 420,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby",
+     "sfx": "twinkle",
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Episode 4: One Truth, Many Names",
+     "pause": 1.2,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "parkstreet",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.6
+    ],
+    [
+     1.06,
+     0.5,
+     0.6
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "happy",
+     "prop": "santa"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "neutral",
+     "prop": "santa"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "The week before Christmas. Park Street, Kolkata.",
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Lights hung across the road like a ceiling made of stars.",
+     "sfx": "twinkle",
+     "pause": 0.8,
+     "mood": "wonder"
+    },
+    {
+     "who": "baby",
+     "say": "Baba, you look like a sigma Santa. Very aura.",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "tts": "[neutral]Baba, you look like a sigma Santa. [tease]Very aura."
+    },
+    {
+     "who": "baba",
+     "say": "I look like a tired Santa who has paid for parking.",
+     "set": {
+      "baba": {
+       "expr": "sad"
+      }
+     },
+     "sfx": "boing",
+     "pause": 0.8,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "parkstreet",
+   "music": "fun",
+   "cam": [
+    [
+     1.05,
+     0.4,
+     0.62
+    ],
+    [
+     1.1,
+     0.4,
+     0.62
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "happy",
+     "prop": "santa"
+    }
+   },
+   "beats": [
+    {
+     "who": "rhea",
+     "say": "BABY!",
+     "set": {
+      "rhea": {
+       "x": 0.73,
+       "s": 0.95,
+       "expr": "laugh",
+       "enter": true
+      }
+     },
+     "hop": true,
+     "sfx": "pop",
+     "mood": "upset"
+    },
+    {
+     "who": "baby",
+     "say": "RHEA!",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "hop": true,
+     "sfx": "scream",
+     "mood": "upset"
+    },
+    {
+     "who": "narr",
+     "say": "They hugged and screamed like they hadn't met in ten years.",
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "It had been three days.",
+     "pause": 1.0,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "parkstreet",
+   "music": "mystic",
+   "cam": [
+    [
+     1.08,
+     0.5,
+     0.62
+    ],
+    [
+     1.14,
+     0.5,
+     0.62
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "sad",
+     "prop": "santa"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "neutral",
+     "prop": "santa"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "But on the way back to the car, Baby went quiet.",
+     "pause": 0.8,
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "What happened?",
+     "set": {
+      "baba": {
+       "expr": "think"
+      }
+     },
+     "mood": "surprised"
+    },
+    {
+     "who": "baby",
+     "say": "Nothing. Just... in the group chat today...",
+     "pause": 0.4,
+     "tts": "[disappointed]Nothing. [small]Just... in the group chat today..."
+    },
+    {
+     "who": "baby",
+     "say": "Aditya said only OUR gods are real, and Rhea's Jesus is fake.",
+     "set": {
+      "baby": {
+       "expr": "confused"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Then Rhea's cousin said our gods are fake.",
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Then everyone started fighting, and someone sent a skull emoji.",
+     "set": {
+      "baby": {
+       "expr": "sad"
+      }
+     },
+     "pause": 0.8,
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Who's right, Baba?",
+     "pause": 1.2,
+     "mood": "curious"
+    }
+   ]
+  },
+  {
+   "bg": "phuchka",
+   "music": "mystic",
+   "cam": [
+    [
+     1.05,
+     0.5,
+     0.62
+    ],
+    [
+     1.1,
+     0.5,
+     0.62
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "sad",
+     "prop": "santa+bowl"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "soft",
+     "prop": "santa"
+    }
+   },
+   "beats": [
+    {
+     "who": "baba",
+     "say": "Two plates, please. Extra tangy.",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "sfx": "pop",
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "Let me answer with a verse.",
+     "set": {
+      "baba": {
+       "expr": "soft"
+      }
+     },
+     "mood": "mystery"
+    },
+    {
+     "who": "baba",
+     "say": "Book 1. Hymn 164. Verse 46.",
+     "tts": "Book one. Hymn one sixty-four. Verse forty-six.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baba",
+     "say": "One of the most famous lines in the whole Rig Veda.",
+     "pause": 1.0,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "onelight",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.42
+    ],
+    [
+     1.12,
+     0.5,
+     0.42
+    ]
+   ],
+   "cap_y": 900,
+   "beats": [
+    {
+     "who": "baba",
+     "say": "Truth is one.",
+     "sfx": "gong",
+     "pause": 1.0,
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "The wise call it by many names.",
+     "pause": 1.2,
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "They call it Indra, Mitra, Varuna, Agni...",
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "the heavenly bird, Garutman...",
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "Yama, Matarishvan. Many names.",
+     "tts": "Yama. Matarishvan. Many names.",
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "But the One... is One.",
+     "pause": 1.4,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "phuchka",
+   "music": "fun",
+   "cam": [
+    [
+     1.05,
+     0.5,
+     0.62
+    ],
+    [
+     1.1,
+     0.5,
+     0.62
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "surprised",
+     "prop": "santa+bowl"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile",
+     "prop": "santa"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Wait. Run that back.",
+     "hop": true,
+     "tts": "[surprised]Wait. [neutral]Run that back."
+    },
+    {
+     "who": "baba",
+     "say": "Truth is one. The wise call it by many names.",
+     "set": {
+      "baba": {
+       "expr": "soft"
+      }
+     },
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "So all those different names... are for the same thing?",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     },
+     "tts": "[small]So all those different names... [curious]are for the same thing?"
+    },
+    {
+     "who": "baba",
+     "say": "The poet didn't say: my name is right, yours is wrong.",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "mood": "mystery"
+    },
+    {
+     "who": "baba",
+     "say": "He said the wise ones see that it is One.",
+     "pause": 0.8,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "So Aditya is... not being wise.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "tts": "[small]So Aditya is... [neutral]not being wise."
+    },
+    {
+     "who": "baba",
+     "say": "Aditya is ten. He'll learn.",
+     "set": {
+      "baba": {
+       "expr": "grin"
+      }
+     },
+     "pause": 0.8,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "phuchka",
+   "music": "fun",
+   "cam": [
+    [
+     1.1,
+     0.5,
+     0.62
+    ],
+    [
+     1.16,
+     0.5,
+     0.62
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "smile",
+     "prop": "santa+bowl"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile",
+     "prop": "santa"
+    }
+   },
+   "beats": [
+    {
+     "who": "baba",
+     "say": "Think about this phuchka.",
+     "set": {
+      "baba": {
+       "expr": "think"
+      }
+     },
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "Here in Kolkata, we call it phuchka.",
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "In Mumbai, pani puri. In Delhi, golgappa.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Golgappa is a crazy name, ngl.",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "sfx": "boing",
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "But is it a different snack?",
+     "set": {
+      "baba": {
+       "expr": "smug"
+      }
+     },
+     "mood": "curious"
+    },
+    {
+     "who": "baby",
+     "say": "No... same snack. With slightly worse water.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "pause": 0.8,
+     "tts": "[small]No... [neutral]same snack. [disappointed]With slightly worse water."
+    },
+    {
+     "who": "baba",
+     "say": "One thing. Many names.",
+     "set": {
+      "baba": {
+       "expr": "laugh"
+      }
+     },
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "People fight over the name... and forget to enjoy the phuchka.",
+     "set": {
+      "baba": {
+       "expr": "soft"
+      }
+     },
+     "pause": 1.0,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "parkstreet",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.45
+    ],
+    [
+     1.08,
+     0.5,
+     0.45
+    ]
+   ],
+   "cap_y": 820,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Families of every kind, under the same lights.",
+     "sfx": "twinkle",
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "A Muslim uncle selling balloons. A Sikh family buying plum cake.",
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Two Bengali grandmothers singing Jingle Bells, off-key.",
+     "pause": 1.2,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "parkstreet",
+   "music": "fun",
+   "cam": [
+    [
+     1.05,
+     0.5,
+     0.62
+    ],
+    [
+     1.1,
+     0.5,
+     0.62
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "think",
+     "prop": "santa+phone_chat"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "soft",
+     "prop": "santa"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Baba, can I send something in the group chat?",
+     "mood": "curious"
+    },
+    {
+     "who": "baba",
+     "say": "Go ahead.",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "pause": 0.6,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Rig Veda 1.164.46: Truth is one, the wise call it by many names.",
+     "tts": "Rig Veda, book one, hymn one sixty-four: Truth is one. The wise call it by many names.",
+     "set": {
+      "baby": {
+       "expr": "smile"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Our own scripture says: stop fighting about the name.",
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Also, Merry Christmas Rhea! Come to our place for Saraswati Puja.",
+     "set": {
+      "baby": {
+       "expr": "happy"
+      }
+     },
+     "sfx": "pop",
+     "pause": 0.8,
+     "tts": "[excited]Also, Merry Christmas Rhea! [neutral]Come to our place for Saraswati Puja."
+    },
+    {
+     "who": "rhea",
+     "say": "You ATE with that. Coming one hundred percent.",
+     "tts": "You ate with that. Coming one hundred percent.",
+     "set": {
+      "rhea": {
+       "x": 0.5,
+       "s": 0.8,
+       "y": 0.82,
+       "z": -1,
+       "expr": "laugh",
+       "prop": "santa",
+       "enter": true
+      }
+     },
+     "sfx": "twinkle",
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Even Aditya sent a thumbs up.",
+     "set": {
+      "rhea": null
+     },
+     "pause": 0.8,
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Baba, the Rig Veda just solved a group chat beef.",
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     },
+     "hop": true,
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "Three thousand years old... and still the main character.",
+     "set": {
+      "baba": {
+       "expr": "grin"
+      }
+     },
+     "pause": 1.0,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.05,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "smile"
+    },
+    "baba": {
+     "x": 0.75,
+     "s": 1.0,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Back home.",
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "ma",
+     "say": "Rhea's mother forwarded me your message.",
+     "set": {
+      "ma": {
+       "x": 0.52,
+       "s": 0.9,
+       "expr": "smile",
+       "z": -1,
+       "y": 0.86,
+       "enter": true
+      }
+     },
+     "sfx": "pop",
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "Good choice. But Hymn 164 has more birds, you know.",
+     "set": {
+      "ma": {
+       "expr": "smug"
+      }
+     },
+     "tts": "[warm]Good choice. [mystery]But Hymn 164 has more birds, you know."
+    },
+    {
+     "who": "baby",
+     "say": "More birds?",
+     "set": {
+      "baby": {
+       "expr": "confused"
+      }
+     },
+     "mood": "curious"
+    },
+    {
+     "who": "ma",
+     "say": "Verse 20. Two birds, best friends, sitting on the same tree.",
+     "set": {
+      "ma": {
+       "expr": "soft"
+      }
+     },
+     "tts": "[mystery]Verse 20. [warm]Two birds, best friends, sitting on the same tree."
+    },
+    {
+     "who": "ma",
+     "say": "One eats the sweet fruit. The other just watches.",
+     "pause": 0.8,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Different birds... same tree.",
+     "set": {
+      "baby": {
+       "expr": "soft"
+      }
+     },
+     "pause": 0.8,
+     "tts": "[small]Different birds... [neutral]same tree."
+    },
+    {
+     "who": "ma",
+     "say": "Same tree.",
+     "set": {
+      "ma": {
+       "expr": "smile"
+      }
+     },
+     "pause": 0.8,
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "Your Ma knows the whole hymn. All fifty-two verses.",
+     "set": {
+      "baba": {
+       "expr": "grin"
+      }
+     },
+     "tts": "[mystery]Your Ma knows the whole hymn. [warm]All fifty-two verses."
+    },
+    {
+     "who": "baby",
+     "say": "Ma is lowkey a whole library.",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "sfx": "boing",
+     "pause": 1.0,
+     "mood": "neutral"
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verses",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "RV 1.164.46",
+   "refl": "Rig Veda · Mandala 1 · Sukta 164 · Rik 46 (first half)",
+   "dur": 13,
+   "deva": "इन्द्रं मित्रं वरुणमग्निमाहुर्\nअथो दिव्यः स सुपर्णो गरुत्मान्",
+   "iast": "indraṃ mitraṃ varuṇam agnim āhur\natho divyaḥ sa suparṇo garutmān",
+   "meaning": "They call it Indra, Mitra, Varuna, Agni. It is also the heavenly, beautiful-winged Garutman."
+  },
+  {
+   "ref": "RV 1.164.46",
+   "refl": "Rig Veda · Mandala 1 · Sukta 164 · Rik 46 (second half)",
+   "dur": 14,
+   "deva": "एकं सद्विप्रा बहुधा वदन्ति\nअग्निं यमं मातरिश्वानमाहुः",
+   "iast": "ekaṃ sad viprā bahudhā vadanti\nagniṃ yamaṃ mātariśvānam āhuḥ",
+   "meaning": "Truth is one; the wise call it by many names. They call it Agni, Yama, Matarishvan."
+  },
+  {
+   "ref": "RV 1.164.20",
+   "refl": "Rig Veda · Mandala 1 · Sukta 164 · Rik 20 (first half)",
+   "dur": 13,
+   "deva": "द्वा सुपर्णा सयुजा सखाया\nसमानं वृक्षं परि षस्वजाते",
+   "iast": "dvā suparṇā sayujā sakhāyā\nsamānaṃ vṛkṣaṃ pari ṣasvajāte",
+   "meaning": "Two birds with beautiful wings, close companions and friends, hold on to the same tree."
+  },
+  {
+   "ref": "RV 1.164.20",
+   "refl": "Rig Veda · Mandala 1 · Sukta 164 · Rik 20 (second half)",
+   "dur": 13,
+   "deva": "तयोरन्यः पिप्पलं स्वाद्वत्ति\nअनश्नन्नन्यो अभि चाकशीति",
+   "iast": "tayor anyaḥ pippalaṃ svādv atti\nanaśnann anyo abhi cākaśīti",
+   "meaning": "One of them eats the sweet fig. The other, not eating, simply watches."
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "Truth is one; the wise call it by many names.",
+    "Don't fight over the name."
+   ],
+   "dur": 7
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "One thing, many names: find five things with different names in different cities or languages.",
+    "Festival swap: ask a friend from another faith about their favourite festival. Tell them about yours."
+   ],
+   "dur": 10
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: Same Vibe, Same Team",
+   "sub": "Truth is one!",
+   "dur": 5,
+   "music": "fun"
+  }
+ ]
+}

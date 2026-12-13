@@ -1,0 +1,805 @@
+{
+ "id": "s3e03",
+ "title": "The Battle of Ten Kings",
+ "shots": [
+  {
+   "bg": "tenkings",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.06,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 1.0,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby. Season 3: Legends and Rebels",
+     "tts": "Baba and Baby. Season 3: Legends and Rebels",
+     "mood": "neutral",
+     "sfx": "twinkle",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "Episode 3: The Battle of Ten Kings",
+     "tts": "Episode three: The Battle of Ten Kings.",
+     "mood": "wonder",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "tugfield",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.4
+    ],
+    [
+     1.08,
+     0.5,
+     0.5
+    ]
+   ],
+   "beats": [
+    {
+     "who": "narr",
+     "say": "The poster went up on Monday. Winter sports. Tug of war. Sunday, four p.m.",
+     "mood": "neutral",
+     "sfx": "pop"
+    },
+    {
+     "who": "narr",
+     "say": "By Tuesday, ten buildings had joined into one giant team. Twenty kids, including the Maitra Mansion boys, with arms like bridges.",
+     "mood": "mystery"
+    },
+    {
+     "who": "narr",
+     "say": "They called themselves... the Mega Team.",
+     "mood": "mystery",
+     "sfx": "sting",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "rooftop_day",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 0.9,
+     "expr": "think"
+    },
+    "rohan": {
+     "x": 0.15,
+     "s": 0.78,
+     "expr": "smug",
+     "y": 1.02,
+     "z": -1
+    },
+    "tublu": {
+     "x": 0.85,
+     "s": 0.72,
+     "expr": "confused",
+     "y": 1.02,
+     "z": -1
+    },
+    "twins": {
+     "x": 0.3,
+     "s": 0.62,
+     "expr": "neutral",
+     "y": 0.9,
+     "z": -2
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Shanti Apartments had six kids. Baby, Tublu, Mishti, Bonny, Rohan, and the Ghosh twins, who were six.",
+     "mood": "neutral"
+    },
+    {
+     "who": "rohan",
+     "say": "It's over. Statistically, it's over. They have twenty kids. We have six, and two of them are the size of a water bottle.",
+     "tts": "[disappointed]It's over. [sure]Statistically, it's over. [tease]They have twenty kids. We have six, and two of them are the size of a water bottle."
+    },
+    {
+     "who": "baby",
+     "say": "I bet all my Puja chocolates that we win.",
+     "mood": "proud",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "sfx": "sting",
+     "pause": 0.8
+    },
+    {
+     "who": "narr",
+     "say": "There was a gasp. Baby's Puja chocolate stash was legendary. It had survived since October.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baba",
+     "say": "All of them?",
+     "mood": "surprised",
+     "set": {
+      "baba": {
+       "x": 0.78,
+       "s": 0.95,
+       "expr": "surprised",
+       "y": 0.9,
+       "z": -1,
+       "enter": true
+      }
+     },
+     "pause": 0.4
+    },
+    {
+     "who": "baby",
+     "say": "All of them. Because this has happened before. Hasn't it, Baba? Ten against one?",
+     "tts": "[sure]All of them. [mystery]Because this has happened before. [curious]Hasn't it, Baba? Ten against one?"
+    },
+    {
+     "who": "baba",
+     "say": "The Battle of the Ten Kings. Book 7. Pull up a bucket, everyone.",
+     "tts": "[tease]The Battle of the Ten Kings. [sure]Book seven. [warm]Pull up a bucket, everyone.",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "sfx": "gong",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "tenkings",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.1,
+     0.55,
+     0.55
+    ]
+   ],
+   "beats": [
+    {
+     "who": "baba",
+     "say": "Long ago, in the land of seven rivers, there was a king named Sudas. His people were the Bharatas, and his own clan, the Tritsus.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baba",
+     "say": "His adviser was the rishi Vasishtha.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Vasishtha! The frog choir guy!",
+     "tts": "[surprised]Vasishtha! [excited]The frog choir guy!"
+    },
+    {
+     "who": "baba",
+     "say": "Same rishi. Now, Sudas was doing well. Too well, for some people. So ten kings joined together against him.",
+     "mood": "sure"
+    },
+    {
+     "who": "tublu",
+     "say": "The original Mega Team.",
+     "mood": "upset"
+    },
+    {
+     "who": "baba",
+     "say": "They met Sudas near a river called the Parushni. Today it's called the Ravi, in Punjab.",
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "The hymns say the alliance even tried to break the river's banks to flood Sudas out... and the river turned against them instead.",
+     "mood": "mystery",
+     "sfx": "whoosh"
+    }
+   ]
+  },
+  {
+   "bg": "rooftop_day",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 0.9,
+     "expr": "think"
+    },
+    "rohan": {
+     "x": 0.15,
+     "s": 0.78,
+     "expr": "smug",
+     "y": 1.02,
+     "z": -1
+    },
+    "tublu": {
+     "x": 0.85,
+     "s": 0.72,
+     "expr": "confused",
+     "y": 1.02,
+     "z": -1
+    },
+    "twins": {
+     "x": 0.3,
+     "s": 0.62,
+     "expr": "neutral",
+     "y": 0.9,
+     "z": -2
+    },
+    "baba": {
+     "x": 0.78,
+     "s": 0.95,
+     "expr": "smile",
+     "y": 0.9,
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "baba",
+     "say": "Here is how Vasishtha's family remembered it, in Book 7, Hymn 83.",
+     "mood": "sure"
+    },
+    {
+     "who": "baba",
+     "say": "Ten kings joined together... and could not defeat Sudas in battle. The praise of the people at the offering came true. The gods were with them when they called.",
+     "mood": "wonder",
+     "sfx": "twinkle",
+     "pause": 1.2
+    },
+    {
+     "who": "bonny",
+     "say": "But how? He had fewer people.",
+     "mood": "curious"
+    },
+    {
+     "who": "baba",
+     "say": "The next verse gives a clue. Sudas's people wore white, wore their hair in braids, and were skilled in song. They called out to the gods all together.",
+     "mood": "mystery"
+    },
+    {
+     "who": "rohan",
+     "say": "They won by... singing?",
+     "tts": "[thinking]They won by... [surprised]singing?",
+     "set": {
+      "rohan": {
+       "expr": "confused"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "They won by being one team. Ten kings, ten plans, ten egos. One king, one people, one voice.",
+     "mood": "sure",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "pause": 0.6
+    },
+    {
+     "who": "baba",
+     "say": "Who do you think stays together when it gets hard?",
+     "mood": "curious",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "rooftop_day",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "think"
+    },
+    "rohan": {
+     "x": 0.5,
+     "s": 0.66,
+     "expr": "neutral",
+     "y": 0.9,
+     "z": -2
+    }
+   },
+   "beats": [
+    {
+     "who": "ma",
+     "say": "And remember the frogs, Baby.",
+     "mood": "tease",
+     "set": {
+      "ma": {
+       "x": 0.73,
+       "s": 0.95,
+       "expr": "smile",
+       "prop": "tea",
+       "enter": true
+      }
+     },
+     "sfx": "pop"
+    },
+    {
+     "who": "baby",
+     "say": "The frogs?",
+     "mood": "curious",
+     "set": {
+      "baby": {
+       "expr": "confused"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "The frog hymn is Vasishtha's family too. Book 7, Hymn 103. What did the frogs do?",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Call and response. One croaks, the others repeat. All in rhythm.",
+     "tts": "[thinking]Call and response. [sure]One croaks, the others repeat. All in rhythm."
+    },
+    {
+     "who": "ma",
+     "say": "And what does a tug-of-war team need?",
+     "mood": "tease",
+     "set": {
+      "ma": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "Your Grandpa was the anchor of the Presidency College tug team. Three years unbeaten. He said it was never about the strongest arms.",
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "It was about everyone pulling at exactly the same moment.",
+     "mood": "sure",
+     "pause": 1.0
+    },
+    {
+     "who": "baby",
+     "say": "Ma. You just gave us the whole strategy.",
+     "tts": "[surprised]Ma. [excited]You just gave us the whole strategy!",
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     },
+     "hop": true,
+     "sfx": "gong",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "rooftop_eve",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.35,
+     "s": 0.9,
+     "expr": "grin",
+     "prop": "rope"
+    },
+    "mishti": {
+     "x": 0.75,
+     "s": 0.85,
+     "expr": "happy"
+    },
+    "tublu": {
+     "x": 0.12,
+     "s": 0.7,
+     "expr": "smug",
+     "prop": "rope",
+     "y": 1.02,
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "They practised every evening, with an old rope from the water tank. Mishti, the loudest, was the caller.",
+     "mood": "neutral"
+    },
+    {
+     "who": "mishti",
+     "say": "ONE!",
+     "tts": "[excited]One!",
+     "set": {
+      "mishti": {
+       "expr": "laugh"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "PULL!",
+     "tts": "[excited]Pull!",
+     "hop": true,
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     }
+    },
+    {
+     "who": "mishti",
+     "say": "TWO!",
+     "tts": "[excited]Two!"
+    },
+    {
+     "who": "baby",
+     "say": "PULL!",
+     "tts": "[excited]Pull!",
+     "hop": true
+    },
+    {
+     "who": "narr",
+     "say": "The twins in front, low to the ground. Tublu at the back as the anchor, just like Grandpa.",
+     "mood": "proud",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "tugfield",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.3,
+     "s": 0.95,
+     "expr": "think",
+     "prop": "rope"
+    },
+    "maitra": {
+     "x": 0.76,
+     "s": 0.9,
+     "expr": "smug",
+     "prop": "rope"
+    },
+    "mishti": {
+     "x": 0.12,
+     "s": 0.7,
+     "expr": "happy",
+     "y": 1.02,
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Sunday, four o'clock. The Mega Team arrived. Twenty-two of them. Laughing.",
+     "mood": "mystery",
+     "sfx": "sting"
+    },
+    {
+     "who": "maitra",
+     "say": "Six? You brought SIX?",
+     "tts": "[laugh]Six? [tease]You brought six?",
+     "set": {
+      "maitra": {
+       "expr": "laugh"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Six and a half. The twins count as one and a quarter each.",
+     "mood": "tease",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "pause": 0.6
+    },
+    {
+     "who": "narr",
+     "say": "The whistle blew.",
+     "mood": "neutral",
+     "sfx": "pop"
+    },
+    {
+     "who": "narr",
+     "say": "The Mega Team pulled hard. Very hard. But each building pulled at a different time.",
+     "mood": "tease"
+    },
+    {
+     "who": "mishti",
+     "say": "ONE!",
+     "tts": "[excited]One!"
+    },
+    {
+     "who": "baby",
+     "say": "PULL!",
+     "tts": "[excited]Pull!",
+     "hop": true
+    },
+    {
+     "who": "maitra",
+     "say": "Pull NOW! No, NOW! Who's at the back?!",
+     "tts": "[upset]Pull now! [angry]No, now! [shocked]Who's at the back?!",
+     "set": {
+      "maitra": {
+       "expr": "shock"
+      }
+     }
+    },
+    {
+     "who": "mishti",
+     "say": "THREE!",
+     "tts": "[excited]Three!"
+    },
+    {
+     "who": "baby",
+     "say": "PULL!",
+     "tts": "[excited]Pull!",
+     "hop": true,
+     "sfx": "whoosh"
+    },
+    {
+     "who": "narr",
+     "say": "The ribbon crossed the line.",
+     "mood": "wonder",
+     "sfx": "gong",
+     "pause": 1.0
+    },
+    {
+     "who": "narr",
+     "say": "For one second nobody believed it. Then every balcony of Shanti Apartments went completely wild. Mr Dutta blew a conch.",
+     "mood": "excited",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "tugfield",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 0.95,
+     "expr": "think"
+    },
+    "maitra": {
+     "x": 0.82,
+     "s": 0.85,
+     "expr": "smile",
+     "y": 1.0,
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "maitra",
+     "say": "What was that chant? It was kind of... sick.",
+     "tts": "[small]What was that chant? [surprised]It was kind of... sick.",
+     "set": {
+      "maitra": {
+       "expr": "soft"
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "Baby thought for a second. Then she did what Sudas did after his battle, in Book 7, Hymn 18. She gave gifts.",
+     "mood": "warm",
+     "set": {
+      "baby": {
+       "expr": "soft",
+       "prop": "shoebox"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Chocolates for everyone. Both teams. Next year, we teach you the chant.",
+     "mood": "warm",
+     "set": {
+      "baby": {
+       "expr": "happy"
+      }
+     }
+    },
+    {
+     "who": "rohan",
+     "say": "You WON the bet. Why are you giving them away?",
+     "tts": "[surprised]You won the bet. [curious]Why are you giving them away?",
+     "set": {
+      "rohan": {
+       "x": 0.17,
+       "s": 0.8,
+       "expr": "confused",
+       "y": 1.0,
+       "z": -1,
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Because next year, I want a Mega Team that pulls together. That's a better match.",
+     "mood": "proud",
+     "sfx": "twinkle",
+     "pause": 1.2
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verse",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "RV 7.83.7",
+   "refl": "Rig Veda · Mandala 7 · Sukta 83 · Rik 7 · rishi Vasishtha",
+   "dur": 13,
+   "deva": "दश राजानः समिता अयज्यवः\nसुदासमिन्द्रावरुणा न युयुधुः",
+   "iast": "daśa rājānaḥ samitā ayajyavaḥ\nsudāsam indrāvaruṇā na yuyudhuḥ",
+   "meaning": "Ten kings who did not worship, joined together, could not defeat Sudas in battle, O Indra and Varuna."
+  },
+  {
+   "ref": "RV 7.83.7",
+   "refl": "Rig Veda 7.83.7 · second half",
+   "dur": 13,
+   "deva": "सत्या नृणामद्मसदामुपस्तुतिर्\nदेवा एषामभवन्देवहूतिषु",
+   "iast": "satyā nṛṇām admasadām upastutir\ndevā eṣām abhavan devahūtiṣu",
+   "meaning": "The praise of the men at the offering came true; the gods were with them when they called."
+  },
+  {
+   "kind": "text",
+   "kicker": "More from Book 7 (Paraphrase)",
+   "lines": [
+    "RV 7.83.8: the white-robed Tritsus, with braided hair and skilled in song, called out together.",
+    "RV 7.18: the battle by the Parushni (the Ravi). The allies tried to break the banks and were swept away; Sudas gave gifts after."
+   ],
+   "dur": 13
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "Ten teams pulling at ten different times lose to one team pulling at the same time.",
+    "Same rhythm, same rope, same win."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Clap together as a family: first with no signal, then with someone calling one, two, three.",
+    "Find the Ravi on a map. Which two countries does it flow through?",
+    "Next time you win, find one way to share it with the other side."
+   ],
+   "dur": 12
+  },
+  {
+   "kind": "text",
+   "kicker": "Sources",
+   "lines": [
+    "Rig Veda 7.83.7 (quoted); 7.83.8 and 7.18 (paraphrase). Rishi: Vasishtha.",
+    "Callbacks: Same Vibe, Same Team (S1 Ep 5), The Frog Choir (S1 Ep 9), Vishvamitra (S3 Ep 2)."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: The Boy Tied to the Post",
+   "sub": "Season 3 · Ep 4",
+   "dur": 6,
+   "music": "fun"
+  }
+ ]
+}

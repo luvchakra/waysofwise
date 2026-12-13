@@ -1,0 +1,659 @@
+{
+ "id": "s3e08",
+ "title": "The Healing Chant",
+ "shots": [
+  {
+   "bg": "rooftop_vine",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.06,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 1.0,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby. Season 3: Legends and Rebels",
+     "tts": "Baba and Baby. Season 3: Legends and Rebels",
+     "mood": "neutral",
+     "sfx": "twinkle",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "Episode 8, the season finale: The Healing Chant",
+     "tts": "Episode eight, the season finale: The Healing Chant.",
+     "mood": "wonder",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "stairs",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "mishti": {
+     "x": 0.3,
+     "s": 0.9,
+     "expr": "sad"
+    },
+    "baby": {
+     "x": 0.72,
+     "s": 0.9,
+     "expr": "soft"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Mishti didn't come up to the roof on Monday. Or Tuesday.",
+     "mood": "sad"
+    },
+    {
+     "who": "narr",
+     "say": "On Wednesday, Baby found her on the stairs between the third and fourth floors, hugging her knees.",
+     "mood": "sad",
+     "pause": 0.6
+    },
+    {
+     "who": "mishti",
+     "say": "Grandpa fell in the bathroom. He's in hospital. His hip is broken and he needs an operation, and he's seventy-eight.",
+     "mood": "sad"
+    },
+    {
+     "who": "mishti",
+     "say": "And Ma keeps crying in the kitchen when she thinks I can't hear.",
+     "mood": "small",
+     "pause": 1.2
+    },
+    {
+     "who": "narr",
+     "say": "Baby sat down next to her. Baba always said that sometimes the best thing to say is nothing. Just sitting.",
+     "mood": "warm",
+     "pause": 1.6
+    },
+    {
+     "who": "baby",
+     "say": "Do you want to come and see the cucumbers? I think they're ready.",
+     "mood": "warm",
+     "set": {
+      "baby": {
+       "expr": "soft"
+      }
+     },
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "rooftop_vine",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "mishti": {
+     "x": 0.27,
+     "s": 0.85,
+     "expr": "sad"
+    },
+    "baby": {
+     "x": 0.5,
+     "s": 0.8,
+     "expr": "soft",
+     "y": 0.92,
+     "z": -1
+    },
+    "baba": {
+     "x": 0.76,
+     "s": 0.95,
+     "expr": "soft",
+     "prop": "book"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "In the monsoon, they had planted one cucumber seed in an old paint bucket. Nobody expected much.",
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "But the vine had climbed the whole wall. And now four cucumbers hung from it.",
+     "mood": "wonder",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "mishti",
+     "say": "How do we know if they're ripe?",
+     "mood": "small"
+    },
+    {
+     "who": "baba",
+     "say": "Try pulling one. Gently.",
+     "mood": "warm"
+    },
+    {
+     "who": "narr",
+     "say": "Mishti tugged the biggest one. It came off in her hand with a little snap. No struggle. The vine didn't break.",
+     "mood": "wonder",
+     "set": {
+      "mishti": {
+       "prop": "cucumber",
+       "expr": "surprised"
+      }
+     },
+     "sfx": "pop"
+    },
+    {
+     "who": "baba",
+     "say": "When it's ripe, the cucumber is ready to leave the vine. You don't have to rip it. It just slips free.",
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "There's a famous verse about exactly that. People have chanted it for thousands of years when someone they love is unwell.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baba",
+     "say": "Would you like to hear it?",
+     "mood": "warm",
+     "pause": 0.6
+    },
+    {
+     "who": "narr",
+     "say": "Mishti nodded.",
+     "mood": "small",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "rooftop_vine",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.55
+    ],
+    [
+     1.06,
+     0.5,
+     0.57
+    ]
+   ],
+   "cast": {
+    "mishti": {
+     "x": 0.27,
+     "s": 0.85,
+     "expr": "sad"
+    },
+    "baby": {
+     "x": 0.5,
+     "s": 0.8,
+     "expr": "soft",
+     "y": 0.92,
+     "z": -1
+    },
+    "baba": {
+     "x": 0.76,
+     "s": 0.95,
+     "expr": "soft",
+     "prop": "book"
+    }
+   },
+   "beats": [
+    {
+     "who": "baba",
+     "say": "It's by Vasishtha, the rishi of the ten kings and the frog choir. Book 7, Hymn 59.",
+     "mood": "sure"
+    },
+    {
+     "who": "baba",
+     "say": "Tryambakam yajamahe, sugandhim pushtivardhanam. Urvarukam iva bandhanan, mrityor mukshiya mamritat.",
+     "mood": "mystery",
+     "sfx": "gong",
+     "pause": 1.6
+    },
+    {
+     "who": "mishti",
+     "say": "What does it mean?",
+     "mood": "small"
+    },
+    {
+     "who": "baba",
+     "say": "We worship the three-eyed one, fragrant, who makes us grow strong and healthy.",
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "Like a cucumber from its vine, may I be freed from death... but not from what never dies.",
+     "mood": "wonder",
+     "pause": 1.4
+    },
+    {
+     "who": "baba",
+     "say": "Urvarukam means cucumber. Bandhanat: from the stem that holds it.",
+     "mood": "warm"
+    },
+    {
+     "who": "mishti",
+     "say": "So the prayer is... let me go easily? Like the ripe one?",
+     "mood": "small",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "rooftop_vine",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "mishti": {
+     "x": 0.27,
+     "s": 0.85,
+     "expr": "sad",
+     "prop": "cucumber"
+    }
+   },
+   "beats": [
+    {
+     "who": "ma",
+     "say": "This verse is a prayer for two things, Mishti.",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "x": 0.73,
+       "s": 0.95,
+       "expr": "soft",
+       "prop": "steelbowl",
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "The first part: make us healthy and strong. That's what we chant for your Grandpa right now. That he gets strong again.",
+     "mood": "warm"
+    },
+    {
+     "who": "mishti",
+     "say": "And the second part?",
+     "mood": "small"
+    },
+    {
+     "who": "ma",
+     "say": "The second part is about not being afraid. Baby's Grandpa taught me this.",
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "When something is ripe, it doesn't have to be torn. Whatever happens in life, may we not be torn away in fear. May we hold on to what never dies.",
+     "mood": "mystery",
+     "pause": 1.0
+    },
+    {
+     "who": "mishti",
+     "say": "What never dies?",
+     "mood": "curious"
+    },
+    {
+     "who": "ma",
+     "say": "Love. Stories. The things your Grandpa taught you. Baby's Grandpa isn't here any more, but every verse he taught me still is.",
+     "mood": "warm",
+     "pause": 1.0
+    },
+    {
+     "who": "mishti",
+     "say": "Grandpa taught me chess. And how to make tea. And all the capitals of Europe.",
+     "mood": "small",
+     "set": {
+      "mishti": {
+       "expr": "soft"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "Then those are in you now. Nobody can pull those off the vine.",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "expr": "smile"
+      }
+     },
+     "sfx": "twinkle",
+     "pause": 1.4
+    }
+   ]
+  },
+  {
+   "bg": "rooftop_eve",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "mishti": {
+     "x": 0.27,
+     "s": 0.85,
+     "expr": "soft"
+    },
+    "baby": {
+     "x": 0.5,
+     "s": 0.8,
+     "expr": "soft",
+     "y": 0.92,
+     "z": -1
+    },
+    "baba": {
+     "x": 0.76,
+     "s": 0.95,
+     "expr": "soft"
+    },
+    "ma": {
+     "x": 0.62,
+     "s": 0.72,
+     "expr": "soft",
+     "y": 0.86,
+     "z": -2
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "That evening, the four of them sat on the roof and chanted the verse together, eleven times, as the sky went orange, then purple.",
+     "mood": "warm"
+    },
+    {
+     "who": "narr",
+     "say": "Mishti stumbled on the words at first. Then she got them. And every time, her shoulders came down a little.",
+     "mood": "wonder",
+     "pause": 0.8
+    },
+    {
+     "who": "baby",
+     "say": "Like Shunahshepa's knots. Every time, one gets looser.",
+     "mood": "whisper",
+     "set": {
+      "baby": {
+       "expr": "soft"
+      }
+     },
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "rooftop_day",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "mishti": {
+     "x": 0.27,
+     "s": 0.9,
+     "expr": "happy"
+    },
+    "baby": {
+     "x": 0.73,
+     "s": 0.92,
+     "expr": "happy"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Grandpa's operation was on Friday. It went well.",
+     "mood": "warm",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "narr",
+     "say": "On Sunday, Mishti took him the biggest cucumber, sliced, with salt and a little chilli, the way he liked it. He ate the whole thing.",
+     "mood": "laugh"
+    },
+    {
+     "who": "mishti",
+     "say": "He said it was the best cucumber of his LIFE. And guess what. He knew the verse! His mother used to say it every morning.",
+     "tts": "[excited]He said it was the best cucumber of his life! [surprised]And guess what. He knew the verse! [warm]His mother used to say it every morning.",
+     "set": {
+      "mishti": {
+       "expr": "happy"
+      }
+     },
+     "hop": true
+    },
+    {
+     "who": "baby",
+     "say": "Of course he knew it. It's one of the oldest chants in the world.",
+     "mood": "proud",
+     "set": {
+      "baby": {
+       "expr": "happy"
+      }
+     },
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "rooftop_eve",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.92,
+     "expr": "think"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile"
+    },
+    "ma": {
+     "x": 0.52,
+     "s": 0.9,
+     "expr": "smile",
+     "y": 0.86,
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "baba",
+     "say": "What a season of legends. Sarama, the rivers, the ten kings, Shunahshepa, the Ribhus, the rishikas, the Gayatri, and now this.",
+     "mood": "proud"
+    },
+    {
+     "who": "baba",
+     "say": "Do you know what all of them have in common?",
+     "mood": "curious"
+    },
+    {
+     "who": "ma",
+     "say": "They were all sung. Every one. Not just spoken. Sung, with a melody that rises and falls.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baby",
+     "say": "Then I want the songs. The actual tunes. Where are they?",
+     "mood": "curious",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "Baba and Ma looked at each other.",
+     "mood": "tease",
+     "set": {
+      "baba": {
+       "expr": "smug"
+      },
+      "ma": {
+       "expr": "smug"
+      }
+     },
+     "pause": 0.6
+    },
+    {
+     "who": "baba",
+     "say": "That is a whole other Veda. The Sama Veda. The song book.",
+     "mood": "mystery",
+     "sfx": "gong"
+    },
+    {
+     "who": "baby",
+     "say": "Season 4. Let's go.",
+     "mood": "excited",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "hop": true,
+     "sfx": "pop",
+     "pause": 1.2
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verse",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "RV 7.59.12",
+   "refl": "Rig Veda · Mandala 7 · Sukta 59 · Rik 12 · rishi Vasishtha",
+   "dur": 13,
+   "deva": "त्र्यम्बकं यजामहे\nसुगन्धिं पुष्टिवर्धनम्",
+   "iast": "tryambakaṃ yajāmahe\nsugandhiṃ puṣṭivardhanam",
+   "meaning": "We worship the three-eyed one, the fragrant, who increases strength and health."
+  },
+  {
+   "ref": "RV 7.59.12",
+   "refl": "Rig Veda 7.59.12 · second half",
+   "dur": 13,
+   "deva": "उर्वारुकमिव बन्धनान्\nमृत्योर्मुक्षीय मामृतात्",
+   "iast": "urvārukam iva bandhanān\nmṛtyor mukṣīya māmṛtāt",
+   "meaning": "Like a cucumber from its stem, may I be freed from death, not from immortality."
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "A ripe cucumber slips off the vine without being torn.",
+    "Pray for strength for the ones you love, and let go of fear. What they taught you never falls off."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Plant a cucumber, gourd or bean seed in a pot. Watch the tendrils climb.",
+    "Learn how to tell when a mango, banana or cucumber is ripe.",
+    "Make a card for an older person who isn't well, or visit with something they love."
+   ],
+   "dur": 12
+  },
+  {
+   "kind": "text",
+   "kicker": "Sources",
+   "lines": [
+    "Rig Veda 7.59.12 (rishi Vasishtha), the Mahamrityunjaya verse, to Tryambaka.",
+    "Callbacks: the ten kings (S3 Ep 3), the frogs (S1 Ep 9), Shunahshepa's knots (S3 Ep 4)."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next season: The Song Book",
+   "sub": "Season 4 · Ep 1: Same Lyrics, New Beat",
+   "dur": 6,
+   "music": "fun"
+  }
+ ]
+}

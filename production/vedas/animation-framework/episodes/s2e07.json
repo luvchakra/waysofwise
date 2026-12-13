@@ -1,0 +1,786 @@
+{
+ "id": "s2e07",
+ "title": "Six Helpers of the Veda",
+ "shots": [
+  {
+   "bg": "vedabody",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.5
+    ]
+   ],
+   "lead": 1.0,
+   "cap_y": 180,
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby. Season 2: The Origin Files",
+     "tts": "Baba and Baby. Season two: The Origin Files.",
+     "sfx": "twinkle",
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Episode 7: Six Helpers of the Veda",
+     "tts": "Episode seven: Six helpers of the Veda.",
+     "pause": 1.2,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "school",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.05,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "smug",
+     "prop": "notebook"
+    },
+    "rohan": {
+     "x": 0.72,
+     "s": 0.95,
+     "expr": "happy"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "A secret language. For the Feluda Club. Members only. No teachers. No Tublu.",
+     "sfx": "powerup",
+     "tts": "[wonder]A secret language. [neutral]For the Feluda Club. Members only. No teachers. No Tublu."
+    },
+    {
+     "who": "rohan",
+     "say": "We'll call it Bobbish!",
+     "set": {
+      "rohan": {
+       "expr": "grin"
+      }
+     },
+     "hop": true,
+     "mood": "excited"
+    },
+    {
+     "who": "baby",
+     "say": "We are NOT calling it Bobbish.",
+     "tts": "We are not calling it Bobbish.",
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     },
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "They called it Bobbish.",
+     "sfx": "boing",
+     "pause": 0.6,
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "By Wednesday: forty words. Zonk meant homework. Plimp meant samosa. Krazzle meant: the teacher is coming, act normal.",
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "By Thursday: chaos.",
+     "sfx": "sting",
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "rohan",
+     "say": "I said ZONK. Why did you give me a samosa?",
+     "tts": "[neutral]I said zonk. [curious]Why did you give me a samosa?",
+     "set": {
+      "rohan": {
+       "expr": "confused"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "You said ZAWNK. That's samosa.",
+     "tts": "You said zawnk. That's samosa.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "rohan",
+     "say": "There is no zawnk!",
+     "set": {
+      "rohan": {
+       "expr": "shock"
+      }
+     },
+     "hop": true,
+     "mood": "excited"
+    },
+    {
+     "who": "baby",
+     "say": "There is now, because you said it!",
+     "set": {
+      "baby": {
+       "expr": "wail"
+      }
+     },
+     "sfx": "boing",
+     "pause": 0.8,
+     "mood": "excited"
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.55,
+     0.62
+    ],
+    [
+     1.05,
+     0.55,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "sad"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "neutral",
+     "prop": "newspaper"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Saturday. The secret club meeting had one member.",
+     "sfx": "powerdown",
+     "tts": "[neutral]Saturday. [wonder]The secret club meeting had one member."
+    },
+    {
+     "who": "baby",
+     "say": "Bobbish is dead. It lived for four days.",
+     "set": {
+      "baby": {
+       "expr": "wail"
+      }
+     },
+     "pause": 0.4,
+     "tts": "[disappointed]Bobbish is dead. [neutral]It lived for four days."
+    },
+    {
+     "who": "baba",
+     "say": "What killed it?",
+     "set": {
+      "baba": {
+       "expr": "think"
+      }
+     },
+     "mood": "surprised"
+    },
+    {
+     "who": "baby",
+     "say": "Rohan says the words wrong. We never agreed how sentences go. Half the words mean two things.",
+     "set": {
+      "baby": {
+       "expr": "sad"
+      }
+     },
+     "tts": "[neutral]Rohan says the words wrong. [disappointed]We never agreed how sentences go. [neutral]Half the words mean two things."
+    },
+    {
+     "who": "baby",
+     "say": "Nobody knew which day the meeting was. And we never decided what you actually do at a meeting.",
+     "pause": 0.6,
+     "tts": "[neutral]Nobody knew which day the meeting was. [disappointed]And we never decided what you actually do at a meeting."
+    },
+    {
+     "who": "baba",
+     "say": "Baby. You've just listed the six helpers of the Veda.",
+     "set": {
+      "baba": {
+       "expr": "surprised",
+       "prop": null
+      }
+     },
+     "sfx": "sting",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "I'm grieving, Baba.",
+     "set": {
+      "baby": {
+       "expr": "wail"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "Grieve later. This is good.",
+     "set": {
+      "baba": {
+       "expr": "grin"
+      }
+     },
+     "sfx": "boing",
+     "pause": 0.6,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "mystic",
+   "cam": [
+    [
+     1.06,
+     0.5,
+     0.62
+    ],
+    [
+     1.1,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "think"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "soft"
+    }
+   },
+   "beats": [
+    {
+     "who": "baba",
+     "say": "The Veda was passed down by voice, remember? Ghana style. But to keep it perfect, people needed more than memory.",
+     "tts": "[curious]The Veda was passed down by voice, remember? [warm]Ghana style. But to keep it perfect, people needed more than memory."
+    },
+    {
+     "who": "baba",
+     "say": "So six subjects grew up around it. The Vedangas. The limbs of the Veda.",
+     "sfx": "gong",
+     "pause": 0.4,
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "Problem one: Rohan says the words wrong. That's Shiksha. Pronunciation. Every sound, the same, every time.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Bobbish needed that so badly.",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "Problem two: how sentences go. That's Vyakarana. Grammar. And the greatest grammarian ever was Panini.",
+     "set": {
+      "baba": {
+       "expr": "happy"
+      }
+     },
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "He wrote all of Sanskrit grammar in about four thousand tiny rules. Computer scientists still study them.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "A grammar speedrun. Respect.",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     },
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "Problem three: words that mean two things. That's Nirukta. Word meanings. A teacher called Yaska explained the hard old words.",
+     "set": {
+      "baba": {
+       "expr": "soft"
+      }
+     },
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "Problem four: which day? That's Jyotisha. Watching the sun, moon and stars, to keep the calendar.",
+     "tts": "[curious]Problem four: which day? [warm]That's Jyotisha. [wonder]Watching the sun, moon and stars, to keep the calendar."
+    },
+    {
+     "who": "baby",
+     "say": "Like Operation Sunrise! We had to be at the ghat before dawn!",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "hop": true,
+     "mood": "excited"
+    },
+    {
+     "who": "baba",
+     "say": "Problem five: what to do at the meeting. That's Kalpa. The rule book. Step by step.",
+     "pause": 0.4,
+     "tts": "[warm]Problem five: what to do at the meeting. That's Kalpa. [mystery]The rule book. [warm]Step by step."
+    },
+    {
+     "who": "baby",
+     "say": "That's five. You said six.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "Number six you didn't even notice. Chandas. Meter. The rhythm of each verse.",
+     "set": {
+      "baba": {
+       "expr": "grin"
+      }
+     },
+     "tts": "[warm]Number six you didn't even notice. Chandas. Meter. [mystery]The rhythm of each verse."
+    },
+    {
+     "who": "baba",
+     "say": "If you know the beat, you know when a syllable has gone missing.",
+     "mood": "disappointed"
+    },
+    {
+     "who": "baby",
+     "say": "So the beat is like a checksum.",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "I don't know what that is. But yes.",
+     "set": {
+      "baba": {
+       "expr": "confused"
+      }
+     },
+     "sfx": "boing",
+     "pause": 0.8,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "mystic",
+   "cam": [
+    [
+     1.05,
+     0.55,
+     0.62
+    ],
+    [
+     1.1,
+     0.55,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.22,
+     "s": 0.9,
+     "expr": "happy"
+    },
+    "baba": {
+     "x": 0.52,
+     "s": 0.95,
+     "expr": "smile"
+    },
+    "ma": {
+     "x": 0.84,
+     "s": 0.92,
+     "expr": "soft",
+     "z": -1,
+     "prop": "tea"
+    }
+   },
+   "beats": [
+    {
+     "who": "ma",
+     "say": "Shall I tell her the body?",
+     "sfx": "powerup",
+     "mood": "curious"
+    },
+    {
+     "who": "baba",
+     "say": "Please. You tell it better.",
+     "set": {
+      "baba": {
+       "expr": "soft"
+      }
+     },
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "My teacher taught us an old verse from a book on Shiksha. It says the six helpers are the body of the Veda.",
+     "set": {
+      "ma": {
+       "expr": "smile",
+       "prop": null
+      }
+     },
+     "pause": 0.6,
+     "mood": "mystery"
+    }
+   ]
+  },
+  {
+   "bg": "vedabody",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.45
+    ],
+    [
+     1.04,
+     0.5,
+     0.5
+    ]
+   ],
+   "cap_y": 180,
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "ma",
+     "say": "Chandas, the meter, is its feet, because it walks to a rhythm.",
+     "sfx": "pop",
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "Kalpa, the rule book, is its hands, because hands do the work.",
+     "sfx": "pop",
+     "mood": "mystery"
+    },
+    {
+     "who": "ma",
+     "say": "Jyotisha, the calendar, is its eyes. It watches the sky.",
+     "sfx": "pop",
+     "tts": "[warm]Jyotisha, the calendar, is its eyes. [wonder]It watches the sky."
+    },
+    {
+     "who": "ma",
+     "say": "Nirukta, the meanings, is its ears. Shiksha, the sounds, is its nose, because it breathes.",
+     "sfx": "pop",
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "And Vyakarana, grammar, is its mouth.",
+     "sfx": "twinkle",
+     "pause": 0.6,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "That's actually so easy to remember.",
+     "pause": 0.8,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "mystic",
+   "cam": [
+    [
+     1.08,
+     0.5,
+     0.62
+    ],
+    [
+     1.12,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "surprised"
+    },
+    "ma": {
+     "x": 0.73,
+     "s": 0.98,
+     "expr": "soft"
+    }
+   },
+   "beats": [
+    {
+     "who": "ma",
+     "say": "And the Mundaka Upanishad lists all six, right after the four Vedas. Then it says something surprising.",
+     "tts": "[warm]And the Mundaka Upanishad lists all six, right after the four Vedas. [mystery]Then it says something surprising."
+    },
+    {
+     "who": "baby",
+     "say": "What?",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     },
+     "mood": "surprised"
+    },
+    {
+     "who": "ma",
+     "say": "It says all of these, even the Vedas, are the lower knowledge. The higher one is how you come to know the imperishable.",
+     "set": {
+      "ma": {
+       "expr": "smile"
+      }
+     },
+     "sfx": "gong",
+     "tts": "[mystery]It says all of these, even the Vedas, are the lower knowledge. [warm]The higher one is how you come to know the imperishable."
+    },
+    {
+     "who": "baby",
+     "say": "Wait. The Veda says the Veda isn't the top level?",
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     },
+     "hop": true,
+     "tts": "[surprised]Wait. [curious]The Veda says the Veda isn't the top level?"
+    },
+    {
+     "who": "ma",
+     "say": "Keep that question. It's a big one.",
+     "set": {
+      "ma": {
+       "expr": "smug"
+      }
+     },
+     "sfx": "twinkle",
+     "pause": 1.0,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.05,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 1.1,
+     "expr": "grin",
+     "prop": "phone_rec"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Rohan. Bobbish 2.0. We need six things. A sound guide. Grammar. A dictionary. A calendar. A rule book. And a beat.",
+     "sfx": "powerup",
+     "mood": "neutral"
+    },
+    {
+     "who": "rohan",
+     "say": "Why a beat?",
+     "mood": "curious"
+    },
+    {
+     "who": "baby",
+     "say": "Because the Rig Veda did it, and it has lasted three thousand years. Bobbish lasted four days.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "tts": "[wonder]Because the Rig Veda did it, and it has lasted three thousand years. [neutral]Bobbish lasted four days."
+    },
+    {
+     "who": "rohan",
+     "say": "Fair.",
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "We're renaming it, though. Bobbish has no aura.",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "sfx": "boing",
+     "pause": 1.2,
+     "tts": "[neutral]We're renaming it, though. [tease]Bobbish has no aura."
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verse",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "MU 1.1.5",
+   "refl": "Mundaka Upanishad · Chapter 1 · Section 1 · Verse 5",
+   "dur": 13,
+   "deva": "तत्रापरा ऋग्वेदो यजुर्वेदः\nसामवेदोऽथर्ववेदः",
+   "iast": "tatrāparā ṛgvedo yajurvedaḥ\nsāmavedo'tharvavedaḥ",
+   "meaning": "The lower knowledge is the Rig, Yajur, Sama and Atharva Vedas..."
+  },
+  {
+   "ref": "MU 1.1.5",
+   "refl": "Mundaka Upanishad 1.1.5 · the six helpers",
+   "dur": 13,
+   "deva": "शिक्षा कल्पो व्याकरणं\nनिरुक्तं छन्दो ज्योतिषमिति",
+   "iast": "śikṣā kalpo vyākaraṇaṃ\nniruktaṃ chando jyotiṣam iti",
+   "meaning": "...pronunciation, ritual rules, grammar, word meanings, meter and astronomy."
+  },
+  {
+   "ref": "MU 1.1.5",
+   "refl": "Mundaka Upanishad 1.1.5 (Ma's)",
+   "dur": 12,
+   "deva": "अथ परा यया\nतदक्षरमधिगम्यते",
+   "iast": "atha parā yayā\ntad akṣaram adhigamyate",
+   "meaning": "And the higher is that by which the Imperishable is known."
+  },
+  {
+   "kind": "text",
+   "kicker": "The body of the Veda",
+   "lines": [
+    "Feet: Chandas (meter). Hands: Kalpa (rules). Eyes: Jyotisha (calendar).",
+    "Ears: Nirukta (meanings). Nose: Shiksha (sounds). Mouth: Vyakarana (grammar).",
+    "(Paraphrase of the Paniniya Shiksha)"
+   ],
+   "dur": 12
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "A language needs six helpers to survive: sound, beat, grammar, meaning, time and rules.",
+    "The Veda had all six, and it's still here."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Invent five secret words. Write how to say them and what they mean.",
+    "Draw a person and label the six helpers on it, like Ma did.",
+    "Clap the syllables of a nursery rhyme. Same number every line?"
+   ],
+   "dur": 12
+  },
+  {
+   "kind": "text",
+   "kicker": "Sources",
+   "lines": [
+    "Mundaka Upanishad 1.1.5 (Atharva Veda). Paniniya Shiksha (paraphrase).",
+    "Callbacks: Ghana chant (S2 Ep 2), RV 10.191 (S2 Ep 6), Operation Sunrise (S1)."
+   ],
+   "dur": 7
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: From Palm Leaf to Pixel",
+   "sub": "Season 2 finale · The Origin Files",
+   "dur": 5,
+   "music": "fun"
+  }
+ ]
+}

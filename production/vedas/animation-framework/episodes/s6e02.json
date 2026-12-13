@@ -1,0 +1,723 @@
+{
+ "id": "s6e02",
+ "title": "Family Group Chat Peace Treaty",
+ "shots": [
+  {
+   "bg": "living",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.06,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 1.0,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby. Season 6: Everyday Magic",
+     "tts": "Baba and Baby. Season 6: Everyday Magic",
+     "mood": "neutral",
+     "sfx": "twinkle",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "Episode 2: Family Group Chat Peace Treaty",
+     "tts": "Episode two: Family Group Chat Peace Treaty.",
+     "mood": "wonder",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "shock",
+     "prop": "s6e02_phone"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "neutral"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Back from the Sundarbans, Baby's phone would not stop buzzing.",
+     "mood": "tease",
+     "sfx": "pop"
+    },
+    {
+     "who": "baby",
+     "say": "Two hundred and twelve new messages. In the family group chat. Bruh.",
+     "tts": "[shocked]Two hundred and twelve new messages. [surprised]In the family group chat. [disappointed]Bruh."
+    },
+    {
+     "who": "baba",
+     "say": "Read it to me. Slowly. Like a war reporter.",
+     "tts": "[tease]Read it to me. [warm]Slowly. Like a war reporter.",
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "bg": "s6e02_chat",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.42
+    ],
+    [
+     1.08,
+     0.5,
+     0.6
+    ]
+   ],
+   "cap_box": true,
+   "cap_y": 880,
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Okay. Grandma's knees are bad, so she can't cook the son-in-law lunch this year.",
+     "tts": "[sure]Okay. [disappointed]Grandma's knees are bad, so she can't cook the son-in-law lunch this year."
+    },
+    {
+     "who": "baby",
+     "say": "Aunt Rina says she'll host it. Aunt Mitu says no, she'll host it.",
+     "mood": "tease"
+    },
+    {
+     "who": "baby",
+     "say": "Then: your flat is too far. Your AC sounds like a helicopter. Eleven angry faces.",
+     "tts": "[tease]Then: your flat is too far. [laugh]Your AC sounds like a helicopter. [shocked]Eleven angry faces.",
+     "sfx": "boing"
+    },
+    {
+     "who": "baby",
+     "say": "Uncle Bapi posted a fish and a goat and asked everyone to vote.",
+     "mood": "laugh"
+    },
+    {
+     "who": "baby",
+     "say": "And then... Grandma left the group.",
+     "tts": "[small]And then... [disappointed]Grandma left the group.",
+     "sfx": "sting",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "sad",
+     "prop": "s6e02_phone"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "sad"
+    }
+   },
+   "beats": [
+    {
+     "who": "ma",
+     "say": "Grandma left?",
+     "mood": "shocked",
+     "set": {
+      "ma": {
+       "x": 0.52,
+       "s": 0.95,
+       "expr": "sad",
+       "y": 0.86,
+       "z": -1,
+       "enter": true
+      }
+     },
+     "pause": 1.0
+    },
+    {
+     "who": "narr",
+     "say": "Ma looked out of the window, and didn't say anything for a long time.",
+     "mood": "sad",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "s6e02_wall",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "think"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "neutral"
+    }
+   },
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "That night, Baby turned her room into a detective's office.",
+     "mood": "mystery",
+     "sfx": "whoosh"
+    },
+    {
+     "who": "baby",
+     "say": "Topshe. Help me find patient zero. The very first message.",
+     "tts": "[sure]Topshe. [mystery]Help me find patient zero. The very first message."
+    },
+    {
+     "who": "baba",
+     "say": "Why am I always Topshe?",
+     "mood": "whine"
+    },
+    {
+     "who": "baby",
+     "say": "Because you're the son-in-law. Every son-in-law is the trophy in this war.",
+     "tts": "[tease]Because you're the son-in-law. [laugh]Every son-in-law is the trophy in this war."
+    },
+    {
+     "who": "baba",
+     "say": "I am a trophy.",
+     "mood": "proud",
+     "set": {
+      "baba": {
+       "expr": "smug"
+      }
+     },
+     "pause": 0.8
+    },
+    {
+     "who": "baby",
+     "say": "Wait. Aunt Rina: Ma, I'll do the lunch this year. Aunt Mitu, one minute later: the exact same thing.",
+     "tts": "[surprised]Wait. [curious]Aunt Rina: Ma, I'll do the lunch this year. [surprised]Aunt Mitu, one minute later: the exact same thing.",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "That's the funny thing about family fights. Nobody starts them on purpose.",
+     "mood": "warm",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "bedroom",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "sad"
+    }
+   },
+   "beats": [
+    {
+     "who": "ma",
+     "say": "When Rina and Mitu were small, they drew a chalk line down the middle of their room. And every night, Mitu crossed it, because she was scared of the dark.",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "x": 0.73,
+       "s": 0.95,
+       "expr": "soft",
+       "prop": "tea",
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "Do you know, there's a group chat rule that's about three thousand years old?",
+     "mood": "tease",
+     "pause": 0.6
+    },
+    {
+     "who": "baby",
+     "say": "In the Atharva Veda? The everyday-life one?",
+     "mood": "surprised",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "Book 3, Hymn 30. Your Grandpa read it at every family wedding. Everyone pretended to be bored, and then everyone cried.",
+     "tts": "[warm]Book 3, Hymn 30. Your Grandpa read it at every family wedding. [laugh]Everyone pretended to be bored, [warm]and then everyone cried.",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s6e02_cowcalf",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.08,
+     0.4,
+     0.6
+    ]
+   ],
+   "beats": [
+    {
+     "who": "ma",
+     "say": "I make you one heart, one mind, free from hatred. Love one another, as a cow loves the calf just born to her.",
+     "mood": "mystery",
+     "sfx": "gong",
+     "pause": 1.2
+    },
+    {
+     "who": "ma",
+     "say": "A cow licks her newborn calf again and again. She doesn't care how messy it is. Not polite love. Messy love.",
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "So the family should lick each other.",
+     "mood": "tease"
+    },
+    {
+     "who": "baby",
+     "say": "Baba!",
+     "mood": "upset",
+     "pause": 0.8
+    },
+    {
+     "who": "ma",
+     "say": "And verse 3 is for my sisters. Let brother not hate brother, nor sister hate sister. Come together, share one purpose, and speak kindly.",
+     "mood": "mystery",
+     "pause": 1.0
+    },
+    {
+     "who": "ma",
+     "say": "And verse 6. Let your drinking water be the same, and your food be shared, together. Like spokes around a wheel.",
+     "mood": "wonder",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "bedroom",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.27,
+     "s": 0.9,
+     "expr": "think"
+    },
+    "ma": {
+     "x": 0.73,
+     "s": 0.95,
+     "expr": "smile",
+     "prop": "tea"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "It's literally about Aunt Rina and Aunt Mitu. Three thousand years in advance.",
+     "tts": "[wonder]It's literally about Aunt Rina and Aunt Mitu. [surprised]Three thousand years in advance."
+    },
+    {
+     "who": "baby",
+     "say": "Wait. This is like Same Vibe, Same Team! Come together, speak together!",
+     "tts": "[surprised]Wait. [excited]This is like Same Vibe, Same Team! Come together, speak together!",
+     "hop": true,
+     "set": {
+      "baby": {
+       "expr": "happy"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "The very last hymn of the Rig Veda. Book 10, Hymn 191.",
+     "mood": "proud",
+     "set": {
+      "baba": {
+       "x": 0.5,
+       "s": 0.88,
+       "expr": "smile",
+       "y": 0.88,
+       "z": -1,
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "A cousin hymn. The Rig Veda says it to a whole people. The Atharva Veda says it to one family, in one house.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Same vibe. Smaller team. Time for diplomacy.",
+     "tts": "[tease]Same vibe. Smaller team. [sure]Time for diplomacy.",
+     "set": {
+      "baby": {
+       "expr": "smug",
+       "prop": "s6e02_phone"
+      }
+     },
+     "sfx": "pop",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s6e02_treaty",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.42
+    ],
+    [
+     1.08,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_box": true,
+   "cap_y": 880,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Half an hour later, Baby posted the Family Group Chat Peace Treaty.",
+     "mood": "proud",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "narr",
+     "say": "Article one: one heart, one mind, no hatred. Article two: no sister hates her sister. Article three: shared water, shared food. Lunch at Grandma's. Aunt Rina brings the fish. Aunt Mitu brings the mutton.",
+     "mood": "warm"
+    },
+    {
+     "who": "narr",
+     "say": "Article four: Grandma does not cook. Then Baby added Grandma back to the group.",
+     "mood": "tease",
+     "pause": 0.8
+    },
+    {
+     "hold": 2.0
+    },
+    {
+     "who": "narr",
+     "say": "Two hearts. Then fourteen. Then Grandma typed, very slowly: Good girl. I will frame it.",
+     "mood": "wonder",
+     "sfx": "twinkle",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "s6e02_lunch",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.22,
+     "s": 0.85,
+     "expr": "happy"
+    },
+    "ma": {
+     "x": 0.5,
+     "s": 0.85,
+     "expr": "smile",
+     "y": 0.9,
+     "z": -1
+    },
+    "baba": {
+     "x": 0.78,
+     "s": 0.9,
+     "expr": "happy"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "On the day of the lunch, fourteen people sat around Grandma's big chair, like spokes around a wheel.",
+     "mood": "warm",
+     "sfx": "gong"
+    },
+    {
+     "who": "baba",
+     "say": "And the trophy got the biggest piece of fish.",
+     "mood": "proud",
+     "set": {
+      "baba": {
+       "expr": "laugh"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Ma, the last verse says: morning and evening, be good-hearted. Verse 7, right?",
+     "mood": "curious"
+    },
+    {
+     "who": "ma",
+     "say": "You read the whole hymn!",
+     "mood": "surprised",
+     "set": {
+      "ma": {
+       "expr": "happy"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Peace ambassadors do their research.",
+     "mood": "proud",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "stairs",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.27,
+     "s": 0.9,
+     "expr": "neutral"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 0.95,
+     "expr": "neutral"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "On the way home, on the stairs of Shanti Apartments, the Ghosh twins were crouched together, heads touching.",
+     "mood": "mystery",
+     "set": {
+      "twins": {
+       "x": 0.5,
+       "s": 0.8,
+       "expr": "scared",
+       "y": 0.95,
+       "z": -1,
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "twins",
+     "say": "Shh. Nobody will ever know...",
+     "mood": "whisper"
+    },
+    {
+     "who": "baby",
+     "say": "Topshe. Did you hear that?",
+     "mood": "mystery",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     },
+     "sfx": "sting",
+     "pause": 1.2
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verse",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "AV 3.30.1",
+   "refl": "Atharva Veda 3.30.1 · first half",
+   "dur": 13,
+   "deva": "सहृदयं सांमनस्यम्\nअविद्वेषं कृणोमि वः",
+   "iast": "sahṛdayaṃ sāṃmanasyam\navidveṣaṃ kṛṇomi vaḥ",
+   "meaning": "I make you one heart, one mind, free from hatred."
+  },
+  {
+   "ref": "AV 3.30.1",
+   "refl": "Atharva Veda 3.30.1 · second half",
+   "dur": 13,
+   "deva": "अन्यो अन्यमभि हर्यत\nवत्सं जातमिवाघ्न्या",
+   "iast": "anyo anyam abhi haryata\nvatsaṃ jātam ivāghnyā",
+   "meaning": "Love one another as a cow loves the calf just born to her."
+  },
+  {
+   "ref": "AV 3.30.3",
+   "refl": "Atharva Veda 3.30.3 · first half (Ma's)",
+   "dur": 13,
+   "deva": "मा भ्राता भ्रातरं द्विक्षन्\nमा स्वसारमुत स्वसा",
+   "iast": "mā bhrātā bhrātaraṃ dvikṣan\nmā svasāram uta svasā",
+   "meaning": "Let brother not hate brother, nor sister hate sister."
+  },
+  {
+   "ref": "AV 3.30.6",
+   "refl": "Atharva Veda 3.30.6 · first half",
+   "dur": 13,
+   "deva": "समानी प्रपा\nसह वोऽन्नभागः",
+   "iast": "samānī prapā\nsaha vo 'nnabhāgaḥ",
+   "meaning": "Let your drinking place be the same, and your share of food together."
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "Family fights usually start with two people trying to help.",
+    "One heart, one mind, one table: love each other like a cow loves her calf."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Next family argument: find patient zero. Were both people trying to help?",
+    "Write a three-article peace treaty for your home. Get everyone to sign it.",
+    "At dinner, sit in a circle. Everyone says one kind thing about the person on their left."
+   ],
+   "dur": 12
+  },
+  {
+   "kind": "text",
+   "kicker": "Sources",
+   "lines": [
+    "Atharva Veda (Shaunaka) 3.30.1, 3.30.3, 3.30.6; verses 2 and 7 paraphrased. Sanskrit checked on Sanskrit Wikisource.",
+    "Callback: Same Vibe, Same Team (S1 Ep 5, Rig Veda 10.191)."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: Varuna Is the Third Person in the Room",
+   "sub": "Season 6 · Ep 3",
+   "dur": 6,
+   "music": "fun"
+  }
+ ]
+}

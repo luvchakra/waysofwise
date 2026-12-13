@@ -1,0 +1,937 @@
+{
+ "id": "s5e06",
+ "title": "Lead Me From Fake to Real",
+ "shots": [
+  {
+   "bg": "bedroom",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.06,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 1.0,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby. Season 5: The Action Manual",
+     "tts": "Baba and Baby. Season 5: The Action Manual",
+     "mood": "neutral",
+     "sfx": "twinkle",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "Episode 6: Lead Me From Fake to Real",
+     "tts": "Episode six: Lead Me From Fake to Real.",
+     "mood": "wonder",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "s5e06_chat",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.03,
+     0.5,
+     0.5
+    ]
+   ],
+   "cap_y": 830,
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "The video was eleven seconds long. A brown dog. A gate.",
+     "mood": "mystery",
+     "sfx": "sting"
+    },
+    {
+     "who": "narr",
+     "say": "A man walks past, and the dog jumps at his ankle.",
+     "mood": "mystery"
+    },
+    {
+     "who": "narr",
+     "say": "Someone posted it in the Shanti Apartments group.",
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Stray dog bites man. Is this our Bhulu? Seven p.m. tonight!",
+     "mood": "tease"
+    },
+    {
+     "who": "narr",
+     "say": "Within an hour, there were forty-three messages.",
+     "mood": "tease",
+     "sfx": "pop",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "bedroom",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "sad",
+     "prop": "s5e06_phone"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "neutral"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baby was still in bed with a fever. Ninety-nine.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Baba. They're saying call the corporation. They're going to send Bhulu away.",
+     "tts": "[upset]Baba. They're saying call the corporation. [sad]They're going to send Bhulu away."
+    },
+    {
+     "who": "baba",
+     "say": "It does look like a brown dog.",
+     "mood": "thinking",
+     "set": {
+      "baba": {
+       "expr": "think"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Every dog in Kolkata is a brown dog.",
+     "mood": "sure",
+     "set": {
+      "baby": {
+       "expr": "smug",
+       "prop": "s5e06_phone"
+      }
+     },
+     "pause": 0.5
+    },
+    {
+     "who": "narr",
+     "say": "Baby sat up. Her eyes went narrow.",
+     "mood": "mystery",
+     "sfx": "whoosh"
+    },
+    {
+     "who": "baby",
+     "say": "Topshe. Get me the torch. We're doing this properly.",
+     "tts": "[sure]Topshe. [excited]Get me the torch. [sure]We're doing this properly."
+    },
+    {
+     "who": "baba",
+     "say": "Yes, Feluda.",
+     "mood": "tease",
+     "set": {
+      "baba": {
+       "expr": "grin",
+       "prop": "torch"
+      }
+     },
+     "sfx": "pop",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s5e06_date",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.03,
+     0.5,
+     0.5
+    ]
+   ],
+   "cap_y": 852,
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Clue one. The date. Bottom corner.",
+     "tts": "[sure]Clue one. The date. [curious]Bottom corner."
+    },
+    {
+     "who": "baby",
+     "say": "It's a CCTV camera, and cameras print the date.",
+     "mood": "sure"
+    },
+    {
+     "who": "baba",
+     "say": "Fourteen... zero seven.",
+     "mood": "thinking"
+    },
+    {
+     "who": "baby",
+     "say": "July. Two years ago.",
+     "mood": "surprised"
+    },
+    {
+     "who": "baby",
+     "say": "This didn't happen tonight. It happened two monsoons ago!",
+     "mood": "excited",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s5e06_shadow",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.03,
+     0.5,
+     0.5
+    ]
+   ],
+   "cap_y": 852,
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Clue two. Shadows. Look at the man's shadow.",
+     "tts": "[sure]Clue two. Shadows. [curious]Look at the man's shadow."
+    },
+    {
+     "who": "baby",
+     "say": "Tiny. Right under his feet. That's the middle of the day.",
+     "tts": "[curious]Tiny. Right under his feet. [sure]That's the middle of the day."
+    },
+    {
+     "who": "baby",
+     "say": "The message says seven p.m. Baba, it's December.",
+     "tts": "[tease]The message says seven p.m. [sure]Baba, it's December."
+    },
+    {
+     "who": "baby",
+     "say": "The sun goes down before five!",
+     "mood": "excited"
+    },
+    {
+     "who": "baba",
+     "say": "Feluda would be proud.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Feluda IS proud.",
+     "tts": "[proud]Feluda is proud.",
+     "sfx": "pop",
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "bg": "s5e06_collar",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.03,
+     0.5,
+     0.5
+    ]
+   ],
+   "cap_y": 852,
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Clue three. The collar. It's blue. And look, both ears straight up.",
+     "tts": "[sure]Clue three. The collar. [surprised]It's blue. [curious]And look, both ears straight up."
+    }
+   ]
+  },
+  {
+   "bg": "s5e06_compare",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.03,
+     0.5,
+     0.5
+    ]
+   ],
+   "cap_y": 830,
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Bhulu's collar is red. One ear up, one ear down.",
+     "mood": "sure",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "baby",
+     "say": "Always. Even when you say biscuit.",
+     "tts": "[sure]Always. [tease]Even when you say biscuit."
+    },
+    {
+     "who": "narr",
+     "say": "Then Baba showed her how to search with a picture.",
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "The first result: a news story, two years old.",
+     "mood": "wonder"
+    },
+    {
+     "who": "narr",
+     "say": "Another city, two thousand kilometres away.",
+     "mood": "wonder"
+    },
+    {
+     "who": "narr",
+     "say": "That dog went to a shelter, and was fine.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Not our Bhulu. Not even our city.",
+     "mood": "wonder",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "stairs",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "dutta": {
+     "x": 0.68,
+     "s": 1.0,
+     "expr": "smile"
+    },
+    "bhulu": {
+     "x": 0.3,
+     "s": 0.8,
+     "expr": "sleepy",
+     "y": 0.96
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Then Mr Dutta posted a photo from downstairs. Bhulu, asleep on his doormat. Red collar. One ear up, one ear down.",
+     "mood": "warm",
+     "sfx": "pop"
+    },
+    {
+     "who": "dutta",
+     "say": "He has been here all evening. With me.",
+     "mood": "warm",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s5e06_proof",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.03,
+     0.5,
+     0.5
+    ]
+   ],
+   "cap_y": 830,
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baby typed for ten minutes. Then she posted it.",
+     "mood": "proud",
+     "sfx": "whoosh"
+    },
+    {
+     "who": "narr",
+     "say": "This is not Bhulu. Date, shadows, collar. Check before you share.",
+     "mood": "sure"
+    },
+    {
+     "who": "narr",
+     "say": "Then Mr Ghosh, the twins' father, wrote:",
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Sorry, everyone. I just forwarded it.",
+     "mood": "small",
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "bg": "stairs",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "dutta": {
+     "x": 0.68,
+     "s": 1.0,
+     "expr": "happy"
+    },
+    "bhulu": {
+     "x": 0.3,
+     "s": 0.8,
+     "expr": "neutral",
+     "y": 0.96
+    }
+   },
+   "beats": [
+    {
+     "who": "dutta",
+     "say": "Thank you, Baby. Bhulu says thank you also.",
+     "tts": "[warm]Thank you, Baby. [laugh]Bhulu says thank you also.",
+     "set": {
+      "bhulu": {
+       "expr": "happy"
+      }
+     },
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "bedroom",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "smile",
+     "lit": true
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile",
+     "lit": true
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baby lay back, feeling about two degrees less feverish. And then... every light in the building went out.",
+     "mood": "warm",
+     "fx": {
+      "dark": 0.85
+     },
+     "sfx": "powerdown",
+     "pause": 0.8
+    },
+    {
+     "who": "baby",
+     "say": "Ma?",
+     "mood": "small",
+     "pause": 0.6
+    },
+    {
+     "who": "narr",
+     "say": "A match scratched. Ma came in with the old oil lamp from the prayer shelf.",
+     "mood": "mystery",
+     "set": {
+      "ma": {
+       "x": 0.52,
+       "s": 0.9,
+       "expr": "smile",
+       "prop": "lantern",
+       "y": 0.86,
+       "z": -1,
+       "lit": true,
+       "enter": true
+      }
+     },
+     "sfx": "pop"
+    },
+    {
+     "who": "narr",
+     "say": "Baby watched the flame. And without really deciding to, she said it.",
+     "mood": "wonder",
+     "pause": 0.4
+    },
+    {
+     "who": "baby",
+     "say": "Asato ma sad gamaya. Tamaso ma jyotir gamaya. Mrityor ma amritam gamaya.",
+     "tts": "[mystery]Asato ma sad gamaya. Tamaso ma jyotir gamaya. Mrityor ma amritam gamaya.",
+     "pause": 1.2
+    },
+    {
+     "who": "ma",
+     "say": "You remember.",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "expr": "soft"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "You told me, on the roof. The four floors of a Veda. It's from the Brihadaranyaka Upanishad. The great forest book.",
+     "tts": "[proud]You told me, on the roof. The four floors of a Veda. [sure]It's from the Brihadaranyaka Upanishad. The great forest book."
+    },
+    {
+     "who": "baby",
+     "say": "Wait. It's the last part of the Shatapatha Brahmana. The White Yajur Veda. That's this season!",
+     "tts": "[surprised]Wait. [curious]It's the last part of the Shatapatha Brahmana. The White Yajur Veda. [excited]That's this season!",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     },
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s5e06_soma",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.08,
+     0.5,
+     0.56
+    ]
+   ],
+   "beats": [
+    {
+     "who": "ma",
+     "say": "And here's something lovely your Grandpa told me.",
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "In the Yajur Veda, this prayer was once a chant called the Pavamana.",
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "It means the one that purifies.",
+     "mood": "wonder"
+    },
+    {
+     "who": "ma",
+     "say": "At the start of a big Soma ceremony, while the singers sang...",
+     "mood": "mystery",
+     "sfx": "gong"
+    },
+    {
+     "who": "ma",
+     "say": "the person who asked for the ceremony said these three lines, softly.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baba",
+     "say": "Lead me from the unreal to the real. From darkness to light. From death to immortality.",
+     "mood": "mystery",
+     "pause": 1.0
+    },
+    {
+     "who": "ma",
+     "say": "And the Upanishad explains its own prayer, right after it.",
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "The unreal means death. The real means what never dies.",
+     "mood": "wonder"
+    },
+    {
+     "who": "ma",
+     "say": "Darkness means death. Light means what never dies.",
+     "mood": "wonder"
+    },
+    {
+     "who": "ma",
+     "say": "So all three lines are one wish. Make me something that lasts.",
+     "mood": "warm",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "bedroom",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "smile",
+     "lit": true
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile",
+     "lit": true
+    },
+    "ma": {
+     "x": 0.52,
+     "s": 0.9,
+     "expr": "smile",
+     "prop": "lantern",
+     "y": 0.86,
+     "z": -1,
+     "lit": true
+    }
+   },
+   "dark": 0.85,
+   "beats": [
+    {
+     "who": "baby",
+     "say": "So it's not actually about fake videos.",
+     "mood": "thinking",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "The old meaning is much bigger. But that video was darkness wearing a light costume. It looked real. It wasn't.",
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "You didn't just shout fake. You checked. Every check is one small step from the unreal to the real.",
+     "mood": "sure"
+    },
+    {
+     "who": "baby",
+     "say": "From fake to real.",
+     "mood": "wonder"
+    },
+    {
+     "who": "ma",
+     "say": "From fake to real.",
+     "mood": "warm",
+     "pause": 0.8
+    },
+    {
+     "who": "narr",
+     "say": "With a clunk and a hum, the lights came back. Somewhere downstairs, Bhulu barked once. About time.",
+     "mood": "laugh",
+     "fx": {
+      "dark": 0.0
+     },
+     "sfx": "powerup",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "bedroom",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 1.15,
+     "expr": "smile",
+     "prop": "s5e06_manual"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Before she slept, Baby opened THE ACTION MANUAL, and wrote Rule 6.",
+     "mood": "warm",
+     "set": {
+      "baby": {
+       "prop": "s5e06_manual"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "s5e06_manual",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.03,
+     0.5,
+     0.5
+    ]
+   ],
+   "cap_y": 830,
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Rule 6. Before you share it, check it.",
+     "tts": "[proud]Rule six. [sure]Before you share it, check it.",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "baby",
+     "say": "Date. Shadows. Collar. Lead it from fake to real.",
+     "tts": "[sure]Date. Shadows. Collar. [warm]Lead it from fake to real."
+    },
+    {
+     "who": "baby",
+     "say": "And Bhulu is innocent.",
+     "mood": "tease",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "bedroom",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 1.15,
+     "expr": "smile",
+     "prop": "s5e06_phone"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Her phone buzzed one last time. Rohan. Inter-school quiz next month. A giant trophy. And the Maitra boy's team is in.",
+     "mood": "tease",
+     "set": {
+      "baby": {
+       "prop": "s5e06_phone"
+      }
+     },
+     "sfx": "pop"
+    },
+    {
+     "who": "baby",
+     "say": "Oh. It's on.",
+     "tts": "[tease]Oh. [excited]It's on.",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "hop": true,
+     "pause": 1.2
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verse",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "BU 1.3.28",
+   "refl": "Brihadaranyaka Upanishad 1.3.28 · line 1",
+   "dur": 13,
+   "deva": "असतो मा सद्गमय",
+   "iast": "asato mā sad gamaya",
+   "meaning": "Lead me from the unreal to the real."
+  },
+  {
+   "ref": "BU 1.3.28",
+   "refl": "Brihadaranyaka Upanishad 1.3.28 · line 2",
+   "dur": 13,
+   "deva": "तमसो मा ज्योतिर्गमय",
+   "iast": "tamaso mā jyotir gamaya",
+   "meaning": "Lead me from darkness to light."
+  },
+  {
+   "ref": "BU 1.3.28",
+   "refl": "Brihadaranyaka Upanishad 1.3.28 · line 3",
+   "dur": 13,
+   "deva": "मृत्योर्माऽमृतं गमय",
+   "iast": "mṛtyor mā 'mṛtaṃ gamaya",
+   "meaning": "Lead me from death to immortality."
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "A fake is darkness wearing a light costume.",
+    "Before you share it, check it. Every check is one step from the unreal to the real."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Be Feluda: check any forwarded photo for date, shadows and one detail that doesn't fit.",
+    "With a grown-up, search with a picture. Where did it first appear?",
+    "Next power cut, light a lamp and say the three lines together."
+   ],
+   "dur": 12
+  },
+  {
+   "kind": "text",
+   "kicker": "Sources",
+   "lines": [
+    "Brihadaranyaka Upanishad 1.3.28, the Pavamana chant, and its own explanation (paraphrase). White Yajur Veda, end of the Shatapatha Brahmana.",
+    "Callbacks: The Four Floors of a Veda (S2 Ep 5), Five Layers of Baby (S5 Ep 5)."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: The Cow Prize Debate",
+   "sub": "Season 5 · Ep 7",
+   "dur": 6,
+   "music": "fun"
+  }
+ ]
+}

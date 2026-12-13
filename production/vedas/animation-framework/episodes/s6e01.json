@@ -1,0 +1,810 @@
+{
+ "id": "s6e01",
+ "title": "Mother Earth's Biggest Fan",
+ "shots": [
+  {
+   "bg": "s6e01_boat",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.06,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 1.0,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby. Season 6: Everyday Magic",
+     "tts": "Baba and Baby. Season 6: Everyday Magic",
+     "mood": "neutral",
+     "sfx": "twinkle",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "Episode 1: Mother Earth's Biggest Fan",
+     "tts": "Episode one: Mother Earth's Biggest Fan.",
+     "mood": "wonder",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "s6e01_boat",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.27,
+     "s": 0.92,
+     "expr": "happy",
+     "prop": "s6e01_bottle"
+    },
+    "baba": {
+     "x": 0.74,
+     "s": 1.0,
+     "expr": "smile"
+    },
+    "rohan": {
+     "x": 0.52,
+     "s": 0.8,
+     "expr": "happy",
+     "y": 0.9,
+     "z": -1
+    }
+   },
+   "lead": 0.6,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "The sticker said MOTHER EARTH'S BIGGEST FAN. Baby had stuck it on her bottle, and briefly, on Baba's forehead.",
+     "mood": "tease",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "baby",
+     "say": "I won the eco-quiz. Forty out of forty. I am basically Earth's number one fan.",
+     "tts": "[proud]I won the eco-quiz. Forty out of forty. [excited]I am basically Earth's number one fan!",
+     "set": {
+      "baby": {
+       "hop": true
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Earth must be very relieved.",
+     "mood": "tease",
+     "set": {
+      "baba": {
+       "expr": "grin"
+      }
+     },
+     "pause": 0.6
+    },
+    {
+     "who": "rohan",
+     "say": "Uncle, is this the Hooghly?",
+     "mood": "curious"
+    },
+    {
+     "who": "baba",
+     "say": "Different river, same family. Remember the river roll call, Baby? The Ganga splits into a hundred rivers, and right here, in the Sundarbans, she meets the sea.",
+     "tts": "[warm]Different river, same family. [tease]Remember the river roll call, Baby? [wonder]The Ganga splits into a hundred rivers, and right here, in the Sundarbans, she meets the sea."
+    },
+    {
+     "who": "baby",
+     "say": "Ganga first on the list. Book 10, Hymn 75. I'm a fan of rivers too. I'm a fan of everything.",
+     "tts": "[sure]Ganga first on the list. Book ten, Hymn seventy-five. [proud]I'm a fan of rivers too. [laugh]I'm a fan of everything.",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s6e01_boat",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.06,
+     0.5,
+     0.48
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.27,
+     "s": 0.92,
+     "expr": "happy",
+     "prop": "s6e01_bottle"
+    },
+    "baba": {
+     "x": 0.74,
+     "s": 1.0,
+     "expr": "smile"
+    },
+    "rohan": {
+     "x": 0.52,
+     "s": 0.8,
+     "expr": "happy",
+     "y": 0.9,
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "The boat slid between walls of green. All along the mud, thousands of little brown spikes poked up.",
+     "mood": "wonder"
+    },
+    {
+     "who": "rohan",
+     "say": "Why is the mud growing pencils?",
+     "mood": "curious",
+     "set": {
+      "rohan": {
+       "expr": "confused"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "Those are roots. This mud has almost no air in it, so the mangroves send roots up, to breathe. Like snorkels.",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "x": 0.5,
+       "s": 0.8,
+       "expr": "smile",
+       "prop": "s6e01_hat",
+       "y": 0.86,
+       "z": -2,
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "The trees are breathing through straws. That's lowkey genius.",
+     "tts": "[surprised]The trees are breathing through straws. [excited]That's lowkey genius.",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     },
+     "pause": 0.8
+    },
+    {
+     "who": "narr",
+     "say": "Then the old boatman cut the engine, and pointed at the bank.",
+     "mood": "mystery",
+     "set": {
+      "s6e01_boatman": {
+       "x": 0.88,
+       "s": 0.85,
+       "expr": "neutral",
+       "y": 0.92,
+       "z": -2,
+       "enter": true
+      }
+     },
+     "sfx": "powerdown",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s6e01_mud",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.4,
+     0.55
+    ],
+    [
+     1.18,
+     0.35,
+     0.6
+    ]
+   ],
+   "lead": 0.8,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Pressed deep into the grey mud was a line of round prints. Each one bigger than Baby's hand.",
+     "mood": "mystery",
+     "sfx": "sting",
+     "pause": 1.0
+    },
+    {
+     "who": "rohan",
+     "say": "Tiger.",
+     "mood": "whisper",
+     "pause": 0.6
+    },
+    {
+     "who": "baba",
+     "say": "From this morning. She's probably asleep in there right now, watching us with one eye.",
+     "mood": "whisper"
+    },
+    {
+     "who": "baby",
+     "say": "Bruh. Real pugmarks. Not a zoo. We're in her house.",
+     "tts": "[whisper]Bruh. Real pugmarks. Not a zoo. [wonder]We're in her house.",
+     "pause": 0.6
+    },
+    {
+     "who": "ma",
+     "say": "Exactly. We're guests.",
+     "mood": "warm",
+     "pause": 1.4
+    }
+   ]
+  },
+  {
+   "bg": "s6e01_mud",
+   "music": "none",
+   "cam": [
+    [
+     1.0,
+     0.7,
+     0.62
+    ],
+    [
+     1.35,
+     0.82,
+     0.66
+    ]
+   ],
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Then Baby saw it. Caught in the roots: bottles, a slipper... and a chips packet. Tangy Tomato. Baby's flavour.",
+     "mood": "disappointed",
+     "sfx": "sting",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "s6e01_boat",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.27,
+     "s": 0.92,
+     "expr": "think"
+    },
+    "baba": {
+     "x": 0.74,
+     "s": 1.0,
+     "expr": "soft"
+    },
+    "ma": {
+     "x": 0.52,
+     "s": 0.84,
+     "expr": "smile",
+     "prop": "s6e01_hat",
+     "y": 0.9,
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "That's not mine. I mean, not mine mine. But somebody like me threw it. In the tiger's house.",
+     "tts": "[small]That's not mine. [upset]I mean, not mine mine. [sad]But somebody like me threw it... In the tiger's house.",
+     "set": {
+      "baby": {
+       "expr": "sad"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Some fan. Fans don't throw trash in their idol's living room.",
+     "mood": "disappointed",
+     "pause": 1.2
+    },
+    {
+     "who": "baba",
+     "say": "Do you want to hear a fan letter? The oldest fan letter to the Earth I know. About three thousand years old.",
+     "mood": "warm",
+     "set": {
+      "baba": {
+       "expr": "soft"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "From whom?",
+     "mood": "curious",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "From the Atharva Veda. The fourth Veda. Our new season. Twenty books, about seven hundred and thirty hymns, about six thousand verses.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baba",
+     "say": "There's even a second version that nearly got lost. People in Odisha kept it alive, copying it by hand.",
+     "mood": "wonder"
+    },
+    {
+     "who": "baba",
+     "say": "It's the Veda of everyday life. Home. Health. Family. And the earth under your feet.",
+     "mood": "warm",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s6e01_bhumi",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.1,
+     0.5,
+     0.58
+    ]
+   ],
+   "lead": 0.8,
+   "beats": [
+    {
+     "who": "baba",
+     "say": "In Book 12 there's a hymn of sixty-three verses, just for the Earth. The hymn to Bhumi. Bhumi means Earth.",
+     "mood": "mystery",
+     "sfx": "gong",
+     "pause": 0.6
+    },
+    {
+     "who": "baby",
+     "say": "Sixty-three verses? That's a lot of fan mail.",
+     "mood": "tease"
+    },
+    {
+     "who": "baba",
+     "say": "And in verse 12, the poet says something very simple.",
+     "mood": "warm",
+     "pause": 0.6
+    },
+    {
+     "who": "baba",
+     "say": "Earth is my mother. I am her child. And the rain cloud is my father. May he look after us.",
+     "mood": "mystery",
+     "sfx": "twinkle",
+     "pause": 1.6
+    }
+   ]
+  },
+  {
+   "bg": "s6e01_boat",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.27,
+     "s": 0.92,
+     "expr": "think"
+    },
+    "baba": {
+     "x": 0.74,
+     "s": 1.0,
+     "expr": "soft"
+    },
+    "ma": {
+     "x": 0.52,
+     "s": 0.84,
+     "expr": "smile",
+     "prop": "s6e01_hat",
+     "y": 0.9,
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "So it's not, I'm her fan. It's, I'm her kid.",
+     "tts": "[thinking]So it's not, I'm her fan... [wonder]It's, I'm her kid.",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Fans watch from the stands. Children live in the house. And help clean it.",
+     "mood": "warm",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "pause": 1.0
+    },
+    {
+     "who": "ma",
+     "say": "There's another verse in that hymn I love. Your Grandpa whispered it whenever he planted something. Even a tiny tulsi pot.",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "expr": "soft"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "What did he say?",
+     "mood": "curious"
+    },
+    {
+     "who": "ma",
+     "say": "Verse 35. Whatever I dig out of you, Earth, may it quickly grow back. May I not hurt your vital parts, or your heart.",
+     "mood": "mystery",
+     "sfx": "twinkle",
+     "pause": 1.2
+    },
+    {
+     "who": "baby",
+     "say": "Wait. They made a promise to the Earth before digging? Three thousand years ago?",
+     "tts": "[surprised]Wait. [excited]They made a promise to the Earth before digging? [wonder]Three thousand years ago?",
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "A promise. Take only what will grow back. Don't hurt the heart of the place.",
+     "mood": "warm",
+     "pause": 0.8
+    },
+    {
+     "who": "baby",
+     "say": "That's the original terms and conditions. And we all clicked I agree without reading.",
+     "tts": "[tease]That's the original terms and conditions. [laugh]And we all clicked I agree without reading.",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "sfx": "pop",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s6e01_plant",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.52
+    ],
+    [
+     1.05,
+     0.5,
+     0.5
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.3,
+     "s": 0.9,
+     "expr": "smile",
+     "prop": "s6e01_sapling"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Next morning, at the forest camp, the ranger handed out gloves, big sacks, and baby mangrove saplings.",
+     "mood": "warm",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "narr",
+     "say": "First the sacks: bottles, slippers, packets, and one mysterious rubber duck.",
+     "mood": "tease",
+     "set": {
+      "rohan": {
+       "x": 0.72,
+       "s": 0.85,
+       "expr": "happy",
+       "prop": "s6e01_sack",
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "Then the saplings. Before she pushed hers into the cold mud, Baby stopped.",
+     "mood": "wonder",
+     "set": {
+      "baby": {
+       "expr": "sleepy"
+      }
+     },
+     "pause": 0.6
+    },
+    {
+     "who": "baby",
+     "say": "Whatever I dig out of you, may it quickly grow back.",
+     "mood": "whisper",
+     "pause": 0.8
+    },
+    {
+     "who": "rohan",
+     "say": "Did you just say a mantra to the mud?",
+     "mood": "tease",
+     "set": {
+      "rohan": {
+       "expr": "grin"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "I made a promise to my mum. My other mum. The big one.",
+     "tts": "[warm]I made a promise to my mum. [proud]My other mum. The big one.",
+     "set": {
+      "baby": {
+       "expr": "happy"
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "Ma laughed, and her eyes went a little shiny. By noon they had planted twenty saplings: the tiger's new neighbours.",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "x": 0.52,
+       "s": 0.8,
+       "expr": "soft",
+       "prop": "s6e01_hat",
+       "y": 0.88,
+       "z": -1,
+       "enter": true
+      }
+     },
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "s6e01_boat",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.27,
+     "s": 0.92,
+     "expr": "happy",
+     "prop": "s6e01_bottle"
+    },
+    "baba": {
+     "x": 0.74,
+     "s": 1.0,
+     "expr": "smile"
+    },
+    "ma": {
+     "x": 0.52,
+     "s": 0.84,
+     "expr": "smile",
+     "prop": "s6e01_hat",
+     "y": 0.9,
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "On the boat back, Baby took a pen and added two words to her sticker.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Mother Earth's biggest fan. And kid.",
+     "mood": "proud",
+     "set": {
+      "baby": {
+       "expr": "smug",
+       "prop": "s6e01_bottle2",
+       "hop": true
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Upgrade.",
+     "mood": "laugh",
+     "set": {
+      "baba": {
+       "expr": "laugh"
+      }
+     },
+     "sfx": "pop",
+     "pause": 0.8
+    },
+    {
+     "who": "narr",
+     "say": "Then, near the jetty, Baby's phone found one bar of signal.",
+     "mood": "tease",
+     "set": {
+      "baby": {
+       "expr": "surprised",
+       "prop": "s6e01_chat"
+      }
+     },
+     "sfx": "boing"
+    },
+    {
+     "who": "baby",
+     "say": "Uh oh. The family group chat has a hundred and forty-seven new messages. Everyone's fighting about Jamai Shashthi lunch?",
+     "tts": "[surprised]Uh oh. [shocked]The family group chat has a hundred and forty-seven new messages! [curious]Everyone's fighting about Jamai Shashthi lunch?"
+    },
+    {
+     "who": "ma",
+     "say": "Oh no.",
+     "mood": "disappointed",
+     "set": {
+      "ma": {
+       "expr": "shock"
+      }
+     },
+     "pause": 1.2
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verse",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "Atharva Veda 12.1.12",
+   "refl": "Atharva Veda 12.1.12 · Bhumi Sukta",
+   "dur": 13,
+   "deva": "माता भूमिः पुत्रो अहं पृथिव्याः",
+   "iast": "mātā bhūmiḥ putro ahaṃ pṛthivyāḥ",
+   "meaning": "The Earth is my mother; I am her child."
+  },
+  {
+   "ref": "Atharva Veda 12.1.12",
+   "refl": "Atharva Veda 12.1.12 · end",
+   "dur": 13,
+   "deva": "पर्जन्यः पिता स उ नः पिपर्तु",
+   "iast": "parjanyaḥ pitā sa u naḥ pipartu",
+   "meaning": "The rain cloud (Parjanya) is my father; may he look after us."
+  },
+  {
+   "ref": "Atharva Veda 12.1.35",
+   "refl": "Atharva Veda 12.1.35 · first half (Ma's)",
+   "dur": 13,
+   "deva": "यत्ते भूमे विखनामि\nक्षिप्रं तदपि रोहतु",
+   "iast": "yat te bhūme vikhanāmi\nkṣipraṃ tad api rohatu",
+   "meaning": "Whatever I dig out of you, O Earth, may it quickly grow back."
+  },
+  {
+   "ref": "Atharva Veda 12.1.35",
+   "refl": "Atharva Veda 12.1.35 · second half",
+   "dur": 13,
+   "deva": "मा ते मर्म विमृग्वरि\nमा ते हृदयमर्पिपम्",
+   "iast": "mā te marma vimṛgvari\nmā te hṛdayam arpipam",
+   "meaning": "O purifier, may I not hurt your vital parts, nor your heart."
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "Fans watch from the stands. Children help clean the house.",
+    "The Earth is our mother, so take only what can grow back."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Plant a seed in a cup. Before you dig, say: may it quickly grow back.",
+    "Count every packet your family throws away in one day.",
+    "Write a five-line fan letter to the Earth: Earth is my mother, I am her child..."
+   ],
+   "dur": 12
+  },
+  {
+   "kind": "text",
+   "kicker": "Sources",
+   "lines": [
+    "Atharva Veda (Shaunaka) 12.1.12, 12.1.35: the Bhumi Sukta, 63 verses. 20 books, about 730 hymns, about 6,000 verses; the Paippalada version survived in Odisha.",
+    "Callbacks: The River Roll Call (S1 Ep 7), Who's Out There? (S1 Ep 8)."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: Family Group Chat Peace Treaty",
+   "sub": "Season 6 · Ep 2",
+   "dur": 6,
+   "music": "fun"
+  }
+ ]
+}

@@ -28,7 +28,7 @@ Captions go in one of four slots inside the text area: `top` 14-27%, `upper_mid`
 
 - **Whisker**: captions sit at about 15-30% (top slot, up to 4 lines); accepted as the series exception.
 - **Science**: the engine (production/science/framework/wos/safezone.py) picks the slot per shot from where every character and head is; very long lines may take 3 lines at 44 px.
-- **Vedas**: follows the rule above; its caption pass re-places lines per shot.
+- **Vedas**: the engine (production/vedas/animation-framework/bbanim/safecap.py) picks the slot per shot from the characters and busy background art, pages long lines 2 at a time, and writes a clean copy with every render.
 
 ## Checking
 

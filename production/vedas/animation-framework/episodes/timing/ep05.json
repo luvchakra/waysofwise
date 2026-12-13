@@ -1,0 +1,21 @@
+{
+ "_doc": "Beat lengths (s) pinned to the published render so its audio lines up; written by production/vedas/tools/align.py",
+ "source_frames": 8987,
+ "beats": {
+  "1.2": 3.7633,
+  "1.3": 5.0833,
+  "1.4": 4.5568,
+  "8.4": 4.5609,
+  "8.5": 6.25,
+  "8.6": 5.9555
+ },
+ "tails": {
+  "2": 0.3221,
+  "3": 0.3814,
+  "4": 0.4138,
+  "5": 0.4333
+ },
+ "cards": {
+  "8": 4.9167
+ }
+}

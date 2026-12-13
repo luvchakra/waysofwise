@@ -1,0 +1,961 @@
+{
+ "id": "s5e07",
+ "title": "The Cow Prize Debate",
+ "shots": [
+  {
+   "bg": "s5e07_quizhall",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.06,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 1.0,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby. Season 5: The Action Manual",
+     "tts": "Baba and Baby. Season 5: The Action Manual",
+     "mood": "neutral",
+     "sfx": "twinkle",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "Episode 7: The Cow Prize Debate",
+     "tts": "Episode seven: The Cow Prize Debate.",
+     "mood": "wonder",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "s5e07_quizhall",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.48
+    ],
+    [
+     1.04,
+     0.5,
+     0.5
+    ]
+   ],
+   "cast": {
+    "rohan": {
+     "x": 0.2,
+     "s": 0.82,
+     "expr": "surprised"
+    },
+    "baby": {
+     "x": 0.5,
+     "s": 0.86,
+     "expr": "surprised",
+     "y": 0.97
+    },
+    "rhea": {
+     "x": 0.8,
+     "s": 0.82,
+     "expr": "surprised"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "The trophy stood on a table at the front of the school hall. And it was ridiculous.",
+     "tts": "[tease]The trophy stood on a table at the front of the school hall. [laugh]And it was ridiculous.",
+     "sfx": "twinkle",
+     "pause": 0.8
+    },
+    {
+     "who": "rohan",
+     "say": "We need that.",
+     "mood": "sure",
+     "set": {
+      "rohan": {
+       "expr": "grin"
+      }
+     }
+    },
+    {
+     "who": "rhea",
+     "say": "We need that.",
+     "mood": "sure",
+     "set": {
+      "rhea": {
+       "expr": "grin"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Bro, it's taller than me. That trophy has main character energy.",
+     "tts": "[surprised]Bro, it's taller than me. [tease]That trophy has main character energy.",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s5e07_quizhall",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "rohan": {
+     "x": 0.22,
+     "s": 0.82,
+     "expr": "neutral"
+    },
+    "baby": {
+     "x": 0.42,
+     "s": 0.82,
+     "expr": "think",
+     "y": 0.98
+    },
+    "maitra": {
+     "x": 0.76,
+     "s": 0.95,
+     "expr": "smug",
+     "prop": "book"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Then they saw the next table. The biggest Maitra Mansion boy, from the tug of war. Class 8.",
+     "mood": "mystery",
+     "sfx": "sting"
+    },
+    {
+     "who": "maitra",
+     "say": "Class 5? Cute. Good luck, kids.",
+     "tts": "[tease]Class five? Cute. [smug]Good luck, kids.",
+     "set": {
+      "maitra": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "rohan",
+     "say": "Oh no. He knows everything.",
+     "tts": "[small]Oh no. [disappointed]He knows everything.",
+     "set": {
+      "rohan": {
+       "expr": "scared"
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "On Friday, the final would be just two teams. Baby's three... and the Maitra boy's three.",
+     "mood": "mystery",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "rooftop_eve",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "scared",
+     "prop": "s5e07_cards"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "On Thursday evening, Baby sat on the roof with her flash cards, muttering capital cities.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Baba, what if he buzzes first every single time?",
+     "tts": "[whine]Baba, what if he buzzes first every single time?"
+    },
+    {
+     "who": "baba",
+     "say": "Do you remember Yajnavalkya?",
+     "mood": "warm",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Partridge guy. The Sun taught him a fresh Veda, as a horse.",
+     "tts": "[sure]Partridge guy. [proud]The Sun taught him a fresh Veda, as a horse.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Years later, the Brihadaranyaka Upanishad tells of the biggest quiz in the whole Veda. And the prize was better than a trophy.",
+     "tts": "[mystery]Years later, the Brihadaranyaka Upanishad tells of the biggest quiz in the whole Veda. [tease]And the prize was better than a trophy."
+    },
+    {
+     "who": "baby",
+     "say": "Better than that trophy?",
+     "mood": "surprised",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     },
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s5e07_cows",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.45
+    ],
+    [
+     1.08,
+     0.5,
+     0.52
+    ]
+   ],
+   "beats": [
+    {
+     "who": "baba",
+     "say": "King Janaka of Videha held a great sacrifice. He brought in a thousand cows, and tied gold to the horns of every single one.",
+     "mood": "wonder",
+     "sfx": "gong",
+     "pause": 0.8
+    },
+    {
+     "who": "baby",
+     "say": "A thousand cows with gold horns? That's not a prize. That's a flex.",
+     "tts": "[surprised]A thousand cows with gold horns? [tease]That's not a prize. That's a flex."
+    },
+    {
+     "who": "baba",
+     "say": "Then Janaka said: whoever among you is the wisest, let him drive these cows home.",
+     "mood": "mystery",
+     "pause": 0.8
+    },
+    {
+     "who": "baba",
+     "say": "Nobody moved. Then Yajnavalkya turned to his student, very calmly, and said: My dear Samashravas, drive them home.",
+     "tts": "[mystery]Nobody moved. [tease]Then Yajnavalkya turned to his student, very calmly, and said: [sure]My dear Samashravas, drive them home.",
+     "sfx": "pop",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "rooftop_eve",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.27,
+     "s": 0.9,
+     "expr": "surprised",
+     "prop": "s5e07_cards"
+    },
+    "baba": {
+     "x": 0.75,
+     "s": 0.95,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "He just took them?!",
+     "mood": "shocked",
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     },
+     "hop": true
+    },
+    {
+     "who": "baba",
+     "say": "The other sages were furious. And Yajnavalkya said: I bow to the wisest. I just want the cows.",
+     "tts": "[sure]The other sages were furious. [warm]And Yajnavalkya said: [tease]I bow to the wisest. I just want the cows.",
+     "set": {
+      "baba": {
+       "expr": "grin"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "He said I just want the cows?! Bro is so honest. No cap.",
+     "tts": "[laugh]He said I just want the cows?! [tease]Bro is so honest. No cap.",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "sfx": "boing"
+    },
+    {
+     "who": "baba",
+     "say": "Then the questions began. And he answered them all.",
+     "mood": "mystery",
+     "pause": 0.8
+    },
+    {
+     "who": "ma",
+     "say": "Did he get to Gargi yet?",
+     "mood": "tease",
+     "set": {
+      "ma": {
+       "x": 0.52,
+       "s": 0.9,
+       "expr": "smile",
+       "prop": "tea",
+       "y": 0.88,
+       "z": -1,
+       "enter": true
+      }
+     },
+     "sfx": "pop"
+    },
+    {
+     "who": "baby",
+     "say": "Who's Gargi?",
+     "mood": "curious",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "Gargi Vachaknavi. My favourite person in the whole Upanishad. She asked the hardest questions of all.",
+     "tts": "[excited]Gargi Vachaknavi. [warm]My favourite person in the whole Upanishad. [proud]She asked the hardest questions of all.",
+     "set": {
+      "ma": {
+       "expr": "happy"
+      }
+     },
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s5e07_woven",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.45
+    ],
+    [
+     1.08,
+     0.5,
+     0.52
+    ]
+   ],
+   "beats": [
+    {
+     "who": "ma",
+     "say": "She said: Yajnavalkya, everything in this world is woven on water, like threads in a cloth. So what is water woven on?",
+     "mood": "mystery",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "ma",
+     "say": "He said: on air. And air? On the sky. And the sky? On and on, higher and higher. Every answer, she asked what that was woven on.",
+     "tts": "[mystery]He said: on air. [curious]And air? [mystery]On the sky. [curious]And the sky? [wonder]On and on, higher and higher. Every answer, she asked what that was woven on.",
+     "pause": 0.6
+    },
+    {
+     "who": "ma",
+     "say": "Until Yajnavalkya said: Gargi, don't ask too much, or your head will fall off!",
+     "tts": "[mystery]Until Yajnavalkya said: [surprised]Gargi, don't ask too much, or your head will fall off!",
+     "sfx": "sting"
+    },
+    {
+     "who": "baby",
+     "say": "Her HEAD?!",
+     "tts": "[shocked]Her head?!",
+     "sfx": "boing"
+    },
+    {
+     "who": "ma",
+     "say": "It means she'd gone past where words can go. So Gargi sat down. But that's not the end.",
+     "tts": "[laugh]It means she'd gone past where words can go. [warm]So Gargi sat down. [tease]But that's not the end.",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s5e07_arrows",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.45
+    ],
+    [
+     1.08,
+     0.5,
+     0.52
+    ]
+   ],
+   "beats": [
+    {
+     "who": "ma",
+     "say": "She came back, with two questions.",
+     "tts": "[proud]She came back, [sure]with two questions."
+    },
+    {
+     "who": "ma",
+     "say": "And she said: like a warrior who strings his bow and takes two sharp arrows, I come at you with two questions.",
+     "mood": "mystery",
+     "sfx": "whoosh",
+     "pause": 0.6
+    },
+    {
+     "who": "baby",
+     "say": "Two arrows. She's so cool.",
+     "tts": "[wonder]Two arrows. [excited]She's so cool."
+    },
+    {
+     "who": "baba",
+     "say": "And this time, Yajnavalkya gave his biggest answer. The Imperishable. Something that never breaks and never ends.",
+     "mood": "mystery",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "baba",
+     "say": "Under the command of this Imperishable, Gargi, the sun and the moon stand in their places.",
+     "mood": "wonder",
+     "pause": 1.0
+    },
+    {
+     "who": "ma",
+     "say": "Then Gargi told the sages: bow to him. None of you will ever beat him.",
+     "mood": "warm",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "rooftop_eve",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.27,
+     "s": 0.9,
+     "expr": "happy"
+    },
+    "baba": {
+     "x": 0.75,
+     "s": 0.95,
+     "expr": "smile"
+    },
+    "ma": {
+     "x": 0.52,
+     "s": 0.9,
+     "expr": "smile",
+     "prop": "tea",
+     "y": 0.88,
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "ma",
+     "say": "She didn't win the cows. But three thousand years later, everyone remembers her questions.",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "expr": "soft"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "Your Grandpa taught me this verse when I was your age. I made a poster of Gargi.",
+     "tts": "[warm]Your Grandpa taught me this verse when I was your age. [laugh]I made a poster of Gargi."
+    },
+    {
+     "who": "baby",
+     "say": "Like my Women Seers poster!",
+     "mood": "excited",
+     "set": {
+      "baby": {
+       "expr": "happy"
+      }
+     },
+     "hop": true,
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s5e07_quizfinal",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.92,
+     "expr": "think"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "The final was close. Rhea got the rivers. Rohan got the cricket. Baby got the planets.",
+     "mood": "excited",
+     "sfx": "pop"
+    },
+    {
+     "who": "narr",
+     "say": "After the last round, the score was 48 to 46.",
+     "tts": "[mystery]After the last round, the score was forty-eight to forty-six.",
+     "pause": 0.6
+    },
+    {
+     "who": "narr",
+     "say": "To the Maitra boy's team.",
+     "mood": "disappointed",
+     "set": {
+      "baby": {
+       "expr": "sad"
+      }
+     },
+     "sfx": "powerdown",
+     "pause": 0.8
+    },
+    {
+     "who": "maitra",
+     "say": "Yes!",
+     "mood": "excited",
+     "set": {
+      "maitra": {
+       "x": 0.72,
+       "s": 0.95,
+       "expr": "laugh",
+       "prop": "s5e07_trophy",
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "Baby smiled. But it was a small smile.",
+     "mood": "sad",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s5e07_quizfinal",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "mrssen": {
+     "x": 0.72,
+     "s": 0.95,
+     "expr": "smile",
+     "prop": "book"
+    }
+   },
+   "beats": [
+    {
+     "who": "mrssen",
+     "say": "Before we finish. Any questions from the teams? For me?",
+     "tts": "[warm]Before we finish. [tease]Any questions from the teams? For me?",
+     "sfx": "pop"
+    },
+    {
+     "who": "narr",
+     "say": "Silence. Then Baby put her hand up.",
+     "mood": "mystery",
+     "set": {
+      "baby": {
+       "x": 0.29,
+       "s": 0.92,
+       "expr": "think",
+       "enter": true
+      }
+     },
+     "pause": 0.6
+    },
+    {
+     "who": "baby",
+     "say": "Ma'am. The trophy is brass. Brass is copper. Copper is atoms. Atoms are tiny particles. What are those made of? Where does it stop?",
+     "tts": "[curious]Ma'am. The trophy is brass. Brass is copper. Copper is atoms. Atoms are tiny particles. [wonder]What are those made of? [curious]Where does it stop?"
+    },
+    {
+     "who": "narr",
+     "say": "The hall went quiet. Then Mrs Sen laughed.",
+     "tts": "[mystery]The hall went quiet. [laugh]Then Mrs Sen laughed.",
+     "set": {
+      "mrssen": {
+       "expr": "laugh"
+      }
+     },
+     "pause": 0.6
+    },
+    {
+     "who": "mrssen",
+     "say": "I don't know. Nobody knows yet. That is the best question of the day. Special prize!",
+     "tts": "[laugh]I don't know. [wonder]Nobody knows yet. [proud]That is the best question of the day. [warm]Special prize!",
+     "set": {
+      "mrssen": {
+       "expr": "happy"
+      },
+      "baby": {
+       "expr": "surprised"
+      }
+     },
+     "sfx": "twinkle",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s5e07_quizfinal",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.92,
+     "expr": "happy",
+     "prop": "book"
+    }
+   },
+   "beats": [
+    {
+     "who": "maitra",
+     "say": "Okay. That was a good question. What's the answer?",
+     "tts": "[small]Okay. That was a good question. [curious]What's the answer?",
+     "set": {
+      "maitra": {
+       "x": 0.72,
+       "s": 0.95,
+       "expr": "think",
+       "prop": "s5e07_trophy",
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Nobody knows. That's the cool part.",
+     "tts": "[sure]Nobody knows. [proud]That's the cool part.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "maitra",
+     "say": "Can you send it to me? The question?",
+     "mood": "curious",
+     "set": {
+      "maitra": {
+       "expr": "smile"
+      }
+     },
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "bedroom",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "smile",
+     "prop": "notebook"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "That night, Baby opened the fat notebook called The Action Manual, and wrote.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Rule 7. Ask the brave question. Even if your head nearly falls off. Gargi.",
+     "tts": "[proud]Rule seven. [sure]Ask the brave question. [tease]Even if your head nearly falls off. [warm]Gargi.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "pause": 1.0
+    },
+    {
+     "who": "narr",
+     "say": "Far away over the Hooghly, the sky rumbled.",
+     "mood": "mystery",
+     "sfx": "gong",
+     "fx": {
+      "dark": 0.35
+     },
+     "pause": 0.6
+    },
+    {
+     "who": "baby",
+     "say": "Baba? Was that thunder? In March?",
+     "mood": "surprised",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "That is someone trying to say something.",
+     "mood": "mystery",
+     "set": {
+      "baba": {
+       "x": 0.73,
+       "s": 1.0,
+       "expr": "smile",
+       "enter": true
+      }
+     },
+     "pause": 1.4
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verse",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "BU 3.1.1",
+   "refl": "Brihadaranyaka Upanishad 3.1.1 · Janaka's prize",
+   "dur": 12,
+   "deva": "दश दश पादा एकैकस्याः\nशृङ्गयोराबद्धा बभूवुः",
+   "iast": "daśa daśa pādā ekaikasyāḥ\nśṛṅgayor ābaddhā babhūvuḥ",
+   "meaning": "Ten pieces of gold were tied to the horns of each of the thousand cows."
+  },
+  {
+   "ref": "BU 3.1.2",
+   "refl": "Brihadaranyaka Upanishad 3.1.2 · Janaka",
+   "dur": 12,
+   "deva": "यो वो ब्रह्मिष्ठः\nस एता गा उदजताम्",
+   "iast": "yo vo brahmiṣṭhaḥ\nsa etā gā udajatām",
+   "meaning": "Whoever among you is the wisest, let him drive these cows away."
+  },
+  {
+   "ref": "BU 3.1.2",
+   "refl": "Brihadaranyaka Upanishad 3.1.2 · Yajnavalkya",
+   "dur": 12,
+   "deva": "नमो वयं ब्रह्मिष्ठाय कुर्मः\nगोकामा एव वयं स्मः",
+   "iast": "namo vayaṃ brahmiṣṭhāya kurmaḥ\ngokāmā eva vayaṃ smaḥ",
+   "meaning": "We bow to the wisest. We just want the cows!"
+  },
+  {
+   "ref": "BU 3.6.1",
+   "refl": "Brihadaranyaka Upanishad 3.6.1 · Gargi asks",
+   "dur": 12,
+   "deva": "यदिदं सर्वमप्स्वोतं\nच प्रोतं च",
+   "iast": "yad idaṃ sarvam apsv otaṃ\nca protaṃ ca",
+   "meaning": "All this is woven on water, like warp and weft..."
+  },
+  {
+   "ref": "BU 3.6.1",
+   "refl": "Brihadaranyaka Upanishad 3.6.1 · Gargi asks",
+   "dur": 12,
+   "deva": "कस्मिन्नु खल्वाप\nओताश्च प्रोताश्चेति",
+   "iast": "kasmin nu khalv āpa\notāś ca protāś ceti",
+   "meaning": "...so what, then, is water woven on?"
+  },
+  {
+   "ref": "BU 3.6.1",
+   "refl": "Brihadaranyaka Upanishad 3.6.1 · Yajnavalkya",
+   "dur": 12,
+   "deva": "गार्गि माऽतिप्राक्षीः\nमा ते मूर्धा व्यपप्तत्",
+   "iast": "gārgi mātiprākṣīḥ\nmā te mūrdhā vyapaptat",
+   "meaning": "Gargi, don't ask too much, or your head will fall off!"
+  },
+  {
+   "ref": "BU 3.8.9",
+   "refl": "Brihadaranyaka Upanishad 3.8.9 · the Imperishable",
+   "dur": 13,
+   "deva": "एतस्य वा अक्षरस्य प्रशासने गार्गि\nसूर्याचन्द्रमसौ विधृतौ तिष्ठतः",
+   "iast": "etasya vā akṣarasya praśāsane gārgi\nsūryācandramasau vidhṛtau tiṣṭhataḥ",
+   "meaning": "Under the command of this Imperishable, Gargi, the sun and the moon stand in their places."
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "Gargi didn't win the cows, but her questions are remembered three thousand years later.",
+    "A brave question can be worth more than a trophy."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Pick a spoon or a mango. Ask \"what is it made of?\" again and again, like Gargi.",
+    "At dinner, everyone asks one question nobody can answer. Vote for the best.",
+    "Draw Gargi with two arrows shaped like question marks."
+   ],
+   "dur": 12
+  },
+  {
+   "kind": "text",
+   "kicker": "Sources",
+   "lines": [
+    "Brihadaranyaka Upanishad 3.1.1-2, 3.6.1, 3.8.2, 3.8.9 (3.8.12 paraphrase); White Yajur Veda. Translations: Madhavananda; Krishnananda.",
+    "Callbacks: The Partridge Problem (S5 Ep 1), Girls Who Wrote the Veda (S3 Ep 6), the tug of war (S3 Ep 3)."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: Da Da Da",
+   "sub": "Season 5 · Ep 8",
+   "dur": 6,
+   "music": "fun"
+  }
+ ]
+}

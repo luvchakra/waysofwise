@@ -1,0 +1,731 @@
+{
+ "id": "ep07",
+ "title": "The River Roll Call",
+ "shots": [
+  {
+   "bg": "ferry",
+   "music": "mystic",
+   "cam": [
+    [
+     1.2,
+     0.5,
+     0.4
+    ],
+    [
+     1.05,
+     0.5,
+     0.45
+    ]
+   ],
+   "lead": 1.0,
+   "cap_y": 300,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby",
+     "sfx": "twinkle",
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Episode 7: The River Roll Call",
+     "pause": 1.2,
+     "mood": "wonder"
+    }
+   ]
+  },
+  {
+   "bg": "ferry",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.05,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.28,
+     "s": 0.95,
+     "expr": "sleepy"
+    },
+    "baba": {
+     "x": 0.72,
+     "s": 1.0,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Saturday afternoon. The ferry from Babughat, on the Hooghly.",
+     "sfx": "whoosh",
+     "pause": 0.6,
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Geography homework. Name ten rivers of India.",
+     "set": {
+      "baby": {
+       "expr": "sad"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Baba, this is so boring. It's giving Wikipedia.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "tts": "[disappointed]Baba, this is so boring. [neutral]It's giving Wikipedia."
+    },
+    {
+     "who": "narr",
+     "say": "The ferry horn blew. Howrah Bridge hung across the sky like a giant steel hanger.",
+     "sfx": "powerup",
+     "pause": 0.8,
+     "tts": "[neutral]The ferry horn blew. [wonder]Howrah Bridge hung across the sky like a giant steel hanger."
+    },
+    {
+     "who": "baba",
+     "say": "What if I gave you ten rivers from a list that is three thousand years old?",
+     "set": {
+      "baba": {
+       "expr": "smug"
+      }
+     },
+     "mood": "curious"
+    },
+    {
+     "who": "baby",
+     "say": "Three thousand years? Did they even have rivers back then?",
+     "set": {
+      "baby": {
+       "expr": "confused"
+      }
+     },
+     "mood": "curious"
+    },
+    {
+     "who": "baba",
+     "say": "Baby.",
+     "set": {
+      "baba": {
+       "expr": "think"
+      }
+     },
+     "pause": 0.6,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Joke. Obviously. Rivers are, like, the OGs.",
+     "tts": "Joke. Obviously. Rivers are, like, the O Gees.",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "sfx": "boing",
+     "pause": 0.8,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "ferry",
+   "music": "mystic",
+   "cam": [
+    [
+     1.05,
+     0.5,
+     0.62
+    ],
+    [
+     1.12,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.28,
+     "s": 0.95,
+     "expr": "neutral"
+    },
+    "baba": {
+     "x": 0.72,
+     "s": 1.0,
+     "expr": "soft"
+    }
+   },
+   "beats": [
+    {
+     "who": "baba",
+     "say": "Rig Veda, Book 10, Hymn 75. The Hymn in Praise of Rivers.",
+     "tts": "Rig Veda, book ten, hymn seventy five. The hymn in praise of rivers.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baba",
+     "say": "In verse 5, the poet takes a roll call. Like your class teacher taking attendance.",
+     "tts": "[mystery]In verse five, the poet takes a roll call. [warm]Like your class teacher taking attendance.",
+     "pause": 0.8
+    },
+    {
+     "who": "baba",
+     "say": "O Ganga, Yamuna, Sarasvati, Shutudri, Parushni...",
+     "sfx": "gong",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "pause": 0.4,
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "Asikni, Marudvridha, Vitasta, Arjikiya, Sushoma...",
+     "pause": 0.4,
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "Hear my song!",
+     "pause": 1.2,
+     "mood": "excited"
+    },
+    {
+     "who": "baby",
+     "say": "Wait. GANGA? Ganga is in the Rig Veda?",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     },
+     "hop": true,
+     "sfx": "pop",
+     "tts": "[surprised]Wait. [curious]GANGA? Ganga is in the Rig Veda?"
+    },
+    {
+     "who": "baba",
+     "say": "Present, ma'am. First name on the list.",
+     "set": {
+      "baba": {
+       "expr": "grin"
+      }
+     },
+     "pause": 0.8,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "ferry",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.6
+    ],
+    [
+     1.06,
+     0.5,
+     0.6
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.28,
+     "s": 0.95,
+     "expr": "think"
+    },
+    "baba": {
+     "x": 0.72,
+     "s": 1.0,
+     "expr": "soft"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baby looked over the side at the brown water rushing past.",
+     "pause": 0.8,
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Baba. Is this... Ganga?",
+     "tts": "[neutral]Baba. [small]Is this... [curious]Ganga?"
+    },
+    {
+     "who": "baba",
+     "say": "The Hooghly is a branch of the Ganga. So yes.",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "You are floating on a river that a poet took attendance for, three thousand years ago.",
+     "pause": 0.8,
+     "mood": "wonder"
+    },
+    {
+     "who": "baby",
+     "say": "That's actually insane. That's main character water.",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "sfx": "twinkle",
+     "pause": 1.0,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "ferry",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.08,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.3,
+     "s": 0.98,
+     "expr": "grin",
+     "prop": "phone_map"
+    },
+    "baba": {
+     "x": 0.74,
+     "s": 1.0,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Okay. I'm going to find all ten. Speedrun.",
+     "sfx": "powerup",
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Ganga, found. Yamuna, Delhi, found.",
+     "sfx": "pop",
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Shutudri... what is Shutudri?",
+     "set": {
+      "baby": {
+       "expr": "confused"
+      }
+     },
+     "tts": "[small]Shutudri... [surprised]what is Shutudri?"
+    },
+    {
+     "who": "baba",
+     "say": "Today we call it the Sutlej.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Sutlej, Punjab, found. Parushni?",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "sfx": "pop",
+     "tts": "[neutral]Sutlej, Punjab, found. [curious]Parushni?"
+    },
+    {
+     "who": "baba",
+     "say": "The Ravi.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Asikni?",
+     "mood": "curious"
+    },
+    {
+     "who": "baba",
+     "say": "The Chenab. And Vitasta is the Jhelum.",
+     "pause": 1.0,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "rivermap",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.1,
+     0.5,
+     0.5
+    ]
+   ],
+   "cap_y": 190,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baby zoomed out on the map. Then she gasped.",
+     "sfx": "whoosh",
+     "pause": 0.6,
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "BABA. The list goes in order!",
+     "tts": "Baba! The list goes in order!",
+     "sfx": "pop",
+     "mood": "excited"
+    },
+    {
+     "who": "baby",
+     "say": "Ganga in the east, then Yamuna, then the Punjab rivers, then further west.",
+     "tts": "Ganga in the east, then Yamuna, then the Punjab rivers, then further west.",
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "The poet is basically scrolling the map from right to left!",
+     "pause": 0.6,
+     "mood": "excited"
+    },
+    {
+     "who": "baba",
+     "say": "You just noticed what scholars write whole books about.",
+     "pause": 0.4,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "I'm literally a scholar.",
+     "pause": 1.0,
+     "mood": "neutral"
+    }
+   ],
+   "cap_box": true
+  },
+  {
+   "bg": "rivermap",
+   "music": "mystic",
+   "cam": [
+    [
+     1.1,
+     0.5,
+     0.5
+    ],
+    [
+     1.2,
+     0.5,
+     0.52
+    ]
+   ],
+   "cap_y": 190,
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Okay. Now Sarasvati. Wait. There's no Sarasvati River on the map.",
+     "tts": "[neutral]Okay. Now Sarasvati. [surprised]Wait. [wonder]There's no Sarasvati River on the map."
+    },
+    {
+     "who": "baby",
+     "say": "Where did she go?",
+     "pause": 0.6,
+     "mood": "curious"
+    },
+    {
+     "who": "baba",
+     "say": "Ah. Now you've found the mystery.",
+     "sfx": "gong",
+     "pause": 0.6,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "A MYSTERY?",
+     "tts": "A mystery?",
+     "sfx": "pop",
+     "mood": "curious"
+    },
+    {
+     "who": "baba",
+     "say": "In the Rig Veda, Sarasvati is a great river. Today, there's no big river by that name.",
+     "mood": "wonder"
+    },
+    {
+     "who": "baba",
+     "say": "Many scientists think it dried up long ago. Its old bed may be the Ghaggar-Hakra, in Haryana and Rajasthan.",
+     "tts": "Many scientists think it dried up long ago. Its old bed may be the Ghaggar-Hakra, in Haryana and Rajasthan.",
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "Satellites have even spotted traces of old river channels there.",
+     "pause": 0.8,
+     "mood": "wonder"
+    },
+    {
+     "who": "baby",
+     "say": "A river that's only left in a poem. That's so sad. And so cool.",
+     "pause": 1.2,
+     "tts": "[wonder]A river that's only left in a poem. [disappointed]That's so sad. [neutral]And so cool."
+    }
+   ],
+   "cap_box": true
+  },
+  {
+   "bg": "ferry",
+   "music": "mystic",
+   "cam": [
+    [
+     1.06,
+     0.5,
+     0.6
+    ],
+    [
+     1.0,
+     0.5,
+     0.6
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.28,
+     "s": 0.95,
+     "expr": "sad"
+    },
+    "baba": {
+     "x": 0.72,
+     "s": 1.0,
+     "expr": "soft"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "A plastic bottle floated past. Then a polythene bag. Then a garland of dead flowers wrapped in plastic.",
+     "pause": 1.0,
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "If Sarasvati could disappear... could Ganga?",
+     "pause": 1.0,
+     "tts": "[small]If Sarasvati could disappear... [curious]could Ganga?"
+    },
+    {
+     "who": "baba",
+     "say": "Rivers can get sick, Baby. They can get tired.",
+     "pause": 0.6,
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "The poet didn't just list the rivers. He sang to them. He asked them to hear his song.",
+     "tts": "[mystery]The poet didn't just list the rivers. He sang to them. [warm]He asked them to hear his song."
+    },
+    {
+     "who": "baba",
+     "say": "People who sing to a river don't throw bottles into it.",
+     "pause": 1.2,
+     "mood": "wonder"
+    },
+    {
+     "who": "narr",
+     "say": "Baby looked at the bottle. Then she opened her notes app and typed fast.",
+     "set": {
+      "baby": {
+       "expr": "think",
+       "prop": "phone_map"
+      }
+     },
+     "pause": 1.0,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "school",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.06,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 1.05,
+     "expr": "smug",
+     "prop": "book"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "On Monday, her homework had a twist.",
+     "sfx": "whoosh",
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Ten rivers on a map. Old names and new names. A dotted red line where Sarasvati used to be, marked MISSING.",
+     "pause": 0.6,
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "A poet sang to these rivers three thousand years ago.",
+     "set": {
+      "baby": {
+       "expr": "soft"
+      }
+     },
+     "mood": "wonder"
+    },
+    {
+     "who": "baby",
+     "say": "Let's not be the generation that makes them disappear.",
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Don't throw stuff in the Ganga. It's literally in the Vedas, bro.",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "sfx": "boing",
+     "pause": 0.8,
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Ms. Sen gave her an A plus. And a sticker. And, for the first time ever, a comment.",
+     "tts": "Miss Sen gave her an A plus. And a sticker. And, for the first time ever, a comment.",
+     "sfx": "twinkle",
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Exploratory. I like it.",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "hop": true,
+     "sfx": "pop",
+     "pause": 1.2,
+     "mood": "neutral"
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verse",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "RV 10.75.5",
+   "refl": "Rig Veda · Mandala 10 · Sukta 75 · Rik 5 (first half)",
+   "dur": 13,
+   "deva": "इमं मे गङ्गे यमुने सरस्वति\nशुतुद्रि स्तोमं सचता परुष्ण्या",
+   "iast": "imaṃ me gaṅge yamune sarasvati\nśutudri stomaṃ sacatā paruṣṇy ā",
+   "meaning": "O Ganga, Yamuna, Sarasvati, Shutudri (Sutlej), with Parushni (Ravi): accept this song of mine."
+  },
+  {
+   "ref": "RV 10.75.5",
+   "refl": "Rig Veda · Mandala 10 · Sukta 75 · Rik 5 (second half)",
+   "dur": 13,
+   "deva": "असिक्न्या मरुद्वृधे वितस्तया\nआर्जीकीये शृणुह्या सुषोमया",
+   "iast": "asiknyā marudvṛdhe vitastayā\nārjīkīye śṛṇuhy ā suṣomayā",
+   "meaning": "O Marudvridha, with Asikni (Chenab) and Vitasta (Jhelum); O Arjikiya, with Sushoma: listen!"
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "The poets sang to their rivers.",
+    "People who sing to a river don't throw bottles in it."
+   ],
+   "dur": 7
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Map quest: find the rivers of RV 10.75.5 on a map. Do they go from east to west?",
+    "Missing river: look up the Ghaggar-Hakra. Where might the Sarasvati have flowed?",
+    "River check: at a river or pond, count the plastic you see. What could your family do?"
+   ],
+   "dur": 12
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: Who's Out There?",
+   "sub": "Hear my song!",
+   "dur": 5,
+   "music": "fun"
+  }
+ ]
+}
