@@ -20,6 +20,12 @@ button.ghost{background:transparent;color:var(--ink);border:1.5px solid #5a4558}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .msg{min-height:1.5em}.msg.err{color:#ff9aa8}
 a.btn{display:inline-block;font:700 15px Inter,sans-serif;padding:11px 18px;border-radius:99px;background:var(--acc);color:#2b1a1e;text-decoration:none}
+.mute{color:var(--mute)}
+.prof{display:flex;gap:14px;align-items:center;margin-bottom:14px}.prof b{font-size:20px}
+.av{flex:none;width:56px;height:56px;border-radius:50%;background:var(--acc);color:#2b1a1e;display:grid;place-items:center;font:700 24px Inter,sans-serif}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:0 0 16px}
+.stats div{background:#1d1420;border-radius:12px;padding:10px 12px}.stats dt{font-size:13px;color:var(--mute)}.stats dd{margin:0;font-weight:700;font-size:18px}
+a.btn.adm{background:#6fbdb5}
 .pill{display:inline-block;padding:3px 10px;border-radius:99px;background:#3e2d40;font-size:14px;font-weight:600}
 .pill.on{background:#2f6b45}
 [hidden]{display:none!important}
@@ -38,11 +44,14 @@ a.btn{display:inline-block;font:700 15px Inter,sans-serif;padding:11px 18px;bord
   <p class="msg" id="msg" role="status"></p>
  </section>
  <section class="card" id="in" hidden>
-  <p>Signed in as <b id="who"></b></p>
+  <div class="prof"><span class="av" id="av" aria-hidden="true"></span><div><b id="pname"></b><br><span class="mute" id="who"></span></div></div>
+  <dl class="stats"><div><dt>Member since</dt><dd id="joined">–</dd></div><div><dt>Episodes watched</dt><dd id="watched">–</dd></div><div><dt>Finished</dt><dd id="finished">–</dd></div><div><dt>Minutes watched</dt><dd id="minutes">–</dd></div><div><dt>Episodes shared</dt><dd id="shared">–</dd></div></dl>
+  <form id="nf"><input id="dn" maxlength="40" placeholder="Your name" aria-label="Your name" autocomplete="name"><button class="ghost">Save name</button></form>
+  <p class="msg" id="nmsg" role="status">Only you see your name and details. Episodes you share always come from The Ways of the Wise.</p>
   <p>Membership: <span class="pill" id="mem"></span></p>
   <p id="memnote"></p>
   <p><a class="btn" href="library.html">Open your library</a> <span style="color:var(--mute)">history, resume points, shared with you</span></p>
-  <p id="adm" hidden><a href="admin.html">Open paywall settings</a></p>
+  <p id="adm" hidden><a class="btn adm" href="admin.html">Admin portal</a> <span class="mute">paywall settings for every episode</span></p>
   <button class="ghost" id="out-b">Sign out</button>
  </section>
 </main>
@@ -55,6 +64,7 @@ async function show(){
  $('out').hidden = !!a.signed_in; $('in').hidden = !a.signed_in;
  if (!a.signed_in) return;
  $('who').textContent = a.email || '';
+ profile(a.email || '');
  const m = a.is_member; $('mem').textContent = a.is_admin ? 'Admin (all episodes open)' : m ? 'Active' : 'Not a member yet';
  $('mem').className = 'pill' + (m ? ' on' : '');
  $('memnote').textContent = m ? (a.member_until ? 'Open until ' + new Date(a.member_until).toLocaleDateString() + '.' : '') : 'Memberships open soon. Free episodes play for everyone.';
@@ -63,6 +73,23 @@ async function show(){
  const P = window.WOTW_PROG;
  if (P){ P.flush(); P.claim(); }
 }
+/* the viewer's own profile: only they see it (my_profile() returns nothing about anyone else) */
+function paintName(name, email){ $('pname').textContent = name || 'Add your name'; $('av').textContent = ((name || email || '?').trim()[0] || '?').toUpperCase(); }
+async function profile(email){
+ paintName('', email);
+ const P = window.WOTW_PROG; if (!P) return;
+ try {
+  const p = await P.rpc('my_profile'); if (!p) return;
+  paintName(p.display_name, email); $('dn').value = p.display_name || '';
+  if (p.joined) $('joined').textContent = new Date(p.joined).toLocaleDateString(undefined, {month: 'short', year: 'numeric'});
+  for (const k of ['watched', 'finished', 'minutes', 'shared']) $(k).textContent = p[k] ?? 0;
+ } catch(e){}
+}
+$('nf').addEventListener('submit', async ev => {
+ ev.preventDefault(); const n = $('nmsg');
+ try { const v = await window.WOTW_PROG.rpc('set_display_name', {name: $('dn').value}); paintName(v, $('who').textContent); n.className = 'msg'; n.textContent = v ? 'Saved.' : 'Name removed.'; }
+ catch(e){ n.className = 'msg err'; n.textContent = 'Could not save your name. Try again.'; }
+});
 $('f').addEventListener('submit', async ev => {
  ev.preventDefault(); msg('Sending…');
  try { await A.signIn($('email').value.trim()); msg('Check your email and tap the link. It brings you back here signed in.'); }

@@ -136,7 +136,7 @@ async function load(){
   await P.flush(); await P.claim();
   const lib = await P.rpc('my_library');
   const a = lib && lib.account || {};
-  $('who').textContent = a.email ? 'Signed in as ' + a.email : '';
+  $('who').textContent = a.email ? 'Signed in as ' + (a.display_name || a.email) : '';
   paint(lib);
  } catch(e){
   if (e.status === 401){ signed = false; $('cta').hidden = false; $('who').textContent = 'On this browser only.'; paint(null); }
