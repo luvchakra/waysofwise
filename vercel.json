@@ -2,6 +2,19 @@
   "regions": [
     "bom1"
   ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "waysofwise.vercel.app"
+        }
+      ],
+      "destination": "https://waysofwise.com/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/e/:id",
