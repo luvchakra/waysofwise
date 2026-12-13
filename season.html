@@ -152,7 +152,7 @@ body.fs.calm,body.fs.calm .tap{cursor:none}
 a.act{text-decoration:none;pointer-events:auto;flex:none}
 .top .act{width:44px;height:44px}
 header.top .bk{transition:opacity .3s,visibility .3s}
-body.vplay header.top .bk{opacity:0;visibility:hidden;pointer-events:none}
+/* back arrow always shows, also while a video plays (on a PC there is no swipe back) */
 </style>
 <script src="config.js"></script>
 <script src="auth.js"></script>
@@ -479,6 +479,8 @@ feed.addEventListener('click', ev => {
 document.addEventListener('keydown', ev => {
  if (document.getElementById('sheet').classList.contains('on')) return;
  if (drawer.classList.contains('on')){ if (ev.key === 'Escape') drawer.classList.remove('on'); return; }
+ if (ev.target.closest('input,textarea,select,[contenteditable]')) return;
+ if ((ev.key === 'Escape' || ev.key === 'Backspace') && !document.fullscreenElement && !document.body.classList.contains('fs')){ ev.preventDefault(); location.href = document.getElementById('bk').href; return; }
  if (['ArrowDown', 'PageDown', 'j'].includes(ev.key)){ ev.preventDefault(); go(cur + 1); }
  else if (['ArrowUp', 'PageUp', 'k'].includes(ev.key)){ ev.preventDefault(); go(cur - 1); }
  else if (ev.key === ' '){ ev.preventDefault(); toggle(); }
