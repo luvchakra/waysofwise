@@ -9,7 +9,6 @@ module.exports = (req, res) => {
   if (crypto.createHash('sha256').update(k).digest('hex') !== HASH) return res.status(403).json({error: 'no'});
   if (!keys.every(key => /^(clean\/)?science\/wos\d{2,3}\.mp4$/.test(key))) return res.status(400).json({error: 'bad key'});
   const E = process.env, out = {};
-  for (const key of keys) out[key] = presign({accountId: E.R2_ACCOUNT_ID, accessKeyId: E.R2_ACCESS_KEY_ID, secret: E.R2_SECRET_ACCESS_KEY, bucket: E.R2_BUCKET, key, expires: 3600, method: 'PUT'});
+  for (const key of keys) out[key] = presign({accountId: E.R2_ACCOUNT_ID, accessKeyId: E.R2_ACCESS_KEY_ID, secret: E.R2_SECRET_ACCESS_KEY, bucket: E.R2_BUCKET, key, expires: Math.min(604800, Math.max(600, Number(req.query.ttl) || 3600)), method: 'PUT'});
   res.status(200).json(out);
 };
-// retry 2106
