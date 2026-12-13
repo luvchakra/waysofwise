@@ -64,7 +64,7 @@ def main():
     if mode == 'voices':
         return voices_only(story)
     ep = load(story)
-    out = os.path.join(ROOT, 'out', ep.id)
+    out = os.path.join(ROOT, 'out', ep.id + ('-clean' if os.environ.get('WOS_CLEAN') == '1' else ''))   # clean = no overlay text
     os.makedirs(out, exist_ok=True)
     print(f'{ep.id}: {len(ep.shots)} shots, {ep.total:.1f}s')
     for s in ep.shots:

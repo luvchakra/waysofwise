@@ -56,3 +56,25 @@ The voice chain is the same as Whisker's: dry, compressor and limiter, line leve
 - `python3 make.py stories/<ep>.py remix`: audio-only fix in about a minute when no line changed length (otherwise run `reel`).
 - Needs: pip install praat-parselmouth (free) for the intonation step; without it lines are voiced without reshaping.
 - The 3D (Blender) look was tried and paused for speed; archive in ..\rnd-3d (README.md there).
+
+## Captions: Instagram Reels safe zones (Kunal, 2026-12-13)
+Captions must stay inside the Instagram safe area and off the main picture. The rule is shared by every series and lives in
+`production/safe-zones.json` (see `production/CAPTIONS.md`); `wos/safezone.py` reads it, so change margins or slots there, not here.
+- Text area: x 65-940, y 269-1498 (1080x1920). Nothing in the top 14%, the bottom 22%, the left 6% or the right 13% (button rail).
+- Four caption slots: `top` (14-27%), `upper_mid` (27-40%), `lower_mid` (52-65%), `low` (65-78%).
+- Per shot, `caption_slot()` renders the shot with and without each actor at four moments, so it knows where every
+  character and every head is. It takes the first slot (centred, then pushed left, then right) that covers under 5% of
+  any character and no face. If none is free, it takes the one with the lowest score (a face counts 10x a body).
+  The place is kept for the whole shot. Chalkboard drawings and set signs are not characters, so lab shots use `top`.
+- Force a place in a story with `EP.shot(..., sub='top'|'upper_mid'|'lower_mid'|'low')`.
+- Captions: Inter bold, 50 px shrinking to 44 px to fit 2 lines (very long lines may take 3), on a 45% black rounded
+  plate, in each speaker's caption colour (narrator italic).
+- Check a sheet (`make.py <story> sheet`) and run `python3 production/safe_zones.py out/<id>/<id>.mp4` before upload.
+
+## Clean master (no on-screen text)
+`WOS_CLEAN=1 python3 make.py stories/<ep>.py reel 4` renders the same reel with no titles, captions or cards into
+`out/<id>-clean/<id>.mp4`. Signs and chalk drawn into the art stay. Upload it to R2 `clean/science/<id>.mp4`; the
+admin page then offers "MP4 clean". Upload the captioned one to `science/<id>.mp4`.
+
+## Render time in the cloud
+About 25-30 minutes per episode with `reel 4` on a 4-core container (the lab/chalkboard part is the slowest).
