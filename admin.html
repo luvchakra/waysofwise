@@ -163,7 +163,7 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
  <p class="sub">Choose which episodes need a membership, for video and audio separately. Everything is free unless you switch it on.</p>
  <div class="login" id="login">Sign in with your admin email on the <a href="/account">account page</a>, then come back here.</div>
  <div class="msg" id="msg" role="status"></div>
- <nav class="atabs" id="atabs" role="tablist" aria-label="Admin sections" hidden><button type="button" role="tab" id="tabPay" aria-selected="true" aria-controls="panel">Paywall</button><button type="button" role="tab" id="tabOff" aria-selected="false" aria-controls="offers">Offers</button><button type="button" role="tab" id="tabUse" aria-selected="false" aria-controls="usage">Usage</button><button type="button" role="tab" id="tabMail" aria-selected="false" aria-controls="email">Email</button></nav>
+ <nav class="atabs" id="atabs" role="tablist" aria-label="Admin sections" hidden><button type="button" role="tab" id="tabPay" aria-selected="true" aria-controls="panel">Paywall</button><button type="button" role="tab" id="tabOff" aria-selected="false" aria-controls="offers">Offers</button><button type="button" role="tab" id="tabUse" aria-selected="false" aria-controls="usage">Usage</button><button type="button" role="tab" id="tabMail" aria-selected="false" aria-controls="email">Email</button><button type="button" role="tab" id="tabVoice" aria-selected="false" aria-controls="voices">Voices</button></nav>
  <section id="panel" hidden>
   <label class="pick"><span>Series</span><select id="series" aria-label="Series"><option value="all">All series</option><option value="whisker">The Ways of Whisker</option><option value="vedas">The Way of Vedas</option><option value="science">The Ways of Science</option></select></label>
   <div class="sum"><div><b id="nv">0</b><small>videos for members</small></div><div><b id="na">0</b><small>audios for members</small></div><div><b id="nf">0</b><small>episodes fully free</small></div></div>
@@ -261,6 +261,23 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
    <iframe class="prev" id="tPrev" title="Email preview" sandbox=""></iframe>
   </div>
  </section>
+ <section id="voices" hidden>
+  <div class="card">
+   <h2>Voice service</h2>
+   <p>The Sarvam API key used to make Hindi (and later other) voices. It is stored encrypted and never shown again.</p>
+   <form class="inv" id="vForm" autocomplete="off" novalidate>
+    <label>Sarvam API key<input type="password" id="vKey" placeholder="Paste the key from your Sarvam dashboard" autocomplete="off" spellcheck="false"></label>
+    <div class="row2"><button type="button" class="sv" id="vSave">Save key</button></div>
+   </form>
+   <div class="out" id="vOut" role="status" hidden></div>
+  </div>
+  <div class="card">
+   <h2>Make voices</h2>
+   <p>Each job makes every line of an episode in a few voices, so the best one can be picked. Takes about a minute.</p>
+   <div id="vJobs"></div>
+   <div class="out" id="vRun" role="status" hidden></div>
+  </div>
+ </section>
 </main>
 <div class="bar" id="bar" hidden><span id="dirty">No changes</span><button type="button" class="ghost" id="undo">Undo</button><button type="button" id="save">Save changes</button></div>
 <script>
@@ -281,8 +298,37 @@ async function call(fn, args){
  const {data, error} = await sb.rpc(fn, args || {}); if (error) throw new Error(error.message); return data;
 }
 const SUB = {paywall: 'Choose which episodes need a membership, for video and audio separately. Everything is free unless you switch it on.',
- offers: 'Invite pilots to test every episode, and manage the offers people can join.', usage: 'How people are using the site: who watches, what, and how much.', email: 'Set up the mailbox the site sends from, and what each email says.'};
-let mailLoaded = false, useLoaded = false, DAYS = 30;
+ offers: 'Invite pilots to test every episode, and manage the offers people can join.', usage: 'How people are using the site: who watches, what, and how much.', email: 'Set up the mailbox the site sends from, and what each email says.', voices: 'The voice service for dubbed episodes (Hindi and more), and the voice-making jobs.'};
+let mailLoaded = false, useLoaded = false, voiceLoaded = false, DAYS = 30;
+/* Voices tab: the Sarvam key (Vault, via admin_save_voice_key) and dub jobs from dubs/<job>.json run through /api/dub */
+const DUB_JOBS = ['ep01-hi'];
+const vout = (id, t, k) => { const o = $(id); o.hidden = !t; o.textContent = t; o.className = 'out' + (k ? ' ' + k : ''); };
+async function loadVoices(){
+ try { const c = await call('admin_voice_settings'); $('vKey').placeholder = c && c.has_key ? 'Key saved. Paste a new one to replace it.' : 'Paste the key from your Sarvam dashboard'; }
+ catch(e){ vout('vOut', 'Could not load the voice settings: ' + e.message + '. The database may still need its update for voices.', 'err'); }
+ $('vJobs').innerHTML = DUB_JOBS.map(j => `<div class="row2"><button type="button" class="ts" data-job="${esc(j)}">Make voices: ${esc(j)}</button></div>`).join('');
+}
+$('vSave').addEventListener('click', async () => {
+ const k = $('vKey').value.trim(); if (!k) return vout('vOut', 'Paste the key first.', 'err');
+ $('vSave').disabled = true;
+ try { await call('admin_save_voice_key', {api_key: k}); $('vKey').value = ''; $('vKey').placeholder = 'Key saved. Paste a new one to replace it.'; vout('vOut', 'Saved. The key is stored encrypted.', 'ok'); }
+ catch(e){ vout('vOut', 'Could not save: ' + e.message, 'err'); } finally { $('vSave').disabled = false; }
+});
+$('vJobs').addEventListener('click', async ev => {
+ const b = ev.target.closest('button[data-job]'); if (!b) return; b.disabled = true;
+ try {
+  const t = await window.WOTW_AUTH.token(), H = {Authorization: 'Bearer ' + t, 'Content-Type': 'application/json'};
+  const job = await fetch('/api/dub?job=' + encodeURIComponent(b.dataset.job), {headers: H}).then(r => r.ok ? r.json() : r.json().then(j => Promise.reject(new Error(j.error || r.status))));
+  const todo = []; for (const l of job.lines) for (const v of job.cast[l.role] || []) todo.push({n: l.n, voice: v});
+  let done = 0, failed = 0, last = '';
+  for (const x of todo){
+   vout('vRun', `Making ${b.dataset.job}: ${done + failed + 1} of ${todo.length}…`);
+   const r = await fetch('/api/dub', {method: 'POST', headers: H, body: JSON.stringify({job: job.id, ...x})});
+   if (r.ok) done++; else { failed++; last = (await r.json().catch(() => ({}))).error || r.status; if (failed >= 3 && !done) break; }
+  }
+  vout('vRun', failed ? `Made ${done} of ${todo.length}. ${failed} failed: ${last}` : `Done: made all ${done} lines. Tell Claude they're ready.`, failed ? 'err' : 'ok');
+ } catch(e){ vout('vRun', 'Could not run the job: ' + e.message, 'err'); } finally { b.disabled = false; }
+});
 const SER_NAME = {whisker: 'Whisker', vedas: 'Vedas', science: 'Science'}, SER_C = {whisker: '#f29a2e', vedas: '#8e7dff', science: '#22b8a9'};
 const num = n => Number(n || 0).toLocaleString();
 const epName = id => { const e = (window.WOTW_EPS || []).find(x => x.id === id); return e ? `${e.title}` : id; };
@@ -317,7 +363,7 @@ async function loadUsage(d){
 }
 
 function tab(which){
- $('tabPay').setAttribute('aria-selected', which === 'paywall'); $('tabOff').setAttribute('aria-selected', which === 'offers'); $('tabMail').setAttribute('aria-selected', which === 'email'); $('tabUse').setAttribute('aria-selected', which === 'usage'); $('usage').hidden = which !== 'usage';
+ $('tabPay').setAttribute('aria-selected', which === 'paywall'); $('tabOff').setAttribute('aria-selected', which === 'offers'); $('tabMail').setAttribute('aria-selected', which === 'email'); $('tabUse').setAttribute('aria-selected', which === 'usage'); $('usage').hidden = which !== 'usage'; $('tabVoice').setAttribute('aria-selected', which === 'voices'); $('voices').hidden = which !== 'voices'; if (which === 'voices' && !voiceLoaded){ voiceLoaded = true; loadVoices(); }
  $('panel').hidden = which !== 'paywall'; $('offers').hidden = which !== 'offers'; $('email').hidden = which !== 'email'; $('bar').hidden = which !== 'paywall';
  document.querySelector('p.sub').textContent = SUB[which];
  if (history.replaceState) history.replaceState(null, '', which === 'paywall' ? location.pathname + location.search : '#' + which);
@@ -390,6 +436,7 @@ $('hkSave').addEventListener('click', async () => {
  $('hkSave').disabled = false;
 });
 $('tabMail').addEventListener('click', () => tab('email'));
+$('tabVoice').addEventListener('click', () => tab('voices'));
 $('tabUse').addEventListener('click', () => tab('usage'));
 $('rng').addEventListener('click', ev => { const b = ev.target.closest('button[data-d]'); if (b) loadUsage(+b.dataset.d); });
 $('mSave').addEventListener('click', async () => {
@@ -511,7 +558,7 @@ document.querySelector('.go').addEventListener('click', async ev => {
  }
  document.querySelectorAll('.go button').forEach(x => x.disabled = false);
 });
-window.WOTW_OFFERS = {ready(k){ KEY = k; if (location.hash === '#offers') tab('offers'); if (location.hash === '#email') tab('email'); if (location.hash === '#usage') tab('usage'); }};
+window.WOTW_OFFERS = {ready(k){ KEY = k; if (location.hash === '#offers') tab('offers'); if (location.hash === '#email') tab('email'); if (location.hash === '#usage') tab('usage'); if (location.hash === '#voices') tab('voices'); }};
 }
 </script>
 <script>
