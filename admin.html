@@ -21,9 +21,13 @@ p.sub{margin:4px 0 16px;color:var(--mute);font-size:15px}
 .sum div:nth-child(2){--c:#8e7dff}.sum div:nth-child(3){--c:#22b8a9}
 .sum b{display:block;font:800 28px/1 'Baloo 2',sans-serif}
 .sum small{color:var(--mute);font:600 12.5px/1.25 Inter,sans-serif}
-.tabs{display:flex;gap:8px;margin:18px 0 6px;overflow-x:auto;scrollbar-width:none}
-.tabs button,.filt button{flex:none;border:0;border-radius:99px;padding:10px 16px;background:rgba(255,255,255,.09);color:var(--ink);font:700 14px/1 Inter,sans-serif;cursor:pointer;min-height:42px}
-.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pick{display:flex;flex-direction:column;gap:6px;margin:0 0 14px}
+.pick span{font:700 13px/1 Inter,sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.pick select{appearance:none;-webkit-appearance:none;width:100%;min-height:52px;padding:0 44px 0 16px;border-radius:16px;border:2px solid var(--line);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23f6eadb' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 16px center;color:var(--ink);font:800 19px/1 'Baloo 2',sans-serif;cursor:pointer}
+.pick select:focus{outline:3px solid #fff;outline-offset:2px}
+.all{margin:10px 0 0;color:var(--mute);font-size:13.5px}
+.tg.na{background:rgba(255,255,255,.06);color:var(--mute);cursor:default}.tg.na::before{background:#7a6a78}
+.filt button{flex:none;border:0;border-radius:99px;padding:10px 16px;background:rgba(255,255,255,.09);color:var(--ink);font:700 14px/1 Inter,sans-serif;cursor:pointer;min-height:42px}
 .filt{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:10px 0 4px}
 .filt button{padding:8px 13px;min-height:36px;font-size:13px}
 .filt button[aria-pressed=true]{background:#e0566b;color:#fff}
@@ -72,14 +76,11 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
  <div class="login" id="login">Sign in with your admin email on the <a href="account.html">account page</a>, then come back here.</div>
  <div class="msg" id="msg" role="status"></div>
  <section id="panel" hidden>
+  <label class="pick"><span>Series</span><select id="series" aria-label="Series"><option value="whisker">The Ways of Whisker</option><option value="vedas">The Way of Vedas</option><option value="science">The Ways of Science</option></select></label>
   <div class="sum"><div><b id="nv">0</b><small>videos for members</small></div><div><b id="na">0</b><small>audios for members</small></div><div><b id="nf">0</b><small>episodes fully free</small></div></div>
-  <nav class="tabs" id="tabs" aria-label="Series"><button type="button" data-t="whisker" aria-pressed="true">Whisker</button><button type="button" data-t="vedas" aria-pressed="false">Vedas</button><button type="button" data-t="science" aria-pressed="false">Science</button></nav>
-  <div id="t-whisker">
-   <div class="filt"><button type="button" data-f="all" aria-pressed="true">All episodes</button><button type="button" data-f="locked" aria-pressed="false">Members only</button><span class="sp"></span><button type="button" class="ghost" id="allFree">Make everything free</button></div>
-   <div id="list"></div>
-  </div>
-  <div id="t-vedas" hidden><div class="note"><b>The Way of Vedas</b> · <span id="cv"></span> episodes, all free. Paywall switches for this series need a small database update first. Ask Claude when you want them.</div></div>
-  <div id="t-science" hidden><div class="note"><b>The Ways of Science</b> · <span id="cs"></span> episodes, all free. Paywall switches for this series need a small database update first. Ask Claude when you want them.</div></div>
+  <p class="all" id="all"></p>
+  <div class="filt"><button type="button" data-f="all" aria-pressed="true">All episodes</button><button type="button" data-f="locked" aria-pressed="false">Members only</button><span class="sp"></span><button type="button" class="ghost" id="allFree">Make this series free</button></div>
+  <div id="list"></div>
  </section>
 </main>
 <div class="bar" id="bar" hidden><span id="dirty">No changes</span><button type="button" class="ghost" id="undo">Undo</button><button type="button" id="save">Save changes</button></div>
@@ -88,7 +89,7 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PER = 12;
-let KEY = '', EPS = [], saved = {}, flags = {};
+let KEY = '', EPS = [], ALL = {}, SER = 'whisker', saved = {}, flags = {};
 const msg = (t, err) => { $('msg').textContent = t; $('msg').className = 'msg' + (err ? ' err' : ''); };
 const api = (path, opt = {}) => fetch(path, {...opt, headers: {Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', ...(opt.headers || {})}});
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -101,46 +102,56 @@ async function open(){
  if (!KEY){ msg(''); return; }
  const r = await api('/api/paywall?check=1').catch(() => null);
  if (!r || r.status !== 200){ msg(r && r.status === 401 ? 'This account is not an admin.' : 'The admin service is not reachable.', true); return; }
- const [eps, pw] = await Promise.all([fetch('episodes.json').then(r => r.json()), fetch('/api/paywall?fresh=1', {cache: 'no-store'}).then(r => r.ok ? r.json() : Promise.reject(r.status))]).catch(e => { msg('Could not load the paywall settings (' + e + '). ', true); return [null]; });
- if (!eps) return;
- EPS = eps.filter(e => e && e.video).sort((a, b) => a.n - b.n); saved = norm(pw); flags = clone(saved);
+ const get = f => fetch(f).then(r => r.ok ? r.json() : Promise.reject('episode list ' + r.status));
+ const [w, v, sc, pw] = await Promise.all([get('episodes.json'), get('vedas.json'), get('science.json'), fetch('/api/paywall?fresh=1', {cache: 'no-store'}).then(r => r.ok ? r.json() : Promise.reject(r.status))]).catch(e => { msg('Could not load the paywall settings (' + e + '). ', true); return [null]; });
+ if (!w) return;
+ const prep = (l, key) => l.filter(e => e && e.video).map(e => { const s = key === 'whisker' ? Math.ceil(e.n / PER) : (e.season || 1); return {...e, series: key, s, ep: key === 'whisker' ? e.n - (s - 1) * PER : e.n}; }).sort((a, b) => a.s - b.s || a.n - b.n);
+ ALL = {whisker: prep(w, 'whisker'), vedas: prep(v, 'vedas'), science: prep(sc, 'science')};
+ for (const k in ALL) $('series').querySelector(`[value=${k}]`).textContent += ` (${ALL[k].length})`;
+ try { const k = localStorage.getItem('wotw.admin.series'); if (ALL[k]) SER = k; } catch(e){}
+ $('series').value = SER; EPS = ALL[SER];
+ saved = norm(pw); flags = clone(saved);
  $('login').hidden = true; $('panel').hidden = false; $('bar').hidden = false; msg(''); render();
 }
-let FILTER = 'all'; const OPEN = new Set([1]);
+let FILTER = 'all'; const OPEN = {whisker: new Set([1]), vedas: new Set([1]), science: new Set([1])};
+const isLocked = e => !!((flags[e.id] || {}).video || (flags[e.id] || {}).audio);
 function render(){
- const seasons = [...new Set(EPS.map(e => Math.ceil(e.n / PER)))];
- const tg = (e, kind, label) => { const on = !!(flags[e.id] || {})[kind], was = !!(saved[e.id] || {})[kind];
+ const seasons = [...new Set(EPS.map(e => e.s))], open = OPEN[SER];
+ const tg = (e, kind, label) => {
+  if (kind === 'audio' && !e.audio) return '';
+  const on = !!(flags[e.id] || {})[kind], was = !!(saved[e.id] || {})[kind];
   return `<button type="button" class="tg${on !== was ? ' chg' : ''}" data-id="${esc(e.id)}" data-kind="${kind}" aria-pressed="${on}" aria-label="${label} of ${esc(e.title)}: ${on ? 'members only' : 'free'}">${label}: ${on ? 'Members' : 'Free'}</button>`; };
  $('list').innerHTML = seasons.map(s => {
-  const eps = EPS.filter(e => Math.ceil(e.n / PER) === s), lk = eps.filter(e => (flags[e.id] || {}).video || (flags[e.id] || {}).audio).length;
-  const shown = FILTER === 'locked' ? eps.filter(e => (flags[e.id] || {}).video || (flags[e.id] || {}).audio) : eps;
+  const eps = EPS.filter(e => e.s === s), lk = eps.filter(isLocked).length, hasAudio = eps.some(e => e.audio);
+  const shown = FILTER === 'locked' ? eps.filter(isLocked) : eps;
   if (FILTER === 'locked' && !shown.length) return '';
-  return `<details class="sea" data-s="${s}"${OPEN.has(s) || FILTER === 'locked' ? ' open' : ''}><summary><span><b>Season ${s}</b><br><small>${eps.length} episodes</small></span><span class="lk${lk ? '' : ' zero'}">${lk ? lk + ' for members' : 'All free'}</span></summary>
-   <div class="bulk"><button type="button" data-bulk="video" data-s="${s}">Members: all videos</button><button type="button" data-bulk="audio" data-s="${s}">Members: all audio</button><button type="button" data-bulk="free" data-s="${s}">Season free</button></div>`
-   + shown.map(e => `<div class="ep"><img src="${esc(e.poster)}" alt="" loading="lazy"><b>${esc(e.title)}<small>Episode ${e.n - (s - 1) * PER} · ${esc(e.len)}</small></b><div class="sws">${tg(e, 'video', 'Video')}${tg(e, 'audio', 'Audio')}</div></div>`).join('') + '</details>';
- }).join('') || '<div class="note">No episodes are for members right now. Everything is free.</div>';
+  return `<details class="sea" data-s="${s}"${open.has(s) || FILTER === 'locked' ? ' open' : ''}><summary><span><b>Season ${s}</b><br><small>${eps.length} episode${eps.length > 1 ? 's' : ''}</small></span><span class="lk${lk ? '' : ' zero'}">${lk ? lk + ' for members' : 'All free'}</span></summary>
+   <div class="bulk"><button type="button" data-bulk="video" data-s="${s}">Members: all videos</button>${hasAudio ? `<button type="button" data-bulk="audio" data-s="${s}">Members: all audio</button>` : ''}<button type="button" data-bulk="free" data-s="${s}">Season free</button></div>`
+   + shown.map(e => `<div class="ep"><img src="${esc(e.poster)}" alt="" loading="lazy"><b>${esc(e.title)}<small>Episode ${e.ep}${e.len ? ' · ' + esc(e.len) : ''}</small></b><div class="sws">${tg(e, 'video', 'Video')}${tg(e, 'audio', 'Audio')}</div></div>`).join('') + '</details>';
+ }).join('') || `<div class="note">No ${esc($('series').selectedOptions[0].textContent.replace(/ \(\d+\)$/, ''))} episodes are for members right now. Everything in this series is free.</div>`;
  status();
 }
 function status(){
- const n = norm(flags), vals = Object.values(n);
- $('nv').textContent = vals.filter(x => x.video).length; $('na').textContent = vals.filter(x => x.audio).length; $('nf').textContent = EPS.length - vals.length;
+ const f = id => (flags[id] || {});
+ $('nv').textContent = EPS.filter(e => f(e.id).video).length; $('na').textContent = EPS.filter(e => f(e.id).audio).length; $('nf').textContent = EPS.filter(e => !isLocked(e)).length;
+ const every = Object.values(ALL).flat(), lockedAll = every.filter(isLocked).length;
+ $('all').textContent = `All series: ${lockedAll} of ${every.length} episodes have something for members, ${every.length - lockedAll} are fully free.`;
  const d = !same(flags, saved); $('bar').classList.toggle('d', d); $('dirty').textContent = d ? 'Unsaved changes' : 'No changes'; $('save').disabled = !d; $('undo').disabled = !d;
 }
-$('list').addEventListener('toggle', ev => { const d = ev.target.closest('details.sea'); if (d && FILTER === 'all') d.open ? OPEN.add(+d.dataset.s) : OPEN.delete(+d.dataset.s); }, true);
+$('list').addEventListener('toggle', ev => { const d = ev.target.closest('details.sea'); if (d && FILTER === 'all') d.open ? OPEN[SER].add(+d.dataset.s) : OPEN[SER].delete(+d.dataset.s); }, true);
 $('list').addEventListener('click', ev => {
  const t = ev.target.closest('button.tg'), b = ev.target.closest('button[data-bulk]');
  if (t){ const f = flags[t.dataset.id] = flags[t.dataset.id] || {}; f[t.dataset.kind] = !f[t.dataset.kind]; render(); return; }
- if (b){ const s = +b.dataset.s; for (const e of EPS.filter(e => Math.ceil(e.n / PER) === s)){ const f = flags[e.id] = flags[e.id] || {}; if (b.dataset.bulk === 'free'){ f.video = false; f.audio = false; } else f[b.dataset.bulk] = true; } render(); }
+ if (b){ const s = +b.dataset.s; for (const e of EPS.filter(e => e.s === s)){ const f = flags[e.id] = flags[e.id] || {}; if (b.dataset.bulk === 'free'){ f.video = false; f.audio = false; } else if (b.dataset.bulk === 'video' || e.audio) f[b.dataset.bulk] = true; } render(); }
 });
 document.querySelector('.filt').addEventListener('click', ev => { const b = ev.target.closest('button[data-f]'); if (!b) return; FILTER = b.dataset.f; document.querySelectorAll('.filt [data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); });
-$('tabs').addEventListener('click', ev => { const b = ev.target.closest('button[data-t]'); if (!b) return; for (const x of $('tabs').children){ x.setAttribute('aria-pressed', x === b); $('t-' + x.dataset.t).hidden = x !== b; } });
-Promise.all(['vedas.json', 'science.json'].map(f => fetch(f).then(r => r.json()).then(l => l.filter(e => e && e.video).length).catch(() => '–'))).then(([v, s]) => { $('cv').textContent = v; $('cs').textContent = s; });
-$('allFree').addEventListener('click', () => { flags = {}; render(); });
+$('series').addEventListener('change', () => { SER = $('series').value; EPS = ALL[SER] || []; try { localStorage.setItem('wotw.admin.series', SER); } catch(e){} render(); });
+$('allFree').addEventListener('click', () => { for (const e of EPS) delete flags[e.id]; render(); });
 $('undo').addEventListener('click', () => { flags = clone(saved); render(); });
 $('save').addEventListener('click', async () => {
  $('save').disabled = true; $('dirty').textContent = 'Saving…';
  const r = await api('/api/paywall', {method: 'POST', body: JSON.stringify({flags: norm(flags)})}).catch(() => null);
- if (r && r.ok){ saved = norm(await r.json()); flags = clone(saved); render(); $('dirty').textContent = 'Saved. Viewers see the change on their next episode.'; }
+ if (r && r.ok){ const sent = norm(flags); saved = norm(await r.json()); flags = clone(saved); render(); $('dirty').textContent = same(sent, saved) ? 'Saved. Viewers see the change on their next episode.' : 'Saved, but some switches did not stick. The database may need its update for this series.'; }
  else { const t = r ? (await r.json().catch(() => ({}))).error : 'network error'; $('dirty').textContent = 'Not saved: ' + (t || 'error'); $('save').disabled = false; }
 });
 window.addEventListener('beforeunload', ev => { if (!$('panel').hidden && !same(flags, saved)){ ev.preventDefault(); ev.returnValue = ''; } });
