@@ -10,6 +10,7 @@
 <style>
 /* Admin portal: paywall switches, organised by series and season. Summary first, then a filter,
    then each season as a section you can fold, with season-wide buttons and one row per episode. */
+html,body{overscroll-behavior-y:contain}
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 main{max-width:860px;margin:auto;padding:18px var(--pad) 30px}
 h1{margin:0;font:800 clamp(28px,7vw,40px)/1.05 'Baloo 2',sans-serif}
@@ -91,7 +92,9 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const PER = 12;
 let KEY = '', EPS = [], ALL = {}, SER = 'whisker', saved = {}, flags = {};
 const msg = (t, err) => { $('msg').textContent = t; $('msg').className = 'msg' + (err ? ' err' : ''); };
-const api = (path, opt = {}) => fetch(path, {...opt, headers: {Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', ...(opt.headers || {})}});
+/* every request gives up after 15 s, so no button or message can hang */
+const timed = (url, opt = {}) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 15000); return fetch(url, {...opt, signal: c.signal}).finally(() => clearTimeout(t)); };
+const api = (path, opt = {}) => timed(path, {...opt, headers: {Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', ...(opt.headers || {})}});
 const clone = o => JSON.parse(JSON.stringify(o));
 const same = (a, b) => JSON.stringify(norm(a)) === JSON.stringify(norm(b));
 function norm(m){ const o = {}; for (const k of Object.keys(m).sort()){ const v = m[k] || {}; if (v.video || v.audio) o[k] = {video: !!v.video, audio: !!v.audio}; } return o; }
@@ -102,8 +105,8 @@ async function open(){
  if (!KEY){ msg(''); return; }
  const r = await api('/api/paywall?check=1').catch(() => null);
  if (!r || r.status !== 200){ msg(r && r.status === 401 ? 'This account is not an admin.' : 'The admin service is not reachable.', true); return; }
- const get = f => fetch(f).then(r => r.ok ? r.json() : Promise.reject('episode list ' + r.status));
- const [w, v, sc, pw] = await Promise.all([get('episodes.json'), get('vedas.json'), get('science.json'), fetch('/api/paywall?fresh=1', {cache: 'no-store'}).then(r => r.ok ? r.json() : Promise.reject(r.status))]).catch(e => { msg('Could not load the paywall settings (' + e + '). ', true); return [null]; });
+ const get = f => timed(f).then(r => r.ok ? r.json() : Promise.reject('episode list ' + r.status));
+ const [w, v, sc, pw] = await Promise.all([get('episodes.json'), get('vedas.json'), get('science.json'), timed('/api/paywall?fresh=1', {cache: 'no-store'}).then(r => r.ok ? r.json() : Promise.reject(r.status))]).catch(e => { msg('Could not load the paywall settings (' + e + '). ', true); return [null]; });
  if (!w) return;
  const prep = (l, key) => l.filter(e => e && e.video).map(e => { const s = key === 'whisker' ? Math.ceil(e.n / PER) : (e.season || 1); return {...e, series: key, s, ep: key === 'whisker' ? e.n - (s - 1) * PER : e.n}; }).sort((a, b) => a.s - b.s || a.n - b.n);
  ALL = {whisker: prep(w, 'whisker'), vedas: prep(v, 'vedas'), science: prep(sc, 'science')};
@@ -116,6 +119,7 @@ async function open(){
 let FILTER = 'all'; const OPEN = {whisker: new Set([1]), vedas: new Set([1]), science: new Set([1])};
 const isLocked = e => !!((flags[e.id] || {}).video || (flags[e.id] || {}).audio);
 function render(){
+ const y = scrollY;
  const seasons = [...new Set(EPS.map(e => e.s))], open = OPEN[SER];
  const tg = (e, kind, label) => {
   if (kind === 'audio' && !e.audio) return '';
@@ -130,6 +134,7 @@ function render(){
    + shown.map(e => `<div class="ep"><img src="${esc(e.poster)}" alt="" loading="lazy"><b>${esc(e.title)}<small>Episode ${e.ep}${e.len ? ' · ' + esc(e.len) : ''}</small></b><div class="sws">${tg(e, 'video', 'Video')}${tg(e, 'audio', 'Audio')}</div></div>`).join('') + '</details>';
  }).join('') || `<div class="note">No ${esc($('series').selectedOptions[0].textContent.replace(/ \(\d+\)$/, ''))} episodes are for members right now. Everything in this series is free.</div>`;
  status();
+ if (Math.abs(scrollY - y) > 1) scrollTo(0, y);
 }
 function status(){
  const f = id => (flags[id] || {});
@@ -141,18 +146,26 @@ function status(){
 $('list').addEventListener('toggle', ev => { const d = ev.target.closest('details.sea'); if (d && FILTER === 'all') d.open ? OPEN[SER].add(+d.dataset.s) : OPEN[SER].delete(+d.dataset.s); }, true);
 $('list').addEventListener('click', ev => {
  const t = ev.target.closest('button.tg'), b = ev.target.closest('button[data-bulk]');
- if (t){ const f = flags[t.dataset.id] = flags[t.dataset.id] || {}; f[t.dataset.kind] = !f[t.dataset.kind]; render(); return; }
+ if (t){
+  const id = t.dataset.id, k = t.dataset.kind, f = flags[id] = flags[id] || {}; f[k] = !f[k];
+  const on = !!f[k], label = k === 'video' ? 'Video' : 'Audio', e = EPS.find(x => x.id === id);
+  t.setAttribute('aria-pressed', on); t.textContent = `${label}: ${on ? 'Members' : 'Free'}`; t.classList.toggle('chg', on !== !!(saved[id] || {})[k]);
+  t.setAttribute('aria-label', `${label} of ${e ? e.title : id}: ${on ? 'members only' : 'free'}`);
+  const d = t.closest('details.sea'), lk = d && EPS.filter(x => x.s === +d.dataset.s && isLocked(x)).length, b = d && d.querySelector('.lk');
+  if (b){ b.textContent = lk ? lk + ' for members' : 'All free'; b.classList.toggle('zero', !lk); }
+  status(); return; }
  if (b){ const s = +b.dataset.s; for (const e of EPS.filter(e => e.s === s)){ const f = flags[e.id] = flags[e.id] || {}; if (b.dataset.bulk === 'free'){ f.video = false; f.audio = false; } else if (b.dataset.bulk === 'video' || e.audio) f[b.dataset.bulk] = true; } render(); }
 });
 document.querySelector('.filt').addEventListener('click', ev => { const b = ev.target.closest('button[data-f]'); if (!b) return; FILTER = b.dataset.f; document.querySelectorAll('.filt [data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); });
 $('series').addEventListener('change', () => { SER = $('series').value; EPS = ALL[SER] || []; try { localStorage.setItem('wotw.admin.series', SER); } catch(e){} render(); });
 $('allFree').addEventListener('click', () => { for (const e of EPS) delete flags[e.id]; render(); });
-$('undo').addEventListener('click', () => { flags = clone(saved); render(); });
+$('undo').addEventListener('click', ev => { ev.preventDefault(); if (same(flags, saved)) return; flags = clone(saved); render(); $('dirty').textContent = 'Changes undone'; });
 $('save').addEventListener('click', async () => {
  $('save').disabled = true; $('dirty').textContent = 'Saving…';
- const r = await api('/api/paywall', {method: 'POST', body: JSON.stringify({flags: norm(flags)})}).catch(() => null);
+ const r = await api('/api/paywall', {method: 'POST', body: JSON.stringify({flags: norm(flags)})}).catch(e => (e && e.name === 'AbortError' ? {timeout: true} : null));
+ if (r && r.timeout){ $('dirty').textContent = 'Not saved: the server took too long. Try again.'; $('save').disabled = false; return; }
  if (r && r.ok){ const sent = norm(flags); saved = norm(await r.json()); flags = clone(saved); render(); $('dirty').textContent = same(sent, saved) ? 'Saved. Viewers see the change on their next episode.' : 'Saved, but some switches did not stick. The database may need its update for this series.'; }
- else { const t = r ? (await r.json().catch(() => ({}))).error : 'network error'; $('dirty').textContent = 'Not saved: ' + (t || 'error'); $('save').disabled = false; }
+ else { const t = r ? (await r.json().catch(() => ({}))).error : 'network error'; $('dirty').textContent = 'Not saved: ' + (t || 'error') + '. Try again.'; $('save').disabled = false; $('undo').disabled = false; }
 });
 window.addEventListener('beforeunload', ev => { if (!$('panel').hidden && !same(flags, saved)){ ev.preventDefault(); ev.returnValue = ''; } });
 open();
