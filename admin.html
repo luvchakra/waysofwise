@@ -354,14 +354,29 @@ $('vJobs').addEventListener('click', async ev => {
  try {
   const t = await window.WOTW_AUTH.token(), H = {Authorization: 'Bearer ' + t, 'Content-Type': 'application/json'};
   const job = await fetch('/api/dub?job=' + encodeURIComponent(b.dataset.job), {headers: H}).then(r => r.ok ? r.json() : r.json().then(j => Promise.reject(new Error(j.error || r.status))));
-  const todo = []; for (const l of job.lines) for (const v of job.cast[l.role] || []) todo.push({n: l.n, voice: v});
-  let done = 0, failed = 0, last = '';
+  // A press after a partly failed run redoes only the lines that failed (kept per job in this browser).
+  const KEY = 'wotw.dub.left.' + job.id; let left = null; try { left = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){}
+  let todo = []; for (const l of job.lines) for (const v of job.cast[l.role] || []) todo.push({n: l.n, voice: v});
+  if (Array.isArray(left) && left.length) todo = todo.filter(x => left.some(y => y.n === x.n && y.voice === x.voice));
+  const sleep = ms => new Promise(r => setTimeout(r, ms)), miss = [];
+  let done = 0, last = '';
   for (const x of todo){
-   vout('vRun', `Making ${b.dataset.job}: ${done + failed + 1} of ${todo.length}…`);
-   const r = await fetch('/api/dub', {method: 'POST', headers: H, body: JSON.stringify({job: job.id, ...x})});
-   if (r.ok) done++; else { failed++; last = (await r.json().catch(() => ({}))).error || r.status; if (failed >= 3 && !done) break; }
+   let ok = false;
+   // Sarvam answers 429 when calls come too fast: wait and try again (5, 10, 20, 40 s) before giving up on a line.
+   for (let a = 0; a < 5 && !ok; a++){
+    vout('vRun', `Making ${b.dataset.job}: ${done + miss.length + 1} of ${todo.length}${a ? ` (waiting for Sarvam, try ${a + 1})` : ''}…`);
+    const r = await fetch('/api/dub', {method: 'POST', headers: H, body: JSON.stringify({job: job.id, ...x})});
+    if (r.ok){ ok = true; break; }
+    last = (await r.json().catch(() => ({}))).error || r.status;
+    if (!/429|rate/i.test(String(last)) && r.status !== 429 && r.status !== 504) break;
+    await sleep(5000 * 2 ** a);
+   }
+   if (ok) done++; else { miss.push(x); if (miss.length >= 3 && !done) break; }
+   await sleep(700);
   }
-  vout('vRun', failed ? `Made ${done} of ${todo.length}. ${failed} failed: ${last}` : `Done: made all ${done} lines. Tell Claude they're ready.`, failed ? 'err' : 'ok');
+  const rest = miss.concat(todo.slice(done + miss.length));
+  try { rest.length ? localStorage.setItem(KEY, JSON.stringify(rest)) : localStorage.removeItem(KEY); } catch(e){}
+  vout('vRun', rest.length ? `Made ${done} of ${todo.length}. ${rest.length} still to make (${last}). Press the button again to make just those.` : `Done: made all ${done} lines. Tell Claude they're ready.`, rest.length ? 'err' : 'ok');
  } catch(e){ vout('vRun', 'Could not run the job: ' + e.message, 'err'); } finally { b.disabled = false; }
 });
 const SER_NAME = {whisker: 'Whisker', vedas: 'Vedas', science: 'Science'}, SER_C = {whisker: '#f29a2e', vedas: '#8e7dff', science: '#22b8a9'};
