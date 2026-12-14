@@ -1,5 +1,5 @@
 #!/bin/bash
-# GitHub runner setup for The Ways of Science renders (sci-render.yml): Python packages, Kokoro voice model, fonts.
+# Setup for The Ways of Science renders: Python packages, Kokoro voice model, fonts.
 set -e
 cd "$(dirname "$0")"
 pip install -q kokoro-onnx edge-tts soundfile pycairo scipy pillow numpy praat-parselmouth
