@@ -560,8 +560,8 @@ def _meter(ctx, x0, y0, w, h, t, m, a):
         _stext(ctx, txt, x0 + w / 2, y0 + h * 0.83, h * 0.12, (1, 0.82, 0.3), a * sc, font='Yatra One', bold=False)
 
 
-WONDER = [('LIVING', 'shows the signs of life'), ('NON-LIVING', "doesn't"),
-          ('RESPOND', 'to change what you do when something around you changes')]
+WONDER = [('LIVING', 'shows the signs of life'), ('NON-LIVING', "doesn't show them"),
+          ('RESPOND', 'act when something around you changes')]
 
 
 def _words(ctx, x0, y0, w, h, t, k, a):
