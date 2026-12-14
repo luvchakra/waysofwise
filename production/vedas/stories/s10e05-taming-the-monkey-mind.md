@@ -2,7 +2,7 @@
 
 **Topic:** Bhagavad Gita 6.34-35. Arjuna says holding the mind still is as hard as holding the wind. Krishna agrees, then answers: the mind is caught by practice (abhyasa) and letting go (vairagya). Plus Gita 6.26: wherever the mind wanders, bring it back.
 
-**Sources:** Bhagavad Gita 6.34, 6.35 and 6.26 (Sanskrit as on vedabase.io and holy-bhagavad-gita.org; translations adapted). Dakshineswar langurs: a troop of Hanuman langurs lives by the temple and begs near the food stalls (IISER Kolkata science article, "Temple Langurs Master the Art of Begging"). Callbacks: The Boy Who Argued With Death (S5E9, the mind as the reins of the chariot), the Hanuman episodes of Season 9, Be Your Own Best Friend (S10E4). Tease: S10E6 Everyone Copies the Leader.
+**Sources:** Bhagavad Gita 6.34, 6.35 and 6.26 (Sanskrit as on vedabase.io and holy-bhagavad-gita.org; translations adapted). Dakshineswar langurs: a troop of Hanuman langurs lives by the temple and begs near the food stalls (IISER Kolkata science article, "Temple Langurs Master the Art of Begging"). Callbacks: The Boy Who Argued With Death (S5E9, the mind as the reins of the chariot), the Hanuman episodes of Season 9, Be Your Own Best Friend (S10E4). Crossover cameo: Whisker and Tiger from Whisker & Tiger (no lines; the muddy puddle is their episode 1, Waiting for the Mud to Settle, after Tao Te Ching chapter 15). Tease: S10E6 Everyone Copies the Leader.
 
 **Real-life useful bit:** How to build a habit: start tiny, do it at the same time and place every day, and tick a calendar. A University College London study (Phillippa Lally and colleagues) found new daily habits took about 66 days on average to feel automatic, not the famous "21 days", and missing one day did not spoil the habit (UCL news, August 2009).
 
@@ -86,6 +86,22 @@ Baby stopped laughing.
 
 ---
 
+Further down the steps, under a tea stall's bench, two cats had been watching the whole thing.
+
+One was young and ginger, with dark stripes, and he could not keep still. A dragonfly went past: he leapt at it. A paper cup rolled: he chased it. A crow landed: he crouched, wiggled his bottom, and pounced on nothing at all.
+
+The other was an old grey cat with white paws, a notch in one ear and the longest whiskers Baby had ever seen. He sat beside a muddy puddle on the bottom step and did not move. Not for the dragonfly. Not for the cup. Not even for the crow.
+
+If you've watched *Whisker & Tiger*, you know these two. The old one is Whisker, a wise alley cat, and the young one is Tiger, who is learning from him. In their stories, Whisker teaches Tiger with sayings from the Tao Te Ching, an old book of wisdom from China. Once, when Tiger was angry, Whisker made him sit by a muddy puddle until the mud settled and the water went clear. What they were doing at Dakshineswar, nobody knows. Even alley cats take a day trip.
+
+At last Tiger came back, out of breath, and flopped down next to Whisker. Whisker didn't scold him. He just moved over a little to make room.
+
+Tiger sat. His tail twitched. Then it stopped. Slowly the mud in the puddle sank, until the water was still enough to hold the whole sky.
+
+"Great," said Baby. "Even the ginger one is better at sitting than me. And he only started a minute ago."
+
+---
+
 They sat on the steps by the river with what was left of the bananas, and Baba told her about the most honest student in the whole Gita.
 
 "Remember Arjuna on the battlefield? Krishna has been teaching him since Chapter 2. And in Chapter 6, Krishna is talking about how to sit still and keep the mind steady. And Arjuna, who is the greatest archer alive, puts his hand up and says, basically: *Sorry, but that's impossible.*"
@@ -121,6 +137,10 @@ Ma had been quiet, watching the ferries cross the river.
 "Bring it back," said Baby. "That's it?"
 
 "That's it. Not angrily. You don't shout at it. You just notice it ran off, and you bring it back. Like calling Bhulu when he wanders into the next lane. Each time you bring it back, that's one rep."
+
+"Like the ginger cat," said Baby. "He ran off after everything, and then he came back and sat. And the old one didn't shout at him."
+
+Ma nodded.
 
 "So the mind wandering isn't failing," said Baby slowly. "Bringing it back is the exercise."
 

@@ -4,7 +4,7 @@
 
 **Topic:** The Prashna ("Question") Upanishad of the Atharva Veda: six students come to the sage Pippalada with firewood in their hands, ready to learn. He tells them to live with him one more year, with discipline and faith, and then ask anything: "if we know, we will tell you all." Later one of them admits he once told a prince, "I don't know", because whoever speaks untruth dries up to the root. Saying "I don't know, let's find out" is how real learning starts.
 
-**Sources:** Prashna Upanishad 1.1-2 (the six students and Pippalada's reply), the six questions (1.3, 2.1, 3.1, 4.1, 5.1, 6.1), and 6.1 (Sukesha and the prince Hiranyanabha). Sanskrit from sanskritdocuments.org; translation after Max Müller, Sacred Books of the East vol. 15 (sacred-texts.com); question summaries after Wikipedia, "Prashna Upanishad". Kolkata Christmas Festival, Allen Park, Park Street, since 2011, lights by Chandannagar artisans (Wikipedia). Callbacks: Truth Alone Wins (S6E6, the Mundaka, also of the Atharva Veda), Om in Four Levels (S6E8), The Boy Who Told the Truth About His Dad (S4E4, a different Satyakama) and The Spider's Web (S7E11). Tease: Season 8, S8E1 Eighteen Books, Five Ingredients.
+**Sources:** Prashna Upanishad 1.1-2 (the six students and Pippalada's reply), the six questions (1.3, 2.1, 3.1, 4.1, 5.1, 6.1), and 6.1 (Sukesha and the prince Hiranyanabha). Sanskrit from sanskritdocuments.org; translation after Max Müller, Sacred Books of the East vol. 15 (sacred-texts.com); question summaries after Wikipedia, "Prashna Upanishad". Kolkata Christmas Festival, Allen Park, Park Street, since 2011, lights by Chandannagar artisans (Wikipedia). Cats purring: Library of Congress, Everyday Mysteries, "Why and how do cats purr?" (the larynx and laryngeal muscles; purring on the in-breath and the out-breath; cats purr when content and when injured or in pain; "No one knows for sure why a domestic cat purrs"), and Leslie A. Lyons (UC Davis School of Veterinary Medicine), "Why do cats purr?", Scientific American, 27 January 2003 (laryngeal and diaphragm muscles; also purr at the vet or recovering from injury; why and how still debated). Crossover cameo: Tara and Kaalu from The Ways of Superstitions (Tara asks "How do we know?" in its episode 1, The Cat Who Ruined Everything). Callbacks: Truth Alone Wins (S6E6, the Mundaka, also of the Atharva Veda), Om in Four Levels (S6E8), The Boy Who Told the Truth About His Dad (S4E4, a different Satyakama) and The Spider's Web (S7E11). Tease: Season 8, S8E1 Eighteen Books, Five Ingredients.
 
 **Real-life useful bit:** It's fine to say "I don't know, let's find out." Then check the answer in at least two good sources: see whether other trusted sources say the same thing (if a surprising claim appears in only one place, be suspicious), check the date, and look for who wrote it and where their facts came from (National Geographic Kids, "How to be an expert fact-checker").
 
@@ -124,6 +124,28 @@ Tublu waved a paper. "Okay. Spider silk is stronger than steel. True or false?"
 
 "Pippalada had a one-year rule," said Baby. "We have a two-source rule. Much faster."
 
+Ma's phone rang. She looked at it and smiled. "Your caller. Her Dadi says she's ready."
+
+Baby had a listener who left a comment on every single episode, and tonight, with both families' permission, she was calling in. Baby held the phone up so the whole roof could see.
+
+If you haven't met her yet, that was Tara. She's eleven, she wears two braids with red ribbons, and her Pappu Chacha runs a general store. In *The Ways of Superstitions*, Tara and Kaalu, a black cat in tiny round lab glasses, test old beliefs to find out if they're true. Her favourite question is *How do we know?*
+
+"Hi, *Sit Down Near*!" Tara waved. Behind her was a rooftop with a chalkboard, and on the wall sat a black cat. "I don't have a question. I have an answer. Someone asked why cats purr."
+
+"I don't know," said Baba, out of habit.
+
+"We checked two sources," said Tara, holding up a notebook. "The Library of Congress, in America, and a vet scientist in *Scientific American*. They agree. The purr comes from the voice box: little muscles there twitch very fast, and the cat purrs breathing in and breathing out. And cats purr when they're happy, but also when they're hurt, or at the vet."
+
+"At the VET?" said Mishti. "That's not happy."
+
+"Exactly. And the best part: both sources say nobody knows for sure *why* cats purr."
+
+Baba laughed. "Two good sources, and they agree that nobody knows. That's still an answer."
+
+"How do we know?" said Tara. "We check. And sometimes the check says: not yet."
+
+Behind her, the black cat yawned, walked right up to the phone and purred, loudly, into the microphone. The whole roof cheered, and Bhulu put his ears back.
+
 Mr Dutta leaned forward to take another slice of plum cake, and his Santa hat caught in the fairy lights. When he sat back, the lights came with him. For a moment, Mr Dutta glowed like the waving Santa on Park Street.
 
 "Ho, ho, ho," he said, with dignity, while Ma untangled him.
@@ -156,7 +178,7 @@ She wrote the Big Talk question of the week on the rooftop whiteboard:
 
 *What's a question you're not ready to ask yet?*
 
-Underneath, she started a new list: LET'S FIND OUT. Cats purring. Sand. Mr Dutta's moustache.
+Underneath, she started a new list: LET'S FIND OUT. Cats purring (two sources: nobody knows yet). Sand. Mr Dutta's moustache.
 
 When everyone had gone, Ma handed her a small card.
 

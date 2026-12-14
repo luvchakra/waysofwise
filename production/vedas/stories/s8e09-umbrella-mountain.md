@@ -2,7 +2,7 @@
 
 **Topic:** Krishna lifts Govardhan Hill (Bhagavata Purana, Book 10, Chapters 24-25). Krishna asks the cowherds to honour the hill and the cows that feed them instead of Indra; furious Indra sends a flood of rain; Krishna lifts the hill with one hand like a child holding up a mushroom, and everyone shelters under it for seven days. Sheltering each other, and looking after what looks after you.
 
-**Sources:** Bhagavata Purana 10.25.19 and 10.25.23 (standard 12-skandha text, Sanskrit checked on vedabase.io; translations ours); 10.24 (Krishna questions the Indra ceremony) and 10.25.1-28 (the storm, 10.25.9; "no fear that this mountain will fall", 10.25.21; all fit underneath, 10.25.22; Indra's pride falls, 10.25.24) (Paraphrase). Govardhan Puja and Annakut, the day after Diwali, are later tradition. Callback: S5E2 The Fish That Grew (the floating plastic chair). Tease: S8E10 The Universe in a Mouth.
+**Sources:** Bhagavata Purana 10.25.19 and 10.25.23 (standard 12-skandha text, Sanskrit checked on vedabase.io; translations ours); 10.24 (Krishna questions the Indra ceremony) and 10.25.1-28 (the storm, 10.25.9; "no fear that this mountain will fall", 10.25.21; all fit underneath, 10.25.22; Indra's pride falls, 10.25.24) (Paraphrase). Govardhan Puja and Annakut, the day after Diwali, are later tradition. Callback: S5E2 The Fish That Grew (the floating plastic chair). Crossover cameo: Kaalu from The Ways of Superstitions (no lines; his black-cat-crossing episode is wos01, The Cat Who Ruined Everything, and his lightning episode is wos25, Lightning Never Strikes Twice). Tease: S8E10 The Universe in a Mouth.
 
 **Real-life useful bit:** Monsoon safety. Lightning: "When thunder roars, go indoors"; never shelter under a lone tree; don't hold up metal things like an umbrella; wait 30 minutes after the last thunder (CDC, "Lightning safety"). Waterlogged streets: stay away from electric poles, loose wires and street kiosks, and keep out of water near them (CESC monsoon guidelines, Millennium Post); CESC's emergency number in Kolkata is 1912.
 
@@ -80,9 +80,13 @@ At ten o'clock, the thunder started. Big, close, rattling-the-windows thunder.
 
 Mr Dutta stood up. "My chillies! The ones on the back wall!" He grabbed the last umbrella in the building that still worked, a huge golf umbrella with a metal tip, and headed for the door.
 
-Baby got there first. She stood in the doorway with her arms out like a goalkeeper.
+He opened it, and a soaking wet black cat shot in from the stairwell, straight across his feet, and vanished under the shoe rack.
 
-"No. Mr Dutta. Rule one: when thunder roars, go indoors. Not outdoors. INdoors. Rule two: you don't hold a big metal stick up in the air in a lightning storm. Lightning likes the tallest thing around. Rule three: the back wall has a tree. Never shelter under a lone tree."
+Mr Dutta froze. "A black cat," he whispered. "It crossed my path. Now I definitely can't go out."
+
+"Good," said Baby, jumping into the doorway with her arms out like a goalkeeper. "Wrong reason. Right answer. Here's the right reason.
+
+"Rule one: when thunder roars, go indoors. Not outdoors. INdoors. Rule two: you don't hold a big metal stick up in the air in a lightning storm. Lightning likes the tallest thing around. Rule three: the back wall has a tree. Never shelter under a lone tree."
 
 "But the chillies..."
 
@@ -94,11 +98,17 @@ Mr Dutta lowered the umbrella. "When did you become the Krishna of this building
 
 "When you became the Indra," said Rohan, and everybody laughed, Mr Dutta included.
 
+Under the shoe rack, two yellow eyes blinked at Baby. And for one second, she could have sworn a pair of tiny round glasses dropped onto the cat's nose.
+
+If you've never met that cat: it was Kaalu, from *The Ways of Superstitions*. He's the black cat who helps his friend Tara test old beliefs in his rooftop lab, in tiny round lab glasses. People blame him for bad luck all the time. He has never caused any. And he knows a lot about lightning: in his own stories he explains exactly why you never shelter under a lone tree. What he was doing in a Kolkata stairwell in a storm, nobody knows. Even lab cats need a roof.
+
+Kaalu shook himself, sprayed Mr Dutta's slippers, and settled down to wait out the storm, indoors, like a scientist.
+
 Baba wrote a number on a sticky note and put it by the door: *CESC EMERGENCY: 1912.* "If a wire comes down in the lane, we call them. We don't poke it."
 
 ---
 
-The rain stopped on the seventh day. Nobody planned it; it just did. The sun came out over the wet lane, and the plastic chair was found resting against the gate, as if it had finally got home from work.
+The rain stopped on the seventh day. Nobody planned it; it just did. The sun came out over the wet lane, and the plastic chair was found resting against the gate, as if it had finally got home from work. The space under the shoe rack was empty. Kaalu had gone home too.
 
 Mr Dutta's flat was mopped, his cushions went back down, and the whole building came out to the courtyard. Then Baby had an idea.
 
