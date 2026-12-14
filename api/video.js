@@ -10,8 +10,12 @@
    &variant=text (with download=1) gives the "Full text" version: the captioned video with the player's words burned in
    (series, season and episode, title, moral; production/tools/fulltext.py), kept under text/ in front of the same name:
    text/ep01.mp4, text/vedas/v01.mp4, text/science/wos01.mp4. 404 when it hasn't been made yet.
-   GET /api/video?list=clean|text (admins only) answers {ids: [...]}: the episodes that have that file. */
+   GET /api/video?list=clean|text (admins only) answers {ids: [...]}: the episodes that have that file.
+   &hls=1 (video, not downloads): when the episode's adaptive-streaming copy is ready (R2 hls/<base>/, made by the
+   "Adaptive streaming" workflow) the answer also has {hls: "/api/hls?..."}, a 30-minute signed link to its playlist
+   (lib/hls.js). The player prefers it and keeps {url}, the mp4, as the fallback. */
 const {getPaywall, isMember, isAdmin, signedIn, presign} = require('../lib/shared.js');
+const HLS = require('../lib/hls.js');
 const TTL = 180; // short-lived: a copied link stops working within minutes; the player fetches a fresh one when needed
 
 const r2 = () => { const E = process.env; return E.R2_ACCOUNT_ID && E.R2_ACCESS_KEY_ID && E.R2_SECRET_ACCESS_KEY && E.R2_BUCKET ? {accountId: E.R2_ACCOUNT_ID, accessKeyId: E.R2_ACCESS_KEY_ID, secret: E.R2_SECRET_ACCESS_KEY, bucket: E.R2_BUCKET} : null; };
@@ -58,6 +62,10 @@ module.exports = async (req, res) => {
       disposition: dl ? `attachment; filename="${name}"` : undefined});
     if (variant){ const h = await fetch(presign({accountId: E.R2_ACCOUNT_ID, accessKeyId: E.R2_ACCESS_KEY_ID, secret: E.R2_SECRET_ACCESS_KEY, bucket: E.R2_BUCKET, key, expires: 60, method: 'HEAD'}), {method: 'HEAD'}).catch(() => null);
       if (!h || h.status === 404) return res.status(404).json({error: `no ${variant === 'text' ? 'full text' : 'clean'} version of this episode yet`}); }
+    if (req.query.hls === '1' && kind === 'video' && !dl){
+      const base = key.slice(0, -4);
+      if (await HLS.ready(base)) return res.status(200).json({url, ttl: TTL, hls: HLS.link(base)});
+    }
     return res.status(200).json({url, ttl: TTL});
   }
   if (dl) return res.status(503).json({error: 'downloads need R2 storage'});

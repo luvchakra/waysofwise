@@ -249,10 +249,10 @@ const VBASE = (window.WOTW && window.WOTW.VIDEO_BASE) || '', VAPI = (window.WOTW
    link ({url} or an error such as 401/402 when a paywall says no); otherwise it uses VIDEO_BASE + file name. */
 const vcache = {};
 async function authHeader(){ const t = window.WOTW_AUTH ? await window.WOTW_AUTH.token() : ''; return t ? {Authorization: 'Bearer ' + t} : {}; }
-const OFF = window.WOTW_OFFLINE;
+const OFF = window.WOTW_OFFLINE, BADOFF = {}, NOHLS = {};
 async function videoUrl(e, kind, lang = 'en'){
  // an episode kept for offline plays from this device (also online: no data used). The audio element plays the mp4 too
- if (OFF){ const o = await OFF.url(e.id, lang).catch(() => ''); if (o) return o; }
+ if (OFF && !BADOFF[e.id + ':' + lang]){ const o = await OFF.url(e.id, lang).catch(() => ''); if (o) return o; }
  const aud = kind === 'audio' && !!e.audio, key = e.id + (aud ? ':a' : '') + (lang !== 'en' ? ':' + lang : '');
  if (!VAPI) return VBASE + (lang !== 'en' ? lang + '/' : '') + (aud ? e.audio : e.video);
  const c = vcache[key]; if (c && c.exp > Date.now()) return c.url;
@@ -260,6 +260,30 @@ async function videoUrl(e, kind, lang = 'en'){
  if (!r.ok) throw {code: 'locked', status: r.status};
  const j = await r.json(); vcache[key] = {url: j.url, exp: Date.now() + ((j.ttl || 300) - 30) * 1000}; return j.url;
 }
+/* Adaptive streaming (HLS): each episode also comes in 2-3 quality levels (360p, 540p, full size) cut into 4-second
+   pieces, and the player moves between them as the connection changes, so slow networks don't stall. /api/video?hls=1
+   answers {url (the mp4), hls (a signed playlist link)}; hls is missing until the episode's copy has been made.
+   Safari (iPhone, iPad, Mac) plays HLS itself; elsewhere the small hls.js library (vendor/hls.light.min.js, loaded
+   only when needed) does it. Anything that goes wrong falls back to the mp4. Data Saver keeps it at the lowest level. */
+const NATIVE_HLS = /Apple/.test(navigator.vendor || '') && !!document.createElement('video').canPlayType('application/vnd.apple.mpegurl');
+const saveData = () => !!(navigator.connection && navigator.connection.saveData);
+let HLSP = null;
+const hlsLib = () => HLSP || (HLSP = new Promise((ok, no) => {
+ if (window.Hls) return ok(window.Hls);
+ const sc = document.createElement('script'); sc.src = '/vendor/hls.light.min.js';
+ sc.onload = () => ok(window.Hls); sc.onerror = () => { HLSP = null; no(new Error('hls.js')); }; document.head.appendChild(sc);
+}));
+async function streamOf(e, lang = 'en'){
+ if (OFF && !BADOFF[e.id + ':' + lang]){ const o = await OFF.url(e.id, lang).catch(() => ''); if (o) return {url: o, off: true}; }
+ if (!VAPI || NOHLS[e.id]) return {url: await videoUrl(e, 'video', lang)};
+ const key = e.id + ':h' + (lang !== 'en' ? ':' + lang : ''), c = vcache[key]; if (c && c.exp > Date.now()) return c.s;
+ const r = await fetch(VAPI + (VAPI.includes('?') ? '&' : '?') + 'id=' + encodeURIComponent(e.id) + '&hls=1' + (lang !== 'en' ? '&lang=' + lang : ''), {headers: await authHeader()});
+ if (!r.ok) throw {code: 'locked', status: r.status};
+ const j = await r.json(), st = {url: j.url, hls: j.hls || ''}, exp = Date.now() + ((j.ttl || 300) - 30) * 1000;
+ vcache[key] = {s: st, url: j.url, exp}; vcache[e.id + (lang !== 'en' ? ':' + lang : '')] = {url: j.url, exp};
+ return st;
+}
+function dropHls(m){ if (m && m._hls){ try { m._hls.destroy(); } catch(err){} m._hls = null; } }
 document.title = `${SHOW} · Season ${HERE}`;
 document.querySelector('header.top h1').textContent = SHOW;
 document.getElementById('bk').href = '/' + (SCIENCE ? 'science' : VEDAS ? 'vedas' : 'whisker') + '#s' + HERE;
@@ -343,7 +367,7 @@ function render(){
  grid.innerHTML = [HERE].map(x => { const list = ALL.filter(e => seasonOf(e) === x);
   return `<h4>Season ${x}<small>${list.length} episode${list.length === 1 ? '' : 's'}</small></h4><div class="grid">` + list.map(e => `<button data-id="${esc(e.id)}"><span class="th"><img src="${esc(e.poster)}" alt="" loading="lazy">${pbar(e)}<em>${esc(e.len)}</em></span><b>${epIn(e)}. ${esc(e.title)}</b></button>`).join('') + `</div>`; }).join('');
  EPS = ALL.filter(e => seasonOf(e) === SEASON);
- if (cur >= 0){ const v = feed.querySelector('video,audio'); if (v){ v.pause(); v.remove(); } }
+ if (cur >= 0){ const v = feed.querySelector('video,audio'); if (v){ v.pause(); dropHls(v); v.remove(); } }
  cur = -1;
  feed.innerHTML = EPS.map(slideHTML).join('') + finHTML();
  feed.scrollTop = 0;
@@ -359,7 +383,7 @@ function openSeason(x, id){
 function slide(k){ return feed.querySelector(`.slide[data-i="${k}"]`); }
 function activate(k, opt = {}){
  if (k === cur && !opt.force) return;
- if (cur >= 0){ const old = slide(cur); const m = old && old.querySelector('video,audio'); if (m){ if (PROG && m.currentTime > 0 && EPS[cur]) PROG.tick(EPS[cur], m.currentTime, m.duration); m.pause(); m.remove(); } old && old.querySelectorAll('.nudge,.nextin,.tf').forEach(n => n.remove()); clearInterval(nextT); old && old.querySelector('.stage').classList.remove('playing', 'aonly'); }
+ if (cur >= 0){ const old = slide(cur); const m = old && old.querySelector('video,audio'); if (m){ if (PROG && m.currentTime > 0 && EPS[cur]) PROG.tick(EPS[cur], m.currentTime, m.duration); m.pause(); dropHls(m); m.remove(); } old && old.querySelectorAll('.nudge,.nextin,.tf').forEach(n => n.remove()); clearInterval(nextT); old && old.querySelector('.stage').classList.remove('playing', 'aonly'); }
  cur = k;
  grid.querySelectorAll('button[data-id]').forEach(b => b.setAttribute('aria-current', b.dataset.id === EPS[k].id ? 'true' : 'false'));
  try { history.replaceState(null, '', CLEAN + '#' + EPS[k].id); } catch(e){}
@@ -381,32 +405,52 @@ function activate(k, opt = {}){
  let counted = false;
  const lang = langOf(e);
  dubCaps(st, e, lang);
- videoUrl(e, useAudio ? 'audio' : 'video', lang).then(u => {
-  if (cur !== k || !v.isConnected) return;
-  v.src = at ? u + '#t=' + at.toFixed(2) : u;
-  if (at) v.addEventListener('loadedmetadata', () => { if (Math.abs(v.currentTime - at) > 0.5) v.currentTime = at; }, {once: true});
-  if (play) v.play().catch(() => { if (useAudio) return; v.muted = true; muted = true; syncSound(); v.play().catch(() => {}); });
- }).catch(err => {
+ const source = () => useAudio ? videoUrl(e, 'audio', lang).then(u => ({url: u, off: /^blob:/.test(u)})) : streamOf(e, lang);
+ // put a source on the element: the HLS copy when there is one (hls.js, or Safari's own player), else the mp4
+ const attach = (s, t, want) => {
+  dropHls(v);
+  const go = () => { if (want) v.play().catch(() => { if (useAudio) return; v.muted = true; muted = true; syncSound(); v.play().catch(() => {}); }); };
+  const seekTo = () => { if (t) v.addEventListener('loadedmetadata', () => { if (Math.abs(v.currentTime - t) > 0.5) v.currentTime = t; }, {once: true}); };
+  const mp4 = () => { if (cur !== k || !v.isConnected) return; dropHls(v); v.src = t ? s.url + '#t=' + t.toFixed(2) : s.url; seekTo(); go(); };
+  if (useAudio || s.off || !s.hls || NOHLS[e.id]) return mp4();
+  if (NATIVE_HLS){ v.src = s.hls + '&d=1'; seekTo(); go(); return; }
+  hlsLib().then(H => {
+   if (cur !== k || !v.isConnected) return;
+   if (!H || !H.isSupported()) return mp4();
+   const h = new H({enableWorker: false, startPosition: t || -1, capLevelToPlayerSize: true, maxBufferLength: 20, maxMaxBufferLength: 60,
+    abrEwmaDefaultEstimate: 400000, manifestLoadingMaxRetry: 2, levelLoadingMaxRetry: 2, fragLoadingMaxRetry: 3});
+   v._hls = h; let rec = 0;
+   h.on(H.Events.MANIFEST_PARSED, () => { if (saveData()) h.autoLevelCapping = 0; });
+   h.on(H.Events.ERROR, (ev, d) => {
+    if (!d.fatal || v._hls !== h) return;
+    if (d.type === H.ErrorTypes.MEDIA_ERROR && rec++ < 1){ h.recoverMediaError(); return; }
+    fix(true);
+   });
+   h.loadSource(s.hls); h.attachMedia(v); go();
+  }).catch(mp4);
+ };
+ source().then(s => { if (cur !== k || !v.isConnected) return; attach(s, at, play); }).catch(err => {
   // signed out (or the sign-in ran out): to the log-in page, then straight back here after signing in
   if (err && err.status === 401 && navigator.onLine !== false){ if (window.WOTW_GATE) window.WOTW_GATE.setNext(location.pathname + location.search + location.hash); toast('Please sign in to watch.'); setTimeout(() => location.replace('/account?mode=login'), 1200); return; }
   toast(err && err.status === 402 ? lockMsg(e, useAudio) : navigator.onLine === false ? 'No internet. Episodes you saved for offline play anytime: find them in Library.' : 'Could not load the video. Reload and try again.');
  });
  // links to the files are short-lived (a few minutes, so a copied link soon stops working): when one runs out
- // mid-episode the next request fails, so fetch a fresh link and carry on from the same moment
+ // mid-episode the next request fails, so fetch a fresh link and carry on from the same moment.
+ // An offline copy that won't play is skipped for this visit; HLS that fails twice falls back to the mp4.
  let fixes = 0;
- v.onerror = () => {
-  if (cur !== k || !v.isConnected || !v.getAttribute('src') || fixes++ > 2) return;
+ const fix = viaHls => {
+  if (cur !== k || !v.isConnected || fixes++ > 2) return;
+  if (/^blob:/.test(v.getAttribute('src') || '') && !v._hls) BADOFF[e.id + ':' + lang] = 1;
+  if (viaHls && fixes > 1) NOHLS[e.id] = 1;
   const t = v.currentTime || at, want = !userPaused && (play || t > 0);
   for (const key of Object.keys(vcache)) if (key === e.id || key.startsWith(e.id + ':')) delete vcache[key];
-  videoUrl(e, useAudio ? 'audio' : 'video', lang).then(u => {
-   if (cur !== k || !v.isConnected) return;
-   v.addEventListener('loadedmetadata', () => { if (t) v.currentTime = t; if (want) v.play().catch(() => {}); }, {once: true});
-   v.src = u;
-  }).catch(() => {});
+  source().then(s => { if (cur !== k || !v.isConnected) return; attach(s, t, want); }).catch(() => {});
  };
+ v.onerror = () => { if (v._hls || !v.getAttribute('src')) return; fix(/\/api\/hls\?/.test(v.getAttribute('src'))); };
  v.addEventListener('playing', () => { fixes = 0; }, {once: true});
  // ask for the next episode's link now, so swiping up starts it without waiting for the server
- if (EPS[k + 1]) videoUrl(EPS[k + 1], useAudio ? 'audio' : 'video', langOf(EPS[k + 1])).catch(() => {});
+ if (EPS[k + 1]) (useAudio ? videoUrl(EPS[k + 1], 'audio', langOf(EPS[k + 1])) : streamOf(EPS[k + 1], langOf(EPS[k + 1]))).catch(() => {});
+ if (!useAudio && !NATIVE_HLS) hlsLib().catch(() => {});
  v.ontimeupdate = () => { paint(st, v); capAt(st, v.currentTime); posState(v); if (PROG && v.currentTime > 0) PROG.tick(e, v.currentTime, v.duration); };
  v.onplay = () => { st.querySelectorAll('.nudge,.nextin').forEach(n => n.remove()); clearInterval(nextT); if (PROG && !counted){ counted = true; PROG.played(e, {l: lang, a: useAudio}); } userPaused = false; ppIcon(st, true); st.classList.add('playing'); document.body.classList.add('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'playing'; };
  v.onpause = () => { if (PROG && !v.ended){ PROG.tick(e, v.currentTime, v.duration); PROG.flush(); } ppIcon(st, false); st.classList.remove('playing'); document.body.classList.remove('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'paused'; };

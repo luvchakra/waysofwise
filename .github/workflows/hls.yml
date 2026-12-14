@@ -1,0 +1,50 @@
+# Makes the adaptive-streaming (HLS) copy of every episode (360p / 540p / full size, 4-second pieces) and puts it in
+# R2 hls/<base>/ (production/tools/hls_batch.py). The player (season.html) switches to it on its own once an
+# episode's master.m3u8 is there; until then, and as a fallback, it plays the mp4.
+# Uses the same R2 secrets as "Full text videos". Each run re-makes only episodes whose mp4 is newer than their HLS
+# copy, so replaced episodes (e.g. a Whisker redraw) catch up on their own every 2 hours. "force" re-makes regardless.
+# The "cors" job lets the site's own pages read from the bucket (GET/HEAD with Range, origin waysofwise.com only), so
+# pieces load straight from R2 instead of through Vercel. It needs an R2 token with bucket settings access; if the
+# token can't, the job warns and the player keeps using the site's /r2/ path.
+name: Adaptive streaming
+on:
+  schedule:
+    - cron: '47 */2 * * *'
+  workflow_dispatch:
+    inputs:
+      only: {description: 'Only these episode ids, comma separated (empty = all; ep01 includes its dubs)', required: false, default: ''}
+      force: {description: 'Re-make even if the HLS copy is newer than the mp4', type: boolean, default: false}
+permissions: {contents: read}
+concurrency: {group: hls, cancel-in-progress: false}
+env:
+  R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+  AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+  AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+  R2_BUCKET: waysofwise-media-apac
+  AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+  AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+jobs:
+  cors:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    steps:
+      - run: |
+          cat > cors.json <<'J'
+          {"CORSRules": [{"AllowedOrigins": ["https://waysofwise.com"], "AllowedMethods": ["GET", "HEAD"], "AllowedHeaders": ["range"],
+            "ExposeHeaders": ["Content-Length", "Content-Range", "Accept-Ranges"], "MaxAgeSeconds": 86400}]}
+          J
+          EP="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+          if aws --endpoint-url "$EP" --region auto s3api get-bucket-cors --bucket "$R2_BUCKET" 2>/dev/null | grep -q waysofwise.com; then echo "CORS already set"; exit 0; fi
+          aws --endpoint-url "$EP" --region auto s3api put-bucket-cors --bucket "$R2_BUCKET" --cors-configuration file://cors.json \
+            && echo "CORS set" || echo "::warning::Could not set CORS on the bucket (token lacks bucket settings access). Pieces go through /r2/ on the site."
+  encode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix: {shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: python3 production/tools/hls_batch.py --shard ${{ matrix.shard }} --shards 16 --only "${{ inputs.only || '' }}" ${{ inputs.force && '--force' || '' }}
