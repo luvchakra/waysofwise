@@ -1,0 +1,43 @@
+# Redraws published Whisker episodes with the current engine (safe zones, tall-phone width) and puts them in R2,
+# keeping each episode's published soundtrack. The old file is kept at orig/epNN.mp4 the first time.
+# Run it from the Actions tab (Whisker redraw > Run workflow). Episodes that already have orig/ are skipped
+# unless "force". "review" uploads to redraw/epNN.mp4 and leaves the live files alone.
+# Uses the same R2 secrets as "Full text videos", which then re-makes the Full text copies on its next run.
+name: Whisker redraw
+on:
+  workflow_dispatch:
+    inputs:
+      only: {description: 'Only these episode ids, comma separated (empty = all 48)', required: false, default: ''}
+      force: {description: 'Redraw even if orig/ already exists', type: boolean, default: false}
+      review: {description: 'Upload to redraw/ only (do not replace live files)', type: boolean, default: false}
+permissions: {contents: read}
+concurrency: {group: whisker-redraw, cancel-in-progress: false}
+jobs:
+  redraw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix: {shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}
+    env:
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET: waysofwise-media-apac
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+    defaults: {run: {working-directory: production/whisker/framework}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter libcairo2-dev pkg-config
+      - run: |
+          pip install -q pycairo scipy pillow numpy soundfile rapidocr_onnxruntime
+          mkdir -p ~/.fonts
+          for f in ofl/yatraone/YatraOne-Regular.ttf ofl/kalam/Kalam-Regular.ttf ofl/kalam/Kalam-Bold.ttf "ofl/cormorantgaramond/CormorantGaramond%5Bwght%5D.ttf"; do
+            curl -sfL -o ~/.fonts/"$(basename "$f")" "https://raw.githubusercontent.com/google/fonts/main/$f"
+          done
+          fc-cache -f >/dev/null
+      - run: python3 rerender/batch_r2.py --shard ${{ matrix.shard }} --shards 16 --only "${{ inputs.only }}" ${{ inputs.force && '--force' || '' }} ${{ inputs.review && '--review' || '' }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'logs-${{ matrix.shard }}', path: 'production/whisker/framework/work/*.log', if-no-files-found: ignore, retention-days: 7}
