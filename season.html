@@ -150,6 +150,15 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
 .sheet button:focus-visible,.sheet a:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:10px}
 .nudge{position:absolute;z-index:3;left:50%;top:40%;transform:translateX(-50%);border:0;border-radius:99px;padding:12px 20px;background:var(--acc);color:#2b1a1e;font:700 16px Inter,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45);white-space:nowrap}
 .nudge:focus-visible{outline:3px solid #fff}
+.netoff{position:absolute;z-index:4;top:50%;left:16px;right:76px;margin-inline:auto;width:fit-content;max-width:290px;box-sizing:border-box;transform:translateY(-50%);background:#24151f;border:1.5px solid rgba(240,169,72,.55);box-shadow:0 10px 30px rgba(0,0,0,.55);padding:20px 22px 18px;border-radius:18px;font:500 15px/1.55 Inter,system-ui,sans-serif;text-align:center;text-wrap:balance;color:#fff6ea}
+.netoff svg{display:block;margin:0 auto 8px;color:var(--acc)}
+.netoff b{display:block;font:700 18px/1.3 Inter,system-ui,sans-serif;margin-bottom:6px}
+.netoff p{margin:0 0 14px}
+.netoff small{display:block;margin-top:12px;color:#d9c3b0;font-size:13px}
+.netoff .nb{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.netoff .nb a,.netoff .nb button{border:0;border-radius:99px;padding:10px 16px;font:700 15px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none;background:var(--acc);color:#2b1a1e}
+.netoff .nb .sec{background:transparent;color:#fff6ea;border:1.5px solid rgba(255,246,234,.4)}
+.netoff :focus-visible{outline:3px solid #fff;outline-offset:2px}
 .nextin{position:absolute;z-index:3;left:50%;top:calc(40% + 58px);transform:translateX(-50%);padding:4px 10px;border-radius:99px;background:rgba(20,10,18,.75);font:600 13px Inter,sans-serif;white-space:nowrap;pointer-events:none}
 .empty{height:100dvh;display:grid;place-items:center;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){.act span,.hint,.toast{transition:none}}
@@ -265,9 +274,33 @@ const VBASE = (window.WOTW && window.WOTW.VIDEO_BASE) || '', VAPI = (window.WOTW
 const vcache = {};
 async function authHeader(){ const t = window.WOTW_AUTH ? await window.WOTW_AUTH.token() : ''; return t ? {Authorization: 'Bearer ' + t} : {}; }
 const OFF = window.WOTW_OFFLINE, BADOFF = {}, NOHLS = {};
+/* No internet: a friendly message box on the player instead of a black screen or a spinner. It says what still works
+   (episodes saved with Watch offline, with a link to them in Library) and carries on by itself when the connection is
+   back: on the browser's 'online' event, and every 10 s while the box shows in case the browser never tells us. */
+const offNow = () => navigator.onLine === false;
+const netErr = err => !!err && (err.offline || err instanceof TypeError || offNow());   // fetch() fails with a TypeError when there is no connection
+let NET = null;   // {k, again, t}: the episode waiting for the internet and how to carry on
+const WIFI_OFF = '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 4.2-2.6M10.7 5.1A15 15 0 0 1 22 8.8M5 12.5a10 10 0 0 1 3.4-2.1M15.5 10.6a10 10 0 0 1 3.5 1.9M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/><path d="M3 3l18 18"/></svg>';
+function netGone(st, k, again, mid){
+ netHide(); document.getElementById('hint').style.opacity = 0; toastEl.classList.remove('on');
+ NET = {k, again, t: setInterval(() => { if (!offNow()) netBack(); }, 10000)};
+ const box = document.createElement('div'); box.className = 'netoff'; box.setAttribute('role', 'status');
+ const paint = n => {
+  box.innerHTML = WIFI_OFF + `<b>${mid ? 'Oops, the internet went away' : 'No internet right now'}</b>`
+   + `<p>${mid ? 'We paused the story right here.' : 'This episode needs the internet to play.'}${n ? ` Your ${n === 1 ? 'saved episode plays' : n + ' saved episodes play'} anytime, even without it.` : ' Check the Wi-Fi or mobile data.'}</p>`
+   + `<div class="nb">${n ? '<a href="/library#s-off">Watch saved episodes</a>' : ''}<button type="button" class="nrt${n ? ' sec' : ''}">Try again</button></div>`
+   + `<small>It carries on by itself when you are back online.</small>`;
+ };
+ paint(0); st.appendChild(box);
+ if (OFF) OFF.list().then(ms => { const n = ms.filter(m => m.ready).length; if (n && box.isConnected) paint(n); }).catch(() => {});
+}
+function netHide(){ if (NET){ clearInterval(NET.t); NET = null; } feed.querySelectorAll('.netoff').forEach(n => n.remove()); }
+function netBack(){ if (!NET) return; const n = NET; netHide(); if (n.k === cur) n.again(); }
+addEventListener('online', netBack);
 async function videoUrl(e, kind, lang = 'en'){
  // an episode kept for offline plays from this device (also online: no data used). The audio element plays the mp4 too
  if (OFF && !BADOFF[e.id + ':' + lang]){ const o = await OFF.url(e.id, lang).catch(() => ''); if (o) return o; }
+ if (VAPI && offNow()) throw {offline: true};
  const aud = kind === 'audio' && !!e.audio, key = e.id + (aud ? ':a' : '') + (lang !== 'en' ? ':' + lang : '');
  if (!VAPI) return VBASE + (lang !== 'en' ? lang + '/' : '') + (aud ? e.audio : e.video);
  const c = vcache[key]; if (c && c.exp > Date.now()) return c.url;
@@ -290,6 +323,7 @@ const hlsLib = () => HLSP || (HLSP = new Promise((ok, no) => {
 }));
 async function streamOf(e, lang = 'en'){
  if (OFF && !BADOFF[e.id + ':' + lang]){ const o = await OFF.url(e.id, lang).catch(() => ''); if (o) return {url: o, off: true}; }
+ if (VAPI && offNow()) throw {offline: true};
  if (!VAPI || NOHLS[e.id]) return {url: await videoUrl(e, 'video', lang)};
  const key = e.id + ':h' + (lang !== 'en' ? ':' + lang : ''), c = vcache[key]; if (c && c.exp > Date.now()) return c.s;
  const r = await fetch(VAPI + (VAPI.includes('?') ? '&' : '?') + 'id=' + encodeURIComponent(e.id) + '&hls=1' + (lang !== 'en' ? '&lang=' + lang : ''), {headers: await authHeader()});
@@ -463,7 +497,7 @@ function openSeason(x, id){
 function slide(k){ return feed.querySelector(`.slide[data-i="${k}"]`); }
 function activate(k, opt = {}){
  if (k === cur && !opt.force) return;
- if (cur >= 0){ const old = slide(cur); const m = old && old.querySelector('video,audio'); if (m){ if (PROG && m.currentTime > 0 && EPS[cur]) PROG.tick(EPS[cur], m.currentTime, m.duration); m.pause(); dropHls(m); m.remove(); } old && old.querySelectorAll('.nudge,.nextin,.tf').forEach(n => n.remove()); clearInterval(nextT); old && old.querySelector('.stage').classList.remove('playing', 'aonly'); }
+ if (cur >= 0){ const old = slide(cur); const m = old && old.querySelector('video,audio'); if (m){ if (PROG && m.currentTime > 0 && EPS[cur]) PROG.tick(EPS[cur], m.currentTime, m.duration); m.pause(); dropHls(m); m.remove(); } old && old.querySelectorAll('.nudge,.nextin,.tf').forEach(n => n.remove()); netHide(); clearInterval(nextT); old && old.querySelector('.stage').classList.remove('playing', 'aonly'); }
  cur = k;
  grid.querySelectorAll('button[data-id]').forEach(b => b.setAttribute('aria-current', b.dataset.id === EPS[k].id ? 'true' : 'false'));
  try { history.replaceState(null, '', CLEAN + '#' + EPS[k].id); } catch(e){}
@@ -514,30 +548,37 @@ function activate(k, opt = {}){
   }).catch(() => NATIVE_HLS ? native() : mp4());
  };
  v.addEventListener('resize', () => paintQ(st, v)); v.addEventListener('loadedmetadata', () => paintQ(st, v));
- source().then(s => { if (cur !== k || !v.isConnected) return; attach(s, at, play); }).catch(err => {
+ const start = () => source().then(s => { if (cur !== k || !v.isConnected) return; attach(s, at, play); }).catch(err => {
+  if (cur !== k || !v.isConnected) return;
+  if (err && err.status !== 401 && err.status !== 402 && netErr(err)) return netGone(st, k, start);
   // signed out (or the sign-in ran out): to the log-in page, then straight back here after signing in
   if (err && err.status === 401 && navigator.onLine !== false){ if (window.WOTW_GATE) window.WOTW_GATE.setNext(location.pathname + location.search + location.hash); toast('Please sign in to watch.'); setTimeout(() => location.replace('/account?mode=login'), 1200); return; }
-  toast(err && err.status === 402 ? lockMsg(e, useAudio) : navigator.onLine === false ? 'No internet. Episodes you saved for offline play anytime: find them in Library.' : 'Could not load the video. Reload and try again.');
+  toast(err && err.status === 402 ? lockMsg(e, useAudio) : 'Could not load the video. Reload and try again.');
  });
+ start();
  // links to the files are short-lived (a few minutes, so a copied link soon stops working): when one runs out
  // mid-episode the next request fails, so fetch a fresh link and carry on from the same moment.
  // An offline copy that won't play is skipped for this visit; HLS that fails twice falls back to the mp4.
  let fixes = 0;
  const fix = viaHls => {
-  if (cur !== k || !v.isConnected || fixes++ > 2) return;
+  if (cur !== k || !v.isConnected) return;
+  if (offNow() && !/^blob:/.test(v.getAttribute('src') || '')){ if (!NET) netGone(st, k, () => { fixes = 0; fix(viaHls); }, v.currentTime > 0); return; }
+  if (fixes++ > 2) return;
   if (/^blob:/.test(v.getAttribute('src') || '') && !v._hls) BADOFF[e.id + ':' + lang] = 1;
   if (viaHls && fixes > 1) NOHLS[e.id] = 1;
   const t = v.currentTime || at, want = !userPaused && (play || t > 0);
   for (const key of Object.keys(vcache)) if (key === e.id || key.startsWith(e.id + ':')) delete vcache[key];
-  source().then(s => { if (cur !== k || !v.isConnected) return; attach(s, t, want); }).catch(() => {});
+  source().then(s => { if (cur !== k || !v.isConnected) return; attach(s, t, want); }).catch(err => { if (netErr(err) && err.status !== 401 && err.status !== 402) netGone(st, k, () => { fixes = 0; fix(viaHls); }, t > 0); });
  };
+ // the picture ran out of loaded video while the connection is gone (an offline copy never needs it)
+ v.addEventListener('waiting', () => { if (cur === k && offNow() && !NET && !/^blob:/.test(v.getAttribute('src') || '')){ const was = !userPaused; netGone(st, k, () => { fixes = 0; fix(!!v.dataset.hls); if (was) userPaused = false; }, v.currentTime > 0); } });
  v.onerror = () => { if (v._hls || !v.getAttribute('src')) return; fix(/\/api\/hls\?/.test(v.getAttribute('src'))); };
  v.addEventListener('playing', () => { fixes = 0; }, {once: true});
  // ask for the next episode's link now, so swiping up starts it without waiting for the server
  if (EPS[k + 1]) (useAudio ? videoUrl(EPS[k + 1], 'audio', langOf(EPS[k + 1])) : streamOf(EPS[k + 1], langOf(EPS[k + 1]))).catch(() => {});
  if (!useAudio && !NATIVE_HLS) hlsLib().catch(() => {});
  v.ontimeupdate = () => { paint(st, v); capAt(st, v.currentTime); posState(v); if (PROG && v.currentTime > 0) PROG.tick(e, v.currentTime, v.duration); };
- v.onplay = () => { st.querySelectorAll('.nudge,.nextin').forEach(n => n.remove()); clearInterval(nextT); if (PROG && !counted){ counted = true; PROG.played(e, {l: lang, a: useAudio}); } userPaused = false; ppIcon(st, true); st.classList.add('playing'); document.body.classList.add('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'playing'; };
+ v.onplay = () => { st.querySelectorAll('.nudge,.nextin').forEach(n => n.remove()); if (NET && NET.k === k && !offNow()) netHide(); clearInterval(nextT); if (PROG && !counted){ counted = true; PROG.played(e, {l: lang, a: useAudio}); } userPaused = false; ppIcon(st, true); st.classList.add('playing'); document.body.classList.add('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'playing'; };
  v.onpause = () => { if (PROG && !v.ended){ PROG.tick(e, v.currentTime, v.duration); PROG.flush(); } ppIcon(st, false); st.classList.remove('playing'); document.body.classList.remove('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'paused'; };
  v.onended = () => {
   if (PROG) PROG.done(e, v.duration);
@@ -778,6 +819,7 @@ feed.addEventListener('click', ev => {
  const s = ev.target.closest('.slide[data-i]'); if (!s) return; const k = +s.dataset.i;
  if (k !== cur) return;
  if (ev.target.closest('.bar')) return;
+ if (ev.target.closest('.netoff')){ if (ev.target.closest('.nrt')){ unlocked = true; if (offNow()){ const sm = ev.target.closest('.netoff').querySelector('small'); if (sm) sm.textContent = 'Still no internet. We keep checking and carry on by ourselves.'; } else netBack(); } return; }
  if (ev.target.closest('.tap')) return tapAt(ev);
  if (ev.target.closest('.ppb')) return toggle();
  if (ev.target.closest('.audb')){ audioMode = !audioMode; bgAudio = false; try { localStorage.setItem('wotw.audio', audioMode ? '1' : '0'); } catch(e){} unlocked = true; syncAudio(); reopen(); toast(audioMode ? 'Audio only: the story keeps playing with the screen off.' : 'Back to video.'); return; }
