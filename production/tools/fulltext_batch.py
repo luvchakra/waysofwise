@@ -16,7 +16,7 @@ EP = f"https://{os.environ['R2_ACCOUNT_ID']}.r2.cloudflarestorage.com"; B = os.e
 def aws(*args, check=True): return subprocess.run(['aws', '--endpoint-url', EP, '--region', 'auto', *args], check=check, capture_output=True, text=True)
 
 ids = []
-for f in ('episodes.json', 'vedas.json', 'science.json', 'eng.json', 'sci.json'):
+for f in ('episodes.json', 'vedas.json', 'science.json', 'eng.json', 'sci.json', 'comp.json'):
     ids += [e['id'] for e in json.load(open(os.path.join(F.ROOT, f))) if e.get('video')]
 if a.only: ids = [i for i in ids if i in a.only.split(',')]
 ids = [i for n, i in enumerate(ids) if n % a.shards == a.shard]
@@ -28,7 +28,7 @@ def listing(prefix, delim=False):
         for o in j.get('Contents', []): out[o['Key']] = o['LastModified']
         tok = j.get('NextContinuationToken')
         if not tok: return out
-mod = {**listing('', True), **listing('vedas/'), **listing('science/'), **listing('eng/'), **listing('sci/'), **listing('clean/'), **listing('text/')}
+mod = {**listing('', True), **listing('vedas/'), **listing('science/'), **listing('eng/'), **listing('sci/'), **listing('comp/'), **listing('clean/'), **listing('text/')}
 def fresh(key):
     t = mod.get(f'text/{key}')
     return bool(t) and t > mod.get(key, '') and t > mod.get(f'clean/{key}', '')

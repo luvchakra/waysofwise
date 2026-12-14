@@ -18,6 +18,7 @@ Only `main` deploys. `vercel.json` sets `git.deploymentEnabled` to `{"**": false
 | `/superstitions` | The Ways of Superstitions season shelf (Kaalu and Tara). Episodes play in `/season?series=superstitions&s=N` (`SCIENCE_ON_SITE` in `config.js`). Inside the code the series key is still `science` (`science.json`, R2 `science/<id>.mp4`, ids `wos01`...). `?series=science` is an old address and still opens Superstitions |
 | `/science` | The Ways of Science season shelf (Mili, Gappu, Chipku the gecko and Dabba the robot; school science as stories). Episodes play in `/season?series=sci&s=N` (`SCI_ON_SITE` in `config.js`). Series key `sci` (`sci.json`, R2 `sci/<id>.mp4` and `clean/sci/<id>.mp4`, ids `sci01`..., posters `img/sci/`) |
 | `/english` | The Ways of English season shelf (Rumi, Bittu and Myna Ma'am at Shabdpur Junction; school English as stories). Episodes play in `/season?series=eng&s=N` (`ENG_ON_SITE` in `config.js`). Series key `eng` (`eng.json`, R2 `eng/<id>.mp4` and `clean/eng/<id>.mp4`, ids `eng01`..., posters `img/eng/`) |
+| `/computers` | The Ways of Computers season shelf (Kabir, his sister Chutki, Mausa-ji the mouse and Pixel the screen sprite; school computer studies as stories). Episodes play in `/season?series=comp&s=N` (`COMP_ON_SITE` in `config.js`). Series key `comp` (`comp.json`, R2 `comp/<id>.mp4` and `clean/comp/<id>.mp4`, ids `cmp01`..., posters `img/comp/`). Episodes are made with `production/comp/framework` |
 | `/library` | Your library: Continue watching, Shared with you, History (by day, remove or clear), Your shares, Purchases |
 | `/e/<id>` | Short share link (`api/e.js`): link preview for WhatsApp/Instagram/X, then opens the episode. `?t=42` starts at 0:42, `?r=<code>` says who shared it |
 | `/admin` | Paywall settings: per episode, video and audio can each be Free (default) or Members. Password protected |
@@ -29,6 +30,7 @@ Only `main` deploys. `vercel.json` sets `git.deploymentEnabled` to `{"**": false
 - `science.json`: The Ways of Superstitions episodes. `id` is `wos01`, `wos02`, ...; the video API serves them from `science/<id>.mp4` in R2.
 - `eng.json`: The Ways of English episodes. `id` is `eng01`, `eng02`, ... (3 seasons of 10 planned); the video API serves them from `eng/<id>.mp4` in R2. Database id checks for `eng` ids: `supabase/020_eng_series.sql`. Render kit: `production/eng/`.
 - `sci.json`: The Ways of Science episodes. `id` is `sci01`, `sci02`, ... (3 seasons of 10 planned); the video API serves them from `sci/<id>.mp4` in R2. Database id checks for `sci` ids: `supabase/020_eng_series.sql` (it covers both new series).
+- `comp.json`: The Ways of Computers episodes. `id` is `cmp01`, `cmp02`, ... (3 seasons of 10 planned); the video API serves them from `comp/<id>.mp4` in R2. Database id checks for `cmp` ids: `supabase/021_comp_series.sql` (run after 020). Render kit: `production/comp/`.
 - `img/`: posters.
 
 ## Videos

@@ -12,6 +12,7 @@ window.WOTW = {
   VEDAS_ON_SITE: true, // true once the Vedas videos are uploaded to R2 (vedas/<id>.mp4, e.g. vedas/v01.mp4, vedas/s2e01.mp4)
   ENG_ON_SITE: true, // The Ways of English (key eng, eng.json): plays on the site; videos in R2 as eng/<id>.mp4, e.g. eng/eng01.mp4
   SCIENCE_ON_SITE: true, // true once the Science videos are uploaded to R2 (science/<id>.mp4, e.g. science/wos01.mp4)
+  COMP_ON_SITE: true, // The Ways of Computers (key comp, comp.json): plays on the site; videos in R2 as comp/<id>.mp4, e.g. comp/cmp01.mp4
   SCI_ON_SITE: true, // The Ways of Science (key sci, sci.json): plays on the site; videos in R2 as sci/<id>.mp4, e.g. sci/sci01.mp4
   SUPABASE_URL: 'https://uunbndrocnohsicgiqdm.supabase.co',
   SUPABASE_KEY: 'sb_publishable_nd3-B_p48ErIHqVgA9-D6w_Al_xJkoi'
