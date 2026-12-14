@@ -438,6 +438,20 @@
   "video": "s4e04.mp4"
  },
  {
+  "id": "s4e05",
+  "season": 4,
+  "n": 5,
+  "title": "The Man Under the Cart",
+  "len": "9:00",
+  "src": "/season?series=vedas&s=4#s4e05",
+  "poster": "img/vedas/s4e05.webp",
+  "blurb": "Rohan has forty-two mosquito bites and one maths problem he can't crack, and Mr Bose sends the kids hunting for \"the man under the car\". Baba tells of Raikva, the scruffy sage under his cart whom a rich king had to learn to ask humbly.",
+  "nugget": "The wisest man in the land was under a cart, and he couldn't be bought. Wisdom hides in unexpected places; ask humbly, and listen.",
+  "source": "Chandogya Upanishad 4.1.3, 4.1.8, 4.3.1, 4.3.3; 4.1-4.2 (paraphrase)",
+  "page": "/season?series=vedas&s=4",
+  "video": "s4e05.mp4"
+ },
+ {
   "id": "s4e06",
   "season": 4,
   "n": 6,
