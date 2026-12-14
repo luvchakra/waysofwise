@@ -18,3 +18,10 @@ python3 ../../safe_zones.py out/ep01.mp4 --series whisker
   and the total to the published video. Mouths follow the published audio.
 - `render.py` writes the same number of frames as the published file and copies its audio track.
 - Published files: R2 `epNN.mp4` (fetch a GET link with the worker endpoint, `/api/worker?op=presign`).
+
+## Redraw from R2 with GitHub Actions (no container needed)
+
+Actions tab > **Whisker redraw** > Run workflow. 16 runners each take every 16th episode, read R2 `epNN.mp4`,
+redraw it as above, keep the old file at `orig/epNN.mp4` and upload the new `epNN.mp4` (about an hour for
+all 48). Tick **review** to upload to `redraw/epNN.mp4` instead. Logs (retime, checker) are attached to the
+run. Same script locally: `python3 rerender/batch_r2.py --only ep05` (needs the R2 env vars).
