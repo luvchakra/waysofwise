@@ -35,6 +35,7 @@ def load_timed(fw, story, ocr_path, pub, verbose=True):
     spec.loader.exec_module(mod); ep = mod.EP.build()
     segs = segments(json.load(open(ocr_path)))
     order = [i for s in ep.shots for i in s.line_ids]
+    nocap = {i for s in ep.shots if s.name in ('title', 'end', 'source', 'season') for i in s.line_ids}   # cards draw no captions
     # match each line (in order) to the OCR segment whose text matches best, scanning forward
     meas, k = {}, 0
     for i in order:
@@ -44,7 +45,7 @@ def load_timed(fw, story, ocr_path, pub, verbose=True):
             if r > best: best, bj = r, j
         if bj is not None and best > 0.45:
             meas[i] = (segs[bj]['start'], segs[bj]['end'], best); k = bj + 1
-        elif verbose: print('  no caption found for line', i, ep.L[i]['text'][:50])
+        elif verbose and i not in nocap and len(norm(ep.L[i]['text'])) >= 6: print('  no caption found for line', i, ep.L[i]['text'][:50])
     # published audio for mouth envelopes
     wav = os.path.join(tmp, 'pub.wav')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', pub, '-ac', '1', '-ar', '44100', wav], check=True)
@@ -60,11 +61,21 @@ def load_timed(fw, story, ocr_path, pub, verbose=True):
         # predicted 'at' vs measured onset: fix each line's duration from the gap to the next measured line
         offs = [meas[i][0] - ep.L[i]['at'] for i in order if i in meas]
         c = float(np.median(offs))                    # constant OCR onset offset
-        for a, b in zip(order, order[1:]):
-            if a in meas and b in meas:
-                err = (meas[b][0] - meas[a][0]) - (ep.L[b]['at'] - ep.L[a]['at'])
-                ep.L[a]['dur'] = max(0.3, ep.L[a]['dur'] + err)
+        mo = [i for i in order if i in meas]
+        for a, b in zip(mo, mo[1:]):
+            # lines between two measured ones (caption not found): the gap error goes on the line just before b
+            err = (meas[b][0] - meas[a][0]) - (ep.L[b]['at'] - ep.L[a]['at'])
+            fix = order[order.index(b) - 1]
+            ep.L[fix]['dur'] = max(0.3, ep.L[fix]['dur'] + err)
     ep._timing()
+    # whole-episode shift: captions show ~0.06 s before their line starts (fade-in seen at 8 fps). A different
+    # offset means the opening ran a little longer or shorter when it was published: move the title hold.
+    offs = [meas[i][0] - ep.L[i]['at'] for i in order if i in meas]
+    if offs:
+        sh = float(np.median(offs)) + 0.06
+        if abs(sh) > 0.03 and any(x.name == 'title' for x in ep.shots):
+            ep.title_hold = max(0.5, ep.title_hold + sh)
+            ep._timing()
     # closing cards (no voice lines): match their starts to the published video, and its total length
     dur_pub = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', pub],
                                    capture_output=True, text=True).stdout)
