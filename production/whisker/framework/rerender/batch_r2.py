@@ -19,6 +19,7 @@ def aws(*args, check=True): return subprocess.run(['aws', '--endpoint-url', EP, 
 def exists(key): return aws('s3api', 'head-object', '--bucket', B, '--key', key, check=False).returncode == 0
 def run(cmd, log):
     with open(log, 'w') as f: r = subprocess.run(cmd, stdout=f, stderr=subprocess.STDOUT)
+    if r.returncode: print(open(log).read()[-1500:])
     return r.returncode
 
 eps = sorted(os.path.basename(s).split('_')[0] for s in glob.glob(os.path.join(FW, 'stories', 'ep[0-9][0-9]_*.py')))
@@ -37,7 +38,7 @@ for ep in eps:
     rt = open(w('.retime.log')).read(); print(rt.strip().splitlines()[-1] if rt.strip() else '(no retime output)')
     if 'no caption found' in rt: failed.append(ep + ' retime'); continue
     if run(py + [os.path.join(HERE, 'render.py'), FW, story, ocr, pub, out, str(os.cpu_count() or 4)], w('.render.log')):
-        failed.append(ep + ' render'); print(open(w('.render.log')).read()[-800:]); continue
+        failed.append(ep + ' render'); continue
     run(py + [CHECK, out, '--series', 'whisker'], w('.check.log')); print(open(w('.check.log')).read().splitlines()[1:2])
     if a.review:
         aws('s3', 'cp', out, f's3://{B}/redraw/{ep}.mp4', '--content-type', 'video/mp4')

@@ -29,7 +29,7 @@ jobs:
     defaults: {run: {working-directory: production/whisker/framework}}
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter libcairo2-dev pkg-config
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter libcairo2-dev pkg-config libgl1 libglib2.0-0
       - run: |
           pip install -q pycairo scipy pillow numpy soundfile rapidocr_onnxruntime
           mkdir -p ~/.fonts
