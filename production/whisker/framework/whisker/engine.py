@@ -6,7 +6,7 @@ Any actor/set value can be animated:
   lambda tl, d: ...   -> anything (tl = seconds into the shot, d = shot length)
 Plain numbers and tuples (like look=(0.6, 0.7)) are fixed values.
 """
-import math, os, json, inspect
+import math, os, sys, json, inspect
 import numpy as np
 import cairo
 from PIL import Image, ImageFilter
@@ -40,10 +40,11 @@ CAST = {
 # Instagram Reels safe zone (1080x1920): keep text clear of top bar, right-hand buttons
 # and the bottom caption/username area. The margins are shared by every series in production/safe-zones.json
 # (see production/CAPTIONS.md and production/whisker/SAFE-ZONES.md); the numbers here are never looser than it.
-SAFE = dict(top=270, bottom=1248, left=70, right=930)
+SAFE = dict(top=270, bottom=1248, left=160, right=920)
 CAP_TOP_Y = 330          # baseline of the first caption line in 'top' mode: cap height starts ~15%, as in all 48 episodes
 CAP_MAX_LINES = 4        # Whisker exception (shared rule is 2); longer lines shrink the font instead of growing down
 CAP_MIN_SIZE = 40
+TALL_PHONE = {'x0': 0.148, 'x1': 0.852}   # 20:9 phones filling the screen crop ~15% per side: words stay in x 160-920
 
 
 def _load_safe():
@@ -57,6 +58,9 @@ def _load_safe():
             SAFE['left'] = max(SAFE['left'], round(z['left'] * W))
             SAFE['right'] = min(SAFE['right'], round((1 - z['right']) * W))
             SAFE['bottom'] = min(SAFE['bottom'], round((1 - z.get('bottom_soft', z['bottom'])) * H))
+            tp = json.load(open(f)).get('tall_phone', TALL_PHONE)
+            SAFE['left'] = max(SAFE['left'], round(tp['x0'] * W))
+            SAFE['right'] = min(SAFE['right'], round(tp['x1'] * W))
             return f
 
 
@@ -378,15 +382,29 @@ def _wrap(ctx, text, maxw):
     return lines
 
 
+def fit_size(ctx, text, font, size, max_lines, min_size, outline=9, weight=cairo.FONT_WEIGHT_BOLD,
+             slant=cairo.FONT_SLANT_NORMAL):
+    """Largest size from `size` down to `min_size` at which `text` wraps to at most `max_lines` lines inside SAFE."""
+    maxw = SAFE['right'] - SAFE['left'] - 2 * outline - 16   # same width text_block uses by default
+    n = 0
+    for sz in range(size, min_size - 1, -2):
+        ctx.select_font_face(font, slant, weight); ctx.set_font_size(sz)
+        n = len(_wrap(ctx, text, maxw))
+        if n <= max_lines:
+            return sz, n
+    if max_lines > 1 and text not in _TOO_LONG:
+        _TOO_LONG.add(text)
+        print(f'  caption needs {n} lines even at {min_size}px, split it: {text[:60]}...', file=sys.stderr)
+    return min_size, n
+
+
+_TOO_LONG = set()
+
+
 def caption_size(ctx, text, italic=False, size=48):
     """Caption font size: 48 px, shrunk (not below CAP_MIN_SIZE) until the text fits in CAP_MAX_LINES lines."""
-    slant = cairo.FONT_SLANT_ITALIC if italic else cairo.FONT_SLANT_NORMAL
-    while size > CAP_MIN_SIZE:
-        ctx.select_font_face('Inter', slant, cairo.FONT_WEIGHT_BOLD); ctx.set_font_size(size)
-        if len(_wrap(ctx, text, SAFE['right'] - SAFE['left'])) <= CAP_MAX_LINES:
-            break
-        size -= 2
-    return size
+    return fit_size(ctx, text, 'Inter', size, CAP_MAX_LINES, CAP_MIN_SIZE, outline=9,
+                    slant=cairo.FONT_SLANT_ITALIC if italic else cairo.FONT_SLANT_NORMAL)[0]
 
 
 def text_block(ctx, text, font, size, y, color, alpha=1.0, maxw=None, weight=cairo.FONT_WEIGHT_NORMAL,
@@ -394,7 +412,7 @@ def text_block(ctx, text, font, size, y, color, alpha=1.0, maxw=None, weight=cai
     if alpha <= 0.01 or not text:
         return y
     cx = cx if cx is not None else (SAFE['left'] + SAFE['right']) / 2
-    maxw = maxw or (SAFE['right'] - SAFE['left'])
+    maxw = maxw or (SAFE['right'] - SAFE['left'] - 2 * outline - 16)   # the outline and glyph overhang stay inside SAFE too
     ctx.select_font_face(font, slant, weight)
     ctx.set_font_size(size)
     lines = _wrap(ctx, text, maxw)
@@ -424,7 +442,7 @@ def source_card(ctx, quotes, tl, dur):
     ctx.set_font_size(size)
     h = 0
     for i, (q, r) in enumerate(quotes):
-        h += len(_wrap(ctx, '\u201c' + q + '\u201d', SAFE['right'] - SAFE['left'])) * size * 1.22 + 26 + 48 + (70 if i < len(quotes) - 1 else 0)
+        h += len(_wrap(ctx, '\u201c' + q + '\u201d', SAFE['right'] - SAFE['left'] - 2 * 11 - 16)) * size * 1.22 + 26 + 48 + (70 if i < len(quotes) - 1 else 0)
     y = max(520, 960 - h / 2)
     for i, (q, r) in enumerate(quotes):
         ai = a * smooth((tl - 0.5 - 0.9 * i) / 0.9)
@@ -443,8 +461,11 @@ def overlays(ctx, ep, s, tl):
         half = len(words) // 2 if len(words) > 3 else 0
         top, big = (' '.join(words[:half]), ' '.join(words[half:])) if half else ('', ep.title)
         text_block(ctx, top, 'Yatra One', 70, 470, '#fff1d6', a, outline=10)
-        text_block(ctx, big, 'Yatra One', 116, 600, '#ffe0a6', a, outline=14, lh=1.05)
-        text_block(ctx, ep.subtitle, 'Kalam', 50, 600 + 116 * 1.05 * (1 if len(big) < 15 else 2) + 10, '#fff6e6',
+        bsz, bn = fit_size(ctx, big, 'Yatra One', 116, 1, 92, outline=14, weight=cairo.FONT_WEIGHT_NORMAL)
+        if bn > 1:   # keep a short title on one line if a slightly smaller size does it; otherwise two lines
+            bsz, bn = fit_size(ctx, big, 'Yatra One', 116, 2, 84, outline=14, weight=cairo.FONT_WEIGHT_NORMAL)
+        text_block(ctx, big, 'Yatra One', bsz, 600, '#ffe0a6', a, outline=14, lh=1.05)
+        text_block(ctx, ep.subtitle, 'Kalam', 50, 600 + bsz * 1.05 * bn + 10, '#fff6e6',
                    a * smooth((tl - 0.5) / 0.7), outline=8)
         return
     if s.name == 'source':
@@ -454,9 +475,9 @@ def overlays(ctx, ep, s, tl):
         n = ep.season_end
         text_block(ctx, f'End of Season {n}', 'Yatra One', 104, 560, '#ffe0a6', smooth((tl - 0.5) / 0.9), outline=14)
         y = text_block(ctx, 'Thank you for walking the alley with Whisker and Tiger.', 'Kalam', 58, 700, '#fff1d6',
-                       smooth((tl - 1.4) / 0.9), weight=cairo.FONT_WEIGHT_BOLD, outline=10, lh=1.22, maxw=780)
+                       smooth((tl - 1.4) / 0.9), weight=cairo.FONT_WEIGHT_BOLD, outline=10, lh=1.22)
         text_block(ctx, f'The Way goes on. See you in Season {n + 1}.', 'Cormorant Garamond', 58, y + 50, '#ffd9a0',
-                   smooth((tl - 2.8) / 0.9), slant=cairo.FONT_SLANT_ITALIC, weight=cairo.FONT_WEIGHT_BOLD, outline=8, maxw=780)
+                   smooth((tl - 2.8) / 0.9), slant=cairo.FONT_SLANT_ITALIC, weight=cairo.FONT_WEIGHT_BOLD, outline=8)
         return
     if s.name == 'end':
         if ep.quotes:   # fade the lesson out just before the source card
@@ -464,12 +485,12 @@ def overlays(ctx, ep, s, tl):
             text_block(ctx, ep.nugget, 'Kalam', 80, 560, '#fff1d6', k * smooth((tl - 0.6) / 0.8),
                        weight=cairo.FONT_WEIGHT_BOLD, outline=12, lh=1.15)
             text_block(ctx, ep.nugget_sub, 'Inter', 44, 940, '#f6efe4', k * smooth((tl - 2.6) / 0.8), outline=7, lh=1.35,
-                       maxw=800)
+                       )
             return
         text_block(ctx, ep.nugget, 'Kalam', 80, 560, '#fff1d6', smooth((tl - 0.6) / 0.8),
                    weight=cairo.FONT_WEIGHT_BOLD, outline=12, lh=1.15)
         text_block(ctx, ep.nugget_sub, 'Inter', 44, 940, '#f6efe4', smooth((tl - 2.6) / 0.8), outline=7, lh=1.35,
-                   maxw=800)
+                   )
         if ep.source:
             text_block(ctx, 'inspired by the ' + ep.source, 'Cormorant Garamond', 42, 330, '#ffe6c0',
                        smooth((tl - 3.4) / 0.8), slant=cairo.FONT_SLANT_ITALIC, outline=6)

@@ -9,7 +9,7 @@ frame that Instagram covers, and off the characters.
 | Zone | Height | Width | What goes there |
 | --- | --- | --- | --- |
 | Top | 0-14% | full | Nothing. Instagram shows the profile, follow button and title here. |
-| Caption band | 14-31% | 6-94% | Captions: at most 4 lines, centred, white with a dark outline/shadow. First line at 14.8% (y = 284 px). |
+| Caption band | 14-31% | 14.8-85.2% (x 160-920 px) | Captions: at most 4 lines, centred, white with a dark outline/shadow. First line at 14.8% (y = 284 px). |
 | Picture | 31-65% | full | The characters and the action. No captions. Keep faces out of the right 13% between 40% and 65%. |
 | Right rail | 40-65% | 87-100% | Nothing important. Instagram's like/comment/share buttons sit here. |
 | Bottom | 65-100% | full | Background only. Instagram's caption, audio line and labels cover it. |
@@ -23,7 +23,7 @@ frame that Instagram covers, and off the characters.
 
 `production/whisker/framework/whisker/engine.py`:
 
-- `SAFE` (text margins) starts at top 270, bottom 1248, left 70, right 930 px and is tightened, never loosened, by
+- `SAFE` (text margins) starts at top 270, bottom 1248, left 160, right 920 px (left/right = `tall_phone`: a 20:9 phone filling the screen crops about 15% per side) and is tightened, never loosened, by
   `production/safe-zones.json` when the engine loads (`_load_safe()`).
 - Captions in `sub='top'` mode start at `CAP_TOP_Y` = 330 px (baseline of the first line), the same place as the 48
   published episodes. `sub='bottom'` puts the last line at the bottom of the lower picture band (65%), never lower.
@@ -56,3 +56,11 @@ of every frame.
 `season.html` `capPlace()` puts the Hindi caption band over the English one at 12.5-32% of the displayed
 picture (closing card 23.5-55.5%). If the caption band above changes, change `capPlace()` and the Hindi
 `.vtt` `line:` settings with it.
+
+## Tall phones (added 2026-12-13)
+
+Instagram fills a 20:9 phone screen with a 9:16 video by cropping about 15% off each side, so words must stay inside
+x 14.8-85.2% (`tall_phone` in `production/safe-zones.json`). The renderer wraps captions to that width; `safe_zones.py`
+warns about text outside it. The 48 published episodes were made before this: their longest caption lines reach
+6-86% of the width, so the first and last letters can be cut on tall phones in Instagram (not on the site, which shows the
+whole frame).

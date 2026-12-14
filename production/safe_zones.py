@@ -6,6 +6,7 @@ Needs:  ffmpeg, pip install rapidocr_onnxruntime pillow
 Margins are read from production/safe-zones.json (all series), as fractions of the frame:
   top 14%, left 6%, right 13% (action rail), bottom 22%   -> error: Instagram's UI covers it
   bottom 22-35%                                           -> warning: allowed only when no other slot is free
+  outside x 14.8-85.2% (tall_phone)                       -> warning: cut off when a 20:9 phone fills the screen
 More lines on screen at once than rules.max_lines is reported (Whisker: --series whisker allows 4).
 Scene text painted into the picture (shop signs, title cards) also shows up; check those by eye.
 Exit code 1 when any text falls under Instagram's UI (errors only), so it can gate an upload script."""
@@ -14,12 +15,14 @@ import sys, os, json, glob, subprocess, tempfile
 # Margins come from production/safe-zones.json (shared by every series) when it is there; these are the fallbacks.
 Z = {'top': 0.14, 'bottom': 0.22, 'bottom_soft': 0.35, 'left': 0.06, 'right': 0.13}
 MAX_LINES = 2
+TALL = {'x0': 0.148, 'x1': 0.852}   # a 9:16 video filling a 20:9 phone (Instagram) loses ~15% on each side
 SERIES = {'whisker': {'max_lines': 4, 'note': 'Whisker exception: top slot, up to 4 lines (production/whisker/SAFE-ZONES.md)'}}
 _cfg = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'safe-zones.json')
 if os.path.exists(_cfg):
     _j = json.load(open(_cfg))
     Z.update({k: v for k, v in _j.get('instagram_reels', {}).items() if not k.startswith('_')})
     MAX_LINES = _j.get('rules', {}).get('max_lines', MAX_LINES)
+    TALL.update({k: v for k, v in _j.get('tall_phone', {}).items() if k in ('x0', 'x1')})
 
 def zone(y0, y1, x0, x1):
     """(level, name): level 'error' for text under Instagram's UI, 'warn' for the soft bottom band, None if fine."""
@@ -28,6 +31,7 @@ def zone(y0, y1, x0, x1):
     if x1 > 1 - Z['right']: return 'error', 'right'
     if x0 < Z['left']: return 'error', 'left'
     if y1 > 1 - Z['bottom_soft']: return 'warn', 'bottom_soft'
+    if x0 < TALL['x0'] or x1 > TALL['x1']: return 'warn', 'tall_phone'
     return None, None
 
 def rows(bs):

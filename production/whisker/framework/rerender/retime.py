@@ -1,0 +1,94 @@
+"""Rebuild a published Whisker episode's timing from its burned captions, so the engine redraws it in sync with
+the published soundtrack. Usage: retime.py <framework_dir> <story.py> <ocr.json> <published.mp4> -> prints report;
+import and call load_timed() to get a timed Episode."""
+import sys, os, json, re, difflib, importlib.util, tempfile, subprocess
+import numpy as np, soundfile as sf
+
+def norm(s): return re.sub(r'[^a-z]', '', s.lower())
+
+def segments(ocr):
+    segs, cur = [], None
+    for t, x in ocr:
+        n = norm(x)
+        if len(n) < 3:
+            if cur: segs.append(cur); cur = None
+            continue
+        if cur and difflib.SequenceMatcher(None, cur['n'], n).ratio() > 0.55:
+            cur['end'] = t
+            if len(n) > len(cur['n']): cur['n'] = n
+        else:
+            if cur: segs.append(cur)
+            cur = {'start': t, 'end': t, 'n': n}
+    if cur: segs.append(cur)
+    return segs
+
+def load_timed(fw, story, ocr_path, pub, verbose=True):
+    sys.path.insert(0, fw)
+    from whisker import voices, engine
+    tmp = tempfile.mkdtemp()
+    def fake(text, vkey, out_path=None):            # timing comes from the published video, not from new voices
+        p = os.path.join(tmp, 'silence.wav')
+        if not os.path.exists(p): sf.write(p, np.zeros(44100), 44100)
+        return p, 1.0
+    voices.synth = fake
+    spec = importlib.util.spec_from_file_location('story', story); mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod); ep = mod.EP.build()
+    segs = segments(json.load(open(ocr_path)))
+    order = [i for s in ep.shots for i in s.line_ids]
+    # match each line (in order) to the OCR segment whose text matches best, scanning forward
+    meas, k = {}, 0
+    for i in order:
+        n = norm(ep.L[i]['text']); best, bj = 0, None
+        for j in range(k, min(k + 6, len(segs))):
+            r = difflib.SequenceMatcher(None, n, segs[j]['n']).ratio()
+            if r > best: best, bj = r, j
+        if bj is not None and best > 0.45:
+            meas[i] = (segs[bj]['start'], segs[bj]['end'], best); k = bj + 1
+        elif verbose: print('  no caption found for line', i, ep.L[i]['text'][:50])
+    # published audio for mouth envelopes
+    wav = os.path.join(tmp, 'pub.wav')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', pub, '-ac', '1', '-ar', '44100', wav], check=True)
+    A, sr = sf.read(wav)
+    # caption visible ~ [at-0.1+fade, at+dur+0.25-fade]: first guess dur = visible length - 0.15
+    for i in order:
+        if i in meas: ep.L[i]['dur'] = max(0.5, meas[i][1] - meas[i][0] + 0.125 - 0.15)
+    for it in range(6):
+        ep.pad = None
+        for ep.pad in (1.0, 0.85, 0.7, 0.55, 0.4, 0.3):
+            ep._timing()
+            if ep.total <= engine.MAX_TOTAL: break
+        # predicted 'at' vs measured onset: fix each line's duration from the gap to the next measured line
+        offs = [meas[i][0] - ep.L[i]['at'] for i in order if i in meas]
+        c = float(np.median(offs))                    # constant OCR onset offset
+        for a, b in zip(order, order[1:]):
+            if a in meas and b in meas:
+                err = (meas[b][0] - meas[a][0]) - (ep.L[b]['at'] - ep.L[a]['at'])
+                ep.L[a]['dur'] = max(0.3, ep.L[a]['dur'] + err)
+    ep._timing()
+    # closing cards (no voice lines): match their starts to the published video, and its total length
+    dur_pub = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', pub],
+                                   capture_output=True, text=True).stdout)
+    ocr = json.load(open(ocr_path)); last = max(meas[i][1] for i in meas) if meas else 0
+    def onset(word):
+        return next((t for t, x in ocr if t > last and word in norm(x)), None)
+    names = [s.name for s in ep.shots]
+    for nm, word in (('source', 'fromthesource'), ('season', 'endofseason')):
+        t = onset(word)
+        if nm in names and t is not None:
+            i = names.index(nm); prev = ep.shots[i - 1]
+            prev.fixed_dur = max(1.0, (t - 0.8 - 0.05) - prev.start)
+            ep._timing()
+    ep.shots[-1].fixed_dur = max(1.0, dur_pub - ep.shots[-1].start)
+    ep._timing()
+    offs = np.array([meas[i][0] - ep.L[i]['at'] for i in order if i in meas]); c = float(np.median(offs))
+    for i in order:
+        l = ep.L[i]; s0 = int(l['at'] * sr); s1 = int((l['at'] + l['dur']) * sr)
+        p = os.path.join(tmp, f'l{i}.wav'); sf.write(p, A[s0:s1] if s1 > s0 else np.zeros(100), sr)
+        l['path'] = p; l['env'] = voices.envelope(p, engine.FPS)
+    if verbose:
+        print(f'{ep.id}: pad {ep.pad}, total {ep.total:.2f}s vs published {dur_pub:.2f}s; onset offset {c:.3f}s, '
+              f'residual max {np.abs(offs - c).max():.3f}s, lines matched {len(meas)}/{len(order)}')
+    return ep, dur_pub
+
+if __name__ == '__main__':
+    load_timed(*sys.argv[1:5])
