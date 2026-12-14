@@ -206,7 +206,10 @@ async function show(){
  $('who').textContent = a.email || '';
  A.user().then(u => { AVATAR = (u && u.user_metadata && u.user_metadata.avatar) || ''; paintAv(); window.WOTW.paintIcon && window.WOTW.paintIcon(); });
  profile(a.email || '');
- const m = a.is_member, pilot = !a.is_admin && a.tier_name; $('mem').textContent = a.is_admin ? '\u2605 Admin \u00b7 every episode open' : pilot ? '\u2605 ' + a.tier_name + ' \u00b7 every episode open' : m ? '\u2605 Member' : 'Free account';
+ const m = a.is_member, pilot = !a.is_admin && a.tier_name, TK = window.WOTW.tierKey ? window.WOTW.tierKey(a) : '', TT = window.WOTW.TIERS && window.WOTW.TIERS[TK];
+ $('mem').textContent = (TT ? TT.e + ' ' : '\u2605 ') + (a.is_admin ? 'Admin \u00b7 every episode open' : pilot ? a.tier_name + ' \u00b7 every episode open' : m ? (TT ? TT.label : 'Member') + ' \u00b7 every episode open' : 'Free account');
+ if (TT){ $('mem').title = TT.about; $('mem').style.boxShadow = '0 0 0 2px ' + TT.c; }
+ paintAv();
  $('mem').className = 'badge' + (a.is_admin ? ' adm' : '');
  const until = pilot ? a.tier_until : a.member_until, note = m ? (until ? 'Open until ' + new Date(until).toLocaleDateString() : pilot ? 'Thanks for testing with us!' : '') : 'Memberships open soon';
  $('memnote').textContent = note; $('memnote').hidden = !note || a.is_admin;
@@ -228,8 +231,9 @@ let AVATAR = '', INITIAL = '?';
   (k === secs.length - 1 ? '<button type="button" data-av="" class="ini" aria-label="Use my first letter"><span id="ini">A</span></button>' : '') + '</div>').join('');
 })();
 function paintAv(){
- const src = window.WOTW.avatarSrc(AVATAR);
- $('av').innerHTML = src ? `<img src="${src}" alt="">` : INITIAL;
+ const W = window.WOTW, src = W.avatarSrc(AVATAR), t = W.tier && W.tier(), T = t && W.TIERS[t.k];
+ $('av').innerHTML = (src ? `<img src="${src}" alt="">` : INITIAL) + (T ? W.tierBadge(t.k, 78, true) : '');
+ $('av').style.boxShadow = T ? `0 0 0 4px ${T.c}, 0 6px 14px rgba(0,0,0,.25)` : '';
  $('ini').textContent = INITIAL;
  document.querySelectorAll('#pick [data-av]').forEach(b => b.setAttribute('aria-pressed', b.dataset.av === (src ? AVATAR : '')));
 }
