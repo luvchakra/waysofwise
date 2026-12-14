@@ -11,7 +11,7 @@
    window.WOTW_AUTH.signOut(), .onChange(fn)
    Every sign-in comes back to /account (add it to Supabase -> Authentication -> URL Configuration -> Redirect URLs). */
 (function(){
-  const C = window.WOTW || {}, LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
+  const C = window.WOTW || {}, LIB = '/vendor/supabase.js';
   const REF = (C.SUPABASE_URL || '').replace(/^https:\/\//, '').split('.')[0], KEY = `sb-${REF}-auth-token`;
   let sbp = null;
   function client(){
