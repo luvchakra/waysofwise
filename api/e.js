@@ -14,6 +14,7 @@ function catalog(){
   CAT = {};
   for (const e of read('episodes.json')) if (e && e.video) CAT[e.id] = {...e, show: 'The Ways of Whisker', page: `/season?s=${Math.ceil(e.n / 12)}`};
   for (const e of read('science.json')) if (e && e.video) CAT[e.id] = {...e, show: 'The Ways of Superstitions', page: on('SCIENCE_ON_SITE') ? `/season?s=${e.season || 1}&series=superstitions` : '', ext: e.artifact};
+  for (const e of read('sci.json')) if (e && e.video) CAT[e.id] = {...e, show: 'The Ways of Science', page: on('SCI_ON_SITE') ? `/season?s=${e.season || 1}&series=sci` : '', ext: e.artifact};
   for (const e of read('vedas.json')) if (e && e.video) CAT[e.id] = {...e, show: 'The Way of Vedas', page: on('VEDAS_ON_SITE') ? `/season?s=${e.season || 1}&series=vedas` : '', ext: e.artifact};
   return CAT;
 }
