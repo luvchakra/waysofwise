@@ -35,6 +35,7 @@
     const t = await token(); if (!t) return {signed_in: false};
     const sb = await client(); if (!sb) return {signed_in: true};
     const {data, error} = await sb.rpc('my_account'); if (error) return {signed_in: true, error: error.message};
+    if (data && C.setTier) C.setTier(data);   // keeps the membership badge on the picture up to date
     return data || {signed_in: true};
   }
   async function signIn(email){
@@ -67,7 +68,7 @@
       .catch(() => ({google: false, signup: true, autoconfirm: false, email: true}));
     return SET;
   }
-  async function signOut(){ const sb = await client(); if (sb) await sb.auth.signOut(); }
+  async function signOut(){ try { localStorage.removeItem('wotw.tier'); } catch(e){} const sb = await client(); if (sb) await sb.auth.signOut(); }
   async function onChange(f){ const sb = await client(); if (sb) sb.auth.onAuthStateChange(f); }
   // pages that already loaded the library (account, admin) start the client now so an emailed sign-in link is picked up
   if (window.supabase) client();
