@@ -15,7 +15,8 @@ Only `main` deploys. `vercel.json` sets `git.deploymentEnabled` to `{"**": false
 | `/whisker` | Whisker season shelf |
 | `/season?s=N` | Reels-style feed for Whisker season N (swipe up, seek bar, full screen, Auto next and Audio only toggles remembered per browser, lock-screen controls). Add `#ep05` to open an episode |
 | `/vedas` | Vedas season shelf. Episodes play in `/season?series=vedas&s=N` (`VEDAS_ON_SITE` in `config.js`; false sends them back to claude.ai) |
-| `/superstitions` | The Ways of Superstitions season shelf (Kaalu and Tara). Episodes play in `/season?series=superstitions&s=N` (`SCIENCE_ON_SITE` in `config.js`). Inside the code the series key is still `science` (`science.json`, R2 `science/<id>.mp4`, ids `wos01`...). `/science` and `?series=science` are old addresses: they still open Superstitions for now, and are kept free for the new The Ways of Science series |
+| `/superstitions` | The Ways of Superstitions season shelf (Kaalu and Tara). Episodes play in `/season?series=superstitions&s=N` (`SCIENCE_ON_SITE` in `config.js`). Inside the code the series key is still `science` (`science.json`, R2 `science/<id>.mp4`, ids `wos01`...). `?series=science` is an old address and still opens Superstitions |
+| `/science` | The Ways of Science season shelf (Mili, Gappu, Chipku the gecko and Dabba the robot; school science as stories). Episodes play in `/season?series=sci&s=N` (`SCI_ON_SITE` in `config.js`). Series key `sci` (`sci.json`, R2 `sci/<id>.mp4` and `clean/sci/<id>.mp4`, ids `sci01`..., posters `img/sci/`) |
 | `/english` | The Ways of English season shelf (Rumi, Bittu and Myna Ma'am at Shabdpur Junction; school English as stories). Episodes play in `/season?series=eng&s=N` (`ENG_ON_SITE` in `config.js`). Series key `eng` (`eng.json`, R2 `eng/<id>.mp4` and `clean/eng/<id>.mp4`, ids `eng01`..., posters `img/eng/`) |
 | `/library` | Your library: Continue watching, Shared with you, History (by day, remove or clear), Your shares, Purchases |
 | `/e/<id>` | Short share link (`api/e.js`): link preview for WhatsApp/Instagram/X, then opens the episode. `?t=42` starts at 0:42, `?r=<code>` says who shared it |
@@ -27,6 +28,7 @@ Only `main` deploys. `vercel.json` sets `git.deploymentEnabled` to `{"**": false
 - `vedas.json`: Vedas episodes. `id` is `v01`...`v10` (Season 1) and `s2e01`... (Season 2); the video API serves them from `vedas/<id>.mp4` in R2. `artifact` keeps the old claude.ai link.
 - `science.json`: The Ways of Superstitions episodes. `id` is `wos01`, `wos02`, ...; the video API serves them from `science/<id>.mp4` in R2.
 - `eng.json`: The Ways of English episodes. `id` is `eng01`, `eng02`, ... (3 seasons of 10 planned); the video API serves them from `eng/<id>.mp4` in R2. Database id checks for `eng` ids: `supabase/020_eng_series.sql`. Render kit: `production/eng/`.
+- `sci.json`: The Ways of Science episodes. `id` is `sci01`, `sci02`, ... (3 seasons of 10 planned); the video API serves them from `sci/<id>.mp4` in R2. Database id checks for `sci` ids: `supabase/020_eng_series.sql` (it covers both new series).
 - `img/`: posters.
 
 ## Videos

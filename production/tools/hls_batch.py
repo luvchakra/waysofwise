@@ -2,7 +2,7 @@
 
   python3 production/tools/hls_batch.py [--shard I --shards N] [--only ep01,wos03] [--force]
 
-For each episode video in R2 (<key> = ep01.mp4, vedas/v01.mp4, science/wos01.mp4, eng/eng01.mp4, and dubs such as hi/ep01.mp4) it
+For each episode video in R2 (<key> = ep01.mp4, vedas/v01.mp4, science/wos01.mp4, eng/eng01.mp4, sci/sci01.mp4, and dubs such as hi/ep01.mp4) it
 makes 2 or 3 quality levels, cut into 4-second pieces, so the player can switch between them as the connection
 changes (no buffering on slow networks):
     0  360 x 640    the smallest: slow networks, Data Saver, and what "Watch offline" keeps
@@ -20,7 +20,7 @@ AWS_SECRET_ACCESS_KEY, R2_BUCKET. About 2 minutes per episode on 4 cores; storag
 import os, sys, json, subprocess, argparse, tempfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-SERIES = [('episodes.json', ''), ('vedas.json', 'vedas/'), ('science.json', 'science/'), ('eng.json', 'eng/')]
+SERIES = [('episodes.json', ''), ('vedas.json', 'vedas/'), ('science.json', 'science/'), ('eng.json', 'eng/'), ('sci.json', 'sci/')]
 SEG = 4
 
 def ladder(h):
@@ -72,8 +72,8 @@ def main():
         want = set(a.only.split(','))
         jobs = [j for j in jobs if j[0] in want or j[0].split(':')[0] in want]
     jobs = [j for n, j in enumerate(jobs) if n % a.shards == a.shard]
-    langs = sorted({k.split('/')[0] for _, k in jobs if k.count('/') and k.split('/')[0] not in ('vedas', 'science', 'eng')})
-    mod = {**listing('', True), **listing('vedas/'), **listing('science/'), **listing('eng/'), **{k: v for l in langs for k, v in listing(l + '/').items()}}
+    langs = sorted({k.split('/')[0] for _, k in jobs if k.count('/') and k.split('/')[0] not in ('vedas', 'science', 'eng', 'sci')})
+    mod = {**listing('', True), **listing('vedas/'), **listing('science/'), **listing('eng/'), **listing('sci/'), **{k: v for l in langs for k, v in listing(l + '/').items()}}
     masters = {k: v for k, v in listing('hls/').items() if k.endswith('/master.m3u8')}
     done, failed = [], []
     for jid, key in jobs:

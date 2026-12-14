@@ -266,11 +266,11 @@ const tr = (e, f) => { const l = langOf(e); return l !== 'en' && e.langs[l][f] |
 const AUD = document.createElement('audio'); AUD.setAttribute('playsinline', '');
 const QS = new URLSearchParams(location.search), HERE = Math.max(1, parseInt(QS.get('s'), 10) || 1), PAGES = {};
 const QSRAW = QS.get('series') === 'superstitions' ? 'science' : QS.get('series');   // Superstitions' web address is ?series=superstitions; old ?series=science links still open it
-/* The Ways of English (key eng, eng.json) plays at ?series=eng */
-const SERIES = ['vedas', 'science', 'eng'].includes(QSRAW) ? QSRAW : 'whisker', SCIENCE = SERIES === 'science', ENG = SERIES === 'eng';
-const VEDAS = SERIES === 'vedas' || SCIENCE || ENG;   // Vedas, Superstitions and English all number episodes per season ("season" field)
-const SHOW = ENG ? 'The Ways of English' : SCIENCE ? 'The Ways of Superstitions' : VEDAS ? 'The Way of Vedas' : 'The Ways of Whisker',
- DATA = ENG ? 'eng.json' : SCIENCE ? 'science.json' : VEDAS ? 'vedas.json' : 'episodes.json', QSER = VEDAS ? '&series=' + (SCIENCE ? 'superstitions' : SERIES) : '';
+/* The Ways of English (key eng, eng.json) plays at ?series=eng. The Ways of Science (key sci, sci.json) plays at ?series=sci; ?series=science stays Superstitions so old links keep working */
+const SERIES = ['vedas', 'science', 'eng', 'sci'].includes(QSRAW) ? QSRAW : 'whisker', SCIENCE = SERIES === 'science', ENG = SERIES === 'eng', SCI = SERIES === 'sci';
+const VEDAS = SERIES === 'vedas' || SCIENCE || ENG || SCI;   // Vedas, Superstitions, English and Science all number episodes per season ("season" field)
+const SHOW = ENG ? 'The Ways of English' : SCI ? 'The Ways of Science' : SCIENCE ? 'The Ways of Superstitions' : VEDAS ? 'The Way of Vedas' : 'The Ways of Whisker',
+ DATA = ENG ? 'eng.json' : SCI ? 'sci.json' : SCIENCE ? 'science.json' : VEDAS ? 'vedas.json' : 'episodes.json', QSER = VEDAS ? '&series=' + (SCIENCE ? 'superstitions' : SERIES) : '';
 const VBASE = (window.WOTW && window.WOTW.VIDEO_BASE) || '', VAPI = (window.WOTW && window.WOTW.VIDEO_API) || '';
 /* Where an episode's video comes from. With VIDEO_API set, the page asks that endpoint for a short-lived
    link ({url} or an error such as 401/402 when a paywall says no); otherwise it uses VIDEO_BASE + file name. */
@@ -402,7 +402,7 @@ function setQ(p){
 }
 document.title = `${SHOW} · Season ${HERE}`;
 document.querySelector('header.top h1').textContent = SHOW;
-document.getElementById('bk').href = '/' + (ENG ? 'english' : SCIENCE ? 'superstitions' : VEDAS ? 'vedas' : 'whisker') + '#s' + HERE;
+document.getElementById('bk').href = '/' + (ENG ? 'english' : SCI ? 'science' : SCIENCE ? 'superstitions' : VEDAS ? 'vedas' : 'whisker') + '#s' + HERE;
 const PER = 12, seasonOf = e => VEDAS ? (e.season || 1) : Math.ceil(e.n / PER), epIn = e => VEDAS ? e.n : e.n - (seasonOf(e) - 1) * PER;
 let ALL = [], EPS = [], SEASON = HERE, io = null, cur = -1, muted = false, unlocked = false, tt;
 const toast = t => { document.getElementById('hint').style.opacity = 0; toastEl.textContent = t; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('on'), 3200); };
@@ -469,7 +469,7 @@ function finHTML(){
  const last = EPS[n - 1];
  const head = done ? `Season ${SEASON} complete` : `That's all of Season ${SEASON} so far`;
  const body = done
-  ? (ENG ? `${n} episodes at Shabdpur Junction with Rumi, Bittu and Myna Ma'am. Mind your words, and your words will mind you.` : SCIENCE ? `${n} superstitions tested in Kaalu's Lab. Keep asking "How do we know?"` : VEDAS ? `${n} episodes with Baby, Baba and Ma. Thank you for listening along.` : `${n} stories from the alley, one small lesson at a time. Thank you for walking with Whisker and Tiger.`)
+  ? (SCI ? `${n} questions from Mili's Kyun Diary, asked and tested. Keep asking "Kyun?"` : ENG ? `${n} episodes at Shabdpur Junction with Rumi, Bittu and Myna Ma'am. Mind your words, and your words will mind you.` : SCIENCE ? `${n} superstitions tested in Kaalu's Lab. Keep asking "How do we know?"` : VEDAS ? `${n} episodes with Baby, Baba and Ma. Thank you for listening along.` : `${n} stories from the alley, one small lesson at a time. Thank you for walking with Whisker and Tiger.`)
   : (VEDAS ? `New episodes of Season ${SEASON} are on the way.` : `New episodes of Season ${SEASON} are on the way. Whisker is curled up on his cardboard, waiting quietly.`);
  const next = nx
   ? `<p class="nx">Season ${nx} continues on its own page.</p>` + goSeason(nx, `Start Season ${nx}`)
