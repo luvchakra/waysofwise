@@ -1,0 +1,646 @@
+{
+ "id": "s3e06",
+ "title": "Girls Who Wrote the Veda",
+ "shots": [
+  {
+   "bg": "rishikas",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.06,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 1.0,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby. Season 3: Legends and Rebels",
+     "tts": "Baba and Baby. Season 3: Legends and Rebels",
+     "mood": "neutral",
+     "sfx": "twinkle",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "Episode 6: Girls Who Wrote the Veda",
+     "tts": "Episode six: Girls Who Wrote the Veda.",
+     "mood": "wonder",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "party",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.27,
+     "s": 0.92,
+     "expr": "think"
+    },
+    "arjun": {
+     "x": 0.75,
+     "s": 1.0,
+     "expr": "smug"
+    },
+    "rhea": {
+     "x": 0.52,
+     "s": 0.66,
+     "expr": "confused",
+     "y": 0.92,
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "It started at Rhea's birthday party, over chocolate cake.",
+     "mood": "neutral",
+     "sfx": "pop"
+    },
+    {
+     "who": "arjun",
+     "say": "All the old holy books were written by men. Every single one. Women weren't allowed. That's just history.",
+     "tts": "[sure]All the old holy books were written by men. Every single one. [tease]Women weren't allowed. That's just history.",
+     "set": {
+      "arjun": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "rhea",
+     "say": "That's my cousin Arjun. He's in Class 9. He thinks he knows everything.",
+     "mood": "whisper"
+    },
+    {
+     "who": "baby",
+     "say": "Source?",
+     "mood": "curious",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "sfx": "sting"
+    },
+    {
+     "who": "arjun",
+     "say": "What?",
+     "mood": "surprised"
+    },
+    {
+     "who": "baby",
+     "say": "Source. Where did you read that?",
+     "mood": "sure"
+    },
+    {
+     "who": "arjun",
+     "say": "Everyone knows it.",
+     "mood": "tease"
+    },
+    {
+     "who": "baby",
+     "say": "Everyone knowing it isn't a source. That's what my Baba says.",
+     "mood": "proud"
+    },
+    {
+     "who": "arjun",
+     "say": "Fine. Prove me wrong, then.",
+     "mood": "tease",
+     "set": {
+      "arjun": {
+       "expr": "grin"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Fine. I will.",
+     "mood": "sure",
+     "hop": true,
+     "sfx": "gong",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.27,
+     "s": 0.92,
+     "expr": "surprised"
+    },
+    "baba": {
+     "x": 0.75,
+     "s": 0.95,
+     "expr": "neutral",
+     "prop": "newspaper"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Baba! Were there any women rishis in the Rig Veda? Because I just bet Arjun that there were, and I need...",
+     "tts": "[excited]Baba! [curious]Were there any women rishis in the Rig Veda? [small]Because I just bet Arjun that there were, and I need..."
+    },
+    {
+     "who": "narr",
+     "say": "Baba lowered his newspaper. And looked towards the kitchen.",
+     "mood": "tease",
+     "set": {
+      "baba": {
+       "expr": "smug"
+      }
+     },
+     "pause": 0.6
+    },
+    {
+     "who": "baba",
+     "say": "Don't ask me. Ask your Ma. This is her department.",
+     "mood": "tease",
+     "sfx": "pop"
+    },
+    {
+     "who": "ma",
+     "say": "Sit down, Baby. I've been waiting ten years for you to ask me this.",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "x": 0.52,
+       "s": 0.92,
+       "expr": "smile",
+       "y": 0.88,
+       "z": -1,
+       "enter": true
+      }
+     },
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.25,
+     "s": 0.9,
+     "expr": "think",
+     "prop": "notebook"
+    },
+    "ma": {
+     "x": 0.75,
+     "s": 0.95,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "ma",
+     "say": "Do you remember the Anukramani? The index that tags every hymn with its rishi?",
+     "mood": "curious"
+    },
+    {
+     "who": "baby",
+     "say": "Season 2! Every hymn has an address and a name tag.",
+     "mood": "excited"
+    },
+    {
+     "who": "ma",
+     "say": "Good detective. In that index, there are hymns tagged with women's names. Tradition counts about twenty of them. Women seers. Rishikas.",
+     "mood": "proud",
+     "pause": 0.8
+    },
+    {
+     "who": "ma",
+     "say": "One. Ghosha. People said no one would marry her because of a skin illness. She made two hymns to the Ashvins, the twin doctors. Book 10, Hymns 39 and 40. And the story goes, they healed her.",
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "Two. Apala. Book 8, Hymn 91. On her way to the river, she found the soma plant and offered it to Indra herself. No priests. No ceremony.",
+     "mood": "proud"
+    },
+    {
+     "who": "baby",
+     "say": "Independent queen.",
+     "mood": "tease"
+    },
+    {
+     "who": "ma",
+     "say": "Three. Lopamudra. Book 1, Hymn 179. A conversation with her husband, the great sage Agastya. And her words come first. She starts it.",
+     "mood": "sure"
+    },
+    {
+     "who": "ma",
+     "say": "And Vishvavara, in Book 5, who lit the sacred fire herself.",
+     "mood": "warm"
+    },
+    {
+     "who": "narr",
+     "say": "Baby was writing so fast her pencil nearly snapped.",
+     "mood": "laugh",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "sfx": "whoosh",
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "bg": "rishikas",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.52
+    ],
+    [
+     1.12,
+     0.5,
+     0.52
+    ]
+   ],
+   "beats": [
+    {
+     "who": "ma",
+     "say": "But my favourite is the boldest hymn in the whole Rig Veda. Book 10, Hymn 125. The rishika is Vak. And Vak means speech.",
+     "mood": "mystery",
+     "sfx": "gong"
+    },
+    {
+     "who": "ma",
+     "say": "The hymn is spoken in the voice of Speech herself.",
+     "mood": "wonder",
+     "pause": 1.0
+    },
+    {
+     "who": "ma",
+     "say": "I am the queen, the gatherer of treasures, the first of those worthy of worship. The gods have set me in many places.",
+     "mood": "proud",
+     "sfx": "twinkle",
+     "pause": 1.4
+    },
+    {
+     "who": "baby",
+     "say": "She says I AM THE QUEEN? In the Rig Veda?",
+     "tts": "[surprised]She says, I am the queen? [shocked]In the Rig Veda?!"
+    },
+    {
+     "who": "ma",
+     "say": "She says more. Verse five. Whoever I love, I make mighty. I make them a priest. A rishi. A wise one.",
+     "mood": "mystery",
+     "pause": 1.2
+    },
+    {
+     "who": "baby",
+     "say": "Whoa. She doesn't just get to BE a rishi. She MAKES people rishis.",
+     "tts": "[whisper]Whoa. [surprised]She doesn't just get to be a rishi. [excited]She makes people rishis."
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.25,
+     "s": 0.9,
+     "expr": "think",
+     "prop": "notebook"
+    },
+    "ma": {
+     "x": 0.75,
+     "s": 0.95,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "ma",
+     "say": "That's the power of speech. Every story you tell, every chant, every song, every argument at a birthday party. Vak is in all of it.",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "expr": "smile"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "This hymn is so important, it's chanted at Durga Puja. The Devi Sukta. The Chandi in Grandpa's trunk is recited with it.",
+     "mood": "warm",
+     "set": {
+      "baba": {
+       "x": 0.52,
+       "s": 0.92,
+       "expr": "smile",
+       "prop": "newspaper",
+       "y": 0.88,
+       "z": -1,
+       "enter": true
+      }
+     },
+     "teach": true
+    },
+    {
+     "who": "baby",
+     "say": "The Chandi! Haricharan's copy! The Origin Files!",
+     "tts": "[surprised]The Chandi! [excited]Haricharan's copy! The Origin Files!",
+     "hop": true,
+     "sfx": "pop"
+    },
+    {
+     "who": "ma",
+     "say": "Everything connects.",
+     "mood": "mystery",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "school",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.92,
+     "expr": "smile",
+     "prop": "poster"
+    },
+    "banerjee": {
+     "x": 0.73,
+     "s": 0.95,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baby worked on her project for two weeks. Five portraits, drawn with Mishti. Ghosha, Apala, Lopamudra, Vishvavara. And in the middle, bigger than the rest... Vak, with a crown made of letters.",
+     "mood": "proud"
+    },
+    {
+     "who": "baby",
+     "say": "Sources: Rig Veda. Anukramani. And my Ma.",
+     "mood": "proud",
+     "set": {
+      "baby": {
+       "expr": "happy"
+      }
+     }
+    },
+    {
+     "who": "banerjee",
+     "say": "Full marks. And this poster is going in the school corridor.",
+     "mood": "warm",
+     "sfx": "twinkle",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.27,
+     "s": 0.92,
+     "expr": "smile",
+     "prop": "phone_spin"
+    },
+    "ma": {
+     "x": 0.75,
+     "s": 0.95,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Then she sent a photo to Arjun. Book 10, Hymn 125. I am the queen. Source attached.",
+     "mood": "tease",
+     "sfx": "pop"
+    },
+    {
+     "who": "narr",
+     "say": "A few minutes later, he replied.",
+     "mood": "mystery",
+     "pause": 0.6
+    },
+    {
+     "who": "arjun",
+     "say": "Okay. That's actually really cool. I didn't know that. Can you send me the Ghosha one too?",
+     "tts": "[small]Okay. [surprised]That's actually really cool. I didn't know that. [curious]Can you send me the Ghosha one too?",
+     "set": {
+      "arjun": {
+       "x": 0.52,
+       "s": 0.6,
+       "expr": "soft",
+       "y": 0.9,
+       "z": -2,
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Look, Ma. He didn't get angry. He just learned something.",
+     "mood": "warm",
+     "set": {
+      "baby": {
+       "expr": "happy"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "That's the best way to win an argument. The other person ends up knowing more than when they started.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Vak would be proud.",
+     "mood": "proud"
+    },
+    {
+     "who": "ma",
+     "say": "Vak... is always proud.",
+     "mood": "tease",
+     "set": {
+      "ma": {
+       "expr": "smug"
+      }
+     },
+     "sfx": "pop",
+     "pause": 1.2
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verse",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "RV 10.125.3",
+   "refl": "Rig Veda · Mandala 10 · Sukta 125 · Rik 3 · rishika Vak (Ma's)",
+   "dur": 13,
+   "deva": "अहं राष्ट्री सङ्गमनी वसूनां\nचिकितुषी प्रथमा यज्ञियानाम्",
+   "iast": "ahaṃ rāṣṭrī saṅgamanī vasūnāṃ\ncikituṣī prathamā yajñiyānām",
+   "meaning": "I am the queen, the gatherer of treasures, the most thoughtful, first of those worthy of worship."
+  },
+  {
+   "ref": "RV 10.125.3",
+   "refl": "Rig Veda 10.125.3 · second half",
+   "dur": 13,
+   "deva": "तां मा देवा व्यदधुः पुरुत्रा\nभूरिस्थात्रां भूर्यावेशयन्तीम्",
+   "iast": "tāṃ mā devā vy adadhuḥ purutrā\nbhūristhātrāṃ bhūry āveśayantīm",
+   "meaning": "The gods have set me in many places, with many homes to live in and enter."
+  },
+  {
+   "ref": "RV 10.125.5",
+   "refl": "Rig Veda 10.125.5 · second half",
+   "dur": 13,
+   "deva": "यं कामये तंतमुग्रं कृणोमि\nतं ब्रह्माणं तमृषिं तं सुमेधाम्",
+   "iast": "yaṃ kāmaye taṃ-tam ugraṃ kṛṇomi\ntaṃ brahmāṇaṃ tam ṛṣiṃ taṃ sumedhām",
+   "meaning": "Whoever I love, I make mighty; I make them a priest, a rishi, a wise one."
+  },
+  {
+   "kind": "text",
+   "kicker": "The rishikas (Paraphrase)",
+   "lines": [
+    "Ghosha: RV 10.39-40. Apala: RV 8.91. Lopamudra (with Agastya): RV 1.179.",
+    "Vishvavara: RV 5.28. Vak, daughter of Ambhrina: RV 10.125. All tagged in the Anukramani."
+   ],
+   "dur": 13
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "The Rig Veda has women seers, and one speaks as Speech itself: I am the queen.",
+    "Before you believe a claim, ask for the source."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "When someone says everyone knows that, ask politely: where did you read it?",
+    "Ask the women in your family for a song or saying they learned from their mothers.",
+    "Write three sentences that start with I am... and read them out proudly."
+   ],
+   "dur": 12
+  },
+  {
+   "kind": "text",
+   "kicker": "Sources",
+   "lines": [
+    "Rig Veda 10.125.3, 10.125.5 (Vak Sukta, also called the Devi Sukta). Rishikas as listed in the Anukramani.",
+    "Callbacks: the Anukramani (S2 Ep 6), Haricharan's Chandi (S2 Ep 8)."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: The Song Everyone Knows",
+   "sub": "Season 3 · Ep 7",
+   "dur": 6,
+   "music": "fun"
+  }
+ ]
+}

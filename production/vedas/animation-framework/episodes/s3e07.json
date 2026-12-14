@@ -1,0 +1,616 @@
+{
+ "id": "s3e07",
+ "title": "The Song Everyone Knows",
+ "shots": [
+  {
+   "bg": "gayatri24",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.06,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 1.0,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby. Season 3: Legends and Rebels",
+     "tts": "Baba and Baby. Season 3: Legends and Rebels",
+     "mood": "neutral",
+     "sfx": "twinkle",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "Episode 7: The Song Everyone Knows",
+     "tts": "Episode seven: The Song Everyone Knows.",
+     "mood": "wonder",
+     "pause": 1.2
+    }
+   ],
+   "cap_box": true,
+   "cap_y": 1000
+  },
+  {
+   "bg": "thread_ceremony",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "priest": {
+     "x": 0.72,
+     "s": 0.8,
+     "expr": "soft",
+     "y": 0.95,
+     "z": -1
+    },
+    "bumba": {
+     "x": 0.42,
+     "s": 0.72,
+     "expr": "scared",
+     "y": 0.95,
+     "z": -1
+    },
+    "baby": {
+     "x": 0.2,
+     "s": 0.85,
+     "expr": "think",
+     "y": 1.03
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Cousin Bumba's sacred-thread ceremony was loud, smoky, crowded, and full of food.",
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Bumba was twelve. His head had been shaved, which made him look like a very surprised egg.",
+     "mood": "laugh",
+     "sfx": "boing"
+    },
+    {
+     "who": "narr",
+     "say": "Then the priest leaned towards Bumba, and began to whisper a chant into his ear.",
+     "mood": "mystery",
+     "pause": 0.6
+    },
+    {
+     "who": "priest",
+     "say": "Om bhur bhuvah svah...",
+     "mood": "whisper",
+     "pause": 1.0
+    },
+    {
+     "who": "baby",
+     "say": "Ma. I KNOW this one. Morning assembly. Mr Dutta's phone alarm. That car ad with the sunrise!",
+     "tts": "[whisper]Ma. [surprised]I know this one. [excited]Morning assembly. Mr Dutta's phone alarm. That car ad with the sunrise!",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "That's the Gayatri.",
+     "mood": "whisper"
+    },
+    {
+     "who": "baby",
+     "say": "It's literally everywhere. But I don't know what it means. Or who wrote it. Or ANYTHING.",
+     "tts": "[surprised]It's literally everywhere. [disappointed]But I don't know what it means. Or who wrote it. Or anything."
+    },
+    {
+     "who": "baba",
+     "say": "Then you have a case, Feluda. You've got until lunch is served.",
+     "mood": "tease",
+     "set": {
+      "baba": {
+       "x": 0.85,
+       "s": 0.85,
+       "expr": "smile",
+       "y": 1.03,
+       "enter": true
+      }
+     },
+     "sfx": "sting"
+    },
+    {
+     "who": "baby",
+     "say": "Case: The Song Everyone Knows. Deadline: lunch.",
+     "mood": "proud",
+     "set": {
+      "baby": {
+       "expr": "smug",
+       "prop": "notebook"
+      }
+     },
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "street_dawn",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "think",
+     "prop": "notebook"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Clue one. On the bench outside.",
+     "mood": "mystery",
+     "sfx": "pop"
+    },
+    {
+     "who": "baba",
+     "say": "Who wrote it? Think about this season. Which rishi could talk so beautifully that rivers bowed down to him?",
+     "mood": "curious"
+    },
+    {
+     "who": "baby",
+     "say": "Vishvamitra wrote the GAYATRI?",
+     "tts": "[shocked]Vishvamitra wrote the Gayatri?!",
+     "hop": true,
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     },
+     "sfx": "boing"
+    },
+    {
+     "who": "baba",
+     "say": "Book 3, Hymn 62, verse 10. Book 3 is his family's book. Same as the river hymn.",
+     "mood": "sure"
+    },
+    {
+     "who": "baby",
+     "say": "He's like the secret main character of this season.",
+     "mood": "tease",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "pause": 0.6
+    },
+    {
+     "who": "baby",
+     "say": "Clue two. What does it MEAN?",
+     "mood": "curious"
+    }
+   ]
+  },
+  {
+   "bg": "gayatri24",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.45
+    ],
+    [
+     1.04,
+     0.5,
+     0.48
+    ]
+   ],
+   "beats": [
+    {
+     "who": "baba",
+     "say": "Word by word. Tat: that. Savitur: of Savitar, the sun who wakes everything up. Varenyam: the best, the one to choose.",
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "Bhargo: the brilliance. Devasya: of the god. Dhimahi: we hold it in our mind.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baba",
+     "say": "Dhiyo: our thoughts. Yo: who. Nah: our. Prachodayat: may he inspire.",
+     "tts": "[wonder]Dhiyo: our thoughts. Yo: who. Our. Prachodayat: may he inspire.",
+     "pause": 1.0
+    },
+    {
+     "who": "baby",
+     "say": "We hold in our mind that brilliant light of Savitar. May he inspire our minds.",
+     "mood": "wonder",
+     "pause": 1.0
+    },
+    {
+     "who": "baby",
+     "say": "That's it? It's not asking for money? Or exam marks?",
+     "tts": "[surprised]That's it? [curious]It's not asking for money? Or exam marks?"
+    },
+    {
+     "who": "baba",
+     "say": "It asks for one thing. A bright mind. Everything else comes after.",
+     "mood": "warm",
+     "pause": 1.2
+    }
+   ],
+   "cap_box": true,
+   "cap_y": 1000
+  },
+  {
+   "bg": "thread_ceremony",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.25,
+     "s": 0.85,
+     "expr": "think",
+     "y": 1.02
+    },
+    "ma": {
+     "x": 0.75,
+     "s": 0.9,
+     "expr": "smile",
+     "y": 1.02
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Clue three. In the dining hall, as lunch was laid out on banana leaves.",
+     "mood": "mystery",
+     "sfx": "pop"
+    },
+    {
+     "who": "ma",
+     "say": "You noticed something, didn't you? When the priest chanted it.",
+     "mood": "tease",
+     "set": {
+      "ma": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Yes! He said va-re-ni-yam. With an extra bit. But you and Baba say varenyam. Is he wrong?",
+     "tts": "[excited]Yes! He said va-re-ni-yam. [thinking]With an extra bit. But you and Baba say varenyam. [curious]Is he wrong?"
+    },
+    {
+     "who": "ma",
+     "say": "He's right! This is my favourite secret about the Gayatri. The verse has three lines of eight syllables. Twenty-four. Count the first line with me.",
+     "mood": "excited",
+     "set": {
+      "ma": {
+       "expr": "happy"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Tat-sa-vi-tur-va-ren-yam. Seven. But it has to be eight!",
+     "tts": "[thinking]Tat-sa-vi-tur-va-ren-yam. [surprised]Seven. [curious]But it has to be eight!"
+    },
+    {
+     "who": "ma",
+     "say": "So the chanters stretch varenyam into va-re-ni-yam. They don't change a single letter. They stretch the sound to fit the beat the rishi heard.",
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "Remember the helpers of the Veda? Sound and beat. That's them at work.",
+     "mood": "proud",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "gayatri24",
+   "music": "mystic",
+   "cam": [
+    [
+     1.04,
+     0.5,
+     0.48
+    ],
+    [
+     1.0,
+     0.5,
+     0.45
+    ]
+   ],
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Tat sa vi tur va re ni yam: eight. Bhar go de vas ya dhi ma hi: eight. Dhi yo yo nah pra cho da yat: eight! Twenty-four!",
+     "tts": "[thinking]Tat-sa-vi-tur-va-re-ni-yam. Eight. Bhar-go-de-vas-ya-dhi-ma-hi. Eight. Dhi-yo-yo-nah-pra-cho-da-yat. [excited]Eight! Twenty-four!",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "baby",
+     "say": "And the beginning? Om bhur bhuvah svah?",
+     "mood": "curious"
+    },
+    {
+     "who": "ma",
+     "say": "That's not part of the Rig Veda verse. It's added from the Yajur Veda tradition. Earth, sky and heaven. From the ground beneath me to the sky above... and then the verse begins.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baby",
+     "say": "So it's like an intro. Before the song drops.",
+     "mood": "tease",
+     "pause": 1.0
+    }
+   ],
+   "cap_box": true,
+   "cap_y": 1000
+  },
+  {
+   "bg": "thread_ceremony",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.25,
+     "s": 0.85,
+     "expr": "think",
+     "y": 1.02
+    },
+    "ma": {
+     "x": 0.75,
+     "s": 0.9,
+     "expr": "smile",
+     "y": 1.02
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Ma. Bumba got the Gayatri today, with the thread. I didn't get a ceremony. Am I allowed to say it?",
+     "mood": "small",
+     "set": {
+      "baby": {
+       "expr": "sad"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "For a long time, in many families, the thread ceremony was only for boys. But today many families and teachers teach the Gayatri to girls too.",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "expr": "soft"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "Your Grandpa taught it to me. And I'm teaching it to you. And look at what the verse asks for. Our minds. Plural.",
+     "mood": "proud"
+    },
+    {
+     "who": "baby",
+     "say": "Not only HIS mind. Ours.",
+     "tts": "[thinking]Not only his mind. [warm]Ours.",
+     "set": {
+      "baby": {
+       "expr": "soft"
+      }
+     },
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "rooftop_eve",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "soft"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "soft"
+    },
+    "ma": {
+     "x": 0.52,
+     "s": 0.92,
+     "expr": "soft",
+     "y": 0.88,
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "That evening, as the sun went down behind the water tank, Baby chanted it with Baba and Ma for the first time.",
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "Tat savitur varenyam. Bhargo devasya dhimahi. Dhiyo yo nah prachodayat.",
+     "tts": "[mystery]Tat-sa-vi-tur-va-re-ni-yam. Bhargo devasya dhimahi. Dhiyo yo nah prachodayat.",
+     "sfx": "gong",
+     "pause": 1.6
+    },
+    {
+     "who": "baby",
+     "say": "It's weird. It's the most famous verse in the world. And it's just asking the sun to help you think clearly.",
+     "mood": "wonder"
+    },
+    {
+     "who": "baba",
+     "say": "Maybe that's why it's the most famous.",
+     "mood": "warm",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "pause": 0.8
+    },
+    {
+     "who": "baby",
+     "say": "Case closed. Writer: Vishvamitra. Ask: a bright mind, for all of us. Syllables: twenty-four.",
+     "mood": "proud",
+     "set": {
+      "baby": {
+       "expr": "happy",
+       "prop": "notebook"
+      }
+     },
+     "pause": 1.2
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verse",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "RV 3.62.10",
+   "refl": "Rig Veda · Mandala 3 · Sukta 62 · Rik 10 · rishi Vishvamitra",
+   "dur": 13,
+   "deva": "तत्सवितुर्वरेण्यं\nभर्गो देवस्य धीमहि",
+   "iast": "tat savitur vareṇyaṃ\nbhargo devasya dhīmahi",
+   "meaning": "We hold in our minds that excellent light of the god Savitar..."
+  },
+  {
+   "ref": "RV 3.62.10",
+   "refl": "Rig Veda 3.62.10 · third line (gayatri meter: 3 × 8)",
+   "dur": 13,
+   "deva": "धियो यो नः प्रचोदयात्",
+   "iast": "dhiyo yo naḥ pracodayāt",
+   "meaning": "...may he inspire our minds."
+  },
+  {
+   "ref": "VS 36.3",
+   "refl": "Opening, from the Yajur Veda tradition (Vajasaneyi Samhita 36.3)",
+   "dur": 10,
+   "deva": "ॐ भूर्भुवः स्वः",
+   "iast": "oṃ bhūr bhuvaḥ svaḥ",
+   "meaning": "Om. Earth, sky, heaven. Added before the verse; not part of the Rig Veda verse."
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "The world's most famous verse asks for just one thing:",
+    "a bright mind, for all of us."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Count the Gayatri on your fingers. Then write your own three lines of eight syllables.",
+    "Watch one sunrise and say the Gayatri slowly while you watch.",
+    "Where do you hear the Gayatri this week? Make a list."
+   ],
+   "dur": 12
+  },
+  {
+   "kind": "text",
+   "kicker": "Sources",
+   "lines": [
+    "Rig Veda 3.62.10 (rishi Vishvamitra); Vajasaneyi Samhita 36.3. In chant, vareṇyam is sounded vareṇiyam to make eight.",
+    "Callbacks: Vishvamitra (S3 Ep 2 and 4), Shiksha and Chandas (S2 Ep 7)."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: The Healing Chant",
+   "sub": "Season 3 · Ep 8, the finale",
+   "dur": 6,
+   "music": "fun"
+  }
+ ]
+}

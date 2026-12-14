@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Way of Vedas · Season __N__</title>
+<meta name="claude:search" content="The Way of Vedas, Season __N__ (__THEME__): a reels-style feed of Baba and Baby, a Bengali father and daughter who explore the Vedas in everyday life. Each animated episode ends with the real verses, Mandala, Sukta and Rik, in Devanagari with meaning. Swipe up for the next episode, drag the progress bar or double-tap the sides to skip 10 seconds. An Admin button at the top opens the private admin page, where episodes are posted to Instagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Kalam:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, unhurried storybook, but used like a phone reel feed
+   IDEA: an Instagram Reels feed for one alley's stories, swipe up for the next lesson
+   PICTURE: each vertical episode fills the screen height; dusk ground fills the sides
+   COLOUR and TYPE: dusk plum ground, saffron accent, turquoise support; Yatra One titles, Kalam nuggets, Inter UI
+   LAYOUT: full-height snap feed; title and nugget bottom-left, action rail on the right, episode drawer */
+:root{color-scheme:dark;--bg:#170f19;--ink:#f6eadb;--mute:#c7b3a8;--acc:#f29a2e;--sup:#6fbdb5;--card:#2a1d2c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+.feed{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;
+ background:radial-gradient(120% 70% at 50% 0%,#3a2440 0%,var(--bg) 70%)}
+.feed::-webkit-scrollbar{display:none}
+.slide{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center}
+.stage{position:relative;height:100dvh;max-width:100vw;aspect-ratio:9/16;background:#000;overflow:hidden}
+@media(min-aspect-ratio:9/16){.stage{border-radius:0}}
+.stage img,.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,transparent 16%,transparent 58%,rgba(10,4,10,.85) 100%)}
+.meta{position:absolute;left:16px;right:84px;bottom:max(22px,env(safe-area-inset-bottom));pointer-events:none}
+.meta small{display:block;color:var(--acc);font-weight:600;font-size:13px}
+.meta h2{font:400 clamp(24px,3.4vh,32px)/1.1 'Yatra One',serif;margin:4px 0 6px;text-wrap:balance}
+.meta p{margin:0;font:700 17px/1.3 Kalam,cursive;color:#ffe6c0}
+.rail{position:absolute;right:10px;bottom:max(26px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;align-items:center}
+.act{width:48px;height:48px;border-radius:50%;border:0;background:rgba(20,10,18,.55);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(4px)}
+.act:hover,.act:focus-visible{background:var(--acc);color:#2b1a1e;outline:none}
+.act[disabled]{opacity:.6;cursor:progress}
+.act span{position:absolute;right:56px;white-space:nowrap;font-size:13px;background:rgba(20,10,18,.8);padding:3px 8px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s}
+.act:hover span,.act:focus-visible span,.act.busy span{opacity:1}
+.tap{position:absolute;inset:0;border:0;background:transparent;cursor:pointer}
+.big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:86px;height:86px;border-radius:50%;background:rgba(242,154,46,.92);display:grid;place-items:center;pointer-events:none;transition:opacity .2s}
+.playing .big{opacity:0}
+.bar{position:absolute;left:0;right:0;bottom:0;height:22px;cursor:pointer;touch-action:none;z-index:2}
+.bar::before{content:'';position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.22);transition:height .15s}
+.bar i{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--acc);transition:height .15s}
+.bar b{position:absolute;bottom:-5px;left:0;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--acc);transform:scale(0);transition:transform .15s;pointer-events:none}
+.bar:hover::before,.bar:hover i,.bar.drag::before,.bar.drag i{height:6px}
+.bar:hover b,.bar.drag b,.stage:not(.playing) .bar b{transform:scale(1)}
+.clock{position:absolute;left:16px;bottom:28px;z-index:2;font:600 13px/1 Inter,sans-serif;background:rgba(20,10,18,.75);padding:4px 8px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none}
+.stage.seeking .clock{opacity:1}
+.skip{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:96px;height:96px;border-radius:50%;background:rgba(20,10,18,.6);display:grid;place-items:center;font:700 15px/1.1 Inter,sans-serif;text-align:center;opacity:0;pointer-events:none;transition:opacity .35s}
+.skip.l{left:8%}.skip.r{right:8%}.skip.on{opacity:1;transition:none}
+.top{position:fixed;z-index:5;left:0;right:0;top:0;display:flex;justify-content:center;pointer-events:none}
+.top div{width:min(100vw,calc(100dvh*9/16));display:flex;justify-content:space-between;align-items:center;padding:12px 14px}
+.pg{pointer-events:auto;display:inline-block;margin-left:10px;padding:5px 11px;border-radius:99px;background:rgba(20,10,18,.6);color:var(--acc);font:600 13px/1.2 Inter,sans-serif;text-decoration:none;vertical-align:middle;backdrop-filter:blur(4px)}
+.pg0{margin-left:0}
+.top h1{margin:0 0 6px!important}
+.pg:hover,.pg:focus-visible{background:var(--acc);color:#2b1a1e;outline:none}
+.top h1{margin:0;font:400 22px/1 'Yatra One',serif;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.top button{pointer-events:auto}
+.hint{position:fixed;z-index:4;left:50%;bottom:110px;transform:translateX(-50%);background:rgba(20,10,18,.75);padding:8px 14px;border-radius:99px;font-size:14px;transition:opacity .6s;pointer-events:none}
+.toast{position:fixed;z-index:9;left:50%;top:64px;transform:translateX(-50%);background:var(--card);padding:8px 14px;border-radius:10px;font-size:14px;max-width:90vw;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+.drawer{position:fixed;z-index:8;inset:0;background:rgba(10,5,12,.92);display:none;overflow-y:auto;padding:70px max(4vw,14px) 30px}
+.drawer.on{display:block}
+.drawer h3{font:400 26px 'Yatra One',serif;margin:0 0 14px;max-width:1100px;margin-inline:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px;max-width:1100px;margin:auto}
+.grid button{border:0;padding:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.grid .th{position:relative;display:block;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:var(--card)}
+.grid img{width:100%;height:100%;object-fit:cover;display:block}
+.grid em{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.7);font-style:normal;font-size:12px;padding:1px 6px;border-radius:5px}
+.grid b{display:block;font-size:14px;margin-top:6px;line-height:1.3}
+.grid button[aria-current=true] .th{box-shadow:0 0 0 3px var(--acc)}
+.grid button:focus-visible{outline:3px solid var(--acc);border-radius:10px}
+.close{position:fixed;top:14px;right:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;max-width:1100px;margin:0 auto 18px}
+.chips a{padding:6px 12px;border-radius:99px;background:var(--card);color:var(--ink);text-decoration:none;font-size:13px;font-weight:600}
+.chips a.has{background:var(--acc);color:#2b1a1e}
+.season{max-width:1100px;margin:0 auto 26px;scroll-margin-top:70px}
+.season h4{font:400 21px/1.2 'Yatra One',serif;margin:0 0 4px;color:var(--acc)}
+.season p{margin:0 0 12px;color:var(--mute);font-size:14px}
+.season .soon{display:inline-block;padding:3px 10px;border-radius:99px;border:1px dashed var(--mute);color:var(--mute);font-size:12px}
+.note{max-width:1100px;margin:-6px auto 14px;color:var(--mute);font-size:14px}
+.season a.open{display:inline-block;margin-top:2px;padding:7px 14px;border-radius:99px;background:var(--acc);color:#2b1a1e;font-weight:700;font-size:14px;text-decoration:none}
+.season a.open:hover,.season a.open:focus-visible{outline:3px solid #fff}
+.empty{height:100dvh;display:grid;place-items:center;color:var(--mute)}
+.ttl{position:absolute;left:16px;right:16px;top:calc(env(safe-area-inset-top,0px) + 66px);pointer-events:none;opacity:0;transition:opacity .3s ease;text-shadow:0 2px 10px rgba(0,0,0,.75)}
+.ttl small{display:block;color:var(--acc);font-weight:600;font-size:13px}
+.ttl h2{font:400 clamp(24px,3.4vh,32px)/1.1 'Yatra One',serif;margin:4px 0 0;text-wrap:balance}
+.top h1,.pg,.meta,.hint{transition:opacity .3s ease}
+/* full screen + playing: after 2.5 s the page title, chips, Admin and bottom text fade out slowly and the episode label and title show at the top; a tap brings everything back */
+body.clean .top h1,body.clean #home,body.clean #spill,body.clean #admin,body.clean .meta,body.clean .hint{opacity:0;pointer-events:none;transition:opacity 1.2s ease}
+body.clean .ttl{opacity:1;transition:opacity 1.2s ease}
+.big .pz{display:none}
+body.fs .playing .big{opacity:1}
+body.fs .playing .big .pz{display:block}
+body.fs .playing .big svg:first-child{display:none}
+body.fs.clean .playing .big{opacity:0;transition:opacity 1.2s ease}
+@media(prefers-reduced-motion:reduce){.act span,.big,.hint,.toast{transition:none}}
+.bar s{position:absolute;left:0;bottom:0;height:4px;width:0;background:rgba(255,255,255,.45);transition:height .15s,width .3s;text-decoration:none}
+.bar:hover s,.bar.drag s{height:6px}
+.buf{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;padding:8px 14px;border-radius:99px;background:rgba(20,10,18,.75);color:#fff;font:600 14px/1.2 Inter,system-ui,sans-serif;opacity:0;transition:opacity .2s;pointer-events:none}
+.stage.waiting .buf{opacity:1}
+</style>
+</head>
+<body>
+<header class="top"><div><span><h1>The Way of Vedas</h1><a class="pg pg0" id="home" href="https://claude.ai/artifact/7pXq1MiUiW5LX5GK6ioovQ">&#8962; The Ways of the Wise</a><a class="pg" href="#" id="spill">Season __N__ &middot; &#9776; All seasons</a><a class="pg" id="admin" href="https://claude.ai/artifact/TB1u1js5BTiVjF2DWTF3tF#instagram">&#9881; Admin</a></span>
+ <button class="act" id="list" aria-label="Seasons and episodes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="4" width="6" height="7" rx="1"/><rect x="14" y="4" width="6" height="7" rx="1"/><rect x="4" y="14" width="6" height="7" rx="1"/><rect x="14" y="14" width="6" height="7" rx="1"/></svg></button></div></header>
+<main class="feed" id="feed"><div class="empty">Loading episodes…</div></main>
+<div class="hint" id="hint">Swipe up for the next episode · double-tap the sides to skip 10 s</div>
+<div class="toast" id="toast" role="status"></div>
+<section class="drawer" id="drawer" aria-label="All episodes"><button class="act close" id="close" aria-label="Close">✕</button><h3>Seasons</h3><p class="note">You are watching Season __N__. Other seasons open on their own page.</p><div id="grid"></div></section>
+<script>
+{
+const THIS = __N__; let PAGES = {};
+const SEASONS = [
+ {n: 1, short: 'Big Questions', theme: 'Rig Veda: The Big Questions', eps: 10},
+ {n: 2, short: 'Origin Files', theme: 'The Origin Files', eps: 8},
+ {n: 3, short: 'Legends', theme: 'Rig Veda: Legends and Rebels', eps: 8},
+ {n: 4, short: 'Sama Veda', theme: 'Sama Veda: The Song Book', eps: 7},
+ {n: 5, short: 'Yajur Veda', theme: 'Yajur Veda: The Action Manual', eps: 9},
+ {n: 6, short: 'Atharva Veda', theme: 'Atharva Veda: Everyday Magic', eps: 8},
+ {n: 7, short: 'Upanishads', theme: 'The Upanishads: The Big Talk', eps: 12},
+ {n: 8, short: 'Puranas', theme: 'The Puranas: Story Universe', eps: 14},
+ {n: 9, short: 'Epics', theme: 'The Epics: Ramayana and Mahabharata', eps: 12},
+ {n: 10, short: 'Gita', theme: "The Bhagavad Gita: Baby's Life Coach", eps: 8}];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const I = {
+ dl:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
+ fs:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+ snd:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg>',
+ mute:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>',
+ play:'<svg width="32" height="36" viewBox="0 0 30 34"><path d="M0 0L30 17L0 34Z" fill="#2b1a1e"/></svg>'
+};
+const feed = document.getElementById('feed'), grid = document.getElementById('grid'), drawer = document.getElementById('drawer');
+const toastEl = document.getElementById('toast');
+let EPS = [], cur = -1, muted = false, unlocked = false, DL = null, tt;
+const toast = t => { toastEl.textContent = t; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('on'), 3200); };
+
+function slideHTML(e, k){
+ return `<section class="slide" data-k="${k}" id="${esc(e.id)}"><div class="stage">
+  <img src="${esc(e.poster)}" alt="" loading="${k < 2 ? 'eager' : 'lazy'}">
+  <button class="tap" aria-label="Play or pause ${esc(e.title)}"></button>
+  <div class="shade"></div><div class="big">${I.play}<svg class="pz" width="30" height="34" viewBox="0 0 30 34"><path d="M3 0h9v34H3zM18 0h9v34h-9z" fill="#2b1a1e"/></svg></div>
+  <div class="ttl" aria-hidden="true"><small>Season ${e.season || 1} · Episode ${e.n} · ${esc(e.len)}</small><h2>${esc(e.title)}</h2></div>
+  <div class="meta"><small>Season ${e.season || 1} · Episode ${e.n} · ${esc(e.len)}</small><h2>${esc(e.title)}</h2><p>${esc(e.nugget)}</p></div>
+  <div class="rail">
+   <button class="act snd" aria-label="Sound on or off">${muted ? I.mute : I.snd}<span>Sound</span></button>
+   <button class="act fsb" aria-label="Full screen">${I.fs}<span>Full screen</span></button>
+  </div><div class="skip l">&#9664;&#9664;<br>10 s</div><div class="skip r">&#9654;&#9654;<br>10 s</div><div class="clock"></div><div class="bar" role="slider" tabindex="0" aria-label="Seek in ${esc(e.title)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i><b></b></div></div></section>`;
+}
+function render(){
+ if (!EPS.length){ feed.innerHTML = '<div class="empty">New episodes are on the way. Check back soon.</div>'; return; }
+ feed.innerHTML = EPS.map(slideHTML).join('');
+ const card = (e, k) => `<button data-k="${k}"><span class="th"><img src="${esc(e.poster)}" alt="" loading="lazy"><em>${esc(e.len)}</em></span><b>${e.n}. ${esc(e.title)}</b></button>`;
+ const link = n => { const u = PAGES[n] && PAGES[n].url; return /^https:\/\/claude\.ai\//.test(u || '') ? u : ''; };
+ const has = s => s.n === THIS || !!link(s.n);
+ grid.innerHTML = '<nav class="chips" aria-label="Jump to season">' + SEASONS.map(s => `<a href="#s${s.n}" class="${has(s) ? 'has' : ''}">S${s.n} · ${esc(s.short)}</a>`).join('') + '</nav>'
+  + SEASONS.map(s => {
+     if (s.n === THIS){ const eps = EPS.map((e, k) => [e, k]);
+      return `<section class="season" id="s${s.n}"><h4>Season ${s.n}: ${esc(s.theme)} · now watching</h4><p>${eps.length} of ${s.eps} episodes</p><div class="grid">${eps.map(([e, k]) => card(e, k)).join('')}</div></section>`; }
+     const u = link(s.n), got = +(PAGES[s.n] && PAGES[s.n].count) || 0;
+     return `<section class="season" id="s${s.n}"><h4>Season ${s.n}: ${esc(s.theme)}</h4><p>${u ? got + ' of ' + s.eps + ' episodes' : s.eps + ' episodes planned · <span class="soon">Coming soon</span>'}</p>`
+      + (u ? `<a class="open" href="${esc(u)}">Open Season ${s.n} &rarr;</a>` : '') + '</section>'; }).join('');
+ grid.querySelectorAll('.chips a').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); grid.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior: 'smooth'}); }));
+ const io = new IntersectionObserver(es => { for (const x of es) if (x.isIntersecting && x.intersectionRatio > 0.6) activate(+x.target.dataset.k); }, {root: feed, threshold: [0.6]});
+ feed.querySelectorAll('.slide').forEach(s => io.observe(s));
+ const want = EPS.findIndex(e => '#' + e.id === location.hash);
+ if (want > 0) feed.querySelector(`[data-k="${want}"]`).scrollIntoView();
+}
+function slide(k){ return feed.querySelector(`.slide[data-k="${k}"]`); }
+/* WB: YouTube-style buffering. Playback starts at once from the stream while the whole episode downloads in the
+   background (grey bar = what is loaded). If the stream ever stalls, or the video is paused, the player moves to the
+   downloaded copy, so it plays on without stopping. The next episode is fetched as soon as this one is in. */
+const WB = (() => {
+ const C = new Map(), L = new Map(), F = new Map(), LS = new Map(); let keep = new Set();
+ function load(src, onp){
+  if (!src) return Promise.resolve(null);
+  if (C.has(src)){ onp && onp(1); return Promise.resolve(C.get(src)); }
+  if (!LS.has(src)) LS.set(src, new Set()); if (onp) LS.get(src).add(onp);
+  if (L.has(src)) return L.get(src);
+  const p = (async () => {
+   const r = await fetch(src); if (!r.ok) throw new Error('fetch');
+   const total = +r.headers.get('content-length') || 0, rd = r.body.getReader(), parts = []; let got = 0;
+   for(;;){ const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length;
+    const f = total ? got / total : 0; F.set(src, f); LS.get(src).forEach(fn => fn(f)); }
+   const blob = new Blob(parts, {type: 'video/mp4'}), c = {blob, url: URL.createObjectURL(blob)};
+   C.set(src, c); F.set(src, 1);
+   for (const [k0, o] of [...C]) if (C.size > 3 && !keep.has(k0)){ URL.revokeObjectURL(o.url); C.delete(k0); }
+   return c;
+  })().catch(() => null).finally(() => { L.delete(src); LS.delete(src); });
+  L.set(src, p); return p;
+ }
+ function attach(v, st, src, next){
+  keep = new Set([src, next]);
+  const bar = st.querySelector('.bar'); let s = bar && bar.querySelector('s');
+  if (bar && !s){ s = document.createElement('s'); bar.prepend(s); }
+  let lab = st.querySelector('.buf'); if (!lab){ lab = document.createElement('div'); lab.className = 'buf'; st.appendChild(lab); }
+  lab.textContent = 'Buffering…';
+  const paint = () => { if (!s) return; let f = F.get(src) || 0;
+   try { if (v.duration && v.buffered.length) f = Math.max(f, v.buffered.end(v.buffered.length - 1) / v.duration); } catch(e){}
+   s.style.width = Math.min(100, f * 100) + '%'; };
+  const swap = () => { const c = C.get(src); if (!c || !v.isConnected || v.src === c.url) return;
+   const t = v.currentTime, was = !v.paused || st.classList.contains('waiting');
+   v.src = c.url; v.addEventListener('loadedmetadata', () => { try { v.currentTime = t; } catch(e){} if (was) v.play().catch(() => {}); }, {once: true}); };
+  const c0 = C.get(src); if (c0) v.src = c0.url;
+  v.addEventListener('progress', paint); v.addEventListener('timeupdate', paint); v.addEventListener('loadedmetadata', paint);
+  v.addEventListener('waiting', () => { st.classList.add('waiting'); swap(); });
+  ['playing', 'canplay', 'seeked'].forEach(n => v.addEventListener(n, () => st.classList.remove('waiting')));
+  v.addEventListener('pause', () => { st.classList.remove('waiting'); if (C.has(src)) setTimeout(() => { if (v.paused) swap(); }, 50); });
+  load(src, f => { lab.textContent = 'Buffering ' + Math.round(f * 100) + '%'; paint(); }).then(c => {
+   paint(); if (!c || !v.isConnected) return;
+   if (v.paused && !v.currentTime || v.readyState < 3) swap();
+   load(next);
+  });
+ }
+ return {load, attach};
+})();
+function activate(k){
+ if (k === cur) return;
+ if (cur >= 0){ const old = slide(cur); const v = old && old.querySelector('video'); if (v){ v.pause(); v.remove(); } old && old.querySelector('.stage').classList.remove('playing'); }
+ cur = k;
+ grid.querySelectorAll('button[data-k]').forEach(b => b.setAttribute('aria-current', +b.dataset.k === k ? 'true' : 'false'));
+ try { history.replaceState(null, '', '#' + EPS[k].id); } catch(e){}
+ const st = slide(k).querySelector('.stage'), e = EPS[k];
+ const v = document.createElement('video');
+ v.src = e.src; v.poster = e.poster; v.playsInline = true; v.preload = 'auto'; v.muted = muted;
+ v.setAttribute('disablepictureinpicture', ''); v.setAttribute('controlslist', 'nofullscreen');
+ st.insertBefore(v, st.querySelector('.tap'));
+ WB.attach(v, st, e.src, EPS[k + 1] && EPS[k + 1].src);
+ const bar = st.querySelector('.bar i');
+ v.addEventListener('timeupdate', () => paint(st, v));
+ v.addEventListener('play', () => { st.classList.add('playing'); if (!document.body.classList.contains('clean')) wake(); });
+ v.addEventListener('pause', () => { st.classList.remove('playing'); wake(); });
+ v.addEventListener('ended', () => { if (k + 1 < EPS.length) go(k + 1); });
+ if (unlocked) v.play().catch(() => { v.muted = true; muted = true; syncSound(); v.play().catch(() => {}); });
+}
+function go(k){ k = Math.max(0, Math.min(EPS.length - 1, k)); slide(k).scrollIntoView({behavior: 'smooth'}); }
+function syncSound(){ feed.querySelectorAll('.snd').forEach(b => b.innerHTML = (muted ? I.mute : I.snd) + '<span>Sound</span>'); }
+const mmss = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+function paint(st, v){
+ const p = v.duration ? v.currentTime / v.duration * 100 : 0, b = st.querySelector('.bar');
+ b.querySelector('i').style.width = p + '%'; b.querySelector('b').style.left = p + '%'; b.setAttribute('aria-valuenow', Math.round(p));
+ st.querySelector('.clock').textContent = mmss(v.currentTime) + ' / ' + mmss(v.duration);
+}
+let seekTip;
+function seekBy(d, side){
+ const st = slide(cur)?.querySelector('.stage'), v = st?.querySelector('video'); if (!v || !v.duration) return;
+ v.currentTime = Math.max(0, Math.min(v.duration - 0.2, v.currentTime + d)); paint(st, v);
+ st.classList.add('seeking'); clearTimeout(seekTip); seekTip = setTimeout(() => st.classList.remove('seeking'), 1200);
+ if (side){ const k = st.querySelector('.skip.' + side); k.classList.add('on'); clearTimeout(k._t); k._t = setTimeout(() => k.classList.remove('on'), 450); }
+}
+let lastTap = 0, tapTimer;
+function tapAt(ev){
+ const r = ev.target.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, side = x < 0.33 ? 'l' : x > 0.67 ? 'r' : '';
+ const now = Date.now();
+ if (side && now - lastTap < 300){ clearTimeout(tapTimer); lastTap = now; unlocked = true; return seekBy(side === 'l' ? -10 : 10, side); }
+ lastTap = now;
+ if (document.body.classList.contains('clean')){ clearTimeout(tapTimer); return wake(); }
+ const pv = slide(cur)?.querySelector('video');
+ if (fsOn() && pv && !pv.paused){
+  // full screen, controls showing: only the centre pause button pauses; a tap anywhere else hides the controls again
+  if (Math.hypot(ev.clientX - r.left - r.width / 2, ev.clientY - r.top - r.height / 2) < 70) return toggle();
+  clearTimeout(tapTimer); clearTimeout(cleanT); document.body.classList.add('clean'); return;
+ }
+ if (!side) return toggle();
+ clearTimeout(tapTimer); tapTimer = setTimeout(toggle, 300);
+}
+feed.addEventListener('pointerdown', ev => {
+ const bar = ev.target.closest('.bar'); if (!bar) return;
+ const st = bar.closest('.stage'), s = st.closest('.slide'); if (+s.dataset.k !== cur) return;
+ const v = st.querySelector('video'); if (!v) return;
+ ev.preventDefault(); bar.setPointerCapture(ev.pointerId); bar.classList.add('drag'); st.classList.add('seeking'); clearTimeout(seekTip);
+ const set = e => { const r = bar.getBoundingClientRect(); const f = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); if (v.duration){ v.currentTime = f * v.duration; paint(st, v); } };
+ set(ev);
+ const move = e => set(e), up = () => { bar.classList.remove('drag'); seekTip = setTimeout(() => st.classList.remove('seeking'), 900); bar.removeEventListener('pointermove', move); bar.removeEventListener('pointerup', up); bar.removeEventListener('pointercancel', up); };
+ bar.addEventListener('pointermove', move); bar.addEventListener('pointerup', up); bar.addEventListener('pointercancel', up);
+});
+function toggle(){
+ const v = slide(cur)?.querySelector('video'); if (!v) return;
+ unlocked = true; document.getElementById('hint').style.opacity = 0;
+ if (v.paused) v.play().catch(() => {}); else v.pause();
+}
+const fsOn = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+let cleanT;
+function wake(){
+ clearTimeout(cleanT); document.body.classList.remove('clean'); document.body.classList.toggle('fs', fsOn());
+ const ok = () => { const v = slide(cur)?.querySelector('video'); return fsOn() && v && !v.paused && !drawer.classList.contains('on'); };
+ if (ok()) cleanT = setTimeout(() => { if (ok()) document.body.classList.add('clean'); }, 2500);
+}
+document.addEventListener('fullscreenchange', wake); document.addEventListener('webkitfullscreenchange', wake);
+document.addEventListener('pointermove', ev => { if (ev.pointerType === 'mouse' && fsOn()) wake(); });
+async function bigScreen(){
+ const root = document.documentElement;
+ try {
+  if (document.fullscreenElement){ await document.exitFullscreen(); return; }
+  if (!document.fullscreenEnabled) throw 0;
+  await root.requestFullscreen();
+ } catch(e){ toast('This view does not allow full screen. The feed already fills the page. Open it in its own tab for more room.'); }
+}
+feed.addEventListener('click', ev => {
+ const s = ev.target.closest('.slide'); if (!s) return; const k = +s.dataset.k;
+ if (k !== cur) return;
+ if (ev.target.closest('.bar')) return;
+ if (ev.target.closest('.tap')) return tapAt(ev);
+ if (fsOn()) wake();
+ if (ev.target.closest('.snd')){ muted = !muted; const v = slide(cur).querySelector('video'); if (v) v.muted = muted; unlocked = true; syncSound(); if (v && v.paused) v.play().catch(()=>{}); return; }
+ if (ev.target.closest('.fsb')) return bigScreen();
+});
+document.addEventListener('keydown', ev => {
+ if (drawer.classList.contains('on')){ if (ev.key === 'Escape') drawer.classList.remove('on'); return; }
+ if (fsOn()) wake();
+ if (['ArrowDown', 'PageDown', 'j'].includes(ev.key)){ ev.preventDefault(); go(cur + 1); }
+ else if (['ArrowUp', 'PageUp', 'k'].includes(ev.key)){ ev.preventDefault(); go(cur - 1); }
+ else if (ev.key === ' '){ ev.preventDefault(); toggle(); }
+ else if (ev.key === 'ArrowLeft'){ ev.preventDefault(); seekBy(-10, 'l'); }
+ else if (ev.key === 'ArrowRight'){ ev.preventDefault(); seekBy(10, 'r'); }
+ else if (ev.key === 'm'){ feed.querySelector(`.slide[data-k="${cur}"] .snd`)?.click(); }
+ else if (ev.key === 'f'){ bigScreen(); }
+});
+document.getElementById('list').addEventListener('click', () => { drawer.classList.add('on'); grid.querySelector('[aria-current=true]')?.focus(); });
+document.getElementById('spill').addEventListener('click', ev => { ev.preventDefault(); document.getElementById('list').click(); });
+document.getElementById('close').addEventListener('click', () => drawer.classList.remove('on'));
+grid.addEventListener('click', ev => { const b = ev.target.closest('button[data-k]'); if (!b) return; drawer.classList.remove('on'); unlocked = true; slide(+b.dataset.k).scrollIntoView(); });
+setTimeout(() => document.getElementById('hint').style.opacity = 0, 6000);
+Promise.all([fetch('vedas.json').then(r => r.json()), fetch('seasons.json').then(r => r.json()).catch(() => ({}))]).then(([list, sj]) => {
+ PAGES = (sj && sj.pages) || {};
+ EPS = list.filter(e => e && e.src && (e.season || 1) === THIS).sort((a, b) => a.n - b.n); render(); })
+ .catch(() => { feed.innerHTML = '<div class="empty">Could not load the episode list. Reload the page.</div>'; });
+}
+</script>
+</body>
+</html>

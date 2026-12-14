@@ -1,0 +1,860 @@
+{
+ "id": "s4e04",
+ "title": "The Boy Who Told the Truth About His Dad",
+ "shots": [
+  {
+   "bg": "school",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.06,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 1.0,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby. Season 4: The Song Book",
+     "tts": "Baba and Baby. Season 4: The Song Book",
+     "mood": "neutral",
+     "sfx": "twinkle",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "Episode 4: The Boy Who Told the Truth About His Dad",
+     "tts": "Episode four: The Boy Who Told the Truth About His Dad.",
+     "mood": "wonder",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "s4e04_form",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.55
+    ],
+    [
+     1.1,
+     0.5,
+     0.6
+    ]
+   ],
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "The form came home on Monday, in everyone's school bag.",
+     "mood": "neutral",
+     "sfx": "whoosh"
+    },
+    {
+     "who": "narr",
+     "say": "Annual Record Update. Father's name. Mother's name. Fill in all details.",
+     "mood": "neutral",
+     "pause": 0.6
+    },
+    {
+     "who": "narr",
+     "say": "Baby filled hers in at the dining table in five minutes. But on Tuesday, she noticed Aditya hadn't handed his in.",
+     "mood": "mystery",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "school",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "think"
+    },
+    "s4e04_aditya": {
+     "x": 0.72,
+     "s": 0.95,
+     "expr": "sad",
+     "prop": "s4e04_form"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "You okay?",
+     "mood": "curious"
+    },
+    {
+     "who": "s4e04_aditya",
+     "say": "I don't have anything to write. In the father bit.",
+     "mood": "small",
+     "pause": 0.8
+    },
+    {
+     "who": "narr",
+     "say": "Baby didn't say anything. She waited.",
+     "mood": "warm",
+     "pause": 1.0
+    },
+    {
+     "who": "s4e04_aditya",
+     "say": "My dad left before I was born. I've never met him. My Ma does everything. She's a nurse. She works night shifts.",
+     "tts": "[sad]My dad left before I was born. I've never met him. [proud]My Ma does everything. She's a nurse. [small]She works night shifts."
+    },
+    {
+     "who": "s4e04_aditya",
+     "say": "Pratik said I should just write a fake name. Like Mr Rajesh Kumar, Businessman.",
+     "tts": "[small]Pratik said I should just write a fake name. [tease]Like Mr Rajesh Kumar, Businessman."
+    },
+    {
+     "who": "baby",
+     "say": "Do you want to write a fake name?",
+     "mood": "warm",
+     "set": {
+      "baby": {
+       "expr": "soft"
+      }
+     }
+    },
+    {
+     "who": "s4e04_aditya",
+     "say": "No. But I don't want everyone to know, either. What if Ma'am reads it out?",
+     "tts": "[sure]No. [upset]But I don't want everyone to know, either. [small]What if Ma'am reads it out?",
+     "set": {
+      "s4e04_aditya": {
+       "expr": "scared"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Can I ask my Ma? She's really good with... stuff like this.",
+     "mood": "warm",
+     "pause": 0.6
+    },
+    {
+     "who": "narr",
+     "say": "Aditya shrugged. Which, Baby knew, meant yes.",
+     "mood": "warm",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "kitchen",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.27,
+     "s": 0.9,
+     "expr": "think"
+    },
+    "ma": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "soft",
+     "prop": "s4e04_roti"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "That evening, Baby told Ma everything, sitting on the kitchen counter while Ma made dinner.",
+     "mood": "warm"
+    },
+    {
+     "who": "narr",
+     "say": "Ma listened. She didn't interrupt. Then she turned off the gas and sat down.",
+     "mood": "warm",
+     "sfx": "pop",
+     "set": {
+      "ma": {
+       "prop": null
+      }
+     },
+     "pause": 0.6
+    },
+    {
+     "who": "ma",
+     "say": "Baby, there's a story I've been saving for you. It's from the Chandogya Upanishad, the same book with the singing dogs. It's about a boy exactly like Aditya.",
+     "tts": "[warm]Baby, there's a story I've been saving for you. [mystery]It's from the Chandogya Upanishad, the same book with the singing dogs. [warm]It's about a boy exactly like Aditya."
+    },
+    {
+     "who": "narr",
+     "say": "Baba, who had been pretending to read the newspaper, quietly came and sat down too.",
+     "mood": "tease",
+     "set": {
+      "baba": {
+       "x": 0.5,
+       "s": 0.9,
+       "expr": "smile",
+       "y": 0.9,
+       "z": -1,
+       "enter": true
+      }
+     },
+     "pause": 0.6
+    },
+    {
+     "who": "ma",
+     "say": "There was a boy called Satyakama. His name means one who loves the truth. To join a teacher's school, you had to say your gotra, your father's family line.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baby",
+     "say": "Like the form.",
+     "mood": "small",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "Like the form.",
+     "mood": "warm",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s4e04_hut",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.08,
+     0.6,
+     0.55
+    ]
+   ],
+   "beats": [
+    {
+     "who": "ma",
+     "say": "So Satyakama asked his mother, Jabala: Mother, what is my family line?",
+     "mood": "mystery",
+     "pause": 0.6
+    },
+    {
+     "who": "ma",
+     "say": "She told him the truth. I don't know, my son. When I was young, I worked in many houses, and that is when I had you.",
+     "mood": "sad",
+     "pause": 0.6
+    },
+    {
+     "who": "ma",
+     "say": "But my name is Jabala, and your name is Satyakama. So call yourself Satyakama Jabala.",
+     "mood": "warm",
+     "sfx": "twinkle",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "kitchen",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.27,
+     "s": 0.9,
+     "expr": "think"
+    },
+    "ma": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "soft"
+    },
+    "baba": {
+     "x": 0.5,
+     "s": 0.9,
+     "expr": "smile",
+     "y": 0.9,
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "She gave him her name.",
+     "mood": "wonder",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "She gave him her name, and she gave him the truth. Both.",
+     "mood": "warm",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s4e04_ashram",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.1,
+     0.55,
+     0.58
+    ]
+   ],
+   "beats": [
+    {
+     "who": "ma",
+     "say": "He went to a sage called Gautama and asked to be his student. And Gautama asked the question. What is your family line, my dear?",
+     "mood": "mystery",
+     "pause": 0.6
+    },
+    {
+     "who": "narr",
+     "say": "Baby held her breath.",
+     "mood": "whisper",
+     "pause": 1.0
+    },
+    {
+     "who": "ma",
+     "say": "Satyakama said exactly what his mother said. I do not know, sir. Her name is Jabala, my name is Satyakama. So I am Satyakama Jabala.",
+     "mood": "sure",
+     "pause": 1.2
+    },
+    {
+     "hold": 2.0
+    },
+    {
+     "who": "ma",
+     "say": "And the teacher said: Only a true seeker could speak this honestly. Go and fetch firewood, my dear. I will take you as my student. You have not turned away from the truth.",
+     "mood": "warm",
+     "sfx": "gong",
+     "pause": 1.4
+    }
+   ]
+  },
+  {
+   "bg": "kitchen",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.27,
+     "s": 0.9,
+     "expr": "think"
+    },
+    "ma": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "soft"
+    },
+    "baba": {
+     "x": 0.5,
+     "s": 0.9,
+     "expr": "smile",
+     "y": 0.9,
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "He got in. Because he told the truth.",
+     "tts": "[wonder]He got in. [surprised]Because he told the truth.",
+     "set": {
+      "baby": {
+       "expr": "happy"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "Because he told the truth. Not in spite of it. The teacher didn't care who his father was. He cared that this boy could say something hard and true.",
+     "mood": "sure",
+     "pause": 0.8
+    },
+    {
+     "who": "baba",
+     "say": "Like Shunahshepa, remember? A sage chose him as a son. Family isn't only a name on a form.",
+     "mood": "warm",
+     "set": {
+      "baba": {
+       "expr": "soft"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "And then the teacher gave Satyakama four hundred thin, weak cows. Look after these. And Satyakama said: I won't come back until they become a thousand.",
+     "mood": "mystery",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s4e04_cows",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.08,
+     0.5,
+     0.45
+    ]
+   ],
+   "beats": [
+    {
+     "who": "baba",
+     "say": "He lived in the forest for years. And a bull, a fire, a swan and a water bird each taught him something.",
+     "mood": "wonder",
+     "sfx": "twinkle",
+     "pause": 0.8
+    },
+    {
+     "who": "baby",
+     "say": "Nature taught him.",
+     "mood": "wonder",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s4e04_return",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.1,
+     0.62,
+     0.55
+    ]
+   ],
+   "beats": [
+    {
+     "who": "baba",
+     "say": "When he came back with a thousand cows, the teacher said: My dear, you shine like someone who knows the truth.",
+     "mood": "warm",
+     "sfx": "gong",
+     "pause": 1.4
+    }
+   ]
+  },
+  {
+   "bg": "kitchen",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.27,
+     "s": 0.9,
+     "expr": "think"
+    },
+    "ma": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "soft"
+    },
+    "baba": {
+     "x": 0.5,
+     "s": 0.9,
+     "expr": "smile",
+     "y": 0.9,
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baby sat on the counter for a long time, swinging her legs.",
+     "mood": "warm",
+     "pause": 0.8
+    },
+    {
+     "who": "baby",
+     "say": "Ma. Can I tell Aditya this story?",
+     "mood": "small"
+    },
+    {
+     "who": "ma",
+     "say": "I think that would be a very good thing to do.",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "expr": "smile"
+      }
+     },
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "school",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "smile"
+    },
+    "s4e04_aditya": {
+     "x": 0.72,
+     "s": 0.95,
+     "expr": "sad"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "On Wednesday, Baby told Aditya the whole story.",
+     "mood": "warm"
+    },
+    {
+     "who": "s4e04_aditya",
+     "say": "You have not turned away from the truth.",
+     "mood": "wonder",
+     "set": {
+      "s4e04_aditya": {
+       "expr": "think"
+      }
+     },
+     "pause": 0.8
+    },
+    {
+     "who": "baby",
+     "say": "That's what the teacher said.",
+     "mood": "warm",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s4e04_form_done",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.55
+    ],
+    [
+     1.1,
+     0.5,
+     0.6
+    ]
+   ],
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Aditya picked up his pencil. Under Father's name, he wrote: Not applicable. I live with my mother.",
+     "mood": "warm"
+    },
+    {
+     "who": "narr",
+     "say": "And under Mother's job: Nurse. Night shift. She is the best.",
+     "mood": "proud",
+     "sfx": "twinkle",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "school",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "s4e04_aditya": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "smile",
+     "prop": "s4e04_form"
+    },
+    "banerjee": {
+     "x": 0.72,
+     "s": 1.0,
+     "expr": "neutral"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "He walked up to Mrs Banerjee's desk with his back very straight.",
+     "mood": "sure"
+    },
+    {
+     "who": "banerjee",
+     "say": "Thank you, Aditya. Tell your mother we said thank you for her work.",
+     "mood": "warm",
+     "set": {
+      "banerjee": {
+       "expr": "smile"
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "That was all. Nobody read anything out.",
+     "mood": "warm",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "street_dawn",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "smile"
+    },
+    "s4e04_aditya": {
+     "x": 0.72,
+     "s": 0.95,
+     "expr": "happy"
+    }
+   },
+   "beats": [
+    {
+     "who": "s4e04_aditya",
+     "say": "Hey, Baby. Is there a version where Satyakama becomes really famous?",
+     "mood": "curious"
+    },
+    {
+     "who": "baby",
+     "say": "He does. Later he becomes a great teacher himself, with students of his own.",
+     "mood": "proud"
+    },
+    {
+     "who": "s4e04_aditya",
+     "say": "Satyakama Jabala. Good name.",
+     "mood": "happy",
+     "set": {
+      "s4e04_aditya": {
+       "expr": "grin"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Aditya, son of a nurse. Also a good name.",
+     "tts": "[tease]Aditya, son of a nurse. [warm]Also a good name.",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "sfx": "pop",
+     "pause": 1.4
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verse",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "Chandogya Up. 4.4.2",
+   "refl": "Chandogya Up. 4.4.2 · Jabala",
+   "dur": 13,
+   "deva": "जबाला तु नामाहमस्मि\nसत्यकामो नाम त्वमसि",
+   "iast": "jabālā tu nāmāham asmi\nsatyakāmo nāma tvam asi",
+   "meaning": "My name is Jabala, and your name is Satyakama."
+  },
+  {
+   "ref": "Chandogya Up. 4.4.4",
+   "refl": "Chandogya Up. 4.4.4 · Satyakama",
+   "dur": 13,
+   "deva": "नाहमेतद्वेद भो\nयद्गोत्रोऽहमस्मि",
+   "iast": "nāham etad veda bho\nyadgotro 'ham asmi",
+   "meaning": "I do not know this, sir, what family line I am from."
+  },
+  {
+   "ref": "Chandogya Up. 4.4.4",
+   "refl": "Chandogya Up. 4.4.4 · end",
+   "dur": 13,
+   "deva": "सोऽहं सत्यकामो\nजाबालोऽस्मि भो",
+   "iast": "so 'haṃ satyakāmo\njābālo 'smi bho",
+   "meaning": "So I am Satyakama Jabala, sir."
+  },
+  {
+   "ref": "Chandogya Up. 4.4.5",
+   "refl": "Chandogya Up. 4.4.5 · Gautama",
+   "dur": 13,
+   "deva": "नैतदब्राह्मणो\nविवक्तुमर्हति",
+   "iast": "naitad abrāhmaṇo\nvivaktum arhati",
+   "meaning": "Only a true seeker could speak like this."
+  },
+  {
+   "ref": "Chandogya Up. 4.4.5",
+   "refl": "Chandogya Up. 4.4.5 · continued",
+   "dur": 13,
+   "deva": "समिधं सोम्याहरोप त्वा\nनेष्ये न सत्यादगा इति",
+   "iast": "samidhaṃ somyāharopa tvā\nneṣye na satyād agā iti",
+   "meaning": "Bring firewood, my dear; I will take you as my student. You have not turned away from the truth."
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "Satyakama didn't have a father's name to give.",
+    "He had the truth, and that was enough to open the door."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Is your mother's name, your father's name, or both in your full name? Ask why.",
+    "Think of a time you told a hard truth. How did you feel before, and after?",
+    "Make a thank-you card for someone who works while you sleep."
+   ],
+   "dur": 12
+  },
+  {
+   "kind": "text",
+   "kicker": "Sources",
+   "lines": [
+    "Chandogya Upanishad 4.4.1-5 (Satyakama and Jabala); 4.5-4.9 (the cows and four teachers, paraphrase).",
+    "Callbacks: The Boy Tied to the Post (S3 Ep 4), The Dogs Who Sang for Food (S4 Ep 3)."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: The Man Under the Cart",
+   "sub": "Season 4 · Ep 5",
+   "dur": 6,
+   "music": "fun"
+  }
+ ]
+}

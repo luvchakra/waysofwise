@@ -1,0 +1,698 @@
+{
+ "id": "s2e02",
+ "title": "The World's Oldest Hard Drive",
+ "shots": [
+  {
+   "bg": "pathas",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.04,
+     0.5,
+     0.5
+    ]
+   ],
+   "lead": 1.0,
+   "cap_y": 200,
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby. Season 2: The Origin Files",
+     "tts": "Baba and Baby. Season two: The Origin Files.",
+     "sfx": "twinkle",
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Episode 2: The World's Oldest Hard Drive",
+     "tts": "Episode two: The world's oldest hard drive.",
+     "pause": 1.2,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "party",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.05,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 200,
+   "cap_box": true,
+   "cast": {
+    "rhea": {
+     "x": 0.22,
+     "s": 0.88,
+     "expr": "grin"
+    },
+    "rohan": {
+     "x": 0.5,
+     "s": 0.9,
+     "expr": "smile",
+     "z": -1
+    },
+    "baby": {
+     "x": 0.78,
+     "s": 0.92,
+     "expr": "smug"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Rhea's birthday party. Twelve kids. One game of telephone.",
+     "sfx": "powerup",
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "The sentence went around the circle, ear to ear, giggle to giggle, until it reached Baby.",
+     "sfx": "whoosh",
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Okay. The sentence is: Bobby lost his bike in the lake.",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "tts": "[neutral]Okay. [disappointed]The sentence is: Bobby lost his bike in the lake."
+    },
+    {
+     "who": "rhea",
+     "say": "It was BABA LIKES FISH CAKE!",
+     "tts": "It was Baba likes fish cake!",
+     "set": {
+      "rhea": {
+       "expr": "laugh"
+      },
+      "rohan": {
+       "expr": "laugh"
+      }
+     },
+     "hop": true,
+     "sfx": "boing",
+     "mood": "excited"
+    },
+    {
+     "who": "narr",
+     "say": "Twelve kids. Five seconds. One sentence. Completely destroyed.",
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     },
+     "pause": 1.0,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.06,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.28,
+     "s": 0.92,
+     "expr": "think"
+    },
+    "baba": {
+     "x": 0.74,
+     "s": 0.98,
+     "expr": "neutral",
+     "prop": "newspaper"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Baba. I have a problem with Season 2.",
+     "tts": "Baba. I have a problem with season two.",
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "Already?",
+     "set": {
+      "baba": {
+       "expr": "surprised"
+      }
+     },
+     "mood": "curious"
+    },
+    {
+     "who": "baby",
+     "say": "You said the Vedas were passed down by voice. For thousands of years. But we can't pass ONE sentence around twelve kids!",
+     "tts": "[neutral]You said the Vedas were passed down by voice. For thousands of years. [upset]But we can't pass one sentence around twelve kids!",
+     "set": {
+      "baby": {
+       "expr": "confused"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "So how is the Rig Veda not completely corrupted? Like a file that's been copied too many times?",
+     "pause": 0.6,
+     "mood": "curious"
+    },
+    {
+     "who": "baba",
+     "say": "That is the best question you've asked all year.",
+     "set": {
+      "baba": {
+       "expr": "grin"
+      }
+     },
+     "sfx": "twinkle",
+     "pause": 0.8,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "pathas",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.04,
+     0.5,
+     0.5
+    ]
+   ],
+   "cap_y": 180,
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "baba",
+     "say": "The first words of the Rig Veda. Agnim ile purohitam. All joined up, the way it's sung. That's the Samhita patha. Level one.",
+     "tts": "The first words of the Rig Veda. Agnim ile purohitam. All joined up, the way it's sung. That's the Samhita patha. Level one.",
+     "sfx": "gong",
+     "pause": 0.4,
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "Level two, Pada. Each word on its own, with a stop. Even the compound word gets split: purah, hitam.",
+     "tts": "Level two, Pada. Each word on its own, with a stop. Even the compound word gets split: purah, hitam.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Like unzipping a file.",
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "Level three, Krama. In overlapping pairs. Word one and two. Then two and three.",
+     "tts": "Level three, Krama. In overlapping pairs. Word one and two. Then two and three.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Oh. So if you messed up a word, you'd notice, because it wouldn't fit its neighbour.",
+     "pause": 0.6,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "pathas",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.04,
+     0.5,
+     0.5
+    ]
+   ],
+   "cap_y": 180,
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "baba",
+     "say": "Level four, Jata. It means braided hair. Forward, backward, forward.",
+     "tts": "Level four, Jata. It means braided hair. Forward, backward, forward.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "WAIT. Backwards? Why backwards?",
+     "tts": "[surprised]Wait. [curious]Backwards? Why backwards?",
+     "sfx": "boing"
+    },
+    {
+     "who": "baba",
+     "say": "Because if you can say it backwards, you know every brick in the wall.",
+     "pause": 0.6,
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "Level five. Ghana. Dense, solid, like a bell. Forward, backward, forward with the next word, then all three backward, then all three forward.",
+     "tts": "Level five. Ghana. Dense, solid, like a bell. Forward, backward, forward with the next word, then all three backward, then all three forward.",
+     "sfx": "gong",
+     "pause": 1.0,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.06,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.28,
+     "s": 0.92,
+     "expr": "shock"
+    },
+    "baba": {
+     "x": 0.74,
+     "s": 0.98,
+     "expr": "smile",
+     "prop": "book"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Baba. This is literally error correction! It's how computers check that a file isn't broken!",
+     "hop": true,
+     "sfx": "pop",
+     "tts": "[neutral]Baba. [excited]This is literally error correction! [upset]It's how computers check that a file isn't broken!"
+    },
+    {
+     "who": "baby",
+     "say": "You say every word in so many directions that if ONE sound changes, it doesn't match anymore!",
+     "tts": "You say every word in so many directions that if one sound changes, it doesn't match anymore!",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     },
+     "mood": "excited"
+    },
+    {
+     "who": "baba",
+     "say": "And they did it for every word of the Rig Veda. Generation after generation. Student repeating teacher, like the frogs.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "The frog method, but on hard mode.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "Final boss mode. And the Rig Veda has survived with almost no changes for thousands of years.",
+     "pause": 0.4,
+     "tts": "[tease]Final boss mode. [warm]And the Rig Veda has survived with almost no changes for thousands of years."
+    },
+    {
+     "who": "baba",
+     "say": "In 2003, UNESCO honoured Vedic chanting as a masterpiece of the world's oral heritage.",
+     "tts": "In two thousand three, UNESCO honoured Vedic chanting as a masterpiece of the world's oral heritage.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "So the Vedas weren't stored on paper. They were stored on PEOPLE.",
+     "tts": "So the Vedas weren't stored on paper. They were stored on people.",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "The world's oldest hard drive. Running on human brains.",
+     "set": {
+      "baba": {
+       "expr": "grin"
+      }
+     },
+     "pause": 1.0,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.55,
+     0.62
+    ],
+    [
+     1.05,
+     0.55,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.22,
+     "s": 0.9,
+     "expr": "surprised"
+    },
+    "baba": {
+     "x": 0.52,
+     "s": 0.95,
+     "expr": "smile"
+    },
+    "ma": {
+     "x": 0.84,
+     "s": 0.92,
+     "expr": "smug",
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "ma",
+     "say": "And there's a lovely part to add, Professor.",
+     "sfx": "twinkle",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "There's MORE?",
+     "tts": "There's more?",
+     "hop": true,
+     "mood": "curious"
+    },
+    {
+     "who": "ma",
+     "say": "There are eleven of these Veda chanting patterns. Samhita, Pada and Krama are the basic three. Then eight harder ones, like Jata and Ghana. Eight!",
+     "set": {
+      "ma": {
+       "expr": "soft"
+      }
+     },
+     "tts": "[warm]There are eleven of these Veda chanting patterns. Samhita, Pada and Krama are the basic three. Then eight harder ones, like Jata and Ghana. [excited]Eight!"
+    },
+    {
+     "who": "ma",
+     "say": "And chanters learned which syllable goes up, which goes down, which stays level. So it wasn't just the words that were protected. It was the music.",
+     "pause": 0.4,
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "I learned some of them from my own teacher, the same way. Just by listening.",
+     "set": {
+      "ma": {
+       "expr": "soft"
+      },
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "sfx": "boing",
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "Your Ma can still chant the Jata pattern. I've heard her.",
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "Only on Sundays. And only if you help with the snacks.",
+     "set": {
+      "ma": {
+       "expr": "smug"
+      }
+     },
+     "pause": 1.0,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "bedroom",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.06,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 1.05,
+     "expr": "grin",
+     "prop": "book"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Times-table test on Friday. Thirteen times table. My nemesis. I'm going Ghana mode.",
+     "tts": "Times table test on Friday. Thirteen times table. My nemesis. I'm going Ghana mode.",
+     "sfx": "powerup",
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Thirteen sevens, ninety-one. Ninety-one is thirteen sevens. Thirteen sevens, ninety-one. Thirteen eights, a hundred and four...",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     },
+     "pause": 0.6,
+     "tts": "[neutral]Thirteen sevens, ninety-one. Ninety-one is thirteen sevens. Thirteen sevens, ninety-one. [small]Thirteen eights, a hundred and four..."
+    },
+    {
+     "who": "narr",
+     "say": "Ma joined in from the kitchen. Baba joined in from the balcony. By Thursday, even the neighbour's parrot said ninety-one.",
+     "sfx": "boing",
+     "pause": 0.8,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.06,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.28,
+     "s": 0.92,
+     "expr": "smug",
+     "prop": "book"
+    },
+    "baba": {
+     "x": 0.74,
+     "s": 0.98,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Friday. Twenty out of twenty.",
+     "sfx": "powerup",
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Ghana method. Three thousand years old. Still undefeated.",
+     "tts": "[neutral]Ghana method. [wonder]Three thousand years old. [neutral]Still undefeated.",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "hop": true
+    },
+    {
+     "who": "baby",
+     "say": "Next week I'm teaching it to Rhea. She thinks Baba likes fish cake is a normal sentence.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "It IS a normal sentence. I do like fish cake.",
+     "tts": "It is a normal sentence. I do like fish cake.",
+     "set": {
+      "baba": {
+       "expr": "grin"
+      }
+     },
+     "sfx": "boing",
+     "pause": 1.2,
+     "mood": "warm"
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "One verse, five ways",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "RV 1.1.1",
+   "refl": "Rig Veda · Mandala 1 · Sukta 1 · Rik 1 · Samhita patha",
+   "dur": 13,
+   "deva": "अग्निमीळे पुरोहितं\nयज्ञस्य देवमृत्विजम्",
+   "iast": "agnim īḷe purohitaṃ\nyajñasya devam ṛtvijam",
+   "meaning": "I praise Agni, the one placed in front, the god of the sacred ritual, the priest. Sung all joined up."
+  },
+  {
+   "ref": "RV 1.1.1",
+   "refl": "Rig Veda · Mandala 1 · Sukta 1 · Rik 1 · Pada patha",
+   "dur": 12,
+   "deva": "अग्निम् । ईळे । पुरःऽहितम् ।",
+   "iast": "agnim | īḷe | puraḥ-hitam |",
+   "meaning": "Word by word, with the compound word split into its two parts."
+  },
+  {
+   "kind": "text",
+   "kicker": "Krama, Jata, Ghana",
+   "lines": [
+    "Krama: agnim īḷe · īḷe purohitam",
+    "Jata: agnim īḷe · īḷe agnim · agnim īḷe",
+    "Ghana: agnim īḷe · īḷe agnim · agnim īḷe purohitam · purohitam īḷe agnim · agnim īḷe purohitam",
+    "Word order shown; real chanting also applies sound-joining rules."
+   ],
+   "dur": 14
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "The Vedas weren't stored on paper.",
+    "They were stored on people, with error correction built in."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Ghana your tables: forward, backward, forward.",
+    "Telephone, fixed: each person repeats the sentence back before passing it on.",
+    "Listen to Vedic chanting in the Ghana style. Can you hear the loops?"
+   ],
+   "dur": 12
+  },
+  {
+   "kind": "text",
+   "kicker": "Sources",
+   "lines": [
+    "Rig Veda 1.1.1 (rishi Madhuchhandas), in Samhita and Pada patha.",
+    "UNESCO: Vedic chanting proclaimed a Masterpiece of Oral and Intangible Heritage, 2003."
+   ],
+   "dur": 7
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: How Old Is Old?",
+   "sub": "Season 2 · The Origin Files",
+   "dur": 5,
+   "music": "fun"
+  }
+ ]
+}

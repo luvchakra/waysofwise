@@ -1,0 +1,697 @@
+{
+ "id": "s3e05",
+ "title": "The Three Brothers Who Out-Built the Gods",
+ "shots": [
+  {
+   "bg": "ribhus",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.06,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 1.0,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby. Season 3: Legends and Rebels",
+     "tts": "Baba and Baby. Season 3: Legends and Rebels",
+     "mood": "neutral",
+     "sfx": "twinkle",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "Episode 5: The Three Brothers Who Out-Built the Gods",
+     "tts": "Episode five: The Three Brothers Who Out-Built the Gods.",
+     "mood": "wonder",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "school",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "banerjee": {
+     "x": 0.5,
+     "s": 0.9,
+     "expr": "smug",
+     "prop": "book"
+    },
+    "baby": {
+     "x": 0.2,
+     "s": 0.72,
+     "expr": "think",
+     "y": 1.02,
+     "z": 1
+    },
+    "rohan": {
+     "x": 0.82,
+     "s": 0.7,
+     "expr": "confused",
+     "y": 1.02,
+     "z": 1
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Mrs Banerjee wrote the challenge on the board on Friday, in her scariest chalk.",
+     "mood": "mystery",
+     "sfx": "sting"
+    },
+    {
+     "who": "banerjee",
+     "say": "Craft fair, Monday. Teams of three. Rule: one box only. Make FOUR useful things from it.",
+     "tts": "[sure]Craft fair, Monday. Teams of three. [mystery]Rule: one box only. [proud]Make four useful things from it."
+    },
+    {
+     "who": "rohan",
+     "say": "Four from one? That's not a craft. That's a magic trick.",
+     "tts": "[whisper]Four from one? [tease]That's not a craft. That's a magic trick."
+    },
+    {
+     "who": "baby",
+     "say": "We're taking THAT box. The one the new lab fridge came in.",
+     "tts": "[sure]We're taking that box. [excited]The one the new lab fridge came in.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "mishti",
+     "say": "It's huge!",
+     "mood": "surprised"
+    },
+    {
+     "who": "baby",
+     "say": "Exactly. More box, more things.",
+     "mood": "proud",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "living_box",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 0.88,
+     "expr": "think"
+    },
+    "rohan": {
+     "x": 0.17,
+     "s": 0.8,
+     "expr": "confused",
+     "y": 1.02,
+     "z": -1
+    },
+    "mishti": {
+     "x": 0.83,
+     "s": 0.72,
+     "expr": "think",
+     "y": 1.02,
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "By Saturday morning, the box was lying on Baby's living-room floor. And three children were lying around it, out of ideas.",
+     "mood": "disappointed"
+    },
+    {
+     "who": "mishti",
+     "say": "A house.",
+     "mood": "thinking"
+    },
+    {
+     "who": "rohan",
+     "say": "That's one thing.",
+     "mood": "disappointed"
+    },
+    {
+     "who": "mishti",
+     "say": "A BIG house?",
+     "tts": "[curious]A big house?"
+    },
+    {
+     "who": "rohan",
+     "say": "Still one thing.",
+     "mood": "disappointed",
+     "pause": 0.6
+    },
+    {
+     "who": "baba",
+     "say": "One into four. Did your teacher read the Rig Veda?",
+     "tts": "[laugh]One into four. [tease]Did your teacher read the Rig Veda?",
+     "set": {
+      "baba": {
+       "x": 0.78,
+       "s": 0.95,
+       "expr": "smile",
+       "y": 0.9,
+       "z": -1,
+       "enter": true
+      }
+     },
+     "sfx": "pop"
+    },
+    {
+     "who": "baby",
+     "say": "Don't tell me there's a hymn about this.",
+     "mood": "surprised",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "There's a hymn about this. Book 1, Hymn 161. Three brothers. One cup. A challenge from the gods.",
+     "tts": "[tease]There's a hymn about this. [sure]Book one, Hymn one sixty-one. [mystery]Three brothers. One cup. A challenge from the gods.",
+     "sfx": "gong"
+    },
+    {
+     "who": "rohan",
+     "say": "Biscuits and lore. Go.",
+     "mood": "excited",
+     "set": {
+      "rohan": {
+       "expr": "grin"
+      }
+     },
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "ribhus",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.1,
+     0.6,
+     0.48
+    ]
+   ],
+   "beats": [
+    {
+     "who": "baba",
+     "say": "There were three brothers called the Ribhus. Ribhu, Vibhvan and Vaja, the sons of Sudhanvan. And they were humans. Not gods. Just very, very good at making things.",
+     "mood": "warm"
+    },
+    {
+     "who": "rohan",
+     "say": "Like engineers?",
+     "mood": "curious"
+    },
+    {
+     "who": "baba",
+     "say": "Engineers, carpenters, inventors, all in one. They built a chariot that rolled without horses for the Ashvins, the twin doctors of the gods.",
+     "mood": "proud"
+    },
+    {
+     "who": "baba",
+     "say": "Their parents were very old... and the Ribhus made them young again.",
+     "mood": "mystery"
+    },
+    {
+     "who": "mishti",
+     "say": "That's not craft. That's skincare.",
+     "mood": "tease",
+     "pause": 0.6
+    },
+    {
+     "who": "baba",
+     "say": "Now, the gods had one cup, made by Tvashtar, the craftsman of the gods. The finest cup in the universe. And they sent Agni, the fire, with a challenge.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baba",
+     "say": "Make the one cup into four. Sons of Sudhanvan, if you can do this, you will be honoured along with the gods.",
+     "mood": "wonder",
+     "sfx": "twinkle",
+     "pause": 1.2
+    },
+    {
+     "who": "baby",
+     "say": "One cup into four. Same as Mrs Banerjee!",
+     "tts": "[thinking]One cup into four. [surprised]Same as Mrs Banerjee!"
+    },
+    {
+     "who": "baba",
+     "say": "And they did it. And the gods kept their word. Three humans got a share of the offering, right next to the gods.",
+     "mood": "proud"
+    },
+    {
+     "who": "rohan",
+     "say": "Humans who levelled up into gods. Just by being good at their job.",
+     "mood": "surprised"
+    },
+    {
+     "who": "baba",
+     "say": "By being very, very good at their job. And practising for years. Not magic. Skill.",
+     "mood": "sure",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "living_box",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.92,
+     "expr": "think"
+    },
+    "mishti": {
+     "x": 0.52,
+     "s": 0.66,
+     "expr": "think",
+     "y": 0.92,
+     "z": -2
+    }
+   },
+   "beats": [
+    {
+     "who": "mishti",
+     "say": "But how? How do you make one cup into four?",
+     "mood": "curious"
+    },
+    {
+     "who": "baba",
+     "say": "The hymn doesn't give the instructions. Very annoying for us.",
+     "mood": "laugh",
+     "set": {
+      "baba": {
+       "expr": "laugh"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "It gives a clue, actually. Your Grandpa loved this bit. Verse nine.",
+     "mood": "tease",
+     "set": {
+      "ma": {
+       "x": 0.73,
+       "s": 0.95,
+       "expr": "soft",
+       "enter": true
+      }
+     },
+     "sfx": "pop"
+    },
+    {
+     "who": "ma",
+     "say": "The brothers are arguing. One says water is the greatest. The second says fire is the greatest. The third praises the rain cloud.",
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "And then: speaking the truth, they shaped the cups.",
+     "mood": "mystery",
+     "pause": 1.0
+    },
+    {
+     "who": "baby",
+     "say": "They argued... and then built it anyway. Three opinions, one project.",
+     "tts": "[thinking]They argued... [surprised]and then built it anyway. [wonder]Three opinions, one project."
+    },
+    {
+     "who": "ma",
+     "say": "Isn't that the real trick? Not one cup into four. Three brains into one.",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "expr": "smile"
+      }
+     },
+     "pause": 1.0
+    },
+    {
+     "who": "baby",
+     "say": "New plan. Everyone gets a different idea. And we don't argue. We combine.",
+     "mood": "sure",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "hop": true,
+     "sfx": "pop",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "living_box",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 0.88,
+     "expr": "think"
+    },
+    "rohan": {
+     "x": 0.17,
+     "s": 0.8,
+     "expr": "confused",
+     "y": 1.02,
+     "z": -1
+    },
+    "mishti": {
+     "x": 0.83,
+     "s": 0.72,
+     "expr": "think",
+     "y": 1.02,
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "rohan",
+     "say": "A desk organiser. My desk is a disaster.",
+     "mood": "tease"
+    },
+    {
+     "who": "mishti",
+     "say": "A puppet theatre! I want to do a show.",
+     "mood": "excited"
+    },
+    {
+     "who": "baby",
+     "say": "A bird feeder. The sparrows on our balcony have nowhere to sit.",
+     "mood": "warm"
+    },
+    {
+     "who": "rohan",
+     "say": "That's three. We need four.",
+     "mood": "thinking",
+     "pause": 0.6
+    },
+    {
+     "who": "narr",
+     "say": "They worked all Saturday and all Sunday. Baba did the cutting. The craft knife was not for children, Ma said, very firmly.",
+     "mood": "tease"
+    },
+    {
+     "who": "narr",
+     "say": "Measure. Mark. Cut. Fold. Glue. Paint. And at the end... a pile of scraps.",
+     "mood": "neutral",
+     "sfx": "whoosh"
+    },
+    {
+     "who": "rohan",
+     "say": "Fourth thing... rubbish?",
+     "mood": "disappointed"
+    },
+    {
+     "who": "mishti",
+     "say": "No! It's a puzzle. Put the scraps back together, and you get the shape of the box. A box jigsaw!",
+     "tts": "[thinking]No! [surprised]It's a puzzle. [excited]Put the scraps back together, and you get the shape of the box. A box jigsaw!",
+     "set": {
+      "mishti": {
+       "expr": "happy"
+      }
+     },
+     "hop": true,
+     "sfx": "twinkle",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "craftfair",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "banerjee": {
+     "x": 0.75,
+     "s": 0.9,
+     "expr": "smile",
+     "prop": "book"
+    },
+    "baby": {
+     "x": 0.3,
+     "s": 0.9,
+     "expr": "happy"
+    },
+    "rohan": {
+     "x": 0.52,
+     "s": 0.7,
+     "expr": "grin",
+     "y": 0.92,
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "banerjee",
+     "say": "Desk organiser. Puppet theatre. Bird feeder. And this?",
+     "mood": "curious",
+     "set": {
+      "banerjee": {
+       "expr": "think"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "A jigsaw. Made from the leftovers. Nothing wasted. Four from one.",
+     "mood": "proud",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "banerjee",
+     "say": "And who are these three men?",
+     "mood": "curious"
+    },
+    {
+     "who": "rohan",
+     "say": "The Ribhus! Three brothers who turned one cup into four. Rig Veda, Book 1, Hymn 161. We're kind of their fan club.",
+     "tts": "[proud]The Ribhus! Three brothers who turned one cup into four. [sure]Rig Veda, Book one, Hymn one sixty-one. [tease]We're kind of their fan club."
+    },
+    {
+     "who": "narr",
+     "say": "They didn't win first prize. That went to a Class 8 solar oven. But they got a special mention: Best Teamwork and Zero Waste.",
+     "mood": "warm",
+     "sfx": "gong",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "rooftop_day",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "soft",
+     "prop": "feeder"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "soft",
+     "prop": "glass"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "The bird feeder went home to Baby's balcony. On Tuesday morning, a sparrow sat on the pencil perch.",
+     "mood": "wonder",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "baby",
+     "say": "Look. Our first customer.",
+     "mood": "whisper",
+     "set": {
+      "baby": {
+       "expr": "happy"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "The Ribhus would be proud.",
+     "mood": "warm",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "pause": 1.2
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verse",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "RV 1.161.2",
+   "refl": "Rig Veda · Mandala 1 · Sukta 161 · Rik 2 · rishi Dirghatamas",
+   "dur": 13,
+   "deva": "एकं चमसं चतुरः कृणोतन\nतद्वो देवा अब्रुवन्तद्व आगमम्",
+   "iast": "ekaṃ camasaṃ caturaḥ kṛṇotana\ntad vo devā abruvan tad va āgamam",
+   "meaning": "Make the one cup into four: this the gods told you, and I have come to tell it."
+  },
+  {
+   "ref": "RV 1.161.2",
+   "refl": "Rig Veda 1.161.2 · second half",
+   "dur": 13,
+   "deva": "सौधन्वना यद्येवा करिष्यथ\nसाकं देवैर्यज्ञियासो भविष्यथ",
+   "iast": "saudhanvanā yady evā kariṣyatha\nsākaṃ devair yajñiyāso bhaviṣyatha",
+   "meaning": "Sons of Sudhanvan, if you do this, you will be worthy of worship along with the gods."
+  },
+  {
+   "kind": "text",
+   "kicker": "More from Hymn 161 (Paraphrase)",
+   "lines": [
+    "1.161.3: make a horse, a chariot and a cow, and make your two old parents young again.",
+    "1.161.9 (Ma's): one said water is greatest, one said fire, one the rain cloud; speaking the truth, they shaped the cups."
+   ],
+   "dur": 13
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "The Ribhus weren't born gods. They got really, really good at making things, together.",
+    "Skill is a superpower you can practise."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Take one empty cereal box. How many useful things can you make from it, with nothing wasted?",
+    "Fix one small broken thing at home with a grown-up.",
+    "Ask three people what the most important thing in the world is. Make one sentence with all three."
+   ],
+   "dur": 12
+  },
+  {
+   "kind": "text",
+   "kicker": "Sources",
+   "lines": [
+    "Rig Veda 1.161.2 (quoted); 1.161.3 and 1.161.9 (paraphrase). Rishi: Dirghatamas.",
+    "Callbacks: One Truth, Many Names (S1 Ep 4), From Palm Leaf to Pixel (S2 Ep 8), One Veda, Four Boxes (S2 Ep 4)."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: Girls Who Wrote the Veda",
+   "sub": "Season 3 · Ep 6",
+   "dur": 6,
+   "music": "fun"
+  }
+ ]
+}

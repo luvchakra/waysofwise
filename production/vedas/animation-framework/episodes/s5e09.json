@@ -1,0 +1,921 @@
+{
+ "id": "s5e09",
+ "title": "The Boy Who Argued With Death",
+ "shots": [
+  {
+   "bg": "s5e09_gate",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.06,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 1.0,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby. Season 5: The Action Manual",
+     "tts": "Baba and Baby. Season 5: The Action Manual",
+     "mood": "neutral",
+     "sfx": "twinkle",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "Episode 9: The Boy Who Argued With Death",
+     "tts": "Episode nine: The Boy Who Argued With Death.",
+     "mood": "wonder",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "s5e09_gate_day",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {},
+   "beats": [
+    {
+     "who": "narr",
+     "say": "After the April storm, Bhulu the building dog did not come home.",
+     "mood": "sad",
+     "pause": 0.6
+    },
+    {
+     "who": "narr",
+     "say": "On the first morning, his bowl by the gate was full.",
+     "mood": "sad"
+    },
+    {
+     "who": "narr",
+     "say": "On the second morning, a crow was eating out of it.",
+     "mood": "disappointed",
+     "pause": 0.6
+    },
+    {
+     "who": "narr",
+     "say": "On the third morning, Baby never left the gate.",
+     "mood": "sad",
+     "set": {
+      "baby": {
+       "x": 0.5,
+       "s": 1.15,
+       "expr": "sad",
+       "prop": "notebook",
+       "enter": true
+      }
+     },
+     "pause": 1.0
+    },
+    {
+     "who": "baby",
+     "say": "Eleven posters. Every lane to the park. Nothing.",
+     "tts": "[sad]Eleven posters. Every lane to the park. [disappointed]Nothing."
+    },
+    {
+     "who": "narr",
+     "say": "Even Mr Dutta, who fed Bhulu every evening, was gone. His door had been locked for three days.",
+     "mood": "mystery",
+     "pause": 1.0
+    }
+   ],
+   "cap_box": true
+  },
+  {
+   "bg": "s5e09_gate",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.27,
+     "s": 0.92,
+     "expr": "sad",
+     "prop": "notebook"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "That evening, Baba came down and sat next to her on the gate step.",
+     "mood": "warm",
+     "set": {
+      "baba": {
+       "x": 0.75,
+       "s": 1.0,
+       "expr": "soft",
+       "enter": true
+      }
+     },
+     "pause": 1.0
+    },
+    {
+     "who": "baby",
+     "say": "Baba... what if he's not coming back? What if he's... you know. Where do you even go?",
+     "tts": "[small]Baba... [sad]what if he's not coming back? What if he's... you know. [small]Where do you even go?",
+     "pause": 1.0
+    },
+    {
+     "who": "baba",
+     "say": "There's a boy in the Veda who asked exactly that question. And he asked it to Death himself.",
+     "mood": "mystery",
+     "set": {
+      "baba": {
+       "expr": "think"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Bro asked Death? To his face?",
+     "mood": "shocked",
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "To his face. It's in the Katha Upanishad. He waited three nights at Death's door to do it.",
+     "tts": "[sure]To his face. [mystery]It's in the Katha Upanishad. He waited three nights at Death's door to do it.",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s5e09_cows",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.45
+    ],
+    [
+     1.08,
+     0.5,
+     0.52
+    ]
+   ],
+   "beats": [
+    {
+     "who": "baba",
+     "say": "His name was Nachiketa. His father was giving away everything he owned. But only the old cows, that would never give milk again.",
+     "tts": "[mystery]His name was Nachiketa. His father was giving away everything he owned. [tease]But only the old cows, that would never give milk again.",
+     "sfx": "gong"
+    },
+    {
+     "who": "baby",
+     "say": "That's lowkey shady.",
+     "mood": "tease"
+    },
+    {
+     "who": "baba",
+     "say": "So Nachiketa asked: Father, to whom will you give me? He asked again. And again.",
+     "tts": "[curious]So Nachiketa asked: Father, to whom will you give me? [mystery]He asked again. And again."
+    },
+    {
+     "who": "baba",
+     "say": "And the third time, his father shouted: To Death I give you!",
+     "tts": "[mystery]And the third time, his father shouted: [shocked]To Death I give you!",
+     "sfx": "sting",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s5e09_gate",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.27,
+     "s": 0.92,
+     "expr": "shock",
+     "prop": "notebook"
+    },
+    "baba": {
+     "x": 0.75,
+     "s": 1.0,
+     "expr": "soft"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "That's a crazy thing to say to your kid!",
+     "mood": "shocked",
+     "hop": true
+    },
+    {
+     "who": "baba",
+     "say": "He didn't mean it. But Nachiketa went to the house of Yama, the lord of death. And Yama wasn't home.",
+     "tts": "[warm]He didn't mean it. [mystery]But Nachiketa went to the house of Yama, the lord of death. [tease]And Yama wasn't home."
+    },
+    {
+     "who": "baby",
+     "say": "Death was... out?",
+     "mood": "surprised",
+     "set": {
+      "baby": {
+       "expr": "confused"
+      }
+     },
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s5e09_yama",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.45
+    ],
+    [
+     1.08,
+     0.5,
+     0.52
+    ]
+   ],
+   "beats": [
+    {
+     "who": "baba",
+     "say": "So Nachiketa sat at the door, and waited. No food. No water.",
+     "mood": "mystery",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "baba",
+     "say": "One night. Two nights. Three nights.",
+     "mood": "mystery",
+     "pause": 1.2
+    },
+    {
+     "hold": 2.5
+    },
+    {
+     "who": "baba",
+     "say": "When Yama came home, he was horrified. He bowed, and said:",
+     "tts": "[surprised]When Yama came home, he was horrified. [warm]He bowed, and said:"
+    },
+    {
+     "who": "baba",
+     "say": "You stayed three nights in my house without eating. So choose three boons.",
+     "mood": "wonder",
+     "sfx": "gong",
+     "pause": 1.0
+    },
+    {
+     "who": "baba",
+     "say": "His first two wishes were simple. A father who wasn't angry. A sacred fire. But the third...",
+     "tts": "[warm]His first two wishes were simple. A father who wasn't angry. A sacred fire. [mystery]But the third..."
+    },
+    {
+     "who": "baba",
+     "say": "When a person dies, some say they still exist. Some say they don't. Teach me the truth.",
+     "mood": "wonder",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "s5e09_gate",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.27,
+     "s": 0.92,
+     "expr": "sad",
+     "prop": "notebook"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "That's my question.",
+     "mood": "small",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "That's everyone's question.",
+     "mood": "warm",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s5e09_boons",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.45
+    ],
+    [
+     1.08,
+     0.5,
+     0.52
+    ]
+   ],
+   "beats": [
+    {
+     "who": "baba",
+     "say": "And Yama got nervous. Choose something else! Take elephants. Horses. Gold. A huge kingdom. Live as long as you like!",
+     "tts": "[surprised]And Yama got nervous. [excited]Choose something else! Take elephants. Horses. Gold. A huge kingdom. Live as long as you like!",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "baby",
+     "say": "The ultimate loot box.",
+     "mood": "tease"
+    },
+    {
+     "who": "baba",
+     "say": "And Nachiketa said: keep your horses. No one is ever made happy by wealth. I want my answer.",
+     "tts": "[sure]And Nachiketa said: keep your horses. [mystery]No one is ever made happy by wealth. [proud]I want my answer.",
+     "pause": 0.6
+    },
+    {
+     "who": "baby",
+     "say": "He said no to elephants. Aura.",
+     "tts": "[wonder]He said no to elephants. [proud]Aura.",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s5e09_ratha",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.06,
+     0.5,
+     0.54
+    ]
+   ],
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "baba",
+     "say": "So Yama taught him. And the most famous part is a picture.",
+     "mood": "warm",
+     "sfx": "pop"
+    },
+    {
+     "who": "baba",
+     "say": "Your body is the chariot. The real you, the self, is the rider.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baba",
+     "say": "Your intellect is the driver. Your mind is the reins. And your senses are the horses.",
+     "mood": "mystery",
+     "pause": 0.8
+    },
+    {
+     "who": "baby",
+     "say": "So the horses go wherever they like... unless the driver holds the reins.",
+     "tts": "[thinking]So the horses go wherever they like... [sure]unless the driver holds the reins."
+    },
+    {
+     "who": "baba",
+     "say": "Loose reins, and the chariot ends up in a ditch.",
+     "mood": "sure",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s5e09_gate",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.25,
+     "s": 0.9,
+     "expr": "sad",
+     "prop": "notebook"
+    },
+    "baba": {
+     "x": 0.77,
+     "s": 0.95,
+     "expr": "soft"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "My horses are going wild right now. My mind keeps imagining the worst thing.",
+     "mood": "sad",
+     "pause": 0.8
+    },
+    {
+     "who": "baba",
+     "say": "Mine too. So the driver takes the reins. And then Yama says:",
+     "tts": "[warm]Mine too. [sure]So the driver takes the reins. [mystery]And then Yama says:"
+    },
+    {
+     "who": "baba",
+     "say": "Uttishthata. Jagrata. Arise. Awake. Go to the wise, and learn.",
+     "mood": "wonder",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "sfx": "twinkle",
+     "pause": 1.0
+    },
+    {
+     "who": "ma",
+     "say": "Your Grandpa had those words above his desk. Swami Vivekananda gave that line to the whole country.",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "x": 0.52,
+       "s": 0.9,
+       "expr": "smile",
+       "prop": "tea",
+       "y": 0.88,
+       "z": -1,
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "And then: the path is sharp as a razor's edge, hard to cross. So say the wise.",
+     "tts": "[mystery]And then: the path is sharp as a razor's edge, hard to cross. [warm]So say the wise."
+    },
+    {
+     "who": "ma",
+     "say": "And the Katha comes from the Black Yajur Veda, Baby. The partridges' Veda!",
+     "tts": "[tease]And the Katha comes from the Black Yajur Veda, Baby. [laugh]The partridges' Veda!",
+     "set": {
+      "ma": {
+       "expr": "happy"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Partridge gang.",
+     "mood": "laugh",
+     "set": {
+      "baby": {
+       "expr": "smile"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "Nachiketa didn't just wait at the door. He asked, until he got his answer.",
+     "mood": "warm",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s5e09_gate",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 1.15,
+     "expr": "think",
+     "prop": "notebook"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Arise. Awake.",
+     "mood": "sure",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "hop": true
+    },
+    {
+     "who": "baby",
+     "say": "I've checked every lane. I haven't checked where you take a hurt dog.",
+     "tts": "[thinking]I've checked every lane. [excited]I haven't checked where you take a hurt dog.",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s5e09_gate_day",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 1.15,
+     "expr": "surprised",
+     "prop": "notebook"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Three phone calls later, the animal hospital in Belgachia said: brown dog, red collar? An old gentleman brought him in on the night of the storm. A tin sheet hurt his paw.",
+     "tts": "[mystery]Three phone calls later, the animal hospital in Belgachia said: [curious]brown dog, red collar? [warm]An old gentleman brought him in on the night of the storm. [sad]A tin sheet hurt his paw.",
+     "pause": 0.6
+    },
+    {
+     "who": "baby",
+     "say": "Mr Dutta!",
+     "mood": "shocked",
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     },
+     "hop": true,
+     "pause": 0.8
+    }
+   ],
+   "cap_box": true
+  },
+  {
+   "bg": "s5e09_vet",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "s5e09_bhulu": {
+     "x": 0.5,
+     "s": 0.7,
+     "expr": "sad",
+     "y": 1.0
+    },
+    "dutta": {
+     "x": 0.78,
+     "s": 0.95,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "They found them in the hospital garden. Bhulu had a fat white bandage on his paw.",
+     "mood": "warm",
+     "pause": 0.6
+    },
+    {
+     "who": "narr",
+     "say": "Then he saw Baby. And both his ears went up. For the first time in history.",
+     "tts": "[mystery]Then he saw Baby. [excited]And both his ears went up. [laugh]For the first time in history.",
+     "set": {
+      "baby": {
+       "x": 0.24,
+       "s": 0.9,
+       "expr": "happy",
+       "enter": true
+      },
+      "s5e09_bhulu": {
+       "expr": "happy"
+      }
+     },
+     "sfx": "boing",
+     "pause": 0.6
+    },
+    {
+     "who": "dutta",
+     "say": "My phone drowned in the storm. I'm so sorry, Baby.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "He's okay. He's okay. He's okay.",
+     "tts": "[small]He's okay. [warm]He's okay. [laugh]He's okay.",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "pause": 1.2
+    }
+   ],
+   "cap_box": true
+  },
+  {
+   "bg": "bedroom",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "smile",
+     "prop": "notebook"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "That night, Baby opened The Action Manual, to the last page of the season.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Rule 9. When your horses go wild, take the reins. Then arise, awake, and go find out.",
+     "tts": "[proud]Rule nine. [sure]When your horses go wild, take the reins. [excited]Then arise, awake, and go find out.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "pause": 1.0
+    },
+    {
+     "who": "baby",
+     "say": "Baba! What's Season 6?",
+     "tts": "[excited]Baba! [curious]What's Season six?",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Summer holidays. The Sundarbans. The Atharva Veda. Somebody very big wants to meet you.",
+     "tts": "[tease]Summer holidays. [excited]The Sundarbans. [mystery]The Atharva Veda. [tease]Somebody very big wants to meet you.",
+     "set": {
+      "baba": {
+       "x": 0.73,
+       "s": 1.0,
+       "expr": "smile",
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Who?",
+     "mood": "curious",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Mother Earth.",
+     "mood": "wonder",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "sfx": "twinkle",
+     "pause": 1.4
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verse",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "KU 1.1.4",
+   "refl": "Katha Upanishad 1.1.4 · Nachiketa",
+   "dur": 12,
+   "deva": "स होवाच पितरं तत\nकस्मै मां दास्यसीति",
+   "iast": "sa hovāca pitaraṃ tata\nkasmai māṃ dāsyasīti",
+   "meaning": "He said to his father: Father, to whom will you give me?"
+  },
+  {
+   "ref": "KU 1.1.9",
+   "refl": "Katha Upanishad 1.1.9 · Yama",
+   "dur": 12,
+   "deva": "तस्मात्प्रति त्रीन्वरान्वृणीष्व",
+   "iast": "tasmāt prati trīn varān vṛṇīṣva",
+   "meaning": "(For the three nights you waited) choose three boons in return."
+  },
+  {
+   "ref": "KU 1.1.20",
+   "refl": "Katha Upanishad 1.1.20 · the third boon",
+   "dur": 13,
+   "deva": "येयं प्रेते विचिकित्सा मनुष्ये\nऽस्तीत्येके नायमस्तीति चैके",
+   "iast": "yeyaṃ prete vicikitsā manuṣye\n'stīty eke nāyam astīti caike",
+   "meaning": "When a person dies, there is this doubt: some say he exists, some say he does not."
+  },
+  {
+   "ref": "KU 1.1.27",
+   "refl": "Katha Upanishad 1.1.27 · Nachiketa",
+   "dur": 12,
+   "deva": "न वित्तेन तर्पणीयो मनुष्यः",
+   "iast": "na vittena tarpaṇīyo manuṣyaḥ",
+   "meaning": "No one is ever made happy by wealth."
+  },
+  {
+   "ref": "KU 1.3.3",
+   "refl": "Katha Upanishad 1.3.3 · the chariot",
+   "dur": 12,
+   "deva": "आत्मानं रथिनं विद्धि\nशरीरं रथमेव तु",
+   "iast": "ātmānaṃ rathinaṃ viddhi\nśarīraṃ ratham eva tu",
+   "meaning": "Know the self as the rider, and the body as the chariot."
+  },
+  {
+   "ref": "KU 1.3.3",
+   "refl": "Katha Upanishad 1.3.3 · the chariot",
+   "dur": 12,
+   "deva": "बुद्धिं तु सारथिं विद्धि\nमनः प्रग्रहमेव च",
+   "iast": "buddhiṃ tu sārathiṃ viddhi\nmanaḥ pragraham eva ca",
+   "meaning": "Know the intellect as the driver, and the mind as the reins."
+  },
+  {
+   "ref": "KU 1.3.4",
+   "refl": "Katha Upanishad 1.3.4 · the horses",
+   "dur": 12,
+   "deva": "इन्द्रियाणि हयानाहुः\nविषयांस्तेषु गोचरान्",
+   "iast": "indriyāṇi hayān āhur\nviṣayāṃs teṣu gocarān",
+   "meaning": "The senses, they say, are the horses; the things they chase are the roads."
+  },
+  {
+   "ref": "KU 1.3.14",
+   "refl": "Katha Upanishad 1.3.14 · Yama",
+   "dur": 13,
+   "deva": "उत्तिष्ठत जाग्रत\nप्राप्य वरान्निबोधत",
+   "iast": "uttiṣṭhata jāgrata\nprāpya varān nibodhata",
+   "meaning": "Arise! Awake! Go to the wise, and learn."
+  },
+  {
+   "ref": "KU 1.3.14",
+   "refl": "Katha Upanishad 1.3.14 · Ma's line",
+   "dur": 13,
+   "deva": "क्षुरस्य धारा निशिता दुरत्यया\nदुर्गं पथस्तत्कवयो वदन्ति",
+   "iast": "kṣurasya dhārā niśitā duratyayā\ndurgaṃ pathas tat kavayo vadanti",
+   "meaning": "Sharp as a razor's edge, hard to cross, is that path, say the wise."
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "Nachiketa turned down elephants and gold to ask one true question.",
+    "When your mind's horses run wild, take the reins. Then arise, awake, and go find out."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Draw a chariot with five horses: eyes, ears, nose, tongue, skin. Who holds the reins today?",
+    "Three boons: would any of yours be a question instead of a thing?",
+    "Worried and waiting? Write one thing you can actually do, and do it."
+   ],
+   "dur": 12
+  },
+  {
+   "kind": "text",
+   "kicker": "Sources",
+   "lines": [
+    "Katha Upanishad 1.1.1-29 (1.1.23 paraphrase), 1.3.3-4, 1.3.14; Kathaka school, Black Yajur Veda. Sanskrit checked at sanskritdocuments.org.",
+    "Callbacks: The Partridge Problem (S5 Ep 1), The Loot Box Trap (S1 Ep 2), Da Da Da (S5 Ep 8)."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: Mother Earth's Biggest Fan",
+   "sub": "Season 6 · Ep 1 · The Atharva Veda",
+   "dur": 6,
+   "music": "fun"
+  }
+ ]
+}

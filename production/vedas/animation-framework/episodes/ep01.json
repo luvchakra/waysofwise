@@ -1,0 +1,979 @@
+{
+ "id": "ep01",
+ "title": "Who Switched On the Universe?",
+ "shots": [
+  {
+   "bg": "rooftop",
+   "music": "mystic",
+   "stars": true,
+   "stars_in": 0.2,
+   "cam": [
+    [
+     1.25,
+     0.5,
+     0.25
+    ],
+    [
+     1.05,
+     0.5,
+     0.4
+    ]
+   ],
+   "lead": 1.0,
+   "cap_y": 420,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby",
+     "sfx": "twinkle",
+     "pause": 0.4,
+     "mood": "proud"
+    },
+    {
+     "who": "narr",
+     "say": "Episode 1: Who Switched On the Universe?",
+     "pause": 1.2,
+     "mood": "wonder"
+    }
+   ]
+  },
+  {
+   "bg": "bedroom",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.55
+    ],
+    [
+     1.08,
+     0.5,
+     0.6
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 1.2,
+     "expr": "happy",
+     "prop": "tablet"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Kolkata. 9:14 at night.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baby",
+     "say": "Okay... just one more video.",
+     "set": {
+      "baby": {
+       "expr": "smile"
+      }
+     },
+     "mood": "whisper"
+    },
+    {
+     "hold": 1.2,
+     "sfx": "powerdown",
+     "fx": {
+      "dark": 0.82
+     },
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "bedroom",
+   "music": "fun",
+   "dark": 0.82,
+   "cam": [
+    [
+     1.08,
+     0.5,
+     0.6
+    ],
+    [
+     1.12,
+     0.5,
+     0.62
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 1.2,
+     "expr": "wail",
+     "prop": "tablet"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "NOOOO!",
+     "sfx": "scream",
+     "hop": true,
+     "mood": "wail"
+    },
+    {
+     "who": "baby",
+     "say": "My tablet is on four percent!",
+     "set": {
+      "baby": {
+       "expr": "sad"
+      }
+     },
+     "mood": "disappointed"
+    },
+    {
+     "who": "baby",
+     "say": "This is the worst day of my entire existence.",
+     "set": {
+      "baby": {
+       "expr": "wail"
+      }
+     },
+     "tts": "[whine]This is the worst day... [disappointed]of my entire existence."
+    },
+    {
+     "hold": 0.8,
+     "sfx": "boing",
+     "set": {
+      "baby": {
+       "x": 0.3,
+       "s": 1.0,
+       "expr": "scared"
+      },
+      "baba": {
+       "x": 0.74,
+       "s": 1.05,
+       "expr": "grin",
+       "prop": "torch",
+       "lit": true,
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Load-shedding special!",
+     "hop": true,
+     "mood": "tease"
+    },
+    {
+     "who": "baby",
+     "say": "AAAH! Baba!",
+     "sfx": "boing",
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     },
+     "hop": true,
+     "tts": "[shocked]AAAH! [upset]Baba!"
+    },
+    {
+     "who": "baba",
+     "say": "Come on. To the rooftop! Bring the mat.",
+     "set": {
+      "baba": {
+       "expr": "happy"
+      }
+     },
+     "tts": "[warm]Come on. [excited]To the rooftop! [sure]Bring the mat."
+    },
+    {
+     "who": "baby",
+     "say": "Bruh. It's dark up there.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "tts": "[whine]Bruh... [small]It's dark up there."
+    },
+    {
+     "who": "baba",
+     "say": "That... is the whole point.",
+     "set": {
+      "baba": {
+       "expr": "smug"
+      }
+     },
+     "pause": 1.2,
+     "mood": "tease"
+    }
+   ]
+  },
+  {
+   "bg": "rooftop",
+   "music": "mystic",
+   "ambience": "crickets",
+   "stars": true,
+   "stars_in": 2.5,
+   "shooting": true,
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.75
+    ],
+    [
+     1.18,
+     0.5,
+     0.3
+    ]
+   ],
+   "cap_y": 980,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Five minutes later...",
+     "pause": 1.0,
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "The whole neighbourhood was dark.",
+     "pause": 1.0,
+     "mood": "mystery"
+    },
+    {
+     "who": "narr",
+     "say": "And above them... the sky had switched on.",
+     "sfx": "twinkle",
+     "pause": 2.0,
+     "mood": "wonder"
+    }
+   ]
+  },
+  {
+   "bg": "rooftop",
+   "music": "mystic",
+   "ambience": "crickets",
+   "stars": true,
+   "shooting": true,
+   "cam": [
+    [
+     1.05,
+     0.5,
+     0.55
+    ],
+    [
+     1.1,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "surprised",
+     "prop": "glass"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "soft",
+     "prop": "glass"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Okay... lowkey...",
+     "pause": 0.9,
+     "mood": "small"
+    },
+    {
+     "who": "baby",
+     "say": "that's a LOT of stars.",
+     "set": {
+      "baby": {
+       "expr": "happy"
+      }
+     },
+     "mood": "surprised"
+    },
+    {
+     "who": "baba",
+     "say": "No filter needed.",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "mood": "proud"
+    },
+    {
+     "who": "baby",
+     "say": "Baba. Real question.",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     },
+     "pause": 1.0,
+     "mood": "thinking"
+    },
+    {
+     "who": "baby",
+     "say": "Who switched on the universe?",
+     "mood": "curious"
+    },
+    {
+     "who": "baby",
+     "say": "Before the stars and the sun... was there even a 'before'?",
+     "pause": 1.2,
+     "mood": "wonder"
+    },
+    {
+     "who": "baba",
+     "say": "Baby, a poet asked the very same question...",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "about three thousand years ago. It's in the Rig Veda.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baby",
+     "say": "Wait. The Rig Veda has a Big Bang episode?!",
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     },
+     "sfx": "pop",
+     "hop": true,
+     "tts": "[surprised]Wait. [excited]The Rig Veda has a Big Bang episode?!"
+    },
+    {
+     "who": "baba",
+     "say": "Something like that!",
+     "set": {
+      "baba": {
+       "expr": "laugh"
+      }
+     },
+     "mood": "laugh"
+    }
+   ]
+  },
+  {
+   "bg": "cosmos",
+   "music": "mystic",
+   "stars": true,
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.45
+    ],
+    [
+     1.25,
+     0.5,
+     0.45
+    ]
+   ],
+   "cap_y": 980,
+   "beats": [
+    {
+     "who": "baba",
+     "say": "Book 10. Hymn 129. The Hymn of Creation.",
+     "sfx": "gong",
+     "pause": 1.2,
+     "tts": "Book ten. Hymn one twenty-nine. The Hymn of Creation.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baba",
+     "say": "It says: in the very beginning...",
+     "pause": 1.0,
+     "mood": "mystery"
+    },
+    {
+     "who": "baba",
+     "say": "there was no 'is'... and no 'isn't'.",
+     "pause": 1.2,
+     "mood": "whisper"
+    },
+    {
+     "who": "baba",
+     "say": "No air. No sky beyond it.",
+     "pause": 1.6,
+     "mood": "mystery"
+    }
+   ]
+  },
+  {
+   "bg": "rooftop",
+   "music": "fun",
+   "stars": true,
+   "cam": [
+    [
+     1.1,
+     0.5,
+     0.52
+    ],
+    [
+     1.06,
+     0.5,
+     0.54
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "confused",
+     "prop": "glass"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile",
+     "prop": "glass"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "No 'is' and no 'isn't'?",
+     "mood": "thinking"
+    },
+    {
+     "who": "baby",
+     "say": "My brain has stopped loading.",
+     "sfx": "sting",
+     "set": {
+      "baby": {
+       "expr": "wail"
+      }
+     },
+     "mood": "whine"
+    },
+    {
+     "who": "baba",
+     "say": "Perfect! That is exactly the right feeling.",
+     "set": {
+      "baba": {
+       "expr": "laugh"
+      },
+      "baby": {
+       "expr": "confused"
+      }
+     },
+     "tts": "[excited]Perfect! [warm]That is exactly the right feeling."
+    },
+    {
+     "who": "baby",
+     "say": "Okay, but WHO made it? Who's the main character?",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "tts": "[curious]Okay, but WHO made it? [excited]Who's the main character?"
+    },
+    {
+     "who": "baba",
+     "say": "Here's the plot twist...",
+     "set": {
+      "baba": {
+       "expr": "smug"
+      }
+     },
+     "pause": 1.4,
+     "mood": "tease"
+    }
+   ]
+  },
+  {
+   "bg": "cosmos",
+   "music": "mystic",
+   "stars": true,
+   "cam": [
+    [
+     1.25,
+     0.5,
+     0.45
+    ],
+    [
+     1.05,
+     0.5,
+     0.42
+    ]
+   ],
+   "cap_y": 980,
+   "beats": [
+    {
+     "who": "baba",
+     "say": "Verse 6 asks: who really knows? Where did all this come from?",
+     "pause": 1.2,
+     "mood": "mystery"
+    },
+    {
+     "who": "baba",
+     "say": "Even the gods came after the world began.",
+     "pause": 1.0,
+     "mood": "wonder"
+    },
+    {
+     "who": "baba",
+     "say": "And verse 7 says: the one who watches from the highest heaven...",
+     "pause": 0.8,
+     "mood": "mystery"
+    },
+    {
+     "who": "baba",
+     "say": "surely knows...",
+     "pause": 1.4,
+     "mood": "sure"
+    },
+    {
+     "who": "baba",
+     "say": "or maybe... he does not know.",
+     "sfx": "gong",
+     "pause": 2.0,
+     "mood": "whisper"
+    }
+   ]
+  },
+  {
+   "bg": "rooftop",
+   "music": "fun",
+   "stars": true,
+   "cam": [
+    [
+     1.05,
+     0.5,
+     0.55
+    ],
+    [
+     1.1,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "shock",
+     "prop": "glass"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile",
+     "prop": "glass"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "No cap?! The Veda left it on a cliffhanger?!",
+     "hop": true,
+     "sfx": "pop",
+     "tts": "[surprised]No cap?! [excited]The Veda left it on a cliffhanger?!"
+    },
+    {
+     "who": "baba",
+     "say": "No cap.",
+     "set": {
+      "baba": {
+       "expr": "smug"
+      }
+     },
+     "mood": "tease"
+    },
+    {
+     "who": "baba",
+     "say": "Our oldest book does not say 'stop asking'.",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "It says: keep asking. This is the biggest mystery there is.",
+     "pause": 1.0,
+     "tts": "[sure]It says: keep asking. [wonder]This is the biggest mystery there is."
+    },
+    {
+     "who": "baby",
+     "say": "So asking 'why' is...",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     },
+     "mood": "thinking"
+    },
+    {
+     "who": "baba",
+     "say": "Plus one thousand aura.",
+     "set": {
+      "baba": {
+       "expr": "grin"
+      }
+     },
+     "sfx": "twinkle",
+     "mood": "proud"
+    },
+    {
+     "who": "baby",
+     "say": "Baba said AURA! I'm telling Ma!",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "hop": true,
+     "sfx": "boing",
+     "tts": "[shocked]Baba said AURA! [tease]I'm telling Ma!"
+    },
+    {
+     "who": "ma",
+     "say": "I heard that.",
+     "set": {
+      "ma": {
+       "x": 0.52,
+       "s": 0.92,
+       "expr": "smug",
+       "prop": "lantern",
+       "z": -1,
+       "y": 0.86,
+       "enter": true
+      },
+      "baby": {
+       "expr": "surprised"
+      },
+      "baba": {
+       "expr": "surprised"
+      }
+     },
+     "sfx": "pop",
+     "mood": "tease"
+    },
+    {
+     "who": "ma",
+     "say": "And your Baba skipped the best part. Verse 4.",
+     "set": {
+      "baba": {
+       "expr": "confused"
+      },
+      "baby": {
+       "expr": "surprised"
+      }
+     },
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "The poets searched inside their own hearts...",
+     "set": {
+      "ma": {
+       "expr": "soft"
+      }
+     },
+     "mood": "wonder"
+    },
+    {
+     "who": "ma",
+     "say": "and found how 'is' is connected to 'isn't'.",
+     "pause": 1.0,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Ma. You know the Rig Veda too?!",
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     },
+     "hop": true,
+     "sfx": "pop",
+     "tts": "[surprised]Ma. [excited]You know the Rig Veda too?!"
+    },
+    {
+     "who": "ma",
+     "say": "Who do you think explained verse 4 to your Baba?",
+     "set": {
+      "ma": {
+       "expr": "smug"
+      },
+      "baba": {
+       "expr": "grin"
+      }
+     },
+     "mood": "laugh"
+    },
+    {
+     "who": "baba",
+     "say": "It's true. She's the real expert.",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "mood": "proud"
+    },
+    {
+     "who": "ma",
+     "say": "Plus one thousand aura... for whoever washes the glasses.",
+     "pause": 1.0,
+     "tts": "[proud]Plus one thousand aura... [tease]for whoever washes the glasses."
+    },
+    {
+     "hold": 1.6,
+     "sfx": "sting",
+     "set": {
+      "baby": {
+       "expr": "wail"
+      },
+      "baba": {
+       "expr": "sad"
+      }
+     }
+    },
+    {
+     "hold": 0.6,
+     "set": {
+      "ma": null
+     }
+    }
+   ]
+  },
+  {
+   "bg": "rooftop",
+   "music": "mystic",
+   "ambience": "crickets",
+   "stars": true,
+   "shooting": true,
+   "cam": [
+    [
+     1.1,
+     0.5,
+     0.52
+    ],
+    [
+     1.18,
+     0.5,
+     0.5
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "soft",
+     "prop": "glass"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "soft",
+     "prop": "glass"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Baba? I don't know who switched on the universe.",
+     "pause": 1.2,
+     "mood": "thinking"
+    },
+    {
+     "who": "baba",
+     "say": "Me neither.",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "pause": 1.2,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "But it's kind of beautiful that nobody fully knows.",
+     "set": {
+      "baby": {
+       "expr": "smile"
+      }
+     },
+     "mood": "wonder"
+    },
+    {
+     "who": "baby",
+     "say": "The universe is the ultimate unboxing...",
+     "set": {
+      "baby": {
+       "expr": "happy"
+      }
+     },
+     "mood": "wonder"
+    },
+    {
+     "who": "baby",
+     "say": "and we're still opening it.",
+     "pause": 1.6,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "rooftop",
+   "music": "mystic",
+   "stars": true,
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.6
+    ],
+    [
+     1.06,
+     0.5,
+     0.58
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "soft",
+     "prop": "glass"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "soft",
+     "prop": "glass"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "10:02 p.m. The lights came back.",
+     "sfx": "powerup",
+     "fx": {
+      "swap_bg": "rooftop_lit"
+     },
+     "pause": 1.0,
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Five more minutes?",
+     "set": {
+      "baby": {
+       "expr": "smile"
+      }
+     },
+     "mood": "whine"
+    },
+    {
+     "who": "baba",
+     "say": "Ten.",
+     "set": {
+      "baba": {
+       "expr": "happy"
+      }
+     },
+     "pause": 2.0,
+     "mood": "warm"
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verses",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "RV 10.129.1",
+   "refl": "Rig Veda · Mandala 10 · Sukta 129 · Rik 1",
+   "dur": 13,
+   "deva": "नासदासीन्नो सदासीत्तदानीं\nनासीद्रजो नो व्योमा परो यत्",
+   "iast": "nāsad āsīn no sad āsīt tadānīṃ\nnāsīd rajo no vyomā paro yat",
+   "meaning": "Then there was neither non-existence nor existence. There was no air, nor the sky beyond it."
+  },
+  {
+   "ref": "RV 10.129.4",
+   "refl": "Rig Veda · Mandala 10 · Sukta 129 · Rik 4 (second half)",
+   "dur": 14,
+   "deva": "सतो बन्धुमसति निरविन्दन्\nहृदि प्रतीष्या कवयो मनीषा",
+   "iast": "sato bandhum asati nir avindan\nhṛdi pratīṣyā kavayo manīṣā",
+   "meaning": "Searching in their hearts with wisdom, the poets found the bond between what is and what is not."
+  },
+  {
+   "ref": "RV 10.129.6",
+   "refl": "Rig Veda · Mandala 10 · Sukta 129 · Rik 6",
+   "dur": 13,
+   "deva": "को अद्धा वेद क इह प्र वोचत्\nकुत आजाता कुत इयं विसृष्टिः",
+   "iast": "ko addhā veda ka iha pra vocat\nkuta ājātā kuta iyaṃ visṛṣṭiḥ",
+   "meaning": "Who truly knows? Who can say here where it was born, and where this creation came from?"
+  },
+  {
+   "ref": "RV 10.129.7",
+   "refl": "Rig Veda · Mandala 10 · Sukta 129 · Rik 7",
+   "dur": 13,
+   "deva": "यो अस्याध्यक्षः परमे व्योमन्\nत्सो अङ्ग वेद यदि वा न वेद",
+   "iast": "yo asyādhyakṣaḥ parame vyoman\nso aṅga veda yadi vā na veda",
+   "meaning": "The one who watches over it from the highest heaven surely knows. Or perhaps he does not know."
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "Even the Rig Veda says \"who knows?\"",
+    "Asking is the flex."
+   ],
+   "dur": 7
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Switch off the lights and count the stars for 10 minutes.",
+    "Start a Big Question Jar. Add one question every day."
+   ],
+   "dur": 9
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: The Loot Box Trap",
+   "sub": "Keep asking!",
+   "dur": 5,
+   "music": "fun"
+  }
+ ]
+}

@@ -1,0 +1,924 @@
+{
+ "id": "s5e05",
+ "title": "Five Layers of Baby",
+ "shots": [
+  {
+   "bg": "s5e05_sickroom",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.06,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 1.0,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby. Season 5: The Action Manual",
+     "tts": "Baba and Baby. Season 5: The Action Manual",
+     "mood": "neutral",
+     "sfx": "twinkle",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "Episode 5: Five Layers of Baby",
+     "tts": "Episode five: Five Layers of Baby.",
+     "mood": "wonder",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "s5e05_sickroom",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.3,
+     "s": 1.0,
+     "expr": "sad",
+     "prop": "s5e05_blanket"
+    },
+    "bhulu": {
+     "x": 0.74,
+     "s": 0.3,
+     "expr": "neutral",
+     "y": 0.47,
+     "z": -2
+    }
+   },
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Three days after Prize Day, Baby got a fever. Not a dramatic fever. The boring kind.",
+     "mood": "tease",
+     "sfx": "sting"
+    },
+    {
+     "who": "baby",
+     "say": "This is so mid. Everyone's at the winter fair. Tublu won a coconut. And I'm in bed. Like a potato. A sad, hot potato.",
+     "tts": "[whine]This is so mid. [upset]Everyone's at the winter fair. Tublu won a coconut. [sad]And I'm in bed. Like a potato... A sad, hot potato."
+    },
+    {
+     "who": "narr",
+     "say": "Outside the window, Bhulu sat on the wall, with one ear up and one ear down.",
+     "mood": "warm",
+     "set": {
+      "bhulu": {
+       "expr": "neutral"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Even Bhulu thinks I'm cooked.",
+     "mood": "disappointed",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s5e05_sickroom",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.3,
+     "s": 1.0,
+     "expr": "sad",
+     "prop": "s5e05_blanket"
+    }
+   },
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "ma",
+     "say": "Better than this morning. But you need to rest, and you need to eat.",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "x": 0.73,
+       "s": 0.95,
+       "expr": "soft",
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Not hungry. Not sleepy. Not anything. I'm just... nothing.",
+     "mood": "sad",
+     "set": {
+      "baby": {
+       "expr": "sad"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "Wait here.",
+     "mood": "tease",
+     "set": {
+      "ma": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Where would I go?",
+     "mood": "disappointed",
+     "sfx": "boing",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s5e05_sickroom",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.3,
+     "s": 1.0,
+     "expr": "sad",
+     "prop": "s5e05_blanket"
+    },
+    "ma": {
+     "x": 0.73,
+     "s": 0.95,
+     "expr": "smile",
+     "prop": "s5e05_carrier"
+    }
+   },
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Ma came back with Grandpa's old steel tiffin carrier. Five round boxes, stacked one on top of the other.",
+     "mood": "wonder",
+     "sfx": "pop"
+    },
+    {
+     "who": "baby",
+     "say": "The Tiffin Box Rule! Season one. Share your food. The guest is God.",
+     "mood": "excited",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "Different rule today. Today, this tiffin is you.",
+     "mood": "tease"
+    },
+    {
+     "who": "baby",
+     "say": "I'm a tiffin?",
+     "mood": "surprised",
+     "set": {
+      "baby": {
+       "expr": "confused"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "Five layers, one inside the other. Your Grandpa taught me this when I was sick in this very room. It's from the Taittiriya Upanishad, in the Yajur Veda.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Taittiriya... Wait. The partridges! From the Partridge Problem!",
+     "mood": "excited",
+     "hop": true,
+     "set": {
+      "baby": {
+       "expr": "happy"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "The very same. When you're unwell, it's not always just one layer that's tired. So let's check them all.",
+     "mood": "warm",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s5e05_tiffin1",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.06,
+     0.5,
+     0.5
+    ]
+   ],
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Layer one. Hot clear soup, with ginger and black pepper.",
+     "mood": "warm",
+     "sfx": "pop",
+     "pause": 0.6
+    },
+    {
+     "who": "ma",
+     "say": "The first layer is the body. The layer made of food. Annamaya. From food, beings are born. By food they live.",
+     "mood": "mystery"
+    },
+    {
+     "who": "ma",
+     "say": "It even says: never speak badly of food.",
+     "mood": "tease"
+    },
+    {
+     "who": "baby",
+     "say": "Even bitter gourd?",
+     "tts": "[whine]Even bitter gourd?"
+    },
+    {
+     "who": "ma",
+     "say": "Even bitter gourd.",
+     "mood": "laugh",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s5e05_sickroom",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.3,
+     "s": 1.0,
+     "expr": "smile",
+     "prop": "s5e05_blanket+s5e05_soup"
+    },
+    "ma": {
+     "x": 0.73,
+     "s": 0.95,
+     "expr": "smile"
+    }
+   },
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baby drank every drop. It went all the way down to her toes.",
+     "mood": "warm",
+     "set": {
+      "baby": {
+       "expr": "happy"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Layer one: checked.",
+     "mood": "proud",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s5e05_tiffin2",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.06,
+     0.5,
+     0.5
+    ]
+   ],
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Layer two. The box was... empty.",
+     "mood": "tease",
+     "sfx": "boing"
+    },
+    {
+     "who": "baby",
+     "say": "Scam.",
+     "tts": "[disappointed]Scam."
+    },
+    {
+     "who": "ma",
+     "say": "Inside the food layer, there's another self, made of breath. Pranamaya. Breath is the life of every being.",
+     "mood": "mystery"
+    },
+    {
+     "who": "ma",
+     "say": "So for this layer, we breathe. In for four. Hold for four. Out for six.",
+     "mood": "warm"
+    },
+    {
+     "hold": 4.0
+    },
+    {
+     "who": "narr",
+     "say": "The first try came out like a broken whistle. But by the fifth breath, her head felt lighter.",
+     "mood": "laugh",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s5e05_tiffin3",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.06,
+     0.5,
+     0.5
+    ]
+   ],
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Layer three. A little paper scroll, tied with red thread.",
+     "mood": "wonder",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "ma",
+     "say": "Inside the breath, there's the mind. Manomaya. And a bored mind is a grumpy mind. So: a story.",
+     "mood": "warm",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s5e05_bhrigu0",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.08,
+     0.45,
+     0.55
+    ]
+   ],
+   "beats": [
+    {
+     "who": "ma",
+     "say": "Long ago there was a boy called Bhrigu. His father was Varuna, the god of the waters and the night sky.",
+     "mood": "mystery"
+    },
+    {
+     "who": "ma",
+     "say": "One day Bhrigu went to his father and said: Sir, teach me Brahman. Teach me the deepest thing there is.",
+     "mood": "wonder"
+    },
+    {
+     "who": "baby",
+     "say": "Big ask.",
+     "mood": "tease"
+    },
+    {
+     "who": "ma",
+     "say": "Varuna gave him a clue instead. That from which all beings are born, by which they live, into which they go. Seek to know that. Think hard.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baby",
+     "say": "Homework. Even gods give homework.",
+     "mood": "whine",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s5e05_bhrigu2",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.55
+    ],
+    [
+     1.08,
+     0.6,
+     0.5
+    ]
+   ],
+   "beats": [
+    {
+     "who": "ma",
+     "say": "Bhrigu came back: It's food! Varuna said: think harder. He came back again: It's breath!",
+     "mood": "excited",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "baby",
+     "say": "Food. Breath. Wait... He's going through the tiffin!",
+     "mood": "surprised"
+    },
+    {
+     "who": "ma",
+     "say": "Then mind. Then knowing. Every time, Varuna sent him back.",
+     "mood": "mystery",
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "bg": "s5e05_bhrigu5",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.6,
+     0.45
+    ],
+    [
+     1.1,
+     0.7,
+     0.4
+    ]
+   ],
+   "beats": [
+    {
+     "who": "ma",
+     "say": "The fifth time, he didn't come back. He just understood. Joy is Brahman. From joy all beings are born. By joy they live.",
+     "mood": "wonder",
+     "sfx": "gong"
+    },
+    {
+     "who": "baby",
+     "say": "So the answer was in the last box.",
+     "mood": "wonder"
+    },
+    {
+     "who": "ma",
+     "say": "Don't open it yet.",
+     "mood": "tease",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s5e05_sickroom",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.3,
+     "s": 1.0,
+     "expr": "think",
+     "prop": "s5e05_blanket"
+    }
+   },
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "baba",
+     "say": "I believe the fourth layer is mine.",
+     "mood": "tease",
+     "set": {
+      "baba": {
+       "x": 0.73,
+       "s": 1.0,
+       "expr": "smile",
+       "prop": "s5e05_puzzle",
+       "enter": true
+      }
+     },
+     "sfx": "pop"
+    },
+    {
+     "who": "narr",
+     "say": "Box four: a pencil, and the Sunday number puzzle.",
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "Inside the mind is the layer of knowing. Understanding. Working it out. The layer that does the work.",
+     "mood": "sure"
+    },
+    {
+     "who": "baby",
+     "say": "The Action Manual layer!",
+     "mood": "excited",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "Baby got the last two numbers first, and did a victory dance under the blankets.",
+     "mood": "laugh",
+     "hop": true,
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Layer four: absolutely destroyed.",
+     "mood": "proud",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s5e05_tiffin5",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.06,
+     0.5,
+     0.5
+    ]
+   ],
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Layer five. The last box. Baby opened it.",
+     "mood": "mystery",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "baby",
+     "say": "Ma... it's empty again.",
+     "mood": "confused"
+    },
+    {
+     "who": "ma",
+     "say": "Is it?",
+     "mood": "warm",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s5e05_sickroom",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 1.05,
+     "expr": "sleepy",
+     "prop": "s5e05_blanket"
+    },
+    "ma": {
+     "x": 0.26,
+     "s": 0.95,
+     "expr": "soft",
+     "z": -1
+    },
+    "baba": {
+     "x": 0.76,
+     "s": 1.0,
+     "expr": "soft",
+     "z": -1
+    }
+   },
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "And Ma leaned over and hugged her. A long one. Baba joined in from the other side, newspaper and all.",
+     "mood": "warm",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "ma",
+     "say": "The fifth layer is the one made of joy. Anandamaya. The deepest one. It doesn't fit in a box.",
+     "mood": "warm"
+    },
+    {
+     "hold": 3.0
+    },
+    {
+     "who": "baby",
+     "say": "Ma... I don't feel like nothing any more.",
+     "mood": "small",
+     "set": {
+      "baby": {
+       "expr": "soft"
+      }
+     },
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "s5e05_sickroom_eve",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.3,
+     "s": 1.0,
+     "expr": "smile",
+     "prop": "s5e05_blanket+notebook"
+    },
+    "bhulu": {
+     "x": 0.74,
+     "s": 0.3,
+     "expr": "neutral",
+     "y": 0.47,
+     "z": -2
+    }
+   },
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "That evening, the thermometer said ninety-nine. Baby sat up with the Action Manual.",
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "s5e05_rule",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.48
+    ],
+    [
+     1.06,
+     0.5,
+     0.5
+    ]
+   ],
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Rule five. When you feel like nothing, check all five layers. Food. Breath. Mind. Knowing. Joy.",
+     "mood": "proud",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "baby",
+     "say": "Joy doesn't fit in a box.",
+     "mood": "warm",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s5e05_sickroom_eve",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.3,
+     "s": 1.0,
+     "expr": "shock",
+     "prop": "s5e05_blanket+phone_spin"
+    },
+    "bhulu": {
+     "x": 0.74,
+     "s": 0.3,
+     "expr": "neutral",
+     "y": 0.47,
+     "z": -2
+    }
+   },
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Then her phone buzzed. A video in the building group. Stray dog bites man. Is this our Bhulu?",
+     "mood": "mystery",
+     "sfx": "sting"
+    },
+    {
+     "who": "baby",
+     "say": "Oh. It's on.",
+     "mood": "sure",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "pause": 1.2
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verse",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "Taittiriya Upanishad 3.1",
+   "refl": "Taittiriya Upanishad 3.1 · Bhrigu asks",
+   "dur": 13,
+   "deva": "भृगुर्वै वारुणिः । वरुणं पितरमुपससार ।\nअधीहि भगवो ब्रह्मेति ।",
+   "iast": "bhṛgur vai vāruṇiḥ, varuṇaṃ pitaram\nupasasāra, adhīhi bhagavo brahmeti",
+   "meaning": "Bhrigu, son of Varuna, went to his father Varuna: \"Sir, teach me Brahman.\""
+  },
+  {
+   "ref": "Taittiriya Upanishad 3.1",
+   "refl": "Taittiriya Upanishad 3.1 · Varuna's clue",
+   "dur": 13,
+   "deva": "यतो वा इमानि भूतानि जायन्ते ।\nयेन जातानि जीवन्ति ।",
+   "iast": "yato vā imāni bhūtāni jāyante,\nyena jātāni jīvanti",
+   "meaning": "That from which these beings are born, by which, once born, they live..."
+  },
+  {
+   "ref": "Taittiriya Upanishad 3.1",
+   "refl": "Taittiriya Upanishad 3.1 · the clue, second half",
+   "dur": 13,
+   "deva": "यत्प्रयन्त्यभिसंविशन्ति ।\nतद्विजिज्ञासस्व । तद् ब्रह्मेति ।",
+   "iast": "yat prayanty abhisaṃviśanti,\ntad vijijñāsasva, tad brahmeti",
+   "meaning": "...into which they go when they depart: seek to know that. That is Brahman."
+  },
+  {
+   "ref": "Taittiriya Upanishad 2.2",
+   "refl": "Taittiriya Upanishad 2.2 · the breath layer",
+   "dur": 13,
+   "deva": "तस्माद्वा एतस्मादन्नरसमयात् ।\nअन्योऽन्तर आत्मा प्राणमयः ।",
+   "iast": "tasmād vā etasmād annarasamayāt,\nanyo 'ntara ātmā prāṇamayaḥ",
+   "meaning": "Different from this self made of food, there is an inner self, made of breath."
+  },
+  {
+   "ref": "Taittiriya Upanishad 3.6",
+   "refl": "Taittiriya Upanishad 3.6 · the fifth answer",
+   "dur": 13,
+   "deva": "आनन्दो ब्रह्मेति व्यजानात् ।\nआनन्दाद्ध्येव खल्विमानि भूतानि जायन्ते ।",
+   "iast": "ānando brahmeti vyajānāt, ānandād\ndhy eva khalv imāni bhūtāni jāyante",
+   "meaning": "He understood: joy is Brahman. Truly, from joy all these beings are born."
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "When you feel like nothing, check all five layers: food, breath, mind, knowing, joy.",
+    "The deepest one doesn't fit in a box."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Make a five-layer kit for someone who feels low: a snack, a breathing game, a story, a puzzle, a hug.",
+    "Breathe in for 4, hold for 4, out for 6. Five times. What changes?",
+    "Ask a big question like Bhrigu. Answer it, then think harder, three times."
+   ],
+   "dur": 12
+  },
+  {
+   "kind": "text",
+   "kicker": "Sources",
+   "lines": [
+    "Taittiriya Upanishad 2.1-2.5 (the five layers), 3.1-3.6 (Bhrigu and Varuna), 3.7 (never speak badly of food, paraphrase). Black Yajur Veda, Taittiriya school.",
+    "Callbacks: The Tiffin Box Rule (S1 Ep 3), The Partridge Problem (S5 Ep 1), Graduation Day (S5 Ep 4)."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: Lead Me From Fake to Real",
+   "sub": "Season 5 · Ep 6",
+   "dur": 6,
+   "music": "fun"
+  }
+ ]
+}

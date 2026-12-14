@@ -1,0 +1,44 @@
+/* Instagram section of the Baba and Baby admin page */
+.back{display:inline-block;color:#fff;font-weight:600;font-size:14px;text-decoration:none;background:rgba(0,0,0,.18);border-radius:99px;padding:6px 12px;margin:0 0 10px}
+.back:hover,.back:focus-visible{background:rgba(0,0,0,.32);outline:none}
+.igs{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:0 0 18px}
+.igs h3{font:700 22px/1.1 "Baloo 2",sans-serif;margin:0 0 6px}
+.igs .acc{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 10px;font-size:15px}
+.igs details{margin-top:10px;font-size:14px;color:var(--mute)}
+.igs summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:32px}
+.igs ol{padding-left:20px;margin:6px 0}
+.igs code{overflow-wrap:anywhere}
+.msg{border-radius:10px;padding:8px 12px;margin:8px 0;font-size:14px}
+.msg.ok{background:light-dark(#dff3ea,#16382b);color:light-dark(#11553d,#bfeedd)}
+.msg.warn{background:light-dark(#fde8d7,#4a2512);color:light-dark(#7a3b0c,#ffd7b8)}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--sf);background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.btn.pri{background:var(--sf);color:#fff}
+.btn.arm{background:#b3261e;border-color:#b3261e;color:#fff}
+.btn:disabled{opacity:.55;cursor:default}
+.btn:focus-visible,.igf:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.igbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.igf{min-height:40px;padding:6px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.igf[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.igcount{color:var(--mute);font-size:14px;margin-left:auto}
+.season{font:800 24px/1.1 "Baloo 2",sans-serif;margin:22px 0 10px}
+.eps{display:grid;gap:12px}
+.ep{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start}
+.ep img{width:64px;aspect-ratio:9/16;object-fit:cover;border-radius:8px;background:#000;display:block}
+.ep .t{font:700 19px/1.2 "Baloo 2",sans-serif;margin:0}
+.ep .m{color:var(--mute);font-size:13px;margin:2px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.chip{font-size:12px;font-weight:600;border-radius:99px;padding:2px 9px;background:var(--sf2);color:var(--ink)}
+.chip.ok{background:var(--ok);color:#fff}
+.chip a{color:inherit}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.acts a{color:var(--ink);font-weight:600;font-size:14px;padding:10px 4px}
+.panel{grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px}
+.panel label{display:block;font-weight:600;font-size:14px;margin:0 0 4px}
+.panel textarea{width:100%;min-height:150px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:15px/1.45 Inter,sans-serif;padding:10px;resize:vertical}
+.panel textarea:focus-visible{outline:3px solid var(--sf);outline-offset:1px}
+.cnt{font-size:13px;color:var(--mute);margin:4px 0 8px}
+.cnt.bad{color:#b3261e;font-weight:600}
+.chk{display:flex!important;gap:8px;align-items:center;font-weight:400!important;margin:4px 0 10px!important;min-height:36px}
+.chk input{width:20px;height:20px}
+.pst{font-size:14px;margin-top:8px;min-height:1.4em}
+@media (min-width:720px){.ep{grid-template-columns:72px minmax(0,1fr)}.ep img{width:72px}}

@@ -1,0 +1,97 @@
+import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
+from episodes.build.dsl import *
+TWO = lambda bx="neutral", fx="smile", bp=None, fp=None: {"baby": c(0.29, 0.95, bx, bp), "baba": c(0.73, 1.0, fx, fp)}
+S = [
+ title_shot("s6e05_market", "Baba & Baby. Season 6: Everyday Magic", "Episode 5: What Is Time?", "Episode five: What Is Time?"),
+ shot("bedroom", [
+   b("N", "A rainy July afternoon. Baby was one level away from beating Mishti's high score.", "tease"),
+   b("N", "Then her phone spoke.", "mystery", sfx="sting"),
+   b("N", "Screen time. Five minutes left.", "neutral", sfx="pop", pause=0.6),
+   b("B", "Five more minutes. Please.", tts="[whine]Five more minutes... [small]Please.", set={"baby": {"expr": "sad"}}),
+   b("B", "Baba! Can you give me five more minutes? Like, officially?", "whine"),
+   b("F", "I can't give you five minutes. I don't have any spare. Nobody does.", tts="[tease]I can't give you five minutes. [sure]I don't have any spare. Nobody does.", set={"baba": {"enter": True}}),
+   b("B", "Bruh. It's just a setting.", "disappointed", set={"baby": {"expr": "smug"}}),
+   b("F", "The timer is a setting. Time isn't. Do you want to meet the boss of time?", tts="[sure]The timer is a setting. Time isn't. [mystery]Do you want to meet the boss of time?"),
+   b("B", "Is this a trick to get me off my phone?", "curious", set={"baby": {"expr": "think"}}),
+   b("F", "Yes. Is it working?", tts="[sure]Yes. [tease]Is it working?", set={"baba": {"expr": "grin"}}),
+   b("N", "It was.", "laugh", sfx="boing", pause=0.8),
+  ], cast=TWO("neutral", "smile", "s6e05_timer"), music="fun"),
+ shot("s6e05_market", [
+   b("N", "They took the Metro to New Market. Ma came too. She needed a flag for the fifteenth of August.", "warm"),
+   b("N", "A red-brick castle of a market. And above the gate, the clock tower.", "wonder", pause=0.6),
+   b("F", "This clock came all the way from Huddersfield, in England. Then about ten years ago, it stopped.", tts="[warm]This clock came all the way from Huddersfield, in England. [mystery]Then about ten years ago... it stopped."),
+   b("B", "The clock died?", "shocked", set={"baby": {"expr": "shock"}}),
+   b("F", "Then people who loved it fixed it. This New Year's Day, it started chiming again.", tts="[warm]Then people who loved it fixed it. [proud]This New Year's Day, it started chiming again."),
+   b("B", "So time stopped for ten years in New Market?", "curious", set={"baby": {"expr": "think"}}),
+   b("F", "The clock stopped. Time didn't. Kids still grew up. Cakes still got eaten.", tts="[sure]The clock stopped. Time didn't. [tease]Kids still grew up. Cakes still got eaten."),
+   b("N", "Right on cue, the clock struck four.", "mystery", sfx="gong", pause=1.6),
+   b("B", "Okay. That's aura.", tts="[surprised]Okay. [proud]That's aura.", set={"baby": {"expr": "surprised"}}, hop=True, pause=0.8),
+  ], cast=TWO("happy", "smile"), cam=[[1.0, 0.5, 0.5], [1.06, 0.5, 0.46]]),
+ shot("s6e05_market", [
+   b("N", "They sat on the steps with a bag of plum cake.", "warm"),
+   b("B", "So who's the boss of time? Big Ben? Huddersfield?", "tease"),
+   b("F", "Time itself. The Atharva Veda has two whole hymns to Time. Book 19, Hymns 53 and 54. In Sanskrit, Time is Kala.", tts="[warm]Time itself. [mystery]The Atharva Veda has two whole hymns to Time. Book nineteen, Hymns fifty-three and fifty-four. In Sanskrit, Time is Kala."),
+   b("F", "And the first verse goes like this.", "mystery", pause=0.6),
+  ], cast=TWO("think", "smile", "s6e05_cake"), cam=[[1.08, 0.5, 0.62], [1.12, 0.5, 0.64]]),
+ shot("s6e05_kala", [
+   b("F", "Time drives on like a horse with seven reins. Thousand-eyed. Never growing old.", "mystery", sfx="twinkle", pause=0.8),
+   b("F", "The wise ones climb on. Its wheels are all the worlds.", "wonder", pause=1.4),
+  ], cam=[[1.0, 0.5, 0.5], [1.1, 0.5, 0.52]], lead=0.6),
+ shot("s6e05_market", [
+   b("B", "Seven reins. Seven days of the week?", "curious", set={"baby": {"expr": "think"}}),
+   b("F", "Nice guess. The hymn doesn't say. People still argue about it.", tts="[proud]Nice guess. [sure]The hymn doesn't say. [tease]People still argue about it."),
+   b("B", "A thousand eyes, though. That's my screen time app. It sees everything.", tts="[tease]A thousand eyes, though. [sure]That's my screen time app. It sees everything.", set={"baby": {"expr": "smug"}}),
+   b("B", "So we're all riding on the cart?", "wonder", set={"baby": {"expr": "surprised"}}),
+   b("F", "Everybody. Mr Dutta, Bhulu, the pigeons, the clock.", "warm", pause=0.8),
+  ], cast=TWO("think", "smile", "s6e05_cake"), cam=[[1.08, 0.5, 0.62], [1.12, 0.5, 0.64]]),
+ shot("s6e05_market", [
+   b("M", "Did Baba tell you the best part?", "tease", set={"ma": {"enter": True}}, sfx="pop"),
+   b("M", "Verse 5. Time gave birth to the sky up there, and to these earths. What has been, and what will be, Time sends it all out.", tts="[warm]Verse five. [mystery]Time gave birth to the sky up there, and to these earths. What has been, and what will be, Time sends it all out."),
+   b("M", "And verse 6. In Time the sun burns. In Time are all living beings. In Time, the eye looks out.", tts="[warm]And verse six. [mystery]In Time the sun burns. In Time are all living beings. In Time, the eye looks out.", pause=0.6),
+   b("B", "So Time is older than the sky?!", "surprised", set={"baby": {"expr": "surprised"}}),
+   b("M", "That's what the poet felt. The next hymn says: by Time the sun rises, and in Time it goes to rest again.", "warm"),
+   b("M", "Your Grandpa used to say that every evening, when he wound his watch. The horse is still running.", "warm", set={"ma": {"expr": "soft"}}, pause=1.0),
+   b("B", "Hey. This is like the dawn verse. From our school project. How Old Is Old?", tts="[surprised]Hey. [excited]This is like the dawn verse. From our school project. How Old Is Old?"),
+   b("F", "Gone are the people who saw the earlier dawns...", "mystery", set={"baba": {"enter": True}}),
+   b("B", "And others are coming, who'll see the dawns after us. Same horse. Different riders.", tts="[wonder]And others are coming, who'll see the dawns after us. [proud]Same horse. Different riders."),
+   b("M", "Same horse.", "warm", set={"ma": {"expr": "happy"}}, pause=1.2),
+  ], cast={"baby": c(0.29, 0.95, "think", "s6e05_cake"), "ma": c(0.73, 0.95, "smile", "s6e05_flag"), "baba": c(0.52, 0.88, "smile", y=0.86, z=-1)}),
+ shot("kitchen", [
+   b("N", "On the Metro home, Baby did maths on the back of the paper bag.", "neutral"),
+   b("B", "A day is 1,440 minutes. And I can't get five more. Not even from the horse.", tts="[thinking]A day is one thousand four hundred and forty minutes. [disappointed]And I can't get five more. Not even from the horse."),
+   b("F", "Correct.", "sure"),
+   b("B", "So I can't pause Time. I can't save it. I can only spend it.", "thinking", set={"baby": {"expr": "think"}}),
+   b("M", "Like pocket money. Except everyone gets exactly the same amount, every day.", "warm", set={"ma": {"enter": True}}),
+   b("B", "Then I need a budget.", "sure", set={"baby": {"expr": "smug"}}, sfx="pop", pause=0.8),
+  ], cast={"baby": c(0.29, 0.95, "neutral"), "baba": c(0.73, 1.0, "smile"), "ma": c(0.52, 0.86, "smile", y=0.86, z=-1)}, music="fun"),
+ shot("s6e05_budget", [
+   b("N", "By dinner, the fridge had a new poster. Phone, sixty minutes. Not sixty-five.", "tease", sfx="twinkle"),
+   b("F", "Clouds, sixty minutes? Doing nothing is in the budget?", tts="[surprised]Clouds, sixty minutes? [curious]Doing nothing is in the budget?"),
+   b("B", "It's the most important line. Nobody climbs on the horse if they're too busy to look at it.", tts="[sure]It's the most important line. [wonder]Nobody climbs on the horse if they're too busy to look at it.", pause=1.0),
+  ], cast={"baby": c(0.12, 0.7, "smug"), "baba": c(0.9, 0.7, "surprised")}, music="fun", cap_box=True, cam=[[1.0, 0.5, 0.56], [1.04, 0.5, 0.56]]),
+ shot("rooftop_eve", [
+   b("N", "The next evening, the phone buzzed. Screen time. Five minutes left.", "mystery", sfx="pop"),
+   b("N", "Baby looked at it. Then she switched it off herself, and went up to the roof.", "warm", set={"baby": {"expr": "soft"}}, sfx="powerdown"),
+   b("B", "Budget. Clouds. Sixty minutes.", "proud", set={"baby": {"expr": "smile"}}),
+   b("N", "Baba didn't say anything. He didn't need to. He just moved over.", "warm", set={"baba": {"expr": "soft"}}),
+   hold(3.0),
+  ], cast=TWO("neutral", "smile", "s6e05_timer")),
+ shot("rooftop_eve", [
+   b("N", "Later, Ma came up with the little flag. A coin rolled out of her purse, to Baby's foot.", "mystery", set={"ma": {"enter": True}}),
+   b("N", "On one side, lions sat back to back. And under them, some words.", "wonder", set={"baby": {"expr": "think"}}, sfx="twinkle"),
+   b("B", "Baba. Why are there lions on our money? And what does it say underneath?", "curious"),
+   b("F", "Ask me again... on the fifteenth of August.", tts="[tease]Ask me again... [mystery]on the fifteenth of August.", set={"baba": {"expr": "smug"}}, pause=1.2),
+  ], cast={"baby": c(0.29, 0.95, "surprised", "s6e05_coin"), "baba": c(0.73, 1.0, "smile"), "ma": c(0.52, 0.86, "smile", "s6e05_flag", y=0.86, z=-1)}, music="fun"),
+]
+CARDS = [
+ drop(),
+ verse("AV 19.53.1", "Atharva Veda 19.53.1 · first half", "कालो अश्वो वहति सप्तरश्मिः\nसहस्राक्षो अजरो भूरिरेताः", "kālo aśvo vahati saptaraśmiḥ\nsahasrākṣo ajaro bhūriretāḥ", "Time drives on like a horse with seven reins, thousand-eyed, never ageing, full of seed."),
+ verse("AV 19.53.1", "Atharva Veda 19.53.1 · second half", "तमा रोहन्ति कवयो विपश्चित-\nस्तस्य चक्रा भुवनानि विश्वा", "tam ā rohanti kavayo vipaścitas\ntasya cakrā bhuvanāni viśvā", "The wise poets climb onto him; his wheels are all the worlds."),
+ verse("AV 19.53.5", "Atharva Veda 19.53.5 · first half (Ma's)", "कालोऽमूं दिवमजनयत्\nकाल इमाः पृथिवीरुत", "kālo 'mūṃ divam ajanayat\nkāla imāḥ pṛthivīr uta", "Time gave birth to the sky up there, and Time to these earths."),
+ verse("AV 19.53.6", "Atharva Veda 19.53.6 · second half (Ma's)", "काले ह विश्वा भूतानि\nकाले चक्षुर्वि पश्यति", "kāle ha viśvā bhūtāni\nkāle cakṣur vi paśyati", "In Time are all beings; in Time the eye looks out."),
+ text("Nugget", ["Nobody can give you five more minutes, not even Baba.", "Time is a horse that never stops, so choose well how you ride it."]),
+ text("Explore with Baby", ["Make your own 1,440-minute time budget. Keep a line for doing nothing.", "Find the oldest clock in your home, school or city. Who made it?", "Draw Time's horse with its seven reins, and all the worlds as its wheels."]),
+ text("Sources", ["Atharva Veda 19.53.1, 5, 6 (Whitney 1905); 19.54.1 (paraphrase). New Market: opened 1874; clock from Huddersfield, restarted New Year's Day 2026.", "Callback: How Old Is Old? (S2 Ep 3, Rig Veda 1.113.11)."]),
+ nxt("Next: Truth Alone Wins", "Season 6 · Ep 6"),
+]
+save("s6e05", "What Is Time?", S, CARDS)
