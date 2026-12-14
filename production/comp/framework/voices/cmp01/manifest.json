@@ -1,0 +1,302 @@
+{
+ "l01": {
+  "who": "chutki",
+  "key": "ba1eef121409",
+  "dur": 5.946,
+  "say": "[excited]Computer-ji! Make me a gulab jamun. Please. Big one."
+ },
+ "l02": {
+  "who": "chutki",
+  "key": "b3e07e4c0dd7",
+  "dur": 3.676,
+  "say": "[question]Computer-ji? Hello? [excited]Gulab jamun!"
+ },
+ "l03": {
+  "who": "kabir",
+  "key": "d232d4c69400",
+  "dur": 2.431,
+  "say": "[sarcastic]Chutki, it's not a halwai."
+ },
+ "l04": {
+  "who": "chutki",
+  "key": "1024b7897662",
+  "dur": 3.732,
+  "say": "[shock]It did that in no time! [excited]Bhaiya, the computer is a genius!"
+ },
+ "l05": {
+  "who": "kabir",
+  "key": "c688415d7ad8",
+  "dur": 3.036,
+  "say": "[thinking]Then why can't it make a gulab jamun?"
+ },
+ "l06": {
+  "who": "kabir",
+  "key": "bc0ce555c2d0",
+  "dur": 6.224,
+  "say": "[curious]Bug number one. Is a computer clever? Or is it just fast?"
+ },
+ "l07": {
+  "who": "mausa",
+  "key": "ff7e50df915b",
+  "dur": 5.016,
+  "say": "[sarcastic]Clever? Fast? Children, please. I am trying to nap in here."
+ },
+ "l08": {
+  "who": "chutki",
+  "key": "c37277e49287",
+  "dur": 3.429,
+  "say": "[joy]A mouse! A real mouse with a computer mouse!"
+ },
+ "l09": {
+  "who": "mausa",
+  "key": "26b692e5cb9a",
+  "dur": 4.449,
+  "say": "[proud]Correct. They named it after me. You may call me Mausa-ji."
+ },
+ "l10": {
+  "who": "kabir",
+  "key": "268ece0b8157",
+  "dur": 1.312,
+  "say": "[question]Because you're a mouse?"
+ },
+ "l11": {
+  "who": "mausa",
+  "key": "0d6164dbd5b4",
+  "dur": 11.33,
+  "say": "[sure]Because I'm family. I have lived inside this computer since the days of the floppy disk. I've seen every wire. [excited]Chalo, andar chalte hain!"
+ },
+ "l12": {
+  "who": "pixel",
+  "key": "be977a0af660",
+  "dur": 4.536,
+  "say": "[excited]Hiii! I'm Pixel! I live in the screens. Press Start!"
+ },
+ "l13": {
+  "who": "mausa",
+  "key": "c449eadb7454",
+  "dur": 6.364,
+  "say": "[kind]Every computer does three jobs. Job one: input. Something goes in."
+ },
+ "l14": {
+  "who": "pixel",
+  "key": "aa59dc658a96",
+  "dur": 3.063,
+  "say": "[joy]Like Kabir typing numbers! Blip!"
+ },
+ "l15": {
+  "who": "mausa",
+  "key": "726bc6e1c494",
+  "dur": 7.756,
+  "say": "[sure]Job two: process. The computer works on it, following its instructions. Like a recipe."
+ },
+ "l16": {
+  "who": "pixel",
+  "key": "70874a72d24c",
+  "dur": 10.163,
+  "say": "[excited]That's the big building in the middle! The processor! It does billions of tiny steps every second. Zoom zoom zoom!"
+ },
+ "l17": {
+  "who": "mausa",
+  "key": "c1a33e207c93",
+  "dur": 7.424,
+  "say": "[sure]Job three: output. The answer comes out, on the screen, or from the speaker, or on paper."
+ },
+ "l18": {
+  "who": "chutki",
+  "key": "c950f8e82e64",
+  "dur": 6.615,
+  "say": "[thinking]In... work... out. Like my tummy! Gulab jamun goes in..."
+ },
+ "l19": {
+  "who": "kabir",
+  "key": "44f8e2cbb6df",
+  "dur": 1.234,
+  "say": "[disgusted]Chutki, no."
+ },
+ "l20": {
+  "who": "mausa",
+  "key": "e2e8409b5295",
+  "dur": 6.277,
+  "say": "[kind]And sometimes there's a job four: storage. Keeping things to use later."
+ },
+ "l21": {
+  "who": "kabir",
+  "key": "7ac1d4f28bec",
+  "dur": 6.557,
+  "say": "[curious]So let's test it. Chutki, we'll be a computer. No machine."
+ },
+ "l22": {
+  "who": "kabir",
+  "key": "465983f4712a",
+  "dur": 4.447,
+  "say": "[sure]Chutki, you're the input. Give me two numbers."
+ },
+ "l23": {
+  "who": "chutki",
+  "key": "4c0b03a9248a",
+  "dur": 2.18,
+  "say": "[excited]Seven! And... eight!"
+ },
+ "l24": {
+  "who": "kabir",
+  "key": "d93bdc274e97",
+  "dur": 6.527,
+  "say": "[sure]I'm the processor. My instruction says: add them. Fifteen."
+ },
+ "l25": {
+  "who": "pixel",
+  "key": "7be8076000f3",
+  "dur": 2.581,
+  "say": "[joy]And I'm the output! Ta-daaa!"
+ },
+ "l26": {
+  "who": "mausa",
+  "key": "ad0e99f690a7",
+  "dur": 6.569,
+  "say": "[kind]And Chacha's bill book is storage. Write it down, so we remember tomorrow."
+ },
+ "l27": {
+  "who": "chutki",
+  "key": "a190310f383d",
+  "dur": 2.911,
+  "say": "[question]So now say: make me a gulab jamun!"
+ },
+ "l28": {
+  "who": "kabir",
+  "key": "d45a1ce496fc",
+  "dur": 4.409,
+  "say": "[thinking]I can't. My instruction only says \"add\"."
+ },
+ "l29": {
+  "who": "mausa",
+  "key": "ef9073a8152a",
+  "dur": 13.278,
+  "say": "[sure]Exactly! A computer is super fast, not super smart. It only does what its instructions say. The smart part is the instructions, and people write those."
+ },
+ "l30": {
+  "who": "pixel",
+  "key": "9b2cb8f57ca8",
+  "dur": 8.428,
+  "say": "[disappointed]Uh-oh. Glitch! I can't make gulab jamun either. I don't even have a mouth."
+ },
+ "l31": {
+  "who": "mausa",
+  "key": "91d06ba97540",
+  "dur": 9.222,
+  "say": "[proud]Fun fact. Long ago, \"computer\" was a job! People sat at desks and did sums all day. They were called computers."
+ },
+ "l32": {
+  "who": "kabir",
+  "key": "3aff277c6a78",
+  "dur": 1.219,
+  "say": "[surprised]So I'm a computer?"
+ },
+ "l33": {
+  "who": "mausa",
+  "key": "9ac980bafcef",
+  "dur": 2.422,
+  "say": "[sarcastic]A slow one. With homework."
+ },
+ "l34": {
+  "who": "rafiq",
+  "key": "36f4facbdffc",
+  "dur": 5.142,
+  "say": "[kind]You think this old machine is the only computer here?"
+ },
+ "l35": {
+  "who": "chutki",
+  "key": "93d6517b8db1",
+  "dur": 1.013,
+  "say": "[surprised]Chacha's phone!"
+ },
+ "l36": {
+  "who": "chutki",
+  "key": "733dac91754b",
+  "dur": 1.177,
+  "say": "[excited]The billing machine!"
+ },
+ "l37": {
+  "who": "chutki",
+  "key": "73c76635f8c7",
+  "dur": 1.612,
+  "say": "[joy]The TV at the chai stall!"
+ },
+ "l38": {
+  "who": "kabir",
+  "key": "2a55be708523",
+  "dur": 3.75,
+  "say": "[thinking]They all take input, process it and give output..."
+ },
+ "l39": {
+  "who": "pixel",
+  "key": "550c0eab1fa8",
+  "dur": 6.853,
+  "say": "[excited]Computers everywhere! The washing machine, the traffic light, Nani's microwave..."
+ },
+ "l40": {
+  "who": "pixel",
+  "key": "958126ddef47",
+  "dur": 1.195,
+  "say": "[shock]Aah! Cat input!"
+ },
+ "l41": {
+  "who": "mausa",
+  "key": "ea6c2ff0b4e7",
+  "dur": 0.852,
+  "say": "[scared]Billo!"
+ },
+ "l42": {
+  "who": "mausa",
+  "key": "b12da93908c2",
+  "dur": 5.391,
+  "say": "[sure]Even a cat can give input. That does not make the cat clever!"
+ },
+ "l43": {
+  "who": "pixel",
+  "key": "995687e677ba",
+  "dur": 0.937,
+  "say": "[excited]Tech Words!"
+ },
+ "l44": {
+  "who": "pixel",
+  "key": "397d20705ea5",
+  "dur": 2.682,
+  "say": "[sure]Input: what goes into a computer."
+ },
+ "l45": {
+  "who": "pixel",
+  "key": "871ed6214e56",
+  "dur": 4.786,
+  "say": "[sure]Process: the work it does by following instructions."
+ },
+ "l46": {
+  "who": "pixel",
+  "key": "a7dba911ab8a",
+  "dur": 1.721,
+  "say": "[sure]Output: what comes out."
+ },
+ "l47": {
+  "who": "kabir",
+  "key": "42690f1d05af",
+  "dur": 16.059,
+  "say": "[excited]Play Human Computer! One person is the input and calls out two numbers. [sure]One is the processor and follows one rule, like \"add\" or \"double it\". One is the output and shouts the answer. [excited]Then swap!"
+ },
+ "l48": {
+  "who": "chutki",
+  "key": "ff3524699fc1",
+  "dur": 2.291,
+  "say": "[joy]And nobody asks for gulab jamun."
+ },
+ "l49": {
+  "who": "chutki",
+  "key": "3bc75bdef176",
+  "dur": 1.776,
+  "say": "[small]Okay, one time."
+ },
+ "l50": {
+  "who": "mausa",
+  "key": "4d346c49618e",
+  "dur": 8.537,
+  "say": "[sure]A computer is super fast, not super smart. [kind]Think step by step. This was The Ways of Computers."
+ }
+}
