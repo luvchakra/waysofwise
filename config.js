@@ -35,14 +35,81 @@ window.WOTW = {
   } catch(e){}
   function session(){ try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); return s && s.refresh_token ? s : null; } catch(e){ return null; } }
   C.session = session;
+  /* AVATAR_SECTIONS: written by production/avatars/make_avatars.py (edit CAST/SECTIONS there, then re-run) */
+  C.AVATAR_SECTIONS = [{"title": "The Ways of Whisker", "items": [["whisker", "Whisker, the wise grey cat"], ["tiger", "Tiger, the orange kitten"], ["megh", "Megh, the thin grey cat"], ["mithu", "Mithu, the white kitten"], ["sultan", "Sultan, the fluffy house cat"], ["bruno", "Bruno, the big brown cat"]]}, {"title": "The Way of Vedas", "items": [["baby", "Baby"], ["baba", "Baba"], ["ma", "Ma"]]}, {"title": "The Ways of Superstitions", "items": [["tara", "Tara, with the Lab Book"], ["pappu", "Pappu chacha"], ["dadi", "Dadi"], ["kaalu", "Kaalu, the lab cat"]]}, {"title": "Animals", "items": [["owl", "Owl"], ["elephant", "Elephant"], ["monkey", "Monkey"], ["panda", "Panda"], ["bunny", "Bunny"], ["fox", "Fox"], ["frog", "Frog"], ["lion", "Lion"], ["puppy", "Puppy"]]}];
+  C.AVATARS = [].concat.apply([], C.AVATAR_SECTIONS.map(function(s){ return s.items.map(function(i){ return i[0]; }); }));   // img/avatars/<id>.svg
+  C.avatarSrc = function(id){ return C.AVATARS.indexOf(id) >= 0 ? '/img/avatars/' + id + '.svg' : ''; };
+  /* Membership badge: a small emblem and ring colour on the viewer's picture, by the kind of member they are.
+     The tier comes from my_account() (Supabase) and is remembered on this device (wotw.tier) so every page can
+     draw it at once; it is checked again in the background every 10 minutes, so a change of tier shows by itself.
+     Paid plans (monthly, annual, family) get their badge as soon as payments set membership_plan. */
+  C.TIERS = {
+    admin:  {e: '\u{1F451}', label: 'Admin',  c: '#ffd166', about: 'You run the site. Every episode is open.'},
+    pilot:  {e: '\u{1F680}', label: 'Pilot',  c: '#a594ff', about: 'You are one of our first testers. Every episode is open for you.'},
+    member: {e: '\u2B50',    label: 'Member', c: '#f6a540', about: 'Thank you for being a member. Every episode is open.'},
+    family: {e: '\u{1F3E1}', label: 'Family', c: '#ff8fb1', about: 'Your family membership opens every episode.'},
+    free:   {e: '\u{1F331}', label: 'Free',   c: '#6fd3c4', about: 'Free episodes are open for you. Memberships open soon.'}
+  };
+  C.tierKey = function(a){
+    if (!a || !a.signed_in) return '';
+    if (a.is_admin) return 'admin';
+    if (a.tier_name) return 'pilot';                       // an active invite tier (Pilot)
+    var t = String(a.tier || '');
+    if (t === 'family') return 'family';
+    if (a.is_member || /^(member|monthly|annual)$/.test(t)) return 'member';
+    return 'free';
+  };
+  function myEmail(){ var s = session(); return (s && s.user && s.user.email || '').toLowerCase(); }
+  C.tier = function(){
+    try { var t = JSON.parse(localStorage.getItem('wotw.tier') || 'null'); return t && t.email === myEmail() && C.TIERS[t.k] ? t : null; } catch(e){ return null; }
+  };
+  C.setTier = function(a){
+    var k = C.tierKey(a); if (!k) return;
+    try { localStorage.setItem('wotw.tier', JSON.stringify({k: k, name: a.tier_name || '', email: myEmail(), at: Date.now()})); } catch(e){}
+    paintIcon();
+    try { document.dispatchEvent(new CustomEvent('wotw:tier', {detail: k})); } catch(e){}
+  };
+  /* ask Supabase for the tier without loading its library: the saved token goes straight to /rest/v1/rpc */
+  C.refreshTier = function(force){
+    var s = session(), t = C.tier();
+    if (!s || !s.access_token || !(s.expires_at * 1000 > Date.now() + 30000)) return;
+    if (!force && t && Date.now() - t.at < 6e5) return;
+    fetch(C.SUPABASE_URL + '/rest/v1/rpc/my_account', {method: 'POST', cache: 'no-store',
+      headers: {apikey: C.SUPABASE_KEY, Authorization: 'Bearer ' + s.access_token, 'Content-Type': 'application/json'}, body: '{}'})
+      .then(function(r){ return r.ok ? r.json() : null; }).then(function(a){ if (a) C.setTier(a); }).catch(function(){});
+  };
+  /* the small emblem: sits on the bottom-right (or top-right) of a round picture of the given size */
+  C.tierBadge = function(k, size, top){
+    var T = C.TIERS[k]; if (!T) return '';
+    var d = Math.max(16, Math.round(size * (top ? 0.36 : 0.46)));
+    return '<span class="tierdot" title="' + T.label + '" style="position:absolute;right:' + (-Math.round(d * 0.22)) + 'px;' + (top ? 'top' : 'bottom') + ':' + (-Math.round(d * 0.22)) + 'px;width:' + d + 'px;height:' + d +
+      'px;border-radius:50%;background:#1d1220;box-shadow:0 0 0 2px ' + T.c + ';display:grid;place-items:center;font-size:' + Math.round(d * 0.62) + 'px;line-height:1;pointer-events:none">' + T.e + '</span>';
+  };
+  C.paintIcon = function(){ paintIcon(); };
   function paintIcon(){
     var s = session(), u = s && s.user, a = document.querySelectorAll('a.icon[href$="/account"]');
+    paintChips();
     if (!s || !a.length) return;
     var md = (u && u.user_metadata) || {}, nm = md.display_name || md.given_name || md.full_name || (u && u.email) || '?';
+    var av = C.avatarSrc(md.avatar), t = C.tier(), T = t && C.TIERS[t.k];
+    var ring = T ? 'box-shadow:0 0 0 2px ' + T.c + ';' : '';
+    var label = 'Your account' + (T ? ' (' + T.label + ')' : ' (signed in)');
     for (var i = 0; i < a.length; i++){
-      a[i].innerHTML = '<span style="width:32px;height:32px;border-radius:50%;background:#ffd166;color:#3a2400;display:grid;place-items:center;font:800 16px/1 \'Baloo 2\',Inter,sans-serif">' + String(nm).trim().charAt(0).toUpperCase().replace(/[<&>"']/g, '?') + '</span>';
-      a[i].setAttribute('aria-label', 'Your account (signed in)');
+      var pic = av ? '<img src="' + av + '" alt="" width="32" height="32" style="width:32px;height:32px;border-radius:50%;display:block;' + ring + '">'
+        : '<span style="width:32px;height:32px;border-radius:50%;background:#ffd166;color:#3a2400;display:grid;place-items:center;font:800 16px/1 \'Baloo 2\',Inter,sans-serif;' + ring + '">' + String(nm).trim().charAt(0).toUpperCase().replace(/[<&>"']/g, '?') + '</span>';
+      a[i].innerHTML = '<span style="position:relative;display:block">' + pic + (T ? C.tierBadge(t.k, 32) : '') + '</span>';
+      a[i].setAttribute('aria-label', label);
     }
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paintIcon); else paintIcon();
+  /* any element with data-tier-chip shows the viewer's tier as a small label (e.g. under the greeting on Home) */
+  function paintChips(){
+    var els = document.querySelectorAll('[data-tier-chip]'), t = session() && C.tier(), T = t && C.TIERS[t.k];
+    for (var i = 0; i < els.length; i++){
+      els[i].hidden = !T; if (!T) continue;
+      els[i].textContent = T.e + ' ' + (t.k === 'pilot' && t.name ? t.name : T.label);
+      els[i].style.cssText = 'display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:3px 10px;border-radius:99px;vertical-align:middle;font:700 12.5px/1.3 Inter,sans-serif;color:' + T.c + ';background:rgba(255,255,255,.06);border:1px solid ' + T.c + '55';
+    }
+  }
+  function boot(){ paintIcon(); C.refreshTier(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

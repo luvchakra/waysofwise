@@ -1,0 +1,278 @@
+{
+ "id": "ep09-hi",
+ "episode": "ep09",
+ "lang": "hi",
+ "language_code": "hi-IN",
+ "model": "bulbul:v3",
+ "note": "Lines and start times follow captions/hi/ep09.vtt.",
+ "cast": {
+  "N": [
+   "priya"
+  ],
+  "T": [
+   "kavya"
+  ],
+  "W": [
+   "anand"
+  ],
+  "B": [
+   "rahul"
+  ]
+ },
+ "role_pitch": {
+  "T": 0.3,
+  "W": -0.3
+ },
+ "lines": [
+  {
+   "n": 0,
+   "at": 7.0,
+   "role": "N",
+   "text": "मानसून एक साथ टूट पड़ा। शाम तक नाली भर गई, और भूरा पानी ईंटों के ऊपर चढ़ आया।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 1,
+   "at": 15.0,
+   "role": "N",
+   "text": "बिल्लियाँ ऊपर की ओर भागीं। व्हिस्कर सबसे ऊँची टोकरी पर बैठा था, एकदम सूखा, और एकदम शांत।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 2,
+   "at": 22.5,
+   "role": "N",
+   "text": "टाइगर नीले ड्रम पर टिका था, रोएँ खड़े किए।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 3,
+   "at": 28.25,
+   "role": "N",
+   "text": "तभी टाइगर ने एक चीख़ सुनी।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 4,
+   "at": 32.0,
+   "role": "N",
+   "text": "गली के उस पार, एक डगमगाते पेंट के डिब्बे पर, ब्रूनो था। आँखें फटी हुई।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 5,
+   "at": 38.25,
+   "role": "T",
+   "text": "हा! अब देखो बड़े दादा को!",
+   "pace": 1.15,
+   "pitch": 0.0,
+   "temperature": 0.9,
+   "mood": "young, eager"
+  },
+  {
+   "n": 6,
+   "at": 41.75,
+   "role": "T",
+   "text": "ठीक हुआ।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 7,
+   "at": 45.25,
+   "role": "W",
+   "text": "पानी दुनिया की सबसे नरम चीज़ है। और वो हर चीज़ के लिए अच्छा है।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 8,
+   "at": 52.25,
+   "role": "W",
+   "text": "वो गुलाब को भी ख़ुद को देता है, और जंगली घास को भी। वो नहीं पूछता कि कौन इसका हक़दार है।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 9,
+   "at": 60.5,
+   "role": "T",
+   "text": "पर वो ब्रूनो है! वो कभी मेरे साथ अच्छा नहीं रहा।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 10,
+   "at": 64.5,
+   "role": "W",
+   "text": "नहीं रहा। और आज रात तुम कौन बनोगे? बस यही हिस्सा तुम चुन सकते हो।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 11,
+   "at": 72.25,
+   "role": "N",
+   "text": "पेंट का डिब्बा झुक गया।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 12,
+   "at": 75.75,
+   "role": "N",
+   "text": "टाइगर ने ड्रम के पास तैरते एक टूटे तख़्ते को देखा।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 13,
+   "at": 81.0,
+   "role": "T",
+   "text": "उफ़... ठीक है!",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 14,
+   "at": 84.0,
+   "role": "N",
+   "text": "टाइगर ने दोनों पंजों से तख़्ता फँसाया, और धकेल दिया।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 15,
+   "at": 88.25,
+   "role": "T",
+   "text": "चलो! ब्रूनो, इस पर चलो! अभी!",
+   "pace": 1.15,
+   "pitch": 0.0,
+   "temperature": 0.9,
+   "mood": "young, eager"
+  },
+  {
+   "n": 16,
+   "at": 93.0,
+   "role": "N",
+   "text": "काँपता हुआ, लँगड़ाता हुआ, ब्रूनो तख़्ते पर चला, और लुढ़ककर ड्रम पर आ गिरा। भीगा हुआ, बेहाल, पर ज़िंदा।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 17,
+   "at": 102.0,
+   "role": "B",
+   "text": "तुमने ऐसा क्यों किया? मैंने तुम्हारी मछली का सिर छीना था।",
+   "pace": 1.0,
+   "pitch": 0.0,
+   "temperature": 0.7,
+   "mood": "natural"
+  },
+  {
+   "n": 18,
+   "at": 105.75,
+   "role": "T",
+   "text": "पता नहीं। शायद मैं हँसने वाली बिल्ली नहीं बनना चाहता था।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 19,
+   "at": 111.75,
+   "role": "N",
+   "text": "बड़ी अकड़ के साथ, जैसे कोई पहली बार कुछ करता है, ब्रूनो ने अपना बड़ा भीगा बदन टाइगर से सटा दिया।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 20,
+   "at": 121.5,
+   "role": "N",
+   "text": "वो सुबह तक ऐसे ही बैठे रहे, जब पानी उतरा, और धूप निकल आई।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 21,
+   "at": 128.75,
+   "role": "N",
+   "text": "उसके बाद, जब भी कालू टाइगर को धूप वाली जगह से धकेलने की कोशिश करता, एक बड़ा-सा साया आता, और बस वहीं बैठ जाता।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 22,
+   "at": 138.0,
+   "role": "T",
+   "text": "लगता है, मेरा एक नया दोस्त बन गया है।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 23,
+   "at": 142.0,
+   "role": "W",
+   "text": "पानी पत्थर को घिस देता है। मारकर नहीं। बहुत देर तक उसके साथ अच्छा रहकर।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 24,
+   "at": 150.5,
+   "role": "N",
+   "text": "अच्छों के साथ अच्छे रहो। जो अच्छे नहीं, उनके साथ भी।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  }
+ ]
+}

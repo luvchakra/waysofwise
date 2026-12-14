@@ -1,0 +1,258 @@
+{
+ "id": "ep07-hi",
+ "episode": "ep07",
+ "lang": "hi",
+ "language_code": "hi-IN",
+ "model": "bulbul:v3",
+ "note": "Lines and start times follow captions/hi/ep07.vtt.",
+ "cast": {
+  "N": [
+   "priya"
+  ],
+  "T": [
+   "kavya"
+  ],
+  "W": [
+   "anand"
+  ],
+  "M": [
+   "simran"
+  ]
+ },
+ "role_pitch": {
+  "T": 0.3,
+  "W": -0.3
+ },
+ "lines": [
+  {
+   "n": 0,
+   "at": 7.0,
+   "role": "N",
+   "text": "पूरे हफ़्ते गली गेंदे की मालाओं और नन्ही बत्तियों से सजी रही। एक बड़ी शादी होने वाली थी। और बड़ी शादी के बाद, बचे हुए खाने का पहाड़ लगता है।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 1,
+   "at": 18.0,
+   "role": "T",
+   "text": "मैं इतना खाऊँगा कि चल भी न पाऊँ! ब्रूनो कहता है, पिछले साल पूरा एक मुर्ग़ा मिला था। पूरा का पूरा!",
+   "pace": 1.15,
+   "pitch": 0.0,
+   "temperature": 0.9,
+   "mood": "young, eager"
+  },
+  {
+   "n": 2,
+   "at": 26.25,
+   "role": "N",
+   "text": "शादी की रात, हॉल के पीछे वाले गेट पर सबसे पहले टाइगर पहुँचा।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 3,
+   "at": 33.75,
+   "role": "N",
+   "text": "खट, कुंडी बजी। और उस पर, एक नया ताला। चमकदार, और ठंडा।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 4,
+   "at": 39.75,
+   "role": "N",
+   "text": "टाइगर ने दीवार आज़माई। टूटा काँच। टाइगर ने नाली आज़माई। लोहे की सलाख़ें।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 5,
+   "at": 46.5,
+   "role": "N",
+   "text": "पूरी रात, दीवार के पार से बिरयानी की ख़ुशबू आती रही। पर उसके साथ चावल का एक दाना भी नहीं आया।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 6,
+   "at": 55.0,
+   "role": "T",
+   "text": "पूरा हफ़्ता मैंने इंतज़ार किया। और मिला कुछ नहीं! ये मेरी ज़िंदगी की सबसे बुरी रात है।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 7,
+   "at": 62.75,
+   "role": "W",
+   "text": "शायद।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 8,
+   "at": 65.5,
+   "role": "T",
+   "text": "शायद? है ही! इसमें कोई शायद नहीं!",
+   "pace": 1.15,
+   "pitch": 0.0,
+   "temperature": 0.9,
+   "mood": "young, eager"
+  },
+  {
+   "n": 9,
+   "at": 69.75,
+   "role": "W",
+   "text": "शायद।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 10,
+   "at": 72.75,
+   "role": "N",
+   "text": "टाइगर बहस करने के लिए भी बहुत उदास था। तो, टपकते तिरपाल के नीचे, व्हिस्कर ने एक कहानी सुनाई।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 11,
+   "at": 79.5,
+   "role": "N",
+   "text": "उस सर्दी की, जब वो पहली बार गली में आया था, आधा भूखा। और चाय की दुकान वाले उन बूढ़े बाबा की, जो उसे हर सुबह खिलाते थे।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 12,
+   "at": 88.5,
+   "role": "N",
+   "text": "टाइगर सुनते-सुनते सो गया, व्हिस्कर से सटकर, गरमाई में।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 13,
+   "at": 96.0,
+   "role": "M",
+   "text": "तुमने ब्रूनो और कालू को देखा? कल रात वो छुपकर शादी की रसोई में घुस गए थे।",
+   "pace": 1.0,
+   "pitch": 0.0,
+   "temperature": 0.7,
+   "mood": "natural"
+  },
+  {
+   "n": 14,
+   "at": 102.75,
+   "role": "M",
+   "text": "रसोइयों ने उन्हें आधे शहर तक दौड़ाया। कालू लँगड़ा रहा है। और ब्रूनो ने कुछ ख़राब खा लिया। सुबह से बीमार है।",
+   "pace": 1.0,
+   "pitch": 0.0,
+   "temperature": 0.7,
+   "mood": "natural"
+  },
+  {
+   "n": 15,
+   "at": 113.25,
+   "role": "M",
+   "text": "तुम्हारी क़िस्मत अच्छी थी कि गेट पर ताला लगा था।",
+   "pace": 1.0,
+   "pitch": 0.0,
+   "temperature": 0.7,
+   "mood": "natural"
+  },
+  {
+   "n": 16,
+   "at": 117.5,
+   "role": "T",
+   "text": "तो ताला लगा गेट... अच्छा था?",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 17,
+   "at": 121.75,
+   "role": "W",
+   "text": "शायद।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 18,
+   "at": 124.5,
+   "role": "T",
+   "text": "पर कल रात, जब बुरा था, तब भी तुमने शायद कहा था!",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 19,
+   "at": 129.0,
+   "role": "W",
+   "text": "कल रात तुम्हें पक्का यक़ीन था कि ये सबसे बुरी बात है। आज सुबह पक्का यक़ीन है कि ये सबसे अच्छी बात थी। तुम दोनों बार सही नहीं थे। तुम्हें बस फ़ैसला करने की जल्दी थी।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 20,
+   "at": 142.75,
+   "role": "T",
+   "text": "तो फिर, कौन जाने, ताला लगा गेट किसलिए होता है।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 21,
+   "at": 147.25,
+   "role": "W",
+   "text": "अब, तुम सीख रहे हो।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 22,
+   "at": 151.25,
+   "role": "N",
+   "text": "निराशा एक ऐसी कहानी है, जो जल्दी सुना दी गई।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  }
+ ]
+}

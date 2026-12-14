@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Ways of the Wise</title>
-<meta name="claude:search" content="The Ways of the Wise: a home page for three reels-style animated story series. The Ways of Whisker follows a calm alley cat who lives by the Tao. The Way of Vedas follows Baba and Baby, a Bengali father and daughter who explore the Rig Veda. The Ways of Science follows Kaalu, a black cat with lab glasses, and Tara as they test superstitions with science. Pick a series to open its swipeable feed of episodes.">
-<meta name="description" content="Old wisdom, told as short animated stories: Whisker the Taoist alley cat, Baba and Baby in the Rig Veda, and Kaalu testing superstitions with science.">
+<meta name="claude:search" content="The Ways of the Wise: a home page for three reels-style animated story series. The Ways of Whisker follows a calm alley cat who lives by the Tao. The Way of Vedas follows Baba and Baby, a Bengali father and daughter who explore the Rig Veda. The Ways of Superstitions follows Kaalu, a black cat with lab glasses, and Tara as they test superstitions with science. Pick a series to open its swipeable feed of episodes.">
+<meta name="description" content="Old wisdom, told as short animated stories for ages 2 to 16 and grown-ups too: Whisker the Taoist alley cat, Baba and Baby in the Rig Veda, and Kaalu testing superstitions with science.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Ways of the Wise">
 <meta property="og:title" content="The Ways of the Wise">
-<meta property="og:description" content="Old wisdom, told as short animated stories: Whisker the Taoist alley cat, Baba and Baby in the Rig Veda, and Kaalu testing superstitions with science.">
+<meta property="og:description" content="Old wisdom, told as short animated stories for ages 2 to 16 and grown-ups too: Whisker the Taoist alley cat, Baba and Baby in the Rig Veda, and Kaalu testing superstitions with science.">
 <meta property="og:image" content="https://waysofwise.com/img/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Ways of the Wise logo: a little flame rising from an open storybook">
@@ -18,8 +18,7 @@
 <meta property="og:url" content="https://waysofwise.com/">
 <link rel="canonical" href="https://waysofwise.com/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Yatra+One&family=Kalam:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="site.css">
 <script src="config.js"></script>
 <script src="gate.js"></script>
@@ -27,6 +26,7 @@
 <script src="auth.js"></script>
 <script src="progress.js"></script>
 <script src="browse.js"></script>
+<script src="freenote.js" defer></script>
 <style>
 /* Home, for children and families: a friendly hello, three big character tiles, a bright "keep watching" card,
    then one colourful shelf per series. Rounded Baloo 2 headings, big tap targets, no extra libraries. */
@@ -114,6 +114,7 @@ html.out body{padding-bottom:0}
 .hero2 h1{margin:14px 0 10px;font:800 clamp(38px,10vw,68px)/1 'Baloo 2',sans-serif;letter-spacing:-.015em;text-wrap:balance}
 .hero2 h1 span{background:linear-gradient(90deg,#ffb347,#ff7eb3 55%,#a99bff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero2 p.lead{margin:0;font-size:18px;line-height:1.5;color:#eadbd3;max-width:560px}
+.ages{display:inline-block;margin:14px 0 0;padding:6px 14px;border-radius:999px;background:rgba(95,211,166,.14);color:#bff0dc;font:700 15px/1.3 Inter,sans-serif}
 .trust{display:flex;flex-wrap:wrap;gap:8px 16px;margin:6px 0 0;padding:0;list-style:none;color:var(--mute);font:600 14px/1.3 Inter,sans-serif}
 .trust li::before{content:'\2713';color:#5fd3a6;font-weight:800;margin-right:6px}
 .sent{margin:16px 0 0;padding:12px 14px;border-radius:16px;background:rgba(46,196,182,.14);box-shadow:inset 0 0 0 1.5px rgba(46,196,182,.4);font-weight:600}
@@ -123,6 +124,16 @@ html.out body{padding-bottom:0}
 .fan figure figcaption{position:absolute;left:8px;right:8px;bottom:8px;padding:6px 8px;border-radius:12px;background:rgba(0,0,0,.6);font:800 14px/1.1 'Baloo 2',sans-serif;text-align:center}
 .fan .a{left:0;transform:rotate(-9deg);top:14%}.fan .b{left:27%;z-index:2;top:0}.fan .c{right:0;transform:rotate(9deg);top:14%}
 @media(min-width:900px){.hero2{grid-template-columns:1.1fr .9fr;padding:56px 0 20px}}
+/* promises to parents */
+.lp section.promise{margin-top:8px;padding:24px 18px;border-radius:28px;background:linear-gradient(150deg,#1f3b3a,#2a1d2c 70%);box-shadow:inset 0 0 0 1.5px rgba(95,211,166,.35)}
+.promise h2{margin:0 0 6px}.promise .sub{margin-bottom:16px}
+.proms{display:grid;gap:10px;grid-template-columns:1fr;margin:0;padding:0;list-style:none}
+@media(min-width:620px){.proms{grid-template-columns:1fr 1fr}}@media(min-width:980px){.proms{grid-template-columns:repeat(3,1fr)}}
+.proms li{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:18px;background:rgba(255,255,255,.06)}
+.proms i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#2f9e6b;font-style:normal;font-size:20px}
+.proms b{display:block;font:800 18px/1.15 'Baloo 2',sans-serif;margin-bottom:2px}
+.proms p{margin:0;color:#d9cbc3;font-size:14px;line-height:1.4}
+.promise .more{display:inline-block;margin-top:16px;color:#ffd166;font-weight:700;text-decoration:none}.promise .more:hover{text-decoration:underline}
 /* friends */
 .friends{display:grid;gap:14px}
 @media(min-width:760px){.friends{grid-template-columns:repeat(3,1fr)}}
@@ -171,6 +182,8 @@ html.out body{padding-bottom:0}
 .foot .base{max-width:1140px;margin:26px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
 </style>
 <link rel="manifest" href="/manifest.webmanifest">
+<script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e});</script>
+
 <meta name="theme-color" content="#1a1020">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/img/app/apple-180.png">
@@ -179,19 +192,20 @@ html.out body{padding-bottom:0}
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ways of Wise">
 <script src="install.js" defer></script>
+<script src="share.js" defer></script>
 </head>
 <body>
-<header class="appbar"><a class="brand" href="/" aria-label="The Ways of the Wise, home"><img src="/img/logo/mark.svg" alt="" width="30" height="30"><span>The Ways of the Wise</span></a><nav class="authb lp-only" aria-label="Account"><a class="si" href="/account?mode=login" data-next="/">Sign in</a><a class="jn" href="/account?mode=signup" data-next="/">Join free</a></nav><nav class="toplinks app-only" aria-label="Site"><a href="/" aria-current="page">Home</a><a href="/whisker">Whisker</a><a href="/vedas">Vedas</a><a href="/science">Science</a><a href="/library">Library</a></nav><a class="icon app-only" href="/account" aria-label="Account"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a></header>
+<header class="appbar"><a class="brand" href="/" aria-label="The Ways of the Wise, home"><img src="/img/logo/mark.svg" alt="" width="30" height="30"><span>The Ways of the Wise</span></a><nav class="authb lp-only" aria-label="Account"><a class="si" href="/account?mode=login" data-next="/">Sign in</a><a class="jn" href="/account?mode=signup" data-next="/">Join free</a></nav><nav class="toplinks app-only" aria-label="Site"><a href="/" aria-current="page">Home</a><a href="/whisker">Whisker</a><a href="/vedas">Vedas</a><a href="/superstitions">Superstitions</a><a href="/library">Library</a></nav><a class="icon app-only" href="/account" aria-label="Account"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a></header>
 <main class="page app-only">
- <section class="hi"><h1 id="hello">Hello! <span>It&#39;s story time.</span></h1><p>Which friend's story shall we watch today?</p></section>
+ <section class="hi"><h1 id="hello">Hello! <span>It&#39;s story time.</span></h1><p>Which friend's story shall we watch today?<span data-tier-chip hidden></span></p></section>
  <nav class="pals" aria-label="Series">
   <a class="pal w" href="/whisker"><span class="face" style="--x:47%;--y:87%;--z:2.6"><img src="img/ep01.webp" alt=""></span><span class="t"><b>Whisker</b><small>the calm alley cat</small></span><i id="nw">48</i></a>
   <a class="pal v" href="/vedas"><span class="face" style="--x:50%;--y:86%;--z:1.35"><img src="img/vedas/ep01.webp" alt=""></span><span class="t"><b>Baba &amp; Baby</b><small>stories from the Vedas</small></span><i id="nv">18</i></a>
-  <a class="pal s" href="/science"><span class="face" style="--x:51%;--y:65%;--z:2.4"><img src="img/science/ep01.webp" alt=""></span><span class="t"><b>Kaalu &amp; Tara</b><small>science detectives</small></span><i id="ns">28</i></a>
+  <a class="pal s" href="/superstitions"><span class="face" style="--x:51%;--y:65%;--z:2.4"><img src="img/science/ep01.webp" alt=""></span><span class="t"><b>Kaalu &amp; Tara</b><small>science detectives</small></span><i id="ns">28</i></a>
  </nav>
- <a class="feat" id="feat" href="/season?s=1#ep01"><img class="bg" src="img/ep01.webp" alt=""><span class="th"><img id="fi" src="img/ep01.webp" alt="" fetchpriority="high"></span><div><small id="fk">Start here</small><h2 id="ft">Waiting for the Mud to Settle</h2><p id="fp">Whisker's very first story. Two minutes, one small lesson.</p><span class="go"><b>&#9654;</b><span id="fb">Play</span></span></div></a>
+ <a class="feat" id="feat" href="/season?s=1#ep01"><img class="bg" src="img/ep01.webp" alt=""><span class="th"><img id="fi" src="img/ep01.webp" alt="" fetchpriority="high"></span><div><small id="fk">Start here</small><h2 id="ft">Waiting for the Mud to Settle</h2><p id="fp">Whisker's very first story. One small lesson.</p><span class="go"><b>&#9654;</b><span id="fb">Play</span></span></div></a>
  <section class="shelf c" id="s-cont" hidden><div class="shead"><h2>More to finish</h2><a class="more" href="/library">Library</a></div><div class="row" id="cont"></div></section>
-<section class="tell" aria-label="Share with a friend"><span class="em" aria-hidden="true">💌</span><div><h2>Share with a friend</h2><p>Know a child who loves stories? Send them the site.</p><div class="sb"><button type="button" class="go1" id="shr2">Share</button><a class="wa" id="wa" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="cp" id="cp">Copy link</button></div></div></section>
+<section class="tell" aria-label="Share with a friend"><span class="em" aria-hidden="true">💌</span><div><h2>Share with a friend</h2><p>Ready-made messages for parents, school groups, family, bedtime and more. Plus a QR code and a picture for your status.</p><div class="sb"><button type="button" class="go1" id="shr2">✨ Share</button><a class="wa" id="wa" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="cp" id="cp">Copy link</button></div></div></section>
  <section class="getapp" data-install-box hidden aria-label="Get the app"><img src="img/app/icon-192.png" alt="" width="64" height="64"><div><h2>Get the app</h2><p>Put Whisker and friends on your home screen. One tap, no app store.</p><button type="button" class="ib" data-install>Install app</button></div></section>
  <div id="shelves"></div>
  <p class="bye">New stories arrive every week. Come back soon!</p>
@@ -201,10 +215,11 @@ html.out body{padding-bottom:0}
   <div>
    <span class="pill">FREE TO JOIN · NO ADS</span>
    <h1>Little stories. <span>Big wisdom.</span></h1>
-   <p class="lead">Calm, two-minute animated stories that leave children with one small lesson to keep: patience, kindness, courage and the joy of asking &ldquo;how do we know?&rdquo;</p>
+   <p class="lead">Calm, short animated stories that leave children with one small lesson to keep: patience, kindness, courage and the joy of asking &ldquo;how do we know?&rdquo;</p>
+   <p class="ages">&#127880; For ages 2 to 16, and grown-ups too</p>
    <p class="sent" id="sent" hidden>&#128140; Someone sent you a story. Join free or sign in, and it will open right away.</p>
    <div class="cta"><a class="jn" href="/account?mode=signup" data-next="/">Join free</a><a class="si" href="/account?mode=login" data-next="/">I have an account</a></div>
-   <ul class="trust"><li>2-minute episodes</li><li>Safe and ad-free</li><li>Phone, tablet or TV</li><li><span id="lcount">90+</span> stories and growing</li></ul>
+   <ul class="trust"><li>Short episodes</li><li>Safe and ad-free</li><li>Phone, tablet or TV</li><li><span id="lcount">90+</span> stories and growing</li></ul>
   </div>
   <div class="fan" aria-hidden="true">
    <figure class="a"><img src="img/vedas/ep01.webp" alt="" fetchpriority="high"><figcaption>Baba &amp; Baby</figcaption></figure>
@@ -213,13 +228,27 @@ html.out body{padding-bottom:0}
   </div>
  </section>
 
+ <section class="promise" aria-labelledby="h-pr">
+  <h2 id="h-pr">Made for children. Safe for them, too.</h2>
+  <p class="sub">Our promises to parents, kept on every page and in every story.</p>
+  <ul class="proms">
+   <li><i aria-hidden="true">&#128683;</i><div><b>No ads, ever</b><p>Not before, during or after a story.</p></div></li>
+   <li><i aria-hidden="true">&#128065;</i><div><b>No tracking</b><p>No analytics trackers or ad cookies. We never sell your data.</p></div></li>
+   <li><i aria-hidden="true">&#128101;</i><div><b>No strangers</b><p>No chat, no comments, no uploads. Nobody can reach your child here.</p></div></li>
+   <li><i aria-hidden="true">&#127912;</i><div><b>Made by us</b><p>Every story is made by our own team and checked before it goes up.</p></div></li>
+   <li><i aria-hidden="true">&#128106;</i><div><b>Grown-ups hold the account</b><p>Accounts are for parents and guardians. Children watch on yours.</p></div></li>
+   <li><i aria-hidden="true">&#128465;</i><div><b>Your data, your call</b><p>Ask us to delete your account and history at any time.</p></div></li>
+  </ul>
+  <a class="more" href="/parents">Read our promises to parents &rarr;</a>
+ </section>
+
  <section aria-labelledby="h-fr">
   <h2 id="h-fr">Meet the friends</h2>
   <p class="sub">Three series, each with its own gentle heroes and its own kind of wisdom.</p>
   <div class="friends">
    <div class="fr w"><span class="face" style="--x:47%;--y:87%;--z:2.6"><img src="img/ep01.webp" alt="" loading="lazy"></span><div><b>Whisker</b><small>The Ways of Whisker</small><p>A calm alley cat who lives by the Tao, and Tiger, the young cat who learns from him. Patience, letting go, being kind.</p></div></div>
    <div class="fr v"><span class="face" style="--x:50%;--y:86%;--z:1.35"><img src="img/vedas/ep01.webp" alt="" loading="lazy"></span><div><b>Baba &amp; Baby</b><small>The Way of Vedas</small><p>A father and daughter find the old ideas of the Rig Veda in everyday life: the sun, the rain, sharing a meal.</p></div></div>
-   <div class="fr s"><span class="face" style="--x:51%;--y:65%;--z:2.4"><img src="img/science/ep01.webp" alt="" loading="lazy"></span><div><b>Kaalu &amp; Tara</b><small>The Ways of Science</small><p>Kaalu, a black cat in lab glasses, and Tara test everyday superstitions with simple, safe experiments.</p></div></div>
+   <div class="fr s"><span class="face" style="--x:51%;--y:65%;--z:2.4"><img src="img/science/ep01.webp" alt="" loading="lazy"></span><div><b>Kaalu &amp; Tara</b><small>The Ways of Superstitions</small><p>Kaalu, a black cat in lab glasses, and Tara test everyday superstitions with simple, safe experiments.</p></div></div>
   </div>
  </section>
 
@@ -235,7 +264,7 @@ html.out body{padding-bottom:0}
    </ul></div>
    <div class="box g"><h3>What parents get</h3><ul>
     <li><i>&#128737;</i><span>No ads, no comments, no strangers. Every story is made by us</span></li>
-    <li><i>&#9201;</i><span>Two minutes each, so &ldquo;one more&rdquo; is easy to say yes to</span></li>
+    <li><i>&#9201;</i><span>Short enough that &ldquo;one more&rdquo; is easy to say yes to</span></li>
     <li><i>&#128172;</i><span>A small lesson to talk about at dinner or bedtime</span></li>
     <li><i>&#128241;</i><span>Their place is saved on every phone, tablet and computer</span></li>
    </ul></div>
@@ -246,7 +275,7 @@ html.out body{padding-bottom:0}
   <h2 id="h-ft">Everything in one place</h2>
   <p class="sub">Made to be simple for little hands and busy parents.</p>
   <div class="feats">
-   <div class="ft"><span class="ic" style="--t:#f7882f">&#9201;</span><b>Short and calm</b><p>Two-minute stories, gentle pace, no loud tricks to keep them hooked.</p></div>
+   <div class="ft"><span class="ic" style="--t:#f7882f">&#9201;</span><b>Short and calm</b><p>Short stories, gentle pace, no loud tricks to keep them hooked.</p></div>
    <div class="ft"><span class="ic" style="--t:#7b61ff">&#129668;</span><b>Values and wisdom</b><p>Lessons from the Tao and the Vedas, told simply.</p></div>
    <div class="ft"><span class="ic" style="--t:#14a89a">&#129514;</span><b>Science curiosity</b><p>Superstitions tested with simple experiments.</p></div>
    <div class="ft"><span class="ic" style="--t:#2f9e6b">&#128737;</span><b>Safe and ad-free</b><p>No ads, no comments, no uploads from strangers.</p></div>
@@ -262,7 +291,7 @@ html.out body{padding-bottom:0}
   <ol class="steps">
    <li><b>Join free</b><p>Make an account with your email. No card needed.</p></li>
    <li><b>Pick a friend</b><p>Whisker, Baba &amp; Baby, or Kaalu &amp; Tara.</p></li>
-   <li><b>Watch, listen, talk</b><p>Two minutes, one lesson, and something to chat about together.</p></li>
+   <li><b>Watch, listen, talk</b><p>One short story, one lesson, and something to chat about together.</p></li>
   </ol>
  </section>
 
@@ -278,12 +307,12 @@ html.out body{padding-bottom:0}
    <p>Short animated wisdom stories for children. Calm, ad-free, and free to join. Every story is made by The Ways of the Wise.</p></div>
   <div><h4>Stories</h4><ul><li>Whisker, the calm alley cat</li><li>Baba &amp; Baby, stories from the Vedas</li><li>Kaalu &amp; Tara, science detectives</li><li>New stories every week</li></ul></div>
   <div><h4>For children</h4><ul><li>One lesson in every story</li><li>Patience, kindness, courage</li><li>Curiosity and simple science</li><li>A calm bedtime wind-down</li></ul></div>
-  <div><h4>For parents</h4><ul><li>Safe and ad-free</li><li>Two-minute episodes</li><li>Resume on any device</li><li>Audio-only mode</li><li><button type="button" class="lnk" data-install data-install-box hidden>Install the app</button></li></ul></div>
-  <div><h4>Account</h4><ul><li><a href="/account?mode=signup" data-next="/">Join free</a></li><li><a href="/account?mode=login" data-next="/">Sign in</a></li><li><a href="/account?mode=login" data-next="/">Forgot password?</a></li></ul></div>
+  <div><h4>For parents</h4><ul><li><a href="/parents">Our promises to parents</a></li><li>Safe and ad-free</li><li>Short episodes</li><li>Resume on any device</li><li>Audio-only mode</li><li><button type="button" class="lnk" data-install data-install-box hidden>Install the app</button></li></ul></div>
+  <div><h4>Account</h4><ul><li><a href="/account?mode=signup" data-next="/">Join free</a></li><li><a href="/account?mode=login" data-next="/">Sign in</a></li><li><a href="/account?mode=login" data-next="/">Forgot password?</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms of Service</a></li></ul></div>
  </div>
- <div class="base"><span>&copy; 2026 The Ways of the Wise</span><span>Made for curious children and their grown-ups</span></div>
+ <div class="base"><span>&copy; 2026 The Ways of the Wise</span><span><a href="/parents">For parents</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="mailto:hello@waysofwise.com">hello@waysofwise.com</a></span></div>
 </footer>
-<nav class="tabbar app-only" aria-label="Site"><a href="/" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="/whisker"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l4 4h8l4-4v9a8 7 0 01-16 0z"/><circle cx="9" cy="12.5" r="1" fill="currentColor"/><circle cx="15" cy="12.5" r="1" fill="currentColor"/></svg><span>Whisker</span></a><a href="/vedas"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1 6.5-1 9 1 2.5-2 6-2 9-1v13c-3-1-6.5-1-9 1-2.5-2-6-2-9-1z"/><path d="M12 6.5v13"/></svg><span>Vedas</span></a><a href="/science"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.4 9.3A1.8 1.8 0 006.2 21h11.6a1.8 1.8 0 001.6-2.7L14 9V3"/><path d="M7.5 15h9"/></svg><span>Science</span></a><a href="/library"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M20 7v10"/><path d="M8 9.5l4.5 2.5L8 14.5z" fill="currentColor"/></svg><span>Library</span></a></nav>
+<nav class="tabbar app-only" aria-label="Site"><a href="/" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="/whisker"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l4 4h8l4-4v9a8 7 0 01-16 0z"/><circle cx="9" cy="12.5" r="1" fill="currentColor"/><circle cx="15" cy="12.5" r="1" fill="currentColor"/></svg><span>Whisker</span></a><a href="/vedas"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1 6.5-1 9 1 2.5-2 6-2 9-1v13c-3-1-6.5-1-9 1-2.5-2-6-2-9-1z"/><path d="M12 6.5v13"/></svg><span>Vedas</span></a><a href="/superstitions"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.4 9.3A1.8 1.8 0 006.2 21h11.6a1.8 1.8 0 001.6-2.7L14 9V3"/><path d="M7.5 15h9"/></svg><span>Superstitions</span></a><a href="/library"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M20 7v10"/><path d="M8 9.5l4.5 2.5L8 14.5z" fill="currentColor"/></svg><span>Library</span></a></nav>
 <script>
 if (window.WOTW_GATE.in) {
 const B = window.WOTW_BROWSE, P = window.WOTW_PROG, esc = B.esc;
@@ -328,15 +357,13 @@ if (P && P.signedIn && P.signedIn()) Promise.all([ready, P.pull()]).then(([lists
 </script>
 <script>
 {
-const url = 'https://waysofwise.com/', title = 'The Ways of the Wise';
-const text = 'Short animated stories for kids, each with one small lesson worth keeping. Watch free:';
-const $ = id => document.getElementById(id);
-$('wa').href = 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + url);
+const url = 'https://waysofwise.com/', $ = id => document.getElementById(id);
+const T = () => window.WOTW_SHARE ? WOTW_SHARE.templates[0].site() : 'Short animated stories for kids, each with one small lesson worth keeping. Watch free:';
+const wa = () => { $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(T() + '\n' + url); };
+wa(); addEventListener('load', wa);
 const toast = m => { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.append(t); setTimeout(() => t.remove(), 2200); };
-const copy = async () => { try { await navigator.clipboard.writeText(url); } catch { const i = document.createElement('input'); i.value = url; document.body.append(i); i.select(); document.execCommand('copy'); i.remove(); } toast('Link copied'); };
-const share = async () => { if (navigator.share){ try { await navigator.share({title, text, url}); } catch {} } else copy(); };
-$('shr2').onclick = share; $('cp').onclick = copy;
-if (!navigator.share) $('shr2').hidden = true;
+$('cp').onclick = async () => { try { await navigator.clipboard.writeText(url); } catch { const i = document.createElement('input'); i.value = url; document.body.append(i); i.select(); document.execCommand('copy'); i.remove(); } toast('Link copied'); };
+$('shr2').onclick = () => window.WOTW_SHARE ? WOTW_SHARE.open({url}) : $('cp').click();
 }
 </script>
 <script>

@@ -1,0 +1,877 @@
+{
+ "id": "ep10",
+ "title": "The First Word",
+ "shots": [
+  {
+   "bg": "loft",
+   "music": "mystic",
+   "cam": [
+    [
+     1.2,
+     0.5,
+     0.55
+    ],
+    [
+     1.05,
+     0.5,
+     0.55
+    ]
+   ],
+   "lead": 1.0,
+   "cap_y": 300,
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby",
+     "sfx": "twinkle",
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Episode 10: The First Word",
+     "pause": 1.2,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "loft",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.05,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cap_box": true,
+   "cast": {
+    "baby": {
+     "x": 0.26,
+     "s": 0.92,
+     "expr": "neutral",
+     "prop": "torch"
+    },
+    "baba": {
+     "x": 0.76,
+     "s": 0.98,
+     "expr": "neutral"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Winter cleaning day. Ma had declared war on dust.",
+     "sfx": "whoosh",
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Baba and Baby were sent to the loft with a torch and strict orders: throw out ANYTHING useless.",
+     "tts": "Baba and Baby were sent to the loft with a torch and strict orders: throw out anything useless.",
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Baby lasted four minutes before she found the trunk.",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     },
+     "sfx": "pop",
+     "pause": 0.6,
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Baba. Whose is this? S. K. Chattopadhyay?",
+     "tts": "[neutral]Baba. [curious]Whose is this? S K Chattopadhyay?"
+    },
+    {
+     "who": "baba",
+     "say": "That's your Grandpa's. My father's.",
+     "set": {
+      "baba": {
+       "expr": "soft"
+      }
+     },
+     "pause": 1.0,
+     "mood": "warm"
+    },
+    {
+     "who": "narr",
+     "say": "Inside: a folded shawl. A fountain pen. A radio with no back. And at the bottom, a thick red book.",
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "Rig Veda.",
+     "set": {
+      "baba": {
+       "expr": "smile",
+       "prop": "book"
+      }
+     },
+     "sfx": "gong",
+     "pause": 0.8,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "loft",
+   "music": "mystic",
+   "cam": [
+    [
+     1.05,
+     0.5,
+     0.62
+    ],
+    [
+     1.1,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cap_box": true,
+   "cast": {
+    "baby": {
+     "x": 0.26,
+     "s": 0.92,
+     "expr": "surprised"
+    },
+    "baba": {
+     "x": 0.76,
+     "s": 0.98,
+     "expr": "soft",
+     "prop": "book"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "A yellow paper fluttered out. In neat, old handwriting:",
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "For Khoka. A treasure hunt. Clue 1: find the first word of the oldest book.",
+     "tts": "For Khoka. A treasure hunt. Clue one: find the first word of the oldest book.",
+     "sfx": "twinkle",
+     "pause": 0.6,
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Who's Khoka?",
+     "mood": "curious"
+    },
+    {
+     "who": "baba",
+     "say": "Me. That was my pet name. Grandpa made this hunt for me when I was your age.",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "I never finished it. I got distracted by cricket.",
+     "set": {
+      "baba": {
+       "expr": "sad"
+      }
+     },
+     "pause": 0.6,
+     "tts": "[disappointed]I never finished it. [warm]I got distracted by cricket."
+    },
+    {
+     "who": "baby",
+     "say": "Baba. BABA. An unfinished treasure hunt from 30 years ago? This is the most lore thing that has ever happened in this house.",
+     "tts": "[neutral]Baba. [excited]Baba! [curious]An unfinished treasure hunt from thirty years ago? [neutral]This is the most lore thing that has ever happened in this house.",
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     },
+     "hop": true
+    },
+    {
+     "who": "baby",
+     "say": "I'm Feluda now. We are SOLVING this.",
+     "tts": "I'm Feluda now. We are solving this.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "Feluda needs a Topshe.",
+     "set": {
+      "baba": {
+       "expr": "grin"
+      }
+     },
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "You can be Topshe.",
+     "sfx": "boing",
+     "pause": 0.8,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "loft",
+   "music": "mystic",
+   "cam": [
+    [
+     1.06,
+     0.5,
+     0.62
+    ],
+    [
+     1.12,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cap_box": true,
+   "cast": {
+    "baby": {
+     "x": 0.26,
+     "s": 0.92,
+     "expr": "think"
+    },
+    "baba": {
+     "x": 0.76,
+     "s": 0.98,
+     "expr": "soft",
+     "prop": "book"
+    }
+   },
+   "beats": [
+    {
+     "who": "baba",
+     "say": "Book 1, Hymn 1, verse 1. The very first verse of the Rig Veda.",
+     "tts": "Book one, hymn one, verse one. The very first verse of the Rig Veda.",
+     "sfx": "gong",
+     "pause": 0.4,
+     "mood": "mystery"
+    },
+    {
+     "who": "baba",
+     "say": "I praise Agni. The one placed in front. The god of the sacred ritual. The priest who calls the gods. The giver of treasures.",
+     "pause": 0.8,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "So the first word of the whole Rig Veda is... Agni?",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     },
+     "tts": "[small]So the first word of the whole Rig Veda is... [curious]Agni?"
+    },
+    {
+     "who": "baba",
+     "say": "Agni. Fire.",
+     "pause": 0.6,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "FIRE! Where's fire in this house? The kitchen!",
+     "tts": "[excited]Fire! [curious]Where's fire in this house? [excited]The kitchen!",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "hop": true,
+     "sfx": "whoosh",
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "bg": "kitchen_day",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.05,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.24,
+     "s": 0.9,
+     "expr": "grin"
+    },
+    "ma": {
+     "x": 0.52,
+     "s": 0.88,
+     "expr": "confused",
+     "z": -1,
+     "y": 0.86
+    },
+    "baba": {
+     "x": 0.78,
+     "s": 0.95,
+     "expr": "soft"
+    }
+   },
+   "beats": [
+    {
+     "who": "ma",
+     "say": "What happened? Is there a rat?",
+     "tts": "[surprised]What happened? [curious]Is there a rat?"
+    },
+    {
+     "who": "baby",
+     "say": "Can't talk. Feluda business.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "pause": 0.4,
+     "tts": "[disappointed]Can't talk. [neutral]Feluda business."
+    },
+    {
+     "who": "narr",
+     "say": "She searched the stove. The matchbox shelf. The spice tin. Nothing.",
+     "set": {
+      "baby": {
+       "expr": "sad"
+      }
+     },
+     "sfx": "boing",
+     "pause": 0.6,
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "In my time, we had a clay stove here, not this gas one. The clue was under it.",
+     "set": {
+      "baba": {
+       "expr": "think"
+      }
+     },
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "So the clue is gone? Forever?",
+     "set": {
+      "baby": {
+       "expr": "wail"
+      }
+     },
+     "pause": 0.8,
+     "tts": "[disappointed]So the clue is gone? [curious]Forever?"
+    },
+    {
+     "who": "baba",
+     "say": "Maybe not. Think like a poet. Agni isn't only the fire in the kitchen. He's the one placed in front.",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "tts": "[thinking]Maybe not. [warm]Think like a poet. Agni isn't only the fire in the kitchen. He's the one placed in front."
+    },
+    {
+     "who": "baba",
+     "say": "Where in our house does a fire always sit in front?",
+     "pause": 0.6,
+     "mood": "curious"
+    }
+   ]
+  },
+  {
+   "bg": "kitchen_day",
+   "music": "mystic",
+   "cam": [
+    [
+     1.05,
+     0.5,
+     0.62
+    ],
+    [
+     1.1,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.24,
+     "s": 0.9,
+     "expr": "think"
+    },
+    "ma": {
+     "x": 0.52,
+     "s": 0.88,
+     "expr": "smug",
+     "z": -1,
+     "y": 0.86
+    },
+    "baba": {
+     "x": 0.78,
+     "s": 0.95,
+     "expr": "soft"
+    }
+   },
+   "beats": [
+    {
+     "who": "ma",
+     "say": "And verse 8 of the same hymn, Feluda.",
+     "tts": "And verse eight of the same hymn, Feluda.",
+     "sfx": "gong",
+     "mood": "mystery"
+    },
+    {
+     "who": "ma",
+     "say": "Agni shines and grows bright in his own home.",
+     "set": {
+      "ma": {
+       "expr": "soft"
+      }
+     },
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "Where does a fire shine in this home every single evening?",
+     "pause": 0.6,
+     "mood": "curious"
+    },
+    {
+     "who": "baba",
+     "say": "I always forget verse 8.",
+     "tts": "I always forget verse eight.",
+     "set": {
+      "baba": {
+       "expr": "sad"
+      }
+     },
+     "mood": "mystery"
+    },
+    {
+     "who": "ma",
+     "say": "I know. That's why I'm here.",
+     "set": {
+      "ma": {
+       "expr": "grin"
+      }
+     },
+     "sfx": "boing",
+     "pause": 0.6,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "The little lamp! Ma lights it every evening, in front of Grandpa's photo!",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     },
+     "hop": true,
+     "sfx": "pop",
+     "pause": 0.6,
+     "mood": "excited"
+    }
+   ]
+  },
+  {
+   "bg": "shrine",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.55
+    ],
+    [
+     1.15,
+     0.5,
+     0.58
+    ]
+   ],
+   "cap_y": 180,
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "The brass lamp sat in front of Grandpa's photo. The old man smiled behind thick glasses.",
+     "pause": 0.6,
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Baby lifted the lamp's wooden stand. Very, very carefully.",
+     "sfx": "whoosh",
+     "pause": 0.6,
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Underneath, flat and yellow, was a second paper.",
+     "sfx": "twinkle",
+     "pause": 0.6,
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Baba. Ma never moved it. For 30 years.",
+     "tts": "[neutral]Baba. [disappointed]Ma never moved it. [neutral]For thirty years.",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.06,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.28,
+     "s": 0.92,
+     "expr": "neutral"
+    },
+    "baba": {
+     "x": 0.72,
+     "s": 0.98,
+     "expr": "soft",
+     "prop": "book"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "One line. Rig Veda, Book 1, Hymn 1, verse 9.",
+     "tts": "One line. Rig Veda, book one, hymn one, verse nine.",
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "The last verse of the first hymn.",
+     "pause": 0.4,
+     "mood": "mystery"
+    },
+    {
+     "who": "baba",
+     "say": "O Agni, be easy to approach for us, as a father is to his son. Stay with us, for our good.",
+     "sfx": "gong",
+     "pause": 1.0,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "That's it? That's the treasure?",
+     "set": {
+      "baby": {
+       "expr": "confused"
+      }
+     },
+     "mood": "curious"
+    },
+    {
+     "who": "baba",
+     "say": "That's the treasure. The first hymn begins with fire, and it ends with a father.",
+     "pause": 0.6,
+     "tts": "[warm]That's the treasure. [mystery]The first hymn begins with fire, and it ends with a father."
+    },
+    {
+     "who": "baba",
+     "say": "Grandpa wasn't hiding gold. He was telling me: you can always come to me. With anything.",
+     "set": {
+      "baba": {
+       "expr": "sad"
+      }
+     },
+     "pause": 1.4,
+     "mood": "warm"
+    },
+    {
+     "who": "narr",
+     "say": "For once, Baby didn't say anything funny. She just leaned on his arm.",
+     "set": {
+      "baby": {
+       "expr": "soft"
+      }
+     },
+     "pause": 1.2,
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Baba? You're easy to approach. Like, very. Even when I did the cabbage hat thing.",
+     "tts": "[curious]Baba? [neutral]You're easy to approach. Like, very. [tease]Even when I did the cabbage hat thing."
+    },
+    {
+     "who": "baba",
+     "say": "We don't talk about the cabbage hat.",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "mood": "tease"
+    },
+    {
+     "who": "baby",
+     "say": "Fair.",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "sfx": "boing",
+     "pause": 1.0,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "rooftop_fire",
+   "music": "fun",
+   "cam": [
+    [
+     1.25,
+     0.5,
+     0.75
+    ],
+    [
+     1.15,
+     0.5,
+     0.72
+    ]
+   ],
+   "cap_y": 200,
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "That night, a small fire in an old iron bucket on the roof. Sweet potatoes roasting. Sweets for everyone.",
+     "sfx": "twinkle",
+     "pause": 0.6,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "rooftop_fire",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.05,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.2,
+     "s": 0.85,
+     "expr": "smug",
+     "prop": "book"
+    },
+    "ma": {
+     "x": 0.8,
+     "s": 0.85,
+     "expr": "smile"
+    },
+    "baba": {
+     "x": 0.58,
+     "s": 0.9,
+     "expr": "soft",
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baby taped Grandpa's two clues into her notebook. Then she wrote a new one.",
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "For Baba. A treasure hunt. Clue 1: find the last word of the oldest book.",
+     "tts": "For Baba. A treasure hunt. Clue one: find the last word of the oldest book.",
+     "pause": 0.6,
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "The last word? You know the last hymn is the one about moving together, speaking together...",
+     "set": {
+      "baba": {
+       "expr": "smug"
+      }
+     },
+     "tts": "[curious]The last word? [mystery]You know the last hymn is the one about moving together, speaking together..."
+    },
+    {
+     "who": "ma",
+     "say": "Book 10, Hymn 191. Let your intentions be one. Let your hearts be one.",
+     "tts": "[mystery]Book ten, hymn one ninety one. [warm]Let your intentions be one. Let your hearts be one.",
+     "set": {
+      "ma": {
+       "expr": "soft"
+      }
+     },
+     "sfx": "gong"
+    },
+    {
+     "who": "baby",
+     "say": "MA! BABA! Shh. No spoilers.",
+     "tts": "[excited]Ma! Baba! [whisper]Shh. [neutral]No spoilers.",
+     "set": {
+      "baby": {
+       "expr": "wail"
+      }
+     },
+     "hop": true,
+     "sfx": "boing"
+    },
+    {
+     "who": "baby",
+     "say": "Season 2.",
+     "tts": "Season two.",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "sfx": "powerup",
+     "pause": 1.4,
+     "mood": "neutral"
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verses",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "RV 1.1.1",
+   "refl": "Rig Veda · Mandala 1 · Sukta 1 · Rik 1 (the first verse)",
+   "dur": 13,
+   "deva": "अग्निमीळे पुरोहितं\nयज्ञस्य देवमृत्विजम्",
+   "iast": "agnim īḷe purohitaṃ\nyajñasya devam ṛtvijam",
+   "meaning": "I praise Agni, the one placed in front, the god of the sacred ritual, the priest,"
+  },
+  {
+   "ref": "RV 1.1.1",
+   "refl": "Rig Veda · Mandala 1 · Sukta 1 · Rik 1 (last line)",
+   "dur": 10,
+   "deva": "होतारं रत्नधातमम्",
+   "iast": "hotāraṃ ratnadhātamam",
+   "meaning": "who calls the gods, the greatest giver of treasures."
+  },
+  {
+   "ref": "RV 1.1.8",
+   "refl": "Rig Veda · Mandala 1 · Sukta 1 · Rik 8 (Ma's clue)",
+   "dur": 13,
+   "deva": "राजन्तमध्वराणां गोपामृतस्य दीदिविम्\nवर्धमानं स्वे दमे",
+   "iast": "rājantam adhvarāṇāṃ gopām ṛtasya dīdivim\nvardhamānaṃ sve dame",
+   "meaning": "Ruling over the sacred rites, shining guardian of the cosmic order, growing bright in his own home."
+  },
+  {
+   "ref": "RV 1.1.9",
+   "refl": "Rig Veda · Mandala 1 · Sukta 1 · Rik 9 (Grandpa's treasure)",
+   "dur": 13,
+   "deva": "स नः पितेव सूनवेऽग्ने सूपायनो भव\nसचस्वा नः स्वस्तये",
+   "iast": "sa naḥ piteva sūnave 'gne sūpāyano bhava\nsacasvā naḥ svastaye",
+   "meaning": "O Agni, be easy to approach for us, as a father is to his son. Stay with us, for our good."
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "The Rig Veda begins with fire,",
+    "and its first hymn ends with a father: be easy to come to."
+   ],
+   "dur": 7
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Family treasure hunt: make a three-clue hunt for someone at home.",
+    "Find the firsts: what is the first word of your favourite book?",
+    "Ask an elder: what would they hide as a treasure for you?"
+   ],
+   "dur": 12
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "End of Season 1",
+   "sub": "Next: Season 2, The Origin Files",
+   "dur": 6,
+   "music": "fun"
+  }
+ ]
+}

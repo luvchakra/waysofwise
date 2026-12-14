@@ -1,0 +1,269 @@
+{
+ "id": "ep06-hi",
+ "episode": "ep06",
+ "lang": "hi",
+ "language_code": "hi-IN",
+ "model": "bulbul:v3",
+ "note": "Lines and start times follow captions/hi/ep06.vtt.",
+ "cast": {
+  "N": [
+   "priya"
+  ],
+  "T": [
+   "kavya"
+  ],
+  "W": [
+   "anand"
+  ],
+  "K": [
+   "suhani"
+  ]
+ },
+ "role_pitch": {
+  "T": 0.3,
+  "W": -0.3,
+  "K": 0.35
+ },
+ "lines": [
+  {
+   "n": 0,
+   "at": 7.0,
+   "role": "N",
+   "text": "गली के बहुत ऊपर, पुराने सिनेमा की छत पर, पानी की एक ज़ंग लगी टंकी खड़ी थी। कबूतर कहते थे, वहाँ से नदी चमकती दिखती है।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 1,
+   "at": 16.75,
+   "role": "T",
+   "text": "एक दिन मैं उस पर चढ़ूँगा। जल्दी ही, एक दिन।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 2,
+   "at": 21.5,
+   "role": "N",
+   "text": "पर हर सुबह, टाइगर ऊपर देखता, आह भरता, और फिर से नीले ड्रम पर लेट जाता।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 3,
+   "at": 27.5,
+   "role": "T",
+   "text": "मैं तब जाऊँगा, जब मैं तैयार महसूस करूँगा। जब मुझमें ताक़त लगेगी। कुछ सुबह तो लगती भी है! फिर मैं नाश्ता कर लेता हूँ, और वो एहसास चला जाता है।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 4,
+   "at": 37.75,
+   "role": "N",
+   "text": "व्हिस्कर एक चींटी को देख रहा था, जो अपने से दस गुना बड़ा चावल का दाना खींच रही थी। वो चींटी किसी एहसास का इंतज़ार करती नहीं लग रही थी।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 5,
+   "at": 46.25,
+   "role": "W",
+   "text": "टंकी कहाँ है?",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 6,
+   "at": 49.25,
+   "role": "T",
+   "text": "वहाँ ऊपर। सिनेमा पर।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 7,
+   "at": 52.5,
+   "role": "W",
+   "text": "और पहला क़दम कहाँ है?",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 8,
+   "at": 58.0,
+   "role": "W",
+   "text": "तो बस उसी एक क़दम के बारे में सोचो।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 9,
+   "at": 64.25,
+   "role": "T",
+   "text": "ठीक है। अब?",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 10,
+   "at": 66.5,
+   "role": "W",
+   "text": "अब, फिर से एक पहला क़दम है।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 11,
+   "at": 70.75,
+   "role": "N",
+   "text": "टोकरी से दर्ज़ी की खिड़की की चौखट तक। चौखट से टीन के छज्जे तक। छज्जे से एक कगार तक, जहाँ दीवार पर पाइप ऊपर जाते थे।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 12,
+   "at": 80.0,
+   "role": "T",
+   "text": "मुझसे नहीं होगा। अभी भी बहुत दूर है।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 13,
+   "at": 86.75,
+   "role": "W",
+   "text": "टंकी को मत देखो। अपने पंजों को देखो। वो अगली बार कहाँ जा सकते हैं?",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 14,
+   "at": 94.0,
+   "role": "N",
+   "text": "टाइगर तैयार महसूस नहीं कर रहा था। उसमें ताक़त भी महसूस नहीं हो रही थी। टाइगर ने बस एक पंजा कुंडे पर रखा। और फिर अगला।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 15,
+   "at": 102.75,
+   "role": "N",
+   "text": "पाइप। कगार। छत। एक दरार, कूद गया। एक रेलिंग, चढ़ गया। हमेशा बस एक और छोटा-सा क़दम बाक़ी होता।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 16,
+   "at": 111.25,
+   "role": "N",
+   "text": "और फिर, चढ़ने को कुछ नहीं बचा।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 17,
+   "at": 116.25,
+   "role": "N",
+   "text": "पूरा शहर नीचे फैला था। और बहुत दूर, नदी चाँदी के रिबन जैसी चमक रही थी।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 18,
+   "at": 123.75,
+   "role": "T",
+   "text": "व्हिस्कर! मैंने नदी देखी! मुझे तैयार भी महसूस नहीं हुआ था! मैं बस चलता रहा!",
+   "pace": 1.15,
+   "pitch": 0.0,
+   "temperature": 0.9,
+   "mood": "young, eager"
+  },
+  {
+   "n": 19,
+   "at": 130.25,
+   "role": "W",
+   "text": "जोश एक मेहमान है। अपनी मर्ज़ी से आता है, अपनी मर्ज़ी से जाता है। पर क़दम हमेशा तुम्हारे पैरों के पास इंतज़ार करता है।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 20,
+   "at": 140.5,
+   "role": "N",
+   "text": "अगली सुबह, मिठू नाम का एक छोटा बिलौटा टाइगर को ताक रहा था।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 21,
+   "at": 145.0,
+   "role": "K",
+   "text": "सच में तुम सिनेमा पर चढ़े थे? कैसे? वो तो कितना ऊँचा है!",
+   "pace": 1.0,
+   "pitch": 0.0,
+   "temperature": 0.7,
+   "mood": "natural"
+  },
+  {
+   "n": 22,
+   "at": 150.0,
+   "role": "T",
+   "text": "वहाँ से शुरू करो।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 23,
+   "at": 153.0,
+   "role": "N",
+   "text": "अगला क़दम हमेशा तुम्हारे पैरों के पास इंतज़ार कर रहा होता है।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  }
+ ]
+}

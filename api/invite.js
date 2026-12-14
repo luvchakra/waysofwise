@@ -13,31 +13,41 @@ const mail = require('../lib/mail.js');
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-function emailHtml(link, email){
+/* how long the free Pilot access lasts, said in the invite: "free for 30 days, until 12 January 2027" */
+function accessText(days){
+  if (!days) return 'free, with no end date';
+  const until = new Date(Date.now() + days * 864e5).toLocaleDateString('en-IN', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata'});
+  return `free for ${days} days, until ${until}`;
+}
+
+function emailHtml(link, email, access){
   return `<!DOCTYPE html><html><body style="margin:0;background:#fff7ec;font-family:Arial,Helvetica,sans-serif;color:#2b1a2e">
 <div style="max-width:520px;margin:0 auto;padding:28px 20px">
  <div style="background:#2a1b2e;border-radius:24px;padding:28px 24px;color:#f6eadb">
   <img src="https://waysofwise.com/img/logo/mark-192.png" width="72" height="72" alt="The Ways of the Wise" style="display:block;width:72px;height:72px;border:0">
-  <h1 style="margin:12px 0 6px;font-size:28px;line-height:1.15;color:#ffd166">You're invited to be a Pilot!</h1>
+  <h1 style="margin:12px 0 6px;font-size:28px;line-height:1.15;color:#ffd166">You're invited to be a Pilot</h1>
   <p style="margin:0 0 14px;font-size:16px;line-height:1.5">The Ways of the Wise is a home for short animated stories with big little lessons. As a Pilot, every video and every audio story in every series is open for you to try.</p>
-  <p style="margin:0 0 20px;font-size:16px;line-height:1.5">Sign in with <b>${esc(email)}</b> and everything unlocks by itself.</p>
+  <p style="margin:0 0 14px;font-size:16px;line-height:1.5">Your Pilot access is <b>${esc(access)}</b>.</p>
+  <p style="margin:0 0 20px;font-size:16px;line-height:1.5">Sign in with <b>${esc(email)}</b> to start.</p>
   <a href="${esc(link)}" style="display:inline-block;background:#ffd166;color:#3a2400;text-decoration:none;font-weight:bold;font-size:18px;padding:14px 26px;border-radius:999px">Start watching</a>
  </div>
  <p style="margin:16px 4px 0;font-size:13px;color:#7a6a78">You got this because the team at The Ways of the Wise invited this address. Not expecting it? You can ignore this email.</p>
+ <!--wotw-footer-->
+ <p style="margin:22px 4px 0;font-size:13px;line-height:1.5;color:#7a6a78">The Ways of the Wise: old wisdom, told as short animated stories for kids and families.<br><a href="https://waysofwise.com" style="color:#c2410c;text-decoration:none">waysofwise.com</a></p>
 </div></body></html>`;
 }
 
-async function viaSmtp(to, link){
-  await mail.send({to, subject: "You're invited to be a Pilot of The Ways of the Wise", html: emailHtml(link, to),
-    text: `You're invited to be a Pilot of The Ways of the Wise! Every video and audio story is open for you. Sign in with ${to} here: ${link}`});
+async function viaSmtp(to, link, access){
+  await mail.send({to, subject: "Your invitation to The Ways of the Wise", html: emailHtml(link, to, access),
+    text: `You're invited to be a Pilot of The Ways of the Wise. Every video and audio story is open for you, ${access}. Sign in with ${to} here: ${link}`});
 }
 
-async function viaEdge(token, to, link){
+async function viaEdge(token, to, link, access){
   const c = new AbortController(), t = setTimeout(() => c.abort(), 25000);
   try {
     const r = await fetch(`${SB_URL}/functions/v1/send-email`, {method: 'POST', signal: c.signal,
       headers: {Authorization: `Bearer ${token}`, apikey: SB_KEY, 'Content-Type': 'application/json'},
-      body: JSON.stringify({kind: 'invite', to, link})});
+      body: JSON.stringify({kind: 'invite', to, link, access})});
     const j = await r.json().catch(() => ({}));
     return r.status === 404 ? {sent: false, code: 'not_configured'} : j;
   } catch(e){ return {sent: false, error: 'the email service did not answer'}; }
@@ -75,10 +85,10 @@ module.exports = async (req, res) => {
   const out = {invite, link, email: {sent: false, via: null}};
   if (b.send){
     try {
-      if (mail.ready()){ await viaSmtp(email, link); out.email = {sent: true, via: 'smtp'}; }
+      if (mail.ready()){ await viaSmtp(email, link, accessText(days)); out.email = {sent: true, via: 'smtp'}; }
       else {
         // the mailbox saved on the admin page (Email settings), sent by the send-email Edge Function
-        const r = await viaEdge(token, email, link);
+        const r = await viaEdge(token, email, link, accessText(days));
         if (r.sent) out.email = {sent: true, via: 'admin-smtp'};
         else if (r.code === 'not_configured'){ await viaSupabase(email, origin); out.email = {sent: true, via: 'supabase'}; }
         else out.email = {sent: false, via: 'admin-smtp', error: r.error || 'email not sent'};

@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your library · The Ways of the Wise</title>
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="site.css">
 <style>
 /* VOICE: the same dusk storybook as the feeds, laid out like a video app's "You" page
@@ -42,6 +41,8 @@ h3{font:600 14px Inter,sans-serif;color:var(--mute);margin:18px 0 10px;text-tran
 .x{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(20,10,18,.75);color:#fff;cursor:pointer;font-size:15px;line-height:1}
 .x:focus-visible{outline:3px solid #fff}
 .empty{color:var(--mute);font-size:15px}
+.note{color:var(--mute);font-size:13.5px;margin:-4px 0 12px;max-width:720px}
+.th .st{position:absolute;left:6px;top:8px;color:#fff;font-weight:700;background:rgba(47,107,69,.92);font-size:12px;padding:1px 7px;border-radius:5px}.th .st.w{background:rgba(160,90,20,.92)}
 .plist{display:grid;gap:10px}.plist div{background:var(--card);border-radius:12px;padding:12px 14px}
 .plist small{color:var(--mute)}
 .toast{position:fixed;z-index:9;left:50%;bottom:24px;transform:translateX(-50%);background:var(--card);padding:8px 14px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
@@ -52,7 +53,10 @@ h3{font:600 14px Inter,sans-serif;color:var(--mute);margin:18px 0 10px;text-tran
 <script src="gate.js" data-guard></script>
 <script src="auth.js"></script>
 <script src="progress.js"></script>
+<script src="offline.js"></script>
 <link rel="manifest" href="/manifest.webmanifest">
+<script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e});</script>
+
 <meta name="theme-color" content="#1a1020">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/img/app/apple-180.png">
@@ -61,18 +65,20 @@ h3{font:600 14px Inter,sans-serif;color:var(--mute);margin:18px 0 10px;text-tran
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ways of Wise">
 <script src="install.js" defer></script>
+<link rel="stylesheet" href="/loader.css">
 </head>
 <body>
-<header class="appbar"><a class="brand" href="/" aria-label="The Ways of the Wise, home"><img src="/img/logo/mark.svg" alt="" width="30" height="30"><span>The Ways of the Wise</span></a><nav class="toplinks" aria-label="Site"><a href="/">Home</a><a href="/whisker">Whisker</a><a href="/vedas">Vedas</a><a href="/science">Science</a><a href="/library" aria-current="page">Library</a></nav><a class="icon" href="/account" aria-label="Account"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a></header>
+<header class="appbar"><a class="brand" href="/" aria-label="The Ways of the Wise, home"><img src="/img/logo/mark.svg" alt="" width="30" height="30"><span>The Ways of the Wise</span></a><nav class="toplinks" aria-label="Site"><a href="/">Home</a><a href="/whisker">Whisker</a><a href="/vedas">Vedas</a><a href="/superstitions">Superstitions</a><a href="/library" aria-current="page">Library</a></nav><a class="icon" href="/account" aria-label="Account"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a></header>
 <main>
  <h1>Your library</h1>
  <p class="who" id="who"></p>
  <div class="cta" id="cta" hidden><p>Sign in to keep your history, resume points and shared episodes on every phone and computer.</p><a class="btn" href="/account">Sign in</a></div>
+ <section id="s-off" hidden><h2>Watch offline <small id="offn"></small></h2><p class="note">Saved inside this app on this device only, never as a file in your phone's storage or gallery. They play with no internet, for example on a trip. Save one with the <b>Watch offline</b> button in the player. Open the app online once every few weeks to keep them; signing out removes them.</p><p class="note" id="offo" hidden></p><div class="row" id="off"></div></section>
  <section id="s-cont" hidden><h2>Continue watching</h2><div class="row" id="cont"></div></section>
  <section id="s-shared" hidden><h2>Shared with you</h2><div class="row" id="shared"></div></section>
- <section id="s-hist"><h2>History <small id="hn"></small><button class="btn ghost" id="clear" hidden>Clear all history</button></h2><div id="hist"><p class="empty">Loading…</p></div></section>
+ <section id="s-hist"><h2>History <small id="hn"></small><button class="btn ghost" id="clear" hidden>Clear all history</button></h2><div id="hist"><div class="wl sm" role="status" aria-label="Loading"><img src="/img/logo/mark.svg" alt="" width="60" height="60"></div></div></section>
  <section id="s-mine" hidden><h2>Your shares <small>episodes you passed on</small></h2><div class="row" id="mine"></div></section>
- <section id="s-buy"><h2>Purchases</h2><div id="buy"><p class="empty">Loading…</p></div></section>
+ <section id="s-buy"><h2>Purchases</h2><div id="buy"><div class="wl sm" role="status" aria-label="Loading"><img src="/img/logo/mark.svg" alt="" width="60" height="60"></div></div></section>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <script>
@@ -87,7 +93,7 @@ async function catalog(){
  const get = f => fetch(f).then(r => r.json()).catch(() => []);
  const [w, s, v] = await Promise.all([get('episodes.json'), get('science.json'), get('vedas.json')]), M = {};
  for (const e of w) if (e && e.video) M[e.id] = {...e, show: 'Whisker', url: `/season?s=${Math.ceil(e.n / 12)}#${e.id}`};
- for (const e of s) if (e && e.video) M[e.id] = {...e, show: 'Science', url: C.SCIENCE_ON_SITE ? `/season?s=${e.season || 1}&series=science#${e.id}` : e.artifact};
+ for (const e of s) if (e && e.video) M[e.id] = {...e, show: 'Superstitions', url: C.SCIENCE_ON_SITE ? `/season?s=${e.season || 1}&series=superstitions#${e.id}` : e.artifact};
  for (const e of v) if (e && e.video) M[e.id] = {...e, show: 'Vedas', url: C.VEDAS_ON_SITE ? `/season?s=${e.season || 1}&series=vedas#${e.id}` : e.artifact};
  return M;
 }
@@ -134,7 +140,44 @@ function paint(lib){
    + (buys.length ? '<div class="plist">' + buys.map(b => `<div><b>${esc(b.title || b.item)}</b><br><small>${esc(b.kind)} · ${b.source === 'gift' ? 'a gift' : 'bought'} ${new Date(b.at).toLocaleDateString()}${b.until ? ' · until ' + new Date(b.until).toLocaleDateString() : ''}</small></div>`).join('') + '</div>'
      : a.is_member ? '' : '<p class="empty">Nothing bought yet. Free episodes play for everyone; memberships open soon.</p>');
 }
+/* ---------- watch offline (offline.js) ---------- */
+const OFF = window.WOTW_OFFLINE, mb = n => n ? (n / 1048576).toFixed(n > 1e8 ? 0 : 1) + ' MB' : '';
+async function paintOff(){
+ if (!OFF || !P.signedIn()) return;
+ let L = []; try { L = await OFF.list(); } catch(e){}
+ $('s-off').hidden = false;
+ const st = await OFF.state().catch(() => ({max: OFF.max(), used: L.length, elsewhere: 0}));
+ $('offn').textContent = `${st.used} of ${st.max} in use` + (st.elsewhere ? '' : ' on this device');
+ $('offo').hidden = !st.elsewhere;
+ $('offo').innerHTML = st.elsewhere ? `${st.elsewhere} of them ${st.elsewhere === 1 ? 'is' : 'are'} kept on your other phones or computers. Lost one, or reset it? <button class="btn ghost" id="offfree" type="button" style="font-size:13px;padding:5px 12px">Free those places</button>` : '';
+ $('off').innerHTML = L.length ? L.map(m => {
+  // progress = pieces saved of pieces in the episode (mp4 pieces or HLS pieces: both counted in m.parts)
+  // going: saving from this page (RES), or the browser carries on in the background (m.bgLive, progress in BGP)
+  const pct = Math.min(99, Math.round(m.parts ? m.done / m.parts * 100 : 0)), going = RES[m.k] != null || m.saving, now = RES[m.k] ?? BGP[m.k] ?? m.pct ?? pct / 100;
+  const st = m.ready ? (m.stale ? '<span class="st w">Go online once</span>' : '<span class="st">Offline</span>')
+   : `<span class="st w">${going ? `Saving ${Math.round(now * 100)}%` : `Paused at ${pct}%`}</span>`;
+  const sub = (m.lang && m.lang !== 'en' ? 'हिंदी · ' : '') + (m.ready ? mb(m.size) : m.bgLive ? 'saving in the background: you can close the app' : going ? 'saving… keep this page open' : 'not finished: tap to finish saving (cleared after 2 hours)');
+  return `<div class="card"><a href="${esc(m.page || '#')}"${m.ready ? '' : ` data-offgo="${esc(m.k)}"`}><span class="th"><img src="/${esc(String(m.poster || '').replace(/^\//, ''))}" alt="" loading="lazy">${st}<em>${esc(m.len || '')}</em></span><b>${esc(m.title)}</b><small>${esc(sub)}</small></a><button class="x" data-offrm="${esc(m.id)}" data-lang="${esc(m.lang)}" aria-label="Remove ${esc(m.title)} from offline">&#10005;</button></div>`;
+ }).join('') : '<p class="empty">Nothing saved yet. Open an episode and tap <b>Watch offline</b> on the right.</p>';
+}
+if (OFF) OFF.onChange(paintOff);
+/* progress of a save the browser carries on in the background (started on an episode page, or before the app was closed) */
+const BGP = {}; let bgT = 0;
+if (OFF && OFF.onProgress) OFF.onProgress((k, f) => { BGP[k] = f; if (Date.now() - bgT > 700){ bgT = Date.now(); paintOff(); } });
+/* a half-saved episode (the page was closed, or the internet dropped): finish it right here, from where it stopped */
+const RES = {};
+async function resume(k){
+ if (RES[k] != null) return;
+ const m = (await OFF.list()).find(x => x.k === k); if (!m) return;
+ if (navigator.onLine === false){ toast('Connect to the internet to finish saving.'); return; }
+ RES[k] = m.parts ? m.done / m.parts : 0; paintOff();
+ let t = 0;
+ try { await OFF.save({id: m.id, title: m.title, poster: m.poster, len: m.len}, {lang: m.lang, series: m.series, page: m.page, onProgress: f => { RES[k] = f; if (Date.now() - t > 700){ t = Date.now(); paintOff(); } }}); toast(`Saved. "${m.title}" now plays with no internet.`); }
+ catch(e){ if (!e || e.name !== 'AbortError') toast(e && e.message && !/^(link|piece|playlist) \d/.test(e.message) ? e.message : 'Could not finish saving. Try again.'); }
+ delete RES[k]; paintOff();
+}
 async function load(){
+ paintOff();
  CAT = await catalog();
  signed = P.signedIn();
  $('cta').hidden = signed;
@@ -145,13 +188,20 @@ async function load(){
   const lib = await P.rpc('my_library');
   const a = lib && lib.account || {};
   $('who').textContent = a.email ? 'Signed in as ' + (a.display_name || a.email) : '';
+  const s = window.WOTW.session && window.WOTW.session(), av = s && s.user && window.WOTW.avatarSrc((s.user.user_metadata || {}).avatar);
+  if (av && a.email) $('who').insertAdjacentHTML('afterbegin', `<img src="${av}" alt="" width="28" height="28" style="width:28px;height:28px;border-radius:50%;vertical-align:middle;margin-right:8px;display:inline-block">`);
   paint(lib);
  } catch(e){
   if (e.status === 401){ signed = false; $('cta').hidden = false; $('who').textContent = 'On this browser only.'; paint(null); }
-  else { $('who').textContent = 'Showing this browser only for now (could not reach your account).'; }
+  else { $('who').textContent = navigator.onLine === false ? 'You are offline. Episodes saved for offline still play.' : 'Showing this browser only for now (could not reach your account).'; }
  }
 }
 document.addEventListener('click', async ev => {
+ if (ev.target.closest('#offfree')){ try { await OFF.releaseOthers(); toast('Done. Those copies are removed when the other devices next go online.'); } catch(e){ toast('Could not do that just now. Check your internet.'); } return; }
+ const g = ev.target.closest('[data-offgo]');
+ if (g){ ev.preventDefault(); return resume(g.dataset.offgo); }
+ const o = ev.target.closest('[data-offrm]');
+ if (o){ await OFF.remove(o.dataset.offrm, o.dataset.lang); toast('Removed from offline.'); return; }
  const b = ev.target.closest('[data-rm]');
  if (b){ const id = b.dataset.rm; P.remove(id); HIST = HIST.filter(x => x.id !== id); b.closest('.card').remove(); toast('Removed from history.');
   if (signed) P.rpc('hide_history', {episode: id}).catch(() => {}); return; }
@@ -163,6 +213,6 @@ document.addEventListener('click', async ev => {
 load();
 }
 </script>
-<nav class="tabbar" aria-label="Site"><a href="/"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="/whisker"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l4 4h8l4-4v9a8 7 0 01-16 0z"/><circle cx="9" cy="12.5" r="1" fill="currentColor"/><circle cx="15" cy="12.5" r="1" fill="currentColor"/></svg><span>Whisker</span></a><a href="/vedas"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1 6.5-1 9 1 2.5-2 6-2 9-1v13c-3-1-6.5-1-9 1-2.5-2-6-2-9-1z"/><path d="M12 6.5v13"/></svg><span>Vedas</span></a><a href="/science"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.4 9.3A1.8 1.8 0 006.2 21h11.6a1.8 1.8 0 001.6-2.7L14 9V3"/><path d="M7.5 15h9"/></svg><span>Science</span></a><a href="/library" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M20 7v10"/><path d="M8 9.5l4.5 2.5L8 14.5z" fill="currentColor"/></svg><span>Library</span></a></nav>
+<nav class="tabbar" aria-label="Site"><a href="/"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="/whisker"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l4 4h8l4-4v9a8 7 0 01-16 0z"/><circle cx="9" cy="12.5" r="1" fill="currentColor"/><circle cx="15" cy="12.5" r="1" fill="currentColor"/></svg><span>Whisker</span></a><a href="/vedas"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1 6.5-1 9 1 2.5-2 6-2 9-1v13c-3-1-6.5-1-9 1-2.5-2-6-2-9-1z"/><path d="M12 6.5v13"/></svg><span>Vedas</span></a><a href="/superstitions"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.4 9.3A1.8 1.8 0 006.2 21h11.6a1.8 1.8 0 001.6-2.7L14 9V3"/><path d="M7.5 15h9"/></svg><span>Superstitions</span></a><a href="/library" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M20 7v10"/><path d="M8 9.5l4.5 2.5L8 14.5z" fill="currentColor"/></svg><span>Library</span></a></nav>
 </body>
 </html>

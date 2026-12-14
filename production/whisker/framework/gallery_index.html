@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whisker &amp; Tiger reels</title>
+<meta name="claude:search" content="A video gallery of short animated reels about Whisker, a calm alley cat, and Tiger, a young cat who learns from him. Click an episode to play it in a large vertical player, like a YouTube or Instagram reel page, with a full screen button. Warm dusk colours with a painted alley feel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Kalam:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, gentle, storybook — a little cinema for one alley
+   IDEA: a neighbourhood film screening at dusk, the reel projected on a wall
+   PICTURE: the vertical reel itself, large, in a lit frame on a dusk wall
+   COLOUR and TYPE: dusk plum ground, saffron accent, turquoise support; Yatra One titles, Kalam lines, Inter body
+   LAYOUT: player first and large, episode shelf as a sideways scroller below */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f6e3cf,#1d1420);--bg2:light-dark(#efd3b6,#2a1d2c);
+ --ink:light-dark(#2b1a1e,#f6eadb);--mute:light-dark(#6e5052,#c7b3a8);
+ --acc:#f29a2e;--sup:light-dark(#2f7f80,#6fbdb5);--card:light-dark(#fff6ec,#2f2232)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.sky{background:linear-gradient(180deg,light-dark(#f2b07c,#3a2440) 0%,var(--bg) 70%)}
+header{padding:28px max(5vw,16px) 8px;max-width:1240px;margin:auto}
+h1{font:400 clamp(34px,6vw,52px)/1.05 'Yatra One',serif;margin:0;text-wrap:balance}
+.sub{font:400 19px/1.4 Kalam,cursive;color:var(--mute);margin:6px 0 0}
+.stage{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:clamp(20px,4vw,48px);
+ align-items:start;max-width:1240px;margin:auto;padding:20px max(5vw,16px) 28px}
+.screen{position:relative;width:min(420px,86vw);aspect-ratio:9/16;border-radius:18px;overflow:hidden;
+ background:#000;box-shadow:0 0 0 6px light-dark(#fff3e2,#3a2a3c),0 30px 60px -20px rgba(40,10,30,.55),0 0 90px -10px rgba(242,154,46,.45)}
+.screen video{width:100%;height:100%;display:block;object-fit:cover;background:#000}
+.play{position:absolute;inset:0;border:0;padding:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+.play img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.play::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(20,8,16,.75))}
+.btn{position:relative;z-index:1;width:84px;height:84px;border-radius:50%;background:var(--acc);display:grid;place-items:center;
+ box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .2s}
+.play:hover .btn,.play:focus-visible .btn{transform:scale(1.08)}
+.play:focus-visible{outline:4px solid var(--acc);outline-offset:-4px}
+.btn svg{margin-left:6px}
+.cap{position:absolute;z-index:1;left:18px;right:18px;bottom:18px;color:#fff;text-align:left}
+.cap b{display:block;font:400 26px/1.1 'Yatra One',serif}
+.cap span{font-size:14px;opacity:.85}
+.info h2{font:400 clamp(28px,4vw,40px)/1.1 'Yatra One',serif;margin:6px 0 10px;text-wrap:balance}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.meta span{background:var(--card);border-radius:99px;padding:4px 12px;font-size:14px;color:var(--mute);white-space:nowrap}
+.info p{max-width:60ch;margin:0 0 14px}
+.nug{font:700 22px/1.35 Kalam,cursive;color:var(--sup);border-left:3px solid var(--acc);padding:4px 0 4px 14px;margin:18px 0}
+.shelf{max-width:1240px;margin:auto;padding:8px max(5vw,16px) 48px}
+.shelf h3{font:600 18px/1.2 Inter,sans-serif;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center}
+.nav{display:flex;gap:8px}
+.nav button{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.nav button:focus-visible{outline:3px solid var(--acc)}
+.row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.fs{position:absolute;z-index:3;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;
+ background:rgba(20,10,16,.6);color:#fff;display:grid;place-items:center}
+.fs:hover,.fs:focus-visible{background:var(--acc);color:#2b1a1e;outline:none}
+.theater{position:fixed!important;inset:0;width:100vw!important;height:100vh;aspect-ratio:auto;border-radius:0;z-index:50;
+ background:#000;box-shadow:none;display:grid;place-items:center}
+.theater video,.theater .play{width:auto!important;height:100vh!important;max-width:100vw;aspect-ratio:9/16;object-fit:contain}
+.screen:fullscreen{width:100vw;height:100vh;border-radius:0;display:grid;place-items:center;background:#000}
+.screen:fullscreen video{width:auto;height:100vh;aspect-ratio:9/16;object-fit:contain}
+body.lock{overflow:hidden}
+.dl{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:99px;border:0;cursor:pointer;
+ background:var(--acc);color:#2b1a1e;font:600 15px Inter,sans-serif;white-space:nowrap}
+.dl:focus-visible{outline:3px solid var(--sup);outline-offset:2px}
+.dl[disabled]{opacity:.7;cursor:progress}
+.dl.small{min-height:36px;padding:0 12px;font-size:13px;margin-top:6px;background:var(--card);color:var(--ink)}
+.dl.small:hover{background:var(--acc);color:#2b1a1e}
+.nodl .dl{display:none}
+.dlnote{font-size:13px;color:var(--mute);margin:6px 0 0;min-height:1.2em}
+.epw{flex:none;width:170px;scroll-snap-align:start}
+.ep{flex:none;width:170px;scroll-snap-align:start;border:0;padding:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.ep .th{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:var(--bg2)}
+.ep img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.ep:hover img{transform:scale(1.04)}
+.ep .th em{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.7);color:#fff;font-style:normal;font-size:13px;padding:2px 7px;border-radius:6px}
+.ep[aria-current=true] .th{box-shadow:0 0 0 3px var(--acc)}
+.ep b{display:block;font-size:15px;margin-top:8px;line-height:1.3}
+.ep small{color:var(--mute);font-size:13px}
+.soon .th{display:grid;place-items:center;border:2px dashed light-dark(#d8b89a,#4a3a4c);background:transparent;color:var(--mute);font:400 18px Kalam,cursive;text-align:center;padding:12px}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr);justify-items:center}.info{width:100%}}
+@media(prefers-reduced-motion:reduce){.btn,.ep img{transition:none}}
+</style>
+</head>
+<body class="nodl">
+<div class="sky">
+<header>
+ <h1>Whisker &amp; Tiger</h1>
+ <p class="sub">Little stories from one alley, where a calm old cat teaches a young one to follow the flow.</p>
+</header>
+<section class="stage">
+ <div class="screen" id="screen"></div>
+ <div class="info" id="info"></div>
+</section>
+</div>
+<section class="shelf">
+ <h3><span>All episodes</span><span class="nav"><button id="prev" aria-label="Previous episodes">&#8249;</button><button id="next" aria-label="Next episodes">&#8250;</button></span></h3>
+ <div class="row" id="row"></div>
+</section>
+<script>
+{
+const EPS = [
+ {id:'ep01', n:1, title:'Waiting for the Mud to Settle', len:'1:47', video:'ep01.mp4', poster:'ep01.jpg', hd:['ep01_hd_1.mp4','ep01_hd_2.mp4'], hdBytes:50839886,
+  blurb:'Bruno steals the fish head meant for Tiger. Tiger wants to charge in, claws out. Whisker asks him to look into a muddy puddle instead, and to sit until it clears.',
+  nugget:'Muddy water clears when you leave it alone.',
+  source:'Tao Te Ching, chapter 15'},
+ {id:'ep02', n:2, title:'The Emptiness of the Bowl', len:'2:39', video:'ep02.mp4', poster:'ep02.jpg', hd:['ep02_hd_1.mp4','ep02_hd_2.mp4','ep02_hd_3.mp4'], hdBytes:75525588,
+  blurb:'A shy new cat hides behind the broken water cooler. Tiger smothers her with biscuits, tips and toys, and she hides deeper. Whisker shows Tiger an empty steel bowl.',
+  nugget:'Make room, and a friend will fill it.',
+  source:'Tao Te Ching, chapter 11'}
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const screen = document.getElementById('screen'), info = document.getElementById('info'), row = document.getElementById('row');
+let cur = 0;
+function show(i, autoplay){
+ cur = i; const e = EPS[i];
+ if (autoplay){
+  screen.innerHTML = `<video src="${esc(e.video)}" poster="${esc(e.poster)}" controls controlslist="nofullscreen" disablepictureinpicture playsinline preload="auto"></video>`;
+  addFs();
+  const v = screen.querySelector('video');
+  v.play().catch(()=>{});
+  v.addEventListener('ended', () => { if (cur + 1 < EPS.length) show(cur + 1, true); });
+ } else {
+  screen.innerHTML = `<button class="play" aria-label="Play ${esc(e.title)}"><img src="${esc(e.poster)}" alt=""><span class="btn"><svg width="30" height="34" viewBox="0 0 30 34"><path d="M0 0L30 17L0 34Z" fill="#2b1a1e"/></svg></span><span class="cap"><b>${esc(e.title)}</b><span>Episode ${e.n} · ${esc(e.len)}</span></span></button>`;
+  screen.querySelector('.play').addEventListener('click', () => show(i, true));
+  addFs();
+ }
+ info.innerHTML = `<div class="meta"><span>Episode ${e.n}</span><span>${esc(e.len)}</span><span>Vertical reel</span></div>
+  <h2>${esc(e.title)}</h2><p>${esc(e.blurb)}</p>
+  <p class="nug">${esc(e.nugget)}</p><p style="color:var(--mute);font-size:14px">Inspired by the ${esc(e.source)}.</p>
+  <button class="dl" data-k="${i}">${DL_ICON}<span>Download ${e.hd ? 'full HD' : ''} video</span></button><p class="dlnote" id="note${i}"></p>`;
+ row.querySelectorAll('.ep').forEach((b, k) => b.setAttribute('aria-current', k === i ? 'true' : 'false'));
+}
+const DL_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+let DL = null;
+(async () => { try { DL = await window.claude?.use?.('downloads'); } catch(e){ DL = null; } if (DL) document.body.classList.remove('nodl'); })();
+info.addEventListener('click', ev => { const d = ev.target.closest('.dl'); if (d) download(+d.dataset.k, d); });
+const busy = new Set();
+async function download(k, btn){
+ const e = EPS[k]; if (!e || !DL || busy.has(k)) return;
+ const label = btn.querySelector('span'), old = label.textContent, note = document.getElementById('note' + k);
+ const say = t => { if (note && cur === k) note.textContent = t; };
+ busy.add(k); btn.disabled = true;
+ try {
+  const parts = e.hd && e.hd.length ? e.hd : [e.video];
+  const sizes = e.hdBytes || 0; let got = 0; const blobs = [];
+  for (const p of parts){
+   const r = await fetch(p); if (!r.ok) throw {code:'fetch'};
+   const reader = r.body.getReader(); const chunks = [];
+   for(;;){ const {done, value} = await reader.read(); if (done) break; chunks.push(value); got += value.length;
+     label.textContent = sizes ? `Preparing ${Math.min(99, Math.round(got / sizes * 100))}%` : `Preparing ${Math.round(got / 1048576)} MB`; }
+   blobs.push(new Blob(chunks));
+  }
+  label.textContent = 'Saving';
+  const name = `Whisker and Tiger ${e.n} - ${e.title}${e.hd ? '' : ' (720p)'}.mp4`;
+  await DL.save({filename: name, data: new Blob(blobs, {type: 'video/mp4'})});
+  say(e.hd ? 'Saved the full HD 1080x1920 file, ready for Instagram.' : 'Saved the 720p gallery copy.');
+ } catch(err){
+  const c = err && err.code;
+  if (c === 'declined') say('Download cancelled.');
+  else if (c === 'rate_limited') say('Another download prompt is open. Try again in a moment.');
+  else if (c === 'host_unavailable') say('This app cannot save files. Open the gallery in a browser on a computer to download.');
+  else if (c === 'fetch') say('Could not load the video file. Reload the page and try again.');
+  else say('Download is not available here right now.');
+ } finally { label.textContent = old; btn.disabled = false; busy.delete(k); }
+}
+const FS_ICON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+const EXIT_ICON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+function isBig(){ return document.fullscreenElement === screen || screen.classList.contains('theater'); }
+function addFs(){
+ const b = document.createElement('button');
+ b.className = 'fs'; b.setAttribute('aria-label', 'Full screen'); b.innerHTML = isBig() ? EXIT_ICON : FS_ICON;
+ b.addEventListener('click', ev => { ev.stopPropagation(); toggleBig(); });
+ screen.appendChild(b);
+}
+function syncIcon(){ const b = screen.querySelector('.fs'); if (b){ b.innerHTML = isBig() ? EXIT_ICON : FS_ICON; b.setAttribute('aria-label', isBig() ? 'Exit full screen' : 'Full screen'); } }
+function theater(on){ screen.classList.toggle('theater', on); document.body.classList.toggle('lock', on); syncIcon(); }
+async function toggleBig(){
+ if (document.fullscreenElement){ try { await document.exitFullscreen(); } catch(e){} syncIcon(); return; }
+ if (screen.classList.contains('theater')){ theater(false); return; }
+ try {
+  if (!screen.requestFullscreen || !document.fullscreenEnabled) throw new Error('blocked');
+  await screen.requestFullscreen();
+ } catch(e){ theater(true); }   // the page's frame may not allow real full screen: fill the whole page instead
+ syncIcon();
+}
+document.addEventListener('fullscreenchange', syncIcon);
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && screen.classList.contains('theater')) theater(false); });
+screen.addEventListener('dblclick', ev => { if (ev.target.tagName === 'VIDEO') toggleBig(); });
+row.innerHTML = EPS.map((e, k) => `<div class="epw"><button class="ep" data-k="${k}"><span class="th"><img src="${esc(e.poster)}" alt="" loading="lazy"><em>${esc(e.len)}</em></span><b>${e.n}. ${esc(e.title)}</b></button><button class="dl small" data-k="${k}" aria-label="Download ${esc(e.title)}">${DL_ICON}<span>Download</span></button></div>`).join('')
+ + `<div class="ep soon" aria-hidden="true"><span class="th">Next story coming soon</span></div>`;
+row.addEventListener('click', ev => { const d = ev.target.closest('.dl'); if (d){ download(+d.dataset.k, d); return; } const b = ev.target.closest('.ep[data-k]'); if (b){ show(+b.dataset.k, true); screen.scrollIntoView({behavior:'smooth', block:'center'}); } });
+const step = d => row.scrollBy({left: d * 186, behavior:'smooth'});
+document.getElementById('prev').onclick = () => step(-1);
+document.getElementById('next').onclick = () => step(1);
+document.addEventListener('keydown', ev => { if (ev.target.tagName === 'VIDEO') return; if (ev.key === 'ArrowLeft') step(-1); if (ev.key === 'ArrowRight') step(1); });
+show(0, false);
+}
+</script>
+</body>
+</html>

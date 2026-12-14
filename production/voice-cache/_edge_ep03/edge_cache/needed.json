@@ -1,0 +1,26 @@
+[
+ {
+  "key": "906ae1b9cb3d6570",
+  "text": "Chah-chah, twenty rupees a week is over a thousand rupees a year!",
+  "voice": "en-US-AnaNeural",
+  "rate": "-6%",
+  "pitch": "-12Hz",
+  "volume": "+0%"
+ },
+ {
+  "key": "13a9f04a3e4a2243",
+  "text": "On lemons that go in the bin.",
+  "voice": "en-US-AnaNeural",
+  "rate": "-16%",
+  "pitch": "-22Hz",
+  "volume": "-15%"
+ },
+ {
+  "key": "80c1f23283c980dc",
+  "text": "Next customer, please!",
+  "voice": "en-US-AnaNeural",
+  "rate": "+6%",
+  "pitch": "+6Hz",
+  "volume": "+6%"
+ }
+]

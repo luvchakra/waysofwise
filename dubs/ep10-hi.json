@@ -1,0 +1,319 @@
+{
+ "id": "ep10-hi",
+ "episode": "ep10",
+ "lang": "hi",
+ "language_code": "hi-IN",
+ "model": "bulbul:v3",
+ "note": "Lines and start times follow captions/hi/ep10.vtt.",
+ "cast": {
+  "N": [
+   "priya"
+  ],
+  "T": [
+   "kavya"
+  ],
+  "W": [
+   "anand"
+  ],
+  "K": [
+   "suhani"
+  ]
+ },
+ "role_pitch": {
+  "T": 0.3,
+  "W": -0.3,
+  "K": 0.35
+ },
+ "lines": [
+  {
+   "n": 0,
+   "at": 6.75,
+   "role": "N",
+   "text": "चाय की दुकान के पीछे, मिट्टी के एक टूटे गमले में, किसी ने आम की गुठली थूक दी थी।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 1,
+   "at": 12.25,
+   "role": "N",
+   "text": "एक सुबह, टाइगर को एक नन्ही हरी कोंपल मिली, सवाल के निशान जैसी मुड़ी हुई।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 2,
+   "at": 18.0,
+   "role": "T",
+   "text": "व्हिस्कर! गमले में कुछ उग रहा है!",
+   "pace": 1.15,
+   "pitch": 0.0,
+   "temperature": 0.9,
+   "mood": "young, eager"
+  },
+  {
+   "n": 3,
+   "at": 21.25,
+   "role": "W",
+   "text": "आम का पेड़।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 4,
+   "at": 23.5,
+   "role": "T",
+   "text": "पेड़? उस पर आम लगेंगे? कब?",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 5,
+   "at": 27.0,
+   "role": "W",
+   "text": "ओह... कभी न कभी।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 6,
+   "at": 30.25,
+   "role": "N",
+   "text": "हर सुबह, टाइगर गमला देखता। दो छोटी पत्तियाँ खुलीं। और फिर, कुछ भी नहीं।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 7,
+   "at": 37.0,
+   "role": "T",
+   "text": "ये रुक गया। ये टूट गया। ये अब बढ़ नहीं रहा।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 8,
+   "at": 42.5,
+   "role": "W",
+   "text": "बढ़ रहा है। बस वहाँ, जहाँ तुम देख नहीं सकते।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 9,
+   "at": 48.25,
+   "role": "N",
+   "text": "पाँचवें दिन, जब व्हिस्कर सो रहा था, टाइगर ने जड़ों के आसपास खोदा, और कोंपल को ऊपर खींचा। बस ज़रा-सा। ताकि वो जल्दी बढ़े।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 10,
+   "at": 58.0,
+   "role": "N",
+   "text": "दोपहर तक, दोनों छोटी पत्तियाँ लटक गई थीं, और पीली पड़ गई थीं।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 11,
+   "at": 63.0,
+   "role": "T",
+   "text": "मैंने इसे मार डाला! मैं तो बस इसकी जल्दी करने में मदद कर रहा था!",
+   "pace": 1.15,
+   "pitch": 0.0,
+   "temperature": 0.9,
+   "mood": "young, eager"
+  },
+  {
+   "n": 12,
+   "at": 67.5,
+   "role": "W",
+   "text": "मिट्टी वापस दबा दो। धीरे से। पानी दो। फिर, सबसे मुश्किल काम करो।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 13,
+   "at": 74.5,
+   "role": "T",
+   "text": "सबसे मुश्किल काम क्या है?",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 14,
+   "at": 77.5,
+   "role": "W",
+   "text": "कुछ नहीं करना।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 15,
+   "at": 80.25,
+   "role": "N",
+   "text": "मेघ टपकते नल से पानी लाई। फिर, उन्होंने उसे अकेला छोड़ दिया।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 16,
+   "at": 86.0,
+   "role": "N",
+   "text": "हर दिन, टाइगर का मन करता खोदने का, देखने का, मदद करने का। हर दिन, टाइगर अपने पंजों पर बैठा रहा।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 17,
+   "at": 93.5,
+   "role": "N",
+   "text": "चौथे दिन, पत्तियाँ उठ गईं।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 18,
+   "at": 97.25,
+   "role": "N",
+   "text": "दसवें दिन, एक नई पत्ती निकली। लाल, और बिलौटे के कान जैसी नरम।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 19,
+   "at": 103.25,
+   "role": "N",
+   "text": "बारिशें आईं और चली गईं।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 20,
+   "at": 106.5,
+   "role": "N",
+   "text": "सर्दी आई और चली गई।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 21,
+   "at": 109.75,
+   "role": "N",
+   "text": "टाइगर थोड़ा बड़ा हो गया। और बिना किसी के खींचे, पेड़ भी।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 22,
+   "at": 117.0,
+   "role": "K",
+   "text": "मैं पूरे हफ़्ते दीवार पर कूदने का अभ्यास करता रहा, और अब भी नहीं कर पाता!",
+   "pace": 1.0,
+   "pitch": 0.0,
+   "temperature": 0.7,
+   "mood": "natural"
+  },
+  {
+   "n": 23,
+   "at": 122.0,
+   "role": "N",
+   "text": "टाइगर कुछ नहीं बोला। टाइगर बस मिठू को चाय की दुकान तक ले गया।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 24,
+   "at": 127.25,
+   "role": "T",
+   "text": "मैंने इसे लगभग मार डाला था, क्योंकि मैं चाहता था कि ये जल्दी करे।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 25,
+   "at": 132.5,
+   "role": "T",
+   "text": "ये पूरे समय बढ़ रहा था। बस नीचे, जहाँ मैं देख नहीं सकता था।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 26,
+   "at": 139.25,
+   "role": "N",
+   "text": "मिठू बहुत देर तक पेड़ को देखता रहा।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 27,
+   "at": 143.75,
+   "role": "N",
+   "text": "फिर वापस गया, और दीवार पर फिर से कूदा।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 28,
+   "at": 148.75,
+   "role": "N",
+   "text": "बढ़ना पहले ज़मीन के नीचे होता है, फिर ऊपर दिखता है।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  }
+ ]
+}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your account · The Ways of the Wise</title>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Yatra+One&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="site.css">
 <style>
 /* Account: the viewer's own, private profile. A bright profile card with an inline name editor,
@@ -28,6 +28,8 @@ input:focus{outline:none;border-color:#ffd166}
 .spin{width:26px;height:26px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#ffd166;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}}
+html.out .tabbar,html.out .toplinks{display:none!important}html.out body{padding-bottom:0}
+.device{margin:-6px 0 14px;font-size:14px;line-height:1.4;opacity:.9;text-align:center}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;margin:0 0 18px;border-radius:99px;background:rgba(0,0,0,.22)}
 .tabs button{min-height:46px;border:0;border-radius:99px;background:transparent;color:#f3e6ff;font:800 17px/1 'Baloo 2',sans-serif;cursor:pointer}
 .tabs button[aria-selected=true]{background:#fff;color:#5b3fd6;box-shadow:0 3px 0 rgba(0,0,0,.18)}
@@ -53,7 +55,22 @@ input:focus{outline:none;border-color:#ffd166}
 .me{position:relative;border-radius:28px;padding:20px 18px 18px;background:linear-gradient(140deg,#f7882f,#ef5d8a 55%,#8e5cf0);box-shadow:0 14px 30px rgba(0,0,0,.35);overflow:hidden;isolation:isolate}
 .me::after{content:'';position:absolute;z-index:-1;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.12)}
 .top{display:flex;gap:14px;align-items:center}
-.av{flex:none;width:78px;height:78px;border-radius:50%;background:#fff;color:#ef5d8a;display:grid;place-items:center;font:800 38px/1 'Baloo 2',sans-serif;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.av{position:relative;flex:none;width:78px;height:78px;padding:0;border:0;border-radius:50%;background:#fff;color:#ef5d8a;display:grid;place-items:center;font:800 38px/1 'Baloo 2',sans-serif;box-shadow:0 6px 14px rgba(0,0,0,.25);cursor:pointer}
+.av img{width:100%;height:100%;border-radius:50%;display:block}
+.av::after{content:'';position:absolute;right:-2px;bottom:-2px;width:28px;height:28px;border-radius:50%;background:#ffd166 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233a2400' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16z'/%3E%3C/svg%3E") center/15px no-repeat;border:3px solid #ef5d8a}
+.pick{margin-top:14px;padding:14px;border-radius:22px;background:rgba(255,255,255,.95);color:#3a1d33}
+.pick .pt{display:block;margin:0 0 10px;font:800 20px/1.1 'Baloo 2',sans-serif;text-align:center}
+.pick .ps{margin:14px 0 8px;font:800 15px/1.2 'Baloo 2',sans-serif;color:#7a4a6e;text-align:left}
+.pick .ps:first-of-type{margin-top:4px}
+.avs{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px;justify-items:center}
+.avs button{width:64px;height:64px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;transition:transform .15s}
+.avs button:hover{transform:scale(1.08)}
+.avs button img{width:64px;height:64px;border-radius:50%;display:block}
+.avs button[aria-pressed=true]{box-shadow:0 0 0 4px #fff,0 0 0 7px #8e5cf0;transform:scale(1.05)}
+.avs .ini span{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#ef5d8a;color:#fff;font:800 30px/1 'Baloo 2',sans-serif}
+.avs button:focus-visible{outline:3px solid #8e5cf0;outline-offset:3px}
+@keyframes pop{50%{transform:scale(1.18)}}.av.pop{animation:pop .35s ease}
+@media(prefers-reduced-motion:reduce){.avs button,.av.pop{transition:none;animation:none}}
 .nm{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .nm b{font:800 clamp(22px,6vw,30px)/1.1 'Baloo 2',sans-serif;color:#fff;word-break:break-word}
 .nm b.ph{opacity:.85;font-style:italic}
@@ -70,12 +87,14 @@ input:focus{outline:none;border-color:#ffd166}
 .badge.free{background:rgba(0,0,0,.25);color:#fff}
 .priv{margin:12px 0 0;font-size:13px;color:#fff3ea;opacity:.9}
 /* stats */
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0 0;padding:0}
-.stats div{--c:#f7882f;border-radius:20px;padding:14px;background:color-mix(in srgb,var(--c) 22%,var(--card));border:2px solid color-mix(in srgb,var(--c) 45%,transparent)}
-.stats div:nth-child(2){--c:#8e7dff}.stats div:nth-child(3){--c:#22b8a9}.stats div:nth-child(4){--c:#ff6b8b}.stats div:nth-child(5){--c:#ffd166;grid-column:1/-1}
-.stats dt{font:700 13px/1.2 Inter,sans-serif;color:var(--mute)}
-.stats dd{margin:4px 0 0;font:800 30px/1 'Baloo 2',sans-serif;color:#fff}
-.stats dd small{font:700 13px Inter,sans-serif;color:var(--mute);margin-left:4px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0 0;padding:8px 4px;border-radius:18px;background:var(--card);border:1.5px solid rgba(255,255,255,.08)}
+.stats div{--c:#f7882f;display:flex;flex-direction:column-reverse;align-items:center;text-align:center;padding:2px 4px;min-width:0}
+.stats div+div{border-left:1px solid rgba(255,255,255,.08)}
+.stats div:nth-child(2){--c:#8e7dff}.stats div:nth-child(3){--c:#22b8a9}.stats div:nth-child(4){--c:#ff6b8b}
+.stats dt{font:700 11px/1.2 Inter,sans-serif;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.stats dd{margin:0;font:800 22px/1.1 'Baloo 2',sans-serif;color:var(--c)}
+.since{margin:8px 2px 0;font:600 12.5px Inter,sans-serif;color:var(--mute);text-align:center}
+.since b{color:#fff;font-weight:700}
 /* shortcuts */
 .tiles{display:grid;gap:10px;margin-top:16px}
 .tile{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:22px;background:var(--card);color:var(--ink);text-decoration:none;border:2px solid rgba(255,255,255,.06)}
@@ -89,11 +108,15 @@ input:focus{outline:none;border-color:#ffd166}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
 </style>
 <script src="config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script src="/vendor/supabase.js"></script>
 <script src="auth.js"></script>
+<script src="freenote.js"></script>
 <script src="gate.js"></script>
+<script>if(!(window.WOTW_GATE&&WOTW_GATE.in))document.documentElement.classList.add('out')</script>
 <script src="progress.js"></script>
 <link rel="manifest" href="/manifest.webmanifest">
+<script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e});</script>
+
 <meta name="theme-color" content="#1a1020">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/img/app/apple-180.png">
@@ -102,14 +125,16 @@ input:focus{outline:none;border-color:#ffd166}
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ways of Wise">
 <script src="install.js" defer></script>
+<link rel="stylesheet" href="/loader.css">
 </head>
 <body>
-<header class="appbar"><a class="brand" href="/" aria-label="The Ways of the Wise, home"><img src="/img/logo/mark.svg" alt="" width="30" height="30"><span>The Ways of the Wise</span></a><nav class="toplinks" aria-label="Site"><a href="/">Home</a><a href="/whisker">Whisker</a><a href="/vedas">Vedas</a><a href="/science">Science</a><a href="/library">Library</a></nav><a class="icon" href="/account" aria-label="Account" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a></header>
+<header class="appbar"><a class="brand" href="/" aria-label="The Ways of the Wise, home"><img src="/img/logo/mark.svg" alt="" width="30" height="30"><span>The Ways of the Wise</span></a><nav class="toplinks" aria-label="Site"><a href="/">Home</a><a href="/whisker">Whisker</a><a href="/vedas">Vedas</a><a href="/superstitions">Superstitions</a><a href="/library">Library</a></nav><a class="icon" href="/account" aria-label="Account" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a></header>
 <main>
  <h1>Your account</h1>
- <div class="loading" id="loading" role="status"><span class="spin" aria-hidden="true"></span>Checking your account…</div>
+ <div class="loading" id="loading" role="status" aria-label="Checking your account"><div class="wl" aria-hidden="true"><img src="/img/logo/mark.svg" alt="" width="60" height="60"></div></div>
  <section class="hello" id="out" hidden>
   <div class="tabs" role="tablist" aria-label="Join or log in"><button type="button" role="tab" id="t-signup" data-mode="signup">Join free</button><button type="button" role="tab" id="t-login" data-mode="login">Log in</button></div>
+  <p class="device" id="device">Already signed in on another phone or computer? Each one logs in once, with the same email.</p>
   <div id="formbox">
    <img class="amark" src="/img/logo/mark.svg" alt="" width="60" height="60">
    <h2 id="ah">Join The Ways of the Wise</h2>
@@ -125,6 +150,7 @@ input:focus{outline:none;border-color:#ffd166}
    <p class="msg" id="msg" role="status" aria-live="polite"></p>
    <div class="alt" id="alt"><button type="button" class="lnk" id="magic">Email me a magic link instead</button><button type="button" class="lnk" id="forgot">Forgot password?</button></div>
    <p class="grown">Under 13? Ask a grown-up to help you sign up.</p>
+   <p class="grown">By joining you agree to our <a href="/terms" style="color:inherit">Terms</a> and <a href="/privacy" style="color:inherit">Privacy Policy</a>. <a href="/parents" style="color:inherit">Our promises to parents</a>.</p>
   </div>
   <div class="sent" id="sent" hidden>
    <div class="env" aria-hidden="true"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg></div>
@@ -142,13 +168,19 @@ input:focus{outline:none;border-color:#ffd166}
  </section>
  <div id="in" hidden>
   <section class="me">
-   <div class="top"><span class="av" id="av" aria-hidden="true"></span><div><div class="nm"><b id="pname"></b><button class="pen" id="pen" type="button" aria-label="Edit your name"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div><span class="em" id="who"></span></div></div>
+   <div class="top"><button type="button" class="av" id="av" aria-label="Change your picture" aria-expanded="false" aria-controls="pick"></button><div><div class="nm"><b id="pname"></b><button class="pen" id="pen" type="button" aria-label="Edit your name"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div><span class="em" id="who"></span></div></div>
+   <div class="pick" id="pick" hidden role="group" aria-label="Pick your picture">
+    <b class="pt">Pick your picture!</b>
+    <div id="avsec"></div>
+   </div>
    <form class="edit" id="nf" hidden><input id="dn" maxlength="40" placeholder="Your name" aria-label="Your name" autocomplete="name"><button class="go">Save</button><button class="x" type="button" id="nx" aria-label="Cancel">&#10005;</button></form>
    <p class="msg" id="nmsg" role="status" hidden style="color:#fff"></p>
    <div class="badges"><span class="badge" id="mem"></span><span class="badge free" id="memnote" hidden></span></div>
+   <div id="freeNote"></div>
    <p class="priv">Only you can see this page. Episodes you share always come from The Ways of the Wise.</p>
   </section>
-  <dl class="stats"><div><dt>Episodes watched</dt><dd id="watched">–</dd></div><div><dt>Finished</dt><dd id="finished">–</dd></div><div><dt>Minutes watched</dt><dd id="minutes">–</dd></div><div><dt>Episodes shared</dt><dd id="shared">–</dd></div><div><dt>Member since</dt><dd id="joined">–</dd></div></dl>
+  <dl class="stats"><div><dt>Watched</dt><dd id="watched">–</dd></div><div><dt>Finished</dt><dd id="finished">–</dd></div><div><dt>Minutes</dt><dd id="minutes">–</dd></div><div><dt>Shared</dt><dd id="shared">–</dd></div></dl>
+  <p class="since">Member since <b id="joined">–</b></p>
   <nav class="tiles" aria-label="Shortcuts">
    <a class="tile" href="/library"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M20 7v10"/><path d="M8 9.5l4.5 2.5L8 14.5z" fill="currentColor"/></svg></i><span><b>Your library</b><small>History, resume points and episodes shared with you</small></span><span class="ar">&rsaquo;</span></a>
    <a class="tile adm" id="adm" href="/admin" hidden><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i><span><b>Admin portal</b><small>Paywall, offers and pilot invites</small></span><span class="ar">&rsaquo;</span></a>
@@ -156,37 +188,71 @@ input:focus{outline:none;border-color:#ffd166}
   <button class="out" id="out-b" type="button">Sign out</button>
  </div>
 </main>
-<nav class="tabbar" aria-label="Site"><a href="/"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="/whisker"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l4 4h8l4-4v9a8 7 0 01-16 0z"/><circle cx="9" cy="12.5" r="1" fill="currentColor"/><circle cx="15" cy="12.5" r="1" fill="currentColor"/></svg><span>Whisker</span></a><a href="/vedas"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1 6.5-1 9 1 2.5-2 6-2 9-1v13c-3-1-6.5-1-9 1-2.5-2-6-2-9-1z"/><path d="M12 6.5v13"/></svg><span>Vedas</span></a><a href="/science"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.4 9.3A1.8 1.8 0 006.2 21h11.6a1.8 1.8 0 001.6-2.7L14 9V3"/><path d="M7.5 15h9"/></svg><span>Science</span></a><a href="/library"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M20 7v10"/><path d="M8 9.5l4.5 2.5L8 14.5z" fill="currentColor"/></svg><span>Library</span></a></nav>
+<nav class="tabbar" aria-label="Site"><a href="/"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="/whisker"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l4 4h8l4-4v9a8 7 0 01-16 0z"/><circle cx="9" cy="12.5" r="1" fill="currentColor"/><circle cx="15" cy="12.5" r="1" fill="currentColor"/></svg><span>Whisker</span></a><a href="/vedas"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1 6.5-1 9 1 2.5-2 6-2 9-1v13c-3-1-6.5-1-9 1-2.5-2-6-2-9-1z"/><path d="M12 6.5v13"/></svg><span>Vedas</span></a><a href="/superstitions"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.4 9.3A1.8 1.8 0 006.2 21h11.6a1.8 1.8 0 001.6-2.7L14 9V3"/><path d="M7.5 15h9"/></svg><span>Superstitions</span></a><a href="/library"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M20 7v10"/><path d="M8 9.5l4.5 2.5L8 14.5z" fill="currentColor"/></svg><span>Library</span></a></nav>
 <script>
 {
 const $ = id => document.getElementById(id), A = window.WOTW_AUTH;
 const msg = (t, err) => { $('msg').textContent = t; $('msg').className = 'msg' + (err ? ' err' : ''); };
+let ENDED = /[?&]ended=1/.test(location.search);   // the server ended this device's session (see WOTW_AUTH.check; gate.js sends ?ended=1)
 async function show(){
  const had = !!(window.WOTW.session && window.WOTW.session());
- const a = await A.account();
+ let a = await A.account();
+ if (a.signed_in && A.check && !(await A.check())){ a = {signed_in: false}; ENDED = true; }
  $('loading').hidden = true;
  if (RECOVER && a.signed_in) return showRecover();
- $('out').hidden = !!a.signed_in; $('in').hidden = !a.signed_in;
+ $('out').hidden = !!a.signed_in; $('in').hidden = !a.signed_in; document.documentElement.classList.toggle('out', !a.signed_in);
  if (!a.signed_in){
   const last = localStorage.getItem('wotw.lastEmail');
   if (last && !$('email').value) $('email').value = last;
-  if (had){ setMode('login'); msg('Your sign-in ran out on this device. Please log in again.', true); }
+  if (had || ENDED){ setMode('login'); msg(ENDED ? 'You were signed out (maybe from another device). Please log in again.' : 'Your sign-in ran out on this device. Please log in again.', true); ENDED = false; }
   return;
  }
  localStorage.setItem('wotw.hasAccount', '1'); if (a.email) localStorage.setItem('wotw.lastEmail', a.email);
  $('who').textContent = a.email || '';
+ A.user().then(u => { AVATAR = (u && u.user_metadata && u.user_metadata.avatar) || ''; paintAv(); window.WOTW.paintIcon && window.WOTW.paintIcon(); });
  profile(a.email || '');
- const m = a.is_member, pilot = !a.is_admin && a.tier_name; $('mem').textContent = a.is_admin ? '\u2605 Admin \u00b7 every episode open' : pilot ? '\u2605 ' + a.tier_name + ' \u00b7 every episode open' : m ? '\u2605 Member' : 'Free account';
+ const m = a.is_member, pilot = !a.is_admin && a.tier_name, TK = window.WOTW.tierKey ? window.WOTW.tierKey(a) : '', TT = window.WOTW.TIERS && window.WOTW.TIERS[TK];
+ $('mem').textContent = (TT ? TT.e + ' ' : '\u2605 ') + (a.is_admin ? 'Admin \u00b7 every episode open' : pilot ? a.tier_name + ' \u00b7 every episode open' : m ? (TT ? TT.label : 'Member') + ' \u00b7 every episode open' : 'Free account');
+ if (TT){ $('mem').title = TT.about; $('mem').style.boxShadow = '0 0 0 2px ' + TT.c; }
+ paintAv();
  $('mem').className = 'badge' + (a.is_admin ? ' adm' : '');
  const until = pilot ? a.tier_until : a.member_until, note = m ? (until ? 'Open until ' + new Date(until).toLocaleDateString() : pilot ? 'Thanks for testing with us!' : '') : 'Memberships open soon';
  $('memnote').textContent = note; $('memnote').hidden = !note || a.is_admin;
  $('adm').hidden = !a.is_admin;
+ window.WOTW_FREE && window.WOTW_FREE.card($('freeNote'), a);
  // after signing in: send up any history from before, and record share links opened while signed out
  const P = window.WOTW_PROG;
  if (P){ P.flush(); P.claim(); }
 }
 /* the viewer's own profile: only they see it (my_profile() returns nothing about anyone else) */
-function paintName(name, email){ $('pname').textContent = name || 'Add your name'; $('pname').className = name ? '' : 'ph'; $('av').textContent = ((name || email || '?').trim()[0] || '?').toUpperCase(); }
+let AVATAR = '', INITIAL = '?';
+/* the picker: one section per series (its characters), then the animals and the first-letter tile.
+   The list lives in config.js (AVATAR_SECTIONS, made by production/avatars/make_avatars.py) */
+(function buildPicker(){
+ const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+ const secs = window.WOTW.AVATAR_SECTIONS || [];
+ $('avsec').innerHTML = secs.map((s, k) => `<p class="ps">${esc(s.title)}</p><div class="avs">` +
+  s.items.map(([id, label]) => `<button type="button" data-av="${esc(id)}" aria-label="${esc(label)}" title="${esc(label)}"><img src="/img/avatars/${esc(id)}.svg" alt="" width="64" height="64" loading="lazy"></button>`).join('') +
+  (k === secs.length - 1 ? '<button type="button" data-av="" class="ini" aria-label="Use my first letter"><span id="ini">A</span></button>' : '') + '</div>').join('');
+})();
+function paintAv(){
+ const W = window.WOTW, src = W.avatarSrc(AVATAR), t = W.tier && W.tier(), T = t && W.TIERS[t.k];
+ $('av').innerHTML = (src ? `<img src="${src}" alt="">` : INITIAL) + (T ? W.tierBadge(t.k, 78, true) : '');
+ $('av').style.boxShadow = T ? `0 0 0 4px ${T.c}, 0 6px 14px rgba(0,0,0,.25)` : '';
+ $('ini').textContent = INITIAL;
+ document.querySelectorAll('#pick [data-av]').forEach(b => b.setAttribute('aria-pressed', b.dataset.av === (src ? AVATAR : '')));
+}
+function paintName(name, email){ $('pname').textContent = name || 'Add your name'; $('pname').className = name ? '' : 'ph'; INITIAL = ((name || email || '?').trim()[0] || '?').toUpperCase(); paintAv(); }
+/* profile picture: tap the round picture, tap a character or an animal, done (saved straight away) */
+$('av').addEventListener('click', () => { const open = $('pick').hidden; $('pick').hidden = !open; $('av').setAttribute('aria-expanded', open); if (open) ($('pick').querySelector('[aria-pressed=true]') || $('pick').querySelector('button')).focus(); });
+$('pick').addEventListener('click', async ev => {
+ const b = ev.target.closest('[data-av]'); if (!b) return;
+ const before = AVATAR; AVATAR = b.dataset.av; paintAv();
+ $('av').classList.remove('pop'); void $('av').offsetWidth; $('av').classList.add('pop');
+ try { await A.setAvatar(AVATAR || 'none'); window.WOTW.paintIcon && window.WOTW.paintIcon(); setTimeout(() => { $('pick').hidden = true; $('av').setAttribute('aria-expanded', 'false'); $('av').focus(); }, 450); }
+ catch(e){ AVATAR = before; paintAv(); if (e && e.code === 'signed_out'){ ENDED = true; return show(); } const n = $('nmsg'); n.hidden = false; n.className = 'msg err'; n.textContent = 'Could not save your picture. Try again.'; }
+});
+$('pick').addEventListener('keydown', ev => { if (ev.key === 'Escape'){ $('pick').hidden = true; $('av').setAttribute('aria-expanded', 'false'); $('av').focus(); } });
 async function profile(email){
  paintName('', email);
  const P = window.WOTW_PROG; if (!P) return;
@@ -227,14 +293,17 @@ const TXT = {
 function friendly(e){
  const m = String((e && (e.code || e.message)) || e || '').toLowerCase();
  if (/already|exists|registered/.test(m)) return 'You already have an account with this email. Tap Log in instead.';
- if (/invalid login|invalid_credentials|invalid grant/.test(m)) return "That email and password don't match. Try again, or get a magic link.";
+ if (/invalid login|invalid_credentials|invalid grant/.test(m)) return "That email and password don't match. Tap \u201cForgot password?\u201d to choose a new one, or get a magic link.";
  if (/not confirmed|email_not_confirmed/.test(m)) return 'Please confirm your email first: tap the link we sent you. Or get a magic link.';
  if (/rate|too many|security purposes|over_email_send_rate_limit/.test(m)) return 'Too many tries in a row. Wait a minute, then try again.';
  if (/weak|password should|at least/.test(m)) return 'Choose a longer password: at least 8 letters or numbers.';
  if (/provider is not enabled|unsupported provider/.test(m)) return 'Google sign-in is not switched on yet. Use your email for now.';
  if (/signups? not allowed|signup_disabled/.test(m)) return 'New accounts are paused right now. Please try again later.';
  if (/fetch|network|internet|not available/.test(m)) return 'Could not reach the server. Check your internet and try again.';
- return 'Something went wrong. Please try again.';
+ if (/hook|send email|sending.*email|email.*send|smtp|unexpected_failure/.test(m)) return 'Your account is saved, but we could not send the confirmation email just now. Wait a minute, then tap \u201cEmail me a magic link instead\u201d to get in.';
+ if (/invalid.*email|email_address_invalid|unable to validate email/.test(m)) return 'That email address does not look right. Please check it and try again.';
+ const why = String((e && e.message) || '').replace(/\s+/g, ' ').slice(0, 120);
+ return why ? 'Something went wrong: ' + why + '. Please try again.' : 'Something went wrong. Please try again.';
 }
 function setMode(m){
  MODE = m; const [h, p, b] = TXT[m];
@@ -248,8 +317,8 @@ function setMode(m){
  $('g').querySelector('span').textContent = m === 'signup' ? 'Join with Google' : 'Continue with Google';
  msg('');
 }
-function showSent(email, text){ $('formbox').hidden = true; document.querySelector('.tabs').hidden = true; $('sent').hidden = false; $('sentto').textContent = email; if (text) $('sentp').innerHTML = text; $('again').focus(); }
-$('again').addEventListener('click', () => { $('sent').hidden = true; document.querySelector('.tabs').hidden = false; $('formbox').hidden = false; $('sentp').innerHTML = 'We sent a link to <b id="sentto"></b>. Tap it and you will come straight back here, signed in.'; $('email').focus(); });
+function showSent(email, text){ $('formbox').hidden = true; document.querySelector('.tabs').hidden = true; $('device').hidden = true; $('sent').hidden = false; $('sentto').textContent = email; if (text) $('sentp').innerHTML = text; $('again').focus(); }
+$('again').addEventListener('click', () => { $('sent').hidden = true; document.querySelector('.tabs').hidden = false; $('device').hidden = false; $('formbox').hidden = false; $('sentp').innerHTML = 'We sent a link to <b id="sentto"></b>. Tap it and you will come straight back here, signed in.'; $('email').focus(); });
 document.querySelector('.tabs').addEventListener('click', ev => { const b = ev.target.closest('[data-mode]'); if (b) setMode(b.dataset.mode); });
 $('magic').addEventListener('click', () => setMode(MODE === 'magic' ? 'login' : 'magic'));
 $('forgot').addEventListener('click', () => setMode('forgot'));
@@ -293,6 +362,5 @@ if (A.onChange) A.onChange(ev => { if (ev === 'PASSWORD_RECOVERY') return showRe
 show();
 }
 </script>
-<nav class="tabbar" aria-label="Site"><a href="/"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="/whisker"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l4 4h8l4-4v9a8 7 0 01-16 0z"/><circle cx="9" cy="12.5" r="1" fill="currentColor"/><circle cx="15" cy="12.5" r="1" fill="currentColor"/></svg><span>Whisker</span></a><a href="/vedas"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1 6.5-1 9 1 2.5-2 6-2 9-1v13c-3-1-6.5-1-9 1-2.5-2-6-2-9-1z"/><path d="M12 6.5v13"/></svg><span>Vedas</span></a><a href="/science"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.4 9.3A1.8 1.8 0 006.2 21h11.6a1.8 1.8 0 001.6-2.7L14 9V3"/><path d="M7.5 15h9"/></svg><span>Science</span></a><a href="/library"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M20 7v10"/><path d="M8 9.5l4.5 2.5L8 14.5z" fill="currentColor"/></svg><span>Library</span></a></nav>
 </body>
 </html>

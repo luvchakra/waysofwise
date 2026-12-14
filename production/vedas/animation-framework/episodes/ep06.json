@@ -1,0 +1,827 @@
+{
+ "id": "ep06",
+ "title": "Operation Sunrise",
+ "shots": [
+  {
+   "bg": "ghat_dawn",
+   "music": "mystic",
+   "cam": [
+    [
+     1.2,
+     0.5,
+     0.4
+    ],
+    [
+     1.05,
+     0.5,
+     0.45
+    ]
+   ],
+   "lead": 1.0,
+   "cap_y": 300,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby",
+     "sfx": "twinkle",
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Episode 6: Operation Sunrise",
+     "pause": 1.2,
+     "mood": "wonder"
+    }
+   ]
+  },
+  {
+   "bg": "kitchen",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.6
+    ],
+    [
+     1.05,
+     0.5,
+     0.6
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.24,
+     "s": 0.9,
+     "expr": "smug"
+    },
+    "ma": {
+     "x": 0.52,
+     "s": 0.88,
+     "expr": "neutral",
+     "z": -1,
+     "y": 0.86
+    },
+    "baba": {
+     "x": 0.78,
+     "s": 0.95,
+     "expr": "smug"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "It started with a bet. As all great adventures do.",
+     "pause": 0.6,
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "You have never seen a sunrise in your life.",
+     "mood": "disappointed"
+    },
+    {
+     "who": "baby",
+     "say": "Fake news. I've seen like a hundred. On YouTube.",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "That doesn't count.",
+     "set": {
+      "baba": {
+       "expr": "think"
+      }
+     },
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Fine. Tomorrow I will see the sunrise. In 4K. With my own eyes.",
+     "tts": "[neutral]Fine. [wonder]Tomorrow I will see the sunrise. [neutral]In four K. With my own eyes.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "And if I do, you have to do the Skibidi dance on Ma's Instagram.",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "hop": true,
+     "sfx": "boing",
+     "mood": "neutral"
+    },
+    {
+     "who": "ma",
+     "say": "Baby, do you know who you're betting against?",
+     "set": {
+      "ma": {
+       "expr": "surprised"
+      }
+     },
+     "mood": "curious"
+    },
+    {
+     "who": "ma",
+     "say": "Ushas. The Dawn. Rig Veda book 1, hymn 113, verse 1.",
+     "tts": "[warm]Ushas. [wonder]The Dawn. [mystery]Rig Veda book one, hymn one thirteen, verse one.",
+     "set": {
+      "ma": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "This light has come, the most beautiful of all the lights.",
+     "set": {
+      "ma": {
+       "expr": "soft"
+      }
+     },
+     "mood": "wonder"
+    },
+    {
+     "who": "ma",
+     "say": "She has not missed a single morning in three thousand years.",
+     "pause": 0.6,
+     "mood": "wonder"
+    },
+    {
+     "who": "baby",
+     "say": "So?",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "mood": "curious"
+    },
+    {
+     "who": "ma",
+     "say": "So she never loses. Set five alarms.",
+     "set": {
+      "ma": {
+       "expr": "grin"
+      }
+     },
+     "sfx": "pop",
+     "tts": "[disappointed]So she never loses. [warm]Set five alarms."
+    },
+    {
+     "who": "baba",
+     "say": "Deal. And if you sleep through it... you wash the dishes for a week.",
+     "set": {
+      "baba": {
+       "expr": "grin"
+      }
+     },
+     "pause": 0.8,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "bedroom",
+   "music": "fun",
+   "dark": 0.75,
+   "cam": [
+    [
+     1.08,
+     0.5,
+     0.6
+    ],
+    [
+     1.12,
+     0.5,
+     0.62
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 1.2,
+     "expr": "sleepy"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "4:45 a.m.",
+     "tts": "Four forty-five A M.",
+     "sfx": "powerup",
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Baby's alarm went off. She threw it across the room.",
+     "set": {
+      "baby": {
+       "expr": "wail"
+      }
+     },
+     "sfx": "whoosh",
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "It kept ringing. She had, unfortunately, set four more.",
+     "set": {
+      "baby": {
+       "expr": "sad"
+      }
+     },
+     "sfx": "boing",
+     "pause": 1.0,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "street_dawn",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.08,
+     0.55,
+     0.62
+    ]
+   ],
+   "cap_y": 220,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "5:10 a.m. A yellow taxi through empty Kolkata streets.",
+     "tts": "Five ten A M. A yellow taxi through empty Kolkata streets.",
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "No traffic. No horns. Just one sleepy dog, and a milkman on a cycle.",
+     "pause": 1.0,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "ghat_grey",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.6
+    ],
+    [
+     1.06,
+     0.5,
+     0.6
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "sleepy"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "soft"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "5:35 a.m. Prinsep Ghat. Everything was grey.",
+     "tts": "Five thirty-five A M. Prinsep ghat. Everything was grey.",
+     "pause": 0.6,
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Baba, this sunrise is mid. Where's the sun?",
+     "set": {
+      "baby": {
+       "expr": "confused"
+      }
+     },
+     "tts": "[wonder]Baba, this sunrise is mid. [curious]Where's the sun?"
+    },
+    {
+     "who": "baba",
+     "say": "Patience. First comes the opening act.",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "pause": 1.2,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "ghat_dawn",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.6
+    ],
+    [
+     1.08,
+     0.5,
+     0.6
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "surprised"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "soft"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "The sky went from grey... to pink... to orange... to gold.",
+     "sfx": "twinkle",
+     "pause": 1.0,
+     "tts": "[wonder]The sky went from grey... [mystery]to pink... to orange... [neutral]to gold."
+    },
+    {
+     "who": "baby",
+     "say": "Okay. Wait. WAIT. What is this colour?",
+     "hop": true,
+     "tts": "[neutral]Okay. [surprised]Wait. WAIT. [curious]What is this colour?"
+    },
+    {
+     "who": "baba",
+     "say": "That... is Ushas.",
+     "tts": "That... is Ushas.",
+     "pause": 0.6,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Is that a new K-drama?",
+     "set": {
+      "baby": {
+       "expr": "confused"
+      }
+     },
+     "sfx": "boing",
+     "mood": "curious"
+    },
+    {
+     "who": "baba",
+     "say": "She's the Dawn. In the Rig Veda, Dawn is a goddess.",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "mood": "wonder"
+    },
+    {
+     "who": "baba",
+     "say": "She has around twenty whole hymns. The poets were obsessed with her.",
+     "pause": 0.6,
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "This light has come, the best of all lights.",
+     "set": {
+      "baba": {
+       "expr": "soft"
+      }
+     },
+     "pause": 0.8,
+     "mood": "wonder"
+    },
+    {
+     "who": "baby",
+     "say": "Lowkey... the poets had taste.",
+     "set": {
+      "baby": {
+       "expr": "soft"
+      }
+     },
+     "pause": 1.0,
+     "tts": "[small]Lowkey... [neutral]the poets had taste."
+    }
+   ]
+  },
+  {
+   "bg": "ghat_dawn",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.45
+    ],
+    [
+     1.1,
+     0.5,
+     0.45
+    ]
+   ],
+   "cap_y": 260,
+   "beats": [
+    {
+     "who": "baba",
+     "say": "Now look around. Not at the sky. At the ghat.",
+     "tts": "[warm]Now look around. [wonder]Not at the sky. At the river steps."
+    },
+    {
+     "who": "narr",
+     "say": "A boatman untied his boat. A tea-seller lit his stove.",
+     "sfx": "whoosh",
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Pigeons exploded off the bridge. Joggers ran past in neon shoes.",
+     "sfx": "pop",
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Baba, everyone's spawning at once!",
+     "pause": 0.8,
+     "mood": "excited"
+    },
+    {
+     "who": "baba",
+     "say": "That's exactly what the poet noticed. Verse 16.",
+     "pause": 0.4,
+     "mood": "mystery"
+    },
+    {
+     "who": "baba",
+     "say": "Arise! The breath, the life, has come back to us.",
+     "sfx": "gong",
+     "tts": "[excited]Arise! [warm]The breath, the life, has come back to us."
+    },
+    {
+     "who": "baba",
+     "say": "The darkness has gone away. The light is coming.",
+     "pause": 1.2,
+     "tts": "[disappointed]The darkness has gone away. [wonder]The light is coming."
+    }
+   ]
+  },
+  {
+   "bg": "ghat_dawn",
+   "music": "mystic",
+   "cam": [
+    [
+     1.05,
+     0.5,
+     0.6
+    ],
+    [
+     1.12,
+     0.5,
+     0.6
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "think"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "soft"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "So it's like... every morning, the whole world respawns.",
+     "tts": "[small]So it's like... [neutral]every morning, the whole world respawns."
+    },
+    {
+     "who": "baba",
+     "say": "Every morning is a new save file.",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "The bad test. The fight with your friend. The cabbage hat...",
+     "set": {
+      "baba": {
+       "expr": "smug"
+      }
+     },
+     "tts": "[warm]The bad test. The fight with your friend. [tease]The cabbage hat..."
+    },
+    {
+     "who": "baby",
+     "say": "We don't talk about the cabbage hat.",
+     "set": {
+      "baby": {
+       "expr": "wail"
+      }
+     },
+     "sfx": "boing",
+     "mood": "tease"
+    },
+    {
+     "who": "baba",
+     "say": "Ushas doesn't care. She comes back anyway. Fresh. Every single day.",
+     "tts": "Ushas doesn't care. She comes back anyway. Fresh. Every single day.",
+     "set": {
+      "baba": {
+       "expr": "soft"
+      },
+      "baby": {
+       "expr": "soft"
+      }
+     },
+     "pause": 1.2,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "ghat_sun",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.6
+    ],
+    [
+     1.08,
+     0.5,
+     0.6
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "surprised"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "6:12 a.m. The sun rose over the river. The water turned to gold.",
+     "tts": "[neutral]Six twelve A M. [wonder]The sun rose over the river. [neutral]The water turned to gold.",
+     "sfx": "powerup",
+     "pause": 1.2
+    },
+    {
+     "who": "narr",
+     "say": "Baby didn't take a photo. She forgot.",
+     "pause": 1.0,
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "BABA. I SAW IT. I SAW THE SUNRISE. In 4K!",
+     "tts": "[neutral]Baba. I saw it. [wonder]I saw the sunrise. [excited]In four K!",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "hop": true,
+     "sfx": "pop"
+    },
+    {
+     "who": "baby",
+     "say": "Skibidi. Dance. Today.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Baba sighed the sigh of a man who has lost a bet to a ten-year-old.",
+     "set": {
+      "baba": {
+       "expr": "sad"
+      }
+     },
+     "pause": 1.0,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.06,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baba": {
+     "x": 0.33,
+     "s": 1.0,
+     "expr": "grin"
+    },
+    "ma": {
+     "x": 0.75,
+     "s": 0.95,
+     "expr": "laugh",
+     "prop": "phone_rec"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "That evening, Ma's Instagram got its most viewed reel ever.",
+     "sfx": "twinkle",
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "A middle-aged Bengali man doing a very bad Skibidi dance.",
+     "set": {
+      "baba": {
+       "expr": "laugh",
+       "hop": true
+      }
+     },
+     "hop": true,
+     "sfx": "boing",
+     "mood": "neutral"
+    },
+    {
+     "who": "ma",
+     "say": "Caption: Lost a bet to the Dawn.",
+     "set": {
+      "ma": {
+       "expr": "smug"
+      }
+     },
+     "mood": "disappointed"
+    },
+    {
+     "who": "ma",
+     "say": "Rig Veda 1.113.16. Arise! The life has come back to us.",
+     "tts": "[mystery]Rig Veda, book one, hymn one thirteen, verse sixteen. [excited]Arise! [warm]The life has come back to us."
+    },
+    {
+     "who": "ma",
+     "say": "And the second half of that verse: she has opened the path for the Sun.",
+     "set": {
+      "ma": {
+       "expr": "soft"
+      }
+     },
+     "mood": "mystery"
+    },
+    {
+     "who": "ma",
+     "say": "Your Baba always forgets that half.",
+     "set": {
+      "ma": {
+       "expr": "grin"
+      },
+      "baba": {
+       "expr": "sad"
+      }
+     },
+     "pause": 0.6,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Comment: he ATE. Ushas would be proud.",
+     "tts": "Comment: he ate. Ushas would be proud.",
+     "set": {
+      "baby": {
+       "x": 0.12,
+       "s": 0.8,
+       "y": 1.0,
+       "z": 2,
+       "expr": "laugh",
+       "enter": true
+      }
+     },
+     "sfx": "pop",
+     "pause": 1.2,
+     "mood": "neutral"
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verses",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "RV 1.113.1",
+   "refl": "Rig Veda · Mandala 1 · Sukta 113 · Rik 1 (first half)",
+   "dur": 13,
+   "deva": "इदं श्रेष्ठं ज्योतिषां ज्योतिर्\nआगाच्चित्रः प्रकेतो अजनिष्ट विभ्वा",
+   "iast": "idaṃ śreṣṭhaṃ jyotiṣāṃ jyotir\nāgāc citraḥ praketo ajaniṣṭa vibhvā",
+   "meaning": "This light has come, the best of all lights. Its bright, far-reaching sign is born."
+  },
+  {
+   "ref": "RV 1.113.16",
+   "refl": "Rig Veda · Mandala 1 · Sukta 113 · Rik 16 (first half)",
+   "dur": 13,
+   "deva": "उदीर्ध्वं जीवो असुर्न आगाद्\nअप प्रागात्तम आ ज्योतिरेति",
+   "iast": "ud īrdhvaṃ jīvo asur na āgād\napa prāgāt tama ā jyotir eti",
+   "meaning": "Arise! The breath, the life, has come back to us. Darkness has gone away; the light is coming."
+  },
+  {
+   "ref": "RV 1.113.16",
+   "refl": "Rig Veda · Mandala 1 · Sukta 113 · Rik 16 (second half)",
+   "dur": 13,
+   "deva": "आरैक्पन्थां यातवे सूर्याय\nअगन्म यत्र प्रतिरन्त आयुः",
+   "iast": "āraik panthāṃ yātave sūryāya\naganma yatra pratiranta āyuḥ",
+   "meaning": "She has opened the path for the Sun to travel. We have reached the place where life grows longer."
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "Every morning is a new save file.",
+    "The Dawn never skips a shift."
+   ],
+   "dur": 7
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Sunrise mission: watch one sunrise this month. Write down five colours you saw.",
+    "New save file: each morning, name one thing you'll do better than yesterday."
+   ],
+   "dur": 10
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: The River Roll Call",
+   "sub": "Arise!",
+   "dur": 5,
+   "music": "fun"
+  }
+ ]
+}

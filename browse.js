@@ -8,17 +8,17 @@
       line: 'A calm alley cat who lives by the Tao, and Tiger, the young cat who learns from him.'},
     vedas: {name: 'The Way of Vedas', short: 'Vedas', file: 'vedas.json', page: '/vedas', on: !!C.VEDAS_ON_SITE,
       line: 'Baba and Baby, a Bengali father and daughter, find the Rig Veda in everyday life.'},
-    science: {name: 'The Ways of Science', short: 'Science', file: 'science.json', page: '/science', on: !!C.SCIENCE_ON_SITE,
+    science: {name: 'The Ways of Superstitions', short: 'Superstitions', file: 'science.json', page: '/superstitions', slug: 'superstitions', on: !!C.SCIENCE_ON_SITE,
       line: 'Kaalu, a black cat with lab glasses, and Tara test superstitions with simple science.'}
   };
   /* where an episode plays: the site's own player, or (until a series is on the site) its claude.ai page */
-  const okSite = (key, u) => (key === 'whisker' ? /^\/season\?s=\d+(#[a-z0-9]+)?$/ : new RegExp('^\\/season\\?series=' + key + '&s=\\d+(#[a-z0-9]+)?$')).test(u || '');
+  const okSite = (key, u) => (key === 'whisker' ? /^\/season\?s=\d+(#[a-z0-9]+)?$/ : new RegExp('^\\/season\\?series=' + (SERIES[key].slug || key) + '&s=\\d+(#[a-z0-9]+)?$')).test(u || '');
   const okArt = u => /^https:\/\/claude\.ai\/artifact\/[A-Za-z0-9]+(#[a-z0-9]+)?$/.test(u || '');
   function season(key, e){ return key === 'whisker' ? Math.ceil(e.n / 12) : (e.season || 1); }
   function url(key, e){
     const S = SERIES[key];
     if (key === 'whisker') return `/season?s=${season(key, e)}#${e.id}`;
-    if (S.on) return okSite(key, e.src) ? e.src : `/season?series=${key}&s=${season(key, e)}#${e.id}`;
+    if (S.on) return okSite(key, e.src) ? e.src : `/season?series=${S.slug || key}&s=${season(key, e)}#${e.id}`;
     return okArt(e.artifact) ? e.artifact : '';
   }
   const cache = {};

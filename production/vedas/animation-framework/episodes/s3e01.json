@@ -1,0 +1,908 @@
+{
+ "id": "s3e01",
+ "title": "The Dog Detective",
+ "shots": [
+  {
+   "bg": "cave",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.06,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 1.0,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby. Season 3: Legends and Rebels",
+     "tts": "Baba and Baby. Season 3: Legends and Rebels",
+     "mood": "neutral",
+     "sfx": "twinkle",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "Episode 1: The Dog Detective",
+     "tts": "Episode one: The Dog Detective.",
+     "mood": "wonder",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "stairs",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 0.95,
+     "expr": "think",
+     "prop": "notebook"
+    },
+    "tublu": {
+     "x": 0.16,
+     "s": 0.7,
+     "expr": "confused",
+     "y": 1.02,
+     "z": -1
+    },
+    "bonny": {
+     "x": 0.84,
+     "s": 0.66,
+     "expr": "sad",
+     "y": 1.02,
+     "z": -1
+    },
+    "mishti": {
+     "x": 0.66,
+     "s": 0.62,
+     "expr": "think",
+     "y": 0.9,
+     "z": -2
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Season 3 began... with a crime.",
+     "mood": "mystery",
+     "sfx": "sting",
+     "pause": 0.8
+    },
+    {
+     "who": "baby",
+     "say": "Three items missing. One cricket ball, Bonny's. One bat, Tublu's. One skipping rope, Mishti's.",
+     "tts": "[sure]Three items missing. [thinking]One cricket ball, Bonny's. One bat, Tublu's. One skipping rope, Mishti's."
+    },
+    {
+     "who": "baby",
+     "say": "All left on the landing at 5 p.m. All gone by 6.",
+     "tts": "[mystery]All left on the landing at five P M. [shocked]All gone by six.",
+     "pause": 0.6
+    },
+    {
+     "who": "bonny",
+     "say": "My ball was NEW.",
+     "mood": "sad",
+     "set": {
+      "bonny": {
+       "expr": "sad"
+      }
+     }
+    },
+    {
+     "who": "mishti",
+     "say": "It was the pigeons. I'm telling you. The pigeons.",
+     "mood": "sure"
+    },
+    {
+     "who": "baby",
+     "say": "Pigeons don't take bats, Mishti. This is a human. Or a gang.",
+     "tts": "[tease]Pigeons don't take bats, Mishti. [mystery]This is a human... [whisper]Or a gang.",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "stairs",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "think",
+     "prop": "notebook"
+    }
+   },
+   "beats": [
+    {
+     "who": "baba",
+     "say": "What's the case today, Feluda?",
+     "mood": "tease",
+     "sfx": "pop",
+     "set": {
+      "baba": {
+       "x": 0.73,
+       "s": 1.0,
+       "expr": "smile",
+       "prop": "milk",
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "The Stairwell Heist. And I've got a new partner.",
+     "mood": "proud",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "At the bottom of the stairs sat Bhulu, the building's brown stray. One ear up. One ear down.",
+     "mood": "neutral",
+     "set": {
+      "bhulu": {
+       "x": 0.5,
+       "s": 0.62,
+       "expr": "neutral",
+       "y": 1.03,
+       "z": 1,
+       "enter": true
+      }
+     },
+     "sfx": "boing"
+    },
+    {
+     "who": "baba",
+     "say": "Bhulu? Bhulu sleeps eighteen hours a day.",
+     "mood": "laugh",
+     "set": {
+      "baba": {
+       "expr": "laugh"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Bhulu has a NOSE, Baba. A hundred thousand times better than ours.",
+     "tts": "[sure]Bhulu has a nose, Baba. [excited]A hundred thousand times better than ours!"
+    },
+    {
+     "who": "baba",
+     "say": "You know... this has happened before. A stolen treasure. A dog on the case.",
+     "mood": "mystery",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "pause": 0.8
+    },
+    {
+     "who": "baby",
+     "say": "Sarama! The detective dog! Book 10, Hymn 108. Full case file. Now.",
+     "tts": "[surprised]Sarama! [excited]The detective dog! [sure]Book ten, Hymn one oh eight. Full case file. Now.",
+     "hop": true,
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     },
+     "sfx": "gong",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "cave",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.45
+    ],
+    [
+     1.1,
+     0.42,
+     0.55
+    ]
+   ],
+   "beats": [
+    {
+     "who": "baba",
+     "say": "Long, long ago, a gang called the Panis stole a herd of cows.",
+     "mood": "mystery",
+     "pause": 0.6
+    },
+    {
+     "who": "baba",
+     "say": "Back then, cows were your whole bank account... walking around and mooing.",
+     "mood": "tease"
+    },
+    {
+     "who": "baba",
+     "say": "They hid the cows in a cave far away, beyond a wide, scary river called the Rasa.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baby",
+     "say": "Classic villain move. Secret hideout.",
+     "mood": "tease"
+    },
+    {
+     "who": "baba",
+     "say": "Indra, the king of the gods, needed someone to find them. Not an army. A tracker. So he sent... a dog.",
+     "tts": "[sure]Indra, the king of the gods, needed someone to find them. [thinking]Not an army. A tracker. [mystery]So he sent... a dog.",
+     "pause": 0.6
+    },
+    {
+     "who": "baby",
+     "say": "A dog over an army. Respect.",
+     "mood": "proud",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "stairs",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "think",
+     "prop": "notebook"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile"
+    },
+    "bhulu": {
+     "x": 0.5,
+     "s": 0.6,
+     "expr": "sleepy",
+     "y": 1.04,
+     "z": 1
+    }
+   },
+   "beats": [
+    {
+     "who": "baba",
+     "say": "And the hymn is a conversation. The Panis speak, and Sarama answers.",
+     "mood": "excited"
+    },
+    {
+     "who": "baba",
+     "say": "The Panis say: What does Sarama want, coming here? The road is long. How did you cross the waters of the Rasa?",
+     "tts": "[tease]The Panis say: What does Sarama want, coming here? The road is long. [curious]How did you cross the waters of the Rasa?",
+     "set": {
+      "baba": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "They're scared. That's a nervous villain voice. How did you even FIND us?",
+     "tts": "[sure]They're scared. [laugh]That's a nervous villain voice. [shocked]How did you even find us?!",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "And Sarama doesn't hide. She says: I come as Indra's messenger. I'm looking for your hidden treasure.",
+     "mood": "proud",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "The fear of leaping helped me. That's how I crossed the Rasa.",
+     "mood": "wonder",
+     "pause": 1.0
+    },
+    {
+     "who": "baby",
+     "say": "Wait. She was scared of the river... and the fear HELPED her?",
+     "tts": "[surprised]Wait. [thinking]She was scared of the river... [curious]and the fear helped her?",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "That's how I read it. She was afraid, and she jumped anyway. Fear didn't stop her. It made her careful.",
+     "mood": "warm",
+     "pause": 1.0
+    },
+    {
+     "who": "baby",
+     "say": "Writing that down. Fear is fuel, not brakes.",
+     "mood": "proud",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "sfx": "pop",
+     "pause": 0.8
+    },
+    {
+     "who": "baba",
+     "say": "Then the Panis get sneaky. Stay with us, Sarama. Be our sister. We'll share the cows with you.",
+     "tts": "[mystery]Then the Panis get sneaky. [tease]Stay with us, Sarama. Be our sister. We'll share the cows with you."
+    },
+    {
+     "who": "baby",
+     "say": "A BRIBE! They're trying to buy her!",
+     "tts": "[shocked]A bribe! [angry]They're trying to buy her!",
+     "hop": true,
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     },
+     "sfx": "boing"
+    },
+    {
+     "who": "baba",
+     "say": "And Sarama says, in short: no. No sisterhood with thieves.",
+     "mood": "sure",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "cave",
+   "music": "mystic",
+   "cam": [
+    [
+     1.08,
+     0.4,
+     0.6
+    ],
+    [
+     1.0,
+     0.5,
+     0.5
+    ]
+   ],
+   "beats": [
+    {
+     "who": "baba",
+     "say": "And then she gives the best exit line in the whole Rig Veda.",
+     "mood": "mystery",
+     "pause": 0.6
+    },
+    {
+     "who": "baba",
+     "say": "Go far away, Panis! Far away! Let the cows come out, the right way.",
+     "mood": "proud",
+     "sfx": "gong",
+     "pause": 1.2
+    },
+    {
+     "who": "baby",
+     "say": "Mic drop. She just told the villains to LEAVE.",
+     "tts": "[whisper]Mic drop. [surprised]She just told the villains to leave.",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "stairs",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.25,
+     "s": 0.9,
+     "expr": "think",
+     "prop": "notebook"
+    },
+    "baba": {
+     "x": 0.78,
+     "s": 0.95,
+     "expr": "smile"
+    },
+    "bhulu": {
+     "x": 0.52,
+     "s": 0.6,
+     "expr": "neutral",
+     "y": 1.04,
+     "z": 1
+    }
+   },
+   "beats": [
+    {
+     "who": "ma",
+     "say": "And do you know what happens to Sarama in the later stories?",
+     "mood": "tease",
+     "set": {
+      "ma": {
+       "x": 0.52,
+       "s": 0.92,
+       "expr": "smile",
+       "prop": "ladle",
+       "y": 0.88,
+       "z": -1,
+       "enter": true
+      }
+     },
+     "sfx": "pop"
+    },
+    {
+     "who": "baby",
+     "say": "Ma! You know Sarama?!",
+     "tts": "[surprised]Ma! You know Sarama?!",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     },
+     "hop": true
+    },
+    {
+     "who": "ma",
+     "say": "Your Grandpa told me this one before he told your Baba.",
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "Sarama becomes the mother of all dogs. In Book 10, Hymn 14, the two great guard dogs are the Sarameyas. Sarama's children.",
+     "mood": "mystery"
+    },
+    {
+     "who": "ma",
+     "say": "So every dog, even Bhulu, is a little bit of a detective by birth.",
+     "mood": "warm",
+     "set": {
+      "bhulu": {
+       "expr": "happy"
+      }
+     },
+     "sfx": "twinkle"
+    },
+    {
+     "who": "baby",
+     "say": "Ma, that's the best lore drop of the year.",
+     "mood": "proud",
+     "set": {
+      "baby": {
+       "expr": "happy"
+      }
+     },
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "stairs",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 0.95,
+     "expr": "smug",
+     "prop": "notebook"
+    },
+    "tublu": {
+     "x": 0.16,
+     "s": 0.7,
+     "expr": "confused",
+     "y": 1.02,
+     "z": -1
+    },
+    "bonny": {
+     "x": 0.84,
+     "s": 0.66,
+     "expr": "neutral",
+     "y": 1.02,
+     "z": -1
+    },
+    "bhulu": {
+     "x": 0.7,
+     "s": 0.6,
+     "expr": "neutral",
+     "y": 1.05,
+     "z": 1
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Okay, team. Sarama protocol. One: follow the trail. Two: don't fear the river. Three: no bribes.",
+     "tts": "[sure]Okay, team. Sarama protocol. [proud]One: follow the trail. Two: don't fear the river. Three: no bribes."
+    },
+    {
+     "who": "narr",
+     "say": "Bhulu sniffed Bonny's hand. He sneezed. Then he trotted, very seriously... up the stairs to the roof.",
+     "mood": "mystery",
+     "set": {
+      "bhulu": {
+       "expr": "happy"
+      }
+     },
+     "sfx": "whoosh",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "rooftop_day",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.26,
+     "s": 0.9,
+     "expr": "think"
+    },
+    "baba": {
+     "x": 0.5,
+     "s": 0.9,
+     "expr": "smile",
+     "y": 0.86,
+     "z": -1
+    },
+    "bhulu": {
+     "x": 0.48,
+     "s": 0.58,
+     "expr": "neutral",
+     "y": 1.05,
+     "z": 1
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Behind the water tank sat the Ghosh twins, age six, with a bat, a ball, a rope... and a wobbly fort.",
+     "mood": "neutral",
+     "set": {
+      "twins": {
+       "x": 0.72,
+       "s": 0.9,
+       "expr": "scared",
+       "prop": "toffee+bat",
+       "enter": true
+      }
+     },
+     "sfx": "boing"
+    },
+    {
+     "who": "baby",
+     "say": "The Panis.",
+     "mood": "whisper",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "pause": 0.8
+    },
+    {
+     "who": "twins",
+     "say": "You can have this toffee... if you don't tell.",
+     "mood": "small",
+     "set": {
+      "twins": {
+       "expr": "scared"
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "Baby looked at the toffee. Then at Baba, who was trying very hard not to laugh.",
+     "mood": "tease",
+     "set": {
+      "baba": {
+       "expr": "grin"
+      }
+     },
+     "pause": 0.8
+    },
+    {
+     "who": "baby",
+     "say": "Sorry. No sisterhood with thieves. Go far away, Panis. Let the bat come out the right way.",
+     "tts": "[sure]Sorry. [proud]No sisterhood with thieves. [mystery]Go far away, Panis. [sure]Let the bat come out the right way.",
+     "sfx": "gong"
+    },
+    {
+     "who": "twins",
+     "say": "What?",
+     "mood": "surprised",
+     "set": {
+      "twins": {
+       "expr": "confused"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "She means give it back. Then ask nicely, and maybe everyone can play together.",
+     "mood": "warm",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "pause": 0.8
+    },
+    {
+     "who": "twins",
+     "say": "Nobody ever lets us play with the big kids...",
+     "mood": "sad",
+     "set": {
+      "twins": {
+       "expr": "sad"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Oh. Then... you're on my team.",
+     "tts": "[small]Oh. [warm]Then... you're on my team.",
+     "set": {
+      "baby": {
+       "expr": "soft"
+      },
+      "twins": {
+       "expr": "happy"
+      }
+     },
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "rooftop_eve",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "happy",
+     "prop": "notebook"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "laugh"
+    },
+    "twins": {
+     "x": 0.5,
+     "s": 0.7,
+     "expr": "happy",
+     "y": 0.92,
+     "z": -1
+    },
+    "bhulu": {
+     "x": 0.5,
+     "s": 0.6,
+     "expr": "happy",
+     "y": 1.05,
+     "z": 1
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "That evening, Shanti Apartments had its first ever eight-person rooftop cricket match.",
+     "mood": "warm"
+    },
+    {
+     "who": "narr",
+     "say": "Bhulu was wicketkeeper. He was terrible at it. Nobody minded.",
+     "mood": "laugh",
+     "set": {
+      "bhulu": {
+       "expr": "happy"
+      }
+     },
+     "pause": 0.8
+    },
+    {
+     "who": "baby",
+     "say": "Case closed. The Stairwell Heist. Detective: Bhulu, descendant of Sarama.",
+     "mood": "proud",
+     "set": {
+      "baby": {
+       "expr": "happy"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Lesson: the Panis weren't evil. They were left out.",
+     "mood": "warm",
+     "pause": 0.8
+    },
+    {
+     "who": "baby",
+     "say": "But still... no bribes.",
+     "tts": "[tease]And still... [laugh]no bribes.",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "sfx": "pop",
+     "pause": 1.2
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verse",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "RV 10.108.2",
+   "refl": "Rig Veda · Mandala 10 · Sukta 108 · Rik 2 (Sarama)",
+   "dur": 13,
+   "deva": "इन्द्रस्य दूतीरिषिता चरामि\nमह इच्छन्ती पणयो निधीन्वः",
+   "iast": "indrasya dūtīr iṣitā carāmi\nmaha icchantī paṇayo nidhīn vaḥ",
+   "meaning": "I come as Indra's messenger, seeking your great hidden treasures, Panis."
+  },
+  {
+   "ref": "RV 10.108.2",
+   "refl": "Rig Veda 10.108.2 · second half",
+   "dur": 13,
+   "deva": "अतिष्कदो भियसा तन्न आवत्\nतथा रसाया अतरं पयांसि",
+   "iast": "atiṣkado bhiyasā tan na āvat\ntathā rasāyā ataraṃ payāṃsi",
+   "meaning": "The fear of leaping helped me; that is how I crossed the waters of the Rasa."
+  },
+  {
+   "ref": "RV 10.108.11",
+   "refl": "Rig Veda 10.108.11 (Sarama's last words)",
+   "dur": 13,
+   "deva": "दूरमित पणयो वरीय\nउद्गावो यन्तु मिनतीरृतेन",
+   "iast": "dūram ita paṇayo varīya\nud gāvo yantu minatīr ṛtena",
+   "meaning": "Go far away, Panis, far away! Let the cows come out by the right way."
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "Sarama was scared of the river and jumped anyway, and she turned down the bribe.",
+    "Be brave. Be loyal."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Nose test: hide a fruit at home. Who can find it by smell alone?",
+    "Act out the Sarama and Panis conversation with a friend.",
+    "Is there a dog in your lane that people look after? What's its name?"
+   ],
+   "dur": 12
+  },
+  {
+   "kind": "text",
+   "kicker": "Sources",
+   "lines": [
+    "Rig Veda 10.108.1, 2, 11 (Sarama and the Panis). Ma's: RV 10.14 (the Sarameyas, paraphrase).",
+    "Callbacks: Baby as Feluda (Season 1), the teaser at the end of Season 2."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: Talking to Rivers",
+   "sub": "Season 3 · Ep 2",
+   "dur": 6,
+   "music": "fun"
+  }
+ ]
+}

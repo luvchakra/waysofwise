@@ -1,0 +1,81 @@
+import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
+from episodes.build.dsl import *
+TEAM = {"baby": c(0.5, 0.88, "think"), "rohan": c(0.17, 0.8, "confused", y=1.02, z=-1), "mishti": c(0.83, 0.72, "think", y=1.02, z=-1)}
+S = [
+ title_shot("ribhus", "Baba & Baby. Season 3: Legends and Rebels", "Episode 5: The Three Brothers Who Out-Built the Gods", "Episode five: The Three Brothers Who Out-Built the Gods."),
+ shot("school", [
+   b("N", "Mrs Banerjee wrote the challenge on the board on Friday, in her scariest chalk.", "mystery", sfx="sting"),
+   b("banerjee", "Craft fair, Monday. Teams of three. Rule: one box only. Make FOUR useful things from it.", tts="[sure]Craft fair, Monday. Teams of three. [mystery]Rule: one box only. [proud]Make four useful things from it."),
+   b("rohan", "Four from one? That's not a craft. That's a magic trick.", tts="[whisper]Four from one? [tease]That's not a craft. That's a magic trick."),
+   b("B", "We're taking THAT box. The one the new lab fridge came in.", tts="[sure]We're taking that box. [excited]The one the new lab fridge came in.", set={"baby": {"expr": "smug"}}),
+   b("mishti", "It's huge!", "surprised"),
+   b("B", "Exactly. More box, more things.", "proud", pause=0.8),
+  ], cast={"banerjee": c(0.5, 0.9, "smug", "book"), "baby": c(0.2, 0.72, "think", y=1.02, z=1), "rohan": c(0.82, 0.7, "confused", y=1.02, z=1)}),
+ shot("living_box", [
+   b("N", "By Saturday morning, the box was lying on Baby's living-room floor. And three children were lying around it, out of ideas.", "disappointed"),
+   b("mishti", "A house.", "thinking"),
+   b("rohan", "That's one thing.", "disappointed"),
+   b("mishti", "A BIG house?", tts="[curious]A big house?"),
+   b("rohan", "Still one thing.", "disappointed", pause=0.6),
+   b("F", "One into four. Did your teacher read the Rig Veda?", tts="[laugh]One into four. [tease]Did your teacher read the Rig Veda?", set={"baba": {"enter": True}}, sfx="pop"),
+   b("B", "Don't tell me there's a hymn about this.", "surprised", set={"baby": {"expr": "surprised"}}),
+   b("F", "There's a hymn about this. Book 1, Hymn 161. Three brothers. One cup. A challenge from the gods.", tts="[tease]There's a hymn about this. [sure]Book one, Hymn one sixty-one. [mystery]Three brothers. One cup. A challenge from the gods.", sfx="gong"),
+   b("rohan", "Biscuits and lore. Go.", "excited", set={"rohan": {"expr": "grin"}}, pause=0.8),
+  ], cast=dict(TEAM, baba=c(0.78, 0.95, "smile", y=0.9, z=-1))),
+ shot("ribhus", [
+   b("F", "There were three brothers called the Ribhus. Ribhu, Vibhvan and Vaja, the sons of Sudhanvan. And they were humans. Not gods. Just very, very good at making things.", "warm"),
+   b("rohan", "Like engineers?", "curious"),
+   b("F", "Engineers, carpenters, inventors, all in one. They built a chariot that rolled without horses for the Ashvins, the twin doctors of the gods.", "proud"),
+   b("F", "Their parents were very old... and the Ribhus made them young again.", "mystery"),
+   b("mishti", "That's not craft. That's skincare.", "tease", pause=0.6),
+   b("F", "Now, the gods had one cup, made by Tvashtar, the craftsman of the gods. The finest cup in the universe. And they sent Agni, the fire, with a challenge.", "mystery"),
+   b("F", "Make the one cup into four. Sons of Sudhanvan, if you can do this, you will be honoured along with the gods.", "wonder", sfx="twinkle", pause=1.2),
+   b("B", "One cup into four. Same as Mrs Banerjee!", tts="[thinking]One cup into four. [surprised]Same as Mrs Banerjee!"),
+   b("F", "And they did it. And the gods kept their word. Three humans got a share of the offering, right next to the gods.", "proud"),
+   b("rohan", "Humans who levelled up into gods. Just by being good at their job.", "surprised"),
+   b("F", "By being very, very good at their job. And practising for years. Not magic. Skill.", "sure", pause=1.0),
+  ], cam=[[1.0, 0.5, 0.5], [1.1, 0.6, 0.48]]),
+ shot("living_box", [
+   b("mishti", "But how? How do you make one cup into four?", "curious"),
+   b("F", "The hymn doesn't give the instructions. Very annoying for us.", "laugh", set={"baba": {"expr": "laugh"}}),
+   b("M", "It gives a clue, actually. Your Grandpa loved this bit. Verse nine.", "tease", set={"ma": {"enter": True}}, sfx="pop"),
+   b("M", "The brothers are arguing. One says water is the greatest. The second says fire is the greatest. The third praises the rain cloud.", "warm"),
+   b("M", "And then: speaking the truth, they shaped the cups.", "mystery", pause=1.0),
+   b("B", "They argued... and then built it anyway. Three opinions, one project.", tts="[thinking]They argued... [surprised]and then built it anyway. [wonder]Three opinions, one project."),
+   b("M", "Isn't that the real trick? Not one cup into four. Three brains into one.", "warm", set={"ma": {"expr": "smile"}}, pause=1.0),
+   b("B", "New plan. Everyone gets a different idea. And we don't argue. We combine.", "sure", set={"baby": {"expr": "grin"}}, hop=True, sfx="pop", pause=0.8),
+  ], cast={"baby": c(0.29, 0.92, "think"), "ma": c(0.73, 0.95, "soft"), "mishti": c(0.52, 0.66, "think", y=0.92, z=-2)}),
+ shot("living_box", [
+   b("rohan", "A desk organiser. My desk is a disaster.", "tease"),
+   b("mishti", "A puppet theatre! I want to do a show.", "excited"),
+   b("B", "A bird feeder. The sparrows on our balcony have nowhere to sit.", "warm"),
+   b("rohan", "That's three. We need four.", "thinking", pause=0.6),
+   b("N", "They worked all Saturday and all Sunday. Baba did the cutting. The craft knife was not for children, Ma said, very firmly.", "tease"),
+   b("N", "Measure. Mark. Cut. Fold. Glue. Paint. And at the end... a pile of scraps.", "neutral", sfx="whoosh"),
+   b("rohan", "Fourth thing... rubbish?", "disappointed"),
+   b("mishti", "No! It's a puzzle. Put the scraps back together, and you get the shape of the box. A box jigsaw!", tts="[thinking]No! [surprised]It's a puzzle. [excited]Put the scraps back together, and you get the shape of the box. A box jigsaw!", set={"mishti": {"expr": "happy"}}, hop=True, sfx="twinkle", pause=0.8),
+  ], cast=TEAM, music="fun"),
+ shot("craftfair", [
+   b("banerjee", "Desk organiser. Puppet theatre. Bird feeder. And this?", "curious", set={"banerjee": {"expr": "think"}}),
+   b("B", "A jigsaw. Made from the leftovers. Nothing wasted. Four from one.", "proud", set={"baby": {"expr": "smug"}}),
+   b("banerjee", "And who are these three men?", "curious"),
+   b("rohan", "The Ribhus! Three brothers who turned one cup into four. Rig Veda, Book 1, Hymn 161. We're kind of their fan club.", tts="[proud]The Ribhus! Three brothers who turned one cup into four. [sure]Rig Veda, Book one, Hymn one sixty-one. [tease]We're kind of their fan club."),
+   b("N", "They didn't win first prize. That went to a Class 8 solar oven. But they got a special mention: Best Teamwork and Zero Waste.", "warm", sfx="gong", pause=0.8),
+  ], cast={"banerjee": c(0.75, 0.9, "smile", "book"), "baby": c(0.3, 0.9, "happy"), "rohan": c(0.52, 0.7, "grin", y=0.92, z=-1)}),
+ shot("rooftop_day", [
+   b("N", "The bird feeder went home to Baby's balcony. On Tuesday morning, a sparrow sat on the pencil perch.", "wonder", sfx="twinkle"),
+   b("B", "Look. Our first customer.", "whisper", set={"baby": {"expr": "happy"}}),
+   b("F", "The Ribhus would be proud.", "warm", set={"baba": {"expr": "smile"}}, pause=1.2),
+  ], cast={"baby": c(0.29, 0.95, "soft", "feeder"), "baba": c(0.73, 1.0, "soft", "glass")}),
+]
+CARDS = [
+ drop(),
+ verse("RV 1.161.2", "Rig Veda · Mandala 1 · Sukta 161 · Rik 2 · rishi Dirghatamas", "एकं चमसं चतुरः कृणोतन\nतद्वो देवा अब्रुवन्तद्व आगमम्", "ekaṃ camasaṃ caturaḥ kṛṇotana\ntad vo devā abruvan tad va āgamam", "Make the one cup into four: this the gods told you, and I have come to tell it."),
+ verse("RV 1.161.2", "Rig Veda 1.161.2 · second half", "सौधन्वना यद्येवा करिष्यथ\nसाकं देवैर्यज्ञियासो भविष्यथ", "saudhanvanā yady evā kariṣyatha\nsākaṃ devair yajñiyāso bhaviṣyatha", "Sons of Sudhanvan, if you do this, you will be worthy of worship along with the gods."),
+ text("More from Hymn 161 (Paraphrase)", ["1.161.3: make a horse, a chariot and a cow, and make your two old parents young again.", "1.161.9 (Ma's): one said water is greatest, one said fire, one the rain cloud; speaking the truth, they shaped the cups."], 13),
+ text("Nugget", ["The Ribhus weren't born gods. They got really, really good at making things, together.", "Skill is a superpower you can practise."]),
+ text("Explore with Baby", ["Take one empty cereal box. How many useful things can you make from it, with nothing wasted?", "Fix one small broken thing at home with a grown-up.", "Ask three people what the most important thing in the world is. Make one sentence with all three."]),
+ text("Sources", ["Rig Veda 1.161.2 (quoted); 1.161.3 and 1.161.9 (paraphrase). Rishi: Dirghatamas.", "Callbacks: One Truth, Many Names (S1 Ep 4), From Palm Leaf to Pixel (S2 Ep 8), One Veda, Four Boxes (S2 Ep 4)."]),
+ nxt("Next: Girls Who Wrote the Veda", "Season 3 · Ep 6"),
+]
+save("s3e05", "The Three Brothers Who Out-Built the Gods", S, CARDS)

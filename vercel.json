@@ -2,10 +2,16 @@
   "regions": [
     "bom1"
   ],
+  "git": {
+    "deploymentEnabled": {
+      "**": false,
+      "main": true
+    }
+  },
   "cleanUrls": true,
   "redirects": [
     {
-      "source": "/:path((?:e|api)/.*|sw\\.js|manifest\\.webmanifest|robots\\.txt)",
+      "source": "/:path((?:e|api|img)/.*|.*\\.(?:svg|png|jpg|jpeg|webp|ico|js|css|json|webmanifest|txt|xml|mp4|m4a))",
       "has": [
         {
           "type": "host",
@@ -25,20 +31,79 @@
       ],
       "destination": "/handoff?to=/:path",
       "permanent": false
+    },
+    {
+      "source": "/science",
+      "destination": "/superstitions",
+      "permanent": false
     }
   ],
   "rewrites": [
     {
       "source": "/e/:id",
       "destination": "/api/e?id=:id"
+    },
+    {
+      "source": "/r2/:path*",
+      "destination": "https://b894268132173e18d6dcd735bb6f7f84.r2.cloudflarestorage.com/:path*"
     }
   ],
   "functions": {
     "api/e.js": {
       "includeFiles": "{config.js,episodes.json,science.json,vedas.json}"
+    },
+    "api/dub.js": {
+      "includeFiles": "dubs/*.json",
+      "maxDuration": 60
+    },
+    "api/worker.js": {
+      "includeFiles": "dubs/*.json",
+      "maxDuration": 60
     }
   },
   "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.r2.cloudflarestorage.com; media-src 'self' blob: https://*.r2.cloudflarestorage.com; connect-src 'self' https://uunbndrocnohsicgiqdm.supabase.co wss://uunbndrocnohsicgiqdm.supabase.co https://*.r2.cloudflarestorage.com; frame-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=(), interest-cohort=()"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
     {
       "source": "/img/(.*)",
       "headers": [
@@ -49,7 +114,7 @@
       ]
     },
     {
-      "source": "/(.*)\\.(js|json|html|css)",
+      "source": "/(.*)\\.(js|json|css)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -58,11 +123,29 @@
       ]
     },
     {
+      "source": "/(.*)\\.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
       "source": "/",
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=300, stale-while-revalidate=86400"
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/((?!api/|img/|e/)[^.]*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
         }
       ]
     },

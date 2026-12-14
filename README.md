@@ -1,7 +1,11 @@
 # The Ways of the Wise
 
-Static website for three animated story series: **The Ways of Whisker**, **The Way of Vedas** and **The Ways of Science**.
+Static website for three animated story series: **The Ways of Whisker**, **The Way of Vedas** and **The Ways of Superstitions**.
 It is a copy of the claude.ai artifact pages, adapted to run on GitHub Pages.
+
+## Deploys
+
+Only `main` deploys. `vercel.json` sets `git.deploymentEnabled` to `{"**": false, "main": true}`, so pushes to work branches (including `claude/*`) make no Vercel preview. This keeps the project under the free plan's 100 deployments a day. Test changes locally, then merge; the merge to `main` is the deploy. Temporary preview-only commits (upload helpers and the like) no longer get a deployment, so run such helpers from `main` briefly or another way.
 
 ## Pages
 
@@ -11,7 +15,7 @@ It is a copy of the claude.ai artifact pages, adapted to run on GitHub Pages.
 | `/whisker` | Whisker season shelf |
 | `/season?s=N` | Reels-style feed for Whisker season N (swipe up, seek bar, full screen, Auto next and Audio only toggles remembered per browser, lock-screen controls). Add `#ep05` to open an episode |
 | `/vedas` | Vedas season shelf. Episodes play in `/season?series=vedas&s=N` (`VEDAS_ON_SITE` in `config.js`; false sends them back to claude.ai) |
-| `/science` | Science season shelf. Episodes open on claude.ai until `SCIENCE_ON_SITE` is true in `config.js`, then in `/season?series=science&s=N` |
+| `/superstitions` | The Ways of Superstitions season shelf (Kaalu and Tara). Episodes play in `/season?series=superstitions&s=N` (`SCIENCE_ON_SITE` in `config.js`). Inside the code the series key is still `science` (`science.json`, R2 `science/<id>.mp4`, ids `wos01`...). `/science` and `?series=science` are old addresses: they still open Superstitions for now, and are kept free for the new The Ways of Science series |
 | `/library` | Your library: Continue watching, Shared with you, History (by day, remove or clear), Your shares, Purchases |
 | `/e/<id>` | Short share link (`api/e.js`): link preview for WhatsApp/Instagram/X, then opens the episode. `?t=42` starts at 0:42, `?r=<code>` says who shared it |
 | `/admin` | Paywall settings: per episode, video and audio can each be Free (default) or Members. Password protected |
@@ -20,7 +24,7 @@ It is a copy of the claude.ai artifact pages, adapted to run on GitHub Pages.
 
 - `episodes.json`: every Whisker episode. `season` picks its season page, `video` is the file name of its video, `poster` its still, and optional `audio` a smaller audio-only file (e.g. `ep05.m4a`) used by Audio only mode.
 - `vedas.json`: Vedas episodes. `id` is `v01`...`v10` (Season 1) and `s2e01`... (Season 2); the video API serves them from `vedas/<id>.mp4` in R2. `artifact` keeps the old claude.ai link.
-- `science.json`: Science episodes. `id` is `wos01`, `wos02`, ...; the video API serves them from `science/<id>.mp4` in R2.
+- `science.json`: The Ways of Superstitions episodes. `id` is `wos01`, `wos02`, ...; the video API serves them from `science/<id>.mp4` in R2.
 - `img/`: posters.
 
 ## Videos
@@ -37,6 +41,7 @@ The videos are not in this repository. `config.js` decides where they come from:
 1. Upload `epNN.mp4` to the video host.
 2. Add `img/epNN.jpg`.
 3. Add a row to `episodes.json` with `id`, `n`, `title`, `len`, `poster`, `nugget`, `season` and `video`.
+4. Burned-in captions must sit in the Instagram Reels safe zones (Whisker: `production/whisker/SAFE-ZONES.md`). Check the video first with `python3 production/safe_zones.py epNN.mp4`; it exits 1 if any text falls where Instagram covers the frame.
 
 ## Differences from the claude.ai version
 
@@ -59,7 +64,7 @@ The videos are not in this repository. `config.js` decides where they come from:
 ## Paywall, sign-in and members
 
 - Viewers sign in on `/account` with an emailed link (Supabase Auth). `auth.js` holds the session and sends its token to the API.
-- Signed-out visitors get only the landing page (`/` shows it when this browser holds no sign-in) and can't play anything. `gate.js data-guard` sends them from the series, episode and library pages back to it, remembering the page; a shared `/e/<id>` link keeps its preview and works the same way, and signing in on `/account` goes straight back to the remembered episode.
+- Signed-out visitors get only the public pages (landing `/`, `/parents`, `/privacy`, `/terms`, and `/account` to join or log in) and can't play anything. `gate.js data-guard` sends them from the series, episode, library and admin pages straight to the log-in page (`/account`), remembering the page; a shared `/e/<id>` link keeps its preview and works the same way, and signing in on `/account` goes straight back to the remembered page. While signed in, `gate.js` also checks the session with Supabase when the page opens, when the tab comes back into view and every 5 minutes: if the sign-in ran out or was ended on the server (or this browser signed out in another tab), the viewer is sent to the log-in page with `?ended=1` and comes back to where they were after logging in.
 - `api/video.js` gives each episode a short-lived signed R2 link (`<id>.mp4` or `<id>.m4a`), 401 when the viewer is not signed in (token checked against Supabase's JWT keys, or `/auth/v1/user`), or 402 when that part is for members.
 - `api/paywall.js` reads the flags (public) and saves them (Supabase admins only, from `/admin`).
 - Supabase project `uunbndrocnohsicgiqdm`: table `profiles` (one row per signed-in viewer: `is_admin`, `membership_status`, `member_until`, payment provider ids), table `paywall` (per-episode `video_locked`, `audio_locked`), functions `is_member()`, `is_admin()`, `get_paywall()`, `set_paywall()`, `my_account()`.
@@ -85,3 +90,7 @@ The videos are not in this repository. `config.js` decides where they come from:
 ## Moving sign-ins to waysofwise.com
 
 Browsers keep sign-ins per web address. `waysofwise.vercel.app` now sends pages through `/handoff` (a temporary redirect, see `vercel.json`), which carries a signed-in viewer's session and resume points to `waysofwise.com` in the URL fragment. `config.js` stores them there and cleans the address bar. Share links (`/e/`) and `/api/` still redirect straight to waysofwise.com.
+
+## Profile pictures
+
+Signed-in viewers tap the round picture on the Account page and pick one of 12 original animal faces (`img/avatars/*.svg`, listed in `config.js` `AVATARS`), or their first letter. The choice is saved in the account's Supabase user metadata (`avatar`), so it follows them to every device without a database change. It shows on the Account page, the top-bar account icon on every page and the Library header. There are no photo uploads, which keeps it safe for children.

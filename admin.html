@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Admin portal · The Ways of the Wise</title>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Yatra+One&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="site.css">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/img/app/apple-180.png">
@@ -57,6 +57,17 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
 .tg[aria-pressed=true]{background:rgba(224,86,107,.25);color:#ffc2cc}
 .tg[aria-pressed=true]::before{background:#e0566b}
 .tg.chg{box-shadow:0 0 0 2px #ffd166}
+.dlx{display:inline-flex;align-items:center;gap:5px;border:2px solid var(--line);border-radius:99px;padding:5px 11px;min-height:36px;background:transparent;color:var(--ink);font:700 13px/1 Inter,sans-serif;cursor:pointer}
+.dlx[disabled]{opacity:.6;cursor:progress}
+/* Insta / YT upload text: folded per episode, one copy button per part */
+.dlx[aria-expanded=true]{background:var(--acc,#f29a2e);border-color:transparent;color:#2b1a1e}
+.upl{grid-column:1/-1;display:grid;gap:8px;margin-top:6px;padding:10px;border-radius:14px;background:rgba(255,255,255,.04)}
+.upl .lg{display:flex;gap:6px}.upl .lg button{border:1px solid var(--line);border-radius:99px;padding:3px 10px;background:transparent;color:var(--ink);font:600 12px/1.4 Inter,sans-serif;cursor:pointer}
+.upl .lg button[aria-pressed=true]{background:var(--ink);color:#1a1018}
+.up{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center}
+.up span{font:700 12.5px/1.2 Inter,sans-serif;color:var(--mute)}.up span small{font-weight:500;margin-left:6px}.up span small.over{color:#ff9aa8}
+.up .cp{border:2px solid var(--line);border-radius:99px;padding:3px 12px;min-height:30px;background:transparent;color:var(--ink);font:700 12.5px/1 Inter,sans-serif;cursor:pointer}
+.up pre{grid-column:1/-1;margin:0;max-height:5.6em;overflow:auto;white-space:pre-wrap;word-break:break-word;font:13px/1.4 Inter,sans-serif;padding:6px 8px;border-radius:8px;background:rgba(0,0,0,.25)}
 @media(min-width:620px){.ep{grid-template-columns:40px 1fr auto}.ep img{grid-row:auto}}
 .note{margin-top:12px;border-radius:20px;padding:16px;background:var(--card);color:var(--mute)}
 .note b{color:var(--ink)}
@@ -67,9 +78,13 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
 .bar button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);font:700 14px Inter,sans-serif}
 .bar button:disabled{opacity:.45;cursor:default}
 
-/* tabs: Paywall | Offers & pilots */
-.atabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:5px;margin:0 0 16px;border-radius:99px;background:var(--card)}
-.atabs button{border:0;border-radius:99px;min-height:46px;padding:0 6px;background:transparent;color:var(--mute);font:800 16px/1.05 'Baloo 2',sans-serif;cursor:pointer}
+/* tabs: size to their labels, one row; scrolls sideways on narrow screens instead of wrapping */
+.atabs{display:flex;width:max-content;max-width:100%;gap:2px;padding:4px;margin:0 0 16px;border-radius:99px;background:var(--card);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.atabs::-webkit-scrollbar{display:none}
+.atabs button{flex:0 0 auto;white-space:nowrap;border:0;border-radius:99px;min-height:38px;padding:0 16px;background:transparent;color:var(--mute);font:800 15px/1.05 'Baloo 2',sans-serif;cursor:pointer}
+.atabs button:hover{color:var(--ink)}
+/* phones: all six tabs fit in one row, none hidden off the edge (it still scrolls if a tab is ever added and they can't fit) */
+@media(max-width:640px){.atabs{width:100%;gap:0;padding:3px}.atabs button{flex:1 1 auto;padding:0 clamp(4px,1.5vw,12px);font-size:clamp(12px,3.5vw,15px)}}
 .pw{display:flex;gap:8px}.pw input{flex:1}
 .saved{font:700 12.5px/1.3 Inter,sans-serif;color:#9fe0b4}
 .row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.row2 button{flex:1 1 160px;border:0;border-radius:16px;min-height:52px;font:800 16px/1 'Baloo 2',sans-serif;cursor:pointer}
@@ -100,6 +115,30 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
 .ua{display:grid;grid-template-columns:1fr auto;gap:3px 10px;padding:11px 2px;border-top:1px solid rgba(255,255,255,.07)}
 .ua b{font:600 14.5px/1.3 Inter,sans-serif;overflow-wrap:anywhere}
 .ua small{grid-column:1/-1;color:var(--mute);font-size:12.5px}
+/* planning */
+.plan{margin:22px 0 10px;font:800 26px/1.1 'Baloo 2',sans-serif}.plan+p{margin:0 0 12px;color:var(--mute);font-size:14px}
+.ideas{margin:0;padding-left:20px;font-size:14.5px;line-height:1.5}.ideas li{margin:6px 0}.ideas b{color:#ffd166}
+.wk{display:flex;align-items:flex-end;gap:4px;height:110px;border-bottom:1px solid var(--line)}
+.wk i{flex:1;border-radius:5px 5px 0 0;background:#22b8a9;min-height:2px}.wk i.z{background:rgba(255,255,255,.08)}
+.coh{width:100%;border-collapse:separate;border-spacing:3px;font:600 12.5px/1 Inter,sans-serif}
+.coh th{color:var(--mute);font-weight:600;text-align:center;padding:4px}.coh th:first-child,.coh td:first-child{text-align:left;white-space:nowrap}
+.coh td{text-align:center;padding:9px 4px;border-radius:8px}
+.hm{display:grid;grid-template-columns:34px repeat(24,1fr);gap:2px;font:600 10.5px/1 Inter,sans-serif;color:var(--mute)}
+.hm i{aspect-ratio:1;border-radius:3px;background:rgba(255,255,255,.05)}.hm span{display:flex;align-items:center}
+.hm em{font-style:normal;text-align:center;white-space:nowrap;overflow:visible}
+.hl{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:620px){.hl{grid-template-columns:repeat(4,1fr)}}
+.hl div{border-radius:16px;padding:12px;background:rgba(255,255,255,.05)}.hl b{display:block;font:800 24px/1 'Baloo 2',sans-serif}.hl small{color:var(--mute);font:600 12px/1.3 Inter,sans-serif}
+
+/* email templates & hook */
+.hk{display:inline-block;padding:4px 10px;border-radius:99px;font:700 12px/1.2 Inter,sans-serif;background:rgba(255,255,255,.08);color:var(--mute)}
+.hk.on{background:rgba(91,209,127,.2);color:#9fe0b4}
+.steps{margin:8px 0 12px;padding-left:20px;color:var(--mute);font-size:14px}.steps li{margin:4px 0}.steps b{color:var(--ink)}
+.url{display:flex;gap:6px;align-items:center;margin:6px 0;padding:8px 10px;border-radius:12px;background:var(--bg);font:600 12.5px/1.3 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.url button{flex:none;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:6px 10px;font:700 12px/1 Inter,sans-serif;cursor:pointer}
+.inv textarea{width:100%;min-height:220px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:500 13px/1.45 ui-monospace,Menlo,monospace;resize:vertical}
+.inv textarea:focus{outline:none;border-color:#ffd166}
+.prev{width:100%;height:420px;border:0;border-radius:16px;background:#fff7ec;margin-top:10px}
+.ph{color:var(--mute);font-size:12.5px;line-height:1.5}.ph code{background:var(--bg);padding:1px 5px;border-radius:6px;color:var(--ink)}
 /* offers & pilots */
 .card{border-radius:22px;padding:16px;background:var(--card);margin-bottom:14px}
 .card h2{margin:0 0 2px;font:800 22px/1.15 'Baloo 2',sans-serif}
@@ -140,24 +179,37 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
 .pl .acts button.rv{border-color:rgba(224,86,107,.5);color:#ffb3bf}
 .empty{color:var(--mute);padding:10px 2px}
 .tip{color:var(--mute);font-size:13px;margin:10px 0 0}
+.inv textarea.bl{min-height:130px;font:500 14px/1.5 Inter,sans-serif}
+.inv .fileb input{min-height:0;padding:10px 12px;font:500 14px/1.2 Inter,sans-serif}
+.bsum{margin:0;color:var(--mute);font-size:13.5px}
+.br{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:9px 2px;border-top:1px solid rgba(255,255,255,.07);font-size:14px}
+.br b{font:600 14px/1.3 Inter,sans-serif;overflow-wrap:anywhere}.br small{grid-column:1/-1;color:var(--mute);font-size:12.5px}
+.br .st{justify-self:end;padding:3px 9px;border-radius:99px;font:700 12px/1.2 Inter,sans-serif;background:rgba(255,255,255,.08);color:var(--mute)}
+.br .st.ok{background:rgba(91,209,127,.2);color:#9fe0b4}.br .st.err{background:rgba(224,86,107,.18);color:#ffb3bf}.br .st.go{background:rgba(255,209,102,.18);color:#ffe3a3}
+.br button{grid-column:1/-1;justify-self:start;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:5px 11px;min-height:32px;font:600 12.5px/1 Inter,sans-serif;cursor:pointer}
+.bprog{margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--ink);font-size:14px}
+.bprog button{border:1.5px solid rgba(224,86,107,.5);background:transparent;color:#ffb3bf;border-radius:99px;padding:6px 12px;min-height:34px;font:600 13px/1 Inter,sans-serif;cursor:pointer}
 </style>
 <script src="config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script src="gate.js" data-guard></script>
+<script src="/vendor/supabase.js"></script>
 <script src="auth.js"></script>
+<script src="admin-upload.js"></script>
+<link rel="stylesheet" href="/loader.css">
 </head>
 <body>
-<header class="appbar"><a class="back" href="/account" aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a class="brand" href="/" aria-label="The Ways of the Wise, home"><img src="/img/logo/mark.svg" alt="" width="30" height="30"><span>The Ways of the Wise</span></a><nav class="toplinks" aria-label="Site"><a href="/">Home</a><a href="/whisker">Whisker</a><a href="/vedas">Vedas</a><a href="/science">Science</a><a href="/library">Library</a></nav><a class="icon" href="/account" aria-label="Account" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a></header>
+<header class="appbar"><a class="back" href="/account" aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a class="brand" href="/" aria-label="The Ways of the Wise, home"><img src="/img/logo/mark.svg" alt="" width="30" height="30"><span>The Ways of the Wise</span></a><nav class="toplinks" aria-label="Site"><a href="/">Home</a><a href="/whisker">Whisker</a><a href="/vedas">Vedas</a><a href="/superstitions">Superstitions</a><a href="/library">Library</a></nav><a class="icon" href="/account" aria-label="Account" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a></header>
 <main>
  <h1>Admin portal</h1>
  <p class="sub">Choose which episodes need a membership, for video and audio separately. Everything is free unless you switch it on.</p>
  <div class="login" id="login">Sign in with your admin email on the <a href="/account">account page</a>, then come back here.</div>
  <div class="msg" id="msg" role="status"></div>
- <nav class="atabs" id="atabs" role="tablist" aria-label="Admin sections" hidden><button type="button" role="tab" id="tabPay" aria-selected="true" aria-controls="panel">Paywall</button><button type="button" role="tab" id="tabOff" aria-selected="false" aria-controls="offers">Offers</button><button type="button" role="tab" id="tabUse" aria-selected="false" aria-controls="usage">Usage</button><button type="button" role="tab" id="tabMail" aria-selected="false" aria-controls="email">Email</button></nav>
+ <nav class="atabs" id="atabs" role="tablist" aria-label="Admin sections" hidden><button type="button" role="tab" id="tabPay" aria-selected="true" aria-controls="panel">Paywall</button><button type="button" role="tab" id="tabOff" aria-selected="false" aria-controls="offers">Offers</button><button type="button" role="tab" id="tabUse" aria-selected="false" aria-controls="usage">Usage</button><button type="button" role="tab" id="tabMail" aria-selected="false" aria-controls="email">Email</button><button type="button" role="tab" id="tabVoice" aria-selected="false" aria-controls="voices">Voices</button><button type="button" role="tab" id="tabSet" aria-selected="false" aria-controls="settings">Settings</button></nav>
  <section id="panel" hidden>
-  <label class="pick"><span>Series</span><select id="series" aria-label="Series"><option value="all">All series</option><option value="whisker">The Ways of Whisker</option><option value="vedas">The Way of Vedas</option><option value="science">The Ways of Science</option></select></label>
+  <label class="pick"><span>Series</span><select id="series" aria-label="Series"><option value="all">All series</option><option value="whisker">The Ways of Whisker</option><option value="vedas">The Way of Vedas</option><option value="science">The Ways of Superstitions</option></select></label>
   <div class="sum"><div><b id="nv">0</b><small>videos for members</small></div><div><b id="na">0</b><small>audios for members</small></div><div><b id="nf">0</b><small>episodes fully free</small></div></div>
   <p class="all" id="all"></p>
-  <div class="filt"><button type="button" data-f="all" aria-pressed="true">All episodes</button><button type="button" data-f="locked" aria-pressed="false">Members only</button><span class="sp"></span><button type="button" class="ghost" id="allFree">Make this series free</button></div>
+  <div class="filt"><button type="button" data-f="all" aria-pressed="true">All episodes</button><button type="button" data-f="locked" aria-pressed="false">Members only</button><span class="sp"></span><button type="button" class="ghost" id="allFree">Make this series free</button><button type="button" class="ghost" id="allPaid">Make this series paid</button></div>
   <div id="list"></div>
  </section>
  <section id="offers" hidden>
@@ -168,7 +220,7 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
     <label>Email<input type="email" id="invEmail" inputmode="email" placeholder="friend@example.com" required></label>
     <div class="two">
      <label>Access for<select id="invDays"><option value="">No end date</option><option value="30">30 days</option><option value="60">60 days</option><option value="90">90 days</option><option value="180">6 months</option></select></label>
-     <label>WhatsApp no. (optional)<input type="tel" id="invPhone" inputmode="tel" placeholder="+91 98765 43210"></label>
+     <label>WhatsApp no. (optional)<input type="tel" id="invPhone" inputmode="tel" placeholder="98765 43210 (+91 if no code)"></label>
     </div>
     <label>Note for you (optional)<input type="text" id="invNote" maxlength="80" placeholder="e.g. school pilot"></label>
     <div class="go">
@@ -182,9 +234,28 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
    <p class="tip">Email invite sends a friendly invite from the mailbox in the Email tab. If it doesn't arrive, use WhatsApp or your own email app: the invite works the same way.</p>
   </div>
   <div class="card">
+   <h2>Invite many at once</h2>
+   <p>Paste email addresses, one per line or separated by commas. You can put a WhatsApp number after each email. Or upload a CSV file.</p>
+   <form class="inv" id="bulkForm" autocomplete="off" novalidate>
+    <label>Emails<textarea id="bulkList" class="bl" spellcheck="false" placeholder="asha@example.com, 98765 43210&#10;ravi@example.com&#10;meena@example.com"></textarea></label>
+    <div class="two">
+     <label>Access for<select id="bulkDays"><option value="">No end date</option><option value="30" selected>30 days</option><option value="60">60 days</option><option value="90">90 days</option><option value="180">6 months</option></select></label>
+     <label>Note for you (optional)<input type="text" id="bulkNote" maxlength="80" placeholder="e.g. school pilot"></label>
+    </div>
+    <label class="fileb">Upload a CSV or text file<input type="file" id="bulkFile" accept=".csv,.txt,text/csv,text/plain"></label>
+    <p class="bsum" id="bulkSum">No addresses yet.</p>
+    <div class="go">
+     <button type="button" class="em" id="bulkSend" disabled>Email all</button>
+     <button type="button" class="cp" id="bulkSave" disabled>Save only</button>
+    </div>
+   </form>
+   <div id="bulkOut"></div>
+   <p class="tip">Emails go out one every few seconds so the mailbox stays trusted. Keep this page open until it finishes. Up to 100 at a time. "Save only" adds them as Pilots without an email, so you can send each one by WhatsApp from the list below.</p>
+  </div>
+  <div class="card">
    <h2>Pilots</h2>
    <div class="pf" id="pf"><button type="button" data-p="active" aria-pressed="true">Active</button><button type="button" data-p="all" aria-pressed="false">Everyone</button></div>
-   <div id="pilots"><div class="empty">Loading…</div></div>
+   <div id="pilots"><div class="wl sm" role="status" aria-label="Loading"><img src="/img/logo/mark.svg" alt="" width="60" height="60"></div></div>
   </div>
   <div class="card">
    <h2>Offers &amp; tiers</h2>
@@ -201,6 +272,19 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
   <div class="card"><h2>Pilot activity</h2><p>How your invited testers are using the site.</p><div id="pilotUse"></div></div>
   <div class="card"><h2>Most shared</h2><div class="bars" id="topShared"></div></div>
   <p class="tip">Minutes are estimates from each viewer's saved place. Only signed-in viewing is counted.</p>
+  <h2 class="plan">Planning</h2>
+  <p>Growth, return visits and habits, to decide what to make next and when to post. Days are India time.</p>
+  <div id="planErr"></div>
+  <div class="card"><h2>What the numbers suggest</h2><ul class="ideas" id="ideas"></ul></div>
+  <div class="card"><h2>Active viewers</h2><p>People who watched at least one episode.</p><div class="hl" id="act"></div></div>
+  <div class="card"><h2>New accounts each week</h2><p id="wkNote">Last 12 weeks.</p><div class="wk" id="wk"></div><div class="axis" id="wkAxis"></div></div>
+  <div class="card"><h2>From joining to watching</h2><p>People who joined in this period, and how far they got.</p><div class="bars" id="funnel"></div></div>
+  <div class="card"><h2>Do they come back?</h2><p>Each row is the people who joined that week; the cells show how many watched again in each week after joining.</p><div style="overflow-x:auto"><table class="coh" id="coh"></table></div></div>
+  <div class="card"><h2>When people watch</h2><p id="hmNote">Episode starts by day and hour.</p><div class="hm" id="hm"></div></div>
+  <div class="card"><h2>How far viewers go</h2><p>Episodes watched per viewer in each series, all time.</p><div class="bars" id="depth"></div></div>
+  <div class="card"><h2>Where viewers stop</h2><p>Episodes most often left before the end (at least 2 viewers).</p><div class="bars" id="drop"></div></div>
+  <div class="card"><h2>Language and listening</h2><p id="lsNote">Hindi and Audio only plays in this period.</p><div class="hl" id="listen"></div></div>
+  <div class="card"><h2>Accounts</h2><p>Who to nudge: people who never confirmed, never watched, or stopped coming.</p><div class="hl" id="accts"></div></div>
  </section>
  <section id="email" hidden>
   <div class="card">
@@ -221,7 +305,74 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
     <div class="row2"><button type="button" class="sv" id="mSave">Save settings</button><button type="button" class="ts" id="mTest">Send test email</button></div>
    </form>
    <div class="out" id="mOut" role="status" hidden></div>
-   <p class="tip">Use port 465 (SSL): the email service blocks ports 25 and 587. Sign-up and magic-link emails are sent by Supabase itself; to send those from this mailbox too, enter the same details once in Supabase under Authentication, Emails, SMTP Settings.</p>
+   <p class="tip">Use port 465 (SSL): the email service blocks ports 25 and 587.</p>
+  </div>
+  <div class="card">
+   <h2>New user alerts <span class="hk" id="alState">On</span></h2>
+   <p>Get an email every time someone new joins the site: their email, how they joined, and how many users you have now. It goes to <b id="alTo">the admin emails</b>, from the mailbox above.</p>
+   <div class="row2"><button type="button" class="sv" id="alBtn">Turn alerts off</button></div>
+   <div class="out" id="alOut" role="status" hidden></div>
+  </div>
+  <div class="card">
+   <h2>Sign-in emails <span class="hk" id="hkState">Not connected</span></h2>
+   <p>Send every sign-up, magic link and password email from your mailbox with the templates below, instead of Supabase's limited mailer.</p>
+   <ol class="steps">
+    <li>In Supabase, open <b>Authentication, Hooks</b>, add a <b>Send Email</b> hook, choose <b>HTTPS</b> and use this URL:
+     <div class="url"><span id="hkUrl">https://uunbndrocnohsicgiqdm.supabase.co/functions/v1/send-email</span><button type="button" id="hkCopy">Copy</button></div></li>
+    <li>Press <b>Generate secret</b>, copy it, and paste it below. Save here first, then turn the hook on in Supabase.</li>
+   </ol>
+   <form class="inv" autocomplete="off" novalidate><label>Hook secret<input type="password" id="hkSecret" autocomplete="new-password" placeholder="v1,whsec_..."></label>
+    <div class="row2"><button type="button" class="sv" id="hkSave">Save hook secret</button></div></form>
+   <div class="out" id="hkOut" role="status" hidden></div>
+  </div>
+  <div class="card">
+   <h2>Email templates</h2>
+   <p>Edit what each email says. The preview shows it with sample details.</p>
+   <form class="inv" autocomplete="off" novalidate>
+    <label>Template<select id="tKind"></select></label>
+    <label>Subject<input type="text" id="tSubj" maxlength="200"></label>
+    <label>Body (HTML)<textarea id="tHtml" spellcheck="false"></textarea></label>
+    <p class="ph">Placeholders: <code>{{ .ConfirmationURL }}</code> the button link, <code>{{ .Token }}</code> the 6-digit code, <code>{{ .Email }}</code>, <code>{{ .NewEmail }}</code>, <code>{{ .SiteURL }}</code>, <code>{{ .Access }}</code> how long a Pilot's free access lasts (Pilot invite only), <code>{{ .Name }}</code> the new user's first name, or "there" (Welcome only).</p>
+    <div class="row2"><button type="button" class="sv" id="tSave">Save template</button><button type="button" class="ts" id="tTest">Send me a test</button></div>
+    <div class="row2"><button type="button" id="tReset" style="background:transparent;border:2px solid var(--line);color:var(--ink)">Reset to default</button></div>
+   </form>
+   <div class="out" id="tOut" role="status" hidden></div>
+   <iframe class="prev" id="tPrev" title="Email preview" sandbox=""></iframe>
+  </div>
+ </section>
+ <section id="settings" hidden>
+  <div class="card">
+   <h2>Watch offline</h2>
+   <p>How many episodes one account can keep in the app to watch with no internet (for trips), across all its phones and computers. They stay inside the app, encrypted, never as a file on the device. 0 switches it off.</p>
+   <form class="inv" id="offForm" autocomplete="off" novalidate>
+    <div class="two"><label>Episodes per account<input type="number" id="offMax" min="0" max="50" step="1" inputmode="numeric" value="3"></label>
+    <div class="go" style="grid-template-columns:1fr;align-self:end"><button type="submit" class="em" id="offSave">Save</button></div></div>
+   </form>
+   <p class="tip" id="offUse"></p>
+   <div class="out" id="offOut" role="status" hidden></div>
+  </div>
+ </section>
+ <section id="voices" hidden>
+  <div class="card">
+   <h2>Voice service</h2>
+   <p>The Sarvam API key used to make Hindi (and later other) voices. It is stored encrypted and never shown again.</p>
+   <form class="inv" id="vForm" autocomplete="off" novalidate>
+    <label>Sarvam API key<input type="password" id="vKey" placeholder="Paste the key from your Sarvam dashboard" autocomplete="off" spellcheck="false"></label>
+    <div class="row2"><button type="button" class="sv" id="vSave">Save key</button></div>
+   </form>
+   <div class="out" id="vOut" role="status" hidden></div>
+  </div>
+  <div class="card">
+   <h2>Make voices</h2>
+   <p>Each job makes every line of an episode in a few voices, so the best one can be picked. Takes about a minute.</p>
+   <div id="vJobs"></div>
+   <div class="out" id="vRun" role="status" hidden></div>
+  </div>
+  <div class="card">
+   <h2>Claude's worker access</h2>
+   <p>Lets Claude make voices with the saved key and upload or fetch episode files on its own, without this page. Claude holds the access token; only a fingerprint of it is stored here.</p>
+   <p id="wState">Checking…</p>
+   <div class="row2"><button type="button" class="ts" id="wOff" hidden>Turn off Claude's worker access</button></div>
   </div>
  </section>
 </main>
@@ -235,7 +386,10 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let KEY = '', TIERS = [], PILOTS = [], PF = 'active', loaded = false;
 const LINK = location.origin + '/invite';
-const text = email => `\u{1F31F} You're invited to be a Pilot of The Ways of the Wise!\n\nShort animated stories with big little lessons. As a Pilot, every video and audio story is open for you to try.\n\nSign in with ${email} here and everything unlocks by itself:\n${LINK}`;
+const longDay = d => new Date(d).toLocaleDateString('en-IN', {day: 'numeric', month: 'long', year: 'numeric'});
+/* how long the free Pilot access lasts: from a number of days (new invite) or an end date (existing pilot) */
+const access = (days, until) => days ? `free for ${days} days, until ${longDay(Date.now() + days * 864e5)}` : until ? `free until ${longDay(until)}` : 'free, with no end date';
+const text = (email, acc) => `Hello,\n\nYou've been invited to try The Ways of the Wise as a Pilot: short animated stories with big little lessons, for kids and families.\n\nAs a Pilot you can watch and listen to every story in every series. Your access is ${acc || access(0)}.\n\nSign in with ${email} here and everything is open for you:\n${LINK}`;
 const day = d => d ? new Date(d).toLocaleDateString(undefined, {day: 'numeric', month: 'short', year: 'numeric'}) : '';
 const out = (t, kind) => { const o = $('invOut'); o.hidden = !t; o.textContent = t; o.className = 'out' + (kind ? ' ' + kind : ''); };
 const timed = (url, opt = {}) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 15000); return fetch(url, {...opt, signal: c.signal}).finally(() => clearTimeout(t)); };
@@ -244,14 +398,118 @@ async function call(fn, args){
  const {data, error} = await sb.rpc(fn, args || {}); if (error) throw new Error(error.message); return data;
 }
 const SUB = {paywall: 'Choose which episodes need a membership, for video and audio separately. Everything is free unless you switch it on.',
- offers: 'Invite pilots to test every episode, and manage the offers people can join.', usage: 'How people are using the site: who watches, what, and how much.', email: 'Set up the mailbox the site sends its emails from.'};
-let mailLoaded = false, useLoaded = false, DAYS = 30;
-const SER_NAME = {whisker: 'Whisker', vedas: 'Vedas', science: 'Science'}, SER_C = {whisker: '#f29a2e', vedas: '#8e7dff', science: '#22b8a9'};
+ offers: 'Invite pilots to test every episode, and manage the offers people can join.', usage: 'How people are using the site: who watches, what, and how much.', email: 'Set up the mailbox the site sends from, and what each email says.', voices: 'The voice service for dubbed episodes (Hindi and more), and the voice-making jobs.',
+ settings: 'Site-wide settings, such as how many episodes each account can keep for offline viewing.'};
+let mailLoaded = false, useLoaded = false, voiceLoaded = false, setLoaded = false, DAYS = 30;
+/* Voices tab: the Sarvam key (Vault, via admin_save_voice_key) and dub jobs from dubs/<job>.json run through /api/dub */
+const DUB_JOBS = ['ep01-hi', 'ep02-hi', 'ep03-hi', 'ep04-hi', 'ep05-hi', 'ep06-hi', 'ep07-hi', 'ep08-hi', 'ep09-hi', 'ep10-hi', 'ep11-hi', 'ep12-hi'];
+const vout = (id, t, k) => { const o = $(id); o.hidden = !t; o.textContent = t; o.className = 'out' + (k ? ' ' + k : ''); };
+async function loadWorker(){
+ try { const w = await call('admin_worker_status'); $('wState').textContent = w && w.on ? `On since ${new Date(w.updated_at).toLocaleString()}.` : 'Off. Claude will ask you before turning it back on.'; $('wOff').hidden = !(w && w.on); }
+ catch(e){ $('wState').textContent = 'Could not check: ' + e.message; }
+}
+$('wOff').addEventListener('click', async () => { $('wOff').disabled = true; try { await call('admin_worker_off'); await loadWorker(); } catch(e){ $('wState').textContent = 'Could not turn it off: ' + e.message; } finally { $('wOff').disabled = false; } });
+async function loadVoices(){
+ loadWorker();
+ try { const c = await call('admin_voice_settings'); $('vKey').placeholder = c && c.has_key ? 'Key saved. Paste a new one to replace it.' : 'Paste the key from your Sarvam dashboard'; }
+ catch(e){ vout('vOut', 'Could not load the voice settings: ' + e.message + '. The database may still need its update for voices.', 'err'); }
+ $('vJobs').innerHTML = DUB_JOBS.map(j => `<div class="row2"><button type="button" class="ts" data-job="${esc(j)}">Make voices: ${esc(j)}</button></div>`).join('');
+}
+$('vSave').addEventListener('click', async () => {
+ const k = $('vKey').value.trim(); if (!k) return vout('vOut', 'Paste the key first.', 'err');
+ $('vSave').disabled = true;
+ try { await call('admin_save_voice_key', {api_key: k}); $('vKey').value = ''; $('vKey').placeholder = 'Key saved. Paste a new one to replace it.'; vout('vOut', 'Saved. The key is stored encrypted.', 'ok'); }
+ catch(e){ vout('vOut', 'Could not save: ' + e.message, 'err'); } finally { $('vSave').disabled = false; }
+});
+$('vJobs').addEventListener('click', async ev => {
+ const b = ev.target.closest('button[data-job]'); if (!b) return; b.disabled = true;
+ try {
+  const t = await window.WOTW_AUTH.token(), H = {Authorization: 'Bearer ' + t, 'Content-Type': 'application/json'};
+  const job = await fetch('/api/dub?job=' + encodeURIComponent(b.dataset.job), {headers: H}).then(r => r.ok ? r.json() : r.json().then(j => Promise.reject(new Error(j.error || r.status))));
+  // A press after a partly failed run redoes only the lines that failed (kept per job in this browser).
+  const KEY = 'wotw.dub.left.' + job.id; let left = null; try { left = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){}
+  let todo = []; for (const l of job.lines) for (const v of job.cast[l.role] || []) todo.push({n: l.n, voice: v});
+  if (Array.isArray(left) && left.length) todo = todo.filter(x => left.some(y => y.n === x.n && y.voice === x.voice));
+  const sleep = ms => new Promise(r => setTimeout(r, ms)), miss = [];
+  let done = 0, last = '';
+  for (const x of todo){
+   let ok = false;
+   // Sarvam answers 429 when calls come too fast: wait and try again (5, 10, 20, 40 s) before giving up on a line.
+   for (let a = 0; a < 5 && !ok; a++){
+    vout('vRun', `Making ${b.dataset.job}: ${done + miss.length + 1} of ${todo.length}${a ? ` (waiting for Sarvam, try ${a + 1})` : ''}…`);
+    const r = await fetch('/api/dub', {method: 'POST', headers: H, body: JSON.stringify({job: job.id, ...x})});
+    if (r.ok){ ok = true; break; }
+    last = (await r.json().catch(() => ({}))).error || r.status;
+    if (!/429|rate/i.test(String(last)) && r.status !== 429 && r.status !== 504) break;
+    await sleep(5000 * 2 ** a);
+   }
+   if (ok) done++; else { miss.push(x); if (miss.length >= 3 && !done) break; }
+   await sleep(700);
+  }
+  const rest = miss.concat(todo.slice(done + miss.length));
+  try { rest.length ? localStorage.setItem(KEY, JSON.stringify(rest)) : localStorage.removeItem(KEY); } catch(e){}
+  vout('vRun', rest.length ? `Made ${done} of ${todo.length}. ${rest.length} still to make (${last}). Press the button again to make just those.` : `Done: made all ${done} lines. Tell Claude they're ready.`, rest.length ? 'err' : 'ok');
+ } catch(e){ vout('vRun', 'Could not run the job: ' + e.message, 'err'); } finally { b.disabled = false; }
+});
+const SER_NAME = {whisker: 'Whisker', vedas: 'Vedas', science: 'Superstitions'}, SER_C = {whisker: '#f29a2e', vedas: '#8e7dff', science: '#22b8a9'};
 const num = n => Number(n || 0).toLocaleString();
 const epName = id => { const e = (window.WOTW_EPS || []).find(x => x.id === id); return e ? `${e.title}` : id; };
 const epSer = id => /^ep/.test(id) ? 'whisker' : /^wos/.test(id) ? 'science' : 'vedas';
 const bar = (label, right, frac, c) => `<div class="br" style="--c:${c}"><b>${esc(label)}</b><span>${esc(right)}</span><div class="tr"><i style="width:${Math.max(2, Math.round(frac * 100))}%"></i></div></div>`;
+const pc = (a, b) => b ? Math.round(100 * a / b) : 0;
+const DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const hr12 = h => `${h % 12 || 12} ${h < 12 ? 'am' : 'pm'}`;
+async function loadPlanning(d){
+ let u; try { u = await call('admin_planning', {days: d}); $('planErr').innerHTML = ''; }
+ catch(e){ $('planErr').innerHTML = `<div class="card"><small>Could not load planning numbers: ${esc(e.message)}.</small></div>`; return; }
+ const a = u.active || {}, f = u.funnel || {}, L = u.listen || {}, ac = u.accounts || {}, ideas = [];
+ const tile = (v, l) => `<div><b>${v}</b><small>${l}</small></div>`;
+ const wch = a.prev_wau ? Math.round(100 * (a.wau - a.prev_wau) / a.prev_wau) : null;
+ $('act').innerHTML = tile(num(a.dau), 'today') + tile(num(a.wau), `last 7 days${wch === null ? '' : ` (${wch >= 0 ? '+' : ''}${wch}% vs week before)`}`) + tile(num(a.mau), 'last 30 days') + tile(pc(a.dau, a.mau) + '%', 'of monthly viewers came today');
+ // weekly growth
+ const wk = u.weekly || [], wmax = Math.max(1, ...wk.map(x => x.joined)), wfmt = s => new Date(s + 'T00:00').toLocaleDateString(undefined, {day: 'numeric', month: 'short'});
+ $('wk').innerHTML = wk.map(x => `<i class="${x.joined ? '' : 'z'}" style="height:${Math.round(100 * x.joined / wmax)}%" title="Week of ${esc(wfmt(x.week))}: ${x.joined} joined, ${x.total} in all"></i>`).join('');
+ const last = wk[wk.length - 1] || {}, prev = wk[wk.length - 2] || {};
+ $('wkAxis').innerHTML = wk.length ? `<span>${wfmt(wk[0].week)}</span><span>This week ${num(last.joined)} · last week ${num(prev.joined)} · ${num(last.total)} in all</span><span>${wfmt(last.week)}</span>` : '';
+ // funnel
+ const steps = [['joined', 'Joined'], ['confirmed', 'Confirmed their email'], ['watched', 'Watched an episode'], ['finished', 'Finished an episode'], ['three', 'Watched 3 or more'], ['returned', 'Came back another day'], ['shared', 'Shared an episode']];
+ $('funnel').innerHTML = f.joined ? steps.map(([k, l]) => bar(l, `${num(f[k])} · ${pc(f[k], f.joined)}%`, (f[k] || 0) / f.joined, '#ffd166')).join('') : '<div class="empty">Nobody joined in this period.</div>';
+ // cohorts
+ const co = u.cohorts || [], heat = p => `background:rgba(34,184,169,${(0.08 + 0.8 * p / 100).toFixed(2)})`;
+ $('coh').innerHTML = co.length ? `<tr><th>Joined week of</th><th>People</th><th>Week 1</th><th>Week 2</th><th>Week 3</th><th>Week 4</th><th>Week 5</th></tr>` + co.map(c => `<tr><td>${esc(wfmt(c.week))}</td><td>${num(c.size)}</td>${c.w.map((n, i) => c.due[i] ? `<td style="${heat(pc(n, c.size))}" title="${n} of ${c.size}">${pc(n, c.size)}%</td>` : '<td style="opacity:.35">·</td>').join('')}</tr>`).join('') : '<tr><td class="empty">No sign-ups in the last 8 weeks.</td></tr>';
+ // heatmap
+ const W = u.when || [], grid = {}; let hmax = 1, tot = 0; W.forEach(([dw, h, c]) => { grid[dw + '_' + h] = c; hmax = Math.max(hmax, c); tot += c; });
+ const byH = Array(24).fill(0), byD = Array(7).fill(0); W.forEach(([dw, h, c]) => { byH[h] += c; byD[dw] += c; });
+ const bestH = byH.indexOf(Math.max(...byH)), bestD = byD.indexOf(Math.max(...byD));
+ $('hm').innerHTML = DOW.map((n, dw) => `<span>${n}</span>` + Array.from({length: 24}, (_, h) => { const c = grid[dw + '_' + h] || 0; return `<i title="${n} ${hr12(h)}: ${c} start${c === 1 ? '' : 's'}" style="${c ? `background:rgba(242,154,46,${(0.2 + 0.8 * c / hmax).toFixed(2)})` : ''}"></i>`; }).join('')).join('') + '<span></span>' + Array.from({length: 24}, (_, h) => `<em>${h % 6 ? '' : hr12(h).replace(' ', '')}</em>`).join('');
+ $('hmNote').textContent = tot ? `Episode starts by day and hour (${num(tot)} in this period). Busiest: ${DOW[bestD]}s, around ${hr12(bestH)}.` : 'No episode starts in this period yet.';
+ // depth
+ const dp = u.depth || {};
+ $('depth').innerHTML = ['whisker', 'vedas', 'science'].map(k => { const x = dp[k] || {}; return bar(SER_NAME[k], x.viewers ? `${num(x.viewers)} · ${x.avg} eps each · ${pc(x.two, x.viewers)}% 2+` : 'No viewers yet', pc(x.two, x.viewers) / 100, SER_C[k]); }).join('');
+ // drop-off
+ const dr = (u.dropoff || []).filter(x => x.fin < 100);
+ $('drop').innerHTML = dr.length ? dr.map(x => bar(epName(x.id), `${x.starts} started · ${x.fin}% finish · ${x.watched ?? '?'}% watched on average`, (x.watched || 0) / 100, SER_C[epSer(x.id)])).join('') : '<div class="empty">No episode is being left early yet (or too few viewers to tell).</div>';
+ // language & listening
+ $('listen').innerHTML = tile(pc(L.hi_plays, L.plays) + '%', `of plays in Hindi (${num(L.hi_plays)})`) + tile(num(L.hi_viewers), 'viewers used Hindi') + tile(pc(L.audio_plays, L.plays) + '%', `of plays Audio only (${num(L.audio_plays)})`) + tile(num(L.audio_viewers), 'viewers used Audio only');
+ $('lsNote').textContent = 'Hindi and Audio only plays in this period. Counted from 14 Dec 2026, when the player started recording the choice.';
+ // accounts
+ const prov = Object.entries(ac.providers || {}).map(([k, v]) => `${k === 'email' ? 'email' : k} ${v}`).join(' · ') || 'none';
+ $('accts').innerHTML = tile(num(ac.total), `accounts · sign in by ${esc(prov)}`) + tile(num(ac.unconfirmed), 'never confirmed their email') + tile(num(ac.never_watched), 'joined but never watched') + tile(num(ac.lapsed), 'no visit in 14+ days') + tile(num(ac.paid), 'have paid or gifted access') + tile(num(ac.pilots), 'active pilot invites');
+ // suggestions
+ if (f.joined && pc(f.watched, f.joined) < 60) ideas.push(`Only <b>${pc(f.watched, f.joined)}%</b> of new people watch anything. Put one short, strong episode right on the home page and in the welcome email.`);
+ if (ac.unconfirmed) ideas.push(`<b>${num(ac.unconfirmed)}</b> account${ac.unconfirmed === 1 ? ' has' : 's have'} not confirmed the email. Check spam placement, or resend the sign-in email.`);
+ if (f.watched && pc(f.returned, f.watched) < 40) ideas.push(`Just <b>${pc(f.returned, f.watched)}%</b> of new viewers come back another day. A weekly new-episode day and a reminder email could build the habit.`);
+ if (tot >= 5) ideas.push(`Most viewing starts on <b>${DOW[bestD]}s around ${hr12(bestH)}</b>. Release new episodes and post reels an hour or two before that.`);
+ const ranked = ['whisker', 'vedas', 'science'].filter(k => (dp[k] || {}).viewers).sort((x, y) => dp[y].avg - dp[x].avg);
+ if (ranked.length > 1) ideas.push(`<b>${SER_NAME[ranked[0]]}</b> keeps viewers longest (${dp[ranked[0]].avg} episodes each); ${SER_NAME[ranked[ranked.length - 1]]} the least (${dp[ranked[ranked.length - 1]].avg}). Lean new seasons toward what holds attention.`);
+ if (dr.length) ideas.push(`<b>${esc(epName(dr[0].id))}</b> is left early most often (${dr[0].fin}% finish). Worth a look at its opening and pace.`);
+ if (L.plays >= 10) ideas.push(L.hi_plays ? `Hindi is <b>${pc(L.hi_plays, L.plays)}%</b> of plays. ${pc(L.hi_plays, L.plays) >= 20 ? 'Worth dubbing more seasons and the other series.' : 'Keep an eye on it before dubbing more.'}` : 'Nobody has played Hindi yet. Make the language switch easier to spot before dubbing more.');
+ if (ac.lapsed) ideas.push(`<b>${num(ac.lapsed)}</b> viewer${ac.lapsed === 1 ? ' has' : 's have'} not been back in two weeks. A "new episodes" email could bring them back.`);
+ if (!ideas.length) ideas.push('Not enough viewing yet to suggest anything. Suggestions show up here as more people join and watch.');
+ $('ideas').innerHTML = ideas.map(x => `<li>${x}</li>`).join('');
+}
 async function loadUsage(d){
+ loadPlanning(d);
  DAYS = d; $('rng').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.d === d));
  $('kpi').innerHTML = '<div><b>…</b><small>Loading</small></div>';
  let u; try { u = await call('admin_usage', {days: d}); }
@@ -280,13 +538,14 @@ async function loadUsage(d){
 }
 
 function tab(which){
- $('tabPay').setAttribute('aria-selected', which === 'paywall'); $('tabOff').setAttribute('aria-selected', which === 'offers'); $('tabMail').setAttribute('aria-selected', which === 'email'); $('tabUse').setAttribute('aria-selected', which === 'usage'); $('usage').hidden = which !== 'usage';
+ $('tabPay').setAttribute('aria-selected', which === 'paywall'); $('tabOff').setAttribute('aria-selected', which === 'offers'); $('tabMail').setAttribute('aria-selected', which === 'email'); $('tabUse').setAttribute('aria-selected', which === 'usage'); $('usage').hidden = which !== 'usage'; $('tabVoice').setAttribute('aria-selected', which === 'voices'); $('tabSet').setAttribute('aria-selected', which === 'settings'); $('settings').hidden = which !== 'settings'; if (which === 'settings' && !setLoaded){ setLoaded = true; loadOffline(); } $('voices').hidden = which !== 'voices'; if (which === 'voices' && !voiceLoaded){ voiceLoaded = true; loadVoices(); }
  $('panel').hidden = which !== 'paywall'; $('offers').hidden = which !== 'offers'; $('email').hidden = which !== 'email'; $('bar').hidden = which !== 'paywall';
  document.querySelector('p.sub').textContent = SUB[which];
  if (history.replaceState) history.replaceState(null, '', which === 'paywall' ? location.pathname + location.search : '#' + which);
  if (which === 'offers' && !loaded){ loaded = true; load(); }
  if (which === 'email' && !mailLoaded){ mailLoaded = true; loadMail(); }
  if (which === 'usage' && !useLoaded){ useLoaded = true; loadUsage(DAYS); }
+ const on = document.querySelector('#atabs [aria-selected=true]'), bar = $('atabs'); if (on && bar.scrollWidth > bar.clientWidth) bar.scrollTo({left: on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2, behavior: 'smooth'});
 }
 const mout = (t, kind) => { const o = $('mOut'); o.hidden = !t; o.textContent = t; o.className = 'out' + (kind ? ' ' + kind : ''); };
 function fillMail(c){
@@ -295,10 +554,79 @@ function fillMail(c){
  $('mSaved').hidden = !c.has_password; $('mPass').placeholder = c.has_password ? 'Type a new password to replace it' : 'Mailbox password';
 }
 async function loadMail(){
- try { fillMail(await call('admin_email_settings')); if (!$('mHost').value) $('mHost').value = 'smtpout.secureserver.net'; }
+ loadTpls();
+ try { const c = await call('admin_email_settings'); fillMail(c); hookState(c); alertState(c); if (!$('mHost').value) $('mHost').value = 'smtpout.secureserver.net'; }
  catch(e){ mout('Could not load the email settings: ' + e.message + '. The database may still need its update for email.', 'err'); }
 }
+
+/* sign-in email hook + templates */
+let TPLS = [];
+const tout = (t, k) => { const o = $('tOut'); o.hidden = !t; o.textContent = t; o.className = 'out' + (k ? ' ' + k : ''); };
+const hout = (t, k) => { const o = $('hkOut'); o.hidden = !t; o.textContent = t; o.className = 'out' + (k ? ' ' + k : ''); };
+const SAMPLE = {ConfirmationURL: 'https://waysofwise.com/account.html#sample-link', Token: '123456', Email: 'friend@example.com', NewEmail: 'new@example.com', SiteURL: 'https://waysofwise.com', TokenHash: 'sample', RedirectTo: 'https://waysofwise.com/account.html', Access: 'free for 30 days, until 12 January 2027', Name: 'Asha'};
+const fillT = (t, html) => String(t || '').replace(/\{\{\s*\.(\w+)\s*\}\}/g, (m, k) => k in SAMPLE ? (html ? esc(SAMPLE[k]) : SAMPLE[k]) : '');
+function alertState(c){
+ c = c || {}; const on = c.signup_alerts !== false;
+ $('alState').textContent = on ? 'On' : 'Off'; $('alState').className = 'hk' + (on ? ' on' : '');
+ $('alBtn').textContent = on ? 'Turn alerts off' : 'Turn alerts on'; $('alBtn').dataset.on = on ? '1' : '';
+ if (Array.isArray(c.alert_to) && c.alert_to.length) $('alTo').textContent = c.alert_to.join(', ');
+}
+$('alBtn').addEventListener('click', async () => {
+ const want = !$('alBtn').dataset.on; $('alBtn').disabled = true;
+ const o = $('alOut');
+ try { alertState(await call('admin_set_signup_alerts', {enabled: want})); o.hidden = false; o.className = 'out ok'; o.textContent = want ? 'Alerts are on. You will get an email for each new user.' : 'Alerts are off.'; }
+ catch(e){ o.hidden = false; o.className = 'out err'; o.textContent = 'Not changed: ' + e.message; }
+ $('alBtn').disabled = false;
+});
+function hookState(c){ const on = !!(c && c.has_hook_secret); $('hkState').textContent = on ? 'Secret saved' : 'Not connected'; $('hkState').className = 'hk' + (on ? ' on' : ''); }
+function showTpl(){
+ const t = TPLS.find(x => x.kind === $('tKind').value); if (!t) return;
+ $('tSubj').value = t.subject; $('tHtml').value = t.html; preview();
+}
+function preview(){ $('tPrev').srcdoc = '<!DOCTYPE html><meta charset="utf-8"><body style="margin:0">' + fillT($('tHtml').value, true); }
+async function loadTpls(){
+ try { TPLS = await call('admin_email_templates') || []; }
+ catch(e){ tout('Could not load templates: ' + e.message + '. The database may still need its update for templates.', 'err'); return; }
+ const cur = $('tKind').value;
+ $('tKind').innerHTML = TPLS.map(t => `<option value="${esc(t.kind)}">${esc(t.name)}${t.edited ? ' (edited)' : ''}</option>`).join('');
+ if (cur && TPLS.some(t => t.kind === cur)) $('tKind').value = cur;
+ showTpl();
+}
+$('tKind').addEventListener('change', () => { tout(''); showTpl(); });
+let PT = 0; $('tHtml').addEventListener('input', () => { clearTimeout(PT); PT = setTimeout(preview, 250); });
+$('tSave').addEventListener('click', async () => {
+ $('tSave').disabled = true;
+ try { TPLS = await call('admin_save_email_template', {kind: $('tKind').value, subject: $('tSubj').value, html: $('tHtml').value}); await loadTpls(); tout('Template saved. New emails use it right away.', 'ok'); }
+ catch(e){ tout('Not saved: ' + e.message, 'err'); }
+ $('tSave').disabled = false;
+});
+$('tReset').addEventListener('click', async ev => {
+ const b = ev.currentTarget; if (!b.dataset.armed){ b.dataset.armed = 1; b.textContent = 'Tap again to reset this template'; setTimeout(() => { delete b.dataset.armed; b.textContent = 'Reset to default'; }, 4000); return; }
+ delete b.dataset.armed; b.textContent = 'Reset to default';
+ try { await call('admin_save_email_template', {kind: $('tKind').value, reset: true}); await loadTpls(); tout('Back to the default template.', 'ok'); }
+ catch(e){ tout('Not reset: ' + e.message, 'err'); }
+});
+$('tTest').addEventListener('click', async () => {
+ $('tTest').disabled = true; tout('Sending a test of the saved template…');
+ try {
+  const sb = await window.WOTW_AUTH.client(); if (!sb) throw new Error('Sign-in service not reachable');
+  const {data, error} = await sb.functions.invoke('send-email', {body: {kind: 'template_test', template: $('tKind').value}});
+  let j = data; if (error){ try { j = await error.context.json(); } catch(x){ j = {error: error.message}; } }
+  tout(j && j.sent ? 'Test sent to ' + j.to + '. It uses the saved version, so save first if you changed it.' : 'Not sent: ' + ((j && j.error) || 'unknown error'), j && j.sent ? 'ok' : 'err');
+ } catch(e){ tout('Not sent: ' + e.message, 'err'); }
+ $('tTest').disabled = false;
+});
+$('hkCopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('hkUrl').textContent); $('hkCopy').textContent = 'Copied'; } catch(e){ $('hkCopy').textContent = 'Select it'; } setTimeout(() => $('hkCopy').textContent = 'Copy', 2000); });
+$('hkSave').addEventListener('click', async () => {
+ const v = $('hkSecret').value.trim(); if (!/^(v1,)?whsec_[A-Za-z0-9+/=]{16,}$/.test(v)){ hout('Paste the secret Supabase generated. It starts with v1,whsec_', 'err'); return; }
+ $('hkSave').disabled = true;
+ try { hookState(await call('admin_save_hook_secret', {secret: v})); $('hkSecret').value = ''; hout('Saved. Now turn the Send Email hook on in Supabase, then try a magic link to check it.', 'ok'); }
+ catch(e){ hout('Not saved: ' + e.message, 'err'); }
+ $('hkSave').disabled = false;
+});
 $('tabMail').addEventListener('click', () => tab('email'));
+$('tabVoice').addEventListener('click', () => tab('voices'));
+$('tabSet').addEventListener('click', () => tab('settings'));
 $('tabUse').addEventListener('click', () => tab('usage'));
 $('rng').addEventListener('click', ev => { const b = ev.target.closest('button[data-d]'); if (b) loadUsage(+b.dataset.d); });
 $('mSave').addEventListener('click', async () => {
@@ -327,6 +655,18 @@ $('mTest').addEventListener('click', async () => {
 $('tabPay').addEventListener('click', () => tab('paywall'));
 $('tabOff').addEventListener('click', () => tab('offers'));
 
+/* Watch offline limit (supabase/016_offline_limit.sql: app_settings.offline_max, checked by offline_claim before each save) */
+const oout = (t, kind) => { const o = $('offOut'); o.hidden = !t; o.textContent = t; o.className = 'out' + (kind ? ' ' + kind : ''); };
+function offFill(c){ if (!c) return; $('offMax').value = c.offline_max; $('offUse').textContent = c.offline_viewers ? `In use now: ${c.offline_in_use} episode${c.offline_in_use === 1 ? '' : 's'} kept by ${c.offline_viewers} viewer${c.offline_viewers === 1 ? '' : 's'}.` : 'Nobody keeps episodes offline yet.'; }
+async function loadOffline(){ try { offFill(await call('admin_app_settings')); } catch(e){ oout('Could not load this setting: ' + e.message + '. The database may still need its update for offline viewing (supabase/016_offline_limit.sql). Until then the limit is 3 per device.', 'err'); } }
+$('offForm').addEventListener('submit', async ev => {
+ ev.preventDefault(); const n = parseInt($('offMax').value, 10);
+ if (!(n >= 0 && n <= 50)){ oout('Choose a number from 0 to 50.', 'err'); return; }
+ $('offSave').disabled = true;
+ try { offFill(await call('admin_set_offline_max', {n})); oout(n ? `Saved. Each account can keep ${n} episode${n === 1 ? '' : 's'} offline. Copies already saved stay until removed.` : 'Saved. Watching offline is off; copies already saved stay until removed.', 'ok'); }
+ catch(e){ oout('Not saved: ' + e.message, 'err'); }
+ $('offSave').disabled = false;
+});
 async function load(){
  try { [TIERS, PILOTS] = await Promise.all([call('admin_tiers'), call('admin_invites')]); }
  catch(e){ $('pilots').innerHTML = `<div class="empty">Could not load pilots: ${esc(e.message)}. The database may still need its update for offers.</div>`; $('tiers').innerHTML = ''; return; }
@@ -371,8 +711,9 @@ $('pf').addEventListener('click', ev => { const b = ev.target.closest('button[da
 $('pilots').addEventListener('click', async ev => {
  const b = ev.target.closest('button[data-act]'); if (!b) return;
  const e = b.dataset.e, a = b.dataset.act;
- if (a === 'wa') return whatsapp(e, '');
- if (a === 'mail') return mailApp(e);
+ const pp = (PILOTS || []).find(x => x.email === e) || {};
+ if (a === 'wa') return whatsapp(e, '', null, access(0, pp.until));
+ if (a === 'mail') return mailApp(e, access(0, pp.until));
  if (a === 'revoke'){
   if (!confirmLite(b, 'Tap to confirm')) return;
   b.disabled = true;
@@ -382,18 +723,27 @@ $('pilots').addEventListener('click', async ev => {
  if (a === 'restore'){ $('invEmail').value = e; $('invEmail').scrollIntoView({behavior: 'smooth', block: 'center'}); $('invEmail').focus(); }
 });
 
-function whatsapp(email, phone, win){
- const n = String(phone || '').replace(/\D/g, '');
- const url = `https://wa.me/${n}?text=${encodeURIComponent(text(email))}`;
+/* a WhatsApp number without a country code is taken as Indian (+91) */
+function waNumber(phone){
+ let n = String(phone || '').trim(); const plus = n.startsWith('+'); n = n.replace(/\D/g, '');
+ if (!n || plus) return n;
+ if (n.startsWith('00')) return n.slice(2);
+ if (n.length === 11 && n.startsWith('0')) n = n.slice(1);
+ return n.length === 10 ? '91' + n : n;
+}
+function whatsapp(email, phone, win, acc){
+ const n = waNumber(phone);
+ const url = `https://wa.me/${n}?text=${encodeURIComponent(text(email, acc))}`;
  if (win) win.location.href = url; else window.open(url, '_blank', 'noopener');
 }
-function mailApp(email){
- location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent("You're invited to be a Pilot of The Ways of the Wise")}&body=${encodeURIComponent(text(email))}`;
+function mailApp(email, acc){
+ location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent("Your invitation to The Ways of the Wise")}&body=${encodeURIComponent(text(email, acc))}`;
 }
-async function save(send){
+async function save(send, o){
+ o = o || {email: $('invEmail').value.trim(), days: +$('invDays').value || null, note: $('invNote').value.trim() || null};
  KEY = (await window.WOTW_AUTH.token()) || KEY;
  const r = await timed('/api/invite', {method: 'POST', headers: {Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json'},
-  body: JSON.stringify({email: $('invEmail').value.trim(), tier: 'pilot', days: +$('invDays').value || null, note: $('invNote').value.trim() || null, send})});
+  body: JSON.stringify({email: o.email, tier: 'pilot', days: o.days, note: o.note, send})});
  const j = await r.json().catch(() => ({}));
  if (!r.ok) throw new Error(j.error || 'could not save the invite (' + r.status + ')');
  return j;
@@ -405,22 +755,102 @@ document.querySelector('.go').addEventListener('click', async ev => {
  const go = b.dataset.go;
  // open the WhatsApp tab now, while the tap still counts, so the browser doesn't block it
  const win = go === 'wa' ? window.open('', '_blank') : null;
- document.querySelectorAll('.go button').forEach(x => x.disabled = true);
+ document.querySelectorAll('#invForm .go button').forEach(x => x.disabled = true);
  out('Saving the invite…');
  try {
-  const j = await save(go === 'send');
+  const j = await save(go === 'send'), acc = access(+$('invDays').value || 0);
   if (go === 'send') out(j.email && j.email.sent ? `Invite saved and a sign-in email is on its way to ${email}. Once they sign in, everything is open for them.` : `Invite saved, but the email could not be sent (${(j.email && j.email.error) || 'email not set up'}). Send it by WhatsApp or your email app instead.`, j.email && j.email.sent ? 'ok' : 'err');
-  if (go === 'wa'){ whatsapp(email, $('invPhone').value, win); out(`Invite saved. WhatsApp is open with the message for ${email}.`, 'ok'); }
-  if (go === 'mail'){ mailApp(email); out(`Invite saved. Your email app has the message ready for ${email}.`, 'ok'); }
-  if (go === 'copy'){ try { await navigator.clipboard.writeText(text(email)); out('Invite saved and the message is copied. Paste it anywhere.', 'ok'); } catch(e){ out('Invite saved. Copy this message:\n\n' + text(email), 'ok'); } }
+  if (go === 'wa'){ whatsapp(email, $('invPhone').value, win, acc); out(`Invite saved. WhatsApp is open with the message for ${email}.`, 'ok'); }
+  if (go === 'mail'){ mailApp(email, acc); out(`Invite saved. Your email app has the message ready for ${email}.`, 'ok'); }
+  if (go === 'copy'){ try { await navigator.clipboard.writeText(text(email, acc)); out('Invite saved and the message is copied. Paste it anywhere.', 'ok'); } catch(e){ out('Invite saved. Copy this message:\n\n' + text(email, acc), 'ok'); } }
   PILOTS = await call('admin_invites').catch(() => PILOTS); TIERS = await call('admin_tiers').catch(() => TIERS); drawPilots(); drawTiers();
  } catch(e){
   if (win) win.close();
   out(e.name === 'AbortError' ? 'The server took too long. Try again.' : 'Not saved: ' + e.message, 'err');
  }
- document.querySelectorAll('.go button').forEach(x => x.disabled = false);
+ document.querySelectorAll('#invForm .go button').forEach(x => x.disabled = false);
 });
-window.WOTW_OFFERS = {ready(k){ KEY = k; if (location.hash === '#offers') tab('offers'); if (location.hash === '#email') tab('email'); if (location.hash === '#usage') tab('usage'); }};
+/* ---- bulk invites: parse, then save (and email) one by one, paced so the mailbox keeps a good reputation ---- */
+const MAXB = 100, GAP = 4000;
+let BULK = [], RUN = null;
+function parseBulk(raw){
+ const seen = new Set(), rows = []; let dup = 0, bad = 0;
+ for (const line of String(raw || '').split(/\r?\n/)){
+  const emails = line.match(/[^\s,;<>"']+@[^\s,;<>"']+\.[^\s,;<>"']+/g) || [];
+  if (!emails.length){ if (/\S/.test(line) && !/^\s*(e-?mail|name|phone)/i.test(line)) bad++; continue; }
+  const rest = emails.reduce((t, e) => t.replace(e, ' '), line);
+  const ph = (rest.match(/\+?\d[\d\s().-]{8,}\d/) || [''])[0];
+  emails.forEach((e, i) => {
+   e = e.toLowerCase().replace(/[.)]+$/, '');
+   if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(e)){ bad++; return; }
+   if (seen.has(e)){ dup++; return; }
+   seen.add(e); rows.push({email: e, phone: emails.length === 1 ? ph.trim() : '', st: '', msg: ''});
+  });
+ }
+ return {rows, dup, bad};
+}
+function bulkPreview(){
+ if (RUN) return;
+ const {rows, dup, bad} = parseBulk($('bulkList').value);
+ BULK = rows.slice(0, MAXB);
+ const bits = [`${rows.length} address${rows.length === 1 ? '' : 'es'} found`];
+ if (dup) bits.push(`${dup} repeated, skipped`);
+ if (bad) bits.push(`${bad} line${bad === 1 ? '' : 's'} without a valid email, skipped`);
+ if (rows.length > MAXB) bits.push(`only the first ${MAXB} will be sent this time`);
+ const ph = BULK.filter(r => r.phone).length; if (ph) bits.push(`${ph} with a WhatsApp number`);
+ $('bulkSum').textContent = rows.length ? bits.join(' · ') + '.' : (bad ? bits.slice(1).join(' · ') + '.' : 'No addresses yet.');
+ $('bulkSend').disabled = $('bulkSave').disabled = !BULK.length;
+ $('bulkSend').textContent = BULK.length ? `Email all ${BULK.length}` : 'Email all';
+ $('bulkOut').innerHTML = '';
+}
+function bulkDraw(){
+ const L = {ok: 'Sent', saved: 'Saved', err: 'Failed', go: 'Sending…', '': 'Waiting'};
+ const done = BULK.filter(r => r.st === 'ok' || r.st === 'saved').length, bad = BULK.filter(r => r.st === 'err').length;
+ $('bulkOut').innerHTML = `<div class="bprog" role="status"><span>${RUN ? 'Working' : 'Finished'}: ${done} done${bad ? `, ${bad} failed` : ''}, ${BULK.length - done - bad} left.</span>${RUN ? '<button type="button" id="bulkStop">Stop</button>' : ''}</div>` +
+  BULK.map((r, i) => `<div class="br"><b>${esc(r.email)}</b><span class="st ${r.st === 'saved' ? 'ok' : esc(r.st)}">${L[r.st]}</span>${r.msg ? `<small>${esc(r.msg)}</small>` : ''}${(r.st === 'ok' || r.st === 'saved') && r.phone ? `<button type="button" data-bwa="${i}">WhatsApp ${esc(r.phone)}</button>` : ''}</div>`).join('');
+}
+async function bulkRun(send){
+ if (RUN || !BULK.length) return;
+ const days = +$('bulkDays').value || null, note = $('bulkNote').value.trim() || null;
+ RUN = {stop: false, acc: access(days || 0)};
+ $('bulkSend').disabled = $('bulkSave').disabled = $('bulkList').disabled = $('bulkFile').disabled = true;
+ for (const r of BULK){ if (r.st !== 'ok' && r.st !== 'saved'){ r.st = ''; r.msg = ''; } }
+ bulkDraw();
+ let first = true;
+ for (const r of BULK){
+  if (RUN.stop) break;
+  if (r.st === 'ok' || r.st === 'saved') continue;
+  if (send && !first) await new Promise(ok => setTimeout(ok, GAP));
+  if (RUN.stop) break;
+  first = false; r.st = 'go'; bulkDraw();
+  try {
+   const j = await save(send, {email: r.email, days, note});
+   if (!send) r.st = 'saved';
+   else if (j.email && j.email.sent) r.st = 'ok';
+   else { r.st = 'err'; r.msg = 'Saved as a Pilot, but the email was not sent: ' + ((j.email && j.email.error) || 'email not set up') + '.'; }
+  } catch(e){ r.st = 'err'; r.msg = e.name === 'AbortError' ? 'The server took too long.' : 'Not saved: ' + e.message; }
+  bulkDraw();
+ }
+ const acc = RUN.acc; RUN = null;
+ $('bulkList').disabled = $('bulkFile').disabled = false; $('bulkSend').disabled = $('bulkSave').disabled = false;
+ $('bulkOut').dataset.acc = acc;
+ bulkDraw();
+ PILOTS = await call('admin_invites').catch(() => PILOTS); TIERS = await call('admin_tiers').catch(() => TIERS); drawPilots(); drawTiers();
+}
+$('bulkList').addEventListener('input', bulkPreview);
+$('bulkFile').addEventListener('change', async () => {
+ const f = $('bulkFile').files[0]; if (!f) return;
+ if (f.size > 512 * 1024){ $('bulkSum').textContent = 'That file is too big. Use a CSV under 500 KB.'; return; }
+ const t = await f.text(); $('bulkList').value = ($('bulkList').value.trim() ? $('bulkList').value.trim() + '\n' : '') + t; $('bulkFile').value = ''; bulkPreview();
+});
+$('bulkSend').addEventListener('click', () => bulkRun(true));
+$('bulkSave').addEventListener('click', () => bulkRun(false));
+$('bulkOut').addEventListener('click', ev => {
+ if (ev.target.id === 'bulkStop' && RUN){ RUN.stop = true; ev.target.disabled = true; ev.target.textContent = 'Stopping…'; return; }
+ const b = ev.target.closest('button[data-bwa]'); if (!b) return;
+ const r = BULK[+b.dataset.bwa]; if (r) whatsapp(r.email, r.phone, null, $('bulkOut').dataset.acc || access(+$('bulkDays').value || 0));
+});
+window.WOTW_OFFERS = {ready(k){ KEY = k; if (location.hash === '#offers') tab('offers'); if (location.hash === '#email') tab('email'); if (location.hash === '#usage') tab('usage'); if (location.hash === '#voices') tab('voices'); if (location.hash === '#settings') tab('settings'); }};
 }
 </script>
 <script>
@@ -429,6 +859,8 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PER = 12;
 let KEY = '', EPS = [], ALL = {}, SER = 'all', saved = {}, flags = {};
+let UPOPEN = new Map(); // episode id -> language of its open Insta / YT panel
+let FULL = new Set(); // episodes with a "Full text" file in R2 (text/<key>, production/tools/fulltext.py), from /api/video?list=text
 const msg = (t, err) => { $('msg').textContent = t; $('msg').className = 'msg' + (err ? ' err' : ''); };
 /* every request gives up after 15 s, so no button or message can hang */
 const timed = (url, opt = {}) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 15000); return fetch(url, {...opt, signal: c.signal}).finally(() => clearTimeout(t)); };
@@ -452,12 +884,13 @@ async function open(){
  try { const k = localStorage.getItem('wotw.admin.series'); if (ALL[k]) SER = k; } catch(e){}
  $('series').value = SER; EPS = ALL[SER]; bulkLabel();
  saved = norm(pw); flags = clone(saved);
+ api('/api/video?list=text', {cache: 'no-store'}).then(r => r.ok ? r.json() : {ids: []}).then(j => { FULL = new Set(j.ids || []); if (FULL.size) render(); }).catch(() => {});
  $('login').hidden = true; $('panel').hidden = false; $('bar').hidden = false; $('atabs').hidden = false; msg(''); render();
  window.WOTW_OFFERS && window.WOTW_OFFERS.ready(KEY);
 }
 let FILTER = 'all'; const OPEN = {all: new Set(['whisker:1']), whisker: new Set(['whisker:1']), vedas: new Set(['vedas:1']), science: new Set(['science:1'])};
-const SNAME = {whisker: 'Whisker', vedas: 'Vedas', science: 'Science'};
-function bulkLabel(){ $('allFree').textContent = SER === 'all' ? 'Make everything free' : 'Make this series free'; delete $('allFree').dataset.armed; }
+const SNAME = {whisker: 'Whisker', vedas: 'Vedas', science: 'Superstitions'};
+function bulkLabel(){ $('allFree').textContent = SER === 'all' ? 'Make everything free' : 'Make this series free'; delete $('allFree').dataset.armed; $('allPaid').textContent = SER === 'all' ? 'Make everything paid' : 'Make this series paid'; delete $('allPaid').dataset.armed; }
 const isLocked = e => !!((flags[e.id] || {}).video || (flags[e.id] || {}).audio);
 function render(){
  const y = scrollY;
@@ -466,16 +899,35 @@ function render(){
   if (kind === 'audio' && !e.audio) return '';
   const on = !!(flags[e.id] || {})[kind], was = !!(saved[e.id] || {})[kind];
   return `<button type="button" class="tg${on !== was ? ' chg' : ''}" data-id="${esc(e.id)}" data-kind="${kind}" aria-pressed="${on}" aria-label="${label} of ${esc(e.title)}: ${on ? 'members only' : 'free'}">${label}: ${on ? 'Members' : 'Free'}</button>`; };
+ /* downloads live only here, on the admin page; /api/video?download=1 refuses anyone who is not an admin */
+ /* Two downloads per episode (Kunal, 2026-12-14): "With captions" (the video as it plays) and "Full text"
+    (captions plus series, season and episode, title and moral burned in). No audio-only or caption-free downloads here. */
+ const dlx = e => `<button type="button" class="dlx" data-dl="video" data-id="${esc(e.id)}" aria-label="Download ${esc(e.title)} with captions">&#8595; With captions</button>`
+  + (FULL.has(e.id) ? `<button type="button" class="dlx" data-dl="video" data-v="text" data-id="${esc(e.id)}" aria-label="Download ${esc(e.title)} with full text: captions, title and moral">&#8595; Full text</button>` : '')
+  + (window.WOTW_UPLOAD ? `<button type="button" class="dlx" data-up="${esc(e.id)}" aria-expanded="${UPOPEN.has(e.id)}" aria-label="Instagram and YouTube text for ${esc(e.title)}">Insta / YT</button>` : '');
+ const upl = e => { if (!UPOPEN.has(e.id) || !window.WOTW_UPLOAD) return ''; const lang = UPOPEN.get(e.id);
+  return `<div class="upl">${e.langs && e.langs.hi ? `<div class="lg">${[['en', 'English'], ['hi', 'हिंदी']].map(([k, n]) => `<button type="button" data-uplang="${k}" data-id="${esc(e.id)}" aria-pressed="${lang === k}">${n}</button>`).join('')}</div>` : ''}`
+   + WOTW_UPLOAD.parts(e, lang).map(x => `<div class="up"><span>${esc(x.label)}<small${x.text.length > x.max ? ' class="over"' : ''}>${x.text.length}/${x.max}</small></span><button type="button" class="cp">Copy</button><pre>${esc(x.text)}</pre></div>`).join('') + '</div>'; };
  $('list').innerHTML = seasons.map(s => {
   const eps = EPS.filter(e => e.g === s), [sk, sn] = s.split(':'), lk = eps.filter(isLocked).length, hasAudio = eps.some(e => e.audio);
   const shown = FILTER === 'locked' ? eps.filter(isLocked) : eps;
   if (FILTER === 'locked' && !shown.length) return '';
   return `<details class="sea" data-s="${s}"${open.has(s) || FILTER === 'locked' ? ' open' : ''}><summary><span><b>${SER === 'all' ? SNAME[sk] + ' · ' : ''}Season ${sn}</b><br><small>${eps.length} episode${eps.length > 1 ? 's' : ''}</small></span><span class="lk${lk ? '' : ' zero'}">${lk ? lk + ' for members' : 'All free'}</span></summary>
    <div class="bulk"><button type="button" data-bulk="video" data-s="${s}">Members: all videos</button>${hasAudio ? `<button type="button" data-bulk="audio" data-s="${s}">Members: all audio</button>` : ''}<button type="button" data-bulk="free" data-s="${s}">Season free</button></div>`
-   + shown.map(e => `<div class="ep"><img src="${esc(e.poster)}" alt="" loading="lazy"><b>${esc(e.title)}<small>Episode ${e.ep}${e.len ? ' · ' + esc(e.len) : ''}</small></b><div class="sws">${tg(e, 'video', 'Video')}${tg(e, 'audio', 'Audio')}</div></div>`).join('') + '</details>';
+   + shown.map(e => `<div class="ep"><img src="${esc(e.poster)}" alt="" loading="lazy"><b>${esc(e.title)}<small>Episode ${e.ep}${e.len ? ' · ' + esc(e.len) : ''}</small></b><div class="sws">${tg(e, 'video', 'Video')}${tg(e, 'audio', 'Audio')}${dlx(e)}</div>${upl(e)}</div>`).join('') + '</details>';
  }).join('') || (SER === 'all' ? `<div class="note">No episodes are for members right now. Everything is free.</div>` : `<div class="note">No ${esc($('series').selectedOptions[0].textContent.replace(/ \(\d+\)$/, ''))} episodes are for members right now. Everything in this series is free.</div>`);
  status();
  if (Math.abs(scrollY - y) > 1) scrollTo(0, y);
+}
+async function download(btn){
+ if (btn.disabled) return; const was = btn.innerHTML; btn.disabled = true; btn.textContent = '…';
+ try {
+  const r = await api(`/api/video?id=${encodeURIComponent(btn.dataset.id)}&kind=${btn.dataset.dl}&download=1${btn.dataset.v ? '&variant=' + btn.dataset.v : ''}`, {cache: 'no-store'});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.url) throw new Error(j.error || 'error ' + r.status);
+  const a = document.createElement('a'); a.href = j.url; a.rel = 'noopener'; document.body.append(a); a.click(); a.remove();
+ } catch(e){ msg('Download failed: ' + e.message, true); }
+ finally { btn.disabled = false; btn.innerHTML = was; }
 }
 function status(){
  const f = id => (flags[id] || {});
@@ -486,6 +938,17 @@ function status(){
 }
 $('list').addEventListener('toggle', ev => { const d = ev.target.closest('details.sea'); if (d && FILTER === 'all') d.open ? OPEN[SER].add(d.dataset.s) : OPEN[SER].delete(d.dataset.s); }, true);
 $('list').addEventListener('click', ev => {
+ const cp = ev.target.closest('.up .cp');
+ if (cp){ const t = cp.parentNode.querySelector('pre').textContent;
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { cp.textContent = 'Copied ✓'; setTimeout(() => cp.textContent = 'Copy', 1500); },
+   () => { const r = document.createRange(); r.selectNodeContents(cp.parentNode.querySelector('pre')); getSelection().removeAllRanges(); getSelection().addRange(r); cp.textContent = 'Press Ctrl+C'; });
+  return; }
+ const ul = ev.target.closest('button[data-uplang]');
+ if (ul){ UPOPEN.set(ul.dataset.id, ul.dataset.uplang); render(); return; }
+ const up = ev.target.closest('button[data-up]');
+ if (up){ const id = up.dataset.up; UPOPEN.has(id) ? UPOPEN.delete(id) : UPOPEN.set(id, 'en'); render(); return; }
+ const dl = ev.target.closest('button.dlx');
+ if (dl){ download(dl); return; }
  const t = ev.target.closest('button.tg'), b = ev.target.closest('button[data-bulk]');
  if (t){
   const id = t.dataset.id, k = t.dataset.kind, f = flags[id] = flags[id] || {}; f[k] = !f[k];
@@ -499,6 +962,11 @@ $('list').addEventListener('click', ev => {
 });
 document.querySelector('.filt').addEventListener('click', ev => { const b = ev.target.closest('button[data-f]'); if (!b) return; FILTER = b.dataset.f; document.querySelectorAll('.filt [data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); });
 $('series').addEventListener('change', () => { SER = $('series').value; EPS = ALL[SER] || []; bulkLabel(); try { localStorage.setItem('wotw.admin.series', SER); } catch(e){} render(); });
+$('allPaid').addEventListener('click', () => {
+ const b = $('allPaid');
+ if (SER === 'all' && !b.dataset.armed){ b.dataset.armed = 1; b.textContent = 'Tap again: every episode paid'; setTimeout(() => { if (b.dataset.armed) bulkLabel(); }, 4000); return; }
+ for (const e of EPS) flags[e.id] = {video: true, audio: !!e.audio}; bulkLabel(); render();
+});
 $('allFree').addEventListener('click', () => {
  const b = $('allFree');
  if (SER === 'all' && !b.dataset.armed){ b.dataset.armed = 1; b.textContent = 'Tap again: every episode free'; setTimeout(() => { if (b.dataset.armed) bulkLabel(); }, 4000); return; }

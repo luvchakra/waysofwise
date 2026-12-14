@@ -1,0 +1,872 @@
+{
+ "id": "s6e05",
+ "title": "What Is Time?",
+ "shots": [
+  {
+   "bg": "s6e05_market",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.06,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 1.0,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby. Season 6: Everyday Magic",
+     "tts": "Baba and Baby. Season 6: Everyday Magic",
+     "mood": "neutral",
+     "sfx": "twinkle",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "Episode 5: What Is Time?",
+     "tts": "Episode five: What Is Time?",
+     "mood": "wonder",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "bedroom",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "neutral",
+     "prop": "s6e05_timer"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "A rainy July afternoon. Baby was one level away from beating Mishti's high score.",
+     "mood": "tease"
+    },
+    {
+     "who": "narr",
+     "say": "Then her phone spoke.",
+     "mood": "mystery",
+     "sfx": "sting"
+    },
+    {
+     "who": "narr",
+     "say": "Screen time. Five minutes left.",
+     "mood": "neutral",
+     "sfx": "pop",
+     "pause": 0.6
+    },
+    {
+     "who": "baby",
+     "say": "Five more minutes. Please.",
+     "tts": "[whine]Five more minutes... [small]Please.",
+     "set": {
+      "baby": {
+       "expr": "sad"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Baba! Can you give me five more minutes? Like, officially?",
+     "mood": "whine"
+    },
+    {
+     "who": "baba",
+     "say": "I can't give you five minutes. I don't have any spare. Nobody does.",
+     "tts": "[tease]I can't give you five minutes. [sure]I don't have any spare. Nobody does.",
+     "set": {
+      "baba": {
+       "x": 0.73,
+       "s": 1.0,
+       "expr": "smile",
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Bruh. It's just a setting.",
+     "mood": "disappointed",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "The timer is a setting. Time isn't. Do you want to meet the boss of time?",
+     "tts": "[sure]The timer is a setting. Time isn't. [mystery]Do you want to meet the boss of time?"
+    },
+    {
+     "who": "baby",
+     "say": "Is this a trick to get me off my phone?",
+     "mood": "curious",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Yes. Is it working?",
+     "tts": "[sure]Yes. [tease]Is it working?",
+     "set": {
+      "baba": {
+       "expr": "grin"
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "It was.",
+     "mood": "laugh",
+     "sfx": "boing",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s6e05_market",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.06,
+     0.5,
+     0.46
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "happy"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "They took the Metro to New Market. Ma came too. She needed a flag for the fifteenth of August.",
+     "mood": "warm"
+    },
+    {
+     "who": "narr",
+     "say": "A red-brick castle of a market. And above the gate, the clock tower.",
+     "mood": "wonder",
+     "pause": 0.6
+    },
+    {
+     "who": "baba",
+     "say": "This clock came all the way from Huddersfield, in England. Then about ten years ago, it stopped.",
+     "tts": "[warm]This clock came all the way from Huddersfield, in England. [mystery]Then about ten years ago... it stopped."
+    },
+    {
+     "who": "baby",
+     "say": "The clock died?",
+     "mood": "shocked",
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Then people who loved it fixed it. This New Year's Day, it started chiming again.",
+     "tts": "[warm]Then people who loved it fixed it. [proud]This New Year's Day, it started chiming again."
+    },
+    {
+     "who": "baby",
+     "say": "So time stopped for ten years in New Market?",
+     "mood": "curious",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "The clock stopped. Time didn't. Kids still grew up. Cakes still got eaten.",
+     "tts": "[sure]The clock stopped. Time didn't. [tease]Kids still grew up. Cakes still got eaten."
+    },
+    {
+     "who": "narr",
+     "say": "Right on cue, the clock struck four.",
+     "mood": "mystery",
+     "sfx": "gong",
+     "pause": 1.6
+    },
+    {
+     "who": "baby",
+     "say": "Okay. That's aura.",
+     "tts": "[surprised]Okay. [proud]That's aura.",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     },
+     "hop": true,
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s6e05_market",
+   "music": "mystic",
+   "cam": [
+    [
+     1.08,
+     0.5,
+     0.62
+    ],
+    [
+     1.12,
+     0.5,
+     0.64
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "think",
+     "prop": "s6e05_cake"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "They sat on the steps with a bag of plum cake.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "So who's the boss of time? Big Ben? Huddersfield?",
+     "mood": "tease"
+    },
+    {
+     "who": "baba",
+     "say": "Time itself. The Atharva Veda has two whole hymns to Time. Book 19, Hymns 53 and 54. In Sanskrit, Time is Kala.",
+     "tts": "[warm]Time itself. [mystery]The Atharva Veda has two whole hymns to Time. Book nineteen, Hymns fifty-three and fifty-four. In Sanskrit, Time is Kala."
+    },
+    {
+     "who": "baba",
+     "say": "And the first verse goes like this.",
+     "mood": "mystery",
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "bg": "s6e05_kala",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.1,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 0.6,
+   "beats": [
+    {
+     "who": "baba",
+     "say": "Time drives on like a horse with seven reins. Thousand-eyed. Never growing old.",
+     "mood": "mystery",
+     "sfx": "twinkle",
+     "pause": 0.8
+    },
+    {
+     "who": "baba",
+     "say": "The wise ones climb on. Its wheels are all the worlds.",
+     "mood": "wonder",
+     "pause": 1.4
+    }
+   ]
+  },
+  {
+   "bg": "s6e05_market",
+   "music": "mystic",
+   "cam": [
+    [
+     1.08,
+     0.5,
+     0.62
+    ],
+    [
+     1.12,
+     0.5,
+     0.64
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "think",
+     "prop": "s6e05_cake"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Seven reins. Seven days of the week?",
+     "mood": "curious",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Nice guess. The hymn doesn't say. People still argue about it.",
+     "tts": "[proud]Nice guess. [sure]The hymn doesn't say. [tease]People still argue about it."
+    },
+    {
+     "who": "baby",
+     "say": "A thousand eyes, though. That's my screen time app. It sees everything.",
+     "tts": "[tease]A thousand eyes, though. [sure]That's my screen time app. It sees everything.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "So we're all riding on the cart?",
+     "mood": "wonder",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Everybody. Mr Dutta, Bhulu, the pigeons, the clock.",
+     "mood": "warm",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s6e05_market",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "think",
+     "prop": "s6e05_cake"
+    }
+   },
+   "beats": [
+    {
+     "who": "ma",
+     "say": "Did Baba tell you the best part?",
+     "mood": "tease",
+     "set": {
+      "ma": {
+       "x": 0.73,
+       "s": 0.95,
+       "expr": "smile",
+       "prop": "s6e05_flag",
+       "enter": true
+      }
+     },
+     "sfx": "pop"
+    },
+    {
+     "who": "ma",
+     "say": "Verse 5. Time gave birth to the sky up there, and to these earths. What has been, and what will be, Time sends it all out.",
+     "tts": "[warm]Verse five. [mystery]Time gave birth to the sky up there, and to these earths. What has been, and what will be, Time sends it all out."
+    },
+    {
+     "who": "ma",
+     "say": "And verse 6. In Time the sun burns. In Time are all living beings. In Time, the eye looks out.",
+     "tts": "[warm]And verse six. [mystery]In Time the sun burns. In Time are all living beings. In Time, the eye looks out.",
+     "pause": 0.6
+    },
+    {
+     "who": "baby",
+     "say": "So Time is older than the sky?!",
+     "mood": "surprised",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "That's what the poet felt. The next hymn says: by Time the sun rises, and in Time it goes to rest again.",
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "Your Grandpa used to say that every evening, when he wound his watch. The horse is still running.",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "expr": "soft"
+      }
+     },
+     "pause": 1.0
+    },
+    {
+     "who": "baby",
+     "say": "Hey. This is like the dawn verse. From our school project. How Old Is Old?",
+     "tts": "[surprised]Hey. [excited]This is like the dawn verse. From our school project. How Old Is Old?"
+    },
+    {
+     "who": "baba",
+     "say": "Gone are the people who saw the earlier dawns...",
+     "mood": "mystery",
+     "set": {
+      "baba": {
+       "x": 0.52,
+       "s": 0.88,
+       "expr": "smile",
+       "y": 0.86,
+       "z": -1,
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "And others are coming, who'll see the dawns after us. Same horse. Different riders.",
+     "tts": "[wonder]And others are coming, who'll see the dawns after us. [proud]Same horse. Different riders."
+    },
+    {
+     "who": "ma",
+     "say": "Same horse.",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "expr": "happy"
+      }
+     },
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "kitchen",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "neutral"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "On the Metro home, Baby did maths on the back of the paper bag.",
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "A day is 1,440 minutes. And I can't get five more. Not even from the horse.",
+     "tts": "[thinking]A day is one thousand four hundred and forty minutes. [disappointed]And I can't get five more. Not even from the horse."
+    },
+    {
+     "who": "baba",
+     "say": "Correct.",
+     "mood": "sure"
+    },
+    {
+     "who": "baby",
+     "say": "So I can't pause Time. I can't save it. I can only spend it.",
+     "mood": "thinking",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "Like pocket money. Except everyone gets exactly the same amount, every day.",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "x": 0.52,
+       "s": 0.86,
+       "expr": "smile",
+       "y": 0.86,
+       "z": -1,
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Then I need a budget.",
+     "mood": "sure",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "sfx": "pop",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s6e05_budget",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.56
+    ],
+    [
+     1.04,
+     0.5,
+     0.56
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.12,
+     "s": 0.7,
+     "expr": "smug"
+    },
+    "baba": {
+     "x": 0.9,
+     "s": 0.7,
+     "expr": "surprised"
+    }
+   },
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "By dinner, the fridge had a new poster. Phone, sixty minutes. Not sixty-five.",
+     "mood": "tease",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "baba",
+     "say": "Clouds, sixty minutes? Doing nothing is in the budget?",
+     "tts": "[surprised]Clouds, sixty minutes? [curious]Doing nothing is in the budget?"
+    },
+    {
+     "who": "baby",
+     "say": "It's the most important line. Nobody climbs on the horse if they're too busy to look at it.",
+     "tts": "[sure]It's the most important line. [wonder]Nobody climbs on the horse if they're too busy to look at it.",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "rooftop_eve",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "neutral",
+     "prop": "s6e05_timer"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "The next evening, the phone buzzed. Screen time. Five minutes left.",
+     "mood": "mystery",
+     "sfx": "pop"
+    },
+    {
+     "who": "narr",
+     "say": "Baby looked at it. Then she switched it off herself, and went up to the roof.",
+     "mood": "warm",
+     "set": {
+      "baby": {
+       "expr": "soft"
+      }
+     },
+     "sfx": "powerdown"
+    },
+    {
+     "who": "baby",
+     "say": "Budget. Clouds. Sixty minutes.",
+     "mood": "proud",
+     "set": {
+      "baby": {
+       "expr": "smile"
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "Baba didn't say anything. He didn't need to. He just moved over.",
+     "mood": "warm",
+     "set": {
+      "baba": {
+       "expr": "soft"
+      }
+     }
+    },
+    {
+     "hold": 3.0
+    }
+   ]
+  },
+  {
+   "bg": "rooftop_eve",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "surprised",
+     "prop": "s6e05_coin"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Later, Ma came up with the little flag. A coin rolled out of her purse, to Baby's foot.",
+     "mood": "mystery",
+     "set": {
+      "ma": {
+       "x": 0.52,
+       "s": 0.86,
+       "expr": "smile",
+       "prop": "s6e05_flag",
+       "y": 0.86,
+       "z": -1,
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "On one side, lions sat back to back. And under them, some words.",
+     "mood": "wonder",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     },
+     "sfx": "twinkle"
+    },
+    {
+     "who": "baby",
+     "say": "Baba. Why are there lions on our money? And what does it say underneath?",
+     "mood": "curious"
+    },
+    {
+     "who": "baba",
+     "say": "Ask me again... on the fifteenth of August.",
+     "tts": "[tease]Ask me again... [mystery]on the fifteenth of August.",
+     "set": {
+      "baba": {
+       "expr": "smug"
+      }
+     },
+     "pause": 1.2
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verse",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "AV 19.53.1",
+   "refl": "Atharva Veda 19.53.1 · first half",
+   "dur": 13,
+   "deva": "कालो अश्वो वहति सप्तरश्मिः\nसहस्राक्षो अजरो भूरिरेताः",
+   "iast": "kālo aśvo vahati saptaraśmiḥ\nsahasrākṣo ajaro bhūriretāḥ",
+   "meaning": "Time drives on like a horse with seven reins, thousand-eyed, never ageing, full of seed."
+  },
+  {
+   "ref": "AV 19.53.1",
+   "refl": "Atharva Veda 19.53.1 · second half",
+   "dur": 13,
+   "deva": "तमा रोहन्ति कवयो विपश्चित-\nस्तस्य चक्रा भुवनानि विश्वा",
+   "iast": "tam ā rohanti kavayo vipaścitas\ntasya cakrā bhuvanāni viśvā",
+   "meaning": "The wise poets climb onto him; his wheels are all the worlds."
+  },
+  {
+   "ref": "AV 19.53.5",
+   "refl": "Atharva Veda 19.53.5 · first half (Ma's)",
+   "dur": 13,
+   "deva": "कालोऽमूं दिवमजनयत्\nकाल इमाः पृथिवीरुत",
+   "iast": "kālo 'mūṃ divam ajanayat\nkāla imāḥ pṛthivīr uta",
+   "meaning": "Time gave birth to the sky up there, and Time to these earths."
+  },
+  {
+   "ref": "AV 19.53.6",
+   "refl": "Atharva Veda 19.53.6 · second half (Ma's)",
+   "dur": 13,
+   "deva": "काले ह विश्वा भूतानि\nकाले चक्षुर्वि पश्यति",
+   "iast": "kāle ha viśvā bhūtāni\nkāle cakṣur vi paśyati",
+   "meaning": "In Time are all beings; in Time the eye looks out."
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "Nobody can give you five more minutes, not even Baba.",
+    "Time is a horse that never stops, so choose well how you ride it."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Make your own 1,440-minute time budget. Keep a line for doing nothing.",
+    "Find the oldest clock in your home, school or city. Who made it?",
+    "Draw Time's horse with its seven reins, and all the worlds as its wheels."
+   ],
+   "dur": 12
+  },
+  {
+   "kind": "text",
+   "kicker": "Sources",
+   "lines": [
+    "Atharva Veda 19.53.1, 5, 6 (Whitney 1905); 19.54.1 (paraphrase). New Market: opened 1874; clock from Huddersfield, restarted New Year's Day 2026.",
+    "Callback: How Old Is Old? (S2 Ep 3, Rig Veda 1.113.11)."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: Truth Alone Wins",
+   "sub": "Season 6 · Ep 6",
+   "dur": 6,
+   "music": "fun"
+  }
+ ]
+}

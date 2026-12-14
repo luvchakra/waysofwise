@@ -1,0 +1,656 @@
+{
+ "id": "s4e02",
+ "title": "Where Music Was Born",
+ "shots": [
+  {
+   "bg": "musicroom",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.06,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 1.0,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby. Season 4: The Song Book",
+     "tts": "Baba and Baby. Season 4: The Song Book",
+     "mood": "neutral",
+     "sfx": "twinkle",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "Episode 2: Where Music Was Born",
+     "tts": "Episode two: Where Music Was Born.",
+     "mood": "wonder",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "musicroom",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "shuktara": {
+     "x": 0.72,
+     "s": 0.95,
+     "expr": "smile",
+     "prop": "harmonium"
+    },
+    "baby": {
+     "x": 0.27,
+     "s": 0.9,
+     "expr": "scared"
+    },
+    "mishti": {
+     "x": 0.5,
+     "s": 0.62,
+     "expr": "happy",
+     "y": 0.92,
+     "z": -2
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baby had one rule about singing. She didn't.",
+     "mood": "tease",
+     "sfx": "sting"
+    },
+    {
+     "who": "baby",
+     "say": "I can't. I'm tone deaf. When I sing happy birthday, the cake gets scared.",
+     "tts": "[whine]I can't. I'm tone deaf. [tease]When I sing happy birthday, the cake gets scared."
+    },
+    {
+     "who": "shuktara",
+     "say": "Nobody is tone deaf. Some people just haven't been introduced to their voice yet. Sit.",
+     "tts": "[warm]Nobody is tone deaf. [sure]Some people just haven't been introduced to their voice yet. [tease]Sit.",
+     "set": {
+      "shuktara": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "Shuktara-di was about sixty, with big glasses, a sari printed with music notes, and a harmonium older than Shanti Apartments.",
+     "mood": "warm"
+    },
+    {
+     "who": "narr",
+     "say": "She pressed one key. A long, warm note filled the room.",
+     "mood": "wonder",
+     "sfx": "gong",
+     "pause": 0.6
+    },
+    {
+     "who": "shuktara",
+     "say": "Sa. Everyone, sing Sa.",
+     "mood": "sure"
+    },
+    {
+     "who": "narr",
+     "say": "Baby's Sa came out somewhere between a cough... and a goat.",
+     "mood": "laugh",
+     "set": {
+      "baby": {
+       "expr": "wail"
+      }
+     },
+     "sfx": "boing",
+     "pause": 0.6
+    },
+    {
+     "who": "shuktara",
+     "say": "Good. Now, Re.",
+     "mood": "sure",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "musicroom",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "shuktara": {
+     "x": 0.72,
+     "s": 0.95,
+     "expr": "smile",
+     "prop": "harmonium"
+    },
+    "baby": {
+     "x": 0.27,
+     "s": 0.9,
+     "expr": "scared"
+    },
+    "mishti": {
+     "x": 0.5,
+     "s": 0.62,
+     "expr": "happy",
+     "y": 0.92,
+     "z": -2
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Half an hour of Sa Re Ga Ma Pa Dha Ni Sa later, Baby's Sa sounded slightly less like a goat.",
+     "mood": "tease",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "baby",
+     "say": "Baba. Who even invented Sa Re Ga Ma? Who decided there are seven notes?",
+     "mood": "curious",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Ask Shuktara-di. She knows more than me.",
+     "mood": "warm",
+     "set": {
+      "baba": {
+       "x": 0.5,
+       "s": 0.88,
+       "expr": "smile",
+       "y": 0.88,
+       "z": -1,
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "shuktara",
+     "say": "A big question. Do you want the tradition's answer?",
+     "mood": "tease"
+    },
+    {
+     "who": "baby",
+     "say": "Always.",
+     "mood": "sure"
+    },
+    {
+     "who": "shuktara",
+     "say": "Then it starts with the Vedas. Mishti told me you learned about the Sama Veda last week. The song book.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Same lyrics, new beat.",
+     "mood": "proud"
+    },
+    {
+     "who": "shuktara",
+     "say": "The old books on sound, like the Naradiya Shiksha, connect the notes of music to the notes of Sama chanting. Over time, those became our seven. Sa, Re, Ga, Ma, Pa, Dha, Ni.",
+     "mood": "mystery"
+    },
+    {
+     "who": "shuktara",
+     "say": "So every Sa you sing today has a great-great-great-grandparent in the Sama Veda.",
+     "mood": "warm",
+     "pause": 0.8
+    },
+    {
+     "who": "narr",
+     "say": "Baby looked at the harmonium with new respect.",
+     "mood": "wonder",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     },
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "musicroom",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "shuktara": {
+     "x": 0.72,
+     "s": 0.95,
+     "expr": "smile",
+     "prop": "harmonium"
+    },
+    "baby": {
+     "x": 0.27,
+     "s": 0.9,
+     "expr": "scared"
+    },
+    "mishti": {
+     "x": 0.5,
+     "s": 0.62,
+     "expr": "happy",
+     "y": 0.92,
+     "z": -2
+    }
+   },
+   "beats": [
+    {
+     "who": "shuktara",
+     "say": "And there's an even bigger story. Where theatre, dance and music came from. It's in the oldest book on the performing arts we have. The Natyashastra, by the sage Bharata.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baba",
+     "say": "A two-thousand-year-old guide to acting.",
+     "mood": "tease",
+     "set": {
+      "baba": {
+       "x": 0.5,
+       "s": 0.88,
+       "expr": "smile",
+       "y": 0.88,
+       "z": -1,
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "shuktara",
+     "say": "In the first chapter, the gods go to Brahma and say: the Vedas are wonderful, but not everyone can study them. Make us something everyone can enjoy. Something to see, and to hear.",
+     "mood": "warm"
+    },
+    {
+     "who": "shuktara",
+     "say": "So Brahma makes a fifth Veda. The Natya Veda, the Veda of drama. And he takes one thing from each of the four Vedas.",
+     "mood": "mystery",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "natya",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.45
+    ],
+    [
+     1.08,
+     0.5,
+     0.55
+    ]
+   ],
+   "beats": [
+    {
+     "who": "shuktara",
+     "say": "He took words to recite from the Rig Veda. Song from the Sama Veda. Acting from the Yajur Veda. And from the Atharva Veda, he took the feelings. The rasas.",
+     "mood": "wonder",
+     "sfx": "twinkle",
+     "pause": 1.4
+    },
+    {
+     "who": "baby",
+     "say": "So every film... every play... every song...",
+     "mood": "wonder"
+    },
+    {
+     "who": "shuktara",
+     "say": "Is a little bit of all four Vedas. Words from the Rig. Music from the Sama. Action from the Yajur. Feeling from the Atharva.",
+     "mood": "proud",
+     "pause": 1.0
+    },
+    {
+     "who": "tublu",
+     "say": "Wait. What's the Atharva Veda? We haven't done that one yet.",
+     "mood": "curious"
+    },
+    {
+     "who": "baby",
+     "say": "Season 6. I mean... later.",
+     "tts": "[sure]Season six. [small]I mean... later.",
+     "sfx": "pop",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "musicroom",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.27,
+     "s": 0.9,
+     "expr": "think"
+    },
+    "shuktara": {
+     "x": 0.5,
+     "s": 0.85,
+     "expr": "soft",
+     "y": 0.9,
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "ma",
+     "say": "And do you know what Krishna says about the Sama Veda?",
+     "mood": "tease",
+     "set": {
+      "ma": {
+       "x": 0.73,
+       "s": 0.95,
+       "expr": "smile",
+       "enter": true
+      }
+     },
+     "sfx": "pop"
+    },
+    {
+     "who": "baby",
+     "say": "Krishna talks about the Sama Veda?",
+     "mood": "surprised",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "In the Bhagavad Gita, chapter 10, Krishna tells Arjuna: I am the best of everything. Among mountains, I am the Himalaya.",
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "And he says: Among the Vedas, I am the Sama Veda. Among the gods, I am Indra.",
+     "mood": "mystery",
+     "sfx": "gong",
+     "pause": 1.0
+    },
+    {
+     "who": "mishti",
+     "say": "Why the Sama Veda? Why not the Rig? It's the oldest.",
+     "mood": "curious"
+    },
+    {
+     "who": "ma",
+     "say": "Your Grandpa used to say: because a song reaches places that words can't. The same words, sung, go straight to your heart.",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "expr": "soft"
+      }
+     }
+    },
+    {
+     "who": "shuktara",
+     "say": "Your mother is right. That's why we sing.",
+     "mood": "warm",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "musicroom",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "shuktara": {
+     "x": 0.72,
+     "s": 0.95,
+     "expr": "smile",
+     "prop": "harmonium"
+    },
+    "baby": {
+     "x": 0.27,
+     "s": 0.9,
+     "expr": "scared"
+    },
+    "mishti": {
+     "x": 0.5,
+     "s": 0.62,
+     "expr": "happy",
+     "y": 0.92,
+     "z": -2
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "At the end of the class, everyone sang one line of a Tagore song, one at a time. Then it was Baby's turn.",
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "She thought about the Sama singers, three thousand years ago, stretching their vowels. She thought about a song reaching places that words can't. And she sang.",
+     "mood": "wonder",
+     "set": {
+      "baby": {
+       "expr": "sleepy"
+      }
+     }
+    },
+    {
+     "hold": 3.5
+    },
+    {
+     "who": "narr",
+     "say": "It wasn't perfect. It wobbled in the middle. But it was definitely a song. And not a goat.",
+     "mood": "laugh",
+     "set": {
+      "baby": {
+       "expr": "happy"
+      }
+     },
+     "sfx": "twinkle"
+    },
+    {
+     "who": "shuktara",
+     "say": "There. Introduced.",
+     "mood": "proud",
+     "set": {
+      "shuktara": {
+       "expr": "happy"
+      }
+     },
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "street_dawn",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "happy"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "On the walk home, Baby was humming.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Baba, I don't think I'm tone deaf. I think I was just doing the Rig Veda version. Now I'm doing the Sama Veda version.",
+     "mood": "proud",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "That is the most Baby explanation possible.",
+     "mood": "laugh",
+     "set": {
+      "baba": {
+       "expr": "laugh"
+      }
+     },
+     "sfx": "pop",
+     "pause": 1.2
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verse",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "Natyashastra 1.17",
+   "refl": "Natyashastra 1.17 · Bharata",
+   "dur": 13,
+   "deva": "जग्राह पाठ्यमृग्वेदात्\nसामभ्यो गीतमेव च",
+   "iast": "jagrāha pāṭhyam ṛgvedāt\nsāmabhyo gītam eva ca",
+   "meaning": "He took recitation from the Rig Veda, and song from the Sama;"
+  },
+  {
+   "ref": "Natyashastra 1.17",
+   "refl": "Natyashastra 1.17 · second half",
+   "dur": 13,
+   "deva": "यजुर्वेदादभिनयान्\nरसानाथर्वणादपि",
+   "iast": "yajurvedād abhinayān\nrasān ātharvaṇād api",
+   "meaning": "acting from the Yajur Veda, and emotion (rasa) from the Atharva."
+  },
+  {
+   "ref": "Gita 10.22",
+   "refl": "Bhagavad Gita 10.22 · first half (Ma's)",
+   "dur": 13,
+   "deva": "वेदानां सामवेदोऽस्मि\nदेवानामस्मि वासवः",
+   "iast": "vedānāṃ sāmavedo 'smi\ndevānām asmi vāsavaḥ",
+   "meaning": "Among the Vedas I am the Sama Veda; among the gods I am Indra."
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "Words from the Rig, song from the Sama, action from the Yajur, feeling from the Atharva.",
+    "Every song and every story has all four Vedas inside it."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Sing Sa Re Ga Ma Pa Dha Ni Sa, up and down, with someone who knows music.",
+    "Pick a film. Find its words, music, acting and feelings.",
+    "Sing one line of any song to your family. Your voice just needs an introduction."
+   ],
+   "dur": 12
+  },
+  {
+   "kind": "text",
+   "kicker": "Sources",
+   "lines": [
+    "Natyashastra 1.17 (Bharata); Bhagavad Gita 10.22. Naradiya Shiksha links Sama notes with the seven notes (paraphrase).",
+    "Callbacks: Same Lyrics, New Beat (S4 Ep 1), Shiksha (S2 Ep 7)."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: The Dogs Who Sang for Food",
+   "sub": "Season 4 · Ep 3",
+   "dur": 6,
+   "music": "fun"
+  }
+ ]
+}

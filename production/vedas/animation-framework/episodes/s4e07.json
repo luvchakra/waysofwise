@@ -1,0 +1,811 @@
+{
+ "id": "s4e07",
+ "title": "The Mystery Spirit",
+ "shots": [
+  {
+   "bg": "s4e07_pandal",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.06,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 1.0,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby. Season 4: The Song Book",
+     "tts": "Baba and Baby. Season 4: The Song Book",
+     "mood": "neutral",
+     "sfx": "twinkle",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "Episode 7: The Mystery Spirit",
+     "tts": "Episode seven: The Mystery Spirit.",
+     "mood": "wonder",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "s4e07_pandal_day",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "tublu": {
+     "x": 0.27,
+     "s": 0.9,
+     "expr": "happy",
+     "prop": "s4e07_trophy"
+    },
+    "mishti": {
+     "x": 0.73,
+     "s": 0.88,
+     "expr": "happy"
+    },
+    "bonny": {
+     "x": 0.5,
+     "s": 0.7,
+     "expr": "grin",
+     "y": 0.92,
+     "z": -2
+    }
+   },
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "The judges walked around the Shanti Apartments Durga Puja pandal with clipboards, whispering for ages.",
+     "mood": "tease"
+    },
+    {
+     "who": "narr",
+     "say": "Two days later, a small silver trophy arrived. Best Small Pandal!",
+     "mood": "excited",
+     "sfx": "twinkle",
+     "pause": 0.6
+    },
+    {
+     "who": "tublu",
+     "say": "We did it! We won Best Pandal!",
+     "mood": "excited",
+     "hop": true
+    },
+    {
+     "who": "mishti",
+     "say": "Our lotuses!",
+     "mood": "proud"
+    },
+    {
+     "who": "bonny",
+     "say": "My Himalayas!",
+     "mood": "proud"
+    },
+    {
+     "who": "narr",
+     "say": "For three weeks, the kids had made paper lotuses, a giant painted Himalaya, and little clay lamps.",
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "s4e07_pandal_day",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baba": {
+     "x": 0.29,
+     "s": 1.0,
+     "expr": "smug"
+    },
+    "ma": {
+     "x": 0.73,
+     "s": 0.95,
+     "expr": "smile"
+    }
+   },
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Our design. The judges said the decorations were the best part. So, basically... it was us.",
+     "tts": "[proud]Our design. [sure]The judges said the decorations were the best part. [tease]So, basically... it was us.",
+     "set": {
+      "baby": {
+       "x": 0.5,
+       "s": 0.82,
+       "expr": "smug",
+       "y": 0.92,
+       "z": -1,
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "By the next day, the story had grown.",
+     "mood": "tease",
+     "sfx": "boing",
+     "pause": 0.4
+    },
+    {
+     "who": "baby",
+     "say": "We made all of this. Yes, us. Kids. No help.",
+     "tts": "[proud]We made all of this. [sure]Yes, us. Kids. [tease]No help."
+    },
+    {
+     "who": "baba",
+     "say": "No help. Apparently.",
+     "mood": "tease",
+     "set": {
+      "baba": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "Wait. Just wait.",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "expr": "smile"
+      }
+     },
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s4e07_pandal",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "scared",
+     "prop": "s4e07_lotus",
+     "lit": true
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "neutral",
+     "lit": true
+    }
+   },
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "On the eighth night of Puja, the pandal was packed, and the drums were booming.",
+     "mood": "wonder"
+    },
+    {
+     "who": "narr",
+     "say": "And then, right in the middle of the evening prayers...",
+     "mood": "mystery",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "every light went out.",
+     "mood": "whisper",
+     "sfx": "powerdown",
+     "fx": {
+      "dark": 0.78,
+      "swap_bg": "s4e07_pandal_dark"
+     },
+     "pause": 1.0
+    },
+    {
+     "who": "tublu",
+     "say": "Power cut!",
+     "mood": "shocked"
+    },
+    {
+     "who": "narr",
+     "say": "Pitch dark, except for a few oil lamps.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baby",
+     "say": "Baba... what do we do?",
+     "mood": "small"
+    },
+    {
+     "who": "baba",
+     "say": "Nothing. Watch.",
+     "mood": "warm",
+     "pause": 1.0
+    },
+    {
+     "who": "narr",
+     "say": "Within two minutes, Haru-da the liftman was pulling the generator cord. Mr Dutta ran out a cable.",
+     "mood": "excited"
+    },
+    {
+     "who": "narr",
+     "say": "Mishti's dad was up a ladder with a torch in his mouth. And the drummers never stopped.",
+     "mood": "excited"
+    },
+    {
+     "who": "narr",
+     "say": "With a cough and a roar, the generator started.",
+     "mood": "excited",
+     "sfx": "powerup",
+     "fx": {
+      "dark": 0.0,
+      "swap_bg": "s4e07_pandal"
+     },
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "The goddess shone again. Gold, and fierce, and calm. Everyone cheered.",
+     "mood": "wonder",
+     "sfx": "pop",
+     "pause": 0.6
+    },
+    {
+     "who": "narr",
+     "say": "Baby looked around. At Haru-da, wiping his hands. At the drummers. At the Kumartuli artists who made the goddess, standing quietly at the back.",
+     "mood": "warm",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Oh.",
+     "mood": "small",
+     "pause": 1.4
+    }
+   ]
+  },
+  {
+   "bg": "s4e07_pandal",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "sad"
+    },
+    "ma": {
+     "x": 0.73,
+     "s": 0.95,
+     "expr": "soft"
+    }
+   },
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Later that night, the pandal was quiet.",
+     "mood": "warm",
+     "pause": 0.6
+    },
+    {
+     "who": "baby",
+     "say": "Ma. We didn't do it all ourselves, did we?",
+     "mood": "small"
+    },
+    {
+     "who": "ma",
+     "say": "What do you think?",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "The lights, the generator, the goddess, the drums, the money from every flat... We were just one part.",
+     "tts": "[thinking]The lights, the generator, the goddess, the drums, the money from every flat... [disappointed]We were just one part."
+    },
+    {
+     "who": "ma",
+     "say": "Do you know who that is?",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "expr": "smile"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Durga.",
+     "mood": "curious"
+    },
+    {
+     "who": "ma",
+     "say": "In Bengal, we also call her Uma, who comes home from the Himalayas. And there's a story about Uma that's three thousand years old.",
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "It's in the Kena Upanishad, which belongs to the Sama Veda, our song book. Your Grandpa told it to me at this very pandal.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baby",
+     "say": "Tell me.",
+     "mood": "curious",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     },
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s4e07_spirit",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.08,
+     0.55,
+     0.55
+    ]
+   ],
+   "beats": [
+    {
+     "who": "ma",
+     "say": "Once, the gods won a great victory. And they boasted: this victory is ours. This greatness is ours.",
+     "mood": "tease",
+     "sfx": "gong"
+    },
+    {
+     "who": "ma",
+     "say": "But the victory really came from Brahman. The power behind everything.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baby",
+     "say": "Like us with the trophy.",
+     "mood": "small"
+    },
+    {
+     "who": "ma",
+     "say": "So Brahman appeared before them as a mysterious spirit. A yaksha. The gods had no idea what it was.",
+     "mood": "mystery",
+     "sfx": "twinkle",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s4e07_agni",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.45,
+     0.55
+    ],
+    [
+     1.1,
+     0.5,
+     0.6
+    ]
+   ],
+   "beats": [
+    {
+     "who": "ma",
+     "say": "So they sent Agni, the god of fire. The spirit asked: who are you? And Agni said: I am Agni. I can burn up everything on this earth.",
+     "tts": "[warm]So they sent Agni, the god of fire. [mystery]The spirit asked: who are you? [proud]And Agni said: I am Agni. I can burn up everything on this earth."
+    },
+    {
+     "who": "baby",
+     "say": "Show-off.",
+     "mood": "tease"
+    },
+    {
+     "who": "ma",
+     "say": "So the spirit put down a single blade of grass. Burn this.",
+     "mood": "mystery",
+     "sfx": "sting"
+    },
+    {
+     "who": "ma",
+     "say": "Agni rushed at it with all his speed... and he could not burn it.",
+     "mood": "mystery",
+     "pause": 0.6
+    },
+    {
+     "who": "baby",
+     "say": "A blade of grass?!",
+     "mood": "surprised",
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "bg": "s4e07_vayu",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.45,
+     0.55
+    ],
+    [
+     1.1,
+     0.5,
+     0.6
+    ]
+   ],
+   "beats": [
+    {
+     "who": "ma",
+     "say": "Then they sent Vayu, the wind. I can blow away everything on this earth. Blow this away. And Vayu could not move it.",
+     "tts": "[warm]Then they sent Vayu, the wind. [proud]I can blow away everything on this earth. [mystery]Blow this away. And Vayu could not move it.",
+     "sfx": "whoosh"
+    },
+    {
+     "who": "baby",
+     "say": "Even the wind? Raikva's great gatherer?!",
+     "tts": "[surprised]Even the wind? [excited]Raikva's great gatherer?!",
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "bg": "s4e07_uma",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.1,
+     0.6,
+     0.5
+    ]
+   ],
+   "beats": [
+    {
+     "who": "ma",
+     "say": "Then Indra, the king of the gods, went himself. And as he came near, the spirit vanished.",
+     "mood": "mystery",
+     "pause": 0.4
+    },
+    {
+     "who": "ma",
+     "say": "And in that very same space, Indra found a woman of great beauty, shining. Uma, daughter of the Himalaya. Uma Haimavati.",
+     "mood": "wonder",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "ma",
+     "say": "Indra asked her: what was that spirit? And Uma said: that was Brahman. It was in Brahman's victory that you were feeling so great.",
+     "mood": "mystery"
+    },
+    {
+     "who": "ma",
+     "say": "So Uma was the first teacher of the gods. She told them where their power really came from.",
+     "mood": "warm"
+    },
+    {
+     "hold": 3.0
+    }
+   ]
+  },
+  {
+   "bg": "s4e07_pandal",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "think"
+    },
+    "ma": {
+     "x": 0.73,
+     "s": 0.95,
+     "expr": "soft"
+    }
+   },
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "baby",
+     "say": "So Agni's fire, and Vayu's wind... weren't really theirs either?",
+     "mood": "thinking"
+    },
+    {
+     "who": "ma",
+     "say": "Their power was real. Just like your lotuses were real, and beautiful. But it came from somewhere.",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "expr": "smile"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "The Kena Upanishad begins with a question. By whom is the mind sent forth? Who makes it fly?",
+     "mood": "mystery"
+    },
+    {
+     "who": "ma",
+     "say": "The same thing that was in the salt water. The same thing in the banyan seed.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Tat tvam asi.",
+     "mood": "wonder",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "Exactly.",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "expr": "happy"
+      }
+     },
+     "pause": 1.4
+    }
+   ]
+  },
+  {
+   "bg": "s4e07_entrance",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "smile"
+    }
+   },
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Next morning, the kids moved the trophy to a table by the entrance, with a card.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Best Small Pandal. Made by... pretty much everyone. And five kids.",
+     "tts": "[proud]Best Small Pandal. [warm]Made by... pretty much everyone. [small]And five kids."
+    },
+    {
+     "who": "mishti",
+     "say": "And Uma, who reminded us.",
+     "mood": "warm",
+     "set": {
+      "mishti": {
+       "x": 0.5,
+       "s": 0.7,
+       "expr": "happy",
+       "y": 0.92,
+       "z": -1,
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "That's a very good card.",
+     "mood": "warm",
+     "set": {
+      "baba": {
+       "x": 0.73,
+       "s": 1.0,
+       "expr": "smile",
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "There's a whole Veda about doing things together, step by step, and remembering who helped. The Veda of action.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baby",
+     "say": "The Yajur Veda. Season 5!",
+     "mood": "excited",
+     "set": {
+      "baby": {
+       "expr": "happy"
+      }
+     },
+     "hop": true
+    },
+    {
+     "who": "baba",
+     "say": "The Yajur Veda. Season 5.",
+     "mood": "laugh",
+     "set": {
+      "baba": {
+       "expr": "laugh"
+      }
+     },
+     "sfx": "pop",
+     "pause": 1.4
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verse",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "Kena Upanishad 1.1",
+   "refl": "Kena Upanishad 1.1 · the opening question",
+   "dur": 13,
+   "deva": "केनेषितं पतति\nप्रेषितं मनः",
+   "iast": "keneṣitaṃ patati\npreṣitaṃ manaḥ",
+   "meaning": "By whom is the mind sent forth? Who makes it fly?"
+  },
+  {
+   "ref": "Kena Upanishad 3.6",
+   "refl": "Kena Upanishad 3.6 · Agni and the grass",
+   "dur": 13,
+   "deva": "तस्मै तृणं निदधौ\nएतद्दहेति",
+   "iast": "tasmai tṛṇaṃ nidadhāv\netad daheti",
+   "meaning": "The spirit placed a blade of grass before him: \"Burn this.\""
+  },
+  {
+   "ref": "Kena Upanishad 3.12",
+   "refl": "Kena Upanishad 3.12 · Uma appears",
+   "dur": 13,
+   "deva": "उमां हैमवतीं तां\nहोवाच किमेतद्यक्षमिति",
+   "iast": "umāṃ haimavatīṃ tāṃ\nhovāca kim etad yakṣam iti",
+   "meaning": "To Uma, daughter of the Himalaya, Indra said: \"What was that spirit?\""
+  },
+  {
+   "ref": "Kena Upanishad 4.1",
+   "refl": "Kena Upanishad 4.1 · Uma's answer",
+   "dur": 13,
+   "deva": "सा ब्रह्मेति होवाच\nब्रह्मणो वा एतद्विजये",
+   "iast": "sā brahmeti hovāca\nbrahmaṇo vā etad vijaye",
+   "meaning": "\"It was Brahman,\" she said. \"In Brahman's victory you were rejoicing.\""
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "Agni couldn't burn one blade of grass on his own.",
+    "Every power comes from somewhere, so say thank you to everyone who made it happen."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Think of something you're proud of. Make a credits list of everyone who helped.",
+    "At the next Puja, find out who made the idol and who plays the drums. Thank one of them.",
+    "Find a blade of grass. How many things did it need to grow?"
+   ],
+   "dur": 12
+  },
+  {
+   "kind": "text",
+   "kicker": "Sources",
+   "lines": [
+    "Kena Upanishad 1.1, 3.6, 3.12, 4.1; the story is 3.1-4.3 (paraphrase). The Kena belongs to the Sama Veda (Jaiminiya school).",
+    "Callbacks: Raikva (S4 Ep 5), Tat tvam asi (S4 Ep 6)."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: The Partridge Problem",
+   "sub": "Season 5 · Ep 1 · the Yajur Veda",
+   "dur": 6,
+   "music": "fun"
+  }
+ ]
+}

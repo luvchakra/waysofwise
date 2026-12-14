@@ -1,0 +1,807 @@
+{
+ "id": "s2e08",
+ "title": "From Palm Leaf to Pixel",
+ "shots": [
+  {
+   "bg": "palmleaf",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.06,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 1.0,
+   "cap_y": 180,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby. Season 2: The Origin Files",
+     "tts": "Baba and Baby. Season two: The Origin Files.",
+     "sfx": "twinkle",
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Episode 8, the season finale: From Palm Leaf to Pixel",
+     "tts": "Episode eight, the season finale: From palm leaf to pixel.",
+     "pause": 1.2,
+     "mood": "wonder"
+    }
+   ]
+  },
+  {
+   "bg": "shrine",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.6
+    ],
+    [
+     1.05,
+     0.5,
+     0.6
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "surprised"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "soft",
+     "prop": "bundle"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "For seven episodes, the palm-leaf bundle sat on the highest shelf, behind Grandpa's photo. Baby checked on it every single day.",
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "Case closed today. Shoes on. We're going to Park Street.",
+     "set": {
+      "baba": {
+       "expr": "grin"
+      }
+     },
+     "sfx": "sting",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Phuchka?",
+     "set": {
+      "baby": {
+       "expr": "happy"
+      }
+     },
+     "hop": true,
+     "mood": "curious"
+    },
+    {
+     "who": "baba",
+     "say": "Better. Manuscripts.",
+     "sfx": "boing",
+     "pause": 0.6,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "asiatic",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.06,
+     0.5,
+     0.55
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.25,
+     "y": 1.0,
+     "s": 0.8,
+     "expr": "surprised"
+    },
+    "baba": {
+     "x": 0.78,
+     "y": 1.0,
+     "s": 0.85,
+     "expr": "smile",
+     "prop": "bundle"
+    }
+   },
+   "beats": [
+    {
+     "who": "baba",
+     "say": "The Asiatic Society. Founded in 1784. People have studied old Indian books here for over two hundred years.",
+     "tts": "The Asiatic Society. Founded in seventeen eighty-four. People have studied old Indian books here for over two hundred years.",
+     "sfx": "gong",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "It looks like a palace for books.",
+     "pause": 0.6,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "readingroom",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.05,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.22,
+     "s": 0.88,
+     "expr": "scared"
+    },
+    "mrssen": {
+     "x": 0.52,
+     "s": 0.95,
+     "expr": "surprised",
+     "z": -1
+    },
+    "baba": {
+     "x": 0.84,
+     "s": 0.92,
+     "expr": "soft",
+     "prop": "bundle"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Inside, the reading room was cool and quiet. The librarian, Mrs. Sen, saw the red bundle and stood up at once.",
+     "mood": "neutral"
+    },
+    {
+     "who": "mrssen",
+     "say": "Palm leaf. Bring it here. Gently.",
+     "set": {
+      "mrssen": {
+       "expr": "happy"
+      }
+     },
+     "sfx": "twinkle",
+     "tts": "[wonder]Palm leaf. [warm]Bring it here. Gently."
+    },
+    {
+     "who": "mrssen",
+     "say": "Bengali script. Old style. And the words are Sanskrit.",
+     "set": {
+      "mrssen": {
+       "expr": "think",
+       "prop": "magnifier"
+      },
+      "baba": {
+       "prop": null
+      }
+     },
+     "pause": 0.6,
+     "mood": "warm"
+    },
+    {
+     "who": "mrssen",
+     "say": "This is the Chandi. The Devi Mahatmya. The Goddess and the buffalo demon.",
+     "set": {
+      "mrssen": {
+       "expr": "smile"
+      }
+     },
+     "sfx": "gong",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "The Durga Puja story?",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     },
+     "mood": "curious"
+    },
+    {
+     "who": "mrssen",
+     "say": "The very same. And here, at the end, is the scribe's note.",
+     "set": {
+      "mrssen": {
+       "expr": "think"
+      }
+     },
+     "mood": "warm"
+    },
+    {
+     "who": "mrssen",
+     "say": "Copied by Haricharan Chattopadhyay, in the Shaka year 1812.",
+     "tts": "Copied by Haricharan Chattopadhyay, in the Shaka year eighteen twelve.",
+     "sfx": "sting",
+     "pause": 0.6,
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "Haricharan. That's my great-grandfather. Grandpa's grandfather.",
+     "set": {
+      "baba": {
+       "expr": "shock"
+      }
+     },
+     "pause": 0.6,
+     "mood": "warm"
+    },
+    {
+     "who": "mrssen",
+     "say": "Shaka 1812. That's 1890. About a hundred and thirty-five years old.",
+     "tts": "Shaka eighteen twelve. That's eighteen ninety. About a hundred and thirty-five years old.",
+     "set": {
+      "mrssen": {
+       "expr": "soft"
+      }
+     },
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "He wrote every letter. By hand. On a leaf.",
+     "set": {
+      "baby": {
+       "expr": "soft"
+      }
+     },
+     "pause": 1.0,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "palmleaf",
+   "music": "mystic",
+   "cam": [
+    [
+     1.05,
+     0.5,
+     0.55
+    ],
+    [
+     1.12,
+     0.5,
+     0.58
+    ]
+   ],
+   "cap_y": 180,
+   "beats": [
+    {
+     "who": "mrssen",
+     "say": "That's how every book survived before printing. Someone copied it. When the leaves crumbled, someone copied it again.",
+     "tts": "[mystery]That's how every book survived before printing. [warm]Someone copied it. When the leaves crumbled, someone copied it again."
+    },
+    {
+     "who": "baby",
+     "say": "So is there an old palm leaf of the Rig Veda somewhere?",
+     "mood": "curious"
+    },
+    {
+     "who": "mrssen",
+     "say": "Many old manuscripts. In Pune, at the Bhandarkar Institute, thirty of them are so precious that UNESCO put them on the Memory of the World list in 2007.",
+     "tts": "Many old manuscripts. In Pune, at the Bhandarkar Institute, thirty of them are so precious that you-ness-co put them on the Memory of the World list, in two thousand seven.",
+     "mood": "warm"
+    },
+    {
+     "who": "mrssen",
+     "say": "The oldest dated one was copied in 1464. One is on birch bark, from Kashmir, in a script called Sharada.",
+     "tts": "The oldest dated one was copied in fourteen sixty-four. One is on birch bark, from Kashmir, in a script called Sharada.",
+     "pause": 0.6,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "readingroom",
+   "music": "mystic",
+   "cam": [
+    [
+     1.08,
+     0.5,
+     0.64
+    ],
+    [
+     1.12,
+     0.5,
+     0.64
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "confused"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "soft"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "1464? That's only five hundred and something years. You said the Rig Veda is three thousand years old.",
+     "tts": "[curious]Fourteen sixty-four? [neutral]That's only five hundred and something years. [wonder]You said the Rig Veda is three thousand years old.",
+     "set": {
+      "baby": {
+       "expr": "confused"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Remember episode one? Heard, not written. For most of its life, the Rig Veda lived in voices, not on leaves.",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "tts": "[curious]Remember episode one? [warm]Heard, not written. For most of its life, the Rig Veda lived in voices, not on leaves."
+    },
+    {
+     "who": "baba",
+     "say": "Ghana chants, back and forth. Leaves crumble. The voices didn't.",
+     "pause": 0.4,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "So the voice was the hard drive, and the leaves were a backup.",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     },
+     "sfx": "twinkle",
+     "pause": 0.6,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "readingroom",
+   "music": "mystic",
+   "cam": [
+    [
+     1.05,
+     0.5,
+     0.62
+    ],
+    [
+     1.1,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "mrssen": {
+     "x": 0.5,
+     "s": 1.15,
+     "expr": "smile",
+     "prop": "book"
+    }
+   },
+   "beats": [
+    {
+     "who": "mrssen",
+     "say": "And then came printing.",
+     "sfx": "whoosh",
+     "mood": "warm"
+    },
+    {
+     "who": "mrssen",
+     "say": "The first full printed Rig Veda, with Sayana's old commentary. Edited by Max Müller. It came out in parts, from 1849 to 1874.",
+     "tts": "The first full printed Rig Veda, with Sayana's old commentary. Edited by Max Muller. It came out in parts, from eighteen forty-nine to eighteen seventy-four.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Twenty-five years for one book?",
+     "set": {
+      "mrssen": {
+       "expr": "laugh"
+      }
+     },
+     "sfx": "boing",
+     "pause": 0.4,
+     "mood": "curious"
+    }
+   ]
+  },
+  {
+   "bg": "readingroom",
+   "music": "mystic",
+   "cam": [
+    [
+     1.08,
+     0.5,
+     0.64
+    ],
+    [
+     1.12,
+     0.5,
+     0.64
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "shock"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "grin",
+     "prop": "phone_web"
+    }
+   },
+   "beats": [
+    {
+     "who": "baba",
+     "say": "And now, it's here.",
+     "sfx": "pop",
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "Voice. Palm leaf. Birch bark. Paper. Print. Pixel. Same words.",
+     "pause": 0.6,
+     "tts": "[warm]Voice. [wonder]Palm leaf. [warm]Birch bark. Paper. Print. Pixel. Same words."
+    },
+    {
+     "who": "baby",
+     "say": "Okay. My brain is buffering.",
+     "set": {
+      "baby": {
+       "expr": "wail"
+      }
+     },
+     "sfx": "boing",
+     "pause": 0.8,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "mystic",
+   "cam": [
+    [
+     1.05,
+     0.55,
+     0.62
+    ],
+    [
+     1.1,
+     0.55,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.22,
+     "s": 0.9,
+     "expr": "soft"
+    },
+    "baba": {
+     "x": 0.52,
+     "s": 0.95,
+     "expr": "soft"
+    },
+    "ma": {
+     "x": 0.84,
+     "s": 0.92,
+     "expr": "sad",
+     "z": -1,
+     "prop": "bundle"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "That evening, Ma unwrapped the bundle on the living-room floor.",
+     "sfx": "twinkle",
+     "mood": "neutral"
+    },
+    {
+     "who": "ma",
+     "say": "The Chandi. On every Mahalaya morning, before sunrise, my mother read the Chandi aloud along with the radio.",
+     "tts": "[warm]The Chandi. [wonder]On every Mahalaya morning, before sunrise, my mother read the Chandi aloud along with the radio."
+    },
+    {
+     "who": "ma",
+     "say": "And all this time, your father's family had one written by hand.",
+     "set": {
+      "ma": {
+       "expr": "soft"
+      }
+     },
+     "pause": 0.6,
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "Baby, there's a verse I think of whenever I see an old book. It's in the same hymn as One Truth, Many Names.",
+     "set": {
+      "ma": {
+       "expr": "smile",
+       "prop": null
+      }
+     },
+     "mood": "mystery"
+    },
+    {
+     "who": "baby",
+     "say": "Season 1! Ekam sat. The phuchka episode!",
+     "tts": "[excited]Season one! [neutral]Ekam sat. [excited]The phuchka episode!",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "hop": true
+    },
+    {
+     "who": "ma",
+     "say": "Same hymn. Book 1, Hymn 164, verse 39. It says the verses live in the akshara, in the highest heaven, where all the gods sit.",
+     "tts": "Same hymn. Book one, hymn one sixty-four, verse thirty-nine. It says the verses live in the akshara, in the highest heaven, where all the gods sit.",
+     "sfx": "gong",
+     "mood": "mystery"
+    },
+    {
+     "who": "ma",
+     "say": "Akshara means the imperishable. The thing that never ends. But akshara also means a letter. A syllable.",
+     "pause": 0.6,
+     "tts": "[warm]Akshara means the imperishable. [disappointed]The thing that never ends. [warm]But akshara also means a letter. A syllable."
+    },
+    {
+     "who": "baby",
+     "say": "Wait. The Mundaka thing! The higher knowledge knows the imperishable. That was akshara too?",
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     },
+     "hop": true,
+     "tts": "[surprised]Wait. [excited]The Mundaka thing! [neutral]The higher knowledge knows the imperishable. [curious]That was akshara too?"
+    },
+    {
+     "who": "ma",
+     "say": "The very same word.",
+     "set": {
+      "ma": {
+       "expr": "happy"
+      }
+     },
+     "sfx": "twinkle",
+     "pause": 0.6,
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "Then the verse asks: what will someone do with a verse, if they don't know that? And it answers: those who know it, sit here together.",
+     "set": {
+      "ma": {
+       "expr": "soft"
+      }
+     },
+     "tts": "[mystery]Then the verse asks: what will someone do with a verse, if they don't know that? [warm]And it answers: those who know it, sit here together."
+    },
+    {
+     "who": "baby",
+     "say": "Sitting here together. That's literally us right now.",
+     "set": {
+      "baby": {
+       "expr": "soft"
+      }
+     },
+     "pause": 1.2,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "fun",
+   "cam": [
+    [
+     1.06,
+     0.45,
+     0.64
+    ],
+    [
+     1.1,
+     0.45,
+     0.64
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "smug",
+     "prop": "notebook"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "baba",
+     "say": "Case closed, Feluda?",
+     "sfx": "powerup",
+     "mood": "curious"
+    },
+    {
+     "who": "baby",
+     "say": "Who wrote it? Nobody. It was heard. How did it survive? Voices. Then leaves. Paper. Print. Pixels.",
+     "tts": "[curious]Who wrote it? [neutral]Nobody. It was heard. [curious]How did it survive? [neutral]Voices. Then leaves. Paper. Print. Pixels."
+    },
+    {
+     "who": "baby",
+     "say": "And Grandpa's trunk? The Chandi, copied by Haricharan Chattopadhyay, 1890. Our family's backup.",
+     "tts": "[curious]And Grandpa's trunk? [neutral]The Chandi, copied by Haricharan Chattopadhyay, eighteen ninety. Our family's backup.",
+     "pause": 0.6
+    },
+    {
+     "who": "baby",
+     "say": "Next case. Somebody in the Rig Veda had a dog who was a detective.",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "sfx": "sting",
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "Sarama. Book 10, Hymn 108. That's next season.",
+     "tts": "[warm]Sarama. [mystery]Book ten, hymn one-oh-eight. [warm]That's next season.",
+     "set": {
+      "baba": {
+       "expr": "laugh"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Season 3. Legends and Rebels. Let's go!",
+     "tts": "[neutral]Season three. Legends and rebels. [excited]Let's go!",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "hop": true,
+     "sfx": "boing",
+     "pause": 1.2
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verse",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "RV 1.164.39",
+   "refl": "Rig Veda · Mandala 1 · Sukta 164 · Rik 39 (Ma's)",
+   "dur": 13,
+   "deva": "ऋचो अक्षरे परमे व्योमन्\nयस्मिन्देवा अधि विश्वे निषेदुः",
+   "iast": "ṛco akṣare parame vyoman\nyasmin devā adhi viśve niṣeduḥ",
+   "meaning": "The verses live in the Imperishable, in the highest heaven, where all the gods are seated."
+  },
+  {
+   "ref": "RV 1.164.39",
+   "refl": "Rig Veda 1.164.39 · rishi Dirghatamas",
+   "dur": 13,
+   "deva": "यस्तन्न वेद किमृचा करिष्यति\nय इत्तद्विदुस्त इमे समासते",
+   "iast": "yas tan na veda kim ṛcā kariṣyati\nya it tad vidus ta ime sam āsate",
+   "meaning": "What will one who does not know that do with a verse? Those who know it sit here together."
+  },
+  {
+   "kind": "text",
+   "kicker": "How the Veda travelled",
+   "lines": [
+    "Voices first (Ghana chants). Then palm leaf and birch bark. Then paper.",
+    "BORI, Pune: 30 Rig Veda manuscripts, UNESCO Memory of the World (2007). Oldest dated: 1464.",
+    "First full print: Max Müller's Rig Veda with Sayana, 1849-1874. Now: pixels."
+   ],
+   "dur": 13
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "The carrier changed: voice, leaf, paper, print, pixel. The words didn't.",
+    "Akshara means both \"letter\" and \"imperishable\"."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Is there an old handwritten letter or recipe book at home? Who wrote it?",
+    "Be a scribe: copy a short poem by hand, and sign and date it.",
+    "Visit the Asiatic Society (Park Street) or an old library near you."
+   ],
+   "dur": 12
+  },
+  {
+   "kind": "text",
+   "kicker": "Sources",
+   "lines": [
+    "Rig Veda 1.164.39 (rishi Dirghatamas). UNESCO Memory of the World: Rigveda, BORI.",
+    "Callbacks: palm-leaf bundle (S2 Ep 1), RV 1.164.46 (S1 Ep 4), Mundaka 1.1.5 (S2 Ep 7)."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next season: Legends and Rebels",
+   "sub": "Season 3 · Ep 1: The Dog Detective",
+   "dur": 6,
+   "music": "fun"
+  }
+ ]
+}

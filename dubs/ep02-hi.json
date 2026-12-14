@@ -1,0 +1,281 @@
+{
+ "id": "ep02-hi",
+ "episode": "ep02",
+ "lang": "hi",
+ "language_code": "hi-IN",
+ "model": "bulbul:v3",
+ "note": "Lines and start times follow captions/hi/ep02.vtt.",
+ "cast": {
+  "N": [
+   "priya"
+  ],
+  "T": [
+   "kavya"
+  ],
+  "W": [
+   "anand"
+  ],
+  "M": [
+   "simran"
+  ],
+  "B": [
+   "rahul"
+  ]
+ },
+ "role_pitch": {
+  "T": 0.3,
+  "W": -0.3
+ },
+ "lines": [
+  {
+   "n": 0,
+   "at": 7.25,
+   "role": "N",
+   "text": "गली में एक नई बिल्ली आई थी। दुबली-पतली, स्लेटी रंग की, एक कान फटा हुआ। वो टूटे वॉटर कूलर के पीछे सोती थी।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 1,
+   "at": 14.75,
+   "role": "N",
+   "text": "बाक़ी सब उसे राख बुलाते थे। क्योंकि किसी ने उसका असली नाम पूछने की ज़हमत ही नहीं उठाई।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 2,
+   "at": 21.25,
+   "role": "N",
+   "text": "टाइगर ने ठान लिया, वो उसका दोस्त बनेगा।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 3,
+   "at": 25.25,
+   "role": "T",
+   "text": "हाय! मैं तुम्हारे लिए आधा बिस्किट लाया हूँ! और मुझे सबसे बढ़िया छतें पता हैं!",
+   "pace": 1.15,
+   "pitch": 0.0,
+   "temperature": 0.9,
+   "mood": "young, eager"
+  },
+  {
+   "n": 4,
+   "at": 31.5,
+   "role": "T",
+   "text": "वहाँ दूधवाला दूध गिराता है। काले कुत्ते से दूर रहना। और तुम ग़लत बैठी हो! धूप में बैठो!",
+   "pace": 1.15,
+   "pitch": 0.0,
+   "temperature": 0.9,
+   "mood": "young, eager"
+  },
+  {
+   "n": 5,
+   "at": 40.0,
+   "role": "T",
+   "text": "देखो, एक पंख! आओ, खेलते हैं!",
+   "pace": 1.15,
+   "pitch": 0.0,
+   "temperature": 0.9,
+   "mood": "young, eager"
+  },
+  {
+   "n": 6,
+   "at": 43.5,
+   "role": "N",
+   "text": "तीसरे दिन राख कूलर के और पीछे खिसक गई, और बाहर ही नहीं आई।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 7,
+   "at": 49.75,
+   "role": "T",
+   "text": "मैंने उसे सब कुछ दिया! खाना, टिप्स, खिलौने, अपनी सबसे अच्छी कहानियाँ। और वो मुझसे छुपती है। कुछ बिल्लियों को दोस्त चाहिए ही नहीं।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 8,
+   "at": 61.0,
+   "role": "W",
+   "text": "ये कटोरा काम का क्यों है?",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 9,
+   "at": 64.25,
+   "role": "T",
+   "text": "स्टील की वजह से?",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 10,
+   "at": 65.75,
+   "role": "W",
+   "text": "स्टील के ठोस टुकड़े में पानी डालकर देखो।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 11,
+   "at": 69.75,
+   "role": "T",
+   "text": "तो फिर... इसका खोखलापन। ख़ाली हिस्सा।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 12,
+   "at": 73.75,
+   "role": "W",
+   "text": "हाँ। कटोरा काम का है, उस जगह की वजह से जो वो ख़ाली छोड़ता है। दोस्त भी ऐसे ही होते हैं। तुम उसके पास इतनी चीज़ें लेकर गए, कि उसके लिए कोई जगह ही नहीं बची।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 13,
+   "at": 87.5,
+   "role": "T",
+   "text": "तो मैं क्या करूँ? कुछ भी न दूँ?",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 14,
+   "at": 90.75,
+   "role": "W",
+   "text": "कम लाओ। कम बोलो। थोड़ी जगह छोड़ो, और देखो वो उसमें क्या रखती है।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 15,
+   "at": 97.75,
+   "role": "N",
+   "text": "अगली सुबह टाइगर बिल्कुल ख़ाली हाथ आया। कुछ दूरी पर लेट गया, और बस इतना बोला...",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 16,
+   "at": 104.0,
+   "role": "T",
+   "text": "सुप्रभात।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 17,
+   "at": 107.0,
+   "role": "N",
+   "text": "कुछ नहीं हुआ। धूप ईंटों पर धीरे-धीरे सरकती रही। टाइगर के पंजों में खुजली होती रही, पर टाइगर टिका रहा। दोपहर के पास, एक नरम स्लेटी परछाईं बाहर आई, और लेट गई। पास नहीं। पर दूर भी नहीं।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 18,
+   "at": 120.0,
+   "role": "N",
+   "text": "बाद में, बिना कुछ कहे, राख ने तली हुई पूरी का एक टुकड़ा टाइगर की तरफ़ सरका दिया। उसके पास बस वही एक चीज़ थी।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  },
+  {
+   "n": 19,
+   "at": 128.25,
+   "role": "B",
+   "text": "अब राख वाली के साथ खेल रहे हो?",
+   "pace": 1.0,
+   "pitch": 0.0,
+   "temperature": 0.7,
+   "mood": "natural"
+  },
+  {
+   "n": 20,
+   "at": 131.5,
+   "role": "M",
+   "text": "मेरा नाम मेघ है।",
+   "pace": 1.0,
+   "pitch": 0.0,
+   "temperature": 0.7,
+   "mood": "natural"
+  },
+  {
+   "n": 21,
+   "at": 134.0,
+   "role": "T",
+   "text": "मेघ। बादल।",
+   "pace": 1.1,
+   "pitch": 0.0,
+   "temperature": 0.8,
+   "mood": "young, eager"
+  },
+  {
+   "n": 22,
+   "at": 137.0,
+   "role": "T",
+   "text": "व्हिस्कर! उसने मुझे अपना नाम बताया! मैंने पूछा भी नहीं था!",
+   "pace": 1.15,
+   "pitch": 0.0,
+   "temperature": 0.9,
+   "mood": "young, eager"
+  },
+  {
+   "n": 23,
+   "at": 142.25,
+   "role": "W",
+   "text": "इसीलिए तो बताया।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.6,
+   "mood": "old, warm, unhurried"
+  },
+  {
+   "n": 24,
+   "at": 147.0,
+   "role": "N",
+   "text": "जगह बनाओ, दोस्त अपने आप आकर उसे भर देगा।",
+   "pace": 0.9,
+   "pitch": 0.0,
+   "temperature": 0.5,
+   "mood": "calm storyteller"
+  }
+ ]
+}

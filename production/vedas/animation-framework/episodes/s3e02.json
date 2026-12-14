@@ -1,0 +1,769 @@
+{
+ "id": "s3e02",
+ "title": "Talking to Rivers",
+ "shots": [
+  {
+   "bg": "rivers",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.06,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 1.0,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby. Season 3: Legends and Rebels",
+     "tts": "Baba and Baby. Season 3: Legends and Rebels",
+     "mood": "neutral",
+     "sfx": "twinkle",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "Episode 2: Talking to Rivers",
+     "tts": "Episode two: Talking to Rivers.",
+     "mood": "wonder",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "lane_flood",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "confused"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile",
+     "prop": "glass"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "The rain fell all night, like someone had left a tap open in the sky.",
+     "mood": "mystery",
+     "sfx": "whoosh"
+    },
+    {
+     "who": "narr",
+     "say": "By seven, the lane outside was a river. Brown, knee-deep, with one floating slipper... and a cabbage.",
+     "mood": "neutral",
+     "pause": 0.8
+    },
+    {
+     "who": "baby",
+     "say": "Is that MY cabbage? From the loot box episode?",
+     "tts": "[shocked]Is that my cabbage?! [curious]From the loot box episode?",
+     "hop": true,
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     },
+     "sfx": "boing"
+    },
+    {
+     "who": "baba",
+     "say": "Not every cabbage is your cabbage, Baby.",
+     "mood": "tease",
+     "set": {
+      "baba": {
+       "expr": "laugh"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Baba, I have a maths exam at nine. If I miss it, the retest is on Saturday. And Saturday is my LIFE.",
+     "tts": "[upset]Baba, I have a maths exam at nine. [whine]If I miss it, the retest is on Saturday. [wail]And Saturday is my life!",
+     "set": {
+      "baby": {
+       "expr": "wail"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "We'll go at eight. The water drops fast once the rain stops. Until then... you could try asking it politely.",
+     "tts": "[warm]We'll go at eight. The water drops fast once the rain stops. [tease]Until then... you could try asking it politely.",
+     "set": {
+      "baba": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Asking WHO?",
+     "mood": "surprised",
+     "set": {
+      "baby": {
+       "expr": "confused"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "The river.",
+     "mood": "sure",
+     "pause": 0.8
+    },
+    {
+     "who": "baby",
+     "say": "Baba. It's a lane. With a cabbage in it.",
+     "mood": "disappointed",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "A rishi once did exactly that, to two real rivers in flood. It's in the Rig Veda. Book 3, Hymn 33.",
+     "tts": "[mystery]A rishi once did exactly that, to two real rivers in flood. [sure]It's in the Rig Veda. Book three, Hymn thirty-three.",
+     "sfx": "gong"
+    },
+    {
+     "who": "baby",
+     "say": "Okay. You have till eight.",
+     "mood": "tease",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     },
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "rivers",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.45
+    ],
+    [
+     1.08,
+     0.5,
+     0.55
+    ]
+   ],
+   "beats": [
+    {
+     "who": "baba",
+     "say": "The rishi is Vishvamitra. Remember him. He'll come back this season, with the most famous verse in the world.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baba",
+     "say": "He was travelling with a whole tribe, the Bharatas, with wagons and cattle.",
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "They came to where two rivers meet. The Vipash and the Shutudri. Today we call them the Beas and the Sutlej, in Punjab.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "The Shutudri was in the river roll call! Season 1!",
+     "tts": "[surprised]The Shutudri was in the river roll call! [excited]Season one!"
+    },
+    {
+     "who": "baba",
+     "say": "Exactly. And these two were in full flood. The hymn says...",
+     "mood": "sure",
+     "pause": 0.6
+    },
+    {
+     "who": "baba",
+     "say": "Out of the lap of the mountains they rush, eager, like two mares let loose and racing... like two bright mother cows licking their calves.",
+     "mood": "wonder",
+     "sfx": "twinkle",
+     "pause": 1.2
+    },
+    {
+     "who": "baby",
+     "say": "That is way more poetic than what I'd say about our lane.",
+     "mood": "laugh",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "lane_flood",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "confused"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile",
+     "prop": "glass"
+    }
+   },
+   "beats": [
+    {
+     "who": "baba",
+     "say": "So what does Vishvamitra do? He doesn't build a bridge. He doesn't curse the rivers.",
+     "mood": "thinking"
+    },
+    {
+     "who": "baba",
+     "say": "He talks to them. He calls them sisters. He calls them mothers. He praises them.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Rizz. He used rizz on a river.",
+     "tts": "[surprised]Rizz. [laugh]He used rizz on a river.",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "Baba laughed so hard he had to put his tea down.",
+     "mood": "laugh",
+     "set": {
+      "baba": {
+       "expr": "laugh"
+      }
+     },
+     "sfx": "boing"
+    },
+    {
+     "who": "baba",
+     "say": "Sort of! And the rivers answer, like Sarama and the Panis. We are going where Indra sent us. Why should we stop?",
+     "tts": "[laugh]Sort of! [sure]And the rivers answer, like Sarama and the Panis. [tease]We are going where Indra sent us. Why should we stop?"
+    },
+    {
+     "who": "baba",
+     "say": "Then Vishvamitra says the lovely part. Listen, sisters, to the singer. I have come from far away, with wagon and chariot.",
+     "tts": "[warm]Then Vishvamitra says the lovely part. [mystery]Listen, sisters, to the singer. I have come from far away, with wagon and chariot.",
+     "set": {
+      "baba": {
+       "expr": "soft"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Bow down low. Be easy to cross. Stay below our axles.",
+     "mood": "wonder",
+     "pause": 1.0
+    },
+    {
+     "who": "baby",
+     "say": "Below the axles. So the water's low enough for the wheels to roll through.",
+     "mood": "thinking",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "think"
+    },
+    "baba": {
+     "x": 0.75,
+     "s": 0.95,
+     "expr": "smile",
+     "prop": "glass"
+    }
+   },
+   "beats": [
+    {
+     "who": "ma",
+     "say": "They did. And their reply is the loveliest verse in the hymn.",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "x": 0.52,
+       "s": 0.92,
+       "expr": "soft",
+       "prop": "tea",
+       "y": 0.88,
+       "z": -1,
+       "enter": true
+      }
+     },
+     "sfx": "pop"
+    },
+    {
+     "who": "ma",
+     "say": "Your Grandpa used to say it on the ferry. The rivers say: We will listen to your words, singer. You came from far away, with wagon and chariot.",
+     "mood": "mystery"
+    },
+    {
+     "who": "ma",
+     "say": "And then they promise to bend down for him, like a mother bending to feed her child.",
+     "mood": "wonder",
+     "pause": 1.0
+    },
+    {
+     "who": "baby",
+     "say": "Like a mother bending down. So the river isn't defeated. She CHOOSES to help.",
+     "tts": "[thinking]Like a mother bending down. [surprised]So the river isn't defeated. [wonder]She chooses to help.",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "That's the secret. Vishvamitra didn't beat the river. He asked. He was patient. And the river was kind.",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "expr": "smile"
+      }
+     },
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "lane_flood",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.32,
+     "s": 0.95,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "The rain had stopped. The cabbage was drifting slowly towards the main road.",
+     "mood": "neutral",
+     "sfx": "whoosh"
+    },
+    {
+     "who": "baby",
+     "say": "Dear Lane. Sister Lane. Mother Lane. You are very beautiful. And very brown.",
+     "tts": "[warm]Dear Lane. Sister Lane. Mother Lane. [tease]You are very beautiful. And very brown.",
+     "set": {
+      "baby": {
+       "expr": "soft"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "I have come from far away. Well... from the fourth floor. Please be easy to cross. Stay below my ankles.",
+     "tts": "[proud]I have come from far away. [small]Well... from the fourth floor. [warm]Please be easy to cross. Stay below my ankles."
+    },
+    {
+     "who": "dutta",
+     "say": "Who are you talking to, Baby?",
+     "mood": "surprised",
+     "set": {
+      "dutta": {
+       "x": 0.78,
+       "s": 0.7,
+       "expr": "confused",
+       "y": 0.9,
+       "z": -1,
+       "enter": true
+      }
+     },
+     "sfx": "pop"
+    },
+    {
+     "who": "baby",
+     "say": "Not you, Uncle! The lane!",
+     "tts": "[surprised]Not you, Uncle! [laugh]The lane!",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "lane_flood",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "confused"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile",
+     "prop": "glass"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "At 7:50, the water was at the knee. At 8:05, the shin. At 8:15... the ankle.",
+     "tts": "At seven fifty, the water was at the knee. At eight oh five, the shin. At eight fifteen... the ankle.",
+     "mood": "mystery",
+     "sfx": "twinkle",
+     "pause": 0.8
+    },
+    {
+     "who": "baby",
+     "say": "She bowed. I asked, and she BOWED.",
+     "tts": "[whisper]She bowed. [excited]I asked, and she bowed!",
+     "set": {
+      "baby": {
+       "expr": "happy"
+      }
+     },
+     "hop": true
+    },
+    {
+     "who": "baba",
+     "say": "Or the drains are working, and the city pumps started at six.",
+     "mood": "tease",
+     "set": {
+      "baba": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Baba. Let me have this.",
+     "mood": "whine",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Fine. The lane bowed.",
+     "mood": "laugh",
+     "set": {
+      "baba": {
+       "expr": "laugh"
+      }
+     },
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "street_dawn",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "think"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "sad"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "On the way home from the exam, she stopped.",
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "A heap of plastic bags, chip packets and bottles was blocking the drain. The water around it was still deep.",
+     "mood": "disappointed",
+     "pause": 0.8
+    },
+    {
+     "who": "baby",
+     "say": "Baba... if Vishvamitra talked to the river like a mother...",
+     "mood": "thinking",
+     "set": {
+      "baby": {
+       "expr": "sad"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "then this is like throwing your packets at your mother.",
+     "mood": "sad",
+     "pause": 1.2
+    },
+    {
+     "who": "narr",
+     "say": "Baba didn't say anything. He just nodded.",
+     "mood": "warm",
+     "set": {
+      "baba": {
+       "expr": "soft"
+      }
+     },
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "stairs",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 0.95,
+     "expr": "happy",
+     "prop": "poster"
+    },
+    "tublu": {
+     "x": 0.16,
+     "s": 0.7,
+     "expr": "confused",
+     "y": 1.02,
+     "z": -1
+    },
+    "mishti": {
+     "x": 0.84,
+     "s": 0.66,
+     "expr": "happy",
+     "y": 1.02,
+     "z": -1
+    },
+    "bonny": {
+     "x": 0.66,
+     "s": 0.6,
+     "expr": "happy",
+     "y": 0.9,
+     "z": -2
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "That weekend, Baby, Tublu, Mishti and Bonny made a poster for the notice board.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "The lane is our sister. Don't block her drains. Source: Rig Veda, Book 3, Hymn 33. Kind of.",
+     "tts": "[proud]The lane is our sister. Don't block her drains. [sure]Source: Rig Veda, Book three, Hymn thirty-three. [tease]Kind of.",
+     "pause": 1.2,
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verse",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "RV 3.33.1",
+   "refl": "Rig Veda · Mandala 3 · Sukta 33 · Rik 1 · rishi Vishvamitra",
+   "dur": 13,
+   "deva": "प्र पर्वतानामुशती उपस्थाद्\nअश्वे इव विषिते हासमाने",
+   "iast": "pra parvatānām uśatī upasthād\naśve iva viṣite hāsamāne",
+   "meaning": "Forth from the lap of the mountains, eager, like two mares let loose and racing..."
+  },
+  {
+   "ref": "RV 3.33.1",
+   "refl": "Rig Veda 3.33.1 · second half",
+   "dur": 13,
+   "deva": "गावेव शुभ्रे मातरा रिहाणे\nविपाट्छुतुद्री पयसा जवेते",
+   "iast": "gāveva śubhre mātarā rihāṇe\nvipāṭ chutudrī payasā javete",
+   "meaning": "...like two bright mother cows licking their calves, the Vipash and the Shutudri rush on with their waters."
+  },
+  {
+   "ref": "RV 3.33.9",
+   "refl": "Rig Veda 3.33.9 (Vishvamitra asks)",
+   "dur": 13,
+   "deva": "ओ षु स्वसारः कारवे शृणोत\nययौ वो दूरादनसा रथेन",
+   "iast": "o ṣu svasāraḥ kārave śṛṇota\nyayau vo dūrād anasā rathena",
+   "meaning": "Listen well, sisters, to the singer; he has come to you from far away with wagon and chariot."
+  },
+  {
+   "ref": "RV 3.33.9",
+   "refl": "Rig Veda 3.33.9 · second half",
+   "dur": 13,
+   "deva": "नि षू नमध्वं भवता सुपारा\nअधोअक्षाः सिन्धवः स्रोत्याभिः",
+   "iast": "ni ṣū namadhvaṃ bhavatā supārā\nadhoakṣāḥ sindhavaḥ srotyābhiḥ",
+   "meaning": "Bow down low, be easy to cross; stay below our axles, rivers, with your streams."
+  },
+  {
+   "ref": "RV 3.33.10",
+   "refl": "Rig Veda 3.33.10 (the rivers answer; Ma's)",
+   "dur": 13,
+   "deva": "आ ते कारो शृणवामा वचांसि\nययाथ दूरादनसा रथेन",
+   "iast": "ā te kāro śṛṇavāmā vacāṃsi\nyayātha dūrād anasā rathena",
+   "meaning": "We will listen to your words, singer; you came from far away with wagon and chariot."
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "Vishvamitra didn't fight the river. He asked kindly, and the river chose to help.",
+    "Talk to nature like family, and treat it like family too."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Find the Beas and the Sutlej on a map of India. Where do they meet?",
+    "After the next rain, walk your block. Which drains are blocked, and by what?",
+    "Write a short letter to the river nearest you. What would you promise it?"
+   ],
+   "dur": 12
+  },
+  {
+   "kind": "text",
+   "kicker": "Sources",
+   "lines": [
+    "Rig Veda 3.33.1, 9, 10 (Vishvamitra and the rivers). Second half of 3.33.10 paraphrased.",
+    "Callbacks: The River Roll Call (S1 Ep 7), Sarama crossing the Rasa (S3 Ep 1), the cabbage (S1 Ep 2)."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: The Battle of Ten Kings",
+   "sub": "Season 3 · Ep 3",
+   "dur": 6,
+   "music": "fun"
+  }
+ ]
+}

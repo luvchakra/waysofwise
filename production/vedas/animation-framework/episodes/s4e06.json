@@ -1,0 +1,920 @@
+{
+ "id": "s4e06",
+ "title": "The Salt in the Water",
+ "shots": [
+  {
+   "bg": "kitchen_day",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.06,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 1.0,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby. Season 4: The Song Book",
+     "tts": "Baba and Baby. Season 4: The Song Book",
+     "mood": "neutral",
+     "sfx": "twinkle",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "Episode 6: The Salt in the Water",
+     "tts": "Episode six: The Salt in the Water.",
+     "mood": "wonder",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "kitchen_day",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "happy",
+     "prop": "s4e06_cert"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile",
+     "prop": "tea"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baby came back from Junior Science Camp a different person.",
+     "mood": "tease",
+     "sfx": "sting"
+    },
+    {
+     "who": "baby",
+     "say": "Actually, Baba, toast doesn't go brown because it's burning. It's the Maillard reaction. Proteins and sugars.",
+     "tts": "[sure]Actually, Baba, toast doesn't go brown because it's burning. [proud]It's the my-yard reaction. Proteins and sugars.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Okay.",
+     "mood": "small",
+     "set": {
+      "baba": {
+       "expr": "confused"
+      }
+     },
+     "pause": 0.6
+    },
+    {
+     "who": "baby",
+     "say": "And actually, Ma, rice doesn't get soft because of the water. It's starch gelatinisation.",
+     "mood": "proud"
+    },
+    {
+     "who": "ma",
+     "say": "Okay.",
+     "mood": "small",
+     "set": {
+      "ma": {
+       "x": 0.52,
+       "s": 0.86,
+       "expr": "smile",
+       "y": 0.86,
+       "z": -1,
+       "enter": true
+      }
+     },
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "rooftop_day",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "happy",
+     "prop": "s4e06_cert"
+    },
+    "tublu": {
+     "x": 0.72,
+     "s": 0.8,
+     "expr": "neutral",
+     "y": 0.94
+    },
+    "bhulu": {
+     "x": 0.52,
+     "s": 0.6,
+     "expr": "neutral",
+     "y": 1.0,
+     "z": 1
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Actually, Tublu, the sky isn't blue because it reflects the sea. It's Rayleigh scattering. I have a certificate.",
+     "tts": "[sure]Actually, Tublu, the sky isn't blue because it reflects the sea. [proud]It's Rayleigh scattering. I have a certificate.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "tublu",
+     "say": "I didn't say anything.",
+     "mood": "disappointed",
+     "set": {
+      "tublu": {
+       "expr": "confused"
+      }
+     },
+     "sfx": "boing",
+     "pause": 0.6
+    },
+    {
+     "who": "narr",
+     "say": "By the second evening, even Bhulu the stray dog was avoiding her on the stairs.",
+     "mood": "laugh",
+     "set": {
+      "bhulu": null
+     },
+     "sfx": "whoosh",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "kitchen",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baba": {
+     "x": 0.29,
+     "s": 1.0,
+     "expr": "smile"
+    },
+    "ma": {
+     "x": 0.73,
+     "s": 0.98,
+     "expr": "smile",
+     "flip": true
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "That night, Baba and Ma looked at each other across the dining table.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baba",
+     "say": "Shvetaketu?",
+     "mood": "whisper",
+     "set": {
+      "baba": {
+       "expr": "think"
+      }
+     },
+     "pause": 0.6
+    },
+    {
+     "who": "ma",
+     "say": "Shvetaketu.",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "expr": "grin"
+      }
+     },
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "kitchen_day",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "think",
+     "prop": "s4e06_salt"
+    },
+    "ma": {
+     "x": 0.73,
+     "s": 0.98,
+     "expr": "smile",
+     "prop": "steelbowl"
+    }
+   },
+   "beats": [
+    {
+     "who": "ma",
+     "say": "An experiment, for a scientist. Stir a spoon of salt into this water and leave it overnight. Don't touch it till tomorrow.",
+     "mood": "tease",
+     "set": {
+      "ma": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "It'll just dissolve. That's basic.",
+     "mood": "sure",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "Then it'll be easy.",
+     "mood": "tease",
+     "set": {
+      "ma": {
+       "expr": "grin"
+      }
+     },
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s4e06_banyan",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.48
+    ],
+    [
+     1.08,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "think"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile",
+     "prop": "s4e06_fig"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "That evening, Baba sat on the roof under the giant banyan that grew out of the old house next door. He held up something small and red.",
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "Baby. Break this open.",
+     "mood": "sure"
+    },
+    {
+     "who": "narr",
+     "say": "It was a banyan fruit, the size of a marble. Inside were dozens of tiny seeds, like grains of sand.",
+     "mood": "wonder",
+     "set": {
+      "baby": {
+       "prop": "s4e06_split",
+       "expr": "surprised"
+      }
+     },
+     "sfx": "pop"
+    },
+    {
+     "who": "baba",
+     "say": "Now break one seed. What do you see?",
+     "mood": "curious"
+    },
+    {
+     "who": "baby",
+     "say": "Nothing. It's just... gone. There's nothing in it.",
+     "mood": "small",
+     "set": {
+      "baby": {
+       "expr": "confused"
+      }
+     },
+     "pause": 0.6
+    },
+    {
+     "who": "baba",
+     "say": "From that nothing, this whole tree stands.",
+     "mood": "wonder",
+     "set": {
+      "baba": {
+       "expr": "soft"
+      }
+     },
+     "sfx": "gong",
+     "pause": 1.4
+    }
+   ]
+  },
+  {
+   "bg": "s4e06_forest",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.06,
+     0.5,
+     0.46
+    ]
+   ],
+   "cast": {
+    "s4e06_uddalaka": {
+     "x": 0.72,
+     "s": 1.0,
+     "expr": "soft"
+    },
+    "s4e06_shveta": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "smug"
+    }
+   },
+   "beats": [
+    {
+     "who": "baba",
+     "say": "Three thousand years ago, in the Chandogya Upanishad, a father named Uddalaka did this with his son, Shvetaketu.",
+     "mood": "mystery",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "baba",
+     "say": "Shvetaketu studied the Vedas for twelve years. He came home at twenty-four, very, very proud. He thought he knew everything.",
+     "mood": "tease",
+     "set": {
+      "s4e06_shveta": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Okay. I get it.",
+     "tts": "[disappointed]Okay... [small]I get it."
+    },
+    {
+     "who": "baba",
+     "say": "So his father asked: did you learn the thing by which the unheard becomes heard, and the unknown becomes known? And Shvetaketu said: what is that, sir?",
+     "mood": "mystery",
+     "set": {
+      "s4e06_shveta": {
+       "expr": "confused"
+      }
+     },
+     "pause": 0.8
+    },
+    {
+     "who": "baba",
+     "say": "So the father taught him with experiments. Bring me a banyan fruit. Break it. Break a seed. What do you see? Nothing at all, sir.",
+     "mood": "warm",
+     "set": {
+      "s4e06_uddalaka": {
+       "expr": "smile"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "And he said: My dear, from this finest essence that you cannot see, this great banyan stands.",
+     "mood": "wonder",
+     "sfx": "gong",
+     "pause": 1.4
+    }
+   ]
+  },
+  {
+   "bg": "kitchen_day",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "think",
+     "prop": "s4e06_salt"
+    },
+    "ma": {
+     "x": 0.73,
+     "s": 0.98,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Next morning, Ma brought down the glass.",
+     "mood": "neutral"
+    },
+    {
+     "who": "ma",
+     "say": "Okay, scientist. Take out the salt.",
+     "mood": "tease"
+    },
+    {
+     "who": "baby",
+     "say": "I can't. It's dissolved. It's not there anymore.",
+     "mood": "sure"
+    },
+    {
+     "who": "ma",
+     "say": "Taste it from the top.",
+     "mood": "warm",
+     "pause": 0.4
+    },
+    {
+     "who": "baby",
+     "say": "Salty.",
+     "mood": "surprised",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "Now the middle. Now the bottom.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Salty. Salty! Ma, it's everywhere. It's in all of it.",
+     "mood": "excited",
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     },
+     "hop": true,
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "bg": "s4e06_salt",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.1,
+     0.5,
+     0.48
+    ]
+   ],
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "ma",
+     "say": "You can't see it, and you can't pick it out. But it's in every single drop.",
+     "mood": "warm",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "ma",
+     "say": "That was Uddalaka's next experiment. Put salt in water, bring it in the morning. Taste it from the top, the middle, the bottom. Salty, salty, salty.",
+     "mood": "tease"
+    }
+   ]
+  },
+  {
+   "bg": "s4e06_forest",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "s4e06_uddalaka": {
+     "x": 0.72,
+     "s": 1.0,
+     "expr": "soft"
+    },
+    "s4e06_shveta": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "smug"
+    }
+   },
+   "beats": [
+    {
+     "who": "ma",
+     "say": "And he said: In the same way, my dear, you don't see the truth that is here, but it is right here.",
+     "mood": "mystery",
+     "set": {
+      "s4e06_uddalaka": {
+       "expr": "soft"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "That finest essence, the whole world has it as its Self. That is the truth. And you are that, Shvetaketu.",
+     "mood": "wonder",
+     "set": {
+      "s4e06_shveta": {
+       "expr": "surprised"
+      }
+     },
+     "sfx": "gong",
+     "pause": 1.2
+    },
+    {
+     "who": "baba",
+     "say": "Tat tvam asi. You are that. Some of the most famous words in all of Indian thought.",
+     "mood": "whisper",
+     "set": {
+      "baba": {
+       "x": 0.5,
+       "s": 0.85,
+       "expr": "soft",
+       "y": 0.9,
+       "z": -1,
+       "enter": true
+      }
+     },
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "kitchen_day",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "think",
+     "prop": "s4e06_salt"
+    },
+    "ma": {
+     "x": 0.73,
+     "s": 0.98,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "So the thing that makes the banyan, and the thing in all the water that you can't see... I'm made of that too?",
+     "mood": "wonder",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "That's what Uddalaka told his son. Nine times, with nine experiments. It's in the Upanishad of the Sama Veda, the same book as Satyakama, the boy who told the truth. And every time, he ended the same way. You are that.",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "expr": "soft"
+      }
+     },
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "kitchen",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "sad"
+    },
+    "ma": {
+     "x": 0.73,
+     "s": 0.98,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Ma... sorry for saying actually about the rice.",
+     "mood": "small",
+     "set": {
+      "baby": {
+       "expr": "sad"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "Starch gelatinisation is very interesting, actually.",
+     "mood": "laugh",
+     "set": {
+      "ma": {
+       "expr": "laugh"
+      }
+     },
+     "sfx": "pop"
+    },
+    {
+     "who": "baby",
+     "say": "I thought camp taught me everything. Then a glass of water and a tiny seed taught me something way bigger.",
+     "mood": "warm",
+     "set": {
+      "baby": {
+       "expr": "smile"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "That's what Shvetaketu learned too. The more you learn, the more you find out how much is still invisible.",
+     "mood": "warm",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "bedroom",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 1.15,
+     "expr": "smile",
+     "prop": "notebook"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "That night, on the last page of her camp notebook, under all the formulas, Baby wrote:",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Experiment one. Banyan seed. Nothing visible. A whole tree comes from it.",
+     "mood": "sure",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Experiment two. Salt in water. Can't see it. It's in every drop.",
+     "mood": "sure"
+    },
+    {
+     "who": "baby",
+     "say": "Conclusion. Tat tvam asi. You are that. Source: Chandogya Upanishad, Book 6. Also, Ma.",
+     "mood": "proud",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "sfx": "twinkle",
+     "pause": 1.4
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verse",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "Chandogya 6.12.1",
+   "refl": "Chandogya Upanishad 6.12.1 · Uddalaka and Shvetaketu",
+   "dur": 13,
+   "deva": "न्यग्रोधफलमत आहरेति\nइदं भगव इति भिन्द्धीति",
+   "iast": "nyagrodhaphalam ata āhareti\nidaṃ bhagava iti bhinddhīti",
+   "meaning": "Uddalaka: \"Bring a banyan fruit.\" Shvetaketu: \"Here it is, sir.\" Uddalaka: \"Break it.\""
+  },
+  {
+   "ref": "Chandogya 6.12.1",
+   "refl": "Chandogya Upanishad 6.12.1 · the seed",
+   "dur": 13,
+   "deva": "किमत्र पश्यसीति\nन किंचन भगव इति",
+   "iast": "kim atra paśyasīti\nna kiṃcana bhagava iti",
+   "meaning": "Uddalaka: \"What do you see in it?\" Shvetaketu: \"Nothing at all, sir.\""
+  },
+  {
+   "ref": "Chandogya 6.12.2",
+   "refl": "Chandogya Upanishad 6.12.2",
+   "dur": 13,
+   "deva": "एतस्य वै सोम्यैषोऽणिम्न\nएवं महान्यग्रोधस्तिष्ठति",
+   "iast": "etasya vai somyaiṣo 'ṇimna\nevaṃ mahān nyagrodhas tiṣṭhati",
+   "meaning": "From this finest essence, my dear, which you cannot see, this great banyan stands."
+  },
+  {
+   "ref": "Chandogya 6.13.2",
+   "refl": "Chandogya Upanishad 6.13.2 · the salt (Ma's)",
+   "dur": 13,
+   "deva": "अङ्गास्यान्तादाचामेति\nकथमिति लवणमिति",
+   "iast": "aṅgāsyāntād ācāmeti\nkatham iti lavaṇam iti",
+   "meaning": "\"My dear, sip from the top of it. How is it?\" \"Salty.\""
+  },
+  {
+   "ref": "Chandogya 6.8.7",
+   "refl": "Chandogya Upanishad 6.8.7 · the refrain",
+   "dur": 13,
+   "deva": "स य एषोऽणिमैतदात्म्यमिदं सर्वं\nतत्सत्यं स आत्मा",
+   "iast": "sa ya eṣo 'ṇimaitad ātmyam idaṃ sarvaṃ\ntat satyaṃ sa ātmā",
+   "meaning": "That finest essence: the whole world has it as its Self. That is the truth. That is the Self."
+  },
+  {
+   "ref": "Chandogya 6.8.7",
+   "refl": "Chandogya Upanishad 6.8.7 · second half",
+   "dur": 13,
+   "deva": "तत्त्वमसि श्वेतकेतो इति",
+   "iast": "tat tvam asi śvetaketo iti",
+   "meaning": "You are that, Shvetaketu."
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "You can't see the salt, but it's in every drop. You can't see the seed's essence, but a whole banyan stands on it.",
+    "Tat tvam asi: you are that."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Stir salt into water, leave it overnight, and taste the top, middle and bottom.",
+    "Break open a banyan or peepal fruit. How many seeds can you count?",
+    "List five things that are real but you can't see. How do you know they're there?"
+   ],
+   "dur": 12
+  },
+  {
+   "kind": "text",
+   "kicker": "Sources",
+   "lines": [
+    "Chandogya Upanishad 6.1 (paraphrase), 6.8.7, 6.12.1-2, 6.13.1-2.",
+    "Callbacks: The Boy Who Told the Truth (S4 Ep 4, same Upanishad), Junior Science Camp experiments like Season 1."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: The Mystery Spirit",
+   "sub": "Season 4 · Ep 7",
+   "dur": 6,
+   "music": "fun"
+  }
+ ]
+}

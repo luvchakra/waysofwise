@@ -1,0 +1,1054 @@
+{
+ "id": "ep03",
+ "title": "The Tiffin Box Rule",
+ "shots": [
+  {
+   "bg": "kitchen_day",
+   "music": "fun",
+   "cam": [
+    [
+     1.2,
+     0.5,
+     0.4
+    ],
+    [
+     1.05,
+     0.5,
+     0.45
+    ]
+   ],
+   "lead": 1.0,
+   "cap_y": 420,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby",
+     "sfx": "twinkle",
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Episode 3: The Tiffin Box Rule",
+     "pause": 1.2,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "kitchen_day",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.6
+    ],
+    [
+     1.06,
+     0.5,
+     0.6
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 1.2,
+     "expr": "happy",
+     "prop": "spoon"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Saturday. Cooking day.",
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "Ma had a late shift, so Baba and Baby were in charge.",
+     "pause": 0.8,
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Welcome back to Baby's Kitchen!",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "hop": true,
+     "sfx": "pop",
+     "mood": "excited"
+    },
+    {
+     "who": "baby",
+     "say": "Today my assistant Baba is roasting the lentils.",
+     "set": {
+      "baby": {
+       "expr": "smile"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "He is mid at chopping onions... but we support him.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "pause": 0.8,
+     "tts": "[small]He is mid at chopping onions... [neutral]but we support him."
+    }
+   ]
+  },
+  {
+   "bg": "kitchen_day",
+   "music": "fun",
+   "cam": [
+    [
+     1.05,
+     0.5,
+     0.62
+    ],
+    [
+     1.1,
+     0.5,
+     0.62
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "smug",
+     "prop": "spoon"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "sad",
+     "prop": "onion"
+    }
+   },
+   "beats": [
+    {
+     "who": "baba",
+     "say": "Your assistant is right here.",
+     "pause": 0.8,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Baba. Weird thing at school.",
+     "set": {
+      "baby": {
+       "expr": "think"
+      },
+      "baba": {
+       "expr": "neutral",
+       "prop": null
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "There's a new boy, Rohan. He never brings tiffin. Like, never.",
+     "tts": "[neutral]There's a new boy, Rohan. [disappointed]He never brings tiffin. Like, never."
+    },
+    {
+     "who": "baby",
+     "say": "He just sits and reads during lunch.",
+     "set": {
+      "baby": {
+       "expr": "confused"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "Did you ask him why?",
+     "set": {
+      "baba": {
+       "expr": "think"
+      }
+     },
+     "mood": "curious"
+    },
+    {
+     "who": "baby",
+     "say": "No! That's so awkward.",
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     },
+     "hop": true,
+     "tts": "[excited]No! [neutral]That's so awkward."
+    },
+    {
+     "who": "baby",
+     "say": "Also, I'm not sharing my tiffin. Ma packs me fish fry on Fridays.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "That's MY fish fry. Gatekeeping it, respectfully.",
+     "sfx": "boing",
+     "pause": 0.8,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "kitchen_day",
+   "music": "mystic",
+   "cam": [
+    [
+     1.1,
+     0.5,
+     0.6
+    ],
+    [
+     1.16,
+     0.5,
+     0.6
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "smug",
+     "prop": "spoon"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "baba",
+     "say": "Can I tell you what the Rig Veda says about fish fry?",
+     "set": {
+      "baba": {
+       "expr": "grin"
+      }
+     },
+     "mood": "curious"
+    },
+    {
+     "who": "baby",
+     "say": "The Rig Veda does NOT talk about fish fry.",
+     "set": {
+      "baby": {
+       "expr": "confused"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "Fine. About food.",
+     "set": {
+      "baba": {
+       "expr": "soft"
+      }
+     },
+     "pause": 1.0,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "chariot",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.45
+    ],
+    [
+     1.1,
+     0.5,
+     0.42
+    ]
+   ],
+   "cap_y": 900,
+   "beats": [
+    {
+     "who": "baba",
+     "say": "Book 10. Hymn 117. The whole hymn is about giving.",
+     "tts": "Book ten. Hymn one seventeen. The whole hymn is about giving.",
+     "pause": 0.8,
+     "mood": "mystery"
+    },
+    {
+     "who": "baba",
+     "say": "Verse 1 says: the wealth of a generous person never runs out.",
+     "mood": "disappointed"
+    },
+    {
+     "who": "baba",
+     "say": "But the one who never gives... finds no one to comfort him.",
+     "pause": 1.2,
+     "tts": "[disappointed]But the one who never gives... [warm]finds no one to comfort him."
+    }
+   ]
+  },
+  {
+   "bg": "kitchen_day",
+   "music": "mystic",
+   "cam": [
+    [
+     1.05,
+     0.5,
+     0.62
+    ],
+    [
+     1.1,
+     0.5,
+     0.62
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "think",
+     "prop": "spoon"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "soft"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Okay... that's deep.",
+     "pause": 0.6,
+     "tts": "[small]Okay... [neutral]that's deep."
+    },
+    {
+     "who": "baba",
+     "say": "Verse 5 is my favourite.",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "sfx": "twinkle",
+     "mood": "mystery"
+    }
+   ]
+  },
+  {
+   "bg": "chariot",
+   "music": "mystic",
+   "cam": [
+    [
+     1.1,
+     0.5,
+     0.42
+    ],
+    [
+     1.0,
+     0.5,
+     0.46
+    ]
+   ],
+   "cap_y": 900,
+   "beats": [
+    {
+     "who": "baba",
+     "say": "Riches roll like the wheels of a chariot.",
+     "sfx": "whoosh",
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "They come to one person...",
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "then they roll on to another.",
+     "pause": 1.2,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "kitchen_day",
+   "music": "mystic",
+   "cam": [
+    [
+     1.05,
+     0.5,
+     0.62
+    ],
+    [
+     1.12,
+     0.5,
+     0.62
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "think",
+     "prop": "spoon"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "So today I have fish fry. Tomorrow... maybe I don't.",
+     "tts": "[neutral]So today I have fish fry. [small]Tomorrow... [thinking]maybe I don't."
+    },
+    {
+     "who": "baba",
+     "say": "Exactly. Wheels turn.",
+     "set": {
+      "baba": {
+       "expr": "soft"
+      }
+     },
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "So when the wheel is at your door... you share.",
+     "pause": 1.0,
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "And verse 6?",
+     "set": {
+      "baby": {
+       "expr": "smile"
+      }
+     },
+     "mood": "curious"
+    },
+    {
+     "who": "baba",
+     "say": "Verse 6 is the savage one.",
+     "set": {
+      "baba": {
+       "expr": "smug"
+      }
+     },
+     "sfx": "sting",
+     "pause": 0.8,
+     "mood": "mystery"
+    }
+   ]
+  },
+  {
+   "bg": "chariot",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.12,
+     0.5,
+     0.48
+    ]
+   ],
+   "cap_y": 900,
+   "beats": [
+    {
+     "who": "baba",
+     "say": "A person who feeds no friend... wastes his food.",
+     "pause": 0.6,
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "The one who eats alone...",
+     "pause": 0.4,
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "sins alone.",
+     "sfx": "gong",
+     "pause": 1.4,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "kitchen_day",
+   "music": "fun",
+   "cam": [
+    [
+     1.05,
+     0.5,
+     0.62
+    ],
+    [
+     1.1,
+     0.5,
+     0.62
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "shock",
+     "prop": "spoon"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smug"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "The Rig Veda just said 'eat alone, sin alone'?!",
+     "hop": true,
+     "sfx": "boing",
+     "mood": "surprised"
+    },
+    {
+     "who": "baby",
+     "say": "That's a full roast. That's crazy work.",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "Three thousand years of roast, Baby.",
+     "set": {
+      "baba": {
+       "expr": "grin"
+      }
+     },
+     "pause": 1.0,
+     "mood": "wonder"
+    }
+   ]
+  },
+  {
+   "bg": "kitchen_day",
+   "music": "mystic",
+   "cam": [
+    [
+     1.1,
+     0.5,
+     0.62
+    ],
+    [
+     1.16,
+     0.5,
+     0.62
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "sad"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "soft"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Rohan probably isn't reading because he likes reading at lunch... is he.",
+     "pause": 0.8,
+     "tts": "[small]Rohan probably isn't reading because he likes reading at lunch... [neutral]is he."
+    },
+    {
+     "who": "baba",
+     "say": "Maybe not.",
+     "pause": 0.8,
+     "mood": "thinking"
+    },
+    {
+     "who": "baby",
+     "say": "But I don't want to make it weird. I don't want him to feel like a charity case.",
+     "set": {
+      "baby": {
+       "expr": "confused"
+      }
+     },
+     "mood": "neutral"
+    },
+    {
+     "who": "baba",
+     "say": "Then don't give like you're doing a favour.",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "Give like a friend.",
+     "pause": 0.6,
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "The Veda says: feed your friend. Sit with him. Share. Make it normal.",
+     "pause": 1.2,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "kitchen",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.6
+    ],
+    [
+     1.05,
+     0.5,
+     0.6
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.3,
+     "s": 0.95,
+     "expr": "smile"
+    },
+    "ma": {
+     "x": 0.72,
+     "s": 0.98,
+     "expr": "neutral"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Sunday night.",
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Ma, can you pack two fish fries? Actually... make it three.",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "tts": "[curious]Ma, can you pack two fish fries? [small]Actually... [neutral]make it three."
+    },
+    {
+     "who": "baby",
+     "say": "For... research.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "pause": 0.8,
+     "tts": "[small]For... [neutral]research."
+    },
+    {
+     "who": "ma",
+     "say": "Research. Hmm.",
+     "set": {
+      "ma": {
+       "expr": "think"
+      }
+     },
+     "tts": "[warm]Research. [thinking]Hmm."
+    },
+    {
+     "who": "ma",
+     "say": "Book 10. Hymn 117?",
+     "tts": "Book ten. Hymn one seventeen?",
+     "set": {
+      "ma": {
+       "expr": "smug"
+      }
+     },
+     "pause": 0.8,
+     "mood": "mystery"
+    },
+    {
+     "who": "baby",
+     "say": "How do you KNOW that?!",
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     },
+     "hop": true,
+     "sfx": "boing",
+     "mood": "surprised"
+    },
+    {
+     "who": "ma",
+     "say": "Verse 4. He is no friend who gives nothing to a friend who comes asking for food.",
+     "set": {
+      "ma": {
+       "expr": "soft"
+      }
+     },
+     "pause": 0.8,
+     "tts": "[mystery]Verse 4. [disappointed]He is no friend who gives nothing to a friend who comes asking for food."
+    },
+    {
+     "who": "ma",
+     "say": "Your Baba always forgets that one. He likes verse 6, because it sounds dramatic.",
+     "set": {
+      "ma": {
+       "expr": "grin"
+      },
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "tts": "[warm]Your Baba always forgets that one. [mystery]He likes verse 6, because it sounds dramatic."
+    },
+    {
+     "who": "ma",
+     "say": "Three fish fries. And one extra... for the chess teacher.",
+     "set": {
+      "ma": {
+       "expr": "smug"
+      }
+     },
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "What chess teacher?",
+     "set": {
+      "baby": {
+       "expr": "confused"
+      }
+     },
+     "mood": "surprised"
+    },
+    {
+     "who": "ma",
+     "say": "You'll see.",
+     "sfx": "twinkle",
+     "pause": 1.0,
+     "mood": "warm"
+    }
+   ]
+  },
+  {
+   "bg": "school",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.06,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "grin",
+     "prop": "tiffin"
+    },
+    "rohan": {
+     "x": 0.73,
+     "s": 0.95,
+     "expr": "neutral",
+     "prop": "book"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Monday. Lunch break.",
+     "pause": 0.6,
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Okay, I need an honest review.",
+     "sfx": "pop",
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "My mom's fish fry. Is it a 10... or an 11? Be real.",
+     "tts": "[neutral]My mom's fish fry. [small]Is it a ten... [curious]or an eleven? [neutral]Be real.",
+     "set": {
+      "rohan": {
+       "expr": "surprised"
+      }
+     },
+     "pause": 0.8
+    },
+    {
+     "hold": 1.4,
+     "set": {
+      "rohan": {
+       "expr": "think"
+      }
+     }
+    },
+    {
+     "who": "rohan",
+     "say": "That's an 11.",
+     "tts": "That's an eleven.",
+     "set": {
+      "rohan": {
+       "expr": "happy",
+       "prop": null
+      }
+     },
+     "sfx": "twinkle",
+     "pause": 0.8,
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Correct answer. You have rizz.",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "sfx": "boing",
+     "pause": 1.0,
+     "mood": "neutral"
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.62
+    ],
+    [
+     1.06,
+     0.5,
+     0.62
+    ]
+   ],
+   "cap_y": 180,
+   "cast": {
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "neutral",
+     "prop": "newspaper"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "That evening.",
+     "pause": 0.4,
+     "mood": "neutral"
+    },
+    {
+     "who": "baby",
+     "say": "Baba! Rohan's family just moved here from Siliguri!",
+     "set": {
+      "baby": {
+       "x": 0.29,
+       "s": 0.95,
+       "expr": "happy",
+       "enter": true
+      }
+     },
+     "hop": true,
+     "sfx": "whoosh",
+     "mood": "excited"
+    },
+    {
+     "who": "baby",
+     "say": "His mom works two jobs. And he's REALLY good at chess. He's teaching me tomorrow!",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "tts": "[neutral]His mom works two jobs. And he's REALLY good at chess. [excited]He's teaching me tomorrow!"
+    },
+    {
+     "who": "baba",
+     "say": "And the fish fry?",
+     "set": {
+      "baba": {
+       "expr": "smug",
+       "prop": null
+      }
+     },
+     "mood": "curious"
+    },
+    {
+     "who": "baby",
+     "say": "Gone.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "pause": 0.6,
+     "mood": "disappointed"
+    },
+    {
+     "who": "baby",
+     "say": "Wheels turn, Baba. Wheels turn.",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      },
+      "baba": {
+       "expr": "laugh"
+      }
+     },
+     "pause": 0.8,
+     "mood": "neutral"
+    },
+    {
+     "who": "ma",
+     "say": "Told you. The chess teacher.",
+     "set": {
+      "ma": {
+       "x": 0.52,
+       "s": 0.9,
+       "expr": "smug",
+       "z": -1,
+       "y": 0.86,
+       "enter": true
+      }
+     },
+     "sfx": "pop",
+     "pause": 1.2,
+     "mood": "warm"
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verses",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "RV 10.117.1",
+   "refl": "Rig Veda · Mandala 10 · Sukta 117 · Rik 1 (second half)",
+   "dur": 13,
+   "deva": "उतो रयिः पृणतो नोप\nदस्यत्युतापृणन्मर्डितारं न विन्दते",
+   "iast": "uto rayiḥ pṛṇato nopa\ndasyaty utāpṛṇan marḍitāraṃ na vindate",
+   "meaning": "The wealth of the generous never runs out. The one who will not give finds no one to comfort him."
+  },
+  {
+   "ref": "RV 10.117.4",
+   "refl": "Rig Veda · Mandala 10 · Sukta 117 · Rik 4 (first half)",
+   "dur": 13,
+   "deva": "न स सखा यो न ददाति सख्ये\nसचाभुवे सचमानाय पित्वः",
+   "iast": "na sa sakhā yo na dadāti sakhye\nsacābhuve sacamānāya pitvaḥ",
+   "meaning": "He is no friend who does not give food to a friend, a companion who comes to him."
+  },
+  {
+   "ref": "RV 10.117.5",
+   "refl": "Rig Veda · Mandala 10 · Sukta 117 · Rik 5 (second half)",
+   "dur": 13,
+   "deva": "ओ हि वर्तन्ते रथ्येव चक्रा\nअन्यमन्यमुप तिष्ठन्त रायः",
+   "iast": "o hi vartante rathyeva cakrā\nanyam-anyam upa tiṣṭhanta rāyaḥ",
+   "meaning": "Riches turn like the wheels of a chariot. They come now to one person, now to another."
+  },
+  {
+   "ref": "RV 10.117.6",
+   "refl": "Rig Veda · Mandala 10 · Sukta 117 · Rik 6 (second half)",
+   "dur": 13,
+   "deva": "नार्यमणं पुष्यति नो सखायं\nकेवलाघो भवति केवलादी",
+   "iast": "nāryamaṇaṃ puṣyati no sakhāyaṃ\nkevalāgho bhavati kevalādī",
+   "meaning": "He feeds no companion and no friend. Whoever eats alone, sins alone."
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "Eat alone, sin alone.",
+    "Wheels turn, so share while it's your turn."
+   ],
+   "dur": 7
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Wheels turn: list three times someone shared with you. Plan one way to share this week.",
+    "Cook together: make a simple dish and share one plate with a friend or neighbour."
+   ],
+   "dur": 10
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: One Truth, Many Names",
+   "sub": "Share the fish fry!",
+   "dur": 5,
+   "music": "fun"
+  }
+ ]
+}

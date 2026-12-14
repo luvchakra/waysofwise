@@ -9,9 +9,10 @@
    window.WOTW_AUTH.settings()                 -> {google, signup, autoconfirm} from Supabase (which sign-in ways are switched on)
    window.WOTW_AUTH.user()                     -> the signed-in Supabase user (with user_metadata), or null
    window.WOTW_AUTH.signOut(), .onChange(fn)
+   window.WOTW_AUTH.check()                    -> false (and signed out on this device) when the server has ended the session
    Every sign-in comes back to /account (add it to Supabase -> Authentication -> URL Configuration -> Redirect URLs). */
 (function(){
-  const C = window.WOTW || {}, LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
+  const C = window.WOTW || {}, LIB = '/vendor/supabase.js';
   const REF = (C.SUPABASE_URL || '').replace(/^https:\/\//, '').split('.')[0], KEY = `sb-${REF}-auth-token`;
   let sbp = null;
   function client(){
@@ -35,6 +36,7 @@
     const t = await token(); if (!t) return {signed_in: false};
     const sb = await client(); if (!sb) return {signed_in: true};
     const {data, error} = await sb.rpc('my_account'); if (error) return {signed_in: true, error: error.message};
+    if (data && C.setTier) C.setTier(data);   // keeps the membership badge on the picture up to date
     return data || {signed_in: true};
   }
   async function signIn(email){
@@ -55,7 +57,19 @@
   async function logIn(email, password){ const sb = await need(); const {error} = await sb.auth.signInWithPassword({email, password}); if (error) throw error; }
   async function google(){ const sb = await need(); const {error} = await sb.auth.signInWithOAuth({provider: 'google', options: {redirectTo: BACK(), queryParams: {prompt: 'select_account'}}}); if (error) throw error; }
   async function resetPassword(email){ const sb = await need(); const {error} = await sb.auth.resetPasswordForEmail(email, {redirectTo: BACK()}); if (error) throw error; }
-  async function setPassword(password){ const sb = await need(); const {error} = await sb.auth.updateUser({password}); if (error) throw error; }
+  /* A session can end on the server while this device still holds a token that looks fine (signing out "everywhere"
+     on another device, a password change, an admin removing it). Reads keep working until the token expires, but
+     account changes answer 403 session_not_found. Then forget the session here and ask the viewer to log in again. */
+  const DEAD = e => !!e && (['session_not_found', 'refresh_token_not_found', 'bad_jwt', 'user_not_found'].includes(e.code) || /session.*(not found|missing)|invalid jwt/i.test(e.message || ''));
+  /* episodes kept for offline (offline.js) belong to the viewer who saved them: signing out deletes them from this device */
+  async function dropOffline(){ try { if (window.WOTW_OFFLINE) await window.WOTW_OFFLINE.wipe(); else if (window.indexedDB) indexedDB.deleteDatabase('wotw-offline'); } catch(e){} }
+  async function forget(){ await dropOffline(); try { localStorage.removeItem('wotw.tier'); } catch(e){} const sb = await client(); if (sb) try { await sb.auth.signOut({scope: 'local'}); } catch(e){} try { localStorage.removeItem(KEY); } catch(e){} }
+  async function fail(error){ if (DEAD(error)){ await forget(); throw Object.assign(new Error('Your sign-in ended. Please log in again.'), {code: 'signed_out'}); } throw error; }
+  /* true when the server still knows this device's session; false (and signed out here) when it has ended */
+  async function check(){ const sb = await client(); if (!sb) return true; try { const {error} = await sb.auth.getUser(); if (DEAD(error)){ await forget(); return false; } } catch(e){} return true; }
+  async function setPassword(password){ const sb = await need(); const {error} = await sb.auth.updateUser({password}); if (error) await fail(error); }
+  /* Profile picture: one of the preset animals in img/avatars/ (kept in the account's user metadata, so it follows the viewer to every device) */
+  async function setAvatar(id){ if (!/^[a-z]{2,16}$/.test(id)) throw new Error('bad avatar'); const sb = await need(); const {error} = await sb.auth.updateUser({data: {avatar: id}}); if (error) await fail(error); }
   async function user(){ const sb = await client(); if (!sb) return null; try { const {data} = await sb.auth.getSession(); return (data && data.session && data.session.user) || null; } catch(e){ return null; } }
   /* Which sign-in ways are on. Public endpoint; kept for the visit so the Google button never shows when Google is off. */
   let SET = null;
@@ -65,9 +79,10 @@
       .catch(() => ({google: false, signup: true, autoconfirm: false, email: true}));
     return SET;
   }
-  async function signOut(){ const sb = await client(); if (sb) await sb.auth.signOut(); }
+  // signs out this device only, so signing out on one phone never ends the session on another
+  async function signOut(){ await dropOffline(); try { localStorage.removeItem('wotw.tier'); } catch(e){} const sb = await client(); if (sb) await sb.auth.signOut({scope: 'local'}); }
   async function onChange(f){ const sb = await client(); if (sb) sb.auth.onAuthStateChange(f); }
   // pages that already loaded the library (account, admin) start the client now so an emailed sign-in link is picked up
   if (window.supabase) client();
-  window.WOTW_AUTH = {client, token, account, signIn, signUp, logIn, google, resetPassword, setPassword, user, settings, signOut, onChange};
+  window.WOTW_AUTH = {client, token, account, signIn, signUp, logIn, google, resetPassword, setPassword, user, settings, setAvatar, signOut, onChange, check};
 })();

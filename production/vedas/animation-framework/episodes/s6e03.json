@@ -1,0 +1,880 @@
+{
+ "id": "s6e03",
+ "title": "Varuna Is the Third Person in the Room",
+ "shots": [
+  {
+   "bg": "stairs",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.06,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 1.0,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby. Season 6: Everyday Magic",
+     "tts": "Baba and Baby. Season 6: Everyday Magic",
+     "mood": "neutral",
+     "sfx": "twinkle",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "Episode 3: Varuna Is the Third Person in the Room",
+     "tts": "Episode three: Varuna Is the Third Person in the Room.",
+     "mood": "wonder",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "stairs",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "twins": {
+     "x": 0.32,
+     "s": 0.92,
+     "expr": "happy",
+     "prop": "bat",
+     "y": 0.97,
+     "z": 1
+    },
+    "bhulu": {
+     "x": 0.72,
+     "s": 0.7,
+     "expr": "happy",
+     "y": 1.0,
+     "z": 2
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "It was the hottest Saturday in June, and the Ghosh twins had invented indoor cricket.",
+     "mood": "tease"
+    },
+    {
+     "who": "narr",
+     "say": "The stairs were the pitch. A rolled-up sock was the ball.",
+     "mood": "neutral"
+    },
+    {
+     "who": "narr",
+     "say": "And Bhulu was the fielder. Every time the sock went past him, he lay down on it and refused to give it back.",
+     "mood": "laugh",
+     "sfx": "boing",
+     "pause": 0.8
+    },
+    {
+     "who": "narr",
+     "say": "Baby sat on the top step with a book, pretending not to watch.",
+     "mood": "tease",
+     "set": {
+      "baby": {
+       "x": 0.7,
+       "s": 0.86,
+       "expr": "smile",
+       "prop": "book",
+       "y": 0.78,
+       "z": -1,
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "Then the twins found a real ball.",
+     "mood": "mystery",
+     "sfx": "sting",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s6e03_landing",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "twins": {
+     "x": 0.27,
+     "s": 0.92,
+     "expr": "surprised",
+     "y": 0.97,
+     "z": 1
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Thwack. Bonk. CRASH!",
+     "mood": "surprised",
+     "sfx": "boing",
+     "pause": 0.6
+    },
+    {
+     "who": "narr",
+     "say": "Ma's money plant, which she had grown for twelve years, was lying on its side like it had fainted. The pot was in four pieces.",
+     "mood": "sad",
+     "pause": 1.0
+    },
+    {
+     "who": "twins",
+     "say": "Nobody saw. We push the pieces behind the shoe rack.",
+     "mood": "whisper",
+     "set": {
+      "twins": {
+       "expr": "think"
+      }
+     }
+    },
+    {
+     "who": "twins",
+     "say": "And if anyone asks... Bhulu did it.",
+     "mood": "whisper"
+    },
+    {
+     "who": "narr",
+     "say": "Bhulu, who had done nothing except lie on a sock, wagged his tail.",
+     "mood": "laugh",
+     "set": {
+      "bhulu": {
+       "x": 0.86,
+       "s": 0.7,
+       "expr": "happy",
+       "y": 1.0,
+       "z": 2,
+       "enter": true
+      }
+     },
+     "pause": 0.8
+    },
+    {
+     "who": "baby",
+     "say": "Feluda mode: on.",
+     "mood": "mystery",
+     "set": {
+      "baby": {
+       "x": 0.72,
+       "s": 0.8,
+       "expr": "smug",
+       "prop": "book",
+       "y": 0.7,
+       "z": -1,
+       "enter": true
+      }
+     },
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.92,
+     "expr": "smug"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "neutral",
+     "prop": "tea"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Baba. I have witnessed a crime. Two suspects. One innocent dog.",
+     "mood": "mystery",
+     "hop": true
+    },
+    {
+     "who": "baba",
+     "say": "Who's the victim?",
+     "mood": "curious"
+    },
+    {
+     "who": "baby",
+     "say": "Ma's money plant.",
+     "mood": "sad",
+     "set": {
+      "baby": {
+       "expr": "sad"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Ah.",
+     "mood": "disappointed",
+     "set": {
+      "baba": {
+       "expr": "sad"
+      }
+     },
+     "pause": 0.6
+    },
+    {
+     "who": "baby",
+     "say": "I should bust them. I'm going to bust them.",
+     "mood": "excited",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Wait. Nobody needs busting. Come with me. Bring them some water. Breaking a pot is hot work.",
+     "mood": "warm",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s6e03_landing",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "twins": {
+     "x": 0.3,
+     "s": 0.92,
+     "expr": "sad",
+     "prop": "s6e03_shards",
+     "y": 0.97,
+     "z": 1
+    },
+    "baby": {
+     "x": 0.55,
+     "s": 0.86,
+     "expr": "think",
+     "y": 0.9,
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "The twins were holding the pot together with hope.",
+     "mood": "laugh",
+     "set": {
+      "baba": {
+       "x": 0.76,
+       "s": 1.0,
+       "expr": "smile",
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Can I tell you something from the Atharva Veda? Book 4, Hymn 16. It's three thousand years old, and it says something funny.",
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "When two people sit together and whisper... King Varuna knows it. He is there, as the third.",
+     "mood": "mystery",
+     "sfx": "gong",
+     "pause": 1.2
+    },
+    {
+     "who": "twins",
+     "say": "Who's the third? Is he a spy?",
+     "mood": "whisper",
+     "set": {
+      "twins": {
+       "expr": "surprised"
+      }
+     }
+    },
+    {
+     "who": "twins",
+     "say": "Is he... Bhulu?",
+     "mood": "surprised"
+    },
+    {
+     "who": "baba",
+     "say": "Bhulu is not a Vedic god. Sorry, Bhulu.",
+     "mood": "laugh",
+     "set": {
+      "baba": {
+       "expr": "laugh"
+      }
+     },
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s6e03_varuna",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.42
+    ],
+    [
+     1.06,
+     0.5,
+     0.46
+    ]
+   ],
+   "cap_y": 990,
+   "cap_box": true,
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Wait. I know Varuna! Shunahshepa, the boy tied to the post. He called Varuna, and the ropes came loose!",
+     "mood": "excited"
+    },
+    {
+     "who": "baba",
+     "say": "Same Varuna. King of the sky and the waters, and keeper of the way things truly are.",
+     "mood": "wonder",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "baba",
+     "say": "That's why you can't whisper anything past him. Verse 5 says: he has counted the blinks of people's eyes.",
+     "mood": "mystery",
+     "pause": 1.0
+    },
+    {
+     "who": "twins",
+     "say": "Blink, blink, blink, blink! Count THAT, Varuna!",
+     "mood": "laugh",
+     "sfx": "pop"
+    },
+    {
+     "who": "baba",
+     "say": "And then: as a gambler throws the dice, so he settles all these things.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baby",
+     "say": "Dice! Like the Loot Box Trap! The gambler's hymn!",
+     "mood": "surprised",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "s6e03_landing",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "twins": {
+     "x": 0.3,
+     "s": 0.92,
+     "expr": "sad",
+     "y": 0.97,
+     "z": 1
+    },
+    "baba": {
+     "x": 0.76,
+     "s": 1.0,
+     "expr": "smile"
+    },
+    "baby": {
+     "x": 0.55,
+     "s": 0.86,
+     "expr": "think",
+     "y": 0.9,
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "twins",
+     "say": "So he knows. About the pot.",
+     "mood": "small",
+     "set": {
+      "twins": {
+       "expr": "sad"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Here's the thing. This hymn isn't saying, be scared, someone is watching you.",
+     "mood": "warm",
+     "set": {
+      "baba": {
+       "expr": "soft"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "It's saying: when you hide something, there are never just two of you. The truth is always in the room too.",
+     "mood": "warm"
+    },
+    {
+     "who": "baba",
+     "say": "It's the third person. And it's very uncomfortable to sit next to the truth and pretend it isn't there.",
+     "mood": "sure",
+     "pause": 0.8
+    },
+    {
+     "who": "twins",
+     "say": "My tummy feels weird.",
+     "mood": "small"
+    },
+    {
+     "who": "baba",
+     "say": "That's the truth, tapping you on the shoulder.",
+     "mood": "warm",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "s6e03_landing",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "twins": {
+     "x": 0.3,
+     "s": 0.92,
+     "expr": "sad",
+     "prop": "s6e03_shards",
+     "y": 0.97,
+     "z": 1
+    },
+    "baby": {
+     "x": 0.55,
+     "s": 0.86,
+     "expr": "smile",
+     "y": 0.9,
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "The twins picked up the pieces, two each, and knocked on Baby's door.",
+     "mood": "neutral",
+     "set": {
+      "ma": {
+       "x": 0.76,
+       "s": 0.98,
+       "expr": "soft",
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "twins",
+     "say": "We broke it. It was us. Not Bhulu.",
+     "mood": "small"
+    },
+    {
+     "who": "ma",
+     "say": "Thank you for telling me. A pot can be glued. A secret is much harder to glue.",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "expr": "smile"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "And verse 1 of that same hymn says: the great overseer sees as if from close by. Whoever thinks he moves in secret, the gods know it all.",
+     "mood": "mystery"
+    },
+    {
+     "who": "ma",
+     "say": "My mother told me that when I hid my report card under the mattress. She knew all my hiding places.",
+     "mood": "laugh",
+     "set": {
+      "ma": {
+       "expr": "laugh"
+      }
+     },
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s6e03_glued",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "twins": {
+     "x": 0.25,
+     "s": 0.92,
+     "expr": "happy",
+     "y": 0.97,
+     "z": 1
+    },
+    "ma": {
+     "x": 0.92,
+     "s": 0.98,
+     "expr": "smile",
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "That afternoon, the twins helped glue the pot, and painted gold lines over every crack.",
+     "mood": "warm",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "narr",
+     "say": "Ma said it looked better than before.",
+     "mood": "proud",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "kitchen_day",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.27,
+     "s": 0.9,
+     "expr": "happy",
+     "prop": "s6e03_sweets"
+    },
+    "rhea": {
+     "x": 0.72,
+     "s": 0.92,
+     "expr": "happy"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "On Wednesday, Rhea came over. On the counter: a box of rosogollas, for Mrs Banerjee's visit. Do not touch.",
+     "mood": "tease"
+    },
+    {
+     "who": "narr",
+     "say": "The box had eight rosogollas. Then it had six.",
+     "mood": "laugh",
+     "sfx": "boing",
+     "pause": 0.8
+    },
+    {
+     "who": "rhea",
+     "say": "If we squash the others apart, nobody will notice.",
+     "mood": "whisper"
+    },
+    {
+     "who": "baby",
+     "say": "We say the shop only gave us six.",
+     "mood": "whisper",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "hold": 1.0
+    },
+    {
+     "who": "baby",
+     "say": "Wait. Rhea. Two of us. Sitting together. Whispering.",
+     "mood": "thinking",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     }
+    },
+    {
+     "who": "rhea",
+     "say": "So? Who's the third? Your dad?",
+     "mood": "curious"
+    },
+    {
+     "who": "baby",
+     "say": "Varuna. Also, my tummy feels weird.",
+     "mood": "laugh",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      },
+      "rhea": {
+       "expr": "laugh"
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "They went to find Ma. Syrup and all.",
+     "mood": "laugh",
+     "pause": 0.6
+    },
+    {
+     "who": "ma",
+     "say": "Then you two walk to the sweet shop and buy two more. With your own pocket money. And bring one for me.",
+     "mood": "tease",
+     "set": {
+      "ma": {
+       "x": 0.52,
+       "s": 0.9,
+       "expr": "smile",
+       "y": 0.86,
+       "z": -1,
+       "enter": true
+      }
+     },
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s6e03_sign",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.36,
+     "s": 0.9,
+     "expr": "happy"
+    },
+    "bhulu": {
+     "x": 0.1,
+     "s": 0.7,
+     "expr": "happy",
+     "y": 1.0,
+     "z": 2
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "That night, Baby stuck a sign on the glued pot.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "The third person in the room is the truth. Atharva Veda, Book 4. Not Bhulu.",
+     "mood": "proud",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "Bhulu wagged his tail.",
+     "mood": "laugh",
+     "pause": 0.8
+    },
+    {
+     "who": "narr",
+     "say": "Then, from the floor below, came a sniffle. Another sniffle. And an enormous sneeze.",
+     "mood": "mystery",
+     "sfx": "boing"
+    },
+    {
+     "who": "tublu",
+     "say": "Ma! I think I'm getting a cold!",
+     "mood": "upset",
+     "set": {
+      "tublu": {
+       "x": 0.14,
+       "s": 0.8,
+       "expr": "sad",
+       "y": 0.8,
+       "z": -1,
+       "enter": true
+      }
+     },
+     "pause": 1.2
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verse",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "AV 4.16.2",
+   "refl": "Atharva Veda · Book 4 · Hymn 16 · verse 2 · second half",
+   "dur": 13,
+   "deva": "द्वौ संनिषद्य यन् मन्त्रयेते\nराजा तद्वेद वरुणस्तृतीयः",
+   "iast": "dvau saṃniṣadya yan mantrayete\nrājā tad veda varuṇas tṛtīyaḥ",
+   "meaning": "What two people talk about, sitting together, King Varuna knows it: he is there as the third."
+  },
+  {
+   "ref": "AV 4.16.5",
+   "refl": "Atharva Veda 4.16.5 · second half",
+   "dur": 13,
+   "deva": "संख्याता अस्य निमिषो जनानाम्\nअक्षान् इव श्वघ्नी नि मिनोति तानि",
+   "iast": "saṃkhyātā asya nimiṣo janānām\nakṣān iva śvaghnī ni minoti tāni",
+   "meaning": "He has counted the blinks of people's eyes. As a gambler throws the dice, so he settles all these things."
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "When you whisper a secret plan, there are never just two of you.",
+    "The truth is always in the room. Make friends with it."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Blink count: count a friend's blinks for one minute. Now imagine counting everyone's.",
+    "Gold-line repair: glue something broken and paint over the cracks.",
+    "Third-person check: whispering a plan? Ask, would I be happy for the truth to hear this?"
+   ],
+   "dur": 12
+  },
+  {
+   "kind": "text",
+   "kicker": "Sources",
+   "lines": [
+    "Atharva Veda 4.16.1, 4.16.2, 4.16.5, the hymn to Varuna (Whitney and Griffith translations).",
+    "Callbacks: The Boy Tied to the Post (S3 Ep 4), The Loot Box Trap (S1 Ep 2)."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: The Plant Doctors",
+   "sub": "Season 6 · Ep 4",
+   "dur": 6,
+   "music": "fun"
+  }
+ ]
+}

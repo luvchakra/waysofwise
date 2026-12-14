@@ -1,0 +1,945 @@
+{
+ "id": "s5e03",
+ "title": "Don't Be Greedy, Bro",
+ "shots": [
+  {
+   "bg": "s5e03_roof",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.06,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 1.0,
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baba & Baby. Season 5: The Action Manual",
+     "tts": "Baba and Baby. Season 5: The Action Manual",
+     "mood": "neutral",
+     "sfx": "twinkle",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "Episode 3: Don't Be Greedy, Bro",
+     "tts": "Episode three: Don't Be Greedy, Bro.",
+     "mood": "wonder",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "s5e03_lobby",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "dutta": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "The evening before Diwali, Mr Dutta set up a table in the lobby. Three trays of sweets.",
+     "mood": "warm"
+    },
+    {
+     "who": "dutta",
+     "say": "Free sweets for everyone. Happy Diwali! Take some.",
+     "mood": "[warm]Free sweets for everyone. [excited]Happy Diwali! [warm]Take some.",
+     "pause": 0.6
+    },
+    {
+     "who": "narr",
+     "say": "By a quarter past five, Tublu had taken some.",
+     "mood": "tease",
+     "set": {
+      "tublu": {
+       "x": 0.5,
+       "s": 0.9,
+       "expr": "grin",
+       "prop": "s5e03_plate",
+       "z": 1,
+       "enter": true
+      }
+     },
+     "sfx": "boing"
+    },
+    {
+     "who": "baby",
+     "say": "Tublu. That's eleven sweets. That's a whole building's worth!",
+     "mood": "[surprised]Tublu. [shocked]That's eleven sweets. [tease]That's a whole building's worth!",
+     "set": {
+      "baby": {
+       "x": 0.22,
+       "s": 0.9,
+       "expr": "surprised",
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "tublu",
+     "say": "The sign says take some. This is some.",
+     "mood": "sure",
+     "set": {
+      "tublu": {
+       "expr": "smug"
+      }
+     },
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "bedroom",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.92,
+     "expr": "smug",
+     "prop": "s5e03_boxes"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baby rolled her eyes and went upstairs. She did not mention the four boxes of sparklers under her bed.",
+     "mood": "tease"
+    },
+    {
+     "who": "narr",
+     "say": "She hadn't lit a single one. They were for later. The best possible moment. Whenever that was.",
+     "mood": "laugh",
+     "pause": 0.8
+    },
+    {
+     "who": "rohan",
+     "say": "Bro! Mall! Diwali mega sale! Seventy percent off! Your Baba said he'd take us!",
+     "mood": "[excited]Bro! Mall! Diwali mega sale! [excited]Seventy percent off! [excited]Your Baba said he'd take us!",
+     "set": {
+      "rohan": {
+       "x": 0.73,
+       "s": 0.95,
+       "expr": "grin",
+       "prop": "phone_spin",
+       "enter": true
+      }
+     },
+     "hop": true,
+     "sfx": "pop"
+    },
+    {
+     "who": "baby",
+     "say": "We ride.",
+     "mood": "proud",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s5e03_mall",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "rohan": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "grin",
+     "prop": "s5e03_bags"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Rohan went in like a man on a mission. Three hoodies. A headset. A lava lamp. And a sealed black box.",
+     "mood": "tease"
+    },
+    {
+     "who": "rohan",
+     "say": "Mystery box! Could be anything. Could be a console!",
+     "mood": "[excited]Mystery box! [excited]Could be anything. [wonder]Could be a console!",
+     "hop": true
+    },
+    {
+     "who": "baba",
+     "say": "Rohan. What's in a mystery box?",
+     "mood": "tease",
+     "set": {
+      "baba": {
+       "x": 0.73,
+       "s": 1.0,
+       "expr": "smile",
+       "prop": "s5e03_corn",
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "rohan",
+     "say": "Mystery.",
+     "mood": "sure"
+    },
+    {
+     "who": "baba",
+     "say": "Remember the Loot Box Trap?",
+     "mood": "tease",
+     "set": {
+      "baba": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "rohan",
+     "say": "That was games, uncle. This is real life.",
+     "mood": "sure",
+     "pause": 0.6
+    },
+    {
+     "who": "narr",
+     "say": "At the counter, the total came up. Rohan's face went pale. Then pink. Then pale again.",
+     "mood": "laugh",
+     "sfx": "sting",
+     "set": {
+      "rohan": {
+       "expr": "shock"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Bro is cooked.",
+     "mood": "[whisper]Bro is cooked.",
+     "set": {
+      "baby": {
+       "x": 0.52,
+       "s": 0.86,
+       "expr": "smug",
+       "y": 0.88,
+       "z": -1,
+       "enter": true
+      }
+     },
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s5e03_lobby_empty",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {},
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Rohan went home with one hoodie. Baba went home with an empty corn cup, completely happy.",
+     "mood": "laugh"
+    },
+    {
+     "who": "narr",
+     "say": "Back at the building, the table was empty. Just crumbs.",
+     "mood": "disappointed"
+    },
+    {
+     "who": "twins",
+     "say": "There's none left. We were having our bath.",
+     "mood": "[disappointed]There's none left. [sad]We were having our bath.",
+     "set": {
+      "twins": {
+       "x": 0.5,
+       "s": 0.85,
+       "expr": "sad",
+       "y": 0.95,
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "Haru-da the liftman looked at the empty trays, smiled politely, and went back to his stool.",
+     "mood": "sad"
+    },
+    {
+     "who": "narr",
+     "say": "Upstairs, Tublu lay on his sofa, groaning. Eleven sweets had been about eight too many.",
+     "mood": "laugh",
+     "sfx": "boing",
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "s5e03_roof",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.92,
+     "expr": "sad"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Diwali night. The whole building went up to the roof. Diyas on the wall, fireworks over the city.",
+     "mood": "wonder",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "narr",
+     "say": "Down in the courtyard, the twins were watching the other kids' sparklers, with nothing in their hands.",
+     "mood": "sad",
+     "pause": 0.6
+    },
+    {
+     "who": "baby",
+     "say": "Baba. Diwali is about wealth, right? Lakshmi. Getting stuff.",
+     "mood": "curious"
+    },
+    {
+     "who": "baba",
+     "say": "Remember the horse? The White Yajur Veda. Forty chapters.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Ma said the most famous lines were in the last chapter.",
+     "mood": "thinking",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Chapter forty is a tiny Upanishad. The Isha Upanishad. Eighteen verses. Here's the first.",
+     "mood": "mystery",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s5e03_isha",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.45
+    ],
+    [
+     1.08,
+     0.5,
+     0.48
+    ]
+   ],
+   "beats": [
+    {
+     "who": "baba",
+     "say": "All this, whatever moves in this moving world, is filled with the Lord.",
+     "mood": "mystery",
+     "sfx": "gong"
+    },
+    {
+     "who": "baba",
+     "say": "So enjoy it by letting go. Don't grab. Whose is wealth, anyway?",
+     "mood": "wonder",
+     "pause": 1.4
+    },
+    {
+     "hold": 2.5
+    }
+   ]
+  },
+  {
+   "bg": "s5e03_roof",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.92,
+     "expr": "think"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Enjoy it by letting go? That's literally a contradiction.",
+     "mood": "[surprised]Enjoy it by letting go? [tease]That's literally a contradiction.",
+     "set": {
+      "baby": {
+       "expr": "confused"
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "Baba lit a sparkler from a diya and handed it to her.",
+     "mood": "warm",
+     "sfx": "twinkle",
+     "set": {
+      "baby": {
+       "prop": "s5e03_sparkler",
+       "expr": "happy"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Enjoy it.",
+     "mood": "warm"
+    },
+    {
+     "who": "narr",
+     "say": "She drew a circle in the air. Then her name. Then it was gone.",
+     "mood": "wonder",
+     "pause": 1.0
+    },
+    {
+     "who": "baba",
+     "say": "Could you have kept that light in a box?",
+     "mood": "curious"
+    },
+    {
+     "who": "baby",
+     "say": "No. If you keep it in a box, it's just a stick.",
+     "mood": "[thinking]No. [small]If you keep it in a box... it's just a stick.",
+     "set": {
+      "baby": {
+       "expr": "think",
+       "prop": null
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Four boxes of sticks.",
+     "mood": "tease",
+     "set": {
+      "baba": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "How did you...",
+     "mood": "shocked",
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Your bed is not a good hiding place.",
+     "mood": "laugh",
+     "set": {
+      "baba": {
+       "expr": "laugh"
+      }
+     },
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s5e03_cutting",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.45
+    ],
+    [
+     1.06,
+     0.5,
+     0.48
+    ]
+   ],
+   "beats": [
+    {
+     "who": "ma",
+     "say": "Your Grandpa loved this verse. He kept a newspaper cutting in his trunk.",
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "In 1937, Gandhi gave a speech in Quilon, in Kerala, about this one verse.",
+     "tts": "[warm]In nineteen thirty-seven, Gandhi gave a speech in Quilon, in Kerala, about this one verse."
+    },
+    {
+     "who": "ma",
+     "say": "He said: if all the scriptures were burnt to ashes, and only this first verse was left, Hinduism would still live forever.",
+     "mood": "mystery",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s5e03_roof",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.92,
+     "expr": "surprised"
+    },
+    "ma": {
+     "x": 0.73,
+     "s": 0.98,
+     "expr": "smile",
+     "prop": "tea"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "One verse. Out of everything?",
+     "mood": "surprised"
+    },
+    {
+     "who": "ma",
+     "say": "Because everything is filled with the Lord. So nothing really belongs to you. You just look after it for a while.",
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "Kasya svid dhanam. Whose is the wealth?",
+     "mood": "mystery"
+    },
+    {
+     "who": "narr",
+     "say": "Ma lit a second diya from the first one.",
+     "mood": "warm",
+     "sfx": "twinkle",
+     "set": {
+      "ma": {
+       "prop": "s5e03_diya"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "Look. Did the first one get any dimmer?",
+     "mood": "curious"
+    },
+    {
+     "who": "baby",
+     "say": "No.",
+     "mood": "small",
+     "set": {
+      "baby": {
+       "expr": "soft"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "That's Lakshmi. Wealth that moves. Not wealth stuck under a bed.",
+     "mood": "tease",
+     "set": {
+      "ma": {
+       "expr": "smile"
+      }
+     },
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "bg": "s5e03_lobby_empty",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "twins": {
+     "x": 0.52,
+     "s": 0.85,
+     "expr": "surprised",
+     "y": 0.95,
+     "z": 1
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baby ran downstairs. Two boxes of sparklers, one for each twin.",
+     "mood": "excited",
+     "sfx": "whoosh",
+     "set": {
+      "baby": {
+       "x": 0.25,
+       "s": 0.9,
+       "expr": "happy",
+       "prop": "s5e03_boxes",
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "Their faces lit up before the sparklers did.",
+     "mood": "warm",
+     "set": {
+      "twins": {
+       "expr": "laugh"
+      }
+     },
+     "pause": 0.6
+    },
+    {
+     "who": "tublu",
+     "say": "Six sweets. I didn't touch these. For whoever didn't get any.",
+     "mood": "[small]Six sweets. [sure]I didn't touch these. [warm]For whoever didn't get any.",
+     "set": {
+      "tublu": {
+       "x": 0.77,
+       "s": 0.9,
+       "expr": "soft",
+       "prop": "s5e03_ladbox",
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "He gave the first one to Haru-da.",
+     "mood": "warm",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s5e03_lobby_shelf",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {},
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Two days later, there was a new shelf in the lobby. Mishti did the lettering.",
+     "mood": "proud",
+     "sfx": "pop"
+    },
+    {
+     "who": "mishti",
+     "say": "Take one. Leave one.",
+     "mood": "proud",
+     "set": {
+      "mishti": {
+       "x": 0.3,
+       "s": 0.9,
+       "expr": "happy",
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "rohan",
+     "say": "I didn't buy the mystery box. I drew it instead. Way cheaper.",
+     "mood": "[proud]I didn't buy the mystery box. [laugh]I drew it instead. Way cheaper.",
+     "set": {
+      "rohan": {
+       "x": 0.73,
+       "s": 0.95,
+       "expr": "grin",
+       "prop": "s5e03_hoodie",
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "dutta",
+     "say": "Best Diwali this building has had.",
+     "mood": "warm",
+     "set": {
+      "dutta": {
+       "x": 0.52,
+       "s": 0.9,
+       "expr": "smile",
+       "y": 0.86,
+       "z": -1,
+       "enter": true
+      }
+     },
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "bedroom",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {},
+   "beats": [
+    {
+     "who": "narr",
+     "say": "That night, Baby opened THE ACTION MANUAL.",
+     "mood": "warm",
+     "set": {
+      "baby": {
+       "x": 0.29,
+       "s": 0.92,
+       "expr": "happy",
+       "prop": "notebook",
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Rule three. Enjoy it. Don't grab it. Whose is it anyway?",
+     "mood": "proud"
+    },
+    {
+     "who": "baby",
+     "say": "And, smaller: eleven sweets is too many sweets.",
+     "mood": "laugh",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "pause": 0.8
+    },
+    {
+     "who": "narr",
+     "say": "Then her phone buzzed. Mrs Banerjee. Prize Day. Baby has been chosen to give the farewell speech.",
+     "mood": "tease",
+     "sfx": "sting"
+    },
+    {
+     "who": "baby",
+     "say": "A speech?!",
+     "mood": "shocked",
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     },
+     "hop": true
+    },
+    {
+     "who": "baba",
+     "say": "I know a teacher who can help. He's three thousand years old.",
+     "mood": "laugh",
+     "set": {
+      "baba": {
+       "x": 0.73,
+       "s": 1.0,
+       "expr": "smile",
+       "enter": true
+      }
+     },
+     "pause": 1.2
+    }
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "kind": "title",
+   "kicker": "THE VEDA DROP",
+   "title": "Today's verse",
+   "sub": "Pause and read slowly",
+   "dur": 5,
+   "sfx": "gong"
+  },
+  {
+   "ref": "Isha Upanishad 1",
+   "refl": "Isha Upanishad · verse 1 · first half",
+   "dur": 13,
+   "deva": "ईशा वास्यमिदं सर्वं\nयत्किञ्च जगत्यां जगत्",
+   "iast": "īśā vāsyam idaṃ sarvaṃ\nyat kiñca jagatyāṃ jagat",
+   "meaning": "All this, whatever moves in this moving world, is filled with the Lord."
+  },
+  {
+   "ref": "Isha Upanishad 1",
+   "refl": "Isha Upanishad · verse 1 · second half",
+   "dur": 13,
+   "deva": "तेन त्यक्तेन भुञ्जीथा\nमा गृधः कस्य स्विद्धनम्",
+   "iast": "tena tyaktena bhuñjīthā\nmā gṛdhaḥ kasya svid dhanam",
+   "meaning": "Enjoy it by letting go. Don't covet. Whose, indeed, is wealth?"
+  },
+  {
+   "kind": "text",
+   "kicker": "Nugget",
+   "lines": [
+    "A sparkler kept in a box is just a stick.",
+    "Enjoy things by letting them go. Don't grab: whose is it anyway?"
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "text",
+   "kicker": "Explore with Baby",
+   "lines": [
+    "Start a take-one-leave-one box at home, school or in your building.",
+    "Light one candle from another (with a grown-up). Did the first get dimmer?",
+    "Sale detective: would you want it if it wasn't on sale? Decide before you buy."
+   ],
+   "dur": 12
+  },
+  {
+   "kind": "text",
+   "kicker": "Sources",
+   "lines": [
+    "Isha Upanishad 1, the first verse of chapter 40 of the Vajasaneyi Samhita (White Yajur Veda).",
+    "Gandhi's Quilon speech, Harijan, 30 January 1937. Callbacks: The Partridge Problem (S5 Ep 1), The Loot Box Trap (S1 Ep 2)."
+   ],
+   "dur": 8
+  },
+  {
+   "kind": "title",
+   "kicker": "BABA & BABY",
+   "title": "Next: Graduation Day",
+   "sub": "Season 5 · Ep 4",
+   "dur": 6,
+   "music": "fun"
+  }
+ ]
+}
