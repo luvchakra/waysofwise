@@ -12,6 +12,7 @@ EP = Episode(
             ("Class 6 Science · Curiosity", "Chapter 10: Living Creatures: Exploring their Characteristics")])
 EP.source_head = 'Find this in your school books'
 EP.syllabus = True
+EP.poster_t = 8.0          # Mili, Gappu and a smiling Dabba in the kitchen
 
 EP.lines([
     # 1 cold open
