@@ -1,0 +1,31 @@
+# Reads the words on screen in re-rendered Superstitions episodes (R2 rerender/science/<id>.mp4) and in the live ones
+# (science/<id>.mp4), and prints them side by side: title card, last captions, and captions that moved.
+# Push a branch named check/superstitions-<anything>; it checks the ids in production/science/framework/rerender/episodes.txt.
+# Read only: changes nothing in R2.
+name: Superstitions compare
+on:
+  push:
+    branches: ['check/superstitions-**']
+permissions: {contents: read}
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET: waysofwise-media-apac
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q rapidocr_onnxruntime pillow
+      - run: |
+          EP="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+          for id in $(grep -E '^wos[0-9]{2,3}$' production/science/framework/rerender/episodes.txt); do
+            echo "================ $id"
+            aws --endpoint-url "$EP" --region auto s3 cp --only-show-errors "s3://$R2_BUCKET/science/$id.mp4" live.mp4 || continue
+            aws --endpoint-url "$EP" --region auto s3 cp --only-show-errors "s3://$R2_BUCKET/rerender/science/$id.mp4" new.mp4 || { echo "not rendered yet"; continue; }
+            python3 production/science/framework/rerender/compare.py live.mp4 new.mp4 || true
+          done
