@@ -564,20 +564,20 @@ function paintOff(k){
   if (!b.isConnected) return;
   const saving = st === 'saving', ready = st === 'ready';
   b.setAttribute('aria-pressed', ready); b.classList.toggle('busy', saving);
-  b.innerHTML = (ready ? I.offOn : I.off) + `<span>${saving ? `Saving for offline ${Math.round((OFFP[key] || 0) * 100)}%` : ready ? 'Saved for offline' : 'Watch offline'}</span>`;
+  b.innerHTML = (ready ? I.offOn : I.off) + `<span>${saving ? `Saving for offline ${Math.round((OFFP[key] ?? OFF.progress(e.id, lang) ?? 0) * 100)}%` : ready ? 'Saved for offline' : 'Watch offline'}</span>`;
   b.setAttribute('aria-label', ready ? 'Saved for offline. Tap to remove' : saving ? 'Saving for offline' : 'Save for offline');
  }).catch(() => {});
 }
 let offAsk = '';
 async function offTap(k){
- const e = EPS[k], lang = langOf(e), key = e.id + ':' + lang, st = await OFF.has(e.id, lang).catch(() => '');
- if (st === 'saving'){ toast(`Saving for offline: ${Math.round((OFFP[key] || 0) * 100)}%. Keep this page open.`); return; }
+ const e = EPS[k], lang = langOf(e), key = e.id + ':' + lang, st = await OFF.has(e.id, lang).catch(() => ''), bg = await OFF.background().catch(() => false);
+ if (st === 'saving'){ toast(`Saving for offline: ${Math.round((OFFP[key] ?? OFF.progress(e.id, lang) ?? 0) * 100)}%. ${bg ? 'You can close the app: it carries on in the background.' : 'Keep this page open.'}`); return; }
  if (st === 'ready'){
   if (offAsk !== key){ offAsk = key; setTimeout(() => { if (offAsk === key) offAsk = ''; }, 4000); toast('Saved for offline, inside this app only. Tap again to remove it.'); return; }
   offAsk = ''; await OFF.remove(e.id, lang); toast('Removed from offline.'); paintOff(k); return;
  }
  if (navigator.onLine === false){ toast('Connect to the internet to save this episode for offline.'); return; }
- toast('Saving for offline. It stays inside this app, not as a file on your device.');
+ toast(bg ? 'Saving for offline. You can close the app: it carries on in the background and stays inside this app.' : 'Saving for offline. Keep this page open until it is done. It stays inside this app, not as a file on your device.');
  OFFP[key] = 0;
  const job = OFF.save(e, {lang, series: SERIES, page: CLEAN.replace(/#.*$/, '') + '#' + e.id, onProgress: f => { OFFP[key] = f; if (cur === k) paintOff(k); }});
  paintOff(k);
@@ -586,6 +586,7 @@ async function offTap(k){
   .finally(() => { const i = EPS.indexOf(e); if (i >= 0) paintOff(i); });
 }
 if (OFF) OFF.onChange(() => { if (cur >= 0) paintOff(cur); });
+if (OFF && OFF.onProgress){ let t = 0; OFF.onProgress(() => { if (cur >= 0 && Date.now() - t > 500){ t = Date.now(); paintOff(cur); } }); }
 /* ---------- audio only, lock screen and background play ---------- */
 function lockMsg(e, a){
  const f = LOCK[e.id] || {};

@@ -152,14 +152,18 @@ async function paintOff(){
  $('offo').innerHTML = st.elsewhere ? `${st.elsewhere} of them ${st.elsewhere === 1 ? 'is' : 'are'} kept on your other phones or computers. Lost one, or reset it? <button class="btn ghost" id="offfree" type="button" style="font-size:13px;padding:5px 12px">Free those places</button>` : '';
  $('off').innerHTML = L.length ? L.map(m => {
   // progress = pieces saved of pieces in the episode (mp4 pieces or HLS pieces: both counted in m.parts)
-  const pct = Math.min(99, Math.round(m.parts ? m.done / m.parts * 100 : 0)), going = RES[m.k] != null;
+  // going: saving from this page (RES), or the browser carries on in the background (m.bgLive, progress in BGP)
+  const pct = Math.min(99, Math.round(m.parts ? m.done / m.parts * 100 : 0)), going = RES[m.k] != null || m.saving, now = RES[m.k] ?? BGP[m.k] ?? m.pct ?? pct / 100;
   const st = m.ready ? (m.stale ? '<span class="st w">Go online once</span>' : '<span class="st">Offline</span>')
-   : `<span class="st w">${going ? `Saving ${Math.round(RES[m.k] * 100)}%` : `Paused at ${pct}%`}</span>`;
-  const sub = (m.lang && m.lang !== 'en' ? 'हिंदी · ' : '') + (m.ready ? mb(m.size) : going ? 'saving… keep this page open' : 'not finished: tap to finish saving (cleared after 2 hours)');
+   : `<span class="st w">${going ? `Saving ${Math.round(now * 100)}%` : `Paused at ${pct}%`}</span>`;
+  const sub = (m.lang && m.lang !== 'en' ? 'हिंदी · ' : '') + (m.ready ? mb(m.size) : m.bgLive ? 'saving in the background: you can close the app' : going ? 'saving… keep this page open' : 'not finished: tap to finish saving (cleared after 2 hours)');
   return `<div class="card"><a href="${esc(m.page || '#')}"${m.ready ? '' : ` data-offgo="${esc(m.k)}"`}><span class="th"><img src="/${esc(String(m.poster || '').replace(/^\//, ''))}" alt="" loading="lazy">${st}<em>${esc(m.len || '')}</em></span><b>${esc(m.title)}</b><small>${esc(sub)}</small></a><button class="x" data-offrm="${esc(m.id)}" data-lang="${esc(m.lang)}" aria-label="Remove ${esc(m.title)} from offline">&#10005;</button></div>`;
  }).join('') : '<p class="empty">Nothing saved yet. Open an episode and tap <b>Watch offline</b> on the right.</p>';
 }
 if (OFF) OFF.onChange(paintOff);
+/* progress of a save the browser carries on in the background (started on an episode page, or before the app was closed) */
+const BGP = {}; let bgT = 0;
+if (OFF && OFF.onProgress) OFF.onProgress((k, f) => { BGP[k] = f; if (Date.now() - bgT > 700){ bgT = Date.now(); paintOff(); } });
 /* a half-saved episode (the page was closed, or the internet dropped): finish it right here, from where it stopped */
 const RES = {};
 async function resume(k){
