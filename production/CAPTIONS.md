@@ -42,4 +42,4 @@ The admin page offers two downloads per episode: **With captions** (`<key>`, the
 "Season N · Episode N", title (Yatra One) and moral (Kalam Bold), bottom-left on a dark fade, inside the
 text area (ends at 78%, words within tall_phone x). Made by `production/tools/fulltext.py <id> captioned.mp4 out.mp4
 [--clean clean.mp4]`; with the clean copy it fades the block out whenever a caption sits in the low slots.
-**Re-make the Full text copy whenever an episode's captioned video in R2 is replaced.**
+The "Full text videos" workflow runs every 2 hours and re-makes any episode whose captioned or clean video in R2 is newer than its Full text copy.
