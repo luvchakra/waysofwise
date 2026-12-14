@@ -173,7 +173,8 @@ body.vplay header.top .pg,body.vplay header.top .seas{opacity:0;visibility:hidde
 .fin .sig{text-wrap:balance;font:italic 600 18px/1.4 'Cormorant Garamond',Georgia,serif;color:#ffcf8a;margin:4px auto 18px}
 .fin .nx{font-size:14px;margin-bottom:12px}
 
-/* full screen: after a few quiet seconds every control fades away and only the video shows; a tap brings them back */
+/* full screen: while a video plays, after a few quiet seconds every control fades away and only the video shows; a tap brings them back.
+   A paused video always shows everything: title, nugget, captions, season tabs and controls (body.vplay is only set while playing) */
 body.fs header.top,body.fs .rail,body.fs .meta,body.fs .ctl,body.fs .shade,body.fs .hint{transition:opacity .9s ease,visibility .9s}
 body.fs.calm header.top,body.fs.calm .rail,body.fs.calm .meta,body.fs.calm .ctl,body.fs.calm .shade,body.fs.calm .hint,body.fs.calm .clock{opacity:0!important;visibility:hidden;pointer-events:none!important}
 body.fs.calm,body.fs.calm .tap{cursor:none}
@@ -879,9 +880,14 @@ Promise.all([fetch(DATA).then(r => r.json()), VAPI ? fetch('/api/paywall').then(
 { // full screen calm mode
  const B = document.body, IDLE = 2500; let t;
  const busy = () => document.querySelector('.drawer.on, .igd.on, .bar.drag');
- const calm = () => { if (B.classList.contains('fs') && !busy()) B.classList.add('calm'); else arm(); };
- const arm = () => { clearTimeout(t); t = setTimeout(calm, IDLE); };
+ // only while a video plays (body.vplay): a paused video keeps all its text, captions and controls on screen
+ const playing = () => B.classList.contains('vplay');
+ const calm = () => { if (!B.classList.contains('fs') || !playing()) return; if (!busy()) B.classList.add('calm'); else arm(); };
+ const arm = () => { clearTimeout(t); if (playing()) t = setTimeout(calm, IDLE); };
  const wake = () => { B.classList.remove('calm'); if (B.classList.contains('fs')) arm(); };
+ // pausing brings everything back at once; playing again starts the quiet timer
+ let was = playing();
+ new MutationObserver(() => { const now = playing(); if (now === was) return; was = now; if (now){ if (B.classList.contains('fs')) arm(); } else { clearTimeout(t); B.classList.remove('calm'); } }).observe(B, {attributes: true, attributeFilter: ['class']});
  document.addEventListener('fullscreenchange', () => { B.classList.toggle('fs', !!document.fullscreenElement); B.classList.remove('calm'); if (document.fullscreenElement){ document.activeElement?.blur?.(); arm(); } else clearTimeout(t); });
  // while hidden, the first tap only brings the controls back
  document.addEventListener('click', ev => { if (B.classList.contains('calm') && !ev.target.closest('.tap')){ ev.stopPropagation(); ev.preventDefault(); } wake(); }, true);
