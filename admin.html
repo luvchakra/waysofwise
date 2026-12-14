@@ -260,6 +260,16 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
    <p>Pilot and Free are on now. Paid tiers are ready and switch on when payments are connected.</p>
    <div class="tiers" id="tiers"></div>
   </div>
+  <div class="card">
+   <h2>Watch offline</h2>
+   <p>How many episodes one account can keep in the app to watch with no internet (for trips), across all its phones and computers. They stay inside the app, encrypted, never as a file on the device. 0 switches it off.</p>
+   <form class="inv" id="offForm" autocomplete="off" novalidate>
+    <div class="two"><label>Episodes per account<input type="number" id="offMax" min="0" max="50" step="1" inputmode="numeric" value="3"></label>
+    <div class="go" style="grid-template-columns:1fr;align-self:end"><button type="submit" class="em" id="offSave">Save</button></div></div>
+   </form>
+   <p class="tip" id="offUse"></p>
+   <div class="out" id="offOut" role="status" hidden></div>
+  </div>
  </section>
  <section id="usage" hidden>
   <div class="rng" id="rng"><button type="button" data-d="7" aria-pressed="false">7 days</button><button type="button" data-d="30" aria-pressed="true">30 days</button><button type="button" data-d="90" aria-pressed="false">90 days</button></div>
@@ -639,7 +649,20 @@ $('mTest').addEventListener('click', async () => {
 $('tabPay').addEventListener('click', () => tab('paywall'));
 $('tabOff').addEventListener('click', () => tab('offers'));
 
+/* Watch offline limit (supabase/016_offline_limit.sql: app_settings.offline_max, checked by offline_claim before each save) */
+const oout = (t, kind) => { const o = $('offOut'); o.hidden = !t; o.textContent = t; o.className = 'out' + (kind ? ' ' + kind : ''); };
+function offFill(c){ if (!c) return; $('offMax').value = c.offline_max; $('offUse').textContent = c.offline_viewers ? `In use now: ${c.offline_in_use} episode${c.offline_in_use === 1 ? '' : 's'} kept by ${c.offline_viewers} viewer${c.offline_viewers === 1 ? '' : 's'}.` : 'Nobody keeps episodes offline yet.'; }
+async function loadOffline(){ try { offFill(await call('admin_app_settings')); } catch(e){ oout('Could not load this setting: ' + e.message + '. The database may still need its update for offline viewing (supabase/016_offline_limit.sql). Until then the limit is 3 per device.', 'err'); } }
+$('offForm').addEventListener('submit', async ev => {
+ ev.preventDefault(); const n = parseInt($('offMax').value, 10);
+ if (!(n >= 0 && n <= 50)){ oout('Choose a number from 0 to 50.', 'err'); return; }
+ $('offSave').disabled = true;
+ try { offFill(await call('admin_set_offline_max', {n})); oout(n ? `Saved. Each account can keep ${n} episode${n === 1 ? '' : 's'} offline. Copies already saved stay until removed.` : 'Saved. Watching offline is off; copies already saved stay until removed.', 'ok'); }
+ catch(e){ oout('Not saved: ' + e.message, 'err'); }
+ $('offSave').disabled = false;
+});
 async function load(){
+ loadOffline();
  try { [TIERS, PILOTS] = await Promise.all([call('admin_tiers'), call('admin_invites')]); }
  catch(e){ $('pilots').innerHTML = `<div class="empty">Could not load pilots: ${esc(e.message)}. The database may still need its update for offers.</div>`; $('tiers').innerHTML = ''; return; }
  drawTiers(); drawPilots();

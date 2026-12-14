@@ -73,7 +73,7 @@ h3{font:600 14px Inter,sans-serif;color:var(--mute);margin:18px 0 10px;text-tran
  <h1>Your library</h1>
  <p class="who" id="who"></p>
  <div class="cta" id="cta" hidden><p>Sign in to keep your history, resume points and shared episodes on every phone and computer.</p><a class="btn" href="/account">Sign in</a></div>
- <section id="s-off" hidden><h2>Watch offline <small id="offn"></small></h2><p class="note">Saved inside this app on this device only, never as a file in your phone's storage or gallery. They play with no internet, for example on a trip. Save up to 10 with the <b>Watch offline</b> button in the player. Open the app online once every few weeks to keep them; signing out removes them.</p><div class="row" id="off"></div></section>
+ <section id="s-off" hidden><h2>Watch offline <small id="offn"></small></h2><p class="note">Saved inside this app on this device only, never as a file in your phone's storage or gallery. They play with no internet, for example on a trip. Save one with the <b>Watch offline</b> button in the player. Open the app online once every few weeks to keep them; signing out removes them.</p><p class="note" id="offo" hidden></p><div class="row" id="off"></div></section>
  <section id="s-cont" hidden><h2>Continue watching</h2><div class="row" id="cont"></div></section>
  <section id="s-shared" hidden><h2>Shared with you</h2><div class="row" id="shared"></div></section>
  <section id="s-hist"><h2>History <small id="hn"></small><button class="btn ghost" id="clear" hidden>Clear all history</button></h2><div id="hist"><div class="wl sm" role="status" aria-label="Loading"><img src="/img/logo/mark.svg" alt="" width="60" height="60"></div></div></section>
@@ -146,7 +146,10 @@ async function paintOff(){
  if (!OFF || !P.signedIn()) return;
  let L = []; try { L = await OFF.list(); } catch(e){}
  $('s-off').hidden = false;
- $('offn').textContent = `${L.length} of ${OFF.MAX} on this device`;
+ const st = await OFF.state().catch(() => ({max: OFF.max(), used: L.length, elsewhere: 0}));
+ $('offn').textContent = `${st.used} of ${st.max} in use` + (st.elsewhere ? '' : ' on this device');
+ $('offo').hidden = !st.elsewhere;
+ $('offo').innerHTML = st.elsewhere ? `${st.elsewhere} of them ${st.elsewhere === 1 ? 'is' : 'are'} kept on your other phones or computers. Lost one, or reset it? <button class="btn ghost" id="offfree" type="button" style="font-size:13px;padding:5px 12px">Free those places</button>` : '';
  $('off').innerHTML = L.length ? L.map(m => {
   const st = m.ready ? (m.stale ? '<span class="st w">Go online once</span>' : '<span class="st">Offline</span>') : `<span class="st w">Saving ${m.size ? Math.round(m.done * 2097152 / m.size * 100) : 0}%</span>`;
   const sub = (m.lang && m.lang !== 'en' ? 'हिंदी · ' : '') + (m.ready ? mb(m.size) : 'not finished: open it and tap Watch offline');
@@ -175,6 +178,7 @@ async function load(){
  }
 }
 document.addEventListener('click', async ev => {
+ if (ev.target.closest('#offfree')){ try { await OFF.releaseOthers(); toast('Done. Those copies are removed when the other devices next go online.'); } catch(e){ toast('Could not do that just now. Check your internet.'); } return; }
  const o = ev.target.closest('[data-offrm]');
  if (o){ await OFF.remove(o.dataset.offrm, o.dataset.lang); toast('Removed from offline.'); return; }
  const b = ev.target.closest('[data-rm]');

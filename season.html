@@ -448,8 +448,7 @@ async function offTap(k){
   offAsk = ''; await OFF.remove(e.id, lang); toast('Removed from offline.'); paintOff(k); return;
  }
  if (navigator.onLine === false){ toast('Connect to the internet to save this episode for offline.'); return; }
- const n = (await OFF.list()).length;
- toast(`Saving for offline (${n + 1} of ${OFF.MAX}). It stays inside this app, not as a file on your device.`);
+ toast('Saving for offline. It stays inside this app, not as a file on your device.');
  OFFP[key] = 0;
  const job = OFF.save(e, {lang, series: SERIES, page: CLEAN.replace(/#.*$/, '') + '#' + e.id, onProgress: f => { OFFP[key] = f; if (cur === k) paintOff(k); }});
  paintOff(k);
