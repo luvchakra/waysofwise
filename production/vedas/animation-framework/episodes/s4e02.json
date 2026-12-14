@@ -252,17 +252,19 @@
     {
      "who": "shuktara",
      "say": "A thousand years ago in Italy, a monk called Guido taught boys to sing with a hymn where every line starts one note higher. He named the notes after the lines. Ut, re, mi, fa, sol, la.",
-     "mood": "mystery"
+     "mood": "mystery",
+     "tts": "A thousand years ago in Italy, a monk called Guido taught boys to sing with a hymn where every line starts one note higher. He named the notes after the lines. Oot, re, mi, fa, sol, la."
     },
     {
      "who": "tublu",
      "say": "Ut?",
-     "tts": "[confused]Ut?"
+     "tts": "[confused]Oot?"
     },
     {
      "who": "shuktara",
      "say": "Nobody liked ut. Too hard to sing. So later it became do.",
-     "mood": "laugh"
+     "mood": "laugh",
+     "tts": "Nobody liked oot. Too hard to sing. So later it became do."
     },
     {
      "who": "baby",
