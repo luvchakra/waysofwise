@@ -26,7 +26,8 @@
   "card": 1,
   "season": 1,
   "video": "ep02.mp4",
-  "audio": "ep02.m4a"
+  "audio": "ep02.m4a",
+  "langs": {"hi": {"name": "हिंदी", "title": "कटोरे का ख़ालीपन", "nugget": "जगह बनाओ, दोस्त अपने आप आकर उसे भर देगा।", "vtt": "/captions/hi/ep02.vtt"}}
  },
  {
   "id": "ep03",
@@ -40,7 +41,8 @@
   "card": 1,
   "season": 1,
   "video": "ep03.mp4",
-  "audio": "ep03.m4a"
+  "audio": "ep03.m4a",
+  "langs": {"hi": {"name": "हिंदी", "title": "हर गड्ढे में चाँद", "nugget": "पूरा चाँद तुम्हारे अपने गड्ढे में पहले से है।", "vtt": "/captions/hi/ep03.vtt"}}
  },
  {
   "id": "ep04",
@@ -54,7 +56,8 @@
   "card": 1,
   "season": 1,
   "video": "ep04.mp4",
-  "audio": "ep04.m4a"
+  "audio": "ep04.m4a",
+  "langs": {"hi": {"name": "हिंदी", "title": "उँगली चाँद नहीं है", "nugget": "उँगली के पार देखो, चाँद की ओर।", "vtt": "/captions/hi/ep04.vtt"}}
  },
  {
   "id": "ep05",
@@ -68,7 +71,8 @@
   "card": 1,
   "season": 1,
   "video": "ep05.mp4",
-  "audio": "ep05.m4a"
+  "audio": "ep05.m4a",
+  "langs": {"hi": {"name": "हिंदी", "title": "जितना है, वही दावत है", "nugget": "पंजा खोलो। तुम्हारे पास पहले से काफ़ी है।", "vtt": "/captions/hi/ep05.vtt"}}
  },
  {
   "id": "ep06",
@@ -82,7 +86,8 @@
   "card": 1,
   "season": 1,
   "video": "ep06.mp4",
-  "audio": "ep06.m4a"
+  "audio": "ep06.m4a",
+  "langs": {"hi": {"name": "हिंदी", "title": "सफ़र पंजों के नीचे से शुरू होता है", "nugget": "अगला क़दम हमेशा तुम्हारे पैरों के पास इंतज़ार कर रहा होता है।", "vtt": "/captions/hi/ep06.vtt"}}
  },
  {
   "id": "ep07",
@@ -96,7 +101,8 @@
   "card": 1,
   "season": 1,
   "video": "ep07.mp4",
-  "audio": "ep07.m4a"
+  "audio": "ep07.m4a",
+  "langs": {"hi": {"name": "हिंदी", "title": "कौन कह सकता है, क्या अच्छा है?", "nugget": "निराशा एक ऐसी कहानी है, जो जल्दी सुना दी गई।", "vtt": "/captions/hi/ep07.vtt"}}
  },
  {
   "id": "ep08",
@@ -110,7 +116,8 @@
   "card": 1,
   "season": 1,
   "video": "ep08.mp4",
-  "audio": "ep08.m4a"
+  "audio": "ep08.m4a",
+  "langs": {"hi": {"name": "हिंदी", "title": "गहरा प्यार करना, बहादुर होना है", "nugget": "जो प्यार जकड़ता है, वो पिंजरा बन जाता है। जो प्यार खुलता है, वो घर बन जाता है।", "vtt": "/captions/hi/ep08.vtt"}}
  },
  {
   "id": "ep09",
@@ -124,7 +131,8 @@
   "card": 1,
   "season": 1,
   "video": "ep09.mp4",
-  "audio": "ep09.m4a"
+  "audio": "ep09.m4a",
+  "langs": {"hi": {"name": "हिंदी", "title": "पानी जैसा, सबके लिए अच्छा", "nugget": "अच्छों के साथ अच्छे रहो। जो अच्छे नहीं, उनके साथ भी।", "vtt": "/captions/hi/ep09.vtt"}}
  },
  {
   "id": "ep10",
@@ -138,7 +146,8 @@
   "card": 1,
   "season": 1,
   "video": "ep10.mp4",
-  "audio": "ep10.m4a"
+  "audio": "ep10.m4a",
+  "langs": {"hi": {"name": "हिंदी", "title": "बसंत आता है, और घास अपने आप उगती है", "nugget": "बढ़ना पहले ज़मीन के नीचे होता है, फिर ऊपर दिखता है।", "vtt": "/captions/hi/ep10.vtt"}}
  },
  {
   "id": "ep11",
@@ -152,7 +161,8 @@
   "card": 1,
   "season": 1,
   "video": "ep11.mp4",
-  "audio": "ep11.m4a"
+  "audio": "ep11.m4a",
+  "langs": {"hi": {"name": "हिंदी", "title": "देना, बिना पकड़े रखे", "nugget": "ऐसे दो, जैसे सूरज चमकता है।", "vtt": "/captions/hi/ep11.vtt"}}
  },
  {
   "id": "ep12",
@@ -166,7 +176,8 @@
   "card": 1,
   "season": 1,
   "video": "ep12.mp4",
-  "audio": "ep12.m4a"
+  "audio": "ep12.m4a",
+  "langs": {"hi": {"name": "हिंदी", "title": "बेकार चीज़ का काम", "nugget": "अपनी क़ीमत किसी और के पैमाने से मत नापो।", "vtt": "/captions/hi/ep12.vtt"}}
  },
  {
   "id": "ep13",
