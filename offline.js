@@ -1,6 +1,9 @@
 /* Watch offline: a signed-in viewer can keep up to 10 episodes inside the app (for a trip, a flight, no signal).
    Needs config.js and auth.js first. No libraries.
 
+   Episodes with an adaptive-streaming (HLS) copy are kept at its smallest level, 360p (about a quarter of the mp4's
+   size); others are kept as the mp4. Either way the pieces glue back into one ordinary video.
+
    NOT A DOWNLOAD. Nothing is saved as a file on the phone or computer, and nothing goes to the gallery or the
    Downloads folder. The video is fetched in pieces with the viewer's normal short-lived link, each piece is
    encrypted (AES-GCM, 256-bit) with a key this browser made for this viewer and can never export, and the pieces
@@ -71,11 +74,27 @@
   const aad = (k, i) => new TextEncoder().encode(k + '#' + i);
 
   /* ---------- links and bytes ---------- */
-  async function link(id, lang){
+  async function ask(id, lang, hls){
     const t = A ? await A.token() : ''; if (!t) throw Object.assign(new Error('sign in first'), {status: 401});
-    const r = await fetch((C.VIDEO_API || '/api/video') + '?id=' + encodeURIComponent(id) + (lang && lang !== 'en' ? '&lang=' + lang : ''), {headers: {Authorization: 'Bearer ' + t}, cache: 'no-store'});
+    const r = await fetch((C.VIDEO_API || '/api/video') + '?id=' + encodeURIComponent(id) + (hls ? '&hls=1' : '') + (lang && lang !== 'en' ? '&lang=' + lang : ''), {headers: {Authorization: 'Bearer ' + t}, cache: 'no-store'});
     if (!r.ok) throw Object.assign(new Error('link ' + r.status), {status: r.status});
-    return (await r.json()).url;
+    return r.json();
+  }
+  const link = async (id, lang) => (await ask(id, lang)).url;
+  /* Episodes with an adaptive-streaming copy (see season.html) are kept at its smallest level (360p): a fraction of the
+     data and space of the full mp4, and plenty for a phone on a trip. Answers that level's pieces as signed links,
+     the start piece first (glued back together they make one ordinary video), or null when there is no HLS copy. */
+  async function hlsPieces(id, lang){
+    const j = await ask(id, lang, true); if (!j.hls) return null;
+    const get = async u => { const r = await fetch(u, {cache: 'no-store', credentials: 'same-origin'}); if (!r.ok) throw Object.assign(new Error('playlist ' + r.status), {status: r.status}); return r.text(); };
+    const mu = new URL(j.hls, location.href), master = (await get(mu)).split(/\r?\n/);
+    let best = '', bw = Infinity;
+    master.forEach((l, i) => { const m = /^#EXT-X-STREAM-INF:.*?BANDWIDTH=(\d+)/.exec(l); if (m && +m[1] < bw){ const u = master.slice(i + 1).find(x => x && x[0] !== '#'); if (u){ bw = +m[1]; best = u.trim(); } } });
+    if (!best) return null;
+    const lu = new URL(best, mu), lv = (await get(lu)).split(/\r?\n/), out = [];
+    const map = lv.map(l => /^#EXT-X-MAP:URI="([^"]+)"/.exec(l)).find(Boolean); if (map) out.push(new URL(map[1], lu).href);
+    for (const l of lv) if (l.trim() && l[0] !== '#') out.push(new URL(l.trim(), lu).href);
+    return out.length > 1 ? out : null;
   }
   /* The storage host doesn't answer other sites' scripts (no CORS), so pieces come through the site's own /r2/
      path (vercel.json rewrites it to the same signed link). Straight to storage is tried if that path fails. */
@@ -93,6 +112,19 @@
         }
         last = Object.assign(new Error('piece ' + r.status), {status: r.status});
         if (r.status === 403 || r.status === 400) break;   // link ran out: the caller fetches a fresh one
+      } catch(e){ if (e.name === 'AbortError') throw e; last = e; }
+    }
+    throw last || new Error('network');
+  }
+
+  async function whole(u, signal){
+    let last;
+    for (const href of [...new Set([via(u), u])]){
+      try {
+        const r = await fetch(href, {cache: 'no-store', signal, credentials: 'omit'});
+        if (r.ok) return r.arrayBuffer();
+        last = Object.assign(new Error('piece ' + r.status), {status: r.status});
+        if (r.status === 403 || r.status === 400) break;
       } catch(e){ if (e.name === 'AbortError') throw e; last = e; }
     }
     throw last || new Error('network');
@@ -128,18 +160,43 @@
     const ctl = new AbortController(), job = {ctl};
     job.p = (async () => {
       const ck = await key(uid);
-      let u = await link(e.id, lang);
       const m = old || {k, id: e.id, lang, uid, series: o.series || 'whisker', title: e.title, poster: e.poster, len: e.len, page: o.page || '', size: 0, parts: 0, done: 0, at: Date.now(), checked: Date.now(), ready: false};
+      const locked = x => { throw x.status === 402 ? Object.assign(new Error('This episode is for members.'), {code: 'locked'}) : x; };
+      // the 360p HLS level when the episode has one (a half-saved mp4 carries on as an mp4)
+      let H = old && old.done && !old.hls ? null : await hlsPieces(e.id, lang).catch(x => { if (x.status === 401 || x.status === 402) locked(x); return null; });
+      if (old && old.hls && !H){ m.done = 0; m.size = 0; m.parts = 0; }
+      m.hls = !!H;
       await putMeta(m); changed();
-      let i = m.done || 0, total = m.size || 0, fails = 0;
-      while (!total || i * PIECE < total){
+      let i = m.done || 0, fails = 0;
+      if (H){
+        m.parts = H.length;
+        while (i < H.length){
+          let buf;
+          try { buf = await whole(H[i], ctl.signal); fails = 0; }
+          catch(err){
+            if (err.name === 'AbortError') throw err;
+            if (++fails > 4) throw Object.assign(new Error(navigator.onLine === false ? 'The internet went away. Tap again to carry on saving.' : 'Could not save this episode. Try again.'), {code: 'net'});
+            const fresh = await hlsPieces(e.id, lang).catch(locked);   // links ran out: same pieces, fresh links
+            if (fresh && fresh.length === H.length) H = fresh;
+            continue;
+          }
+          const iv = crypto.getRandomValues(new Uint8Array(12));
+          const data = await crypto.subtle.encrypt({name: 'AES-GCM', iv, additionalData: aad(k, i)}, ck, buf);
+          m.size = (i ? m.size : 0) + buf.byteLength; m.done = i + 1;
+          await tx(['parts', 'meta'], 'readwrite', (p, s) => { p.put({iv, data}, k + '#' + i); s.put(m); });
+          i++;
+          if (o.onProgress) o.onProgress(i / H.length);
+        }
+      }
+      let u = H ? '' : await link(e.id, lang), total = H ? 1 : m.size || 0;
+      while (!H && (!total || i * PIECE < total)){
         const a = i * PIECE, b = a + PIECE - 1;
         let got;
         try { got = await piece(u, a, total ? Math.min(b, total - 1) : b, ctl.signal); fails = 0; }
         catch(err){
           if (err.name === 'AbortError') throw err;
           if (++fails > 4) throw Object.assign(new Error(navigator.onLine === false ? 'The internet went away. Tap again to carry on saving.' : 'Could not save this episode. Try again.'), {code: 'net'});
-          u = await link(e.id, lang).catch(x => { throw x.status === 402 ? Object.assign(new Error('This episode is for members.'), {code: 'locked'}) : x; });
+          u = await link(e.id, lang).catch(locked);
           continue;
         }
         if (!total) total = got.total || got.buf.byteLength;
