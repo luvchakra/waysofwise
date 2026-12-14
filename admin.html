@@ -820,7 +820,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PER = 12;
 let KEY = '', EPS = [], ALL = {}, SER = 'all', saved = {}, flags = {};
-let CLEAN = new Set(); // episodes with a clean (no on-screen text) file in R2, from /api/video?list=clean
+let FULL = new Set(); // episodes with a "Full text" file in R2 (text/<key>, production/tools/fulltext.py), from /api/video?list=text
 const msg = (t, err) => { $('msg').textContent = t; $('msg').className = 'msg' + (err ? ' err' : ''); };
 /* every request gives up after 15 s, so no button or message can hang */
 const timed = (url, opt = {}) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 15000); return fetch(url, {...opt, signal: c.signal}).finally(() => clearTimeout(t)); };
@@ -844,7 +844,7 @@ async function open(){
  try { const k = localStorage.getItem('wotw.admin.series'); if (ALL[k]) SER = k; } catch(e){}
  $('series').value = SER; EPS = ALL[SER]; bulkLabel();
  saved = norm(pw); flags = clone(saved);
- api('/api/video?list=clean', {cache: 'no-store'}).then(r => r.ok ? r.json() : {ids: []}).then(j => { CLEAN = new Set(j.ids || []); if (CLEAN.size) render(); }).catch(() => {});
+ api('/api/video?list=text', {cache: 'no-store'}).then(r => r.ok ? r.json() : {ids: []}).then(j => { FULL = new Set(j.ids || []); if (FULL.size) render(); }).catch(() => {});
  $('login').hidden = true; $('panel').hidden = false; $('bar').hidden = false; $('atabs').hidden = false; msg(''); render();
  window.WOTW_OFFERS && window.WOTW_OFFERS.ready(KEY);
 }
@@ -860,16 +860,17 @@ function render(){
   const on = !!(flags[e.id] || {})[kind], was = !!(saved[e.id] || {})[kind];
   return `<button type="button" class="tg${on !== was ? ' chg' : ''}" data-id="${esc(e.id)}" data-kind="${kind}" aria-pressed="${on}" aria-label="${label} of ${esc(e.title)}: ${on ? 'members only' : 'free'}">${label}: ${on ? 'Members' : 'Free'}</button>`; };
  /* downloads live only here, on the admin page; /api/video?download=1 refuses anyone who is not an admin */
- const dlx = (e, kind) => kind === 'audio' ? (e.audio ? `<button type="button" class="dlx" data-dl="audio" data-id="${esc(e.id)}" aria-label="Download the audio of ${esc(e.title)}">&#8595; M4A</button>` : '')
-  : `<button type="button" class="dlx" data-dl="video" data-id="${esc(e.id)}" aria-label="Download ${esc(e.title)} with on-screen text">&#8595; MP4 with text</button>`
-  + (CLEAN.has(e.id) ? `<button type="button" class="dlx" data-dl="video" data-v="clean" data-id="${esc(e.id)}" aria-label="Download ${esc(e.title)} clean, no on-screen text">&#8595; MP4 clean</button>` : '');
+ /* Two downloads per episode (Kunal, 2026-12-14): "With captions" (the video as it plays) and "Full text"
+    (captions plus series, season and episode, title and moral burned in). No audio-only or caption-free downloads here. */
+ const dlx = e => `<button type="button" class="dlx" data-dl="video" data-id="${esc(e.id)}" aria-label="Download ${esc(e.title)} with captions">&#8595; With captions</button>`
+  + (FULL.has(e.id) ? `<button type="button" class="dlx" data-dl="video" data-v="text" data-id="${esc(e.id)}" aria-label="Download ${esc(e.title)} with full text: captions, title and moral">&#8595; Full text</button>` : '');
  $('list').innerHTML = seasons.map(s => {
   const eps = EPS.filter(e => e.g === s), [sk, sn] = s.split(':'), lk = eps.filter(isLocked).length, hasAudio = eps.some(e => e.audio);
   const shown = FILTER === 'locked' ? eps.filter(isLocked) : eps;
   if (FILTER === 'locked' && !shown.length) return '';
   return `<details class="sea" data-s="${s}"${open.has(s) || FILTER === 'locked' ? ' open' : ''}><summary><span><b>${SER === 'all' ? SNAME[sk] + ' · ' : ''}Season ${sn}</b><br><small>${eps.length} episode${eps.length > 1 ? 's' : ''}</small></span><span class="lk${lk ? '' : ' zero'}">${lk ? lk + ' for members' : 'All free'}</span></summary>
    <div class="bulk"><button type="button" data-bulk="video" data-s="${s}">Members: all videos</button>${hasAudio ? `<button type="button" data-bulk="audio" data-s="${s}">Members: all audio</button>` : ''}<button type="button" data-bulk="free" data-s="${s}">Season free</button></div>`
-   + shown.map(e => `<div class="ep"><img src="${esc(e.poster)}" alt="" loading="lazy"><b>${esc(e.title)}<small>Episode ${e.ep}${e.len ? ' · ' + esc(e.len) : ''}</small></b><div class="sws">${tg(e, 'video', 'Video')}${tg(e, 'audio', 'Audio')}${dlx(e, 'video')}${dlx(e, 'audio')}</div></div>`).join('') + '</details>';
+   + shown.map(e => `<div class="ep"><img src="${esc(e.poster)}" alt="" loading="lazy"><b>${esc(e.title)}<small>Episode ${e.ep}${e.len ? ' · ' + esc(e.len) : ''}</small></b><div class="sws">${tg(e, 'video', 'Video')}${tg(e, 'audio', 'Audio')}${dlx(e)}</div></div>`).join('') + '</details>';
  }).join('') || (SER === 'all' ? `<div class="note">No episodes are for members right now. Everything is free.</div>` : `<div class="note">No ${esc($('series').selectedOptions[0].textContent.replace(/ \(\d+\)$/, ''))} episodes are for members right now. Everything in this series is free.</div>`);
  status();
  if (Math.abs(scrollY - y) > 1) scrollTo(0, y);
