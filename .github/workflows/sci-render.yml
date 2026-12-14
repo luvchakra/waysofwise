@@ -1,0 +1,88 @@
+# Renders The Ways of Science episodes on GitHub's runners (production/sci/framework).
+# Push a branch named render/sci-<anything>; production/sci/framework/render.env says which story and how much:
+#   MODE=sheet  voices + a contact sheet (one frame per shot), artifact "sci-sheet"
+#   MODE=full   the whole episode with captions and a clean copy (no text), artifact "sci-final"
+# Nothing here uploads to R2 or touches the site; the finished files go to R2 through upload-media.yml.
+name: Render The Ways of Science
+on:
+  push:
+    branches: ['render/sci-**']
+permissions: {contents: read}
+concurrency:
+  group: sci-render-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run: {working-directory: production/sci/framework}
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      mode: ${{ steps.cfg.outputs.MODE }}
+      story: ${{ steps.cfg.outputs.STORY }}
+      parts: ${{ steps.cfg.outputs.PARTS }}
+      jobs: ${{ steps.cfg.outputs.JOBS }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: cfg
+        run: |
+          grep -E '^(STORY|MODE|PARTS)=' render.env >> "$GITHUB_OUTPUT"
+          . ./render.env
+          python3 -c "import json;n=$PARTS;print('JOBS='+json.dumps([','.join(str(i) for i in range(j,min(n,j+4))) for j in range(0,n,4)]))" >> "$GITHUB_OUTPUT"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter libcairo2-dev pkg-config
+      - uses: actions/cache@v4
+        with: {path: production/sci/framework/models, key: kokoro-model-files-v1.0}
+      - run: bash ci_setup.sh
+      - run: python3 make.py "${{ steps.cfg.outputs.STORY }}" voices
+      - run: set -o pipefail; mkdir -p out && python3 make.py "${{ steps.cfg.outputs.STORY }}" sheet | tee out/timeline.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sci-voices
+          retention-days: 5
+          path: |
+            production/sci/framework/cache
+            production/sci/framework/edge_cache
+      - uses: actions/upload-artifact@v4
+        with: {name: sci-sheet, path: production/sci/framework/out, retention-days: 10}
+  render:
+    needs: prep
+    if: needs.prep.outputs.mode == 'full'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: true
+      matrix:
+        pieces: ${{ fromJSON(needs.prep.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter libcairo2-dev pkg-config
+      - uses: actions/cache@v4
+        with: {path: production/sci/framework/models, key: kokoro-model-files-v1.0}
+      - run: bash ci_setup.sh
+      - uses: actions/download-artifact@v4
+        with: {name: sci-voices, path: production/sci/framework}
+      - run: SCI_OFFLINE_EDGE=1 python3 make.py "${{ needs.prep.outputs.story }}" part "${{ matrix.pieces }}" "${{ needs.prep.outputs.parts }}"
+      - run: echo "TAG=$(echo '${{ matrix.pieces }}' | tr ',' '-')" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sci-pieces-${{ env.TAG }}
+          path: production/sci/framework/out
+          retention-days: 3
+  join:
+    needs: [prep, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter libcairo2-dev pkg-config
+      - uses: actions/cache@v4
+        with: {path: production/sci/framework/models, key: kokoro-model-files-v1.0}
+      - run: bash ci_setup.sh
+      - uses: actions/download-artifact@v4
+        with: {name: sci-voices, path: production/sci/framework}
+      - uses: actions/download-artifact@v4
+        with: {pattern: sci-pieces-*, merge-multiple: true, path: production/sci/framework/out}
+      - run: SCI_OFFLINE_EDGE=1 python3 make.py "${{ needs.prep.outputs.story }}" join "${{ needs.prep.outputs.parts }}"
+      - run: find out -name 'seg*.mp4' -delete; find out -name 'mix.wav' -delete; ls -la out/*
+      - uses: actions/upload-artifact@v4
+        with: {name: sci-final, path: production/sci/framework/out, retention-days: 10}
