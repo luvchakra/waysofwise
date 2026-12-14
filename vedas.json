@@ -298,6 +298,20 @@
   "video": "s3e02.mp4"
  },
  {
+  "id": "s3e03",
+  "season": 3,
+  "n": 3,
+  "title": "The Battle of Ten Kings",
+  "len": "7:57",
+  "src": "/season?series=vedas&s=3#s3e03",
+  "poster": "img/vedas/s3e03.webp",
+  "blurb": "Six kids against the twenty-strong Mega Team in a tug of war. Baby bets her Puja chocolates, Baba tells of King Sudas against ten kings, and Ma remembers Grandpa's winning secret.",
+  "nugget": "Ten teams pulling at ten different times lose to one team pulling together.",
+  "source": "Rig Veda 7.83.7 (rishi Vasishtha); 7.83.8, 7.18 (paraphrase)",
+  "page": "/season?series=vedas&s=3",
+  "video": "s3e03.mp4"
+ },
+ {
   "id": "s3e04",
   "season": 3,
   "n": 4,
