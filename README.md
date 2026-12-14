@@ -28,7 +28,7 @@ Only `main` deploys. `vercel.json` sets `git.deploymentEnabled` to `{"**": false
 - `vedas.json`: Vedas episodes. `id` is `v01`...`v10` (Season 1) and `s2e01`... (Season 2); the video API serves them from `vedas/<id>.mp4` in R2. `artifact` keeps the old claude.ai link.
 - `science.json`: The Ways of Superstitions episodes. `id` is `wos01`, `wos02`, ...; the video API serves them from `science/<id>.mp4` in R2.
 - `eng.json`: The Ways of English episodes. `id` is `eng01`, `eng02`, ... (3 seasons of 10 planned); the video API serves them from `eng/<id>.mp4` in R2. Database id checks for `eng` ids: `supabase/020_eng_series.sql`. Render kit: `production/eng/`.
-- `sci.json`: The Ways of Science episodes. `id` is `sci01`, `sci02`, ... (3 seasons of 10 planned); the video API serves them from `sci/<id>.mp4` in R2. Database id checks for `sci` ids: `supabase/019_sci_series.sql`.
+- `sci.json`: The Ways of Science episodes. `id` is `sci01`, `sci02`, ... (3 seasons of 10 planned); the video API serves them from `sci/<id>.mp4` in R2. Database id checks for `sci` ids: `supabase/020_eng_series.sql` (it covers both new series).
 - `img/`: posters.
 
 ## Videos
