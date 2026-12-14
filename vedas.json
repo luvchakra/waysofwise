@@ -282,5 +282,19 @@
   "source": "Rig Veda 10.108.1, 2, 11 (Sarama and the Panis); RV 10.14 (paraphrase)",
   "page": "/season?series=vedas&s=3",
   "video": "s3e01.mp4"
+ },
+ {
+  "id": "s3e02",
+  "season": 3,
+  "n": 2,
+  "title": "Talking to Rivers",
+  "len": "8:16",
+  "src": "/season?series=vedas&s=3#s3e02",
+  "poster": "img/vedas/s3e02.webp",
+  "blurb": "A flooded Kolkata lane, a maths exam, and a floating cabbage. Baba tells how Vishvamitra asked two flooded rivers to let his people cross, and Ma shares the rivers' kind reply.",
+  "nugget": "Vishvamitra didn't fight the river. He asked kindly, and the river chose to help.",
+  "source": "Rig Veda 3.33.1, 9, 10 (rishi Vishvamitra)",
+  "page": "/season?series=vedas&s=3",
+  "video": "s3e02.mp4"
  }
 ]
