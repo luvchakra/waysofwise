@@ -3,6 +3,10 @@
 Static website for three animated story series: **The Ways of Whisker**, **The Way of Vedas** and **The Ways of Science**.
 It is a copy of the claude.ai artifact pages, adapted to run on GitHub Pages.
 
+## Deploys
+
+Only `main` deploys. `vercel.json` sets `git.deploymentEnabled` to `{"**": false, "main": true}`, so pushes to work branches (including `claude/*`) make no Vercel preview. This keeps the project under the free plan's 100 deployments a day. Test changes locally, then merge; the merge to `main` is the deploy. Temporary preview-only commits (upload helpers and the like) no longer get a deployment, so run such helpers from `main` briefly or another way.
+
 ## Pages
 
 | File | What it is |
