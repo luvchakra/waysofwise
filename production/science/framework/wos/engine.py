@@ -54,6 +54,12 @@ for _k in ('pappu', 'tara', 'dadi'):   # dressed-up variants (episode 2 wedding)
 from . import safezone
 CLEAN = os.environ.get('WOS_CLEAN') == '1'   # WOS_CLEAN=1 renders with no overlay text at all
 SAFE = safezone.SAFE
+# TEXT_SAFE: where on-screen text (captions, title, cards) may go across. Players that fill a tall phone
+# (19.5:9, 20:9, 21:9) with a 9:16 video crop ~110-130 px off EACH side, so text stays inside
+# x 160..920 (safe-zones.json "tall_phone"; the right edge still clears Instagram's button rail). text_block
+# defaults to this zone and shrinks the font if a single word would still poke out.
+TEXT_SAFE = safezone.TEXT_X
+LEGACY_TEXT_W = 860   # the width text was laid out for before TEXT_SAFE (x 70..930)
 
 
 def ease(a, b, t0=None, t1=None):
@@ -414,11 +420,24 @@ def text_block(ctx, text, font, size, y, color, alpha=1.0, maxw=None, weight=cai
                slant=cairo.FONT_SLANT_NORMAL, outline=8, lh=1.25, anchor='top', cx=None):
     if alpha <= 0.01 or not text:
         return y
-    cx = cx if cx is not None else (SAFE['left'] + SAFE['right']) / 2
-    maxw = maxw or (SAFE['right'] - SAFE['left'])
+    zone = TEXT_SAFE['right'] - TEXT_SAFE['left']
+    if cx is None:   # centred text: keep the whole block inside TEXT_SAFE
+        cx = (TEXT_SAFE['left'] + TEXT_SAFE['right']) / 2
+        want = maxw or LEGACY_TEXT_W
+        if want > zone:   # scale the type with the narrower box, so line breaks (and layouts) stay as designed
+            size *= zone / want
+            outline *= zone / want
+        maxw = min(want, zone)
+    else:            # placed text: never wider than the room left between cx and the nearer TEXT_SAFE edge
+        maxw = min(maxw or zone, 2 * max(80, min(cx - TEXT_SAFE['left'], TEXT_SAFE['right'] - cx)))
     ctx.select_font_face(font, slant, weight)
     ctx.set_font_size(size)
     lines = _wrap(ctx, text, maxw)
+    widest = max(ctx.text_extents(ln).x_advance for ln in lines) + outline
+    if widest > maxw:   # one word longer than the line: shrink until it fits
+        size *= maxw / widest
+        ctx.set_font_size(size)
+        lines = _wrap(ctx, text, maxw)
     if anchor == 'bottom':
         y = y - (len(lines) - 1) * size * lh
     for i, ln in enumerate(lines):
@@ -448,7 +467,7 @@ def source_card(ctx, quotes, tl, dur):
     ctx.set_font_size(size)
     h = 0
     for i, (q, r) in enumerate(quotes):
-        h += len(_wrap(ctx, '\u201c' + q + '\u201d', SAFE['right'] - SAFE['left'])) * size * 1.22 + 26 + 48 + (70 if i < len(quotes) - 1 else 0)
+        h += len(_wrap(ctx, '\u201c' + q + '\u201d', LEGACY_TEXT_W)) * size * 1.22 + 26 + 48 + (70 if i < len(quotes) - 1 else 0)
     y = max(520, 960 - h / 2)
     for i, (q, r) in enumerate(quotes):
         ai = a * smooth((tl - 0.5 - 0.9 * i) / 0.9)
@@ -461,8 +480,6 @@ def source_card(ctx, quotes, tl, dur):
 
 def overlays(ctx, ep, s, tl):
     ctx.identity_matrix()
-    if CLEAN:   # clean master: no titles, captions or cards (admin 'MP4 clean' download)
-        return
     if s.name == 'title':
         a = smooth((tl - 0.2) / 0.6) * (1 - smooth((tl - (s.dur - TITLE_OUT)) / 0.6))
         words = ep.title.split()
@@ -523,7 +540,7 @@ def caption_fit(ctx, text, spk):
     a very long line may take one extra line rather than go below the minimum."""
     slant = cairo.FONT_SLANT_ITALIC if spk == 'narrator' else cairo.FONT_SLANT_NORMAL
     ctx.select_font_face(CAP_FONT, slant, cairo.FONT_WEIGHT_BOLD)
-    maxw = SAFE['right'] - SAFE['left'] - 2 * safezone.PLATE['pad_px'][1]
+    maxw = TEXT_SAFE['right'] - TEXT_SAFE['left'] - 2 * safezone.PLATE['pad_px'][1]
     lo, ml = safezone.RULES.get('min_font_px', 44), safezone.RULES.get('max_lines', 2)
     for size in range(50, lo - 1, -2):
         ctx.set_font_size(size)
@@ -659,7 +676,8 @@ def post(arr_bgra, fidx, tint=(1, 1, 1)):
     return (np.clip(img, 0, 1) * 255).astype(np.uint8)
 
 
-def render_frame(ep, fidx):
+def _frame_base(ep, fidx):
+    """Scene, veils and flash for frame fidx, before any on-screen text."""
     tg = fidx / FPS
     s = ep.shot_at(tg)
     tl = tg - s.start
@@ -687,7 +705,10 @@ def render_frame(ep, fidx):
             ctx.rectangle(0, 0, W, H)
             setc(ctx, (1, 1, 0.96, 0.9 * a))
             ctx.fill()
-    overlays(ctx, ep, s, tl)
+    return surf, ctx, s, tl, tg
+
+
+def _frame_finish(ep, fidx, surf, s, tg):
     surf.flush()
     arr = np.ndarray((H, W, 4), np.uint8, surf.get_data())
     tod = s.setkw.get('tod', ep.tod)
@@ -701,3 +722,21 @@ def render_frame(ep, fidx):
     if fade < 0.999:
         out = (out.astype(np.float32) * fade).astype(np.uint8)
     return out
+
+
+def render_frame(ep, fidx):
+    surf, ctx, s, tl, tg = _frame_base(ep, fidx)
+    if not CLEAN:
+        overlays(ctx, ep, s, tl)
+    return _frame_finish(ep, fidx, surf, s, tg)
+
+
+def render_pair(ep, fidx):
+    """(with text, clean) for one frame, drawing the scene once. Used to make both masters in one pass."""
+    surf, ctx, s, tl, tg = _frame_base(ep, fidx)
+    bare = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+    c2 = cairo.Context(bare)
+    c2.set_source_surface(surf, 0, 0)
+    c2.paint()
+    overlays(ctx, ep, s, tl)
+    return _frame_finish(ep, fidx, surf, s, tg), _frame_finish(ep, fidx, bare, s, tg)
