@@ -1,7 +1,7 @@
 """Rebuild a published Whisker episode's timing from its burned captions, so the engine redraws it in sync with
 the published soundtrack. Usage: retime.py <framework_dir> <story.py> <ocr.json> <published.mp4> -> prints report;
 import and call load_timed() to get a timed Episode."""
-import sys, os, json, re, difflib, importlib.util, tempfile, subprocess
+import sys, os, json, re, difflib, importlib.util, tempfile, subprocess, hashlib
 import numpy as np, soundfile as sf
 
 def norm(s): return re.sub(r'[^a-z]', '', s.lower())
@@ -27,13 +27,22 @@ def load_timed(fw, story, ocr_path, pub, verbose=True):
     from whisker import voices, engine
     tmp = tempfile.mkdtemp()
     def fake(text, vkey, out_path=None):            # timing comes from the published video, not from new voices
-        p = os.path.join(tmp, 'silence.wav')
-        if not os.path.exists(p): sf.write(p, np.zeros(44100), 44100)
-        return p, 1.0
+        # stand-in voice: one tone per phrase, 0.45 s pauses between, ~0.065 s per letter, so stories that
+        # trim silence or look for sentence breaks in a line (ep34 _cuts, ep37 _synth_trim) still work
+        parts = [x for x in re.split(r'(?<=[.!?,;:\u2014])\s+', text) if x.strip()] or [text]
+        sr = 24000; a = [np.zeros(int(0.05 * sr))]
+        for k, x in enumerate(parts):
+            t = np.arange(int(max(0.25, len(x) * 0.065) * sr)) / sr
+            a.append(0.3 * np.sin(2 * np.pi * 220 * t))
+            if k < len(parts) - 1: a.append(np.zeros(int(0.45 * sr)))
+        a.append(np.zeros(int(0.05 * sr))); a = np.concatenate(a)
+        p = os.path.join(tmp, hashlib.md5((vkey + '|' + text).encode()).hexdigest() + '.wav')
+        if not os.path.exists(p): sf.write(p, a, sr)
+        return p, len(a) / sr
     voices.synth = fake
     spec = importlib.util.spec_from_file_location('story', story); mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod); ep = mod.EP.build()
-    segs = segments(json.load(open(ocr_path)))
+    raw = json.load(open(ocr_path)); segs = segments(raw)
     order = [i for s in ep.shots for i in s.line_ids]
     nocap = {i for s in ep.shots if s.name in ('title', 'end', 'source', 'season') for i in s.line_ids}   # cards draw no captions
     # match each line (in order) to the OCR segment whose text matches best, scanning forward
@@ -44,8 +53,24 @@ def load_timed(fw, story, ocr_path, pub, verbose=True):
             r = difflib.SequenceMatcher(None, n, segs[j]['n']).ratio()
             if r > best: best, bj = r, j
         if bj is not None and best > 0.45:
-            meas[i] = (segs[bj]['start'], segs[bj]['end'], best); k = bj + 1
-        elif verbose and i not in nocap and len(norm(ep.L[i]['text'])) >= 6: print('  no caption found for line', i, ep.L[i]['text'][:50])
+            st = segs[bj]['start']
+            # a segment can start with the previous short line still showing (ep33 "Scooters honked." then
+            # "Pressure cookers shrieked."): start at the first frame that shows this line's opening words
+            pre = n[:10]
+            st = next((t for t, x in raw if segs[bj]['start'] <= t <= segs[bj]['end'] and pre in norm(x)), st)
+            meas[i] = (st, segs[bj]['end'], best); k = bj + 1
+            continue
+        # fallback: a short line that shares the caption band with sound words (ep33 "Bruno snored. PSSSSHHH!")
+        # gets merged into its neighbour's segment; take the first frame after the last match that contains it
+        t0 = max((m[0] for m in meas.values()), default=-1.0)
+        hit = [t for t, x in raw if t0 < t < t0 + 30 and len(n) >= 6 and n in norm(x)]
+        if hit:
+            run = [hit[0]]
+            for t in hit[1:]:
+                if t - run[-1] > 0.3: break
+                run.append(t)
+            meas[i] = (run[0], run[-1], 0.5)
+        elif verbose and i not in nocap and len(n) >= 6: print('  no caption found for line', i, ep.L[i]['text'][:50])
     # published audio for mouth envelopes
     wav = os.path.join(tmp, 'pub.wav')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', pub, '-ac', '1', '-ar', '44100', wav], check=True)
