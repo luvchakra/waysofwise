@@ -1,10 +1,10 @@
-"""The Ways of Science, Season 1, Episode 1: The Cat Who Ruined Everything (black cat superstition)."""
+"""The Ways of Superstitions, Season 1, Episode 1: The Cat Who Ruined Everything (black cat superstition)."""
 import math
 from wos.engine import *
 
 S = SPOTS
 EP = Episode(
-    id='wos01', title='The Cat Who Ruined Everything', subtitle='The Ways of Science · Episode 1',
+    id='wos01', title='The Cat Who Ruined Everything', subtitle='The Ways of Superstitions · Episode 1',
     nugget="Coincidence is not cause. Count before you conclude.",
     nugget_sub="Kaalu's Rule #1. Don't just believe. Don't just disbelieve. Test.",
     source='', tod='morning', rain=False, seed=7,
@@ -36,7 +36,7 @@ EP.lines([
     ('t3', 'tara', "[joy]Yay! Chacha, you did it!"),
     ('p4', 'pappu', "[joy]Arre wah! Thank you, Kaalu-ji!"),
     ('k11', 'kaalu', "Kaalu's Rule number one. Coincidence is not cause. [sure]Count, before you conclude."),
-    ('k12', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Science."),
+    ('k12', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Superstitions."),
 ])
 
 ROAD_CAT = (540, 1600)

@@ -1,4 +1,4 @@
-"""The Ways of Science, Season 3, Episode 9 (episode 29): The Haunted Haveli (old houses are haunted; a ghost sits on
+"""The Ways of Superstitions, Season 3, Episode 9 (episode 29): The Haunted Haveli (old houses are haunted; a ghost sits on
 your chest at night). Science: sleep paralysis, pareidolia, creaking wood, and the one real danger: carbon monoxide.
 
 Everything new for this episode (the haveli sets, the angithi and CO alarm, five Lab boards, the creak/beep SFX, the
@@ -679,7 +679,7 @@ def lab_book(t0):
 
 # ------------------------------------------------------------------ the episode
 EP = Episode(
-    id='wos29', title='The Haunted Haveli', subtitle='The Ways of Science · Episode 29',
+    id='wos29', title='The Haunted Haveli', subtitle='The Ways of Superstitions · Episode 29',
     nugget='Strange experiences are real. Strange explanations need proof.',
     nugget_sub="Kaalu's Rule #29. Never sleep with a coal angithi in a closed room.",
     source='', tod='night', rain=False, seed=29,
@@ -711,7 +711,7 @@ EP.lines([
     ('p3', 'pappu', "[scared]Hey Bhagwan... something heavy... on my chest... again!"),
     ('k12', 'kaalu', "[sarcastic]That one's real."),
     ('k13', 'kaalu', "Kaalu's Rule number twenty-nine. Strange experiences are real. Strange explanations need proof."),
-    ('k14', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Science."),
+    ('k14', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Superstitions."),
 ])
 
 FILL = lambda tl, d: min(1.0, max(0.0, (tl - 0.4) / max(d * 0.82 - 0.4, 0.5)))

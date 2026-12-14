@@ -1,9 +1,9 @@
-"""The Ways of Science, Season 1, Episode 2: Achoo! Journey Cancelled (sneezing before a journey)."""
+"""The Ways of Superstitions, Season 1, Episode 2: Achoo! Journey Cancelled (sneezing before a journey)."""
 import math
 from wos.engine import *
 
 EP = Episode(
-    id='wos02', title='Achoo! Journey Cancelled', subtitle='The Ways of Science · Episode 2',
+    id='wos02', title='Achoo! Journey Cancelled', subtitle='The Ways of Superstitions · Episode 2',
     nugget="Your nose is cleaning house, not reading the future.",
     nugget_sub="Kaalu's Rule #2. Cover your sneeze, and go.",
     source='', tod='morning', rain=False, seed=12,
@@ -34,7 +34,7 @@ EP.lines([
     ('p4', 'pappu', "[shock]AAA-CHOO!"),
     ('t2', 'tara', "[shock]Achoo!"),
     ('k12', 'kaalu', "Kaalu's Rule number two. Your nose is cleaning house, not reading the future."),
-    ('k13', 'kaalu', "Cover it... [sure]and go. [neutral]This was The Ways of Science."),
+    ('k13', 'kaalu', "Cover it... [sure]and go. [neutral]This was The Ways of Superstitions."),
 ])
 
 FILL = lambda tl, d: min(1.0, max(0.0, (tl - 0.4) / max(d * 0.82 - 0.4, 0.5)))   # board draws in step with the lines

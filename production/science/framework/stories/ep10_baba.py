@@ -1,10 +1,10 @@
-"""The Ways of Science, Season 1, Episode 10 (season finale): The Miracle Baba of Gully No. 7 ("miracle" godmen)."""
+"""The Ways of Superstitions, Season 1, Episode 10 (season finale): The Miracle Baba of Gully No. 7 ("miracle" godmen)."""
 import math
 from wos.engine import *
 from wos import extra10 as X
 
 EP = Episode(
-    id='wos10', title='The Miracle Baba of Gully No. 7', subtitle='The Ways of Science · Episode 10 · Season finale',
+    id='wos10', title='The Miracle Baba of Gully No. 7', subtitle='The Ways of Superstitions · Episode 10 · Season finale',
     nugget='Ask "How do we know?" It\'s your superpower.',
     nugget_sub="Kaalu's Rule #10. Don't just believe. Don't just disbelieve. Test.",
     source='', tod='night', rain=False, seed=10,
@@ -41,7 +41,7 @@ EP.lines([
     ('t3', 'tara', "[joy]Chacha! [surprised]That's my line!"),
     ('k15', 'kaalu', "[kind]Ten episodes. Ten rules."),
     ('k16', 'kaalu', "Kaalu's Rule number ten. Ask, how do we know? [joy]It's your superpower."),
-    ('k17', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Science. [joy]See you in season two!"),
+    ('k17', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Superstitions. [joy]See you in season two!"),
 ])
 
 SH = {}

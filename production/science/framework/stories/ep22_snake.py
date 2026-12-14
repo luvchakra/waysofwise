@@ -1,4 +1,4 @@
-"""The Ways of Science, Season 3, Episode 22: Milk for the Snake (Nag Panchami milk offerings; snakes are carnivores,
+"""The Ways of Superstitions, Season 3, Episode 22: Milk for the Snake (Nag Panchami milk offerings; snakes are carnivores,
 snake charming is cruel and illegal, snakes are farmers' rat control).
 
 Everything new for this episode (Raja the cobra, the snake charmer, the forest officer, the basket, the been, the
@@ -609,7 +609,7 @@ def kaalu_milk_look(t0):
 
 # ------------------------------------------------------------------ the episode
 EP = Episode(
-    id='wos22', title='Milk for the Snake', subtitle='The Ways of Science · Episode 22',
+    id='wos22', title='Milk for the Snake', subtitle='The Ways of Superstitions · Episode 22',
     nugget='Real kindness asks what the other one needs.',
     nugget_sub="Kaalu's Rule #22. Snakes need freedom, not milk.",
     source='', tod='morning', rain=False, seed=22,
@@ -634,7 +634,7 @@ EP.lines([
     ('p3', 'pappu', "[disappointed]Fine. [joy]Milk for me, freedom for him."),
     ('k8', 'kaalu', "[sarcastic]Don't look at me, Chacha. Most grown-up cats can't digest milk either."),
     ('k9', 'kaalu', "Kaalu's Rule number twenty-two. Real kindness asks what the other one needs."),
-    ('k10', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Science."),
+    ('k10', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Superstitions."),
 ])
 
 FILL = lambda tl, d: min(1.0, max(0.0, (tl - 0.4) / max(d * 0.82 - 0.4, 0.5)))

@@ -1,4 +1,4 @@
-"""The Ways of Science, Season 2, Episode 20 (Season 2 finale): Forwarded Many Times (viral WhatsApp forwards).
+"""The Ways of Superstitions, Season 2, Episode 20 (Season 2 finale): Forwarded Many Times (viral WhatsApp forwards).
 
 Everything new for this episode (the phone close-up of the forward, the Fact-Check Desk, rope on the charpai,
 the countdown clock, four Lab boards plus the lateral-reading and season-recap boards, new SFX and Hindi words) is
@@ -445,7 +445,7 @@ scisets.BOARDS.update(source=board_source, photo=board_photo, pull=board_pull, c
 
 # ================================================================ episode
 EP = Episode(
-    id='wos20', title='Forwarded Many Times', subtitle='The Ways of Science · Episode 20',
+    id='wos20', title='Forwarded Many Times', subtitle='The Ways of Superstitions · Episode 20',
     nugget="Before you forward, find the source.",
     nugget_sub="Kaalu's Rule #20. Scary, urgent and from someone you love is exactly when to check.",
     source='', tod='dusk', rain=False, seed=20,
@@ -477,7 +477,7 @@ EP.lines([
     ('k10', 'kaalu', "Ten rules this season. [sure]And every one of them starts with the same question."),
     ('t3', 'tara', "[question]How do we know?"),
     ('k11', 'kaalu', "Kaalu's Rule number twenty. Before you forward, find the source."),
-    ('k12', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Science. [joy]See you in season three!"),
+    ('k12', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Superstitions. [joy]See you in season three!"),
 ])
 
 FILL = lambda tl, d: min(1.0, max(0.0, (tl - 0.4) / max(d * 0.82 - 0.4, 0.5)))

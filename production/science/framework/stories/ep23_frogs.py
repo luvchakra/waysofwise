@@ -1,4 +1,4 @@
-"""The Ways of Science, Season 3, Episode 23: The Frog Wedding (a frog wedding brings the rain).
+"""The Ways of Superstitions, Season 3, Episode 23: The Frog Wedding (a frog wedding brings the rain).
 
 Self-contained: the hot/rainy/flooded gully set, frogs, mandap, bucket, dhol, the farm flashback, four Lab boards,
 new SFX (thunder, dhol band, croak), Pappu's wedding turban and the new Hindi words are all registered from this
@@ -105,7 +105,7 @@ score.Mix.sfx_at = _sfx
 
 # ---------------------------------------------------------------- episode
 EP = Episode(
-    id='wos23', title='The Frog Wedding', subtitle='The Ways of Science · Episode 23',
+    id='wos23', title='The Frog Wedding', subtitle='The Ways of Superstitions · Episode 23',
     nugget="If it would have happened anyway, you didn't cause it.",
     nugget_sub="Kaalu's Rule #23. Check what was coming before you take the credit.",
     source='', tod='morning', rain=False, seed=23,
@@ -135,7 +135,7 @@ EP.lines([
     ('p3', 'pappu_tb', "[sure]Enough rain! [shock]Divorce! To stop the flood!"),
     ('t2', 'tara', "[sarcastic]App says it stops in two days anyway, Chacha."),
     ('k14', 'kaalu', "Kaalu's Rule number twenty-three. If it would have happened anyway, you didn't cause it."),
-    ('k15', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Science."),
+    ('k15', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Superstitions."),
 ])
 
 GOLD = (0.98, 0.86, 0.45)

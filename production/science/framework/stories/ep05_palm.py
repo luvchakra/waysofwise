@@ -1,4 +1,4 @@
-"""The Ways of Science, Season 1, Episode 5: The Itchy Palm Lottery (itchy palm means money)."""
+"""The Ways of Superstitions, Season 1, Episode 5: The Itchy Palm Lottery (itchy palm means money)."""
 import math
 from wos.engine import *
 from wos import scisets, hindi
@@ -9,7 +9,7 @@ from wos.sets import PROPS
 hindi.WORDS.update({'paisa': 'पैसा', 'aa': 'आ', 'raha': 'रहा', 'wah': 'वाह'})
 
 EP = Episode(
-    id='wos05', title='The Itchy Palm Lottery', subtitle='The Ways of Science · Episode 5',
+    id='wos05', title='The Itchy Palm Lottery', subtitle='The Ways of Superstitions · Episode 5',
     nugget="Your skin is talking about weather, not wealth.",
     nugget_sub="Kaalu's Rule #5. An itch is a nerve signal, not a bank statement.",
     source='', tod='morning', rain=False, seed=15,
@@ -44,7 +44,7 @@ EP.lines([
     ('p7', 'pappu', "[surprised]Arre... the itch is gone!"),
     ('t2', 'tara', "[joy]Writing it down, Chacha!"),
     ('k11', 'kaalu', "Kaalu's Rule number five. Your skin is talking about weather, not wealth."),
-    ('k12', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Science."),
+    ('k12', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Superstitions."),
 ])
 
 GOLD = (0.98, 0.86, 0.45)

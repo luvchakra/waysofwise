@@ -1,4 +1,4 @@
-"""The Ways of Science, Season 2, Episode 11: Seven Years for One Mirror (a broken mirror brings seven years of bad luck).
+"""The Ways of Superstitions, Season 2, Episode 11: Seven Years for One Mirror (a broken mirror brings seven years of bad luck).
 
 Self-contained: the mirror props, broom/diary/bat/helmet, the sepia flashback set, three Lab boards, new SFX and the
 new Hindi words are registered from this file, so the shared framework stays untouched.
@@ -52,7 +52,7 @@ score.Mix.sfx_at = _sfx
 
 # ---------------------------------------------------------------- episode
 EP = Episode(
-    id='wos11', title='Seven Years for One Mirror', subtitle='The Ways of Science · Episode 11',
+    id='wos11', title='Seven Years for One Mirror', subtitle='The Ways of Superstitions · Episode 11',
     nugget="Keep the useful advice. Drop the scary story.",
     nugget_sub="Kaalu's Rule #11. Broken glass is a safety problem, not a luck problem.",
     source='', tod='morning', rain=False, seed=21,
@@ -86,7 +86,7 @@ EP.lines([
     ('t2', 'tara', "[joy]Writing it down, Chacha!"),
     ('k9', 'kaalu', "[sarcastic]And the new mirror? [sure]Very lucky. It has me in it."),
     ('k10', 'kaalu', "Kaalu's Rule number eleven. Keep the useful advice. [sure]Drop the scary story."),
-    ('k11', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Science."),
+    ('k11', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Superstitions."),
 ])
 
 

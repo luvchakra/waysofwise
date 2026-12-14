@@ -1,4 +1,4 @@
-"""The Ways of Science, Season 3, Episode 28: The Miracle Copper Bracelet (copper/magnet healing bands)."""
+"""The Ways of Superstitions, Season 3, Episode 28: The Miracle Copper Bracelet (copper/magnet healing bands)."""
 import math
 import numpy as np
 from wos.engine import *
@@ -57,7 +57,7 @@ def _sfx(self, t, name):
 score.Mix.sfx_at = _sfx
 
 EP = Episode(
-    id='wos28', title='The Miracle Copper Bracelet', subtitle='The Ways of Science · Episode 28',
+    id='wos28', title='The Miracle Copper Bracelet', subtitle='The Ways of Superstitions · Episode 28',
     nugget="No comparison group, no conclusion.",
     nugget_sub="Kaalu's Rule #28. Test it against a fake that looks the same.",
     source='', tod='morning', rain=False, seed=28,
@@ -89,7 +89,7 @@ EP.lines([
     ('k11', 'kaalu', "[sarcastic]Now that's an honest price."),
     ('d3', 'dadi', "[joy]Doctor's exercises, beta! Ten every morning."),
     ('k12', 'kaalu', "Kaalu's Rule number twenty-eight. No comparison group, no conclusion."),
-    ('k13', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Science."),
+    ('k13', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Superstitions."),
 ])
 
 GOLD = (0.98, 0.86, 0.45)

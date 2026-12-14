@@ -1,4 +1,4 @@
-"""The Ways of Science, Season 1, Episode 6: Don't Sleep Facing North (head to the north, magnets and blood).
+"""The Ways of Superstitions, Season 1, Episode 6: Don't Sleep Facing North (head to the north, magnets and blood).
 
 Self-contained: the bedroom set, the lying-in-bed drawing, the phone close-up, six Lab boards, two new SFX and the
 new Hindi words are registered from this file, so the shared framework stays untouched.
@@ -45,7 +45,7 @@ score.Mix.sfx_at = _sfx
 
 # ---------------------------------------------------------------- episode
 EP = Episode(
-    id='wos06', title="Don't Sleep Facing North", subtitle='The Ways of Science · Episode 6',
+    id='wos06', title="Don't Sleep Facing North", subtitle='The Ways of Superstitions · Episode 6',
     nugget="Science-y words don't make a claim science.",
     nugget_sub="Kaalu's Rule #6. Ask for the measurement.",
     source='', tod='morning', rain=False, seed=16,
@@ -85,7 +85,7 @@ EP.lines([
     ('p5', 'pappu_vest', "[upset]Kaalu!"),
     ('k13', 'kaalu', "[sarcastic]Nope. Not me this time."),
     ('k14', 'kaalu', "Kaalu's Rule number six. Science-y words don't make a claim science. [sure]Ask for the measurement."),
-    ('k15', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Science."),
+    ('k15', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Superstitions."),
 ])
 EP.L['k8']['say'] = EP.L['k8']['say'].replace('haemoglobin', 'heemoglobin')   # caption keeps the Indian/British spelling
 
