@@ -50,7 +50,7 @@
   ],
   "functions": {
     "api/e.js": {
-      "includeFiles": "{config.js,episodes.json,science.json,vedas.json}"
+      "includeFiles": "{config.js,episodes.json,science.json,vedas.json,eng.json}"
     },
     "api/dub.js": {
       "includeFiles": "dubs/*.json",

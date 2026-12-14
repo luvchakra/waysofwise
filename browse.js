@@ -9,7 +9,9 @@
     vedas: {name: 'The Way of Vedas', short: 'Vedas', file: 'vedas.json', page: '/vedas', on: !!C.VEDAS_ON_SITE,
       line: 'Baba and Baby, a Bengali father and daughter, find the Rig Veda in everyday life.'},
     science: {name: 'The Ways of Superstitions', short: 'Superstitions', file: 'science.json', page: '/superstitions', slug: 'superstitions', on: !!C.SCIENCE_ON_SITE,
-      line: 'Kaalu, a black cat with lab glasses, and Tara test superstitions with simple science.'}
+      line: 'Kaalu, a black cat with lab glasses, and Tara test superstitions with simple science.'},
+    eng: {name: 'The Ways of English', short: 'English', file: 'eng.json', page: '/english', on: !!C.ENG_ON_SITE,
+      line: 'Rumi, Bittu and Myna Ma\'am fix the words at Shabdpur Junction, a little hill railway station. School English, as stories.'}
   };
   /* where an episode plays: the site's own player, or (until a series is on the site) its claude.ai page */
   const okSite = (key, u) => (key === 'whisker' ? /^\/season\?s=\d+(#[a-z0-9]+)?$/ : new RegExp('^\\/season\\?series=' + (SERIES[key].slug || key) + '&s=\\d+(#[a-z0-9]+)?$')).test(u || '');
