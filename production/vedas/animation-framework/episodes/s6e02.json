@@ -109,24 +109,24 @@
     },
     {
      "who": "baby",
-     "say": "Aunt Rina says she'll host it. Aunt Mitu says no, she'll host it.",
-     "mood": "tease"
-    },
-    {
-     "who": "baby",
-     "say": "Then: your flat is too far. Your AC sounds like a helicopter. Eleven angry faces.",
-     "tts": "[tease]Then: your flat is too far. [laugh]Your AC sounds like a helicopter. [shocked]Eleven angry faces.",
+     "say": "Aunt Rina says she'll host it. Aunt Mitu says no, she'll host it. Your AC sounds like a helicopter!",
+     "tts": "[tease]Aunt Rina says she'll host it. Aunt Mitu says no, she'll host it. [laugh]Your AC sounds like a helicopter!",
      "sfx": "boing"
     },
     {
      "who": "baby",
-     "say": "Uncle Bapi posted a fish and a goat and asked everyone to vote.",
+     "say": "Then Uncle Bapi posted a poll. A fish and a goat. Vote now.",
      "mood": "laugh"
     },
     {
      "who": "baby",
-     "say": "And then... Grandma left the group.",
-     "tts": "[small]And then... [disappointed]Grandma left the group.",
+     "say": "Then he forwarded this. Doctors say fish and mutton on the same day is very bad for the knees. Share with ten people!",
+     "tts": "[tease]Then he forwarded this. [shocked]Doctors say fish and mutton on the same day is very bad for the knees. [laugh]Share with ten people!"
+    },
+    {
+     "who": "baby",
+     "say": "Aunt Rina's bringing fish. Aunt Mitu's bringing mutton. Eleven angry faces. And then... Grandma left the group.",
+     "tts": "[surprised]Aunt Rina's bringing fish. Aunt Mitu's bringing mutton. [shocked]Eleven angry faces. [small]And then... [disappointed]Grandma left the group.",
      "sfx": "sting",
      "pause": 1.0
     }
@@ -216,14 +216,30 @@
    "beats": [
     {
      "who": "narr",
-     "say": "That night, Baby turned her room into a detective's office.",
+     "say": "That night, Baby printed all two hundred and twelve messages, and joined them up with red wool.",
      "mood": "mystery",
      "sfx": "whoosh"
     },
     {
      "who": "baby",
-     "say": "Topshe. Help me find patient zero. The very first message.",
-     "tts": "[sure]Topshe. [mystery]Help me find patient zero. The very first message."
+     "say": "Topshe. Help me find patient zero.",
+     "tts": "[sure]Topshe. [mystery]Help me find patient zero."
+    },
+    {
+     "who": "narr",
+     "say": "Baba stepped forward, caught his foot in the red wool, and brought down half of Tuesday.",
+     "tts": "[tease]Baba stepped forward, [surprised]caught his foot in the red wool, [laugh]and brought down half of Tuesday.",
+     "set": {
+      "baba": {
+       "expr": "shock"
+      }
+     },
+     "sfx": "boing"
+    },
+    {
+     "who": "baby",
+     "say": "Topshe. You are contaminating the crime scene.",
+     "mood": "tease"
     },
     {
      "who": "baba",
@@ -244,12 +260,12 @@
        "expr": "smug"
       }
      },
-     "pause": 0.8
+     "pause": 0.6
     },
     {
      "who": "baby",
-     "say": "Wait. Aunt Rina: Ma, I'll do the lunch this year. Aunt Mitu, one minute later: the exact same thing.",
-     "tts": "[surprised]Wait. [curious]Aunt Rina: Ma, I'll do the lunch this year. [surprised]Aunt Mitu, one minute later: the exact same thing.",
+     "say": "Wait. Aunt Rina: I'll do the lunch this year. Aunt Mitu, one minute later: the exact same thing.",
+     "tts": "[surprised]Wait. [curious]Aunt Rina: I'll do the lunch this year. [surprised]Aunt Mitu, one minute later: the exact same thing.",
      "set": {
       "baby": {
        "expr": "surprised"
@@ -260,7 +276,33 @@
      "who": "baba",
      "say": "That's the funny thing about family fights. Nobody starts them on purpose.",
      "mood": "warm",
-     "pause": 1.0
+     "pause": 0.6
+    },
+    {
+     "who": "baby",
+     "say": "And the fish forward has a little double arrow. What does that mean?",
+     "mood": "curious",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Look it up. Don't take my word for it.",
+     "mood": "tease"
+    },
+    {
+     "who": "baby",
+     "say": "Forwarded many times. It's been passed along more than five times, so nobody in our family wrote it. Now it can only go to one chat at a time, to slow rumours down.",
+     "tts": "[thinking]Forwarded many times. [sure]It's been passed along more than five times, so nobody in our family wrote it. [wonder]Now it can only go to one chat at a time, to slow rumours down."
+    },
+    {
+     "who": "baby",
+     "say": "And no real doctor says that. A fake forward started a real fight.",
+     "tts": "[surprised]And no real doctor says that. [disappointed]A fake forward started a real fight.",
+     "pause": 0.8
     }
    ]
   },
@@ -289,7 +331,7 @@
    "beats": [
     {
      "who": "ma",
-     "say": "When Rina and Mitu were small, they drew a chalk line down the middle of their room. And every night, Mitu crossed it, because she was scared of the dark.",
+     "say": "When Rina and Mitu were small, they drew a chalk line across their room. Every night, Mitu crossed it, scared of the dark.",
      "mood": "warm",
      "set": {
       "ma": {
@@ -303,24 +345,14 @@
     },
     {
      "who": "ma",
-     "say": "Do you know, there's a group chat rule that's about three thousand years old?",
+     "say": "There's a group chat rule that's about three thousand years old. Atharva Veda, Book 3, Hymn 30.",
      "mood": "tease",
-     "pause": 0.6
-    },
-    {
-     "who": "baby",
-     "say": "In the Atharva Veda? The everyday-life one?",
-     "mood": "surprised",
-     "set": {
-      "baby": {
-       "expr": "surprised"
-      }
-     }
+     "pause": 0.4
     },
     {
      "who": "ma",
-     "say": "Book 3, Hymn 30. Your Grandpa read it at every family wedding. Everyone pretended to be bored, and then everyone cried.",
-     "tts": "[warm]Book 3, Hymn 30. Your Grandpa read it at every family wedding. [laugh]Everyone pretended to be bored, [warm]and then everyone cried.",
+     "say": "Your Grandpa read it at every family wedding. Everyone pretended to be bored, and then everyone cried.",
+     "tts": "[warm]Your Grandpa read it at every family wedding. [laugh]Everyone pretended to be bored, [warm]and then everyone cried.",
      "pause": 0.8
     }
    ]
@@ -346,11 +378,11 @@
      "say": "I make you one heart, one mind, free from hatred. Love one another, as a cow loves the calf just born to her.",
      "mood": "mystery",
      "sfx": "gong",
-     "pause": 1.2
+     "pause": 1.0
     },
     {
      "who": "ma",
-     "say": "A cow licks her newborn calf again and again. She doesn't care how messy it is. Not polite love. Messy love.",
+     "say": "A cow licks her newborn calf again and again. Not polite love. Messy love.",
      "mood": "warm"
     },
     {
@@ -362,19 +394,25 @@
      "who": "baby",
      "say": "Baba!",
      "mood": "upset",
-     "pause": 0.8
+     "pause": 0.6
     },
     {
      "who": "ma",
-     "say": "And verse 3 is for my sisters. Let brother not hate brother, nor sister hate sister. Come together, share one purpose, and speak kindly.",
+     "say": "And verse 3 is for my sisters. Let brother not hate brother, nor sister hate sister. Come together, and speak kindly.",
      "mood": "mystery",
-     "pause": 1.0
+     "pause": 0.6
+    },
+    {
+     "who": "baby",
+     "say": "Speak kindly. Not forward angrily.",
+     "mood": "tease",
+     "pause": 0.4
     },
     {
      "who": "ma",
      "say": "And verse 6. Let your drinking water be the same, and your food be shared, together. Like spokes around a wheel.",
      "mood": "wonder",
-     "pause": 1.2
+     "pause": 1.0
     }
    ]
   },
@@ -409,11 +447,6 @@
    "beats": [
     {
      "who": "baby",
-     "say": "It's literally about Aunt Rina and Aunt Mitu. Three thousand years in advance.",
-     "tts": "[wonder]It's literally about Aunt Rina and Aunt Mitu. [surprised]Three thousand years in advance."
-    },
-    {
-     "who": "baby",
      "say": "Wait. This is like Same Vibe, Same Team! Come together, speak together!",
      "tts": "[surprised]Wait. [excited]This is like Same Vibe, Same Team! Come together, speak together!",
      "hop": true,
@@ -440,13 +473,13 @@
     },
     {
      "who": "ma",
-     "say": "A cousin hymn. The Rig Veda says it to a whole people. The Atharva Veda says it to one family, in one house.",
+     "say": "A cousin hymn. The Rig Veda says it to a whole people. The Atharva Veda says it to one family.",
      "mood": "warm"
     },
     {
      "who": "baby",
-     "say": "Same vibe. Smaller team. Time for diplomacy.",
-     "tts": "[tease]Same vibe. Smaller team. [sure]Time for diplomacy.",
+     "say": "Same vibe. Smaller team. Basically the Vedas had group admins.",
+     "tts": "[tease]Same vibe. Smaller team. [laugh]Basically the Vedas had group admins.",
      "set": {
       "baby": {
        "expr": "smug",
@@ -454,7 +487,7 @@
       }
      },
      "sfx": "pop",
-     "pause": 0.8
+     "pause": 0.6
     }
    ]
   },
@@ -484,24 +517,30 @@
     },
     {
      "who": "narr",
-     "say": "Article one: one heart, one mind, no hatred. Article two: no sister hates her sister. Article three: shared water, shared food. Lunch at Grandma's. Aunt Rina brings the fish. Aunt Mitu brings the mutton.",
-     "mood": "warm"
+     "say": "One heart, one mind, no hatred. No sister hates her sister. Shared food: lunch at Grandma's. Fish and mutton, same day. Knees will survive.",
+     "tts": "[warm]One heart, one mind, no hatred. No sister hates her sister. Shared food: lunch at Grandma's. [laugh]Fish and mutton, same day. Knees will survive."
     },
     {
      "who": "narr",
-     "say": "Article four: Grandma does not cook. Then Baby added Grandma back to the group.",
-     "mood": "tease",
-     "pause": 0.8
+     "say": "And Article five: before you forward, ask. Is it true? Is it kind? Is it needed? Uncle Bapi, this means you.",
+     "tts": "[sure]And Article five: before you forward, ask. Is it true? Is it kind? Is it needed? [tease]Uncle Bapi, this means you.",
+     "pause": 0.6
     },
     {
-     "hold": 2.0
+     "hold": 1.5
     },
     {
      "who": "narr",
-     "say": "Two hearts. Then fourteen. Then Grandma typed, very slowly: Good girl. I will frame it.",
+     "say": "Two hearts. Then Uncle Bapi's poll: is this treaty excellent? Yes, or also yes.",
+     "tts": "[warm]Two hearts. [laugh]Then Uncle Bapi's poll: is this treaty excellent? Yes, or also yes.",
+     "sfx": "pop"
+    },
+    {
+     "who": "narr",
+     "say": "Then Grandma came back, and typed very slowly: Good girl. I will frame it.",
      "mood": "wonder",
      "sfx": "twinkle",
-     "pause": 1.2
+     "pause": 1.0
     }
    ]
   },
@@ -542,7 +581,7 @@
    "beats": [
     {
      "who": "narr",
-     "say": "On the day of the lunch, fourteen people sat around Grandma's big chair, like spokes around a wheel.",
+     "say": "At the lunch, fourteen people sat around Grandma's big chair, like spokes around a wheel.",
      "mood": "warm",
      "sfx": "gong"
     },
@@ -573,9 +612,26 @@
     },
     {
      "who": "baby",
-     "say": "Peace ambassadors do their research.",
+     "say": "Peace ambassadors check before they speak.",
      "mood": "proud",
-     "pause": 1.0
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "Every phone buzzed. Uncle Bapi had forwarded the treaty to his office, his school friends and his walking club.",
+     "mood": "laugh",
+     "sfx": "boing"
+    },
+    {
+     "who": "baby",
+     "say": "Finally. A forward worth forwarding.",
+     "mood": "laugh",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "pause": 0.8
     }
    ]
   },
@@ -609,7 +665,7 @@
    "beats": [
     {
      "who": "narr",
-     "say": "On the way home, on the stairs of Shanti Apartments, the Ghosh twins were crouched together, heads touching.",
+     "say": "On the stairs of Shanti Apartments, the Ghosh twins were crouched together, heads touching.",
      "mood": "mystery",
      "set": {
       "twins": {
@@ -687,8 +743,8 @@
    "kind": "text",
    "kicker": "Nugget",
    "lines": [
-    "Family fights usually start with two people trying to help.",
-    "One heart, one mind, one table: love each other like a cow loves her calf."
+    "Family fights usually start with two people trying to help, and a forward nobody checked.",
+    "One heart, one mind, one table."
    ],
    "dur": 8
   },
@@ -697,8 +753,8 @@
    "kicker": "Explore with Baby",
    "lines": [
     "Next family argument: find patient zero. Were both people trying to help?",
-    "Write a three-article peace treaty for your home. Get everyone to sign it.",
-    "At dinner, sit in a circle. Everyone says one kind thing about the person on their left."
+    "Double arrow on a forward? Ask: is it true, kind, needed? Can't check it? Don't send it.",
+    "Write a three-article peace treaty for your home. Get everyone to sign it."
    ],
    "dur": 12
   },
@@ -706,8 +762,8 @@
    "kind": "text",
    "kicker": "Sources",
    "lines": [
-    "Atharva Veda (Shaunaka) 3.30.1, 3.30.3, 3.30.6; verses 2 and 7 paraphrased. Sanskrit checked on Sanskrit Wikisource.",
-    "Callback: Same Vibe, Same Team (S1 Ep 5, Rig Veda 10.191)."
+    "Atharva Veda (Shaunaka) 3.30.1, 3.30.3, 3.30.6; verses 2 and 7 paraphrased.",
+    "WhatsApp: 'Forwarded many times' = passed on more than five times; one chat at a time since April 2020. Callback: S1 Ep 5 (Rig Veda 10.191)."
    ],
    "dur": 8
   },

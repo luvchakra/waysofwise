@@ -71,24 +71,19 @@
    "beats": [
     {
      "who": "narr",
-     "say": "It was the hottest Saturday in June, and the Ghosh twins had invented indoor cricket.",
+     "say": "The hottest Saturday in June. The Ghosh twins invented indoor cricket: the stairs for a pitch, a rolled-up sock for a ball.",
      "mood": "tease"
-    },
-    {
-     "who": "narr",
-     "say": "The stairs were the pitch. A rolled-up sock was the ball.",
-     "mood": "neutral"
     },
     {
      "who": "narr",
      "say": "And Bhulu was the fielder. Every time the sock went past him, he lay down on it and refused to give it back.",
      "mood": "laugh",
      "sfx": "boing",
-     "pause": 0.8
+     "pause": 0.6
     },
     {
      "who": "narr",
-     "say": "Baby sat on the top step with a book, pretending not to watch.",
+     "say": "Baby, on the top step, pretended not to watch.",
      "mood": "tease",
      "set": {
       "baby": {
@@ -107,7 +102,7 @@
      "say": "Then the twins found a real ball.",
      "mood": "mystery",
      "sfx": "sting",
-     "pause": 1.0
+     "pause": 0.8
     }
    ]
   },
@@ -145,9 +140,9 @@
     },
     {
      "who": "narr",
-     "say": "Ma's money plant, which she had grown for twelve years, was lying on its side like it had fainted. The pot was in four pieces.",
+     "say": "Ma's money plant, twelve years old, was lying on its side like it had fainted. The pot was in four pieces.",
      "mood": "sad",
-     "pause": 1.0
+     "pause": 0.8
     },
     {
      "who": "twins",
@@ -178,7 +173,7 @@
        "enter": true
       }
      },
-     "pause": 0.8
+     "pause": 0.6
     },
     {
      "who": "baby",
@@ -195,7 +190,7 @@
        "enter": true
       }
      },
-     "pause": 1.0
+     "pause": 0.8
     }
    ]
   },
@@ -241,29 +236,8 @@
     },
     {
      "who": "baby",
-     "say": "Ma's money plant.",
-     "mood": "sad",
-     "set": {
-      "baby": {
-       "expr": "sad"
-      }
-     }
-    },
-    {
-     "who": "baba",
-     "say": "Ah.",
-     "mood": "disappointed",
-     "set": {
-      "baba": {
-       "expr": "sad"
-      }
-     },
-     "pause": 0.6
-    },
-    {
-     "who": "baby",
-     "say": "I should bust them. I'm going to bust them.",
-     "mood": "excited",
+     "say": "Ma's money plant. I'm going to bust them.",
+     "tts": "[sad]Ma's money plant. [excited]I'm going to bust them.",
      "set": {
       "baby": {
        "expr": "grin"
@@ -272,14 +246,14 @@
     },
     {
      "who": "baba",
-     "say": "Wait. Nobody needs busting. Come with me. Bring them some water. Breaking a pot is hot work.",
+     "say": "Nobody needs busting. Come with me. Breaking a pot is hot work. Bring them some water.",
      "mood": "warm",
      "set": {
       "baba": {
        "expr": "smile"
       }
      },
-     "pause": 1.0
+     "pause": 0.8
     }
    ]
   },
@@ -318,8 +292,8 @@
    "beats": [
     {
      "who": "narr",
-     "say": "The twins were holding the pot together with hope.",
-     "mood": "laugh",
+     "say": "The twins were holding the pot together with hope. They saw Baba, jumped, and let go.",
+     "mood": "tease",
      "set": {
       "baba": {
        "x": 0.76,
@@ -330,31 +304,33 @@
      }
     },
     {
-     "who": "baba",
-     "say": "Can I tell you something from the Atharva Veda? Book 4, Hymn 16. It's three thousand years old, and it says something funny.",
-     "mood": "warm"
+     "who": "narr",
+     "say": "The pot fell apart again, very politely, one piece at a time. Clonk. Clonk. Clonk. Clonk.",
+     "mood": "laugh",
+     "set": {
+      "twins": {
+       "expr": "shock"
+      }
+     },
+     "sfx": "boing",
+     "pause": 0.6
     },
     {
      "who": "baba",
-     "say": "When two people sit together and whisper... King Varuna knows it. He is there, as the third.",
-     "mood": "mystery",
+     "say": "Here's something from the Atharva Veda, Book 4, Hymn 16. When two people sit together and whisper... King Varuna knows it. He is there, as the third.",
+     "tts": "[warm]Here's something from the Atharva Veda, Book four, Hymn sixteen. [mystery]When two people sit together and whisper... King Varuna knows it. He is there, as the third.",
      "sfx": "gong",
-     "pause": 1.2
+     "pause": 1.0
     },
     {
      "who": "twins",
-     "say": "Who's the third? Is he a spy?",
+     "say": "Who's the third? Is he a spy? Is he... Bhulu?",
      "mood": "whisper",
      "set": {
       "twins": {
        "expr": "surprised"
       }
      }
-    },
-    {
-     "who": "twins",
-     "say": "Is he... Bhulu?",
-     "mood": "surprised"
     },
     {
      "who": "baba",
@@ -365,7 +341,7 @@
        "expr": "laugh"
       }
      },
-     "pause": 0.8
+     "pause": 0.6
     }
    ]
   },
@@ -394,15 +370,10 @@
     },
     {
      "who": "baba",
-     "say": "Same Varuna. King of the sky and the waters, and keeper of the way things truly are.",
-     "mood": "wonder",
-     "sfx": "twinkle"
-    },
-    {
-     "who": "baba",
-     "say": "That's why you can't whisper anything past him. Verse 5 says: he has counted the blinks of people's eyes.",
-     "mood": "mystery",
-     "pause": 1.0
+     "say": "Same Varuna. King of sky and waters, keeper of the way things truly are. Verse 5 says: he has counted the blinks of people's eyes.",
+     "tts": "[wonder]Same Varuna. King of sky and waters, keeper of the way things truly are. [mystery]Verse five says: he has counted the blinks of people's eyes.",
+     "sfx": "twinkle",
+     "pause": 0.6
     },
     {
      "who": "twins",
@@ -417,9 +388,15 @@
     },
     {
      "who": "baby",
-     "say": "Dice! Like the Loot Box Trap! The gambler's hymn!",
-     "mood": "surprised",
-     "pause": 1.2
+     "say": "Dice, like the Loot Box Trap! So Varuna puts two blue ticks on every secret.",
+     "tts": "[surprised]Dice, like the Loot Box Trap! [laugh]So Varuna puts two blue ticks on every secret.",
+     "pause": 0.4
+    },
+    {
+     "who": "baba",
+     "say": "Three thousand years before WhatsApp.",
+     "mood": "tease",
+     "pause": 0.8
     }
    ]
   },
@@ -472,7 +449,7 @@
     },
     {
      "who": "baba",
-     "say": "Here's the thing. This hymn isn't saying, be scared, someone is watching you.",
+     "say": "This hymn isn't saying, be scared, someone's watching. It's saying: when you hide something, there are never just two of you.",
      "mood": "warm",
      "set": {
       "baba": {
@@ -482,14 +459,9 @@
     },
     {
      "who": "baba",
-     "say": "It's saying: when you hide something, there are never just two of you. The truth is always in the room too.",
-     "mood": "warm"
-    },
-    {
-     "who": "baba",
-     "say": "It's the third person. And it's very uncomfortable to sit next to the truth and pretend it isn't there.",
+     "say": "The truth is always in the room, the third person. And it's very uncomfortable to sit next to it and pretend it isn't there.",
      "mood": "sure",
-     "pause": 0.8
+     "pause": 0.6
     },
     {
      "who": "twins",
@@ -500,7 +472,7 @@
      "who": "baba",
      "say": "That's the truth, tapping you on the shoulder.",
      "mood": "warm",
-     "pause": 1.2
+     "pause": 1.0
     }
    ]
   },
@@ -538,9 +510,9 @@
    },
    "beats": [
     {
-     "who": "narr",
-     "say": "The twins picked up the pieces, two each, and knocked on Baby's door.",
-     "mood": "neutral",
+     "who": "twins",
+     "say": "We broke it. It was us. Not Bhulu.",
+     "mood": "small",
      "set": {
       "ma": {
        "x": 0.76,
@@ -549,11 +521,6 @@
        "enter": true
       }
      }
-    },
-    {
-     "who": "twins",
-     "say": "We broke it. It was us. Not Bhulu.",
-     "mood": "small"
     },
     {
      "who": "ma",
@@ -567,19 +534,19 @@
     },
     {
      "who": "ma",
-     "say": "And verse 1 of that same hymn says: the great overseer sees as if from close by. Whoever thinks he moves in secret, the gods know it all.",
+     "say": "Verse 1 says: whoever thinks he moves in secret, the gods know it all. My mother said that when I hid my report card under my mattress.",
      "mood": "mystery"
     },
     {
      "who": "ma",
-     "say": "My mother told me that when I hid my report card under the mattress. She knew all my hiding places.",
+     "say": "I was sleeping on it. Bad hiding place.",
      "mood": "laugh",
      "set": {
       "ma": {
        "expr": "laugh"
       }
      },
-     "pause": 1.0
+     "pause": 0.8
     }
    ]
   },
@@ -616,15 +583,10 @@
    "beats": [
     {
      "who": "narr",
-     "say": "That afternoon, the twins helped glue the pot, and painted gold lines over every crack.",
+     "say": "That afternoon, the twins glued the pot and painted gold lines over every crack. Ma said it looked better than before.",
      "mood": "warm",
-     "sfx": "twinkle"
-    },
-    {
-     "who": "narr",
-     "say": "Ma said it looked better than before.",
-     "mood": "proud",
-     "pause": 1.2
+     "sfx": "twinkle",
+     "pause": 1.0
     }
    ]
   },
@@ -659,15 +621,10 @@
    "beats": [
     {
      "who": "narr",
-     "say": "On Wednesday, Rhea came over. On the counter: a box of rosogollas, for Mrs Banerjee's visit. Do not touch.",
-     "mood": "tease"
-    },
-    {
-     "who": "narr",
-     "say": "The box had eight rosogollas. Then it had six.",
-     "mood": "laugh",
+     "say": "On Wednesday: a box of rosogollas, for Mrs Banerjee's visit. Do not touch. It had eight. Then it had six.",
+     "tts": "[tease]On Wednesday: a box of rosogollas, for Mrs Banerjee's visit. Do not touch. [laugh]It had eight. Then it had six.",
      "sfx": "boing",
-     "pause": 0.8
+     "pause": 0.6
     },
     {
      "who": "rhea",
@@ -689,7 +646,7 @@
     },
     {
      "who": "baby",
-     "say": "Wait. Rhea. Two of us. Sitting together. Whispering.",
+     "say": "Wait. Rhea. Two of us. Whispering. Who's the third?",
      "mood": "thinking",
      "set": {
       "baby": {
@@ -699,7 +656,7 @@
     },
     {
      "who": "rhea",
-     "say": "So? Who's the third? Your dad?",
+     "say": "Your dad?",
      "mood": "curious"
     },
     {
@@ -716,14 +673,8 @@
      }
     },
     {
-     "who": "narr",
-     "say": "They went to find Ma. Syrup and all.",
-     "mood": "laugh",
-     "pause": 0.6
-    },
-    {
      "who": "ma",
-     "say": "Then you two walk to the sweet shop and buy two more. With your own pocket money. And bring one for me.",
+     "say": "Then buy two more, with your own pocket money. And one for me.",
      "mood": "tease",
      "set": {
       "ma": {
@@ -735,7 +686,38 @@
        "enter": true
       }
      },
-     "pause": 1.0
+     "pause": 0.6
+    },
+    {
+     "who": "baby",
+     "say": "Ma, is every secret bad? We're planning your birthday.",
+     "mood": "curious"
+    },
+    {
+     "who": "ma",
+     "say": "A surprise is a good secret. Like a present. It ends soon, and everyone smiles.",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "expr": "smile"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "A bad secret makes you feel sad, worried or frightened. Or someone says, don't tell your Ma and Baba. Those you never keep. Tell a grown-up you trust, even if someone said not to.",
+     "tts": "[warm]A bad secret makes you feel sad, worried or frightened. [sure]Or someone says, don't tell your Ma and Baba. Those you never keep. [warm]Tell a grown-up you trust, even if someone said not to."
+    },
+    {
+     "who": "rhea",
+     "say": "So, the tummy test. Happy tummy, surprise. Weird tummy, tell.",
+     "mood": "sure"
+    },
+    {
+     "who": "ma",
+     "say": "Exactly. And I'll act very surprised.",
+     "mood": "tease",
+     "pause": 0.8
     }
    ]
   },
@@ -770,11 +752,6 @@
    },
    "beats": [
     {
-     "who": "narr",
-     "say": "That night, Baby stuck a sign on the glued pot.",
-     "mood": "warm"
-    },
-    {
      "who": "baby",
      "say": "The third person in the room is the truth. Atharva Veda, Book 4. Not Bhulu.",
      "mood": "proud",
@@ -786,13 +763,50 @@
     },
     {
      "who": "narr",
-     "say": "Bhulu wagged his tail.",
-     "mood": "laugh",
-     "pause": 0.8
+     "say": "On the landing, the twins were whispering again, with a parcel.",
+     "mood": "mystery",
+     "set": {
+      "twins": {
+       "x": 0.72,
+       "s": 0.9,
+       "expr": "happy",
+       "prop": "box",
+       "y": 0.95,
+       "z": 1,
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Third person!",
+     "mood": "surprised",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     }
+    },
+    {
+     "who": "twins",
+     "say": "It's a good secret. A surprise for your Ma. Happy tummy.",
+     "mood": "proud"
     },
     {
      "who": "narr",
-     "say": "Then, from the floor below, came a sniffle. Another sniffle. And an enormous sneeze.",
+     "say": "Next morning, Ma found a tiny gold-striped pot with a money-plant cutting. The note: from the two of us. And the third.",
+     "mood": "warm",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "narr",
+     "say": "Bhulu lay on the note.",
+     "mood": "laugh",
+     "pause": 0.6
+    },
+    {
+     "who": "narr",
+     "say": "Downstairs: a sniffle, then an enormous sneeze.",
      "mood": "mystery",
      "sfx": "boing"
     },
@@ -845,7 +859,7 @@
    "kicker": "Nugget",
    "lines": [
     "When you whisper a secret plan, there are never just two of you.",
-    "The truth is always in the room. Make friends with it."
+    "The truth is always in the room. Keep surprises; tell the secrets that give you a weird tummy."
    ],
    "dur": 8
   },
@@ -853,9 +867,9 @@
    "kind": "text",
    "kicker": "Explore with Baby",
    "lines": [
-    "Blink count: count a friend's blinks for one minute. Now imagine counting everyone's.",
-    "Gold-line repair: glue something broken and paint over the cracks.",
-    "Third-person check: whispering a plan? Ask, would I be happy for the truth to hear this?"
+    "Surprise or tell? A present: surprise. A secret that makes you worried or scared: tell a grown-up you trust.",
+    "Name three safe grown-ups you could tell anything.",
+    "Gold-line repair: own up, glue something broken, paint over the cracks."
    ],
    "dur": 12
   },
@@ -864,7 +878,7 @@
    "kicker": "Sources",
    "lines": [
     "Atharva Veda 4.16.1, 4.16.2, 4.16.5, the hymn to Varuna (Whitney and Griffith translations).",
-    "Callbacks: The Boy Tied to the Post (S3 Ep 4), The Loot Box Trap (S1 Ep 2)."
+    "Good and bad secrets: NSPCC, the PANTS rule. Callbacks: S3 Ep 4, S1 Ep 2, S6 Ep 2."
    ],
    "dur": 8
   },

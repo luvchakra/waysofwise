@@ -70,14 +70,14 @@
    "beats": [
     {
      "who": "narr",
-     "say": "Three days after Prize Day, Baby got a fever. Not a dramatic fever. The boring kind.",
-     "mood": "tease",
+     "say": "Three days after Prize Day, Baby got a fever. The doctor said: rest, plenty to drink, and it will pass.",
+     "mood": "neutral",
      "sfx": "sting"
     },
     {
      "who": "baby",
-     "say": "This is so mid. Everyone's at the winter fair. Tublu won a coconut. And I'm in bed. Like a potato. A sad, hot potato.",
-     "tts": "[whine]This is so mid. [upset]Everyone's at the winter fair. Tublu won a coconut. [sad]And I'm in bed. Like a potato... A sad, hot potato."
+     "say": "This is so mid. Everyone's at the winter fair. And I'm in bed. Like a potato. A sad, hot potato.",
+     "tts": "[whine]This is so mid. [upset]Everyone's at the winter fair. [sad]And I'm in bed. Like a potato... A sad, hot potato."
     },
     {
      "who": "narr",
@@ -124,7 +124,7 @@
    "beats": [
     {
      "who": "ma",
-     "say": "Better than this morning. But you need to rest, and you need to eat.",
+     "say": "You need to rest, and you need to eat.",
      "mood": "warm",
      "set": {
       "ma": {
@@ -137,8 +137,8 @@
     },
     {
      "who": "baby",
-     "say": "Not hungry. Not sleepy. Not anything. I'm just... nothing.",
-     "mood": "sad",
+     "say": "Not hungry. Not anything. I'm just... nothing. Maybe chips. Chips are a food.",
+     "tts": "[sad]Not hungry. Not anything. I'm just... nothing. [tease]Maybe chips. Chips are a food.",
      "set": {
       "baby": {
        "expr": "sad"
@@ -202,39 +202,14 @@
      "sfx": "pop"
     },
     {
-     "who": "baby",
-     "say": "The Tiffin Box Rule! Season one. Share your food. The guest is God.",
-     "mood": "excited",
-     "set": {
-      "baby": {
-       "expr": "surprised"
-      }
-     }
-    },
-    {
      "who": "ma",
-     "say": "Different rule today. Today, this tiffin is you.",
-     "mood": "tease"
-    },
-    {
-     "who": "baby",
-     "say": "I'm a tiffin?",
-     "mood": "surprised",
-     "set": {
-      "baby": {
-       "expr": "confused"
-      }
-     }
-    },
-    {
-     "who": "ma",
-     "say": "Five layers, one inside the other. Your Grandpa taught me this when I was sick in this very room. It's from the Taittiriya Upanishad, in the Yajur Veda.",
+     "say": "Today, this tiffin is you. Five layers, one inside the other. Grandpa taught me this. It's from the Taittiriya Upanishad, in the Yajur Veda.",
      "mood": "warm"
     },
     {
      "who": "baby",
-     "say": "Taittiriya... Wait. The partridges! From the Partridge Problem!",
-     "mood": "excited",
+     "say": "Taittiriya... The partridges!",
+     "tts": "[thinking]Taittiriya... [excited]The partridges!",
      "hop": true,
      "set": {
       "baby": {
@@ -244,7 +219,7 @@
     },
     {
      "who": "ma",
-     "say": "The very same. When you're unwell, it's not always just one layer that's tired. So let's check them all.",
+     "say": "The very same. When you're unwell, it's not always one layer that's tired. So let's check them all.",
      "mood": "warm",
      "pause": 1.0
     }
@@ -275,18 +250,13 @@
     },
     {
      "who": "ma",
-     "say": "The first layer is the body. The layer made of food. Annamaya. From food, beings are born. By food they live.",
+     "say": "The first layer is the body. The layer made of food. Annamaya. From food, beings are born. By food they live. And never speak badly of food.",
      "mood": "mystery"
-    },
-    {
-     "who": "ma",
-     "say": "It even says: never speak badly of food.",
-     "mood": "tease"
     },
     {
      "who": "baby",
      "say": "Even bitter gourd?",
-     "tts": "[whine]Even bitter gourd?"
+     "mood": "whine"
     },
     {
      "who": "ma",
@@ -321,15 +291,16 @@
     "ma": {
      "x": 0.73,
      "s": 0.95,
-     "expr": "smile"
+     "expr": "smile",
+     "prop": "steelbowl"
     }
    },
    "cap_box": true,
    "beats": [
     {
-     "who": "narr",
-     "say": "Baby drank every drop. It went all the way down to her toes.",
-     "mood": "warm",
+     "who": "baby",
+     "say": "Okay, that soup slaps. But when I'm better, I'm living on chips.",
+     "tts": "[proud]Okay, that soup slaps. [tease]But when I'm better, I'm living on chips.",
      "set": {
       "baby": {
        "expr": "happy"
@@ -337,9 +308,39 @@
      }
     },
     {
+     "who": "ma",
+     "say": "When you're better, here's the shape of a good plate. Half, vegetables and fruit. A quarter, rice or roti. A quarter, dal or paneer or egg or fish. And water.",
+     "mood": "warm"
+    },
+    {
      "who": "baby",
-     "say": "Layer one: checked.",
-     "mood": "proud",
+     "say": "Where do chips go?",
+     "mood": "curious"
+    },
+    {
+     "who": "ma",
+     "say": "Chips are a visitor. They come sometimes. They don't get a quarter.",
+     "mood": "tease",
+     "set": {
+      "ma": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "And bitter gourd?",
+     "mood": "whine",
+     "set": {
+      "baby": {
+       "expr": "confused"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "Vegetable half. Respect the food.",
+     "mood": "sure",
      "pause": 0.8
     }
    ]
@@ -369,24 +370,19 @@
     {
      "who": "baby",
      "say": "Scam.",
-     "tts": "[disappointed]Scam."
+     "mood": "disappointed"
     },
     {
      "who": "ma",
-     "say": "Inside the food layer, there's another self, made of breath. Pranamaya. Breath is the life of every being.",
-     "mood": "mystery"
-    },
-    {
-     "who": "ma",
-     "say": "So for this layer, we breathe. In for four. Hold for four. Out for six.",
+     "say": "Inside the food layer, there's a self made of breath. Pranamaya. So we breathe. In for four. Hold for four. Out for six.",
      "mood": "warm"
     },
     {
-     "hold": 4.0
+     "hold": 3.0
     },
     {
      "who": "narr",
-     "say": "The first try came out like a broken whistle. But by the fifth breath, her head felt lighter.",
+     "say": "With a blocked nose, the first try came out like a pressure-cooker whistle. By the fifth breath, her head felt lighter.",
      "mood": "laugh",
      "pause": 0.8
     }
@@ -409,15 +405,10 @@
    ],
    "beats": [
     {
-     "who": "narr",
-     "say": "Layer three. A little paper scroll, tied with red thread.",
-     "mood": "wonder",
-     "sfx": "twinkle"
-    },
-    {
      "who": "ma",
-     "say": "Inside the breath, there's the mind. Manomaya. And a bored mind is a grumpy mind. So: a story.",
+     "say": "Layer three. Inside the breath, the mind. Manomaya. A bored mind is a grumpy mind. So: a story.",
      "mood": "warm",
+     "sfx": "twinkle",
      "pause": 0.8
     }
    ]
@@ -440,22 +431,12 @@
    "beats": [
     {
      "who": "ma",
-     "say": "Long ago there was a boy called Bhrigu. His father was Varuna, the god of the waters and the night sky.",
+     "say": "A boy called Bhrigu went to his father Varuna, god of the waters, and said: Sir, teach me Brahman. The deepest thing there is.",
      "mood": "mystery"
     },
     {
      "who": "ma",
-     "say": "One day Bhrigu went to his father and said: Sir, teach me Brahman. Teach me the deepest thing there is.",
-     "mood": "wonder"
-    },
-    {
-     "who": "baby",
-     "say": "Big ask.",
-     "mood": "tease"
-    },
-    {
-     "who": "ma",
-     "say": "Varuna gave him a clue instead. That from which all beings are born, by which they live, into which they go. Seek to know that. Think hard.",
+     "say": "Varuna gave him a clue. That from which all beings are born, by which they live, into which they go. Seek to know that. Think hard.",
      "mood": "mystery"
     },
     {
@@ -484,19 +465,24 @@
    "beats": [
     {
      "who": "ma",
-     "say": "Bhrigu came back: It's food! Varuna said: think harder. He came back again: It's breath!",
+     "say": "Bhrigu came back: It's food! Varuna said: think harder. He came back: It's breath!",
      "mood": "excited",
      "sfx": "twinkle"
     },
     {
      "who": "baby",
-     "say": "Food. Breath. Wait... He's going through the tiffin!",
+     "say": "Wait... He's going through the tiffin!",
      "mood": "surprised"
     },
     {
      "who": "ma",
      "say": "Then mind. Then knowing. Every time, Varuna sent him back.",
-     "mood": "mystery",
+     "mood": "mystery"
+    },
+    {
+     "who": "baby",
+     "say": "Varuna invented the try again button.",
+     "mood": "laugh",
      "pause": 0.6
     }
    ]
@@ -519,13 +505,13 @@
    "beats": [
     {
      "who": "ma",
-     "say": "The fifth time, he didn't come back. He just understood. Joy is Brahman. From joy all beings are born. By joy they live.",
+     "say": "The fifth time, he just understood. Joy is Brahman. From joy all beings are born. By joy they live.",
      "mood": "wonder",
      "sfx": "gong"
     },
     {
      "who": "baby",
-     "say": "So the answer was in the last box.",
+     "say": "So the answer is in the last box.",
      "mood": "wonder"
     },
     {
@@ -563,7 +549,7 @@
    "beats": [
     {
      "who": "baba",
-     "say": "I believe the fourth layer is mine.",
+     "say": "I believe the fourth layer is mine. The Sunday number puzzle.",
      "mood": "tease",
      "set": {
       "baba": {
@@ -575,11 +561,6 @@
       }
      },
      "sfx": "pop"
-    },
-    {
-     "who": "narr",
-     "say": "Box four: a pencil, and the Sunday number puzzle.",
-     "mood": "warm"
     },
     {
      "who": "baba",
@@ -598,7 +579,7 @@
     },
     {
      "who": "narr",
-     "say": "Baby got the last two numbers first, and did a victory dance under the blankets.",
+     "say": "Baby got the last two numbers first, and did a victory dance under the blankets. Then coughed. Then danced only with her eyebrows.",
      "mood": "laugh",
      "hop": true,
      "set": {
@@ -633,13 +614,13 @@
    "beats": [
     {
      "who": "narr",
-     "say": "Layer five. The last box. Baby opened it.",
+     "say": "Layer five. Baby opened the last box.",
      "mood": "mystery",
      "sfx": "twinkle"
     },
     {
      "who": "baby",
-     "say": "Ma... it's empty again.",
+     "say": "Scam? It's empty again.",
      "mood": "confused"
     },
     {
@@ -689,17 +670,17 @@
    "beats": [
     {
      "who": "narr",
-     "say": "And Ma leaned over and hugged her. A long one. Baba joined in from the other side, newspaper and all.",
+     "say": "Ma leaned over and hugged her. A long one. Baba joined in from the other side, newspaper and all.",
      "mood": "warm",
      "sfx": "twinkle"
     },
     {
      "who": "ma",
-     "say": "The fifth layer is the one made of joy. Anandamaya. The deepest one. It doesn't fit in a box.",
+     "say": "The fifth layer is made of joy. Anandamaya. The deepest one. It doesn't fit in a box.",
      "mood": "warm"
     },
     {
-     "hold": 3.0
+     "hold": 2.5
     },
     {
      "who": "baby",
@@ -734,7 +715,7 @@
      "x": 0.3,
      "s": 1.0,
      "expr": "smile",
-     "prop": "s5e05_blanket+notebook"
+     "prop": "s5e05_blanket+steelbowl"
     },
     "bhulu": {
      "x": 0.74,
@@ -748,8 +729,40 @@
    "beats": [
     {
      "who": "narr",
-     "say": "That evening, the thermometer said ninety-nine. Baby sat up with the Action Manual.",
+     "say": "That evening, ninety-nine, and hungry at last. Half vegetables and fruit. Rice. Dal. Water. And one very small piece of bitter gourd.",
      "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Never speak badly of food.",
+     "mood": "sure",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "She ate it. Her whole face folded up like an umbrella.",
+     "mood": "laugh",
+     "set": {
+      "baby": {
+       "expr": "wail"
+      }
+     },
+     "sfx": "boing"
+    },
+    {
+     "who": "baby",
+     "say": "I'm not speaking badly. I'm making a face. Faces don't count.",
+     "mood": "tease",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "pause": 0.8
     }
    ]
   },
@@ -777,8 +790,8 @@
     },
     {
      "who": "baby",
-     "say": "Joy doesn't fit in a box.",
-     "mood": "warm",
+     "say": "Joy doesn't fit in a box. And chips are a visitor.",
+     "mood": "laugh",
      "pause": 1.0
     }
    ]
@@ -898,7 +911,7 @@
    "kicker": "Explore with Baby",
    "lines": [
     "Make a five-layer kit for someone who feels low: a snack, a breathing game, a story, a puzzle, a hug.",
-    "Breathe in for 4, hold for 4, out for 6. Five times. What changes?",
+    "Plate shape: about half vegetables and fruit, a quarter grains, a quarter dal, paneer, egg or fish, and water. Draw yours.",
     "Ask a big question like Bhrigu. Answer it, then think harder, three times."
    ],
    "dur": 12
@@ -907,10 +920,11 @@
    "kind": "text",
    "kicker": "Sources",
    "lines": [
-    "Taittiriya Upanishad 2.1-2.5 (the five layers), 3.1-3.6 (Bhrigu and Varuna), 3.7 (never speak badly of food, paraphrase). Black Yajur Veda, Taittiriya school.",
-    "Callbacks: The Tiffin Box Rule (S1 Ep 3), The Partridge Problem (S5 Ep 1), Graduation Day (S5 Ep 4)."
+    "Taittiriya Upanishad 2.1-2.5 (the five layers), 3.1-3.6 (Bhrigu and Varuna), 3.7 (paraphrase). Black Yajur Veda, Taittiriya school.",
+    "Plate shape: Harvard T.H. Chan School of Public Health, Healthy Eating Plate.",
+    "Callbacks: The Tiffin Box Rule (S1 Ep 3), The Partridge Problem (S5 Ep 1)."
    ],
-   "dur": 8
+   "dur": 12
   },
   {
    "kind": "title",

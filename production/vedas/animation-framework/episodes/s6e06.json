@@ -53,50 +53,70 @@
    ],
    "cast": {
     "baby": {
-     "x": 0.27,
-     "s": 0.9,
+     "x": 0.2,
+     "s": 0.86,
      "expr": "happy"
     },
-    "baba": {
-     "x": 0.73,
-     "s": 1.0,
-     "expr": "smile",
-     "prop": "phone_rec"
-    },
-    "ma": {
-     "x": 0.5,
-     "s": 0.86,
-     "expr": "smile",
-     "prop": "s6e06_jalebi",
-     "y": 0.9,
-     "z": -1
+    "twins": {
+     "x": 0.78,
+     "s": 0.7,
+     "expr": "happy",
+     "y": 1.0,
+     "z": 1
     }
    },
    "beats": [
     {
      "who": "narr",
-     "say": "The fifteenth of August, eight in the morning. Shanti Apartments smelled of marigolds and hot jalebis.",
+     "say": "The fifteenth of August. Shanti Apartments smelled of marigolds and hot jalebis.",
      "mood": "warm"
     },
     {
      "who": "dutta",
-     "say": "Everyone ready? One, two, three!",
-     "mood": "proud",
+     "say": "Wait. Your flag is standing on its head.",
+     "mood": "tease",
      "set": {
       "dutta": {
        "x": 0.5,
        "s": 0.86,
-       "expr": "happy",
+       "expr": "smile",
        "y": 0.9,
        "z": -1,
        "enter": true
+      }
+     }
+    },
+    {
+     "who": "dutta",
+     "say": "Saffron always goes on top. My trick: the sun comes up first, so saffron goes up first.",
+     "mood": "warm"
+    },
+    {
+     "who": "narr",
+     "say": "One twin fixed his flag. The other twin turned his round too. Now his was upside down.",
+     "mood": "laugh",
+     "set": {
+      "twins": {
+       "expr": "confused"
+      }
+     },
+     "sfx": "boing",
+     "pause": 0.6
+    },
+    {
+     "who": "dutta",
+     "say": "One, two, three!",
+     "mood": "proud",
+     "set": {
+      "dutta": {
+       "expr": "happy"
       }
      },
      "sfx": "pop"
     },
     {
      "who": "narr",
-     "say": "Mr Dutta pulled the string. The flag opened, and marigold petals rained down. Right onto Bhulu.",
+     "say": "The flag opened, and marigold petals rained down. Right onto Bhulu.",
      "mood": "wonder",
      "sfx": "twinkle",
      "set": {
@@ -112,9 +132,83 @@
     },
     {
      "who": "narr",
-     "say": "Everyone clapped. Everyone sang. Bhulu sneezed.",
+     "say": "Everyone sang. Bhulu sneezed.",
      "mood": "laugh",
      "sfx": "boing",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s6e06_court",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.22,
+     "s": 0.86,
+     "expr": "neutral"
+    },
+    "ma": {
+     "x": 0.73,
+     "s": 0.95,
+     "expr": "smile",
+     "prop": "s6e06_jalebi"
+    },
+    "twins": {
+     "x": 0.48,
+     "s": 0.7,
+     "expr": "neutral",
+     "y": 1.0,
+     "z": 1
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Then the twins dropped their paper flags on the floor, and ran for the jalebis.",
+     "mood": "tease",
+     "set": {
+      "twins": {
+       "expr": "happy"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "Not on the ground. Our flag should never touch the ground, or the floor.",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "expr": "soft"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "And paper flags aren't thrown away after the celebration. Not here, not in the street. You take them home.",
+     "mood": "sure"
+    },
+    {
+     "who": "twins",
+     "say": "And when they're old and torn?",
+     "mood": "curious"
+    },
+    {
+     "who": "ma",
+     "say": "A grown-up puts them away quietly, with respect. Not in the bin with the jalebi plates.",
+     "tts": "[warm]A grown-up puts them away quietly, with respect. [tease]Not in the bin with the jalebi plates.",
      "pause": 1.0
     }
    ]
@@ -150,13 +244,13 @@
    "beats": [
     {
      "who": "baby",
-     "say": "Baba. It's the fifteenth of August. You said ask you again. Why are there lions on our money?",
+     "say": "Baba. You said ask again on the fifteenth. Why are there lions on our money?",
      "mood": "curious"
     },
     {
      "who": "baba",
-     "say": "Four lions, standing back to back. But you can only ever see three. The fourth one is hiding behind.",
-     "tts": "[warm]Four lions, standing back to back. [mystery]But you can only ever see three. [tease]The fourth one is hiding behind."
+     "say": "Four lions, back to back. But you only ever see three. The fourth one hides behind.",
+     "tts": "[warm]Four lions, back to back. [mystery]But you only ever see three. [tease]The fourth one hides behind."
     },
     {
      "who": "baby",
@@ -170,13 +264,8 @@
      "pause": 0.6
     },
     {
-     "who": "baba",
-     "say": "Ma has actually seen them.",
-     "mood": "warm"
-    },
-    {
      "who": "ma",
-     "say": "In the museum at Sarnath, near Varanasi. Your Grandpa took me. The real lions are polished stone, so shiny you'd think they were metal.",
+     "say": "I've seen them at Sarnath, near Varanasi. Your Grandpa took me. Polished stone, so shiny you'd think it was metal.",
      "mood": "warm",
      "set": {
       "ma": {
@@ -211,13 +300,13 @@
    "beats": [
     {
      "who": "ma",
-     "say": "Emperor Ashoka put them on top of a tall pillar, more than two thousand years ago.",
+     "say": "Emperor Ashoka put them on a pillar more than two thousand years ago.",
      "mood": "mystery",
      "sfx": "twinkle"
     },
     {
      "who": "ma",
-     "say": "And on the twenty-sixth of January, 1950, the day India's Constitution began, those lions became the emblem of India.",
+     "say": "And on the twenty-sixth of January, 1950, they became India's emblem.",
      "mood": "proud",
      "pause": 1.0
     }
@@ -242,7 +331,7 @@
    "beats": [
     {
      "who": "baby",
-     "say": "Okay, that's aura. But what are the words underneath?",
+     "say": "And the words underneath?",
      "mood": "curious"
     },
     {
@@ -259,12 +348,12 @@
     },
     {
      "who": "baba",
-     "say": "Much older. It's from the Mundaka Upanishad. And guess which Veda the Mundaka Upanishad belongs to.",
-     "tts": "[sure]Much older. It's from the Mundaka Upanishad. [tease]And guess which Veda the Mundaka Upanishad belongs to."
+     "say": "Much older. It's from the Mundaka Upanishad. Guess which Veda it belongs to.",
+     "tts": "[sure]Much older. It's from the Mundaka Upanishad. [tease]Guess which Veda it belongs to."
     },
     {
      "who": "baby",
-     "say": "No way. Our Veda? The Atharva Veda? The home and health one?",
+     "say": "No way. Our Veda? The Atharva Veda?",
      "mood": "surprised"
     },
     {
@@ -293,24 +382,35 @@
    "beats": [
     {
      "who": "baba",
-     "say": "Long ago, a householder called Shaunaka went to a great teacher called Angiras, firewood in his hands, with one huge question.",
+     "say": "Long ago, Shaunaka went to the great teacher Angiras. In those days, you came to a teacher with firewood in your hands.",
      "mood": "mystery"
     },
     {
+     "who": "baby",
+     "say": "Firewood? We bring a pencil box.",
+     "mood": "surprised"
+    },
+    {
      "who": "baba",
-     "say": "Sir, what is the one thing that, if I know it, makes everything else known?",
-     "mood": "wonder",
-     "pause": 0.8
+     "say": "Firewood said: I'm serious about learning.",
+     "mood": "warm"
     },
     {
      "who": "baby",
-     "say": "Big question for breakfast.",
-     "mood": "tease"
+     "say": "Mrs Banerjee would prefer chocolate.",
+     "mood": "tease",
+     "pause": 0.6
     },
     {
      "who": "baba",
-     "say": "The whole Upanishad is the answer. And in the middle of it comes this line. Truth alone wins, not falsehood. By truth, the path of the gods is laid out.",
-     "tts": "[warm]The whole Upanishad is the answer. And in the middle of it comes this line. [mystery]Truth alone wins, not falsehood. By truth, the path of the gods is laid out.",
+     "say": "Shaunaka asked: what is the one thing that, if I know it, makes everything known? And in the answer comes this line.",
+     "mood": "wonder",
+     "pause": 0.6
+    },
+    {
+     "who": "baba",
+     "say": "Truth alone wins, not falsehood. By truth, the path of the gods is laid out.",
+     "mood": "mystery",
      "sfx": "gong",
      "pause": 1.2
     }
@@ -347,18 +447,18 @@
    "beats": [
     {
      "who": "ma",
-     "say": "And the rest goes: on that path the wise ones walk, their wishes all fulfilled, to where the greatest treasure of truth is kept.",
+     "say": "On that path the wise ones walk, to where the greatest treasure of truth is kept.",
      "mood": "warm"
     },
     {
      "who": "ma",
-     "say": "In 1918, Madan Mohan Malaviya made those first words famous all over India. So when India got its emblem, they went right under the lions.",
+     "say": "In 1918, Madan Mohan Malaviya made those words famous across India. So they went under the lions.",
      "mood": "proud"
     },
     {
      "who": "baby",
-     "say": "So I've been carrying an Upanishad around in my pocket. And spending it on chips.",
-     "tts": "[wonder]So I've been carrying an Upanishad around in my pocket. [tease]And spending it on chips.",
+     "say": "So I've been carrying an Upanishad in my pocket. And spending it on chips.",
+     "tts": "[wonder]So I've been carrying an Upanishad in my pocket. [tease]And spending it on chips.",
      "set": {
       "baby": {
        "expr": "surprised"
@@ -408,7 +508,7 @@
    "beats": [
     {
      "who": "narr",
-     "say": "At eleven, there was cricket. Baby and Rohan against the Ghosh twins. Baby was on twenty-two.",
+     "say": "At eleven, cricket. Baby was on twenty-two.",
      "mood": "tease"
     },
     {
@@ -418,7 +518,7 @@
     },
     {
      "who": "narr",
-     "say": "Baby swung with everything she had. It was the best shot of her life. It went high. It went far. It went...",
+     "say": "Baby swung with everything she had. High. Far. It went...",
      "mood": "excited",
      "set": {
       "baby": {
@@ -450,7 +550,7 @@
     },
     {
      "who": "narr",
-     "say": "Straight through Mr Dutta's window. The twins ran. Rohan grabbed Baby's arm.",
+     "say": "Straight through Mr Dutta's window. The twins ran.",
      "mood": "surprised",
      "set": {
       "twins": null
@@ -459,8 +559,8 @@
     },
     {
      "who": "rohan",
-     "say": "Nobody saw. Mr Dutta's upstairs. We say it was a ball from the next building. Or... Bhulu.",
-     "tts": "[whisper]Nobody saw. Mr Dutta's upstairs. [sure]We say it was a ball from the next building. [tease]Or... Bhulu.",
+     "say": "Nobody saw. We say it was the next building. Or... Bhulu.",
+     "tts": "[whisper]Nobody saw. [sure]We say it was the next building. [tease]Or... Bhulu.",
      "set": {
       "bhulu": {
        "enter": true,
@@ -473,7 +573,7 @@
     },
     {
      "who": "narr",
-     "say": "Bhulu, who had the ball in his mouth, looked deeply offended.",
+     "say": "Bhulu, ball in mouth, looked deeply offended. Framed again!",
      "mood": "laugh",
      "sfx": "boing",
      "pause": 1.0
@@ -510,7 +610,7 @@
    "beats": [
     {
      "who": "narr",
-     "say": "Baby didn't say anything. The coin was in her pocket. She could feel its edge under her thumb.",
+     "say": "Baby crouched behind the water pump. Hiding at the back, like the fourth lion.",
      "mood": "small",
      "set": {
       "baby": {
@@ -520,7 +620,7 @@
     },
     {
      "who": "narr",
-     "say": "She thought about Satyakama, the boy who told his teacher the whole truth about his family, even though it was hard. And the teacher took him in because of it.",
+     "say": "She felt the coin in her pocket, and thought of Satyakama, who told the truth even when it was hard.",
      "mood": "warm",
      "pause": 0.6
     },
@@ -572,8 +672,8 @@
    "beats": [
     {
      "who": "baby",
-     "say": "Mister Dutta. It was me. I hit it. I'm really sorry. I'll pay for it. I have two hundred rupees. Well... a hundred and eighty.",
-     "tts": "[small]Mister Dutta. It was me. I hit it. [sad]I'm really sorry. [sure]I'll pay for it. I have two hundred rupees. [small]Well... a hundred and eighty.",
+     "say": "Mister Dutta. It was me. I'm really sorry. I'll pay. I have two hundred rupees. Well... a hundred and eighty.",
+     "tts": "[small]Mister Dutta. It was me. [sad]I'm really sorry. [sure]I'll pay. I have two hundred rupees. [small]Well... a hundred and eighty.",
      "set": {
       "baby": {
        "x": 0.29,
@@ -585,14 +685,14 @@
     },
     {
      "who": "narr",
-     "say": "Mr Dutta looked at her for a long moment. Then his moustache twitched.",
+     "say": "His moustache twitched.",
      "mood": "mystery",
      "pause": 0.6
     },
     {
      "who": "dutta",
-     "say": "I was on the Sens' balcony. I saw the whole thing. A beautiful shot, by the way.",
-     "tts": "[sure]I was on the Sens' balcony. I saw the whole thing. [laugh]A beautiful shot, by the way.",
+     "say": "I saw the whole thing from the Sens' balcony. Beautiful shot, by the way.",
+     "tts": "[sure]I saw the whole thing from the Sens' balcony. [laugh]Beautiful shot, by the way.",
      "set": {
       "dutta": {
        "expr": "smile"
@@ -600,24 +700,14 @@
      }
     },
     {
-     "who": "baby",
-     "say": "You saw?",
-     "mood": "surprised",
-     "set": {
-      "baby": {
-       "expr": "surprised"
-      }
-     }
+     "who": "dutta",
+     "say": "I was waiting to see who would knock. You knocked. Truth alone wins. But truth also pays for half the glass.",
+     "tts": "[warm]I was waiting to see who would knock. You knocked. [sure]Truth alone wins. [tease]But truth also pays for half the glass."
     },
     {
      "who": "dutta",
-     "say": "I was waiting to see who would knock. You knocked. Satyameva Jayate. Truth alone wins. But truth also pays for half the glass.",
-     "tts": "[warm]I was waiting to see who would knock. You knocked. [sure]Satyameva Jayate. Truth alone wins. [tease]But truth also pays for half the glass."
-    },
-    {
-     "who": "dutta",
-     "say": "And you water my tulsi for a week. The plant doctor knows how.",
-     "tts": "[tease]And you water my holy basil for a week. [warm]The plant doctor knows how.",
+     "say": "And you water my tulsi for a week. And Bhulu gets a biscuit, for being falsely accused.",
+     "tts": "[tease]And you water my holy basil for a week. [laugh]And Bhulu gets a biscuit, for being falsely accused.",
      "set": {
       "dutta": {
        "expr": "happy"
@@ -657,7 +747,8 @@
     "baby": {
      "x": 0.29,
      "s": 0.95,
-     "expr": "smile"
+     "expr": "smile",
+     "prop": "s6e06_coin"
     },
     "baba": {
      "x": 0.73,
@@ -673,13 +764,13 @@
     },
     {
      "who": "baba",
-     "say": "You lost ninety rupees. What did you win?",
+     "say": "What did you win?",
      "mood": "warm"
     },
     {
      "who": "baby",
-     "say": "Mr Dutta still smiles at me. Rohan says I'm weirdly brave. And I don't have to remember who I told what.",
-     "tts": "[thinking]Mr Dutta still smiles at me. [proud]Rohan says I'm weirdly brave. [tease]And I don't have to remember who I told what.",
+     "say": "Mr Dutta still smiles at me. Bhulu got a biscuit. And I don't have to remember who I told what.",
+     "tts": "[thinking]Mr Dutta still smiles at me. [proud]Bhulu got a biscuit. [tease]And I don't have to remember who I told what.",
      "set": {
       "baby": {
        "expr": "smug"
@@ -688,7 +779,7 @@
     },
     {
      "who": "ma",
-     "say": "Your Grandpa used to say: a lie needs a very good memory. The truth needs no memory at all.",
+     "say": "Your Grandpa used to say: a lie needs a very good memory. The truth needs none.",
      "mood": "warm",
      "set": {
       "ma": {
@@ -700,26 +791,89 @@
        "enter": true
       }
      },
-     "pause": 1.0
+     "pause": 0.8
     },
     {
+     "who": "baby",
+     "say": "Today I was the shy lion. Then I came out to the front.",
+     "tts": "[small]Today I was the shy lion. [proud]Then I came out to the front.",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s6e06_roof",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "smile"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile"
+    },
+    "ma": {
+     "x": 0.52,
+     "s": 0.86,
+     "expr": "soft",
+     "y": 0.86,
+     "z": -1
+    }
+   },
+   "beats": [
+    {
      "who": "narr",
-     "say": "On the clothes line, two little birds sat side by side. One pecked at a crumb. The other just watched.",
+     "say": "On the clothes line, two little birds sat side by side. One pecked a crumb. The other just watched.",
      "mood": "wonder",
      "sfx": "twinkle"
     },
     {
      "who": "ma",
-     "say": "Do you remember the verse I told you on Park Street, years ago? About two birds on one tree?",
-     "mood": "mystery"
+     "say": "Remember the verse I told you one Christmas? Two birds on one tree? It comes back, in this same Upanishad.",
+     "tts": "[mystery]Remember the verse I told you one Christmas? Two birds on one tree? [tease]It comes back, in this same Upanishad."
     },
     {
      "who": "ma",
-     "say": "It's coming back. In an Upanishad.",
-     "mood": "tease",
+     "say": "Tomorrow, the lake. Five o'clock.",
+     "mood": "sure"
+    },
+    {
+     "who": "baby",
+     "say": "Five in the morning? Is that even a real time?",
+     "mood": "shocked",
      "set": {
       "baby": {
-       "expr": "surprised"
+       "expr": "shock"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "Put it in your budget.",
+     "mood": "laugh",
+     "set": {
+      "ma": {
+       "expr": "laugh"
       }
      },
      "pause": 1.4
@@ -766,8 +920,8 @@
    "kicker": "Explore with Baby",
    "lines": [
     "Find the lions on a coin. How many can you see? Can you read सत्यमेव जयते?",
-    "Truth jar: a coin goes in each time someone owns up. Spend it together.",
-    "Write a four-word motto for your family."
+    "Flag check on 15 August: saffron on top? Nothing touching the ground? Paper flags taken home, not left on the street?",
+    "Truth jar: a coin goes in each time someone owns up. Spend it together."
    ],
    "dur": 12
   },
@@ -775,8 +929,8 @@
    "kind": "text",
    "kicker": "Sources",
    "lines": [
-    "Mundaka Upanishad 3.1.6; 1.1.3 (Shaunaka's question, paraphrase). State Emblem adopted 26 Jan 1950 from Ashoka's Lion Capital, Sarnath. Malaviya, 1918.",
-    "Callback: The Boy Who Told the Truth (S4 Ep 4)."
+    "Mundaka Upanishad 3.1.6; 1.1.3 and 1.2.12 (paraphrase). State Emblem adopted 26 Jan 1950 from Ashoka's Lion Capital, Sarnath. Malaviya, 1918.",
+    "Flag Code of India 2002 (MHA FAQ, 2022). Callback: The Boy Who Told the Truth (S4 Ep 4)."
    ],
    "dur": 8
   },

@@ -87,20 +87,32 @@
     },
     {
      "who": "narr",
-     "say": "The old Tagore farewell song every Bengali family knows. But now with a slow drum loop and a bass line she made in a free app.",
-     "mood": "warm",
-     "pause": 0.6
+     "say": "Tagore's farewell song. The one every Bengali family sings at every goodbye, usually with someone crying into a handkerchief. Now with drums.",
+     "mood": "tease",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "BWAAAMP!",
+     "mood": "excited",
+     "silent": true,
+     "sfx": "powerup",
+     "pause": 0.2
     },
     {
      "who": "mishti",
-     "say": "I LOVE it!",
-     "tts": "[excited]I love it!",
+     "say": "What was that?",
+     "mood": "surprised",
      "set": {
       "mishti": {
-       "expr": "laugh"
+       "expr": "surprised"
       }
-     },
-     "hop": true
+     }
+    },
+    {
+     "who": "baby",
+     "say": "The beat drop. The app does it automatically. I can't turn it off.",
+     "tts": "[sure]The beat drop. The app does it automatically. [small]I can't turn it off."
     },
     {
      "who": "rohan",
@@ -122,11 +134,6 @@
      "who": "rohan",
      "say": "Same words. Same tune. You just put drums on it. That's copying, with drums.",
      "mood": "tease"
-    },
-    {
-     "who": "baby",
-     "say": "Remixing is a whole art form, Rohan. DJs do it. Producers do it.",
-     "mood": "proud"
     },
     {
      "who": "baba",
@@ -160,7 +167,20 @@
      "say": "Welcome to Season 4. The Sama Veda.",
      "mood": "mystery",
      "sfx": "gong",
-     "pause": 1.0
+     "pause": 0.3
+    },
+    {
+     "who": "narr",
+     "say": "BWAAAMP!",
+     "mood": "excited",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "silent": true,
+     "sfx": "powerup",
+     "pause": 0.2
     }
    ]
   },
@@ -206,24 +226,14 @@
      "mood": "warm"
     },
     {
-     "who": "mishti",
-     "say": "So why make a separate Veda, if it's the same words?",
-     "mood": "curious"
-    },
-    {
      "who": "baba",
-     "say": "Because of the tunes. The Rig Veda gives you the lyrics. The Sama Veda gives you the songs.",
+     "say": "The Rig Veda gives you the lyrics. The Sama Veda gives you the songs. One priest recited. Another priest, the udgatri, sang.",
      "mood": "proud"
     },
     {
-     "who": "baba",
-     "say": "At the big ceremonies, one priest recited. A different priest, the udgatri, sang.",
-     "mood": "warm"
-    },
-    {
      "who": "baby",
-     "say": "Lyrics and music. Different departments.",
-     "mood": "tease",
+     "say": "So the udgatri was the playback singer!",
+     "mood": "laugh",
      "pause": 0.8
     }
    ]
@@ -281,8 +291,8 @@
     },
     {
      "who": "baby",
-     "say": "Agni again! The Rig Veda starts with Agni too! Agnim ile purohitam!",
-     "tts": "[surprised]Agni again! [excited]The Rig Veda starts with Agni too! Agnim ile purohitam!",
+     "say": "Agni again! The Rig Veda starts with Agni too!",
+     "tts": "[surprised]Agni again! [excited]The Rig Veda starts with Agni too!",
      "set": {
       "baby": {
        "expr": "surprised"
@@ -292,13 +302,8 @@
     },
     {
      "who": "baba",
-     "say": "It means: Come, Agni, to the feast. Sit down as our priest on the sacred grass.",
+     "say": "It means: Come, Agni, to the feast. Sit down as our priest on the sacred grass. Now, where else does this exact verse appear?",
      "mood": "warm"
-    },
-    {
-     "who": "baba",
-     "say": "Now the test. Where else does this exact verse appear?",
-     "mood": "tease"
     },
     {
      "who": "baby",
@@ -307,7 +312,7 @@
     },
     {
      "who": "baba",
-     "say": "Book 6, Hymn 16, verse 10. Word for word. By the rishi Bharadvaja. Same lyrics.",
+     "say": "Book 6, Hymn 16, verse 10. Word for word. Same lyrics.",
      "mood": "sure",
      "sfx": "gong",
      "pause": 0.8
@@ -332,38 +337,23 @@
    "beats": [
     {
      "who": "ma",
-     "say": "And then the Sama Veda sang it. Let me show you the difference.",
-     "mood": "warm"
-    },
-    {
-     "who": "ma",
-     "say": "First, the plain Rig Veda way. Agna a yahi vitaye.",
-     "tts": "[mystery]First, the plain Rig Veda way. [sure]Agna a yahi vitaye."
+     "say": "And then the Sama Veda sang it. First, the plain Rig Veda way. Agna a yahi vitaye.",
+     "tts": "[warm]And then the Sama Veda sang it. [mystery]First, the plain Rig Veda way. [sure]Agna a yahi vitaye."
     },
     {
      "who": "narr",
-     "say": "Then Ma sang it. The vowels stretched out, long and wavy. Some notes went up, some went down, some were held for a long time.",
+     "say": "Then Ma sang it. The vowels stretched out, long and wavy. Some notes climbed, some sank, some were held so long that Rohan forgot to look unimpressed.",
      "mood": "wonder",
      "sfx": "twinkle"
     },
     {
-     "hold": 4.0
+     "hold": 3.5
     },
     {
      "who": "narr",
      "say": "And in between the words came extra sounds, like ha-u, and o-va, that weren't in the verse at all.",
      "mood": "mystery",
-     "pause": 1.0
-    },
-    {
-     "who": "baby",
-     "say": "Ma. Where did you LEARN that?",
-     "tts": "[surprised]Ma. [excited]Where did you learn that?!"
-    },
-    {
-     "who": "ma",
-     "say": "Your Grandpa took me to hear Sama chanters from Kerala when I was in college. I practised the opening for months.",
-     "mood": "warm"
+     "pause": 0.8
     },
     {
      "who": "ma",
@@ -379,9 +369,139 @@
     },
     {
      "who": "ma",
-     "say": "The Vedas have ad-libs.",
+     "say": "The Vedas have ad-libs. Your Grandpa took me to hear Sama singers from Kerala. I practised for months.",
      "mood": "laugh",
-     "pause": 1.0
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "bg": "rooftop_day",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 0.9,
+     "expr": "think",
+     "prop": "phone_rec"
+    },
+    "rohan": {
+     "x": 0.16,
+     "s": 0.8,
+     "expr": "confused",
+     "y": 1.02,
+     "z": -1
+    },
+    "baba": {
+     "x": 0.82,
+     "s": 0.95,
+     "expr": "smile",
+     "y": 0.9,
+     "z": -1
+    },
+    "ma": {
+     "x": 0.64,
+     "s": 0.9,
+     "expr": "smile",
+     "prop": "tea",
+     "y": 0.86,
+     "z": -2
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baby tried it at once. One huge breath.",
+     "mood": "tease"
+    },
+    {
+     "who": "baby",
+     "say": "Aaaaaaaaa...",
+     "tts": "[wail]Aaaaaaaaa...",
+     "set": {
+      "baby": {
+       "expr": "wail"
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "She went red. Then purple. Then she sat down very suddenly.",
+     "mood": "laugh",
+     "set": {
+      "baby": {
+       "expr": "sleepy"
+      }
+     },
+     "sfx": "boing"
+    },
+    {
+     "who": "ma",
+     "say": "Months of practice.",
+     "mood": "tease",
+     "set": {
+      "ma": {
+       "expr": "smile"
+      }
+     },
+     "pause": 0.8
+    },
+    {
+     "who": "rohan",
+     "say": "Fine. Maybe remixing isn't copying. But are you even allowed? My cousin used a song in his cricket video. Copyright strike.",
+     "mood": "curious",
+     "set": {
+      "rohan": {
+       "expr": "think"
+      },
+      "baby": {
+       "expr": "scared"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Plain words? Copyright means whoever made something decides who copies it. For a song in India, that's the writer's whole life, plus sixty years.",
+     "mood": "sure"
+    },
+    {
+     "who": "baba",
+     "say": "Tagore died in 1941. The rights ran out at the end of 2001. His songs belong to everybody now.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "YES!",
+     "tts": "[excited]Yes!",
+     "set": {
+      "baby": {
+       "expr": "happy"
+      }
+     },
+     "hop": true
+    },
+    {
+     "who": "baba",
+     "say": "But a recording is different. A famous singer's recording has its own copyright. That's probably what got your cousin.",
+     "mood": "tease"
+    },
+    {
+     "who": "baby",
+     "say": "I sang it myself. In the bathroom. For the echo. And the app says its drums are free, if I say where they came from.",
+     "mood": "proud",
+     "pause": 0.6
     }
    ]
   },
@@ -415,69 +535,89 @@
      "z": -1
     },
     "mishti": {
-     "x": 0.84,
-     "s": 0.72,
+     "x": 0.33,
+     "s": 0.62,
      "expr": "happy",
-     "y": 1.02,
+     "y": 0.96,
+     "z": -2
+    },
+    "ma": {
+     "x": 0.67,
+     "s": 0.6,
+     "expr": "smile",
+     "y": 0.86,
+     "z": -2
+    },
+    "baba": {
+     "x": 0.84,
+     "s": 0.95,
+     "expr": "smile",
+     "y": 0.9,
      "z": -1
     }
    },
    "beats": [
     {
+     "who": "baba",
+     "say": "And here's the twist. Tagore's tune came from Scotland. It's the old New Year song, Auld Lang Syne. He loved it, and wrote Bengali words for it.",
+     "mood": "mystery",
+     "sfx": "twinkle"
+    },
+    {
      "who": "rohan",
-     "say": "But where are the tunes written down?",
-     "mood": "curious",
+     "say": "So Tagore... remixed a Scottish song.",
+     "mood": "surprised",
      "set": {
       "rohan": {
-       "expr": "think"
+       "expr": "shock"
       }
      }
     },
     {
-     "who": "baba",
-     "say": "In separate song books, called ganas. Some songs were for singing in the village. Some were so powerful they were only sung in the forest.",
-     "mood": "mystery"
-    },
-    {
-     "who": "bonny",
-     "say": "Forest songs. Spooky.",
-     "mood": "whisper",
+     "who": "mishti",
+     "say": "And Baby is remixing Tagore's remix!",
+     "tts": "[laugh]And Baby is remixing Tagore's remix!",
      "set": {
-      "bonny": {
-       "x": 0.66,
-       "s": 0.6,
-       "expr": "surprised",
-       "y": 0.9,
-       "z": -2,
-       "enter": true
+      "mishti": {
+       "expr": "laugh"
       }
      }
     },
     {
-     "who": "baba",
-     "say": "Three schools of Sama singing are still alive. Some families in Kerala and Tamil Nadu still sing the Jaiminiya songs, from Jaimini himself.",
-     "mood": "proud"
+     "who": "rohan",
+     "say": "It's remixes all the way down.",
+     "mood": "disappointed",
+     "set": {
+      "rohan": {
+       "expr": "wail"
+      }
+     },
+     "sfx": "sting"
     },
     {
      "who": "baby",
-     "say": "So the remix has been playing for three thousand years. Non-stop.",
-     "mood": "wonder",
-     "pause": 0.8
-    },
-    {
-     "who": "rohan",
-     "say": "Okay. Fine. Maybe remixing isn't copying. If you add something real. The tune. The feeling.",
-     "mood": "small",
+     "say": "So the rule is: credit is good manners. Permission is the law.",
+     "mood": "sure",
      "set": {
-      "rohan": {
-       "expr": "soft"
+      "baby": {
+       "expr": "smug"
       }
      }
     },
     {
+     "who": "ma",
+     "say": "And you need both, when a song is still in copyright.",
+     "mood": "warm"
+    },
+    {
      "who": "rohan",
-     "say": "But you have to credit the original. The Sama Veda doesn't pretend the words are new. So you say Tagore at the start.",
-     "mood": "sure"
+     "say": "Then say Tagore at the start. And Scotland. The Sama Veda never pretends the words are new.",
+     "mood": "sure",
+     "set": {
+      "rohan": {
+       "expr": "smug"
+      }
+     }
     },
     {
      "who": "baby",
@@ -488,7 +628,7 @@
        "expr": "smile"
       }
      },
-     "pause": 0.8
+     "pause": 0.6
     }
    ]
   },
@@ -518,25 +658,53 @@
    "beats": [
     {
      "who": "narr",
-     "say": "Three weeks later, at the school fest, Baby walked on stage. Before she pressed play, she leaned into the microphone.",
-     "mood": "neutral",
+     "say": "Three weeks later, at the school fest, Baby leaned into the microphone. And read from her hand.",
+     "mood": "tease",
      "sfx": "pop"
     },
     {
      "who": "baby",
-     "say": "This song is by Rabindranath Tagore. The remix is by me. Like the Sama Veda, which took lyrics from the Rig Veda and added music. Original credit matters.",
+     "say": "This song is by Rabindranath Tagore, to an old Scottish tune. Remix by me. Drums from a free app. Like the Sama Veda: words from the Rig Veda, new music. Credit matters.",
      "mood": "proud"
     },
     {
      "who": "narr",
-     "say": "The music teacher, who had looked a bit worried about drums on Tagore, relaxed and smiled.",
-     "mood": "laugh"
+     "say": "The remix got the loudest clap of the morning. And one grandfather cried into his handkerchief, exactly as tradition demands.",
+     "mood": "laugh",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "rohan",
+     "say": "Remixing. With drums. And credit.",
+     "mood": "warm",
+     "set": {
+      "rohan": {
+       "x": 0.84,
+       "s": 0.75,
+       "expr": "smile",
+       "y": 1.0,
+       "z": -1,
+       "enter": true
+      }
+     }
     },
     {
      "who": "narr",
-     "say": "The remix got the loudest clap of the morning. And three kids came up afterwards to ask how she made the bass line.",
+     "say": "BWAAAMP!",
      "mood": "excited",
-     "sfx": "twinkle",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     },
+     "silent": true,
+     "sfx": "powerup",
+     "pause": 0.2
+    },
+    {
+     "who": "baby",
+     "say": "That was the app's ad-lib.",
+     "mood": "laugh",
      "pause": 1.2
     }
    ]
@@ -587,11 +755,20 @@
   },
   {
    "kind": "text",
+   "kicker": "Copyright in plain words",
+   "lines": [
+    "India: a song's copyright lasts the writer's life + 60 years. A recording has its own copyright: 60 years.",
+    "Tagore's songs are free for all since 2002. Credit = song, writer, recording, remix by you, where the beats came from."
+   ],
+   "dur": 14
+  },
+  {
+   "kind": "text",
    "kicker": "Explore with Baby",
    "lines": [
-    "Say a short poem normally, then sing it to a tune you make up. How does it feel?",
+    "Say a short poem, then sing it to a tune you make up. How does it feel?",
     "Find the stobhas in your favourite song: the oohs, yeahs and la-las.",
-    "With a grown-up, listen to two minutes of Sama Veda chanting. Hear the stretched vowels?"
+    "Copyright detective: is your favourite song still in copyright? Write it a proper credit."
    ],
    "dur": 12
   },
@@ -599,8 +776,8 @@
    "kind": "text",
    "kicker": "Sources",
    "lines": [
-    "Sama Veda 1.1 (Kauthuma) = Rig Veda 6.16.10 (rishi Bharadvaja). Structure: standard editions (paraphrase).",
-    "Callbacks: The First Word (S1 Ep 10), Vyasa's four boxes (S2 Ep 4), they were all sung (S3 Ep 8)."
+    "Sama Veda 1.1 (Kauthuma) = Rig Veda 6.16.10. Tagore's song uses the tune of Auld Lang Syne (Scots Tagore Network).",
+    "Copyright Act 1957, sections 22 and 27. Callbacks: The First Word (S1 Ep 10), Vyasa's four boxes (S2 Ep 4)."
    ],
    "dur": 8
   },

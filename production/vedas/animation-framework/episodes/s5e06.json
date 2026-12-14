@@ -56,28 +56,23 @@
    "beats": [
     {
      "who": "narr",
-     "say": "The video was eleven seconds long. A brown dog. A gate.",
+     "say": "The video was eleven seconds long. A brown dog jumps at a man's ankle.",
      "mood": "mystery",
      "sfx": "sting"
     },
     {
      "who": "narr",
-     "say": "A man walks past, and the dog jumps at his ankle.",
+     "say": "Someone posted it in the building group. Stray dog bites man. Is this our Bhulu? Seven p.m. tonight!",
+     "tts": "[neutral]Someone posted it in the building group. [tease]Stray dog bites man. Is this our Bhulu? Seven p.m. tonight!"
+    },
+    {
+     "who": "narr",
+     "say": "At the top, in grey: forwarded many times.",
      "mood": "mystery"
     },
     {
      "who": "narr",
-     "say": "Someone posted it in the Shanti Apartments group.",
-     "mood": "neutral"
-    },
-    {
-     "who": "narr",
-     "say": "Stray dog bites man. Is this our Bhulu? Seven p.m. tonight!",
-     "mood": "tease"
-    },
-    {
-     "who": "narr",
-     "say": "Within an hour, there were forty-three messages.",
+     "say": "Within an hour, forty-three messages.",
      "mood": "tease",
      "sfx": "pop",
      "pause": 0.8
@@ -115,13 +110,13 @@
    "beats": [
     {
      "who": "narr",
-     "say": "Baby was still in bed with a fever. Ninety-nine.",
+     "say": "Baby had a fever. Ninety-nine.",
      "mood": "warm"
     },
     {
      "who": "baby",
-     "say": "Baba. They're saying call the corporation. They're going to send Bhulu away.",
-     "tts": "[upset]Baba. They're saying call the corporation. [sad]They're going to send Bhulu away."
+     "say": "Baba. They're going to send Bhulu away.",
+     "tts": "[upset]Baba. [sad]They're going to send Bhulu away."
     },
     {
      "who": "baba",
@@ -139,22 +134,62 @@
      "mood": "sure",
      "set": {
       "baby": {
-       "expr": "smug",
-       "prop": "s5e06_phone"
+       "expr": "smug"
       }
      },
      "pause": 0.5
     },
     {
      "who": "narr",
-     "say": "Baby sat up. Her eyes went narrow.",
-     "mood": "mystery",
+     "say": "Baby's thumbs were already flying. This is fake, you are all...",
+     "tts": "[tease]Baby's thumbs were already flying. [angry]This is fake, you are all...",
      "sfx": "whoosh"
     },
     {
+     "who": "baba",
+     "say": "Stop.",
+     "mood": "sure",
+     "set": {
+      "baba": {
+       "expr": "neutral"
+      }
+     },
+     "pause": 0.4
+    },
+    {
      "who": "baby",
-     "say": "Topshe. Get me the torch. We're doing this properly.",
-     "tts": "[sure]Topshe. [excited]Get me the torch. [sure]We're doing this properly."
+     "say": "I haven't even finished the insult.",
+     "mood": "whine",
+     "set": {
+      "baby": {
+       "expr": "confused"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "That's the first move. Stop. See those two arrows? Forwarded many times means it went through five or more chats.",
+     "tts": "[sure]That's the first move. Stop. [curious]See those two arrows? [warm]Forwarded many times means it went through five or more chats."
+    },
+    {
+     "who": "baby",
+     "say": "So this video has been passed around more than a ten-rupee note.",
+     "mood": "tease",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Fact-checkers use four moves. SIFT. Stop. Investigate who posted it. Find better coverage. Trace it to the original.",
+     "tts": "[sure]Fact-checkers use four moves. [tease]Sift. [sure]Stop. Investigate who posted it. Find better coverage. Trace it to the original."
+    },
+    {
+     "who": "baby",
+     "say": "Like Ma sifting flour. The lumps stay in the sieve. Topshe, get me the torch!",
+     "tts": "[proud]Like Ma sifting flour. The lumps stay in the sieve. [excited]Topshe, get me the torch!"
     },
     {
      "who": "baba",
@@ -191,13 +226,8 @@
    "beats": [
     {
      "who": "baby",
-     "say": "Clue one. The date. Bottom corner.",
-     "tts": "[sure]Clue one. The date. [curious]Bottom corner."
-    },
-    {
-     "who": "baby",
-     "say": "It's a CCTV camera, and cameras print the date.",
-     "mood": "sure"
+     "say": "Clue one. The date, in the corner.",
+     "tts": "[sure]Clue one. [curious]The date, in the corner."
     },
     {
      "who": "baba",
@@ -206,13 +236,8 @@
     },
     {
      "who": "baby",
-     "say": "July. Two years ago.",
-     "mood": "surprised"
-    },
-    {
-     "who": "baby",
-     "say": "This didn't happen tonight. It happened two monsoons ago!",
-     "mood": "excited",
+     "say": "The fourteenth of July. It's December, Topshe! This happened in the monsoon.",
+     "tts": "[surprised]The fourteenth of July. [excited]It's December, Topshe! [sure]This happened in the monsoon.",
      "pause": 0.8
     }
    ]
@@ -237,23 +262,13 @@
    "beats": [
     {
      "who": "baby",
-     "say": "Clue two. Shadows. Look at the man's shadow.",
-     "tts": "[sure]Clue two. Shadows. [curious]Look at the man's shadow."
+     "say": "Clue two. His shadow is tiny, right under his feet. Midday.",
+     "tts": "[sure]Clue two. [curious]His shadow is tiny, right under his feet. [sure]Midday."
     },
     {
      "who": "baby",
-     "say": "Tiny. Right under his feet. That's the middle of the day.",
-     "tts": "[curious]Tiny. Right under his feet. [sure]That's the middle of the day."
-    },
-    {
-     "who": "baby",
-     "say": "The message says seven p.m. Baba, it's December.",
-     "tts": "[tease]The message says seven p.m. [sure]Baba, it's December."
-    },
-    {
-     "who": "baby",
-     "say": "The sun goes down before five!",
-     "mood": "excited"
+     "say": "The message says seven p.m. But in December, the sun goes down before five!",
+     "tts": "[tease]The message says seven p.m. [excited]But in December, the sun goes down before five!"
     },
     {
      "who": "baba",
@@ -289,8 +304,8 @@
    "beats": [
     {
      "who": "baby",
-     "say": "Clue three. The collar. It's blue. And look, both ears straight up.",
-     "tts": "[sure]Clue three. The collar. [surprised]It's blue. [curious]And look, both ears straight up."
+     "say": "Clue three. The collar. It's blue. And both ears straight up.",
+     "tts": "[sure]Clue three. The collar. [surprised]It's blue. [curious]And both ears straight up."
     }
    ]
   },
@@ -314,39 +329,124 @@
    "beats": [
     {
      "who": "baby",
-     "say": "Bhulu's collar is red. One ear up, one ear down.",
-     "mood": "sure",
+     "say": "Bhulu's collar is red. One ear up, one ear down. Always. Even when you say biscuit.",
+     "tts": "[sure]Bhulu's collar is red. One ear up, one ear down. Always. [tease]Even when you say biscuit.",
      "sfx": "twinkle"
     },
     {
+     "who": "narr",
+     "say": "A dog downstairs heard biscuit, and barked hopefully.",
+     "mood": "laugh",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "bedroom",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "smile"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "neutral"
+    }
+   },
+   "beats": [
+    {
+     "who": "baba",
+     "say": "Now trace it. Search with a picture. Let me show you.",
+     "mood": "sure",
+     "set": {
+      "baba": {
+       "prop": "s5e06_phone"
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "Baba pressed the video. Then something else. A list of chats popped up. Office Team, fifty-two people. His thumb hovered.",
+     "tts": "[neutral]Baba pressed the video. [mystery]Then something else. A list of chats popped up. [tease]Office Team, fifty-two people. His thumb hovered."
+    },
+    {
      "who": "baby",
-     "say": "Always. Even when you say biscuit.",
-     "tts": "[sure]Always. [tease]Even when you say biscuit."
+     "say": "BABA. That's FORWARD!",
+     "tts": "[shocked]Baba! That's forward!",
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     },
+     "hop": true
     },
     {
      "who": "narr",
-     "say": "Then Baba showed her how to search with a picture.",
-     "mood": "neutral"
+     "say": "Baba froze, like a man holding a cobra. Very, very slowly, he pressed cancel.",
+     "mood": "laugh",
+     "set": {
+      "baba": {
+       "expr": "shock"
+      }
+     },
+     "sfx": "boing",
+     "pause": 0.6
     },
     {
+     "who": "baba",
+     "say": "And that is how easy it is.",
+     "tts": "[small]And that is how easy it is.",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s5e06_compare",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.03,
+     0.5,
+     0.5
+    ]
+   ],
+   "cap_y": 830,
+   "cap_box": true,
+   "beats": [
+    {
      "who": "narr",
-     "say": "The first result: a news story, two years old.",
+     "say": "Baby searched with the picture. First result: a news story, two years old, from another city.",
      "mood": "wonder"
     },
     {
      "who": "narr",
-     "say": "Another city, two thousand kilometres away.",
-     "mood": "wonder"
-    },
-    {
-     "who": "narr",
-     "say": "That dog went to a shelter, and was fine.",
+     "say": "And no Kolkata news had a word about Shanti Apartments.",
      "mood": "warm"
     },
     {
      "who": "baby",
-     "say": "Not our Bhulu. Not even our city.",
-     "mood": "wonder",
+     "say": "Better coverage, zero. Original, another city. Not our Bhulu.",
+     "tts": "[sure]Better coverage, zero. Original, another city. [wonder]Not our Bhulu.",
      "pause": 1.0
     }
    ]
@@ -382,7 +482,7 @@
    "beats": [
     {
      "who": "narr",
-     "say": "Then Mr Dutta posted a photo from downstairs. Bhulu, asleep on his doormat. Red collar. One ear up, one ear down.",
+     "say": "Then Mr Dutta posted a photo: Bhulu, asleep on his doormat.",
      "mood": "warm",
      "sfx": "pop"
     },
@@ -414,24 +514,14 @@
    "beats": [
     {
      "who": "narr",
-     "say": "Baby typed for ten minutes. Then she posted it.",
-     "mood": "proud",
+     "say": "Baby deleted, you are all. Then she posted her clues. Check before you share.",
+     "tts": "[tease]Baby deleted, you are all. [proud]Then she posted her clues. [sure]Check before you share.",
      "sfx": "whoosh"
     },
     {
      "who": "narr",
-     "say": "This is not Bhulu. Date, shadows, collar. Check before you share.",
-     "mood": "sure"
-    },
-    {
-     "who": "narr",
-     "say": "Then Mr Ghosh, the twins' father, wrote:",
-     "mood": "neutral"
-    },
-    {
-     "who": "narr",
-     "say": "Sorry, everyone. I just forwarded it.",
-     "mood": "small",
+     "say": "Mr Ghosh wrote: sorry, everyone. I just forwarded it.",
+     "tts": "[neutral]Mr Ghosh wrote: [small]sorry, everyone. I just forwarded it.",
      "pause": 0.6
     }
    ]
@@ -526,7 +616,7 @@
     },
     {
      "who": "narr",
-     "say": "A match scratched. Ma came in with the old oil lamp from the prayer shelf.",
+     "say": "Ma came in with the old oil lamp.",
      "mood": "mystery",
      "set": {
       "ma": {
@@ -544,7 +634,7 @@
     },
     {
      "who": "narr",
-     "say": "Baby watched the flame. And without really deciding to, she said it.",
+     "say": "Baby watched the flame, and said it.",
      "mood": "wonder",
      "pause": 0.4
     },
@@ -566,13 +656,8 @@
     },
     {
      "who": "baby",
-     "say": "You told me, on the roof. The four floors of a Veda. It's from the Brihadaranyaka Upanishad. The great forest book.",
-     "tts": "[proud]You told me, on the roof. The four floors of a Veda. [sure]It's from the Brihadaranyaka Upanishad. The great forest book."
-    },
-    {
-     "who": "baby",
-     "say": "Wait. It's the last part of the Shatapatha Brahmana. The White Yajur Veda. That's this season!",
-     "tts": "[surprised]Wait. [curious]It's the last part of the Shatapatha Brahmana. The White Yajur Veda. [excited]That's this season!",
+     "say": "The Brihadaranyaka Upanishad. The great forest book. The White Yajur Veda. That's this season!",
+     "tts": "[proud]The Brihadaranyaka Upanishad. The great forest book. [surprised]The White Yajur Veda. [excited]That's this season!",
      "set": {
       "baby": {
        "expr": "surprised"
@@ -600,29 +685,14 @@
    "beats": [
     {
      "who": "ma",
-     "say": "And here's something lovely your Grandpa told me.",
+     "say": "Your Grandpa told me this verse was once a chant called the Pavamana. The one that purifies.",
      "mood": "warm"
     },
     {
      "who": "ma",
-     "say": "In the Yajur Veda, this prayer was once a chant called the Pavamana.",
-     "mood": "warm"
-    },
-    {
-     "who": "ma",
-     "say": "It means the one that purifies.",
-     "mood": "wonder"
-    },
-    {
-     "who": "ma",
-     "say": "At the start of a big Soma ceremony, while the singers sang...",
+     "say": "In a big Soma ceremony, these three lines were whispered softly as the singing began.",
      "mood": "mystery",
      "sfx": "gong"
-    },
-    {
-     "who": "ma",
-     "say": "the person who asked for the ceremony said these three lines, softly.",
-     "mood": "mystery"
     },
     {
      "who": "baba",
@@ -632,24 +702,14 @@
     },
     {
      "who": "ma",
-     "say": "And the Upanishad explains its own prayer, right after it.",
-     "mood": "warm"
-    },
-    {
-     "who": "ma",
-     "say": "The unreal means death. The real means what never dies.",
-     "mood": "wonder"
-    },
-    {
-     "who": "ma",
-     "say": "Darkness means death. Light means what never dies.",
-     "mood": "wonder"
+     "say": "And right after it, the Upanishad explains its own prayer. The unreal and the darkness mean death. The real and the light mean what never dies.",
+     "tts": "[warm]And right after it, the Upanishad explains its own prayer. [wonder]The unreal and the darkness mean death. The real and the light mean what never dies."
     },
     {
      "who": "ma",
      "say": "So all three lines are one wish. Make me something that lasts.",
      "mood": "warm",
-     "pause": 1.2
+     "pause": 0.8
     }
    ]
   },
@@ -695,34 +755,34 @@
    "beats": [
     {
      "who": "baby",
-     "say": "So it's not actually about fake videos.",
-     "mood": "thinking",
+     "say": "So the Upanishad wrote its own explainer. Like a pinned comment.",
+     "tts": "[surprised]So the Upanishad wrote its own explainer. [tease]Like a pinned comment.",
      "set": {
       "baby": {
-       "expr": "think"
+       "expr": "grin"
       }
      }
     },
     {
-     "who": "baba",
-     "say": "The old meaning is much bigger. But that video was darkness wearing a light costume. It looked real. It wasn't.",
-     "mood": "warm"
+     "who": "ma",
+     "say": "Three thousand years before pinned comments.",
+     "mood": "laugh",
+     "set": {
+      "ma": {
+       "expr": "laugh"
+      }
+     },
+     "pause": 0.6
     },
     {
      "who": "baba",
-     "say": "You didn't just shout fake. You checked. Every check is one small step from the unreal to the real.",
-     "mood": "sure"
+     "say": "The old meaning is much bigger. But that video was darkness wearing a light costume. You stopped, you checked, you traced it. Every check is one step from the unreal to the real.",
+     "tts": "[warm]The old meaning is much bigger. [mystery]But that video was darkness wearing a light costume. [sure]You stopped, you checked, you traced it. [warm]Every check is one step from the unreal to the real."
     },
     {
      "who": "baby",
      "say": "From fake to real.",
      "mood": "wonder"
-    },
-    {
-     "who": "ma",
-     "say": "From fake to real.",
-     "mood": "warm",
-     "pause": 0.8
     },
     {
      "who": "narr",
@@ -767,8 +827,8 @@
    "beats": [
     {
      "who": "narr",
-     "say": "Before she slept, Baby opened THE ACTION MANUAL, and wrote Rule 6.",
-     "mood": "warm",
+     "say": "Before she slept, Baby wrote Rule 6 in THE ACTION MANUAL.",
+     "tts": "[warm]Before she slept, Baby wrote Rule six in the Action Manual.",
      "set": {
       "baby": {
        "prop": "s5e06_manual"
@@ -831,17 +891,50 @@
    ],
    "cast": {
     "baby": {
-     "x": 0.5,
-     "s": 1.15,
+     "x": 0.29,
+     "s": 0.95,
      "expr": "smile",
-     "prop": "s5e06_phone"
+     "prop": "s5e06_manual"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile"
     }
    },
    "beats": [
     {
      "who": "narr",
-     "say": "Her phone buzzed one last time. Rohan. Inter-school quiz next month. A giant trophy. And the Maitra boy's team is in.",
-     "mood": "tease",
+     "say": "Baba's phone buzzed. His office group. Somebody's cousin's neighbour had sent them Baby's post.",
+     "tts": "[neutral]Baba's phone buzzed. [surprised]His office group. [tease]Somebody's cousin's neighbour had sent them Baby's post.",
+     "set": {
+      "baba": {
+       "expr": "laugh",
+       "prop": "s5e06_phone"
+      }
+     },
+     "sfx": "pop"
+    },
+    {
+     "who": "baba",
+     "say": "And look at the top. Forwarded many times.",
+     "mood": "laugh"
+    },
+    {
+     "who": "baby",
+     "say": "Finally. Something real went viral.",
+     "tts": "[surprised]Finally. [proud]Something real went viral.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "pause": 0.8
+    },
+    {
+     "who": "narr",
+     "say": "Then Rohan texted. Inter-school quiz next month. A giant trophy. And the Maitra boy's team is in.",
+     "tts": "[tease]Then Rohan texted. [excited]Inter-school quiz next month. A giant trophy. [mystery]And the Maitra boy's team is in.",
      "set": {
       "baby": {
        "prop": "s5e06_phone"
@@ -910,8 +1003,8 @@
    "kind": "text",
    "kicker": "Explore with Baby",
    "lines": [
+    "SIFT it: Stop. Investigate who posted it. Find better coverage. Trace it to the original.",
     "Be Feluda: check any forwarded photo for date, shadows and one detail that doesn't fit.",
-    "With a grown-up, search with a picture. Where did it first appear?",
     "Next power cut, light a lamp and say the three lines together."
    ],
    "dur": 12
@@ -921,7 +1014,7 @@
    "kicker": "Sources",
    "lines": [
     "Brihadaranyaka Upanishad 1.3.28, the Pavamana chant, and its own explanation (paraphrase). White Yajur Veda, end of the Shatapatha Brahmana.",
-    "Callbacks: The Four Floors of a Veda (S2 Ep 5), Five Layers of Baby (S5 Ep 5)."
+    "SIFT: Mike Caulfield, 2019. \"Forwarded many times\": WhatsApp Help Centre. Callbacks: S2 Ep 5, S5 Ep 5."
    ],
    "dur": 8
   },

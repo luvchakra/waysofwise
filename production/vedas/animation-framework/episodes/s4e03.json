@@ -80,11 +80,6 @@
    },
    "beats": [
     {
-     "who": "narr",
-     "say": "After Durga Puja, Tublu had one favourite week of the year. For one reason only.",
-     "mood": "tease"
-    },
-    {
      "who": "tublu",
      "say": "Sweets. Every flat. Every family. Sweets.",
      "tts": "[excited]Sweets! [sure]Every flat. Every family. [excited]Sweets!",
@@ -93,14 +88,8 @@
     },
     {
      "who": "narr",
-     "say": "The Shanti Apartments rule was simple. Visit every flat, touch the elders' feet, sing one song. Get sweets.",
+     "say": "After Durga Puja, the kids visited every flat, sang one song, and got sweets.",
      "mood": "warm"
-    },
-    {
-     "who": "narr",
-     "say": "Sandesh. Rosogolla. Coconut naru. And sweet yoghurt from the Senguptas, if you were lucky.",
-     "mood": "wonder",
-     "pause": 0.6
     },
     {
      "who": "mishti",
@@ -109,6 +98,37 @@
      "set": {
       "mishti": {
        "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "tublu",
+     "say": "Obviously.",
+     "mood": "sure"
+    },
+    {
+     "who": "narr",
+     "say": "Then Bhulu, the building dog, got up, wagged once, and followed them.",
+     "mood": "tease",
+     "set": {
+      "bhulu": {
+       "x": 0.5,
+       "s": 0.5,
+       "expr": "happy",
+       "y": 1.06,
+       "z": 1,
+       "enter": true
+      }
+     },
+     "sfx": "boing"
+    },
+    {
+     "who": "bonny",
+     "say": "He's in the choir now.",
+     "mood": "laugh",
+     "set": {
+      "bonny": {
+       "expr": "laugh"
       }
      },
      "pause": 0.6
@@ -157,17 +177,24 @@
      "expr": "happy",
      "y": 0.95,
      "z": -2
+    },
+    "bhulu": {
+     "x": 0.5,
+     "s": 0.5,
+     "expr": "happy",
+     "y": 1.06,
+     "z": 1
     }
    },
    "beats": [
     {
      "who": "narr",
-     "say": "At the first flat, they sang it beautifully.",
+     "say": "At the first flat, they sang beautifully. Bhulu sat on the doormat like a very serious conductor.",
      "mood": "warm",
      "sfx": "twinkle"
     },
     {
-     "hold": 3.0,
+     "hold": 2.5,
      "set": {
       "baby": {
        "expr": "sleepy"
@@ -179,8 +206,8 @@
     },
     {
      "who": "narr",
-     "say": "Mrs Ghosh clapped, and gave them four sandesh each.",
-     "mood": "warm",
+     "say": "At the second flat, at the high note, Bhulu joined in.",
+     "mood": "tease",
      "set": {
       "baby": {
        "expr": "happy"
@@ -192,7 +219,30 @@
     },
     {
      "who": "narr",
-     "say": "By the fourth flat, Tublu was singing twice as fast.",
+     "say": "Aroooooo!",
+     "mood": "excited",
+     "set": {
+      "bhulu": {
+       "expr": "laugh"
+      }
+     },
+     "silent": true,
+     "sfx": "boing",
+     "pause": 0.2
+    },
+    {
+     "who": "baby",
+     "say": "He's doing the ad-libs!",
+     "mood": "laugh",
+     "set": {
+      "baby": {
+       "expr": "laugh"
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "By the fourth flat, Tublu was singing twice as fast. By the sixth, it sounded like this.",
      "mood": "tease",
      "set": {
       "tublu": {
@@ -200,12 +250,6 @@
       }
      },
      "sfx": "whoosh"
-    },
-    {
-     "who": "narr",
-     "say": "By the sixth flat, it sounded like this.",
-     "mood": "tease",
-     "pause": 0.3
     },
     {
      "who": "tublu",
@@ -280,7 +324,7 @@
        "expr": "smug"
       }
      },
-     "pause": 1.0
+     "pause": 0.8
     }
    ]
   },
@@ -326,51 +370,200 @@
      "expr": "happy",
      "y": 0.97,
      "z": -2
+    },
+    "bhulu": {
+     "x": 0.55,
+     "s": 0.55,
+     "expr": "neutral",
+     "y": 1.05,
+     "z": 1
     }
    },
    "beats": [
     {
      "who": "narr",
-     "say": "Baba was waiting at the top of the stairs. The tiffin boxes were full. The song was destroyed.",
+     "say": "On the stairs, Tublu dropped a sandesh. Bhulu ate it in one gulp.",
      "mood": "tease",
+     "sfx": "pop"
+    },
+    {
+     "who": "tublu",
+     "say": "My sandesh!",
+     "tts": "[wail]My sandesh!",
+     "set": {
+      "tublu": {
+       "expr": "wail"
+      },
+      "bhulu": {
+       "expr": "happy"
+      }
+     },
+     "hop": true
+    },
+    {
+     "who": "baba",
+     "say": "Tublu. FREEZE.",
+     "tts": "[sure]Tublu. [angry]Freeze.",
      "set": {
       "baba": {
        "x": 0.8,
        "s": 0.95,
        "expr": "smile",
        "enter": true
+      },
+      "tublu": {
+       "expr": "shock"
+      }
+     },
+     "sfx": "sting"
+    },
+    {
+     "who": "narr",
+     "say": "Tublu froze, one leg in the air. Bhulu gave a very small, very low grumble.",
+     "mood": "whisper",
+     "set": {
+      "bhulu": {
+       "expr": "neutral"
       }
      }
     },
     {
      "who": "baba",
-     "say": "How did it go?",
-     "mood": "warm"
+     "say": "Slowly. Hands back. Step away.",
+     "mood": "whisper"
     },
     {
      "who": "tublu",
-     "say": "Amazing.",
-     "tts": "[laugh]Amazing.",
+     "say": "He grumbled at me. Our Bhulu!",
+     "mood": "upset",
      "set": {
       "tublu": {
-       "expr": "laugh"
-      }
-     }
-    },
-    {
-     "who": "mishti",
-     "say": "Mr Dutta said we sounded like a train announcement.",
-     "mood": "small",
-     "set": {
-      "mishti": {
        "expr": "sad"
       }
      }
     },
     {
      "who": "baba",
-     "say": "There's a story about this in the Upanishads. About singing just for food. And it's really funny.",
-     "tts": "[tease]There's a story about this in the Upanishads. [warm]About singing just for food. [laugh]And it's really funny."
+     "say": "Because you went for his food. Even a friendly dog can snap when it's eating, sleeping, or has puppies. Never touch a dog then. And never take food from its mouth.",
+     "mood": "sure"
+    },
+    {
+     "who": "baby",
+     "say": "And if it's a dog we don't know?",
+     "mood": "curious",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Don't run. Don't scream. Be a tree. Feet together. Fists under your chin. Elbows in. Trees are boring. The dog sniffs, and goes away.",
+     "mood": "warm",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "Four children became trees on the landing. Bhulu sniffed each one, found them extremely boring, and lay down.",
+     "mood": "laugh",
+     "set": {
+      "baby": {
+       "expr": "sleepy"
+      },
+      "tublu": {
+       "expr": "sleepy"
+      },
+      "mishti": {
+       "expr": "sleepy"
+      },
+      "bonny": {
+       "expr": "sleepy"
+      },
+      "bhulu": {
+       "expr": "sleepy"
+      }
+     },
+     "sfx": "boing",
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "bg": "stairs",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.2,
+     "s": 0.75,
+     "expr": "think",
+     "y": 0.9
+    },
+    "bonny": {
+     "x": 0.4,
+     "s": 0.68,
+     "expr": "happy",
+     "y": 0.95,
+     "z": -1
+    },
+    "baba": {
+     "x": 0.82,
+     "s": 0.95,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "ma",
+     "say": "And if a dog ever bites or scratches you, don't hide it. Wash it with soap and running water for fifteen whole minutes. Then tell a grown-up.",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "x": 0.6,
+       "s": 0.92,
+       "expr": "smile",
+       "y": 0.88,
+       "z": -1,
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "A doctor decides that same day if you need injections, because of rabies. Your Grandpa was very strict about that.",
+     "mood": "sure"
+    },
+    {
+     "who": "bonny",
+     "say": "Fifteen minutes is a long time.",
+     "mood": "whine"
+    },
+    {
+     "who": "ma",
+     "say": "About five times through your autumn song. Sung slowly.",
+     "mood": "tease",
+     "set": {
+      "ma": {
+       "expr": "smile"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "There's a story about dogs singing for food. In the Chandogya Upanishad, part of the Sama Veda. And it's really funny.",
+     "mood": "tease"
     },
     {
      "who": "bonny",
@@ -383,12 +576,6 @@
      }
     },
     {
-     "who": "baba",
-     "say": "This bit is. It's in the Chandogya Upanishad, part of the Sama Veda. The singing Veda. So of course, its joke is about singing.",
-     "mood": "warm",
-     "pause": 0.6
-    },
-    {
      "who": "baby",
      "say": "Go.",
      "mood": "excited",
@@ -396,7 +583,8 @@
       "baby": {
        "expr": "grin"
       }
-     }
+     },
+     "pause": 0.4
     }
    ]
   },
@@ -418,12 +606,7 @@
    "beats": [
     {
      "who": "baba",
-     "say": "There was a student called Baka Dalbhya. One morning, he went to the edge of a village to study his chants.",
-     "mood": "mystery"
-    },
-    {
-     "who": "baba",
-     "say": "And while he was sitting there, a white dog appeared.",
+     "say": "There was a student called Baka Dalbhya. One morning, at the edge of a village, a white dog appeared.",
      "mood": "mystery",
      "sfx": "twinkle"
     },
@@ -434,14 +617,9 @@
     },
     {
      "who": "baba",
-     "say": "Then some hungry dogs came to the white dog. Sir, please sing for us, so we can get food.",
-     "mood": "tease"
-    },
-    {
-     "who": "baba",
-     "say": "The white dog said: come back here tomorrow morning.",
-     "mood": "mystery",
-     "pause": 0.8
+     "say": "Some hungry dogs came to the white dog. Sir, please sing for us, so we can get food. The white dog said: come back tomorrow morning.",
+     "mood": "tease",
+     "pause": 0.6
     }
    ]
   },
@@ -463,25 +641,20 @@
    "beats": [
     {
      "who": "baba",
-     "say": "Next morning, the student came back to watch. The dogs lined up, each one holding the tail of the dog in front in its mouth.",
-     "mood": "wonder"
-    },
-    {
-     "who": "baba",
-     "say": "And they marched in a circle, exactly like the priests who walked around the fire singing the Sama Veda at the big ceremonies.",
-     "mood": "tease",
+     "say": "Next morning, the dogs lined up, each holding the tail of the dog in front in its mouth, and marched in a circle, like priests walking round the fire singing the Sama Veda.",
+     "mood": "wonder",
      "sfx": "boing"
     },
     {
-     "who": "mishti",
-     "say": "Dogs doing a priest parade!",
-     "tts": "[laugh]Dogs doing a priest parade!"
+     "who": "baby",
+     "say": "The Vedas had a conga line!",
+     "tts": "[laugh]The Vedas had a conga line!"
     },
     {
      "who": "baba",
-     "say": "Then they sat down, and began the chant with a long hum, like the Sama singers. And this is what they sang.",
+     "say": "Then they sat, and began the chant with a long hum. And this is what they sang.",
      "mood": "mystery",
-     "pause": 0.6
+     "pause": 0.4
     },
     {
      "who": "baba",
@@ -493,7 +666,7 @@
      "who": "baba",
      "say": "O Lord of food, bring food here! Bring it! Bring it! Om!",
      "tts": "[proud]O Lord of food, bring food here! [excited]Bring it! Bring it! [mystery]Om!",
-     "pause": 1.0
+     "pause": 0.8
     }
    ]
   },
@@ -540,34 +713,32 @@
      "y": 0.97,
      "z": -2
     },
+    "ma": {
+     "x": 0.74,
+     "s": 0.9,
+     "expr": "smile",
+     "y": 0.88,
+     "z": -2
+    },
     "baba": {
-     "x": 0.8,
+     "x": 0.86,
      "s": 0.95,
      "expr": "laugh"
+    },
+    "bhulu": {
+     "x": 0.55,
+     "s": 0.55,
+     "expr": "sleepy",
+     "y": 1.05,
+     "z": 1
     }
    },
    "beats": [
     {
-     "who": "narr",
-     "say": "The kids were rolling on the stairs.",
-     "mood": "laugh",
-     "sfx": "boing",
-     "set": {
-      "baby": {
-       "expr": "laugh"
-      },
-      "mishti": {
-       "expr": "laugh"
-      },
-      "bonny": {
-       "expr": "laugh"
-      }
-     }
-    },
-    {
      "who": "bonny",
      "say": "That's Tublu! That's literally Tublu!",
-     "tts": "[laugh]That's Tublu! That's literally Tublu!"
+     "tts": "[laugh]That's Tublu! That's literally Tublu!",
+     "sfx": "boing"
     },
     {
      "who": "tublu",
@@ -580,15 +751,9 @@
      }
     },
     {
-     "who": "narr",
-     "say": "He said it with great dignity, still holding his tiffin box.",
-     "mood": "tease",
-     "pause": 0.8
-    },
-    {
      "who": "baby",
-     "say": "But wait. Why is that in a holy book? It's a joke.",
-     "tts": "[thinking]But wait. [curious]Why is that in a holy book? It's a joke.",
+     "say": "But why is that in a holy book? It's a joke.",
+     "tts": "[thinking]But why is that in a holy book? [curious]It's a joke.",
      "set": {
       "baby": {
        "expr": "think"
@@ -597,72 +762,13 @@
     },
     {
      "who": "baba",
-     "say": "Scholars still argue about that. Some say it's a joke about priests who sang only for fees and food. Others find a deeper meaning, about food and life. The Upanishad doesn't explain. It just moves on.",
-     "mood": "warm",
-     "set": {
-      "baba": {
-       "expr": "smile"
-      }
-     },
-     "pause": 0.6
-    }
-   ]
-  },
-  {
-   "bg": "stairs",
-   "music": "mystic",
-   "cam": [
-    [
-     1.0,
-     0.5,
-     0.5
-    ],
-    [
-     1.05,
-     0.5,
-     0.52
-    ]
-   ],
-   "cast": {
-    "baby": {
-     "x": 0.2,
-     "s": 0.75,
-     "expr": "think",
-     "y": 0.9
-    },
-    "mishti": {
-     "x": 0.42,
-     "s": 0.7,
-     "expr": "smile",
-     "y": 0.93
-    },
-    "baba": {
-     "x": 0.8,
-     "s": 0.95,
-     "expr": "smile"
-    }
-   },
-   "beats": [
-    {
-     "who": "ma",
-     "say": "I think it's both. But your Grandpa always said the dogs are a mirror.",
-     "mood": "warm",
-     "set": {
-      "ma": {
-       "x": 0.6,
-       "s": 0.92,
-       "expr": "smile",
-       "y": 0.88,
-       "z": -1,
-       "enter": true
-      }
-     },
-     "sfx": "pop"
+     "say": "Scholars still argue. Some say it's a joke about priests who sang only for fees. Others find a deeper meaning.",
+     "mood": "warm"
     },
     {
      "who": "ma",
-     "say": "Look at the dogs. The march, the hum, the Om. Perfect form. But all they thought about was the food.",
-     "mood": "tease"
+     "say": "Your Grandpa said the dogs are a mirror. The march, the hum, the Om. Perfect form. But all they thought about was the food.",
+     "mood": "warm"
     },
     {
      "who": "mishti",
@@ -676,27 +782,7 @@
     },
     {
      "who": "ma",
-     "say": "Exactly. The Sama Veda is the Veda of song. A song sung without heart, just to get something, is like...",
-     "mood": "warm"
-    },
-    {
-     "who": "baby",
-     "say": "Dogs doing a priest parade.",
-     "mood": "tease",
-     "set": {
-      "baby": {
-       "expr": "smug"
-      }
-     }
-    },
-    {
-     "who": "ma",
-     "say": "It's not wrong to want sweets. Hungry is honest. But if you only sing for the reward, you lose the best part.",
-     "mood": "warm"
-    },
-    {
-     "who": "ma",
-     "say": "Remember what Krishna says in the Gita? Among the Vedas, I am the Sama Veda. The song itself is the treasure.",
+     "say": "Hungry is honest. But if you only sing for the reward, you lose the best part. Among the Vedas, Krishna says, I am the Sama Veda. The song itself is the treasure.",
      "mood": "mystery",
      "set": {
       "ma": {
@@ -704,7 +790,7 @@
       }
      },
      "sfx": "twinkle",
-     "pause": 1.0
+     "pause": 0.8
     }
    ]
   },
@@ -750,17 +836,19 @@
      "expr": "happy",
      "y": 0.95,
      "z": -2
+    },
+    "bhulu": {
+     "x": 0.55,
+     "s": 0.5,
+     "expr": "neutral",
+     "y": 1.06,
+     "z": 1
     }
    },
    "beats": [
     {
-     "who": "narr",
-     "say": "There were still four flats left on the top floor.",
-     "mood": "neutral"
-    },
-    {
      "who": "mishti",
-     "say": "Slow. Like Shuktara-di taught us. Like we mean it.",
+     "say": "Slow. Like we mean it.",
      "mood": "sure",
      "set": {
       "mishti": {
@@ -770,7 +858,7 @@
     },
     {
      "who": "narr",
-     "say": "They sang it slowly. Every word. Bonny even closed her eyes at the high note.",
+     "say": "They sang every word. Even Bhulu kept it to a polite hum.",
      "mood": "wonder",
      "set": {
       "bonny": {
@@ -788,7 +876,7 @@
      }
     },
     {
-     "hold": 3.5
+     "hold": 3.0
     },
     {
      "who": "narr",
@@ -822,21 +910,24 @@
     },
     {
      "who": "narr",
-     "say": "She came back with a whole plate of homemade coconut naru, still warm.",
+     "say": "She brought warm coconut naru for the kids. And for Bhulu, a plain roti. People sweets are not dog food.",
      "mood": "warm",
      "set": {
       "s4e03_dida": {
        "prop": "s4e03_naru",
        "expr": "smile"
+      },
+      "bhulu": {
+       "expr": "happy"
       }
      },
      "sfx": "twinkle",
-     "pause": 1.0
+     "pause": 0.8
     }
    ]
   },
   {
-   "bg": "stairs",
+   "bg": "s4e03_door",
    "music": "fun",
    "cam": [
     [
@@ -851,23 +942,46 @@
     ]
    ],
    "cast": {
-    "baby": {
-     "x": 0.29,
-     "s": 0.9,
-     "expr": "happy"
-    },
     "tublu": {
-     "x": 0.71,
-     "s": 0.9,
+     "x": 0.2,
+     "s": 0.7,
      "expr": "think",
-     "prop": "s4e03_tiffin"
+     "prop": "s4e03_tiffin",
+     "y": 0.92
+    },
+    "baby": {
+     "x": 0.42,
+     "s": 0.68,
+     "expr": "happy",
+     "y": 0.93
+    },
+    "bhulu": {
+     "x": 0.3,
+     "s": 0.5,
+     "expr": "happy",
+     "y": 1.06,
+     "z": 1
     }
    },
    "beats": [
     {
      "who": "narr",
-     "say": "Walking back down, Tublu was quiet for a long time.",
+     "say": "On the way down, they sang it once more outside Mr Dutta's door. Slowly. Just because.",
      "mood": "warm"
+    },
+    {
+     "who": "dutta",
+     "say": "Now THAT was a song.",
+     "tts": "[surprised]Now that [proud]was a song.",
+     "set": {
+      "dutta": {
+       "x": 0.76,
+       "s": 0.95,
+       "expr": "smile",
+       "enter": true
+      }
+     },
+     "sfx": "twinkle"
     },
     {
      "who": "tublu",
@@ -892,9 +1006,20 @@
       "tublu": {
        "expr": "smug"
       }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "Aroooo-m.",
+     "mood": "laugh",
+     "set": {
+      "bhulu": {
+       "expr": "laugh"
+      }
      },
+     "silent": true,
      "sfx": "boing",
-     "pause": 1.2
+     "pause": 0.2
     }
    ]
   }
@@ -935,11 +1060,20 @@
   },
   {
    "kind": "text",
+   "kicker": "Three dog rules",
+   "lines": [
+    "1. Never touch a dog that's eating, sleeping or with puppies. Never take food from its mouth.",
+    "2. A strange dog comes? Don't run. Be a tree. 3. Bite or scratch? Soap and running water, 15 minutes, tell a grown-up today."
+   ],
+   "dur": 14
+  },
+  {
+   "kind": "text",
    "kicker": "Explore with Baby",
    "lines": [
     "Sing a song you always rush (like Happy Birthday) slowly, thinking about every word.",
-    "Sing for an older person in your family or building. Ask if it reminds them of anything.",
-    "Find a funny story that's really making a serious point."
+    "Practise being a tree with a grown-up, and say the three dog rules out loud.",
+    "Sing for an older person in your family or building. Ask if it reminds them of anything."
    ],
    "dur": 12
   },
@@ -948,7 +1082,7 @@
    "kicker": "Sources",
    "lines": [
     "Chandogya Upanishad 1.12.1-5 (Sama Veda). The numbers in the Sanskrit mark long, sung vowels. Gita 10.22.",
-    "Callbacks: Sarama (S3 Ep 1), the Upanishad floor (S2 Ep 5), Where Music Was Born (S4 Ep 2)."
+    "Dog safety: Children's Hospital of Philadelphia; WHO, Animal bites. Callbacks: Sarama (S3 Ep 1), Where Music Was Born (S4 Ep 2)."
    ],
    "dur": 8
   },

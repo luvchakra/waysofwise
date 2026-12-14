@@ -8,15 +8,17 @@ Every episode keeps the series format: an everyday Kolkata adventure, one real t
 | Season | Theme | Episodes | Status |
 |---|---|---|---|
 | 1 | Rig Veda: The Big Questions | 10 | Done |
-| 2 | The Origin Files (where scriptures come from, how they are built) | 8 | Planned |
-| 3 | Rig Veda: Legends and Rebels | 8 | Planned |
-| 4 | Sama Veda: The Song Book | 7 | Planned |
-| 5 | Yajur Veda: The Action Manual | 9 | Planned |
-| 6 | Atharva Veda: Everyday Magic | 8 | Planned |
-| 7 | The Upanishads: The Big Talk | 12 | Planned |
-| 8 | The Puranas: Story Universe | 14 | Planned |
-| 9 | The Epics: Ramayana and Mahabharata | 12 | Planned |
-| 10 | The Bhagavad Gita: Baby's Life Coach | 8 | Planned |
+| 2 | The Origin Files (where scriptures come from, how they are built) | 8 | Stories written |
+| 3 | Rig Veda: Legends and Rebels | 8 | Stories written; publishing on the site |
+| 4 | Sama Veda: The Song Book | 7 | Stories and scripts rewritten 2026-12-14; renders next |
+| 5 | Yajur Veda: The Action Manual | 9 | Stories and scripts rewritten 2026-12-14 |
+| 6 | Atharva Veda: Everyday Magic | 8 | Eps 1-6 stories and scripts rewritten, Eps 7-8 stories written, 2026-12-14 |
+| 7 | The Upanishads: The Big Talk | 12 | Stories written 2026-12-14 |
+| 8 | The Puranas: Story Universe | 14 | Stories written 2026-12-14 |
+| 9 | The Epics: Ramayana and Mahabharata | 12 | Stories written 2026-12-14 |
+| 10 | The Bhagavad Gita: Baby's Life Coach | 8 | Stories written 2026-12-14 |
+
+Writing notes (2026-12-14): from Season 4 on, every story carries more humour (at least four laughs of different kinds, with a payoff) and one **Real-life useful bit** (a true, checkable, kid-sized fact or how-to, with its source in the story header). Season arcs, per-episode outlines and the rules are in `s6s10-writing/outlines-s6e7-s10.md`; the S4-S6 rewrite rules are in `s6s10-writing/rewrite-rules-s4-s6.md`. Scripts (`animation-framework/episodes/build/`) exist for S3-S6; S6E7 onward have stories only.
 
 Why this order: Season 1 ended with Thakurda's treasure hunt, so Season 2 picks it up with the "where did all this come from" mystery. Then each Veda gets its own season, with its own Upanishads introduced inside it. Season 7 gathers the big Upanishad ideas. The Puranas and epics come after, because they retell Vedic ideas as stories (a nice "callback" for viewers).
 
@@ -77,13 +79,14 @@ Structure: 20 kandas, about 730 hymns and about 6,000 verses (Shaunaka recension
 4. **The Plant Doctors** — hymns to healing herbs. AV 8.7. Baby starts a tulsi/neem garden.
 5. **What Is Time?** — Kala as the horse with seven reins. AV 19.53–54.
 6. **Truth Alone Wins** — "satyameva jayate", on India's emblem. Mundaka Upanishad 3.1.6.
-7. **Two Birds, One Tree** — one eats, one watches. Mundaka 3.1.1 (also RV 1.164.20).
-8. **Om in Four Levels** — waking, dream, deep sleep and the fourth; the shortest major Upanishad (12 verses). Mandukya Upanishad. Bonus: six students, six questions, Prashna Upanishad 1.1.
+7. **Two Birds, One Tree** — one eats, one watches. Mundaka 3.1.1–2 (also RV 1.164.20). Dawn bird count at Rabindra Sarobar.
+8. **Om in Four Levels** — waking, dream, deep sleep and the fourth (verse 7); the shortest major Upanishad (12 verses). Mandukya Upanishad. Baby's family sleep study. (Prashna's six students moved to S7E12.)
 
 ## Season 7: The Upanishads — The Big Talk
+Arc (September to December): Baby's rooftop podcast "Sit Down Near" (Upanishad = sit down near), Bhulu as studio audience, an interruption every episode, the Big Talk question on the whiteboard.
 The 10 "principal" Upanishads commented on by Shankara: Isha, Kena, Katha, Prashna, Mundaka, Mandukya, Taittiriya, Aitareya, Chandogya, Brihadaranyaka; plus Shvetashvatara, Kaushitaki, Maitri. Each belongs to a Veda.
-1. **108 and Counting** — what "Upanishad" means (sit down near), how many, which Veda owns which. Muktika Upanishad lists 108.
-2. **Four Power Sentences** — one Mahavakya from each Veda: prajñānaṃ brahma (Aitareya 3.3, Rig), ahaṃ brahmāsmi (BU 1.4.10, Yajur), tat tvam asi (CU 6.8.7, Sama), ayam ātmā brahma (Mandukya 2, Atharva).
+1. **108 and Counting** — what "Upanishad" means (sit down near), how many, which Veda owns which. Muktika Upanishad 1.26–39 lists 108. Teachers' Day, Dr Radhakrishnan.
+2. **Four Power Sentences** — one Mahavakya from each Veda: prajñānaṃ brahma (Aitareya 3.1.3, also numbered 3.3 or 5.3; Rig), ahaṃ brahmāsmi (BU 1.4.10, Yajur), tat tvam asi (CU 6.8.7, Sama), ayam ātmā brahma (Mandukya 2, Atharva).
 3. **Who Made the Maker?** — creation story. Aitareya Upanishad 1.1–1.3.
 4. **The Full Cup** — "pūrṇam adaḥ pūrṇam idam". Isha invocation / BU 5.1.1. Math class on infinity.
 5. **Can Money Buy Forever?** — Maitreyi. BU 2.4.
@@ -91,11 +94,12 @@ The 10 "principal" Upanishads commented on by Shankara: Isha, Kena, Katha, Prash
 7. **Mirror, Mirror** — Indra and Virochana. CU 8.7–12.
 8. **Two Kinds of Knowledge** — higher and lower. Mundaka 1.1.4–5.
 9. **Study Buddies** — "saha nāvavatu" shanti mantra (Taittiriya 2.1 / Katha).
-10. **The Sleep Experiment** — deep sleep and the self. Mandukya 5; BU 4.3.
-11. **One God, Many Spiders' Webs** — spider and web image. Mundaka 1.1.7; Shvetashvatara 6.10.
+10. **What Lights You Up?** — a power cut; Janaka asks what light a person has: sun, moon, fire, speech, then the self. BU 4.3.2–6, 4.3.10. (Replaces "The Sleep Experiment", which S6E8 now covers.)
+11. **The Spider's Web** — spider and web image. Mundaka 1.1.7; Shvetashvatara 6.10.
 12. **Ask Anything** — Prashna Upanishad's six questions, Q&A finale with all the building kids.
 
 ## Season 8: The Puranas — Story Universe
+Arc (January Book Fair to after Durga Puja): Baby's "Purana Story Universe" wall board with red wool; Rohan's "but is it canon?"; Mr Dutta's numbered special-effects ideas. Holika is later/folk tradition, not in the Bhagavata. The ketaki-flower lie is in the Shiva Purana, not Linga Purana 1.17. Five marks verse: Matsya Purana 53.65 (also Vishnu Purana 3.6.24).
 Structure: 18 Mahapuranas (Brahma, Padma, Vishnu, Shiva/Vayu, Bhagavata, Narada, Markandeya, Agni, Bhavishya, Brahmavaivarta, Linga, Varaha, Skanda, Vamana, Kurma, Matsya, Garuda, Brahmanda) plus many Upapuranas. Classic definition: five marks (pancha-lakshana) — creation, re-creation, genealogies, Manu-ages, dynasties. Bhagavata = 12 skandhas, about 18,000 verses; Vishnu Purana = 6 amshas.
 1. **Eighteen Books, Five Ingredients** — the Purana recipe (pancha-lakshana) and why the stories took shape over centuries.
 2. **The Kid Who Became a Star** — Dhruva. Bhagavata 4.8–12 / Vishnu Purana 1.11–12. Pole Star spotting from the terrace.
@@ -105,8 +109,8 @@ Structure: 18 Mahapuranas (Brahma, Padma, Vishnu, Shiva/Vayu, Bhagavata, Narada,
 6. **Three Small Steps** — Vamana and Bali. Bhagavata 8.18–22 (callback to RV 1.154).
 7. **The Fish Avatar Upgrade** — Matsya. Bhagavata 8.24 (callback to Shatapatha 1.8.1).
 8. **The River From the Sky** — Bhagiratha brings Ganga; ends at Ganga Sagar, Bengal. Bhagavata 9.9 (also Ramayana 1.38–44).
-9. **The Universe in a Mouth** — baby Krishna eats mud. Bhagavata 10.8.32–45.
-10. **Umbrella Mountain** — Govardhan. Bhagavata 10.24–25. Bonus: Kaliya, 10.16; Sudama's rice, 10.80–81.
+9. **Umbrella Mountain** — Govardhan, in the July monsoon. Bhagavata 10.24–25. Bonus: Kaliya, 10.16; Sudama's rice, 10.80–81.
+10. **The Universe in a Mouth** — baby Krishna eats mud; Janmashtami. Bhagavata 10.8.32–45.
 11. **The Race Around the World** — Ganesha circles his parents, Kartikeya circles the earth. Shiva Purana, Rudra Samhita, Kumara Khanda 19–20 (Ganesha's birth 13, elephant head 16–17).
 12. **The Endless Pillar of Fire** — Brahma and Vishnu search for the top and bottom of Shiva's linga. Linga Purana 1.17; Shiva Purana Vidyeshvara Samhita.
 13. **Durga Puja Origin Story** — Devi Mahatmya (Markandeya Purana ch. 81–93, 13 chapters, 700 verses), Mahishasura in DM ch. 2–4. Mahalaya radio morning at home.
@@ -114,6 +118,7 @@ Structure: 18 Mahapuranas (Brahma, Padma, Vishnu, Shiva/Vayu, Bhagavata, Narada,
 Bonus: Daksha's yajna and Sati, Bhagavata 4.2–7 (Kalighat link, by tradition); Satyanarayan Katha (attributed to Skanda Purana, Reva Khanda).
 
 ## Season 9: The Epics — Ramayana and Mahabharata (Itihasa)
+Arc (November to February): the building's winter drama club, "The Ramayana in Twenty Minutes" (Eps 1-6) then "The Mahabharata in Twenty Minutes" (Eps 7-12); Mr Dutta's collapsing props; Grandpa's Krittivasi Ramayan and Kashiram Das. Notes from checking: in the critical edition Arjuna sees the bird's head (1.123.64), "only the eye" is the popular retelling; the Yaksha's "greatest wonder" answer is in the vulgate (Ganguli), not the critical text; the hundred-sons trap in Savitri is explicit only in the vulgate.
 Structure: Ramayana = 7 kandas, about 24,000 shlokas (Valmiki). Mahabharata = 18 parvas, about 100,000 shlokas (Vyasa); BORI Pune critical edition 1919–1966. Bengali angle: Krittivasi Ramayan (Krittibas Ojha, 15th c.) and Kashiram Das's Mahabharata.
 1. **The First Poem Ever** — Valmiki sees a hunter kill a bird; grief becomes the first shloka "mā niṣāda". Ramayana 1.2.15.
 2. **The Golden Deer Scam** — clickbait, ancient edition. Ramayana 3.42–44.
@@ -130,14 +135,15 @@ Structure: Ramayana = 7 kandas, about 24,000 shlokas (Valmiki). Mahabharata = 18
 (Mahabharata numbers follow the BORI critical edition.)
 
 ## Season 10: The Bhagavad Gita — Baby's Life Coach
+Arc (February to April): annual exams and the inter-school quiz final; Baba's old scooter "the chariot" never starts on the first kick, until the finale. Oppenheimer's "Now I am become Death" (Gita 11.32) is from a 1965 NBC programme; the "thousand suns" link (11.12) comes from Jungk's book title.
 Structure: 18 chapters, 700 verses, inside Mahabharata Bhishma Parva (6.23–40, critical edition).
-1. **Freeze Before the Match** — Arjuna's panic. Gita 1.28–47, 2.7.
+1. **Freeze Before the Match** — Arjuna's panic. Gita 1.29–30 (1.28–29 in some numberings), 1.47, 2.7.
 2. **Hot and Cold** — feelings come and go. Gita 2.14.
 3. **Do the Work, Drop the Score** — Gita 2.47 (exam results day).
 4. **Be Your Own Best Friend** — Gita 6.5.
 5. **Taming the Monkey Mind** — practice and letting go. Gita 6.34–35.
 6. **Everyone Copies the Leader** — Gita 3.21 (Baby as class monitor).
-7. **The Giant Form** — Vishvarupa. Gita 11.
+7. **The Giant Form** — Vishvarupa, at the Birla Planetarium. Gita 11.8, 11.12, 11.32.
 8. **Think It Over, Then You Choose** — "vimṛśyaitad aśeṣeṇa yathecchasi tathā kuru". Gita 18.63. Series finale: Baba hands Baby the decision, true to their mutual-respect vibe.
 
 ---

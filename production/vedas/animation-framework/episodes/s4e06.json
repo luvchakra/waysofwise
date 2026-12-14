@@ -74,8 +74,8 @@
     },
     {
      "who": "baby",
-     "say": "Actually, Baba, toast doesn't go brown because it's burning. It's the Maillard reaction. Proteins and sugars.",
-     "tts": "[sure]Actually, Baba, toast doesn't go brown because it's burning. [proud]It's the my-yard reaction. Proteins and sugars.",
+     "say": "Actually, Baba, toast doesn't go brown because it's burning. It's the Maillard reaction.",
+     "tts": "[sure]Actually, Baba, toast doesn't go brown because it's burning. [proud]It's the my-yard reaction.",
      "set": {
       "baby": {
        "expr": "smug"
@@ -183,13 +183,13 @@
       "bhulu": null
      },
      "sfx": "whoosh",
-     "pause": 0.8
+     "pause": 0.6
     }
    ]
   },
   {
    "bg": "kitchen",
-   "music": "mystic",
+   "music": "fun",
    "cam": [
     [
      1.0,
@@ -203,13 +203,20 @@
     ]
    ],
    "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 0.82,
+     "expr": "smug",
+     "y": 0.92,
+     "z": -1
+    },
     "baba": {
-     "x": 0.29,
+     "x": 0.27,
      "s": 1.0,
      "expr": "smile"
     },
     "ma": {
-     "x": 0.73,
+     "x": 0.75,
      "s": 0.98,
      "expr": "smile",
      "flip": true
@@ -218,8 +225,31 @@
    "beats": [
     {
      "who": "narr",
-     "say": "That night, Baba and Ma looked at each other across the dining table.",
-     "mood": "mystery"
+     "say": "And on the fridge, Baba stuck up a sign. Actually Count. Baby: twenty-three.",
+     "mood": "tease",
+     "sfx": "pop"
+    },
+    {
+     "who": "baby",
+     "say": "That's not scientific. Actually...",
+     "mood": "sure",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "Twenty-four.",
+     "mood": "laugh",
+     "sfx": "boing",
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     },
+     "pause": 0.6
     },
     {
      "who": "baba",
@@ -241,7 +271,7 @@
        "expr": "grin"
       }
      },
-     "pause": 1.2
+     "pause": 1.0
     }
    ]
   },
@@ -277,7 +307,7 @@
    "beats": [
     {
      "who": "ma",
-     "say": "An experiment, for a scientist. Stir a spoon of salt into this water and leave it overnight. Don't touch it till tomorrow.",
+     "say": "An experiment, for a scientist. Stir a spoon of salt into this water and leave it overnight.",
      "mood": "tease",
      "set": {
       "ma": {
@@ -339,18 +369,13 @@
    "beats": [
     {
      "who": "narr",
-     "say": "That evening, Baba sat on the roof under the giant banyan that grew out of the old house next door. He held up something small and red.",
+     "say": "That evening, under the giant banyan next door, Baba held up a small red fruit.",
      "mood": "warm"
     },
     {
      "who": "baba",
-     "say": "Baby. Break this open.",
-     "mood": "sure"
-    },
-    {
-     "who": "narr",
-     "say": "It was a banyan fruit, the size of a marble. Inside were dozens of tiny seeds, like grains of sand.",
-     "mood": "wonder",
+     "say": "Break this open. Now break one seed. What do you see?",
+     "mood": "curious",
      "set": {
       "baby": {
        "prop": "s4e06_split",
@@ -360,13 +385,8 @@
      "sfx": "pop"
     },
     {
-     "who": "baba",
-     "say": "Now break one seed. What do you see?",
-     "mood": "curious"
-    },
-    {
      "who": "baby",
-     "say": "Nothing. It's just... gone. There's nothing in it.",
+     "say": "Nothing. There's nothing in it.",
      "mood": "small",
      "set": {
       "baby": {
@@ -385,7 +405,24 @@
       }
      },
      "sfx": "gong",
-     "pause": 1.4
+     "pause": 1.0
+    },
+    {
+     "who": "baby",
+     "say": "Okay, that's actually... wait. That doesn't count.",
+     "tts": "[surprised]Okay, that's actually... [sure]wait. That doesn't count."
+    },
+    {
+     "who": "baba",
+     "say": "It counts. Twenty-five.",
+     "mood": "tease",
+     "set": {
+      "baba": {
+       "expr": "smug"
+      }
+     },
+     "sfx": "boing",
+     "pause": 0.8
     }
    ]
   },
@@ -425,7 +462,7 @@
     },
     {
      "who": "baba",
-     "say": "Shvetaketu studied the Vedas for twelve years. He came home at twenty-four, very, very proud. He thought he knew everything.",
+     "say": "Shvetaketu studied the Vedas for twelve years. He came home at twenty-four, very, very pleased with himself.",
      "mood": "tease",
      "set": {
       "s4e06_shveta": {
@@ -434,37 +471,48 @@
      }
     },
     {
+     "who": "baba",
+     "say": "The Upanishad even has a special word for him. Someone who thinks he's a great scholar.",
+     "mood": "tease"
+    },
+    {
      "who": "baby",
-     "say": "Okay. I get it.",
-     "tts": "[disappointed]Okay... [small]I get it."
+     "say": "There's a word for that? From three thousand years ago?",
+     "mood": "surprised",
+     "pause": 0.6
     },
     {
      "who": "baba",
-     "say": "So his father asked: did you learn the thing by which the unheard becomes heard, and the unknown becomes known? And Shvetaketu said: what is that, sir?",
+     "say": "His father asked: did you learn the thing by which the unknown becomes known? And Shvetaketu said: what is that, sir?",
      "mood": "mystery",
      "set": {
       "s4e06_shveta": {
        "expr": "confused"
       }
-     },
-     "pause": 0.8
-    },
-    {
-     "who": "baba",
-     "say": "So the father taught him with experiments. Bring me a banyan fruit. Break it. Break a seed. What do you see? Nothing at all, sir.",
-     "mood": "warm",
-     "set": {
-      "s4e06_uddalaka": {
-       "expr": "smile"
-      }
      }
     },
     {
      "who": "baba",
-     "say": "And he said: My dear, from this finest essence that you cannot see, this great banyan stands.",
+     "say": "So the father said: break a seed. What do you see? Nothing at all, sir. My dear, from this finest essence you cannot see, this great banyan stands.",
      "mood": "wonder",
-     "sfx": "gong",
-     "pause": 1.4
+     "set": {
+      "s4e06_uddalaka": {
+       "expr": "smile"
+      }
+     },
+     "sfx": "gong"
+    },
+    {
+     "who": "baba",
+     "say": "And Shvetaketu said: explain it to me more, sir. So his father did. Again and again.",
+     "mood": "warm",
+     "pause": 0.6
+    },
+    {
+     "who": "baby",
+     "say": "He wanted one more episode. Respect.",
+     "mood": "laugh",
+     "pause": 1.0
     }
    ]
   },
@@ -487,8 +535,7 @@
     "baby": {
      "x": 0.29,
      "s": 0.95,
-     "expr": "think",
-     "prop": "s4e06_salt"
+     "expr": "think"
     },
     "ma": {
      "x": 0.73,
@@ -498,25 +545,33 @@
    },
    "beats": [
     {
-     "who": "narr",
-     "say": "Next morning, Ma brought down the glass.",
-     "mood": "neutral"
-    },
-    {
      "who": "ma",
      "say": "Okay, scientist. Take out the salt.",
      "mood": "tease"
     },
     {
-     "who": "baby",
-     "say": "I can't. It's dissolved. It's not there anymore.",
-     "mood": "sure"
+     "who": "narr",
+     "say": "Baby tried a spoon. Then two fingers. Then she poured the whole glass through the tea strainer.",
+     "mood": "laugh",
+     "set": {
+      "baby": {
+       "expr": "confused",
+       "prop": "spoon"
+      }
+     },
+     "sfx": "boing"
+    },
+    {
+     "who": "narr",
+     "say": "Nothing. Just a wet strainer and a very damp scientist.",
+     "mood": "laugh",
+     "sfx": "sting",
+     "pause": 0.6
     },
     {
      "who": "ma",
-     "say": "Taste it from the top.",
-     "mood": "warm",
-     "pause": 0.4
+     "say": "In the very same verse, Shvetaketu felt about for it too, and couldn't find it. Now taste it from the top.",
+     "mood": "warm"
     },
     {
      "who": "baby",
@@ -524,7 +579,8 @@
      "mood": "surprised",
      "set": {
       "baby": {
-       "expr": "surprised"
+       "expr": "surprised",
+       "prop": "s4e06_salt"
       }
      }
     },
@@ -535,7 +591,7 @@
     },
     {
      "who": "baby",
-     "say": "Salty. Salty! Ma, it's everywhere. It's in all of it.",
+     "say": "Salty. Salty! Ma, it's everywhere.",
      "mood": "excited",
      "set": {
       "baby": {
@@ -544,36 +600,6 @@
      },
      "hop": true,
      "pause": 0.6
-    }
-   ]
-  },
-  {
-   "bg": "s4e06_salt",
-   "music": "mystic",
-   "cam": [
-    [
-     1.0,
-     0.5,
-     0.5
-    ],
-    [
-     1.1,
-     0.5,
-     0.48
-    ]
-   ],
-   "cap_box": true,
-   "beats": [
-    {
-     "who": "ma",
-     "say": "You can't see it, and you can't pick it out. But it's in every single drop.",
-     "mood": "warm",
-     "sfx": "twinkle"
-    },
-    {
-     "who": "ma",
-     "say": "That was Uddalaka's next experiment. Put salt in water, bring it in the morning. Taste it from the top, the middle, the bottom. Salty, salty, salty.",
-     "mood": "tease"
     }
    ]
   },
@@ -607,7 +633,7 @@
    "beats": [
     {
      "who": "ma",
-     "say": "And he said: In the same way, my dear, you don't see the truth that is here, but it is right here.",
+     "say": "And Uddalaka said: in the same way, my dear, you don't see the truth that is here, but it is right here.",
      "mood": "mystery",
      "set": {
       "s4e06_uddalaka": {
@@ -625,7 +651,7 @@
       }
      },
      "sfx": "gong",
-     "pause": 1.2
+     "pause": 1.0
     },
     {
      "who": "baba",
@@ -664,8 +690,7 @@
     "baby": {
      "x": 0.29,
      "s": 0.95,
-     "expr": "think",
-     "prop": "s4e06_salt"
+     "expr": "think"
     },
     "ma": {
      "x": 0.73,
@@ -676,24 +701,73 @@
    "beats": [
     {
      "who": "baby",
-     "say": "So the thing that makes the banyan, and the thing in all the water that you can't see... I'm made of that too?",
-     "mood": "wonder",
+     "say": "But tasting isn't proof. Actually...",
+     "mood": "sure",
      "set": {
       "baby": {
-       "expr": "think"
+       "expr": "smug"
       }
      }
     },
     {
      "who": "ma",
-     "say": "That's what Uddalaka told his son. Nine times, with nine experiments. It's in the Upanishad of the Sama Veda, the same book as Satyakama, the boy who told the truth. And every time, he ended the same way. You are that.",
+     "say": "Twenty-six. Want proof? Pour a little onto a steel plate and leave it in the sun.",
+     "mood": "tease",
+     "set": {
+      "ma": {
+       "expr": "grin"
+      }
+     },
+     "sfx": "boing"
+    },
+    {
+     "who": "narr",
+     "say": "Two days later, the water was gone. The plate had a thin white crust.",
+     "mood": "wonder",
+     "set": {
+      "baby": {
+       "prop": "magnifier",
+       "expr": "surprised"
+      }
+     },
+     "sfx": "twinkle"
+    },
+    {
+     "who": "baby",
+     "say": "Ma! Tiny squares! Little cubes!",
+     "mood": "excited",
+     "hop": true
+    },
+    {
+     "who": "ma",
+     "say": "Salt crystals. The water goes up into the air. The salt can't, so it stays. That's how sea salt is made in salt pans.",
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "Uddalaka said that too. Throw the water away, and the salt is still there. Always there.",
+     "mood": "mystery"
+    },
+    {
+     "who": "ma",
+     "say": "And in 1930, Gandhi walked twenty-four days to the beach at Dandi, picked up salty mud, and boiled it in seawater. Salt. Your experiment.",
      "mood": "warm",
      "set": {
       "ma": {
        "expr": "soft"
       }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "My windowsill is a freedom movement!",
+     "mood": "proud",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
      },
-     "pause": 1.2
+     "pause": 1.0
     }
    ]
   },
@@ -747,8 +821,20 @@
      "sfx": "pop"
     },
     {
+     "who": "narr",
+     "say": "Baby ran to the fridge and wrote a new line. Ma: one.",
+     "mood": "laugh",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "sfx": "boing",
+     "pause": 0.6
+    },
+    {
      "who": "baby",
-     "say": "I thought camp taught me everything. Then a glass of water and a tiny seed taught me something way bigger.",
+     "say": "Then a glass of water and a tiny seed taught me something way bigger than camp.",
      "mood": "warm",
      "set": {
       "baby": {
@@ -760,7 +846,7 @@
      "who": "ma",
      "say": "That's what Shvetaketu learned too. The more you learn, the more you find out how much is still invisible.",
      "mood": "warm",
-     "pause": 1.2
+     "pause": 1.0
     }
    ]
   },
@@ -789,11 +875,6 @@
    },
    "beats": [
     {
-     "who": "narr",
-     "say": "That night, on the last page of her camp notebook, under all the formulas, Baby wrote:",
-     "mood": "warm"
-    },
-    {
      "who": "baby",
      "say": "Experiment one. Banyan seed. Nothing visible. A whole tree comes from it.",
      "mood": "sure",
@@ -805,7 +886,7 @@
     },
     {
      "who": "baby",
-     "say": "Experiment two. Salt in water. Can't see it. It's in every drop.",
+     "say": "Experiment two. Salt in water. Can't see it. It's in every drop. Got it back on a plate.",
      "mood": "sure"
     },
     {
@@ -818,6 +899,23 @@
       }
      },
      "sfx": "twinkle",
+     "pause": 1.0
+    },
+    {
+     "who": "narr",
+     "say": "Next morning, Tublu burst in. A Puja contest! Best Small Pandal! Two hundred paper lotuses needed!",
+     "mood": "excited",
+     "sfx": "pop"
+    },
+    {
+     "who": "baby",
+     "say": "Easy. We'll make it all ourselves. No help needed.",
+     "mood": "proud",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
      "pause": 1.4
     }
    ]
@@ -893,7 +991,7 @@
    "kind": "text",
    "kicker": "Explore with Baby",
    "lines": [
-    "Stir salt into water, leave it overnight, and taste the top, middle and bottom.",
+    "Get the salt back: put a little salt water on a steel plate in the sun. After a day or two, look with a magnifying glass. What shape are the crystals?",
     "Break open a banyan or peepal fruit. How many seeds can you count?",
     "List five things that are real but you can't see. How do you know they're there?"
    ],
@@ -903,10 +1001,11 @@
    "kind": "text",
    "kicker": "Sources",
    "lines": [
-    "Chandogya Upanishad 6.1 (paraphrase), 6.8.7, 6.12.1-2, 6.13.1-2.",
-    "Callbacks: The Boy Who Told the Truth (S4 Ep 4, same Upanishad), Junior Science Camp experiments like Season 1."
+    "Chandogya Upanishad 6.1.2 and 6.13.1-2 (paraphrase), 6.8.7, 6.12.1-2, 6.13.2.",
+    "Salt crystals: American Chemical Society, Inquiry in Action. Dandi, 6 April 1930: Salt March (Wikipedia).",
+    "Callbacks: The Man Under the Cart (S4 Ep 5), The Boy Who Told the Truth (S4 Ep 4, same Upanishad)."
    ],
-   "dur": 8
+   "dur": 12
   },
   {
    "kind": "title",

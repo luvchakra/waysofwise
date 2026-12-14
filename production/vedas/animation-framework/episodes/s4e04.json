@@ -55,20 +55,42 @@
    "beats": [
     {
      "who": "narr",
-     "say": "The form came home on Monday, in everyone's school bag.",
+     "say": "The form came home on Monday. Father's name and job. Mother's name and job.",
      "mood": "neutral",
      "sfx": "whoosh"
     },
     {
+     "who": "baba",
+     "say": "Engineer. E, N, G, I, N, E, E, R.",
+     "mood": "sure"
+    },
+    {
      "who": "narr",
-     "say": "Annual Record Update. Father's name. Mother's name. Fill in all details.",
-     "mood": "neutral",
+     "say": "Baby wrote E, A, R.",
+     "mood": "tease",
+     "sfx": "boing"
+    },
+    {
+     "who": "baba",
+     "say": "Two E's at the end. Not E, A.",
+     "mood": "warm"
+    },
+    {
+     "who": "narr",
+     "say": "Baby wrote three E's.",
+     "mood": "laugh",
+     "sfx": "boing"
+    },
+    {
+     "who": "baba",
+     "say": "Two. Not three. You've built a longer engineer.",
+     "mood": "tease",
      "pause": 0.6
     },
     {
      "who": "narr",
-     "say": "Baby filled hers in at the dining table in five minutes. But on Tuesday, she noticed Aditya hadn't handed his in.",
-     "mood": "mystery",
+     "say": "Third try: correct. Plus a hole from the eraser.",
+     "mood": "laugh",
      "pause": 0.8
     }
    ]
@@ -103,6 +125,11 @@
    },
    "beats": [
     {
+     "who": "narr",
+     "say": "But on Tuesday, Aditya hadn't handed his in.",
+     "mood": "mystery"
+    },
+    {
      "who": "baby",
      "say": "You okay?",
      "mood": "curious"
@@ -111,13 +138,7 @@
      "who": "s4e04_aditya",
      "say": "I don't have anything to write. In the father bit.",
      "mood": "small",
-     "pause": 0.8
-    },
-    {
-     "who": "narr",
-     "say": "Baby didn't say anything. She waited.",
-     "mood": "warm",
-     "pause": 1.0
+     "pause": 0.6
     },
     {
      "who": "s4e04_aditya",
@@ -126,8 +147,8 @@
     },
     {
      "who": "s4e04_aditya",
-     "say": "Pratik said I should just write a fake name. Like Mr Rajesh Kumar, Businessman.",
-     "tts": "[small]Pratik said I should just write a fake name. [tease]Like Mr Rajesh Kumar, Businessman."
+     "say": "Someone said I should just write a fake name. Like Mr Rajesh Kumar, Businessman.",
+     "tts": "[small]Someone said I should just write a fake name. [tease]Like Mr Rajesh Kumar, Businessman."
     },
     {
      "who": "baby",
@@ -141,8 +162,8 @@
     },
     {
      "who": "s4e04_aditya",
-     "say": "No. But I don't want everyone to know, either. What if Ma'am reads it out?",
-     "tts": "[sure]No. [upset]But I don't want everyone to know, either. [small]What if Ma'am reads it out?",
+     "say": "No. But I don't want everyone to know, either.",
+     "tts": "[sure]No. [upset]But I don't want everyone to know, either.",
      "set": {
       "s4e04_aditya": {
        "expr": "scared"
@@ -152,14 +173,13 @@
     {
      "who": "baby",
      "say": "Can I ask my Ma? She's really good with... stuff like this.",
-     "mood": "warm",
-     "pause": 0.6
+     "mood": "warm"
     },
     {
      "who": "narr",
      "say": "Aditya shrugged. Which, Baby knew, meant yes.",
      "mood": "warm",
-     "pause": 1.0
+     "pause": 0.8
     }
    ]
   },
@@ -194,45 +214,41 @@
    "beats": [
     {
      "who": "narr",
-     "say": "That evening, Baby told Ma everything, sitting on the kitchen counter while Ma made dinner.",
-     "mood": "warm"
+     "say": "That evening, Ma rolled rotis while Baby told her everything. Ma's were perfect circles. Baby's looked like Australia.",
+     "mood": "tease",
+     "sfx": "pop"
     },
     {
-     "who": "narr",
-     "say": "Ma listened. She didn't interrupt. Then she turned off the gas and sat down.",
-     "mood": "warm",
-     "sfx": "pop",
+     "who": "ma",
+     "say": "Baby, there's a story I've been saving for you. From the same book as the singing dogs.",
+     "tts": "[warm]Baby, there's a story I've been saving for you. [mystery]From the same book as the singing dogs.",
      "set": {
       "ma": {
        "prop": null
       }
-     },
-     "pause": 0.6
-    },
-    {
-     "who": "ma",
-     "say": "Baby, there's a story I've been saving for you. It's from the Chandogya Upanishad, the same book with the singing dogs. It's about a boy exactly like Aditya.",
-     "tts": "[warm]Baby, there's a story I've been saving for you. [mystery]It's from the Chandogya Upanishad, the same book with the singing dogs. [warm]It's about a boy exactly like Aditya."
+     }
     },
     {
      "who": "narr",
-     "say": "Baba, who had been pretending to read the newspaper, quietly came and sat down too.",
-     "mood": "tease",
+     "say": "Baba came in too, pretending to read the newspaper. Upside down. Ma turned it the right way up without a word.",
+     "mood": "laugh",
      "set": {
       "baba": {
        "x": 0.5,
        "s": 0.9,
        "expr": "smile",
+       "prop": "newspaper",
        "y": 0.9,
        "z": -1,
        "enter": true
       }
      },
+     "sfx": "boing",
      "pause": 0.6
     },
     {
      "who": "ma",
-     "say": "There was a boy called Satyakama. His name means one who loves the truth. To join a teacher's school, you had to say your gotra, your father's family line.",
+     "say": "There was a boy called Satyakama, one who loves the truth. To join a teacher's school, you had to say your gotra, your father's family line.",
      "mood": "mystery"
     },
     {
@@ -243,13 +259,8 @@
       "baby": {
        "expr": "think"
       }
-     }
-    },
-    {
-     "who": "ma",
-     "say": "Like the form.",
-     "mood": "warm",
-     "pause": 0.8
+     },
+     "pause": 0.6
     }
    ]
   },
@@ -271,13 +282,7 @@
    "beats": [
     {
      "who": "ma",
-     "say": "So Satyakama asked his mother, Jabala: Mother, what is my family line?",
-     "mood": "mystery",
-     "pause": 0.6
-    },
-    {
-     "who": "ma",
-     "say": "She told him the truth. I don't know, my son. When I was young, I worked in many houses, and that is when I had you.",
+     "say": "So he asked his mother, Jabala. And she told him the truth. I don't know, my son. When I was young, I worked in many houses, and that is when I had you.",
      "mood": "sad",
      "pause": 0.6
     },
@@ -286,60 +291,7 @@
      "say": "But my name is Jabala, and your name is Satyakama. So call yourself Satyakama Jabala.",
      "mood": "warm",
      "sfx": "twinkle",
-     "pause": 1.2
-    }
-   ]
-  },
-  {
-   "bg": "kitchen",
-   "music": "mystic",
-   "cam": [
-    [
-     1.0,
-     0.5,
-     0.5
-    ],
-    [
-     1.05,
-     0.5,
-     0.52
-    ]
-   ],
-   "cast": {
-    "baby": {
-     "x": 0.27,
-     "s": 0.9,
-     "expr": "think"
-    },
-    "ma": {
-     "x": 0.73,
-     "s": 1.0,
-     "expr": "soft"
-    },
-    "baba": {
-     "x": 0.5,
-     "s": 0.9,
-     "expr": "smile",
-     "y": 0.9,
-     "z": -1
-    }
-   },
-   "beats": [
-    {
-     "who": "baby",
-     "say": "She gave him her name.",
-     "mood": "wonder",
-     "set": {
-      "baby": {
-       "expr": "surprised"
-      }
-     }
-    },
-    {
-     "who": "ma",
-     "say": "She gave him her name, and she gave him the truth. Both.",
-     "mood": "warm",
-     "pause": 0.8
+     "pause": 1.0
     }
    ]
   },
@@ -361,31 +313,29 @@
    "beats": [
     {
      "who": "ma",
-     "say": "He went to a sage called Gautama and asked to be his student. And Gautama asked the question. What is your family line, my dear?",
-     "mood": "mystery",
-     "pause": 0.6
+     "say": "He went to a sage called Gautama. And Gautama asked: what is your family line, my dear?",
+     "mood": "mystery"
     },
     {
-     "who": "narr",
-     "say": "Baby held her breath.",
-     "mood": "whisper",
-     "pause": 1.0
+     "who": "baba",
+     "say": "The shortest admission form in history. One question.",
+     "mood": "tease"
     },
     {
      "who": "ma",
-     "say": "Satyakama said exactly what his mother said. I do not know, sir. Her name is Jabala, my name is Satyakama. So I am Satyakama Jabala.",
+     "say": "Satyakama said exactly what his mother said. I do not know, sir. So I am Satyakama Jabala.",
      "mood": "sure",
-     "pause": 1.2
+     "pause": 1.0
     },
     {
-     "hold": 2.0
+     "hold": 1.5
     },
     {
      "who": "ma",
      "say": "And the teacher said: Only a true seeker could speak this honestly. Go and fetch firewood, my dear. I will take you as my student. You have not turned away from the truth.",
      "mood": "warm",
      "sfx": "gong",
-     "pause": 1.4
+     "pause": 1.2
     }
    ]
   },
@@ -419,6 +369,7 @@
      "x": 0.5,
      "s": 0.9,
      "expr": "smile",
+     "prop": "newspaper",
      "y": 0.9,
      "z": -1
     }
@@ -436,25 +387,40 @@
     },
     {
      "who": "ma",
-     "say": "Because he told the truth. Not in spite of it. The teacher didn't care who his father was. He cared that this boy could say something hard and true.",
-     "mood": "sure",
-     "pause": 0.8
+     "say": "Because he told the truth. Not in spite of it. The teacher didn't care who his father was.",
+     "mood": "sure"
     },
     {
      "who": "baba",
-     "say": "Like Shunahshepa, remember? A sage chose him as a son. Family isn't only a name on a form.",
-     "mood": "warm",
+     "say": "And the entrance exam was firewood.",
+     "mood": "tease",
      "set": {
       "baba": {
-       "expr": "soft"
+       "expr": "smug"
       }
      }
     },
     {
+     "who": "baby",
+     "say": "Like Shunahshepa. Family isn't only a name on a form.",
+     "mood": "warm",
+     "pause": 0.6
+    },
+    {
      "who": "baba",
-     "say": "And then the teacher gave Satyakama four hundred thin, weak cows. Look after these. And Satyakama said: I won't come back until they become a thousand.",
-     "mood": "mystery",
-     "pause": 0.8
+     "say": "Then the teacher gave him four hundred thin cows. And Satyakama said: I won't come back until they become a thousand.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baby",
+     "say": "Four hundred to a thousand. That's a hundred and fifty percent growth!",
+     "mood": "surprised",
+     "set": {
+      "baby": {
+       "expr": "surprised"
+      }
+     },
+     "pause": 0.4
     }
    ]
   },
@@ -476,16 +442,15 @@
    "beats": [
     {
      "who": "baba",
-     "say": "He lived in the forest for years. And a bull, a fire, a swan and a water bird each taught him something.",
+     "say": "He lived in the forest for years. A bull, a fire, a swan and a diving bird each taught him something.",
      "mood": "wonder",
-     "sfx": "twinkle",
-     "pause": 0.8
+     "sfx": "twinkle"
     },
     {
      "who": "baby",
-     "say": "Nature taught him.",
-     "mood": "wonder",
-     "pause": 1.0
+     "say": "Imagine your report card signed by a duck.",
+     "mood": "laugh",
+     "pause": 0.8
     }
    ]
   },
@@ -506,11 +471,11 @@
    ],
    "beats": [
     {
-     "who": "baba",
-     "say": "When he came back with a thousand cows, the teacher said: My dear, you shine like someone who knows the truth.",
+     "who": "ma",
+     "say": "When he came back with a thousand cows, the teacher said: you shine like someone who knows the truth.",
      "mood": "warm",
      "sfx": "gong",
-     "pause": 1.4
+     "pause": 1.2
     }
    ]
   },
@@ -544,32 +509,58 @@
      "x": 0.5,
      "s": 0.9,
      "expr": "smile",
+     "prop": "newspaper",
      "y": 0.9,
      "z": -1
     }
    },
    "beats": [
     {
-     "who": "narr",
-     "say": "Baby sat on the counter for a long time, swinging her legs.",
-     "mood": "warm",
-     "pause": 0.8
-    },
-    {
      "who": "baby",
-     "say": "Ma. Can I tell Aditya this story?",
-     "mood": "small"
+     "say": "But what should Aditya actually write?",
+     "mood": "curious",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     }
     },
     {
      "who": "ma",
-     "say": "I think that would be a very good thing to do.",
-     "mood": "warm",
+     "say": "Here's something useful. If a question doesn't fit your family, never invent anything. Write: Not applicable. N, A, for short.",
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "Not blank, so they know you didn't skip it. Not made up, because a signed form promises it's all true. Unsure? Ask the teacher quietly.",
+     "mood": "sure"
+    },
+    {
+     "who": "ma",
+     "say": "Even an Indian passport form, since 2016, needs only one parent's name. Father, mother, or guardian.",
+     "mood": "proud",
      "set": {
       "ma": {
        "expr": "smile"
       }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "So the passport office agrees with Satyakama's teacher.",
+     "mood": "tease"
+    },
+    {
+     "who": "baba",
+     "say": "It just took them a little longer.",
+     "mood": "laugh",
+     "set": {
+      "baba": {
+       "expr": "laugh"
+      }
      },
-     "pause": 1.0
+     "sfx": "pop",
+     "pause": 0.8
     }
    ]
   },
@@ -603,7 +594,7 @@
    "beats": [
     {
      "who": "narr",
-     "say": "On Wednesday, Baby told Aditya the whole story.",
+     "say": "On Wednesday, Baby told Aditya everything. From Jabala to the duck.",
      "mood": "warm"
     },
     {
@@ -615,13 +606,7 @@
        "expr": "think"
       }
      },
-     "pause": 0.8
-    },
-    {
-     "who": "baby",
-     "say": "That's what the teacher said.",
-     "mood": "warm",
-     "pause": 1.0
+     "pause": 0.6
     }
    ]
   },
@@ -644,7 +629,7 @@
    "beats": [
     {
      "who": "narr",
-     "say": "Aditya picked up his pencil. Under Father's name, he wrote: Not applicable. I live with my mother.",
+     "say": "Under Father's name, he wrote: Not applicable. I live with my mother.",
      "mood": "warm"
     },
     {
@@ -652,7 +637,7 @@
      "say": "And under Mother's job: Nurse. Night shift. She is the best.",
      "mood": "proud",
      "sfx": "twinkle",
-     "pause": 1.2
+     "pause": 1.0
     }
    ]
   },
@@ -672,31 +657,55 @@
     ]
    ],
    "cast": {
+    "baby": {
+     "x": 0.22,
+     "s": 0.92,
+     "expr": "smile"
+    },
     "s4e04_aditya": {
-     "x": 0.29,
+     "x": 0.5,
      "s": 0.95,
      "expr": "smile",
      "prop": "s4e04_form"
-    },
-    "banerjee": {
-     "x": 0.72,
-     "s": 1.0,
-     "expr": "neutral"
     }
    },
    "beats": [
     {
-     "who": "narr",
-     "say": "He walked up to Mrs Banerjee's desk with his back very straight.",
-     "mood": "sure"
+     "who": "baby",
+     "say": "You spelled nurse right first time.",
+     "mood": "surprised"
+    },
+    {
+     "who": "s4e04_aditya",
+     "say": "It's five letters.",
+     "mood": "smug",
+     "set": {
+      "s4e04_aditya": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Show-off.",
+     "mood": "tease",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "sfx": "pop"
     },
     {
      "who": "banerjee",
-     "say": "Thank you, Aditya. Tell your mother we said thank you for her work.",
+     "say": "Thank you, Aditya. Tell your mother thank you for her work.",
      "mood": "warm",
      "set": {
       "banerjee": {
-       "expr": "smile"
+       "x": 0.8,
+       "s": 1.0,
+       "expr": "smile",
+       "enter": true
       }
      }
     },
@@ -704,7 +713,7 @@
      "who": "narr",
      "say": "That was all. Nobody read anything out.",
      "mood": "warm",
-     "pause": 1.2
+     "pause": 1.0
     }
    ]
   },
@@ -738,16 +747,6 @@
    "beats": [
     {
      "who": "s4e04_aditya",
-     "say": "Hey, Baby. Is there a version where Satyakama becomes really famous?",
-     "mood": "curious"
-    },
-    {
-     "who": "baby",
-     "say": "He does. Later he becomes a great teacher himself, with students of his own.",
-     "mood": "proud"
-    },
-    {
-     "who": "s4e04_aditya",
      "say": "Satyakama Jabala. Good name.",
      "mood": "happy",
      "set": {
@@ -765,8 +764,78 @@
        "expr": "grin"
       }
      },
-     "sfx": "pop",
-     "pause": 1.4
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "kitchen",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.27,
+     "s": 0.9,
+     "expr": "think"
+    },
+    "ma": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "soft"
+    },
+    "baba": {
+     "x": 0.5,
+     "s": 0.9,
+     "expr": "smile",
+     "prop": "newspaper",
+     "y": 0.9,
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "That evening, Baba was reading the newspaper. The right way up.",
+     "mood": "tease",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "ma",
+     "say": "Progress.",
+     "mood": "laugh",
+     "set": {
+      "ma": {
+       "expr": "laugh"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Next in the Upanishad: a rich king who has to find a man who lives under a cart.",
+     "mood": "mystery"
+    },
+    {
+     "who": "baby",
+     "say": "Under a CART?",
+     "tts": "[shocked]Under a cart?!",
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     },
+     "sfx": "boing",
+     "pause": 1.2
     }
    ]
   }
@@ -831,10 +900,19 @@
   },
   {
    "kind": "text",
+   "kicker": "Filling in a form honestly",
+   "lines": [
+    "Doesn't fit you? Write \"Not applicable\" (N/A). Never blank, never made up. Unsure? Ask the teacher quietly.",
+    "Since December 2016, an Indian passport form asks for one parent's name: father, mother or legal guardian."
+   ],
+   "dur": 14
+  },
+  {
+   "kind": "text",
    "kicker": "Explore with Baby",
    "lines": [
     "Is your mother's name, your father's name, or both in your full name? Ask why.",
-    "Think of a time you told a hard truth. How did you feel before, and after?",
+    "Practise on an old form: answer honestly, and write N/A wherever a question doesn't fit.",
     "Make a thank-you card for someone who works while you sleep."
    ],
    "dur": 12
@@ -844,7 +922,7 @@
    "kicker": "Sources",
    "lines": [
     "Chandogya Upanishad 4.4.1-5 (Satyakama and Jabala); 4.5-4.9 (the cows and four teachers, paraphrase).",
-    "Callbacks: The Boy Tied to the Post (S3 Ep 4), The Dogs Who Sang for Food (S4 Ep 3)."
+    "Passport rule: MEA, 23 Dec 2016. Callbacks: The Boy Tied to the Post (S3 Ep 4), The Dogs Who Sang for Food (S4 Ep 3)."
    ],
    "dur": 8
   },
