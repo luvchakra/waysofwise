@@ -190,7 +190,7 @@ html.out .tabbar,html.out .toplinks{display:none!important}html.out body{padding
 {
 const $ = id => document.getElementById(id), A = window.WOTW_AUTH;
 const msg = (t, err) => { $('msg').textContent = t; $('msg').className = 'msg' + (err ? ' err' : ''); };
-let ENDED = false;   // the server ended this device's session (see WOTW_AUTH.check)
+let ENDED = /[?&]ended=1/.test(location.search);   // the server ended this device's session (see WOTW_AUTH.check; gate.js sends ?ended=1)
 async function show(){
  const had = !!(window.WOTW.session && window.WOTW.session());
  let a = await A.account();

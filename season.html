@@ -387,7 +387,7 @@ function activate(k, opt = {}){
   if (at) v.addEventListener('loadedmetadata', () => { if (Math.abs(v.currentTime - at) > 0.5) v.currentTime = at; }, {once: true});
   if (play) v.play().catch(() => { if (useAudio) return; v.muted = true; muted = true; syncSound(); v.play().catch(() => {}); });
  }).catch(err => {
-  // signed out (or the sign-in ran out): back to the landing page, then straight back here after signing in
+  // signed out (or the sign-in ran out): to the log-in page, then straight back here after signing in
   if (err && err.status === 401 && navigator.onLine !== false){ if (window.WOTW_GATE) window.WOTW_GATE.setNext(location.pathname + location.search + location.hash); toast('Please sign in to watch.'); setTimeout(() => location.replace('/account?mode=login'), 1200); return; }
   toast(err && err.status === 402 ? lockMsg(e, useAudio) : navigator.onLine === false ? 'No internet. Episodes you saved for offline play anytime: find them in Library.' : 'Could not load the video. Reload and try again.');
  });
