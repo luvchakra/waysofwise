@@ -18,8 +18,7 @@
 <meta property="og:url" content="https://waysofwise.com/">
 <link rel="canonical" href="https://waysofwise.com/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Yatra+One&family=Kalam:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="site.css">
 <script src="config.js"></script>
 <script src="gate.js"></script>
@@ -124,6 +123,16 @@ html.out body{padding-bottom:0}
 .fan figure figcaption{position:absolute;left:8px;right:8px;bottom:8px;padding:6px 8px;border-radius:12px;background:rgba(0,0,0,.6);font:800 14px/1.1 'Baloo 2',sans-serif;text-align:center}
 .fan .a{left:0;transform:rotate(-9deg);top:14%}.fan .b{left:27%;z-index:2;top:0}.fan .c{right:0;transform:rotate(9deg);top:14%}
 @media(min-width:900px){.hero2{grid-template-columns:1.1fr .9fr;padding:56px 0 20px}}
+/* promises to parents */
+.lp section.promise{margin-top:8px;padding:24px 18px;border-radius:28px;background:linear-gradient(150deg,#1f3b3a,#2a1d2c 70%);box-shadow:inset 0 0 0 1.5px rgba(95,211,166,.35)}
+.promise h2{margin:0 0 6px}.promise .sub{margin-bottom:16px}
+.proms{display:grid;gap:10px;grid-template-columns:1fr;margin:0;padding:0;list-style:none}
+@media(min-width:620px){.proms{grid-template-columns:1fr 1fr}}@media(min-width:980px){.proms{grid-template-columns:repeat(3,1fr)}}
+.proms li{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:18px;background:rgba(255,255,255,.06)}
+.proms i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#2f9e6b;font-style:normal;font-size:20px}
+.proms b{display:block;font:800 18px/1.15 'Baloo 2',sans-serif;margin-bottom:2px}
+.proms p{margin:0;color:#d9cbc3;font-size:14px;line-height:1.4}
+.promise .more{display:inline-block;margin-top:16px;color:#ffd166;font-weight:700;text-decoration:none}.promise .more:hover{text-decoration:underline}
 /* friends */
 .friends{display:grid;gap:14px}
 @media(min-width:760px){.friends{grid-template-columns:repeat(3,1fr)}}
@@ -217,6 +226,20 @@ html.out body{padding-bottom:0}
   </div>
  </section>
 
+ <section class="promise" aria-labelledby="h-pr">
+  <h2 id="h-pr">Made for children. Safe for them, too.</h2>
+  <p class="sub">Our promises to parents, kept on every page and in every story.</p>
+  <ul class="proms">
+   <li><i aria-hidden="true">&#128683;</i><div><b>No ads, ever</b><p>Not before, during or after a story.</p></div></li>
+   <li><i aria-hidden="true">&#128065;</i><div><b>No tracking</b><p>No analytics trackers or ad cookies. We never sell your data.</p></div></li>
+   <li><i aria-hidden="true">&#128101;</i><div><b>No strangers</b><p>No chat, no comments, no uploads. Nobody can reach your child here.</p></div></li>
+   <li><i aria-hidden="true">&#127912;</i><div><b>Made by us</b><p>Every story is made by our own team and checked before it goes up.</p></div></li>
+   <li><i aria-hidden="true">&#128106;</i><div><b>Grown-ups hold the account</b><p>Accounts are for parents and guardians. Children watch on yours.</p></div></li>
+   <li><i aria-hidden="true">&#128465;</i><div><b>Your data, your call</b><p>Ask us to delete your account and history at any time.</p></div></li>
+  </ul>
+  <a class="more" href="/parents">Read our promises to parents &rarr;</a>
+ </section>
+
  <section aria-labelledby="h-fr">
   <h2 id="h-fr">Meet the friends</h2>
   <p class="sub">Three series, each with its own gentle heroes and its own kind of wisdom.</p>
@@ -282,10 +305,10 @@ html.out body{padding-bottom:0}
    <p>Short animated wisdom stories for children. Calm, ad-free, and free to join. Every story is made by The Ways of the Wise.</p></div>
   <div><h4>Stories</h4><ul><li>Whisker, the calm alley cat</li><li>Baba &amp; Baby, stories from the Vedas</li><li>Kaalu &amp; Tara, science detectives</li><li>New stories every week</li></ul></div>
   <div><h4>For children</h4><ul><li>One lesson in every story</li><li>Patience, kindness, courage</li><li>Curiosity and simple science</li><li>A calm bedtime wind-down</li></ul></div>
-  <div><h4>For parents</h4><ul><li>Safe and ad-free</li><li>Short episodes</li><li>Resume on any device</li><li>Audio-only mode</li><li><button type="button" class="lnk" data-install data-install-box hidden>Install the app</button></li></ul></div>
+  <div><h4>For parents</h4><ul><li><a href="/parents">Our promises to parents</a></li><li>Safe and ad-free</li><li>Short episodes</li><li>Resume on any device</li><li>Audio-only mode</li><li><button type="button" class="lnk" data-install data-install-box hidden>Install the app</button></li></ul></div>
   <div><h4>Account</h4><ul><li><a href="/account?mode=signup" data-next="/">Join free</a></li><li><a href="/account?mode=login" data-next="/">Sign in</a></li><li><a href="/account?mode=login" data-next="/">Forgot password?</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms of Service</a></li></ul></div>
  </div>
- <div class="base"><span>&copy; 2026 The Ways of the Wise</span><span><a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="mailto:hello@waysofwise.com">hello@waysofwise.com</a></span></div>
+ <div class="base"><span>&copy; 2026 The Ways of the Wise</span><span><a href="/parents">For parents</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="mailto:hello@waysofwise.com">hello@waysofwise.com</a></span></div>
 </footer>
 <nav class="tabbar app-only" aria-label="Site"><a href="/" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="/whisker"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l4 4h8l4-4v9a8 7 0 01-16 0z"/><circle cx="9" cy="12.5" r="1" fill="currentColor"/><circle cx="15" cy="12.5" r="1" fill="currentColor"/></svg><span>Whisker</span></a><a href="/vedas"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1 6.5-1 9 1 2.5-2 6-2 9-1v13c-3-1-6.5-1-9 1-2.5-2-6-2-9-1z"/><path d="M12 6.5v13"/></svg><span>Vedas</span></a><a href="/science"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.4 9.3A1.8 1.8 0 006.2 21h11.6a1.8 1.8 0 001.6-2.7L14 9V3"/><path d="M7.5 15h9"/></svg><span>Science</span></a><a href="/library"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M20 7v10"/><path d="M8 9.5l4.5 2.5L8 14.5z" fill="currentColor"/></svg><span>Library</span></a></nav>
 <script>
