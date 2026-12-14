@@ -102,6 +102,19 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
 .ua{display:grid;grid-template-columns:1fr auto;gap:3px 10px;padding:11px 2px;border-top:1px solid rgba(255,255,255,.07)}
 .ua b{font:600 14.5px/1.3 Inter,sans-serif;overflow-wrap:anywhere}
 .ua small{grid-column:1/-1;color:var(--mute);font-size:12.5px}
+/* planning */
+.plan{margin:22px 0 10px;font:800 26px/1.1 'Baloo 2',sans-serif}.plan+p{margin:0 0 12px;color:var(--mute);font-size:14px}
+.ideas{margin:0;padding-left:20px;font-size:14.5px;line-height:1.5}.ideas li{margin:6px 0}.ideas b{color:#ffd166}
+.wk{display:flex;align-items:flex-end;gap:4px;height:110px;border-bottom:1px solid var(--line)}
+.wk i{flex:1;border-radius:5px 5px 0 0;background:#22b8a9;min-height:2px}.wk i.z{background:rgba(255,255,255,.08)}
+.coh{width:100%;border-collapse:separate;border-spacing:3px;font:600 12.5px/1 Inter,sans-serif}
+.coh th{color:var(--mute);font-weight:600;text-align:center;padding:4px}.coh th:first-child,.coh td:first-child{text-align:left;white-space:nowrap}
+.coh td{text-align:center;padding:9px 4px;border-radius:8px}
+.hm{display:grid;grid-template-columns:34px repeat(24,1fr);gap:2px;font:600 10.5px/1 Inter,sans-serif;color:var(--mute)}
+.hm i{aspect-ratio:1;border-radius:3px;background:rgba(255,255,255,.05)}.hm span{display:flex;align-items:center}
+.hm em{font-style:normal;text-align:center;white-space:nowrap;overflow:visible}
+.hl{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:620px){.hl{grid-template-columns:repeat(4,1fr)}}
+.hl div{border-radius:16px;padding:12px;background:rgba(255,255,255,.05)}.hl b{display:block;font:800 24px/1 'Baloo 2',sans-serif}.hl small{color:var(--mute);font:600 12px/1.3 Inter,sans-serif}
 
 /* email templates & hook */
 .hk{display:inline-block;padding:4px 10px;border-radius:99px;font:700 12px/1.2 Inter,sans-serif;background:rgba(255,255,255,.08);color:var(--mute)}
@@ -244,6 +257,19 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
   <div class="card"><h2>Pilot activity</h2><p>How your invited testers are using the site.</p><div id="pilotUse"></div></div>
   <div class="card"><h2>Most shared</h2><div class="bars" id="topShared"></div></div>
   <p class="tip">Minutes are estimates from each viewer's saved place. Only signed-in viewing is counted.</p>
+  <h2 class="plan">Planning</h2>
+  <p>Growth, return visits and habits, to decide what to make next and when to post. Days are India time.</p>
+  <div id="planErr"></div>
+  <div class="card"><h2>What the numbers suggest</h2><ul class="ideas" id="ideas"></ul></div>
+  <div class="card"><h2>Active viewers</h2><p>People who watched at least one episode.</p><div class="hl" id="act"></div></div>
+  <div class="card"><h2>New accounts each week</h2><p id="wkNote">Last 12 weeks.</p><div class="wk" id="wk"></div><div class="axis" id="wkAxis"></div></div>
+  <div class="card"><h2>From joining to watching</h2><p>People who joined in this period, and how far they got.</p><div class="bars" id="funnel"></div></div>
+  <div class="card"><h2>Do they come back?</h2><p>Each row is the people who joined that week; the cells show how many watched again in each week after joining.</p><div style="overflow-x:auto"><table class="coh" id="coh"></table></div></div>
+  <div class="card"><h2>When people watch</h2><p id="hmNote">Episode starts by day and hour.</p><div class="hm" id="hm"></div></div>
+  <div class="card"><h2>How far viewers go</h2><p>Episodes watched per viewer in each series, all time.</p><div class="bars" id="depth"></div></div>
+  <div class="card"><h2>Where viewers stop</h2><p>Episodes most often left before the end (at least 2 viewers).</p><div class="bars" id="drop"></div></div>
+  <div class="card"><h2>Language and listening</h2><p id="lsNote">Hindi and Audio only plays in this period.</p><div class="hl" id="listen"></div></div>
+  <div class="card"><h2>Accounts</h2><p>Who to nudge: people who never confirmed, never watched, or stopped coming.</p><div class="hl" id="accts"></div></div>
  </section>
  <section id="email" hidden>
   <div class="card">
@@ -402,7 +428,60 @@ const num = n => Number(n || 0).toLocaleString();
 const epName = id => { const e = (window.WOTW_EPS || []).find(x => x.id === id); return e ? `${e.title}` : id; };
 const epSer = id => /^ep/.test(id) ? 'whisker' : /^wos/.test(id) ? 'science' : 'vedas';
 const bar = (label, right, frac, c) => `<div class="br" style="--c:${c}"><b>${esc(label)}</b><span>${esc(right)}</span><div class="tr"><i style="width:${Math.max(2, Math.round(frac * 100))}%"></i></div></div>`;
+const pc = (a, b) => b ? Math.round(100 * a / b) : 0;
+const DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const hr12 = h => `${h % 12 || 12} ${h < 12 ? 'am' : 'pm'}`;
+async function loadPlanning(d){
+ let u; try { u = await call('admin_planning', {days: d}); $('planErr').innerHTML = ''; }
+ catch(e){ $('planErr').innerHTML = `<div class="card"><small>Could not load planning numbers: ${esc(e.message)}.</small></div>`; return; }
+ const a = u.active || {}, f = u.funnel || {}, L = u.listen || {}, ac = u.accounts || {}, ideas = [];
+ const tile = (v, l) => `<div><b>${v}</b><small>${l}</small></div>`;
+ const wch = a.prev_wau ? Math.round(100 * (a.wau - a.prev_wau) / a.prev_wau) : null;
+ $('act').innerHTML = tile(num(a.dau), 'today') + tile(num(a.wau), `last 7 days${wch === null ? '' : ` (${wch >= 0 ? '+' : ''}${wch}% vs week before)`}`) + tile(num(a.mau), 'last 30 days') + tile(pc(a.dau, a.mau) + '%', 'of monthly viewers came today');
+ // weekly growth
+ const wk = u.weekly || [], wmax = Math.max(1, ...wk.map(x => x.joined)), wfmt = s => new Date(s + 'T00:00').toLocaleDateString(undefined, {day: 'numeric', month: 'short'});
+ $('wk').innerHTML = wk.map(x => `<i class="${x.joined ? '' : 'z'}" style="height:${Math.round(100 * x.joined / wmax)}%" title="Week of ${esc(wfmt(x.week))}: ${x.joined} joined, ${x.total} in all"></i>`).join('');
+ const last = wk[wk.length - 1] || {}, prev = wk[wk.length - 2] || {};
+ $('wkAxis').innerHTML = wk.length ? `<span>${wfmt(wk[0].week)}</span><span>This week ${num(last.joined)} · last week ${num(prev.joined)} · ${num(last.total)} in all</span><span>${wfmt(last.week)}</span>` : '';
+ // funnel
+ const steps = [['joined', 'Joined'], ['confirmed', 'Confirmed their email'], ['watched', 'Watched an episode'], ['finished', 'Finished an episode'], ['three', 'Watched 3 or more'], ['returned', 'Came back another day'], ['shared', 'Shared an episode']];
+ $('funnel').innerHTML = f.joined ? steps.map(([k, l]) => bar(l, `${num(f[k])} · ${pc(f[k], f.joined)}%`, (f[k] || 0) / f.joined, '#ffd166')).join('') : '<div class="empty">Nobody joined in this period.</div>';
+ // cohorts
+ const co = u.cohorts || [], heat = p => `background:rgba(34,184,169,${(0.08 + 0.8 * p / 100).toFixed(2)})`;
+ $('coh').innerHTML = co.length ? `<tr><th>Joined week of</th><th>People</th><th>Week 1</th><th>Week 2</th><th>Week 3</th><th>Week 4</th><th>Week 5</th></tr>` + co.map(c => `<tr><td>${esc(wfmt(c.week))}</td><td>${num(c.size)}</td>${c.w.map((n, i) => c.due[i] ? `<td style="${heat(pc(n, c.size))}" title="${n} of ${c.size}">${pc(n, c.size)}%</td>` : '<td style="opacity:.35">·</td>').join('')}</tr>`).join('') : '<tr><td class="empty">No sign-ups in the last 8 weeks.</td></tr>';
+ // heatmap
+ const W = u.when || [], grid = {}; let hmax = 1, tot = 0; W.forEach(([dw, h, c]) => { grid[dw + '_' + h] = c; hmax = Math.max(hmax, c); tot += c; });
+ const byH = Array(24).fill(0), byD = Array(7).fill(0); W.forEach(([dw, h, c]) => { byH[h] += c; byD[dw] += c; });
+ const bestH = byH.indexOf(Math.max(...byH)), bestD = byD.indexOf(Math.max(...byD));
+ $('hm').innerHTML = DOW.map((n, dw) => `<span>${n}</span>` + Array.from({length: 24}, (_, h) => { const c = grid[dw + '_' + h] || 0; return `<i title="${n} ${hr12(h)}: ${c} start${c === 1 ? '' : 's'}" style="${c ? `background:rgba(242,154,46,${(0.2 + 0.8 * c / hmax).toFixed(2)})` : ''}"></i>`; }).join('')).join('') + '<span></span>' + Array.from({length: 24}, (_, h) => `<em>${h % 6 ? '' : hr12(h).replace(' ', '')}</em>`).join('');
+ $('hmNote').textContent = tot ? `Episode starts by day and hour (${num(tot)} in this period). Busiest: ${DOW[bestD]}s, around ${hr12(bestH)}.` : 'No episode starts in this period yet.';
+ // depth
+ const dp = u.depth || {};
+ $('depth').innerHTML = ['whisker', 'vedas', 'science'].map(k => { const x = dp[k] || {}; return bar(SER_NAME[k], x.viewers ? `${num(x.viewers)} · ${x.avg} eps each · ${pc(x.two, x.viewers)}% 2+` : 'No viewers yet', pc(x.two, x.viewers) / 100, SER_C[k]); }).join('');
+ // drop-off
+ const dr = (u.dropoff || []).filter(x => x.fin < 100);
+ $('drop').innerHTML = dr.length ? dr.map(x => bar(epName(x.id), `${x.starts} started · ${x.fin}% finish · ${x.watched ?? '?'}% watched on average`, (x.watched || 0) / 100, SER_C[epSer(x.id)])).join('') : '<div class="empty">No episode is being left early yet (or too few viewers to tell).</div>';
+ // language & listening
+ $('listen').innerHTML = tile(pc(L.hi_plays, L.plays) + '%', `of plays in Hindi (${num(L.hi_plays)})`) + tile(num(L.hi_viewers), 'viewers used Hindi') + tile(pc(L.audio_plays, L.plays) + '%', `of plays Audio only (${num(L.audio_plays)})`) + tile(num(L.audio_viewers), 'viewers used Audio only');
+ $('lsNote').textContent = 'Hindi and Audio only plays in this period. Counted from 14 Dec 2026, when the player started recording the choice.';
+ // accounts
+ const prov = Object.entries(ac.providers || {}).map(([k, v]) => `${k === 'email' ? 'email' : k} ${v}`).join(' · ') || 'none';
+ $('accts').innerHTML = tile(num(ac.total), `accounts · sign in by ${esc(prov)}`) + tile(num(ac.unconfirmed), 'never confirmed their email') + tile(num(ac.never_watched), 'joined but never watched') + tile(num(ac.lapsed), 'no visit in 14+ days') + tile(num(ac.paid), 'have paid or gifted access') + tile(num(ac.pilots), 'active pilot invites');
+ // suggestions
+ if (f.joined && pc(f.watched, f.joined) < 60) ideas.push(`Only <b>${pc(f.watched, f.joined)}%</b> of new people watch anything. Put one short, strong episode right on the home page and in the welcome email.`);
+ if (ac.unconfirmed) ideas.push(`<b>${num(ac.unconfirmed)}</b> account${ac.unconfirmed === 1 ? ' has' : 's have'} not confirmed the email. Check spam placement, or resend the sign-in email.`);
+ if (f.watched && pc(f.returned, f.watched) < 40) ideas.push(`Just <b>${pc(f.returned, f.watched)}%</b> of new viewers come back another day. A weekly new-episode day and a reminder email could build the habit.`);
+ if (tot >= 5) ideas.push(`Most viewing starts on <b>${DOW[bestD]}s around ${hr12(bestH)}</b>. Release new episodes and post reels an hour or two before that.`);
+ const ranked = ['whisker', 'vedas', 'science'].filter(k => (dp[k] || {}).viewers).sort((x, y) => dp[y].avg - dp[x].avg);
+ if (ranked.length > 1) ideas.push(`<b>${SER_NAME[ranked[0]]}</b> keeps viewers longest (${dp[ranked[0]].avg} episodes each); ${SER_NAME[ranked[ranked.length - 1]]} the least (${dp[ranked[ranked.length - 1]].avg}). Lean new seasons toward what holds attention.`);
+ if (dr.length) ideas.push(`<b>${esc(epName(dr[0].id))}</b> is left early most often (${dr[0].fin}% finish). Worth a look at its opening and pace.`);
+ if (L.plays >= 10) ideas.push(L.hi_plays ? `Hindi is <b>${pc(L.hi_plays, L.plays)}%</b> of plays. ${pc(L.hi_plays, L.plays) >= 20 ? 'Worth dubbing more seasons and the other series.' : 'Keep an eye on it before dubbing more.'}` : 'Nobody has played Hindi yet. Make the language switch easier to spot before dubbing more.');
+ if (ac.lapsed) ideas.push(`<b>${num(ac.lapsed)}</b> viewer${ac.lapsed === 1 ? ' has' : 's have'} not been back in two weeks. A "new episodes" email could bring them back.`);
+ if (!ideas.length) ideas.push('Not enough viewing yet to suggest anything. Suggestions show up here as more people join and watch.');
+ $('ideas').innerHTML = ideas.map(x => `<li>${x}</li>`).join('');
+}
 async function loadUsage(d){
+ loadPlanning(d);
  DAYS = d; $('rng').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.d === d));
  $('kpi').innerHTML = '<div><b>…</b><small>Loading</small></div>';
  let u; try { u = await call('admin_usage', {days: d}); }

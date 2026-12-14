@@ -9,7 +9,7 @@
    window.WOTW_PROG
      .get(id)                 -> {p, d, c, t, n, title, poster, pg} or null   (p position s, d duration s, c finished, t ms)
      .tick(e, pos, dur)       call from timeupdate (cheap: writes at most every 5 s)
-     .played(e)               count one play (call when an episode starts playing)
+     .played(e, {l, a})       count one play (call when an episode starts playing; l language, a audio only)
      .done(e, dur)            mark finished
      .flush({keepalive})      send changes now
      .pull()                  merge the server's progress into this browser (signed in only) -> Promise<boolean>
@@ -57,7 +57,7 @@
     if (x.d && pos >= x.d - Math.min(15, x.d * 0.05)) x.c = true;
     if (Math.abs(x.p - was) >= 1) { mark(e.id, 0); write(); }
   }
-  function played(e){ const x = entry(e); x.n = (x.n || 0) + 1; x.t = now(); x.h = 0; mark(e.id, 1); write(true); }
+  function played(e, m){ const x = entry(e); if (m){ x.l = m.l || 'en'; x.a = !!m.a; } x.n = (x.n || 0) + 1; x.t = now(); x.h = 0; mark(e.id, 1); write(true); }
   function done(e, dur){ const x = entry(e); x.c = true; if (dur && isFinite(dur)) { x.d = dur; x.p = dur; } x.t = now(); mark(e.id, 0); write(true); flush(); }
 
   /* the viewer's token without waiting: '' when there is none or it has expired (then the next page load refreshes it) */
@@ -85,7 +85,7 @@
     const ids = Object.keys(D); if (!ids.length || !signedIn()) return;
     if (sending && !opt.keepalive) return sending;
     const batch = ids.sort((a, b) => ((P[b] || {}).t || 0) - ((P[a] || {}).t || 0)).slice(0, 100);
-    const items = batch.filter(id => P[id]).map(id => { const x = P[id]; return {id, p: x.p, d: x.d || null, c: !!x.c, n: D[id].n || 0, t: x.t || now()}; });
+    const items = batch.filter(id => P[id]).map(id => { const x = P[id]; const it = {id, p: x.p, d: x.d || null, c: !!x.c, n: D[id].n || 0, t: x.t || now()}; if (x.l) { it.l = x.l; it.a = !!x.a; } return it; });
     const sent = {}; batch.forEach(id => sent[id] = D[id].n || 0);
     // take them off the queue now; put them back if the call fails
     batch.forEach(id => { delete D[id]; sentIds.add(id); }); write(true);
