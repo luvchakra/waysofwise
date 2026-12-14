@@ -298,6 +298,20 @@
   "video": "s3e02.mp4"
  },
  {
+  "id": "s3e04",
+  "season": 3,
+  "n": 4,
+  "title": "The Boy Tied to the Post",
+  "len": "8:11",
+  "src": "/season?series=vedas&s=3#s3e04",
+  "poster": "img/vedas/s3e04.webp",
+  "blurb": "Baby and Tublu get stuck in the old lift in the dark, and Baby keeps calling for help. Baba tells the story of Shunahshepa, whose hymns loosened his ropes one by one, and Ma tells how the dawn set him free.",
+  "nugget": "When you're stuck, use your voice and keep calling. Every call loosens one knot.",
+  "source": "Rig Veda 1.24.1, 1.24.13; Aitareya Brahmana 7.13-18 (paraphrase)",
+  "page": "/season?series=vedas&s=3",
+  "video": "s3e04.mp4"
+ },
+ {
   "id": "s3e06",
   "season": 3,
   "n": 6,
