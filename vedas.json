@@ -312,6 +312,20 @@
   "video": "s3e04.mp4"
  },
  {
+  "id": "s3e05",
+  "season": 3,
+  "n": 5,
+  "title": "The Three Brothers Who Out-Built the Gods",
+  "len": "7:51",
+  "src": "/season?series=vedas&s=3#s3e05",
+  "poster": "img/vedas/s3e05.webp",
+  "blurb": "One box, four things, by Monday. Baba tells of the Ribhus, three human craftsmen who turned the gods' one cup into four, and Ma shares their real trick: three brains into one.",
+  "nugget": "The Ribhus became legends by getting really good at making things, together.",
+  "source": "Rig Veda 1.161.2 (rishi Dirghatamas); 1.161.3, 1.161.9 (paraphrase)",
+  "page": "/season?series=vedas&s=3",
+  "video": "s3e05.mp4"
+ },
+ {
   "id": "s3e06",
   "season": 3,
   "n": 6,
