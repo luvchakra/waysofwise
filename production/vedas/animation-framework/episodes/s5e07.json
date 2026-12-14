@@ -72,8 +72,8 @@
    "beats": [
     {
      "who": "narr",
-     "say": "The trophy stood on a table at the front of the school hall. And it was ridiculous.",
-     "tts": "[tease]The trophy stood on a table at the front of the school hall. [laugh]And it was ridiculous.",
+     "say": "The trophy stood at the front of the school hall. And it was ridiculous.",
+     "tts": "[tease]The trophy stood at the front of the school hall. [laugh]And it was ridiculous.",
      "sfx": "twinkle",
      "pause": 0.8
     },
@@ -147,14 +147,14 @@
    "beats": [
     {
      "who": "narr",
-     "say": "Then they saw the next table. The biggest Maitra Mansion boy, from the tug of war. Class 8.",
+     "say": "At the next table: the Maitra Mansion boy. Class 8.",
      "mood": "mystery",
      "sfx": "sting"
     },
     {
      "who": "maitra",
      "say": "Class 5? Cute. Good luck, kids.",
-     "tts": "[tease]Class five? Cute. [smug]Good luck, kids.",
+     "tts": "[tease]Class five? Cute. [proud]Good luck, kids.",
      "set": {
       "maitra": {
        "expr": "smug"
@@ -173,7 +173,7 @@
     },
     {
      "who": "narr",
-     "say": "On Friday, the final would be just two teams. Baby's three... and the Maitra boy's three.",
+     "say": "Friday's final: Baby's three against his three.",
      "mood": "mystery",
      "pause": 1.0
     }
@@ -209,19 +209,14 @@
    },
    "beats": [
     {
-     "who": "narr",
-     "say": "On Thursday evening, Baby sat on the roof with her flash cards, muttering capital cities.",
-     "mood": "warm"
-    },
-    {
      "who": "baby",
-     "say": "Baba, what if he buzzes first every single time?",
-     "tts": "[whine]Baba, what if he buzzes first every single time?"
+     "say": "Baba, what if he buzzes first every time? What if I call him an NPC in front of the whole school?",
+     "tts": "[whine]Baba, what if he buzzes first every time? [upset]What if I call him an NPC in front of the whole school?"
     },
     {
      "who": "baba",
-     "say": "Do you remember Yajnavalkya?",
-     "mood": "warm",
+     "say": "Please don't do the last one. Do you remember Yajnavalkya?",
+     "tts": "[laugh]Please don't do the last one. [warm]Do you remember Yajnavalkya?",
      "set": {
       "baba": {
        "expr": "smile"
@@ -240,18 +235,8 @@
     },
     {
      "who": "baba",
-     "say": "Years later, the Brihadaranyaka Upanishad tells of the biggest quiz in the whole Veda. And the prize was better than a trophy.",
-     "tts": "[mystery]Years later, the Brihadaranyaka Upanishad tells of the biggest quiz in the whole Veda. [tease]And the prize was better than a trophy."
-    },
-    {
-     "who": "baby",
-     "say": "Better than that trophy?",
-     "mood": "surprised",
-     "set": {
-      "baby": {
-       "expr": "surprised"
-      }
-     },
+     "say": "The Brihadaranyaka Upanishad has the biggest quiz in the Veda. And the prize beat any trophy.",
+     "tts": "[mystery]The Brihadaranyaka Upanishad has the biggest quiz in the Veda. [tease]And the prize beat any trophy.",
      "pause": 0.8
     }
    ]
@@ -274,28 +259,22 @@
    "beats": [
     {
      "who": "baba",
-     "say": "King Janaka of Videha held a great sacrifice. He brought in a thousand cows, and tied gold to the horns of every single one.",
+     "say": "King Janaka of Videha brought in a thousand cows, and tied gold to the horns of every single one.",
      "mood": "wonder",
      "sfx": "gong",
-     "pause": 0.8
+     "pause": 0.6
     },
     {
      "who": "baby",
-     "say": "A thousand cows with gold horns? That's not a prize. That's a flex.",
-     "tts": "[surprised]A thousand cows with gold horns? [tease]That's not a prize. That's a flex."
+     "say": "That's not a prize. That's a flex.",
+     "mood": "tease"
     },
     {
      "who": "baba",
-     "say": "Then Janaka said: whoever among you is the wisest, let him drive these cows home.",
-     "mood": "mystery",
-     "pause": 0.8
-    },
-    {
-     "who": "baba",
-     "say": "Nobody moved. Then Yajnavalkya turned to his student, very calmly, and said: My dear Samashravas, drive them home.",
-     "tts": "[mystery]Nobody moved. [tease]Then Yajnavalkya turned to his student, very calmly, and said: [sure]My dear Samashravas, drive them home.",
+     "say": "He said: whoever is the wisest, drive these cows home. Nobody moved. Then Yajnavalkya calmly told his student: drive them home.",
+     "tts": "[mystery]He said: whoever is the wisest, drive these cows home. Nobody moved. [tease]Then Yajnavalkya calmly told his student: [sure]drive them home.",
      "sfx": "pop",
-     "pause": 1.0
+     "pause": 0.8
     }
    ]
   },
@@ -350,21 +329,16 @@
      }
     },
     {
-     "who": "baby",
-     "say": "He said I just want the cows?! Bro is so honest. No cap.",
-     "tts": "[laugh]He said I just want the cows?! [tease]Bro is so honest. No cap.",
+     "who": "narr",
+     "say": "Baby fell over laughing. A flash card landed on Baba's forehead. Canberra.",
+     "tts": "[laugh]Baby fell over laughing. [tease]A flash card landed on Baba's forehead. Canberra.",
      "set": {
       "baby": {
        "expr": "laugh"
       }
      },
-     "sfx": "boing"
-    },
-    {
-     "who": "baba",
-     "say": "Then the questions began. And he answered them all.",
-     "mood": "mystery",
-     "pause": 0.8
+     "sfx": "boing",
+     "pause": 0.6
     },
     {
      "who": "ma",
@@ -384,25 +358,15 @@
      "sfx": "pop"
     },
     {
-     "who": "baby",
-     "say": "Who's Gargi?",
-     "mood": "curious",
-     "set": {
-      "baby": {
-       "expr": "think"
-      }
-     }
-    },
-    {
      "who": "ma",
-     "say": "Gargi Vachaknavi. My favourite person in the whole Upanishad. She asked the hardest questions of all.",
-     "tts": "[excited]Gargi Vachaknavi. [warm]My favourite person in the whole Upanishad. [proud]She asked the hardest questions of all.",
+     "say": "Gargi Vachaknavi. My favourite. She asked the hardest questions of all.",
+     "tts": "[excited]Gargi Vachaknavi. [warm]My favourite. [proud]She asked the hardest questions of all.",
      "set": {
       "ma": {
        "expr": "happy"
       }
      },
-     "pause": 0.8
+     "pause": 0.6
     }
    ]
   },
@@ -424,15 +388,20 @@
    "beats": [
     {
      "who": "ma",
-     "say": "She said: Yajnavalkya, everything in this world is woven on water, like threads in a cloth. So what is water woven on?",
+     "say": "She said: everything is woven on water, like threads in a cloth. So what is water woven on?",
      "mood": "mystery",
      "sfx": "twinkle"
     },
     {
      "who": "ma",
-     "say": "He said: on air. And air? On the sky. And the sky? On and on, higher and higher. Every answer, she asked what that was woven on.",
-     "tts": "[mystery]He said: on air. [curious]And air? [mystery]On the sky. [curious]And the sky? [wonder]On and on, higher and higher. Every answer, she asked what that was woven on.",
-     "pause": 0.6
+     "say": "On air. And air? The sky. And the sky? The sun, the moon, the stars, the gods. Eleven times she asked: and that?",
+     "tts": "[mystery]On air. [curious]And air? [mystery]The sky. [curious]And the sky? [wonder]The sun, the moon, the stars, the gods. [tease]Eleven times she asked: and that?"
+    },
+    {
+     "who": "baby",
+     "say": "She's doing the toddler but-why speedrun.",
+     "mood": "laugh",
+     "sfx": "pop"
     },
     {
      "who": "ma",
@@ -448,9 +417,9 @@
     },
     {
      "who": "ma",
-     "say": "It means she'd gone past where words can go. So Gargi sat down. But that's not the end.",
-     "tts": "[laugh]It means she'd gone past where words can go. [warm]So Gargi sat down. [tease]But that's not the end.",
-     "pause": 0.8
+     "say": "It means: past where words can go. She sat down. But she came back.",
+     "tts": "[laugh]It means she'd gone past where words can go. [warm]So she sat down. [tease]But she came back.",
+     "pause": 0.6
     }
    ]
   },
@@ -472,12 +441,7 @@
    "beats": [
     {
      "who": "ma",
-     "say": "She came back, with two questions.",
-     "tts": "[proud]She came back, [sure]with two questions."
-    },
-    {
-     "who": "ma",
-     "say": "And she said: like a warrior who strings his bow and takes two sharp arrows, I come at you with two questions.",
+     "say": "Like a warrior who strings his bow and takes two sharp arrows, I come at you with two questions.",
      "mood": "mystery",
      "sfx": "whoosh",
      "pause": 0.6
@@ -489,19 +453,14 @@
     },
     {
      "who": "baba",
-     "say": "And this time, Yajnavalkya gave his biggest answer. The Imperishable. Something that never breaks and never ends.",
-     "mood": "mystery",
-     "sfx": "twinkle"
-    },
-    {
-     "who": "baba",
-     "say": "Under the command of this Imperishable, Gargi, the sun and the moon stand in their places.",
-     "mood": "wonder",
-     "pause": 1.0
+     "say": "His answer: the Imperishable. Under its command, Gargi, the sun and the moon stand in their places.",
+     "tts": "[mystery]His answer: the Imperishable. [wonder]Under its command, Gargi, the sun and the moon stand in their places.",
+     "sfx": "twinkle",
+     "pause": 0.8
     },
     {
      "who": "ma",
-     "say": "Then Gargi told the sages: bow to him. None of you will ever beat him.",
+     "say": "And Gargi told the sages: bow to him. None of you will ever beat him.",
      "mood": "warm",
      "pause": 1.0
     }
@@ -545,7 +504,7 @@
    "beats": [
     {
      "who": "ma",
-     "say": "She didn't win the cows. But three thousand years later, everyone remembers her questions.",
+     "say": "She argued hard, never insulted him, and when his answer was good, she said so, out loud.",
      "mood": "warm",
      "set": {
       "ma": {
@@ -554,9 +513,34 @@
      }
     },
     {
+     "who": "baba",
+     "say": "She went for the idea, not the person. A writer called Paul Graham drew a ladder for this. Bottom rung: name-calling. Top rung: show exactly where the idea is wrong, and how to check.",
+     "tts": "[sure]She went for the idea, not the person. [warm]A writer called Paul Graham drew a ladder for this. [tease]Bottom rung: name-calling. [sure]Top rung: show exactly where the idea is wrong, and how to check."
+    },
+    {
+     "who": "baby",
+     "say": "So NPC is the bottom rung.",
+     "mood": "thinking",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "NPC is the basement.",
+     "mood": "laugh",
+     "set": {
+      "baba": {
+       "expr": "laugh"
+      }
+     }
+    },
+    {
      "who": "ma",
-     "say": "Your Grandpa taught me this verse when I was your age. I made a poster of Gargi.",
-     "tts": "[warm]Your Grandpa taught me this verse when I was your age. [laugh]I made a poster of Gargi."
+     "say": "Your Grandpa taught me this verse. I made a poster of Gargi.",
+     "tts": "[warm]Your Grandpa taught me this verse. [laugh]I made a poster of Gargi."
     },
     {
      "who": "baby",
@@ -568,7 +552,94 @@
       }
      },
      "hop": true,
-     "pause": 1.0
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s5e07_quizfinal",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "mrssen": {
+     "x": 0.5,
+     "s": 0.86,
+     "expr": "smile",
+     "prop": "book",
+     "y": 0.95,
+     "z": -1
+    },
+    "baby": {
+     "x": 0.22,
+     "s": 0.92,
+     "expr": "think"
+    },
+    "maitra": {
+     "x": 0.78,
+     "s": 0.95,
+     "expr": "neutral"
+    }
+   },
+   "beats": [
+    {
+     "who": "mrssen",
+     "say": "Which is the tallest mountain in the world?",
+     "mood": "curious",
+     "sfx": "pop"
+    },
+    {
+     "who": "maitra",
+     "say": "Mount Everest. Obviously.",
+     "mood": "proud",
+     "set": {
+      "maitra": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "Baby felt the bottom rung. She took a breath, and climbed.",
+     "tts": "[tease]Baby felt the bottom rung. [sure]She took a breath, and climbed.",
+     "pause": 0.4
+    },
+    {
+     "who": "baby",
+     "say": "Ma'am, he's right, Everest is the highest above the sea. But the tallest, bottom to top, might be Mauna Kea in Hawaii. It starts on the sea floor. Could we check?",
+     "tts": "[sure]Ma'am, he's right, Everest is the highest above the sea. [curious]But the tallest, bottom to top, might be Mauna Kea in Hawaii. It starts on the sea floor. [small]Could we check?"
+    },
+    {
+     "who": "mrssen",
+     "say": "Mauna Kea: over ten thousand metres from the sea floor. Everest: under nine thousand above the sea. Both right. Two points each!",
+     "tts": "[curious]Mauna Kea: over ten thousand metres from the sea floor. [sure]Everest: under nine thousand above the sea. [proud]Both right. Two points each!",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "maitra",
+     "say": "Half a mountain underwater counts?",
+     "mood": "surprised",
+     "set": {
+      "maitra": {
+       "expr": "surprised"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "It counts. You were still right about Everest.",
+     "mood": "warm",
+     "pause": 0.8
     }
    ]
   },
@@ -592,19 +663,19 @@
      "x": 0.29,
      "s": 0.92,
      "expr": "think"
+    },
+    "maitra": {
+     "x": 0.72,
+     "s": 0.95,
+     "expr": "laugh",
+     "prop": "s5e07_trophy"
     }
    },
    "beats": [
     {
      "who": "narr",
-     "say": "The final was close. Rhea got the rivers. Rohan got the cricket. Baby got the planets.",
-     "mood": "excited",
-     "sfx": "pop"
-    },
-    {
-     "who": "narr",
-     "say": "After the last round, the score was 48 to 46.",
-     "tts": "[mystery]After the last round, the score was forty-eight to forty-six.",
+     "say": "The final score was 48 to 46.",
+     "tts": "[mystery]The final score was forty-eight to forty-six.",
      "pause": 0.6
     },
     {
@@ -618,20 +689,6 @@
      },
      "sfx": "powerdown",
      "pause": 0.8
-    },
-    {
-     "who": "maitra",
-     "say": "Yes!",
-     "mood": "excited",
-     "set": {
-      "maitra": {
-       "x": 0.72,
-       "s": 0.95,
-       "expr": "laugh",
-       "prop": "s5e07_trophy",
-       "enter": true
-      }
-     }
     },
     {
      "who": "narr",
@@ -667,14 +724,14 @@
    "beats": [
     {
      "who": "mrssen",
-     "say": "Before we finish. Any questions from the teams? For me?",
-     "tts": "[warm]Before we finish. [tease]Any questions from the teams? For me?",
+     "say": "Any questions, for me?",
+     "tts": "[tease]Any questions, for me?",
      "sfx": "pop"
     },
     {
-     "who": "narr",
-     "say": "Silence. Then Baby put her hand up.",
-     "mood": "mystery",
+     "who": "baby",
+     "say": "The trophy is brass. Brass is copper and zinc. Copper is atoms. Atoms are tiny particles. What are those made of? Where does it stop?",
+     "tts": "[curious]The trophy is brass. Brass is copper and zinc. Copper is atoms. Atoms are tiny particles. [wonder]What are those made of? [curious]Where does it stop?",
      "set": {
       "baby": {
        "x": 0.29,
@@ -682,24 +739,7 @@
        "expr": "think",
        "enter": true
       }
-     },
-     "pause": 0.6
-    },
-    {
-     "who": "baby",
-     "say": "Ma'am. The trophy is brass. Brass is copper. Copper is atoms. Atoms are tiny particles. What are those made of? Where does it stop?",
-     "tts": "[curious]Ma'am. The trophy is brass. Brass is copper. Copper is atoms. Atoms are tiny particles. [wonder]What are those made of? [curious]Where does it stop?"
-    },
-    {
-     "who": "narr",
-     "say": "The hall went quiet. Then Mrs Sen laughed.",
-     "tts": "[mystery]The hall went quiet. [laugh]Then Mrs Sen laughed.",
-     "set": {
-      "mrssen": {
-       "expr": "laugh"
-      }
-     },
-     "pause": 0.6
+     }
     },
     {
      "who": "mrssen",
@@ -744,8 +784,8 @@
    "beats": [
     {
      "who": "maitra",
-     "say": "Okay. That was a good question. What's the answer?",
-     "tts": "[small]Okay. That was a good question. [curious]What's the answer?",
+     "say": "Okay. Good question. What's the answer?",
+     "tts": "[small]Okay. Good question. [curious]What's the answer?",
      "set": {
       "maitra": {
        "x": 0.72,
@@ -758,8 +798,8 @@
     },
     {
      "who": "baby",
-     "say": "Nobody knows. That's the cool part.",
-     "tts": "[sure]Nobody knows. [proud]That's the cool part.",
+     "say": "Nobody knows. That's the cool part. Also, you buzz scary fast.",
+     "tts": "[sure]Nobody knows. [proud]That's the cool part. [laugh]Also, you buzz scary fast.",
      "set": {
       "baby": {
        "expr": "smug"
@@ -768,13 +808,74 @@
     },
     {
      "who": "maitra",
-     "say": "Can you send it to me? The question?",
+     "say": "Can you send me the question?",
      "mood": "curious",
      "set": {
       "maitra": {
        "expr": "smile"
       }
      },
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "school",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "rohan": {
+     "x": 0.2,
+     "s": 0.82,
+     "expr": "laugh"
+    },
+    "baby": {
+     "x": 0.5,
+     "s": 0.86,
+     "expr": "laugh",
+     "prop": "book",
+     "y": 0.97
+    },
+    "rhea": {
+     "x": 0.8,
+     "s": 0.82,
+     "expr": "laugh"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "The trophy would not fit in the Maitra family's car. Not lying down. Not sideways.",
+     "tts": "[tease]The trophy would not fit in the Maitra family's car. [laugh]Not lying down. Not sideways.",
+     "sfx": "boing"
+    },
+    {
+     "who": "narr",
+     "say": "It went home in the front seat of an auto, like a very shiny uncle. The Maitra boy walked.",
+     "mood": "laugh",
+     "pause": 0.6
+    },
+    {
+     "who": "baby",
+     "say": "Main character energy. Told you.",
+     "tts": "[tease]Main character energy. [proud]Told you.",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "hop": true,
      "pause": 1.0
     }
    ]
@@ -804,14 +905,9 @@
    },
    "beats": [
     {
-     "who": "narr",
-     "say": "That night, Baby opened the fat notebook called The Action Manual, and wrote.",
-     "mood": "warm"
-    },
-    {
      "who": "baby",
-     "say": "Rule 7. Ask the brave question. Even if your head nearly falls off. Gargi.",
-     "tts": "[proud]Rule seven. [sure]Ask the brave question. [tease]Even if your head nearly falls off. [warm]Gargi.",
+     "say": "Rule 7. Ask the brave question. Argue with the idea, not the person. Even if your head nearly falls off.",
+     "tts": "[proud]Rule seven. [sure]Ask the brave question. Argue with the idea, not the person. [tease]Even if your head nearly falls off.",
      "set": {
       "baby": {
        "expr": "smug"
@@ -926,7 +1022,7 @@
    "kicker": "Nugget",
    "lines": [
     "Gargi didn't win the cows, but her questions are remembered three thousand years later.",
-    "A brave question can be worth more than a trophy."
+    "Ask the brave question. Argue with the idea, not the person, and say so when they're right."
    ],
    "dur": 8
   },
@@ -934,9 +1030,9 @@
    "kind": "text",
    "kicker": "Explore with Baby",
    "lines": [
-    "Pick a spoon or a mango. Ask \"what is it made of?\" again and again, like Gargi.",
-    "At dinner, everyone asks one question nobody can answer. Vote for the best.",
-    "Draw Gargi with two arrows shaped like question marks."
+    "Climb the ladder: in a friendly argument, say what the other side got right, then \"I see it differently, because...\", then how to check.",
+    "Pick a mango. Ask \"what is it made of?\" again and again, like Gargi.",
+    "Tallest or highest? Compare Everest and Mauna Kea."
    ],
    "dur": 12
   },
@@ -944,8 +1040,8 @@
    "kind": "text",
    "kicker": "Sources",
    "lines": [
-    "Brihadaranyaka Upanishad 3.1.1-2, 3.6.1, 3.8.2, 3.8.9 (3.8.12 paraphrase); White Yajur Veda. Translations: Madhavananda; Krishnananda.",
-    "Callbacks: The Partridge Problem (S5 Ep 1), Girls Who Wrote the Veda (S3 Ep 6), the tug of war (S3 Ep 3)."
+    "Brihadaranyaka Upanishad 3.1.1-2, 3.6.1, 3.8.2, 3.8.9 (3.8.12 paraphrase); White Yajur Veda. Madhavananda; Krishnananda.",
+    "Paul Graham, How to Disagree (2008). Mountains: Guinness World Records. Callbacks: S5 Ep 1, S3 Ep 6, S3 Ep 3."
    ],
    "dur": 8
   },

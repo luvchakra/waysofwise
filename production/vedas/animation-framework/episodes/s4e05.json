@@ -75,7 +75,7 @@
    "beats": [
     {
      "who": "narr",
-     "say": "Rohan had been staring at the same maths problem for three days.",
+     "say": "Rohan had been stuck on one maths problem for three days. And scratching for three days.",
      "mood": "tease",
      "sfx": "sting"
     },
@@ -85,14 +85,9 @@
      "tts": "[curious]Each number is the sum of the two before, times its position... [whine]I don't get it!"
     },
     {
-     "who": "baby",
-     "say": "Ask your tutor.",
-     "mood": "neutral"
-    },
-    {
      "who": "rohan",
-     "say": "He said it's above Olympiad level. And the Olympiad is in two weeks.",
-     "mood": "disappointed",
+     "say": "My tutor says it's above Olympiad level. And the mosquitoes think I'm a buffet. Forty-two bites. I counted.",
+     "tts": "[disappointed]My tutor says it's above Olympiad level. [whine]And the mosquitoes think I'm a buffet. Forty-two bites. I counted.",
      "set": {
       "rohan": {
        "expr": "wail"
@@ -140,6 +135,82 @@
    ]
   },
   {
+   "bg": "street_dawn",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.3,
+     "s": 0.92,
+     "expr": "happy"
+    },
+    "rohan": {
+     "x": 0.7,
+     "s": 0.9,
+     "expr": "surprised"
+    },
+    "bhulu": {
+     "x": 0.5,
+     "s": 0.6,
+     "expr": "neutral",
+     "y": 1.0,
+     "z": 1
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Rohan took it literally. Next morning, he lay flat in the lane and looked under every parked car.",
+     "mood": "tease",
+     "set": {
+      "rohan": {
+       "expr": "think"
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "Car one: Bhulu, fast asleep. Car two: a cricket ball. Car three: a very angry cat.",
+     "mood": "laugh",
+     "sfx": "boing"
+    },
+    {
+     "who": "narr",
+     "say": "Rohan shot backwards and sat in a puddle.",
+     "mood": "laugh",
+     "set": {
+      "rohan": {
+       "expr": "shock"
+      }
+     },
+     "sfx": "whoosh",
+     "pause": 0.6
+    },
+    {
+     "who": "baby",
+     "say": "Feluda never sits in puddles. Feluda asks around.",
+     "mood": "tease",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "pause": 0.8
+    }
+   ]
+  },
+  {
    "bg": "rooftop_eve",
    "music": "fun",
    "cam": [
@@ -171,16 +242,6 @@
    },
    "beats": [
     {
-     "who": "baby",
-     "say": "The man under the car. That's our only clue.",
-     "mood": "mystery"
-    },
-    {
-     "who": "rohan",
-     "say": "Maybe he's a robot. Or he lives in a car.",
-     "mood": "curious"
-    },
-    {
      "who": "baba",
      "say": "The Upanishads have a search like this. A king's only clue was... the man with the cart.",
      "mood": "mystery",
@@ -193,11 +254,6 @@
        "enter": true
       }
      }
-    },
-    {
-     "who": "baby",
-     "say": "Tell me. It might help.",
-     "mood": "curious"
     },
     {
      "who": "baba",
@@ -235,36 +291,20 @@
    "beats": [
     {
      "who": "baba",
-     "say": "One night the king was sleeping on his roof. Two swans flew over.",
-     "mood": "mystery",
+     "say": "One night the king slept on his roof. Two swans flew over. The first said: careful! The king's glory might burn you!",
+     "mood": "surprised",
      "sfx": "twinkle"
     },
     {
      "who": "baba",
-     "say": "The first swan said: Careful! King Janashruti's glory shines up to the sky. It might burn you!",
-     "mood": "surprised"
-    },
-    {
-     "who": "baba",
-     "say": "And the other swan said: Oh please. Who is this king you talk about as if he were Raikva, the man with the cart?",
+     "say": "And the other swan said: oh please. You talk about him as if he were Raikva, the man with the cart!",
      "mood": "tease",
      "sfx": "boing"
     },
     {
      "who": "baby",
-     "say": "Burn! The swan dissed the king.",
-     "mood": "laugh"
-    },
-    {
-     "who": "baba",
-     "say": "In dice, the winning throw takes all the lower ones. Like that, all the good people do goes to Raikva.",
-     "mood": "mystery",
-     "pause": 0.8
-    },
-    {
-     "who": "baby",
-     "say": "Dice again? Loot box flashbacks.",
-     "mood": "proud",
+     "say": "Burn! The swan gave the king a one-star review.",
+     "mood": "laugh",
      "pause": 1.0
     }
    ]
@@ -287,21 +327,15 @@
    "beats": [
     {
      "who": "baba",
-     "say": "The king woke up shaken. His servant searched every city for Raikva. Nothing. So the king said: look where someone like him would actually be.",
+     "say": "The king's servant searched every city. No Raikva. No map pin.",
      "mood": "mystery"
     },
     {
      "who": "baba",
-     "say": "And there he was. The greatest sage in the land, under a cart... scratching his itchy back.",
+     "say": "And there he was. The greatest sage in the land, under a cart... scratching his itchy skin.",
      "mood": "laugh",
      "sfx": "boing",
      "pause": 0.6
-    },
-    {
-     "who": "baby",
-     "say": "Scratching his itches! Under a cart!",
-     "mood": "laugh",
-     "pause": 1.0
     }
    ]
   },
@@ -324,40 +358,99 @@
     "baby": {
      "x": 0.27,
      "s": 0.9,
-     "expr": "think"
+     "expr": "laugh"
     },
     "rohan": {
      "x": 0.5,
      "s": 0.84,
-     "expr": "smile",
+     "expr": "confused",
      "y": 0.9,
      "z": -1
     }
    },
    "beats": [
     {
+     "who": "narr",
+     "say": "Everyone laughed. Then they looked at Rohan's hand. Scratching.",
+     "mood": "tease",
+     "set": {
+      "rohan": {
+       "expr": "shock"
+      }
+     },
+     "pause": 0.6
+    },
+    {
+     "who": "rohan",
+     "say": "Oh no. I'm Raikva.",
+     "mood": "disappointed",
+     "set": {
+      "rohan": {
+       "expr": "wail"
+      }
+     },
+     "sfx": "sting",
+     "pause": 0.8
+    },
+    {
      "who": "ma",
-     "say": "The same chapter of the Chandogya has the best part. Want it?",
+     "say": "Not yet, you're not. Give me that arm, and stop scratching.",
      "mood": "tease",
      "set": {
       "ma": {
        "x": 0.74,
        "s": 0.95,
        "expr": "smile",
+       "prop": "steelbowl",
        "enter": true
       }
-     },
-     "sfx": "pop"
-    },
-    {
-     "who": "ma",
-     "say": "The king came with six hundred cows, a gold necklace and a chariot. Teach me, he said.",
-     "mood": "warm"
+     }
     },
     {
      "who": "rohan",
-     "say": "And Raikva said yes.",
-     "mood": "sure"
+     "say": "But scratching feels so good!",
+     "mood": "whine"
+    },
+    {
+     "who": "ma",
+     "say": "For three seconds. Scratching makes a tiny pain. Your brain calms it with a chemical called serotonin, which turns the itch up.",
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "Scientists found it in mice in 2014. So the itch comes back louder.",
+     "mood": "tease"
+    },
+    {
+     "who": "baby",
+     "say": "An itch loop. Like a video that autoplays.",
+     "mood": "laugh",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "Skin doctors say: a cool, damp cloth for five to ten minutes. And loose cotton in sticky weather.",
+     "mood": "sure",
+     "set": {
+      "rohan": {
+       "expr": "surprised"
+      }
+     }
+    },
+    {
+     "who": "rohan",
+     "say": "It's... actually working.",
+     "mood": "wonder",
+     "set": {
+      "rohan": {
+       "expr": "happy"
+      }
+     },
+     "pause": 0.8
     }
    ]
   },
@@ -379,7 +472,17 @@
    "beats": [
     {
      "who": "ma",
-     "say": "Raikva said: Take your cows, your necklace and your chariot, and go away.",
+     "say": "Now, the king came to Raikva with six hundred cows, a gold necklace and a chariot pulled by mules.",
+     "mood": "warm"
+    },
+    {
+     "who": "rohan",
+     "say": "A mule-powered limo.",
+     "mood": "tease"
+    },
+    {
+     "who": "ma",
+     "say": "Raikva said: take your cows, your necklace and your chariot, and go away.",
      "mood": "tease",
      "sfx": "sting"
     },
@@ -390,7 +493,7 @@
     },
     {
      "who": "ma",
-     "say": "You can't buy it. The king came back, humbler, ready to listen. Only then did Raikva teach him.",
+     "say": "You can't buy it. The king came back humbler, ready to listen. Only then did Raikva teach him.",
      "mood": "warm",
      "pause": 1.0
     }
@@ -434,11 +537,6 @@
    "dark": 0.3,
    "beats": [
     {
-     "who": "baby",
-     "say": "What did he teach?",
-     "mood": "curious"
-    },
-    {
      "who": "narr",
      "say": "Ma lit a little diya, then blew it out. A thin line of smoke rose... and disappeared.",
      "mood": "wonder",
@@ -477,13 +575,7 @@
    "beats": [
     {
      "who": "ma",
-     "say": "When the sun sets, the moon sets, when water dries up, they all go into the air.",
-     "mood": "wonder",
-     "pause": 0.6
-    },
-    {
-     "who": "ma",
-     "say": "And inside us, the breath is the great gatherer. When you sleep, your speech, sight, hearing and thoughts all go into your breath, until you wake.",
+     "say": "And inside us, the breath is the great gatherer. When you sleep, your speech, sight, hearing and thoughts all go into your breath.",
      "mood": "warm"
     },
     {
@@ -497,44 +589,7 @@
      "say": "Baby took a deep breath, without even meaning to.",
      "mood": "wonder",
      "sfx": "twinkle",
-     "pause": 1.4
-    }
-   ]
-  },
-  {
-   "bg": "street_dawn",
-   "music": "mystic",
-   "cam": [
-    [
-     1.0,
-     0.5,
-     0.5
-    ],
-    [
-     1.05,
-     0.5,
-     0.52
-    ]
-   ],
-   "cast": {
-    "baby": {
-     "x": 0.3,
-     "s": 0.92,
-     "expr": "happy"
-    },
-    "rohan": {
-     "x": 0.7,
-     "s": 0.9,
-     "expr": "surprised"
-    }
-   },
-   "beats": [
-    {
-     "who": "narr",
-     "say": "Next day, the paan shop uncle pointed down the lane. The man under the car? That's Bishu.",
-     "mood": "tease",
-     "sfx": "pop",
-     "pause": 0.8
+     "pause": 1.2
     }
    ]
   },
@@ -572,7 +627,7 @@
    "beats": [
     {
      "who": "narr",
-     "say": "An oily shed, tyres, an old radio, and two legs in greasy trousers sticking out from under a white Ambassador.",
+     "say": "The paan shop uncle pointed them to Bishu's garage. Two greasy legs stuck out from under a white Ambassador.",
      "mood": "mystery",
      "sfx": "sting"
     },
@@ -593,22 +648,14 @@
     },
     {
      "who": "narr",
-     "say": "The legs did not move.",
-     "mood": "disappointed",
-     "set": {
-      "rohan": {
-       "expr": "sad"
-      }
-     },
-     "pause": 1.0
-    },
-    {
-     "who": "narr",
      "say": "Baby remembered Raikva. And the king, coming back humbler.",
      "mood": "warm",
      "set": {
       "baby": {
        "expr": "think"
+      },
+      "rohan": {
+       "expr": "sad"
       }
      },
      "pause": 0.6
@@ -661,7 +708,7 @@
    "beats": [
     {
      "who": "narr",
-     "say": "A long pause. Then out slid Bishu-da. Grey stubble, greasy face, very sharp eyes.",
+     "say": "Out slid Bishu-da. Grey stubble, greasy face, very sharp eyes.",
      "mood": "wonder",
      "set": {
       "s4e05_bishu": {
@@ -672,16 +719,6 @@
       }
      },
      "sfx": "pop"
-    },
-    {
-     "who": "s4e05_bishu",
-     "say": "Wait until I'm finished, eh? Show me.",
-     "mood": "tease",
-     "set": {
-      "s4e05_bishu": {
-       "expr": "smile"
-      }
-     }
     },
     {
      "who": "s4e05_bishu",
@@ -696,7 +733,7 @@
     },
     {
      "who": "narr",
-     "say": "He drew numbers in the dust with a spanner. Twenty minutes later, Rohan really understood it.",
+     "say": "He drew numbers in the dust. Twenty minutes later, Rohan really understood it.",
      "mood": "warm",
      "set": {
       "rohan": {
@@ -707,26 +744,69 @@
     },
     {
      "who": "rohan",
-     "say": "How do you know all this?",
+     "say": "My tutor said it was above Olympiad level.",
      "mood": "curious"
     },
     {
      "who": "s4e05_bishu",
-     "say": "I wanted to study maths. Then my father got sick. But numbers don't leave just because your hands are oily.",
-     "mood": "warm",
+     "say": "Above Olympiad level? It's below-car level.",
+     "mood": "tease",
      "set": {
       "s4e05_bishu": {
-       "expr": "soft"
+       "expr": "grin"
+      }
+     },
+     "sfx": "pop",
+     "pause": 0.6
+    },
+    {
+     "who": "narr",
+     "say": "Then Bishu-da scratched his own back. Hard. With the spanner.",
+     "mood": "laugh",
+     "set": {
+      "s4e05_bishu": {
+       "expr": "neutral"
+      }
+     },
+     "sfx": "boing"
+    },
+    {
+     "who": "baby",
+     "say": "Bishu-da! Cool, damp cloth. Five to ten minutes. Scratching makes it worse.",
+     "mood": "sure",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "s4e05_bishu",
+     "say": "Who taught you that?",
+     "mood": "surprised",
+     "set": {
+      "s4e05_bishu": {
+       "expr": "surprised"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "A sage under a cart. Sort of.",
+     "mood": "tease",
+     "set": {
+      "baby": {
+       "expr": "grin"
       }
      }
     },
     {
      "who": "s4e05_bishu",
      "say": "Now go. Come back if you get stuck. No chocolates.",
-     "mood": "tease",
+     "mood": "laugh",
      "set": {
       "s4e05_bishu": {
-       "expr": "grin"
+       "expr": "laugh"
       }
      },
      "pause": 1.0
@@ -755,37 +835,49 @@
      "expr": "happy"
     },
     "rohan": {
-     "x": 0.7,
-     "s": 0.9,
-     "expr": "grin"
+     "x": 0.5,
+     "s": 0.82,
+     "expr": "grin",
+     "y": 0.9,
+     "z": -1
     }
    },
    "beats": [
     {
-     "who": "rohan",
-     "say": "He was literally a man under a car. Mr Bose wasn't joking.",
-     "mood": "laugh"
-    },
-    {
-     "who": "baby",
-     "say": "Raikva... but with an Ambassador.",
-     "mood": "tease",
-     "set": {
-      "baby": {
-       "expr": "smug"
-      }
-     },
-     "sfx": "pop"
-    },
-    {
      "who": "narr",
-     "say": "Rohan did well at the Olympiad. And every Sunday, he went back to Bishu's garage. Not to pay. To ask.",
+     "say": "Every Sunday, Rohan went back to Bishu's garage. Not to pay. To ask. And he stopped scratching. Mostly.",
      "mood": "warm",
      "set": {
       "rohan": {
        "expr": "happy"
       }
      },
+     "pause": 0.8
+    },
+    {
+     "who": "baby",
+     "say": "Junior Science Camp starts Monday! Two weeks. I'll come back knowing literally everything.",
+     "mood": "excited",
+     "set": {
+      "baby": {
+       "expr": "happy"
+      }
+     },
+     "hop": true
+    },
+    {
+     "who": "baba",
+     "say": "That is what worries me.",
+     "mood": "tease",
+     "set": {
+      "baba": {
+       "x": 0.74,
+       "s": 1.0,
+       "expr": "smug",
+       "enter": true
+      }
+     },
+     "sfx": "pop",
      "pause": 1.4
     }
    ]
@@ -802,27 +894,27 @@
   },
   {
    "ref": "CU 4.1.3",
-   "refl": "Chandogya Upanishad 4.1.3 · the second swan",
+   "refl": "Chandogya Upanishad 4.1.3 · the swan in front",
    "dur": 13,
-   "deva": "यो नु कथं सयुग्वा\nरैक्व इति",
-   "iast": "yo nu kathaṃ sayugvā\nraikva iti",
-   "meaning": "\"Who is this Raikva, the man with the cart?\""
+   "deva": "कम्वर एनमेतत्सन्तं\nसयुग्वानमिव रैक्वमात्थेति",
+   "iast": "kam vara enam etat santaṃ\nsayugvānam iva raikvam āttheti",
+   "meaning": "\"Who is this fellow you speak of as if he were Raikva with the cart?\""
+  },
+  {
+   "ref": "CU 4.1.8",
+   "refl": "Chandogya Upanishad 4.1.8 · the servant finds him",
+   "dur": 13,
+   "deva": "सोऽधस्ताच्छकटस्य\nपामानं कषमाणमुपोपविवेश",
+   "iast": "so 'dhastāc chakaṭasya\npāmānaṃ kaṣamāṇam upopaviveśa",
+   "meaning": "He came upon a man under a cart, scratching his itches, and sat down near him."
   },
   {
    "ref": "CU 4.3.1",
-   "refl": "Chandogya Upanishad 4.3.1 · first half",
+   "refl": "Chandogya Upanishad 4.3.1",
    "dur": 13,
-   "deva": "वायुर्वाव संवर्गो",
-   "iast": "vāyur vāva saṃvargo",
-   "meaning": "The wind, truly, is the great gatherer."
-  },
-  {
-   "ref": "CU 4.3.1",
-   "refl": "Chandogya Upanishad 4.3.1 · second half",
-   "dur": 13,
-   "deva": "यदा वा अग्निरुद्वायति\nवायुमेवाप्येति",
-   "iast": "yadā vā agnir udvāyati\nvāyum evāpyeti",
-   "meaning": "When a fire goes out, it goes into the wind."
+   "deva": "वायुर्वाव संवर्गो\nयदा वा अग्निरुद्वायति वायुमेवाप्येति",
+   "iast": "vāyur vāva saṃvargo\nyadā vā agnir udvāyati vāyum evāpyeti",
+   "meaning": "The wind, truly, is the great gatherer. When a fire goes out, it goes into the wind."
   },
   {
    "ref": "CU 4.3.3",
@@ -853,8 +945,8 @@
    "kind": "text",
    "kicker": "Explore with Baby",
    "lines": [
+    "Itch test: next bite, don't scratch. Hold a cool, damp cloth on it for 5 to 10 minutes.",
     "With a grown-up, blow out a candle. Where did the flame go?",
-    "Lie down and feel your breath for one minute. What else goes quiet?",
     "Find a hidden expert in your lane, and ask what they're good at."
    ],
    "dur": 12
@@ -863,10 +955,11 @@
    "kind": "text",
    "kicker": "Sources",
    "lines": [
-    "Chandogya Upanishad 4.1.3, 4.3.1, 4.3.3; the king, the swans, the search and the gifts: CU 4.1-4.2 (paraphrase).",
-    "Callbacks: The Loot Box Trap (S1 Ep 2), The Boy Who Told the Truth (S4 Ep 4)."
+    "Chandogya Upanishad 4.1.3, 4.1.8, 4.3.1, 4.3.3; the swans, the search and the gifts: CU 4.1-4.2 (paraphrase).",
+    "Itch: Washington University in St. Louis, Neuron, 2014 (in mice); American Academy of Dermatology, 2024.",
+    "Callbacks: The Loot Box Trap (S1 Ep 2), The Dog Detective (S3 Ep 1), The Boy Who Told the Truth (S4 Ep 4)."
    ],
-   "dur": 8
+   "dur": 12
   },
   {
    "kind": "title",

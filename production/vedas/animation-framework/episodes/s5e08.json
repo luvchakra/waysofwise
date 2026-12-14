@@ -55,12 +55,12 @@
    "beats": [
     {
      "who": "narr",
-     "say": "At five forty in the afternoon, the sky over Kolkata went the colour of a bruise.",
+     "say": "At five forty, the sky over Kolkata went the colour of a bruise. The April storm. Kalbaishakhi.",
      "mood": "mystery"
     },
     {
      "who": "narr",
-     "say": "The April storm. Kalbaishakhi. Baby ran up to the roof to rescue her plants.",
+     "say": "Baby ran up to the roof to rescue her plants. Somebody's bedsheet flew past like a ghost.",
      "mood": "excited",
      "set": {
       "baby": {
@@ -69,21 +69,16 @@
        "expr": "scared",
        "enter": true
       }
-     }
-    },
-    {
-     "who": "narr",
-     "say": "The wind came like a train. Somebody's bedsheet flew past like a ghost.",
-     "mood": "excited",
+     },
      "sfx": "whoosh"
     },
     {
      "who": "narr",
-     "say": "Then, the first crack of thunder.",
+     "say": "Then a white flash, and a crack of thunder.",
      "mood": "whisper",
      "sfx": "s5e08_crack",
-     "sfx_at": 0.6,
-     "pause": 1.6,
+     "sfx_at": 0.4,
+     "pause": 1.4,
      "set": {
       "baby": {
        "expr": "shock"
@@ -101,7 +96,69 @@
      "say": "She dropped the tulsi pot and ran back down with only the chilli plant.",
      "mood": "laugh",
      "sfx": "boing",
-     "pause": 0.8
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "bg": "s5e08_stairs",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "sad"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "neutral"
+    }
+   },
+   "beats": [
+    {
+     "who": "baba",
+     "say": "Never the roof, in lightning. Not for the tulsi. Not for anything.",
+     "mood": "sure",
+     "set": {
+      "baba": {
+       "expr": "neutral"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "The chilli was very brave, though.",
+     "mood": "small"
+    },
+    {
+     "who": "baba",
+     "say": "The chilli is a chilli. You are the only Baby we have.",
+     "tts": "[sure]The chilli is a chilli. [warm]You are the only Baby we have.",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "Then the lights went out.",
+     "mood": "whisper",
+     "sfx": "powerdown",
+     "pause": 0.6
     }
    ]
   },
@@ -136,32 +193,19 @@
    },
    "beats": [
     {
-     "who": "narr",
-     "say": "Halfway down the stairs, the lights went out.",
-     "mood": "whisper",
-     "sfx": "powerdown",
-     "pause": 0.6
-    },
-    {
      "who": "mishti",
      "say": "Power cut!",
      "mood": "shocked"
     },
     {
      "who": "bonny",
-     "say": "The lift! Someone's stuck in the lift!",
+     "say": "The lift! Haru-da's stuck in the lift!",
      "mood": "shocked",
      "hop": true
     },
     {
      "who": "narr",
-     "say": "It was Haru-da, the liftman, stuck between two floors.",
-     "mood": "disappointed",
-     "pause": 0.6
-    },
-    {
-     "who": "narr",
-     "say": "Soon half the building was sitting on the stairs. The Ghosh twins brought biscuits.",
+     "say": "Soon half the building was on the stairs. The Ghosh twins brought biscuits.",
      "mood": "warm"
     },
     {
@@ -220,8 +264,8 @@
     },
     {
      "who": "tublu",
-     "say": "My game was SAVING! It was at ninety-nine percent! The WiFi DIED! I'm going to lose EVERYTHING!",
-     "tts": "[whine]My game was saving! [upset]It was at ninety-nine percent! [wail]The WiFi died! I'm going to lose everything!",
+     "say": "My game was SAVING! Ninety-nine percent! The WiFi DIED!",
+     "tts": "[whine]My game was saving! [upset]Ninety-nine percent! [wail]The WiFi died!",
      "set": {
       "tublu": {
        "expr": "wail"
@@ -230,7 +274,7 @@
     },
     {
      "who": "narr",
-     "say": "He kicked the step. He threw his slipper. It hit Bonny.",
+     "say": "He threw his slipper. It hit Bonny.",
      "mood": "laugh",
      "sfx": "boing",
      "set": {
@@ -252,20 +296,91 @@
        "z": 1,
        "enter": true
       }
+     },
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "bg": "s5e08_stairs",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "think"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile",
+     "prop": "torch"
+    },
+    "tublu": {
+     "x": 0.5,
+     "s": 0.8,
+     "expr": "sad",
+     "y": 0.94,
+     "z": -1
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "The window flashed white.",
+     "mood": "mystery",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "baba",
+     "say": "Count. Out loud.",
+     "mood": "sure"
+    },
+    {
+     "who": "baby",
+     "say": "One rasgulla. Two rasgulla. Three rasgulla. Four rasgulla. Five rasgulla. Six...",
+     "tts": "[curious]One rasgulla. Two rasgulla. Three rasgulla. Four rasgulla. Five rasgulla. [surprised]Six...",
+     "sfx": "s5e08_crack",
+     "sfx_at": 0.9
+    },
+    {
+     "who": "baba",
+     "say": "Six seconds. Divide by three: two kilometres. Light reaches us at once, but sound walks. About three seconds for every kilometre.",
+     "tts": "[sure]Six seconds. Divide by three: two kilometres. [warm]Light reaches us at once, but sound walks. [sure]About three seconds for every kilometre."
+    },
+    {
+     "who": "baba",
+     "say": "If you can hear thunder, lightning can reach you. When thunder roars, go indoors. No roofs, no trees.",
+     "mood": "sure"
+    },
+    {
+     "who": "baby",
+     "say": "And rasgullas, because one Mississippi is too far from Kolkata.",
+     "mood": "tease",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
      }
     },
     {
-     "who": "narr",
-     "say": "Then the thunder came again, long and low. The window rattled.",
-     "mood": "mystery",
-     "sfx": "s5e08_thunder",
-     "pause": 1.4
-    },
-    {
-     "who": "narr",
-     "say": "Da... da... da...",
-     "tts": "[whisper]Da... da... da...",
-     "pause": 1.0
+     "who": "tublu",
+     "say": "Now I'm hungry.",
+     "mood": "whine",
+     "sfx": "pop",
+     "pause": 0.6
     }
    ]
   },
@@ -299,40 +414,28 @@
    },
    "beats": [
     {
-     "who": "baby",
-     "say": "Did you hear that? It sounded like it was saying something.",
-     "tts": "[surprised]Did you hear that? [curious]It sounded like it was saying something."
-    },
-    {
-     "who": "baba",
-     "say": "It was. It's been saying the same thing for about three thousand years.",
+     "who": "narr",
+     "say": "Then the thunder rolled again, long and low.",
      "mood": "mystery",
-     "set": {
-      "baba": {
-       "expr": "smug"
-      }
-     }
+     "sfx": "s5e08_thunder",
+     "pause": 1.2
     },
     {
-     "who": "baba",
-     "say": "Remember Yajnavalkya? The sage who walked off with King Janaka's thousand cows?",
-     "mood": "tease"
+     "who": "narr",
+     "say": "Da... da... da...",
+     "tts": "[whisper]Da... da... da...",
+     "pause": 0.8
     },
     {
      "who": "baby",
-     "say": "The cow prize guy. Obviously.",
-     "mood": "proud",
-     "set": {
-      "baby": {
-       "expr": "grin"
-      }
-     }
+     "say": "It sounded like it was saying something.",
+     "mood": "curious"
     },
     {
      "who": "baba",
-     "say": "He's the star of the Brihadaranyaka Upanishad, from the White Yajur Veda. And near the end, there's a very short story.",
-     "mood": "warm",
-     "pause": 0.8
+     "say": "It was. Remember Yajnavalkya, who walked off with the thousand cows? In his Upanishad, the Brihadaranyaka, from the White Yajur Veda, there's a very short story.",
+     "tts": "[mystery]It was. [tease]Remember Yajnavalkya, who walked off with the thousand cows? [warm]In his Upanishad, the Brihadaranyaka, from the White Yajur Veda, there's a very short story.",
+     "pause": 0.6
     }
    ]
   },
@@ -360,58 +463,47 @@
     },
     {
      "who": "baba",
-     "say": "All three studied with him. At the end, they said: please, teach us something.",
+     "say": "At the end, they said: teach us something.",
      "mood": "warm"
     },
     {
-     "who": "rohan",
-     "say": "Like a final exam.",
-     "mood": "curious"
-    },
-    {
      "who": "baba",
-     "say": "First the gods came. And Prajapati said just one syllable. Da. Then he asked: did you understand?",
-     "tts": "[mystery]First the gods came. And Prajapati said just one syllable. [whisper]Da. [curious]Then he asked: did you understand?",
+     "say": "To the gods, Prajapati said just one syllable. Da. Did you understand?",
+     "tts": "[mystery]To the gods, Prajapati said just one syllable. [whisper]Da. [curious]Did you understand?",
      "sfx": "twinkle"
     },
     {
      "who": "baby",
-     "say": "That's it? Da? That's like replying k to a really long message.",
-     "tts": "[surprised]That's it? Da? [tease]That's like replying kay to a really long message.",
+     "say": "Da? That's like replying k to a really long message.",
+     "tts": "[surprised]Da? [tease]That's like replying kay to a really long message.",
      "sfx": "pop"
     },
     {
      "who": "baba",
-     "say": "The gods said: we understood. You told us damyata. Control yourselves. The gods had everything, and never stopped.",
-     "tts": "[sure]The gods said: we understood. You told us damyata. [mystery]Control yourselves. [warm]The gods had everything, and never stopped.",
-     "pause": 0.6
+     "say": "The gods said: you told us damyata. Control yourselves. They had everything, and never stopped.",
+     "tts": "[sure]The gods said: you told us damyata. [mystery]Control yourselves. [warm]They had everything, and never stopped."
     },
     {
      "who": "narr",
      "say": "Tublu looked at his slipper.",
      "mood": "tease",
+     "pause": 0.6
+    },
+    {
+     "who": "baba",
+     "say": "The humans heard datta. Give. Because humans hold on to things. Mine, mine, mine.",
+     "tts": "[warm]The humans heard datta. Give. [tease]Because humans hold on to things. Mine, mine, mine."
+    },
+    {
+     "who": "narr",
+     "say": "The twins loosened their grip on the biscuits. Slightly.",
+     "mood": "laugh"
+    },
+    {
+     "who": "baba",
+     "say": "The asuras heard dayadhvam. Be kind. Because they were cruel. And each time, Prajapati said: Om. You have understood.",
+     "tts": "[mystery]The asuras heard dayadhvam. Be kind. [sad]Because they were cruel. [warm]And each time, Prajapati said: Om. You have understood.",
      "pause": 0.8
-    },
-    {
-     "who": "baba",
-     "say": "Then the humans came. Da. And they heard datta. Give. Because humans are always holding on to things. Mine, mine, mine.",
-     "tts": "[warm]Then the humans came. [whisper]Da. [mystery]And they heard datta. Give. [tease]Because humans are always holding on to things. Mine, mine, mine."
-    },
-    {
-     "who": "bonny",
-     "say": "And the demons?",
-     "mood": "curious"
-    },
-    {
-     "who": "baba",
-     "say": "The asuras came last. Da. And they heard dayadhvam. Be kind. Because the asuras were cruel.",
-     "tts": "[mystery]The asuras came last. [whisper]Da. [mystery]And they heard dayadhvam. Be kind. [sad]Because the asuras were cruel."
-    },
-    {
-     "who": "baba",
-     "say": "And each time, Prajapati said: Om. Yes. You have understood.",
-     "mood": "warm",
-     "pause": 1.0
     }
    ]
   },
@@ -433,32 +525,32 @@
    "beats": [
     {
      "who": "baby",
-     "say": "One syllable. Three answers.",
-     "mood": "wonder"
+     "say": "One syllable. Three answers. Prajapati invented one-word homework.",
+     "tts": "[wonder]One syllable. Three answers. [tease]Prajapati invented one-word homework."
     },
     {
      "who": "baba",
-     "say": "Each one heard exactly what they needed. And the thunder still repeats it.",
-     "mood": "mystery"
-    },
-    {
-     "who": "baba",
-     "say": "Da, da, da. Control yourselves. Give. Be kind.",
-     "tts": "[whisper]Da, da, da. [mystery]Control yourselves. Give. Be kind.",
+     "say": "And the thunder still repeats it. Da, da, da. Control yourselves. Give. Be kind.",
+     "tts": "[mystery]And the thunder still repeats it. [whisper]Da, da, da. [mystery]Control yourselves. Give. Be kind.",
      "pause": 0.4
     },
     {
-     "who": "narr",
-     "say": "Right on cue, the thunder rolled again.",
-     "mood": "excited",
+     "who": "baby",
+     "say": "One rasg...",
+     "mood": "curious",
      "sfx": "s5e08_crack",
-     "sfx_at": 0.4,
-     "pause": 1.4
+     "sfx_at": 0.3,
+     "pause": 1.2
     },
     {
      "who": "twins",
      "say": "Aaaah! The biscuits!",
-     "tts": "[wail]Aaaah! [upset]The biscuits!",
+     "tts": "[wail]Aaaah! [upset]The biscuits!"
+    },
+    {
+     "who": "baby",
+     "say": "Less than one rasgulla. That was right on top of us.",
+     "mood": "whisper",
      "pause": 0.8
     }
    ]
@@ -481,11 +573,6 @@
    "cast": {},
    "beats": [
     {
-     "who": "narr",
-     "say": "From the lift shaft, very faintly, Haru-da called for help.",
-     "mood": "mystery"
-    },
-    {
      "who": "dutta",
      "say": "The manual crank is in the machine room. I need two people and a torch.",
      "mood": "sure",
@@ -502,13 +589,8 @@
     },
     {
      "who": "narr",
-     "say": "Baba went. Rohan's father went. Mishti's dad brought his tool bag. Somebody's mother made tea.",
-     "mood": "excited"
-    },
-    {
-     "who": "narr",
-     "say": "Twenty minutes later, the doors opened, and Haru-da stepped out, sweaty and grinning.",
-     "mood": "excited",
+     "say": "Baba went. Mishti's dad switched off the lift's power first. Somebody's mother made tea. Twenty minutes later, Haru-da stepped out, sweaty and grinning.",
+     "tts": "[excited]Baba went. [sure]Mishti's dad switched off the lift's power first. [warm]Somebody's mother made tea. [excited]Twenty minutes later, Haru-da stepped out, sweaty and grinning.",
      "sfx": "twinkle",
      "set": {
       "haru": {
@@ -519,12 +601,6 @@
        "enter": true
       }
      }
-    },
-    {
-     "who": "narr",
-     "say": "Everyone clapped.",
-     "mood": "laugh",
-     "pause": 0.6
     },
     {
      "who": "baby",
@@ -574,11 +650,6 @@
     }
    },
    "beats": [
-    {
-     "who": "narr",
-     "say": "Meanwhile, Tublu had gone very quiet. He picked up his slipper.",
-     "mood": "warm"
-    },
     {
      "who": "tublu",
      "say": "Sorry I threw my slipper, Bonny. The game can restart. It's fine.",
@@ -637,12 +708,7 @@
    "beats": [
     {
      "who": "narr",
-     "say": "And Baby noticed Mrs Chakraborty, shivering on the bottom step. Nobody had spoken to her in half an hour.",
-     "mood": "sad"
-    },
-    {
-     "who": "narr",
-     "say": "Baby sat down next to her, and gave her the last two biscuits.",
+     "say": "Baby sat beside Mrs Chakraborty, and gave her the last two biscuits.",
      "mood": "warm",
      "set": {
       "baby": {
@@ -660,19 +726,12 @@
     },
     {
      "who": "narr",
-     "say": "Mrs Chakraborty told her about the cyclone of her childhood, when her father carried her to school on his shoulders through the flood.",
-     "mood": "wonder",
+     "say": "A cyclone, when her father carried her to school through the flood. Baby asked four follow-up questions.",
+     "mood": "laugh",
      "set": {
       "s5e08_chakra": {
        "expr": "smile"
-      }
-     }
-    },
-    {
-     "who": "narr",
-     "say": "It was a very good story. Baby asked four follow-up questions.",
-     "mood": "laugh",
-     "set": {
+      },
       "baby": {
        "expr": "happy"
       }
@@ -701,6 +760,11 @@
      "x": 0.29,
      "s": 0.95,
      "expr": "think"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile"
     }
    },
    "beats": [
@@ -711,38 +775,22 @@
      "sfx": "powerup"
     },
     {
-     "who": "ma",
-     "say": "I heard you all on the stairs. Do you know the last line of that story? Your Grandpa loved it.",
-     "mood": "warm",
-     "set": {
-      "ma": {
-       "x": 0.73,
-       "s": 0.95,
-       "expr": "smile",
-       "enter": true
-      }
-     }
+     "who": "baby",
+     "say": "Flash. One rasgulla, two rasgulla... thirty-one! Ten kilometres. It's going.",
+     "tts": "[curious]Flash. One rasgulla, two rasgulla... [excited]thirty-one! [sure]Ten kilometres. It's going.",
+     "sfx": "s5e08_thunder",
+     "sfx_at": 0.8
     },
     {
-     "who": "ma",
-     "say": "After the thunder, the verse says: therefore, learn these three. Self-control. Giving. Kindness.",
-     "mood": "mystery"
+     "who": "baba",
+     "say": "Then we wait thirty minutes after the last thunder, before anyone goes up for a tulsi pot.",
+     "mood": "sure"
     },
     {
      "who": "baby",
-     "say": "Damam, danam, dayam. For everybody. Not just gods, or humans, or demons.",
-     "tts": "[wonder]Damam, danam, dayam. [sure]For everybody. Not just gods, or humans, or demons."
-    },
-    {
-     "who": "ma",
-     "say": "Because every one of us is a bit of all three.",
-     "mood": "warm",
-     "set": {
-      "ma": {
-       "expr": "soft"
-      }
-     },
-     "pause": 0.8
+     "say": "The tulsi is very patient.",
+     "mood": "tease",
+     "pause": 0.6
     }
    ]
   },
@@ -771,8 +819,8 @@
    "beats": [
     {
      "who": "ma",
-     "say": "And a lovely thing: a hundred years ago, the poet T. S. Eliot ended one of the most famous English poems with these words.",
-     "mood": "warm",
+     "say": "Do you know the last line of that verse? Your Grandpa loved it. Therefore, learn these three. Self-control. Giving. Kindness.",
+     "tts": "[warm]Do you know the last line of that verse? Your Grandpa loved it. [mystery]Therefore, learn these three. Self-control. Giving. Kindness.",
      "set": {
       "ma": {
        "x": 0.73,
@@ -784,24 +832,35 @@
      }
     },
     {
-     "who": "baby",
-     "say": "Datta. Dayadhvam. Damyata. Shantih, shantih, shantih.",
-     "tts": "[wonder]Datta. Dayadhvam. Damyata. [whisper]Shantih, shantih, shantih.",
-     "set": {
-      "baby": {
-       "expr": "surprised"
-      }
-     }
+     "who": "ma",
+     "say": "And a hundred years ago, the poet T. S. Eliot ended a famous English poem with these words.",
+     "mood": "warm"
     },
     {
      "who": "baby",
-     "say": "Peace, peace, peace. From the Kolkata thunder to an English poem.",
-     "mood": "proud"
+     "say": "Datta. Dayadhvam. Damyata. Shantih, shantih, shantih. Peace, peace, peace.",
+     "tts": "[wonder]Datta. Dayadhvam. Damyata. [whisper]Shantih, shantih, shantih. [warm]Peace, peace, peace."
+    },
+    {
+     "who": "tublu",
+     "say": "Aunty? Are there any actual rasgullas?",
+     "tts": "[curious]Aunty? [whine]Are there any actual rasgullas?",
+     "set": {
+      "tublu": {
+       "x": 0.5,
+       "s": 0.8,
+       "expr": "smile",
+       "y": 0.94,
+       "z": -1,
+       "enter": true
+      }
+     },
+     "sfx": "pop"
     },
     {
      "who": "ma",
-     "say": "Well. From Prajapati's thunder. But yes.",
-     "tts": "[tease]Well. From Prajapati's thunder. [laugh]But yes.",
+     "say": "In the fridge. Self-control. Giving. One each.",
+     "tts": "[laugh]In the fridge. [tease]Self-control. Giving. One each.",
      "set": {
       "ma": {
        "expr": "laugh"
@@ -836,27 +895,15 @@
    },
    "beats": [
     {
-     "who": "narr",
-     "say": "That night, Baby opened THE ACTION MANUAL and wrote:",
-     "mood": "warm",
-     "sfx": "pop"
-    },
-    {
      "who": "baby",
-     "say": "Rule eight. When the thunder says da, check which one you need. Control yourself. Give. Be kind. Probably all three.",
-     "tts": "[proud]Rule eight. [mystery]When the thunder says da, check which one you need. [sure]Control yourself. Give. Be kind. [tease]Probably all three.",
-     "pause": 1.0
+     "say": "Rule eight. When the thunder says da, check which one you need. Control. Give. Kind. Probably all three. And stay off the roof.",
+     "tts": "[proud]Rule eight. [mystery]When the thunder says da, check which one you need. [sure]Control. Give. Kind. [tease]Probably all three. [sure]And stay off the roof.",
+     "pause": 0.8
     },
     {
      "who": "narr",
-     "say": "From the street below came the sound of Bhulu, barking at the dripping trees.",
-     "mood": "warm",
-     "pause": 0.6
-    },
-    {
-     "who": "narr",
-     "say": "Then, suddenly, it stopped.",
-     "mood": "whisper",
+     "say": "From the street came the sound of Bhulu, barking at the dripping trees. Then, suddenly, it stopped.",
+     "tts": "[warm]From the street came the sound of Bhulu, barking at the dripping trees. [whisper]Then, suddenly, it stopped.",
      "set": {
       "baby": {
        "expr": "confused"
@@ -938,7 +985,7 @@
    "kicker": "Nugget",
    "lines": [
     "The thunder says only \"Da\".",
-    "Everyone hears what they need: control yourself, give, be kind. Listen for yours."
+    "Everyone hears what they need: control yourself, give, be kind. Listen for yours, from indoors."
    ],
    "dur": 8
   },
@@ -946,9 +993,9 @@
    "kind": "text",
    "kicker": "Explore with Baby",
    "lines": [
-    "Next storm, at every thunderclap, say which Da you need today.",
-    "Make a chart: Control, Give, Kind. Add one thing a day.",
-    "Ask the oldest person you know about their biggest storm. Ask four follow-up questions."
+    "From indoors, count seconds from flash to thunder. Divide by 3 = kilometres away. Coming or going?",
+    "Hear thunder? Go indoors, off roofs, away from trees and taps. Wait 30 minutes after the last one.",
+    "At every thunderclap, say which Da you need today: control, give or kind."
    ],
    "dur": 12
   },
@@ -957,7 +1004,7 @@
    "kicker": "Sources",
    "lines": [
     "Brihadaranyaka Upanishad 5.2.1-3 (White Yajur Veda). T. S. Eliot, The Waste Land (1922), last lines.",
-    "Callbacks: The Cow Prize Debate (S5 Ep 7), Lead Me From Fake to Real (S5 Ep 6)."
+    "Lightning safety: NOAA / US National Weather Service; India's NDMA. Callbacks: S5 Ep 7, S5 Ep 6."
    ],
    "dur": 8
   },

@@ -67,12 +67,12 @@
    "beats": [
     {
      "who": "narr",
-     "say": "The day after Kali Puja, Baba put a fat notebook on Baby's desk.",
+     "say": "The week after Durga Puja, Baba put a fat notebook on Baby's desk.",
      "mood": "neutral"
     },
     {
      "who": "baby",
-     "say": "The Action Manual? Homework? On a holiday? That's crazy work, Baba.",
+     "say": "The Action Manual? Homework? In the holidays? That's crazy work, Baba.",
      "mood": "whine",
      "set": {
       "baby": {
@@ -82,12 +82,7 @@
     },
     {
      "who": "baba",
-     "say": "It's empty. This season is the Yajur Veda, the Veda of action.",
-     "mood": "warm"
-    },
-    {
-     "who": "baba",
-     "say": "Every time you learn a rule for doing things, you write it in.",
+     "say": "It's empty. This season, the Yajur Veda, the Veda of action. Every rule you learn, you write in.",
      "mood": "warm"
     },
     {
@@ -135,15 +130,8 @@
    "beats": [
     {
      "who": "narr",
-     "say": "The group project was on Sundarbans tigers. Baby and Rohan split it, and met on the stairs to staple it together.",
+     "say": "Baby and Rohan split a project on Sundarbans tigers, and met on the stairs to staple it.",
      "mood": "neutral"
-    },
-    {
-     "who": "narr",
-     "say": "That's when they saw the problem.",
-     "mood": "mystery",
-     "sfx": "sting",
-     "pause": 0.6
     },
     {
      "who": "baby",
@@ -153,22 +141,23 @@
       "baby": {
        "expr": "shock"
       }
-     }
+     },
+     "sfx": "sting"
     },
     {
      "who": "rohan",
-     "say": "It's the answers. Plus why.",
+     "say": "The answers. Plus why.",
      "mood": "sure"
     },
     {
      "who": "baby",
-     "say": "Arrows. Bubbles. A swimming tiger. And a coffee ring!",
+     "say": "Arrows. Bubbles. A tiger doing the backstroke. And a coffee ring!",
      "mood": "upset"
     },
     {
      "who": "rohan",
-     "say": "It's tea. And answers without why are just vibes.",
-     "mood": "tease",
+     "say": "Tea. It's a tea ring. Coffee would be disrespectful.",
+     "mood": "sure",
      "set": {
       "rohan": {
        "expr": "smug"
@@ -177,7 +166,7 @@
     },
     {
      "who": "narr",
-     "say": "They agreed to hand in both. The loser carries the winner's bag for a week.",
+     "say": "They made a bet. Lower mark carries the winner's school bag for a week.",
      "mood": "tease",
      "sfx": "boing",
      "pause": 1.0
@@ -221,33 +210,33 @@
    "beats": [
     {
      "who": "banerjee",
-     "say": "Baby: eighteen out of twenty. Yours is clear.",
+     "say": "Baby: eighteen out of twenty. Clear.",
      "mood": "warm"
     },
     {
      "who": "banerjee",
-     "say": "Rohan: eighteen out of twenty. Yours explains. And please keep tea away from my projects.",
+     "say": "Rohan: eighteen out of twenty. Explains things. Please keep your coffee away from my projects.",
      "mood": "tease",
      "pause": 0.4
     },
     {
-     "who": "baby",
-     "say": "A tie?!",
-     "mood": "shocked",
+     "who": "rohan",
+     "say": "Tea!",
+     "mood": "upset",
      "set": {
-      "baby": {
+      "rohan": {
        "expr": "shock"
       }
      },
      "hop": true
     },
     {
-     "who": "rohan",
-     "say": "Nobody carries anybody's bag.",
-     "mood": "disappointed",
+     "who": "baby",
+     "say": "A tie?! Nobody carries anybody's bag?",
+     "mood": "shocked",
      "set": {
-      "rohan": {
-       "expr": "sad"
+      "baby": {
+       "expr": "shock"
       }
      },
      "pause": 1.0
@@ -282,16 +271,6 @@
     }
    },
    "beats": [
-    {
-     "who": "baby",
-     "say": "Both right, Baba. Make it make sense.",
-     "mood": "whine",
-     "set": {
-      "baby": {
-       "expr": "sad"
-      }
-     }
-    },
     {
      "who": "baba",
      "say": "You and Rohan just did exactly what happened to the Yajur Veda. That's why there are two of them.",
@@ -333,19 +312,19 @@
    "beats": [
     {
      "who": "baba",
-     "say": "Remember Vyasa, from Grandpa's trunk? He split the Veda into four boxes.",
+     "say": "Remember Vyasa's four boxes? The Yajur box went to Vaishampayana.",
      "mood": "warm"
     },
     {
      "who": "baby",
-     "say": "And the Yajur box went to Vaishampayana. Tublu wanted to know if it came with a hammer.",
+     "say": "Tublu asked if it came with a hammer.",
      "mood": "laugh"
     },
     {
      "who": "baba",
-     "say": "Vaishampayana taught it to his students. The star student was a brilliant, very confident boy called Yajnavalkya.",
+     "say": "His star student was a brilliant, very confident boy called Yajnavalkya.",
      "mood": "warm",
-     "pause": 1.0
+     "pause": 0.8
     }
    ]
   },
@@ -367,7 +346,7 @@
    "beats": [
     {
      "who": "baba",
-     "say": "The Vishnu Purana tells it. One day the teacher made a terrible mistake, and needed a hard ritual to put it right.",
+     "say": "The Vishnu Purana tells it. One day the teacher made a terrible mistake, and needed help to put it right.",
      "mood": "mystery"
     },
     {
@@ -377,18 +356,18 @@
     },
     {
      "who": "baby",
-     "say": "Oof. Main character energy.",
+     "say": "Oof. The kid in every group project who says, just let me do it.",
      "mood": "tease"
     },
     {
      "who": "baba",
-     "say": "His teacher was furious. You insult my other students? Then give back everything I taught you.",
+     "say": "His teacher was furious. Then give back everything I taught you!",
      "mood": "upset",
      "sfx": "gong"
     },
     {
      "who": "baby",
-     "say": "How do you give back a lesson?",
+     "say": "How do you give back a lesson? Return to sender?",
      "mood": "curious",
      "pause": 0.6
     },
@@ -430,18 +409,13 @@
    "beats": [
     {
      "who": "baba",
-     "say": "The other students didn't want those mantras wasted. But nobody picks up something that's been thrown up.",
-     "mood": "tease"
-    },
-    {
-     "who": "baba",
-     "say": "So they turned into partridges. Tittiri. And pecked up every last one.",
+     "say": "The other students turned into partridges. Tittiri. And pecked up every last mantra.",
      "mood": "wonder",
      "sfx": "twinkle"
     },
     {
      "who": "baby",
-     "say": "Bird mode. Respect.",
+     "say": "Bird mode. First students in history to copy notes off the floor.",
      "mood": "laugh"
     },
     {
@@ -482,7 +456,7 @@
    "beats": [
     {
      "who": "ma",
-     "say": "And look inside it. Your Grandpa showed me this.",
+     "say": "Your Grandpa showed me this. In the Taittiriya, each mantra comes with lines on why you say it. All mixed together.",
      "mood": "warm",
      "set": {
       "ma": {
@@ -497,11 +471,6 @@
      }
     },
     {
-     "who": "ma",
-     "say": "In the Taittiriya, each mantra comes with lines on why you say it. Mantras and explanations, mixed together.",
-     "mood": "warm"
-    },
-    {
      "who": "baby",
      "say": "That's Rohan's project! Answers plus why!",
      "mood": "surprised",
@@ -513,14 +482,29 @@
     },
     {
      "who": "ma",
-     "say": "So people call it the Black Yajur Veda. Not bad. Just mixed, like ink in the page.",
+     "say": "So people call it the Black Yajur Veda. Not bad. Just mixed, like ink all over the page.",
      "mood": "warm"
     },
     {
+     "who": "baby",
+     "say": "So the Black Yajur is the copy with the comments switched on.",
+     "mood": "tease",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
      "who": "ma",
-     "say": "There are other Black ones too. The Maitrayani, and the Kathaka.",
-     "mood": "sure",
-     "pause": 0.8
+     "say": "Your Grandpa would have liked that.",
+     "mood": "laugh",
+     "set": {
+      "ma": {
+       "expr": "laugh"
+      }
+     },
+     "pause": 0.6
     },
     {
      "who": "baby",
@@ -553,22 +537,17 @@
    "beats": [
     {
      "who": "baba",
-     "say": "He went to the Sun. He praised him, and asked for the Yajur Veda fresh, the way no one had learned it before.",
+     "say": "He went to the Sun, and asked for the Yajur Veda fresh, the way no one had learned it before.",
      "mood": "mystery"
     },
     {
      "who": "baba",
-     "say": "And the Sun came to him as a horse. A Vaji.",
+     "say": "And the Sun came as a horse. A Vaji. It taught him new mantras, clean and on their own. The Vajasaneyi. The horse one.",
      "mood": "wonder",
      "sfx": "twinkle"
     },
     {
-     "who": "baba",
-     "say": "The horse taught him new mantras, clean and on their own. So that one is the Vajasaneyi. The horse one.",
-     "mood": "wonder"
-    },
-    {
-     "hold": 3
+     "hold": 2.5
     }
    ]
   },
@@ -601,20 +580,113 @@
     },
     {
      "who": "ma",
-     "say": "Forty chapters. It still lives in two ways of reciting it, the Madhyandina and the Kanva.",
-     "mood": "warm"
-    },
-    {
-     "who": "ma",
-     "say": "And some of India's most famous lines are in its last chapter. You'll meet them soon.",
-     "mood": "mystery",
+     "say": "Forty chapters, still recited two ways, the Madhyandina and the Kanva. And its last chapter has some of India's most famous lines.",
+     "mood": "warm",
      "pause": 1.0
     }
    ]
   },
   {
-   "bg": "living",
+   "bg": "rooftop_day",
    "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.3,
+     "s": 0.92,
+     "expr": "happy"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Sun! Send me a clean version of my maths homework!",
+     "mood": "excited",
+     "set": {
+      "baby": {
+       "expr": "happy"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Stop! Never look straight at the Sun. Not even with sunglasses. It can hurt your eyes without you feeling it.",
+     "mood": "upset",
+     "set": {
+      "baba": {
+       "x": 0.72,
+       "s": 1.0,
+       "expr": "shock",
+       "enter": true
+      }
+     },
+     "sfx": "whoosh"
+    },
+    {
+     "who": "narr",
+     "say": "Baby stepped back, straight into Ma's wet bedsheet. Instant ghost.",
+     "mood": "laugh",
+     "set": {
+      "baby": {
+       "expr": "shock"
+      }
+     },
+     "sfx": "boing"
+    },
+    {
+     "who": "baby",
+     "say": "Then how do you look at it?",
+     "mood": "small"
+    },
+    {
+     "who": "baba",
+     "say": "Look at its picture. Shoebox, pinhole at one end, white paper at the other. Back to the Sun.",
+     "mood": "sure",
+     "set": {
+      "baba": {
+       "expr": "smile",
+       "prop": "shoebox"
+      }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "On the white paper, a small glowing circle appeared.",
+     "mood": "wonder",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "baba",
+     "say": "That light left the Sun about eight minutes and twenty seconds ago. Just to land on your paper.",
+     "mood": "wonder"
+    },
+    {
+     "who": "baby",
+     "say": "So the Sun is always eight minutes late. Like Rohan.",
+     "mood": "laugh",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "stairs",
+   "music": "fun",
    "cam": [
     [
      1.0,
@@ -639,19 +711,12 @@
      "expr": "smile",
      "y": 0.86,
      "z": -1
-    },
-    "ma": {
-     "x": 0.7,
-     "s": 0.88,
-     "expr": "smile",
-     "y": 0.86,
-     "z": -1
     }
    },
    "beats": [
     {
      "who": "baby",
-     "say": "So Mrs Banerjee was right. Answers, or answers plus why. Both saved the Veda.",
+     "say": "So both are right. The partridges and the horse both saved the Veda.",
      "mood": "thinking",
      "set": {
       "baby": {
@@ -693,7 +758,7 @@
     },
     {
      "who": "narr",
-     "say": "He had obviously been listening on the stairs.",
+     "say": "Next morning, they each carried the other's bag. Like two very tired partridges.",
      "mood": "laugh",
      "pause": 1.0
     }
@@ -730,7 +795,7 @@
     },
     {
      "who": "baby",
-     "say": "Rule one. There's more than one right way to do it. Respect both. And never insult the rest of the class.",
+     "say": "Rule one. There's more than one right way to do it. Respect both.",
      "mood": "proud",
      "set": {
       "baby": {
@@ -740,7 +805,7 @@
     },
     {
      "who": "baby",
-     "say": "Also. Do not throw up your homework.",
+     "say": "Also. Do not throw up your homework. And never look at the Sun. Not even to download a Veda.",
      "mood": "laugh",
      "set": {
       "baby": {
@@ -835,7 +900,7 @@
    "kicker": "Explore with Baby",
    "lines": [
     "Write how to make tea twice: just the steps, then with a 'why' after each step.",
-    "Draw the two Yajur Vedas as a partridge and a horse.",
+    "Sun in a shoebox: pinhole at one end, white paper at the other, your back to the Sun. Never look at the Sun itself, not even with sunglasses.",
     "Start your own Action Manual. Write Rule 1 on page one."
    ],
    "dur": 12
@@ -844,8 +909,8 @@
    "kind": "text",
    "kicker": "Sources",
    "lines": [
-    "Vishnu Purana 3.5 (Wilson's translation) tells the story; Bhagavata Purana 12.6.61-74 tells it too (verses 65, 73, 74).",
-    "White Yajur: Vajasaneyi, 40 chapters. Black: Taittiriya, Maitrayani, Kathaka.",
+    "Vishnu Purana 3.5 (Wilson); Bhagavata Purana 12.6.61-74 (verses 65, 73, 74). White Yajur: Vajasaneyi, 40 chapters. Black: Taittiriya, Maitrayani, Kathaka.",
+    "Sun safety: NASA Eclipse Safety and Box Pinhole Projector. Light from the Sun takes about 8 min 20 s: Smithsonian Air and Space Museum.",
     "Callback: One Veda, Four Boxes (S2 Ep 4)."
    ],
    "dur": 12

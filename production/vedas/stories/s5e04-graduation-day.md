@@ -2,7 +2,9 @@
 
 **Topic:** Baby has been chosen to give the Class 5 farewell speech on Prize Day, and she has total writer's block. Baba shows her the oldest graduation speech in the world: the teacher's farewell to his students in the Taittiriya Upanishad. Speak the truth. Do what's right. Never stop learning. Treat your mother, father, teacher and guest as God. Give with faith, and give with humility.
 
-**Sources:** Taittiriya Upanishad 1.11 (Shiksha Valli, eleventh lesson; the Taittiriya belongs to the Black Yajur Veda). Callbacks: The Tiffin Box Rule (S1E3, Rohan and the fish fry), The Partridge Problem (S5E1, the partridges' Veda). Tease: S5E5 Five Layers of Baby.
+**Sources:** Taittiriya Upanishad 1.11 (Shiksha Valli, eleventh lesson; text and order checked on wisdomlib, A. Mahadeva Sastri's translation, and the Devanagari on sanskritdocuments.org). Sub-numbering 1.11.1-3 follows the common three-paragraph split. "About two and a half thousand years" is a round, common estimate for the early Upanishads; tradition holds the Veda to be far older and not man-made. The Taittiriya belongs to the Black Yajur Veda. Callbacks: The Tiffin Box Rule (S1E3, Rohan and the fish fry), The Partridge Problem (S5E1, the partridges' Veda). Tease: S5E5 Five Layers of Baby.
+
+**Real-life useful bit:** How to write a thank-you note that someone keeps forever: be specific about what they did, notice the effort it took, and say what good it did you. "Thanks for everything" is nice; "thanks for staying back to explain fractions with a pizza drawing, now I'm not scared of maths" is unforgettable. (Greater Good Science Center, UC Berkeley, Greater Good in Action: "A Better Way to Say Thank You" and "Gratitude Letter for Students".)
 
 **Situation:** A happy moment with a problem inside it. Prize Day is on the 19th of December, the speech is due, and the page is still blank.
 
@@ -10,7 +12,7 @@
 
 The blank page had been blank for three days.
 
-Baby sat at her desk with THE ACTION MANUAL on one side, a fresh A4 sheet on the other, and a pen she had chewed into a small plastic flower. At the top of the sheet she had written: *CLASS 5 FAREWELL SPEECH.* Under it, nothing.
+Baby sat at her desk with THE ACTION MANUAL on one side, a fresh sheet of paper on the other, and a pen she had chewed into a small plastic flower. At the top of the sheet she had written: *CLASS 5 FAREWELL SPEECH.* Under it, nothing.
 
 "Okay," she said to the ceiling. "Okay okay okay."
 
@@ -32,17 +34,17 @@ Baba was up there with his tea, watching the December sun go orange over the wat
 
 "The speech?"
 
-"Mrs Banerjee wants it to be *meaningful*. Five minutes. In front of the whole school. And the parents. And the Chief Guest." She flopped down on the parapet ledge. "What do you even say when something ends?"
+"Mrs Banerjee wants it to be *meaningful*. In front of the whole school. And the parents. And the Chief Guest." She flopped down on the parapet ledge. "What do you even say when something ends?"
 
 Baba put his cup down. "Do you want to hear the oldest graduation speech in the world?"
 
 Baby narrowed her eyes. "How old?"
 
-"About two and a half thousand years. Maybe more. It's in the Taittiriya Upanishad."
+"About two and a half thousand years, the historians say. Maybe more. It's in the Taittiriya Upanishad."
 
-"Taittiriya... wait. Partridge? The partridge Veda?"
+"Taittiriya... wait. The partridge Veda?"
 
-"The partridge Veda. The Black Yajur. Answers with the explanations mixed in." Baba smiled. "In the old days, a student lived with the teacher for years, learning the Veda by heart. And when it was all finished, on the very last day, the teacher stood up and gave a farewell speech. The Upanishad wrote it down. It starts like this."
+"The partridge Veda. The Black Yajur. Answers with the explanations mixed in." Baba smiled. "In the old days, a student lived with the teacher for years, learning the Veda by heart. On the very last day, the teacher stood up and gave a farewell speech. No slideshow. No background music. The Upanishad wrote it down."
 
 He sat up straight, like a teacher at a gate.
 
@@ -58,7 +60,7 @@ He sat up straight, like a teacher at a gate.
 
 ---
 
-Ma came up the stairs with a plate of oranges and sat beside them. She'd heard the last part.
+Ma came up the stairs with a plate of oranges and sat beside them.
 
 "Did Baba tell you the best bit yet?" she said. "The four *devo bhavas*?"
 
@@ -68,7 +70,7 @@ Ma peeled an orange in one long spiral, the way Grandpa used to. "*Mātṛdevo b
 
 Baby stopped chewing. "The guest is God. That's the Tiffin Box Rule!"
 
-"It is," said Ma. "Remember Rohan, when he was the new boy? The one with no tiffin?"
+"It is," said Ma. "Remember Rohan, when he was the new boy with no tiffin?"
 
 "I gave him half my fish fry. Gatekeeping it, respectfully... and then I didn't."
 
@@ -78,11 +80,11 @@ Baby stopped chewing. "The guest is God. That's the Tiffin Box Rule!"
 
 "No filters," said Ma.
 
-Baba added one more: "And he says: whatever good things you saw us, your teachers, do, follow those. Not the other things."
+Baba added one more. "And he says: whatever good things you saw us, your teachers, do, follow those. Not the other things."
 
-Baby laughed. "So even the teacher was like, 'I'm not perfect, copy the good bits only.'"
+Baby laughed. "So the teacher was like, *I'm not perfect, copy the good bits only*. He put a disclaimer on his own speech."
 
-"Exactly. That's the most honest line in the whole speech."
+"Most honest line in the whole thing," said Baba.
 
 Baby looked at the blank page in her mind, and suddenly it wasn't blank at all. It was a list. Short lines. Like rules.
 
@@ -90,15 +92,29 @@ Baby looked at the blank page in her mind, and suddenly it wasn't blank at all. 
 
 ---
 
-She wrote until dinner. She wrote after dinner. Baba was banned from her room. At 10:40 she came out, holding two pages.
+She wrote until dinner. She wrote after dinner. Baba was banned from her room. At twenty to eleven she came out holding two pages and a small folded card.
 
-"Can I read it to you? It's a bit mid. Okay, it's a bit good."
+"The speech is done," she said. "But I want to give Mrs Banerjee a thank-you card too. I wrote: *Thanks for everything, Ma'am. You're goated.*"
+
+Ma read it and made a face. "It's sweet. But 'everything' is a bit like a hug through a window. Do you want the trick to a thank-you she'll keep forever?"
+
+"Obviously."
+
+"Three things. One: say exactly what she did. Not everything. One thing. Two: notice the effort it took her. Three: tell her what good it did you."
+
+Baby thought. Then she remembered July. The fractions test. The way she had cried in the corridor, and Mrs Banerjee had stayed back after the bell and drawn a pizza on the board, cutting it into slices until halves and quarters suddenly made sense.
+
+She took a fresh card and wrote:
+
+*Dear Mrs Banerjee, thank you for staying back after the bell in July and drawing a pizza to explain fractions (you missed your bus). Now I'm not scared of maths, and I got 18 out of 20. I will remember the pizza forever. Baby.*
+
+Ma read it twice. "That one she'll keep in her drawer for thirty years."
 
 ---
 
 Prize Day was on the 19th. The school hall smelled of marigolds and new paint. The Chief Guest had a shawl. Mrs Banerjee sat in the third row with her glasses on a chain, holding the programme very tightly.
 
-Baby walked up to the mic. Her knees were jelly. She looked at Ma and Baba in the back row. Baba gave her a tiny Topshe salute.
+Baby walked up to the mic. Her knees were jelly. She tapped the mic, and it shrieked like a kettle, and two hundred people winced. She looked at Ma and Baba in the back row. Baba gave her a tiny Topshe salute.
 
 "Good morning, everyone," she said. "About two and a half thousand years ago, a teacher said goodbye to his students. He didn't give them a trophy. He gave them a list. So I'm going to give Class 5 a list too."
 
@@ -108,7 +124,7 @@ The hall went quiet.
 
 "Two. Do the right thing, even when no one is checking.
 
-"Three. Never stop learning. Sorry. Even in the holidays." (A big groan from Class 5.)
+"Three. Never stop learning. Sorry. Even in the holidays." (A huge groan from Class 5.)
 
 "Four. Our mothers and fathers are like God to us. And so are our teachers." She turned to the third row. "Mrs Banerjee, you taught us fractions, the Sundarbans and how to sit still. Thank you."
 
@@ -120,17 +136,21 @@ Rohan stood up and bowed. The hall cheered.
 
 "And six. When you give, give with your whole heart, and don't show off about it. That's it. That's the speech. It's very old. It still works."
 
-For a second nobody moved. Then the whole hall clapped, and the Chief Guest clapped with his shawl falling off, and Tublu, who had snuck in with the Class 2 choir, shouted "SKIBIDI!" and was removed.
+For a second nobody moved. Then the whole hall clapped, and the Chief Guest clapped so hard his shawl fell off, and Tublu, who had snuck in with the Class 2 choir, shouted "SKIBIDI!" and was gently removed.
 
 ---
 
-Afterwards, by the gate, Mrs Banerjee found her.
+Afterwards, by the gate, Baby gave Mrs Banerjee the card.
 
-"Where did you find that list?" she asked.
+Mrs Banerjee read it. She read it again. Then she laughed and wiped her glasses for the second time that morning.
 
-"The Taittiriya Upanishad. The teacher's farewell. It's part of the Yajur Veda."
+"The pizza," she said. "I did miss my bus. I walked to Gariahat." She put the card in her handbag, in the inside pocket with the zip, the pocket for important things. "Where did you find that list for your speech?"
 
-Mrs Banerjee nodded slowly. "My own teacher read us those lines when I finished college," she said. "I'd forgotten. Thank you for reminding your teacher, Baby." She paused. "*Svādhyāyān mā pramadaḥ.* I expect your holiday homework on time."
+"The Taittiriya Upanishad. The teacher's farewell. It's in the Yajur Veda."
+
+Mrs Banerjee nodded slowly. "My own teacher read us those lines when I finished college," she said. "I'd forgotten. Thank you for reminding your teacher, Baby." She paused. "*Svādhyāyān mā pramadaḥ.* Never stop learning. I expect your holiday homework on time."
+
+"Respectfully," said Baby, "noooo."
 
 ---
 
@@ -138,7 +158,9 @@ That night, Baby opened THE ACTION MANUAL and wrote, in blue gel pen:
 
 *Rule 4: Speak true. Do right. Never stop learning. Mother, father, teacher, guest = treat them like God. Give with your whole heart, no filters.*
 
-Underneath, smaller: *Mrs Banerjee cried. Respectfully.*
+*Thank-you recipe: what they did + the effort + the good it did you. (Not "everything". Pizza.)*
+
+Underneath, smaller: *Mrs Banerjee cried. Twice. Respectfully.*
 
 The window was open. A cold December wind came in off the roof. Baby sneezed. Then she sneezed again.
 
@@ -162,7 +184,5 @@ Baby sneezed a third time, and somewhere in her head a tiny voice said: *uh-oh.*
 ### Explore with Baby
 
 - **Your own farewell list:** Write a six-line "graduation speech" for your class, your team or your building. Short lines only. Read it to your family at dinner.
-- **Four thank-yous:** This week, say a proper thank-you to a mother, a father, a teacher and a guest (or someone who serves you, like a liftman or a bus driver). Tell them one specific thing.
+- **The forever thank-you:** Write a thank-you card to a teacher (or a coach, a liftman, a bus driver). Use the recipe: one exact thing they did, the effort it took, and the good it did you. Give it by hand.
 - **Give, no filters:** Do one kind thing for someone and tell nobody. Not even the group chat. How does it feel?
-
-*Story-world notes: Text and order checked on wisdomlib (A. Mahadeva Sastri's Taittiriya Upanishad, Lesson XI, 1.11: "Speak the true. Follow Dharma. From study swerve thou not"; "mātṛdevo bhava | pitṛdevo bhava | ācāryadevo bhava | atithidevo bhava"; "yānyanavadyāni karmāṇi..."; "śraddhayā deyam | aśraddhayā 'deyam | śriyā deyam | hriyā deyam | bhiyā deyam | saṃvidā deyam") and against the Devanagari on sanskritdocuments.org (Shiksha Valli). Sub-numbering 1.11.1-3 follows the common three-paragraph split. "About two and a half thousand years" is a round, common estimate for the early Upanishads. Callbacks: S1E3 The Tiffin Box Rule (Rohan, fish fry), S5E1 (the partridge Veda). Tease: S5E5 Five Layers of Baby (the fever starts three days later).*

@@ -52,22 +52,18 @@
     ]
    ],
    "cast": {},
+   "cap_box": true,
    "beats": [
     {
      "who": "narr",
-     "say": "After the April storm, Bhulu the building dog did not come home.",
+     "say": "After the April storm, Bhulu did not come home.",
      "mood": "sad",
      "pause": 0.6
     },
     {
      "who": "narr",
-     "say": "On the first morning, his bowl by the gate was full.",
-     "mood": "sad"
-    },
-    {
-     "who": "narr",
-     "say": "On the second morning, a crow was eating out of it.",
-     "mood": "disappointed",
+     "say": "On the first morning, his bowl by the gate was full. On the second, a crow was eating out of it.",
+     "tts": "[sad]On the first morning, his bowl by the gate was full. [disappointed]On the second, a crow was eating out of it.",
      "pause": 0.6
     },
     {
@@ -83,21 +79,26 @@
        "enter": true
       }
      },
-     "pause": 1.0
-    },
-    {
-     "who": "baby",
-     "say": "Eleven posters. Every lane to the park. Nothing.",
-     "tts": "[sad]Eleven posters. Every lane to the park. [disappointed]Nothing."
+     "pause": 0.8
     },
     {
      "who": "narr",
-     "say": "Even Mr Dutta, who fed Bhulu every evening, was gone. His door had been locked for three days.",
+     "say": "Her posters said: one ear up, one ear down. Answers to Bhulu, and also to biscuits.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "People called. Every dog in Kolkata answers to biscuits. Also, apparently, one goat.",
+     "tts": "[disappointed]People called. Every dog in Kolkata answers to biscuits. [tease]Also, apparently, one goat.",
+     "sfx": "boing"
+    },
+    {
+     "who": "narr",
+     "say": "And Mr Dutta, who fed Bhulu every evening? His door had been locked for three days.",
      "mood": "mystery",
      "pause": 1.0
     }
-   ],
-   "cap_box": true
+   ]
   },
   {
    "bg": "s5e09_gate",
@@ -125,7 +126,7 @@
    "beats": [
     {
      "who": "narr",
-     "say": "That evening, Baba came down and sat next to her on the gate step.",
+     "say": "That evening, Baba sat down next to her on the gate step.",
      "mood": "warm",
      "set": {
       "baba": {
@@ -135,7 +136,7 @@
        "enter": true
       }
      },
-     "pause": 1.0
+     "pause": 0.8
     },
     {
      "who": "baby",
@@ -165,9 +166,9 @@
     },
     {
      "who": "baba",
-     "say": "To his face. It's in the Katha Upanishad. He waited three nights at Death's door to do it.",
-     "tts": "[sure]To his face. [mystery]It's in the Katha Upanishad. He waited three nights at Death's door to do it.",
-     "pause": 1.0
+     "say": "To his face. It's in the Katha Upanishad.",
+     "tts": "[sure]To his face. [mystery]It's in the Katha Upanishad.",
+     "pause": 0.8
     }
    ]
   },
@@ -200,13 +201,8 @@
     },
     {
      "who": "baba",
-     "say": "So Nachiketa asked: Father, to whom will you give me? He asked again. And again.",
-     "tts": "[curious]So Nachiketa asked: Father, to whom will you give me? [mystery]He asked again. And again."
-    },
-    {
-     "who": "baba",
-     "say": "And the third time, his father shouted: To Death I give you!",
-     "tts": "[mystery]And the third time, his father shouted: [shocked]To Death I give you!",
+     "say": "So Nachiketa asked: Father, to whom will you give me? Again. And again. The third time, his father shouted: To Death I give you!",
+     "tts": "[curious]So Nachiketa asked: Father, to whom will you give me? [mystery]Again. And again. The third time, his father shouted: [shocked]To Death I give you!",
      "sfx": "sting",
      "pause": 1.0
     }
@@ -242,20 +238,14 @@
    },
    "beats": [
     {
-     "who": "baby",
-     "say": "That's a crazy thing to say to your kid!",
-     "mood": "shocked",
-     "hop": true
-    },
-    {
      "who": "baba",
      "say": "He didn't mean it. But Nachiketa went to the house of Yama, the lord of death. And Yama wasn't home.",
      "tts": "[warm]He didn't mean it. [mystery]But Nachiketa went to the house of Yama, the lord of death. [tease]And Yama wasn't home."
     },
     {
      "who": "baby",
-     "say": "Death was... out?",
-     "mood": "surprised",
+     "say": "Death was... out? Like, sorry we missed you?",
+     "tts": "[surprised]Death was... out? [tease]Like, sorry we missed you?",
      "set": {
       "baby": {
        "expr": "confused"
@@ -283,41 +273,31 @@
    "beats": [
     {
      "who": "baba",
-     "say": "So Nachiketa sat at the door, and waited. No food. No water.",
-     "mood": "mystery",
-     "sfx": "twinkle"
-    },
-    {
-     "who": "baba",
-     "say": "One night. Two nights. Three nights.",
-     "mood": "mystery",
-     "pause": 1.2
-    },
-    {
-     "hold": 2.5
-    },
-    {
-     "who": "baba",
-     "say": "When Yama came home, he was horrified. He bowed, and said:",
-     "tts": "[surprised]When Yama came home, he was horrified. [warm]He bowed, and said:"
-    },
-    {
-     "who": "baba",
-     "say": "You stayed three nights in my house without eating. So choose three boons.",
-     "mood": "wonder",
-     "sfx": "gong",
+     "say": "So Nachiketa sat at the door, and waited. No food. No water. One night. Two nights. Three nights.",
+     "tts": "[mystery]So Nachiketa sat at the door, and waited. No food. No water. [sad]One night. Two nights. Three nights.",
+     "sfx": "twinkle",
      "pause": 1.0
     },
     {
+     "hold": 2.0
+    },
+    {
      "who": "baba",
-     "say": "His first two wishes were simple. A father who wasn't angry. A sacred fire. But the third...",
+     "say": "Yama came home, horrified, and bowed. You stayed three nights in my house without eating. So choose three boons.",
+     "tts": "[surprised]Yama came home, horrified, and bowed. [wonder]You stayed three nights in my house without eating. So choose three boons.",
+     "sfx": "gong",
+     "pause": 0.8
+    },
+    {
+     "who": "baba",
+     "say": "His first two wishes: a father who wasn't angry, and a sacred fire. But the third...",
      "tts": "[warm]His first two wishes were simple. A father who wasn't angry. A sacred fire. [mystery]But the third..."
     },
     {
      "who": "baba",
      "say": "When a person dies, some say they still exist. Some say they don't. Teach me the truth.",
      "mood": "wonder",
-     "pause": 1.2
+     "pause": 1.0
     }
    ]
   },
@@ -359,7 +339,7 @@
      "who": "baba",
      "say": "That's everyone's question.",
      "mood": "warm",
-     "pause": 0.8
+     "pause": 0.6
     }
    ]
   },
@@ -381,8 +361,8 @@
    "beats": [
     {
      "who": "baba",
-     "say": "And Yama got nervous. Choose something else! Take elephants. Horses. Gold. A huge kingdom. Live as long as you like!",
-     "tts": "[surprised]And Yama got nervous. [excited]Choose something else! Take elephants. Horses. Gold. A huge kingdom. Live as long as you like!",
+     "say": "Yama got nervous. Choose something else! Elephants. Horses. Gold. A huge kingdom. Live as long as you like!",
+     "tts": "[surprised]Yama got nervous. [excited]Choose something else! Elephants. Horses. Gold. A huge kingdom. Live as long as you like!",
      "sfx": "twinkle"
     },
     {
@@ -400,7 +380,7 @@
      "who": "baby",
      "say": "He said no to elephants. Aura.",
      "tts": "[wonder]He said no to elephants. [proud]Aura.",
-     "pause": 1.0
+     "pause": 0.8
     }
    ]
   },
@@ -423,37 +403,92 @@
    "beats": [
     {
      "who": "baba",
-     "say": "So Yama taught him. And the most famous part is a picture.",
+     "say": "Yama taught him. The most famous part is a picture.",
      "mood": "warm",
      "sfx": "pop"
     },
     {
      "who": "baba",
-     "say": "Your body is the chariot. The real you, the self, is the rider.",
-     "mood": "mystery"
-    },
-    {
-     "who": "baba",
-     "say": "Your intellect is the driver. Your mind is the reins. And your senses are the horses.",
-     "mood": "mystery",
-     "pause": 0.8
+     "say": "Your body is the chariot. The real you is the rider. Your intellect is the driver. Your mind is the reins. And your senses are the horses.",
+     "tts": "[mystery]Your body is the chariot. The real you is the rider. [sure]Your intellect is the driver. Your mind is the reins. [mystery]And your senses are the horses.",
+     "pause": 0.6
     },
     {
      "who": "baby",
-     "say": "So the horses go wherever they like... unless the driver holds the reins.",
-     "tts": "[thinking]So the horses go wherever they like... [sure]unless the driver holds the reins."
+     "say": "Baba. Your horses look like Bhulu.",
+     "tts": "[tease]Baba. [laugh]Your horses look like Bhulu."
     },
     {
      "who": "baba",
-     "say": "Loose reins, and the chariot ends up in a ditch.",
-     "mood": "sure",
-     "pause": 1.0
+     "say": "That's the point. Five Bhulus, all pulling different ways. Loose reins, and the chariot ends up in a ditch.",
+     "tts": "[laugh]That's the point. Five Bhulus, all pulling different ways. [sure]Loose reins, and the chariot ends up in a ditch.",
+     "pause": 0.8
     }
    ]
   },
   {
    "bg": "s5e09_gate",
    "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.27,
+     "s": 0.92,
+     "expr": "sad",
+     "prop": "notebook"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "My horses are going wild right now. My mind keeps playing the worst thing, on loop.",
+     "mood": "sad",
+     "pause": 0.6
+    },
+    {
+     "who": "baba",
+     "say": "Then here's the driver's first trick. Name the horse that's pulling hardest. Out loud.",
+     "tts": "[warm]Then here's the driver's first trick. [sure]Name the horse that's pulling hardest. Out loud."
+    },
+    {
+     "who": "baby",
+     "say": "Scared. I'm scared he's hurt, and nobody's helping him.",
+     "mood": "small",
+     "pause": 0.6
+    },
+    {
+     "who": "baba",
+     "say": "Good. Scientists at U C L A found that when people put a feeling into words, the brain's alarm bell goes quieter. Name it to tame it.",
+     "tts": "[warm]Good. [sure]Scientists at U C L A found that when people put a feeling into words, the brain's alarm bell goes quieter. [tease]Name it to tame it."
+    },
+    {
+     "who": "baba",
+     "say": "And then Yama says: Uttishthata. Jagrata. Arise. Awake. Go to the wise, and learn.",
+     "mood": "wonder",
+     "set": {
+      "baba": {
+       "expr": "smile"
+      }
+     },
+     "sfx": "twinkle",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s5e09_gate",
+   "music": "fun",
    "cam": [
     [
      1.0,
@@ -481,32 +516,9 @@
    },
    "beats": [
     {
-     "who": "baby",
-     "say": "My horses are going wild right now. My mind keeps imagining the worst thing.",
-     "mood": "sad",
-     "pause": 0.8
-    },
-    {
-     "who": "baba",
-     "say": "Mine too. So the driver takes the reins. And then Yama says:",
-     "tts": "[warm]Mine too. [sure]So the driver takes the reins. [mystery]And then Yama says:"
-    },
-    {
-     "who": "baba",
-     "say": "Uttishthata. Jagrata. Arise. Awake. Go to the wise, and learn.",
-     "mood": "wonder",
-     "set": {
-      "baba": {
-       "expr": "smile"
-      }
-     },
-     "sfx": "twinkle",
-     "pause": 1.0
-    },
-    {
      "who": "ma",
-     "say": "Your Grandpa had those words above his desk. Swami Vivekananda gave that line to the whole country.",
-     "mood": "warm",
+     "say": "Your Grandpa had those words above his desk. And the Katha comes from the Black Yajur Veda, Baby. The partridges' Veda!",
+     "tts": "[warm]Your Grandpa had those words above his desk. [tease]And the Katha comes from the Black Yajur Veda, Baby. [laugh]The partridges' Veda!",
      "set": {
       "ma": {
        "x": 0.52,
@@ -516,21 +528,6 @@
        "y": 0.88,
        "z": -1,
        "enter": true
-      }
-     }
-    },
-    {
-     "who": "ma",
-     "say": "And then: the path is sharp as a razor's edge, hard to cross. So say the wise.",
-     "tts": "[mystery]And then: the path is sharp as a razor's edge, hard to cross. [warm]So say the wise."
-    },
-    {
-     "who": "ma",
-     "say": "And the Katha comes from the Black Yajur Veda, Baby. The partridges' Veda!",
-     "tts": "[tease]And the Katha comes from the Black Yajur Veda, Baby. [laugh]The partridges' Veda!",
-     "set": {
-      "ma": {
-       "expr": "happy"
       }
      }
     },
@@ -548,50 +545,19 @@
      "who": "ma",
      "say": "Nachiketa didn't just wait at the door. He asked, until he got his answer.",
      "mood": "warm",
-     "pause": 1.0
-    }
-   ]
-  },
-  {
-   "bg": "s5e09_gate",
-   "music": "fun",
-   "cam": [
-    [
-     1.0,
-     0.5,
-     0.5
-    ],
-    [
-     1.05,
-     0.5,
-     0.52
-    ]
-   ],
-   "cast": {
-    "baby": {
-     "x": 0.5,
-     "s": 1.15,
-     "expr": "think",
-     "prop": "notebook"
-    }
-   },
-   "beats": [
+     "pause": 0.8
+    },
     {
      "who": "baby",
-     "say": "Arise. Awake.",
-     "mood": "sure",
+     "say": "Arise. Awake. Okay, driver, think. I've checked every lane. I haven't checked where you take a hurt dog.",
+     "tts": "[sure]Arise. Awake. [thinking]Okay, driver, think. I've checked every lane. [excited]I haven't checked where you take a hurt dog.",
      "set": {
       "baby": {
        "expr": "smug"
       }
      },
-     "hop": true
-    },
-    {
-     "who": "baby",
-     "say": "I've checked every lane. I haven't checked where you take a hurt dog.",
-     "tts": "[thinking]I've checked every lane. [excited]I haven't checked where you take a hurt dog.",
-     "pause": 1.0
+     "hop": true,
+     "pause": 0.8
     }
    ]
   },
@@ -618,12 +584,18 @@
      "prop": "notebook"
     }
    },
+   "cap_box": true,
    "beats": [
     {
      "who": "narr",
-     "say": "Three phone calls later, the animal hospital in Belgachia said: brown dog, red collar? An old gentleman brought him in on the night of the storm. A tin sheet hurt his paw.",
-     "tts": "[mystery]Three phone calls later, the animal hospital in Belgachia said: [curious]brown dog, red collar? [warm]An old gentleman brought him in on the night of the storm. [sad]A tin sheet hurt his paw.",
-     "pause": 0.6
+     "say": "Three calls later, the Belgachia animal hospital said: brown dog, red collar? Does he answer to biscuits? He's been begging every nurse on the floor.",
+     "tts": "[mystery]Three calls later, the Belgachia animal hospital said: [curious]brown dog, red collar? [laugh]Does he answer to biscuits? He's been begging every nurse on the floor."
+    },
+    {
+     "who": "narr",
+     "say": "An old gentleman brought him in on the night of the storm. A tin sheet hurt his paw.",
+     "mood": "warm",
+     "pause": 0.4
     },
     {
      "who": "baby",
@@ -637,8 +609,7 @@
      "hop": true,
      "pause": 0.8
     }
-   ],
-   "cap_box": true
+   ]
   },
   {
    "bg": "s5e09_vet",
@@ -665,20 +636,22 @@
     "dutta": {
      "x": 0.78,
      "s": 0.95,
-     "expr": "smile"
+     "expr": "smile",
+     "prop": "newspaper"
     }
    },
+   "cap_box": true,
    "beats": [
     {
      "who": "narr",
-     "say": "They found them in the hospital garden. Bhulu had a fat white bandage on his paw.",
-     "mood": "warm",
-     "pause": 0.6
+     "say": "Bhulu had a fat white bandage on his paw. Then he saw Baby. He tried to jump up, and fell over sideways onto Mr Dutta's newspaper.",
+     "tts": "[warm]Bhulu had a fat white bandage on his paw. [mystery]Then he saw Baby. [laugh]He tried to jump up, and fell over sideways onto Mr Dutta's newspaper.",
+     "sfx": "boing"
     },
     {
      "who": "narr",
-     "say": "Then he saw Baby. And both his ears went up. For the first time in history.",
-     "tts": "[mystery]Then he saw Baby. [excited]And both his ears went up. [laugh]For the first time in history.",
+     "say": "And both his ears went up. For the first time in history.",
+     "tts": "[excited]And both his ears went up. [laugh]For the first time in history.",
      "set": {
       "baby": {
        "x": 0.24,
@@ -690,7 +663,7 @@
        "expr": "happy"
       }
      },
-     "sfx": "boing",
+     "sfx": "twinkle",
      "pause": 0.6
     },
     {
@@ -700,17 +673,16 @@
     },
     {
      "who": "baby",
-     "say": "He's okay. He's okay. He's okay.",
-     "tts": "[small]He's okay. [warm]He's okay. [laugh]He's okay.",
+     "say": "He's okay. He's okay. Here. The whole packet.",
+     "tts": "[small]He's okay. [warm]He's okay. [laugh]Here. The whole packet.",
      "set": {
       "baby": {
        "expr": "laugh"
       }
      },
-     "pause": 1.2
+     "pause": 1.0
     }
-   ],
-   "cap_box": true
+   ]
   },
   {
    "bg": "bedroom",
@@ -737,20 +709,15 @@
    },
    "beats": [
     {
-     "who": "narr",
-     "say": "That night, Baby opened The Action Manual, to the last page of the season.",
-     "mood": "warm"
-    },
-    {
      "who": "baby",
-     "say": "Rule 9. When your horses go wild, take the reins. Then arise, awake, and go find out.",
-     "tts": "[proud]Rule nine. [sure]When your horses go wild, take the reins. [excited]Then arise, awake, and go find out.",
+     "say": "Rule 9. When your horses go wild, name them. Take the reins. Then arise, awake, and go find out.",
+     "tts": "[proud]Rule nine. [sure]When your horses go wild, name them. Take the reins. [excited]Then arise, awake, and go find out.",
      "set": {
       "baby": {
        "expr": "smug"
       }
      },
-     "pause": 1.0
+     "pause": 0.8
     },
     {
      "who": "baby",
@@ -875,7 +842,7 @@
   },
   {
    "ref": "KU 1.3.14",
-   "refl": "Katha Upanishad 1.3.14 · Ma's line",
+   "refl": "Katha Upanishad 1.3.14 · the razor's edge",
    "dur": 13,
    "deva": "क्षुरस्य धारा निशिता दुरत्यया\nदुर्गं पथस्तत्कवयो वदन्ति",
    "iast": "kṣurasya dhārā niśitā duratyayā\ndurgaṃ pathas tat kavayo vadanti",
@@ -886,7 +853,7 @@
    "kicker": "Nugget",
    "lines": [
     "Nachiketa turned down elephants and gold to ask one true question.",
-    "When your mind's horses run wild, take the reins. Then arise, awake, and go find out."
+    "When your mind's horses run wild, name them, take the reins, then arise, awake, and go find out."
    ],
    "dur": 8
   },
@@ -894,8 +861,8 @@
    "kind": "text",
    "kicker": "Explore with Baby",
    "lines": [
+    "Name it to tame it: when a big worry hits, say out loud \"I feel ___ because ___\". Does it shrink?",
     "Draw a chariot with five horses: eyes, ears, nose, tongue, skin. Who holds the reins today?",
-    "Three boons: would any of yours be a question instead of a thing?",
     "Worried and waiting? Write one thing you can actually do, and do it."
    ],
    "dur": 12
@@ -904,8 +871,8 @@
    "kind": "text",
    "kicker": "Sources",
    "lines": [
-    "Katha Upanishad 1.1.1-29 (1.1.23 paraphrase), 1.3.3-4, 1.3.14; Kathaka school, Black Yajur Veda. Sanskrit checked at sanskritdocuments.org.",
-    "Callbacks: The Partridge Problem (S5 Ep 1), The Loot Box Trap (S1 Ep 2), Da Da Da (S5 Ep 8)."
+    "Katha Upanishad 1.1.1-29 (1.1.23 paraphrase), 1.3.3-4, 1.3.14; Black Yajur Veda. Sanskrit: sanskritdocuments.org.",
+    "Name it to tame it: Lieberman et al., Psychological Science (2007). Callbacks: S5 Ep 1, S1 Ep 2, S5 Ep 8."
    ],
    "dur": 8
   },

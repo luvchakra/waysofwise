@@ -67,12 +67,12 @@
     {
      "who": "dutta",
      "say": "Free sweets for everyone. Happy Diwali! Take some.",
-     "mood": "[warm]Free sweets for everyone. [excited]Happy Diwali! [warm]Take some.",
+     "tts": "[warm]Free sweets for everyone. [excited]Happy Diwali! [warm]Take some.",
      "pause": 0.6
     },
     {
      "who": "narr",
-     "say": "By a quarter past five, Tublu had taken some.",
+     "say": "By a quarter past five, Tublu had taken some. Eleven sweets, in a pyramid.",
      "mood": "tease",
      "set": {
       "tublu": {
@@ -88,8 +88,8 @@
     },
     {
      "who": "baby",
-     "say": "Tublu. That's eleven sweets. That's a whole building's worth!",
-     "mood": "[surprised]Tublu. [shocked]That's eleven sweets. [tease]That's a whole building's worth!",
+     "say": "Tublu. That's a whole building's worth!",
+     "tts": "[surprised]Tublu. [tease]That's a whole building's worth!",
      "set": {
       "baby": {
        "x": 0.22,
@@ -107,7 +107,28 @@
       "tublu": {
        "expr": "smug"
       }
+     }
+    },
+    {
+     "who": "narr",
+     "say": "On the third step, the pyramid wobbled, and the top sweet landed right in Bhulu's mouth.",
+     "mood": "laugh",
+     "set": {
+      "bhulu": {
+       "x": 0.35,
+       "s": 0.7,
+       "expr": "happy",
+       "y": 1.0,
+       "z": 2,
+       "enter": true
+      }
      },
+     "sfx": "pop"
+    },
+    {
+     "who": "tublu",
+     "say": "Still some.",
+     "mood": "sure",
      "pause": 1.0
     }
    ]
@@ -138,19 +159,13 @@
    "beats": [
     {
      "who": "narr",
-     "say": "Baby rolled her eyes and went upstairs. She did not mention the four boxes of sparklers under her bed.",
+     "say": "Baby went upstairs. She did not mention the four boxes of sparklers under her bed. They were for later. Whenever that was.",
      "mood": "tease"
     },
     {
-     "who": "narr",
-     "say": "She hadn't lit a single one. They were for later. The best possible moment. Whenever that was.",
-     "mood": "laugh",
-     "pause": 0.8
-    },
-    {
      "who": "rohan",
-     "say": "Bro! Mall! Diwali mega sale! Seventy percent off! Your Baba said he'd take us!",
-     "mood": "[excited]Bro! Mall! Diwali mega sale! [excited]Seventy percent off! [excited]Your Baba said he'd take us!",
+     "say": "Bro! Mall! Diwali mega sale! Up to seventy percent off! Your Baba said he'd take us!",
+     "mood": "excited",
      "set": {
       "rohan": {
        "x": 0.73,
@@ -208,7 +223,7 @@
     {
      "who": "rohan",
      "say": "Mystery box! Could be anything. Could be a console!",
-     "mood": "[excited]Mystery box! [excited]Could be anything. [wonder]Could be a console!",
+     "tts": "[excited]Mystery box! [wonder]Could be anything. Could be a console!",
      "hop": true
     },
     {
@@ -227,24 +242,48 @@
     },
     {
      "who": "rohan",
-     "say": "Mystery.",
+     "say": "Mystery. And it's seventy percent off.",
      "mood": "sure"
     },
     {
-     "who": "baba",
-     "say": "Remember the Loot Box Trap?",
-     "mood": "tease",
+     "who": "baby",
+     "say": "Read the tiny words. Up to seventy. That means at most, on some things. This hoodie says twenty.",
+     "tts": "[tease]Read the tiny words. [sure]Up to seventy. That means at most, on some things. [tease]This hoodie says twenty.",
      "set": {
-      "baba": {
+      "baby": {
+       "x": 0.52,
+       "s": 0.86,
+       "expr": "smug",
+       "y": 0.88,
+       "z": -1,
+       "enter": true
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "Price, one thousand. Ten percent: move the decimal. One hundred. Twenty percent off is two hundred. So you pay eight hundred.",
+     "mood": "thinking"
+    },
+    {
+     "who": "baby",
+     "say": "And even seventy off means you still pay thirty. Off doesn't mean free.",
+     "mood": "proud",
+     "set": {
+      "baby": {
        "expr": "smug"
       }
      }
     },
     {
      "who": "rohan",
-     "say": "That was games, uncle. This is real life.",
-     "mood": "sure",
-     "pause": 0.6
+     "say": "Who are you? Why are you like this?",
+     "mood": "whine",
+     "set": {
+      "rohan": {
+       "expr": "confused"
+      }
+     }
     },
     {
      "who": "narr",
@@ -260,17 +299,7 @@
     {
      "who": "baby",
      "say": "Bro is cooked.",
-     "mood": "[whisper]Bro is cooked.",
-     "set": {
-      "baby": {
-       "x": 0.52,
-       "s": 0.86,
-       "expr": "smug",
-       "y": 0.88,
-       "z": -1,
-       "enter": true
-      }
-     },
+     "mood": "whisper",
      "pause": 1.0
     }
    ]
@@ -294,18 +323,18 @@
    "beats": [
     {
      "who": "narr",
-     "say": "Rohan went home with one hoodie. Baba went home with an empty corn cup, completely happy.",
+     "say": "Rohan went home with one hoodie. Baba went home with thirty rupees of roasted corn, the happiest man in Kolkata.",
      "mood": "laugh"
     },
     {
      "who": "narr",
-     "say": "Back at the building, the table was empty. Just crumbs.",
+     "say": "Back at the building, the sweets table was empty.",
      "mood": "disappointed"
     },
     {
      "who": "twins",
      "say": "There's none left. We were having our bath.",
-     "mood": "[disappointed]There's none left. [sad]We were having our bath.",
+     "tts": "[disappointed]There's none left. [sad]We were having our bath.",
      "set": {
       "twins": {
        "x": 0.5,
@@ -318,12 +347,7 @@
     },
     {
      "who": "narr",
-     "say": "Haru-da the liftman looked at the empty trays, smiled politely, and went back to his stool.",
-     "mood": "sad"
-    },
-    {
-     "who": "narr",
-     "say": "Upstairs, Tublu lay on his sofa, groaning. Eleven sweets had been about eight too many.",
+     "say": "Upstairs, Tublu lay groaning on his sofa. Eleven sweets had been about eight too many.",
      "mood": "laugh",
      "sfx": "boing",
      "pause": 1.2
@@ -360,15 +384,9 @@
    "beats": [
     {
      "who": "narr",
-     "say": "Diwali night. The whole building went up to the roof. Diyas on the wall, fireworks over the city.",
+     "say": "Diwali night. Diyas on the wall, fireworks over the city. Down below, the twins watched other kids' sparklers, with nothing in their hands.",
      "mood": "wonder",
      "sfx": "twinkle"
-    },
-    {
-     "who": "narr",
-     "say": "Down in the courtyard, the twins were watching the other kids' sparklers, with nothing in their hands.",
-     "mood": "sad",
-     "pause": 0.6
     },
     {
      "who": "baby",
@@ -377,22 +395,7 @@
     },
     {
      "who": "baba",
-     "say": "Remember the horse? The White Yajur Veda. Forty chapters.",
-     "mood": "warm"
-    },
-    {
-     "who": "baby",
-     "say": "Ma said the most famous lines were in the last chapter.",
-     "mood": "thinking",
-     "set": {
-      "baby": {
-       "expr": "think"
-      }
-     }
-    },
-    {
-     "who": "baba",
-     "say": "Chapter forty is a tiny Upanishad. The Isha Upanishad. Eighteen verses. Here's the first.",
+     "say": "Remember the horse? The White Yajur Veda. Chapter forty is a tiny Upanishad. The Isha Upanishad. Here's its first verse.",
      "mood": "mystery",
      "pause": 0.8
     }
@@ -427,7 +430,7 @@
      "pause": 1.4
     },
     {
-     "hold": 2.5
+     "hold": 2.0
     }
    ]
   },
@@ -462,7 +465,7 @@
     {
      "who": "baby",
      "say": "Enjoy it by letting go? That's literally a contradiction.",
-     "mood": "[surprised]Enjoy it by letting go? [tease]That's literally a contradiction.",
+     "tts": "[surprised]Enjoy it by letting go? [tease]That's literally a contradiction.",
      "set": {
       "baby": {
        "expr": "confused"
@@ -471,8 +474,8 @@
     },
     {
      "who": "narr",
-     "say": "Baba lit a sparkler from a diya and handed it to her.",
-     "mood": "warm",
+     "say": "Baba lit a sparkler from a diya and handed it to her. She drew a circle in the air. Then her name. Then it was gone.",
+     "mood": "wonder",
      "sfx": "twinkle",
      "set": {
       "baby": {
@@ -483,24 +486,13 @@
     },
     {
      "who": "baba",
-     "say": "Enjoy it.",
-     "mood": "warm"
-    },
-    {
-     "who": "narr",
-     "say": "She drew a circle in the air. Then her name. Then it was gone.",
-     "mood": "wonder",
-     "pause": 1.0
-    },
-    {
-     "who": "baba",
      "say": "Could you have kept that light in a box?",
      "mood": "curious"
     },
     {
      "who": "baby",
-     "say": "No. If you keep it in a box, it's just a stick.",
-     "mood": "[thinking]No. [small]If you keep it in a box... it's just a stick.",
+     "say": "No. If you keep it in a box... it's just a stick.",
+     "tts": "[thinking]No. [small]If you keep it in a box... it's just a stick.",
      "set": {
       "baby": {
        "expr": "think",
@@ -559,17 +551,12 @@
    "beats": [
     {
      "who": "ma",
-     "say": "Your Grandpa loved this verse. He kept a newspaper cutting in his trunk.",
-     "mood": "warm"
+     "say": "Your Grandpa kept a newspaper cutting about this verse. In 1937, in Quilon, in Kerala, Gandhi said:",
+     "tts": "[warm]Your Grandpa kept a newspaper cutting about this verse. In nineteen thirty-seven, in Quilon, in Kerala, Gandhi said:"
     },
     {
      "who": "ma",
-     "say": "In 1937, Gandhi gave a speech in Quilon, in Kerala, about this one verse.",
-     "tts": "[warm]In nineteen thirty-seven, Gandhi gave a speech in Quilon, in Kerala, about this one verse."
-    },
-    {
-     "who": "ma",
-     "say": "He said: if all the scriptures were burnt to ashes, and only this first verse was left, Hinduism would still live forever.",
+     "say": "if all the scriptures were burnt to ashes, and only this first verse was left, Hinduism would still live forever.",
      "mood": "mystery",
      "pause": 1.0
     }
@@ -605,50 +592,36 @@
    },
    "beats": [
     {
-     "who": "baby",
-     "say": "One verse. Out of everything?",
-     "mood": "surprised"
-    },
-    {
      "who": "ma",
-     "say": "Because everything is filled with the Lord. So nothing really belongs to you. You just look after it for a while.",
+     "say": "Nothing really belongs to you. You just look after it for a while. Kasya svid dhanam. Whose is the wealth?",
      "mood": "warm"
     },
     {
-     "who": "ma",
-     "say": "Kasya svid dhanam. Whose is the wealth?",
-     "mood": "mystery"
+     "who": "baby",
+     "say": "Not the mall's. The mall just thinks it is. Until nine p.m.",
+     "mood": "tease",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     }
     },
     {
      "who": "narr",
-     "say": "Ma lit a second diya from the first one.",
+     "say": "Ma laughed, and lit a second diya from the first one.",
      "mood": "warm",
      "sfx": "twinkle",
      "set": {
       "ma": {
-       "prop": "s5e03_diya"
+       "prop": "s5e03_diya",
+       "expr": "laugh"
       }
      }
     },
     {
      "who": "ma",
-     "say": "Look. Did the first one get any dimmer?",
-     "mood": "curious"
-    },
-    {
-     "who": "baby",
-     "say": "No.",
-     "mood": "small",
-     "set": {
-      "baby": {
-       "expr": "soft"
-      }
-     }
-    },
-    {
-     "who": "ma",
-     "say": "That's Lakshmi. Wealth that moves. Not wealth stuck under a bed.",
-     "mood": "tease",
+     "say": "Did the first one get any dimmer? That's Lakshmi. Wealth that moves. Not wealth stuck under a bed.",
+     "tts": "[curious]Did the first one get any dimmer? [warm]That's Lakshmi. Wealth that moves. [tease]Not wealth stuck under a bed.",
      "set": {
       "ma": {
        "expr": "smile"
@@ -685,8 +658,8 @@
    "beats": [
     {
      "who": "narr",
-     "say": "Baby ran downstairs. Two boxes of sparklers, one for each twin.",
-     "mood": "excited",
+     "say": "Baby ran downstairs. Two boxes of sparklers, one for each twin. Their faces lit up before the sparklers did.",
+     "mood": "warm",
      "sfx": "whoosh",
      "set": {
       "baby": {
@@ -695,24 +668,16 @@
        "expr": "happy",
        "prop": "s5e03_boxes",
        "enter": true
+      },
+      "twins": {
+       "expr": "laugh"
       }
      }
     },
     {
-     "who": "narr",
-     "say": "Their faces lit up before the sparklers did.",
-     "mood": "warm",
-     "set": {
-      "twins": {
-       "expr": "laugh"
-      }
-     },
-     "pause": 0.6
-    },
-    {
      "who": "tublu",
      "say": "Six sweets. I didn't touch these. For whoever didn't get any.",
-     "mood": "[small]Six sweets. [sure]I didn't touch these. [warm]For whoever didn't get any.",
+     "tts": "[small]Six sweets. [sure]I didn't touch these. [warm]For whoever didn't get any.",
      "set": {
       "tublu": {
        "x": 0.77,
@@ -721,12 +686,7 @@
        "prop": "s5e03_ladbox",
        "enter": true
       }
-     }
-    },
-    {
-     "who": "narr",
-     "say": "He gave the first one to Haru-da.",
-     "mood": "warm",
+     },
      "pause": 1.0
     }
    ]
@@ -750,7 +710,7 @@
    "beats": [
     {
      "who": "narr",
-     "say": "Two days later, there was a new shelf in the lobby. Mishti did the lettering.",
+     "say": "Two days later, a new shelf in the lobby. Mishti did the lettering.",
      "mood": "proud",
      "sfx": "pop"
     },
@@ -760,7 +720,7 @@
      "mood": "proud",
      "set": {
       "mishti": {
-       "x": 0.3,
+       "x": 0.25,
        "s": 0.9,
        "expr": "happy",
        "enter": true
@@ -770,10 +730,10 @@
     {
      "who": "rohan",
      "say": "I didn't buy the mystery box. I drew it instead. Way cheaper.",
-     "mood": "[proud]I didn't buy the mystery box. [laugh]I drew it instead. Way cheaper.",
+     "tts": "[proud]I didn't buy the mystery box. [laugh]I drew it instead. Way cheaper.",
      "set": {
       "rohan": {
-       "x": 0.73,
+       "x": 0.75,
        "s": 0.95,
        "expr": "grin",
        "prop": "s5e03_hoodie",
@@ -782,17 +742,27 @@
      }
     },
     {
-     "who": "dutta",
-     "say": "Best Diwali this building has had.",
-     "mood": "warm",
+     "who": "narr",
+     "say": "Tublu left a marble, and took exactly one sweet.",
+     "mood": "tease",
      "set": {
-      "dutta": {
-       "x": 0.52,
-       "s": 0.9,
-       "expr": "smile",
-       "y": 0.86,
-       "z": -1,
+      "tublu": {
+       "x": 0.5,
+       "s": 0.82,
+       "expr": "happy",
+       "y": 0.95,
+       "z": 1,
        "enter": true
+      }
+     }
+    },
+    {
+     "who": "tublu",
+     "say": "One. This is some.",
+     "mood": "proud",
+     "set": {
+      "tublu": {
+       "expr": "smug"
       }
      },
      "pause": 1.0
@@ -817,9 +787,9 @@
    "cast": {},
    "beats": [
     {
-     "who": "narr",
-     "say": "That night, Baby opened THE ACTION MANUAL.",
-     "mood": "warm",
+     "who": "baby",
+     "say": "Rule three. Enjoy it. Don't grab it. Whose is it anyway?",
+     "mood": "proud",
      "set": {
       "baby": {
        "x": 0.29,
@@ -832,12 +802,7 @@
     },
     {
      "who": "baby",
-     "say": "Rule three. Enjoy it. Don't grab it. Whose is it anyway?",
-     "mood": "proud"
-    },
-    {
-     "who": "baby",
-     "say": "And, smaller: eleven sweets is too many sweets.",
+     "say": "And, smaller: read the up to. Eleven sweets is too many sweets.",
      "mood": "laugh",
      "set": {
       "baby": {
@@ -865,7 +830,7 @@
     },
     {
      "who": "baba",
-     "say": "I know a teacher who can help. He's three thousand years old.",
+     "say": "I know a teacher who can help. He's about two and a half thousand years old.",
      "mood": "laugh",
      "set": {
       "baba": {
@@ -919,8 +884,8 @@
    "kicker": "Explore with Baby",
    "lines": [
     "Start a take-one-leave-one box at home, school or in your building.",
-    "Light one candle from another (with a grown-up). Did the first get dimmer?",
-    "Sale detective: would you want it if it wasn't on sale? Decide before you buy."
+    "Sale detective: find 10% by moving the decimal, work out what you'd really pay, and look for the tiny UP TO. Would you want it if it wasn't on sale?",
+    "Light one candle from another (with a grown-up). Did the first get dimmer?"
    ],
    "dur": 12
   },

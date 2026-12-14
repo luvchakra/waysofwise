@@ -2,7 +2,9 @@
 
 **Topic:** Diwali week, and everybody is grabbing: free sweets, sparklers, sale bargains. Baba shares the first verse of the Isha Upanishad, the last chapter of the "horse" Yajur Veda: everything is filled with the Lord, so enjoy it by letting go, and don't grab, because whose is wealth anyway? The kids start a "take one, leave one" shelf.
 
-**Sources:** Isha Upanishad 1 (= chapter 40 of the Vajasaneyi Samhita, the White Yajur Veda). Gandhi on this verse: speech at Quilon, printed in *Harijan*, 30 January 1937. Callbacks: The Partridge Problem (S5E1, the horse's Veda and its forty chapters), The Loot Box Trap (S1E2). Tease: S5E4 Graduation Day.
+**Sources:** Isha Upanishad 1 (= Vajasaneyi Samhita 40.1, the White Yajur Veda; verse text checked on wisdomlib, Sitarama's Ishavasya edition). "Kasya svid dhanam" is read two ways: "whose is wealth?" (a question) or "covet not anyone's wealth"; the story uses both. Gandhi on this verse: speech at Quilon, printed in *Harijan*, 30 January 1937 (mkgandhi.org, *My Religion*, ch. 33). Callbacks: The Partridge Problem (S5E1, the horse's Veda and its forty chapters, "you'll meet them soon"), The Loot Box Trap (S1E2). Tease: S5E4 Graduation Day.
+
+**Real-life useful bit:** Sale maths. "UP TO 70% OFF" means *at most* 70%, on only some things. To check a discount, find 10% first (move the decimal point one place left: 10% of ₹1,000 is ₹100), then count: 20% off ₹1,000 takes off ₹200, so you pay ₹800. 70% off means you still pay 30%. And ask: would I want this if it wasn't on sale? (Percentages as taught in school maths.)
 
 **Situation:** A happy time that turns grabby. On Diwali eve, Mr Dutta puts out a FREE SWEETS table in the lobby of Shanti Apartments. Tublu piles his plate. Baby is secretly hoarding sparklers. And Rohan has found a mall sale.
 
@@ -12,9 +14,9 @@ On the evening before Diwali, Mr Dutta from the ground floor carried a folding t
 
 Sandesh. Kaju katli. Round orange laddoos, glistening.
 
-On the wall above it he taped a sign in his careful old handwriting: *FREE SWEETS. HAPPY DIWALI. TAKE SOME.*
+Above it he taped a sign in his careful old handwriting: *FREE SWEETS. HAPPY DIWALI. TAKE SOME.*
 
-By 5:15, Tublu had taken some.
+By a quarter past five, Tublu had taken some.
 
 He had taken eleven laddoos, stacked into a pyramid on a paper plate, with one kaju katli balanced on top like a flag.
 
@@ -22,11 +24,15 @@ He had taken eleven laddoos, stacked into a pyramid on a paper plate, with one k
 
 "It says *take some*," said Tublu, with his mouth full. "This is some."
 
-Baby rolled her eyes and went upstairs. She didn't mention the four boxes of sparklers hidden under her bed. Baba had bought two. She had quietly collected two more from Grandma's visit. She hadn't lit a single one. They were *for later*. For the best possible moment. Whenever that was.
+He turned to go upstairs. The pyramid wobbled on the first step, leaned on the second, and on the third the kaju katli flag slid off and landed, very precisely, in Bhulu's mouth. Bhulu looked as if Diwali had come early, which it had.
+
+"Still some," said Tublu, and kept climbing.
+
+Baby rolled her eyes and went to her room. She didn't mention the four boxes of sparklers hidden under her bed. Baba had bought two. She had quietly collected two more when Grandma visited. She hadn't lit a single one. They were *for later*. For the best possible moment. Whenever that was.
 
 Then her phone buzzed. Rohan.
 
-*BRO. City Centre mall. DIWALI MEGA SALE. UP TO 70% OFF. I have my Diwali money. Your Baba said he'd take us. WE RIDE.*
+*BRO. City Centre. DIWALI MEGA SALE. UP TO 70% OFF. I have my Diwali money. Your Baba said he'd take us. WE RIDE.*
 
 ---
 
@@ -38,19 +44,33 @@ Three hoodies. A gaming headset. A lava lamp. A phone case shaped like a samosa.
 
 "MYSTERY BOX," said Rohan, eyes shining. "Could be anything. Could be a console."
 
-Baba, who was eating a cup of roasted corn, raised one eyebrow. "Rohan. What's in a mystery box?"
+Baba, who had bought a paper cup of roasted corn for thirty rupees, raised one eyebrow. "Rohan. What's in a mystery box?"
 
 "Mystery."
 
-"You remember the Loot Box Trap?"
+"Remember the Loot Box Trap?"
 
-"That was *games*, uncle. This is *real life*."
+"That was *games*, uncle. This is *real life*. And it's seventy percent off."
 
-At the counter, the total came up. Rohan's face went pale, then pink, then pale again. He didn't have nearly enough. He stood there holding the samosa phone case, very quiet.
+Baby picked up the first hoodie and turned over the tag. Under the big red *70%* poster, in letters the size of an ant, the sign said *UP TO*. The sticker on the hoodie itself said *20% OFF*. The price tag said ₹1,000.
+
+"Rohan," she said. "Up to seventy means *at most* seventy. On some things. Maybe on one sock somewhere. This one is twenty."
+
+"Twenty is still a discount."
+
+Baby did it the way Mrs Banerjee had taught them. "Ten percent of a thousand: move the decimal one place. A hundred. Twenty percent is two hundred. So you pay eight hundred. Not three hundred."
+
+Rohan looked at the hoodie. Then at the other two hoodies. Then at his Diwali money.
+
+"And even seventy percent off," said Baby, warming up, "means you still pay thirty percent. Off doesn't mean free. Free means free."
+
+"Who are you," said Rohan. "Why are you like this."
+
+At the counter, the total came up anyway. Rohan's face went pale, then pink, then pale again. He didn't have nearly enough. He stood there holding the samosa phone case, very quiet.
 
 "Bro is cooked," whispered Baby.
 
-In the end, he bought one hoodie. On the way home, in the taxi, he hugged it and stared out of the window, sad. Baba ate the last of his corn and looked completely happy.
+In the end he bought one hoodie, the one he actually needed for the cold mornings. In the taxi home, he hugged it and stared out of the window. Baba ate the last of his thirty-rupee corn and looked like the happiest man in Kolkata.
 
 ---
 
@@ -68,7 +88,7 @@ Upstairs, Tublu was lying on the sofa in his flat, groaning. Eleven laddoos had 
 
 ---
 
-That night was Diwali. The whole building went up to the roof. Diyas along the parapet. Fireworks bursting over the city. Everyone in new clothes.
+That night was Kali Puja and Diwali together, the way it is in Kolkata. The whole building went up to the roof. Diyas along the parapet. Fireworks bursting over the city. Everyone in new clothes.
 
 Baby sat a little apart, next to Baba, chin on her knees. Down in the courtyard she could see the twins watching the other kids' sparklers, with nothing in their hands.
 
@@ -76,7 +96,7 @@ Baby sat a little apart, next to Baba, chin on her knees. Down in the courtyard 
 
 "Remember the horse?" said Baba. "The White Yajur Veda. Forty chapters."
 
-"Yes. Ma said the most famous lines were in the last chapter."
+"Ma said the most famous lines were in the last chapter."
 
 "Chapter forty is a tiny Upanishad. The Isha Upanishad. Eighteen verses. And the very first verse goes like this." He looked out at the city, full of light.
 
@@ -108,9 +128,11 @@ Ma came and sat on Baby's other side with a cup of tea.
 
 "One verse. Out of everything?"
 
-"One verse. Because it says everything is filled with the Lord. So nothing really belongs to you. You're just looking after it for a while. *Kasya svid dhanam.* Whose is the wealth?"
+"One verse. Because if everything is filled with the Lord, then nothing really belongs to you. You're just looking after it for a while. *Kasya svid dhanam.* Whose is the wealth?"
 
-Ma lit a second diya from the first one.
+"Not the mall's," said Baby. "The mall just thinks it is. Until nine p.m."
+
+Ma laughed, and lit a second diya from the first one.
 
 "Look. Did the first one get any dimmer?"
 
@@ -124,9 +146,9 @@ Baby stood up and ran downstairs.
 
 She came back with two boxes of sparklers and gave one each to the Ghosh twins. Their faces lit up before the sparklers did.
 
-Then Tublu appeared on the stairs, holding his tummy and a small box. "Six laddoos," he said. "I didn't touch these. For whoever didn't get any." He handed one to Haru-da first.
+Then Tublu appeared on the stairs, holding his tummy and a small sweet box. "Six laddoos," he said. "I didn't touch these. For whoever didn't get any." He handed the first one to Haru-da.
 
-And Rohan came over the next morning with the samosa phone case he had never bought, because he'd drawn it instead, and an idea.
+And the next morning Rohan came over with his one hoodie, the samosa phone case he had never bought, because he'd drawn it instead, and an idea.
 
 ---
 
@@ -136,11 +158,17 @@ On Bhai Phota morning, there was a new shelf in the lobby, under Mr Dutta's sign
 
 By evening it held three comics, a ludo set, two of Rohan's old hoodies, a puzzle with only one missing piece, and a jar of Ma's coconut barfi. Haru-da took a comic. The twins left a drawing of a sparkler.
 
+Tublu stood in front of the shelf for a long time. Then he left a marble and took exactly one piece of barfi.
+
+"One," he said proudly. "This is some."
+
+---
+
 That night, Baby opened THE ACTION MANUAL and wrote in blue gel pen:
 
 *Rule 3: Enjoy it. Don't grab it. Whose is it anyway? (Sparklers don't work in boxes.)*
 
-Underneath, smaller: *Eleven laddoos is too many laddoos.*
+Underneath, smaller: *Read the UP TO. Eleven laddoos is too many laddoos.*
 
 Her phone buzzed. Mrs Banerjee, on the class group.
 
@@ -148,7 +176,7 @@ Her phone buzzed. Mrs Banerjee, on the class group.
 
 "A SPEECH?!" said Baby.
 
-From the kitchen, Baba laughed. "I know just the teacher who can help. He's three thousand years old."
+From the kitchen, Baba laughed. "I know just the teacher who can help. He's about two and a half thousand years old."
 
 ### The Veda Drop
 
@@ -163,7 +191,5 @@ From the kitchen, Baba laughed. "I know just the teacher who can help. He's thre
 ### Explore with Baby
 
 - **Take one, leave one:** Start a small swap box at home, school or in your building. Put in one thing you don't use; take one thing you'd love.
+- **Sale detective:** Find a price tag with a discount (in a shop, a newspaper ad or online, with a grown-up). Find 10% by moving the decimal point, work out what you'd really pay, and look for the tiny "UP TO". Then ask: would I want it if it wasn't on sale?
 - **Diya test:** Light one candle from another (with a grown-up). Does the first one get dimmer? What else is like that (a joke, a song, a lesson)?
-- **Sale detective:** Next time you see "70% OFF", ask: would I want this if it wasn't on sale? Write your answer before you buy.
-
-*Story-world notes: "kasya svid dhanam" is read two ways: "whose is wealth?" (a question) or "covet not anyone's wealth". The story uses both. Gandhi's words verified on mkgandhi.org (My Religion, ch. 33, "Harijan, 30-1-'37"). Verse text checked on wisdomlib (Sitarama's Ishavasya edition). Callback: S5E1 (the Vajasaneyi Samhita, 40 chapters; "you'll meet them soon"), S1E2 The Loot Box Trap. Tease: S5E4 Graduation Day.*

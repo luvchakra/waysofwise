@@ -62,29 +62,14 @@
    "beats": [
     {
      "who": "narr",
-     "say": "The blank page had been blank for three days.",
-     "mood": "tease"
-    },
-    {
-     "who": "narr",
-     "say": "At the top, Baby had written: Class 5 Farewell Speech. Under it, nothing.",
-     "tts": "[laugh]At the top, Baby had written: Class Five Farewell Speech. [tease]Under it... nothing.",
+     "say": "The blank page had been blank for three days. At the top: Class 5 Farewell Speech. Under it, nothing.",
+     "tts": "[tease]The blank page had been blank for three days. [laugh]At the top: Class Five Farewell Speech. Under it... nothing.",
      "pause": 0.6
-    },
-    {
-     "who": "baby",
-     "say": "Respected Principal Ma'am, teachers and my dear friends... No. Everyone starts like that. So NPC.",
-     "mood": "[small]Respected Principal Ma'am, teachers and my dear friends... [disappointed]No. Everyone starts like that. [tease]So N P C.",
-     "set": {
-      "baby": {
-       "expr": "confused"
-      }
-     }
     },
     {
      "who": "rohan",
      "say": "Just say: Class 5, we ate and left no crumbs. Then walk off. Legendary.",
-     "mood": "[excited]Just say: Class Five, we ate and left no crumbs. [laugh]Then walk off. Legendary.",
+     "tts": "[excited]Just say: Class Five, we ate and left no crumbs. [laugh]Then walk off. Legendary.",
      "set": {
       "rohan": {
        "x": 0.2,
@@ -117,7 +102,7 @@
     {
      "who": "baby",
      "say": "I'm going to the roof.",
-     "mood": "[disappointed]I'm going to the roof.",
+     "mood": "disappointed",
      "set": {
       "baby": {
        "expr": "sad"
@@ -157,28 +142,13 @@
    },
    "beats": [
     {
-     "who": "narr",
-     "say": "Baba was on the roof with his tea, watching the December sun go orange over the water tanks.",
-     "mood": "warm"
-    },
-    {
      "who": "baby",
-     "say": "Baba. I've been cooked by a piece of paper.",
-     "mood": "disappointed"
+     "say": "Baba. I've been cooked by a piece of paper. What do you even say when something ends?",
+     "tts": "[disappointed]Baba. I've been cooked by a piece of paper. [small]What do you even say when something ends?"
     },
     {
      "who": "baba",
-     "say": "The speech?",
-     "mood": "warm"
-    },
-    {
-     "who": "baby",
-     "say": "Mrs Banerjee wants it meaningful. In front of the whole school. What do you even say when something ends?",
-     "mood": "[whine]Mrs Banerjee wants it meaningful. [upset]In front of the whole school. [small]What do you even say when something ends?"
-    },
-    {
-     "who": "baba",
-     "say": "Want to hear the oldest graduation speech in the world?",
+     "say": "Want to hear the oldest graduation speech in the world? It's in the Taittiriya Upanishad.",
      "mood": "tease",
      "set": {
       "baba": {
@@ -188,35 +158,15 @@
     },
     {
      "who": "baby",
-     "say": "How old?",
-     "mood": "curious",
-     "set": {
-      "baby": {
-       "expr": "think"
-      }
-     }
-    },
-    {
-     "who": "baba",
-     "say": "About two and a half thousand years. It's in the Taittiriya Upanishad.",
-     "mood": "mystery"
-    },
-    {
-     "who": "baby",
      "say": "Taittiriya? Wait. The partridge Veda!",
-     "mood": "[thinking]Taittiriya? [surprised]Wait. [excited]The partridge Veda!",
+     "tts": "[thinking]Taittiriya? [surprised]Wait. [excited]The partridge Veda!",
      "set": {
       "baby": {
        "expr": "surprised"
       }
      },
-     "hop": true
-    },
-    {
-     "who": "baba",
-     "say": "The Black Yajur. Answers with the explanations mixed in.",
-     "mood": "proud",
-     "pause": 0.8
+     "hop": true,
+     "pause": 0.6
     }
    ]
   },
@@ -238,18 +188,10 @@
    "beats": [
     {
      "who": "baba",
-     "say": "In the old days, a student lived with the teacher for years, learning the Veda by heart.",
-     "mood": "warm"
-    },
-    {
-     "who": "baba",
-     "say": "On the very last day, the teacher stood at the gate and gave a farewell speech. The Upanishad wrote it down.",
-     "mood": "mystery",
+     "say": "Long ago, a student lived with the teacher for years. On the very last day, the teacher gave a farewell speech. No slideshow. No background music.",
+     "mood": "warm",
      "sfx": "twinkle",
-     "pause": 1.0
-    },
-    {
-     "hold": 2.5
+     "pause": 0.8
     }
    ]
   },
@@ -271,82 +213,26 @@
    "beats": [
     {
      "who": "baba",
-     "say": "Having taught the Veda, the teacher says: Satyam vada. Dharmam chara.",
+     "say": "Having taught the Veda, the teacher says: Satyam vada. Dharmam chara. Speak the truth. Do what is right.",
      "mood": "mystery",
      "sfx": "gong"
     },
     {
      "who": "baba",
-     "say": "Speak the truth. Do what is right.",
+     "say": "Svadhyayan ma pramadah. Never stop learning.",
      "mood": "wonder",
      "pause": 0.6
     },
     {
-     "who": "baba",
-     "say": "Then: Svadhyayan ma pramadah. Don't get lazy about your own study. Never stop learning.",
-     "mood": "mystery",
-     "pause": 0.8
-    },
-    {
      "who": "baby",
      "say": "Bro. Even on graduation day there's homework.",
-     "mood": "[surprised]Bro. [tease]Even on graduation day there's homework."
+     "tts": "[surprised]Bro. [tease]Even on graduation day there's homework."
     },
     {
      "who": "baba",
      "say": "Especially on graduation day. School ends. Learning doesn't.",
      "mood": "warm",
-     "pause": 1.2
-    }
-   ]
-  },
-  {
-   "bg": "rooftop_eve",
-   "music": "mystic",
-   "cam": [
-    [
-     1.0,
-     0.5,
-     0.5
-    ],
-    [
-     1.05,
-     0.5,
-     0.52
-    ]
-   ],
-   "cast": {
-    "baby": {
-     "x": 0.29,
-     "s": 0.92,
-     "expr": "neutral"
-    }
-   },
-   "beats": [
-    {
-     "who": "ma",
-     "say": "Did Baba tell you the best bit yet? The four devo bhavas?",
-     "mood": "[warm]Did Baba tell you the best bit yet? [tease]The four devo bhavas?",
-     "set": {
-      "ma": {
-       "x": 0.73,
-       "s": 0.98,
-       "expr": "smile",
-       "prop": "s5e04_orange",
-       "enter": true
-      }
-     }
-    },
-    {
-     "who": "baby",
-     "say": "The what?",
-     "mood": "confused",
-     "set": {
-      "baby": {
-       "expr": "confused"
-      }
-     },
-     "pause": 0.6
+     "pause": 1.0
     }
    ]
   },
@@ -368,20 +254,15 @@
    "beats": [
     {
      "who": "ma",
-     "say": "Grandpa taught me this verse. Matri devo bhava. Let your mother be like a god to you.",
-     "mood": "[warm]Grandpa taught me this verse. [mystery]Matri devo bhava. Let your mother be like a god to you.",
+     "say": "And the best bit. Grandpa taught me this verse. Matri devo bhava. Let your mother be like a god to you.",
+     "tts": "[warm]And the best bit. Grandpa taught me this verse. [mystery]Matri devo bhava. Let your mother be like a god to you.",
      "sfx": "twinkle"
     },
     {
      "who": "ma",
-     "say": "Pitri devo bhava. Your father too. Acharya devo bhava. Your teacher.",
-     "mood": "warm"
-    },
-    {
-     "who": "ma",
-     "say": "And Atithi devo bhava. Treat your guest like God.",
+     "say": "Pitri devo bhava. Your father too. Acharya devo bhava. Your teacher. And Atithi devo bhava. Treat your guest like God.",
      "mood": "wonder",
-     "pause": 1.2
+     "pause": 1.0
     }
    ]
   },
@@ -413,13 +294,19 @@
      "prop": "s5e04_orange",
      "y": 0.9,
      "z": -1
+    },
+    "baba": {
+     "x": 0.77,
+     "s": 1.0,
+     "expr": "smile",
+     "prop": "glass"
     }
    },
    "beats": [
     {
      "who": "baby",
-     "say": "The guest is God. That's the Tiffin Box Rule!",
-     "mood": "[thinking]The guest is God. [surprised]That's the Tiffin Box Rule!",
+     "say": "The guest is God. That's the Tiffin Box Rule! I gave Rohan half my fish fry.",
+     "tts": "[surprised]The guest is God. That's the Tiffin Box Rule! [proud]I gave Rohan half my fish fry.",
      "set": {
       "baby": {
        "expr": "surprised"
@@ -429,28 +316,8 @@
     },
     {
      "who": "ma",
-     "say": "Remember Rohan, when he was the new boy with no tiffin?",
+     "say": "And the teacher says how to give. Shraddhaya deyam. With your heart in it. Hriya deyam. With humility. No showing off.",
      "mood": "warm"
-    },
-    {
-     "who": "baby",
-     "say": "I gave him half my fish fry.",
-     "mood": "proud",
-     "set": {
-      "baby": {
-       "expr": "smile"
-      }
-     }
-    },
-    {
-     "who": "ma",
-     "say": "He was the guest at your desk. And the teacher tells them how to give, too.",
-     "mood": "warm"
-    },
-    {
-     "who": "ma",
-     "say": "Shraddhaya deyam. Give with your heart in it. Hriya deyam. Give with humility. No showing off.",
-     "mood": "mystery"
     },
     {
      "who": "baby",
@@ -463,32 +330,13 @@
      }
     },
     {
-     "who": "ma",
-     "say": "No filters.",
-     "mood": "laugh",
-     "set": {
-      "ma": {
-       "expr": "laugh"
-      }
-     }
-    },
-    {
      "who": "baba",
      "say": "And he says: whatever good things you saw us teachers do, follow those. Not the other things.",
-     "mood": "warm",
-     "set": {
-      "baba": {
-       "x": 0.77,
-       "s": 1.0,
-       "expr": "smile",
-       "prop": "glass",
-       "enter": true
-      }
-     }
+     "mood": "warm"
     },
     {
      "who": "baby",
-     "say": "So even the teacher was like, I'm not perfect, copy the good bits only?",
+     "say": "So the teacher put a disclaimer on his own speech. Copy the good bits only!",
      "mood": "laugh",
      "set": {
       "baby": {
@@ -497,15 +345,9 @@
      }
     },
     {
-     "who": "baba",
-     "say": "Most honest line in the whole speech.",
-     "mood": "proud",
-     "pause": 0.8
-    },
-    {
      "who": "baby",
      "say": "Wait. This isn't a speech. It's an Action Manual!",
-     "mood": "[thinking]Wait. [surprised]This isn't a speech. [excited]It's an Action Manual!",
+     "tts": "[thinking]Wait. [surprised]This isn't a speech. [excited]It's an Action Manual!",
      "set": {
       "baby": {
        "expr": "surprised"
@@ -513,6 +355,73 @@
      },
      "hop": true,
      "sfx": "pop",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "living",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.92,
+     "expr": "happy",
+     "prop": "letter"
+    },
+    "ma": {
+     "x": 0.73,
+     "s": 0.98,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Speech done. And a card for Mrs Banerjee. Thanks for everything, Ma'am. You're goated.",
+     "tts": "[proud]Speech done. And a card for Mrs Banerjee. [tease]Thanks for everything, Ma'am. You're goated."
+    },
+    {
+     "who": "ma",
+     "say": "Sweet. But everything is like a hug through a window. Want the trick to a thank-you she'll keep forever?",
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "One: say exactly what she did. Two: notice the effort. Three: say what good it did you.",
+     "mood": "sure"
+    },
+    {
+     "who": "baby",
+     "say": "Thank you for staying after the bell in July, drawing a pizza to explain fractions. You missed your bus. Now I'm not scared of maths.",
+     "tts": "[thinking]Thank you for staying after the bell in July, drawing a pizza to explain fractions. [small]You missed your bus. [proud]Now I'm not scared of maths.",
+     "set": {
+      "baby": {
+       "expr": "think"
+      }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "That one she'll keep in a drawer for thirty years.",
+     "mood": "warm",
+     "set": {
+      "ma": {
+       "expr": "soft"
+      }
+     },
      "pause": 1.0
     }
    ]
@@ -536,14 +445,45 @@
    "beats": [
     {
      "who": "narr",
-     "say": "Prize Day, the nineteenth of December. Marigolds. A Chief Guest with a shawl.",
-     "mood": "warm",
-     "sfx": "twinkle"
+     "say": "Prize Day. Marigolds. A Chief Guest with a shawl. Baby tapped the mic, and it shrieked like a kettle.",
+     "mood": "laugh",
+     "sfx": "sting",
+     "set": {
+      "baby": {
+       "x": 0.32,
+       "s": 1.0,
+       "expr": "shock",
+       "prop": "mic",
+       "enter": true
+      }
+     }
     },
     {
-     "who": "narr",
-     "say": "Mrs Banerjee sat in the third row, holding the programme very tightly.",
-     "mood": "tease",
+     "who": "baby",
+     "say": "Long ago, a teacher said goodbye to his students. He gave them a list. So here's ours.",
+     "tts": "[small]Long ago, a teacher said goodbye to his students. [proud]He gave them a list. [warm]So here's ours.",
+     "set": {
+      "baby": {
+       "expr": "happy"
+      }
+     }
+    },
+    {
+     "who": "baby",
+     "say": "One. Speak the truth. Even when you broke the classroom fan.",
+     "tts": "[proud]One. Speak the truth. [tease]Even when you broke the classroom fan.",
+     "sfx": "boing"
+    },
+    {
+     "who": "baby",
+     "say": "Two. Never stop learning. Sorry. Even in the holidays.",
+     "tts": "[proud]Two. Never stop learning. [laugh]Sorry. Even in the holidays.",
+     "pause": 0.6
+    },
+    {
+     "who": "baby",
+     "say": "Three. Our mothers, fathers and teachers are like God to us. Mrs Banerjee, thank you.",
+     "tts": "[warm]Three. Our mothers, fathers and teachers are like God to us. [small]Mrs Banerjee... thank you.",
      "set": {
       "banerjee": {
        "x": 0.78,
@@ -553,42 +493,6 @@
        "enter": true
       }
      }
-    },
-    {
-     "who": "baby",
-     "say": "Two and a half thousand years ago, a teacher said goodbye to his students. He gave them a list. So here's ours.",
-     "mood": "[small]Two and a half thousand years ago, a teacher said goodbye to his students. [proud]He gave them a list. [warm]So here's ours.",
-     "set": {
-      "baby": {
-       "x": 0.32,
-       "s": 1.0,
-       "expr": "happy",
-       "prop": "mic",
-       "enter": true
-      }
-     }
-    },
-    {
-     "who": "baby",
-     "say": "One. Speak the truth. Even when you broke the classroom fan.",
-     "mood": "[proud]One. Speak the truth. [tease]Even when you broke the classroom fan.",
-     "sfx": "boing"
-    },
-    {
-     "who": "baby",
-     "say": "Two. Do the right thing, even when no one is checking.",
-     "mood": "proud"
-    },
-    {
-     "who": "baby",
-     "say": "Three. Never stop learning. Sorry. Even in the holidays.",
-     "mood": "[proud]Three. Never stop learning. [laugh]Sorry. Even in the holidays.",
-     "pause": 0.6
-    },
-    {
-     "who": "baby",
-     "say": "Four. Our mothers, fathers and teachers are like God to us. Mrs Banerjee, thank you.",
-     "mood": "[warm]Four. Our mothers, fathers and teachers are like God to us. [small]Mrs Banerjee... thank you."
     },
     {
      "who": "narr",
@@ -624,38 +528,24 @@
      "s": 1.05,
      "expr": "laugh",
      "prop": "mic"
+    },
+    "rohan": {
+     "x": 0.2,
+     "s": 0.9,
+     "expr": "grin",
+     "y": 0.95
     }
    },
    "beats": [
     {
      "who": "baby",
-     "say": "Five. The guest is God, so share your tiffin. I learned that from Rohan.",
-     "mood": "[warm]Five. The guest is God, so share your tiffin. [proud]I learned that from Rohan."
-    },
-    {
-     "who": "rohan",
-     "say": "Thank you, thank you.",
-     "mood": "laugh",
-     "set": {
-      "rohan": {
-       "x": 0.2,
-       "s": 0.9,
-       "expr": "grin",
-       "y": 0.95,
-       "enter": true
-      }
-     },
-     "hop": true
-    },
-    {
-     "who": "baby",
-     "say": "Six. When you give, give with your whole heart, and don't show off. That's it. It's very old. It still works.",
-     "mood": "[warm]Six. When you give, give with your whole heart, and don't show off. [proud]That's it. [laugh]It's very old. It still works.",
+     "say": "Four. The guest is God, so share your tiffin. Five. Give with your whole heart, and don't show off. It's very old. It still works.",
+     "tts": "[warm]Four. The guest is God, so share your tiffin. Five. Give with your whole heart, and don't show off. [laugh]It's very old. It still works.",
      "pause": 0.6
     },
     {
      "who": "narr",
-     "say": "The whole hall clapped. The Chief Guest's shawl fell off.",
+     "say": "The whole hall clapped. The Chief Guest clapped so hard his shawl fell off.",
      "mood": "laugh",
      "sfx": "whoosh"
     },
@@ -677,7 +567,7 @@
     },
     {
      "who": "narr",
-     "say": "Tublu was removed.",
+     "say": "Tublu was gently removed.",
      "mood": "tease",
      "set": {
       "tublu": null
@@ -705,19 +595,15 @@
     "banerjee": {
      "x": 0.73,
      "s": 1.0,
-     "expr": "smile"
+     "expr": "smile",
+     "prop": "letter"
     }
    },
    "beats": [
     {
-     "who": "banerjee",
-     "say": "So where did you find that list?",
-     "mood": "curious"
-    },
-    {
-     "who": "baby",
-     "say": "The Taittiriya Upanishad. The teacher's farewell. It's part of the Yajur Veda.",
-     "mood": "proud",
+     "who": "narr",
+     "say": "At the gate, Baby gave Mrs Banerjee the card. She read it twice.",
+     "mood": "warm",
      "set": {
       "baby": {
        "x": 0.29,
@@ -729,8 +615,8 @@
     },
     {
      "who": "banerjee",
-     "say": "My teacher read us those lines when I finished college. Thank you for reminding me.",
-     "mood": "[warm]My teacher read us those lines when I finished college. [small]Thank you for reminding me.",
+     "say": "The pizza. I did miss my bus. I walked all the way to Gariahat.",
+     "tts": "[surprised]The pizza. [laugh]I did miss my bus. I walked all the way to Gariahat.",
      "set": {
       "banerjee": {
        "expr": "soft"
@@ -739,8 +625,13 @@
     },
     {
      "who": "banerjee",
+     "say": "My own teacher read us that farewell when I finished college. Thank you for reminding me.",
+     "mood": "warm"
+    },
+    {
+     "who": "banerjee",
      "say": "Never stop learning. I expect your holiday homework on time.",
-     "mood": "[tease]Never stop learning. [sure]I expect your holiday homework on time.",
+     "tts": "[tease]Never stop learning. [sure]I expect your holiday homework on time.",
      "set": {
       "banerjee": {
        "expr": "smile"
@@ -785,18 +676,13 @@
    },
    "beats": [
     {
-     "who": "narr",
-     "say": "That night, Baby opened THE ACTION MANUAL.",
-     "mood": "warm"
-    },
-    {
      "who": "baby",
-     "say": "Rule four. Speak true. Do right. Never stop learning. Mother, father, teacher, guest: treat them like God. Give with your whole heart. No filters.",
+     "say": "Rule four. Speak true. Do right. Never stop learning. Mother, father, teacher, guest: treat them like God. Give with your whole heart.",
      "mood": "proud"
     },
     {
      "who": "baby",
-     "say": "And, smaller: Mrs Banerjee cried. Respectfully.",
+     "say": "Thank-you recipe: what they did, the effort, the good it did you. And Mrs Banerjee cried. Twice. Respectfully.",
      "mood": "laugh",
      "set": {
       "baby": {
@@ -819,7 +705,7 @@
     {
      "who": "ma",
      "say": "Bless you! Close that window.",
-     "mood": "[surprised]Bless you! [warm]Close that window.",
+     "tts": "[surprised]Bless you! [warm]Close that window.",
      "set": {
       "ma": {
        "x": 0.75,
@@ -906,7 +792,7 @@
    "kicker": "Explore with Baby",
    "lines": [
     "Write a six-line farewell list for your class, team or building.",
-    "Say a real thank-you to a mother, a father, a teacher and a guest this week.",
+    "The forever thank-you: write a card to a teacher with one exact thing they did, the effort it took, and the good it did you. Give it by hand.",
     "Do one kind thing and tell nobody. No filters."
    ],
    "dur": 12
@@ -916,9 +802,10 @@
    "kicker": "Sources",
    "lines": [
     "Taittiriya Upanishad 1.11, the teacher's farewell (Black Yajur Veda). Checked on wisdomlib (A. Mahadeva Sastri).",
+    "Thank-you recipe: Greater Good Science Center, UC Berkeley, 'A Better Way to Say Thank You'.",
     "Callbacks: The Tiffin Box Rule (S1 Ep 3), The Partridge Problem (S5 Ep 1)."
    ],
-   "dur": 8
+   "dur": 12
   },
   {
    "kind": "title",

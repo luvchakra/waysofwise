@@ -67,15 +67,9 @@
     },
     {
      "who": "narr",
-     "say": "Then her phone spoke.",
+     "say": "Then her phone spoke. Screen time. Five minutes left.",
      "mood": "mystery",
-     "sfx": "sting"
-    },
-    {
-     "who": "narr",
-     "say": "Screen time. Five minutes left.",
-     "mood": "neutral",
-     "sfx": "pop",
+     "sfx": "sting",
      "pause": 0.6
     },
     {
@@ -90,13 +84,35 @@
     },
     {
      "who": "baby",
-     "say": "Baba! Can you give me five more minutes? Like, officially?",
+     "say": "Ma! Can I borrow five minutes? I'll pay them back tomorrow.",
      "mood": "whine"
     },
     {
+     "who": "ma",
+     "say": "With interest?",
+     "mood": "tease",
+     "set": {
+      "ma": {
+       "x": 0.52,
+       "s": 0.86,
+       "expr": "smile",
+       "y": 0.86,
+       "z": -1,
+       "enter": true
+      }
+     },
+     "sfx": "pop",
+     "pause": 0.6
+    },
+    {
+     "who": "baby",
+     "say": "Baba? Can you give me five minutes? Officially?",
+     "mood": "curious"
+    },
+    {
      "who": "baba",
-     "say": "I can't give you five minutes. I don't have any spare. Nobody does.",
-     "tts": "[tease]I can't give you five minutes. [sure]I don't have any spare. Nobody does.",
+     "say": "I can't. I don't have any spare. Nobody does.",
+     "tts": "[tease]I can't. [sure]I don't have any spare. Nobody does.",
      "set": {
       "baba": {
        "x": 0.73,
@@ -118,8 +134,8 @@
     },
     {
      "who": "baba",
-     "say": "The timer is a setting. Time isn't. Do you want to meet the boss of time?",
-     "tts": "[sure]The timer is a setting. Time isn't. [mystery]Do you want to meet the boss of time?"
+     "say": "The timer is a setting. Time isn't. Want to meet the boss of time?",
+     "tts": "[sure]The timer is a setting. Time isn't. [mystery]Want to meet the boss of time?"
     },
     {
      "who": "baby",
@@ -180,19 +196,13 @@
    "beats": [
     {
      "who": "narr",
-     "say": "They took the Metro to New Market. Ma came too. She needed a flag for the fifteenth of August.",
+     "say": "They took the Metro to New Market. Ma needed a flag for the fifteenth of August.",
      "mood": "warm"
     },
     {
-     "who": "narr",
-     "say": "A red-brick castle of a market. And above the gate, the clock tower.",
-     "mood": "wonder",
-     "pause": 0.6
-    },
-    {
      "who": "baba",
-     "say": "This clock came all the way from Huddersfield, in England. Then about ten years ago, it stopped.",
-     "tts": "[warm]This clock came all the way from Huddersfield, in England. [mystery]Then about ten years ago... it stopped."
+     "say": "This clock came all the way from Huddersfield, in England. Then, about ten years ago, it stopped.",
+     "tts": "[warm]This clock came all the way from Huddersfield, in England. [mystery]Then, about ten years ago... it stopped."
     },
     {
      "who": "baby",
@@ -206,8 +216,8 @@
     },
     {
      "who": "baba",
-     "say": "Then people who loved it fixed it. This New Year's Day, it started chiming again.",
-     "tts": "[warm]Then people who loved it fixed it. [proud]This New Year's Day, it started chiming again."
+     "say": "Then people who loved it fixed it. This New Year's Day, it chimed again.",
+     "tts": "[warm]Then people who loved it fixed it. [proud]This New Year's Day, it chimed again."
     },
     {
      "who": "baby",
@@ -222,26 +232,84 @@
     {
      "who": "baba",
      "say": "The clock stopped. Time didn't. Kids still grew up. Cakes still got eaten.",
-     "tts": "[sure]The clock stopped. Time didn't. [tease]Kids still grew up. Cakes still got eaten."
+     "tts": "[sure]The clock stopped. Time didn't. [tease]Kids still grew up. Cakes still got eaten.",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s6e05_market",
+   "music": "fun",
+   "cam": [
+    [
+     1.08,
+     0.5,
+     0.62
+    ],
+    [
+     1.12,
+     0.5,
+     0.64
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.95,
+     "expr": "happy",
+     "prop": "s6e05_cake"
+    },
+    "baba": {
+     "x": 0.73,
+     "s": 1.0,
+     "expr": "smile"
+    }
+   },
+   "beats": [
+    {
+     "who": "narr",
+     "say": "They sat on the steps with plum cake. Baba lifted his slice...",
+     "mood": "warm"
     },
     {
      "who": "narr",
      "say": "Right on cue, the clock struck four.",
      "mood": "mystery",
      "sfx": "gong",
-     "pause": 1.6
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "Baba jumped. The slice flew. A pigeon caught it in mid-air, like a fielder at Eden Gardens.",
+     "mood": "laugh",
+     "set": {
+      "baba": {
+       "expr": "shock"
+      }
+     },
+     "sfx": "whoosh",
+     "pause": 0.6
     },
     {
      "who": "baby",
-     "say": "Okay. That's aura.",
-     "tts": "[surprised]Okay. [proud]That's aura.",
+     "say": "That pigeon has better timing than you.",
+     "mood": "tease",
      "set": {
       "baby": {
-       "expr": "surprised"
+       "expr": "smug"
+      }
+     }
+    },
+    {
+     "who": "baba",
+     "say": "Okay. That's aura.",
+     "tts": "[disappointed]Okay. [proud]That's aura.",
+     "set": {
+      "baba": {
+       "expr": "sad"
       }
      },
-     "hop": true,
-     "pause": 0.8
+     "pause": 1.0
     }
    ]
   },
@@ -275,24 +343,14 @@
    },
    "beats": [
     {
-     "who": "narr",
-     "say": "They sat on the steps with a bag of plum cake.",
-     "mood": "warm"
-    },
-    {
      "who": "baby",
-     "say": "So who's the boss of time? Big Ben? Huddersfield?",
+     "say": "So who's the boss of time? Big Ben? That pigeon?",
      "mood": "tease"
     },
     {
      "who": "baba",
-     "say": "Time itself. The Atharva Veda has two whole hymns to Time. Book 19, Hymns 53 and 54. In Sanskrit, Time is Kala.",
-     "tts": "[warm]Time itself. [mystery]The Atharva Veda has two whole hymns to Time. Book nineteen, Hymns fifty-three and fifty-four. In Sanskrit, Time is Kala."
-    },
-    {
-     "who": "baba",
-     "say": "And the first verse goes like this.",
-     "mood": "mystery",
+     "say": "Time itself. The Atharva Veda has two hymns to Time. Book 19, Hymns 53 and 54. In Sanskrit, Time is Kala.",
+     "tts": "[warm]Time itself. [mystery]The Atharva Veda has two hymns to Time. Book nineteen, Hymns fifty-three and fifty-four. In Sanskrit, Time is Kala.",
      "pause": 0.6
     }
    ]
@@ -360,8 +418,8 @@
    "beats": [
     {
      "who": "baby",
-     "say": "Seven reins. Seven days of the week?",
-     "mood": "curious",
+     "say": "Seven reins, and still no pause button.",
+     "mood": "disappointed",
      "set": {
       "baby": {
        "expr": "think"
@@ -370,13 +428,13 @@
     },
     {
      "who": "baba",
-     "say": "Nice guess. The hymn doesn't say. People still argue about it.",
-     "tts": "[proud]Nice guess. [sure]The hymn doesn't say. [tease]People still argue about it."
+     "say": "Not one. And a thousand eyes.",
+     "mood": "sure"
     },
     {
      "who": "baby",
-     "say": "A thousand eyes, though. That's my screen time app. It sees everything.",
-     "tts": "[tease]A thousand eyes, though. [sure]That's my screen time app. It sees everything.",
+     "say": "Like my screen-time app. It sees everything.",
+     "mood": "tease",
      "set": {
       "baby": {
        "expr": "smug"
@@ -384,19 +442,9 @@
      }
     },
     {
-     "who": "baby",
-     "say": "So we're all riding on the cart?",
-     "mood": "wonder",
-     "set": {
-      "baby": {
-       "expr": "surprised"
-      }
-     }
-    },
-    {
      "who": "baba",
-     "say": "Everybody. Mr Dutta, Bhulu, the pigeons, the clock.",
-     "mood": "warm",
+     "say": "We're all on Time's cart. Mr Dutta, Bhulu, the clock. And the pigeon with my cake.",
+     "tts": "[warm]We're all on Time's cart. Mr Dutta, Bhulu, the clock. [disappointed]And the pigeon with my cake.",
      "pause": 0.8
     }
    ]
@@ -422,13 +470,20 @@
      "s": 0.95,
      "expr": "think",
      "prop": "s6e05_cake"
+    },
+    "baba": {
+     "x": 0.52,
+     "s": 0.88,
+     "expr": "smile",
+     "y": 0.86,
+     "z": -1
     }
    },
    "beats": [
     {
      "who": "ma",
-     "say": "Did Baba tell you the best part?",
-     "mood": "tease",
+     "say": "Verse 5. Time gave birth to the sky up there, and to these earths.",
+     "tts": "[warm]Verse five. [mystery]Time gave birth to the sky up there, and to these earths.",
      "set": {
       "ma": {
        "x": 0.73,
@@ -442,13 +497,8 @@
     },
     {
      "who": "ma",
-     "say": "Verse 5. Time gave birth to the sky up there, and to these earths. What has been, and what will be, Time sends it all out.",
-     "tts": "[warm]Verse five. [mystery]Time gave birth to the sky up there, and to these earths. What has been, and what will be, Time sends it all out."
-    },
-    {
-     "who": "ma",
-     "say": "And verse 6. In Time the sun burns. In Time are all living beings. In Time, the eye looks out.",
-     "tts": "[warm]And verse six. [mystery]In Time the sun burns. In Time are all living beings. In Time, the eye looks out.",
+     "say": "And verse 6. In Time the sun burns. In Time are all beings.",
+     "tts": "[warm]And verse six. [mystery]In Time the sun burns. In Time are all beings.",
      "pause": 0.6
     },
     {
@@ -463,12 +513,7 @@
     },
     {
      "who": "ma",
-     "say": "That's what the poet felt. The next hymn says: by Time the sun rises, and in Time it goes to rest again.",
-     "mood": "warm"
-    },
-    {
-     "who": "ma",
-     "say": "Your Grandpa used to say that every evening, when he wound his watch. The horse is still running.",
+     "say": "That's what the poet felt. Your Grandpa said it every evening, winding his watch: the horse is still running.",
      "mood": "warm",
      "set": {
       "ma": {
@@ -479,28 +524,18 @@
     },
     {
      "who": "baby",
-     "say": "Hey. This is like the dawn verse. From our school project. How Old Is Old?",
-     "tts": "[surprised]Hey. [excited]This is like the dawn verse. From our school project. How Old Is Old?"
+     "say": "Like the dawn verse! How Old Is Old?",
+     "mood": "excited"
     },
     {
      "who": "baba",
      "say": "Gone are the people who saw the earlier dawns...",
-     "mood": "mystery",
-     "set": {
-      "baba": {
-       "x": 0.52,
-       "s": 0.88,
-       "expr": "smile",
-       "y": 0.86,
-       "z": -1,
-       "enter": true
-      }
-     }
+     "mood": "mystery"
     },
     {
      "who": "baby",
-     "say": "And others are coming, who'll see the dawns after us. Same horse. Different riders.",
-     "tts": "[wonder]And others are coming, who'll see the dawns after us. [proud]Same horse. Different riders."
+     "say": "And others are coming. Same horse. Different riders.",
+     "tts": "[wonder]And others are coming. [proud]Same horse. Different riders."
     },
     {
      "who": "ma",
@@ -534,65 +569,79 @@
     "baby": {
      "x": 0.29,
      "s": 0.95,
-     "expr": "neutral"
+     "expr": "neutral",
+     "prop": "s6e05_timer"
     },
     "baba": {
      "x": 0.73,
      "s": 1.0,
      "expr": "smile"
+    },
+    "ma": {
+     "x": 0.52,
+     "s": 0.86,
+     "expr": "smile",
+     "y": 0.86,
+     "z": -1
     }
    },
    "beats": [
     {
+     "who": "baby",
+     "say": "A day is 1,440 minutes. And I can't get five more.",
+     "tts": "[thinking]A day is one thousand four hundred and forty minutes. [disappointed]And I can't get five more."
+    },
+    {
+     "who": "ma",
+     "say": "Like pocket money. Everyone gets the same amount. Even the pigeon.",
+     "mood": "warm"
+    },
+    {
+     "who": "baby",
+     "say": "Then I need a budget. But maths homework took me three hours yesterday.",
+     "tts": "[sure]Then I need a budget. [whine]But maths homework took me three hours yesterday."
+    },
+    {
+     "who": "ma",
+     "say": "How much was maths, and how much was your phone?",
+     "mood": "tease",
+     "set": {
+      "ma": {
+       "expr": "smug"
+      }
+     }
+    },
+    {
      "who": "narr",
-     "say": "On the Metro home, Baby did maths on the back of the paper bag.",
-     "mood": "neutral"
+     "say": "Baby did not answer that.",
+     "mood": "laugh",
+     "sfx": "boing",
+     "pause": 0.6
+    },
+    {
+     "who": "ma",
+     "say": "Try the tomato. A student in Italy, in the 1980s, had a kitchen timer shaped like a tomato.",
+     "mood": "warm"
+    },
+    {
+     "who": "ma",
+     "say": "Twenty-five minutes on one job, phone away. Then a five-minute break. After four tomatoes, a long break. In Italian, tomato is pomodoro.",
+     "tts": "[sure]Twenty-five minutes on one job, phone away. Then a five-minute break. After four tomatoes, a long break. [warm]In Italian, tomato is pomodoro."
     },
     {
      "who": "baby",
-     "say": "A day is 1,440 minutes. And I can't get five more. Not even from the horse.",
-     "tts": "[thinking]A day is one thousand four hundred and forty minutes. [disappointed]And I can't get five more. Not even from the horse."
-    },
-    {
-     "who": "baba",
-     "say": "Correct.",
-     "mood": "sure"
-    },
-    {
-     "who": "baby",
-     "say": "So I can't pause Time. I can't save it. I can only spend it.",
-     "mood": "thinking",
+     "say": "So I've been fighting the timer. And the answer was a tomato?",
+     "mood": "surprised",
      "set": {
       "baby": {
-       "expr": "think"
+       "expr": "surprised"
       }
      }
     },
     {
      "who": "ma",
-     "say": "Like pocket money. Except everyone gets exactly the same amount, every day.",
+     "say": "The timer is a bad boss. Make it work for you.",
      "mood": "warm",
-     "set": {
-      "ma": {
-       "x": 0.52,
-       "s": 0.86,
-       "expr": "smile",
-       "y": 0.86,
-       "z": -1,
-       "enter": true
-      }
-     }
-    },
-    {
-     "who": "baby",
-     "say": "Then I need a budget.",
-     "mood": "sure",
-     "set": {
-      "baby": {
-       "expr": "smug"
-      }
-     },
-     "sfx": "pop",
      "pause": 0.8
     }
    ]
@@ -628,19 +677,41 @@
    "beats": [
     {
      "who": "narr",
-     "say": "By dinner, the fridge had a new poster. Phone, sixty minutes. Not sixty-five.",
-     "mood": "tease",
+     "say": "That night: maths in two tomatoes. Fifty minutes, and one biscuit.",
+     "mood": "proud",
      "sfx": "twinkle"
     },
     {
+     "who": "baby",
+     "say": "Two tomatoes. I am a genius.",
+     "mood": "proud",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     }
+    },
+    {
      "who": "baba",
-     "say": "Clouds, sixty minutes? Doing nothing is in the budget?",
-     "tts": "[surprised]Clouds, sixty minutes? [curious]Doing nothing is in the budget?"
+     "say": "You're a tomato.",
+     "mood": "tease",
+     "pause": 0.6
+    },
+    {
+     "who": "narr",
+     "say": "And the fridge got a new poster. Phone: sixty minutes. Not sixty-five.",
+     "mood": "tease",
+     "sfx": "pop"
+    },
+    {
+     "who": "baba",
+     "say": "Doing nothing is in the budget?",
+     "mood": "surprised"
     },
     {
      "who": "baby",
-     "say": "It's the most important line. Nobody climbs on the horse if they're too busy to look at it.",
-     "tts": "[sure]It's the most important line. [wonder]Nobody climbs on the horse if they're too busy to look at it.",
+     "say": "Most important line. Nobody climbs on the horse if they're too busy to look at it.",
+     "tts": "[sure]Most important line. [wonder]Nobody climbs on the horse if they're too busy to look at it.",
      "pause": 1.0
     }
    ]
@@ -681,8 +752,18 @@
      "sfx": "pop"
     },
     {
+     "who": "baby",
+     "say": "Keep them. I've got a budget.",
+     "mood": "sure",
+     "set": {
+      "baby": {
+       "expr": "smile"
+      }
+     }
+    },
+    {
      "who": "narr",
-     "say": "Baby looked at it. Then she switched it off herself, and went up to the roof.",
+     "say": "She switched it off herself, and went up to the roof.",
      "mood": "warm",
      "set": {
       "baby": {
@@ -693,26 +774,39 @@
     },
     {
      "who": "baby",
-     "say": "Budget. Clouds. Sixty minutes.",
-     "mood": "proud",
-     "set": {
-      "baby": {
-       "expr": "smile"
-      }
-     }
+     "say": "Clouds. Sixty minutes.",
+     "mood": "proud"
     },
     {
      "who": "narr",
-     "say": "Baba didn't say anything. He didn't need to. He just moved over.",
+     "say": "Baba just moved over.",
      "mood": "warm",
      "set": {
       "baba": {
        "expr": "soft"
       }
-     }
+     },
+     "pause": 0.6
     },
     {
-     "hold": 3.0
+     "who": "baby",
+     "say": "Ma. I owe you five minutes. Here's ten. With interest.",
+     "tts": "[warm]Ma. I owe you five minutes. [tease]Here's ten. With interest.",
+     "set": {
+      "ma": {
+       "x": 0.52,
+       "s": 0.86,
+       "expr": "smile",
+       "prop": "s6e05_flag",
+       "y": 0.86,
+       "z": -1,
+       "enter": true
+      }
+     },
+     "pause": 1.0
+    },
+    {
+     "hold": 2.0
     }
    ]
   },
@@ -742,29 +836,21 @@
      "x": 0.73,
      "s": 1.0,
      "expr": "smile"
+    },
+    "ma": {
+     "x": 0.52,
+     "s": 0.86,
+     "expr": "smile",
+     "prop": "s6e05_flag",
+     "y": 0.86,
+     "z": -1
     }
    },
    "beats": [
     {
      "who": "narr",
-     "say": "Later, Ma came up with the little flag. A coin rolled out of her purse, to Baby's foot.",
+     "say": "A coin rolled out of Ma's purse. Lions, back to back. And words underneath.",
      "mood": "mystery",
-     "set": {
-      "ma": {
-       "x": 0.52,
-       "s": 0.86,
-       "expr": "smile",
-       "prop": "s6e05_flag",
-       "y": 0.86,
-       "z": -1,
-       "enter": true
-      }
-     }
-    },
-    {
-     "who": "narr",
-     "say": "On one side, lions sat back to back. And under them, some words.",
-     "mood": "wonder",
      "set": {
       "baby": {
        "expr": "think"
@@ -774,7 +860,7 @@
     },
     {
      "who": "baby",
-     "say": "Baba. Why are there lions on our money? And what does it say underneath?",
+     "say": "Baba. Why are there lions on our money?",
      "mood": "curious"
     },
     {
@@ -845,9 +931,9 @@
    "kind": "text",
    "kicker": "Explore with Baby",
    "lines": [
-    "Make your own 1,440-minute time budget. Keep a line for doing nothing.",
-    "Find the oldest clock in your home, school or city. Who made it?",
-    "Draw Time's horse with its seven reins, and all the worlds as its wheels."
+    "Make your own 1,440-minute (24 x 60) time budget. Keep a line for doing nothing.",
+    "Try the tomato: phone in another room, 25 minutes on one piece of homework, then a 5-minute break. How many tomatoes did it take?",
+    "Find the oldest clock in your home, school or city. Who made it?"
    ],
    "dur": 12
   },
@@ -855,8 +941,8 @@
    "kind": "text",
    "kicker": "Sources",
    "lines": [
-    "Atharva Veda 19.53.1, 5, 6 (Whitney 1905); 19.54.1 (paraphrase). New Market: opened 1874; clock from Huddersfield, restarted New Year's Day 2026.",
-    "Callback: How Old Is Old? (S2 Ep 3, Rig Veda 1.113.11)."
+    "Atharva Veda 19.53.1, 5, 6 (Whitney 1905). New Market: opened 1874; clock from Huddersfield, chiming again from New Year's Day 2026.",
+    "Pomodoro Technique: Francesco Cirillo, late 1980s. Callback: How Old Is Old? (S2 Ep 3, Rig Veda 1.113.11)."
    ],
    "dur": 8
   },

@@ -75,17 +75,27 @@
    "beats": [
     {
      "who": "narr",
-     "say": "The sticker said MOTHER EARTH'S BIGGEST FAN. Baby had stuck it on her bottle, and briefly, on Baba's forehead.",
-     "mood": "tease",
+     "say": "Baby's new sticker said MOTHER EARTH'S BIGGEST FAN. She'd stuck one on Baba's forehead while he napped. Nobody told him.",
+     "tts": "[tease]Baby's new sticker said MOTHER EARTH'S BIGGEST FAN. [laugh]She'd stuck one on Baba's forehead while he napped. [tease]Nobody told him.",
      "sfx": "twinkle"
     },
     {
      "who": "baby",
-     "say": "I won the eco-quiz. Forty out of forty. I am basically Earth's number one fan.",
-     "tts": "[proud]I won the eco-quiz. Forty out of forty. [excited]I am basically Earth's number one fan!",
+     "say": "I won the eco-quiz. Forty out of forty.",
+     "tts": "[proud]I won the eco-quiz. [excited]Forty out of forty!",
      "set": {
       "baby": {
        "hop": true
+      }
+     }
+    },
+    {
+     "who": "rohan",
+     "say": "That's eleven times.",
+     "mood": "tease",
+     "set": {
+      "rohan": {
+       "expr": "grin"
       }
      }
     },
@@ -98,23 +108,39 @@
        "expr": "grin"
       }
      },
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "The old boatman looked at Baba's forehead, and nodded respectfully.",
+     "mood": "laugh",
+     "set": {
+      "s6e01_boatman": {
+       "x": 0.88,
+       "s": 0.85,
+       "expr": "neutral",
+       "y": 0.92,
+       "z": -2,
+       "enter": true
+      }
+     },
      "pause": 0.6
     },
     {
-     "who": "rohan",
-     "say": "Uncle, is this the Hooghly?",
-     "mood": "curious"
-    },
-    {
      "who": "baba",
-     "say": "Different river, same family. Remember the river roll call, Baby? The Ganga splits into a hundred rivers, and right here, in the Sundarbans, she meets the sea.",
-     "tts": "[warm]Different river, same family. [tease]Remember the river roll call, Baby? [wonder]The Ganga splits into a hundred rivers, and right here, in the Sundarbans, she meets the sea."
+     "say": "Remember the river roll call? Right here, in the Sundarbans, the Ganga meets the sea.",
+     "tts": "[warm]Remember the river roll call? [wonder]Right here, in the Sundarbans, the Ganga meets the sea."
     },
     {
      "who": "baby",
-     "say": "Ganga first on the list. Book 10, Hymn 75. I'm a fan of rivers too. I'm a fan of everything.",
-     "tts": "[sure]Ganga first on the list. Book ten, Hymn seventy-five. [proud]I'm a fan of rivers too. [laugh]I'm a fan of everything.",
-     "pause": 1.0
+     "say": "Book 10, Hymn 75. I'm a fan of rivers too. Forty out of forty.",
+     "tts": "[sure]Book ten, Hymn seventy-five. [proud]I'm a fan of rivers too. [excited]Forty out of forty."
+    },
+    {
+     "who": "rohan",
+     "say": "Twelve.",
+     "mood": "tease",
+     "pause": 0.8
     }
    ]
   },
@@ -151,12 +177,19 @@
      "expr": "happy",
      "y": 0.9,
      "z": -1
+    },
+    "s6e01_boatman": {
+     "x": 0.88,
+     "s": 0.85,
+     "expr": "neutral",
+     "y": 0.92,
+     "z": -2
     }
    },
    "beats": [
     {
      "who": "narr",
-     "say": "The boat slid between walls of green. All along the mud, thousands of little brown spikes poked up.",
+     "say": "All along the mud, thousands of little brown spikes poked up.",
      "mood": "wonder"
     },
     {
@@ -187,29 +220,39 @@
     },
     {
      "who": "baby",
-     "say": "The trees are breathing through straws. That's lowkey genius.",
-     "tts": "[surprised]The trees are breathing through straws. [excited]That's lowkey genius.",
+     "say": "The trees are breathing through straws. Lowkey genius. That was not on the quiz.",
+     "tts": "[surprised]The trees are breathing through straws. [excited]Lowkey genius. [small]That was not on the quiz.",
      "set": {
       "baby": {
        "expr": "surprised"
       }
+     }
+    },
+    {
+     "who": "ma",
+     "say": "And they're bodyguards. When a cyclone comes in from the sea, this forest takes the first hit. The roots slow the waves and hold the mud.",
+     "tts": "[warm]And they're bodyguards. [mystery]When a cyclone comes in from the sea, this forest takes the first hit. [warm]The roots slow the waves and hold the mud."
+    },
+    {
+     "who": "ma",
+     "say": "And vaults. Mangroves can lock away up to five times more carbon than forests on land.",
+     "mood": "wonder"
+    },
+    {
+     "who": "baby",
+     "say": "Bodyguards. Vaults. Snorkels. These trees have more jobs than Baba.",
+     "tts": "[wonder]Bodyguards. Vaults. Snorkels. [laugh]These trees have more jobs than Baba.",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
      },
-     "pause": 0.8
+     "pause": 0.6
     },
     {
      "who": "narr",
-     "say": "Then the old boatman cut the engine, and pointed at the bank.",
+     "say": "The boatman cut the engine, and pointed.",
      "mood": "mystery",
-     "set": {
-      "s6e01_boatman": {
-       "x": 0.88,
-       "s": 0.85,
-       "expr": "neutral",
-       "y": 0.92,
-       "z": -2,
-       "enter": true
-      }
-     },
      "sfx": "powerdown",
      "pause": 0.8
     }
@@ -247,7 +290,7 @@
     },
     {
      "who": "baba",
-     "say": "From this morning. She's probably asleep in there right now, watching us with one eye.",
+     "say": "From this morning. She's probably watching us with one eye.",
      "mood": "whisper"
     },
     {
@@ -260,7 +303,7 @@
      "who": "ma",
      "say": "Exactly. We're guests.",
      "mood": "warm",
-     "pause": 1.4
+     "pause": 1.2
     }
    ]
   },
@@ -285,7 +328,7 @@
      "say": "Then Baby saw it. Caught in the roots: bottles, a slipper... and a chips packet. Tangy Tomato. Baby's flavour.",
      "mood": "disappointed",
      "sfx": "sting",
-     "pause": 1.2
+     "pause": 1.0
     }
    ]
   },
@@ -327,8 +370,8 @@
    "beats": [
     {
      "who": "baby",
-     "say": "That's not mine. I mean, not mine mine. But somebody like me threw it. In the tiger's house.",
-     "tts": "[small]That's not mine. [upset]I mean, not mine mine. [sad]But somebody like me threw it... In the tiger's house.",
+     "say": "Not mine. But somebody like me threw it. In the tiger's house.",
+     "tts": "[small]Not mine. [sad]But somebody like me threw it... In the tiger's house.",
      "set": {
       "baby": {
        "expr": "sad"
@@ -336,14 +379,31 @@
      }
     },
     {
+     "who": "narr",
+     "say": "Just then, the wind snatched a biscuit wrapper out of Rohan's hand. Baby dived, caught it, and landed face first in Ma's straw hat.",
+     "tts": "[surprised]Just then, the wind snatched a biscuit wrapper out of Rohan's hand. [excited]Baby dived, caught it, [laugh]and landed face first in Ma's straw hat.",
+     "sfx": "boing",
+     "set": {
+      "baby": {
+       "expr": "shock",
+       "hop": true
+      }
+     }
+    },
+    {
      "who": "baby",
-     "say": "Some fan. Fans don't throw trash in their idol's living room.",
-     "mood": "disappointed",
-     "pause": 1.2
+     "say": "Not. On. My. Watch.",
+     "mood": "proud",
+     "set": {
+      "baby": {
+       "expr": "smug"
+      }
+     },
+     "pause": 0.8
     },
     {
      "who": "baba",
-     "say": "Do you want to hear a fan letter? The oldest fan letter to the Earth I know. About three thousand years old.",
+     "say": "Want to hear the oldest fan letter to the Earth? About three thousand years old.",
      "mood": "warm",
      "set": {
       "baba": {
@@ -352,30 +412,25 @@
      }
     },
     {
-     "who": "baby",
-     "say": "From whom?",
-     "mood": "curious",
-     "set": {
-      "baby": {
-       "expr": "think"
-      }
-     }
-    },
-    {
      "who": "baba",
-     "say": "From the Atharva Veda. The fourth Veda. Our new season. Twenty books, about seven hundred and thirty hymns, about six thousand verses.",
+     "say": "From the Atharva Veda, the fourth Veda. Our new season. Twenty books, about seven hundred and thirty hymns, about six thousand verses.",
      "mood": "mystery"
     },
     {
      "who": "baba",
-     "say": "There's even a second version that nearly got lost. People in Odisha kept it alive, copying it by hand.",
+     "say": "A second version nearly got lost, but families in Odisha kept copying it by hand.",
      "mood": "wonder"
     },
     {
-     "who": "baba",
-     "say": "It's the Veda of everyday life. Home. Health. Family. And the earth under your feet.",
-     "mood": "warm",
-     "pause": 1.0
+     "who": "baby",
+     "say": "So Odisha was the backup drive.",
+     "mood": "tease",
+     "set": {
+      "baby": {
+       "expr": "grin"
+      }
+     },
+     "pause": 0.8
     }
    ]
   },
@@ -410,16 +465,10 @@
     },
     {
      "who": "baba",
-     "say": "And in verse 12, the poet says something very simple.",
-     "mood": "warm",
-     "pause": 0.6
-    },
-    {
-     "who": "baba",
-     "say": "Earth is my mother. I am her child. And the rain cloud is my father. May he look after us.",
-     "mood": "mystery",
+     "say": "And in verse 12, the poet says: Earth is my mother. I am her child. And the rain cloud is my father. May he look after us.",
+     "tts": "[warm]And in verse twelve, the poet says: [mystery]Earth is my mother. I am her child. And the rain cloud is my father. May he look after us.",
      "sfx": "twinkle",
-     "pause": 1.6
+     "pause": 1.4
     }
    ]
   },
@@ -478,11 +527,11 @@
        "expr": "smile"
       }
      },
-     "pause": 1.0
+     "pause": 0.8
     },
     {
      "who": "ma",
-     "say": "There's another verse in that hymn I love. Your Grandpa whispered it whenever he planted something. Even a tiny tulsi pot.",
+     "say": "Your Grandpa whispered another verse whenever he planted something. Even a tulsi pot.",
      "mood": "warm",
      "set": {
       "ma": {
@@ -491,21 +540,16 @@
      }
     },
     {
-     "who": "baby",
-     "say": "What did he say?",
-     "mood": "curious"
-    },
-    {
      "who": "ma",
      "say": "Verse 35. Whatever I dig out of you, Earth, may it quickly grow back. May I not hurt your vital parts, or your heart.",
      "mood": "mystery",
      "sfx": "twinkle",
-     "pause": 1.2
+     "pause": 1.0
     },
     {
      "who": "baby",
-     "say": "Wait. They made a promise to the Earth before digging? Three thousand years ago?",
-     "tts": "[surprised]Wait. [excited]They made a promise to the Earth before digging? [wonder]Three thousand years ago?",
+     "say": "Wait. A promise before digging? Three thousand years ago?",
+     "tts": "[surprised]Wait. [excited]A promise before digging? [wonder]Three thousand years ago?",
      "set": {
       "baby": {
        "expr": "shock"
@@ -514,9 +558,9 @@
     },
     {
      "who": "ma",
-     "say": "A promise. Take only what will grow back. Don't hurt the heart of the place.",
+     "say": "Take only what will grow back. Don't hurt the heart of the place.",
      "mood": "warm",
-     "pause": 0.8
+     "pause": 0.6
     },
     {
      "who": "baby",
@@ -528,7 +572,7 @@
       }
      },
      "sfx": "pop",
-     "pause": 1.0
+     "pause": 0.8
     }
    ]
   },
@@ -558,14 +602,9 @@
    "beats": [
     {
      "who": "narr",
-     "say": "Next morning, at the forest camp, the ranger handed out gloves, big sacks, and baby mangrove saplings.",
-     "mood": "warm",
-     "sfx": "twinkle"
-    },
-    {
-     "who": "narr",
-     "say": "First the sacks: bottles, slippers, packets, and one mysterious rubber duck.",
+     "say": "Next morning: sacks for rubbish, and baby mangrove saplings. The sacks filled with bottles, packets, and one mysterious rubber duck.",
      "mood": "tease",
+     "sfx": "twinkle",
      "set": {
       "rohan": {
        "x": 0.72,
@@ -578,20 +617,37 @@
     },
     {
      "who": "narr",
-     "say": "Then the saplings. Before she pushed hers into the cold mud, Baby stopped.",
-     "mood": "wonder",
+     "say": "Then Baby took one step, and the mud swallowed her leg up to the knee.",
+     "mood": "surprised",
      "set": {
       "baby": {
-       "expr": "sleepy"
+       "expr": "shock"
       }
      },
+     "sfx": "boing"
+    },
+    {
+     "who": "narr",
+     "say": "Rohan pulled. The mud pulled back. Pop! Both of them sat down in the mud. Her slipper stayed behind.",
+     "tts": "[tease]Rohan pulled. The mud pulled back. [laugh]Pop! Both of them sat down in the mud. Her slipper stayed behind.",
+     "set": {
+      "rohan": {
+       "expr": "laugh"
+      }
+     },
+     "sfx": "pop",
      "pause": 0.6
     },
     {
      "who": "baby",
      "say": "Whatever I dig out of you, may it quickly grow back.",
      "mood": "whisper",
-     "pause": 0.8
+     "set": {
+      "baby": {
+       "expr": "soft"
+      }
+     },
+     "pause": 0.6
     },
     {
      "who": "rohan",
@@ -615,7 +671,7 @@
     },
     {
      "who": "narr",
-     "say": "Ma laughed, and her eyes went a little shiny. By noon they had planted twenty saplings: the tiger's new neighbours.",
+     "say": "Ma laughed, eyes a little shiny. By noon: twenty saplings. Future bodyguards.",
      "mood": "warm",
      "set": {
       "ma": {
@@ -628,7 +684,7 @@
        "enter": true
       }
      },
-     "pause": 1.2
+     "pause": 1.0
     }
    ]
   },
@@ -670,9 +726,9 @@
    },
    "beats": [
     {
-     "who": "narr",
-     "say": "On the boat back, Baby took a pen and added two words to her sticker.",
-     "mood": "warm"
+     "who": "baby",
+     "say": "My no-plastic trip kit. Own bottle. Steel tiffin. Cloth bag. And a trash pouch: my rubbish comes home with me.",
+     "tts": "[sure]My no-plastic trip kit. [proud]Own bottle. Steel tiffin. Cloth bag. [warm]And a trash pouch: my rubbish comes home with me."
     },
     {
      "who": "baby",
@@ -696,11 +752,28 @@
       }
      },
      "sfx": "pop",
-     "pause": 0.8
+     "pause": 0.4
+    },
+    {
+     "who": "baby",
+     "say": "Forty out of forty. But the Earth sets the real test. And I'm still revising.",
+     "tts": "[proud]Forty out of forty. [warm]But the Earth sets the real test. [tease]And I'm still revising."
     },
     {
      "who": "narr",
-     "say": "Then, near the jetty, Baby's phone found one bar of signal.",
+     "say": "When Baba dozed off, Baby added two words to the sticker on his forehead. And dad.",
+     "mood": "tease",
+     "set": {
+      "baba": {
+       "expr": "sleepy"
+      }
+     },
+     "sfx": "twinkle",
+     "pause": 0.6
+    },
+    {
+     "who": "narr",
+     "say": "Near the jetty, Baby's phone found signal.",
      "mood": "tease",
      "set": {
       "baby": {
@@ -784,8 +857,8 @@
    "kicker": "Explore with Baby",
    "lines": [
     "Plant a seed in a cup. Before you dig, say: may it quickly grow back.",
-    "Count every packet your family throws away in one day.",
-    "Write a five-line fan letter to the Earth: Earth is my mother, I am her child..."
+    "Pack a no-plastic trip kit: own bottle, steel tiffin, cloth bag, trash pouch.",
+    "Mangroves guard coasts from cyclones. Find the Sundarbans on a map."
    ],
    "dur": 12
   },
@@ -794,7 +867,7 @@
    "kicker": "Sources",
    "lines": [
     "Atharva Veda (Shaunaka) 12.1.12, 12.1.35: the Bhumi Sukta, 63 verses. 20 books, about 730 hymns, about 6,000 verses; the Paippalada version survived in Odisha.",
-    "Callbacks: The River Roll Call (S1 Ep 7), Who's Out There? (S1 Ep 8)."
+    "Mangroves: UNEP; Sundarbans: world's largest mangrove forest. Callbacks: S1 Ep 7, S1 Ep 8."
    ],
    "dur": 8
   },
