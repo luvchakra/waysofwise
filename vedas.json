@@ -380,5 +380,19 @@
   "source": "Rig Veda 7.59.12 (rishi Vasishtha)",
   "page": "/season?series=vedas&s=3",
   "video": "s3e08.mp4"
+ },
+ {
+  "id": "s4e04",
+  "season": 4,
+  "n": 4,
+  "title": "The Boy Who Told the Truth About His Dad",
+  "len": "8:59",
+  "src": "/season?series=vedas&s=4#s4e04",
+  "poster": "img/vedas/s4e04.webp",
+  "blurb": "Aditya has nothing to write under Father's name on the school form. Ma tells the Upanishad story of Satyakama, who told his teacher the plain truth about his family and was welcomed for it.",
+  "nugget": "Satyakama didn't have a father's name to give. He had the truth, and that was enough to open the door.",
+  "source": "Chandogya Upanishad 4.4-9",
+  "page": "/season?series=vedas&s=4",
+  "video": "s4e04.mp4"
  }
 ]
