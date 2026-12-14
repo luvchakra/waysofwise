@@ -190,16 +190,18 @@ html.out .tabbar,html.out .toplinks{display:none!important}html.out body{padding
 {
 const $ = id => document.getElementById(id), A = window.WOTW_AUTH;
 const msg = (t, err) => { $('msg').textContent = t; $('msg').className = 'msg' + (err ? ' err' : ''); };
+let ENDED = false;   // the server ended this device's session (see WOTW_AUTH.check)
 async function show(){
  const had = !!(window.WOTW.session && window.WOTW.session());
- const a = await A.account();
+ let a = await A.account();
+ if (a.signed_in && A.check && !(await A.check())){ a = {signed_in: false}; ENDED = true; }
  $('loading').hidden = true;
  if (RECOVER && a.signed_in) return showRecover();
  $('out').hidden = !!a.signed_in; $('in').hidden = !a.signed_in; document.documentElement.classList.toggle('out', !a.signed_in);
  if (!a.signed_in){
   const last = localStorage.getItem('wotw.lastEmail');
   if (last && !$('email').value) $('email').value = last;
-  if (had){ setMode('login'); msg('Your sign-in ran out on this device. Please log in again.', true); }
+  if (had || ENDED){ setMode('login'); msg(ENDED ? 'You were signed out (maybe from another device). Please log in again.' : 'Your sign-in ran out on this device. Please log in again.', true); ENDED = false; }
   return;
  }
  localStorage.setItem('wotw.hasAccount', '1'); if (a.email) localStorage.setItem('wotw.lastEmail', a.email);
@@ -245,7 +247,7 @@ $('pick').addEventListener('click', async ev => {
  const before = AVATAR; AVATAR = b.dataset.av; paintAv();
  $('av').classList.remove('pop'); void $('av').offsetWidth; $('av').classList.add('pop');
  try { await A.setAvatar(AVATAR || 'none'); window.WOTW.paintIcon && window.WOTW.paintIcon(); setTimeout(() => { $('pick').hidden = true; $('av').setAttribute('aria-expanded', 'false'); $('av').focus(); }, 450); }
- catch(e){ AVATAR = before; paintAv(); const n = $('nmsg'); n.hidden = false; n.className = 'msg err'; n.textContent = 'Could not save your picture. Try again.'; }
+ catch(e){ AVATAR = before; paintAv(); if (e && e.code === 'signed_out'){ ENDED = true; return show(); } const n = $('nmsg'); n.hidden = false; n.className = 'msg err'; n.textContent = 'Could not save your picture. Try again.'; }
 });
 $('pick').addEventListener('keydown', ev => { if (ev.key === 'Escape'){ $('pick').hidden = true; $('av').setAttribute('aria-expanded', 'false'); $('av').focus(); } });
 async function profile(email){
