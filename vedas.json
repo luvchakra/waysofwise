@@ -382,6 +382,20 @@
   "video": "s3e08.mp4"
  },
  {
+  "id": "s4e01",
+  "season": 4,
+  "n": 1,
+  "title": "Same Lyrics, New Beat",
+  "len": "8:30",
+  "src": "/season?series=vedas&s=4#s4e01",
+  "poster": "img/vedas/s4e01.webp",
+  "blurb": "Baby remixes a Tagore song and Rohan calls it copying. Baba reveals the oldest remix in the world: the Sama Veda, Rig Veda verses set to music. Ma sings, and the Vedas turn out to have ad-libs.",
+  "nugget": "The Rig Veda is the lyrics. The Sama Veda is the song. Same words, new music, and always credit the original.",
+  "source": "Sama Veda 1.1 = Rig Veda 6.16.10 (rishi Bharadvaja)",
+  "page": "/season?series=vedas&s=4",
+  "video": "s4e01.mp4"
+ },
+ {
   "id": "s4e02",
   "season": 4,
   "n": 2,
