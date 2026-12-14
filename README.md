@@ -1,6 +1,6 @@
 # The Ways of the Wise
 
-Static website for three animated story series: **The Ways of Whisker**, **The Way of Vedas** and **The Ways of Science**.
+Static website for three animated story series: **The Ways of Whisker**, **The Way of Vedas** and **The Ways of Superstitions**.
 It is a copy of the claude.ai artifact pages, adapted to run on GitHub Pages.
 
 ## Deploys

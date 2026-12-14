@@ -31,6 +31,7 @@ img{display:block}
 .tabbar a svg{width:24px;height:24px}
 .tabbar a[aria-current=page]{color:var(--ink)}
 .tabbar a[aria-current=page] svg{color:var(--acc)}
+@media (max-width:350px){.tabbar a{font-size:10px;letter-spacing:-.2px}}
 
 @media(min-width:900px){
  body{padding-bottom:0}
