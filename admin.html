@@ -69,9 +69,11 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
 .bar button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);font:700 14px Inter,sans-serif}
 .bar button:disabled{opacity:.45;cursor:default}
 
-/* tabs: Paywall | Offers & pilots */
-.atabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:5px;margin:0 0 16px;border-radius:99px;background:var(--card)}
-.atabs button{border:0;border-radius:99px;min-height:46px;padding:0 6px;background:transparent;color:var(--mute);font:800 16px/1.05 'Baloo 2',sans-serif;cursor:pointer}
+/* tabs: size to their labels, one row; scrolls sideways on narrow screens instead of wrapping */
+.atabs{display:flex;width:max-content;max-width:100%;gap:2px;padding:4px;margin:0 0 16px;border-radius:99px;background:var(--card);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.atabs::-webkit-scrollbar{display:none}
+.atabs button{flex:0 0 auto;white-space:nowrap;border:0;border-radius:99px;min-height:38px;padding:0 16px;background:transparent;color:var(--mute);font:800 15px/1.05 'Baloo 2',sans-serif;cursor:pointer}
+.atabs button:hover{color:var(--ink)}
 .pw{display:flex;gap:8px}.pw input{flex:1}
 .saved{font:700 12.5px/1.3 Inter,sans-serif;color:#9fe0b4}
 .row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.row2 button{flex:1 1 160px;border:0;border-radius:16px;min-height:52px;font:800 16px/1 'Baloo 2',sans-serif;cursor:pointer}
@@ -517,6 +519,7 @@ function tab(which){
  if (which === 'offers' && !loaded){ loaded = true; load(); }
  if (which === 'email' && !mailLoaded){ mailLoaded = true; loadMail(); }
  if (which === 'usage' && !useLoaded){ useLoaded = true; loadUsage(DAYS); }
+ const on = document.querySelector('#atabs [aria-selected=true]'), bar = $('atabs'); if (on && bar.scrollWidth > bar.clientWidth) bar.scrollTo({left: on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2, behavior: 'smooth'});
 }
 const mout = (t, kind) => { const o = $('mOut'); o.hidden = !t; o.textContent = t; o.className = 'out' + (kind ? ' ' + kind : ''); };
 function fillMail(c){
