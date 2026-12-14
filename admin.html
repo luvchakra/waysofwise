@@ -59,6 +59,15 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
 .tg.chg{box-shadow:0 0 0 2px #ffd166}
 .dlx{display:inline-flex;align-items:center;gap:5px;border:2px solid var(--line);border-radius:99px;padding:5px 11px;min-height:36px;background:transparent;color:var(--ink);font:700 13px/1 Inter,sans-serif;cursor:pointer}
 .dlx[disabled]{opacity:.6;cursor:progress}
+/* Insta / YT upload text: folded per episode, one copy button per part */
+.dlx[aria-expanded=true]{background:var(--acc,#f29a2e);border-color:transparent;color:#2b1a1e}
+.upl{grid-column:1/-1;display:grid;gap:8px;margin-top:6px;padding:10px;border-radius:14px;background:rgba(255,255,255,.04)}
+.upl .lg{display:flex;gap:6px}.upl .lg button{border:1px solid var(--line);border-radius:99px;padding:3px 10px;background:transparent;color:var(--ink);font:600 12px/1.4 Inter,sans-serif;cursor:pointer}
+.upl .lg button[aria-pressed=true]{background:var(--ink);color:#1a1018}
+.up{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center}
+.up span{font:700 12.5px/1.2 Inter,sans-serif;color:var(--mute)}.up span small{font-weight:500;margin-left:6px}.up span small.over{color:#ff9aa8}
+.up .cp{border:2px solid var(--line);border-radius:99px;padding:3px 12px;min-height:30px;background:transparent;color:var(--ink);font:700 12.5px/1 Inter,sans-serif;cursor:pointer}
+.up pre{grid-column:1/-1;margin:0;max-height:5.6em;overflow:auto;white-space:pre-wrap;word-break:break-word;font:13px/1.4 Inter,sans-serif;padding:6px 8px;border-radius:8px;background:rgba(0,0,0,.25)}
 @media(min-width:620px){.ep{grid-template-columns:40px 1fr auto}.ep img{grid-row:auto}}
 .note{margin-top:12px;border-radius:20px;padding:16px;background:var(--card);color:var(--mute)}
 .note b{color:var(--ink)}
@@ -182,6 +191,7 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
 <script src="config.js"></script>
 <script src="/vendor/supabase.js"></script>
 <script src="auth.js"></script>
+<script src="admin-upload.js"></script>
 <link rel="stylesheet" href="/loader.css">
 </head>
 <body>
@@ -820,6 +830,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PER = 12;
 let KEY = '', EPS = [], ALL = {}, SER = 'all', saved = {}, flags = {};
+let UPOPEN = new Map(); // episode id -> language of its open Insta / YT panel
 let FULL = new Set(); // episodes with a "Full text" file in R2 (text/<key>, production/tools/fulltext.py), from /api/video?list=text
 const msg = (t, err) => { $('msg').textContent = t; $('msg').className = 'msg' + (err ? ' err' : ''); };
 /* every request gives up after 15 s, so no button or message can hang */
@@ -863,14 +874,18 @@ function render(){
  /* Two downloads per episode (Kunal, 2026-12-14): "With captions" (the video as it plays) and "Full text"
     (captions plus series, season and episode, title and moral burned in). No audio-only or caption-free downloads here. */
  const dlx = e => `<button type="button" class="dlx" data-dl="video" data-id="${esc(e.id)}" aria-label="Download ${esc(e.title)} with captions">&#8595; With captions</button>`
-  + (FULL.has(e.id) ? `<button type="button" class="dlx" data-dl="video" data-v="text" data-id="${esc(e.id)}" aria-label="Download ${esc(e.title)} with full text: captions, title and moral">&#8595; Full text</button>` : '');
+  + (FULL.has(e.id) ? `<button type="button" class="dlx" data-dl="video" data-v="text" data-id="${esc(e.id)}" aria-label="Download ${esc(e.title)} with full text: captions, title and moral">&#8595; Full text</button>` : '')
+  + (window.WOTW_UPLOAD ? `<button type="button" class="dlx" data-up="${esc(e.id)}" aria-expanded="${UPOPEN.has(e.id)}" aria-label="Instagram and YouTube text for ${esc(e.title)}">Insta / YT</button>` : '');
+ const upl = e => { if (!UPOPEN.has(e.id) || !window.WOTW_UPLOAD) return ''; const lang = UPOPEN.get(e.id);
+  return `<div class="upl">${e.langs && e.langs.hi ? `<div class="lg">${[['en', 'English'], ['hi', 'हिंदी']].map(([k, n]) => `<button type="button" data-uplang="${k}" data-id="${esc(e.id)}" aria-pressed="${lang === k}">${n}</button>`).join('')}</div>` : ''}`
+   + WOTW_UPLOAD.parts(e, lang).map(x => `<div class="up"><span>${esc(x.label)}<small${x.text.length > x.max ? ' class="over"' : ''}>${x.text.length}/${x.max}</small></span><button type="button" class="cp">Copy</button><pre>${esc(x.text)}</pre></div>`).join('') + '</div>'; };
  $('list').innerHTML = seasons.map(s => {
   const eps = EPS.filter(e => e.g === s), [sk, sn] = s.split(':'), lk = eps.filter(isLocked).length, hasAudio = eps.some(e => e.audio);
   const shown = FILTER === 'locked' ? eps.filter(isLocked) : eps;
   if (FILTER === 'locked' && !shown.length) return '';
   return `<details class="sea" data-s="${s}"${open.has(s) || FILTER === 'locked' ? ' open' : ''}><summary><span><b>${SER === 'all' ? SNAME[sk] + ' · ' : ''}Season ${sn}</b><br><small>${eps.length} episode${eps.length > 1 ? 's' : ''}</small></span><span class="lk${lk ? '' : ' zero'}">${lk ? lk + ' for members' : 'All free'}</span></summary>
    <div class="bulk"><button type="button" data-bulk="video" data-s="${s}">Members: all videos</button>${hasAudio ? `<button type="button" data-bulk="audio" data-s="${s}">Members: all audio</button>` : ''}<button type="button" data-bulk="free" data-s="${s}">Season free</button></div>`
-   + shown.map(e => `<div class="ep"><img src="${esc(e.poster)}" alt="" loading="lazy"><b>${esc(e.title)}<small>Episode ${e.ep}${e.len ? ' · ' + esc(e.len) : ''}</small></b><div class="sws">${tg(e, 'video', 'Video')}${tg(e, 'audio', 'Audio')}${dlx(e)}</div></div>`).join('') + '</details>';
+   + shown.map(e => `<div class="ep"><img src="${esc(e.poster)}" alt="" loading="lazy"><b>${esc(e.title)}<small>Episode ${e.ep}${e.len ? ' · ' + esc(e.len) : ''}</small></b><div class="sws">${tg(e, 'video', 'Video')}${tg(e, 'audio', 'Audio')}${dlx(e)}</div>${upl(e)}</div>`).join('') + '</details>';
  }).join('') || (SER === 'all' ? `<div class="note">No episodes are for members right now. Everything is free.</div>` : `<div class="note">No ${esc($('series').selectedOptions[0].textContent.replace(/ \(\d+\)$/, ''))} episodes are for members right now. Everything in this series is free.</div>`);
  status();
  if (Math.abs(scrollY - y) > 1) scrollTo(0, y);
@@ -894,6 +909,15 @@ function status(){
 }
 $('list').addEventListener('toggle', ev => { const d = ev.target.closest('details.sea'); if (d && FILTER === 'all') d.open ? OPEN[SER].add(d.dataset.s) : OPEN[SER].delete(d.dataset.s); }, true);
 $('list').addEventListener('click', ev => {
+ const cp = ev.target.closest('.up .cp');
+ if (cp){ const t = cp.parentNode.querySelector('pre').textContent;
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { cp.textContent = 'Copied ✓'; setTimeout(() => cp.textContent = 'Copy', 1500); },
+   () => { const r = document.createRange(); r.selectNodeContents(cp.parentNode.querySelector('pre')); getSelection().removeAllRanges(); getSelection().addRange(r); cp.textContent = 'Press Ctrl+C'; });
+  return; }
+ const ul = ev.target.closest('button[data-uplang]');
+ if (ul){ UPOPEN.set(ul.dataset.id, ul.dataset.uplang); render(); return; }
+ const up = ev.target.closest('button[data-up]');
+ if (up){ const id = up.dataset.up; UPOPEN.has(id) ? UPOPEN.delete(id) : UPOPEN.set(id, 'en'); render(); return; }
  const dl = ev.target.closest('button.dlx');
  if (dl){ download(dl); return; }
  const t = ev.target.closest('button.tg'), b = ev.target.closest('button[data-bulk]');
