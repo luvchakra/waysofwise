@@ -6,6 +6,8 @@
             (makes one line with the saved Sarvam key).
    bundle:  GET ?op=bundle&out=hi/work/x.tar&keys=a,b  -> packs those R2 files into one tar in R2 and answers
             {url, missing}: one link for many files.
+   fill:    GET ?op=fill&job=ep05-hi  -> makes every line of the job whose file is not in R2 yet (first voice
+            of each role), slowly, for up to ~45 s; answers {made, left, errors}. Call again until left is 0.
    GET is there because Claude's sessions can only reach the site through a fetch tool that sends plain GETs.
    Kunal can turn this off in Admin > Voices. */
 const {rpc, presign} = require('../lib/shared.js');
@@ -33,6 +35,26 @@ async function bundle(b, res){
   if (!r.ok) return res.status(502).json({error: 'store failed ' + r.status});
   return res.status(200).json({url: sign(out, 'GET'), missing}); }
 
+const call = (fn, req) => new Promise(done => { const r = {code: 200, setHeader(){}, status(c){ this.code = c; return this; },
+  json(o){ done({code: this.code, body: o}); }, end(){ done({code: this.code, body: {}}); }}; fn(req, r); });
+async function fill(b, t, res){
+  const fs = require('fs'), path = require('path'), id = String(b.job || '');
+  if (!/^[a-z0-9-]{3,40}$/.test(id)) return res.status(400).json({error: 'bad job'});
+  let j; try { j = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'dubs', id + '.json'), 'utf8')); } catch(e){ return res.status(404).json({error: 'no such job'}); }
+  const t0 = Date.now(), made = [], errors = [], todo = [];
+  for (const l of j.lines){ const v = (j.cast[l.role] || [])[0]; if (!v) continue;
+    const k = `${j.lang}/work/${j.episode}/${l.role}-${v}/l${String(l.n).padStart(2, '0')}.wav`;
+    const h = await fetch(sign(k, 'HEAD', 300), {method: 'HEAD'}); if (!h.ok) todo.push([l.n, v]); }
+  let left = todo.length;
+  for (const [n, v] of todo){
+    if (Date.now() - t0 > 45000) break;
+    let r, tries = 0;
+    do { r = await call(dub, {method: 'POST', headers: {'x-worker-token': t}, query: {}, body: {job: id, n, voice: v}});
+      if (r.code === 502 && /429/.test(r.body.error || '')) await new Promise(z => setTimeout(z, 3000 * ++tries)); else break; } while (tries < 3 && Date.now() - t0 < 45000);
+    if (r.code === 200){ made.push(n); left--; } else errors.push([n, r.body.error]);
+    await new Promise(z => setTimeout(z, 700)); }
+  return res.status(200).json({made, left, errors}); }
+
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store'); res.setHeader('X-Robots-Tag', 'noindex');
   if (req.method !== 'POST' && req.method !== 'GET') return res.status(405).end();
@@ -41,6 +63,7 @@ module.exports = async (req, res) => {
   let ok = false; try { ok = t.length >= 32 && (await rpc('worker_ok', {p_token: t})) === true; } catch(e){}
   if (!ok) return res.status(403).json({error: 'not allowed'});
   if (b.op === 'dub') return dub({method: 'POST', headers: {'x-worker-token': t}, query: {}, body: {job: b.job, n: Number(b.n), voice: b.voice}}, res);
+  if (b.op === 'fill') return fill(b, t, res);
   if (b.op === 'bundle') return bundle(b, res);
   if (b.op !== 'presign') return res.status(400).json({error: 'unknown op'});
   const method = b.method === 'PUT' ? 'PUT' : 'GET';
