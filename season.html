@@ -73,6 +73,11 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
 .act span{position:absolute;right:60px;top:50%;white-space:nowrap;font:700 14px/1.2 Inter,system-ui,sans-serif;letter-spacing:.01em;color:var(--ink);background:#2a1d2c;border:1px solid rgba(242,154,46,.55);padding:7px 12px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.5);opacity:0;transform:translate(6px,-50%);pointer-events:none;transition:opacity .2s,transform .2s}.act span::after{content:'';position:absolute;right:-6px;top:50%;width:10px;height:10px;background:#2a1d2c;border-top:1px solid rgba(242,154,46,.55);border-right:1px solid rgba(242,154,46,.55);transform:translateY(-50%) rotate(45deg)}
 @media (hover:hover){.act:hover span{opacity:1;transform:translate(0,-50%)}}
 .act:focus-visible span,.act.busy span{opacity:1;transform:translate(0,-50%)}
+/* touch screens have no hover: a tap shows the label for 1.5 s (the tap still does its job); press and hold shows it without doing anything */
+.act.tip span{opacity:1;transform:translate(0,-50%);transition:opacity .15s,transform .15s}
+.rail .act{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.rail .act span{max-width:calc(100vw - 92px);overflow:hidden;text-overflow:ellipsis}
+.stage:has(.lgm) .act.tip span{opacity:0}
 .tap{position:absolute;inset:0;border:0;background:transparent;cursor:pointer}
 /* YouTube-style control bar: play/pause, time, seek bar, length. Always at the bottom; one tap anywhere on the video also plays/pauses */
 .ctl{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;gap:10px;padding:6px 14px calc(8px + env(safe-area-inset-bottom)) 6px;background:linear-gradient(0deg,rgba(10,4,10,.75),transparent)}
@@ -374,7 +379,7 @@ function slideHTML(e, k){
   <div class="rail">
    <button class="act shb" aria-label="Share ${esc(e.title)}">${I.share}<span>Share</span></button>
    ${OFF ? `<button class="act offb" aria-label="Save for offline">${I.off}<span>Watch offline</span></button>` : ''}
-   <button class="act snd" aria-label="Sound on or off">${muted ? I.mute : I.snd}<span>Sound</span></button>
+   <button class="act snd" aria-label="Sound on or off">${muted ? I.mute : I.snd}<span>${muted ? 'Sound off' : 'Sound on'}</span></button>
    <button class="act autob" aria-label="Auto-play next episode" aria-pressed="${auto}">${auto ? I.auto : I.autoOff}<span>${auto ? 'Auto next on' : 'Auto next off'}</span></button>
    ${e.langs ? `<button class="act lgb" aria-label="Language" aria-haspopup="true" aria-pressed="${langOf(e) !== 'en'}"><b>${langOf(e) === 'en' ? 'अ' : 'A'}</b><span>Language: ${esc(LANGS[langOf(e)] || langOf(e))}</span></button>` : ''}
    <button class="act audb" aria-label="Audio only" aria-pressed="${audioMode}">${I.head}<span>${audioMode ? 'Audio only: on' : 'Audio only: off'}</span></button>
@@ -703,7 +708,7 @@ document.addEventListener('visibilitychange', () => {
 function syncAudio(){ feed.querySelectorAll('.audb').forEach(b => { b.setAttribute('aria-pressed', audioMode); b.querySelector('span').textContent = audioMode ? 'Audio only: on' : 'Audio only: off'; }); }
 function go(k){ if (k >= EPS.length){ feed.querySelector('.fin-s')?.scrollIntoView({behavior: 'smooth'}); return; } k = Math.max(0, k); slide(k).scrollIntoView({behavior: 'smooth'}); }
 function syncAuto(){ feed.querySelectorAll('.autob').forEach(b => { b.setAttribute('aria-pressed', auto); b.innerHTML = (auto ? I.auto : I.autoOff) + `<span>${auto ? 'Auto next on' : 'Auto next off'}</span>`; }); }
-function syncSound(){ feed.querySelectorAll('.snd').forEach(b => b.innerHTML = (muted ? I.mute : I.snd) + '<span>Sound</span>'); }
+function syncSound(){ feed.querySelectorAll('.snd').forEach(b => b.innerHTML = (muted ? I.mute : I.snd) + `<span>${muted ? 'Sound off' : 'Sound on'}</span>`); }
 const mmss = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
 function paint(st, v){
  const p = v.duration ? v.currentTime / v.duration * 100 : 0, b = st.querySelector('.bar');
@@ -752,6 +757,19 @@ async function bigScreen(){
  } catch(e){ toast('This view does not allow full screen. The feed already fills the page. Open it in its own tab for more room.'); }
 }
 /* no "Save video as…": the long-press / right-click menu is off on the player, and media can't be dragged out */
+/* labels on touch: tap = do it and show the name for 1.5 s; press and hold = just show the name */
+let tipB = null, tipT = 0, holdT = 0, held = false;
+function tipShow(b, ms){ if (tipB && tipB !== b) tipB.classList.remove('tip'); tipB = b; b.classList.add('tip'); clearTimeout(tipT); if (ms) tipT = setTimeout(() => b.classList.remove('tip'), ms); }
+feed.addEventListener('pointerdown', ev => {
+ if (ev.pointerType === 'mouse') return; const b = ev.target.closest('.rail .act'); if (!b) return;
+ held = false; clearTimeout(holdT); holdT = setTimeout(() => { held = true; tipShow(b, 0); }, 450);
+});
+feed.addEventListener('pointerup', ev => {
+ if (ev.pointerType === 'mouse') return; clearTimeout(holdT); const b = ev.target.closest('.rail .act'); if (!b) return;
+ requestAnimationFrame(() => tipShow(b, 1500)); // after the click has run, so the label shows the new state (Sound off, Audio only: on)
+});
+feed.addEventListener('pointercancel', () => { clearTimeout(holdT); held = false; tipB?.classList.remove('tip'); });
+feed.addEventListener('click', ev => { if (held && ev.target.closest('.rail .act')){ held = false; ev.stopImmediatePropagation(); ev.preventDefault(); } }, true);
 feed.addEventListener('contextmenu', ev => { if (ev.target.closest('.stage')) ev.preventDefault(); });
 feed.addEventListener('dragstart', ev => { if (ev.target.closest('.stage')) ev.preventDefault(); });
 feed.addEventListener('click', ev => {
