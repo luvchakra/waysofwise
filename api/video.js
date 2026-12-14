@@ -6,10 +6,10 @@
    download=1 is for platform admins only (is_admin, i.e. admin_emails): 403 for anyone else. It answers a link that
    saves the file (Content-Disposition: attachment). Downloads are offered only on the admin page, never in the player.
    &variant=clean (with download=1) gives the version with no on-screen text, kept under clean/ in front of the same
-   name: clean/ep01.mp4, clean/vedas/v01.mp4, clean/science/wos01.mp4. Answers 404 when there is no clean file yet.
+   name: clean/ep01.mp4, clean/vedas/v01.mp4, clean/science/wos01.mp4, clean/eng/eng01.mp4. Answers 404 when there is no clean file yet.
    &variant=text (with download=1) gives the "Full text" version: the captioned video with the player's words burned in
    (series, season and episode, title, moral; production/tools/fulltext.py), kept under text/ in front of the same name:
-   text/ep01.mp4, text/vedas/v01.mp4, text/science/wos01.mp4. 404 when it hasn't been made yet.
+   text/ep01.mp4, text/vedas/v01.mp4, text/science/wos01.mp4, text/eng/eng01.mp4. 404 when it hasn't been made yet.
    GET /api/video?list=clean|text (admins only) answers {ids: [...]}: the episodes that have that file.
    &hls=1 (video, not downloads): when the episode's adaptive-streaming copy is ready (R2 hls/<base>/, made by the
    "Adaptive streaming" workflow) the answer also has {hls: "/api/hls?..."}, a 30-minute signed link to its playlist
@@ -25,7 +25,7 @@ async function variantIds(c, pre){
     const query = {'list-type': '2', prefix: pre + '/'}; if (token) query['continuation-token'] = token;
     const r = await fetch(presign({...c, key: '', expires: 60, query})); if (!r.ok) throw new Error('list ' + r.status);
     const x = await r.text();
-    for (const m of x.matchAll(new RegExp(`<Key>${pre}/(?:vedas/|science/)?([a-z0-9]+)\\.mp4</Key>`, 'g'))) ids.push(m[1]);
+    for (const m of x.matchAll(new RegExp(`<Key>${pre}/(?:vedas/|science/|eng/)?([a-z0-9]+)\\.mp4</Key>`, 'g'))) ids.push(m[1]);
     const t = /<NextContinuationToken>([^<]+)</.exec(x); if (!t || !/<IsTruncated>true/.test(x)) break; token = t[1].replace(/&amp;/g, '&');
   }
   return ids;
@@ -44,9 +44,9 @@ module.exports = async (req, res) => {
   const id = String(req.query.id || ''), kind = req.query.kind === 'audio' ? 'audio' : 'video';
   const lang = /^[a-z]{2}$/.test(req.query.lang || '') && req.query.lang !== 'en' ? req.query.lang : '';
   // Whisker: ep05 -> ep05.mp4. Vedas: v01 / s2e01 -> vedas/v01.mp4. Paywall switches work for every series (supabase/004)
-  // Science: wos01 -> science/wos01.mp4
-  const whisker = /^ep\d{2,3}$/.test(id), vedas = /^(v\d{2}|s\d{1,2}e\d{2})$/.test(id), science = /^wos\d{2,3}$/.test(id);
-  if (!whisker && !vedas && !science) return res.status(400).json({error: 'bad id'});
+  // Superstitions: wos01 -> science/wos01.mp4. The Ways of English: eng01 -> eng/eng01.mp4
+  const whisker = /^ep\d{2,3}$/.test(id), vedas = /^(v\d{2}|s\d{1,2}e\d{2})$/.test(id), science = /^wos\d{2,3}$/.test(id), eng = /^eng\d{2,3}$/.test(id);
+  if (!whisker && !vedas && !science && !eng) return res.status(400).json({error: 'bad id'});
   const dl = req.query.download === '1' || req.query.download === 'true';
   if (dl && !(await isAdmin(req))) return res.status(403).json({error: 'downloads are for admins only'});
   let flags = {};
@@ -55,7 +55,7 @@ module.exports = async (req, res) => {
   else if (flags[id] && flags[id][kind]){ if (!(await isMember(req))) return res.status(402).json({error: 'members only', locked: true, kind}); }
   else if (!(await signedIn(req))) return res.status(401).json({error: 'join free or sign in to watch', join: true});
   const variant = dl && kind === 'video' && ['clean', 'text'].includes(req.query.variant) ? req.query.variant : '';
-  const key = `${variant ? variant + '/' : ''}${lang ? lang + '/' : ''}${vedas ? 'vedas/' : science ? 'science/' : ''}${id}.${kind === 'audio' ? 'm4a' : 'mp4'}`, E = process.env;
+  const key = `${variant ? variant + '/' : ''}${lang ? lang + '/' : ''}${vedas ? 'vedas/' : science ? 'science/' : eng ? 'eng/' : ''}${id}.${kind === 'audio' ? 'm4a' : 'mp4'}`, E = process.env;
   if (E.R2_ACCOUNT_ID && E.R2_ACCESS_KEY_ID && E.R2_SECRET_ACCESS_KEY && E.R2_BUCKET){
     const name = `waysofwise-${lang ? lang + '-' : ''}${id}${variant === 'clean' ? '-clean' : variant === 'text' ? '-full-text' : dl && kind === 'video' ? '-captions' : ''}.${kind === 'audio' ? 'm4a' : 'mp4'}`;
     const url = presign({accountId: E.R2_ACCOUNT_ID, accessKeyId: E.R2_ACCESS_KEY_ID, secret: E.R2_SECRET_ACCESS_KEY, bucket: E.R2_BUCKET, key, expires: TTL,

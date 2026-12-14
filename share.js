@@ -37,7 +37,7 @@
       site: () => `📺 Short animated stories for kids, each with one small lesson worth keeping:`,
       ep: x => `📺 "${x.title}": ${x.nugget}`}
   ];
-  const COLORS = {whisker: ['#ffb347', '#f7882f'], vedas: ['#a99bff', '#6c5ce7'], science: ['#4fd1c5', '#14a89a'], site: ['#ff9f6b', '#7b61ff']};
+  const COLORS = {whisker: ['#ffb347', '#f7882f'], vedas: ['#a99bff', '#6c5ce7'], science: ['#4fd1c5', '#14a89a'], eng: ['#ff8a6b', '#e5533d'], site: ['#ff9f6b', '#7b61ff']};
 
   let X = null, tk = 'parents', box = null;
   const link = () => { const sw = box.querySelector('.ws-at input'); return X.urlFor ? X.urlFor(sw && sw.checked ? X.at : 0) : (X.url || SITE); };

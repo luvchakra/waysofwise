@@ -1,16 +1,17 @@
 /* Ready-to-paste text for posting an episode on Instagram Reels and YouTube Shorts (admin page only).
-   Built from the episode's own words in episodes.json / vedas.json / science.json, so every series reads the same:
+   Built from the episode's own words in episodes.json / vedas.json / science.json / eng.json, so every series reads the same:
    platform voice, kid-friendly, never an individual's name. Hindi where the episode has langs.hi.
    WOTW_UPLOAD.parts(e, lang) -> [{label, text, max}]  (e as prepared by admin.html: series, s, ep, title, nugget, blurb, source) */
 (() => {
 const SITE = 'https://waysofwise.com';
-const SHOW = {whisker: 'The Ways of Whisker', vedas: 'The Way of Vedas', science: 'The Ways of Superstitions'};
+const SHOW = {whisker: 'The Ways of Whisker', vedas: 'The Way of Vedas', science: 'The Ways of Superstitions', eng: 'The Ways of English'};
 // tags as words (YouTube tags); Instagram hashtags are the same words without spaces
 const TAGS = {
   all: ['kids stories', 'story time', 'animation', 'moral stories', 'kids learning', 'parenting', 'family time', 'short stories'],
   whisker: ['cat stories', 'life lessons', 'wisdom', 'mindful kids', 'cats'],
   vedas: ['vedas', 'indian wisdom', 'indian culture', 'ancient wisdom', 'curious kids'],
-  science: ['science for kids', 'critical thinking', 'stem', 'curious kids', 'how do we know']
+  science: ['science for kids', 'critical thinking', 'stem', 'curious kids', 'how do we know'],
+  eng: ['english for kids', 'english grammar', 'ncert english', 'learn english', 'grammar for kids']
 };
 const HI_TAGS = ['hindi kahani', 'बच्चों की कहानी', 'hindi stories', 'kahani', 'hindi animation'];
 const cut = (s, n) => s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…';
@@ -18,7 +19,7 @@ function parts(e, lang){
   const hi = lang === 'hi' && e.langs && e.langs.hi, L = hi ? e.langs.hi : {};
   const show = SHOW[e.series] || 'The Ways of the Wise', title = L.title || e.title, moral = L.nugget || e.nugget || '';
   const where = hi ? `${show} · सीज़न ${e.s}, एपिसोड ${e.ep}` : `${show} · Season ${e.s}, Episode ${e.ep}`;
-  const link = `${SITE}/${e.series}`;
+  const link = `${SITE}/${{science: 'superstitions', eng: 'english'}[e.series] || e.series}`;
   const tags = [...(TAGS[e.series] || []), ...TAGS.all, ...(hi ? HI_TAGS : [])];
   const hash = n => tags.slice(0, n).map(t => '#' + t.replace(/\s+/g, '')).join(' ');
   const more = hi ? `और कहानियाँ: ${SITE}` : `More stories at ${SITE} (link in bio)`;
