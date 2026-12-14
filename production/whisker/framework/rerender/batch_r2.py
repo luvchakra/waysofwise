@@ -32,7 +32,7 @@ for ep in eps:
     w = lambda s: os.path.join(a.work, f'{ep}{s}'); pub, ocr, out = w('_pub.mp4'), w('_ocr.json'), w('.mp4')
     print('==', ep, flush=True)
     aws('s3', 'cp', f's3://{B}/{ep}.mp4', pub)
-    py = [sys.executable, '-I']
+    py = [sys.executable]
     if run(py + [os.path.join(HERE, 'measure.py'), pub, ocr, '8'], w('.measure.log')): failed.append(ep + ' measure'); continue
     run(py + [os.path.join(HERE, 'retime.py'), FW, story, ocr, pub], w('.retime.log'))
     rt = open(w('.retime.log')).read(); print(rt.strip().splitlines()[-1] if rt.strip() else '(no retime output)')
