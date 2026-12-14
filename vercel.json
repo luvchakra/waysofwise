@@ -37,6 +37,10 @@
     {
       "source": "/e/:id",
       "destination": "/api/e?id=:id"
+    },
+    {
+      "source": "/r2/:path*",
+      "destination": "https://b894268132173e18d6dcd735bb6f7f84.r2.cloudflarestorage.com/:path*"
     }
   ],
   "functions": {

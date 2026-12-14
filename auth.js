@@ -61,7 +61,9 @@
      on another device, a password change, an admin removing it). Reads keep working until the token expires, but
      account changes answer 403 session_not_found. Then forget the session here and ask the viewer to log in again. */
   const DEAD = e => !!e && (['session_not_found', 'refresh_token_not_found', 'bad_jwt', 'user_not_found'].includes(e.code) || /session.*(not found|missing)|invalid jwt/i.test(e.message || ''));
-  async function forget(){ try { localStorage.removeItem('wotw.tier'); } catch(e){} const sb = await client(); if (sb) try { await sb.auth.signOut({scope: 'local'}); } catch(e){} try { localStorage.removeItem(KEY); } catch(e){} }
+  /* episodes kept for offline (offline.js) belong to the viewer who saved them: signing out deletes them from this device */
+  async function dropOffline(){ try { if (window.WOTW_OFFLINE) await window.WOTW_OFFLINE.wipe(); else if (window.indexedDB) indexedDB.deleteDatabase('wotw-offline'); } catch(e){} }
+  async function forget(){ await dropOffline(); try { localStorage.removeItem('wotw.tier'); } catch(e){} const sb = await client(); if (sb) try { await sb.auth.signOut({scope: 'local'}); } catch(e){} try { localStorage.removeItem(KEY); } catch(e){} }
   async function fail(error){ if (DEAD(error)){ await forget(); throw Object.assign(new Error('Your sign-in ended. Please log in again.'), {code: 'signed_out'}); } throw error; }
   /* true when the server still knows this device's session; false (and signed out here) when it has ended */
   async function check(){ const sb = await client(); if (!sb) return true; try { const {error} = await sb.auth.getUser(); if (DEAD(error)){ await forget(); return false; } } catch(e){} return true; }
@@ -78,7 +80,7 @@
     return SET;
   }
   // signs out this device only, so signing out on one phone never ends the session on another
-  async function signOut(){ try { localStorage.removeItem('wotw.tier'); } catch(e){} const sb = await client(); if (sb) await sb.auth.signOut({scope: 'local'}); }
+  async function signOut(){ await dropOffline(); try { localStorage.removeItem('wotw.tier'); } catch(e){} const sb = await client(); if (sb) await sb.auth.signOut({scope: 'local'}); }
   async function onChange(f){ const sb = await client(); if (sb) sb.auth.onAuthStateChange(f); }
   // pages that already loaded the library (account, admin) start the client now so an emailed sign-in link is picked up
   if (window.supabase) client();
