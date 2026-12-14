@@ -20,7 +20,8 @@ V.ENGLISH_KOKORO.add("s4e04_aditya")   # this render only: plain v for Hindi ʋ,
 # Names keep their inner and final -a (Hindi G2P would say "Satyakaam", "Gautam").
 # Whisper (en) grid 2026-12-12 on Baba, Baby, narrator, Aditya: Satyakama and Jabala are clearest with the plain
 # English phonemiser (every /ipa/ variant was misheard on some voice), so only gotra gets an override.
-INDIC = {"gotra": "/ɡˈoːtɾə/"}
+INDIC = {"gotra": "/ɡˈoːtɾə/",
+         "roti": "रोटी"}   # render 2026-12-14: English phonemiser said "row-dee"; Hindi G2P gives ro-tee (rotis -> ro-teez)
 
 
 def props(P, skin):
