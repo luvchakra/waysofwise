@@ -10,14 +10,18 @@
    tools. This keeps out every ordinary route (no file, no "save video as", no copy that plays elsewhere).
 
    Rules:
-   - signed in only; at most MAX episodes per viewer on each device
+   - signed in only; at most N episodes per account at a time, across all its devices. N is set by platform admins
+     (Admin -> Paywall -> Watch offline; Supabase app_settings.offline_max, default 3, 0 = off) and checked by the
+     server before every save (supabase/016_offline_limit.sql offline_claim). Until that is set up, 3 per device.
    - each copy belongs to the viewer who saved it; signing out (auth.js) deletes every copy on this device
    - online, every copy is re-checked with the server at most once every 12 h (same sign-in and paywall rules
      as streaming): one that is no longer open to this viewer is deleted
    - a copy that hasn't been re-checked for DAYS days doesn't play until the device goes online once
 
    window.WOTW_OFFLINE
-     .MAX                         10
+     .max()                       -> the limit as last heard from the server (3 until then)
+     .state()                     -> Promise<{max, used, elsewhere}>  (elsewhere: places held by the account's other devices)
+     .releaseOthers()             free the places held by other devices (a lost phone); their copies go when they're next online
      .list()                      -> Promise<[{k, id, lang, series, title, poster, len, page, size, at, checked, ready, stale}]>
      .has(id, lang)               -> Promise<'ready'|'saving'|''>
      .url(id, lang)               -> Promise<blob: URL to play, or ''>   (only for the viewer who saved it, not stale)
@@ -28,7 +32,7 @@
      .recheck()                   re-check copies with the server (runs by itself when online)
      .onChange(fn)                called after a save, removal or re-check */
 (function(){
-  const C = window.WOTW || {}, A = window.WOTW_AUTH, MAX = 10, DAYS = 30, RECHECK = 12 * 36e5, PIECE = 2 * 1048576;
+  const C = window.WOTW || {}, A = window.WOTW_AUTH, DEF = 3, DAYS = 30, RECHECK = 12 * 36e5, PIECE = 2 * 1048576;
   const DB = 'wotw-offline', SHELL = 'wotw-offline-shell';
   /* the pages and files the player needs with no internet (cached when the first episode is saved) */
   const PAGES = ['/', '/season', '/library', '/whisker', '/vedas', '/science', '/config.js', '/auth.js', '/progress.js', '/gate.js', '/install.js',
@@ -37,6 +41,8 @@
   const subs = new Set(), busy = new Map();
   const changed = () => subs.forEach(f => { try { f(); } catch(e){} });
   const kOf = (id, lang) => id + ':' + (lang || 'en');
+  let MAX = DEF; try { const x = parseInt(localStorage.getItem('wotw.offmax'), 10); if (x >= 0) MAX = x; } catch(e){}
+  const setMax = n => { if (typeof n === 'number' && n >= 0){ MAX = n; try { localStorage.setItem('wotw.offmax', n); } catch(e){} } };
   function me(){ const s = C.session ? C.session() : null; return (s && s.user && s.user.id) || ''; }
 
   /* ---------- storage ---------- */
@@ -68,6 +74,21 @@
     await tx('keys', 'readwrite', s => { s.put(k, uid); });
     return k;
   }
+  /* a random id for this browser, so the server can count places per device; a new one after every sign-out */
+  async function device(){
+    const d = await db(); let id = await req(d.transaction('keys').objectStore('keys').get('#device'));
+    if (!id){ id = (crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('')).toLowerCase(); await tx('keys', 'readwrite', s => { s.put(id, '#device'); }); }
+    return id;
+  }
+  /* Supabase SQL functions as the viewer. Answers undefined when the database doesn't have them yet (404). */
+  async function rpc(fn, args){
+    const t = A ? await A.token() : ''; if (!t) throw Object.assign(new Error('sign in first'), {status: 401});
+    const r = await fetch(`${C.SUPABASE_URL}/rest/v1/rpc/${fn}`, {method: 'POST', cache: 'no-store',
+      headers: {apikey: C.SUPABASE_KEY, Authorization: 'Bearer ' + t, 'Content-Type': 'application/json'}, body: JSON.stringify(args || {})});
+    if (r.status === 404) return undefined;
+    if (!r.ok) throw Object.assign(new Error(fn + ' ' + r.status), {status: r.status});
+    const x = await r.text(); return x ? JSON.parse(x) : null;
+  }
   const aad = (k, i) => new TextEncoder().encode(k + '#' + i);
 
   /* ---------- links and bytes ---------- */
@@ -77,23 +98,27 @@
     if (!r.ok) throw Object.assign(new Error('link ' + r.status), {status: r.status});
     return (await r.json()).url;
   }
-  /* The storage host doesn't answer other sites' scripts (no CORS), so pieces come through the site's own /r2/
-     path (vercel.json rewrites it to the same signed link). Straight to storage is tried if that path fails. */
+  /* Pieces come straight from storage when its CORS rule lets this site read them (no load on the site's server).
+     Without that rule the browser refuses, and the pieces come through the site's own /r2/ path instead
+     (vercel.json rewrites it to the same signed link). Which one works is remembered for the visit. */
+  let viaSite = false;
   const via = u => { try { const x = new URL(u); return /\.r2\.cloudflarestorage\.com$/.test(x.hostname) ? '/r2' + x.pathname + x.search : u; } catch(e){ return u; } };
   async function piece(u, a, b, signal){
     let last;
-    for (const href of [via(u), u]){
+    for (const href of viaSite ? [via(u)] : [u, via(u)]){
       try {
         const r = await fetch(href, {headers: {Range: `bytes=${a}-${b}`}, cache: 'no-store', signal, credentials: 'omit'});
         if (r.status === 206 || r.status === 200){
           const total = r.status === 206 ? +((r.headers.get('content-range') || '').split('/')[1] || 0) : +(r.headers.get('content-length') || 0);
           let buf = await r.arrayBuffer();
           if (r.status === 200 && (a > 0 || buf.byteLength > b - a + 1)) buf = buf.slice(a, b + 1);   // no range support: cut it here
+          if (href !== u) viaSite = true;
           return {buf, total};
         }
+        if (href !== u) viaSite = true;
         last = Object.assign(new Error('piece ' + r.status), {status: r.status});
         if (r.status === 403 || r.status === 400) break;   // link ran out: the caller fetches a fresh one
-      } catch(e){ if (e.name === 'AbortError') throw e; last = e; }
+      } catch(e){ if (e.name === 'AbortError') throw e; last = e; if (href === u) viaSite = true; }
     }
     throw last || new Error('network');
   }
@@ -116,6 +141,7 @@
     const k = kOf(id, lang); if (busy.has(k)) return 'saving';
     const m = await getMeta(k).catch(() => null); return m && m.uid === me() ? (m.ready ? 'ready' : 'part') : '';
   }
+  const full = (n, other) => Object.assign(new Error(`You can keep ${n} episode${n === 1 ? '' : 's'} offline at a time${other > 0 ? ` (${other} on your other devices)` : ''}. Remove one in Library first.`), {code: 'full'});
   async function save(e, o = {}){
     const uid = me(); if (!uid) throw Object.assign(new Error('Sign in to keep episodes for offline.'), {code: 'signin'});
     if (!window.indexedDB || !window.crypto || !crypto.subtle) throw Object.assign(new Error('This browser cannot keep episodes offline. Try Chrome, Edge or Safari.'), {code: 'browser'});
@@ -123,7 +149,15 @@
     if (busy.has(k)) return busy.get(k).p;
     const mine = await list(), old = mine.find(m => m.k === k);
     if (old && old.ready) return;
-    if (!old && mine.length >= MAX) throw Object.assign(new Error(`You can keep ${MAX} episodes offline. Remove one in Library first.`), {code: 'full'});
+    if (!old){
+      if (navigator.onLine === false) throw Object.assign(new Error('Connect to the internet to save this episode for offline.'), {code: 'net'});
+      let c; try { c = await rpc('offline_claim', {dev: await device(), episode: e.id, lang}); } catch(err){ if (err.status === 401) throw Object.assign(new Error('Sign in to keep episodes for offline.'), {code: 'signin'}); c = undefined; }
+      if (c === undefined || c === null){ if (mine.length >= MAX) throw full(MAX); }   // server not set up yet: count on this device
+      else {
+        setMax(c.max);
+        if (!c.ok) throw c.reason === 'off' ? Object.assign(new Error('Watching offline is switched off for now.'), {code: 'off'}) : full(c.max, c.used - mine.filter(m => m.ready || busy.has(m.k)).length);
+      }
+    }
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});   // ask the browser not to clear it when space runs low
     const ctl = new AbortController(), job = {ctl};
     job.p = (async () => {
@@ -158,9 +192,10 @@
     try { await job.p; } finally { busy.delete(k); changed(); }
   }
   function cancel(id, lang){ const j = busy.get(kOf(id, lang)); if (j) j.ctl.abort(); }
-  async function remove(id, lang){
+  async function remove(id, lang, o = {}){
     const k = kOf(id, lang); cancel(id, lang);
     const m = await getMeta(k); if (!m) return;
+    if (!o.quiet) device().then(dev => rpc('offline_release', {dev, keys: [k]})).catch(() => {});
     await tx(['parts', 'meta'], 'readwrite', (p, s) => { for (let i = 0; i < Math.max(m.parts, m.done) + 1; i++) p.delete(k + '#' + i); s.delete(k); });
     if (URLS[k]){ URL.revokeObjectURL(URLS[k]); delete URLS[k]; }
     changed();
@@ -185,6 +220,7 @@
   async function wipe(){
     for (const k of Object.keys(URLS)){ URL.revokeObjectURL(URLS[k]); delete URLS[k]; }
     for (const j of busy.values()) j.ctl.abort();
+    try { if (navigator.onLine !== false && me()) await Promise.race([device().then(dev => rpc('offline_release', {dev, keys: null})), new Promise(ok => setTimeout(ok, 2500))]); } catch(e){}
     if (dbp){ try { (await dbp).close(); } catch(e){} dbp = null; }
     await new Promise(ok => { const r = indexedDB.deleteDatabase(DB); r.onsuccess = r.onerror = r.onblocked = () => ok(); });
     changed();
@@ -195,7 +231,18 @@
     checking = (async () => {
       const uid = me();
       // copies saved by someone else on this device (an older sign-in) are never kept
-      for (const m of await allMeta()) if (m.uid !== uid) await remove(m.id, m.lang);
+      for (const m of await allMeta()) if (m.uid !== uid) await remove(m.id, m.lang, {quiet: true});
+      // tell the server what this device holds; a copy whose place was freed from another device is deleted
+      try {
+        const dev = await device(), mine = await list(), st = await rpc('offline_sync', {dev, keys: mine.filter(m => m.ready || busy.has(m.k)).map(m => m.k)});
+        if (st){
+          setMax(st.max); STATE = st;
+          for (const m of mine) if ((m.ready || busy.has(m.k)) && !(st.here || []).includes(m.k)){
+            const c = await rpc('offline_claim', {dev, episode: m.id, lang: m.lang}).catch(() => null);
+            if (c && !c.ok) await remove(m.id, m.lang, {quiet: true});
+          }
+        }
+      } catch(e){}
       for (const m of await list()){
         if (!m.ready && !busy.has(m.k) && Date.now() - m.at > 864e5){ await remove(m.id, m.lang); continue; }   // half-saved and abandoned
         if (!m.ready || Date.now() - (m.checked || 0) < RECHECK) continue;
@@ -207,5 +254,12 @@
     return checking;
   }
   if (window.indexedDB){ addEventListener('online', () => recheck()); setTimeout(recheck, 4000); }
-  window.WOTW_OFFLINE = {MAX, list, has, url, save, cancel, remove, wipe, recheck, onChange: f => subs.add(f)};
+  let STATE = null;
+  async function state(){
+    try { const st = await rpc('offline_state', {dev: await device()}); if (st){ setMax(st.max); STATE = st; } } catch(e){}
+    const mine = await list().catch(() => []);
+    return STATE ? {max: STATE.max, used: STATE.used, elsewhere: STATE.elsewhere} : {max: MAX, used: mine.length, elsewhere: 0};
+  }
+  async function releaseOthers(){ const st = await rpc('offline_release_others', {dev: await device()}); if (st){ setMax(st.max); STATE = st; } changed(); }
+  window.WOTW_OFFLINE = {max: () => MAX, state, releaseOthers, list, has, url, save, cancel, remove, wipe, recheck, onChange: f => subs.add(f)};
 })();
