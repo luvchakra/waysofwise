@@ -267,6 +267,12 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
    <p class="tip">Use port 465 (SSL): the email service blocks ports 25 and 587.</p>
   </div>
   <div class="card">
+   <h2>New user alerts <span class="hk" id="alState">On</span></h2>
+   <p>Get an email every time someone new joins the site: their email, how they joined, and how many users you have now. It goes to <b id="alTo">the admin emails</b>, from the mailbox above.</p>
+   <div class="row2"><button type="button" class="sv" id="alBtn">Turn alerts off</button></div>
+   <div class="out" id="alOut" role="status" hidden></div>
+  </div>
+  <div class="card">
    <h2>Sign-in emails <span class="hk" id="hkState">Not connected</span></h2>
    <p>Send every sign-up, magic link and password email from your mailbox with the templates below, instead of Supabase's limited mailer.</p>
    <ol class="steps">
@@ -441,7 +447,7 @@ function fillMail(c){
 }
 async function loadMail(){
  loadTpls();
- try { const c = await call('admin_email_settings'); fillMail(c); hookState(c); if (!$('mHost').value) $('mHost').value = 'smtpout.secureserver.net'; }
+ try { const c = await call('admin_email_settings'); fillMail(c); hookState(c); alertState(c); if (!$('mHost').value) $('mHost').value = 'smtpout.secureserver.net'; }
  catch(e){ mout('Could not load the email settings: ' + e.message + '. The database may still need its update for email.', 'err'); }
 }
 
@@ -451,6 +457,19 @@ const tout = (t, k) => { const o = $('tOut'); o.hidden = !t; o.textContent = t; 
 const hout = (t, k) => { const o = $('hkOut'); o.hidden = !t; o.textContent = t; o.className = 'out' + (k ? ' ' + k : ''); };
 const SAMPLE = {ConfirmationURL: 'https://waysofwise.com/account.html#sample-link', Token: '123456', Email: 'friend@example.com', NewEmail: 'new@example.com', SiteURL: 'https://waysofwise.com', TokenHash: 'sample', RedirectTo: 'https://waysofwise.com/account.html', Access: 'free for 30 days, until 12 January 2027'};
 const fillT = (t, html) => String(t || '').replace(/\{\{\s*\.(\w+)\s*\}\}/g, (m, k) => k in SAMPLE ? (html ? esc(SAMPLE[k]) : SAMPLE[k]) : '');
+function alertState(c){
+ c = c || {}; const on = c.signup_alerts !== false;
+ $('alState').textContent = on ? 'On' : 'Off'; $('alState').className = 'hk' + (on ? ' on' : '');
+ $('alBtn').textContent = on ? 'Turn alerts off' : 'Turn alerts on'; $('alBtn').dataset.on = on ? '1' : '';
+ if (Array.isArray(c.alert_to) && c.alert_to.length) $('alTo').textContent = c.alert_to.join(', ');
+}
+$('alBtn').addEventListener('click', async () => {
+ const want = !$('alBtn').dataset.on; $('alBtn').disabled = true;
+ const o = $('alOut');
+ try { alertState(await call('admin_set_signup_alerts', {enabled: want})); o.hidden = false; o.className = 'out ok'; o.textContent = want ? 'Alerts are on. You will get an email for each new user.' : 'Alerts are off.'; }
+ catch(e){ o.hidden = false; o.className = 'out err'; o.textContent = 'Not changed: ' + e.message; }
+ $('alBtn').disabled = false;
+});
 function hookState(c){ const on = !!(c && c.has_hook_secret); $('hkState').textContent = on ? 'Secret saved' : 'Not connected'; $('hkState').className = 'hk' + (on ? ' on' : ''); }
 function showTpl(){
  const t = TPLS.find(x => x.kind === $('tKind').value); if (!t) return;
