@@ -467,8 +467,7 @@ EP.lines([
     ('a1', 'aunty', "[excited]Hai, so cute! Bas, little bit of surma... [sure]nazar nahi lagegi!"),
     ('k1', 'kaalu', "[shock]Wait! [sad]This one's not funny yet."),
     ('p1', 'pappu', "[excited]Kajal makes the eyes big, and protects from nazar! [sure]Everyone did it!"),
-    ('t1', 'tara', "[curious]Wait, Aunty. [question]What's inside it?"),
-    ('k1b', 'kaalu', "[sure]Good question, Tara. [neutral]Let's check what's inside."),
+    ('t1', 'tara', "[curious]Wait, Aunty. [question]What's inside it? How do we know it's safe?"),
     ('k2', 'kaalu', "Some traditional surma is made from a grey rock called galena. [sure]That's lead."),
     ('k3', 'kaalu', "Tests have found high levels of lead in some surma sold in markets."),
     ('k4', 'kaalu', "[sad]In a small child's body, lead harms the growing brain. [sure]And doctors say there is no safe level."),
@@ -513,7 +512,7 @@ EP.shot('open', lines=['l1', 'a1', 'k1'], pre=0.4, post=0.6, set='lane', music='
                       fur_spiky=lambda tl, d: 1.0 if tl > d - 3.2 else 0.0, eye=1.2, look=(-0.7, 0.1))])
 
 # ---- the belief: Pappu nods, Dadi pauses, Tara steps in with the LAB BOOK
-EP.shot('belief', lines=['p1', 't1', 'k1b'], pre=0.3, post=0.6, set='lane', music='tension',
+EP.shot('belief', lines=['p1', 't1'], pre=0.3, post=0.6, set='lane', music='tension',
         cam=move((540, 1300, 1.0), (540, 1320, 1.06)),
         actors=[Actor('pappu', 'stand', at=(200, 1900), scale=0.95, arms='point_up', expr='proud',
                       tilt=lambda tl, d: 0.08 * math.sin(tl * 6) if tl < 3.5 else 0, look=(0.4, -0.2), turn=0.2),
