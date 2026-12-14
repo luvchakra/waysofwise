@@ -1,0 +1,43 @@
+# Voices for The Ways of Computers (production/comp/framework).
+# Push a branch named render/comp-<anything> that changes a story in production/comp/framework/story/.
+# This voices every spoken line (Kokoro and edge-tts, the same voice kit as The Ways of Science) and commits
+# production/comp/framework/voices/<episode>/ back to the same branch. The picture is then rendered with
+# render.py, which needs only Python, Pillow, numpy and ffmpeg. Nothing here touches R2 or the site;
+# finished videos go to R2 through upload-media.yml.
+name: Voices for The Ways of Computers
+on:
+  push:
+    branches: ['render/comp-**']
+    paths: ['production/comp/framework/story/**', 'production/comp/framework/comp/**', 'production/comp/framework/voices_make.py']
+permissions:
+  contents: write
+concurrency:
+  group: comp-voices-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run: {working-directory: production/comp/framework}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/cache@v4
+        with: {path: production/comp/framework/models, key: kokoro-model-files-v1.0}
+      - name: Voice engines
+        run: |
+          pip install -q kokoro-onnx edge-tts soundfile praat-parselmouth certifi
+          mkdir -p models
+          [ -f models/kokoro-v1.0.onnx ] || curl -sfL -o models/kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+          [ -f models/voices-v1.0.bin ] || curl -sfL -o models/voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+      - name: Voice every story
+        run: for s in story/*.py; do python3 voices_make.py "$s"; done
+      - name: Commit the voices to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add voices
+          if git diff --cached --quiet; then echo "No voice changes"; exit 0; fi
+          git commit -q -m "Computers voices (${GITHUB_SHA::7})"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
