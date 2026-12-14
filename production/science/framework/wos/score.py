@@ -224,7 +224,7 @@ class Mix:
             m = int(3 * SR); tm = np.arange(m) / SR
             s = sum(np.sin(2 * np.pi * 880 * k * tm) * np.exp(-tm * (1 + k)) / k for k in (1, 2.76, 5.4))
             self.add(self.sfx, t, s, 0.06)
-        # ---- The Ways of Science additions
+        # ---- The Ways of Superstitions additions
         elif name == 'ting':      # Kaalu's glasses: bright glass chime
             m = int(1.8 * SR); tm = np.arange(m) / SR
             s = sum(np.sin(2 * np.pi * 2093 * k * tm) * np.exp(-tm * (2.2 + 1.5 * k)) / k for k in (1, 2.4, 3.9))

@@ -1,6 +1,6 @@
 # Captions and on-screen text: Instagram Reels safe zones (all series)
 
-Applies to **every series**: The Ways of Whisker, The Way of Vedas, The Ways of Science, and any new one.
+Applies to **every series**: The Ways of Whisker, The Way of Vedas, The Ways of Superstitions, and any new one.
 Every renderer, caption tool and dub overlay reads `production/safe-zones.json` instead of hard-coding margins.
 
 ## Zones (fractions of a 1080x1920 frame)

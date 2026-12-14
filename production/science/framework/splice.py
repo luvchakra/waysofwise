@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Re-caption a finished Ways of Science episode without re-rendering it all.
+"""Re-caption a finished Ways of Superstitions episode without re-rendering it all.
 
 usage: python3 splice.py stories/epNN_x.py finished.mp4 out_dir [jobs]
 Writes out_dir/<id>.mp4 (captions in the safe zones) and out_dir/clean/<id>.mp4 (no on-screen text).

@@ -1,7 +1,7 @@
-# The Ways of Science: reel framework
+# The Ways of Superstitions: reel framework
 
 This folder is a copy of the Whisker reel framework (Documents\Whisker\framework, 12 December 2026), set up for
-The Ways of Science. The voice chain, mixing and render commands work the same way. README.md and NOTES.md still describe the Whisker
+The Ways of Superstitions. The voice chain, mixing and render commands work the same way. README.md and NOTES.md still describe the Whisker
 parts. This page lists what is new.
 
 ## Render an episode

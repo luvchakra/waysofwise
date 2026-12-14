@@ -35,7 +35,7 @@ Y1 = int(SZ['text_area']['y1'] * H)           # 1498: last line ends here (Insta
 ACC, INK, CREAM = (242, 154, 46), (255, 248, 236), (255, 230, 192)   # site --acc, title ink, nugget cream
 
 SERIES = {'whisker': ('episodes.json', 'The Ways of Whisker', ''), 'vedas': ('vedas.json', 'The Way of Vedas', 'vedas/'),
-          'science': ('science.json', 'The Ways of Science', 'science/')}
+          'science': ('science.json', 'The Ways of Superstitions', 'science/')}
 
 def series_of(eid):
     if eid.startswith('ep'): return 'whisker'

@@ -1,4 +1,4 @@
-"""Sets for The Ways of Science (Gully No. 7). Each set is (back(ctx, t, **kw), front(ctx, t, **kw) or None).
+"""Sets for The Ways of Superstitions (Gully No. 7). Each set is (back(ctx, t, **kw), front(ctx, t, **kw) or None).
 World frame is 1080x1920 at zoom 1, like the alley.
 """
 import math, random
