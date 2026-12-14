@@ -151,12 +151,27 @@ async function paintOff(){
  $('offo').hidden = !st.elsewhere;
  $('offo').innerHTML = st.elsewhere ? `${st.elsewhere} of them ${st.elsewhere === 1 ? 'is' : 'are'} kept on your other phones or computers. Lost one, or reset it? <button class="btn ghost" id="offfree" type="button" style="font-size:13px;padding:5px 12px">Free those places</button>` : '';
  $('off').innerHTML = L.length ? L.map(m => {
-  const st = m.ready ? (m.stale ? '<span class="st w">Go online once</span>' : '<span class="st">Offline</span>') : `<span class="st w">Saving ${m.size ? Math.round(m.done * 2097152 / m.size * 100) : 0}%</span>`;
-  const sub = (m.lang && m.lang !== 'en' ? 'हिंदी · ' : '') + (m.ready ? mb(m.size) : 'not finished: open it and tap Watch offline');
-  return `<div class="card"><a href="${esc(m.page || '#')}"><span class="th"><img src="/${esc(String(m.poster || '').replace(/^\//, ''))}" alt="" loading="lazy">${st}<em>${esc(m.len || '')}</em></span><b>${esc(m.title)}</b><small>${esc(sub)}</small></a><button class="x" data-offrm="${esc(m.id)}" data-lang="${esc(m.lang)}" aria-label="Remove ${esc(m.title)} from offline">&#10005;</button></div>`;
+  // progress = pieces saved of pieces in the episode (mp4 pieces or HLS pieces: both counted in m.parts)
+  const pct = Math.min(99, Math.round(m.parts ? m.done / m.parts * 100 : 0)), going = RES[m.k] != null;
+  const st = m.ready ? (m.stale ? '<span class="st w">Go online once</span>' : '<span class="st">Offline</span>')
+   : `<span class="st w">${going ? `Saving ${Math.round(RES[m.k] * 100)}%` : `Paused at ${pct}%`}</span>`;
+  const sub = (m.lang && m.lang !== 'en' ? 'हिंदी · ' : '') + (m.ready ? mb(m.size) : going ? 'saving… keep this page open' : 'not finished: tap to finish saving');
+  return `<div class="card"><a href="${esc(m.page || '#')}"${m.ready ? '' : ` data-offgo="${esc(m.k)}"`}><span class="th"><img src="/${esc(String(m.poster || '').replace(/^\//, ''))}" alt="" loading="lazy">${st}<em>${esc(m.len || '')}</em></span><b>${esc(m.title)}</b><small>${esc(sub)}</small></a><button class="x" data-offrm="${esc(m.id)}" data-lang="${esc(m.lang)}" aria-label="Remove ${esc(m.title)} from offline">&#10005;</button></div>`;
  }).join('') : '<p class="empty">Nothing saved yet. Open an episode and tap <b>Watch offline</b> on the right.</p>';
 }
 if (OFF) OFF.onChange(paintOff);
+/* a half-saved episode (the page was closed, or the internet dropped): finish it right here, from where it stopped */
+const RES = {};
+async function resume(k){
+ if (RES[k] != null) return;
+ const m = (await OFF.list()).find(x => x.k === k); if (!m) return;
+ if (navigator.onLine === false){ toast('Connect to the internet to finish saving.'); return; }
+ RES[k] = m.parts ? m.done / m.parts : 0; paintOff();
+ let t = 0;
+ try { await OFF.save({id: m.id, title: m.title, poster: m.poster, len: m.len}, {lang: m.lang, series: m.series, page: m.page, onProgress: f => { RES[k] = f; if (Date.now() - t > 700){ t = Date.now(); paintOff(); } }}); toast(`Saved. "${m.title}" now plays with no internet.`); }
+ catch(e){ if (!e || e.name !== 'AbortError') toast(e && e.message && !/^(link|piece|playlist) \d/.test(e.message) ? e.message : 'Could not finish saving. Try again.'); }
+ delete RES[k]; paintOff();
+}
 async function load(){
  paintOff();
  CAT = await catalog();
@@ -179,6 +194,8 @@ async function load(){
 }
 document.addEventListener('click', async ev => {
  if (ev.target.closest('#offfree')){ try { await OFF.releaseOthers(); toast('Done. Those copies are removed when the other devices next go online.'); } catch(e){ toast('Could not do that just now. Check your internet.'); } return; }
+ const g = ev.target.closest('[data-offgo]');
+ if (g){ ev.preventDefault(); return resume(g.dataset.offgo); }
  const o = ev.target.closest('[data-offrm]');
  if (o){ await OFF.remove(o.dataset.offrm, o.dataset.lang); toast('Removed from offline.'); return; }
  const b = ev.target.closest('[data-rm]');
