@@ -155,7 +155,7 @@ async function paintOff(){
   const pct = Math.min(99, Math.round(m.parts ? m.done / m.parts * 100 : 0)), going = RES[m.k] != null;
   const st = m.ready ? (m.stale ? '<span class="st w">Go online once</span>' : '<span class="st">Offline</span>')
    : `<span class="st w">${going ? `Saving ${Math.round(RES[m.k] * 100)}%` : `Paused at ${pct}%`}</span>`;
-  const sub = (m.lang && m.lang !== 'en' ? 'हिंदी · ' : '') + (m.ready ? mb(m.size) : going ? 'saving… keep this page open' : 'not finished: tap to finish saving');
+  const sub = (m.lang && m.lang !== 'en' ? 'हिंदी · ' : '') + (m.ready ? mb(m.size) : going ? 'saving… keep this page open' : 'not finished: tap to finish saving (cleared after 2 hours)');
   return `<div class="card"><a href="${esc(m.page || '#')}"${m.ready ? '' : ` data-offgo="${esc(m.k)}"`}><span class="th"><img src="/${esc(String(m.poster || '').replace(/^\//, ''))}" alt="" loading="lazy">${st}<em>${esc(m.len || '')}</em></span><b>${esc(m.title)}</b><small>${esc(sub)}</small></a><button class="x" data-offrm="${esc(m.id)}" data-lang="${esc(m.lang)}" aria-label="Remove ${esc(m.title)} from offline">&#10005;</button></div>`;
  }).join('') : '<p class="empty">Nothing saved yet. Open an episode and tap <b>Watch offline</b> on the right.</p>';
 }

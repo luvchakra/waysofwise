@@ -218,7 +218,8 @@
           const iv = crypto.getRandomValues(new Uint8Array(12));
           const data = await crypto.subtle.encrypt({name: 'AES-GCM', iv, additionalData: aad(k, i)}, ck, buf);
           m.size = (i ? m.size : 0) + buf.byteLength; m.done = i + 1;
-          await tx(['parts', 'meta'], 'readwrite', (p, s) => { p.put({iv, data}, k + '#' + i); s.put(m); });
+          m.touched = Date.now();
+        await tx(['parts', 'meta'], 'readwrite', (p, s) => { p.put({iv, data}, k + '#' + i); s.put(m); });
           i++;
           if (o.onProgress) o.onProgress(i / H.length);
         }
@@ -238,6 +239,7 @@
         const iv = crypto.getRandomValues(new Uint8Array(12));
         const data = await crypto.subtle.encrypt({name: 'AES-GCM', iv, additionalData: aad(k, i)}, ck, got.buf);
         m.size = total; m.done = i + 1; m.parts = Math.ceil(total / PIECE);
+        m.touched = Date.now();
         await tx(['parts', 'meta'], 'readwrite', (p, s) => { p.put({iv, data}, k + '#' + i); s.put(m); });
         i++;
         if (o.onProgress) o.onProgress(Math.min(1, (i * PIECE) / total));
@@ -302,7 +304,7 @@
         }
       } catch(e){}
       for (const m of await list()){
-        if (!m.ready && !busy.has(m.k) && Date.now() - m.at > 864e5){ await remove(m.id, m.lang); continue; }   // half-saved and abandoned
+        if (!m.ready && !busy.has(m.k) && Date.now() - (m.touched || m.at) > 2 * 36e5){ await remove(m.id, m.lang); continue; }   // half-saved and left for 2 hours: cleared, so it doesn't hold a place
         if (!m.ready || Date.now() - (m.checked || 0) < RECHECK) continue;
         try { await link(m.id, m.lang); m.checked = Date.now(); await putMeta(m); }
         catch(e){ if (e.status === 402 || e.status === 400 || e.status === 404) await remove(m.id, m.lang); if (e.status === 401) break; }
