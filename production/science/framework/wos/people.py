@@ -1,4 +1,4 @@
-"""People for The Ways of Science, drawn with pycairo in a polished feature-animation style:
+"""People for The Ways of Superstitions, drawn with pycairo in a polished feature-animation style:
 big expressive eyes with two highlights, soft gradient shading with a warm rim light, blush, squash and
 stretch, breathing, talking head-bob, and arm poses built from two-bone limbs.
 

@@ -83,7 +83,7 @@ MITHU = dict(body='#f4ede2', shade='#d9cbb8', light='#ffffff', white='#ffffff',
              head=1.05, line=(0.28, 0.2, 0.18), patches='#e39a4a')
 KAALU = dict(dark_legs=True, body='#2b2932', shade='#18171d', light='#4c4a56', white='#3e3c48',
              eye='#f5c62e', ear='#7a5560', stripe=None, notch=False, eye_size=1.4,
-             head=1.08, line=(0.05, 0.05, 0.07))   # The Ways of Science: bigger, brighter feature-film eyes
+             head=1.08, line=(0.05, 0.05, 0.07))   # The Ways of Superstitions: bigger, brighter feature-film eyes
 MEGH = dict(body='#a9adb3', shade='#868b93', light='#c8ccd1', white='#e6e6e2',
             eye='#9fcf5a', ear='#d9a8a0', stripe='#8e939b', notch=True, eye_size=1.15,
             head=0.95, line=(0.2, 0.19, 0.22), thin=0.82)

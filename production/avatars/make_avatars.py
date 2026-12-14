@@ -218,7 +218,7 @@ ANIMALS = [('owl', 'Owl'), ('elephant', 'Elephant'), ('monkey', 'Monkey'), ('pan
 SECTIONS = [
     ('The Ways of Whisker', ['whisker', 'tiger', 'megh', 'mithu', 'sultan', 'bruno']),
     ('The Way of Vedas', ['baby', 'baba', 'ma']),
-    ('The Ways of Science', ['tara', 'pappu', 'dadi', 'kaalu']),
+    ('The Ways of Superstitions', ['tara', 'pappu', 'dadi', 'kaalu']),
 ]
 
 

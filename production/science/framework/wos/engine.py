@@ -37,7 +37,7 @@ CAST = {
     'megh': dict(pal=MEGH, voice='megh', size=0.74, sub='#d6f0c0'),
     'sultan': dict(pal=SULTAN, voice='sultan', size=0.95, sub='#cfe4ff'),
     'narrator': dict(pal=None, voice='narrator', size=1, sub='#fff3dc'),
-    # The Ways of Science (2026-12-12): Kaalu narrates; people are drawn by people.py (kind='human').
+    # The Ways of Superstitions (2026-12-12): Kaalu narrates; people are drawn by people.py (kind='human').
     # Human size is relative to the alley's depth scale, so a person stands about four cats tall.
     'kaalu_sci': dict(pal=KAALU, voice='kaalu', size=0.95, sub='#e6dcff'),
     'tara': dict(pal=None, kind='human', voice='tara', size=1.26, sub='#ffe08a'),

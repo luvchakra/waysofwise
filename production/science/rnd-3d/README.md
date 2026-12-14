@@ -1,4 +1,4 @@
-# The Ways of Science: 3D R&D archive (paused 2026-12-12)
+# The Ways of Superstitions: 3D R&D archive (paused 2026-12-12)
 
 Kunal paused the Pixar-style 3D look because episodes need to be produced quickly. Episodes continue in the 2D engine.
 Everything needed to resume is here.

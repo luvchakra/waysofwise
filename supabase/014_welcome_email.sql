@@ -24,7 +24,7 @@ $tpl$<div style="margin:0;background:#fff7ec;font-family:Arial,Helvetica,sans-se
   <p style="margin:0 0 8px;font-size:16px;line-height:1.55">Here's where to start:</p>
   <p style="margin:0 0 6px;font-size:16px;line-height:1.5">&#128008; <a href="https://waysofwise.com/whisker" style="color:#ffd166;font-weight:bold;text-decoration:none">Whisker</a>: a calm alley cat who lives by the Tao, and Tiger, the young cat who learns from him.</p>
   <p style="margin:0 0 6px;font-size:16px;line-height:1.5">&#128218; <a href="https://waysofwise.com/vedas" style="color:#ffd166;font-weight:bold;text-decoration:none">Vedas</a>: Baba and Baby, a father and daughter, find the Rig Veda in everyday life.</p>
-  <p style="margin:0 0 20px;font-size:16px;line-height:1.5">&#128300; <a href="https://waysofwise.com/science" style="color:#ffd166;font-weight:bold;text-decoration:none">Superstitions</a>: Kaalu the lab cat and Tara test everyday superstitions with simple science.</p>
+  <p style="margin:0 0 20px;font-size:16px;line-height:1.5">&#128300; <a href="https://waysofwise.com/superstitions" style="color:#ffd166;font-weight:bold;text-decoration:none">Superstitions</a>: Kaalu the lab cat and Tara test everyday superstitions with simple science.</p>
   <a href="https://waysofwise.com" style="display:inline-block;background:#ffd166;color:#3a2400;text-decoration:none;font-weight:bold;font-size:18px;padding:14px 26px;border-radius:999px">Start watching</a>
   <p style="margin:20px 0 0;font-size:14px;line-height:1.5;color:#d9c8d6">Every story keeps your place, so you can pick up on any device. Add the site to your home screen for one-tap stories.</p>
  </div>

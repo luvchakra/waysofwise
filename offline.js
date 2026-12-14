@@ -48,7 +48,7 @@
   const C = window.WOTW || {}, A = window.WOTW_AUTH, DEF = 3, DAYS = 30, RECHECK = 12 * 36e5, PIECE = 2 * 1048576;
   const DB = 'wotw-offline', SHELL = 'wotw-offline-shell';
   /* the pages and files the player needs with no internet (cached when the first episode is saved) */
-  const PAGES = ['/', '/season', '/library', '/whisker', '/vedas', '/science', '/config.js', '/auth.js', '/progress.js', '/gate.js', '/install.js',
+  const PAGES = ['/', '/season', '/library', '/whisker', '/vedas', '/superstitions', '/science', '/config.js', '/auth.js', '/progress.js', '/gate.js', '/install.js',
     '/share.js', '/browse.js', '/offline.js', '/freenote.js', '/site.css', '/loader.css', '/fonts/fonts.css', '/vendor/qrcode.js',
     '/episodes.json', '/vedas.json', '/science.json', '/img/logo/mark.svg', '/manifest.webmanifest'];
   const subs = new Set(), busy = new Map();

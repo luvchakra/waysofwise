@@ -65,7 +65,7 @@ VOICES = {
                    eq='highpass=f=130,equalizer=f=3000:t=q:w=1.4:g=1.5,lowpass=f=11500', gain_db=0),   # Mithu, bright and tiny
     'auntie': dict(voice='hf_alpha', speed=1.0, pitch=1.0, formant='preserved', eq='highpass=f=90', gain_db=0),
 
-    # ---------------- The Ways of Science cast (2026-12-12) ----------------
+    # ---------------- The Ways of Superstitions cast (2026-12-12) ----------------
     # Kaalu, the narrator cat: deep, smooth, deadpan. am_onyx, a touch slower and deeper (resampled), presence lift.
     'kaalu': dict(voice='am_onyx', speed=0.95, pitch=0.96, formant='shifted',
                   eq='highpass=f=60,equalizer=f=160:t=q:w=1:g=2.5,equalizer=f=3200:t=q:w=1.2:g=3.5', gain_db=2.5),
