@@ -41,6 +41,8 @@ h3{font:600 14px Inter,sans-serif;color:var(--mute);margin:18px 0 10px;text-tran
 .x{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(20,10,18,.75);color:#fff;cursor:pointer;font-size:15px;line-height:1}
 .x:focus-visible{outline:3px solid #fff}
 .empty{color:var(--mute);font-size:15px}
+.note{color:var(--mute);font-size:13.5px;margin:-4px 0 12px;max-width:720px}
+.th .st{position:absolute;left:6px;top:8px;color:#fff;font-weight:700;background:rgba(47,107,69,.92);font-size:12px;padding:1px 7px;border-radius:5px}.th .st.w{background:rgba(160,90,20,.92)}
 .plist{display:grid;gap:10px}.plist div{background:var(--card);border-radius:12px;padding:12px 14px}
 .plist small{color:var(--mute)}
 .toast{position:fixed;z-index:9;left:50%;bottom:24px;transform:translateX(-50%);background:var(--card);padding:8px 14px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
@@ -51,6 +53,7 @@ h3{font:600 14px Inter,sans-serif;color:var(--mute);margin:18px 0 10px;text-tran
 <script src="gate.js" data-guard></script>
 <script src="auth.js"></script>
 <script src="progress.js"></script>
+<script src="offline.js"></script>
 <link rel="manifest" href="/manifest.webmanifest">
 <script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e});</script>
 
@@ -70,6 +73,7 @@ h3{font:600 14px Inter,sans-serif;color:var(--mute);margin:18px 0 10px;text-tran
  <h1>Your library</h1>
  <p class="who" id="who"></p>
  <div class="cta" id="cta" hidden><p>Sign in to keep your history, resume points and shared episodes on every phone and computer.</p><a class="btn" href="/account">Sign in</a></div>
+ <section id="s-off" hidden><h2>Watch offline <small id="offn"></small></h2><p class="note">Saved inside this app on this device only, never as a file in your phone's storage or gallery. They play with no internet, for example on a trip. Save up to 10 with the <b>Watch offline</b> button in the player. Open the app online once every few weeks to keep them; signing out removes them.</p><div class="row" id="off"></div></section>
  <section id="s-cont" hidden><h2>Continue watching</h2><div class="row" id="cont"></div></section>
  <section id="s-shared" hidden><h2>Shared with you</h2><div class="row" id="shared"></div></section>
  <section id="s-hist"><h2>History <small id="hn"></small><button class="btn ghost" id="clear" hidden>Clear all history</button></h2><div id="hist"><div class="wl sm" role="status" aria-label="Loading"><img src="/img/logo/mark.svg" alt="" width="60" height="60"></div></div></section>
@@ -136,7 +140,22 @@ function paint(lib){
    + (buys.length ? '<div class="plist">' + buys.map(b => `<div><b>${esc(b.title || b.item)}</b><br><small>${esc(b.kind)} · ${b.source === 'gift' ? 'a gift' : 'bought'} ${new Date(b.at).toLocaleDateString()}${b.until ? ' · until ' + new Date(b.until).toLocaleDateString() : ''}</small></div>`).join('') + '</div>'
      : a.is_member ? '' : '<p class="empty">Nothing bought yet. Free episodes play for everyone; memberships open soon.</p>');
 }
+/* ---------- watch offline (offline.js) ---------- */
+const OFF = window.WOTW_OFFLINE, mb = n => n ? (n / 1048576).toFixed(n > 1e8 ? 0 : 1) + ' MB' : '';
+async function paintOff(){
+ if (!OFF || !P.signedIn()) return;
+ let L = []; try { L = await OFF.list(); } catch(e){}
+ $('s-off').hidden = false;
+ $('offn').textContent = `${L.length} of ${OFF.MAX} on this device`;
+ $('off').innerHTML = L.length ? L.map(m => {
+  const st = m.ready ? (m.stale ? '<span class="st w">Go online once</span>' : '<span class="st">Offline</span>') : `<span class="st w">Saving ${m.size ? Math.round(m.done * 2097152 / m.size * 100) : 0}%</span>`;
+  const sub = (m.lang && m.lang !== 'en' ? 'हिंदी · ' : '') + (m.ready ? mb(m.size) : 'not finished: open it and tap Watch offline');
+  return `<div class="card"><a href="${esc(m.page || '#')}"><span class="th"><img src="/${esc(String(m.poster || '').replace(/^\//, ''))}" alt="" loading="lazy">${st}<em>${esc(m.len || '')}</em></span><b>${esc(m.title)}</b><small>${esc(sub)}</small></a><button class="x" data-offrm="${esc(m.id)}" data-lang="${esc(m.lang)}" aria-label="Remove ${esc(m.title)} from offline">&#10005;</button></div>`;
+ }).join('') : '<p class="empty">Nothing saved yet. Open an episode and tap <b>Watch offline</b> on the right.</p>';
+}
+if (OFF) OFF.onChange(paintOff);
 async function load(){
+ paintOff();
  CAT = await catalog();
  signed = P.signedIn();
  $('cta').hidden = signed;
@@ -152,10 +171,12 @@ async function load(){
   paint(lib);
  } catch(e){
   if (e.status === 401){ signed = false; $('cta').hidden = false; $('who').textContent = 'On this browser only.'; paint(null); }
-  else { $('who').textContent = 'Showing this browser only for now (could not reach your account).'; }
+  else { $('who').textContent = navigator.onLine === false ? 'You are offline. Episodes saved for offline still play.' : 'Showing this browser only for now (could not reach your account).'; }
  }
 }
 document.addEventListener('click', async ev => {
+ const o = ev.target.closest('[data-offrm]');
+ if (o){ await OFF.remove(o.dataset.offrm, o.dataset.lang); toast('Removed from offline.'); return; }
  const b = ev.target.closest('[data-rm]');
  if (b){ const id = b.dataset.rm; P.remove(id); HIST = HIST.filter(x => x.id !== id); b.closest('.card').remove(); toast('Removed from history.');
   if (signed) P.rpc('hide_history', {episode: id}).catch(() => {}); return; }

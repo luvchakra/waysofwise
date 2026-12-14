@@ -1,0 +1,211 @@
+/* Watch offline: a signed-in viewer can keep up to 10 episodes inside the app (for a trip, a flight, no signal).
+   Needs config.js and auth.js first. No libraries.
+
+   NOT A DOWNLOAD. Nothing is saved as a file on the phone or computer, and nothing goes to the gallery or the
+   Downloads folder. The video is fetched in pieces with the viewer's normal short-lived link, each piece is
+   encrypted (AES-GCM, 256-bit) with a key this browser made for this viewer and can never export, and the pieces
+   are kept in the site's private browser storage (IndexedDB). Only this site's player, signed in as the same
+   person, can turn them back into a video, and only for as long as the page is open.
+   Honest limit: a copy kept in a browser can't be made 100% proof against a determined expert with developer
+   tools. This keeps out every ordinary route (no file, no "save video as", no copy that plays elsewhere).
+
+   Rules:
+   - signed in only; at most MAX episodes per viewer on each device
+   - each copy belongs to the viewer who saved it; signing out (auth.js) deletes every copy on this device
+   - online, every copy is re-checked with the server at most once every 12 h (same sign-in and paywall rules
+     as streaming): one that is no longer open to this viewer is deleted
+   - a copy that hasn't been re-checked for DAYS days doesn't play until the device goes online once
+
+   window.WOTW_OFFLINE
+     .MAX                         10
+     .list()                      -> Promise<[{k, id, lang, series, title, poster, len, page, size, at, checked, ready, stale}]>
+     .has(id, lang)               -> Promise<'ready'|'saving'|''>
+     .url(id, lang)               -> Promise<blob: URL to play, or ''>   (only for the viewer who saved it, not stale)
+     .save(e, {lang, series, page, onProgress})  -> Promise   (e: the episode from episodes/vedas/science.json)
+     .cancel(id, lang)
+     .remove(id, lang)
+     .wipe()                      delete every copy on this device
+     .recheck()                   re-check copies with the server (runs by itself when online)
+     .onChange(fn)                called after a save, removal or re-check */
+(function(){
+  const C = window.WOTW || {}, A = window.WOTW_AUTH, MAX = 10, DAYS = 30, RECHECK = 12 * 36e5, PIECE = 2 * 1048576;
+  const DB = 'wotw-offline', SHELL = 'wotw-offline-shell';
+  /* the pages and files the player needs with no internet (cached when the first episode is saved) */
+  const PAGES = ['/', '/season', '/library', '/whisker', '/vedas', '/science', '/config.js', '/auth.js', '/progress.js', '/gate.js', '/install.js',
+    '/share.js', '/browse.js', '/offline.js', '/freenote.js', '/site.css', '/loader.css', '/fonts/fonts.css', '/vendor/qrcode.js',
+    '/episodes.json', '/vedas.json', '/science.json', '/img/logo/mark.svg', '/manifest.webmanifest'];
+  const subs = new Set(), busy = new Map();
+  const changed = () => subs.forEach(f => { try { f(); } catch(e){} });
+  const kOf = (id, lang) => id + ':' + (lang || 'en');
+  function me(){ const s = C.session ? C.session() : null; return (s && s.user && s.user.id) || ''; }
+
+  /* ---------- storage ---------- */
+  let dbp = null;
+  function db(){
+    if (!dbp) dbp = new Promise((ok, no) => {
+      const r = indexedDB.open(DB, 1);
+      r.onupgradeneeded = () => { const d = r.result; d.createObjectStore('meta', {keyPath: 'k'}); d.createObjectStore('parts'); d.createObjectStore('keys'); };
+      r.onsuccess = () => { r.result.onversionchange = () => { r.result.close(); dbp = null; }; ok(r.result); };
+      r.onerror = () => no(r.error); r.onblocked = () => no(new Error('storage busy'));
+    });
+    return dbp;
+  }
+  async function tx(stores, mode, fn){
+    const d = await db();
+    return new Promise((ok, no) => { const t = d.transaction(stores, mode); let out; t.oncomplete = () => ok(out); t.onerror = t.onabort = () => no(t.error);
+      out = fn(...[].concat(stores).map(s => t.objectStore(s))); });
+  }
+  const req = r => new Promise((ok, no) => { r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+  const getMeta = async k => { const d = await db(); return req(d.transaction('meta').objectStore('meta').get(k)); };
+  const allMeta = async () => { const d = await db(); return req(d.transaction('meta').objectStore('meta').getAll()); };
+  const putMeta = m => tx('meta', 'readwrite', s => { s.put(m); });
+
+  /* one key per viewer per device. extractable:false: script can use it but never read it out */
+  async function key(uid){
+    const d = await db(); let k = await req(d.transaction('keys').objectStore('keys').get(uid));
+    if (k) return k;
+    k = await crypto.subtle.generateKey({name: 'AES-GCM', length: 256}, false, ['encrypt', 'decrypt']);
+    await tx('keys', 'readwrite', s => { s.put(k, uid); });
+    return k;
+  }
+  const aad = (k, i) => new TextEncoder().encode(k + '#' + i);
+
+  /* ---------- links and bytes ---------- */
+  async function link(id, lang){
+    const t = A ? await A.token() : ''; if (!t) throw Object.assign(new Error('sign in first'), {status: 401});
+    const r = await fetch((C.VIDEO_API || '/api/video') + '?id=' + encodeURIComponent(id) + (lang && lang !== 'en' ? '&lang=' + lang : ''), {headers: {Authorization: 'Bearer ' + t}, cache: 'no-store'});
+    if (!r.ok) throw Object.assign(new Error('link ' + r.status), {status: r.status});
+    return (await r.json()).url;
+  }
+  /* The storage host doesn't answer other sites' scripts (no CORS), so pieces come through the site's own /r2/
+     path (vercel.json rewrites it to the same signed link). Straight to storage is tried if that path fails. */
+  const via = u => { try { const x = new URL(u); return /\.r2\.cloudflarestorage\.com$/.test(x.hostname) ? '/r2' + x.pathname + x.search : u; } catch(e){ return u; } };
+  async function piece(u, a, b, signal){
+    let last;
+    for (const href of [via(u), u]){
+      try {
+        const r = await fetch(href, {headers: {Range: `bytes=${a}-${b}`}, cache: 'no-store', signal, credentials: 'omit'});
+        if (r.status === 206 || r.status === 200){
+          const total = r.status === 206 ? +((r.headers.get('content-range') || '').split('/')[1] || 0) : +(r.headers.get('content-length') || 0);
+          let buf = await r.arrayBuffer();
+          if (r.status === 200 && (a > 0 || buf.byteLength > b - a + 1)) buf = buf.slice(a, b + 1);   // no range support: cut it here
+          return {buf, total};
+        }
+        last = Object.assign(new Error('piece ' + r.status), {status: r.status});
+        if (r.status === 403 || r.status === 400) break;   // link ran out: the caller fetches a fresh one
+      } catch(e){ if (e.name === 'AbortError') throw e; last = e; }
+    }
+    throw last || new Error('network');
+  }
+
+  async function keepShell(e){
+    try {
+      const c = await caches.open(SHELL), have = new Set((await c.keys()).map(r => new URL(r.url).pathname));
+      const want = PAGES.concat(e && e.poster ? ['/' + String(e.poster).replace(/^\//, '')] : []).filter(p => !have.has(p));
+      await Promise.all(want.map(p => fetch(p, {cache: 'no-store'}).then(r => r.ok && c.put(p, r)).catch(() => {})));
+    } catch(err){}
+  }
+
+  /* ---------- public ---------- */
+  async function list(){
+    const uid = me(); if (!uid) return [];
+    const now = Date.now();
+    return (await allMeta()).filter(m => m.uid === uid).map(m => ({...m, stale: now - (m.checked || 0) > DAYS * 864e5})).sort((a, b) => b.at - a.at);
+  }
+  async function has(id, lang){
+    const k = kOf(id, lang); if (busy.has(k)) return 'saving';
+    const m = await getMeta(k).catch(() => null); return m && m.uid === me() ? (m.ready ? 'ready' : 'part') : '';
+  }
+  async function save(e, o = {}){
+    const uid = me(); if (!uid) throw Object.assign(new Error('Sign in to keep episodes for offline.'), {code: 'signin'});
+    if (!window.indexedDB || !window.crypto || !crypto.subtle) throw Object.assign(new Error('This browser cannot keep episodes offline. Try Chrome, Edge or Safari.'), {code: 'browser'});
+    const lang = o.lang || 'en', k = kOf(e.id, lang);
+    if (busy.has(k)) return busy.get(k).p;
+    const mine = await list(), old = mine.find(m => m.k === k);
+    if (old && old.ready) return;
+    if (!old && mine.length >= MAX) throw Object.assign(new Error(`You can keep ${MAX} episodes offline. Remove one in Library first.`), {code: 'full'});
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});   // ask the browser not to clear it when space runs low
+    const ctl = new AbortController(), job = {ctl};
+    job.p = (async () => {
+      const ck = await key(uid);
+      let u = await link(e.id, lang);
+      const m = old || {k, id: e.id, lang, uid, series: o.series || 'whisker', title: e.title, poster: e.poster, len: e.len, page: o.page || '', size: 0, parts: 0, done: 0, at: Date.now(), checked: Date.now(), ready: false};
+      await putMeta(m); changed();
+      let i = m.done || 0, total = m.size || 0, fails = 0;
+      while (!total || i * PIECE < total){
+        const a = i * PIECE, b = a + PIECE - 1;
+        let got;
+        try { got = await piece(u, a, total ? Math.min(b, total - 1) : b, ctl.signal); fails = 0; }
+        catch(err){
+          if (err.name === 'AbortError') throw err;
+          if (++fails > 4) throw Object.assign(new Error(navigator.onLine === false ? 'The internet went away. Tap again to carry on saving.' : 'Could not save this episode. Try again.'), {code: 'net'});
+          u = await link(e.id, lang).catch(x => { throw x.status === 402 ? Object.assign(new Error('This episode is for members.'), {code: 'locked'}) : x; });
+          continue;
+        }
+        if (!total) total = got.total || got.buf.byteLength;
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const data = await crypto.subtle.encrypt({name: 'AES-GCM', iv, additionalData: aad(k, i)}, ck, got.buf);
+        m.size = total; m.done = i + 1; m.parts = Math.ceil(total / PIECE);
+        await tx(['parts', 'meta'], 'readwrite', (p, s) => { p.put({iv, data}, k + '#' + i); s.put(m); });
+        i++;
+        if (o.onProgress) o.onProgress(Math.min(1, (i * PIECE) / total));
+      }
+      m.ready = true; m.checked = Date.now(); await putMeta(m);
+      await keepShell(e);
+      changed();
+    })();
+    busy.set(k, job);
+    try { await job.p; } finally { busy.delete(k); changed(); }
+  }
+  function cancel(id, lang){ const j = busy.get(kOf(id, lang)); if (j) j.ctl.abort(); }
+  async function remove(id, lang){
+    const k = kOf(id, lang); cancel(id, lang);
+    const m = await getMeta(k); if (!m) return;
+    await tx(['parts', 'meta'], 'readwrite', (p, s) => { for (let i = 0; i < Math.max(m.parts, m.done) + 1; i++) p.delete(k + '#' + i); s.delete(k); });
+    if (URLS[k]){ URL.revokeObjectURL(URLS[k]); delete URLS[k]; }
+    changed();
+  }
+  const URLS = {};
+  async function url(id, lang){
+    const k = kOf(id, lang), uid = me(); if (!uid || !window.indexedDB) return '';
+    if (URLS[k]) return URLS[k];
+    let m; try { m = await getMeta(k); } catch(e){ return ''; }
+    if (!m || !m.ready || m.uid !== uid) return '';
+    if (Date.now() - (m.checked || 0) > DAYS * 864e5) return '';   // go online once to keep it
+    const ck = await key(uid), d = await db(), out = [];
+    for (let i = 0; i < m.parts; i++){
+      const x = await req(d.transaction('parts').objectStore('parts').get(k + '#' + i));
+      if (!x) return '';
+      out.push(await crypto.subtle.decrypt({name: 'AES-GCM', iv: x.iv, additionalData: aad(k, i)}, ck, x.data));
+    }
+    // a blob URL lives only inside this page; only a few at a time, so memory stays small
+    const ks = Object.keys(URLS); if (ks.length >= 3){ URL.revokeObjectURL(URLS[ks[0]]); delete URLS[ks[0]]; }
+    return (URLS[k] = URL.createObjectURL(new Blob(out, {type: 'video/mp4'})));
+  }
+  async function wipe(){
+    for (const k of Object.keys(URLS)){ URL.revokeObjectURL(URLS[k]); delete URLS[k]; }
+    for (const j of busy.values()) j.ctl.abort();
+    if (dbp){ try { (await dbp).close(); } catch(e){} dbp = null; }
+    await new Promise(ok => { const r = indexedDB.deleteDatabase(DB); r.onsuccess = r.onerror = r.onblocked = () => ok(); });
+    changed();
+  }
+  let checking = null;
+  function recheck(){
+    if (checking || navigator.onLine === false || !me()) return checking || Promise.resolve();
+    checking = (async () => {
+      const uid = me();
+      // copies saved by someone else on this device (an older sign-in) are never kept
+      for (const m of await allMeta()) if (m.uid !== uid) await remove(m.id, m.lang);
+      for (const m of await list()){
+        if (!m.ready && !busy.has(m.k) && Date.now() - m.at > 864e5){ await remove(m.id, m.lang); continue; }   // half-saved and abandoned
+        if (!m.ready || Date.now() - (m.checked || 0) < RECHECK) continue;
+        try { await link(m.id, m.lang); m.checked = Date.now(); await putMeta(m); }
+        catch(e){ if (e.status === 402 || e.status === 400 || e.status === 404) await remove(m.id, m.lang); if (e.status === 401) break; }
+      }
+      changed();
+    })().catch(() => {}).finally(() => { checking = null; });
+    return checking;
+  }
+  if (window.indexedDB){ addEventListener('online', () => recheck()); setTimeout(recheck, 4000); }
+  window.WOTW_OFFLINE = {MAX, list, has, url, save, cancel, remove, wipe, recheck, onChange: f => subs.add(f)};
+})();
