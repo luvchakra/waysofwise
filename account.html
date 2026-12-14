@@ -287,7 +287,10 @@ function friendly(e){
  if (/provider is not enabled|unsupported provider/.test(m)) return 'Google sign-in is not switched on yet. Use your email for now.';
  if (/signups? not allowed|signup_disabled/.test(m)) return 'New accounts are paused right now. Please try again later.';
  if (/fetch|network|internet|not available/.test(m)) return 'Could not reach the server. Check your internet and try again.';
- return 'Something went wrong. Please try again.';
+ if (/hook|send email|sending.*email|email.*send|smtp|unexpected_failure/.test(m)) return 'Your account is saved, but we could not send the confirmation email just now. Wait a minute, then tap \u201cEmail me a magic link instead\u201d to get in.';
+ if (/invalid.*email|email_address_invalid|unable to validate email/.test(m)) return 'That email address does not look right. Please check it and try again.';
+ const why = String((e && e.message) || '').replace(/\s+/g, ' ').slice(0, 120);
+ return why ? 'Something went wrong: ' + why + '. Please try again.' : 'Something went wrong. Please try again.';
 }
 function setMode(m){
  MODE = m; const [h, p, b] = TXT[m];

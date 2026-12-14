@@ -126,13 +126,25 @@ async function hook(req: Request, body: string) {
     if (user.new_email && d.token_hash) jobs.push({ to: user.new_email, token: d.token, hash: d.token_hash });
     if (user.email && d.token_hash_new) jobs.push({ to: user.email, token: d.token_new, hash: d.token_hash_new });
   } else jobs.push({ to: user.email, token: d.token, hash: d.token_hash });
+  // Supabase gives this hook 5 seconds, and an SMTP send to the mailbox often takes 4-8 s, so a slow send used to fail
+  // the whole sign-up ("hook_timeout"). Check and render now, answer Supabase at once, and send in the background.
+  if (!cfg.host || !cfg.username || !cfg.password) return fail(503, "Email is not set up yet.");
+  const out: { to: string; subject: string; html: string }[] = [];
   try {
     for (const j of jobs) {
       if (!j.to) continue;
       const m = render(cfg, kind, { ConfirmationURL: link(j.hash, vtype), Token: j.token || "", TokenHash: j.hash || "", Email: user.email || "", NewEmail: user.new_email || "", SiteURL: site, RedirectTo: back });
-      await deliver(cfg, j.to, m.subject, m.html);
+      out.push({ to: j.to, ...m });
     }
-  } catch (e) { return fail((e as any).status === 409 ? 503 : 500, (e as Error).message); }
+  } catch (e) { return fail(500, (e as Error).message); }
+  const send = (async () => {
+    for (const m of out) {
+      try { await deliver(cfg, m.to, m.subject, m.html); }
+      catch (e) { console.error("hook email not sent:", kind, (e as any).code || "send"); }
+    }
+  })();
+  const rt = (globalThis as any).EdgeRuntime;
+  if (rt?.waitUntil) rt.waitUntil(send); else await send;
   return new Response("{}", { status: 200, headers: { "Content-Type": "application/json" } });
 }
 
