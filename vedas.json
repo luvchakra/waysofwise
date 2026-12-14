@@ -382,6 +382,20 @@
   "video": "s3e08.mp4"
  },
  {
+  "id": "s4e02",
+  "season": 4,
+  "n": 2,
+  "title": "Where Music Was Born",
+  "len": "7:34",
+  "src": "/season?series=vedas&s=4#s4e02",
+  "poster": "img/vedas/s4e02.webp",
+  "blurb": "Baby thinks she's tone deaf. At Shuktara-di's music class she learns that Sa Re Ga Ma traces back to Sama chanting, that drama took a gift from each Veda, and why Krishna chose the Sama Veda.",
+  "nugget": "Words from the Rig, song from the Sama, action from the Yajur, feeling from the Atharva.",
+  "source": "Natyashastra 1.17; Bhagavad Gita 10.22; Naradiya Shiksha (paraphrase)",
+  "page": "/season?series=vedas&s=4",
+  "video": "s4e02.mp4"
+ },
+ {
   "id": "s4e03",
   "season": 4,
   "n": 3,
@@ -408,6 +422,20 @@
   "source": "Chandogya Upanishad 4.4-9",
   "page": "/season?series=vedas&s=4",
   "video": "s4e04.mp4"
+ },
+ {
+  "id": "s4e06",
+  "season": 4,
+  "n": 6,
+  "title": "The Salt in the Water",
+  "len": "9:06",
+  "src": "/season?series=vedas&s=4#s4e06",
+  "poster": "img/vedas/s4e06.webp",
+  "blurb": "Baby comes back from science camp correcting everyone, so Ma sets her an experiment. With a banyan seed and a glass of salt water, she learns how Uddalaka taught his proud son Shvetaketu, and gets the salt back on a plate.",
+  "nugget": "You can't see the salt, but it's in every drop. You can't see the seed's essence, but a whole banyan stands on it. Tat tvam asi: you are that.",
+  "source": "Chandogya Upanishad 6.8.7, 6.12-13",
+  "page": "/season?series=vedas&s=4",
+  "video": "s4e06.mp4"
  },
  {
   "id": "s4e07",
