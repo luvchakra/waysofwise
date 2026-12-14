@@ -104,7 +104,7 @@ def over(lid, a, b):   # eased across the whole line
 
 # ---- places in the Joshis' kitchen
 MILI_AT, GAPPU_AT, DABBA_AT = (300, 1872), (575, 1885), (835, 1880)
-CH = (590, 470)                       # Chipku on the wall, below the tube light
+CH = (950, 440)                       # Chipku on the wall above the fridge, right of the tube light
 K = dict(set='kitchen', bowl=False, rain=False)
 KB = dict(K, bowl=True)   # after the chana are soaked: the bowl on the sill
 WIDE_K = (540, 1160, 1.0)
@@ -153,7 +153,7 @@ def meter_shot(name, marks, focus, sfx_t=0.5, dur=2.4, prev=None):
     def m(tl, d):
         mk = list(marks if tl >= sfx_t else (prev or marks))
         return meter(mk, focus=focus)
-    EP.shot(name, dur=dur, set='screen', mode='meter', meter=m, smear=1.0, sfx=[(sfx_t, 'ding')],
+    EP.shot(name, dur=dur, set='screen', mode='meter', meter=m, sfx=[(sfx_t, 'ding')],
             cam=move((540, 960, 1.0), (540, 960, 1.04)))
 
 
@@ -189,32 +189,32 @@ EP.shot('aai_calls', lines=['a1'], pre=0.3, post=0.6, **K, cam=move((560, 1420, 
                 mili(arms='cover_eyes', expr='worried', look=(-0.9, -0.3))])
 
 # ================================================================ 2. kyun?
-EP.shot('diary', lines=['m3'], pre=0.5, post=1.2, set='diary', music='calm', fade=True,
+EP.shot('diary', lines=['m3'], pre=0.5, post=1.2, set='diary', music='calm', fade=True, sub='low',
         k=lambda tl, d: smooth((tl - 0.3) / max(T('m3', end=True) - 0.3, 0.1)), doodles=after('m3', 0, 1, -1.6, 1.2, end=True),
         text=('Q1. How do we know', 'if something is alive?', 'Cat - alive', 'Car - not alive.'),
         cam=move((540, 960, 1.0), (540, 1000, 1.08)), sfx=[(0.6, 'chalk'), (3.0, 'chalk'), (6.0, 'chalk')])
 EP.shot('title', dur=6.8, music='intro', **K, cam=move((540, 1120, 1.0), (540, 1220, 1.08)),
-        actors=[dabba(smear=1.0, eyes='normal', look=(-0.3, -0.4)), gappu(expr='curious', look=(0.2, -0.8)),
+        actors=[dabba(eyes='normal', look=(-0.3, -0.4)), gappu(expr='curious', look=(0.2, -0.8)),
                 mili(arms='book', book=True, expr='curious', look=(0.2, -0.8))])
 
 # ================================================================ 3. wall's-eye view
 EP.shot('chipku_in', lines=['c1'], pre=1.4, post=0.5, music='reveal', **K, sfx=[(0.3, 'tap'), (0.6, 'tap')],
-        cam=move((640, 560, 2.0), ON_CH, 0, 1.6),
-        actors=[Actor('chipku', 'wall', at=(700, 300), to=CH, move=(0.2, 1.3), scale=0.62, walk=ease(1, 0, 1.1, 1.4),
+        cam=move((860, 420, 2.0), ON_CH, 0, 1.6),
+        actors=[Actor('chipku', 'wall', at=(860, 300), to=CH, move=(0.2, 1.3), scale=0.62, walk=ease(1, 0, 1.1, 1.4),
                       look=(0, 0.5), smile=0.7, brows=0.4)])
 EP.shot('scared', lines=['g3'], pre=0.2, post=0.4, **K, cam=move((460, 1240, 1.0), (460, 1300, 1.08)),
-        actors=[chipku(smile=0.6), dabba(smear=1.0, look=(-0.4, -0.6)),
+        actors=[chipku(smile=0.6), dabba(look=(-0.4, -0.6)),
                 gappu(at=(470, 1890), arms='cover_eyes', expr='shock', look=(0.3, -0.9), shake=0.3),
                 mili(expr='curious', look=(0.4, -0.9))])
 EP.shot('respect', lines=['c2'], pre=0.2, post=0.5, **K, cam=move(ON_CH, (CH[0] + 10, CH[1] + 40, 2.8)),
         actors=[chipku(smile=lambda tl, d: 0.2 if tl < T('c2', 3.2) else 0.65, brows=-0.3, look=(0.1, 0.6))])
 EP.shot('help', lines=['m4', 'c3'], pre=0.3, post=0.3, **K, cam=move((480, 1200, 1.0), (560, 900, 1.25)),
         sfx=[(at('c3', 0.2, end=True), 'whoosh')],
-        actors=[chipku(smile=0.6, wave=pick('c3', 0.0, 1.0)), dabba(smear=1.0, look=(-0.4, -0.6)),
+        actors=[chipku(smile=0.6, wave=pick('c3', 0.0, 1.0)), dabba(look=(-0.4, -0.6)),
                 gappu(at=(470, 1890), arms='down', expr='curious', look=(0.3, -0.9)),
                 mili(arms='point_up', expr='joy', look=(0.4, -0.9))])
 EP.shot('seven', lines=['d3'], pre=0.3, post=0.4, set='screen', talker='dabba', mode=pick('d3', 'eyes', 'meter', 1.2),
-        meter=lambda tl, d: meter([N] * 7, k=max(0, (tl - T('d3', 1.2)) * 3.5)), smear=1.0, eyes='normal',
+        meter=lambda tl, d: meter([N] * 7, k=max(0, (tl - T('d3', 1.2)) * 3.5)), eyes='normal',
         cam=fixed(540, 960, 1.0), sfx=[(at('d3', 0.1), 'ding'), (at('d3', 1.3), 'blip')], music='playful')
 
 # ---- sign 1: move
@@ -224,18 +224,18 @@ EP.shot('run_up', dur=1.6, **K, cam=move(ON_CH, (CH[0], CH[1] - 140, 2.2)), sfx=
         actors=[Actor('chipku', 'wall', at=CH, to=(CH[0] + 30, CH[1] - 300), move=(0.1, 1.1), scale=0.62, walk=1.0,
                       smile=0.8)])
 EP.shot('moves_too', lines=['g4'], pre=0.2, post=0.1, **K, cam=fixed(560, 1460, 1.3),
-        actors=[dabba(smear=1.0, at=(560, 1880), look=(0.6, 0)),
+        actors=[dabba(at=(560, 1880), look=(0.6, 0)),
                 gappu(at=(330, 1890), arms='cheer', expr='joy', look=(0.7, -0.3), jump=lambda tl, d: 0.3 * abs(math.sin(tl * 6))),
                 ])
 EP.shot('roll', dur=2.4, **K, cam=move((620, 1480, 1.3), (760, 1480, 1.3), shake=lambda tl, d: 0.8 if 1.6 < tl < 2.0 else 0),
         sfx=[(0.1, 'whir'), (1.6, 'thud')],
-        actors=[Actor('dabba', 'stand', at=(560, 1880), to=(860, 1880), move=(0.2, 1.6), scale=0.8, smear=1.0,
+        actors=[Actor('dabba', 'stand', at=(560, 1880), to=(860, 1880), move=(0.2, 1.6), scale=0.8, 
                       roll=lambda tl, d: lerp(0, 300 / 34, smooth((tl - 0.2) / 1.4)), bump=lambda tl, d: max(0, 1 - abs(tl - 1.7) * 4),
                       eyes=lambda tl, d: 'x' if tl > 1.6 else 'wide', tilt=lambda tl, d: 0.15 * max(0, 1 - abs(tl - 1.75) * 3))])
 EP.shot('direction', lines=['d4'], pre=0.2, post=0.4, **K, cam=fixed(*DAB),
-        actors=[dabba(at=(860, 1880), smear=1.0, eyes='x', head_tilt=0.2, tilt=0.06)])
+        actors=[dabba(at=(860, 1880), eyes='x', head_tilt=0.2, tilt=0.06)])
 EP.shot('car', lines=['m5'], pre=0.3, post=0.3, **K, cam=move(KIDS, (400, 1440, 1.55)),
-        actors=[dabba(at=(860, 1880), smear=1.0, look=(-0.6, 0)),
+        actors=[dabba(at=(860, 1880), look=(-0.6, 0)),
                 gappu(at=(560, 1885), expr='curious', look=(-0.6, -0.4), turn=-0.2),
                 mili(arms='chin', expr='thinking', look=(0.5, -0.4))])
 meter_shot('meter1', M1, 0, prev=[N] * 7)
@@ -246,22 +246,23 @@ EP.shot('food', lines=['c5', 'g5'], pre=0.2, post=0.2, **K, cam=move(ON_CH, (CH[
         actors=[chipku(smile=lambda tl, d: 1.0 if tl > T('c5', -1.2, end=True) else 0.5,
                        mouth=lambda tl, d: 0.9 if 0 < tl - T('c5', -1.0, end=True) < 0.25 else 0.0, eye_open_k=1.0)])
 EP.shot('battery', lines=['d5', 'm6'], pre=0.2, post=0.4, **K, cam=move((620, 1470, 1.35), (560, 1440, 1.4)),
-        actors=[dabba(at=(860, 1880), smear=1.0, look=(-0.6, -0.2), head_tilt=0.15),
+        actors=[dabba(at=(860, 1880), look=(-0.6, -0.2), head_tilt=0.15),
                 gappu(at=(560, 1885), expr='worried', look=(-0.5, -0.8), turn=-0.2),
-                mili(arms=pick('m6', 'chin', 'point_r', 3.0), expr='thinking', look=(0.7, -0.2))])
+                mili(arms='chin', expr='thinking', look=(0.7, -0.2))])
 meter_shot('meter2', M2, 1, prev=M1)
 
 # ---- sign 3: breathe
-EP.shot('breathe', lines=['c6', 'd6'], pre=0.2, post=0.4, **K, cam=move(ON_CH, (700, 1200, 1.0), 0, None),
+EP.shot('breathe', lines=['c6', 'd6'], pre=0.2, post=0.4, **K,
+        cam=FnCam(lambda tl, d: ON_CH if tl < T('d6', -0.2) else DAB),
         actors=[chipku(puff=lambda tl, d: 0.5 + 0.5 * math.sin(tl * 2.4), smile=0.5),
-                dabba(at=(860, 1880), smear=1.0, eyes=pick('d6', 'normal', 'droop'), look=(-0.4, -0.6))])
+                dabba(at=(860, 1880), eyes=pick('d6', 'normal', 'droop'), look=(-0.4, -0.6))])
 meter_shot('meter3', M3, 2, prev=M2)
 
 # ---- sign 4: grow
 EP.shot('grow', lines=['c7'], pre=0.2, post=0.3, **K, cam=move((CH[0], CH[1] + 40, 3.4), (CH[0], CH[1] + 60, 2.3), 0.5, 2.5),
         actors=[chipku(scale=lambda tl, d: lerp(0.22, 0.62, smooth((tl - T('c7', 1.6)) / 1.8)), smile=0.8, brows=0.2)])
 EP.shot('chappals', lines=['g6', 'd7'], pre=0.2, post=0.4, **K, cam=move((560, 1460, 1.3), (620, 1500, 1.35)),
-        actors=[dabba(at=(860, 1880), smear=1.0, eyes=pick('d7', 'normal', 'droop'), look=(-0.6, -0.2)),
+        actors=[dabba(at=(860, 1880), eyes=pick('d7', 'normal', 'droop'), look=(-0.6, -0.2)),
                 gappu(at=(560, 1885), arms='up', expr='proud', look=(0.3, -0.8), jump=after('g6', 0.3, 0, 0, 0.6)),
                 mili(expr='happy', look=(0.6, -0.1))])
 meter_shot('meter4', M4, 3, prev=M3)
@@ -274,7 +275,7 @@ EP.shot('lights', dur=4.4, **K, light=lambda tl, d: 0.0 if 0.6 < tl < 2.4 else 1
 EP.shot('change', lines=['c8b'], pre=0.1, post=0.3, **K, cam=fixed(*ON_CH), actors=[chipku(pupil=0.05, smile=0.8)])
 EP.shot('clap', lines=['m7', 'd8'], pre=0.2, post=0.4, **K, cam=move((560, 1420, 1.25), (640, 1460, 1.3)),
         sfx=[(at('m7', 0.3, end=True), 'clap')],
-        actors=[dabba(at=(860, 1880), smear=1.0, eyes='normal', look=(-0.6, -0.1)),
+        actors=[dabba(at=(860, 1880), eyes='normal', look=(-0.6, -0.1)),
                 gappu(at=(560, 1885), expr='curious', look=(0.6, -0.2)),
                 mili(arms=lambda tl, d: 'clap' if T('m7', 0.1, end=True) < tl < T('m7', 0.6, end=True) else 'hips',
                      expr='curious', look=(0.7, -0.1))])
@@ -295,17 +296,17 @@ meter_shot('meter6', M6, 5, prev=M5)
 # ---- sign 7: young ones
 EP.shot('young', lines=['c11'], pre=0.2, post=0.3, **K, cam=move(ON_CH, (CH[0], CH[1] + 80, 2.2)),
         actors=[chipku(smile=0.6, brows=0.2, look=(0.2, 0.6))])
-EP.shot('score', lines=['d9'], pre=0.3, post=1.0, set='screen', talker='dabba', smear=1.0,
+EP.shot('score', lines=['d9'], pre=0.3, post=1.0, set='screen', talker='dabba', 
         mode=pick('d9', 'eyes', 'meter', 2.4), eyes='droop', sfx=[(at('d9', 2.5), 'ding')], music='sad',
         meter=lambda tl, d: meter(M7, focus=6, score=smooth((tl - T('d9', 3.0)) / 0.6)), cam=fixed(540, 960, 1.0))
 
 # ================================================================ 4. the twist
 EP.shot('chana', lines=['g9', 'c12'], pre=0.3, post=0.5, **K, chana_pile=1.0, music='playful',
-        cam=move((420, 1260, 1.25), (480, 1180, 1.15)),
-        actors=[chipku(at=(300, 900), smile=pick('c12', 0.3, 0.8), brows=pick('c12', 0.0, -0.4), look=(0.2, 0.7)),
-                gappu(at=(470, 1885), arms=pick('c12', 'point_l', 'hips'), expr=pick('c12', 'proud', 'worried'),
+        cam=move((440, 1300, 1.3), (470, 1220, 1.2)),
+        actors=[chipku(at=(480, 960), scale=0.5, smile=pick('c12', 0.3, 0.8), brows=pick('c12', 0.0, -0.4), look=(-0.3, 0.7)),
+                gappu(at=(560, 1885), arms=pick('c12', 'point_l', 'hips'), expr=pick('c12', 'proud', 'worried'),
                       look=(-0.6, -0.3), turn=-0.3),
-                mili(at=(230, 1880), expr='curious', look=(0.3, -0.8))])
+                mili(at=(760, 1880), expr='curious', look=(-0.6, -0.5), turn=-0.3)])
 EP.shot('timelapse', dur=5.2, set='sill', card='Next morning...', fade=True, music='reveal',
         day=lambda tl, d: smooth((tl - 2.2) / 2.2), sprout=lambda tl, d: smooth((tl - 1.2) / 3.4),
         cam=move((540, 980, 1.0), (540, 1000, 1.12)), sfx=[(0.2, 'whoosh'), (4.2, 'birds')])
@@ -316,14 +317,14 @@ EP.shot('tails', lines=['g10', 'm8', 'd10'], pre=0.3, post=0.5, **KB, sprout=1.0
                 mili(at=(230, 1880), arms=pick('m8', 'down', 'point_up'), expr='joy', look=(-0.4, -0.9))])
 EP.shot('eat', lines=['g11', 'c13'], pre=0.2, post=0.4, **KB, sprout=1.0,
         cam=move((420, 1300, 1.3), (440, 1060, 1.1)),
-        actors=[chipku(at=(300, 760), smile=pick('c13', 0.2, 0.7, 3.6), brows=-0.4, look=(0.3, 0.8)),
+        actors=[chipku(at=(480, 960), scale=0.5, smile=pick('c13', 0.2, 0.7, 3.6), brows=-0.4, look=(-0.3, 0.8)),
                 gappu(at=(470, 1885), arms='chin', expr='curious', look=(-0.4, -0.6)),
                 mili(at=(230, 1880), expr='happy', look=(0.6, -0.3))])
 EP.shot('non_living', lines=['d11'], pre=0.4, post=0.8, set='screen', talker='dabba', mode='eyes',
         eyes='droop', dim=ease(0, 0.55, 0.0, 1.4), cam=move((540, 960, 1.0), (540, 960, 1.1)), music='sad')
 EP.shot('hug', lines=['m9', 'd12'], pre=0.4, post=1.0, **KB, sprout=1.0, music='finale',
         cam=move((680, 1520, 1.5), (700, 1480, 1.3)), sfx=[(at('d12', 0.1), 'ding')],
-        actors=[dabba(at=(780, 1880), eyes=pick('d12', 'droop', 'happy'), dim=after('m9', 0.55, 0.0, 0.5, 1.0, end=True),
+        actors=[dabba(at=(715, 1880), eyes=pick('d12', 'droop', 'happy'), dim=after('m9', 0.55, 0.0, 0.5, 1.0, end=True),
                       arms=pick('d12', 'down', 'hug'), look=(-0.6, -0.3)),
                 mili(at=(560, 1872), arms='hug', expr=pick('d12', 'kind', 'joy'), look=(0.8, 0.2), turn=0.5, lean=0.08)])
 
