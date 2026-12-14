@@ -268,5 +268,19 @@
   "page": "/season?series=vedas&s=2",
   "video": "s2e08.mp4",
   "artifact": "https://claude.ai/artifact/EPUFnNKGSKsFXA6AotTPqP#s2e08"
+ },
+ {
+  "id": "s3e01",
+  "season": 3,
+  "n": 1,
+  "title": "The Dog Detective",
+  "len": "8:06",
+  "src": "/season?series=vedas&s=3#s3e01",
+  "poster": "img/vedas/s3e01.webp",
+  "blurb": "Things vanish from the stairwell, and Baby teams up with Bhulu the stray. Baba tells of Sarama, Indra's detective dog, who crossed a scary river and turned down a bribe. Ma reveals Sarama's children.",
+  "nugget": "Be brave like Sarama: scared of the river, jumped anyway, and no bribes.",
+  "source": "Rig Veda 10.108.1, 2, 11 (Sarama and the Panis); RV 10.14 (paraphrase)",
+  "page": "/season?series=vedas&s=3",
+  "video": "s3e01.mp4"
  }
 ]
