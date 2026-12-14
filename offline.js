@@ -144,13 +144,14 @@
 
   async function whole(u, signal){
     let last;
-    for (const href of [...new Set([via(u), u])]){
+    // straight from storage first (its CORS rule allows this site), through the site's /r2/ path only if that fails
+    for (const href of [...new Set(viaSite ? [via(u)] : [u, via(u)])]){
       try {
         const r = await fetch(href, {cache: 'no-store', signal, credentials: 'omit'});
-        if (r.ok) return r.arrayBuffer();
+        if (r.ok){ if (href !== u) viaSite = true; return r.arrayBuffer(); }
         last = Object.assign(new Error('piece ' + r.status), {status: r.status});
         if (r.status === 403 || r.status === 400) break;
-      } catch(e){ if (e.name === 'AbortError') throw e; last = e; }
+      } catch(e){ if (e.name === 'AbortError') throw e; last = e; if (href === u && via(u) !== u) viaSite = true; }
     }
     throw last || new Error('network');
   }
