@@ -98,8 +98,8 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
 .top div{width:min(100vw,calc(100dvh*9/16));display:flex;justify-content:space-between;align-items:center;padding:12px 14px}
 .top h1{margin:0;font:400 22px/1 'Yatra One',serif;text-shadow:0 2px 8px rgba(0,0,0,.6)}
 .top button{pointer-events:auto}
-.hint{position:fixed;z-index:4;top:30%;left:16px;right:84px;margin-inline:auto;width:fit-content;max-width:300px;background:rgba(20,10,18,.92);border:1px solid rgba(255,230,192,.18);box-shadow:0 4px 18px rgba(0,0,0,.45);padding:10px 16px;border-radius:16px;font-size:15px;line-height:1.4;text-align:center;color:#fff;transition:opacity .6s;pointer-events:none}
-.toast{position:fixed;z-index:9;left:50%;top:64px;transform:translateX(-50%);background:var(--card);padding:8px 14px;border-radius:10px;font-size:14px;max-width:90vw;opacity:0;transition:opacity .3s;pointer-events:none}
+.hint{position:fixed;z-index:4;top:50%;transform:translateY(-50%);left:16px;right:84px;margin-inline:auto;width:fit-content;max-width:300px;background:rgba(20,10,18,.92);border:1px solid rgba(255,230,192,.18);box-shadow:0 4px 18px rgba(0,0,0,.45);padding:10px 16px;border-radius:16px;font-size:15px;line-height:1.4;text-align:center;color:#fff;transition:opacity .6s;pointer-events:none}
+.toast{position:fixed;z-index:9;top:50%;left:16px;right:84px;margin-inline:auto;width:fit-content;max-width:300px;transform:translateY(-50%);background:rgba(20,10,18,.94);border:1px solid rgba(255,230,192,.18);box-shadow:0 4px 18px rgba(0,0,0,.45);padding:12px 18px;border-radius:16px;font-size:16px;line-height:1.4;text-align:center;color:#fff;opacity:0;transition:opacity .3s;pointer-events:none}
 .toast.on{opacity:1}
 .pg{pointer-events:auto;display:inline-block;margin-left:10px;padding:5px 11px;border-radius:99px;background:rgba(20,10,18,.6);color:var(--acc);font:600 13px/1.2 Inter,sans-serif;text-decoration:none;vertical-align:middle;backdrop-filter:blur(4px)}
 .pg0{margin-left:0}
@@ -368,7 +368,7 @@ document.querySelector('header.top h1').textContent = SHOW;
 document.getElementById('bk').href = '/' + (SCIENCE ? 'science' : VEDAS ? 'vedas' : 'whisker') + '#s' + HERE;
 const PER = 12, seasonOf = e => VEDAS ? (e.season || 1) : Math.ceil(e.n / PER), epIn = e => VEDAS ? e.n : e.n - (seasonOf(e) - 1) * PER;
 let ALL = [], EPS = [], SEASON = HERE, io = null, cur = -1, muted = false, unlocked = false, tt;
-const toast = t => { toastEl.textContent = t; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('on'), 3200); };
+const toast = t => { document.getElementById('hint').style.opacity = 0; toastEl.textContent = t; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('on'), 3200); };
 
 function slideHTML(e, k){
  return `<section class="slide" data-k="${ALL.indexOf(e)}" data-i="${k}" id="${esc(e.id)}"><div class="stage">
