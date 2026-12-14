@@ -236,3 +236,6 @@ INDIC = {
     "Haimavati": "/hˈɛːmʌvʌtiː/",
     "Uma": "/ˈʊmɑː/",
 }
+
+# Mishti's dad mumbling round the torch: spelled "mm-hmm-mm" it came out as letters ("em em hem em em"). Hum it instead.
+WORD_PH = {"mm-hmm-mm": "mˈm hˈəm mˈm"}
