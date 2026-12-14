@@ -1,7 +1,7 @@
 """Rebuild a published Whisker episode's timing from its burned captions, so the engine redraws it in sync with
 the published soundtrack. Usage: retime.py <framework_dir> <story.py> <ocr.json> <published.mp4> -> prints report;
 import and call load_timed() to get a timed Episode."""
-import sys, os, json, re, difflib, importlib.util, tempfile, subprocess
+import sys, os, json, re, difflib, importlib.util, tempfile, subprocess, hashlib
 import numpy as np, soundfile as sf
 
 def norm(s): return re.sub(r'[^a-z]', '', s.lower())
@@ -27,9 +27,18 @@ def load_timed(fw, story, ocr_path, pub, verbose=True):
     from whisker import voices, engine
     tmp = tempfile.mkdtemp()
     def fake(text, vkey, out_path=None):            # timing comes from the published video, not from new voices
-        p = os.path.join(tmp, 'silence.wav')
-        if not os.path.exists(p): sf.write(p, np.zeros(44100), 44100)
-        return p, 1.0
+        # stand-in voice: one tone per phrase, 0.45 s pauses between, ~0.065 s per letter, so stories that
+        # trim silence or look for sentence breaks in a line (ep34 _cuts, ep37 _synth_trim) still work
+        parts = [x for x in re.split(r'(?<=[.!?,;:\u2014])\s+', text) if x.strip()] or [text]
+        sr = 24000; a = [np.zeros(int(0.05 * sr))]
+        for k, x in enumerate(parts):
+            t = np.arange(int(max(0.25, len(x) * 0.065) * sr)) / sr
+            a.append(0.3 * np.sin(2 * np.pi * 220 * t))
+            if k < len(parts) - 1: a.append(np.zeros(int(0.45 * sr)))
+        a.append(np.zeros(int(0.05 * sr))); a = np.concatenate(a)
+        p = os.path.join(tmp, hashlib.md5((vkey + '|' + text).encode()).hexdigest() + '.wav')
+        if not os.path.exists(p): sf.write(p, a, sr)
+        return p, len(a) / sr
     voices.synth = fake
     spec = importlib.util.spec_from_file_location('story', story); mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod); ep = mod.EP.build()
