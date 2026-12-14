@@ -4,11 +4,34 @@
             without a temporary deployment. Add compact=1 for {base, query, sigs: [[date, signature], ...]}.
    dub:     POST {op: 'dub', job, n, voice}  or  GET ?op=dub&job=&n=&voice=  -> same answer as /api/dub
             (makes one line with the saved Sarvam key).
+   bundle:  GET ?op=bundle&out=hi/work/x.tar&keys=a,b  -> packs those R2 files into one tar in R2 and answers
+            {url, missing}: one link for many files.
    GET is there because Claude's sessions can only reach the site through a fetch tool that sends plain GETs.
    Kunal can turn this off in Admin > Voices. */
 const {rpc, presign} = require('../lib/shared.js');
 const dub = require('./dub.js');
 const okKey = k => typeof k === 'string' && /^[A-Za-z0-9][A-Za-z0-9_.\/-]{0,200}$/.test(k) && !k.includes('..') && !k.includes('//');
+
+const sign = (key, method, expires) => { const E = process.env;
+  return presign({accountId: E.R2_ACCOUNT_ID, accessKeyId: E.R2_ACCESS_KEY_ID, secret: E.R2_SECRET_ACCESS_KEY, bucket: E.R2_BUCKET, key, expires: expires || 3600, method}); };
+function tarHeader(name, size){
+  const h = Buffer.alloc(512); h.write(name.slice(0, 99), 0); h.write('0000644\0', 100); h.write('0000000\0', 108); h.write('0000000\0', 116);
+  h.write(size.toString(8).padStart(11, '0') + '\0', 124); h.write(Math.floor(Date.now()/1000).toString(8).padStart(11, '0') + '\0', 136);
+  h.write('        ', 148); h.write('0', 156); h.write('ustar\0', 257); h.write('00', 263);
+  let sum = 0; for (const c of h) sum += c; h.write(sum.toString(8).padStart(6, '0') + '\0 ', 148); return h; }
+async function bundle(b, res){
+  const keys = String(b.keys || '').split(',').filter(Boolean).slice(0, 200), out = String(b.out || '');
+  if (!keys.length || !keys.every(okKey) || !okKey(out) || !out.endsWith('.tar')) return res.status(400).json({error: 'bad keys'});
+  const got = new Array(keys.length); let i = 0;
+  await Promise.all(Array.from({length: 8}, async () => { while (i < keys.length){ const j = i++;
+    try { const r = await fetch(sign(keys[j], 'GET', 300)); got[j] = r.ok ? Buffer.from(await r.arrayBuffer()) : null; } catch(e){ got[j] = null; } } }));
+  const parts = [], missing = [];
+  keys.forEach((k, j) => { const d = got[j]; if (!d) return missing.push(k);
+    parts.push(tarHeader(k, d.length), d); const pad = (512 - d.length % 512) % 512; if (pad) parts.push(Buffer.alloc(pad)); });
+  parts.push(Buffer.alloc(1024));
+  const r = await fetch(sign(out, 'PUT', 300), {method: 'PUT', body: Buffer.concat(parts)});
+  if (!r.ok) return res.status(502).json({error: 'store failed ' + r.status});
+  return res.status(200).json({url: sign(out, 'GET'), missing}); }
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store'); res.setHeader('X-Robots-Tag', 'noindex');
@@ -18,6 +41,7 @@ module.exports = async (req, res) => {
   let ok = false; try { ok = t.length >= 32 && (await rpc('worker_ok', {p_token: t})) === true; } catch(e){}
   if (!ok) return res.status(403).json({error: 'not allowed'});
   if (b.op === 'dub') return dub({method: 'POST', headers: {'x-worker-token': t}, query: {}, body: {job: b.job, n: Number(b.n), voice: b.voice}}, res);
+  if (b.op === 'bundle') return bundle(b, res);
   if (b.op !== 'presign') return res.status(400).json({error: 'unknown op'});
   const method = b.method === 'PUT' ? 'PUT' : 'GET';
   const keys = (Array.isArray(b.keys) ? b.keys : String(b.keys || '').split(',')).filter(Boolean).slice(0, 200);
