@@ -34,3 +34,12 @@ Captions go in one of four slots inside the text area: `top` 14-27%, `upper_mid`
 
 `production/safe_zones.py <video.mp4>` OCRs burned-in text and fails when text enters a no-text zone.
 Run it on every new or re-rendered episode before upload.
+
+## "Full text" copies (admin download)
+
+The admin page offers two downloads per episode: **With captions** (`<key>`, the video as it plays) and
+**Full text** (`text/<key>`): the captioned video with the player's words burned in: series name,
+"Season N · Episode N", title (Yatra One) and moral (Kalam Bold), bottom-left on a dark fade, inside the
+text area (ends at 78%, words within tall_phone x). Made by `production/tools/fulltext.py <id> captioned.mp4 out.mp4
+[--clean clean.mp4]`; with the clean copy it fades the block out whenever a caption sits in the low slots.
+**Re-make the Full text copy whenever an episode's captioned video in R2 is replaced.**
