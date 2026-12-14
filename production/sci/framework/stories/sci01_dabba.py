@@ -106,6 +106,7 @@ def over(lid, a, b):   # eased across the whole line
 MILI_AT, GAPPU_AT, DABBA_AT = (300, 1872), (575, 1885), (835, 1880)
 CH = (590, 470)                       # Chipku on the wall, below the tube light
 K = dict(set='kitchen', bowl=False, rain=False)
+KB = dict(K, bowl=True)   # after the chana are soaked: the bowl on the sill
 WIDE_K = (540, 1160, 1.0)
 KIDS = (430, 1460, 1.4)
 DAB = (800, 1560, 1.9)
@@ -114,11 +115,13 @@ SMEAR = lambda tl, d: 1.0             # Dabba's screen after the laddoo
 
 
 def mili(arms='down', expr='neutral', look=(0.5, -0.2), at=MILI_AT, **kw):
-    return Actor('mili', 'stand', at=at, scale=1.15, arms=arms, expr=expr, look=look, turn=0.25, **kw)
+    kw.setdefault('turn', 0.25)
+    return Actor('mili', 'stand', at=at, scale=1.15, arms=arms, expr=expr, look=look, **kw)
 
 
 def gappu(arms='down', expr='neutral', look=(0.4, -0.3), at=GAPPU_AT, **kw):
-    return Actor('gappu', 'stand', at=at, scale=1.12, arms=arms, expr=expr, look=look, turn=0.2, **kw)
+    kw.setdefault('turn', 0.2)
+    return Actor('gappu', 'stand', at=at, scale=1.12, arms=arms, expr=expr, look=look, **kw)
 
 
 def dabba(eyes='normal', at=DABBA_AT, **kw):
@@ -306,19 +309,19 @@ EP.shot('chana', lines=['g9', 'c12'], pre=0.3, post=0.5, **K, chana_pile=1.0, mu
 EP.shot('timelapse', dur=5.2, set='sill', card='Next morning...', fade=True, music='reveal',
         day=lambda tl, d: smooth((tl - 2.2) / 2.2), sprout=lambda tl, d: smooth((tl - 1.2) / 3.4),
         cam=move((540, 980, 1.0), (540, 1000, 1.12)), sfx=[(0.2, 'whoosh'), (4.2, 'birds')])
-EP.shot('tails', lines=['g10', 'm8', 'd10'], pre=0.3, post=0.5, **K, bowl=True, sprout=1.0,
+EP.shot('tails', lines=['g10', 'm8', 'd10'], pre=0.3, post=0.5, **KB, sprout=1.0,
         cam=move((260, 900, 1.25), (300, 1180, 1.05)), sfx=[(at('d10', 0.05), 'ding')],
         actors=[dabba(at=(760, 1880), smear=0.0, eyes='happy', look=(-0.8, -0.6)),
                 gappu(at=(470, 1885), arms='up', expr='shock', look=(-0.8, -0.9), turn=-0.4),
                 mili(at=(230, 1880), arms=pick('m8', 'down', 'point_up'), expr='joy', look=(-0.4, -0.9))])
-EP.shot('eat', lines=['g11', 'c13'], pre=0.2, post=0.4, **K, bowl=True, sprout=1.0,
+EP.shot('eat', lines=['g11', 'c13'], pre=0.2, post=0.4, **KB, sprout=1.0,
         cam=move((420, 1300, 1.3), (440, 1060, 1.1)),
         actors=[chipku(at=(300, 760), smile=pick('c13', 0.2, 0.7, 3.6), brows=-0.4, look=(0.3, 0.8)),
                 gappu(at=(470, 1885), arms='chin', expr='curious', look=(-0.4, -0.6)),
                 mili(at=(230, 1880), expr='happy', look=(0.6, -0.3))])
 EP.shot('non_living', lines=['d11'], pre=0.4, post=0.8, set='screen', talker='dabba', mode='eyes',
         eyes='droop', dim=ease(0, 0.55, 0.0, 1.4), cam=move((540, 960, 1.0), (540, 960, 1.1)), music='sad')
-EP.shot('hug', lines=['m9', 'd12'], pre=0.4, post=1.0, **K, bowl=True, sprout=1.0, music='finale',
+EP.shot('hug', lines=['m9', 'd12'], pre=0.4, post=1.0, **KB, sprout=1.0, music='finale',
         cam=move((680, 1520, 1.5), (700, 1480, 1.3)), sfx=[(at('d12', 0.1), 'ding')],
         actors=[dabba(at=(780, 1880), eyes=pick('d12', 'droop', 'happy'), dim=after('m9', 0.55, 0.0, 0.5, 1.0, end=True),
                       arms=pick('d12', 'down', 'hug'), look=(-0.6, -0.3)),
@@ -332,7 +335,7 @@ EP.shot('words', lines=['d13'], pre=0.4, post=1.4, set='screen', talker='dabba',
              (lambda: T('d13', 1.2) + (EP.L['d13']['dur'] - 1.4) * 2 / 3, 'ding')])
 
 # ================================================================ 6. try it at home
-EP.shot('try', lines=['m10', 'a2', 'g12'], pre=0.4, post=0.8, **K, bowl=True, sprout=1.0, fade=True,
+EP.shot('try', lines=['m10', 'a2', 'g12'], pre=0.4, post=0.8, **KB, sprout=1.0, fade=True,
         cam=move((540, 1240, 1.05), (560, 1300, 1.12)),
         actors=[Actor('aai', 'stand', at=(880, 1872), scale=1.08, hold=pick('a2', None, 'lemon'), arms=pick('a2', 'down', 'give'),
                       expr='kind', look=(-0.7, -0.1), turn=-0.3),
