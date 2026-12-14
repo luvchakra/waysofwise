@@ -14,7 +14,7 @@
 
    Rules:
    - signed in only; at most N episodes per account at a time, across all its devices. N is set by platform admins
-     (Admin -> Paywall -> Watch offline; Supabase app_settings.offline_max, default 3, 0 = off) and checked by the
+     (Admin -> Settings -> Watch offline; Supabase app_settings.offline_max, default 3, 0 = off) and checked by the
      server before every save (supabase/016_offline_limit.sql offline_claim). Until that is set up, 3 per device.
    - each copy belongs to the viewer who saved it; signing out (auth.js) deletes every copy on this device
    - online, every copy is re-checked with the server at most once every 12 h (same sign-in and paywall rules
