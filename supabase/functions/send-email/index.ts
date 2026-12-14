@@ -13,6 +13,10 @@
 //      the Pilot invite email (template pilot_invite; access fills {{ .Access }})
 //   {"kind": "template_test", "template": "recovery", "to": "optional"}   that template with sample values
 // Answers {sent: true} or {sent: false, error: "<short plain reason>", code}.
+//
+// New user alert: {"kind": "new_user", "user_id": "<uuid>"} comes from the database trigger in 013_signup_alerts.sql
+// (no token). public.claim_signup_alert() hands out each new user once, so a forged call can't spam anyone. The email
+// goes to every address in public.admin_emails, in the background, unless switched off in Admin -> Email.
 import nodemailer from "npm:nodemailer@6.10.1";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
@@ -148,11 +152,44 @@ async function hook(req: Request, body: string) {
   return new Response("{}", { status: 200, headers: { "Content-Type": "application/json" } });
 }
 
+// New user alert to the admins (see the header). Answers at once and sends in the background.
+const PROVIDER: Record<string, string> = { email: "Email", google: "Google", apple: "Apple", phone: "Phone" };
+async function newUser(body: any) {
+  const uid = String(body.user_id || "");
+  if (!/^[0-9a-f-]{36}$/i.test(uid)) return json({ sent: false, error: "bad user" }, 400);
+  const svc = createClient(Deno.env.get("SUPABASE_URL")!, serviceKey(), { auth: { persistSession: false } });
+  const { data: a, error } = await svc.rpc("claim_signup_alert", { uid });
+  if (error) { console.error("signup alert claim failed:", error.message); return json({ sent: false, error: "claim" }, 500); }
+  if (!a || !Array.isArray(a.to) || !a.to.length) return json({ sent: false, skipped: true });
+  const when = new Date(a.created_at).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
+  const how = PROVIDER[a.provider] || esc(a.provider);
+  const row = (k: string, v: string) => `<tr><td style="padding:6px 14px 6px 0;color:#7a6a78">${k}</td><td style="padding:6px 0"><b>${v}</b></td></tr>`;
+  const html = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#2b1d2a;max-width:520px;margin:0 auto;padding:24px">` +
+    `<p style="font-size:18px;margin:0 0 14px">&#127881; A new user just joined The Ways of the Wise.</p><table style="border-collapse:collapse;font-size:15px">` +
+    row("Email", esc(a.email)) + (a.name ? row("Name", esc(a.name)) : "") + row("Joined with", how) + row("When", esc(when) + " IST") +
+    row("Email confirmed", a.confirmed ? "Yes" : "Not yet") + (a.invited ? row("Pilot invite", "Yes") : "") +
+    row("Joined today", String(a.today)) + row("Users in total", String(a.total)) + `</table>` +
+    `<p style="margin:20px 0 0"><a href="https://waysofwise.com/admin#usage" style="color:#c2410c">Open the admin portal</a></p>` +
+    `<p style="margin:18px 0 0;font-size:12px;color:#7a6a78">You get this because you're an admin. Switch these alerts off in Admin, Email, New user alerts.</p></div>`;
+  const subject = `New user joined: ${String(a.email || "").replace(/[\r\n]+/g, " ")}`;
+  const send = (async () => {
+    let cfg: any; try { cfg = await settings(); } catch { console.error("signup alert: settings"); return; }
+    for (const to of a.to) {
+      if (!EMAIL.test(String(to))) continue;
+      try { await deliver(cfg, String(to), subject, html); } catch (e) { console.error("signup alert not sent:", (e as any).code || "send"); }
+    }
+  })();
+  const rt = (globalThis as any).EdgeRuntime;
+  if (rt?.waitUntil) rt.waitUntil(send); else await send;
+  return json({ sent: true, queued: a.to.length }, 202);
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ sent: false, error: "method" }, 405);
   const raw = await req.text();
   if (req.headers.get("webhook-signature")) return hook(req, raw);
+  if (raw.length < 300 && raw.includes('"new_user"')) { let b: any = {}; try { b = JSON.parse(raw); } catch { /* */ } if (b.kind === "new_user") return newUser(b); }
   const auth = req.headers.get("Authorization") || "";
   if (!/^Bearer\s+\S{20,}$/.test(auth)) return json({ sent: false, error: "Sign in first." }, 401);
   const url = Deno.env.get("SUPABASE_URL")!;
