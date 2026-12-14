@@ -1,0 +1,56 @@
+# Upload episode videos to R2 without putting them in main's history.
+#
+# 1. Make a branch named media/<anything> from main (e.g. media/s3e03).
+# 2. Commit the files under upload/, laid out like their R2 keys:
+#      upload/vedas/s3e03.mp4        -> R2 vedas/s3e03.mp4
+#      upload/clean/vedas/s3e03.mp4  -> R2 clean/vedas/s3e03.mp4
+# 3. Push the branch. This workflow uploads every file under upload/ (only .mp4, .m4a, .jpg, .webp)
+#    and refuses to overwrite a key that already exists in R2, so a live episode can't be replaced
+#    by accident. Then delete the media/ branch; never merge it.
+# The keys are the repo's GitHub secrets R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY.
+# Nothing here prints them.
+name: Upload media to R2
+on:
+  push:
+    branches: ['media/**']
+    paths: ['upload/**']
+permissions:
+  contents: read
+concurrency:
+  group: upload-media-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+  AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+  AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+  R2_BUCKET: waysofwise-media-apac
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {lfs: false}
+      - name: Check the R2 secrets are set
+        run: |
+          for v in R2_ACCOUNT_ID AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY; do
+            if [ -z "${!v}" ]; then echo "::error::GitHub secret for $v is missing"; exit 1; fi
+          done
+      - name: Upload
+        run: |
+          set -euo pipefail
+          EP="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+          s3() { aws --endpoint-url "$EP" --region auto "$@"; }
+          n=0
+          while IFS= read -r -d '' f; do
+            key="${f#upload/}"
+            if ! [[ "$key" =~ ^[A-Za-z0-9][A-Za-z0-9_./-]*\.(mp4|m4a|jpg|webp)$ ]] || [[ "$key" == *..* ]]; then
+              echo "::error::Skipping a file with an unexpected name or type: $key"; exit 1; fi
+            case "$key" in *.mp4) ct=video/mp4;; *.m4a) ct=audio/mp4;; *.jpg) ct=image/jpeg;; *.webp) ct=image/webp;; esac
+            if s3 s3api head-object --bucket "$R2_BUCKET" --key "$key" >/dev/null 2>&1; then
+              echo "::error::$key is already in R2. Not overwriting it."; exit 1; fi
+            s3 s3 cp --only-show-errors --content-type "$ct" "$f" "s3://$R2_BUCKET/$key"
+            size=$(s3 s3api head-object --bucket "$R2_BUCKET" --key "$key" --query ContentLength --output text)
+            [ "$size" = "$(stat -c %s "$f")" ] || { echo "::error::$key size mismatch after upload"; exit 1; }
+            echo "Uploaded $key ($size bytes)"; n=$((n+1))
+          done < <(find upload -type f -print0 | sort -z)
+          echo "Uploaded $n file(s)."
