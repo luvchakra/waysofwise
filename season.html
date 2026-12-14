@@ -401,7 +401,7 @@ function activate(k, opt = {}){
  // ask for the next episode's link now, so swiping up starts it without waiting for the server
  if (EPS[k + 1]) videoUrl(EPS[k + 1], useAudio ? 'audio' : 'video', langOf(EPS[k + 1])).catch(() => {});
  v.ontimeupdate = () => { paint(st, v); capAt(st, v.currentTime); posState(v); if (PROG && v.currentTime > 0) PROG.tick(e, v.currentTime, v.duration); };
- v.onplay = () => { st.querySelectorAll('.nudge,.nextin').forEach(n => n.remove()); clearInterval(nextT); if (PROG && !counted){ counted = true; PROG.played(e); } userPaused = false; ppIcon(st, true); st.classList.add('playing'); document.body.classList.add('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'playing'; };
+ v.onplay = () => { st.querySelectorAll('.nudge,.nextin').forEach(n => n.remove()); clearInterval(nextT); if (PROG && !counted){ counted = true; PROG.played(e, {l: lang, a: useAudio}); } userPaused = false; ppIcon(st, true); st.classList.add('playing'); document.body.classList.add('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'playing'; };
  v.onpause = () => { if (PROG && !v.ended){ PROG.tick(e, v.currentTime, v.duration); PROG.flush(); } ppIcon(st, false); st.classList.remove('playing'); document.body.classList.remove('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'paused'; };
  v.onended = () => {
   if (PROG) PROG.done(e, v.duration);
