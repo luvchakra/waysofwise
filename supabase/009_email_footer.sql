@@ -19,7 +19,7 @@ create or replace function pg_temp.wotw_add_footer(h text) returns text language
    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
     <tr><td style="padding:6px 0;border-top:1px solid #f4e7d6"><a href="https://waysofwise.com/whisker" style="font-size:14px;color:#2b1a2e;text-decoration:none"><b style="color:#e8833a">&#128049; Whisker</b> &nbsp;the Taoist alley cat</a></td></tr>
     <tr><td style="padding:6px 0;border-top:1px solid #f4e7d6"><a href="https://waysofwise.com/vedas" style="font-size:14px;color:#2b1a2e;text-decoration:none"><b style="color:#c2410c">&#128293; Vedas</b> &nbsp;Baba and Baby in the Rig Veda</a></td></tr>
-    <tr><td style="padding:6px 0;border-top:1px solid #f4e7d6;border-bottom:1px solid #f4e7d6"><a href="https://waysofwise.com/science" style="font-size:14px;color:#2b1a2e;text-decoration:none"><b style="color:#2563eb">&#128300; Science</b> &nbsp;Kaalu tests superstitions</a></td></tr>
+    <tr><td style="padding:6px 0;border-top:1px solid #f4e7d6;border-bottom:1px solid #f4e7d6"><a href="https://waysofwise.com/science" style="font-size:14px;color:#2b1a2e;text-decoration:none"><b style="color:#2563eb">&#128300; Superstitions</b> &nbsp;Kaalu tests superstitions</a></td></tr>
    </table>
   </td></tr>
   <tr><td style="padding:18px 22px 4px;font-family:Arial,Helvetica,sans-serif">
@@ -45,7 +45,7 @@ create or replace function pg_temp.wotw_add_footer(h text) returns text language
    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
     <tr><td style="padding:6px 0;border-top:1px solid #f4e7d6"><a href="https://waysofwise.com/whisker" style="font-size:14px;color:#2b1a2e;text-decoration:none"><b style="color:#e8833a">&#128049; Whisker</b> &nbsp;the Taoist alley cat</a></td></tr>
     <tr><td style="padding:6px 0;border-top:1px solid #f4e7d6"><a href="https://waysofwise.com/vedas" style="font-size:14px;color:#2b1a2e;text-decoration:none"><b style="color:#c2410c">&#128293; Vedas</b> &nbsp;Baba and Baby in the Rig Veda</a></td></tr>
-    <tr><td style="padding:6px 0;border-top:1px solid #f4e7d6;border-bottom:1px solid #f4e7d6"><a href="https://waysofwise.com/science" style="font-size:14px;color:#2b1a2e;text-decoration:none"><b style="color:#2563eb">&#128300; Science</b> &nbsp;Kaalu tests superstitions</a></td></tr>
+    <tr><td style="padding:6px 0;border-top:1px solid #f4e7d6;border-bottom:1px solid #f4e7d6"><a href="https://waysofwise.com/science" style="font-size:14px;color:#2b1a2e;text-decoration:none"><b style="color:#2563eb">&#128300; Superstitions</b> &nbsp;Kaalu tests superstitions</a></td></tr>
    </table>
   </td></tr>
   <tr><td style="padding:18px 22px 4px;font-family:Arial,Helvetica,sans-serif">

@@ -8,7 +8,7 @@
       line: 'A calm alley cat who lives by the Tao, and Tiger, the young cat who learns from him.'},
     vedas: {name: 'The Way of Vedas', short: 'Vedas', file: 'vedas.json', page: '/vedas', on: !!C.VEDAS_ON_SITE,
       line: 'Baba and Baby, a Bengali father and daughter, find the Rig Veda in everyday life.'},
-    science: {name: 'The Ways of Science', short: 'Science', file: 'science.json', page: '/science', on: !!C.SCIENCE_ON_SITE,
+    science: {name: 'The Ways of Superstitions', short: 'Superstitions', file: 'science.json', page: '/science', on: !!C.SCIENCE_ON_SITE,
       line: 'Kaalu, a black cat with lab glasses, and Tara test superstitions with simple science.'}
   };
   /* where an episode plays: the site's own player, or (until a series is on the site) its claude.ai page */

@@ -4,7 +4,7 @@
    WOTW_UPLOAD.parts(e, lang) -> [{label, text, max}]  (e as prepared by admin.html: series, s, ep, title, nugget, blurb, source) */
 (() => {
 const SITE = 'https://waysofwise.com';
-const SHOW = {whisker: 'The Ways of Whisker', vedas: 'The Way of Vedas', science: 'The Ways of Science'};
+const SHOW = {whisker: 'The Ways of Whisker', vedas: 'The Way of Vedas', science: 'The Ways of Superstitions'};
 // tags as words (YouTube tags); Instagram hashtags are the same words without spaces
 const TAGS = {
   all: ['kids stories', 'story time', 'animation', 'moral stories', 'kids learning', 'parenting', 'family time', 'short stories'],

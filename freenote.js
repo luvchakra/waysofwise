@@ -6,7 +6,7 @@
 (function(){
   const DAY = 864e5;
   const fmt = d => new Date(d).toLocaleDateString(undefined, {day: 'numeric', month: 'long'});
-  const PERKS = 'Members get every story in Whisker, Vedas and Science, to watch or just listen, new stories as they come out, and never any ads.';
+  const PERKS = 'Members get every story in Whisker, Vedas and Superstitions, to watch or just listen, new stories as they come out, and never any ads.';
   function info(a){
     if (!a || !a.signed_in || a.is_admin || !a.tier_until) return null;
     const paid = a.membership_status === 'active' && (!a.member_until || new Date(a.member_until) > new Date());

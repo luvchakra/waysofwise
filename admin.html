@@ -198,7 +198,7 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
 <link rel="stylesheet" href="/loader.css">
 </head>
 <body>
-<header class="appbar"><a class="back" href="/account" aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a class="brand" href="/" aria-label="The Ways of the Wise, home"><img src="/img/logo/mark.svg" alt="" width="30" height="30"><span>The Ways of the Wise</span></a><nav class="toplinks" aria-label="Site"><a href="/">Home</a><a href="/whisker">Whisker</a><a href="/vedas">Vedas</a><a href="/science">Science</a><a href="/library">Library</a></nav><a class="icon" href="/account" aria-label="Account" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a></header>
+<header class="appbar"><a class="back" href="/account" aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a class="brand" href="/" aria-label="The Ways of the Wise, home"><img src="/img/logo/mark.svg" alt="" width="30" height="30"><span>The Ways of the Wise</span></a><nav class="toplinks" aria-label="Site"><a href="/">Home</a><a href="/whisker">Whisker</a><a href="/vedas">Vedas</a><a href="/science">Superstitions</a><a href="/library">Library</a></nav><a class="icon" href="/account" aria-label="Account" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a></header>
 <main>
  <h1>Admin portal</h1>
  <p class="sub">Choose which episodes need a membership, for video and audio separately. Everything is free unless you switch it on.</p>
@@ -206,7 +206,7 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
  <div class="msg" id="msg" role="status"></div>
  <nav class="atabs" id="atabs" role="tablist" aria-label="Admin sections" hidden><button type="button" role="tab" id="tabPay" aria-selected="true" aria-controls="panel">Paywall</button><button type="button" role="tab" id="tabOff" aria-selected="false" aria-controls="offers">Offers</button><button type="button" role="tab" id="tabUse" aria-selected="false" aria-controls="usage">Usage</button><button type="button" role="tab" id="tabMail" aria-selected="false" aria-controls="email">Email</button><button type="button" role="tab" id="tabVoice" aria-selected="false" aria-controls="voices">Voices</button><button type="button" role="tab" id="tabSet" aria-selected="false" aria-controls="settings">Settings</button></nav>
  <section id="panel" hidden>
-  <label class="pick"><span>Series</span><select id="series" aria-label="Series"><option value="all">All series</option><option value="whisker">The Ways of Whisker</option><option value="vedas">The Way of Vedas</option><option value="science">The Ways of Science</option></select></label>
+  <label class="pick"><span>Series</span><select id="series" aria-label="Series"><option value="all">All series</option><option value="whisker">The Ways of Whisker</option><option value="vedas">The Way of Vedas</option><option value="science">The Ways of Superstitions</option></select></label>
   <div class="sum"><div><b id="nv">0</b><small>videos for members</small></div><div><b id="na">0</b><small>audios for members</small></div><div><b id="nf">0</b><small>episodes fully free</small></div></div>
   <p class="all" id="all"></p>
   <div class="filt"><button type="button" data-f="all" aria-pressed="true">All episodes</button><button type="button" data-f="locked" aria-pressed="false">Members only</button><span class="sp"></span><button type="button" class="ghost" id="allFree">Make this series free</button><button type="button" class="ghost" id="allPaid">Make this series paid</button></div>
@@ -451,7 +451,7 @@ $('vJobs').addEventListener('click', async ev => {
   vout('vRun', rest.length ? `Made ${done} of ${todo.length}. ${rest.length} still to make (${last}). Press the button again to make just those.` : `Done: made all ${done} lines. Tell Claude they're ready.`, rest.length ? 'err' : 'ok');
  } catch(e){ vout('vRun', 'Could not run the job: ' + e.message, 'err'); } finally { b.disabled = false; }
 });
-const SER_NAME = {whisker: 'Whisker', vedas: 'Vedas', science: 'Science'}, SER_C = {whisker: '#f29a2e', vedas: '#8e7dff', science: '#22b8a9'};
+const SER_NAME = {whisker: 'Whisker', vedas: 'Vedas', science: 'Superstitions'}, SER_C = {whisker: '#f29a2e', vedas: '#8e7dff', science: '#22b8a9'};
 const num = n => Number(n || 0).toLocaleString();
 const epName = id => { const e = (window.WOTW_EPS || []).find(x => x.id === id); return e ? `${e.title}` : id; };
 const epSer = id => /^ep/.test(id) ? 'whisker' : /^wos/.test(id) ? 'science' : 'vedas';
@@ -889,7 +889,7 @@ async function open(){
  window.WOTW_OFFERS && window.WOTW_OFFERS.ready(KEY);
 }
 let FILTER = 'all'; const OPEN = {all: new Set(['whisker:1']), whisker: new Set(['whisker:1']), vedas: new Set(['vedas:1']), science: new Set(['science:1'])};
-const SNAME = {whisker: 'Whisker', vedas: 'Vedas', science: 'Science'};
+const SNAME = {whisker: 'Whisker', vedas: 'Vedas', science: 'Superstitions'};
 function bulkLabel(){ $('allFree').textContent = SER === 'all' ? 'Make everything free' : 'Make this series free'; delete $('allFree').dataset.armed; $('allPaid').textContent = SER === 'all' ? 'Make everything paid' : 'Make this series paid'; delete $('allPaid').dataset.armed; }
 const isLocked = e => !!((flags[e.id] || {}).video || (flags[e.id] || {}).audio);
 function render(){

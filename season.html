@@ -266,7 +266,7 @@ const AUD = document.createElement('audio'); AUD.setAttribute('playsinline', '')
 const QS = new URLSearchParams(location.search), HERE = Math.max(1, parseInt(QS.get('s'), 10) || 1), PAGES = {};
 const SERIES = ['vedas', 'science'].includes(QS.get('series')) ? QS.get('series') : 'whisker', SCIENCE = SERIES === 'science';
 const VEDAS = SERIES === 'vedas' || SCIENCE;   // Vedas and Science both number episodes per season ("season" field)
-const SHOW = SCIENCE ? 'The Ways of Science' : VEDAS ? 'The Way of Vedas' : 'The Ways of Whisker',
+const SHOW = SCIENCE ? 'The Ways of Superstitions' : VEDAS ? 'The Way of Vedas' : 'The Ways of Whisker',
  DATA = SCIENCE ? 'science.json' : VEDAS ? 'vedas.json' : 'episodes.json', QSER = VEDAS ? '&series=' + SERIES : '';
 const VBASE = (window.WOTW && window.WOTW.VIDEO_BASE) || '', VAPI = (window.WOTW && window.WOTW.VIDEO_API) || '';
 /* Where an episode's video comes from. With VIDEO_API set, the page asks that endpoint for a short-lived
