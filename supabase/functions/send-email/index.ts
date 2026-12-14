@@ -17,6 +17,8 @@
 // New user alert: {"kind": "new_user", "user_id": "<uuid>"} comes from the database trigger in 013_signup_alerts.sql
 // (no token). public.claim_signup_alert() hands out each new user once, so a forged call can't spam anyone. The email
 // goes to every address in public.admin_emails, in the background, unless switched off in Admin -> Email.
+// Welcome: {"kind": "welcome", "user_id": "<uuid>"} from the trigger in 014_welcome_email.sql when a new user is confirmed
+// (Google: at once; email: after they confirm). public.claim_welcome_email() hands each user out once. Template "welcome".
 import nodemailer from "npm:nodemailer@6.10.1";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
@@ -184,12 +186,37 @@ async function newUser(body: any) {
   return json({ sent: true, queued: a.to.length }, 202);
 }
 
+// Welcome email to a new user (see the header). Answers at once and sends in the background.
+async function welcome(body: any) {
+  const uid = String(body.user_id || "");
+  if (!/^[0-9a-f-]{36}$/i.test(uid)) return json({ sent: false, error: "bad user" }, 400);
+  const svc = createClient(Deno.env.get("SUPABASE_URL")!, serviceKey(), { auth: { persistSession: false } });
+  const { data: w, error } = await svc.rpc("claim_welcome_email", { uid });
+  if (error) { console.error("welcome claim failed:", error.message); return json({ sent: false, error: "claim" }, 500); }
+  if (!w || !EMAIL.test(String(w.email || ""))) return json({ sent: false, skipped: true });
+  const send = (async () => {
+    try {
+      const cfg = await settings();
+      const name = String(w.first_name || "").replace(/[^\p{L}\p{M}' .-]/gu, "").slice(0, 40) || "there";
+      const m = render(cfg, "welcome", { Name: name, Email: w.email, SiteURL: "https://waysofwise.com", ConfirmationURL: "https://waysofwise.com" });
+      await deliver(cfg, w.email, m.subject, m.html);
+    } catch (e) { console.error("welcome not sent:", (e as any).code || "send"); }
+  })();
+  const rt = (globalThis as any).EdgeRuntime;
+  if (rt?.waitUntil) rt.waitUntil(send); else await send;
+  return json({ sent: true }, 202);
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ sent: false, error: "method" }, 405);
   const raw = await req.text();
   if (req.headers.get("webhook-signature")) return hook(req, raw);
-  if (raw.length < 300 && raw.includes('"new_user"')) { let b: any = {}; try { b = JSON.parse(raw); } catch { /* */ } if (b.kind === "new_user") return newUser(b); }
+  if (raw.length < 300 && /"(new_user|welcome)"/.test(raw)) {
+    let b: any = {}; try { b = JSON.parse(raw); } catch { /* */ }
+    if (b.kind === "new_user") return newUser(b);
+    if (b.kind === "welcome") return welcome(b);
+  }
   const auth = req.headers.get("Authorization") || "";
   if (!/^Bearer\s+\S{20,}$/.test(auth)) return json({ sent: false, error: "Sign in first." }, 401);
   const url = Deno.env.get("SUPABASE_URL")!;
@@ -213,7 +240,7 @@ Deno.serve(async (req) => {
     if (kind === "invite") m = render(cfg, "pilot_invite", { ConfirmationURL: link, Email: to, SiteURL: new URL(link).origin, Access: accessText });
     else if (kind === "template_test") {
       const tk = String(body.template || "");
-      m = render(cfg, tk, { ConfirmationURL: "https://waysofwise.com/account.html#sample-link", Token: "123456", TokenHash: "sample", Email: to, NewEmail: to, SiteURL: "https://waysofwise.com", RedirectTo: "https://waysofwise.com/account.html", Access: "free for 30 days, until 12 January 2027" });
+      m = render(cfg, tk, { ConfirmationURL: "https://waysofwise.com/account.html#sample-link", Token: "123456", TokenHash: "sample", Email: to, NewEmail: to, SiteURL: "https://waysofwise.com", RedirectTo: "https://waysofwise.com/account.html", Access: "free for 30 days, until 12 January 2027", Name: "Asha" });
       m.subject = "[Test] " + m.subject;
     } else m = { subject: "Test email from The Ways of the Wise", html: `<p style="font-family:Arial,sans-serif;font-size:16px">&#127775; Your email settings work. Emails will be sent from <b>${esc(fromAddr)}</b>.</p>` };
     await deliver(cfg, to, m.subject, m.html);

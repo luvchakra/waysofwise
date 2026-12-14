@@ -317,7 +317,7 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
     <label>Template<select id="tKind"></select></label>
     <label>Subject<input type="text" id="tSubj" maxlength="200"></label>
     <label>Body (HTML)<textarea id="tHtml" spellcheck="false"></textarea></label>
-    <p class="ph">Placeholders: <code>{{ .ConfirmationURL }}</code> the button link, <code>{{ .Token }}</code> the 6-digit code, <code>{{ .Email }}</code>, <code>{{ .NewEmail }}</code>, <code>{{ .SiteURL }}</code>, <code>{{ .Access }}</code> how long a Pilot's free access lasts (Pilot invite only).</p>
+    <p class="ph">Placeholders: <code>{{ .ConfirmationURL }}</code> the button link, <code>{{ .Token }}</code> the 6-digit code, <code>{{ .Email }}</code>, <code>{{ .NewEmail }}</code>, <code>{{ .SiteURL }}</code>, <code>{{ .Access }}</code> how long a Pilot's free access lasts (Pilot invite only), <code>{{ .Name }}</code> the new user's first name, or "there" (Welcome only).</p>
     <div class="row2"><button type="button" class="sv" id="tSave">Save template</button><button type="button" class="ts" id="tTest">Send me a test</button></div>
     <div class="row2"><button type="button" id="tReset" style="background:transparent;border:2px solid var(--line);color:var(--ink)">Reset to default</button></div>
    </form>
@@ -534,7 +534,7 @@ async function loadMail(){
 let TPLS = [];
 const tout = (t, k) => { const o = $('tOut'); o.hidden = !t; o.textContent = t; o.className = 'out' + (k ? ' ' + k : ''); };
 const hout = (t, k) => { const o = $('hkOut'); o.hidden = !t; o.textContent = t; o.className = 'out' + (k ? ' ' + k : ''); };
-const SAMPLE = {ConfirmationURL: 'https://waysofwise.com/account.html#sample-link', Token: '123456', Email: 'friend@example.com', NewEmail: 'new@example.com', SiteURL: 'https://waysofwise.com', TokenHash: 'sample', RedirectTo: 'https://waysofwise.com/account.html', Access: 'free for 30 days, until 12 January 2027'};
+const SAMPLE = {ConfirmationURL: 'https://waysofwise.com/account.html#sample-link', Token: '123456', Email: 'friend@example.com', NewEmail: 'new@example.com', SiteURL: 'https://waysofwise.com', TokenHash: 'sample', RedirectTo: 'https://waysofwise.com/account.html', Access: 'free for 30 days, until 12 January 2027', Name: 'Asha'};
 const fillT = (t, html) => String(t || '').replace(/\{\{\s*\.(\w+)\s*\}\}/g, (m, k) => k in SAMPLE ? (html ? esc(SAMPLE[k]) : SAMPLE[k]) : '');
 function alertState(c){
  c = c || {}; const on = c.signup_alerts !== false;
