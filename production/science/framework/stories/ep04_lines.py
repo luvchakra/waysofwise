@@ -19,7 +19,7 @@ LINES = [
     ('p4', 'pappu', "[curious]Achha... [question]but what about cutting hair on Tuesday?"),
     ('k7', 'kaalu', "[sarcastic]That's season two."),
     ('k8', 'kaalu', "Kaalu's Rule number four. Ask why a rule began. [sure]If the reason is gone, the rule can retire."),
-    ('k9', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Science."),
+    ('k9', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Superstitions."),
 ]
 # New Hindi words for hindi.WORDS (also listed in the episode report so the shared framework can add them)
 NEW_WORDS = {'ruko': 'रुको', 'lakshmi': 'लक्ष्मी', 'chai': 'चाय'}

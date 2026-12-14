@@ -1,4 +1,4 @@
-"""The Ways of Science, Season 1, Episode 7: The Crow Who Ordered Samosas (a cawing crow means guests).
+"""The Ways of Superstitions, Season 1, Episode 7: The Crow Who Ordered Samosas (a cawing crow means guests).
 
 Everything new for this episode (yard set with a parapet, crow, samosa plate, phone, swing, village flashback,
 three lab boards, Bua) is registered from this file at import time, so the shared framework code is untouched.
@@ -388,7 +388,7 @@ def phone_screen(ctx, cx, cy, a, unread=1.0):
 
 # ------------------------------------------------------------------ the episode
 EP = Episode(
-    id='wos07', title='The Crow Who Ordered Samosas', subtitle='The Ways of Science · Episode 7',
+    id='wos07', title='The Crow Who Ordered Samosas', subtitle='The Ways of Superstitions · Episode 7',
     nugget="With enough chances, coincidences are guaranteed.",
     nugget_sub="Kaalu's Rule #7. And always check your messages.",
     source='', tod='morning', rain=False, seed=17,
@@ -416,7 +416,7 @@ EP.lines([
     ('k8', 'kaalu', "[sarcastic]No. Bua sent a WhatsApp an hour ago. [neutral]Chacha didn't see it. [sarcastic]He was busy forwarding things."),
     ('p3', 'pappu', "[disappointed]Hey Bhagwan... Bua ji, the samosas... were here."),
     ('k9', 'kaalu', "Kaalu's Rule number seven. With enough chances, coincidences are guaranteed."),
-    ('k10', 'kaalu', "[sure]And always check your messages. [neutral]This was The Ways of Science."),
+    ('k10', 'kaalu', "[sure]And always check your messages. [neutral]This was The Ways of Superstitions."),
 ])
 
 FILL = lambda tl, d: min(1.0, max(0.0, (tl - 0.4) / max(d * 0.82 - 0.4, 0.5)))

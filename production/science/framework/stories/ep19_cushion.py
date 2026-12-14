@@ -1,4 +1,4 @@
-"""The Ways of Science, Season 2, Episode 19: The Lucky Sofa Cushion (cricket fan superstitions, streaks and the
+"""The Ways of Superstitions, Season 2, Episode 19: The Lucky Sofa Cushion (cricket fan superstitions, streaks and the
 illusion of control).
 
 Self-contained: the living room with the TV, the TV close-up, the gully neighbours, Pappu's lucky (unwashed) shirt,
@@ -44,7 +44,7 @@ for _k, _c in (('lallan', '#c9e6a0'), ('aunty', '#ffd0a0'), ('munna', '#a0d0ff')
 
 # ---------------------------------------------------------------- episode
 EP = Episode(
-    id='wos19', title='The Lucky Sofa Cushion', subtitle='The Ways of Science · Episode 19',
+    id='wos19', title='The Lucky Sofa Cushion', subtitle='The Ways of Superstitions · Episode 19',
     nugget='Streaks happen by chance.',
     nugget_sub="Kaalu's Rule #19. Check with bigger numbers.",
     source='', tod='night', rain=False, seed=19,
@@ -77,7 +77,7 @@ EP.lines([
     ('p3', 'pappu_clean', "[joy]Chhakka! Six! We won! [excited]Without the cushion!"),
     ('k10', 'kaalu', "[sarcastic]And the shirt finally got washed."),
     ('k11', 'kaalu', "Kaalu's Rule number nineteen. Streaks happen by chance. [sure]Check with bigger numbers."),
-    ('k12', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Science."),
+    ('k12', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Superstitions."),
 ])
 
 # ================================================================ SFX: stumps clatter, bat crack, crowd groan and roar

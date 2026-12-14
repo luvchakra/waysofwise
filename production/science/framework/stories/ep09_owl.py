@@ -1,4 +1,4 @@
-"""The Ways of Science, Season 1, Episode 9: Don't Call Him Ullu (owls as fools and bad omens; the illegal owl trade
+"""The Ways of Superstitions, Season 1, Episode 9: Don't Call Him Ullu (owls as fools and bad omens; the illegal owl trade
 around Diwali).
 
 Everything new for this episode (Ustad the barn owl, Lallan the neighbour, the market cage, the owl box, Lakshmi's
@@ -626,7 +626,7 @@ def both(*fs):
 
 # ------------------------------------------------------------------ the episode
 EP = Episode(
-    id='wos09', title="Don't Call Him Ullu", subtitle='The Ways of Science · Episode 9',
+    id='wos09', title="Don't Call Him Ullu", subtitle='The Ways of Superstitions · Episode 9',
     nugget="A superstition isn't harmless if someone else pays the price.",
     nugget_sub="Kaalu's Rule #9. Every owl in India is protected by law.",
     source='', tod='night', rain=False, seed=19,
@@ -660,7 +660,7 @@ EP.lines([
     ('t2', 'tara', "[joy]Welcome home, Ustad!"),
     ('p4', 'pappu', "[scared]Goodnight... [kind]Ustad-ji."),
     ('k13', 'kaalu', "Kaalu's Rule number nine. A superstition isn't harmless if someone else pays the price."),
-    ('k14', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Science."),
+    ('k14', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Superstitions."),
 ])
 
 FILL = lambda tl, d: min(1.0, max(0.0, (tl - 0.4) / max(d * 0.82 - 0.4, 0.5)))

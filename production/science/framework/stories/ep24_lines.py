@@ -20,5 +20,5 @@ LINES = [
     ('t4', 'tara', "[sure]After you hold on, Chacha."),
     ('k9', 'kaalu', "[sarcastic]Under the table first. Again."),
     ('k10', 'kaalu', "Kaalu's Rule number twenty-four. Big events have big, measurable causes."),
-    ('k11', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Science."),
+    ('k11', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Superstitions."),
 ]

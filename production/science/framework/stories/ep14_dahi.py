@@ -1,4 +1,4 @@
-"""The Ways of Science, Season 2, Episode 14: Dahi-Cheeni Before the Exam (curd and sugar for exam luck).
+"""The Ways of Superstitions, Season 2, Episode 14: Dahi-Cheeni Before the Exam (curd and sugar for exam luck).
 
 Self-contained: the study-room set, curd pots, the school-cap flashback, three Lab boards, SFX and new Hindi words
 are registered from this file, so the shared framework stays untouched.
@@ -15,7 +15,7 @@ hindi.WORDS.update({'cheeni': 'चीनी', 'amma': 'अम्मा', 'kilo':
 hindi.EDGE.update({'dahi': 'Duh-hee', 'cheeni': 'Chee-nee'})
 
 EP = Episode(
-    id='wos14', title='Dahi-Cheeni Before the Exam', subtitle='The Ways of Science · Episode 14',
+    id='wos14', title='Dahi-Cheeni Before the Exam', subtitle='The Ways of Superstitions · Episode 14',
     nugget="A ritual can calm you. Only practice can teach you.",
     nugget_sub="Kaalu's Rule #14. Keep the spoon, keep the practice papers.",
     source='', tod='morning', rain=False, seed=24,
@@ -50,7 +50,7 @@ EP.lines([
     ('p4', 'pappu', "[upset]And dahi!"),
     ('k11', 'kaalu', "[sarcastic]Four and a half kilos to go."),
     ('k12', 'kaalu', "Kaalu's Rule number fourteen. A ritual can calm you. [sure]Only practice can teach you."),
-    ('k13', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Science."),
+    ('k13', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Superstitions."),
 ])
 
 WARM = (1.03, 0.97, 0.88)          # study room under the desk lamp at night

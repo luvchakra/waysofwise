@@ -1,4 +1,4 @@
-"""The Ways of Science, Season 3, Episode 21: The Peepal Tree at Midnight (ghosts in the peepal, and the forwarded
+"""The Ways of Superstitions, Season 3, Episode 21: The Peepal Tree at Midnight (ghosts in the peepal, and the forwarded
 "peepal gives oxygen all night" claim).
 
 Everything new for this episode (the peepal set by night and by day, Lallan the neighbour, the cricket ball, torch,
@@ -554,7 +554,7 @@ def both(*fs):
 
 # ------------------------------------------------------------------ the episode
 EP = Episode(
-    id='wos21', title='The Peepal Tree at Midnight', subtitle='The Ways of Science · Episode 21',
+    id='wos21', title='The Peepal Tree at Midnight', subtitle='The Ways of Superstitions · Episode 21',
     nugget="Don't swap one myth for another.",
     nugget_sub="Kaalu's Rule #21. Love the tree for true reasons.",
     source='', tod='night', rain=False, seed=21,
@@ -583,7 +583,7 @@ EP.lines([
     ('t3', 'tara', "[kind]Hi, bat."),
     ('p2', 'pappu', "[scared]That... [question]that was the chudail?"),
     ('k9', 'kaalu', "Kaalu's Rule number twenty-one. Don't swap one myth for another."),
-    ('k10', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Science."),
+    ('k10', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Superstitions."),
 ])
 
 FILL = lambda tl, d: min(1.0, max(0.0, (tl - 0.4) / max(d * 0.82 - 0.4, 0.5)))

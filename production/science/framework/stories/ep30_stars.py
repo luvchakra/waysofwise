@@ -1,4 +1,4 @@
-"""The Ways of Science, Season 3, Episode 30 (Season 3 finale): Your Stars Today (daily horoscopes, the Barnum effect).
+"""The Ways of Superstitions, Season 3, Episode 30 (Season 3 finale): Your Stars Today (daily horoscopes, the Barnum effect).
 
 Everything new for this episode (the newspaper close-up, the personal-reading letter, the telescope and Saturn view,
 the returning guests Lallan, Bunty, Meher and Ustad, the Lab boards, the 30-rule cat constellation, new SFX and Hindi
@@ -573,7 +573,7 @@ scisets.BOARDS.update(gstall=board_stall, gscore=board_score, forer=board_forer,
 
 # ================================================================ episode
 EP = Episode(
-    id='wos30', title='Your Stars Today', subtitle='The Ways of Science · Episode 30',
+    id='wos30', title='Your Stars Today', subtitle='The Ways of Superstitions · Episode 30',
     nugget="If it fits everyone, it tells you nothing.",
     nugget_sub="Kaalu's Rule #30. A reading that would suit anybody isn't really about you.",
     source='', tod='morning', rain=False, seed=30,
@@ -605,7 +605,7 @@ EP.lines([
     ('t3', 'tara', "[joy]Writing it down, Chacha!"),
     ('k10', 'kaalu', "Thirty rules. [sure]One superpower: ask, how do we know?"),
     ('k11', 'kaalu', "Kaalu's Rule number thirty. If it fits everyone, it tells you nothing."),
-    ('k12', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Science. [joy]See you in season four!"),
+    ('k12', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Superstitions. [joy]See you in season four!"),
 ])
 
 FILL = lambda tl, d: min(1.0, max(0.0, (tl - 0.4) / max(d * 0.82 - 0.4, 0.5)))

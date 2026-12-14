@@ -1,4 +1,4 @@
-"""The Ways of Science, Season 2, Episode 13: Pair Mat Hilao (shaking your legs drives away Lakshmi / money).
+"""The Ways of Superstitions, Season 2, Episode 13: Pair Mat Hilao (shaking your legs drives away Lakshmi / money).
 
 Self-contained: the under-the-counter set, the sepia floor-feast set, the cash box prop, three Lab boards, a coin
 rattle SFX, two flashback people and the new Hindi words are registered from this file, so the shared framework
@@ -49,7 +49,7 @@ score.Mix.sfx_at = _sfx
 
 # ---------------------------------------------------------------- episode
 EP = Episode(
-    id='wos13', title='Pair Mat Hilao', subtitle='The Ways of Science · Episode 13',
+    id='wos13', title='Pair Mat Hilao', subtitle='The Ways of Superstitions · Episode 13',
     nugget="Good manners don't need scary stories.",
     nugget_sub="Kaalu's Rule #13. Sit still to be polite, not to stay rich.",
     source='', tod='morning', rain=False, seed=23,
@@ -79,7 +79,7 @@ EP.lines([
     ('k8', 'kaalu', "[sarcastic]And Pappu Chacha, counting a full cash box..."),
     ('p3', 'pappu', "[disappointed]Hmm... [sure]Fine. But not at the dinner table!"),
     ('k9', 'kaalu', "[sure]Fair. Kaalu's Rule number thirteen. Good manners don't need scary stories."),
-    ('k10', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Science."),
+    ('k10', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Superstitions."),
 ])
 
 GOLD = (0.98, 0.86, 0.45)
