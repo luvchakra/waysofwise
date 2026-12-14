@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ways of Science</title>
+<meta name="claude:search" content="The Ways of Science: the season shelf for school science told as stories. Mili Joshi, 10, who keeps a Kyun Diary, her little brother Gappu, Chipku the house gecko and Dabba the cardboard-box robot ask &quot;Kyun?&quot; and test it, with science from Indian school books. Pick a season to open its reels-style feed.">
+<meta name="description" content="Mili, Gappu, Chipku the gecko and Dabba the robot ask Kyun? and test it. Science from your school books, as stories.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Ways of the Wise">
+<meta property="og:title" content="The Ways of Science">
+<meta property="og:description" content="Mili, Gappu, Chipku the gecko and Dabba the robot ask Kyun? and test it. Science from your school books, as stories.">
+<meta property="og:image" content="https://waysofwise.com/img/sci/sci01.jpg">
+<meta property="og:url" content="https://waysofwise.com/science">
+<link rel="canonical" href="https://waysofwise.com/science">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="site.css">
+<script src="config.js"></script>
+<script src="gate.js" data-guard></script>
+<script src="auth.js"></script>
+<script src="progress.js"></script>
+<script src="browse.js"></script>
+<style>
+/* Series page: a channel-style header, sticky season chips, then each season as a grid of episode cards */
+.hero{position:relative;overflow:hidden;padding:22px var(--pad) 16px}
+.hero .bg{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(28px) saturate(1.2);opacity:.35;z-index:-1}
+.hero::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,var(--bg))}
+.hero .in{display:flex;gap:16px;align-items:center}
+.hero .av{flex:none;width:84px;height:84px;border-radius:50%;overflow:hidden;background:var(--card);box-shadow:0 0 0 3px rgba(242,154,46,.6)}
+.hero .av img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.hero h1{margin:0;font:400 clamp(26px,6.5vw,44px)/1.08 'Yatra One',serif;text-wrap:balance}
+.hero .ct{margin:4px 0 0;color:var(--mute);font-size:14px}
+.hero .line{margin:12px 0 14px;font:700 17px/1.35 Kalam,cursive;color:#ffe6c0;max-width:640px}
+.hero .acts{display:flex;gap:8px;flex-wrap:wrap}
+.sea{scroll-margin-top:calc(var(--bar) + 64px);margin-top:18px}
+.sea h2{margin:0 var(--pad) 2px;font:700 18px/1.25 Inter,sans-serif}
+.sea h2 span{display:block;color:var(--acc);font:700 12px/1.4 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.sea>p{margin:0 var(--pad) 12px;color:var(--mute);font-size:13.5px}
+.later{margin:28px var(--pad) 0}
+.later>h2{margin:0 0 8px;font:700 18px/1.25 Inter,sans-serif}
+.soon{padding:12px 0;border-top:1px solid var(--line);scroll-margin-top:calc(var(--bar) + 64px)}
+.soon span{color:var(--mute);font:700 12px/1.4 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.soon h3{margin:2px 0 0;font:600 16px/1.3 Inter,sans-serif}
+.soon ol{margin:8px 0 0;padding-left:20px;color:var(--mute);font-size:14px;columns:2 200px}
+body[data-s=whisker]{--c:#f7882f}body[data-s=vedas]{--c:#8e7dff}body[data-s=science]{--c:#22b8a9}body[data-s=sci]{--c:#3fb950}
+.hero .av{box-shadow:0 0 0 4px var(--c),0 8px 20px rgba(0,0,0,.35)}
+.hero h1{font:800 clamp(28px,7vw,46px)/1.02 'Baloo 2',sans-serif}
+.hero .bg{opacity:.45}
+#play{background:var(--c);color:#fff;min-height:46px;font:800 16px/1 'Baloo 2',sans-serif;padding:0 20px;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 55%,#000)}
+.chips [aria-current]{background:var(--c);color:#fff}
+.sea h2{font:800 21px/1.15 'Baloo 2',sans-serif}
+.sea h2 span{color:var(--c);font-family:Inter,sans-serif}
+.grid .ep .th{border-radius:16px}
+.grid .ep:hover .th,.grid .ep:focus-visible .th{box-shadow:0 0 0 3px var(--c)}
+</style>
+<link rel="manifest" href="/manifest.webmanifest">
+<script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e});</script>
+
+<meta name="theme-color" content="#1a1020">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/img/app/apple-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/app/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ways of Wise">
+<script src="install.js" defer></script>
+<link rel="stylesheet" href="/loader.css">
+</head>
+<body data-s="sci">
+<header class="appbar"><a class="back" href="/" aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a class="brand" href="#top" aria-label="The Ways of Science, back to the top"><img src="/img/logo/mark.svg" alt="" width="30" height="30"><span>The Ways of Science</span></a><nav class="toplinks" aria-label="Site"><a href="/">Home</a><a href="/whisker">Whisker</a><a href="/vedas">Vedas</a><a href="/superstitions">Superstitions</a><a href="/science" aria-current="page">Science</a><a href="/library">Library</a></nav><a class="icon" href="/account" aria-label="Account"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a></header>
+<main class="page" id="top">
+ <section class="hero"><img class="bg" id="bg" alt="" src="img/sci/sci01.webp"><div class="in"><span class="av"><img src="img/sci/sci01.webp" alt=""></span><div><h1>The Ways of Science</h1><p class="ct" id="ct">&nbsp;</p></div></div>
+  <p class="line">Mili, Gappu, Chipku the gecko and Dabba the robot ask &quot;Kyun?&quot; and test it. Science from your school books, as stories.</p><div class="acts"><a class="btn acc" id="play" href="#">&#9654; <span id="playt">Play</span></a></div></section>
+ <nav class="chips stick" id="chips" aria-label="Seasons"></nav>
+ <div id="list"><div class="wl" role="status" aria-label="Loading"><img src="/img/logo/mark.svg" alt="" width="60" height="60"></div></div>
+</main>
+<nav class="tabbar" aria-label="Site"><a href="/"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="/whisker"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l4 4h8l4-4v9a8 7 0 01-16 0z"/><circle cx="9" cy="12.5" r="1" fill="currentColor"/><circle cx="15" cy="12.5" r="1" fill="currentColor"/></svg><span>Whisker</span></a><a href="/vedas"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1 6.5-1 9 1 2.5-2 6-2 9-1v13c-3-1-6.5-1-9 1-2.5-2-6-2-9-1z"/><path d="M12 6.5v13"/></svg><span>Vedas</span></a><a href="/superstitions"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.4 9.3A1.8 1.8 0 006.2 21h11.6a1.8 1.8 0 001.6-2.7L14 9V3"/><path d="M7.5 15h9"/></svg><span>Superstitions</span></a><a href="/science" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><span>Science</span></a><a href="/library"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M20 7v10"/><path d="M8 9.5l4.5 2.5L8 14.5z" fill="currentColor"/></svg><span>Library</span></a></nav>
+<script>
+{
+const KEY = 'sci';
+/* only seasons with episodes are listed (more are added here as they are written) */
+const SEASONS = [
+ {n: 1, theme: 'Living and Non-living', eps: 10}];
+const B = window.WOTW_BROWSE, P = window.WOTW_PROG, esc = B.esc, $ = id => document.getElementById(id);
+B.load(KEY).then(l => {
+ if (!l.length){ $('list').innerHTML = '<p class="empty">Could not load the episodes. Reload the page.</p>'; return; }
+ const by = n => l.filter(e => e.s === n), live = SEASONS.filter(s => by(s.n).length);
+ $('ct').textContent = `${l.length} episode${l.length > 1 ? 's' : ''} · ${live.length} season${live.length > 1 ? 's' : ''} out${SEASONS.length > live.length ? ` · ${SEASONS.length - live.length} on the way` : ''}`;
+ $('chips').innerHTML = SEASONS.map(s => `<a href="#s${s.n}" class="${by(s.n).length ? '' : 'off'}">Season ${s.n}</a>`).join('');
+ const soon = SEASONS.filter(s => !by(s.n).length);
+ $('list').innerHTML = live.map(s => {
+  const eps = by(s.n);
+  return `<section class="sea" id="s${s.n}"><h2><span>Season ${s.n}</span>${esc(s.theme)}</h2><p>${eps.length} of ${s.eps} episodes</p><div class="grid">${eps.map(e => B.card(e, `Episode ${e.ep}`)).join('')}</div></section>`;
+ }).join('') + (soon.length ? `<section class="later"><h2>On the way</h2>${soon.map(s => `<div class="soon" id="s${s.n}"><span>Season ${s.n} · ${s.eps} episodes planned</span><h3>${esc(s.theme)}</h3>${s.plan ? `<ol>${s.plan.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}</div>`).join('')}</section>` : '');
+ /* Play: the episode this viewer is part-way through, else the first one not finished */
+ const g = id => P && P.get(id), mid = l.find(e => g(e.id) && !g(e.id).c && g(e.id).p > 5), next = mid || l.find(e => !(g(e.id) && g(e.id).c)) || l[0];
+ const pl = $('play'); pl.href = next.url; if (/^https:/.test(next.url)){ pl.target = '_blank'; pl.rel = 'noopener'; }
+ $('playt').textContent = mid ? `Resume S${next.s} E${next.ep}` : next === l[0] ? 'Play from the start' : `Play S${next.s} E${next.ep}`;
+ /* highlight the chip of the season in view */
+ const chips = [...$('chips').children];
+ if ('IntersectionObserver' in window){
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting){ chips.forEach(c => c.toggleAttribute('aria-current', c.getAttribute('href') === '#' + en.target.id)); const c = chips.find(c => c.hasAttribute('aria-current')); c && c.scrollIntoView({block: 'nearest', inline: 'nearest'}); } }), {rootMargin: '-45% 0px -50% 0px'});
+  document.querySelectorAll('.sea,.soon').forEach(s => io.observe(s));
+ }
+ if (location.hash) document.querySelector(location.hash.replace(/[^#a-z0-9]/gi, ''))?.scrollIntoView();
+});
+}
+</script>
+</body>
+</html>

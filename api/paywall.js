@@ -15,7 +15,7 @@ module.exports = async (req, res) => {
   const inp = body && body.flags; if (!inp || typeof inp !== 'object') return res.status(400).json({error: 'flags missing'});
   const out = {};
   for (const [id, v] of Object.entries(inp)){
-    if (!/^(ep\d{2,3}|v\d{2}|s\d{1,2}e\d{2}|wos\d{2,3}|eng\d{2,3})$/.test(id) || !v || typeof v !== 'object') continue;
+    if (!/^(ep\d{2,3}|v\d{2}|s\d{1,2}e\d{2}|wos\d{2,3}|eng\d{2,3}|sci\d{2,3})$/.test(id) || !v || typeof v !== 'object') continue;
     const f = {}; if (v.video === true) f.video = true; if (v.audio === true) f.audio = true;
     if (f.video || f.audio) out[id] = f;
   }

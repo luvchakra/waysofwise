@@ -17,9 +17,9 @@ Captions in the low slots: with --clean (the caption-free copy of the same rende
 the moments a caption is drawn in the block's area (captioned vs clean frame difference) and fades the block out
 for them, so it never covers a caption. Whisker captions always sit in the top slot, so Whisker needs no clean file.
 
-Episode words come from episodes.json / vedas.json / science.json / eng.json; numbering matches the admin page.
+Episode words come from episodes.json / vedas.json / science.json / eng.json / sci.json; numbering matches the admin page.
 Upload result to R2 text/<same key as the captioned file>, e.g. text/ep01.mp4, text/vedas/v01.mp4,
-text/science/wos01.mp4, text/eng/eng01.mp4. Re-run whenever an episode's captioned video in R2 is replaced.
+text/science/wos01.mp4, text/eng/eng01.mp4, text/sci/sci01.mp4. Re-run whenever an episode's captioned video in R2 is replaced.
 Needs: ffmpeg, pillow, numpy."""
 import sys, os, json, subprocess, argparse
 import numpy as np
@@ -35,12 +35,13 @@ Y1 = int(SZ['text_area']['y1'] * H)           # 1498: last line ends here (Insta
 ACC, INK, CREAM = (242, 154, 46), (255, 248, 236), (255, 230, 192)   # site --acc, title ink, nugget cream
 
 SERIES = {'whisker': ('episodes.json', 'The Ways of Whisker', ''), 'vedas': ('vedas.json', 'The Way of Vedas', 'vedas/'),
-          'science': ('science.json', 'The Ways of Superstitions', 'science/'), 'eng': ('eng.json', 'The Ways of English', 'eng/')}
+          'science': ('science.json', 'The Ways of Superstitions', 'science/'), 'eng': ('eng.json', 'The Ways of English', 'eng/'), 'sci': ('sci.json', 'The Ways of Science', 'sci/')}
 
 def series_of(eid):
     if eid.startswith('ep'): return 'whisker'
     if eid.startswith('wos'): return 'science'
     if eid.startswith('eng'): return 'eng'
+    if eid.startswith('sci'): return 'sci'
     return 'vedas'
 
 def episode(eid):

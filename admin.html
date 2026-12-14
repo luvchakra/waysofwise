@@ -198,7 +198,7 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
 <link rel="stylesheet" href="/loader.css">
 </head>
 <body>
-<header class="appbar"><a class="back" href="/account" aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a class="brand" href="/" aria-label="The Ways of the Wise, home"><img src="/img/logo/mark.svg" alt="" width="30" height="30"><span>The Ways of the Wise</span></a><nav class="toplinks" aria-label="Site"><a href="/">Home</a><a href="/whisker">Whisker</a><a href="/vedas">Vedas</a><a href="/superstitions">Superstitions</a><a href="/english">English</a><a href="/library">Library</a></nav><a class="icon" href="/account" aria-label="Account" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a></header>
+<header class="appbar"><a class="back" href="/account" aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a class="brand" href="/" aria-label="The Ways of the Wise, home"><img src="/img/logo/mark.svg" alt="" width="30" height="30"><span>The Ways of the Wise</span></a><nav class="toplinks" aria-label="Site"><a href="/">Home</a><a href="/whisker">Whisker</a><a href="/vedas">Vedas</a><a href="/superstitions">Superstitions</a><a href="/english">English</a><a href="/science">Science</a><a href="/library">Library</a></nav><a class="icon" href="/account" aria-label="Account" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a></header>
 <main>
  <h1>Admin portal</h1>
  <p class="sub">Choose which episodes need a membership, for video and audio separately. Everything is free unless you switch it on.</p>
@@ -206,7 +206,7 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
  <div class="msg" id="msg" role="status"></div>
  <nav class="atabs" id="atabs" role="tablist" aria-label="Admin sections" hidden><button type="button" role="tab" id="tabPay" aria-selected="true" aria-controls="panel">Paywall</button><button type="button" role="tab" id="tabOff" aria-selected="false" aria-controls="offers">Offers</button><button type="button" role="tab" id="tabUse" aria-selected="false" aria-controls="usage">Usage</button><button type="button" role="tab" id="tabMail" aria-selected="false" aria-controls="email">Email</button><button type="button" role="tab" id="tabVoice" aria-selected="false" aria-controls="voices">Voices</button><button type="button" role="tab" id="tabSet" aria-selected="false" aria-controls="settings">Settings</button></nav>
  <section id="panel" hidden>
-  <label class="pick"><span>Series</span><select id="series" aria-label="Series"><option value="all">All series</option><option value="whisker">The Ways of Whisker</option><option value="vedas">The Way of Vedas</option><option value="science">The Ways of Superstitions</option><option value="eng">The Ways of English</option></select></label>
+  <label class="pick"><span>Series</span><select id="series" aria-label="Series"><option value="all">All series</option><option value="whisker">The Ways of Whisker</option><option value="vedas">The Way of Vedas</option><option value="science">The Ways of Superstitions</option><option value="eng">The Ways of English</option><option value="sci">The Ways of Science</option></select></label>
   <div class="sum"><div><b id="nv">0</b><small>videos for members</small></div><div><b id="na">0</b><small>audios for members</small></div><div><b id="nf">0</b><small>episodes fully free</small></div></div>
   <p class="all" id="all"></p>
   <div class="filt"><button type="button" data-f="all" aria-pressed="true">All episodes</button><button type="button" data-f="locked" aria-pressed="false">Members only</button><span class="sp"></span><button type="button" class="ghost" id="allFree">Make this series free</button><button type="button" class="ghost" id="allPaid">Make this series paid</button></div>
@@ -451,10 +451,10 @@ $('vJobs').addEventListener('click', async ev => {
   vout('vRun', rest.length ? `Made ${done} of ${todo.length}. ${rest.length} still to make (${last}). Press the button again to make just those.` : `Done: made all ${done} lines. Tell Claude they're ready.`, rest.length ? 'err' : 'ok');
  } catch(e){ vout('vRun', 'Could not run the job: ' + e.message, 'err'); } finally { b.disabled = false; }
 });
-const SER_NAME = {whisker: 'Whisker', vedas: 'Vedas', science: 'Superstitions', eng: 'English'}, SER_C = {whisker: '#f29a2e', vedas: '#8e7dff', science: '#22b8a9', eng: '#e5533d'};
+const SER_NAME = {whisker: 'Whisker', vedas: 'Vedas', science: 'Superstitions', eng: 'English', sci: 'Science'}, SER_C = {whisker: '#f29a2e', vedas: '#8e7dff', science: '#22b8a9', eng: '#e5533d', sci: '#3fb950'};
 const num = n => Number(n || 0).toLocaleString();
 const epName = id => { const e = (window.WOTW_EPS || []).find(x => x.id === id); return e ? `${e.title}` : id; };
-const epSer = id => /^ep/.test(id) ? 'whisker' : /^wos/.test(id) ? 'science' : /^eng/.test(id) ? 'eng' : 'vedas';
+const epSer = id => /^ep/.test(id) ? 'whisker' : /^wos/.test(id) ? 'science' : /^eng/.test(id) ? 'eng' : /^sci/.test(id) ? 'sci' : 'vedas';
 const bar = (label, right, frac, c) => `<div class="br" style="--c:${c}"><b>${esc(label)}</b><span>${esc(right)}</span><div class="tr"><i style="width:${Math.max(2, Math.round(frac * 100))}%"></i></div></div>`;
 const pc = (a, b) => b ? Math.round(100 * a / b) : 0;
 const DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -485,7 +485,7 @@ async function loadPlanning(d){
  $('hmNote').textContent = tot ? `Episode starts by day and hour (${num(tot)} in this period). Busiest: ${DOW[bestD]}s, around ${hr12(bestH)}.` : 'No episode starts in this period yet.';
  // depth
  const dp = u.depth || {};
- $('depth').innerHTML = ['whisker', 'vedas', 'science', 'eng'].map(k => { const x = dp[k] || {}; return bar(SER_NAME[k], x.viewers ? `${num(x.viewers)} · ${x.avg} eps each · ${pc(x.two, x.viewers)}% 2+` : 'No viewers yet', pc(x.two, x.viewers) / 100, SER_C[k]); }).join('');
+ $('depth').innerHTML = ['whisker', 'vedas', 'science', 'eng', 'sci'].map(k => { const x = dp[k] || {}; return bar(SER_NAME[k], x.viewers ? `${num(x.viewers)} · ${x.avg} eps each · ${pc(x.two, x.viewers)}% 2+` : 'No viewers yet', pc(x.two, x.viewers) / 100, SER_C[k]); }).join('');
  // drop-off
  const dr = (u.dropoff || []).filter(x => x.fin < 100);
  $('drop').innerHTML = dr.length ? dr.map(x => bar(epName(x.id), `${x.starts} started · ${x.fin}% finish · ${x.watched ?? '?'}% watched on average`, (x.watched || 0) / 100, SER_C[epSer(x.id)])).join('') : '<div class="empty">No episode is being left early yet (or too few viewers to tell).</div>';
@@ -500,7 +500,7 @@ async function loadPlanning(d){
  if (ac.unconfirmed) ideas.push(`<b>${num(ac.unconfirmed)}</b> account${ac.unconfirmed === 1 ? ' has' : 's have'} not confirmed the email. Check spam placement, or resend the sign-in email.`);
  if (f.watched && pc(f.returned, f.watched) < 40) ideas.push(`Just <b>${pc(f.returned, f.watched)}%</b> of new viewers come back another day. A weekly new-episode day and a reminder email could build the habit.`);
  if (tot >= 5) ideas.push(`Most viewing starts on <b>${DOW[bestD]}s around ${hr12(bestH)}</b>. Release new episodes and post reels an hour or two before that.`);
- const ranked = ['whisker', 'vedas', 'science', 'eng'].filter(k => (dp[k] || {}).viewers).sort((x, y) => dp[y].avg - dp[x].avg);
+ const ranked = ['whisker', 'vedas', 'science', 'eng', 'sci'].filter(k => (dp[k] || {}).viewers).sort((x, y) => dp[y].avg - dp[x].avg);
  if (ranked.length > 1) ideas.push(`<b>${SER_NAME[ranked[0]]}</b> keeps viewers longest (${dp[ranked[0]].avg} episodes each); ${SER_NAME[ranked[ranked.length - 1]]} the least (${dp[ranked[ranked.length - 1]].avg}). Lean new seasons toward what holds attention.`);
  if (dr.length) ideas.push(`<b>${esc(epName(dr[0].id))}</b> is left early most often (${dr[0].fin}% finish). Worth a look at its opening and pace.`);
  if (L.plays >= 10) ideas.push(L.hi_plays ? `Hindi is <b>${pc(L.hi_plays, L.plays)}%</b> of plays. ${pc(L.hi_plays, L.plays) >= 20 ? 'Worth dubbing more seasons and the other series.' : 'Keep an eye on it before dubbing more.'}` : 'Nobody has played Hindi yet. Make the language switch easier to spot before dubbing more.');
@@ -528,7 +528,7 @@ async function loadUsage(d){
  const fmt = s => new Date(s + 'T00:00').toLocaleDateString(undefined, {day: 'numeric', month: 'short'});
  $('axis').innerHTML = days.length ? `<span>${fmt(days[0].day)}</span><span>Busiest day: ${max} viewer${max === 1 ? '' : 's'}</span><span>${fmt(days[days.length - 1].day)}</span>` : '';
  const se = u.series || {}, smax = Math.max(1, ...Object.values(se).map(x => x.minutes || 0));
- $('bySeries').innerHTML = ['whisker', 'vedas', 'science', 'eng'].map(k => { const x = se[k] || {}; return bar(SER_NAME[k], `${num(x.viewers)} viewers · ${num(x.minutes)} min · ${num(x.finished)} finished`, (x.minutes || 0) / smax, SER_C[k]); }).join('');
+ $('bySeries').innerHTML = ['whisker', 'vedas', 'science', 'eng', 'sci'].map(k => { const x = se[k] || {}; return bar(SER_NAME[k], `${num(x.viewers)} viewers · ${num(x.minutes)} min · ${num(x.finished)} finished`, (x.minutes || 0) / smax, SER_C[k]); }).join('');
  const eps = u.episodes || [], emax = Math.max(1, ...eps.map(x => x.viewers));
  $('topEps').innerHTML = eps.length ? eps.map(x => bar(epName(x.id), `${x.viewers} viewer${x.viewers === 1 ? '' : 's'} · ${x.viewers ? Math.round(100 * x.finished / x.viewers) : 0}% finish`, x.viewers / emax, SER_C[epSer(x.id)])).join('') : '<div class="empty">Nobody signed in has watched yet in this period.</div>';
  const sh = u.shared || [], shmax = Math.max(1, ...sh.map(x => x.times));
@@ -876,10 +876,10 @@ async function open(){
  const r = await api('/api/paywall?check=1').catch(() => null);
  if (!r || r.status !== 200){ msg(r && r.status === 401 ? 'This account is not an admin.' : 'The admin service is not reachable.', true); return; }
  const get = f => timed(f).then(r => r.ok ? r.json() : Promise.reject('episode list ' + r.status));
- const [w, v, sc, pw, en] = await Promise.all([get('episodes.json'), get('vedas.json'), get('science.json'), timed('/api/paywall?fresh=1', {cache: 'no-store'}).then(r => r.ok ? r.json() : Promise.reject(r.status)), get('eng.json')]).catch(e => { msg('Could not load the paywall settings (' + e + '). ', true); return [null]; });
+ const [w, v, sc, pw, en, sx] = await Promise.all([get('episodes.json'), get('vedas.json'), get('science.json'), timed('/api/paywall?fresh=1', {cache: 'no-store'}).then(r => r.ok ? r.json() : Promise.reject(r.status)), get('eng.json'), get('sci.json')]).catch(e => { msg('Could not load the paywall settings (' + e + '). ', true); return [null]; });
  if (!w) return;
  const prep = (l, key) => l.filter(e => e && e.video).map(e => { const s = key === 'whisker' ? Math.ceil(e.n / PER) : (e.season || 1); return {...e, series: key, s, g: key + ':' + s, ep: key === 'whisker' ? e.n - (s - 1) * PER : e.n}; }).sort((a, b) => a.s - b.s || a.n - b.n);
- ALL = {whisker: prep(w, 'whisker'), vedas: prep(v, 'vedas'), science: prep(sc, 'science'), eng: prep(en, 'eng')}; ALL.all = [...ALL.whisker, ...ALL.vedas, ...ALL.science, ...ALL.eng]; window.WOTW_EPS = ALL.all;
+ ALL = {whisker: prep(w, 'whisker'), vedas: prep(v, 'vedas'), science: prep(sc, 'science'), eng: prep(en, 'eng'), sci: prep(sx, 'sci')}; ALL.all = [...ALL.whisker, ...ALL.vedas, ...ALL.science, ...ALL.eng, ...ALL.sci]; window.WOTW_EPS = ALL.all;
  for (const k in ALL) $('series').querySelector(`[value=${k}]`).textContent += ` (${ALL[k].length})`;
  try { const k = localStorage.getItem('wotw.admin.series'); if (ALL[k]) SER = k; } catch(e){}
  $('series').value = SER; EPS = ALL[SER]; bulkLabel();
@@ -888,8 +888,8 @@ async function open(){
  $('login').hidden = true; $('panel').hidden = false; $('bar').hidden = false; $('atabs').hidden = false; msg(''); render();
  window.WOTW_OFFERS && window.WOTW_OFFERS.ready(KEY);
 }
-let FILTER = 'all'; const OPEN = {all: new Set(['whisker:1']), whisker: new Set(['whisker:1']), vedas: new Set(['vedas:1']), science: new Set(['science:1']), eng: new Set(['eng:1'])};
-const SNAME = {whisker: 'Whisker', vedas: 'Vedas', science: 'Superstitions', eng: 'English'};
+let FILTER = 'all'; const OPEN = {all: new Set(['whisker:1']), whisker: new Set(['whisker:1']), vedas: new Set(['vedas:1']), science: new Set(['science:1']), eng: new Set(['eng:1']), sci: new Set(['sci:1'])};
+const SNAME = {whisker: 'Whisker', vedas: 'Vedas', science: 'Superstitions', eng: 'English', sci: 'Science'};
 function bulkLabel(){ $('allFree').textContent = SER === 'all' ? 'Make everything free' : 'Make this series free'; delete $('allFree').dataset.armed; $('allPaid').textContent = SER === 'all' ? 'Make everything paid' : 'Make this series paid'; delete $('allPaid').dataset.armed; }
 const isLocked = e => !!((flags[e.id] || {}).video || (flags[e.id] || {}).audio);
 function render(){

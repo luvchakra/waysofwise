@@ -31,11 +31,6 @@
       ],
       "destination": "/handoff?to=/:path",
       "permanent": false
-    },
-    {
-      "source": "/science",
-      "destination": "/superstitions",
-      "permanent": false
     }
   ],
   "rewrites": [
@@ -50,7 +45,7 @@
   ],
   "functions": {
     "api/e.js": {
-      "includeFiles": "{config.js,episodes.json,science.json,vedas.json,eng.json}"
+      "includeFiles": "{config.js,episodes.json,science.json,vedas.json,eng.json,sci.json}"
     },
     "api/dub.js": {
       "includeFiles": "dubs/*.json",
