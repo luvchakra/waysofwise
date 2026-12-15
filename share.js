@@ -8,7 +8,9 @@
    })
 */
 (function(){
-  const SITE = 'https://waysofwise.com/', NAME = 'The Ways of the Wise';
+  /* the ?v= tag makes WhatsApp and others build a fresh preview: they cache the card per exact link, and we can't clear
+     their caches. Bump it (and index.html's url) whenever img/og-brief.jpg changes. */
+  const SITE = 'https://waysofwise.com/?v=2', NAME = 'The Ways of the Wise';
   const mmss = s => { s = Math.floor(s || 0); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 
   /* the one message: written the way a parent would actually say it to a friend */
