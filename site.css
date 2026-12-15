@@ -83,6 +83,7 @@ img{display:block}
 .ep .pb{position:absolute;z-index:1;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.3)}
 .ep .pb i{display:block;height:100%;background:var(--red)}
 .ep b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:7px;font:600 14px/1.3 Inter,sans-serif}
+.ep .tag{display:block;font:600 12px/1.3 Inter,sans-serif;font-style:normal;color:var(--acc);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ep small{display:block;color:var(--mute);font-size:12.5px;line-height:1.35;margin-top:2px}
 .ep:hover .th img{transform:scale(1.03)}
 .ep .th img{transition:transform .25s}

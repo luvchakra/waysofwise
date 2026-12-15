@@ -25,7 +25,7 @@
 <script>if (!window.WOTW_GATE.in) document.documentElement.classList.add('out');</script>
 <script src="auth.js?v=20261215a"></script>
 <script src="progress.js?v=20261215a"></script>
-<script src="browse.js?v=20261215a"></script>
+<script src="browse.js?v=20261215b"></script>
 <script src="freenote.js?v=20261215b" defer></script>
 <style>
 /* Home, for children and families: a friendly hello, three big character tiles, a bright "keep watching" card,
@@ -354,7 +354,7 @@ const draw = lists => {
  const rec = P ? P.recent(20).filter(x => all[x.id] && !x.c && x.p > 5) : [];
  if (rec.length){
   $('s-cont').hidden = rec.length < 2;
-  $('cont').innerHTML = rec.slice(1).map(x => { const e = all[x.id]; return B.card(e, `${B.SERIES[e.series].short} · ${B.mmss(x.p)}${x.d ? ' of ' + B.mmss(x.d) : ''}`); }).join('');
+  $('cont').innerHTML = rec.slice(1).map(x => { const e = all[x.id]; return B.card(e, `${B.mmss(x.p)}${x.d ? ' of ' + B.mmss(x.d) : ''}`, {tag: B.tag(e)}); }).join('');
   const x = rec[0], e = all[x.id], f = $('feat');
   f.href = e.url; f.querySelector('.bg').src = $('fi').src = e.poster;
   $('fk').textContent = 'Keep watching'; $('ft').textContent = e.title;
