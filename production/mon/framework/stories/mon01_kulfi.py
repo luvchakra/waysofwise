@@ -167,8 +167,9 @@ EP.shot('paheli', lines=['i2'], pre=0.5, post=1.2, set='fridge', music='calm', f
         pk=lambda tl, d: smooth((tl - 0.3) / max(T('i2', end=True) - 0.3, 0.1)),
         cam=move((560, 1000, 1.05), (560, 1060, 1.12)), sfx=[(0.5, 'chalk'), (2.6, 'chalk'), (4.8, 'chalk')],
         actors=[ira(at=(890, 1880), arms='write', hold='marker', expr='curious', look=(-0.8, -0.5), turn=-0.3)])
-EP.shot('title', dur=6.4, music='intro', set='fridge', pk=1.0, cam=move((540, 1020, 1.0), (540, 1100, 1.05)),
-        actors=[ira(at=(890, 1880), hold='diary', expr='thinking', look=(-0.6, -0.4), turn=-0.3, arms='chin')])
+EP.shot('title', dur=6.4, music='intro', set='room', cam=move((540, 1060, 1.0), (520, 1120, 1.06)),
+        actors=[ira(at=(200, 1880), hold='diary', expr='thinking', look=(0.6, -0.6), turn=0.3, arms='chin'),
+                monty(at=(560, 1880), expr='curious', look=(-0.6, -0.7), turn=-0.2)])
 
 # ================================================================ 3. sikka uchhalo: the children's room
 R = dict(set='room')
@@ -249,7 +250,7 @@ EP.shot('history', lines=['c8', 'c9'], pre=0.3, post=0.5, **G, mode='history',
         sfx=[(lambda: F('c8', 0.45), 'ting'), (lambda: F('c8', 0.86), 'ting'), (at('c9'), 'ding')],
         actors=[g_chav(arms=lambda tl, d: 'up' if tl > T('c9') else 'present', smile=0.8,
                        spin=lambda tl, d: smooth(min(1, max(0, (tl - T('c9')) / 0.8))) * 2)])
-EP.shot('sayyes', lines=['m9', 'c10'], pre=0.2, post=0.4, **R, cam=move((470, 1180, 1.25), ON_SHELF, None, None),
+EP.shot('sayyes', lines=['m9', 'c10'], pre=0.2, post=0.4, **R, cam=move((470, 1300, 1.1), (460, 1180, 1.3)),
         sfx=[(at('c10'), 'ting')],
         actors=[chavanni(arms=pick('c10', 'hips', 'up'), smile=pick('c10', 0.7, 1.0), wave=0.3),
                 monty(at=MON_R, arms=pick('m9', 'down', 'chin', 0.1), expr=pick('c10', 'thinking', 'joy'),
@@ -263,29 +264,34 @@ EP.shot('leaf', lines=['d2'], pre=0.3, post=0.9, **R, cam=move(DHEERU_CAM, (850,
 
 # ================================================================ 4. the twist
 MON_T = (520, 1880)
-COIN_UP = (680, 1345)       # Chavanni held up high in Monty's hand
+COIN_UP = (722, 1330)       # Chavanni held up high in Monty's hand
+
+
+def held(**kw):
+    kw.setdefault('look', (-0.6, 0.4))
+    return Actor('chavanni', 'float', at=COIN_UP, scale=0.55, bob=0.3, **kw)
+
+
 EP.shot('realmoney', lines=['m10'], pre=1.0, post=0.3, **H, music='playful', fade=True, cam=move(WIDE, (680, 1320, 1.15)),
         sfx=[(0.2, 'footsteps')],
         actors=[kulfi(arms='hips', expr='curious'),
                 Actor('monty', 'walk', at=(-120, 1880), to=MON_T, move=(0.0, 1.0), scale=1.12, arms='coin_up',
                       expr='proud', look=(0.6, -0.4), turn=0.3),
-                Actor('chavanni', 'float', at=(-120 + 160, 1345), to=COIN_UP, move=(0.0, 1.0), scale=0.5, bob=0.3,
+                Actor('chavanni', 'float', at=(-120 + 202, 1330), to=COIN_UP, move=(0.0, 1.0), scale=0.55, bob=0.3,
                       arms='hips', smile=0.6, look=(0.7, 0.2))])
 EP.shot('stopped', lines=['k4'], pre=0.2, post=0.4, **H, music='tension', cam=move((860, 1330, 1.45), (880, 1320, 1.55)),
-        actors=[Actor('chavanni', 'float', at=COIN_UP, scale=0.5, arms='cover', frown=0.4, look=(0.7, 0)),
-                kulfi(arms=pick('k4', 'shrug', 'shrug'), expr='curious', look=(-0.8, 0.0))])
+        actors=[kulfi(arms='shrug', expr='curious', look=(-0.8, 0.0)),
+                monty(at=MON_T, arms='coin_up', expr='proud', look=(0.7, -0.4), turn=0.3),
+                held(arms='cover', frown=0.4, look=(0.7, 0))])
 EP.shot('rhino', lines=['m11'], pre=0.2, post=0.3, **H, cam=move((600, 1380, 1.3), (620, 1360, 1.38)),
-        actors=[Actor('chavanni', 'float', at=COIN_UP, scale=0.5, spin=lambda tl, d: 0.5 if F('m11', 0.7) < tl < F('m11', 0.98) else 0.0,
-                      arms='down', look=(-0.6, 0.4)),
-                monty(at=MON_T, arms='coin_up', expr='worried', look=(0.7, -0.4), turn=0.3)])
+        actors=[monty(at=MON_T, arms='coin_up', expr='worried', look=(0.7, -0.4), turn=0.3),
+                held(spin=lambda tl, d: 0.5 if F('m11', 0.7) < tl < F('m11', 0.98) else 0.0, arms='down')])
 EP.shot('agree', lines=['c11'], pre=0.3, post=0.5, **H, music='sad', cam=move((660, 1380, 1.8), (680, 1360, 2.0)),
-        actors=[Actor('chavanni', 'float', at=COIN_UP, scale=0.5, arms=lambda tl, d: 'present' if tl < F('c11', 0.6) else 'chin',
-                      smile=0.5, look=(-0.7, 0.5)),
-                monty(at=MON_T, arms='coin_up', expr='worried', look=(0.6, -0.6), turn=0.3)])
+        actors=[monty(at=MON_T, arms='coin_up', expr='worried', look=(0.6, -0.6), turn=0.3),
+                held(arms=lambda tl, d: 'present' if tl < F('c11', 0.6) else 'chin', smile=0.5, look=(-0.7, 0.5))])
 EP.shot('button', lines=['m12', 'c12'], pre=0.2, post=0.4, **H, cam=move((600, 1380, 1.35), (640, 1360, 1.4)),
-        actors=[Actor('chavanni', 'float', at=COIN_UP, scale=0.5, arms=pick('c12', 'down', 'hips'),
-                      frown=pick('c12', 0.0, 0.3), brows=pick('c12', 0.0, -0.7), look=(-0.6, 0.5)),
-                monty(at=MON_T, arms='coin_up', expr='worried', look=(0.7, -0.5), turn=0.3)])
+        actors=[monty(at=MON_T, arms='coin_up', expr='worried', look=(0.7, -0.5), turn=0.3),
+                held(arms=pick('c12', 'down', 'hips'), frown=pick('c12', 0.0, 0.3), brows=pick('c12', 0.0, -0.7))])
 EP.shot('mumma', dur=4.2, **H, music='playful', cam=move((660, 1320, 1.12), (720, 1300, 1.16)),
         sfx=[(0.1, 'footsteps'), (2.7, 'bell')], bell=lambda tl, d: 1.0 if 2.6 < tl < 3.4 else 0.0,
         actors=[kulfi(arms=lambda tl, d: 'down' if tl < 2.3 else 'offer', expr='happy', flip_arms=True),

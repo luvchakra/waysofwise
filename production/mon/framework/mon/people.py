@@ -246,23 +246,28 @@ def person(ctx, P, x, y, s, t=0.0, eye_open=1.0, mouth=0.0, look=(0, 0), expr='n
 
 def _cape(ctx, P, x, sh_y, hip_y, swp, s, lw, t):
     fl = math.sin(t * 3.1) * 14 * s
-    bot = hip_y + 120 * s
-    ctx.move_to(x - swp * 0.7, sh_y - 4 * s)
-    ctx.line_to(x + swp * 0.7, sh_y - 4 * s)
-    ctx.curve_to(x + swp * 1.3, sh_y + 80 * s, x + swp * 1.5 + fl, bot - 60 * s, x + swp * 1.55 + fl, bot)
-    ctx.curve_to(x + swp * 0.5, bot + 18 * s + fl * 0.5, x - swp * 0.5, bot + 18 * s - fl * 0.5, x - swp * 1.55 - fl, bot)
-    ctx.curve_to(x - swp * 1.5 - fl, bot - 60 * s, x - swp * 1.3, sh_y + 80 * s, x - swp * 0.7, sh_y - 4 * s)
-    ctx.close_path()
+    bot = hip_y + 90 * s
+
+    def path():
+        ctx.move_to(x - swp * 0.7, sh_y - 4 * s)
+        ctx.line_to(x + swp * 0.7, sh_y - 4 * s)
+        ctx.curve_to(x + swp * 1.3, sh_y + 80 * s, x + swp * 1.5 + fl, bot - 60 * s, x + swp * 1.55 + fl, bot)
+        ctx.curve_to(x + swp * 0.5, bot + 18 * s + fl * 0.5, x - swp * 0.5, bot + 18 * s - fl * 0.5, x - swp * 1.55 - fl, bot)
+        ctx.curve_to(x - swp * 1.5 - fl, bot - 60 * s, x - swp * 1.3, sh_y + 80 * s, x - swp * 0.7, sh_y - 4 * s)
+        ctx.close_path()
     ctx.save()
-    ctx.clip_preserve()
+    path()
+    ctx.clip()
+    path()
     setc(ctx, P['cape'])
-    ctx.fill_preserve()
+    ctx.fill()
     setc(ctx, P.get('cape2', '#ffffff'))   # towel stripes
-    for k in (0.62, 0.72):
+    for k in (0.62, 0.74):
         yy = sh_y + (bot - sh_y) * k
         ctx.rectangle(x - swp * 2, yy, swp * 4, 9 * s)
-        ctx.fill()
+    ctx.fill()
     ctx.restore()
+    path()
     setc(ctx, LINE)
     ctx.set_line_width(lw)
     ctx.stroke()
