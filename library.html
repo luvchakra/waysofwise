@@ -41,6 +41,9 @@ h3{font:600 14px Inter,sans-serif;color:var(--mute);margin:18px 0 10px;text-tran
 .x{position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(20,10,18,.75);color:#fff;cursor:pointer;font-size:15px;line-height:1}
 .x:focus-visible{outline:3px solid #fff}
 .empty{color:var(--mute);font-size:15px}
+.ecard{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:16px;padding:14px 16px;margin:0;max-width:720px;color:var(--mute);font-size:15px;line-height:1.45}
+.ecard i{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(20,10,18,.55);color:var(--ink);border:1.5px solid rgba(242,154,46,.55)}
+.ecard b{color:var(--ink)}
 .note{color:var(--mute);font-size:13.5px;margin:-4px 0 12px;max-width:720px}
 .th .st{position:absolute;left:6px;top:8px;color:#fff;font-weight:700;background:rgba(47,107,69,.92);font-size:12px;padding:1px 7px;border-radius:5px}.th .st.w{background:rgba(160,90,20,.92)}
 .plist{display:grid;gap:10px}.plist div{background:var(--card);border-radius:12px;padding:12px 14px}
@@ -154,6 +157,7 @@ async function paintOff(){
  $('offn').textContent = `${st.used} of ${st.max} in use` + (st.elsewhere ? '' : ' on this device');
  $('offo').hidden = !st.elsewhere;
  $('offo').innerHTML = st.elsewhere ? `${st.elsewhere} of them ${st.elsewhere === 1 ? 'is' : 'are'} kept on your other phones or computers. Lost one, or reset it? <button class="btn ghost" id="offfree" type="button" style="font-size:13px;padding:5px 12px">Free those places</button>` : '';
+ $('off').className = L.length ? 'row' : '';   // empty: the note is one wide card, not a narrow slot in the sideways row
  $('off').innerHTML = L.length ? L.map(m => {
   // progress = pieces saved of pieces in the episode (mp4 pieces or HLS pieces: both counted in m.parts)
   // going: saving from this page (RES), or the browser carries on in the background (m.bgLive, progress in BGP)
@@ -162,7 +166,7 @@ async function paintOff(){
    : `<span class="st w">${going ? `Saving ${Math.round(now * 100)}%` : `Paused at ${pct}%`}</span>`;
   const sub = (m.lang && m.lang !== 'en' ? 'हिंदी · ' : '') + (m.ready ? mb(m.size) : m.bgLive ? 'saving in the background: you can close the app' : going ? 'saving… keep this page open' : 'not finished: tap to finish saving (cleared after 2 hours)');
   return `<div class="card"><a href="${esc(m.page || '#')}"${m.ready ? '' : ` data-offgo="${esc(m.k)}"`}><span class="th"><img src="/${esc(String(m.poster || '').replace(/^\//, ''))}" alt="" loading="lazy">${st}<em>${esc(m.len || '')}</em></span><b>${esc(m.title)}</b><small>${esc(sub)}</small></a><button class="x" data-offrm="${esc(m.id)}" data-lang="${esc(m.lang)}" aria-label="Remove ${esc(m.title)} from offline">&#10005;</button></div>`;
- }).join('') : '<p class="empty">Nothing saved yet. Open an episode and tap <b>Watch offline</b> on the right.</p>';
+ }).join('') : '<p class="ecard"><i aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11.5l3 3 3-3"/></svg></i><span><b>Nothing saved yet.</b> Open an episode and tap <b>Watch offline</b>, this button on the right side of the player.</span></p>';
 }
 if (OFF) OFF.onChange(paintOff);
 /* progress of a save the browser carries on in the background (started on an episode page, or before the app was closed) */
