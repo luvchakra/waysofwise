@@ -4,7 +4,8 @@
   "main",
   "par",
   "se",
-  "ka"
+  "ka",
+  "ab"
  ],
  "words": {
   "_english": "The Ways of English (Shabdpur)",
@@ -352,6 +353,83 @@
   "india": {
    "hi": "इंडिया",
    "say": "IN-dyaa (no r at the end)"
+  },
+  "_money": "The Ways of Money (Kamal Vihar)",
+  "chavanni": {
+   "hi": "चवन्नी",
+   "say": "chuh-VUN-nee: short first a, doubled n, long ee"
+  },
+  "ira": {
+   "hi": "इरा",
+   "say": "EE-raa: long ee, tapped r (not 'eye-ra')",
+   "edge": "Eeraa"
+  },
+  "monty": {
+   "hi": "मोंटी",
+   "say": "MON-tee: hard t"
+  },
+  "dheeru": {
+   "hi": "धीरू",
+   "say": "DHEE-roo: breathy dh, long ee, long oo",
+   "edge": "Dheeroo"
+  },
+  "mumma": {
+   "hi": "मम्मा",
+   "say": "MUM-maa: u as in 'cup', doubled m, long aa",
+   "edge": "Mummaa"
+  },
+  "gullak": {
+   "hi": "गुल्लक",
+   "say": "GUL-luk: u as in 'put', doubled l",
+   "edge": "Gulluck"
+  },
+  "kulfi": {
+   "hi": "कुल्फ़ी",
+   "say": "KUL-fee: u as in 'put', long ee",
+   "edge": "Kulfee"
+  },
+  "gopal": {
+   "hi": "गोपाल",
+   "say": "go-PAAL: o as in 'go', long aa",
+   "edge": "Gopaal"
+  },
+  "abhi": {
+   "hi": "अभी",
+   "say": "uh-BHEE: breathy bh, long ee",
+   "edge": "Ubhee"
+  },
+  "paise": {
+   "hi": "पैसे",
+   "say": "PAI-say: ai as in 'pie'",
+   "edge": "Paisay"
+  },
+  "ab": {
+   "hi": "अब",
+   "say": "ub, only next to other Hindi words"
+  },
+  "chalti": {
+   "hi": "चलती",
+   "say": "CHUL-tee: soft (dental) t"
+  },
+  "jaanti": {
+   "hi": "जानती",
+   "say": "JAAN-tee: long aa, soft (dental) t"
+  },
+  "hoon": {
+   "hi": "हूँ",
+   "say": "hoon: long oo, nasal"
+  },
+  "sikka": {
+   "hi": "सिक्का",
+   "say": "SIK-kaa: doubled k, long aa"
+  },
+  "uchhalo": {
+   "hi": "उछालो",
+   "say": "u-CHHAA-lo: breathy chh, long aa"
+  },
+  "sabziwala": {
+   "hi": "सब्ज़ीवाला",
+   "say": "SUB-zee-waa-laa"
   }
  }
 }

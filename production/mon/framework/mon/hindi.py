@@ -193,15 +193,16 @@ EDGE.update({
 })
 
 
-# The Ways of Money (2026-12-15): names and words of Kamal Vihar
-WORDS.update({
-    'chavanni': 'चवन्नी', 'ira': 'इरा', 'monty': 'मोंटी', 'dheeru': 'धीरू', 'mumma': 'मम्मा', 'nani': 'नानी',
-    'gullak': 'गुल्लक', 'kulfi': 'कुल्फ़ी', 'gopal': 'गोपाल', 'haat': 'हाट', 'abhi': 'अभी', 'mujhe': 'मुझे',
-    'chahiye': 'चाहिए', 'ab': 'अब', 'main': 'मैं', 'chalti': 'चलती', 'par': 'पर', 'jaanti': 'जानती', 'hoon': 'हूँ',
-    'sikka': 'सिक्का', 'uchhalo': 'उछालो', 'sabziwala': 'सब्ज़ीवाला', 'paise': 'पैसे', 'paheli': 'पहेली',
-})
-EDGE.update({
-    'chavanni': 'Chuh-vun-nee', 'ira': 'Ee-raa', 'monty': 'Mon-tee', 'dheeru': 'Dhee-roo', 'mumma': 'Mum-maa',
-    'nani': 'Naa-nee', 'gullak': 'gul-luck', 'kulfi': 'kul-fee', 'gopal': 'Go-paal', 'haat': 'haat', 'abhi': 'Uh-bhee',
-    'mujhe': 'Moo-jhay', 'chahiye': 'chaa-hee-yay', 'bhaiya': 'Bhai-yaa', 'beta': 'bay-taa', 'wah': 'Waah',
-})
+# The shared list of Hindi names and words for every series (production/hindi/lexicon.json, 2026-12-15).
+# It adds its words to the lists above, wins where both have a word, and makes has_hindi, phonemes and
+# edge_text know which voice speaks. Add new names there, not here.
+def _load_shared():
+    import importlib.util, os
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'hindi', 'names.py')
+    spec = importlib.util.spec_from_file_location('hindi_names', p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    m.install(globals())
+
+
+_load_shared()
