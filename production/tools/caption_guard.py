@@ -6,7 +6,8 @@ each line is split into caption pages the way the engine draws them, each page i
 and the check fails if a page needs more than rules.max_lines lines, goes below rules.min_font_px, or its box
 (backing plate included) leaves text_area / tall_phone. A caption that spills below text_area.y1 lands in the
 bottom band where Reels/Shorts and our own web player put the title and description (the bug this guards against:
-English S1E1, a 7-line caption over the player's episode title, 2026-12-15).
+English S1E1, a 7-line caption over the player's episode title, 2026-12-15). Captions end at text_area.captions_y1
+(62%), above the player's season line, title and nugget; production/tools/player_guard.js checks that side.
 
 Usage:  python3 production/tools/caption_guard.py            # every framework, every story
         python3 production/tools/caption_guard.py eng sci    # some frameworks
@@ -90,14 +91,6 @@ def main(argv):
             print(f'FAIL: {rel} has a safezone.py but is not in caption_guard.FRAMEWORKS')
             return 1
     fails = 0
-    # the web player keeps its title block in the bottom band that captions never use (season.html META_BAND)
-    import re
-    spec = json.load(open(os.path.join(PROD, 'safe-zones.json')))
-    want = round(1 - spec['text_area']['y1'], 4)
-    m = re.search(r'const META_BAND = ([0-9.]+);', open(os.path.join(PROD, '..', 'season.html'), encoding='utf-8').read())
-    if not m or abs(float(m.group(1)) - want) > 1e-6:
-        print(f'FAIL season.html META_BAND is {m and m.group(1)}, safe-zones.json leaves {want} below the captions')
-        fails += 1
     for n in names:
         rel, pkg = FRAMEWORKS[n]
         root = os.path.join(PROD, rel)

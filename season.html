@@ -38,12 +38,6 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
 .meta small{display:block;color:var(--acc);font-weight:600;font-size:13px}
 .meta h2{font:400 clamp(24px,3.4vh,32px)/1.1 'Yatra One',serif;margin:4px 0 6px;text-wrap:balance}
 .meta p{margin:0;font:700 17px/1.3 Kalam,cursive;color:#ffe6c0}
-/* once an episode has started, the title block must stay in the bottom band of the picture that captions never use
-   (production/safe-zones.json: captions end at text_area.y1 = 78%, so the lowest 22% is ours). fitMeta() steps down:
-   m1 drops the nugget, m2 keeps the title to one line, m3 drops the season line and chips, m4 hides the block. */
-.meta.m1 p,.meta.m3 small,.meta.m3 .lockc,.meta.m3 .lgchip{display:none}
-.meta.m2 h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:0}
-.meta.m4{visibility:hidden}
 /* languages: rail button + chooser, and dubbed captions drawn on a frosted band over the burned-in English ones */
 .lgb b{font:700 15px/1 Inter,system-ui,sans-serif;letter-spacing:-.5px}.lgb[aria-pressed=true]{background:var(--acc);color:#2b1a1e}
 .lgm{position:absolute;z-index:4;right:66px;bottom:calc(68px + env(safe-area-inset-bottom));min-width:190px;padding:8px;border-radius:14px;background:rgba(28,16,26,.94);box-shadow:0 8px 30px rgba(0,0,0,.5);backdrop-filter:blur(8px)}
@@ -411,18 +405,6 @@ document.querySelector('header.top h1').textContent = SHOW;
 document.getElementById('bk').href = '/' + (NUM ? 'numbers' : COMP ? 'computers' : ENG ? 'english' : SCI ? 'science' : SCIENCE ? 'superstitions' : VEDAS ? 'vedas' : 'whisker') + '#s' + HERE;
 const PER = 12, seasonOf = e => VEDAS ? (e.season || 1) : Math.ceil(e.n / PER), epIn = e => VEDAS ? e.n : e.n - (seasonOf(e) - 1) * PER;
 let ALL = [], EPS = [], SEASON = HERE, io = null, cur = -1, muted = false, unlocked = false, tt;
-// META_BAND: the bottom share of the video picture where no caption is ever drawn (1 - text_area.y1 in
-// production/safe-zones.json; production/tools/caption_guard.py fails if the two disagree)
-const META_BAND = 0.22;
-function fitMeta(st){
- const m = st && st.querySelector('.meta'); if (!m) return;
- m.classList.remove('m1', 'm2', 'm3', 'm4');
- if (!st.classList.contains('started')) return;   // before play the poster has no captions: show the whole block
- const W = st.clientWidth, H = st.clientHeight; if (!W || !H) return;
- const vh = Math.min(H, W * 16 / 9), lim = (H - vh) / 2 + vh * (1 - META_BAND);   // the 9:16 picture is contained, centred
- for (const c of ['m1', 'm2', 'm3', 'm4']){ if (m.offsetTop >= lim - 1) return; m.classList.add(c); }
-}
-addEventListener('resize', () => feed.querySelectorAll('.stage.started').forEach(fitMeta));
 const toast = t => { document.getElementById('hint').style.opacity = 0; toastEl.textContent = t; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('on'), 3200); };
 
 function slideHTML(e, k){
@@ -518,7 +500,7 @@ function openSeason(x, id){
 function slide(k){ return feed.querySelector(`.slide[data-i="${k}"]`); }
 function activate(k, opt = {}){
  if (k === cur && !opt.force) return;
- if (cur >= 0){ const old = slide(cur); const m = old && old.querySelector('video,audio'); if (m){ if (PROG && m.currentTime > 0 && EPS[cur]) PROG.tick(EPS[cur], m.currentTime, m.duration); m.pause(); dropHls(m); m.remove(); } old && old.querySelectorAll('.nudge,.nextin,.tf').forEach(n => n.remove()); netHide(); clearInterval(nextT); old && old.querySelector('.stage').classList.remove('playing', 'aonly', 'started'); old && fitMeta(old.querySelector('.stage')); }
+ if (cur >= 0){ const old = slide(cur); const m = old && old.querySelector('video,audio'); if (m){ if (PROG && m.currentTime > 0 && EPS[cur]) PROG.tick(EPS[cur], m.currentTime, m.duration); m.pause(); dropHls(m); m.remove(); } old && old.querySelectorAll('.nudge,.nextin,.tf').forEach(n => n.remove()); netHide(); clearInterval(nextT); old && old.querySelector('.stage').classList.remove('playing', 'aonly'); }
  cur = k;
  grid.querySelectorAll('button[data-id]').forEach(b => b.setAttribute('aria-current', b.dataset.id === EPS[k].id ? 'true' : 'false'));
  try { history.replaceState(null, '', CLEAN + '#' + EPS[k].id); } catch(e){}
@@ -599,7 +581,7 @@ function activate(k, opt = {}){
  if (EPS[k + 1]) (useAudio ? videoUrl(EPS[k + 1], 'audio', langOf(EPS[k + 1])) : streamOf(EPS[k + 1], langOf(EPS[k + 1]))).catch(() => {});
  if (!useAudio && !NATIVE_HLS) hlsLib().catch(() => {});
  v.ontimeupdate = () => { paint(st, v); capAt(st, v.currentTime); posState(v); if (PROG && v.currentTime > 0) PROG.tick(e, v.currentTime, v.duration); };
- v.onplay = () => { st.querySelectorAll('.nudge,.nextin').forEach(n => n.remove()); if (NET && NET.k === k && !offNow()) netHide(); clearInterval(nextT); if (PROG && !counted){ counted = true; PROG.played(e, {l: lang, a: useAudio}); } userPaused = false; ppIcon(st, true); st.classList.add('playing', 'started'); fitMeta(st); document.body.classList.add('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'playing'; };
+ v.onplay = () => { st.querySelectorAll('.nudge,.nextin').forEach(n => n.remove()); if (NET && NET.k === k && !offNow()) netHide(); clearInterval(nextT); if (PROG && !counted){ counted = true; PROG.played(e, {l: lang, a: useAudio}); } userPaused = false; ppIcon(st, true); st.classList.add('playing'); document.body.classList.add('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'playing'; };
  v.onpause = () => { if (PROG && !v.ended){ PROG.tick(e, v.currentTime, v.duration); PROG.flush(); } ppIcon(st, false); st.classList.remove('playing'); document.body.classList.remove('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'paused'; };
  v.onended = () => {
   if (PROG) PROG.done(e, v.duration);
@@ -729,7 +711,6 @@ function setLang(l, e){
   const x = EPS[+s.dataset.i]; if (!x) return;
   s.querySelector('.meta h2').textContent = tr(x, 'title'); s.querySelector('.meta p').textContent = tr(x, 'nugget');
   const c = s.querySelector('.lgchip'); if (c) c.innerHTML = chipText(x);
-  fitMeta(s.querySelector('.stage'));
   const b = s.querySelector('.lgb'); if (b){ const on = langOf(x) !== 'en'; b.setAttribute('aria-pressed', on); b.querySelector('b').textContent = on ? 'A' : 'अ'; b.querySelector('span').textContent = 'Language: ' + (LANGS[langOf(x)] || langOf(x)); }
  });
  unlocked = true; reopen();

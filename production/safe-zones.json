@@ -1,5 +1,5 @@
 {
-  "_doc": "Shared caption/text safe zones for every series (Whisker, Vedas, Science). Coordinates are fractions of a 1080x1920 (9:16) frame. Every renderer and every caption/overlay tool must read this file; see production/CAPTIONS.md.",
+  "_doc": "Shared caption/text safe zones for every series (Whisker, Vedas, Superstitions, English, Science, Numbers, Computers). Coordinates are fractions of a 1080x1920 (9:16) frame. Every renderer and every caption/overlay tool must read this file; see production/CAPTIONS.md.",
   "frame": {
     "w": 1080,
     "h": 1920
@@ -13,33 +13,35 @@
     "right": 0.13
   },
   "text_area": {
-    "_doc": "Where captions, titles and cards may be drawn: inside the Reels safe area. bottom_soft: keep the lowest caption line above it unless no other slot is free.",
+    "_doc": "Where captions, titles and cards may be drawn: inside the Reels safe area. bottom_soft: keep the lowest caption line above it unless no other slot is free. captions_y1: voiceover captions end here, higher than y1, because our web player draws the season line, episode title and nugget over the bottom of the picture (production/tools/player_guard.js measures it; Kunal 2026-12-15: captions must never overlap that text). Cards and the Full text block may still use down to y1. captions_x1: words (captions and cards) end here on the right, clear of the web player's button rail on phones down to 320 px wide.",
     "x0": 0.06,
     "x1": 0.87,
     "y0": 0.14,
     "y1": 0.78,
-    "y1_soft": 0.65
+    "y1_soft": 0.65,
+    "captions_y1": 0.58,
+    "captions_x1": 0.8
   },
   "caption_slots": [
     {
       "name": "top",
       "y0": 0.14,
-      "y1": 0.27
+      "y1": 0.25
     },
     {
       "name": "upper_mid",
-      "y0": 0.27,
-      "y1": 0.4
+      "y0": 0.25,
+      "y1": 0.36
     },
     {
       "name": "lower_mid",
-      "y0": 0.52,
-      "y1": 0.65
+      "y0": 0.36,
+      "y1": 0.47
     },
     {
       "name": "low",
-      "y0": 0.65,
-      "y1": 0.78
+      "y0": 0.47,
+      "y1": 0.58
     }
   ],
   "rules": {
@@ -64,5 +66,9 @@
     "_doc": "A 9:16 video filling a tall phone (19.5:9 to 21:9) loses about 12% on each side. Words (captions, titles, cards) stay inside x0..x1 so nothing is cut off.",
     "x0": 0.148,
     "x1": 0.852
+  },
+  "web_player": {
+    "_doc": "season.html shows the season line, title and nugget bottom-left over the picture while an episode plays. On every reference screen in player_guard.js that block starts below captions_y1.",
+    "captions_clear_of_title": true
   }
 }

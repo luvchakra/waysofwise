@@ -28,7 +28,7 @@ TAG = re.compile(r'\[(\w+)\]')
 
 SAFE = json.load(open(os.path.join(ROOT, '..', '..', 'safe-zones.json')))
 SLOTS = {s['name']: (s['y0'] * H, s['y1'] * H) for s in SAFE['caption_slots']}
-TX0, TX1 = SAFE['tall_phone']['x0'] * W, SAFE['tall_phone']['x1'] * W     # words stay inside these
+TX0, TX1 = SAFE['tall_phone']['x0'] * W, min(SAFE['tall_phone']['x1'], SAFE['text_area'].get('captions_x1', 1)) * W   # words stay inside these (right: clear of the player's rail)
 
 COLORS = {'kabir': (255, 196, 120), 'chutki': (255, 170, 205), 'mausa': (235, 235, 210), 'pixel': (140, 235, 255),
           'rafiq': (190, 235, 180)}

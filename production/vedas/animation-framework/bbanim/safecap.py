@@ -23,11 +23,11 @@ def _zones():
             "rules": {"max_lines": 2, "backing_plate": {"opacity": 0.45, "radius_px": 24, "pad_px": [14, 26]}}}
 Z = _zones()
 TA = Z["text_area"]
-X0, X1 = int(TA["x0"] * FW), int(TA["x1"] * FW)          # 43..626
+X0, X1 = int(TA["x0"] * FW), int(min(TA["x1"], TA.get("captions_x1", 1)) * FW)   # right edge clear of the web player's rail
 TEXT_W = X1 - X0
 CX = (X0 + X1) // 2
 SLOTS = [(s["name"], int(s["y0"] * FH), int(s["y1"] * FH)) for s in Z["caption_slots"]]
-TA_Y1 = int(TA["y1"] * FH)
+TA_Y1 = int(TA.get("captions_y1", TA["y1"]) * FH)   # captions end above the web player's title block
 MAX_LINES = int(Z["rules"].get("max_lines", 2))
 PLATE = Z["rules"].get("backing_plate", {})
 PLATE_A = int(255 * float(PLATE.get("opacity", 0.45)))

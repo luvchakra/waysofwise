@@ -9,20 +9,23 @@ Every renderer, caption tool and dub overlay reads `production/safe-zones.json` 
 |---|---|---|
 | Top | 0-14% | No text (Reels header, profile, audio label) |
 | Bottom hard | last 22% | No text (caption, buttons) |
-| Bottom soft | 65-78% | Text only if no higher slot is free |
+| Below captions | 58-78% | No voiceover captions: our web player shows the season line, episode title and nugget here (cards may still use it) |
 | Left | 0-6% | No text |
 | Right rail | last 13% | No text (like / comment / share rail) |
+| Player rail | right of 80% | No captions or card words (our player's buttons on phones down to 320 px wide) |
 
-Captions go in one of four slots inside the text area: `top` 14-27%, `upper_mid` 27-40%, `lower_mid` 52-65%, `low` 65-78%.
+Captions go in one of four slots: `top` 14-25%, `upper_mid` 25-36%, `lower_mid` 36-47%, `low` 47-58%, words within x 14.8-80%.
+Kunal, 2026-12-15: the player's title and the line under it stay as they are; voiceover captions must never overlap
+them or anything else, so captions end at `text_area.captions_y1` (58%), not at 78%.
 
 ## Placement rule
 
 1. Per shot, take the shot's main-content box (characters, faces, diagrams, labels drawn into the art).
-2. Use the first slot, in the order above, whose caption box overlaps that main content by under 5%.
-   If none qualifies, use the slot with the least overlap.
+2. Use the first slot, in the order above (a story's `sub=` slot first), whose caption box overlaps that main content
+   by under 5% and covers no face. If none qualifies, use the slot with the least overlap.
 3. Keep the slot for the whole shot. Max 2 lines, 44-64 px. A line that won't fit in 2 lines is split into
    2-line pages (at sentence ends, then commas, then words), each shown for its share of the words. Never
-   let a caption grow past its slot: below 78% is where Reels/Shorts and our own player draw the title.
+   let a caption grow past its slot.
 4. Draw a translucent backing plate (black 45%, 24 px radius) behind captions.
 5. Title, source and lesson cards: art may fill the frame, words stay in the text area.
 
@@ -40,9 +43,11 @@ text area in any slot. The "Caption guard" workflow runs it on every pull reques
 season.html. Each engine also refuses to draw such a caption at render time (`safezone.assert_inside`). A new series
 framework with a `safezone.py` must be added to `FRAMEWORKS` in the guard, or the guard fails.
 
-The web player (season.html) keeps its title block inside the bottom 22% of the picture once an episode plays
-(`META_BAND`, dropping the nugget, then wrapping, then the season line if needed); the guard fails if `META_BAND` and
-safe-zones.json disagree.
+`production/tools/player_guard.js` (same workflow) builds the player's top bar, title block and button rail from
+season.html's real CSS, fills it with every published episode's title and nugget, and measures it on reference screens
+(Pixel 7, iPhone 14 Pro Max, iPhone 13 mini, Galaxy S8/S9+, iPad Mini, 1280x720, 1920x1080). It fails if the title
+block starts above 58%, the rail starts left of 80% or the top bar reaches below 14% of the picture. Small 16:9 phones
+(iPhone SE) are not covered: there a long title and nugget reach the middle of the picture.
 
 `production/safe_zones.py <video.mp4>` OCRs burned-in text and fails when text enters a no-text zone.
 Run it on every new or re-rendered episode before upload.

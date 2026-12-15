@@ -10,9 +10,9 @@ import numpy as np
 
 W, H = 1080, 1920
 _DEFAULT = {
-    'text_area': {'x0': 0.06, 'x1': 0.87, 'y0': 0.14, 'y1': 0.78},
-    'caption_slots': [{'name': 'top', 'y0': 0.14, 'y1': 0.27}, {'name': 'upper_mid', 'y0': 0.27, 'y1': 0.40},
-                      {'name': 'lower_mid', 'y0': 0.52, 'y1': 0.65}, {'name': 'low', 'y0': 0.65, 'y1': 0.78}],
+    'text_area': {'x0': 0.06, 'x1': 0.87, 'y0': 0.14, 'y1': 0.78, 'captions_y1': 0.58, 'captions_x1': 0.80},
+    'caption_slots': [{'name': 'top', 'y0': 0.14, 'y1': 0.25}, {'name': 'upper_mid', 'y0': 0.25, 'y1': 0.36},
+                      {'name': 'lower_mid', 'y0': 0.36, 'y1': 0.47}, {'name': 'low', 'y0': 0.47, 'y1': 0.58}],
     'rules': {'max_lines': 2, 'min_font_px': 44, 'max_font_px': 64,
               'backing_plate': {'color': '#000000', 'opacity': 0.45, 'radius_px': 24, 'pad_px': [14, 26]}},
 }
@@ -32,8 +32,10 @@ PATH = _find()
 SPEC = json.load(open(PATH, encoding='utf-8')) if PATH else _DEFAULT
 TA = SPEC['text_area']
 SAFE = dict(top=round(TA['y0'] * H), bottom=round(TA['y1'] * H), left=round(TA['x0'] * W), right=round(TA['x1'] * W))
+CAP_BOTTOM = round(TA.get('captions_y1', TA['y1']) * H)   # captions end here: the web player's title block sits below
 _TP = SPEC.get('tall_phone', {'x0': 0.148, 'x1': 0.852})   # 9:16 video filling a 20:9 phone loses ~12% per side
-TEXT_X = dict(left=max(SAFE['left'], round(_TP['x0'] * W)), right=min(SAFE['right'], round(_TP['x1'] * W)))
+TEXT_X = dict(left=max(SAFE['left'], round(_TP['x0'] * W)),
+              right=min(SAFE['right'], round(_TP['x1'] * W), round(TA.get('captions_x1', 1) * W)))   # clear of the player's rail
 SLOTS = [(s['name'], round(s['y0'] * H), round(s['y1'] * H)) for s in SPEC['caption_slots']]
 SLOT = {n: (a, b) for n, a, b in SLOTS}
 RULES = SPEC.get('rules', _DEFAULT['rules'])
@@ -63,11 +65,11 @@ def caption_cx(align, w):
     return (TEXT_X['left'] + TEXT_X['right']) / 2
 
 
-def choose(masks, boxes_for, faces=()):
+def choose(masks, boxes_for, faces=(), prefer=None):
     """masks: HxW bool arrays of the characters on screen; faces: the same for their heads.
-    boxes_for(slot, align) -> (x0, y0, x1, y1) caption box. Tries slots in order, each centred, then pushed left, then
-    right; returns the first (slot, align) covering under 5% of characters and no face. If none is free, the one with
-    the lowest score, where covering a face counts ten times as much as covering a body."""
+    boxes_for(slot, align) -> (x0, y0, x1, y1) caption box. Tries slots in order (a story's preferred slot first), each
+    centred, then pushed left, then right; returns the first (slot, align) covering under 5% of characters and no face.
+    If none is free, the one with the lowest score, where covering a face counts ten times as much as covering a body."""
     def union(ms):
         m = np.zeros((H, W), bool)
         for k in ms:
@@ -75,7 +77,8 @@ def choose(masks, boxes_for, faces=()):
         return m
     m, f = union(masks), union(faces)
     best, scores = None, []
-    for name, _, _ in SLOTS:
+    order = sorted(SLOTS, key=lambda sl: sl[0] != prefer)   # stable: the preferred slot, then the rest in order
+    for name, _, _ in order:
         for al in ALIGNS:
             x0, y0, x1, y1 = [int(round(v)) for v in boxes_for(name, al)]
             x0, y0, x1, y1 = max(0, x0), max(0, y0), min(W, x1), min(H, y1)
@@ -89,14 +92,14 @@ def choose(masks, boxes_for, faces=()):
 
 
 def outside(box, tol=1):
-    """Why a text box (x0, y0, x1, y1), backing plate included, is outside the area words may use, or '' if it is
-    inside. Below text_area.y1 is where Reels/Shorts and our own web player draw the title and description."""
+    """Why a caption box (x0, y0, x1, y1), backing plate included, is outside the area captions may use, or '' if it
+    is inside. Below text_area.captions_y1 is where our web player draws the season line, title and nugget."""
     x0, y0, x1, y1 = box
     why = []
     if y0 < SAFE['top'] - tol:
         why.append(f'top {y0:.0f} < {SAFE["top"]}')
-    if y1 > SAFE['bottom'] + tol:
-        why.append(f'bottom {y1:.0f} > {SAFE["bottom"]} ({y1 / H:.0%} of the height, limit {SAFE["bottom"] / H:.0%})')
+    if y1 > CAP_BOTTOM + tol:
+        why.append(f'bottom {y1:.0f} > {CAP_BOTTOM} ({y1 / H:.0%} of the height, limit {CAP_BOTTOM / H:.0%})')
     if x0 < TEXT_X['left'] - tol:
         why.append(f'left {x0:.0f} < {TEXT_X["left"]}')
     if x1 > TEXT_X['right'] + tol:
