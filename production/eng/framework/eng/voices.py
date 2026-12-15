@@ -89,7 +89,7 @@ VOICES = {
                   eq='highpass=f=110,equalizer=f=3000:t=q:w=1.4:g=1.5,lowpass=f=11000', gain_db=1),
     # Myna Ma'am: crisp, theatrical, fond of rules. UK Sonia, lifted a little (she is a bird).
     'myna': dict(engine='edge', voice='en-GB-SoniaNeural', hz=14, rate=8, speed=1.0, pitch=1.0, formant='preserved',
-                 eq='highpass=f=120,equalizer=f=3200:t=q:w=1.2:g=2,lowpass=f=12000', gain_db=1),
+                 eq='highpass=f=120,equalizer=f=3200:t=q:w=1.2:g=2,lowpass=f=11000', gain_db=1),   # was 12000: see _safe_eq
     # Nanu: the station master grandfather, slow, warm, proud of his whistle. Indian English male, lower and slower.
     'nanu': dict(engine='edge', voice='en-IN-PrabhatNeural', hz=-8, rate=-2, speed=1.0, pitch=1.0, formant='preserved',
                  eq='highpass=f=70,equalizer=f=200:t=q:w=1:g=2,equalizer=f=3000:t=q:w=1.2:g=2', gain_db=1.5),
@@ -283,13 +283,23 @@ def _edge_online(text, v, mood, mp3):
     raise RuntimeError('edge offline')
 
 
+def _safe_eq(eq, sr):
+    """Keep every filter cutoff below the source's Nyquist (sr/2). An ffmpeg lowpass at sr/2 rings as a loud
+    whistle at that frequency: Myna Ma'am's lowpass=f=12000 on 24 kHz edge audio screeched through eng01
+    (Kunal, 2026-12-15). 0.48*sr leaves the usual 11000-11500 cutoffs alone."""
+    if not eq:
+        return eq
+    lim = int(sr * 0.48)
+    return re.sub(r'\b(lowpass|highpass|equalizer)=f=(\d+)', lambda m: f'{m.group(1)}=f={min(int(m.group(2)), lim)}', eq)
+
+
 def _phrase(text, v, mood):
     ms, mp, mg, _ = MOODS[mood]
     if v.get('engine') == 'edge':
         mp3 = _edge_raw(text, v, mood)
         with tempfile.NamedTemporaryFile(suffix='.wav', delete=False) as tf:
             out = tf.name
-        filt = [x for x in (v.get('eq'), LEVEL, 'aresample=44100') if x]
+        filt = [x for x in (_safe_eq(v.get('eq'), 24000), LEVEL, 'aresample=44100') if x]
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', mp3, '-af', ','.join(filt), '-ac', '1', out], check=True)
         b, _ = sf.read(out); os.remove(mp3); os.remove(out)
         return _finish(_intonate(b, 44100, mood, text), mg)
@@ -313,7 +323,7 @@ def _phrase(text, v, mood):
     elif abs(pitch - 1) > 1e-3:
         filt.append(f"rubberband=pitch={pitch}:formant=preserved:{RB}")
     if v.get('eq'):
-        filt.append(v['eq'])
+        filt.append(_safe_eq(v['eq'], 44100 if shifted else sr))
     filt.append(LEVEL)
     filt.append('aresample=44100')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw, '-af', ','.join(filt), '-ac', '1', out], check=True)

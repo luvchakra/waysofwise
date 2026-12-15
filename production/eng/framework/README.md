@@ -12,3 +12,9 @@ Flippy the split-flap arrivals board, the toy train and Shabdpur Junction statio
 Scripts live in the waysofwise-english project files; `stories/engNN.py` turns one into shots.
 `edge_cache/` keeps the voiced lines so a re-render sounds the same.
 Upload: copy the two files to `upload/eng/engNN.mp4` and `upload/clean/eng/engNN.mp4` on a `media/engNN` branch.
+Replacing a live episode: the upload refuses to overwrite, so upload to `upload/rerender/eng/engNN.mp4` and
+`upload/rerender/clean/eng/engNN.mp4`, list the id in `rerender/episodes.txt`, then push a `publish/eng-<anything>`
+branch ("English publish" workflow; it keeps the old files at `orig/`).
+
+Voice filters must stay below half the voice's sample rate (edge voices are 24 kHz, so under 12 kHz). Myna Ma'am's
+`lowpass=f=12000` rang as a loud 12 kHz whistle in the first eng01 (fixed 2026-12-15); `voices._safe_eq` now caps it.
