@@ -1,0 +1,50 @@
+# Swaps fixed English episodes in for the live ones (same steps as "Superstitions publish").
+# For each id in production/eng/framework/rerender/episodes.txt:
+#   1. keeps the current live files once, at orig/eng/<id>.mp4 and orig/clean/eng/<id>.mp4 (never overwritten),
+#   2. copies rerender/eng/<id>.mp4 -> eng/<id>.mp4 and rerender/clean/eng/<id>.mp4 -> clean/eng/<id>.mp4.
+# Put the new files at rerender/... first with the upload-media workflow (a media/ branch). Then push a branch named
+# publish/eng-<anything>. The site plays the new files straight away; "Adaptive streaming" and "Full text videos"
+# re-make their copies on their next run because the mp4s are newer. To undo, copy orig/ back the same way.
+name: English publish
+on:
+  push:
+    branches: ['publish/eng-**']
+permissions: {contents: read}
+concurrency: {group: eng-publish, cancel-in-progress: false}
+env:
+  R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+  AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+  AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+  R2_BUCKET: waysofwise-media-apac
+  AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+  AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Swap in the fixed files
+        run: |
+          set -euo pipefail
+          EP="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+          s3() { aws --endpoint-url "$EP" --region auto "$@"; }
+          has() { s3 s3api head-object --bucket "$R2_BUCKET" --key "$1" >/dev/null 2>&1; }
+          size() { s3 s3api head-object --bucket "$R2_BUCKET" --key "$1" --query ContentLength --output text; }
+          # server-side copy; plain "aws s3 cp" between keys asks for object tags, which R2 doesn't support
+          cpy() { s3 s3api copy-object --bucket "$R2_BUCKET" --copy-source "$R2_BUCKET/$1" --key "$2" --content-type video/mp4 --metadata-directive REPLACE >/dev/null; }
+          ids=$(grep -E '^eng[0-9]{2,3}$' production/eng/framework/rerender/episodes.txt)
+          [ -n "$ids" ] || { echo "::error::no episode ids in production/eng/framework/rerender/episodes.txt"; exit 1; }
+          # check everything first, so a missing file stops the run before anything changes
+          for id in $ids; do for p in eng clean/eng; do
+            has "rerender/$p/$id.mp4" || { echo "::error::rerender/$p/$id.mp4 is missing; upload it first"; exit 1; }
+          done; done
+          n=0
+          for id in $ids; do for p in eng clean/eng; do
+            live="$p/$id.mp4"
+            if has "$live" && ! has "orig/$live"; then cpy "$live" "orig/$live"; echo "Kept old $live at orig/$live"; fi
+            cpy "rerender/$live" "$live"
+            [ "$(size "$live")" = "$(size "rerender/$live")" ] || { echo "::error::$live size mismatch after copy"; exit 1; }
+            echo "Live $live replaced ($(size "$live") bytes)"; n=$((n+1))
+          done; done
+          echo "Replaced $n file(s)."
