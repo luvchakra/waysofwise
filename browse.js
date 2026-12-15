@@ -15,7 +15,9 @@
     sci: {name: 'The Ways of Science', short: 'Science', file: 'sci.json', page: '/science', on: !!C.SCI_ON_SITE,
       line: 'Mili, Gappu, Chipku the gecko and Dabba the robot ask Kyun? and test it. Science from your school books, as stories.'},
     comp: {name: 'The Ways of Computers', short: 'Computers', file: 'comp.json', page: '/computers', on: !!C.COMP_ON_SITE,
-      line: 'Kabir and Chutki, Mausa-ji the mouse and Pixel from the screen open up the computer. Computers from your school books, as stories.'}
+      line: 'Kabir and Chutki, Mausa-ji the mouse and Pixel from the screen open up the computer. Computers from your school books, as stories.'},
+    num: {name: 'The Ways of Numbers', short: 'Numbers', file: 'num.json', page: '/numbers', on: !!C.NUM_ON_SITE,
+      line: "Noor, Babloo, Gilli the squirrel and Shunya the talking zero work it out at Dadi's shop. Maths from your school books, as stories."}
   };
   /* where an episode plays: the site's own player, or (until a series is on the site) its claude.ai page */
   const okSite = (key, u) => (key === 'whisker' ? /^\/season\?s=\d+(#[a-z0-9]+)?$/ : new RegExp('^\\/season\\?series=' + (SERIES[key].slug || key) + '&s=\\d+(#[a-z0-9]+)?$')).test(u || '');
