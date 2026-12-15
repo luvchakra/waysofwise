@@ -6,17 +6,20 @@
    Watch offline in the background: where the browser has Background Fetch, offline.js hands an episode's pieces to the
    browser's download manager, which carries on with the app closed. When it is done, the backgroundfetch handlers at
    the end of this file encrypt the pieces into the same IndexedDB storage, with the same key, as offline.js would. */
-const C = 'wotw-v5', SHELL = 'wotw-offline-shell';
+const C = 'wotw-v6', SHELL = 'wotw-offline-shell';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['/', '/site.css', '/browse.js', '/img/app/icon-192.png', '/img/logo/mark.svg']).catch(() => {}))); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C && k !== SHELL).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
-/* offline: the exact page if it was seen before, else the same page with any ?query (e.g. /season?s=2 -> /season), else home */
-const fallback = r => caches.match(r).then(m => m || (r.mode === 'navigate' ? caches.match(r, {ignoreSearch: true}) : null)).then(m => m || (r.mode === 'navigate' ? caches.match('/') : Response.error()));
+/* offline: the exact page or file if it was seen before, else the same one with any ?query (e.g. /season?s=2 -> /season,
+   /browse.js?v=... -> /browse.js as the offline shell keeps it), else home */
+const fallback = r => caches.match(r).then(m => m || caches.match(r, {ignoreSearch: true})).then(m => m || (r.mode === 'navigate' ? caches.match('/') : Response.error()));
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== location.origin || u.pathname.startsWith('/api/') || u.pathname.startsWith('/e/') || u.pathname.startsWith('/r2/') || r.headers.has('range')) return;
   if (r.mode === 'navigate' || /\.(html|js|css|json|webmanifest)$/.test(u.pathname)){
-    /* network first, so new versions show straight away; cached copy only when offline */
-    e.respondWith(fetch(r).then(res => { if (res.ok){ const cp = res.clone(); caches.open(C).then(c => c.put(r, cp)); } return res; }).catch(() => fallback(r)));
+    /* network first, so new versions show straight away; cached copy only when offline. Scripts and data always ask the
+       server (cache: 'no-cache'), so a page never runs with an older copy of a shared script held in the browser's cache
+       (that left the new series pages stuck on the loader, Dec 2026). A page load itself can't take options. */
+    e.respondWith((r.mode === 'navigate' ? fetch(r) : fetch(r, {cache: 'no-cache'})).then(res => { if (res.ok){ const cp = res.clone(); caches.open(C).then(c => c.put(r, cp)); } return res; }).catch(() => fallback(r)));
   } else if (u.pathname.startsWith('/img/') || u.pathname.startsWith('/fonts/')){
     e.respondWith(caches.match(r).then(m => m || fetch(r).then(res => { if (res.ok){ const cp = res.clone(); caches.open(C).then(c => c.put(r, cp)); } return res; })));
   }
