@@ -69,13 +69,14 @@
    "say": "DUB-baa: hard d, short a like 'cub', doubled b, long final aa",
    "edge": {
     "en-GB-MaisieNeural": "Dubbah",
+    "en-US-AnaNeural": null,
     "*": "Dubba"
    }
   },
   "aai": {
    "hi": "आई",
    "say": "AA-ee: long aa then ee, two beats",
-   "edge": "Aaee"
+   "edge": "Ah-yee"
   },
   "joshi": {
    "hi": "जोशी",
@@ -104,7 +105,7 @@
   "kyun": {
    "hi": "क्यों",
    "say": "kyoñ: one beat, nasal o",
-   "edge": "Kyo"
+   "edge": "Kyoon"
   },
   "chana": {
    "hi": "चना",

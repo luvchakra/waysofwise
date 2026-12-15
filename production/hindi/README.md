@@ -19,7 +19,8 @@ Put it in `lexicon.json` under `words`, lower case, as the script spells it:
 - `say`: how it sounds, for people reading the list.
 - `edge`: only if a Microsoft voice (the children, Myna Ma'am) says it. One respelling, or one per voice with
   `*` as the default. Indian voices (`en-IN-...`) keep the script's spelling unless you add `"en-IN"`.
-  Leave `edge` out when the plain spelling already comes out right (Diwali, chana, ji).
+  Leave `edge` out when the plain spelling already comes out right (Diwali, chana, ji), or give a voice `null`
+  to keep the plain spelling for that voice only.
 - `ipa`: rarely, hand-made Kokoro sounds when espeak's are off (Chacha).
 - A word that is also English (main, par, se, ka) goes in `only_next_to_hindi` too, so "the main road" stays
   English and "Main kuch nahi" is Hindi.
