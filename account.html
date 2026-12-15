@@ -200,6 +200,7 @@ async function show(){
  if (a.signed_in && A.check && !(await A.check())){ a = {signed_in: false}; ENDED = true; }
  $('loading').hidden = true;
  if (RECOVER && a.signed_in) return showRecover();
+ WAS_IN = !!a.signed_in;
  $('out').hidden = !!a.signed_in; $('in').hidden = !a.signed_in; document.documentElement.classList.toggle('out', !a.signed_in);
  if (!a.signed_in){
   const last = localStorage.getItem('wotw.lastEmail');
@@ -208,11 +209,9 @@ async function show(){
   return;
  }
  localStorage.setItem('wotw.hasAccount', '1'); if (a.email) localStorage.setItem('wotw.lastEmail', a.email);
- // a brand-new account (Join form, confirmation email, magic link or Google) goes straight to Home, once
- if ((JUST || A.arrived && A.arrived()) && A.firstSignIn && await A.firstSignIn()){
-  const u = await A.user();
-  if (u && localStorage.getItem('wotw.welcomed') !== u.id){ localStorage.setItem('wotw.welcomed', u.id); await profile(a.email || ''); location.replace('/'); return; }
- }
+ // every sign-in (Join form, password, confirmation email, magic link, Google) leaves the Account page for Home,
+ // or for the episode page that asked the viewer to sign in (gate.js); opening Account while signed in stays here
+ if (JUST || (A.arrived && A.arrived())){ JUST = false; await profile(a.email || ''); return goHome(); }
  $('who').textContent = a.email || '';
  A.user().then(u => { AVATAR = (u && u.user_metadata && u.user_metadata.avatar) || ''; paintAv(); window.WOTW.paintIcon && window.WOTW.paintIcon(); });
  profile(a.email || '');
@@ -357,7 +356,7 @@ function showRecover(){ RECOVER = true; $('rec').hidden = false; $('out').hidden
 $('rf').addEventListener('submit', async ev => {
  ev.preventDefault(); const r = $('rmsg');
  if ($('npw').value.length < 8){ r.className = 'msg err'; r.textContent = 'Choose a password with at least 8 letters or numbers.'; return; }
- try { await A.setPassword($('npw').value); r.className = 'msg'; r.textContent = 'Saved! You are signed in.'; RECOVER = false; setTimeout(() => { $('rec').hidden = true; show(); }, 1200); }
+ try { await A.setPassword($('npw').value); r.className = 'msg'; r.textContent = 'Saved! You are signed in.'; RECOVER = false; setTimeout(goHome, 1200); }
  catch(e){ r.className = 'msg err'; r.textContent = friendly(e); }
 });
 setMode(/[?&]mode=signup/.test(location.search) ? 'signup' : /[?&]mode=login/.test(location.search) || localStorage.getItem('wotw.hasAccount') ? 'login' : 'signup');
@@ -365,7 +364,9 @@ A.settings().then(st => { $('g').hidden = !st.google; $('or').hidden = !st.googl
 // after signing out, load the page afresh so nothing of the viewer is left in this page's memory either
 $('out-b').addEventListener('click', async () => { $('out-b').disabled = true; await A.signOut(); location.replace('/account'); });
 let JUST = false;   // a sign-in happened on this page (not a session that was already here)
-if (A.onChange) A.onChange(ev => { if (ev === 'PASSWORD_RECOVERY') return showRecover(); if (ev === 'SIGNED_IN') JUST = true; setTimeout(show, 0); });
+let WAS_IN = !!(window.WOTW.session && window.WOTW.session());   // Supabase also says SIGNED_IN when an existing session wakes up
+function goHome(){ const G = window.WOTW_GATE, nx = G && G.pending && G.pending(); try { localStorage.removeItem('wotw.next'); } catch(e){} location.replace(nx && !/^\/(account|library)(\.html)?([?#]|$)/.test(nx) ? nx : '/'); }
+if (A.onChange) A.onChange(ev => { if (ev === 'PASSWORD_RECOVERY') return showRecover(); if (ev === 'SIGNED_IN' && !WAS_IN) JUST = true; setTimeout(show, 0); });
 show();
 }
 </script>

@@ -16,7 +16,9 @@
   var signed = has(), ACCOUNT = /\/account(\.html)?$/.test(location.pathname), me = document.currentScript, guard = !!(me && me.hasAttribute('data-guard'));
   function setNext(u){ try { if (/^\/(?!\/)/.test(u)) localStorage.setItem(NK, JSON.stringify({u: u, t: Date.now()})); } catch(e){} }
   function pending(){ try { var x = JSON.parse(localStorage.getItem(NK) || 'null'); return x && x.u && Date.now() - x.t < HOUR ? x.u : ''; } catch(e){ return ''; } }
-  function goNext(){ var u = pending(); if (!u) return false; try { localStorage.removeItem(NK); } catch(e){} location.replace(u); return true; }
+  /* after signing in, go back to the episode or series page the viewer came from; a saved Account or Library
+     sends them Home instead (Kunal: every sign-in lands on Home). With nothing saved, account.html sends them Home. */
+  function goNext(){ var u = pending(); try { localStorage.removeItem(NK); } catch(e){} if (!u) return false; if (/^\/(account|library)(\.html)?([?#]|$)/.test(u)) u = '/'; location.replace(u); return true; }
   var gone = false;
   function toLogin(ended){
     if (gone) return; gone = true;
