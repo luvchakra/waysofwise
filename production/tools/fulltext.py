@@ -17,9 +17,9 @@ Captions in the low slots: with --clean (the caption-free copy of the same rende
 the moments a caption is drawn in the block's area (captioned vs clean frame difference) and fades the block out
 for them, so it never covers a caption. Whisker captions always sit in the top slot, so Whisker needs no clean file.
 
-Episode words come from episodes.json / vedas.json / science.json / eng.json / sci.json / comp.json / num.json; numbering matches the admin page.
+Episode words come from episodes.json / vedas.json / science.json / eng.json / sci.json / comp.json / num.json / mon.json; numbering matches the admin page.
 Upload result to R2 text/<same key as the captioned file>, e.g. text/ep01.mp4, text/vedas/v01.mp4,
-text/science/wos01.mp4, text/eng/eng01.mp4, text/sci/sci01.mp4, text/comp/cmp01.mp4, text/num/num01.mp4. Re-run whenever an episode's captioned video in R2 is replaced.
+text/science/wos01.mp4, text/eng/eng01.mp4, text/sci/sci01.mp4, text/comp/cmp01.mp4, text/num/num01.mp4, text/mon/mon01.mp4. Re-run whenever an episode's captioned video in R2 is replaced.
 Needs: ffmpeg, pillow, numpy."""
 import sys, os, json, subprocess, argparse
 import numpy as np
@@ -37,7 +37,8 @@ ACC, INK, CREAM = (242, 154, 46), (255, 248, 236), (255, 230, 192)   # site --ac
 SERIES = {'whisker': ('episodes.json', 'The Ways of Whisker', ''), 'vedas': ('vedas.json', 'The Way of Vedas', 'vedas/'),
           'science': ('science.json', 'The Ways of Superstitions', 'science/'), 'eng': ('eng.json', 'The Ways of English', 'eng/'), 'sci': ('sci.json', 'The Ways of Science', 'sci/'),
           'comp': ('comp.json', 'The Ways of Computers', 'comp/'),
-          'num': ('num.json', 'The Ways of Numbers', 'num/')}
+          'num': ('num.json', 'The Ways of Numbers', 'num/'),
+          'mon': ('mon.json', 'The Ways of Money', 'mon/')}
 
 def series_of(eid):
     if eid.startswith('ep'): return 'whisker'
@@ -46,6 +47,7 @@ def series_of(eid):
     if eid.startswith('sci'): return 'sci'
     if eid.startswith('cmp'): return 'comp'
     if eid.startswith('num'): return 'num'
+    if eid.startswith('mon'): return 'mon'
     return 'vedas'
 
 def episode(eid):
