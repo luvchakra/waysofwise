@@ -236,7 +236,7 @@ class EdgeMissing(RuntimeError):
 
 
 def edge_request(text, v, mood):
-    text = hindi.edge_text(text)
+    text = hindi.edge_text(text, v["voice"])
     r, p, vol = EDGE_MOODS.get(mood, (0, 0, 0))
     r, p = r + v.get('rate', 0), p + v.get('hz', 0)
     req = dict(text=text, voice=v['voice'], rate=f'{r + EDGE_PACE:+d}%', pitch=f'{p:+d}Hz', volume=f'{vol:+d}%')
@@ -309,7 +309,7 @@ def _phrase(text, v, mood):
     k = kokoro()
     spd = min(max(spd, 0.5), 2.0)
     if hindi.has_hindi(text) or v.get('accent'):   # Hindi words keep their everyday Hindi sounds; accent='in' = Indian English
-        a, sr = k.create(hindi.phonemes(text, k.tokenizer, v.get('accent')), voice=_style(k, v['voice']), speed=spd, is_phonemes=True)
+        a, sr = k.create(hindi.phonemes(text, k.tokenizer, v.get('accent'), v['voice']), voice=_style(k, v['voice']), speed=spd, is_phonemes=True)
     else:
         a, sr = k.create(text, voice=_style(k, v['voice']), speed=spd, lang='en-us')
     with tempfile.NamedTemporaryFile(suffix='.wav', delete=False) as tf:
@@ -377,7 +377,7 @@ def synth(text, vkey, out_path=None):
     v = VOICES[vkey]
     if v.get('engine') == 'edge':
         text = auto_moods(text)
-    h = hashlib.sha1(json.dumps([text, v, PACE, RB, CLEAN, LEVEL, MOODS, INTON, INTON_V, hindi.WORDS, hindi.EDGE, hindi.FIXED, hindi._IN, 'in2'] + ([EDGE_MOODS, EDGE_PACE] if v.get('engine') == 'edge' else []), sort_keys=True).encode()).hexdigest()[:16]
+    h = hashlib.sha1(json.dumps([text, v, PACE, RB, CLEAN, LEVEL, MOODS, INTON, INTON_V, hindi.WORDS, hindi.EDGE, hindi.FIXED, hindi._IN, hindi.LEX, 'in2'] + ([EDGE_MOODS, EDGE_PACE] if v.get('engine') == 'edge' else []), sort_keys=True).encode()).hexdigest()[:16]
     os.makedirs(CACHE, exist_ok=True)
     path = os.path.join(CACHE, f'{vkey}_{h}.wav')
     if not os.path.exists(path):

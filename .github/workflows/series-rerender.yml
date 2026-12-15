@@ -1,15 +1,15 @@
-# Renders English or Science episodes again from their story files and puts them in R2 for review.
+# Renders English, Science or Numbers episodes again from their story files and puts them in R2 for review.
 # The live videos are NOT touched: new files go to rerender/<dir>/<id>.mp4 and rerender/clean/<dir>/<id>.mp4.
-# "English publish" / "Science publish" swap them in after a person has checked them.
+# "English publish" / "Science publish" / "Numbers publish" swap them in after a person has checked them.
 #
-# How to run: push a branch named render/eng-<anything> or render/sci-<anything>. The episodes rendered are the ids in
+# How to run: push a branch named render/eng-<anything>, render/sci-<anything> or render/num-<anything>. The episodes rendered are the ids in
 # production/<series>/framework/rerender/episodes.txt. Each episode gets two jobs side by side, the captioned video and
 # the clean one (no on-screen text). Captioned files are also kept 7 days as run artifacts.
 # Same pattern as "Superstitions re-render". Uses the R2 repo secrets; nothing here prints them.
 name: Series re-render
 on:
   push:
-    branches: ['render/eng-**', 'render/sci-**']
+    branches: ['render/eng-**', 'render/sci-**', 'render/num-**']
 permissions: {contents: read}
 concurrency:
   group: series-rerender-${{ github.ref }}
@@ -24,8 +24,8 @@ jobs:
       - uses: actions/checkout@v4
       - id: ids
         run: |
-          series=$(echo "$GITHUB_REF_NAME" | sed -E 's#^render/(eng|sci)-.*#\1#')
-          case "$series" in eng|sci) ;; *) echo "::error::branch must be render/eng-* or render/sci-*"; exit 1;; esac
+          series=$(echo "$GITHUB_REF_NAME" | sed -E 's#^render/(eng|sci|num)-.*#\1#')
+          case "$series" in eng|sci|num) ;; *) echo "::error::branch must be render/eng-*, render/sci-* or render/num-*"; exit 1;; esac
           ids=$(grep -E "^${series}[0-9]{2,3}$" production/$series/framework/rerender/episodes.txt | jq -R . | jq -sc .)
           [ "$ids" != "[]" ] || { echo "::error::no ids in production/$series/framework/rerender/episodes.txt"; exit 1; }
           echo "Series $series, episodes: $ids"

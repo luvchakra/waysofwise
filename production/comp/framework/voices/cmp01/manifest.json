@@ -1,32 +1,32 @@
 {
  "l01": {
   "who": "chutki",
-  "key": "ba1eef121409",
-  "dur": 5.946,
+  "key": "c5234e1d3dd5",
+  "dur": 5.967,
   "say": "[excited]Computer-ji! Make me a gulab jamun. Please. Big one."
  },
  "l02": {
   "who": "chutki",
-  "key": "b3e07e4c0dd7",
-  "dur": 3.676,
+  "key": "62ce0c58cd5a",
+  "dur": 3.732,
   "say": "[question]Computer-ji? Hello? [excited]Gulab jamun!"
  },
  "l03": {
   "who": "kabir",
-  "key": "d232d4c69400",
+  "key": "bd3344925954",
   "dur": 2.431,
   "say": "[sarcastic]Chutki, it's not a halwai."
  },
  "l04": {
   "who": "chutki",
-  "key": "1024b7897662",
+  "key": "06be54b9c60a",
   "dur": 3.732,
   "say": "[shock]It did that in no time! [excited]Bhaiya, the computer is a genius!"
  },
  "l05": {
   "who": "kabir",
-  "key": "c688415d7ad8",
-  "dur": 3.036,
+  "key": "be7b678dbfc5",
+  "dur": 2.458,
   "say": "[thinking]Then why can't it make a gulab jamun?"
  },
  "l06": {
@@ -49,8 +49,8 @@
  },
  "l09": {
   "who": "mausa",
-  "key": "26b692e5cb9a",
-  "dur": 4.449,
+  "key": "99f6772f3604",
+  "dur": 4.428,
   "say": "[proud]Correct. They named it after me. You may call me Mausa-ji."
  },
  "l10": {
@@ -61,8 +61,8 @@
  },
  "l11": {
   "who": "mausa",
-  "key": "0d6164dbd5b4",
-  "dur": 11.33,
+  "key": "969770c0b7ef",
+  "dur": 11.299,
   "say": "[sure]Because I'm family. I have lived inside this computer since the days of the floppy disk. I've seen every wire. [excited]Chalo, andar chalte hain!"
  },
  "l12": {
@@ -79,8 +79,8 @@
  },
  "l14": {
   "who": "pixel",
-  "key": "aa59dc658a96",
-  "dur": 3.063,
+  "key": "c098aef65d0a",
+  "dur": 3.041,
   "say": "[joy]Like Kabir typing numbers! Blip!"
  },
  "l15": {
@@ -103,13 +103,13 @@
  },
  "l18": {
   "who": "chutki",
-  "key": "c950f8e82e64",
-  "dur": 6.615,
+  "key": "cb145896bb04",
+  "dur": 6.58,
   "say": "[thinking]In... work... out. Like my tummy! Gulab jamun goes in..."
  },
  "l19": {
   "who": "kabir",
-  "key": "44f8e2cbb6df",
+  "key": "0627c58cc3a2",
   "dur": 1.234,
   "say": "[disgusted]Chutki, no."
  },
@@ -121,13 +121,13 @@
  },
  "l21": {
   "who": "kabir",
-  "key": "7ac1d4f28bec",
+  "key": "12dc946b478c",
   "dur": 6.557,
   "say": "[curious]So let's test it. Chutki, we'll be a computer. No machine."
  },
  "l22": {
   "who": "kabir",
-  "key": "465983f4712a",
+  "key": "6fac3a00b5c7",
   "dur": 4.447,
   "say": "[sure]Chutki, you're the input. Give me two numbers."
  },
@@ -151,14 +151,14 @@
  },
  "l26": {
   "who": "mausa",
-  "key": "ad0e99f690a7",
-  "dur": 6.569,
+  "key": "0a4beda49a85",
+  "dur": 6.684,
   "say": "[kind]And Chacha's bill book is storage. Write it down, so we remember tomorrow."
  },
  "l27": {
   "who": "chutki",
-  "key": "a190310f383d",
-  "dur": 2.911,
+  "key": "257ead3b0bde",
+  "dur": 2.949,
   "say": "[question]So now say: make me a gulab jamun!"
  },
  "l28": {
@@ -175,7 +175,7 @@
  },
  "l30": {
   "who": "pixel",
-  "key": "9b2cb8f57ca8",
+  "key": "d853af15ddbc",
   "dur": 8.428,
   "say": "[disappointed]Uh-oh. Glitch! I can't make gulab jamun either. I don't even have a mouth."
  },
@@ -205,8 +205,8 @@
  },
  "l35": {
   "who": "chutki",
-  "key": "93d6517b8db1",
-  "dur": 1.013,
+  "key": "540d0c5fbd1b",
+  "dur": 1.109,
   "say": "[surprised]Chacha's phone!"
  },
  "l36": {
@@ -217,7 +217,7 @@
  },
  "l37": {
   "who": "chutki",
-  "key": "73c76635f8c7",
+  "key": "e334f9e5aec3",
   "dur": 1.612,
   "say": "[joy]The TV at the chai stall!"
  },
@@ -229,8 +229,8 @@
  },
  "l39": {
   "who": "pixel",
-  "key": "550c0eab1fa8",
-  "dur": 6.853,
+  "key": "b6bbf1bec955",
+  "dur": 6.746,
   "say": "[excited]Computers everywhere! The washing machine, the traffic light, Nani's microwave..."
  },
  "l40": {
@@ -241,7 +241,7 @@
  },
  "l41": {
   "who": "mausa",
-  "key": "ea6c2ff0b4e7",
+  "key": "4fa9817af29b",
   "dur": 0.852,
   "say": "[scared]Billo!"
  },
@@ -283,8 +283,8 @@
  },
  "l48": {
   "who": "chutki",
-  "key": "ff3524699fc1",
-  "dur": 2.291,
+  "key": "fea2b8df8f49",
+  "dur": 2.288,
   "say": "[joy]And nobody asks for gulab jamun."
  },
  "l49": {

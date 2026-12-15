@@ -191,3 +191,18 @@ EDGE.update({
     'khata': 'khaa-taa', 'mujhe': 'Moo-jhay', 'chahiye': 'chaa-hee-yay', 'wah': 'Waah', 'sifr': 'sifr',
     'moongphali': 'moong-phuh-lee', 'kirana': 'ki-raa-naa',
 })
+
+
+# The shared list of Hindi names and words for every series (production/hindi/lexicon.json, 2026-12-15).
+# It adds its words to the lists above, wins where both have a word, and makes has_hindi, phonemes and
+# edge_text know which voice speaks. Add new names there, not here.
+def _load_shared():
+    import importlib.util, os
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'hindi', 'names.py')
+    spec = importlib.util.spec_from_file_location('hindi_names', p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    m.install(globals())
+
+
+_load_shared()

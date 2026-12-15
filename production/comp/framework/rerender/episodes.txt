@@ -1,0 +1,3 @@
+# Computers (The Ways of Computers) episodes to swap in by the "Computers publish" workflow: one id per line.
+# Upload the new files to rerender/comp/<id>.mp4 and rerender/clean/comp/<id>.mp4 first (media/ branch).
+cmp01
