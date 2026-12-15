@@ -39,7 +39,7 @@
       .sort((a, b) => a.s - b.s || a.n - b.n)).catch(() => []));
   }
   const mmss = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
-  /* one episode card; sub is the grey line under the title */
+  /* one episode card; sub is the grey line under the title, opt.tag a short series · season · episode line above it */
   function card(e, sub, opt = {}){
     const P = window.WOTW_PROG, x = P && P.get(e.id), href = e.url;
     if (!href) return '';
@@ -48,7 +48,9 @@
     return `<a class="ep" href="${esc(href)}"${ext}><span class="th"><img src="${esc(e.poster)}" alt="" loading="${opt.eager ? 'eager' : 'lazy'}" decoding="async">`
       + (x && x.c ? '<em class="seen">Watched</em>' : '') + (e.len ? `<em>${esc(e.len)}</em>` : '')
       + (pct ? `<span class="pb"><i style="width:${pct.toFixed(1)}%"></i></span>` : '')
-      + `</span><b>${esc(e.title)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</a>`;
+      + `</span><b>${esc(e.title)}</b>${opt.tag ? `<i class="tag">${esc(opt.tag)}</i>` : ''}${sub ? `<small>${esc(sub)}</small>` : ''}</a>`;
   }
-  window.WOTW_BROWSE = {SERIES, load, card, esc, mmss};
+  /* "Superstitions · S2 E4": the short label shown on Continue watching and History cards */
+  const tag = e => `${SERIES[e.series].short} · S${e.s} E${e.ep}`;
+  window.WOTW_BROWSE = {SERIES, load, card, esc, mmss, tag};
 })();
