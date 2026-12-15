@@ -10,6 +10,11 @@ name: Adaptive streaming
 on:
   schedule:
     - cron: '47 */2 * * *'
+  # GitHub's schedule is best-effort and skipped runs for hours on 2026-12-14/15, so a published video kept its old
+  # copy. Also run right after any publish/upload finishes (only out-of-date episodes are re-made).
+  workflow_run:
+    workflows: ["Superstitions publish", "Science publish", "English publish", "Numbers publish", "Computers publish", "Upload media to R2", "Whisker redraw"]
+    types: [completed]
   workflow_dispatch:
     inputs:
       only: {description: 'Only these episode ids, comma separated (empty = all; ep01 includes its dubs)', required: false, default: ''}
