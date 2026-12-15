@@ -12,5 +12,19 @@
   "season": 1,
   "page": "/season?series=eng&s=1",
   "video": "eng01.mp4"
+ },
+ {
+  "id": "eng02",
+  "n": 2,
+  "title": "Chompu Ate the Naming Words",
+  "len": "5:35",
+  "src": "/season?series=eng&s=1#eng02",
+  "poster": "img/eng/eng02.webp",
+  "blurb": "Rumi's welcome poster loses every important word to Chompu, and nobody knows who sells what or where the train goes. Myna Ma'am sends everyone on a Noun Hunt and shows why a proper noun always wears a capital letter.",
+  "nugget": "Everything has a name, and that name is a noun.",
+  "source": "Class 2 English (Mridang): naming people, places and things (\"This is My Town\") · Class 4 English (Santoor): nouns (\"The Swing\")",
+  "season": 1,
+  "page": "/season?series=eng&s=1",
+  "video": "eng02.mp4"
  }
 ]
