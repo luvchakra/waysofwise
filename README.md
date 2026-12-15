@@ -7,6 +7,8 @@ It is a copy of the claude.ai artifact pages, adapted to run on GitHub Pages.
 
 Only `main` deploys. `vercel.json` sets `git.deploymentEnabled` to `{"**": false, "main": true}`, so pushes to work branches (including `claude/*`) make no Vercel preview. This keeps the project under the free plan's 100 deployments a day. Test changes locally, then merge; the merge to `main` is the deploy. Temporary preview-only commits (upload helpers and the like) no longer get a deployment, so run such helpers from `main` briefly or another way.
 
+Scripts, `.json` and `.css` are served with `max-age=0, must-revalidate`, and `sw.js` fetches them with `cache: 'no-cache'`, so a new page never runs with an older copy of a shared script such as `browse.js` or `config.js`. (A stale `browse.js` with no key for a new series throws in `load()` and leaves that series page on the loader.) The `?v=` on the shared `<script>` tags was bumped once for that change; it doesn't need bumping on every edit.
+
 ## Pages
 
 | File | What it is |
