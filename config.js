@@ -94,12 +94,21 @@ window.WOTW = {
   function paintIcon(){
     var s = session(), u = s && s.user, a = document.querySelectorAll('a.icon[href$="/account"]');
     paintChips();
-    if (!s || !a.length) return;
+    if (!a.length) return;
+    /* signed out: put back the plain person outline the page was served with (kept on first paint), so no picture,
+       badge or initial of the last viewer stays in the top bar */
+    if (!s){
+      for (var j = 0; j < a.length; j++){
+        if (a[j].hasAttribute('data-plain')){ a[j].innerHTML = a[j].getAttribute('data-plain'); a[j].setAttribute('aria-label', 'Account'); }
+      }
+      return;
+    }
     var md = (u && u.user_metadata) || {}, nm = md.display_name || md.given_name || md.full_name || (u && u.email) || '?';
     var av = C.avatarSrc(md.avatar), t = C.tier(), T = t && C.TIERS[t.k];
     var ring = T ? 'box-shadow:0 0 0 2px ' + T.c + ';' : '';
     var label = 'Your account' + (T ? ' (' + T.label + ')' : ' (signed in)');
     for (var i = 0; i < a.length; i++){
+      if (!a[i].hasAttribute('data-plain')) a[i].setAttribute('data-plain', a[i].innerHTML);
       var pic = av ? '<img src="' + av + '" alt="" width="32" height="32" style="width:32px;height:32px;border-radius:50%;display:block;' + ring + '">'
         : '<span style="width:32px;height:32px;border-radius:50%;background:#ffd166;color:#3a2400;display:grid;place-items:center;font:800 16px/1 \'Baloo 2\',Inter,sans-serif;' + ring + '">' + String(nm).trim().charAt(0).toUpperCase().replace(/[<&>"']/g, '?') + '</span>';
       a[i].innerHTML = '<span style="position:relative;display:block">' + pic + (T ? C.tierBadge(t.k, 32) : '') + '</span>';
@@ -116,5 +125,7 @@ window.WOTW = {
     }
   }
   function boot(){ paintIcon(); C.refreshTier(); }
+  /* signing out in another tab (or the session being dropped there) clears this tab's top bar too */
+  window.addEventListener('storage', function(e){ if (e.key === null || e.key === KEY || e.key === 'wotw.tier') paintIcon(); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

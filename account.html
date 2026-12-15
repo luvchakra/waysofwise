@@ -208,6 +208,11 @@ async function show(){
   return;
  }
  localStorage.setItem('wotw.hasAccount', '1'); if (a.email) localStorage.setItem('wotw.lastEmail', a.email);
+ // a brand-new account (Join form, confirmation email, magic link or Google) goes straight to Home, once
+ if ((JUST || A.arrived && A.arrived()) && A.firstSignIn && await A.firstSignIn()){
+  const u = await A.user();
+  if (u && localStorage.getItem('wotw.welcomed') !== u.id){ localStorage.setItem('wotw.welcomed', u.id); await profile(a.email || ''); location.replace('/'); return; }
+ }
  $('who').textContent = a.email || '';
  A.user().then(u => { AVATAR = (u && u.user_metadata && u.user_metadata.avatar) || ''; paintAv(); window.WOTW.paintIcon && window.WOTW.paintIcon(); });
  profile(a.email || '');
@@ -357,8 +362,10 @@ $('rf').addEventListener('submit', async ev => {
 });
 setMode(/[?&]mode=signup/.test(location.search) ? 'signup' : /[?&]mode=login/.test(location.search) || localStorage.getItem('wotw.hasAccount') ? 'login' : 'signup');
 A.settings().then(st => { $('g').hidden = !st.google; $('or').hidden = !st.google; if (!st.signup){ $('t-signup').hidden = true; setMode('login'); } });
-$('out-b').addEventListener('click', async () => { await A.signOut(); show(); });
-if (A.onChange) A.onChange(ev => { if (ev === 'PASSWORD_RECOVERY') return showRecover(); setTimeout(show, 0); });
+// after signing out, load the page afresh so nothing of the viewer is left in this page's memory either
+$('out-b').addEventListener('click', async () => { $('out-b').disabled = true; await A.signOut(); location.replace('/account'); });
+let JUST = false;   // a sign-in happened on this page (not a session that was already here)
+if (A.onChange) A.onChange(ev => { if (ev === 'PASSWORD_RECOVERY') return showRecover(); if (ev === 'SIGNED_IN') JUST = true; setTimeout(show, 0); });
 show();
 }
 </script>
