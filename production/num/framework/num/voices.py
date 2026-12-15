@@ -299,6 +299,16 @@ def _edge_online(text, v, mood, mp3):
     raise RuntimeError('edge offline')
 
 
+def _safe_eq(eq, sr=44100):
+    """Keep every filter frequency below 0.48x the rate the filter runs at. An ffmpeg lowpass at the Nyquist
+    frequency (sr/2) rings as a loud whine there: Gilli's lowpass=f=12000 on 24 kHz edge audio screeched through
+    num01 (Kunal, 2026-12-15). Filters now run at 44.1 kHz, so this only guards against a future slip."""
+    if not eq:
+        return eq
+    lim = int(sr * 0.48)
+    return re.sub(r'\b(lowpass|highpass|equalizer)=f=(\d+)', lambda m: f'{m.group(1)}=f={min(int(m.group(2)), lim)}', eq)
+
+
 def _phrase(text, v, mood):
     ms, mp, mg, _ = MOODS[mood]
     if v.get('engine') == 'edge':
@@ -308,7 +318,7 @@ def _phrase(text, v, mood):
         # Resample to 44.1 kHz BEFORE any filter. Edge MP3s are 24 kHz, so their top frequency is 12 kHz; a
         # lowpass or EQ band at or above 12 kHz run at 24 kHz is unstable and buries the voice in a loud
         # 12 kHz whine (Gilli's lowpass=f=12000 did this in num01, 2026-12-15). At 44.1 kHz every value is safe.
-        filt = [x for x in ('aresample=44100', v.get('eq'), LEVEL) if x]
+        filt = [x for x in ('aresample=44100', _safe_eq(v.get('eq')), LEVEL) if x]
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', mp3, '-af', ','.join(filt), '-ac', '1', out], check=True)
         b, _ = sf.read(out); os.remove(mp3); os.remove(out)
         return _finish(_intonate(b, 44100, mood, text), mg)
@@ -334,7 +344,7 @@ def _phrase(text, v, mood):
     if not shifted:
         filt.append('aresample=44100')   # Kokoro is 24 kHz: filter at 44.1 kHz, as for edge voices above
     if v.get('eq'):
-        filt.append(v['eq'])
+        filt.append(_safe_eq(v['eq']))
     filt.append(LEVEL)
     filt.append('aresample=44100')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw, '-af', ','.join(filt), '-ac', '1', out], check=True)

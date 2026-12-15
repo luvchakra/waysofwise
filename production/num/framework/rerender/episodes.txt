@@ -1,0 +1,3 @@
+# Numbers (The Ways of Numbers) episodes to swap in by the "Numbers publish" workflow: one id per line.
+# Upload the new files to rerender/num/<id>.mp4 and rerender/clean/num/<id>.mp4 first (media/ branch).
+num01

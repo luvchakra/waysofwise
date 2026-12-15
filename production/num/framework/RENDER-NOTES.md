@@ -38,15 +38,16 @@ after resampling to 44.1 kHz (`num/voices.py`, `_phrase`), so any EQ value is sa
 old cached lines. The fixed episode is 6 seconds shorter, because the whine had also kept silence on the ends of
 Gilli's lines.
 
-The English kit has the same filter on Myna Ma'am (`lowpass=f=12000` on a 24 kHz edge voice in
-`production/eng/framework/eng/voices.py`); any kit copied from this one should take the same fix.
+The English kit had the same filter on Myna Ma'am and was fixed the same day (PR #152). `voices._safe_eq` also keeps
+every filter frequency below 0.48x the rate it runs at, so a future slip can't ring at the edge either. Any kit
+copied from this one should keep both: filters at 44.1 kHz, and the audio check.
 
 ## Upload and replace
 
 - A new episode: push a `media/<id>` branch with `upload/num/<id>.mp4` and `upload/clean/num/<id>.mp4`
   ("Upload media to R2"). It never overwrites a live file.
 - A fixed episode: upload under `upload/rerender/num/<id>.mp4` and `upload/rerender/clean/num/<id>.mp4` on a
-  `media/` branch, then list `num/<id>.mp4` and `clean/num/<id>.mp4` in `production/replace-media.txt` and push a
-  `replace/<anything>` branch ("Replace live media"). The old files stay at `orig/`. Then update `len` in `num.json`
+  `media/` branch, put the id in `production/num/framework/rerender/episodes.txt` and push a `publish/num-<anything>`
+  branch ("Numbers publish", same as English and Science). The old files stay at `orig/num/` and `orig/clean/num/`. Then update `len` in `num.json`
   if the length changed, and run "Adaptive streaming" and "Full text videos" for the id so their copies follow.
 - Never read, type or use the R2 keys: they live only as GitHub secrets.
