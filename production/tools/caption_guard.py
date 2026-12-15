@@ -21,6 +21,7 @@ PROD = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # name -> (framework root, engine package). Add every new cairo-based series here (the check fails on an unknown one).
 FRAMEWORKS = {
     'eng': ('eng/framework', 'eng'),
+    'mon': ('mon/framework', 'mon'),
     'num': ('num/framework', 'num'),
     'sci': ('sci/framework', 'sci'),
     'science': ('science/framework', 'wos'),

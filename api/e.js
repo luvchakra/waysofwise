@@ -16,6 +16,7 @@ function catalog(){
   for (const e of read('science.json')) if (e && e.video) CAT[e.id] = {...e, show: 'The Ways of Superstitions', page: on('SCIENCE_ON_SITE') ? `/season?s=${e.season || 1}&series=superstitions` : '', ext: e.artifact};
   for (const e of read('eng.json')) if (e && e.video) CAT[e.id] = {...e, show: 'The Ways of English', page: on('ENG_ON_SITE') ? `/season?s=${e.season || 1}&series=eng` : '', ext: e.artifact};
   for (const e of read('num.json')) if (e && e.video) CAT[e.id] = {...e, show: 'The Ways of Numbers', page: on('NUM_ON_SITE') ? `/season?s=${e.season || 1}&series=num` : '', ext: e.artifact};
+  for (const e of read('mon.json')) if (e && e.video) CAT[e.id] = {...e, show: 'The Ways of Money', page: on('MON_ON_SITE') ? `/season?s=${e.season || 1}&series=mon` : '', ext: e.artifact};
   for (const e of read('comp.json')) if (e && e.video) CAT[e.id] = {...e, show: 'The Ways of Computers', page: on('COMP_ON_SITE') ? `/season?s=${e.season || 1}&series=comp` : '', ext: e.artifact};
   for (const e of read('sci.json')) if (e && e.video) CAT[e.id] = {...e, show: 'The Ways of Science', page: on('SCI_ON_SITE') ? `/season?s=${e.season || 1}&series=sci` : '', ext: e.artifact};
   for (const e of read('vedas.json')) if (e && e.video) CAT[e.id] = {...e, show: 'The Way of Vedas', page: on('VEDAS_ON_SITE') ? `/season?s=${e.season || 1}&series=vedas` : '', ext: e.artifact};

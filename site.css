@@ -31,7 +31,7 @@ img{display:block}
 .tabbar a svg{width:24px;height:24px}
 .tabbar a[aria-current=page]{color:var(--ink)}
 .tabbar a[aria-current=page] svg{color:var(--acc)}
-/* nine tabs: labels stay on one line (a very narrow phone shortens the longest with ...) */
+/* ten tabs: labels stay on one line (a very narrow phone shortens the longest with ...) */
 .tabbar a span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:420px){.tabbar a{font-size:10px;letter-spacing:-.3px}}
 @media (max-width:370px){.tabbar a{font-size:9.5px}}
