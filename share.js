@@ -22,7 +22,7 @@
       site: () => `🏫 Dear parents and teachers, a lovely free resource: short animated stories about patience, kindness, honesty and curiosity. Great for a class talk or a calm start to the day. 🍎`,
       ep: x => `🏫 For class or home: "${x.title}" (${x.show}). A lesson to talk about together: "${x.nugget}" 🍎`},
     {k: 'family', e: '👵', l: 'Family group', h: 'Watch together',
-      site: () => `🌸 Found something sweet for the little ones! Short cartoon stories: a calm alley cat, a dad and daughter exploring the Vedas, and two science detectives. 🐾 Do watch together:`,
+      site: () => `🌸 Found something sweet for the little ones! Short cartoon stories, from old wisdom to school lessons: a calm alley cat, a dad and daughter exploring the Vedas, science detectives, and new friends who make school subjects fun. 🐾 Do watch together:`,
       ep: x => `🌸 A sweet little story to watch with the kids: "${x.title}" 🐾 "${x.nugget}"`},
     {k: 'bedtime', e: '🌙', l: 'Bedtime pick', h: "Tonight's bedtime story",
       site: () => `🌙 Bedtime story idea: a few minutes of gentle animation with one small lesson to talk about before sleep. ✨😴`,
@@ -175,7 +175,7 @@
       const head = isEp() ? `“${X.title}”` : 'Short stories, one small lesson';
       wrap(g, head, W / 2, 1405, 940, 68, 2);
       g.font = `600 40px ${F}`; g.fillStyle = 'rgba(255,255,255,.92)';
-      wrap(g, isEp() ? X.nugget : 'Whisker the calm cat · Baba & Baby · Kaalu & Tara', W / 2, 1560, 900, 50, 2);
+      wrap(g, isEp() ? X.nugget : 'From old wisdom to school lessons', W / 2, 1560, 900, 50, 2);
       const qs = 170, qx = W - qs - 70, qy = H - qs - 60;
       g.fillStyle = '#fff'; g.beginPath(); g.roundRect(60, qy - 10, W - 120, qs + 20, 36); g.fill();
       qrPaint(g, link(), qx, qy, qs);

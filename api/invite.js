@@ -33,7 +33,7 @@ function emailHtml(link, email, access){
  </div>
  <p style="margin:16px 4px 0;font-size:13px;color:#7a6a78">You got this because the team at The Ways of the Wise invited this address. Not expecting it? You can ignore this email.</p>
  <!--wotw-footer-->
- <p style="margin:22px 4px 0;font-size:13px;line-height:1.5;color:#7a6a78">The Ways of the Wise: old wisdom, told as short animated stories for kids and families.<br><a href="https://waysofwise.com" style="color:#c2410c;text-decoration:none">waysofwise.com</a></p>
+ <p style="margin:22px 4px 0;font-size:13px;line-height:1.5;color:#7a6a78">The Ways of the Wise: short animated stories for kids and families, from old wisdom to school lessons.<br><a href="https://waysofwise.com" style="color:#c2410c;text-decoration:none">waysofwise.com</a></p>
 </div></body></html>`;
 }
 
