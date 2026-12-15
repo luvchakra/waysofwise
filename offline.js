@@ -35,7 +35,7 @@
      .list()                      -> Promise<[{k, id, lang, series, title, poster, len, page, size, at, checked, ready, stale}]>
      .has(id, lang)               -> Promise<'ready'|'saving'|''>
      .url(id, lang)               -> Promise<blob: URL to play, or ''>   (only for the viewer who saved it, not stale)
-     .save(e, {lang, series, page, onProgress})  -> Promise   (e: the episode from episodes/vedas/science/eng/sci/comp.json)
+     .save(e, {lang, series, page, onProgress})  -> Promise   (e: the episode from episodes/vedas/science/eng/sci/comp/num.json)
      .background()                -> Promise<bool>  this browser can carry on saving with the page closed
      .progress(id, lang)          -> how far a save has got (0..1), or null
      .onProgress(fn)              fn(k, f) while a save goes on, also one the browser carries on in the background
@@ -48,9 +48,9 @@
   const C = window.WOTW || {}, A = window.WOTW_AUTH, DEF = 3, DAYS = 30, RECHECK = 12 * 36e5, PIECE = 2 * 1048576;
   const DB = 'wotw-offline', SHELL = 'wotw-offline-shell';
   /* the pages and files the player needs with no internet (cached when the first episode is saved) */
-  const PAGES = ['/', '/season', '/library', '/whisker', '/vedas', '/superstitions', '/science', '/english', '/computers', '/config.js', '/auth.js', '/progress.js', '/gate.js', '/install.js',
+  const PAGES = ['/', '/season', '/library', '/whisker', '/vedas', '/superstitions', '/science', '/english', '/computers', '/numbers', '/config.js', '/auth.js', '/progress.js', '/gate.js', '/install.js',
     '/share.js', '/browse.js', '/offline.js', '/freenote.js', '/site.css', '/loader.css', '/fonts/fonts.css', '/vendor/qrcode.js',
-    '/episodes.json', '/vedas.json', '/science.json', '/eng.json', '/sci.json', '/comp.json', '/img/logo/mark.svg', '/manifest.webmanifest'];
+    '/episodes.json', '/vedas.json', '/science.json', '/eng.json', '/sci.json', '/comp.json', '/num.json', '/img/logo/mark.svg', '/manifest.webmanifest'];
   const subs = new Set(), busy = new Map();
   const changed = () => subs.forEach(f => { try { f(); } catch(e){} });
   const kOf = (id, lang) => id + ':' + (lang || 'en');
