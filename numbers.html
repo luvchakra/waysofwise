@@ -43,6 +43,9 @@
 .soon span{color:var(--mute);font:700 12px/1.4 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase}
 .soon h3{margin:2px 0 0;font:600 16px/1.3 Inter,sans-serif}
 .soon ol{margin:8px 0 0;padding-left:20px;color:var(--mute);font-size:14px;columns:2 200px}
+.next{margin:16px var(--pad) 0}
+.next h3{margin:0;color:var(--mute);font:700 12px/1.4 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.next ol{margin:8px 0 0;padding-left:20px;color:var(--mute);font-size:14px;columns:2 200px}
 body[data-s=whisker]{--c:#f7882f}body[data-s=vedas]{--c:#8e7dff}body[data-s=science]{--c:#22b8a9}body[data-s=sci]{--c:#3fb950}body[data-s=comp]{--c:#e85d9a}body[data-s=num]{--c:#3b82f6}
 .hero .av{box-shadow:0 0 0 4px var(--c),0 8px 20px rgba(0,0,0,.35)}
 .hero h1{font:800 clamp(28px,7vw,46px)/1.02 'Baloo 2',sans-serif}
@@ -79,9 +82,11 @@ body[data-s=whisker]{--c:#f7882f}body[data-s=vedas]{--c:#8e7dff}body[data-s=scie
 <script>
 {
 const KEY = 'num';
-/* only seasons with episodes are listed (more are added here as they are written) */
+/* every planned season with its episode titles; seasons with no episode out yet show under On the way */
 const SEASONS = [
- {n: 1, theme: 'Basic maths: numbers at the shop counter', eps: 10}];
+ {n: 1, theme: "Basic Maths (Classes 1 to 5)", eps: 10, plan: ["Shunya Is Not Nothing", "Gilli's Peanut Problem", "Half a Samosa?", "Dadi's Lightning Bill", "The Laddoo Tower", "The Samosa Is a Triangle", "How Long Is a Cricket Pitch?", "A Kilo of Feathers", "Babloo Is Late Again", "The Rangoli Code"]},
+ {n: 2, theme: "Intermediate Maths (Classes 6 to 8)", eps: 10, plan: ["Below Zero", "Prime Time", "When Do the Vans Meet?", "Dadi's Chai Formula", "The 50% Sale Trick", "Fencing Gilli's Garden", "The Kite Angle", "The Mystery Box Called x", "Babloo's Batting Average", "Rice on a Chessboard"]},
+ {n: 3, theme: "Advanced Maths (Classes 9 to 12)", eps: 10, plan: ["The Number That Never Ends", "Baudhayana's Rope", "The Line That Predicts the Bill", "The Curve of a Six", "Who Wins the Toss?", "How Tall Is the Neem Tree?", "Gilli's Savings Plan", "Aryabhata's Wheel", "How Fast Is the Ball Right Now?", "Shunya Meets Ananta"]}];
 const B = window.WOTW_BROWSE, P = window.WOTW_PROG, esc = B.esc, $ = id => document.getElementById(id);
 B.load(KEY).then(l => {
  if (!l.length){ $('list').innerHTML = '<p class="empty">Could not load the episodes. Reload the page.</p>'; return; }
@@ -90,8 +95,10 @@ B.load(KEY).then(l => {
  $('chips').innerHTML = SEASONS.map(s => `<a href="#s${s.n}" class="${by(s.n).length ? '' : 'off'}">Season ${s.n}</a>`).join('');
  const soon = SEASONS.filter(s => !by(s.n).length);
  $('list').innerHTML = live.map(s => {
-  const eps = by(s.n);
-  return `<section class="sea" id="s${s.n}"><h2><span>Season ${s.n}</span>${esc(s.theme)}</h2><p>${eps.length} of ${s.eps} episodes</p><div class="grid">${eps.map(e => B.card(e, `Episode ${e.ep}`)).join('')}</div></section>`;
+  const eps = by(s.n), out = new Set(eps.map(e => e.ep));
+  /* planned titles not out yet, numbered as in the plan */
+  const todo = (s.plan || []).map((t, i) => [t, i]).filter(([, i]) => !out.has(i + 1));
+  return `<section class="sea" id="s${s.n}"><h2><span>Season ${s.n}</span>${esc(s.theme)}</h2><p>${eps.length} of ${s.eps} episodes</p><div class="grid">${eps.map(e => B.card(e, `Episode ${e.ep}`)).join('')}</div>${todo.length ? `<div class="next"><h3>Coming next</h3><ol>${todo.map(([t, i]) => `<li value="${i + 1}">${esc(t)}</li>`).join('')}</ol></div>` : ''}</section>`;
  }).join('') + (soon.length ? `<section class="later"><h2>On the way</h2>${soon.map(s => `<div class="soon" id="s${s.n}"><span>Season ${s.n} · ${s.eps} episodes planned</span><h3>${esc(s.theme)}</h3>${s.plan ? `<ol>${s.plan.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}</div>`).join('')}</section>` : '');
  /* Play: the episode this viewer is part-way through, else the first one not finished */
  const g = id => P && P.get(id), mid = l.find(e => g(e.id) && !g(e.id).c && g(e.id).p > 5), next = mid || l.find(e => !(g(e.id) && g(e.id).c)) || l[0];

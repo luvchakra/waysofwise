@@ -43,6 +43,9 @@
 .soon span{color:var(--mute);font:700 12px/1.4 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase}
 .soon h3{margin:2px 0 0;font:600 16px/1.3 Inter,sans-serif}
 .soon ol{margin:8px 0 0;padding-left:20px;color:var(--mute);font-size:14px;columns:2 200px}
+.next{margin:16px var(--pad) 0}
+.next h3{margin:0;color:var(--mute);font:700 12px/1.4 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.next ol{margin:8px 0 0;padding-left:20px;color:var(--mute);font-size:14px;columns:2 200px}
 body[data-s=whisker]{--c:#f7882f}body[data-s=vedas]{--c:#8e7dff}body[data-s=science]{--c:#22b8a9}
 .hero .av{box-shadow:0 0 0 4px var(--c),0 8px 20px rgba(0,0,0,.35)}
 .hero h1{font:800 clamp(28px,7vw,46px)/1.02 'Baloo 2',sans-serif}
@@ -93,8 +96,10 @@ B.load(KEY).then(l => {
  $('chips').innerHTML = SEASONS.map(s => `<a href="#s${s.n}" class="${by(s.n).length ? '' : 'off'}">Season ${s.n}</a>`).join('');
  const soon = SEASONS.filter(s => !by(s.n).length);
  $('list').innerHTML = live.map(s => {
-  const eps = by(s.n);
-  return `<section class="sea" id="s${s.n}"><h2><span>Season ${s.n}</span>${esc(s.theme)}</h2><p>${eps.length} of ${s.eps} episodes</p><div class="grid">${eps.map(e => B.card(e, `Episode ${e.ep}`)).join('')}</div></section>`;
+  const eps = by(s.n), out = new Set(eps.map(e => e.ep));
+  /* planned titles not out yet, numbered as in the plan */
+  const todo = (s.plan || []).map((t, i) => [t, i]).filter(([, i]) => !out.has(i + 1));
+  return `<section class="sea" id="s${s.n}"><h2><span>Season ${s.n}</span>${esc(s.theme)}</h2><p>${eps.length} of ${s.eps} episodes</p><div class="grid">${eps.map(e => B.card(e, `Episode ${e.ep}`)).join('')}</div>${todo.length ? `<div class="next"><h3>Coming next</h3><ol>${todo.map(([t, i]) => `<li value="${i + 1}">${esc(t)}</li>`).join('')}</ol></div>` : ''}</section>`;
  }).join('') + (soon.length ? `<section class="later"><h2>On the way</h2>${soon.map(s => `<div class="soon" id="s${s.n}"><span>Season ${s.n} · ${s.eps} episodes planned</span><h3>${esc(s.theme)}</h3>${s.plan ? `<ol>${s.plan.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}</div>`).join('')}</section>` : '');
  /* Play: the episode this viewer is part-way through, else the first one not finished */
  const g = id => P && P.get(id), mid = l.find(e => g(e.id) && !g(e.id).c && g(e.id).p > 5), next = mid || l.find(e => !(g(e.id) && g(e.id).c)) || l[0];
