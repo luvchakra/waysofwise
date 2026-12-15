@@ -344,6 +344,8 @@ class Mix:
         t = np.arange(self.N) / SR
         st *= (np.clip((self.total - t) / 2.0, 0, 1) * np.clip(t / 0.5, 0, 1))[:, None]
         st = st / np.max(np.abs(st)) * 0.89
+        from .audiocheck import check_mix
+        check_mix(st, SR)   # whole soundtrack: no steady whine, no shrill top end (see audiocheck.py)
         sf.write(path, st, SR)
 
 

@@ -57,6 +57,21 @@ def poster(ep, out):
     Image.fromarray(render_pair(ep, int(t * FPS))[1]).resize((540, 960)).save(f'{out}/poster.jpg', quality=82)
 
 
+def check_file(path):
+    """The finished file's own soundtrack, after AAC: a whine or shrill top end stops here (num/audiocheck.py)."""
+    from num import audiocheck
+    if not audiocheck.enabled():
+        return
+    import tempfile, soundfile as sf
+    with tempfile.NamedTemporaryFile(suffix='.wav') as tf:
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', path, '-vn', '-ac', '2', '-ar', '44100', tf.name], check=True)
+        x, sr = sf.read(tf.name)
+    try:
+        audiocheck.check_mix(x, sr, path)
+    except audiocheck.AudioCheckFailed as e:
+        sys.exit(str(e))
+
+
 def join(ep, out, parts):
     from num.score import build_audio
     n = int(ep.total * FPS)
@@ -71,6 +86,7 @@ def join(ep, out, parts):
                               'stream=nb_read_packets', '-of', 'csv=p=0', final], capture_output=True, text=True).stdout.strip())
     if got != n:
         sys.exit(f'frame count {got} != expected {n}')
+    check_file(final)
     poster(ep, out)
     print('done', final, f'{ep.total:.1f}s', os.path.getsize(final))
     return final
@@ -198,6 +214,7 @@ def main():
                                   'stream=nb_read_packets', '-of', 'csv=p=0', final], capture_output=True, text=True).stdout.strip())
         if got != n:
             sys.exit(f'frame count {got} != expected {n}')
+        check_file(final)
         poster_t = next((s.start + s.dur * 0.5 for s in ep.shots if s.name not in ('title', 'end', 'source', 'season')), 5)
         Image.fromarray(render_frame(ep, int(poster_t * FPS))).resize((540, 960)).save(f'{out}/poster.jpg', quality=82)
         for x in parts:
@@ -217,6 +234,7 @@ def main():
         tmp = f'{out}/{ep.id}.remix.mp4'
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', final, '-i', f'{out}/mix.wav', '-map', '0:v', '-map', '1:a',
                         '-c:v', 'copy', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', '-shortest', tmp], check=True)
+        check_file(tmp)
         os.replace(tmp, final)
         print('remixed', final)
     elif mode == 'video':

@@ -28,7 +28,7 @@ PACE = 0.9
 # ratio and the result is simply resampled (asetrate), which gives the same pitch+formant shift with no
 # artifacts. Rubberband is only used for formant='preserved' voices whose pitch is not 1.0.
 RB = 'transients=smooth:window=long:smoothing=on:pitchq=quality:phase=laminar'
-CLEAN = 4   # bump to invalidate the voice cache
+CLEAN = 5   # bump to invalidate the voice cache (5: every filter runs at 44.1 kHz, see the note in _phrase)
 # Applied to every voice after its own EQ: even out level so quiet words stay audible, then catch peaks.
 LEVEL = 'acompressor=threshold=-20dB:ratio=2.5:attack=6:release=140:makeup=2,alimiter=limit=0.9:attack=3:release=60'
 
@@ -299,13 +299,26 @@ def _edge_online(text, v, mood, mp3):
     raise RuntimeError('edge offline')
 
 
+def _safe_eq(eq, sr=44100):
+    """Keep every filter frequency below 0.48x the rate the filter runs at. An ffmpeg lowpass at the Nyquist
+    frequency (sr/2) rings as a loud whine there: Gilli's lowpass=f=12000 on 24 kHz edge audio screeched through
+    num01 (Kunal, 2026-12-15). Filters now run at 44.1 kHz, so this only guards against a future slip."""
+    if not eq:
+        return eq
+    lim = int(sr * 0.48)
+    return re.sub(r'\b(lowpass|highpass|equalizer)=f=(\d+)', lambda m: f'{m.group(1)}=f={min(int(m.group(2)), lim)}', eq)
+
+
 def _phrase(text, v, mood):
     ms, mp, mg, _ = MOODS[mood]
     if v.get('engine') == 'edge':
         mp3 = _edge_raw(text, v, mood)
         with tempfile.NamedTemporaryFile(suffix='.wav', delete=False) as tf:
             out = tf.name
-        filt = [x for x in (v.get('eq'), LEVEL, 'aresample=44100') if x]
+        # Resample to 44.1 kHz BEFORE any filter. Edge MP3s are 24 kHz, so their top frequency is 12 kHz; a
+        # lowpass or EQ band at or above 12 kHz run at 24 kHz is unstable and buries the voice in a loud
+        # 12 kHz whine (Gilli's lowpass=f=12000 did this in num01, 2026-12-15). At 44.1 kHz every value is safe.
+        filt = [x for x in ('aresample=44100', _safe_eq(v.get('eq')), LEVEL) if x]
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', mp3, '-af', ','.join(filt), '-ac', '1', out], check=True)
         b, _ = sf.read(out); os.remove(mp3); os.remove(out)
         return _finish(_intonate(b, 44100, mood, text), mg)
@@ -328,8 +341,10 @@ def _phrase(text, v, mood):
         filt.append(f"asetrate={int(round(sr * pitch))},aresample=44100:resampler=soxr")
     elif abs(pitch - 1) > 1e-3:
         filt.append(f"rubberband=pitch={pitch}:formant=preserved:{RB}")
+    if not shifted:
+        filt.append('aresample=44100')   # Kokoro is 24 kHz: filter at 44.1 kHz, as for edge voices above
     if v.get('eq'):
-        filt.append(v['eq'])
+        filt.append(_safe_eq(v['eq']))
     filt.append(LEVEL)
     filt.append('aresample=44100')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw, '-af', ','.join(filt), '-ac', '1', out], check=True)
@@ -407,6 +422,8 @@ def synth(text, vkey, out_path=None):
             raise EdgeMissing(f'{missing} edge phrase(s) missing for {vkey}')
         b = np.concatenate(out)
         b = b / max(np.max(np.abs(b)) / 0.9, 1.0) if len(parts) > 1 else b / (np.max(np.abs(b)) + 1e-9) * 0.9
+        from .audiocheck import check_voice
+        check_voice(b, 44100, f'{vkey}: {text[:50]}')   # a whine or shrill tone stops the render; nothing bad is cached
         sf.write(path, b, 44100)
     info = sf.info(path)
     return path, info.frames / info.samplerate
