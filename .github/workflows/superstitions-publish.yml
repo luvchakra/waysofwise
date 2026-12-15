@@ -31,6 +31,8 @@ jobs:
           s3() { aws --endpoint-url "$EP" --region auto "$@"; }
           has() { s3 s3api head-object --bucket "$R2_BUCKET" --key "$1" >/dev/null 2>&1; }
           size() { s3 s3api head-object --bucket "$R2_BUCKET" --key "$1" --query ContentLength --output text; }
+          # server-side copy; plain "aws s3 cp" between keys asks for object tags, which R2 doesn't support
+          cpy() { s3 s3api copy-object --bucket "$R2_BUCKET" --copy-source "$R2_BUCKET/$1" --key "$2" --content-type video/mp4 --metadata-directive REPLACE >/dev/null; }
           ids=$(grep -E '^wos[0-9]{2,3}$' production/science/framework/rerender/episodes.txt)
           # check everything first, so a missing file stops the run before anything changes
           for id in $ids; do for p in science clean/science; do
@@ -39,8 +41,8 @@ jobs:
           n=0
           for id in $ids; do for p in science clean/science; do
             live="$p/$id.mp4"
-            if has "$live" && ! has "orig/$live"; then s3 s3 cp --only-show-errors "s3://$R2_BUCKET/$live" "s3://$R2_BUCKET/orig/$live"; echo "Kept old $live at orig/$live"; fi
-            s3 s3 cp --only-show-errors --content-type video/mp4 "s3://$R2_BUCKET/rerender/$live" "s3://$R2_BUCKET/$live"
+            if has "$live" && ! has "orig/$live"; then cpy "$live" "orig/$live"; echo "Kept old $live at orig/$live"; fi
+            cpy "rerender/$live" "$live"
             [ "$(size "$live")" = "$(size "rerender/$live")" ] || { echo "::error::$live size mismatch after copy"; exit 1; }
             echo "Live $live replaced"; n=$((n+1))
           done; done
