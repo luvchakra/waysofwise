@@ -32,7 +32,7 @@ RB = 'transients=smooth:window=long:smoothing=on:pitchq=quality:phase=laminar'
 # (their silence went from digital silence to about -65 dB) and can double a syllable when it misreads the pitch.
 # Edge voices already get their moods from the request's rate and pitch, so here they skip it, as in Vedas.
 EDGE_INTONATE = False
-CLEAN = 6   # 6: Money cast all edge voices, no re-intonation for them; bump to invalidate the voice cache (5: every filter runs at 44.1 kHz, see the note in _phrase)
+CLEAN = 7   # 7: Monty young Swara, Mumma Neerja; 6: Money cast all edge voices, no re-intonation for them; bump to invalidate the voice cache (5: every filter runs at 44.1 kHz, see the note in _phrase)
 # Applied to every voice after its own EQ: even out level so quiet words stay audible, then catch peaks.
 LEVEL = 'acompressor=threshold=-20dB:ratio=2.5:attack=6:release=140:makeup=2,alimiter=limit=0.9:attack=3:release=60'
 
@@ -259,10 +259,12 @@ def _hindi_script(text):
     """For the Hindi voices (hi-IN-...): Hindi words from the shared list go in Devanagari, so they're said as
     in Hindi, and English stays English (these voices read mixed Hindi and English, as people talk). Words that are also English (main, par, ab) stay as written."""
     def sub(m):
-        w = m.group(0); base, tail = (w[:-2], w[-2:]) if w.lower().endswith("'s") else (w, '')
-        hi = hindi.WORDS.get(base.lower())
-        return hi + tail if hi and base.lower() not in hindi.LEX.get('only_next_to_hindi', []) else w
-    return re.sub(r"[A-Za-z]+(?:'s)?", sub, text)
+        w = m.group(0)
+        if "'" in w:   # "Nani's", "you're": a Hindi voice reads these fine in Roman; Devanagari plus 's breaks
+            return w
+        hi = hindi.WORDS.get(w.lower())
+        return hi if hi and w.lower() not in hindi.LEX.get('only_next_to_hindi', []) else w
+    return re.sub(r"[A-Za-z]+(?:'[A-Za-z]+)?", sub, text)
 
 
 def edge_request(text, v, mood):
@@ -332,7 +334,10 @@ def _phrase(text, v, mood):
         # Resample to 44.1 kHz BEFORE any filter. Edge MP3s are 24 kHz, so their top frequency is 12 kHz; a
         # lowpass or EQ band at or above 12 kHz run at 24 kHz is unstable and buries the voice in a loud
         # 12 kHz whine (Gilli's lowpass=f=12000 did this in num01, 2026-12-15). At 44.1 kHz every value is safe.
-        filt = [x for x in ('aresample=44100', _safe_eq(v.get('eq')), LEVEL) if x]
+        # 'young' (Money kit): resample a grown-up voice up a little (pitch and vocal tract together, no phase
+        # vocoder, so no echo) to make a child of it; the rate in the request makes up the speed.
+        young = f"asetrate={int(round(44100 * v['young']))},aresample=44100" if v.get('young') else None
+        filt = [x for x in ('aresample=44100', young, _safe_eq(v.get('eq')), LEVEL) if x]
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', mp3, '-af', ','.join(filt), '-ac', '1', out], check=True)
         b, _ = sf.read(out); os.remove(mp3); os.remove(out)
         return _finish(_intonate(b, 44100, mood, text) if EDGE_INTONATE else b, mg)
@@ -468,14 +473,18 @@ VOICES.update({
     # Ira (10): bright, quick and sure. UK Maisie, lower than Noor and Mili.
     'ira': dict(engine='edge', voice='en-GB-MaisieNeural', hz=-16, rate=6, speed=1.0, pitch=1.0, formant='preserved',
                 eq='highpass=f=110,equalizer=f=3000:t=q:w=1.4:g=1.5,lowpass=f=11000', gain_db=0.5),
-    # Monty (7): small, loud, fast and sincere. US Ana, a little higher than Tiger and quick.
-    'monty': dict(engine='edge', voice='en-US-AnaNeural', hz=10, rate=10, speed=1.0, pitch=1.0, formant='preserved',
-                  eq='highpass=f=110,equalizer=f=3000:t=q:w=1.4:g=1.5,lowpass=f=11000', gain_db=1),
+    # Monty (7): small, loud, fast and sincere. Round 3 (Kunal, 2026-12-15: "Make the accent of Monty and Mumma
+    # also better in terms of Hindi accent. The voice is okay"): Swara, the Hindi voice, so his English is Indian
+    # and his Hindi words are read from Devanagari, made a child by a small resample (young=1.12: pitch and
+    # vocal tract up 12%, about 320 Hz like the US Ana voice he had) with no phase vocoder.
+    'monty': dict(engine='edge', voice='hi-IN-SwaraNeural', hz=10, rate=-2, young=1.12, speed=1.0, pitch=1.0,
+                  formant='preserved', eq='highpass=f=110,equalizer=f=3000:t=q:w=1.4:g=1.5,lowpass=f=11000', gain_db=1),
     # Dheeru: a very slow, deep, sleepy snail. UK Ryan, slowed and lowered by the service itself (no resampling).
     'dheeru': dict(engine='edge', voice='en-GB-RyanNeural', hz=-14, rate=-30, speed=1.0, pitch=1.0, formant='preserved',
                    eq='highpass=f=60,equalizer=f=150:t=q:w=1:g=3,equalizer=f=3200:t=q:w=1.2:g=2', gain_db=1),
-    # Mumma (Shalini): warm, brisk, a little dry. Swara, the Hindi voice speaking English, lower and calmer.
-    'mumma': dict(engine='edge', voice='hi-IN-SwaraNeural', hz=-8, rate=-4, speed=1.0, pitch=1.0, formant='preserved',
+    # Mumma (Shalini): warm, brisk, a little dry. Round 3: Neerja (the calmer Indian voice, not Chavanni's Expressive
+    # one), lower and a touch slower, so she sounds like an Indian mother and not like Chavanni.
+    'mumma': dict(engine='edge', voice='en-IN-NeerjaNeural', hz=-12, rate=-4, speed=1.0, pitch=1.0, formant='preserved',
                   eq='highpass=f=90,equalizer=f=3000:t=q:w=1.2:g=1.5', gain_db=0.5),
     # Kulfi Bhaiya: cheerful street seller. Prabhat (Vedas' Baba), brisk and a little higher.
     'kulfi': dict(engine='edge', voice='en-IN-PrabhatNeural', hz=8, rate=4, speed=1.0, pitch=1.0, formant='preserved',
