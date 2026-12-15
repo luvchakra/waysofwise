@@ -15,7 +15,7 @@ const CAP_Y0 = SZ.caption_slots[0].y0, CAP_Y1 = SZ.text_area.captions_y1, CAP_X1
 const html = fs.readFileSync(path.join(ROOT, 'season.html'), 'utf8');
 const css = html.match(/<style>([\s\S]*?)<\/style>/)[1];
 const eps = [];
-for (const f of ['episodes.json', 'vedas.json', 'science.json', 'eng.json', 'sci.json', 'num.json', 'comp.json']) {
+for (const f of ['episodes.json', 'vedas.json', 'science.json', 'eng.json', 'sci.json', 'num.json', 'comp.json', 'mon.json']) {
   const p = path.join(ROOT, f); if (!fs.existsSync(p)) continue;
   for (const e of JSON.parse(fs.readFileSync(p, 'utf8'))) if (e && e.video) eps.push({id: f.replace('.json', '') + '/' + e.id, title: e.title || '', nugget: e.nugget || '', len: e.len || '', langs: !!e.langs});
 }
