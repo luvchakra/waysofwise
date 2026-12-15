@@ -1,0 +1,56 @@
+#!/usr/bin/env node
+/* Player guard: fails when the web player's own text or buttons would sit on top of a voiceover caption.
+   Builds a page from season.html's real CSS with the player's title block (season line, title, nugget, language chip)
+   and button rail, fills it with every published episode of every series, and measures it on reference screens.
+   Fails when the top bar ends below the first caption slot's top, the title block starts above text_area.captions_y1, or the rail starts left of text_area.captions_x1,
+   of the 9:16 picture (production/safe-zones.json), i.e. where the renderers may put captions.
+   The lock chip is left out: a locked episode doesn't play for that viewer, so no captions show under it.
+   Small 16:9 phones (iPhone SE, 375x667) are not covered: there the full block reaches the middle of the picture.
+   Usage: node production/tools/player_guard.js   (needs Playwright with Chromium). Run by the Caption guard workflow. */
+const fs = require('fs'), path = require('path'), os = require('os');
+const { chromium, devices } = require('playwright');
+const ROOT = path.join(__dirname, '..', '..');
+const SZ = JSON.parse(fs.readFileSync(path.join(ROOT, 'production', 'safe-zones.json'), 'utf8'));
+const CAP_Y0 = SZ.caption_slots[0].y0, CAP_Y1 = SZ.text_area.captions_y1, CAP_X1 = SZ.text_area.captions_x1;
+const html = fs.readFileSync(path.join(ROOT, 'season.html'), 'utf8');
+const css = html.match(/<style>([\s\S]*?)<\/style>/)[1];
+const eps = [];
+for (const f of ['episodes.json', 'vedas.json', 'science.json', 'eng.json', 'sci.json', 'num.json', 'comp.json']) {
+  const p = path.join(ROOT, f); if (!fs.existsSync(p)) continue;
+  for (const e of JSON.parse(fs.readFileSync(p, 'utf8'))) if (e && e.video) eps.push({id: f.replace('.json', '') + '/' + e.id, title: e.title || '', nugget: e.nugget || '', len: e.len || '', langs: !!e.langs});
+}
+const fonts = 'file://' + path.join(ROOT, 'fonts', 'fonts.css');
+const page = `<!doctype html><html><head><meta name=viewport content="width=device-width"><link rel="stylesheet" href="${fonts}"><style>${css}</style></head><body>
+<header class="top"><div><a class="act bk"></a><div class="ttl"><h1>The Ways of Superstitions</h1><nav class="seas"><button>Season 1</button><button>Season 2</button><button>Season 3</button></nav></div><button class="act"></button></div></header>
+<div class="slide"><div class="stage"><div class="meta"><small></small><button class="lgchip">Watch in Hindi</button><h2></h2><p></p></div>
+<div class="rail">${'<button class="act"></button>'.repeat(8)}</div><div class="ctl"><button class="ppb"></button></div></div></div></body></html>`;
+const file = path.join(os.tmpdir(), 'player_guard.html'); fs.writeFileSync(file, page);
+const SCREENS = [['Pixel 7', devices['Pixel 7']], ['iPhone 14 Pro Max', devices['iPhone 14 Pro Max']], ['iPhone 13 mini', devices['iPhone 13 Mini']],
+  ['Galaxy S9+', devices['Galaxy S9+']], ['Galaxy S8 (360x740)', devices['Galaxy S8']], ['iPad Mini', devices['iPad Mini']],
+  ['Laptop 1280x720', {viewport: {width: 1280, height: 720}}], ['Desktop 1920x1080', {viewport: {width: 1920, height: 1080}}]];
+(async () => {
+  const b = await chromium.launch(); let bad = 0;
+  for (const [name, opt] of SCREENS) {
+    if (!opt) { console.log(`skip ${name}: not in this Playwright`); continue; }
+    const c = await b.newContext(opt), p = await c.newPage();
+    await p.goto('file://' + file); await p.evaluate(() => document.fonts.ready);
+    const r = await p.evaluate(eps => {
+      const st = document.querySelector('.stage'), m = st.querySelector('.meta'), rail = st.querySelector('.rail');
+      const W = st.clientWidth, H = st.clientHeight, vh = Math.min(H, W * 16 / 9), vw = vh * 9 / 16, top = (H - vh) / 2, left = (W - vw) / 2;
+      let worst = [9, ''];
+      for (const e of eps) {
+        m.querySelector('small').textContent = 'Season 1 · Episode 1 · ' + e.len; m.querySelector('h2').textContent = e.title;
+        m.querySelector('p').textContent = e.nugget; m.querySelector('.lgchip').style.display = e.langs ? '' : 'none';
+        const y = (m.offsetTop - top) / vh; if (y < worst[0]) worst = [y, e.id];
+      }
+      // the top bar's buttons, series name and season chips (not its fade) must end above the captions' top
+      const hb = Math.max(...[...document.querySelectorAll('header.top .act, header.top h1, header.top .seas')].map(n => n.getBoundingClientRect().bottom));
+      return {meta: worst, rail: (rail.offsetLeft - left) / vw, head: (hb - st.getBoundingClientRect().top - top) / vh};
+    }, eps);
+    const ok = r.meta[0] >= CAP_Y1 - 0.002 && r.rail >= CAP_X1 - 0.002 && r.head <= CAP_Y0 + 0.002;
+    const pc = v => (v * 100).toFixed(1) + '%';
+    console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}: top bar to ${pc(r.head)} (captions from ${pc(CAP_Y0)}); title block from ${pc(r.meta[0])} (${r.meta[1]}; captions end ${pc(CAP_Y1)}); rail from ${pc(r.rail)} (captions end ${pc(CAP_X1)})`);
+    bad += !ok; await c.close();
+  }
+  await b.close(); console.log(`${eps.length} episodes checked`); process.exit(bad ? 1 : 0);
+})();

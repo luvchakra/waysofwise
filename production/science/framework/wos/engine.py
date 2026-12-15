@@ -690,13 +690,12 @@ def _scene(ep, s, tl, actors=True):
 
 
 def caption_slot(ep, s):
-    """(slot, align) for a shot's captions, cached per shot. Story override: EP.shot(..., sub=<slot name>)."""
+    """(slot, align) for a shot's captions, cached per shot. A story can prefer a slot: EP.shot(..., sub=<slot name>)."""
     if getattr(s, '_slot', None):
         return s._slot
     want = s.sub or ep.sub
-    if want in safezone.SLOT and (s.sub or want not in safezone.LEGACY):
-        s._slot = (want, 'center')
-        return s._slot
+    # a story's slot (EP.shot(..., sub=...)) is tried first, but never kept if it covers a character or a face
+    prefer = want if want in safezone.SLOT and (s.sub or want not in safezone.LEGACY) else None
     masks, faces = [], []
     if s.actors:
         for k in (0.1, 0.35, 0.6, 0.9):
@@ -723,7 +722,7 @@ def caption_slot(ep, s):
 
     def box(slot, align):   # the shot's longest caption page, so every page of the shot fits where it is placed
         return caption_box(ctx, longest[0], longest[1], slot, align)[0]
-    s._slot, s._slot_scores = safezone.choose(masks, box, faces)
+    s._slot, s._slot_scores = safezone.choose(masks, box, faces, prefer)
     return s._slot
 
 
