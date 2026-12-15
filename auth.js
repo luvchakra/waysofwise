@@ -10,7 +10,6 @@
    window.WOTW_AUTH.user()                     -> the signed-in Supabase user (with user_metadata), or null
    window.WOTW_AUTH.signOut(), .onChange(fn)
    window.WOTW_AUTH.check()                    -> false (and signed out on this device) when the server has ended the session
-   window.WOTW_AUTH.firstSignIn()              -> true right after a brand-new account signs in for the first time
    window.WOTW_AUTH.arrived()                  -> true when this page was opened by a sign-in link
    Every sign-in comes back to /account (add it to Supabase -> Authentication -> URL Configuration -> Redirect URLs). */
 (function(){
@@ -70,7 +69,7 @@
   /* Everything this device remembers about the viewer. Signing out (or the server ending the session) removes all of it,
      so nothing of theirs (picture, badge, name, email, watch history, offline copies) stays on a shared phone.
      Device settings that say nothing about the person (language, quality, captions, autoplay) stay. */
-  const MINE = ['wotw.tier', 'wotw.lastEmail', 'wotw.pendingName', 'wotw.prog', 'wotw.dirty', 'wotw.claims', 'wotw.offmax', 'wotw.admin.series', 'wotw.owner', 'wotw.welcomed'];
+  const MINE = ['wotw.tier', 'wotw.lastEmail', 'wotw.pendingName', 'wotw.prog', 'wotw.dirty', 'wotw.claims', 'wotw.offmax', 'wotw.admin.series', 'wotw.owner', 'wotw.next'];
   function wipeLocal(){
     try { MINE.concat([KEY, KEY + '-code-verifier', KEY + '-user']).forEach(k => localStorage.removeItem(k)); } catch(e){}
     try { Object.keys(localStorage).filter(k => /^sb-.*-auth-token/.test(k)).forEach(k => localStorage.removeItem(k)); } catch(e){}
@@ -100,15 +99,8 @@
     const sb = await client(); if (sb) try { await sb.auth.signOut({scope: 'local'}); } catch(e){}
     wipeLocal();
   }
-  /* true for an account's very first sign-in: the sign-in time is (within two minutes) the moment the account was
-     created or its email confirmed, and it was moments ago. Used to send brand-new viewers to Home. */
-  async function firstSignIn(){
-    const u = await user(); if (!u || !u.last_sign_in_at) return false;
-    const last = Date.parse(u.last_sign_in_at), first = Date.parse(u.email_confirmed_at || u.confirmed_at || u.created_at);
-    return Math.abs(last - first) < 120000 && Date.now() - last < 15 * 60000;
-  }
   async function onChange(f){ const sb = await client(); if (sb) sb.auth.onAuthStateChange(f); }
   // pages that already loaded the library (account, admin) start the client now so an emailed sign-in link is picked up
   if (window.supabase) client();
-  window.WOTW_AUTH = {client, token, account, signIn, signUp, logIn, google, resetPassword, setPassword, user, settings, setAvatar, signOut, onChange, check, firstSignIn, arrived: () => ARRIVED};
+  window.WOTW_AUTH = {client, token, account, signIn, signUp, logIn, google, resetPassword, setPassword, user, settings, setAvatar, signOut, onChange, check, arrived: () => ARRIVED};
 })();
