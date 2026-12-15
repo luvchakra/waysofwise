@@ -48,6 +48,23 @@
    "say": "DEE-dee: both long, soft (dental) d",
    "edge": "Deedee"
   },
+  "samosa": {
+   "hi": "समोसा",
+   "say": "suh-MO-saa"
+  },
+  "idli": {
+   "hi": "इडली",
+   "say": "ID-lee: hard d"
+  },
+  "roti": {
+   "hi": "रोटी",
+   "say": "RO-tee: o as in 'go', hard t"
+  },
+  "dal": {
+   "hi": "दाल",
+   "say": "DAAL: long aa, soft d",
+   "edge": "Daal"
+  },
   "_science": "The Ways of Science (Gulmohar Society)",
   "mili": {
    "hi": "मिली",

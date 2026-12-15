@@ -44,7 +44,7 @@ EP.lines([
     ('m6', 'myna', "[sure]A comma has another job too. It sits between the things in a list. Rumi, what's in the tiffin?"),
     ('r6', 'rumi', "[sure]Roti, dal, rice and pickle."),
     ('m7', 'myna', "[kind]A comma after each thing, and \"and\" before the last one. Without commas, it's one very strange dish."),
-    ('b5', 'bittu', "[thinking]Rotidalriceandpickle. [joy]Actually, that sounds tasty."),
+    ('b5', 'bittu', "[thinking]Roti-dal-rice-and-pickle. [joy]Actually, that sounds tasty."),
     ('m8', 'myna', "[smug]Next mark. Bittu, ask Nanu something."),
     ('b6', 'bittu', "[question]Nanu, is the train late?"),
     ('m9', 'myna', "[sure]A sentence that asks ends with a question mark. See the curly hook on top? It's waiting to catch an answer."),
