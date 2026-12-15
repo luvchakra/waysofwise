@@ -1,0 +1,339 @@
+{
+ "_how": "Hindi names and words for every series. Key: the word in lower case as the script spells it. hi: Devanagari (Kokoro voices say it with Hindi sounds). say: how it sounds in everyday Hindi, for people. edge: respelling for Microsoft voices, either one string or {voice: respelling, '*': default}; Indian (en-IN) voices keep the script's spelling unless 'en-IN' is given. ipa: optional hand-made Kokoro sounds. See names.py and RENDER-NOTES.md.",
+ "only_next_to_hindi": [
+  "main",
+  "par",
+  "se",
+  "ka"
+ ],
+ "words": {
+  "_english": "The Ways of English (Shabdpur)",
+  "bittu": {
+   "hi": "बिट्टू",
+   "say": "BIT-too: short i, hard doubled t, long oo",
+   "edge": "Bittoo"
+  },
+  "rumi": {
+   "hi": "रूमी",
+   "say": "ROO-mee: both vowels long",
+   "edge": "Roomee"
+  },
+  "nanu": {
+   "hi": "नानू",
+   "say": "NAA-noo",
+   "edge": "Naanoo"
+  },
+  "chompu": {
+   "hi": "चोम्पू",
+   "say": "CHOM-poo: o as in 'go', long oo",
+   "edge": "Chompoo"
+  },
+  "shabdpur": {
+   "hi": "शब्दपुर",
+   "say": "SHUBD-pur",
+   "edge": "Shubdpoor"
+  },
+  "paratha": {
+   "hi": "पराठा",
+   "say": "puh-RAA-ṭhaa: short first a, long second, hard t",
+   "edge": "paraata"
+  },
+  "chalo": {
+   "hi": "चलो",
+   "say": "chuh-LO: short a like 'cut', o as in 'go'",
+   "edge": "Chuhlo"
+  },
+  "didi": {
+   "hi": "दीदी",
+   "say": "DEE-dee: both long, soft (dental) d",
+   "edge": "Deedee"
+  },
+  "_science": "The Ways of Science (Gulmohar Society)",
+  "mili": {
+   "hi": "मिली",
+   "say": "MI-lee: short i, long ee",
+   "edge": "Milee"
+  },
+  "gappu": {
+   "hi": "गप्पू",
+   "say": "GUP-poo: short a like 'cup', doubled p, long oo",
+   "edge": "Guppoo"
+  },
+  "chipku": {
+   "hi": "चिपकू",
+   "say": "CHIP-koo",
+   "edge": "Chipkoo"
+  },
+  "dabba": {
+   "hi": "डब्बा",
+   "say": "DUB-baa: hard d, short a like 'cub', doubled b, long final aa",
+   "edge": {
+    "en-GB-MaisieNeural": "Dubbah",
+    "*": "Dubba"
+   }
+  },
+  "aai": {
+   "hi": "आई",
+   "say": "AA-ee: long aa then ee, two beats",
+   "edge": "Aaee"
+  },
+  "joshi": {
+   "hi": "जोशी",
+   "say": "JO-shee",
+   "edge": "Joshee"
+  },
+  "gulmohar": {
+   "hi": "गुलमोहर",
+   "say": "GUL-mo-hur: u as in 'put'",
+   "edge": "Gulmohur"
+  },
+  "chhipkali": {
+   "hi": "छिपकली",
+   "say": "CHHIP-kuh-lee"
+  },
+  "chee": {
+   "hi": "छी",
+   "say": "chhee: breathy ch, long ee",
+   "edge": "Chee"
+  },
+  "chhee": {
+   "hi": "छी",
+   "say": "chhee",
+   "edge": "Chee"
+  },
+  "kyun": {
+   "hi": "क्यों",
+   "say": "kyoñ: one beat, nasal o",
+   "edge": "Kyo"
+  },
+  "chana": {
+   "hi": "चना",
+   "say": "chuh-NAA"
+  },
+  "moong": {
+   "hi": "मूँग",
+   "say": "moong: long oo, nasal"
+  },
+  "chappals": {
+   "hi": "चप्पल",
+   "say": "CHUP-pul"
+  },
+  "diwali": {
+   "hi": "दिवाली",
+   "say": "di-VAA-lee: soft d, long aa"
+  },
+  "laddoo": {
+   "hi": "लड्डू",
+   "say": "LUD-doo: hard doubled d",
+   "edge": "luddoo"
+  },
+  "laddoos": {
+   "hi": "लड्डू",
+   "say": "LUD-doo",
+   "edge": "luddoos"
+  },
+  "arre": {
+   "hi": "अरे",
+   "say": "uh-RAY: tapped r",
+   "edge": "Uhray"
+  },
+  "_computers": "The Ways of Computers (Fix-It Point)",
+  "kabir": {
+   "hi": "कबीर",
+   "say": "kuh-BEER",
+   "edge": "Kubeer"
+  },
+  "chutki": {
+   "hi": "चुटकी",
+   "say": "CHUT-kee: u as in 'put', hard t",
+   "edge": {
+    "en-US-AnaNeural": "Chut-kee",
+    "*": "Chutkee"
+   }
+  },
+  "mausa": {
+   "hi": "मौसा",
+   "say": "MAU-saa: ow as in 'how', long aa",
+   "edge": "Mowsaa"
+  },
+  "rafiq": {
+   "hi": "रफ़ीक़",
+   "say": "ruh-FEEK",
+   "edge": "Rufeek"
+  },
+  "billo": {
+   "hi": "बिल्लो",
+   "say": "BIL-lo",
+   "edge": "Billo"
+  },
+  "nani": {
+   "hi": "नानी",
+   "say": "NAA-nee: long aa, long ee (not 'nanny')",
+   "edge": "Naanee"
+  },
+  "gulab": {
+   "hi": "गुलाब",
+   "say": "gu-LAAB",
+   "edge": {
+    "en-US-AnaNeural": "goolahb",
+    "*": "goo-laab"
+   }
+  },
+  "jamun": {
+   "hi": "जामुन",
+   "say": "JAA-mun",
+   "edge": {
+    "en-US-AnaNeural": "jahmun",
+    "*": "jaamun"
+   }
+  },
+  "halwai": {
+   "hi": "हलवाई",
+   "say": "hul-VAA-ee",
+   "edge": "hul-why"
+  },
+  "bhaiya": {
+   "hi": "भैया",
+   "say": "BHAI-yaa",
+   "edge": "Bhai-yaa"
+  },
+  "chacha": {
+   "hi": "चाचा",
+   "say": "CHAA-chaa",
+   "ipa": "tʃˈɑːtʃˌɑː",
+   "edge": "Chaa-chaa"
+  },
+  "andar": {
+   "hi": "अंदर",
+   "say": "UN-dur"
+  },
+  "chalte": {
+   "hi": "चलते",
+   "say": "CHUL-tay"
+  },
+  "_numbers": "The Ways of Numbers (Ek Number Kirana Store)",
+  "shunya": {
+   "hi": "शून्य",
+   "say": "SHOON-yuh: long oo, short final a",
+   "edge": {
+    "en-US-AnaNeural": "Shoon-ya",
+    "*": null
+   }
+  },
+  "shunyas": {
+   "hi": "शून्य",
+   "say": "SHOON-yuh",
+   "edge": {
+    "en-US-AnaNeural": "Shoonyuhs",
+    "*": null
+   }
+  },
+  "noor": {
+   "hi": "नूर",
+   "say": "noor: long oo, tapped r",
+   "edge": "Noorr"
+  },
+  "babloo": {
+   "hi": "बबलू",
+   "say": "BUB-loo",
+   "edge": "Bub-loo"
+  },
+  "gilli": {
+   "hi": "गिल्ली",
+   "say": "GIL-lee: doubled l",
+   "edge": "Gillee"
+  },
+  "khata": {
+   "hi": "खाता",
+   "say": "KHAA-taa: breathy k, soft t",
+   "edge": "khaa-taa"
+  },
+  "kirana": {
+   "hi": "किराना",
+   "say": "ki-RAA-naa",
+   "edge": "kiraanaa"
+  },
+  "dadi": {
+   "hi": "दादी",
+   "say": "DAA-dee: long aa, soft d (not 'daddy')"
+  },
+  "mujhe": {
+   "hi": "मुझे",
+   "say": "MU-jhay",
+   "edge": "Mujhay"
+  },
+  "nahi": {
+   "hi": "नहीं",
+   "say": "nuh-HEEN",
+   "edge": "nahin"
+  },
+  "chahiye": {
+   "hi": "चाहिए",
+   "say": "CHAA-hi-yay",
+   "edge": "chaahee-yay"
+  },
+  "main": {
+   "hi": "मैं",
+   "say": "mai (nasal), only next to other Hindi words"
+  },
+  "kuch": {
+   "hi": "कुछ",
+   "say": "kuchh"
+  },
+  "mere": {
+   "hi": "मेरे",
+   "say": "MAY-ray"
+  },
+  "bina": {
+   "hi": "बिना",
+   "say": "bi-NAA"
+  },
+  "par": {
+   "hi": "पर",
+   "say": "pur, only next to other Hindi words"
+  },
+  "se": {
+   "hi": "से",
+   "say": "say, only next to other Hindi words"
+  },
+  "shuru": {
+   "hi": "शुरू",
+   "say": "shu-ROO"
+  },
+  "ka": {
+   "hi": "का",
+   "say": "kaa, only next to other Hindi words"
+  },
+  "aaj": {
+   "hi": "आज",
+   "say": "aaj"
+  },
+  "sawaal": {
+   "hi": "सवाल",
+   "say": "suh-VAAL"
+  },
+  "sifr": {
+   "hi": "सिफ़्र",
+   "say": "sifr"
+  },
+  "moongphali": {
+   "hi": "मूँगफली",
+   "say": "MOONG-phuh-lee",
+   "edge": "moongphulee"
+  },
+  "desi": {
+   "hi": "देसी",
+   "say": "DAY-see",
+   "edge": "Daysee"
+  },
+  "brahmagupta": {
+   "hi": "ब्रह्मगुप्त",
+   "say": "BRUH-muh-GUPT",
+   "edge": "Bruhmuhgupt"
+  },
+  "india": {
+   "hi": "इंडिया",
+   "say": "IN-dyaa (no r at the end)"
+  }
+ }
+}

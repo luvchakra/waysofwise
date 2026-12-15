@@ -10,7 +10,7 @@ its voice settings change."""
 import sys, os, re, json, hashlib, subprocess, importlib.util
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
-from comp import voices
+from comp import voices, hindi
 
 KEEP_CAPS = {'TV', 'OK'}
 
@@ -19,6 +19,17 @@ def spoken(text):
     """ALL-CAPS words are for the screen; voices say them as normal words (some engines spell caps out)."""
     return re.sub(r"\b[A-Z]{2,}\b", lambda m: m.group(0) if m.group(0) in KEEP_CAPS else m.group(0).capitalize()
                   if m.start() == 0 or text[:m.start()].rstrip()[-1:] in '.!?]' else m.group(0).lower(), text)
+
+
+def hindi_sig(say, v):
+    """What the engine gets for the Hindi words of a line, so a change in production/hindi/lexicon.json
+    voices those lines again (and only those)."""
+    if not hindi.has_hindi(say):
+        return []
+    if v.get('engine') == 'edge':
+        return [hindi.edge_text(say, v['voice'])]
+    words = sorted({s[2] for s in hindi.hindi_spans(say) if s[3]})
+    return [[w, hindi.WORDS[w], hindi.FIXED.get(w)] for w in words] + ['h1']
 
 
 def load(path):
@@ -37,7 +48,7 @@ def main(path):
     new = {}
     for lid, who, text in st.lines():
         say = spoken(text)
-        key = hashlib.sha1(json.dumps([say, voices.VOICES[who], 'v1'], sort_keys=True).encode()).hexdigest()[:12]
+        key = hashlib.sha1(json.dumps([say, voices.VOICES[who], 'v1'] + hindi_sig(say, voices.VOICES[who]), sort_keys=True).encode()).hexdigest()[:12]
         flac = os.path.join(out, f'{lid}.flac')
         if man.get(lid, {}).get('key') == key and os.path.exists(flac):
             new[lid] = man[lid]
