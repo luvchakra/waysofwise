@@ -1,4 +1,4 @@
-"""The Ways of Science, Season 1, Episode 3: The Lemon Security Guard (nimbu-mirchi against nazar).
+"""The Ways of Superstitions, Season 1, Episode 3: The Lemon Security Guard (nimbu-mirchi against nazar).
 
 Episode-local additions (kept in this file so the shared framework stays untouched while other episodes render):
 - Hindi words: bechara, ek, hazaar, shikanji (merge into wos/hindi.py WORDS later).
@@ -411,7 +411,7 @@ BOARDS['insects'] = board_insects
 
 # ================================================================ the episode
 EP = Episode(
-    id='wos03', title='The Lemon Security Guard', subtitle='The Ways of Science · Episode 3',
+    id='wos03', title='The Lemon Security Guard', subtitle='The Ways of Superstitions · Episode 3',
     nugget="Feeling safe and being safe are two different experiments.",
     nugget_sub="Kaalu's Rule #3. For safety, use a lock. For sales, use a good price.",
     source='', tod='morning', rain=False, seed=13,
@@ -441,7 +441,7 @@ EP.lines([
     ('p4', 'pappu', "[joy]Arre wah! Fresh shikanji! Only ten rupees!"),
     ('t3', 'tara', "[joy]Next customer, please!"),
     ('k10', 'kaalu', "Kaalu's Rule number three. Feeling safe and being safe are two different experiments."),
-    ('k11', 'kaalu', "For safety, use a lock. [sure]For sales, use a good price. [neutral]This was The Ways of Science."),
+    ('k11', 'kaalu', "For safety, use a lock. [sure]For sales, use a good price. [neutral]This was The Ways of Superstitions."),
 ])
 
 FILL = lambda tl, d: min(1.0, max(0.0, (tl - 0.4) / max(d * 0.82 - 0.4, 0.5)))   # board draws in step with the lines

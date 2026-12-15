@@ -1,4 +1,4 @@
-"""The Ways of Science, Season 2, Episode 6 (episode 16): Don't Step Over Me! (stepping over a child stops their growth).
+"""The Ways of Superstitions, Season 2, Episode 6 (episode 16): Don't Step Over Me! (stepping over a child stops their growth).
 
 Everything new for this episode (lying-down Tara, the rice sack and spill, the doorframe height chart, the tape measure,
 the dal-rice plate, the one-room flashback set, three Lab boards, the rice/zip SFX and new Hindi words) is registered
@@ -16,7 +16,7 @@ hindi.WORDS.update({'jaldi': 'जल्दी', 'neend': 'नींद', 'khana'
 hindi.EDGE.update({'diwali': 'Dee-vaa-lee'})
 
 EP = Episode(
-    id='wos16', title="Don't Step Over Me!", subtitle='The Ways of Science · Season 2 · Episode 6',
+    id='wos16', title="Don't Step Over Me!", subtitle='The Ways of Superstitions · Season 2 · Episode 6',
     nugget="Ask what could actually change the result.",
     nugget_sub="Kaalu's Rule #16. Height listens to genes, food and sleep, not to who walked past.",
     source='', tod='morning', rain=False, seed=16,
@@ -51,7 +51,7 @@ EP.lines([
     ('t3', 'tara', "[joy]One whole centimetre!"),
     ('k10', 'kaalu', "[sure]My turn. [disappointed]Hmm. [sarcastic]Genes."),
     ('k11', 'kaalu', "Kaalu's Rule number sixteen. Ask what could actually change the result."),
-    ('k12', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Science."),
+    ('k12', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Superstitions."),
 ])
 
 GOLD = (0.98, 0.86, 0.45)

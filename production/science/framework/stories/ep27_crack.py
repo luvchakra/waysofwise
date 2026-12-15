@@ -1,4 +1,4 @@
-"""The Ways of Science, Season 3, Episode 27 (S3E7): Crack! Pop! Arthritis?
+"""The Ways of Superstitions, Season 3, Episode 27 (S3E7): Crack! Pop! Arthritis?
 
 Self-contained: Pappu's vest/old/flashback looks, grown-up Tara, the clothesline birds, the LAB BOOK close-up,
 the future calendar, four Lab boards, new SFX (crack, flap, flip) and new Hindi words are registered from this
@@ -66,7 +66,7 @@ score.Mix.sfx_at = _sfx
 
 # ---------------------------------------------------------------- episode
 EP = Episode(
-    id='wos27', title='Crack! Pop! Arthritis?', subtitle='The Ways of Science · Episode 27',
+    id='wos27', title='Crack! Pop! Arthritis?', subtitle='The Ways of Superstitions · Episode 27',
     nugget='A fair test changes one thing and compares.',
     nugget_sub="Kaalu's Rule #27. Same person, one change.",
     source='', tod='morning', rain=False, seed=27,
@@ -102,7 +102,7 @@ EP.lines([
     ('p4', 'pappu_vest', "[shock]Sixty YEARS?"),
     ('k12', 'kaalu', "[sarcastic]Four seconds. Experiment over."),
     ('k13', 'kaalu', "Kaalu's Rule number twenty-seven. A fair test changes one thing... [sure]and compares."),
-    ('k14', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Science."),
+    ('k14', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Superstitions."),
 ])
 
 # ---------------------------------------------------------------- timing helpers: tie drawings and SFX to the voice

@@ -1,4 +1,4 @@
-"""The Ways of Science, Season 3, Episode 24: When the Earth Shook (the serpent under the Earth vs plate tectonics).
+"""The Ways of Superstitions, Season 3, Episode 24: When the Earth Shook (the serpent under the Earth vs plate tectonics).
 
 Self-contained: new boards (plates, india, slip, seismo), sets ('biscuit' close-up, 'myths' parchment), props (table,
 steel plate rack, hanging fan, incense), SFX (rumble, rattle, crack, needle), two non-speaking kids and the new Hindi
@@ -64,7 +64,7 @@ score.Mix.sfx_at = _sfx
 
 # ---------------------------------------------------------------- episode
 EP = Episode(
-    id='wos24', title='When the Earth Shook', subtitle='The Ways of Science · Episode 24',
+    id='wos24', title='When the Earth Shook', subtitle='The Ways of Superstitions · Episode 24',
     nugget='Big events have big, measurable causes.',
     nugget_sub="Kaalu's Rule #24. Earthquake? Drop, Cover, Hold On.",
     source='', tod='morning', rain=False, seed=24,

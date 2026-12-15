@@ -1,4 +1,4 @@
-"""The Ways of Science, Season 2, Episode 12: The Left Eye Alert (a twitching left eye means bad news).
+"""The Ways of Superstitions, Season 2, Episode 12: The Left Eye Alert (a twitching left eye means bad news).
 
 Self-contained like the Season 1 parallel episodes: new boards, props and Hindi words are registered from this file
 at import, and the one-eye twitch / sleep mask is a small wrapper around people._eye, so the shared wos/ stays untouched.
@@ -15,7 +15,7 @@ hindi.WORDS.update({'amma': 'अम्मा'})
 hindi.EDGE.update({'amma': 'Um-maa'})
 
 EP = Episode(
-    id='wos12', title='The Left Eye Alert', subtitle='The Ways of Science · Episode 12',
+    id='wos12', title='The Left Eye Alert', subtitle='The Ways of Superstitions · Episode 12',
     nugget="Check the boring explanation first.",
     nugget_sub="Kaalu's Rule #12. A twitching eyelid is a tired muscle, not a fortune teller.",
     source='', tod='morning', rain=False, seed=22,
@@ -47,7 +47,7 @@ EP.lines([
     ('k9', 'kaalu', "[sarcastic]It's called sleep."),
     ('p4', 'pappu', "[joy]And the order came anyway! [excited]Arre wah! Boring explanation, good business!"),
     ('k10', 'kaalu', "Kaalu's Rule number twelve. Check the boring explanation first."),
-    ('k11', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Science."),
+    ('k11', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Superstitions."),
 ])
 
 GOLD = (0.98, 0.86, 0.45)

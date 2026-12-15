@@ -1,4 +1,4 @@
-"""The Ways of Science, Season 1, Episode 8: The Great Eclipse Lockdown (eating during a solar eclipse)."""
+"""The Ways of Superstitions, Season 1, Episode 8: The Great Eclipse Lockdown (eating during a solar eclipse)."""
 import math
 from wos.engine import *
 from wos import hindi
@@ -8,7 +8,7 @@ hindi.WORDS.update({'rahu': 'राहु', 'ketu': 'केतु', 'aryabhata':
                     'tulsi': 'तुलसी', 'chhalni': 'छलनी', 'khana': 'खाना', 'bandh': 'बंद', 'karo': 'करो'})
 
 EP = Episode(
-    id='wos08', title='The Great Eclipse Lockdown', subtitle='The Ways of Science · Episode 8',
+    id='wos08', title='The Great Eclipse Lockdown', subtitle='The Ways of Superstitions · Episode 8',
     nugget="Fear the real risk, not the imaginary one.",
     nugget_sub="Kaalu's Rule #8. Protect your eyes. Your lunch is fine.",
     source='', tod='morning', rain=False, seed=18,
@@ -42,7 +42,7 @@ EP.lines([
     ('p5', 'pappu', "[thinking]Hmm... [joy]Tasty only."),
     ('k10', 'kaalu', "Our ancestors had the story, and the science. [sure]We get to choose."),
     ('k11', 'kaalu', "Kaalu's Rule number eight. Fear the real risk, not the imaginary one."),
-    ('k12', 'kaalu', "Protect your eyes. [sarcastic]Your lunch is fine. [neutral]This was The Ways of Science."),
+    ('k12', 'kaalu', "Protect your eyes. [sarcastic]Your lunch is fine. [neutral]This was The Ways of Superstitions."),
 ])
 
 

@@ -1,4 +1,4 @@
-"""The Ways of Science, Season 1, Episode 4: Nails After Dark (never cut your nails after sunset)."""
+"""The Ways of Superstitions, Season 1, Episode 4: Nails After Dark (never cut your nails after sunset)."""
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from wos.engine import *
@@ -7,7 +7,7 @@ from ep04_lines import LINES, NEW_WORDS
 hindi.WORDS.update(NEW_WORDS)
 
 EP = Episode(
-    id='wos04', title='Nails After Dark', subtitle='The Ways of Science · Episode 4',
+    id='wos04', title='Nails After Dark', subtitle='The Ways of Superstitions · Episode 4',
     nugget="Ask why a rule began. If the reason is gone, the rule can retire.",
     nugget_sub="Kaalu's Rule #4.",
     source='', tod='night', rain=False, seed=14)

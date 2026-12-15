@@ -1,4 +1,4 @@
-"""The Ways of Science, Season 2, Episode 15: Who's Remembering Pappu? (hiccups mean someone remembers you)."""
+"""The Ways of Superstitions, Season 2, Episode 15: Who's Remembering Pappu? (hiccups mean someone remembers you)."""
 import math
 import numpy as np
 from wos.engine import *
@@ -12,7 +12,7 @@ hindi.WORDS.update({'hichki': 'हिचकी', 'mausi': 'मौसी', 'bua':
 hindi.EDGE.update({'chacha': 'Chah-chah'})
 
 EP = Episode(
-    id='wos15', title="Who's Remembering Pappu?", subtitle='The Ways of Science · Episode 15',
+    id='wos15', title="Who's Remembering Pappu?", subtitle='The Ways of Superstitions · Episode 15',
     nugget="If a claim can't be checked, it can't be trusted.",
     nugget_sub="Kaalu's Rule #15. A claim that can never be wrong can never be tested.",
     source='', tod='morning', rain=False, seed=25,
@@ -46,7 +46,7 @@ EP.lines([
     ('p5', 'pappu', "[question]Hello? Mausi? [shock]You were thinking of me? Just now?"),
     ('p6', 'pappu', "[shock]She remembered me... [surprised]and NO hiccup!"),
     ('k11', 'kaalu', "Kaalu's Rule number fifteen. If a claim can't be checked, it can't be trusted."),
-    ('k12', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Science."),
+    ('k12', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Superstitions."),
 ])
 
 GOLD = (0.98, 0.86, 0.45)

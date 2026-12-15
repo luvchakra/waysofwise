@@ -1,4 +1,4 @@
-"""The Ways of Science, Season 2, Episode 18: Whistle and the Snakes Will Come (whistling at night calls snakes).
+"""The Ways of Superstitions, Season 2, Episode 18: Whistle and the Snakes Will Come (whistling at night calls snakes).
 
 Everything new for this episode (the night roof, three Lab boards, the snake, Pappu's torch and stick, the village
 flashback, the nature-documentary phone, the whistle SFX and the new Hindi words) is registered from this file into
@@ -433,7 +433,7 @@ def rats_fx(ctx, tl, tg, d):
 
 # ------------------------------------------------------------------ the episode
 EP = Episode(
-    id='wos18', title='Whistle and the Snakes Will Come', subtitle='The Ways of Science · Episode 18',
+    id='wos18', title='Whistle and the Snakes Will Come', subtitle='The Ways of Superstitions · Episode 18',
     nugget='Ask how it would even work.',
     nugget_sub="Kaalu's Rule #18. Snakes feel the ground, they don't hear your whistle.",
     source='', tod='night', rain=False, seed=18,
@@ -461,7 +461,7 @@ EP.lines([
     ('p3', 'pappu', "[scared]Saanp! Snake! Snake!"),
     ('t3', 'tara', "[sarcastic]It's TV, Chacha."),
     ('k9', 'kaalu', "Kaalu's Rule number eighteen. Ask how it would even work."),
-    ('k10', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Science."),
+    ('k10', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Superstitions."),
 ])
 
 FILL = lambda tl, d: min(1.0, max(0.0, (tl - 0.4) / max(d * 0.82 - 0.4, 0.5)))

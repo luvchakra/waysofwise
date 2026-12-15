@@ -1,4 +1,4 @@
-"""The Ways of Science, Season 3, Episode 5 (episode 25): Lightning Never Strikes Twice.
+"""The Ways of Superstitions, Season 3, Episode 5 (episode 25): Lightning Never Strikes Twice.
 
 Lightning myths: shelter under a big tree; lightning never strikes the same place twice; cover the mirrors.
 The most important safety episode of the series.
@@ -615,7 +615,7 @@ def drips(x, y, w=160):
 
 # ------------------------------------------------------------------ the episode
 EP = Episode(
-    id='wos25', title='Lightning Never Strikes Twice', subtitle='The Ways of Science · Episode 25',
+    id='wos25', title='Lightning Never Strikes Twice', subtitle='The Ways of Superstitions · Episode 25',
     nugget='When safety is at stake, follow the tested advice.',
     nugget_sub="Kaalu's Rule #25. When thunder roars, go indoors.",
     source='', tod='dusk', rain=False, seed=25,
@@ -647,7 +647,7 @@ EP.lines([
     ('l1', 'lallan', "[surprised]Arre, Pappu-ji! Come in, come in!"),
     ('p3', 'pappu', "[joy]Damini ji, thank you!"),
     ('k13', 'kaalu', "Kaalu's Rule number twenty-five. When safety is at stake, follow the tested advice."),
-    ('k14', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Science."),
+    ('k14', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Superstitions."),
 ])
 
 FILL = lambda tl, d: min(1.0, max(0.0, (tl - 0.4) / max(d * 0.82 - 0.4, 0.5)))

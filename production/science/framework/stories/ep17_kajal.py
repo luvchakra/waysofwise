@@ -1,4 +1,4 @@
-"""The Ways of Science, Season 2, Episode 17: The Kajal Shield (kajal/surma in a newborn's eyes against nazar;
+"""The Ways of Superstitions, Season 2, Episode 17: The Kajal Shield (kajal/surma in a newborn's eyes against nazar;
 some traditional surma contains lead).
 
 Everything new for this episode (Lallan's baby, the gully aunty and the young mother, the surma pot and kajal pencil,
@@ -451,7 +451,7 @@ def baby_tail(t0):
 
 # ------------------------------------------------------------------ the episode
 EP = Episode(
-    id='wos17', title='The Kajal Shield', subtitle='The Ways of Science · Episode 17',
+    id='wos17', title='The Kajal Shield', subtitle='The Ways of Superstitions · Episode 17',
     nugget="Old isn't automatically safe. Check what's inside.",
     nugget_sub="Kaalu's Rule #17. Nothing goes in a baby's eyes. A dot behind the ear keeps the tradition.",
     source='', tod='morning', rain=False, seed=17,
@@ -482,7 +482,7 @@ EP.lines([
     ('k9', 'kaalu', "[sarcastic]Nazar-proof... unconfirmed. [sure]Eye-safe... confirmed."),
     ('k10', 'kaalu', "[surprised]Hey! [joy]He's got my tail!"),
     ('k11', 'kaalu', "Kaalu's Rule number seventeen. Old isn't automatically safe. Check what's inside."),
-    ('k12', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Science."),
+    ('k12', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Superstitions."),
 ])
 
 FILL = lambda tl, d: min(1.0, max(0.0, (tl - 0.4) / max(d * 0.82 - 0.4, 0.5)))

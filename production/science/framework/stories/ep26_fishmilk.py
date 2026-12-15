@@ -1,4 +1,4 @@
-"""The Ways of Science, Season 3, Episode 26 (S3E6): Fish, Milk and Mean Words (the myth that fish with milk causes
+"""The Ways of Superstitions, Season 3, Episode 26 (S3E6): Fish, Milk and Mean Words (the myth that fish with milk causes
 white patches, and the stigma it puts on people with vitiligo).
 
 Everything new for this episode (Meher, the wedding aunty, the wedding tent, buffet, round table, flower pot, the
@@ -550,7 +550,7 @@ def both(*fs):
 
 # ------------------------------------------------------------------ the episode
 EP = Episode(
-    id='wos26', title='Fish, Milk & Mean Words', subtitle='The Ways of Science · Episode 26',
+    id='wos26', title='Fish, Milk & Mean Words', subtitle='The Ways of Superstitions · Episode 26',
     nugget="A myth that blames people hurts real people.",
     nugget_sub="Kaalu's Rule #26. Vitiligo isn't catching, and no food causes it.",
     source='', tod='night', rain=False, seed=26,
@@ -578,7 +578,7 @@ EP.lines([
     ('m2', 'meher', "[joy]Your Chacha drinks a lot of lassi!"),
     ('t2', 'tara_wed', "[sarcastic]He's making up for the flower pot."),
     ('k8', 'kaalu', "Kaalu's Rule number twenty-six. A myth that blames people hurts real people."),
-    ('k9', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Science."),
+    ('k9', 'kaalu', "Don't just believe. Don't just disbelieve. [sure]Test. [neutral]This was The Ways of Superstitions."),
 ])
 
 FILL = lambda tl, d: min(1.0, max(0.0, (tl - 0.4) / max(d * 0.82 - 0.4, 0.5)))
