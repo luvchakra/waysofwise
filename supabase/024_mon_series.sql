@@ -5,7 +5,7 @@
 -- It keeps every earlier id (Science, English, Computers, Numbers), so run it after 022: running 022 again
 -- after this one would drop the Money ids, and then this one should be run again.
 --
--- Safe to run more than once. Run after 022.
+-- Safe to run more than once. Run after 022 (023_series_story_emails.sql touches only email templates, so the order between them does not matter).
 
 -- ---------- id checks on tables (paywall from 005; watch_progress, share_opens, shares from 002) ----------
 alter table public.paywall drop constraint if exists paywall_episode_id_check;

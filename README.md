@@ -36,7 +36,7 @@ Scripts, `.json` and `.css` are served with `max-age=0, must-revalidate`, and `s
 - `sci.json`: The Ways of Science episodes. `id` is `sci01`, `sci02`, ... (3 seasons of 10 planned); the video API serves them from `sci/<id>.mp4` in R2. Database id checks for `sci` ids: `supabase/020_eng_series.sql` (it covers both new series).
 - `comp.json`: The Ways of Computers episodes. `id` is `cmp01`, `cmp02`, ... (3 seasons of 10 planned); the video API serves them from `comp/<id>.mp4` in R2. Database id checks for `cmp` ids: `supabase/021_comp_series.sql` (run after 020). Render kit: `production/comp/`.
 - `num.json`: The Ways of Numbers episodes. `id` is `num01`, `num02`, ... (3 seasons of 10 planned); the video API serves them from `num/<id>.mp4` in R2. Database id checks for `num` ids: `supabase/022_num_series.sql` (run after 021). Render kit: `production/num/`.
-- `mon.json`: The Ways of Money episodes. `id` is `mon01`, `mon02`, ... (3 seasons of 10 planned); the video API serves them from `mon/<id>.mp4` in R2. Database id checks for `mon` ids: `supabase/023_mon_series.sql` (run after 022).
+- `mon.json`: The Ways of Money episodes. `id` is `mon01`, `mon02`, ... (3 seasons of 10 planned); the video API serves them from `mon/<id>.mp4` in R2. Database id checks for `mon` ids: `supabase/024_mon_series.sql` (run after 022).
 - `img/`: posters.
 
 ## Videos
