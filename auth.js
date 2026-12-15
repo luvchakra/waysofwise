@@ -10,11 +10,15 @@
    window.WOTW_AUTH.user()                     -> the signed-in Supabase user (with user_metadata), or null
    window.WOTW_AUTH.signOut(), .onChange(fn)
    window.WOTW_AUTH.check()                    -> false (and signed out on this device) when the server has ended the session
+   window.WOTW_AUTH.firstSignIn()              -> true right after a brand-new account signs in for the first time
+   window.WOTW_AUTH.arrived()                  -> true when this page was opened by a sign-in link
    Every sign-in comes back to /account (add it to Supabase -> Authentication -> URL Configuration -> Redirect URLs). */
 (function(){
   const C = window.WOTW || {}, LIB = '/vendor/supabase.js';
   const REF = (C.SUPABASE_URL || '').replace(/^https:\/\//, '').split('.')[0], KEY = `sb-${REF}-auth-token`;
   let sbp = null;
+  // true when this page was opened by a sign-in link (email confirmation, magic link, Google): read before Supabase clears the address bar
+  const ARRIVED = /(^#|&)access_token=/.test(location.hash);
   function client(){
     if (!C.SUPABASE_URL) return Promise.resolve(null);
     if (!sbp) sbp = new Promise((ok, no) => {
@@ -63,7 +67,17 @@
   const DEAD = e => !!e && (['session_not_found', 'refresh_token_not_found', 'bad_jwt', 'user_not_found'].includes(e.code) || /session.*(not found|missing)|invalid jwt/i.test(e.message || ''));
   /* episodes kept for offline (offline.js) belong to the viewer who saved them: signing out deletes them from this device */
   async function dropOffline(){ try { if (window.WOTW_OFFLINE) await window.WOTW_OFFLINE.wipe(); else if (window.indexedDB) indexedDB.deleteDatabase('wotw-offline'); } catch(e){} }
-  async function forget(){ await dropOffline(); try { localStorage.removeItem('wotw.tier'); } catch(e){} const sb = await client(); if (sb) try { await sb.auth.signOut({scope: 'local'}); } catch(e){} try { localStorage.removeItem(KEY); } catch(e){} }
+  /* Everything this device remembers about the viewer. Signing out (or the server ending the session) removes all of it,
+     so nothing of theirs (picture, badge, name, email, watch history, offline copies) stays on a shared phone.
+     Device settings that say nothing about the person (language, quality, captions, autoplay) stay. */
+  const MINE = ['wotw.tier', 'wotw.lastEmail', 'wotw.pendingName', 'wotw.prog', 'wotw.dirty', 'wotw.claims', 'wotw.offmax', 'wotw.admin.series', 'wotw.owner', 'wotw.welcomed'];
+  function wipeLocal(){
+    try { MINE.concat([KEY, KEY + '-code-verifier', KEY + '-user']).forEach(k => localStorage.removeItem(k)); } catch(e){}
+    try { Object.keys(localStorage).filter(k => /^sb-.*-auth-token/.test(k)).forEach(k => localStorage.removeItem(k)); } catch(e){}
+    try { sessionStorage.clear(); } catch(e){}
+    try { C.paintIcon && C.paintIcon(); } catch(e){}
+  }
+  async function forget(){ await dropOffline(); const sb = await client(); if (sb) try { await sb.auth.signOut({scope: 'local'}); } catch(e){} wipeLocal(); }
   async function fail(error){ if (DEAD(error)){ await forget(); throw Object.assign(new Error('Your sign-in ended. Please log in again.'), {code: 'signed_out'}); } throw error; }
   /* true when the server still knows this device's session; false (and signed out here) when it has ended */
   async function check(){ const sb = await client(); if (!sb) return true; try { const {error} = await sb.auth.getUser(); if (DEAD(error)){ await forget(); return false; } } catch(e){} return true; }
@@ -80,9 +94,21 @@
     return SET;
   }
   // signs out this device only, so signing out on one phone never ends the session on another
-  async function signOut(){ await dropOffline(); try { localStorage.removeItem('wotw.tier'); } catch(e){} const sb = await client(); if (sb) await sb.auth.signOut({scope: 'local'}); }
+  async function signOut(){
+    try { if (window.WOTW_PROG) await window.WOTW_PROG.flush(); } catch(e){}   // send up the last positions while the token still works
+    await dropOffline();
+    const sb = await client(); if (sb) try { await sb.auth.signOut({scope: 'local'}); } catch(e){}
+    wipeLocal();
+  }
+  /* true for an account's very first sign-in: the sign-in time is (within two minutes) the moment the account was
+     created or its email confirmed, and it was moments ago. Used to send brand-new viewers to Home. */
+  async function firstSignIn(){
+    const u = await user(); if (!u || !u.last_sign_in_at) return false;
+    const last = Date.parse(u.last_sign_in_at), first = Date.parse(u.email_confirmed_at || u.confirmed_at || u.created_at);
+    return Math.abs(last - first) < 120000 && Date.now() - last < 15 * 60000;
+  }
   async function onChange(f){ const sb = await client(); if (sb) sb.auth.onAuthStateChange(f); }
   // pages that already loaded the library (account, admin) start the client now so an emailed sign-in link is picked up
   if (window.supabase) client();
-  window.WOTW_AUTH = {client, token, account, signIn, signUp, logIn, google, resetPassword, setPassword, user, settings, setAvatar, signOut, onChange, check};
+  window.WOTW_AUTH = {client, token, account, signIn, signUp, logIn, google, resetPassword, setPassword, user, settings, setAvatar, signOut, onChange, check, firstSignIn, arrived: () => ARRIVED};
 })();

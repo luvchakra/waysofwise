@@ -3,8 +3,9 @@
    Local first: every position is kept in this browser (localStorage "wotw.prog"), so resume is instant and works
    signed out. Signed-in viewers also sync to Supabase (supabase/002_library.sql), in batches: every 20 s while
    something changed, on pause / end / episode change, and when the page is hidden or closed. One call carries
-   every changed episode. Anything not yet sent waits in "wotw.dirty" and goes with the next sync, so history
-   watched before signing in is uploaded on the first sign-in.
+   every changed episode. Anything not yet sent waits in "wotw.dirty" and goes with the next sync.
+   What this device keeps belongs to one account (see own() below): signing in as someone else, or signing out,
+   starts it empty, and a signed-in viewer's history comes back from the server with pull().
 
    window.WOTW_PROG
      .get(id)                 -> {p, d, c, t, n, title, poster, pg} or null   (p position s, d duration s, c finished, t ms)
@@ -24,7 +25,23 @@
   const SB = (C.SUPABASE_URL || '').replace(/\/$/, ''), now = () => Date.now();
   const load = k => { try { return JSON.parse(localStorage.getItem(k) || 'null') || {}; } catch(e){ return {}; } };
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
-  let P = load(K), D = load(KD), lastWrite = 0, timer = 0;
+  /* Progress on this device belongs to one account only ("wotw.owner": the signed-in user's id, '' when signed out).
+     When someone else signs in, or the owner signs out, everything kept here is dropped before anything is shown or
+     sent, so one viewer's history never appears on, or uploads into, another viewer's account. Copies saved before
+     this rule existed have no owner and are dropped the same way. */
+  const KO = 'wotw.owner';
+  function uid(){
+    try { const ref = SB.replace(/^https:\/\//, '').split('.')[0], s = JSON.parse(localStorage.getItem(`sb-${ref}-auth-token`) || 'null');
+      return (s && s.refresh_token && s.user && s.user.id) || ''; } catch(e){ return ''; }
+  }
+  function own(){
+    const me = uid(); let was = null; try { was = localStorage.getItem(KO); } catch(e){}
+    if (was === me) return false;
+    try { [K, KD, KC].forEach(k => localStorage.removeItem(k)); localStorage.setItem(KO, me); } catch(e){}
+    P = {}; D = {}; return true;
+  }
+  let P = {}, D = {}, lastWrite = 0, timer = 0;
+  own(); P = load(K); D = load(KD);
   const sentIds = new Set();   // episodes in a save call right now (so another tab's queue copy isn't re-added)
 
   function trim(){
@@ -32,6 +49,7 @@
     ids.sort((a, b) => (P[b].t || 0) - (P[a].t || 0)).slice(MAX).forEach(id => { delete P[id]; delete D[id]; });
   }
   function write(force){
+    if (own()) return;   // the account changed: what was in memory belonged to the last viewer
     if (!force && now() - lastWrite < 5000) return;
     lastWrite = now();
     // another tab may have saved since: keep whichever copy of each episode is newer
@@ -81,7 +99,7 @@
 
   let sending = null;
   async function flush(opt = {}){
-    clearTimeout(timer); timer = 0; write(true);
+    clearTimeout(timer); timer = 0; if (own()) return; write(true);
     const ids = Object.keys(D); if (!ids.length || !signedIn()) return;
     if (sending && !opt.keepalive) return sending;
     const batch = ids.sort((a, b) => ((P[b] || {}).t || 0) - ((P[a] || {}).t || 0)).slice(0, 100);
@@ -127,7 +145,7 @@
     const c = load(KC); c[id + ':' + code] = {id, code, at: Math.floor(at || 0), t: now()}; save(KC, c); claim();
   }
   async function claim(){
-    const c = load(KC), keys = Object.keys(c); if (!keys.length || !signedIn()) return;
+    if (own()) return; const c = load(KC), keys = Object.keys(c); if (!keys.length || !signedIn()) return;
     for (const k of keys){
       try { await rpc('claim_share', {code: c[k].code, episode: c[k].id, at_s: c[k].at}); delete c[k]; }
       catch(e){ if (e.status === 401) break; if (now() - c[k].t > 30 * 864e5) delete c[k]; }
