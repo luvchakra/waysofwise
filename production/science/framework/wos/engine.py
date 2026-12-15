@@ -528,7 +528,7 @@ def overlays(ctx, ep, s, tl):
             t0 = tl - st
             if -0.1 < t0 < l['dur'] + 0.25:
                 a = smooth((t0 + 0.1) / 0.15) * (1 - smooth((t0 - l['dur']) / 0.25))
-                caption(ctx, l['text'], l['spk'], slot, a)
+                caption(ctx, caption_page_at(l['text'], l['spk'], t0, l['dur']), l['spk'], slot, a)
 
 
 # ---------------------------------------------------------------- captions in the safe zone
@@ -551,6 +551,89 @@ def caption_fit(ctx, text, spk):
     return size, lines, w, slant
 
 
+def caption_pages(text, spk):
+    """Split a long spoken line into caption pages of at most max_lines lines at a readable size
+    (production/CAPTIONS.md: max 2 lines; long lines are paged 2 at a time, as Vedas does).
+    Pages break at sentence ends where possible, else at a word. Cached per text."""
+    key = (text, spk)
+    if key in _PAGES:
+        return _PAGES[key]
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, 8, 8)
+    ctx = cairo.Context(surf)
+    slant = cairo.FONT_SLANT_ITALIC if spk == 'narrator' else cairo.FONT_SLANT_NORMAL
+    ctx.select_font_face(CAP_FONT, slant, cairo.FONT_WEIGHT_BOLD)
+    ctx.set_font_size(48)
+    maxw = TEXT_SAFE['right'] - TEXT_SAFE['left'] - 2 * safezone.PLATE['pad_px'][1]
+    ml = safezone.RULES.get('max_lines', 2)
+    fits = lambda t: len(_wrap(ctx, t, maxw)) <= ml
+    if fits(text):
+        _PAGES[key] = [text]
+        return _PAGES[key]
+    import re as _re
+    parts = [p for p in _re.split(r'(?<=[.!?…])\s+', text) if p]
+    units = []
+    for p in parts:   # a sentence too long for one page is cut at words
+        if fits(p):
+            units.append(p)
+            continue
+        # cut at commas or colons first, then into k even pieces of words (no one-word orphans)
+        bits = [b for b in _re.split(r'(?<=[,:;])\s+', p) if b]
+        if len(bits) > 1 and all(fits(b) for b in bits):
+            cur = ''
+            for b in bits:
+                nxt = (cur + ' ' + b).strip()
+                if cur and not fits(nxt):
+                    units.append(cur)
+                    cur = b
+                else:
+                    cur = nxt
+            units.append(cur)
+            continue
+        ws = p.split()
+        for k in range(2, len(ws) + 1):
+            tot = sum(len(w) + 1 for w in ws)
+            chunks, cur, acc, i = [], [], 0, 1
+            for w in ws:
+                if cur and acc >= tot * i / k:
+                    chunks.append(' '.join(cur))
+                    cur, i = [], i + 1
+                cur.append(w)
+                acc += len(w) + 1
+            chunks.append(' '.join(cur))
+            if all(fits(c) for c in chunks):
+                units.extend(chunks)
+                break
+    pages, cur = [], ''
+    for u in units:
+        nxt = (cur + ' ' + u).strip()
+        if cur and not fits(nxt):
+            pages.append(cur)
+            cur = u
+        else:
+            cur = nxt
+    if cur:
+        pages.append(cur)
+    _PAGES[key] = pages
+    return pages
+
+
+_PAGES = {}
+
+
+def caption_page_at(text, spk, t0, dur):
+    """The caption page showing t0 seconds into a line of length dur, timed by each page's share of the words."""
+    pages = caption_pages(text, spk)
+    if len(pages) == 1:
+        return pages[0]
+    n = [max(1, len(p)) for p in pages]
+    tot, acc = float(sum(n)), 0.0
+    for p, k in zip(pages, n):
+        acc += k
+        if t0 < dur * acc / tot:
+            return p
+    return pages[-1]
+
+
 def caption_box(ctx, text, spk, slot, align='center'):
     size, lines, w, slant = caption_fit(ctx, text, spk)
     py, px = safezone.PLATE['pad_px']
@@ -564,6 +647,7 @@ def caption(ctx, text, spk, place, a):
     if a <= 0.01:
         return
     (x0, y0, x1, y1), size, lines, slant, y, cx = caption_box(ctx, text, spk, *place)
+    safezone.assert_inside((x0, y0, x1, y1), text)   # never draw words where players put titles and buttons
     r = safezone.PLATE['radius_px']
     ctx.new_sub_path()
     ctx.arc(x1 - r, y0 + r, r, -math.pi / 2, 0)
@@ -634,10 +718,11 @@ def caption_slot(ep, s):
                     faces.append(f & m)
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, 8, 8)
     ctx = cairo.Context(surf)
-    longest = max((ep.L[i] for i, _ in s.line_at), key=lambda l: len(l['text']))
+    pages = [(p, ep.L[i]['spk']) for i, _ in s.line_at for p in caption_pages(ep.L[i]['text'], ep.L[i]['spk'])]
+    longest = max(pages, key=lambda x: len(x[0]))
 
-    def box(slot, align):   # the shot's longest line, so every line of the shot fits where it is placed
-        return caption_box(ctx, longest['text'], longest['spk'], slot, align)[0]
+    def box(slot, align):   # the shot's longest caption page, so every page of the shot fits where it is placed
+        return caption_box(ctx, longest[0], longest[1], slot, align)[0]
     s._slot, s._slot_scores = safezone.choose(masks, box, faces)
     return s._slot
 

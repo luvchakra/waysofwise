@@ -672,6 +672,7 @@ def caption(ctx, text, spk, place, a):
     if a <= 0.01:
         return
     (x0, y0, x1, y1), size, lines, slant, y, cx = caption_box(ctx, text, spk, *place)
+    safezone.assert_inside((x0, y0, x1, y1), text)   # never draw words where players put titles and buttons
     r = safezone.PLATE['radius_px']
     ctx.new_sub_path()
     ctx.arc(x1 - r, y0 + r, r, -math.pi / 2, 0)

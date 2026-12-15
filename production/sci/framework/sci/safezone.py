@@ -86,3 +86,27 @@ def choose(masks, boxes_for, faces=()):
                 best = (name, al)
     pick = best or min(scores)[2]
     return pick, {f'{n}/{a}': round(float(o), 3) for o, _, (n, a) in scores}
+
+
+def outside(box, tol=1):
+    """Why a text box (x0, y0, x1, y1), backing plate included, is outside the area words may use, or '' if it is
+    inside. Below text_area.y1 is where Reels/Shorts and our own web player draw the title and description."""
+    x0, y0, x1, y1 = box
+    why = []
+    if y0 < SAFE['top'] - tol:
+        why.append(f'top {y0:.0f} < {SAFE["top"]}')
+    if y1 > SAFE['bottom'] + tol:
+        why.append(f'bottom {y1:.0f} > {SAFE["bottom"]} ({y1 / H:.0%} of the height, limit {SAFE["bottom"] / H:.0%})')
+    if x0 < TEXT_X['left'] - tol:
+        why.append(f'left {x0:.0f} < {TEXT_X["left"]}')
+    if x1 > TEXT_X['right'] + tol:
+        why.append(f'right {x1:.0f} > {TEXT_X["right"]}')
+    return ', '.join(why)
+
+
+def assert_inside(box, text=''):
+    """Render-time guard: refuse to draw a caption outside the safe text area (production/tools/caption_guard.py
+    runs the same test on every story before rendering)."""
+    err = outside(box)
+    if err:
+        raise ValueError(f'caption outside the safe zone ({err}): "{text[:80]}"')
