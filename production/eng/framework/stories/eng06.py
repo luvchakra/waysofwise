@@ -25,30 +25,26 @@ EP.lines([
     ('a1', 'aunty', "[question]How late? A little bit late? Very late? [worried]Lunchtime late?"),
     ('b2', 'bittu', "[thinking]It's... late. [announce]Attention please! It is a train. And it is late."),
     ('r1', 'rumi', "[sarcastic]Thank you, Bittu. We can all see it isn't here."),
-    ('n1', 'nanu', "[sure]The driver sent word. The engine is old and tired, and today it's pulling just one tiny coach. It will be very late."),
-    ('b3', 'bittu', "[surprised]A tired engine? A tiny coach? [excited]Didi, I can see it in my head!"),
+    ('n1', 'nanu', "[sure]The driver sent word. The engine is old and tired, and today it's pulling just one tiny coach."),
     # 2 attention please
     ('b4', 'bittu', "[announce]Attention please! Today's question is arriving on platform number one! [disappointed]Unlike the train."),
     ('r2', 'rumi', "[curious]\"Train\" was just a train. Then Nanu said \"tired\" and \"tiny\", and I could see it. [question]What do those words do?"),
     # 3 word by word
-    ('m1', 'myna', "[joy]Ahem! Describing words! Grown-ups call them adjectives. [teacher]Ahem! Chalo, word by word!"),
+    ('m1', 'myna', "[joy]Ahem! Describing words! Grown-ups call them adjectives. [teacher]Chalo, word by word!"),
     ('m2', 'myna', "[question]What do you see?"),
-    ('b5', 'bittu', "[thinking]A train. Any train. Big? Small? Red? [disappointed]I don't know."),
+    ('b5', 'bittu', "[thinking]A train. Any train. Big? Small? [disappointed]I don't know."),
     ('r3', 'rumi', "[joy]Now it's blue!"),
     ('b6', 'bittu', "[excited]Tiny and blue! Like my toy train!"),
     ('m3', 'myna', "[teacher]\"Train\" is the naming word. \"Tiny\" and \"blue\" tell us more about it. That is what a describing word does."),
     ('m4', 'myna', "[teacher]A describing word answers questions like these. [joy]Let's play I Spy. Describing words only. No names!"),
-    ('r4', 'rumi', "[thinking]I spy something tall, red and hungry for letters."),
-    ('b7', 'bittu', "[excited]The post box! [smug]My turn. I spy something small, white and fluffy, with one brown ear."),
+    ('b7', 'bittu', "[smug]I spy something small, white and fluffy, with one brown ear."),
     ('m5', 'myna', "[kind]A describing word can come after the naming word too. [teacher]The goat is hungry. The train is late."),
-    ('n2', 'nanu', "[sarcastic]The train is always late."),
     ('m6', 'myna', "[teacher]Now, many describing words have an opposite: a word that means the other way round. A tiny train..."),
     ('b8', 'bittu', "[joy]A huge suitcase!"),
     ('r5', 'rumi', "[excited]Hot tea, cold water! And Suitcase Aunty is always early..."),
     ('b9', 'bittu', "[joy]...and the train is always late! Opposites!"),
-    ('a2', 'aunty', "[disappointed]Twenty years, and we have never once arrived together."),
-    ('n3', 'nanu', "[sure]Ten minutes' halt! The engine needs a rest. Passengers, please stay on the platform."),
-    ('t1', 'tara', "[curious]Is this Shabdpur Junction? Hi! I'm Tara, and this is Kaalu. We're going up to Hilltop to visit my Nani. [proud]Back home in the city, we test superstitions. We count, to find out if they're true."),
+    ('n3', 'nanu', "[sure]Ten minutes' halt! The engine needs a rest."),
+    ('t1', 'tara', "[curious]Hi! I'm Tara, and this is Kaalu. [proud]Back home in the city, we test superstitions. We count, to find out if they're true."),
     ('a3', 'aunty', "[scared]Hai! A black cat crossed my path! Bad luck!"),
     ('t2', 'tara', "[question]How do we know?"),
     ('k1', 'kaalu', "[sarcastic]Relax, Aunty. It's just a cat, crossing a platform."),
@@ -60,10 +56,10 @@ EP.lines([
     ('k2', 'kaalu', "[smug]Hungry. Finally, somebody understands me."),
     ('r7', 'rumi', "[joy]And clever. Look at those big eyes."),
     ('m8', 'myna', "[proud]Five describing words, one cat. Now I can see him with my eyes shut."),
-    ('b12', 'bittu', "[surprised]Look! Sleepy cat... wide-awake cat! Opposites!"),
+    ('b12', 'bittu', "[surprised]Sleepy cat... wide-awake cat! Opposites!"),
     ('r8', 'rumi', "[joy]Ooh, new word! \"Adjective.\" Into the wallet!"),
     # 4 the twist
-    ('b13', 'bittu', "[announce]Attention please! The tiny, tired, terribly late train is now leaving for Hilltop! [proud]With one curious girl and one black, sleek, sleepy, hungry, clever cat!"),
+    ('b13', 'bittu', "[announce]Attention please! The tiny, tired, terribly late train is now leaving for Hilltop! [proud]With one curious girl and one sleek, sleepy, clever cat!"),
     ('a4', 'aunty', "[worried]You see? A black cat came, and the train was late! Bad luck!"),
     ('t4', 'tara', "[thinking]But the train was late before Kaalu got off it. [question]Nanu ji, was it late yesterday too?"),
     ('n4', 'nanu', "[sarcastic]Yesterday, the day before, and every day since I got this cap."),
@@ -239,11 +235,6 @@ EP.shot('driver_word', lines=['n1'], pre=0.4, post=0.5, **P, flip=LATE, flip_moo
         actors=[Actor('nanu', 'walk', at=(220, 1700), to=(330, 1860), move=(0.0, 1.4), scale=1.0, hold='notice',
                       arms='book', expr='kind', look=(0.0, 0.3)),
                 rumi(at=(560, 1872), hold='wallet', expr='curious', look=(-0.8, -0.3), turn=-0.3)])
-EP.shot('see_it', lines=['b3'], pre=0.2, post=0.6, **P, flip=LATE, flip_mood='delayed',
-        cam=move((780, 1330, 1.5), (800, 1300, 1.6)),
-        actors=[bittu(at=ON_BENCH, scale=1.0, hold='whistle', arms=pick('b3', 'chin', 'cheer', 1.6), wave=1.0,
-                      expr=pick('b3', 'curious', 'joy', 1.6), look=(-0.3, -0.7),
-                      jump=lambda tl, d: 0.25 * abs(math.sin(tl * 5)) if tl > T('b3', 1.6) else 0)])
 
 # ================================================================ 2. attention please
 EP.shot('question', lines=['b4', 'r2'], pre=0.4, post=0.8, **P, music='reveal',
@@ -291,22 +282,20 @@ EP.shot('naming_word', sub='low', lines=['m3', 'm4'], pre=0.3, post=0.6, **P, **
         actors=[myna(specs=1.0, look=(0, 0.6), wing_up=pick('m3', 0.3, 0.8, 0.3, end=True),
                      flap=lambda tl, d: 0.3 if tl > T('m4', 2.6) else 0.0)])
 # -- I Spy
-EP.shot('i_spy', lines=['r4', 'b7'], pre=0.3, post=0.4, **P, flip=PL('I SPY...'), flip_head='DESCRIBE IT',
+EP.shot('i_spy', lines=['b7'], pre=0.3, post=0.4, **P, flip=PL('I SPY...'), flip_head='DESCRIBE IT',
         sfx=[(0.1, 'flap')], flip_k=ramp(0.1, 1.0),
         cam=glide((560, 1340, 1.15), (700, 1420, 1.1), 'b7', 0.6),
-        actors=[rumi(at=(300, 1872), hold='wallet', arms='chin', expr=pick('b7', 'thinking', 'joy'), look=(0.8, -0.3), turn=0.3),
+        actors=[rumi(at=(300, 1872), hold='wallet', arms='chin', expr='thinking', look=(0.8, -0.3), turn=0.3),
                 bittu(at=(520, 1885), hold='whistle', arms=pick('b7', 'down', 'point_r', 0.1), expr=pick('b7', 'curious', 'joy'),
                       look=(0.9, -0.2), turn=0.3, jump=lambda tl, d: 0.3 if T('b7') < tl < T('b7', 0.5) else 0.0)])
 EP.shot('spy_chompu', dur=3.0, **P, flip=PL('I SPY...'), flip_head='DESCRIBE IT', sfx=[(0.3, 'chew'), (1.8, 'chew'), (2.2, 'bleat')],
         cam=move((980, 1420, 1.6), (1000, 1450, 1.8)),
         actors=[chompu(at=(980, 1660), chew=1.0, paper=0.8, eye=0.7, look=(-1, 0),
                        bleat=lambda tl, d: 0.9 if 2.2 < tl < 2.9 else 0.0)])
-EP.shot('after_noun', lines=['m5', 'n2'], pre=0.3, post=0.5, **P, flip=PL('THE GOAT', 'IS HUNGRY.'), flip_k=ramp(0.2, 1.2),
+EP.shot('after_noun', lines=['m5'], pre=0.3, post=0.5, **P, flip=PL('THE GOAT', 'IS HUNGRY.'), flip_k=ramp(0.2, 1.2),
         flip_head='DESCRIBE IT', sfx=[(0.2, 'flap')],
-        cam=glide((800, 720, 1.7), (520, 1400, 1.2), 'm5', 0.2, 1.2, end=True),
-        actors=[myna(specs=1.0, look=(0, 0.6), wing_up=0.5),
-                nanu(at=(300, 1860), expr=pick('n2', 'kind', 'smug'), look=(0.6, -0.5)),
-                rumi(at=(560, 1872), hold='wallet', expr='happy', look=(-0.6, -0.2))])
+        cam=move((800, 720, 1.7), (800, 700, 1.9)),
+        actors=[myna(specs=1.0, look=(0, 0.6), wing_up=0.5)])
 FO, SO = flips(PL('THE TRAIN', 'IS LATE.'), ('b8', 0.4, True, PL('TINY - HUGE', 'HOT - COLD', 'EARLY - LATE')))
 EP.shot('opposites', lines=['m6', 'b8'], pre=0.3, post=0.9, **P, **FO, flip_head='OPPOSITES', sfx=SO,
         cam=glide((800, 700, 1.85), (720, 1360, 1.25), 'm6', 0.0, 1.2, end=True), props_front=[SUITCASE],
@@ -314,12 +303,13 @@ EP.shot('opposites', lines=['m6', 'b8'], pre=0.3, post=0.9, **P, **FO, flip_head
                 bittu(at=(560, 1885), hold='whistle', arms=pick('b8', 'down', 'point_r'), expr=pick('b8', 'curious', 'joy'),
                       look=(0.8, -0.1), turn=0.3),
                 aunty(expr='curious', look=(-0.5, -0.1))])
-EP.shot('early_late', lines=['r5', 'b9', 'a2'], pre=0.3, post=0.6, **P, flip=PL('TINY - HUGE', 'HOT - COLD', 'EARLY - LATE'),
+EP.shot('early_late', lines=['r5', 'b9'], pre=0.3, post=0.6, **P, flip=PL('TINY - HUGE', 'HOT - COLD', 'EARLY - LATE'),
         flip_head='OPPOSITES', cam=move((560, 1240, 1.05), (600, 1300, 1.12)), props_front=[SUITCASE],
         actors=[rumi(at=(300, 1872), hold='wallet', arms=pick('r5', 'cheer', 'point_r', 2.2), wave=1.0, expr='joy', look=(0.6, -0.5)),
                 bittu(at=(530, 1885), hold='whistle', arms=pick('b9', 'down', 'cheer'), wave=1.0, expr='joy', look=(0.6, -0.5),
-                      jump=lambda tl, d: 0.25 * abs(math.sin(tl * 5)) if T('b9') < tl < T('a2') else 0),
-                aunty(arms=pick('a2', 'down', 'shrug'), expr=pick('a2', 'happy', 'worried'), look=(-0.4, -0.2))])
+                      jump=lambda tl, d: 0.25 * abs(math.sin(tl * 5)) if T('b9') < tl < T('b9', end=True) else 0),
+                aunty(arms=pick('b9', 'down', 'shrug', 0.4, end=True), expr=pick('b9', 'happy', 'worried', 0.4, end=True),
+                      look=(-0.4, -0.2))])
 
 # -- the tiny, tired train creeps in
 ARRIVE = lambda tl, d: lerp(1350, TRAIN_X, smooth(min(tl / 5.8, 1.0)))
@@ -344,7 +334,7 @@ EP.shot('guests', dur=4.0, **P, **IN, card='Kaalu and Tara, from The Ways of Sup
                       look=(-0.4, -0.2)),
                 Actor('kaalu', 'walk', at=(DOOR[0] + 90, DOOR[1] + 20), to=KAALU_AT, move=(0.8, 3.2), scale=0.68)])
 EP.shot('hi_tara', lines=['t1'], pre=0.2, post=0.4, **P, **IN, cam=move((620, 1440, 1.4), (600, 1460, 1.5)),
-        actors=[tara(arms=pick('t1', 'wave', 'book', 2.2), wave=1.0, expr=pick('t1', 'curious', 'proud', 6.0), look=(-0.6, -0.1)),
+        actors=[tara(arms=pick('t1', 'wave', 'book', 2.0), wave=1.0, expr=pick('t1', 'curious', 'proud', 2.4), look=(-0.6, -0.1)),
                 kaalu(look=(-0.4, 0), smile=0.3),
                 rumi(at=(300, 1872), hold='wallet', expr='curious', look=(0.7, -0.2), turn=0.3)])
 EP.shot('crossing', dur=2.8, **P, flip=IN['flip'], cam=move((800, 1440, 1.2), (860, 1460, 1.3)), sfx=[(0.2, 'footsteps')],
