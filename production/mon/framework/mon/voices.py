@@ -28,7 +28,11 @@ PACE = 0.9
 # ratio and the result is simply resampled (asetrate), which gives the same pitch+formant shift with no
 # artifacts. Rubberband is only used for formant='preserved' voices whose pitch is not 1.0.
 RB = 'transients=smooth:window=long:smoothing=on:pitchq=quality:phase=laminar'
-CLEAN = 5   # bump to invalidate the voice cache (5: every filter runs at 44.1 kHz, see the note in _phrase)
+# Money kit (Kunal, 2026-12-15, noise and echo): Praat's overlap-add resynthesis left a hiss under edge voices
+# (their silence went from digital silence to about -65 dB) and can double a syllable when it misreads the pitch.
+# Edge voices already get their moods from the request's rate and pitch, so here they skip it, as in Vedas.
+EDGE_INTONATE = False
+CLEAN = 6   # 6: Money cast all edge voices, no re-intonation for them; bump to invalidate the voice cache (5: every filter runs at 44.1 kHz, see the note in _phrase)
 # Applied to every voice after its own EQ: even out level so quiet words stay audible, then catch peaks.
 LEVEL = 'acompressor=threshold=-20dB:ratio=2.5:attack=6:release=140:makeup=2,alimiter=limit=0.9:attack=3:release=60'
 
@@ -251,8 +255,18 @@ class EdgeMissing(RuntimeError):
     pass
 
 
+def _hindi_script(text):
+    """For the Hindi voices (hi-IN-...): Hindi words from the shared list go in Devanagari, so they're said as
+    in Hindi, and English stays English (these voices read mixed Hindi and English, as people talk). Words that are also English (main, par, ab) stay as written."""
+    def sub(m):
+        w = m.group(0); base, tail = (w[:-2], w[-2:]) if w.lower().endswith("'s") else (w, '')
+        hi = hindi.WORDS.get(base.lower())
+        return hi + tail if hi and base.lower() not in hindi.LEX.get('only_next_to_hindi', []) else w
+    return re.sub(r"[A-Za-z]+(?:'s)?", sub, text)
+
+
 def edge_request(text, v, mood):
-    text = hindi.edge_text(text, v["voice"])
+    text = _hindi_script(text) if v['voice'].startswith('hi-IN') else hindi.edge_text(text, v["voice"])
     r, p, vol = EDGE_MOODS.get(mood, (0, 0, 0))
     r, p = r + v.get('rate', 0), p + v.get('hz', 0)
     req = dict(text=text, voice=v['voice'], rate=f'{r + EDGE_PACE:+d}%', pitch=f'{p:+d}Hz', volume=f'{vol:+d}%')
@@ -321,7 +335,7 @@ def _phrase(text, v, mood):
         filt = [x for x in ('aresample=44100', _safe_eq(v.get('eq')), LEVEL) if x]
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', mp3, '-af', ','.join(filt), '-ac', '1', out], check=True)
         b, _ = sf.read(out); os.remove(mp3); os.remove(out)
-        return _finish(_intonate(b, 44100, mood, text), mg)
+        return _finish(_intonate(b, 44100, mood, text) if EDGE_INTONATE else b, mg)
     pitch = v['pitch'] * mp
     shifted = v['formant'] == 'shifted' and abs(pitch - 1) > 1e-3
     spd = v['speed'] * PACE * ms / (pitch if shifted else 1.0)
@@ -440,26 +454,33 @@ def envelope(path, fps=24):
 
 
 # The Ways of Money (2026-12-15): Kamal Vihar colony. Voices kept apart from the other series.
+# Round 2 (Kunal, 2026-12-15: "the Hindi accent of the character chavanni is not up to the mark", "there is noise
+# and echo in the voice"): every voice is a real recorded Microsoft neural voice, as in Kunal's Vedas series
+# (Ma = Neerja Expressive, Baba = Prabhat). Kokoro voices carry a breathy noise floor about 50 dB down and a
+# slightly roomy tail, and the American Kokoro voice could only fake Indian sounds. The adults are now real
+# Indian voices (en-IN and hi-IN), which say Hindi words the way they're said in Indian homes. Edge voices
+# also skip the Praat re-intonation (see EDGE_INTONATE): their moods come from rate and pitch in the request.
 VOICES.update({
-    # Chavanni: a retired 25-paise coin, a grown-up woman's voice, warm, quick and chatty. Kokoro af_heart in Indian English.
-    'chavanni': dict(voice='af_heart', accent='in', speed=1.03, pitch=1.0, formant='preserved',
-                     eq='highpass=f=80,equalizer=f=3000:t=q:w=1.2:g=2', gain_db=1.5),
+    # Chavanni: a retired 25-paise coin, a grown-up woman, warm, quick and chatty. Neerja Expressive (Vedas' Ma),
+    # a little higher and quicker than Ma so the two stay apart.
+    'chavanni': dict(engine='edge', voice='en-IN-NeerjaExpressiveNeural', hz=6, rate=4, speed=1.0, pitch=1.0,
+                     formant='preserved', eq='highpass=f=90,equalizer=f=3000:t=q:w=1.2:g=1.5', gain_db=0.5),
     # Ira (10): bright, quick and sure. UK Maisie, lower than Noor and Mili.
     'ira': dict(engine='edge', voice='en-GB-MaisieNeural', hz=-16, rate=6, speed=1.0, pitch=1.0, formant='preserved',
                 eq='highpass=f=110,equalizer=f=3000:t=q:w=1.4:g=1.5,lowpass=f=11000', gain_db=0.5),
     # Monty (7): small, loud, fast and sincere. US Ana, a little higher than Tiger and quick.
     'monty': dict(engine='edge', voice='en-US-AnaNeural', hz=10, rate=10, speed=1.0, pitch=1.0, formant='preserved',
                   eq='highpass=f=110,equalizer=f=3000:t=q:w=1.4:g=1.5,lowpass=f=11000', gain_db=1),
-    # Dheeru: a very slow, deep, sleepy snail. Kokoro am_adam, slowed and lowered.
-    'dheeru': dict(voice='am_adam', speed=0.72, pitch=0.9, formant='shifted',
-                   eq='highpass=f=60,equalizer=f=180:t=q:w=1:g=2', gain_db=1.5),
-    # Mumma (Shalini): warm, brisk, a little dry. Kokoro hf_beta in Indian English, at its own pitch.
-    'mumma': dict(voice='hf_beta', accent='in', speed=1.0, pitch=1.0, formant='preserved',
-                  eq='highpass=f=85,equalizer=f=3000:t=q:w=1.2:g=2', gain_db=1),
-    # Kulfi Bhaiya: cheerful street seller. Kokoro hm_omega, a touch lower than Chipku.
-    'kulfi': dict(voice='hm_omega', accent='in', speed=1.0, pitch=0.97, formant='shifted',
-                  eq='highpass=f=80,equalizer=f=250:t=q:w=1:g=2,equalizer=f=3000:t=q:w=1.2:g=2', gain_db=1.5),
-    # Gopal Bhaiya: the fruit seller, kind and unhurried. Kokoro hm_psi, lower and slower than Pappu.
-    'gopal': dict(voice='hm_psi', accent='in', speed=0.95, pitch=0.92, formant='shifted',
-                  eq='highpass=f=70,equalizer=f=220:t=q:w=1:g=2', gain_db=1.5),
+    # Dheeru: a very slow, deep, sleepy snail. UK Ryan, slowed and lowered by the service itself (no resampling).
+    'dheeru': dict(engine='edge', voice='en-GB-RyanNeural', hz=-14, rate=-30, speed=1.0, pitch=1.0, formant='preserved',
+                   eq='highpass=f=60,equalizer=f=150:t=q:w=1:g=3,equalizer=f=3200:t=q:w=1.2:g=2', gain_db=1),
+    # Mumma (Shalini): warm, brisk, a little dry. Swara, the Hindi voice speaking English, lower and calmer.
+    'mumma': dict(engine='edge', voice='hi-IN-SwaraNeural', hz=-8, rate=-4, speed=1.0, pitch=1.0, formant='preserved',
+                  eq='highpass=f=90,equalizer=f=3000:t=q:w=1.2:g=1.5', gain_db=0.5),
+    # Kulfi Bhaiya: cheerful street seller. Prabhat (Vedas' Baba), brisk and a little higher.
+    'kulfi': dict(engine='edge', voice='en-IN-PrabhatNeural', hz=8, rate=4, speed=1.0, pitch=1.0, formant='preserved',
+                  eq='highpass=f=60,equalizer=f=150:t=q:w=1:g=3,equalizer=f=3200:t=q:w=1.2:g=2', gain_db=1),
+    # Gopal Bhaiya: the fruit seller, kind and unhurried. Madhur, the Hindi man's voice speaking English, slower.
+    'gopal': dict(engine='edge', voice='hi-IN-MadhurNeural', hz=-6, rate=-6, speed=1.0, pitch=1.0, formant='preserved',
+                  eq='highpass=f=60,equalizer=f=150:t=q:w=1:g=3,equalizer=f=3200:t=q:w=1.2:g=2', gain_db=1),
 })
