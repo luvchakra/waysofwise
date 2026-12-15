@@ -1,0 +1,104 @@
+# Renders English or Science episodes again from their story files and puts them in R2 for review.
+# The live videos are NOT touched: new files go to rerender/<dir>/<id>.mp4 and rerender/clean/<dir>/<id>.mp4.
+# "English publish" / "Science publish" swap them in after a person has checked them.
+#
+# How to run: push a branch named render/eng-<anything> or render/sci-<anything>. The episodes rendered are the ids in
+# production/<series>/framework/rerender/episodes.txt. Each episode gets two jobs side by side, the captioned video and
+# the clean one (no on-screen text). Captioned files are also kept 7 days as run artifacts.
+# Same pattern as "Superstitions re-render". Uses the R2 repo secrets; nothing here prints them.
+name: Series re-render
+on:
+  push:
+    branches: ['render/eng-**', 'render/sci-**']
+permissions: {contents: read}
+concurrency:
+  group: series-rerender-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      series: ${{ steps.ids.outputs.series }}
+      ids: ${{ steps.ids.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: ids
+        run: |
+          series=$(echo "$GITHUB_REF_NAME" | sed -E 's#^render/(eng|sci)-.*#\1#')
+          case "$series" in eng|sci) ;; *) echo "::error::branch must be render/eng-* or render/sci-*"; exit 1;; esac
+          ids=$(grep -E "^${series}[0-9]{2,3}$" production/$series/framework/rerender/episodes.txt | jq -R . | jq -sc .)
+          [ "$ids" != "[]" ] || { echo "::error::no ids in production/$series/framework/rerender/episodes.txt"; exit 1; }
+          echo "Series $series, episodes: $ids"
+          echo "series=$series" >> "$GITHUB_OUTPUT"; echo "ids=$ids" >> "$GITHUB_OUTPUT"
+  guard:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-inter libcairo2-dev pkg-config >/dev/null
+          pip install -q pycairo numpy pillow scipy soundfile
+          python3 production/tools/caption_guard.py
+  render:
+    needs: [plan, guard]
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJson(needs.plan.outputs.ids) }}
+        variant: [captions, clean]
+    env:
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET: waysofwise-media-apac
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+      SERIES: ${{ needs.plan.outputs.series }}
+      ID: ${{ matrix.id }}
+      VARIANT: ${{ matrix.variant }}
+    defaults:
+      run:
+        working-directory: production/${{ needs.plan.outputs.series }}/framework
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter libcairo2-dev pkg-config
+      - uses: actions/cache@v4
+        with: {path: 'production/${{ needs.plan.outputs.series }}/framework/models', key: kokoro-model-files-v1.0}
+      - run: |
+          pip install -q kokoro-onnx edge-tts soundfile pycairo scipy pillow numpy praat-parselmouth
+          if [ -f ci_setup.sh ]; then bash ci_setup.sh; else bash setup.sh; fi
+      - name: Render
+        run: |
+          set -euo pipefail
+          story=$(grep -l "id='$ID'" stories/*.py | head -1)
+          [ -n "$story" ] || { echo "::error::No story file for $ID"; exit 1; }
+          echo "Story: $story"
+          up=$(echo "$SERIES" | tr a-z A-Z)
+          if [ "$VARIANT" = clean ]; then export ${up}_CLEAN=1; dir=out/$ID-clean; else dir=out/$ID; fi
+          python3 make.py "$story" reel 4 2>&1 | grep --line-buffered -v -i parselmouth
+          test -s "$dir/$ID.mp4"
+          mkdir -p ../../../result && cp "$dir/$ID.mp4" "../../../result/$ID-$VARIANT.mp4"
+      - name: Compare with the live video
+        run: |
+          EP="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+          live=$SERIES/$ID.mp4; [ "$VARIANT" = clean ] && live=clean/$SERIES/$ID.mp4
+          d() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }
+          if aws --endpoint-url "$EP" --region auto s3 cp --only-show-errors "s3://$R2_BUCKET/$live" /tmp/live.mp4; then
+            echo "Live $live: $(d /tmp/live.mp4) s   New: $(d ../../../result/$ID-$VARIANT.mp4) s"
+          else echo "::warning::No live $live to compare with"; fi
+      - name: Upload to R2 for review (live files untouched)
+        run: |
+          set -euo pipefail
+          EP="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+          key=rerender/$SERIES/$ID.mp4; [ "$VARIANT" = clean ] && key=rerender/clean/$SERIES/$ID.mp4
+          aws --endpoint-url "$EP" --region auto s3 cp --only-show-errors --content-type video/mp4 "../../../result/$ID-$VARIANT.mp4" "s3://$R2_BUCKET/$key"
+          echo "Uploaded $key ($(stat -c %s ../../../result/$ID-$VARIANT.mp4) bytes)"
+      - if: matrix.variant == 'captions'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.id }}
+          path: result/*.mp4
+          retention-days: 7
