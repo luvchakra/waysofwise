@@ -9,6 +9,7 @@
    window.WOTW_AUTH.settings()                 -> {google, signup, autoconfirm} from Supabase (which sign-in ways are switched on)
    window.WOTW_AUTH.user()                     -> the signed-in Supabase user (with user_metadata), or null
    window.WOTW_AUTH.signOut(), .onChange(fn)
+   window.WOTW_AUTH.deleteAccount()            -> deletes the account and all its data on the server (Supabase delete_my_account), then wipes this device
    window.WOTW_AUTH.check()                    -> false (and signed out on this device) when the server has ended the session
    window.WOTW_AUTH.arrived()                  -> true when this page was opened by a sign-in link
    Every sign-in comes back to /account (add it to Supabase -> Authentication -> URL Configuration -> Redirect URLs). */
@@ -99,8 +100,17 @@
     const sb = await client(); if (sb) try { await sb.auth.signOut({scope: 'local'}); } catch(e){}
     wipeLocal();
   }
+  /* Deletes the signed-in account for good (supabase/025_delete_account.sql removes the auth user, and every table of
+     theirs goes with it). Then this device forgets everything, exactly as on sign out, plus the "has an account" hints. */
+  async function deleteAccount(){
+    const sb = await need();
+    const {error} = await sb.rpc('delete_my_account', {confirm: 'DELETE'});
+    if (error) await fail(error);
+    await forget();
+    try { ['wotw.hasAccount', 'wotw.lastEmail'].forEach(k => localStorage.removeItem(k)); } catch(e){}
+  }
   async function onChange(f){ const sb = await client(); if (sb) sb.auth.onAuthStateChange(f); }
   // pages that already loaded the library (account, admin) start the client now so an emailed sign-in link is picked up
   if (window.supabase) client();
-  window.WOTW_AUTH = {client, token, account, signIn, signUp, logIn, google, resetPassword, setPassword, user, settings, setAvatar, signOut, onChange, check, arrived: () => ARRIVED};
+  window.WOTW_AUTH = {client, token, account, signIn, signUp, logIn, google, resetPassword, setPassword, user, settings, setAvatar, signOut, deleteAccount, onChange, check, arrived: () => ARRIVED};
 })();
