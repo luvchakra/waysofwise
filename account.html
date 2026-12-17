@@ -105,11 +105,25 @@ html.out .tabbar,html.out .toplinks{display:none!important}html.out body{padding
 .tile small{display:block;color:var(--mute);font-size:13.5px;line-height:1.3}
 .tile .ar{margin-left:auto;color:var(--mute);font-size:22px}
 .out{display:block;margin:22px auto 0;min-height:46px;padding:0 22px;border-radius:99px;border:2px solid rgba(255,255,255,.18);background:transparent;color:var(--ink);font:700 15px Inter,sans-serif;cursor:pointer}
+/* Delete account: tucked under Sign out as small grey text. Opening it shows what goes, a grown-up sum and a word to type,
+   so a child tapping around can't delete the account by accident. "Keep my account" is the big, bright button. */
+.del{display:block;margin:34px auto 0;border:0;background:none;padding:8px;color:var(--mute);font:600 12.5px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:.75}
+.dz{margin:16px 0 0;padding:18px 16px;border-radius:22px;background:var(--card);border:2px solid rgba(255,107,139,.45)}
+.dz h2{margin:0 0 6px;font:800 22px/1.15 'Baloo 2',sans-serif}
+.dz p{margin:0 0 10px;font-size:14.5px;line-height:1.45}
+.dz ul{margin:0 0 12px;padding-left:20px;font-size:14px;line-height:1.5;color:var(--mute)}
+.dz .fld{margin:12px 0 0;font:700 14.5px/1.3 Inter,sans-serif}
+.dz .q{color:#ffd166;font:800 18px 'Baloo 2',sans-serif}
+.dz .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.dz .row .go{flex:1 1 180px}
+.kill{flex:1 1 160px;min-height:48px;padding:0 18px;border-radius:99px;border:2px solid #ff6b8b;background:transparent;color:#ff9aa8;font:800 16px/1 'Baloo 2',sans-serif;cursor:pointer}
+.kill:not([disabled]){background:#c8204a;border-color:#c8204a;color:#fff}
+.kill[disabled]{opacity:.5;cursor:not-allowed}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
 </style>
 <script src="config.js?v=20261215a"></script>
 <script src="/vendor/supabase.js"></script>
-<script src="auth.js?v=20261215a"></script>
+<script src="auth.js?v=20261217a"></script>
 <script src="freenote.js?v=20261215b"></script>
 <script src="gate.js?v=20261215a"></script>
 <script>if(!(window.WOTW_GATE&&WOTW_GATE.in))document.documentElement.classList.add('out')</script>
@@ -186,6 +200,18 @@ html.out .tabbar,html.out .toplinks{display:none!important}html.out body{padding
    <a class="tile adm" id="adm" href="/admin" hidden><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i><span><b>Admin portal</b><small>Paywall, offers and pilot invites</small></span><span class="ar">&rsaquo;</span></a>
   </nav>
   <button class="out" id="out-b" type="button">Sign out</button>
+  <button class="del" id="del-b" type="button" aria-expanded="false" aria-controls="dz">Delete my account</button>
+  <section class="dz" id="dz" hidden aria-labelledby="dzh">
+   <h2 id="dzh">Grown-ups only: delete this account?</h2>
+   <p>This deletes the account <b id="dzwho"></b> for good. It can't be undone. These go with it:</p>
+   <ul><li>Your name and picture</li><li>Watch history and where you stopped in each story</li><li>Episodes shared with you and by you</li><li>Episodes kept to watch offline, on every device</li><li>Any membership or pilot access on this account</li></ul>
+   <form id="dzf" novalidate autocomplete="off">
+    <label class="fld"><span>Grown-up check: what is <span class="q" id="dzq"></span>?</span><input id="dza" inputmode="numeric" autocomplete="off" maxlength="4"></label>
+    <label class="fld">Type DELETE in capital letters<input id="dzw" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10"></label>
+    <div class="row"><button type="button" class="go" id="dzk">Keep my account</button><button class="kill" id="dzgo" disabled>Delete forever</button></div>
+   </form>
+   <p class="msg" id="dzmsg" role="status" aria-live="polite"></p>
+  </section>
  </div>
 </main>
 <nav class="tabbar" aria-label="Site"><a href="/"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="/whisker"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l4 4h8l4-4v9a8 7 0 01-16 0z"/><circle cx="9" cy="12.5" r="1" fill="currentColor"/><circle cx="15" cy="12.5" r="1" fill="currentColor"/></svg><span>Whisker</span></a><a href="/vedas"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1 6.5-1 9 1 2.5-2 6-2 9-1v13c-3-1-6.5-1-9 1-2.5-2-6-2-9-1z"/><path d="M12 6.5v13"/></svg><span>Vedas</span></a><a href="/superstitions"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.4 9.3A1.8 1.8 0 006.2 21h11.6a1.8 1.8 0 001.6-2.7L14 9V3"/><path d="M7.5 15h9"/></svg><span>Superstitions</span></a><a href="/english"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l4.5-13h1L13 19"/><path d="M4.8 14.5h6.4"/><path d="M15 12.5a3 3 0 106 0v-1a3 3 0 00-6 0zM21 9.5V19"/></svg><span>English</span></a><a href="/science"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><span>Science</span></a><a href="/computers"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Computers</span></a><a href="/numbers"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v6M4 7h6M14 7h6M5 15l4 4M9 15l-4 4M14 16h6M14 19h6"/></svg><span>Numbers</span></a><a href="/money"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 7.5h7M8.5 10.5h7M10 7.5c3.5 0 3.5 6-1.5 6l5 4"/></svg><span>Money</span></a><a href="/library"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M20 7v10"/><path d="M8 9.5l4.5 2.5L8 14.5z" fill="currentColor"/></svg><span>Library</span></a></nav>
@@ -194,6 +220,7 @@ html.out .tabbar,html.out .toplinks{display:none!important}html.out body{padding
 const $ = id => document.getElementById(id), A = window.WOTW_AUTH;
 const msg = (t, err) => { $('msg').textContent = t; $('msg').className = 'msg' + (err ? ' err' : ''); };
 let ENDED = /[?&]ended=1/.test(location.search);   // the server ended this device's session (see WOTW_AUTH.check; gate.js sends ?ended=1)
+let GONE = /[?&]deleted=1/.test(location.search);    // the viewer just deleted their account
 async function show(){
  const had = !!(window.WOTW.session && window.WOTW.session());
  let a = await A.account();
@@ -205,6 +232,7 @@ async function show(){
  if (!a.signed_in){
   const last = localStorage.getItem('wotw.lastEmail');
   if (last && !$('email').value) $('email').value = last;
+  if (GONE){ GONE = false; setMode('signup'); msg('Your account and everything in it has been deleted. Thank you for watching with us.'); return; }
   if (had || ENDED){ setMode('login'); msg(ENDED ? 'You were signed out (maybe from another device). Please log in again.' : 'Your sign-in ran out on this device. Please log in again.', true); ENDED = false; }
   return;
  }
@@ -223,6 +251,7 @@ async function show(){
  const until = pilot ? a.tier_until : a.member_until, note = m ? (until ? 'Open until ' + new Date(until).toLocaleDateString() : pilot ? 'Thanks for testing with us!' : '') : 'Memberships open soon';
  $('memnote').textContent = note; $('memnote').hidden = !note || a.is_admin;
  $('adm').hidden = !a.is_admin;
+ $('del-b').hidden = !!a.is_admin; $('dzwho').textContent = a.email || '';   // admins can't delete themselves here (the server refuses too)
  window.WOTW_FREE && window.WOTW_FREE.card($('freeNote'), a);
  // after signing in: send up any history from before, and record share links opened while signed out
  const P = window.WOTW_PROG;
@@ -363,6 +392,27 @@ setMode(/[?&]mode=signup/.test(location.search) ? 'signup' : /[?&]mode=login/.te
 A.settings().then(st => { $('g').hidden = !st.google; $('or').hidden = !st.google; if (!st.signup){ $('t-signup').hidden = true; setMode('login'); } });
 // after signing out, load the page afresh so nothing of the viewer is left in this page's memory either
 $('out-b').addEventListener('click', async () => { $('out-b').disabled = true; await A.signOut(); location.replace('/account'); });
+/* Delete my account. Kid-proof on purpose: a small grey link under Sign out opens a panel that says what is removed,
+   asks a grown-up sum (a two-digit number times a single digit) and wants DELETE typed. Only then does the red button
+   wake up. The server refuses anything but delete_my_account('DELETE') from the signed-in viewer (025_delete_account.sql). */
+let DZ = 0;
+function dzNew(){ const a = 12 + Math.floor(Math.random() * 14), b = 6 + Math.floor(Math.random() * 4); DZ = a * b; $('dzq').textContent = a + ' \u00d7 ' + b; $('dza').value = ''; $('dzw').value = ''; $('dzgo').disabled = true; $('dzmsg').textContent = ''; }
+function dzOk(){ return +$('dza').value.trim() === DZ && $('dzw').value.trim() === 'DELETE'; }
+function dzClose(){ $('dz').hidden = true; $('del-b').setAttribute('aria-expanded', 'false'); $('del-b').focus(); }
+$('del-b').addEventListener('click', () => { const open = $('dz').hidden; if (!open) return dzClose(); dzNew(); $('dz').hidden = false; $('del-b').setAttribute('aria-expanded', 'true'); $('dz').scrollIntoView({behavior: 'smooth', block: 'start'}); });
+$('dzk').addEventListener('click', dzClose);
+for (const id of ['dza', 'dzw']) $(id).addEventListener('input', () => { $('dzgo').disabled = !dzOk(); });
+$('dzf').addEventListener('submit', async ev => {
+ ev.preventDefault(); const m = $('dzmsg');
+ if (!dzOk()){ m.className = 'msg err'; m.textContent = 'Check the sum and type DELETE.'; return; }
+ $('dzgo').disabled = true; $('dzk').disabled = true; $('dzgo').textContent = 'Deleting…'; m.className = 'msg'; m.textContent = '';
+ try { await A.deleteAccount(); location.replace('/account?deleted=1'); }
+ catch(e){
+  $('dzk').disabled = false; $('dzgo').textContent = 'Delete forever'; dzNew();
+  if (e && e.code === 'signed_out'){ ENDED = true; return show(); }
+  m.className = 'msg err'; m.textContent = /admin/i.test((e && e.message) || '') ? 'Admin accounts can\'t be deleted here.' : 'Could not delete the account. Check your internet and try again.';
+ }
+});
 let JUST = false;   // a sign-in happened on this page (not a session that was already here)
 let WAS_IN = !!(window.WOTW.session && window.WOTW.session());   // Supabase also says SIGNED_IN when an existing session wakes up
 function goHome(){ const G = window.WOTW_GATE, nx = G && G.pending && G.pending(); try { localStorage.removeItem('wotw.next'); } catch(e){} location.replace(nx && !/^\/(account|library)(\.html)?([?#]|$)/.test(nx) ? nx : '/'); }
