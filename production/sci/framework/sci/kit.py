@@ -10,7 +10,7 @@ Timing helpers (worked out after the voices are made), all measured inside a sho
     pick(lid, a, b, dt)            a before, b after
     at(lid, dt)                    an sfx time
 Cast with their usual places in the Joshis' kitchen: mili(), gappu(), aai(), dabba(), chipku().
-Close-up shots: screen(...) for Dabba's face, diary(...) for the Kyun Diary, words(...), end(...).
+Close-up shots: screen(...) for Dabba's face, diary(...) for the Why Diary, words(...), end(...).
 """
 import math
 from .engine import Actor, fixed, move, ease, lerp, smooth, FnCam
@@ -117,7 +117,7 @@ def checks(title, rows, k=None, focus=None):
 
 
 def diary(name, line, text, doodle, sfx_n=3, **kw):
-    """Mili writes the episode's question in her Kyun Diary (and a doodle appears at the end of the line)."""
+    """Mili writes the episode's question in her Why Diary (and a doodle appears at the end of the line)."""
     EP = _EP[0]
     return EP.shot(name, lines=[line], pre=0.5, post=1.2, set='diary', music='calm', fade=True, sub='low',
                    k=lambda tl, d: smooth((tl - 0.3) / max(T(line, end=True) - 0.3, 0.1)),

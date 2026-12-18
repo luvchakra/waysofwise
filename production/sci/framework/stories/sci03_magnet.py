@@ -18,8 +18,8 @@ EP.lines([
     ('g1', 'gappu', "[excited]Look, Didi! The magnet sticks to the fridge. Let's stick one on Dabba!"),
     ('d1', 'dabba', "[surprised]Clunk. Magnet on the floor. I am not a fridge."),
     ('g2', 'gappu', "[question]But why not? He's shiny! His head is a steel tiffin!"),
-    # 2 kyun
-    ('m1', 'mili', "[curious]Question number three. Kyun does a magnet stick to some things, and not to others?"),
+    # 2 why
+    ('m1', 'mili', "[curious]Question number three. Why does a magnet stick to some things, and not to others?"),
     # 3 wall's-eye view
     ('c1', 'chipku', "[joy]Arre wah, magnets! I stick to walls too, you know. No magnet. Just very clever toes."),
     ('c2', 'chipku', "[sure]Chalo, magnet hunt! Take the big magnet from Dabba's toolbox, and try everything on the counter."),
@@ -73,8 +73,8 @@ EP.shot('shiny', lines=['g2'], pre=0.2, post=0.4, **K, cam=move((560, 1420, 1.3)
         actors=[dabba(look=(-0.6, -0.2)), gappu(at=(600, 1885), arms='shrug', expr='worried', look=(0.6, -0.4)),
                 mili(at=(330, 1872), arms='chin', expr='thinking', look=(0.7, -0.2))])
 
-# ================================================================ 2. kyun?
-diary('diary', 'm1', ('Q3. Kyun does a magnet', 'stick to some things', 'and not to others?'), 'magnet')
+# ================================================================ 2. why?
+diary('diary', 'm1', ('Q3. Why does a magnet', 'stick to some things', 'and not to others?'), 'magnet')
 EP.shot('title', dur=6.8, music='intro', **K, cam=move((540, 1120, 1.0), (540, 1220, 1.08)),
         actors=[dabba(look=(-0.3, -0.4)), gappu(hold='magnet', arms='give', expr='curious', look=(0.2, -0.8)),
                 mili(arms='book', book=True, expr='curious', look=(0.2, -0.8))])

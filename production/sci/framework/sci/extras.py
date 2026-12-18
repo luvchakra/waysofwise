@@ -1128,7 +1128,7 @@ people.HOLDS.update(magnet=_hold_magnet, chip=_hold_chip, guava=_hold_guava, ice
                     moon_laddoo=_hold_moon_laddoo, soop=_hold_soop, paper=_hold_paper)
 
 
-# ================================================================ Kyun Diary doodles (pencil, on the page; origin = page centre)
+# ================================================================ Why Diary doodles (pencil, on the page; origin = page centre)
 def _pen(ctx, a, w=6):
     ctx.new_path()
     setc(ctx, (0.2, 0.2, 0.25, 0.85 * a)); ctx.set_line_width(w)

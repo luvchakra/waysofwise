@@ -19,8 +19,8 @@ EP.lines([
     ('m1', 'mili', "[surprised]It's not, Gappu! I just felt it. It's warm."),
     ('g2', 'gappu', "[upset]It's freezing! My hand says so!"),
     ('a1', 'aai', "[kind]Gappu... were you playing with the ice tray again?"),
-    # 2 kyun
-    ('m2', 'mili', "[curious]Question number six. Kyun does the same water feel cold to Gappu, and warm to me?"),
+    # 2 why
+    ('m2', 'mili', "[curious]Question number six. Why does the same water feel cold to Gappu, and warm to me?"),
     # 3 wall's-eye view
     ('c1', 'chipku', "[joy]Arre! The great bath water fight. Let's settle it like scientists. Three bowls, please."),
     ('c2', 'chipku', "[sure]One bowl of warm water. Warm, not hot. One of tap water. One with ice. Gappu: one hand in warm, one hand in ice water. Count to thirty."),
@@ -48,7 +48,7 @@ EP.lines([
     # 5 wonder words
     ('d5', 'dabba', "Wonder Words! Temperature: how hot or cold something is. Thermometer: the tool that measures it. Degree Celsius: the unit we use, written with a small circle and a C."),
     # 6 try it at home
-    ('m6', 'mili', "[excited]Try it at home! Do the three-bowl test with a grown-up. Warm water, never hot. Then write in your Kyun Diary which hand got fooled!"),
+    ('m6', 'mili', "[excited]Try it at home! Do the three-bowl test with a grown-up. Warm water, never hot. Then write in your Why Diary which hand got fooled!"),
     ('a4', 'aai', "[kind]And then, Gappu: bath."),
     ('g8', 'gappu', "[upset]Noooo!"),
     # 7 end
@@ -68,8 +68,8 @@ EP.shot('ice_tray', lines=['a1'], pre=0.3, post=0.6, **K, cam=move((700, 1440, 1
         actors=[aai(at=(860, 1872), arms='hips', look=(-0.8, 0.1)),
                 gappu(at=(620, 1885), hold='ice', arms='give', expr='worried', look=(0.8, -0.4), turn=0.3)])
 
-# ================================================================ 2. kyun?
-diary('diary', 'm2', ('Q6. Kyun does the same', 'water feel cold to Gappu', 'and warm to me?'), 'bowls')
+# ================================================================ 2. why?
+diary('diary', 'm2', ('Q6. Why does the same', 'water feel cold to Gappu', 'and warm to me?'), 'bowls')
 EP.shot('title', dur=6.8, music='intro', **K, cam=move((540, 1120, 1.0), (540, 1220, 1.08)),
         props_front=[('bucket', 140, 1890, 0.7)],
         actors=[dabba(look=(-0.3, -0.4)), gappu(hold='ice', arms='give', expr='curious', look=(0.2, -0.8)),

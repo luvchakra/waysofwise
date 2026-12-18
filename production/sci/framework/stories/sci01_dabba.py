@@ -23,8 +23,8 @@ EP.lines([
     ('g2', 'gappu', "[sure]He must be hungry. Dabba, eat!"),
     ('d2', 'dabba', "[shock]ERROR. Laddoo on face. Cannot see."),
     ('a1', 'aai', "[kind]Gappu! Not on the phone!"),
-    # 2 kyun
-    ('m3', 'mili', "[curious]Question number one. How do we know if something is alive? [question]Kyun is a cat alive, but a car is not?"),
+    # 2 why
+    ('m3', 'mili', "[curious]Question number one. How do we know if something is alive? [question]Why is a cat alive, but a car is not?"),
     # 3 wall's-eye view
     ('c1', 'chipku', "[joy]Arre! Somebody said \"alive\"? That's my favourite topic. Because I am VERY alive."),
     ('g3', 'gappu', "[scared]Didi, the chhipkali is talking!"),
@@ -69,7 +69,7 @@ EP.lines([
     # 5 wonder words
     ('d13', 'dabba', "Wonder Words! Living: shows the signs of life. Non-living: doesn't. Respond: to change what you do when something around you changes."),
     # 6 try it at home
-    ('m10', 'mili', "[excited]Soak a few chana or moong in water overnight, and put them on a wet cloth. Check them every morning. Draw what you see in your own Kyun Diary!"),
+    ('m10', 'mili', "[excited]Soak a few chana or moong in water overnight, and put them on a wet cloth. Check them every morning. Draw what you see in your own Why Diary!"),
     ('a2', 'aai', "[kind]And then we'll eat them. With a little lemon."),
     ('g12', 'gappu', "[joy]YES!"),
     # 7 syllabus
@@ -189,7 +189,7 @@ EP.shot('aai_calls', lines=['a1'], pre=0.3, post=0.6, **K, cam=move((560, 1420, 
                       look=(-0.9, -0.4), turn=-0.3, hold=None),
                 mili(arms='cover_eyes', expr='worried', look=(-0.9, -0.3))])
 
-# ================================================================ 2. kyun?
+# ================================================================ 2. why?
 EP.shot('diary', lines=['m3'], pre=0.5, post=1.2, set='diary', music='calm', fade=True, sub='low',
         k=lambda tl, d: smooth((tl - 0.3) / max(T('m3', end=True) - 0.3, 0.1)), doodles=after('m3', 0, 1, -1.6, 1.2, end=True),
         text=('Q1. How do we know', 'if something is alive?', 'Cat - alive', 'Car - not alive.'),

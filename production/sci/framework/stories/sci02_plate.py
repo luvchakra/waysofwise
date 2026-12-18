@@ -18,8 +18,8 @@ EP.lines([
     ('g1', 'gappu', "[excited]Aai! Today I want laddoo for breakfast, laddoo for lunch, and laddoo for dinner!"),
     ('a1', 'aai', "[kind]And what will your body do with all those laddoos, Gappu?"),
     ('g2', 'gappu', "[sure]Be happy!"),
-    # 2 kyun
-    ('m1', 'mili', "[curious]Question number two. Kyun can't we eat only our favourite food? [question]What does food even do inside us?"),
+    # 2 why
+    ('m1', 'mili', "[curious]Question number two. Why can't we eat only our favourite food? [question]What does food even do inside us?"),
     # 3 wall's-eye view
     ('c1', 'chipku', "[joy]Arre! Somebody said food? Gappu, I eat only mosquitoes. Every single day."),
     ('g3', 'gappu', "[question]And you're fine?"),
@@ -52,7 +52,7 @@ EP.lines([
     # 5 wonder words
     ('d6', 'dabba', "Wonder Words! Nutrients: the useful things in food. Balanced diet: food from every team, in the right amount. Roughage: the fibre that keeps your tummy moving."),
     # 6 try it at home
-    ('m6', 'mili', "[excited]Try it at home! Rub a few foods on paper: a peanut, a cucumber slice, a chip. Hold it to the light. Which ones leave an oily patch? Write it in your Kyun Diary!"),
+    ('m6', 'mili', "[excited]Try it at home! Rub a few foods on paper: a peanut, a cucumber slice, a chip. Hold it to the light. Which ones leave an oily patch? Write it in your Why Diary!"),
     ('a4', 'aai', "[kind]And wash your hands before you touch the roti."),
     ('g10', 'gappu', "[joy]Can the peanut be my test AND my snack?"),
     # 7 end
@@ -72,8 +72,8 @@ EP.shot('laddoos', lines=['g1', 'a1', 'g2'], pre=0.8, post=0.5, music='playful',
                       jump=bounce(0.25, 6, 0, 2.0)),
                 mili(at=(220, 1872), expr=pick('g2', 'curious', 'smug'), arms='hips', look=(0.6, -0.1))])
 
-# ================================================================ 2. kyun?
-diary('diary', 'm1', ("Q2. Kyun can't we eat", 'only laddoos?', 'What does food do?'), 'plate')
+# ================================================================ 2. why?
+diary('diary', 'm1', ("Q2. Why can't we eat", 'only laddoos?', 'What does food do?'), 'plate')
 EP.shot('title', dur=6.8, music='intro', **K, cam=move((540, 1120, 1.0), (540, 1220, 1.08)),
         actors=[dabba(look=(-0.3, -0.4)), gappu(hold='laddoo', expr='happy', look=(0.2, -0.8)),
                 mili(arms='book', book=True, expr='curious', look=(0.2, -0.8))])
