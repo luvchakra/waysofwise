@@ -1,0 +1,22 @@
+# Short-lived (2 h) download links for re-rendered review copies in R2 (rerender/sci/<id>.mp4), so a thread can
+# fetch them for review. Push a branch named review/sci-<anything>; ids from production/sci/framework/rerender/episodes.txt.
+name: Review links
+on:
+  push:
+    branches: ['review/sci-**']
+permissions: {contents: read}
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    env:
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET: waysofwise-media-apac
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          EP="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+          for id in $(grep -E '^sci[0-9]{2,3}$' production/sci/framework/rerender/episodes.txt); do
+            echo "LINK $id $(aws --endpoint-url "$EP" --region auto s3 presign "s3://$R2_BUCKET/rerender/sci/$id.mp4" --expires-in 7200)"
+          done
