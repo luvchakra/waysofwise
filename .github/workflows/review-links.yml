@@ -1,22 +1,31 @@
-# Short-lived (2 h) download links for re-rendered review copies in R2 (rerender/sci/<id>.mp4), so a thread can
-# fetch them for review. Push a branch named review/sci-<anything>; ids from production/sci/framework/rerender/episodes.txt.
-name: Review links
+# Copies re-rendered review copies from R2 (rerender/sci/<id>.mp4) into this branch under review/, so a thread can
+# fetch them through the GitHub API for review. Push a branch named review/sci-<anything>; ids from
+# production/sci/framework/rerender/episodes.txt. Delete the branch after review.
+name: Review copies
 on:
   push:
     branches: ['review/sci-**']
-permissions: {contents: read}
+    paths-ignore: ['review/**']
+permissions: {contents: write}
 jobs:
-  links:
+  copies:
     runs-on: ubuntu-latest
     env:
       R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
       AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
       R2_BUCKET: waysofwise-media-apac
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
     steps:
       - uses: actions/checkout@v4
       - run: |
+          set -euo pipefail
           EP="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+          mkdir -p review
           for id in $(grep -E '^sci[0-9]{2,3}$' production/sci/framework/rerender/episodes.txt); do
-            echo "LINK $id $(aws --endpoint-url "$EP" --region auto s3 presign "s3://$R2_BUCKET/rerender/sci/$id.mp4" --expires-in 7200)"
+            aws --endpoint-url "$EP" --region auto s3 cp --only-show-errors "s3://$R2_BUCKET/rerender/sci/$id.mp4" review/$id.mp4
           done
+          ls -la review
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add review && git commit -qm "Review copies" && git push origin "HEAD:${GITHUB_REF_NAME}"
