@@ -20,8 +20,8 @@ EP.lines([
     ('g2', 'gappu', "[sure]Easy. One, two, three, four, five handspans! I'm five Gappu-spans tall!"),
     ('m2', 'mili', "Let me check. One, two, three... [surprised]not even four Mili-spans."),
     ('g3', 'gappu', "[upset]You made me shorter!"),
-    # 2 kyun
-    ('m3', 'mili', "[curious]Question number four. Kyun did we get two different answers, for the same Gappu?"),
+    # 2 why
+    ('m3', 'mili', "[curious]Question number four. Why did we get two different answers, for the same Gappu?"),
     # 3 wall's-eye view
     ('c1', 'chipku', "[joy]Arre! Measurement drama! My favourite. [sure]Your hands are different sizes. Mili's span is bigger, so she needs fewer of them."),
     ('c2', 'chipku', "Long ago in India, people measured with their bodies. An angul was a finger's width. A vitasti, a handspan. A hasta, from the elbow to the fingertip."),
@@ -45,7 +45,7 @@ EP.lines([
     # 5 wonder words
     ('d4', 'dabba', "Wonder Words! Measurement: comparing something with a standard unit. Metre: the standard unit of length. Centimetre: one hundredth of a metre."),
     # 6 try it at home
-    ('m9', 'mili', "[excited]Try it at home! Measure curvy things with a thread: a bangle, a leaf, the edge of a roti. And mark your height every month in your Kyun Diary!"),
+    ('m9', 'mili', "[excited]Try it at home! Measure curvy things with a thread: a bangle, a leaf, the edge of a roti. And mark your height every month in your Why Diary!"),
     ('a1', 'aai', "[kind]On a paper stuck to the wall, please. Not on the wall."),
     # 7 end
     ('c8', 'chipku', "[sure]Measure with units everyone shares. [kind]Stay curious. This was The Ways of Science."),
@@ -85,8 +85,8 @@ EP.shot('mspans', lines=['m2', 'g3'], pre=0.3, post=0.5, **K, cam=fixed(*WALLCAM
         actors=[gappu_wall(arms=pick('g3', 'down', 'fist'), expr=pick('g3', 'curious', 'angry'), look=(0.5, -0.3)),
                 mili_by(arms='point_r', expr=pick('m2', 'curious', 'shock', 2.6))])
 
-# ================================================================ 2. kyun?
-diary('diary', 'm3', ('Q4. Kyun did we get', 'two answers for', 'the same Gappu?'), 'span')
+# ================================================================ 2. why?
+diary('diary', 'm3', ('Q4. Why did we get', 'two answers for', 'the same Gappu?'), 'span')
 EP.shot('title', dur=6.8, music='intro', **K, cam=move((540, 1120, 1.0), (540, 1220, 1.08)),
         actors=[dabba(look=(-0.3, -0.4)), gappu(expr='angry', arms='fist', look=(0.2, -0.8)),
                 mili(arms='book', book=True, expr='curious', look=(0.2, -0.8))])

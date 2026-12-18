@@ -18,8 +18,8 @@ EP.lines([
     ('g1', 'gappu', "[excited]A puddle! Dabba, my boat is ready. Paper boat race!"),
     ('d1', 'dabba', "[worried]Warning. I am cardboard. I will cheer from far away."),
     ('g2', 'gappu', "[shock]Didi! The puddle is gone! Somebody stole it!"),
-    # 2 kyun
-    ('m1', 'mili', "[curious]Question number five. Kyun did the puddle disappear? Where did all the water go?"),
+    # 2 why
+    ('m1', 'mili', "[curious]Question number five. Why did the puddle disappear? Where did all the water go?"),
     # 3 wall's-eye view
     ('g3', 'gappu', "[sure]Chipku drank it."),
     ('c1', 'chipku', "[sarcastic]A whole puddle? I'm eleven centimetres, beta. [sure]No. The sun did it."),
@@ -48,7 +48,7 @@ EP.lines([
     # 5 wonder words
     ('d6', 'dabba', "Wonder Words! Evaporation: liquid water becoming vapour. Condensation: vapour becoming liquid water. Water cycle: water going from the Earth to the sky and back."),
     # 6 try it at home
-    ('m6', 'mili', "[excited]Try it at home! Wet two hankies. Fold one up, and spread the other one flat, in the same sunny spot. Which dries first? Write your guess, then check, in your Kyun Diary!"),
+    ('m6', 'mili', "[excited]Try it at home! Wet two hankies. Fold one up, and spread the other one flat, in the same sunny spot. Which dries first? Write your guess, then check, in your Why Diary!"),
     ('a1', 'aai', "[kind]And then put them both in the wash."),
     # 7 end
     ('c9', 'chipku', "[sure]Water never disappears. It just changes form. [kind]Stay curious. This was The Ways of Science."),
@@ -85,8 +85,8 @@ EP.shot('gone', lines=['g2'], pre=0.3, post=0.5, **TR, card='After lunch...', ca
         actors=[gappu_r(arms='up', expr='shock', look=(0.7, 0.5), jump=lambda tl, d: 0.2 if T('g2') < tl < T('g2', 0.5) else 0),
                 mili_r(expr='curious', look=(0.8, 0.4))])
 
-# ================================================================ 2. kyun?
-diary('diary', 'm1', ('Q5. Kyun did the', 'puddle disappear?', 'Where did it go?'), 'puddle')
+# ================================================================ 2. why?
+diary('diary', 'm1', ('Q5. Why did the', 'puddle disappear?', 'Where did it go?'), 'puddle')
 EP.shot('title', dur=6.8, music='intro', **TR, cam=move((540, 1220, 1.0), (540, 1300, 1.08)),
         props_back=[('sun', 860, 420, 1.2), ('puddle', PUD[0], PUD[1], 1.0, dict(k=0.0))],
         actors=[gappu_r(expr='curious', look=(0.6, 0.6)), mili_r(arms='book', book=True, expr='curious', look=(0.6, 0.6)),

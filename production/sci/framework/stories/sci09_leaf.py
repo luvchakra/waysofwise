@@ -18,8 +18,8 @@ EP.lines([
     ('m1', 'mili', "[excited]Society garden survey! Gappu, Dabba, we're making a list of every plant in Gulmohar Society."),
     ('g1', 'gappu', "[disappointed]But there are hundreds. And they're all just... green."),
     ('d1', 'dabba', "Scanning. Green. Green. Green. Red flower. Green."),
-    # 2 kyun
-    ('m2', 'mili', "[curious]Question number nine. Kyun do scientists sort plants into groups? And how do they do it?"),
+    # 2 why
+    ('m2', 'mili', "[curious]Question number nine. Why do scientists sort plants into groups? And how do they do it?"),
     # 3 wall's-eye view
     ('c1', 'chipku', "[joy]Arre! I live on this gulmohar tree every summer. My holiday home! Let me give you the tour."),
     ('c2', 'chipku', "[sure]First, look at the stem. A small plant with a soft, green stem, like this dhaniya or the grass? A herb."),
@@ -45,7 +45,7 @@ EP.lines([
     # 5 wonder words
     ('d5', 'dabba', "Wonder Words! Herb, shrub, tree: plants grouped by their stems. Venation: the pattern of veins on a leaf. Taproot: one main root. Fibrous roots: many thin roots, all alike."),
     # 6 try it at home
-    ('m7', 'mili', "[excited]Try it at home! Collect five leaves. Put each one under paper and rub a crayon on top. Net veins or parallel? Guess the root, and stick them in your Kyun Diary!"),
+    ('m7', 'mili', "[excited]Try it at home! Collect five leaves. Put each one under paper and rub a crayon on top. Net veins or parallel? Guess the root, and stick them in your Why Diary!"),
     ('a1', 'aai', "[kind]Pick up fallen leaves, please. Let the plants keep theirs."),
     # 7 end
     ('c10', 'chipku', "[sure]Look at the leaf, and you can guess the root. [kind]Stay curious. This was The Ways of Science."),
@@ -74,8 +74,8 @@ EP.shot('survey', lines=['m1', 'g1', 'd1'], pre=0.9, post=0.4, music='playful', 
                 kid('gappu', 600, arms=pick('g1', 'down', 'shrug'), expr=pick('g1', 'happy', 'worried'), look=(-0.4, -0.2)),
                 dabba(at=(780, 1830), scale=0.66, eyes=pick('d1', 'normal', 'wide', 3.0), look=lambda tl, d: (math.sin(tl * 2) * 0.8, -0.3))])
 
-# ================================================================ 2. kyun?
-diary('diary', 'm2', ('Q9. Kyun do scientists', 'sort plants into groups?', 'And how?'), 'leaf')
+# ================================================================ 2. why?
+diary('diary', 'm2', ('Q9. Why do scientists', 'sort plants into groups?', 'And how?'), 'leaf')
 EP.shot('title', dur=6.8, music='intro', **G, cam=move((540, 1150, 1.0), (540, 1230, 1.08)),
         actors=[kid('mili', 300, arms='book', book=True, expr='curious', look=(0.4, -0.8)), kid('gappu', 520, expr='curious', look=(0.4, -0.8)),
                 dabba(at=(700, 1830), scale=0.66, look=(0.3, -0.6))])

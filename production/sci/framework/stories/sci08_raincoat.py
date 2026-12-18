@@ -19,8 +19,8 @@ EP.lines([
     ('d1', 'dabba', "[scared]Too late. One drop. Two drops. My corner is going soft. Soggy alert!"),
     ('g1', 'gappu', "[worried]Aai! Dabba is melting!"),
     ('a1', 'aai', "[kind]Cardboard doesn't melt, Gappu. It soaks up water and goes soft. Dry him with a towel."),
-    # 2 kyun
-    ('m2', 'mili', "[curious]Question number eight. Kyun is cardboard so bad in the rain? And what should Dabba's raincoat be made of?"),
+    # 2 why
+    ('m2', 'mili', "[curious]Question number eight. Why is cardboard so bad in the rain? And what should Dabba's raincoat be made of?"),
     # 3 wall's-eye view
     ('c1', 'chipku', "[joy]Arre! A fashion show AND a science test! Bring everything you've got."),
     ('c2', 'chipku', "[sure]Test one. Put a few drops of water on each one. Which ones drink it up?"),
@@ -45,7 +45,7 @@ EP.lines([
     # 5 wonder words
     ('d7', 'dabba', "Wonder Words! Material: what a thing is made of. Transparent: you can see clearly through it. Waterproof: it doesn't let water soak in or pass through."),
     # 6 try it at home
-    ('m7', 'mili', "[excited]Try it at home! Collect five things: a leaf, paper, a plastic bag, a cloth and a steel spoon. Test each one with water drops, and with light. Make a table in your Kyun Diary!"),
+    ('m7', 'mili', "[excited]Try it at home! Collect five things: a leaf, paper, a plastic bag, a cloth and a steel spoon. Test each one with water drops, and with light. Make a table in your Why Diary!"),
     ('g5', 'gappu', "[joy]And then go splash in the rain!"),
     # 7 end
     ('c7', 'chipku', "[sure]Choose the material that fits the job. [kind]Stay curious. This was The Ways of Science."),
@@ -68,8 +68,8 @@ EP.shot('soggy', lines=['g1', 'a1'], pre=0.3, post=0.5, **K, cam=move((680, 1420
                 dabba(at=(720, 1880), eyes='droop', tilt=0.1, look=(-0.4, 0.5)),
                 gappu(at=(480, 1885), arms='up', expr='worried', look=(0.8, -0.1), shake=0.3)])
 
-# ================================================================ 2. kyun?
-diary('diary', 'm2', ('Q8. Kyun is cardboard bad', 'in the rain? What should', "Dabba's raincoat be?"), 'umbrella')
+# ================================================================ 2. why?
+diary('diary', 'm2', ('Q8. Why is cardboard bad', 'in the rain? What should', "Dabba's raincoat be?"), 'umbrella')
 EP.shot('title', dur=6.8, music='intro', **K, cam=move((540, 1120, 1.0), (540, 1220, 1.08)),
         actors=[dabba(eyes='droop', tilt=0.06, look=(-0.3, -0.4)), gappu(expr='worried', look=(0.2, -0.8)),
                 mili(arms='book', book=True, expr='curious', look=(0.2, -0.8))])

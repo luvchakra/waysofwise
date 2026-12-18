@@ -3,7 +3,7 @@
 People (drawn by people.person): Mili (10), Gappu (6), Aai (their mother).
 Others drawn here: Chipku the house gecko, Dabba the cardboard robot (and his phone-screen face, which does
 the teaching pictures), plus the sets: the Joshis' kitchen, the windowsill, Dabba's screen close up,
-Mili's Kyun Diary close up and the terrace at sunset.
+Mili's Why Diary close up and the terrace at sunset.
 
 Importing this module registers everything: people in people.PEOPLE, things in hands in people.HOLDS,
 sets in scisets.SETS and props in sets.PROPS.
@@ -24,7 +24,7 @@ MILI = dict(name='mili', height=690, head=118, shoulder=72, hip=58, leg=245, kid
             top='#f4c430', top_shade='#d59e14', top_print='#e46a2e', top_len=0.66, sleeve='half',
             bottom='#5a3fa0', bottom_shade='#432e7a', shoe='#f2ece2', shoe2='#7b4fc9',
             iris='#4a2a14', lashes=True, eye_size=1.2, brow='#1e1410',
-            book_label='KYUN DIARY', book_col='#e2574c')
+            book_label='WHY DIARY', book_col='#e2574c')
 GAPPU = dict(name='gappu', height=540, head=114, shoulder=58, hip=52, leg=170, kid=True, belly=0.4,
              skin='#c08454', skin_shade='#9b6238', skin_light='#dfa978', blush='#e46c58',
              hair='#1a120e', hair_light='#463026', style='short',
@@ -1047,7 +1047,7 @@ def screen_set(ctx, t, mode='eyes', eyes='normal', mouth_char=None, meter=None, 
 
 
 def diary(ctx, t, k=1.0, text=(), doodles=0.0, doodle='alive', **kw):
-    """Mili's Kyun Diary open on the kitchen counter, handwriting appearing as k goes 0..1."""
+    """Mili's Why Diary open on the kitchen counter, handwriting appearing as k goes 0..1."""
     ctx.rectangle(-400, -700, W + 800, H + 1400)
     ctx.set_source(lin_grad(0, 0, 0, H, [(0, '#3c4049'), (1, '#2a2d34')]))
     ctx.fill()
@@ -1070,7 +1070,7 @@ def diary(ctx, t, k=1.0, text=(), doodles=0.0, doodle='alive', **kw):
     ctx.move_to(-340, -530); ctx.line_to(-340, 530)
     setc(ctx, (0.9, 0.4, 0.4, 0.6))
     ctx.stroke()
-    _stext(ctx, 'KYUN DIARY', 40, -460, 58, (0.85, 0.3, 0.26), 1.0, font='Yatra One', bold=False)
+    _stext(ctx, 'WHY DIARY', 40, -460, 58, (0.85, 0.3, 0.26), 1.0, font='Yatra One', bold=False)
     total = sum(len(l) for l in text) or 1
     shown = k * total
     y = -330
@@ -1104,7 +1104,7 @@ def diary(ctx, t, k=1.0, text=(), doodles=0.0, doodle='alive', **kw):
             ctx.stroke()
         _stext(ctx, 'alive', -120, 420, 50, (0.15, 0.55, 0.25), a, font='Kalam')
         _stext(ctx, 'not alive?', 220, 420, 50, (0.75, 0.2, 0.2), a, font='Kalam')
-        _stext(ctx, 'KYUN?', 60, 300, 70, (0.85, 0.3, 0.26), a, font='Yatra One', bold=False)
+        _stext(ctx, 'WHY?', 60, 300, 70, (0.85, 0.3, 0.26), a, font='Yatra One', bold=False)
     ctx.restore()
 
 
@@ -1155,7 +1155,7 @@ def terrace(ctx, t, tod='sunset', board=1.0, **kw):
             ctx.move_to(700 + math.cos(a) * 52, 870 + math.sin(a) * 52)
             ctx.line_to(700 + math.cos(a) * 72, 870 + math.sin(a) * 72)
         ctx.stroke()
-        _stext(ctx, 'Kyun?', 900, 880, 54, (0.97, 0.85, 0.45), 0.9, font='Kalam')
+        _stext(ctx, 'Why?', 900, 880, 54, (0.97, 0.85, 0.45), 0.9, font='Kalam')
         ctx.move_to(660, 1150); ctx.curve_to(700, 1050, 760, 1050, 800, 1150)   # a sprout
         ctx.move_to(730, 1150); ctx.line_to(730, 1060)
         setc(ctx, (0.5, 0.9, 0.55, 0.8))

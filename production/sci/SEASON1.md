@@ -1,21 +1,21 @@
 # The Ways of Science · Season 1 scripts
 
-Ten episodes, one question each, for children of about 6 to 11. Every episode follows the same path as Episode 1: a cold open, Mili's Kyun Diary question, Chipku the gecko's wall's-eye view, a twist, Dabba's Wonder Words, a Try it at home, and Chipku's closing line. Each one lines up with a chapter of the NCERT Class 6 science book *Curiosity*, shown on the episode's "Find this in your school books" card.
+Ten episodes, one question each, for children of about 6 to 11. Every episode follows the same path as Episode 1: a cold open, Mili's Why Diary question, Chipku the gecko's wall's-eye view, a twist, Dabba's Wonder Words, a Try it at home, and Chipku's closing line. Each one lines up with a chapter of the NCERT Class 6 science book *Curiosity*, shown on the episode's "Find this in your school books" card.
 
 Shot lists live in `framework/stories/sciNN_*.py`. Episode 1 is the published one; Episodes 2 to 10 were written on 2026-12-18 and have not been rendered with real voices yet.
 
 | Ep | Title | Question | Book chapter |
 |---|---|---|---|
-| 01 | Is Dabba Alive? | How do we know if something is alive? Kyun is a cat alive, but a car is not? | Chapter 10: Living Creatures: Exploring their Characteristics |
-| 02 | Gappu's Rainbow Plate | Kyun can't we eat only our favourite food? What does food even do inside us? | Chapter 3: Mindful Eating: A Path to a Healthy Body |
-| 03 | Dabba and the Magnet | Kyun does a magnet stick to some things, and not to others? | Chapter 4: Exploring Magnets |
-| 04 | How Long Is a Gappu? | Kyun did we get two different answers, for the same Gappu? | Chapter 5: Measurement of Length and Motion |
-| 05 | Where Did the Puddle Go? | Kyun did the puddle disappear? Where did all the water go? | Chapter 8: A Journey through States of Water |
-| 06 | Hot Hand, Cold Hand | Kyun does the same water feel cold to Gappu, and warm to me? | Chapter 7: Temperature and its Measurement |
-| 07 | Kankar in the Dal | Kyun do we have to clean dal? And how do you get tiny stones out of a big pile? | Chapter 9: Methods of Separation in Everyday Life |
-| 08 | A Raincoat for Dabba | Kyun is cardboard so bad in the rain? And what should Dabba's raincoat be made of? | Chapter 6: Materials Around Us |
-| 09 | What Can a Leaf Tell You? | Kyun do scientists sort plants into groups? And how do they do it? | Chapter 2: Diversity in the Living World |
-| 10 | Is the Moon Following Us? | The last question of the season! Kyun does the Moon follow us? | Chapter 12: Beyond Earth |
+| 01 | Is Dabba Alive? | How do we know if something is alive? Why is a cat alive, but a car is not? | Chapter 10: Living Creatures: Exploring their Characteristics |
+| 02 | Gappu's Rainbow Plate | Why can't we eat only our favourite food? What does food even do inside us? | Chapter 3: Mindful Eating: A Path to a Healthy Body |
+| 03 | Dabba and the Magnet | Why does a magnet stick to some things, and not to others? | Chapter 4: Exploring Magnets |
+| 04 | How Long Is a Gappu? | Why did we get two different answers, for the same Gappu? | Chapter 5: Measurement of Length and Motion |
+| 05 | Where Did the Puddle Go? | Why did the puddle disappear? Where did all the water go? | Chapter 8: A Journey through States of Water |
+| 06 | Hot Hand, Cold Hand | Why does the same water feel cold to Gappu, and warm to me? | Chapter 7: Temperature and its Measurement |
+| 07 | Kankar in the Dal | Why do we have to clean dal? And how do you get tiny stones out of a big pile? | Chapter 9: Methods of Separation in Everyday Life |
+| 08 | A Raincoat for Dabba | Why is cardboard so bad in the rain? And what should Dabba's raincoat be made of? | Chapter 6: Materials Around Us |
+| 09 | What Can a Leaf Tell You? | Why do scientists sort plants into groups? And how do they do it? | Chapter 2: Diversity in the Living World |
+| 10 | Is the Moon Following Us? | The last question of the season! Why does the Moon follow us? | Chapter 12: Beyond Earth |
 
 ## 01. Is Dabba Alive?
 
@@ -31,7 +31,7 @@ Move, eat, breathe, grow, sense, get rid of waste, make young ones.
 **Gappu:** He must be hungry. Dabba, eat!  
 **Dabba:** ERROR. Laddoo on face. Cannot see.  
 **Aai:** Gappu! Not on the phone!  
-**Mili:** Question number one. How do we know if something is alive? Kyun is a cat alive, but a car is not?  
+**Mili:** Question number one. How do we know if something is alive? Why is a cat alive, but a car is not?  
 **Chipku:** Arre! Somebody said "alive"? That's my favourite topic. Because I am VERY alive.  
 **Gappu:** Didi, the chhipkali is talking!  
 **Chipku:** Excuse me. Chipku. I've lived behind that tube light for three years. Very old, for a lizard. So show some respect.  
@@ -72,7 +72,7 @@ Move, eat, breathe, grow, sense, get rid of waste, make young ones.
 **Mili:** You're non-living, Dabba. But you're ours.  
 **Dabba:** Fact loaded. I am non-living. And very loved.  
 **Dabba:** Wonder Words! Living: shows the signs of life. Non-living: doesn't. Respond: to change what you do when something around you changes.  
-**Mili:** Soak a few chana or moong in water overnight, and put them on a wet cloth. Check them every morning. Draw what you see in your own Kyun Diary!  
+**Mili:** Soak a few chana or moong in water overnight, and put them on a wet cloth. Check them every morning. Draw what you see in your own Why Diary!  
 **Aai:** And then we'll eat them. With a little lemon.  
 **Gappu:** YES!  
 **Chipku:** Alive isn't one thing. It's a whole checklist. Stay curious. This was The Ways of Science.  
@@ -87,7 +87,7 @@ Energy food, body-building food, protective food, a little fat, roughage and wat
 **Gappu:** Aai! Today I want laddoo for breakfast, laddoo for lunch, and laddoo for dinner!  
 **Aai:** And what will your body do with all those laddoos, Gappu?  
 **Gappu:** Be happy!  
-**Mili:** Question number two. Kyun can't we eat only our favourite food? What does food even do inside us?  
+**Mili:** Question number two. Why can't we eat only our favourite food? What does food even do inside us?  
 **Chipku:** Arre! Somebody said food? Gappu, I eat only mosquitoes. Every single day.  
 **Gappu:** And you're fine?  
 **Chipku:** I'm a gecko, beta. Don't copy my menu. A human body needs a whole team on the plate.  
@@ -116,7 +116,7 @@ Energy food, body-building food, protective food, a little fat, roughage and wat
 **Mili:** So it's not just what a food is made of. It's also how it's cooked.  
 **Chipku:** Boiled potato. Roasted potato. Fried chips. Same potato, three very different plates.  
 **Dabba:** Wonder Words! Nutrients: the useful things in food. Balanced diet: food from every team, in the right amount. Roughage: the fibre that keeps your tummy moving.  
-**Mili:** Try it at home! Rub a few foods on paper: a peanut, a cucumber slice, a chip. Hold it to the light. Which ones leave an oily patch? Write it in your Kyun Diary!  
+**Mili:** Try it at home! Rub a few foods on paper: a peanut, a cucumber slice, a chip. Hold it to the light. Which ones leave an oily patch? Write it in your Why Diary!  
 **Aai:** And wash your hands before you touch the roti.  
 **Gappu:** Can the peanut be my test AND my snack?  
 **Chipku:** A good plate is a rainbow, not a mountain. Stay curious. This was The Ways of Science.  
@@ -131,7 +131,7 @@ Every magnet has a north pole and a south pole. Hung freely, it points north and
 **Gappu:** Look, Didi! The magnet sticks to the fridge. Let's stick one on Dabba!  
 **Dabba:** Clunk. Magnet on the floor. I am not a fridge.  
 **Gappu:** But why not? He's shiny! His head is a steel tiffin!  
-**Mili:** Question number three. Kyun does a magnet stick to some things, and not to others?  
+**Mili:** Question number three. Why does a magnet stick to some things, and not to others?  
 **Chipku:** Arre wah, magnets! I stick to walls too, you know. No magnet. Just very clever toes.  
 **Chipku:** Chalo, magnet hunt! Take the big magnet from Dabba's toolbox, and try everything on the counter.  
 **Dabba:** Ding. Magnet test. Begin.  
@@ -174,7 +174,7 @@ Start from the zero mark. Look straight at it. Write the number and the unit.
 **Gappu:** Easy. One, two, three, four, five handspans! I'm five Gappu-spans tall!  
 **Mili:** Let me check. One, two, three... not even four Mili-spans.  
 **Gappu:** You made me shorter!  
-**Mili:** Question number four. Kyun did we get two different answers, for the same Gappu?  
+**Mili:** Question number four. Why did we get two different answers, for the same Gappu?  
 **Chipku:** Arre! Measurement drama! My favourite. Your hands are different sizes. Mili's span is bigger, so she needs fewer of them.  
 **Chipku:** Long ago in India, people measured with their bodies. An angul was a finger's width. A vitasti, a handspan. A hasta, from the elbow to the fingertip.  
 **Dabba:** Fact loaded. Problem: every body is different. A hasta in one village was not a hasta in the next.  
@@ -194,7 +194,7 @@ Start from the zero mark. Look straight at it. Write the number and the unit.
 **Mili:** Chipku is... eleven centimetres long. Tail included.  
 **Chipku:** Six of those are tail. Very stylish.  
 **Dabba:** Wonder Words! Measurement: comparing something with a standard unit. Metre: the standard unit of length. Centimetre: one hundredth of a metre.  
-**Mili:** Try it at home! Measure curvy things with a thread: a bangle, a leaf, the edge of a roti. And mark your height every month in your Kyun Diary!  
+**Mili:** Try it at home! Measure curvy things with a thread: a bangle, a leaf, the edge of a roti. And mark your height every month in your Why Diary!  
 **Aai:** On a paper stuck to the wall, please. Not on the wall.  
 **Chipku:** Measure with units everyone shares. Stay curious. This was The Ways of Science.  
 
@@ -208,7 +208,7 @@ Solid ice, liquid water, invisible water vapour. Heating and cooling turn one in
 **Gappu:** A puddle! Dabba, my boat is ready. Paper boat race!  
 **Dabba:** Warning. I am cardboard. I will cheer from far away.  
 **Gappu:** Didi! The puddle is gone! Somebody stole it!  
-**Mili:** Question number five. Kyun did the puddle disappear? Where did all the water go?  
+**Mili:** Question number five. Why did the puddle disappear? Where did all the water go?  
 **Gappu:** Chipku drank it.  
 **Chipku:** A whole puddle? I'm eleven centimetres, beta. No. The sun did it.  
 **Chipku:** The sun warmed the water. Tiny bits of it escaped into the air, as a gas you can't see. Water vapour.  
@@ -233,7 +233,7 @@ Solid ice, liquid water, invisible water vapour. Heating and cooling turn one in
 **Dabba:** Fact loaded. This is the water cycle. The water you drink may once have been in a dinosaur's puddle.  
 **Gappu:** Chhee!  
 **Dabba:** Wonder Words! Evaporation: liquid water becoming vapour. Condensation: vapour becoming liquid water. Water cycle: water going from the Earth to the sky and back.  
-**Mili:** Try it at home! Wet two hankies. Fold one up, and spread the other one flat, in the same sunny spot. Which dries first? Write your guess, then check, in your Kyun Diary!  
+**Mili:** Try it at home! Wet two hankies. Fold one up, and spread the other one flat, in the same sunny spot. Which dries first? Write your guess, then check, in your Why Diary!  
 **Aai:** And then put them both in the wash.  
 **Chipku:** Water never disappears. It just changes form. Stay curious. This was The Ways of Science.  
 
@@ -248,7 +248,7 @@ Temperature tells how hot or cold something is. We measure it in degrees Celsius
 **Mili:** It's not, Gappu! I just felt it. It's warm.  
 **Gappu:** It's freezing! My hand says so!  
 **Aai:** Gappu... were you playing with the ice tray again?  
-**Mili:** Question number six. Kyun does the same water feel cold to Gappu, and warm to me?  
+**Mili:** Question number six. Why does the same water feel cold to Gappu, and warm to me?  
 **Chipku:** Arre! The great bath water fight. Let's settle it like scientists. Three bowls, please.  
 **Chipku:** One bowl of warm water. Warm, not hot. One of tap water. One with ice. Gappu: one hand in warm, one hand in ice water. Count to thirty.  
 **Gappu:** One... two... my hand is turning into kulfi...  
@@ -272,7 +272,7 @@ Temperature tells how hot or cold something is. We measure it in degrees Celsius
 **Gappu:** And in winter?  
 **Chipku:** In winter I hide in a warm crack, and move very, very slowly. Don't judge.  
 **Dabba:** Wonder Words! Temperature: how hot or cold something is. Thermometer: the tool that measures it. Degree Celsius: the unit we use, written with a small circle and a C.  
-**Mili:** Try it at home! Do the three-bowl test with a grown-up. Warm water, never hot. Then write in your Kyun Diary which hand got fooled!  
+**Mili:** Try it at home! Do the three-bowl test with a grown-up. Warm water, never hot. Then write in your Why Diary which hand got fooled!  
 **Aai:** And then, Gappu: bath.  
 **Gappu:** Noooo!  
 **Chipku:** Your skin can be fooled. A thermometer can't. Stay curious. This was The Ways of Science.  
@@ -286,7 +286,7 @@ Picking, sieving, winnowing, settling, filtering and evaporating.
 
 **Gappu:** Ow! Aai! The dal bit me!  
 **Aai:** Oh no, a little kankar. I must have missed one when I cleaned the dal.  
-**Mili:** Question number seven. Kyun do we have to clean dal? And how do you get tiny stones out of a big pile?  
+**Mili:** Question number seven. Why do we have to clean dal? And how do you get tiny stones out of a big pile?  
 **Chipku:** Arre! Separation! Kitchens are the best science labs. And every grandmother is a scientist.  
 **Chipku:** First trick: look for what's different. The stone is darker, and a different shape. So you pick it out by hand.  
 **Dabba:** Fact loaded. Handpicking. Good for big, easy-to-see things.  
@@ -313,7 +313,7 @@ Picking, sieving, winnowing, settling, filtering and evaporating.
 **Gappu:** Can I separate the laddoo from the plate?  
 **Chipku:** That's called eating.  
 **Dabba:** Wonder Words! Mixture: two or more things mixed together. Filtration: passing a liquid through a filter to stop the solids. Evaporation: drying away the water to leave the solid behind.  
-**Mili:** Try it at home! Stir a spoon of soil into a glass of water. Leave it for an hour. Draw it before and after in your Kyun Diary!  
+**Mili:** Try it at home! Stir a spoon of soil into a glass of water. Leave it for an hour. Draw it before and after in your Why Diary!  
 **Aai:** But don't drink it, even when it looks clear. Settled water is not clean enough to drink.  
 **Chipku:** Mixtures can be separated. Just find what's different. Stay curious. This was The Ways of Science.  
 
@@ -328,7 +328,7 @@ Does water soak in? Does light pass through? Is it hard or soft? Every material 
 **Dabba:** Too late. One drop. Two drops. My corner is going soft. Soggy alert!  
 **Gappu:** Aai! Dabba is melting!  
 **Aai:** Cardboard doesn't melt, Gappu. It soaks up water and goes soft. Dry him with a towel.  
-**Mili:** Question number eight. Kyun is cardboard so bad in the rain? And what should Dabba's raincoat be made of?  
+**Mili:** Question number eight. Why is cardboard so bad in the rain? And what should Dabba's raincoat be made of?  
 **Chipku:** Arre! A fashion show AND a science test! Bring everything you've got.  
 **Chipku:** Test one. Put a few drops of water on each one. Which ones drink it up?  
 **Gappu:** The newspaper drank it! The cloth drank it too!  
@@ -349,7 +349,7 @@ Does water soak in? Does light pass through? Is it hard or soft? Every material 
 **Dabba:** Cardboard: good at robots.  
 **Aai:** And plastic is good at raincoats, but bad for our rivers. So we keep this sheet and use it again and again.  
 **Dabba:** Wonder Words! Material: what a thing is made of. Transparent: you can see clearly through it. Waterproof: it doesn't let water soak in or pass through.  
-**Mili:** Try it at home! Collect five things: a leaf, paper, a plastic bag, a cloth and a steel spoon. Test each one with water drops, and with light. Make a table in your Kyun Diary!  
+**Mili:** Try it at home! Collect five things: a leaf, paper, a plastic bag, a cloth and a steel spoon. Test each one with water drops, and with light. Make a table in your Why Diary!  
 **Gappu:** And then go splash in the rain!  
 **Chipku:** Choose the material that fits the job. Stay curious. This was The Ways of Science.  
 
@@ -363,7 +363,7 @@ Herbs, shrubs and trees. Net-like veins go with a taproot; parallel veins go wit
 **Mili:** Society garden survey! Gappu, Dabba, we're making a list of every plant in Gulmohar Society.  
 **Gappu:** But there are hundreds. And they're all just... green.  
 **Dabba:** Scanning. Green. Green. Green. Red flower. Green.  
-**Mili:** Question number nine. Kyun do scientists sort plants into groups? And how do they do it?  
+**Mili:** Question number nine. Why do scientists sort plants into groups? And how do they do it?  
 **Chipku:** Arre! I live on this gulmohar tree every summer. My holiday home! Let me give you the tour.  
 **Chipku:** First, look at the stem. A small plant with a soft, green stem, like this dhaniya or the grass? A herb.  
 **Chipku:** A bushy plant with lots of hard, woody branches starting near the ground, like this gudhal? A shrub.  
@@ -385,7 +385,7 @@ Herbs, shrubs and trees. Net-like veins go with a taproot; parallel veins go wit
 **Mili:** So that's why scientists put plants in groups. Once you know the group, you already know a lot about the plant.  
 **Chipku:** It's like knowing someone's family. Meet one cousin, and you can guess a lot about the rest.  
 **Dabba:** Wonder Words! Herb, shrub, tree: plants grouped by their stems. Venation: the pattern of veins on a leaf. Taproot: one main root. Fibrous roots: many thin roots, all alike.  
-**Mili:** Try it at home! Collect five leaves. Put each one under paper and rub a crayon on top. Net veins or parallel? Guess the root, and stick them in your Kyun Diary!  
+**Mili:** Try it at home! Collect five leaves. Put each one under paper and rub a crayon on top. Net veins or parallel? Guess the root, and stick them in your Why Diary!  
 **Aai:** Pick up fallen leaves, please. Let the plants keep theirs.  
 **Chipku:** Look at the leaf, and you can guess the root. Stay curious. This was The Ways of Science.  
 
@@ -399,7 +399,7 @@ Its shape seems to change because we see more or less of its sunny side.
 **Dabba:** Power cut! Switching to torch mode.  
 **Aai:** Let's all go up to the terrace till the light comes back. It's cooler up there.  
 **Gappu:** Didi, look! The Moon! It followed our car all the way from the market yesterday. Every time we turned, it was still there!  
-**Mili:** Question number ten. The last question of the season! Kyun does the Moon follow us?  
+**Mili:** Question number ten. The last question of the season! Why does the Moon follow us?  
 **Chipku:** Arre! Power cut, terrace, Moon. Perfect for science. Gappu, look at the water tank. Now look at the Moon. And walk.  
 **Gappu:** The tank slid behind me. But the Moon stayed in the same place!  
 **Chipku:** Things close to you seem to slide past. Things very, very far away seem to stay still. The Moon is about three lakh eighty-four thousand kilometres away.  
@@ -423,7 +423,7 @@ Its shape seems to change because we see more or less of its sunny side.
 **Gappu:** Like the magnet in Dabba's toolbox! It points north too!  
 **Mili:** Gappu remembered science!  
 **Dabba:** Wonder Words! Phases of the Moon: the changing shapes of the bright part we see. Star: a huge ball of hot gas that makes its own light. Constellation: a group of stars that makes a picture in the sky.  
-**Mili:** Try it at home! Look at the Moon every night for a month, and draw its shape in your Kyun Diary. Can you guess when the next full moon will be?  
+**Mili:** Try it at home! Look at the Moon every night for a month, and draw its shape in your Why Diary. Can you guess when the next full moon will be?  
 **Aai:** Lights are back! Everybody downstairs. Gappu, your laddoo is waiting.  
 **Gappu:** The Moon laddoo!  
 **Chipku:** The Moon doesn't shine. It borrows light from the Sun. Stay curious. This was The Ways of Science.  

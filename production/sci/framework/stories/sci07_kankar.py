@@ -17,8 +17,8 @@ EP.lines([
     # 1 cold open
     ('g1', 'gappu', "[shock]Ow! Aai! The dal bit me!"),
     ('a1', 'aai', "[worried]Oh no, a little kankar. I must have missed one when I cleaned the dal."),
-    # 2 kyun
-    ('m1', 'mili', "[curious]Question number seven. Kyun do we have to clean dal? And how do you get tiny stones out of a big pile?"),
+    # 2 why
+    ('m1', 'mili', "[curious]Question number seven. Why do we have to clean dal? And how do you get tiny stones out of a big pile?"),
     # 3 wall's-eye view
     ('c1', 'chipku', "[joy]Arre! Separation! Kitchens are the best science labs. And every grandmother is a scientist."),
     ('c2', 'chipku', "[sure]First trick: look for what's different. The stone is darker, and a different shape. So you pick it out by hand."),
@@ -49,7 +49,7 @@ EP.lines([
     # 5 wonder words
     ('d7', 'dabba', "Wonder Words! Mixture: two or more things mixed together. Filtration: passing a liquid through a filter to stop the solids. Evaporation: drying away the water to leave the solid behind."),
     # 6 try it at home
-    ('m5', 'mili', "[excited]Try it at home! Stir a spoon of soil into a glass of water. Leave it for an hour. Draw it before and after in your Kyun Diary!"),
+    ('m5', 'mili', "[excited]Try it at home! Stir a spoon of soil into a glass of water. Leave it for an hour. Draw it before and after in your Why Diary!"),
     ('a4', 'aai', "[kind]But don't drink it, even when it looks clear. Settled water is not clean enough to drink."),
     # 7 end
     ('c9', 'chipku', "[sure]Mixtures can be separated. Just find what's different. [kind]Stay curious. This was The Ways of Science."),
@@ -71,8 +71,8 @@ EP.shot('bite', lines=['g1', 'a1'], pre=1.0, post=0.4, music='playful', **K, cam
                 gappu(at=(600, 1885), arms=lambda tl, d: 'up' if tl > 0.6 else 'give', expr=lambda tl, d: 'shock' if tl > 0.6 else 'happy',
                       look=(0.7, -0.3), jump=lambda tl, d: 0.3 if 0.6 < tl < 1.0 else 0, shake=lambda tl, d: 0.4 if 0.6 < tl < 1.6 else 0)])
 
-# ================================================================ 2. kyun?
-diary('diary', 'm1', ('Q7. Kyun do we clean dal?', 'How do you get tiny', 'stones out?'), 'dal')
+# ================================================================ 2. why?
+diary('diary', 'm1', ('Q7. Why do we clean dal?', 'How do you get tiny', 'stones out?'), 'dal')
 EP.shot('title', dur=6.8, music='intro', **K, cam=move((540, 1120, 1.0), (540, 1220, 1.08)),
         actors=[dabba(look=(-0.3, -0.4)), gappu(expr='worried', arms='chin', look=(0.2, -0.8)),
                 mili(arms='book', book=True, expr='curious', look=(0.2, -0.8))])

@@ -11,7 +11,7 @@ EP = Episode(
     source='', tod='morning', rain=False, seed=20)
 bind(EP)
 school(EP, ("Class 6 Science · Curiosity", "Chapter 12: Beyond Earth"))
-EP.season_thanks = 'Thank you for asking Kyun with Mili, Gappu, Chipku and Dabba.'
+EP.season_thanks = 'Thank you for asking Why with Mili, Gappu, Chipku and Dabba.'
 EP.season_next = 'Stay curious. See you in Season {n}.'
 EP.poster_t = 14.0
 
@@ -20,8 +20,8 @@ EP.lines([
     ('d1', 'dabba', "[scared]Power cut! Switching to torch mode."),
     ('a1', 'aai', "[kind]Let's all go up to the terrace till the light comes back. It's cooler up there."),
     ('g1', 'gappu', "[wonder]Didi, look! The Moon! It followed our car all the way from the market yesterday. Every time we turned, it was still there!"),
-    # 2 kyun
-    ('m1', 'mili', "[curious]Question number ten. The last question of the season! Kyun does the Moon follow us?"),
+    # 2 why
+    ('m1', 'mili', "[curious]Question number ten. The last question of the season! Why does the Moon follow us?"),
     # 3 wall's-eye view
     ('c1', 'chipku', "[joy]Arre! Power cut, terrace, Moon. Perfect for science. Gappu, look at the water tank. Now look at the Moon. And walk."),
     ('g2', 'gappu', "[surprised]The tank slid behind me. But the Moon stayed in the same place!"),
@@ -49,7 +49,7 @@ EP.lines([
     # 5 wonder words
     ('d6', 'dabba', "Wonder Words! Phases of the Moon: the changing shapes of the bright part we see. Star: a huge ball of hot gas that makes its own light. Constellation: a group of stars that makes a picture in the sky."),
     # 6 try it at home
-    ('m7', 'mili', "[excited]Try it at home! Look at the Moon every night for a month, and draw its shape in your Kyun Diary. Can you guess when the next full moon will be?"),
+    ('m7', 'mili', "[excited]Try it at home! Look at the Moon every night for a month, and draw its shape in your Why Diary. Can you guess when the next full moon will be?"),
     ('a2', 'aai', "[kind]Lights are back! Everybody downstairs. Gappu, your laddoo is waiting."),
     ('g7', 'gappu', "[joy]The Moon laddoo!"),
     # 7 end
@@ -91,8 +91,8 @@ EP.shot('moon', lines=['g1'], pre=0.8, post=0.4, **NIGHT, cam=move((540, 1200, 1
                 aai(at=(860, 1790), scale=1.0, look=(-0.3, -0.7), expr='kind'),
                 dabba(at=(700, 1800), scale=0.62, look=(0.4, -0.7))])
 
-# ================================================================ 2. kyun?
-diary('diary', 'm1', ('Q10. Kyun does the', 'Moon follow us?'), 'moon', sfx_n=2)
+# ================================================================ 2. why?
+diary('diary', 'm1', ('Q10. Why does the', 'Moon follow us?'), 'moon', sfx_n=2)
 EP.shot('title', dur=6.8, music='intro', **NIGHT, cam=move((540, 1220, 1.0), (540, 1300, 1.08)),
         props_back=SKY + [TANK],
         actors=[n_kid('mili', 340, arms='book', book=True, expr='curious', look=(0.6, -0.9)),
