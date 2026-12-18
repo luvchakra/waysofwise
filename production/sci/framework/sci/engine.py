@@ -16,6 +16,7 @@ from . import voices
 from .people import PEOPLE, person, scooter_front, fish, paper
 from . import scisets
 from . import joshi   # The Ways of Science: Joshi family, Chipku, Dabba, their sets (registers itself)
+from . import extras  # Season 1 episodes 2-10: more sets, props, holds, screen pictures (registers itself)
 
 FPS = 24
 # Pacing defaults (Kunal: more pauses). Every shot gets these on top of its own pre/gap/post.
@@ -93,8 +94,8 @@ class Cam:
         self.a, self.b, self.t0, self.t1, self.shake = a, b or a, t0, t1, shake
 
     def at(self, tl, d):
-        t0 = 0 if self.t0 is None else self.t0
-        t1 = d if self.t1 is None else self.t1
+        t0 = 0 if self.t0 is None else (self.t0() if callable(self.t0) else self.t0)   # a time may be at('line')
+        t1 = d if self.t1 is None else (self.t1() if callable(self.t1) else self.t1)
         k = smooth((tl - t0) / max(t1 - t0, 1e-6))
         return tuple(lerp(self.a[i], self.b[i], k) for i in range(3))
 
@@ -145,11 +146,12 @@ class Actor:
     def draw(self, ctx, tl, tg, d, ep):
         P = CAST[self.char]['pal']
         kw = {k: V(v, tl, d) for k, v in self.kw.items()}
+        mv = tuple((m() if callable(m) else m) for m in self.move) if self.move else None   # a time may be at('line')
         x, y = self.at
         pose = self.pose
         face = kw.pop('face', None)
         if self.to:
-            t0, t1 = self.move or (0, d)
+            t0, t1 = mv or (0, d)
             k = min(max((tl - t0) / max(t1 - t0, 1e-6), 0), 1)
             if pose in ('walk', 'run'):
                 pass
@@ -188,7 +190,7 @@ class Actor:
             elif pose == 'sit':
                 person(ctx, spec, x, y, s, tg + seed, eye_open=eye, mouth=mouth, legs=False, **ok)
             else:
-                walk = 1.0 if (pose == 'walk' and self.to is not None and (not self.move or self.move[0] <= tl <= self.move[1])) else ok.pop('walk', 0.0)
+                walk = 1.0 if (pose == 'walk' and self.to is not None and (not mv or mv[0] <= tl <= mv[1])) else ok.pop('walk', 0.0)
                 person(ctx, spec, x, y, s, tg + seed, eye_open=eye, mouth=mouth, walk=walk, **ok)
             return
         if pose == 'sit':
@@ -401,6 +403,8 @@ def draw_set(ctx, ep, s, tl, tg):
         kw.pop('rays', None)
         props_b, props_f = kw.pop('props_back', ()), kw.pop('props_front', ())
         fx = kw.pop('fx', None)   # fx(ctx, tl, tg, d): extra drawing in world space, after actors
+        if 'tod' in s.setkw:   # a shot's own time of day reaches the set (the terrace in the morning or at night)
+            kw['tod'] = tod
         back(ctx, tg, **kw)
         draw_props(ctx, props_b, tl, tg, s.dur)
         for a in s.actors:
@@ -524,7 +528,7 @@ def overlays(ctx, ep, s, tl):
         text_block(ctx, f'End of Season {n}', 'Yatra One', 104, 560, '#ffe0a6', smooth((tl - 0.5) / 0.9), outline=14)
         y = text_block(ctx, getattr(ep, 'season_thanks', 'Thank you for walking the alley with Whisker and Tiger.'), 'Kalam', 58, 700, '#fff1d6',
                        smooth((tl - 1.4) / 0.9), weight=cairo.FONT_WEIGHT_BOLD, outline=10, lh=1.22, maxw=780)
-        text_block(ctx, f'The Way goes on. See you in Season {n + 1}.', 'Cormorant Garamond', 58, y + 50, '#ffd9a0',
+        text_block(ctx, getattr(ep, 'season_next', 'The Way goes on. See you in Season {n}.').format(n=n + 1), 'Cormorant Garamond', 58, y + 50, '#ffd9a0',
                    smooth((tl - 2.8) / 0.9), slant=cairo.FONT_SLANT_ITALIC, weight=cairo.FONT_WEIGHT_BOLD, outline=8, maxw=780)
         return
     if s.name == 'end':
