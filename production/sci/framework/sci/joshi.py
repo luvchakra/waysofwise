@@ -395,7 +395,7 @@ def _eye_cells(kind, cx, cy, look=(0, 0), blink=1.0):
 
 
 def screen(ctx, x0, y0, w, h, t=0.0, mode='eyes', eyes='normal', mouth=0.0, look=(0, 0), smear=0.0, dim=0.0,
-           meter=None, words=0.0, fact='', on=1.0, blink=1.0):
+           meter=None, words=0.0, fact='', on=1.0, blink=1.0, checks=None, big=None, wonder=None):
     """Draw Dabba's phone screen into the box x0, y0, w, h (landscape). Pixel art on a dark screen."""
     ctx.save()
     ctx.rectangle(x0, y0, w, h)
@@ -420,8 +420,17 @@ def screen(ctx, x0, y0, w, h, t=0.0, mode='eyes', eyes='normal', mouth=0.0, look
             _pix(ctx, x0, gy0, cell, cells, CYAN, glow)
         elif mode == 'meter':
             _meter(ctx, x0, y0, w, h, t, meter or {}, glow)
+        elif mode == 'words' and wonder:   # the episode's own Wonder Words (episodes 2-10)
+            from . import extras
+            extras.words(ctx, x0, y0, w, h, t, words, glow, wonder)
         elif mode == 'words':
             _words(ctx, x0, y0, w, h, t, words, glow)
+        elif mode == 'checks':   # a test table: rows of things with a tick or a cross (see extras.checks)
+            from . import extras
+            extras.checks(ctx, x0, y0, w, h, t, checks or {}, glow)
+        elif mode == 'big':   # one big reading: (heading, value, small line)
+            from . import extras
+            extras.big(ctx, x0, y0, w, h, t, big or ('', '', ''), glow)
         elif mode == 'fact':
             _stext(ctx, 'FACT LOADED', x0 + w / 2, y0 + h * 0.3, h * 0.14, CYAN, glow)
             _stext(ctx, fact, x0 + w / 2, y0 + h * 0.62, h * 0.1, (1, 1, 1), glow, font='Inter')
@@ -1011,7 +1020,7 @@ def sill(ctx, t, day=1.0, sprout=0.0, **kw):
 
 
 def screen_set(ctx, t, mode='eyes', eyes='normal', mouth_char=None, meter=None, words=0.0, smear=0.0, dim=0.0,
-               look=(0, 0), fact='', **kw):
+               look=(0, 0), fact='', checks=None, big=None, wonder=None, **kw):
     """Dabba's face filling the frame: the phone on his steel tiffin head."""
     ctx.rectangle(-400, -700, W + 800, H + 1400)
     ctx.set_source(lin_grad(-400, 0, W + 400, 0, [(0, '#8f99a6'), (0.3, '#eef2f6'), (0.55, '#c4ccd5'), (1, '#6f7a88')]))
@@ -1027,7 +1036,8 @@ def screen_set(ctx, t, mode='eyes', eyes='normal', mouth_char=None, meter=None, 
     ctx.set_source(rad_grad(540, 960, 50, 760, [(0, (0.4, 0.9, 1.0, 0.18 * (1 - dim))), (1, (0.4, 0.9, 1.0, 0))]))
     ctx.paint()
     m = kw.get('mouth', 0.0)
-    screen(ctx, x0, y0, pw, ph, t, mode, eyes, m, look, smear, dim, meter, words, fact)
+    screen(ctx, x0, y0, pw, ph, t, mode, eyes, m, look, smear, dim, meter, words, fact,
+           checks=checks, big=big, wonder=wonder)
     setc(ctx, '#d6453a', 0.95)
     ctx.set_line_width(22)
     for k in (-1, 1):
@@ -1036,7 +1046,7 @@ def screen_set(ctx, t, mode='eyes', eyes='normal', mouth_char=None, meter=None, 
     ctx.stroke()
 
 
-def diary(ctx, t, k=1.0, text=(), doodles=0.0, **kw):
+def diary(ctx, t, k=1.0, text=(), doodles=0.0, doodle='alive', **kw):
     """Mili's Kyun Diary open on the kitchen counter, handwriting appearing as k goes 0..1."""
     ctx.rectangle(-400, -700, W + 800, H + 1400)
     ctx.set_source(lin_grad(0, 0, 0, H, [(0, '#3c4049'), (1, '#2a2d34')]))
@@ -1070,7 +1080,10 @@ def diary(ctx, t, k=1.0, text=(), doodles=0.0, **kw):
         if n:
             _stext(ctx, ln[:n], -310, y, 54, (0.12, 0.22, 0.6), 1.0, font='Kalam', anchor='l')
         y += 124
-    if doodles > 0.01:   # a cat (alive) and a car (not alive), in pencil
+    if doodles > 0.01 and doodle != 'alive':   # episodes 2-10 draw their own (extras.DOODLES)
+        from . import extras
+        extras.DOODLES[doodle](ctx, doodles)
+    elif doodles > 0.01:   # a cat (alive) and a car (not alive), in pencil
         a = doodles
         setc(ctx, (0.2, 0.2, 0.25, 0.85 * a))
         ctx.set_line_width(6)

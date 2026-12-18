@@ -156,6 +156,106 @@
    "say": "uh-RAY: tapped r",
    "edge": "Uhray"
   },
+  "karela": {
+   "hi": "करेला",
+   "say": "kuh-RAY-laa",
+   "edge": "kuhraylaa"
+  },
+  "atta": {
+   "hi": "आटा",
+   "say": "AA-taa: long aa, hard t",
+   "edge": "aataa"
+  },
+  "kankar": {
+   "hi": "कंकर",
+   "say": "KUN-kur",
+   "edge": "kunkur"
+  },
+  "soop": {
+   "hi": "सूप",
+   "say": "soop: long oo (the flat grain basket)",
+   "edge": "soop"
+  },
+  "sabzi": {
+   "hi": "सब्ज़ी",
+   "say": "SUB-zee",
+   "edge": "subzee"
+  },
+  "poha": {
+   "hi": "पोहा",
+   "say": "PO-haa",
+   "edge": "pohaa"
+  },
+  "ghee": {
+   "hi": "घी",
+   "say": "ghee: breathy g, long ee",
+   "edge": "ghee"
+  },
+  "paani": {
+   "hi": "पानी",
+   "say": "PAA-nee: long aa, long ee",
+   "edge": "paanee"
+  },
+  "tawa": {
+   "hi": "तवा",
+   "say": "tuh-VAA: soft t",
+   "edge": "tuhvaa"
+  },
+  "gudhal": {
+   "hi": "गुड़हल",
+   "say": "GUD-hul: flapped d",
+   "edge": "Gudhul"
+  },
+  "dhaniya": {
+   "hi": "धनिया",
+   "say": "DHUN-iyaa: breathy dh",
+   "edge": "dhuniyaa"
+  },
+  "angul": {
+   "hi": "अंगुल",
+   "say": "UN-gul",
+   "edge": "ungul"
+  },
+  "vitasti": {
+   "hi": "वितस्ति",
+   "say": "vi-TUS-ti",
+   "edge": "vitustee"
+  },
+  "hasta": {
+   "hi": "हस्त",
+   "say": "HUST",
+   "edge": "hust"
+  },
+  "purnima": {
+   "hi": "पूर्णिमा",
+   "say": "POOR-ni-maa",
+   "edge": "Poornimaa"
+  },
+  "amavasya": {
+   "hi": "अमावस्या",
+   "say": "uh-MAA-vus-yaa",
+   "edge": "Umaavusyaa"
+  },
+  "saptarishi": {
+   "hi": "सप्तऋषि",
+   "say": "SUP-tuh-RI-shi",
+   "edge": "Suptuhrishee"
+  },
+  "dhruv": {
+   "hi": "ध्रुव",
+   "say": "DHRUV: breathy dh",
+   "edge": "Dhruv"
+  },
+  "thali": {
+   "hi": "थाली",
+   "say": "THAA-lee: breathy t, long aa",
+   "edge": "thaalee"
+  },
+  "lakh": {
+   "hi": "लाख",
+   "say": "LAAKH: long aa",
+   "edge": "laakh"
+  },
   "_computers": "The Ways of Computers (Fix-It Point)",
   "kabir": {
    "hi": "कबीर",
