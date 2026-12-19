@@ -19,6 +19,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter libcairo2-dev pkg-config
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
       - id: series
         run: echo "list=$(jq -r 'keys | map(select(startswith("_") | not)) | join(" ")' production/hindi/earcheck/request.json)" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@v4

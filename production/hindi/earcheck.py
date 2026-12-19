@@ -84,7 +84,12 @@ def main():
             clip = f'{w}-{role}-{n}.mp3'
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-b:a', '64k', os.path.join(OUT, clip)], check=True)
             if asr:
-                segs, _ = asr.transcribe(wav, language='en', beam_size=5)
+                import numpy as np, soundfile as sf
+                from scipy.signal import resample_poly
+                a, sr = sf.read(wav, dtype='float32')
+                a = a.mean(axis=1) if a.ndim > 1 else a
+                a = resample_poly(a, 16000, sr).astype(np.float32)
+                segs, _ = asr.transcribe(a, language='en', beam_size=5)
                 heard = ' '.join(s.text.strip() for s in segs)
             else:
                 heard = '(no recogniser)'
