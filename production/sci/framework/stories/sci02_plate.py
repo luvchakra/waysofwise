@@ -29,6 +29,8 @@ EP.lines([
     ('g1', 'gappu', "[excited]Aai! Today I want laddoo for breakfast, laddoo for lunch, and laddoo for dinner!"),
     ('a1', 'aai', "[kind]And what will your body do with all those laddoos, Gappu?"),
     ('g2', 'gappu', "[sure]Be happy!"),
+    # cold-open cliffhanger (Kunal, 2026-12-19: a sitcom-style setup that ends on a small cliffhanger, then the intro)
+    ('c0', 'chipku', "[smug]Laddoo for breakfast, lunch AND dinner? [curious]Hmm... somebody is in for a big surprise."),
     # 2 why
     ('m1', 'mili', "[curious]Question number two. Why can't we eat only our favourite food? [question]What does food even do inside us?"),
     # 3 wall's-eye view
@@ -83,11 +85,19 @@ EP.shot('laddoos', lines=['n1', 'g1', 'a1', 'g2'], pre=0.8, post=0.5, music='mor
                       jump=bounce(0.25, 6, 0, 2.0)),
                 mili(at=(220, 1872), expr=pick('g2', 'curious', 'smug'), arms='hips', look=(0.6, -0.1))])
 
-# ================================================================ 2. why?
-diary('diary', 'm1', ("Q2. Why can't we eat", 'only laddoos?', 'What does food do?'), 'plate')
-EP.shot('title', dur=6.8, music='intro', **K, cam=move((540, 1120, 1.0), (540, 1220, 1.08)),
+# cliffhanger: an unseen voice from behind the tube light
+EP.shot('tease', lines=['c0'], pre=0.5, post=0.9, music='reveal', **K, sfx=[(0.2, 'tap'), (0.45, 'tap')],
+        cam=move((860, 520, 1.7), (860, 420, 2.0)))
+
+# ================================================================ series intro (eleven/intro.mp4, spliced in after
+# the render by splice_intro.py; this shot only holds its 5.5 s place)
+EP.shot('intro_slot', dur=5.5, music='none', **K, cam=fixed(540, 1200, 1.0))
+
+# ================================================================ 2. episode title, then why?
+EP.shot('title', dur=4.5, music='intro', **K, cam=move((540, 1120, 1.0), (540, 1220, 1.08)),
         actors=[dabba(look=(-0.3, -0.4)), gappu(hold='laddoo', expr='happy', look=(0.2, -0.8)),
                 mili(arms='book', book=True, expr='curious', look=(0.2, -0.8))])
+diary('diary', 'm1', ("Q2. Why can't we eat", 'only laddoos?', 'What does food do?'), 'plate')
 
 # ================================================================ 3. wall's-eye view
 EP.shot('chipku_in', lines=['n2', 'c1'], pre=1.2, post=0.4, music='reveal', **K, sfx=[(0.3, 'tap'), (0.6, 'tap')],

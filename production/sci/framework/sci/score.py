@@ -357,7 +357,7 @@ class Mix:
             out[-xf:] = out[-xf:] * (1 - ramp) + a[:xf] * ramp
             out = np.concatenate([out, a[xf:]])
         out = out[:n]
-        fi, fo = int(0.5 * SR), int(1.2 * SR)
+        fi, fo = min(int(0.5 * SR), n // 3), min(int(1.2 * SR), n // 2)   # short scenes get shorter fades
         out[:fi] *= np.linspace(0, 1, fi)
         out[-fo:] *= np.linspace(1, 0, fo)
         self.add(self.cues, t0 - 0.2, out)
