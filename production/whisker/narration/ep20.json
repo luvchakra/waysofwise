@@ -1,0 +1,61 @@
+{
+ "episode": "ep20",
+ "title": "The Sea Lies Lowest",
+ "story_file": "framework/stories/ep20_sea.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[excited]Tiger had done one brave thing, and suddenly felt like the cleverest cat in the whole alley. Do you know someone like that?",
+   "words": 23
+  },
+  {
+   "reuse": "t4",
+   "role": "tiger",
+   "text": "Nobody listens anymore. I know so much now, and nobody wants to learn it."
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]Nobody wanted to listen any more. And the reason was hiding at the bottom of a well.",
+   "words": 17
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "t3",
+   "text": "[thinking]Tiger was only trying to help. But it didn't sound like help.",
+   "words": 12
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "n2",
+   "text": "[small]Why was everyone walking away?",
+   "words": 5
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "t6",
+   "text": "[small]A roof sits high, all alone. And the rain just slides off.",
+   "words": 12
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "n6c",
+   "text": "[wonder]Learning from someone small is a big thing to do.",
+   "words": 10
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "w5",
+   "text": "[sure]Even when you know a lot, little one, keep asking, and keep listening. Friends love a cat who learns with them.",
+   "words": 21
+  }
+ ]
+}

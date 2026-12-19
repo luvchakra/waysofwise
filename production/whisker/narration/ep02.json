@@ -1,0 +1,54 @@
+{
+ "episode": "ep02",
+ "title": "The Emptiness of the Bowl",
+ "story_file": "framework/stories/ep02_bowl.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[small]Have you ever tried very, very hard to make a friend, and it just didn't work? That happened to Tiger.",
+   "words": 20
+  },
+  {
+   "reuse": "t3",
+   "role": "tiger",
+   "text": "I've given her everything! Food, tips, toys, my best stories. And she hides from me. Some cats don't want friends."
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]Tiger was ready to give up. But the answer was hiding in a plain old bowl.",
+   "words": 16
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "t2b",
+   "text": "[small]Tiger talked, and talked, and talked. The grey cat only watched.",
+   "words": 11
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "w4",
+   "text": "[thinking]Bring less? Say less? It sounded like the wrong way round.",
+   "words": 11
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "t7",
+   "text": "[small]And then, the hardest part of all. Waiting.",
+   "words": 8
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "w6",
+   "text": "[sure]Sometimes, little one, the kindest gift is a quiet space beside someone. Try it, with someone shy.",
+   "words": 17
+  }
+ ]
+}

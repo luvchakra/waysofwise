@@ -1,0 +1,61 @@
+{
+ "episode": "ep47",
+ "title": "Those Who Know Do Not Speak",
+ "story_file": "framework/stories/ep47_speak.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[excited]Kesar was the best rat catcher in two whole towns! At least, that's what Kesar said.",
+   "words": 16
+  },
+  {
+   "reuse": "k1",
+   "role": "kesar",
+   "text": "Twelve rats! Last night, behind the bakery. Twelve!"
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]Then a real rat ran out of the drain. And the alley finally found out who the best rat catcher was.",
+   "words": 21
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "n3b",
+   "text": "[small]Megh never said anything about herself at all.",
+   "words": 8
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "w1",
+   "text": "[thinking]We'll see. Whisker always said that.",
+   "words": 6
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "n6",
+   "text": "[small]Kesar sat back down. Oh.",
+   "words": 5
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "g1",
+   "text": "[wonder]I don't count. Isn't that the best answer?",
+   "words": 8
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "w4",
+   "text": "[sure]You don't need to tell everyone how good you are, little one. Just do your best, quietly. People will see.",
+   "words": 20
+  }
+ ]
+}

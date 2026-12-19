@@ -1,0 +1,54 @@
+{
+ "episode": "ep03",
+ "title": "The Moon in Every Puddle",
+ "story_file": "framework/stories/ep03_moon.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[small]At the end of the alley lived a cat with cream, and velvet, and a silver bell. And every day, Tiger felt a little pinch inside.",
+   "words": 26
+  },
+  {
+   "reuse": "t1",
+   "role": "tiger",
+   "text": "It isn't fair. Cream. Velvet. A bell! I'm faster than him. And I get stale roti."
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[wonder]That night, Whisker promised to show Tiger something. Something nobody could ever own.",
+   "words": 13
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "t1",
+   "text": "[small]The pinch had a name. Jealousy. And it was making everything taste of nothing.",
+   "words": 14
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "c5",
+   "text": "[wonder]Every puddle in the city held the very same moon. Even the smallest one.",
+   "words": 14
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "t4",
+   "text": "[small]Can you guess what Sultan was wishing for?",
+   "words": 8
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "w8",
+   "text": "[sure]Look up tonight, little one. The moon in your window is the whole moon. Just for you.",
+   "words": 17
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "episode": "ep14",
+ "title": "The Courage Not to Dare",
+ "story_file": "framework/stories/ep14_courage.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[small]Sometimes, other children say, I dare you. And your heart starts to race. That happened to Tiger.",
+   "words": 17
+  },
+  {
+   "reuse": "k2",
+   "role": "kaalu",
+   "text": "Prove it. Tomorrow. Everyone will watch."
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]Walk past the big dog. Slowly. With everyone watching. What would Tiger do?",
+   "words": 13
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "k1b",
+   "text": "[small]Unless some cats are scared. Those words stung.",
+   "words": 8
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "w3",
+   "text": "[thinking]Brave enough not to dare. Have you ever needed that kind of brave?",
+   "words": 13
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "t4b",
+   "text": "[sure]It was the hardest thing Tiger had ever said.",
+   "words": 9
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "n7b",
+   "text": "[wonder]Now there was a real reason to be brave.",
+   "words": 9
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "w5",
+   "text": "[sure]You never have to prove you're brave, little one. Save your courage for when someone needs you.",
+   "words": 17
+  }
+ ]
+}

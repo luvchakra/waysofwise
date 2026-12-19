@@ -1,0 +1,61 @@
+{
+ "episode": "ep40",
+ "title": "The Name That Can Be Named",
+ "story_file": "framework/stories/ep40_name.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[small]A new cat came to the alley. Thin and scruffy. And everyone decided what she was, before they even said hello.",
+   "words": 21
+  },
+  {
+   "reuse": "t1",
+   "role": "tiger",
+   "text": "She's a thief. Look at her! Definitely a thief."
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]Then Tiger's ribbon went missing. And it looked like everyone was right. Or were they?",
+   "words": 15
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "t2",
+   "text": "[small]Thief. Such a heavy word to give someone.",
+   "words": 8
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "n5",
+   "text": "[thinking]Nobody had asked her name. Not one cat.",
+   "words": 8
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "w4",
+   "text": "[thinking]Without the box. What would Tiger find?",
+   "words": 7
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "r2",
+   "text": "[wonder]She wasn't a thief. She was a mother, keeping her babies warm.",
+   "words": 12
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "w5",
+   "text": "[sure]Before you call someone a name, little one, look again. Say hello. Ask their name. You may find a friend.",
+   "words": 20
+  }
+ ]
+}

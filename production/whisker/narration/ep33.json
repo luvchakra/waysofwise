@@ -1,0 +1,61 @@
+{
+ "episode": "ep33",
+ "title": "Stillness Sets the World Right",
+ "story_file": "framework/stories/ep33_stillness.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[upset]Bang! Toot! Honk! It was the noisiest week of the year, and Tiger couldn't take it any more.",
+   "words": 18
+  },
+  {
+   "reuse": "t1",
+   "role": "tiger",
+   "text": "I can't stand it! I'm going to find somewhere peaceful."
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]Tiger searched the whole town for quiet. But peace was hiding in the last place Tiger looked.",
+   "words": 17
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "n2e",
+   "text": "[small]Can you hear it? So much noise!",
+   "words": 7
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "n8",
+   "text": "[small]There was no quiet place anywhere. Tiger was so tired.",
+   "words": 10
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "w3",
+   "text": "[wonder]Outside, the band. Inside, quiet. How could that be?",
+   "words": 9
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "n12",
+   "text": "[wonder]Quiet was inside Tiger the whole time.",
+   "words": 7
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "n13",
+   "text": "[sure]When the world is loud, little one, close your eyes. Take a slow breath. Your quiet is always inside you, waiting.",
+   "words": 21
+  }
+ ]
+}

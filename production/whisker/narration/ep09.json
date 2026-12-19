@@ -1,0 +1,54 @@
+{
+ "episode": "ep09",
+ "title": "Like Water, Good to All",
+ "story_file": "framework/stories/ep09_water.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[wonder]On the night of the big flood, the bully of the alley was stuck on a wobbling tin. And the water was rising.",
+   "words": 23
+  },
+  {
+   "reuse": "k1",
+   "role": "kaalu",
+   "text": "Ha! Look at the big bully now!"
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]Bruno, the bully, was stuck. And only Tiger could help. Would Tiger?",
+   "words": 12
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "t1",
+   "text": "[small]It was easy to say. But Tiger's heart felt uneasy.",
+   "words": 10
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "w2",
+   "text": "[thinking]Who will you be tonight? Think about that one, little one.",
+   "words": 11
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "t5",
+   "text": "[wonder]A cat who doesn't laugh. Tiger had just decided who to be.",
+   "words": 12
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "w4",
+   "text": "[sure]Be kind, little one. Even when it is hard. Kindness is the only thing strong enough to turn a bully into a friend.",
+   "words": 23
+  }
+ ]
+}

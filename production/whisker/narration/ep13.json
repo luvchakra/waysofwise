@@ -1,0 +1,61 @@
+{
+ "episode": "ep13",
+ "title": "When the Way Is Lost, There Are Rules",
+ "story_file": "framework/stories/ep13_rules.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[thinking]Here is a tricky question. If nobody is watching, is it still wrong? Tiger had to decide, one dark night.",
+   "words": 20
+  },
+  {
+   "reuse": "t1",
+   "role": "tiger",
+   "text": "Whisker... is there a rule about this?"
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[small]A basket full of fish. No one around. And Tiger's tummy was rumbling.",
+   "words": 13
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "t2b",
+   "text": "[thinking]Tiger was looking for a rule. Any rule that said yes.",
+   "words": 11
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "w3b",
+   "text": "[thinking]At the cart? What could a cart tell Tiger?",
+   "words": 9
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "n4b",
+   "text": "[small]Because Tiger had finally seen Amma. Really seen her.",
+   "words": 9
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "t5",
+   "text": "[sure]Nobody asked Tiger to guard the fish. Tiger just knew it was right.",
+   "words": 13
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "w5",
+   "text": "[sure]When you're not sure what to do, little one, think of the person it belongs to. Your heart will know.",
+   "words": 20
+  }
+ ]
+}

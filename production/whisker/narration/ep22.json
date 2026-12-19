@@ -1,0 +1,61 @@
+{
+ "episode": "ep22",
+ "title": "Who Stands on Tiptoe Cannot Stand Long",
+ "story_file": "framework/stories/ep22_tiptoe.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[small]Have you ever argued about who was first? Tiger and Megh did. Over one sunny spot on the wall.",
+   "words": 19
+  },
+  {
+   "reuse": "t1",
+   "role": "tiger",
+   "text": "I was here first."
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]Tiger won the argument. But winning felt surprisingly cold.",
+   "words": 9
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "m2",
+   "text": "[small]Megh walked away. Tiger had won. So why did it feel so empty?",
+   "words": 13
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "t5",
+   "text": "[thinking]Right. Tiger was right. But being right was lonely.",
+   "words": 9
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "n9",
+   "text": "[wonder]Standing on tiptoe makes you look tall, but you can't stay there for long.",
+   "words": 14
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "w5",
+   "text": "[thinking]Right, or warm? What would you choose?",
+   "words": 7
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "n14",
+   "text": "[sure]Sometimes, little one, saying sorry is the bravest, warmest thing you can do. Try it. There is always room for two.",
+   "words": 21
+  }
+ ]
+}

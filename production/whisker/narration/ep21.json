@@ -1,0 +1,61 @@
+{
+ "episode": "ep21",
+ "title": "The Duck's Short Legs",
+ "story_file": "framework/stories/ep21_duck.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[small]Have you ever wished you were someone else? Taller, or faster, or a different colour? Tiger wished it every single day.",
+   "words": 21
+  },
+  {
+   "reuse": "t1",
+   "role": "tiger",
+   "text": "I wish I were black. Stripes are so loud."
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]Tiger even tried to change. And it ended, of course, in a bucket.",
+   "words": 13
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "t3b",
+   "text": "[small]Each wish made Tiger feel a little smaller.",
+   "words": 8
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "t6",
+   "text": "[thinking]The duck and the egret were each perfect. Just different.",
+   "words": 10
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "t7",
+   "text": "[wonder]Megh? Wished to be Tiger? Nobody had ever said that before.",
+   "words": 11
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "t8",
+   "text": "[sure]Exactly right. Bent tail and all.",
+   "words": 6
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "w8",
+   "text": "[sure]You don't need to be anyone else, little one. You are exactly right, just the way you are.",
+   "words": 18
+  }
+ ]
+}

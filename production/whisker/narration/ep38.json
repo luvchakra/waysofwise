@@ -1,0 +1,61 @@
+{
+ "episode": "ep38",
+ "title": "The Noble Takes the Humble as Its Root",
+ "story_file": "framework/stories/ep38_humble.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[wonder]Every morning, before anyone woke up, someone quietly made the alley clean. Tiger never even noticed her.",
+   "words": 17
+  },
+  {
+   "reuse": "t1",
+   "role": "tiger",
+   "text": "Why do you bow your head to her? She's only the sweeper."
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]Then, for a few days, she didn't come. And the alley learned who had been looking after it all along.",
+   "words": 20
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "k1",
+   "text": "[small]Shoo, she said. And Tiger didn't move.",
+   "words": 7
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "n4b",
+   "text": "[small]Without Kamla, the alley was a mess.",
+   "words": 7
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "w2b",
+   "text": "[thinking]Somebody, every day. Do you know someone like that?",
+   "words": 9
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "t3",
+   "text": "[wonder]Everything. Tiger finally understood.",
+   "words": 4
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "w5",
+   "text": "[sure]Think of the people who quietly help you every day, little one. Say thank you to them. It will make their whole day.",
+   "words": 23
+  }
+ ]
+}

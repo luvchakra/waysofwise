@@ -1,0 +1,61 @@
+{
+ "episode": "ep15",
+ "title": "Heaven's Net Is Wide",
+ "story_file": "framework/stories/ep15_net.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[upset]Someone was stealing little Mithu's milk! Every single morning. And Tiger found out who.",
+   "words": 14
+  },
+  {
+   "reuse": "t2",
+   "role": "tiger",
+   "text": "So I'll punish him. Tomorrow, I'll push the big dustbin lid right on top of him. Clang!"
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]Tiger had a plan to punish the thief. Can you guess where the dustbin lid landed?",
+   "words": 16
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "t1",
+   "text": "[thinking]It wasn't fair. And Tiger wanted to make it fair. Fast.",
+   "words": 11
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "w2",
+   "text": "[thinking]Tiger didn't understand. Do you?",
+   "words": 5
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "t3",
+   "text": "[small]Ouch. Sometimes, trying to hurt others hurts us first.",
+   "words": 9
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "n9",
+   "text": "[wonder]Kaalu nodded. He was not a bad cat. Just a lonely one.",
+   "words": 12
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "w6",
+   "text": "[sure]When something isn't fair, little one, don't hurt back. Help put things right. That is what justice really means.",
+   "words": 19
+  }
+ ]
+}

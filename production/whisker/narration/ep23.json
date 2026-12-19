@@ -1,0 +1,75 @@
+{
+ "episode": "ep23",
+ "title": "To Know That You Do Not Know",
+ "story_file": "framework/stories/ep23_know.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[excited]A clever new bird came to the lane, and he knew everything! At least, he said he did.",
+   "words": 18
+  },
+  {
+   "reuse": "p1",
+   "role": "pandit",
+   "text": "The moon is made of rock! Cats have thirty-two muscles in each ear! The capital of Japan is Tokyo!"
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]Tiger wanted to be just like him. But one simple question changed everything.",
+   "words": 13
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "p2",
+   "text": "[wonder]Tiger was dazzled. So many facts!",
+   "words": 6
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "t2",
+   "text": "[thinking]Whisker didn't mind at all. He just smiled.",
+   "words": 8
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "p4",
+   "text": "[small]The book says blue. But had he ever looked?",
+   "words": 9
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "t7",
+   "text": "[thinking]I don't know. Have you ever been brave enough to say it?",
+   "words": 12
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "p6",
+   "text": "[wonder]Pandit-ji said, I don't know. And then he learned something new.",
+   "words": 11
+  },
+  {
+   "id": "sn6",
+   "role": "narrator",
+   "after": "n5b",
+   "text": "[small]Listening is how learning begins.",
+   "words": 5
+  },
+  {
+   "id": "sn7",
+   "role": "narrator",
+   "after": "w6",
+   "text": "[sure]It's okay not to know, little one. Say, I don't know, and then go and find out. That is how wise cats are made.",
+   "words": 24
+  }
+ ]
+}

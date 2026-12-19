@@ -1,0 +1,61 @@
+{
+ "episode": "ep25",
+ "title": "Deal with the Big While It Is Small",
+ "story_file": "framework/stories/ep25_small.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[excited]Whisker went away for one whole day, and left Tiger in charge of the alley!",
+   "words": 15
+  },
+  {
+   "reuse": "t1",
+   "role": "tiger",
+   "text": "I'll be in charge!"
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]A tiny tear. A loose grate. A little growl. Three small things. What could possibly go wrong?",
+   "words": 17
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "t2",
+   "text": "[thinking]Later. Such an easy word to say.",
+   "words": 7
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "t4",
+   "text": "[small]Have you ever said, later, and then forgotten?",
+   "words": 8
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "t5",
+   "text": "[small]Tiger wanted to hide. Have you ever felt like that, after a mistake?",
+   "words": 13
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "n12",
+   "text": "[wonder]Tiger had made a mess. And then, Tiger helped fix it.",
+   "words": 11
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "w5",
+   "text": "[sure]When you see a small problem, little one, fix it now, while it's small. And if you make a mistake, say, mine, and help make it right.",
+   "words": 27
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "episode": "ep44",
+ "title": "Non-Being Is What We Use",
+ "story_file": "framework/stories/ep44_nonbeing.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[excited]Tiger always wanted to be in the middle of everything. Every game. Every story. Every sunset.",
+   "words": 16
+  },
+  {
+   "reuse": "t1",
+   "role": "tiger",
+   "text": "I'm just helping!"
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]But the more Tiger helped, the less fun everyone had. Why?",
+   "words": 11
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "n4",
+   "text": "[small]Mithu's story. Finished by Tiger. Louder.",
+   "words": 6
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "n10",
+   "text": "[small]The laughing had stopped. Do you know why?",
+   "words": 8
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "w4",
+   "text": "[wonder]Empty space. That's what makes a wheel turn.",
+   "words": 8
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "n17",
+   "text": "[wonder]Making room let the fun come back.",
+   "words": 7
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "w5",
+   "text": "[sure]Sometimes, little one, the kindest thing is to let others have a turn. Listen, and leave a little room. Then join in.",
+   "words": 22
+  }
+ ]
+}

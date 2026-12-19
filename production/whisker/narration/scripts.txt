@@ -1,0 +1,477 @@
+## ep01
+cold: [wonder]Have you ever been so cross that your whiskers tingled, and your tummy felt hot? Tiger had. This very evening.
+cold: =t1
+cold: [thinking]Tiger wanted to fight. But Whisker was about to give the strangest advice a cat has ever heard.
+after n2: [small]He looked asleep. He was not.
+after t3: [thinking]Whisker did not tell Tiger to calm down. He just nodded at a puddle.
+after t5: [sure]The harder Tiger splashed, the muddier the water got. Do you know that feeling?
+after t6: [wonder]There, in the clear water, was a small striped face. Calm at last.
+after t8: [sure]You see? With a quiet mind, the answer was there all along.
+after w8: [small]So next time you feel hot and fizzy inside, little one, sit for a while. And let your mud settle.
+
+## ep02
+cold: [small]Have you ever tried very, very hard to make a friend, and it just didn't work? That happened to Tiger.
+cold: =t3
+cold: [thinking]Tiger was ready to give up. But the answer was hiding in a plain old bowl.
+after t2b: [small]Tiger talked, and talked, and talked. The grey cat only watched.
+after w4: [thinking]Bring less? Say less? It sounded like the wrong way round.
+after t7: [small]And then, the hardest part of all. Waiting.
+after w6: [sure]Sometimes, little one, the kindest gift is a quiet space beside someone. Try it, with someone shy.
+
+## ep03
+cold: [small]At the end of the alley lived a cat with cream, and velvet, and a silver bell. And every day, Tiger felt a little pinch inside.
+cold: =t1
+cold: [wonder]That night, Whisker promised to show Tiger something. Something nobody could ever own.
+after t1: [small]The pinch had a name. Jealousy. And it was making everything taste of nothing.
+after c5: [wonder]Every puddle in the city held the very same moon. Even the smallest one.
+after t4: [small]Can you guess what Sultan was wishing for?
+after w8: [sure]Look up tonight, little one. The moon in your window is the whole moon. Just for you.
+
+## ep04
+cold: [small]Have you ever heard someone say something about you, and your heart went thump? Tiger heard it from behind the scrap pile.
+cold: =m0
+cold: [thinking]Tiger was sure. Megh was no friend at all. Or was she?
+after t3b: [small]It hurt so much, Tiger never stopped to hear the rest.
+after t5: [thinking]A paw is only a pointer. What did it point at?
+after n5: [wonder]Bruno was hurt. And Megh was looking after him.
+after m3: [small]Oh. That was the other half of the sentence.
+after w7: [sure]So when words sting, little one, ask gently, and listen to the whole sentence. It might be a kind one.
+
+## ep05
+cold: [excited]A golden dried fish, at the bottom of a glass jar. Tiger's paw went in. And then, it would not come out!
+cold: =t1
+cold: [thinking]The only way out was the one thing Tiger did not want to do.
+after n4: [small]The tighter Tiger held, the more stuck the paw became.
+after w3: [thinking]Can you guess the answer? It is very hard, and very simple.
+after n8: [wonder]Do you see? An open paw has room for so much more.
+after w6: [sure]When you want something too tightly, little one, open your paw. Look around. You may already have plenty.
+
+## ep06
+cold: [wonder]High above the alley stood an old water tank. And every morning, Tiger looked up, and said, one day.
+cold: =t1
+cold: [thinking]But one day never seemed to come. Until Whisker asked a very small question.
+after t2: [small]Feelings come and go, like clouds. Tiger was waiting for a cloud.
+after w3: [sure]Not the whole climb. Just the first step. Could you do just one?
+after t6: [small]Tiger's legs were shaking. Have yours ever shaken like that?
+after n8: [wonder]All of that, from one small step, and then another.
+after t8: [sure]Is there something big you dream of, little one? Find the first small step. It is waiting, right at your feet.
+
+## ep07
+cold: [excited]Marigolds, tiny lights, and a big wedding feast. Tiger waited a whole week for it. And then, the gate was locked.
+cold: =t2
+cold: [thinking]Tiger was sure it was the worst night ever. But Whisker only said one small word.
+after t1: [excited]Tiger could already smell it. Biryani, and sweets, and maybe a whole chicken.
+after w2: [small]Maybe. Just maybe. Tiger did not like that word one bit.
+after m3: [wonder]Now the locked gate did not look so bad after all.
+after w6: [sure]So when something goes wrong, little one, don't decide too fast. Say maybe. And wait to see how the story ends.
+
+## ep08
+cold: [small]Have you ever loved something so much, you wanted to keep it forever? Tiger found a tiny sparrow chick.
+cold: =t1
+cold: [thinking]But one day, the little bird would want to fly. And Tiger would have to choose.
+after w1: [thinking]Is he? Whisker's question floated in the air, like a feather.
+after n7b: [small]Can you guess how Tiger felt?
+after w4: [sure]A closed paw cannot hold anyone. Only an open one can.
+after n12: [wonder]He came back. Not because he had to. Because he wanted to.
+after w6: [sure]When you love someone, little one, hold them gently, with an open paw. Love likes to come home.
+
+## ep09
+cold: [wonder]On the night of the big flood, the bully of the alley was stuck on a wobbling tin. And the water was rising.
+cold: =k1
+cold: [thinking]Bruno, the bully, was stuck. And only Tiger could help. Would Tiger?
+after t1: [small]It was easy to say. But Tiger's heart felt uneasy.
+after w2: [thinking]Who will you be tonight? Think about that one, little one.
+after t5: [wonder]A cat who doesn't laugh. Tiger had just decided who to be.
+after w4: [sure]Be kind, little one. Even when it is hard. Kindness is the only thing strong enough to turn a bully into a friend.
+
+## ep10
+cold: [wonder]In a cracked clay pot, a tiny green shoot appeared. Tiger checked on it every single day.
+cold: =t3
+cold: [thinking]So Tiger decided to help it hurry up. And that was a very big mistake.
+after t2: [excited]A whole mango tree! Tiger could hardly wait.
+after t4: [small]Tiger only wanted to help. Have you ever helped too fast?
+after n6c: [wonder]It had been growing all along, under the soil, where no one could see.
+after t6b: [thinking]Underneath, where no one can see. Just like you, growing a little every day.
+after w6: [sure]If something feels slow, little one, keep going. You are growing too, even on the days you can't see it.
+
+## ep11
+cold: [excited]A gold bottle cap, with a red star in the middle. The most beautiful present in the whole neighbourhood. And it was for Whisker.
+cold: =t1
+cold: [small]But Whisker just said thank you, and closed his eyes. Tiger's heart sank.
+after n4: [small]That was it? No wow? No purr?
+after b2: [thinking]It was a good question. Why do we give presents?
+after w5: [wonder]The sun just shines. Every day. For everyone.
+after t7: [wonder]He had kept every single one. Without saying a word.
+after w7: [sure]Give with a happy heart, little one, like the sun. The gift has already done its work when you let it go.
+
+## ep12
+cold: [small]Every cat in the alley was good at something. Every cat, except Tiger. Or so Tiger thought.
+cold: =t1
+cold: [thinking]Then a truck came, and a storm came. And the alley found out what useless really means.
+after t1: [small]Tiger thought nobody needed a cat like that.
+after man1: [thinking]Useless. That word again.
+after t2: [wonder]The one thing nobody wanted was keeping everyone safe.
+after t3: [sure]And Tiger's purr had kept the thunder away. That is a gift too.
+after w3: [sure]You are not useless, little one. Nobody is. Some gifts just don't have a name yet. Keep looking for yours.
+## ep13
+cold: [thinking]Here is a tricky question. If nobody is watching, is it still wrong? Tiger had to decide, one dark night.
+cold: =t1
+cold: [small]A basket full of fish. No one around. And Tiger's tummy was rumbling.
+after t2b: [thinking]Tiger was looking for a rule. Any rule that said yes.
+after w3b: [thinking]At the cart? What could a cart tell Tiger?
+after n4b: [small]Because Tiger had finally seen Amma. Really seen her.
+after t5: [sure]Nobody asked Tiger to guard the fish. Tiger just knew it was right.
+after w5: [sure]When you're not sure what to do, little one, think of the person it belongs to. Your heart will know.
+
+## ep14
+cold: [small]Sometimes, other children say, I dare you. And your heart starts to race. That happened to Tiger.
+cold: =k2
+cold: [thinking]Walk past the big dog. Slowly. With everyone watching. What would Tiger do?
+after k1b: [small]Unless some cats are scared. Those words stung.
+after w3: [thinking]Brave enough not to dare. Have you ever needed that kind of brave?
+after t4b: [sure]It was the hardest thing Tiger had ever said.
+after n7b: [wonder]Now there was a real reason to be brave.
+after w5: [sure]You never have to prove you're brave, little one. Save your courage for when someone needs you.
+
+## ep15
+cold: [upset]Someone was stealing little Mithu's milk! Every single morning. And Tiger found out who.
+cold: =t2
+cold: [thinking]Tiger had a plan to punish the thief. Can you guess where the dustbin lid landed?
+after t1: [thinking]It wasn't fair. And Tiger wanted to make it fair. Fast.
+after w2: [thinking]Tiger didn't understand. Do you?
+after t3: [small]Ouch. Sometimes, trying to hurt others hurts us first.
+after n9: [wonder]Kaalu nodded. He was not a bad cat. Just a lonely one.
+after w6: [sure]When something isn't fair, little one, don't hurt back. Help put things right. That is what justice really means.
+
+## ep16
+cold: [small]Have you ever held on to a mean thing someone said, and it kept going round and round in your head? Tiger did. For a whole week.
+cold: =t1
+cold: [thinking]But Whisker did something that made Tiger very, very cross.
+after n3b: [small]A striped rat. Tiger remembered every word.
+after t3: [thinking]Tiger's paws were walking home. But Tiger's mind was still with Kaalu.
+after t5: [thinking]Whisker's answer was so simple, Tiger nearly missed it.
+after w4: [sure]If an old hurt is sitting in your heart, little one, notice it. Then open your paws, and let it go. You'll feel so much lighter.
+
+## ep17
+cold: [small]This is a gentle story, about a sad day. One morning, the tea stall didn't open.
+cold: =t1
+cold: [small]Tiger had a heavy stone of a feeling. And Whisker had a secret about sadness.
+after n4: [small]Have you ever lost someone you love? It feels just like this.
+after w2: [thinking]Let it rain. It's alright to feel sad. It's alright to cry.
+after w4: [small]So Tiger did not hurry. Tiger just sat with Whisker, and let it rain.
+after t6: [wonder]The love was still there. Only its shape had changed.
+after w6: [sure]If you ever feel sad, little one, let yourself cry. Find someone warm to sit with. And remember, the sun always comes back.
+
+## ep18
+cold: [thinking]Do you think a cat with a velvet cushion is richer than a cat with a cardboard box? Tiger thought so. Until one cold night.
+cold: =t1
+cold: [small]A hungry stranger, and Tiger's breakfast. And Whisker just let it go.
+after w2: [thinking]He isn't, a little. Was that enough of a reason?
+after t3: [small]Tiger felt very poor indeed.
+after w6: [wonder]The whole sky, for free. Who needs a cushion?
+after n14: [wonder]Sharing a little had brought back a friend.
+after w7: [sure]Look around you, little one. The sky, a friend, a warm place to sleep. You are richer than you think.
+
+## ep19
+cold: [small]Do you have a scar, or a mark, that you wish you could hide? Tiger had a bent tail. And Tiger hated it.
+cold: =m1
+cold: [thinking]Tiger wanted to hide forever. But Whisker knew a secret about broken things.
+after n4: [small]Being different can feel so lonely.
+after w2: [thinking]Undo it, or heal it. They sound the same. But they're not.
+after n8: [wonder]A scar is part of a story. Maybe a brave one.
+after m2: [wonder]The tail Tiger hated was the very thing that helped.
+after w6: [sure]Your marks and scars are part of your story, little one. They make you you. And you are wonderful.
+
+## ep20
+cold: [excited]Tiger had done one brave thing, and suddenly felt like the cleverest cat in the whole alley. Do you know someone like that?
+cold: =t4
+cold: [thinking]Nobody wanted to listen any more. And the reason was hiding at the bottom of a well.
+after t3: [thinking]Tiger was only trying to help. But it didn't sound like help.
+after n2: [small]Why was everyone walking away?
+after t6: [small]A roof sits high, all alone. And the rain just slides off.
+after n6c: [wonder]Learning from someone small is a big thing to do.
+after w5: [sure]Even when you know a lot, little one, keep asking, and keep listening. Friends love a cat who learns with them.
+
+## ep21
+cold: [small]Have you ever wished you were someone else? Taller, or faster, or a different colour? Tiger wished it every single day.
+cold: =t1
+cold: [thinking]Tiger even tried to change. And it ended, of course, in a bucket.
+after t3b: [small]Each wish made Tiger feel a little smaller.
+after t6: [thinking]The duck and the egret were each perfect. Just different.
+after t7: [wonder]Megh? Wished to be Tiger? Nobody had ever said that before.
+after t8: [sure]Exactly right. Bent tail and all.
+after w8: [sure]You don't need to be anyone else, little one. You are exactly right, just the way you are.
+
+## ep22
+cold: [small]Have you ever argued about who was first? Tiger and Megh did. Over one sunny spot on the wall.
+cold: =t1
+cold: [thinking]Tiger won the argument. But winning felt surprisingly cold.
+after m2: [small]Megh walked away. Tiger had won. So why did it feel so empty?
+after t5: [thinking]Right. Tiger was right. But being right was lonely.
+after n9: [wonder]Standing on tiptoe makes you look tall, but you can't stay there for long.
+after w5: [thinking]Right, or warm? What would you choose?
+after n14: [sure]Sometimes, little one, saying sorry is the bravest, warmest thing you can do. Try it. There is always room for two.
+
+## ep23
+cold: [excited]A clever new bird came to the lane, and he knew everything! At least, he said he did.
+cold: =p1
+cold: [thinking]Tiger wanted to be just like him. But one simple question changed everything.
+after p2: [wonder]Tiger was dazzled. So many facts!
+after t2: [thinking]Whisker didn't mind at all. He just smiled.
+after p4: [small]The book says blue. But had he ever looked?
+after t7: [thinking]I don't know. Have you ever been brave enough to say it?
+after p6: [wonder]Pandit-ji said, I don't know. And then he learned something new.
+after n5b: [small]Listening is how learning begins.
+after w6: [sure]It's okay not to know, little one. Say, I don't know, and then go and find out. That is how wise cats are made.
+
+## ep24
+cold: [small]This is a soft story, about a very big question. One that every child wonders about sometime.
+cold: =t1
+cold: [thinking]Whisker could have said, don't worry. Instead, he took Tiger to see a falling leaf.
+after n2b: [small]Whisker was getting old.
+after t2: [small]Tiger's heart felt tight. Has your heart ever felt like that?
+after w4c: [wonder]New leaves, from old ones. Nothing wasted. Nothing lost.
+after w7d: [wonder]The people we love live on, in the kind things we do.
+after n8: [sure]Love never really ends, little one. It lives in you, in every kind thing you do. Hold someone you love close tonight.
+## ep25
+cold: [excited]Whisker went away for one whole day, and left Tiger in charge of the alley!
+cold: =t1
+cold: [thinking]A tiny tear. A loose grate. A little growl. Three small things. What could possibly go wrong?
+after t2: [thinking]Later. Such an easy word to say.
+after t4: [small]Have you ever said, later, and then forgotten?
+after t5: [small]Tiger wanted to hide. Have you ever felt like that, after a mistake?
+after n12: [wonder]Tiger had made a mess. And then, Tiger helped fix it.
+after w5: [sure]When you see a small problem, little one, fix it now, while it's small. And if you make a mistake, say, mine, and help make it right.
+
+## ep26
+cold: [thinking]Everyone said the big brown dog was mean. But was he really? Tiger decided to find out.
+cold: =t1
+cold: [small]Hidden on the wall, Tiger watched. And saw something that changed everything.
+after w2: [thinking]You'll never know from here. You have to look closer.
+after n6: [small]Why would a dog keep looking up the same road?
+after w6b: [small]A broken heart, standing guard. Poor Sheru.
+after n13: [wonder]Seven evenings of sitting close. And now, a friend.
+after w7: [sure]Before you decide someone is mean, little one, try to see the world through their eyes. You may find a sad heart, waiting for a friend.
+
+## ep27
+cold: [small]Have you ever been somewhere, and you couldn't see the way home? That is what happened to Tiger, high on the cinema roof.
+cold: =t2
+cold: [thinking]Everything had turned white. And the ledge was gone. Or was it?
+after n4: [small]Tiger was scared. Really scared.
+after w4: [thinking]The ledge was still there. The fog had only hidden it.
+after w5: [thinking]Can you be scared, and still take one step? Tiger was about to find out.
+after n10: [wonder]Something always held. One step at a time.
+after t7: [sure]When things feel foggy and scary, little one, remember what you know is true. Then take one small, brave step.
+
+## ep28
+cold: [excited]Tiger did a really good deed. And then told everyone. Again. And again. And again.
+cold: =t0
+cold: [thinking]Soon, nobody wanted to listen. But Whisker had a secret of his own, hidden in the night.
+after n1c: [wonder]It was a truly kind thing to do.
+after t1: [small]Tiger wanted a thank you. Don't we all, sometimes?
+after w3: [wonder]Every night, all alone. And he never told anyone.
+after n8b: [thinking]Can you keep a kind secret? It's harder than it sounds.
+after w5: [sure]Do kind things, little one, even when nobody sees. The warm feeling inside is the best thank you of all.
+
+## ep29
+cold: [excited]Tiger started collecting things. Shiny things, funny things, broken things. And then Tiger couldn't stop.
+cold: =t1
+cold: [thinking]Then, one cold rainy night, the whole alley needed the drum. And it was full.
+after n2: [wonder]Each new treasure felt wonderful. For a little while.
+after t2: [thinking]Do you own your things? Or do your things own you?
+after n9: [small]The things. Or Mithu. Tiger could only keep one.
+after t4: [wonder]With the things gone, there was room for the moon.
+after n13: [sure]Things are nice, little one. But friends are better. Keep room in your heart, and in your drum, for the ones you love.
+
+## ep30
+cold: [wonder]One dark night, something enormous came to the lane. Nobody could see it. But everybody touched it.
+cold: =k1a
+cold: [thinking]A snake? A tree? A wall? The cats argued all night. Who was right?
+after b1b: [thinking]A tree? It didn't sound like a snake at all.
+after q3: [small]Everyone was so sure. And everyone was cross.
+after n5: [wonder]An elephant! Can you believe it?
+after w4: [thinking]Walk around. Ask. And believe them. That's a good way to learn.
+after t6: [sure]Everyone sees a little piece, little one. Listen to what others saw, and together you'll see the whole thing.
+
+## ep31
+cold: [small]Have you ever seen a scary shadow at night? Tiger saw a monster, with horns, and a growl, and a glowing gold eye.
+cold: =t1
+cold: [thinking]Whisker went to face it. And the monster turned out to be something very, very small.
+after n5: [small]Have you ever run from something in the dark?
+after w2: [wonder]Whisker wasn't scared at all. Isn't that strange?
+after n9b: [wonder]A tiny snail! All that fright, from one little snail.
+after n13: [sure]When something scares you in the dark, little one, look for the lamp. Turn on the light, and look gently. Most monsters are just shirts and snails.
+
+## ep32
+cold: [excited]Kesar knew a hundred ways to escape from a dog! Tiger wanted to learn them all.
+cold: =k2
+cold: [thinking]Then a real dog came running. And a hundred tricks were no help at all.
+after n3: [small]So many tricks. Tiger's head felt very full.
+after w2: [thinking]Just one? Tiger was not impressed. Not yet.
+after n6: [small]Too many choices can freeze your paws. Has that ever happened to you?
+after n10: [wonder]One simple trick had saved them both.
+after w5: [sure]You don't need to know everything, little one. Learn a few good things, really well. They'll be there when you need them.
+
+## ep33
+cold: [upset]Bang! Toot! Honk! It was the noisiest week of the year, and Tiger couldn't take it any more.
+cold: =t1
+cold: [thinking]Tiger searched the whole town for quiet. But peace was hiding in the last place Tiger looked.
+after n2e: [small]Can you hear it? So much noise!
+after n8: [small]There was no quiet place anywhere. Tiger was so tired.
+after w3: [wonder]Outside, the band. Inside, quiet. How could that be?
+after n12: [wonder]Quiet was inside Tiger the whole time.
+after n13: [sure]When the world is loud, little one, close your eyes. Take a slow breath. Your quiet is always inside you, waiting.
+
+## ep34
+cold: [wonder]Do you know what happiness is? Tiger didn't. So Tiger went around the whole alley, asking.
+cold: =k1
+cold: [thinking]Everyone said, when. When this, when that. But Whisker had a very different answer.
+after mi1: [thinking]Everybody was waiting to be happy. Isn't that funny?
+after t1: [small]Nobody had it now. Tiger felt a little sad.
+after w2: [wonder]Just the sun. On a paw. That was enough.
+after t7: [thinking]Can you guess what Whisker said?
+after n7: [wonder]Happiness had been waiting right here, all along.
+after t10: [sure]Look around you right now, little one. What is one small, happy thing you can notice? There. You found it.
+
+## ep35
+cold: [excited]Tiger was so busy thinking about Friday, that Tiger missed everything happening today.
+cold: =t1
+cold: [thinking]Whisker asked three simple questions. And Tiger couldn't answer a single one.
+after w4: [small]Tiger's head had been somewhere else, the whole way.
+after w5: [thinking]Slowly. That's hard, when you're excited. Can you walk slowly?
+after n9: [wonder]So much, in just one little alley.
+after m2: [wonder]Slowing down helped Tiger see a friend who needed help.
+after n12: [sure]Be here, little one, right where your paws are. You'll see so many beautiful things. And maybe someone who needs you.
+
+## ep36
+cold: [excited]A whole tray of samosas! Hot, and crispy, and nobody was looking.
+cold: =t1
+cold: [thinking]Tiger wanted every last one. And that was when everything went wrong.
+after w2: [thinking]Three is a feast. But Tiger wasn't listening.
+after n8: [small]Uh oh.
+after n14: [small]Nothing. After all that running.
+after w4: [wonder]Whisker had saved a share for Tiger. Wasn't that kind?
+after w7: [sure]When you're eating something yummy, little one, stop and ask, am I still hungry? Enough is a lovely place to stop.
+## ep37
+cold: [excited]There was going to be a race! Along the top of every wall. And Tiger wanted to win more than anything.
+cold: =t1
+cold: [thinking]Tiger trained day and night. No food. No sleep. Can you guess what happened on race day?
+after n4: [small]Tiger's tummy was empty. Tiger's eyes were heavy.
+after n6c: [small]All that training. And Tiger didn't even finish.
+after w3b: [thinking]A name, or feeling well. Which would you choose?
+after n9c: [wonder]A rested body runs happily.
+after n10: [sure]Look after your body, little one. Eat, sleep, and play in the sun. It's the only home you'll ever have.
+
+## ep38
+cold: [wonder]Every morning, before anyone woke up, someone quietly made the alley clean. Tiger never even noticed her.
+cold: =t1
+cold: [thinking]Then, for a few days, she didn't come. And the alley learned who had been looking after it all along.
+after k1: [small]Shoo, she said. And Tiger didn't move.
+after n4b: [small]Without Kamla, the alley was a mess.
+after w2b: [thinking]Somebody, every day. Do you know someone like that?
+after t3: [wonder]Everything. Tiger finally understood.
+after w5: [sure]Think of the people who quietly help you every day, little one. Say thank you to them. It will make their whole day.
+
+## ep39
+cold: [upset]A wall just one brick wide. Tiger at one end. Bruno at the other. And neither would move!
+cold: =b1
+cold: [thinking]They stared, and stared. And while they stared, somebody else got breakfast.
+after t1: [thinking]Who would step aside first?
+after n5b: [small]All that time, just staring.
+after w6: [wonder]Hmm. Who did win?
+after w10: [thinking]Where are you really going? That's a good question to ask.
+after n12: [wonder]Tiger got to the market first. Without one swipe.
+after w13: [sure]Stepping aside isn't losing, little one. It's choosing the path that gets you where you want to go.
+
+## ep40
+cold: [small]A new cat came to the alley. Thin and scruffy. And everyone decided what she was, before they even said hello.
+cold: =t1
+cold: [thinking]Then Tiger's ribbon went missing. And it looked like everyone was right. Or were they?
+after t2: [small]Thief. Such a heavy word to give someone.
+after n5: [thinking]Nobody had asked her name. Not one cat.
+after w4: [thinking]Without the box. What would Tiger find?
+after r2: [wonder]She wasn't a thief. She was a mother, keeping her babies warm.
+after w5: [sure]Before you call someone a name, little one, look again. Say hello. Ask their name. You may find a friend.
+
+## ep41
+cold: [small]Little Mithu was hiding under a crate, too scared to come out. And everyone tried to help, in all the wrong ways.
+cold: =t1
+cold: [thinking]Pushing didn't work. Shouting didn't work. But Whisker knew the softest trick of all.
+after n4: [small]Ouch. Mithu was so frightened, she scratched.
+after n8: [small]The louder they got, the further Mithu hid.
+after n11: [wonder]Listen. Purr. Purr. Purr.
+after n15: [wonder]Gentle won. It almost always does.
+after n17: [sure]When someone you love is scared, little one, don't push. Just be near, and be warm. They'll come to you.
+
+## ep42
+cold: [small]Tiger's tail had a bend in it. And some cats laughed. Have you ever been teased about something you can't change?
+cold: =k1
+cold: [thinking]Tiger tried everything to make it straight. Then, one dark night, that crooked tail became a light.
+after n5d: [small]Nothing worked. Poor Tiger.
+after w2b: [thinking]Hating takes a lot of work. Does it ever help?
+after g2: [wonder]The kink-tail! The very thing Tiger hated, helped her find her kitten.
+after t3: [thinking]The tail was the same. Only Tiger's heart had changed.
+after w4: [sure]If there's something about you that you can't change, little one, be kind to it. It's part of you. And you are lovely.
+
+## ep43
+cold: [upset]Megh hissed. Mithu ran. The tea boy splashed. Even the pigeons flew away! Everyone was horrible today. Or were they?
+cold: =t1
+cold: [thinking]Tiger was sure the whole alley was grumpy. Whisker just pointed at a puddle.
+after t2b: [thinking]Hmm. Everyone, on the same day. Isn't that strange?
+after t5: [small]On her tail. Oh dear.
+after t7b: [thinking]Can you guess who the problem really was?
+after t8: [small]The grumpy cat in the puddle was Tiger.
+after t9: [wonder]Sometimes a bad night makes a cross day. And that's alright.
+after n7: [sure]When everyone seems grumpy, little one, look in the mirror. Ask, how am I feeling? A kind word can change the whole day.
+
+## ep44
+cold: [excited]Tiger always wanted to be in the middle of everything. Every game. Every story. Every sunset.
+cold: =t1
+cold: [thinking]But the more Tiger helped, the less fun everyone had. Why?
+after n4: [small]Mithu's story. Finished by Tiger. Louder.
+after n10: [small]The laughing had stopped. Do you know why?
+after w4: [wonder]Empty space. That's what makes a wheel turn.
+after n17: [wonder]Making room let the fun come back.
+after w5: [sure]Sometimes, little one, the kindest thing is to let others have a turn. Listen, and leave a little room. Then join in.
+
+## ep45
+cold: [wonder]There was a shiny path on top of the wall. Made by one old cat's paws, every morning, for eleven years.
+cold: =a1
+cold: [thinking]And Tiger had made a path too. A naughty one. Can a cat unwalk it?
+after w2: [wonder]One step, every day. That's how paths are made.
+after n6: [small]The paws just did it. Have your paws ever done that?
+after n8: [small]Changing a habit is hard. And that's okay.
+after n12b: [wonder]A new path, made one day at a time.
+after n14: [sure]If you want a new habit, little one, do it a little every day. One day, your paws will go there all by themselves.
+
+## ep46
+cold: [excited]Sultan gave Tiger a funny little present. It made the whole world swirly and wonderful. At first.
+cold: =t1
+cold: [thinking]Soon Tiger wanted more, and more. And forgot all about the alley, and friends.
+after t3: [small]Later. Not now. Tiger kept saying it to friends.
+after n9: [small]The fun was getting shorter. And everything else felt grey.
+after w3: [thinking]Who has whom? Whisker asked such hard questions.
+after n15: [wonder]Turning around was hard. It was brave too.
+after n18: [wonder]The world had its colours again.
+after w7: [sure]If something fun starts to make you forget your friends, little one, it's time to stop. Your real treasures are waiting outside.
+
+## ep47
+cold: [excited]Kesar was the best rat catcher in two whole towns! At least, that's what Kesar said.
+cold: =k1
+cold: [thinking]Then a real rat ran out of the drain. And the alley finally found out who the best rat catcher was.
+after n3b: [small]Megh never said anything about herself at all.
+after w1: [thinking]We'll see. Whisker always said that.
+after n6: [small]Kesar sat back down. Oh.
+after g1: [wonder]I don't count. Isn't that the best answer?
+after w4: [sure]You don't need to tell everyone how good you are, little one. Just do your best, quietly. People will see.
+
+## ep48
+cold: [small]Tiger had a secret about Bruno. A juicy one. And Tiger told just one friend.
+cold: =t1
+cold: [thinking]Just one. But secrets don't stay in one place. They fly like fluff on the wind.
+after k1: [small]Can you hear how the secret grew, each time it was told?
+after t2: [small]Just once was enough.
+after t3: [thinking]Words are like fluff. Once they fly, you can't catch them again.
+after t4: [wonder]Tiger was scared too. That was a kind thing to say.
+after t5: [sure]Before you share something about someone, little one, ask, would I say this if they were here? Kind words, only.
+after wz: [small]And that, little one, is the end of our story. Thank you for walking with us. Sleep softly.
