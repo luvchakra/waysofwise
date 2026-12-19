@@ -56,6 +56,7 @@ def load_cue(f):
     return a * CUE_RMS / (np.sqrt(np.mean(r[r > r.max() * 0.1] ** 2)) + 1e-9)
 MUSIC_DUCK = 0.68   # music falls to 32% under speech
 SFX_DUCK = 0.5      # rain and effects fall to 50% under speech
+FUN = ('slide_up', 'slide_down', 'wahwah', 'sparkle', 'tada', 'tiptoe')   # comic music stings (Mix.fun)
 
 
 class Mix:
@@ -270,6 +271,8 @@ class Mix:
             m = int(1.0 * SR); tm = np.arange(m) / SR
             s = np.sin(2 * np.pi * np.cumsum(300 + 900 * tm) / SR) * (np.sin(2 * np.pi * 9 * tm) > 0) * adsr(m, 0.01, 1, 1, 0.1)
             self.add(self.sfx, t, lp(s, 3000), 0.05)
+        elif name in FUN:
+            self.fun(t, name)
         elif name == 'boing':
             m = int(0.7 * SR); tm = np.arange(m) / SR
             f = 180 + 220 * np.exp(-tm * 6) * (1 + 0.3 * np.sin(2 * np.pi * 14 * tm))
@@ -346,10 +349,51 @@ class Mix:
         self.add(self.vo, t, a)
         self.add(self.act, t - 0.15, np.ones(len(a) + int(0.4 * SR)))
 
+    def fun(self, t, name):
+        """Comic music stings for funny moments (Kunal, 2026-12-19: "add some fun cue music, children love them")."""
+        def glide(f0, f1, d, vib=6.0, g=0.10):
+            m = int(d * SR); tm = np.arange(m) / SR
+            f = f0 * (f1 / f0) ** (tm / d) * (1 + 0.015 * np.sin(2 * np.pi * vib * tm))
+            env = np.minimum(tm / 0.03, 1) * np.clip((d - tm) / 0.08, 0, 1)
+            self.add(self.sfx, t, np.sin(2 * np.pi * np.cumsum(f) / SR) * env, g)
+        if name == 'slide_up':       # slide whistle up: "ooh, an idea!"
+            glide(420, 1700, 0.55)
+        elif name == 'slide_down':   # slide whistle down: "uh-oh"
+            glide(1500, 380, 0.7)
+        elif name == 'wahwah':       # sad trombone: wah, wah, wah, waaah
+            for k, (f, d) in enumerate([(196, 0.32), (185, 0.32), (175, 0.32), (165, 1.0)]):
+                m = int(d * SR); tm = np.arange(m) / SR
+                fv = f * (1 + (0.02 * np.sin(2 * np.pi * 5.5 * tm) if d > 0.5 else 0))
+                ph = np.cumsum(fv) / SR
+                saw = 2 * (ph % 1) - 1
+                w = np.sin(np.pi * np.minimum(tm / min(d, 0.35), 1))   # the mute opening and closing
+                wah = lp(saw, 500) * (1 - w) + lp(saw, 1900) * w
+                self.add(self.sfx, t + 0.36 * k, wah * adsr(m, 0.03, 0.2, 0.8, 0.12), 0.16)
+        elif name == 'sparkle':      # magic twinkle: "aha!"
+            for k in range(9):
+                m = int(0.35 * SR); tm = np.arange(m) / SR
+                f = self.rng.uniform(2200, 4800)
+                self.add(self.sfx, t + k * 0.06, np.sin(2 * np.pi * f * tm) * np.exp(-tm * 14), 0.05)
+        elif name == 'tada':         # ta-da: the triumph cue's first notes if there is one, else a bright arpeggio
+            f = cue_file('triumph')
+            if f:
+                a = load_cue(f)[:int(2.4 * SR)]
+                a[-int(0.5 * SR):] *= np.linspace(1, 0, int(0.5 * SR))
+                self.add(self.sfx, t, a, 2.2)
+            else:
+                for k, sw in enumerate(['S', 'G', 'P', 'S']):
+                    self.add(self.sfx, t + k * 0.1, self.pluck(hz(sw, 1 if k < 3 else 2), 1.2), 0.08)
+        elif name == 'tiptoe':       # sneaky pizzicato steps
+            for k, sw in enumerate(['S', 'G', 'S', 'G', 'P']):
+                self.add(self.sfx, t + k * 0.22, self.pluck(hz(sw, 0), 0.25, 0.4), 0.07)
+
     def cue(self, f, t0, t1):
-        """A recorded cue from t0 to t1: looped with 1.5 s crossfades, faded in and out."""
+        """A recorded cue from t0: played ONCE (Kunal, 2026-12-19: music was non-stop, leave silences), cut with a fade
+        if the scene ends first. Set CUE_LOOP=1 for the old looped bed."""
         a = load_cue(f)
         n = int((t1 - t0 + 1.0) * SR)
+        if os.environ.get('CUE_LOOP') != '1':
+            n = min(n, len(a))
         xf = min(int(1.5 * SR), len(a) // 3)
         out = a[:min(len(a), n)].copy()
         while len(out) < n:
@@ -398,12 +442,15 @@ def build_audio(ep, path):
         m.tanpura(0, ep.total - 1.0)
     # mood segments
     segs, cur, t0 = [], 'intro', 0.0
+    files = os.environ.get('SCI_MUSIC') == 'files'
     for s in ep.shots:
-        if s.music and s.music != cur:
+        if s.music and (s.music != cur or files):
             segs.append((cur, t0, s.start))
             cur, t0 = s.music, s.start
     segs.append((cur, t0, ep.total))
     for name, a, b in segs:
+        if b - a < 0.3:
+            continue
         f = cue_file(name)
         if f:
             m.cue(f, a, b)
