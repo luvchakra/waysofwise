@@ -1,0 +1,45 @@
+# Read-only R2 storage report. Lists every object in both buckets (a few List calls)
+# and commits ops/r2-usage/report.json + report.txt back to the branch that ran it.
+# Changes nothing in R2. Trigger: push a change to ops/r2-usage/request.txt.
+name: R2 usage report
+on:
+  push:
+    paths: ['ops/r2-usage/request.txt']
+permissions:
+  contents: write
+concurrency:
+  group: r2-usage-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+  AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+  AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {lfs: false}
+      - name: List buckets (read-only)
+        run: |
+          set -uo pipefail
+          EP="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+          mkdir -p /tmp/r2
+          for b in waysofwise-media waysofwise-media-apac; do
+            if aws --endpoint-url "$EP" --region auto s3api list-objects-v2 --bucket "$b" \
+                 --output json > "/tmp/r2/$b.json" 2> "/tmp/r2/$b.err"; then
+              echo "$b listed"
+            else
+              echo "$b failed: $(head -c 300 /tmp/r2/$b.err)"
+              echo '{"error": true}' > "/tmp/r2/$b.json"
+            fi
+          done
+      - name: Summarise
+        run: python3 -I ops/r2-usage/summarise.py /tmp/r2 ops/r2-usage
+      - name: Commit report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add ops/r2-usage/report.json ops/r2-usage/report.txt
+          git commit -m "R2 usage report" || exit 0
+          git push
