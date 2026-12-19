@@ -222,6 +222,28 @@ def build(name):
         flowers(img, g, 8)
         slot = 'top'
         props['window'] = screen
+    elif name == 'table':
+        # the Thinking Table (RAM): a long work table under a hanging lamp, on a stone floor
+        img, g = field_base(11)
+        for x in range(-6, 14):
+            for z in range(11, 19):
+                g.put(x, 0, z, 'stone')
+        g.box(-3, -3, 1, 10, 18, 18, 'log'); g.box(10, 10, 1, 10, 18, 18, 'log'); g.box(-3, 10, 11, 11, 18, 18, 'log')
+        g.box(3, 4, 9, 10, 18, 18, 'dark')                      # the lamp
+        g.box(-2, 9, 3, 3, 15, 16, 'plank')                     # table top
+        for (x, z) in [(-2, 15), (9, 15), (-2, 16), (9, 16)]:
+            g.box(x, x, 1, 2, z, z, 'log')
+        g.render(img)
+        sx, sy = g.screen(-3, 11, 18)
+        d = ImageDraw.Draw(img)
+        d.text((sx + 7 * g.S, sy - 34), 'THINKING TABLE', font=pix(28), fill=(255, 255, 255, 255), anchor='mm',
+               stroke_width=4, stroke_fill=(60, 40, 20, 255))
+        tx0, ty0 = g.screen(-2, 3, 16)
+        tx1, ty1 = g.screen(10, 3, 15)
+        props['table'] = (tx0, ty0 - 150, tx1, ty1 + 10)
+        lx, ly = g.screen(3, 9, 18)
+        props['lamp'] = (lx, ly, lx + 2 * g.S, ly + 2 * g.S)
+        slot = 'top'
     elif name == 'vault':
         img, g = field_base(7)
         for k, x in enumerate((0, 3, 6, 9, 12)):

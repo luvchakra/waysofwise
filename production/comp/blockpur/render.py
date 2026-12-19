@@ -1112,11 +1112,12 @@ def soft_bg(name):
 
 def words_frame(ep, s, t, text, img):
     img.alpha_composite(soft_bg('field'))
-    p8 = ep.ev(s, 'p8')
+    says = [e['lid'] for e in s['events'] if e.get('lid')]
+    p8 = ep.ev(s, says[0])
     if text:
         paste_center(img, label('TECH WORDS', 54, (255, 236, 140), None, 'pix', (0, 0), 0, stroke=5), 540, 330,
                      alpha=ease(prog(p8, t, 0.4)))
-    for i, lid in enumerate(['p9', 'p10', 'p11', 'p12']):
+    for i, lid in enumerate(says[1:5]):
         e = ep.ev(s, lid)
         if e and t >= e['t0']:
             k = ease((t - e['t0']) / 0.3)
