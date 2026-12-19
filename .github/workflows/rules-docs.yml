@@ -1,0 +1,13 @@
+name: Rules docs
+on:
+  pull_request:
+    paths: ['CLAUDE.md', 'docs/**', '.claude/**', '*.json', '.github/workflows/rules-docs.yml']
+  push:
+    branches: [main]
+    paths: ['CLAUDE.md', 'docs/**', '.claude/**', '*.json', '.github/workflows/rules-docs.yml']
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 docs/rules/check.py

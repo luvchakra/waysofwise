@@ -1,0 +1,46 @@
+# Workflow rules (all sessions)
+
+Kunal's standing rules for how work is done. Dates are when he said it.
+
+## Pull requests and merging
+- **Merge PRs to `main` automatically once checks pass, without asking, then verify the change on the live site
+  (waysofwise.com).** (2026-12-13, repeated in the project instructions.)
+- Only `main` deploys (`vercel.json` `git.deploymentEnabled`); work branches get no Vercel preview. Test locally,
+  then merge; the merge is the deploy. Vercel's free plan allows 100 deploys a day: if a merge's deploy says
+  "rate limited", it goes live with the next successful `main` deploy. Check before saying something is live.
+- A PR that changes only the video framework (not the site) can merge as soon as checks pass; it does **not**
+  publish any video.
+
+## Branches (several sessions work at once, including Claude Duet)
+Kunal, 2026-12-14 (via Claude Duet, which works on Vedas Season 3 on its own branches). Every session must:
+1. Work on its own branch.
+2. Check recent commits and open PRs for the same files before pushing.
+3. Update from the latest `main` just before pushing.
+4. Never touch another session's branch or PR.
+5. Never force-push.
+6. Tell Kunal about any overlap instead of resolving it.
+
+## Video work
+- **Read the rules first.** Before any new video is made or an existing one is updated (story edit, voice lines,
+  render, re-render, publish), read [episodes.md](episodes.md) and the series file in [series/](series/).
+  Kunal, 2026-12-19: "before any new video is created or existing video updated, those rules are called upon first".
+  The repo's Claude hook (`.claude/hooks/rules_gate.py`) blocks render/publish commands and production edits until
+  that is done in the session.
+- **Render on GitHub Actions where possible**, not in the cloud container (2026-12-18).
+- **Review first, publish after.** Share a review copy (plus a ~540 px, ~13 MB phone copy: Kunal reviews on an
+  Android phone that can't preview 60 MB files). Publish only after Kunal OKs it. Science re-renders of existing
+  episodes may go straight to the site (2026-12-19 08:42: "you can directly upload in website").
+- Keep the old file when replacing a live video (R2 `orig/...`).
+- **Minimise ElevenLabs credits**: cache every line, never re-generate a line that exists, one take
+  (`generations_count 1`), never retry a generation call (it charges again).
+- Every change to an episode or to the player must also go into that series' framework/templates so every future
+  episode follows it (2026-12-13).
+- A new rule from Kunal goes into these docs in the same PR that applies it.
+
+## Talking to Kunal
+- Plain, short, full sentences; lead with the result or the question. Times in India time when you know it.
+- Updates: when Kunal asks for hourly updates, give them every hour until the work is done (he has asked for this
+  several times); confirm when all threads are completed.
+- Close (resolve) threads that are finished without asking (2026-12-14).
+- On hold until Kunal says: DPDP work (grievance officer, consent flow, DPDP wording) (2026-12-14).
+- Kunal will never be asked to repeat a rule that is in these docs.
