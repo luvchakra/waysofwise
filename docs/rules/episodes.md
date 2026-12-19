@@ -44,6 +44,8 @@ unless Kunal asks for that episode.
   `production/CAPTIONS.md` (top 14% and bottom 22% no text; right rail; left edge).
 - **Captions: at most 2 lines at a time**, longer lines paged; they end at 58% height (`captions_y1`) so they **never
   overlap the player's title or nugget**, and stay left of 80% width (player buttons). (2026-12-15)
+- **Nobody stands in front of a screen** (a PC, TV or phone screen in the scene): standing characters go beside it
+  (Kunal, 2026-12-19: "ensure kabir doesn't block the pc screen when he is standing"). Record the screen as a key prop.
 - **Characters stay inside the safe zone and never cover the prop being talked about** (`key_content`;
   `production/tools/scene_check.py` runs before every render and in CI; must be 0 problems). (2026-12-19)
 - **Big on-screen lists**: when a list is spoken, it builds up on a board (`EP.board(...)`), captions move clear of it.
