@@ -16,6 +16,7 @@ from . import voices
 from .people import PEOPLE, person, scooter_front, fish, paper
 from . import scisets
 from . import kirana   # The Ways of Numbers: Ek Number Kirana Store, Shunya, Gilli, their sets (registers itself)
+from . import quiz as _quiz   # sums for the children: the 'quiz' set and quiz() (num/quiz.py)
 
 FPS = 24
 # Pacing defaults (Kunal: more pauses). Every shot gets these on top of its own pre/gap/post.
@@ -23,6 +24,11 @@ EXTRA_PRE, EXTRA_GAP, EXTRA_POST = 0.3, 0.45, 0.5
 END_HOLD = 13.0   # minimum length of the final lesson card, so it can be read fully
 TITLE_HOLD = 4.5  # seconds the opening title (and subtitle) stay fully visible; set Episode(title_hold=...) to override
 MAX_TOTAL = 330.0   # The Ways of Science episodes run about 5 minutes (Kunal, 2026-12-14); build() tightens pauses past 5:30
+# NUM_REEL=1: the Reel copy for admin downloads (Kunal, 2026-12-19: 2:59 or less). Same story, tighter pauses, no
+# closing source card, a shorter lesson card. The 10 s answer waits stay 10 s (they are fixed-length shots).
+REEL = os.environ.get('NUM_REEL') == '1'
+if REEL:
+    MAX_TOTAL = 178.5
 SEASON_LEN = 10     # episodes per season (Kunal, 2026-12-11); the last episode of a season gets a closing card
 SEASON_HOLD = 7.0
 SOURCE_HOLD = 7.0      # closing source card (Tao Te Ching / Zen quote + reference), auto-added after 'end' when Episode(quotes=...) is set
@@ -235,7 +241,8 @@ class Shot:
 
 class Episode:
     def __init__(self, id, title, subtitle='a Whisker & Tiger story', nugget='', nugget_sub='', source='',
-                 tod='dusk', rain=True, seed=1, sub='top', title_hold=None, quotes=()):
+                 tod='dusk', rain=True, seed=1, sub='top', title_hold=None, quotes=(), tts=None):
+        self.tts = tts   # 'eleven': ElevenLabs voices and recorded music cues (num/eleven.py; every episode from num02)
         self.id, self.title, self.subtitle, self.nugget, self.nugget_sub, self.source = id, title, subtitle, nugget, nugget_sub, source
         self.tod, self.rain, self.seed, self.sub = tod, rain, seed, sub   # sub: 'top' or 'bottom' captions
         self.title_hold = TITLE_HOLD if title_hold is None else title_hold
@@ -257,13 +264,21 @@ class Episode:
             self.L[i] = dict(spk=spk, text=voices.strip_moods(txt), say=txt)
             self.order.append(i)
 
-    def shot(self, name, **kw):
+    def shot(self, name, reel=True, reel_lines=None, **kw):
         s = Shot(self, name, **kw)
+        s.reel = reel   # reel=False: left out of the 2:59 Reel copy (NUM_REEL=1)
+        s.reel_lines = reel_lines   # list of line ids: the Reel copy keeps only these lines of the shot
         self.shots.append(s)
         return s
 
     # -- build timing from voice durations
     def build(self):
+        if REEL:
+            self.quotes = []
+            self.shots = [s for s in self.shots if getattr(s, 'reel', True)]
+            for s in self.shots:
+                if getattr(s, 'reel_lines', None) is not None:
+                    s.line_ids = [i for i in s.line_ids if i in s.reel_lines]
         if self.quotes and not any(s.name == 'source' for s in self.shots):
             import copy
             end = next((s for s in self.shots if s.name == 'end'), None)
@@ -284,16 +299,23 @@ class Episode:
                 sea.name, sea.fixed_dur, sea.line_ids, sea.sfx, sea.music = 'season', SEASON_HOLD, [], [], None
                 self.shots.insert(self.shots.index(src) + 1, sea)
                 self.season_end = num // SEASON_LEN
+        from . import eleven
+        eleven.ON = self.tts == 'eleven'
         for i, l in self.L.items():
             path, dur = voices.synth(l.get('say', l['text']), CAST[l['spk']]['voice'])
             l['path'], l['dur'] = path, dur
             l['env'] = voices.envelope(path, FPS)
-        for self.pad in (1.0, 0.85, 0.7, 0.55, 0.4, 0.3):
+        for self.pad in (1.0, 0.85, 0.7, 0.55, 0.4, 0.3, 0.2):
             self._timing()
             if self.total <= MAX_TOTAL:
                 break
+        if REEL and self.total > MAX_TOTAL:
+            raise SystemExit(f'{self.id}: the Reel copy is {self.total:.1f}s, over 2:59: mark more shots reel=False')
         if self.total > MAX_TOTAL:
             print(f'WARNING {self.id}: {self.total:.1f}s is over {MAX_TOTAL}s even with tight pauses')
+        if self.tts == 'eleven':   # new episodes (2 on): characters inside the safe zones (safe-zones.json key_content)
+            from . import autoframe
+            autoframe.autoframe(self)
         return self._done()
 
     def _timing(self):
@@ -311,7 +333,7 @@ class Episode:
                 t -= gap
             s.dur = s.fixed_dur if s.fixed_dur else t + (s.post + (EXTRA_POST if s.line_ids else 0)) * (k if s.name != 'end' else 1)
             if s.name == 'end':
-                s.dur = max(s.dur, (END_HOLD_SRC if self.quotes else END_HOLD) * (1 if k >= 0.55 else 0.85))
+                s.dur = max(s.dur, 7.0 if REEL else (END_HOLD_SRC if self.quotes else END_HOLD) * (1 if k >= 0.55 else 0.85))
             if s.name in ('source', 'season') and hasattr(s, 'end_cam'):
                 prev = self.shots[self.shots.index(s) - 1]
                 s.cam = fixed(*prev.cam.at(prev.dur, prev.dur))
@@ -546,7 +568,7 @@ def overlays(ctx, ep, s, tl):
     if s.card:
         a = smooth(tl / 0.6) * (1 - smooth((tl - 2.3) / 0.7))
         text_block(ctx, s.card, 'Kalam', 64, 640, '#fff2dc', a, weight=cairo.FONT_WEIGHT_BOLD, outline=9)
-    if s.line_at:
+    if s.line_at and not s.setkw.get('nocap'):   # nocap: the shot's words are drawn by the set (a sum card)
         slot = caption_slot(ep, s)
         for lid, st in s.line_at:
             l = ep.L[lid]

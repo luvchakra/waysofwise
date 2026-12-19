@@ -476,6 +476,26 @@
    "hi": "इंडिया",
    "say": "IN-dyaa (no r at the end)"
   },
+  "raksha": {
+   "hi": "रक्षा",
+   "say": "RUK-shaa"
+  },
+  "bandhan": {
+   "hi": "बंधन",
+   "say": "BUN-dhun: breathy dh"
+  },
+  "rakhi": {
+   "hi": "राखी",
+   "say": "RAA-khee"
+  },
+  "sharma": {
+   "hi": "शर्मा",
+   "say": "SHUR-maa"
+  },
+  "ammi": {
+   "hi": "अम्मी",
+   "say": "UM-mee"
+  },
   "_money": "The Ways of Money (Kamal Vihar)",
   "chavanni": {
    "hi": "चवन्नी",

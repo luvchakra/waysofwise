@@ -43,5 +43,35 @@
   "season": 1,
   "page": "/season?series=comp&s=1",
   "video": "cmp03.mp4"
+ },
+ {
+  "id": "cmp04",
+  "added": "2026-12-19T13:48:25Z",
+  "n": 4,
+  "title": "Ye Button Kya Karta Hai?",
+  "len": "5:58",
+  "src": "/season?series=comp&s=1#cmp04",
+  "poster": "img/comp/cmp04.webp",
+  "blurb": "Chutki presses every button on the shop's new printer and paper buries Mausa-ji. In Blockpur's Button Bazaar, every button has a door behind it: some let things IN, some send things OUT, and the little picture on each one tells you which.",
+  "nugget": "Inputs go in, outputs come out. Read the picture, and ask first!",
+  "source": "Class 3 to 5 computer books, Input and Output Devices · Also: using icons safely",
+  "season": 1,
+  "page": "/season?series=comp&s=1",
+  "video": "cmp04.mp4"
+ },
+ {
+  "id": "cmp05",
+  "added": "2026-12-19T13:48:25Z",
+  "n": 5,
+  "title": "Spot the Pattern, Catch the Thief",
+  "len": "5:49",
+  "src": "/season?series=comp&s=1#cmp05",
+  "poster": "img/comp/cmp05.webp",
+  "blurb": "Gems keep vanishing from the Sandook Vault at night. Chutki writes every clue in the Bug Book: red, blue, red, blue. Once she spots the pattern, she knows where the thief will strike next, and the thief turns out to be a lonely little Gadbad.",
+  "nugget": "Spot the pattern, guess what comes next.",
+  "source": "Class 3 to 6 computer books, Patterns and Logical Thinking · Also in Maths, Patterns (NCERT Class 3 to 5)",
+  "season": 1,
+  "page": "/season?series=comp&s=1",
+  "video": "cmp05.mp4"
  }
 ]

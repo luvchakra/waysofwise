@@ -49,7 +49,7 @@
   const DB = 'wotw-offline', SHELL = 'wotw-offline-shell';
   /* the pages and files the player needs with no internet (cached when the first episode is saved) */
   const PAGES = ['/', '/season', '/library', '/whisker', '/vedas', '/superstitions', '/science', '/english', '/computers', '/numbers', '/money', '/config.js', '/auth.js', '/progress.js', '/gate.js', '/install.js',
-    '/share.js', '/browse.js', '/offline.js', '/freenote.js', '/site.css', '/loader.css', '/fonts/fonts.css', '/vendor/qrcode.js',
+    '/share.js', '/quiz.js', '/browse.js', '/offline.js', '/freenote.js', '/site.css', '/loader.css', '/fonts/fonts.css', '/vendor/qrcode.js',
     '/episodes.json', '/vedas.json', '/science.json', '/eng.json', '/sci.json', '/comp.json', '/num.json', '/mon.json', '/img/logo/mark.svg', '/manifest.webmanifest'];
   const subs = new Set(), busy = new Map();
   const changed = () => subs.forEach(f => { try { f(); } catch(e){} });

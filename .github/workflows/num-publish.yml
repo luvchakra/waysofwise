@@ -1,7 +1,8 @@
 # Swaps fixed Numbers episodes in for the live ones (same steps as "Superstitions publish").
 # For each id in production/num/framework/rerender/episodes.txt:
 #   1. keeps the current live files once, at orig/num/<id>.mp4 and orig/clean/num/<id>.mp4 (never overwritten),
-#   2. copies rerender/num/<id>.mp4 -> num/<id>.mp4 and rerender/clean/num/<id>.mp4 -> clean/num/<id>.mp4.
+#   2. copies rerender/num/<id>.mp4 -> num/<id>.mp4 and rerender/clean/num/<id>.mp4 -> clean/num/<id>.mp4,
+#   3. copies rerender/reel/num/<id>.mp4 -> reel/num/<id>.mp4 when there is one (the 2:59 Reel copy for admin downloads).
 # Put the new files at rerender/... first with the upload-media workflow (a media/ branch). Then push a branch named
 # publish/num-<anything>. The site plays the new files straight away; "Adaptive streaming" and "Full text videos"
 # re-make their copies on their next run because the mp4s are newer. To undo, copy orig/ back the same way.
@@ -47,4 +48,8 @@ jobs:
             [ "$(size "$live")" = "$(size "rerender/$live")" ] || { echo "::error::$live size mismatch after copy"; exit 1; }
             echo "Live $live replaced ($(size "$live") bytes)"; n=$((n+1))
           done; done
+          # Reel copies (episodes with sums, 2:59, "Waiting for your answer..."): admin downloads get reel/num/<id>.mp4
+          for id in $ids; do
+            if has "rerender/reel/num/$id.mp4"; then cpy "rerender/reel/num/$id.mp4" "reel/num/$id.mp4"; echo "Reel copy reel/num/$id.mp4 ($(size "reel/num/$id.mp4") bytes)"; n=$((n+1)); fi
+          done
           echo "Replaced $n file(s)."

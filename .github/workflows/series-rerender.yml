@@ -4,7 +4,9 @@
 #
 # How to run: push a branch named render/eng-<anything>, render/sci-<anything> or render/num-<anything>. The episodes rendered are the ids in
 # production/<series>/framework/rerender/episodes.txt. Each episode gets two jobs side by side, the captioned video and
-# the clean one (no on-screen text). Captioned files are also kept 7 days as run artifacts.
+# the clean one (no on-screen text). Numbers also gets a third job, the Reel copy (NUM_REEL=1: at most 2:59, the sums
+# show "Waiting for your answer..." for 10 s), uploaded to rerender/reel/num/<id>.mp4. Captioned and Reel files are
+# kept 7 days as run artifacts, with the quiz.json timings (out/<id>/quiz.json) that go into num.json "quiz".
 # Same pattern as "Superstitions re-render". Uses the R2 repo secrets; nothing here prints them.
 name: Series re-render
 on:
@@ -48,7 +50,7 @@ jobs:
       fail-fast: false
       matrix:
         id: ${{ fromJson(needs.plan.outputs.ids) }}
-        variant: [captions, clean]
+        variant: [captions, clean, reel]   # reel: Numbers only, the other series skip it
     env:
       R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
       AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
@@ -71,34 +73,42 @@ jobs:
           pip install -q kokoro-onnx edge-tts soundfile pycairo scipy pillow numpy praat-parselmouth
           if [ -f ci_setup.sh ]; then bash ci_setup.sh; else bash setup.sh; fi
       - name: Render
+        id: r
         run: |
           set -euo pipefail
+          if [ "$VARIANT" = reel ] && [ "$SERIES" != num ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; echo "Reel copy is for Numbers only"; exit 0; fi
           story=$(grep -l "id='$ID'" stories/*.py | head -1)
           [ -n "$story" ] || { echo "::error::No story file for $ID"; exit 1; }
           echo "Story: $story"
           up=$(echo "$SERIES" | tr a-z A-Z)
-          if [ "$VARIANT" = clean ]; then export ${up}_CLEAN=1; dir=out/$ID-clean; else dir=out/$ID; fi
+          if [ "$VARIANT" = clean ]; then export ${up}_CLEAN=1; dir=out/$ID-clean
+          elif [ "$VARIANT" = reel ]; then export NUM_REEL=1; dir=out/$ID-reel
+          else dir=out/$ID; fi
           python3 make.py "$story" reel 4 2>&1 | grep --line-buffered -v -i parselmouth
           test -s "$dir/$ID.mp4"
           mkdir -p ../../../result && cp "$dir/$ID.mp4" "../../../result/$ID-$VARIANT.mp4"
+          if [ -f "$dir/quiz.json" ]; then cp "$dir/quiz.json" "../../../result/$ID-$VARIANT-quiz.json"; cat "$dir/quiz.json"; echo; fi
       - name: Compare with the live video
+        if: steps.r.outputs.skip != '1'
         run: |
           EP="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
-          live=$SERIES/$ID.mp4; [ "$VARIANT" = clean ] && live=clean/$SERIES/$ID.mp4
+          live=$SERIES/$ID.mp4; [ "$VARIANT" = clean ] && live=clean/$SERIES/$ID.mp4; [ "$VARIANT" = reel ] && live=reel/$SERIES/$ID.mp4
           d() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }
           if aws --endpoint-url "$EP" --region auto s3 cp --only-show-errors "s3://$R2_BUCKET/$live" /tmp/live.mp4; then
             echo "Live $live: $(d /tmp/live.mp4) s   New: $(d ../../../result/$ID-$VARIANT.mp4) s"
           else echo "::warning::No live $live to compare with"; fi
       - name: Upload to R2 for review (live files untouched)
+        if: steps.r.outputs.skip != '1'
         run: |
           set -euo pipefail
           EP="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
-          key=rerender/$SERIES/$ID.mp4; [ "$VARIANT" = clean ] && key=rerender/clean/$SERIES/$ID.mp4
+          key=rerender/$SERIES/$ID.mp4; [ "$VARIANT" = clean ] && key=rerender/clean/$SERIES/$ID.mp4; [ "$VARIANT" = reel ] && key=rerender/reel/$SERIES/$ID.mp4
+          if [ "$VARIANT" = reel ]; then python3 -c "import sys; sys.exit(0 if float('$(ffprobe -v error -show_entries format=duration -of csv=p=0 ../../../result/$ID-reel.mp4)') <= 179.4 else 1)" || { echo "::error::$ID Reel copy is over 2:59"; exit 1; }; fi
           aws --endpoint-url "$EP" --region auto s3 cp --only-show-errors --content-type video/mp4 "../../../result/$ID-$VARIANT.mp4" "s3://$R2_BUCKET/$key"
           echo "Uploaded $key ($(stat -c %s ../../../result/$ID-$VARIANT.mp4) bytes)"
-      - if: matrix.variant == 'captions'
+      - if: matrix.variant != 'clean' && steps.r.outputs.skip != '1'
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.id }}
-          path: result/*.mp4
+          name: ${{ matrix.id }}-${{ matrix.variant }}
+          path: result/*
           retention-days: 7

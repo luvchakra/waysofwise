@@ -12,6 +12,10 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   progress is per account. Device prefs (language, quality, auto next, audio) may stay. (2026-12-15)
 - **Episodes are always presented as from the platform.** Never show an individual's name (no "from <name>" on
   shares). The platform takes no external uploads. A user's own Account page may show their own name. (2026-12-13)
+- **Tap-to-answer sums** (Numbers, Kunal 2026-12-19): an episode with a `"quiz"` list gets tap targets over the sum
+  card's A/B/C choices while the video waits (`quiz.js`, loaded by `season.html`). A tap jumps straight to the answer,
+  says right or wrong, and a right answer gets applause and confetti. No tap: the video waits 10 s and goes on by itself.
+  `quiz.js` QUIZ_BOX must match `production/num/framework/num/quiz.py` OPT_BOX.
 - **Downloads only for platform admins, only in the admin portal.** Never add a download button to the player.
   Admin downloads per episode: "With captions" and "Full text" (captions + series, season/episode, title, moral).
   Where a Reel copy exists (R2 `reel/<key>`), admin downloads give it: **Reel copy must be 2:59 or less**, while the
