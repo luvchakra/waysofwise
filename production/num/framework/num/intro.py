@@ -143,9 +143,9 @@ def cast():
                    expr='happy', look=(0.2, -0.5), turn=0.1), T_NOOR),
         _Pop(Actor('dadi_n', 'stand', at=(605, 1500), scale=0.96, arms='down', expr='kind', look=(0.3, -0.4),
                    turn=-0.1), T_DADI),
-        _Pop(Actor('gilli', 'sit', at=(825, 1495), scale=0.78, look=(-0.6, -0.4), smile=1.0, tail=1.0,
+        _Pop(Actor('gilli', 'sit', at=(800, 1495), scale=0.78, look=(-0.6, -0.4), smile=1.0, tail=1.0,
                    jump=bounce(up, 0.2, 6)), T_GILLI),
-        _Pop(Actor('shunya', 'float', at=(765, 1050), scale=1.2, smile=0.9,
+        _Pop(Actor('shunya', 'float', at=(750, 1050), scale=1.2, smile=0.9,
                    arms=lambda tl, d: 'up' if tl > up else 'present', look=(-0.4, 0.3)), T_SHUNYA),
     ]
 
