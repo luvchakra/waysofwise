@@ -1,0 +1,51 @@
+# Clean old copies out of R2 (rerender/ already published, orig/ backups). See ops/r2-usage/cleanup_plan.py.
+# Push ops/r2-usage/cleanup.txt containing "plan" (writes plan.txt only) or "delete" (deletes what the plan lists,
+# re-planned at run time). Commits plan.txt / deleted.txt back to the branch.
+name: R2 cleanup
+on:
+  push:
+    paths: ['ops/r2-usage/cleanup.txt']
+permissions:
+  contents: write
+concurrency:
+  group: r2-cleanup
+  cancel-in-progress: false
+env:
+  R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+  AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+  AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+  B: waysofwise-media-apac
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {lfs: false}
+      - name: Plan
+        run: |
+          set -euo pipefail
+          EP="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+          aws --endpoint-url "$EP" --region auto s3api list-objects-v2 --bucket "$B" --output json > /tmp/list.json
+          python3 -I ops/r2-usage/cleanup_plan.py /tmp/list.json /tmp/del.txt ops/r2-usage/plan.txt
+      - name: Delete
+        run: |
+          set -euo pipefail
+          mode=$(tr -d '[:space:]' < ops/r2-usage/cleanup.txt)
+          : > ops/r2-usage/deleted.txt
+          if [ "$mode" = delete ]; then
+            EP="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+            while IFS= read -r k; do
+              case "$k" in rerender/*|orig/*) ;; *) echo "refusing $k"; exit 1;; esac
+              aws --endpoint-url "$EP" --region auto s3api delete-object --bucket "$B" --key "$k" >/dev/null
+              echo "$k" >> ops/r2-usage/deleted.txt
+            done < /tmp/del.txt
+          fi
+          echo "deleted $(wc -l < ops/r2-usage/deleted.txt)"
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add ops/r2-usage/plan.txt ops/r2-usage/deleted.txt
+          git commit -m "R2 cleanup result" || exit 0
+          git pull --rebase -q || true
+          git push
