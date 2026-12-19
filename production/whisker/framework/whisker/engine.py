@@ -205,7 +205,7 @@ class Shot:
 
 class Episode:
     def __init__(self, id, title, subtitle='a Whisker & Tiger story', nugget='', nugget_sub='', source='',
-                 tod='dusk', rain=True, seed=1, sub='top', title_hold=None, quotes=()):
+                 tod='dusk', rain=True, seed=1, sub='top', title_hold=None, quotes=(), rules=False):
         self.id, self.title, self.subtitle, self.nugget, self.nugget_sub, self.source = id, title, subtitle, nugget, nugget_sub, source
         self.tod, self.rain, self.seed, self.sub = tod, rain, seed, sub   # sub: 'top' or 'bottom' captions
         self.title_hold = TITLE_HOLD if title_hold is None else title_hold
@@ -219,6 +219,13 @@ class Episode:
         self.L = {}
         self.order = []
         self.shots = []
+        self.rules = rules       # series rules copied from The Ways of Science (whisker/rules.py, SERIES-RULES.md)
+        self.boards = []
+
+    def board(self, shots, title, items):
+        """Series rules: a big on-screen list. shots: the shot names it stays up for. items: (line_id, keyword, text):
+        each row pops in when its keyword is said and stays until the board's last shot ends."""
+        self.boards.append(dict(shots=list(shots), title=title, items=list(items)))
 
     def lines(self, items):
         """items: (id, speaker, text). Speaker is a CAST key."""
@@ -258,12 +265,20 @@ class Episode:
             path, dur = voices.synth(l.get('say', l['text']), CAST[l['spk']]['voice'])
             l['path'], l['dur'] = path, dur
             l['env'] = voices.envelope(path, FPS)
+        limit = MAX_TOTAL
+        if self.rules:
+            from . import rules
+            rules.check(self)
+            limit = rules.MAX_TOTAL
         for self.pad in (1.0, 0.85, 0.7, 0.55, 0.4, 0.3):
             self._timing()
-            if self.total <= MAX_TOTAL:
+            if self.total <= limit:
                 break
-        if self.total > MAX_TOTAL:
-            print(f'WARNING {self.id}: {self.total:.1f}s is over {MAX_TOTAL}s even with tight pauses')
+        if self.total > limit:
+            print(f'WARNING {self.id}: {self.total:.1f}s is over {limit}s even with tight pauses')
+        if self.rules:   # characters inside the safe zones (safe-zones.json key_content), below any big list
+            from . import autoframe
+            autoframe.autoframe(self)
         return self._done()
 
     def _timing(self):
@@ -498,6 +513,8 @@ def overlays(ctx, ep, s, tl):
     if s.card:
         a = smooth(tl / 0.6) * (1 - smooth((tl - 2.3) / 0.7))
         text_block(ctx, s.card, 'Kalam', 64, 640, '#fff2dc', a, weight=cairo.FONT_WEIGHT_BOLD, outline=9)
+    if ep.rules:
+        return rules_captions(ctx, ep, s, tl)
     for lid, st in s.line_at:
         l = ep.L[lid]
         t0 = tl - st
@@ -509,6 +526,33 @@ def overlays(ctx, ep, s, tl):
             text_block(ctx, l['text'], 'Inter', size, y, CAST[l['spk']]['sub'], a, weight=cairo.FONT_WEIGHT_BOLD,
                        outline=9, lh=1.28, anchor='top' if pos == 'top' else 'bottom',
                        slant=cairo.FONT_SLANT_ITALIC if l['spk'] == 'narrator' else cairo.FONT_SLANT_NORMAL)
+
+
+def rules_captions(ctx, ep, s, tl):
+    """Series rules: big lists, and captions of at most 2 lines (paged), below any list on screen."""
+    from . import rules
+    bs = rules.boards_of(ep, s)
+    for b in bs:
+        rules.draw_board(ctx, ep, b, s.start + tl, SAFE)
+    maxw = SAFE['right'] - SAFE['left'] - 2 * 9 - 16
+    for lid, st in s.line_at:
+        l = ep.L[lid]
+        t0 = tl - st
+        if -0.1 < t0 < l['dur'] + 0.25:
+            a = smooth((t0 + 0.1) / 0.15) * (1 - smooth((t0 - l['dur']) / 0.25))
+            italic = l['spk'] == 'narrator'
+            size, pages = rules.caption_pages(ctx, _wrap, l['text'], italic, maxw)
+            text = rules.page_at(pages, max(0.0, t0), l['dur'])
+            pos = s.sub or ep.sub
+            if bs:
+                y, anchor = rules.board_box(SAFE)[3] + 40 + size, 'top'
+            elif pos == 'top':
+                y, anchor = CAP_TOP_Y, 'top'
+            else:
+                y, anchor = SAFE['bottom'] - 20, 'bottom'
+            text_block(ctx, text, 'Inter', size, y, CAST[l['spk']]['sub'], a, weight=cairo.FONT_WEIGHT_BOLD,
+                       outline=9, lh=1.28, anchor=anchor, maxw=maxw,
+                       slant=cairo.FONT_SLANT_ITALIC if italic else cairo.FONT_SLANT_NORMAL)
 
 
 # ---------------------------------------------------------------- post-processing

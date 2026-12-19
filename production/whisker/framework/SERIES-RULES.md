@@ -1,0 +1,23 @@
+# Whisker: series rules (copied from The Ways of Science)
+
+Kunal, 2026-12-19: "copying the rules defined for science series, update the episode 1 of season 4 in whisker series".
+Episodes opt in with `Episode(..., rules=True)` (first: ep37, season 4 episode 1). Every other episode renders exactly as before.
+
+1. **Cold open, cliffhanger, intro.** Shots: cold open, a shot named `cliffhanger` with lines, then
+   `EP.shot('intro_slot', dur=rules.INTRO_DUR, ...)`, then `title`. The build refuses anything else. `make.py reel`
+   splices `series/intro.mp4` (the puddle moon, 5.5 s, made by `intro/intro.py` with `intro/music.mp3`) into the slot.
+2. **Storyteller narration.** New `narrator` lines from `production/whisker/narration/epNN.json` (cold open, questions
+   to the child, a heart-to-heart last line).
+3. **Music.** `series/music/<cue>.mp3` (the Science cues). A cue starts when a shot's `music=` changes, plays once,
+   then silence; ducked under speech. Mood names map: intro -> morning, sad -> calm, tension -> twist, finale -> home.
+4. **Fun stings** as sfx: slide_up, slide_down, wahwah, sparkle, tada, tiptoe.
+5. **Big lists.** `EP.board(shots, title, [(line_id, keyword, text)])`; captions move below the board.
+6. **Voices unchanged.** Kunal 2026-12-19: "you don't need to redo the voiceover for whisker episodes". The cast keeps
+   whisker/voices.py (Kokoro + edge-tts child voices); new narrator lines use the series narrator.
+7. **Hindi words** keep the shared lexicon pronunciations (whisker/hindi.py), captions in Roman letters.
+8. **Safe zones and props.** `whisker/autoframe.py` pans/zooms each shot so characters stay inside
+   `production/safe-zones.json` key_content (and below a board); `production/tools/scene_check.py` runs before every render.
+9. **Captions** at most 2 lines at a time (48-42 px), longer lines paged.
+10. **Length** up to 5:30 (rules.MAX_TOTAL) instead of the 3:00 reel limit.
+11. **Render on GitHub:** push a branch `render/whisker-<anything>`; workflow "Whisker series-rules render" renders the
+    ids in `rules-episodes.txt` and commits `review/<id>.mp4` back to that branch.

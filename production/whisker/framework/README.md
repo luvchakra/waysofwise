@@ -3,6 +3,8 @@
 Turn a short Whisker story into a vertical 1080x1920 Instagram reel with voices, score, captions and camera moves.
 Everything is free and runs in the container: art is drawn by code (pycairo), voices by Kokoro TTS, music by numpy.
 
+Series rules (cold open, intro, cues, boards, 2-line captions): see SERIES-RULES.md.
+
 ## Fast path for a new episode
 1. `bash setup.sh` (fresh container only; about a minute).
 2. Copy `stories/ep01_mud.py` to `stories/epNN_slug.py`. Change `Episode(...)`, the `EP.lines([...])` script and the `EP.shot(...)` list.
