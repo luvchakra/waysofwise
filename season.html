@@ -133,6 +133,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
 .grid .pbar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.25)}
 .grid .pbar i{display:block;height:100%;background:#e0566b}
 .grid em.seen{left:6px;right:auto;background:rgba(47,107,69,.92)}
+.grid em.new{left:0;top:0;right:auto;bottom:auto;background:#e50914;color:#fff;font:800 10px/1 Inter,sans-serif;font-style:normal;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;padding:5px 7px 5px 8px;border-radius:0 0 6px 0}
 .sheet{position:fixed;z-index:10;inset:0;background:rgba(10,5,12,.6);display:none;align-items:flex-end;justify-content:center}
 .sheet.on{display:flex}
 .sheet>div{width:min(100vw,460px);background:var(--card);border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.5)}
@@ -433,7 +434,9 @@ function pbar(e){
  if (x.c) return '<em class="seen">Watched</em>';
  const f = x.d ? Math.min(1, x.p / x.d) : 0; return f > 0.02 ? `<span class="pbar"><i style="width:${(f * 100).toFixed(1)}%"></i></span>` : '';
 }
-function paintBars(){ grid.querySelectorAll('button[data-id] .th').forEach(th => { const e = ALL.find(x => x.id === th.parentNode.dataset.id); if (!e) return; th.querySelectorAll('.pbar,.seen').forEach(n => n.remove()); th.querySelector('img').insertAdjacentHTML('afterend', pbar(e)); }); }
+/* the Netflix-style New episode flag (config.js WOTW.isNew), left off once this viewer has watched the episode */
+function newTag(e){ const W = window.WOTW, x = PROG && PROG.get(e.id); return W && W.isNew && W.isNew(e) && !(x && x.c) ? '<em class="new">New episode</em>' : ''; }
+function paintBars(){ grid.querySelectorAll('button[data-id] .th').forEach(th => { const e = ALL.find(x => x.id === th.parentNode.dataset.id); if (!e) return; th.querySelectorAll('.pbar,.seen,.new').forEach(n => n.remove()); th.querySelector('img').insertAdjacentHTML('afterend', pbar(e) + newTag(e)); }); }
 /* ---------- sharing: our own small sheet (WhatsApp first), the phone's share sheet when it has one ---------- */
 let myCode = '', shareE = null, nextT = 0;
 async function shareCode(e){
@@ -482,7 +485,7 @@ function render(){
  const ss = seasons();
  document.getElementById('seas').innerHTML = ss.length > 1 ? ss.map(x => x === HERE ? `<button data-season="${x}" aria-pressed="true">Season ${x}</button>` : `<a href="${esc(PAGES[x])}">Season ${x}</a>`).join('') : '';
  grid.innerHTML = [HERE].map(x => { const list = ALL.filter(e => seasonOf(e) === x);
-  return `<h4>Season ${x}<small>${list.length} episode${list.length === 1 ? '' : 's'}</small></h4><div class="grid">` + list.map(e => `<button data-id="${esc(e.id)}"><span class="th"><img src="${esc(e.poster)}" alt="" loading="lazy">${pbar(e)}<em>${esc(e.len)}</em></span><b>${epIn(e)}. ${esc(e.title)}</b></button>`).join('') + `</div>`; }).join('');
+  return `<h4>Season ${x}<small>${list.length} episode${list.length === 1 ? '' : 's'}</small></h4><div class="grid">` + list.map(e => `<button data-id="${esc(e.id)}"><span class="th"><img src="${esc(e.poster)}" alt="" loading="lazy">${pbar(e)}<em>${esc(e.len)}</em>${newTag(e)}</span><b>${epIn(e)}. ${esc(e.title)}</b></button>`).join('') + `</div>`; }).join('');
  EPS = ALL.filter(e => seasonOf(e) === SEASON);
  if (cur >= 0){ const v = feed.querySelector('video,audio'); if (v){ v.pause(); dropHls(v); v.remove(); } }
  cur = -1;

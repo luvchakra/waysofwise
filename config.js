@@ -96,15 +96,38 @@ window.WOTW = {
       headers: {apikey: C.SUPABASE_KEY, Authorization: 'Bearer ' + C.SUPABASE_KEY, 'Content-Type': 'application/json'}, body: '{}'})
       .then(function(r){ return r.ok ? r.json() : {}; }).then(function(f){ return f && typeof f === 'object' ? f : {}; }).catch(function(){ return {}; }));
   };
+  /* When each flag that is on was switched on, {"<key>": "<ISO time>"} (supabase/027_new_badge.sql). A flagged episode
+     counts as new from then, not from when it was uploaded. A database without that function gives {}. */
+  var FLAG_ON = null;
+  C.flagsOnAt = function(){
+    return FLAG_ON || (FLAG_ON = fetch(C.SUPABASE_URL + '/rest/v1/rpc/feature_flags_on_at', {method: 'POST', cache: 'no-store',
+      headers: {apikey: C.SUPABASE_KEY, Authorization: 'Bearer ' + C.SUPABASE_KEY, 'Content-Type': 'application/json'}, body: '{}'})
+      .then(function(r){ return r.ok ? r.json() : {}; }).then(function(f){ return f && typeof f === 'object' ? f : {}; }).catch(function(){ return {}; }));
+  };
+  /* "New episode" badge, Netflix style: for NEW_DAYS days after an episode reached viewers. That is its "added" time in
+     the series list (UTC, ISO), or for a flagged episode the later of that and when its flag went on (C.shown sets
+     e.newFrom). An episode with no "added", or one an admin sees only because its flag is still off, is never new. */
+  C.NEW_DAYS = 7;
+  C.isNew = function(e, now){
+    if (!e || e.flagOff) return false;
+    var t = Date.parse(e.newFrom || e.added || ''); if (!t) return false;
+    var age = (now || Date.now()) - t;
+    return age >= -36e5 && age < C.NEW_DAYS * 864e5;
+  };
   C.isAdminViewer = function(){ var t = session() && C.tier(); return !!(t && t.k === 'admin'); };
   C.shown = function(list){
     list = Array.isArray(list) ? list : [];
     if (!list.some(function(e){ return e && e.flag; })) return Promise.resolve(list);
-    return C.flags().then(function(F){
-      var adm = C.isAdminViewer(), out = [];
+    return Promise.all([C.flags(), C.flagsOnAt()]).then(function(r){
+      var F = r[0], ON = r[1], adm = C.isAdminViewer(), out = [];
       for (var i = 0; i < list.length; i++){
         var e = list[i];
-        if (!e || !e.flag || F[e.flag] === true){ out.push(e); continue; }
+        if (!e || !e.flag){ out.push(e); continue; }
+        if (F[e.flag] === true){
+          var on = Date.parse(ON[e.flag] || ''), up = Date.parse(e.added || '');
+          if (on && !(up > on)){ var y = {}; for (var j in e) y[j] = e[j]; y.newFrom = ON[e.flag]; e = y; }
+          out.push(e); continue;
+        }
         if (adm){ var x = {}; for (var k in e) x[k] = e[k]; x.flagOff = true; out.push(x); } else C._flagHid = true;
       }
       return out;
