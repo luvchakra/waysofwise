@@ -22,6 +22,7 @@ jobs:
     env:
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
       SCI_TTS: eleven
+      SCI_MUSIC: files
     defaults:
       run:
         working-directory: production/sci/framework

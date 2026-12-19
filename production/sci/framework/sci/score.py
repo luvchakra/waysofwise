@@ -6,6 +6,7 @@ SFX names (per shot sfx=[(t_local, name), ...]):
   splash, crow, footsteps, whoosh, tap, drips, meow, thud, bell, ting, screech, scooter, reverse, boing, pop,
   chalk, stamp, shutter, birds, gulp, ding, clap, click, blip, whir
 """
+import os, subprocess, tempfile
 import numpy as np, soundfile as sf
 from scipy.signal import lfilter, fftconvolve, resample_poly
 
@@ -30,6 +31,29 @@ def adsr(n, a, d, s, r):
 
 
 VO_RMS = 0.2        # speech level of every line before the final normalise
+# Recorded music cues (Kunal, 2026-12-19: "change the background music with something more appropriate, add situation
+# specific music pieces"). With SCI_MUSIC=files a mood/cue name whose file eleven/music/<name>.mp3 exists is played
+# from that file (looped with crossfades) instead of the synth score; names with no file fall back to the synth.
+MUSIC_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'eleven', 'music')
+CUE_RMS = 0.055     # cue level before ducking (speech is VO_RMS)
+CUE_DUCK = 0.6      # recorded music falls to 40% under speech
+
+
+def cue_file(name):
+    if os.environ.get('SCI_MUSIC') != 'files':
+        return None
+    f = os.path.join(MUSIC_DIR, name + '.mp3')
+    return f if os.path.exists(f) else None
+
+
+def load_cue(f):
+    with tempfile.NamedTemporaryFile(suffix='.wav', delete=False) as tf:
+        w = tf.name
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f, '-ac', '1', '-ar', str(SR), w], check=True)
+    a, _ = sf.read(w); os.remove(w)
+    fr = a[:len(a) // 4096 * 4096].reshape(-1, 4096)
+    r = np.sqrt((fr ** 2).mean(1))
+    return a * CUE_RMS / (np.sqrt(np.mean(r[r > r.max() * 0.1] ** 2)) + 1e-9)
 MUSIC_DUCK = 0.68   # music falls to 32% under speech
 SFX_DUCK = 0.5      # rain and effects fall to 50% under speech
 
@@ -322,6 +346,22 @@ class Mix:
         self.add(self.vo, t, a)
         self.add(self.act, t - 0.15, np.ones(len(a) + int(0.4 * SR)))
 
+    def cue(self, f, t0, t1):
+        """A recorded cue from t0 to t1: looped with 1.5 s crossfades, faded in and out."""
+        a = load_cue(f)
+        n = int((t1 - t0 + 1.0) * SR)
+        xf = min(int(1.5 * SR), len(a) // 3)
+        out = a[:min(len(a), n)].copy()
+        while len(out) < n:
+            ramp = np.linspace(0, 1, xf)
+            out[-xf:] = out[-xf:] * (1 - ramp) + a[:xf] * ramp
+            out = np.concatenate([out, a[xf:]])
+        out = out[:n]
+        fi, fo = int(0.5 * SR), int(1.2 * SR)
+        out[:fi] *= np.linspace(0, 1, fi)
+        out[-fo:] *= np.linspace(1, 0, fo)
+        self.add(self.cues, t0 - 0.2, out)
+
     def reverb(self, x, secs, wet):
         n = int(secs * SR)
         t = np.arange(n) / SR
@@ -335,6 +375,8 @@ class Mix:
         # under speech, and the rain/ambience bed is ducked too so nothing hisses behind the words.
         act = lp(np.clip(self.act, 0, 1), 3.0)
         mus = self.reverb(self.mus, 3.0, 0.4) * (1 - MUSIC_DUCK * act)
+        if getattr(self, 'cues', None) is not None:
+            mus = mus + self.cues * (1 - CUE_DUCK * act)   # recorded cues are already mixed: no added reverb
         sfx = self.reverb(self.sfx, 1.4, 0.2) * (1 - SFX_DUCK * act)
         vo = np.tanh(self.vo / 0.95) * 0.95   # soft ceiling for the rare peak
         dl = int(0.012 * SR)
@@ -351,7 +393,9 @@ def build_audio(ep, path):
     from .engine import CAST
     from .voices import VOICES
     m = Mix(ep.total, ep.seed)
-    m.tanpura(0, ep.total - 1.0)
+    m.cues = np.zeros(m.N)
+    if os.environ.get('SCI_MUSIC') != 'files':
+        m.tanpura(0, ep.total - 1.0)
     # mood segments
     segs, cur, t0 = [], 'intro', 0.0
     for s in ep.shots:
@@ -360,7 +404,11 @@ def build_audio(ep, path):
             cur, t0 = s.music, s.start
     segs.append((cur, t0, ep.total))
     for name, a, b in segs:
-        m.mood(name, a, b)
+        f = cue_file(name)
+        if f:
+            m.cue(f, a, b)
+        else:
+            m.mood(name, a, b)
     # rain mask
     mask = np.zeros(m.N)
     for s in ep.shots:

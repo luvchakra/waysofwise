@@ -14,6 +14,17 @@ school(EP, ("Class 6 Science · Curiosity", "Chapter 3: Mindful Eating: A Path t
 EP.poster_t = 6.0
 
 EP.lines([
+    # storybook narration (Kunal, 2026-12-19: "add a narration throughout which makes it sound like a story")
+    ('n1', 'narrator', "[kind]Sunday morning in Gulmohar Society. The kitchen smelled of ghee and sugar, and Gappu had a very big plan."),
+    ('n2', 'narrator', "[curious]High up on the kitchen wall, behind the old tube light, somebody was listening."),
+    ('n3', 'narrator', "[kind]So, one team at a time, the plate began to fill."),
+    ('n4', 'narrator', "Dabba rolled a little closer. The plate needed one more helper."),
+    ('n5', 'narrator', "[excited]Now Mili had an idea."),
+    ('n6', 'narrator', "[joy]One by one, the bowls filled up. Yellow, green, white and brown. A rainbow, on a plate."),
+    ('n7', 'narrator', "[smug]But Gappu was not ready to give up. He had a secret weapon. A packet of chips."),
+    ('n8', 'narrator', "[curious]Gappu rubbed a chip on the paper, and held it up to the window."),
+    ('n9', 'narrator', "[thinking]Everyone stared at the shiny patch, and thought very hard."),
+    ('n10', 'narrator', "[kind]That afternoon, the kitchen became a little science lab."),
     # 1 cold open
     ('g1', 'gappu', "[excited]Aai! Today I want laddoo for breakfast, laddoo for lunch, and laddoo for dinner!"),
     ('a1', 'aai', "[kind]And what will your body do with all those laddoos, Gappu?"),
@@ -64,7 +75,7 @@ TEAM = ('roti', 'dal', 'sabzi', 'dahi', 'guava')
 T_ = dict(set='table')
 
 # ================================================================ 1. cold open
-EP.shot('laddoos', lines=['g1', 'a1', 'g2'], pre=0.8, post=0.5, music='playful', **K,
+EP.shot('laddoos', lines=['n1', 'g1', 'a1', 'g2'], pre=0.8, post=0.5, music='morning', **K,
         cam=move((540, 1200, 1.0), (520, 1330, 1.15)),
         actors=[dabba(eyes='happy', look=(-0.5, -0.3)),
                 aai(at=(860, 1872), arms=pick('a1', 'hips', 'down'), look=(-0.8, -0.2)),
@@ -79,7 +90,7 @@ EP.shot('title', dur=6.8, music='intro', **K, cam=move((540, 1120, 1.0), (540, 1
                 mili(arms='book', book=True, expr='curious', look=(0.2, -0.8))])
 
 # ================================================================ 3. wall's-eye view
-EP.shot('chipku_in', lines=['c1'], pre=1.2, post=0.4, music='reveal', **K, sfx=[(0.3, 'tap'), (0.6, 'tap')],
+EP.shot('chipku_in', lines=['n2', 'c1'], pre=1.2, post=0.4, music='reveal', **K, sfx=[(0.3, 'tap'), (0.6, 'tap')],
         cam=move((860, 420, 2.0), ON_CH, 0, 1.4),
         actors=[Actor('chipku', 'wall', at=(860, 300), to=CH, move=(0.2, 1.2), scale=0.62, walk=ease(1, 0, 1.0, 1.3),
                       look=(0, 0.5), smile=0.7, brows=0.4)])
@@ -98,7 +109,7 @@ EP.shot('petrol', lines=['m2'], pre=0.2, post=0.3, **K, cam=move(KIDS, (400, 144
                 mili(arms='chin', expr='thinking', look=(0.5, -0.4))])
 
 # ---- the three teams, built on the counter
-EP.shot('team1', lines=['c3', 'g4'], pre=0.2, post=0.3, **T_, cam=fixed(*TABLE),
+EP.shot('team1', lines=['n3', 'c3', 'g4'], pre=0.2, post=0.3, **T_, music='teamwork', cam=fixed(*TABLE),
         props_back=[('thali', 540, 1200, 1.1, dict(items=('roti', 'rice'), k=lambda tl, d: smooth((tl - T('c3', 1.0)) / 1.0) * 2))],
         actors=[chipku_t(smile=0.7), gappu_t(arms=pick('g4', 'down', 'cheer'), expr=pick('g4', 'curious', 'joy'),
                                              jump=lambda tl, d: 0.25 * abs(math.sin(tl * 6)) if tl > T('g4') else 0)])
@@ -112,39 +123,39 @@ EP.shot('team3', lines=['c5', 'g5', 'c6'], pre=0.2, post=0.4, **T_, cam=fixed(*T
                                                    k=lambda tl, d: 4 + smooth((tl - T('c5', 1.2)) / 1.0) * 2))],
         actors=[chipku_t(smile=pick('c6', 0.5, 0.9), brows=pick('c6', 0.0, -0.4)),
                 gappu_t(expr=pick('g5', 'curious', 'worried'), arms=pick('g5', 'down', 'cover_eyes'))])
-EP.shot('roughage', lines=['d3'], pre=0.2, post=0.4, **K, cam=fixed(*DAB),
+EP.shot('roughage', lines=['n4', 'd3'], pre=0.2, post=0.4, **K, cam=fixed(*DAB),
         props_front=[('glass', 640, 1880, 0.9, dict(fill='#e8f4ff', level=0.8))],
         actors=[dabba(eyes='normal', look=(-0.6, -0.2), arms='up')])
 EP.shot('fat', lines=['g6', 'c7'], pre=0.2, post=0.4, **K, cam=move((560, 1200, 1.0), (640, 1040, 1.2)),
         actors=[chipku(smile=0.6, brows=0.2), dabba(look=(-0.4, -0.6)),
                 gappu(at=(480, 1885), expr='curious', arms='chin', look=(0.4, -0.9)),
                 mili(at=(220, 1872), expr='curious', look=(0.6, -0.9))])
-EP.shot('build', lines=['m4'], pre=0.2, post=0.2, **K, cam=move(KIDS, (420, 1420, 1.5)),
+EP.shot('build', lines=['n5', 'm4'], pre=0.2, post=0.2, **K, cam=move(KIDS, (420, 1420, 1.5)),
         actors=[dabba(eyes='happy'), gappu(at=(560, 1885), expr='worried', look=(-0.6, -0.3), turn=-0.2),
                 mili(arms='up', expr='joy', look=(0.6, -0.3), jump=bounce(0.2, 6, 0, 1.2))])
-EP.shot('plate_done', dur=3.2, **T_, cam=move((540, 1080, 1.15), (540, 1060, 1.25)), sfx=[(0.3, 'pop'), (0.8, 'pop'), (1.3, 'pop'), (1.8, 'pop'), (2.3, 'pop')],
+EP.shot('plate_done', lines=['n6'], pre=0.3, post=0.6, **T_, music='triumph', cam=move((540, 1080, 1.15), (540, 1060, 1.25)), sfx=[(0.3, 'pop'), (0.8, 'pop'), (1.3, 'pop'), (1.8, 'pop'), (2.3, 'pop')],
         props_back=[('thali', 540, 1200, 1.1, dict(items=TEAM, k=lambda tl, d: min(5, tl * 2.1)))])
 screen('balanced', ['d4'], mode=pick('d4', 'eyes', 'checks', 0.6), eyes='happy',
        checks=lambda tl, d: checks('TEAM PLATE', [('Energy: roti', 1), ('Body-building: dal, dahi', 1),
                                                   ('Protective: sabzi, guava', 1), ('Roughage + water', 1)],
                                    k=max(0, (tl - T('d4', 0.6)) * 1.3)),
        sfx=[(at('d4', 0.1), 'ding')])
-EP.shot('one', lines=['g7', 'a3'], pre=0.2, post=0.6, **K, cam=move((620, 1400, 1.25), (680, 1440, 1.35)),
+EP.shot('one', lines=['g7', 'a3'], music='playful', pre=0.2, post=0.6, **K, cam=move((620, 1400, 1.25), (680, 1440, 1.35)),
         actors=[aai(arms=pick('a3', 'down', 'point_up'), look=(-0.8, -0.1)),
                 gappu(at=(600, 1885), expr=pick('a3', 'worried', 'happy'), look=(0.8, -0.4), arms=pick('a3', 'shrug', 'cheer'))])
 
 # ================================================================ 4. the twist: the paper test
-EP.shot('chips', lines=['g8', 'c8'], pre=0.3, post=0.4, **T_, cam=fixed(*TABLE), music='playful',
+EP.shot('chips', lines=['n7', 'g8', 'c8'], pre=0.3, post=0.4, **T_, cam=fixed(*TABLE), music='twist',
         props_back=[('chips', 540, 1190, 1.2)],
         actors=[chipku_t(smile=pick('c8', 0.4, 0.8), brows=-0.4),
                 gappu_t(hold='chip', arms='give', expr='proud', look=(-0.6, -0.2))])
-EP.shot('rub', dur=2.6, **T_, cam=fixed(540, 1050, 1.3), sfx=[(0.4, 'chalk'), (1.1, 'chalk')],
+EP.shot('rub', lines=['n8'], pre=0.3, post=0.5, **T_, cam=fixed(540, 1050, 1.3), sfx=[(0.4, 'chalk'), (1.1, 'chalk')],
         props_back=[('paper', 540, 1200, 1.4, dict(grease=lambda tl, d: smooth((tl - 0.3) / 1.6)))])
-EP.shot('see_through', lines=['g9', 'd5'], pre=0.3, post=0.4, set='table', light=0.25, cam=fixed(540, 1000, 1.2),
+EP.shot('see_through', lines=['g9', 'd5'], pre=0.3, post=0.4, set='table', music='discovery', light=0.25, cam=fixed(540, 1000, 1.2),
         sfx=[(0.1, 'click'), (at('d5'), 'ding')],
         props_back=[('paper', 540, 1200, 1.4, dict(grease=1.0, lit=1.0))],
         actors=[gappu_t(expr='shock', arms='up', look=(-0.6, -0.4))])
-EP.shot('cooked', lines=['m5', 'c9'], pre=0.2, post=0.5, **K, cam=move((480, 1200, 1.0), (560, 1000, 1.2)),
+EP.shot('cooked', lines=['n9', 'm5', 'c9'], pre=0.2, post=0.5, **K, cam=move((480, 1200, 1.0), (560, 1000, 1.2)),
         actors=[chipku(smile=0.7), dabba(eyes='happy'),
                 gappu(at=(480, 1885), expr='thinking', arms='chin', look=(0.4, -0.9)),
                 mili(at=(220, 1872), expr='thinking', arms='chin', look=(0.6, -0.6))])
@@ -152,7 +163,7 @@ EP.shot('cooked', lines=['m5', 'c9'], pre=0.2, post=0.5, **K, cam=move((480, 120
 # ================================================================ 5-7
 words('d6', [('NUTRIENTS', 'the useful things in food'), ('BALANCED DIET', 'food from every team, in the right amount'),
              ('ROUGHAGE', 'the fibre that keeps your tummy moving')])
-EP.shot('try', lines=['m6', 'a4', 'g10'], pre=0.4, post=0.8, **K, fade=True,
+EP.shot('try', lines=['n10', 'm6', 'a4', 'g10'], pre=0.4, post=0.8, **K, fade=True, music='home',
         cam=move((540, 1240, 1.05), (560, 1300, 1.12)),
         actors=[aai(arms=pick('a4', 'down', 'point_up'), look=(-0.7, -0.1)),
                 dabba(at=(660, 1885), eyes='happy', look=(-0.5, -0.4)),
