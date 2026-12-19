@@ -28,3 +28,11 @@ Episodes opt in with `Episode(..., rules=True)` (first: ep37, season 4 episode 1
 14. **Pace and heart** (same day): the website version has roomy pauses; Tiger says how he feels and speaks to the
     children; Whisker shares what he does instead of giving rules. The Reel copy drops a few in-between shots and
     speeds voices 1.1x to fit 2:59.
+
+## Clear voices, smooth music (Kunal, 2026-12-19: "the voice is not clear, music is choppy")
+- Voices keep their normal speed and their own clean chain (whisker/voices.py). Never slow the TTS itself to slow the
+  pace (0.8x slurs the words): make the pace slower with longer pauses instead.
+- A recorded cue plays through (at least CUE_MIN = 18 s) before another cue may replace it, so music doesn't stop and
+  start at every mood change; a replaced cue fades out over 2 s.
+- Ducking under speech is smooth: gaps under 1.5 s between lines stay ducked and the level glides, so music never pumps
+  between lines.

@@ -220,8 +220,6 @@ class Episode:
         self.order = []
         self.shots = []
         self.rules = rules       # series rules copied from The Ways of Science (whisker/rules.py, SERIES-RULES.md)
-        if rules:
-            voices.PLAIN = True  # plain, slower voices (whisker/voices.py PLAIN)
         self.boards = []
 
     def board(self, shots, title, items):
