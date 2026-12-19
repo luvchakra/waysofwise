@@ -9,7 +9,8 @@ LEX = os.path.join(HERE, '..', '..', 'hindi', 'lexicon.json')
 # compound forms first; plain English words (Jee, Jeebo, Pixel) stay as they are
 EXTRA = {'mausa-ji': 'मौसा-जी', 'computer-ji': 'कंप्यूटर-जी', 'bhaiyaaa': 'भैयाआआ', 'gulab jamun': 'गुलाब जामुन',
          'nimbu pani': 'नींबू पानी', 'ret ghati': 'रेत घाटी', 'oont': 'ऊँट', 'oonts': 'ऊँट', 'chalte hain': 'चलते हैं',
-         'chai patti': 'चाय पत्ती'}
+         'chai patti': 'चाय पत्ती', 'shabash': 'शाबाश', 'beta': 'बेटा', 'samosas': 'समोसे',
+         'sandooks': 'संदूक'}
 
 
 def table():
