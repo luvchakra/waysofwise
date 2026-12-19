@@ -1,0 +1,64 @@
+# Episode rules (every series)
+
+Read this, plus your series file in [series/](series/), **before any new video is made or an existing one is
+updated** (Kunal, 2026-12-19). These apply to new episodes and to remakes. Existing live episodes are not redone
+unless Kunal asks for that episode.
+
+## 1. Story shape
+- **Cold open → good cliffhanger → series intro → story** in every episode of every series (Kunal, 2026-12-19:
+  "always give a good cliffhanger before intro drops in"). The cliffhanger is a shot named `cliffhanger` with lines,
+  then the 5.5 s series intro (`intro_slot`), then the title.
+- One small lesson per episode, told through the story. Calm little cartoons for ages 2 to 16.
+
+## 2. Narration and feeling
+- **Storybook narrator**: warm, like a grandparent telling a story; asks the child questions; the last narrator line
+  speaks straight to the child as a **heart-to-heart talk** ("little one..."). (2026-12-19: "child story feel, heart
+  to heart talk with children".)
+- **Heartfelt, not preachy.** Wise characters suggest gently from the heart; they never lecture. (2026-12-19)
+- **Characters share their feelings** and connect with the audience (e.g. Tiger tells the children how he feels).
+- **Pace for kids**: unhurried; the website version may run slower than the Reel copy. (2026-12-19)
+- Narration scripts per series live in `production/<series>/narration/` (and `production/science/framework/narration/`
+  for Superstitions). Use them; don't invent a second narrator voice for a series that has one.
+
+## 3. Sound
+- **Music cues play once when the mood changes, then silence**, with quiet beds, ducked under speech. Music never
+  competes with voices.
+- **Fun sound stings**: slide_up, slide_down, wahwah, sparkle, tada, tiptoe.
+- **Clean sound**: no hiss, whine or noise; no unnecessary filters or code in the voice chain. Run filters at 44.1 kHz
+  and keep the audio check (`num/audiocheck.py` pattern: fails on steady tones > 5 kHz, > 3% energy > 11 kHz, clipping).
+  (2026-12-15 whine fix; 2026-12-19 "clean up the sound properly, remove any unnecessary code or filters".)
+- Narrator must be clearly audible and carry the story.
+
+## 4. Voices
+- Each series keeps its chosen voices (see the series file). Don't redo existing voiceovers unless Kunal asks
+  (2026-12-19, Whisker: "you don't need to redo the voiceover").
+- **ElevenLabs credits: minimise.** Lines are cached by hash; a render that misses a line stops instead of paying full
+  price. Make lines through the ElevenLabs connector (model `eleven_v3`, stability 0.5, one take, never retry).
+- **Hindi words**: every Hindi word in a new episode is said right. One list for all series:
+  `production/hindi/lexicon.json`. Devanagari goes to ElevenLabs; captions stay in Roman letters. The Hindi words guard
+  fails a PR with an unknown Hindi-looking word: add it to `lexicon.json` (with Devanagari) or `not_hindi.txt`.
+  Applies to new episodes only; don't re-voice live ones for this. See `production/hindi/README.md`.
+
+## 5. Picture, captions and safe zones
+- **Instagram Reels safe zones** for every caption and on-screen word: `production/safe-zones.json` and
+  `production/CAPTIONS.md` (top 14% and bottom 22% no text; right rail; left edge).
+- **Captions: at most 2 lines at a time**, longer lines paged; they end at 58% height (`captions_y1`) so they **never
+  overlap the player's title or nugget**, and stay left of 80% width (player buttons). (2026-12-15)
+- **Characters stay inside the safe zone and never cover the prop being talked about** (`key_content`;
+  `production/tools/scene_check.py` runs before every render and in CI; must be 0 problems). (2026-12-19)
+- **Big on-screen lists**: when a list is spoken, it builds up on a board (`EP.board(...)`), captions move clear of it.
+- Burned-in text check: `python3 production/safe_zones.py <file.mp4>` exits 1 if text falls in a blocked zone.
+
+## 6. Length
+- Website version: up to 5:30 for Science-rules episodes (series files give limits).
+- **Reel / admin-download copy: 2:59 or less** (Kunal, 2026-12-19: "when i download from admin portal make it 2 min 59
+  second"). Make it from the same final version (tighter pauses, no closing source card).
+
+## 7. Rendering and publishing
+1. Read these rules + the series file. 2. Write/adjust the story and narration. 3. Make missing voice lines (credits!).
+4. Render on GitHub Actions (series file names the workflow). 5. Check: scene check 0, caption guard, safe zones,
+audio clean, length. 6. Share review + phone copy with Kunal. 7. **Publish only after his OK** (Science re-renders of
+existing episodes may go straight up). Keep the old file at R2 `orig/`. 8. New episode: series JSON entry with
+`"added"` and, until Kunal switches it on, `"flag"`. 9. After replacing any mp4, the HLS and Full text copies must
+rebuild (their workflows run after every publish workflow; dispatch with `only=<ids> force=true` if not).
+10. Every fix to one episode goes into the series framework so future episodes get it.

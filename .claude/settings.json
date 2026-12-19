@@ -1,0 +1,38 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/rules_gate.py\" 2>/dev/null || python \"$CLAUDE_PROJECT_DIR/.claude/hooks/rules_gate.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Read|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/rules_gate.py\" 2>/dev/null || python \"$CLAUDE_PROJECT_DIR/.claude/hooks/rules_gate.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"The Ways of the Wise: Kunal's standing rules are in CLAUDE.md and docs/rules/. Before any video is made or updated, read docs/rules/episodes.md and the series file in docs/rules/series/ (a hook blocks render/publish/production edits until you do).\""
+          }
+        ]
+      }
+    ]
+  }
+}

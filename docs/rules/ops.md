@@ -1,0 +1,20 @@
+# Servers, storage and access (practical rules)
+
+- **R2** bucket `waysofwise-media-apac` holds every video: `<series>/<id>.mp4`, `clean/<series>/` (no text), `text/`
+  (Full text), `hls/` (360p/540p/full), `reel/` (Reel copies), `orig/` (old copies kept when replaced). Videos never go
+  in git. Storage is past the free 10 GB, so delete render leftovers once published (ask Kunal before bulk deletes).
+  Whisker `orig/epNN.mp4` must stay (the redraw workflow uses them as markers).
+- **GitHub Actions** has the R2 secrets; the render / publish / HLS / Full text workflows are in `.github/workflows/`.
+  Workflows triggered by a branch push need the workflow file on `main` for dispatch. Cancel-in-progress: pushing
+  the trigger file again cancels a running render.
+- **Vercel**: only `main` deploys; 100 deploys/day. The cloud container's proxy blocks waysofwise.com: verify live
+  pages with the Vercel MCP `web_fetch_vercel_url` or the deploy status on the commit.
+- **Supabase**: migrations are numbered `supabase/NNN_*.sql`. Applying one to the live database changes production:
+  get Kunal's OK; the route that works is Kunal pasting the SQL in the Supabase SQL editor (or the built-in browser
+  pane on his PC). The cloud's Supabase MCP can't see this project.
+- **ElevenLabs**: the container can't reach elevenlabs.io; use the ElevenLabs connector (half price until
+  2026-12-31) and download from the `fallback_download_url`. Account on Creator plan. Minimise credits.
+- **Worker token / presigned links**: using the worker token needs Kunal's explicit OK each time. Don't turn the
+  worker back on after Kunal switches it off.
+- Never put secrets in the repo, Vercel env, or chat. Settings live in the admin portal (Supabase, Vault).
+- `.vercelignore` keeps `production/`, `supabase/`, `docs/`, `CLAUDE.md` and `README.md` off the website.

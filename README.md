@@ -3,6 +3,8 @@
 Static website for the animated story series of The Ways of the Wise: old wisdom (**The Ways of Whisker**, **The Way of Vedas**, **The Ways of Superstitions**) and school lessons as stories (**The Ways of English**, **The Ways of Science**, **The Ways of Computers**, **The Ways of Numbers**).
 It is a copy of the claude.ai artifact pages, adapted to run on GitHub Pages.
 
+**Rules for anyone (or any Claude session) working here: [CLAUDE.md](CLAUDE.md) and [docs/rules/](docs/rules/).** Read them before changing the site or making or updating any video.
+
 ## Deploys
 
 Only `main` deploys. `vercel.json` sets `git.deploymentEnabled` to `{"**": false, "main": true}`, so pushes to work branches (including `claude/*`) make no Vercel preview. This keeps the project under the free plan's 100 deployments a day. Test changes locally, then merge; the merge to `main` is the deploy. Temporary preview-only commits (upload helpers and the like) no longer get a deployment, so run such helpers from `main` briefly or another way.
