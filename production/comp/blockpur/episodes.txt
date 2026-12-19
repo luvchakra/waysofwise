@@ -1,2 +1,5 @@
+cmp01
+cmp02
+cmp03
 cmp04
 cmp05
