@@ -16,6 +16,7 @@ approved episode as it is today.
   short new shot on the khata), then the series intro.
 - Two lines (`nr2`, `nr9`) land on shots that have no voice today (`crowd`, `chalk_back`); those shots grow to fit.
 
+
 ### 1. Cold open
 
 > **Narrator** _(kind)_ `nr1`, shot wipe: Once upon a time, in a busy little lane, there was a shop called Ek Number Kirana Store. Dadi had run it for as long as anyone could remember. And this morning, her grandson Babloo had been given one small job.
@@ -127,7 +128,7 @@ approved episode as it is today.
 
 **Shunya** _(sarcastic kind)_: Excuse me. I am NOT a duck. But even a duck tells you something. Exactly how many runs: none.
 
-> **Narrator** _(kind)_ `nr9`, shot chalk_back (no lines yet): Babloo picked up the chalk. One by one, he gave every little zero its seat back.
+> **Narrator** _(kind)_ `nr9`, shot chalk_back (no lines yet): Have you ever had a day like that? You tried your best, and still got a zero? Everybody does, even the greatest players. So Babloo picked up the chalk, and one by one, he gave every little zero its seat back.
 
 **Dadi** _(kind)_: Sorry, everybody. Sugar is fifty again.
 
