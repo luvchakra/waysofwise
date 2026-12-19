@@ -1,0 +1,54 @@
+{
+ "episode": "ep31",
+ "title": "The Five Colours Blind the Eye",
+ "story_file": "framework/stories/ep31_lamp.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[small]Have you ever seen a scary shadow at night? Tiger saw a monster, with horns, and a growl, and a glowing gold eye.",
+   "words": 23
+  },
+  {
+   "reuse": "t1",
+   "role": "tiger",
+   "text": "Whisker! A monster! Horns as long as a broom! It growled at me! It has a gold eye!"
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]Whisker went to face it. And the monster turned out to be something very, very small.",
+   "words": 16
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "n5",
+   "text": "[small]Have you ever run from something in the dark?",
+   "words": 9
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "w2",
+   "text": "[wonder]Whisker wasn't scared at all. Isn't that strange?",
+   "words": 8
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "n9b",
+   "text": "[wonder]A tiny snail! All that fright, from one little snail.",
+   "words": 10
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "n13",
+   "text": "[sure]When something scares you in the dark, little one, look for the lamp. Turn on the light, and look gently. Most monsters are just shirts and snails.",
+   "words": 27
+  }
+ ]
+}

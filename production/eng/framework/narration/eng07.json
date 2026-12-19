@@ -1,0 +1,79 @@
+[
+ {
+  "episode": "eng07",
+  "line": "nr1",
+  "role": "narrator",
+  "text": "[kind]Pitter, patter. The monsoon had come to Shabdpur Junction. And tucked away in a dusty corner, Bittu found a treasure.",
+  "place": "shot=open"
+ },
+ {
+  "episode": "eng07",
+  "line": "nr2",
+  "role": "narrator",
+  "text": "[curious]Even Chompu came over for a sniff. Was this thing good to eat?",
+  "place": "shot=sniff"
+ },
+ {
+  "episode": "eng07",
+  "line": "m0",
+  "role": "myna",
+  "text": "[sarcastic]A umbrella? [smug]Those two words are bumping like coaches. Somebody fetch me the vowels.",
+  "place": "after=b2"
+ },
+ {
+  "episode": "eng07",
+  "line": "nr3",
+  "role": "narrator",
+  "text": "[kind]Myna Ma'am shook the raindrops from her wings, and swooped down from the clock tower.",
+  "place": "before=m1"
+ },
+ {
+  "episode": "eng07",
+  "line": "nr4",
+  "role": "narrator",
+  "text": "[thinking]Five special letters appeared on Flippy. Little letters, with very big jobs.",
+  "place": "shot=vowels"
+ },
+ {
+  "episode": "eng07",
+  "line": "nr5",
+  "role": "narrator",
+  "text": "[worried]Just then, Nanu came back, his umbrella dripping. He had news about the train.",
+  "place": "before=n1"
+ },
+ {
+  "episode": "eng07",
+  "line": "nr6",
+  "role": "narrator",
+  "text": "[curious]Some letters like to hide. You can see them, but you can't hear them at all.",
+  "place": "shot=silent_h"
+ },
+ {
+  "episode": "eng07",
+  "line": "nr7",
+  "role": "narrator",
+  "text": "[joy]Rumi rubbed out one small word on the notice, and wrote a better one.",
+  "place": "shot=fix_notice"
+ },
+ {
+  "episode": "eng07",
+  "line": "nr8",
+  "role": "narrator",
+  "text": "[surprised]But across the platform, somebody's eyes went very wide.",
+  "place": "before=a4"
+ },
+ {
+  "episode": "eng07",
+  "line": "nr9",
+  "role": "narrator",
+  "text": "[smug]And the notice? Well. Somebody was hungry.",
+  "place": "shot=eat_notice"
+ },
+ {
+  "episode": "eng07",
+  "line": "nr10",
+  "role": "narrator",
+  "text": "[kind]When you are not sure, say the words out loud, softly, just to yourself. Your ears are cleverer than you think.",
+  "place": "before=r10"
+ }
+]

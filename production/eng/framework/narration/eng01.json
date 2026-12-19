@@ -1,0 +1,79 @@
+[
+ {
+  "episode": "eng01",
+  "line": "nr1",
+  "role": "narrator",
+  "text": "[kind]Once upon a sleepy morning, at a tiny hill station called Shabdpur Junction, the nine fifteen train was late. Again.",
+  "place": "shot=open"
+ },
+ {
+  "episode": "eng01",
+  "line": "nr2",
+  "role": "narrator",
+  "text": "[curious]And while nobody was looking, a small white goat called Chompu found her favourite breakfast. The station notice.",
+  "place": "shot=nibble"
+ },
+ {
+  "episode": "eng01",
+  "line": "m0",
+  "role": "myna",
+  "text": "[sarcastic]No full stops? On MY platform? [smug]Hmm. Somebody here is about to get a lesson.",
+  "place": "after=r1"
+ },
+ {
+  "episode": "eng01",
+  "line": "nr3",
+  "role": "narrator",
+  "text": "[kind]High on the clock tower lived someone who had read every book in the old Reading Room. And she could not bear a messy sentence.",
+  "place": "before=m1"
+ },
+ {
+  "episode": "eng01",
+  "line": "nr4",
+  "role": "narrator",
+  "text": "[thinking]Bittu's little toy train rolled onto the platform. And slowly, a sentence began to take shape.",
+  "place": "before=m5"
+ },
+ {
+  "episode": "eng01",
+  "line": "nr5",
+  "role": "narrator",
+  "text": "[kind]The words were in order now. But every train needs something big at the front, and something at the back.",
+  "place": "before=m10"
+ },
+ {
+  "episode": "eng01",
+  "line": "nr6",
+  "role": "narrator",
+  "text": "[joy]Rumi picked up the chalk, and gave every sentence back its engine and its guard's van.",
+  "place": "shot=fix_notice"
+ },
+ {
+  "episode": "eng01",
+  "line": "nr7",
+  "role": "narrator",
+  "text": "[excited]Toot toot! At last, the nine fifteen came puffing into the station. And Nanu had a surprise for Bittu.",
+  "place": "shot=train_in"
+ },
+ {
+  "episode": "eng01",
+  "line": "nr8",
+  "role": "narrator",
+  "text": "[smug]Now, when Bittu gets excited, his words run faster than any train. And Bittu was very, very excited.",
+  "place": "shot=nibble2"
+ },
+ {
+  "episode": "eng01",
+  "line": "nr9",
+  "role": "narrator",
+  "text": "[kind]Before the day was done, Myna Ma'am gave Rumi three little tickets. Three new words to keep.",
+  "place": "shot=ticket_words"
+ },
+ {
+  "episode": "eng01",
+  "line": "nr10",
+  "role": "narrator",
+  "text": "[kind]You know, every time you talk, you are building little trains of words. Shall we build one together, at home?",
+  "place": "before=r9"
+ }
+]

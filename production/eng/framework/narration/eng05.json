@@ -1,0 +1,79 @@
+[
+ {
+  "episode": "eng05",
+  "line": "nr1",
+  "role": "narrator",
+  "text": "[kind]Bittu had a biscuit, a big station cap, and a very loud voice. This morning, he used all three.",
+  "place": "shot=open"
+ },
+ {
+  "episode": "eng05",
+  "line": "m0",
+  "role": "myna",
+  "text": "[sarcastic]Bittu, Bittu, Bittu! [smug]My poor ears. Somebody please give that name a rest.",
+  "place": "after=n1"
+ },
+ {
+  "episode": "eng05",
+  "line": "nr2",
+  "role": "narrator",
+  "text": "[kind]On top of Flippy, Myna Ma'am covered her ears with her wings. Then she fluttered down to help.",
+  "place": "before=m1"
+ },
+ {
+  "episode": "eng05",
+  "line": "nr3",
+  "role": "narrator",
+  "text": "[curious]Have you ever seen a tired guard step off a train, and a fresh one hop on? Words can do that too.",
+  "place": "shot=relief_guard"
+ },
+ {
+  "episode": "eng05",
+  "line": "nr4",
+  "role": "narrator",
+  "text": "[excited]Flippy clattered, and seven little words lined up, ready to help.",
+  "place": "shot=pns_flippy"
+ },
+ {
+  "episode": "eng05",
+  "line": "nr5",
+  "role": "narrator",
+  "text": "[joy]Bittu picked up his notice, and crossed out all the extra Bittus. All except one.",
+  "place": "shot=rewrite"
+ },
+ {
+  "episode": "eng05",
+  "line": "nr6",
+  "role": "narrator",
+  "text": "[excited]Chug, chug! Here came the nine fifteen, puffing into the station.",
+  "place": "shot=train_in"
+ },
+ {
+  "episode": "eng05",
+  "line": "nr7",
+  "role": "narrator",
+  "text": "[smug]Bittu loved his new little words. Maybe he loved them a little too much.",
+  "place": "shot=card"
+ },
+ {
+  "episode": "eng05",
+  "line": "nr8",
+  "role": "narrator",
+  "text": "[thinking]Bittu took a breath. Name first. Then the little helper words.",
+  "place": "before=b14"
+ },
+ {
+  "episode": "eng05",
+  "line": "nr9",
+  "role": "narrator",
+  "text": "[kind]The train pulled away. Chompu stayed behind. And Myna Ma'am had three tickets ready.",
+  "place": "shot=ticket_words"
+ },
+ {
+  "episode": "eng05",
+  "line": "nr10",
+  "role": "narrator",
+  "text": "[kind]Your name is precious. Say it proudly, once. Then let I and me, he and she, take turns carrying it for you.",
+  "place": "before=r10"
+ }
+]

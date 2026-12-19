@@ -1,0 +1,61 @@
+{
+ "episode": "ep26",
+ "title": "Taking Another's Heart as Your Own",
+ "story_file": "framework/stories/ep26_heart.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[thinking]Everyone said the big brown dog was mean. But was he really? Tiger decided to find out.",
+   "words": 17
+  },
+  {
+   "reuse": "t1",
+   "role": "tiger",
+   "text": "He's a big, barking bully!"
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[small]Hidden on the wall, Tiger watched. And saw something that changed everything.",
+   "words": 12
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "w2",
+   "text": "[thinking]You'll never know from here. You have to look closer.",
+   "words": 10
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "n6",
+   "text": "[small]Why would a dog keep looking up the same road?",
+   "words": 10
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "w6b",
+   "text": "[small]A broken heart, standing guard. Poor Sheru.",
+   "words": 7
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "n13",
+   "text": "[wonder]Seven evenings of sitting close. And now, a friend.",
+   "words": 9
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "w7",
+   "text": "[sure]Before you decide someone is mean, little one, try to see the world through their eyes. You may find a sad heart, waiting for a friend.",
+   "words": 26
+  }
+ ]
+}

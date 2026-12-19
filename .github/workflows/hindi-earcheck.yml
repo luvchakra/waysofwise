@@ -1,0 +1,42 @@
+# Hindi ear-check (production/hindi/earcheck.py): speaks every Hindi word of a series in each voice that says it,
+# runs an English speech recogniser over it, and commits production/hindi/earcheck/<series>/ (report.md + clips)
+# back to the branch. Runs when production/hindi/earcheck/request.json changes on a claude/** branch; the series
+# checked are the keys of that file. Nothing is rendered or uploaded, and no secrets are used.
+name: Hindi ear-check
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['production/hindi/earcheck/request.json']
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency:
+  group: hindi-earcheck-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter libcairo2-dev pkg-config
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - id: series
+        run: echo "list=$(jq -r 'keys | map(select(startswith("_") | not)) | join(" ")' production/hindi/earcheck/request.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        with: {path: production/eng/framework/models, key: kokoro-model-files-v1.0}
+      - run: |
+          pip install -q kokoro-onnx edge-tts soundfile pycairo scipy pillow numpy praat-parselmouth faster-whisper
+          for s in ${{ steps.series.outputs.list }}; do
+            d=production/$s/framework
+            if [ -f $d/ci_setup.sh ]; then (cd $d && bash ci_setup.sh); else (cd $d && bash setup.sh); fi
+          done
+      - run: st=0; for s in ${{ steps.series.outputs.list }}; do python3 production/hindi/earcheck.py $s || st=1; done; exit $st
+      - if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          git add -f production/hindi/earcheck
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Hindi ear-check ($GITHUB_RUN_ID)"
+          for n in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done

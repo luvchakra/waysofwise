@@ -1,0 +1,54 @@
+{
+ "episode": "ep05",
+ "title": "Enough Is a Feast",
+ "story_file": "framework/stories/ep05_feast.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[excited]A golden dried fish, at the bottom of a glass jar. Tiger's paw went in. And then, it would not come out!",
+   "words": 22
+  },
+  {
+   "reuse": "t1",
+   "role": "tiger",
+   "text": "Whisker! The jar's got me!"
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]The only way out was the one thing Tiger did not want to do.",
+   "words": 14
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "n4",
+   "text": "[small]The tighter Tiger held, the more stuck the paw became.",
+   "words": 10
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "w3",
+   "text": "[thinking]Can you guess the answer? It is very hard, and very simple.",
+   "words": 12
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "n8",
+   "text": "[wonder]Do you see? An open paw has room for so much more.",
+   "words": 12
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "w6",
+   "text": "[sure]When you want something too tightly, little one, open your paw. Look around. You may already have plenty.",
+   "words": 18
+  }
+ ]
+}

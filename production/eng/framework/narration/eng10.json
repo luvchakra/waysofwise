@@ -1,0 +1,86 @@
+[
+ {
+  "episode": "eng10",
+  "line": "nr1",
+  "role": "narrator",
+  "text": "[kind]The sun was going down over Shabdpur Junction. The sky turned pink and gold. And Bittu had written his very first poem.",
+  "place": "shot=open"
+ },
+ {
+  "episode": "eng10",
+  "line": "m0",
+  "role": "myna",
+  "text": "[curious]A poem that sounds like a timetable? [smug]Not for long. Not on my platform.",
+  "place": "after=r1"
+ },
+ {
+  "episode": "eng10",
+  "line": "nr2",
+  "role": "narrator",
+  "text": "[kind]Myna Ma'am fluttered down as if it were the best day of her life. Poems were her favourite thing in the whole world.",
+  "place": "before=m1"
+ },
+ {
+  "episode": "eng10",
+  "line": "nr3",
+  "role": "narrator",
+  "text": "[curious]Close your eyes, and listen to the very end of each word. That is where the magic hides.",
+  "place": "shot=rhyme1"
+ },
+ {
+  "episode": "eng10",
+  "line": "nr4",
+  "role": "narrator",
+  "text": "[joy]Rumi rolled out a big sheet of chart paper. It was time to write a real poem, for the evening train.",
+  "place": "shot=chart_out"
+ },
+ {
+  "episode": "eng10",
+  "line": "nr5",
+  "role": "narrator",
+  "text": "[thinking]Can you hear it? Every train has a beat. Clackety-clack, clackety-clack. Poems have one too.",
+  "place": "shot=rhythm"
+ },
+ {
+  "episode": "eng10",
+  "line": "nr6",
+  "role": "narrator",
+  "text": "[joy]At last, the poem was finished. Rumi held it up, proud and happy.",
+  "place": "shot=finished"
+ },
+ {
+  "episode": "eng10",
+  "line": "nr7",
+  "role": "narrator",
+  "text": "[surprised]Then came a sound everyone at the station knew. Chomp. Chomp. Chomp.",
+  "place": "before=r7"
+ },
+ {
+  "episode": "eng10",
+  "line": "nr8",
+  "role": "narrator",
+  "text": "[kind]The whistle blew. The children took a deep breath, and began.",
+  "place": "before=p1"
+ },
+ {
+  "episode": "eng10",
+  "line": "nr9",
+  "role": "narrator",
+  "text": "[curious]As the last word floated away, a little cat stepped softly off the train.",
+  "place": "shot=whisker_steps"
+ },
+ {
+  "episode": "eng10",
+  "line": "nr10",
+  "role": "narrator",
+  "text": "[kind]You don't need a pen to make a poem. Just your voice, a beat, and someone you love to listen. Why not make one tonight?",
+  "place": "before=r8"
+ },
+ {
+  "episode": "eng10",
+  "line": "nr11",
+  "role": "narrator",
+  "text": "[kind]And so the last train of the season rolled away into the hills. Thank you for riding with us, little traveller. See you on the platform again.",
+  "place": "before=b13"
+ }
+]

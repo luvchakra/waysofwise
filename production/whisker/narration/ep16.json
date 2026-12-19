@@ -1,0 +1,54 @@
+{
+ "episode": "ep16",
+ "title": "Every Day, Something Is Dropped",
+ "story_file": "framework/stories/ep16_dropped.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[small]Have you ever held on to a mean thing someone said, and it kept going round and round in your head? Tiger did. For a whole week.",
+   "words": 27
+  },
+  {
+   "reuse": "t1",
+   "role": "tiger",
+   "text": "Leave him. He'll be fine."
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]But Whisker did something that made Tiger very, very cross.",
+   "words": 10
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "n3b",
+   "text": "[small]A striped rat. Tiger remembered every word.",
+   "words": 7
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "t3",
+   "text": "[thinking]Tiger's paws were walking home. But Tiger's mind was still with Kaalu.",
+   "words": 12
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "t5",
+   "text": "[thinking]Whisker's answer was so simple, Tiger nearly missed it.",
+   "words": 9
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "w4",
+   "text": "[sure]If an old hurt is sitting in your heart, little one, notice it. Then open your paws, and let it go. You'll feel so much lighter.",
+   "words": 26
+  }
+ ]
+}

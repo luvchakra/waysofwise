@@ -1,0 +1,79 @@
+[
+ {
+  "episode": "eng04",
+  "line": "nr1",
+  "role": "narrator",
+  "text": "[kind]Shabdpur Junction had a brand new poster. A green hill, two goats, and three fluffy sheep. And Bittu was very proud of it.",
+  "place": "shot=open"
+ },
+ {
+  "episode": "eng04",
+  "line": "m0",
+  "role": "myna",
+  "text": "[smug]Three sheeps? [curious]Oh dear. English has a few surprises for that boy.",
+  "place": "after=b2"
+ },
+ {
+  "episode": "eng04",
+  "line": "nr2",
+  "role": "narrator",
+  "text": "[kind]Up on Flippy, Myna Ma'am fluffed her feathers. She loved a sensible mistake. It meant someone was really trying.",
+  "place": "before=m1"
+ },
+ {
+  "episode": "eng04",
+  "line": "nr3",
+  "role": "narrator",
+  "text": "[thinking]One little thing, all by itself. Or lots of them, all together. Words change, depending on how many.",
+  "place": "shot=singular"
+ },
+ {
+  "episode": "eng04",
+  "line": "nr4",
+  "role": "narrator",
+  "text": "[curious]Adding an s was easy. But some words were not so easy to say.",
+  "place": "before=m5"
+ },
+ {
+  "episode": "eng04",
+  "line": "nr5",
+  "role": "narrator",
+  "text": "[kind]Rumi found a slip of paper in her word wallet. It held her very favourite kind of word.",
+  "place": "before=r5"
+ },
+ {
+  "episode": "eng04",
+  "line": "nr6",
+  "role": "narrator",
+  "text": "[smug]And then came the troublemakers. Words that don't follow any rule at all.",
+  "place": "shot=odd_ones"
+ },
+ {
+  "episode": "eng04",
+  "line": "nr7",
+  "role": "narrator",
+  "text": "[kind]The train was late, as usual. So Nanu gave the children a little job.",
+  "place": "before=n4"
+ },
+ {
+  "episode": "eng04",
+  "line": "nr8",
+  "role": "narrator",
+  "text": "[surprised]But somebody else was busy with the sheep too. Not counting them. Eating them.",
+  "place": "before=r10"
+ },
+ {
+  "episode": "eng04",
+  "line": "nr9",
+  "role": "narrator",
+  "text": "[joy]One very full goat. And three new tickets for the word wallet.",
+  "place": "shot=ticket_words"
+ },
+ {
+  "episode": "eng04",
+  "line": "nr10",
+  "role": "narrator",
+  "text": "[kind]If you ever say sheeps, or foots, don't worry. It means you are thinking. That is how every great talker begins.",
+  "place": "before=r12"
+ }
+]

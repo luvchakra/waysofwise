@@ -1,0 +1,79 @@
+[
+ {
+  "episode": "eng06",
+  "line": "nr1",
+  "role": "narrator",
+  "text": "[kind]At Shabdpur Junction, everybody was waiting. Waiting, and waiting, and waiting some more.",
+  "place": "shot=open"
+ },
+ {
+  "episode": "eng06",
+  "line": "m0",
+  "role": "myna",
+  "text": "[curious]Old. Tired. Tiny. [smug]Now those are words you can see. Somebody tell these children what they are.",
+  "place": "after=n1"
+ },
+ {
+  "episode": "eng06",
+  "line": "nr2",
+  "role": "narrator",
+  "text": "[kind]Myna Ma'am hopped to the very edge of Flippy. She had been waiting for this lesson all week.",
+  "place": "before=m1"
+ },
+ {
+  "episode": "eng06",
+  "line": "nr3",
+  "role": "narrator",
+  "text": "[curious]Flippy showed a train. Just a train. No colour, no size. Can you picture it? It's hard, isn't it?",
+  "place": "shot=a_train"
+ },
+ {
+  "episode": "eng06",
+  "line": "nr4",
+  "role": "narrator",
+  "text": "[joy]Everybody looked around the platform. And of course, there she was.",
+  "place": "shot=spy_chompu"
+ },
+ {
+  "episode": "eng06",
+  "line": "nr5",
+  "role": "narrator",
+  "text": "[excited]And then, at long last, the tiny, tired train came puffing into the station.",
+  "place": "shot=train_in"
+ },
+ {
+  "episode": "eng06",
+  "line": "nr6",
+  "role": "narrator",
+  "text": "[surprised]Two new travellers stepped down. A girl with a notebook, and a sleek black cat.",
+  "place": "shot=guests"
+ },
+ {
+  "episode": "eng06",
+  "line": "nr7",
+  "role": "narrator",
+  "text": "[kind]Soon the engine had rested, and it was time to climb aboard.",
+  "place": "shot=boarding"
+ },
+ {
+  "episode": "eng06",
+  "line": "nr8",
+  "role": "narrator",
+  "text": "[smug]But while everyone was busy talking about luck, Chompu found Tara's notebook.",
+  "place": "shot=nibble"
+ },
+ {
+  "episode": "eng06",
+  "line": "nr9",
+  "role": "narrator",
+  "text": "[kind]Off went the little train, slow and steady, towards the blue hills.",
+  "place": "shot=train_out"
+ },
+ {
+  "episode": "eng06",
+  "line": "nr10",
+  "role": "narrator",
+  "text": "[kind]Close your eyes, and think of someone you love. Which words would you use for them? Kind? Funny? Warm? Those are describing words too.",
+  "place": "before=r9"
+ }
+]

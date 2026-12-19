@@ -1,0 +1,61 @@
+{
+ "episode": "ep18",
+ "title": "Whoever Knows Enough Is Rich",
+ "story_file": "framework/stories/ep18_rich.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[thinking]Do you think a cat with a velvet cushion is richer than a cat with a cardboard box? Tiger thought so. Until one cold night.",
+   "words": 25
+  },
+  {
+   "reuse": "t1",
+   "role": "tiger",
+   "text": "Thief! Whisker, wake up! He's robbing you!"
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[small]A hungry stranger, and Tiger's breakfast. And Whisker just let it go.",
+   "words": 12
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "w2",
+   "text": "[thinking]He isn't, a little. Was that enough of a reason?",
+   "words": 10
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "t3",
+   "text": "[small]Tiger felt very poor indeed.",
+   "words": 5
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "w6",
+   "text": "[wonder]The whole sky, for free. Who needs a cushion?",
+   "words": 9
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "n14",
+   "text": "[wonder]Sharing a little had brought back a friend.",
+   "words": 8
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "w7",
+   "text": "[sure]Look around you, little one. The sky, a friend, a warm place to sleep. You are richer than you think.",
+   "words": 20
+  }
+ ]
+}

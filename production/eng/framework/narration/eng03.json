@@ -1,0 +1,79 @@
+[
+ {
+  "episode": "eng03",
+  "line": "nr1",
+  "role": "narrator",
+  "text": "[kind]It was a busy morning at Shabdpur Junction. Bittu stood tall on the platform. Today, he was sure, his announcement would be perfect.",
+  "place": "shot=open"
+ },
+ {
+  "episode": "eng03",
+  "line": "m0",
+  "role": "myna",
+  "text": "[smug]The train, the time, the place... [curious]and not one word about what it is doing. Hmm. I know what's missing.",
+  "place": "after=n1"
+ },
+ {
+  "episode": "eng03",
+  "line": "nr2",
+  "role": "narrator",
+  "text": "[kind]On top of Flippy the arrivals board, someone cleared her throat. Myna Ma'am had been listening all along.",
+  "place": "before=m1"
+ },
+ {
+  "episode": "eng03",
+  "line": "nr3",
+  "role": "narrator",
+  "text": "[curious]Flippy clattered, and a sentence appeared with a gap in the middle. The train... what?",
+  "place": "shot=gap"
+ },
+ {
+  "episode": "eng03",
+  "line": "nr4",
+  "role": "narrator",
+  "text": "[joy]So Rumi and Bittu ran, and hopped, and waved, all along the platform, laughing.",
+  "place": "shot=run"
+ },
+ {
+  "episode": "eng03",
+  "line": "nr5",
+  "role": "narrator",
+  "text": "[kind]And suddenly, Rumi could see verbs everywhere she looked.",
+  "place": "before=r5"
+ },
+ {
+  "episode": "eng03",
+  "line": "nr6",
+  "role": "narrator",
+  "text": "[curious]Then Myna Ma'am leaned in close. She had a secret to share.",
+  "place": "shot=secret"
+ },
+ {
+  "episode": "eng03",
+  "line": "nr7",
+  "role": "narrator",
+  "text": "[sure]Bittu took a deep breath, puffed out his chest, and tried his announcement one more time.",
+  "place": "before=b10"
+ },
+ {
+  "episode": "eng03",
+  "line": "nr8",
+  "role": "narrator",
+  "text": "[excited]Chug, chug, chug! The nine fifteen rolled in, right on... well, nearly on time.",
+  "place": "shot=train_in"
+ },
+ {
+  "episode": "eng03",
+  "line": "nr9",
+  "role": "narrator",
+  "text": "[surprised]But where was the green flag? Somebody small and woolly was chewing on it.",
+  "place": "shot=flag_gone"
+ },
+ {
+  "episode": "eng03",
+  "line": "nr10",
+  "role": "narrator",
+  "text": "[kind]You do so many verbs every day. You wake, you stretch, you giggle, you hug. Tonight, before you sleep, count how many you did.",
+  "place": "before=r9"
+ }
+]

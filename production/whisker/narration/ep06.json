@@ -1,0 +1,61 @@
+{
+ "episode": "ep06",
+ "title": "The Journey Begins Beneath Your Paws",
+ "story_file": "framework/stories/ep06_paws.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[wonder]High above the alley stood an old water tank. And every morning, Tiger looked up, and said, one day.",
+   "words": 19
+  },
+  {
+   "reuse": "t1",
+   "role": "tiger",
+   "text": "One day, I'll climb it. One day soon."
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]But one day never seemed to come. Until Whisker asked a very small question.",
+   "words": 14
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "t2",
+   "text": "[small]Feelings come and go, like clouds. Tiger was waiting for a cloud.",
+   "words": 12
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "w3",
+   "text": "[sure]Not the whole climb. Just the first step. Could you do just one?",
+   "words": 13
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "t6",
+   "text": "[small]Tiger's legs were shaking. Have yours ever shaken like that?",
+   "words": 10
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "n8",
+   "text": "[wonder]All of that, from one small step, and then another.",
+   "words": 10
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "t8",
+   "text": "[sure]Is there something big you dream of, little one? Find the first small step. It is waiting, right at your feet.",
+   "words": 21
+  }
+ ]
+}

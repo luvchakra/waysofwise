@@ -1,6 +1,7 @@
 """Voice casting + TTS with caching. Kokoro-onnx, post-processed with ffmpeg rubberband."""
 import os, re, hashlib, json, subprocess, tempfile
 import numpy as np, soundfile as sf
+from . import hindi
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODELS = os.path.join(ROOT, 'models')
@@ -115,6 +116,7 @@ def _edge_raw(text, v, mood):
     r, p = r + v.get('rate', 0), p + v.get('hz', 0)
     with tempfile.NamedTemporaryFile(suffix='.mp3', delete=False) as tf:
         mp3 = tf.name
+    text = hindi.edge_text(text, v['voice'])   # Hindi words: the shared lexicon's respelling for this voice
     c = edge_tts.Communicate(text, v['voice'], rate=f'{r + EDGE_PACE:+d}%', pitch=f'{p:+d}Hz', volume=f'{vol:+d}%')
     for n in range(4):
         try:
@@ -138,7 +140,11 @@ def _phrase(text, v, mood):
     shifted = v['formant'] == 'shifted' and abs(pitch - 1) > 1e-3
     spd = v['speed'] * PACE * ms / (pitch if shifted else 1.0)
     k = kokoro()
-    a, sr = k.create(text, voice=_style(k, v['voice']), speed=min(max(spd, 0.5), 2.0), lang='en-us')
+    spd = min(max(spd, 0.5), 2.0)
+    if hindi.has_hindi(text):   # Hindi words keep their Hindi sounds (production/hindi/lexicon.json)
+        a, sr = k.create(hindi.phonemes(text, k.tokenizer, v.get('accent'), v['voice']), voice=_style(k, v['voice']), speed=spd, is_phonemes=True)
+    else:
+        a, sr = k.create(text, voice=_style(k, v['voice']), speed=spd, lang='en-us')
     with tempfile.NamedTemporaryFile(suffix='.wav', delete=False) as tf:
         raw = tf.name
     with tempfile.NamedTemporaryFile(suffix='.wav', delete=False) as tf:
@@ -202,7 +208,10 @@ def synth(text, vkey, out_path=None):
     v = VOICES[vkey]
     if v.get('engine') == 'edge':
         text = auto_moods(text)
-    h = hashlib.sha1(json.dumps([text, v, PACE, RB, CLEAN, LEVEL, MOODS] + ([EDGE_MOODS, EDGE_PACE] if v.get('engine') == 'edge' else []), sort_keys=True).encode()).hexdigest()[:16]
+    # Lines with Hindi words also key on those words' lexicon entries; other lines keep their old key (and sound).
+    hw = sorted(set(w for a, b, w, x in hindi.hindi_spans(text) if x))
+    hk = [[w, hindi.LEX['words'].get(w), hindi.WORDS.get(w), 'hi1'] for w in hw]
+    h = hashlib.sha1(json.dumps([text, v, PACE, RB, CLEAN, LEVEL, MOODS] + ([EDGE_MOODS, EDGE_PACE] if v.get('engine') == 'edge' else []) + ([hk] if hk else []), sort_keys=True).encode()).hexdigest()[:16]
     os.makedirs(CACHE, exist_ok=True)
     path = os.path.join(CACHE, f'{vkey}_{h}.wav')
     if not os.path.exists(path):

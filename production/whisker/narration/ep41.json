@@ -1,0 +1,61 @@
+{
+ "episode": "ep41",
+ "title": "The Softest Thing in the World",
+ "story_file": "framework/stories/ep41_softest.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[small]Little Mithu was hiding under a crate, too scared to come out. And everyone tried to help, in all the wrong ways.",
+   "words": 22
+  },
+  {
+   "reuse": "t1",
+   "role": "tiger",
+   "text": "Come out! It's finished! Come on!"
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]Pushing didn't work. Shouting didn't work. But Whisker knew the softest trick of all.",
+   "words": 14
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "n4",
+   "text": "[small]Ouch. Mithu was so frightened, she scratched.",
+   "words": 7
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "n8",
+   "text": "[small]The louder they got, the further Mithu hid.",
+   "words": 8
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "n11",
+   "text": "[wonder]Listen. Purr. Purr. Purr.",
+   "words": 4
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "n15",
+   "text": "[wonder]Gentle won. It almost always does.",
+   "words": 6
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "n17",
+   "text": "[sure]When someone you love is scared, little one, don't push. Just be near, and be warm. They'll come to you.",
+   "words": 20
+  }
+ ]
+}

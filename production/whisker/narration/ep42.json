@@ -1,0 +1,61 @@
+{
+ "episode": "ep42",
+ "title": "Bent, and So Whole",
+ "story_file": "framework/stories/ep42_bent.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[small]Tiger's tail had a bend in it. And some cats laughed. Have you ever been teased about something you can't change?",
+   "words": 21
+  },
+  {
+   "reuse": "k1",
+   "role": "kesar",
+   "text": "Ha! Kinky-tail!"
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]Tiger tried everything to make it straight. Then, one dark night, that crooked tail became a light.",
+   "words": 17
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "n5d",
+   "text": "[small]Nothing worked. Poor Tiger.",
+   "words": 4
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "w2b",
+   "text": "[thinking]Hating takes a lot of work. Does it ever help?",
+   "words": 10
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "g2",
+   "text": "[wonder]The kink-tail! The very thing Tiger hated, helped her find her kitten.",
+   "words": 12
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "t3",
+   "text": "[thinking]The tail was the same. Only Tiger's heart had changed.",
+   "words": 10
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "w4",
+   "text": "[sure]If there's something about you that you can't change, little one, be kind to it. It's part of you. And you are lovely.",
+   "words": 23
+  }
+ ]
+}

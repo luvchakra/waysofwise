@@ -1,0 +1,68 @@
+{
+ "episode": "ep39",
+ "title": "Yield, and Remain Whole",
+ "story_file": "framework/stories/ep39_yield.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[upset]A wall just one brick wide. Tiger at one end. Bruno at the other. And neither would move!",
+   "words": 18
+  },
+  {
+   "reuse": "b1",
+   "role": "bruno",
+   "text": "Move."
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]They stared, and stared. And while they stared, somebody else got breakfast.",
+   "words": 12
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "t1",
+   "text": "[thinking]Who would step aside first?",
+   "words": 5
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "n5b",
+   "text": "[small]All that time, just staring.",
+   "words": 5
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "w6",
+   "text": "[wonder]Hmm. Who did win?",
+   "words": 4
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "w10",
+   "text": "[thinking]Where are you really going? That's a good question to ask.",
+   "words": 11
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "n12",
+   "text": "[wonder]Tiger got to the market first. Without one swipe.",
+   "words": 9
+  },
+  {
+   "id": "sn6",
+   "role": "narrator",
+   "after": "w13",
+   "text": "[sure]Stepping aside isn't losing, little one. It's choosing the path that gets you where you want to go.",
+   "words": 18
+  }
+ ]
+}

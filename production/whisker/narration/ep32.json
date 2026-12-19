@@ -1,0 +1,61 @@
+{
+ "episode": "ep32",
+ "title": "With Little, You Find It",
+ "story_file": "framework/stories/ep32_little.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[excited]Kesar knew a hundred ways to escape from a dog! Tiger wanted to learn them all.",
+   "words": 16
+  },
+  {
+   "reuse": "k2",
+   "role": "kesar",
+   "text": "The Double-Back. The Dustbin Feint. The Play-Dead. The Seventeen-Step Zigzag!"
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]Then a real dog came running. And a hundred tricks were no help at all.",
+   "words": 15
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "n3",
+   "text": "[small]So many tricks. Tiger's head felt very full.",
+   "words": 8
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "w2",
+   "text": "[thinking]Just one? Tiger was not impressed. Not yet.",
+   "words": 8
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "n6",
+   "text": "[small]Too many choices can freeze your paws. Has that ever happened to you?",
+   "words": 13
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "n10",
+   "text": "[wonder]One simple trick had saved them both.",
+   "words": 7
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "w5",
+   "text": "[sure]You don't need to know everything, little one. Learn a few good things, really well. They'll be there when you need them.",
+   "words": 22
+  }
+ ]
+}

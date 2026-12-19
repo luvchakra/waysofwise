@@ -1,0 +1,68 @@
+{
+ "episode": "ep01",
+ "title": "Waiting for the Mud to Settle",
+ "story_file": "framework/stories/ep01_mud.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[wonder]Have you ever been so cross that your whiskers tingled, and your tummy felt hot? Tiger had. This very evening.",
+   "words": 20
+  },
+  {
+   "reuse": "t1",
+   "role": "tiger",
+   "text": "[upset]Whisker! Bruno took my fish head! [whine]The one the auntie threw down for me!"
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]Tiger wanted to fight. But Whisker was about to give the strangest advice a cat has ever heard.",
+   "words": 18
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "n2",
+   "text": "[small]He looked asleep. He was not.",
+   "words": 6
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "t3",
+   "text": "[thinking]Whisker did not tell Tiger to calm down. He just nodded at a puddle.",
+   "words": 14
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "t5",
+   "text": "[sure]The harder Tiger splashed, the muddier the water got. Do you know that feeling?",
+   "words": 14
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "t6",
+   "text": "[wonder]There, in the clear water, was a small striped face. Calm at last.",
+   "words": 13
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "t8",
+   "text": "[sure]You see? With a quiet mind, the answer was there all along.",
+   "words": 12
+  },
+  {
+   "id": "sn6",
+   "role": "narrator",
+   "after": "w8",
+   "text": "[small]So next time you feel hot and fizzy inside, little one, sit for a while. And let your mud settle.",
+   "words": 20
+  }
+ ]
+}

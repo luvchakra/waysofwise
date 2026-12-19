@@ -1,0 +1,13 @@
+[
+ {"id": "nr1", "role": "narrator", "text": "[kind]Once upon a time, at the end of a busy lane, there was a Sunday haat. Bananas, bangles, balloons, and best of all, Kulfi Bhaiya's cart with its little brass bell. And today, Monty had a plan. And a toy car.", "before": "m1", "shot": "open"},
+ {"id": "nr2", "role": "narrator", "text": "[worried]Monty looked all around the haat. Surely somebody here wanted a shiny red car?", "before": "m3", "shot": "gopal"},
+ {"id": "c0", "role": "chavanni", "text": "[smug]Swap, swap, swap... [sarcastic]Hmm. Somebody in this family needs a lesson from a very old coin.", "after": "m4", "shot": "ira"},
+ {"id": "nr3", "role": "narrator", "text": "[curious]That evening, up on the shelf, Nani's old clay gullak began to rattle. Ting. Ting. Ting. Something inside it wanted to come out.", "shot": "rattle"},
+ {"id": "nr4", "role": "narrator", "text": "[kind]Chavanni gave a little spin, and the whole room turned into a village from long, long ago. No shops. No coins. Only people, and the things they had.", "before": "c4", "shot": "barter"},
+ {"id": "nr5", "role": "narrator", "text": "[kind]Have you ever wanted to swap something, and the other person just said no? Long ago, that happened to people every single day.", "before": "c8", "shot": "history"},
+ {"id": "nr6", "role": "narrator", "text": "[excited]The very next Sunday, Monty marched straight back to the haat. This time he had real money. Well... he thought he did.", "before": "m10", "shot": "realmoney"},
+ {"id": "nr7", "role": "narrator", "text": "[kind]Monty's face fell, and Chavanni went very quiet. It's a strange feeling, isn't it, when something you love doesn't count any more?", "before": "c11", "shot": "agree"},
+ {"id": "nr8", "role": "narrator", "text": "[kind]Just then, Mumma came by with her shopping bag. She didn't swap a thing. She simply held out a note, Kulfi Bhaiya nodded, and ting! One mango kulfi.", "shot": "mumma"},
+ {"id": "nr9", "role": "narrator", "text": "[joy]And that night, Chavanni went back into the gullak. Not money any more, but the wisest shiny button on the whole shelf.", "after": "m14", "shot": "bestyes"},
+ {"id": "nr10", "role": "narrator", "text": "[kind]You know, money is a little bit like a promise. It only works because all of us agree to keep it. So the next time you hold a coin, remember: it isn't just metal. It's everybody saying yes, together.", "before": "c14", "shot": "end"}
+]

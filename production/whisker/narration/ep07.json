@@ -1,0 +1,54 @@
+{
+ "episode": "ep07",
+ "title": "Who Can Say What Is Good?",
+ "story_file": "framework/stories/ep07_gate.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[excited]Marigolds, tiny lights, and a big wedding feast. Tiger waited a whole week for it. And then, the gate was locked.",
+   "words": 21
+  },
+  {
+   "reuse": "t2",
+   "role": "tiger",
+   "text": "A whole week I waited. And I got nothing! It's the worst night of my whole life."
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]Tiger was sure it was the worst night ever. But Whisker only said one small word.",
+   "words": 16
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "t1",
+   "text": "[excited]Tiger could already smell it. Biryani, and sweets, and maybe a whole chicken.",
+   "words": 13
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "w2",
+   "text": "[small]Maybe. Just maybe. Tiger did not like that word one bit.",
+   "words": 11
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "m3",
+   "text": "[wonder]Now the locked gate did not look so bad after all.",
+   "words": 11
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "w6",
+   "text": "[sure]So when something goes wrong, little one, don't decide too fast. Say maybe. And wait to see how the story ends.",
+   "words": 21
+  }
+ ]
+}

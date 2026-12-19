@@ -1,0 +1,61 @@
+{
+ "episode": "ep08",
+ "title": "To Love Deeply Is to Be Brave",
+ "story_file": "framework/stories/ep08_love.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[small]Have you ever loved something so much, you wanted to keep it forever? Tiger found a tiny sparrow chick.",
+   "words": 19
+  },
+  {
+   "reuse": "t1",
+   "role": "tiger",
+   "text": "I'm going to keep him. His name is Chhotu. He's mine now."
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]But one day, the little bird would want to fly. And Tiger would have to choose.",
+   "words": 16
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "w1",
+   "text": "[thinking]Is he? Whisker's question floated in the air, like a feather.",
+   "words": 11
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "n7b",
+   "text": "[small]Can you guess how Tiger felt?",
+   "words": 6
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "w4",
+   "text": "[sure]A closed paw cannot hold anyone. Only an open one can.",
+   "words": 11
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "n12",
+   "text": "[wonder]He came back. Not because he had to. Because he wanted to.",
+   "words": 12
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "w6",
+   "text": "[sure]When you love someone, little one, hold them gently, with an open paw. Love likes to come home.",
+   "words": 18
+  }
+ ]
+}

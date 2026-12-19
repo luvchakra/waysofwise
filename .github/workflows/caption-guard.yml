@@ -1,7 +1,8 @@
 # Fails a pull request when a burned-in caption would leave the safe text area (production/safe-zones.json):
 # more than 2 lines, a font below the minimum, or a box reaching the bottom band where Reels/Shorts and our own web
 # player (season.html) draw the episode title; and when the player's title, top bar or buttons reach the caption
-# area. See production/CAPTIONS.md, production/tools/caption_guard.py and production/tools/player_guard.js.
+# area; and when a new episode puts a character outside the safe zones or in front of a prop its lines talk about
+# (scene_check.py; episodes in scene_baseline.json were made before that check and only report). See production/CAPTIONS.md, production/tools/caption_guard.py and production/tools/player_guard.js.
 name: Caption guard
 on:
   pull_request:
@@ -14,7 +15,7 @@ permissions: {contents: read}
 jobs:
   guard:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with: {lfs: false}
@@ -25,8 +26,12 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq fonts-inter libcairo2-dev pkg-config >/dev/null
           fc-list | grep -q 'Inter' || { echo "::error::Inter font missing: caption sizes would be measured wrong"; exit 1; }
           pip install -q pycairo numpy pillow scipy soundfile
+      - name: Every published episode says when it went live (for the New episode badge)
+        run: node production/tools/added_guard.js
       - name: Every caption of every story stays in the safe zone
         run: python3 production/tools/caption_guard.py
+      - name: Characters and key props stay in the safe zones, unblocked (timings guessed, no voices)
+        run: python3 production/tools/scene_check.py --estimate all
       - uses: actions/setup-node@v4
         with: {node-version: '20'}
       - name: The player's title, top bar and buttons stay clear of the caption area
