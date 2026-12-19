@@ -1,0 +1,1946 @@
+[
+ {
+  "episode": "sci03",
+  "line": "g1",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[excited] Look, Didi! The magnet sticks to the fridge. Let's stick one on Dabba!",
+  "file": "production/sci/framework/eleven/mp3/gappu_7f24d98f8e0af00a.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "d1",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "[surprised] Clunk. Magnet on the floor. I am not a fridge.",
+  "file": "production/sci/framework/eleven/mp3/dabba_433032198774d4ed.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "g2",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[curious] But why not? He's shiny! His head is a steel tiffin!",
+  "file": "production/sci/framework/eleven/mp3/gappu_8cce551d7ea098e9.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "m1",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[curious] Question number three. Why does a magnet stick to some things, and not to others?",
+  "file": "production/sci/framework/eleven/mp3/mili_78111290ea70d576.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "c1",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[happy] Arre wah, magnets! I stick to walls too, you know. No magnet. Just very clever toes.",
+  "file": "production/sci/framework/eleven/mp3/chipku_13cf0228d366af20.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "c2",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] Chalo, magnet hunt! Take the big magnet from Dabba's toolbox, and try everything on the counter.",
+  "file": "production/sci/framework/eleven/mp3/chipku_d48c799a40b6223c.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "d2",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Ding. Magnet test. Begin.",
+  "file": "production/sci/framework/eleven/mp3/dabba_b86be6d82fde03a3.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "g3",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[excited] Safety pin!",
+  "file": "production/sci/framework/eleven/mp3/gappu_68855c643a273b23.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "d3",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Sticks.",
+  "file": "production/sci/framework/eleven/mp3/dabba_660c2d9b7edb0459.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "g4",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "Eraser!",
+  "file": "production/sci/framework/eleven/mp3/gappu_ecf1e7f602711484.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "d4",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "No stick.",
+  "file": "production/sci/framework/eleven/mp3/dabba_30320c7692aa5647.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "g5",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "Paper clip. And Aai's key!",
+  "file": "production/sci/framework/eleven/mp3/gappu_e11453f51620d3a1.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "d5",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Clip: sticks. Key: no stick.",
+  "file": "production/sci/framework/eleven/mp3/dabba_5445d8d54904ee9d.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "g6",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[shocked] But the key is metal!",
+  "file": "production/sci/framework/eleven/mp3/gappu_ccc281f0f7bfe309.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "c3",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[smugly] Metal, yes. Iron, no. Magnets pull iron, and a few metals like nickel and cobalt. Brass keys, aluminium foil, most steel spoons? Not interested.",
+  "file": "production/sci/framework/eleven/mp3/chipku_da0f01feaeccca15.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "m2",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[thoughtful] And Dabba's head is a steel tiffin, the kind magnets ignore. So he's magnet-proof!",
+  "file": "production/sci/framework/eleven/mp3/mili_74f488926b4cf802.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "d6",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "[proudly] Magnet-proof. Adding it to my skills.",
+  "file": "production/sci/framework/eleven/mp3/dabba_b32261cf0abace54.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "c4",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] Now the fun part. Every magnet has two ends, where it pulls the strongest. The poles. A north pole, and a south pole.",
+  "file": "production/sci/framework/eleven/mp3/chipku_ff9eca0553c5c5c4.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "m3",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[curious] What happens if I bring two magnets close?",
+  "file": "production/sci/framework/eleven/mp3/mili_ebf29fe3274bbe72.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "g7",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[surprised] It's running away! The magnet is scared!",
+  "file": "production/sci/framework/eleven/mp3/gappu_742b6ba24079ee9e.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "c5",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] Same poles push each other away. North and north. South and south. Opposite poles pull together.",
+  "file": "production/sci/framework/eleven/mp3/chipku_ac7aef6d7fc4ca66.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "d7",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Fact loaded. Opposites attract. Same ones run away. Like Gappu at bath time.",
+  "file": "production/sci/framework/eleven/mp3/dabba_90949b5835662f5f.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "g8",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[upset] Hey!",
+  "file": "production/sci/framework/eleven/mp3/gappu_fb7cff7411134ffd.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "c6",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "Now hang one magnet from a thread, and let it turn all by itself.",
+  "file": "production/sci/framework/eleven/mp3/chipku_fa131278aafe9a56.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "m4",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[surprised] It stopped. Pointing at the window. I'll spin it again. [in awe] Same way. Every time!",
+  "file": "production/sci/framework/eleven/mp3/mili_bb51d8bff8549283.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "d8",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Direction check. North to south. Every time.",
+  "file": "production/sci/framework/eleven/mp3/dabba_ef5684309d80221d.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "c7",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[in awe] The Earth itself behaves like a giant magnet. Sailors used this for hundreds of years to find their way across the sea. A compass.",
+  "file": "production/sci/framework/eleven/mp3/chipku_6de4a04cc40b7885.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "g9",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[in awe] So a magnet is a map that can't talk.",
+  "file": "production/sci/framework/eleven/mp3/gappu_d887f5b99780a027.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "c8",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[warmly] Better than some maps that can.",
+  "file": "production/sci/framework/eleven/mp3/chipku_d16a7b6fded182b0.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "d9",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Wonder Words! Magnetic: pulled by a magnet, like iron. Poles: the two ends, where a magnet is strongest. Compass: a magnet that shows north and south.",
+  "file": "production/sci/framework/eleven/mp3/dabba_28ae25d93e40ef31.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "m5",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[excited] Try it at home! With a grown-up, rub a needle on a magnet many times, always in one direction. Float it on a leaf in a bowl of water. Which way does it turn?",
+  "file": "production/sci/framework/eleven/mp3/mili_b2b6fbf676fc5ada.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "a1",
+  "role": "aai",
+  "voice_id": "mQJ1qmU7GLkqK1RNbM4L",
+  "text": "[warmly] And keep the magnets far away from my phone.",
+  "file": "production/sci/framework/eleven/mp3/aai_b62278d665627d85.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "c9",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] Magnets pull iron, not everything shiny. [warmly] Stay curious. This was The Ways of Science.",
+  "file": "production/sci/framework/eleven/mp3/chipku_0d3bc9977f9fe603.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "g1",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[proudly] I've grown! I'm sure I'm taller than last Diwali.",
+  "file": "production/sci/framework/eleven/mp3/gappu_6a44f49be182eebf.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "m1",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[smugly] Prove it.",
+  "file": "production/sci/framework/eleven/mp3/mili_75d149fc15c13938.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "g2",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[confidently] Easy. One, two, three, four, five handspans! I'm five Gappu-spans tall!",
+  "file": "production/sci/framework/eleven/mp3/gappu_7a7c4439aab6326b.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "m2",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "Let me check. One, two, three... [surprised] not even four Mili-spans.",
+  "file": "production/sci/framework/eleven/mp3/mili_d2e6547d2935d849.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "g3",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[upset] You made me shorter!",
+  "file": "production/sci/framework/eleven/mp3/gappu_0f4a54864bfb74f8.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "m3",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[curious] Question number four. Why did we get two different answers, for the same Gappu?",
+  "file": "production/sci/framework/eleven/mp3/mili_35f6c3c47cff3c4c.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "c1",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[happy] Arre! Measurement drama! My favourite. [confidently] Your hands are different sizes. Mili's span is bigger, so she needs fewer of them.",
+  "file": "production/sci/framework/eleven/mp3/chipku_cfab50354fcacc61.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "c2",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "Long ago in India, people measured with their bodies. An angul was a finger's width. A vitasti, a handspan. A hasta, from the elbow to the fingertip.",
+  "file": "production/sci/framework/eleven/mp3/chipku_8cafacc836caff06.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "d1",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Fact loaded. Problem: every body is different. A hasta in one village was not a hasta in the next.",
+  "file": "production/sci/framework/eleven/mp3/dabba_c949012e9981f531.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "m4",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[thoughtful] So when people sold cloth or land, they must have argued.",
+  "file": "production/sci/framework/eleven/mp3/mili_eefe7481a5b8c594.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "c3",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[sarcastic] Oh, plenty of arguing. [confidently] So the world agreed on one standard unit of length. The metre.",
+  "file": "production/sci/framework/eleven/mp3/chipku_44fdc50e32877640.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "d2",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "One metre is one hundred centimetres. One centimetre is ten millimetres. The same in Pune, in Delhi, and on the Moon.",
+  "file": "production/sci/framework/eleven/mp3/dabba_b0f25b58fa18a3c7.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "m5",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[excited] Aai's measuring tape!",
+  "file": "production/sci/framework/eleven/mp3/mili_e6e299145276d227.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "g4",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[worried] Careful! Start from my feet.",
+  "file": "production/sci/framework/eleven/mp3/gappu_573beb4b28f2dfea.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "c4",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] Rule one: start from the zero mark. Rule two: look straight at the mark, not from the side.",
+  "file": "production/sci/framework/eleven/mp3/chipku_aea217c5f4c085c1.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "m6",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[thoughtful] From the side, the line seems to jump. Okay, straight on... [happy] one hundred and twelve centimetres!",
+  "file": "production/sci/framework/eleven/mp3/mili_5228426846839af0.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "d3",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Recorded. Gappu: one hundred and twelve centimetres. Last Diwali: one hundred and six.",
+  "file": "production/sci/framework/eleven/mp3/dabba_91fceff7eb52b587.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "g5",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[happy] I grew! Six whole centimetres! Told you!",
+  "file": "production/sci/framework/eleven/mp3/gappu_91c2fb754f0833a7.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "g6",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[smugly] Now measure Chipku. Ha! He's all wiggly.",
+  "file": "production/sci/framework/eleven/mp3/gappu_7f81d1c7bdd3aaa9.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "c5",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[surprised] Excuse me?",
+  "file": "production/sci/framework/eleven/mp3/chipku_6b9665605c83d424.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "m7",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[thoughtful] A straight ruler won't work on a curvy tail...",
+  "file": "production/sci/framework/eleven/mp3/mili_05a5fde8c7cf500b.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "c6",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] Use a thread. Lay it along the curve. Mark the end. Then pull it straight, and measure the thread.",
+  "file": "production/sci/framework/eleven/mp3/chipku_0212b6e6f347776c.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "m8",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[happy] Chipku is... eleven centimetres long. Tail included.",
+  "file": "production/sci/framework/eleven/mp3/mili_9eff0835dae3350c.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "c7",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[proudly] Six of those are tail. Very stylish.",
+  "file": "production/sci/framework/eleven/mp3/chipku_9735eb2b75d16080.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "d4",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Wonder Words! Measurement: comparing something with a standard unit. Metre: the standard unit of length. Centimetre: one hundredth of a metre.",
+  "file": "production/sci/framework/eleven/mp3/dabba_37bc03ca1fc49aa5.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "m9",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[excited] Try it at home! Measure curvy things with a thread: a bangle, a leaf, the edge of a roti. And mark your height every month in your Why Diary!",
+  "file": "production/sci/framework/eleven/mp3/mili_618eda5fc19559ed.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "a1",
+  "role": "aai",
+  "voice_id": "mQJ1qmU7GLkqK1RNbM4L",
+  "text": "[warmly] On a paper stuck to the wall, please. Not on the wall.",
+  "file": "production/sci/framework/eleven/mp3/aai_c8eb31c2c74ded18.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "c8",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] Measure with units everyone shares. [warmly] Stay curious. This was The Ways of Science.",
+  "file": "production/sci/framework/eleven/mp3/chipku_5894ca24ad615742.mp3"
+ },
+ {
+  "episode": "sci05",
+  "line": "g1",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[excited] A puddle! Dabba, my boat is ready. Paper boat race!",
+  "file": "production/sci/framework/eleven/mp3/gappu_7098e036fe093756.mp3"
+ },
+ {
+  "episode": "sci05",
+  "line": "d1",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "[worried] Warning. I am cardboard. I will cheer from far away.",
+  "file": "production/sci/framework/eleven/mp3/dabba_e11915958c535cb6.mp3"
+ },
+ {
+  "episode": "sci05",
+  "line": "g2",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[shocked] Didi! The puddle is gone! Somebody stole it!",
+  "file": "production/sci/framework/eleven/mp3/gappu_2326dc10221e0d32.mp3"
+ },
+ {
+  "episode": "sci05",
+  "line": "m1",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[curious] Question number five. Why did the puddle disappear? Where did all the water go?",
+  "file": "production/sci/framework/eleven/mp3/mili_56d3777bcea90f3d.mp3"
+ },
+ {
+  "episode": "sci05",
+  "line": "g3",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[confidently] Chipku drank it.",
+  "file": "production/sci/framework/eleven/mp3/gappu_f5bcc0bf6acbd3c7.mp3"
+ },
+ {
+  "episode": "sci05",
+  "line": "c1",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[sarcastic] A whole puddle? I'm eleven centimetres, beta. [confidently] No. The sun did it.",
+  "file": "production/sci/framework/eleven/mp3/chipku_56bf41b7a3a0d86d.mp3"
+ },
+ {
+  "episode": "sci05",
+  "line": "c2",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "The sun warmed the water. Tiny bits of it escaped into the air, as a gas you can't see. Water vapour.",
+  "file": "production/sci/framework/eleven/mp3/chipku_d70d620890b7bf19.mp3"
+ },
+ {
+  "episode": "sci05",
+  "line": "d2",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Fact loaded. Liquid water turning into vapour is called evaporation.",
+  "file": "production/sci/framework/eleven/mp3/dabba_24ee0e4d31806d9a.mp3"
+ },
+ {
+  "episode": "sci05",
+  "line": "m2",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[thoughtful] Like wet clothes drying on the line!",
+  "file": "production/sci/framework/eleven/mp3/mili_1408331a549c9632.mp3"
+ },
+ {
+  "episode": "sci05",
+  "line": "c3",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] Exactly. And they dry faster when it's sunny, when it's windy, and when they're spread out wide.",
+  "file": "production/sci/framework/eleven/mp3/chipku_26b21fed97eceb79.mp3"
+ },
+ {
+  "episode": "sci05",
+  "line": "g4",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[curious] Can water go back the other way?",
+  "file": "production/sci/framework/eleven/mp3/gappu_e3285082163ae492.mp3"
+ },
+ {
+  "episode": "sci05",
+  "line": "c4",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[smugly] Let's ask Aai's nimbu paani. Straight from the fridge.",
+  "file": "production/sci/framework/eleven/mp3/chipku_6c8aa2c520446507.mp3"
+ },
+ {
+  "episode": "sci05",
+  "line": "g5",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[shocked] The glass is leaking! It's crying!",
+  "file": "production/sci/framework/eleven/mp3/gappu_21ef4df40377c276.mp3"
+ },
+ {
+  "episode": "sci05",
+  "line": "m3",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[curious] But water can't get out through glass...",
+  "file": "production/sci/framework/eleven/mp3/mili_52cfdd88b296eb73.mp3"
+ },
+ {
+  "episode": "sci05",
+  "line": "d3",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Fact loaded. Water vapour in the air touches the cold glass, cools down, and turns back into tiny drops. This is condensation.",
+  "file": "production/sci/framework/eleven/mp3/dabba_0353ec11faa08f1c.mp3"
+ },
+ {
+  "episode": "sci05",
+  "line": "c5",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] The water on the outside came from the air. Not from the glass.",
+  "file": "production/sci/framework/eleven/mp3/chipku_1441e537011044fd.mp3"
+ },
+ {
+  "episode": "sci05",
+  "line": "g6",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[in awe] There's water in the air? I'm breathing water?",
+  "file": "production/sci/framework/eleven/mp3/gappu_84442743545cc5f6.mp3"
+ },
+ {
+  "episode": "sci05",
+  "line": "c6",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[warmly] A little bit. Invisible water.",
+  "file": "production/sci/framework/eleven/mp3/chipku_af1d3031a9db66dd.mp3"
+ },
+ {
+  "episode": "sci05",
+  "line": "m4",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[excited] And ice is water too. Solid water!",
+  "file": "production/sci/framework/eleven/mp3/mili_7e6cabd6c2a9b2b5.mp3"
+ },
+ {
+  "episode": "sci05",
+  "line": "d4",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Three forms. Solid ice keeps its shape. Liquid water takes the shape of the cup. Vapour, a gas, spreads everywhere.",
+  "file": "production/sci/framework/eleven/mp3/dabba_ddbdbe06c99259fc.mp3"
+ },
+ {
+  "episode": "sci05",
+  "line": "g7",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[curious] So where does the puddle water go? Into the sky forever?",
+  "file": "production/sci/framework/eleven/mp3/gappu_904e21462387337f.mp3"
+ },
+ {
+  "episode": "sci05",
+  "line": "c7",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[in awe] Look up. High in the sky it's cold. The vapour cools into tiny drops. Millions of them together make...",
+  "file": "production/sci/framework/eleven/mp3/chipku_85ec897ba8156e09.mp3"
+ },
+ {
+  "episode": "sci05",
+  "line": "g8",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[happy] A cloud!",
+  "file": "production/sci/framework/eleven/mp3/gappu_018833a3fbb43718.mp3"
+ },
+ {
+  "episode": "sci05",
+  "line": "c8",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] And when the drops get big and heavy, they fall down as rain. Into puddles. For your boat.",
+  "file": "production/sci/framework/eleven/mp3/chipku_9d34fd30cd2efdea.mp3"
+ },
+ {
+  "episode": "sci05",
+  "line": "m5",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[in awe] So it goes round and round. The puddle came from a cloud, and it's going back to one.",
+  "file": "production/sci/framework/eleven/mp3/mili_cc642ce87300b81d.mp3"
+ },
+ {
+  "episode": "sci05",
+  "line": "d5",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Fact loaded. This is the water cycle. The water you drink may once have been in a dinosaur's puddle.",
+  "file": "production/sci/framework/eleven/mp3/dabba_a3a5c6112cfe4ead.mp3"
+ },
+ {
+  "episode": "sci05",
+  "line": "g9",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[disgusted] Chhee!",
+  "file": "production/sci/framework/eleven/mp3/gappu_a285a4b05faaabc8.mp3"
+ },
+ {
+  "episode": "sci05",
+  "line": "d6",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Wonder Words! Evaporation: liquid water becoming vapour. Condensation: vapour becoming liquid water. Water cycle: water going from the Earth to the sky and back.",
+  "file": "production/sci/framework/eleven/mp3/dabba_8560d51faa1b90b2.mp3"
+ },
+ {
+  "episode": "sci05",
+  "line": "m6",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[excited] Try it at home! Wet two hankies. Fold one up, and spread the other one flat, in the same sunny spot. Which dries first? Write your guess, then check, in your Why Diary!",
+  "file": "production/sci/framework/eleven/mp3/mili_2c0d6b7e563642f2.mp3"
+ },
+ {
+  "episode": "sci05",
+  "line": "a1",
+  "role": "aai",
+  "voice_id": "mQJ1qmU7GLkqK1RNbM4L",
+  "text": "[warmly] And then put them both in the wash.",
+  "file": "production/sci/framework/eleven/mp3/aai_c49c9cf1a01e9288.mp3"
+ },
+ {
+  "episode": "sci05",
+  "line": "c9",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] Water never disappears. It just changes form. [warmly] Stay curious. This was The Ways of Science.",
+  "file": "production/sci/framework/eleven/mp3/chipku_e75c6854d7c89290.mp3"
+ },
+ {
+  "episode": "sci06",
+  "line": "g1",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[shocked] Aai! The bath water is freezing!",
+  "file": "production/sci/framework/eleven/mp3/gappu_12a59da672992ec0.mp3"
+ },
+ {
+  "episode": "sci06",
+  "line": "m1",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[surprised] It's not, Gappu! I just felt it. It's warm.",
+  "file": "production/sci/framework/eleven/mp3/mili_0f56efc91a7dc825.mp3"
+ },
+ {
+  "episode": "sci06",
+  "line": "g2",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[upset] It's freezing! My hand says so!",
+  "file": "production/sci/framework/eleven/mp3/gappu_6279cb27554ce300.mp3"
+ },
+ {
+  "episode": "sci06",
+  "line": "a1",
+  "role": "aai",
+  "voice_id": "mQJ1qmU7GLkqK1RNbM4L",
+  "text": "[warmly] Gappu... were you playing with the ice tray again?",
+  "file": "production/sci/framework/eleven/mp3/aai_7238f2a0e093ddf5.mp3"
+ },
+ {
+  "episode": "sci06",
+  "line": "m2",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[curious] Question number six. Why does the same water feel cold to Gappu, and warm to me?",
+  "file": "production/sci/framework/eleven/mp3/mili_d84a954ade5d2b2d.mp3"
+ },
+ {
+  "episode": "sci06",
+  "line": "c1",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[happy] Arre! The great bath water fight. Let's settle it like scientists. Three bowls, please.",
+  "file": "production/sci/framework/eleven/mp3/chipku_399be1fcc9bacf2f.mp3"
+ },
+ {
+  "episode": "sci06",
+  "line": "c2",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] One bowl of warm water. Warm, not hot. One of tap water. One with ice. Gappu: one hand in warm, one hand in ice water. Count to thirty.",
+  "file": "production/sci/framework/eleven/mp3/chipku_5660f4929405c3d7.mp3"
+ },
+ {
+  "episode": "sci06",
+  "line": "g3",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[nervous] One... two... my hand is turning into kulfi...",
+  "file": "production/sci/framework/eleven/mp3/gappu_e90766849c44c0dd.mp3"
+ },
+ {
+  "episode": "sci06",
+  "line": "c3",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "Now put both hands in the middle bowl. Together.",
+  "file": "production/sci/framework/eleven/mp3/chipku_f1a16b3d8d1b28b9.mp3"
+ },
+ {
+  "episode": "sci06",
+  "line": "g4",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[shocked] Whoa! This hand says hot! This hand says cold! It's the same water!",
+  "file": "production/sci/framework/eleven/mp3/gappu_0f53e70169d918c7.mp3"
+ },
+ {
+  "episode": "sci06",
+  "line": "d1",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Fact loaded. Skin feels change, not the real temperature. Skin can be fooled.",
+  "file": "production/sci/framework/eleven/mp3/dabba_534eff25e71380b3.mp3"
+ },
+ {
+  "episode": "sci06",
+  "line": "m3",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[thoughtful] So to really know how hot something is, we need something that can't be fooled.",
+  "file": "production/sci/framework/eleven/mp3/mili_b4dc6130e0feef12.mp3"
+ },
+ {
+  "episode": "sci06",
+  "line": "d2",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "A thermometer. It measures temperature in degrees Celsius.",
+  "file": "production/sci/framework/eleven/mp3/dabba_d6457734cdad138b.mp3"
+ },
+ {
+  "episode": "sci06",
+  "line": "c4",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] Pure water freezes at zero degrees Celsius. And it boils at one hundred.",
+  "file": "production/sci/framework/eleven/mp3/chipku_bdd1735d1c05d42c.mp3"
+ },
+ {
+  "episode": "sci06",
+  "line": "a2",
+  "role": "aai",
+  "voice_id": "mQJ1qmU7GLkqK1RNbM4L",
+  "text": "[warmly] And this thermometer is for people. Open your mouth, Gappu.",
+  "file": "production/sci/framework/eleven/mp3/aai_1384be59404015a1.mp3"
+ },
+ {
+  "episode": "sci06",
+  "line": "d3",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Reading: thirty-seven degrees. Gappu is normal.",
+  "file": "production/sci/framework/eleven/mp3/dabba_b485905069819cda.mp3"
+ },
+ {
+  "episode": "sci06",
+  "line": "g5",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[proudly] I'm normal!",
+  "file": "production/sci/framework/eleven/mp3/gappu_5d45fc575756245d.mp3"
+ },
+ {
+  "episode": "sci06",
+  "line": "m4",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[smugly] First time ever.",
+  "file": "production/sci/framework/eleven/mp3/mili_a65b6c51b4eedad0.mp3"
+ },
+ {
+  "episode": "sci06",
+  "line": "a3",
+  "role": "aai",
+  "voice_id": "mQJ1qmU7GLkqK1RNbM4L",
+  "text": "[warmly] Mili. [confidently] Remember: this one is only for checking a person's temperature. For hot water, we use a lab thermometer.",
+  "file": "production/sci/framework/eleven/mp3/aai_bb7c981525234cc2.mp3"
+ },
+ {
+  "episode": "sci06",
+  "line": "g6",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[curious] Chipku, what's your temperature?",
+  "file": "production/sci/framework/eleven/mp3/gappu_ae261dd984535665.mp3"
+ },
+ {
+  "episode": "sci06",
+  "line": "c5",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[sarcastic] Depends on the weather, beta.",
+  "file": "production/sci/framework/eleven/mp3/chipku_69f24ca7c04f17a8.mp3"
+ },
+ {
+  "episode": "sci06",
+  "line": "m5",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[surprised] What? Ours stays about the same, even in winter!",
+  "file": "production/sci/framework/eleven/mp3/mili_2251980d0ce70486.mp3"
+ },
+ {
+  "episode": "sci06",
+  "line": "c6",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] Your body makes its own heat. Mine doesn't. When the room is cold, I'm cold. So I sit near the tube light, and I warm up.",
+  "file": "production/sci/framework/eleven/mp3/chipku_21a561ed4cd23021.mp3"
+ },
+ {
+  "episode": "sci06",
+  "line": "d4",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Fact loaded. Lizards, snakes and fish take their warmth from around them. That is why Chipku loves the tube light.",
+  "file": "production/sci/framework/eleven/mp3/dabba_c37c277ce4810a74.mp3"
+ },
+ {
+  "episode": "sci06",
+  "line": "c7",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[proudly] My personal sun.",
+  "file": "production/sci/framework/eleven/mp3/chipku_984ba5bbe94cc47e.mp3"
+ },
+ {
+  "episode": "sci06",
+  "line": "g7",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[curious] And in winter?",
+  "file": "production/sci/framework/eleven/mp3/gappu_ffc82fe1c862abb0.mp3"
+ },
+ {
+  "episode": "sci06",
+  "line": "c8",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[disappointed] In winter I hide in a warm crack, and move very, very slowly. Don't judge.",
+  "file": "production/sci/framework/eleven/mp3/chipku_95839fe9619edd90.mp3"
+ },
+ {
+  "episode": "sci06",
+  "line": "d5",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Wonder Words! Temperature: how hot or cold something is. Thermometer: the tool that measures it. Degree Celsius: the unit we use, written with a small circle and a C.",
+  "file": "production/sci/framework/eleven/mp3/dabba_22483380c383810a.mp3"
+ },
+ {
+  "episode": "sci06",
+  "line": "m6",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[excited] Try it at home! Do the three-bowl test with a grown-up. Warm water, never hot. Then write in your Why Diary which hand got fooled!",
+  "file": "production/sci/framework/eleven/mp3/mili_408c9ba6884048bb.mp3"
+ },
+ {
+  "episode": "sci06",
+  "line": "a4",
+  "role": "aai",
+  "voice_id": "mQJ1qmU7GLkqK1RNbM4L",
+  "text": "[warmly] And then, Gappu: bath.",
+  "file": "production/sci/framework/eleven/mp3/aai_69841e49d44bb9fe.mp3"
+ },
+ {
+  "episode": "sci06",
+  "line": "g8",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[upset] Noooo!",
+  "file": "production/sci/framework/eleven/mp3/gappu_ceec6cac487214a9.mp3"
+ },
+ {
+  "episode": "sci06",
+  "line": "c9",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] Your skin can be fooled. A thermometer can't. [warmly] Stay curious. This was The Ways of Science.",
+  "file": "production/sci/framework/eleven/mp3/chipku_a09c2c2afcf92d73.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "g1",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[shocked] Ow! Aai! The dal bit me!",
+  "file": "production/sci/framework/eleven/mp3/gappu_5dcb180961cada0f.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "a1",
+  "role": "aai",
+  "voice_id": "mQJ1qmU7GLkqK1RNbM4L",
+  "text": "[worried] Oh no, a little kankar. I must have missed one when I cleaned the dal.",
+  "file": "production/sci/framework/eleven/mp3/aai_9ff173255b877f14.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "m1",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[curious] Question number seven. Why do we have to clean dal? And how do you get tiny stones out of a big pile?",
+  "file": "production/sci/framework/eleven/mp3/mili_ead3ad1c4c0640b2.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "c1",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[happy] Arre! Separation! Kitchens are the best science labs. And every grandmother is a scientist.",
+  "file": "production/sci/framework/eleven/mp3/chipku_8b1d6350220b22de.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "c2",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] First trick: look for what's different. The stone is darker, and a different shape. So you pick it out by hand.",
+  "file": "production/sci/framework/eleven/mp3/chipku_f42d5489e7840d4c.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "d1",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Fact loaded. Handpicking. Good for big, easy-to-see things.",
+  "file": "production/sci/framework/eleven/mp3/dabba_392e35c923c1c9eb.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "g2",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[proudly] Got one! Got two! I'm a kankar hunter!",
+  "file": "production/sci/framework/eleven/mp3/gappu_e49310c7090ebd5c.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "c3",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "Second trick: size. Aai, show them the chhalni.",
+  "file": "production/sci/framework/eleven/mp3/chipku_9de20214a8155da1.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "a2",
+  "role": "aai",
+  "voice_id": "mQJ1qmU7GLkqK1RNbM4L",
+  "text": "[warmly] The fine atta falls through the little holes. The bigger bits of bran stay on top.",
+  "file": "production/sci/framework/eleven/mp3/aai_7881f7b2772858cd.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "d2",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Sieving. It separates small pieces from big ones.",
+  "file": "production/sci/framework/eleven/mp3/dabba_559b90ad7a1f0b0c.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "c4",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "Third trick: weight. For that, we need the wind.",
+  "file": "production/sci/framework/eleven/mp3/chipku_d61726f7d4decfb5.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "a3",
+  "role": "aai",
+  "voice_id": "mQJ1qmU7GLkqK1RNbM4L",
+  "text": "[warmly] Come up to the terrace. I'll show you how Nani cleaned rice.",
+  "file": "production/sci/framework/eleven/mp3/aai_b250c76c20593cc6.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "m2",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[surprised] The light husk blows away with the wind, and the heavy grains fall straight down!",
+  "file": "production/sci/framework/eleven/mp3/mili_ef56cb6560c9e4b8.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "d3",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Winnowing. The wind carries away the lighter part.",
+  "file": "production/sci/framework/eleven/mp3/dabba_a6fb12152b612539.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "g3",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[curious] What if the dirt is in water? Like puddle water?",
+  "file": "production/sci/framework/eleven/mp3/gappu_b2ed61a317abd4c7.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "c5",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[smugly] Fill a glass with muddy water, and leave it alone. Patience, beta.",
+  "file": "production/sci/framework/eleven/mp3/chipku_aa5140491eca26c2.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "g4",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[in awe] The mud went down to the bottom!",
+  "file": "production/sci/framework/eleven/mp3/gappu_cfc8e6dbf2bb0554.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "d4",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Sedimentation: the heavy bits settle down. Then pour the clearer water off the top, slowly. Decantation.",
+  "file": "production/sci/framework/eleven/mp3/dabba_978f24bf4081c670.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "c6",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "And for chai, Aai uses one more trick.",
+  "file": "production/sci/framework/eleven/mp3/chipku_c28d834ca6e14d30.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "m3",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[happy] The strainer! The tea leaves stay behind, and the chai goes into the cup.",
+  "file": "production/sci/framework/eleven/mp3/mili_4fcce8e221b4eebe.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "d5",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Filtration. A filter lets the liquid through, and stops the solid bits.",
+  "file": "production/sci/framework/eleven/mp3/dabba_48f3610cc51f12ae.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "g5",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[smugly] Okay, Chipku. Take the salt out of this salty water. Ha! You can't. It disappeared.",
+  "file": "production/sci/framework/eleven/mp3/gappu_ebe8418d0c9b751a.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "c7",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] It didn't disappear. It dissolved. Pour it in a plate, and leave it in the sun.",
+  "file": "production/sci/framework/eleven/mp3/chipku_e7b5c1b2fcd592cc.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "g6",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[shocked] Salt! The salt came back!",
+  "file": "production/sci/framework/eleven/mp3/gappu_c5efed393e45db42.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "m4",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[thoughtful] The water evaporated into the air, and the salt couldn't go with it.",
+  "file": "production/sci/framework/eleven/mp3/mili_8f755a6bbd337507.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "d6",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Fact loaded. This is how salt is made from sea water, in the big salt pans of Gujarat.",
+  "file": "production/sci/framework/eleven/mp3/dabba_34f0bef0614c490e.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "g7",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[curious] Can I separate the laddoo from the plate?",
+  "file": "production/sci/framework/eleven/mp3/gappu_118145d133365d5a.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "c8",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[sarcastic] That's called eating.",
+  "file": "production/sci/framework/eleven/mp3/chipku_5d217216d8bbde09.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "d7",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Wonder Words! Mixture: two or more things mixed together. Filtration: passing a liquid through a filter to stop the solids. Evaporation: drying away the water to leave the solid behind.",
+  "file": "production/sci/framework/eleven/mp3/dabba_083beb3152d1708b.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "m5",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[excited] Try it at home! Stir a spoon of soil into a glass of water. Leave it for an hour. Draw it before and after in your Why Diary!",
+  "file": "production/sci/framework/eleven/mp3/mili_8f0321a88ffbf115.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "a4",
+  "role": "aai",
+  "voice_id": "mQJ1qmU7GLkqK1RNbM4L",
+  "text": "[warmly] But don't drink it, even when it looks clear. Settled water is not clean enough to drink.",
+  "file": "production/sci/framework/eleven/mp3/aai_096c632749e16280.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "c9",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] Mixtures can be separated. Just find what's different. [warmly] Stay curious. This was The Ways of Science.",
+  "file": "production/sci/framework/eleven/mp3/chipku_9691416c645564ec.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "m1",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[worried] The rain's coming! Dabba, quick, go inside!",
+  "file": "production/sci/framework/eleven/mp3/mili_d83892d58aae3b53.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "d1",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "[nervous] Too late. One drop. Two drops. My corner is going soft. Soggy alert!",
+  "file": "production/sci/framework/eleven/mp3/dabba_68402b2efa68f223.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "g1",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[worried] Aai! Dabba is melting!",
+  "file": "production/sci/framework/eleven/mp3/gappu_d797c93d445690bb.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "a1",
+  "role": "aai",
+  "voice_id": "mQJ1qmU7GLkqK1RNbM4L",
+  "text": "[warmly] Cardboard doesn't melt, Gappu. It soaks up water and goes soft. Dry him with a towel.",
+  "file": "production/sci/framework/eleven/mp3/aai_97044cd545f626d7.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "m2",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[curious] Question number eight. Why is cardboard so bad in the rain? And what should Dabba's raincoat be made of?",
+  "file": "production/sci/framework/eleven/mp3/mili_9c86c7786c35f8be.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "c1",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[happy] Arre! A fashion show AND a science test! Bring everything you've got.",
+  "file": "production/sci/framework/eleven/mp3/chipku_16e69dd087a5eb41.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "c2",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] Test one. Put a few drops of water on each one. Which ones drink it up?",
+  "file": "production/sci/framework/eleven/mp3/chipku_d895f19877d7554f.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "g2",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[surprised] The newspaper drank it! The cloth drank it too!",
+  "file": "production/sci/framework/eleven/mp3/gappu_e6bce77a81d286d3.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "m3",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[happy] But on the plastic and the foil, the water just sits there in little balls.",
+  "file": "production/sci/framework/eleven/mp3/mili_0d1f58a5f6cd7170.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "d2",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Fact loaded. Newspaper and cloth absorb water. Plastic and foil do not. They are waterproof.",
+  "file": "production/sci/framework/eleven/mp3/dabba_9aa07fc554026364.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "d3",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "[worried] Second requirement. I must be able to see out.",
+  "file": "production/sci/framework/eleven/mp3/dabba_ce9322b1f486dda0.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "c3",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "Test two. Put the light behind each one.",
+  "file": "production/sci/framework/eleven/mp3/chipku_6d54a1dfa3b4580a.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "m4",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[thoughtful] The light comes clearly through the plastic. The foil blocks it completely.",
+  "file": "production/sci/framework/eleven/mp3/mili_cbe6fffd37703b56.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "c4",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] Plastic sheet: transparent. You can see through it. Foil: opaque. No light gets through. And butter paper is in between. Translucent.",
+  "file": "production/sci/framework/eleven/mp3/chipku_f39695fda89c3b0b.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "g3",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[excited] So the plastic! It's waterproof AND see-through!",
+  "file": "production/sci/framework/eleven/mp3/gappu_c5a3e8bf49ee871b.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "d4",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "[happy] Ding! Plastic sheet selected.",
+  "file": "production/sci/framework/eleven/mp3/dabba_a7af7bb64b162bb7.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "m5",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[proudly] Ta-da! Dabba's first raincoat.",
+  "file": "production/sci/framework/eleven/mp3/mili_c10d8da060c1bd2e.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "d5",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "I look like a samosa in a packet. I love it.",
+  "file": "production/sci/framework/eleven/mp3/dabba_0724fd68774dbc0d.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "g4",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[curious] Then why didn't we make all of Dabba out of plastic?",
+  "file": "production/sci/framework/eleven/mp3/gappu_816189ac9a74c556.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "c5",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[smugly] Good question. Mili, why did you choose cardboard?",
+  "file": "production/sci/framework/eleven/mp3/chipku_6de7c695b756b198.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "m6",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[thoughtful] Because... it was free, it's light, it's easy to cut, and I could draw on it.",
+  "file": "production/sci/framework/eleven/mp3/mili_c6500b7a8a30622d.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "c6",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] Exactly. Every material is good at something. A steel tawa for heat. Glass windows for light. Cotton clothes for summer. Cardboard for robots.",
+  "file": "production/sci/framework/eleven/mp3/chipku_ad4b65ba9aa90015.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "d6",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "[proudly] Cardboard: good at robots.",
+  "file": "production/sci/framework/eleven/mp3/dabba_e7bd63c4c6ca44c4.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "a2",
+  "role": "aai",
+  "voice_id": "mQJ1qmU7GLkqK1RNbM4L",
+  "text": "[warmly] And plastic is good at raincoats, but bad for our rivers. So we keep this sheet and use it again and again.",
+  "file": "production/sci/framework/eleven/mp3/aai_42f3abcee9694f81.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "d7",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Wonder Words! Material: what a thing is made of. Transparent: you can see clearly through it. Waterproof: it doesn't let water soak in or pass through.",
+  "file": "production/sci/framework/eleven/mp3/dabba_a0bea1269085e249.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "m7",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[excited] Try it at home! Collect five things: a leaf, paper, a plastic bag, a cloth and a steel spoon. Test each one with water drops, and with light. Make a table in your Why Diary!",
+  "file": "production/sci/framework/eleven/mp3/mili_45fe13389c2a960a.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "g5",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[happy] And then go splash in the rain!",
+  "file": "production/sci/framework/eleven/mp3/gappu_b5e48ae5d872a409.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "c7",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] Choose the material that fits the job. [warmly] Stay curious. This was The Ways of Science.",
+  "file": "production/sci/framework/eleven/mp3/chipku_d2583a69db46cbb9.mp3"
+ },
+ {
+  "episode": "sci09",
+  "line": "m1",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[excited] Society garden survey! Gappu, Dabba, we're making a list of every plant in Gulmohar Society.",
+  "file": "production/sci/framework/eleven/mp3/mili_2a9631cb5ed12bb2.mp3"
+ },
+ {
+  "episode": "sci09",
+  "line": "g1",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[disappointed] But there are hundreds. And they're all just... green.",
+  "file": "production/sci/framework/eleven/mp3/gappu_0864e2778a1d1685.mp3"
+ },
+ {
+  "episode": "sci09",
+  "line": "d1",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Scanning. Green. Green. Green. Red flower. Green.",
+  "file": "production/sci/framework/eleven/mp3/dabba_537de921b1c7e5c1.mp3"
+ },
+ {
+  "episode": "sci09",
+  "line": "m2",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[curious] Question number nine. Why do scientists sort plants into groups? And how do they do it?",
+  "file": "production/sci/framework/eleven/mp3/mili_58e2d6b3ca95caa4.mp3"
+ },
+ {
+  "episode": "sci09",
+  "line": "c1",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[happy] Arre! I live on this gulmohar tree every summer. My holiday home! Let me give you the tour.",
+  "file": "production/sci/framework/eleven/mp3/chipku_3030cf8d126e6f5f.mp3"
+ },
+ {
+  "episode": "sci09",
+  "line": "c2",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] First, look at the stem. A small plant with a soft, green stem, like this dhaniya or the grass? A herb.",
+  "file": "production/sci/framework/eleven/mp3/chipku_5efd185cf5a510a5.mp3"
+ },
+ {
+  "episode": "sci09",
+  "line": "c3",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "A bushy plant with lots of hard, woody branches starting near the ground, like this gudhal? A shrub.",
+  "file": "production/sci/framework/eleven/mp3/chipku_0f058aaa4830fbca.mp3"
+ },
+ {
+  "episode": "sci09",
+  "line": "c4",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[proudly] And one thick, woody trunk, with branches high up? A tree. Like my holiday home.",
+  "file": "production/sci/framework/eleven/mp3/chipku_8f7c165b48e191d3.mp3"
+ },
+ {
+  "episode": "sci09",
+  "line": "d2",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Fact loaded. Herb. Shrub. Tree. Sorted by the stem.",
+  "file": "production/sci/framework/eleven/mp3/dabba_fa609117eeb67425.mp3"
+ },
+ {
+  "episode": "sci09",
+  "line": "g2",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[proudly] Easy! I'm a herb. Small and soft.",
+  "file": "production/sci/framework/eleven/mp3/gappu_65693ce8900b833a.mp3"
+ },
+ {
+  "episode": "sci09",
+  "line": "m3",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[smugly] You're a shrub. Look at your bushy hair.",
+  "file": "production/sci/framework/eleven/mp3/mili_7c23836c7fc49080.mp3"
+ },
+ {
+  "episode": "sci09",
+  "line": "c5",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "Now look closer, at a leaf. Hold a gudhal leaf up to the sun.",
+  "file": "production/sci/framework/eleven/mp3/chipku_8f026e72696cfdc1.mp3"
+ },
+ {
+  "episode": "sci09",
+  "line": "m4",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[in awe] The veins make a net! Like a map of tiny roads.",
+  "file": "production/sci/framework/eleven/mp3/mili_50aeef022eb2a35d.mp3"
+ },
+ {
+  "episode": "sci09",
+  "line": "c6",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] A net of veins. That's called reticulate venation. Now look at a blade of grass.",
+  "file": "production/sci/framework/eleven/mp3/chipku_e27ea28ac627b6ab.mp3"
+ },
+ {
+  "episode": "sci09",
+  "line": "g3",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[surprised] These veins go straight! Side by side, like railway tracks!",
+  "file": "production/sci/framework/eleven/mp3/gappu_a7e33126c794bcd5.mp3"
+ },
+ {
+  "episode": "sci09",
+  "line": "d3",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Parallel venation. The veins run side by side.",
+  "file": "production/sci/framework/eleven/mp3/dabba_3ee53b777ab76217.mp3"
+ },
+ {
+  "episode": "sci09",
+  "line": "c7",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[smugly] Now, a magic trick. Without digging, I'll tell you what the roots look like.",
+  "file": "production/sci/framework/eleven/mp3/chipku_f59dcb7488a84b09.mp3"
+ },
+ {
+  "episode": "sci09",
+  "line": "c8",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] Net veins? One big main root going deep, with small ones coming out of it. A taproot. Parallel veins? A bunch of thin roots, all about the same. Fibrous roots.",
+  "file": "production/sci/framework/eleven/mp3/chipku_084d4823a80760ea.mp3"
+ },
+ {
+  "episode": "sci09",
+  "line": "g4",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[confidently] I don't believe you. Let's check!",
+  "file": "production/sci/framework/eleven/mp3/gappu_b7223849b5daf4f9.mp3"
+ },
+ {
+  "episode": "sci09",
+  "line": "m5",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[surprised] Look at the grass! A bushy beard of roots!",
+  "file": "production/sci/framework/eleven/mp3/mili_42d7667a875aed6c.mp3"
+ },
+ {
+  "episode": "sci09",
+  "line": "g5",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[shocked] And the dhaniya has one long, carrot-y root! He's right!",
+  "file": "production/sci/framework/eleven/mp3/gappu_825ab86ff455777f.mp3"
+ },
+ {
+  "episode": "sci09",
+  "line": "d4",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Fact loaded. The leaf gives a clue about the root. Scientists love clues.",
+  "file": "production/sci/framework/eleven/mp3/dabba_433c4007cd286785.mp3"
+ },
+ {
+  "episode": "sci09",
+  "line": "m6",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[thoughtful] So that's why scientists put plants in groups. Once you know the group, you already know a lot about the plant.",
+  "file": "production/sci/framework/eleven/mp3/mili_76f895ce61da2b02.mp3"
+ },
+ {
+  "episode": "sci09",
+  "line": "c9",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[warmly] It's like knowing someone's family. Meet one cousin, and you can guess a lot about the rest.",
+  "file": "production/sci/framework/eleven/mp3/chipku_9e35379669af1d5e.mp3"
+ },
+ {
+  "episode": "sci09",
+  "line": "d5",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Wonder Words! Herb, shrub, tree: plants grouped by their stems. Venation: the pattern of veins on a leaf. Taproot: one main root. Fibrous roots: many thin roots, all alike.",
+  "file": "production/sci/framework/eleven/mp3/dabba_5175e0c6b302ba39.mp3"
+ },
+ {
+  "episode": "sci09",
+  "line": "m7",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[excited] Try it at home! Collect five leaves. Put each one under paper and rub a crayon on top. Net veins or parallel? Guess the root, and stick them in your Why Diary!",
+  "file": "production/sci/framework/eleven/mp3/mili_522e298e7b8564f3.mp3"
+ },
+ {
+  "episode": "sci09",
+  "line": "a1",
+  "role": "aai",
+  "voice_id": "mQJ1qmU7GLkqK1RNbM4L",
+  "text": "[warmly] Pick up fallen leaves, please. Let the plants keep theirs.",
+  "file": "production/sci/framework/eleven/mp3/aai_f476f9fb8e57b4dc.mp3"
+ },
+ {
+  "episode": "sci09",
+  "line": "c10",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] Look at the leaf, and you can guess the root. [warmly] Stay curious. This was The Ways of Science.",
+  "file": "production/sci/framework/eleven/mp3/chipku_8cc55a079c3113b9.mp3"
+ },
+ {
+  "episode": "sci10",
+  "line": "d1",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "[nervous] Power cut! Switching to torch mode.",
+  "file": "production/sci/framework/eleven/mp3/dabba_d1bf8021632d6341.mp3"
+ },
+ {
+  "episode": "sci10",
+  "line": "a1",
+  "role": "aai",
+  "voice_id": "mQJ1qmU7GLkqK1RNbM4L",
+  "text": "[warmly] Let's all go up to the terrace till the light comes back. It's cooler up there.",
+  "file": "production/sci/framework/eleven/mp3/aai_f06cc5df50123400.mp3"
+ },
+ {
+  "episode": "sci10",
+  "line": "g1",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[in awe] Didi, look! The Moon! It followed our car all the way from the market yesterday. Every time we turned, it was still there!",
+  "file": "production/sci/framework/eleven/mp3/gappu_0e185e9f44be8514.mp3"
+ },
+ {
+  "episode": "sci10",
+  "line": "m1",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[curious] Question number ten. The last question of the season! Why does the Moon follow us?",
+  "file": "production/sci/framework/eleven/mp3/mili_c002357a3e575a0c.mp3"
+ },
+ {
+  "episode": "sci10",
+  "line": "c1",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[happy] Arre! Power cut, terrace, Moon. Perfect for science. Gappu, look at the water tank. Now look at the Moon. And walk.",
+  "file": "production/sci/framework/eleven/mp3/chipku_018024308b9086b2.mp3"
+ },
+ {
+  "episode": "sci10",
+  "line": "g2",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[surprised] The tank slid behind me. But the Moon stayed in the same place!",
+  "file": "production/sci/framework/eleven/mp3/gappu_8db1c1e8a691246e.mp3"
+ },
+ {
+  "episode": "sci10",
+  "line": "c2",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] Things close to you seem to slide past. Things very, very far away seem to stay still. The Moon is about three lakh eighty-four thousand kilometres away.",
+  "file": "production/sci/framework/eleven/mp3/chipku_3e8137d363a3c26a.mp3"
+ },
+ {
+  "episode": "sci10",
+  "line": "d2",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Fact loaded. Driving to the Moon at car speed would take about half a year. No toilet breaks.",
+  "file": "production/sci/framework/eleven/mp3/dabba_b0bae8cd7587e1fb.mp3"
+ },
+ {
+  "episode": "sci10",
+  "line": "g3",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[disappointed] So it isn't following me.",
+  "file": "production/sci/framework/eleven/mp3/gappu_bc65639bdd6f6940.mp3"
+ },
+ {
+  "episode": "sci10",
+  "line": "c3",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[warmly] It's just too far away to get left behind.",
+  "file": "production/sci/framework/eleven/mp3/chipku_c66a7ae86b721c29.mp3"
+ },
+ {
+  "episode": "sci10",
+  "line": "m2",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[thoughtful] And why does it look like a squashed roti tonight? Last week it was a thin banana!",
+  "file": "production/sci/framework/eleven/mp3/mili_ecf98f934c5e4654.mp3"
+ },
+ {
+  "episode": "sci10",
+  "line": "c4",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[smugly] Dabba, torch. You're the Sun. Gappu, you are the Earth. Mili, hold up a laddoo. That's the Moon.",
+  "file": "production/sci/framework/eleven/mp3/chipku_b1e927d790a01110.mp3"
+ },
+ {
+  "episode": "sci10",
+  "line": "g4",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[happy] I'm the Earth!",
+  "file": "production/sci/framework/eleven/mp3/gappu_a70eaa8f5b83cd58.mp3"
+ },
+ {
+  "episode": "sci10",
+  "line": "c5",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] The Moon makes no light of its own. The Sun lights up one half of it. Always half. Now, Mili, walk the Moon around the Earth.",
+  "file": "production/sci/framework/eleven/mp3/chipku_a003a89a9552836d.mp3"
+ },
+ {
+  "episode": "sci10",
+  "line": "m3",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "When the laddoo is behind Gappu, away from the torch, he sees the whole bright face.",
+  "file": "production/sci/framework/eleven/mp3/mili_0f36aab1784f39f3.mp3"
+ },
+ {
+  "episode": "sci10",
+  "line": "d3",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Full moon. Purnima.",
+  "file": "production/sci/framework/eleven/mp3/dabba_0f20a199c347e7f2.mp3"
+ },
+ {
+  "episode": "sci10",
+  "line": "m4",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "And when it's between Gappu and the torch, he sees only the dark side.",
+  "file": "production/sci/framework/eleven/mp3/mili_e54dddb3560f7e19.mp3"
+ },
+ {
+  "episode": "sci10",
+  "line": "d4",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "New moon. Amavasya.",
+  "file": "production/sci/framework/eleven/mp3/dabba_97a55c4d7eed55a5.mp3"
+ },
+ {
+  "episode": "sci10",
+  "line": "g5",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[in awe] And in between, a little slice! A banana moon!",
+  "file": "production/sci/framework/eleven/mp3/gappu_0fbced9d28ee7834.mp3"
+ },
+ {
+  "episode": "sci10",
+  "line": "c6",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] The Moon never really changes shape. We just see more or less of its sunny side. These are the phases of the Moon.",
+  "file": "production/sci/framework/eleven/mp3/chipku_18ef69246b052f02.mp3"
+ },
+ {
+  "episode": "sci10",
+  "line": "m5",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[in awe] And the stars? Are they far away too?",
+  "file": "production/sci/framework/eleven/mp3/mili_be2393088f9ca078.mp3"
+ },
+ {
+  "episode": "sci10",
+  "line": "c7",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[in awe] Much, much farther. Every star is a sun. Some are even bigger than our Sun, but they're so far away, they look like tiny dots.",
+  "file": "production/sci/framework/eleven/mp3/chipku_1d8c5310b4022b60.mp3"
+ },
+ {
+  "episode": "sci10",
+  "line": "d5",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Fact loaded. Our Sun is a star too. The star nearest to us.",
+  "file": "production/sci/framework/eleven/mp3/dabba_0cc1206ac4951d8f.mp3"
+ },
+ {
+  "episode": "sci10",
+  "line": "c8",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "Join the dots, and you get pictures. See those seven bright stars? The Saptarishi. Follow the two stars at the end of the pot, upwards, and you reach Dhruv Tara. The Pole Star. It always sits in the north.",
+  "file": "production/sci/framework/eleven/mp3/chipku_eb01e9e1d6347c40.mp3"
+ },
+ {
+  "episode": "sci10",
+  "line": "g6",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[excited] Like the magnet in Dabba's toolbox! It points north too!",
+  "file": "production/sci/framework/eleven/mp3/gappu_11d2184a5adc7b6d.mp3"
+ },
+ {
+  "episode": "sci10",
+  "line": "m6",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[proudly] Gappu remembered science!",
+  "file": "production/sci/framework/eleven/mp3/mili_f6ab428764ec7cbc.mp3"
+ },
+ {
+  "episode": "sci10",
+  "line": "d6",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Wonder Words! Phases of the Moon: the changing shapes of the bright part we see. Star: a huge ball of hot gas that makes its own light. Constellation: a group of stars that makes a picture in the sky.",
+  "file": "production/sci/framework/eleven/mp3/dabba_84eb34b38952b656.mp3"
+ },
+ {
+  "episode": "sci10",
+  "line": "m7",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[excited] Try it at home! Look at the Moon every night for a month, and draw its shape in your Why Diary. Can you guess when the next full moon will be?",
+  "file": "production/sci/framework/eleven/mp3/mili_d150d025e46e4bb6.mp3"
+ },
+ {
+  "episode": "sci10",
+  "line": "a2",
+  "role": "aai",
+  "voice_id": "mQJ1qmU7GLkqK1RNbM4L",
+  "text": "[warmly] Lights are back! Everybody downstairs. Gappu, your laddoo is waiting.",
+  "file": "production/sci/framework/eleven/mp3/aai_f7ec422aa3072735.mp3"
+ },
+ {
+  "episode": "sci10",
+  "line": "g7",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[happy] The Moon laddoo!",
+  "file": "production/sci/framework/eleven/mp3/gappu_f14f634a1394c963.mp3"
+ },
+ {
+  "episode": "sci10",
+  "line": "c9",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] The Moon doesn't shine. It borrows light from the Sun. [warmly] Stay curious. This was The Ways of Science.",
+  "file": "production/sci/framework/eleven/mp3/chipku_47f23d1e6317265a.mp3"
+ }
+]
