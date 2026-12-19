@@ -263,6 +263,8 @@ let MSGON = false; try { MSGON = localStorage.getItem('wotw.msg') === '1'; } cat
    (the music that closes the story) fades, then the episode ends (Kunal 2026-12-19: "it's ending abruptly ... give it a
    nice and smooth end with music supporting it"). */
 const END_FADE = 2.5;
+/* Kunal 2026-12-19: "keep the message toggle feature for whisker episodes only" */
+const WHISKER = () => DATA === 'episodes.json';
 function endFade(st, v, se){
  if (st._fade) return;
  let ov = st.querySelector('.endfade'); if (!ov){ ov = document.createElement('div'); ov.className = 'endfade'; st.appendChild(ov); }
@@ -448,7 +450,7 @@ function slideHTML(e, k){
    ${OFF ? `<button class="act offb" aria-label="Save for offline">${I.off}<span>Watch offline</span></button>` : ''}
    <button class="act snd" aria-label="Sound on or off">${muted ? I.mute : I.snd}<span>${muted ? 'Sound off' : 'Sound on'}</span></button>
    <button class="act autob" aria-label="Auto-play next episode" aria-pressed="${auto}">${auto ? I.auto : I.autoOff}<span>${auto ? 'Auto next on' : 'Auto next off'}</span></button>
-   ${e.storyEnd ? `<button class="act msgb" aria-label="Show the closing message" aria-pressed="${MSGON}">${msgBtn()}</button>` : ''}
+   ${e.storyEnd && WHISKER() ? `<button class="act msgb" aria-label="Show the closing message" aria-pressed="${MSGON}">${msgBtn()}</button>` : ''}
    ${e.langs ? `<button class="act lgb" aria-label="Language" aria-haspopup="true" aria-pressed="${langOf(e) !== 'en'}"><b>${langOf(e) === 'en' ? 'अ' : 'A'}</b><span>Language: ${esc(LANGS[langOf(e)] || langOf(e))}</span></button>` : ''}
    <button class="act audb" aria-label="Audio only" aria-pressed="${audioMode}">${I.head}<span>${audioMode ? 'Audio only: on' : 'Audio only: off'}</span></button>
    <button class="act qb" aria-label="Video quality" aria-haspopup="true">${I.gear}<span>Quality: ${esc(qPrefName())}</span><i class="hd" hidden>HD</i></button>
@@ -615,7 +617,7 @@ function activate(k, opt = {}){
  if (!useAudio && !NATIVE_HLS) hlsLib().catch(() => {});
  v.ontimeupdate = () => {
   // "Message" off: the episode ends where the story ends (only when playback runs into that point, not after a seek past it)
-  const se = e.storyEnd, tt = v.currentTime;
+  const se = WHISKER() ? e.storyEnd : 0, tt = v.currentTime;
   if (se && tt < se - 0.5) st._cut = false;
   if (se && !MSGON && !st._cut && tt >= se - END_FADE && tt < se) endFade(st, v, se);
   else if (st._fade && (MSGON || tt < se - END_FADE)) endFadeOff(st, v);
@@ -623,7 +625,7 @@ function activate(k, opt = {}){
   v._lastT = tt;
   paint(st, v); capAt(st, v.currentTime); posState(v); if (PROG && v.currentTime > 0) PROG.tick(e, v.currentTime, v.duration); };
  if (window.WOTW_QUIZ && e.quiz) WOTW_QUIZ.attach(st, v, e);   // tap-to-answer sums (Numbers), quiz.js
- v.onplay = () => { if (st._cut && !MSGON && e.storyEnd && v.currentTime >= e.storyEnd - 0.1){ st._cut = false; v._lastT = 0; v.currentTime = 0; } if (!st._fade) endFadeOff(st, v); st.querySelectorAll('.nudge,.nextin').forEach(n => n.remove()); if (NET && NET.k === k && !offNow()) netHide(); clearInterval(nextT); if (PROG && !counted){ counted = true; PROG.played(e, {l: lang, a: useAudio}); } userPaused = false; ppIcon(st, true); st.classList.add('playing'); document.body.classList.add('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'playing'; };
+ v.onplay = () => { if (st._cut && !MSGON && e.storyEnd && WHISKER() && v.currentTime >= e.storyEnd - 0.1){ st._cut = false; v._lastT = 0; v.currentTime = 0; } if (!st._fade) endFadeOff(st, v); st.querySelectorAll('.nudge,.nextin').forEach(n => n.remove()); if (NET && NET.k === k && !offNow()) netHide(); clearInterval(nextT); if (PROG && !counted){ counted = true; PROG.played(e, {l: lang, a: useAudio}); } userPaused = false; ppIcon(st, true); st.classList.add('playing'); document.body.classList.add('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'playing'; };
  v.onpause = () => { if (PROG && !v.ended){ PROG.tick(e, v.currentTime, v.duration); PROG.flush(); } ppIcon(st, false); st.classList.remove('playing'); document.body.classList.remove('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'paused'; };
  const finish = () => {
   if (PROG) PROG.done(e, v.duration);

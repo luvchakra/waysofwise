@@ -12,7 +12,9 @@ on:
     branches: ['rollout/whisker-**']
     paths-ignore: ['production/whisker/framework/review/**']
 permissions: {contents: write}
-concurrency: {group: whisker-ending-${{ github.ref }}, cancel-in-progress: false}
+concurrency:
+  group: whisker-ending-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   plan:
     runs-on: ubuntu-latest

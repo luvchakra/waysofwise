@@ -8,7 +8,8 @@ unless Kunal asks for that episode.
 - **Cold open → good cliffhanger → series intro → story** in every episode of every series (Kunal, 2026-12-19:
   "always give a good cliffhanger before intro drops in"). The cliffhanger is a shot named `cliffhanger` with lines,
   then the 5.5 s series intro (`intro_slot`), then the title.
-- **The story ends on the character's own moment** (e.g. Tiger's "I feel like me again!"). The closing message after
+- **Whisker only** (Kunal 2026-12-19: "keep the message toggle feature for whisker episodes only"): **the story ends on
+  the character's own moment** (e.g. Tiger's "I feel like me again!"). The closing message after
   it is optional for the viewer: the episode list carries `"storyEnd"` (seconds) and the player stops there unless
   the viewer turns **Message** on (off by default). Every episode records its story end (Whisker: `EP.story_end_after
   = '<line id>'`, the render writes `timing.json`). Kunal 2026-12-19: "this needs to be done for all episodes, for now
