@@ -48,6 +48,13 @@ mode. When it writes back the Hindi spelling ("Chulo", "Bit too", "Daadee") the 
 English word that sounds different ("Bitchu", "Diddy", "Jabba"), try another respelling. Hyphens help some voices
 and break others ("Bit-too" reads as "bit two" in some voices, fine; "chhip-kuh-lee" came out "Chip Kumi").
 
+The ear-check does this for a whole series on GitHub (the Microsoft voices can't be reached from the cloud
+container): put the series key (`eng`, `whisker`, ...) in `earcheck/request.json`, with respellings to try per word
+under `edge` (or Devanagari under `hi` for Kokoro voices), and push it on a `claude/**` branch. The "Hindi ear-check"
+workflow speaks "This is <Word>." in every voice that says each word, writes what the recogniser heard to
+`earcheck/<series>/report.md` with a clip for each, and commits them back. A respelling can be set for one voice
+only: `"edge": {"en-US-AnaNeural": "Shubdpuhr", "*": "Shubdpoor"}`.
+
 ## What was wrong before (2026-12-15)
 
 - The children are American and British Microsoft voices: they read "Bittu" as "Bitchu"/"Bitty" and "Didi" as "Diddy".
@@ -55,6 +62,16 @@ and break others ("Bit-too" reads as "bit two" in some voices, fine; "chhip-kuh-
 - "Chacha's", "Nani's": the 's hid the word from the list, so it was said "Checha's", "Nanny's".
 - American Kokoro voices turned the hard Hindi ḍ/ṭ into "j" ("Dabba" became "Jubba"); for them ḍ/ṭ are now plain d/t.
 - The English kit had no Kokoro entries for its cast. Now every kit shares one list.
+
+## English ear-check (2026-12-19)
+
+Kunal: "identify all the Hindi words and correct pronunciation ... every place" (new episodes; live ones stay).
+165 English lines have Hindi words. Fixed after the ear-check: Shabdpur in Rumi's voice ("sharp pour" -> "Shabtpa"),
+chalo in Myna Ma'am's ("Tulo" -> "Chalo"), paratha in Bittu's ("Para Atta" -> "Paratha"), Kaalu in the US voice
+("Kawo" -> "Kalu"), Tara (no longer "Terra"), idli ("Italy" -> "idly"), roti in Rumi's ("Roachie" -> "Roti"),
+dal in Bittu's ("Dale" -> "Dahl"), arre in Suitcase Aunty's ("Eri" -> "Ari"). The storyteller and other American and
+British Kokoro voices said the Hindi tapped r as a d ("Rumi" -> "Dromi", "Tara" -> "Tada"); `names.py` now gives
+them an English r.
 
 Changing `lexicon.json` changes the voice cache keys, so the next render re-voices the affected lines by itself
 (Computers: `voices_make.py` re-voices only lines with Hindi words).
