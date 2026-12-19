@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Downloads the ElevenLabs takes of every line in lines_<id>.py into voices/<id>/<line id>.mp3.
+"""Downloads the ElevenLabs takes (first from voice_urls_<id>.json, then the history API) of every line in lines_<id>.py into voices/<id>/<line id>.mp3.
 
 The lines were generated once with the ElevenLabs connector (eleven_v3, one take each). This script spends NO credits:
 it pages through the account's speech history (GET /v1/history), matches each line by voice id + exact text
@@ -41,6 +41,19 @@ def main(ep):
     want = {lid: (voices[who], text) for lid, who, text in mod.LINES
             if not os.path.exists(os.path.join(out, f'{lid}.mp3'))}
     print(len(mod.LINES), 'lines,', len(want), 'to fetch')
+    links = os.path.join(ROOT, f'voice_urls_{ep}.json')
+    if want and os.path.exists(links):     # signed links from the connector: no API key needed
+        for lid, url in json.load(open(links))['lines'].items():
+            if lid in want:
+                try:
+                    with urllib.request.urlopen(url, timeout=60) as r:
+                        b = r.read()
+                    if len(b) > 2000:
+                        open(os.path.join(out, f'{lid}.mp3'), 'wb').write(b)
+                        want.pop(lid)
+                        print('got', lid, len(b))
+                except Exception as e:  # noqa
+                    print('link failed', lid, e)
     if not want:
         return
     vids = {v for v, _ in want.values()}
