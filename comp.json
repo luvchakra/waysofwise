@@ -13,5 +13,35 @@
   "season": 1,
   "page": "/season?series=comp&s=1",
   "video": "cmp01.mp4"
+ },
+ {
+  "id": "cmp02",
+  "added": "2026-12-19T11:21:14Z",
+  "n": 2,
+  "title": "The Nimbu Pani Algorithm",
+  "len": "8:04",
+  "src": "/season?series=comp&s=1#cmp02",
+  "poster": "img/comp/cmp02.webp",
+  "blurb": "In a heatwave, Pixel pulls Kabir, Chutki and Mausa-ji into Ret Ghati, a hot desert in Blockpur. Jeebo the builder-bot makes nimbu pani for a thirsty Oont, but he follows every step exactly, even the wrong ones, until Kabir writes a clear Recipe Scroll.",
+  "nugget": "Clear steps, the right order, and know when to stop.",
+  "source": "Class 6 Computer Science, Algorithms and Flowcharts · Also in most Class 3 to 5 computer books",
+  "season": 1,
+  "page": "/season?series=comp&s=1",
+  "video": "cmp02.mp4"
+ },
+ {
+  "id": "cmp03",
+  "added": "2026-12-19T11:21:14Z",
+  "n": 3,
+  "title": "Where Did My Drawing Go?",
+  "len": "6:24",
+  "src": "/season?series=comp&s=1#cmp03",
+  "poster": "img/comp/cmp03.webp",
+  "blurb": "A power cut wipes out the peacock Chutki spent an hour drawing. Pixel takes her into Blockpur to see the Thinking Table, which forgets everything when the light goes out, and the Sandook Vault, which keeps things safe. Then she learns the magic word: Save.",
+  "nugget": "Quick memory forgets. Storage keeps. So save!",
+  "source": "Class 4 to 6 computer books, Memory and Storage · Also in most Class 3 computer books (Save your work)",
+  "season": 1,
+  "page": "/season?series=comp&s=1",
+  "video": "cmp03.mp4"
  }
 ]
