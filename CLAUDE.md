@@ -36,7 +36,8 @@ render, re-render, publish and `production/` edits until this session has read t
    keep their voices unless Kunal asks.
 9. **Publish straight to the website** (Kunal, 2026-12-19: "from now on directly upload to website unless i say
    otherwise"). No waiting for a review OK: render, check, publish, then share the phone copy so he can watch it.
-   Hold back only when Kunal says so. New episodes still need an `"added"` time.
+   Hold back only when Kunal says so. New episodes still need an `"added"` time, and **no feature flag** unless Kunal
+   asks for one (Kunal, 2026-12-19: "no need for feature flag for the new episodes being created, unless told otherwise").
 10. **Every change to an episode or the player also goes into the framework/templates**, so future episodes follow it.
     A new rule from Kunal goes into these docs in the same PR.
 11. Signed-out visitors can't play anything; no individual's name on episodes; downloads only for admins in the admin portal.

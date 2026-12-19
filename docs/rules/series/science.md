@@ -15,7 +15,7 @@ School science as stories (one per NCERT Class 6 *Curiosity* chapter in Season 1
 - **Big lists on boards** (`EP.board`). "Why Diary" with "Why ..." questions (not "Kyun"). 
 - Hindi words to ElevenLabs in Devanagari (`sci/eleven.py` hindi_say), Roman captions.
 - `sci/autoframe.py` keeps characters in the safe zone and below boards. Max 5:30; voices speed to 1.1x if longer.
-- New episodes behind flag `sci-season1` (S1 E2-E10) until Kunal switches it on.
+- S1 E2-E10 carry flag `sci-season1` (switched ON 2026-12-19). New episodes get no flag unless Kunal asks (2026-12-19).
 - Re-renders of existing Science episodes may go straight to the site (2026-12-19 08:42).
 
 ## Render and publish

@@ -29,8 +29,10 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 - Every episode entry needs `"added": "YYYY-MM-DDTHH:MM:SSZ"` (UTC go-live). CI (`added_guard.js`) fails without it.
 - The red **NEW** tag shows for 7 days; only episodes added on/after 2026-12-19 (India) count (`C.NEW_SINCE`). Behind
   a flag, the 7 days start when the flag goes on.
-- **Feature flags:** new episodes carry `"flag": "<key>"` and stay admin-only until Kunal switches the flag on in
-  Admin → Settings → Feature flags. Never switch a flag on yourself. (2026-12-19)
+- **Feature flags: no flag on new episodes** (Kunal, 2026-12-19 15:53 UTC: "no need for feature flag for the new
+  episodes being created, unless told otherwise"). New episodes go public straight away. Add `"flag": "<key>"` only
+  when Kunal asks for one; it then stays admin-only until he switches it on in Admin → Settings → Feature flags.
+  Never switch a flag on yourself.
 
 ## Look and feel
 - Phone first, YouTube-like, child friendly, fast; no heavy libraries. Clean URLs only (`/whisker`, never `/index.html`).

@@ -17,7 +17,7 @@ This is a snapshot. Where it disagrees with the repo (`CLAUDE.md`, `docs/rules/`
 >    own PRs once checks pass and verify on waysofwise.com; own branch only, never force-push, update from `main`
 >    before pushing; cold open, then a good cliffhanger, then the series intro, then the story; new episodes use
 >    ElevenLabs and spend as few credits as possible; render on GitHub Actions; publish straight to the site unless
->    Kunal says to hold; new episodes get an `"added"` time and, until Kunal switches it on, a `"flag"`.
+>    Kunal says to hold; new episodes get an `"added"` time and **no** `"flag"` unless Kunal asks for one (Kunal, 2026-12-19 15:53 UTC).
 > 3. Before starting any item, check open PRs and the last day of commits for the same files, and tell Kunal about any
 >    overlap instead of resolving it yourself. The Whisker ending rollout thread has stopped and handed over to you
 >    (Kunal 2026-12-19 15:55: "for whisker, stop after current episode, duet will take care of rest"): see item 1.
@@ -61,7 +61,7 @@ This is a snapshot. Where it disagrees with the repo (`CLAUDE.md`, `docs/rules/`
 10. Every change to an episode or the player also goes into the framework/templates. New rules go into the docs in
     the same PR.
 11. Signed-out visitors can't play anything; no individual's name on episodes; downloads only for admins in the admin
-    portal (Reel copy at most 2:59). Never switch a feature flag on yourself.
+    portal (Reel copy at most 2:59). No feature flag on new episodes unless Kunal asks; never switch a flag on yourself.
 12. **The Message toggle (story-only ending) is for Whisker episodes only** (Kunal, 2026-12-19 15:23 UTC).
 13. Write to Kunal in plain, short, full sentences. Lead with the result. Times in India time. When he asks for hourly
     updates, give them until the work is done. Resolve finished threads without asking. DPDP work is on hold.
@@ -80,11 +80,11 @@ Published = entries in the series JSON. Planned = `const SEASONS` in the series 
 | The Ways of Science (`sci.json`, `sci01`..) | 10 (S1 complete) | 30 | All 10 remade with the ElevenLabs framework and live. Flag `sci-season1` (eps 2-10) switched ON 2026-12-19 11:20 UTC. S2/S3 not started. |
 | The Ways of English (`eng.json`, `eng01`..) | 10 (S1 complete) | 30 | Narration scripts written (PR 180), not voiced. |
 | The Ways of Computers (`comp.json`, `cmp01`..) | 5 (Blockpur eps 1-5) | 30 | Eps 6-10 scripted on the dev branch, waiting on Kunal's go. |
-| The Ways of Numbers (`num.json`, `num01`..) | 5 (num01 + num02-05) | 30 | num02-05 (sums to solve, tap-to-answer) are live but behind flag `num-sums`, which is OFF. Intro + cliffhanger rewrite in progress. |
+| The Ways of Numbers (`num.json`, `num01`..) | 5 (num01 + num02-05) | 30 | num02-05 (sums to solve, tap-to-answer) are live and public (flag `num-sums` removed 2026-12-19, Kunal: no flags on new episodes). Intro + cliffhanger rewrite in progress. |
 | The Ways of Money (`mon.json`, `mon01`..) | 1 | 30 | Narration script for mon01 written (PR 183), not voiced. No publish workflow yet. |
 | **Total** | **140** | **406** | |
 
-Behind flags right now: only `num-sums` (num02-05, OFF). Science's `sci-season1` is on. So 136 are visible to everyone.
+Behind flags right now: none that are off (Science's `sci-season1` is on; `num-sums` was removed). So all 140 are visible to everyone.
 
 ---
 
@@ -97,7 +97,7 @@ Behind flags right now: only `num-sums` (num02-05, OFF). Science's `sci-season1`
 - **Whisker**: Science rules framework for Whisker (PR 200), S4E1 remade through v8 (PRs 201, 206, 209, 212, 215):
   slower website copy, Reel copy for admin downloads, clear voices, smooth music, Message toggle + smooth ending.
 - **Computers (Blockpur)**: eps 1-5 live (PRs 191, 207, 213); screen-blocking fix re-rendered eps 1-3.
-- **Numbers**: num02-05 with sums and tap-to-answer on the site (PR 214), behind flag `num-sums`.
+- **Numbers**: num02-05 with sums and tap-to-answer on the site (PR 214), public since the `num-sums` flag was removed.
 - **Narration scripts** for every series (PRs 179-185), scripts only.
 - **Hindi pronunciation framework** (PRs 186-188): one lexicon, Hindi words guard on PRs, ear-check workflow.
 - **Site**: New-episode badge (PRs 177, 178, 192), feature flags (PR 176), Usage stats without admins (PR 196),
@@ -113,7 +113,7 @@ Behind flags right now: only `num-sums` (num02-05, OFF). Science's `sci-season1`
 | 1 | **Whisker story-only ending + Message toggle for the remaining 45 episodes** (Whisker only) | **Duet's** (Kunal 2026-12-19 15:55). Done and live: ep37 (v8, storyEnd 286.08), ep01 (storyEnd 127.9, 2:25), ep02 (141.82, 2:39); PR 217 merged the framework, the workflow `whisker-ending-rollout.yml`, the Whisker-only toggle and those two `storyEnd`s. A batch of the other 45 was cancelled at 15:58 UTC: **ep04's publish was cut off midway** (its old `ep04.m4a` is at `orig/`; the live `ep04.mp4`/`ep04.m4a` may be old, new or mixed), nothing else was published. No ElevenLabs credits needed (voices are Kokoro/edge, music is `series/music`). | List ids in `production/whisker/framework/ending-episodes.txt` (do **ep04 first**, then ep03, ep05-ep36, ep38-ep48), push a branch `rollout/whisker-<name>` with a normal (not `[skip ci]`) commit on top; each job renders (clean chain + 3.5 s `home` swell before the 'end' shot), publishes to R2 (old file kept once at `orig/`, new mp4, m4a, `text/`) and commits `review/<id>.json` (`storyEnd`, `total`). Then put `storyEnd` and the new `len` into `episodes.json` (the thread used a small script: read each json, set `"len"` from `total`, add `"storyEnd"` after `"len"`), merge, and check one episode on a phone with Message off and on. Up to 12 episodes render at once (~25 min each). HLS re-makes itself after the workflow. |
 | 2 | **Numbers series intro + cliffhanger rewrite** | In progress in another thread (branch `claude/project-thread-xvn5bw`, render branches `render/num-*`, `publish/num-*`). Plan: rewrite each script's cold open → cliffhanger, one 5.5 s intro with all main characters (Noor, Babloo, Dadi, Gilli, Shunya) + ElevenLabs jingle, show Kunal, then put it in every Numbers episode, re-render, publish. | Check that branch before starting. Kunal must pick the intro before episodes are re-rendered. |
 | 3 | **Computers eps 6-10** | **Duet's** (Kunal 2026-12-19 15:55: "duet will take up computers 6 to 10 episodes"). Scripts `lines_cmp06..10.py` are on branch `claude/project-thread-bxmao1` (6 decomposition, 7 abstraction, 8 sequencing, 9 hardware vs software, 10 online safety; ~27.5k chars, about 2,500 credits an episode) and in the scripts doc https://claude.ai/artifact/KNCqc8cD1yN8JwcNek9q2p (tab "Season 1 scripts, eps 4 to 10"). The Blockpur kit (`production/comp/blockpur/`: `render.py`, `sets.py`, `real.py`, `voxel.py`, `hindi_say.py`, `voices.json`, music, per-episode `story_/lines_/ep_<id>.py`) and the workflow `comp-blockpur.yml` live only on that branch; `out/` there holds 1.5 GB of renders, so copy the kit, not the branch. Eps 4-5 (`story_cmp04/05.py`, `ep_cmp04/05.py`) are the newest pattern to copy. | Write `story_cmpNN.py` + `ep_cmpNN.py` per episode (new set in `sets.py` if needed), voice with the ElevenLabs connector (voices in `voices.json`, Hindi words through `hindi_say.py`, one take), `render.py safecheck <id>` must be 0, render with `comp-blockpur.yml`, publish (media/ branch + `comp.json` with `"added"`). No Message toggle (Whisker only). |
-| 4 | **Flag `num-sums` is OFF** | num02-05 are live in R2 and `num.json` but only admins see them. | Kunal switches it on in Admin → Settings → Feature flags. Never switch it yourself. Remind him. |
+| 4 | ~~Flag `num-sums` is OFF~~ | Done 2026-12-19: Kunal said new episodes need no flag, so the flag was removed and num02-05 are public. | Nothing. |
 | 5 | **Narration scripts awaiting Kunal's review** | Scripts only, nothing voiced: Whisker (PR 182), Vedas (PR 184), Superstitions (PR 185), English (PR 180), Numbers num01 (PR 179), Money mon01 (PR 183), Science (PR 181, now used in the remakes). Each has review doc + 3-4 intro ideas. | Ask Kunal which to voice next. Voicing live episodes needs his OK (they keep their voices otherwise). |
 | 6 | **eng06 "Haaye" question** | Aunty's "Hai!" (eng06, line a3) is read as "है" because the lexicon maps "hai". Fix = change the story line to "Haaye!". eng06 is live; changing it means a re-voice/re-render. | Ask Kunal whether to fix it (new-episode-only rule means it stays unless he says). |
 | 7 | **Delete my account** (blocked since 12-17) | Built and live (PR 173, SQL 025 applied). Not tested end to end. | Kunal tests with a throwaway account (not the admin one). Then close. |
