@@ -8,7 +8,7 @@ EP = Episode(
     id='sci02', title="Gappu's Rainbow Plate", subtitle='The Ways of Science · Episode 2',
     nugget='A good plate is a rainbow, not a mountain.',
     nugget_sub='Energy food, body-building food, protective food, a little fat, roughage and water.',
-    source='', tod='morning', rain=False, seed=12)
+    source='', tod='morning', rain=False, seed=12, title_hold=2.4)   # shorter: the series intro now comes first
 bind(EP)
 school(EP, ("Class 6 Science · Curiosity", "Chapter 3: Mindful Eating: A Path to a Healthy Body"))
 EP.poster_t = 6.0
@@ -30,7 +30,8 @@ EP.lines([
     ('a1', 'aai', "[kind]And what will your body do with all those laddoos, Gappu?"),
     ('g2', 'gappu', "[sure]Be happy!"),
     # cold-open cliffhanger (Kunal, 2026-12-19: a sitcom-style setup that ends on a small cliffhanger, then the intro)
-    ('c0', 'chipku', "[smug]Laddoo for breakfast, lunch AND dinner? [curious]Hmm... somebody is in for a big surprise."),
+    ('d0', 'dabba', "[excited]Ding ding ding! Warning! Warning! Laddoo overload detected!"),
+    ('g0', 'gappu', "[surprised]Laddoo... overload? Didi, what is going to happen to me?"),
     # 2 why
     ('m1', 'mili', "[curious]Question number two. Why can't we eat only our favourite food? [question]What does food even do inside us?"),
     # 3 wall's-eye view
@@ -85,16 +86,19 @@ EP.shot('laddoos', lines=['n1', 'g1', 'a1', 'g2'], pre=0.8, post=0.5, music='mor
                       jump=bounce(0.25, 6, 0, 2.0)),
                 mili(at=(220, 1872), expr=pick('g2', 'curious', 'smug'), arms='hips', look=(0.6, -0.1))])
 
-# cliffhanger: an unseen voice from behind the tube light
-EP.shot('tease', lines=['c0'], pre=0.5, post=0.9, music='reveal', **K, sfx=[(0.2, 'tap'), (0.45, 'tap')],
-        cam=move((860, 520, 1.7), (860, 420, 2.0)))
-
-# ================================================================ series intro (eleven/intro.mp4, spliced in after
-# the render by splice_intro.py; this shot only holds its 5.5 s place)
-EP.shot('intro_slot', dur=5.5, music='none', **K, cam=fixed(540, 1200, 1.0))
+# cliffhanger (rule: setup -> GOOD cliffhanger -> intro): Dabba's alarm goes off, Gappu is worried
+screen('alarm', ['d0'], mode='checks', music='none',
+       checks=lambda tl, d: checks('WARNING: LADDOO OVERLOAD', [('Laddoo for breakfast', 'LOTS'), ('Laddoo for lunch', 'LOTS'),
+                                                               ('Laddoo for dinner', 'LOTS')], k=min(3, tl * 1.8)),
+       sfx=[(0.1, 'blip'), (0.35, 'blip'), (0.6, 'blip'), (1.0, 'ding')])
+EP.shot('cliffhanger', lines=['g0'], pre=0.2, post=0.9, **K, sfx=[(at('g0', end=True), 'slide_down')],
+        cam=move((480, 1500, 1.3), (480, 1560, 1.6)),
+        actors=[dabba(look=(-0.5, -0.3)), gappu(at=(480, 1885), hold='laddoo', expr='shock', arms='up', look=(0.6, -0.4)),
+                mili(at=(220, 1872), expr='curious', look=(0.6, -0.1))])
+series_intro()
 
 # ================================================================ 2. episode title, then why?
-EP.shot('title', dur=4.5, music='intro', **K, cam=move((540, 1120, 1.0), (540, 1220, 1.08)),
+EP.shot('title', dur=4.3, music='intro', **K, cam=move((540, 1120, 1.0), (540, 1220, 1.08)),
         actors=[dabba(look=(-0.3, -0.4)), gappu(hold='laddoo', expr='happy', look=(0.2, -0.8)),
                 mili(arms='book', book=True, expr='curious', look=(0.2, -0.8))])
 diary('diary', 'm1', ("Q2. Why can't we eat", 'only laddoos?', 'What does food do?'), 'plate')

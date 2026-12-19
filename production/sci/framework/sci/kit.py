@@ -140,6 +140,14 @@ def words(line, wonder, music='playful'):
                    music=music, sfx=sfx)
 
 
+def series_intro():
+    """The Ways of Science intro (eleven/intro.mp4, 5.5 s), spliced in by splice_intro.py after the render. RULE (Kunal,
+    2026-12-19): sitcom style, every episode opens with a short setup that ends on a GOOD cliffhanger, then the intro
+    drops in, then the title and the story. The shot just before it must be named 'cliffhanger' and carry lines;
+    Episode.build() refuses a story that breaks this."""
+    return _EP[0].shot('intro_slot', dur=5.5, music='none', set='kitchen', cam=fixed(540, 1200, 1.0))
+
+
 def end(line, **kw):
     """The closing nugget on the terrace at sunset, Chipku on the parapet."""
     return _EP[0].shot('end', lines=[line], pre=0.8, post=3.0, set='terrace', tod='sunset', music='wise',

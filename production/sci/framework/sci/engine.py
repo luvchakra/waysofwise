@@ -294,6 +294,13 @@ class Episode:
                 sea.name, sea.fixed_dur, sea.line_ids, sea.sfx, sea.music = 'season', SEASON_HOLD, [], [], None
                 self.shots.insert(self.shots.index(src) + 1, sea)
                 self.season_end = num // SEASON_LEN
+        names = [s.name for s in self.shots]
+        if 'intro_slot' in names:   # Kunal 2026-12-19: "always give a good cliffhanger before intro drops in"
+            k = names.index('intro_slot')
+            if k == 0 or names[k - 1] != 'cliffhanger' or not self.shots[k - 1].line_ids:
+                raise ValueError(f"{self.id}: the shot before the series intro must be the 'cliffhanger' shot, with lines")
+        elif self.id.startswith('sci') and self.id[3:].isdigit() and int(self.id[3:]) >= 2:
+            print(f'WARNING {self.id}: no series intro; every episode should open: setup -> cliffhanger -> intro (kit.series_intro)')
         for i, l in self.L.items():
             path, dur = voices.synth(l.get('say', l['text']), CAST[l['spk']]['voice'])
             l['path'], l['dur'] = path, dur
