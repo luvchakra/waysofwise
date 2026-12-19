@@ -1196,7 +1196,7 @@ EP.shot('intro_slot', dur=rules.INTRO_DUR, music='none', set='wall', tod='mornin
 EP.shots += _main
 # the 2:59 Reel copy for admin downloads leaves out Tiger's aside and a few in-between beats
 SITE_ONLY = ('aside', 'noon', 'midnight', 'swam', 'nothink', 'grumble')
-SITE_LINES = {'tf1', 'tf3', 'w2s2', 'tf4', 'sn3'}
+SITE_LINES = {'tf1', 'tf3', 'w2s2', 'tf4', 'sn3', 'sn1', 'sn4'}
 if REEL:
     EP.shots = [x for x in EP.shots if x.name not in SITE_ONLY]
     for x in EP.shots:
