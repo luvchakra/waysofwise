@@ -12,6 +12,10 @@
 import sys, os, subprocess, importlib.util
 from multiprocessing import Process
 ROOT = os.path.dirname(os.path.abspath(__file__))
+# The series sound (Kunal, 2026-12-19): ElevenLabs voices (eleven/voices.json, lines cached in eleven/mp3) and the recorded
+# music cues in eleven/music. SCI_TTS=kokoro SCI_MUSIC=synth gives the old stand-in voices and synth music.
+os.environ.setdefault('SCI_TTS', 'eleven')
+os.environ.setdefault('SCI_MUSIC', 'files')
 sys.path.insert(0, ROOT)
 from sci.engine import render_frame, render_pair, FPS, W, H
 from PIL import Image
@@ -202,6 +206,10 @@ def main():
         Image.fromarray(render_frame(ep, int(poster_t * FPS))).resize((540, 960)).save(f'{out}/poster.jpg', quality=82)
         for x in parts:
             os.remove(f'{out}/{x}')
+        intro = os.path.join(ROOT, 'eleven', 'intro.mp4')
+        if any(x.name == 'intro_slot' for x in ep.shots) and os.path.exists(intro):   # cold open -> series intro -> story
+            subprocess.run([sys.executable, os.path.join(ROOT, 'splice_intro.py'), story, final, intro, final + '.tmp.mp4'], check=True)
+            os.replace(final + '.tmp.mp4', final)
         print('done', final, f'{ep.total:.1f}s', os.path.getsize(final))
     elif mode == 'remix':
         # Audio-only fix (a voice changed but every line kept its length): rebuild the soundtrack and swap it

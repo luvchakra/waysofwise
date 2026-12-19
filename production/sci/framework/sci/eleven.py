@@ -224,6 +224,9 @@ def mp3(text, role):
     h = hashlib.sha1(json.dumps([vid, body], sort_keys=True).encode()).hexdigest()[:16]
     path = os.path.join(CACHE, f'{role}_{h}.mp3')
     if not (os.path.exists(path) and os.path.getsize(path) > 0):
+        if not os.environ.get('ELEVENLABS_API_KEY'):   # no surprise credits: new lines are made through the connector
+            raise RuntimeError(f'ElevenLabs line not made yet ({role}: {say[:60]}). Run eleven_manifest.py <episode id> and '
+                               f'make the listed lines through the ElevenLabs connector (half price), then render again.')
         os.makedirs(CACHE, exist_ok=True)
         audio = _call('POST', f'/v1/text-to-speech/{vid}?output_format=mp3_44100_128', body, accept='audio/mpeg')
         with open(path, 'wb') as f:

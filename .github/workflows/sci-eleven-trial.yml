@@ -37,6 +37,8 @@ jobs:
       - name: Voices
         run: python3 eleven_voices.py
       - name: Render
+        env:
+          ELEVENLABS_API_KEY: ''   # lines come from the connector (half price); a missing line stops the render instead
         run: |
           set -euo pipefail
           mkdir -p eleven/out
@@ -44,8 +46,7 @@ jobs:
             story=$(grep -l "id='$ID'" stories/*.py | head -1)
             echo "== $ID ($story)"
             python3 make.py "$story" reel 4 2>&1 | grep --line-buffered -v -i parselmouth
-            if [ -f eleven/intro.mp4 ]; then python3 splice_intro.py "$story" "out/$ID/$ID.mp4" eleven/intro.mp4 "eleven/out/$ID.mp4"
-            else cp "out/$ID/$ID.mp4" "eleven/out/$ID.mp4"; fi
+            cp "out/$ID/$ID.mp4" "eleven/out/$ID.mp4"   # make.py already put the series intro in
             ls -l "eleven/out/$ID.mp4"
           done
       - name: Commit the results to this branch
