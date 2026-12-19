@@ -348,6 +348,8 @@ class Mix:
 CUE_RMS = 0.055     # recorded cue level before ducking (speech is VO_RMS)
 CUE_DUCK = 0.6      # recorded music falls to 40% under speech
 FUN = ('slide_up', 'slide_down', 'wahwah', 'sparkle', 'tada', 'tiptoe')
+# Kunal 2026-12-19: "lot of noise in overall sound": series-rules episodes keep only tonal effects (no noise bursts)
+RULES_SFX = FUN + ('bell', 'chirp', 'meow')
 
 
 def load_cue(f):
@@ -392,12 +394,14 @@ def build_audio(ep, path):
         r = s.setkw.get('rain', ep.rain)
         if r:
             mask[int(s.start * SR):int((s.start + s.dur) * SR)] = 1
-    if mask.any():
+    if mask.any() and not rules:   # series rules: no rain hiss under the voices
         m.rain(lp(mask, 1.0))
     for s in ep.shots:
         for tl, name in s.sfx:
+            if rules and name not in RULES_SFX:   # series rules: no noise-based effects (steps, sizzle, whoosh, thud)
+                continue
             m.sfx_at(s.start + (tl() if callable(tl) else tl), name)   # a time may be a function (after a line ends)
-        if s.fade or s.name == 'end':
+        if (s.fade or s.name == 'end') and not rules:
             m.sfx_at(s.start, 'whoosh')
     for i, l in ep.L.items():
         if 'at' not in l:   # a line whose shot this cut leaves out (the Reel copy)

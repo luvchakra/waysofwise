@@ -31,6 +31,13 @@ RB = 'transients=smooth:window=long:smoothing=on:pitchq=quality:phase=laminar'
 CLEAN = 4   # bump to invalidate the voice cache
 # Applied to every voice after its own EQ: even out level so quiet words stay audible, then catch peaks.
 LEVEL = 'acompressor=threshold=-20dB:ratio=2.5:attack=6:release=140:makeup=2,alimiter=limit=0.9:attack=3:release=60'
+# Series-rules episodes (whisker/rules.py; Kunal 2026-12-19: "clean up the sound properly, remove any unnecessary code
+# or filters" and "make the pace of the video slower"): the same voices, but plain. No per-voice EQ boosts, no
+# compressors or limiters (they lifted the noise between words); only a 70 Hz high-pass. Everyone speaks slower.
+# Episode(rules=True) switches this on.
+PLAIN = False
+SLOW = 0.9          # speed factor for Kokoro voices when PLAIN (0.9 = 10% slower)
+EDGE_SLOW = -10     # extra rate % for edge voices when PLAIN
 
 VOICES = {
     'narrator': dict(voice='bm_fable', speed=0.92, pitch=1.0, formant='preserved',
@@ -117,7 +124,7 @@ def _edge_raw(text, v, mood):
     with tempfile.NamedTemporaryFile(suffix='.mp3', delete=False) as tf:
         mp3 = tf.name
     text = hindi.edge_text(text, v['voice'])   # Hindi words: the shared lexicon's respelling for this voice
-    c = edge_tts.Communicate(text, v['voice'], rate=f'{r + EDGE_PACE:+d}%', pitch=f'{p:+d}Hz', volume=f'{vol:+d}%')
+    c = edge_tts.Communicate(text, v['voice'], rate=f'{r + EDGE_PACE + (EDGE_SLOW if PLAIN else 0):+d}%', pitch=f'{p:+d}Hz', volume=f'{vol:+d}%')
     for n in range(4):
         try:
             asyncio.run(c.save(mp3)); break
@@ -132,13 +139,13 @@ def _phrase(text, v, mood):
         mp3 = _edge_raw(text, v, mood)
         with tempfile.NamedTemporaryFile(suffix='.wav', delete=False) as tf:
             out = tf.name
-        filt = [x for x in (v.get('eq'), LEVEL, 'aresample=44100') if x]
+        filt = ['highpass=f=70', 'aresample=44100'] if PLAIN else [x for x in (v.get('eq'), LEVEL, 'aresample=44100') if x]
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', mp3, '-af', ','.join(filt), '-ac', '1', out], check=True)
         b, _ = sf.read(out); os.remove(mp3); os.remove(out)
         return _finish(b, mg)
     pitch = v['pitch'] * mp
     shifted = v['formant'] == 'shifted' and abs(pitch - 1) > 1e-3
-    spd = v['speed'] * PACE * ms / (pitch if shifted else 1.0)
+    spd = v['speed'] * PACE * ms * (SLOW if PLAIN else 1.0) / (pitch if shifted else 1.0)
     k = kokoro()
     spd = min(max(spd, 0.5), 2.0)
     if hindi.has_hindi(text):   # Hindi words keep their Hindi sounds (production/hindi/lexicon.json)
@@ -155,9 +162,12 @@ def _phrase(text, v, mood):
         filt.append(f"asetrate={int(round(sr * pitch))},aresample=44100:resampler=soxr")
     elif abs(pitch - 1) > 1e-3:
         filt.append(f"rubberband=pitch={pitch}:formant=preserved:{RB}")
-    if v.get('eq'):
-        filt.append(v['eq'])
-    filt.append(LEVEL)
+    if PLAIN:
+        filt.append('highpass=f=70')
+    else:
+        if v.get('eq'):
+            filt.append(v['eq'])
+        filt.append(LEVEL)
     filt.append('aresample=44100')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw, '-af', ','.join(filt), '-ac', '1', out], check=True)
     b, _ = sf.read(out)
@@ -211,7 +221,7 @@ def synth(text, vkey, out_path=None):
     # Lines with Hindi words also key on those words' lexicon entries; other lines keep their old key (and sound).
     hw = sorted(set(w for a, b, w, x in hindi.hindi_spans(text) if x))
     hk = [[w, hindi.LEX['words'].get(w), hindi.WORDS.get(w), 'hi1'] for w in hw]
-    h = hashlib.sha1(json.dumps([text, v, PACE, RB, CLEAN, LEVEL, MOODS] + ([EDGE_MOODS, EDGE_PACE] if v.get('engine') == 'edge' else []) + ([hk] if hk else []), sort_keys=True).encode()).hexdigest()[:16]
+    h = hashlib.sha1(json.dumps([text, v, PACE, RB, CLEAN, LEVEL, MOODS] + (['plain', SLOW, EDGE_SLOW] if PLAIN else []) + ([EDGE_MOODS, EDGE_PACE] if v.get('engine') == 'edge' else []) + ([hk] if hk else []), sort_keys=True).encode()).hexdigest()[:16]
     os.makedirs(CACHE, exist_ok=True)
     path = os.path.join(CACHE, f'{vkey}_{h}.wav')
     if not os.path.exists(path):
