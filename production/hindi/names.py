@@ -17,6 +17,9 @@ How each kind of voice gets the word right:
 - Words that are also English ("main", "par", "se", "ka") count as Hindi only next to another Hindi word,
   so "the main road" stays English and "Main kuch nahi" is Hindi.
 - "Chacha's", "Nani's": the 's is read in English after the Hindi word.
+- Voices that read Devanagari themselves (ElevenLabs, any new engine): devanagari_text() swaps each Hindi word
+  for its Devanagari before the line is sent, so the voice says it the Hindi way. Captions keep the Roman spelling.
+- Series with their own word list (Vedas bbanim INDIC): plain_words() gives the shared words to add to it.
 """
 import json, os, re
 
@@ -133,3 +136,48 @@ def install(g):
         return ''.join(res)
 
     g['has_hindi'], g['phonemes'], g['edge_text'], g['hindi_spans'] = has_hindi, phonemes, edge_text, hindi_spans
+
+
+def spans(text, words=None):
+    """[(start, end, lower-case word, is_hindi)] for a line, with no kit needed. words: extra {roman: devanagari}."""
+    known = dict((k, v['hi']) for k, v in WORDS_LEX.items() if v.get('hi'))
+    known.update(words or {})
+    out = []
+    for m in _WORD.finditer(text):
+        w = m.group(0)
+        base = w[:-2] if w.lower().endswith("'s") and w[:-2].lower() in known else w
+        out.append([m.start(), m.start() + len(base), base.lower(), False])
+    for s in out:
+        s[3] = s[2] in known and s[2] not in AMBIG
+    changed = True
+    while changed:
+        changed = False
+        for i, s in enumerate(out):
+            if not s[3] and s[2] in AMBIG and s[2] in known and any(
+                    0 <= j < len(out) and out[j][3] for j in (i - 1, i + 1)):
+                s[3] = changed = True
+    return out, known
+
+
+def devanagari_text(text, words=None, skip=()):
+    """The line with every Hindi word in Devanagari, for voices that read Hindi script (ElevenLabs eleven_v3 and
+    multilingual models). "Gulab jamun aur tikki!" -> "गुलाब जामुन और टिक्की!". English words stay as they are;
+    "Nani's" -> "नानी's". skip: words to leave in Roman letters."""
+    sp, known = spans(text, words)
+    res, pos = [], 0
+    for a, b, w, hindi in sp:
+        res.append(text[pos:a])
+        res.append(known[w] if hindi and w not in skip else text[a:b])
+        pos = b
+    res.append(text[pos:])
+    return ''.join(res)
+
+
+def plain_words():
+    """{roman word: devanagari} for words that are never English, for series that keep their own word list."""
+    return {k: v['hi'] for k, v in WORDS_LEX.items() if v.get('hi') and k not in AMBIG}
+
+
+def hindi_words_in(text, words=None):
+    """The Hindi words of a line that the shared list knows (for review sheets and checks)."""
+    return [w for a, b, w, h in spans(text, words)[0] if h]

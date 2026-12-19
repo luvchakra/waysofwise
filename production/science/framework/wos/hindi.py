@@ -164,3 +164,19 @@ def edge_text(text):
             return w
         return r[0].upper() + r[1:] if w[0].isupper() else r.lower()
     return re.sub(r"[A-Za-z']+", sub, text)
+
+
+# The shared list of Hindi names and words for every series (production/hindi/lexicon.json; Superstitions joined
+# it 2026-12-19, Kunal: every Hindi word in every new episode said right). It adds its words to the lists above,
+# wins where both have a word, and makes has_hindi, phonemes and edge_text know which voice speaks.
+# Add new words there, not here (extra10.py's additions still work).
+def _load_shared():
+    import importlib.util, os
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'hindi', 'names.py')
+    spec = importlib.util.spec_from_file_location('hindi_names', p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    m.install(globals())
+
+
+_load_shared()

@@ -1,0 +1,24 @@
+# Fails a pull request when a story or narration file of any series uses a word that looks Hindi but is in no word
+# list, so no new episode reaches the voices with a Hindi word read by English rules (Kunal, 2026-12-19).
+# Fix: add the word to production/hindi/lexicon.json (Hindi, with Devanagari) or production/hindi/not_hindi.txt.
+name: Hindi words guard
+on:
+  pull_request:
+    paths: ['production/**', '.github/workflows/hindi-guard.yml']
+  push:
+    branches: [main]
+    paths: ['production/**', '.github/workflows/hindi-guard.yml']
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  guard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {lfs: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q wordfreq
+      - name: Every Hindi word in every story is in the shared lexicon
+        run: python3 production/tools/hindi_guard.py
