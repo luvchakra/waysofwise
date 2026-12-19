@@ -308,7 +308,8 @@ def obox(d, x, y, w, h, dep, col, top=None, side=None, outline=(32, 28, 40)):
 
 def px_rect(d, x0, y0, P, cells, col):
     for (cx, cy, cw, ch) in cells:
-        d.rectangle([x0 + cx * P, y0 + cy * P, x0 + (cx + cw) * P - 1, y0 + (cy + ch) * P - 1], fill=col + (255,))
+        xa, ya = x0 + cx * P, y0 + cy * P
+        d.rectangle([xa, ya, max(xa, x0 + (cx + cw) * P - 1), max(ya, y0 + (cy + ch) * P - 1)], fill=col + (255,))
 
 
 def face(d, x0, y0, P, mouth, blinkk, look, kind='kid', eye=(30, 30, 40)):
