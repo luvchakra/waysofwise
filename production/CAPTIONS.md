@@ -35,6 +35,22 @@ them or anything else, so captions end at `text_area.captions_y1` (58%), not at 
 - **Superstitions, English, Science, Numbers** (wos/eng/sci/num engines): the engine picks the slot per shot from where every character and head is, and pages long lines (`caption_pages`). Until 2026-12-15 eng/sci/wos let a long line run to 3-7 lines, which pushed low-slot captions down over the player's title (English S1E1); episodes rendered before then can still show that.
 - **Vedas**: the engine (production/vedas/animation-framework/bbanim/safecap.py) picks the slot per shot from the characters and busy background art, pages long lines 2 at a time, and writes a clean copy with every render.
 
+## Characters and key props (scene guard)
+
+Kunal 2026-12-19: every new video must keep to the Instagram safe zones, and characters must not cover the
+props being talked about. `safe-zones.json` → `key_content` holds the rule; `production/tools/scene_guard.py`
+checks it. A renderer records what it drew in each sampled frame (actors with their alpha masks, key props as
+boxes, after the camera) and calls `scene_guard.check(items)`:
+
+- every character's visible pixels stay inside x 0.06–0.87 (clear of the edge and the Reels / player button
+  rail) and below y 0.14; the top 35% of each character (the face) stays above y 0.78 (the Reels caption band);
+- a character may be hidden by characters in front of it for at most 30%, a key prop for at most 25%;
+- characters fading, or walking in or out of the picture, are skipped.
+
+Wired in: Computers (Blockpur) — `render.py safecheck cmp01` runs before every render in
+`.github/workflows/comp-blockpur.yml` and stops the render if anything fails. Other series need their renderer
+to record items the same way before the guard can cover them.
+
 ## Checking
 
 `production/tools/caption_guard.py` lays out every spoken line of every story in every cairo framework (no voicing

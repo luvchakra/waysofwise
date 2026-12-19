@@ -105,6 +105,7 @@ def build(name):
     fg = None
     screen = None
     slot = 'upper_mid'
+    props = {}
     if name in ('shop', 'board', 'shop2', 'try', 'pull'):
         img = Image.new('RGBA', (W, H), rgb('f2dfb8') + (255,))
         g = grid()
@@ -177,6 +178,7 @@ def build(name):
         img.alpha_composite(ov)
         flowers(img, g, 6)
         slot = 'top'
+        props['gate'] = (x0, y0, x1, y1)
     elif name in ('forge', 'road'):
         img, g = field_base(5)
         g.box(8, 15, 1, 7, 16, 19, 'brick')
@@ -196,6 +198,9 @@ def build(name):
         gl = Image.new('RGBA', (W, H), (0, 0, 0, 0))
         ImageDraw.Draw(gl).ellipse([x0 - 120, y0 - 80, x0 + 320, y0 + 300], fill=(255, 170, 60, 90))
         img.alpha_composite(gl.filter(ImageFilter.GaussianBlur(40)))
+        fx0, fy0 = g.screen(10, 3, 15)
+        fx1, fy1 = g.screen(13, 0, 15)
+        props['forge'] = (fx0, fy0, fx1, fy1)
     elif name == 'window':
         img, g = field_base(6)
         g.box(4, 12, 1, 2, 17, 17, 'stone')
@@ -216,25 +221,29 @@ def build(name):
         d.rectangle([sx + 30, sy + 50, sx + 160, sy + 60], fill=(40, 40, 50, 255))
         flowers(img, g, 8)
         slot = 'top'
+        props['window'] = screen
     elif name == 'vault':
         img, g = field_base(7)
-        for k, x in enumerate((2, 5, 8, 11, 14)):
+        for k, x in enumerate((0, 3, 6, 9, 12)):
             col = ['blue', 'red', 'teal', 'blue', 'orange'][k]
-            g.box(x, x + 1, 1, 1, 13, 14, col)
-            g.box(x, x + 1, 2, 2, 13, 14, col)
+            g.box(x, x + 1, 1, 1, 19, 20, col)
+            g.box(x, x + 1, 2, 2, 19, 20, col)
         g.render(img)
         d = ImageDraw.Draw(img)
-        for k, x in enumerate((2, 5, 8, 11, 14)):
-            sx, sy = g.screen(x, 2, 13)
+        for k, x in enumerate((0, 3, 6, 9, 12)):
+            sx, sy = g.screen(x, 2, 19)
             d.rectangle([sx, sy + 56, sx + 128, sy + 72], fill=rgb('e9b949') + (255,))
             d.rectangle([sx + 52, sy + 44, sx + 76, sy + 84], fill=rgb('c99a2e') + (255,), outline=(90, 60, 20, 255), width=3)
             for f in range(3):
                 d.ellipse([sx + 14 + f * 40, sy + 90, sx + 30 + f * 40, sy + 106], fill=(255, 240, 200, 255))
         sign_g = g
-        sx, sy = g.screen(2, 4, 14)
+        sx, sy = g.screen(0, 4, 20)
         d.text((sx + 520, sy - 10), 'SANDOOK VAULT', font=pix(28), fill=(255, 255, 255, 255), anchor='mm',
                stroke_width=4, stroke_fill=(60, 40, 20, 255))
         flowers(img, g, 9)
+        vx0, vy0 = g.screen(0, 2, 20)
+        vx1, vy1 = g.screen(14, 0, 19)
+        props['vault'] = (vx0, vy0, vx1, vy1)
     elif name == 'game':
         img, g = field_base(8)
         g.box(-1, -1, 1, 4, 10, 10, 'teal'); g.box(2, 2, 1, 4, 10, 10, 'teal'); g.box(-1, 2, 5, 5, 10, 10, 'teal')
@@ -245,7 +254,10 @@ def build(name):
         ov = Image.new('RGBA', (W, H), (0, 0, 0, 0))
         ImageDraw.Draw(ov).rectangle([x0, y0, x1, y1], fill=(150, 240, 255, 110))
         img.alpha_composite(ov)
+        gx0, gy0 = g.screen(-1, 5, 10)
+        gx1, gy1 = g.screen(3, 0, 10)
+        props['gate'] = (gx0, gy0, gx1, gy1)
         flowers(img, g, 10)
     else:
         raise KeyError(name)
-    return dict(bg=img, grid=g, fg=fg, screen=screen, slot=slot)
+    return dict(bg=img, grid=g, fg=fg, screen=screen, slot=slot, props=props)

@@ -29,6 +29,8 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q numpy pillow
       - name: Voices from ElevenLabs history
         run: for ID in $(grep -E '^cmp[0-9]{2}$' episodes.txt); do python3 fetch_voices.py $ID; done
+      - name: Safe zones and blocking check (fails the render)
+        run: for ID in $(grep -E '^cmp[0-9]{2}$' episodes.txt); do python3 render.py safecheck $ID 4; done
       - name: Render
         run: |
           set -euo pipefail

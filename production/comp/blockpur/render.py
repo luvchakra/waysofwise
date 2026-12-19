@@ -41,6 +41,15 @@ SCALE = {'kabir': 1.8, 'chutki': 1.8, 'rafiq': 1.75, 'mausa': 1.3, 'jeebo': 1.25
 FLOAT = {'pixel': 250}
 NOSPEAK = {'narrator'}
 
+# Safe-zone / blocking check (Kunal 2026-12-19): while LAYOUT is a list, every actor and key prop drawn in a frame
+# is recorded here so safe_check() can test it against production/safe-zones.json.
+LAYOUT = None
+
+
+def rec(kind, name, box, mask=None, alpha=1.0):
+    if LAYOUT is not None:
+        LAYOUT.append(dict(kind=kind, name=name, box=tuple(float(b) for b in box), mask=mask, alpha=alpha))
+
 
 def load(path, name):
     spec = importlib.util.spec_from_file_location(name, path)
@@ -320,7 +329,8 @@ def place(ep, s, who, t):
     gy = spec[2] if len(spec) > 2 else 0
     g = S.build(setname(s))['grid']
     x, y = g.at(gx, gz, gy)
-    k = SCALE.get(who, 1.6)
+    x, y = fit_xy(ep, s, x, y)
+    k = SCALE.get(who, 1.6) * WORLD_K
     if setname(s) in ('shop', 'shop2', 'board', 'try', 'pull') and who == 'mausa':
         k = 0.95
     a = 1.0
@@ -351,12 +361,75 @@ def place(ep, s, who, t):
             q = ease(p / 0.9)
             y += (1 - q) * 120
             a = q
+        elif kind == 'exit':
+            if p > 0:
+                x += ease(min(p / 1.6, 1.0)) * 900
         elif kind == 'walk':
             if p < 1.4:
                 x += (1 - ease(max(p, 0) / 1.4)) * 600
     if setname(s) == 'walk':
-        x += (prog_shot(s, t) - 0.5) * 360
+        x += (prog_shot(s, t) - 0.5) * 2 * WALK_PAN
     return x, y, k, a
+
+
+# Blocky-world staging (Kunal 2026-12-19, Instagram safe zones): characters are drawn a little smaller, lifted so
+# their faces stay above the Reels caption band, and each shot's line-up is squeezed into the safe width.
+WORLD_K = 0.78
+SCROLL_UP = 300
+WALK_PAN = 90
+LIFT = 165
+
+
+def rest_width(who, k):
+    sp, (ax, ay) = sprite(who, 0, False, 0.0, 0.0, 0, round(k, 2))
+    bb = sp.getchannel('A').point(lambda q: 255 if q > 96 else 0).getbbox()
+    return bb[0] - ax, bb[2] - ax
+
+
+def fit_xy(ep, s, x, y):
+    f = s.get('_fit')
+    if f is None:
+        f = s['_fit'] = shot_fit(ep, s)
+    return f[0] + f[1] * (x - f[2]), y - LIFT
+
+
+def shot_fit(ep, s):
+    """(target centre, squeeze, source centre) so every character's rest pose fits the safe width at the camera's
+    closest zoom."""
+    g = S.build(setname(s))['grid']
+    zx0, _, z = cam_view(s['cam'], 1.0)
+    KC = SAFE['key_content']
+    lo, hi = (KC['x0'] * W + 14) / z + zx0, (KC['x1'] * W - 14) / z + zx0
+    if setname(s) == 'walk':  # the walk pans the line-up by +-WALK_PAN
+        lo, hi = lo + WALK_PAN, hi - WALK_PAN
+    spans = []
+    for who, spec in s['cast'].items():
+        x, _ = g.at(spec[0], spec[1], spec[2] if len(spec) > 2 else 0)
+        a, b = rest_width(who, SCALE.get(who, 1.6) * WORLD_K)
+        spans.append((x, a, b))
+    if not spans:
+        return (0.0, 1.0, 0.0)
+    left = min(x + a for x, a, b in spans)
+    right = max(x + b for x, a, b in spans)
+    c = (left + right) / 2
+    k = min(1.0, (hi - lo) / max(right - left, 1))
+    # squeeze centres, not widths: solve for the squeeze that fits the outer edges
+    xs = [x for x, a, b in spans]
+    m = (min(xs) + max(xs)) / 2
+    for _ in range(30):
+        l2 = min(m + k * (x - m) + a for x, a, b in spans)
+        r2 = max(m + k * (x - m) + b for x, a, b in spans)
+        if r2 - l2 <= hi - lo + 0.5:
+            break
+        k *= 0.97
+    l2 = min(m + k * (x - m) + a for x, a, b in spans)
+    r2 = max(m + k * (x - m) + b for x, a, b in spans)
+    shift = 0.0
+    if l2 < lo:
+        shift = lo - l2
+    elif r2 > hi:
+        shift = hi - r2
+    return (m + shift, k, m)
 
 
 def prog_shot(s, t):
@@ -397,6 +470,8 @@ def draw_actor(ep, s, img, who, t, ev):
         sp = sp.copy(); sp.putalpha(sp.getchannel('A').point(lambda q: int(q * a)))
     shadow(img, x, y, sp.width * 0.4 if who != 'pixel' else 60, FLOAT.get(who, 0))
     img.alpha_composite(sp, (int(x - ax), int(y - ay)))
+    if LAYOUT is not None:
+        rec('actor', who, (int(x - ax), int(y - ay), int(x - ax) + sp.width, int(y - ay) + sp.height), sp.getchannel('A'), a)
 
 
 def shadow(img, x, y, w, lift):
@@ -605,7 +680,8 @@ def back_props(ep, s, t, img, g, info):
             hi = min(2, int(prog(j4, t) * 4) - 1) if t < j4['t1'] else 2
             sp = scroll_panel(TOWER_STEPS, hi=hi)
         x0, y0 = g.at(4, 10, 1)
-        img.alpha_composite(sp, (int(x0 - sp.width / 2), int(y0 - sp.height - 30)))
+        img.alpha_composite(sp, (int(x0 - sp.width / 2), int(y0 - sp.height - SCROLL_UP)))
+        rec('prop', 'scroll', (x0 - sp.width / 2, y0 - sp.height - SCROLL_UP, x0 + sp.width / 2, y0 - SCROLL_UP))
         # the tower
         n = 0
         if j4 and t >= j4['t0'] + 1.0:
@@ -627,7 +703,8 @@ def back_props(ep, s, t, img, g, info):
             crossed = (0,) if t < g1['t1'] else (0, 2)
         sp = scroll_panel(TOWER_STEPS, hi=1 if j6 and t >= j6['t0'] else -1, crossed=crossed)
         x0, y0 = g.at(4, 10, 1)
-        img.alpha_composite(sp, (int(x0 - sp.width / 2), int(y0 - sp.height - 30)))
+        img.alpha_composite(sp, (int(x0 - sp.width / 2), int(y0 - sp.height - SCROLL_UP)))
+        rec('prop', 'scroll', (x0 - sp.width / 2, y0 - sp.height - SCROLL_UP, x0 + sp.width / 2, y0 - SCROLL_UP))
         if rd and t >= rd['t0']:
             n = int(min(15, (t - rd['t0']) * 9))
             for i in range(n):
@@ -637,7 +714,7 @@ def back_props(ep, s, t, img, g, info):
             spots = [(4.2, 11.0), (6.0, 11.5)]
             p5 = ep.ev(s, 'p5')
             if p5 and t >= p5['t0']:
-                spots += [(1.0, 10.5), (8.5, 10.0), (12.0, 11.0), (15.0, 10.5)]
+                spots += [(2.0, 10.5), (8.5, 10.0), (10.6, 11.0), (12.4, 9.5)]
             gadbads(img, g, t, spots, n6['t0'] + 1.5)
     if name == 'gate':
         m6, p2 = ep.ev(s, 'm6'), ep.ev(s, 'p2')
@@ -671,7 +748,7 @@ def back_props(ep, s, t, img, g, info):
     if name == 'vault':
         m9 = ep.ev(s, 'm9')
         p = prog(m9, t)
-        tx, ty = g.at(8.9, 13.5, 3)
+        tx, ty = g.at(6.9, 19.5, 3)
         if 0.45 < p:
             q = ease((p - 0.45) / 0.3)
             sx, sy = (1 - q) * 540 + q * tx, (1 - q) * 820 + q * (ty - 40)
@@ -703,16 +780,19 @@ def back_props(ep, s, t, img, g, info):
             for i in range(n):
                 sp = v.block_sprite(['red', 'blue', 'yellow', 'teal', 'orange'][i % 5], 34, 10, 17)
                 img.alpha_composite(sp, (int(bx - 17), int(by - 34 * (i + 1) - 17)))
+            rec('prop', 'tower', (bx - 17, by - 34 * n - 17, bx + 17, by + 17))
             if n >= 15 and not (m10 and t > m10['t0'] + 1.0):
                 paste_center(img, label('15', 40, (255, 255, 255), (60, 50, 120, 230), 'pix', (10, 14), 14), bx, by - 34 * 15 - 60)
         if k10 and t >= k10['t0']:
             e11 = ep.ev(s, 'k11')
             if t < e11['t1'] + 0.5:
-                sx, sy = g.at(6.6, 5.0)
-                paste_center(img, label('SCROLL:\nADD', 26, (120, 70, 30), (255, 240, 200, 245), 'pix', (14, 18), 10), sx + 150,
-                             sy - 470)
+                sx, sy = fit_xy(ep, s, *g.at(7.4, 5.0))
+                sx -= 150
+                lb = label('SCROLL:\nADD', 26, (120, 70, 30), (255, 240, 200, 245), 'pix', (14, 18), 10)
+                paste_center(img, lb, sx + 150, sy - 470)
+                rec('prop', 'scroll', (sx + 150 - lb.width / 2, sy - 470 - lb.height / 2, sx + 150 + lb.width / 2, sy - 470 + lb.height / 2))
         if p4 and t >= p4['t0'] and not (m10 and t > m10['t1']):
-            px, py = g.at(11.0, 6.0)
+            px, py = fit_xy(ep, s, *g.at(11.6, 9.5))
             bubble(img, px, py - 470, '15', 70)
         if m10 and t >= m10['t0']:
             tx, ty = g.at(10.9, 13.5, 3)
@@ -1051,16 +1131,27 @@ def end_overlay(ep, s, t, text, img):
 
 
 # ---------------------------------------------------------------- one frame
-def camera(img, cam, p):
+def cam_view(cam, p):
+    """(x0, y0, z): the part of the picture a camera shows, as its top-left corner and zoom."""
     if not cam:
-        return img
+        return 0.0, 0.0, 1.0
     z0, z1, fx, fy = cam
     z = z0 + (z1 - z0) * ease(p)
     if abs(z - 1) < 1e-3:
+        return 0.0, 0.0, 1.0
+    cw, ch = W / z, H / z
+    return min(max(fx - cw / 2, 0), W - cw), min(max(fy - ch / 2, 0), H - ch), z
+
+
+def camera(img, cam, p):
+    x0, y0, z = cam_view(cam, p)
+    if LAYOUT is not None:
+        for it in LAYOUT:
+            b = it['box']
+            it['box'] = ((b[0] - x0) * z, (b[1] - y0) * z, (b[2] - x0) * z, (b[3] - y0) * z)
+    if z == 1.0:
         return img
     cw, ch = W / z, H / z
-    x0 = min(max(fx - cw / 2, 0), W - cw)
-    y0 = min(max(fy - ch / 2, 0), H - ch)
     return img.transform((W, H), Image.EXTENT, (x0, y0, x0 + cw, y0 + ch), Image.BILINEAR)
 
 
@@ -1144,6 +1235,8 @@ def draw_real_actor(ep, s, img, who, t, ev):
     if a < 1:
         im = im.copy(); im.putalpha(im.getchannel('A').point(lambda q: int(q * a)))
     img.alpha_composite(im, (int(x - ax), int(y - ay)))
+    if LAYOUT is not None:
+        rec('actor', who, (int(x - ax), int(y - ay), int(x - ax) + im.width, int(y - ay) + im.height), im.getchannel('A'), a)
 
 
 def real_scene(ep, s, t, text):
@@ -1256,6 +1349,8 @@ def scene(ep, s, t, text):
             draw_actor(ep, s, img, who, t, ev)
         return img
     back_props(ep, s, t, img, g, info)
+    for pn, pb in info.get('props', {}).items():
+        rec('prop', pn, pb)
     order = sorted(s['cast'], key=lambda w_: -s['cast'][w_][1])
     for who in order:
         draw_actor(ep, s, img, who, t, ev)
@@ -1639,6 +1734,67 @@ def stills(ep_id, ts):
         frame(ep, int(float(t) * FPS))[0].save(f'{out}/{ep.id}_{float(t):06.1f}.png')
 
 
+# ---------------------------------------------------------------- safe zones and blocking (scene_guard)
+GUARD_SKIP_SETS = ('intro', 'title', 'words', 'pull')
+
+
+def _moving(ep, s, t):
+    """Actors that are entering or leaving at time t (their position is mid-animation)."""
+    out = set()
+    for who, (kind, idx) in s.get('enter', {}).items():
+        e = s['events'][idx] if isinstance(idx, int) else ep.ev(s, idx)
+        t0 = e['t0'] if e else s['t0']
+        if kind == 'drop':
+            t0 = s['t0'] + 0.2 + 0.25 * list(s['cast']).index(who)
+        if kind == 'exit' and t >= t0:
+            out.add(who)
+        elif t0 - 0.05 <= t < t0 + 1.6 or (kind in ('peek', 'walkin', 'walkin_r', 'leap') and t < t0):
+            out.add(who)
+    return out
+
+
+def _guard_shot(args):
+    ep_id, i, step = args
+    global LAYOUT
+    import scene_guard as G
+    ep = _EP.get(ep_id) or Ep(ep_id)
+    _EP[ep_id] = ep
+    s = ep.shots[i]
+    probs = []
+    t = s['t0'] + 0.5
+    while t < s['t1'] - 0.25:
+        LAYOUT = []
+        scene(ep, s, t, False)
+        for p in G.check(LAYOUT, W, H, skip=_moving(ep, s, t)):
+            probs.append((round(t, 1),) + p)
+        LAYOUT = None
+        t += step
+    return i, probs
+
+
+_EP = {}
+
+
+def safecheck(ep_id, step=0.75, jobs=4):
+    """Fails (exit 1) if a character or key prop leaves the safe area or is hidden. Prints one line per problem run."""
+    sys.path.insert(0, os.path.join(ROOT, '..', '..', 'tools'))
+    from multiprocessing import Pool
+    ep = Ep(ep_id)
+    idx = [i for i, s in enumerate(ep.shots) if s['set'] not in GUARD_SKIP_SETS]
+    with Pool(jobs) as pool:
+        res = dict(pool.map(_guard_shot, [(ep_id, i, step) for i in idx]))
+    bad = 0
+    for i in idx:
+        runs = {}
+        for t, rule, name, detail in res[i]:
+            runs.setdefault((rule, name), []).append((t, detail))
+        for (rule, name), v in runs.items():
+            bad += 1
+            print(f"shot {i} {ep.shots[i]['set']:6s} {v[0][0]:6.1f}-{v[-1][0]:6.1f}s  {rule:14s} {name:7s} {v[0][1]}")
+    print(f'{bad} problem(s) in {len(idx)} shots')
+    return bad
+
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     if cmd == 'sheet':
@@ -1647,5 +1803,7 @@ if __name__ == '__main__':
         stills(sys.argv[2], sys.argv[3:])
     elif cmd == 'video':
         video(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 4)
+    elif cmd == 'safecheck':
+        sys.exit(1 if safecheck(sys.argv[2], jobs=int(sys.argv[3]) if len(sys.argv) > 3 else 4) else 0)
     elif cmd == 'intro':
         intro_video()

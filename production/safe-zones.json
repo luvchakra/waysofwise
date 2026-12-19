@@ -70,5 +70,16 @@
   "web_player": {
     "_doc": "season.html shows the season line, title and nugget bottom-left over the picture while an episode plays. On every reference screen in player_guard.js that block starts below captions_y1.",
     "captions_clear_of_title": true
+  },
+  "key_content": {
+    "_doc": "Characters and key props (Kunal 2026-12-19: Instagram safe zones for every new video; characters must not cover the props being talked about). Checked by production/tools/scene_guard.py. x0/x1: every character stays inside (clear of the edge and the Reels/player button rail). y0: below the top bar. face_y1: the top face_frac of each character stays above the Reels caption. max_cover_*: share of a character / key prop that may be hidden by characters in front.",
+    "x0": 0.06,
+    "x1": 0.87,
+    "y0": 0.14,
+    "face_y1": 0.78,
+    "face_frac": 0.35,
+    "max_cover_actor": 0.3,
+    "max_cover_prop": 0.25,
+    "tolerance_px": 6
   }
 }
