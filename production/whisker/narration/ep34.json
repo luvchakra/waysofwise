@@ -1,0 +1,68 @@
+{
+ "episode": "ep34",
+ "title": "Every Day Is a Good Day",
+ "story_file": "framework/stories/ep34_goodday.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[wonder]Do you know what happiness is? Tiger didn't. So Tiger went around the whole alley, asking.",
+   "words": 16
+  },
+  {
+   "reuse": "k1",
+   "role": "kaalu",
+   "text": "I'll be happy when I catch the big rat behind the bakery."
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]Everyone said, when. When this, when that. But Whisker had a very different answer.",
+   "words": 14
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "mi1",
+   "text": "[thinking]Everybody was waiting to be happy. Isn't that funny?",
+   "words": 9
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "t1",
+   "text": "[small]Nobody had it now. Tiger felt a little sad.",
+   "words": 9
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "w2",
+   "text": "[wonder]Just the sun. On a paw. That was enough.",
+   "words": 9
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "t7",
+   "text": "[thinking]Can you guess what Whisker said?",
+   "words": 6
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "n7",
+   "text": "[wonder]Happiness had been waiting right here, all along.",
+   "words": 8
+  },
+  {
+   "id": "sn6",
+   "role": "narrator",
+   "after": "t10",
+   "text": "[sure]Look around you right now, little one. What is one small, happy thing you can notice? There. You found it.",
+   "words": 20
+  }
+ ]
+}

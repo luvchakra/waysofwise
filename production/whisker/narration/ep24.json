@@ -1,0 +1,61 @@
+{
+ "episode": "ep24",
+ "title": "Returning to the Root",
+ "story_file": "framework/stories/ep24_root.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[small]This is a soft story, about a very big question. One that every child wonders about sometime.",
+   "words": 17
+  },
+  {
+   "reuse": "t1",
+   "role": "tiger",
+   "text": "Whisker... are you going to die?"
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]Whisker could have said, don't worry. Instead, he took Tiger to see a falling leaf.",
+   "words": 15
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "n2b",
+   "text": "[small]Whisker was getting old.",
+   "words": 4
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "t2",
+   "text": "[small]Tiger's heart felt tight. Has your heart ever felt like that?",
+   "words": 11
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "w4c",
+   "text": "[wonder]New leaves, from old ones. Nothing wasted. Nothing lost.",
+   "words": 9
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "w7d",
+   "text": "[wonder]The people we love live on, in the kind things we do.",
+   "words": 12
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "n8",
+   "text": "[sure]Love never really ends, little one. It lives in you, in every kind thing you do. Hold someone you love close tonight.",
+   "words": 22
+  }
+ ]
+}

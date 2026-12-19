@@ -1,0 +1,61 @@
+{
+ "episode": "ep19",
+ "title": "Worn Out, and Made New",
+ "story_file": "framework/stories/ep19_mended.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[small]Do you have a scar, or a mark, that you wish you could hide? Tiger had a bent tail. And Tiger hated it.",
+   "words": 23
+  },
+  {
+   "reuse": "m1",
+   "role": "mithu",
+   "text": "Why is your tail wonky?"
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]Tiger wanted to hide forever. But Whisker knew a secret about broken things.",
+   "words": 13
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "n4",
+   "text": "[small]Being different can feel so lonely.",
+   "words": 6
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "w2",
+   "text": "[thinking]Undo it, or heal it. They sound the same. But they're not.",
+   "words": 12
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "n8",
+   "text": "[wonder]A scar is part of a story. Maybe a brave one.",
+   "words": 11
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "m2",
+   "text": "[wonder]The tail Tiger hated was the very thing that helped.",
+   "words": 10
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "w6",
+   "text": "[sure]Your marks and scars are part of your story, little one. They make you you. And you are wonderful.",
+   "words": 19
+  }
+ ]
+}

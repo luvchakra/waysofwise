@@ -1,0 +1,61 @@
+{
+ "episode": "ep30",
+ "title": "Front and Back Follow Each Other",
+ "story_file": "framework/stories/ep30_elephant.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[wonder]One dark night, something enormous came to the lane. Nobody could see it. But everybody touched it.",
+   "words": 17
+  },
+  {
+   "reuse": "k1a",
+   "role": "kaalu",
+   "text": "It's a snake!"
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]A snake? A tree? A wall? The cats argued all night. Who was right?",
+   "words": 14
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "b1b",
+   "text": "[thinking]A tree? It didn't sound like a snake at all.",
+   "words": 10
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "q3",
+   "text": "[small]Everyone was so sure. And everyone was cross.",
+   "words": 8
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "n5",
+   "text": "[wonder]An elephant! Can you believe it?",
+   "words": 6
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "w4",
+   "text": "[thinking]Walk around. Ask. And believe them. That's a good way to learn.",
+   "words": 12
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "t6",
+   "text": "[sure]Everyone sees a little piece, little one. Listen to what others saw, and together you'll see the whole thing.",
+   "words": 19
+  }
+ ]
+}

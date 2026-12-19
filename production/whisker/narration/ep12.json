@@ -1,0 +1,61 @@
+{
+ "episode": "ep12",
+ "title": "The Usefulness of the Useless",
+ "story_file": "framework/stories/ep12_useless.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[small]Every cat in the alley was good at something. Every cat, except Tiger. Or so Tiger thought.",
+   "words": 17
+  },
+  {
+   "reuse": "t1",
+   "role": "tiger",
+   "text": "And what am I good for? I can't catch rats. I can't scare dogs. I'm useless."
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]Then a truck came, and a storm came. And the alley found out what useless really means.",
+   "words": 17
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "t1",
+   "text": "[small]Tiger thought nobody needed a cat like that.",
+   "words": 8
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "man1",
+   "text": "[thinking]Useless. That word again.",
+   "words": 4
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "t2",
+   "text": "[wonder]The one thing nobody wanted was keeping everyone safe.",
+   "words": 9
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "t3",
+   "text": "[sure]And Tiger's purr had kept the thunder away. That is a gift too.",
+   "words": 13
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "w3",
+   "text": "[sure]You are not useless, little one. Nobody is. Some gifts just don't have a name yet. Keep looking for yours.",
+   "words": 20
+  }
+ ]
+}

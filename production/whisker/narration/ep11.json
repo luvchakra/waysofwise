@@ -1,0 +1,61 @@
+{
+ "episode": "ep11",
+ "title": "Giving Without Holding On",
+ "story_file": "framework/stories/ep11_giving.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[excited]A gold bottle cap, with a red star in the middle. The most beautiful present in the whole neighbourhood. And it was for Whisker.",
+   "words": 24
+  },
+  {
+   "reuse": "t1",
+   "role": "tiger",
+   "text": "For you!"
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[small]But Whisker just said thank you, and closed his eyes. Tiger's heart sank.",
+   "words": 13
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "n4",
+   "text": "[small]That was it? No wow? No purr?",
+   "words": 7
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "b2",
+   "text": "[thinking]It was a good question. Why do we give presents?",
+   "words": 10
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "w5",
+   "text": "[wonder]The sun just shines. Every day. For everyone.",
+   "words": 8
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "t7",
+   "text": "[wonder]He had kept every single one. Without saying a word.",
+   "words": 10
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "w7",
+   "text": "[sure]Give with a happy heart, little one, like the sun. The gift has already done its work when you let it go.",
+   "words": 22
+  }
+ ]
+}

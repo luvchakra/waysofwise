@@ -1,0 +1,61 @@
+{
+ "episode": "ep29",
+ "title": "The Sage Does Not Hoard",
+ "story_file": "framework/stories/ep29_hoard.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[excited]Tiger started collecting things. Shiny things, funny things, broken things. And then Tiger couldn't stop.",
+   "words": 15
+  },
+  {
+   "reuse": "t1",
+   "role": "tiger",
+   "text": "Can't. I'm guarding."
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]Then, one cold rainy night, the whole alley needed the drum. And it was full.",
+   "words": 15
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "n2",
+   "text": "[wonder]Each new treasure felt wonderful. For a little while.",
+   "words": 9
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "t2",
+   "text": "[thinking]Do you own your things? Or do your things own you?",
+   "words": 11
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "n9",
+   "text": "[small]The things. Or Mithu. Tiger could only keep one.",
+   "words": 9
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "t4",
+   "text": "[wonder]With the things gone, there was room for the moon.",
+   "words": 10
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "n13",
+   "text": "[sure]Things are nice, little one. But friends are better. Keep room in your heart, and in your drum, for the ones you love.",
+   "words": 23
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "episode": "ep48",
+ "title": "To Speak Little Is Natural",
+ "story_file": "framework/stories/ep48_fluff.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[small]Tiger had a secret about Bruno. A juicy one. And Tiger told just one friend.",
+   "words": 15
+  },
+  {
+   "reuse": "t1",
+   "role": "tiger",
+   "text": "Don't tell anyone, but Bruno is scared of the dark."
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]Just one. But secrets don't stay in one place. They fly like fluff on the wind.",
+   "words": 16
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "k1",
+   "text": "[small]Can you hear how the secret grew, each time it was told?",
+   "words": 12
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "t2",
+   "text": "[small]Just once was enough.",
+   "words": 4
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "t3",
+   "text": "[thinking]Words are like fluff. Once they fly, you can't catch them again.",
+   "words": 12
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "t4",
+   "text": "[wonder]Tiger was scared too. That was a kind thing to say.",
+   "words": 11
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "t5",
+   "text": "[sure]Before you share something about someone, little one, ask, would I say this if they were here? Kind words, only.",
+   "words": 20
+  },
+  {
+   "id": "sn6",
+   "role": "narrator",
+   "after": "wz",
+   "text": "[small]And that, little one, is the end of our story. Thank you for walking with us. Sleep softly.",
+   "words": 18
+  }
+ ]
+}

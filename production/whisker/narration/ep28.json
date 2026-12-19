@@ -1,0 +1,61 @@
+{
+ "episode": "ep28",
+ "title": "The Work Is Done, Then Forgotten",
+ "story_file": "framework/stories/ep28_forgotten.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[excited]Tiger did a really good deed. And then told everyone. Again. And again. And again.",
+   "words": 15
+  },
+  {
+   "reuse": "t0",
+   "role": "tiger",
+   "text": "Did I ever tell you about the time..."
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]Soon, nobody wanted to listen. But Whisker had a secret of his own, hidden in the night.",
+   "words": 17
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "n1c",
+   "text": "[wonder]It was a truly kind thing to do.",
+   "words": 8
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "t1",
+   "text": "[small]Tiger wanted a thank you. Don't we all, sometimes?",
+   "words": 9
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "w3",
+   "text": "[wonder]Every night, all alone. And he never told anyone.",
+   "words": 9
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "n8b",
+   "text": "[thinking]Can you keep a kind secret? It's harder than it sounds.",
+   "words": 11
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "w5",
+   "text": "[sure]Do kind things, little one, even when nobody sees. The warm feeling inside is the best thank you of all.",
+   "words": 20
+  }
+ ]
+}

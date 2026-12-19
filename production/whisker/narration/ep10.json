@@ -1,0 +1,61 @@
+{
+ "episode": "ep10",
+ "title": "Spring Comes, and the Grass Grows by Itself",
+ "story_file": "framework/stories/ep10_spring.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[wonder]In a cracked clay pot, a tiny green shoot appeared. Tiger checked on it every single day.",
+   "words": 17
+  },
+  {
+   "reuse": "t3",
+   "role": "tiger",
+   "text": "It's stopped. It's broken. It's not growing anymore."
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]So Tiger decided to help it hurry up. And that was a very big mistake.",
+   "words": 15
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "t2",
+   "text": "[excited]A whole mango tree! Tiger could hardly wait.",
+   "words": 8
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "t4",
+   "text": "[small]Tiger only wanted to help. Have you ever helped too fast?",
+   "words": 11
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "n6c",
+   "text": "[wonder]It had been growing all along, under the soil, where no one could see.",
+   "words": 14
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "t6b",
+   "text": "[thinking]Underneath, where no one can see. Just like you, growing a little every day.",
+   "words": 14
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "w6",
+   "text": "[sure]If something feels slow, little one, keep going. You are growing too, even on the days you can't see it.",
+   "words": 20
+  }
+ ]
+}

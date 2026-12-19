@@ -1,0 +1,61 @@
+{
+ "episode": "ep04",
+ "title": "The Finger Is Not the Moon",
+ "story_file": "framework/stories/ep04_moon.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[small]Have you ever heard someone say something about you, and your heart went thump? Tiger heard it from behind the scrap pile.",
+   "words": 22
+  },
+  {
+   "reuse": "m0",
+   "role": "megh",
+   "text": "Tiger is such a fool."
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]Tiger was sure. Megh was no friend at all. Or was she?",
+   "words": 12
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "t3b",
+   "text": "[small]It hurt so much, Tiger never stopped to hear the rest.",
+   "words": 11
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "t5",
+   "text": "[thinking]A paw is only a pointer. What did it point at?",
+   "words": 11
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "n5",
+   "text": "[wonder]Bruno was hurt. And Megh was looking after him.",
+   "words": 9
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "m3",
+   "text": "[small]Oh. That was the other half of the sentence.",
+   "words": 9
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "w7",
+   "text": "[sure]So when words sting, little one, ask gently, and listen to the whole sentence. It might be a kind one.",
+   "words": 20
+  }
+ ]
+}

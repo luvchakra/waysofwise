@@ -1,0 +1,61 @@
+{
+ "episode": "ep35",
+ "title": "Seeing the Small Is Called Clarity",
+ "story_file": "framework/stories/ep35_clarity.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[excited]Tiger was so busy thinking about Friday, that Tiger missed everything happening today.",
+   "words": 13
+  },
+  {
+   "reuse": "t1",
+   "role": "tiger",
+   "text": "Whisker! The festival's on Friday! Three carts of sweets! And I've been thinking where to stand, and..."
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]Whisker asked three simple questions. And Tiger couldn't answer a single one.",
+   "words": 12
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "w4",
+   "text": "[small]Tiger's head had been somewhere else, the whole way.",
+   "words": 9
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "w5",
+   "text": "[thinking]Slowly. That's hard, when you're excited. Can you walk slowly?",
+   "words": 10
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "n9",
+   "text": "[wonder]So much, in just one little alley.",
+   "words": 7
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "m2",
+   "text": "[wonder]Slowing down helped Tiger see a friend who needed help.",
+   "words": 10
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "n12",
+   "text": "[sure]Be here, little one, right where your paws are. You'll see so many beautiful things. And maybe someone who needs you.",
+   "words": 21
+  }
+ ]
+}

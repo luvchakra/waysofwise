@@ -1,0 +1,61 @@
+{
+ "episode": "ep27",
+ "title": "Dim and Dark, Yet Something True Within",
+ "story_file": "framework/stories/ep27_fog.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[small]Have you ever been somewhere, and you couldn't see the way home? That is what happened to Tiger, high on the cinema roof.",
+   "words": 23
+  },
+  {
+   "reuse": "t2",
+   "role": "tiger",
+   "text": "I can't get down! I can't see the ledge!"
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]Everything had turned white. And the ledge was gone. Or was it?",
+   "words": 12
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "n4",
+   "text": "[small]Tiger was scared. Really scared.",
+   "words": 5
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "w4",
+   "text": "[thinking]The ledge was still there. The fog had only hidden it.",
+   "words": 11
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "w5",
+   "text": "[thinking]Can you be scared, and still take one step? Tiger was about to find out.",
+   "words": 15
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "n10",
+   "text": "[wonder]Something always held. One step at a time.",
+   "words": 8
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "t7",
+   "text": "[sure]When things feel foggy and scary, little one, remember what you know is true. Then take one small, brave step.",
+   "words": 20
+  }
+ ]
+}

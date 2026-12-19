@@ -1,0 +1,61 @@
+{
+ "episode": "ep45",
+ "title": "A Tree That Fills the Arms Grows from a Tiny Shoot",
+ "story_file": "framework/stories/ep45_shoot.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[wonder]There was a shiny path on top of the wall. Made by one old cat's paws, every morning, for eleven years.",
+   "words": 21
+  },
+  {
+   "reuse": "a1",
+   "role": "amma",
+   "text": "Again! Every day! Every single day, this one!"
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]And Tiger had made a path too. A naughty one. Can a cat unwalk it?",
+   "words": 15
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "w2",
+   "text": "[wonder]One step, every day. That's how paths are made.",
+   "words": 9
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "n6",
+   "text": "[small]The paws just did it. Have your paws ever done that?",
+   "words": 11
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "n8",
+   "text": "[small]Changing a habit is hard. And that's okay.",
+   "words": 8
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "n12b",
+   "text": "[wonder]A new path, made one day at a time.",
+   "words": 9
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "n14",
+   "text": "[sure]If you want a new habit, little one, do it a little every day. One day, your paws will go there all by themselves.",
+   "words": 24
+  }
+ ]
+}

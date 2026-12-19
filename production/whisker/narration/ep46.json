@@ -1,0 +1,68 @@
+{
+ "episode": "ep46",
+ "title": "Let It Go, or Be Dragged",
+ "story_file": "framework/stories/ep46_dragged.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[excited]Sultan gave Tiger a funny little present. It made the whole world swirly and wonderful. At first.",
+   "words": 17
+  },
+  {
+   "reuse": "t1",
+   "role": "tiger",
+   "text": "Is there more?"
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]Soon Tiger wanted more, and more. And forgot all about the alley, and friends.",
+   "words": 14
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "t3",
+   "text": "[small]Later. Not now. Tiger kept saying it to friends.",
+   "words": 9
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "n9",
+   "text": "[small]The fun was getting shorter. And everything else felt grey.",
+   "words": 10
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "w3",
+   "text": "[thinking]Who has whom? Whisker asked such hard questions.",
+   "words": 8
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "n15",
+   "text": "[wonder]Turning around was hard. It was brave too.",
+   "words": 8
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "n18",
+   "text": "[wonder]The world had its colours again.",
+   "words": 6
+  },
+  {
+   "id": "sn6",
+   "role": "narrator",
+   "after": "w7",
+   "text": "[sure]If something fun starts to make you forget your friends, little one, it's time to stop. Your real treasures are waiting outside.",
+   "words": 22
+  }
+ ]
+}

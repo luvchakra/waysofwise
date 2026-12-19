@@ -1,0 +1,61 @@
+{
+ "episode": "ep17",
+ "title": "A Storm Does Not Last All Day",
+ "story_file": "framework/stories/ep17_storm.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[small]This is a gentle story, about a sad day. One morning, the tea stall didn't open.",
+   "words": 16
+  },
+  {
+   "reuse": "t1",
+   "role": "tiger",
+   "text": "I don't want to feel like this. How do I make it stop?"
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[small]Tiger had a heavy stone of a feeling. And Whisker had a secret about sadness.",
+   "words": 15
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "n4",
+   "text": "[small]Have you ever lost someone you love? It feels just like this.",
+   "words": 12
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "w2",
+   "text": "[thinking]Let it rain. It's alright to feel sad. It's alright to cry.",
+   "words": 12
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "w4",
+   "text": "[small]So Tiger did not hurry. Tiger just sat with Whisker, and let it rain.",
+   "words": 14
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "t6",
+   "text": "[wonder]The love was still there. Only its shape had changed.",
+   "words": 10
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "w6",
+   "text": "[sure]If you ever feel sad, little one, let yourself cry. Find someone warm to sit with. And remember, the sun always comes back.",
+   "words": 23
+  }
+ ]
+}

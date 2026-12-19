@@ -1,0 +1,68 @@
+{
+ "episode": "ep43",
+ "title": "Knowing Yourself Is True Wisdom",
+ "story_file": "framework/stories/ep43_mirror.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[upset]Megh hissed. Mithu ran. The tea boy splashed. Even the pigeons flew away! Everyone was horrible today. Or were they?",
+   "words": 20
+  },
+  {
+   "reuse": "t1",
+   "role": "tiger",
+   "text": "Everyone is horrible today."
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]Tiger was sure the whole alley was grumpy. Whisker just pointed at a puddle.",
+   "words": 14
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "t2b",
+   "text": "[thinking]Hmm. Everyone, on the same day. Isn't that strange?",
+   "words": 9
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "t5",
+   "text": "[small]On her tail. Oh dear.",
+   "words": 5
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "t7b",
+   "text": "[thinking]Can you guess who the problem really was?",
+   "words": 8
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "t8",
+   "text": "[small]The grumpy cat in the puddle was Tiger.",
+   "words": 8
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "t9",
+   "text": "[wonder]Sometimes a bad night makes a cross day. And that's alright.",
+   "words": 11
+  },
+  {
+   "id": "sn6",
+   "role": "narrator",
+   "after": "n7",
+   "text": "[sure]When everyone seems grumpy, little one, look in the mirror. Ask, how am I feeling? A kind word can change the whole day.",
+   "words": 23
+  }
+ ]
+}

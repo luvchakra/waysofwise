@@ -1,0 +1,61 @@
+{
+ "episode": "ep37",
+ "title": "Which Is Dearer, Name or Body?",
+ "story_file": "framework/stories/ep37_body.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[excited]There was going to be a race! Along the top of every wall. And Tiger wanted to win more than anything.",
+   "words": 21
+  },
+  {
+   "reuse": "t1",
+   "role": "tiger",
+   "text": "No time! Kesar's faster on the corners!"
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]Tiger trained day and night. No food. No sleep. Can you guess what happened on race day?",
+   "words": 17
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "n4",
+   "text": "[small]Tiger's tummy was empty. Tiger's eyes were heavy.",
+   "words": 8
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "n6c",
+   "text": "[small]All that training. And Tiger didn't even finish.",
+   "words": 8
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "w3b",
+   "text": "[thinking]A name, or feeling well. Which would you choose?",
+   "words": 9
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "n9c",
+   "text": "[wonder]A rested body runs happily.",
+   "words": 5
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "n10",
+   "text": "[sure]Look after your body, little one. Eat, sleep, and play in the sun. It's the only home you'll ever have.",
+   "words": 20
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "episode": "ep36",
+ "title": "Fill the Bowl to the Brim",
+ "story_file": "framework/stories/ep36_brim.py",
+ "cold_open": [
+  {
+   "id": "co1",
+   "role": "narrator",
+   "text": "[excited]A whole tray of samosas! Hot, and crispy, and nobody was looking.",
+   "words": 12
+  },
+  {
+   "reuse": "t1",
+   "role": "tiger",
+   "text": "There are nine left!"
+  },
+  {
+   "id": "co3",
+   "role": "narrator",
+   "text": "[thinking]Tiger wanted every last one. And that was when everything went wrong.",
+   "words": 12
+  }
+ ],
+ "narration": [
+  {
+   "id": "sn1",
+   "role": "narrator",
+   "after": "w2",
+   "text": "[thinking]Three is a feast. But Tiger wasn't listening.",
+   "words": 8
+  },
+  {
+   "id": "sn2",
+   "role": "narrator",
+   "after": "n8",
+   "text": "[small]Uh oh.",
+   "words": 2
+  },
+  {
+   "id": "sn3",
+   "role": "narrator",
+   "after": "n14",
+   "text": "[small]Nothing. After all that running.",
+   "words": 5
+  },
+  {
+   "id": "sn4",
+   "role": "narrator",
+   "after": "w4",
+   "text": "[wonder]Whisker had saved a share for Tiger. Wasn't that kind?",
+   "words": 10
+  },
+  {
+   "id": "sn5",
+   "role": "narrator",
+   "after": "w7",
+   "text": "[sure]When you're eating something yummy, little one, stop and ask, am I still hungry? Enough is a lovely place to stop.",
+   "words": 21
+  }
+ ]
+}
