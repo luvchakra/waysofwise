@@ -4,6 +4,7 @@ import math
 from num.engine import *
 from num.staging import *
 from num.quiz import quiz
+from num.intro import series_intro
 
 EP = Episode(
     id='num05', title='The Missing Kilo', subtitle='The Ways of Numbers · Episode 5',
@@ -26,6 +27,10 @@ EP.lines([
     ('d1', 'dadi_n', "[sure]Babloo, weigh one kilo of rice for Noor's Ammi. The one kilo weight is on the scale."),
     ('b1', 'babloo', "[shock]Dadi! The one kilo weight is gone! There's only a five hundred gram weight and some small ones."),
     ('gi1', 'gilli', "[worried]Um... I didn't take it. I definitely did not take it."),
+    # cliffhanger: ends on the open question, then the series intro
+    ('c1', 'narrator', "[tense]Just then, the shop door swung open. Noor's Ammi was here... and she was in a hurry."),
+    ('c2', 'babloo', "[scared]One kilo of rice, right now? With no one kilo weight? Dadi, what do we do?"),
+    # 2 (after the intro) Shunya has an idea
     ('c0', 'shunya', "[smug]No one kilo weight? Hmm. Who says you need one?"),
     # 2 two 500 g: sum 1
     ('s1', 'shunya', "[kind]A kilogram is a thousand grams. So you can make one kilo out of smaller weights, if they add up to a thousand."),
@@ -54,25 +59,26 @@ EP.lines([
 ])
 
 # ================================================================ 1. cold open
-EP.shot('scale', lines=['nr1', 'd1'], pre=0.9, post=0.3, music='playful', **SHOP,
+EP.shot('scale', reel_lines=['d1'], lines=['nr1', 'd1'], pre=0.9, post=0.3, music='playful', **SHOP,
         cam=move(WIDE, (560, 1240, 1.12)), sfx=[(0.3, 'birds')],
         actors=[gilli(look=(-0.5, 0.6), smile=0.6),
                 babloo(arms='down', expr='curious', look=(0.8, -0.3), turn=0.4),
                 dadi(arms=pick('d1', 'down', 'point_l'), expr='kind', look=(-0.8, -0.1))])
-EP.shot('gone', lines=['b1', 'gi1'], pre=0.2, post=0.4, **SHOP,
+EP.shot('gone', reel_lines=['b1'], lines=['b1', 'gi1'], pre=0.2, post=0.4, **SHOP,
         cam=move((560, 1260, 1.1), (680, 1100, 1.2)), sfx=[(0.1, 'boing')],
         actors=[gilli(look=(-0.2, 0.8), smile=pick('gi1', 0.3, -0.2), brows=pick('gi1', 0, 1), shake=pick('gi1', 0, 0.6)),
                 babloo(arms='up', expr='shock', look=(0.6, -0.4), turn=0.4, jump=after('b1', 0.2, 0, 0, 0.5)),
                 dadi(at=(780, 1872), arms='hips', expr='curious', look=(-0.8, -0.1))])
-EP.shot('cliffhanger', lines=['c0'], pre=0.6, post=0.8, music='tension', **SHOP,
-        cam=move((800, 1100, 1.6), ON_SH), sfx=[(0.3, 'ting')],
-        actors=[shunya(alpha=lambda tl, d: smooth((tl - 0.3) / 0.6), smile=0.8, brows=-0.5, arms='hips', look=(-0.6, 0.4))])
-EP.shot('title', dur=6.8, music='intro', **SHOP, cam=move(WIDE, (540, 1180, 1.06)),
-        actors=[gilli(look=(-0.5, 0.5), smile=0.3),
-                babloo(arms='chin', expr='thinking', look=(0.6, -0.3), turn=0.3)])
+EP.shot('cliffhanger', lines=['c1', 'c2'], pre=0.3, post=1.1, music='tension', **SHOP,
+        cam=move((540, 1250, 1.08), (500, 1380, 1.22)), sfx=[(0.4, 'bell'), (at('c2', 0.2, end=True), 'gulp')],
+        actors=[gilli(look=(-0.2, 0.8), smile=-0.2, brows=1),
+                babloo(arms=pick('c2', 'down', 'up'), expr=pick('c2', 'curious', 'shock'), look=(0.8, -0.3), turn=0.4,
+                       shake=pick('c2', 0, 0.3)),
+                dadi(arms='hips', expr='worried', look=(-0.8, -0.1))])
+series_intro(EP)   # the same series intro in every episode (num/intro.py)
 
 # ================================================================ 2. two 500 g: sum 1
-EP.shot('thousand', lines=['s1'], pre=0.4, post=0.5, music='playful', **SUMS, sub='top',
+EP.shot('thousand', reel_lines=['s1'], lines=['c0', 's1'], pre=0.4, post=0.5, music='playful', **SUMS, sub='top',
         rows=[[KG, '=', '1000 g']], row_y=(720,), row_s=1.5, cam=fixed(540, 960, 1.0), sfx=[(0.4, 'pop')],
         actors=[shunya(at=SH_LOW, scale=1.0, smile=0.8, arms='present', look=(0, -0.5))])
 quiz(EP, 1, 'nr2', '1 kg = 1000 g. How many 500 g weights make 1 kg?', ['2', '5', '10'], 0,

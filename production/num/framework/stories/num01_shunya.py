@@ -2,6 +2,7 @@
 Script: /mnt/project-files/waysofwise-maths/s1e01-shunya-is-not-nothing.md (Kunal approved, 2026-12-15)."""
 import math
 from num.engine import *
+from num.intro import series_intro
 
 EP = Episode(
     id='num01', title='Shunya Is Not Nothing', subtitle='The Ways of Numbers · Episode 1',
@@ -180,10 +181,7 @@ EP.shot('shout', lines=['d1', 'b3'], pre=0.2, post=0.5, **S, zeros=0.0, props_ba
 EP.shot('sawaal', lines=['n2'], pre=0.5, post=1.2, set='board', zeros=0.0, music='calm', fade=True,
         sawaal=lambda tl, d: smooth((tl - 0.3) / max(T('n2', end=True) - 0.3, 0.1)),
         cam=move((540, 1020, 1.0), (540, 1120, 1.12)), sfx=[(0.5, 'chalk'), (2.6, 'chalk'), (4.8, 'chalk')])
-EP.shot('title', dur=6.8, music='intro', **S, zeros=0.0, sawaal=1.0, props_back=CRATE, cam=move(WIDE, (540, 1180, 1.06)),
-        actors=[gilli(look=(-0.5, 0.5)),
-                babloo(at=BAB_CRATE, expr='curious', look=(0.6, 0.3), turn=0.3),
-                noor(hold='chalk', arms='write', expr='curious', look=(-0.7, -0.6), turn=-0.3)])
+series_intro(EP)   # the same series intro in every episode (num/intro.py)
 
 # ================================================================ 3. shunya se shuru
 EP.shot('khata', lines=['s1'], pre=1.8, post=0.4, music='reveal', **S, zeros=0.0, sawaal=1.0,

@@ -9,3 +9,8 @@
   `model_parameters {"voice_settings": {"stability": 0.5}}`, `generations_count 1`, never retry a call (it charges
   again). Download each result's `fallback_download_url` to the line's `file`.
 - Music: the Science kit's ElevenLabs cues (`production/sci/framework/eleven/music/`), mapped in `num/score.py`.
+- `music/num_intro.mp3`: the Numbers series intro jingle (`num/intro.py`, every episode), eleven_music_v2_5,
+  7 s, instrumental, one take (~52 credits). Prompt: "A bright, bouncy 7-second children's cartoon theme jingle for an
+  Indian maths show set in a village shop. Playful tabla and dholak groove, plucky sitar or santoor melody, hand claps,
+  a cheerful xylophone counting motif going up (one, two, three), building to a happy final flourish and a clean
+  button ending on the last beat. Warm, joyful, clean mix, no vocals." `num/score.py` looks in `music/` first.
