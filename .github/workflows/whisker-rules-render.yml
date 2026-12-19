@@ -1,0 +1,64 @@
+# Renders Whisker episodes that follow the series rules (whisker/rules.py, Episode(rules=True)) for review.
+# Push a branch named render/whisker-<anything>. The ids in production/whisker/framework/rules-episodes.txt are rendered
+# with the series' own voices (Kokoro + edge-tts, as published), the recorded cues and the series intro, and each
+# finished video is committed back to the same branch as production/whisker/framework/review/<id>.mp4 (+ poster).
+# Nothing here touches R2 or the live site; publishing is a separate step after a person has checked the video.
+name: Whisker series-rules render
+on:
+  push:
+    branches: ['render/whisker-**']
+    paths-ignore: ['production/whisker/framework/review/**']
+permissions: {contents: write}
+concurrency:
+  group: whisker-rules-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {ids: '${{ steps.ids.outputs.ids }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - id: ids
+        run: |
+          ids=$(grep -E '^ep[0-9]{2}$' production/whisker/framework/rules-episodes.txt | jq -R . | jq -sc .)
+          [ "$ids" != "[]" ] || { echo "::error::no ids in rules-episodes.txt"; exit 1; }
+          echo "ids=$ids" >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: {id: '${{ fromJson(needs.plan.outputs.ids) }}'}
+    defaults: {run: {working-directory: production/whisker/framework}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter libcairo2-dev pkg-config
+      - uses: actions/cache@v4
+        with: {path: production/whisker/framework/models, key: kokoro-model-files-v1.0}
+      - run: bash setup.sh && cp make.py.txt make.py
+      - name: Render (scene check runs first and stops the render if a rule is broken)
+        run: |
+          set -euo pipefail
+          story=$(grep -l "id='${{ matrix.id }}'" stories/*.py | head -1)
+          grep -q "rules=True" "$story" || { echo "::error::$story does not opt in to the series rules"; exit 1; }
+          [ -f series/intro.mp4 ] || python3 intro/intro.py
+          python3 make.py "$story" reel 4
+          mkdir -p ../../../result && cp out/${{ matrix.id }}/${{ matrix.id }}.mp4 out/${{ matrix.id }}/poster.jpg ../../../result/
+      - uses: actions/upload-artifact@v4
+        with: {name: '${{ matrix.id }}', path: result/*, retention-days: 7}
+  commit:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: dl}
+      - run: |
+          set -e
+          mkdir -p production/whisker/framework/review
+          for d in dl/*/; do id=$(basename "$d"); cp "$d/$id.mp4" production/whisker/framework/review/$id.mp4; cp "$d/poster.jpg" production/whisker/framework/review/$id.jpg; done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add production/whisker/framework/review
+          git commit -m "Whisker series-rules review renders [skip ci]" && git pull --rebase && git push || echo "nothing new"

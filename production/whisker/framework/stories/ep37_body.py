@@ -17,6 +17,7 @@ import whisker.engine as _eng
 import whisker.art as _art
 import whisker.score as _sc
 from whisker import voices as _voices
+from whisker import rules
 from whisker.engine import *
 from whisker.art import W, H, tea_stall, fish_head
 
@@ -66,9 +67,14 @@ EP = Episode(
                'Lie in the sun when it is there.',
     source='Tao Te Ching, chapter 44', tod='morning', rain=False, seed=37,
     quotes=[('Fame or health, which is dearer?', 'Tao Te Ching, chapter 44'),
-            ('When hungry, eat. When tired, sleep.', 'Zen saying')])
+            ('When hungry, eat. When tired, sleep.', 'Zen saying')],
+    rules=True)   # series rules copied from The Ways of Science (whisker/rules.py, SERIES-RULES.md)
 
 EP.lines([
+    # cold open (production/whisker/narration/ep37.json): setup -> cliffhanger -> series intro -> title
+    ('co1', 'narrator', '[excited]There was going to be a race! Along the top of every wall. And Tiger wanted to win more than anything.'),
+    ('co2', 'tiger', "No time! Kesar's faster on the corners!"),
+    ('co3', 'narrator', '[thinking]Tiger trained day and night. No food. No sleep. Can you guess what happened on race day?'),
     ('n1a', 'narrator', 'The wall race was in three days.'),
     ('n1b', 'narrator', 'From the tea stall to the temple, along the top of every wall in the lane.'),
     ('n1c', 'narrator', 'Whoever won would be Fastest Cat in the Alley, until next Diwali.'),
@@ -77,6 +83,7 @@ EP.lines([
     ('n3b', 'narrator', 'At noon, on bricks hot enough to fry an egg.'),
     ('n3c', 'narrator', 'And at midnight, by streetlight.'),
     ('n4', 'narrator', 'Tiger forgot to eat, then forgot to sleep, and drank only when passing a puddle.'),
+    ('sn1', 'narrator', "[small]Tiger's tummy was empty. Tiger's eyes were heavy."),
     ('w1', 'whisker', 'Come and lie in the sun.'),
     ('t1', 'tiger', "No time! Kesar's faster on the corners!"),
     ('n5a', 'narrator', 'On the morning of the race, Tiger felt very strange.'),
@@ -85,6 +92,7 @@ EP.lines([
     ('n6a', 'narrator', 'Tiger made it to the first drainpipe, and sat down, hard, on the bricks.'),
     ('n6b', 'narrator', 'Megh won.'),
     ('n6c', 'narrator', "Tiger didn't even see the finish."),
+    ('sn2', 'narrator', "[small]All that training. And Tiger didn't even finish."),
     ('n7', 'narrator', "That night Tiger lay shivering on Whisker's cardboard, while Whisker washed one ear, slowly."),
     ('t2', 'tiger', 'I trained harder than anyone.'),
     ('w2a', 'whisker', 'You did. You trained your legs,'),
@@ -92,6 +100,7 @@ EP.lines([
     ('t3', 'tiger', 'I just wanted to be Fastest Cat.'),
     ('w3a', 'whisker', 'A name. Tell me.'),
     ('w3b', 'whisker', 'Tonight, which would you rather have? The name, or a body that feels well?'),
+    ('sn3', 'narrator', '[thinking]A name, or feeling well. Which would you choose?'),
     ('n8', 'narrator', "Tiger didn't have to think about it."),
     ('w4a', 'whisker', 'The name lasts one year. The body has to last your whole life.'),
     ('w4b', 'whisker', "Eat when you're hungry."),
@@ -101,7 +110,9 @@ EP.lines([
     ('n9a', 'narrator', 'Over the next week Tiger did exactly that, and grumbled the whole time.'),
     ('n9b', 'narrator', 'Then one morning, Tiger ran the wall from end to end, just for the joy of it,'),
     ('n9c', 'narrator', 'and arrived feeling better than ever.'),
+    ('sn4', 'narrator', '[wonder]A rested body runs happily.'),
     ('n10', 'narrator', "Nobody was timing. It didn't matter at all."),
+    ('sn5', 'narrator', "[sure]Look after your body, little one. Eat, sleep, and play in the sun. It's the only home you'll ever have."),
 ])
 
 # ------------------------------------------------------------------ Tiger's kinked tail (from story 15 onward)
@@ -896,7 +907,7 @@ def _x7(tl, d):
 
 
 _k7 = lambda tl, d: tl / d
-shot('forgot', lines=['n4'], pre=0.1, post=0.2, tod='dusk', cam=move((560, 1560, 1.45), (600, 1570, 1.5)),
+shot('forgot', lines=['n4', 'sn1'], pre=0.1, post=0.2, tod='dusk', cam=move((560, 1560, 1.45), (600, 1570, 1.5)),
      music='tension',
      actors=[Actor('whisker', 'curl', at=(700, 1560), scale=0.62, eye=lambda tl, d: 0.7 if 0.2 < tl / d < 0.5 else 0.0,
                    head_lift=lambda tl, d: 0.5 * smooth((tl / d - 0.2) / 0.1))],
@@ -910,8 +921,8 @@ shot('forgot', lines=['n4'], pre=0.1, post=0.2, tod='dusk', cam=move((560, 1560,
 _x8 = lambda tl, d: lerp(1250, 700, smooth(tl / 1.5)) if tl < LT('t1') + 2.9 else lerp(700, -300, (tl - LT('t1') - 2.9) / 0.9)
 shot('sun', lines=['w1', 't1'], pre=0.9, gap=0.3, post=0.9, tod='morning', **DRY, rays=0.5, music='calm',
      cam=move((470, 1590, 1.5), (500, 1590, 1.58)),
-     props_back=[PR('sunpatch', 360, 1790, 1.0, a=0.42)],
-     actors=[Actor('whisker', 'curl', at=(360, 1786), eye=0.75, head_lift=0.6, look=(0.6, 0.0), smile=0.5)],
+     props_back=[PR('sunpatch', 395, 1790, 1.0, a=0.42)],
+     actors=[Actor('whisker', 'curl', at=(395, 1786), eye=0.75, head_lift=0.6, look=(0.6, 0.0), smile=0.5)],
      props_front=[('catp', _x8, 1800, 0.84, dict(char='tiger', pose='run', face=-1,
                                                  phase=lambda tl, d: tl * 16))],
      sfx=[(0.0, 'runsteps'), (0.3, 'chirp')])
@@ -969,7 +980,7 @@ shot('pipe', lines=['n6a'], pre=0.3, post=0.9, set='wall', tod='morning', music=
                       tail=-0.3, show=lambda tl, d: 1 if tl >= _t11 else 0),
                   PR('puff', _SITX, topy(_SITX), 1.0, k=lambda tl, d: (tl - _t11 - 0.1) / 0.9),
                   PR('dizzy', _SITX, WT - 400, 1.0, a=lambda tl, d: smooth((tl - _t11 - 0.2) / 0.3))],
-     sfx=[(_t11 + 0.12, 'thud')])
+     sfx=[(_t11 + 0.12, 'thud'), (_t11 + 0.05, 'slide_down')])
 
 # 12 Megh won
 _xm = lambda tl, d: TEMPLE_X - 1150 + tl * 900
@@ -983,7 +994,7 @@ shot('megh', lines=['n6b'], pre=0.5, post=0.9, set='wall', tod='morning', music=
      sfx=[(0.1, 'runsteps'), (_hit, 'bell'), (_hit + 0.3, 'cheer')])
 
 # 13 Tiger didn't even see the finish
-shot('nofinish', lines=['n6c'], pre=0.5, post=1.0, set='wall', tod='morning', music='sad',
+shot('nofinish', lines=['n6c', 'sn2'], pre=0.5, post=1.0, set='wall', tod='morning', music='sad',
      cam=move((_SITX + 60, CAMY + 10, 1.25), (_SITX + 120, CAMY - 40, 0.92)),
      props_front=[cat('tiger', 'sit', _SITX, topy(_SITX) + 4, CS, eye=0.3, brows=-0.7, smile=-0.4, look=(0, 0.7), head_dy=16, tail=-0.3)])
 
@@ -1029,7 +1040,7 @@ MED, WEL = (290, 1322), (615, 1325)
 ASK = (450, 1482, 1.55)
 _aname = lambda tl, d: smooth((tl - LT('w3b') - 3.3) / 0.5)
 _abody = lambda tl, d: smooth((tl - LT('w3b') - 4.6) / 0.5)
-shot('which', lines=['w3b'], pre=0.2, post=0.5, **NIGHT, cam=move((450, 1512, 1.7), ASK, 0, 2.5),
+shot('which', lines=['w3b', 'sn3'], pre=0.2, post=0.5, **NIGHT, cam=move((450, 1512, 1.7), ASK, 0, 2.5),
      actors=[whisker_by(look=(-0.7, 0.5), head_dx=-16, head_dy=10, tilt=-0.1)],
      props_front=[tiger_bed(shiver=False, eye=0.7, head_lift=0.5, look=(-0.3, -0.6)),
                   PR('medal', MED[0], MED[1], 0.8, a=_aname), PR('wellcat', WEL[0], WEL[1], 0.95, a=_abody)])
@@ -1039,7 +1050,7 @@ shot('nothink', lines=['n8'], pre=0.4, post=0.8, **NIGHT, cam=move(ASK, (490, 14
      props_front=[tiger_bed(shiver=False, eye=0.85, head_lift=0.6, look=(0.5, -0.7), smile=0.4),
                   PR('medal', MED[0], lambda tl, d: MED[1] + 120 * smooth((tl - 0.8) / 1.5), 0.8, a=lambda tl, d: 1 - smooth((tl - 0.6) / 1.2)),
                   PR('wellcat', WEL[0], WEL[1], lambda tl, d: 0.95 + 0.2 * smooth((tl - 0.8) / 1.5), glow=lambda tl, d: 1 + 0.2 * smooth((tl - 0.8) / 1.5))],
-     sfx=[(1.2, 'bell')])
+     sfx=[(1.2, 'bell'), (1.0, 'sparkle')])
 
 # 19 the name lasts one year
 shot('life', lines=['w4a'], pre=0.3, post=0.5, **NIGHT, cam=move((545, 1560, 2.0), (535, 1556, 2.15)),
@@ -1050,12 +1061,12 @@ shot('life', lines=['w4a'], pre=0.3, post=0.5, **NIGHT, cam=move((545, 1560, 2.0
 shot('eat', lines=['w4b'], pre=0.3, post=0.5, tod='dusk', **DRY, cam=move((500, 1530, 1.75), (510, 1535, 1.85)), fade=True,
      props_back=[PR('fishp', 590, 1792, 0.6)],
      actors=[Actor('tiger', 'eat', at=(480, 1800), face=1, scale=0.84)], sfx=[(0.2, 'chirp')])
-shot('sleep', lines=['w4c'], pre=0.3, post=0.5, **NIGHT, cam=move((450, 1515, 1.7), (460, 1525, 1.8)),
-     actors=[Actor('whisker', 'curl', at=(650, 1775), scale=0.8)],
-     props_front=[tiger_bed(shiver=False, eye=0.0, head_lift=0.0, smile=0.6), PR('zzz', 420, 1660, 1.0)])
-shot('lie', lines=['w4d'], pre=0.3, post=0.6, tod='morning', **DRY, rays=0.6, cam=move((455, 1500, 1.6), (465, 1515, 1.7)),
+shot('sleep', lines=['w4c'], pre=0.3, post=0.5, **NIGHT, cam=move((470, 1515, 1.6), (480, 1525, 1.68)),
+     actors=[Actor('whisker', 'curl', at=(610, 1775), scale=0.74)],
+     props_front=[tiger_bed(shiver=False, eye=0.0, head_lift=0.0, smile=0.6), PR('zzz', 400, 1660, 1.0)])
+shot('lie', lines=['w4d'], pre=0.3, post=1.6, tod='morning', **DRY, rays=0.6, cam=move((470, 1500, 1.52), (480, 1515, 1.6)),
      props_back=[PR('sunpatch', 450, 1795, 1.2, a=0.45)],
-     actors=[Actor('whisker', 'curl', at=(650, 1775), scale=0.8, smile=0.6)],
+     actors=[Actor('whisker', 'curl', at=(610, 1775), scale=0.74, smile=0.6)],
      props_front=[tiger_bed(shiver=False, eye=0.0, head_lift=0.0, smile=0.8)], sfx=[(0.3, 'chirp')])
 
 # 23 it is not lazy
@@ -1066,9 +1077,9 @@ shot('repair', lines=['w4e'], pre=0.3, post=0.8, **NIGHT, fade=True, cam=move((4
 
 # 24 a week of rest, grumbling
 shot('grumble', lines=['n9a'], pre=0.4, post=0.5, tod='morning', **DRY, rays=0.6, fade=True, music='playful',
-     cam=move((455, 1495, 1.55), (465, 1515, 1.7)),
+     cam=move((470, 1495, 1.5), (480, 1515, 1.6)),
      props_back=[PR('sunpatch', 450, 1795, 1.2, a=0.45), PR('fishp', 800, 1810, 0.5)],
-     actors=[Actor('whisker', 'curl', at=(650, 1775), scale=0.8, smile=0.7)],
+     actors=[Actor('whisker', 'curl', at=(610, 1775), scale=0.74, smile=0.7)],
      props_front=[tiger_bed(shiver=False, eye=lambda tl, d: 0.75 if (tl % 2.4) < 1.6 else 0.0, head_lift=0.3,
                             look=lambda tl, d: (0.6 * math.sin(tl * 1.3), -0.2), smile=-0.5)],
      sfx=[(0.4, 'chirp')])
@@ -1083,13 +1094,13 @@ shot('joy', lines=['n9b'], pre=0.3, post=0.6, set='wall', tod='morning', music='
 
 # 26 and arrived feeling better than ever
 _AX = TEMPLE_X - 200
-shot('arrive', lines=['n9c'], pre=0.5, post=0.7, set='wall', tod='morning', finish=False,
+shot('arrive', lines=['n9c', 'sn4'], pre=0.5, post=0.7, set='wall', tod='morning', finish=False,
      cam=move((_AX + 40, WT - 230, 1.5), (_AX + 40, WT - 240, 1.75)),
      props_front=[sitter('tiger', _AX, smile=1.0, look=(0.2, -0.5), tail=0.9, eye=lambda tl, d: 1 - 0.75 * smooth((tl - 1.4) / 0.6))],
-     sfx=[(0.3, 'bell'), (1.0, 'chirp')])
+     sfx=[(0.3, 'tada'), (1.0, 'chirp')])
 
 # 27 nobody was timing
-shot('timing', lines=['n10'], pre=0.5, post=1.2, set='wall', tod='morning', finish=False, music='wise',
+shot('timing', lines=['n10', 'sn5'], pre=0.5, post=1.2, set='wall', tod='morning', finish=False, music='wise',
      cam=move((_AX - 60, CAMY - 60, 1.05), (_AX - 320, CAMY - 160, 0.72)),
      props_back=[PR('birds', _AX - 700, 520, 1.0)],
      props_front=[sitter('tiger', _AX, smile=1.0, look=(-0.4, -0.5), tail=0.9, eye=0.3)],
@@ -1100,3 +1111,32 @@ _END = dict(set='wall', tod='morning', finish=False, cam=fixed(_AX - 120, CAMY -
             props_front=[sitter('whisker', _AX - 230, sc=1.3, smile=0.5, look=(0.4, -0.3), eye=0.6),
                          sitter('tiger', _AX, smile=1.0, look=(-0.4, -0.5), tail=0.9, eye=0.3)])
 shot('end', dur=10.0, music='finale', **_END)
+
+
+# ================================================================== series rules: big list, cold open
+EP.board(['eat', 'sleep', 'lie'], "Whisker's three rules",
+         [('w4b', 'eat', "Eat when you're hungry"),
+          ('w4c', 'sleep', "Sleep when you're tired"),
+          ('w4d', 'lie', 'Lie in the sun')])
+
+_main = list(EP.shots)
+EP.shots = []
+# cold open 1: the race course, tea stall to temple; Tiger at the start, wanting it badly
+shot('cold_race', lines=['co1'], pre=0.4, post=0.3, set='wall', tod='morning', music='playful',
+     cam=FnCam(lambda tl, d: (lerp(620, 2400, smooth((tl - 1.2) / (d - 1.6))), CAMY, 1.0)),
+     props_front=[sitter('tiger', 600, look=(0.8, -0.1), mood='alert', brows=0.55, smile=0.2, tail=0.8),
+                  PR('birds', 2300, 700, 1.0)],
+     sfx=[(0.3, 'chirp'), (1.4, 'whoosh')])
+# cold open 2: "No time!" Tiger racing along the wall at dawn
+_rc = lambda tl, d: 1000 + tl * 600
+shot('cold_run', lines=['co2'], pre=0.2, post=0.3, set='wall', tod='dawn', cam=follow(_rc, shake=0.3),
+     props_front=[runner('tiger', _rc)], sfx=[(0.0, 'runsteps')])
+# cliffhanger: day and night, no food, no sleep ... race day, and the walls begin to swim
+shot('cliffhanger', lines=['co3'], pre=0.2, post=1.0, set='wall', tod='morning', music='tension',
+     cam=move((700, CAMY, 1.05), (820, WT - 210, 1.9)),
+     fx=dict(swim=lambda tl, d: 16 * smooth((tl - d + 2.6) / 1.6), ghost=lambda tl, d: 0.3 * smooth((tl - d + 1.8) / 1.0),
+             roll=lambda tl, d: 0.08 * math.sin(tl * 1.6) * smooth((tl - d + 2.6) / 1.6)),
+     props_front=lineup(_sick) + [PR('dizzy', 820, WT - 330, 1.0, a=lambda tl, d: smooth((tl - d + 1.6) / 0.4))],
+     sfx=[(lambda: LT('co3') + EP.L['co3']['dur'] + 0.1, 'slide_down')])
+EP.shot('intro_slot', dur=rules.INTRO_DUR, music='none', set='wall', tod='morning', cam=fixed(700, CAMY, 1.0))
+EP.shots += _main

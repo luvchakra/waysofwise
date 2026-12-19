@@ -5,6 +5,7 @@ Moods (set per shot with music='...', lasting until the next change):
 SFX names (per shot sfx=[(t_local, name), ...]):
   splash, crow, footsteps, whoosh, tap, drips, meow, thud, bell
 """
+import os, subprocess, tempfile
 import numpy as np, soundfile as sf
 from scipy.signal import lfilter, fftconvolve, resample_poly
 
@@ -188,6 +189,8 @@ class Mix:
     # ---- sfx
     def sfx_at(self, t, name):
         r = self.rng
+        if name in FUN:
+            return self.fun(t, name)
         if name == 'splash':
             m = int(0.9 * SR); tm = np.arange(m) / SR
             s = lp(r.standard_normal(m), 2200) * np.exp(-tm * 7) * 1.6 + np.sin(2 * np.pi * 70 * tm) * np.exp(-tm * 14) * 0.7
@@ -260,11 +263,57 @@ class Mix:
         ir /= np.sqrt(np.sum(ir ** 2))
         return x * (1 - wet) + fftconvolve(x, ir)[:len(x)] * wet * 0.9
 
+    # ---- series rules (whisker/rules.py): recorded cues played once, comic stings
+    def fun(self, t, name):
+        """Comic music stings, as in The Ways of Science."""
+        def glide(f0, f1, d, vib=6.0, g=0.10):
+            m = int(d * SR); tm = np.arange(m) / SR
+            f = f0 * (f1 / f0) ** (tm / d) * (1 + 0.015 * np.sin(2 * np.pi * vib * tm))
+            env = np.minimum(tm / 0.03, 1) * np.clip((d - tm) / 0.08, 0, 1)
+            self.add(self.sfx, t, np.sin(2 * np.pi * np.cumsum(f) / SR) * env, g)
+        if name == 'slide_up':
+            glide(420, 1700, 0.55)
+        elif name == 'slide_down':
+            glide(1500, 380, 0.7)
+        elif name == 'wahwah':
+            for k, (f, d) in enumerate([(196, 0.32), (185, 0.32), (175, 0.32), (165, 1.0)]):
+                m = int(d * SR); tm = np.arange(m) / SR
+                fv = f * (1 + (0.02 * np.sin(2 * np.pi * 5.5 * tm) if d > 0.5 else 0))
+                saw = 2 * ((np.cumsum(fv) / SR) % 1) - 1
+                w = np.sin(np.pi * np.minimum(tm / min(d, 0.35), 1))
+                self.add(self.sfx, t + 0.36 * k, (lp(saw, 500) * (1 - w) + lp(saw, 1900) * w) * adsr(m, 0.03, 0.2, 0.8, 0.12), 0.16)
+        elif name == 'sparkle':
+            for k in range(9):
+                m = int(0.35 * SR); tm = np.arange(m) / SR
+                self.add(self.sfx, t + k * 0.06, np.sin(2 * np.pi * self.rng.uniform(2200, 4800) * tm) * np.exp(-tm * 14), 0.05)
+        elif name == 'tada':
+            from .rules import cue_file
+            f = cue_file('triumph')
+            if f:
+                a = load_cue(f)[:int(2.4 * SR)]
+                a[-int(0.5 * SR):] *= np.linspace(1, 0, int(0.5 * SR))
+                self.add(self.sfx, t, a, 2.2)
+        elif name == 'tiptoe':
+            for k, sw in enumerate(['S', 'G', 'S', 'G', 'P']):
+                self.add(self.sfx, t + k * 0.22, self.pluck(hz(sw, 0), 0.25, 0.4), 0.07)
+
+    def cue(self, f, t0, t1):
+        """A recorded cue from t0, played ONCE (then silence), cut with a fade if the next cue starts first."""
+        a = load_cue(f)
+        n = min(int((t1 - t0 + 1.0) * SR), len(a))
+        out = a[:n].copy()
+        fi, fo = min(int(0.5 * SR), n // 3), min(int(1.2 * SR), n // 2)
+        out[:fi] *= np.linspace(0, 1, fi)
+        out[-fo:] *= np.linspace(1, 0, fo)
+        self.add(self.cues, t0 - 0.2, out)
+
     def master(self, path):
         # Voices are DRY: no reverb or room on speech (Kunal, 2026-12-11). Music and effects drop well
         # under speech, and the rain/ambience bed is ducked too so nothing hisses behind the words.
         act = lp(np.clip(self.act, 0, 1), 3.0)
         mus = self.reverb(self.mus, 3.0, 0.4) * (1 - MUSIC_DUCK * act)
+        if getattr(self, 'cues', None) is not None:
+            mus = mus + self.cues * (1 - CUE_DUCK * act)   # recorded cues are already mixed: no added reverb
         sfx = self.reverb(self.sfx, 1.4, 0.2) * (1 - SFX_DUCK * act)
         vo = np.tanh(self.vo / 0.95) * 0.95   # soft ceiling for the rare peak
         dl = int(0.012 * SR)
@@ -277,20 +326,47 @@ class Mix:
         sf.write(path, st, SR)
 
 
+CUE_RMS = 0.055     # recorded cue level before ducking (speech is VO_RMS)
+CUE_DUCK = 0.6      # recorded music falls to 40% under speech
+FUN = ('slide_up', 'slide_down', 'wahwah', 'sparkle', 'tada', 'tiptoe')
+
+
+def load_cue(f):
+    with tempfile.NamedTemporaryFile(suffix='.wav', delete=False) as tf:
+        w = tf.name
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f, '-ac', '1', '-ar', str(SR), w], check=True)
+    a, _ = sf.read(w); os.remove(w)
+    fr = a[:len(a) // 4096 * 4096].reshape(-1, 4096)
+    r = np.sqrt((fr ** 2).mean(1))
+    return a * CUE_RMS / (np.sqrt(np.mean(r[r > r.max() * 0.1] ** 2)) + 1e-9)
+
+
 def build_audio(ep, path):
     from .engine import CAST
     from .voices import VOICES
     m = Mix(ep.total, ep.seed)
-    m.tanpura(0, ep.total - 1.0)
-    # mood segments
-    segs, cur, t0 = [], 'intro', 0.0
+    rules = getattr(ep, 'rules', False)
+    if rules:
+        from .rules import cue_file
+        m.cues = np.zeros(m.N)
+    else:
+        m.tanpura(0, ep.total - 1.0)
+    # mood segments (series rules: a cue starts when the mood changes, plays once, then silence)
+    segs, cur, t0 = [], 'none' if rules else 'intro', 0.0
     for s in ep.shots:
         if s.music and s.music != cur:
             segs.append((cur, t0, s.start))
             cur, t0 = s.music, s.start
     segs.append((cur, t0, ep.total))
     for name, a, b in segs:
-        m.mood(name, a, b)
+        if not rules:
+            m.mood(name, a, b)
+        elif name != 'none' and b - a >= 0.3:
+            f = cue_file(name)
+            if f:
+                m.cue(f, a, b)
+            else:
+                m.mood(name, a, b)
     # rain mask
     mask = np.zeros(m.N)
     for s in ep.shots:
@@ -301,7 +377,7 @@ def build_audio(ep, path):
         m.rain(lp(mask, 1.0))
     for s in ep.shots:
         for tl, name in s.sfx:
-            m.sfx_at(s.start + tl, name)
+            m.sfx_at(s.start + (tl() if callable(tl) else tl), name)   # a time may be a function (after a line ends)
         if s.fade or s.name == 'end':
             m.sfx_at(s.start, 'whoosh')
     for i, l in ep.L.items():
