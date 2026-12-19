@@ -262,6 +262,7 @@ cleverer
 cleverest
 cliffhanger
 clink
+clipboard
 clipboards
 clonk
 clothesline
@@ -1048,6 +1049,7 @@ sava
 savit
 sayugv
 sayuj
+scampered
 schilling
 sco
 scolding
@@ -1279,6 +1281,7 @@ tritsus
 trotted
 trotting
 troublemakers
+trowel
 trudged
 tstep
 ttheti
@@ -1409,6 +1412,7 @@ weren
 whimper
 whimpering
 whirr
+whirring
 whisker
 whiskers
 whistled
