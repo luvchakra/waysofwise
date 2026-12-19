@@ -1,0 +1,212 @@
+DELETE 162 objects, 5.033 GB
+  del  orig/clean/comp/cmp01.mp4  54.3 MB  old backup
+  del  orig/clean/eng/eng01.mp4  59.5 MB  old backup
+  del  orig/clean/num/num01.mp4  54.4 MB  old backup
+  del  orig/clean/sci/sci01.mp4  60.7 MB  old backup
+  del  orig/clean/science/wos01.mp4  19.1 MB  old backup
+  del  orig/clean/science/wos02.mp4  18.7 MB  old backup
+  del  orig/clean/science/wos03.mp4  20.5 MB  old backup
+  del  orig/clean/science/wos04.mp4  19.4 MB  old backup
+  del  orig/clean/science/wos05.mp4  19.7 MB  old backup
+  del  orig/clean/science/wos06.mp4  18.8 MB  old backup
+  del  orig/clean/science/wos07.mp4  20.9 MB  old backup
+  del  orig/clean/science/wos08.mp4  19.1 MB  old backup
+  del  orig/clean/science/wos11.mp4  20.5 MB  old backup
+  del  orig/clean/science/wos12.mp4  20.2 MB  old backup
+  del  orig/clean/science/wos13.mp4  20.0 MB  old backup
+  del  orig/clean/science/wos14.mp4  19.0 MB  old backup
+  del  orig/clean/science/wos15.mp4  18.7 MB  old backup
+  del  orig/clean/science/wos16.mp4  19.8 MB  old backup
+  del  orig/clean/science/wos17.mp4  20.1 MB  old backup
+  del  orig/clean/science/wos18.mp4  20.5 MB  old backup
+  del  orig/clean/science/wos19.mp4  18.2 MB  old backup
+  del  orig/clean/science/wos20.mp4  17.8 MB  old backup
+  del  orig/clean/science/wos21.mp4  21.1 MB  old backup
+  del  orig/clean/science/wos22.mp4  19.7 MB  old backup
+  del  orig/clean/science/wos23.mp4  20.3 MB  old backup
+  del  orig/clean/science/wos24.mp4  20.4 MB  old backup
+  del  orig/clean/science/wos25.mp4  20.1 MB  old backup
+  del  orig/clean/science/wos26.mp4  21.3 MB  old backup
+  del  orig/clean/science/wos27.mp4  19.8 MB  old backup
+  del  orig/clean/science/wos28.mp4  17.8 MB  old backup
+  del  orig/clean/science/wos29.mp4  15.4 MB  old backup
+  del  orig/clean/science/wos30.mp4  17.4 MB  old backup
+  del  orig/comp/cmp01.mp4  54.5 MB  old backup
+  del  orig/eng/eng01.mp4  59.7 MB  old backup
+  del  orig/num/num01.mp4  54.6 MB  old backup
+  del  orig/sci/sci01.mp4  61.0 MB  old backup
+  del  orig/science/wos01.mp4  19.7 MB  old backup
+  del  orig/science/wos02.mp4  19.3 MB  old backup
+  del  orig/science/wos03.mp4  20.8 MB  old backup
+  del  orig/science/wos04.mp4  19.7 MB  old backup
+  del  orig/science/wos05.mp4  20.3 MB  old backup
+  del  orig/science/wos06.mp4  19.5 MB  old backup
+  del  orig/science/wos07.mp4  21.3 MB  old backup
+  del  orig/science/wos08.mp4  19.8 MB  old backup
+  del  orig/science/wos11.mp4  21.0 MB  old backup
+  del  orig/science/wos12.mp4  20.8 MB  old backup
+  del  orig/science/wos13.mp4  20.6 MB  old backup
+  del  orig/science/wos14.mp4  19.7 MB  old backup
+  del  orig/science/wos15.mp4  19.5 MB  old backup
+  del  orig/science/wos16.mp4  20.6 MB  old backup
+  del  orig/science/wos17.mp4  20.6 MB  old backup
+  del  orig/science/wos18.mp4  20.8 MB  old backup
+  del  orig/science/wos19.mp4  18.8 MB  old backup
+  del  orig/science/wos20.mp4  18.8 MB  old backup
+  del  orig/science/wos21.mp4  21.4 MB  old backup
+  del  orig/science/wos22.mp4  20.4 MB  old backup
+  del  orig/science/wos23.mp4  20.7 MB  old backup
+  del  orig/science/wos24.mp4  20.7 MB  old backup
+  del  orig/science/wos25.mp4  20.8 MB  old backup
+  del  orig/science/wos26.mp4  21.7 MB  old backup
+  del  orig/science/wos27.mp4  20.4 MB  old backup
+  del  orig/science/wos28.mp4  18.4 MB  old backup
+  del  orig/science/wos29.mp4  16.5 MB  old backup
+  del  orig/science/wos30.mp4  18.6 MB  old backup
+  del  rerender/clean/comp/cmp01.mp4  54.4 MB  same as live clean/comp/cmp01.mp4
+  del  rerender/clean/eng/eng01.mp4  59.5 MB  same as live clean/eng/eng01.mp4
+  del  rerender/clean/eng/eng03.mp4  60.3 MB  same as live clean/eng/eng03.mp4
+  del  rerender/clean/eng/eng04.mp4  59.5 MB  same as live clean/eng/eng04.mp4
+  del  rerender/clean/eng/eng05.mp4  60.2 MB  same as live clean/eng/eng05.mp4
+  del  rerender/clean/eng/eng06.mp4  60.3 MB  same as live clean/eng/eng06.mp4
+  del  rerender/clean/eng/eng07.mp4  60.0 MB  same as live clean/eng/eng07.mp4
+  del  rerender/clean/eng/eng08.mp4  60.9 MB  same as live clean/eng/eng08.mp4
+  del  rerender/clean/eng/eng09.mp4  60.0 MB  same as live clean/eng/eng09.mp4
+  del  rerender/clean/eng/eng10.mp4  59.7 MB  same as live clean/eng/eng10.mp4
+  del  rerender/clean/num/num01.mp4  54.9 MB  same as live clean/num/num01.mp4
+  del  rerender/clean/sci/sci01.mp4  60.8 MB  same as live clean/sci/sci01.mp4
+  del  rerender/clean/sci/sci02.mp4  61.5 MB  same as live clean/sci/sci02.mp4
+  del  rerender/clean/sci/sci03.mp4  61.5 MB  same as live clean/sci/sci03.mp4
+  del  rerender/clean/sci/sci04.mp4  61.0 MB  same as live clean/sci/sci04.mp4
+  del  rerender/clean/sci/sci05.mp4  62.0 MB  same as live clean/sci/sci05.mp4
+  del  rerender/clean/sci/sci06.mp4  60.2 MB  same as live clean/sci/sci06.mp4
+  del  rerender/clean/sci/sci07.mp4  61.5 MB  same as live clean/sci/sci07.mp4
+  del  rerender/clean/sci/sci08.mp4  60.7 MB  same as live clean/sci/sci08.mp4
+  del  rerender/clean/sci/sci09.mp4  61.4 MB  same as live clean/sci/sci09.mp4
+  del  rerender/clean/sci/sci10.mp4  59.1 MB  same as live clean/sci/sci10.mp4
+  del  rerender/clean/science/wos01.mp4  16.0 MB  same as live clean/science/wos01.mp4
+  del  rerender/clean/science/wos02.mp4  16.5 MB  same as live clean/science/wos02.mp4
+  del  rerender/clean/science/wos03.mp4  18.2 MB  same as live clean/science/wos03.mp4
+  del  rerender/clean/science/wos04.mp4  17.6 MB  same as live clean/science/wos04.mp4
+  del  rerender/clean/science/wos05.mp4  17.3 MB  same as live clean/science/wos05.mp4
+  del  rerender/clean/science/wos06.mp4  15.1 MB  same as live clean/science/wos06.mp4
+  del  rerender/clean/science/wos07.mp4  18.3 MB  same as live clean/science/wos07.mp4
+  del  rerender/clean/science/wos08.mp4  16.0 MB  same as live clean/science/wos08.mp4
+  del  rerender/clean/science/wos11.mp4  17.7 MB  same as live clean/science/wos11.mp4
+  del  rerender/clean/science/wos12.mp4  17.1 MB  same as live clean/science/wos12.mp4
+  del  rerender/clean/science/wos13.mp4  17.4 MB  same as live clean/science/wos13.mp4
+  del  rerender/clean/science/wos14.mp4  16.6 MB  same as live clean/science/wos14.mp4
+  del  rerender/clean/science/wos15.mp4  16.0 MB  same as live clean/science/wos15.mp4
+  del  rerender/clean/science/wos16.mp4  17.2 MB  same as live clean/science/wos16.mp4
+  del  rerender/clean/science/wos17.mp4  17.7 MB  same as live clean/science/wos17.mp4
+  del  rerender/clean/science/wos18.mp4  16.8 MB  same as live clean/science/wos18.mp4
+  del  rerender/clean/science/wos19.mp4  15.3 MB  same as live clean/science/wos19.mp4
+  del  rerender/clean/science/wos20.mp4  14.1 MB  same as live clean/science/wos20.mp4
+  del  rerender/clean/science/wos21.mp4  18.7 MB  same as live clean/science/wos21.mp4
+  del  rerender/clean/science/wos22.mp4  17.1 MB  same as live clean/science/wos22.mp4
+  del  rerender/clean/science/wos23.mp4  17.2 MB  same as live clean/science/wos23.mp4
+  del  rerender/clean/science/wos24.mp4  17.5 MB  same as live clean/science/wos24.mp4
+  del  rerender/clean/science/wos25.mp4  16.8 MB  same as live clean/science/wos25.mp4
+  del  rerender/clean/science/wos26.mp4  18.3 MB  same as live clean/science/wos26.mp4
+  del  rerender/clean/science/wos27.mp4  16.4 MB  same as live clean/science/wos27.mp4
+  del  rerender/clean/science/wos28.mp4  15.4 MB  same as live clean/science/wos28.mp4
+  del  rerender/clean/science/wos29.mp4  13.7 MB  same as live clean/science/wos29.mp4
+  del  rerender/clean/science/wos30.mp4  14.9 MB  same as live clean/science/wos30.mp4
+  del  rerender/comp/cmp01.mp4  54.5 MB  same as live comp/cmp01.mp4
+  del  rerender/eng/eng01.mp4  59.6 MB  same as live eng/eng01.mp4
+  del  rerender/eng/eng03.mp4  60.6 MB  same as live eng/eng03.mp4
+  del  rerender/eng/eng04.mp4  59.7 MB  same as live eng/eng04.mp4
+  del  rerender/eng/eng05.mp4  60.4 MB  same as live eng/eng05.mp4
+  del  rerender/eng/eng06.mp4  60.5 MB  same as live eng/eng06.mp4
+  del  rerender/eng/eng07.mp4  60.2 MB  same as live eng/eng07.mp4
+  del  rerender/eng/eng08.mp4  60.9 MB  same as live eng/eng08.mp4
+  del  rerender/eng/eng09.mp4  60.0 MB  same as live eng/eng09.mp4
+  del  rerender/eng/eng10.mp4  60.1 MB  same as live eng/eng10.mp4
+  del  rerender/num/num01.mp4  55.3 MB  same as live num/num01.mp4
+  del  rerender/sci/sci01.mp4  61.0 MB  same as live sci/sci01.mp4
+  del  rerender/sci/sci02.mp4  61.4 MB  same as live sci/sci02.mp4
+  del  rerender/sci/sci03.mp4  61.5 MB  same as live sci/sci03.mp4
+  del  rerender/sci/sci04.mp4  61.0 MB  same as live sci/sci04.mp4
+  del  rerender/sci/sci05.mp4  61.9 MB  same as live sci/sci05.mp4
+  del  rerender/sci/sci06.mp4  60.2 MB  same as live sci/sci06.mp4
+  del  rerender/sci/sci07.mp4  61.4 MB  same as live sci/sci07.mp4
+  del  rerender/sci/sci08.mp4  60.8 MB  same as live sci/sci08.mp4
+  del  rerender/sci/sci09.mp4  61.3 MB  same as live sci/sci09.mp4
+  del  rerender/sci/sci10.mp4  58.9 MB  same as live sci/sci10.mp4
+  del  rerender/science/wos01.mp4  16.5 MB  same as live science/wos01.mp4
+  del  rerender/science/wos02.mp4  17.0 MB  same as live science/wos02.mp4
+  del  rerender/science/wos03.mp4  18.6 MB  same as live science/wos03.mp4
+  del  rerender/science/wos04.mp4  17.9 MB  same as live science/wos04.mp4
+  del  rerender/science/wos05.mp4  17.7 MB  same as live science/wos05.mp4
+  del  rerender/science/wos06.mp4  15.9 MB  same as live science/wos06.mp4
+  del  rerender/science/wos07.mp4  18.7 MB  same as live science/wos07.mp4
+  del  rerender/science/wos08.mp4  16.7 MB  same as live science/wos08.mp4
+  del  rerender/science/wos11.mp4  18.3 MB  same as live science/wos11.mp4
+  del  rerender/science/wos12.mp4  17.8 MB  same as live science/wos12.mp4
+  del  rerender/science/wos13.mp4  17.7 MB  same as live science/wos13.mp4
+  del  rerender/science/wos14.mp4  17.2 MB  same as live science/wos14.mp4
+  del  rerender/science/wos15.mp4  16.6 MB  same as live science/wos15.mp4
+  del  rerender/science/wos16.mp4  17.8 MB  same as live science/wos16.mp4
+  del  rerender/science/wos17.mp4  18.0 MB  same as live science/wos17.mp4
+  del  rerender/science/wos18.mp4  17.2 MB  same as live science/wos18.mp4
+  del  rerender/science/wos19.mp4  15.8 MB  same as live science/wos19.mp4
+  del  rerender/science/wos20.mp4  14.9 MB  same as live science/wos20.mp4
+  del  rerender/science/wos21.mp4  19.0 MB  same as live science/wos21.mp4
+  del  rerender/science/wos22.mp4  17.5 MB  same as live science/wos22.mp4
+  del  rerender/science/wos23.mp4  17.5 MB  same as live science/wos23.mp4
+  del  rerender/science/wos24.mp4  17.8 MB  same as live science/wos24.mp4
+  del  rerender/science/wos25.mp4  17.3 MB  same as live science/wos25.mp4
+  del  rerender/science/wos26.mp4  18.6 MB  same as live science/wos26.mp4
+  del  rerender/science/wos27.mp4  16.9 MB  same as live science/wos27.mp4
+  del  rerender/science/wos28.mp4  15.8 MB  same as live science/wos28.mp4
+  del  rerender/science/wos29.mp4  14.6 MB  same as live science/wos29.mp4
+  del  rerender/science/wos30.mp4  15.7 MB  same as live science/wos30.mp4
+KEEP 48 objects, 0.963 GB
+  keep orig/ep01.mp4  20.4 MB  Whisker redraw marker
+  keep orig/ep02.mp4  19.6 MB  Whisker redraw marker
+  keep orig/ep03.mp4  20.3 MB  Whisker redraw marker
+  keep orig/ep04.mp4  19.8 MB  Whisker redraw marker
+  keep orig/ep05.mp4  20.2 MB  Whisker redraw marker
+  keep orig/ep06.mp4  20.5 MB  Whisker redraw marker
+  keep orig/ep07.mp4  19.7 MB  Whisker redraw marker
+  keep orig/ep08.mp4  20.3 MB  Whisker redraw marker
+  keep orig/ep09.mp4  20.8 MB  Whisker redraw marker
+  keep orig/ep10.mp4  21.1 MB  Whisker redraw marker
+  keep orig/ep11.mp4  19.8 MB  Whisker redraw marker
+  keep orig/ep12.mp4  21.3 MB  Whisker redraw marker
+  keep orig/ep13.mp4  20.2 MB  Whisker redraw marker
+  keep orig/ep14.mp4  20.5 MB  Whisker redraw marker
+  keep orig/ep15.mp4  20.3 MB  Whisker redraw marker
+  keep orig/ep16.mp4  20.4 MB  Whisker redraw marker
+  keep orig/ep17.mp4  21.1 MB  Whisker redraw marker
+  keep orig/ep18.mp4  19.2 MB  Whisker redraw marker
+  keep orig/ep19.mp4  20.4 MB  Whisker redraw marker
+  keep orig/ep20.mp4  20.7 MB  Whisker redraw marker
+  keep orig/ep21.mp4  20.6 MB  Whisker redraw marker
+  keep orig/ep22.mp4  20.2 MB  Whisker redraw marker
+  keep orig/ep23.mp4  20.2 MB  Whisker redraw marker
+  keep orig/ep24.mp4  22.4 MB  Whisker redraw marker
+  keep orig/ep25.mp4  20.8 MB  Whisker redraw marker
+  keep orig/ep26.mp4  20.8 MB  Whisker redraw marker
+  keep orig/ep27.mp4  17.1 MB  Whisker redraw marker
+  keep orig/ep28.mp4  19.0 MB  Whisker redraw marker
+  keep orig/ep29.mp4  19.9 MB  Whisker redraw marker
+  keep orig/ep30.mp4  18.3 MB  Whisker redraw marker
+  keep orig/ep31.mp4  17.8 MB  Whisker redraw marker
+  keep orig/ep32.mp4  20.3 MB  Whisker redraw marker
+  keep orig/ep33.mp4  20.5 MB  Whisker redraw marker
+  keep orig/ep34.mp4  20.9 MB  Whisker redraw marker
+  keep orig/ep35.mp4  19.8 MB  Whisker redraw marker
+  keep orig/ep36.mp4  18.9 MB  Whisker redraw marker
+  keep orig/ep37.mp4  19.1 MB  Whisker redraw marker
+  keep orig/ep38.mp4  21.1 MB  Whisker redraw marker
+  keep orig/ep39.mp4  20.5 MB  Whisker redraw marker
+  keep orig/ep40.mp4  18.1 MB  Whisker redraw marker
+  keep orig/ep41.mp4  20.2 MB  Whisker redraw marker
+  keep orig/ep42.mp4  17.0 MB  Whisker redraw marker
+  keep orig/ep43.mp4  21.3 MB  Whisker redraw marker
+  keep orig/ep44.mp4  20.9 MB  Whisker redraw marker
+  keep orig/ep45.mp4  21.5 MB  Whisker redraw marker
+  keep orig/ep46.mp4  20.3 MB  Whisker redraw marker
+  keep orig/ep47.mp4  20.7 MB  Whisker redraw marker
+  keep orig/ep48.mp4  18.5 MB  Whisker redraw marker
