@@ -1,9 +1,15 @@
 {
  "_how": "Respellings to try, per series. edge: Microsoft voices (English letters). hi: Kokoro voices (Devanagari). add_pairs: [word, role] to test even if no line has it yet. Pushing this file on a claude/** branch runs .github/workflows/hindi-earcheck.yml.",
- "eng": {
-  "_note": "2026-12-19 round 3: the picks now in lexicon.json, checked as they stand"
- },
  "whisker": {
-  "_note": "current respellings only (asked by the shared-lexicon thread)"
+  "_note": "2026-12-19 round 3: megh=Mayg, chhotu=Chotu picked; more tries for mithu",
+  "edge": {
+   "mithu": [
+    "Mitthu",
+    "Mi-thoo",
+    "Mithhoo",
+    "Mee-thoo",
+    "Mittu"
+   ]
+  }
  }
 }
