@@ -1,0 +1,186 @@
+[
+ {
+  "episode": "sci02",
+  "line": "n1",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[warmly] Sunday morning in गुलमोहर Society. The kitchen smelled of घी and sugar, and गप्पू had a very big plan.",
+  "file": "production/sci/framework/eleven/mp3/narrator_7a12c5e1db427580.mp3"
+ },
+ {
+  "episode": "sci02",
+  "line": "n4",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "डब्बा rolled a little closer. The plate needed one more helper.",
+  "file": "production/sci/framework/eleven/mp3/narrator_6247007d8cf46492.mp3"
+ },
+ {
+  "episode": "sci02",
+  "line": "n5",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[excited] Now मिली had an idea.",
+  "file": "production/sci/framework/eleven/mp3/narrator_c73c887a780b7dfe.mp3"
+ },
+ {
+  "episode": "sci02",
+  "line": "n7",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[smugly] But गप्पू was not ready to give up. He had a secret weapon. A packet of chips.",
+  "file": "production/sci/framework/eleven/mp3/narrator_e532c5a5ec6e00fa.mp3"
+ },
+ {
+  "episode": "sci02",
+  "line": "n8",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[curious] गप्पू rubbed a chip on the paper, and held it up to the window.",
+  "file": "production/sci/framework/eleven/mp3/narrator_ac290c271d777bf3.mp3"
+ },
+ {
+  "episode": "sci02",
+  "line": "g1",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[excited] आई! Today I want लड्डू for breakfast, लड्डू for lunch, and लड्डू for dinner!",
+  "file": "production/sci/framework/eleven/mp3/gappu_ec95faaff67c16d7.mp3"
+ },
+ {
+  "episode": "sci02",
+  "line": "a1",
+  "role": "aai",
+  "voice_id": "mQJ1qmU7GLkqK1RNbM4L",
+  "text": "[warmly] And what will your body do with all those लड्डू, गप्पू?",
+  "file": "production/sci/framework/eleven/mp3/aai_0c2a567b371de4ba.mp3"
+ },
+ {
+  "episode": "sci02",
+  "line": "d0",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "[excited] Ding ding ding! Warning! Warning! लड्डू overload detected!",
+  "file": "production/sci/framework/eleven/mp3/dabba_b846b3d1767d6a61.mp3"
+ },
+ {
+  "episode": "sci02",
+  "line": "g0",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[surprised] लड्डू... overload? दीदी, what is going to happen to me?",
+  "file": "production/sci/framework/eleven/mp3/gappu_a10ab1660c69d436.mp3"
+ },
+ {
+  "episode": "sci02",
+  "line": "c1",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[happy] अरे! Somebody said food? गप्पू, I eat only mosquitoes. Every single day.",
+  "file": "production/sci/framework/eleven/mp3/chipku_120ba15088136d6b.mp3"
+ },
+ {
+  "episode": "sci02",
+  "line": "c2",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[sarcastic] I'm a gecko, बेटा. Don't copy my menu. [confidently] A human body needs a whole team on the plate.",
+  "file": "production/sci/framework/eleven/mp3/chipku_c8b605c97ecd5cca.mp3"
+ },
+ {
+  "episode": "sci02",
+  "line": "d2",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "लड्डू. Carbohydrates and fat: lots. Energy: very high. Everything else: almost zero.",
+  "file": "production/sci/framework/eleven/mp3/dabba_70548180f2b623d2.mp3"
+ },
+ {
+  "episode": "sci02",
+  "line": "m2",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[thoughtful] So a लड्डू is just fuel. Like petrol. But a scooter needs more than petrol.",
+  "file": "production/sci/framework/eleven/mp3/mili_f0ea2c8cb4b9b5cb.mp3"
+ },
+ {
+  "episode": "sci02",
+  "line": "c3",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] Team one: energy foods. रोटी, rice, पोहा, potatoes. Carbohydrates. They keep you running.",
+  "file": "production/sci/framework/eleven/mp3/chipku_b150c38ea5e2ca6b.mp3"
+ },
+ {
+  "episode": "sci02",
+  "line": "c4",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "Team two: body-building foods. दाल, milk, दही, eggs, peanuts. Proteins. They help you grow, and fix you when you get hurt.",
+  "file": "production/sci/framework/eleven/mp3/chipku_87f51078fcab4db2.mp3"
+ },
+ {
+  "episode": "sci02",
+  "line": "m3",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[surprised] That's why आई puts दाल in everything!",
+  "file": "production/sci/framework/eleven/mp3/mili_c88726708447bbda.mp3"
+ },
+ {
+  "episode": "sci02",
+  "line": "g5",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[disgusted] Even करेला?",
+  "file": "production/sci/framework/eleven/mp3/gappu_2181f16dabd2d557.mp3"
+ },
+ {
+  "episode": "sci02",
+  "line": "c6",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[smugly] Especially करेला.",
+  "file": "production/sci/framework/eleven/mp3/chipku_cc5f4592032fd7aa.mp3"
+ },
+ {
+  "episode": "sci02",
+  "line": "c7",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[warmly] A little fat is part of the team. घी, oil, nuts. It gives energy. Too much is the problem.",
+  "file": "production/sci/framework/eleven/mp3/chipku_1ade693f6ae3ed57.mp3"
+ },
+ {
+  "episode": "sci02",
+  "line": "m4",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[excited] Then let's build गप्पू a team plate!",
+  "file": "production/sci/framework/eleven/mp3/mili_495b5c7b8ae1f610.mp3"
+ },
+ {
+  "episode": "sci02",
+  "line": "d4",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "[happy] Ding! रोटी. दाल. सब्ज़ी. दही. One guava. Every team is here. This is a balanced diet.",
+  "file": "production/sci/framework/eleven/mp3/dabba_cde5db33e3e4e50c.mp3"
+ },
+ {
+  "episode": "sci02",
+  "line": "g7",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[worried] Where is my लड्डू?",
+  "file": "production/sci/framework/eleven/mp3/gappu_0579aa4eddc43c71.mp3"
+ },
+ {
+  "episode": "sci02",
+  "line": "a4",
+  "role": "aai",
+  "voice_id": "mQJ1qmU7GLkqK1RNbM4L",
+  "text": "[warmly] And wash your hands before you touch the रोटी.",
+  "file": "production/sci/framework/eleven/mp3/aai_d398aa5cf73aa1bf.mp3"
+ }
+]

@@ -63,7 +63,46 @@ def handles(vkey):
     return on() and (vkey in ROLES or bool(load_voices().get(vkey)))
 
 
+# Hindi words are sent to ElevenLabs in Devanagari (Kunal, 2026-12-19: Hindi words were not pronounced properly;
+# "identify all the Hindi words and correct the pronunciation every place"). The word list is the shared one:
+# production/hindi/lexicon.json + sci/hindi.py WORDS. Captions keep the Roman spelling; only lines with Hindi words
+# change, so only those are made again. Words in lexicon only_next_to_hindi (main, par, se...) count only beside
+# another Hindi word; NOT_HINDI are English words that happen to be in the list.
+NOT_HINDI = {'india'}
+HINDI_VERSION = 1
+
+
+def _hindi_words():
+    from . import hindi
+    try:
+        lex = json.load(open(os.path.join(ROOT, '..', '..', 'hindi', 'lexicon.json')))
+        near = set(lex.get('only_next_to_hindi', []))
+    except Exception:
+        near = set()
+    return hindi.WORDS, near
+
+
+def hindi_say(text):
+    words, near = _hindi_words()
+    toks = re.split(r"([A-Za-z']+)", text)
+    low = [t.lower() for t in toks]
+    is_w = [i % 2 == 1 for i in range(len(toks))]
+    def hind(i):
+        w = low[i]
+        return w in words and w not in NOT_HINDI and w not in near
+    out = []
+    for i, t in enumerate(toks):
+        w = low[i]
+        if is_w[i] and w in words and w not in NOT_HINDI:
+            if w not in near or (i >= 2 and hind(i - 2)) or (i + 2 < len(toks) and hind(i + 2)):
+                out.append(words[w]); continue
+        out.append(t)
+    return ''.join(out)
+
+
 def eleven_text(text):
+    text = hindi_say(text)
+
     def sub(m):
         t = TAGS.get(m.group(1))
         return f' [{t}] ' if t else ' '
