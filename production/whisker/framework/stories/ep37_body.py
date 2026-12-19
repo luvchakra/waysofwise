@@ -107,7 +107,7 @@ EP.lines([
     ('n4', 'narrator', 'Tiger forgot to eat, then forgot to sleep, and drank only when passing a puddle.'),
     ('sn1', 'narrator', "[small]Tiger's tummy was empty. Tiger's eyes were heavy."),
     ('tf2', 'tiger', "[whine]My tummy is rumbling... and my eyes keep closing. But if I stop, Kesar will win."),
-    ('w1', 'whisker', 'Come and lie in the sun.'),
+    ('w1', 'whisker', '[small]Hey, little brother. You look so tired. Come and lie in the sun with me, just for a bit?'),
     ('t1', 'tiger', "No time! Kesar's faster on the corners!"),
     ('n5a', 'narrator', 'On the morning of the race, Tiger felt very strange.'),
     ('tf3', 'tiger', "[small]Why is everything wobbling? My legs feel like jelly..."),
@@ -118,33 +118,34 @@ EP.lines([
     ('n6c', 'narrator', "Tiger didn't even see the finish."),
     ('sn2', 'narrator', "[small]All that training. And Tiger didn't even finish."),
     ('tf4', 'tiger', "[sad]I let everyone down. I let myself down."),
-    ('n7', 'narrator', "That night Tiger lay shivering on Whisker's cardboard, while Whisker washed one ear, slowly."),
+    ('n7', 'narrator', "That night Tiger lay shivering on Whisker's cardboard. Whisker lay down close beside him, to keep him warm."),
     # Kunal 2026-12-19: "let tiger express his feelings ... heart to heart connect ... whiskers suggestions should be
     # heartfelt not preachy"
-    ('t2', 'tiger', "[sad]I trained harder than anyone, Whisker. Harder than anyone!"),
-    ('t2b', 'tiger', "[small]And I couldn't even finish. Everybody saw me sit down."),
+    ('t2', 'tiger', '[sad]I trained so hard, Whisker. Harder than anyone!'),
+    ('t2b', 'tiger', "[small]And I couldn't even finish. Everybody saw me sit down. I wanted to disappear."),
     ('ta1', 'tiger', "[small]Have you ever wanted something so much... that you forgot about everything else?"),
-    # Whisker doesn't advise: he tells his own story (Kunal: "heartfelt not preachy")
-    ('w2a', 'whisker', "[small]I know how that feels, little one."),
-    ('w2s1', 'whisker', "[small]When I was young, I chased pigeons from morning till night. I forgot to eat. I forgot to sleep."),
-    ('w2s2', 'whisker', "[small]One evening I fell asleep in the gutter, too tired to walk home. An old cat found me, and shared her fish with me."),
-    ('w2s3', 'whisker', "[wonder]She didn't scold me. She just stayed with me, until I felt better."),
-    ('t3', 'tiger', "[small]I just wanted everyone to call me Fastest Cat."),
-    ('w3a', 'whisker', "[small]I know. A name feels warm, doesn't it?"),
-    ('w3b', 'whisker', "[thinking]But tonight, curled up and shivering... what would you rather have? The name, or a body that feels well?"),
+    # Kunal 2026-12-19 (third note): Whisker is a caring big brother, not a preacher; both say how they really feel.
+# Whisker doesn't advise: he tells his own story and stays with Tiger.
+    ('w2a', 'whisker', '[small]Oh, little one. Come here. I saw you sit down... and my heart hurt for you.'),
+    ('w2s1', 'whisker', '[small]You know, when I was young, I chased pigeons from morning till night. I forgot to eat. I forgot to sleep.'),
+    ('w2s2', 'whisker', '[small]One evening I fell asleep in a gutter, too tired to walk home. I felt so silly. An old cat found me, and shared her fish with me.'),
+    ('w2s3', 'whisker', "[wonder]She didn't scold me. She just stayed with me, until I felt better. So tonight, I'm staying with you."),
+    ('t3', 'tiger', '[small]I just wanted everyone to call me Fastest Cat. Is that silly?'),
+    ('w3a', 'whisker', '[small]Not silly at all. I would have wanted it too.'),
+    ('w3b', 'whisker', '[thinking]Can I ask you something, just between us? Right now, shivering here... The name, or a body that feels well. Which one do you miss more?'),
     ('sn3', 'narrator', '[thinking]A name, or feeling well. Which would you choose?'),
     ('n8', 'narrator', "Tiger didn't have to think about it."),
-    ('t4', 'tiger', "[small]I just want to feel better."),
-    ('w4a', 'whisker', "[small]Then let's look after you, together. A name lasts a year. This body carries you all your life."),
-    ('w4b', 'whisker', "[small]When I'm hungry, I eat."),
-    ('w4c', 'whisker', "[small]When I'm tired, I sleep."),
-    ('w4d', 'whisker', "[wonder]And when the sun comes out, I lie in it."),
-    ('w4e', 'whisker', "[small]That's all. It's how I say thank you to my body."),
-    ('n9a', 'narrator', 'Over the next week Tiger did exactly that, and grumbled the whole time.'),
-    ('tf5', 'tiger', "[whine]Resting is so boring!"),
+    ('t4', 'tiger', '[small]I just want to feel better. I miss feeling like me.'),
+    ('w4a', 'whisker', "[small]Then that's what we'll do, together. I'm right here with you."),
+    ('w4b', 'whisker', "[small]When you're hungry, we'll eat. I'll share my fish."),
+    ('w4c', 'whisker', "[small]When you're tired, you sleep. I'll keep watch."),
+    ('w4d', 'whisker', "[wonder]And when the sun comes out, we'll go and lie in it, side by side."),
+    ('w4e', 'whisker', "[small]And next year, if you still want to race, I'll be the one cheering the loudest."),
+    ('n9a', 'narrator', 'Over the next week Tiger did exactly that. He grumbled, and Whisker just smiled.'),
+    ('tf5', 'tiger', '[whine]Resting is so boring, Whisker!'),
     ('n9b', 'narrator', 'Then one morning, Tiger ran the wall from end to end, just for the joy of it,'),
     ('n9c', 'narrator', 'and arrived feeling better than ever.'),
-    ('t5', 'tiger', "[excited]I'm not Fastest Cat. But I feel like me again! And that's even better."),
+    ('t5', 'tiger', "[excited]Whisker! I'm not Fastest Cat... but I feel like me again!"),
     ('sn4', 'narrator', '[wonder]A rested body runs happily.'),
     ('n10', 'narrator', "Nobody was timing. It didn't matter at all."),
     ('sn5', 'narrator', "[sure]Look after your body, little one. Eat, sleep, and play in the sun. It's the only home you'll ever have."),
@@ -1168,7 +1169,7 @@ shot('end', dur=10.0, music='finale', **_END)
 
 
 # ================================================================== series rules: big list, cold open
-EP.board(['eat', 'sleep', 'lie'], "What Whisker does",
+EP.board(['eat', 'sleep', 'lie'], "What we'll do",
          [('w4b', 'eat', "Eat when you're hungry"),
           ('w4c', 'sleep', "Sleep when you're tired"),
           ('w4d', 'lie in it', 'Lie in the sun')])
@@ -1195,8 +1196,8 @@ shot('cliffhanger', lines=['co3'], pre=0.2, post=1.0, set='wall', tod='morning',
 EP.shot('intro_slot', dur=rules.INTRO_DUR, music='none', set='wall', tod='morning', cam=fixed(700, CAMY, 1.0))
 EP.shots += _main
 # the 2:59 Reel copy for admin downloads leaves out Tiger's aside and a few in-between beats
-SITE_ONLY = ('aside', 'noon', 'midnight', 'swam', 'nothink', 'grumble')
-SITE_LINES = {'tf1', 'tf3', 'w2s2', 'tf4', 'sn3', 'sn1', 'sn4'}
+SITE_ONLY = ('aside', 'noon', 'midnight', 'swam', 'nothink', 'grumble', 'story')
+SITE_LINES = {'tf1', 'tf3', 'w2s2', 'tf4', 'sn3', 'sn1', 'sn4', 'w3a', 't3'}
 if REEL:
     EP.shots = [x for x in EP.shots if x.name not in SITE_ONLY]
     for x in EP.shots:

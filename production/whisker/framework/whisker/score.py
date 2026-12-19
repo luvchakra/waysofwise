@@ -302,10 +302,18 @@ class Mix:
         a = load_cue(f)
         n = min(int((t1 - t0 + 1.0) * SR), len(a))
         out = a[:n].copy()
-        fi, fo = min(int(0.5 * SR), n // 3), min(int(1.2 * SR), n // 2)
+        fi, fo = min(int(1.0 * SR), n // 3), min(int(2.5 * SR), n // 2)
         out[:fi] *= np.linspace(0, 1, fi)
         out[-fo:] *= np.linspace(1, 0, fo)
         self.add(self.cues, t0 - 0.2, out)
+        return len(out)
+
+    def cue_cut(self, last, t):
+        """Fade the running cue out over 2 s from t (a new cue is starting)."""
+        i0, n = int(max(t - 0.2, 0) * SR), int(2.0 * SR)
+        seg = self.cues[i0:i0 + n]
+        seg *= np.linspace(1, 0, len(seg))
+        self.cues[i0 + n:] = 0
 
     def master_clean(self, path):
         """Series rules (Kunal, 2026-12-19: "lot of noise in overall sound, clean up the sound properly, remove any
@@ -313,7 +321,13 @@ class Mix:
         ~2x full scale, so loud words distorted) and added reverb to music and effects. Here: no clipper, no reverb, no
         fake stereo delay. Voices, cues and effects are summed, ducked under speech, set so speech peaks sit
         about 3 dB under full scale, and ffmpeg's look-ahead limiter catches the rare peak cleanly."""
-        act = lp(np.clip(self.act, 0, 1), 3.0)
+        # smooth ducking: gaps under 1.5 s between lines stay ducked, and the level glides (no pumping per line)
+        k = int(1.5 * SR)
+        act = np.clip(self.act, 0, 1)
+        cs = np.concatenate([[0.0], np.cumsum(act)])
+        win = cs[np.minimum(np.arange(len(act)) + k // 2, len(act))] - cs[np.maximum(np.arange(len(act)) - k // 2, 0)]
+        act = np.maximum(act, win > 0.01 * k)
+        act = lp(lp(act.astype(float), 0.8), 0.8)
         mix = self.vo + self.cues * (1 - CUE_DUCK * act) + self.mus * (1 - MUSIC_DUCK * act) + self.sfx * (1 - SFX_DUCK * act)
         t = np.arange(self.N) / SR
         mix *= np.clip((self.total - t) / 2.0, 0, 1) * np.clip(t / 0.5, 0, 1)
@@ -347,6 +361,7 @@ class Mix:
 
 CUE_RMS = 0.055     # recorded cue level before ducking (speech is VO_RMS)
 CUE_DUCK = 0.6      # recorded music falls to 40% under speech
+CUE_MIN = 18.0      # a cue plays at least this long before another cue may replace it (no choppy restarts)
 FUN = ('slide_up', 'slide_down', 'wahwah', 'sparkle', 'tada', 'tiptoe')
 # Kunal 2026-12-19: "lot of noise in overall sound": series-rules episodes keep only tonal effects (no noise bursts)
 RULES_SFX = FUN + ('bell', 'chirp', 'meow')
@@ -379,13 +394,20 @@ def build_audio(ep, path):
             segs.append((cur, t0, s.start))
             cur, t0 = s.music, s.start
     segs.append((cur, t0, ep.total))
+    last_cue = None
     for name, a, b in segs:
         if not rules:
             m.mood(name, a, b)
         elif name != 'none' and b - a >= 0.3:
+            # Kunal 2026-12-19 "music is choppy": a cue is not restarted for a mood change that comes before it has
+            # played out (CUE_MIN s); the running cue carries on, so music never stops and starts every few seconds.
+            if last_cue is not None and a - last_cue[0] < CUE_MIN and name != 'finale':
+                continue
+            if last_cue is not None and a - last_cue[0] < CUE_MIN:
+                m.cue_cut(last_cue, a)
             f = cue_file(name)
             if f:
-                m.cue(f, a, b)
+                last_cue = (a, m.cue(f, a, ep.total if rules else b))
             else:
                 m.mood(name, a, b)
     # rain mask
