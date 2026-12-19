@@ -122,6 +122,12 @@ def main():
     if mode == 'voices':
         return voices_only(story)
     ep = load(story)
+    if mode in ('reel', 'video', 'part', 'scene'):   # characters inside the safe zones, key props clear (safe-zones.json)
+        sys.path.insert(0, os.path.join(ROOT, '..', '..', 'tools'))
+        import scene_check
+        scene_check.guard(ep)
+        if mode == 'scene':
+            return
     out = os.path.join(ROOT, 'out', ep.id + ('-clean' if os.environ.get('SCI_CLEAN') == '1' else ''))   # clean = no overlay text
     os.makedirs(out, exist_ok=True)
     print(f'{ep.id}: {len(ep.shots)} shots, {ep.total:.1f}s')
