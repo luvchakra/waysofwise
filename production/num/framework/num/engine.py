@@ -527,6 +527,8 @@ def source_card(ctx, quotes, tl, dur):
 
 def overlays(ctx, ep, s, tl):
     ctx.identity_matrix()
+    if s.name == 'title' and s.set == 'intro':   # the series intro draws its own words (num/intro.py)
+        return
     if s.name == 'title':
         a = smooth((tl - 0.2) / 0.6) * (1 - smooth((tl - (s.dur - TITLE_OUT)) / 0.6))
         words = ep.title.split()

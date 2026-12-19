@@ -41,7 +41,14 @@ CUE_ALIAS = {'sad': 'calm', 'finale': 'home', 'tension': 'twist'}
 CUE_RMS, CUE_DUCK = 0.055, 0.6
 
 
+# Numbers' own cues (ElevenLabs music, prompts in eleven/README.md): num_intro = the series intro jingle (num/intro.py).
+NUM_MUSIC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'eleven', 'music')
+
+
 def cue_file(name):
+    f = os.path.join(NUM_MUSIC_DIR, name + '.mp3')
+    if os.path.exists(f):
+        return f
     f = os.path.join(MUSIC_DIR, CUE_ALIAS.get(name, name) + '.mp3')
     return f if os.path.exists(f) else None
 
@@ -415,6 +422,11 @@ def build_audio(ep, path):
             f = cue_file(name) if name != 'none' and b - a >= 0.3 else None
             if f:
                 m.cue(f, a, b)
+            continue
+        if name.startswith('num_') and cue_file(name):   # episode 1 (synth score) still gets the recorded series intro
+            if getattr(m, 'cues', None) is None:
+                m.cues = np.zeros(m.N)
+            m.cue(cue_file(name), a, b)
             continue
         m.mood(name, a, b)
     # rain mask

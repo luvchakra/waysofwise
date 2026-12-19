@@ -4,7 +4,13 @@ Read [../episodes.md](../episodes.md) first. Kit: `production/num/framework/` (`
 ids `num01`..., R2 `num/<id>.mp4`. School maths at Dadi's Ek Number Kirana Store.
 
 ## Rules
-- Cold open → cliffhanger → intro → story. Narration script: `production/num/narration/num01.md` +
+- Cold open → cliffhanger → intro → story. **Series intro** (Kunal 2026-12-19: "add an intro with proper cliffhanger
+  before the intro, in intro keep all the main characters, once intro is decided use it for all numbers episodes"):
+  `num/intro.py` `series_intro(EP)` is the episode's 'title' shot in EVERY Numbers episode (7 s: Shunya, Babloo, Noor,
+  Dadi and Gilli pop in, "The Ways of Numbers / Shunya se shuru!", then "Episode N" and the title; ElevenLabs jingle
+  `eleven/music/num_intro.mp3`). Never draw a per-episode title shot again. The **cliffhanger** shot right before it
+  ends on an open question with stakes (a customer is waiting, Dadi is coming...), a 'tension' cue and a gulp, not on
+  a joke. Shunya's snarky line, if any, goes before it as a site-only 'tease' shot (`reel=False`). Narration script: `production/num/narration/num01.md` +
   `num01-narration.json` (intro idea "Shunya se shuru" suggested; awaiting Kunal).
 - **Audio check** (`num/audiocheck.py`) stops any render with a whine, too much energy above 11 kHz, or clipping.
   Never turn it off for an upload. Voice filters run after resampling to 44.1 kHz (Gilli whine, 2026-12-15).

@@ -4,6 +4,7 @@ import math
 from num.engine import *
 from num.staging import *
 from num.quiz import quiz
+from num.intro import series_intro
 
 EP = Episode(
     id='num02', title='Babloo Minds the Shop', subtitle='The Ways of Numbers · Episode 2',
@@ -23,6 +24,9 @@ EP.lines([
     ('gi1', 'gilli', "[excited]Boss Babloo! Can the boss give me free peanuts?"),
     ('b2', 'babloo', "[smug]No free peanuts. Business is business."),
     ('c0', 'shunya', "[sarcastic]The boss counts on his fingers... and Dadi left him the money box. Oh, this will be fun."),
+    # cliffhanger: ends on the open question, then the series intro
+    ('c1', 'narrator', "[tense]Then the shop bell rang. Ting! The very first customer walked in... holding out a big, crisp note."),
+    ('c2', 'babloo', "[scared]Uh oh. Dadi said give the right change. [worried]But how much IS the right change?"),
     # 2 the first customer
     ('nr2', 'narrator', "[curious]The very first customer was Noor, with a list from her Ammi."),
     ('n1', 'noor', "[happy]One bag of rice and one bag of sugar, please, shopkeeper."),
@@ -57,7 +61,7 @@ EP.lines([
 ])
 
 # ================================================================ 1. cold open
-EP.shot('leave', lines=['nr1', 'd1'], pre=0.9, post=0.3, music='playful', **SHOP,
+EP.shot('leave', reel_lines=['d1'], lines=['nr1', 'd1'], pre=0.9, post=0.3, music='playful', **SHOP,
         cam=move(WIDE, (560, 1240, 1.12)), sfx=[(0.3, 'birds')],
         actors=[gilli(eye=0.8, look=(-0.5, 0.6)),
                 babloo(arms='hips', expr='proud', look=(0.8, -0.3), turn=0.4),
@@ -67,12 +71,15 @@ EP.shot('boss', reel=False, lines=['b1', 'gi1', 'b2'], pre=0.2, post=0.4, **SHOP
         actors=[gilli('sit', at=(760, 1430), look=(-0.7, -0.3), smile=1.0, tail=1.0, jump=lambda tl, d: 0.2 * abs(math.sin(tl * 6)) if T('gi1') < tl < T('gi1', end=True) else 0),
                 babloo(arms=pick('b2', 'hips', 'point_r'), expr=pick('b2', 'proud', 'smug'), look=(0.8, -0.6), turn=0.4),
                 Actor('dadi_n', 'walk', at=(780, 1872), to=(1400, 1872), move=(0.2, 2.6), scale=1.08, look=(0.8, -0.1), turn=0.3)])
-EP.shot('cliffhanger', lines=['c0'], pre=0.6, post=0.8, music='tension', **SHOP,
+EP.shot('tease', reel=False, lines=['c0'], pre=0.6, post=0.8, **SHOP,
         cam=move((800, 1100, 1.6), ON_SH), sfx=[(0.3, 'ting')],
         actors=[shunya(alpha=lambda tl, d: smooth((tl - 0.3) / 0.6), smile=0.8, brows=-0.6, arms='hips', look=(-0.6, 0.4))])
-EP.shot('title', dur=6.8, music='intro', **SHOP, cam=move(WIDE, (540, 1180, 1.06)),
-        actors=[gilli(look=(-0.5, 0.5)),
-                babloo(arms='hips', expr='proud', look=(0.6, -0.3), turn=0.3)])
+EP.shot('cliffhanger', lines=['c1', 'c2'], pre=0.4, post=1.1, music='tension', **SHOP,
+        cam=move((540, 1250, 1.08), (500, 1380, 1.22)), sfx=[(0.5, 'bell'), (at('c2', 0.3, end=True), 'gulp')],
+        actors=[babloo(arms=pick('c2', 'hips', 'cover_eyes', dt=1.6), expr=pick('c2', 'proud', 'worried'), look=(0.8, -0.4),
+                       turn=0.4, shake=pick('c2', 0, 0.3, dt=1.6)),
+                gilli(look=(-0.6, 0.6), scared=pick('c2', 0, 1), smile=pick('c2', 0.5, -0.3))])
+series_intro(EP)   # the same series intro in every episode (num/intro.py)
 
 # ================================================================ 2. Noor's shopping: sum 1
 EP.shot('noor_in', reel_lines=['n1'], lines=['nr2', 'n1', 'b3'], pre=0.4, post=0.4, music='playful', **SHOP,

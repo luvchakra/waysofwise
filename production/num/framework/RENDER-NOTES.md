@@ -63,3 +63,11 @@ copied from this one should keep both: filters at 44.1 kHz, and the audio check.
   its `quiz` list into the episode in `num.json` so the website can take taps.
 - Reel copy (2:59): `NUM_REEL=1 python3 make.py stories/<story>.py reel 4` → `out/<id>-reel/`. Shots with
   `reel=False` are left out, `reel_lines=[...]` keeps only those lines; the build stops if it is still over 2:59.
+
+## Series intro and cliffhanger (2026-12-19)
+- Every episode ends its cold open with a `cliffhanger` shot (an open question with stakes, `music='tension'`, a gulp)
+  and then calls `series_intro(EP)` from `num/intro.py` instead of drawing its own title shot. The intro is 7 s on its
+  own 'intro' set (sunburst + drifting digits), all five characters pop in, then "The Ways of Numbers", "Shunya se
+  shuru!" and the episode's number and title. Music cue `num_intro` (`eleven/music/num_intro.mp3`), also in episode 1.
+- The intro set is in autoframe's NO_ACTOR_SETS: its places are fixed inside key_content (scene_check passes).
+- An older snarky Shunya line before the cliffhanger stays as a site-only `tease` shot (`reel=False`).

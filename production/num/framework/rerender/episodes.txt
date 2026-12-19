@@ -1,6 +1,8 @@
 # Numbers (The Ways of Numbers) episodes to swap in by the "Numbers publish" workflow: one id per line.
 # Upload the new files to rerender/num/<id>.mp4 and rerender/clean/num/<id>.mp4 first (media/ branch).
 # num01 is live (2026-12-15). 2026-12-19: episodes 2-5, the first with sums for the child and ElevenLabs voices.
+# 2026-12-19 (later): the series intro + new cliffhangers in every episode, so episode 1 again too.
+num01
 num02
 num03
 num04

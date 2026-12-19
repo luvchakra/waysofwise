@@ -4,6 +4,7 @@ import math
 from num.engine import *
 from num.staging import *
 from num.quiz import quiz
+from num.intro import series_intro
 
 EP = Episode(
     id='num04', title='Half for You, Half for Me', subtitle='The Ways of Numbers · Episode 4',
@@ -24,6 +25,9 @@ EP.lines([
     ('n1', 'noor', "[angry]Babloo! That's not half! Your piece is so much bigger!"),
     ('gi1', 'gilli', "[excited]I'll be the judge! Judges get a piece, right?"),
     ('c0', 'shunya', "[sarcastic]Two pieces are not always two halves. Somebody here is about to find out."),
+    # cliffhanger: ends on the open question, then the series intro
+    ('c1', 'noor', "[angry]That's not fair! Dadi! Babloo is cheating!"),
+    ('c2', 'narrator', "[tense]Footsteps. Dadi was coming. Babloo had just a few seconds to make it fair. But how do you cut one roti into two pieces that are truly the same?"),
     # 2 what a half is: sum 1
     ('s1', 'shunya', "[kind]A half is one of two EQUAL parts. If you fold it and the two parts match exactly, they're halves."),
     ('b2', 'babloo', "[worried]Mine is bigger... so these aren't halves. Sorry, Noor."),
@@ -51,23 +55,25 @@ EP.lines([
 ])
 
 # ================================================================ 1. cold open
-EP.shot('lunch', lines=['nr1', 'b1'], pre=0.9, post=0.3, music='playful', **SHOP,
+EP.shot('lunch', reel_lines=['b1'], lines=['nr1', 'b1'], pre=0.9, post=0.3, music='playful', **SHOP,
         cam=move(WIDE, (480, 1300, 1.15)), sfx=[(0.3, 'birds')],
         actors=[gilli(look=(-0.5, 0.6), smile=0.8),
                 babloo(arms=pick('b1', 'down', 'give'), expr=pick('b1', 'happy', 'proud'), look=(0.8, -0.3), turn=0.4),
                 noor(expr='happy', look=(-0.7, -0.2), turn=-0.2)])
-EP.shot('notfair', lines=['n1', 'gi1'], pre=0.2, post=0.4, **SUMS, sub='top',
+EP.shot('notfair', reel_lines=['n1'], lines=['n1', 'gi1'], pre=0.2, post=0.4, **SUMS, sub='top',
         rows=[[('roti_split', 1)]], row_y=(700,), row_s=2.6,
         number='', cam=fixed(540, 960, 1.0),
         actors=[noor(at=(330, 1880), arms='hips', expr=pick('gi1', 'angry', 'curious'), look=(0.6, -0.6), turn=0.3),
                 gilli('sit', at=(800, 1500), scale=0.9, smile=1.0, paws='up', look=(-0.6, -0.6), jump=bounce(0.0, 0.15))])
-EP.shot('cliffhanger', lines=['c0'], pre=0.6, post=0.8, music='tension', **SHOP,
+EP.shot('tease', reel=False, lines=['c0'], pre=0.6, post=0.8, **SHOP,
         cam=move((800, 1100, 1.6), ON_SH), sfx=[(0.3, 'ting')],
         actors=[shunya(alpha=lambda tl, d: smooth((tl - 0.3) / 0.6), smile=0.7, brows=-0.6, arms='hips', look=(-0.6, 0.4))])
-EP.shot('title', dur=6.8, music='intro', **SHOP, cam=move(WIDE, (540, 1180, 1.06)),
-        actors=[gilli(look=(-0.5, 0.5)),
-                babloo(arms='shrug', expr='curious', look=(0.6, -0.3), turn=0.3),
-                noor(arms='hips', expr='smug', look=(-0.5, -0.3), turn=-0.2)])
+EP.shot('cliffhanger', lines=['c1', 'c2'], pre=0.3, post=1.1, music='tension', **SHOP,
+        cam=move((540, 1250, 1.08), (500, 1380, 1.22)), sfx=[(at('c2', 0.1), 'footsteps'), (at('c2', 1.4), 'footsteps'), (at('c2', 0.2, end=True), 'gulp')],
+        actors=[babloo(arms=pick('c2', 'give', 'cover_eyes', dt=2.5), expr=pick('c1', 'proud', 'worried', end=True),
+                       look=(0.8, -0.4), turn=0.4, shake=pick('c2', 0, 0.3, dt=2.5)),
+                noor(arms=pick('c1', 'hips', 'point_l', end=True), expr='angry', look=(-0.7, -0.4), turn=-0.2)])
+series_intro(EP)   # the same series intro in every episode (num/intro.py)
 
 # ================================================================ 2. halves: sum 1
 EP.shot('fold', lines=['s1', 'b2'], pre=0.4, post=0.5, music='playful', **SUMS, sub='top',

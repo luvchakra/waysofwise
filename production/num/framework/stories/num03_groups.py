@@ -4,6 +4,7 @@ import math
 from num.engine import *
 from num.staging import *
 from num.quiz import quiz
+from num.intro import series_intro
 
 EP = Episode(
     id='num03', title='The Laddoo Order', subtitle='The Ways of Numbers · Episode 3',
@@ -26,6 +27,10 @@ EP.lines([
     ('gi1', 'gilli', "[excited]And I'll taste them all! One... two..."),
     ('n1', 'noor', "[shock]Gilli! Those are for the boxes!"),
     ('c0', 'shunya', "[sarcastic]One by one by one? At this speed, Raksha Bandhan will be over by next year."),
+    # cliffhanger: ends on the open question, then the series intro
+    ('c1', 'narrator', "[tense]Then Dadi's phone buzzed. It was the Sharma family. They would be here in ten minutes!"),
+    ('c2', 'dadi_n', "[worried]Ten minutes? Babloo! How many laddoos are in the boxes?"),
+    ('c3', 'babloo', "[scared]Um... seven?"),
     # 2 counting in jumps: sum 1
     ('s1', 'shunya', "[kind]When every group has the same number, you don't count one by one. You jump!"),
     ('nr2', 'narrator', "[curious]Let's jump together. There are four boxes, and five laddoos in each box. How many laddoos in all? A, nine? B, twenty? Or C, twenty-five?"),
@@ -67,13 +72,17 @@ EP.shot('onebyone', lines=['b1', 'gi1', 'n1'], pre=0.2, post=0.4, **SHOP,
                 babloo(arms='point_r', expr='thinking', look=(0.8, -0.2), turn=0.4),
                 noor(arms=pick('n1', 'down', 'up'), expr=pick('n1', 'happy', 'shock'), look=(0.7, -0.6), turn=0.4,
                      jump=after('n1', 0.25, 0, 0, 0.5))])
-EP.shot('cliffhanger', lines=['c0'], pre=0.6, post=0.8, music='tension', **SHOP,
+EP.shot('tease', reel=False, lines=['c0'], pre=0.6, post=0.8, **SHOP,
         cam=move((800, 1100, 1.6), ON_SH), sfx=[(0.3, 'ting')],
         actors=[shunya(alpha=lambda tl, d: smooth((tl - 0.3) / 0.6), smile=0.7, brows=-0.6, arms='hips', look=(-0.6, 0.4))])
-EP.shot('title', dur=6.8, music='intro', **SHOP, cam=move(WIDE, (540, 1180, 1.06)),
-        actors=[gilli(look=(-0.5, 0.5)),
-                babloo(arms='hips', expr='proud', look=(0.6, -0.3), turn=0.3),
-                noor(expr='happy', look=(-0.5, -0.3), turn=-0.2)])
+EP.shot('cliffhanger', lines=['c1', 'c2', 'c3'], pre=0.4, post=1.1, music='tension', **SHOP,
+        cam=move((540, 1250, 1.08), (500, 1380, 1.22)),
+        sfx=[(0.3, 'blip'), (0.7, 'blip'), (1.1, 'blip'), (at('c3', 0.2, end=True), 'gulp')],
+        actors=[gilli(look=(-0.6, 0.6), cheeks=1, scared=pick('c2', 0, 1)),
+                babloo(arms=pick('c3', 'point_r', 'shrug'), expr=pick('c2', 'thinking', 'worried'), look=(0.8, -0.3), turn=0.4,
+                       shake=pick('c3', 0, 0.3)),
+                dadi(arms=pick('c2', 'down', 'hips'), expr=pick('c2', 'curious', 'shock'), look=(-0.8, -0.1))])
+series_intro(EP)   # the same series intro in every episode (num/intro.py)
 
 # ================================================================ 2. jumps: sum 1
 EP.shot('jump', lines=['s1'], pre=0.4, post=0.5, music='playful', **SUMS, sub='top',
