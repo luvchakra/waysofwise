@@ -192,7 +192,7 @@ a.act{text-decoration:none;pointer-events:auto;flex:none}
 header.top .bk{transition:opacity .3s,visibility .3s}
 /* back arrow always shows, also while a video plays (on a PC there is no swipe back) */
 </style>
-<script src="config.js?v=20261215a"></script>
+<script src="config.js?v=20261219a"></script>
 <script src="auth.js?v=20261215a"></script>
 <script src="progress.js?v=20261215a"></script>
 <script src="offline.js?v=20261215a"></script>
@@ -874,7 +874,7 @@ document.getElementById('close').addEventListener('click', () => drawer.classLis
 grid.addEventListener('click', ev => { const b = ev.target.closest('button[data-id]'); if (!b) return; drawer.classList.remove('on'); unlocked = true; const e = ALL.find(x => x.id === b.dataset.id); openSeason(seasonOf(e), e.id); });
 document.getElementById('seas').addEventListener('click', ev => { const b = ev.target.closest('button[data-season]'); if (b) openSeason(+b.dataset.season); });
 setTimeout(() => document.getElementById('hint').style.opacity = 0, 6000);
-Promise.all([fetch(DATA).then(r => r.json()), VAPI ? fetch('/api/paywall').then(r => r.ok ? r.json() : {}).catch(() => ({})) : {}]).then(([list, lock]) => { LOCK = lock || {}; ALL = list.filter(e => e && e.video).map(e => ({...e, src: VAPI ? '' : VBASE + e.video})).sort((a, b) => a.n - b.n); for (const e of ALL) PAGES[seasonOf(e)] = '/season?s=' + seasonOf(e) + QSER; if (!PAGES[HERE]) PAGES[HERE] = '/season?s=' + HERE + QSER; const h = ALL.find(e => '#' + e.id === location.hash); SEASON = HERE; if (h) startId = h.id; if (h && PROG && PARAM_R) PROG.noteRef(h.id, PARAM_R, PARAM_T); render(); if (h) openSeason(SEASON, h.id); if (PROG) PROG.pull().then(ok => ok && paintBars()); })
+Promise.all([fetch(DATA).then(r => r.json()).then(l => window.WOTW && window.WOTW.shown ? window.WOTW.shown(l) : l), VAPI ? fetch('/api/paywall').then(r => r.ok ? r.json() : {}).catch(() => ({})) : {}]).then(([list, lock]) => { LOCK = lock || {}; ALL = list.filter(e => e && e.video).map(e => ({...e, src: VAPI ? '' : VBASE + e.video})).sort((a, b) => a.n - b.n); for (const e of ALL) PAGES[seasonOf(e)] = '/season?s=' + seasonOf(e) + QSER; if (!PAGES[HERE]) PAGES[HERE] = '/season?s=' + HERE + QSER; const h = ALL.find(e => '#' + e.id === location.hash); SEASON = HERE; if (h) startId = h.id; if (h && PROG && PARAM_R) PROG.noteRef(h.id, PARAM_R, PARAM_T); render(); if (h) openSeason(SEASON, h.id); if (PROG) PROG.pull().then(ok => ok && paintBars()); })
  .catch(() => { feed.innerHTML = '<div class="empty">Could not load the episode list. Reload the page.</div>'; });
 }
 </script>

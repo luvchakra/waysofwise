@@ -47,6 +47,9 @@
     "api/e.js": {
       "includeFiles": "{config.js,episodes.json,science.json,vedas.json,eng.json,sci.json,comp.json,num.json,mon.json}"
     },
+    "api/video.js": {
+      "includeFiles": "{episodes.json,science.json,vedas.json,eng.json,sci.json,comp.json,num.json,mon.json}"
+    },
     "api/dub.js": {
       "includeFiles": "dubs/*.json",
       "maxDuration": 60

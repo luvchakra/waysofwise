@@ -13,8 +13,10 @@
    GET /api/video?list=clean|text (admins only) answers {ids: [...]}: the episodes that have that file.
    &hls=1 (video, not downloads): when the episode's adaptive-streaming copy is ready (R2 hls/<base>/, made by the
    "Adaptive streaming" workflow) the answer also has {hls: "/api/hls?..."}, a 30-minute signed link to its playlist
-   (lib/hls.js). The player prefers it and keeps {url}, the mp4, as the fallback. */
-const {getPaywall, isMember, isAdmin, signedIn, presign} = require('../lib/shared.js');
+   (lib/hls.js). The player prefers it and keeps {url}, the mp4, as the fallback.
+   An episode with "flag" in its series list answers 404 to everyone but platform admins until that feature flag is
+   switched on (supabase/026_feature_flags.sql, admin page Settings). */
+const {getPaywall, isMember, isAdmin, signedIn, presign, flaggedOff} = require('../lib/shared.js');
 const HLS = require('../lib/hls.js');
 const TTL = 180; // short-lived: a copied link stops working within minutes; the player fetches a fresh one when needed
 
@@ -48,6 +50,8 @@ module.exports = async (req, res) => {
   // The Ways of Computers: cmp01 -> comp/cmp01.mp4. The Ways of Numbers: num01 -> num/num01.mp4. The Ways of Money: mon01 -> mon/mon01.mp4
   const whisker = /^ep\d{2,3}$/.test(id), vedas = /^(v\d{2}|s\d{1,2}e\d{2})$/.test(id), science = /^wos\d{2,3}$/.test(id), eng = /^eng\d{2,3}$/.test(id), sci = /^sci\d{2,3}$/.test(id), comp = /^cmp\d{2,3}$/.test(id), num = /^num\d{2,3}$/.test(id), mon = /^mon\d{2,3}$/.test(id);
   if (!whisker && !vedas && !science && !eng && !sci && !comp && !num && !mon) return res.status(400).json({error: 'bad id'});
+  // behind a feature flag that is still off (admin page, Settings): only platform admins may play it
+  if (await flaggedOff(id) && !(await isAdmin(req))) return res.status(404).json({error: 'no such episode'});
   const dl = req.query.download === '1' || req.query.download === 'true';
   if (dl && !(await isAdmin(req))) return res.status(403).json({error: 'downloads are for admins only'});
   let flags = {};
