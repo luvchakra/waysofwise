@@ -15,10 +15,12 @@ def timers(EP):
 
     def T(lid, dt=0.0, end=False):
         l = EP.L[lid]
+        if 'at' not in l:   # a line the Reel copy leaves out (reel_lines): it never comes
+            return 1e9
         return l['at'] - shot_of(lid).start + dt + (l['dur'] if end else 0)
 
     def F(lid, f):   # a fraction of the way through a line
-        return T(lid) + EP.L[lid]['dur'] * f
+        return T(lid) + EP.L[lid].get('dur', 0) * f
 
     def pick(lid, a, b, dt=0.0, end=False):
         return lambda tl, d: a if tl < T(lid, dt, end) else b

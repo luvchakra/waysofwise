@@ -78,7 +78,7 @@
   st.querySelectorAll('.qzf').forEach(n => n.remove());
   const f = document.createElement('div'); f.className = 'qzf ' + (right ? 'ok' : 'no'); f.setAttribute('role', 'status');
   const opt = (q.opts && q.opts[q.ans]) ? ` (${q.opts[q.ans]})` : '';
-  f.innerHTML = right ? '&#127881; Shabaash! That\'s right!<small>Well done, you solved it!</small>'
+  f.innerHTML = right ? '&#127881; Shabash! That\'s right!<small>Well done, you solved it!</small>'
                       : `Good try!<small>The right answer is ${L[q.ans]}${opt}. Let's see why.</small>`;
   f.querySelector('small').textContent = right ? 'Well done, you solved it!' : `The right answer is ${L[q.ans]}${opt}. Let's see why.`;
   st.appendChild(f); requestAnimationFrame(() => f.classList.add('on'));
@@ -106,7 +106,7 @@
     box.appendChild(btn);
    });
    const h = document.createElement('div'); h.className = 'qzh'; h.textContent = 'Tap your answer!';
-   h.style.top = (1000 / 1920 * 100) + '%'; box.appendChild(h);
+   h.style.top = (1128 / 1920 * 100) + '%'; box.appendChild(h);
    box.hidden = false;
   };
   const hide = () => { if (shown < 0) return; shown = -1; box.hidden = true; box.innerHTML = ''; };

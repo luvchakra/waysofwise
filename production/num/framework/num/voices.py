@@ -394,10 +394,11 @@ def auto_moods(text):
 
 
 def _synth_eleven(text, vkey, v):
-    """An ElevenLabs line (num/eleven.py): the whole line in one take, moods as v3 audio tags. Only a highpass and the
-    shared LEVEL chain are added, at 44.1 kHz (the audio check still runs on the finished soundtrack)."""
+    """An ElevenLabs line (num/eleven.py): the whole line in one take, moods as v3 audio tags. Only a highpass, a
+    gentle lowpass and the shared LEVEL chain are added, at 44.1 kHz. The lowpass is needed: the narrator's
+    sibilants put 4.5% of a window's energy above 11 kHz (audio check limit 3%, num03 2026-12-19)."""
     src = eleven.mp3(text, vkey)
-    eq = 'highpass=f=80'
+    eq = 'highpass=f=80,lowpass=f=9500'
     h = hashlib.sha1(json.dumps([os.path.basename(src), eq, LEVEL, v.get('gain_db', 0)]).encode()).hexdigest()[:16]
     os.makedirs(CACHE, exist_ok=True)
     path = os.path.join(CACHE, f'{vkey}_eleven_{h}.wav')

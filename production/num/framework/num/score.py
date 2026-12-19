@@ -317,8 +317,8 @@ class Mix:
             self.add(self.sfx, t, s, 0.08)
         elif name == 'tick':      # the answer countdown: a soft wooden tock, once a second (num/quiz.py)
             m = int(0.09 * SR); tm = np.arange(m) / SR
-            s = (np.sin(2 * np.pi * 820 * tm) + 0.4 * np.sin(2 * np.pi * 1230 * tm)) * np.exp(-tm * 60)
-            self.add(self.sfx, t, s, 0.05)
+            s = (np.sin(2 * np.pi * 820 * tm) + 0.4 * np.sin(2 * np.pi * 1230 * tm)) * np.exp(-tm * 60) * np.minimum(1, tm / 0.004)
+            self.add(self.sfx, t, s, 0.05)   # 4 ms attack: no click (a hard start put 4.6% of a quiet window above 11 kHz)
         elif name == 'tada':      # the right answer turns green: a bright little arpeggio and chord
             for c, f0 in ((0.0, 523.25), (0.08, 659.25), (0.16, 783.99), (0.24, 1046.5)):
                 m = int(1.1 * SR); tm = np.arange(m) / SR
