@@ -301,14 +301,20 @@ class Episode:
                 raise ValueError(f"{self.id}: the shot before the series intro must be the 'cliffhanger' shot, with lines")
         elif self.id.startswith('sci') and self.id[3:].isdigit() and int(self.id[3:]) >= 2:
             print(f'WARNING {self.id}: no series intro; every episode should open: setup -> cliffhanger -> intro (kit.series_intro)')
-        for i, l in self.L.items():
-            path, dur = voices.synth(l.get('say', l['text']), CAST[l['spk']]['voice'])
-            l['path'], l['dur'] = path, dur
-            l['env'] = voices.envelope(path, FPS)
-        for self.pad in (1.0, 0.85, 0.7, 0.55, 0.4, 0.3):
-            self._timing()
-            if self.total <= MAX_TOTAL:
+        for tempo in (1.0, 1.05, 1.1):   # still too long with tight pauses: the voices speak a little quicker
+            voices.ELEVEN_TEMPO = tempo
+            for i, l in self.L.items():
+                path, dur = voices.synth(l.get('say', l['text']), CAST[l['spk']]['voice'])
+                l['path'], l['dur'] = path, dur
+                l['env'] = voices.envelope(path, FPS)
+            for self.pad in (1.0, 0.85, 0.7, 0.55, 0.4, 0.3):
+                self._timing()
+                if self.total <= MAX_TOTAL:
+                    break
+            if self.total <= MAX_TOTAL or os.environ.get('SCI_TTS') != 'eleven':
                 break
+        if voices.ELEVEN_TEMPO != 1.0:
+            print(f'  {self.id}: voices at {voices.ELEVEN_TEMPO:.2f}x to fit')
         if self.total > MAX_TOTAL:
             print(f'WARNING {self.id}: {self.total:.1f}s is over {MAX_TOTAL}s even with tight pauses')
         from . import autoframe   # characters inside the safe zones (safe-zones.json key_content)

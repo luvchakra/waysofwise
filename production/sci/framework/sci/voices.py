@@ -400,9 +400,14 @@ def synth(text, vkey, out_path=None):
 ELEVEN_EQ = {}   # Dabba's computer voice (Kunal picked dabba-b-3, 2026-12-19) is used as heard, no extra robot buzz
 
 
+ELEVEN_TEMPO = 1.0   # Episode.build raises it (up to 1.1, pitch kept) when an episode would run past MAX_TOTAL
+
+
 def _synth_eleven(text, vkey, v):
     src = eleven.mp3(text, vkey)
     eq = ELEVEN_EQ.get(vkey, 'highpass=f=80')
+    if ELEVEN_TEMPO != 1.0:
+        eq += f',atempo={ELEVEN_TEMPO:.3f}'
     h = hashlib.sha1(json.dumps([os.path.basename(src), eq, LEVEL, v.get('gain_db', 0)]).encode()).hexdigest()[:16]
     os.makedirs(CACHE, exist_ok=True)
     path = os.path.join(CACHE, f'{vkey}_eleven_{h}.wav')
