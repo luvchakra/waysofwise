@@ -1,4 +1,4 @@
-sci02
+# sci02
 # trial run 00:39
 # re-run 00:41: grown-ups and Dabba
 # re-run 00:44
@@ -10,3 +10,5 @@ sci02
 # re-run 04:41: stronger cliffhanger
 # re-run 05:21: Hindi words in Devanagari
 # re-run 07:01: safe zones + props (autoframe)
+sci01
+# 07:32 ep1 review render
