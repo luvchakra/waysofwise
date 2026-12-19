@@ -133,6 +133,21 @@ def design(role, audition_dir=None):
 def ensure_voices(audition_dir=None):
     v = load_voices()
     changed = False
+    # Voices already in the account named after the character ("Mili", "WoW Science Mili") are used as they are,
+    # so voices made on the ElevenLabs website (free plan: the API can't design voices) work too.
+    try:
+        mine = _call('GET', '/v1/voices').get('voices', [])
+    except RuntimeError as e:
+        print('  could not list voices:', e); mine = []
+    print('Voices in the account:', ', '.join(f"{x.get('name')} ({x.get('category')})" for x in mine))
+    for role in ROLES:
+        if v.get(role):
+            continue
+        name = DESCRIBE[role][0].lower()
+        hit = [x for x in mine if x.get('name', '').strip().lower() in (name, f'wow science {name}')]
+        if hit:
+            v[role] = hit[0]['voice_id']; changed = True
+            print(f'  {role}: using account voice "{hit[0]["name"]}"')
     for role in ROLES:
         if not v.get(role):
             print(f'Designing a voice for {role} ...')
