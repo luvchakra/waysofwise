@@ -80,11 +80,17 @@ def main():
         row['hls_s'] = hls_len(base) if row['hls_t'] else None
         if row.get('m4a_t'): row['m4a_s'] = probe(f"{e['id']}.m4a")
         m = row['mp4_s'] or 0
+        dub = ':' in e['id']
         for name in ('clean', 'text', 'hls', 'm4a'):
             t = row.get(name + '_t')
             if t is None: continue
-            if not t: row['issues'].append(f'no {name}'); continue
-            if t < row['mp4_t']: row['issues'].append(f'{name} older than mp4')
+            # Whisker has no clean copies, and dubs have neither clean nor Full text copies (by design)
+            if not t:
+                if not (name == 'clean' and f == 'episodes.json') and not (dub and name in ('clean', 'text')): row['issues'].append(f'no {name}')
+                continue
+            # clean is uploaded with the mp4 (seconds apart); Whisker m4a audio outlives redraws of the picture, so
+            # for those two only the length counts
+            if name not in ('clean', 'm4a') and t < row['mp4_t']: row['issues'].append(f'{name} older than mp4')
             s = row.get(name + '_s')
             if s and m and abs(s - m) > 2: row['issues'].append(f'{name} {mmss(s)} vs mp4 {mmss(m)}')
         if row['len'] and m and abs((secs(row['len']) or 0) - m) > 2: row['issues'].append(f'len {row["len"]} vs mp4 {mmss(m)}')

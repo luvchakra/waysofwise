@@ -4,6 +4,9 @@
 #   - the live R2 <id>.mp4 is kept once at orig/<id>.mp4, then replaced by the new video (the site plays it)
 #   - text/<id>.mp4 ("Full text" download) is made again from it
 #   - reel/<id>.mp4 and reel/text/<id>.mp4 get the 2:59 Reel copy; /api/video serves reel/ for admin downloads
+#   - <id>.m4a (the player's audio-only mode) is cut from the new video; the old one is kept once at orig/<id>.m4a
+# A file already in R2 with the same size is not uploaded again, so re-pushing a publish branch only fills gaps.
+# The HLS copy is re-made by "Adaptive streaming", which runs after this workflow.
 # Kunal 2026-12-19: "keep it like that, when i download from admin portal make it 2 min 59 second".
 name: Whisker series-rules publish
 on:
@@ -39,11 +42,22 @@ jobs:
             if ! s3 ls "s3://$R2_BUCKET/orig/$id.mp4" >/dev/null 2>&1; then
               s3 cp --only-show-errors "s3://$R2_BUCKET/$id.mp4" "s3://$R2_BUCKET/orig/$id.mp4"; echo "kept old $id at orig/"
             fi
-            python3 production/tools/fulltext.py $id $R/$id.mp4 /tmp/$id-text.mp4
-            python3 production/tools/fulltext.py $id $R/$id-reel.mp4 /tmp/$id-reel-text.mp4
-            up() { s3 cp --only-show-errors --content-type video/mp4 "$1" "s3://$R2_BUCKET/$2"; echo "uploaded $2"; }
+            if ! s3 ls "s3://$R2_BUCKET/orig/$id.m4a" >/dev/null 2>&1 && s3 ls "s3://$R2_BUCKET/$id.m4a" >/dev/null 2>&1; then
+              s3 cp --only-show-errors "s3://$R2_BUCKET/$id.m4a" "s3://$R2_BUCKET/orig/$id.m4a"; echo "kept old $id.m4a at orig/"
+            fi
+            size() { aws --endpoint-url "$EP" --region auto s3api head-object --bucket "$R2_BUCKET" --key "$1" --query ContentLength --output text 2>/dev/null || echo 0; }
+            up() { if [ "$(size "$2")" = "$(stat -c %s "$1")" ]; then echo "same $2 already live"; return; fi
+                   s3 cp --only-show-errors --content-type "${3:-video/mp4}" "$1" "s3://$R2_BUCKET/$2"; echo "uploaded $2"; }
+            ffmpeg -v error -y -i $R/$id.mp4 -vn -c:a copy -movflags +faststart /tmp/$id.m4a
+            up /tmp/$id.m4a $id.m4a audio/mp4
             up $R/$id.mp4 $id.mp4
-            up /tmp/$id-text.mp4 text/$id.mp4
+            # Full text copies: made again only when missing or older than the video they come from
+            mt() { aws --endpoint-url "$EP" --region auto s3api head-object --bucket "$R2_BUCKET" --key "$1" --query LastModified --output text 2>/dev/null | xargs -I{} date -d {} +%s || echo 0; }
+            if [ "$(mt text/$id.mp4)" -le "$(mt $id.mp4)" ]; then
+              python3 production/tools/fulltext.py $id $R/$id.mp4 /tmp/$id-text.mp4; up /tmp/$id-text.mp4 text/$id.mp4
+            else echo "text/$id.mp4 already newer than the video"; fi
             up $R/$id-reel.mp4 reel/$id.mp4
-            up /tmp/$id-reel-text.mp4 reel/text/$id.mp4
+            if [ "$(mt reel/text/$id.mp4)" -le "$(mt reel/$id.mp4)" ]; then
+              python3 production/tools/fulltext.py $id $R/$id-reel.mp4 /tmp/$id-reel-text.mp4; up /tmp/$id-reel-text.mp4 reel/text/$id.mp4
+            else echo "reel/text/$id.mp4 already newer than the Reel"; fi
           done

@@ -4,6 +4,9 @@
   (Full text), `hls/` (360p/540p/full), `reel/` (Reel copies), `orig/` (old copies kept when replaced). Videos never go
   in git. Storage is past the free 10 GB, so delete render leftovers once published (ask Kunal before bulk deletes).
   Whisker `orig/epNN.mp4` must stay (the redraw workflow uses them as markers).
+- **Media audit** (`.github/workflows/media-audit.yml`, `production/tools/media_audit.py`): read-only check that every
+  episode's R2 copies and JSON length match its newest mp4. Push a branch `audit/<name>`; the report is committed back
+  to that branch (`media-audit.md`, flagged rows first). Run it after any publish.
 - **GitHub Actions** has the R2 secrets; the render / publish / HLS / Full text workflows are in `.github/workflows/`.
   Workflows triggered by a branch push need the workflow file on `main` for dispatch. Cancel-in-progress: pushing
   the trigger file again cancels a running render.
