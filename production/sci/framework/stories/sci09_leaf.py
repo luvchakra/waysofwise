@@ -8,16 +8,28 @@ EP = Episode(
     id='sci09', title='What Can a Leaf Tell You?', subtitle='The Ways of Science · Episode 9',
     nugget='Look at the leaf, and you can guess the root.',
     nugget_sub='Herbs, shrubs and trees. Net-like veins go with a taproot; parallel veins go with fibrous roots.',
-    source='', tod='morning', rain=False, seed=19)
+    source='', tod='morning', rain=False, seed=19, title_hold=2.4)   # shorter: the series intro now comes first
 bind(EP)
 school(EP, ("Class 6 Science · Curiosity", "Chapter 2: Diversity in the Living World"))
 EP.poster_t = 4.0
 
 EP.lines([
+    # storybook narration (production/sci/narration/narration.py, Kunal 2026-12-19)
+    ('n1', 'narrator', "[kind]Have you ever looked closely at a garden? The Gulmohar Society garden was full of green. Green bushes, green grass, green trees. And Mili had a clipboard."),
+    ('n2', 'narrator', "[curious]High in the branches of the old gulmohar tree, somebody was on holiday."),
+    ('n3', 'narrator', "[kind]Chipku scampered down the trunk, and led them along the garden path."),
+    ('n4', 'narrator', "[thinking]But stems were only the beginning."),
+    ('n5', 'narrator', "[smug]Chipku puffed up his chest. He was about to do something no lizard had ever done before. Do you think he can?"),
+    ('n6', 'narrator', "[excited]Very gently, with a little trowel, they loosened the soil, and pulled."),
+    ('n7', 'narrator', "[kind]Gappu looked around the garden. Suddenly, it wasn't just green any more."),
+    ('n8', 'narrator', "[kind]Every plant has a family. And so do you. Your family, your friends, your neighbours. When you know where you come from, you know a lot about who you are."),
+    ('n9', 'narrator', "[joy]Now, little scientist, shall we go on a leaf hunt?"),
     # 1 cold open
     ('m1', 'mili', "[excited]Society garden survey! Gappu, Dabba, we're making a list of every plant in Gulmohar Society."),
     ('g1', 'gappu', "[disappointed]But there are hundreds. And they're all just... green."),
     ('d1', 'dabba', "Scanning. Green. Green. Green. Red flower. Green."),
+    # cold-open cliffhanger (rule: setup -> GOOD cliffhanger -> intro), Chipku unseen up in the gulmohar tree
+    ('c0', 'chipku', "[smug]Just green, they say? [curious]Hmm... one little leaf is about to tell them a secret. A secret buried deep under the ground."),
     # 2 why
     ('m2', 'mili', "[curious]Question number nine. Why do scientists sort plants into groups? And how do they do it?"),
     # 3 wall's-eye view
@@ -68,24 +80,29 @@ def chipku_tree(**kw):
 
 
 # ================================================================ 1. cold open in the society garden
-EP.shot('survey', lines=['m1', 'g1', 'd1'], pre=0.9, post=0.4, music='playful', **G, cam=move(G_WIDE, (520, 1350, 1.12)),
-        sfx=[(at('d1'), 'blip')],
+EP.shot('survey', lines=['n1', 'm1', 'g1', 'd1'], pre=0.9, post=0.4, music='playful', **G, cam=move(G_WIDE, (520, 1350, 1.12)),
+        sfx=[(at('g1', end=True), 'wahwah'), (at('d1'), 'blip')],
         actors=[kid('mili', 360, arms='book', book=True, expr='joy', look=(0.6, -0.2)),
                 kid('gappu', 600, arms=pick('g1', 'down', 'shrug'), expr=pick('g1', 'happy', 'worried'), look=(-0.4, -0.2)),
                 dabba(at=(780, 1830), scale=0.66, eyes=pick('d1', 'normal', 'wide', 3.0), look=lambda tl, d: (math.sin(tl * 2) * 0.8, -0.3))])
 
-# ================================================================ 2. why?
-diary('diary', 'm2', ('Q9. Why do scientists', 'sort plants into groups?', 'And how?'), 'leaf')
-EP.shot('title', dur=6.8, music='intro', **G, cam=move((540, 1150, 1.0), (540, 1230, 1.08)),
+# cliffhanger: the camera drifts up into the gulmohar tree, where somebody unseen has been listening
+EP.shot('cliffhanger', lines=['c0'], pre=0.4, post=0.9, **G, music='none', sfx=[(0.2, 'tiptoe'), (at('c0', end=True), 'slide_down')],
+        cam=move((700, 1150, 1.3), (860, 820, 1.9)), actors=[])
+series_intro()
+
+# ================================================================ 2. episode title, then why?
+EP.shot('title', dur=4.3, music='intro', **G, cam=move((540, 1150, 1.0), (540, 1230, 1.08)),
         actors=[kid('mili', 300, arms='book', book=True, expr='curious', look=(0.4, -0.8)), kid('gappu', 520, expr='curious', look=(0.4, -0.8)),
                 dabba(at=(700, 1830), scale=0.66, look=(0.3, -0.6))])
+diary('diary', 'm2', ('Q9. Why do scientists', 'sort plants into groups?', 'And how?'), 'leaf')
 
 # ================================================================ 3. the garden tour
-EP.shot('chipku_in', lines=['c1'], pre=1.2, post=0.4, music='reveal', **G, sfx=[(0.3, 'tap'), (0.6, 'tap')],
+EP.shot('chipku_in', lines=['n2', 'c1'], pre=1.2, post=0.4, music='reveal', **G, sfx=[(0.3, 'tap'), (0.6, 'tap')],
         cam=move((880, 820, 2.0), (870, 1060, 2.1), 0, 1.4),
         actors=[Actor('chipku', 'wall', at=(880, 760), to=CH_TREE, move=(0.2, 1.2), scale=0.5, walk=ease(1, 0, 1.0, 1.3),
                       look=(0, 0.5), smile=0.7, brows=0.4)])
-EP.shot('herb', lines=['c2'], pre=0.3, post=0.4, **G, cam=move((520, 1560, 2.0), (520, 1600, 2.1)),
+EP.shot('herb', lines=['n3', 'c2'], pre=0.3, post=0.4, **G, cam=move((520, 1560, 2.0), (520, 1600, 2.1)),
         actors=[chipku(at=(640, 1580), scale=0.4, ang=-0.3, smile=0.6, look=(-0.6, 0.0))])
 EP.shot('shrub', lines=['c3'], pre=0.3, post=0.4, **G, cam=move((220, 1360, 1.6), (220, 1380, 1.7)),
         actors=[chipku(at=(420, 1420), scale=0.4, ang=-0.2, smile=0.6, look=(-0.6, 0.0))])
@@ -95,33 +112,32 @@ screen('stems', ['d2'], mode='checks', sfx=[(at('d2'), 'ding')],
        checks=lambda tl, d: checks('SORTED BY THE STEM', [('Herb', 'soft green stem'), ('Shrub', 'many woody stems'),
                                                           ('Tree', 'one thick trunk')],
                                    k=max(0, (tl - T('d2', 1.0)) / 0.8)))
-EP.shot('bushy', lines=['g2', 'm3'], pre=0.2, post=0.5, **G, cam=move((480, 1450, 1.3), (480, 1470, 1.4)),
+EP.shot('bushy', lines=['g2', 'm3'], pre=0.2, post=0.5, **G, sfx=[(at('m3', end=True), 'slide_down')], cam=move((480, 1450, 1.3), (480, 1470, 1.4)),
         actors=[kid('mili', 340, arms=pick('m3', 'down', 'point_r'), expr=pick('m3', 'happy', 'smug'), look=(0.6, -0.2)),
                 kid('gappu', 600, arms='hips', expr=pick('m3', 'proud', 'angry'), look=(-0.6, -0.2))])
-EP.shot('net', lines=['c5', 'm4'], pre=0.3, post=0.5, set='garden', tod='morning', cam=fixed(540, 760, 1.0), music='calm',
+EP.shot('net', lines=['n4', 'c5', 'm4'], pre=0.3, post=0.5, set='garden', tod='morning', cam=fixed(540, 760, 1.0), music='calm',
         props_front=[('leaf', 540, 720, 1.1, dict(kind='net', lit=lambda tl, d: smooth((tl - T('c5', end=True)) / 0.8)))],
         actors=[chipku_tree(smile=0.6)])
 EP.shot('grass', lines=['c6', 'g3', 'd3'], pre=0.3, post=0.5, set='garden', tod='morning', cam=fixed(540, 760, 1.0),
         props_front=[('leaf', lambda tl, d: 540 if tl > T('c6', 3.4) else 1600, 720, 1.1, dict(kind='grass', lit=0.6)),
                      ('leaf', lambda tl, d: 540 if tl <= T('c6', 3.4) else -600, 720, 1.1, dict(kind='net', lit=1.0))],
-        sfx=[(at('c6', 3.4), 'whoosh'), (at('d3'), 'ding')],
+        sfx=[(at('c6', 3.4), 'whoosh'), (at('g3'), 'sparkle'), (at('d3'), 'ding')],
         actors=[chipku_tree(smile=0.6)])
 
 # ================================================================ 4. the twist: the leaf tells the root
-EP.shot('trick', lines=['c7', 'c8'], pre=0.3, post=0.4, **G, cam=move((870, 1080, 2.2), (860, 1060, 2.4)), music='playful',
+EP.shot('trick', lines=['n5', 'c7', 'c8'], pre=0.3, post=0.4, **G, cam=move((870, 1080, 2.2), (860, 1060, 2.4)), music='none',
+        sfx=[(at('c7', end=True), 'tiptoe')],
         actors=[chipku_tree(smile=pick('c8', 0.9, 0.6), brows=pick('c8', -0.4, 0.1), wave=pick('c8', 1.0, 0.0))])
-screen('clue_rule', [], mode='checks', dur=4.0,
-       checks=checks('THE LEAF TELLS THE ROOT', [('Net veins', 'taproot'), ('Parallel veins', 'fibrous roots')]))
-EP.shot('check', lines=['g4'], pre=0.2, post=0.3, **G, cam=move((480, 1450, 1.3), (500, 1500, 1.4)),
+EP.shot('check', lines=['g4'], pre=0.2, post=0.3, **G, music='playful', cam=move((480, 1450, 1.3), (500, 1500, 1.4)),
         actors=[kid('mili', 340, expr='curious', look=(0.6, -0.2)),
                 kid('gappu', 600, arms='fist', expr='smug', look=(0.6, -0.6), jump=bounce(0.15, 6, 0, 1.0))])
-EP.shot('pull', lines=['m5', 'g5'], pre=0.6, post=0.5, set='garden', tod='morning', cam=fixed(540, 820, 1.0),
-        sfx=[(0.3, 'pop'), (at('g5', -0.4), 'pop')],
-        props_front=[('roots', 300, 620, 1.3, dict(kind='fibrous', k=lambda tl, d: smooth((tl - 0.3) / 1.2))),
+EP.shot('pull', lines=['n6', 'm5', 'g5'], pre=0.6, post=0.5, set='garden', tod='morning', cam=fixed(540, 820, 1.0),
+        sfx=[(at('m5', -0.3), 'pop'), (at('g5', -0.4), 'pop'), (at('g5', end=True), 'tada')],
+        props_front=[('roots', 300, 620, 1.3, dict(kind='fibrous', k=lambda tl, d: smooth((tl - T('m5', -0.3)) / 1.2))),
                      ('roots', 780, 620, 1.3, dict(kind='tap', k=lambda tl, d: smooth((tl - T('g5', -0.4)) / 1.2)))])
 screen('clue', ['d4'], mode=pick('d4', 'eyes', 'big', 0.5), eyes='happy', big=('THE LEAF', 'A CLUE!', 'net veins: taproot. parallel veins: fibrous'),
        sfx=[(at('d4', 0.5), 'ding')])
-EP.shot('family', lines=['m6', 'c9'], pre=0.3, post=0.6, **G, cam=move((640, 1300, 1.05), (700, 1250, 1.15)),
+EP.shot('family', lines=['n7', 'm6', 'c9'], pre=0.3, post=0.6, **G, cam=move((640, 1300, 1.05), (700, 1250, 1.15)),
         actors=[chipku_tree(smile=0.8, brows=0.2),
                 kid('mili', 380, arms='chin', expr='thinking', look=(0.7, -0.6)),
                 kid('gappu', 580, hold='leaf_grass', arms='give', expr='happy', look=(0.6, -0.6))])
@@ -129,9 +145,30 @@ EP.shot('family', lines=['m6', 'c9'], pre=0.3, post=0.6, **G, cam=move((640, 130
 # ================================================================ 5-7
 words('d5', [('HERB, SHRUB, TREE', 'plants grouped by their stems'), ('VENATION', 'the pattern of veins on a leaf'),
              ('TAPROOT', 'one main root'), ('FIBROUS ROOTS', 'many thin roots, all alike')])
-EP.shot('try', lines=['m7', 'a1'], pre=0.4, post=0.8, **G, fade=True, cam=move((540, 1300, 1.0), (560, 1350, 1.08)),
+EP.shot('try', lines=['n9', 'm7', 'a1'], pre=0.4, post=0.8, **G, fade=True, cam=move((540, 1300, 1.0), (560, 1350, 1.08)),
         actors=[aai(at=(860, 1820), scale=1.0, arms=pick('a1', 'down', 'point_up'), look=(-0.7, -0.1)),
                 dabba(at=(680, 1830), scale=0.66, eyes='happy', look=(-0.5, -0.4)),
                 kid('gappu', 500, hold='leaf_net', arms='give', expr='happy', look=(0.6, -0.3)),
                 kid('mili', 280, arms='book', book=True, expr='happy', look=(0.6, 0.2))])
-end('c10')
+
+# ================================================================ 7. end card on the terrace (heart line, then Chipku's nugget)
+EP.shot('end', lines=['n8', 'c10'], pre=0.8, post=3.0, set='terrace', tod='sunset', music='wise',
+        cam=move((540, 1060, 1.0), (540, 1000, 1.06)), sfx=[(0.4, 'ting')],
+        actors=[chipku(at=(250, 1480), scale=0.75, ang=0.0, smile=0.6, look=(0.4, 0.2))])
+
+# ================================================================ big on-screen lists (rows appear as they are said)
+EP.board(['herb', 'shrub', 'tree'], 'Sorted by the stem', [
+    ('c2', 'A herb', 'Herb: soft green stem'),
+    ('c3', 'A shrub', 'Shrub: many woody stems'),
+    ('c4', 'A tree', 'Tree: one thick trunk'),
+])
+EP.board(['trick', 'check'], 'The leaf tells the root', [
+    ('c8', 'Net veins', 'Net veins: taproot'),
+    ('c8', 'Parallel veins', 'Parallel veins: fibrous roots'),
+])
+EP.board(['try'], 'Try it at home!', [
+    ('m7', 'Collect', 'Collect five leaves'),
+    ('m7', 'crayon', 'Rub a crayon on top'),
+    ('m7', 'Net veins', 'Net or parallel?'),
+    ('m7', 'Guess', 'Guess the root'),
+])
