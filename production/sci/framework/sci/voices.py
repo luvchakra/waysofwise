@@ -1,7 +1,7 @@
 """Voice casting + TTS with caching. Kokoro-onnx, post-processed with ffmpeg rubberband."""
 import os, re, hashlib, json, subprocess, tempfile
 import numpy as np, soundfile as sf
-from . import hindi
+from . import hindi, eleven
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODELS = os.path.join(ROOT, 'models')
@@ -362,6 +362,8 @@ def auto_moods(text):
 def synth(text, vkey, out_path=None):
     """Returns (path, duration). Cached by text+voice settings. Text may carry [mood] tags."""
     v = VOICES[vkey]
+    if eleven.handles(vkey):
+        return _synth_eleven(text, vkey, v)
     if v.get('engine') == 'edge':
         text = auto_moods(text)
     h = hashlib.sha1(json.dumps([text, v, PACE, RB, CLEAN, LEVEL, MOODS, INTON, INTON_V, hindi.WORDS, hindi.EDGE, hindi.FIXED, hindi._IN, hindi.LEX, 'in2'] + ([EDGE_MOODS, EDGE_PACE] if v.get('engine') == 'edge' else []), sort_keys=True).encode()).hexdigest()[:16]
@@ -389,6 +391,34 @@ def synth(text, vkey, out_path=None):
         b = np.concatenate(out)
         b = b / max(np.max(np.abs(b)) / 0.9, 1.0) if len(parts) > 1 else b / (np.max(np.abs(b)) + 1e-9) * 0.9
         sf.write(path, b, 44100)
+    info = sf.info(path)
+    return path, info.frames / info.samplerate
+
+
+# ElevenLabs trial (sci/eleven.py, only when SCI_TTS=eleven): the whole line in one take, the moods as v3 audio
+# tags. Only a highpass and the shared LEVEL chain are added.
+ELEVEN_EQ = {}   # Dabba's computer voice (Kunal picked dabba-b-3, 2026-12-19) is used as heard, no extra robot buzz
+
+
+ELEVEN_TEMPO = 1.0   # Episode.build raises it (up to 1.1, pitch kept) when an episode would run past MAX_TOTAL
+
+
+def _synth_eleven(text, vkey, v):
+    src = eleven.mp3(text, vkey)
+    eq = ELEVEN_EQ.get(vkey, 'highpass=f=80')
+    if ELEVEN_TEMPO != 1.0:
+        eq += f',atempo={ELEVEN_TEMPO:.3f}'
+    h = hashlib.sha1(json.dumps([os.path.basename(src), eq, LEVEL, v.get('gain_db', 0)]).encode()).hexdigest()[:16]
+    os.makedirs(CACHE, exist_ok=True)
+    path = os.path.join(CACHE, f'{vkey}_eleven_{h}.wav')
+    if not os.path.exists(path):
+        with tempfile.NamedTemporaryFile(suffix='.wav', delete=False) as tf:
+            out = tf.name
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-af', f'{eq},{LEVEL},aresample=44100',
+                        '-ac', '1', out], check=True)
+        b, _ = sf.read(out); os.remove(out)
+        b = _finish(b, 0)
+        sf.write(path, b / (np.max(np.abs(b)) + 1e-9) * 0.9, 44100)
     info = sf.info(path)
     return path, info.frames / info.samplerate
 

@@ -240,6 +240,7 @@ class Episode:
                  tod='dusk', rain=True, seed=1, sub='top', title_hold=None, quotes=()):
         self.id, self.title, self.subtitle, self.nugget, self.nugget_sub, self.source = id, title, subtitle, nugget, nugget_sub, source
         self.tod, self.rain, self.seed, self.sub = tod, rain, seed, sub   # sub: 'top' or 'bottom' captions
+        self.boards = []
         self.title_hold = TITLE_HOLD if title_hold is None else title_hold
         # quotes: [(text, reference), ...] e.g. [('Who can wait quietly while the mud settles?', 'Tao Te Ching, chapter 15')]
         if not quotes:
@@ -251,6 +252,13 @@ class Episode:
         self.L = {}
         self.order = []
         self.shots = []
+
+    def board(self, shots, title, items):
+        """A big on-screen list for kids to read (Kunal, 2026-12-19: "each nutrient should be listed on screen list wise
+        as and when spoken ... large enough for kids to read and it should stay on screen").
+        shots: the shot names it stays up for. items: (line_id, keyword, text): the row appears when the keyword is
+        spoken in that line (estimated from its place in the line) and stays until the board's last shot ends."""
+        self.boards.append(dict(shots=list(shots), title=title, items=list(items)))
 
     def lines(self, items):
         """items: (id, speaker, text). Speaker is a CAST key."""
@@ -286,16 +294,31 @@ class Episode:
                 sea.name, sea.fixed_dur, sea.line_ids, sea.sfx, sea.music = 'season', SEASON_HOLD, [], [], None
                 self.shots.insert(self.shots.index(src) + 1, sea)
                 self.season_end = num // SEASON_LEN
-        for i, l in self.L.items():
-            path, dur = voices.synth(l.get('say', l['text']), CAST[l['spk']]['voice'])
-            l['path'], l['dur'] = path, dur
-            l['env'] = voices.envelope(path, FPS)
-        for self.pad in (1.0, 0.85, 0.7, 0.55, 0.4, 0.3):
-            self._timing()
-            if self.total <= MAX_TOTAL:
+        names = [s.name for s in self.shots]
+        if 'intro_slot' in names:   # Kunal 2026-12-19: "always give a good cliffhanger before intro drops in"
+            k = names.index('intro_slot')
+            if k == 0 or names[k - 1] != 'cliffhanger' or not self.shots[k - 1].line_ids:
+                raise ValueError(f"{self.id}: the shot before the series intro must be the 'cliffhanger' shot, with lines")
+        elif self.id.startswith('sci') and self.id[3:].isdigit() and int(self.id[3:]) >= 2:
+            print(f'WARNING {self.id}: no series intro; every episode should open: setup -> cliffhanger -> intro (kit.series_intro)')
+        for tempo in (1.0, 1.05, 1.1):   # still too long with tight pauses: the voices speak a little quicker
+            voices.ELEVEN_TEMPO = tempo
+            for i, l in self.L.items():
+                path, dur = voices.synth(l.get('say', l['text']), CAST[l['spk']]['voice'])
+                l['path'], l['dur'] = path, dur
+                l['env'] = voices.envelope(path, FPS)
+            for self.pad in (1.0, 0.85, 0.7, 0.55, 0.4, 0.3):
+                self._timing()
+                if self.total <= MAX_TOTAL:
+                    break
+            if self.total <= MAX_TOTAL or os.environ.get('SCI_TTS') != 'eleven':
                 break
+        if voices.ELEVEN_TEMPO != 1.0:
+            print(f'  {self.id}: voices at {voices.ELEVEN_TEMPO:.2f}x to fit')
         if self.total > MAX_TOTAL:
             print(f'WARNING {self.id}: {self.total:.1f}s is over {MAX_TOTAL}s even with tight pauses')
+        from . import autoframe   # characters inside the safe zones (safe-zones.json key_content)
+        autoframe.autoframe(self)
         return self._done()
 
     def _timing(self):
@@ -550,6 +573,8 @@ def overlays(ctx, ep, s, tl):
     if s.card:
         a = smooth(tl / 0.6) * (1 - smooth((tl - 2.3) / 0.7))
         text_block(ctx, s.card, 'Kalam', 64, 640, '#fff2dc', a, weight=cairo.FONT_WEIGHT_BOLD, outline=9)
+    for b in boards_of(ep, s):
+        draw_board(ctx, ep, b, s.start + tl)
     if s.line_at:
         slot = caption_slot(ep, s)
         for lid, st in s.line_at:
@@ -558,6 +583,80 @@ def overlays(ctx, ep, s, tl):
             if -0.1 < t0 < l['dur'] + 0.25:
                 a = smooth((t0 + 0.1) / 0.15) * (1 - smooth((t0 - l['dur']) / 0.25))
                 caption(ctx, caption_page_at(l['text'], l['spk'], t0, l['dur']), l['spk'], slot, a)
+
+
+# ---------------------------------------------------------------- big on-screen lists (Episode.board)
+# The board fills the upper caption area (y 0.145-0.42), so captions of its shots move below it.
+BOARD_Y0, BOARD_Y1 = 0.145, 0.42
+BOARD_SIZE = 66          # px for a row on a 1080 px wide frame: big enough for young readers on a phone
+BOARD_COLORS = ('#ffd34d', '#8ee07a', '#ff9f80', '#8fd3ff', '#e0a8ff', '#ffc2d6')
+
+
+def boards_of(ep, s):
+    return [b for b in getattr(ep, 'boards', ()) if s.name in b['shots']]
+
+
+def board_box():
+    return TEXT_SAFE['left'], BOARD_Y0 * H, TEXT_SAFE['right'], BOARD_Y1 * H   # inside the tall-phone text zone
+
+
+def board_item_t(ep, lid, key):
+    l = ep.L[lid]
+    txt = l['text'].lower()
+    i = txt.find(key.lower()) if key else 0
+    frac = max(0, i) / max(1, len(txt))
+    return l['at'] + l['dur'] * frac - 0.1
+
+
+def draw_board(ctx, ep, b, tg):
+    shots = [x for x in ep.shots if x.name in b['shots']]
+    t0, t1 = shots[0].start, shots[-1].start + shots[-1].dur
+    a = smooth((tg - t0) / 0.5) * (1 - smooth((tg - (t1 - 0.5)) / 0.5))
+    if a <= 0.01:
+        return
+    x0, y0, x1, y1 = board_box()
+    n = len(b['items'])
+    title_sz = BOARD_SIZE * 0.95
+    size = min(BOARD_SIZE, (y1 - y0 - 40 - title_sz * 1.3) / max(1, n) / 1.22)
+    ctx.identity_matrix()
+    ctx.save()
+    r = 34
+    ctx.new_sub_path()
+    ctx.arc(x1 - r, y0 + r, r, -math.pi / 2, 0); ctx.arc(x1 - r, y1 - r, r, 0, math.pi / 2)
+    ctx.arc(x0 + r, y1 - r, r, math.pi / 2, math.pi); ctx.arc(x0 + r, y0 + r, r, math.pi, 1.5 * math.pi)
+    ctx.close_path()
+    ctx.set_source_rgba(0.13, 0.09, 0.05, 0.78 * a)
+    ctx.fill_preserve()
+    ctx.set_source_rgba(1, 0.83, 0.3, 0.9 * a); ctx.set_line_width(5); ctx.stroke()
+    ctx.select_font_face('Yatra One', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL)
+    ctx.set_font_size(title_sz)
+    e = ctx.text_extents(b['title'])
+    ctx.move_to((x0 + x1) / 2 - e.x_advance / 2, y0 + 22 + title_sz)
+    ctx.set_source_rgba(1, 0.95, 0.85, a); ctx.show_text(b['title'])
+    y = y0 + 22 + title_sz * 1.3
+    ctx.select_font_face('Kalam', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+    for k, (lid, key, text) in enumerate(b['items']):
+        ti = board_item_t(ep, lid, key)
+        ai = a * smooth((tg - ti) / 0.35)
+        y += size * 1.22
+        if ai <= 0.01:
+            continue
+        sz = size
+        ctx.set_font_size(sz)
+        while ctx.text_extents(text).x_advance > (x1 - x0) - 110 and sz > 44:
+            sz -= 2; ctx.set_font_size(sz)
+        pop = 1 + 0.25 * (1 - smooth((tg - ti) / 0.3))     # each row pops in
+        col = BOARD_COLORS[k % len(BOARD_COLORS)]
+        rr, gg, bb = (int(col[i:i + 2], 16) / 255 for i in (1, 3, 5))
+        ctx.save()
+        ctx.translate(x0 + 52, y - sz * 0.32); ctx.scale(pop, pop)
+        ctx.arc(0, 0, sz * 0.2, 0, 2 * math.pi); ctx.set_source_rgba(rr, gg, bb, ai); ctx.fill()
+        ctx.restore()
+        ctx.move_to(x0 + 84, y)
+        ctx.text_path(text)
+        ctx.set_source_rgba(0, 0, 0, 0.6 * ai); ctx.set_line_width(6); ctx.stroke_preserve()
+        ctx.set_source_rgba(rr, gg, bb, ai); ctx.fill()
+    ctx.restore()
 
 
 # ---------------------------------------------------------------- captions in the safe zone
@@ -744,6 +843,11 @@ def caption_slot(ep, s):
                     top = ys[0]
                     f[top:top + max(40, int((ys[-1] - top) * 0.3))] = True   # the top ~30% of a character: head and face
                     faces.append(f & m)
+    if boards_of(ep, s):   # a big list is on screen: captions go anywhere but on top of it
+        f = np.zeros((H, W), bool)
+        x0, y0, x1, y1 = [int(v) for v in board_box()]
+        f[y0:y1, x0:x1] = True
+        faces.append(f)
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, 8, 8)
     ctx = cairo.Context(surf)
     pages = [(p, ep.L[i]['spk']) for i, _ in s.line_at for p in caption_pages(ep.L[i]['text'], ep.L[i]['spk'])]
