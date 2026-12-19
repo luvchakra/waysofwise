@@ -1,0 +1,23 @@
+#!/usr/bin/env node
+/* Episode dates guard: every published episode (one with "video") in a series list must carry "added", the UTC time it
+   reached the site, as "YYYY-MM-DDTHH:MM:SSZ". The site shows a Netflix-style "New episode" badge for 7 days after it
+   (config.js WOTW.isNew); an episode behind a feature flag counts from when the flag goes on instead.
+   When you add an episode, set "added" to the time you publish it, e.g. `date -u +%Y-%m-%dT%H:%M:%SZ`.
+   Usage: node production/tools/added_guard.js   (no dependencies). Run by the Caption guard workflow. */
+const fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..', '..');
+const OK = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
+let bad = 0;
+for (const f of ['episodes.json', 'vedas.json', 'science.json', 'eng.json', 'sci.json', 'num.json', 'comp.json', 'mon.json']) {
+  const p = path.join(ROOT, f); if (!fs.existsSync(p)) continue;
+  for (const e of JSON.parse(fs.readFileSync(p, 'utf8'))) {
+    if (!e || !e.video) continue;
+    if (!OK.test(e.added || '') || isNaN(Date.parse(e.added))) {
+      bad++; console.log(`::error file=${f}::${e.id}: needs "added": "YYYY-MM-DDTHH:MM:SSZ" (UTC time it goes live), found ${JSON.stringify(e.added)}`);
+    } else if (Date.parse(e.added) > Date.now() + 2 * 864e5) {
+      bad++; console.log(`::error file=${f}::${e.id}: "added" ${e.added} is in the future`);
+    }
+  }
+}
+console.log(bad ? `${bad} episode(s) without a good "added" time` : 'Every published episode has its "added" time');
+process.exit(bad ? 1 : 0);
