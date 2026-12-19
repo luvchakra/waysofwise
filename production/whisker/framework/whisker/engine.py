@@ -220,6 +220,8 @@ class Episode:
         self.order = []
         self.shots = []
         self.rules = rules       # series rules copied from The Ways of Science (whisker/rules.py, SERIES-RULES.md)
+        if rules:
+            voices.CLEAR = True  # clear Kokoro voices at their natural speed (whisker/voices.py CLEAR)
         self.boards = []
 
     def board(self, shots, title, items):

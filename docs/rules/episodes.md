@@ -8,6 +8,11 @@ unless Kunal asks for that episode.
 - **Cold open → good cliffhanger → series intro → story** in every episode of every series (Kunal, 2026-12-19:
   "always give a good cliffhanger before intro drops in"). The cliffhanger is a shot named `cliffhanger` with lines,
   then the 5.5 s series intro (`intro_slot`), then the title.
+- **The story ends on the character's own moment** (e.g. Tiger's "I feel like me again!"). The closing message after
+  it is optional for the viewer: the episode list carries `"storyEnd"` (seconds) and the player stops there unless
+  the viewer turns **Message** on (off by default). Every episode records its story end (Whisker: `EP.story_end_after
+  = '<line id>'`, the render writes `timing.json`). Kunal 2026-12-19: "this needs to be done for all episodes, for now
+  just do it for this one for review" (ep37 first).
 - One small lesson per episode, told through the story. Calm little cartoons for ages 2 to 16.
 
 ## 2. Narration and feeling
@@ -28,6 +33,12 @@ unless Kunal asks for that episode.
   and keep the audio check (`num/audiocheck.py` pattern: fails on steady tones > 5 kHz, > 3% energy > 11 kHz, clipping).
   (2026-12-15 whine fix; 2026-12-19 "clean up the sound properly, remove any unnecessary code or filters".)
 - Narrator must be clearly audible and carry the story.
+- **Clear, natural voices** (2026-12-19: "the voice is not clear", "narrator voice ... choppy and noisy"): never slow
+  the TTS much below its natural speed (Kokoro breaks up below ~0.9x); make the pace slower with pauses instead. No
+  compressor make-up gain on voices (it lifts noise between words). Music cues play through (no stop-start), ducking
+  glides.
+- **Wise characters are a caring big brother/sister, never a preacher** (Kunal 2026-12-19): they share their own story,
+  stay with the child character, and both say how they really feel.
 
 ## 4. Voices
 - Each series keeps its chosen voices (see the series file). Don't redo existing voiceovers unless Kunal asks

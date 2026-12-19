@@ -36,3 +36,10 @@ Episodes opt in with `Episode(..., rules=True)` (first: ep37, season 4 episode 1
   start at every mood change; a replaced cue fades out over 2 s.
 - Ducking under speech is smooth: gaps under 1.5 s between lines stay ducked and the level glides, so music never pumps
   between lines.
+- Kokoro voices run in CLEAR mode for rules episodes (whisker/voices.py): near natural speed (never under 0.9x), no
+  compressor/limiter, soxr resampling. Kunal 2026-12-19: "narrator voice is not clear. clean it properly".
+
+## Story end and the Message toggle (Kunal, 2026-12-19)
+- `EP.story_end_after = '<line id>'` marks the last story line. The render writes `out/<id>/timing.json` with
+  `storyEnd` (end of that line + 0.6 s, before the next line), committed as `review/<id>.json`. Put that number into
+  the episode list as `"storyEnd"`: the player's Message toggle (off by default) stops the video there.
