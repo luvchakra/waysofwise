@@ -108,9 +108,12 @@ window.WOTW = {
      the series list (UTC, ISO), or for a flagged episode the later of that and when its flag went on (C.shown sets
      e.newFrom). An episode with no "added", or one an admin sees only because its flag is still off, is never new. */
   C.NEW_DAYS = 7;
+  /* Kunal 2026-12-19: only episodes that reach viewers on 19 Dec 2026 (India time) or later count as new; everything
+     already on the site before the badge existed is not. */
+  C.NEW_SINCE = Date.parse('2026-12-18T18:30:00Z');
   C.isNew = function(e, now){
     if (!e || e.flagOff) return false;
-    var t = Date.parse(e.newFrom || e.added || ''); if (!t) return false;
+    var t = Date.parse(e.newFrom || e.added || ''); if (!t || t < C.NEW_SINCE) return false;
     var age = (now || Date.now()) - t;
     return age >= -36e5 && age < C.NEW_DAYS * 864e5;
   };
