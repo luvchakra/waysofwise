@@ -273,6 +273,20 @@ INDIC.update({
     "Bhar-go-de-vas-ya-dhi-ma-hi": "/bʰˈəɾ ɡˈoː dˈeː vˈəs jˈə dʰˈiː mˈə hˈɪ/", "Dhi-yo-yo-nah-pra-cho-da-yat": "/dʰˈɪ jˈoː jˈoː nˈəh pɾˈə ʧˈoː dˈə jˈaːt/",
     "bhargo devasya dhimahi": "/bʰˈəɾɡoː deːvˈəsjə dʰˈiːməhi/", "dhiyo yo nah prachodayat": "/dʰˈɪjoː jˈoː nˈəh pɾəʧˈoːdəjaːt/",
 })
+# Shared Hindi words for every series (production/hindi/lexicon.json, Kunal 2026-12-19: every Hindi word in every new
+# episode said right). Only words this list doesn't have yet are added, so every tested entry above (and in ext/) wins.
+# Words that are also everyday English are skipped. Lines without these words keep their old cache key and sound.
+VEDAS_SKIP_SHARED = {"beta", "gully", "bas", "phool", "tara", "sab"}
+def _shared_hindi():
+    import importlib.util
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "hindi", "names.py")
+    if not os.path.exists(p): return {}
+    spec = importlib.util.spec_from_file_location("hindi_names", p); m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    have = {k.lower() for k in INDIC}
+    return {k: v for k, v in m.plain_words().items() if k not in have and k not in VEDAS_SKIP_SHARED}
+SHARED_INDIC = _shared_hindi()
+INDIC.update(SHARED_INDIC)
 ENGLISH_KOKORO = {"baba", "baby", "narr", "rohan", "arjun", "maitra"}
 _IKEYS = sorted(INDIC, key=len, reverse=True)
 _IRE = re.compile(r"(?<![\w-])(" + "|".join(re.escape(k) for k in _IKEYS) + r")('s|s|es)?(?![\w-])", re.I)
@@ -424,7 +438,9 @@ def line(who, text):
     v = VOICES.get(who, VOICES["narr"])
     text = auto_moods(text)
     os.makedirs(CACHE, exist_ok=True)
-    key = hashlib.md5(json.dumps(["v9", who in ENGLISH_KOKORO, INDIC_BY.get(who), PUNCT, INDIC, EDGE_SAY, who, v, text, SPEED, EDGE_PACE, CLEAN, LEVEL, MOODS, VO_RMS, who in INDIAN], sort_keys=True).encode()).hexdigest()
+    used = sorted(k for k in SHARED_INDIC if re.search(r"(?<![\w-])" + re.escape(k) + r"(?:'s|s|es)?(?![\w-])", text, re.I))
+    own = {k: x for k, x in INDIC.items() if k not in SHARED_INDIC}   # the key moves only for lines that use a shared word
+    key = hashlib.md5(json.dumps(["v9", who in ENGLISH_KOKORO, INDIC_BY.get(who), PUNCT, own, EDGE_SAY, who, v, text, SPEED, EDGE_PACE, CLEAN, LEVEL, MOODS, VO_RMS, who in INDIAN] + ([[(k, SHARED_INDIC[k]) for k in used]] if used else []), sort_keys=True).encode()).hexdigest()
     out = os.path.join(CACHE, key + ".npy")
     if os.path.exists(out): return np.load(out)
     parts, mood, pos = [], "neutral", 0

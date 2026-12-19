@@ -5,7 +5,11 @@
   "par",
   "se",
   "ka",
-  "ab"
+  "ab",
+  "re",
+  "ho",
+  "aa",
+  "ram"
  ],
  "words": {
   "_english": "The Ways of English (Shabdpur)",
@@ -545,6 +549,864 @@
   "sabziwala": {
    "hi": "सब्ज़ीवाला",
    "say": "SUB-zee-waa-laa"
+  },
+  "_everyday": "Everyday words and Superstitions cast (were only in each kit's hindi.py until 2026-12-19)",
+  "aa": {
+   "hi": "आ"
+  },
+  "accha": {
+   "hi": "अच्छा"
+  },
+  "achaar": {
+   "hi": "अचार"
+  },
+  "achha": {
+   "hi": "अच्छा",
+   "edge": "Uchha"
+  },
+  "arey": {
+   "hi": "अरे"
+  },
+  "aryabhata": {
+   "hi": "आर्यभट"
+  },
+  "ashubh": {
+   "hi": "अशुभ"
+  },
+  "baap": {
+   "hi": "बाप"
+  },
+  "baba": {
+   "hi": "बाबा"
+  },
+  "babaji": {
+   "hi": "बाबाजी"
+  },
+  "babas": {
+   "hi": "बाबा"
+  },
+  "baitho": {
+   "hi": "बैठो"
+  },
+  "bandh": {
+   "hi": "बंद"
+  },
+  "bas": {
+   "hi": "बस"
+  },
+  "bechara": {
+   "hi": "बेचारा"
+  },
+  "beta": {
+   "hi": "बेटा"
+  },
+  "bhagwan": {
+   "hi": "भगवान"
+  },
+  "bhai": {
+   "hi": "भाई"
+  },
+  "bilkul": {
+   "hi": "बिल्कुल"
+  },
+  "billi": {
+   "hi": "बिल्ली"
+  },
+  "bua": {
+   "hi": "बुआ"
+  },
+  "chai": {
+   "hi": "चाय"
+  },
+  "chamatkar": {
+   "hi": "चमत्कार"
+  },
+  "chamatkari": {
+   "hi": "चमत्कारी"
+  },
+  "chhalni": {
+   "hi": "छलनी"
+  },
+  "chuna": {
+   "hi": "चूना"
+  },
+  "dahi": {
+   "hi": "दही"
+  },
+  "dekho": {
+   "hi": "देखो"
+  },
+  "ek": {
+   "hi": "एक"
+  },
+  "grahan": {
+   "hi": "ग्रहण"
+  },
+  "gulak": {
+   "hi": "गुल्लक"
+  },
+  "gully": {
+   "hi": "गली"
+  },
+  "haan": {
+   "hi": "हाँ",
+   "edge": "Haan"
+  },
+  "haaye": {
+   "hi": "हाय",
+   "edge": "Hai"
+  },
+  "hai": {
+   "hi": "है"
+  },
+  "hain": {
+   "hi": "हैं"
+  },
+  "haldi": {
+   "hi": "हल्दी"
+  },
+  "hazaar": {
+   "hi": "हज़ार"
+  },
+  "ho": {
+   "hi": "हो"
+  },
+  "jaao": {
+   "hi": "जाओ"
+  },
+  "jai": {
+   "hi": "जय"
+  },
+  "jaldi": {
+   "hi": "जल्दी"
+  },
+  "jeete": {
+   "hi": "जीते",
+   "edge": "Jee-tay"
+  },
+  "ji": {
+   "hi": "जी",
+   "edge": "jee"
+  },
+  "kaali": {
+   "hi": "काली"
+  },
+  "kaalu": {
+   "hi": "कालू",
+   "edge": "Kah-loo"
+  },
+  "kamar": {
+   "hi": "कमर"
+  },
+  "karo": {
+   "hi": "करो"
+  },
+  "kauwa": {
+   "hi": "कौवा"
+  },
+  "ketu": {
+   "hi": "केतु"
+  },
+  "khana": {
+   "hi": "खाना"
+  },
+  "kya": {
+   "hi": "क्या"
+  },
+  "lakshmi": {
+   "hi": "लक्ष्मी"
+  },
+  "lallan": {
+   "hi": "लल्लन"
+  },
+  "maa": {
+   "hi": "माँ"
+  },
+  "mela": {
+   "hi": "मेला"
+  },
+  "meri": {
+   "hi": "मेरी"
+  },
+  "mirchi": {
+   "hi": "मिर्ची"
+  },
+  "mithai": {
+   "hi": "मिठाई"
+  },
+  "nazar": {
+   "hi": "नज़र"
+  },
+  "nimbu": {
+   "hi": "निंबू"
+  },
+  "oho": {
+   "hi": "ओहो"
+  },
+  "paan": {
+   "hi": "पान"
+  },
+  "paisa": {
+   "hi": "पैसा"
+  },
+  "pakka": {
+   "hi": "पक्का"
+  },
+  "pappu": {
+   "hi": "पप्पू",
+   "edge": "Puppoo"
+  },
+  "puja": {
+   "hi": "पूजा"
+  },
+  "raha": {
+   "hi": "रहा"
+  },
+  "raho": {
+   "hi": "रहो",
+   "edge": "ruh-ho"
+  },
+  "rahu": {
+   "hi": "राहु"
+  },
+  "ram": {
+   "hi": "राम"
+  },
+  "re": {
+   "hi": "रे"
+  },
+  "ruko": {
+   "hi": "रुको"
+  },
+  "sab": {
+   "hi": "सब"
+  },
+  "samosas": {
+   "hi": "समोसे"
+  },
+  "shaadi": {
+   "hi": "शादी",
+   "edge": "Shah-dee"
+  },
+  "shanti": {
+   "hi": "शांति"
+  },
+  "shikanji": {
+   "hi": "शिकंजी"
+  },
+  "shubh": {
+   "hi": "शुभ"
+  },
+  "suno": {
+   "hi": "सुनो"
+  },
+  "tadka": {
+   "hi": "तड़का"
+  },
+  "tara": {
+   "hi": "तारा"
+  },
+  "theek": {
+   "hi": "ठीक"
+  },
+  "tulsi": {
+   "hi": "तुलसी"
+  },
+  "uff": {
+   "hi": "उफ़्फ़"
+  },
+  "ullu": {
+   "hi": "उल्लू"
+  },
+  "ustad": {
+   "hi": "उस्ताद"
+  },
+  "vahana": {
+   "hi": "वाहन"
+  },
+  "vastu": {
+   "hi": "वास्तु"
+  },
+  "wah": {
+   "hi": "वाह",
+   "edge": "Waah"
+  },
+  "yaar": {
+   "hi": "यार"
+  },
+  "_whisker": "Whisker (2026-12-19)",
+  "mithu": {
+   "hi": "मिठू",
+   "say": "MI-thoo: short i, hard th, long oo",
+   "edge": "Mithoo"
+  },
+  "megh": {
+   "hi": "मेघ",
+   "say": "MAYGH: e as in \"may\", breathy gh",
+   "edge": "Maygh"
+  },
+  "amma": {
+   "hi": "अम्मा",
+   "say": "UM-maa"
+  },
+  "kesar": {
+   "hi": "केसर",
+   "say": "KAY-sur",
+   "edge": "Kaysur"
+  },
+  "sheru": {
+   "hi": "शेरू",
+   "say": "SHAY-roo",
+   "edge": "Shayroo"
+  },
+  "yatra": {
+   "hi": "यात्रा",
+   "say": "YAA-traa: soft t",
+   "edge": "Yaatraa"
+  },
+  "neem": {
+   "hi": "नीम",
+   "say": "NEEM"
+  },
+  "kamla": {
+   "hi": "कमला",
+   "say": "KUM-laa",
+   "edge": "Kumlaa"
+  },
+  "pandit": {
+   "hi": "पंडित",
+   "say": "PUN-dit: hard d",
+   "edge": "Pundit"
+  },
+  "chhotu": {
+   "hi": "छोटू",
+   "say": "CHHO-too: breathy ch, hard t",
+   "edge": "Chhotoo"
+  },
+  "raakh": {
+   "hi": "राख",
+   "say": "RAAKH"
+  },
+  "biryani": {
+   "hi": "बिरयानी",
+   "say": "bir-YAA-nee"
+  },
+  "holi": {
+   "hi": "होली",
+   "say": "HO-lee"
+  },
+  "rani": {
+   "hi": "रानी",
+   "say": "RAA-nee",
+   "edge": "Raanee"
+  },
+  "kitab": {
+   "hi": "किताब",
+   "say": "ki-TAAB"
+  },
+  "ghar": {
+   "hi": "घर",
+   "say": "GHUR"
+  },
+  "raju": {
+   "hi": "राजू",
+   "say": "RAA-joo",
+   "edge": "Raajoo"
+  },
+  "gulal": {
+   "hi": "गुलाल",
+   "say": "gu-LAAL"
+  },
+  "tanpura": {
+   "hi": "तानपूरा",
+   "say": "taan-POO-raa"
+  },
+  "tokri": {
+   "hi": "टोकरी",
+   "say": "TOK-ree"
+  },
+  "chor": {
+   "hi": "चोर",
+   "say": "CHOR"
+  },
+  "charkha": {
+   "hi": "चरखा",
+   "say": "CHUR-khaa"
+  },
+  "_superstitions": "The Ways of Superstitions, more (2026-12-19)",
+  "peepal": {
+   "hi": "पीपल",
+   "say": "PEE-pul"
+  },
+  "surma": {
+   "hi": "सुरमा",
+   "say": "SUR-maa"
+  },
+  "kajal": {
+   "hi": "काजल",
+   "say": "KAA-jul",
+   "edge": "Kaajul"
+  },
+  "cheeni": {
+   "hi": "चीनी",
+   "say": "CHEE-nee"
+  },
+  "meher": {
+   "hi": "मेहर",
+   "say": "MAY-hur"
+  },
+  "haveli": {
+   "hi": "हवेली",
+   "say": "huh-VAY-lee"
+  },
+  "bunty": {
+   "hi": "बंटी",
+   "say": "BUN-tee"
+  },
+  "damini": {
+   "hi": "दामिनी",
+   "say": "DAA-mi-nee"
+  },
+  "bhoot": {
+   "hi": "भूत",
+   "say": "BHOOT: breathy bh, soft t"
+  },
+  "angithi": {
+   "hi": "अंगीठी",
+   "say": "un-GEE-thee"
+  },
+  "angithis": {
+   "hi": "अंगीठी",
+   "say": "un-GEE-thee"
+  },
+  "lassi": {
+   "hi": "लस्सी",
+   "say": "LUS-see"
+  },
+  "charpai": {
+   "hi": "चारपाई",
+   "say": "chaar-PAA-ee"
+  },
+  "mausi": {
+   "hi": "मौसी",
+   "say": "MAU-see"
+  },
+  "rangoli": {
+   "hi": "रंगोली",
+   "say": "rung-GO-lee"
+  },
+  "jawaharlal": {
+   "hi": "जवाहरलाल",
+   "say": "juh-VAA-hur-laal"
+  },
+  "hilao": {
+   "hi": "हिलाओ",
+   "say": "hi-LAA-o"
+  },
+  "dhol": {
+   "hi": "ढोल",
+   "say": "DHOL: hard breathy d"
+  },
+  "barso": {
+   "hi": "बरसो",
+   "say": "BUR-so"
+  },
+  "raat": {
+   "hi": "रात",
+   "say": "RAAT"
+  },
+  "chudail": {
+   "hi": "चुड़ैल",
+   "say": "chu-RAIL"
+  },
+  "hichki": {
+   "hi": "हिचकी",
+   "say": "HICH-kee"
+  },
+  "dheere": {
+   "hi": "धीरे",
+   "say": "DHEE-ray"
+  },
+  "munna": {
+   "hi": "मुन्ना",
+   "say": "MUN-naa"
+  },
+  "panchami": {
+   "hi": "पंचमी",
+   "say": "PUN-chu-mee"
+  },
+  "doodh": {
+   "hi": "दूध",
+   "say": "DOODH"
+  },
+  "tilak": {
+   "hi": "तिलक",
+   "say": "TI-luk"
+  },
+  "mandap": {
+   "hi": "मंडप",
+   "say": "MUN-dup"
+  },
+  "balti": {
+   "hi": "बाल्टी",
+   "say": "BAAL-tee"
+  },
+  "vivah": {
+   "hi": "विवाह",
+   "say": "vi-VAAH"
+  },
+  "beti": {
+   "hi": "बेटी",
+   "say": "BAY-tee"
+  },
+  "megha": {
+   "hi": "मेघा",
+   "say": "MAY-ghaa"
+  },
+  "baarish": {
+   "hi": "बारिश",
+   "say": "BAA-rish"
+  },
+  "bhookamp": {
+   "hi": "भूकंप",
+   "say": "BHOO-kump"
+  },
+  "puranas": {
+   "hi": "पुराण",
+   "say": "pu-RAAN"
+  },
+  "lotas": {
+   "hi": "लोटा",
+   "say": "LO-taa"
+  },
+  "lota": {
+   "hi": "लोटा",
+   "say": "LO-taa"
+  },
+  "dupatta": {
+   "hi": "दुपट्टा",
+   "say": "du-PUT-taa"
+  },
+  "dupattas": {
+   "hi": "दुपट्टे",
+   "say": "du-PUT-tay"
+  },
+  "shabash": {
+   "hi": "शाबाश",
+   "say": "shaa-BAASH"
+  },
+  "seeti": {
+   "hi": "सीटी",
+   "say": "SEE-tee"
+  },
+  "saanp": {
+   "hi": "साँप",
+   "say": "SAAMP (nasal)"
+  },
+  "chabutra": {
+   "hi": "चबूतरा",
+   "say": "chu-BOO-tra"
+  },
+  "neeche": {
+   "hi": "नीचे",
+   "say": "NEE-chay"
+  },
+  "jhula": {
+   "hi": "झूला",
+   "say": "JHOO-laa"
+  },
+  "phool": {
+   "hi": "फूल",
+   "say": "PHOOL"
+  },
+  "jhadu": {
+   "hi": "झाड़ू",
+   "say": "JHAA-roo"
+  },
+  "saat": {
+   "hi": "सात",
+   "say": "SAAT"
+  },
+  "saal": {
+   "hi": "साल",
+   "say": "SAAL"
+  },
+  "kulhad": {
+   "hi": "कुल्हड़",
+   "say": "KUL-hur"
+  },
+  "katori": {
+   "hi": "कटोरी",
+   "say": "ku-TO-ree"
+  },
+  "shagun": {
+   "hi": "शगुन",
+   "say": "shu-GUN"
+  },
+  "masterji": {
+   "hi": "मास्टरजी",
+   "say": "MAAS-tur-jee"
+  },
+  "crorepati": {
+   "hi": "करोड़पति",
+   "say": "ka-ROR-pu-tee"
+  },
+  "gathiya": {
+   "hi": "गाठिया",
+   "say": "GAA-thi-yaa"
+  },
+  "neend": {
+   "hi": "नींद",
+   "say": "NEEND (nasal)"
+  },
+  "surmedani": {
+   "hi": "सुरमेदानी",
+   "say": "sur-may-DAA-nee"
+  },
+  "lagegi": {
+   "hi": "लगेगी",
+   "say": "lu-GAY-gee"
+  },
+  "naag": {
+   "hi": "नाग",
+   "say": "NAAG"
+  },
+  "devta": {
+   "hi": "देवता",
+   "say": "DAYV-taa"
+  },
+  "piyo": {
+   "hi": "पियो",
+   "say": "PI-yo"
+  },
+  "agarbatti": {
+   "hi": "अगरबत्ती",
+   "say": "u-gur-BUT-tee"
+  },
+  "chowki": {
+   "hi": "चौकी",
+   "say": "CHAU-kee"
+  },
+  "thalis": {
+   "hi": "थाली",
+   "say": "THAA-lee"
+  },
+  "chhakka": {
+   "hi": "छक्का",
+   "say": "CHHUK-kaa"
+  },
+  "aur": {
+   "hi": "और",
+   "say": "AUR"
+  },
+  "safed": {
+   "hi": "सफ़ेद",
+   "say": "su-FAYD"
+  },
+  "daag": {
+   "hi": "दाग़",
+   "say": "DAAG"
+  },
+  "jayenge": {
+   "hi": "जाएँगे",
+   "say": "jaa-AIN-gay"
+  },
+  "mughal": {
+   "hi": "मुग़ल",
+   "say": "MU-ghul"
+  },
+  "jharokha": {
+   "hi": "झरोखा",
+   "say": "jhu-RO-khaa"
+  },
+  "topi": {
+   "hi": "टोपी",
+   "say": "TO-pee"
+  },
+  "gyaan": {
+   "hi": "ज्ञान",
+   "say": "GYAAN"
+  },
+  "chais": {
+   "hi": "चाय",
+   "say": "CHAAY"
+  },
+  "_other": "Money, Numbers, English and other series (2026-12-19)",
+  "haat": {
+   "hi": "हाट",
+   "say": "HAAT: hard t"
+  },
+  "santoor": {
+   "hi": "संतूर",
+   "say": "sun-TOOR"
+  },
+  "mridang": {
+   "hi": "मृदंग",
+   "say": "mri-DUNG"
+  },
+  "nana": {
+   "hi": "नाना",
+   "say": "NAA-naa",
+   "edge": "Naanaa"
+  },
+  "dada": {
+   "hi": "दादा",
+   "say": "DAA-daa",
+   "edge": "Daadaa"
+  },
+  "jalebi": {
+   "hi": "जलेबी",
+   "say": "ju-LAY-bee"
+  },
+  "jalebis": {
+   "hi": "जलेबी",
+   "say": "ju-LAY-bee"
+  },
+  "paneer": {
+   "hi": "पनीर",
+   "say": "pu-NEER"
+  },
+  "tikki": {
+   "hi": "टिक्की",
+   "say": "TIK-kee: hard t"
+  },
+  "ladoo": {
+   "hi": "लड्डू",
+   "say": "LUD-doo"
+  },
+  "pakora": {
+   "hi": "पकौड़ा",
+   "say": "pu-KAU-raa"
+  },
+  "pakoras": {
+   "hi": "पकौड़े",
+   "say": "pu-KAU-ray"
+  },
+  "chaat": {
+   "hi": "चाट",
+   "say": "CHAAT"
+  },
+  "thela": {
+   "hi": "ठेला",
+   "say": "THAY-laa"
+  },
+  "athanni": {
+   "hi": "अठन्नी",
+   "say": "u-THUN-nee"
+  },
+  "_vedas": "Vedas everyday words (Sanskrit terms stay in bbanim/voice.py INDIC) (2026-12-19)",
+  "rasgulla": {
+   "hi": "रसगुल्ला",
+   "say": "rus-GUL-laa"
+  },
+  "rasgullas": {
+   "hi": "रसगुल्ले",
+   "say": "rus-GUL-lay"
+  },
+  "sandesh": {
+   "hi": "संदेश",
+   "say": "shon-DESH",
+   "edge": "Shondesh"
+  },
+  "pandal": {
+   "hi": "पंडाल",
+   "say": "pun-DAAL"
+  },
+  "diya": {
+   "hi": "दिया",
+   "say": "DI-yaa"
+  },
+  "diyas": {
+   "hi": "दिये",
+   "say": "DI-yay"
+  },
+  "bapi": {
+   "hi": "बापी",
+   "say": "BAA-pee"
+  },
+  "mitu": {
+   "hi": "मीतू",
+   "say": "MEE-too"
+  },
+  "rina": {
+   "hi": "रीना",
+   "say": "REE-naa"
+  },
+  "sarnath": {
+   "hi": "सारनाथ",
+   "say": "SAAR-naath"
+  },
+  "malaviya": {
+   "hi": "मालवीय",
+   "say": "MAAL-vee-yuh"
+  },
+  "gariahat": {
+   "hi": "गड़ियाहाट",
+   "say": "go-ri-yaa-HAAT"
+  },
+  "rajesh": {
+   "hi": "राजेश",
+   "say": "raa-JAYSH"
+  },
+  "rotis": {
+   "hi": "रोटी",
+   "say": "RO-tee"
+  },
+  "bondhu": {
+   "hi": "बोंधु",
+   "say": "BON-dhu (Bengali: friend)"
+  },
+  "mashi": {
+   "hi": "माशी",
+   "say": "MAA-shee (Bengali: aunt)"
+  },
+  "varanasi": {
+   "hi": "वाराणसी",
+   "say": "vaa-RAA-nuh-see"
+  },
+  "sargam": {
+   "hi": "सरगम",
+   "say": "SUR-gum"
+  },
+  "shubho": {
+   "hi": "शुभो",
+   "say": "SHU-bho (Bengali)"
+  },
+  "pooja": {
+   "hi": "पूजा",
+   "say": "POO-jaa"
+  },
+  "mohan": {
+   "hi": "मोहन",
+   "say": "MO-hun"
+  },
+  "mahadeva": {
+   "hi": "महादेव",
+   "say": "muh-haa-DAY-vuh"
+  },
+  "rabindranath": {
+   "hi": "रबीन्द्रनाथ",
+   "say": "ro-BEEN-dro-naath"
+  },
+  "tagore": {
+   "hi": "टैगोर",
+   "say": "TAI-gor"
+  },
+  "shukla": {
+   "hi": "शुक्ल",
+   "say": "SHUK-luh"
+  },
+  "sastri": {
+   "hi": "शास्त्री",
+   "say": "SHAAS-tree"
+  },
+  "jnana": {
+   "hi": "ज्ञान",
+   "say": "GYAAN"
+  },
+  "harijan": {
+   "hi": "हरिजन",
+   "say": "HUH-ri-jun"
   }
  }
 }

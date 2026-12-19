@@ -3,8 +3,26 @@
 Kunal (2026-12-15): "the characters should pronounce the Hindi names properly, like they are actually pronounced
 in Hindi conversations."
 
-`lexicon.json` is the one list every series kit uses (English, Science, Computers, Numbers, and any kit copied from
-them). Each kit's `hindi.py` ends with `_load_shared()`, which adds these words and makes the voices use them.
+`lexicon.json` is the one list every series uses. Since 2026-12-19 (Kunal: "every Hindi word in every new episode"
+said right) that is every series:
+
+| Series | Where it plugs in |
+|---|---|
+| English, Science, Computers, Numbers, Money | each kit's `hindi.py` ends with `_load_shared()` |
+| Superstitions (`science/framework/wos`) | `wos/hindi.py` `_load_shared()`; `voices.py` passes the voice |
+| Whisker | `whisker/hindi.py` (new) + `voices.py`; lines without Hindi words keep their old cache key |
+| Vedas | `bbanim/voice.py` adds the shared words its own `INDIC` list lacks (tested `INDIC`/`ext` entries win; a few English look-alikes skipped) |
+| ElevenLabs or any voice that reads Devanagari | `names.devanagari_text(line)` before sending; captions keep the Roman spelling |
+
+## New episode checklist
+
+1. Write the story as usual, Hindi words in Roman letters.
+2. The **Hindi words guard** (`production/tools/hindi_guard.py`, runs on every pull request) lists any word that looks
+   Hindi and is in no list. Add each to `lexicon.json` (Hindi) or `not_hindi.txt` (English, sound effects, code words).
+3. Render. Lines with new words are voiced fresh; nothing else changes.
+
+The guard only catches words that are rare in English. Hindi words that are also common English spellings (beta,
+ram, main) are listed by hand; words that are English only next to Hindi go in `only_next_to_hindi`.
 
 ## Add a new name or word
 
