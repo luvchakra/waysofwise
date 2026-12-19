@@ -32,7 +32,7 @@ DESCRIBE = {
             "And what will your body do with all those laddoos, Gappu? After lunch. One. And wash your hands first."),
     'chipku': ('Chipku', 'A dramatic, funny old gecko who talks like a filmi Indian uncle, speaking English with an '
                          'Indian accent. Middle aged male, expressive, theatrical, warm, slightly nasal and small.',
-               "Arre! Somebody said food? I'm a gecko, beta. Don't copy my menu. Stay curious!"),
+               "Arre! Somebody said food? I'm a gecko, beta. I eat only mosquitoes. Don't copy my menu. Stay curious, always!"),
     'dabba': ('Dabba', 'A small, polite, friendly cardboard robot. Light, even, slightly mechanical male voice with '
                        'precise diction and cheerful beeps in his manner, like a cute cartoon robot.',
               "Ding. Fact loaded. Food carries nutrients. Different foods carry different ones. Scanning Gappu's plate."),
@@ -133,6 +133,13 @@ def design(role, audition_dir=None):
     return saved['voice_id']
 
 
+def _save(v):
+    os.makedirs(DIR, exist_ok=True)
+    with open(VOICES_JSON, 'w') as f:
+        json.dump(v, f, indent=2, sort_keys=True)
+        f.write('\n')
+
+
 def ensure_voices(audition_dir=None):
     v = load_voices()
     changed = False
@@ -157,6 +164,7 @@ def ensure_voices(audition_dir=None):
             v[role] = design(role, audition_dir)
             changed = True
             print(f'  {role}: {v[role]}')
+            _save(v)   # keep each new voice even if a later one fails
     if changed:
         os.makedirs(DIR, exist_ok=True)
         with open(VOICES_JSON, 'w') as f:
