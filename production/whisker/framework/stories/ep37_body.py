@@ -33,6 +33,9 @@ def mx(a, b, t):
     a, b = _c4(a), _c4(b)
     return tuple(a[i] * (1 - t) + b[i] * t for i in range(4))
 
+import os as _os
+REEL = _os.environ.get('WHISKER_REEL') == '1'   # the admin-download Reel copy (2:59 at most)
+
 # ------------------------------------------------------------------ voice clips: trim the trailing silence
 _synth0 = _voices.synth
 
@@ -47,8 +50,23 @@ def _synth_trim(text, vkey, out_path=None):
 
 _voices.synth = _synth_trim
 
+if REEL:   # the 2:59 Reel copy: voices 1.1x faster, pitch kept (as Science does past 5:30)
+    import hashlib as _hl, subprocess as _sp
+    _synth1 = _voices.synth
+
+    def _synth_fast(text, vkey, out_path=None):
+        path, dur = _synth1(text, vkey, out_path)
+        fast = path[:-4] + '_x110.wav'
+        if not _os.path.exists(fast):
+            _sp.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', path, '-af', 'atempo=1.1', fast], check=True)
+        return fast, dur / 1.1
+
+    _voices.synth = _synth_fast
+
 # shorter automatic padding; pauses are set shot by shot
-_eng.EXTRA_PRE, _eng.EXTRA_POST, _eng.EXTRA_GAP = 0.2, 0.3, 0.4
+# Website version (Kunal 2026-12-19: "make the pace of the video slower"): roomy pauses. The admin-download Reel copy
+# (WHISKER_REEL=1) starts tight and drops the site-only shots so it fits 2:59.
+_eng.EXTRA_PRE, _eng.EXTRA_POST, _eng.EXTRA_GAP = (0.2, 0.3, 0.4) if REEL else (0.55, 1.0, 0.8)
 
 KESAR = dict(body='#b85a26', shade='#8a3e18', light='#de8a4c', white='#efd6b0',
              eye='#ffe84a', ear='#d39484', stripe='#7a3210', notch=True, eye_size=0.95,
@@ -68,6 +86,7 @@ EP = Episode(
     source='Tao Te Ching, chapter 44', tod='morning', rain=False, seed=37,
     quotes=[('Fame or health, which is dearer?', 'Tao Te Ching, chapter 44'),
             ('When hungry, eat. When tired, sleep.', 'Zen saying')],
+    title_hold=3.5 if REEL else None,
     rules=True)   # series rules copied from The Ways of Science (whisker/rules.py, SERIES-RULES.md)
 
 EP.lines([
@@ -94,22 +113,28 @@ EP.lines([
     ('n6c', 'narrator', "Tiger didn't even see the finish."),
     ('sn2', 'narrator', "[small]All that training. And Tiger didn't even finish."),
     ('n7', 'narrator', "That night Tiger lay shivering on Whisker's cardboard, while Whisker washed one ear, slowly."),
-    ('t2', 'tiger', 'I trained harder than anyone.'),
-    ('w2a', 'whisker', 'You did. You trained your legs,'),
-    ('w2b', 'whisker', 'and you starved the cat who owns them.'),
-    ('t3', 'tiger', 'I just wanted to be Fastest Cat.'),
-    ('w3a', 'whisker', 'A name. Tell me.'),
-    ('w3b', 'whisker', 'Tonight, which would you rather have? The name, or a body that feels well?'),
+    # Kunal 2026-12-19: "let tiger express his feelings ... heart to heart connect ... whiskers suggestions should be
+    # heartfelt not preachy"
+    ('t2', 'tiger', "[sad]I trained harder than anyone, Whisker. Harder than anyone!"),
+    ('t2b', 'tiger', "[small]And I couldn't even finish. Everybody saw me sit down."),
+    ('ta1', 'tiger', "[small]Have you ever wanted something so much... that you forgot about everything else?"),
+    ('w2a', 'whisker', "[kind]I know. I watched you run past me every single day."),
+    ('w2b', 'whisker', "[kind]Your legs worked so hard. But nobody was looking after the little cat inside them."),
+    ('t3', 'tiger', "[small]I just wanted everyone to call me Fastest Cat."),
+    ('w3a', 'whisker', "[kind]I understand. A name feels warm, doesn't it?"),
+    ('w3b', 'whisker', "[thinking]But tonight, shivering on this cardboard... what would you rather have? The name, or a body that feels well?"),
     ('sn3', 'narrator', '[thinking]A name, or feeling well. Which would you choose?'),
     ('n8', 'narrator', "Tiger didn't have to think about it."),
-    ('w4a', 'whisker', 'The name lasts one year. The body has to last your whole life.'),
-    ('w4b', 'whisker', "Eat when you're hungry."),
-    ('w4c', 'whisker', "Sleep when you're tired."),
-    ('w4d', 'whisker', "Lie in the sun when it's there."),
-    ('w4e', 'whisker', 'It is not lazy. It is how a cat keeps its cat in good repair.'),
+    ('t4', 'tiger', "[small]I just want to feel better."),
+    ('w4a', 'whisker', "[kind]Me too, little one. A name lasts one year. This body has to carry you your whole life."),
+    ('w4b', 'whisker', "[kind]So here's what I do. When I'm hungry, I eat."),
+    ('w4c', 'whisker', "[kind]When I'm tired, I sleep."),
+    ('w4d', 'whisker', "[wonder]And when the sun comes out, I lie in it."),
+    ('w4e', 'whisker', "[kind]That isn't being lazy. That's being kind to the only body you have."),
     ('n9a', 'narrator', 'Over the next week Tiger did exactly that, and grumbled the whole time.'),
     ('n9b', 'narrator', 'Then one morning, Tiger ran the wall from end to end, just for the joy of it,'),
     ('n9c', 'narrator', 'and arrived feeling better than ever.'),
+    ('t5', 'tiger', "[excited]I'm not Fastest Cat. But I feel wonderful! And that's even better."),
     ('sn4', 'narrator', '[wonder]A rested body runs happily.'),
     ('n10', 'narrator', "Nobody was timing. It didn't matter at all."),
     ('sn5', 'narrator', "[sure]Look after your body, little one. Eat, sleep, and play in the sun. It's the only home you'll ever have."),
@@ -1026,8 +1051,16 @@ shot('night', lines=['n7'], pre=0.6, post=0.6, **NIGHT, fade=True, music='sad',
      cam=move((480, 1300, 1.0), CLOSE, 0.0, 5.0),
      actors=[whisker_by(lick=True)], props_front=[tiger_bed()])
 
-shot('trained', lines=['t2', 'w2a', 'w2b'], pre=0.3, gap=0.35, post=0.6, **NIGHT, cam=move(CLOSE, (455, 1535, 1.85)),
+shot('trained', lines=['t2', 't2b'], pre=0.3, gap=0.5, post=0.4, **NIGHT, cam=move(CLOSE, (440, 1560, 1.95)),
      actors=[whisker_by(look=(-0.7, 0.6), head_dx=-20, head_dy=14, tilt=-0.12)],
+     props_front=[tiger_bed(eye=0.6, head_lift=0.35, look=(-0.5, -0.4), smile=-0.4, brows=-0.5)])
+
+# Tiger turns to the children (site only: the 2:59 Reel copy leaves it out)
+shot('aside', lines=['ta1'], pre=0.5, post=1.0, **NIGHT, cam=move((345, 1755, 2.6), (342, 1758, 2.75)),
+     props_front=[tiger_bed(shiver=False, eye=0.8, head_lift=0.6, look=(0.0, 0.15), smile=-0.7)])
+
+shot('trained2', lines=['w2a', 'w2b'], pre=0.4, gap=0.6, post=0.6, **NIGHT, cam=move((455, 1535, 1.85), (455, 1540, 1.9)),
+     actors=[whisker_by(look=(-0.7, 0.6), head_dx=-20, head_dy=14, tilt=-0.12, smile=0.45)],
      props_front=[tiger_bed(eye=0.6, head_lift=0.35, look=(-0.5, -0.4))])
 
 shot('name', lines=['t3', 'w3a'], pre=0.3, gap=0.6, post=0.4, **NIGHT, cam=move((455, 1535, 1.85), (450, 1512, 1.7)),
@@ -1038,8 +1071,14 @@ shot('name', lines=['t3', 'w3a'], pre=0.3, gap=0.6, post=0.4, **NIGHT, cam=move(
 # 17 the name, or a body that feels well?
 MED, WEL = (290, 1322), (615, 1325)
 ASK = (450, 1482, 1.55)
-_aname = lambda tl, d: smooth((tl - LT('w3b') - 3.3) / 0.5)
-_abody = lambda tl, d: smooth((tl - LT('w3b') - 4.6) / 0.5)
+def KT(lid, key):
+    """When a word is said in a line, from the start of its shot (estimated from its place in the line)."""
+    t = EP.L[lid]['text']
+    return LT(lid) + EP.L[lid]['dur'] * max(0, t.find(key)) / max(1, len(t))
+
+
+_aname = lambda tl, d: smooth((tl - KT('w3b', 'The name')) / 0.5)
+_abody = lambda tl, d: smooth((tl - KT('w3b', 'a body')) / 0.5)
 shot('which', lines=['w3b', 'sn3'], pre=0.2, post=0.5, **NIGHT, cam=move((450, 1512, 1.7), ASK, 0, 2.5),
      actors=[whisker_by(look=(-0.7, 0.5), head_dx=-16, head_dy=10, tilt=-0.1)],
      props_front=[tiger_bed(shiver=False, eye=0.7, head_lift=0.5, look=(-0.3, -0.6)),
@@ -1053,7 +1092,7 @@ shot('nothink', lines=['n8'], pre=0.4, post=0.8, **NIGHT, cam=move(ASK, (490, 14
      sfx=[(1.2, 'bell'), (1.0, 'sparkle')])
 
 # 19 the name lasts one year
-shot('life', lines=['w4a'], pre=0.3, post=0.5, **NIGHT, cam=move((545, 1560, 2.0), (535, 1556, 2.15)),
+shot('life', lines=['t4', 'w4a'], pre=0.3, post=0.5, **NIGHT, cam=move((545, 1560, 2.0), (535, 1556, 2.15)),
      actors=[whisker_by(look=(-0.5, 0.3), head_dx=-8, head_dy=4, smile=0.35)],
      props_front=[tiger_bed(shiver=False, eye=0.8, head_lift=0.5, look=(-0.5, -0.5))])
 
@@ -1094,7 +1133,7 @@ shot('joy', lines=['n9b'], pre=0.3, post=0.6, set='wall', tod='morning', music='
 
 # 26 and arrived feeling better than ever
 _AX = TEMPLE_X - 200
-shot('arrive', lines=['n9c', 'sn4'], pre=0.5, post=0.7, set='wall', tod='morning', finish=False,
+shot('arrive', lines=['n9c', 't5', 'sn4'], pre=0.5, post=0.7, set='wall', tod='morning', finish=False,
      cam=move((_AX + 40, WT - 230, 1.5), (_AX + 40, WT - 240, 1.75)),
      props_front=[sitter('tiger', _AX, smile=1.0, look=(0.2, -0.5), tail=0.9, eye=lambda tl, d: 1 - 0.75 * smooth((tl - 1.4) / 0.6))],
      sfx=[(0.3, 'tada'), (1.0, 'chirp')])
@@ -1114,10 +1153,10 @@ shot('end', dur=10.0, music='finale', **_END)
 
 
 # ================================================================== series rules: big list, cold open
-EP.board(['eat', 'sleep', 'lie'], "Whisker's three rules",
+EP.board(['eat', 'sleep', 'lie'], "What Whisker does",
          [('w4b', 'eat', "Eat when you're hungry"),
           ('w4c', 'sleep', "Sleep when you're tired"),
-          ('w4d', 'lie', 'Lie in the sun')])
+          ('w4d', 'lie in it', 'Lie in the sun')])
 
 _main = list(EP.shots)
 EP.shots = []
@@ -1140,3 +1179,7 @@ shot('cliffhanger', lines=['co3'], pre=0.2, post=1.0, set='wall', tod='morning',
      sfx=[(lambda: LT('co3') + EP.L['co3']['dur'] + 0.1, 'slide_down')])
 EP.shot('intro_slot', dur=rules.INTRO_DUR, music='none', set='wall', tod='morning', cam=fixed(700, CAMY, 1.0))
 EP.shots += _main
+# the 2:59 Reel copy for admin downloads leaves out Tiger's aside and a few in-between beats
+SITE_ONLY = ('aside', 'noon', 'midnight', 'swam', 'nothink', 'grumble')
+if REEL:
+    EP.shots = [x for x in EP.shots if x.name not in SITE_ONLY]

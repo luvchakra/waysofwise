@@ -307,6 +307,25 @@ class Mix:
         out[-fo:] *= np.linspace(1, 0, fo)
         self.add(self.cues, t0 - 0.2, out)
 
+    def master_clean(self, path):
+        """Series rules (Kunal, 2026-12-19: "lot of noise in overall sound, clean up the sound properly, remove any
+        unnecessary code or filters"). The old master pushed the voices through a tanh soft clipper (voice peaks reached
+        ~2x full scale, so loud words distorted) and added reverb to music and effects. Here: no clipper, no reverb, no
+        fake stereo delay. Voices, cues and effects are summed, ducked under speech, set so speech peaks sit
+        about 3 dB under full scale, and ffmpeg's look-ahead limiter catches the rare peak cleanly."""
+        act = lp(np.clip(self.act, 0, 1), 3.0)
+        mix = self.vo + self.cues * (1 - CUE_DUCK * act) + self.mus * (1 - MUSIC_DUCK * act) + self.sfx * (1 - SFX_DUCK * act)
+        t = np.arange(self.N) / SR
+        mix *= np.clip((self.total - t) / 2.0, 0, 1) * np.clip(t / 0.5, 0, 1)
+        loud = np.percentile(np.abs(mix), 99.99) + 1e-9
+        mix *= 0.7 / loud
+        with tempfile.NamedTemporaryFile(suffix='.wav', delete=False) as tf:
+            raw = tf.name
+        sf.write(raw, mix, SR, subtype='FLOAT')
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw, '-af',
+                        'alimiter=limit=0.89:attack=5:release=80:level=disabled', '-ac', '2', '-c:a', 'pcm_s16le', path], check=True)
+        os.remove(raw)
+
     def master(self, path):
         # Voices are DRY: no reverb or room on speech (Kunal, 2026-12-11). Music and effects drop well
         # under speech, and the rain/ambience bed is ducked too so nothing hisses behind the words.
@@ -381,5 +400,10 @@ def build_audio(ep, path):
         if s.fade or s.name == 'end':
             m.sfx_at(s.start, 'whoosh')
     for i, l in ep.L.items():
+        if 'at' not in l:   # a line whose shot this cut leaves out (the Reel copy)
+            continue
         m.voice(l['at'], l['path'], VOICES[CAST[l['spk']]['voice']].get('gain_db', 0))
-    m.master(path)
+    if rules:
+        m.master_clean(path)
+    else:
+        m.master(path)

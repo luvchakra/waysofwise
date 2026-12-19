@@ -22,3 +22,9 @@ Episodes opt in with `Episode(..., rules=True)` (first: ep37, season 4 episode 1
 11. **Render on GitHub:** push a branch `render/whisker-<anything>`; workflow "Whisker series-rules render" renders the
     ids in `rules-episodes.txt` and commits `review/<id>.mp4` back to that branch.
 12. **Admin downloads fit 2:59.** Kunal 2026-12-19: "keep it like that, when i download from admin portal make it 2 min 59 second". The render also makes a Reel copy (WHISKER_REEL=1: no source card, tighter pauses, at most 2:59); "Whisker series-rules publish" (push publish/whisker-*) puts the site video at <id>.mp4 (old one kept at orig/) and the Reel copy at reel/<id>.mp4 + reel/text/<id>.mp4, which /api/video serves for admin downloads.
+13. **Clean sound** (Kunal 2026-12-19: "clean up the sound properly, remove any unnecessary code or filters"):
+    series-rules episodes use `Mix.master_clean`: no tanh soft clipper (it distorted loud words), no reverb on music or
+    effects, no fake stereo delay; one look-ahead limiter at the end.
+14. **Pace and heart** (same day): the website version has roomy pauses; Tiger says how he feels and speaks to the
+    children; Whisker shares what he does instead of giving rules. The Reel copy drops a few in-between shots and
+    speeds voices 1.1x to fit 2:59.
