@@ -72,8 +72,20 @@ def check_file(path):
         sys.exit(str(e))
 
 
+def write_quiz(ep, out):
+    """The sums' times (num/quiz.py) for num.json "quiz": out/<id>/quiz.json. Nothing for an episode without sums."""
+    import json
+    from num import quiz
+    q = quiz.timings(ep)
+    if q:
+        with open(f'{out}/quiz.json', 'w', encoding='utf-8') as f:
+            json.dump(dict(id=ep.id, len=ep.total, quiz=q), f, indent=1, ensure_ascii=False)
+        print('quiz', json.dumps(q, ensure_ascii=False))
+
+
 def join(ep, out, parts):
     from num.score import build_audio
+    write_quiz(ep, out)
     n = int(ep.total * FPS)
     build_audio(ep, f'{out}/mix.wav')
     with open(f'{out}/list.txt', 'w') as f:
@@ -118,12 +130,14 @@ def voices_only(story):
     spec = importlib.util.spec_from_file_location('story', story)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
+    from num import eleven
+    eleven.ON = getattr(mod.EP, 'tts', None) == 'eleven'
     ok = miss = 0
     for i, l in mod.EP.L.items():
         try:
             voices.synth(l.get('say', l['text']), CAST[l['spk']]['voice'])
             ok += 1
-        except voices.EdgeMissing:
+        except (voices.EdgeMissing, eleven.Missing):
             miss += 1
     os.makedirs(voices.EDGE_CACHE, exist_ok=True)
     need = {r['key']: r for r in voices.EDGE_NEEDED}
@@ -144,7 +158,8 @@ def main():
         scene_check.guard(ep)
         if mode == 'scene':
             return
-    out = os.path.join(ROOT, 'out', ep.id + ('-clean' if os.environ.get('NUM_CLEAN') == '1' else ''))   # clean = no overlay text
+    out = os.path.join(ROOT, 'out', ep.id + ('-clean' if os.environ.get('NUM_CLEAN') == '1' else '')
+                       + ('-reel' if os.environ.get('NUM_REEL') == '1' else ''))   # clean = no overlay text; reel = 2:59 copy
     os.makedirs(out, exist_ok=True)
     print(f'{ep.id}: {len(ep.shots)} shots, {ep.total:.1f}s')
     for s in ep.shots:
@@ -178,6 +193,8 @@ def main():
     if mode == 'stills':
         for t in map(float, sys.argv[3:]):
             Image.fromarray(render_frame(ep, int(t * FPS))).save(f'{out}/still_{t:06.2f}.jpg', quality=88)
+    elif mode == 'quiz':   # just the sums' times (needs the voices): out/<id>/quiz.json
+        write_quiz(ep, out)
     elif mode == 'sheet':
         for s in ep.shots:   # smoke-test every shot at several moments so a crash shows here, not mid-render
             for k in (0.02, 0.25, 0.5, 0.75, 0.98):
@@ -193,6 +210,7 @@ def main():
     elif mode == 'reel':
         jobs = int(sys.argv[3]) if len(sys.argv) > 3 else os.cpu_count()
         from num.score import build_audio
+        write_quiz(ep, out)
         n = int(ep.total * FPS)
         br = reel_br(ep)
         q = -(-n // jobs)

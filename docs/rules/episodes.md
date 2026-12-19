@@ -32,8 +32,15 @@ unless Kunal asks for that episode.
 ## 4. Voices
 - Each series keeps its chosen voices (see the series file). Don't redo existing voiceovers unless Kunal asks
   (2026-12-19, Whisker: "you don't need to redo the voiceover").
+- **New episodes always use ElevenLabs** (Kunal 2026-12-19: "for [new] episodes always use eleven labs"): voices from
+  ElevenLabs, music from ElevenLabs cues (played once at a mood change, then silence). Every series, every new episode.
+  Episodes already live keep their voices unless Kunal asks. Kits: Science `production/sci/framework/eleven/`,
+  Numbers `production/num/framework/eleven/` (`EP.tts = 'eleven'`).
 - **ElevenLabs credits: minimise.** Lines are cached by hash; a render that misses a line stops instead of paying full
   price. Make lines through the ElevenLabs connector (model `eleven_v3`, stability 0.5, one take, never retry).
+  The connector's status shows only the first ~200 characters of a prompt: match long lines by prefix, and never
+  re-generate a line just because its shown prompt looks cut. Check each new mp3 for long silences (one take came back
+  with 2 minutes of silence after the words; trim the file, the cache key stays the same).
 - **Hindi words**: every Hindi word in a new episode is said right. One list for all series:
   `production/hindi/lexicon.json`. Devanagari goes to ElevenLabs; captions stay in Roman letters. The Hindi words guard
   fails a PR with an unknown Hindi-looking word: add it to `lexicon.json` (with Devanagari) or `not_hindi.txt`.

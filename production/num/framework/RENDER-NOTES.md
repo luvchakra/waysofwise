@@ -51,3 +51,15 @@ copied from this one should keep both: filters at 44.1 kHz, and the audio check.
   branch ("Numbers publish", same as English and Science). The old files stay at `orig/num/` and `orig/clean/num/`. Then update `len` in `num.json`
   if the length changed, and run "Adaptive streaming" and "Full text videos" for the id so their copies follow.
 - Never read, type or use the R2 keys: they live only as GitHub secrets.
+
+## Episodes 2 on: ElevenLabs, sums, Reel copy (2026-12-19)
+- `EP.tts = 'eleven'` in a story: every line is an ElevenLabs mp3 from `eleven/mp3/` (cached by hash of voice + text,
+  `num/eleven.py`). A missing line stops the render. `python3 eleven_manifest.py num06` writes `eleven/lines-num06.json`
+  (voice_id, text, file) for the connector; download each result to its `file`. Music: the shared ElevenLabs cues.
+- Shared staging: `num/staging.py` (places in the shop, cast helpers, `timers(EP)`). Safe zones: `num/autoframe.py`.
+- Sums: `from num.quiz import quiz` then `quiz(EP, 1, 'nr3', q='...', opts=['..','..','..'], ans=1, pic=[...],
+  reel_line='nr3r')` adds shots q1 (narrator reads it), q1_wait (10 s countdown, "Waiting for your answer...") and
+  q1_show (the right choice turns green). `python3 make.py stories/<story>.py quiz` writes `out/<id>/quiz.json`; copy
+  its `quiz` list into the episode in `num.json` so the website can take taps.
+- Reel copy (2:59): `NUM_REEL=1 python3 make.py stories/<story>.py reel 4` → `out/<id>-reel/`. Shots with
+  `reel=False` are left out, `reel_lines=[...]` keeps only those lines; the build stops if it is still over 2:59.
