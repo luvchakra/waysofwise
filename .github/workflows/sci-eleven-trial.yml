@@ -1,0 +1,58 @@
+# ElevenLabs TRIAL for The Ways of Science (Kunal, 2026-12-19: "try elevenlabs for voiceover for episode 2, just as a trial").
+# Renders the episodes listed in production/sci/framework/eleven/episodes.txt with ElevenLabs voices for Mili, Gappu,
+# Aai, Chipku and Dabba (sci/eleven.py) and commits the result back to the same branch:
+#   eleven/voices.json   designed voice ids (re-used by later runs, so voices stay the same)
+#   eleven/audition/     every Voice Design preview, to hear the other options
+#   eleven/mp3/          raw line MP3s (a re-run spends no credits)
+#   eleven/out/<id>.mp4  the trial video
+# Nothing is uploaded to R2 and nothing on the site changes. Needs the ELEVENLABS_API_KEY repo secret.
+name: Science ElevenLabs trial
+on:
+  push:
+    branches: ['claude/project-thread-evl4fs', 'trial/eleven-**']
+    paths: ['production/sci/framework/eleven/episodes.txt']
+permissions: {contents: write}
+concurrency:
+  group: sci-eleven-trial-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      SCI_TTS: eleven
+    defaults:
+      run:
+        working-directory: production/sci/framework
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the API key
+        run: '[ -n "$ELEVENLABS_API_KEY" ] || { echo "::error::Add the ELEVENLABS_API_KEY repository secret first"; exit 1; }'
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter libcairo2-dev pkg-config
+      - uses: actions/cache@v4
+        with: {path: 'production/sci/framework/models', key: kokoro-model-files-v1.0}
+      - run: bash ci_setup.sh
+      - name: Voices
+        run: python3 eleven_voices.py
+      - name: Render
+        run: |
+          set -euo pipefail
+          mkdir -p eleven/out
+          for ID in $(grep -E '^sci[0-9]{2}$' eleven/episodes.txt); do
+            story=$(grep -l "id='$ID'" stories/*.py | head -1)
+            echo "== $ID ($story)"
+            python3 make.py "$story" reel 4 2>&1 | grep --line-buffered -v -i parselmouth
+            cp "out/$ID/$ID.mp4" "eleven/out/$ID.mp4"
+            ls -l "eleven/out/$ID.mp4"
+          done
+      - name: Commit the results to this branch
+        if: always()
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          git add -f production/sci/framework/eleven
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -q -m "ElevenLabs trial: voices and render ($GITHUB_RUN_ID)"
+          for n in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
