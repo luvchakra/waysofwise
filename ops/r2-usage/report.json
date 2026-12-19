@@ -1,0 +1,374 @@
+{
+ "waysofwise-media": {
+  "objects": 0,
+  "bytes": 0,
+  "truncated": false,
+  "by_prefix": {},
+  "by_day": {}
+ },
+ "waysofwise-media-apac": {
+  "objects": 29514,
+  "bytes": 23255550856,
+  "truncated": false,
+  "by_prefix": {
+   "(root)": {
+    "objects": 96,
+    "bytes": 1068303229
+   },
+   "clean/comp": {
+    "objects": 1,
+    "bytes": 54397418
+   },
+   "clean/eng": {
+    "objects": 10,
+    "bytes": 599263803
+   },
+   "clean/mon": {
+    "objects": 1,
+    "bytes": 58203950
+   },
+   "clean/num": {
+    "objects": 1,
+    "bytes": 54914387
+   },
+   "clean/sci": {
+    "objects": 10,
+    "bytes": 609762729
+   },
+   "clean/science": {
+    "objects": 30,
+    "bytes": 500481474
+   },
+   "clean/vedas": {
+    "objects": 33,
+    "bytes": 753708597
+   },
+   "comp": {
+    "objects": 1,
+    "bytes": 54519536
+   },
+   "eng": {
+    "objects": 10,
+    "bytes": 601300710
+   },
+   "hi": {
+    "objects": 352,
+    "bytes": 398590024
+   },
+   "hls/comp": {
+    "objects": 226,
+    "bytes": 50613577
+   },
+   "hls/eng": {
+    "objects": 2632,
+    "bytes": 722452640
+   },
+   "hls/ep01": {
+    "objects": 124,
+    "bytes": 30852736
+   },
+   "hls/ep02": {
+    "objects": 136,
+    "bytes": 33153036
+   },
+   "hls/ep03": {
+    "objects": 142,
+    "bytes": 36335101
+   },
+   "hls/ep04": {
+    "objects": 139,
+    "bytes": 33977573
+   },
+   "hls/ep05": {
+    "objects": 127,
+    "bytes": 31564117
+   },
+   "hls/ep06": {
+    "objects": 142,
+    "bytes": 36146378
+   },
+   "hls/ep07": {
+    "objects": 139,
+    "bytes": 34653895
+   },
+   "hls/ep08": {
+    "objects": 142,
+    "bytes": 35505316
+   },
+   "hls/ep09": {
+    "objects": 142,
+    "bytes": 36967292
+   },
+   "hls/ep10": {
+    "objects": 136,
+    "bytes": 35769960
+   },
+   "hls/ep11": {
+    "objects": 130,
+    "bytes": 32289795
+   },
+   "hls/ep12": {
+    "objects": 139,
+    "bytes": 36603805
+   },
+   "hls/ep13": {
+    "objects": 139,
+    "bytes": 35247613
+   },
+   "hls/ep14": {
+    "objects": 139,
+    "bytes": 35549950
+   },
+   "hls/ep15": {
+    "objects": 139,
+    "bytes": 35267682
+   },
+   "hls/ep16": {
+    "objects": 142,
+    "bytes": 35876904
+   },
+   "hls/ep17": {
+    "objects": 139,
+    "bytes": 35672938
+   },
+   "hls/ep18": {
+    "objects": 142,
+    "bytes": 33562373
+   },
+   "hls/ep19": {
+    "objects": 139,
+    "bytes": 35585055
+   },
+   "hls/ep20": {
+    "objects": 142,
+    "bytes": 36749853
+   },
+   "hls/ep21": {
+    "objects": 139,
+    "bytes": 34971206
+   },
+   "hls/ep22": {
+    "objects": 139,
+    "bytes": 33940337
+   },
+   "hls/ep23": {
+    "objects": 139,
+    "bytes": 34229499
+   },
+   "hls/ep24": {
+    "objects": 142,
+    "bytes": 39203682
+   },
+   "hls/ep25": {
+    "objects": 142,
+    "bytes": 36274763
+   },
+   "hls/ep26": {
+    "objects": 142,
+    "bytes": 36081154
+   },
+   "hls/ep27": {
+    "objects": 130,
+    "bytes": 30022016
+   },
+   "hls/ep28": {
+    "objects": 139,
+    "bytes": 33707921
+   },
+   "hls/ep29": {
+    "objects": 139,
+    "bytes": 34688409
+   },
+   "hls/ep30": {
+    "objects": 139,
+    "bytes": 33004130
+   },
+   "hls/ep31": {
+    "objects": 139,
+    "bytes": 31276429
+   },
+   "hls/ep32": {
+    "objects": 130,
+    "bytes": 33476330
+   },
+   "hls/ep33": {
+    "objects": 136,
+    "bytes": 35477295
+   },
+   "hls/ep34": {
+    "objects": 139,
+    "bytes": 36591645
+   },
+   "hls/ep35": {
+    "objects": 142,
+    "bytes": 35417766
+   },
+   "hls/ep36": {
+    "objects": 142,
+    "bytes": 34416438
+   },
+   "hls/ep37": {
+    "objects": 136,
+    "bytes": 33356992
+   },
+   "hls/ep38": {
+    "objects": 133,
+    "bytes": 34583831
+   },
+   "hls/ep39": {
+    "objects": 142,
+    "bytes": 36234855
+   },
+   "hls/ep40": {
+    "objects": 136,
+    "bytes": 32044540
+   },
+   "hls/ep41": {
+    "objects": 136,
+    "bytes": 34571672
+   },
+   "hls/ep42": {
+    "objects": 139,
+    "bytes": 30441043
+   },
+   "hls/ep43": {
+    "objects": 133,
+    "bytes": 34775241
+   },
+   "hls/ep44": {
+    "objects": 142,
+    "bytes": 37418046
+   },
+   "hls/ep45": {
+    "objects": 139,
+    "bytes": 36721800
+   },
+   "hls/ep46": {
+    "objects": 139,
+    "bytes": 35458120
+   },
+   "hls/ep47": {
+    "objects": 130,
+    "bytes": 33316486
+   },
+   "hls/ep48": {
+    "objects": 142,
+    "bytes": 32878276
+   },
+   "hls/hi": {
+    "objects": 1638,
+    "bytes": 412973405
+   },
+   "hls/mon": {
+    "objects": 253,
+    "bytes": 65883460
+   },
+   "hls/num": {
+    "objects": 253,
+    "bytes": 61801244
+   },
+   "hls/sci": {
+    "objects": 1915,
+    "bytes": 428534180
+   },
+   "hls/science": {
+    "objects": 3460,
+    "bytes": 746280945
+   },
+   "hls/vedas": {
+    "objects": 11550,
+    "bytes": 1608446040
+   },
+   "mon": {
+    "objects": 1,
+    "bytes": 58419381
+   },
+   "num": {
+    "objects": 1,
+    "bytes": 55250508
+   },
+   "orig": {
+    "objects": 112,
+    "bytes": 2528157173
+   },
+   "redraw": {
+    "objects": 1,
+    "bytes": 19704119
+   },
+   "rerender": {
+    "objects": 98,
+    "bytes": 3468487060
+   },
+   "sci": {
+    "objects": 10,
+    "bytes": 609313719
+   },
+   "science": {
+    "objects": 30,
+    "bytes": 516436036
+   },
+   "text": {
+    "objects": 48,
+    "bytes": 1715521045
+   },
+   "text/comp": {
+    "objects": 1,
+    "bytes": 30655431
+   },
+   "text/eng": {
+    "objects": 10,
+    "bytes": 823740341
+   },
+   "text/mon": {
+    "objects": 1,
+    "bytes": 63441094
+   },
+   "text/num": {
+    "objects": 1,
+    "bytes": 67308472
+   },
+   "text/sci": {
+    "objects": 10,
+    "bytes": 423585134
+   },
+   "text/science": {
+    "objects": 28,
+    "bytes": 679430508
+   },
+   "text/vedas": {
+    "objects": 33,
+    "bytes": 815550089
+   },
+   "vedas": {
+    "objects": 33,
+    "bytes": 868208104
+   }
+  },
+  "by_day": {
+   "2026-12-13": {
+    "objects": 301,
+    "bytes": 254118811
+   },
+   "2026-12-14": {
+    "objects": 12271,
+    "bytes": 6644746933
+   },
+   "2026-12-15": {
+    "objects": 15227,
+    "bytes": 12572704943
+   },
+   "2026-12-16": {
+    "objects": 11,
+    "bytes": 870662763
+   },
+   "2026-12-18": {
+    "objects": 18,
+    "bytes": 1097284244
+   },
+   "2026-12-19": {
+    "objects": 1686,
+    "bytes": 1816033162
+   }
+  }
+ }
+}
