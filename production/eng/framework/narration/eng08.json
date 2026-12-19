@@ -1,0 +1,79 @@
+[
+ {
+  "episode": "eng08",
+  "line": "nr1",
+  "role": "narrator",
+  "text": "[kind]Every morning, the big clock at Shabdpur Junction went tick, tock, tick. It always knew exactly what time it was. Bittu did not.",
+  "place": "shot=open"
+ },
+ {
+  "episode": "eng08",
+  "line": "m0",
+  "role": "myna",
+  "text": "[curious]Arrived yesterday, and will arrive tomorrow? [smug]That boy has mixed up all his clocks. Time for a lesson.",
+  "place": "after=r1"
+ },
+ {
+  "episode": "eng08",
+  "line": "nr2",
+  "role": "narrator",
+  "text": "[kind]Up on the clock tower, Myna Ma'am was laughing so hard, she nearly toppled off her ledge.",
+  "place": "before=m1"
+ },
+ {
+  "episode": "eng08",
+  "line": "nr3",
+  "role": "narrator",
+  "text": "[thinking]Think of time like a railway track. Behind you is yesterday. Under your feet is today. And ahead of you is tomorrow.",
+  "place": "shot=present"
+ },
+ {
+  "episode": "eng08",
+  "line": "nr4",
+  "role": "narrator",
+  "text": "[excited]Bittu was so excited, he could not keep still.",
+  "place": "before=b5"
+ },
+ {
+  "episode": "eng08",
+  "line": "nr5",
+  "role": "narrator",
+  "text": "[curious]Some verbs are shape-shifters. When they go into the past, they turn into a whole new word.",
+  "place": "shot=shape"
+ },
+ {
+  "episode": "eng08",
+  "line": "nr6",
+  "role": "narrator",
+  "text": "[kind]Myna Ma'am smiled. The secret was simple. Listen for the time words.",
+  "place": "shot=remember"
+ },
+ {
+  "episode": "eng08",
+  "line": "nr7",
+  "role": "narrator",
+  "text": "[excited]And then, right on cue, the nine fifteen came chugging round the bend.",
+  "place": "shot=train_in"
+ },
+ {
+  "episode": "eng08",
+  "line": "nr8",
+  "role": "narrator",
+  "text": "[kind]Five minutes later, with a toot and a puff, off it went again.",
+  "place": "shot=train_out"
+ },
+ {
+  "episode": "eng08",
+  "line": "nr9",
+  "role": "narrator",
+  "text": "[surprised]Crunch, crunch. Somebody had not waited for tomorrow.",
+  "place": "shot=crunch"
+ },
+ {
+  "episode": "eng08",
+  "line": "nr10",
+  "role": "narrator",
+  "text": "[kind]Yesterday is a story you remember. Today is the one you are living. And tomorrow? That's the one you get to dream about.",
+  "place": "before=r10"
+ }
+]

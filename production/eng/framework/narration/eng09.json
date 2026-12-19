@@ -1,0 +1,79 @@
+[
+ {
+  "episode": "eng09",
+  "line": "nr1",
+  "role": "narrator",
+  "text": "[kind]It was lunchtime at Shabdpur Junction. The tiffin was packed, the dal was warm, and everybody was hungry. Especially one goat.",
+  "place": "shot=open"
+ },
+ {
+  "episode": "eng09",
+  "line": "m0",
+  "role": "myna",
+  "text": "[surprised]Eat Nanu? [smug]One tiny missing mark, and look what happens. I'd better fly down.",
+  "place": "after=r2"
+ },
+ {
+  "episode": "eng09",
+  "line": "nr2",
+  "role": "narrator",
+  "text": "[kind]Myna Ma'am swooped down so fast, all her feathers ruffled.",
+  "place": "before=m1"
+ },
+ {
+  "episode": "eng09",
+  "line": "nr3",
+  "role": "narrator",
+  "text": "[curious]Flippy showed the card again. And this time, a tiny little mark crept back in.",
+  "place": "shot=comma_in"
+ },
+ {
+  "episode": "eng09",
+  "line": "nr4",
+  "role": "narrator",
+  "text": "[kind]A comma is like a little breath between friends. Roti, breathe. Dal, breathe. Rice, breathe. And pickle.",
+  "place": "shot=list"
+ },
+ {
+  "episode": "eng09",
+  "line": "nr5",
+  "role": "narrator",
+  "text": "[surprised]Just then, Suitcase Aunty's samosa slipped right out of her fingers.",
+  "place": "before=a2"
+ },
+ {
+  "episode": "eng09",
+  "line": "nr6",
+  "role": "narrator",
+  "text": "[joy]Rumi picked up the chalk, and drew the smallest, most important little mark on the card.",
+  "place": "shot=draw_comma"
+ },
+ {
+  "episode": "eng09",
+  "line": "nr7",
+  "role": "narrator",
+  "text": "[kind]So everyone sat down to eat together. Everyone except one sad little goat.",
+  "place": "shot=lunch"
+ },
+ {
+  "episode": "eng09",
+  "line": "nr8",
+  "role": "narrator",
+  "text": "[surprised]So Chompu came to lunch. And she was very, very hungry.",
+  "place": "shot=plate_gone"
+ },
+ {
+  "episode": "eng09",
+  "line": "nr9",
+  "role": "narrator",
+  "text": "[smug]And for dessert? A lunch card, with a comma on top.",
+  "place": "shot=card_gone"
+ },
+ {
+  "episode": "eng09",
+  "line": "nr10",
+  "role": "narrator",
+  "text": "[kind]Next time you write a note to someone you love, look for the little pauses. They make your words gentle, and they keep everyone safe.",
+  "place": "before=r9"
+ }
+]
