@@ -67,7 +67,7 @@ if REEL:   # the 2:59 Reel copy: voices 1.1x faster, pitch kept (as Science does
 # shorter automatic padding; pauses are set shot by shot
 # Website version (Kunal 2026-12-19: "make the pace of the video slower"): roomy pauses. The admin-download Reel copy
 # (WHISKER_REEL=1) starts tight and drops the site-only shots so it fits 2:59.
-_eng.EXTRA_PRE, _eng.EXTRA_POST, _eng.EXTRA_GAP = (0.2, 0.3, 0.4) if REEL else (0.55, 1.0, 0.8)
+_eng.EXTRA_PRE, _eng.EXTRA_POST, _eng.EXTRA_GAP = (0.2, 0.3, 0.4) if REEL else (0.7, 1.2, 1.0)
 
 KESAR = dict(body='#b85a26', shade='#8a3e18', light='#de8a4c', white='#efd6b0',
              eye='#ffe84a', ear='#d39484', stripe='#7a3210', notch=True, eye_size=0.95,
@@ -1196,8 +1196,12 @@ shot('cliffhanger', lines=['co3'], pre=0.2, post=1.0, set='wall', tod='morning',
 EP.shot('intro_slot', dur=rules.INTRO_DUR, music='none', set='wall', tod='morning', cam=fixed(700, CAMY, 1.0))
 EP.shots += _main
 # the 2:59 Reel copy for admin downloads leaves out Tiger's aside and a few in-between beats
-SITE_ONLY = ('aside', 'noon', 'midnight', 'swam', 'nothink', 'grumble', 'story')
-SITE_LINES = {'tf1', 'tf3', 'w2s2', 'tf4', 'sn3', 'sn1', 'sn4', 'w3a', 't3'}
+# The story ends on Tiger's "I feel like me again!"; what follows is the closing message, which the player shows only
+# when the viewer turns "Message" on (Kunal 2026-12-19: "when tiger says 'i feel like me again', the video can end").
+EP.story_end_after = 't5'
+
+SITE_ONLY = ('aside', 'noon', 'midnight', 'swam', 'nothink', 'grumble')
+SITE_LINES = {'tf1', 'tf3', 'w2s2', 'tf4', 'sn3', 'sn4'}
 if REEL:
     EP.shots = [x for x in EP.shots if x.name not in SITE_ONLY]
     for x in EP.shots:

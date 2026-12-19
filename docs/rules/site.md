@@ -34,6 +34,9 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 - The player's title and the nugget line under it stay as they are; captions move instead (see `production/CAPTIONS.md`).
 - Link preview card: brief and genuine ("Ages 2 to 16 · Free · No ads"). Don't add query tags to share links. When
   the card changes, use a new image filename so WhatsApp refetches.
+- **Message toggle** (rail button, off by default, remembered per device as `wotw.msg`): an episode with `storyEnd`
+  stops at the end of the story; with Message on it plays on to the closing message. Kunal 2026-12-19: "by default
+  keep it off ... to ensure that these videos don't sound too preachy". (2026-12-19)
 - "Auto next" is on by default: never claim "no autoplay". Never show a badge or certificate the site hasn't earned.
 
 ## Settings and security

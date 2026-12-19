@@ -6,7 +6,7 @@
   python3 make.py stories/ep02.py reel [jobs]      # FAST: one 1080p ~22 MB file encoded while frames render
                                                    # (gallery + Instagram copy, no master, no re-encode): out/<id>/<id>.mp4
 """
-import sys, os, subprocess, importlib.util
+import json, sys, os, subprocess, importlib.util
 from multiprocessing import Process
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
@@ -109,6 +109,17 @@ def main():
                                          capture_output=True, text=True).stdout.strip())
             if got_s > 179.4:
                 sys.exit(f'Reel copy is {got_s:.1f}s, over 2:59: trim the story')
+        # where the story ends and the closing message begins (the player's "Message" toggle, off by default,
+        # stops the video here: Kunal 2026-12-19). Goes into the episode list as "storyEnd".
+        se, after = None, getattr(ep, 'story_end_after', None)   # story file: EP.story_end_after = '<last story line id>'
+        if after and 'at' in ep.L.get(after, {}):
+            se = ep.L[after]['at'] + ep.L[after]['dur'] + 0.6
+            nxt = [l['at'] for l in ep.L.values() if 'at' in l and l['at'] > ep.L[after]['at']]
+            if nxt:
+                se = min(se, min(nxt) - 0.05)
+        with open(f'{out}/timing.json', 'w') as fh:
+            json.dump({'id': ep.id, 'total': round(ep.total, 2), 'storyEnd': round(se, 2) if se else None}, fh)
+        print('storyEnd', se)
         print('done', final, f'{ep.total:.1f}s', os.path.getsize(final))
     elif mode == 'video':
         jobs = int(sys.argv[3]) if len(sys.argv) > 3 else os.cpu_count()
