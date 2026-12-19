@@ -1,11 +1,10 @@
 waysofwise-media: 0 objects, 0.000 GB
   by upload day:
-waysofwise-media-apac: 29514 objects, 23.256 GB
-  rerender: 98 objects, 3.468 GB
-  orig: 112 objects, 2.528 GB
+waysofwise-media-apac: 29352 objects, 18.222 GB
   text: 48 objects, 1.716 GB
   hls/vedas: 11550 objects, 1.608 GB
   (root): 96 objects, 1.068 GB
+  orig: 48 objects, 0.963 GB
   vedas: 33 objects, 0.868 GB
   text/eng: 10 objects, 0.824 GB
   text/vedas: 33 objects, 0.816 GB
@@ -87,7 +86,6 @@ waysofwise-media-apac: 29514 objects, 23.256 GB
   by upload day:
     2026-12-13: 301 objects, 0.254 GB
     2026-12-14: 12271 objects, 6.645 GB
-    2026-12-15: 15227 objects, 12.573 GB
+    2026-12-15: 15083 objects, 8.637 GB
     2026-12-16: 11 objects, 0.871 GB
-    2026-12-18: 18 objects, 1.097 GB
     2026-12-19: 1686 objects, 1.816 GB

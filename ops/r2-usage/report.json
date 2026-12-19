@@ -7,8 +7,8 @@
   "by_day": {}
  },
  "waysofwise-media-apac": {
-  "objects": 29514,
-  "bytes": 23255550856,
+  "objects": 29352,
+  "bytes": 18222322361,
   "truncated": false,
   "by_prefix": {
    "(root)": {
@@ -288,16 +288,12 @@
     "bytes": 55250508
    },
    "orig": {
-    "objects": 112,
-    "bytes": 2528157173
+    "objects": 48,
+    "bytes": 963415738
    },
    "redraw": {
     "objects": 1,
     "bytes": 19704119
-   },
-   "rerender": {
-    "objects": 98,
-    "bytes": 3468487060
    },
    "sci": {
     "objects": 10,
@@ -354,16 +350,12 @@
     "bytes": 6644746933
    },
    "2026-12-15": {
-    "objects": 15227,
-    "bytes": 12572704943
+    "objects": 15083,
+    "bytes": 8636760692
    },
    "2026-12-16": {
     "objects": 11,
     "bytes": 870662763
-   },
-   "2026-12-18": {
-    "objects": 18,
-    "bytes": 1097284244
    },
    "2026-12-19": {
     "objects": 1686,
