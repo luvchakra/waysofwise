@@ -15,4 +15,8 @@ Read [../episodes.md](../episodes.md) first. List: `comp.json`, ids `cmp01`..., 
 - Safe zones + characters never cover props: `render.py safecheck <id>` must be 0 (runs in CI).
 - Voices: `voices.json` in the Blockpur kit (ElevenLabs, chosen by Kunal). One take per line, cached.
 - Render: workflow `comp-blockpur.yml` on push of story/lines files or `episodes.txt` (cancel-in-progress; `[skip ci]`
-  skips a render). Publish after Kunal says go: `publish/comp-*` → "Computers publish" (old files at `orig/comp/`).
+  skips a render). Publish straight to the site once rendered and checked (Kunal, 2026-12-19: "from now on directly upload to website
+  unless i say otherwise"). A new episode: upload `comp/<id>.mp4` and `clean/comp/<id>.mp4` with a `media/` branch, add it
+  to `comp.json` with `"added"` and a poster at `img/comp/<id>.webp`/`.jpg`. A remake of a live one: `rerender/...` then
+  `publish/comp-*` → "Computers publish" (old files kept at `orig/comp/`).
+- Live: eps 1 to 3 (Blockpur). Per-episode hooks: `ep_<id>.py` in the kit (props, gags, sounds, poster frame).
