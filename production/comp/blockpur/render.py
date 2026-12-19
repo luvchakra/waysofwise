@@ -26,10 +26,6 @@ FPS = 24
 SR = 44100
 GAP = 0.28
 SHOT_IN, SHOT_OUT = 0.3, 0.35
-# The story ends in the shop (set 'shop2'); the Tech Words, the game and the heart-to-heart after it are the optional
-# Message (Kunal 2026-12-19, docs/rules/episodes.md section 1). After the last story line the music swells for
-# SWELL seconds with no speech, and the episode list's "storyEnd" is the end of that shot (out/<id>_timing.json).
-SWELL, SWELL_CUE, SWELL_GAIN = 4.2, 'arrival', 0.8
 TAG = re.compile(r'\[[^\]]*\]')
 INTRO_LEN = 5.5
 
@@ -129,10 +125,7 @@ class Ep:
             pad = shot['set'] not in ('intro', 'title')
             t += SHOT_IN if pad else 0
             evs = []
-            steps = list(shot['steps'])
-            if shot['set'] == 'shop2':
-                steps.append(('beat', 'swell', SWELL))
-            for k, step in enumerate(steps):
+            for k, step in enumerate(shot['steps']):
                 if step[0] == 'say':
                     lid = step[1]
                     who, text = self.lines[lid]
@@ -163,7 +156,6 @@ class Ep:
                                    cam=shot.get('cam'), slot=shot.get('slot'), enter=shot.get('enter', {}),
                                    t0=s0, t1=t, events=evs))
         self.total = t
-        self.story_end = next((s['t1'] for s in self.shots if s['set'] == 'shop2'), None)
         self.nframes = int(math.ceil(t * FPS))
 
     def shot_at(self, t):
@@ -1619,10 +1611,7 @@ def soundtrack(ep, path):
             a = ep.audio[e['lid']]
             p = int(e['t0'] * SR)
             voice[p:p + len(a)] += a[:n - p]
-    evs = list(cue_events(ep))
-    sw = [e for e in ep.events if e['kind'] == 'beat' and e['name'] == 'swell']
-    evs += [(e['t0'] + 0.15, 'sparkle') for e in sw]
-    for tm, name in evs:
+    for tm, name in cue_events(ep):
         c = sfx(name)
         p = int(tm * SR)
         if 0 <= p < n:
@@ -1630,15 +1619,9 @@ def soundtrack(ep, path):
     # music (Kunal 2026-12-19: too loud, non-stop): a cue plays ONCE when its shot starts, quietly, then
     # fades out; the next cue (or the cue running out) leaves silence. Shots with cue=None add nothing.
     MUS_GAIN, XF = 0.22, 1.5
-    trig = [(s['t0'], s['cue'], MUS_GAIN) for s in ep.shots if s['cue']]
-    # the story-end swell: a fresh, brighter cue that starts under the last story line and fills the silent beat
-    trig += [(max(0.0, e['t0'] - 0.8), SWELL_CUE, SWELL_GAIN, e['t1'] + SHOT_OUT) for e in sw]
-    trig.sort(key=lambda x: x[0])
-    for k, tr in enumerate(trig):
-        t0, cue, gain = tr[:3]
+    trig = [(s['t0'], s['cue']) for s in ep.shots if s['cue']]
+    for k, (t0, cue) in enumerate(trig):
         nxt = trig[k + 1][0] if k + 1 < len(trig) else ep.total
-        if len(tr) > 3:
-            nxt = min(nxt, tr[3])
         c = cue_audio(cue)
         a0 = int(t0 * SR)
         ln = min(len(c), int((nxt - t0) * SR), n - a0)
@@ -1648,10 +1631,8 @@ def soundtrack(ep, path):
         fi = min(int(0.6 * SR), ln // 2)
         seg[:fi] *= np.linspace(0, 1, fi)
         fo = min(int(XF * 2 * SR), ln // 2)
-        if len(tr) > 3:
-            fo = min(int(1.0 * SR), ln // 2)
         seg[-fo:] *= np.linspace(1, 0, fo)
-        mus[a0:a0 + ln] += seg * gain
+        mus[a0:a0 + ln] += seg * MUS_GAIN
     env = np.convolve(np.abs(voice), np.ones(SR // 10) / (SR // 10), mode='same')
     duck = 1 - 0.75 * np.clip(env / 0.02, 0, 1)
     duck = np.convolve(duck, np.ones(SR // 4) / (SR // 4), mode='same').astype(np.float32)
@@ -1739,9 +1720,6 @@ def video(ep_id, jobs=4):
         s = next(s for s in ep.shots if s['set'] == 'field')
         pt = ep.ev(s, 'p1')['t0'] + 0.6
     frame(ep, int(pt * FPS))[1].resize((540, 960), Image.LANCZOS).save(f'{out}/{ep.id}_poster.jpg', quality=86)
-    if ep.story_end is not None:
-        with open(f'{out}/{ep.id}_timing.json', 'w') as f:
-            json.dump({'id': ep.id, 'storyEnd': round(ep.story_end, 2), 'total': round(ep.total, 2)}, f)
     sheet(ep_id, ep)
     for f in os.listdir(tmp):
         os.remove(os.path.join(tmp, f))
