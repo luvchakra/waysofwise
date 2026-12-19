@@ -1,62 +1,14 @@
 {
  "_how": "Respellings to try, per series. edge: Microsoft voices (English letters). hi: Kokoro voices (Devanagari). add_pairs: [word, role] to test even if no line has it yet. Pushing this file on a claude/** branch runs .github/workflows/hindi-earcheck.yml.",
  "whisker": {
-  "_note": "2026-12-19 round 2: alternatives for words heard wrong in round 1",
+  "_note": "2026-12-19 round 3: megh=Mayg, chhotu=Chotu picked; more tries for mithu",
   "edge": {
-   "megh": [
-    "Mayg",
-    "Maig",
-    "Megh"
-   ],
-   "chhotu": [
-    "Chotu",
-    "Choe-too",
-    "Chhotu"
-   ],
    "mithu": [
-    "Mitthoo",
-    "Mittoo",
-    "Mithu"
-   ],
-   "kesar": [
-    "Kesar",
-    "Kay-sar",
-    "Kaysar"
-   ],
-   "kaalu": [
-    "Kaaloo",
-    "Kahloo"
-   ],
-   "ji": [
-    "jee"
-   ]
-  },
-  "hi": {
-   "kesar": [
-    "केसर्",
-    "केसअर",
-    "कैसर"
-   ],
-   "mithu": [
-    "मिट्ठू",
-    "मिथू",
-    "मिठ्ठू"
-   ],
-   "amma": [
-    "अम्माँ",
-    "अम्मा!",
-    "अमाँ"
-   ],
-   "megh": [
-    "मेघ्",
-    "मेग"
-   ],
-   "sheru": [
-    "शेरु",
-    "शैरू"
-   ],
-   "neem": [
-    "नीम्"
+    "Mitthu",
+    "Mi-thoo",
+    "Mithhoo",
+    "Mee-thoo",
+    "Mittu"
    ]
   }
  }
