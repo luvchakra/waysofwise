@@ -244,6 +244,26 @@ def build(name):
         lx, ly = g.screen(3, 9, 18)
         props['lamp'] = (lx, ly, lx + 2 * g.S, ly + 2 * g.S)
         slot = 'top'
+    elif name == 'bazaar':
+        # the Button Bazaar: a row of little doors, each with a picture sign above it (signs drawn by the episode hook)
+        img, g = field_base(12)
+        for x in range(-6, 16):
+            for z in range(12, 18):
+                g.put(x, 0, z, 'tiles')
+        g.box(-3, 10, 1, 3, 17, 17, 'stone')                    # the platform the doors stand on
+        for i, (x, col) in enumerate(zip((-2, 1, 4, 7), ('teal', 'blue', 'orange', 'red'))):
+            g.box(x, x, 4, 7, 17, 17, col); g.box(x + 2, x + 2, 4, 7, 17, 17, col); g.box(x, x + 2, 8, 8, 17, 17, col)
+            g.box(x + 1, x + 1, 4, 7, 17, 17, 'dark')
+            dx0, dy0 = g.screen(x, 8, 17)
+            dx1, dy1 = g.screen(x + 3, 3, 17)
+            props[f'door{i}'] = (dx0, dy0, dx1, dy1)
+        g.render(img)
+        sx, sy = g.screen(-3, 2, 17)
+        d = ImageDraw.Draw(img)
+        d.text((sx + 4.5 * g.S, sy + 40), 'BUTTON BAZAAR', font=pix(30), fill=(255, 255, 255, 255), anchor='mm',
+               stroke_width=4, stroke_fill=(60, 40, 20, 255))
+        flowers(img, g, 12)
+        slot = 'top'
     elif name == 'vault':
         img, g = field_base(7)
         for k, x in enumerate((0, 3, 6, 9, 12)):
