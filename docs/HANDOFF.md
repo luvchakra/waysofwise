@@ -1,0 +1,188 @@
+# The Ways of the Wise: handoff to Claude Duet
+
+Written 2026-12-19 15:30 UTC (21:00 India time) from the project threads, project notes and the repo at `main` 907490d.
+This is a snapshot. Where it disagrees with the repo (`CLAUDE.md`, `docs/rules/`, the series JSONs), the repo wins.
+
+---
+
+## 1. Paste this into Claude Duet
+
+> You are taking over all work on **The Ways of the Wise** (repo `luvchakra/waysofwise`, site https://waysofwise.com),
+> not just Vedas. Until now several Claude project threads did the other series; from now on you own everything.
+>
+> 1. Pull the latest `main`. Read `CLAUDE.md`, then `docs/HANDOFF.md` (full project status, open work, how rendering
+>    and publishing work), then `docs/rules/workflow.md`. Before touching any episode, read `docs/rules/episodes.md`
+>    and that series' file in `docs/rules/series/` (the repo hook blocks render/publish until you have).
+> 2. Follow Kunal's standing rules in those files without asking him to repeat them. The most important: merge your
+>    own PRs once checks pass and verify on waysofwise.com; own branch only, never force-push, update from `main`
+>    before pushing; cold open, then a good cliffhanger, then the series intro, then the story; new episodes use
+>    ElevenLabs and spend as few credits as possible; render on GitHub Actions; publish straight to the site unless
+>    Kunal says to hold; new episodes get an `"added"` time and, until Kunal switches it on, a `"flag"`.
+> 3. Before starting any item, check open PRs and the last day of commits for the same files. One Whisker thread may
+>    still be finishing (PR 217, branch `claude/whisker-ending-rollout-*`): don't touch it, and tell Kunal about any
+>    overlap instead of resolving it yourself.
+> 4. Then give Kunal a short status in plain sentences and ask which open item (section 5 of HANDOFF.md) he wants
+>    first. Items marked "waiting on Kunal" need his answer before you start them.
+> 5. Any new rule Kunal gives goes into `CLAUDE.md` / `docs/rules/` in the same PR. The repo is public: never commit
+>    emails, tokens, keys or personal paths.
+
+---
+
+## 2. Where the rules live
+
+| File | What's in it |
+|---|---|
+| `CLAUDE.md` | Top 12 rules and the index. Auto-read by every session. |
+| `docs/rules/workflow.md` | Git, PRs, merging, branches, rendering, publishing, credits, talking to Kunal. |
+| `docs/rules/site.md` | Website, player, admin portal, sign-in, privacy, flags, downloads. |
+| `docs/rules/episodes.md` | Every episode of every series: story shape, narration, sound, voices, captions, length, publish steps. |
+| `docs/rules/series/*.md` | One per series: whisker, vedas, superstitions, science, english, computers, numbers, money. |
+| `docs/rules/ops.md` | R2, Vercel, Supabase, GitHub Actions, ElevenLabs. |
+| `.claude/hooks/rules_gate.py` | Blocks render/publish commands and `production/` edits until episodes.md + the series file are read. |
+| `docs/rules/check.py` | CI "Rules docs": links, series coverage, hook wiring. A new series JSON fails CI until it has a rules file. |
+
+### Standing rules, short form (all from Kunal; full text in the files above)
+1. Merge your own PRs to `main` once checks pass, without asking, then verify on waysofwise.com.
+2. Own branch only; check recent commits/open PRs for the same files; update from `main` just before pushing; never
+   touch another session's branch or PR; never force-push; tell Kunal about overlap.
+3. Every episode: cold open, then a good cliffhanger (a shot named `cliffhanger` with lines), then the 5.5 s series
+   intro, then the story.
+4. Storybook narrator: warm, asks the child questions, last line is a heart-to-heart to the child. Heartfelt, never
+   preachy. Wise characters are a caring big brother/sister and say how they feel.
+5. Captions in the Instagram Reels safe zones (`production/safe-zones.json`), at most 2 lines, never over the
+   player's title. Characters never cover the prop being talked about. Nobody stands in front of a screen.
+6. Hindi words from `production/hindi/lexicon.json` (Devanagari to the voice, Roman in captions). New episodes only.
+7. Music cues play once at a mood change, then silence. Clean sound: no needless filters, no noise. Clear voices:
+   never slow TTS much below natural speed; make pace with pauses.
+8. Render on GitHub Actions, not in a container. New episodes always use ElevenLabs (voices + music). Live
+   episodes keep their voices unless Kunal asks. Minimise credits: cache, one take, never retry.
+9. Publish straight to the website unless Kunal says to hold. Then share a ~540 px, ~13 MB phone copy (his Android
+   can't preview 60 MB files). Keep the old file at R2 `orig/`.
+10. Every change to an episode or the player also goes into the framework/templates. New rules go into the docs in
+    the same PR.
+11. Signed-out visitors can't play anything; no individual's name on episodes; downloads only for admins in the admin
+    portal (Reel copy at most 2:59). Never switch a feature flag on yourself.
+12. **The Message toggle (story-only ending) is for Whisker episodes only** (Kunal, 2026-12-19 15:23 UTC).
+13. Write to Kunal in plain, short, full sentences. Lead with the result. Times in India time. When he asks for hourly
+    updates, give them until the work is done. Resolve finished threads without asking. DPDP work is on hold.
+
+---
+
+## 3. Status of every series (2026-12-19, from `main`)
+
+Published = entries in the series JSON. Planned = `const SEASONS` in the series page. Supabase has no episode table.
+
+| Series (JSON, ids) | Published | Planned total | Notes |
+|---|---|---|---|
+| The Ways of Whisker (`episodes.json`, `ep01`..) | 48 (S1-S4, 12 each) | 60 (S5 = 12 not started) | S4E1 (ep37) remade with the new rules, live v8 (5:18, Reel 2:57, Message toggle). Rollout of the story-only ending to the other 47 in progress (PR 217). Hindi audio for S1 at R2 `hi/`. |
+| The Way of Vedas (`vedas.json`, `v01`.., `s2e01`..) | 33 (S1 10, S2 8, S3 8, S4 7) | 96 (S5-S10 not started) | Duet's series. Narration scripts written (PR 184), not voiced. |
+| The Ways of Superstitions (`science.json`, `wos01`..) | 28 (S1 8, S2 10, S3 10) | 100 (S4-S10 not started) | `wos09`/`wos10` have story files but were never published (no record why). Videos made before the rename still say "Ways of Science". |
+| The Ways of Science (`sci.json`, `sci01`..) | 10 (S1 complete) | 30 | All 10 remade with the ElevenLabs framework and live. Flag `sci-season1` (eps 2-10) switched ON 2026-12-19 11:20 UTC. S2/S3 not started. |
+| The Ways of English (`eng.json`, `eng01`..) | 10 (S1 complete) | 30 | Narration scripts written (PR 180), not voiced. |
+| The Ways of Computers (`comp.json`, `cmp01`..) | 5 (Blockpur eps 1-5) | 30 | Eps 6-10 scripted on the dev branch, waiting on Kunal's go. |
+| The Ways of Numbers (`num.json`, `num01`..) | 5 (num01 + num02-05) | 30 | num02-05 (sums to solve, tap-to-answer) are live but behind flag `num-sums`, which is OFF. Intro + cliffhanger rewrite in progress. |
+| The Ways of Money (`mon.json`, `mon01`..) | 1 | 30 | Narration script for mon01 written (PR 183), not voiced. No publish workflow yet. |
+| **Total** | **140** | **406** | |
+
+Behind flags right now: only `num-sums` (num02-05, OFF). Science's `sci-season1` is on. So 136 are visible to everyone.
+
+---
+
+## 4. What happened today (2026-12-19)
+
+- **Rules in the repo** (PR 204): `CLAUDE.md` + `docs/rules/` + the rules gate hook. Later PRs added: publish straight
+  to the site; new episodes always ElevenLabs; nobody in front of a screen (PR 211); Message toggle Whisker-only (PR 216).
+- **Science (sci)**: ElevenLabs framework (PR 190); all 10 episodes remade (cold open, cliffhanger, intro, big lists,
+  ElevenLabs voices) and published (PRs 194, 195, 197, 198, 202, 203, 205, 208); flag `sci-season1` turned on by Kunal.
+- **Whisker**: Science rules framework for Whisker (PR 200), S4E1 remade through v8 (PRs 201, 206, 209, 212, 215):
+  slower website copy, Reel copy for admin downloads, clear voices, smooth music, Message toggle + smooth ending.
+- **Computers (Blockpur)**: eps 1-5 live (PRs 191, 207, 213); screen-blocking fix re-rendered eps 1-3.
+- **Numbers**: num02-05 with sums and tap-to-answer on the site (PR 214), behind flag `num-sums`.
+- **Narration scripts** for every series (PRs 179-185), scripts only.
+- **Hindi pronunciation framework** (PRs 186-188): one lexicon, Hindi words guard on PRs, ear-check workflow.
+- **Site**: New-episode badge (PRs 177, 178, 192), feature flags (PR 176), Usage stats without admins (PR 196),
+  media audit tool (PR 210: all 146 copies matched after fixes), Kaalu & Tara tagline "myth busters" (PR 193).
+- **R2 cleanup**: 5 GB of leftovers deleted with Kunal's OK (now ~18 GB).
+
+---
+
+## 5. Open work
+
+| # | Item | State | Next step |
+|---|---|---|---|
+| 1 | **Whisker story-only ending + Message toggle for the other 47 episodes** (Whisker only) | In progress in another thread: PR 217 (`claude/whisker-ending-rollout-*`), eps 1-2 test batch rendering, then 45 in batches. No ElevenLabs credits. | Let it finish or, if it stops, pick up from PR 217's state. Each episode needs `storyEnd` in `episodes.json`, new `len`, HLS/Full text/m4a rebuilt, media audit. |
+| 2 | **Numbers series intro + cliffhanger rewrite** | In progress in another thread (branch `claude/project-thread-xvn5bw`, render branches `render/num-*`, `publish/num-*`). Plan: rewrite each script's cold open → cliffhanger, one 5.5 s intro with all main characters (Noor, Babloo, Dadi, Gilli, Shunya) + ElevenLabs jingle, show Kunal, then put it in every Numbers episode, re-render, publish. | Check that branch before starting. Kunal must pick the intro before episodes are re-rendered. |
+| 3 | **Computers eps 6-10** | Waiting on Kunal's go. Scripts `lines_cmp06..10.py` on branch `claude/project-thread-bxmao1` (6 decomposition, 7 abstraction, 8 sequencing, 9 hardware vs software, 10 online safety; ~27.5k chars, roughly 5k credits per 2 episodes). The Blockpur kit is still only on that branch (not merged). | Ask Kunal. If yes: voice via connector, render with `comp-blockpur.yml`, publish (media/ branch + `comp.json`). Consider merging the kit to `main`. |
+| 4 | **Flag `num-sums` is OFF** | num02-05 are live in R2 and `num.json` but only admins see them. | Kunal switches it on in Admin → Settings → Feature flags. Never switch it yourself. Remind him. |
+| 5 | **Narration scripts awaiting Kunal's review** | Scripts only, nothing voiced: Whisker (PR 182), Vedas (PR 184), Superstitions (PR 185), English (PR 180), Numbers num01 (PR 179), Money mon01 (PR 183), Science (PR 181, now used in the remakes). Each has review doc + 3-4 intro ideas. | Ask Kunal which to voice next. Voicing live episodes needs his OK (they keep their voices otherwise). |
+| 6 | **eng06 "Haaye" question** | Aunty's "Hai!" (eng06, line a3) is read as "है" because the lexicon maps "hai". Fix = change the story line to "Haaye!". eng06 is live; changing it means a re-voice/re-render. | Ask Kunal whether to fix it (new-episode-only rule means it stays unless he says). |
+| 7 | **Delete my account** (blocked since 12-17) | Built and live (PR 173, SQL 025 applied). Not tested end to end. | Kunal tests with a throwaway account (not the admin one). Then close. |
+| 8 | **Admin usage stats refresh** (blocked since 12-15) | The 3 test pilot invites were revoked by Kunal on 2026-12-19 with SQL 028. Probably done. | Confirm with Kunal that Pilot activity looks right, then close. |
+| 9 | **Instagram one-click publish** (blocked since 12-14) | Waiting for Kunal to sign in to Instagram/Facebook in the desktop app's browser pane. | Ask if he still wants it. |
+| 10 | **Science intro sign-off / sci01 "Kyun"** | Science intro is in every remade episode now; sci01 remade (says "Why"). | Nothing unless Kunal raises it. |
+| 11 | **Superstitions re-render** to say "Superstitions" not "Ways of Science"; `wos09`/`wos10` unpublished | Waiting on Kunal. | Ask when convenient. |
+| 12 | **Payments** (Razorpay/Stripe) | Not wired; account page says "Memberships open soon". Privacy/Terms must update when they go live. | Only when Kunal asks. |
+| 13 | **Leftover branches** to delete (the cloud proxy couldn't): `render/sci-season1`, `review/sci-season1`, `posters/sci-season1`, `publish/sci-season1`, `media/cmp02-cmp03`, `publish/whisker-ep37-audio`, old PR 23 `science-ep17-poster` (stale since 12-14). | Housekeeping. | Ask Kunal before deleting; never delete another live session's branch. |
+
+---
+
+## 6. How rendering and publishing work
+
+**Pipeline per episode** (`docs/rules/episodes.md` §7): read rules → write story + narration → make missing voice lines
+(ElevenLabs) → render on GitHub Actions → checks (scene check 0, caption guard, safe zones, audio check, length) →
+publish → phone copy to Kunal → JSON `len` (+ `added`, `flag` if new) → HLS + Full text rebuild → media audit.
+
+**Workflows** (`.github/workflows/`, all on `main`):
+
+| Series | Render | Publish |
+|---|---|---|
+| Whisker | `whisker-rules-render.yml` (push `render/whisker-<name>`, ids in `framework/rules-episodes.txt`; commits `review/<id>.mp4` back) | `whisker-rules-publish.yml` (push `publish/whisker-<name>`; old file to `orig/`, cuts `<id>.m4a`, Reel copy) |
+| Science, English, Numbers | `series-rerender.yml` (push `render/sci-*`, `render/eng-*`, `render/num-*` with ids in `episodes.txt`; uploads to R2 `rerender/`) | `sci-publish.yml`, `eng-publish.yml`, `num-publish.yml` (push `publish/<series>-*`) |
+| Superstitions | `superstitions-rerender.yml` (`render/superstitions-*`) | `superstitions-publish.yml` |
+| Computers | `comp-blockpur.yml` on the kit branch (renders ids in `episodes.txt`; `[skip ci]` skips) | new eps: `upload-media.yml` via a `media/` branch; remakes: `comp-publish.yml` (`publish/comp-*`) |
+| Vedas | Duet's own pipeline (`production/vedas/`) | — |
+| All | `hls.yml` (HLS 360p/540p/full; runs after every publish, or dispatch `only=<ids> force=true`), `fulltext.yml` (admin "Full text" copy), `media-audit.yml` (push `audit/<name>`; report committed back), `caption-guard.yml`, `hindi-guard.yml`, `rules-docs.yml`, `hindi-earcheck.yml`, `num-phone.yml` (phone copies) | |
+
+Gotchas: pushing the trigger file again cancels a running render (cancel-in-progress). A workflow needs to be on
+`main` to be dispatched. Cloud containers can't download Actions artifacts; workflows commit results back to the branch.
+
+**R2** (private bucket `waysofwise-media-apac`, ~18 GB, past the 10 GB free tier): `<series>/<id>.mp4`, `clean/`
+(no text), `text/` (Full text), `hls/`, `reel/` (≤2:59 admin copies), `orig/` (replaced originals; Whisker
+`orig/epNN.mp4` must stay), `hi/` (Whisker Hindi). Videos never go in git. Delete render leftovers once published,
+but ask Kunal before bulk deletes. GitHub Actions holds the R2 secrets.
+
+**Site serving**: `/api/video` checks sign-in, paywall and flags, then signs R2 links (180 s); `?hls=1` adds
+`/api/hls` (HMAC-signed playlists, pieces load straight from R2 via bucket CORS). Player `season.html` uses hls.js
+(Safari native), falls back to mp4. Offline viewing keeps the 360p level encrypted in the app.
+
+**Vercel**: only `main` deploys (no previews), 100 deploys a day; a rate-limited deploy goes live with the next one.
+Check the deploy status on the merge commit before saying something is live. The cloud proxy blocks waysofwise.com;
+the Vercel MCP can't see the site's team either, so the deploy status on GitHub + publish logs were used as proof.
+
+**ElevenLabs**: Creator plan (~121k credits/month), connector at half price until 2026-12-31. Use the connector's
+`creative_generate_speech` (model `eleven_v3`, stability 0.5, `generations_count` 1, one flow per batch), download from
+`fallback_download_url` (elevenlabs.io and its content host are blocked in the cloud), save to the series cache path
+(`production/sci/framework/eleven/mp3/`, `production/num/framework/eleven/mp3/`, Blockpur `voices/<id>/`). About
+0.5 credit per character, ~30-45 per line. Today's logged spend was roughly 25k+ credits (Science ~16k, Computers eps 4-5
+~5k plus earlier episodes, Numbers ~4.4k). Never retry a generation (charges again); the status view cuts prompts at ~200 characters, so
+match by prefix; check each mp3 for long silence. `python3 eleven_manifest.py <ids>` lists missing lines; renders stop
+if a line is missing rather than paying full price. Voice choices are in each kit's `voices.json`. Voice Design refuses
+child-voice prompts.
+
+**Supabase**: migrations `supabase/NNN_*.sql` (latest 028). Applying one changes production: get Kunal's OK. The cloud
+Supabase MCP can't see this project, and approval prompts time out when he's away. The route that works: Kunal pastes
+the SQL into the Supabase SQL editor (or a session drives the built-in browser pane on his PC, where he's signed in).
+Edits to `admin_usage`/`admin_planning` start from 028. Settings (SMTP, keys) live in the admin portal / Vault, never
+in Vercel env.
+
+---
+
+## 7. Branch and overlap rules
+
+- Work on your own branch; name render/publish branches uniquely (never reuse a branch name; never force-push).
+- Before pushing: `git fetch origin main`, check `gh api repos/luvchakra/waysofwise/pulls?state=open` and the last
+  day of commits for the files you touch, merge latest `main`.
+- Never touch another session's branch or PR. Active right now: PR 217 (Whisker ending rollout), branch
+  `claude/project-thread-xvn5bw` (Numbers intro), `claude/project-thread-bxmao1` (Computers kit).
+- If two pieces of work overlap, stop and tell Kunal; don't resolve it yourself.
+- PRs that only change the video framework can merge as soon as checks pass; that does not publish any video.
