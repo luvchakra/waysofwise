@@ -79,9 +79,9 @@ T_ = dict(set='table')
 
 # ================================================================ 1. cold open
 EP.shot('laddoos', lines=['n1', 'g1', 'a1', 'g2'], pre=0.8, post=0.5, music='morning', **K, sfx=[(at('g2', end=True), 'tada')],
-        cam=move((540, 1200, 1.0), (520, 1330, 1.15)),
-        actors=[dabba(eyes='happy', look=(-0.5, -0.3)),
-                aai(at=(860, 1872), arms=pick('a1', 'hips', 'down'), look=(-0.8, -0.2)),
+        cam=move((560, 1220, 1.0), (560, 1300, 1.06)),
+        actors=[dabba(at=(690, 1880), eyes='happy', look=(-0.5, -0.3)),
+                aai(at=(900, 1872), arms=pick('a1', 'hips', 'down'), look=(-0.8, -0.2)),
                 gappu(at=(480, 1885), hold='laddoo', arms=pick('g2', 'up', 'cheer'), expr='joy', look=(0.6, -0.4),
                       jump=bounce(0.25, 6, 0, 2.0)),
                 mili(at=(220, 1872), expr=pick('g2', 'curious', 'smug'), arms='hips', look=(0.6, -0.1))])
@@ -92,7 +92,7 @@ screen('alarm', ['d0'], mode='checks', music='none',
                                                                ('Laddoo for dinner', 'LOTS')], k=min(3, tl * 1.8)),
        sfx=[(0.1, 'blip'), (0.35, 'blip'), (0.6, 'blip'), (1.0, 'ding')])
 EP.shot('cliffhanger', lines=['g0'], pre=0.2, post=0.9, **K, sfx=[(at('g0', end=True), 'slide_down')],
-        cam=move((480, 1500, 1.3), (480, 1560, 1.6)),
+        cam=move((540, 1420, 1.1), (520, 1460, 1.25)),
         actors=[dabba(look=(-0.5, -0.3)), gappu(at=(480, 1885), hold='laddoo', expr='shock', arms='up', look=(0.6, -0.4)),
                 mili(at=(220, 1872), expr='curious', look=(0.6, -0.1))])
 series_intro()
@@ -118,8 +118,8 @@ screen('scan', ['d1', 'd2'], mode=pick('d1', 'eyes', 'checks', 3.0), music='play
                                                          ('Vitamins', 0), ('Roughage', 0)],
                                    k=max(0, (tl - T('d2', 0.3)) * 1.6)),
        sfx=[(at('d1'), 'ding'), (at('d1', 3.0), 'blip')])
-EP.shot('petrol', lines=['m2'], pre=0.2, post=0.3, **K, cam=move(KIDS, (400, 1440, 1.5)),
-        actors=[dabba(look=(-0.6, -0.1)), gappu(at=(560, 1885), hold='laddoo', expr='curious', look=(-0.6, -0.3), turn=-0.2),
+EP.shot('petrol', lines=['m2'], pre=0.2, post=0.3, **K, cam=move(KIDS, (420, 1460, 1.25)),
+        actors=[dabba(at=(770, 1880), look=(-0.6, -0.1)), gappu(at=(560, 1885), hold='laddoo', expr='curious', look=(-0.6, -0.3), turn=-0.2),
                 mili(arms='chin', expr='thinking', look=(0.5, -0.4))])
 
 # ---- the three teams, built on the counter
@@ -131,7 +131,7 @@ EP.shot('team2', lines=['c4', 'm3', 'a2'], pre=0.2, post=0.4, **T_, cam=fixed(*T
         props_back=[('thali', 540, 1200, 1.1, dict(items=('roti', 'rice', 'dal', 'dahi'),
                                                    k=lambda tl, d: 2 + smooth((tl - T('c4', 1.4)) / 1.0) * 2))],
         actors=[chipku_t(smile=0.6), mili_t(arms=pick('m3', 'down', 'point_r'), expr=pick('m3', 'curious', 'joy')),
-                aai(at=(980, 2090), scale=1.6, look=(-0.6, 0.2), expr=pick('a2', 'kind', 'smug'))])
+                aai(at=(770, 2270), scale=1.3, look=(-0.6, 0.2), expr=pick('a2', 'kind', 'smug'))])
 EP.shot('team3', lines=['c5', 'g5', 'c6'], pre=0.2, post=0.4, **T_, cam=fixed(*TABLE),
         sfx=[(at('g5', end=True), 'wahwah'), (at('c6', end=True), 'boing')],
         props_back=[('thali', 540, 1200, 1.1, dict(items=('roti', 'rice', 'dal', 'dahi', 'sabzi', 'guava'),
@@ -145,8 +145,8 @@ EP.shot('fat', lines=['g6', 'c7'], pre=0.2, post=0.4, **K, cam=move((560, 1200, 
         actors=[chipku(smile=0.6, brows=0.2), dabba(look=(-0.4, -0.6)),
                 gappu(at=(480, 1885), expr='curious', arms='chin', look=(0.4, -0.9)),
                 mili(at=(220, 1872), expr='curious', look=(0.6, -0.9))])
-EP.shot('build', lines=['n5', 'm4'], sfx=[(at('m4'), 'slide_up')], pre=0.2, post=0.2, **K, cam=move(KIDS, (420, 1420, 1.5)),
-        actors=[dabba(eyes='happy'), gappu(at=(560, 1885), expr='worried', look=(-0.6, -0.3), turn=-0.2),
+EP.shot('build', lines=['n5', 'm4'], sfx=[(at('m4'), 'slide_up')], pre=0.2, post=0.2, **K, cam=move(KIDS, (430, 1440, 1.25)),
+        actors=[dabba(at=(770, 1880), eyes='happy'), gappu(at=(560, 1885), expr='worried', look=(-0.6, -0.3), turn=-0.2),
                 mili(arms='up', expr='joy', look=(0.6, -0.3), jump=bounce(0.2, 6, 0, 1.2))])
 EP.shot('plate_done', lines=['n6'], pre=0.3, post=0.6, **T_, music='triumph', cam=move((540, 1080, 1.15), (540, 1060, 1.25)), sfx=[(0.3, 'pop'), (0.8, 'pop'), (1.3, 'pop'), (1.8, 'pop'), (2.3, 'pop')],
         props_back=[('thali', 540, 1200, 1.1, dict(items=TEAM, k=lambda tl, d: min(5, tl * 2.1)))])

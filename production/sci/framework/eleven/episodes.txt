@@ -9,3 +9,4 @@ sci02
 # re-run 04:11: boards, stings, music with silences
 # re-run 04:41: stronger cliffhanger
 # re-run 05:21: Hindi words in Devanagari
+# re-run 07:01: safe zones + props (autoframe)

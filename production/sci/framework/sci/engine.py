@@ -311,6 +311,8 @@ class Episode:
                 break
         if self.total > MAX_TOTAL:
             print(f'WARNING {self.id}: {self.total:.1f}s is over {MAX_TOTAL}s even with tight pauses')
+        from . import autoframe   # characters inside the safe zones (safe-zones.json key_content)
+        autoframe.autoframe(self)
         return self._done()
 
     def _timing(self):

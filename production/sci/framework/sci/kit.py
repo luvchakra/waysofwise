@@ -60,7 +60,7 @@ KIDS = (430, 1460, 1.4)
 DAB = (800, 1560, 1.9)
 K = dict(set='kitchen', bowl=False)
 # the counter close-up ('table'): Chipku sits on the wall by the tube light, kids stand at the sides
-CH_T = (880, 520)
+CH_T = (870, 900)   # low on the tiles, right of the plate: clear of the top bar and of the on-screen lists
 TABLE = (540, 1080, 1.22)   # the counter top sits a little below the middle
 
 
@@ -89,15 +89,16 @@ def chipku(at=CH, scale=0.62, **kw):
     return Actor('chipku', 'wall', at=at, scale=scale, **kw)
 
 
-# kids at the counter close-up: big, at the frame edges, feet below the picture
+# kids at the counter close-up: big, feet below the picture, but the whole of each kid inside the safe zone
+# (Kunal 2026-12-19: Instagram safe zones on every video; they used to be cut by the frame edges)
 def mili_t(arms='down', expr='curious', look=(0.6, -0.1), **kw):
     kw.setdefault('turn', 0.35)
-    return mili(arms, expr, look, at=kw.pop('at', (150, 2080)), scale=kw.pop('scale', 1.75), **kw)
+    return mili(arms, expr, look, at=kw.pop('at', (330, 2240)), scale=kw.pop('scale', 1.4), **kw)
 
 
 def gappu_t(arms='down', expr='curious', look=(-0.6, -0.1), **kw):
     kw.setdefault('turn', -0.35)
-    return gappu(arms, expr, look, at=kw.pop('at', (930, 2050)), scale=kw.pop('scale', 1.8), **kw)
+    return gappu(arms, expr, look, at=kw.pop('at', (740, 2050)), scale=kw.pop('scale', 1.45), **kw)
 
 
 def chipku_t(**kw):
