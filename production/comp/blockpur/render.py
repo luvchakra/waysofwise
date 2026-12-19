@@ -1189,7 +1189,7 @@ def real_pix(ep, s, who, t):
         return min(1.0, 0.45 + 0.55 * prog(ks, t)) if ks and t >= ks['t0'] else 0.0
     x = s['cast'][who][0]
     if who == 'mausa':
-        x -= 160   # he leapt for the key
+        x += 0 if s['set'] == 'scan' else (160 if x < 455 else -160)   # where his leap ended
     cross = sc['t0'] + (sc['t1'] - sc['t0']) * (W + 120 - x) / (W + 240)
     return min(1.0, max(0.0, (t - cross) / 0.9))
 
@@ -1218,13 +1218,14 @@ def real_place(ep, s, who, t):
             if p > 0:
                 x -= ease(min(p, 1)) * 800
                 a = 1.0 if p < 1 else 0.0
-        elif kind == 'leap':
+        elif kind == 'leap':     # towards the keyboard, under the middle of the screen
+            dx = 0 if s['set'] == 'scan' else (160 if x < 455 else -160)   # in the scan he hops on the spot
             p = (t - e['t0']) / 0.7
             if 0 < p < 1:
-                x -= p * 160
+                x += p * dx
                 y -= math.sin(p * math.pi) * 160
             elif p >= 1:
-                x -= 160
+                x += dx
     if who == 'chutki' and s['set'] == 'scan':
         cl = ep.ev(s, 'climb')
         if cl and t >= cl['t0']:
@@ -1246,6 +1247,7 @@ def draw_real_actor(ep, s, img, who, t, ev):
         e = ep.ev(s, 'r1')
         if e is None or t < e['t1'] - 0.4:
             im, (ax, ay) = R.lying(im, who)
+            x -= 145 if who == 'kabir' else 90     # lying down they are wide: keep inside the safe area, side by side
     px = real_pix(ep, s, who, t)
     if px > 0:
         im = R.pixelate(im, px)
@@ -1261,6 +1263,8 @@ def real_scene(ep, s, t, text):
     info = R.info('board' if name == 'board' else 'room')
     img = info['bg'].copy()
     ev = ep.event_at(s, t)
+    if info.get('screen') and name != 'pull':
+        rec('prop', 'screen', info['screen'])     # the PC screen: nobody may stand in front of it (Kunal, 2026-12-19)
     if ep.hook is not None:
         ep.hook.real_back(ep, s, t, img, info)
         for who in sorted(s['cast'], key=lambda w_: s['cast'][w_][1]):

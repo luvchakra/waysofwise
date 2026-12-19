@@ -21,13 +21,13 @@ TEAM = {'mausa': (1.6, 17.0, 3), 'chutki': (1.4, 4.0), 'kabir': (4.6, 5.0), 'oon
 SHOTS = [
     # ---------------------------------------------------------------- cold open, the real shop in a heatwave
     dict(set='shop', cue='shop', cam=(1.0, 1.05, 540, 1250),
-         cast={'kabir': (360, 1530, 1.0), 'chutki': (650, 1550, 1.0), 'mausa': (745, 1162, 0.78)},
+         cast={'kabir': (722, 1530, 1.0), 'chutki': (450, 1550, 1.0), 'mausa': (212, 1162, 0.78)},
          steps=[('beat', 'open', 0.8), ('say', 'n1'), ('say', 'c1'), ('beat', 'blip', 0.8), ('say', 'p1'), ('say', 'k1'),
                 ('say', 'p2'), ('say', 'c2'), ('say', 'm1')]),
     dict(set='board', cue=None, slot='top', cast={},
          steps=[('beat', 'pin', 0.9), ('say', 'k2')]),
     dict(set='pull', cue='mystery', cam=(1.0, 1.0, 540, 960),
-         cast={'chutki': (470, 1480, 1.0), 'mausa': (585, 1162, 0.78), 'kabir': (320, 1540, 1.0)},
+         cast={'chutki': (470, 1480, 1.0), 'mausa': (585, 1162, 0.78), 'kabir': (722, 1540, 1.0)},
          steps=[('beat', 'fall', 2.0)]),
     # ---------------------------------------------------------------- inside: the lemon tower (cliffhanger)
     dict(set='ghati', cue=None, cam=(1.0, 1.06, 540, 1250),
@@ -75,14 +75,14 @@ SHOTS = [
                 ('say', 'm8'), ('say', 'g2'), ('beat', 'home', 1.2)]),
     # ---------------------------------------------------------------- back in the shop
     dict(set='shop2', cue='home', cam=(1.0, 1.04, 540, 1300),
-         cast={'kabir': (390, 1640, 1.0), 'chutki': (650, 1660, 1.0), 'rafiq': (745, 1560, 0.95), 'mausa': (560, 1162, 0.78)},
+         cast={'rafiq': (205, 1600, 0.8), 'chutki': (480, 1690, 1.0), 'kabir': (722, 1640, 1.0), 'mausa': (455, 1162, 0.5)},
          enter={'rafiq': ('walkin_r', 0)},
          steps=[('say', 'n10'), ('say', 'r1'), ('say', 'c11'), ('say', 'r2'), ('say', 'k15'), ('say', 'p7'), ('say', 'c12'),
                 ('say', 'k16'), ('say', 'm9')]),
     dict(set='words', cue='quiz', cast={'pixel': (13.6, 4.0)},
          steps=[('say', 'p8'), ('say', 'p9'), ('say', 'p10'), ('say', 'p11'), ('say', 'p12'), ('beat', 'source', 3.2)]),
     dict(set='try', cue=None, cam=(1.0, 1.04, 540, 1300),
-         cast={'kabir': (330, 1560, 1.0), 'chutki': (740, 1570, 1.0), 'mausa': (745, 1162, 0.78)},
+         cast={'kabir': (722, 1560, 1.0), 'chutki': (450, 1570, 1.0), 'mausa': (212, 1162, 0.78)},
          steps=[('say', 'nt'), ('say', 'k17'), ('say', 'c13'), ('say', 'm10')]),
     dict(set='end', cue='home', cast={'mausa': (4.0, 7.0), 'pixel': (10.0, 6.0)},
          steps=[('say', 'nh'), ('say', 'm11'), ('beat', 'end', 3.0)]),
