@@ -116,6 +116,8 @@ def main():
             # the end of the shot that holds the last story line (its musical hold included)
             sh = next((x for x in ep.shots if after in x.line_ids), None)
             se = sh.start + sh.dur if sh else ep.L[after]['at'] + ep.L[after]['dur'] + 0.6
+        elif any(x.name == 'end' for x in ep.shots):   # the closing message starts with the 'end' shot
+            se = next(x for x in ep.shots if x.name == 'end').start
         with open(f'{out}/timing.json', 'w') as fh:
             json.dump({'id': ep.id, 'total': round(ep.total, 2), 'storyEnd': round(se, 2) if se else None}, fh)
         print('storyEnd', se)

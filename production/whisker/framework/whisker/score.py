@@ -341,7 +341,9 @@ class Mix:
         win = cs[np.minimum(np.arange(len(act)) + k // 2, len(act))] - cs[np.maximum(np.arange(len(act)) - k // 2, 0)]
         act = np.maximum(act, win > 0.01 * k)
         act = lp(lp(act.astype(float), 0.8), 0.8)
-        mix = self.vo + self.cues * (1 - CUE_DUCK * act) + self.mus * (1 - MUSIC_DUCK * act) + self.sfx * (1 - SFX_DUCK * act)
+        cues = getattr(self, 'cues', None)
+        cues = cues if cues is not None else np.zeros(self.N)
+        mix = self.vo + cues * (1 - CUE_DUCK * act) + self.mus * (1 - MUSIC_DUCK * act) + self.sfx * (1 - SFX_DUCK * act)
         t = np.arange(self.N) / SR
         mix *= np.clip((self.total - t) / 2.0, 0, 1) * np.clip(t / 0.5, 0, 1)
         loud = np.percentile(np.abs(mix), 99.99) + 1e-9
@@ -424,6 +426,23 @@ def build_audio(ep, path):
                 last_cue = (a, m.cue(f, a, ep.total if rules else b))
             else:
                 m.mood(name, a, b)
+    # the story-only ending for episodes without the series rules (Kunal 2026-12-19): over the musical hold before the
+    # 'end' shot a recorded cue swells (SWELL_GAIN) while the synthesised bed steps aside; the bed returns for the message.
+    end = next((x for x in ep.shots if x.name == 'end'), None)
+    if not rules and getattr(ep, 'clean', False) and getattr(ep, 'story_hold', 0) and end is not None:
+        from .rules import cue_file
+        f = cue_file('home')
+        if f:
+            m.cues = np.zeros(m.N)
+            t0 = max(end.start - ep.story_hold - 1.0, 0)
+            m.cue_swell(f, t0)
+            env = np.ones(m.N)
+            i0, i1, i2 = int(t0 * SR), int((t0 + 1.5) * SR), int(end.start * SR)
+            env[i0:i1] = np.linspace(1, 0, i1 - i0); env[i1:i2] = 0
+            i3 = min(i2 + int(1.5 * SR), m.N); env[i2:i3] = np.linspace(0, 1, i3 - i2)
+            m.mus *= env
+            i4 = min(i2 + int(1.0 * SR), m.N)   # the swell gives way to the message
+            m.cues[i2:i4] *= np.linspace(1, 0, i4 - i2); m.cues[i4:] = 0
     # rain mask
     mask = np.zeros(m.N)
     for s in ep.shots:
@@ -448,7 +467,7 @@ def build_audio(ep, path):
         if 'at' not in l:   # a line whose shot this cut leaves out (the Reel copy)
             continue
         m.voice(l['at'], l['path'], VOICES[CAST[l['spk']]['voice']].get('gain_db', 0))
-    if rules:
+    if rules or getattr(ep, 'clean', False):
         m.master_clean(path)
     else:
         m.master(path)

@@ -19,6 +19,7 @@ FPS = 24
 EXTRA_PRE, EXTRA_GAP, EXTRA_POST = 0.3, 0.45, 0.5
 END_HOLD = 13.0   # minimum length of the final lesson card, so it can be read fully
 TITLE_HOLD = 4.5  # seconds the opening title (and subtitle) stay fully visible; set Episode(title_hold=...) to override
+STORY_HOLD = 3.5   # seconds of music, no speech, after the last story shot (the story-only ending)
 MAX_TOTAL = 178.5   # Instagram reels must stay under 3:00; build() tightens pauses until the reel fits
 SEASON_LEN = 12     # episodes per season (Kunal, 2026-12-11); the last episode of a season gets a closing card
 SEASON_HOLD = 7.0
@@ -205,7 +206,8 @@ class Shot:
 
 class Episode:
     def __init__(self, id, title, subtitle='a Whisker & Tiger story', nugget='', nugget_sub='', source='',
-                 tod='dusk', rain=True, seed=1, sub='top', title_hold=None, quotes=(), rules=False):
+                 tod='dusk', rain=True, seed=1, sub='top', title_hold=None, quotes=(), rules=False,
+                 story_hold=STORY_HOLD, clean=True):
         self.id, self.title, self.subtitle, self.nugget, self.nugget_sub, self.source = id, title, subtitle, nugget, nugget_sub, source
         self.tod, self.rain, self.seed, self.sub = tod, rain, seed, sub   # sub: 'top' or 'bottom' captions
         self.title_hold = TITLE_HOLD if title_hold is None else title_hold
@@ -214,6 +216,15 @@ class Episode:
             from .quotes import QUOTES
             quotes = QUOTES.get(id, ())
         self.quotes = [tuple(q) for q in quotes]
+        # Story end (Kunal 2026-12-19): the story ends where the closing message ('end' shot: moral card + wise line)
+        # begins. The shot before it holds story_hold seconds longer with no speech, so the music carries a smooth
+        # ending; the player's Message toggle (off by default) stops there. ep37-style stories set story_end_after.
+        self.story_hold = story_hold
+        # clean: the clean voice + mix chain (voices.CLEAR, score master_clean) for every re-render; Kunal 2026-12-19
+        # "clean up the sound properly", "the voice is not clear". clean=False keeps the old chain.
+        self.clean = clean
+        if clean:
+            voices.CLEAR = True
         self.season_end = None   # set automatically for the last episode of a season (see build)
         self.pad = 1.0           # pause scale; build() lowers it if the reel would run past MAX_TOTAL
         self.L = {}
@@ -300,6 +311,10 @@ class Episode:
             s.dur = s.fixed_dur if s.fixed_dur else t + (s.post + (EXTRA_POST if s.line_ids else 0)) * (k if s.name != 'end' else 1)
             if s.name == 'end':
                 s.dur = max(s.dur, (END_HOLD_SRC if self.quotes else END_HOLD) * (1 if k >= 0.55 else 0.85))
+            i = self.shots.index(s)
+            if (self.story_hold and not getattr(self, 'story_end_after', None) and i + 1 < len(self.shots)
+                    and self.shots[i + 1].name == 'end' and not s.fixed_dur):
+                s.dur += self.story_hold   # the musical hold that closes the story
             if s.name in ('source', 'season') and hasattr(s, 'end_cam'):
                 prev = self.shots[self.shots.index(s) - 1]
                 s.cam = fixed(*prev.cam.at(prev.dur, prev.dur))

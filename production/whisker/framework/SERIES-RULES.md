@@ -45,3 +45,11 @@ Episodes opt in with `Episode(..., rules=True)` (first: ep37, season 4 episode 1
   the episode list as `"storyEnd"`: the player's Message toggle (off by default) stops the video there.
 - `storyEnd` is the end of the shot holding that line. Give that shot ~4 s of `post` (no speech) so the music swells on
   the character and the player's 2.5 s fade lands on music, not on a cut-off word (the Reel copy keeps a short hold).
+
+## Story-only ending for every Whisker episode (Kunal 2026-12-19: "this needs to be done for all episodes")
+- Every episode (rules or not) ends its story where the 'end' shot (moral card + wise line) begins, unless it sets
+  `EP.story_end_after`. The shot before 'end' holds `STORY_HOLD` (3.5 s) longer with no speech; a recorded cue ('home')
+  swells there while the synthesised bed steps aside, and the bed returns for the message.
+- Every re-render uses the clean chain (`Episode(clean=True)` default: voices.CLEAR + master_clean).
+- Roll out with "Whisker ending rollout": list ids in `ending-episodes.txt`, push `rollout/whisker-<name>`; each episode
+  renders and publishes straight to R2, and `review/<id>.json` (storyEnd, total) comes back for `episodes.json`.
