@@ -39,10 +39,14 @@ CUE_RMS = 0.055     # cue level before ducking (speech is VO_RMS)
 CUE_DUCK = 0.6      # recorded music falls to 40% under speech
 
 
+# older story mood names -> the recorded cue that fits them
+CUE_ALIAS = {'sad': 'calm', 'finale': 'home'}
+
+
 def cue_file(name):
     if os.environ.get('SCI_MUSIC') != 'files':
         return None
-    f = os.path.join(MUSIC_DIR, name + '.mp3')
+    f = os.path.join(MUSIC_DIR, CUE_ALIAS.get(name, name) + '.mp3')
     return f if os.path.exists(f) else None
 
 

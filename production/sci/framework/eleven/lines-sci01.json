@@ -1,0 +1,482 @@
+[
+ {
+  "episode": "sci01",
+  "line": "n1",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[warmly] Shall I tell you a story? All week, मिली had been building something secret.",
+  "file": "production/sci/framework/eleven/mp3/narrator_90ec9917d94c4cb1.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "n2",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[curious] High up on the wall, behind the tube light, somebody had heard every word.",
+  "file": "production/sci/framework/eleven/mp3/narrator_6f6cf6250e810a20.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "n3",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[warmly] So the great test began. Seven signs of life, and one cardboard robot.",
+  "file": "production/sci/framework/eleven/mp3/narrator_6bef8639552fc637.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "n8",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[warmly] That night, while everyone slept, something wonderful happened.",
+  "file": "production/sci/framework/eleven/mp3/narrator_76ea681ec03848f7.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "n9",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[warmly] Have you ever felt a little different from everyone else? डब्बा did, just then.",
+  "file": "production/sci/framework/eleven/mp3/narrator_3a3b70011ec8eec5.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "n10",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[warmly] Here is a little secret. Being loved doesn't depend on what you're made of. डब्बा is loved. And so are you.",
+  "file": "production/sci/framework/eleven/mp3/narrator_51a07465ae1a276f.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "n11",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[happy] Now it's your turn, little scientist!",
+  "file": "production/sci/framework/eleven/mp3/narrator_df48510a043985c6.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "c0",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[smugly] A talking box with a लड्डू on its face. Is it alive? [curious] Hmm... time I came down from this wall.",
+  "file": "production/sci/framework/eleven/mp3/chipku_c830333d5403346a.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "m1",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[excited] Done! गप्पू, meet डब्बा. The first robot of गुलमोहर Society!",
+  "file": "production/sci/framework/eleven/mp3/mili_8bfdf9cbf08b7dd8.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "d1",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Hello. I am डब्बा. Ding. Fact loaded: I am made of one delivery box, one tiffin, and four toy-car wheels.",
+  "file": "production/sci/framework/eleven/mp3/dabba_d5e53b276272a400.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "g1",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[surprised] He talks! दीदी, he TALKS! [curious] Is he alive?",
+  "file": "production/sci/framework/eleven/mp3/gappu_e7ce0f0177d3a3d0.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "m2",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[curious] Hmm... is he?",
+  "file": "production/sci/framework/eleven/mp3/mili_94dab6d08b77f04b.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "g2",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[confidently] He must be hungry. डब्बा, eat!",
+  "file": "production/sci/framework/eleven/mp3/gappu_78331c5ecbed87a6.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "d2",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "[shocked] ERROR. लड्डू on face. Cannot see.",
+  "file": "production/sci/framework/eleven/mp3/dabba_537f8a8273d5ac54.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "a1",
+  "role": "aai",
+  "voice_id": "mQJ1qmU7GLkqK1RNbM4L",
+  "text": "[warmly] गप्पू! Not on the phone!",
+  "file": "production/sci/framework/eleven/mp3/aai_44893a714c564fae.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "m3",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[curious] Question number one. How do we know if something is alive? [curious] Why is a cat alive, but a car is not?",
+  "file": "production/sci/framework/eleven/mp3/mili_5a56a1f3306455c9.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "c1",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[happy] अरे! Somebody said \"alive\"? That's my favourite topic. Because I am VERY alive.",
+  "file": "production/sci/framework/eleven/mp3/chipku_b3fb5c56399c2d84.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "g3",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[nervous] दीदी, the छिपकली is talking!",
+  "file": "production/sci/framework/eleven/mp3/gappu_d516bdde1031f5dd.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "c2",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[sarcastic] Excuse me. चिपकू. I've lived behind that tube light for three years. [confidently] Very old, for a lizard. So show some respect.",
+  "file": "production/sci/framework/eleven/mp3/chipku_51226a7755982149.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "m4",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[happy] चिपकू! Can you help us? Is डब्बा alive?",
+  "file": "production/sci/framework/eleven/mp3/mili_518dc76d9bdeedba.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "c3",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] Scientists don't guess. They check. चलो, wall's-eye view!",
+  "file": "production/sci/framework/eleven/mp3/chipku_c8b0f530b4286874.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "d3",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Fact loaded. Living things show seven signs. Let us test.",
+  "file": "production/sci/framework/eleven/mp3/dabba_9f494b96d8e4a0ae.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "c4",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "Sign one. Living things move. [happy] Watch.",
+  "file": "production/sci/framework/eleven/mp3/chipku_0e6daf56037bab79.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "g4",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[excited] डब्बा moves too!",
+  "file": "production/sci/framework/eleven/mp3/gappu_7c5e5bc2106d58c2.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "d4",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Movement: yes. Direction: questionable.",
+  "file": "production/sci/framework/eleven/mp3/dabba_bf5bb8e557a298e0.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "m5",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[curious] But a car moves too. And a car isn't alive. So moving alone isn't enough.",
+  "file": "production/sci/framework/eleven/mp3/mili_d21eddd53c624436.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "c5",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] Exactly. Sign two. Living things need food for energy. I eat mosquitoes. [happy] Crunchy.",
+  "file": "production/sci/framework/eleven/mp3/chipku_cbc41be715d41624.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "g5",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[disgusted] छी!",
+  "file": "production/sci/framework/eleven/mp3/gappu_cc45ae261ec0c862.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "d5",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "I need a battery. Is that food?",
+  "file": "production/sci/framework/eleven/mp3/dabba_8d97b0b362eb51f4.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "m6",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[thoughtful] Sort of... it gives you energy. But your body doesn't use it to grow or repair itself. Half a point.",
+  "file": "production/sci/framework/eleven/mp3/mili_86d8ab595a9c2a5d.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "c6",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "Sign three. Living things breathe. In goes the air, out goes the used air.",
+  "file": "production/sci/framework/eleven/mp3/chipku_204e76220cb0e111.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "d6",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "[disappointed] I do not breathe. I do not have a nose. I have a tiffin.",
+  "file": "production/sci/framework/eleven/mp3/dabba_08ed3418af83925a.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "c7",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "Sign four. Living things grow. [proudly] When I hatched, I was this big. Now look at me.",
+  "file": "production/sci/framework/eleven/mp3/chipku_120e429e3dcd563c.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "g6",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[confidently] I grew too! आई says I grow out of my चप्पल every दिवाली.",
+  "file": "production/sci/framework/eleven/mp3/gappu_c05038da2ebb1572.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "d7",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "I have not grown. Still one box.",
+  "file": "production/sci/framework/eleven/mp3/dabba_48e06cca86467a22.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "c8a",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "Sign five. Living things sense and respond.",
+  "file": "production/sci/framework/eleven/mp3/chipku_1a34e1c4a016b83d.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "c8b",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "See? Light changes, I change.",
+  "file": "production/sci/framework/eleven/mp3/chipku_18d5739ff491adbf.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "m7",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[curious] डब्बा, what happens if I clap?",
+  "file": "production/sci/framework/eleven/mp3/mili_546b0c00758bd88a.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "d8",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "...I heard nothing. My microphone is a bottle cap.",
+  "file": "production/sci/framework/eleven/mp3/dabba_53990b680d623c0a.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "c9",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "Sign six. Living things get rid of waste.",
+  "file": "production/sci/framework/eleven/mp3/chipku_6502bdbd39f6e8f6.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "g7",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[curious] What's waste?",
+  "file": "production/sci/framework/eleven/mp3/gappu_2231ecb5dcb58367.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "c10",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[sarcastic] Look behind the fridge. That's my waste. I'm not proud.",
+  "file": "production/sci/framework/eleven/mp3/chipku_067c2188aeb14fec.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "g8",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[shocked] छी छी छी!",
+  "file": "production/sci/framework/eleven/mp3/gappu_3fd161b171d16554.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "c11",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] And sign seven. Living things make young ones. Gecko eggs. Kittens. Babies. Even mango trees make seeds that become more mango trees.",
+  "file": "production/sci/framework/eleven/mp3/chipku_941b521889109afd.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "d9",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "[worried] I have never made a small डब्बा. Life-o-meter score: one and a half out of seven.",
+  "file": "production/sci/framework/eleven/mp3/dabba_4e13b2e7c41bae74.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "g9",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[confidently] Then these are not alive. They don't move, eat, breathe... zero!",
+  "file": "production/sci/framework/eleven/mp3/gappu_41611508031391c4.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "c12",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[smugly] Are you sure? Put them in water tonight and look tomorrow.",
+  "file": "production/sci/framework/eleven/mp3/chipku_34c444caddfdb70f.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "g10",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[shocked] They grew tails!",
+  "file": "production/sci/framework/eleven/mp3/gappu_5b280f54bc5af2ca.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "m8",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[happy] They're sprouting! So the seeds were alive all along. Just... sleeping.",
+  "file": "production/sci/framework/eleven/mp3/mili_6cb48ab431983b21.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "d10",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Fact loaded. A dry seed is alive, but resting. Water wakes it up.",
+  "file": "production/sci/framework/eleven/mp3/dabba_53f349e09a7139fa.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "g11",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[curious] Can we eat them?",
+  "file": "production/sci/framework/eleven/mp3/gappu_320945685ec682c8.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "c13",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[sarcastic] He just found out they're alive, and his first question is \"can we eat them?\" [warmly] Actually, yes. Sprouted चना is very good for you.",
+  "file": "production/sci/framework/eleven/mp3/chipku_ca2df1486615c5cd.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "d11",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "[disappointed] So I am... non-living.",
+  "file": "production/sci/framework/eleven/mp3/dabba_a49c03745c5d4015.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "m9",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[warmly] You're non-living, डब्बा. But you're ours.",
+  "file": "production/sci/framework/eleven/mp3/mili_dbdafc30cfdd6e11.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "d12",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "[happy] Fact loaded. I am non-living. And very loved.",
+  "file": "production/sci/framework/eleven/mp3/dabba_3ad093813cda33ab.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "d13",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Wonder Words! Living: shows the signs of life. Non-living: doesn't. Respond: to change what you do when something around you changes.",
+  "file": "production/sci/framework/eleven/mp3/dabba_9470dba9a21b5089.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "m10",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[excited] Soak a few चना or मूँग in water overnight, and put them on a wet cloth. Check them every morning. Draw what you see in your own Why Diary!",
+  "file": "production/sci/framework/eleven/mp3/mili_fa6271d74c5d8132.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "a2",
+  "role": "aai",
+  "voice_id": "mQJ1qmU7GLkqK1RNbM4L",
+  "text": "[warmly] And then we'll eat them. With a little lemon.",
+  "file": "production/sci/framework/eleven/mp3/aai_257dbcce3cbc1981.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "g12",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[happy] YES!",
+  "file": "production/sci/framework/eleven/mp3/gappu_5ca8ffa7ccb815df.mp3"
+ },
+ {
+  "episode": "sci01",
+  "line": "c14",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] Alive isn't one thing. It's a whole checklist. [warmly] Stay curious. This was The Ways of Science.",
+  "file": "production/sci/framework/eleven/mp3/chipku_d4b01c3fce9c8fd6.mp3"
+ }
+]
