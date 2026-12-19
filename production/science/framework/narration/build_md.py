@@ -46,8 +46,13 @@ def episode_md(eid):
         lead = ''
         if nxt and nxt[0] in lines:
             who, t = lines[nxt[0]]
-            t = clean(t); t = t if len(t) < 70 else t[:67].rsplit(' ', 1)[0] + '…'
-            lead = f" *(then {WHO.get(who.split('_')[0], who)}: “{t}”)*"
+            t = clean(t)
+            if shot == 'end' and t.startswith("Kaalu's Rule"):
+                lead = " *(then Kaalu's Rule)*"
+            else:
+                t = re.match(r'.+?[.!?](?=\s|$)', t + ' ').group(0) if re.search(r'[.!?]', t) else t
+                t = t if len(t) < 60 else t[:57].rsplit(' ', 1)[0] + '…'
+                lead = f" *(then {WHO.get(who.split('_')[0], who)}: “{t}”)*"
         out.append(f"{i}. **{shot}** · _{mood(text)}_ · {clean(text)}{lead}")
     return '\n'.join(out)
 
