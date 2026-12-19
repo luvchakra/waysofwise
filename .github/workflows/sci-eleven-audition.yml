@@ -6,11 +6,14 @@ on:
     branches: ['claude/project-thread-evl4fs', 'trial/eleven-**']
     paths: ['production/sci/framework/eleven/audition-request.json']
 permissions: {contents: write}
-concurrency: {group: sci-eleven-audition-${{ github.ref }}, cancel-in-progress: false}
+concurrency:
+  group: sci-eleven-audition-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   audition:
     runs-on: ubuntu-latest
-    env: {ELEVENLABS_API_KEY: '${{ secrets.ELEVENLABS_API_KEY }}'}
+    env:
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - run: python3 production/sci/framework/eleven_audition.py
