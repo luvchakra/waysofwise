@@ -674,3 +674,8 @@ def cue_events(ep):
         if n == 'end':
             out.append((ev['end']['t0'], 'sparkle'))
     return out
+
+
+def poster_t(ep):
+    s = next(s for s in ep.shots if s['set'] == 'ghati' and first(s) == 'n9')
+    return ep.ev(s, 'run')['t1'] + 1.2

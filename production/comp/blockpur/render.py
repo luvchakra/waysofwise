@@ -1710,8 +1710,11 @@ def video(ep_id, jobs=4):
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f'{out}/{ep.id}.mp4', '-vf', 'scale=540:960', '-c:v', 'libx264',
                     '-preset', 'medium', '-crf', '27', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart',
                     f'{out}/{ep.id}_phone.mp4'], check=True)
-    s = next(s for s in ep.shots if s['set'] == 'field')
-    pt = ep.ev(s, 'p1')['t0'] + 0.6
+    if ep.hook is not None and hasattr(ep.hook, 'poster_t'):
+        pt = ep.hook.poster_t(ep)
+    else:
+        s = next(s for s in ep.shots if s['set'] == 'field')
+        pt = ep.ev(s, 'p1')['t0'] + 0.6
     frame(ep, int(pt * FPS))[1].resize((540, 960), Image.LANCZOS).save(f'{out}/{ep.id}_poster.jpg', quality=86)
     sheet(ep_id, ep)
     for f in os.listdir(tmp):
