@@ -27,9 +27,10 @@ Kunal, 2026-12-14 (via Claude Duet, which works on Vedas Season 3 on its own bra
   The repo's Claude hook (`.claude/hooks/rules_gate.py`) blocks render/publish commands and production edits until
   that is done in the session.
 - **Render on GitHub Actions where possible**, not in the cloud container (2026-12-18).
-- **Review first, publish after.** Share a review copy (plus a ~540 px, ~13 MB phone copy: Kunal reviews on an
-  Android phone that can't preview 60 MB files). Publish only after Kunal OKs it. Science re-renders of existing
-  episodes may go straight to the site (2026-12-19 08:42: "you can directly upload in website").
+- **Publish straight to the website, unless Kunal says otherwise** (2026-12-19 10:11: "from now on directly upload
+  to website unless i say otherwise"; earlier the same day for Science re-renders). No review step before publishing:
+  render, run the checks, publish, then share a ~540 px, ~13 MB phone copy (Kunal watches on an Android phone that
+  can't preview 60 MB files). Hold a video back only when Kunal asks for a review first.
 - Keep the old file when replacing a live video (R2 `orig/...`).
 - **Minimise ElevenLabs credits**: cache every line, never re-generate a line that exists, one take
   (`generations_count 1`), never retry a generation call (it charges again).

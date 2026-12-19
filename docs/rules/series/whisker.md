@@ -23,5 +23,6 @@ Hindi audio for Season 1 (ep01-12) lives at R2 `hi/`.
 ## Render and publish
 - Render: push branch `render/whisker-<name>` → workflow "Whisker series-rules render" renders ids in
   `framework/rules-episodes.txt` and commits `review/<id>.mp4` back.
-- Publish (after Kunal's OK): push `publish/whisker-*` → `whisker-rules-publish.yml` (comes with PR 201) (old file kept at `orig/`,
-  `text/` and Reel copies made). Update `episodes.json` `len`.
+- Publish straight after the render (no review step unless Kunal asks): push `publish/whisker-*` carrying the
+  review files (a commit without `[skip ci]` on top) → `whisker-rules-publish.yml` (old file kept at `orig/`, `text/`
+  and Reel copies made). Update `episodes.json` `len`.

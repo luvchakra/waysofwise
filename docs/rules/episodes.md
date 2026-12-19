@@ -57,8 +57,9 @@ unless Kunal asks for that episode.
 ## 7. Rendering and publishing
 1. Read these rules + the series file. 2. Write/adjust the story and narration. 3. Make missing voice lines (credits!).
 4. Render on GitHub Actions (series file names the workflow). 5. Check: scene check 0, caption guard, safe zones,
-audio clean, length. 6. Share review + phone copy with Kunal. 7. **Publish only after his OK** (Science re-renders of
-existing episodes may go straight up). Keep the old file at R2 `orig/`. 8. New episode: series JSON entry with
+audio clean, length. 6. **Publish straight to the website** (Kunal, 2026-12-19: "from now on directly upload to website
+unless i say otherwise"); hold back only if he asks for a review first. 7. Share the phone copy with Kunal so he can
+watch it. Keep the old file at R2 `orig/`. 8. New episode: series JSON entry with
 `"added"` and, until Kunal switches it on, `"flag"`. 9. After replacing any mp4, the HLS and Full text copies must
 rebuild (their workflows run after every publish workflow; dispatch with `only=<ids> force=true` if not).
 10. Every fix to one episode goes into the series framework so future episodes get it.
