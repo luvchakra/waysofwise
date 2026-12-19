@@ -330,6 +330,34 @@
    "hi": "चलते",
    "say": "CHUL-tay"
   },
+  "blockpur": {
+   "hi": "ब्लॉकपुर",
+   "say": "BLOCK-pur: pur as in \"put\", soft p"
+  },
+  "sandook": {
+   "hi": "संदूक",
+   "say": "sun-DOOK: long oo",
+   "edge": "sundook"
+  },
+  "chai": {
+   "hi": "चाय",
+   "say": "chaay: long aa",
+   "edge": "chaay"
+  },
+  "bazaar": {
+   "hi": "बाज़ार",
+   "say": "baa-ZAAR: both long aa"
+  },
+  "gadbad": {
+   "hi": "गड़बड़",
+   "say": "GUD-bud: flapped d",
+   "edge": "Gudbud"
+  },
+  "gadbads": {
+   "hi": "गड़बड़",
+   "say": "GUD-buds",
+   "edge": "Gudbuds"
+  },
   "_numbers": "The Ways of Numbers (Ek Number Kirana Store)",
   "shunya": {
    "hi": "शून्य",

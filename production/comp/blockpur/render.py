@@ -116,6 +116,8 @@ class Ep:
                     if os.path.exists(f):
                         a = read_audio(f, 'asetrate=44100*1.32,aresample=44100,atempo=0.758' if who == 'gadbad' else None)
                         a = trim(a)
+                        rms = float(np.sqrt(np.mean(a ** 2))) + 1e-9
+                        a = np.clip(a * min(4.0, (0.12 if who == 'narrator' else 0.1) / rms), -1, 1)
                         self.audio[lid] = a
                         self.silent = False
                         dur = len(a) / SR
@@ -1488,27 +1490,27 @@ def soundtrack(ep, path):
         p = int(tm * SR)
         if 0 <= p < n:
             fx[p:p + len(c)] += c[:n - p]
-    # music: consecutive shots with the same cue share one looped run; 1 s cross-fade between runs
-    runs = []
-    for s in ep.shots:
-        if runs and runs[-1][0] == s['cue']:
-            runs[-1][2] = s['t1']
-        else:
-            runs.append([s['cue'], s['t0'], s['t1']])
-    XF = 1.0
-    for cue, t0, t1 in runs:
-        if not cue:
+    # music (Kunal 2026-12-19: too loud, non-stop): a cue plays ONCE when its shot starts, quietly, then
+    # fades out; the next cue (or the cue running out) leaves silence. Shots with cue=None add nothing.
+    MUS_GAIN, XF = 0.22, 1.5
+    trig = [(s['t0'], s['cue']) for s in ep.shots if s['cue']]
+    for k, (t0, cue) in enumerate(trig):
+        nxt = trig[k + 1][0] if k + 1 < len(trig) else ep.total
+        c = cue_audio(cue)
+        a0 = int(t0 * SR)
+        ln = min(len(c), int((nxt - t0) * SR), n - a0)
+        if ln <= 0:
             continue
-        a0, a1 = int(t0 * SR), int(min(ep.total, t1 + XF) * SR)
-        seg = looped(cue_audio(cue), a1 - a0)
-        fi = int(min(XF, (t1 - t0) / 2) * SR)
+        seg = c[:ln].copy()
+        fi = min(int(0.6 * SR), ln // 2)
         seg[:fi] *= np.linspace(0, 1, fi)
-        seg[-int(XF * SR):] *= np.linspace(1, 0, int(XF * SR))
-        mus[a0:a1] += seg[:n - a0]
+        fo = min(int(XF * 2 * SR), ln // 2)
+        seg[-fo:] *= np.linspace(1, 0, fo)
+        mus[a0:a0 + ln] += seg * MUS_GAIN
     env = np.convolve(np.abs(voice), np.ones(SR // 10) / (SR // 10), mode='same')
-    duck = 1 - 0.6 * np.clip(env / 0.02, 0, 1)
-    duck = np.convolve(duck, np.ones(SR // 5) / (SR // 5), mode='same').astype(np.float32)
-    mix = voice * 1.0 + fx * 0.7 + mus * duck
+    duck = 1 - 0.75 * np.clip(env / 0.02, 0, 1)
+    duck = np.convolve(duck, np.ones(SR // 4) / (SR // 4), mode='same').astype(np.float32)
+    mix = voice * 1.0 + fx * 0.6 + mus * duck
     # the intro jingle, full level, not ducked
     for s in ep.shots:
         if s['set'] == 'intro':

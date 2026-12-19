@@ -97,6 +97,15 @@ LINES = [
     ('c15', 'chutki', "[giggles] And nobody asks for gulab jamun."),
     ('c16', 'chutki', "[whispers] Okay, ONE time."),
     # ---- sign-off
+    ('nb', 'narrator', "[warmly] Chutki didn't know it yet, but her one curious command had sent them somewhere very special. Inside the computer itself."),
+    ('ng', 'narrator', "[curious] First stop, the Input Gate. Every key Chutki had ever pressed had come in through here."),
+    ('nf', 'narrator', "[warmly] Next, the Processor Forge. The busy heart of the computer, where Jeebo worked all day long."),
+    ('nw', 'narrator', "[playfully] Then the Output Window, where answers came out for everyone to see."),
+    ('nv', 'narrator', "[softly] And last, the Sandook Vault, where the computer keeps everything it must remember."),
+    ('nq', 'narrator', "[thoughtful] In, work, out, keep. Four places. But Chutki still had her big question. Was the computer clever?"),
+    ('nr', 'narrator', "[mysteriously] And so, with one little bug still giggling somewhere in Blockpur, our friends held hands... and logged out."),
+    ('ns', 'narrator', "[warmly] Back in the real shop, everything was round again. Noses, fingers, everything. But Kabir and Chutki saw the world a little differently now."),
+    ('nt', 'narrator', "[warmly] And now, here's a game for you to try at home."),
     ('nh', 'narrator', "[softly] You know, Chutki thought the computer was cleverer than her. But it only did what it was told, very, very fast. The thinking, the wondering, the 'what if'? That part was Chutki. And that part is you."),
     ('m18', 'mausa', "[warmly] A computer is super fast, not super smart. Think step by step. This was The Ways of Computers."),
 ]
