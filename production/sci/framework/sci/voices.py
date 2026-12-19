@@ -396,8 +396,8 @@ def synth(text, vkey, out_path=None):
 
 
 # ElevenLabs trial (sci/eleven.py, only when SCI_TTS=eleven): the whole line in one take, the moods as v3 audio
-# tags. Only a highpass and the shared LEVEL chain are added; Dabba keeps his robot tremolo.
-ELEVEN_EQ = {'dabba': 'highpass=f=120,tremolo=f=62:d=0.18,equalizer=f=2400:t=q:w=1:g=2'}
+# tags. Only a highpass and the shared LEVEL chain are added.
+ELEVEN_EQ = {}   # Dabba's computer voice (Kunal picked dabba-b-3, 2026-12-19) is used as heard, no extra robot buzz
 
 
 def _synth_eleven(text, vkey, v):
