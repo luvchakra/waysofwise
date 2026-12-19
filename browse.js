@@ -46,7 +46,7 @@
     const pct = x && !x.c && x.d && x.p > 5 ? Math.min(100, x.p / x.d * 100) : 0;
     const ext = /^https:/.test(href) ? ' target="_blank" rel="noopener"' : '';
     return `<a class="ep" href="${esc(href)}"${ext}><span class="th"><img src="${esc(e.poster)}" alt="" loading="${opt.eager ? 'eager' : 'lazy'}" decoding="async">`
-      + (x && x.c ? '<em class="seen">Watched</em>' : C.isNew && C.isNew(e) ? '<em class="new">New episode</em>' : '') + (e.len ? `<em>${esc(e.len)}</em>` : '')
+      + (x && x.c ? '<em class="seen">Watched</em>' : C.isNew && C.isNew(e) ? '<em class="new">New</em>' : '') + (e.len ? `<em>${esc(e.len)}</em>` : '')
       + (pct ? `<span class="pb"><i style="width:${pct.toFixed(1)}%"></i></span>` : '')
       + `</span><b>${esc(e.title)}</b>${e.flagOff ? '<i class="tag" style="color:#c9bfff">Hidden · only admins see this</i>' : ''}${opt.tag ? `<i class="tag">${esc(opt.tag)}</i>` : ''}${sub ? `<small>${esc(sub)}</small>` : ''}</a>`;
   }
