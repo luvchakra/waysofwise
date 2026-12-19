@@ -8,12 +8,12 @@ unless Kunal asks for that episode.
 - **Cold open → good cliffhanger → series intro → story** in every episode of every series (Kunal, 2026-12-19:
   "always give a good cliffhanger before intro drops in"). The cliffhanger is a shot named `cliffhanger` with lines,
   then the 5.5 s series intro (`intro_slot`), then the title.
-- **Whisker only** (Kunal 2026-12-19: "keep the message toggle feature for whisker episodes only"): **the story ends on
-  the character's own moment** (e.g. Tiger's "I feel like me again!"). The closing message after
-  it is optional for the viewer: the episode list carries `"storyEnd"` (seconds) and the player stops there unless
-  the viewer turns **Message** on (off by default). Every episode records its story end (Whisker: `EP.story_end_after
-  = '<line id>'`, the render writes `timing.json`). Kunal 2026-12-19: "this needs to be done for all episodes, for now
-  just do it for this one for review" (ep37 first). **The story ending is smooth, never abrupt**: after the last
+- **Whisker only: the story ends on the character's own moment** (e.g. Tiger's "I feel like me again!"). The closing
+  message after it is optional for the viewer: the episode list carries `"storyEnd"` (seconds) and the player stops
+  there unless the viewer turns **Message** on (off by default). Whisker episodes record their story end
+  (`EP.story_end_after = '<line id>'`, the render writes `timing.json`); ep37 first, then every Whisker episode (storyEnd = start of the 'end' shot, after a 3.5 s musical hold; "Whisker ending rollout"). **The Message toggle is for Whisker
+  episodes only** (Kunal 2026-12-19 15:23 UTC: "keep the message toggle feature for whisker episodes only"); other
+  series keep their full ending and get no `storyEnd`. **The story ending is smooth, never abrupt**: after the last
   story line the music swells for ~4 s on the character (no speech), `storyEnd` is the end of that shot, and the player
   fades picture and sound over the last 2.5 s (2026-12-19: "it's ending abruptly ... give it a nice and smooth end with
   music supporting it").

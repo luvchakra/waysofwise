@@ -47,6 +47,7 @@ render, re-render, publish and `production/` edits until this session has read t
 - Site: static pages at the repo root + Vercel functions in `api/` + `lib/`. Only `main` deploys (no previews).
 - Episode lists: `episodes.json` (Whisker), `vedas.json`, `science.json` (Superstitions, ids `wos..`), `sci.json`
   (Science), `eng.json`, `comp.json`, `num.json`, `mon.json`.
+- Project status snapshot and open work (handoff to Claude Duet, 2026-12-19): [docs/HANDOFF.md](docs/HANDOFF.md).
 - Production kits: `production/` (start with `production/README.md`). Database: `supabase/NNN_*.sql`.
 - Guards that run on every PR: `.github/workflows/caption-guard.yml` (captions, player title, scene/props, `added`),
   `hindi-guard.yml` (Hindi words).
