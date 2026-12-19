@@ -1,0 +1,2514 @@
+[
+ {
+  "id": "v01",
+  "season": 1,
+  "n": 1,
+  "title": "Who Switched On the Universe?",
+  "cold_open": [
+   {
+    "who": "narrator",
+    "line": "[kind]Kolkata. Nine fourteen at night. Everyone was getting ready for bed. Well... almost everyone."
+   },
+   {
+    "who": "baby",
+    "line": "[whisper]Okay... just one more video."
+   },
+   {
+    "who": "narrator",
+    "line": "[curious]Baby's tablet glowed under the blanket. Four percent. Then three. And then... the whole house went dark."
+   },
+   {
+    "who": "baby",
+    "line": "[wail]NOOOO!"
+   },
+   {
+    "who": "narrator",
+    "line": "[mysterious]But somebody was coming up the stairs with a torch. And tonight, he was going to show her something no tablet ever could."
+   }
+  ],
+  "narration": [
+   {
+    "id": "n1",
+    "where": "shot 1, at the start (replaces 'Kolkata. 9:14 at night.')",
+    "line": "[kind]Have you ever been in the middle of something you love, and then, click, it just stops? That is exactly how Baby felt tonight."
+   },
+   {
+    "id": "n2",
+    "where": "shot 3, at the start (replaces the three existing narrator lines)",
+    "line": "[soft]Five minutes later, they were on the rooftop. The whole neighbourhood was dark. [wonder]And above them... the sky had switched on."
+   },
+   {
+    "id": "n3",
+    "where": "shot 4, after 'that's a LOT of stars.'",
+    "line": "[gentle]When you look up at the stars for a long time, a big question starts to wake up inside you. Baby's question was the biggest one of all."
+   },
+   {
+    "id": "n4",
+    "where": "shot 5, at the start",
+    "line": "[storytelling]Long, long ago, before books had paper, a poet sat under the very same stars. And he wondered the very same thing."
+   },
+   {
+    "id": "n5",
+    "where": "shot 6, after 'My brain has stopped loading.'",
+    "line": "[kind]If your brain is also stopped loading right now, that's okay. Some ideas are so big, they need a little room to fit inside you."
+   },
+   {
+    "id": "n6",
+    "where": "shot 7, at the start",
+    "line": "[mysterious]And then the old poet did something surprising. Instead of giving an answer... he asked another question."
+   },
+   {
+    "id": "n7",
+    "where": "shot 8, before Ma's 'I heard that.'",
+    "line": "[playful]Now, there is one thing you should know about this family. Ma is always listening."
+   },
+   {
+    "id": "n8",
+    "where": "shot 8, after Ma's 'and found how is is connected to isn't.'",
+    "line": "[soft]The poets looked up at the sky. But they also looked inside their own hearts. You can do that too, any time you like."
+   },
+   {
+    "id": "n9",
+    "where": "shot 9, at the start",
+    "line": "[warm]Baby didn't get an answer that night. She got something better. She got a question big enough to keep for her whole life."
+   },
+   {
+    "id": "n10",
+    "where": "shot 10, at the start (replaces '10:02 p.m. The lights came back.')",
+    "line": "[kind]At two minutes past ten, the lights came back on. [gentle]But nobody went downstairs. Not yet. And tonight, before you sleep, maybe look up at your sky too. What would you ask it?"
+   }
+  ]
+ },
+ {
+  "id": "v02",
+  "season": 1,
+  "n": 2,
+  "title": "The Loot Box Trap",
+  "cold_open": [
+   {
+    "who": "narrator",
+    "line": "[kind]Saturday afternoon. Shanti Apartments, third floor. Baby had two thousand rupees of Puja money. Her very own."
+   },
+   {
+    "who": "baby",
+    "line": "[excited]Okay. Mega Crate. One spin. Golden Dragon, here I come."
+   },
+   {
+    "who": "narrator",
+    "line": "[curious]One spin. Then another. Then another. The little bar kept saying: almost there."
+   },
+   {
+    "who": "baby",
+    "line": "[small]Wait... where did all my money go?"
+   },
+   {
+    "who": "narrator",
+    "line": "[mysterious]And what came out of that box... nobody in the family would ever forget."
+   }
+  ],
+  "narration": [
+   {
+    "id": "n1",
+    "where": "shot 1, at the start (replaces both existing narrator lines)",
+    "line": "[soft]Baby was sitting on the stairs, staring at her phone like it had betrayed her. Have you ever felt that way? Like you wanted something so much, and it slipped away?"
+   },
+   {
+    "id": "n2",
+    "where": "shot 3, after 'Then one more. I'm so cooked.'",
+    "line": "[gentle]That's the tricky part. It never feels like a big mistake. It feels like one small 'one more'. And then another."
+   },
+   {
+    "id": "n3",
+    "where": "shot 5, at the start",
+    "line": "[storytelling]Three thousand years ago, there were no phones. But there were dice. And there was a man who could not stop rolling them."
+   },
+   {
+    "id": "n4",
+    "where": "shot 6, before 'LIMITED TIME! ONE SPIN LEFT FOR BONUS!' (keep that line as Baby's phone)",
+    "line": "[curious]And right then, as if it was listening, Baby's phone lit up."
+   },
+   {
+    "id": "n5",
+    "where": "shot 7, at the start",
+    "line": "[sad]The gambler kept playing. And slowly, the people who loved him stopped feeling close to him."
+   },
+   {
+    "id": "n6",
+    "where": "shot 8, after 'One spin at a time.'",
+    "line": "[kind]Nobody loses everything all at once. It happens one little choice at a time. And that means good things can grow the same way. One little choice at a time."
+   },
+   {
+    "id": "n7",
+    "where": "shot 9, at the start",
+    "line": "[wonder]But this story doesn't end in sadness. Up in the bright sky, a shining god had some advice."
+   },
+   {
+    "id": "n8",
+    "where": "shot 10, after 'Your drawing. Your football. Your savings jar.'",
+    "line": "[warm]What's your field? Maybe it's a drawing you are getting better at. Maybe it's a song, or a garden, or being a good friend. Whatever it is, nobody can take it away from you."
+   },
+   {
+    "id": "n9",
+    "where": "shot 11, at the start (replaces the three existing narrator lines)",
+    "line": "[playful]That night, a new drawing went up on the fridge. A golden dragon... wearing a cabbage hat. [kind]And underneath, in Baby's handwriting: Don't spin. Grow."
+   },
+   {
+    "id": "n10",
+    "where": "shot 12, after 'Always have been. Now, dinner.'",
+    "line": "[soft]And around the dinner table that night sat the real treasure. Not in a box. Not behind a spin. Just the people waiting at home."
+   }
+  ]
+ },
+ {
+  "id": "v03",
+  "season": 1,
+  "n": 3,
+  "title": "The Tiffin Box Rule",
+  "cold_open": [
+   {
+    "who": "narrator",
+    "line": "[kind]At Baby's school, lunch break is the best part of the day. Tiffin boxes open. Everybody shares. Everybody... except one new boy."
+   },
+   {
+    "who": "baby",
+    "line": "[curious]Rohan never brings tiffin. Like, never. He just sits and reads."
+   },
+   {
+    "who": "narrator",
+    "line": "[gentle]Baby noticed. But she didn't ask. And she was not sharing her Friday fish fry. No way."
+   },
+   {
+    "who": "narrator",
+    "line": "[mysterious]But by Monday, three fish fries would be packed in one tiffin box. And it all started... in a kitchen."
+   }
+  ],
+  "narration": [
+   {
+    "id": "n1",
+    "where": "shot 1, at the start (replaces both existing narrator lines)",
+    "line": "[warm]Saturday was cooking day. Ma had a late shift, so Baba and Baby were in charge. And Baby was in charge of Baba."
+   },
+   {
+    "id": "n2",
+    "where": "shot 2, after 'He just sits and reads during lunch.'",
+    "line": "[soft]Have you ever noticed someone sitting alone? Maybe you wanted to say something, but it felt too awkward? Baby felt exactly like that."
+   },
+   {
+    "id": "n3",
+    "where": "shot 4, at the start",
+    "line": "[storytelling]Long ago, a poet wrote a whole song about giving. Not about money. About food, and friends, and open hands."
+   },
+   {
+    "id": "n4",
+    "where": "shot 6, at the start",
+    "line": "[wonder]Picture a chariot rolling down a dusty road. Round and round go the wheels. The top comes down, and the bottom goes up."
+   },
+   {
+    "id": "n5",
+    "where": "shot 7, after 'Exactly. Wheels turn.'",
+    "line": "[kind]Today you might have a full tiffin. Another day, you might be the one who needs a friend. That's how wheels work."
+   },
+   {
+    "id": "n6",
+    "where": "shot 10, at the start",
+    "line": "[gentle]The onions were done. But Baby was still thinking. Something about Rohan didn't feel right anymore."
+   },
+   {
+    "id": "n7",
+    "where": "shot 10, after 'Give like a friend.'",
+    "line": "[warm]That's the secret. When you share with someone, don't make them feel small. Make them feel like they belong."
+   },
+   {
+    "id": "n8",
+    "where": "shot 11, at the start (replaces 'Sunday night.')",
+    "line": "[playful]On Sunday night, Baby walked into the kitchen with a very serious face. She had a plan."
+   },
+   {
+    "id": "n9",
+    "where": "shot 12, at the start (replaces 'Monday. Lunch break.')",
+    "line": "[soft]Monday. Lunch break. Baby's heart was beating a little fast. Sometimes the kindest things are also a little bit scary."
+   },
+   {
+    "id": "n10",
+    "where": "shot 13, at the start (replaces 'That evening.')",
+    "line": "[kind]That evening, Baby came home with a full heart and an empty tiffin. [warm]Is there someone at your school you could share with tomorrow?"
+   }
+  ]
+ },
+ {
+  "id": "v04",
+  "season": 1,
+  "n": 4,
+  "title": "One Truth, Many Names",
+  "cold_open": [
+   {
+    "who": "narrator",
+    "line": "[wonder]The week before Christmas. Park Street, Kolkata. Lights hung across the road like a ceiling made of stars."
+   },
+   {
+    "who": "baby",
+    "line": "[excited]Baba, you look like a sigma Santa. Very aura."
+   },
+   {
+    "who": "narrator",
+    "line": "[soft]Everyone was happy. But Baby's phone had a secret. A group chat full of friends... who had stopped being friendly."
+   },
+   {
+    "who": "narrator",
+    "line": "[mysterious]And the answer to their fight was hiding somewhere very unexpected. Inside a plate of phuchka."
+   }
+  ],
+  "narration": [
+   {
+    "id": "n1",
+    "where": "shot 1, at the start (replaces both existing narrator lines)",
+    "line": "[warm]Park Street was glowing. Music in the air, cake in the shops, and Baby holding Baba's hand."
+   },
+   {
+    "id": "n2",
+    "where": "shot 2, after 'RHEA!' (replaces 'They hugged...' and 'It had been three days.')",
+    "line": "[playful]They hugged and screamed like they hadn't met in ten years. It had been three days."
+   },
+   {
+    "id": "n3",
+    "where": "shot 3, at the start (replaces existing line)",
+    "line": "[soft]But on the way back to the car, Baby went very quiet. When friends fight, it sits heavy inside you, doesn't it?"
+   },
+   {
+    "id": "n4",
+    "where": "shot 5, at the start",
+    "line": "[storytelling]Long ago, a poet looked at all the people around him, praying to the sky, the fire, the wind. And he saw something everyone else had missed."
+   },
+   {
+    "id": "n5",
+    "where": "shot 6, after 'So all those different names... are for the same thing?'",
+    "line": "[gentle]Imagine calling your Ma 'Ma', and your cousin calling her 'Mashi', and the neighbour calling her 'Aunty'. Same Ma. Same love."
+   },
+   {
+    "id": "n6",
+    "where": "shot 7, at the start",
+    "line": "[playful]And just then, the phuchka arrived. Crispy, tangy, and very, very important to this story."
+   },
+   {
+    "id": "n7",
+    "where": "shot 8, at the start (replaces the three existing narrator lines)",
+    "line": "[wonder]Baby looked around. Families of every kind, under the same lights. A balloon uncle in a skullcap. A Sikh family buying plum cake. Two Bengali grandmothers singing Jingle Bells, a little off-key."
+   },
+   {
+    "id": "n8",
+    "where": "shot 9, after 'Come to our place for Saraswati Puja.'",
+    "line": "[kind]Sometimes the bravest message is not the loudest one. It's the one that brings everyone back together."
+   },
+   {
+    "id": "n9",
+    "where": "shot 9, after Rhea's reply (replaces 'Even Aditya sent a thumbs up.')",
+    "line": "[warm]And then... even Aditya sent a thumbs up."
+   },
+   {
+    "id": "n10",
+    "where": "shot 10, at the start (replaces 'Back home.')",
+    "line": "[soft]Back home, the lights of Park Street were still twinkling in Baby's eyes. [kind]Different names. Different songs. But the same sky above all of us. Can you think of a friend who prays a different way? Maybe tell them Merry Christmas, or Happy Eid, or Shubho Bijoya. It means a lot."
+   }
+  ]
+ },
+ {
+  "id": "v05",
+  "season": 1,
+  "n": 5,
+  "title": "Same Vibe, Same Team",
+  "cold_open": [
+   {
+    "who": "narrator",
+    "line": "[kind]Every year, the kids of Shanti Apartments decorated the hall for Saraswati Puja. Every year, it was chaos."
+   },
+   {
+    "who": "tublu",
+    "line": "[sure]I'm the leader, because I'm the oldest."
+   },
+   {
+    "who": "mishti",
+    "line": "[sure]I'm the leader, because I have the best Pinterest board."
+   },
+   {
+    "who": "narrator",
+    "line": "[mysterious]This year, it was not chaos. This year... it was a war. And Baby was standing right in the middle of it, holding a roll of marigolds."
+   }
+  ],
+  "narration": [
+   {
+    "id": "n1",
+    "where": "shot 1, at the start (replaces the first two existing narrator lines)",
+    "line": "[warm]Four friends. One hall. And four very different ideas about how it should look."
+   },
+   {
+    "id": "n2",
+    "where": "shot 1, after Bonny's line (replaces 'Baby, holding a roll of marigolds...')",
+    "line": "[playful]Baby, holding her marigolds, looked like she wanted to leave the planet. [soft]Have you ever been stuck in a group where everyone wants to be the boss?"
+   },
+   {
+    "id": "n3",
+    "where": "shot 2, at the start",
+    "line": "[gentle]So Baby did what most of us do when things get hard. She went home and decided to quit."
+   },
+   {
+    "id": "n4",
+    "where": "shot 4, at the start",
+    "line": "[storytelling]At the very end of the Rig Veda, after more than a thousand songs, the poets wrote one last wish. Not for gold. Not for victory. For friends to sit together in a circle."
+   },
+   {
+    "id": "n5",
+    "where": "shot 5, after 'Everyone talks. Everyone listens.'",
+    "line": "[kind]Listening is a kind of magic. When someone feels heard, their heart opens. Try it the next time you and a friend disagree."
+   },
+   {
+    "id": "n6",
+    "where": "shot 6, at the start",
+    "line": "[excited]And then, something clicked inside Baby's head. You could almost hear it."
+   },
+   {
+    "id": "n7",
+    "where": "shot 7, at the start (replaces the three existing narrator lines)",
+    "line": "[wonder]Two hours later, it was time for the official inspection. Paper planets. Beige drapes. Marigolds. A giant pink lotus. [warm]And on the chart paper, in four different handwritings: Move together. Speak together."
+   },
+   {
+    "id": "n8",
+    "where": "shot 8, after 'Well? Rate it.' (replaces 'Baba looked around...')",
+    "line": "[playful]Baba looked around for a long, long moment. Everyone held their breath."
+   },
+   {
+    "id": "n9",
+    "where": "shot 8, after 'It ate. No crumbs.' (replaces 'The kids screamed.')",
+    "line": "[joy]The kids screamed so loudly, the pigeons on the roof flew away."
+   },
+   {
+    "id": "n10",
+    "where": "shot 8, after Ma's last line",
+    "line": "[kind]Nobody was the boss that day. Everyone was the team. [soft]And that, little one, is how the oldest book in the world says goodbye. Together."
+   }
+  ]
+ },
+ {
+  "id": "v06",
+  "season": 1,
+  "n": 6,
+  "title": "Operation Sunrise",
+  "cold_open": [
+   {
+    "who": "narrator",
+    "line": "[playful]It started with a bet. As all great adventures do."
+   },
+   {
+    "who": "baba",
+    "line": "[tease]You have never seen a sunrise in your life."
+   },
+   {
+    "who": "baby",
+    "line": "[sure]Fine. Tomorrow I will see the sunrise. With my own eyes. And if I do, you have to do the Skibidi dance on Ma's Instagram."
+   },
+   {
+    "who": "narrator",
+    "line": "[mysterious]Baby had never woken up before seven in her whole life. And tomorrow, she had to beat someone who had not missed a single morning... in three thousand years."
+   }
+  ],
+  "narration": [
+   {
+    "id": "n1",
+    "where": "shot 1, at the start (replaces 'It started with a bet...')",
+    "line": "[warm]In Baby's house, dinner was the time for big talks, small jokes, and very serious bets."
+   },
+   {
+    "id": "n2",
+    "where": "shot 2, at the start (replaces the three existing narrator lines)",
+    "line": "[playful]Four forty-five in the morning. Baby's alarm went off. She threw it across the room. It kept ringing. She had, unfortunately, set four more."
+   },
+   {
+    "id": "n3",
+    "where": "shot 3, at the start (replaces both existing narrator lines)",
+    "line": "[soft]Ten past five. A yellow taxi rolled through the empty streets of Kolkata. No traffic. No horns. Just one sleepy dog, and a milkman on his cycle. Have you ever seen your city while it is still asleep?"
+   },
+   {
+    "id": "n4",
+    "where": "shot 4, at the start (replaces existing line)",
+    "line": "[gentle]Prinsep Ghat. Everything was grey. Baby was cold, and very, very sleepy."
+   },
+   {
+    "id": "n5",
+    "where": "shot 5, at the start (replaces existing line)",
+    "line": "[wonder]And then, slowly, the sky began to blush. Grey... to pink... to orange... to gold."
+   },
+   {
+    "id": "n6",
+    "where": "shot 5, after 'She's the Dawn. In the Rig Veda, Dawn is a goddess.'",
+    "line": "[storytelling]Long ago, the poets would wake up early just to watch her come. They called her Ushas, and they wrote her songs, like letters to a friend."
+   },
+   {
+    "id": "n7",
+    "where": "shot 6, at the start (replaces both existing narrator lines)",
+    "line": "[excited]A boatman untied his boat. A tea-seller lit his stove. Pigeons burst off the bridge. Joggers ran past in neon shoes. The whole world was waking up at once."
+   },
+   {
+    "id": "n8",
+    "where": "shot 7, after 'Fresh. Every single day.'",
+    "line": "[kind]Did you have a hard day yesterday? A bad test, or a fight with a friend? Here's a little secret. Tomorrow morning, the Dawn will come back for you too. Fresh. Like nothing happened."
+   },
+   {
+    "id": "n9",
+    "where": "shot 8, at the start (replaces both existing narrator lines)",
+    "line": "[wonder]Twelve minutes past six. The sun rose over the river, and the water turned to gold. [soft]Baby didn't take a photo. She forgot. Some moments are too big for a phone."
+   },
+   {
+    "id": "n10",
+    "where": "shot 9, at the start (replaces both existing narrator lines; keep the bet payoff)",
+    "line": "[playful]And that evening, Ma's Instagram got its most viewed reel ever. A middle-aged Bengali man, doing a very bad Skibidi dance. [warm]He lost the bet. But he didn't mind one bit."
+   }
+  ]
+ },
+ {
+  "id": "v07",
+  "season": 1,
+  "n": 7,
+  "title": "The River Roll Call",
+  "cold_open": [
+   {
+    "who": "narrator",
+    "line": "[kind]Saturday afternoon. A ferry on the river Hooghly. And one girl with very boring homework."
+   },
+   {
+    "who": "baby",
+    "line": "[whine]Name ten rivers of India. Baba, this is so boring. It's giving Wikipedia."
+   },
+   {
+    "who": "narrator",
+    "line": "[curious]But Baby didn't know three things yet. That a poet took attendance for these rivers, long ago. That one of them had disappeared. [mysterious]And that by Monday... she would be the one trying to find it."
+   }
+  ],
+  "narration": [
+   {
+    "id": "n1",
+    "where": "shot 1, at the start (replaces 'Saturday afternoon. The ferry from Babughat...')",
+    "line": "[warm]The ferry from Babughat rocked gently on the water. The breeze smelled of river and roasted peanuts."
+   },
+   {
+    "id": "n2",
+    "where": "shot 1, after 'It's giving Wikipedia.' (replaces 'The ferry horn blew...')",
+    "line": "[wonder]The ferry horn blew. Howrah Bridge hung across the sky like a giant steel hanger."
+   },
+   {
+    "id": "n3",
+    "where": "shot 2, at the start",
+    "line": "[storytelling]Long ago, a poet stood by a river and did something lovely. He called out to every river he knew, one by one, like friends. And he asked them all to listen to his song."
+   },
+   {
+    "id": "n4",
+    "where": "shot 3, at the start (replaces existing line)",
+    "line": "[gentle]Baby leaned over the side and looked at the brown water rushing past. For the first time, it didn't look like just water."
+   },
+   {
+    "id": "n5",
+    "where": "shot 5, at the start (replaces existing line)",
+    "line": "[excited]Baby zoomed out on the map. And then... she gasped."
+   },
+   {
+    "id": "n6",
+    "where": "shot 6, after 'Where did she go?'",
+    "line": "[mysterious]A river can't just vanish. Can it?"
+   },
+   {
+    "id": "n7",
+    "where": "shot 7, at the start (replaces existing line)",
+    "line": "[sad]Then a plastic bottle floated past. Then a polythene bag. Then a garland of flowers, wrapped in plastic."
+   },
+   {
+    "id": "n8",
+    "where": "shot 7, after 'People who sing to a river don't throw bottles into it.' (replaces 'Baby looked at the bottle...')",
+    "line": "[kind]Baby looked at the bottle for a long time. Then she opened her notes app and typed very fast. [soft]Do you have a river, or a lake, or a pond near you? It has been there much longer than any of us."
+   },
+   {
+    "id": "n9",
+    "where": "shot 8, at the start (replaces the first two existing narrator lines)",
+    "line": "[warm]On Monday, Baby's homework had a twist. Ten rivers. Old names and new names. And a dotted red line where Sarasvati used to be, marked: missing."
+   },
+   {
+    "id": "n10",
+    "where": "shot 8, at the end (replaces the last two existing narrator lines)",
+    "line": "[playful]Ms. Sen gave her an A plus. And a sticker. And, for the first time ever, a comment: Exploratory. I like it. [gentle]The poet sang to the rivers. Now it's our turn to look after them."
+   }
+  ]
+ },
+ {
+  "id": "v08",
+  "season": 1,
+  "n": 8,
+  "title": "Who's Out There?",
+  "cold_open": [
+   {
+    "who": "narrator",
+    "line": "[mysterious]The Sundarbans. A forest so thick and so wild that even the river has to tiptoe through it. First night at the camp."
+   },
+   {
+    "who": "narrator",
+    "line": "[whisper]Krrrrr. Krrrrr. Tok. Tok. Tok. And then, far away... something went hoooo."
+   },
+   {
+    "who": "baby",
+    "line": "[scared]Okay, I'm officially cooked. There's a tiger. There's definitely a tiger."
+   },
+   {
+    "who": "narrator",
+    "line": "[curious]Was it a tiger? Baby was about to find out. With nothing but a torch, a phone recorder, and a three-thousand-year-old song."
+   }
+  ],
+  "narration": [
+   {
+    "id": "n1",
+    "where": "shot 1, at the start (replaces the three existing narrator lines)",
+    "line": "[warm]The eco-camp had three rules, painted on a wooden board. One. Stay inside the fence after dark. Two. No loud music. Three. Respect the forest. It was here first."
+   },
+   {
+    "id": "n2",
+    "where": "shot 2, at the start (replaces the first two existing narrator lines)",
+    "line": "[soft]Ma was asleep in the hut. Baba and Baby sat on the bamboo porch. In the day, the forest was full of crabs waving their claws like tiny DJs. Now it was just... black. A big, breathing black."
+   },
+   {
+    "id": "n3",
+    "where": "shot 2, after 'Tell Ma I loved her and she can have my Stanley cup.'",
+    "line": "[gentle]Have you ever been scared of a sound in the dark? It's alright. Everybody has. Even the bravest grown-ups."
+   },
+   {
+    "id": "n4",
+    "where": "shot 3, at the start",
+    "line": "[storytelling]Long ago, a poet sat at the edge of a dark forest, just like this. His heart was thumping too. But instead of running away, he did something brave. He listened."
+   },
+   {
+    "id": "n5",
+    "where": "shot 4, at the start",
+    "line": "[playful]And so, two sound detectives got to work."
+   },
+   {
+    "id": "n6",
+    "where": "shot 5, at the start (replaces existing line)",
+    "line": "[wonder]They listened for a long time. Slowly, the forest stopped sounding like a horror movie. It started to sound like a busy city, where everybody talks at once."
+   },
+   {
+    "id": "n7",
+    "where": "shot 5, after 'And we're the guests.'",
+    "line": "[kind]Here's something to remember. When we are scared of something, often it's because we don't know it yet. And the more we learn, the smaller the fear becomes."
+   },
+   {
+    "id": "n8",
+    "where": "shot 6, at the start (replaces existing line)",
+    "line": "[warm]Baby saved her recording. She named it: Aranyani's Playlist. Sundarbans, Night 1."
+   },
+   {
+    "id": "n9",
+    "where": "shot 6, at the end (replaces 'Krrrrr, said the forest...')",
+    "line": "[soft]Krrrrr, said the forest. It sounded a lot like applause."
+   },
+   {
+    "id": "n10",
+    "where": "shot 7, at the end",
+    "line": "[gentle]That night, Baby fell asleep to the sound of a thousand crickets. [kind]Tonight, when you're in bed, close your eyes and listen. What can you hear? Maybe your world has a song too."
+   }
+  ]
+ },
+ {
+  "id": "v09",
+  "season": 1,
+  "n": 9,
+  "title": "The Frog Choir",
+  "cold_open": [
+   {
+    "who": "narrator",
+    "line": "[playful]It had rained for three days straight. The street outside was a river. And the pond behind Shanti Apartments had become a frog nightclub."
+   },
+   {
+    "who": "narrator",
+    "line": "[excited]GWAAK. GWAAK. GWAAK-GWAAK."
+   },
+   {
+    "who": "baby",
+    "line": "[wail]I CAN'T. I have to memorise The Daffodils by tomorrow, and the frogs are literally screaming!"
+   },
+   {
+    "who": "narrator",
+    "line": "[mysterious]Baby thought the frogs were the villains of this story. She was very, very wrong."
+   }
+  ],
+  "narration": [
+   {
+    "id": "n1",
+    "where": "shot 2, at the start",
+    "line": "[soft]Have you ever had to learn something by heart, and the words just wouldn't stay in your head? Baby knew that feeling well tonight."
+   },
+   {
+    "id": "n2",
+    "where": "shot 3, at the start",
+    "line": "[storytelling]Long ago, a wise poet named Vasishtha sat by a pond in the rainy season. And instead of covering his ears, he smiled, and he wrote a song for the frogs."
+   },
+   {
+    "id": "n3",
+    "where": "shot 3, after 'They raise their voices.' (keep 'GWAAK, agreed the pond.')",
+    "line": "[playful]And right on cue..."
+   },
+   {
+    "id": "n4",
+    "where": "shot 4, after 'By memory. From mouth to ear.'",
+    "line": "[wonder]Think about it. No paper. No phones. Just children sitting with their teacher, saying the words again and again, until the words lived inside them."
+   },
+   {
+    "id": "n5",
+    "where": "shot 5, at the start",
+    "line": "[excited]Baby put on her raincoat and went to the window like a real scientist."
+   },
+   {
+    "id": "n6",
+    "where": "shot 6, after Baby's second repeat (replaces 'Again. Faster...')",
+    "line": "[playful]Again. Faster. Then Baby led, and Baba answered. Then they did it backwards, line by line, just like the old Veda students."
+   },
+   {
+    "id": "n7",
+    "where": "shot 6, at the end (replaces 'They laughed so much...')",
+    "line": "[joy]They laughed so much that Ma came out to check if someone was hurt."
+   },
+   {
+    "id": "n8",
+    "where": "shot 8, at the start (replaces existing line)",
+    "line": "[warm]Twenty minutes later, Baby closed her book. She took a deep breath. And she said the whole first stanza. Perfectly."
+   },
+   {
+    "id": "n9",
+    "where": "shot 9, at the start (replaces 'The next day: full marks in recitation.')",
+    "line": "[proud]The next day: full marks in recitation."
+   },
+   {
+    "id": "n10",
+    "where": "shot 10, at the start (replaces existing line)",
+    "line": "[soft]That night, it rained again. GWAAK. GWAAK. Gwak-gwak. Eep. [kind]Next time you have something to learn, find a friend and be frogs together. One says it, the other says it back. It works. Ask Baby."
+   }
+  ]
+ },
+ {
+  "id": "v10",
+  "season": 1,
+  "n": 10,
+  "title": "The First Word",
+  "cold_open": [
+   {
+    "who": "narrator",
+    "line": "[playful]Winter cleaning day. Ma had declared war on dust. Baba and Baby were sent up to the loft with a torch."
+   },
+   {
+    "who": "narrator",
+    "line": "[curious]Baby lasted four minutes. Then she found the trunk. Old. Heavy. And at the bottom, a yellow paper, in neat old handwriting."
+   },
+   {
+    "who": "baby",
+    "line": "[whisper]For Khoka. A treasure hunt. Clue 1..."
+   },
+   {
+    "who": "narrator",
+    "line": "[mysterious]Thirty years ago, someone hid a treasure in this house. And nobody had ever found it."
+   }
+  ],
+  "narration": [
+   {
+    "id": "n1",
+    "where": "shot 1, at the start (replaces the first three existing narrator lines)",
+    "line": "[warm]Ma had declared war on dust. Baba and Baby were sent to the loft with strict orders: throw out anything useless. Baby lasted four minutes before she found the trunk."
+   },
+   {
+    "id": "n2",
+    "where": "shot 1, after 'That's your Grandpa's. My father's.' (replaces 'Inside: a folded shawl...')",
+    "line": "[soft]Inside: a folded shawl. A fountain pen. A radio with no back. And at the very bottom, a thick red book."
+   },
+   {
+    "id": "n3",
+    "where": "shot 2, at the start (replaces both existing narrator lines; the clue text can be read by Baba)",
+    "line": "[mysterious]A yellow paper fluttered out, like it had been waiting."
+   },
+   {
+    "id": "n4",
+    "where": "shot 3, at the start",
+    "line": "[storytelling]The Rig Veda's very first word is a warm one. Agni. Fire. The fire that cooks our food, keeps us warm, and lights up the dark."
+   },
+   {
+    "id": "n5",
+    "where": "shot 4, after 'Can't talk. Feluda business.' (replaces 'She searched the stove...')",
+    "line": "[playful]She searched the stove. The matchbox shelf. The spice tin. Nothing. Not even a crumb of a clue."
+   },
+   {
+    "id": "n6",
+    "where": "shot 6, at the start (replaces the three existing narrator lines)",
+    "line": "[soft]The little brass lamp sat in front of Grandpa's photo. He smiled from behind thick glasses. Baby lifted the lamp's stand. Very, very carefully. [whisper]Underneath, flat and yellow, was a second paper."
+   },
+   {
+    "id": "n7",
+    "where": "shot 7, after 'With anything.' (replaces 'For once, Baby didn't say anything funny...')",
+    "line": "[gentle]For once, Baby didn't say anything funny. She just leaned on Baba's arm."
+   },
+   {
+    "id": "n8",
+    "where": "shot 7, at the end",
+    "line": "[kind]Is there a grown-up in your life you can go to with anything? A Ma, a Baba, a Dadu, a teacher? That's a treasure. A real one."
+   },
+   {
+    "id": "n9",
+    "where": "shot 8, at the start (replaces existing line)",
+    "line": "[warm]That night, a small fire crackled in an old iron bucket on the roof. Sweet potatoes roasting. Sweets for everyone."
+   },
+   {
+    "id": "n10",
+    "where": "shot 9, at the start (replaces existing line)",
+    "line": "[soft]Baby taped Grandpa's two clues into her notebook. And then, she picked up a pen... and wrote a new one."
+   }
+  ]
+ },
+ {
+  "id": "s2e01",
+  "season": 2,
+  "n": 1,
+  "title": "Heard, Not Written",
+  "cold_open": [
+   {
+    "who": "narrator",
+    "line": "[soft]One week after the treasure hunt, Baby climbed back into the loft. Alone. With a torch, and a sticker on her shirt that said: Detective."
+   },
+   {
+    "who": "narrator",
+    "line": "[curious]At the very bottom of Grandpa's trunk, under the old cloth, her fingers touched something hard. And flat. And very, very old."
+   },
+   {
+    "who": "baby",
+    "line": "[excited]BABA! I FOUND AN ANCIENT ARTIFACT. THIS IS NOT A DRILL."
+   },
+   {
+    "who": "narrator",
+    "line": "[mysterious]What she was holding had been waiting in that trunk for a very long time. And it was about to start a whole new mystery."
+   }
+  ],
+  "narration": [
+   {
+    "id": "n1",
+    "where": "shot 1, at the start (replaces the first existing narrator line)",
+    "line": "[warm]Do you remember Grandpa's trunk? Baby couldn't stop thinking about it. So one quiet afternoon, she climbed back up. Alone. With a torch and a sticker that said: Detective."
+   },
+   {
+    "id": "n2",
+    "where": "shot 1, after 'Where did the Rig Veda even come from?' (replaces 'Under the cloth...')",
+    "line": "[curious]Under the cloth, at the very bottom of the trunk, her fingers touched something hard and flat."
+   },
+   {
+    "id": "n3",
+    "where": "shot 2, at the start (replaces existing line)",
+    "line": "[wonder]A bundle in faded red cloth. Long, thin strips of dried leaf between two wooden boards. And tiny writing, scratched into every single strip."
+   },
+   {
+    "id": "n4",
+    "where": "shot 4, at the start",
+    "line": "[storytelling]Long, long ago, wise people called rishis sat very still, in forests and by rivers. They listened so deeply that, the tradition says, they heard the words of the Veda inside their own hearts."
+   },
+   {
+    "id": "n5",
+    "where": "shot 5, at the start (replaces existing line)",
+    "line": "[playful]Baby sorted every book in the house into two piles, with sticky-note labels. Very serious detective work."
+   },
+   {
+    "id": "n6",
+    "where": "shot 6, after 'Is there proof?'",
+    "line": "[gentle]That's a good question to ask. Good detectives always ask: how do we know?"
+   },
+   {
+    "id": "n7",
+    "where": "shot 8, after 'She was meant to be shared.'",
+    "line": "[kind]Isn't that lovely? The most precious words weren't locked away. They were given away, voice to voice, like a warm hug passed down a line of people."
+   },
+   {
+    "id": "n8",
+    "where": "shot 8, at the end",
+    "line": "[soft]And that's how the words reached Ma. And Baba. And Baby. [warm]And now, they have reached you too."
+   },
+   {
+    "id": "n9",
+    "where": "shot 9, after 'Then why does Grandpa have a palm-leaf bundle?' (replaces 'Baba lifted the top leaf...')",
+    "line": "[mysterious]Baba lifted the top leaf and squinted at the letters. Old Bengali script. He read a little. And then he went very, very quiet."
+   },
+   {
+    "id": "n10",
+    "where": "shot 9, at the end",
+    "line": "[curious]What was written on Grandpa's palm leaves? Keep your detective sticker on. The Origin Files have only just begun."
+   }
+  ]
+ },
+ {
+  "id": "s2e02",
+  "season": 2,
+  "n": 2,
+  "title": "The World's Oldest Hard Drive",
+  "cold_open": [
+   {
+    "who": "narrator",
+    "line": "[playful]Rhea's birthday party. Twelve kids. One game of telephone. One sentence, whispered from ear to ear."
+   },
+   {
+    "who": "baby",
+    "line": "[sure]Okay. The sentence is: Bobby lost his bike in the lake."
+   },
+   {
+    "who": "rhea",
+    "line": "[excited]It was BABA LIKES FISH CAKE!"
+   },
+   {
+    "who": "narrator",
+    "line": "[mysterious]Twelve kids could not pass on one sentence. So how did people pass on ten thousand verses... for three thousand years? Baby was about to find out. And it would change how she studied forever."
+   }
+  ],
+  "narration": [
+   {
+    "id": "n1",
+    "where": "shot 1, at the start (replaces the first two existing narrator lines)",
+    "line": "[warm]Rhea's birthday party. Balloons, cake, and twelve kids sitting in a big circle. The sentence went around, ear to ear, giggle to giggle."
+   },
+   {
+    "id": "n2",
+    "where": "shot 1, at the end (replaces 'Twelve kids. Five seconds...')",
+    "line": "[playful]Twelve kids. Five seconds. One sentence. Completely destroyed."
+   },
+   {
+    "id": "n3",
+    "where": "shot 2, at the start",
+    "line": "[soft]All the way home, Baby kept thinking. Something about Season 2 was not adding up."
+   },
+   {
+    "id": "n4",
+    "where": "shot 3, at the start",
+    "line": "[storytelling]Long ago, the teachers of the Veda had the same worry. What if a word slipped? What if one sound changed? So they invented something clever. A kind of chanting game, with levels."
+   },
+   {
+    "id": "n5",
+    "where": "shot 4, after 'Because if you can say it backwards, you know every brick in the wall.'",
+    "line": "[wonder]Imagine little children, sitting with their teacher every morning, chanting forward, backward, and forward again. Year after year. Until every sound was safe."
+   },
+   {
+    "id": "n6",
+    "where": "shot 5, after 'So the Vedas weren't stored on paper. They were stored on PEOPLE.'",
+    "line": "[kind]Think about that. The oldest library in the world wasn't made of shelves. It was made of people who loved those words enough to keep them safe."
+   },
+   {
+    "id": "n7",
+    "where": "shot 6, after 'Just by listening.'",
+    "line": "[gentle]Some things we learn from books. But some of the best things, we learn by sitting next to someone and listening. Like a song your grandmother hums. Or a story your Baba tells."
+   },
+   {
+    "id": "n8",
+    "where": "shot 7, at the start",
+    "line": "[playful]That week, Baby faced her biggest enemy yet. The thirteen times table."
+   },
+   {
+    "id": "n9",
+    "where": "shot 7, at the end (replaces 'Ma joined in...')",
+    "line": "[joy]Ma joined in from the kitchen. Baba joined in from the balcony. And by Thursday, even the neighbour's parrot was saying ninety-one."
+   },
+   {
+    "id": "n10",
+    "where": "shot 8, at the start (replaces 'Friday. Twenty out of twenty.')",
+    "line": "[proud]Friday. Twenty out of twenty. [warm]Is there something you are trying to learn right now? Try it Baby's way. Forward, backward, and forward again. And do it with someone you love."
+   }
+  ]
+ },
+ {
+  "id": "s2e03",
+  "season": 2,
+  "n": 3,
+  "title": "How Old Is Old?",
+  "cold_open": [
+   {
+    "who": "narrator",
+    "line": "[playful]Group project: The Oldest Things in the World. Baby and Rohan picked the Rig Veda. By lunch... they were fighting."
+   },
+   {
+    "who": "rohan",
+    "line": "[sure]My uncle said the Vedas are like a MILLION years old."
+   },
+   {
+    "who": "rhea",
+    "line": "[sure]My cousin said they were written in 1500 BC."
+   },
+   {
+    "who": "narrator",
+    "line": "[mysterious]Everybody had a number. Nobody agreed. And to settle it, Baby's house was about to turn into... a courtroom."
+   }
+  ],
+  "narration": [
+   {
+    "id": "n1",
+    "where": "shot 1, at the start (replaces existing line)",
+    "line": "[warm]At school, there was a new group project. The Oldest Things in the World. Baby and Rohan picked the Rig Veda. Easy, they thought."
+   },
+   {
+    "id": "n2",
+    "where": "shot 2, at the start",
+    "line": "[soft]Have you ever asked a question that sounded simple, but turned out to be very, very big? This was one of those."
+   },
+   {
+    "id": "n3",
+    "where": "shot 3, after 'Judge Baby presiding.' (replaces 'Baby sat up very straight...')",
+    "line": "[playful]Baby sat up very straight. She had always, always wanted to be a judge."
+   },
+   {
+    "id": "n4",
+    "where": "shot 4, at the start",
+    "line": "[storytelling]The first witness spoke for the old tradition. The tradition says the Veda is like a river that was always flowing. The rishis didn't make the river. They found it, and drank from it."
+   },
+   {
+    "id": "n5",
+    "where": "shot 5, at the start",
+    "line": "[curious]The second witness spoke for the historians. They are like detectives too, looking at clues in the words, the rivers and the animals."
+   },
+   {
+    "id": "n6",
+    "where": "shot 6, after 'They're measuring different things.'",
+    "line": "[kind]Here's something wise Baby learned that day. When two people disagree, first listen to both. Sometimes they're not fighting at all. They're just answering different questions."
+   },
+   {
+    "id": "n7",
+    "where": "shot 7, at the start",
+    "line": "[wonder]Baby closed her eyes and tried to imagine three thousand years. Grandparents, and their grandparents, and theirs. All the way back."
+   },
+   {
+    "id": "n8",
+    "where": "shot 8, after 'My father read it to me at the ghat when I was your age.'",
+    "line": "[soft]One day, you might read this verse to a child too. And they'll watch the dawn and think of you. That's how the oldest words stay young."
+   },
+   {
+    "id": "n9",
+    "where": "shot 9, at the start (replaces 'Friday. Their poster...')",
+    "line": "[warm]On Friday, their poster stood tall. The Tradition on the left. The Historians on the right. And a sunrise drawn right in the middle."
+   },
+   {
+    "id": "n10",
+    "where": "shot 9, at the end (replaces 'Rohan's uncle was in the audience...')",
+    "line": "[playful]Rohan's uncle was in the audience. And guess who clapped the loudest?"
+   }
+  ]
+ },
+ {
+  "id": "s2e04",
+  "season": 2,
+  "n": 4,
+  "title": "One Veda, Four Boxes",
+  "cold_open": [
+   {
+    "who": "narrator",
+    "line": "[playful]Science fair project: Save the Sundarbans. Five team members. One week left. And zero progress."
+   },
+   {
+    "who": "narrator",
+    "line": "[excited]Rohan kept researching tigers. Rhea kept making a song. Tublu kept building a boat. Mishti kept saying: drink water."
+   },
+   {
+    "who": "baby",
+    "line": "[wail]And I keep yelling. It's chaos. Pure chaos."
+   },
+   {
+    "who": "narrator",
+    "line": "[mysterious]Baby needed a plan. And the best plan she would find was thousands of years old, made by a man who had to organise... the entire Veda."
+   }
+  ],
+  "narration": [
+   {
+    "id": "n1",
+    "where": "shot 1, at the start (replaces both existing narrator lines)",
+    "line": "[warm]The science fair was in one week. The project was Save the Sundarbans. Five friends, five big ideas, and nobody listening to anybody."
+   },
+   {
+    "id": "n2",
+    "where": "shot 2, at the start",
+    "line": "[soft]That evening, Baby flopped on the sofa like a tired fish. Have you ever been in a team where everyone is pulling in a different direction? It can feel really tiring."
+   },
+   {
+    "id": "n3",
+    "where": "shot 3, at the start",
+    "line": "[storytelling]Long ago, a wise sage named Vyasa sat by a river with one enormous collection of verses. Too big for any one person to carry. So he had an idea."
+   },
+   {
+    "id": "n4",
+    "where": "shot 3, after the line about Romaharshana",
+    "line": "[gentle]Each student got one part, to love, and learn, and look after. And because of that, nothing was lost."
+   },
+   {
+    "id": "n5",
+    "where": "shot 4, after 'Like Class Monitor. But for the entire universe.'",
+    "line": "[playful]Somewhere in Baby's head, a tiny light bulb switched on."
+   },
+   {
+    "id": "n6",
+    "where": "shot 5, at the start",
+    "line": "[excited]Baby grabbed a notebook and a pen. The Vyasa of Shanti Apartments was ready to arrange."
+   },
+   {
+    "id": "n7",
+    "where": "shot 5, at the end",
+    "line": "[kind]Look at what Baby did. She didn't ask her friends to change. She found the job that fit each one of them. Everyone is good at something."
+   },
+   {
+    "id": "n8",
+    "where": "shot 6, after 'Humans speak only the fourth.'",
+    "line": "[wonder]Some ideas are like riddles. You don't solve them in one day. You carry them with you, and they grow as you grow."
+   },
+   {
+    "id": "n9",
+    "where": "shot 8, at the start (replaces both existing narrator lines)",
+    "line": "[joy]Science fair day. Save the Sundarbans won second prize! The judge wrote: Excellent teamwork. Every member clearly knew their role."
+   },
+   {
+    "id": "n10",
+    "where": "shot 8, at the end",
+    "line": "[warm]Next time you're in a team, try being a little Vyasa. Notice what each friend loves. Give everyone a part. And watch what you can build together."
+   }
+  ]
+ },
+ {
+  "id": "s2e05",
+  "season": 2,
+  "n": 5,
+  "title": "The Four Floors of a Veda",
+  "cold_open": [
+   {
+    "who": "narrator",
+    "line": "[playful]Saraswati Puja was coming. And Ma had one very important job for Baby. Deliver an invitation to every flat. All four floors."
+   },
+   {
+    "who": "baby",
+    "line": "[whine]The Ghoshes talk for forty minutes, Ma."
+   },
+   {
+    "who": "narrator",
+    "line": "[curious]But Baba had a secret. This was not just a delivery job. Every floor of this building was hiding a piece of the Veda."
+   },
+   {
+    "who": "narrator",
+    "line": "[mysterious]And at the very top, on the roof, was a song Baby had been singing every morning... without knowing what it was."
+   }
+  ],
+  "narration": [
+   {
+    "id": "n1",
+    "where": "shot 1, at the start",
+    "line": "[warm]In Baby's building, Saraswati Puja means invitations. One for every flat. Four floors. And no skipping anyone. Not even the Ghoshes."
+   },
+   {
+    "id": "n2",
+    "where": "shot 2, at the start",
+    "line": "[soft]So up they went. One step at a time. Have you ever noticed how a building is like a story? You have to start at the bottom."
+   },
+   {
+    "id": "n3",
+    "where": "shot 3, at the start (replaces the first two existing narrator lines)",
+    "line": "[playful]First floor. Mr. Ghosh took the invitation and explained exactly how to fold a paper boat. And why modern boats are not real boats. Twenty-two minutes later, they escaped."
+   },
+   {
+    "id": "n4",
+    "where": "shot 4, at the start (replaces existing line)",
+    "line": "[gentle]Second floor. Very quiet. Old Mrs. Mitra's balcony was so full of plants, it looked like a small forest. They sat. Nobody spoke. A sparrow landed on a fern."
+   },
+   {
+    "id": "n5",
+    "where": "shot 4, at the end",
+    "line": "[kind]Sometimes the best thinking happens when we are quiet. Do you have a quiet place where you like to think?"
+   },
+   {
+    "id": "n6",
+    "where": "shot 5, at the start (replaces existing line)",
+    "line": "[wonder]And then, the terrace door. The same rooftop where, a whole season ago, Baby had asked who switched on the universe."
+   },
+   {
+    "id": "n7",
+    "where": "shot 5, after 'The view from the roof.'",
+    "line": "[storytelling]Long ago, students would climb these floors over many years. First learning the words. Then how to use them. Then what they meant. And finally, sitting with the biggest questions of all."
+   },
+   {
+    "id": "n8",
+    "where": "shot 6, after 'From death to immortality.'",
+    "line": "[soft]Lead me from darkness to light. Isn't that a beautiful thing to ask for every morning? You can say it too, in your own words, whenever you feel a little lost."
+   },
+   {
+    "id": "n9",
+    "where": "shot 6, at the end",
+    "line": "[warm]Ma taught Baba a prayer. Baba taught Ma about frogs. That's how families learn. Everyone teaches, and everyone listens."
+   },
+   {
+    "id": "n10",
+    "where": "shot 7, at the end",
+    "line": "[playful]And Bonny? Bonny stayed on the thinking floor. With her shoes on the wrong feet. Some lessons take a little longer."
+   }
+  ]
+ },
+ {
+  "id": "s2e06",
+  "season": 2,
+  "n": 6,
+  "title": "Mandala, Sukta, Rik",
+  "cold_open": [
+   {
+    "who": "narrator",
+    "line": "[warm]A post office in Kolkata. Baby was posting a New Year card to Grandpa's oldest friend."
+   },
+   {
+    "who": "baby",
+    "line": "[sure]To Ashok Banerjee, near the Big Mango Tree, Shantiniketan. Done!"
+   },
+   {
+    "who": "narrator",
+    "line": "[playful]There was only one problem. Shantiniketan has four thousand mango trees."
+   },
+   {
+    "who": "narrator",
+    "line": "[mysterious]But Baba knew a secret code. Six numbers that could find anyone. And the Rig Veda... has a secret code too."
+   }
+  ],
+  "narration": [
+   {
+    "id": "n1",
+    "where": "shot 1, at the start (replaces existing line)",
+    "line": "[warm]The post office was busy and smelled of glue and stamps. Baby held her card very carefully. It was for Ashok Dadu, Grandpa's oldest friend."
+   },
+   {
+    "id": "n2",
+    "where": "shot 2, after 'I used to carry the letters.'",
+    "line": "[soft]Fifty years of letters. Every single New Year. Imagine having a friend like that. Do you have a friend you'd like to write to?"
+   },
+   {
+    "id": "n3",
+    "where": "shot 3, at the start",
+    "line": "[storytelling]Long ago, the keepers of the Veda knew something important. If you want to find a treasure again, you must give it an address."
+   },
+   {
+    "id": "n4",
+    "where": "shot 3, after 'So it's a PIN code for a thought.'",
+    "line": "[wonder]Think of it. Somebody in Japan, somebody in Brazil, somebody right here in Kolkata. They can all open the same book and find the same words, in the same place."
+   },
+   {
+    "id": "n5",
+    "where": "shot 4, at the start (replaces existing line)",
+    "line": "[warm]At home, Grandpa's Rig Veda came down from the shelf. Ten fat volumes, lined up like train carriages."
+   },
+   {
+    "id": "n6",
+    "where": "shot 5, at the start",
+    "line": "[playful]And then, Baby remembered something. Something Baba had been avoiding for five whole episodes."
+   },
+   {
+    "id": "n7",
+    "where": "shot 5, after 'So that you may live well together.'",
+    "line": "[soft]Out of all the words in the world, the oldest book chose to end with this one. Live well together."
+   },
+   {
+    "id": "n8",
+    "where": "shot 6, after 'why the Rig Veda is shaped like a home.'",
+    "line": "[kind]First you light the lamp. Then everyone sits down to eat. Maybe that's what a home is. Warmth, and people who are happy to be together."
+   },
+   {
+    "id": "n9",
+    "where": "shot 6, at the end",
+    "line": "[gentle]Baba knows the addresses. Ma knows who lives there. And together, they know the whole book."
+   },
+   {
+    "id": "n10",
+    "where": "shot 7, at the end",
+    "line": "[playful]Treasure hunt complete. One sandesh for Baba. [warm]And somewhere in Shantiniketan, near one of four thousand mango trees, a New Year card was on its way."
+   }
+  ]
+ },
+ {
+  "id": "s2e07",
+  "season": 2,
+  "n": 7,
+  "title": "Six Helpers of the Veda",
+  "cold_open": [
+   {
+    "who": "narrator",
+    "line": "[playful]Baby and Rohan made a secret language. For members only. No teachers. And definitely no Tublu."
+   },
+   {
+    "who": "narrator",
+    "line": "[excited]Zonk meant homework. Plimp meant samosa. Krazzle meant: the teacher is coming, act normal."
+   },
+   {
+    "who": "rohan",
+    "line": "[upset]I said ZONK. Why did you give me a samosa?"
+   },
+   {
+    "who": "narrator",
+    "line": "[mysterious]Their secret language lasted four days. But another language has lasted three thousand years. What did the ancient teachers know... that Baby and Rohan didn't?"
+   }
+  ],
+  "narration": [
+   {
+    "id": "n1",
+    "where": "shot 1, after 'We are NOT calling it Bobbish.' (replaces 'They called it Bobbish.')",
+    "line": "[playful]They called it Bobbish."
+   },
+   {
+    "id": "n2",
+    "where": "shot 1, after 'They called it Bobbish' (replaces 'By Wednesday...' and 'By Thursday: chaos.')",
+    "line": "[excited]By Wednesday, Bobbish had forty words. Zonk meant homework. Plimp meant samosa. Krazzle meant: the teacher is coming, act normal. [playful]By Thursday... chaos."
+   },
+   {
+    "id": "n3",
+    "where": "shot 2, at the start (replaces existing line)",
+    "line": "[soft]Saturday. The secret club meeting had one member. Have you ever made something with a friend, and watched it fall apart? It's okay to feel sad about it."
+   },
+   {
+    "id": "n4",
+    "where": "shot 3, at the start",
+    "line": "[storytelling]Long ago, the teachers of the Veda had a big job. Keep every word perfect, for every child, for thousands of years. So they built helpers around it. Six of them."
+   },
+   {
+    "id": "n5",
+    "where": "shot 3, after 'Like Operation Sunrise!...'",
+    "line": "[warm]Remember Operation Sunrise? Some things only work when everyone agrees on the time."
+   },
+   {
+    "id": "n6",
+    "where": "shot 4, at the start",
+    "line": "[gentle]And then Ma sat down. When Ma sits down, you know a good story is coming."
+   },
+   {
+    "id": "n7",
+    "where": "shot 5, at the end",
+    "line": "[kind]Feet, hands, eyes, ears, nose and mouth. Just like your own body, every part has its own job. And together, they keep you going."
+   },
+   {
+    "id": "n8",
+    "where": "shot 6, after 'Keep that question. It's a big one.'",
+    "line": "[wonder]Some questions are like seeds. You don't need to answer them today. Just keep them, and let them grow."
+   },
+   {
+    "id": "n9",
+    "where": "shot 7, at the start",
+    "line": "[playful]On Monday, Baby marched up to Rohan with a brand new plan."
+   },
+   {
+    "id": "n10",
+    "where": "shot 7, at the end",
+    "line": "[warm]When something you make doesn't work, that's not the end. That's how you learn what it needs. Bobbish 2.0 was on its way. [playful]With a better name."
+   }
+  ]
+ },
+ {
+  "id": "s2e08",
+  "season": 2,
+  "n": 8,
+  "title": "From Palm Leaf to Pixel",
+  "cold_open": [
+   {
+    "who": "narrator",
+    "line": "[soft]For seven episodes, the palm-leaf bundle sat on the highest shelf, behind Grandpa's photo. Baby checked on it every single day."
+   },
+   {
+    "who": "baba",
+    "line": "[sure]Case closed today. Shoes on. We're going to Park Street."
+   },
+   {
+    "who": "narrator",
+    "line": "[curious]Who wrote on those leaves? How old were they? And why had they been hiding in Grandpa's trunk all this time?"
+   },
+   {
+    "who": "narrator",
+    "line": "[mysterious]Today, the season's biggest mystery would finally be solved. And the answer was closer to home than anyone thought."
+   }
+  ],
+  "narration": [
+   {
+    "id": "n1",
+    "where": "shot 1, at the start (replaces existing line)",
+    "line": "[warm]Do you remember the palm leaves from Grandpa's trunk? For seven whole episodes, they sat on the highest shelf. And Baby checked on them every single day."
+   },
+   {
+    "id": "n2",
+    "where": "shot 2, at the start",
+    "line": "[wonder]Park Street. A grand old building with tall white pillars. Inside, people have been caring for old books for more than two hundred years."
+   },
+   {
+    "id": "n3",
+    "where": "shot 3, at the start (replaces existing line)",
+    "line": "[soft]The reading room was cool and quiet. The librarian, Mrs. Sen, saw the red bundle and stood up at once."
+   },
+   {
+    "id": "n4",
+    "where": "shot 3, after 'He wrote every letter. By hand. On a leaf.'",
+    "line": "[gentle]Imagine sitting by a lamp, night after night, scratching one tiny letter at a time into a leaf. So that someone, someday, could read it. That someone was Baby."
+   },
+   {
+    "id": "n5",
+    "where": "shot 4, at the start",
+    "line": "[storytelling]Long before printing, books had to be loved to survive. Someone copied them. When the leaves crumbled, someone copied them again. A long chain of careful hands."
+   },
+   {
+    "id": "n6",
+    "where": "shot 6, at the start",
+    "line": "[curious]And then, the world changed. Machines learned how to print."
+   },
+   {
+    "id": "n7",
+    "where": "shot 7, after 'Same words.'",
+    "line": "[wonder]Voice. Leaf. Bark. Paper. Print. Screen. The words changed their clothes many times. But they stayed the same words."
+   },
+   {
+    "id": "n8",
+    "where": "shot 8, at the start (replaces existing line)",
+    "line": "[warm]That evening, Ma unwrapped the bundle on the living-room floor, as gently as you would hold a baby bird."
+   },
+   {
+    "id": "n9",
+    "where": "shot 8, after 'Sitting here together. That's literally us right now.'",
+    "line": "[kind]Maybe that's the real secret of old books. They are not meant to sit on a shelf. They are meant to bring people together, on a living-room floor, just like this."
+   },
+   {
+    "id": "n10",
+    "where": "shot 9, at the end",
+    "line": "[soft]Case closed. Season 2 is over. [curious]But somewhere in the Rig Veda, a clever dog is waiting. And she is very good at finding things."
+   }
+  ]
+ },
+ {
+  "id": "s3e01",
+  "season": 3,
+  "n": 1,
+  "title": "The Dog Detective",
+  "cold_open": [
+   {
+    "who": "narrator",
+    "line": "[mysterious]Season 3 began... with a crime. Three things left on the landing at five o'clock. All gone by six."
+   },
+   {
+    "who": "bonny",
+    "line": "[upset]My ball was NEW."
+   },
+   {
+    "who": "narrator",
+    "line": "[curious]No fingerprints. No witnesses. Just one sleepy brown dog at the bottom of the stairs, with one ear up and one ear down."
+   },
+   {
+    "who": "narrator",
+    "line": "[playful]Everyone thought he was useless. But this dog came from a very, very famous family of detectives."
+   }
+  ],
+  "narration": [
+   {
+    "id": "n1",
+    "where": "shot 1, at the start (replaces 'Season 3 began... with a crime.')",
+    "line": "[warm]Welcome back to Shanti Apartments. New season, same stairs, same friends. And this time, a mystery."
+   },
+   {
+    "id": "n2",
+    "where": "shot 2, after 'The Stairwell Heist. And I've got a new partner.' (replaces 'At the bottom of the stairs sat Bhulu...')",
+    "line": "[playful]At the bottom of the stairs sat Bhulu, the building's brown stray. One ear up. One ear down. Snoring."
+   },
+   {
+    "id": "n3",
+    "where": "shot 3, at the start",
+    "line": "[storytelling]Long, long ago, when cows were treasure and rivers were wide and wild, a gang of thieves did something very sneaky."
+   },
+   {
+    "id": "n4",
+    "where": "shot 4, after 'Fear is fuel, not brakes.'",
+    "line": "[kind]Have you ever been scared to do something, and done it anyway? That's what courage really is. Not having no fear. Jumping, even when your legs are shaking."
+   },
+   {
+    "id": "n5",
+    "where": "shot 4, after 'No sisterhood with thieves.'",
+    "line": "[gentle]Sometimes people offer us something sweet, to make us do something wrong. Sarama knew. A true friend never asks you to hide the truth."
+   },
+   {
+    "id": "n6",
+    "where": "shot 6, after 'is a little bit of a detective by birth.'",
+    "line": "[warm]So the next time you see a street dog sniffing the ground, remember. You might be looking at a great-great-great-grandchild of Sarama."
+   },
+   {
+    "id": "n7",
+    "where": "shot 7, at the end (replaces 'Bhulu sniffed Bonny's hand...')",
+    "line": "[playful]Bhulu sniffed Bonny's hand. He sneezed. Then he trotted, very seriously, up the stairs to the roof."
+   },
+   {
+    "id": "n8",
+    "where": "shot 8, at the start (replaces existing line)",
+    "line": "[curious]Behind the water tank sat the Ghosh twins, age six. With a bat, a ball, a rope... and a very wobbly fort."
+   },
+   {
+    "id": "n9",
+    "where": "shot 8, after 'Nobody ever lets us play with the big kids...'",
+    "line": "[soft]And suddenly, the thieves didn't look like villains anymore. They looked like two little kids who just wanted to belong. Have you ever felt left out like that?"
+   },
+   {
+    "id": "n10",
+    "where": "shot 9, at the start (replaces both existing narrator lines)",
+    "line": "[joy]That evening, Shanti Apartments had its first ever eight-person rooftop cricket match. Bhulu was wicketkeeper. He was terrible at it. [warm]Nobody minded one bit."
+   }
+  ]
+ },
+ {
+  "id": "s3e02",
+  "season": 3,
+  "n": 2,
+  "title": "Talking to Rivers",
+  "cold_open": [
+   {
+    "who": "narrator",
+    "line": "[soft]The rain fell all night, like someone had left a tap open in the sky. By seven, the lane outside was a river."
+   },
+   {
+    "who": "baby",
+    "line": "[upset]Baba, I have a maths exam at nine. If I miss it, the retest is on Saturday. And Saturday is my LIFE."
+   },
+   {
+    "who": "narrator",
+    "line": "[playful]Baba had a strange idea. Don't fight the water. Don't wait. Just... ask it nicely."
+   },
+   {
+    "who": "narrator",
+    "line": "[mysterious]It sounded silly. But three thousand years ago, someone tried it on two giant rivers. And the rivers answered."
+   }
+  ],
+  "narration": [
+   {
+    "id": "n1",
+    "where": "shot 1, at the start (replaces both existing narrator lines)",
+    "line": "[soft]It rained all night. By seven, the lane outside was brown and knee-deep. One slipper floated past. And a cabbage."
+   },
+   {
+    "id": "n2",
+    "where": "shot 2, at the start",
+    "line": "[storytelling]Long ago, a wise man named Vishvamitra was travelling with his whole tribe. Wagons, cows, children, everyone. And then, they came to two rushing rivers."
+   },
+   {
+    "id": "n3",
+    "where": "shot 3, after 'Rizz. He used rizz on a river.' (replaces 'Baba laughed so hard...')",
+    "line": "[playful]Baba laughed so hard he had to put his tea down."
+   },
+   {
+    "id": "n4",
+    "where": "shot 3, at the end",
+    "line": "[kind]Isn't that a lovely idea? When something big and scary is in our way, we don't always have to fight it. Sometimes we can be gentle, and patient, and kind."
+   },
+   {
+    "id": "n5",
+    "where": "shot 4, after 'like a mother bending to feed her child.'",
+    "line": "[warm]Have you ever seen your Ma bend down to tie your shoe, or to hear you better? That's how the river bent down. Not because she lost. Because she cared."
+   },
+   {
+    "id": "n6",
+    "where": "shot 5, at the start (replaces existing line)",
+    "line": "[gentle]The rain had stopped. The cabbage was drifting slowly towards the main road. And Baby walked down to the edge of the water."
+   },
+   {
+    "id": "n7",
+    "where": "shot 6, at the start (replaces existing line)",
+    "line": "[curious]At ten to eight, the water was at the knee. At five past eight, the shin. And at quarter past eight... the ankle."
+   },
+   {
+    "id": "n8",
+    "where": "shot 7, at the start (replaces both existing narrator lines)",
+    "line": "[soft]On the way home from the exam, Baby stopped. A heap of plastic bags and bottles was blocking the drain. The water around it was still deep."
+   },
+   {
+    "id": "n9",
+    "where": "shot 7, at the end (replaces 'Baba didn't say anything. He just nodded.')",
+    "line": "[gentle]Baba didn't say anything. He just nodded. Sometimes, when you've understood something true, there's nothing more to say."
+   },
+   {
+    "id": "n10",
+    "where": "shot 8, at the start (replaces existing line)",
+    "line": "[warm]That weekend, four friends made a poster for the notice board. [kind]The water in your lane, your river, your sea, it's family too. Will you look after it?"
+   }
+  ]
+ },
+ {
+  "id": "s3e03",
+  "season": 3,
+  "n": 3,
+  "title": "The Battle of Ten Kings",
+  "cold_open": [
+   {
+    "who": "narrator",
+    "line": "[excited]Tug of war. Sunday, four o'clock. Ten buildings joined into one giant team. Twenty kids. They called themselves... the Mega Team."
+   },
+   {
+    "who": "rohan",
+    "line": "[sad]It's over. Statistically, it's over. They have twenty kids. We have six."
+   },
+   {
+    "who": "baby",
+    "line": "[sure]I bet all my Puja chocolates that we win."
+   },
+   {
+    "who": "narrator",
+    "line": "[mysterious]All of them? The stash that had survived since October? Baby had a plan. And it came from a battle fought three thousand years ago. Ten kings... against one."
+   }
+  ],
+  "narration": [
+   {
+    "id": "n1",
+    "where": "shot 1, at the start (replaces the three existing narrator lines)",
+    "line": "[warm]The poster went up on Monday. Winter sports. Tug of war. By Tuesday, ten buildings had joined into one giant team. Twenty kids, with arms like bridges. They called themselves the Mega Team."
+   },
+   {
+    "id": "n2",
+    "where": "shot 2, at the start (replaces existing line)",
+    "line": "[soft]Shanti Apartments had six kids. And two of them were only six years old."
+   },
+   {
+    "id": "n3",
+    "where": "shot 2, after 'I bet all my Puja chocolates that we win.' (replaces 'There was a gasp...')",
+    "line": "[playful]There was a gasp. Baby's Puja chocolate stash was legendary. It had survived since October."
+   },
+   {
+    "id": "n4",
+    "where": "shot 3, at the start",
+    "line": "[storytelling]Long ago, in the land of seven rivers, lived a king named Sudas. His people were few. And one day, ten kings came marching to fight him."
+   },
+   {
+    "id": "n5",
+    "where": "shot 4, after 'One king, one people, one voice.'",
+    "line": "[kind]Being strong is good. But being together is even better. A small team that listens to each other can do very big things."
+   },
+   {
+    "id": "n6",
+    "where": "shot 5, after 'It was about everyone pulling at exactly the same moment.'",
+    "line": "[warm]Do you see what Ma did? She took the frogs from Season 1 and turned them into a plan. Old lessons have a way of coming back when you need them."
+   },
+   {
+    "id": "n7",
+    "where": "shot 6, at the start (replaces first existing narrator line)",
+    "line": "[excited]So they practised. Every evening, with an old rope from the water tank. Mishti, the loudest, was the caller."
+   },
+   {
+    "id": "n8",
+    "where": "shot 7, at the start (replaces 'Sunday, four o'clock...')",
+    "line": "[curious]Sunday, four o'clock. The Mega Team arrived. Twenty-two of them. Laughing."
+   },
+   {
+    "id": "n9",
+    "where": "shot 7, at the end (replaces the last two narrator lines)",
+    "line": "[joy]The ribbon crossed the line! For one second, nobody believed it. Then every balcony of Shanti Apartments went completely wild. Mr. Dutta even blew a conch."
+   },
+   {
+    "id": "n10",
+    "where": "shot 8, at the end",
+    "line": "[soft]Baby won all the chocolates. And then she gave them all away. [kind]Winning is fun. But making friends out of the other team? That's the real victory."
+   }
+  ]
+ },
+ {
+  "id": "s3e04",
+  "season": 3,
+  "n": 4,
+  "title": "The Boy Tied to the Post",
+  "cold_open": [
+   {
+    "who": "narrator",
+    "line": "[soft]The Shanti Apartments lift was older than Baba. On Thursday evening, between the second and third floors... it stopped."
+   },
+   {
+    "who": "narrator",
+    "line": "[whisper]Then the light went out."
+   },
+   {
+    "who": "tublu",
+    "line": "[scared]Okay. Okay. Okay okay okay."
+   },
+   {
+    "who": "narrator",
+    "line": "[gentle]It was dark. It was hot. And Baby's heart was thumping. But she remembered one thing Baba always said. And it would turn out to be the same thing a brave boy did, long, long ago."
+   }
+  ],
+  "narration": [
+   {
+    "id": "n1",
+    "where": "shot 1, at the start (replaces the three opening narrator lines)",
+    "line": "[soft]The old lift had a metal grille door and a fan like a helicopter. On Thursday evening, between the second and third floors, it stopped. Then the light went out."
+   },
+   {
+    "id": "n2",
+    "where": "shot 1, after Tublu's 'skeletons in 2090' line (replaces 'Baby's heart was thumping too...')",
+    "line": "[gentle]Baby's heart was thumping too. But she remembered something Baba always said in a power cut. First, use your voice."
+   },
+   {
+    "id": "n3",
+    "where": "shot 1, at the end (replaces 'Silence. Then...' and 'It took forty minutes...')",
+    "line": "[warm]It took forty minutes for Haru-da the liftman to bring them down by hand. And Baby talked the whole time. To Tublu. To Ma on the stairs. And once, very quietly, to nobody in particular."
+   },
+   {
+    "id": "n4",
+    "where": "shot 2, at the end",
+    "line": "[soft]This next story is a serious one. Some parts are sad. So hold someone's hand if you like. And remember, it ends well."
+   },
+   {
+    "id": "n5",
+    "where": "shot 3, at the start",
+    "line": "[storytelling]Long ago, there was a boy named Shunahshepa. He was not a prince or a hero. He was just a boy. And grown-ups made some very bad choices around him."
+   },
+   {
+    "id": "n6",
+    "where": "shot 4, after 'Even then.'",
+    "line": "[kind]If you ever feel stuck, or scared, or alone, please remember Shunahshepa. Use your voice. Call someone you trust. And keep calling, until someone answers."
+   },
+   {
+    "id": "n7",
+    "where": "shot 5, after 'the last rope fell away.'",
+    "line": "[wonder]One verse. One knot. One verse. One knot. And then, the morning light."
+   },
+   {
+    "id": "n8",
+    "where": "shot 6, after 'chosen by another.'",
+    "line": "[warm]Sometimes family is who you are born to. And sometimes family is who chooses you, and keeps you safe. Both are real."
+   },
+   {
+    "id": "n9",
+    "where": "shot 7, after 'What do you think?' (replaces 'She thought about the lift...')",
+    "line": "[soft]Baby thought about the lift. About the dark. About how, every time she shouted and someone answered, the fear in her chest got a little looser."
+   },
+   {
+    "id": "n10",
+    "where": "shot 8, at the end (replaces the two closing narrator lines)",
+    "line": "[warm]The next day, Baby and Tublu put a sign on the lift. The alarm was fixed that same week. The secretary said it was because of the sign. [playful]Baby said it was because of the shouting."
+   }
+  ]
+ },
+ {
+  "id": "s3e05",
+  "season": 3,
+  "n": 5,
+  "title": "The Three Brothers Who Out-Built the Gods",
+  "cold_open": [
+   {
+    "who": "narrator",
+    "line": "[playful]Mrs. Banerjee wrote the challenge on the board in her scariest chalk."
+   },
+   {
+    "who": "banerjee",
+    "line": "[sure]Craft fair, Monday. Teams of three. One box only. Make FOUR useful things from it."
+   },
+   {
+    "who": "rohan",
+    "line": "[upset]Four from one? That's not a craft. That's a magic trick."
+   },
+   {
+    "who": "narrator",
+    "line": "[mysterious]A magic trick? Maybe. But three brothers once did the very same thing. For the gods. And the gods were watching."
+   }
+  ],
+  "narration": [
+   {
+    "id": "n1",
+    "where": "shot 1, at the start (replaces existing line)",
+    "line": "[warm]On Friday, Mrs. Banerjee had a surprise for the class. A challenge. And she wrote it in her scariest chalk."
+   },
+   {
+    "id": "n2",
+    "where": "shot 2, at the start (replaces existing line)",
+    "line": "[playful]By Saturday morning, a giant box was lying on Baby's living-room floor. And three children were lying around it. Completely out of ideas."
+   },
+   {
+    "id": "n3",
+    "where": "shot 3, at the start",
+    "line": "[storytelling]Long ago, there lived three brothers. They were not gods. They were not kings. They were makers. And they made things so beautifully that even the gods took notice."
+   },
+   {
+    "id": "n4",
+    "where": "shot 3, after 'Not magic. Skill.'",
+    "line": "[kind]Is there something you love to make? Drawings, or Lego, or cakes, or paper boats? Every time you practise, you're a little bit like the Ribhus."
+   },
+   {
+    "id": "n5",
+    "where": "shot 4, after 'Not one cup into four. Three brains into one.'",
+    "line": "[gentle]Friends don't have to think the same. Different ideas are like different colours. Put them together, and you get a whole painting."
+   },
+   {
+    "id": "n6",
+    "where": "shot 5, after Baby's bird feeder line",
+    "line": "[soft]Do you see? Each one thought of someone. Rohan's messy desk. Mishti's show. And Baby's little sparrows."
+   },
+   {
+    "id": "n7",
+    "where": "shot 5, after 'That's three. We need four.' (replaces both existing narrator lines)",
+    "line": "[warm]They worked all Saturday and all Sunday. Baba did the cutting, because the craft knife was not for children. Ma said so, very firmly. Measure. Mark. Cut. Fold. Glue. Paint. And at the end... a pile of scraps."
+   },
+   {
+    "id": "n8",
+    "where": "shot 6, at the end (replaces existing narrator line)",
+    "line": "[playful]They didn't win first prize. That went to a Class 8 solar oven. But they got a special mention: Best Teamwork, and Zero Waste."
+   },
+   {
+    "id": "n9",
+    "where": "shot 7, at the start (replaces existing line)",
+    "line": "[soft]The bird feeder went home to Baby's balcony. And on Tuesday morning, a sparrow came and sat on the pencil perch."
+   },
+   {
+    "id": "n10",
+    "where": "shot 7, at the end",
+    "line": "[kind]Nothing was wasted. Not the box, not the scraps, and not a single idea. [warm]What could you make from one old box?"
+   }
+  ]
+ },
+ {
+  "id": "s3e06",
+  "season": 3,
+  "n": 6,
+  "title": "Girls Who Wrote the Veda",
+  "cold_open": [
+   {
+    "who": "narrator",
+    "line": "[playful]It started at Rhea's birthday party, over chocolate cake."
+   },
+   {
+    "who": "arjun",
+    "line": "[sure]All the old holy books were written by men. Every single one. That's just history."
+   },
+   {
+    "who": "baby",
+    "line": "[sure]Source?"
+   },
+   {
+    "who": "narrator",
+    "line": "[mysterious]Arjun was sure. Everyone was sure. But Baby had a feeling. And somewhere in her own kitchen was someone who had been waiting ten years to tell her the answer."
+   }
+  ],
+  "narration": [
+   {
+    "id": "n1",
+    "where": "shot 1, at the start (replaces existing line)",
+    "line": "[warm]Rhea's birthday party. Balloons, music, and a very big chocolate cake. And one very confident cousin."
+   },
+   {
+    "id": "n2",
+    "where": "shot 1, at the end",
+    "line": "[kind]Here's a little trick for you. When someone says everyone knows something, you can always ask, kindly: how do we know? That's how detectives think."
+   },
+   {
+    "id": "n3",
+    "where": "shot 2, after Baby's question (replaces 'Baba lowered his newspaper...')",
+    "line": "[playful]Baba lowered his newspaper. And slowly, he looked towards the kitchen."
+   },
+   {
+    "id": "n4",
+    "where": "shot 3, at the start",
+    "line": "[storytelling]Long ago, among the wise ones who heard the songs of the Veda, there were women. Brave ones. Clever ones. Each with her own voice."
+   },
+   {
+    "id": "n5",
+    "where": "shot 3, at the end (replaces 'Baby was writing so fast...')",
+    "line": "[playful]Baby was writing so fast her pencil nearly snapped."
+   },
+   {
+    "id": "n6",
+    "where": "shot 4, after 'She MAKES people rishis.'",
+    "line": "[wonder]Imagine a voice so strong that it could make other people wise. That voice is speech. And you have it too."
+   },
+   {
+    "id": "n7",
+    "where": "shot 5, after 'Everything connects.'",
+    "line": "[warm]Do you remember the palm leaves in Grandpa's trunk? Everything Baby learns seems to find its way back home."
+   },
+   {
+    "id": "n8",
+    "where": "shot 6, at the start (replaces existing line)",
+    "line": "[soft]Baby worked on her project for two whole weeks. Five portraits, drawn with Mishti. Ghosha. Apala. Lopamudra. Vishvavara. And in the middle, bigger than the rest... Vak, with a crown made of letters."
+   },
+   {
+    "id": "n9",
+    "where": "shot 7, at the start (replaces both existing narrator lines)",
+    "line": "[curious]Then she sent a photo to Arjun. I am the queen. Source attached. And she waited."
+   },
+   {
+    "id": "n10",
+    "where": "shot 7, at the end",
+    "line": "[kind]Baby didn't win by shouting. She won by sharing. [warm]Girls and boys, everyone has a voice worth hearing. Never let anyone tell you yours doesn't count."
+   }
+  ]
+ },
+ {
+  "id": "s3e07",
+  "season": 3,
+  "n": 7,
+  "title": "The Song Everyone Knows",
+  "cold_open": [
+   {
+    "who": "narrator",
+    "line": "[warm]Cousin Bumba's sacred-thread ceremony. Loud, smoky, crowded, and full of food."
+   },
+   {
+    "who": "narrator",
+    "line": "[soft]Then the priest leaned close to Bumba, and began to whisper a chant into his ear."
+   },
+   {
+    "who": "baby",
+    "line": "[excited]Ma. I KNOW this one. It's literally everywhere. But I don't know what it means."
+   },
+   {
+    "who": "narrator",
+    "line": "[mysterious]The most famous verse in the world. Baby had heard it a thousand times. And she had until lunch to find out what it really says."
+   }
+  ],
+  "narration": [
+   {
+    "id": "n1",
+    "where": "shot 1, at the start (replaces the first two existing narrator lines)",
+    "line": "[playful]Cousin Bumba's sacred-thread ceremony was loud, smoky, crowded, and full of food. Bumba was twelve. His head had been shaved, which made him look like a very surprised egg."
+   },
+   {
+    "id": "n2",
+    "where": "shot 1, before the priest's chant (replaces 'Then the priest leaned towards Bumba...')",
+    "line": "[soft]Then the priest leaned towards Bumba, and began to whisper into his ear."
+   },
+   {
+    "id": "n3",
+    "where": "shot 2, at the start (replaces 'Clue one. On the bench outside.')",
+    "line": "[curious]Clue one. On the bench outside, where it was quieter."
+   },
+   {
+    "id": "n4",
+    "where": "shot 3, at the start",
+    "line": "[storytelling]Long ago, a rishi sat facing the rising sun. And instead of asking for gold, or victory, or anything at all for himself, he asked for just one thing."
+   },
+   {
+    "id": "n5",
+    "where": "shot 3, at the end",
+    "line": "[kind]A bright mind. Isn't that a beautiful thing to wish for? A mind that sees clearly, thinks kindly, and learns every day."
+   },
+   {
+    "id": "n6",
+    "where": "shot 4, at the start (replaces existing narrator line)",
+    "line": "[warm]Clue three. In the dining hall, as lunch was laid out on green banana leaves."
+   },
+   {
+    "id": "n7",
+    "where": "shot 5, after 'Twenty-four!'",
+    "line": "[wonder]Think of it. People have been counting those same twenty-four syllables, in the same rhythm, for three thousand years."
+   },
+   {
+    "id": "n8",
+    "where": "shot 6, at the end",
+    "line": "[soft]Not my mind. Our minds. All of us. Every child, every grown-up. [kind]The light is for everyone. Including you."
+   },
+   {
+    "id": "n9",
+    "where": "shot 7, at the start (replaces existing line)",
+    "line": "[warm]That evening, as the sun went down behind the water tank, Baby sat with Baba and Ma. And for the first time, she chanted it with them."
+   },
+   {
+    "id": "n10",
+    "where": "shot 7, at the end",
+    "line": "[gentle]Tomorrow morning, when the sun comes up, you could try it too. Or just close your eyes and say: may my mind be bright today. [warm]The sun won't mind which words you use."
+   }
+  ]
+ },
+ {
+  "id": "s3e08",
+  "season": 3,
+  "n": 8,
+  "title": "The Healing Chant",
+  "cold_open": [
+   {
+    "who": "narrator",
+    "line": "[soft]Mishti didn't come up to the roof on Monday. Or Tuesday."
+   },
+   {
+    "who": "narrator",
+    "line": "[gentle]On Wednesday, Baby found her on the stairs, hugging her knees."
+   },
+   {
+    "who": "mishti",
+    "line": "[sad]Grandpa fell in the bathroom. He's in hospital. And Ma keeps crying in the kitchen when she thinks I can't hear."
+   },
+   {
+    "who": "narrator",
+    "line": "[soft]Baby didn't know what to say. But up on the roof, something had been growing quietly all season. And it was about to help."
+   }
+  ],
+  "narration": [
+   {
+    "id": "n1",
+    "where": "shot 1, at the start (replaces the first two existing narrator lines)",
+    "line": "[soft]Mishti didn't come up to the roof on Monday. Or Tuesday. On Wednesday, Baby found her on the stairs between the third and fourth floors, hugging her knees."
+   },
+   {
+    "id": "n2",
+    "where": "shot 1, after Mishti's lines (replaces 'Baby sat down next to her...')",
+    "line": "[gentle]Baby sat down next to her. Baba always said that sometimes the best thing to say is nothing. Just sitting. [kind]If a friend of yours is ever sad, you can do that too. Just sit with them."
+   },
+   {
+    "id": "n3",
+    "where": "shot 2, at the start (replaces both existing narrator lines)",
+    "line": "[warm]In the monsoon, they had planted one cucumber seed in an old paint bucket. Nobody expected much. But the vine had climbed the whole wall. And now, four cucumbers hung from it."
+   },
+   {
+    "id": "n4",
+    "where": "shot 2, after 'Try pulling one. Gently.' (replaces 'Mishti tugged the biggest one...')",
+    "line": "[soft]Mishti tugged the biggest one. It came off in her hand with a little snap. No struggle. The vine didn't break."
+   },
+   {
+    "id": "n5",
+    "where": "shot 2, at the end (replaces 'Mishti nodded.')",
+    "line": "[gentle]Mishti nodded. Very slowly."
+   },
+   {
+    "id": "n6",
+    "where": "shot 3, at the start",
+    "line": "[storytelling]Long ago, the rishi Vasishtha wrote a prayer. Families have whispered it at bedsides ever since, holding the hands of people they love."
+   },
+   {
+    "id": "n7",
+    "where": "shot 4, after 'Nobody can pull those off the vine.'",
+    "line": "[kind]When someone we love is unwell, it's okay to feel scared. It's okay to cry. And it helps to remember everything they have given us. That love stays inside you, always."
+   },
+   {
+    "id": "n8",
+    "where": "shot 5, at the start (replaces both existing narrator lines)",
+    "line": "[soft]That evening, the four of them sat on the roof and chanted the verse together, eleven times, as the sky went orange, then purple. Mishti stumbled on the words at first. Then she got them. And every time, her shoulders came down a little."
+   },
+   {
+    "id": "n9",
+    "where": "shot 6, at the start (replaces both existing narrator lines)",
+    "line": "[warm]Grandpa's operation was on Friday. It went well. On Sunday, Mishti took him the biggest cucumber, sliced, with salt and a little chilli, just the way he liked it. He ate the whole thing."
+   },
+   {
+    "id": "n10",
+    "where": "shot 7, after 'Baba and Ma looked at each other.' (replaces that narrator line)",
+    "line": "[curious]Baba and Ma looked at each other and smiled. Because the next adventure... was going to be full of music."
+   }
+  ]
+ },
+ {
+  "id": "s4e01",
+  "season": 4,
+  "n": 1,
+  "title": "Same Lyrics, New Beat",
+  "cold_open": [
+   {
+    "who": "narrator",
+    "line": "[playful]The school fest was in three weeks. And Baby had a plan. An old song. A new beat."
+   },
+   {
+    "who": "narrator",
+    "line": "[excited]BWAAAMP!"
+   },
+   {
+    "who": "rohan",
+    "line": "[sure]Same words. Same tune. You just put drums on it. That's copying, with drums."
+   },
+   {
+    "who": "narrator",
+    "line": "[mysterious]Was Baby copying? Or making something new? The answer was hiding in one of the oldest song books in the world."
+   }
+  ],
+  "narration": [
+   {
+    "id": "n1",
+    "where": "shot 1, at the start (replaces 'The school fest was in three weeks...')",
+    "line": "[warm]Welcome to Season 4. This season is all about music. And it begins on the rooftop, with Baby, a phone, and a big idea."
+   },
+   {
+    "id": "n2",
+    "where": "shot 1, after 'A remix. Old song, new beat. Listen.' (replaces the Tagore description line)",
+    "line": "[soft]It was Tagore's farewell song. The one every Bengali family sings at every goodbye, usually with someone crying into a handkerchief. Now with drums."
+   },
+   {
+    "id": "n3",
+    "where": "shot 2, at the start",
+    "line": "[storytelling]Long ago, the priests of the Veda had beautiful words. But some of them felt the words wanted to fly. So they gave them wings. They gave them music."
+   },
+   {
+    "id": "n4",
+    "where": "shot 4, after 'Agna a yahi vitaye.' (replaces Ma's two singing description lines)",
+    "line": "[wonder]Then Ma sang it. The vowels stretched out, long and wavy. Some notes climbed. Some sank. Some were held so long that Rohan forgot to look unimpressed. And in between came little extra sounds, that weren't in the verse at all."
+   },
+   {
+    "id": "n5",
+    "where": "shot 5, at the start (replaces 'Baby tried it at once. One huge breath.' and 'She went red...')",
+    "line": "[playful]Baby tried it at once. One huge breath. Aaaaaa... She went red. Then purple. Then she sat down, very suddenly."
+   },
+   {
+    "id": "n6",
+    "where": "shot 5, after 'Months of practice.'",
+    "line": "[kind]Beautiful things take practice. If something is hard the first time, that doesn't mean you can't. It just means: not yet."
+   },
+   {
+    "id": "n7",
+    "where": "shot 6, after 'It's remixes all the way down.'",
+    "line": "[warm]Every song you love was built on songs that came before. That's how music grows, like a big family tree."
+   },
+   {
+    "id": "n8",
+    "where": "shot 6, at the end",
+    "line": "[gentle]When you use something someone else made, say thank you. Say their name. It's the kind thing to do, and sometimes it's the rule too."
+   },
+   {
+    "id": "n9",
+    "where": "shot 7, at the start (replaces existing line)",
+    "line": "[soft]Three weeks later, at the school fest, Baby stepped up to the microphone. Her hands were shaking a little. She read from what she'd written on her palm."
+   },
+   {
+    "id": "n10",
+    "where": "shot 7, after Baby's speech (replaces 'The remix got the loudest clap...')",
+    "line": "[joy]The remix got the loudest clap of the morning. And one grandfather cried into his handkerchief, exactly as tradition demands."
+   }
+  ]
+ },
+ {
+  "id": "s4e02",
+  "season": 4,
+  "n": 2,
+  "title": "Where Music Was Born",
+  "cold_open": [
+   {
+    "who": "narrator",
+    "line": "[playful]Baby had one rule about singing. She didn't."
+   },
+   {
+    "who": "baby",
+    "line": "[sure]I can't. I'm tone deaf. When I sing happy birthday, the cake gets scared."
+   },
+   {
+    "who": "narrator",
+    "line": "[curious]But today, she was sitting in a music room. With a harmonium. And a teacher who did not believe in tone deaf."
+   },
+   {
+    "who": "narrator",
+    "line": "[mysterious]And somewhere inside Baby was a voice she had never heard. A voice with a great-great-grandparent... three thousand years old."
+   }
+  ],
+  "narration": [
+   {
+    "id": "n1",
+    "where": "shot 1, at the start (replaces 'Baby had one rule about singing...')",
+    "line": "[warm]Shuktara-di's music room smelled of incense and old wood. A harmonium sat in the corner, waiting. Baby sat as far away from it as she could."
+   },
+   {
+    "id": "n2",
+    "where": "shot 1, after 'Sit.' (replaces 'Baba came too...')",
+    "line": "[playful]Baba came too. To carry the snacks. He held the box very protectively."
+   },
+   {
+    "id": "n3",
+    "where": "shot 1, after 'Sa. Everyone, sing Sa.' (replaces the two goat lines)",
+    "line": "[playful]Baby's Sa came out somewhere between a cough and a goat. Her Re came out like a slightly more confident goat."
+   },
+   {
+    "id": "n4",
+    "where": "shot 2, after Baby's question (replaces 'Baba was chewing...')",
+    "line": "[soft]Baba was chewing. The snack box was already a little lighter."
+   },
+   {
+    "id": "n5",
+    "where": "shot 3, after 'Exactly right.'",
+    "line": "[kind]Isn't that a lovely secret? Your voice has its own home note. Not your friend's. Not the singer on TV. Yours."
+   },
+   {
+    "id": "n6",
+    "where": "shot 3, after 'A bit too far.' (keep the HONK)",
+    "line": "[playful]Tublu leaned on the harmonium to see better. A bit too far."
+   },
+   {
+    "id": "n7",
+    "where": "shot 4, at the start",
+    "line": "[storytelling]Long ago, the story goes, the gods were bored. They wanted something everyone could enjoy. Kings and farmers, grown-ups and children. And so, theatre was born."
+   },
+   {
+    "id": "n8",
+    "where": "shot 5, after 'a song reaches places that words can't.'",
+    "line": "[gentle]Have you ever felt better just by humming? Or felt sad, and a song made you feel understood? That's the magic Grandpa meant."
+   },
+   {
+    "id": "n9",
+    "where": "shot 6, at the start (replaces the two existing narrator lines)",
+    "line": "[soft]At the end, it was Baby's turn. First, she hummed very quietly, until she found the note her voice liked best. Her own Sa. Then she sang. It wobbled in the middle. [warm]But it was definitely a song. And definitely not a goat."
+   },
+   {
+    "id": "n10",
+    "where": "shot 6, after 'There. Introduced.' (replaces 'Then she opened the snack box...')",
+    "line": "[playful]Then she opened the snack box. It was completely empty. [kind]And tonight, try humming until you find your Sa. It's been waiting for you."
+   }
+  ]
+ },
+ {
+  "id": "s4e03",
+  "season": 4,
+  "n": 3,
+  "title": "The Dogs Who Sang for Food",
+  "cold_open": [
+   {
+    "who": "narrator",
+    "line": "[warm]After Durga Puja, the kids of Shanti Apartments visit every flat. They sing one song. And they get sweets."
+   },
+   {
+    "who": "tublu",
+    "line": "[excited]Sweets. Every flat. Every family. Sweets."
+   },
+   {
+    "who": "narrator",
+    "line": "[playful]They had promised to sing slowly. Beautifully. And then Bhulu the dog joined the choir."
+   },
+   {
+    "who": "narrator",
+    "line": "[mysterious]By the sixth flat, things had gone very wrong. And an ancient story was waiting... about dogs who sang for food."
+   }
+  ],
+  "narration": [
+   {
+    "id": "n1",
+    "where": "shot 1, after Tublu's opening line (replaces 'After Durga Puja, the kids visited...')",
+    "line": "[warm]After Durga Puja, the kids visited every flat, sang one song, and got sweets. A Shanti Apartments tradition."
+   },
+   {
+    "id": "n2",
+    "where": "shot 1, after 'Obviously.' (replaces 'Then Bhulu, the building dog...')",
+    "line": "[playful]Then Bhulu, the building dog, got up, wagged his tail once, and followed them."
+   },
+   {
+    "id": "n3",
+    "where": "shot 2, at the start (replaces the first three narrator lines; keep 'Aroooooo!')",
+    "line": "[playful]At the first flat, they sang beautifully. Bhulu sat on the doormat like a very serious conductor. At the second flat, at the high note, Bhulu joined in."
+   },
+   {
+    "id": "n4",
+    "where": "shot 2, before Tublu's fast line (replaces 'By the fourth flat...')",
+    "line": "[excited]By the fourth flat, Tublu was singing twice as fast. By the sixth, it sounded like this."
+   },
+   {
+    "id": "n5",
+    "where": "shot 4, at the start (replaces 'On the stairs, Tublu dropped a sandesh...')",
+    "line": "[curious]On the stairs, Tublu dropped a sandesh. Bhulu ate it in one gulp."
+   },
+   {
+    "id": "n6",
+    "where": "shot 4, at the end (replaces 'Four children became trees...')",
+    "line": "[kind]Four children became trees on the landing. Bhulu sniffed each one, found them extremely boring, and lay down. [gentle]Remember this, little one. Dogs are our friends. But every friend needs space sometimes."
+   },
+   {
+    "id": "n7",
+    "where": "shot 6, at the start",
+    "line": "[storytelling]Long ago, at the edge of a village, a young student saw something very strange. A white dog. And a line of hungry dogs, coming to ask it for help."
+   },
+   {
+    "id": "n8",
+    "where": "shot 8, after the line about the song itself being the treasure",
+    "line": "[soft]Is there something you do only for the prize? A star, a sweet, a gift? Try doing it once just because you love it. It feels different. It feels better."
+   },
+   {
+    "id": "n9",
+    "where": "shot 9, after 'Slow. Like we mean it.' (replaces the two narrator lines)",
+    "line": "[warm]They sang every word. Slowly. Even Bhulu kept it to a polite hum. Old Mrs. Chakraborty, who was eighty-five, had tears in her eyes."
+   },
+   {
+    "id": "n10",
+    "where": "shot 9, at the end (replaces 'She brought warm coconut naru...')",
+    "line": "[kind]She brought warm coconut naru for the kids. And for Bhulu, a plain roti. Because people sweets are not dog food. [soft]That day, the song was the real gift."
+   }
+  ]
+ },
+ {
+  "id": "s4e04",
+  "season": 4,
+  "n": 4,
+  "title": "The Boy Who Told the Truth About His Dad",
+  "cold_open": [
+   {
+    "who": "narrator",
+    "line": "[playful]The form came home on Monday. Father's name and job. Mother's name and job. Easy. For Baby, anyway."
+   },
+   {
+    "who": "narrator",
+    "line": "[soft]But on Tuesday, Aditya hadn't handed his in."
+   },
+   {
+    "who": "s4e04_aditya",
+    "line": "[sad]I don't have anything to write. In the father bit."
+   },
+   {
+    "who": "narrator",
+    "line": "[gentle]Someone told him to make up a name. Aditya didn't want to lie. But he didn't want everyone to know either. And long, long ago, another boy had to answer the very same question."
+   }
+  ],
+  "narration": [
+   {
+    "id": "n1",
+    "where": "shot 1, at the start (replaces 'The form came home on Monday...')",
+    "line": "[warm]On Monday, a form came home from school. Just a few boxes. Names and jobs. It looked so simple."
+   },
+   {
+    "id": "n2",
+    "where": "shot 1, at the end (replaces 'Third try: correct...')",
+    "line": "[playful]Third try: correct. Plus a hole from the eraser."
+   },
+   {
+    "id": "n3",
+    "where": "shot 2, at the start (replaces existing line)",
+    "line": "[soft]But on Tuesday, Baby noticed something. Aditya hadn't handed his in. He was sitting very still."
+   },
+   {
+    "id": "n4",
+    "where": "shot 2, at the end (replaces 'Aditya shrugged...')",
+    "line": "[gentle]Aditya shrugged. Which, Baby knew, meant yes. [kind]Every family looks different. Some have a Ma and a Baba. Some have just a Ma, or just a Baba, or a grandparent, or an aunt. All of them are real families."
+   },
+   {
+    "id": "n5",
+    "where": "shot 3, at the start (replaces existing line)",
+    "line": "[warm]That evening, Ma rolled rotis while Baby told her everything. Ma's rotis were perfect circles. Baby's looked like Australia."
+   },
+   {
+    "id": "n6",
+    "where": "shot 3, after 'From the same book as the singing dogs.' (replaces 'Baba came in too...')",
+    "line": "[playful]Baba came in too, pretending to read the newspaper. Upside down. Ma turned it the right way up, without a word."
+   },
+   {
+    "id": "n7",
+    "where": "shot 4, at the start",
+    "line": "[storytelling]Long ago, there lived a boy called Satyakama, and his mother, Jabala. They didn't have much. But they had one thing that was very precious. They always told each other the truth."
+   },
+   {
+    "id": "n8",
+    "where": "shot 6, after 'The teacher didn't care who his father was.'",
+    "line": "[kind]If you ever feel your family is different, remember Satyakama. Telling the truth about who you are is brave. And the right people will love you for it."
+   },
+   {
+    "id": "n9",
+    "where": "shot 11, at the start (replaces both existing narrator lines)",
+    "line": "[soft]Under Father's name, he wrote: Not applicable. I live with my mother. [warm]And under Mother's job: Nurse. Night shift. She is the best."
+   },
+   {
+    "id": "n10",
+    "where": "shot 12, at the end (replaces 'That was all. Nobody read anything out.')",
+    "line": "[gentle]That was all. Nobody read anything out. Nobody made a fuss. [kind]And Aditya walked home a little taller than before."
+   }
+  ]
+ },
+ {
+  "id": "s4e05",
+  "season": 4,
+  "n": 5,
+  "title": "The Man Under the Cart",
+  "cold_open": [
+   {
+    "who": "narrator",
+    "line": "[playful]Rohan had been stuck on one maths problem for three days. And scratching mosquito bites for three days."
+   },
+   {
+    "who": "rohan",
+    "line": "[upset]My tutor says it's above Olympiad level! I don't GET it!"
+   },
+   {
+    "who": "narrator",
+    "line": "[curious]Old Mr. Bose gave him just one clue. Find the best maths brain in the neighbourhood. The man... under the car."
+   },
+   {
+    "who": "narrator",
+    "line": "[mysterious]Under the car? Which car? And why would a genius live there? Long ago, a king went looking for a man just like that."
+   }
+  ],
+  "narration": [
+   {
+    "id": "n1",
+    "where": "shot 1, at the start (replaces existing line)",
+    "line": "[warm]Up on the rooftop, Rohan sat with his notebook, a pencil, and forty-two mosquito bites. He had counted."
+   },
+   {
+    "id": "n2",
+    "where": "shot 1, after 'Forty-two bites. I counted.' (replaces 'Old Mr Bose...')",
+    "line": "[playful]Old Mr. Bose, a retired maths teacher, peered at the notebook. And laughed."
+   },
+   {
+    "id": "n3",
+    "where": "shot 2, at the start (replaces the three existing narrator lines)",
+    "line": "[playful]Rohan took it literally. Next morning, he lay flat in the lane and looked under every parked car. Car one: Bhulu, fast asleep. Car two: a cricket ball. Car three: a very angry cat. Rohan shot backwards and sat in a puddle."
+   },
+   {
+    "id": "n4",
+    "where": "shot 4, at the start",
+    "line": "[storytelling]Long ago, there was a king who had everything. Gold, cows, palaces. And one night, lying on his roof, he heard two swans talking about him."
+   },
+   {
+    "id": "n5",
+    "where": "shot 5, at the end",
+    "line": "[gentle]Isn't it funny? The wisest person in the land didn't look wise at all. Sometimes the people who know the most are the ones nobody notices."
+   },
+   {
+    "id": "n6",
+    "where": "shot 6, at the start (replaces existing line)",
+    "line": "[playful]Everyone laughed. Then they all looked at Rohan's hand. Scratching."
+   },
+   {
+    "id": "n7",
+    "where": "shot 7, after 'Only then did Raikva teach him.'",
+    "line": "[kind]You can't buy kindness, or wisdom, or friendship. You can only come with an open heart, and ask."
+   },
+   {
+    "id": "n8",
+    "where": "shot 8, at the start (replaces existing line)",
+    "line": "[soft]Ma lit a little diya. Then she blew it out. A thin line of smoke rose up... and disappeared into the evening."
+   },
+   {
+    "id": "n9",
+    "where": "shot 10, after Rohan's offer of money (replaces 'Baby remembered Raikva...')",
+    "line": "[gentle]Baby remembered Raikva. And the king who had to come back, humbler. So she took a breath, and tried again."
+   },
+   {
+    "id": "n10",
+    "where": "shot 12, at the start (replaces existing line)",
+    "line": "[warm]Every Sunday after that, Rohan went back to Bishu-da's garage. Not to pay. To ask. [kind]Who is a Bishu-da in your life? Someone who knows a lot, but you'd never guess? Go and say hello."
+   }
+  ]
+ },
+ {
+  "id": "s4e06",
+  "season": 4,
+  "n": 6,
+  "title": "The Salt in the Water",
+  "cold_open": [
+   {
+    "who": "narrator",
+    "line": "[playful]Baby came back from Junior Science Camp a different person. A person who said one word. A lot."
+   },
+   {
+    "who": "baby",
+    "line": "[sure]Actually, Baba, toast doesn't go brown because it's burning. It's the Maillard reaction."
+   },
+   {
+    "who": "narrator",
+    "line": "[curious]By the second evening, even Bhulu was avoiding her on the stairs. And Baba had a new sign on the fridge. The Actually Count."
+   },
+   {
+    "who": "narrator",
+    "line": "[mysterious]Baby thought she knew everything. But a glass of salty water and one tiny seed were about to prove... she couldn't even see what was right in front of her."
+   }
+  ],
+  "narration": [
+   {
+    "id": "n1",
+    "where": "shot 1, at the start (replaces existing line)",
+    "line": "[warm]Baby came home from Junior Science Camp with a certificate, a sunburn, and a whole new vocabulary."
+   },
+   {
+    "id": "n2",
+    "where": "shot 2, at the end (replaces 'By the second evening...')",
+    "line": "[playful]By the second evening, even Bhulu the stray dog was avoiding her on the stairs."
+   },
+   {
+    "id": "n3",
+    "where": "shot 3, at the start (replaces both existing narrator lines)",
+    "line": "[playful]And on the fridge, Baba stuck up a sign. Actually Count. Baby: twenty-three. Then twenty-four."
+   },
+   {
+    "id": "n4",
+    "where": "shot 5, at the start (replaces existing line)",
+    "line": "[soft]That evening, under the giant banyan tree next door, Baba held up a small red fruit."
+   },
+   {
+    "id": "n5",
+    "where": "shot 6, at the start",
+    "line": "[storytelling]Long ago, a young man came home after twelve years of study. He knew so much. And he was very, very pleased with himself. His father smiled... and handed him a seed."
+   },
+   {
+    "id": "n6",
+    "where": "shot 6, after 'He wanted one more episode. Respect.'",
+    "line": "[kind]The cleverest thing Shvetaketu ever said wasn't an answer. It was: please, explain it to me more. Asking to learn is always smart."
+   },
+   {
+    "id": "n7",
+    "where": "shot 7, after 'Okay, scientist. Take out the salt.' (replaces both existing narrator lines)",
+    "line": "[playful]Baby tried a spoon. Then two fingers. Then she poured the whole glass through the tea strainer. Nothing. Just a wet strainer, and a very damp scientist."
+   },
+   {
+    "id": "n8",
+    "where": "shot 8, after 'Tat tvam asi...'",
+    "line": "[wonder]You can't see the salt. But it's in every drop. Maybe the most important things are like that. Love. Kindness. The goodness inside you. You can't see them, but they're everywhere in you."
+   },
+   {
+    "id": "n9",
+    "where": "shot 9, after 'Pour a little onto a steel plate...' (replaces 'Two days later...')",
+    "line": "[curious]Two days later, the water was gone. And the plate had a thin white crust."
+   },
+   {
+    "id": "n10",
+    "where": "shot 10, after 'Starch gelatinisation is very interesting, actually.' (replaces 'Baby ran to the fridge...')",
+    "line": "[warm]Baby ran to the fridge and wrote a new line. Ma: one. [kind]Learning is wonderful. But the best learners stay curious, and kind, and remember there's always more to know."
+   }
+  ]
+ },
+ {
+  "id": "s4e07",
+  "season": 4,
+  "n": 7,
+  "title": "The Mystery Spirit",
+  "cold_open": [
+   {
+    "who": "narrator",
+    "line": "[excited]Best Small Pandal! The trophy was small, and silver, and shiny. And the kids of Shanti Apartments were very, very proud."
+   },
+   {
+    "who": "baby",
+    "line": "[sure]So, basically... it was us. No help needed. I said so."
+   },
+   {
+    "who": "narrator",
+    "line": "[playful]By the evening, the story had grown so big, Tublu was telling a confused auntie that he had personally invented Durga Puja."
+   },
+   {
+    "who": "narrator",
+    "line": "[mysterious]And then, on the eighth night of Puja, right in the middle of the evening prayers... every light went out."
+   }
+  ],
+  "narration": [
+   {
+    "id": "n1",
+    "where": "shot 1, at the start (replaces both existing narrator lines)",
+    "line": "[warm]Durga Puja in Shanti Apartments. Paper lotuses, a cardboard Himalaya, and judges with clipboards. Two days later, a small silver trophy arrived. Best Small Pandal!"
+   },
+   {
+    "id": "n2",
+    "where": "shot 2, after Baby's first line (replaces the two growing-story narrator lines)",
+    "line": "[playful]By the next day, the story had grown. By the evening, it had grown again. Tublu was telling a confused auntie that he had personally invented Durga Puja."
+   },
+   {
+    "id": "n3",
+    "where": "shot 3, after 'Arms out, everyone. Crowd plan.' (replaces existing line)",
+    "line": "[soft]Ma wrote her phone number on every arm. Even the little Ghosh twins, who thought it was the best thing ever. [kind]Do you know a grown-up's phone number by heart? It's a good thing to learn."
+   },
+   {
+    "id": "n4",
+    "where": "shot 4, at the start (replaces both existing narrator lines)",
+    "line": "[mysterious]On the eighth night of Puja, the pandal was packed. And right in the middle of the evening prayers... every light went out."
+   },
+   {
+    "id": "n5",
+    "where": "shot 5, at the start (replaces both narrator lines around the twins)",
+    "line": "[gentle]Baby pushed through the dark to the trophy table. And there they were. Sitting under it, holding hands, next to a kind lady with two toddlers. They had stayed put, just like Ma said."
+   },
+   {
+    "id": "n6",
+    "where": "shot 6, at the start (replaces the first four narrator lines)",
+    "line": "[excited]Meanwhile, Haru-da the liftman was pulling the generator cord. Mr. Dutta ran out a cable. Mishti's dad was up a ladder with a torch in his mouth. With a cough and a roar, the generator started. [wonder]And the goddess shone again. Gold, and fierce, and calm."
+   },
+   {
+    "id": "n7",
+    "where": "shot 6, before 'Oh.' (replaces 'Baby looked around...')",
+    "line": "[soft]Baby looked around. At Haru-da. At the lady with the toddlers. At the artists who made the goddess, standing quietly at the back."
+   },
+   {
+    "id": "n8",
+    "where": "shot 8, at the start",
+    "line": "[storytelling]Long ago, the gods won a great battle. And just like Tublu, they started to boast. So something mysterious came to teach them a lesson."
+   },
+   {
+    "id": "n9",
+    "where": "shot 12, after 'Tat tvam asi.' / 'Exactly.'",
+    "line": "[kind]Every good thing we do has many helpers. The people who taught us, fed us, kept us safe. Saying thank you to them doesn't make us smaller. It makes our hearts bigger."
+   },
+   {
+    "id": "n10",
+    "where": "shot 13, at the start (replaces existing line)",
+    "line": "[warm]Next morning, the trophy moved to the meeting-point table, with a brand new card. [playful]And one very important P.S. from Tublu."
+   }
+  ]
+ }
+]
