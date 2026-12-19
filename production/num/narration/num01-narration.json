@@ -1,0 +1,79 @@
+[
+ {
+  "id": "nr1",
+  "role": "narrator",
+  "text": "[kind]Once upon a time, in a busy little lane, there was a shop called Ek Number Kirana Store. Dadi had run it for as long as anyone could remember. And this morning, her grandson Babloo had been given one small job.",
+  "before": "b1",
+  "shot": "wipe"
+ },
+ {
+  "id": "nr2",
+  "role": "narrator",
+  "text": "[excited]News ran down the lane faster than a cricket ball. Everything in Dadi's shop now cost five rupees!",
+  "before": "n1",
+  "shot": "crowd"
+ },
+ {
+  "id": "c0",
+  "role": "shunya",
+  "text": "[sarcastic]Zero means nothing, does it? [smug]Hmm... let's see how this shop does without me.",
+  "after": "b3",
+  "shot": "shout"
+ },
+ {
+  "id": "nr3",
+  "role": "narrator",
+  "text": "[curious]Then, on the counter, Dadi's old khata, her big book of accounts, gave a tiny wiggle. Somebody inside it was very, very cross.",
+  "before": "s1",
+  "shot": "khata"
+ },
+ {
+  "id": "nr4",
+  "role": "narrator",
+  "text": "[kind]Shunya floated up over the counter, and three little houses appeared in the air. Hundreds. Tens. Ones.",
+  "before": "s4",
+  "shot": "count"
+ },
+ {
+  "id": "nr5",
+  "role": "narrator",
+  "text": "[curious]Have you ever counted so many things that your fingers ran out? Noor had a sweeter idea.",
+  "before": "n5",
+  "shot": "toffees"
+ },
+ {
+  "id": "nr6",
+  "role": "narrator",
+  "text": "[worried]But Babloo still had the duster in his hand. And Babloo was curious.",
+  "before": "b6",
+  "shot": "squash"
+ },
+ {
+  "id": "nr7",
+  "role": "narrator",
+  "text": "[kind]Shunya's glow went soft and warm, the way Dadi's face does when she tells a very old story.",
+  "before": "s11",
+  "shot": "desi"
+ },
+ {
+  "id": "nr8",
+  "role": "narrator",
+  "text": "[excited]Out in the lane, Babloo's friends were waiting with the bat. And Babloo had a score to show off.",
+  "before": "b9",
+  "shot": "runs"
+ },
+ {
+  "id": "nr9",
+  "role": "narrator",
+  "text": "[kind]Babloo picked up the chalk. One by one, he gave every little zero its seat back.",
+  "before": "d3",
+  "shot": "chalk_back"
+ },
+ {
+  "id": "nr10",
+  "role": "narrator",
+  "text": "[kind]You know, some days you might feel a little like a zero. Small. Quiet. Easy to rub out. But remember Shunya. Sometimes the quietest one is the one holding everything in its place.",
+  "before": "s16",
+  "shot": "end"
+ }
+]
