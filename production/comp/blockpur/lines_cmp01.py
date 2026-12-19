@@ -6,6 +6,7 @@ Voices: voices.json. Audio: voices/cmp01/<line id>.mp3 (ElevenLabs, eleven_v3, m
 """
 LINES = [
     # ---- cold open: Fix-It Point
+    ('n0', 'narrator', "[warmly] Kabir and Chutki were ordinary children, with ordinary round noses and ordinary sticky fingers. And Chutki had one very big question."),
     ('n1', 'narrator', "[warmly] In a busy bazaar there was a tiny computer shop called Fix-It Point. And after school, it belonged to Kabir and his little sister, Chutki."),
     ('c1', 'chutki', "[excited] Whoa! Bhaiya, it built a whole tower in ONE second!"),
     ('k1', 'kabir', "[proudly] I typed build tower. It did the rest."),
@@ -18,8 +19,13 @@ LINES = [
     ('c5', 'chutki', "[delighted] A mouse! A real mouse, next to a computer mouse!"),
     ('m2', 'mausa', "[proudly] Correct. They named it after me. You may call me Mausa-ji."),
     ('k4', 'kabir', "[curious] Because you're a mouse?"),
-    ('m3', 'mausa', "[firmly] Because I'm FAMILY. I have lived in this computer since the days of the floppy disk. And that game of yours? It's not just a game. It's a place."),
-    ('m4', 'mausa', "[excited] Chalo, andar chalte hain!"),
+    ('m3', 'mausa', "[firmly] Because I'm FAMILY. I have lived in this shop since the days of the floppy disk. And children? Never type strange things into that old machine."),
+    ('ka', 'kabir', "[cheerfully] I'll get us some chai. Chutki, don't touch ANYTHING."),
+    ('cq', 'chutki', "[curious] Bhaiya, where does the tower GO? Is there a whole world in there?"),
+    ('cw', 'chutki', "[whispering] Build tower... and... me. Enter!"),
+    ('mx', 'mausa', "[panicked] No no no no, not the Enter key!"),
+    ('ks', 'kabir', "[scared] Chutki, what did you type? Why are my fingers SQUARE?"),
+    ('nx', 'narrator', "[mysteriously] The computer did exactly what it was told. It always does."),
     ('n2', 'narrator', "[mysteriously] And just like that, the whole shop began to fall apart... into blocks."),
     # ---- Blockpur: landing
     ('n3', 'narrator', "[warmly] They landed on soft green grass, under a square sun. Everything here was made of blocks."),
@@ -89,5 +95,6 @@ LINES = [
     ('c15', 'chutki', "[giggles] And nobody asks for gulab jamun."),
     ('c16', 'chutki', "[whispers] Okay, ONE time."),
     # ---- sign-off
+    ('nh', 'narrator', "[softly] You know, Chutki thought the computer was cleverer than her. But it only did what it was told, very, very fast. The thinking, the wondering, the 'what if'? That part was Chutki. And that part is you."),
     ('m18', 'mausa', "[warmly] A computer is super fast, not super smart. Think step by step. This was The Ways of Computers."),
 ]

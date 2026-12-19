@@ -19,6 +19,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
 import voxel as v
 import sets as S
+import real as R
 from voxel import W, H, rgb
 
 FPS = 24
@@ -721,7 +722,7 @@ def back_props(ep, s, t, img, g, info):
         m12 = ep.ev(s, 'm12')
         if m12 and m12['t0'] <= t < ep.ev(s, 'k12')['t1']:
             pop_in(img, old_computers(), 540, 900, t, m12['t0'] + 0.2)
-    if name == 'shop2':
+    if name == 'shop2' and g is not None:
         for lid, kind, (cx, cy) in [('c12', 'phone', (760, 900)), ('c13', 'billing', (300, 900)), ('c14', 'tv', (540, 860))]:
             e = ep.ev(s, lid)
             if e and e['t0'] <= t < ep.ev(s, 'k14')['t1']:
@@ -730,7 +731,7 @@ def back_props(ep, s, t, img, g, info):
         if e and e['t0'] <= t < e['t1'] + 0.6:
             for i, kind in enumerate(['washer', 'traffic', 'microwave']):
                 pop_in(img, icon(kind, 150), 280 + i * 260, 880, t, e['t0'] + (e['t1'] - e['t0']) * (0.25 + i * 0.22))
-    if name == 'try':
+    if name == 'try' and g is not None:
         k15 = ep.ev(s, 'k15')
         bx, by = g.at(7.0, 3.0)
         n = int(min(10, max(0, (t - k15['t0'] - 2) * 0.9)))
@@ -1036,7 +1037,182 @@ def camera(img, cam, p):
     return img.transform((W, H), Image.EXTENT, (x0, y0, x0 + cw, y0 + ch), Image.BILINEAR)
 
 
+
+# ---------------------------------------------------------------- the real world (round, soft art)
+REAL = ('shop', 'board', 'scan', 'pull', 'shop2', 'try')
+
+
+def real_pix(ep, s, who, t):
+    """How far a character has broken into squares (0..1) in the scan and pull shots."""
+    if s['set'] == 'pull':
+        return 1.0
+    if s['set'] != 'scan':
+        return 0.0
+    sc = ep.ev(s, 'scan')
+    if who == 'kabir':
+        ks = ep.ev(s, 'ks')
+        return min(1.0, 0.45 + 0.55 * prog(ks, t)) if ks and t >= ks['t0'] else 0.0
+    x = s['cast'][who][0]
+    if who == 'mausa':
+        x -= 160   # he leapt for the key
+    cross = sc['t0'] + (sc['t1'] - sc['t0']) * (W + 120 - x) / (W + 240)
+    return min(1.0, max(0.0, (t - cross) / 0.9))
+
+
+def real_place(ep, s, who, t):
+    x, y, k = s['cast'][who]
+    a = 1.0
+    ent = s['enter'].get(who)
+    if ent:
+        kind, key = ent
+        e = ep.ev(s, key) if isinstance(key, str) else s['events'][key]
+        if kind == 'peek':
+            q = ease((t - e['t0']) / 0.9)
+            y += (1 - q) * 110
+            a = max(0.0, min(1.0, q))
+        elif kind == 'walkin':
+            p = (t - e['t0'] + 0.3) / 1.0
+            if p < 0:
+                a = 0
+            x -= (1 - ease(min(max(p, 0), 1))) * 700
+        elif kind == 'walkin_r':
+            p = (t - e['t0']) / 1.2
+            x += (1 - ease(min(max(p, 0), 1))) * 600
+        elif kind == 'exit':
+            p = (t - e['t1']) / 1.0
+            if p > 0:
+                x -= ease(min(p, 1)) * 800
+                a = 1.0 if p < 1 else 0.0
+        elif kind == 'leap':
+            p = (t - e['t0']) / 0.7
+            if 0 < p < 1:
+                x -= p * 160
+                y -= math.sin(p * math.pi) * 160
+            elif p >= 1:
+                x -= 160
+    if who == 'chutki' and s['set'] == 'scan':
+        cl = ep.ev(s, 'climb')
+        if cl and t >= cl['t0']:
+            y -= ease(prog(cl, t)) * 70
+    return x, y, k, a
+
+
+def draw_real_actor(ep, s, img, who, t, ev):
+    x, y, k, a = real_place(ep, s, who, t)
+    if a <= 0:
+        return
+    mouth, arm, look, speaking = actor_state(ep, s, who, t, ev)
+    bl = blink(t, SEEDS.get(who, 0))
+    wide = s['set'] in ('scan', 'pull') and who in ('kabir', 'mausa', 'chutki') and real_pix(ep, s, who, t) > 0
+    if speaking:
+        y -= abs(math.sin((t - ev['t0']) * 6)) * 5
+    im, (ax, ay) = R.char(who, mouth, look, speaking, bl and not wide, k, wide)
+    if s['set'] == 'shop2' and who in ('kabir', 'chutki'):
+        e = ep.ev(s, 'r1')
+        if e is None or t < e['t1'] - 0.4:
+            im, (ax, ay) = R.lying(im, who)
+    px = real_pix(ep, s, who, t)
+    if px > 0:
+        im = R.pixelate(im, px)
+    if a < 1:
+        im = im.copy(); im.putalpha(im.getchannel('A').point(lambda q: int(q * a)))
+    img.alpha_composite(im, (int(x - ax), int(y - ay)))
+
+
+def real_scene(ep, s, t, text):
+    name = s['set']
+    info = R.info('board' if name == 'board' else 'room')
+    img = info['bg'].copy()
+    ev = ep.event_at(s, t)
+    if name == 'board':
+        e = ep.ev(s, 'pin')
+        k = ease(prog(e, t, 0.5))
+        note = Image.new('RGBA', (420, 390), (0, 0, 0, 0))
+        d = ImageDraw.Draw(note)
+        d.rectangle([0, 0, 419, 389], fill=(255, 245, 150, 255), outline=(200, 170, 60, 255), width=5)
+        d.ellipse([196, 8, 224, 36], fill=(220, 50, 50, 255))
+        d.text((210, 90), 'BUG #1', font=S.pix(34), fill=(200, 50, 50, 255), anchor='mm')
+        for j, l in enumerate(['Is a computer', 'CLEVER?', 'or just FAST?']):
+            d.text((210, 170 + j * 64), l, font=S.kalam(56), fill=(40, 40, 70, 255), anchor='mm')
+        x0, y0, x1, y1 = info['page']
+        paste_center(img, note.rotate(-4, expand=True, resample=Image.BICUBIC), (x0 + x1) / 2, (y0 + y1) / 2 - (1 - k) * 80,
+                     alpha=k)
+    elif name == 'scan':
+        rect = info['screen']
+        mode, p = 'tower', 1.0
+        cw = ep.ev(s, 'cw')
+        if cw and t >= cw['t0']:
+            mode, p = 'me', prog(cw, t, (cw['t1'] - cw['t0']) * 0.7)
+        sc = ep.ev(s, 'scan')
+        if t >= sc['t0']:
+            mode, p = 'glow', min(1.0, 0.4 + 0.6 * prog(sc, t))
+        if mode == 'me':
+            screen_draw(img, rect, t, 'tower', 1.0)
+            d = ImageDraw.Draw(img)
+            x0, y0, x1, y1 = rect
+            full = 'build tower and me'
+            n = len('build tower') + int((len(full) - len('build tower')) * p)
+            d.rectangle([x0, y0, x1, y0 + 46], fill=(20, 30, 60, 255))
+            d.text((x0 + 14, y0 + 24), '> ' + full[:n] + ('_' if (t * 3) % 1 < 0.5 else ''), font=S.pix(13),
+                   fill=(160, 255, 170, 255), anchor='lm')
+        else:
+            screen_draw(img, rect, t, mode, p)
+    else:
+        back_props(ep, s, t, img, None, info)
+    # scanner lamp
+    if name in ('scan', 'pull'):
+        sc = ep.ev(s, 'scan')
+        if name == 'pull' or (sc and t >= sc['t0']):
+            x0, y0, x1, y1 = R.SCANNER
+            ov = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+            ImageDraw.Draw(ov).rectangle([x0 - 10, y0 - 20, x1 + 10, y0 + 30], fill=(140, 255, 160, 200))
+            img.alpha_composite(ov.filter(ImageFilter.GaussianBlur(14)))
+    order = sorted(s['cast'], key=lambda w_: s['cast'][w_][1])
+    for who in order:
+        draw_real_actor(ep, s, img, who, t, ev)
+    if name == 'scan':
+        sc = ep.ev(s, 'scan')
+        if sc['t0'] <= t < sc['t1'] + 0.4:
+            R.scan_light(img, prog(sc, t))
+    if name == 'shop' and s['i'] == 0:
+        ty = ep.ev(s, 'typing')
+        if ty and ty['t0'] <= t < ty['t1'] and int(t * 10) % 2:
+            x0, y0, x1, y1 = (320, 1172, 600, 1216)
+            ImageDraw.Draw(img).rectangle([x0 + 60, y0 - 6, x0 + 180, y0 + 10], fill=(255, 255, 255, 120))
+    if name == 'shop2':
+        for lid, kind, (cx, cy) in [('c12', 'phone', (790, 760)), ('c13', 'billing', (290, 760)), ('c14', 'tv', (540, 700))]:
+            e = ep.ev(s, lid)
+            if e and e['t0'] <= t < ep.ev(s, 'k14')['t1']:
+                pop_in(img, icon(kind, 170), cx, cy, t, e['t0'])
+        e = ep.ev(s, 'p6')
+        if e and e['t0'] <= t < e['t1'] + 0.6:
+            for i, kind in enumerate(['washer', 'traffic', 'microwave']):
+                pop_in(img, icon(kind, 150), 280 + i * 260, 720, t, e['t0'] + (e['t1'] - e['t0']) * (0.25 + i * 0.22))
+        cw = ep.ev(s, 'catwalk')
+        if cw and cw['t0'] <= t < ep.ev(s, 'm17')['t1']:
+            p = min(1.0, prog(cw, t))
+            cx = 980 - 560 * p
+            sp, (ax, ay) = R.A.draw_char('billo_walk', 'c', 0, 0, 1.0, True)
+            img.alpha_composite(sp, (int(cx - ax), int(1160 - ay - abs(math.sin(t * 9)) * 6)))
+    if name == 'try':
+        k15 = ep.ev(s, 'k15')
+        n = int(min(10, max(0, (t - k15['t0'] - 2) * 0.9)))
+        for i in range(n):
+            sp = v.block_sprite(['red', 'blue', 'yellow', 'teal', 'orange'][i % 5], 48, 13, 24)
+            img.alpha_composite(sp, (int(560 - 24), int(1600 - 48 * (i + 1))))
+        c16 = ep.ev(s, 'c16')
+        if c16 and t >= c16['t0'] - 0.3:
+            cx, cy = 840, 1230
+            ImageDraw.Draw(img).ellipse([cx, cy, cx + 60, cy + 60], fill=(120, 50, 25, 255), outline=(80, 30, 10, 255), width=4)
+            ImageDraw.Draw(img).ellipse([cx + 14, cy + 10, cx + 30, cy + 24], fill=(230, 160, 120, 255))
+    if name == 'pull':
+        img = pull_frame(ep, s, t, img, None, info)
+    return camera(img, s['cam'], prog_shot(s, t))
+
+
 def scene(ep, s, t, text):
+    if s['set'] in REAL:
+        return real_scene(ep, s, t, text)
     name = s['set']
     if name == 'intro':
         return intro_frame(t - s['t0'], text)
@@ -1076,7 +1252,8 @@ def caption(ep, s, t, img):
         return
     if s['set'] == 'end' and ep.ev(s, 'end') and t >= ep.ev(s, 'end')['t0']:
         return
-    slot = s['slot'] or S.build({'pull': 'shop', 'shop2': 'shop', 'try': 'shop', 'board': 'shop'}.get(s['set'], s['set']))['slot']
+    slot = s['slot'] or (R.info('board' if s['set'] == 'board' else 'room')['slot'] if s['set'] in REAL
+                         else S.build(s['set'])['slot'])
     y0, y1 = SLOTS[slot]
     im = caption_img(ev['text'], ev['who'], caption_page(ev, t))
     a = min(1.0, (t - ev['t0']) / 0.12)
@@ -1190,6 +1367,11 @@ def cue_events(ep):
             out.append((ev['peek']['t0'] + 0.3, 'pop'))
         if 'm4' in ev:
             out.append((ev['m4']['t1'] - 0.2, 'sparkle'))
+        if n == 'scan':
+            out.append((ev['cw']['t1'] - 0.3, 'keys'))
+            out.append((ev['scan']['t0'], 'sparkle'))
+            out.append((ev['scan']['t0'] + 0.1, 'whoosh'))
+            out.append((ev['scan']['t0'] + 0.9, 'glitch'))
         if n == 'pull':
             n2 = ev['n2']
             out.append((n2['t0'] + (n2['t1'] - n2['t0']) * 0.35, 'crumble'))
