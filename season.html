@@ -149,6 +149,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
 .sheet .link{display:flex;gap:8px}.sheet .link input{flex:1;font:14px Inter,sans-serif;padding:9px 10px;border-radius:10px;border:1.5px solid #5a4558;background:#1d1420;color:var(--ink)}
 .sheet .link button{border:0;border-radius:99px;padding:9px 16px;font:700 14px Inter,sans-serif;background:var(--acc);color:#2b1a1e;cursor:pointer}
 .sheet button:focus-visible,.sheet a:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:10px}
+.endfade{position:absolute;inset:0;z-index:2;background:#000;opacity:0;pointer-events:none}
 .nudge{position:absolute;z-index:3;left:50%;top:40%;transform:translateX(-50%);border:0;border-radius:99px;padding:12px 20px;background:var(--acc);color:#2b1a1e;font:700 16px Inter,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45);white-space:nowrap}
 .nudge:focus-visible{outline:3px solid #fff}
 .netoff{position:absolute;z-index:4;top:50%;left:16px;right:76px;margin-inline:auto;width:fit-content;max-width:290px;box-sizing:border-box;transform:translateY(-50%);background:#24151f;border:1.5px solid rgba(240,169,72,.55);box-shadow:0 10px 30px rgba(0,0,0,.55);padding:20px 22px 18px;border-radius:18px;font:500 15px/1.55 Inter,system-ui,sans-serif;text-align:center;text-wrap:balance;color:#fff6ea}
@@ -258,6 +259,27 @@ let auto = true; try { auto = localStorage.getItem('wotw.autonext') !== '0'; } c
 /* The closing message (Kunal 2026-12-19). An episode with "storyEnd" (seconds) in its list ends where the story ends;
    the lesson that follows plays only when the viewer turns "Message" on. Off by default, so the stories never feel preachy. */
 let MSGON = false; try { MSGON = localStorage.getItem('wotw.msg') === '1'; } catch(e){}
+/* The story-only ending fades out gently: over the last END_FADE seconds before storyEnd the picture dims and the sound
+   (the music that closes the story) fades, then the episode ends (Kunal 2026-12-19: "it's ending abruptly ... give it a
+   nice and smooth end with music supporting it"). */
+const END_FADE = 2.5;
+function endFade(st, v, se){
+ if (st._fade) return;
+ let ov = st.querySelector('.endfade'); if (!ov){ ov = document.createElement('div'); ov.className = 'endfade'; st.appendChild(ov); }
+ st._fade = true; st._vol = v.volume;
+ const step = () => {
+  if (!st._fade) return;
+  const f = Math.min(1, Math.max(0, (v.currentTime - (se - END_FADE)) / END_FADE));
+  ov.style.opacity = (0.7 * f).toFixed(3);
+  try { v.volume = Math.max(0, st._vol * (1 - f) * (1 - f)); } catch(e){}
+  if (f < 1 && !v.paused) requestAnimationFrame(step);
+ };
+ requestAnimationFrame(step);
+}
+function endFadeOff(st, v){
+ st._fade = false; const ov = st.querySelector('.endfade'); if (ov) ov.style.opacity = 0;
+ try { if (st._vol != null) v.volume = st._vol; } catch(e){}
+}
 const msgBtn = () => `${MSGON ? I.msg : I.msgOff}<span>${MSGON ? 'Message on' : 'Message off'}</span>`;
 let audioMode = false; try { audioMode = localStorage.getItem('wotw.audio') === '1'; } catch(e){}
 let bgAudio = false, userPaused = false, LOCK = {};
@@ -511,7 +533,7 @@ function openSeason(x, id){
 function slide(k){ return feed.querySelector(`.slide[data-i="${k}"]`); }
 function activate(k, opt = {}){
  if (k === cur && !opt.force) return;
- if (cur >= 0){ const old = slide(cur); const m = old && old.querySelector('video,audio'); if (m){ if (PROG && m.currentTime > 0 && EPS[cur]) PROG.tick(EPS[cur], m.currentTime, m.duration); m.pause(); dropHls(m); m.remove(); } old && old.querySelectorAll('.nudge,.nextin,.tf,.qz,.qzf,.qzc').forEach(n => n.remove()); netHide(); clearInterval(nextT); old && old.querySelector('.stage').classList.remove('playing', 'aonly'); }
+ if (cur >= 0){ const old = slide(cur); const m = old && old.querySelector('video,audio'); if (m){ if (PROG && m.currentTime > 0 && EPS[cur]) PROG.tick(EPS[cur], m.currentTime, m.duration); m.pause(); dropHls(m); m.remove(); } old && old.querySelectorAll('.nudge,.nextin,.tf,.qz,.qzf,.qzc,.endfade').forEach(n => n.remove()); if (old){ const os = old.querySelector('.stage'); if (os){ os._fade = false; os._cut = false; } } netHide(); clearInterval(nextT); old && old.querySelector('.stage').classList.remove('playing', 'aonly'); }
  cur = k;
  grid.querySelectorAll('button[data-id]').forEach(b => b.setAttribute('aria-current', b.dataset.id === EPS[k].id ? 'true' : 'false'));
  try { history.replaceState(null, '', CLEAN + '#' + EPS[k].id); } catch(e){}
@@ -595,11 +617,13 @@ function activate(k, opt = {}){
   // "Message" off: the episode ends where the story ends (only when playback runs into that point, not after a seek past it)
   const se = e.storyEnd, tt = v.currentTime;
   if (se && tt < se - 0.5) st._cut = false;
-  if (se && !MSGON && !st._cut && v._lastT != null && v._lastT < se && tt >= se && tt - v._lastT < 2){ st._cut = true; v._lastT = tt; v.pause(); finish(); return; }
+  if (se && !MSGON && !st._cut && tt >= se - END_FADE && tt < se) endFade(st, v, se);
+  else if (st._fade && (MSGON || tt < se - END_FADE)) endFadeOff(st, v);
+  if (se && !MSGON && !st._cut && v._lastT != null && v._lastT < se && tt >= se && tt - v._lastT < 2){ st._cut = true; v._lastT = tt; v.pause(); st._fade = false; try { if (st._vol != null) v.volume = st._vol; } catch(e){} finish(); return; }
   v._lastT = tt;
   paint(st, v); capAt(st, v.currentTime); posState(v); if (PROG && v.currentTime > 0) PROG.tick(e, v.currentTime, v.duration); };
  if (window.WOTW_QUIZ && e.quiz) WOTW_QUIZ.attach(st, v, e);   // tap-to-answer sums (Numbers), quiz.js
- v.onplay = () => { if (st._cut && !MSGON && e.storyEnd && v.currentTime >= e.storyEnd - 0.1){ st._cut = false; v._lastT = 0; v.currentTime = 0; } st.querySelectorAll('.nudge,.nextin').forEach(n => n.remove()); if (NET && NET.k === k && !offNow()) netHide(); clearInterval(nextT); if (PROG && !counted){ counted = true; PROG.played(e, {l: lang, a: useAudio}); } userPaused = false; ppIcon(st, true); st.classList.add('playing'); document.body.classList.add('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'playing'; };
+ v.onplay = () => { if (st._cut && !MSGON && e.storyEnd && v.currentTime >= e.storyEnd - 0.1){ st._cut = false; v._lastT = 0; v.currentTime = 0; } if (!st._fade) endFadeOff(st, v); st.querySelectorAll('.nudge,.nextin').forEach(n => n.remove()); if (NET && NET.k === k && !offNow()) netHide(); clearInterval(nextT); if (PROG && !counted){ counted = true; PROG.played(e, {l: lang, a: useAudio}); } userPaused = false; ppIcon(st, true); st.classList.add('playing'); document.body.classList.add('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'playing'; };
  v.onpause = () => { if (PROG && !v.ended){ PROG.tick(e, v.currentTime, v.duration); PROG.flush(); } ppIcon(st, false); st.classList.remove('playing'); document.body.classList.remove('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'paused'; };
  const finish = () => {
   if (PROG) PROG.done(e, v.duration);

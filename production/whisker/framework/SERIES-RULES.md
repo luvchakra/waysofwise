@@ -43,3 +43,5 @@ Episodes opt in with `Episode(..., rules=True)` (first: ep37, season 4 episode 1
 - `EP.story_end_after = '<line id>'` marks the last story line. The render writes `out/<id>/timing.json` with
   `storyEnd` (end of that line + 0.6 s, before the next line), committed as `review/<id>.json`. Put that number into
   the episode list as `"storyEnd"`: the player's Message toggle (off by default) stops the video there.
+- `storyEnd` is the end of the shot holding that line. Give that shot ~4 s of `post` (no speech) so the music swells on
+  the character and the player's 2.5 s fade lands on music, not on a cut-off word (the Reel copy keeps a short hold).

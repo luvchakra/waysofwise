@@ -12,7 +12,10 @@ unless Kunal asks for that episode.
   it is optional for the viewer: the episode list carries `"storyEnd"` (seconds) and the player stops there unless
   the viewer turns **Message** on (off by default). Every episode records its story end (Whisker: `EP.story_end_after
   = '<line id>'`, the render writes `timing.json`). Kunal 2026-12-19: "this needs to be done for all episodes, for now
-  just do it for this one for review" (ep37 first).
+  just do it for this one for review" (ep37 first). **The story ending is smooth, never abrupt**: after the last
+  story line the music swells for ~4 s on the character (no speech), `storyEnd` is the end of that shot, and the player
+  fades picture and sound over the last 2.5 s (2026-12-19: "it's ending abruptly ... give it a nice and smooth end with
+  music supporting it").
 - One small lesson per episode, told through the story. Calm little cartoons for ages 2 to 16.
 
 ## 2. Narration and feeling

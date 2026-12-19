@@ -308,6 +308,19 @@ class Mix:
         self.add(self.cues, t0 - 0.2, out)
         return len(out)
 
+    def cue_swell(self, f, t):
+        """Series rules: a cue that starts at a story moment (sfx name 'cue:<mood>'), e.g. under the last story line so
+        the music swells as the story ends. The running cue fades out over 1.5 s; the new one plays once to its end."""
+        i0, n = int(max(t, 0) * SR), int(1.5 * SR)
+        seg = self.cues[i0:i0 + n]
+        seg *= np.linspace(1, 0, len(seg))
+        a = load_cue(f) * SWELL_GAIN
+        self.cues[i0 + n:i0 + len(a)] = 0   # only the running cue under the swell; later cues stay
+        fi, fo = int(0.4 * SR), min(int(2.5 * SR), len(a) // 2)
+        a[:fi] *= np.linspace(0, 1, fi)
+        a[-fo:] *= np.linspace(1, 0, fo)
+        self.add(self.cues, t, a)
+
     def cue_cut(self, last, t):
         """Fade the running cue out over 2 s from t (a new cue is starting)."""
         i0, n = int(max(t - 0.2, 0) * SR), int(2.0 * SR)
@@ -361,6 +374,7 @@ class Mix:
 
 CUE_RMS = 0.055     # recorded cue level before ducking (speech is VO_RMS)
 CUE_DUCK = 0.6      # recorded music falls to 40% under speech
+SWELL_GAIN = 2.4    # a story-end swell is the only sound in its last seconds: it sits near speech level
 CUE_MIN = 18.0      # a cue plays at least this long before another cue may replace it (no choppy restarts)
 FUN = ('slide_up', 'slide_down', 'wahwah', 'sparkle', 'tada', 'tiptoe')
 # Kunal 2026-12-19: "lot of noise in overall sound": series-rules episodes keep only tonal effects (no noise bursts)
@@ -420,6 +434,11 @@ def build_audio(ep, path):
         m.rain(lp(mask, 1.0))
     for s in ep.shots:
         for tl, name in s.sfx:
+            if rules and name.startswith('cue:'):   # a music swell at a moment (e.g. the story's last line)
+                f = cue_file(name[4:])
+                if f:
+                    m.cue_swell(f, s.start + (tl() if callable(tl) else tl))
+                continue
             if rules and name not in RULES_SFX:   # series rules: no noise-based effects (steps, sizzle, whoosh, thud)
                 continue
             m.sfx_at(s.start + (tl() if callable(tl) else tl), name)   # a time may be a function (after a line ends)
