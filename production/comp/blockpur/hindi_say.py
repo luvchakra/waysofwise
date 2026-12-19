@@ -7,7 +7,9 @@ import json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 LEX = os.path.join(HERE, '..', '..', 'hindi', 'lexicon.json')
 # compound forms first; plain English words (Jee, Jeebo, Pixel) stay as they are
-EXTRA = {'mausa-ji': 'मौसा-जी', 'computer-ji': 'कंप्यूटर-जी', 'bhaiyaaa': 'भैयाआआ', 'gulab jamun': 'गुलाब जामुन'}
+EXTRA = {'mausa-ji': 'मौसा-जी', 'computer-ji': 'कंप्यूटर-जी', 'bhaiyaaa': 'भैयाआआ', 'gulab jamun': 'गुलाब जामुन',
+         'nimbu pani': 'नींबू पानी', 'ret ghati': 'रेत घाटी', 'oont': 'ऊँट', 'oonts': 'ऊँट', 'chalte hain': 'चलते हैं',
+         'chai patti': 'चाय पत्ती'}
 
 
 def table():
