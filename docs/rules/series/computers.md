@@ -13,6 +13,9 @@ Read [../episodes.md](../episodes.md) first. List: `comp.json`, ids `cmp01`..., 
 - Cliffhanger before the intro; music cues once at mood changes (gain 0.22) with silences; narrator audible and
   carrying the story; Hindi words to ElevenLabs in Devanagari (`hindi_say.py`), Roman captions.
 - Safe zones + characters never cover props: `render.py safecheck <id>` must be 0 (runs in CI).
+- **Kabir (and everyone) stays clear of the PC screen in the real shop** (Kunal, 2026-12-19). Layout: Mausa-ji on the
+  desk left of the screen, Chutki (short) under it, Kabir to its right; Rafiq Chacha far left. The screen is a key prop
+  in every real-shop shot, so `safecheck` fails if anyone covers it.
 - Voices: `voices.json` in the Blockpur kit (ElevenLabs, chosen by Kunal). One take per line, cached.
 - Render: workflow `comp-blockpur.yml` on push of story/lines files or `episodes.txt` (cancel-in-progress; `[skip ci]`
   skips a render). Publish straight to the site once rendered and checked (Kunal, 2026-12-19: "from now on directly upload to website
