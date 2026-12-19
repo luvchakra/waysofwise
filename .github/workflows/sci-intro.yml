@@ -1,0 +1,46 @@
+# The Ways of Science series intro (Kunal 2026-12-19): renders production/sci/framework/intro/intro.py
+# (5.5 s, 1080x1920, ElevenLabs Music jingle intro/music.mp3) and commits intro/out/intro.mp4 + a frame sheet
+# back to the same branch for review. Nothing is uploaded to R2 and no episode changes.
+name: Science intro
+on:
+  push:
+    branches: ['claude/project-thread-t1xls9', 'intro/sci-**']
+    paths: ['production/sci/framework/intro/intro.py', 'production/sci/framework/intro/music.mp3']
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency:
+  group: sci-intro-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: production/sci/framework
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter libcairo2-dev pkg-config
+      - name: Packages and fonts
+        run: |
+          pip install -q pycairo numpy pillow scipy soundfile
+          mkdir -p ~/.fonts
+          for f in ofl/yatraone/YatraOne-Regular.ttf ofl/kalam/Kalam-Regular.ttf ofl/kalam/Kalam-Bold.ttf; do
+            curl -sfL -o ~/.fonts/$(basename $f) "https://raw.githubusercontent.com/google/fonts/main/$f"
+          done
+          fc-cache -f >/dev/null
+      - name: Render
+        run: |
+          python3 intro/intro.py intro/out --sheet
+          python3 intro/intro.py intro/out
+          rm -f intro/out/intro_silent.mp4
+          ls -l intro/out
+      - name: Commit the result to this branch
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          git add -f production/sci/framework/intro/out
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -q -m "Science intro: render ($GITHUB_RUN_ID)"
+          for n in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
