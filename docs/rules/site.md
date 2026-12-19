@@ -29,8 +29,10 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 - Every episode entry needs `"added": "YYYY-MM-DDTHH:MM:SSZ"` (UTC go-live). CI (`added_guard.js`) fails without it.
 - The red **NEW** tag shows for 7 days; only episodes added on/after 2026-12-19 (India) count (`C.NEW_SINCE`). Behind
   a flag, the 7 days start when the flag goes on.
-- **Feature flags:** new episodes carry `"flag": "<key>"` and stay admin-only until Kunal switches the flag on in
-  Admin → Settings → Feature flags. Never switch a flag on yourself. (2026-12-19)
+- **Feature flags: no flag on new episodes** (Kunal, 2026-12-19 15:53 UTC: "no need for feature flag for the new
+  episodes being created, unless told otherwise"). New episodes go public straight away. Add `"flag": "<key>"` only
+  when Kunal asks for one; it then stays admin-only until he switches it on in Admin → Settings → Feature flags.
+  Never switch a flag on yourself.
 
 ## Look and feel
 - Phone first, YouTube-like, child friendly, fast; no heavy libraries. Clean URLs only (`/whisker`, never `/index.html`).
@@ -38,7 +40,8 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 - The player's title and the nugget line under it stay as they are; captions move instead (see `production/CAPTIONS.md`).
 - Link preview card: brief and genuine ("Ages 2 to 16 · Free · No ads"). Don't add query tags to share links. When
   the card changes, use a new image filename so WhatsApp refetches.
-- **Message toggle** (rail button, off by default, remembered per device as `wotw.msg`): an episode with `storyEnd`
+- **Message toggle, Whisker only** (Kunal 2026-12-19: "keep the message toggle feature for whisker episodes only";
+  rail button, off by default, remembered per device as `wotw.msg`): an episode with `storyEnd`
   stops at the end of the story, fading picture and sound over the last 2.5 s (`END_FADE`); with Message on it plays
   on to the closing message. Kunal 2026-12-19: "by default
   keep it off ... to ensure that these videos don't sound too preachy". (2026-12-19)

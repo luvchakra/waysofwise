@@ -11,7 +11,7 @@ unless Kunal asks for that episode.
 - **Whisker only: the story ends on the character's own moment** (e.g. Tiger's "I feel like me again!"). The closing
   message after it is optional for the viewer: the episode list carries `"storyEnd"` (seconds) and the player stops
   there unless the viewer turns **Message** on (off by default). Whisker episodes record their story end
-  (`EP.story_end_after = '<line id>'`, the render writes `timing.json`); ep37 first. **The Message toggle is for Whisker
+  (`EP.story_end_after = '<line id>'`, the render writes `timing.json`); ep37 first, then every Whisker episode (storyEnd = start of the 'end' shot, after a 3.5 s musical hold; "Whisker ending rollout"). **The Message toggle is for Whisker
   episodes only** (Kunal 2026-12-19 15:23 UTC: "keep the message toggle feature for whisker episodes only"); other
   series keep their full ending and get no `storyEnd`. **The story ending is smooth, never abrupt**: after the last
   story line the music swells for ~4 s on the character (no speech), `storyEnd` is the end of that shot, and the player
@@ -84,7 +84,7 @@ unless Kunal asks for that episode.
 audio clean, length. 6. **Publish straight to the website** (Kunal, 2026-12-19: "from now on directly upload to website
 unless i say otherwise"); hold back only if he asks for a review first. 7. Share the phone copy with Kunal so he can
 watch it. Keep the old file at R2 `orig/`. 8. New episode: series JSON entry with
-`"added"` and, until Kunal switches it on, `"flag"`. 9. After replacing any mp4, the HLS and Full text copies must
+`"added"` and no `"flag"` (Kunal 2026-12-19: no feature flag on new episodes unless he asks). 9. After replacing any mp4, the HLS and Full text copies must
 rebuild (their workflows run after every publish workflow; dispatch with `only=<ids> force=true` if not), and
 Whisker's audio-only `<id>.m4a` must be cut from the new video. Update the series JSON `"len"` to the new video.
 Then run the **Media audit** (push a branch `audit/<name>`; report lands on that branch as `media-audit.md`): every
