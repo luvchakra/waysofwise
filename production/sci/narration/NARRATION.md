@@ -140,7 +140,7 @@ Gappu: But why not? He's shiny! His head is a steel tiffin!
 Mili: Question number three. Why does a magnet stick to some things, and not to others?  
 ***Narrator:*** ***Up on the wall, a pair of clever little toes began to tap.***  
 Chipku: Arre wah, magnets! I stick to walls too, you know. No magnet. Just very clever toes.  
-***Narrator:*** ***So out came the big magnet from Dabba's toolbox, and the great magnet hunt began. What do you think will stick?***  
+***Narrator:*** ***And so, the great magnet hunt began. What do you think will stick?***  
 Chipku: Chalo, magnet hunt! Take the big magnet from Dabba's toolbox, and try everything on the counter.  
 Dabba: Ding. Magnet test. Begin.  
 Gappu: Safety pin!  
@@ -190,7 +190,7 @@ Gappu: You made me shorter!
 Mili: Question number four. Why did we get two different answers, for the same Gappu?  
 ***Narrator:*** ***On the wall, someone with a very long tail had been counting too.***  
 Chipku: Arre! Measurement drama! My favourite. Your hands are different sizes. Mili's span is bigger, so she needs fewer of them.  
-***Narrator:*** ***Long, long ago, before rulers and measuring tapes, people measured with the only things they always carried. Their own bodies.***  
+***Narrator:*** ***Two hands. Two answers. So who was right? Maybe... nobody.***  
 Chipku: Long ago in India, people measured with their bodies. An angul was a finger's width. A vitasti, a handspan. A hasta, from the elbow to the fingertip.  
 Dabba: Fact loaded. Problem: every body is different. A hasta in one village was not a hasta in the next.  
 Mili: So when people sold cloth or land, they must have argued.  
@@ -269,7 +269,7 @@ Chipku: Water never disappears. It just changes form. Stay curious. This was The
 
 ## 06. Hot Hand, Cold Hand
 
-***Narrator:*** ***Do you like bath time? Gappu didn't. The bucket was full, the water was steaming, and Gappu was not happy at all.***  
+***Narrator:*** ***Do you like bath time? Gappu didn't. The bucket was full, the water was nice and warm, and Gappu was not happy at all.***  
 Gappu: Aai! The bath water is freezing!  
 Mili: It's not, Gappu! I just felt it. It's warm.  
 Gappu: It's freezing! My hand says so!  

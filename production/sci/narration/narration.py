@@ -53,7 +53,7 @@ N['sci03'] = [
     ('n1', 'narrator', "[kind]Shall I tell you about the day Gappu tried to stick a magnet on a robot? It was a Saturday morning, and the fridge magnet gave him a brand new idea.", 'stick', None),
     ('c0', 'chipku', "[smug]A shiny steel head, and the magnet still falls off? [curious]Hmm... I know a secret about that tiffin.", 'tease', None),
     ('n2', 'narrator', "[curious]Up on the wall, a pair of clever little toes began to tap.", 'chipku_in', None),
-    ('n3', 'narrator', "[excited]So out came the big magnet from Dabba's toolbox, and the great magnet hunt began. What do you think will stick?", 'hunt_on', None),
+    ('n3', 'narrator', "[excited]And so, the great magnet hunt began. What do you think will stick?", 'hunt_on', None),
     ('n4', 'narrator', "[thinking]Gappu stared at Aai's key. It was shiny. It was metal. So why wouldn't it stick? Have you ever been sure about something, and then been surprised?", 'not_iron', None),
     ('n5', 'narrator', "[kind]Then a second magnet came out of the toolbox. And now things got really interesting.", 'poles', None),
     ('n6', 'narrator', "[curious]Mili slid one magnet, slowly, slowly, towards the other...", 'push', None),
@@ -68,7 +68,7 @@ N['sci04'] = [
     ('n1', 'narrator', "[kind]Do you know that feeling, when you are sure you've grown taller? Gappu knew it. On the first day of the month, he stood very, very straight.", 'taller', None),
     ('c0', 'chipku', "[smug]Five spans tall, AND less than four? [curious]Hmm... one of these hands is telling a fib. Or maybe both.", 'tease', None),
     ('n2', 'narrator', "[curious]On the wall, someone with a very long tail had been counting too.", 'chipku_in', None),
-    ('n3', 'narrator', "[kind]Long, long ago, before rulers and measuring tapes, people measured with the only things they always carried. Their own bodies.", 'body', None),
+    ('n3', 'narrator', "[thinking]Two hands. Two answers. So who was right? Maybe... nobody.", 'body', None),
     ('n4', 'narrator', "[excited]Mili ran to Aai's sewing box, and came back with the long yellow measuring tape.", 'tape', None),
     ('n5', 'narrator', "[curious]Mili bent down, looked straight at the tape, and read the number very carefully.", 'reading', None),
     ('n6', 'narrator', "[kind]Gappu held his breath. Had he really grown? What do you think?", 'recorded', None),
@@ -95,7 +95,7 @@ N['sci05'] = [
 ]
 
 N['sci06'] = [
-    ('n1', 'narrator', "[kind]Do you like bath time? Gappu didn't. The bucket was full, the water was steaming, and Gappu was not happy at all.", 'freezing', None),
+    ('n1', 'narrator', "[kind]Do you like bath time? Gappu didn't. The bucket was full, the water was nice and warm, and Gappu was not happy at all.", 'freezing', None),
     ('c0', 'chipku', "[smug]One bucket. Two answers. [curious]Hmm... I think somebody's hand is telling a little fib.", 'tease', None),
     ('n2', 'narrator', "[curious]From his warm spot by the tube light, Chipku had heard every word.", 'chipku_in', None),
     ('n3', 'narrator', "[excited]Out came three steel bowls, a jug of warm water, and the ice tray.", 'bowls', None),
