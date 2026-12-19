@@ -25,7 +25,9 @@ LEX = json.load(open(os.path.join(HERE, 'lexicon.json'), encoding='utf-8'))
 WORDS_LEX = {k: v for k, v in LEX['words'].items() if not k.startswith('_')}
 AMBIG = set(LEX.get('only_next_to_hindi', []))
 
-_RETRO = [('ʈʰ', 'tʰ'), ('ɖʰ', 'dʰ'), ('ʈ', 't'), ('ɖ', 'd'), ('ɽʰ', 'ɾ'), ('ɽ', 'ɾ'), ('ɳ', 'n'), ('ʂ', 'ʃ')]
+_RETRO = [('ʈʰ', 'tʰ'), ('ɖʰ', 'dʰ'), ('ʈ', 't'), ('ɖ', 'd'), ('ɽʰ', 'ɾ'), ('ɽ', 'ɾ'), ('ɳ', 'n'), ('ʂ', 'ʃ'), ('ɾ', 'ɹ')]
+# The last pair (2026-12-19): the American and British Kokoro voices say the Hindi tapped r as a d ("Rumi" came
+# out "Dromi", "roti" "droughty", "Tara" "Tada" in the English ear-check), so for them it becomes an English r.
 _WORD = re.compile(r"[A-Za-z]+(?:'[A-Za-z]+)?")
 
 

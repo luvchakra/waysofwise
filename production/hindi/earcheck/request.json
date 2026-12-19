@@ -2,14 +2,71 @@
  "_how": "Respellings to try, per series. edge: Microsoft voices (English letters). hi: Kokoro voices (Devanagari). add_pairs: [word, role] to test even if no line has it yet. Pushing this file on a claude/** branch runs .github/workflows/hindi-earcheck.yml.",
  "eng": {
   "edge": {
-   "shabdpur": ["Shubdpur", "Shubdpoohr", "Shubdpuhr", "Shubd-poor"],
-   "tara": ["Taara", "Tahrah"],
-   "idli": ["Idlee"],
-   "roti": ["Rotee"],
-   "samosa": ["Suhmosa"],
-   "kaalu": ["Kaaloo", "Kahloo"],
-   "bittus": ["Bittooz", "Bittoos"],
-   "hai": ["Haay"]
+   "shabdpur": [
+    "Shubdpuhr",
+    "Shabdpur",
+    "Shubd-pur",
+    "Shubdpoor"
+   ],
+   "chalo": [
+    "Chaloh",
+    "Chulo",
+    "Chuh-lo"
+   ],
+   "paratha": [
+    "Puhraataa",
+    "Paraatha",
+    "Purahta"
+   ],
+   "chompu": [
+    "Chohmpoo",
+    "Chompu",
+    "Chome-poo"
+   ],
+   "nanu": [
+    "Nahnoo",
+    "Naanu",
+    "Nahnu"
+   ],
+   "arre": [
+    "Arey",
+    "Uhray",
+    "Array"
+   ],
+   "hai": [
+    "Haay",
+    "Haaye"
+   ],
+   "kaalu": [
+    "Kahlu",
+    "Kaalu",
+    "Kaa-loo",
+    "Kahloo"
+   ],
+   "idli": [
+    "Idlee"
+   ],
+   "roti": [
+    "Rohtee",
+    "Roe-tee",
+    "Rotee"
+   ],
+   "dal": [
+    "Dahl",
+    "Dhaal",
+    "Daal"
+   ]
+  },
+  "hi": {
+   "shabdpur": [
+    "शब्द्पुर"
+   ],
+   "chompu": [
+    "चॉम्पू"
+   ],
+   "bittu": [
+    "बिट्टु"
+   ]
   }
  }
 }
