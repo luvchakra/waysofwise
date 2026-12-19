@@ -35,6 +35,9 @@ jobs:
           python3 render.py intro
           for ID in $(grep -E '^cmp[0-9]{2}$' episodes.txt); do python3 render.py video $ID 4; done
           ls -l out
+          # GitHub refuses files over 100 MB: keep the full-size masters as 90 MB parts (cat cmp01.mp4.part* > cmp01.mp4)
+          for f in out/*.mp4; do if [ $(stat -c %s "$f") -gt 95000000 ]; then split -b 90M -d "$f" "$f.part"; rm "$f"; fi; done
+          ls -l out
       - name: Commit the results to this branch
         if: always()
         run: |
