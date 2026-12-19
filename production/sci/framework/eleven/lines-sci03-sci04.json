@@ -1,0 +1,682 @@
+[
+ {
+  "episode": "sci03",
+  "line": "n1",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[warmly] Shall I tell you about the day गप्पू tried to stick a magnet on a robot? It was a Saturday morning, and the fridge magnet gave him a brand new idea.",
+  "file": "production/sci/framework/eleven/mp3/narrator_edfc5534ed3709e2.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "n2",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[curious] Up on the wall, a pair of clever little toes began to tap.",
+  "file": "production/sci/framework/eleven/mp3/narrator_2164924516135cc9.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "n3",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[excited] And so, the great magnet hunt began. What do you think will stick?",
+  "file": "production/sci/framework/eleven/mp3/narrator_db7f058cb1d9a62b.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "n4",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[thoughtful] गप्पू stared at Aai's key. It was shiny. It was metal. So why wouldn't it stick? Have you ever been sure about something, and then been surprised?",
+  "file": "production/sci/framework/eleven/mp3/narrator_453905bdba518509.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "n5",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[warmly] Then a second magnet came out of the toolbox. And now things got really interesting.",
+  "file": "production/sci/framework/eleven/mp3/narrator_9730c044a87b7de1.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "n6",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[curious] मिली slid one magnet, slowly, slowly, towards the other...",
+  "file": "production/sci/framework/eleven/mp3/narrator_c469dbc4c080b43d.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "n7",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[thoughtful] But the biggest surprise was still waiting. And all it needed was a piece of thread.",
+  "file": "production/sci/framework/eleven/mp3/narrator_72107824fb7b2fee.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "n8",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[curious] The magnet turned, and wobbled, and slowly, slowly, came to a stop.",
+  "file": "production/sci/framework/eleven/mp3/narrator_72ef3d76b80b4fb8.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "n9",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[warmly] Long, long ago, sailors on wide blue seas, far from home, watched a magnet do exactly the same thing. And it showed them the way back.",
+  "file": "production/sci/framework/eleven/mp3/narrator_20f983cf4cbe84a9.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "n10",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[warmly] You see, some things pull together, and some things push apart. Magnets are like that. And sometimes, so are brothers and sisters.",
+  "file": "production/sci/framework/eleven/mp3/narrator_23791a320b2ceeca.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "n11",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[happy] Now, little scientist, would you like to make your very own compass?",
+  "file": "production/sci/framework/eleven/mp3/narrator_ab9be3db5c6e5957.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "c0",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[smugly] A shiny steel head, and the magnet just falls off? [curious] Hmm... I know a secret about that tiffin. And it is not what you think.",
+  "file": "production/sci/framework/eleven/mp3/chipku_4df2e0d8baabb70a.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "g1",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[excited] Look, दीदी! The magnet sticks to the fridge. Let's stick one on डब्बा!",
+  "file": "production/sci/framework/eleven/mp3/gappu_2ba0e6e8c82c72b1.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "d1",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "[surprised] Clunk. Magnet on the floor. I am not a fridge.",
+  "file": "production/sci/framework/eleven/mp3/dabba_433032198774d4ed.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "g2",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[curious] But why not? He's shiny! His head is a steel tiffin!",
+  "file": "production/sci/framework/eleven/mp3/gappu_8cce551d7ea098e9.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "m1",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[curious] Question number three. Why does a magnet stick to some things, and not to others?",
+  "file": "production/sci/framework/eleven/mp3/mili_78111290ea70d576.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "c1",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[happy] अरे वाह, magnets! I stick to walls too, you know. No magnet. Just very clever toes.",
+  "file": "production/sci/framework/eleven/mp3/chipku_6e0a7d3e116a30b1.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "c2",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] चलो, magnet hunt! Take the big magnet from Dabba's toolbox, and try everything on the counter.",
+  "file": "production/sci/framework/eleven/mp3/chipku_a9aad4d739ae676f.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "d2",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Ding. Magnet test. Begin.",
+  "file": "production/sci/framework/eleven/mp3/dabba_b86be6d82fde03a3.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "g3",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[excited] Safety pin!",
+  "file": "production/sci/framework/eleven/mp3/gappu_68855c643a273b23.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "d3",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Sticks.",
+  "file": "production/sci/framework/eleven/mp3/dabba_660c2d9b7edb0459.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "g4",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "Eraser!",
+  "file": "production/sci/framework/eleven/mp3/gappu_ecf1e7f602711484.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "d4",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "No stick.",
+  "file": "production/sci/framework/eleven/mp3/dabba_30320c7692aa5647.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "g5",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "Paper clip. And Aai's key!",
+  "file": "production/sci/framework/eleven/mp3/gappu_e11453f51620d3a1.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "d5",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Clip: sticks. Key: no stick.",
+  "file": "production/sci/framework/eleven/mp3/dabba_5445d8d54904ee9d.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "g6",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[shocked] But the key is metal!",
+  "file": "production/sci/framework/eleven/mp3/gappu_ccc281f0f7bfe309.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "c3",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[smugly] Metal, yes. Iron, no. Magnets pull iron, and a few metals like nickel and cobalt. Brass keys, aluminium foil, most steel spoons? Not interested.",
+  "file": "production/sci/framework/eleven/mp3/chipku_da0f01feaeccca15.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "m2",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[thoughtful] And Dabba's head is a steel tiffin, the kind magnets ignore. So he's magnet-proof!",
+  "file": "production/sci/framework/eleven/mp3/mili_74f488926b4cf802.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "d6",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "[proudly] Magnet-proof. Adding it to my skills.",
+  "file": "production/sci/framework/eleven/mp3/dabba_b32261cf0abace54.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "c4",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] Now the fun part. Every magnet has two ends, where it pulls the strongest. The poles. A north pole, and a south pole.",
+  "file": "production/sci/framework/eleven/mp3/chipku_ff9eca0553c5c5c4.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "m3",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[curious] What happens if I bring two magnets close?",
+  "file": "production/sci/framework/eleven/mp3/mili_ebf29fe3274bbe72.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "g7",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[surprised] It's running away! The magnet is scared!",
+  "file": "production/sci/framework/eleven/mp3/gappu_742b6ba24079ee9e.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "c5",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] Same poles push each other away. North and north. South and south. Opposite poles pull together.",
+  "file": "production/sci/framework/eleven/mp3/chipku_ac7aef6d7fc4ca66.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "d7",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Fact loaded. Opposites attract. Same ones run away. Like गप्पू at bath time.",
+  "file": "production/sci/framework/eleven/mp3/dabba_8bcaeb2d52c5200e.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "g8",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[upset] Hey!",
+  "file": "production/sci/framework/eleven/mp3/gappu_fb7cff7411134ffd.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "c6",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "Now hang one magnet from a thread, and let it turn all by itself.",
+  "file": "production/sci/framework/eleven/mp3/chipku_fa131278aafe9a56.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "m4",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[surprised] It stopped. Pointing at the window. I'll spin it again. [in awe] Same way. Every time!",
+  "file": "production/sci/framework/eleven/mp3/mili_bb51d8bff8549283.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "d8",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Direction check. North to south. Every time.",
+  "file": "production/sci/framework/eleven/mp3/dabba_ef5684309d80221d.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "c7",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[in awe] The Earth itself behaves like a giant magnet. Sailors used this for hundreds of years to find their way across the sea. A compass.",
+  "file": "production/sci/framework/eleven/mp3/chipku_6de4a04cc40b7885.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "g9",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[in awe] So a magnet is a map that can't talk.",
+  "file": "production/sci/framework/eleven/mp3/gappu_d887f5b99780a027.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "c8",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[warmly] Better than some maps that can.",
+  "file": "production/sci/framework/eleven/mp3/chipku_d16a7b6fded182b0.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "d9",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Wonder Words! Magnetic: pulled by a magnet, like iron. Poles: the two ends, where a magnet is strongest. Compass: a magnet that shows north and south.",
+  "file": "production/sci/framework/eleven/mp3/dabba_28ae25d93e40ef31.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "m5",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[excited] Try it at home! With a grown-up, rub a needle on a magnet many times, always in one direction. Float it on a leaf in a bowl of water. Which way does it turn?",
+  "file": "production/sci/framework/eleven/mp3/mili_b2b6fbf676fc5ada.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "a1",
+  "role": "aai",
+  "voice_id": "mQJ1qmU7GLkqK1RNbM4L",
+  "text": "[warmly] And keep the magnets far away from my phone.",
+  "file": "production/sci/framework/eleven/mp3/aai_b62278d665627d85.mp3"
+ },
+ {
+  "episode": "sci03",
+  "line": "c9",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] Magnets pull iron, not everything shiny. [warmly] Stay curious. This was The Ways of Science.",
+  "file": "production/sci/framework/eleven/mp3/chipku_0d3bc9977f9fe603.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "n1",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[warmly] Do you know that feeling, when you are sure you've grown taller? गप्पू knew it. On the first day of the month, he stood very, very straight.",
+  "file": "production/sci/framework/eleven/mp3/narrator_699bde27260b3ab2.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "n2",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[curious] On the wall, someone with a very long tail had been counting too.",
+  "file": "production/sci/framework/eleven/mp3/narrator_149d8143888459fd.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "n3",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[thoughtful] Two hands. Two answers. So who was right? Maybe... nobody.",
+  "file": "production/sci/framework/eleven/mp3/narrator_a760365b8e952880.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "n4",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[excited] मिली ran to Aai's sewing box, and came back with the long yellow measuring tape.",
+  "file": "production/sci/framework/eleven/mp3/narrator_9a96b9ea02345e20.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "n5",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[curious] मिली bent down, looked straight at the tape, and read the number very carefully.",
+  "file": "production/sci/framework/eleven/mp3/narrator_9f9551895e842c64.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "n6",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[warmly] गप्पू held his breath. Had he really grown? What do you think?",
+  "file": "production/sci/framework/eleven/mp3/narrator_c4eac8bbdc4862d6.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "n7",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[smugly] But गप्पू was not finished. He had spotted someone else to measure.",
+  "file": "production/sci/framework/eleven/mp3/narrator_dbb22172e21169a7.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "n8",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[thoughtful] Rulers are straight. Tails are not. This needed a cleverer plan.",
+  "file": "production/sci/framework/eleven/mp3/narrator_d098dd04fc86b02f.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "n9",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[curious] मिली pulled the thread straight along the ruler, and found the mark.",
+  "file": "production/sci/framework/eleven/mp3/narrator_da4f6f9c3dcc39c7.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "n10",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[warmly] And here is something to remember. Every one of us grows at our own speed. Big or small, a centimetre or ten, every bit of you counts.",
+  "file": "production/sci/framework/eleven/mp3/narrator_72a80063e87e46d6.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "n11",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[happy] Now, how tall are you today, little scientist? Let's find out.",
+  "file": "production/sci/framework/eleven/mp3/narrator_21e7f2f799986abf.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "c0",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[smugly] Five spans tall, AND less than four? [curious] Hmm... one of these hands is not telling the truth. Or maybe both!",
+  "file": "production/sci/framework/eleven/mp3/chipku_d3a51450bca9117d.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "g1",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[proudly] I've grown! I'm sure I'm taller than last दिवाली.",
+  "file": "production/sci/framework/eleven/mp3/gappu_207b3d3260600937.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "m1",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[smugly] Prove it.",
+  "file": "production/sci/framework/eleven/mp3/mili_75d149fc15c13938.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "g2",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[confidently] Easy. One, two, three, four, five handspans! I'm five गप्पू-spans tall!",
+  "file": "production/sci/framework/eleven/mp3/gappu_54a9cafb3519025e.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "m2",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "Let me check. One, two, three... [surprised] not even four मिली-spans.",
+  "file": "production/sci/framework/eleven/mp3/mili_376636111d497e64.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "g3",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[upset] You made me shorter!",
+  "file": "production/sci/framework/eleven/mp3/gappu_0f4a54864bfb74f8.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "m3",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[curious] Question number four. Why did we get two different answers, for the same गप्पू?",
+  "file": "production/sci/framework/eleven/mp3/mili_d96f3737a04ded42.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "c1",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[happy] अरे! Measurement drama! My favourite. [confidently] Your hands are different sizes. Mili's span is bigger, so she needs fewer of them.",
+  "file": "production/sci/framework/eleven/mp3/chipku_40415a91cd6aea88.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "c2",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "Long ago in India, people measured with their bodies. An अंगुल was a finger's width. A वितस्ति, a handspan. A हस्त, from the elbow to the fingertip.",
+  "file": "production/sci/framework/eleven/mp3/chipku_f48c6cc8283576ce.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "d1",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Fact loaded. Problem: every body is different. A हस्त in one village was not a हस्त in the next.",
+  "file": "production/sci/framework/eleven/mp3/dabba_7bf640ab4dc10735.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "m4",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[thoughtful] So when people sold cloth or land, they must have argued.",
+  "file": "production/sci/framework/eleven/mp3/mili_eefe7481a5b8c594.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "c3",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[sarcastic] Oh, plenty of arguing. [confidently] So the world agreed on one standard unit of length. The metre.",
+  "file": "production/sci/framework/eleven/mp3/chipku_44fdc50e32877640.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "d2",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "One metre is one hundred centimetres. One centimetre is ten millimetres. The same in Pune, in Delhi, and on the Moon.",
+  "file": "production/sci/framework/eleven/mp3/dabba_b0f25b58fa18a3c7.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "m5",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[excited] Aai's measuring tape!",
+  "file": "production/sci/framework/eleven/mp3/mili_e6e299145276d227.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "g4",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[worried] Careful! Start from my feet.",
+  "file": "production/sci/framework/eleven/mp3/gappu_573beb4b28f2dfea.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "c4",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] Rule one: start from the zero mark. Rule two: look straight at the mark, not from the side.",
+  "file": "production/sci/framework/eleven/mp3/chipku_aea217c5f4c085c1.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "m6",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[thoughtful] From the side, the line seems to jump. Okay, straight on... [happy] one hundred and twelve centimetres!",
+  "file": "production/sci/framework/eleven/mp3/mili_5228426846839af0.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "d3",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Recorded. गप्पू: one hundred and twelve centimetres. Last दिवाली: one hundred and six.",
+  "file": "production/sci/framework/eleven/mp3/dabba_89c8523aa0756d31.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "g5",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[happy] I grew! Six whole centimetres! Told you!",
+  "file": "production/sci/framework/eleven/mp3/gappu_91c2fb754f0833a7.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "g6",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[smugly] Now measure चिपकू. Ha! He's all wiggly.",
+  "file": "production/sci/framework/eleven/mp3/gappu_51845333740eae4a.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "c5",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[surprised] Excuse me?",
+  "file": "production/sci/framework/eleven/mp3/chipku_6b9665605c83d424.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "m7",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[thoughtful] A straight ruler won't work on a curvy tail...",
+  "file": "production/sci/framework/eleven/mp3/mili_05a5fde8c7cf500b.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "c6",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] Use a thread. Lay it along the curve. Mark the end. Then pull it straight, and measure the thread.",
+  "file": "production/sci/framework/eleven/mp3/chipku_0212b6e6f347776c.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "m8",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[happy] चिपकू is... eleven centimetres long. Tail included.",
+  "file": "production/sci/framework/eleven/mp3/mili_fba221207ec1a2f9.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "c7",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[proudly] Six of those are tail. Very stylish.",
+  "file": "production/sci/framework/eleven/mp3/chipku_9735eb2b75d16080.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "d4",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Wonder Words! Measurement: comparing something with a standard unit. Metre: the standard unit of length. Centimetre: one hundredth of a metre.",
+  "file": "production/sci/framework/eleven/mp3/dabba_37bc03ca1fc49aa5.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "m9",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[excited] Try it at home! Measure curvy things with a thread: a bangle, a leaf, the edge of a रोटी. And mark your height every month in your Why Diary!",
+  "file": "production/sci/framework/eleven/mp3/mili_1d562c78e0409d66.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "a1",
+  "role": "aai",
+  "voice_id": "mQJ1qmU7GLkqK1RNbM4L",
+  "text": "[warmly] On a paper stuck to the wall, please. Not on the wall.",
+  "file": "production/sci/framework/eleven/mp3/aai_c8eb31c2c74ded18.mp3"
+ },
+ {
+  "episode": "sci04",
+  "line": "c8",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] Measure with units everyone shares. [warmly] Stay curious. This was The Ways of Science.",
+  "file": "production/sci/framework/eleven/mp3/chipku_5894ca24ad615742.mp3"
+ }
+]
