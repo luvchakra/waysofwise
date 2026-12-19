@@ -1,0 +1,79 @@
+[
+ {
+  "episode": "eng02",
+  "line": "nr1",
+  "role": "narrator",
+  "text": "[kind]Rumi had been up since sunrise. She had made a big, bright welcome poster for every passenger at Shabdpur Junction.",
+  "place": "before=r1"
+ },
+ {
+  "episode": "eng02",
+  "line": "nr2",
+  "role": "narrator",
+  "text": "[curious]But Chompu the goat was hungry again. And today, she was a very fussy eater.",
+  "place": "shot=nibble"
+ },
+ {
+  "episode": "eng02",
+  "line": "m0",
+  "role": "myna",
+  "text": "[sarcastic]Only the naming words? [smug]Hmm. That goat has excellent taste. And these children have a lot to learn.",
+  "place": "after=r2"
+ },
+ {
+  "episode": "eng02",
+  "line": "nr3",
+  "role": "narrator",
+  "text": "[kind]Down from the clock tower, in a flutter of black feathers, came Myna Ma'am. She knew the name of everything on the platform.",
+  "place": "before=m1"
+ },
+ {
+  "episode": "eng02",
+  "line": "nr4",
+  "role": "narrator",
+  "text": "[excited]And so began the great Noun Hunt. Rumi and Bittu looked up, and down, and all around.",
+  "place": "before=b4"
+ },
+ {
+  "episode": "eng02",
+  "line": "nr5",
+  "role": "narrator",
+  "text": "[thinking]Then Myna Ma'am looked straight at Chompu. There are lots of goats in the world. But is there anyone quite like her?",
+  "place": "shot=common"
+ },
+ {
+  "episode": "eng02",
+  "line": "nr6",
+  "role": "narrator",
+  "text": "[joy]Rumi took her chalk, and filled every blank on the poster, one naming word at a time.",
+  "place": "shot=fill_in"
+ },
+ {
+  "episode": "eng02",
+  "line": "nr7",
+  "role": "narrator",
+  "text": "[smug]Now Bittu was feeling very clever. A little bit too clever.",
+  "place": "before=b11"
+ },
+ {
+  "episode": "eng02",
+  "line": "nr8",
+  "role": "narrator",
+  "text": "[surprised]Meanwhile, Chompu had found something new to nibble. A little card with her very own name on it.",
+  "place": "shot=name_tag"
+ },
+ {
+  "episode": "eng02",
+  "line": "nr9",
+  "role": "narrator",
+  "text": "[kind]As the sun climbed over the hills, Myna Ma'am handed out three new tickets.",
+  "place": "shot=ticket_words"
+ },
+ {
+  "episode": "eng02",
+  "line": "nr10",
+  "role": "narrator",
+  "text": "[kind]Look around you right now. Everything you can see has a name. Even you. And your name is the most special noun of all.",
+  "place": "before=r11"
+ }
+]
