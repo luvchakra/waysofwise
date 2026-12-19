@@ -51,6 +51,7 @@ jobs:
           python3 make.py "$story" reel 4
           mkdir -p ../../../result && cp out/${{ matrix.id }}/${{ matrix.id }}.mp4 ../../../result/${{ matrix.id }}$sfx.mp4
           cp out/${{ matrix.id }}/poster.jpg ../../../result/${{ matrix.id }}$sfx.jpg
+          cp out/${{ matrix.id }}/timing.json ../../../result/${{ matrix.id }}$sfx.json
       - uses: actions/upload-artifact@v4
         with: {name: '${{ matrix.id }}-${{ matrix.variant }}', path: result/*, retention-days: 7}
   commit:

@@ -210,7 +210,7 @@ header.top .bk{transition:opacity .3s,visibility .3s}
 <meta name="apple-mobile-web-app-title" content="Ways of Wise">
 <script src="install.js?v=20261215a" defer></script>
 <script src="share.js?v=20261215e" defer></script>
-<script src="quiz.js?v=20261219a" defer></script>
+<script src="quiz.js?v=20261219b" defer></script>
 <link rel="stylesheet" href="/loader.css">
 </head>
 <body>
@@ -241,6 +241,8 @@ const I = {
  snd:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg>',
  mute:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>',
  auto:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l10 7-10 7z" fill="currentColor"/><path d="M19 5v14"/></svg>',
+ msg:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>',
+ msgOff:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z" opacity=".7"/><path d="M3 21L21 3"/></svg>',
  autoOff:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l10 7-10 7z" fill="currentColor" opacity=".7"/><path d="M19 5v14"/><path d="M3 21L21 3"/></svg>',
  head:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg>',
  off:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11.5l3 3 3-3"/></svg>',
@@ -253,6 +255,10 @@ const I = {
 const feed = document.getElementById('feed'), grid = document.getElementById('grid'), drawer = document.getElementById('drawer');
 const toastEl = document.getElementById('toast');
 let auto = true; try { auto = localStorage.getItem('wotw.autonext') !== '0'; } catch(e){}
+/* The closing message (Kunal 2026-12-19). An episode with "storyEnd" (seconds) in its list ends where the story ends;
+   the lesson that follows plays only when the viewer turns "Message" on. Off by default, so the stories never feel preachy. */
+let MSGON = false; try { MSGON = localStorage.getItem('wotw.msg') === '1'; } catch(e){}
+const msgBtn = () => `${MSGON ? I.msg : I.msgOff}<span>${MSGON ? 'Message on' : 'Message off'}</span>`;
 let audioMode = false; try { audioMode = localStorage.getItem('wotw.audio') === '1'; } catch(e){}
 let bgAudio = false, userPaused = false, LOCK = {};
 /* Languages. An episode lists its dubs in episodes.json: "langs": {"hi": {"name": "हिंदी", "title", "nugget", "vtt"}}.
@@ -420,6 +426,7 @@ function slideHTML(e, k){
    ${OFF ? `<button class="act offb" aria-label="Save for offline">${I.off}<span>Watch offline</span></button>` : ''}
    <button class="act snd" aria-label="Sound on or off">${muted ? I.mute : I.snd}<span>${muted ? 'Sound off' : 'Sound on'}</span></button>
    <button class="act autob" aria-label="Auto-play next episode" aria-pressed="${auto}">${auto ? I.auto : I.autoOff}<span>${auto ? 'Auto next on' : 'Auto next off'}</span></button>
+   ${e.storyEnd ? `<button class="act msgb" aria-label="Show the closing message" aria-pressed="${MSGON}">${msgBtn()}</button>` : ''}
    ${e.langs ? `<button class="act lgb" aria-label="Language" aria-haspopup="true" aria-pressed="${langOf(e) !== 'en'}"><b>${langOf(e) === 'en' ? 'अ' : 'A'}</b><span>Language: ${esc(LANGS[langOf(e)] || langOf(e))}</span></button>` : ''}
    <button class="act audb" aria-label="Audio only" aria-pressed="${audioMode}">${I.head}<span>${audioMode ? 'Audio only: on' : 'Audio only: off'}</span></button>
    <button class="act qb" aria-label="Video quality" aria-haspopup="true">${I.gear}<span>Quality: ${esc(qPrefName())}</span><i class="hd" hidden>HD</i></button>
@@ -584,11 +591,17 @@ function activate(k, opt = {}){
  // ask for the next episode's link now, so swiping up starts it without waiting for the server
  if (EPS[k + 1]) (useAudio ? videoUrl(EPS[k + 1], 'audio', langOf(EPS[k + 1])) : streamOf(EPS[k + 1], langOf(EPS[k + 1]))).catch(() => {});
  if (!useAudio && !NATIVE_HLS) hlsLib().catch(() => {});
- v.ontimeupdate = () => { paint(st, v); capAt(st, v.currentTime); posState(v); if (PROG && v.currentTime > 0) PROG.tick(e, v.currentTime, v.duration); };
+ v.ontimeupdate = () => {
+  // "Message" off: the episode ends where the story ends (only when playback runs into that point, not after a seek past it)
+  const se = e.storyEnd, tt = v.currentTime;
+  if (se && tt < se - 0.5) st._cut = false;
+  if (se && !MSGON && !st._cut && v._lastT != null && v._lastT < se && tt >= se && tt - v._lastT < 2){ st._cut = true; v._lastT = tt; v.pause(); finish(); return; }
+  v._lastT = tt;
+  paint(st, v); capAt(st, v.currentTime); posState(v); if (PROG && v.currentTime > 0) PROG.tick(e, v.currentTime, v.duration); };
  if (window.WOTW_QUIZ && e.quiz) WOTW_QUIZ.attach(st, v, e);   // tap-to-answer sums (Numbers), quiz.js
- v.onplay = () => { st.querySelectorAll('.nudge,.nextin').forEach(n => n.remove()); if (NET && NET.k === k && !offNow()) netHide(); clearInterval(nextT); if (PROG && !counted){ counted = true; PROG.played(e, {l: lang, a: useAudio}); } userPaused = false; ppIcon(st, true); st.classList.add('playing'); document.body.classList.add('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'playing'; };
+ v.onplay = () => { if (st._cut && !MSGON && e.storyEnd && v.currentTime >= e.storyEnd - 0.1){ st._cut = false; v._lastT = 0; v.currentTime = 0; } st.querySelectorAll('.nudge,.nextin').forEach(n => n.remove()); if (NET && NET.k === k && !offNow()) netHide(); clearInterval(nextT); if (PROG && !counted){ counted = true; PROG.played(e, {l: lang, a: useAudio}); } userPaused = false; ppIcon(st, true); st.classList.add('playing'); document.body.classList.add('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'playing'; };
  v.onpause = () => { if (PROG && !v.ended){ PROG.tick(e, v.currentTime, v.duration); PROG.flush(); } ppIcon(st, false); st.classList.remove('playing'); document.body.classList.remove('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'paused'; };
- v.onended = () => {
+ const finish = () => {
   if (PROG) PROG.done(e, v.duration);
   // the moment people most want to pass a lesson on: right after it lands
   const fg = !document.hidden && !useAudio;
@@ -601,6 +614,7 @@ function activate(k, opt = {}){
   const ni = st.querySelector('.nextin');
   nextT = setInterval(() => { if (cur !== k || !ni.isConnected){ clearInterval(nextT); return; } if (--n <= 0){ clearInterval(nextT); go(k + 1); } else ni.textContent = `Next episode in ${n} s`; }, 1000);
  };
+ v.onended = finish;
  setMeta(e);
  paintOff(k);
 }
@@ -831,6 +845,7 @@ feed.addEventListener('click', ev => {
  if (ev.target.closest('.tap')) return tapAt(ev);
  if (ev.target.closest('.ppb')) return toggle();
  if (ev.target.closest('.audb')){ audioMode = !audioMode; bgAudio = false; try { localStorage.setItem('wotw.audio', audioMode ? '1' : '0'); } catch(e){} unlocked = true; syncAudio(); reopen(); toast(audioMode ? 'Audio only: the story keeps playing with the screen off.' : 'Back to video.'); return; }
+ if (ev.target.closest('.msgb')){ MSGON = !MSGON; try { localStorage.setItem('wotw.msg', MSGON ? '1' : '0'); } catch(e){} feed.querySelectorAll('.msgb').forEach(b => { b.setAttribute('aria-pressed', MSGON); b.innerHTML = msgBtn(); }); toast(MSGON ? 'Message on: episodes play to the end, with the closing message.' : 'Message off: episodes end with the story.'); return; }
  if (ev.target.closest('.autob')){ auto = !auto; try { localStorage.setItem('wotw.autonext', auto ? '1' : '0'); } catch(e){} syncAuto(); toast(auto ? 'Auto next is on: the next episode starts when one ends.' : 'Auto next is off: each episode stops at the end. Swipe up for the next.'); return; }
  if (ev.target.closest('.snd')){ muted = !muted; const v = slide(cur).querySelector('video,audio'); if (v) v.muted = muted; unlocked = true; syncSound(); if (v && v.paused) v.play().catch(()=>{}); return; }
  const lb = ev.target.closest('.lgm:not(.qm) button');

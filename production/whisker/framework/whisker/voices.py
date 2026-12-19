@@ -38,6 +38,14 @@ LEVEL = 'acompressor=threshold=-20dB:ratio=2.5:attack=6:release=140:makeup=2,ali
 PLAIN = False
 SLOW = 0.9          # speed factor for Kokoro voices when PLAIN (0.9 = 10% slower)
 EDGE_SLOW = -10     # extra rate % for edge voices when PLAIN
+# Clear Kokoro voices for series-rules episodes (Kunal 2026-12-19: "narrator voice is not clear. clean it properly, seems
+# choppy and noisy"). Kokoro breaks up when asked to speak much slower than its natural speed (PACE x mood speeds took
+# the narrator down to ~0.7x), and the compressor's make-up gain lifted the noise floor between words. CLEAR keeps
+# Kokoro near its natural speed (moods change pace only a little), drops compressors and limiters, and resamples with
+# soxr. The slower storytelling pace comes from the pauses between lines, not from the voice. Episode(rules=True)
+# switches it on; edge-tts voices are unchanged.
+CLEAR = False
+CLEAR_MIN = 0.9     # slowest Kokoro speed allowed when CLEAR
 
 VOICES = {
     'narrator': dict(voice='bm_fable', speed=0.92, pitch=1.0, formant='preserved',
@@ -145,7 +153,10 @@ def _phrase(text, v, mood):
         return _finish(b, mg)
     pitch = v['pitch'] * mp
     shifted = v['formant'] == 'shifted' and abs(pitch - 1) > 1e-3
-    spd = v['speed'] * PACE * ms * (SLOW if PLAIN else 1.0) / (pitch if shifted else 1.0)
+    if CLEAR:
+        spd = max(v['speed'] * (1 + (ms - 1) * 0.3), CLEAR_MIN) / (pitch if shifted else 1.0)
+    else:
+        spd = v['speed'] * PACE * ms * (SLOW if PLAIN else 1.0) / (pitch if shifted else 1.0)
     k = kokoro()
     spd = min(max(spd, 0.5), 2.0)
     if hindi.has_hindi(text):   # Hindi words keep their Hindi sounds (production/hindi/lexicon.json)
@@ -162,7 +173,10 @@ def _phrase(text, v, mood):
         filt.append(f"asetrate={int(round(sr * pitch))},aresample=44100:resampler=soxr")
     elif abs(pitch - 1) > 1e-3:
         filt.append(f"rubberband=pitch={pitch}:formant=preserved:{RB}")
-    if PLAIN:
+    if CLEAR:
+        filt.append(','.join(x for x in (v.get('eq') or 'highpass=f=70').split(',') if not x.startswith('acompressor')))
+        filt.append('aresample=44100:resampler=soxr')
+    elif PLAIN:
         filt.append('highpass=f=70')
     else:
         if v.get('eq'):
@@ -221,7 +235,7 @@ def synth(text, vkey, out_path=None):
     # Lines with Hindi words also key on those words' lexicon entries; other lines keep their old key (and sound).
     hw = sorted(set(w for a, b, w, x in hindi.hindi_spans(text) if x))
     hk = [[w, hindi.LEX['words'].get(w), hindi.WORDS.get(w), 'hi1'] for w in hw]
-    h = hashlib.sha1(json.dumps([text, v, PACE, RB, CLEAN, LEVEL, MOODS] + (['plain', SLOW, EDGE_SLOW] if PLAIN else []) + ([EDGE_MOODS, EDGE_PACE] if v.get('engine') == 'edge' else []) + ([hk] if hk else []), sort_keys=True).encode()).hexdigest()[:16]
+    h = hashlib.sha1(json.dumps([text, v, PACE, RB, CLEAN, LEVEL, MOODS] + (['plain', SLOW, EDGE_SLOW] if PLAIN else []) + (['clear', CLEAR_MIN] if CLEAR and v.get('engine') != 'edge' else []) + ([EDGE_MOODS, EDGE_PACE] if v.get('engine') == 'edge' else []) + ([hk] if hk else []), sort_keys=True).encode()).hexdigest()[:16]
     os.makedirs(CACHE, exist_ok=True)
     path = os.path.join(CACHE, f'{vkey}_{h}.wav')
     if not os.path.exists(path):
