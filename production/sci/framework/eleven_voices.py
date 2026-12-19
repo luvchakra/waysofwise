@@ -6,5 +6,5 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sci import eleven
 v = eleven.ensure_voices(os.path.join(eleven.DIR, 'audition'))
-for k in eleven.ROLES:
+for k in sorted(v):
     print(f'{k}: {v[k]}')

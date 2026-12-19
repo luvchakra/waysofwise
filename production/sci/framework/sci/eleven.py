@@ -37,7 +37,10 @@ DESCRIBE = {
                        'precise diction and cheerful beeps in his manner, like a cute cartoon robot.',
               "Ding. Fact loaded. Food carries nutrients. Different foods carry different ones. Scanning Gappu's plate."),
 }
-ROLES = tuple(DESCRIBE)
+# ElevenLabs Voice Design refuses to make child voices (2026-12-19), so by default the trial voices only the grown-ups
+# and Dabba; Mili and Gappu keep their current voices unless the account has voices named after them (see ensure_voices)
+# or ELEVEN_ROLES lists them.
+ROLES = tuple(r for r in os.environ.get('ELEVEN_ROLES', 'aai,chipku,dabba').split(',') if r in DESCRIBE)
 
 # Our mood tags -> Eleven v3 audio tags. Tags not listed are dropped (neutral delivery).
 TAGS = {
@@ -57,7 +60,7 @@ def on():
 
 
 def handles(vkey):
-    return on() and vkey in ROLES
+    return on() and (vkey in ROLES or bool(load_voices().get(vkey)))
 
 
 def eleven_text(text):
@@ -140,7 +143,7 @@ def ensure_voices(audition_dir=None):
     except RuntimeError as e:
         print('  could not list voices:', e); mine = []
     print('Voices in the account:', ', '.join(f"{x.get('name')} ({x.get('category')})" for x in mine))
-    for role in ROLES:
+    for role in DESCRIBE:
         if v.get(role):
             continue
         name = DESCRIBE[role][0].lower()
