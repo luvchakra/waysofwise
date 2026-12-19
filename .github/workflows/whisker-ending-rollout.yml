@@ -1,0 +1,95 @@
+# Re-renders older Whisker episodes with the smooth story-only ending and publishes them straight to the site.
+# Kunal 2026-12-19: the video can end when the story ends; the closing message plays only with the player's Message
+# toggle on (off by default), "this needs to be done for all episodes". He asked for direct publishing.
+# Push a branch named rollout/whisker-<anything>. Every id in production/whisker/framework/ending-episodes.txt is
+# rendered with its own voices (no ElevenLabs), the clean voice/mix chain and a musical hold before the 'end' shot,
+# then published like "Whisker series-rules publish" (old file kept once at orig/<id>.mp4, new <id>.mp4, <id>.m4a,
+# text/<id>.mp4). Each episode's timing (storyEnd) is committed back as review/<id>.json; put it into episodes.json.
+# Videos are not committed (too big for git). The HLS copy is re-made by "Adaptive streaming" afterwards.
+name: Whisker ending rollout
+on:
+  push:
+    branches: ['rollout/whisker-**']
+    paths-ignore: ['production/whisker/framework/review/**']
+permissions: {contents: write}
+concurrency: {group: whisker-ending-${{ github.ref }}, cancel-in-progress: false}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {ids: '${{ steps.ids.outputs.ids }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - id: ids
+        run: |
+          ids=$(grep -E '^ep[0-9]{2}$' production/whisker/framework/ending-episodes.txt | jq -R . | jq -sc .)
+          [ "$ids" != "[]" ] || { echo "::error::no ids in ending-episodes.txt"; exit 1; }
+          echo "ids=$ids" >> "$GITHUB_OUTPUT"
+  episode:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        id: ${{ fromJson(needs.plan.outputs.ids) }}
+    env:
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET: waysofwise-media-apac
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter libcairo2-dev pkg-config
+      - uses: actions/cache@v4
+        with: {path: production/whisker/framework/models, key: kokoro-model-files-v1.0}
+      - run: cd production/whisker/framework && bash setup.sh && cp make.py.txt make.py && pip install -q pillow numpy
+      - name: Render (the scene check runs first)
+        working-directory: production/whisker/framework
+        run: |
+          set -euo pipefail
+          story=$(grep -l "id='${{ matrix.id }}'" stories/*.py | head -1)
+          python3 make.py "$story" reel 4
+          mkdir -p ../../../result && cp out/${{ matrix.id }}/timing.json ../../../result/${{ matrix.id }}.json
+          f=out/${{ matrix.id }}/${{ matrix.id }}.mp4
+          got=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $f); want=$(jq .total out/${{ matrix.id }}/timing.json)
+          python3 -c "import sys; sys.exit(0 if abs($got - $want) < 1.5 else 1)" || { echo "::error::video is $got s, timing says $want s"; exit 1; }
+          python3 -c "import sys; sys.exit(0 if $(jq .storyEnd out/${{ matrix.id }}/timing.json) > 30 else 1)" || { echo "::error::no story end"; exit 1; }
+      - name: Publish
+        run: |
+          set -euo pipefail
+          id=${{ matrix.id }}; V=production/whisker/framework/out/$id/$id.mp4
+          EP="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+          s3() { aws --endpoint-url "$EP" --region auto s3 "$@"; }
+          if ! s3 ls "s3://$R2_BUCKET/orig/$id.mp4" >/dev/null 2>&1; then
+            s3 cp --only-show-errors "s3://$R2_BUCKET/$id.mp4" "s3://$R2_BUCKET/orig/$id.mp4"; echo "kept old $id at orig/"
+          fi
+          if ! s3 ls "s3://$R2_BUCKET/orig/$id.m4a" >/dev/null 2>&1 && s3 ls "s3://$R2_BUCKET/$id.m4a" >/dev/null 2>&1; then
+            s3 cp --only-show-errors "s3://$R2_BUCKET/$id.m4a" "s3://$R2_BUCKET/orig/$id.m4a"; echo "kept old $id.m4a at orig/"
+          fi
+          ffmpeg -v error -y -i $V -vn -c:a copy -movflags +faststart /tmp/$id.m4a
+          s3 cp --only-show-errors --content-type audio/mp4 /tmp/$id.m4a "s3://$R2_BUCKET/$id.m4a"
+          s3 cp --only-show-errors --content-type video/mp4 $V "s3://$R2_BUCKET/$id.mp4"
+          python3 production/tools/fulltext.py $id $V /tmp/$id-text.mp4
+          s3 cp --only-show-errors --content-type video/mp4 /tmp/$id-text.mp4 "s3://$R2_BUCKET/text/$id.mp4"
+          echo "published $id"
+      - uses: actions/upload-artifact@v4
+        with: {name: '${{ matrix.id }}', path: result/*, retention-days: 14}
+  commit:
+    needs: episode
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: dl}
+      - run: |
+          set -e
+          mkdir -p production/whisker/framework/review
+          cp dl/*/*.json production/whisker/framework/review/ 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add production/whisker/framework/review
+          git commit -m "Whisker ending rollout timings [skip ci]" && git pull --rebase && git push || echo "nothing new"
