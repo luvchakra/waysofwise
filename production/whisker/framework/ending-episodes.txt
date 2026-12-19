@@ -1,4 +1,4 @@
 # Whisker episodes to re-render with the smooth story-only ending and publish ("Whisker ending rollout").
-# One id per line; lines starting with # are ignored.
+# One id per line; lines starting with # are ignored. (batch 1: test)
 ep01
 ep02
