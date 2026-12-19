@@ -10,6 +10,8 @@
    &variant=text (with download=1) gives the "Full text" version: the captioned video with the player's words burned in
    (series, season and episode, title, moral; production/tools/fulltext.py), kept under text/ in front of the same name:
    text/ep01.mp4, text/vedas/v01.mp4, text/science/wos01.mp4, text/eng/eng01.mp4, text/sci/sci01.mp4, text/comp/cmp01.mp4, text/num/num01.mp4, text/mon/mon01.mp4. 404 when it hasn't been made yet.
+   Admin downloads of an episode that has a Reel copy (R2 reel/<key> and reel/text/<key>, at most 2:59; Whisker
+   series-rules episodes, production/whisker/framework/SERIES-RULES.md) get that copy, named ...-reel.mp4.
    GET /api/video?list=clean|text (admins only) answers {ids: [...]}: the episodes that have that file.
    &hls=1 (video, not downloads): when the episode's adaptive-streaming copy is ready (R2 hls/<base>/, made by the
    "Adaptive streaming" workflow) the answer also has {hls: "/api/hls?..."}, a 30-minute signed link to its playlist
@@ -60,12 +62,17 @@ module.exports = async (req, res) => {
   else if (flags[id] && flags[id][kind]){ if (!(await isMember(req))) return res.status(402).json({error: 'members only', locked: true, kind}); }
   else if (!(await signedIn(req))) return res.status(401).json({error: 'join free or sign in to watch', join: true});
   const variant = dl && kind === 'video' && ['clean', 'text'].includes(req.query.variant) ? req.query.variant : '';
-  const key = `${variant ? variant + '/' : ''}${lang ? lang + '/' : ''}${vedas ? 'vedas/' : science ? 'science/' : eng ? 'eng/' : sci ? 'sci/' : comp ? 'comp/' : num ? 'num/' : mon ? 'mon/' : ''}${id}.${kind === 'audio' ? 'm4a' : 'mp4'}`, E = process.env;
+  let key = `${variant ? variant + '/' : ''}${lang ? lang + '/' : ''}${vedas ? 'vedas/' : science ? 'science/' : eng ? 'eng/' : sci ? 'sci/' : comp ? 'comp/' : num ? 'num/' : mon ? 'mon/' : ''}${id}.${kind === 'audio' ? 'm4a' : 'mp4'}`, E = process.env;
   if (E.R2_ACCOUNT_ID && E.R2_ACCESS_KEY_ID && E.R2_SECRET_ACCESS_KEY && E.R2_BUCKET){
-    const name = `waysofwise-${lang ? lang + '-' : ''}${id}${variant === 'clean' ? '-clean' : variant === 'text' ? '-full-text' : dl && kind === 'video' ? '-captions' : ''}.${kind === 'audio' ? 'm4a' : 'mp4'}`;
+    const head = k => fetch(presign({accountId: E.R2_ACCOUNT_ID, accessKeyId: E.R2_ACCESS_KEY_ID, secret: E.R2_SECRET_ACCESS_KEY, bucket: E.R2_BUCKET, key: k, expires: 60, method: 'HEAD'}), {method: 'HEAD'}).catch(() => null);
+    // Reel copy (Kunal 2026-12-19: "when i download from admin portal make it 2 min 59 second"): an episode that runs
+    // past 2:59 on the site can have reel/<key> (and reel/text/<key>), cut to 2:59; admin downloads get that one.
+    let reel = false;
+    if (dl && kind === 'video' && variant !== 'clean'){ const h = await head('reel/' + key); if (h && h.status === 200){ key = 'reel/' + key; reel = true; } }
+    const name = `waysofwise-${lang ? lang + '-' : ''}${id}${variant === 'clean' ? '-clean' : variant === 'text' ? '-full-text' : dl && kind === 'video' ? '-captions' : ''}${reel ? '-reel' : ''}.${kind === 'audio' ? 'm4a' : 'mp4'}`;
     const url = presign({accountId: E.R2_ACCOUNT_ID, accessKeyId: E.R2_ACCESS_KEY_ID, secret: E.R2_SECRET_ACCESS_KEY, bucket: E.R2_BUCKET, key, expires: TTL,
       disposition: dl ? `attachment; filename="${name}"` : undefined});
-    if (variant){ const h = await fetch(presign({accountId: E.R2_ACCOUNT_ID, accessKeyId: E.R2_ACCESS_KEY_ID, secret: E.R2_SECRET_ACCESS_KEY, bucket: E.R2_BUCKET, key, expires: 60, method: 'HEAD'}), {method: 'HEAD'}).catch(() => null);
+    if (variant && !reel){ const h = await head(key);
       if (!h || h.status === 404) return res.status(404).json({error: `no ${variant === 'text' ? 'full text' : 'clean'} version of this episode yet`}); }
     if (req.query.hls === '1' && kind === 'video' && !dl){
       const base = key.slice(0, -4);
