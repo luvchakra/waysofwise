@@ -1155,7 +1155,8 @@ _AX = TEMPLE_X - 200
 shot('arrive', lines=['n9c', 't5'], pre=0.5, post=0.7 if REEL else 4.2, set='wall', tod='morning', finish=False,
      cam=move((_AX + 40, WT - 230, 1.5), (_AX + 40, WT - 240, 1.75)),
      props_front=[sitter('tiger', _AX, smile=1.0, look=(0.2, -0.5), tail=0.9, eye=lambda tl, d: 1 - 0.75 * smooth((tl - 1.4) / 0.6))],
-     sfx=[(0.3, 'tada'), (1.0, 'chirp'), (lambda: LT('t5') + EP.L['t5']['dur'] + 0.2, 'sparkle')])
+     sfx=[(0.3, 'tada'), (1.0, 'chirp'), (lambda: LT('t5') + EP.L['t5']['dur'] + 0.2, 'sparkle'),
+          (lambda: LT('t5'), 'cue:triumph')])   # the music swells under "I feel like me again!" and carries the end
 
 # 26b the closing message begins (shown only with Message on)
 shot('message', lines=['sn4'], pre=0.3, post=0.7, set='wall', tod='morning', finish=False,
