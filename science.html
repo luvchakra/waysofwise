@@ -16,11 +16,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="site.css">
-<script src="config.js?v=20261215a"></script>
+<script src="config.js?v=20261219a"></script>
 <script src="gate.js?v=20261215a" data-guard></script>
 <script src="auth.js?v=20261215a"></script>
 <script src="progress.js?v=20261215a"></script>
-<script src="browse.js?v=20261215a"></script>
+<script src="browse.js?v=20261219a"></script>
 <style>
 /* Series page: a channel-style header, sticky season chips, then each season as a grid of episode cards */
 .hero{position:relative;overflow:hidden;padding:22px var(--pad) 16px}
@@ -84,7 +84,7 @@ body[data-s=whisker]{--c:#f7882f}body[data-s=vedas]{--c:#8e7dff}body[data-s=scie
 const KEY = 'sci';
 /* every planned season with its episode titles; seasons with no episode out yet show under On the way */
 const SEASONS = [
- {n: 1, theme: "Basic Science (Classes 3 to 6)", eps: 10, plan: ["Is Dabba Alive?", "The Plant in the Cupboard", "Where Do Puddles Go?", "The Great Dal-Chawal Disaster", "The Thali Team", "Dabba's Magnet Mess", "How Hot Is Hot?", "The Shadow That Grew", "Who Stole Half the Moon?", "Why Does a Camel Need a Hump?"]},
+ {n: 1, theme: "Basic Science (Classes 3 to 6)", eps: 10, plan: ["Is Dabba Alive?", "Gappu's Rainbow Plate", "Dabba and the Magnet", "How Long Is a Gappu?", "Where Did the Puddle Go?", "Hot Hand, Cold Hand", "Kankar in the Dal", "A Raincoat for Dabba", "What Can a Leaf Tell You?", "Is the Moon Following Us?"]},
  {n: 2, theme: "Intermediate Science (Classes 6 to 9)", eps: 10, plan: ["The City Inside a Leaf", "The Slippery Floor Olympics", "The Torch That Wouldn't Light", "Haldi Turns Red!", "The Bucket Echo", "The Dahi Factory", "The Hot Spoon Mystery", "Gappu's Heart Drum", "The Broken Pencil Trick", "Who Made the Sky Grey?"]},
  {n: 3, theme: "Advanced Science (Classes 9 to 12)", eps: 10, plan: ["Smaller Than Small", "The Balloon Rocket", "Why Doesn't the Moon Fall?", "The Rusty Cycle", "Why Gappu Has Dadu's Ears", "The Nail That Became a Magnet", "Where Does Energy Go?", "The Giraffe's Long Story", "Seven Colours in a Glass of Water", "What Makes the Sun Shine?"]}];
 const B = window.WOTW_BROWSE, P = window.WOTW_PROG, esc = B.esc, $ = id => document.getElementById(id);

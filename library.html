@@ -53,7 +53,7 @@ h3{font:600 14px Inter,sans-serif;color:var(--mute);margin:18px 0 10px;text-tran
 .toast.on{opacity:1}
 [hidden]{display:none!important}
 </style>
-<script src="config.js?v=20261215a"></script>
+<script src="config.js?v=20261219a"></script>
 <script src="gate.js?v=20261215a" data-guard></script>
 <script src="auth.js?v=20261215a"></script>
 <script src="progress.js?v=20261215a"></script>
@@ -94,7 +94,7 @@ let tt; const toast = t => { $('toast').textContent = t; $('toast').classList.ad
 
 /* every episode by id, with the page it plays on (same rules as the series pages) */
 async function catalog(){
- const get = f => fetch(f).then(r => r.json()).catch(() => []);
+ const get = f => fetch(f).then(r => r.json()).then(l => C.shown ? C.shown(l) : l).catch(() => []);
  const [w, s, v, g, x, cp, nm, mn] = await Promise.all([get('episodes.json'), get('science.json'), get('vedas.json'), get('eng.json'), get('sci.json'), get('comp.json'), get('num.json'), get('mon.json')]), M = {};
  for (const e of w) if (e && e.video) M[e.id] = {...e, show: 'Whisker', s: Math.ceil(e.n / 12), ep: e.n - (Math.ceil(e.n / 12) - 1) * 12, url: `/season?s=${Math.ceil(e.n / 12)}#${e.id}`};
  for (const e of s) if (e && e.video) M[e.id] = {...e, show: 'Superstitions', s: e.season || 1, ep: e.n, url: C.SCIENCE_ON_SITE ? `/season?s=${e.season || 1}&series=superstitions#${e.id}` : e.artifact};

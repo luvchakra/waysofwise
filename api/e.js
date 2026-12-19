@@ -24,8 +24,11 @@ function catalog(){
 }
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-module.exports = (req, res) => {
-  const id = String(req.query.id || '').toLowerCase(), e = catalog()[id];
+const {flaggedOff} = require('../lib/shared.js');
+module.exports = async (req, res) => {
+  const id = String(req.query.id || '').toLowerCase(), c = catalog()[id];
+  // an episode behind a feature flag that is still off has no public preview yet (lib/shared.js)
+  const e = c && !(await flaggedOff(id)) ? c : null;
   const host = String(req.headers['x-forwarded-host'] || req.headers.host || 'waysofwise.com').replace(/[^a-z0-9.:-]/gi, '');
   const origin = `${req.headers['x-forwarded-proto'] === 'http' ? 'http' : 'https'}://${host}`;
   if (!e){ res.setHeader('Cache-Control', 'public, max-age=300'); res.writeHead(302, {Location: origin + '/'}); return res.end(); }
