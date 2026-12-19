@@ -38,6 +38,12 @@ def seg(story, a, b, out, br=None):
 def main():
     story, mode = sys.argv[1], sys.argv[2]
     ep = load(story)
+    if mode in ('reel', 'video', 'part', 'scene'):   # characters inside the safe zones, key props clear (safe-zones.json)
+        sys.path.insert(0, os.path.join(ROOT, '..', '..', 'tools'))
+        import scene_check
+        scene_check.guard(ep)
+        if mode == 'scene':
+            return
     out = os.path.join(ROOT, 'out', ep.id)
     os.makedirs(out, exist_ok=True)
     print(f'{ep.id}: {len(ep.shots)} shots, {ep.total:.1f}s')
