@@ -182,6 +182,7 @@ brahmi
 brazier
 breezes
 bristles
+brrr
 buddhi
 buffering
 bullfrog
@@ -418,6 +419,7 @@ feint
 fertilised
 fetching
 feverish
+fib
 fibrous
 ficus
 fidget
@@ -1061,6 +1063,7 @@ screech
 scruff
 scruffy
 scuffle
+scurried
 scurries
 sedimentation
 seers
@@ -1177,6 +1180,7 @@ sulked
 sulking
 sulphide
 sumedh
+sunbathing
 sunburn
 sunpatch
 sunpool
