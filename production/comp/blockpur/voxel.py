@@ -141,6 +141,9 @@ def _build_textures():
         'yellow': _tex(26, rgb('f5cf3f'), 0.05),
         'mud': _tex(27, rgb('d99b5f'), 0.06),
         'black': _tex(28, rgb('1d2130'), 0.05),
+        'cactus': _tex(29, rgb('4f9d4a'), 0.07, _cloth(rgb('4f9d4a'))),
+        'lemon': _tex(30, rgb('f7e04b'), 0.06),
+        'dune': _tex(31, rgb('e3b768'), 0.05, _sand),
     }
     TEX.update(T)
 
@@ -175,6 +178,9 @@ BLOCKS = {
     'yellow': ('yellow', 'yellow', 'yellow'),
     'mud': ('mud', 'mud', 'mud'),
     'black': ('black', 'black', 'black'),
+    'cactus': ('cactus', 'cactus', 'cactus'),
+    'lemon': ('lemon', 'lemon', 'lemon'),
+    'dune': ('dune', 'dune', 'dune'),
 }
 
 
@@ -618,8 +624,53 @@ def draw_cat(t=0.0, scale=1.0, **k):
     return im, (x0 + 8 * P, feet)
 
 
+def draw_oont(mouth=0.0, blinkk=False, look=0.0, arm=0.0, t=0.0, scale=1.0):
+    """The Oont of Ret Ghati: a tall, sleepy, blocky camel with one hump and droopy eyelids. Faces left."""
+    P = 11 * scale
+    dep = int(2.4 * P)
+    Wd, Hd = int(33 * P + dep), int(34 * P + dep)
+    im = Image.new('RGBA', (Wd, Hd), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    tan, dark = rgb('d6a35c'), rgb('a8773a')
+    feet = Hd - 6
+    x0 = 12 * P
+    sway = math.sin(t * 2.0) * 0.4
+    for k_, lx in enumerate((1, 4, 13, 16)):
+        obox(d, x0 + lx * P, feet - 10 * P, 2 * P, 10 * P, int(dep * 0.5), tan if k_ % 2 else dark)
+        d.rectangle([x0 + lx * P, feet - 1.2 * P, x0 + (lx + 2) * P, feet], fill=shade(dark, 0.8) + (255,))
+    by = feet - 17 * P
+    obox(d, x0, by, 19 * P, 7.5 * P, dep, tan)
+    obox(d, x0 + 6 * P, by - 4.5 * P, 7 * P, 4.5 * P, dep, tan)       # the hump
+    d.rectangle([x0 + 3 * P, by + 1.5 * P, x0 + 16 * P, by + 4 * P], fill=rgb('c0392b') + (255,))   # saddle cloth
+    for k_ in range(6):
+        d.rectangle([x0 + (3.5 + k_ * 2.2) * P, by + 3.4 * P, x0 + (4.5 + k_ * 2.2) * P, by + 4.6 * P], fill=rgb('f5cf3f') + (255,))
+    obox(d, x0 + 18.4 * P, by + 0.5 * P, 1.2 * P, 5 * P, int(dep * 0.4), dark)  # tail
+    # long neck up and forward, head on top facing left
+    nx = x0 - 2.5 * P
+    obox(d, nx, by - 9 * P + sway * P, 3.5 * P, 11 * P, int(dep * 0.6), tan)
+    hx, hy = nx - 5.5 * P, by - 15 * P + sway * P
+    obox(d, hx, hy, 9 * P, 6 * P, dep, tan)
+    obox(d, hx - 2.5 * P, hy + 2.2 * P, 3 * P, 3.8 * P, int(dep * 0.5), rgb('e6bd80'))   # muzzle
+    d.rectangle([hx - 2.0 * P, hy + 3.0 * P, hx - 1.2 * P, hy + 3.6 * P], fill=(60, 40, 30, 255))  # nostril
+    obox(d, hx + 6.5 * P, hy - 1.8 * P, 1.4 * P, 1.8 * P, int(dep * 0.3), dark)  # ear
+    lx = 0.4 if look > 0.3 else -0.4 if look < -0.3 else 0
+    ex, ey = hx + 1.6 * P, hy + 1.2 * P
+    d.rectangle([ex, ey, ex + 2.4 * P, ey + 2.2 * P], fill=(250, 250, 250, 255))
+    if blinkk:
+        d.rectangle([ex, ey, ex + 2.4 * P, ey + 2.2 * P], fill=dark + (255,))
+    else:
+        d.rectangle([ex + (0.8 + lx) * P, ey + 0.9 * P, ex + (1.6 + lx) * P, ey + 2.2 * P], fill=(30, 30, 40, 255))
+        d.rectangle([ex - 0.2 * P, ey - 0.2 * P, ex + 2.6 * P, ey + 0.9 * P], fill=dark + (255,))   # sleepy lid
+    if mouth > 0.2:
+        h_ = 1.3 if mouth > 0.55 else 0.7
+        d.rectangle([hx - 2.3 * P, hy + 5.0 * P, hx + 0.6 * P, hy + (5.0 + h_) * P], fill=(110, 40, 50, 255))
+    else:
+        d.rectangle([hx - 2.3 * P, hy + 5.2 * P, hx + 0.6 * P, hy + 5.6 * P], fill=(90, 50, 40, 255))
+    return im, (x0 + 9.5 * P, feet)
+
+
 def draw(name, **kw):
     if name in CAST:
         return draw_person(name, **kw)
     return {'mausa': draw_mausa, 'pixel': draw_pixel, 'jeebo': draw_jeebo, 'gadbad': draw_gadbad,
-            'cat': draw_cat}[name](**kw)
+            'cat': draw_cat, 'oont': draw_oont}[name](**kw)

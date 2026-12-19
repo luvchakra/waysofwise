@@ -258,6 +258,55 @@ def build(name):
         gx1, gy1 = g.screen(3, 0, 10)
         props['gate'] = (gx0, gy0, gx1, gy1)
         flowers(img, g, 10)
+    elif name in ('ghati', 'ghati_night'):
+        # Ret Ghati: a hot sand valley in Blockpur with cube cacti, a dry well and Jeebo's nimbu pani stall
+        night = name == 'ghati_night'
+        img = v.sky((255, 170, 70), (255, 228, 150), sun=False, clouds=False) if not night else \
+            v.sky((18, 22, 60), (60, 60, 120), sun=False, clouds=False)
+        d = ImageDraw.Draw(img)
+        if night:
+            rng = random.Random(4)
+            for k in range(70):
+                x, y = rng.randint(0, W), rng.randint(60, 1000)
+                d.rectangle([x, y, x + 5, y + 5], fill=(255, 255, 230, 200))
+            d.rectangle([760, 230, 900, 370], fill=(240, 240, 220, 255))
+            d.rectangle([790, 250, 830, 290], fill=(210, 210, 195, 255))
+        else:
+            gl = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+            ImageDraw.Draw(gl).rectangle([700, 150, 980, 430], fill=(255, 250, 200, 150))
+            img.alpha_composite(gl.filter(ImageFilter.GaussianBlur(40)))
+            d.rectangle([760, 210, 920, 370], fill=(255, 240, 150, 255))
+            d.rectangle([782, 232, 898, 348], fill=(255, 253, 225, 255))
+        g = grid()
+        ground(g, 'sand')
+        rng = random.Random(9)
+        for x in range(-8, 24):   # dunes behind
+            hgt = 1 + int(2 + 2 * math.sin(x * 0.35 + 1.3) + rng.random())
+            for z in range(21, 27):
+                for y in range(1, max(1, hgt - (26 - z) // 2) + 1):
+                    g.put(x, y, z, 'dune')
+        for (x, z, h) in [(-4, 21, 4), (17, 19, 5), (14, 23, 3), (7, 22, 3)]:
+            g.box(x, x, 1, h, z, z, 'cactus')
+            g.box(x - 1, x - 1, 2, 3, z, z, 'cactus'); g.put(x + 1, 3, z, 'cactus'); g.put(x + 1, 4, z, 'cactus')
+        g.box(10, 12, 1, 2, 19, 21, 'stone'); g.box(11, 11, 1, 2, 20, 20, None)    # the dry well
+        g.box(10, 10, 3, 5, 19, 19, 'log'); g.box(12, 12, 3, 5, 19, 19, 'log'); g.box(10, 12, 6, 6, 19, 19, 'plank')
+        g.box(-1, 4, 1, 2, 18, 18, 'plank')                                         # Jeebo's stall
+        g.box(-1, -1, 3, 5, 18, 18, 'log'); g.box(4, 4, 3, 5, 18, 18, 'log')
+        g.box(-2, 5, 6, 6, 17, 19, 'red')
+        g.render(img)
+        sign(img, g, -1, 6, 17, 6, 'NIMBU PANI', 18, (255, 250, 220))
+        sx, sy = g.screen(12, 2, 20)
+        d = ImageDraw.Draw(img)
+        d.text((sx + 260, sy - 40), 'RET GHATI', font=pix(30), fill=(255, 250, 230, 255), anchor='mm',
+               stroke_width=4, stroke_fill=(120, 70, 20, 255))
+        if night:
+            img.alpha_composite(Image.new('RGBA', (W, H), (20, 30, 90, 90)))
+        else:   # heat shimmer lines over the sand
+            rng = random.Random(2)
+            for k in range(14):
+                x, y = rng.randint(0, W - 120), rng.randint(1250, 1700)
+                d.line([(x, y), (x + 120, y)], fill=(255, 255, 255, 40), width=3)
+        slot = 'upper_mid'
     else:
         raise KeyError(name)
     return dict(bg=img, grid=g, fg=fg, screen=screen, slot=slot, props=props)

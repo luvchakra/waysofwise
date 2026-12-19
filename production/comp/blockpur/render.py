@@ -36,9 +36,12 @@ TX1 = min(SAFE['tall_phone']['x1'], SAFE['text_area'].get('captions_x1', 1)) * W
 PLATE = SAFE['rules']['backing_plate']
 
 COLORS = {'kabir': (255, 196, 120), 'chutki': (255, 170, 205), 'mausa': (235, 235, 210), 'pixel': (140, 235, 255),
-          'rafiq': (190, 235, 180), 'jeebo': (255, 214, 110), 'gadbad': (210, 170, 255), 'narrator': (70, 45, 20)}
-SCALE = {'kabir': 1.8, 'chutki': 1.8, 'rafiq': 1.75, 'mausa': 1.3, 'jeebo': 1.25, 'pixel': 1.3, 'gadbad': 1.0}
+          'rafiq': (190, 235, 180), 'jeebo': (255, 214, 110), 'gadbad': (210, 170, 255), 'narrator': (70, 45, 20),
+          'oont': (240, 200, 140)}
+SCALE = {'kabir': 1.8, 'chutki': 1.8, 'rafiq': 1.75, 'mausa': 1.3, 'jeebo': 1.25, 'pixel': 1.3, 'gadbad': 1.0, 'oont': 1.35}
 FLOAT = {'pixel': 250}
+VOICE_FX = {'gadbad': 'asetrate=44100*1.32,aresample=44100,atempo=0.758',
+            'oont': 'asetrate=44100*0.8,aresample=44100,atempo=1.25'}   # the Oont: Mausa-ji's voice, lower and slower
 NOSPEAK = {'narrator'}
 
 # Safe-zone / blocking check (Kunal 2026-12-19): while LAYOUT is a list, every actor and key prop drawn in a frame
@@ -106,6 +109,11 @@ class Ep:
     def __init__(self, ep_id):
         self.st = load(os.path.join(ROOT, f'story_{ep_id}.py'), 'story')
         self.id = ep_id
+        # optional per-episode staging (props, gags, sounds) in ep_<id>.py; cmp01's lives in this file
+        hp = os.path.join(ROOT, f'ep_{ep_id}.py')
+        self.hook = load(hp, f'ep_{ep_id}') if os.path.exists(hp) else None
+        if self.hook is not None:
+            self.hook.X = sys.modules[__name__]
         lines = load(os.path.join(ROOT, f'lines_{ep_id}.py'), 'lines').LINES
         self.lines = {lid: (who, text) for lid, who, text in lines}
         vdir = os.path.join(ROOT, 'voices', ep_id)
@@ -123,7 +131,7 @@ class Ep:
                     who, text = self.lines[lid]
                     f = os.path.join(vdir, f'{lid}.mp3')
                     if os.path.exists(f):
-                        a = read_audio(f, 'asetrate=44100*1.32,aresample=44100,atempo=0.758' if who == 'gadbad' else None)
+                        a = read_audio(f, VOICE_FX.get(who))
                         a = trim(a)
                         rms = float(np.sqrt(np.mean(a ** 2))) + 1e-9
                         a = np.clip(a * min(4.0, (0.12 if who == 'narrator' else 0.1) / rms), -1, 1)
@@ -293,7 +301,7 @@ def blink(t, seed):
     return (t + seed * 1.37) % (3.1 + (seed % 3) * 0.7) < 0.12
 
 
-SEEDS = {'kabir': 1, 'chutki': 2, 'mausa': 3, 'pixel': 4, 'jeebo': 5, 'rafiq': 6, 'gadbad': 7}
+SEEDS = {'kabir': 1, 'chutki': 2, 'mausa': 3, 'pixel': 4, 'jeebo': 5, 'rafiq': 6, 'gadbad': 7, 'oont': 8}
 
 
 @functools.lru_cache(maxsize=4096)
@@ -454,10 +462,12 @@ def draw_actor(ep, s, img, who, t, ev):
         y -= abs(math.sin(t * 9)) * 14
     # special poses
     lying = False
-    if s['set'] == 'shop2' and who in ('kabir', 'chutki'):
+    if ep.hook is not None and hasattr(ep.hook, 'pose'):
+        x, y, bl, arm = ep.hook.pose(ep, s, who, t, x, y, bl, arm)
+    elif s['set'] == 'shop2' and who in ('kabir', 'chutki'):
         e = ep.ev(s, 'r1')
         lying = e is None or t < e['t1'] - 0.4
-    if s['set'] == 'game' and who == 'jeebo':
+    if ep.id == 'cmp01' and s['set'] == 'game' and who == 'jeebo':
         e = ep.ev(s, 'j5')
         if e and t > e['t1']:
             bl, arm = True, 0.0
@@ -626,6 +636,8 @@ def bubble(img, cx, cy, text, size=60):
 
 
 def back_props(ep, s, t, img, g, info):
+    if ep.hook is not None:
+        return ep.hook.back_props(ep, s, t, img, g, info)
     name = s['set']
     ev = ep.event_at(s, t)
     if name in ('shop', 'pull', 'shop2', 'try', 'board') and info['screen']:
@@ -845,6 +857,8 @@ def old_computers():
 
 
 def front_props(ep, s, t, img, g, info):
+    if ep.hook is not None:
+        return ep.hook.front_props(ep, s, t, img, g, info)
     name = s['set']
     if name == 'field':
         j2, wh, j3 = ep.ev(s, 'j2'), ep.ev(s, 'whirr'), ep.ev(s, 'j3')
@@ -887,6 +901,8 @@ def front_props(ep, s, t, img, g, info):
 # ---------------------------------------------------------------- special shots
 def pull_frame(ep, s, t, img, g, info):
     """The shop falls apart into blocks and everyone is pulled into the screen."""
+    if ep.hook is not None and hasattr(ep.hook, 'pull_frame'):
+        return ep.hook.pull_frame(ep, s, t, img, g, info)
     n2, fall = ep.ev(s, 'n2'), ep.ev(s, 'fall')
     start = n2['t0'] + (n2['t1'] - n2['t0']) * 0.35
     total = fall['t1'] - start
@@ -1123,7 +1139,7 @@ def end_overlay(ep, s, t, text, img):
     if text:
         paste_center(img, label('THE WAYS OF', 40, (200, 230, 255), None, 'pix', (0, 0), 0, stroke=4), 540, 520, alpha=a)
         paste_center(img, label('COMPUTERS', 66, (255, 220, 90), None, 'pix', (0, 0), 0, stroke=6), 540, 630, alpha=a)
-        paste_center(img, label('A computer is super fast,\nnot super smart.', 50, (240, 244, 255), None, 'fred', (0, 0), 0),
+        paste_center(img, label(getattr(ep.st, 'NUGGET', 'A computer is super fast,\nnot super smart.'), 50, (240, 244, 255), None, 'fred', (0, 0), 0),
                      540, 820, alpha=a)
         paste_center(img, label('waysofwise.com', 44, (150, 210, 255), None, 'fred', (0, 0), 0), 540, 1000, alpha=a)
     sp, (ax, ay) = sprite('pixel', 0, False, 0.0, 0.0, int(t * 8), 1.0)
@@ -1225,7 +1241,7 @@ def draw_real_actor(ep, s, img, who, t, ev):
     if speaking:
         y -= abs(math.sin((t - ev['t0']) * 6)) * 5
     im, (ax, ay) = R.char(who, mouth, look, speaking, bl and not wide, k, wide)
-    if s['set'] == 'shop2' and who in ('kabir', 'chutki'):
+    if ep.id == 'cmp01' and s['set'] == 'shop2' and who in ('kabir', 'chutki'):
         e = ep.ev(s, 'r1')
         if e is None or t < e['t1'] - 0.4:
             im, (ax, ay) = R.lying(im, who)
@@ -1244,6 +1260,12 @@ def real_scene(ep, s, t, text):
     info = R.info('board' if name == 'board' else 'room')
     img = info['bg'].copy()
     ev = ep.event_at(s, t)
+    if ep.hook is not None:
+        ep.hook.real_back(ep, s, t, img, info)
+        for who in sorted(s['cast'], key=lambda w_: s['cast'][w_][1]):
+            draw_real_actor(ep, s, img, who, t, ev)
+        img = ep.hook.real_front(ep, s, t, img, info)
+        return camera(img, s['cam'], prog_shot(s, t))
     if name == 'board':
         e = ep.ev(s, 'pin')
         k = ease(prog(e, t, 0.5))
@@ -1358,6 +1380,8 @@ def scene(ep, s, t, text):
     if name == 'pull':
         img = pull_frame(ep, s, t, img, g, info)
     img = camera(img, s['cam'], prog_shot(s, t))
+    if ep.hook is not None and hasattr(ep.hook, 'overlay'):
+        img = ep.hook.overlay(ep, s, t, img, text)
     if name == 'end':
         end_overlay(ep, s, t, text, img)
     return img
@@ -1474,6 +1498,8 @@ def sfx(name):
 
 def cue_events(ep):
     """(time, sound) list for the episode."""
+    if ep.hook is not None:
+        return ep.hook.cue_events(ep)
     out = []
     for s in ep.shots:
         ev = {e.get('lid') or e.get('name'): e for e in s['events']}
