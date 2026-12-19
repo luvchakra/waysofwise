@@ -342,6 +342,12 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
  </section>
  <section id="settings" hidden>
   <div class="card">
+   <h2>Feature flags</h2>
+   <p>New episodes can wait behind a flag. While a flag is off, its episodes show and play only for admins (you). Switch it on and every viewer sees them straight away.</p>
+   <div id="ffList"><div class="empty">Loading…</div></div>
+   <div class="out" id="ffOut" role="status" hidden></div>
+  </div>
+  <div class="card">
    <h2>Watch offline</h2>
    <p>How many episodes one account can keep in the app to watch with no internet (for trips), across all its phones and computers. They stay inside the app, encrypted, never as a file on the device. 0 switches it off.</p>
    <form class="inv" id="offForm" autocomplete="off" novalidate>
@@ -538,7 +544,7 @@ async function loadUsage(d){
 }
 
 function tab(which){
- $('tabPay').setAttribute('aria-selected', which === 'paywall'); $('tabOff').setAttribute('aria-selected', which === 'offers'); $('tabMail').setAttribute('aria-selected', which === 'email'); $('tabUse').setAttribute('aria-selected', which === 'usage'); $('usage').hidden = which !== 'usage'; $('tabVoice').setAttribute('aria-selected', which === 'voices'); $('tabSet').setAttribute('aria-selected', which === 'settings'); $('settings').hidden = which !== 'settings'; if (which === 'settings' && !setLoaded){ setLoaded = true; loadOffline(); } $('voices').hidden = which !== 'voices'; if (which === 'voices' && !voiceLoaded){ voiceLoaded = true; loadVoices(); }
+ $('tabPay').setAttribute('aria-selected', which === 'paywall'); $('tabOff').setAttribute('aria-selected', which === 'offers'); $('tabMail').setAttribute('aria-selected', which === 'email'); $('tabUse').setAttribute('aria-selected', which === 'usage'); $('usage').hidden = which !== 'usage'; $('tabVoice').setAttribute('aria-selected', which === 'voices'); $('tabSet').setAttribute('aria-selected', which === 'settings'); $('settings').hidden = which !== 'settings'; if (which === 'settings' && !setLoaded){ setLoaded = true; loadOffline(); loadFlags(); } $('voices').hidden = which !== 'voices'; if (which === 'voices' && !voiceLoaded){ voiceLoaded = true; loadVoices(); }
  $('panel').hidden = which !== 'paywall'; $('offers').hidden = which !== 'offers'; $('email').hidden = which !== 'email'; $('bar').hidden = which !== 'paywall';
  document.querySelector('p.sub').textContent = SUB[which];
  if (history.replaceState) history.replaceState(null, '', which === 'paywall' ? location.pathname + location.search : '#' + which);
@@ -654,6 +660,44 @@ $('mTest').addEventListener('click', async () => {
 });
 $('tabPay').addEventListener('click', () => tab('paywall'));
 $('tabOff').addEventListener('click', () => tab('offers'));
+
+/* Feature flags (supabase/026_feature_flags.sql). Episodes join a flag with "flag": "<key>" in their series list;
+   the flags shown here are the ones those lists use plus any the database already has. Off = admins only. */
+const FF_LISTS = [['episodes.json', 'Whisker'], ['vedas.json', 'Vedas'], ['science.json', 'Superstitions'], ['eng.json', 'English'], ['sci.json', 'Science'], ['comp.json', 'Computers'], ['num.json', 'Numbers'], ['mon.json', 'Money']];
+let FF_EPS = null;
+const ffout = (t, kind) => { const o = $('ffOut'); o.hidden = !t; o.textContent = t; o.className = 'out' + (kind ? ' ' + kind : ''); };
+async function ffEpisodes(){
+ if (FF_EPS) return FF_EPS;
+ const lists = await Promise.all(FF_LISTS.map(([f]) => fetch('/' + f, {cache: 'no-store'}).then(r => r.ok ? r.json() : []).catch(() => [])));
+ FF_EPS = {};
+ lists.forEach((l, i) => { for (const e of Array.isArray(l) ? l : []) if (e && e.flag) (FF_EPS[e.flag] ||= []).push({...e, show: FF_LISTS[i][1], ep: e.season ? e.n : e.n - (Math.ceil(e.n / 12) - 1) * 12, s: e.season || Math.ceil(e.n / 12)}); });
+ return FF_EPS;
+}
+function ffDraw(rows, eps){
+ const by = {}; for (const r of rows || []) by[r.key] = r;
+ for (const k of Object.keys(eps)) by[k] ||= {key: k, label: '', enabled: false};
+ const keys = Object.keys(by).sort();
+ if (!keys.length){ $('ffList').innerHTML = '<div class="empty">No feature flags yet. Give episodes "flag": "a-name" in their series list and the flag shows up here, switched off.</div>'; return; }
+ $('ffList').innerHTML = keys.map(k => {
+  const f = by[k], list = (eps[k] || []).sort((a, b) => a.s - b.s || a.n - b.n);
+  const what = list.length ? list.map(e => `${e.show} S${e.s} E${e.ep} · ${e.title}`).join('\n') : 'No episodes use this flag right now.';
+  return `<div class="pl"><b>${esc(f.label || k)}</b><span class="chip${f.enabled ? ' joined' : ''}">${f.enabled ? 'On · everyone sees it' : 'Off · admins only'}</span>`
+   + `<small>${list.length} episode${list.length === 1 ? '' : 's'} · flag <code>${esc(k)}</code>${f.updated_at ? ' · changed ' + esc(day(f.updated_at)) : ''}</small>`
+   + `<small style="white-space:pre-line">${esc(what)}</small>`
+   + `<div class="acts"><button type="button" data-ff="${esc(k)}" data-on="${f.enabled ? 0 : 1}"${f.enabled ? ' class="rv"' : ''}>${f.enabled ? 'Switch off (hide again)' : 'Switch on for everyone'}</button></div></div>`;
+ }).join('');
+}
+async function loadFlags(){
+ try { const [rows, eps] = await Promise.all([call('admin_feature_flags'), ffEpisodes()]); ffDraw(rows, eps); }
+ catch(e){ $('ffList').innerHTML = ''; ffout('Could not load feature flags: ' + e.message + '. The database may still need its update (supabase/026_feature_flags.sql). Until then flagged episodes stay hidden from viewers.', 'err'); }
+}
+$('ffList').addEventListener('click', async ev => {
+ const b = ev.target.closest('button[data-ff]'); if (!b) return;
+ const key = b.dataset.ff, on = b.dataset.on === '1', n = ((FF_EPS || {})[key] || []).length;
+ b.disabled = true;
+ try { ffDraw(await call('admin_set_feature_flag', {flag: key, enabled: on}), await ffEpisodes()); ffout(on ? `Switched on. ${n} episode${n === 1 ? ' is' : 's are'} now visible to every viewer (it can take up to a minute everywhere).` : `Switched off. ${n} episode${n === 1 ? ' is' : 's are'} hidden again; only admins see ${n === 1 ? 'it' : 'them'}.`, 'ok'); }
+ catch(e){ ffout('Not changed: ' + e.message, 'err'); b.disabled = false; }
+});
 
 /* Watch offline limit (supabase/016_offline_limit.sql: app_settings.offline_max, checked by offline_claim before each save) */
 const oout = (t, kind) => { const o = $('offOut'); o.hidden = !t; o.textContent = t; o.className = 'out' + (kind ? ' ' + kind : ''); };

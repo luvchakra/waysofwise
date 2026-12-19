@@ -1,0 +1,9 @@
+sci02 10
+sci03 16
+sci04 24
+sci05 16
+sci06 10
+sci07 10
+sci08 16
+sci09 16
+sci10 24
