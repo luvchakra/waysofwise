@@ -35,33 +35,29 @@
   },
   "shabdpur": {
    "hi": "शब्दपुर",
-   "say": "SHUBD-pur",
-   "edge": "Shubdpoor"
+   "say": "SHUBD-pur: short u as in \"put\"",
+   "edge": {
+    "en-US-AnaNeural": "Shubdpuhr",
+    "*": "Shubdpoor"
+   }
   },
   "paratha": {
    "hi": "पराठा",
    "say": "puh-RAA-ṭhaa: short first a, long second, hard t",
-   "edge": "paraata"
+   "edge": "Paraatha"
   },
   "bittus": {
    "hi": "बिट्टूज़",
    "say": "BIT-tooz: plural of Bittu (\"all the extra Bittus\")",
    "edge": "Bittooz"
   },
-  "tara": {
-   "hi": "तारा",
-   "say": "TAA-raa: both a long, soft r (not \"Terra\")",
-   "edge": "Taara"
-  },
-  "kaalu": {
-   "hi": "कालू",
-   "say": "KAA-loo: long aa, long oo",
-   "edge": "Kaaloo"
-  },
   "chalo": {
    "hi": "चलो",
    "say": "chuh-LO: short a like 'cut', o as in 'go'",
-   "edge": "Chuhlo"
+   "edge": {
+    "en-GB-SoniaNeural": "Chaloh",
+    "*": "Chuhlo"
+   }
   },
   "didi": {
    "hi": "दीदी",
@@ -74,16 +70,20 @@
   },
   "idli": {
    "hi": "इडली",
-   "say": "ID-lee: hard d"
+   "say": "ID-lee: hard d",
+   "edge": "Idlee"
   },
   "roti": {
    "hi": "रोटी",
-   "say": "RO-tee: o as in 'go', hard t"
+   "say": "RO-tee: o as in 'go', hard t",
+   "edge": {
+    "en-US-AnaNeural": "Rohtee"
+   }
   },
   "dal": {
    "hi": "दाल",
    "say": "DAAL: long aa, soft d",
-   "edge": "Daal"
+   "edge": "Dahl"
   },
   "_science": "The Ways of Science (Gulmohar Society)",
   "mili": {
@@ -173,7 +173,10 @@
   "arre": {
    "hi": "अरे",
    "say": "uh-RAY: tapped r",
-   "edge": "Uhray"
+   "edge": {
+    "en-IN-NeerjaNeural": "Arey",
+    "*": "Uhray"
+   }
   },
   "karela": {
    "hi": "करेला",
@@ -693,7 +696,11 @@
   },
   "kaalu": {
    "hi": "कालू",
-   "edge": "Kah-loo"
+   "edge": {
+    "en-US-AnaNeural": "Kaa-loo",
+    "*": "Kah-loo"
+   },
+   "say": "KAA-loo: long aa, long oo"
   },
   "kamar": {
    "hi": "कमर"
@@ -804,7 +811,9 @@
    "hi": "तड़का"
   },
   "tara": {
-   "hi": "तारा"
+   "hi": "तारा",
+   "say": "TAA-raa: both a long, soft r (not \"Terra\")",
+   "edge": "Taara"
   },
   "theek": {
    "hi": "ठीक"
