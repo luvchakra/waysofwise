@@ -1,0 +1,15 @@
+{
+  "clone": {"aai": "audition/aai-3.mp3"},
+  "design": {
+    "dabba": [
+      "A friendly computer voice. Clearly synthetic and digital, even and steady pitch, crisp clipped consonants, slight electronic buzz, like a talking home computer in a cartoon. Male, mid pitch. Clean studio recording.",
+      "A retro 1980s speech-synthesizer computer voice, monotone and mechanical, each word evenly spaced, robotic but cheerful and polite. Clean studio recording.",
+      "A smart, helpful AI assistant voice with a light metallic, processed tone, precise and calm, a little bit cute, like a small talking computer in an animated film. Clean studio recording."
+    ],
+    "chipku": [
+      "A dramatic, theatrical Indian uncle voice with a strong Indian English accent, older male, raspy and full of drama like an old Bollywood film character, funny and warm. Clean studio recording.",
+      "A quick, chatty, nasal comic voice of a small creature, older Indian male with an Indian English accent, gossipy and expressive, slightly squeaky. Clean studio recording.",
+      "A deep, wise, slow-talking old Indian storyteller voice with an Indian English accent, gravelly and amused, likes to show off what he knows. Clean studio recording."
+    ]
+  }
+}

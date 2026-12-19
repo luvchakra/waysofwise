@@ -1,0 +1,24 @@
+# ElevenLabs trial: more voice options (eleven_audition.py). Runs when eleven/audition-request.json changes and
+# commits eleven/audition/ and eleven/voices.json back to the branch. Needs ELEVENLABS_API_KEY.
+name: Science ElevenLabs auditions
+on:
+  push:
+    branches: ['claude/project-thread-evl4fs', 'trial/eleven-**']
+    paths: ['production/sci/framework/eleven/audition-request.json']
+permissions: {contents: write}
+concurrency: {group: sci-eleven-audition-${{ github.ref }}, cancel-in-progress: false}
+jobs:
+  audition:
+    runs-on: ubuntu-latest
+    env: {ELEVENLABS_API_KEY: '${{ secrets.ELEVENLABS_API_KEY }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 production/sci/framework/eleven_audition.py
+      - if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          git add -f production/sci/framework/eleven
+          git diff --cached --quiet && exit 0
+          git commit -q -m "ElevenLabs auditions ($GITHUB_RUN_ID)"
+          for n in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
