@@ -1,0 +1,93 @@
+"""Every spoken line of The Ways of Computers S1 E1 (Blockpur), in order.
+
+(line id, who, text). Text in [brackets] is an Eleven v3 audio tag: it shapes the voice and never shows on screen.
+ALL-CAPS words are stressed by the voice and stay in caps in the captions.
+Voices: voices.json. Audio: voices/cmp01/<line id>.mp3 (ElevenLabs, eleven_v3, made with the connector).
+"""
+LINES = [
+    # ---- cold open: Fix-It Point
+    ('n1', 'narrator', "[warmly] In a busy bazaar there was a tiny computer shop called Fix-It Point. And after school, it belonged to Kabir and his little sister, Chutki."),
+    ('c1', 'chutki', "[excited] Whoa! Bhaiya, it built a whole tower in ONE second!"),
+    ('k1', 'kabir', "[proudly] I typed build tower. It did the rest."),
+    ('c2', 'chutki', "[excited] My turn! Build me a gulab jamun. A BIG one!"),
+    ('c3', 'chutki', "[curious] Computer-ji? Hello? [shouting] GULAB JAMUN!"),
+    ('k2', 'kabir', "[sarcastic] Chutki, it's not a halwai."),
+    ('c4', 'chutki', "[confused] But it's a GENIUS! Why can't a genius make one sweet?"),
+    ('k3', 'kabir', "[curious] Bug number one. Is a computer clever? Or is it just fast?"),
+    ('m1', 'mausa', "[grumpy] Clever? Fast? Children, please. I am trying to nap in here."),
+    ('c5', 'chutki', "[delighted] A mouse! A real mouse, next to a computer mouse!"),
+    ('m2', 'mausa', "[proudly] Correct. They named it after me. You may call me Mausa-ji."),
+    ('k4', 'kabir', "[curious] Because you're a mouse?"),
+    ('m3', 'mausa', "[firmly] Because I'm FAMILY. I have lived in this computer since the days of the floppy disk. And that game of yours? It's not just a game. It's a place."),
+    ('m4', 'mausa', "[excited] Chalo, andar chalte hain!"),
+    ('n2', 'narrator', "[mysteriously] And just like that, the whole shop began to fall apart... into blocks."),
+    # ---- Blockpur: landing
+    ('n3', 'narrator', "[warmly] They landed on soft green grass, under a square sun. Everything here was made of blocks."),
+    ('c6', 'chutki', "[amazed] Bhaiya! We're INSIDE the game!"),
+    ('k5', 'kabir', "[surprised] Look at my hands. Square!"),
+    ('m5', 'mausa', "[proudly] Welcome to Blockpur. Everything in here is made of blocks. Even me. Very handsome, no?"),
+    ('p1', 'pixel', "[excited] Hiii! I'm Pixel! One tiny square of light. Put millions of me together and you get a whole screen. Press Start!"),
+    ('j1', 'jeebo', "[cheerfully] Jee! I am Jeebo, builder of Blockpur. Tell me what to do, and I will do it. Jee!"),
+    ('c7', 'chutki', "[excited] Jeebo! Build me a gulab jamun!"),
+    ('j2', 'jeebo', "[cheerfully] Jee!"),
+    ('j3', 'jeebo', "[flatly] Jeebo has no instructions for gulab jamun. Jeebo is waiting."),
+    ('c8', 'chutki', "[groans] He's stuck too!"),
+    # ---- the tour
+    ('n4', 'narrator', "[curious] So Mausa-ji took them on a tour of the strangest town they had ever seen."),
+    ('m6', 'mausa', "[warmly] Every computer does three jobs. Job one: input. Something goes IN. Every time you type outside, the letters land here."),
+    ('p2', 'pixel', "[giggles] Chutki's gulab jamun letters! Blip, blip, blip!"),
+    ('m7', 'mausa', "[confident] Job two: process. The computer works on the input by following its instructions. That's the Recipe Scroll. Jeebo reads it, one step at a time."),
+    ('p3', 'pixel', "[excited] This is the processor! It does billions of tiny steps every second. Zoom, zoom, zoom!"),
+    ('k6', 'kabir', "[thoughtful] So when I typed build tower..."),
+    ('j4', 'jeebo', "[proudly] Jee! The scroll has a tower recipe. One: place a stone block. Two: place a block on top. Three: do it again, a hundred times. Done!"),
+    ('m8', 'mausa', "[confident] Job three: output. The answer comes OUT. Up there, on the Output Window, and on the screen in Chacha's shop. Or from a speaker. Or on paper."),
+    ('m9', 'mausa', "[warmly] And sometimes there's a job four: storage. These chests keep things for later. Your tower stays saved in here, even when Chacha switches the computer off."),
+    ('c9', 'chutki', "[thoughtful] In, work, out, keep. Like my tummy! Gulab jamun goes in..."),
+    ('k7', 'kabir', "[disgusted] Chutki, NO."),
+    # ---- the human computer
+    ('n5', 'narrator', "[playfully] Kabir had an idea. A test."),
+    ('k8', 'kabir', "[curious] Chutki, WE'LL be the computer. Jeebo, take a break."),
+    ('j5', 'jeebo', "[happily] Jee! Jeebo takes a break."),
+    ('k9', 'kabir', "[confident] Chutki, you're the input. Drop two number blocks through the Gate."),
+    ('c10', 'chutki', "[excited] Seven! And... eight!"),
+    ('k10', 'kabir', "[confident] I'm the processor. My scroll says one thing: add them. Seven plus eight... fifteen."),
+    ('p4', 'pixel', "[excited] And I'm the output! Ta-daaa!"),
+    ('m10', 'mausa', "[warmly] And I'll be storage. Saved, so we remember tomorrow."),
+    ('c11', 'chutki', "[curious] Now say: make me a gulab jamun!"),
+    ('k11', 'kabir', "[thoughtful] I can't. My scroll only says add."),
+    ('m11', 'mausa', "[confident] Exactly! A computer is super fast, not super smart. It only does what its instructions say. The smart part is the instructions, and people write those."),
+    ('m12', 'mausa', "[proudly] Fun fact. Long ago, computer was a job! People sat at desks and did sums all day. They were called computers."),
+    ('k12', 'kabir', "[surprised] So I'm a computer?"),
+    ('m13', 'mausa', "[dryly] A slow one. With homework."),
+    # ---- the Gadbads
+    ('n6', 'narrator', "[mysteriously] But somebody else had been listening. Somebody small. And fuzzy."),
+    ('g1', 'gadbad', "[giggles] Gad-bad-gad-bad!"),
+    ('j6', 'jeebo', "[proudly] Jee! New scroll! Two: place a block."),
+    ('k13', 'kabir', "[shocked] That's not a tower. That's a ROAD!"),
+    ('j7', 'jeebo', "[proudly] Jee! Jeebo followed the scroll. Exactly."),
+    ('m14', 'mausa', "[confident] You see? Jeebo never asked if the steps made sense. A mistake in the instructions is called a bug. And these little Gadbads are the bugs of Blockpur."),
+    ('p5', 'pixel', "[nervously] Uh-oh. Glitch! There's more of them!"),
+    ('m15', 'mausa', "[firmly] We'll deal with them next time. Time to log out!"),
+    # ---- the twist, back at the shop
+    ('r1', 'rafiq', "[amused] Why are you two lying on the floor? And you think this old machine is the only computer here?"),
+    ('c12', 'chutki', "[surprised] Chacha's phone!"),
+    ('c13', 'chutki', "[excited] The billing machine!"),
+    ('c14', 'chutki', "[happily] The TV at the chai stall!"),
+    ('k14', 'kabir', "[thoughtful] They all take input, process it and give output..."),
+    ('p6', 'pixel', "[excited] Computers everywhere! The washing machine, the traffic light, Nani's microwave..."),
+    ('p7', 'pixel', "[shocked] Aah! Cat input!"),
+    ('m16', 'mausa', "[panicked] Billo!"),
+    ('m17', 'mausa', "[firmly] Even a cat can give input. That does NOT make the cat clever!"),
+    # ---- Tech Words
+    ('p8', 'pixel', "[excited] Tech Words!"),
+    ('p9', 'pixel', "Input: what goes into a computer."),
+    ('p10', 'pixel', "Process: the work it does by following instructions."),
+    ('p11', 'pixel', "Output: what comes out."),
+    ('p12', 'pixel', "Storage: where it keeps things for later."),
+    # ---- try it at home
+    ('k15', 'kabir', "[excited] Play Human Computer with building blocks! One person is the input, and calls out two numbers. One is the processor, and follows ONE rule, like add, or double it, and builds a tower that tall. One is the output, and counts the tower out loud. Then swap!"),
+    ('c15', 'chutki', "[giggles] And nobody asks for gulab jamun."),
+    ('c16', 'chutki', "[whispers] Okay, ONE time."),
+    # ---- sign-off
+    ('m18', 'mausa', "[warmly] A computer is super fast, not super smart. Think step by step. This was The Ways of Computers."),
+]
