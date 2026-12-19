@@ -220,6 +220,8 @@ class Episode:
         self.order = []
         self.shots = []
         self.rules = rules       # series rules copied from The Ways of Science (whisker/rules.py, SERIES-RULES.md)
+        if rules:
+            voices.PLAIN = True  # plain, slower voices (whisker/voices.py PLAIN)
         self.boards = []
 
     def board(self, shots, title, items):
@@ -241,7 +243,8 @@ class Episode:
 
     # -- build timing from voice durations
     def build(self):
-        if self.quotes and not any(s.name == 'source' for s in self.shots):
+        reel = self.rules and os.environ.get('WHISKER_REEL') == '1'   # admin-download Reel copy: 2:59 at most
+        if self.quotes and not reel and not any(s.name == 'source' for s in self.shots):
             import copy
             end = next((s for s in self.shots if s.name == 'end'), None)
             if end is not None:
@@ -269,8 +272,8 @@ class Episode:
         if self.rules:
             from . import rules
             rules.check(self)
-            limit = rules.MAX_TOTAL
-        for self.pad in (1.0, 0.85, 0.7, 0.55, 0.4, 0.3):
+            limit = rules.REEL_MAX if reel else rules.MAX_TOTAL
+        for self.pad in (1.0, 0.85, 0.7, 0.55, 0.4, 0.3) + ((0.2, 0.1) if reel else ()):
             self._timing()
             if self.total <= limit:
                 break

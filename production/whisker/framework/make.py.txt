@@ -104,6 +104,11 @@ def main():
                 sys.exit('series intro missing: run python3 intro/intro.py')
             subprocess.run([sys.executable, os.path.join(ROOT, 'splice_intro.py'), story, final, intro, final + '.tmp.mp4'], check=True)
             os.replace(final + '.tmp.mp4', final)
+        if os.environ.get('WHISKER_REEL') == '1':   # the admin-download Reel copy must fit 2:59
+            got_s = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', final],
+                                         capture_output=True, text=True).stdout.strip())
+            if got_s > 179.4:
+                sys.exit(f'Reel copy is {got_s:.1f}s, over 2:59: trim the story')
         print('done', final, f'{ep.total:.1f}s', os.path.getsize(final))
     elif mode == 'video':
         jobs = int(sys.argv[3]) if len(sys.argv) > 3 else os.cpu_count()

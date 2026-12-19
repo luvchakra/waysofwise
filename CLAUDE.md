@@ -32,8 +32,9 @@ render, re-render, publish and `production/` edits until this session has read t
 6. **Hindi words** come from `production/hindi/lexicon.json` (Devanagari to the voice, Roman letters in captions).
 7. **Music cues play once at a mood change, then silence.** Clean sound: no needless filters, no noise.
 8. **Render on GitHub Actions** where possible, not in the cloud container. **Minimise ElevenLabs credits.**
-9. **New episodes:** need an `"added"` time, go behind a feature flag (admins only) until Kunal switches it on, and
-   go live only after Kunal OKs the review copy.
+9. **Publish straight to the website** (Kunal, 2026-12-19: "from now on directly upload to website unless i say
+   otherwise"). No waiting for a review OK: render, check, publish, then share the phone copy so he can watch it.
+   Hold back only when Kunal says so. New episodes still need an `"added"` time.
 10. **Every change to an episode or the player also goes into the framework/templates**, so future episodes follow it.
     A new rule from Kunal goes into these docs in the same PR.
 11. Signed-out visitors can't play anything; no individual's name on episodes; downloads only for admins in the admin portal.

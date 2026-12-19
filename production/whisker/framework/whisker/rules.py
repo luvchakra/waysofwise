@@ -12,7 +12,7 @@ What an opted-in episode gets (see SERIES-RULES.md next to make.py):
 - Big on-screen lists: EP.board(shots, title, [(line_id, keyword, text)]); rows pop in as each keyword is said and stay
   up for those shots; captions move below the board.
 - Captions: at most 2 lines at a time (production/CAPTIONS.md); a longer line is paged 2 lines at a time.
-- Length: MAX_TOTAL 330 s (5:30) instead of the reel limit 178.5 s.
+- Length: MAX_TOTAL 330 s (5:30) on the site; the admin-download Reel copy (WHISKER_REEL=1) fits 2:59.
 - Voices: unchanged. Kunal 2026-12-19: "you don't need to redo the voiceover for whisker episodes", so the cast keeps
   its own voices (whisker/voices.py) and new narrator lines use the series narrator voice.
 - Safe zones and props: make.py already runs production/tools/scene_check.py before every render.
@@ -25,6 +25,10 @@ SERIES = os.path.join(ROOT, 'series')
 MUSIC_DIR = os.path.join(SERIES, 'music')
 INTRO = os.path.join(SERIES, 'intro.mp4')
 MAX_TOTAL = 330.0
+# Kunal 2026-12-19 (ep37 at 3:39): "keep it like that, when i download from admin portal make it 2 min 59 second".
+# WHISKER_REEL=1 renders the admin-download Reel copy: no closing source card and tighter pauses until it fits 2:59.
+# It goes to R2 reel/<key> (+ reel/text/<key>); /api/video serves it for admin downloads when it exists.
+REEL_MAX = 179.0
 INTRO_DUR = 5.5
 
 # Whisker mood names -> the recorded cue that fits them (cues are the Science palette: bansuri, santoor, tabla).

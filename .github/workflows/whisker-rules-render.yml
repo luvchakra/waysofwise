@@ -1,7 +1,9 @@
 # Renders Whisker episodes that follow the series rules (whisker/rules.py, Episode(rules=True)) for review.
 # Push a branch named render/whisker-<anything>. The ids in production/whisker/framework/rules-episodes.txt are rendered
 # with the series' own voices (Kokoro + edge-tts, as published), the recorded cues and the series intro, and each
-# finished video is committed back to the same branch as production/whisker/framework/review/<id>.mp4 (+ poster).
+# finished video is committed back to the same branch as production/whisker/framework/review/<id>.mp4 (+ poster),
+# with the admin-download Reel copy (WHISKER_REEL=1, 2:59 at most) as review/<id>-reel.mp4.
+# Publish with "Whisker series-rules publish" (push publish/whisker-<anything> carrying the review files).
 # Nothing here touches R2 or the live site; publishing is a separate step after a person has checked the video.
 name: Whisker series-rules render
 on:
@@ -29,7 +31,9 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false
-      matrix: {id: '${{ fromJson(needs.plan.outputs.ids) }}'}
+      matrix:
+        id: ${{ fromJson(needs.plan.outputs.ids) }}
+        variant: [full, reel]
     defaults: {run: {working-directory: production/whisker/framework}}
     steps:
       - uses: actions/checkout@v4
@@ -43,10 +47,12 @@ jobs:
           story=$(grep -l "id='${{ matrix.id }}'" stories/*.py | head -1)
           grep -q "rules=True" "$story" || { echo "::error::$story does not opt in to the series rules"; exit 1; }
           [ -f series/intro.mp4 ] || python3 intro/intro.py
+          sfx=""; if [ "${{ matrix.variant }}" = reel ]; then export WHISKER_REEL=1; sfx=-reel; fi
           python3 make.py "$story" reel 4
-          mkdir -p ../../../result && cp out/${{ matrix.id }}/${{ matrix.id }}.mp4 out/${{ matrix.id }}/poster.jpg ../../../result/
+          mkdir -p ../../../result && cp out/${{ matrix.id }}/${{ matrix.id }}.mp4 ../../../result/${{ matrix.id }}$sfx.mp4
+          cp out/${{ matrix.id }}/poster.jpg ../../../result/${{ matrix.id }}$sfx.jpg
       - uses: actions/upload-artifact@v4
-        with: {name: '${{ matrix.id }}', path: result/*, retention-days: 7}
+        with: {name: '${{ matrix.id }}-${{ matrix.variant }}', path: result/*, retention-days: 7}
   commit:
     needs: render
     runs-on: ubuntu-latest
@@ -57,7 +63,7 @@ jobs:
       - run: |
           set -e
           mkdir -p production/whisker/framework/review
-          for d in dl/*/; do id=$(basename "$d"); cp "$d/$id.mp4" production/whisker/framework/review/$id.mp4; cp "$d/poster.jpg" production/whisker/framework/review/$id.jpg; done
+          cp dl/*/* production/whisker/framework/review/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add production/whisker/framework/review
