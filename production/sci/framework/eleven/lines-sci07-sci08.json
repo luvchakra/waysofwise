@@ -1,0 +1,658 @@
+[
+ {
+  "episode": "sci07",
+  "line": "n1",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[warmly] It was lunchtime in गुलमोहर Society. Hot दाल, hot rice, and a very hungry गप्पू took a very big bite.",
+  "file": "production/sci/framework/eleven/mp3/narrator_c7930d18252cbff7.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "n2",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[curious] Up on the kitchen wall, चिपकू had been watching आई cook all morning.",
+  "file": "production/sci/framework/eleven/mp3/narrator_372e86692f05370c.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "n3",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[warmly] आई poured a heap of uncooked दाल onto a big steel plate. Can you spot the stones?",
+  "file": "production/sci/framework/eleven/mp3/narrator_b8f196acb1af4148.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "n4",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[warmly] Up on the terrace, the wind was blowing. आई lifted the सूप up high, and let the rice fall, slowly.",
+  "file": "production/sci/framework/eleven/mp3/narrator_8fcbb1dd05db1594.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "n5",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[thoughtful] Back in the kitchen, गप्पू had a harder question.",
+  "file": "production/sci/framework/eleven/mp3/narrator_34b72268a74f5633.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "n6",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[warmly] Tick, tock. Tick, tock. One whole hour later...",
+  "file": "production/sci/framework/eleven/mp3/narrator_8fe7d93597d6b6bd.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "n7",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[warmly] By now it was four o'clock. चाय time.",
+  "file": "production/sci/framework/eleven/mp3/narrator_8c64be34fd77e662.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "n8",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[warmly] The plate sat in the hot sun, all day long. What do you think was left behind?",
+  "file": "production/sci/framework/eleven/mp3/narrator_2ee76189791c0d19.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "n9",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[warmly] Every grandmother you know is a little bit of a scientist. Next time you're in the kitchen, watch closely. And say thank you.",
+  "file": "production/sci/framework/eleven/mp3/narrator_6432dff85cf30ab9.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "n10",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[happy] Now, little scientist, shall we make some muddy water? Just to watch, not to drink!",
+  "file": "production/sci/framework/eleven/mp3/narrator_2f1a25b46d52f08c.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "c0",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[curious] One tiny stone, hiding in a whole pot of दाल? [quietly] Hmm... where there is one कंकर, there are always more.",
+  "file": "production/sci/framework/eleven/mp3/chipku_1b9ea5337e146b43.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "g0",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[shocked] More stones?! [nervous] आई... how many more are hiding in my दाल?",
+  "file": "production/sci/framework/eleven/mp3/gappu_d27d78b554b526dd.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "g1",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[shocked] Ow! आई! The दाल bit me!",
+  "file": "production/sci/framework/eleven/mp3/gappu_140903f93a62b264.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "a1",
+  "role": "aai",
+  "voice_id": "mQJ1qmU7GLkqK1RNbM4L",
+  "text": "[worried] Oh no, a little कंकर. I must have missed one when I cleaned the दाल.",
+  "file": "production/sci/framework/eleven/mp3/aai_4c9d32a9e251f6d9.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "m1",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[curious] Question number seven. Why do we have to clean दाल? And how do you get tiny stones out of a big pile?",
+  "file": "production/sci/framework/eleven/mp3/mili_749bbe6f0d506fca.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "c1",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[happy] अरे! Separation! Kitchens are the best science labs. And every grandmother is a scientist.",
+  "file": "production/sci/framework/eleven/mp3/chipku_674ae32af50af977.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "c2",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] First trick: look for what's different. The stone is darker, and a different shape. So you pick it out by hand.",
+  "file": "production/sci/framework/eleven/mp3/chipku_f42d5489e7840d4c.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "d1",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Fact loaded. Handpicking. Good for big, easy-to-see things.",
+  "file": "production/sci/framework/eleven/mp3/dabba_392e35c923c1c9eb.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "g2",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[proudly] Got one! Got two! I'm a कंकर hunter!",
+  "file": "production/sci/framework/eleven/mp3/gappu_3d6d053f7e60a274.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "c3",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "Second trick: size. आई, show them the छलनी.",
+  "file": "production/sci/framework/eleven/mp3/chipku_8e05f7fc6891afce.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "a2",
+  "role": "aai",
+  "voice_id": "mQJ1qmU7GLkqK1RNbM4L",
+  "text": "[warmly] The fine आटा falls through the little holes. The bigger bits of bran stay on top.",
+  "file": "production/sci/framework/eleven/mp3/aai_7c25f3daa31b6a4e.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "d2",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Sieving. It separates small pieces from big ones.",
+  "file": "production/sci/framework/eleven/mp3/dabba_559b90ad7a1f0b0c.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "c4",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "Third trick: weight. For that, we need the wind.",
+  "file": "production/sci/framework/eleven/mp3/chipku_d61726f7d4decfb5.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "a3",
+  "role": "aai",
+  "voice_id": "mQJ1qmU7GLkqK1RNbM4L",
+  "text": "[warmly] Come up to the terrace. I'll show you how नानी cleaned rice.",
+  "file": "production/sci/framework/eleven/mp3/aai_1337ac3f61854fd2.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "m2",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[surprised] The light husk blows away with the wind, and the heavy grains fall straight down!",
+  "file": "production/sci/framework/eleven/mp3/mili_ef56cb6560c9e4b8.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "d3",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Winnowing. The wind carries away the lighter part.",
+  "file": "production/sci/framework/eleven/mp3/dabba_a6fb12152b612539.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "g3",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[curious] What if the dirt is in water? Like puddle water?",
+  "file": "production/sci/framework/eleven/mp3/gappu_b2ed61a317abd4c7.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "c5",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[smugly] Fill a glass with muddy water, and leave it alone. Patience, बेटा.",
+  "file": "production/sci/framework/eleven/mp3/chipku_331eeadf982a9f27.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "g4",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[in awe] The mud went down to the bottom!",
+  "file": "production/sci/framework/eleven/mp3/gappu_cfc8e6dbf2bb0554.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "d4",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Sedimentation: the heavy bits settle down. Then pour the clearer water off the top, slowly. Decantation.",
+  "file": "production/sci/framework/eleven/mp3/dabba_978f24bf4081c670.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "c6",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "And for चाय, आई uses one more trick.",
+  "file": "production/sci/framework/eleven/mp3/chipku_db46ecfbbcdd5008.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "m3",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[happy] The strainer! The tea leaves stay behind, and the चाय goes into the cup.",
+  "file": "production/sci/framework/eleven/mp3/mili_2afa14f48e51001e.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "d5",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Filtration. A filter lets the liquid through, and stops the solid bits.",
+  "file": "production/sci/framework/eleven/mp3/dabba_48f3610cc51f12ae.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "g5",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[smugly] Okay, चिपकू. Take the salt out of this salty water. Ha! You can't. It disappeared.",
+  "file": "production/sci/framework/eleven/mp3/gappu_c15e91fb23ffc546.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "c7",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] It didn't disappear. It dissolved. Pour it in a plate, and leave it in the sun.",
+  "file": "production/sci/framework/eleven/mp3/chipku_e7b5c1b2fcd592cc.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "g6",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[shocked] Salt! The salt came back!",
+  "file": "production/sci/framework/eleven/mp3/gappu_c5efed393e45db42.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "m4",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[thoughtful] The water evaporated into the air, and the salt couldn't go with it.",
+  "file": "production/sci/framework/eleven/mp3/mili_8f755a6bbd337507.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "d6",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Fact loaded. This is how salt is made from sea water, in the big salt pans of Gujarat.",
+  "file": "production/sci/framework/eleven/mp3/dabba_34f0bef0614c490e.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "g7",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[curious] Can I separate the लड्डू from the plate?",
+  "file": "production/sci/framework/eleven/mp3/gappu_6eb19fac5bbac099.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "c8",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[sarcastic] That's called eating.",
+  "file": "production/sci/framework/eleven/mp3/chipku_5d217216d8bbde09.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "d7",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Wonder Words! Mixture: two or more things mixed together. Filtration: passing a liquid through a filter to stop the solids. Evaporation: drying away the water to leave the solid behind.",
+  "file": "production/sci/framework/eleven/mp3/dabba_083beb3152d1708b.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "m5",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[excited] Try it at home! Stir a spoon of soil into a glass of water. Leave it for an hour. Draw it before and after in your Why Diary!",
+  "file": "production/sci/framework/eleven/mp3/mili_8f0321a88ffbf115.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "a4",
+  "role": "aai",
+  "voice_id": "mQJ1qmU7GLkqK1RNbM4L",
+  "text": "[warmly] But don't drink it, even when it looks clear. Settled water is not clean enough to drink.",
+  "file": "production/sci/framework/eleven/mp3/aai_096c632749e16280.mp3"
+ },
+ {
+  "episode": "sci07",
+  "line": "c9",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] Mixtures can be separated. Just find what's different. [warmly] Stay curious. This was The Ways of Science.",
+  "file": "production/sci/framework/eleven/mp3/chipku_9691416c645564ec.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "n1",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[warmly] Do you love the first rain of the year? It was the first week of the monsoon in गुलमोहर Society. Dark clouds rolled over the rooftops, and डब्बा was out in the garden.",
+  "file": "production/sci/framework/eleven/mp3/narrator_1a9f632a847fd074.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "n2",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[curious] Up on the dry kitchen wall, चिपकू shook a raindrop off his tail.",
+  "file": "production/sci/framework/eleven/mp3/narrator_329b9a998f972482.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "n3",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[excited] Soon the floor was covered with things. Newspaper, a cotton cloth, a plastic sheet, a piece of foil, and some butter paper. Which one would you choose?",
+  "file": "production/sci/framework/eleven/mp3/narrator_f55986e01d8102fb.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "n4",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[thoughtful] डब्बा looked down at his soggy corner. Staying dry was not enough.",
+  "file": "production/sci/framework/eleven/mp3/narrator_d7e60f20d3840cd9.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "n5",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[warmly] मिली cut, and folded, and taped. गप्पू held the tape. Mostly.",
+  "file": "production/sci/framework/eleven/mp3/narrator_0b00a5201aeec2a6.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "n6",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[thoughtful] डब्बा twirled in his new raincoat. But गप्पू was thinking very hard.",
+  "file": "production/sci/framework/eleven/mp3/narrator_84b9ba0ca3a2c555.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "n7",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[warmly] You know, people are a bit like materials. Everybody is good at something. Maybe you're good at drawing, or running, or making friends laugh. That's your special job.",
+  "file": "production/sci/framework/eleven/mp3/narrator_3704db3644acd3fc.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "n8",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "text": "[warmly] Outside, the rain kept falling. And inside, a robot in a raincoat watched it, warm and dry.",
+  "file": "production/sci/framework/eleven/mp3/narrator_01b24039621d9b36.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "d0",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "[nervous] मिली... the clouds are coming back. If it rains again tomorrow... will there be any डब्बा left?",
+  "file": "production/sci/framework/eleven/mp3/dabba_099f3f6f34aa420c.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "c0",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[curious] A cardboard robot, in the monsoon? [quietly] Hmm... somebody had better find him a raincoat. Fast.",
+  "file": "production/sci/framework/eleven/mp3/chipku_08e12787acb59866.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "m1",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[worried] The rain's coming! डब्बा, quick, go inside!",
+  "file": "production/sci/framework/eleven/mp3/mili_958c6fe118effa01.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "d1",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "[nervous] Too late. One drop. Two drops. My corner is going soft. Soggy alert!",
+  "file": "production/sci/framework/eleven/mp3/dabba_68402b2efa68f223.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "g1",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[worried] आई! डब्बा is melting!",
+  "file": "production/sci/framework/eleven/mp3/gappu_3d0b9b520ea67b67.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "a1",
+  "role": "aai",
+  "voice_id": "mQJ1qmU7GLkqK1RNbM4L",
+  "text": "[warmly] Cardboard doesn't melt, गप्पू. It soaks up water and goes soft. Dry him with a towel.",
+  "file": "production/sci/framework/eleven/mp3/aai_7759ea204d62e917.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "m2",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[curious] Question number eight. Why is cardboard so bad in the rain? And what should Dabba's raincoat be made of?",
+  "file": "production/sci/framework/eleven/mp3/mili_9c86c7786c35f8be.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "c1",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[happy] अरे! A fashion show AND a science test! Bring everything you've got.",
+  "file": "production/sci/framework/eleven/mp3/chipku_611f4b1f2c4b6ff5.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "c2",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] Test one. Put a few drops of water on each one. Which ones drink it up?",
+  "file": "production/sci/framework/eleven/mp3/chipku_d895f19877d7554f.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "g2",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[surprised] The newspaper drank it! The cloth drank it too!",
+  "file": "production/sci/framework/eleven/mp3/gappu_e6bce77a81d286d3.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "m3",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[happy] But on the plastic and the foil, the water just sits there in little balls.",
+  "file": "production/sci/framework/eleven/mp3/mili_0d1f58a5f6cd7170.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "d2",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Fact loaded. Newspaper and cloth absorb water. Plastic and foil do not. They are waterproof.",
+  "file": "production/sci/framework/eleven/mp3/dabba_9aa07fc554026364.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "d3",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "[worried] Second requirement. I must be able to see out.",
+  "file": "production/sci/framework/eleven/mp3/dabba_ce9322b1f486dda0.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "c3",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "Test two. Put the light behind each one.",
+  "file": "production/sci/framework/eleven/mp3/chipku_6d54a1dfa3b4580a.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "m4",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[thoughtful] The light comes clearly through the plastic. The foil blocks it completely.",
+  "file": "production/sci/framework/eleven/mp3/mili_cbe6fffd37703b56.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "c4",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] Plastic sheet: transparent. You can see through it. Foil: opaque. No light gets through. And butter paper is in between. Translucent.",
+  "file": "production/sci/framework/eleven/mp3/chipku_f39695fda89c3b0b.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "g3",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[excited] So the plastic! It's waterproof AND see-through!",
+  "file": "production/sci/framework/eleven/mp3/gappu_c5a3e8bf49ee871b.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "d4",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "[happy] Ding! Plastic sheet selected.",
+  "file": "production/sci/framework/eleven/mp3/dabba_a7af7bb64b162bb7.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "m5",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[proudly] Ta-da! Dabba's first raincoat.",
+  "file": "production/sci/framework/eleven/mp3/mili_c10d8da060c1bd2e.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "d5",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "I look like a समोसा in a packet. I love it.",
+  "file": "production/sci/framework/eleven/mp3/dabba_bdf0a249820aabe2.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "g4",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[curious] Then why didn't we make all of डब्बा out of plastic?",
+  "file": "production/sci/framework/eleven/mp3/gappu_c31e202f82b0d6d7.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "c5",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[smugly] Good question. मिली, why did you choose cardboard?",
+  "file": "production/sci/framework/eleven/mp3/chipku_34bcc754de18ad62.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "m6",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[thoughtful] Because... it was free, it's light, it's easy to cut, and I could draw on it.",
+  "file": "production/sci/framework/eleven/mp3/mili_c6500b7a8a30622d.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "c6",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] Exactly. Every material is good at something. A steel तवा for heat. Glass windows for light. Cotton clothes for summer. Cardboard for robots.",
+  "file": "production/sci/framework/eleven/mp3/chipku_9e061684c59aeed6.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "d6",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "[proudly] Cardboard: good at robots.",
+  "file": "production/sci/framework/eleven/mp3/dabba_e7bd63c4c6ca44c4.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "a2",
+  "role": "aai",
+  "voice_id": "mQJ1qmU7GLkqK1RNbM4L",
+  "text": "[warmly] And plastic is good at raincoats, but bad for our rivers. So we keep this sheet and use it again and again.",
+  "file": "production/sci/framework/eleven/mp3/aai_42f3abcee9694f81.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "d7",
+  "role": "dabba",
+  "voice_id": "2KL8tbuUgIgREF3mK5XK",
+  "text": "Wonder Words! Material: what a thing is made of. Transparent: you can see clearly through it. Waterproof: it doesn't let water soak in or pass through.",
+  "file": "production/sci/framework/eleven/mp3/dabba_a0bea1269085e249.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "m7",
+  "role": "mili",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "text": "[excited] Try it at home! Collect five things: a leaf, paper, a plastic bag, a cloth and a steel spoon. Test each one with water drops, and with light. Make a table in your Why Diary!",
+  "file": "production/sci/framework/eleven/mp3/mili_45fe13389c2a960a.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "g5",
+  "role": "gappu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "text": "[happy] And then go splash in the rain!",
+  "file": "production/sci/framework/eleven/mp3/gappu_b5e48ae5d872a409.mp3"
+ },
+ {
+  "episode": "sci08",
+  "line": "c7",
+  "role": "chipku",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "text": "[confidently] Choose the material that fits the job. [warmly] Stay curious. This was The Ways of Science.",
+  "file": "production/sci/framework/eleven/mp3/chipku_d2583a69db46cbb9.mp3"
+ }
+]
