@@ -8,7 +8,9 @@ on:
     branches: ['audit/**']
   workflow_dispatch:
 permissions: {contents: write}
-concurrency: {group: media-audit-${{ github.ref }}, cancel-in-progress: true}
+concurrency:
+  group: media-audit-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   audit:
     if: "!contains(github.event.head_commit.message, '[skip ci]')"
