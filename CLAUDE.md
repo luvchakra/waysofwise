@@ -1,0 +1,49 @@
+# The Ways of the Wise: rules for every Claude session
+
+This file is read automatically by every Claude session that opens this repository (Claude Code, Claude Duet,
+project threads). It holds **Kunal's standing rules** so nobody has to repeat them. Kunal is the owner
+(GitHub `luvchakra`). If Kunal says something different in the conversation, his newest words win; then
+update the rule here in the same PR so the next session gets it too.
+
+**Before any work, read the rule file(s) for what you are touching:**
+
+| You are working on | Read |
+|---|---|
+| Anything (git, PRs, merging, threads, updates, rendering, credits) | [docs/rules/workflow.md](docs/rules/workflow.md) |
+| The website, player, admin portal, sign-in, privacy, payments | [docs/rules/site.md](docs/rules/site.md) |
+| Any episode of any series (story, narration, voices, music, captions, length, publishing) | [docs/rules/episodes.md](docs/rules/episodes.md) |
+| One series | its file in [docs/rules/series/](docs/rules/series/) (whisker, vedas, superstitions, science, english, computers, numbers, money) |
+| Servers and storage (R2, Vercel, Supabase, GitHub Actions, ElevenLabs) | [docs/rules/ops.md](docs/rules/ops.md) |
+
+**Before any new video is created or an existing video is updated, read `docs/rules/episodes.md` and the series
+file first** (Kunal, 2026-12-19). The hook in `.claude/settings.json` (`.claude/hooks/rules_gate.py`) blocks
+render, re-render, publish and `production/` edits until this session has read them.
+
+## The rules that matter most (short form)
+
+1. **Merge your own PRs to `main` once checks pass, without asking**, then verify the change on https://waysofwise.com.
+2. **Own branch only.** Check recent commits and open PRs for the same files first, update from latest `main` just
+   before pushing, never touch another session's branch or PR, **never force-push**. Tell Kunal about any overlap
+   instead of resolving it yourself.
+3. **Every episode, every series:** cold open, then a **good cliffhanger**, then the series intro, then the story.
+4. **Storybook narration**: a warm storyteller who has a heart-to-heart talk with the child. Heartfelt, never preachy.
+5. **Captions** stay in the Instagram Reels safe zones (`production/safe-zones.json`), at most 2 lines, never over the
+   player's title. **Characters never cover the prop being talked about.**
+6. **Hindi words** come from `production/hindi/lexicon.json` (Devanagari to the voice, Roman letters in captions).
+7. **Music cues play once at a mood change, then silence.** Clean sound: no needless filters, no noise.
+8. **Render on GitHub Actions** where possible, not in the cloud container. **Minimise ElevenLabs credits.**
+9. **New episodes:** need an `"added"` time, go behind a feature flag (admins only) until Kunal switches it on, and
+   go live only after Kunal OKs the review copy.
+10. **Every change to an episode or the player also goes into the framework/templates**, so future episodes follow it.
+    A new rule from Kunal goes into these docs in the same PR.
+11. Signed-out visitors can't play anything; no individual's name on episodes; downloads only for admins in the admin portal.
+12. Write to Kunal in plain, short, full sentences. Lead with the result.
+
+## Where things are
+
+- Site: static pages at the repo root + Vercel functions in `api/` + `lib/`. Only `main` deploys (no previews).
+- Episode lists: `episodes.json` (Whisker), `vedas.json`, `science.json` (Superstitions, ids `wos..`), `sci.json`
+  (Science), `eng.json`, `comp.json`, `num.json`, `mon.json`.
+- Production kits: `production/` (start with `production/README.md`). Database: `supabase/NNN_*.sql`.
+- Guards that run on every PR: `.github/workflows/caption-guard.yml` (captions, player title, scene/props, `added`),
+  `hindi-guard.yml` (Hindi words).

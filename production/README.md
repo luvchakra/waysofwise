@@ -1,5 +1,7 @@
 # Production kits
 
+**Before any new video is made or an existing one is updated, read [../docs/rules/episodes.md](../docs/rules/episodes.md) and your series file in [../docs/rules/series/](../docs/rules/series/)** (Kunal, 2026-12-19). The repo's Claude hook blocks render, publish and production edits until a session has read them.
+
 Everything needed to make episodes lives here, so no one needs Kunal's PC. Copied from his PC on 2026-12-13 (zips and checksums also kept in the project files under `production-kits/`).
 
 | Folder | What it is |

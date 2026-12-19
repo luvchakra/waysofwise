@@ -1,3 +1,6 @@
 production/
 supabase/
 README.md
+docs/
+CLAUDE.md
+.claude/
