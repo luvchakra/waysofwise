@@ -505,7 +505,8 @@ def draw_pixel(mouth=0.0, blinkk=False, look=0.0, arm=0.0, t=0.0, scale=1.0):
     d = ImageDraw.Draw(im)
     x, y = pad, pad + dep
     obox(d, x, y, S, S, dep, (110, 225, 255), top=(200, 248, 255), side=(60, 170, 220), outline=(255, 255, 255))
-    d.rectangle([x + 6, y + 6, x + S * 0.3, y + S * 0.22], fill=(225, 252, 255, 255))
+    if S * 0.22 > 6:
+        d.rectangle([x + 6, y + 6, x + S * 0.3, y + S * 0.22], fill=(225, 252, 255, 255))
     face(d, x + S * 0.1, y + S * 0.05, S * 0.1, mouth, blinkk, look, eye=(20, 40, 80))
     return im, (pad + S / 2 + dep * 0.35, pad + S + dep + 4)
 
