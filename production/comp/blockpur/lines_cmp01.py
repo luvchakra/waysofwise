@@ -27,6 +27,8 @@ LINES = [
     ('ks', 'kabir', "[scared] Chutki, what did you type? Why are my fingers SQUARE?"),
     ('nx', 'narrator', "[mysteriously] The computer did exactly what it was told. It always does."),
     ('n2', 'narrator', "[mysteriously] And just like that, the whole shop began to fall apart... into blocks."),
+    ('cz', 'chutki', "[screaming] Bhaiyaaa! It's pulling us INSIDE!"),
+    ('g0', 'gadbad', "[whispers] Hee hee hee... new players!"),
     # ---- Blockpur: landing
     ('n3', 'narrator', "[warmly] They landed on soft green grass, under a square sun. Everything here was made of blocks."),
     ('c6', 'chutki', "[amazed] Bhaiya! We're INSIDE the game!"),

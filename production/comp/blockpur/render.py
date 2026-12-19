@@ -116,8 +116,6 @@ class Ep:
                     if os.path.exists(f):
                         a = read_audio(f, 'asetrate=44100*1.32,aresample=44100,atempo=0.758' if who == 'gadbad' else None)
                         a = trim(a)
-                        if who == 'jeebo':
-                            a = robot(a)
                         self.audio[lid] = a
                         self.silent = False
                         dur = len(a) / SR
@@ -809,8 +807,8 @@ def pull_frame(ep, s, t, img, g, info):
     """The shop falls apart into blocks and everyone is pulled into the screen."""
     n2, fall = ep.ev(s, 'n2'), ep.ev(s, 'fall')
     start = n2['t0'] + (n2['t1'] - n2['t0']) * 0.35
-    p = max(0.0, t - start)
     total = fall['t1'] - start
+    p = max(0.0, t - start) * 2.4 / max(total, 2.4)  # the shop crumbles across the whole line and scream
     base = img.copy()
     out = Image.new('RGBA', (W, H), (12, 10, 30, 255))
     # tunnel of coloured squares rushing out from the screen centre
@@ -842,6 +840,33 @@ def pull_frame(ep, s, t, img, g, info):
                 continue
             tile = base.crop((bx, by, bx + T, by + T)).rotate(rng.uniform(-90, 90) * min(q, 1), expand=False)
             out.alpha_composite(tile, (int(bx + dx), int(by + dy)))
+    # darkness, then a pair of fuzzy purple eyes blink open: someone is waiting inside
+    if t >= fall['t1']:
+        out = Image.new('RGBA', (W, H), (6, 4, 14, 255))
+        g0 = ep.ev(s, 'g0')
+        q = (t - g0['t0']) / 0.5
+        if q > 0:
+            a = ease(min(1.0, q))
+            dd = ImageDraw.Draw(out)
+            ex, ey = W / 2 + 30 * math.sin(t * 2.2), H * 0.46
+            blink = 0.15 if (t - g0['t0']) % 1.7 > 1.55 else 1.0
+            # faint static cube behind the eyes
+            fz = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+            fd = ImageDraw.Draw(fz)
+            rr = random.Random(int(t * 12))
+            for k in range(260):
+                x, y = ex + rr.uniform(-190, 190), ey + rr.uniform(-170, 190)
+                c = rr.choice([(120, 70, 200), (170, 110, 255), (90, 50, 160)])
+                fd.rectangle([x, y, x + 14, y + 14], fill=c + (int(110 * a),))
+            out.alpha_composite(fz)
+            for sx in (-80, 80):
+                glow = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+                gd = ImageDraw.Draw(glow)
+                gd.rectangle([ex + sx - 70, ey - 70 * blink, ex + sx + 70, ey + 70 * blink], fill=(200, 140, 255, int(140 * a)))
+                out.alpha_composite(glow.filter(ImageFilter.GaussianBlur(28)))
+                dd.rectangle([ex + sx - 44, ey - 44 * blink, ex + sx + 44, ey + 44 * blink], fill=(240, 225, 255, int(255 * a)))
+                dd.rectangle([ex + sx - 14 + 10 * math.sin(t * 3), ey - 16 * blink, ex + sx + 18 + 10 * math.sin(t * 3), ey + 16 * blink],
+                             fill=(40, 10, 70, int(255 * a)))
     # white flash at the very end
     end = s['t1'] - 0.4
     if t > end:

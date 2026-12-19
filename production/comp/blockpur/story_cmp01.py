@@ -40,7 +40,7 @@ SHOTS = [
                 ('say', 'nx')]),
     dict(set='pull', cue='mystery', cam=(1.0, 1.0, 540, 960),
          cast={'chutki': (470, 1480, 1.0), 'mausa': (585, 1162, 0.78), 'kabir': (250, 1540, 1.0)},
-         steps=[('say', 'n2'), ('beat', 'fall', 1.6)]),
+         steps=[('say', 'n2'), ('say', 'cz'), ('beat', 'fall', 1.2), ('beat', 'dark', 0.5), ('say', 'g0'), ('beat', 'eyes', 0.9)]),
     dict(set='intro', cue=None, cast={}, steps=[('beat', 'intro', 5.5)]),
     dict(set='title', cue='arrival', cast={}, steps=[('beat', 'title', 3.6)]),
     # ---------------------------------------------------------------- Blockpur
