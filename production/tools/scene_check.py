@@ -146,7 +146,8 @@ def check_episode(E, ep):
                     if m is not None:
                         items.append(dict(kind='prop', name=name, box=(0, 0, E.W, E.H), mask=m))
             add_props('props_back')
-            acts = [a for a in s.actors if not a.kw.get('front')] + [a for a in s.actors if a.kw.get('front')]
+            acts = ([a for a in s.actors if not getattr(a, 'kw', {}).get('front')] +
+                    [a for a in s.actors if getattr(a, 'kw', {}).get('front')])   # story-made actors (Walker) have no kw
             for a in acts:
                 m = _layer(E, s, tl, lambda c, a=a: a.draw(c, tl, tg, s.dur, ep))
                 if m is None:
