@@ -213,5 +213,255 @@
     ]
    }
   ]
+ },
+ {
+  "id": "num06",
+  "added": "2026-12-20T05:57:40Z",
+  "n": 6,
+  "title": "The Samosa Is a Triangle",
+  "len": "5:01",
+  "src": "/season?series=num&s=1#num06",
+  "poster": "img/num/num06.webp",
+  "blurb": "It's Shape Day at Noor's school and her bag is empty: she needs something shaped like a triangle, a square and a circle. In Dadi's shop, Babloo and Noor learn to count sides and corners and find shapes everywhere, from a samosa to a laddoo. Three shape sums for you to solve, and a squirrel who nibbles every corner.",
+  "nugget": "Count the sides and the corners, and the shape tells you its name.",
+  "source": "Class 3 Maths (Maths Mela), Chapter 5: Fun with Shapes · Class 4 Maths (Maths Mela), Chapter 1: Shapes Around Us",
+  "season": 1,
+  "page": "/season?series=num&s=1",
+  "video": "num06.mp4",
+  "quiz": [
+   {
+    "t0": 94.56,
+    "t1": 106.35,
+    "ans": 1,
+    "q": "How many sides does a triangle have?",
+    "opts": [
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   {
+    "t0": 148.36,
+    "t1": 160.58,
+    "ans": 0,
+    "q": "A shape with 4 sides, all the same length. What is it?",
+    "opts": [
+     "a square",
+     "a triangle",
+     "a circle"
+    ]
+   },
+   {
+    "t0": 209.32,
+    "t1": 221.37,
+    "ans": 2,
+    "q": "Gilli nibbles every corner of 2 samosas. How many corners?",
+    "opts": [
+     "3",
+     "5",
+     "6"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "num07",
+  "added": "2026-12-20T05:57:40Z",
+  "n": 7,
+  "title": "How Long Is a Cricket Pitch?",
+  "len": "5:07",
+  "src": "/season?series=num&s=1#num07",
+  "poster": "img/num/num07.webp",
+  "blurb": "The big Sunday match can't start: Babloo and Noor measured the pitch with their own steps and got two different answers. Dadi's scale and rope show them why a metre is the same for everyone. Three measuring sums for you to solve, and a pitch that is finally the right length.",
+  "nugget": "Steps can be big or small. A metre is the same for everyone.",
+  "source": "Class 4 Maths (Maths Mela), Chapter 6: Measuring Length",
+  "season": 1,
+  "page": "/season?series=num&s=1",
+  "video": "num07.mp4",
+  "quiz": [
+   {
+    "t0": 106.52,
+    "t1": 118.55,
+    "ans": 2,
+    "q": "1 metre = 100 centimetres. How many centimetres in 2 metres?",
+    "opts": [
+     "20",
+     "102",
+     "200"
+    ]
+   },
+   {
+    "t0": 156.83,
+    "t1": 168.56,
+    "ans": 0,
+    "q": "Babloo's step is 50 cm. How many of his steps make 1 metre?",
+    "opts": [
+     "2",
+     "5",
+     "50"
+    ]
+   },
+   {
+    "t0": 216.68,
+    "t1": 228.81,
+    "ans": 0,
+    "q": "The pitch must be 20 m. They have measured 15 m. How many more metres?",
+    "opts": [
+     "5",
+     "35",
+     "10"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "num08",
+  "added": "2026-12-20T05:57:40Z",
+  "n": 8,
+  "title": "Babloo Is Late Again",
+  "len": "4:48",
+  "src": "/season?series=num&s=1#num08",
+  "poster": "img/num/num08.webp",
+  "blurb": "Babloo has been late for cricket practice all week, and Coach says one more time and he sits out the match. When he sees the long hand on Dadi's clock pointing at four, he panics. Learn the short hand and the long hand with him. Three clock sums for you to solve.",
+  "nugget": "The short hand tells the hour. The long hand tells the minutes.",
+  "source": "Class 3 Maths (Maths Mela), Chapter 13: Time Goes On · Class 4 Maths (Maths Mela), Chapter 12: Ticking Clocks and Turning Calendar",
+  "season": 1,
+  "page": "/season?series=num&s=1",
+  "video": "num08.mp4",
+  "quiz": [
+   {
+    "t0": 88.05,
+    "t1": 100.08,
+    "ans": 1,
+    "q": "The short hand is on 2. The long hand is on 12. What time is it?",
+    "opts": [
+     "12 o'clock",
+     "2 o'clock",
+     "half past 2"
+    ]
+   },
+   {
+    "t0": 151.84,
+    "t1": 163.71,
+    "ans": 1,
+    "q": "Practice is at 4 o'clock. It is 3 o'clock now. How many minutes are left?",
+    "opts": [
+     "30",
+     "60",
+     "100"
+    ]
+   },
+   {
+    "t0": 200.43,
+    "t1": 212.6,
+    "ans": 1,
+    "q": "Babloo leaves at half past 3. The walk takes 30 minutes. When does he reach?",
+    "opts": [
+     "3 o'clock",
+     "4 o'clock",
+     "5 o'clock"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "num09",
+  "added": "2026-12-20T05:57:40Z",
+  "n": 9,
+  "title": "The Rangoli Code",
+  "len": "4:51",
+  "src": "/season?series=num&s=1#num09",
+  "poster": "img/num/num09.webp",
+  "blurb": "It's Diwali evening and Gilli has sat on Dadi's basket of flowers and mixed up the colours. To finish the border before the diyas are lit, Noor and Babloo must crack its rule. Three pattern sums for you to solve, from colours to growing rows of diyas to a design that matches on both sides.",
+  "nugget": "A pattern is a rule that repeats. Find the rule, and you know what comes next.",
+  "source": "Class 4 Maths (Maths Mela), Chapter 3: Pattern Around Us · Class 4 Maths (Maths Mela), Chapter 11: Fun with Symmetry",
+  "season": 1,
+  "page": "/season?series=num&s=1",
+  "video": "num09.mp4",
+  "quiz": [
+   {
+    "t0": 92.32,
+    "t1": 104.19,
+    "ans": 0,
+    "q": "Red, yellow, red, yellow, red. What comes next?",
+    "opts": [
+     "yellow",
+     "red",
+     "blue"
+    ]
+   },
+   {
+    "t0": 141.78,
+    "t1": 153.52,
+    "ans": 1,
+    "q": "2 diyas, then 4, then 6. How many diyas in the fourth row?",
+    "opts": [
+     "7",
+     "8",
+     "10"
+    ]
+   },
+   {
+    "t0": 207.84,
+    "t1": 219.85,
+    "ans": 2,
+    "q": "The left half has 3 flowers. The right half matches. How many flowers in all?",
+    "opts": [
+     "3",
+     "5",
+     "6"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "num10",
+  "added": "2026-12-20T05:57:40Z",
+  "n": 10,
+  "title": "Gilli's Peanut Problem",
+  "len": "4:56",
+  "src": "/season?series=num&s=1#num10",
+  "poster": "img/num/num10.webp",
+  "blurb": "Dadi can order only one big sack of snacks this month, and Gilli is sure it should be peanuts. Babloo and Noor keep a tally of every packet sold, then turn it into a table to find out what really sells the most. Three tally sums for you to solve in the last episode of Season 1.",
+  "nugget": "Count it, mark it, then decide. The tally tells the truth.",
+  "source": "Class 4 Maths (Maths Mela), Chapter 14: Data Handling",
+  "season": 1,
+  "page": "/season?series=num&s=1",
+  "video": "num10.mp4",
+  "quiz": [
+   {
+    "t0": 94.71,
+    "t1": 106.63,
+    "ans": 1,
+    "q": "The peanut tally: one gate of five and 2 more marks. How many?",
+    "opts": [
+     "6",
+     "7",
+     "9"
+    ]
+   },
+   {
+    "t0": 149.02,
+    "t1": 160.87,
+    "ans": 1,
+    "q": "Peanuts 8, toffees 12, samosas 5. Which sold the most?",
+    "opts": [
+     "peanuts",
+     "toffees",
+     "samosas"
+    ]
+   },
+   {
+    "t0": 194.54,
+    "t1": 206.33,
+    "ans": 0,
+    "q": "12 toffees and 8 peanut packets were sold. How many more toffees than peanuts?",
+    "opts": [
+     "4",
+     "20",
+     "3"
+    ]
+   }
+  ]
  }
 ]
