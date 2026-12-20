@@ -1,52 +1,96 @@
-# The Ways of Computers in the blocky Blockpur look (Kunal 2026-12-19: "create the first episode for computers in
-# Minecraft visual style ... use eleven labs and intro"). Original voxel art, no Mojang assets.
-# Push production/comp/blockpur/episodes.txt (or the renderer) on this branch to:
-#   1. fetch each line's ElevenLabs take from the account history (fetch_voices.py, spends no credits)
-#   2. render out/<id>.mp4 (captions), out/<id>_clean.mp4, out/<id>_phone.mp4, poster, and the intro
-#   3. commit voices/ and out/ back to the branch.
-# Nothing is uploaded to R2 and nothing on the site changes. Needs the ELEVENLABS_API_KEY repo secret.
+# The Ways of Computers in the blocky Blockpur look (production/comp/blockpur/; original voxel art, no Mojang assets).
+# Kunal 2026-12-19: Computers in a blocky visual style, ElevenLabs voices, cold open -> cliffhanger -> intro -> story.
+#
+# Push a branch named render/comp-blockpur-<name> whose production/comp/blockpur/episodes.txt lists the ids (one per
+# line). One job per episode:
+#   1. voices: lines already in voices/<id>/ are used; any missing line is fetched from the ElevenLabs history
+#      (fetch_voices.py, spends NO credits; needs the ELEVENLABS_API_KEY secret). A line that is not there fails the job.
+#   2. safe zones + blocking check (render.py safecheck, must be 0), render (captions, clean, phone, poster, sheet),
+#      audio check (no whine, no shrill air, no clipping).
+#   3. web copies under 95 MB (GitHub's file limit), keyframes every 2 s for HLS: out/<id>_web.mp4, out/<id>_clean_web.mp4.
+#   4. commits voices/<id>/ and out/<id>_* back to the same render branch (never merge a render branch).
+# Nothing is uploaded to R2 and nothing on the site changes. Publish a new episode with upload-media.yml (a media/
+# branch whose upload/comp/<id>.mp4 and upload/clean/comp/<id>.mp4 are the web copies) and a comp.json entry.
+# Pushing episodes.txt again cancels a running render on that branch (cancel-in-progress).
 name: Computers Blockpur render
 on:
   push:
-    branches: ['claude/project-thread-bxmao1']
-    paths: ['production/comp/blockpur/episodes.txt', 'production/comp/blockpur/*.py']
+    branches: ['render/comp-blockpur-**']
+    paths: ['production/comp/blockpur/episodes.txt']
   workflow_dispatch:
 permissions: {contents: write}
 concurrency:
   group: comp-blockpur-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  render:
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    outputs:
+      ids: ${{ steps.ids.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: ids
+        run: |
+          ids=$(grep -E '^cmp[0-9]{2}$' production/comp/blockpur/episodes.txt | jq -R . | jq -cs .)
+          echo "ids=$ids" >> "$GITHUB_OUTPUT"; echo "$ids"
+  render:
+    needs: plan
+    if: needs.plan.outputs.ids != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJson(needs.plan.outputs.ids) }}
     env:
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      ID: ${{ matrix.id }}
     defaults:
       run:
         working-directory: production/comp/blockpur
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q numpy pillow
-      - name: Voices from ElevenLabs history
-        run: for ID in $(grep -E '^cmp[0-9]{2}$' episodes.txt); do python3 fetch_voices.py $ID; done
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q numpy pillow scipy soundfile
+      - name: Voices (cached lines first, then the ElevenLabs history; no credits)
+        run: python3 fetch_voices.py $ID
       - name: Safe zones and blocking check (fails the render)
-        run: for ID in $(grep -E '^cmp[0-9]{2}$' episodes.txt); do python3 render.py safecheck $ID 4; done
+        run: python3 render.py safecheck $ID 4
       - name: Render
+        run: python3 render.py video $ID 4 && ls -l out
+      - name: Audio check (whine, air, clipping)
+        run: |
+          ffmpeg -v error -y -i out/$ID.mp4 -vn -ac 1 -ar 44100 out/$ID.check.wav
+          python3 - <<'EOF'
+          import os, sys, soundfile as sf
+          sys.path.insert(0, os.path.join('..', '..', 'num', 'framework'))
+          from num import audiocheck
+          x, sr = sf.read(f"out/{os.environ['ID']}.check.wav")
+          audiocheck.check_mix(x, sr, os.environ['ID'])
+          print('audio check passed')
+          EOF
+          rm out/$ID.check.wav
+      - name: Web copies under 95 MB (keyframes every 2 s)
         run: |
           set -euo pipefail
-          python3 render.py intro
-          for ID in $(grep -E '^cmp[0-9]{2}$' episodes.txt); do python3 render.py video $ID 4; done
-          ls -l out
-          # GitHub refuses files over 100 MB: keep the full-size masters as 90 MB parts (cat cmp01.mp4.part* > cmp01.mp4)
-          for f in out/*.mp4; do if [ $(stat -c %s "$f") -gt 95000000 ]; then split -b 90M -d "$f" "$f.part"; rm "$f"; fi; done
+          dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/$ID.mp4)
+          # video bitrate that keeps the file near 88 MB with 160 kb/s audio, at most the master's 2600 kb/s
+          vb=$(python3 -c "d=float('$dur'); print(int(min(2600, 88e6*8/d/1000 - 170)))")
+          echo "duration $dur s, video $vb kb/s"
+          for pair in "$ID:${ID}_web" "${ID}_clean:${ID}_clean_web"; do
+            src=out/${pair%%:*}.mp4; dst=out/${pair##*:}.mp4
+            ffmpeg -v error -y -i $src -c:v libx264 -preset medium -b:v ${vb}k -pass 1 -passlogfile out/p -x264-params keyint=48:scenecut=0 -pix_fmt yuv420p -an -f mp4 /dev/null
+            ffmpeg -v error -y -i $src -c:v libx264 -preset medium -b:v ${vb}k -pass 2 -passlogfile out/p -x264-params keyint=48:scenecut=0 -pix_fmt yuv420p -c:a copy -movflags +faststart $dst
+            s=$(stat -c %s $dst); echo "$dst $s bytes"; [ $s -lt 95000000 ] || { echo "::error::$dst is over 95 MB"; exit 1; }
+          done
+          rm -f out/p* out/$ID.mp4 out/${ID}_clean.mp4
+          python3 -c "import json; print(json.dumps({'id': '$ID', 'total': round(float('$dur'), 2)}))" > out/${ID}_len.json
           ls -l out
       - name: Commit the results to this branch
-        if: always()
         run: |
           cd "$GITHUB_WORKSPACE"
           git config user.name "github-actions[bot]"
           git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
-          for d in voices out; do if [ -d production/comp/blockpur/$d ]; then git add -f production/comp/blockpur/$d; fi; done
+          git add -f production/comp/blockpur/voices/$ID production/comp/blockpur/out/${ID}_*
           git diff --cached --quiet && { echo "nothing new"; exit 0; }
-          git commit -q -m "Blockpur render ($GITHUB_RUN_ID)"
-          for n in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
+          git commit -q -m "Blockpur render $ID ($GITHUB_RUN_ID)"
+          for n in 1 2 3 4 5 6; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep $((5 * n)); done

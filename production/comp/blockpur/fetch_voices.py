@@ -9,6 +9,9 @@ Needs ELEVENLABS_API_KEY. Lines already on disk are skipped.
 """
 import sys, os, json, re, time, importlib.util, urllib.request, urllib.parse
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from hindi_say import spoken  # noqa: E402
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 KEY = os.environ.get('ELEVENLABS_API_KEY', '')
 API = 'https://api.elevenlabs.io/v1'
@@ -77,7 +80,9 @@ def main(ep):
     print('history items for our voices:', len(exact))
     missing = []
     for lid, (vid, text) in want.items():
-        hid = exact.get((vid, text)) or loose.get((vid, norm(text)))
+        said = spoken(text)          # Hindi words go to ElevenLabs in Devanagari (hindi_say.py)
+        hid = (exact.get((vid, said)) or exact.get((vid, text)) or loose.get((vid, norm(said)))
+               or loose.get((vid, norm(text))))
         if not hid:
             missing.append(lid); continue
         b = get(f'{API}/history/{hid}/audio', raw=True)
