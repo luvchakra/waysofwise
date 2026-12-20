@@ -305,6 +305,7 @@ crouched
 crumb
 crumbled
 crumpling
+crunchiest
 ctx
 curcumin
 curd
@@ -1110,6 +1111,7 @@ slung
 slunk
 sma
 smai
+smudged
 smi
 smirking
 sneaked

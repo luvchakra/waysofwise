@@ -155,7 +155,197 @@ def bag(ctx, x, y, s=1.0, label=''):
         _text(ctx, label, x, y + 6 * s, (24 if len(label) < 6 else 18) * s, '#5a3a1a', font='Inter', bold=True)
 
 
+# ---- Season 1, episodes 6-10 (shapes, length, time, patterns, data), 2026-12-20
+SHAPE_COLS = {'triangle': '#f2a33a', 'square': '#5ec4c9', 'rectangle': '#a58bd8', 'circle': '#e8574a'}
+
+
+def shape(ctx, x, y, s=1.0, kind='triangle', dots=False):
+    """A flat coloured shape; dots=True marks its corners (counting corners)."""
+    col = SHAPE_COLS.get(kind, '#9fd38a')
+    if kind == 'circle':
+        ellipse(ctx, x, y, 34 * s, 34 * s)
+        pts = []
+    elif kind == 'square':
+        pts = [(x - 32 * s, y - 32 * s), (x + 32 * s, y - 32 * s), (x + 32 * s, y + 32 * s), (x - 32 * s, y + 32 * s)]
+    elif kind == 'rectangle':
+        pts = [(x - 42 * s, y - 26 * s), (x + 42 * s, y - 26 * s), (x + 42 * s, y + 26 * s), (x - 42 * s, y + 26 * s)]
+    else:
+        pts = [(x, y - 36 * s), (x + 38 * s, y + 30 * s), (x - 38 * s, y + 30 * s)]
+    if pts:
+        poly(ctx, pts)
+    ctx.set_source(lin_grad(x, y - 36 * s, x, y + 36 * s, [(0, mix_hex(col, 0.35)), (1, col)]))
+    ctx.fill_preserve()
+    setc(ctx, LINE)
+    ctx.set_line_width(3.5 * s)
+    ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    ctx.stroke()
+    if dots:
+        for px, py in pts:
+            ellipse(ctx, px, py, 7 * s, 7 * s)
+            setc(ctx, '#ffffff')
+            ctx.fill_preserve()
+            setc(ctx, LINE)
+            ctx.set_line_width(2.5 * s)
+            ctx.stroke()
+
+
+def mix_hex(col, k):
+    c = col.lstrip('#')
+    r, g, b = (int(c[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    return (r + (1 - r) * k, g + (1 - g) * k, b + (1 - b) * k, 1.0)
+
+
+def samosa(ctx, x, y, s=1.0):
+    """A golden samosa: a puffy triangle with three corners."""
+    pts = [(x, y - 36 * s), (x + 42 * s, y + 30 * s), (x - 42 * s, y + 30 * s)]
+    ctx.move_to(*pts[0])
+    ctx.curve_to(x + 18 * s, y - 10 * s, x + 30 * s, y + 8 * s, *pts[1])
+    ctx.curve_to(x + 14 * s, y + 34 * s, x - 14 * s, y + 34 * s, *pts[2])
+    ctx.curve_to(x - 30 * s, y + 8 * s, x - 18 * s, y - 10 * s, *pts[0])
+    ctx.close_path()
+    ctx.set_source(rad_grad(x - 8 * s, y - 6 * s, 2, 46 * s, [(0, '#ffd98a'), (1, '#d8901f')]))
+    ctx.fill_preserve()
+    setc(ctx, LINE)
+    ctx.set_line_width(3.2 * s)
+    ctx.stroke()
+    setc(ctx, (0.6, 0.35, 0.05, 0.55))   # a crimped fold down the middle
+    ctx.set_line_width(2.2 * s)
+    ctx.move_to(x, y - 30 * s)
+    ctx.line_to(x - 4 * s, y + 26 * s)
+    ctx.stroke()
+
+
+def ruler(ctx, x, y, s=1.0, label='1 m'):
+    """A wooden measuring scale with ticks and its length written on it."""
+    w, h = 172 * s, 40 * s
+    _rr(ctx, x - w / 2, y - h / 2, w, h, 6 * s)
+    ctx.set_source(lin_grad(0, y - h / 2, 0, y + h / 2, [(0, '#ffe08a'), (1, '#e0b04a')]))
+    ctx.fill_preserve()
+    setc(ctx, LINE)
+    ctx.set_line_width(3 * s)
+    ctx.stroke()
+    ctx.set_line_width(2 * s)
+    for i in range(11):
+        tx = x - w / 2 + 8 * s + i * (w - 16 * s) / 10
+        ctx.move_to(tx, y - h / 2)
+        ctx.line_to(tx, y - h / 2 + (14 if i % 5 == 0 else 8) * s)
+    ctx.stroke()
+    _text(ctx, label, x, y + 8 * s, 22 * s, '#5a3a10', font='Inter', bold=True)
+
+
+def foot(ctx, x, y, s=1.0):
+    """A footprint: one step."""
+    ellipse(ctx, x, y + 6 * s, 16 * s, 26 * s)
+    setc(ctx, '#c98a5c')
+    ctx.fill_preserve()
+    setc(ctx, LINE)
+    ctx.set_line_width(2.5 * s)
+    ctx.stroke()
+    for i, (dx, dy, r) in enumerate(((-10, -26, 5.5), (-1, -30, 5), (7, -28, 4.5), (13, -23, 4), (17, -16, 3.5))):
+        ellipse(ctx, x + dx * s, y + dy * s, r * s, r * s)
+        setc(ctx, '#c98a5c')
+        ctx.fill_preserve()
+        setc(ctx, LINE)
+        ctx.stroke()
+
+
+def clock(ctx, x, y, s=1.0, hm='3:00'):
+    """A round wall clock showing hm ('H:MM'): short hour hand, long minute hand."""
+    h, m = (int(v) for v in hm.split(':'))
+    r = 40 * s
+    ellipse(ctx, x, y, r, r)
+    setc(ctx, '#fff6e0')
+    ctx.fill_preserve()
+    setc(ctx, '#c0392b')
+    ctx.set_line_width(6 * s)
+    ctx.stroke()
+    setc(ctx, LINE)
+    for i in range(12):
+        a = i * math.pi / 6
+        ctx.move_to(x + math.sin(a) * r * 0.78, y - math.cos(a) * r * 0.78)
+        ctx.line_to(x + math.sin(a) * r * 0.9, y - math.cos(a) * r * 0.9)
+        ctx.set_line_width((3 if i % 3 == 0 else 1.6) * s)
+        ctx.stroke()
+    for n, a in ((12, 0), (3, math.pi / 2), (6, math.pi), (9, 3 * math.pi / 2)):
+        _text(ctx, str(n), x + math.sin(a) * r * 0.58, y - math.cos(a) * r * 0.58 + 1 * s, 13 * s, '#2a1a10', font='Inter', bold=True)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    am = m / 60 * 2 * math.pi
+    ah = ((h % 12) + m / 60) / 12 * 2 * math.pi
+    for a, ln, lw in ((ah, 0.48, 5.5), (am, 0.74, 3.5)):
+        ctx.move_to(x, y)
+        ctx.line_to(x + math.sin(a) * r * ln, y - math.cos(a) * r * ln)
+        setc(ctx, LINE)
+        ctx.set_line_width(lw * s)
+        ctx.stroke()
+    ellipse(ctx, x, y, 4 * s, 4 * s)
+    setc(ctx, '#c0392b')
+    ctx.fill()
+
+
+FLOWER_COLS = {'r': '#e8574a', 'y': '#f2c230', 'b': '#3a9ad9', 'g': '#4fb35a', 'p': '#c95bc2', 'o': '#f08a2a',
+               'w': '#f6f1e6'}
+
+
+def flower(ctx, x, y, s=1.0, col='r'):
+    """A rangoli flower: five round petals around a centre, in one colour."""
+    c = FLOWER_COLS.get(col, col)
+    for i in range(5):
+        a = i * 2 * math.pi / 5 - math.pi / 2
+        ellipse(ctx, x + math.cos(a) * 15 * s, y + math.sin(a) * 15 * s, 13 * s, 13 * s)
+        setc(ctx, c)
+        ctx.fill_preserve()
+        setc(ctx, LINE)
+        ctx.set_line_width(2.4 * s)
+        ctx.stroke()
+    ellipse(ctx, x, y, 9 * s, 9 * s)
+    setc(ctx, '#fff3c0' if col != 'y' else '#e8574a')
+    ctx.fill_preserve()
+    setc(ctx, LINE)
+    ctx.stroke()
+
+
+def diya(ctx, x, y, s=1.0):
+    """A small clay lamp with its flame."""
+    ctx.move_to(x - 34 * s, y)
+    ctx.curve_to(x - 24 * s, y + 26 * s, x + 24 * s, y + 26 * s, x + 34 * s, y)
+    ctx.close_path()
+    ctx.set_source(lin_grad(0, y, 0, y + 22 * s, [(0, '#e07a3a'), (1, '#a0461a')]))
+    ctx.fill_preserve()
+    setc(ctx, LINE)
+    ctx.set_line_width(3 * s)
+    ctx.stroke()
+    ctx.move_to(x, y - 30 * s)
+    ctx.curve_to(x + 12 * s, y - 14 * s, x + 8 * s, y - 2 * s, x, y - 2 * s)
+    ctx.curve_to(x - 8 * s, y - 2 * s, x - 12 * s, y - 14 * s, x, y - 30 * s)
+    ctx.set_source(rad_grad(x, y - 8 * s, 1, 22 * s, [(0, '#fff6b0'), (1, '#f5a623')]))
+    ctx.fill()
+
+
+def tally(ctx, x, y, s=1.0, n=5):
+    """Tally marks for n (1..5): four strokes and a fifth across them, like a little gate."""
+    n = max(1, min(5, int(n)))
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    for i in range(min(n, 4)):
+        tx = x - 27 * s + i * 18 * s
+        ctx.move_to(tx, y - 30 * s)
+        ctx.line_to(tx, y + 30 * s)
+    if n == 5:
+        ctx.move_to(x - 38 * s, y + 22 * s)
+        ctx.line_to(x + 38 * s, y - 22 * s)
+    setc(ctx, '#fff3d6')
+    ctx.set_line_width(7 * s)
+    ctx.stroke()
+
+
 PICS = {
+    'shape': lambda c, x, y, s, a: shape(c, x, y, s, (a or 'triangle').split('.')[0], a is not None and a.endswith('.dots')),
+    'samosa': lambda c, x, y, s, a: samosa(c, x, y, s),
+    'ruler': lambda c, x, y, s, a: ruler(c, x, y, s, a or '1 m'),
+    'foot': lambda c, x, y, s, a: foot(c, x, y, s),
+    'clock': lambda c, x, y, s, a: clock(c, x, y, s, a or '3:00'),
+    'flower': lambda c, x, y, s, a: flower(c, x, y, s, a or 'r'),
+    'diya': lambda c, x, y, s, a: diya(c, x, y, s),
+    'tally': lambda c, x, y, s, a: tally(c, x, y, s, int(a or 5)),
     'coin': lambda c, x, y, s, a: coin(c, x, y, s, a or '1'),
     'note': lambda c, x, y, s, a: note(c, x, y, s, a or '10'),
     'laddoo': lambda c, x, y, s, a: laddoo(c, x, y, s),
@@ -168,7 +358,8 @@ PICS = {
     'roti_split': lambda c, x, y, s, a: roti_split(c, x, y, s),
     'roti': lambda c, x, y, s, a: roti(c, x, y, s, *(int(v) for v in (a or '1/0').split('/'))),
 }
-PIC_W = {'note': 132, 'packet': 84, 'pencil': 96, 'weight': 96, 'bag': 100}
+PIC_W = {'note': 132, 'packet': 84, 'pencil': 96, 'weight': 96, 'bag': 100, 'ruler': 184, 'clock': 100, 'foot': 52,
+         'flower': 72, 'tally': 92, 'shape': 90, 'samosa': 92, 'diya': 80}
 
 
 def picture_row(ctx, items, y, a, maxw=X1 - X0 - 20):
@@ -399,3 +590,23 @@ def timings(ep):
         out.append(dict(t0=round(s.start + qz['opts_at'](), 2), t1=round(show.start, 2), ans=qz['ans'],
                         q=qz['q'], opts=qz['opts']))
     return out
+
+
+# ---- things a character holds up (episodes 6-10): people.HOLDS, drawn at the right hand
+def _hold_pic(fn, dy=34, k=0.9):
+    def draw(ctx, hands, s, lw, t):
+        fn(ctx, hands[1][0] + 4 * s, hands[1][1] - dy * s, s * k)
+    return draw
+
+
+from . import people as _people   # noqa: E402
+_people.HOLDS.update(laddoo=_hold_pic(laddoo, 34, 1.3), samosa=_hold_pic(samosa, 38, 1.2),
+                     ruler=_hold_pic(lambda c, x, y, s: ruler(c, x, y, s, '1 m'), 26, 0.8),
+                     clock=_hold_pic(lambda c, x, y, s: clock(c, x, y, s, '2:20'), 44, 1.0),
+                     flower=_hold_pic(lambda c, x, y, s: flower(c, x, y, s, 'y'), 26, 0.9),
+                     diya=_hold_pic(diya, 18, 0.9))
+# a wall clock as a set prop (props_back=[('clock', x, y, scale, {'hm': '2:20'})])
+from .sets import PROPS as _PROPS   # noqa: E402
+_PROPS['clock'] = lambda ctx, x, y, sc, t=0.0, hm='3:00': clock(ctx, x, y, sc, hm)
+_PROPS['diya'] = lambda ctx, x, y, sc, t=0.0: diya(ctx, x, y, sc)
+_PROPS['flower'] = lambda ctx, x, y, sc, t=0.0, col='r': flower(ctx, x, y, sc, col)
