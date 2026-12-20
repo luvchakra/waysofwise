@@ -1496,3 +1496,7 @@ passbook
 savers
 unlocks
 whooshes
+floaty
+messier
+munching
+preachy

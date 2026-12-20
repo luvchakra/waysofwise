@@ -27,6 +27,8 @@ _synth0 = _voices.synth
 
 def _synth_trim(text, vkey, out_path=None):
     path, dur = _synth0(text, vkey, out_path)
+    if not path:   # scene_check --estimate: no audio, just a guessed length
+        return path, dur
     x, sr = _sf.read(path)
     x = np.abs(x if x.ndim == 1 else x.mean(1))
     idx = np.where(x > 0.02 * x.max())[0]
