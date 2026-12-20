@@ -45,6 +45,8 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   stops at the end of the story, fading picture and sound over the last 2.5 s (`END_FADE`); with Message on it plays
   on to the closing message. Kunal 2026-12-19: "by default
   keep it off ... to ensure that these videos don't sound too preachy". (2026-12-19)
+  Only the English video has the story-only ending: a dubbed copy (Hindi ep01-ep12) plays its full ending and shows
+  no Message button (`storyEndOf` in `season.html`), until that dub is re-cut with the new ending (2026-12-20).
 - "Auto next" is on by default: never claim "no autoplay". Never show a badge or certificate the site hasn't earned.
 
 ## Settings and security
