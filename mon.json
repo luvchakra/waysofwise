@@ -133,5 +133,20 @@
   "season": 1,
   "page": "/season?series=mon&s=1",
   "video": "mon09.mp4"
+ },
+ {
+  "id": "mon10",
+  "added": "2026-12-20T06:15:51Z",
+  "n": 10,
+  "title": "Dheeru's Slow Fortune",
+  "len": "4:22",
+  "src": "/season?series=mon&s=1#mon10",
+  "poster": "img/mon/mon10.webp",
+  "blurb": "Monty wants a five hundred rupee cricket bat but has only ten rupees, and saving feels far too slow. Dheeru the snail shows him how ten rupees a week grows into five hundred and twenty in a year, and how a bank adds a little extra.",
+  "nugget": "Save a little every week, and let it grow.",
+  "source": "NFO Grade 5, Unit 4: Building Blocks: saving over time · SCO International Finance Olympiad, Grade 4: Banking Basics and Introduction to Interest",
+  "season": 1,
+  "page": "/season?series=mon&s=1",
+  "video": "mon10.mp4"
  }
 ]
