@@ -1,4 +1,19 @@
 # Whisker episodes to re-render with the smooth story-only ending and publish ("Whisker ending rollout").
-# One id per line; lines starting with # are ignored. (batch 1: test)
-ep01
-ep02
+# One id per line; lines starting with # are ignored.
+# 2026-12-20: the old season 3-4 episodes that stopped at the scene check (now in scene_baseline.json, PR 225).
+ep28
+ep29
+ep30
+ep31
+ep32
+ep34
+ep35
+ep36
+ep38
+ep39
+ep40
+ep42
+ep43
+ep44
+ep46
+ep47
