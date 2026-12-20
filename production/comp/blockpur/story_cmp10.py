@@ -58,7 +58,7 @@ SHOTS = [
          steps=[('say', 'n8'), ('say', 'p4'), ('say', 'k3'), ('say', 'g2'), ('beat', 'home', 1.2)]),
     # ---------------------------------------------------------------- back in the shop: Rafiq Chacha's lottery message
     dict(set='shop2', cue='shop', cam=(1.0, 1.04, 540, 1300), slot='top',
-         cast={'rafiq': (205, 1600, 0.8), 'chutki': (480, 1690, 1.0), 'kabir': (722, 1640, 1.0), 'mausa': (455, 1162, 0.5)},
+         cast={'rafiq': (205, 1600, 0.8), 'chutki': (480, 1690, 1.0), 'kabir': (722, 1640, 1.0), 'mausa': (612, 1162, 0.5)},
          enter={'rafiq': ('walkin_r', 0)},
          steps=[('say', 'n9'), ('say', 'r1'), ('say', 'c7'), ('say', 'r2'), ('say', 'k4'), ('say', 'm4'), ('say', 'c8')]),
     dict(set='words', cue='quiz', cast={'pixel': (13.6, 4.0)},

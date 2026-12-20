@@ -784,7 +784,7 @@ def real_front(ep, s, t, img, info):
     return img
 
 
-HEARTS = {'mausa': (400, 1010), 'kabir': (722, 880), 'rafiq': (205, 870)}
+HEARTS = {'mausa': (650, 985), 'kabir': (722, 880), 'rafiq': (205, 870)}
 LIST_XY = (690, 680)
 
 
