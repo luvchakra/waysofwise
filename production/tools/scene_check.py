@@ -152,7 +152,7 @@ def check_episode(E, ep):
                 m = _layer(E, s, tl, lambda c, a=a: a.draw(c, tl, tg, s.dur, ep))
                 if m is None:
                     continue
-                items.append(dict(kind='actor', name=a.char, box=(0, 0, E.W, E.H), mask=m,
+                items.append(dict(kind='actor', name=getattr(a, 'char', type(a).__name__.lower()), box=(0, 0, E.W, E.H), mask=m,
                                   alpha=0.0 if _moving(a, tl, s.dur) else 1.0))
             add_props('props_front')
             for rule, name, detail in scene_guard.check(items, E.W, E.H):
@@ -176,11 +176,17 @@ def guard(ep, label=''):
     """Called by every cairo series' make.py before it renders a video (reel / video / part) or for 'scene'.
     Prints the problems; exits 1 for an episode not in scene_baseline.json."""
     E = sys.modules[type(ep).__module__]
-    probs = check_episode(E, ep)
+    base = set(json.load(open(BASELINE))) if os.path.exists(BASELINE) else set()
+    try:
+        probs = check_episode(E, ep)
+    except Exception as e:   # an old episode's own story classes (Walker, Seq, When...) the check doesn't know
+        if ep.id not in base:
+            raise
+        print(f'scene check {ep.id}: could not check ({type(e).__name__}: {e}); made before this check, not failing')
+        return 0
     if not probs:
         print(f'scene check {ep.id}: ok (characters inside the safe zones, key props clear)')
         return 0
-    base = set(json.load(open(BASELINE))) if os.path.exists(BASELINE) else set()
     print(f'scene check {ep.id}: {len(probs)} problem samples (production/tools/scene_check.py)')
     print('\n'.join(summary(probs, 40)))
     if ep.id in base:
