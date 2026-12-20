@@ -866,6 +866,23 @@ def _hold(fn, dx=0, dy=0, sc=1.0, hand=1):
     return h
 
 
+def cricket_bat(ctx, x, y, s=1.0, ang=-0.35):
+    """A small wooden cricket bat, handle at (x, y), blade pointing up and a little left."""
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(ang)
+    _rr(ctx, -9 * s, -70 * s, 18 * s, 80 * s, 8 * s)
+    fill_stroke(ctx, '#3b6fb6', 3 * s, LINE)
+    _rr(ctx, -26 * s, -250 * s, 52 * s, 185 * s, 14 * s)
+    fill_stroke(ctx, '#e8c27a', 3.4 * s, LINE)
+    ctx.move_to(0, -235 * s)
+    ctx.line_to(0, -80 * s)
+    setc(ctx, '#c99a52')
+    ctx.set_line_width(3 * s)
+    ctx.stroke()
+    ctx.restore()
+
+
 people.HOLDS.update(
     phone=_hold(lambda c, x, y, s: phone(c, x, y, s, 'qr'), 0, -60, 0.55),
     phone_msg=_hold(lambda c, x, y, s: phone(c, x, y, s, 'msg', 'YOU WON!|SEND|YOUR|PIN'), 0, -60, 0.55),
@@ -878,6 +895,7 @@ people.HOLDS.update(
     notes=_hold(lambda c, x, y, s: [money_note(c, x + k * 8 * s, y - k * 10 * s, s, ('100', '200', '500')[k], ang=-0.2) for k in range(3)], 10, -20, 0.5),
     passbook=_hold(lambda c, x, y, s: account_book(c, x, y, s, 'PASSBOOK'), 0, -40, 0.35),
     tiffin=_hold(tiffin, 0, 40, 0.5),
+    cricket_bat=_hold(cricket_bat, 0, 10, 1.0),
     pin=_hold(lambda c, x, y, s: (_rr(c, x - 12 * s, y - 150 * s, 24 * s, 220 * s, 12 * s), fill_stroke(c, '#c99a62', 3 * s, LINE)), 0, 0),
     tin=_hold(lambda c, x, y, s: tin(c, x, y, s, 0.6), 0, 30, 0.5),
     letter=_hold(lambda c, x, y, s: (_rr(c, x - 60 * s, y - 40 * s, 120 * s, 80 * s, 6 * s), fill_stroke(c, '#fffaf0', 3 * s, LINE),
