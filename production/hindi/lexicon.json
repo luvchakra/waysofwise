@@ -1436,6 +1436,16 @@
   "harijan": {
    "hi": "हरिजन",
    "say": "HUH-ri-jun"
+  },
+  "besan": {
+   "hi": "बेसन",
+   "say": "BAY-sun: gram flour",
+   "edge": "baysun"
+  },
+  "sandook": {
+   "hi": "संदूक",
+   "say": "sun-DOOK: a chest, long oo",
+   "edge": "sundook"
   }
  }
 }

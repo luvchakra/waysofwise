@@ -1,8 +1,8 @@
 # The Ways of Computers (Blockpur: Kabir, Chutki, Mausa-ji, Pixel, Jeebo)
 
 Read [../episodes.md](../episodes.md) first. List: `comp.json`, ids `cmp01`..., R2 `comp/<id>.mp4`. Old kit:
-`production/comp/framework/`. The Blockpur kit (`production/comp/blockpur/`) is on branch
-`claude/project-thread-bxmao1` until it is merged.
+`production/comp/framework/`. Blockpur kit: `production/comp/blockpur/` on `main` (copied from the finished branch
+`claude/project-thread-bxmao1` on 2026-12-20; its `out/` and eps 1-5 voices were left there).
 
 ## Rules (Kunal, 2026-12-19)
 - **Blockpur** (a blocky world inside the Fix-It Point computer) is the look of the whole series.
@@ -17,9 +17,16 @@ Read [../episodes.md](../episodes.md) first. List: `comp.json`, ids `cmp01`..., 
   desk left of the screen, Chutki (short) under it, Kabir to its right; Rafiq Chacha far left. The screen is a key prop
   in every real-shop shot, so `safecheck` fails if anyone covers it.
 - Voices: `voices.json` in the Blockpur kit (ElevenLabs, chosen by Kunal). One take per line, cached.
-- Render: workflow `comp-blockpur.yml` on push of story/lines files or `episodes.txt` (cancel-in-progress; `[skip ci]`
-  skips a render). Publish straight to the site once rendered and checked (Kunal, 2026-12-19: "from now on directly upload to website
-  unless i say otherwise"). A new episode: upload `comp/<id>.mp4` and `clean/comp/<id>.mp4` with a `media/` branch, add it
+- Render: workflow `comp-blockpur.yml` runs on a push to a `render/comp-blockpur-*` branch that changes `episodes.txt`
+  (one job per id listed there, or run it by hand). Each job fetches any missing voice from the ElevenLabs history,
+  runs `safecheck` and the audio check, renders, makes web copies under 95 MB (`out/<id>_web.mp4`,
+  `out/<id>_clean_web.mp4`) plus `_phone.mp4`, `_poster.jpg`, `_sheet.jpg`, `_len.json`, and commits them to that
+  render branch. A render branch is never merged; delete it once the episode is live.
+- Voices for new lines: the ElevenLabs connector (`creative_generate_speech`, `eleven_v3`, stability 0.5, one take),
+  spoken text = `hindi_say.spoken(text)`, saved as `voices/<id>/<line>.mp3` and committed; never regenerate a cached line.
+- New sets for one episode go in that episode's hook: `S.EXTRA['name'] = fn` (fn returns the same dict as `sets.build`). Publish straight to the site once rendered and checked (Kunal, 2026-12-19: "from now on directly upload to website
+  unless i say otherwise"). A new episode: upload `comp/<id>.mp4` and `clean/comp/<id>.mp4` with a `media/` branch
+  (copy the two web copies out of the render branch with `git show`, then `git push`; the API can't make branches here), add it
   to `comp.json` with `"added"` and a poster at `img/comp/<id>.webp`/`.jpg`. A remake of a live one: `rerender/...` then
   `publish/comp-*` → "Computers publish" (old files kept at `orig/comp/`).
-- Live: eps 1 to 5 (Blockpur). Per-episode hooks: `ep_<id>.py` in the kit (props, gags, sounds, poster frame).
+- Live: eps 1 to 6 (Blockpur); eps 7-10 voiced and rendering. Per-episode hooks: `ep_<id>.py` in the kit (props, gags, sounds, poster frame).

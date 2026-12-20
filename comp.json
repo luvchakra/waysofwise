@@ -73,5 +73,20 @@
   "season": 1,
   "page": "/season?series=comp&s=1",
   "video": "cmp05.mp4"
+ },
+ {
+  "id": "cmp06",
+  "added": "2026-12-20T02:59:07Z",
+  "n": 6,
+  "title": "The Giant Laddoo Problem",
+  "len": "6:08",
+  "src": "/season?series=comp&s=1#cmp06",
+  "poster": "img/comp/cmp06.webp",
+  "blurb": "Mausa-ji's birthday is tomorrow, and Jeebo builds a laddoo as big as a house. It rolls down Laddoo Hill and crumbles to bits. Kabir feels stuck, until the friends make a Job Board: mix, roll, shape, sparkle, one small job at a time.",
+  "nugget": "Big job? Break it into small jobs, then do just one.",
+  "source": "Class 4 to 6 computer books, Computational Thinking: Decomposition · Also planning steps for a task (most Class 3 to 5 books)",
+  "season": 1,
+  "page": "/season?series=comp&s=1",
+  "video": "cmp06.mp4"
  }
 ]
