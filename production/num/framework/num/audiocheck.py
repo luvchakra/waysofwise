@@ -99,6 +99,8 @@ def check_mix(st, sr, label='soundtrack'):
         w = x[a:a + n]
         if len(w) < sr:
             continue
+        if np.sqrt(np.mean(w ** 2)) < 1e-3:   # under -60 dBFS: a silent stretch (an end card) can't be shrill or whine,
+            continue                          # and its 'share above 11 kHz' is only rounding noise
         p = problems(measure(w, sr))
         if p:
             bad.append(f'{a / sr:.0f}-{(a + len(w)) / sr:.0f}s: ' + '; '.join(p))

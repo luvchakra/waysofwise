@@ -59,7 +59,7 @@ EP.lines([
 ])
 
 # ================================================================ 1. cold open
-EP.shot('steps', reel_lines=['nr1', 'b1'], lines=['nr1', 'b1'], pre=0.9, post=0.3, music='playful', **L_,
+EP.shot('steps', reel_lines=['nr1', 'b1'], lines=['nr1', 'b1'], pre=0.5, post=0.3, music='playful', **L_,
         cam=move((540, 1200, 1.0), (560, 1300, 1.12)), sfx=[(0.3, 'birds'), (at('b1', 0.3), 'footsteps')],
         actors=[babloo(at=BAB_L, arms='bat', hold='ball', expr='proud', look=(-0.6, -0.3), turn=-0.3),
                 noor(at=NOOR_L, arms='hips', expr='curious', look=(0.8, -0.2), turn=0.3)])

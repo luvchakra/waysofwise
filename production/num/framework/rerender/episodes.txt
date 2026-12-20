@@ -2,9 +2,7 @@
 # Upload the new files to rerender/num/<id>.mp4 and rerender/clean/num/<id>.mp4 first (media/ branch).
 # num01 is live (2026-12-15). 2026-12-19: episodes 2-5, the first with sums for the child and ElevenLabs voices.
 # 2026-12-19 (later): the series intro + new cliffhangers in every episode, so episode 1 again too.
-# 2026-12-20: episodes 6-10, the rest of Season 1 (shapes, length, time, patterns, tally).
-num06
+# 2026-12-20: episodes 6-10, the rest of Season 1 (shapes, length, time, patterns, tally). 7 and 10 rendered again after a
+# sound-check fix; the publish run lists all five.
 num07
-num08
-num09
 num10

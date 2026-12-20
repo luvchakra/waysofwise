@@ -59,7 +59,7 @@ EP.lines([
 ])
 
 # ================================================================ 1. cold open
-EP.shot('van', reel_lines=['nr1'], lines=['nr1', 'gi1'], pre=0.9, post=0.3, music='playful', **SHOP,
+EP.shot('van', reel_lines=['nr1'], lines=['nr1', 'gi1'], pre=0.5, post=0.3, music='playful', **SHOP,
         cam=move(WIDE, (560, 1240, 1.12)), sfx=[(0.3, 'birds'), (at('gi1', -0.2), 'boing')],
         actors=[gilli(look=(-0.5, 0.6), smile=pick('gi1', 0.6, 1.0), tail=pick('gi1', 0, 1)),
                 babloo(arms='down', expr='curious', look=(0.8, -0.3), turn=0.4),
