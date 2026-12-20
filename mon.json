@@ -28,5 +28,20 @@
   "season": 1,
   "page": "/season?series=mon&s=1",
   "video": "mon02.mp4"
+ },
+ {
+  "id": "mon03",
+  "added": "2026-12-20T05:25:33Z",
+  "n": 3,
+  "title": "Mujhe Chahiye!",
+  "len": "5:27",
+  "src": "/season?series=mon&s=1#mon03",
+  "poster": "img/mon/mon03.webp",
+  "blurb": "At the Sunday haat Monty wants everything he sees, from a water gun to candy floss. Chavanni helps him sort needs from wants, and shows that money spent on one thing can't be spent again.",
+  "nugget": "Needs first, then the want you love most.",
+  "source": "NFO Grades 1-2 handbook: Spending Money: Needs and Wants · SCO International Finance Olympiad, Grade 1: Introduction to Money and Value: needs and wants · School: needs and wants in your EVS book: Classes 2 to 4",
+  "season": 1,
+  "page": "/season?series=mon&s=1",
+  "video": "mon03.mp4"
  }
 ]
