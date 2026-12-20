@@ -29,4 +29,7 @@ Read [../episodes.md](../episodes.md) first. List: `comp.json`, ids `cmp01`..., 
   (copy the two web copies out of the render branch with `git show`, then `git push`; the API can't make branches here), add it
   to `comp.json` with `"added"` and a poster at `img/comp/<id>.webp`/`.jpg`. A remake of a live one: `rerender/...` then
   `publish/comp-*` → "Computers publish" (old files kept at `orig/comp/`).
-- Live: eps 1 to 6 and 8 (Blockpur); eps 7, 9, 10 rendering. Per-episode hooks: `ep_<id>.py` in the kit (props, gags, sounds, poster frame).
+- Live: eps 1 to 10 (Blockpur), Season 1 complete. In the last shop scene (with Rafiq Chacha) Mausa-ji sits on the
+  desk just right of the PC screen at `(612, 1162, 0.5)` (eps 6, 7, 9, 10; in ep 8 he sits left of it); eps 1, 2, 3 and 5 still have him at `(455, 1162, 0.5)`,
+  partly in front of the screen. `safecheck` lets a small character cover part of a prop, so check shop shots by eye too.
+- Per-episode hooks: `ep_<id>.py` in the kit (props, gags, sounds, poster frame).

@@ -90,6 +90,21 @@
   "video": "cmp06.mp4"
  },
  {
+  "id": "cmp07",
+  "added": "2026-12-20T03:48:12Z",
+  "n": 7,
+  "title": "The Map That Left Things Out",
+  "len": "5:14",
+  "src": "/season?series=comp&s=1#cmp07",
+  "poster": "img/comp/cmp07.webp",
+  "blurb": "Kabir draws the most perfect map of Blockpur, with every flower and pebble on it. Chutki follows it straight into a lake, then the wind blows it away and they are lost in Ret Ghati. From up high, Pixel shows them a map that keeps only what matters.",
+  "nugget": "Keep what matters, leave out the rest.",
+  "source": "Class 6 to 8 Computer Science, Computational Thinking: Abstraction · Also in Geography, Maps, Sketches and Symbols (NCERT Class 6)",
+  "season": 1,
+  "page": "/season?series=comp&s=1",
+  "video": "cmp07.mp4"
+ },
+ {
   "id": "cmp08",
   "added": "2026-12-20T03:21:15Z",
   "n": 8,
@@ -103,5 +118,35 @@
   "season": 1,
   "page": "/season?series=comp&s=1",
   "video": "cmp08.mp4"
+ },
+ {
+  "id": "cmp09",
+  "added": "2026-12-20T03:48:12Z",
+  "n": 9,
+  "title": "Hardware or Software?",
+  "len": "5:54",
+  "src": "/season?series=comp&s=1#cmp09",
+  "poster": "img/comp/cmp09.webp",
+  "blurb": "The shop computer won't wake up, and inside Blockpur Pixel is fading. The fans and chips are fine. The Gadbads tore the Starting Scroll in a tug of war, so the friends write the instructions again, and learn what hardware and software are.",
+  "nugget": "Hardware you can touch. Software tells it what to do.",
+  "source": "Class 3 to 5 computer books, Hardware and Software · Also Class 6 Computer Science, Parts of a Computer and Starting Up",
+  "season": 1,
+  "page": "/season?series=comp&s=1",
+  "video": "cmp09.mp4"
+ },
+ {
+  "id": "cmp10",
+  "added": "2026-12-20T03:48:12Z",
+  "n": 10,
+  "title": "The Stranger Who Said Hi",
+  "len": "5:40",
+  "src": "/season?series=comp&s=1#cmp10",
+  "poster": "img/comp/cmp10.webp",
+  "blurb": "A friendly message in Chutki's drawing game says she is the best artist, then asks for her school's name. At the Input Gate a stranger with shiny gifts asks question after question. Chutki stops, tells Mausa-ji, and they press Block together.",
+  "nugget": "Stop. Don't answer. Tell a grown-up you trust.",
+  "source": "Class 3 to 6 computer books, Internet Safety and Being Safe Online · Also trusted adults and safe talk (Class 1 to 5 life skills)",
+  "season": 1,
+  "page": "/season?series=comp&s=1",
+  "video": "cmp10.mp4"
  }
 ]
