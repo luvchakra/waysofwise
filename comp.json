@@ -88,5 +88,20 @@
   "season": 1,
   "page": "/season?series=comp&s=1",
   "video": "cmp06.mp4"
+ },
+ {
+  "id": "cmp08",
+  "added": "2026-12-20T03:21:15Z",
+  "n": 8,
+  "title": "Chutki Moves the Robot",
+  "len": "6:09",
+  "src": "/season?series=comp&s=1#cmp08",
+  "poster": "img/comp/cmp08.webp",
+  "blurb": "Nani sends a golden egg, and Jeebo must carry it across the Hole Field. \"Go that way!\" nearly drops it in a hole. Chutki learns to give exact steps in the right order, and spots that a loop can repeat them.",
+  "nugget": "Exact steps, right order. Repeat with a loop!",
+  "source": "Class 1 to 4 computer books, Giving Instructions, Sequence and Loops · Also in Maths, Left, Right and Maps (NCERT Class 2 to 5)",
+  "season": 1,
+  "page": "/season?series=comp&s=1",
+  "video": "cmp08.mp4"
  }
 ]

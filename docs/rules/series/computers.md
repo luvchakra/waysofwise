@@ -29,4 +29,4 @@ Read [../episodes.md](../episodes.md) first. List: `comp.json`, ids `cmp01`..., 
   (copy the two web copies out of the render branch with `git show`, then `git push`; the API can't make branches here), add it
   to `comp.json` with `"added"` and a poster at `img/comp/<id>.webp`/`.jpg`. A remake of a live one: `rerender/...` then
   `publish/comp-*` → "Computers publish" (old files kept at `orig/comp/`).
-- Live: eps 1 to 6 (Blockpur); eps 7-10 voiced and rendering. Per-episode hooks: `ep_<id>.py` in the kit (props, gags, sounds, poster frame).
+- Live: eps 1 to 6 and 8 (Blockpur); eps 7, 9, 10 rendering. Per-episode hooks: `ep_<id>.py` in the kit (props, gags, sounds, poster frame).

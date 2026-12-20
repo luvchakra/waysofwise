@@ -816,7 +816,9 @@ def cue_events(ep):
         if n == 'title':
             out.append((s['t0'] + 0.3, 'sparkle'))
         if n == 'end':
-            out.append((ev['end']['t0'], 'sparkle'))
+            # a ding, not the sparkle: in this episode the end card's last seconds hold nothing else, so a sparkle
+            # alone puts most of that window's energy above 11 kHz and fails the audio check
+            out.append((ev['end']['t0'], 'ding'))
     return out
 
 
