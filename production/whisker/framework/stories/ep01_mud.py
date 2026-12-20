@@ -184,7 +184,7 @@ EP.shot('tiger_aside2', lines=['tf2'], pre=0.2, post=0.6, mud=0.85,
 
 # ================================================================== Whisker listens
 EP.shot('listens', lines=['w1', 't3'], pre=0.4, gap=0.6, post=0.5, music='calm', mud=0.85,
-        cam=move((505, 1610, 1.45), (505, 1615, 1.55)),
+        cam=move((450, 1610, 1.4), (450, 1615, 1.5)),
         actors=[W_CURL(eye=0.6, eye_open_r=0.6, head_lift=0.4, smile=0.3), T_STAND(look=(-0.8, 0.1), brows=0.8, mood='alert')])
 EP.shot('looks', lines=['n10'], pre=0.3, post=0.5, mud=0.85, cam=move((520, 1560, 1.35), (640, 1640, 1.6)),
         actors=[W_CURL(eye=0.6, head_lift=0.4, look=(0.8, 0.6)), T_STAND(look=(-0.6, 0.6), brows=0.5)])

@@ -144,7 +144,7 @@ EP.shot('cold_gave', lines=['co2'], pre=0.2, post=0.3, **NOPUD,
         cam=move(T_CU(TALK, 2.3), T_CU(TALK, 2.6)), props_front=[COOLER],
         actors=[Actor('tiger', 'sit', at=TALK, look=(0.7, 0), brows=1.1, mood='alert', fur_spiky=0.8)])
 EP.shot('cliffhanger', lines=['co3'], pre=0.3, post=1.0, music='tension', **NOPUD,
-        cam=move((500, 1560, 1.4), (520, 1700, 2.2)), props_front=[BOWL],
+        cam=move((480, 1560, 1.4), (470, 1700, 2.0)), props_front=[BOWL],
         actors=[W_CARD(look=(0.5, 0.6), eye=0.55, smile=0.3)],
         sfx=[(lambda: LT('co3') + EP.L['co3']['dur'] + 0.1, 'slide_down')])
 EP.shot('intro_slot', dur=rules.INTRO_DUR, music='none', **NOPUD, cam=fixed(*WIDE))
