@@ -1446,6 +1446,34 @@
    "hi": "संदूक",
    "say": "sun-DOOK: a chest, long oo",
    "edge": "sundook"
+  },
+  "bharosa": {
+   "hi": "भरोसा",
+   "say": "bha-RO-saa: trust"
+  },
+  "sau": {
+   "hi": "सौ",
+   "say": "SAU: a hundred"
+  },
+  "hisaab": {
+   "hi": "हिसाब",
+   "say": "hi-SAAB"
+  },
+  "kharcha": {
+   "hi": "ख़र्चा",
+   "say": "KHUR-chaa"
+  },
+  "pehle": {
+   "hi": "पहले",
+   "say": "PEH-lay"
+  },
+  "phir": {
+   "hi": "फिर",
+   "say": "PHIR"
+  },
+  "belan": {
+   "hi": "बेलन",
+   "say": "BAY-lun"
   }
  }
 }

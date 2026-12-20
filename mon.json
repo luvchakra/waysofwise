@@ -13,5 +13,35 @@
   "season": 1,
   "page": "/season?series=mon&s=1",
   "video": "mon01.mp4"
+ },
+ {
+  "id": "mon02",
+  "added": "2026-12-20T05:21:24Z",
+  "n": 2,
+  "title": "Papa's Magic Money Machine",
+  "len": "5:27",
+  "src": "/season?series=mon&s=1#mon02",
+  "poster": "img/mon/mon02.webp",
+  "blurb": "Monty thinks Papa's ATM card makes money out of thin air. Chavanni shows where money really comes from: people work and earn it, the bank keeps it, and the machine only gives back what is already there.",
+  "nugget": "Every rupee is somebody's work.",
+  "source": "NFO Grades 1-2 handbook: Where Does Money Come From? · SCO International Finance Olympiad, Grade 2: Earning and Basic Budgeting · School: work and jobs in your EVS book: Classes 3 to 5",
+  "season": 1,
+  "page": "/season?series=mon&s=1",
+  "video": "mon02.mp4"
+ },
+ {
+  "id": "mon03",
+  "added": "2026-12-20T05:25:33Z",
+  "n": 3,
+  "title": "Mujhe Chahiye!",
+  "len": "5:27",
+  "src": "/season?series=mon&s=1#mon03",
+  "poster": "img/mon/mon03.webp",
+  "blurb": "At the Sunday haat Monty wants everything he sees, from a water gun to candy floss. Chavanni helps him sort needs from wants, and shows that money spent on one thing can't be spent again.",
+  "nugget": "Needs first, then the want you love most.",
+  "source": "NFO Grades 1-2 handbook: Spending Money: Needs and Wants · SCO International Finance Olympiad, Grade 1: Introduction to Money and Value: needs and wants · School: needs and wants in your EVS book: Classes 2 to 4",
+  "season": 1,
+  "page": "/season?series=mon&s=1",
+  "video": "mon03.mp4"
  }
 ]
