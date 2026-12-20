@@ -1446,6 +1446,14 @@
    "hi": "संदूक",
    "say": "sun-DOOK: a chest, long oo",
    "edge": "sundook"
+  },
+  "bharosa": {
+   "hi": "भरोसा",
+   "say": "bha-RO-saa: trust"
+  },
+  "sau": {
+   "hi": "सौ",
+   "say": "SAU: a hundred"
   }
  }
 }

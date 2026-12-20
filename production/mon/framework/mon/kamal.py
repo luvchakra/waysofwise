@@ -1082,9 +1082,10 @@ def haat(ctx, t, sky_tod='morning', bell=0.0, kulfi_at=(720, 1720), gopal_cart=T
 PAHELI = ["Why can't we", "just swap things?", "Why do we need", "money at all?"]
 
 
-def fridge(ctx, t, pk=0.0, title=True, card=0.0, **kw):
+def fridge(ctx, t, pk=0.0, title=True, card=0.0, paheli=None, **kw):
     """The kitchen: a tall fridge with a whiteboard, PAISE KI PAHELI at the top. pk (0..1): how much of
-    today's riddle Ira has written."""
+    today's riddle Ira has written. paheli: that riddle as 4 short lines (default: episode 1's)."""
+    lines_ = list(paheli) if paheli else PAHELI
     ctx.rectangle(-400, -700, W + 800, H + 1400)   # tiled wall
     setc(ctx, '#f3e6cc')
     ctx.fill()
@@ -1164,9 +1165,9 @@ def fridge(ctx, t, pk=0.0, title=True, card=0.0, **kw):
         setc(ctx, '#c0392b')
         ctx.set_line_width(4)
         ctx.stroke()
-    total = sum(len(s_) for s_ in PAHELI)
+    total = sum(len(s_) for s_ in lines_)
     n = int(total * max(0.0, min(1.0, pk)))
-    for i, line in enumerate(PAHELI):
+    for i, line in enumerate(lines_):
         if n <= 0:
             break
         shown = line[:n]
@@ -1429,3 +1430,6 @@ scisets.SETS.update(haat=(haat, None), fridge=(fridge, None), room=(room, None),
 PROPS['gullak'] = lambda ctx, x, y, sc, t=0.0: gullak(ctx, x, y, sc, t)
 PROPS['tulsi'] = lambda ctx, x, y, sc, t=0.0: tulsi(ctx, x, y, sc, t)
 PROPS['car'] = lambda ctx, x, y, sc, t=0.0: toy_car(ctx, x, y, sc, t=t)
+
+
+from . import kamal_s1  # noqa: E402,F401  (episodes 2 to 10: Papa, the bank, the kitchen, the picture board)

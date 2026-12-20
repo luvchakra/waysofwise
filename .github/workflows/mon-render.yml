@@ -1,0 +1,97 @@
+# The Ways of Money: renders new episodes on GitHub from their story files (production/mon/framework/stories/).
+# Push a branch named render/mon-<anything> whose production/mon/framework/rerender/episodes.txt lists the ids (one
+# per line). Each id gets three jobs side by side: the captioned video, the clean one (no on-screen text) and the
+# 2:59 Reel copy (MON_REEL=1). Every job runs the safe-zone check and the audio check (make.py does both) and the
+# voices come from the committed cache (eleven/mp3/); a missing line fails the job, so no credits are spent here.
+# Results are committed back to the same branch (never merge a render branch):
+#   production/mon/framework/out/<id>_captions.mp4, <id>_clean.mp4, <id>_reel.mp4 (each ~60 MB, keyframes every 2 s),
+#   <id>_phone.mp4 (~540 px, ~13 MB, for Kunal's phone), <id>_poster.jpg (540x960), <id>_len.json.
+# Nothing goes to R2 and nothing on the site changes. Publish a new episode with upload-media.yml: a media/<id> branch
+# with upload/mon/<id>.mp4, upload/clean/mon/<id>.mp4 and upload/reel/mon/<id>.mp4, plus a mon.json entry and the
+# poster at img/mon/<id>.webp/.jpg in a PR. Pushing episodes.txt again cancels a running render on that branch.
+name: Money render
+on:
+  push:
+    branches: ['render/mon-**']
+    paths: ['production/mon/framework/rerender/episodes.txt']
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency:
+  group: mon-render-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      ids: ${{ steps.ids.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: ids
+        run: |
+          ids=$(grep -E '^mon[0-9]{2}$' production/mon/framework/rerender/episodes.txt | jq -R . | jq -cs .)
+          echo "ids=$ids" >> "$GITHUB_OUTPUT"; echo "$ids"
+  guard:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-inter libcairo2-dev pkg-config >/dev/null
+          pip install -q pycairo numpy pillow scipy soundfile wordfreq
+          python3 production/tools/caption_guard.py
+          python3 production/tools/hindi_guard.py
+  render:
+    needs: [plan, guard]
+    if: needs.plan.outputs.ids != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJson(needs.plan.outputs.ids) }}
+        variant: [captions, clean, reel]
+    env:
+      ID: ${{ matrix.id }}
+      VARIANT: ${{ matrix.variant }}
+    defaults:
+      run:
+        working-directory: production/mon/framework
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter libcairo2-dev pkg-config
+      - run: bash ci_setup.sh
+      - name: Render (safe-zone check and audio check included)
+        run: |
+          set -euo pipefail
+          story=$(grep -l "id='$ID'" stories/*.py | head -1)
+          [ -n "$story" ] || { echo "::error::No story file for $ID"; exit 1; }
+          grep -q "tts='eleven'" "$story" || { echo "::error::$ID is not an ElevenLabs episode"; exit 1; }
+          python3 make.py "$story" voices
+          dir=out/$ID
+          if [ "$VARIANT" = clean ]; then export MON_CLEAN=1; dir=out/$ID-clean; fi
+          if [ "$VARIANT" = reel ]; then export MON_REEL=1; dir=out/$ID-reel; fi
+          python3 make.py "$story" reel 4 2>&1 | grep --line-buffered -v -i parselmouth
+          f=$dir/$ID.mp4; test -s $f
+          d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $f)
+          s=$(stat -c %s $f); echo "$f: $d s, $s bytes"
+          [ $s -lt 95000000 ] || { echo "::error::$f is over 95 MB"; exit 1; }
+          if [ "$VARIANT" = reel ]; then python3 -c "import sys; sys.exit(0 if float('$d') <= 179.4 else 1)" || { echo "::error::$ID Reel copy is over 2:59"; exit 1; }; fi
+          mkdir -p res && cp $f res/${ID}_$VARIANT.mp4
+          if [ "$VARIANT" = captions ]; then
+            cp $dir/poster.jpg res/${ID}_poster.jpg
+            python3 -c "import json; print(json.dumps({'id': '$ID', 'total': round(float('$d'), 2)}))" > res/${ID}_len.json
+            vb=$(python3 -c "print(max(150, int(13*8*1024/float('$d') - 96)))")
+            ffmpeg -loglevel error -y -i $f -vf scale=540:-2 -c:v libx264 -preset medium -b:v ${vb}k -maxrate $((vb*2))k -bufsize $((vb*2))k -c:a aac -b:a 96k -movflags +faststart res/${ID}_phone.mp4
+          fi
+          ls -l res
+      - name: Commit the results to this branch
+        run: |
+          mkdir -p out && mv res/* out/
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f production/mon/framework/out/${ID}_*
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -q -m "Money render $ID $VARIANT ($GITHUB_RUN_ID)"
+          for n in 1 2 3 4 5 6; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep $((5 * n)); done
