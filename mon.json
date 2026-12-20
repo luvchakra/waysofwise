@@ -43,5 +43,35 @@
   "season": 1,
   "page": "/season?series=mon&s=1",
   "video": "mon03.mp4"
+ },
+ {
+  "id": "mon04",
+  "added": "2026-12-20T05:47:10Z",
+  "n": 4,
+  "title": "The Gullak Goal",
+  "len": "5:29",
+  "src": "/season?series=mon&s=1#mon04",
+  "poster": "img/mon/mon04.webp",
+  "blurb": "Monty wants a hundred-and-fifty-rupee water gun, and he wants it now. Chavanni helps him set a goal, split his pocket money into save, spend and share jars, and wait seven weeks, with a surprise for Gopal Bhaiya at the end.",
+  "nugget": "Save a little, share a little, and watch your goal come true.",
+  "source": "NFO Grades 1-2 handbook: Savings · Setting Goals · SCO International Finance Olympiad, Grade 3: Saving, Sharing and Introduction to Value",
+  "season": 1,
+  "page": "/season?series=mon&s=1",
+  "video": "mon04.mp4"
+ },
+ {
+  "id": "mon05",
+  "added": "2026-12-20T05:39:10Z",
+  "n": 5,
+  "title": "A Hundred Rupees for the Week",
+  "len": "5:17",
+  "src": "/season?series=mon&s=1#mon05",
+  "poster": "img/mon/mon05.webp",
+  "blurb": "Papa gives Ira and Monty a hundred rupees each for the school week. Ira plans hers first, Monty spends his by Tuesday, and Chavanni shows how a budget and a simple record make money last.",
+  "nugget": "Plan first, then spend, and write it down.",
+  "source": "NFO Grades 1-2 handbook: Budgeting · SCO International Finance Olympiad, Grade 2: Earning and Basic Budgeting · School: money and bills in your maths book: Classes 4 and 5",
+  "season": 1,
+  "page": "/season?series=mon&s=1",
+  "video": "mon05.mp4"
  }
 ]
