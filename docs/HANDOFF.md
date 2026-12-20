@@ -84,7 +84,7 @@ Published = entries in the series JSON. Planned = `const SEASONS` in the series 
 | The Ways of English (`eng.json`, `eng01`..) | 10 (S1 complete) | 30 | Narration scripts written (PR 180), not voiced. |
 | The Ways of Computers (`comp.json`, `cmp01`..) | 10 (Blockpur, Season 1 complete) | 30 | Eps 6-10 live 2026-12-20 (PRs 226, 228 and this one). |
 | The Ways of Numbers (`num.json`, `num01`..) | 10 (Season 1 complete) | 30 | Season 1 is finished: num01-10 live and public, every episode with the shared series intro (`num/intro.py`); num02-10 have sums to solve with tap-to-answer. Eps 6-10 (shapes, length, time, patterns, tally) went live 2026-12-20, ElevenLabs voices (~6,400 credits for the five), no flags. Season 2 (classes 6-8) not started. |
-| The Ways of Money (`mon.json`, `mon01`..) | 1 | 30 | Narration script for mon01 written (PR 183), not voiced. No publish workflow yet. |
+| The Ways of Money (`mon.json`, `mon01`..) | 2 | 30 | Season 1 in progress (2026-12-20): new kit parts, ElevenLabs voices and `mon-render.yml`; publish via `media/<id>` + `mon.json`, see `docs/rules/series/money.md`. mon01 narration script (PR 183) not voiced. |
 | **Total** | **140** | **406** | |
 
 Nothing new was published or merged between 2026-12-19 17:05 UTC and this refresh.

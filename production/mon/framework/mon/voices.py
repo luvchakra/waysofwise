@@ -1,7 +1,7 @@
 """Voice casting + TTS with caching. Kokoro-onnx, post-processed with ffmpeg rubberband."""
 import os, re, hashlib, json, subprocess, tempfile
 import numpy as np, soundfile as sf
-from . import hindi
+from . import hindi, eleven
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODELS = os.path.join(ROOT, 'models')
@@ -412,7 +412,31 @@ def auto_moods(text):
     return ' '.join(out) if out else text
 
 
+def _synth_eleven(text, vkey, v):
+    """An ElevenLabs line (mon/eleven.py): the whole line in one take, moods as v3 audio tags. Only a highpass, a
+    gentle lowpass and the shared LEVEL chain are added, at 44.1 kHz. The lowpass is needed: the narrator's
+    sibilants put 4.5% of a window's energy above 11 kHz (audio check limit 3%, num03 2026-12-19)."""
+    src = eleven.mp3(text, vkey)
+    eq = 'highpass=f=80,lowpass=f=9500'
+    h = hashlib.sha1(json.dumps([os.path.basename(src), eq, LEVEL, v.get('gain_db', 0)]).encode()).hexdigest()[:16]
+    os.makedirs(CACHE, exist_ok=True)
+    path = os.path.join(CACHE, f'{vkey}_eleven_{h}.wav')
+    if not os.path.exists(path):
+        with tempfile.NamedTemporaryFile(suffix='.wav', delete=False) as tf:
+            out = tf.name
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-af', f'aresample=44100,{eq},{LEVEL}',
+                        '-ac', '1', '-ar', '44100', out], check=True)
+        b, _ = sf.read(out)
+        os.remove(out)
+        b = _finish(b, 0)
+        sf.write(path, b / (np.max(np.abs(b)) + 1e-9) * 0.9, 44100)
+    info = sf.info(path)
+    return path, info.frames / info.samplerate
+
+
 def synth(text, vkey, out_path=None):
+    if eleven.handles(vkey):
+        return _synth_eleven(text, vkey, VOICES[vkey])
     """Returns (path, duration). Cached by text+voice settings. Text may carry [mood] tags."""
     v = VOICES[vkey]
     if v.get('engine') == 'edge':
@@ -493,3 +517,5 @@ VOICES.update({
     'gopal': dict(engine='edge', voice='hi-IN-MadhurNeural', hz=-6, rate=-6, speed=1.0, pitch=1.0, formant='preserved',
                   eq='highpass=f=60,equalizer=f=150:t=q:w=1:g=3,equalizer=f=3200:t=q:w=1.2:g=2', gain_db=1),
 })
+# Papa (Vikram), from episode 2: voiced by ElevenLabs (mon/eleven.py); this edge voice is only a fallback.
+VOICES['papa'] = dict(VOICES['kulfi'], hz=-6, rate=-4)

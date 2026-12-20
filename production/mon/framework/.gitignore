@@ -3,3 +3,4 @@ cache/
 models/
 edge_cache/
 __pycache__/
+eleven/lines-*.json
