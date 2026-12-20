@@ -103,5 +103,35 @@
   "season": 1,
   "page": "/season?series=mon&s=1",
   "video": "mon07.mp4"
+ },
+ {
+  "id": "mon08",
+  "added": "2026-12-20T06:07:09Z",
+  "n": 8,
+  "title": "Why the Bank Doesn't Keep a Box With Your Name",
+  "len": "4:09",
+  "src": "/season?series=mon&s=1#mon08",
+  "poster": "img/mon/mon08.webp",
+  "blurb": "Nani opened a bank account for Monty with two hundred rupees, but at Bharosa Bank there is no box with his name. Has the bank lost his money? Chavanni explains deposits, withdrawals, the passbook and the little extra called interest.",
+  "nugget": "A bank keeps your money safe, and writes down every rupee.",
+  "source": "NFO Grade 5, Unit 2: Understanding Banks · SCO International Finance Olympiad, Grade 4: Banking Basics and Introduction to Interest · School: money and the bank: EVS and maths, Classes 4 and 5",
+  "season": 1,
+  "page": "/season?series=mon&s=1",
+  "video": "mon08.mp4"
+ },
+ {
+  "id": "mon09",
+  "added": "2026-12-20T06:07:09Z",
+  "n": 9,
+  "title": "The Phone That Pays",
+  "len": "4:07",
+  "src": "/season?series=mon&s=1#mon09",
+  "poster": "img/mon/mon09.webp",
+  "blurb": "Papa pays for kulfi by scanning a code on his phone, and that night a message says Mumma has won ten thousand rupees. Chavanni shows how a phone tells the bank to move money, and why a PIN is a secret you never share.",
+  "nugget": "A phone can pay, but your PIN stays a secret.",
+  "source": "NFO Grades 1-2 handbook: Digital Money & Money Safety · SCO International Finance Olympiad, Grade 6: digital payments",
+  "season": 1,
+  "page": "/season?series=mon&s=1",
+  "video": "mon09.mp4"
  }
 ]
