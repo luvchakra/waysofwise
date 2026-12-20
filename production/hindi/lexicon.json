@@ -1454,6 +1454,22 @@
   "sau": {
    "hi": "सौ",
    "say": "SAU: a hundred"
+  },
+  "hisaab": {
+   "hi": "हिसाब",
+   "say": "hi-SAAB"
+  },
+  "kharcha": {
+   "hi": "ख़र्चा",
+   "say": "KHUR-chaa"
+  },
+  "pehle": {
+   "hi": "पहले",
+   "say": "PEH-lay"
+  },
+  "phir": {
+   "hi": "फिर",
+   "say": "PHIR"
   }
  }
 }

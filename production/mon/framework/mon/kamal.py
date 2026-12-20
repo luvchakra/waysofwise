@@ -1186,9 +1186,10 @@ SHELF_Y = 1060
 TULSI = (880, 1600)        # base of the tulsi pot on the balcony; its rim is at y - 170
 
 
-def room(ctx, t, rattle=0.0, gullak_on=True, balcony_tod='morning', **kw):
+def room(ctx, t, rattle=0.0, gullak_on=True, balcony_tod='morning', rain=0.0, **kw):
     """Ira and Monty's room: a shelf with Nani's flowered gullak, a bunk bed, a rug, and the open balcony
-    door at the right with the tulsi pot where Dheeru lives. rattle (0..1) shakes the gullak."""
+    door at the right with the tulsi pot where Dheeru lives. rattle (0..1) shakes the gullak. rain (0..1): a monsoon
+    shower seen through the balcony door (grey sky, falling streaks)."""
     ctx.rectangle(-400, -700, W + 800, H + 1400)   # wall
     ctx.set_source(lin_grad(0, 0, 0, 1600, [(0, '#cfe3d8'), (1, '#b9d4c6')]))
     ctx.fill()
@@ -1218,14 +1219,28 @@ def room(ctx, t, rattle=0.0, gullak_on=True, balcony_tod='morning', **kw):
     ctx.rectangle(dx0, dy0, dx1 - dx0, dy1 - dy0)
     ctx.clip()
     sky(ctx, t, balcony_tod)
+    if rain > 0:   # monsoon: grey clouds over the sky
+        ctx.rectangle(dx0, dy0, dx1 - dx0, dy1 - dy0)
+        setc(ctx, (0.42, 0.47, 0.53, 0.75 * rain))
+        ctx.fill()
     ctx.rectangle(dx0, 1200, dx1 - dx0, 360)   # balcony floor
-    setc(ctx, '#d9c7a8')
+    setc(ctx, mix('#d9c7a8', '#9aa3a8', rain))
     ctx.fill()
     for k in range(9):   # railing
         ctx.rectangle(dx0 + 10 + k * 46, 1220, 10, 180)
     ctx.rectangle(dx0, 1210, dx1 - dx0, 16)
     setc(ctx, '#5a6470')
     ctx.fill()
+    if rain > 0:   # falling streaks, slanted a little
+        rr = random.Random(11)
+        ctx.set_line_width(3)
+        setc(ctx, (0.85, 0.92, 1.0, 0.7 * rain))
+        for k in range(70):
+            x0 = dx0 - 60 + rr.random() * (dx1 - dx0 + 80)
+            y0 = dy0 + ((rr.random() * 1000 + t * 1400) % 1000)
+            ctx.move_to(x0 + (y0 - dy0) * 0.12, y0)
+            ctx.line_to(x0 + (y0 - dy0) * 0.12 + 7, y0 + 46)
+        ctx.stroke()
     ctx.restore()
     ctx.rectangle(dx0, dy0, dx1 - dx0, dy1 - dy0)
     setc(ctx, '#f6f1e6')
