@@ -1,6 +1,7 @@
 # The Ways of the Wise: handoff to Claude Duet
 
-Written 2026-12-19 15:30 UTC (21:00 India time) from the project threads, project notes and the repo at `main` 907490d.
+Written 2026-12-19 15:30 UTC; refreshed 2026-12-20 02:10 UTC (07:40 India time) from the project threads, project notes
+and the repo at `main` 5392578. No project thread is running any more: every open item below is Duet's.
 This is a snapshot. Where it disagrees with the repo (`CLAUDE.md`, `docs/rules/`, the series JSONs), the repo wins.
 
 ---
@@ -19,8 +20,10 @@ This is a snapshot. Where it disagrees with the repo (`CLAUDE.md`, `docs/rules/`
 >    ElevenLabs and spend as few credits as possible; render on GitHub Actions; publish straight to the site unless
 >    Kunal says to hold; new episodes get an `"added"` time and **no** `"flag"` unless Kunal asks for one (Kunal, 2026-12-19 15:53 UTC).
 > 3. Before starting any item, check open PRs and the last day of commits for the same files, and tell Kunal about any
->    overlap instead of resolving it yourself. The Whisker ending rollout thread has stopped and handed over to you
->    (Kunal 2026-12-19 15:55: "for whisker, stop after current episode, duet will take care of rest"): see item 1.
+>    overlap instead of resolving it yourself. All the other Claude threads have finished (last merge PR 222, 2026-12-19
+>    17:05 UTC), so nobody else is working in the repo. Two jobs were handed to you by Kunal (2026-12-19 15:55):
+>    the Whisker story-only ending for the remaining episodes, **starting with ep04, whose publish was cut off**
+>    (item 1), and Computers episodes 6-10 (item 3). Numbers eps 1-5 are finished and live with the new intro.
 > 4. Then give Kunal a short status in plain sentences and ask which open item (section 5 of HANDOFF.md) he wants
 >    first. Items marked "waiting on Kunal" need his answer before you start them.
 > 5. Any new rule Kunal gives goes into `CLAUDE.md` / `docs/rules/` in the same PR. The repo is public: never commit
@@ -84,6 +87,8 @@ Published = entries in the series JSON. Planned = `const SEASONS` in the series 
 | The Ways of Money (`mon.json`, `mon01`..) | 1 | 30 | Narration script for mon01 written (PR 183), not voiced. No publish workflow yet. |
 | **Total** | **140** | **406** | |
 
+Nothing new was published or merged between 2026-12-19 17:05 UTC and this refresh.
+
 Behind flags right now: none that are off (Science's `sci-season1` is on; `num-sums` was removed). So all 140 are visible to everyone.
 
 ---
@@ -122,7 +127,7 @@ Behind flags right now: none that are off (Science's `sci-season1` is on; `num-s
 | 10 | **Science intro sign-off / sci01 "Kyun"** | Science intro is in every remade episode now; sci01 remade (says "Why"). | Nothing unless Kunal raises it. |
 | 11 | **Superstitions re-render** to say "Superstitions" not "Ways of Science"; `wos09`/`wos10` unpublished | Waiting on Kunal. | Ask when convenient. |
 | 12 | **Payments** (Razorpay/Stripe) | Not wired; account page says "Memberships open soon". Privacy/Terms must update when they go live. | Only when Kunal asks. |
-| 13 | **Leftover branches** to delete (the cloud proxy couldn't): `render/sci-season1`, `review/sci-season1`, `posters/sci-season1`, `publish/sci-season1`, `media/cmp02-cmp03`, `publish/whisker-ep37-audio`, old PR 23 `science-ep17-poster` (stale since 12-14). | Housekeeping. | Ask Kunal before deleting; never delete another live session's branch. |
+| 13 | **Leftover branches** to delete (the cloud proxy couldn't): `render/sci-season1`, `review/sci-season1`, `posters/sci-season1`, `publish/sci-season1`, `media/cmp02-cmp03`, `publish/whisker-ep37-audio`, `rollout/whisker-batch1`, `rollout/whisker-batch2`, `claude/whisker-ending-rollout-1797693538`, `claude/project-thread-xvn5bw` (merged), `audit/num-sums-2`, `audit/site-media-1219`, old PR 23 `science-ep17-poster` (stale since 12-14). Keep `claude/project-thread-bxmao1` until the Blockpur kit is copied (item 3). | Housekeeping. | Ask Kunal before deleting; never delete another live session's branch. |
 
 ---
 
@@ -182,7 +187,7 @@ in Vercel env.
 - Work on your own branch; name render/publish branches uniquely (never reuse a branch name; never force-push).
 - Before pushing: `git fetch origin main`, check `gh api repos/luvchakra/waysofwise/pulls?state=open` and the last
   day of commits for the files you touch, merge latest `main`.
-- Never touch another session's branch or PR. Active right now: branch
-  `claude/project-thread-xvn5bw` (Numbers intro), `claude/project-thread-bxmao1` (Computers kit).
+- Never touch another session's branch or PR. No other session is active now (2026-12-20). `claude/project-thread-bxmao1`
+  is the finished Computers thread's branch: copy the Blockpur kit from it, don't push to it.
 - If two pieces of work overlap, stop and tell Kunal; don't resolve it yourself.
 - PRs that only change the video framework can merge as soon as checks pass; that does not publish any video.
