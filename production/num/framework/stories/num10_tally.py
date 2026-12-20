@@ -130,7 +130,7 @@ EP.shot('order', reel=False, lines=['d1', 'gi4', 'b3', 'n4'], pre=0.4, post=0.6,
                 babloo(at=(300, 1880), arms=pick('b3', 'down', 'give'), expr='kind', look=(0.8, -0.6), turn=0.4),
                 noor(at=(540, 1872), expr=pick('n4', 'kind', 'joy'), look=(0.5, -0.5), turn=0.2, arms=pick('n4', 'down', 'cheer')),
                 dadi(at=(780, 1872), arms=pick('d1', 'give', 'hips'), expr='joy', look=(-0.8, -0.1))])
-EP.shot('heart', lines=['nr6'], pre=0.4, post=0.8, music='wise', **SHOP,
+EP.shot('heart', reel=False, lines=['nr6'], pre=0.4, post=0.8, music='wise', **SHOP,
         cam=move(WIDE, (540, 1120, 1.05)),
         actors=[gilli(look=(-0.5, 0.5), smile=0.9),
                 babloo(arms='wave', wave=0.6, expr='kind', look=(0.2, 0.2), turn=0.1),

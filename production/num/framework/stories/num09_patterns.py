@@ -140,7 +140,7 @@ EP.shot('lit', reel=False, lines=['nr5', 'd3', 'n3', 'gi2'], pre=0.4, post=0.6, 
         actors=[noor(at=NOOR_L, arms=pick('n3', 'clap', 'give'), expr=pick('n3', 'joy', 'kind'), look=(0.6, 0.1), turn=0.3),
                 gilli('sit', at=(560, 1660), scale=0.85, look=(-0.3, -0.5), smile=1.0, tail=pick('gi2', 0, 1)),
                 dadi(at=(840, 1872), arms=pick('d3', 'hold_up', 'clap'), hold=pick('d3', 'diya', None), expr='joy', look=(-0.8, 0.0))])
-EP.shot('heart', lines=['nr6'], pre=0.4, post=0.8, music='wise', **L_(9, 2),
+EP.shot('heart', reel=False, lines=['nr6'], pre=0.4, post=0.8, music='wise', **L_(9, 2),
         cam=move((540, 1220, 1.0), (540, 1160, 1.04)),
         actors=[noor(at=NOOR_L, expr='kind', look=(0.2, 0.2), turn=0.1, arms='wave', wave=0.4),
                 babloo(at=(620, 1880), arms='wave', wave=0.6, expr='kind', look=(-0.2, 0.2), turn=-0.1)])
