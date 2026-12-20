@@ -9,7 +9,7 @@
   "poster": "img/num/num01.webp",
   "blurb": "Babloo rubs every zero off Dadi's rate board, and a five-rupee cricket bat brings the whole lane running. Shunya, the talking zero who lives in Dadi's khata, shows Noor and Babloo how ones, tens and hundreds work, and why an empty place still needs its zero.",
   "nugget": "A zero in the right place can turn one into a hundred.",
-  "source": "Class 3 Maths (Maths Mela), Chapter 6: House of Hundreds-I \u00b7 Class 4 Maths (Maths Mela), Chapter 4: Thousands Around Us",
+  "source": "Class 3 Maths (Maths Mela), Chapter 6: House of Hundreds-I · Class 4 Maths (Maths Mela), Chapter 4: Thousands Around Us",
   "season": 1,
   "page": "/season?series=num&s=1",
   "video": "num01.mp4"
@@ -33,33 +33,33 @@
     "t0": 110.06,
     "t1": 122.38,
     "ans": 1,
-    "q": "Noor buys rice for \u20b960 and sugar for \u20b950. How much must she pay?",
+    "q": "Noor buys rice for ₹60 and sugar for ₹50. How much must she pay?",
     "opts": [
-     "\u20b9100",
-     "\u20b9110",
-     "\u20b9120"
+     "₹100",
+     "₹110",
+     "₹120"
     ]
    },
    {
     "t0": 177.16,
     "t1": 189.16,
     "ans": 0,
-    "q": "Noor pays for \u20b9110 of shopping with a \u20b9200 note. How much change should she get?",
+    "q": "Noor pays for ₹110 of shopping with a ₹200 note. How much change should she get?",
     "opts": [
-     "\u20b990",
-     "\u20b9100",
-     "\u20b980"
+     "₹90",
+     "₹100",
+     "₹80"
     ]
    },
    {
     "t0": 245.91,
     "t1": 257.86,
     "ans": 0,
-    "q": "Gilli has \u20b910. Peanuts cost \u20b95 and 3 toffees cost \u20b91 each. How much is left?",
+    "q": "Gilli has ₹10. Peanuts cost ₹5 and 3 toffees cost ₹1 each. How much is left?",
     "opts": [
-     "\u20b92",
-     "\u20b93",
-     "\u20b95"
+     "₹2",
+     "₹3",
+     "₹5"
     ]
    }
   ]
@@ -74,7 +74,7 @@
   "poster": "img/num/num03.webp",
   "blurb": "It's Raksha Bandhan, and the Sharma family wants four boxes of laddoos. Babloo counts one by one, Gilli tastes one by one, and Shunya shows everyone a faster way: when every group has the same number, you jump. Three equal-group sums for you to solve.",
   "nugget": "When every group has the same number, count in jumps.",
-  "source": "Class 3 Maths (Maths Mela), Chapter 7: Raksha Bandhan \u00b7 Class 4 Maths (Maths Mela), Chapter 9: Equal Groups",
+  "source": "Class 3 Maths (Maths Mela), Chapter 7: Raksha Bandhan · Class 4 Maths (Maths Mela), Chapter 9: Equal Groups",
   "season": 1,
   "page": "/season?series=num&s=1",
   "video": "num03.mp4",
@@ -124,7 +124,7 @@
   "poster": "img/num/num04.webp",
   "blurb": "Babloo breaks the last roti into 'halves' and keeps the bigger piece. Noor cries foul, Gilli wants to be the judge, and Shunya explains what a real half is. Then Dadi's roti is shared by four. Three fair-share sums for you to solve.",
   "nugget": "A half is one of two equal parts. A fair share is an equal share.",
-  "source": "Class 3 Maths (Maths Mela), Chapter 8: Fair Share \u00b7 Class 4 Maths (Maths Mela), Chapter 5: Sharing and Measuring",
+  "source": "Class 3 Maths (Maths Mela), Chapter 8: Fair Share · Class 4 Maths (Maths Mela), Chapter 5: Sharing and Measuring",
   "season": 1,
   "page": "/season?series=num&s=1",
   "video": "num04.mp4",
@@ -174,7 +174,7 @@
   "poster": "img/num/num05.webp",
   "blurb": "Noor's Ammi needs one kilo of rice, but the one kilo weight has vanished from Dadi's scale. With only a five hundred gram weight and some small ones, Babloo has to build a kilo out of smaller weights. Three weighing sums for you to solve, and a squirrel with a shiny secret.",
   "nugget": "One kilogram is a thousand grams.",
-  "source": "Class 3 Maths (Maths Mela), Chapter 11: Filling and Lifting \u00b7 Class 4 Maths (Maths Mela), Chapter 8: Weigh it, Pour it",
+  "source": "Class 3 Maths (Maths Mela), Chapter 11: Filling and Lifting · Class 4 Maths (Maths Mela), Chapter 8: Weigh it, Pour it",
   "season": 1,
   "page": "/season?series=num&s=1",
   "video": "num05.mp4",
@@ -224,7 +224,7 @@
   "poster": "img/num/num06.webp",
   "blurb": "It's Shape Day at Noor's school and her bag is empty: she needs something shaped like a triangle, a square and a circle. In Dadi's shop, Babloo and Noor learn to count sides and corners and find shapes everywhere, from a samosa to a laddoo. Three shape sums for you to solve, and a squirrel who nibbles every corner.",
   "nugget": "Count the sides and the corners, and the shape tells you its name.",
-  "source": "Class 3 Maths (Maths Mela), Chapter 5: Fun with Shapes \u00b7 Class 4 Maths (Maths Mela), Chapter 1: Shapes Around Us",
+  "source": "Class 3 Maths (Maths Mela), Chapter 5: Fun with Shapes · Class 4 Maths (Maths Mela), Chapter 1: Shapes Around Us",
   "season": 1,
   "page": "/season?series=num&s=1",
   "video": "num06.mp4",
@@ -324,7 +324,7 @@
   "poster": "img/num/num08.webp",
   "blurb": "Babloo has been late for cricket practice all week, and Coach says one more time and he sits out the match. When he sees the long hand on Dadi's clock pointing at four, he panics. Learn the short hand and the long hand with him. Three clock sums for you to solve.",
   "nugget": "The short hand tells the hour. The long hand tells the minutes.",
-  "source": "Class 3 Maths (Maths Mela), Chapter 13: Time Goes On \u00b7 Class 4 Maths (Maths Mela), Chapter 12: Ticking Clocks and Turning Calendar",
+  "source": "Class 3 Maths (Maths Mela), Chapter 13: Time Goes On · Class 4 Maths (Maths Mela), Chapter 12: Ticking Clocks and Turning Calendar",
   "season": 1,
   "page": "/season?series=num&s=1",
   "video": "num08.mp4",
@@ -374,7 +374,7 @@
   "poster": "img/num/num09.webp",
   "blurb": "It's Diwali evening and Gilli has sat on Dadi's basket of flowers and mixed up the colours. To finish the border before the diyas are lit, Noor and Babloo must crack its rule. Three pattern sums for you to solve, from colours to growing rows of diyas to a design that matches on both sides.",
   "nugget": "A pattern is a rule that repeats. Find the rule, and you know what comes next.",
-  "source": "Class 4 Maths (Maths Mela), Chapter 3: Pattern Around Us \u00b7 Class 4 Maths (Maths Mela), Chapter 11: Fun with Symmetry",
+  "source": "Class 4 Maths (Maths Mela), Chapter 3: Pattern Around Us · Class 4 Maths (Maths Mela), Chapter 11: Fun with Symmetry",
   "season": 1,
   "page": "/season?series=num&s=1",
   "video": "num09.mp4",
