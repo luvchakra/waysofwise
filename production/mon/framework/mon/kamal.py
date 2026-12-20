@@ -1040,7 +1040,7 @@ def _flats(ctx, t, tod):
                     ctx.fill()
 
 
-def haat(ctx, t, sky_tod='morning', bell=0.0, kulfi_at=(720, 1720), gopal_cart=True, **kw):
+def haat(ctx, t, sky_tod='morning', bell=0.0, kulfi_at=(720, 1720), gopal_cart=True, cart_broken=0.0, **kw):
     """The Sunday haat on the colony ground in Kamal Vihar: flats behind, a row of stalls (vegetables, bangles,
     toys), Gopal Bhaiya's banana cart (back left) and the red kulfi cart. bell (0..1) rings its bell."""
     tod = sky_tod
@@ -1073,7 +1073,26 @@ def haat(ctx, t, sky_tod='morning', bell=0.0, kulfi_at=(720, 1720), gopal_cart=T
         setc(ctx, col, 0.85)
         ctx.fill()
     if gopal_cart:
-        fruit_cart(ctx, 190, 1560, 0.8, t)
+        if cart_broken > 0:   # the cart has lost its front wheel: it tips forward, bananas spill on the ground
+            ctx.save()
+            ctx.translate(190, 1560)
+            ctx.rotate(0.16 * cart_broken)
+            ctx.translate(-190, -1560)
+            fruit_cart(ctx, 190, 1560, 0.8, t)
+            ctx.restore()
+            rb = random.Random(5)
+            for k in range(int(9 * cart_broken)):
+                bx, by = 230 + k * 42 + rb.uniform(-12, 12), 1640 + rb.uniform(-10, 24)
+                ctx.save()
+                ctx.translate(bx, by)
+                ctx.rotate(rb.uniform(-1.2, 1.2))
+                ctx.move_to(-26, 0)
+                ctx.curve_to(-10, 16, 14, 16, 28, -4)
+                ctx.curve_to(12, 6, -8, 6, -26, 0)
+                fill_stroke(ctx, '#f6d23a', 2.5, LINE)
+                ctx.restore()
+        else:
+            fruit_cart(ctx, 190, 1560, 0.8, t)
     kulfi_cart(ctx, kulfi_at[0], kulfi_at[1], 1.0, t, bell)
     ctx.restore()
 
