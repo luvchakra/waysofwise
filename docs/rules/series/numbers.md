@@ -13,6 +13,8 @@ ids `num01`..., R2 `num/<id>.mp4`. School maths at Dadi's Ek Number Kirana Store
   a joke. Shunya's snarky line, if any, goes before it as a site-only 'tease' shot (`reel=False`). Narration script: `production/num/narration/num01.md` +
   `num01-narration.json` (intro idea "Shunya se shuru" suggested; awaiting Kunal).
 - **Audio check** (`num/audiocheck.py`) stops any render with a whine, too much energy above 11 kHz, or clipping.
+  It skips silent 10 s windows (an end card). A line's last "s" alone in a quiet sum-wait window can still trip it:
+  move the episode's timing a little (e.g. a shorter `pre` on the first shot) rather than loosening the check.
   Never turn it off for an upload. Voice filters run after resampling to 44.1 kHz (Gilli whine, 2026-12-15).
 - Render: `render/num-*` → "Series re-render"; publish via `publish/num-*` → "Numbers publish".
 - **ElevenLabs** from episode 2 on (`EP.tts = 'eleven'`): voices in `production/num/framework/eleven/voices.json`

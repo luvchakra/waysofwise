@@ -83,7 +83,7 @@ Published = entries in the series JSON. Planned = `const SEASONS` in the series 
 | The Ways of Science (`sci.json`, `sci01`..) | 10 (S1 complete) | 30 | All 10 remade with the ElevenLabs framework and live. Flag `sci-season1` (eps 2-10) switched ON 2026-12-19 11:20 UTC. S2/S3 not started. |
 | The Ways of English (`eng.json`, `eng01`..) | 10 (S1 complete) | 30 | Narration scripts written (PR 180), not voiced. |
 | The Ways of Computers (`comp.json`, `cmp01`..) | 10 (Blockpur, Season 1 complete) | 30 | Eps 6-10 live 2026-12-20 (PRs 226, 228 and this one). |
-| The Ways of Numbers (`num.json`, `num01`..) | 5 (num01 + num02-05) | 30 | num02-05 (sums to solve, tap-to-answer) are live and public (flag `num-sums` removed 2026-12-19, Kunal: no flags on new episodes). All five use the shared series intro (`num/intro.py`) with new cliffhangers (PR 221, live 2026-12-19). |
+| The Ways of Numbers (`num.json`, `num01`..) | 10 (Season 1 complete) | 30 | Season 1 is finished: num01-10 live and public, every episode with the shared series intro (`num/intro.py`); num02-10 have sums to solve with tap-to-answer. Eps 6-10 (shapes, length, time, patterns, tally) went live 2026-12-20, ElevenLabs voices (~6,400 credits for the five), no flags. Season 2 (classes 6-8) not started. |
 | The Ways of Money (`mon.json`, `mon01`..) | 1 | 30 | Narration script for mon01 written (PR 183), not voiced. No publish workflow yet. |
 | **Total** | **140** | **406** | |
 
@@ -102,7 +102,7 @@ Behind flags right now: none that are off (Science's `sci-season1` is on; `num-s
 - **Whisker**: Science rules framework for Whisker (PR 200), S4E1 remade through v8 (PRs 201, 206, 209, 212, 215):
   slower website copy, Reel copy for admin downloads, clear voices, smooth music, Message toggle + smooth ending.
 - **Computers (Blockpur)**: eps 1-5 live (PRs 191, 207, 213); screen-blocking fix re-rendered eps 1-3.
-- **Numbers**: num02-05 with sums and tap-to-answer on the site (PR 214), public since the `num-sums` flag was removed.
+- **Numbers**: Season 1 complete (num01-10). num02-10 have sums and tap-to-answer on the site (PR 214), all public, no flags.
 - **Narration scripts** for every series (PRs 179-185), scripts only.
 - **Hindi pronunciation framework** (PRs 186-188): one lexicon, Hindi words guard on PRs, ear-check workflow.
 - **Site**: New-episode badge (PRs 177, 178, 192), feature flags (PR 176), Usage stats without admins (PR 196),
