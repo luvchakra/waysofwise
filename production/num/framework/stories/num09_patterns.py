@@ -76,8 +76,8 @@ EP.lines([
 EP.shot('rangoli', reel_lines=['nr1', 'd1'], lines=['nr1', 'd1'], pre=0.9, post=0.3, music='playful', **L_(5),
         cam=move((540, 1200, 1.0), (560, 1260, 1.06)), sfx=[(0.3, 'birds')],
         actors=[noor(at=NOOR_L, expr='happy', look=(0.6, 0.3), turn=0.3),
-                babloo(at=(620, 1880), expr='happy', look=(-0.4, 0.3), turn=-0.2),
-                dadi(at=(840, 1872), arms=pick('d1', 'down', 'point_l'), expr='kind', look=(-0.8, 0.1))])
+                babloo(at=(540, 1880), expr='happy', look=(-0.4, 0.3), turn=-0.2),
+                dadi(at=(880, 1872), arms=pick('d1', 'down', 'hips'), expr='kind', look=(-0.8, 0.1))])
 EP.shot('oops', reel_lines=['gi1', 'b1'], lines=['gi1', 'b1'], pre=0.2, post=0.4, **L_(5),
         cam=move((540, 1300, 1.1), (560, 1380, 1.2)), sfx=[(0.2, 'boing')],
         actors=[gilli('sit', at=(640, 1660), scale=0.9, look=(-0.4, 0.5), smile=-0.2, brows=1, cheeks=1),

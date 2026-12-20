@@ -62,7 +62,7 @@ EP.shot('practice', reel_lines=['nr1'], lines=['nr1', 'd1', 'b1'], pre=0.9, post
         cam=move(WIDE, (560, 1240, 1.12)), sfx=[(0.3, 'birds')],
         actors=[gilli(look=(-0.5, 0.6), smile=0.6),
                 babloo(arms='book', expr=pick('b1', 'neutral', 'happy'), look=(0.3, 0.4), turn=0.2),
-                dadi(arms=pick('d1', 'hips', 'point_l'), expr='curious', look=(-0.8, -0.1))])
+                dadi(arms='hips', expr='curious', look=(-0.8, -0.1))])
 EP.shot('hand', reel_lines=['gi1'], lines=['gi1'], pre=0.2, post=0.4, **SHOP, **WALL,
         cam=move((840, 600, 1.4), (830, 590, 1.5)), sfx=[(at('gi1', 0.1), 'tick')],
         actors=[gilli(look=(-0.4, 0.4), smile=0.3, brows=0.6)])
