@@ -33,7 +33,7 @@ LINES = [
     ('p2', 'pixel', "[gently] And forward doesn't say when to stop. He needs exact steps."),
     # ---- exact steps on the grid
     ('n4', 'narrator', "[curious] Pixel lit up the field like a grid of squares, so every step was one square."),
-    ('k3', 'kabir', "[helpfully] Count the squares, Chutki. How many to the first turn?"),
+    ('k3', 'kabir', "[helpfully] Count the squares, Chutki. How many forward after the turn?"),
     ('c7', 'chutki', "[carefully] Two. Jeebo, back one. Then turn right. Forward two."),
     ('j4', 'jeebo', "[steady] Jee. Back one. Turn right. Forward two. Done."),
     ('c8', 'chutki', "[carefully] Turn left. Forward three."),
