@@ -73,5 +73,35 @@
   "season": 1,
   "page": "/season?series=mon&s=1",
   "video": "mon05.mp4"
+ },
+ {
+  "id": "mon06",
+  "added": "2026-12-20T05:57:52Z",
+  "n": 6,
+  "title": "The Missing Ten Rupees",
+  "len": "5:06",
+  "src": "/season?series=mon&s=1#mon06",
+  "poster": "img/mon/mon06.webp",
+  "blurb": "Ira pays Gopal Bhaiya with a hundred rupee note for seventy rupees of fruit, but Monty counts only twenty rupees of change. Who took the ten? Shunya, the talking zero from The Ways of Numbers, shows how to count up from the price.",
+  "nugget": "Count your change, and count up from the price.",
+  "source": "NFO Grade 5, Unit 1: Fundamentals of Money: denominations · SCO International Finance Olympiad, Grade 3: price and making change · Class 3 Maths · Maths Mela: Chapter 12: Give and Take",
+  "season": 1,
+  "page": "/season?series=mon&s=1",
+  "video": "mon06.mp4"
+ },
+ {
+  "id": "mon07",
+  "added": "2026-12-20T05:57:52Z",
+  "n": 7,
+  "title": "Dollars at the Haat",
+  "len": "4:28",
+  "src": "/season?series=mon&s=1#mon07",
+  "poster": "img/mon/mon07.webp",
+  "blurb": "A birthday card from America brings Ira a ten dollar note, but Gopal Bhaiya only takes rupees. Chavanni explains that every country has its own money, and a bank can change dollars into rupees.",
+  "nugget": "Every country has its own money, and a bank can change it.",
+  "source": "NFO Grade 5, Unit 1: Fundamentals of Money: What is Currency Exchange? · SCO International Finance Olympiad, Grade 5: Foundations of Money: currencies",
+  "season": 1,
+  "page": "/season?series=mon&s=1",
+  "video": "mon07.mp4"
  }
 ]
