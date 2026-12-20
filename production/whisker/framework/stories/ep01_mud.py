@@ -124,6 +124,7 @@ T_STAND = lambda **k: Actor('tiger', 'sit', at=S['TSTAND'], **k)
 DOWN_W, DOWN_T = (0.6, 0.7), (-0.6, 0.7)
 TO_KIDS = dict(look=(0, 0), blink=True)           # Tiger looks out of the screen, at the children
 ANGRY = dict(mood='alert', brows=1, fur_spiky=1)
+nudge = lambda c, dx: (c[0] - dx, c[1], c[2])    # move the camera left so a curled cat's long body stays in
 TIGER_CU = lambda z=2.4: frame_on(S['TSTAND'], 'tiger', zoom=z)
 
 # ================================================================== cold open -> cliffhanger -> series intro
@@ -134,7 +135,7 @@ EP.shot('cold_bruno', lines=['co2'], pre=0.2, post=0.3, mud=0.85,
         cam=move((600, 1000, 2.5), (600, 1000, 2.8)),
         actors=[Actor('bruno', 'eat', at=S['BRUNO_SPOT'], face=-1, scale=0.4)])
 EP.shot('cliffhanger', lines=['co3'], pre=0.3, post=1.0, music='tension', mud=0.95,
-        cam=move((640, 1600, 1.3), (690, 1720, 1.9)),
+        cam=move((660, 1600, 1.15), (686, 1700, 1.4)),
         actors=[W_SIT(look=DOWN_W, eye=0.55, smile=0.3, head_dy=6), T_SIT(look=DOWN_T, brows=0.6, mood='alert')],
         sfx=[(0.2, 'drips'), (lambda: LT('co3') + EP.L['co3']['dur'] + 0.1, 'slide_down')])
 EP.shot('intro_slot', dur=rules.INTRO_DUR, music='none', mud=0.85, cam=fixed(*WIDE))
@@ -148,7 +149,7 @@ EP.shot('card', lines=['n2', 'n3'], pre=0.3, gap=0.6, post=0.5, mud=0.85,
         cam=move((380, 1590, 1.75), frame_on(S['CARD'], 'whisker', 'curl', 2.6)),
         actors=[W_CURL()])
 EP.shot('whisker_eye', lines=['n4'], pre=0.4, post=0.7, mud=0.85,
-        cam=move(frame_on(S['CARD'], 'whisker', 'curl', 2.8), frame_on(S['CARD'], 'whisker', 'curl', 3.2)),
+        cam=move(nudge(frame_on(S['CARD'], 'whisker', 'curl', 2.3), 70), nudge(frame_on(S['CARD'], 'whisker', 'curl', 2.5), 70)),
         actors=[W_CURL(eye_open_r=ease(0, 0.6, 1.4, 2.0))])
 EP.shot('tiger_hello', lines=['n5'], pre=0.2, post=0.4, music='playful', mud=0.85,
         cam=move((380, 1520, 1.35), (500, 1560, 1.6)), sfx=[(0.05, 'footsteps')],
@@ -183,7 +184,7 @@ EP.shot('tiger_aside2', lines=['tf2'], pre=0.2, post=0.6, mud=0.85,
 
 # ================================================================== Whisker listens
 EP.shot('listens', lines=['w1', 't3'], pre=0.4, gap=0.6, post=0.5, music='calm', mud=0.85,
-        cam=move(two_shot(S['CARD'], S['TSTAND'], 1.7), two_shot(S['CARD'], S['TSTAND'], 1.85)),
+        cam=move((505, 1610, 1.45), (505, 1615, 1.55)),
         actors=[W_CURL(eye=0.6, eye_open_r=0.6, head_lift=0.4, smile=0.3), T_STAND(look=(-0.8, 0.1), brows=0.8, mood='alert')])
 EP.shot('looks', lines=['n10'], pre=0.3, post=0.5, mud=0.85, cam=move((520, 1560, 1.35), (640, 1640, 1.6)),
         actors=[W_CURL(eye=0.6, head_lift=0.4, look=(0.8, 0.6)), T_STAND(look=(-0.6, 0.6), brows=0.5)])
@@ -225,11 +226,11 @@ EP.shot('bruno_licks', lines=['w7'], pre=0.4, post=0.8, mud=0.0, cam=move((600, 
 
 # ================================================================== clear water
 EP.shot('notice', lines=['w8'], pre=0.3, post=0.6, mud=0.0,
-        cam=move((S['WSIT'][0] + 30, S['WSIT'][1] - 150, 2.5), (690, 1690, 1.6), 1.0, 5.0),
+        cam=move((686, 1690, 1.35), (686, 1690, 1.45)),
         actors=[W_SIT(look=(0.7, 0), eye=0.55, smile=0.4), T_SIT(look=(-0.8, 0), tilt=-0.1)])
 EP.shot('plan', lines=['t8'], pre=0.4, post=0.8, mud=0.0, music='playful',
-        cam=move((S['TSIT'][0] - 60, S['TSIT'][1] - 200, 2.2), (235, 1000, 1.6), 1.2, 7.8),
-        actors=[W_SIT(eye=0.4, smile=0.4), T_SIT(look=(-0.7, -1.0), tilt=0.1)])
+        cam=move((686, 1690, 1.45), (700, 1680, 1.6)),
+        actors=[W_SIT(eye=0.4, smile=0.4, look=(0.7, 0)), T_SIT(look=(-0.7, -1.0), tilt=0.1, smile=ease(0, 1, 6.0, 7.5))])
 EP.shot('idea', lines=['w9'], pre=0.4, post=0.6, mud=0.0, tod='sunset',
         cam=move((690, 1690, 1.6), (680, 1680, 1.75)),
         actors=[W_SIT(look=(0.7, 0), eye=0.3, smile=0.9), T_SIT(look=(-0.8, 0), smile=1)])
@@ -271,7 +272,8 @@ def LT(lid):
 
 
 # The 2:59 Reel copy for admin downloads leaves out some of the storybook beats.
-SITE_ONLY = ('whisker_eye', 'messier', 'face', 'tiger_aside3', 'tiger_aside4')
+SITE_ONLY = ('cold_bruno', 'whisker_eye', 'hey', 'looks', 'messier', 'together', 'face', 'bruno_licks', 'idea',
+             'tiger_aside3', 'tiger_aside4')
 SITE_LINES = {'n3', 'n7', 'w6'}
 if REEL:
     EP.shots = [x for x in EP.shots if x.name not in SITE_ONLY]

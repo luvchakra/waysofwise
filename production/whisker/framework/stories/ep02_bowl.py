@@ -124,14 +124,16 @@ C = S['COOLER']
 COOLER = ('cooler', C[0], C[1], 1.0)
 PEEK, HIDDEN = (760, 1600), (850, 1590)
 TALK = (560, 1730)
-W_CARD = lambda **k: Actor('whisker', 'sit', at=(330, 1790), **k)
-T_BY_W = (640, 1780)
-BOWL = ('bowl', 490, 1810, 0.85)
+W_AT = (365, 1790)                              # Whisker sits a little in from the left edge (safe zones)
+W_CARD = lambda **k: Actor('whisker', 'sit', at=W_AT, **k)
+T_BY_W = (670, 1780)
+BOWL = ('bowl', 520, 1835, 0.85)                # in front of the cats, so nobody hides it
 PIGEON = ('pigeon', 130, 1505, 0.8)
 NOPUD = dict(puddle_on=False)
 TO_KIDS = dict(look=(0, 0))                     # Tiger looks out of the screen, at the children
 T_CU = lambda at, z=2.4: frame_on(at, 'tiger', zoom=z)
-BY_W = lambda z=1.9: (490, 1650, z)              # Whisker and Tiger side by side, by the bowl
+nudge = lambda c, dx: (c[0] - dx, c[1], c[2])    # move the camera left so a curled cat's long body stays in
+BY_W = lambda z=1.9: (520, 1650, z)              # Whisker and Tiger side by side, by the bowl
 
 # ================================================================== cold open -> cliffhanger -> series intro
 EP.shot('cold_try', lines=['co1'], pre=0.4, post=0.3, music='playful', **NOPUD,
@@ -142,8 +144,8 @@ EP.shot('cold_gave', lines=['co2'], pre=0.2, post=0.3, **NOPUD,
         cam=move(T_CU(TALK, 2.3), T_CU(TALK, 2.6)), props_front=[COOLER],
         actors=[Actor('tiger', 'sit', at=TALK, look=(0.7, 0), brows=1.1, mood='alert', fur_spiky=0.8)])
 EP.shot('cliffhanger', lines=['co3'], pre=0.3, post=1.0, music='tension', **NOPUD,
-        cam=move((480, 1560, 1.4), (490, 1700, 2.6)), props_back=[BOWL],
-        actors=[Actor('whisker', 'sit', at=(330, 1790), look=(0.5, 0.6), eye=0.55, smile=0.3)],
+        cam=move((500, 1560, 1.4), (520, 1700, 2.2)), props_front=[BOWL],
+        actors=[W_CARD(look=(0.5, 0.6), eye=0.55, smile=0.3)],
         sfx=[(lambda: LT('co3') + EP.L['co3']['dur'] + 0.1, 'slide_down')])
 EP.shot('intro_slot', dur=rules.INTRO_DUR, music='none', **NOPUD, cam=fixed(*WIDE))
 
@@ -174,7 +176,7 @@ EP.shot('day2', lines=['t2', 'n7'], pre=0.3, gap=0.6, post=0.5, card='Day two', 
         actors=[Actor('megh', 'sit', at=PEEK, look=(-0.3, 0.6), eye=0.55, tilt=0.3),
                 Actor('tiger', 'sit', at=TALK, look=(0.8, -0.2), smile=0.8, tilt=lambda tl, d: 0.12 * math.sin(tl * 3))])
 EP.shot('day3', lines=['t2b', 'n8'], pre=0.3, gap=0.7, post=0.8, card='Day three', music='sad', **NOPUD,
-        cam=move((690, 1540, 1.8), (720, 1520, 2.1)), props_back=[('feather', 640, 1700, 1.2)], props_front=[COOLER],
+        cam=move((690, 1540, 1.8), (720, 1520, 2.1)), props_front=[COOLER, ('feather', 655, 1775, 1.2)],
         actors=[Actor('megh', 'sit', at=PEEK, to=HIDDEN, move=(2.0, 3.5), look=(0.2, 0.6), eye=0.5),
                 Actor('tiger', 'sit', at=TALK, look=(0.8, 0), smile=ease(1, 0, 2.5, 4))])
 EP.shot('tiger_aside2', lines=['tf2'], pre=0.3, post=0.8, **NOPUD,
@@ -190,22 +192,22 @@ EP.shot('listens', lines=['w1', 't4'], pre=0.4, gap=0.7, post=0.6, music='calm',
         cam=move(BY_W(1.9), BY_W(2.1)),
         actors=[W_CARD(look=(0.7, 0.1), eye=0.5, smile=0.3), Actor('tiger', 'sit', at=T_BY_W, look=(-0.6, 0.5), eye=0.8, head_dy=8)])
 EP.shot('hid_too', lines=['w2', 't5'], pre=0.3, gap=0.6, post=0.5, **NOPUD,
-        cam=move(frame_on((330, 1790), 'whisker', zoom=2.3), BY_W(2.0)),
+        cam=move(BY_W(1.7), BY_W(1.8)),
         actors=[W_CARD(look=(0.7, 0), eye=0.55, smile=0.4), Actor('tiger', 'sit', at=T_BY_W, look=(-0.8, 0), eye=1, brows=-0.3)])
 EP.shot('remember', lines=['w3', 't6', 'w4'], pre=0.3, gap=0.7, post=0.6, music='wise', **NOPUD,
-        cam=move(frame_on((330, 1790), 'whisker', zoom=2.3), frame_on((330, 1790), 'whisker', zoom=2.6)),
+        cam=move(frame_on(W_AT, 'whisker', zoom=2.2), frame_on(W_AT, 'whisker', zoom=2.45)),
         actors=[W_CARD(look=(0.6, -0.3), eye=0.5, smile=ease(0.2, 0.7, 8.0, 12.0)), Actor('tiger', 'sit', at=T_BY_W, look=(-0.8, 0))])
 
 # ================================================================== the bowl
 EP.shot('bowl', lines=['n9', 'w5', 't7'], pre=0.4, gap=0.6, post=0.4, **NOPUD,
-        cam=move((490, 1640, 1.9), (490, 1660, 2.1)), props_back=[('bowl', ease(360, 490, 0.5, 2.5), 1810, 0.85)],
+        cam=move((520, 1640, 1.9), (520, 1660, 2.1)), props_front=[('bowl', ease(400, 520, 0.5, 2.5), 1835, 0.85)],
         actors=[W_CARD(look=(0.5, 0.6), eye=0.55, smile=0.3), Actor('tiger', 'sit', at=T_BY_W, look=(-0.6, 0.7), brows=0.3)])
 EP.shot('space', lines=['w6', 't8'], pre=0.3, gap=0.8, post=0.6, **NOPUD,
-        cam=move((490, 1660, 2.1), (500, 1650, 1.9)), props_back=[BOWL],
+        cam=move((520, 1660, 2.1), (530, 1650, 1.9)), props_front=[BOWL],
         actors=[W_CARD(look=(0.6, 0.4), eye=0.5, smile=0.4),
                 Actor('tiger', 'sit', at=T_BY_W, look=(-0.6, 0.7), tilt=ease(0, 0.2, 3.0, 4.0), head_dy=6)])
 EP.shot('try', lines=['w7', 'n10'], pre=0.3, gap=0.7, post=0.7, **NOPUD,
-        cam=move((490, 1640, 1.9), (500, 1640, 1.75)), props_back=[BOWL],
+        cam=move((520, 1640, 1.9), (530, 1640, 1.75)), props_front=[BOWL],
         actors=[W_CARD(look=(0.7, 0), eye=0.5, smile=0.5),
                 Actor('tiger', 'sit', at=T_BY_W, look=(-0.8, 0.3), tilt=0.2, head_dy=8, smile=ease(0, 0.6, 5.0, 7.0))])
 
@@ -235,9 +237,8 @@ EP.shot('tiger_aside4', lines=['tf4'], pre=0.3, post=0.9, **NOPUD,
 # ================================================================== her name
 EP.shot('bruno', lines=['b1'], pre=0.3, post=0.3, music='tension', **NOPUD, cam=move((700, 1600, 1.5), (720, 1620, 1.55)),
         props_back=[COOLER],
-        actors=[Actor('tiger', 'curl', at=(520, 1700), eye=1, head_lift=0.5),
-                Actor('megh', 'curl', at=(800, 1640), eye=1, head_lift=0.5),
-                Actor('bruno', 'walk', at=(1200, 1860), to=(930, 1820), move=(0, 1.8), then=None, swagger=1, tail_up=0.9)])
+        actors=[Actor('tiger', 'curl', at=(520, 1700), eye=1, head_lift=0.5, look=(0.9, 0)),   # Bruno speaks from off screen
+                Actor('megh', 'curl', at=(800, 1640), eye=1, head_lift=0.5, look=(0.9, 0))], sfx=[(0.0, 'footsteps')])
 EP.shot('name', lines=['m1', 'n15'], pre=0.5, gap=0.8, post=0.8, music='reveal', **NOPUD,
         cam=move(frame_on((720, 1660), 'megh', zoom=2.4), frame_on((720, 1660), 'megh', zoom=2.9)),
         props_back=[COOLER],
@@ -247,7 +248,7 @@ EP.shot('runs_back', lines=['t10'], pre=0.2, post=0.3, music='playful', **NOPUD,
         actors=[Actor('whisker', 'curl', at=S['CARD'], eye=0.3, eye_open_r=0.6),
                 Actor('tiger', 'run', at=(900, 1700), to=(620, 1770), move=(0, 1.5), smile=1, look=(-0.8, 0))])
 EP.shot('why', lines=['w8'], pre=0.4, post=0.8, **NOPUD,
-        cam=move(frame_on(S['CARD'], 'whisker', 'curl', 2.8), frame_on(S['CARD'], 'whisker', 'curl', 3.2)),
+        cam=move(nudge(frame_on(S['CARD'], 'whisker', 'curl', 2.3), 70), nudge(frame_on(S['CARD'], 'whisker', 'curl', 2.5), 70)),
         actors=[Actor('whisker', 'curl', at=S['CARD'], eye=0.0, eye_open_r=0.0, smile=1, head_lift=0.1)])
 # The story ends here (EP.story_end_after = 'tf5'): Tiger and Megh side by side in the sun, the music swells for a few
 # seconds so the story-only ending (Message off) closes smoothly. The Reel copy keeps a short hold.
@@ -280,8 +281,8 @@ def LT(lid):
 
 
 # The 2:59 Reel copy for admin downloads leaves out some of the storybook beats.
-SITE_ONLY = ('hurry', 'tiger_aside2', 'wait', 'tiger_aside3', 'tiger_aside4')
-SITE_LINES = {'n3', 'n6'}
+SITE_ONLY = ('cold_gave', 'hurry', 'tiger_aside2', 'wait', 'tiger_aside3', 'tiger_aside4', 'why')
+SITE_LINES = {'n3', 'n6', 'n7', 'n9'}
 if REEL:
     EP.shots = [x for x in EP.shots if x.name not in SITE_ONLY]
     for x in EP.shots:
