@@ -61,6 +61,11 @@ copied from this one should keep both: filters at 44.1 kHz, and the audio check.
   reel_line='nr3r')` adds shots q1 (narrator reads it), q1_wait (10 s countdown, "Waiting for your answer...") and
   q1_show (the right choice turns green). `python3 make.py stories/<story>.py quiz` writes `out/<id>/quiz.json`; copy
   its `quiz` list into the episode in `num.json` so the website can take taps.
+- Sum-card pictures (`num/quiz.py` PICS, 2026-12-20, eps 6-10): besides peanuts, toffees, laddoos etc. there are
+  `('shape', n, 'triangle'|'square'|'rectangle'|'circle')` (add `.dots` to mark the corners), `samosa`, `ruler`
+  (arg = its label, e.g. '1m', '50 cm'), `foot`, `clock` (arg 'H:MM'), `flower` (arg colour 'r'/'y'/'p'), `diya`,
+  `tally` (arg 1-5 marks). Characters can `hold=` laddoo, samosa, ruler, clock, flower or diya, and the shop/lane
+  props include `clock` (kw hm='2:20'), `diya` and `flower` (kw col).
 - Reel copy (2:59): `NUM_REEL=1 python3 make.py stories/<story>.py reel 4` → `out/<id>-reel/`. Shots with
   `reel=False` are left out, `reel_lines=[...]` keeps only those lines; the build stops if it is still over 2:59.
 
