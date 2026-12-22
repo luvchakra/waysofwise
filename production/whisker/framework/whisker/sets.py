@@ -449,7 +449,7 @@ def mud_texture():
     return _mudtex
 
 
-def topdown(ctx, t, mud=1.0, faces=('tiger',), face_y=0, tiger_mouth=0.0, whisker_mouth=0.0, paw=None,
+def topdown(ctx, t, mud=1.0, faces=('tiger',), face_y=0, tiger_mouth=0.0, whisker_mouth=0.0, splash_at=(560, 900),
             splash=0.0, swirl=0.0, warm=0.0, tiger_eyes=1.0, crow_on=True):
     # stone around
     ctx.rectangle(-200, -200, 1500, 2400)
@@ -527,33 +527,9 @@ def topdown(ctx, t, mud=1.0, faces=('tiger',), face_y=0, tiger_mouth=0.0, whiske
         for k in range(3):
             f = min(1, splash * (1 + k * 0.4))
             setc(ctx, (1, 1, 1, 0.5 * (1 - f)))
-            ellipse(ctx, 560, 900, 60 + f * 500, 60 + f * 500)
+            ellipse(ctx, *splash_at, 60 + f * 500, 60 + f * 500)
             ctx.set_line_width(8)
             ctx.stroke()
-    # paw
-    if paw is not None:
-        px, py, sc = paw
-        ctx.save()
-        ctx.translate(px, py)
-        ctx.scale(sc, sc)
-        ctx.move_to(-60, -900)
-        ctx.line_to(-60, -40)
-        ctx.curve_to(-70, 60, 70, 60, 60, -40)
-        ctx.line_to(60, -900)
-        fill_stroke(ctx, TIGER['body'], 6, TIGER['line'])
-        setc(ctx, TIGER['stripe'])
-        for k in range(4):
-            ctx.rectangle(-60, -200 - k * 120, 120, 26)
-            ctx.fill()
-        ellipse(ctx, 0, 0, 56, 44)
-        fill_stroke(ctx, TIGER['white'], 5, TIGER['line'])
-        setc(ctx, '#e8a0a0')
-        ellipse(ctx, 0, 10, 20, 15)
-        ctx.fill()
-        for k in (-1, 0, 1):
-            ellipse(ctx, k * 24, -24, 9, 9)
-            ctx.fill()
-        ctx.restore()
     ctx.restore()
     ctx.append_path(path)
     setc(ctx, (0.12, 0.09, 0.08, 0.8))
@@ -566,33 +542,70 @@ def topdown(ctx, t, mud=1.0, faces=('tiger',), face_y=0, tiger_mouth=0.0, whiske
             a = rnd.uniform(0, 2 * math.pi)
             r = splash * rnd.uniform(200, 800)
             setc(ctx, '#6a4a2a', 0.9 * (1 - splash))
-            ellipse(ctx, 560 + math.cos(a) * r, 900 + math.sin(a) * r, 10 + 20 * splash, 10 + 20 * splash)
+            ellipse(ctx, splash_at[0] + math.cos(a) * r, splash_at[1] + math.sin(a) * r, 10 + 20 * splash, 10 + 20 * splash)
             ctx.fill()
 
 
-def paw_from_top(ctx, px, py, P=None):
-    """A cat's paw reaching down into a top-down shot."""
+def paw_from_top(ctx, px, py, P=None, ang=0.0):
+    """A cat's front leg reaching down into a top-down shot, seen from above: it narrows to the wrist, the stripes come in
+    from the sides, and the paw is the same white paw with two toe lines as in cat_sit (the pink pads are underneath, so
+    they never show from above). (px, py) = middle of the paw."""
     P = P or TIGER
+    sock = P['body'] if P.get('dark_legs') else P['white']
     ctx.save()
     ctx.translate(px, py)
-    ctx.move_to(-60, -900)
-    ctx.line_to(-60, -40)
-    ctx.curve_to(-70, 60, 70, 60, 60, -40)
-    ctx.line_to(60, -900)
-    fill_stroke(ctx, P['body'], 6, P['line'])
+    ctx.rotate(ang)
+
+    def leg():
+        ctx.move_to(-104, -1150)
+        ctx.curve_to(-100, -700, -66, -420, -60, -20)
+        ctx.line_to(60, -20)
+        ctx.curve_to(66, -420, 100, -700, 104, -1150)
+        ctx.close_path()
+    leg()
+    fill_stroke(ctx, P['body'], 7, P['line'])
+    ctx.save()
+    leg()
+    ctx.clip()
     if P.get('stripe'):
         setc(ctx, P['stripe'])
-        for k in range(4):
-            ctx.rectangle(-58, -200 - k * 120, 116, 26)
+        for k in range(6):
+            y, side = -290 - k * 125, 1 if k % 2 else -1
+            ctx.move_to(side * 125, y - 34)
+            ctx.curve_to(side * 60, y - 26, side * 20, y - 6, side * -8, y + 10)
+            ctx.curve_to(side * 20, y + 22, side * 70, y + 14, side * 125, y + 16)
+            ctx.close_path()
             ctx.fill()
-    ellipse(ctx, 0, 0, 56, 44)
-    fill_stroke(ctx, P['white'], 5, P['line'])
-    setc(ctx, '#e8a0a0')
-    ellipse(ctx, 0, 10, 20, 15)
+    # the white sock, with a furry edge
+    ctx.move_to(-130, 40)
+    ctx.line_to(-130, -150)
+    for k in range(6):
+        ctx.line_to(-75 + k * 30, -190 if k % 2 else -150)
+    ctx.line_to(130, -170)
+    ctx.line_to(130, 40)
+    ctx.close_path()
+    setc(ctx, sock)
     ctx.fill()
-    for k in (-1, 0, 1):
-        ellipse(ctx, k * 24, -24, 9, 9)
-        ctx.fill()
+    ctx.restore()
+    leg()
+    setc(ctx, P['line'])
+    ctx.set_line_width(7)
+    ctx.stroke()
+    ellipse(ctx, 0, 6, 86, 62)
+    fill_stroke(ctx, P['light'] if P.get('dark_legs') else P['white'], 7, P['line'])
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    for k in (-1, 1):
+        ctx.move_to(k * 27, 14)
+        ctx.line_to(k * 29, 56)
+    setc(ctx, P['line'])
+    ctx.set_line_width(6)
+    ctx.stroke()
+    # wrist hidden behind the paw: no line across the leg
+    ctx.save()
+    ctx.rectangle(-56, -70, 112, 60)
+    setc(ctx, sock)
+    ctx.fill()
+    ctx.restore()
     ctx.restore()
 
 
