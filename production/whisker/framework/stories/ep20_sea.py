@@ -1,4 +1,5 @@
-"""Episode 20: The Sea Lies Lowest (humility).
+"""Episode 20: Tiger's Tail Goes Up, Up, Up! (was: The Sea Lies Lowest) (humility). Remade 2026-12-22 like season 1: Tiger knows best and loses his friends,
+Whisker once told a duck how to swim, and Mithu gets to be the teacher. Voices: ElevenLabs (tts='eleven').
 Episode-specific sets and props live in this file: the old stepwell (drawn in simple 3D), the tailor's door,
 back-view and rear-view cats, and `catp` (any cat as a prop, so it can jump, fall over or change pose mid-shot).
 The two extra sets are hooked in by wrapping engine.draw_set here, so shared framework code is untouched."""
@@ -6,43 +7,50 @@ import math, random
 import cairo
 import whisker.engine as _eng
 from whisker.engine import *
+from whisker.remake import *
 from whisker.art import _tail
 
 S = SPOTS
 EP = Episode(
-    id='ep20', title='The Sea Lies Lowest',
-    nugget='Pride is a rooftop. Humility is the well.',
-    nugget_sub='The roof catches only its own rain. The well gathers it all. Be willing to learn from the smallest, and others will come to learn from you.',
-    source='Tao Te Ching, chapter 66', tod='morning', rain=False, seed=20)
+    id='ep20', title="Tiger's Tail Goes Up, Up, Up!",
+    nugget='Where do all the raindrops go? Down, down, down!',
+    source='Tao Te Ching, chapter 66', tod='morning', rain=False, seed=20, rules=True, tts='eleven')
 
 EP.lines([
-    ('n1', 'narrator', 'After Tiger stood up to Sheru the dog, something changed. Tiger began to walk with tail very high.'),
-    ('t1', 'tiger', "Mithu, you're jumping wrong. Bend your back legs more!"),
-    ('t2', 'tiger', "Megh, that's not how you get the milk. I figured that out ages ago."),
-    ('t3', 'tiger', "Bruno, you'd be less scared of dogs, if you just stayed calm. Like me."),
-    ('n2', 'narrator', 'By the end of the week, whenever Tiger came by, everyone found somewhere else to be.'),
-    ('t4', 'tiger', 'Nobody listens anymore. I know so much now, and nobody wants to learn it.'),
-    ('w1', 'whisker', 'Come with me tomorrow. Early.'),
-    ('n3', 'narrator', 'At dawn, Whisker led Tiger out of the alley.'),
-    ('n3b', 'narrator', 'To the old stepwell, at the edge of town. Stone stairs ran down, and down, to dark green water.'),
-    ('w2', 'whisker', 'Look at the rain channels.'),
-    ('n4', 'narrator', 'From every rooftop, every road, and every gutter, little channels sloped down toward the well.'),
-    ('t5', 'tiger', 'Why does it all come here?'),
-    ('w3', 'whisker', 'Because the stepwell is the lowest place. Water flows to whatever stays beneath it.'),
-    ('w4', 'whisker', 'The highest roof in town catches only the rain that lands on it.'),
-    ('w4b', 'whisker', 'The lowest well gathers it all.'),
-    ('t6', 'tiger', "I've been a roof. Haven't I."),
-    ('n5', 'narrator', 'On the walk home, they passed Mithu, trying the wall again. Tiger stopped.'),
-    ('t7', 'tiger', "Mithu, how do you get under the tailor's door? I never fit."),
-    ('m1', 'mithu', 'You want me, to show you?'),
-    ('t8', 'tiger', 'Yes. Please.'),
-    ('n6', 'narrator', 'So Mithu showed Tiger, very seriously, how to flatten your ears, and wriggle.'),
-    ('n6b', 'narrator', 'Tiger got stuck halfway.'),
-    ('n6c', 'narrator', 'Mithu laughed so hard, the kitten fell over. And Tiger laughed too, bent tail sticking out.'),
-    ('n7', 'narrator', 'That afternoon, Mithu came and sat by Tiger.'),
-    ('m2', 'mithu', 'Can you show me how you climbed the cinema? The real way?'),
-    ('n8', 'narrator', 'And Tiger did. Quietly. Only what was asked.'),
-    ('w5', 'whisker', 'Be the well, little one. Not the roof.'),
+    ('co1', 'narrator', '[playful] Do you know somebody who always, ALWAYS knows better? Well, this week, it was Tiger.'),
+    ('co2', 'tiger', "[bossy] Mithu, you're jumping all wrong! Megh, you're SITTING all wrong!"),
+    ('co3', 'narrator', '[softly] And then, one morning, Tiger came to tell everybody something new. [whispers] And there was nobody there.'),
+    ('n1', 'narrator', '[warmly] It began on the day that Tiger stood up to Sheru, the big dog. Everybody was so proud of him. And his tail went up, up, up. [playful] And it stayed up.'),
+    ('t1', 'tiger', "[proudly] Bruno! You'd never be scared of dogs, if you were just more like ME."),
+    ('n2', 'narrator', '[amused] And whenever Tiger came by, his friends all remembered that they had to be somewhere else.'),
+    ('t2', 'tiger', '[sad] Nobody wants to play with me, Whisker. [confused] And I know SO much now.'),
+    ('w1', 'whisker', '[gently] You do know a lot. [curious] What does Mithu know?'),
+    ('t3', 'tiger', "[puzzled] Mithu? [quietly] I don't know. I never asked."),
+    ('w2', 'whisker', '[warmly] Come with me tomorrow. I want to show you my favourite place.'),
+    ('n3', 'narrator', '[in wonder] And when the sun was only just awake, they came to the old stepwell. Its stairs went down, and down, and down. And at the very bottom, there was deep, green water.'),
+    ('t4', 'tiger', '[in awe] Where does it all come from?'),
+    ('w3', 'whisker', '[softly] Watch the little channels.'),
+    ('n4', 'narrator', '[softly] And there it came. It came from every roof, and every road, and every gutter. And it all ran down, and down, to the well.'),
+    ('t5', 'tiger', '[curious] But why does it all come here?'),
+    ('w4', 'whisker', "[softly] Because it's the lowest place. It doesn't shout. It just makes room."),
+    ('w5', 'whisker', '[thoughtful] I used to know better than everybody, too. [amused] Once, I told a duck how to swim.'),
+    ('t6', 'tiger', '[laughs] You told a DUCK?'),
+    ('w6', 'whisker', '[chuckles] She pushed me in.'),
+    ('t7', 'tiger', "[quietly] I've been telling everybody how to swim. Haven't I?"),
+    ('w7', 'whisker', '[kindly] Only a little bit.'),
+    ('n5', 'narrator', '[softly] And on the way home, there was Mithu. And Tiger sat down, right beside her.'),
+    ('t8', 'tiger', "[shyly] Mithu? How do you get under the tailor's door? I can never do it."),
+    ('m1', 'mithu', '[amazed] You want ME to show YOU?'),
+    ('t9', 'tiger', '[softly] Yes, please.'),
+    ('n6', 'narrator', '[playful] So Mithu showed him. You make your ears flat. And then you wriggle, and wriggle, and wriggle!'),
+    ('n7', 'narrator', '[playful] And Tiger wriggled, and he wriggled... [laughs] and he got stuck!'),
+    ('n8', 'narrator', '[laughs] Mithu laughed so much that she fell over. And Tiger laughed too, with his bottom sticking out.'),
+    ('m2', 'mithu', "[curious] Tiger? Will you show me how you climb so high? You're really good at it."),
+    ('t10', 'tiger', '[happily] Only if you show me the wriggle again.'),
+    ('t11', 'tiger', "[curious] Is there somebody smaller than you? [softly] What do they know, that you don't?"),
+    ('w8', 'whisker', '[warmly] You could ask them. I ask Tiger things all the time.'),
+    ('t12', 'tiger', "[sleepy] Whisker? I learned something today. [yawns] I'm too big for that door."),
+    ('w9', 'whisker', "[warmly] You don't have to be the tallest, little one. [softly] Just leave some room for everybody else."),
 ])
 
 
@@ -875,82 +883,56 @@ def cat(char, pose, x, y, sc, **k):
     return ('catp', x, y, sc, dict(char=char, pose=pose, **k))
 
 
-# 1 title: a bright morning in the alley, Tiger strutting past
-EP.shot('title', dur=6.0, cam=move((540, 820, 1.02), (540, 1040, 1.02)), music='intro', **DRY, rays=0.3,
-        actors=[Actor('whisker', 'curl', at=S['CARD']),
-                Actor('tiger', 'walk', at=(-120, 1560), to=(1250, 1560), move=(0.8, 6.6), then=None, swagger=1, tail_up=1.25)])
+W_AT, T_AT = (395, 1890), (630, 1895)
+Wh = lambda **k: Actor('whisker', 'sit', at=W_AT, tail_side=-1, **k)
+Ti = lambda **k: Actor('tiger', 'sit', at=T_AT, **k)
+TWO = lambda z0=1.8, z1=1.95: move((510, 1750, z0), (510, 1745, z1))
+CW = lambda k0=1.7, k1=2.0: close('whisker', W_AT, k0, k1)
+CT = lambda k0=1.8, k1=2.2: close('tiger', T_AT, k0, k1)
+BOSS = dict(brows=0.4, smile=0.9, eye=0.85)
 
-# 2 tail held very high
-EP.shot('proud', lines=['n1'], pre=0.4, post=0.2, music='playful', **DRY, rays=0.3, sfx=[(0.6, 'footsteps'), (3.6, 'footsteps'), (6.6, 'footsteps')],
-        cam=FnCam(lambda tl, d: (lerp(330, 760, smooth(tl / d)), 1500, 1.5)),
-        actors=[Actor('megh', 'sit', at=(860, 1470), look=lambda tl, d: (lerp(-0.9, 0.6, smooth(tl / d)), 0.2), eye=0.7, brows=-0.3),
-                Actor('mithu', 'sit', at=(250, 1500), look=lambda tl, d: (lerp(-0.3, 0.9, smooth(tl / d)), 0.1), mood='alert'),
-                Actor('tiger', 'walk', at=(60, 1690), to=(1010, 1690), then=None, swagger=1, tail_up=1.3, eye=0.45)])
+# ---- cold open: he knows best
+EP.shot('cold1', lines=['co1'], pre=0.5, post=0.3, music='playful', **DRY, rays=0.3, sfx=[(0.6, 'footsteps'), (3.6, 'footsteps')],
+        cam=FnCam(lambda tl, d: (lerp(400, 560, smooth(tl / d)), 1560, lerp(1.45, 1.7, smooth(tl / d)))),
+        actors=[Actor('tiger', 'walk', at=(150, 1690), to=(560, 1690), move=(0.2, 6.0), then='sit', swagger=1, tail_up=1.3, look=EYES, **BOSS)])
+EP.shot('cold2', lines=['co2'], pre=0.3, post=0.4, fade=True, **DRY, rays=0.3, cam=move((575, 1480, 1.5), (575, 1480, 1.6)), sfx=[(1.0, 'thud'), (3.6, 'thud')],
+        props_back=[P('mjump', 445, 1590, 0.72, off=1.4)],
+        actors=[Actor('tiger', 'sit', at=(600, 1650), look=lambda tl, d: (-0.8, -0.2) if tl < 3.0 else (0.8, 0), tilt=lambda tl, d: 0.06 * math.sin(tl * 2.6), **BOSS),
+                Actor('megh', 'sit', at=(770, 1600), look=(-0.8, 0.1), eye=0.95, brows=ease(-0.3, -0.8, 3, 4), smile=ease(0.3, -0.6, 3, 4))])
+EP.shot('cliffhanger', lines=['co3'], pre=0.3, post=1.2, fade=True, music='sad', **DRY, cam=move((540, 1500, 1.7), (540, 1290, 1.2), 2.5, 8), sfx=[(0.2, 'footsteps')],
+        actors=[Actor('tiger', 'walk', at=(330, 1690), to=(540, 1690), move=(0, 2.2), then='sit', swagger=1, tail_up=1.2,
+                      look=lambda tl, d: (0.8 * math.sin((tl - 2.4) * 1.1), -0.1), brows=ease(0.2, -0.8, 3.5, 5), smile=ease(0.9, -0.9, 3.5, 5.5), eye=1)])
+intro_slot(EP, **DRY)
+EP.shot('title', dur=4.2, cam=move((540, 760, 1.02), (540, 960, 1.02)), music='intro', **DRY, rays=0.3)
 
-# 3 "Mithu, you're jumping wrong"
-EP.shot('boss1', lines=['t1'], pre=0.5, post=0.5, **DRY, cam=move((420, 1400, 1.75), (400, 1380, 1.9)),
-        sfx=[(1.3, 'thud'), (4.0, 'thud')],
-        props_back=[P('mjump', 330, 1560, 0.72, off=1.4)],
-        actors=[Actor('tiger', 'sit', at=(610, 1640), look=(-0.8, -0.5), brows=0.6, smile=0.4, eye=0.75,
-                      paw_raise=lambda tl, d: 0.5 + 0.4 * math.sin(tl * 3.2), tilt=lambda tl, d: 0.06 * math.sin(tl * 2.6))])
+# ---- just like me
+EP.shot('proud', lines=['n1'], pre=0.4, post=0.3, fade=True, music='playful', **DRY, rays=0.3, sfx=[(2.0, 'footsteps'), (6.0, 'footsteps')],
+        cam=FnCam(lambda tl, d: (lerp(420, 640, smooth(tl / d)), 1510, 1.5)),
+        actors=[Actor('megh', 'sit', at=(760, 1500), look=lambda tl, d: (lerp(-0.9, 0.2, smooth(tl / d)), 0.2), brows=-0.3, smile=0.4),
+                Actor('mithu', 'sit', at=(330, 1510), look=lambda tl, d: (lerp(-0.3, 0.9, smooth(tl / d)), 0.1), smile=0.8),
+                Actor('tiger', 'walk', at=(180, 1700), to=(690, 1700), then=None, swagger=1, tail_up=1.3, eye=0.8)])
+EP.shot('like_me', lines=['t1'], pre=0.4, post=0.9, **DRY, cam=move((560, 1530, 1.65), (560, 1530, 1.75)),
+        actors=[Actor('bruno', 'sit', at=(730, 1700), scale=0.85, look=ease_look((-0.7, 0.2), (0.7, -0.3), 4.6, 5.4), eye=0.8, brows=-0.4, smile=-0.5),
+                Actor('tiger', 'sit', at=(455, 1710), look=(0.8, -0.2), head_dy=-6, **BOSS)])
+EP.shot('elsewhere', lines=['n2'], pre=0.4, post=0.8, fade=True, **DRY, cam=move((540, 1400, 1.3), (540, 1500, 1.5)), sfx=[(0.3, 'footsteps'), (2.4, 'footsteps')],
+        actors=[Actor('megh', 'walk', at=(770, 1470), to=(1250, 1400), move=(1.6, 4.4), then=None, tail_up=0.4),
+                Actor('mithu', 'walk', at=(330, 1500), to=(-140, 1470), move=(2.2, 4.8), then=None, tail_up=0.4),
+                Actor('tiger', 'walk', at=(330, 1700), to=(540, 1700), move=(0, 1.8), then='sit', swagger=1, tail_up=1.2,
+                      look=lambda tl, d: (0.8 * math.sin((tl - 1.8) * 1.2), -0.2), brows=ease(0.2, -0.8, 4, 5.5), smile=ease(0.8, -0.8, 4, 5.5), eye=1.0)])
+EVE = dict(tod='sunset', **DRY)
+EP.shot('nobody', lines=['t2'], pre=0.5, post=0.4, fade=True, music='sad', **EVE, cam=CT(1.8, 2.1), actors=[Ti(look=ease_look((0, 0.8), (-0.6, 0), 1.5, 2.3), eye=0.95, **SAD)])
+EP.shot('never_asked', lines=['w1', 't3'], pre=0.3, gap=0.5, post=0.6, music='calm', **EVE, cam=TWO(1.85, 1.95),
+        actors=[Wh(look=TO_R, eye=0.85, brows=-0.4, smile=0.7, tilt=0.06), Ti(look=lambda tl, d: (-0.7, 0) if tl < 5.4 else (0.3, 0.7), eye=1, brows=-0.6, smile=-0.4)])
+EP.shot('come_with_me', lines=['w2'], pre=0.3, post=0.6, **EVE, cam=CW(), actors=[Wh(look=TO_R, eye=0.8, brows=-0.3, smile=1, tilt=0.06)])
 
-# 4 "Megh, that's not how you get the milkman's spill"
-EP.shot('boss2', lines=['t2'], pre=0.4, post=0.3, **DRY, cam=move((690, 1300, 1.9), (700, 1290, 2.05)),
-        props_back=[P('milk', 800, 1452, 0.8)],
-        actors=[Actor('megh', 'sit', at=(905, 1440), look=lambda tl, d: (-0.2, 0.9) if tl < 1.4 else (-0.9, 0.1),
-                      eye=ease(1.0, 0.5, 1.4, 2.2), brows=ease(0, -0.7, 1.4, 2.2)),
-                Actor('tiger', 'sit', at=(560, 1470), look=(0.8, 0.1), brows=0.6, smile=0.5, eye=0.7,
-                      paw_raise=lambda tl, d: 0.4 + 0.4 * math.sin(tl * 2.8), head_dy=-4)])
-
-# 5 "Bruno... just stay calm, like me"  (Bruno yawns and turns away)
-BX = lambda tl, d: lerp(760, 1260, smooth((tl - 4.4) / 2.4))
-EP.shot('boss3', lines=['t3'], pre=0.4, post=0.9, **DRY, cam=move((600, 1500, 1.7), (620, 1500, 1.8)),
-        sfx=[(4.5, 'footsteps')],
-        props_back=[cat('bruno', 'sit', 760, 1690, 0.9, look=(-0.6, 0.2), eye=lambda tl, d: 0.6 if tl < 2.2 else 0.12,
-                        mouth=lambda tl, d: math.sin(min(max((tl - 2.2) / 2.0, 0), 1) * math.pi) ** 0.6,
-                        show=lambda tl, d: 1 if tl < 4.4 else 0),
-                    cat('bruno', 'walk', BX, 1690, 0.9, face=1, eye=0.5, tail_up=0.5, show=lambda tl, d: 1 if tl >= 4.4 else 0)],
-        actors=[Actor('tiger', 'sit', at=(440, 1700), look=(0.8, -0.3), brows=0.5, smile=0.7, eye=lambda tl, d: 0.55 if tl < 4.9 else 1.0,
-                      head_dy=-6, paw_raise=ease(0, 0.6, 2.6, 3.4))])
-
-# 6 everyone finds somewhere else to be
-EP.shot('empty', lines=['n2'], pre=0.5, post=0.5, music='sad', fade=True, **DRY, cam=move((540, 1330, 1.2), (540, 1450, 1.5)),
-        sfx=[(0.3, 'footsteps'), (2.4, 'footsteps')],
-        actors=[Actor('megh', 'walk', at=(820, 1440), to=(1250, 1400), move=(1.6, 4.4), then=None, tail_up=0.4),
-                Actor('mithu', 'walk', at=(330, 1470), to=(-140, 1440), move=(2.2, 4.8), then=None, tail_up=0.4),
-                Actor('bruno', 'walk', at=(600, 1250), to=(540, 1040), move=(1.0, 5.5), then=None, tail_up=0.4),
-                Actor('tiger', 'walk', at=(-90, 1700), to=(540, 1700), move=(0, 3.6), then='sit', swagger=1, tail_up=1.2,
-                      look=lambda tl, d: (0.8 * math.sin((tl - 3.6) * 1.2), -0.2), brows=-0.6, eye=1.0)])
-
-# 7 "nobody listens anymore"
-T_BY = (640, 1810)
-EP.shot('complain', lines=['t4', 'w1'], pre=0.4, gap=0.7, post=0.6, music='calm', **DRY, tod='sunset', fade=True,
-        cam=move((500, 1640, 1.7), (480, 1650, 1.95)),
-        actors=[Actor('whisker', 'curl', at=S['CARD'], eye=0.0, smile=0.3),
-                Actor('tiger', 'sit', at=T_BY, look=(-0.8, 0.3), brows=-0.6, eye=0.9, tail=0.5,
-                      tilt=lambda tl, d: 0.04 * math.sin(tl * 1.8))])
-
-# 8 dawn: out of the alley
-EP.shot('dawnwalk', lines=['n3'], pre=0.9, post=0.9, card='Dawn', fade=True, music='calm', tint=DAWN_TINT, **DRY, rays=0.5,
-        cam=move((540, 1380, 1.25), (600, 1420, 1.4)), sfx=[(0.8, 'bell'), (1.6, 'footsteps'), (3.6, 'footsteps')],
-        actors=[Actor('whisker', 'walk', at=(330, 1700), to=(1300, 1620), move=(0.3, 5.2), then=None, tail_up=0.8),
-                Actor('tiger', 'walk', at=(60, 1740), to=(1080, 1650), move=(0.7, 5.9), then=None, tail_up=0.7)])
-
-# ---- stepwell staging
-W_SW, T_SW, CS = (385, 1300), (585, 1312), 0.5
-BACKS = [cat('whisker', 'back', W_SW[0], W_SW[1], CS), cat('tiger', 'back', T_SW[0], T_SW[1], CS)]
+# ---- the stepwell
+W_SW, T_SW, CS = (395, 1300), (520, 1306), 0.5
+BACKS = [cat('whisker', 'back', W_SW[0], W_SW[1], CS), cat('tiger', 'back', 575, 1312, CS)]
 POOL = P3(0, 0, WATER_Z)
-SW_TWO = (W_SW[0] + 85, W_SW[1] - 105, 2.5)
-
-
-def sw_w(**k):
-    k.setdefault('look', (0.7, 0.2))
-    return Actor('whisker', 'sit', at=W_SW, scale=CS, **k)
-
-
-def sw_t(**k):
-    k.setdefault('look', (-0.7, -0.2))
-    return Actor('tiger', 'sit', at=T_SW, scale=CS, **k)
+SW_CAM = lambda z0, z1: move((468, 1210, z0), (468, 1206, z1))
+WELL = dict(set='stepwell', tint=DAWN_TINT)
+sw_w = lambda **k: Actor('whisker', 'sit', at=W_SW, scale=CS, tail_side=-1, **k)
+sw_t = lambda **k: Actor('tiger', 'sit', at=T_SW, scale=CS, **k)
 
 
 def keycam(keys):
@@ -964,112 +946,62 @@ def keycam(keys):
     return FnCam(f)
 
 
-# 9 the old stepwell: tilt down from the dawn sky to the green pool
-EP.shot('reveal', lines=['n3b'], pre=0.7, post=0.8, set='stepwell', tint=DAWN_TINT, music='reveal', fade=True,
-        cam=keycam([(0, (540, -420, 1.0)), (0.12, (540, -420, 1.0)), (0.62, (540, 960, 1.0)), (1.0, (540, 930, 1.32))]),
-        flow=0.15, props_back=BACKS, sfx=[(4.0, 'drips')])
+EP.shot('stepwell', lines=['n3'], pre=0.7, post=0.8, fade=True, card='Very early', music='reveal', **WELL, flow=0.15, props_back=BACKS, sfx=[(4.0, 'drips')],
+        cam=keycam([(0, (540, -420, 1.0)), (0.12, (540, -420, 1.0)), (0.62, (540, 960, 1.0)), (1.0, (540, 930, 1.32))]))
+EP.shot('where_from', lines=['t4', 'w3'], pre=0.4, gap=0.5, post=0.5, music='wise', **WELL, flow=0.15, cam=SW_CAM(2.7, 2.9),
+        actors=[sw_w(eye=0.85, look=ease_look((0.7, 0.2), (0.2, -0.8), 3.2, 4), smile=0.7), sw_t(look=ease_look((0.1, -0.9), (-0.7, 0), 1, 1.8), eye=1, brows=-0.5, smile=0.3)])
+EP.shot('channels', lines=['n4'], pre=0.5, post=0.8, **WELL, props_back=BACKS, sfx=[(1.0, 'drips'), (4.5, 'drips')], flow=ease(0.1, 1.0, 0.5, 5.0),
+        cam=keycam([(0, (520, HORIZON - 60, 1.9)), (0.14, (520, HORIZON - 60, 1.9)), (0.5, (540, 380, 1.7)), (0.78, (540, 800, 1.5)), (1.0, (POOL[0], POOL[1] - 60, 1.9))]))
+EP.shot('makes_room', lines=['t5', 'w4'], pre=0.4, gap=0.6, post=0.6, **WELL, flow=1.0, cam=SW_CAM(2.75, 2.95),
+        actors=[sw_w(eye=0.85, brows=-0.3, smile=0.7, look=(0.7, 0.1), tilt=0.06), sw_t(look=ease_look((0.1, -0.9), (-0.7, 0), 0.8, 1.6), eye=1, brows=-0.5, smile=0.1)])
+EP.shot('duck', lines=['w5', 't6', 'w6'], pre=0.4, gap=0.4, post=0.7, music='playful', **WELL, flow=0.8, cam=SW_CAM(2.8, 3.0), sfx=[(12.2, 'splash')],
+        actors=[sw_w(eye=0.8, brows=-0.2, smile=ease(0.3, 1.2, 4, 6), look=ease_look((0.1, -0.5), (0.7, 0.1), 3, 4)),
+                sw_t(look=(-0.7, 0), eye=1, brows=-0.3, smile=ease(0.2, 1.3, 6, 7.5), tilt=lambda tl, d: 0.06 * math.sin(tl * 9) if tl > 8 else 0)])
+EP.shot('little_bit', lines=['t7', 'w7'], pre=0.5, gap=0.6, post=0.9, music='calm', **WELL, flow=0.8, cam=SW_CAM(2.8, 3.0),
+        actors=[sw_w(eye=0.8, brows=-0.4, smile=0.9, look=(0.7, 0.1), tilt=0.07), sw_t(look=ease_look((0, 0.9), (-0.7, 0), 2.8, 3.6), eye=0.95, brows=-0.8, smile=ease(-0.8, 0.5, 5, 6.5), head_dy=4)])
 
-# 10 "look at the rain channels"
-EP.shot('look', lines=['w2'], pre=0.6, post=0.6, set='stepwell', tint=DAWN_TINT, music='wise', cam=move(SW_TWO, (SW_TWO[0], SW_TWO[1] - 6, 2.75)),
-        flow=0.15, actors=[sw_w(eye=0.6, look=lambda tl, d: (0.7, 0.2) if tl < 2.2 else (0.2, -0.8), smile=0.4),
-                           sw_t(look=lambda tl, d: (-0.7, -0.2) if tl < 2.6 else (0.1, -0.9), brows=-0.3)])
-
-# 11 every rooftop, every road, every gutter
-EP.shot('channels', lines=['n4'], pre=0.5, post=0.8, set='stepwell', tint=DAWN_TINT, sfx=[(1.0, 'drips'), (4.5, 'drips')],
-        cam=keycam([(0, (520, HORIZON - 60, 1.9)), (0.14, (520, HORIZON - 60, 1.9)), (0.5, (540, 380, 1.7)),
-                    (0.78, (540, 800, 1.5)), (1.0, (POOL[0], POOL[1] - 60, 1.9))]),
-        flow=ease(0.1, 1.0, 0.5, 5.0), props_back=BACKS)
-
-# 12 "why does it all come here?"
-EP.shot('why', lines=['t5', 'w3'], pre=0.4, gap=0.6, post=0.3, set='stepwell', tint=DAWN_TINT,
-        cam=move((SW_TWO[0], SW_TWO[1] - 6, 2.6), (SW_TWO[0] - 30, SW_TWO[1] - 10, 2.9)), flow=1.0,
-        actors=[sw_w(eye=0.6, smile=0.4), sw_t(look=lambda tl, d: (0.1, -0.9) if tl < 0.9 else (-0.7, -0.2), brows=-0.2,
-                                               tilt=lambda tl, d: 0.1 * smooth((tl - 0.9) / 0.6))])
-
-# 13 the highest roof catches only its own rain
-ROOF = (TALL_X + TALL_W / 2, HORIZON - TALL_H - 40, 2.3)
-EP.shot('roof', lines=['w4'], pre=0.5, post=0.6, set='stepwell', tint=DAWN_TINT, music='sad',
-        cam=move((ROOF[0], ROOF[1] + 110, 1.9), ROOF), flow=0.0, roofrain=ease(0, 1, 0.3, 1.6), sfx=[(0.8, 'drips'), (3.0, 'drips')])
-
-# 14 the lowest well gathers it all
-EP.shot('well', lines=['w4b'], pre=0.6, post=1.0, set='stepwell', tint=DAWN_TINT, music='reveal',
-        cam=keycam([(0, (540, 560, 1.25)), (1.0, (POOL[0], POOL[1] - 90, 1.75))]), flow=1.0, props_back=BACKS,
-        sfx=[(0.4, 'drips'), (2.4, 'splash')])
-
-# 15 a long quiet look at the green water
-EP.shot('quiet', dur=3.0, set='stepwell', tint=DAWN_TINT, music='calm', cam=move((500, 1160, 1.55), (490, 1190, 1.95)), flow=0.8,
-        props_back=BACKS, sfx=[(1.0, 'drips')])
-
-# 16 "I've been a roof. Haven't I."
-EP.shot('aroof', lines=['t6'], pre=0.7, post=1.5, set='stepwell', tint=DAWN_TINT, music='wise',
-        cam=move((T_SW[0] - 40, T_SW[1] - 100, 3.0), (T_SW[0] - 95, T_SW[1] - 105, 2.5)), flow=0.8,
-        actors=[sw_w(eye=ease(0.5, 0.3, 3.2, 4.0), smile=ease(0.2, 1.0, 3.0, 3.9), look=(0.7, 0.2),
-                     tilt=lambda tl, d: 0.05 * math.sin(tl * 9) * (1 if 3.1 < tl < 4.0 else 0)),
-                sw_t(look=lambda tl, d: (0.1, 0.9) if tl < 3.0 else (-0.7, -0.2), brows=-0.7, eye=0.85, head_dy=6)])
-
-# 17 on the walk home: Mithu at the wall again
-EP.shot('home', lines=['n5'], pre=0.5, post=0.6, fade=True, music='calm', **DRY, rays=0.35, sfx=[(0.4, 'footsteps'), (2.9, 'thud'), (5.6, 'thud')],
-        cam=move((560, 1420, 1.35), (470, 1420, 1.7)),
-        props_back=[P('mjump', 395, 1575, 0.72, off=0.2)],
-        actors=[Actor('whisker', 'walk', at=(1240, 1790), to=(380, 1790), move=(0, 5.6), then='sit', tail_up=0.8, look=(-0.3, -0.5), eye=0.6, smile=0.5),
-                Actor('tiger', 'walk', at=(1420, 1660), to=(625, 1650), move=(0, 4.8), then='sit', tail_up=0.7,
-                      look=(-0.8, -0.4), brows=-0.3, eye=1.0)])
-
-# 18 "how do you get under the tailor's door?"
-EP.shot('ask', lines=['t7', 'm1', 't8'], pre=0.5, gap=0.6, post=0.6, music='wise', **DRY, rays=0.35,
-        cam=move((500, 1480, 2.2), (495, 1475, 2.45)),
-        actors=[Actor('mithu', 'sit', at=(395, 1575), scale=0.72, look=(0.8, -0.4), mood='alert', brows=ease(0, -0.5, 4.6, 5.2),
-                      eye=ease(1.0, 1.25, 4.6, 5.2), tilt=ease(0, -0.14, 4.6, 5.4), smile=ease(0, 0.9, 8.0, 9.0)),
-                Actor('tiger', 'sit', at=(625, 1650), look=(-0.8, -0.3), brows=-0.8, smile=0.5, eye=0.95, head_dy=5)])
-
-# 19 Mithu shows how: flatten your ears, turn your shoulders, wriggle
-MK = lambda tl: smooth((tl - 2.8) / 3.0)
-EP.shot('demo', lines=['n6'], pre=0.6, post=0.6, set='door', tod='morning', tint=GOLD_TINT, music='playful', fade=True,
-        cam=move((540, 1300, 1.25), (540, 1420, 1.75)),
-        props_back=[cat('mithu', 'rear', lambda tl, d: 470 + math.sin(tl * 11) * 9 * MK(tl) * (1 - MK(tl)) * 4, lambda tl, d: lerp(1640, SILL + 2, smooth((tl - 0.6) / 2.4)) - 14 * MK(tl),
-                        lambda tl, d: lerp(0.95, 0.8, smooth((tl - 0.6) / 2.4)) * (1 - 0.72 * MK(tl)), wiggle=lambda tl, d: 1.0 if tl > 2.6 else 0.2,
+# ---- please show me
+M_T, T_T = (390, 1700), (600, 1705)
+EP.shot('home', lines=['n5'], pre=0.5, post=0.6, fade=True, **DRY, rays=0.35, sfx=[(0.4, 'footsteps')], cam=move((540, 1500, 1.4), (510, 1580, 1.7)),
+        actors=[Actor('mithu', 'sit', at=M_T, look=lambda tl, d: (0.8, 0), eye=1, brows=ease(-0.2, -0.6, 3, 4), smile=0.2),
+                Actor('tiger', 'walk', at=(1250, 1715), to=T_T, move=(0.4, 4.6), then='sit', tail_up=0.4, look=(-0.8, 0), brows=-0.6, eye=1.0, smile=0.4)])
+EP.shot('ask', lines=['t8', 'm1', 't9'], pre=0.4, gap=0.5, post=0.8, music='wise', **DRY, rays=0.35, cam=move((500, 1590, 1.85), (500, 1590, 2.0)),
+        actors=[Actor('mithu', 'sit', at=M_T, look=(0.8, -0.1), brows=ease(0, -0.6, 5.2, 6), eye=1, tilt=ease(0, -0.12, 5.2, 6), smile=ease(0.2, 1.2, 7.5, 9)),
+                Actor('tiger', 'sit', at=T_T, look=(-0.8, 0.1), brows=-0.8, smile=0.5, eye=0.95, head_dy=5)])
+MK = lambda tl: smooth((tl - 4.0) / 4.0)
+DOOR = dict(set='door', tod='morning', tint=GOLD_TINT)
+EP.shot('demo', lines=['n6'], pre=0.6, post=0.5, fade=True, music='playful', **DOOR, cam=move((540, 1330, 1.3), (540, 1450, 1.6)),
+        props_back=[cat('mithu', 'rear', lambda tl, d: 440 + math.sin(tl * 11) * 9 * MK(tl) * (1 - MK(tl)) * 4, lambda tl, d: lerp(1640, SILL + 2, smooth((tl - 0.6) / 2.4)) - 14 * MK(tl),
+                        lambda tl, d: lerp(0.95, 0.8, smooth((tl - 0.6) / 2.4)) * (1 - 0.72 * MK(tl)), wiggle=lambda tl, d: 1.0 if tl > 3.4 else 0.2,
                         paddle=lambda tl, d: 1.0 if tl > 0.6 else 0, show=lambda tl, d: 1 if MK(tl) < 0.985 else 0)],
-        actors=[Actor('tiger', 'sit', at=(770, 1760), scale=0.8, look=(-0.8, 0.3), brows=-0.3, eye=1.0,
-                      tilt=lambda tl, d: 0.14 * smooth((tl - 2.5) / 1.0), smile=0.3)])
-
-# 20 Tiger gets stuck halfway
+        actors=[Actor('tiger', 'sit', at=(690, 1750), scale=0.8, look=(-0.8, 0.1), brows=-0.4, eye=1.0, tilt=lambda tl, d: 0.12 * smooth((tl - 2.5) / 1.0), smile=0.5)])
 TY = lambda tl, d: lerp(1700, SILL + 6, smooth(tl / 1.3))
 TSC = 1.02
-EP.shot('stuck', lines=['n6b'], pre=1.4, post=1.0, set='door', tod='morning', tint=GOLD_TINT,
-        cam=move((540, 1420, 1.75), (540, 1440, 2.0), shake=0.0), sfx=[(1.35, 'thud'), (2.3, 'meow')],
+EP.shot('stuck', lines=['n7'], pre=1.2, post=0.9, fade=True, **DOOR, cam=move((540, 1420, 1.7), (540, 1440, 1.95)), sfx=[(1.35, 'thud'), (4.6, 'wahwah')],
         props_back=[cat('tiger', 'rear', 540, TY, TSC, tail_on=False, wiggle=lambda tl, d: 1.0 if tl > 1.3 else 0.15, paddle=1.0)],
         props_front=[cat('tiger', 'rear', 540, TY, TSC, body_on=False, bent=True, wiggle=lambda tl, d: 1.0 if tl > 1.3 else 0.15)])
-
-# 21 Mithu laughs so hard the kitten falls over
 FALL = lambda tl, d: 1.45 * smooth((tl - 2.8) / 0.7)
-EP.shot('laugh', lines=['n6c'], pre=0.4, post=0.6, set='door', tod='morning', tint=GOLD_TINT, sfx=[(0.5, 'meow'), (3.4, 'thud'), (5.2, 'meow')],
-        cam=move((470, 1450, 1.7), (450, 1470, 1.9)),
+EP.shot('laugh', lines=['n8'], pre=0.4, post=0.8, **DOOR, sfx=[(3.4, 'thud')], cam=move((480, 1460, 1.55), (480, 1470, 1.65)),
         props_back=[cat('tiger', 'rear', 540, SILL + 6, TSC, tail_on=False, wiggle=lambda tl, d: 0.5 + 0.5 * math.sin(tl * 3), paddle=0.5)],
         props_front=[cat('tiger', 'rear', 540, SILL + 6, TSC, body_on=False, bent=True, wiggle=lambda tl, d: 0.5 + 0.5 * math.sin(tl * 3)),
-                     cat('mithu', 'sit', 215, lambda tl, d: 1730 - abs(math.sin(tl * 9)) * 10 * (1 if tl < 2.8 else 0), 0.95,
-                         rot=lambda tl, d: FALL(tl, d), look=(0.8, -0.2), eye=0.12, blink=False, smile=1.0,
-                         mouth=lambda tl, d: 0.45 + 0.4 * abs(math.sin(tl * 9)), paw_raise=0.5)])
+                     cat('mithu', 'sit', 265, lambda tl, d: 1740 - abs(math.sin(tl * 9)) * 10 * (1 if tl < 2.8 else 0), 0.95, rot=FALL, look=(0.8, -0.2), eye=0.12,
+                         blink=False, smile=1.0, mouth=lambda tl, d: 0.45 + 0.4 * abs(math.sin(tl * 9)))])
+EP.shot('climb_so_high', lines=['m2', 't10'], pre=0.6, gap=0.5, post=0.8, fade=True, card='That evening', music='home', **EVE, rays=0.4, cam=move((500, 1590, 1.8), (500, 1590, 1.95)),
+        actors=[Actor('mithu', 'sit', at=M_T, look=(0.8, -0.1), eye=1, brows=-0.4, smile=1), Actor('tiger', 'sit', at=T_T, look=(-0.8, 0.1), eye=0.95, brows=-0.4, smile=1.2, tilt=ease(0, -0.08, 5, 6))])
 
-# 22 that afternoon, Mithu comes and sits by Tiger
-EP.shot('afternoon', lines=['n7', 'm2'], pre=0.6, gap=0.8, post=0.5, card='That afternoon', tod='sunset', fade=True, music='calm', **DRY, rays=0.45,
-        cam=move((600, 1560, 1.5), (560, 1570, 1.9)), sfx=[(0.6, 'footsteps')],
-        actors=[Actor('whisker', 'curl', at=S['CARD'], eye=0.0, smile=0.5),
-                Actor('mithu', 'walk', at=(-80, 1730), to=(505, 1730), move=(0.3, 3.4), then='sit', scale=0.75, tail_up=1.0,
-                      look=(0.8, -0.5), mood='alert', smile=0.6),
-                Actor('tiger', 'sit', at=(700, 1740), look=lambda tl, d: (0.2, 0.1) if tl < 2.6 else (-0.8, 0.2), eye=0.9, smile=ease(0.1, 0.8, 3.0, 4.0))])
+# ---- what do they know?
+EP.shot('tiger_asks', lines=['t11'], pre=0.5, post=2.0, fade=True, music='calm', **EVE, rays=0.3, cam=CT(1.8, 2.2), actors=[Ti(look=EYES, eye=1, brows=-0.4, smile=0.5, tilt=ease(0, 0.13, 2.4, 3.8))])
+EP.shot('ask_them', lines=['w8'], pre=0.2, post=0.7, **EVE, rays=0.3, cam=CW(1.7, 2.0), actors=[Wh(look=EYES, eye=0.85, brows=-0.3, smile=1, tilt=0.06)])
+NIGHT = dict(tod='night', **DRY)
+EP.shot('too_big', lines=['t12'], pre=0.6, post=4.2, fade=True, music='home', **NIGHT, cam=move((510, 1755, 1.85), (520, 1660, 1.45), 3, 8),
+        actors=[Wh(look=(0.7, 0.2), eye=0.75, smile=1.2, tilt=0.06), Ti(look=TO_L, eye=ease(0.85, 0.0, 4, 6.5), smile=1.1, tilt=ease(0, -0.12, 4.5, 6.5))])
+story_end(EP, 't12')
+EP.shot('end', lines=['w9'], pre=0.8, post=3.5, music='wise', **NIGHT, cam=move((540, 1340, 1.2), (540, 1310, 1.26)),
+        actors=[Wh(look=EYES, eye=0.8, smile=1), Actor('tiger', 'curl', at=(660, 1890), scale=0.82, eye=0.0, smile=1)])
 
-# 23 and Tiger did. Quietly. Only what was asked.
-EP.shot('did', lines=['n8'], pre=0.5, post=0.8, tod='sunset', music='finale', **DRY, rays=0.5,
-        cam=move((560, 1570, 1.9), (540, 1380, 1.25)),
-        actors=[Actor('whisker', 'curl', at=S['CARD'], eye=ease(0.0, 0.5, 1.5, 2.3), eye_open_r=0.0, head_lift=ease(0, 0.4, 1.5, 2.3),
-                      look=(0.8, -0.2), smile=1.0),
-                Actor('mithu', 'sit', at=(505, 1730), scale=0.75, look=(0.6, -0.9), mood='alert', smile=0.8,
-                      tilt=lambda tl, d: 0.08 * math.sin(tl * 1.6)),
-                Actor('tiger', 'sit', at=(700, 1740), look=lambda tl, d: (-0.8, 0.2) if (tl % 3.4) < 1.7 else (-0.2, -0.9), smile=0.7, eye=0.9,
-                      paw_raise=lambda tl, d: 0.5 * max(0, math.sin(tl * 1.85)))])
+soften(EP, 'like_me')
 
-# 24 the lesson card
-EP.shot('end', lines=['w5'], pre=0.8, post=3.5, tod='sunset', **DRY, cam=move((540, 1560, 1.3), (540, 1570, 1.42)),
-        actors=[Actor('whisker', 'curl', at=S['CARD'], eye=0.0, smile=1.0),
-                Actor('mithu', 'curl', at=(590, 1800), scale=0.62, eye=0.0, smile=0.8),
-                Actor('tiger', 'curl', at=(790, 1790), eye=0.0, smile=0.8)])
+# the 2:59 download copy: the bossy tail, the well, the duck and the door stay
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('like_me', 'where_from', 'come_with_me', 'climb_so_high', 'tiger_asks', 'ask_them', 'elsewhere', 'proud'),
+               hold={'too_big': 2.2, 'end': 1.8})

@@ -1,9 +1,8 @@
-"""Episode 16: Every Day, Something Is Dropped (letting go). Whisker helps Kaalu across the big road; Tiger carries
-the grudge all the way home.
+"""Episode 16: The Invisible Cat on Tiger's Back (was: Every Day, Something Is Dropped) (letting go). Remade 2026-12-22 like season 1: Whisker helps Kaalu home,
+Tiger is hurt, and at the end of the walk he says where it hurts and puts it down. Voices: ElevenLabs (tts='eleven').
 
-Everything specific to this episode lives in this file, so the shared framework is untouched: the night street
-(side-on strip of shops), the big road with trucks, Kaalu's gate, the jasmine, the "burden" Tiger carries, path-driven
-walkers, and a few extra sounds.
+Everything specific to this episode lives in this file: the night street (side-on strip of shops), the big road with
+trucks, Kaalu's gate, the jasmine, the "burden" Tiger carries, path-driven walkers, and a few extra sounds.
 """
 import math, random
 import numpy as np
@@ -12,41 +11,51 @@ import whisker.engine as E
 import whisker.score as SC
 import whisker.art as A
 from whisker.engine import *
+from whisker.remake import *
 
 EP = Episode(
-    id='ep16', title='Every Day, Something Is Dropped',
-    nugget="What's past is only heavy if you keep carrying it.",
-    nugget_sub="The one who hurt you has long since gone home. Open your paws, and you'll find your evening again.",
-    source='Tao Te Ching, chapter 48, and a Zen tale of two monks', tod='night', rain=False, seed=16)
+    id='ep16', title="The Invisible Cat on Tiger's Back",
+    nugget="Put the grumps down. They're heavy!",
+    source='Tao Te Ching, chapter 48, and a Zen tale of two monks', tod='night', rain=False, seed=16, rules=True, tts='eleven')
 
 EP.lines([
-    ('n1', 'narrator', "It was late when Whisker and Tiger found Kaalu, at the corner by the chemist's shop."),
-    ('n2a', 'narrator', 'A scooter had clipped him. He was dazed, and wobbling.'),
-    ('n2b', 'narrator', 'And his own lane was across the big road, where the trucks roared past, even at night.'),
-    ('n3a', 'narrator', "Tiger's fur went stiff."),
-    ('n3b', 'narrator', 'Only last week, Kaalu had pinned Tiger to the wall, and called Tiger a striped rat.'),
-    ('t1', 'tiger', "Leave him. He'll be fine."),
-    ('n4', 'narrator', "But Whisker had already gone to Kaalu's side, and walked with him. Slow step, by slow step."),
-    ('n5', 'narrator', 'He waited for a gap in the trucks. Then he guided Kaalu across, all the way to his gate.'),
-    ('n6', 'narrator', 'Kaalu limped inside, without even a thank you.'),
-    ('n7', 'narrator', 'Tiger said nothing for one street. Nothing for two. By the third street, Tiger was boiling.'),
-    ('t2', 'tiger', "I can't believe you did that! After what he said to me! A striped rat, Whisker!"),
-    ('t3', 'tiger', "And he didn't even say thank you!"),
-    ('n8', 'narrator', "Tiger ranted past the tailor's shop, the tea stall, the cinema, and the neem tree. All the way home, to the old blue drum."),
-    ('n9', 'narrator', 'Whisker climbed up, turned around three times, and settled down.'),
-    ('w1', 'whisker', 'I set Kaalu down at his gate, on the other side of the big road.'),
-    ('w1b', 'whisker', 'Why are you still carrying him?'),
-    ('n11a', 'narrator', "All five streets, Tiger hadn't noticed the moon, or the jasmine on the wall."),
-    ('n11b', 'narrator', 'Tiger had been carrying Kaalu the whole way.'),
-    ('n12', 'narrator', 'And Kaalu was fast asleep, not thinking about Tiger at all.'),
-    ('t4', 'tiger', "I've been carrying him all week."),
-    ('t5', 'tiger', 'How do I put him down?'),
-    ('w3', 'whisker', "The same way you put down anything. You notice it's in your paws."),
-    ('w3b', 'whisker', 'And you open them.'),
-    ('n13', 'narrator', "Tiger sat a long time in the dark. It wasn't Kaalu at all. Just old words, circling. And Tiger let them, gently, go."),
-    ('n14', 'narrator', 'The jasmine smelled wonderful.'),
-    ('w4', 'whisker', "What's past is only heavy, if you keep carrying it."),
+    ('co1', 'narrator', "[softly] It was very late. And at the corner, by the chemist's shop, somebody was sitting all alone."),
+    ('co2', 'tiger', "[whispers] Whisker, it's Kaalu. He looks all wobbly."),
+    ('co3', 'whisker', "[concerned] Oh dear. Come on. Let's help him home."),
+    ('co4', 'tiger', '[upset] No! Not HIM.'),
+    ('co5', 'narrator', "[whispers] That night, Tiger carried something very heavy, all the way home. [mysteriously] And he didn't even know it was there."),
+    ('n1', 'narrator', '[softly] A scooter had bumped into Kaalu. His head was going round, and round, and round. And his home was on the other side of the big, big road.'),
+    ('t1', 'tiger', '[hurt] Last week, he pushed me against the wall. And he called me a striped rat! [voice breaking] In front of everybody.'),
+    ('w1', 'whisker', '[gently] That was a horrible thing to say. Does it still hurt?'),
+    ('t2', 'tiger', '[quietly] Yes.'),
+    ('w2', 'whisker', "[softly] You don't have to help him, Tiger. Just stay close to me."),
+    ('n2', 'narrator', '[softly] So Kaalu leaned on Whisker. Slow step, by slow step. They waited for the trucks to go by. And then they went across.'),
+    ('n3', 'narrator', "[softly] Kaalu went in at his gate. And he didn't even say thank you."),
+    ('n4', 'narrator', '[playful] Tiger said nothing for one whole street. He said nothing for two. And then...'),
+    ('t3', 'tiger', '[angry] He called me a striped RAT, Whisker! And you HELPED him!'),
+    ('t4', 'tiger', "[angry] And he didn't even say thank you!"),
+    ('w3', 'whisker', "[calmly] No. He didn't."),
+    ('n5', 'narrator', '[playful] Past the sweet shop. Past the cinema. Past the neem tree. Tiger was cross all the way home.'),
+    ('w4', 'whisker', "[gently] Tiger? I put Kaalu down at his gate. [softly] I think you're still carrying him."),
+    ('t5', 'tiger', "[confused] I'm not carrying him! I'm not... [softly] Oh."),
+    ('n6', 'narrator', "[softly] There was jasmine on the wall that night. And there was a big, round moon. And Tiger hadn't seen any of it."),
+    ('n7', 'narrator', "[amused] And Kaalu was fast asleep. He wasn't thinking about Tiger at all."),
+    ('t6', 'tiger', "[tired] He's so heavy, Whisker. I've been carrying him all week."),
+    ('w5', 'whisker', "[thoughtful] I know. An old friend of mine once ate a fish that we were meant to share. [quietly] I didn't speak to him for a whole winter."),
+    ('t7', 'tiger', '[surprised] A whole winter?'),
+    ('w6', 'whisker', '[wistful] It was a very cold winter. [softly] And I missed him.'),
+    ('t8', 'tiger', '[softly] How do I put Kaalu down?'),
+    ('w7', 'whisker', "[gently] You don't have to say it was all right. It wasn't. [softly] Just tell me where it hurts."),
+    ('t9', 'tiger', '[sad] Everybody laughed. [voice breaking] And I thought, maybe I AM just a rat.'),
+    ('w8', 'whisker', "[warmly] You're not a rat. [softly] You're my Tiger."),
+    ('n8', 'narrator', '[softly] Tiger took a big breath in. And a long breath out. And those old words got smaller... and smaller... and smaller.'),
+    ('t10', 'tiger', '[in wonder] Whisker? [softly] I can smell flowers.'),
+    ('t11', 'tiger', "[curious] Are you carrying somebody's words, too? [softly] Who could you tell?"),
+    ('w9', 'whisker', "[warmly] Tell somebody who loves you. It's much lighter with two."),
+    ('t12', 'tiger', "[sleepy] Whisker? There's more room up here now."),
+    ('w10', 'whisker', "[softly] You can put it down now, little one. [warmly] It's been a long walk."),
 ])
+
 
 # ------------------------------------------------------------------ extra sounds (this episode only)
 _sfx_orig = SC.Mix.sfx_at
@@ -956,88 +965,87 @@ def Al(name, jas=0.35, pet=0.0, **kw):
     kw.setdefault('tint', AT)
     return EP.shot(name, puddle_on=False, wet=0.35, props_back=back, props_front=front, **kw)
 
-
 # ------------------------------------------------------------------ staging
+# the painted streets are much wider than the alley, so their cameras are framed by hand (autoframe stops at the alley walls)
+for _name in ('St', 'Rd'):
+    def _hand(fn):
+        def shot(name, **kw):
+            sh = fn(name, **kw)
+            sh.cam.by_hand = True
+            return sh
+        return shot
+    globals()[_name] = _hand(globals()[_name])
 CH = LM['chemist']                           # chemist's shop spans CH .. CH + 600
 K_AT = (CH + 430, FY)                        # Kaalu, dazed, under the green cross
-W_AT, T_AT = (CH + 150, FY + 6), (CH - 30, FY + 16)
+W_AT, T_AT = (CH + 190, FY + 6), (CH + 10, FY + 16)
 TS = CS * CAST['tiger']['size']              # Tiger's real scale on the street
 
 
-def t_back(fx, dx=-8, up=112):
+def t_back(fx, dx=-14, up=122):
     """Where the burden rests on walking Tiger, given Tiger's path."""
     return (lambda tl, d: fx(tl, d)[0] + dx), (lambda tl, d: fx(tl, d)[1] - up * CS)
 
 
 def kaalu_dazed(**k):
-    kw = dict(look=(-0.2, 0.5), eye=0.5, brows=0.7, head_dy=10, tilt=lambda tl, d: 0.13 * math.sin(tl * 1.9),
+    kw = dict(look=(-0.2, 0.5), eye=0.6, brows=-0.7, smile=-0.8, head_dy=10, tilt=lambda tl, d: 0.13 * math.sin(tl * 1.9),
               head_dx=lambda tl, d: 9 * math.sin(tl * 1.9 + 0.6))
     kw.update(k)
     return Actor('kaalu', 'sit', at=K_AT, scale=CS, **kw)
 
 
 STARS = ('dizzy', K_AT[0], K_AT[1] - 330 * CS * 0.95, 0.9)
+WS_ = lambda **k: Actor('whisker', 'sit', at=W_AT, scale=CS, tail_side=-1, **k)
+TS_ = lambda **k: Actor('tiger', 'sit', at=T_AT, scale=CS, **k)
+PAIR = lambda z0, z1: move((CH + 110, FY - 150, z0), (CH + 110, FY - 155, z1))
+TC = lambda z0=2.2, z1=2.5: move((T_AT[0] + 10, FY - 120, z0), (T_AT[0] + 10, FY - 125, z1))
 
-# -- 1. the corner
-St('title', dur=6.6, music='intro', sfx=[(0.4, 'buzz'), (2.6, 'buzz')],
-   cam=move((CH + 330, 1180, 0.92), (CH + 330, 1300, 1.08)), actors=[kaalu_dazed()], props_front=[STARS])
-St('corner', lines=['n1'], pre=0.3, post=0.3, music='calm', sfx=[(0.2, 'footsteps'), (1.6, 'footsteps'), (3.4, 'buzz')],
-   cam=move((CH + 250, 1330, 1.12), (CH + 290, 1380, 1.3)),
-   actors=[Wk('tiger', seg((CH - 560, FY + 16), T_AT, 0.1, 4.0), stride=0.9),
-           Wk('whisker', seg((CH - 380, FY + 6), W_AT, 0.1, 4.0), eye=0.6),
+# ---- cold open: the corner
+St('cold1', lines=['co1'], pre=0.6, post=0.3, music='calm', sfx=[(0.3, 'buzz'), (4.6, 'buzz')],
+   cam=move((CH + 330, 1240, 0.98), (CH + 400, 1400, 1.45)), actors=[kaalu_dazed()], props_front=[STARS])
+WALKIN = 1.9
+St('cold2', lines=['co2', 'co3', 'co4'], pre=1.6, gap=0.3, post=0.4, sfx=[(0.2, 'footsteps')],
+   cam=move((CH + 282, FY - 190, 1.25), (CH + 282, FY - 185, 1.36)),
+   actors=[Wk('tiger', seg((CH - 420, FY + 16), T_AT, 0.0, WALKIN), posef=lambda tl, d: 'walk' if tl < WALKIN else 'sit', stride=0.9,
+              look=lambda tl, d: (0.8, 0.1) if tl < 7.4 else (0.6, -0.4), brows=ease(-0.5, 0.9, 7.2, 8.0), smile=-0.8),
+           Wk('whisker', seg((CH - 240, FY + 6), W_AT, 0.0, WALKIN), posef=lambda tl, d: 'walk' if tl < WALKIN else 'sit', eye=0.85, brows=-0.6,
+              look=lambda tl, d: (0.8, 0.1) if tl < 5.6 else (-0.7, 0.2), smile=0.2),
            kaalu_dazed()], props_front=[STARS])
-St('dazed', lines=['n2a'], pre=0.2, post=0.3, music='sad',
-   cam=move((K_AT[0], FY - 190, 2.0), (K_AT[0], FY - 200, 2.3)),
-   actors=[kaalu_dazed()], props_front=[STARS])
-Rd('road', lines=['n2b'], pre=0.3, post=0.3, music='tension', trucks=[(0.2, 'far'), (1.9, 'near'), (3.9, 'far'), (5.6, 'near')],
-   cam=move((560, 1240, 1.0), (600, 1300, 1.12)))
-St('stiff', lines=['n3a'], pre=0.2, post=0.2,
-   cam=move((T_AT[0], FY - 100, 2.6), (T_AT[0], FY - 110, 3.0)),
-   actors=[Actor('whisker', 'sit', at=W_AT, scale=CS, look=(0.7, 0.2), eye=0.6),
-           Actor('tiger', 'sit', at=T_AT, scale=CS, look=(0.8, 0.1), mood='alert', brows=ease(0, -0.9, 0.3, 0.9),
-                 fur_spiky=ease(0, 1.0, 0.3, 0.9), eye=ease(0.9, 0.7, 0.3, 0.9))])
-# flashback in the home alley, washed out
-EP.shot('flash', lines=['n3b'], pre=0.3, post=0.3, fade=True, tod='dusk', puddle_on=False, tint=(0.98, 0.9, 0.78),
-        card='last week...', cam=move((760, 1500, 1.5), (800, 1540, 1.85), shake=0.25), sfx=[(1.2, 'thud'), (1.4, 'meow')],
-        actors=[Actor('megh', 'sit', at=(330, 1500), look=(0.8, 0.2), eye=1.0, mood='alert', brows=0.5),
-                Actor('mithu', 'sit', at=(470, 1470), look=(0.8, 0.2), eye=1.0, mood='alert', brows=0.5),
-                Actor('tiger', 'sit', at=(960, 1700), scale=0.8, look=(-0.7, -0.5), eye=1.0, brows=0.9, fur_spiky=0.9,
-                      head_dy=12, mood='alert', tilt=lambda tl, d: 0.03 * math.sin(tl * 30)),
-                Actor('kaalu', 'sit', at=(760, 1740), scale=1.0, look=(0.8, 0.3), brows=-1.0, smile=0.9, eye=0.75,
-                      paw_raise=ease(0, 1.0, 0.6, 1.3), head_dx=ease(0, 16, 0.6, 1.3),
-                      mouth=lambda tl, d: 0.5 * abs(math.sin(tl * 6)) * (tl > 3.6))])
-St('leave', lines=['t1'], pre=0.4, post=0.7, fade=True, music='tension',
-   cam=move((T_AT[0] + 70, FY - 110, 2.1), (T_AT[0] + 90, FY - 110, 2.25)),
-   actors=[Wk('whisker', seg(W_AT, (W_AT[0] + 170, W_AT[1]), 2.2, 4.0), eye=0.6,
-              posef=lambda tl, d: 'sit' if tl < 2.2 else 'walk', look=(0.7, 0.2)),
-           Actor('tiger', 'sit', at=T_AT, scale=CS, look=LK(0.8, -0.7, 0.9, 1.5), brows=-0.8, fur_spiky=0.7,
-                 head_dy=-4, eye=0.75, tilt=-0.06)])
-K2 = seg((K_AT[0] + 30, FY), (K_AT[0] + 400, FY), 2.6, 10.5)
-St('side', lines=['n4'], pre=0.3, post=0.5, music='wise', sfx=[(3.2, 'footsteps'), (6.0, 'footsteps')],
-   cam=FnCam(lambda tl, d: (K2(tl, d)[0] - 40, lerp(FY - 150, FY - 170, tl / d), lerp(1.45, 1.75, smooth(tl / 4)))),
-   actors=[Wk('tiger', lambda tl, d: (T_AT[0] + 60, T_AT[1]), posef=lambda tl, d: 'sit', look=(0.8, 0.0), brows=-0.6,
-              fur_spiky=0.5, eye=0.8),
-           Wk('kaalu', K2, limp=1.0, eye=0.5, brows=0.6, tail_up=0.15, head_down=0.25,
-              posef=lambda tl, d: 'sit' if tl < 2.4 else 'walk', look=(-0.6, 0.3), head_dy=10,
-              tilt=lambda tl, d: 0.1 * math.sin(tl * 1.9)),
-           Wk('whisker', lambda tl, d: (lerp(W_AT[0] + 170, K_AT[0] - 88, smooth(tl / 2.1)) if tl < 2.6 else K2(tl, d)[0] - 118,
-                                        FY + 12), eye=0.6, smile=0.3, tail_up=0.8)],
-   props_front=[('dizzy', K_AT[0] + 30, K_AT[1] - 300, 0.9, dict(a=ease(1, 0, 1.2, 2.4)))])
+BK, JS = LM['bakery'], LM['jasmine']
+TPC = lin(BK - 260, 70, FY + 16)
+bxc, byc = t_back(TPC)
+St('cliffhanger', lines=['co5'], pre=0.3, post=0.9, music='tension', sfx=[(0.5, 'footsteps'), (3.5, 'footsteps'), (6.5, 'footsteps')],
+   cam=FnCam(lambda tl, d: (TPC(tl, d)[0] + 10, FY - 170, lerp(1.6, 2.0, smooth(tl / d)))),
+   actors=[Wk('tiger', TPC, brows=0.8, smile=-1, head_down=0.3, tail_up=0.15, eye=0.8, stride=0.9)],
+   props_front=[('burden', bxc, byc, ease(0.2, 0.6, 2, 8), dict(a=ease(0, 1, 2, 5), words=0.5))])
+intro_slot(EP, puddle_on=False)
+St('title', dur=4.2, music='intro', cam=move((CH + 330, 1180, 0.92), (CH + 330, 1300, 1.02)), actors=[kaalu_dazed()], props_front=[STARS])
 
-# -- 2. the big road
-NK, NW, NT_ = (470, 1792), (352, 1806), (150, 1850)       # Kaalu, Whisker, Tiger on the near footpath
-FK, FW = (770, 1128), (672, 1138)                         # at the gate
+# ---- a striped rat
+St('dazed', lines=['n1'], pre=0.4, post=0.3, fade=True, music='sad', cam=move((K_AT[0], FY - 170, 1.6), (K_AT[0], FY - 190, 2.1)),
+   actors=[kaalu_dazed()], props_front=[STARS])
+Rd('road', dur=3.4, music='tension', trucks=[(0.1, 'far'), (1.1, 'near')], cam=move((560, 1240, 1.0), (600, 1300, 1.1)))
+St('last_week', lines=['t1'], pre=0.4, post=0.4, fade=True, music='sad', cam=TC(2.0, 2.5),
+   actors=[TS_(look=ease_look((0.7, -0.3), (0, 0.8), 5.4, 6.4), brows=ease(0.6, -0.9, 4.5, 6), smile=-1.3, eye=0.95, head_dx=shaky(0.9))])
+St('horrible', lines=['w1', 't2', 'w2'], pre=0.3, gap=0.5, post=0.5, cam=PAIR(1.9, 2.1),
+   actors=[WS_(look=(-0.7, 0.2), eye=0.85, brows=-0.7, smile=0.2, tilt=-0.06),
+           TS_(look=lambda tl, d: (0.7, -0.3) if tl < 4.6 or tl > 7 else (0, 0.8), brows=-0.8, smile=-1, eye=0.95)])
+K2 = seg((K_AT[0] + 30, FY), (K_AT[0] + 330, FY), 1.0, 7.5)
+
+# ---- across the big road
+NK, NW, NT_ = (470, 1792), (318, 1806), (180, 1815)       # Kaalu, Whisker, Tiger on the near footpath
+FK, FW = (770, 1128), (650, 1138)                         # at the gate
 NS, FS = 0.86, 0.44
-CR = (2.7, 8.0)
+CR = (6.0, 11.4)
 ksc = lambda tl, d: lerp(NS, FS, smooth((tl - CR[0]) / (CR[1] - CR[0])))
-Rd('cross', lines=['n5'], pre=0.3, post=0.6, music='tension', trucks=[(0.1, 'near'), (1.1, 'far')],
-   sfx=[(2.9, 'footsteps'), (4.6, 'footsteps'), (6.3, 'footsteps')],
-   cam=FnCam(lambda tl, d: (lerp(500, 690, smooth((tl - 2.5) / 5.6)), lerp(1480, 1180, smooth((tl - 2.5) / 5.6)),
-                            lerp(1.15, 1.75, smooth((tl - 2.5) / 5.6)))),
-   actors=[Wk('kaalu', seg(NK, FK, *CR), scale=ksc, limp=1.0, eye=0.55, brows=0.6, tail_up=0.15, head_down=0.2),
-           Wk('whisker', seg(NW, FW, *CR), scale=ksc, eye=0.7, smile=0.3, tail_up=0.8),
-           Actor('tiger', 'sit', at=NT_, scale=NS, look=(0.7, -0.7), brows=-0.7, eye=0.8)])
-GCAM = (790, 1010, 2.7)
+Rd('cross', lines=['n2'], pre=0.4, post=1.6, fade=True, music='tension', trucks=[(0.6, 'near'), (2.6, 'far')],
+   sfx=[(6.2, 'footsteps'), (8.0, 'footsteps'), (9.8, 'footsteps')],
+   cam=FnCam(lambda tl, d: (lerp(430, 700, smooth((tl - 5.8) / 5.6)), lerp(1480, 1180, smooth((tl - 5.8) / 5.6)),
+                            lerp(1.15, 1.75, smooth((tl - 5.8) / 5.6)))),
+   actors=[Wk('kaalu', seg(NK, FK, *CR), scale=ksc, limp=1.0, eye=0.65, brows=-0.6, tail_up=0.15, head_down=0.2, look=(-0.4, 0.3),
+              posef=lambda tl, d: 'sit' if tl < CR[0] else 'walk'),
+           Wk('whisker', seg(NW, FW, *CR), scale=ksc, eye=0.8, smile=0.3, tail_up=0.8, look=(0.6, 0),
+              posef=lambda tl, d: 'sit' if tl < CR[0] else 'walk'),
+           Actor('tiger', 'sit', at=NT_, scale=NS, look=(0.7, -0.4), brows=0.6, smile=-1, eye=0.9)])
 
 
 def k_in(tl, d):
@@ -1047,140 +1055,117 @@ def k_in(tl, d):
     return (lerp(800, 1010, smooth((tl - 2.2) / 2.6)), 1087)
 
 
-Rd('gate', lines=['n6'], pre=0.4, post=0.9, music='calm', cam=move(GCAM, (800, 1005, 3.0)),
-   actors=[Wk('kaalu', k_in, scale=FS, limp=1.0, eye=0.55, tail_up=0.15, head_down=0.2),
-           Wk('whisker', seg(FW, (540, 1150), 4.6, 7.0), scale=FS, face=lambda tl, d: 1 if tl < 4.6 else -1,
-              posef=lambda tl, d: 'sit' if tl < 4.6 else 'walk', look=(0.8, -0.1), eye=0.6, smile=0.4, tail_up=0.8)],
+Rd('gate', lines=['n3'], pre=0.4, post=0.9, music='calm', cam=move((772, 1010, 2.25), (780, 1005, 2.45)),
+   actors=[Wk('kaalu', k_in, scale=FS, limp=1.0, eye=0.65, tail_up=0.15, head_down=0.2),
+           Actor('whisker', 'sit', at=FW, scale=FS, look=(0.8, -0.1), eye=0.8, smile=0.4, tail_side=-1)],
    front=[('gatefront', 0, 0, 1)])
 
-# -- 3. the long walk home
-BK, JS = LM['bakery'], LM['jasmine']
+# ---- the long walk home
 V1 = 118.0
 WP1 = lin(BK - 330, V1, FY + 6)
-TP1 = lin(BK - 330 - 215, V1, FY + 16)
+TP1 = lin(BK - 330 - 240, V1, FY + 16)
 bx, by = t_back(TP1)
-St('silent', lines=['n7'], pre=0.4, post=0.4, fade=True, music='none', sfx=[(0.5, 'footsteps'), (3.5, 'footsteps'), (6.5, 'footsteps')],
+St('silent', lines=['n4'], pre=0.4, post=0.3, fade=True, music='none', sfx=[(0.5, 'footsteps'), (3.5, 'footsteps'), (6.5, 'footsteps')],
    st=dict(moon_w=(JS + 250, 690)),
-   cam=FnCam(lambda tl, d: (WP1(tl, d)[0] - 60, lerp(1250, 1330, smooth(tl / d)), lerp(1.12, 1.4, smooth(tl / d)))),
-   actors=[Wk('tiger', TP1, brows=ease(-0.3, -1.0, 2, 8), head_down=0.22, tail_up=0.2, eye=0.75),
-           Wk('whisker', WP1, eye=0.55, smile=0.3, tail_up=0.8)],
-   props_front=[('burden', bx, by, ease(0.14, 0.42, 1.0, 8.5), dict(a=ease(0, 1, 0.8, 2.6), words=0.6)),
-                ('fume', lambda tl, d: bx(tl, d) + 104, lambda tl, d: by(tl, d) - 78, 0.8, dict(a=ease(0, 1, 5.5, 7.5)))])
-WP2 = lin(LM['house'] + 4500, 96, FY + 6)
-TP2 = lin(LM['house'] + 4500 - 205, 96, FY + 16)
-bx2, by2 = t_back(TP2)
-RCAM = lambda fx, z0, z1: FnCam(lambda tl, d: (fx(tl, d)[0] - 95, FY - 150, lerp(z0, z1, smooth(tl / d))), shake=0.12)
-St('rant1', lines=['t2'], pre=0.2, gap=0.4, post=0.2, music='playful', cam=RCAM(WP2, 1.7, 1.9),
-   actors=[Wk('tiger', TP2, brows=-1.0, mood='alert', tail_up=1.0, eye=0.95),
-           Wk('whisker', WP2, eye=0.5, smile=0.35, tail_up=0.8)],
-   props_front=[('burden', bx2, by2, 0.45, dict(words=1.0)),
-                ('fume', lambda tl, d: bx2(tl, d) + 104, lambda tl, d: by2(tl, d) - 78, 0.8)])
-WP3 = lin(LM['house'] + 5560, 96, FY + 6)
-TP3 = lin(LM['house'] + 5560 - 205, 96, FY + 16)
-bx3, by3 = t_back(TP3)
-St('rant2', lines=['t3'], pre=0.2, post=0.3, cam=RCAM(WP3, 1.9, 1.6),
-   actors=[Wk('tiger', TP3, brows=-1.0, mood='alert', tail_up=1.0, eye=0.95),
-           Wk('whisker', WP3, eye=0.5, smile=0.35, tail_up=0.8)],
-   props_front=[('burden', bx3, by3, ease(0.47, 0.52), dict(words=1.0)),
-                ('fume', lambda tl, d: bx3(tl, d) + 104, lambda tl, d: by3(tl, d) - 78, 0.8)])
+   cam=FnCam(lambda tl, d: (WP1(tl, d)[0] - 75, lerp(1300, 1400, smooth(tl / d)), lerp(1.2, 1.5, smooth(tl / d)))),
+   actors=[Wk('tiger', TP1, brows=ease(0.3, 1.0, 2, 8), smile=-1, head_down=0.22, tail_up=0.2, eye=0.8),
+           Wk('whisker', WP1, eye=0.7, smile=0.3, tail_up=0.8)],
+   props_front=[('burden', bx, by, ease(0.14, 0.42, 1.0, 8.5), dict(a=ease(0, 1, 0.8, 2.6), words=0.6))])
+RCAM = lambda fx, z0, z1: FnCam(lambda tl, d: (fx(tl, d)[0] - 56, FY - 150, lerp(z0, z1, smooth(tl / d))))
+
+
+def rant(name, x0, lines, b0, b1, z0, z1, **kw):
+    wp, tp = lin(x0, 96, FY + 6), lin(x0 - 235, 96, FY + 16)
+    ux, uy = t_back(tp)
+    St(name, lines=lines, cam=RCAM(wp, z0, z1),
+       actors=[Wk('tiger', tp, brows=1.0, mood='alert', tail_up=0.8, eye=0.95), Wk('whisker', wp, eye=0.7, brows=-0.3, smile=0.35, tail_up=0.8)],
+       props_front=[('burden', ux, uy, ease(b0, b1), dict(words=1.0))], **kw)
+
+
+rant('rant1', LM['house'] + 4500, ['t3'], 0.45, 0.48, 1.45, 1.6, pre=0.1, post=0.2, music='playful')
+rant('rant2', LM['house'] + 5560, ['t4', 'w3'], 0.48, 0.54, 1.6, 1.5, pre=0.2, gap=0.5, post=0.5)
 PX0, PX1 = LM['tailor'] + 60, LM['neem'] + 420
 WP4 = lambda tl, d: (lerp(PX0, PX1, tl / d), FY + 6)
-TP4 = lambda tl, d: (lerp(PX0, PX1, tl / d) - 215, FY + 16)
+TP4 = lambda tl, d: (lerp(PX0, PX1, tl / d) - 235, FY + 16)
 bx4, by4 = t_back(TP4)
-St('past', lines=['n8'], pre=0.2, post=0.4, sfx=[(0.5, 'footsteps'), (3, 'footsteps'), (5.5, 'footsteps'), (8, 'footsteps'), (10.5, 'footsteps')],
-   cam=FnCam(lambda tl, d: (WP4(tl, d)[0] - 20, 1290, lerp(0.98, 1.08, tl / d))),
-   actors=[Wk('tiger', TP4, brows=-1.0, mood='alert', tail_up=1.0, eye=0.95, stride=0.62,
+St('past', lines=['n5'], pre=0.2, post=0.4, sfx=[(0.5, 'footsteps'), (3, 'footsteps'), (5.5, 'footsteps'), (8, 'footsteps')],
+   cam=FnCam(lambda tl, d: (WP4(tl, d)[0] - 90, 1330, lerp(1.1, 1.2, tl / d))),
+   actors=[Wk('tiger', TP4, brows=1.0, mood='alert', tail_up=0.8, eye=0.95, stride=0.62,
               mouth=lambda tl, d: 0.75 * abs(math.sin(tl * 8.3)) * (0.5 + 0.5 * math.sin(tl * 1.7) ** 2)),
-           Wk('whisker', WP4, eye=0.5, smile=0.35, tail_up=0.8, stride=0.62)],
-   props_front=[('burden', bx4, by4, ease(0.52, 0.62), dict(words=1.0)),
-                ('fume', lambda tl, d: bx4(tl, d) + 104, lambda tl, d: by4(tl, d) - 78, 0.8)])
+           Wk('whisker', WP4, eye=0.7, smile=0.35, tail_up=0.8, stride=0.62)],
+   props_front=[('burden', bx4, by4, ease(0.52, 0.62), dict(words=1.0))])
 
-# -- 4. home: the old blue drum
-DRUM = (285, 1975, 1.75)
-LID = DRUM[1] - 210 * DRUM[2]                # 1607.5
-WL = (252, LID + 8)                          # Whisker curled on the lid
-TL_ = (428, LID + 6)                         # Tiger sitting on the lid
-TG = (690, 1880)                             # Tiger on the ground beside the drum
-WSC, TSC, TGS = 0.66, 0.86, 0.95
-T_BUR = (TG[0] - 4, TG[1] - 262 * TGS * 0.68)
-
-
-def climb(tl, d):
-    if tl < 1.2:
-        return (lerp(880, 560, tl / 1.2), 1890)
-    if tl < 2.0:
-        k = smooth((tl - 1.2) / 0.8)
-        return (lerp(560, 300, k), lerp(1890, LID + 8, k) - math.sin(k * math.pi) * 150)
-    if tl < 5.3:
-        return (WL[0] + 30 + 46 * math.cos((tl - 2.0) * 2.1), LID + 8 + 5 * math.sin((tl - 2.0) * 2.1))
-    return WL
-
-
-Al('climb', lines=['n9'], pre=0.3, post=1.3, fade=True, music='calm', sfx=[(1.25, 'whoosh'), (2.0, 'thud')],
-   cam=move((470, 1480, 1.25), (430, 1500, 1.5)),
-   actors=[Wk('whisker', climb, scale=lambda tl, d: lerp(0.8, WSC, smooth((tl - 1.2) / 0.8)),
-              face=lambda tl, d: -1 if tl < 2.0 else (-1 if math.sin((tl - 2.0) * 2.1) > 0 else 1),
-              posef=lambda tl, d: 'walk' if tl < 5.3 else 'curl', eye=0.5, tail_up=0.7, head_down=lambda tl, d: 0.3 * (2.2 < tl < 5.3),
-              head_lift=0.0),
-           Actor('tiger', 'sit', at=TG, scale=TGS, look=(-0.8, -0.6), brows=-0.7, fur_spiky=0.4, eye=0.9,
-                 mouth=lambda tl, d: 0.35 * abs(math.sin(tl * 5)) * (tl < 4.5))],
-   props_front=[('burden', T_BUR[0], T_BUR[1], 0.7, dict(words=0.8))])
-WCLOSE = (WL[0] - 40, LID - 70, 2.5)
-Al('setdown', lines=['w1', 'w1b'], pre=0.7, gap=0.9, post=1.0, music='wise', sfx=[(0.3, 'bell')],
-   cam=move((WL[0] - 20, LID - 60, 2.1), WCLOSE),
-   actors=[Actor('whisker', 'curl', at=WL, scale=WSC, eye=ease(0.0, 0.55, 0.3, 1.0), head_lift=ease(0, 0.7, 0.3, 1.1),
-                 look=(0.8, 0.1), smile=0.45, eye_open_r=ease(0.0, 0.2, 0.3, 1.0))])
-# what Tiger walked past: the moon, the jasmine, the bakery
+# ---- home: the old blue drum
+DRUM = (400, 1975, 2.0)
+LID = DRUM[1] - 210 * DRUM[2]
+WL = (318, LID + 8)                          # Whisker on the lid
+TL_ = (512, LID + 8)                         # Tiger on the lid
+WSC, TSC = 0.66, 0.74
+BUR = lambda s, **k: ('burden', TL_[0] + 8, TL_[1] - 262 * TSC - 6, s, k)
+WD = lambda **k: Actor('whisker', 'sit', at=WL, scale=WSC, tail_side=-1, **k)
+TD = lambda **k: Actor('tiger', 'sit', at=TL_, scale=TSC, **k)
+DUO = lambda z0, z1: move((425, LID - 140, z0), (425, LID - 145, z1))
+WC = lambda z0=2.2, z1=2.5: move((WL[0] + 10, LID - 120, z0), (WL[0] + 10, LID - 125, z1))
+TCL = lambda z0=2.3, z1=2.6, y=0: move((TL_[0], LID - 130 + y, z0), (TL_[0], LID - 135 + y, z1))
+Al('put_down', lines=['w4', 't5'], pre=0.7, gap=0.4, post=0.8, fade=True, music='wise', cam=DUO(1.7, 1.9),
+   actors=[WD(look=(0.7, 0.1), eye=0.8, brows=-0.4, smile=0.5, tilt=0.06),
+           TD(look=lambda tl, d: (-0.7, 0) if tl < d - 1.9 else (0.1, -0.9), brows=lambda tl, d: 0.9 if tl < d - 1.9 else -0.7, smile=-0.6, eye=1)],
+   props_front=[BUR(0.42, words=0.8)])
 MW = (JS + 250, 690)
 TPM = lambda tl, d: (lerp(BK + 40, JS + 470, tl / d), FY + 16)
-bxm, bym = t_back(TPM)
 
 
 def missed_cam(tl, d):
-    a, b, c = (JS + 250, 800, 1.8), (JS + 260, 1330, 1.75), (BK + 230, 1330, 1.6)
-    k1, k2 = smooth((tl - 1.6) / 2.0), smooth((tl - 4.0) / 2.4)
+    a, b, c = (JS + 260, 1330, 1.7), (JS + 255, 1200, 1.5), (JS + 250, 800, 1.7)
+    k1, k2 = smooth((tl - 1.0) / 2.0), smooth((tl - 3.4) / 2.4)
     p = tuple(lerp(a[i], b[i], k1) for i in range(3))
     return tuple(lerp(p[i], c[i], k2) for i in range(3))
 
 
-St('missed', lines=['n11a'], pre=0.3, post=0.4, fade=True, music='sad', st=dict(moon_w=MW), cam=FnCam(missed_cam),
+St('missed', lines=['n6'], pre=0.3, post=0.6, fade=True, music='calm', st=dict(moon_w=MW), cam=FnCam(missed_cam),
    props_front=[('petals', JS - 100, 1150, 1.0, dict(a=0.8, n=16, w=700, h=560, seed=3))])
-St('carry', lines=['n11b'], pre=0.3, post=0.5, st=dict(moon_w=MW), sfx=[(0.4, 'footsteps'), (3.2, 'footsteps')],
-   cam=FnCam(lambda tl, d: (TPM(tl, d)[0] + 40, FY - 170, lerp(1.5, 1.9, smooth(tl / d)))),
-   actors=[Wk('tiger', TPM, brows=-1.0, head_down=0.3, tail_up=0.15, eye=0.7, stride=0.9)],
-   props_front=[('burden', bxm, bym, ease(0.6, 0.8), dict(words=1.0))])
-Rd('asleep', lines=['n12'], pre=0.4, post=0.6, fade=True, music='calm', cam=move((800, 1020, 2.5), (806, 1030, 3.0)),
+Rd('asleep', lines=['n7'], pre=0.4, post=0.6, fade=True, cam=move((800, 1020, 2.5), (806, 1030, 3.0)),
    actors=[Actor('kaalu', 'curl', at=(806, 1092), scale=0.40, smile=0.5)],
    front=[('gatefront', 0, 0, 1), ('zzz', 770, 1030, 0.5)])
-DUO = (350, LID - 130, 1.95)
-Al('week', lines=['t4', 't5'], pre=0.5, gap=1.0, post=0.6, fade=True, music='calm', jas=0.4,
-   cam=move((360, LID - 110, 1.75), DUO),
-   actors=[Actor('whisker', 'curl', at=WL, scale=WSC, eye=0.45, eye_open_r=0.15, head_lift=0.55, look=(0.8, -0.1), smile=0.5),
-           Actor('tiger', 'sit', at=TL_, scale=TSC, look=LK(-0.2, -0.8, 3.0, 3.8), brows=0.6, eye=0.9,
-                 head_dy=ease(10, 0, 3.0, 3.8), tail=1.0)],
-   props_front=[('burden', TL_[0] + 6, TL_[1] - 262 * TSC * 0.68, 0.62, dict(words=0.5, a=0.9))])
-Al('open', lines=['w3', 'w3b'], pre=0.4, gap=1.0, post=1.0, music='wise', jas=0.45,
-   cam=move(WCLOSE, (WCLOSE[0], WCLOSE[1], 2.8)),
-   actors=[Actor('whisker', 'curl', at=WL, scale=WSC, eye=ease(0.45, 0.0, 8.8, 10.2), eye_open_r=0.0, head_lift=ease(0.55, 0.2, 8.9, 10.3),
-                 look=(0.8, -0.1), smile=0.6)])
-BUR0 = (TL_[0] + 6, TL_[1] - 262 * TSC * 0.68)
-REL = (6.2, 10.8)                            # when the burden comes apart (seconds into the shot)
+Al('all_week', lines=['t6'], pre=0.5, post=0.4, fade=True, music='sad', jas=0.4, cam=DUO(1.8, 2.0),
+   actors=[WD(look=(0.7, 0.1), eye=0.8, brows=-0.6, smile=0.2), TD(look=ease_look((0, 0.7), (-0.6, 0.1), 2, 3), eye=0.9, head_dy=10, **SAD)],
+   props_front=[BUR(0.5, words=0.6)])
+Al('winter', lines=['w5'], pre=0.3, post=0.3, music='wise', jas=0.4, cam=WC(2.0, 2.4),
+   actors=[WD(look=ease_look((0.6, 0), (-0.4, -0.5), 0.8, 2), eye=0.8, brows=ease(-0.2, -0.7, 5, 7), smile=ease(0.4, -0.2, 6, 7.5))])
+Al('missed_him', lines=['t7', 'w6'], pre=0.1, gap=0.3, post=0.6, jas=0.4, cam=DUO(1.9, 2.05),
+   actors=[WD(look=ease_look((0.6, 0), (0, 0.6), 4, 5), eye=0.75, brows=-0.6, smile=0.2), TD(look=(-0.7, 0), eye=1, brows=-0.6, smile=-0.3)],
+   props_front=[BUR(0.5, words=0.4)])
+Al('where', lines=['t8', 'w7'], pre=0.3, gap=0.4, post=0.4, jas=0.45, music='calm', cam=DUO(1.9, 2.1),
+   actors=[WD(look=(0.7, 0.1), eye=0.8, brows=-0.5, smile=0.6, tilt=0.07), TD(look=(-0.7, 0), eye=0.95, brows=-0.7, smile=-0.6)],
+   props_front=[BUR(0.5, words=0.4)])
+Al('hurts', lines=['t9'], pre=0.3, post=0.5, jas=0.45, music='sad', cam=TCL(2.2, 2.7),
+   actors=[TD(look=ease_look((-0.6, 0.1), (0, 0.8), 2.6, 3.6), eye=0.95, head_dx=shaky(0.8), **SAD)], props_front=[tear('tiger', TL_, scale=TSC)])
+Al('my_tiger', lines=['w8'], pre=0.3, post=0.9, jas=0.5, music='home', cam=DUO(1.95, 2.2),
+   actors=[WD(look=(0.7, 0.1), eye=0.8, brows=-0.4, smile=1, tilt=0.09), TD(look=(-0.7, 0), eye=0.95, brows=-0.8, smile=ease(-0.8, 0.7, 2.6, 4))],
+   props_front=[BUR(0.5, words=0.3)])
+REL = (6.4, 11.0)                            # when the burden comes apart (seconds into the shot)
 rk = lambda tl, d: min(max((tl - REL[0]) / (REL[1] - REL[0]), 0), 1)
-Al('letgo', lines=['n13'], pre=0.5, post=2.0, music='reveal', jas=ease(0.45, 1.0, 5.5, 10.5), pet=ease(0, 0.9, 7.5, 10.8),
-   sfx=[(REL[0] + 0.2, 'chime')],
-   cam=FnCam(lambda tl, d: (lerp(TL_[0] - 10, 380, smooth((tl - 5.6) / 5.2)), lerp(LID - 190, LID - 260, smooth((tl - 5.6) / 5.2)),
-                            lerp(2.5, 1.55, smooth((tl - 5.6) / 5.2)))),
-   actors=[Actor('whisker', 'curl', at=WL, scale=WSC, smile=0.6),
-           Actor('tiger', 'sit', at=TL_, scale=TSC, look=(0, 0.4), brows=ease(0.6, 0, 4, 7), eye=ease(0.9, 0.12, 1.5, 4.0),
-                 smile=ease(0, 0.8, 7.5, 10.5), head_dy=ease(8, -4, 7, 10.5), paw_raise=ease(0, 0.0), tail=1.0)],
-   props_front=[('burden', BUR0[0], lambda tl, d: BUR0[1] - 150 * rk(tl, d) ** 1.5, lambda tl, d: 0.62 * (1 - 0.35 * rk(tl, d)),
-                 dict(words=ease(0.9, 0.0, 4.2, 6.6), a=lambda tl, d: 0.9 * (1 - smooth(rk(tl, d) * 2.2)))),
-                ('release', BUR0[0], BUR0[1], 1.0, dict(k=rk))])
-Al('jasmine', lines=['n14'], pre=0.6, post=1.4, music='finale', jas=1.0, pet=0.9,
-   cam=move((250, 1080, 1.9), (400, 1330, 1.38)),
-   actors=[Actor('whisker', 'curl', at=WL, scale=WSC, smile=0.6),
-           Actor('tiger', 'sit', at=TL_, scale=TSC, look=(-0.5, -0.9), eye=ease(0.3, 0.75, 1, 3), smile=1.0, head_dy=-8,
-                 tilt=-0.08, tail=1.0)])
-Al('end', lines=['w4'], pre=0.8, post=3.5, jas=1.0, pet=0.8, cam=move((430, 1260, 1.3), (450, 1230, 1.18)),
-   actors=[Actor('whisker', 'curl', at=WL, scale=WSC, smile=0.6, talk=False),
-           Actor('tiger', 'curl', at=(TL_[0] + 20, TL_[1] + 2), scale=0.8, smile=0.8)])
+BY0 = TL_[1] - 262 * TSC - 6
+Al('letgo', lines=['n8'], pre=0.5, post=1.6, music='reveal', jas=ease(0.5, 1.0, 5.5, 10.5), pet=ease(0, 0.9, 7.5, 10.8),
+   sfx=[(REL[0] + 0.2, 'chime')], cam=move((TL_[0] - 40, LID - 190, 1.9), (440, LID - 200, 1.6), 6, 11),
+   actors=[WD(look=(0.6, 0), eye=0.6, smile=0.8),
+           TD(look=(0, 0.3), brows=ease(-0.7, -0.1, 4, 7), eye=ease(0.9, 0.0, 1.0, 2.4), smile=ease(-0.4, 1, 7.5, 10.5), head_dy=lambda tl, d: 6 - 14 * smooth((tl - 1.2) / 1.6) + 14 * smooth((tl - 3.6) / 2.4))],
+   props_front=[('burden', TL_[0] + 8, lambda tl, d: BY0 - 150 * rk(tl, d) ** 1.5, lambda tl, d: lerp(0.5, 0.3, smooth((tl - 2) / 7)),
+                 dict(words=ease(0.6, 0.0, 4.2, 6.6), a=lambda tl, d: 1 - smooth(rk(tl, d) * 2.2))),
+                ('release', TL_[0] + 8, BY0, 0.8, dict(k=rk))])
+Al('flowers', lines=['t10'], pre=0.5, post=1.0, jas=1.0, pet=0.9, cam=TCL(2.0, 1.8, -20),
+   actors=[TD(look=ease_look((0, 0), (-0.6, -0.9), 0.4, 1.2), eye=ease(0.1, 1, 0.2, 0.9), smile=1.2, brows=-0.5, head_dy=-6)])
+Al('tiger_asks', lines=['t11'], pre=0.4, post=1.9, jas=1.0, music='calm', cam=TCL(2.1, 2.5), actors=[TD(look=EYES, eye=1, brows=-0.4, smile=0.5, tilt=ease(0, 0.13, 3, 4.4))])
+Al('lighter', lines=['w9'], pre=0.2, post=0.7, jas=1.0, cam=WC(2.1, 2.4), actors=[WD(look=EYES, eye=0.85, brows=-0.3, smile=1, tilt=0.06)])
+Al('room', lines=['t12'], pre=0.5, post=4.2, jas=1.0, pet=0.8, music='home', cam=move((430, LID - 140, 1.9), (450, LID - 220, 1.5), 3, 8),
+   actors=[WD(look=(0.7, 0.1), eye=0.7, smile=1), TD(look=(-0.6, 0), eye=ease(0.8, 0.0, 3, 6), smile=1, tilt=ease(0, -0.14, 4, 6))])
+story_end(EP, 't12')
+Al('end', lines=['w10'], pre=0.8, post=3.5, music='wise', jas=1.0, pet=0.8, cam=move((520, 1260, 1.2), (520, 1230, 1.15)),
+   actors=[Actor('whisker', 'sit', at=WL, scale=WSC, tail_side=-1, look=EYES, eye=0.8, smile=1), Actor('tiger', 'curl', at=(TL_[0] + 10, TL_[1] + 2), scale=0.68, eye=0.0, smile=1)])
+
+soften(EP, 'cliffhanger', 'gate')
+
+# the 2:59 download copy: the road, the long cross walk and the letting go stay
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('road', 'winter', 'missed_him', 'tiger_asks', 'lighter', 'past', 'flowers', 'asleep', 'horrible'),
+               hold={'room': 2.2, 'end': 1.8})

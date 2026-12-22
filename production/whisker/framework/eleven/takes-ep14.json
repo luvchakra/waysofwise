@@ -1,0 +1,242 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[warmly] What does a brave cat look like? [playful] Is he big? Is he loud? Does he walk right up to dogs?",
+    "file": "eleven/mp3/narrator_41669ca28878fa29.mp3"
+   },
+   {
+    "id": "co4",
+    "text": "[whispers] But Tiger was scared. He was very scared. And tomorrow, the whole alley was coming to watch.",
+    "file": "eleven/mp3/narrator_4a84f493b7acc6b5.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[warmly] At the end of the lane, outside the chemist's shop, lived शेरू. शेरू was a very big dog. And he did not like cats anywhere near his patch.",
+    "file": "eleven/mp3/narrator_6e4f015ba08fb595.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[softly] That night, Tiger couldn't sleep.",
+    "file": "eleven/mp3/narrator_3789e45d114fa517.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[softly] The next evening, everybody came.",
+    "file": "eleven/mp3/narrator_9f82c6304522d326.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[sad] कालू laughed, and laughed. And Tiger's ears went very hot. But he didn't change his mind.",
+    "file": "eleven/mp3/narrator_e482480d78afde8c.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[playful] And just then, little मिठू saw a moth. She reached... and she reached... [gasps] and she fell right off the wall!",
+    "file": "eleven/mp3/narrator_f46bcfc940cd6ab0.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[whispers] She landed right in front of शेरू. And शेरू growled.",
+    "file": "eleven/mp3/narrator_752278c349d97c5e.mp3"
+   },
+   {
+    "id": "n7",
+    "text": "[whispers] Nobody on the wall moved. Not even कालू. [softly] But Tiger was already walking.",
+    "file": "eleven/mp3/narrator_a2017da883bf336e.mp3"
+   },
+   {
+    "id": "n8",
+    "text": "[softly] He didn't run. He didn't hiss. He stood in front of मिठू, with his heart going bump, bump, bump. And he waited.",
+    "file": "eleven/mp3/narrator_d74baafb102365a2.mp3"
+   },
+   {
+    "id": "n9",
+    "text": "[relieved] And then that big, big dog went... huff. And he put his head down on his paws, and he shut his eyes.",
+    "file": "eleven/mp3/narrator_370ccba204b394f9.mp3"
+   },
+   {
+    "id": "n10",
+    "text": "[warmly] And when they came back, nobody was laughing at all.",
+    "file": "eleven/mp3/narrator_a9eb923a3caeedb3.mp3"
+   }
+  ],
+  "prompt": "[warmly] What does a brave cat look like? [playful] Is he big? Is he loud? Does he walk right up to dogs?\n\n[whispers] But Tiger was scared. He was very scared. And tomorrow, the whole alley was coming to watch.\n\n[warmly] At the end of the lane, outside the chemist's shop, lived शेरू. शेरू was a very big dog. And he did not like cats anywhere near his patch.\n\n[softly] That night, Tiger couldn't sleep.\n\n[softly] The next evening, everybody came.\n\n[sad] कालू laughed, and laughed. And Tiger's ears went very hot. But he didn't change his mind.\n\n[playful] And just then, little मिठू saw a moth. She reached... and she reached... [gasps] and she fell right off the wall!\n\n[whispers] She landed right in front of शेरू. And शेरू growled.\n\n[whispers] Nobody on the wall moved. Not even कालू. [softly] But Tiger was already walking.\n\n[softly] He didn't run. He didn't hiss. He stood in front of मिठू, with his heart going bump, bump, bump. And he waited.\n\n[relieved] And then that big, big dog went... huff. And he put his head down on his paws, and he shut his eyes.\n\n[warmly] And when they came back, nobody was laughing at all."
+ },
+ {
+  "role": "bruno",
+  "voice_id": "HL5gV63zyFQqj0CXhajI",
+  "lines": [
+   {
+    "id": "co2",
+    "text": "[mocking] Are you scared, little Tiger?",
+    "file": "eleven/mp3/bruno_a13d06285946198b.mp3"
+   },
+   {
+    "id": "k1",
+    "text": "[slyly] A real cat would walk right past Sheru's nose. Slowly. With his tail up.",
+    "file": "eleven/mp3/bruno_8d64b773d9dcde2f.mp3"
+   },
+   {
+    "id": "k2",
+    "text": "[mocking] Then do it. Tomorrow. We'll all come and watch.",
+    "file": "eleven/mp3/bruno_fa56dad9b173faea.mp3"
+   },
+   {
+    "id": "k3",
+    "text": "[slyly] Well? Off you go.",
+    "file": "eleven/mp3/bruno_6f154bf815898856.mp3"
+   },
+   {
+    "id": "k4",
+    "text": "[quietly] I was too scared. [softly] I couldn't move.",
+    "file": "eleven/mp3/bruno_9308a8d9d18f9d0a.mp3"
+   }
+  ],
+  "prompt": "[mocking] Are you scared, little Tiger?\n\n[slyly] A real cat would walk right past Sheru's nose. Slowly. With his tail up.\n\n[mocking] Then do it. Tomorrow. We'll all come and watch.\n\n[slyly] Well? Off you go.\n\n[quietly] I was too scared. [softly] I couldn't move."
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "co3",
+    "text": "[defensive] I'm NOT scared!",
+    "file": "eleven/mp3/tiger_4c28b0df8c76c6d4.mp3"
+   },
+   {
+    "id": "t1",
+    "text": "[nervous] Well... I could do that.",
+    "file": "eleven/mp3/tiger_a5fdffebf871100b.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[whispers] Whisker? If I don't do it, they'll all laugh at me. [voice breaking] But if I do it, शेरू might bite me.",
+    "file": "eleven/mp3/tiger_baea05de134650d6.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[sad] Kaalu's never scared of anything.",
+    "file": "eleven/mp3/tiger_e505cb91f12c9f5d.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[curious] Did you jump it?",
+    "file": "eleven/mp3/tiger_2f2025586360f8e6.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[giggles] Poor Whisker!",
+    "file": "eleven/mp3/tiger_cdad53dde8de6a9d.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[quietly] It says no. [nervous] But saying no is even scarier than the dog.",
+    "file": "eleven/mp3/tiger_759249157a4c3140.mp3"
+   },
+   {
+    "id": "t7",
+    "text": "[nervous] No. [bravely] No, thank you. I don't want to. And I'm not going to.",
+    "file": "eleven/mp3/tiger_23fd82660ddc5f87.mp3"
+   },
+   {
+    "id": "t8",
+    "text": "[nervous] Hello, शेरू. [softly] She's only little. She fell. We're just going home.",
+    "file": "eleven/mp3/tiger_357f4e4a615cdc3c.mp3"
+   },
+   {
+    "id": "t9",
+    "text": "[whispers] Come on, मिठू. Nice and slowly. I've got you.",
+    "file": "eleven/mp3/tiger_3f31af4542333af6.mp3"
+   },
+   {
+    "id": "t10",
+    "text": "[gently] I was scared too, कालू. [whispers] My knees are still wobbling.",
+    "file": "eleven/mp3/tiger_88ce1d8fdb54ddb0.mp3"
+   },
+   {
+    "id": "t11",
+    "text": "[softly] I was so scared, Whisker. Both times.",
+    "file": "eleven/mp3/tiger_dd22aaacf6978160.mp3"
+   },
+   {
+    "id": "t12",
+    "text": "[curious] Did anybody ever dare you to do something? [softly] What did your tummy say?",
+    "file": "eleven/mp3/tiger_91ced9124969053c.mp3"
+   },
+   {
+    "id": "t13",
+    "text": "[yawns] Whisker? My tummy's saying something else now. [sleepy] It says... goodnight.",
+    "file": "eleven/mp3/tiger_8f206836b923da6a.mp3"
+   }
+  ],
+  "prompt": "[defensive] I'm NOT scared!\n\n[nervous] Well... I could do that.\n\n[whispers] Whisker? If I don't do it, they'll all laugh at me. [voice breaking] But if I do it, शेरू might bite me.\n\n[sad] Kaalu's never scared of anything.\n\n[curious] Did you jump it?\n\n[giggles] Poor Whisker!\n\n[quietly] It says no. [nervous] But saying no is even scarier than the dog.\n\n[nervous] No. [bravely] No, thank you. I don't want to. And I'm not going to.\n\n[nervous] Hello, शेरू. [softly] She's only little. She fell. We're just going home.\n\n[whispers] Come on, मिठू. Nice and slowly. I've got you.\n\n[gently] I was scared too, कालू. [whispers] My knees are still wobbling.\n\n[softly] I was so scared, Whisker. Both times.\n\n[curious] Did anybody ever dare you to do something? [softly] What did your tummy say?\n\n[yawns] Whisker? My tummy's saying something else now. [sleepy] It says... goodnight."
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[gently] Oh, Tiger. That's a very big worry to take to bed. [softly] I'm glad you told me.",
+    "file": "eleven/mp3/whisker_fedda45f1c977a2a.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[chuckles] Is that what he told you?",
+    "file": "eleven/mp3/whisker_e8d790a8fd9a1b84.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[thoughtful] When I was as small as you, somebody dared me to jump over the big drain. [softly] My whole tummy said no. But I didn't want them to laugh at me.",
+    "file": "eleven/mp3/whisker_5bebd68e548bfddb.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[amused] I jumped half of it. [laughs] I smelled for a week.",
+    "file": "eleven/mp3/whisker_f1df392d5745d557.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[softly] I wish I'd listened to my tummy. [gently] What does yours say?",
+    "file": "eleven/mp3/whisker_894c936fa580e7ca.mp3"
+   },
+   {
+    "id": "w6",
+    "text": "[warmly] I know it is. [softly] Whatever you say tomorrow, you're coming home to me.",
+    "file": "eleven/mp3/whisker_3b2d67e7be2a7c48.mp3"
+   },
+   {
+    "id": "w7",
+    "text": "[warmly] I know. I was watching you. [softly] I was scared too. And I was so proud.",
+    "file": "eleven/mp3/whisker_546b0fbb268c9bc6.mp3"
+   },
+   {
+    "id": "w8",
+    "text": "[gently] It's all right to say no. I'd still think you were brave.",
+    "file": "eleven/mp3/whisker_a8c198782fa7e141.mp3"
+   },
+   {
+    "id": "w9",
+    "text": "[warmly] Brave isn't always big and loud, little one. [softly] Sometimes it's one very small no.",
+    "file": "eleven/mp3/whisker_9f1b527835776c9c.mp3"
+   }
+  ],
+  "prompt": "[gently] Oh, Tiger. That's a very big worry to take to bed. [softly] I'm glad you told me.\n\n[chuckles] Is that what he told you?\n\n[thoughtful] When I was as small as you, somebody dared me to jump over the big drain. [softly] My whole tummy said no. But I didn't want them to laugh at me.\n\n[amused] I jumped half of it. [laughs] I smelled for a week.\n\n[softly] I wish I'd listened to my tummy. [gently] What does yours say?\n\n[warmly] I know it is. [softly] Whatever you say tomorrow, you're coming home to me.\n\n[warmly] I know. I was watching you. [softly] I was scared too. And I was so proud.\n\n[gently] It's all right to say no. I'd still think you were brave.\n\n[warmly] Brave isn't always big and loud, little one. [softly] Sometimes it's one very small no."
+ },
+ {
+  "role": "kitten",
+  "voice_id": "XvLoeRMiL61xTijlXYxl",
+  "lines": [
+   {
+    "id": "m1",
+    "text": "[scared] Tiger! Help!",
+    "file": "eleven/mp3/kitten_21da7096700e2e04.mp3"
+   }
+  ],
+  "prompt": "[scared] Tiger! Help!"
+ }
+]

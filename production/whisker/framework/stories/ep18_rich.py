@@ -1,18 +1,17 @@
-"""Episode 18: Whoever Knows Enough Is Rich (rich and poor).
-Episode-specific cast (the ginger stranger) and props (full moon, parting clouds, moonlight wash, treasures,
-half fish, warm hollow, far window, Sultan's yellow house window) live in this file, so shared framework code
-is untouched."""
+"""Episode 18: The Fish Thief Who Got Tucked In (was: Whoever Knows Enough Is Rich) (enough). Remade 2026-12-22 like season 1: a thin stranger takes the last half
+fish, Tiger feels poor, and the two of them find out what they've got. Voices: ElevenLabs (tts='eleven').
+The ginger tom, the full moon, the washing line and Sultan's window are episode props, registered here only."""
 import random
-import whisker.engine as E
+import numpy as np
 from whisker.engine import *
+from whisker.remake import *
+import whisker.engine as E
 
 S = SPOTS
 EP = Episode(
-    id='ep18', title='Whoever Knows Enough Is Rich',
-    nugget='Whoever knows they have enough is truly rich.',
-    nugget_sub='Riches you must guard keep you awake. Riches you can share let you sleep. The moon, a friend, '
-               'a warm spot shared, can never be stolen.',
-    source='Tao Te Ching, chapter 33, and the Zen tale of Ryokan and the moon', tod='night', rain=False, seed=18)
+    id='ep18', title='The Fish Thief Who Got Tucked In',
+    nugget='Half a fish, a whole moon. Yum!',
+    source='Tao Te Ching, chapter 33, and the Zen tale of Ryokan and the moon', tod='night', rain=False, seed=18, rules=True, tts='eleven')
 
 GINGER = dict(body='#b85a26', shade='#8a3e18', light='#de8a4c', white='#efd6b0',
               eye='#ffe84a', ear='#d39484', stripe='#7a3210', notch=True, eye_size=0.95,
@@ -20,29 +19,39 @@ GINGER = dict(body='#b85a26', shade='#8a3e18', light='#de8a4c', white='#efd6b0',
 E.CAST['ginger'] = dict(pal=GINGER, voice='bruno', size=0.92, sub='#ffc9a0')
 
 EP.lines([
-    ('n1', 'narrator', 'One cold night, a stranger came to the alley.'),
-    ('n2', 'narrator', 'A ginger tom, thin as a broom handle, with hungry yellow eyes.'),
-    ('n4', 'narrator', "Tiger woke to a scraping sound. The stranger was nosing at the half fish, saved for morning."),
-    ('t1', 'tiger', "Thief! Whisker, wake up! He's robbing you!"),
-    ('w1', 'whisker', "You've come a long way, to find so little. I'm sorry there isn't more."),
-    ('n6a', 'narrator', 'Then he nudged the fish toward the stranger, and gave up his warm, dry bed.'),
-    ('n7b', 'narrator', 'Then hunger won. He snatched the fish, and vanished over the wall.'),
-    ('t2', 'tiger', 'You just gave it to him! Our breakfast! And your bed!'),
-    ('w2', 'whisker', "He was hungry. And now he isn't, a little."),
-    ('t3', 'tiger', "We have nothing, Whisker. We're poor. Sultan has a velvet cushion, and cream every day."),
-    ('n9', 'narrator', 'In its big lit window, Sultan was pacing. Back and forth. Glancing at his cushion and his saucer, as if checking they were still there.'),
-    ('n8', 'narrator', 'Whisker only tipped his head, toward the yellow house.'),
-    ('w3', 'whisker', "He'll be up all night now. Guarding."),
-    ('w4', 'whisker', 'When you have a lot, you spend your nights afraid of losing it. When you have little, you can sleep anywhere.'),
-    ('w5', 'whisker', 'Besides, we are not as poor as you think.'),
-    ('n10', 'narrator', 'The clouds had parted. Above the wires and washing lines hung the full moon, pouring silver over the alley.'),
-    ('w6', 'whisker', 'Poor fellow. I wish I could have given him this moon.'),
-    ('n11', 'narrator', 'And it came to Tiger, slowly, that the moon belonged to whoever looked at it. Nobody could steal it. Nobody had to guard it.'),
-    ('t4', 'tiger', 'I think, we might be the richest cats in the lane.'),
-    ('n12', 'narrator', 'Whisker purred, very softly.'),
-    ('n13', 'narrator', 'The next week, the ginger tom came back. Not to steal. He set down a fish head, and asked, a little awkwardly, if there was room.'),
-    ('n14', 'narrator', 'There was.'),
-    ('w7', 'whisker', 'Whoever knows they have enough, is truly rich.'),
+    ('co1', 'narrator', '[whispers] It was the middle of the night. Everybody was asleep. And somebody was creeping down the lane.'),
+    ('co2', 'narrator', "[whispers] He came closer. And closer. And he sniffed... at Tiger's breakfast!"),
+    ('co3', 'tiger', '[gasps] Thief! Whisker, wake up!'),
+    ('co4', 'narrator', '[playful] And Whisker opened one eye. And then he did something that Tiger could NOT believe.'),
+    ('n1', 'narrator', '[softly] The stranger was a ginger cat. He was as thin as a broom. And he was shivering all over.'),
+    ('w1', 'whisker', "[gently] Hello. You've come a long way, haven't you? [softly] When did you last eat?"),
+    ('g1', 'ginger', "[gruffly] I don't remember."),
+    ('n2', 'narrator', '[softly] So Whisker pushed the fish across to him. It was only half a fish. And it was all they had.'),
+    ('w2', 'whisker', "[kindly] Go on. It's yours. And you can have my bed, too. It's still warm."),
+    ('n3', 'narrator', '[softly] The stranger looked at the fish. He looked at Whisker. [excited] And then he grabbed it, and he ran!'),
+    ('t1', 'tiger', "[outraged] Whisker! That was our BREAKFAST! And he didn't even say thank you!"),
+    ('w3', 'whisker', "[gently] He was hungry, Tiger. [softly] And now he's a little bit less hungry."),
+    ('t2', 'tiger', "[upset] But now WE haven't got anything. We're poor, Whisker. [sad] Sultan's got a velvet cushion. And cream, every single day."),
+    ('w4', 'whisker', '[amused] He has. Come and look at him.'),
+    ('n4', 'narrator', '[playful] And there was Sultan, in his big, bright window. He was walking up and down, and up and down. He looked at his cushion. He looked at his cream. And he looked at the door.'),
+    ('t3', 'tiger', "[puzzled] Why isn't he asleep?"),
+    ('w5', 'whisker', "[softly] He's afraid that somebody will take it all."),
+    ('w6', 'whisker', "[thoughtful] I found a great big fish once. I was so afraid of losing it, I sat on it all night. [amused] I didn't sleep. And I didn't eat it, either."),
+    ('t4', 'tiger', '[giggles] You SAT on it?'),
+    ('w7', 'whisker', '[chuckles] It was very cold. And very slimy.'),
+    ('n5', 'narrator', '[in wonder] And just then, the clouds rolled away. And there was the moon. It was big, and round, and it poured silver all over the lane.'),
+    ('t5', 'tiger', '[in awe] Ohhh. [softly] Whose is it?'),
+    ('w8', 'whisker', "[warmly] It's yours, if you look at it. And nobody can ever take it away."),
+    ('w9', 'whisker', "[wistful] I wish he'd waited. I'd have liked to give him the moon, as well."),
+    ('t6', 'tiger', "[thoughtful] I'm still a bit hungry. [softly] But I'm warm. And I've got you. And I've got a moon."),
+    ('w10', 'whisker', "[warmly] Then we're very rich, you and I."),
+    ('n6', 'narrator', "[softly] And the next week, somebody came down the lane again. It was the ginger cat. And this time, he'd brought something with him."),
+    ('g2', 'ginger', "[awkwardly] It's only a fish head. [softly] But it's for you. Is there... is there any room?"),
+    ('t7', 'tiger', "[warmly] You can have my side. It's the warm one."),
+    ('t8', 'tiger', '[curious] What have you got, that nobody can take away?'),
+    ('w11', 'whisker', "[fondly] I've got a moon. And I've got a friend. [softly] And there's always room for one more."),
+    ('t9', 'tiger', "[sleepy] Whisker? Sultan's still awake. [yawns] Poor Sultan."),
+    ('w12', 'whisker', "[warmly] We've got enough, little one. [softly] And enough is such a lot."),
 ])
 
 
@@ -344,7 +353,7 @@ def _sultan(ctx, t, look_back=0.0):
     u = (t % per) / per
     k = u * 2 if u < 0.5 else 2 - u * 2
     face = 1 if u < 0.5 else -1
-    x = lerp(WX0 + 185, WX1 - 185, k)
+    x = lerp(WX0 + 235, WX1 - 235, k)
     # puffed-out tail: a fuzzy halo behind the tail
     sc = 1.02
     bx, by = x - face * 150 * sc, FLOOR - 235 * sc
@@ -528,215 +537,131 @@ PROPS.update(fullmoon=fullmoon, clouds=clouds, washing=washing, moonwash=moonwas
 
 # ================================================================ staging
 NOPUD = dict(puddle_on=False)
+
+
+def moonwash_all(ctx, x, y, s=1.0, t=0.0, a=1.0):
+    """The moonlight, carried on down below the picture's old bottom edge (these cameras look lower)."""
+    ctx.save()
+    ctx.scale(1, 2200 / 1920)
+    moonwash(ctx, x, y, s, t, a)
+    ctx.restore()
+
+
+PROPS['moonwash'] = moonwash_all
 CARD = S['CARD']
-TB = (880, 1795)                        # Tiger's sleeping spot
-G_NOSE = (715, 1748)                    # the stranger at Whisker's things
-TREAS = ('treasures', 556, 1812, 0.8)
-FISH0, FISH1 = (615, 1800), (668, 1798)
-WB, TC = (585, 1668), (795, 1708)       # Whisker on the cold bricks, Tiger beside him
+W_AT, T_AT = (395, 1880), (630, 1885)
+Wh = lambda **k: Actor('whisker', 'sit', at=W_AT, tail_side=-1, **k)
+Ti = lambda **k: Actor('tiger', 'sit', at=T_AT, **k)
+TWO = lambda z0=1.8, z1=1.95: move((510, 1740, z0), (510, 1735, z1))
+CW = lambda k0=1.7, k1=2.0: close('whisker', W_AT, k0, k1)
+CT = lambda k0=1.8, k1=2.2: close('tiger', T_AT, k0, k1)
+TREAS = ('treasures', 545, 1842, 0.8)
+FISH0 = (560, 1862)                     # the half fish, by Whisker's bed
+FISH1 = (600, 1885)                     # pushed across to the stranger
+FISH = lambda p, s=0.8: ('hfish', p[0], p[1], s)
+G_AT = (715, 1845)                      # the stranger, across from Whisker
+GS_ = lambda **k: Actor('ginger', 'sit', at=G_AT, **k)
 MOONP = ('fullmoon', *MOON_AT, 1.0)
 WASHL = ('washing', 255, 520, 1.0)
 CLOSED = ('clouds', *MOON_AT, 1.0, dict(open=0.0))
 SKY_SHUT = [WASHL, CLOSED]
 SKY_OPEN = [MOONP, WASHL, ('clouds', *MOON_AT, 1.0, dict(open=1.0))]
 FAR = ('farwin', *FARWIN, 0.42)
-SILVER = (0.74, 0.8, 1.0)
+SILVER = dict(tint=(0.8, 0.85, 1.02), props_front=[('moonwash', 0, 0, 1)], **NOPUD)
 gsc = lambda y: depth_scale(y) * 0.92
+W_CURL = lambda **k: Actor('whisker', 'curl', at=(440, 1868), **k)
+TB = (810, 1880)
+T_CURL = lambda **k: Actor('tiger', 'curl', at=TB, scale=0.8, **k)
 
 
 def lin(a, b, t0, t1):
     return lambda tl, d: lerp(a, b, min(max((tl - t0) / (t1 - t0), 0), 1))
 
 
-W_CURL = lambda **k: Actor('whisker', 'curl', at=CARD, **k)
-W_B = lambda **k: Actor('whisker', 'sit', at=WB, **k)
-T_CURL = lambda **k: Actor('tiger', 'curl', at=TB, **k)
-T_C = lambda **k: Actor('tiger', 'sit', at=TC, **k)
+# ---- cold open: somebody in the lane
+G1, G_NOSE = (640, 1400), (672, 1800)
+EP.shot('cold1', lines=['co1'], pre=0.6, post=0.3, music='tension', **NOPUD, cam=move((580, 1200, 1.35), (600, 1290, 1.7)), sfx=[(1.0, 'tiptoe'), (4.4, 'tiptoe')],
+        props_back=[FAR], actors=[Actor('ginger', 'walk', at=(745, 1090), to=G1, move=(0.4, 8.0), then='walk', head_down=0.3, tail_up=0.12, face=-1)])
+EP.shot('cold2', lines=['co2'], pre=0.3, post=0.5, **NOPUD, cam=move((560, 1560, 1.4), (580, 1750, 1.7), 0.3, 4.5), sfx=[(0.6, 'tiptoe')],
+        props_front=[FISH((590, 1905))],
+        actors=[W_CURL(), Actor('ginger', 'walk', at=G1, to=G_NOSE, move=(0.2, 4.8), then='walk', head_down=ease(0.3, 0.5, 4.5, 5.5), tail_up=0.12, face=-1)])
+EP.shot('cold3', lines=['co3'], pre=0.1, post=0.4, music='playful', **NOPUD, cam=close('tiger', T_AT, 1.8, 2.0), sfx=[(0.1, 'meow')],
+        actors=[Ti(mood='alert', fur_spiky=1, brows=0.7, smile=-1, look=(-0.6, 0.1), eye=1, head_dy=ease(8, -4, 0, 0.4))])
+EP.shot('cliffhanger', lines=['co4'], pre=0.4, post=1.0, **NOPUD, cam=move((530, 1770, 1.7), (530, 1770, 1.75)), props_front=[FISH((590, 1905))],
+        actors=[W_CURL(eye=ease(0, 0.85, 1.0, 1.8), head_lift=ease(0, 0.5, 2.6, 4), look=(0.8, 0), smile=ease(0, 1, 5, 6.5)),
+                GS_(eye=1, look=(-0.8, 0.1), brows=-0.8, smile=-0.8, head_dx=shaky(1.0))])
+intro_slot(EP, **NOPUD)
+EP.shot('title', dur=4.2, cam=move((560, 760, 1.05), (540, 960, 1.02)), music='intro', **NOPUD, props_back=SKY_SHUT + [FAR])
 
-# ================================================================ shots
-EP.shot('title', dur=6.0, cam=move((600, 560, 1.12), (540, 980, 1.02)), music='intro', **NOPUD,
-        props_back=SKY_SHUT + [FAR, TREAS, ('hfish', *FISH0, 0.62)],
-        actors=[W_CURL(), T_CURL()])
+# ---- half a fish
+EP.shot('thin', lines=['n1'], pre=0.5, post=0.5, fade=True, music='sad', **NOPUD, cam=close('ginger', G_AT, 1.6, 2.0),
+        actors=[GS_(eye=1, brows=-0.8, smile=-0.9, look=lambda tl, d: (math.sin(tl * 1.1) * 0.7, 0.2), head_dx=shaky(1.4), head_dy=6)])
+EP.shot('hello', lines=['w1', 'g1'], pre=0.4, gap=0.6, post=0.5, music='calm', **NOPUD, cam=move((560, 1720, 1.6), (560, 1715, 1.75)), props_back=[FISH(FISH0)],
+        actors=[Wh(look=(0.7, 0.1), eye=0.85, brows=-0.6, smile=0.6, tilt=0.07), GS_(eye=0.95, look=ease_look((-0.8, 0.1), (0, 0.8), 5, 6), brows=-0.8, smile=-0.8, head_dx=shaky(0.9), head_dy=6)])
+EP.shot('gives', lines=['n2', 'w2'], pre=0.4, gap=0.4, post=0.6, **NOPUD, cam=move((560, 1735, 1.65), (560, 1730, 1.85)),
+        props_front=[('hfish', ease(505, FISH1[0], 1.4, 3.2), 1905, 0.8)],
+        actors=[Wh(look=ease_look((0.5, 0.8), (0.7, 0), 3.4, 4.2), eye=0.8, brows=-0.4, smile=1), GS_(eye=1, look=ease_look((-0.7, 0.6), (-0.8, 0), 6, 7), brows=-0.7, smile=-0.4, head_dy=4)])
+T_RUN = 5.9
+GX, GY = lin(G_AT[0], 1330, T_RUN, T_RUN + 1.0), lin(G_AT[1], 1640, T_RUN, T_RUN + 1.0)
+EP.shot('snatch', lines=['n3'], pre=0.3, post=1.0, music='playful', **NOPUD, cam=move((570, 1720, 1.6), (560, 1715, 1.55)), sfx=[(T_RUN - 0.4, 'slide_up'), (T_RUN, 'footsteps')],
+        props_front=[('hfish', lambda tl, d: lerp(FISH1[0], G_AT[0] + 125 * gsc(G_AT[1]), smooth((tl - T_RUN + 0.6) / 0.5)) if tl < T_RUN else GX(tl, d) + 130 * gsc(GY(tl, d)),
+                      lambda tl, d: lerp(1905, G_AT[1] - 150 * gsc(G_AT[1]), smooth((tl - T_RUN + 0.6) / 0.5)) if tl < T_RUN else GY(tl, d) - 150 * gsc(GY(tl, d)), 0.8)],
+        actors=[Wh(look=(0.7, 0.1), eye=0.85, smile=ease(0.8, 0.3, 6, 7), brows=ease(-0.3, -0.7, 6, 7)),
+                during(GS_(eye=1, brows=-0.6, smile=-0.3, look=lambda tl, d: (-0.7, 0.7) if tl < 2.6 else (-0.8, -0.1)), 0, T_RUN),
+                during(Actor('ginger', 'run', at=G_AT, to=(1330, 1640), move=(T_RUN, T_RUN + 1.0), then=None, face=1), T_RUN, 99)])
 
-EP.shot('stranger', lines=['n1'], pre=0.8, post=1.0, music='tension', **NOPUD,
-        cam=move((600, 1180, 1.5), (610, 1260, 1.75)), sfx=[(0.6, 'footsteps')],
-        props_back=[FAR],
-        actors=[Actor('ginger', 'walk', at=(760, 1075), to=(650, 1400), move=(0.3, 5.2), then='walk', head_down=0.3,
-                      tail_up=0.12, face=-1)])
-
-G1 = (650, 1400)
-EP.shot('thin', lines=['n2'], pre=0.4, post=0.7, **NOPUD,
-        cam=move(frame_on(G1, 'ginger', zoom=2.5), frame_on(G1, 'ginger', zoom=3.1)),
-        actors=[Actor('ginger', 'sit', at=G1, mood='alert', eye=1.0, brows=0.3,
-                      look=lambda tl, d: (math.sin(tl * 1.3) * 0.85, 0.15 + 0.2 * math.sin(tl * 0.7)),
-                      head_dx=lambda tl, d: math.sin(tl * 1.3) * 9, tilt=lambda tl, d: math.sin(tl * 1.3) * 0.05)])
-
-EP.shot('slunk', dur=3.4, **NOPUD,
-        cam=move((610, 1400, 1.6), (545, 1650, 1.42), 0.2, 3.2), sfx=[(0.3, 'footsteps')],
-        props_back=[TREAS, ('hfish', *FISH0, 0.62)],
-        actors=[Actor('ginger', 'walk', at=G1, to=G_NOSE, move=(0.1, 3.1), then='walk', head_down=0.35, tail_up=0.12, face=-1),
-                W_CURL(), T_CURL()])
-
-EP.shot('scrape', lines=['n4'], pre=0.6, post=0.7, **NOPUD,
-        cam=move((840, 1730, 2.2), (600, 1730, 2.2), 2.6, 5.4), sfx=[(0.5, 'tap'), (1.1, 'tap'), (1.9, 'tap'), (6.5, 'tap')],
-        props_back=[TREAS, ('hfish', lambda tl, d: FISH0[0] + 5 * math.sin(tl * 2.4), FISH0[1], 0.62)],
-        actors=[W_CURL(),
-                Actor('ginger', 'eat', at=G_NOSE, face=-1),
-                T_CURL(eye=ease(0.0, 1.0, 1.4, 2.0), head_lift=ease(0, 0.7, 1.6, 2.4), look=(-0.8, -0.1))])
-
-EP.shot('thief', lines=['t1'], pre=0.3, post=0.6, **NOPUD,
-        cam=move((835, 1712, 2.2, ), (830, 1700, 2.35), shake=0.5), sfx=[(0.1, 'meow')],
-        actors=[Actor('ginger', 'walk', at=G_NOSE, face=-1, head_down=0.45, tail_up=0.3),
-                Actor('tiger', 'sit', at=TB, mood='alert', fur_spiky=1, brows=1.0, look=(-0.85, 0.0), eye=1.0,
-                      tilt=lambda tl, d: 0.05 * math.sin(tl * 5))])
-
-EP.shot('froze', dur=2.3, **NOPUD,
-        cam=move((530, 1690, 1.85), (515, 1695, 2.0)),
-        props_back=[TREAS, ('hfish', *FISH0, 0.62)],
-        actors=[W_CURL(eye=ease(0.0, 0.7, 0.4, 1.2), head_lift=ease(0, 0.45, 0.6, 1.6), look=(0.8, 0.0)),
-                Actor('ginger', 'walk', at=G_NOSE, face=-1, head_down=0.42, tail_up=0.25, eye=1.0)])
-
-EP.shot('sorry', lines=['w1'], pre=0.6, post=0.9, music='calm', **NOPUD,
-        cam=move(frame_on(CARD, 'whisker', 'curl', 2.2), frame_on(CARD, 'whisker', 'curl', 2.6)),
-        props_back=[TREAS],
-        actors=[W_CURL(eye=0.6, head_lift=0.5, look=(0.8, -0.05), smile=0.35)])
-
-WN = (430, 1786)
-EP.shot('gives', lines=['n6a'], pre=0.5, post=0.9, **NOPUD,
-        cam=move((560, 1700, 1.9), (590, 1705, 2.05)),
-        props_back=[TREAS], props_front=[('hfish', ease(FISH0[0], FISH1[0], 1.4, 3.0), FISH0[1], 0.62)],
-        actors=[Actor('whisker', 'walk', at=WN, face=1, head_down=0.78, tail_up=0.5, eye=0.6),
-                Actor('ginger', 'walk', at=(790, 1750), face=-1, head_down=0.2, tail_up=0.3, eye=1.0)])
-
-EP.shot('leaves', dur=3.1, **NOPUD,
-        cam=move((520, 1680, 1.7), (470, 1700, 1.95), 1.4, 3.8), sfx=[(0.5, 'footsteps')],
-        props_back=[('hollow', CARD[0] - 10, CARD[1] - 6, 0.84, dict(a=ease(0, 1, 0.6, 2.0))), TREAS],
-        props_front=[('hfish', *FISH1, 0.62)],
-        actors=[Actor('whisker', 'walk', at=WN, to=WB, move=(0.3, 2.9), then='sit', tail_up=0.5, eye=0.55,
-                      look=(0.3, 0.2), smile=0.3),
-                Actor('ginger', 'walk', at=(790, 1750), face=-1, head_down=0.2, tail_up=0.3, eye=1.0)])
-
-GS = (790, 1750)
-EP.shot('stares', dur=2.1, **NOPUD,
-        cam=move(frame_on(GS, 'ginger', zoom=2.2), frame_on(GS, 'ginger', zoom=2.5)),
-        props_front=[('hfish', *FISH1, 0.62)],
-        actors=[W_B(look=(0.6, 0.3), eye=0.5, smile=0.4),
-                Actor('ginger', 'sit', at=GS, eye=1.0, brows=-0.5, tilt=ease(0, 0.16, 0.3, 1.0),
-                      look=lambda tl, d: (-0.8 if (tl < 1.0 or tl > 1.7) else 0.8, -0.2))])
-
-GX = lin(GS[0], 1290, 1.5, 2.5)
-GY = lin(GS[1], 1540, 1.5, 2.5)
-EP.shot('snatch', lines=['n7b'], pre=0.3, post=0.9, **NOPUD,
-        cam=move((640, 1640, 1.5), (650, 1630, 1.55)), sfx=[(1.4, 'whoosh'), (1.5, 'footsteps')],
-        props_back=[('hollow', CARD[0] - 10, CARD[1] - 6, 0.84), TREAS],
-        props_front=[('hfish', lambda tl, d: (lerp(FISH1[0], GS[0] + 120 * gsc(GS[1]), smooth((tl - 0.9) / 0.5)) if tl < 1.5
-                                             else GX(tl, d) + 130 * gsc(GY(tl, d))),
-                      lambda tl, d: (lerp(FISH1[1], GS[1] - 150 * gsc(GS[1]), smooth((tl - 0.9) / 0.5)) if tl < 1.5
-                                     else GY(tl, d) - 150 * gsc(GY(tl, d))), 0.62)],
-        actors=[W_B(look=(0.7, 0.2), eye=0.5, smile=0.4),
-                Actor('ginger', 'run', at=GS, to=(1290, 1540), move=(1.5, 2.5), then='run', face=1),
-                T_CURL(eye=1.0, head_lift=0.8, look=lambda tl, d: (-0.8 if tl < 1.8 else 0.9, -0.2))])
-
-EP.shot('outrage', lines=['t2'], pre=0.5, post=0.6, music='playful', **NOPUD,
-        cam=move(two_shot(WB, TC, 1.85), two_shot(WB, TC, 2.0)),
-        props_back=[('hollow', CARD[0] - 10, CARD[1] - 6, 0.84, dict(a=0.7))],
-        actors=[W_B(look=(0.7, 0.2), eye=0.5, smile=0.3),
-                T_C(mood='alert', fur_spiky=1, brows=1.0, look=(-0.8, -0.2), tilt=lambda tl, d: 0.07 * math.sin(tl * 4.5),
-                    paw_raise=lambda tl, d: 0.5 * abs(math.sin(tl * 2.2)))])
-
-EP.shot('hungry', lines=['w2'], pre=0.5, post=0.9, music='calm', **NOPUD,
-        cam=move(frame_on(WB, 'whisker', zoom=2.4), frame_on(WB, 'whisker', zoom=2.7)),
-        actors=[W_B(look=(0.6, 0.1), eye=0.5, smile=0.45), T_C(look=(-0.8, -0.2), brows=0.6)])
-
-EP.shot('poor', lines=['t3'], pre=0.5, post=0.8, music='sad', **NOPUD,
-        cam=move(frame_on(TC, 'tiger', zoom=2.4), frame_on(TC, 'tiger', zoom=2.8)),
-        actors=[W_B(look=(0.6, 0.1), eye=0.5),
-                T_C(look=lambda tl, d: (-0.6, ease(-0.2, 0.7, 0.5, 3.0)(tl, d)), brows=ease(0.6, -0.5, 0.5, 3.0),
-                    head_dy=ease(0, 10, 0.5, 3.0), eye=0.85)])
-
-EP.shot('tips', lines=['n8'], pre=0.5, post=0.7, **NOPUD,
-        cam=move((640, 1560, 1.75), (545, 1010, 1.75), 1.4, 4.2),
-        props_back=[FAR],
-        actors=[W_B(look=lambda tl, d: (ease(0.5, -0.7, 0.6, 1.6)(tl, d), -0.3), eye=0.5, tilt=ease(0, -0.2, 0.8, 1.8), head_dx=ease(0, -10, 0.8, 1.8),
-                    smile=0.3),
-                T_C(look=lambda tl, d: (-0.7, ease(0.6, -0.6, 1.4, 2.6)(tl, d)), brows=-0.2, head_dy=ease(10, 0, 1.4, 2.6))])
-
-EP.shot('pacing', lines=['n9', 'w3'], pre=0.6, gap=0.6, post=0.9, music='tension', fade=True, props=False, tint=(0.86, 0.84, 0.98),
-        cam=move((624, 1065, 1.46), (624, 1082, 1.85)), sfx=[(1.0, 'bell'), (4.2, 'bell'), (7.4, 'bell'), (10.6, 'bell'), (13.4, 'bell')],
+# ---- are we poor?
+EP.shot('breakfast', lines=['t1'], pre=0.3, post=0.4, fade=True, **NOPUD, cam=TWO(1.8, 1.95),
+        actors=[Wh(look=(0.7, 0.1), eye=0.8, brows=-0.3, smile=0.5), Ti(mood='alert', brows=1.0, smile=-1, fur_spiky=0.6, look=ease_look((0.8, 0), (-0.8, 0), 0.2, 0.9), eye=1, tail=0.8)])
+EP.shot('less_hungry', lines=['w3'], pre=0.3, post=0.5, music='calm', **NOPUD, cam=CW(), actors=[Wh(look=(0.6, 0.1), eye=0.8, brows=-0.6, smile=0.7, tilt=0.06)])
+EP.shot('poor', lines=['t2'], pre=0.3, post=0.5, music='sad', **NOPUD, cam=CT(1.8, 2.2), actors=[Ti(look=ease_look((-0.6, 0), (0, 0.8), 3, 4), eye=0.95, head_dy=ease(0, 6, 3, 4), **SAD)])
+EP.shot('look_at_him', lines=['w4'], pre=0.3, post=0.8, music='playful', **NOPUD, cam=move((520, 1740, 1.8), (545, 1050, 1.7), 1.9, 4.0), props_back=[FAR],
+        actors=[Wh(look=ease_look((0.6, 0), (0.2, -0.9), 1.2, 1.9), eye=0.85, smile=0.9), Ti(look=ease_look((-0.6, 0), (0, -0.9), 1.6, 2.3), eye=1, brows=-0.5, smile=-0.4)])
+EP.shot('pacing', lines=['n4'], pre=0.6, post=0.7, fade=True, props=False, tint=(0.86, 0.84, 0.98), cam=move((624, 1065, 1.46), (624, 1082, 1.8)), sfx=[(1.0, 'tiptoe'), (6.0, 'tiptoe')],
         props_back=[('house', 0, 0, 1)])
+EP.shot('afraid', lines=['t3', 'w5'], pre=0.4, gap=0.4, post=0.6, fade=True, music='calm', **NOPUD, cam=TWO(1.85, 1.95),
+        actors=[Wh(look=(0.6, -0.1), eye=0.8, brows=-0.5, smile=0.3), Ti(look=ease_look((0.1, -0.9), (-0.7, 0), 1.6, 2.4), eye=1, brows=-0.5, smile=-0.2)])
+EP.shot('big_fish', lines=['w6'], pre=0.3, post=0.4, music='wise', **NOPUD, cam=CW(1.7, 2.05),
+        actors=[Wh(look=ease_look((0.6, 0), (-0.3, -0.5), 0.8, 1.8), eye=0.8, brows=-0.4, smile=ease(0.3, 1.1, 5.5, 7))])
+EP.shot('slimy', lines=['t4', 'w7'], pre=0.1, gap=0.4, post=0.6, music='playful', **NOPUD, cam=TWO(1.9, 2.05),
+        actors=[Wh(look=(0.7, 0.1), eye=0.75, smile=1.2), Ti(look=(-0.7, 0), eye=1, smile=1.3, brows=-0.2, tilt=lambda tl, d: 0.07 * math.sin(tl * 9) if tl < 2 else 0)])
 
-
-EP.shot('lot', lines=['w4', 'w5'], pre=0.6, gap=0.7, post=0.9, music='wise', fade=True, **NOPUD,
-        cam=move(frame_on(WB, 'whisker', zoom=2.3), frame_on(WB, 'whisker', zoom=2.75)),
-        actors=[W_B(look=lambda tl, d: (0.5, ease(0.1, -0.9, d - 1.5, d - 0.5)(tl, d)), eye=0.5, smile=0.45,
-                    head_dy=lambda tl, d: ease(0, -8, d - 1.5, d - 0.5)(tl, d)),
-                T_C(look=(-0.8, -0.2), eye=1.0)])
-
-EP.shot('parted', lines=['n10'], pre=1.2, post=0.8, music='reveal', tint=SILVER, **NOPUD,
-        cam=move((660, 380, 1.55), (540, 1215, 1.0), 5.8, 10.2), sfx=[(0.3, 'whoosh')],
-        props_back=[MOONP, WASHL, ('clouds', *MOON_AT, 1.0, dict(open=ease(0, 1, 0.2, 3.4))), FAR],
+# ---- the moon
+EP.shot('parted', lines=['n5'], pre=0.8, post=0.8, music='reveal', tint=(0.8, 0.85, 1.02), **NOPUD, cam=move((660, 380, 1.55), (540, 1160, 1.0), 6.0, 10.0), sfx=[(0.5, 'chime')],
+        props_back=[MOONP, WASHL, ('clouds', *MOON_AT, 1.0, dict(open=ease(0, 1, 0.6, 3.8))), FAR],
         props_front=[('moonwash', 0, 0, 1, dict(a=ease(0, 1, 2.4, 6.0)))],
-        actors=[W_B(look=(0.3, -0.9), eye=0.55, smile=0.5, head_dy=-8), T_C(look=(-0.1, -1.0), eye=1.0, head_dy=-8)])
+        actors=[Wh(look=(0.3, -0.9), eye=0.85, smile=0.9, head_dy=-8), Ti(look=(-0.1, -1.0), eye=1.0, head_dy=-8, smile=0.8)])
+EP.shot('whose', lines=['t5', 'w8'], pre=0.3, gap=0.6, post=0.8, **SILVER, cam=TWO(1.8, 2.0),
+        actors=[Wh(look=(0.6, 0), eye=0.8, smile=1, brows=-0.3, tilt=0.06), Ti(look=ease_look((0.1, -1), (-0.6, -0.2), 3.4, 4.4), eye=1, brows=-0.6, smile=0.9, head_dy=-4)])
+EP.shot('wish', lines=['w9'], pre=0.4, post=0.7, music='wise', **SILVER, cam=CW(1.7, 2.0), actors=[Wh(look=ease_look((0.3, -0.8), (0.9, -0.2), 0.8, 1.8), eye=0.8, brows=-0.6, smile=0.4)])
+EP.shot('got_you', lines=['t6', 'w10'], pre=0.4, gap=0.5, post=1.0, music='home', **SILVER, cam=TWO(1.85, 2.1),
+        actors=[Wh(look=(0.7, 0.1), eye=0.8, brows=-0.4, smile=1, tilt=ease(0, 0.08, 6, 8)), Ti(look=lambda tl, d: (0, 0.7) if tl < 2.6 else (-0.7, 0) if tl < 6 else (0.1, -0.8), eye=0.95, brows=-0.5, smile=ease(-0.2, 1, 2.6, 5))])
 
-EP.shot('wish', lines=['w6'], pre=0.7, post=1.1, music='wise', tint=SILVER, **NOPUD,
-        cam=move(frame_on(WB, 'whisker', zoom=2.2), frame_on(WB, 'whisker', zoom=2.6)),
-        props_front=[('moonwash', 0, 0, 1)],
-        actors=[W_B(look=lambda tl, d: (ease(0.3, 0.9, 0.4, 1.4)(tl, d), ease(-0.9, -0.25, 0.4, 1.4)(tl, d)), eye=0.5,
-                    smile=0.55, head_dy=-4),
-                T_C(look=(-0.7, -0.4), eye=1.0)])
+# ---- room for one more
+GW0, GW1 = (1180, 1800), (745, 1850)
+GWX, GWY = lin(GW0[0], GW1[0], 3.4, 6.8), lin(GW0[1], GW1[1], 3.4, 6.8)
+HX = lambda tl, d: GWX(tl, d) - 128 * gsc(GWY(tl, d)) if tl < 7.4 else lerp(GW1[0] - 128 * gsc(GW1[1]), 610, smooth((tl - 7.4) / 0.6))
+HY = lambda tl, d: GWY(tl, d) - 148 * gsc(GWY(tl, d)) if tl < 7.4 else lerp(GW1[1] - 148 * gsc(GW1[1]), 1900, smooth((tl - 7.4) / 0.6))
+T2 = (500, 1885)
+W2 = (300, 1862)
+EVE = dict(tod='sunset', **NOPUD)
+EP.shot('week', lines=['n6'], pre=0.7, post=0.8, fade=True, card='The next week', music='calm', **EVE, cam=move((540, 1600, 1.3), (560, 1700, 1.5), 0.3, 4.0), sfx=[(3.4, 'footsteps'), (8.0, 'tap')],
+        props_front=[('fish', HX, HY, 0.6)],
+        actors=[Actor('whisker', 'sit', at=(410, 1870), tail_side=-1, look=(0.8, 0), eye=0.85, smile=0.7),
+                Actor('ginger', 'walk', at=GW0, to=GW1, move=(3.4, 6.8), then='sit', face=-1, head_down=0.15, tail_up=0.35, look=(-0.6, 0.4), eye=0.9, brows=-0.6, smile=-0.2)])
+HEAD_ = ('fish', 610, 1900, 0.6)
+EP.shot('any_room', lines=['g2'], pre=0.3, post=0.5, **EVE, cam=close('ginger', GW1, 1.6, 1.9), actors=[Actor('ginger', 'sit', at=GW1, look=lambda tl, d: (-0.7, 0.1) if 2 < tl < 4 or tl > 5.4 else (0, 0.8), eye=0.95, brows=-0.8, smile=ease(-0.4, 0.4, 3, 6), head_dy=5)])
+EP.shot('my_side', lines=['t7'], pre=0.4, post=1.0, music='home', **EVE, cam=CT(1.8, 2.1), actors=[Ti(look=(0.8, 0), eye=1, brows=-0.4, smile=1.2, tilt=0.08)])
+EP.shot('tiger_asks', lines=['t8'], pre=0.6, post=2.0, fade=True, music='calm', **SILVER, cam=CT(1.8, 2.3), actors=[Ti(look=EYES, eye=1, brows=-0.4, smile=0.6, tilt=ease(0, 0.13, 1.5, 3))])
+EP.shot('one_more', lines=['w11'], pre=0.2, post=0.7, **SILVER, cam=CW(1.7, 2.0), actors=[Wh(look=EYES, eye=0.85, brows=-0.3, smile=1, tilt=0.06)])
+SLEEP = [Actor('ginger', 'curl', at=(755, 1800), scale=0.72, eye=0.0, smile=0.9), Actor('tiger', 'curl', at=(620, 1890), scale=0.8, eye=ease(0.8, 0.0, 3.6, 6), head_lift=ease(0.5, 0.05, 4, 6.5), look=(0.1, -0.6), smile=1)]
+EP.shot('poor_sultan', lines=['t9'], pre=0.6, post=4.2, music='home', **SILVER, cam=move((550, 1740, 1.75), (550, 1640, 1.45), 3, 8),
+        actors=[Actor('whisker', 'sit', at=(400, 1860), tail_side=-1, look=(0.6, 0.3), eye=0.75, smile=1.1)] + SLEEP)
+story_end(EP, 't9')
+EP.shot('end', lines=['w12'], pre=0.9, post=3.5, music='wise', **SILVER, cam=move((560, 1300, 1.12), (560, 1270, 1.16)), props_back=SKY_OPEN + [FAR],
+        actors=[Actor('whisker', 'sit', at=(400, 1860), tail_side=-1, look=EYES, eye=0.8, smile=1), SLEEP[0], Actor('tiger', 'curl', at=(620, 1890), scale=0.8, eye=0.0, smile=1)])
 
-EP.shot('came', lines=['n11'], pre=0.6, post=1.0, tint=SILVER, **NOPUD,
-        cam=move(frame_on(TC, 'tiger', zoom=2.5), (MOON_AT[0] - 20, MOON_AT[1] + 70, 1.7), 4.2, 9.5),
-        props_back=SKY_OPEN, props_front=[('moonwash', 0, 0, 1)],
-        actors=[W_B(look=(0.3, -0.9), eye=0.5, smile=0.5, head_dy=-6),
-                T_C(look=(-0.1, -1.0), eye=1.0, head_dy=-8, brows=-0.2, smile=ease(0, 0.6, 2.0, 4.0))])
-
-TCURL = (770, 1716)
-EP.shot('richest', lines=['t4'], pre=0.6, post=0.9, music='calm', tint=SILVER, **NOPUD,
-        cam=move(two_shot(WB, TCURL, 1.85, lift=120), two_shot(WB, TCURL, 2.1, lift=120)),
-        props_front=[('moonwash', 0, 0, 1)],
-        actors=[W_B(look=(0.6, 0.4), eye=0.5, smile=0.6),
-                Actor('tiger', 'curl', at=TCURL, eye=0.8, head_lift=0.55, look=(-0.3, -0.6), smile=0.8)])
-
-EP.shot('purr', lines=['n12'], pre=0.6, post=0.9, tint=SILVER, **NOPUD,
-        cam=move(frame_on(WB, 'whisker', zoom=2.4), frame_on(WB, 'whisker', zoom=2.9)),
-        props_front=[('moonwash', 0, 0, 1)],
-        actors=[W_B(look=(0.5, 0.5), eye=ease(0.45, 0.06, 0.8, 2.2), smile=0.85, blink=False,
-                    head_dx=lambda tl, d: 1.6 * math.sin(tl * 26), tilt=0.05),
-                Actor('tiger', 'curl', at=TCURL, eye=ease(0.6, 0.0, 1.0, 3.0), head_lift=ease(0.5, 0.1, 1.0, 3.0), smile=0.8)])
-
-GW0, GW1 = (1180, 1730), (815, 1765)
-GWX, GWY = lin(GW0[0], GW1[0], 2.4, 6.0), lin(GW0[1], GW1[1], 2.4, 6.0)
-HEAD = ('fish', lambda tl, d: (GWX(tl, d) - 150 * gsc(GWY(tl, d)) if tl < 6.8
-                               else lerp(GW1[0] - 150 * gsc(GW1[1]), 640, smooth((tl - 6.8) / 0.6))),
-        lambda tl, d: (GWY(tl, d) - 150 * gsc(GWY(tl, d)) if tl < 6.8
-                       else lerp(GW1[1] - 150 * gsc(GW1[1]), 1806, smooth((tl - 6.8) / 0.6))), 0.5)
-TW = (630, 1722)
-EP.shot('week', lines=['n13'], pre=0.9, post=1.0, fade=True, tod='sunset', music='finale', **NOPUD,
-        cam=move((560, 1500, 1.35), (590, 1650, 1.6), 0.3, 4.0), sfx=[(2.4, 'footsteps'), (7.1, 'tap')],
-        props_back=[TREAS], props_front=[HEAD],
-        actors=[Actor('tiger', 'sit', at=TW, look=lambda tl, d: (ease(-0.6, 0.85, 2.2, 3.0)(tl, d), 0.1), eye=1.0,
-                      brows=ease(0, 0.4, 2.4, 3.2), smile=ease(0, 0.6, 7.3, 8.8)),
-                W_CURL(eye=ease(0.0, 0.6, 2.8, 3.8), head_lift=ease(0, 0.4, 3.0, 4.2), look=(0.8, 0.0), smile=0.4),
-                Actor('ginger', 'walk', at=GW0, to=GW1, move=(2.4, 6.0), then='sit', face=-1, head_down=0.15, tail_up=0.35,
-                      look=(-0.5, 0.45), eye=0.8, brows=-0.5, tilt=0.1)])
-
-EP.shot('room', lines=['n14'], pre=1.2, post=1.2, tod='sunset', **NOPUD,
-        cam=move((560, 1690, 1.7), (575, 1680, 1.9)),
-        props_back=[TREAS], props_front=[('fish', 640, 1812, 0.5)],
-        actors=[W_CURL(eye=0.3, head_lift=0.2, smile=0.7),
-                Actor('tiger', 'curl', at=(598, 1752), eye=0.0, smile=0.8),
-                Actor('ginger', 'curl', at=(832, 1772), eye=ease(0.7, 0.0, 1.0, 3.0), head_lift=ease(0.4, 0.05, 1.0, 3.0),
-                      smile=ease(0.2, 0.8, 0.5, 2.5))])
-
-EP.shot('end', lines=['w7'], pre=0.9, post=3.5, tint=SILVER, **NOPUD,
-        cam=move((580, 1040, 1.0), (590, 930, 1.1)),
-        props_back=SKY_OPEN + [FAR, TREAS], props_front=[('moonwash', 0, 0, 1)],
-        actors=[W_CURL(smile=0.7, talk=False),
-                Actor('tiger', 'curl', at=(598, 1752), eye=0.0, smile=0.8),
-                Actor('ginger', 'curl', at=(832, 1772), eye=0.0, smile=0.7)])
-
-# tighten padding a little so the reel stays near three minutes (the framework's extra pauses still apply)
-for _s in EP.shots:
-    if _s.line_ids and _s.name not in ('end', 'week', 'parted'):
-        _s.pre, _s.post = max(0.3, _s.pre - 0.2), max(0.4, _s.post - 0.3)
+# the 2:59 download copy: the stranger, the snatched fish, Sultan and the moon stay
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('less_hungry', 'big_fish', 'slimy', 'wish', 'tiger_asks', 'one_more', 'afraid'),
+               hold={'poor_sultan': 2.2, 'end': 1.8})

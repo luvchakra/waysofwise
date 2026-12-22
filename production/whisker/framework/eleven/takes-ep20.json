@@ -1,0 +1,200 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[playful] Do you know somebody who always, ALWAYS knows better? Well, this week, it was Tiger.",
+    "file": "eleven/mp3/narrator_22fc22c645ebec2c.mp3"
+   },
+   {
+    "id": "co3",
+    "text": "[softly] And then, one morning, Tiger came to tell everybody something new. [whispers] And there was nobody there.",
+    "file": "eleven/mp3/narrator_778a177306d367b2.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[warmly] It began on the day that Tiger stood up to शेरू, the big dog. Everybody was so proud of him. And his tail went up, up, up. [playful] And it stayed up.",
+    "file": "eleven/mp3/narrator_70b029199dff0c0f.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[amused] And whenever Tiger came by, his friends all remembered that they had to be somewhere else.",
+    "file": "eleven/mp3/narrator_8cad53ead3067482.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[in wonder] And when the sun was only just awake, they came to the old stepwell. Its stairs went down, and down, and down. And at the very bottom, there was deep, green water.",
+    "file": "eleven/mp3/narrator_02ab281d4f999d2e.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[softly] And there it came. It came from every roof, and every road, and every gutter. And it all ran down, and down, to the well.",
+    "file": "eleven/mp3/narrator_d17b7179f3aacea5.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[softly] And on the way home, there was मिठू. And Tiger sat down, right beside her.",
+    "file": "eleven/mp3/narrator_511e9ace528df389.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[playful] So मिठू showed him. You make your ears flat. And then you wriggle, and wriggle, and wriggle!",
+    "file": "eleven/mp3/narrator_05b7cc2f3419af1b.mp3"
+   },
+   {
+    "id": "n7",
+    "text": "[playful] And Tiger wriggled, and he wriggled... [laughs] and he got stuck!",
+    "file": "eleven/mp3/narrator_6e4f45b95433b8c3.mp3"
+   },
+   {
+    "id": "n8",
+    "text": "[laughs] मिठू laughed so much that she fell over. And Tiger laughed too, with his bottom sticking out.",
+    "file": "eleven/mp3/narrator_df69e8d9d57f886c.mp3"
+   }
+  ],
+  "prompt": "[playful] Do you know somebody who always, ALWAYS knows better? Well, this week, it was Tiger.\n\n[softly] And then, one morning, Tiger came to tell everybody something new. [whispers] And there was nobody there.\n\n[warmly] It began on the day that Tiger stood up to शेरू, the big dog. Everybody was so proud of him. And his tail went up, up, up. [playful] And it stayed up.\n\n[amused] And whenever Tiger came by, his friends all remembered that they had to be somewhere else.\n\n[in wonder] And when the sun was only just awake, they came to the old stepwell. Its stairs went down, and down, and down. And at the very bottom, there was deep, green water.\n\n[softly] And there it came. It came from every roof, and every road, and every gutter. And it all ran down, and down, to the well.\n\n[softly] And on the way home, there was मिठू. And Tiger sat down, right beside her.\n\n[playful] So मिठू showed him. You make your ears flat. And then you wriggle, and wriggle, and wriggle!\n\n[playful] And Tiger wriggled, and he wriggled... [laughs] and he got stuck!\n\n[laughs] मिठू laughed so much that she fell over. And Tiger laughed too, with his bottom sticking out."
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "co2",
+    "text": "[bossy] मिठू, you're jumping all wrong! मेघ, you're SITTING all wrong!",
+    "file": "eleven/mp3/tiger_2cebd22cd857a891.mp3"
+   },
+   {
+    "id": "t1",
+    "text": "[proudly] Bruno! You'd never be scared of dogs, if you were just more like ME.",
+    "file": "eleven/mp3/tiger_e1a139a863ed5f50.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[sad] Nobody wants to play with me, Whisker. [confused] And I know SO much now.",
+    "file": "eleven/mp3/tiger_ed6b8ce352da716e.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[puzzled] मिठू? [quietly] I don't know. I never asked.",
+    "file": "eleven/mp3/tiger_bbdd582648cfffed.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[in awe] Where does it all come from?",
+    "file": "eleven/mp3/tiger_03b1f129b1cc0f13.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[curious] But why does it all come here?",
+    "file": "eleven/mp3/tiger_997c672ca1943180.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[laughs] You told a DUCK?",
+    "file": "eleven/mp3/tiger_f9d22c0bebc1d0bf.mp3"
+   },
+   {
+    "id": "t7",
+    "text": "[quietly] I've been telling everybody how to swim. Haven't I?",
+    "file": "eleven/mp3/tiger_e3341886152c5250.mp3"
+   },
+   {
+    "id": "t8",
+    "text": "[shyly] मिठू? How do you get under the tailor's door? I can never do it.",
+    "file": "eleven/mp3/tiger_ecbdc99d784f180f.mp3"
+   },
+   {
+    "id": "t9",
+    "text": "[softly] Yes, please.",
+    "file": "eleven/mp3/tiger_3825029308eb15d5.mp3"
+   },
+   {
+    "id": "t10",
+    "text": "[happily] Only if you show me the wriggle again.",
+    "file": "eleven/mp3/tiger_8d6f225f3be6213b.mp3"
+   },
+   {
+    "id": "t11",
+    "text": "[curious] Is there somebody smaller than you? [softly] What do they know, that you don't?",
+    "file": "eleven/mp3/tiger_bc8f9b3d8ba4c0e5.mp3"
+   },
+   {
+    "id": "t12",
+    "text": "[sleepy] Whisker? I learned something today. [yawns] I'm too big for that door.",
+    "file": "eleven/mp3/tiger_0c85f7ab3571ac86.mp3"
+   }
+  ],
+  "prompt": "[bossy] मिठू, you're jumping all wrong! मेघ, you're SITTING all wrong!\n\n[proudly] Bruno! You'd never be scared of dogs, if you were just more like ME.\n\n[sad] Nobody wants to play with me, Whisker. [confused] And I know SO much now.\n\n[puzzled] मिठू? [quietly] I don't know. I never asked.\n\n[in awe] Where does it all come from?\n\n[curious] But why does it all come here?\n\n[laughs] You told a DUCK?\n\n[quietly] I've been telling everybody how to swim. Haven't I?\n\n[shyly] मिठू? How do you get under the tailor's door? I can never do it.\n\n[softly] Yes, please.\n\n[happily] Only if you show me the wriggle again.\n\n[curious] Is there somebody smaller than you? [softly] What do they know, that you don't?\n\n[sleepy] Whisker? I learned something today. [yawns] I'm too big for that door."
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[gently] You do know a lot. [curious] What does मिठू know?",
+    "file": "eleven/mp3/whisker_693ce9523e3f85b7.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[warmly] Come with me tomorrow. I want to show you my favourite place.",
+    "file": "eleven/mp3/whisker_247e75b8457e765d.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[softly] Watch the little channels.",
+    "file": "eleven/mp3/whisker_08a8e46ee5b6258e.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[softly] Because it's the lowest place. It doesn't shout. It just makes room.",
+    "file": "eleven/mp3/whisker_4d6ce290cd6795a4.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[thoughtful] I used to know better than everybody, too. [amused] Once, I told a duck how to swim.",
+    "file": "eleven/mp3/whisker_620f5612d22cd13d.mp3"
+   },
+   {
+    "id": "w6",
+    "text": "[chuckles] She pushed me in.",
+    "file": "eleven/mp3/whisker_41bc798101cf77c1.mp3"
+   },
+   {
+    "id": "w7",
+    "text": "[kindly] Only a little bit.",
+    "file": "eleven/mp3/whisker_80f59f263f2b8f74.mp3"
+   },
+   {
+    "id": "w8",
+    "text": "[warmly] You could ask them. I ask Tiger things all the time.",
+    "file": "eleven/mp3/whisker_5ce4a591a5be30e3.mp3"
+   },
+   {
+    "id": "w9",
+    "text": "[warmly] You don't have to be the tallest, little one. [softly] Just leave some room for everybody else.",
+    "file": "eleven/mp3/whisker_7346cab94432520f.mp3"
+   }
+  ],
+  "prompt": "[gently] You do know a lot. [curious] What does मिठू know?\n\n[warmly] Come with me tomorrow. I want to show you my favourite place.\n\n[softly] Watch the little channels.\n\n[softly] Because it's the lowest place. It doesn't shout. It just makes room.\n\n[thoughtful] I used to know better than everybody, too. [amused] Once, I told a duck how to swim.\n\n[chuckles] She pushed me in.\n\n[kindly] Only a little bit.\n\n[warmly] You could ask them. I ask Tiger things all the time.\n\n[warmly] You don't have to be the tallest, little one. [softly] Just leave some room for everybody else."
+ },
+ {
+  "role": "kitten",
+  "voice_id": "XvLoeRMiL61xTijlXYxl",
+  "lines": [
+   {
+    "id": "m1",
+    "text": "[amazed] You want ME to show YOU?",
+    "file": "eleven/mp3/kitten_8f911569291c4bcd.mp3"
+   },
+   {
+    "id": "m2",
+    "text": "[curious] Tiger? Will you show me how you climb so high? You're really good at it.",
+    "file": "eleven/mp3/kitten_78470d7841fe48d8.mp3"
+   }
+  ],
+  "prompt": "[amazed] You want ME to show YOU?\n\n[curious] Tiger? Will you show me how you climb so high? You're really good at it."
+ }
+]

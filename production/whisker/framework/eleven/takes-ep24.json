@@ -1,0 +1,168 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[whispers] Shh. Whisker's asleep. [softly] He's been sleeping a lot, this autumn.",
+    "file": "eleven/mp3/narrator_9b0dae0a15f56f7b.mp3"
+   },
+   {
+    "id": "co2",
+    "text": "[softly] And look. There's something new on his face. A little bit of white.",
+    "file": "eleven/mp3/narrator_e1aca7754dbe58a7.mp3"
+   },
+   {
+    "id": "co3",
+    "text": "[whispers] Tiger's seen it too. And tonight, he's going to ask Whisker a question. [softly] The biggest question he's ever asked.",
+    "file": "eleven/mp3/narrator_0d6d2d7c5a07527c.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[softly] The leaves were coming down. And all day long, Tiger had been very, very quiet.",
+    "file": "eleven/mp3/narrator_65d63c1fce0ae7e0.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[softly] And Whisker didn't say anything clever. He just sat with him, until the crying got small.",
+    "file": "eleven/mp3/narrator_43b6cc22a6a97db8.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[softly] And just then, a leaf came down. It turned, and it turned, and it lay down on the ground.",
+    "file": "eleven/mp3/narrator_8243962f0cb83dbb.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[softly] And Tiger thought about that. [playful] And a leaf came down, and it landed right on Whisker's head.",
+    "file": "eleven/mp3/narrator_0b4949839a6788ca.mp3"
+   }
+  ],
+  "prompt": "[whispers] Shh. Whisker's asleep. [softly] He's been sleeping a lot, this autumn.\n\n[softly] And look. There's something new on his face. A little bit of white.\n\n[whispers] Tiger's seen it too. And tonight, he's going to ask Whisker a question. [softly] The biggest question he's ever asked.\n\n[softly] The leaves were coming down. And all day long, Tiger had been very, very quiet.\n\n[softly] And Whisker didn't say anything clever. He just sat with him, until the crying got small.\n\n[softly] And just then, a leaf came down. It turned, and it turned, and it lay down on the ground.\n\n[softly] And Tiger thought about that. [playful] And a leaf came down, and it landed right on Whisker's head."
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w0",
+    "text": "[gently] You haven't touched your fish, Tiger. What is it?",
+    "file": "eleven/mp3/whisker_9071b4ff534c7dab.mp3"
+   },
+   {
+    "id": "w1",
+    "text": "[softly] Yes. One day. Everybody does. [gently] But I don't think it's soon.",
+    "file": "eleven/mp3/whisker_2e1db69848521273.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[softly] I know. [voice breaking] I don't want to leave you, either.",
+    "file": "eleven/mp3/whisker_b5e763baceb5608c.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[gently] Come on. I want to show you something.",
+    "file": "eleven/mp3/whisker_a46ccdc3b9732621.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[softly] My mother used to bring me here. Every autumn.",
+    "file": "eleven/mp3/whisker_0959a9883f471394.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[softly] She died. When I was a little bit bigger than you. [sad] And I was so sad, I couldn't eat.",
+    "file": "eleven/mp3/whisker_f2747f08622c68c4.mp3"
+   },
+   {
+    "id": "w6",
+    "text": "[softly] Into the ground. The rain makes them soft. And the old tree drinks them up. [warmly] And then, in spring...",
+    "file": "eleven/mp3/whisker_3aff74ebf2085797.mp3"
+   },
+   {
+    "id": "w7",
+    "text": "[warmly] My mother used to wash my ears, every night, just before I fell asleep.",
+    "file": "eleven/mp3/whisker_e8872430ab19361e.mp3"
+   },
+   {
+    "id": "w8",
+    "text": "[softly] Yes. I do. So she isn't all gone, you see. [warmly] She's there every night.",
+    "file": "eleven/mp3/whisker_492c53bef5e072fe.mp3"
+   },
+   {
+    "id": "w9",
+    "text": "[amused] And I'm still here too. [playful] And I'd like my dinner.",
+    "file": "eleven/mp3/whisker_3d930136dc14be41.mp3"
+   },
+   {
+    "id": "w10",
+    "text": "[softly] It's all right to be sad. [warmly] And it's all right to tell somebody. It helps.",
+    "file": "eleven/mp3/whisker_27fc118926e63ad1.mp3"
+   },
+   {
+    "id": "w11",
+    "text": "[softly] Of course I will.",
+    "file": "eleven/mp3/whisker_b423c4e831085503.mp3"
+   },
+   {
+    "id": "w12",
+    "text": "[warmly] Somebody you love is never all gone, little one. [softly] You'll find them in the things you do.",
+    "file": "eleven/mp3/whisker_47d1ae4e47af4171.mp3"
+   }
+  ],
+  "prompt": "[gently] You haven't touched your fish, Tiger. What is it?\n\n[softly] Yes. One day. Everybody does. [gently] But I don't think it's soon.\n\n[softly] I know. [voice breaking] I don't want to leave you, either.\n\n[gently] Come on. I want to show you something.\n\n[softly] My mother used to bring me here. Every autumn.\n\n[softly] She died. When I was a little bit bigger than you. [sad] And I was so sad, I couldn't eat.\n\n[softly] Into the ground. The rain makes them soft. And the old tree drinks them up. [warmly] And then, in spring...\n\n[warmly] My mother used to wash my ears, every night, just before I fell asleep.\n\n[softly] Yes. I do. So she isn't all gone, you see. [warmly] She's there every night.\n\n[amused] And I'm still here too. [playful] And I'd like my dinner.\n\n[softly] It's all right to be sad. [warmly] And it's all right to tell somebody. It helps.\n\n[softly] Of course I will.\n\n[warmly] Somebody you love is never all gone, little one. [softly] You'll find them in the things you do."
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "t1",
+    "text": "[voice breaking] Whisker? Are you going to die?",
+    "file": "eleven/mp3/tiger_9a92ab6c962e3c90.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[crying] I don't WANT you to!",
+    "file": "eleven/mp3/tiger_ed52ebd98fd1c1b6.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[quietly] Where is she now?",
+    "file": "eleven/mp3/tiger_eb3a04ecbf97d010.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[curious] Where do they go?",
+    "file": "eleven/mp3/tiger_591f5330b7d9974c.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[amazed] New leaves!",
+    "file": "eleven/mp3/tiger_69eb55f556bfdf40.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[surprised] But... you do that to ME.",
+    "file": "eleven/mp3/tiger_b33a26ee123ea16b.mp3"
+   },
+   {
+    "id": "t7",
+    "text": "[laughing] You've got a leaf on your head!",
+    "file": "eleven/mp3/tiger_505c58c2a6ed2daa.mp3"
+   },
+   {
+    "id": "t8",
+    "text": "[gently] Do you miss somebody? [softly] What did they do, that you do too?",
+    "file": "eleven/mp3/tiger_8fcd7640adc20906.mp3"
+   },
+   {
+    "id": "t9",
+    "text": "[sleepy] Whisker? Will you wash my ears tonight?",
+    "file": "eleven/mp3/tiger_47eaa7bac89d7b24.mp3"
+   }
+  ],
+  "prompt": "[voice breaking] Whisker? Are you going to die?\n\n[crying] I don't WANT you to!\n\n[quietly] Where is she now?\n\n[curious] Where do they go?\n\n[amazed] New leaves!\n\n[surprised] But... you do that to ME.\n\n[laughing] You've got a leaf on your head!\n\n[gently] Do you miss somebody? [softly] What did they do, that you do too?\n\n[sleepy] Whisker? Will you wash my ears tonight?"
+ }
+]

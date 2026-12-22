@@ -1,0 +1,195 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[whispers] It was the middle of the night. Everybody was asleep. And somebody was creeping down the lane.",
+    "file": "eleven/mp3/narrator_a9500af2b91c3b07.mp3"
+   },
+   {
+    "id": "co2",
+    "text": "[whispers] He came closer. And closer. And he sniffed... at Tiger's breakfast!",
+    "file": "eleven/mp3/narrator_54ccf5114c002d0f.mp3"
+   },
+   {
+    "id": "co4",
+    "text": "[playful] And Whisker opened one eye. And then he did something that Tiger could NOT believe.",
+    "file": "eleven/mp3/narrator_b699477780e968ea.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[softly] The stranger was a ginger cat. He was as thin as a broom. And he was shivering all over.",
+    "file": "eleven/mp3/narrator_40586b33bc9484ab.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[softly] So Whisker pushed the fish across to him. It was only half a fish. And it was all they had.",
+    "file": "eleven/mp3/narrator_6483fbb3e6ee1801.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[softly] The stranger looked at the fish. He looked at Whisker. [excited] And then he grabbed it, and he ran!",
+    "file": "eleven/mp3/narrator_d559f14421f65ee0.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[playful] And there was Sultan, in his big, bright window. He was walking up and down, and up and down. He looked at his cushion. He looked at his cream. And he looked at the door.",
+    "file": "eleven/mp3/narrator_03bc982438ad85ba.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[in wonder] And just then, the clouds rolled away. And there was the moon. It was big, and round, and it poured silver all over the lane.",
+    "file": "eleven/mp3/narrator_c87850b6904db32d.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[softly] And the next week, somebody came down the lane again. It was the ginger cat. And this time, he'd brought something with him.",
+    "file": "eleven/mp3/narrator_a74afa3bbc162d2c.mp3"
+   }
+  ],
+  "prompt": "[whispers] It was the middle of the night. Everybody was asleep. And somebody was creeping down the lane.\n\n[whispers] He came closer. And closer. And he sniffed... at Tiger's breakfast!\n\n[playful] And Whisker opened one eye. And then he did something that Tiger could NOT believe.\n\n[softly] The stranger was a ginger cat. He was as thin as a broom. And he was shivering all over.\n\n[softly] So Whisker pushed the fish across to him. It was only half a fish. And it was all they had.\n\n[softly] The stranger looked at the fish. He looked at Whisker. [excited] And then he grabbed it, and he ran!\n\n[playful] And there was Sultan, in his big, bright window. He was walking up and down, and up and down. He looked at his cushion. He looked at his cream. And he looked at the door.\n\n[in wonder] And just then, the clouds rolled away. And there was the moon. It was big, and round, and it poured silver all over the lane.\n\n[softly] And the next week, somebody came down the lane again. It was the ginger cat. And this time, he'd brought something with him."
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "co3",
+    "text": "[gasps] Thief! Whisker, wake up!",
+    "file": "eleven/mp3/tiger_40ec128ec48e5924.mp3"
+   },
+   {
+    "id": "t1",
+    "text": "[outraged] Whisker! That was our BREAKFAST! And he didn't even say thank you!",
+    "file": "eleven/mp3/tiger_4ec5cd564dd949d5.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[upset] But now WE haven't got anything. We're poor, Whisker. [sad] Sultan's got a velvet cushion. And cream, every single day.",
+    "file": "eleven/mp3/tiger_7409a8a1b2205908.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[puzzled] Why isn't he asleep?",
+    "file": "eleven/mp3/tiger_edf7f1fef56b6b89.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[giggles] You SAT on it?",
+    "file": "eleven/mp3/tiger_1c1a2eca9c953808.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[in awe] Ohhh. [softly] Whose is it?",
+    "file": "eleven/mp3/tiger_44234c722bce67a3.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[thoughtful] I'm still a bit hungry. [softly] But I'm warm. And I've got you. And I've got a moon.",
+    "file": "eleven/mp3/tiger_618fbba2ec0d9ac5.mp3"
+   },
+   {
+    "id": "t7",
+    "text": "[warmly] You can have my side. It's the warm one.",
+    "file": "eleven/mp3/tiger_559bf2e080c21474.mp3"
+   },
+   {
+    "id": "t8",
+    "text": "[curious] What have you got, that nobody can take away?",
+    "file": "eleven/mp3/tiger_225dfeb8b3d4983f.mp3"
+   },
+   {
+    "id": "t9",
+    "text": "[sleepy] Whisker? Sultan's still awake. [yawns] Poor Sultan.",
+    "file": "eleven/mp3/tiger_863e9c75445a8098.mp3"
+   }
+  ],
+  "prompt": "[gasps] Thief! Whisker, wake up!\n\n[outraged] Whisker! That was our BREAKFAST! And he didn't even say thank you!\n\n[upset] But now WE haven't got anything. We're poor, Whisker. [sad] Sultan's got a velvet cushion. And cream, every single day.\n\n[puzzled] Why isn't he asleep?\n\n[giggles] You SAT on it?\n\n[in awe] Ohhh. [softly] Whose is it?\n\n[thoughtful] I'm still a bit hungry. [softly] But I'm warm. And I've got you. And I've got a moon.\n\n[warmly] You can have my side. It's the warm one.\n\n[curious] What have you got, that nobody can take away?\n\n[sleepy] Whisker? Sultan's still awake. [yawns] Poor Sultan."
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[gently] Hello. You've come a long way, haven't you? [softly] When did you last eat?",
+    "file": "eleven/mp3/whisker_b0d331077c352d9d.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[kindly] Go on. It's yours. And you can have my bed, too. It's still warm.",
+    "file": "eleven/mp3/whisker_d199318177e93bbb.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[gently] He was hungry, Tiger. [softly] And now he's a little bit less hungry.",
+    "file": "eleven/mp3/whisker_fb54b87a01733038.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[amused] He has. Come and look at him.",
+    "file": "eleven/mp3/whisker_a756c3fc3b7a1d92.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[softly] He's afraid that somebody will take it all.",
+    "file": "eleven/mp3/whisker_83ee523e0e57f280.mp3"
+   },
+   {
+    "id": "w6",
+    "text": "[thoughtful] I found a great big fish once. I was so afraid of losing it, I sat on it all night. [amused] I didn't sleep. And I didn't eat it, either.",
+    "file": "eleven/mp3/whisker_1a665c0aef106d63.mp3"
+   },
+   {
+    "id": "w7",
+    "text": "[chuckles] It was very cold. And very slimy.",
+    "file": "eleven/mp3/whisker_f8eb6d08c2682a5c.mp3"
+   },
+   {
+    "id": "w8",
+    "text": "[warmly] It's yours, if you look at it. And nobody can ever take it away.",
+    "file": "eleven/mp3/whisker_7aaf1f4a0ec1835e.mp3"
+   },
+   {
+    "id": "w9",
+    "text": "[wistful] I wish he'd waited. I'd have liked to give him the moon, as well.",
+    "file": "eleven/mp3/whisker_f769f5883f7b0ee2.mp3"
+   },
+   {
+    "id": "w10",
+    "text": "[warmly] Then we're very rich, you and I.",
+    "file": "eleven/mp3/whisker_4632fdfd92dceca3.mp3"
+   },
+   {
+    "id": "w11",
+    "text": "[fondly] I've got a moon. And I've got a friend. [softly] And there's always room for one more.",
+    "file": "eleven/mp3/whisker_fae4dc9daa4240e5.mp3"
+   },
+   {
+    "id": "w12",
+    "text": "[warmly] We've got enough, little one. [softly] And enough is such a lot.",
+    "file": "eleven/mp3/whisker_706c844968e6803e.mp3"
+   }
+  ],
+  "prompt": "[gently] Hello. You've come a long way, haven't you? [softly] When did you last eat?\n\n[kindly] Go on. It's yours. And you can have my bed, too. It's still warm.\n\n[gently] He was hungry, Tiger. [softly] And now he's a little bit less hungry.\n\n[amused] He has. Come and look at him.\n\n[softly] He's afraid that somebody will take it all.\n\n[thoughtful] I found a great big fish once. I was so afraid of losing it, I sat on it all night. [amused] I didn't sleep. And I didn't eat it, either.\n\n[chuckles] It was very cold. And very slimy.\n\n[warmly] It's yours, if you look at it. And nobody can ever take it away.\n\n[wistful] I wish he'd waited. I'd have liked to give him the moon, as well.\n\n[warmly] Then we're very rich, you and I.\n\n[fondly] I've got a moon. And I've got a friend. [softly] And there's always room for one more.\n\n[warmly] We've got enough, little one. [softly] And enough is such a lot."
+ },
+ {
+  "role": "bruno",
+  "voice_id": "HL5gV63zyFQqj0CXhajI",
+  "lines": [
+   {
+    "id": "g1",
+    "text": "[gruffly] I don't remember.",
+    "file": "eleven/mp3/bruno_eadd637324e736f6.mp3"
+   },
+   {
+    "id": "g2",
+    "text": "[awkwardly] It's only a fish head. [softly] But it's for you. Is there... is there any room?",
+    "file": "eleven/mp3/bruno_4ded3a82934f1687.mp3"
+   }
+  ],
+  "prompt": "[gruffly] I don't remember.\n\n[awkwardly] It's only a fish head. [softly] But it's for you. Is there... is there any room?"
+ }
+]

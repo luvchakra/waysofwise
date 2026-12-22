@@ -14,8 +14,14 @@ _p = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ep14_courage.py')
 _spec = importlib.util.spec_from_file_location('ep14_courage', _p)
 E14 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(E14)
-Path, SHOP, WALL, WY, WS, on_wall, DS = E14.Path, E14.SHOP, E14.WALL, E14.WY, E14.WS, E14.on_wall, E14.DS
-DR1, DR2, W_DRUM, T_DRUM, NIGHT, TWO = E14.DR1, E14.DR2, E14.W_DRUM, E14.T_DRUM, E14.NIGHT, E14.TWO
+Path, SHOP, WALL, WY, DS = E14.Path, E14.SHOP, E14.WALL, E14.WY, E14.DS
+# staging as this episode was made with it (episode 14's own numbers changed in its remake)
+WS = 0.85
+on_wall = lambda ch, x, **k: Actor(ch, 'sit', at=(x, WY + 4), scale=WS, **k)
+DR1, DR2 = ('drum', 385, 1725, 1.05), ('drum', 645, 1725, 1.05)
+W_DRUM, T_DRUM = (392, 1486), (645, 1486)
+NIGHT = dict(tod='night', tint=(0.74, 0.8, 1.02), glow=1.0, puddle_on=False)
+TWO = (515, 1350, 1.9)
 
 EP = Episode(
     id='ep26', title="Taking Another's Heart as Your Own",

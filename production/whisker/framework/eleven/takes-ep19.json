@@ -1,0 +1,185 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[warmly] One day, a big, heavy dustbin lid fell on Tiger's tail. [softly] And after that, his tail had a bend in it.",
+    "file": "eleven/mp3/narrator_f10a37bbe127baa9.mp3"
+   },
+   {
+    "id": "co4",
+    "text": "[softly] And Tiger ran away, and he hid. [whispers] And he said he was never, EVER coming out again.",
+    "file": "eleven/mp3/narrator_e98e2f82cfe57358.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[softly] Under an old blue cloth, Tiger licked that bend. He licked it, and he licked it. He wanted to lick it straight. [sad] But it only got sore.",
+    "file": "eleven/mp3/narrator_baaa7966b7c7f866.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[softly] And Tiger peeped out. And Whisker turned his head. And there, on his neck, was a long, white scar.",
+    "file": "eleven/mp3/narrator_ae55b17c9b28c7bb.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[in wonder] Behind the tea stall, on a high shelf, stood a big clay pot. It had a long crack, all down its side. And the crack was shining, just like gold!",
+    "file": "eleven/mp3/narrator_c420ad5e8bbc0877.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[softly] That night, Tiger did a very hard thing. He left his tail alone. And day by day, the fur grew back, soft and new. But the bend stayed.",
+    "file": "eleven/mp3/narrator_e5b3fb18d0c3275a.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[excited] And then came the night of the big market! There were lights, and drums, and feet, feet, feet. [worried] And little मिठू got lost.",
+    "file": "eleven/mp3/narrator_dc806b2019c0747f.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[worried] There were just too many feet. [softly] So Tiger jumped up on a box. And he put up his wonky tail, high, high, high. Just like a flag!",
+    "file": "eleven/mp3/narrator_9bd7876e69fdcfe6.mp3"
+   }
+  ],
+  "prompt": "[warmly] One day, a big, heavy dustbin lid fell on Tiger's tail. [softly] And after that, his tail had a bend in it.\n\n[softly] And Tiger ran away, and he hid. [whispers] And he said he was never, EVER coming out again.\n\n[softly] Under an old blue cloth, Tiger licked that bend. He licked it, and he licked it. He wanted to lick it straight. [sad] But it only got sore.\n\n[softly] And Tiger peeped out. And Whisker turned his head. And there, on his neck, was a long, white scar.\n\n[in wonder] Behind the tea stall, on a high shelf, stood a big clay pot. It had a long crack, all down its side. And the crack was shining, just like gold!\n\n[softly] That night, Tiger did a very hard thing. He left his tail alone. And day by day, the fur grew back, soft and new. But the bend stayed.\n\n[excited] And then came the night of the big market! There were lights, and drums, and feet, feet, feet. [worried] And little मिठू got lost.\n\n[worried] There were just too many feet. [softly] So Tiger jumped up on a box. And he put up his wonky tail, high, high, high. Just like a flag!"
+ },
+ {
+  "role": "kitten",
+  "voice_id": "XvLoeRMiL61xTijlXYxl",
+  "lines": [
+   {
+    "id": "co2",
+    "text": "[curious] Tiger? Why's your tail all wonky?",
+    "file": "eleven/mp3/kitten_ceb4916a318cf33f.mp3"
+   },
+   {
+    "id": "m2",
+    "text": "[crying] Tiger? Where are you? I can't see!",
+    "file": "eleven/mp3/kitten_2564d571f551ae9a.mp3"
+   },
+   {
+    "id": "m3",
+    "text": "[joyful] Tiger! I saw your tail! Nobody else has a tail like yours!",
+    "file": "eleven/mp3/kitten_274bdd4f637994fc.mp3"
+   }
+  ],
+  "prompt": "[curious] Tiger? Why's your tail all wonky?\n\n[crying] Tiger? Where are you? I can't see!\n\n[joyful] Tiger! I saw your tail! Nobody else has a tail like yours!"
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "co3",
+    "text": "[upset] It's NOT wonky! Don't look at it!",
+    "file": "eleven/mp3/tiger_854c4e6705f02ce3.mp3"
+   },
+   {
+    "id": "t1",
+    "text": "[sad] No. I'm all ugly now.",
+    "file": "eleven/mp3/tiger_9cefc15bb73b0dde.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[quietly] All right.",
+    "file": "eleven/mp3/tiger_3768ccd79ed3392d.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[sad] A bit. [voice breaking] But it hurts more when they look at it.",
+    "file": "eleven/mp3/tiger_2b0103375b453768.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[gasps] I never saw that!",
+    "file": "eleven/mp3/tiger_0540e2c250ccd442.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[giggles] A cold? On your NECK?",
+    "file": "eleven/mp3/tiger_7eead46f4022a4a8.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[softly] Do you still hate it?",
+    "file": "eleven/mp3/tiger_4dfd7b89d8de2d1b.mp3"
+   },
+   {
+    "id": "t7",
+    "text": "[in wonder] The crack's the best bit.",
+    "file": "eleven/mp3/tiger_3cb54e749919ba51.mp3"
+   },
+   {
+    "id": "t8",
+    "text": "[proudly] No. They don't, do they?",
+    "file": "eleven/mp3/tiger_ec5914e7dcfc7e49.mp3"
+   },
+   {
+    "id": "t9",
+    "text": "[softly] Is there something about you that you hide? I hid my tail for ages.",
+    "file": "eleven/mp3/tiger_8feb5b0aff5cb560.mp3"
+   },
+   {
+    "id": "t10",
+    "text": "[sleepy] Whisker? My tail's never going to be straight. [happily] But it's mine.",
+    "file": "eleven/mp3/tiger_bd5a467ef567d026.mp3"
+   }
+  ],
+  "prompt": "[upset] It's NOT wonky! Don't look at it!\n\n[sad] No. I'm all ugly now.\n\n[quietly] All right.\n\n[sad] A bit. [voice breaking] But it hurts more when they look at it.\n\n[gasps] I never saw that!\n\n[giggles] A cold? On your NECK?\n\n[softly] Do you still hate it?\n\n[in wonder] The crack's the best bit.\n\n[proudly] No. They don't, do they?\n\n[softly] Is there something about you that you hide? I hid my tail for ages.\n\n[sleepy] Whisker? My tail's never going to be straight. [happily] But it's mine."
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[gently] Knock, knock. [softly] Is there room in there for me?",
+    "file": "eleven/mp3/whisker_5e5c0a483729d7e3.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[softly] Oh, Tiger. [gently] Can I sit just outside, then?",
+    "file": "eleven/mp3/whisker_65ef36113daa0d90.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[gently] Does it hurt?",
+    "file": "eleven/mp3/whisker_a3eb0ebbd248dbdb.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[softly] I know that feeling. [whispers] Shall I show you something? I don't show everybody.",
+    "file": "eleven/mp3/whisker_0e31d23d04950721.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[softly] A dog bit me, in my first winter here. I hid for a whole month. [amused] I told everybody I had a cold.",
+    "file": "eleven/mp3/whisker_df22501b2e0121b4.mp3"
+   },
+   {
+    "id": "w6",
+    "text": "[thoughtful] No. It's the place where I got better. [warmly] Come on. There's something I want you to see.",
+    "file": "eleven/mp3/whisker_437e833f92fc9e39.mp3"
+   },
+   {
+    "id": "w7",
+    "text": "[softly] Somebody dropped it, years ago. But they loved it far too much to throw it away. So they mended it.",
+    "file": "eleven/mp3/whisker_49a1e1ce75b60589.mp3"
+   },
+   {
+    "id": "w8",
+    "text": "[gently] You don't have to show everybody. [warmly] Just somebody who loves you.",
+    "file": "eleven/mp3/whisker_a7b55076f3ce580d.mp3"
+   },
+   {
+    "id": "w9",
+    "text": "[warmly] You got hurt, little one. And you got better. [softly] That's nothing to hide.",
+    "file": "eleven/mp3/whisker_35fb9795083ebf36.mp3"
+   }
+  ],
+  "prompt": "[gently] Knock, knock. [softly] Is there room in there for me?\n\n[softly] Oh, Tiger. [gently] Can I sit just outside, then?\n\n[gently] Does it hurt?\n\n[softly] I know that feeling. [whispers] Shall I show you something? I don't show everybody.\n\n[softly] A dog bit me, in my first winter here. I hid for a whole month. [amused] I told everybody I had a cold.\n\n[thoughtful] No. It's the place where I got better. [warmly] Come on. There's something I want you to see.\n\n[softly] Somebody dropped it, years ago. But they loved it far too much to throw it away. So they mended it.\n\n[gently] You don't have to show everybody. [warmly] Just somebody who loves you.\n\n[warmly] You got hurt, little one. And you got better. [softly] That's nothing to hide."
+ }
+]

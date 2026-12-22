@@ -1,0 +1,178 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[playful] Do you see that black cat? That's Tiger. [amused] Yes, really. He used to be orange.",
+    "file": "eleven/mp3/narrator_2c8f6830e76a2e3f.mp3"
+   },
+   {
+    "id": "co3",
+    "text": "[amused] Tiger was trying very hard to be somebody else. [whispers] And it was just about to go very, very wrong.",
+    "file": "eleven/mp3/narrator_4016a1b633dc912d.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[softly] It all began when Tiger saw कालू, slipping through the dark. Nobody could see him at all.",
+    "file": "eleven/mp3/narrator_a31baedf53690f0d.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[playful] Then he saw मेघ, walking along a tiny ledge. She didn't wobble once.",
+    "file": "eleven/mp3/narrator_fb67a1c3e5697417.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[playful] And then he saw Sultan, as fluffy as a cloud.",
+    "file": "eleven/mp3/narrator_d0121c34989e5b83.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[softly] And by the end of the week, Tiger had wished he was everybody. [sad] Everybody, except Tiger.",
+    "file": "eleven/mp3/narrator_32a321c842092334.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[playful] So that night, he rolled in the soot behind the bakery. He rolled, and he rolled, until there wasn't one single stripe left.",
+    "file": "eleven/mp3/narrator_a30b64253d1a09b1.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[excited] And it almost worked! But then the soot got up his nose. And he sneezed. [playful] And he walked straight into a bucket!",
+    "file": "eleven/mp3/narrator_cc7de0639eb18f9b.mp3"
+   },
+   {
+    "id": "n7",
+    "text": "[warmly] And that morning, Tiger stood under the tap. And the soot ran away, and away, and away. [joyful] And there they were. Orange, and bright, and LOUD.",
+    "file": "eleven/mp3/narrator_26c58830c0869662.mp3"
+   }
+  ],
+  "prompt": "[playful] Do you see that black cat? That's Tiger. [amused] Yes, really. He used to be orange.\n\n[amused] Tiger was trying very hard to be somebody else. [whispers] And it was just about to go very, very wrong.\n\n[softly] It all began when Tiger saw कालू, slipping through the dark. Nobody could see him at all.\n\n[playful] Then he saw मेघ, walking along a tiny ledge. She didn't wobble once.\n\n[playful] And then he saw Sultan, as fluffy as a cloud.\n\n[softly] And by the end of the week, Tiger had wished he was everybody. [sad] Everybody, except Tiger.\n\n[playful] So that night, he rolled in the soot behind the bakery. He rolled, and he rolled, until there wasn't one single stripe left.\n\n[excited] And it almost worked! But then the soot got up his nose. And he sneezed. [playful] And he walked straight into a bucket!\n\n[warmly] And that morning, Tiger stood under the tap. And the soot ran away, and away, and away. [joyful] And there they were. Orange, and bright, and LOUD."
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "co2",
+    "text": "[grumpy] Don't laugh.",
+    "file": "eleven/mp3/tiger_f59a5b931d466e4a.mp3"
+   },
+   {
+    "id": "t1",
+    "text": "[wistful] I wish I was black. My stripes are so LOUD.",
+    "file": "eleven/mp3/tiger_d2f3dca78a48b3ed.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[wistful] I wish I was like मेघ.",
+    "file": "eleven/mp3/tiger_ae84eebfcb34e531.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[sighs] I wish I was fluffy.",
+    "file": "eleven/mp3/tiger_3adb5c9ed99e8bd4.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[sad] Everybody else is something, Whisker. Kaalu's dark. मेघ never wobbles. [voice breaking] And I'm just... stripy.",
+    "file": "eleven/mp3/tiger_b5bbbaa97d59f1a0.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[surprised] A PIGEON?",
+    "file": "eleven/mp3/tiger_47aab04a4118db30.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[giggles] Poor duck! He'd fall over!",
+    "file": "eleven/mp3/tiger_96c3cbbe76a11fdd.mp3"
+   },
+   {
+    "id": "t7",
+    "text": "[giggles] She'd get her tummy wet!",
+    "file": "eleven/mp3/tiger_f8357d21439162ac.mp3"
+   },
+   {
+    "id": "t8",
+    "text": "[thoughtful] Hmm. [softly] Both of them.",
+    "file": "eleven/mp3/tiger_230b34ab975b01dc.mp3"
+   },
+   {
+    "id": "t9",
+    "text": "[amazed] मेघ? Wishes she was like ME?",
+    "file": "eleven/mp3/tiger_49298352a15c6050.mp3"
+   },
+   {
+    "id": "t10",
+    "text": "[happily] Hello, stripes!",
+    "file": "eleven/mp3/tiger_e11289838f636c7e.mp3"
+   },
+   {
+    "id": "t11",
+    "text": "[curious] Did you ever wish you were somebody else? [softly] Who did you want to be?",
+    "file": "eleven/mp3/tiger_e87b271211eab172.mp3"
+   },
+   {
+    "id": "t12",
+    "text": "[sleepy] Whisker? [giggles softly] You'd have been a terrible pigeon.",
+    "file": "eleven/mp3/tiger_d737cd7cf76dff4d.mp3"
+   }
+  ],
+  "prompt": "[grumpy] Don't laugh.\n\n[wistful] I wish I was black. My stripes are so LOUD.\n\n[wistful] I wish I was like मेघ.\n\n[sighs] I wish I was fluffy.\n\n[sad] Everybody else is something, Whisker. Kaalu's dark. मेघ never wobbles. [voice breaking] And I'm just... stripy.\n\n[surprised] A PIGEON?\n\n[giggles] Poor duck! He'd fall over!\n\n[giggles] She'd get her tummy wet!\n\n[thoughtful] Hmm. [softly] Both of them.\n\n[amazed] मेघ? Wishes she was like ME?\n\n[happily] Hello, stripes!\n\n[curious] Did you ever wish you were somebody else? [softly] Who did you want to be?\n\n[sleepy] Whisker? [giggles softly] You'd have been a terrible pigeon."
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[thoughtful] When I was small, I wanted to be a pigeon.",
+    "file": "eleven/mp3/whisker_a28268b08c2a86e6.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[amused] I flapped, and I flapped. [chuckles] I fell in the porridge.",
+    "file": "eleven/mp3/whisker_5a9f9509a0ab6c3b.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[softly] Look up there. The egret's legs are long. And the duck's legs are short. [curious] What if somebody stretched that little duck's legs?",
+    "file": "eleven/mp3/whisker_9115b264937cdf06.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[playful] And what if they made the egret's legs short?",
+    "file": "eleven/mp3/whisker_4839f7569458a20d.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[warmly] So which one's got the right legs?",
+    "file": "eleven/mp3/whisker_bea1826c2899f232.mp3"
+   },
+   {
+    "id": "w6",
+    "text": "[whispers] Shall I tell you a secret? मेघ came to see me yesterday. She wishes she had stripes. [softly] Stripes just like yours.",
+    "file": "eleven/mp3/whisker_cdd9d62de6fd6e9f.mp3"
+   },
+   {
+    "id": "w7",
+    "text": "[softly] And if you were somebody else, Tiger, I'd miss you. I'd miss you so much.",
+    "file": "eleven/mp3/whisker_3ceb5fc81894366c.mp3"
+   },
+   {
+    "id": "w8",
+    "text": "[warmly] There's only one of you in the whole world. [softly] And I'm so glad it's you.",
+    "file": "eleven/mp3/whisker_5a27b4e2ec12fb0d.mp3"
+   },
+   {
+    "id": "w9",
+    "text": "[warmly] You don't have to be anybody else, little one. [softly] You're already just right.",
+    "file": "eleven/mp3/whisker_dd6b50ffbdd30e5a.mp3"
+   }
+  ],
+  "prompt": "[thoughtful] When I was small, I wanted to be a pigeon.\n\n[amused] I flapped, and I flapped. [chuckles] I fell in the porridge.\n\n[softly] Look up there. The egret's legs are long. And the duck's legs are short. [curious] What if somebody stretched that little duck's legs?\n\n[playful] And what if they made the egret's legs short?\n\n[warmly] So which one's got the right legs?\n\n[whispers] Shall I tell you a secret? मेघ came to see me yesterday. She wishes she had stripes. [softly] Stripes just like yours.\n\n[softly] And if you were somebody else, Tiger, I'd miss you. I'd miss you so much.\n\n[warmly] There's only one of you in the whole world. [softly] And I'm so glad it's you.\n\n[warmly] You don't have to be anybody else, little one. [softly] You're already just right."
+ }
+]

@@ -1,43 +1,58 @@
-"""Episode 15: Heaven's Net Is Wide (justice).
-Episode-only props (saucer, ledge, lid, sack, tipped drum, scooter, star net, rainfall) and two extra
-sound effects (clang, yowl) live in this file, so the shared framework is untouched."""
-import random
+"""Episode 15: Clang! Tiger's Dustbin Trap (was: Heaven's Net Is Wide) (justice). Remade 2026-12-22 like season 1: Tiger is angry for Mithu, Whisker tells
+him about the crow and the stone, the lid comes back, and Tiger makes room for Kaalu. Voices: ElevenLabs (tts='eleven').
+The saucer, ledge, lid, tipped drum, scooter and star net are episode props, registered here only."""
+import numpy as np
 from whisker.engine import *
-from whisker import score as _score, voices as _voices
+from whisker.remake import *
+from whisker import score as _score
 
 S = SPOTS
 EP = Episode(
-    id='ep15', title="Heaven's Net Is Wide",
-    nugget='Justice puts things back where they belong.',
-    nugget_sub="Revenge is a tool you don't know how to use; it cuts your own paw. "
-               "True justice restores, and leaves room for the wrongdoer to come back.",
-    source='Tao Te Ching, chapters 73 and 74', tod='morning', rain=False, seed=15)
+    id='ep15', title="Clang! Tiger's Dustbin Trap",
+    nugget='Careful! Sneaky traps love tails.',
+    source='Tao Te Ching, chapter 73', tod='morning', rain=False, seed=15, rules=True, tts='eleven')
 
 EP.lines([
-    ('n1', 'narrator', "For a week, someone had been stealing little Mithu's milk. Every morning, the saucer was licked clean."),
-    ('n2', 'narrator', 'On the fourth day, Tiger hid behind a sack, and saw the thief. Kaalu. The best hunter in the alley.'),
-    ('t1', 'tiger', "It's not fair! Mithu's tiny, and always hungry. Kaalu doesn't even need it!"),
-    ('t2', 'tiger', "So I'll punish him. Tomorrow, I'll push the big dustbin lid right on top of him. Clang!"),
-    ('w2', 'whisker', 'The carpenter has used his chisel for forty years, and never cut himself. His apprentice picked it up once, and cut his own hand.'),
-    ('n3', 'narrator', "Tiger didn't want to understand. Before sunrise, Tiger was on the ledge. Kaalu came. Tiger pushed."),
-    ('n4', 'narrator', "The lid rolled, bounced off a pipe, and came clattering back. Right onto Tiger's own tail."),
-    ('t3', 'tiger', "Don't say it."),
-    ('n5', 'narrator', "Whisker didn't. He just made room."),
-    ('t4', 'tiger', 'But then what do I do? Let him get away with it?'),
-    ('w4', 'whisker', 'Nobody gets away with anything.'),
-    ('w4b', 'whisker', "Heaven's net is very wide, little one. The holes look big. But nothing slips through. Watch."),
-    ('n6', 'narrator', 'So Tiger watched. Nobody punished Kaalu. Nobody needed to.'),
-    ('n6b', 'narrator', 'When Kaalu came to sit in the sun, the others drifted away.'),
-    ('n6c', 'narrator', 'When the rain came, there was no room for him in the old blue drum.'),
-    ('n7', 'narrator', 'Kaalu had more food than anyone. But he ate it alone.'),
-    ('n8', 'narrator', 'On the fifth evening, Tiger found him under a dripping scooter, looking very small.'),
-    ('t5', 'tiger', "There's room in the drum. But Mithu eats first. Mithu's saucer is Mithu's."),
-    ('n9', 'narrator', 'Kaalu stared. Then, slowly, he nodded.'),
-    ('n10', 'narrator', "The next morning, Kaalu sat by the tailor's door, while Mithu lapped up every drop."),
-    ('t6', 'tiger', "I didn't punish him. But it all came right anyway."),
-    ('w5', 'whisker', "Justice isn't paying back the hurt, little one. The saucer, to the kitten. The lonely cat, back in the drum."),
-    ('w6', 'whisker', 'Justice puts things back where they belong.'),
+    ('co1', 'narrator', "[warmly] Every night, somebody left a little saucer of milk out for Mithu. [sad] And every morning, the saucer was empty."),
+    ('co2', 'mithu', '[sad] Somebody drank it. Again.'),
+    ('co3', 'tiger', "[angry] I know who it was. And I'm going to GET him!"),
+    ('co4', 'narrator', '[whispers] So Tiger made a plan, with a big, heavy dustbin lid. [playful] But the lid had a plan of its own.'),
+    ('n1', 'narrator', '[softly] Tiger had hidden behind a sack, and he had seen the thief. [whispers] It was Kaalu. Lap, lap, lap. All gone.'),
+    ('t1', 'tiger', "[angry] It's not FAIR! Mithu's so little! And Kaalu can catch his own dinner!"),
+    ('w1', 'whisker', "[gently] You're very angry."),
+    ('t2', 'tiger', "[huffy] I'm so angry, my ears are hot."),
+    ('w2', 'whisker', "[softly] I'd be angry too. It isn't fair. [curious] What do you want to do?"),
+    ('t3', 'tiger', '[excited] I want to push the big lid on top of him. CLANG!'),
+    ('w3', 'whisker', '[thoughtful] Hmm. A crow stole my fish once. I was so cross, I threw a stone at him. [amused] It bounced off the wall, and it hit me on the nose.'),
+    ('t4', 'tiger', '[giggles] On the nose?'),
+    ('w4', 'whisker', '[chuckles] Right here. That crow laughed until sunset.'),
+    ('t5', 'tiger', "[stubborn] Well, I won't miss."),
+    ('n2', 'narrator', '[whispers] And before the sun was up, there was Tiger, on the ledge, with the lid. And along came Kaalu. [softly] And Tiger pushed.'),
+    ('t6', 'tiger', '[crying out] Owww! My tail!'),
+    ('n3', 'narrator', "[softly] Kaalu ran one way. The milk ran the other way. [sad] And little Mithu had no breakfast at all."),
+    ('t7', 'tiger', "[crying] It didn't help, Whisker. It made everything worse."),
+    ('w5', 'whisker', '[gently] Oh, come here. Does it hurt?'),
+    ('t8', 'tiger', "[sad] My tail hurts. [voice breaking] And Mithu's still hungry."),
+    ('w6', 'whisker', "[softly] I'm not cross with you. You wanted to look after her. [warmly] That's a good thing to want."),
+    ('t9', 'tiger', '[quietly] But what do we do about Kaalu?'),
+    ('w7', 'whisker', "[softly] Look up. They say there's a net up there, as wide as the sky. The holes look very big. [whispers] But nothing ever slips through. Let's just wait, and watch."),
+    ('n4', 'narrator', '[thoughtful] So Tiger watched. And he saw something. When Kaalu came to sit in the sun, everybody else got up and went away.'),
+    ('n5', 'narrator', '[softly] And when the rain came, they all squeezed into the old blue drum. And nobody called Kaalu.'),
+    ('n6', 'narrator', '[sad] Tiger found him under a scooter. He was dripping wet. And he looked very small.'),
+    ('k1', 'kaalu', '[bitterly] Go on, then. Laugh.'),
+    ('t10', 'tiger', '[softly] I was going to. But you look sad.'),
+    ('k2', 'kaalu', '[quietly] Nobody keeps a place for me any more.'),
+    ('t11', 'tiger', "[gently] There's a place in the drum. [firmly] But Mithu's milk is Mithu's."),
+    ('k3', 'kaalu', "[softly] All right. [quietly] I'm sorry about the milk."),
+    ('n7', 'narrator', '[warmly] And the next morning, somebody was sitting beside the saucer, to keep it safe. It was Kaalu. And Mithu drank every single drop.'),
+    ('t12', 'tiger', "[surprised] Whisker, I'm not angry any more. [curious] Where did it go?"),
+    ('w8', 'whisker', '[warmly] I think you let it in, out of the rain.'),
+    ('t13', 'tiger', '[curious] Have you ever been so angry that your ears got hot? [softly] What did you do?'),
+    ('w9', 'whisker', "[gently] It's all right to be angry. Just come and tell somebody, before you pick up the lid."),
+    ('t14', 'tiger', "[sleepy] Whisker? Move up a bit. [softly] Kaalu's cold."),
+    ('w10', 'whisker', "[warmly] The big lid didn't help anybody, little one. [softly] Making room did."),
 ])
+
 
 
 # ------------------------------------------------------------------ episode props
@@ -393,28 +408,34 @@ _score.Mix.sfx_at = _sfx_at
 
 # ------------------------------------------------------------------ staging
 NOPUD = dict(puddle_on=False)
+W_AT, T_AT = (395, 1900), (630, 1905)
+W = lambda **k: Actor('whisker', 'sit', at=W_AT, tail_side=-1, **k)
+T = lambda **k: Actor('tiger', 'sit', at=T_AT, **k)
+TWO = lambda z0=1.8, z1=1.95: move((510, 1760, z0), (510, 1755, z1))
+cw = lambda k0=1.7, k1=2.0: close('whisker', W_AT, k0, k1)
+ct = lambda k0=1.8, k1=2.2: close('tiger', T_AT, k0, k1)
 SAUCER_AT = (455, 1425)
 SAU = lambda **k: ('saucer', SAUCER_AT[0], SAUCER_AT[1], 0.95, k)
 K_EAT = (545, 1432)                     # Kaalu at the saucer, facing left
-LX, LY = 110, 1050                      # ledge (left end, top surface)
+M_BY = (350, 1436)                      # Mithu at the saucer
+LX, LY = 124, 1050                      # ledge (left end, top surface)
 LEDGE = ('ledge', LX, LY, 1.0)
-T_LEDGE = (168, LY + 4)
+T_LEDGE = (182, LY + 4)
 LCAM = (318, 1130, 1.72)
-W_AT = (330, 1790)
-T_BY_W = (640, 1780)
-W_SIT = lambda **k: Actor('whisker', 'sit', at=W_AT, **k)
-HOLE = (640, 1660)
-DRUM_B, DRUM_F = ('drum_hole', HOLE[0], HOLE[1], 1.0), ('drum_lip', HOLE[0], HOLE[1], 1.0)
-IN = lambda dx: (HOLE[0] + dx, HOLE[1] - 22)
-SCOOT = (520, 1640)
-DOOR = (935, 1500)
-SAU2 = lambda **k: ('saucer', 800, 1560, 1.05, k)
+HOLE = (500, 1660)
+DRUM_B, DRUM_F = ('drum_hole', HOLE[0], HOLE[1], 1.15), ('drum_lip', HOLE[0], HOLE[1], 1.15)
+IN = lambda dx: (HOLE[0] + dx, HOLE[1] - 24)
+SCOOT = (500, 1640)
+SC_B = ('scooter', SCOOT[0], SCOOT[1], 1.25)
+SC_F = ('scooter', SCOOT[0], SCOOT[1], 1.25, dict(part='front'))
+RAIN = ('rainfall', 0, 0, 1.0, dict(a=0.8))
+K_SC, T_SC = (525, 1648), (835, 1735)
+WET = dict(tod='night', rain=True, **NOPUD)
+ANGRY = dict(brows=1.1, smile=-1, fur_spiky=0.6)
 
-# n4's length sets the timing of the rolling lid
-_d4 = _voices.synth(EP.L['n4']['text'], 'narrator')[1]
-D_ROLL = 0.4 + EXTRA_PRE + _d4 + 0.5 + EXTRA_POST
-R0, R1, R2, R3 = 0.20 * D_ROLL, 0.42 * D_ROLL, 0.66 * D_ROLL, 0.74 * D_ROLL   # push, hits pipe, back at Tiger, flat
-LID_X0, LID_XP, LID_X1 = 262, 300, 236
+# the lid rolls away, meets the drainpipe, and comes back (its own shot, so the times are fixed)
+R0, R1, R2, R3 = 0.3, 1.5, 3.0, 3.4      # push, hits the pipe, back at Tiger, flat
+LID_X0, LID_XP, LID_X1 = 276, 314, 250
 
 
 def lid_x(tl, d):
@@ -430,167 +451,124 @@ def lid_y(tl, d):
 
 LID_ROLL = ('lid', lid_x, lid_y, 1.0, dict(rot=lambda tl, d: (lid_x(tl, d) - LID_X0) / 52,
                                            flat=lambda tl, d: smooth((tl - R2) / (R3 - R2))))
+LID_FLAT = ('lid', LID_X1, LY, 1.0, dict(flat=1.0, rot=-0.5))
+TL = lambda **k: Actor('tiger', 'sit', at=T_LEDGE, scale=0.72, **k)
 
-# ------------------------------------------------------------------ shots
-EP.shot('title', dur=4.0, cam=move((540, 760, 1.02), (540, 940, 1.02)), music='intro', **NOPUD, rays=0.3,
-        props_back=[SAU(milk=1.0)],
-        actors=[Actor('whisker', 'curl', at=S['CARD'])])
-
-EP.shot('empty', lines=['n1'], pre=0.5, post=0.7, music='sad', **NOPUD, cam=move((430, 1330, 1.9), (450, 1360, 2.3)),
+# ---- cold open
+EP.shot('cold1', lines=['co1'], pre=0.5, post=0.2, music='calm', **NOPUD, rays=0.3, cam=move((440, 1330, 1.8), (440, 1370, 2.3)),
         props_back=[SAU(milk=0.0)],
-        actors=[Actor('mithu', 'walk', at=(120, 1450), to=(350, 1436), move=(0.3, 3.2), look=(0.7, 0.8), eye=0.9,
-                      brows=-0.4, tilt=0.15)])
+        actors=[Actor('mithu', 'walk', at=(150, 1450), to=M_BY, move=(3.0, 5.8), look=(0.6, 0.8), eye=0.95, brows=-0.5, smile=ease(0.6, -1, 5.5, 6.5))])
+EP.shot('cold2', lines=['co2', 'co3'], pre=0.1, gap=0.3, post=0.4, **NOPUD, cam=move((440, 1365, 2.2), (440, 1365, 2.35)), props_back=[SAU(milk=0.0)],
+        actors=[Actor('mithu', 'sit', at=M_BY, look=ease_look((0.2, 0.9), (0.8, 0), 2.0, 2.8), brows=-0.7, smile=-1.1),
+                Actor('tiger', 'sit', at=(565, 1440), look=ease_look((-0.8, 0), (0.7, -0.2), 2.6, 3.4), brows=ease(-0.3, 1.2, 2.2, 3), smile=-1.2, mood='alert', fur_spiky=ease(0, 0.9, 2.4, 3.2))])
+EP.shot('cliffhanger', lines=['co4'], pre=0.3, post=0.9, tod='dusk', **NOPUD, cam=move((330, 1110, 1.6), (310, 1100, 2.0)),
+        props_back=[LEDGE], props_front=[('lid', lambda tl, d: LID_X0 + 4 * math.sin(tl * 2.6) * ease(0, 1, 4, 5)(tl, d), LY, 1.0)], sfx=[(5.0, 'tiptoe')],
+        actors=[TL(look=ease_look((0.7, 0.9), (0.9, 0.2), 4, 5), brows=ease(1.1, -0.4, 4.4, 5.4), smile=ease(0.8, -0.4, 4.4, 5.4), mood='alert')])
+intro_slot(EP, **NOPUD)
+EP.shot('title', dur=4.2, cam=move((540, 760, 1.02), (540, 960, 1.02)), music='intro', **NOPUD, rays=0.3, props_back=[SAU(milk=1.0)])
 
-EP.shot('caught', lines=['n2'], pre=0.4, post=0.6, music='tension', **NOPUD,
-        cam=move((420, 1340, 1.75), (470, 1350, 2.05)),
-        props_back=[SAU(milk=ease(1.0, 0.0, 0.5, 6.0))], sfx=[(0.6, 'lap'), (2.4, 'lap')],
+# ---- it isn't fair
+EP.shot('caught', lines=['n1'], pre=0.5, post=0.4, fade=True, music='tension', **NOPUD, cam=move((430, 1340, 1.75), (470, 1350, 2.05)),
+        props_back=[SAU(milk=ease(1.0, 0.0, 3.0, 9.0))], sfx=[(5.8, 'lap'), (7.4, 'lap')],
         props_front=[('sack', 235, 1475, 0.72)],
-        actors=[Actor('tiger', 'sit', at=(292, 1408), look=(0.9, 0.3), mood='alert', brows=1.0, eye=1.0),
-                Actor('kaalu', 'eat', at=K_EAT, face=-1)])
+        actors=[Actor('tiger', 'sit', at=(292, 1408), look=(0.9, 0.3), mood='alert', brows=0.6, eye=1.0, smile=-0.8), Actor('kaalu', 'eat', at=K_EAT, face=-1)])
+EP.shot('unfair', lines=['t1'], pre=0.3, post=0.3, fade=True, **NOPUD, cam=ct(1.7, 2.2),
+        actors=[T(look=ease_look((0.7, 0), EYES, 1.5, 2.2), mood='alert', tail=0.8, head_dx=shaky(1.0), **ANGRY)])
+EP.shot('hot_ears', lines=['w1', 't2'], pre=0.3, gap=0.4, post=0.3, music='calm', **NOPUD, cam=TWO(),
+        actors=[W(look=TO_R, eye=0.8, brows=-0.4, smile=0.3, tilt=0.06), T(look=TO_L, **ANGRY)])
+EP.shot('angry_too', lines=['w2'], pre=0.3, post=0.3, **NOPUD, cam=cw(), actors=[W(look=TO_R, eye=0.85, brows=-0.5, smile=0.4, tilt=ease(0, 0.08, 3, 4))])
+EP.shot('clang', lines=['t3'], pre=0.2, post=0.5, music='playful', **NOPUD, cam=ct(1.9, 2.2), sfx=[(3.6, 'clang')],
+        actors=[T(look=(-0.4, -0.5), brows=0.7, smile=1, mood='alert', eye=1, tilt=lambda tl, d: 0.08 * math.sin(tl * 3))])
+EP.shot('crow', lines=['w3'], pre=0.4, post=0.3, **NOPUD, cam=cw(1.7, 2.1),
+        actors=[W(look=ease_look((0.6, 0), (-0.3, -0.7), 0.8, 1.8), eye=0.8, brows=lambda tl, d: 0.5 if 3 < tl < 5 else -0.2, smile=ease(0, 1, 6, 7.5))])
+EP.shot('nose', lines=['t4', 'w4', 't5'], pre=0.1, gap=0.3, post=0.5, **NOPUD, cam=TWO(1.85, 2.05),
+        actors=[W(look=ease_look((0.7, 0), (0.1, 0.8), 1.8, 2.4), eye=0.75, smile=1.2),
+                T(look=TO_L, eye=1, brows=ease(-0.2, 0.9, 5.4, 6.2), smile=lambda tl, d: 1.3 if tl < 5.4 else -0.3, tilt=lambda tl, d: 0.07 * math.sin(tl * 9) if tl < 1.6 else 0)])
 
-EP.shot('unfair', lines=['t1'], pre=0.3, post=0.4, music='calm', **NOPUD,
-        cam=move((470, 1610, 1.6), (490, 1640, 1.8)),
-        actors=[W_SIT(look=(0.6, 0.1), eye=0.55, smile=0.3),
-                Actor('tiger', 'walk', at=(860, 1700), to=T_BY_W, move=(0, 1.5), brows=1.2, mood='alert', fur_spiky=0.8,
-                      look=(-0.8, -0.1), tail=0.8)])
-
-EP.shot('plan', lines=['t2'], pre=0.3, post=0.4, music='tension', **NOPUD,
-        cam=move(frame_on(T_BY_W, 'tiger', zoom=2.5), frame_on(T_BY_W, 'tiger', zoom=2.9)),
-        actors=[W_SIT(look=(0.6, 0.1), eye=0.5),
-                Actor('tiger', 'sit', at=T_BY_W, look=(-0.6, -0.5), brows=1.3, mood='alert', smile=0.6,
-                      paw_raise=lambda tl, d: 0.9 * smooth((tl - 3.2) / 0.5), tilt=lambda tl, d: 0.1 * math.sin(tl * 3))])
-
-EP.shot('carpenter', lines=['w2'], pre=0.5, post=0.5, music='wise', **NOPUD,
-        cam=move(frame_on(W_AT, 'whisker', zoom=2.2), frame_on(W_AT, 'whisker', zoom=2.5)),
-        props_front=[('chisel', 440, 1505, 0.9, dict(a=lambda tl, d: smooth((tl - 0.8) / 0.8) * (1 - smooth((tl - (d - 0.9)) / 0.6))))],
-        actors=[W_SIT(look=(0.5, -0.3), eye=0.5, smile=0.3), Actor('tiger', 'sit', at=T_BY_W, look=(-0.8, 0))])
-
-EP.shot('ledge', lines=['n3'], pre=0.6, post=0.3, fade=True, music='tension', tod='dusk', card='Before sunrise',
-        **NOPUD, cam=move((362, 1090, 1.5), LCAM), sfx=[(3.4, 'footsteps'), (5.6, 'lap')],
+# ---- the lid
+EP.shot('ledge', lines=['n2'], pre=0.6, post=0.3, fade=True, music='tension', tod='dusk', card='Before sunrise', **NOPUD,
+        cam=move((335, 1120, 1.68), LCAM), sfx=[(5.0, 'footsteps'), (7.6, 'lap')],
         props_back=[LEDGE, SAU(milk=1.0)], props_front=[('lid', LID_X0, LY, 1.0)],
-        actors=[Actor('tiger', 'sit', at=T_LEDGE, scale=0.72, look=(0.7, 0.9), brows=1.2, mood='alert',
-                      paw_raise=lambda tl, d: 0.9 * smooth((tl - (d - 1.6)) / 0.5)),
-                Actor('kaalu', 'walk', at=(860, 1500), to=K_EAT, move=(3.0, 5.4), then='eat', swagger=1, tail_up=0.9)])
-
-EP.shot('roll', lines=['n4'], pre=0.4, post=0.5, tod='dusk', **NOPUD,
-        cam=move(LCAM, (300, 1115, 1.85), shake=0.25),
-        sfx=[(R0, 'tap'), (R1, 'thud'), (R1 + 0.02, 'clang'), (R3 - 0.05, 'clang'), (R3 + 0.1, 'yowl')],
+        actors=[TL(look=(0.7, 0.9), brows=1.0, mood='alert'), Actor('kaalu', 'walk', at=(740, 1470), to=K_EAT, move=(4.8, 7.0), then='eat', swagger=1, tail_up=0.9)])
+EP.shot('roll', dur=4.0, tod='dusk', music='none', **NOPUD, cam=move(LCAM, (300, 1115, 1.85)),
+        sfx=[(R0, 'tap'), (R1, 'thud'), (R1 + 0.02, 'clang'), (R3 - 0.05, 'clang')],
         props_back=[LEDGE, SAU(milk=0.6)], props_front=[LID_ROLL],
-        actors=[Actor('tiger', 'sit', at=T_LEDGE, scale=0.72, mood='alert', tail=1.0,
-                      look=lambda tl, d: (0.8, 0.6 if tl < R1 else -0.2),
-                      brows=lambda tl, d: 1.2 if tl < R1 else -0.6,
-                      fur_spiky=lambda tl, d: smooth((tl - R3 + 0.1) / 0.15),
-                      mouth=lambda tl, d: 0.9 * smooth((tl - R3 + 0.05) / 0.12) * (1 - smooth((tl - R3 - 1.0) / 0.4)),
-                      tilt=lambda tl, d: 0.18 * math.sin(tl * 22) * smooth((tl - R3) / 0.1), talk=False),
+        actors=[TL(mood='alert', tail=1.0, look=lambda tl, d: (0.8, 0.6 if tl < R1 else -0.2), brows=lambda tl, d: 1.0 if tl < R1 else -0.8,
+                   smile=lambda tl, d: 0.8 if tl < R1 else -1.2, eye=1, fur_spiky=lambda tl, d: smooth((tl - R3 + 0.1) / 0.15), talk=False),
                 Actor('kaalu', 'eat', at=K_EAT, face=-1)])
+EP.shot('oww', lines=['t6'], pre=0.05, post=0.8, tod='dusk', **NOPUD, cam=move((300, 1115, 1.85), (345, 1150, 1.65), 0, 2), sfx=[(0.1, 'footsteps'), (1.0, 'splash')],
+        props_back=[LEDGE, SAU(milk=0.6, tip=ease(0, 1, 0.3, 0.9))], props_front=[LID_FLAT],
+        actors=[TL(mood='alert', fur_spiky=1, brows=-1, smile=-1.3, look=(0.3, 0.5), tail=1.0, tilt=lambda tl, d: 0.15 * math.sin(tl * 14) * (1 - smooth(tl / 2.4))),
+                Actor('kaalu', 'run', at=K_EAT, to=(1250, 1560), move=(0.1, 1.5), then=None)])
+EP.shot('no_breakfast', lines=['n3'], pre=0.4, post=0.8, fade=True, music='sad', tod='dusk', **NOPUD, cam=move((430, 1350, 1.8), (430, 1375, 2.2)),
+        props_back=[SAU(milk=0.0, tip=1.0)],
+        actors=[Actor('mithu', 'walk', at=(110, 1470), to=(330, 1440), move=(2.0, 4.4), look=(0.6, 0.8), brows=-0.8, smile=-1.2, head_down=0.2)])
 
-EP.shot('chaos', dur=2.9, tod='dusk', **NOPUD, cam=move((300, 1115, 1.85), (345, 1150, 1.6), shake=0.5),
-        sfx=[(0.05, 'footsteps'), (0.5, 'meow'), (1.2, 'splash')],
-        props_back=[LEDGE, SAU(milk=0.3, tip=ease(0, 1, 0.3, 0.9))],
-        props_front=[('lid', LID_X1, LY, 1.0, dict(flat=1.0, rot=-0.5))],
-        actors=[Actor('tiger', 'sit', at=T_LEDGE, scale=0.72, mood='alert', fur_spiky=1, brows=-0.8, look=(0.5, 0.6),
-                      tail=1.0, mouth=lambda tl, d: 0.5 * abs(math.sin(tl * 9)) * (1 - smooth(tl / 2.2)),
-                      tilt=lambda tl, d: 0.2 * math.sin(tl * 14) * (1 - smooth(tl / 2.6)), talk=False),
-                Actor('kaalu', 'run', at=K_EAT, to=(1250, 1560), move=(0.1, 1.3), then=None),
-                Actor('mithu', 'walk', at=(60, 1470), to=(330, 1440), move=(1.2, 2.8), look=(0.6, 0.7), brows=-0.5)])
-
-EP.shot('dont', lines=['t3', 'n5'], pre=0.5, gap=0.6, post=0.6, fade=True, music='calm', tod='sunset', **NOPUD,
-        cam=move((500, 1640, 1.6), (480, 1650, 1.85)),
-        actors=[Actor('whisker', 'curl', at=S['CARD'], eye=0.5, eye_open_r=0.5, smile=0.5, head_lift=0.25),
-                Actor('tiger', 'walk', at=(900, 1720), to=(650, 1785), move=(0, 2.6), look=(-0.5, 0.8), brows=-0.7,
-                      tail=-0.6, tail_up=0.1, head_down=0.35, eye=0.7)])
-
-EP.shot('whatdo', lines=['t4', 'w4'], pre=0.3, gap=0.7, post=0.5, tod='sunset', **NOPUD,
-        cam=move((490, 1640, 1.9), (480, 1640, 2.1)),
-        actors=[W_SIT(look=(0.7, 0.1), eye=0.5, smile=0.4),
-                Actor('tiger', 'sit', at=T_BY_W, look=(-0.8, -0.2), brows=-0.5, tilt=0.2, head_dy=6, tail=-0.4)])
+# ---- it didn't help
+EP.shot('worse', lines=['t7'], pre=0.5, post=0.4, fade=True, tod='sunset', **NOPUD, cam=ct(1.8, 2.2),
+        actors=[T(look=ease_look((0, 0.9), (-0.6, 0.1), 0.8, 1.6), eye=0.95, head_dx=shaky(1.0), **SAD)], props_front=[tear('tiger', T_AT)])
+EP.shot('come_here', lines=['w5', 't8'], pre=0.2, gap=0.3, post=0.4, tod='sunset', **NOPUD, cam=TWO(1.8, 1.95),
+        actors=[W(look=TO_R, eye=0.9, brows=-0.8, smile=0.3, tilt=0.08), T(look=lambda tl, d: (-0.6, 0.1) if tl < 5 else (0, 0.9), eye=0.95, **SAD)])
+EP.shot('not_cross', lines=['w6'], pre=0.3, post=0.4, music='calm', tod='sunset', **NOPUD, cam=cw(1.7, 2.05),
+        actors=[W(look=TO_R, eye=0.8, brows=-0.5, smile=ease(0.2, 0.9, 3, 5), tilt=0.07)])
+EP.shot('what_now', lines=['t9'], pre=0.2, post=0.4, tod='sunset', **NOPUD, cam=TWO(1.9, 2.0),
+        actors=[W(look=TO_R, eye=0.8, smile=0.5), T(look=TO_L, eye=0.95, brows=-0.6, smile=-0.5)])
 
 
 def net_cam(tl, d):
     k = smooth((tl - 1.2) / 4.0)
-    a = frame_on(W_AT, 'whisker', zoom=2.1)
-    b = (540, 800, 1.0)
+    a = (510, 1755, 1.8)
+    b = (540, 1022, 1.0)
     return tuple(lerp(a[i], b[i], k) for i in range(3))
 
 
-EP.shot('net', lines=['w4b'], pre=0.6, post=1.2, fade=True, music='reveal', tod='night', **NOPUD, cam=FnCam(net_cam),
+EP.shot('net', lines=['w7'], pre=0.6, post=1.4, fade=True, music='reveal', tod='night', **NOPUD, cam=FnCam(net_cam),
         props_front=[('star_net', 0, 0, 1.0, dict(a=lambda tl, d: smooth((tl - 2.6) / 4.5)))],
-        actors=[W_SIT(look=(0.3, -0.9), eye=0.6, smile=0.5, head_dy=-6),
-                Actor('tiger', 'sit', at=T_BY_W, look=(-0.2, -1.0), eye=1.0, brows=-0.3, head_dy=-8)])
+        actors=[W(look=(0.3, -0.9), eye=0.8, smile=0.7, head_dy=-6), T(look=(-0.2, -1.0), eye=1.0, brows=-0.3, head_dy=-8, smile=0.3)])
 
-EP.shot('word', lines=['n6'], pre=0.5, post=0.5, fade=True, music='calm', card='So Tiger watched', **NOPUD,
-        cam=move((560, 1450, 1.35), (600, 1480, 1.6)), rays=0.3,
-        actors=[Actor('megh', 'sit', at=(520, 1500), look=(0.8, 0.1), tilt=0.2, eye=0.8),
-                Actor('bruno', 'sit', at=(690, 1510), look=(-0.8, 0.1), tilt=-0.15, eye=0.7, brows=0.5,
-                      mouth=lambda tl, d: 0.4 * abs(math.sin(tl * 6)) * (1 if 3 < tl < 6 else 0)),
-                Actor('tiger', 'sit', at=(300, 1640), look=(0.7, -0.4), eye=0.9),
-                Actor('kaalu', 'walk', at=(1250, 1500), to=(840, 1395), move=(1.0, 5.5), then='sit', swagger=1, tail_up=0.9)])
+# ---- wait and watch
+EP.shot('sun', lines=['n4'], pre=0.5, post=0.6, fade=True, music='calm', card='So they watched', **NOPUD, cam=move((560, 1420, 1.45), (560, 1440, 1.65)), rays=0.5,
+        actors=[Actor('kaalu', 'walk', at=(790, 1480), to=(590, 1500), move=(2.6, 4.6), then='sit', look=(0, 0.2), brows=ease(0, -0.8, 6.5, 8), smile=ease(0.6, -1.0, 6.5, 8), eye=0.95),
+                Actor('megh', 'walk', at=(420, 1510), to=(-120, 1560), move=(5.4, 8.2), then=None),
+                Actor('mithu', 'walk', at=(300, 1540), to=(-220, 1580), move=(5.0, 7.8), then=None)])
+EP.shot('rain', lines=['n5'], pre=0.5, post=0.8, fade=True, music='sad', tod='dusk', rain=True, tint=(0.8, 0.86, 1.0), **NOPUD,
+        cam=move((520, 1510, 1.4), (540, 1520, 1.5)), props_back=[DRUM_B], props_front=[DRUM_F, RAIN],
+        actors=[Actor('whisker', 'sit', at=IN(-88), scale=0.52, look=(0.6, 0.1), eye=0.7), Actor('mithu', 'sit', at=IN(4), scale=0.56, look=(0.6, 0.2)),
+                Actor('tiger', 'sit', at=IN(92), scale=0.52, look=(0.9, 0.2), eye=1, brows=-0.4),
+                Actor('kaalu', 'sit', at=(815, 1690), scale=0.72, look=(-0.8, -0.1), brows=-0.8, smile=-1, eye=0.8, head_dy=8)])
+EP.shot('scooter', lines=['n6'], pre=0.6, post=0.5, fade=True, **WET, cam=move((540, 1480, 1.3), (600, 1560, 1.6)), sfx=[(0.6, 'footsteps')],
+        props_back=[SC_B], props_front=[SC_F, RAIN],
+        actors=[Actor('kaalu', 'curl', at=K_SC, scale=0.55, eye=0.7, head_lift=0.15, look=(0.3, 0.4), brows=-0.8, smile=-1),
+                Actor('tiger', 'walk', at=(1200, 1745), to=T_SC, move=(0.5, 3.2), then='sit', scale=0.72, look=(-0.8, -0.1), brows=-0.6)])
+SCO = lambda z0, z1, k, t: dict(cam=move((665, 1590, z0), (665, 1590, z1)), props_back=[SC_B], props_front=[SC_F, RAIN], actors=[k, t])
+KS = lambda **k: Actor('kaalu', 'curl', at=K_SC, scale=0.55, **k)
+TS = lambda **k: Actor('tiger', 'sit', at=T_SC, scale=0.72, **k)
+EP.shot('go_on', lines=['k1', 't10'], pre=0.3, gap=0.6, post=0.4, **WET,
+        **SCO(1.65, 1.8, KS(eye=0.8, head_lift=0.35, look=(0.8, 0), brows=ease(0.7, -0.6, 3.5, 5), smile=-1), TS(look=(-0.8, 0.1), eye=0.95, brows=-0.5, smile=-0.3)))
+EP.shot('a_place', lines=['k2', 't11'], pre=0.3, gap=0.5, post=0.4, music='wise', **WET,
+        **SCO(1.75, 1.85, KS(eye=0.85, head_lift=ease(0.2, 0.45, 3.5, 5), look=ease_look((0, 0.8), (0.8, 0), 3.2, 4.2), brows=-0.8, smile=ease(-1, 0.1, 4, 6)), TS(look=(-0.8, 0.1), eye=0.95, brows=-0.3, smile=0.7)))
+EP.shot('sorry', lines=['k3'], pre=0.3, post=0.7, **WET,
+        **SCO(1.8, 1.95, KS(eye=0.9, head_lift=0.45, look=(0.8, 0), brows=-0.8, smile=ease(-0.4, 0.8, 1, 3)), TS(look=(-0.8, 0.1), eye=0.9, brows=-0.2, smile=1)))
 
-EP.shot('sun', lines=['n6b'], pre=0.4, post=0.7, **NOPUD, cam=move((560, 1420, 1.5), (560, 1440, 1.7)), rays=0.5,
-        actors=[Actor('kaalu', 'walk', at=(880, 1470), to=(560, 1500), move=(0, 1.6), look=(0, 0.2),
-                      brows=lambda tl, d: -0.6 * smooth((tl - 3.5) / 1), eye=0.9),
-                Actor('megh', 'walk', at=(420, 1510), to=(-120, 1560), move=(2.2, 5.0), then=None),
-                Actor('bruno', 'walk', at=(700, 1520), to=(1250, 1600), move=(2.6, 5.6), then=None, tail_up=0.6)])
+# ---- where it belongs
+EP.shot('restored', lines=['n7'], pre=0.6, post=0.9, fade=True, music='reveal', card='The next morning', **NOPUD, rays=0.45,
+        cam=move((460, 1330, 1.7), (450, 1360, 2.1)), sfx=[(6.6, 'lap'), (8.6, 'lap')], props_back=[SAU(milk=ease(1.0, 0.0, 6.4, 11))],
+        actors=[Actor('kaalu', 'sit', at=(640, 1428), look=(-0.7, 0.4), eye=0.85, smile=0.9, brows=-0.3),
+                Actor('mithu', 'walk', at=(170, 1450), to=(352, 1434), move=(4.2, 6.2), then='eat', face=1)])
+EP.shot('where_go', lines=['t12', 'w8'], pre=0.4, gap=0.4, post=0.6, fade=True, music='calm', tod='sunset', **NOPUD, cam=TWO(1.85, 2.05),
+        actors=[W(look=TO_R, eye=0.8, smile=1, tilt=0.07), T(look=ease_look((0, -0.4), (-0.7, 0), 1.6, 2.4), eye=1, brows=-0.4, smile=ease(0.4, 1, 5, 7))])
+EP.shot('tiger_asks', lines=['t13'], pre=0.4, post=1.9, tod='sunset', **NOPUD, cam=ct(1.8, 2.3), actors=[T(look=EYES, eye=1, brows=-0.4, smile=0.4, tilt=ease(0, 0.13, 3, 4.4))])
+EP.shot('tell_somebody', lines=['w9'], pre=0.2, post=0.7, tod='sunset', **NOPUD, cam=cw(1.7, 2.0), actors=[W(look=EYES, eye=0.85, brows=-0.3, smile=0.9, tilt=0.06)])
+DRUM_IN = dict(tod='night', glow=1.0, **NOPUD, props_back=[DRUM_B], props_front=[DRUM_F])
+EP.shot('move_up', lines=['t14'], pre=0.8, post=4.2, fade=True, music='home', **DRUM_IN, cam=move((500, 1560, 2.1), (500, 1500, 1.7), 3, 8),
+        actors=[Actor('whisker', 'sit', at=IN(-104), scale=0.54, look=(0.7, 0.1), eye=0.7, smile=1), Actor('tiger', 'sit', at=IN(-6), scale=0.56, look=(-0.6, 0), eye=ease(0.8, 0.0, 3, 6), smile=1, tilt=ease(0, -0.12, 4, 6)),
+                Actor('kaalu', 'sit', at=IN(96), scale=0.5, look=(-0.6, 0.1), eye=ease(0.8, 0.0, 4, 7), smile=0.9, brows=-0.4)])
+story_end(EP, 't14')
+EP.shot('end', lines=['w10'], pre=0.8, post=3.5, music='wise', **DRUM_IN, cam=move((500, 1400, 1.25), (500, 1390, 1.35)),
+        actors=[Actor('whisker', 'sit', at=IN(-104), scale=0.54, look=EYES, eye=0.8, smile=1), Actor('tiger', 'sit', at=IN(-6), scale=0.56, eye=0.0, smile=1, tilt=-0.12),
+                Actor('kaalu', 'sit', at=IN(96), scale=0.5, eye=0.0, smile=0.9)])
 
-EP.shot('rain', lines=['n6c'], pre=0.4, post=0.8, music='sad', tod='dusk', rain=True, tint=(0.8, 0.86, 1.0), **NOPUD,
-        cam=move((600, 1520, 1.45), (660, 1540, 1.58)), sfx=[(0.5, 'drips')],
-        props_back=[DRUM_B],
-        props_front=[DRUM_F, ('rainfall', 0, 0, 1.0)],
-        actors=[Actor('whisker', 'sit', at=IN(-70), scale=0.5, look=(0.6, 0.1), eye=0.5),
-                Actor('bruno', 'sit', at=IN(48), scale=0.46, look=(0.8, 0.2), eye=0.6, brows=0.6),
-                Actor('megh', 'sit', at=IN(-8), scale=0.5, look=(0.8, 0.3), eye=0.6),
-                Actor('tiger', 'sit', at=IN(100), scale=0.5, look=(0.8, 0.3), eye=0.9, brows=-0.3),
-                Actor('kaalu', 'sit', at=(890, 1690), look=(-0.8, -0.1), brows=-0.8, eye=0.7, head_dy=10, tail=-0.5)])
-
-EP.shot('alone', lines=['n7'], pre=0.5, post=1.0, tod='sunset', **NOPUD, cam=move((540, 1250, 1.25), (540, 1150, 1.0)),
-        props_back=[('fish', 500, 1508, 1.0), ('fish', 430, 1520, 0.8), ('fish', 590, 1524, 0.8)],
-        actors=[Actor('kaalu', 'eat', at=(590, 1500), face=-1)])
-
-EP.shot('scooter', lines=['n8'], pre=0.6, post=0.6, fade=True, tod='night', rain=True, card='The fifth evening',
-        **NOPUD, cam=move((520, 1480, 1.35), (540, 1520, 1.8)), sfx=[(1.0, 'drips'), (5.0, 'footsteps')],
-        props_back=[('scooter', SCOOT[0], SCOOT[1], 1.25)],
-        props_front=[('scooter', SCOOT[0], SCOOT[1], 1.25, dict(part='front')), ('rainfall', 0, 0, 1.0)],
-        actors=[Actor('kaalu', 'curl', at=(545, 1648), scale=0.55, eye=0.6, head_lift=0.15, look=(0.3, 0.4)),
-                Actor('tiger', 'walk', at=(1200, 1740), to=(800, 1730), move=(4.6, 7.4), look=(-0.8, 0), tail_up=0.3)])
-
-EP.shot('offer', lines=['t5'], pre=0.5, post=0.5, music='wise', tod='night', rain=True, **NOPUD,
-        cam=move(frame_on((800, 1730), 'tiger', zoom=2.2), frame_on((800, 1730), 'tiger', zoom=2.5)),
-        props_back=[('scooter', SCOOT[0], SCOOT[1], 1.25)],
-        props_front=[('scooter', SCOOT[0], SCOOT[1], 1.25, dict(part='front')), ('rainfall', 0, 0, 1.0, dict(a=0.8))],
-        actors=[Actor('kaalu', 'curl', at=(545, 1648), scale=0.55, eye=0.8, head_lift=0.4, look=(0.8, 0)),
-                Actor('tiger', 'sit', at=(800, 1730), look=(-0.8, -0.1), brows=0.2, smile=0.3, tail=-0.5)])
-
-EP.shot('nod', lines=['n9'], pre=0.4, post=0.9, tod='night', rain=True, **NOPUD,
-        cam=move((560, 1560, 2.3), (560, 1560, 2.6)),
-        props_back=[('scooter', SCOOT[0], SCOOT[1], 1.25)],
-        props_front=[('scooter', SCOOT[0], SCOOT[1], 1.25, dict(part='front')), ('rainfall', 0, 0, 1.0, dict(a=0.8))],
-        actors=[Actor('kaalu', 'curl', at=(545, 1648), scale=0.55, eye=1.0, look=(0.8, 0),
-                      head_lift=lambda tl, d: 0.55 - 0.4 * math.sin(smooth((tl - 2.6) / 1.6) * math.pi))])
-
-EP.shot('restored', lines=['n10'], pre=0.6, post=0.9, fade=True, music='reveal', card='The next morning', **NOPUD,
-        rays=0.45, cam=move((715, 1420, 1.5), (780, 1450, 1.85)), sfx=[(1.2, 'lap'), (3.4, 'lap'), (5.6, 'lap')],
-        props_back=[SAU2(milk=ease(1.0, 0.0, 0.8, 7.5))],
-        actors=[Actor('kaalu', 'sit', at=DOOR, look=(-0.7, 0.5), eye=0.8, smile=0.4, brows=-0.2),
-                Actor('mithu', 'eat', at=(720, 1568), face=1)])
-
-EP.shot('report', lines=['t6'], pre=0.4, post=0.5, fade=True, music='finale', tod='sunset', **NOPUD,
-        cam=move((500, 1640, 1.7), (490, 1640, 1.9)),
-        actors=[W_SIT(look=(0.7, 0.1), eye=0.5, smile=0.5),
-                Actor('tiger', 'sit', at=T_BY_W, look=(-0.8, -0.2), smile=0.8, eye=1.0, tilt=0.15, tail=-0.4)])
-
-EP.shot('belong', lines=['w5'], pre=0.4, post=0.9, tod='sunset', **NOPUD,
-        cam=move(frame_on(W_AT, 'whisker', zoom=2.6), frame_on(W_AT, 'whisker', zoom=2.25)),
-        actors=[W_SIT(look=(0.6, 0.1), eye=0.45, smile=0.6), Actor('tiger', 'sit', at=T_BY_W, look=(-0.8, 0), smile=0.6)])
-
-EP.shot('end', lines=['w6'], pre=0.6, post=3.5, tod='sunset', **NOPUD, cam=move((640, 1470, 1.3), (640, 1480, 1.4)),
-        props_back=[DRUM_B], props_front=[DRUM_F],
-        actors=[Actor('kaalu', 'sit', at=IN(-62), scale=0.52, look=(0.5, 0.2), eye=0.8, smile=0.5),
-                Actor('mithu', 'sit', at=IN(22), scale=0.56, look=(0, 0.1), eye=0.9, smile=0.8),
-                Actor('tiger', 'sit', at=IN(96), scale=0.52, look=(-0.6, 0.1), eye=0.9, smile=0.7)])
-
-# Keep the reel comfortably under Instagram's three minutes: trim this episode's own padding a little
-# (the framework's standard pauses between lines stay as they are).
-for _s in EP.shots:
-    if _s.name not in ('end', 'net', 'roll', 'title', 'chaos'):
-        _s.post = max(0.15, _s.post - 0.3)
-        _s.pre = max(0.25, _s.pre - 0.1)
+# the 2:59 download copy: the milk, the lid that came back, the net and the drum stay
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('caught', 'angry_too', 'crow', 'nose', 'no_breakfast', 'not_cross', 'what_now', 'tiger_asks', 'tell_somebody', 'where_go'),
+               hold={'move_up': 2.2, 'end': 1.8})

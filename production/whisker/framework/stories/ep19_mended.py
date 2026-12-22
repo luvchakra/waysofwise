@@ -1,48 +1,54 @@
-"""Episode 19: Worn Out, and Made New (healing).
-Episode-only pieces live in this file: Tiger's kinked tail (a wrapper around the stock tail painter, active
-only in this episode's process), the mended clay pot and the back of the tea stall, the tarp, Whisker's scar,
-and the evening market (walking people, string lights, sacks)."""
-import math, random
-import cairo
-import whisker.art as A
-import whisker.engine as E
+"""Episode 19: Tiger's Wonky Tail (was: Worn Out, and Made New) (healing). Remade 2026-12-22 like season 1: Tiger hides his bent tail, Whisker sits
+down outside and shows him his own scar, and the bent tail finds Mithu. Voices: ElevenLabs (tts='eleven').
+Episode-only pieces live in this file: Tiger's kinked tail (a wrapper around the stock tail painter, active only here),
+the mended pot, the cloth he hides under, the scar, the market crowd and lights."""
+import random
+import numpy as np
 from whisker.engine import *
+from whisker.remake import *
+import whisker.engine as E
+import whisker.art as A
 
 S = SPOTS
 EP = Episode(
-    id='ep19', title='Worn Out, and Made New',
-    nugget='Your scars are your story.',
-    nugget_sub="Healing isn't going back to how you were before. It's letting the wound close, "
-               'and wearing the mend with pride.',
-    source='Tao Te Ching, chapter 22', tod='morning', rain=False, seed=19)
+    id='ep19', title="Tiger's Wonky Tail",
+    nugget='Wonky, wiggly, and easy to spot!',
+    source='Tao Te Ching, chapter 22', tod='morning', rain=False, seed=19, rules=True, tts='eleven')
 
 EP.lines([
-    ('n1', 'narrator', "Ever since the dustbin lid came crashing down on it, Tiger's tail had a bend in it. And Tiger hated it."),
-    ('n3', 'narrator', 'Tiger licked it, and licked it, until the fur went thin, and pink, and sore.'),
-    ('m1', 'mithu', 'Why is your tail wonky?'),
-    ('n4', 'narrator', 'Tiger hid under the tarp for the rest of the day.'),
-    ('t1', 'tiger', "It's ruined. I'm ruined. Everyone will stare at it forever."),
-    ('w1', 'whisker', 'It would heal faster, if you let it.'),
-    ('t2', 'tiger', "I'm trying to heal it!"),
-    ('w2', 'whisker', 'You are trying to undo it. That is not the same thing.'),
-    ('n5', 'narrator', 'Whisker led Tiger behind the tea stall.'),
-    ('n6', 'narrator', 'On a shelf by the stove stood an old clay pot. Down one side ran a long crack, sealed with brass, that shone like gold.'),
-    ('w3', 'whisker', 'His grandfather dropped it, the year the stall opened. He mended it, and he did not hide the mend.'),
-    ('t3', 'tiger', "It's still broken."),
-    ('w4', 'whisker', 'It was broken. Now, it is mended. A pot that was never dropped is just a pot. This one has a story.'),
-    ('n7', 'narrator', 'Then Whisker turned his head, and showed Tiger a long, pale scar on his neck.'),
-    ('w5', 'whisker', 'A dog. My first winter here. I thought I was ruined, too.'),
-    ('n8', 'narrator', "It didn't look like ruin. It just looked like Whisker."),
-    ('n9', 'narrator', 'That night, Tiger did the hardest thing, and left the tail alone.'),
-    ('n10', 'narrator', 'Day by day, the fur grew back, soft and new.'),
-    ('n11', 'narrator', 'Then came the evening of the big market. And little Mithu got lost in the crowd.'),
-    ('t4', 'tiger', 'Mithu! Over here!'),
-    ('n12', 'narrator', "But the kitten couldn't see over the feet."),
-    ('n13', 'narrator', 'So Tiger climbed onto a crate, and held the bent tail high. A striped flag, with a bend in it.'),
-    ('m2', 'mithu', 'I found you, because of your wonky tail! Nobody else has a tail like that.'),
-    ('t5', 'tiger', "It's mended. Not straight. Just mended."),
-    ('w6', 'whisker', 'Bend, and you become whole. Be worn, and you become new.'),
+    ('co1', 'narrator', '[warmly] One day, a big, heavy dustbin lid fell on Tiger\'s tail. [softly] And after that, his tail had a bend in it.'),
+    ('co2', 'mithu', "[curious] Tiger? Why's your tail all wonky?"),
+    ('co3', 'tiger', "[upset] It's NOT wonky! Don't look at it!"),
+    ('co4', 'narrator', '[softly] And Tiger ran away, and he hid. [whispers] And he said he was never, EVER coming out again.'),
+    ('n1', 'narrator', '[softly] Under an old blue cloth, Tiger licked that bend. He licked it, and he licked it. He wanted to lick it straight. [sad] But it only got sore.'),
+    ('w1', 'whisker', '[gently] Knock, knock. [softly] Is there room in there for me?'),
+    ('t1', 'tiger', "[sad] No. I'm all ugly now."),
+    ('w2', 'whisker', '[softly] Oh, Tiger. [gently] Can I sit just outside, then?'),
+    ('t2', 'tiger', '[quietly] All right.'),
+    ('w3', 'whisker', '[gently] Does it hurt?'),
+    ('t3', 'tiger', '[sad] A bit. [voice breaking] But it hurts more when they look at it.'),
+    ('w4', 'whisker', "[softly] I know that feeling. [whispers] Shall I show you something? I don't show everybody."),
+    ('n2', 'narrator', '[softly] And Tiger peeped out. And Whisker turned his head. And there, on his neck, was a long, white scar.'),
+    ('t4', 'tiger', '[gasps] I never saw that!'),
+    ('w5', 'whisker', '[softly] A dog bit me, in my first winter here. I hid for a whole month. [amused] I told everybody I had a cold.'),
+    ('t5', 'tiger', '[giggles] A cold? On your NECK?'),
+    ('t6', 'tiger', '[softly] Do you still hate it?'),
+    ('w6', 'whisker', "[thoughtful] No. It's the place where I got better. [warmly] Come on. There's something I want you to see."),
+    ('n3', 'narrator', '[in wonder] Behind the tea stall, on a high shelf, stood a big clay pot. It had a long crack, all down its side. And the crack was shining, just like gold!'),
+    ('w7', 'whisker', '[softly] Somebody dropped it, years ago. But they loved it far too much to throw it away. So they mended it.'),
+    ('t7', 'tiger', "[in wonder] The crack's the best bit."),
+    ('n4', 'narrator', '[softly] That night, Tiger did a very hard thing. He left his tail alone. And day by day, the fur grew back, soft and new. But the bend stayed.'),
+    ('n5', 'narrator', '[excited] And then came the night of the big market! There were lights, and drums, and feet, feet, feet. [worried] And little Mithu got lost.'),
+    ('m2', 'mithu', "[crying] Tiger? Where are you? I can't see!"),
+    ('n6', 'narrator', '[worried] There were just too many feet. [softly] So Tiger jumped up on a box. And he put up his wonky tail, high, high, high. Just like a flag!'),
+    ('m3', 'mithu', '[joyful] Tiger! I saw your tail! Nobody else has a tail like yours!'),
+    ('t8', 'tiger', "[proudly] No. They don't, do they?"),
+    ('t9', 'tiger', '[softly] Is there something about you that you hide? I hid my tail for ages.'),
+    ('w8', 'whisker', "[gently] You don't have to show everybody. [warmly] Just somebody who loves you."),
+    ('t10', 'tiger', "[sleepy] Whisker? My tail's never going to be straight. [happily] But it's mine."),
+    ('w9', 'whisker', "[warmly] You got hurt, little one. And you got better. [softly] That's nothing to hide."),
 ])
+
 
 
 def lt(shot, lid):
@@ -691,28 +697,18 @@ PROPS.update(tailstate=tailstate, stallback=stallback, matka=matka, tarp=tarp, s
              lights=lights, sacks=sacks, bigcrate=bigcrate)
 
 # ================================================================ staging
-W_AT = (410, 1785)             # Whisker on the cardboard
-T_AT = (690, 1800)             # Tiger beside him
-T_SUN = (600, 1780)            # Tiger alone in the opening shots
-TARP = (330, 1500)
 NOPUD = dict(puddle_on=False)
+W_AT, T_AT = (390, 1890), (615, 1895)
+Wh = lambda **k: Actor('whisker', 'sit', at=W_AT, tail_side=-1, **k)
+Ti = lambda **k: Actor('tiger', 'sit', at=T_AT, **k)
+TWO = lambda z0=1.75, z1=1.9: move((525, 1750, z0), (525, 1745, z1))
+CW = lambda k0=1.7, k1=2.0: close('whisker', W_AT, k0, k1)
+CT = lambda k0=1.7, k1=2.0: close('tiger', T_AT, k0, k1)
 EVE = dict(tod='sunset', **NOPUD)
-DRUM = ('drum', 120, 1720, 1.05)
-SW, ST = (330, 1810), (770, 1820)      # Whisker and Tiger behind the tea stall
-TS_T = 0.84 * 0.68                     # Tiger's on-screen scale near the camera
-MKT = dict(tod='night', tint=(0.97, 0.84, 0.8), glow=1.0, **NOPUD)
-CR = (760, 1800)                       # the crate in the market
-T_UP = (CR[0], CR[1] - 180)            # Tiger on top of it
-M_LOST = (330, 1760)
 
 
-def SH(name, ts=None, back=(), front=(), drum=True, **kw):
-    pb = [ts or TS()] + ([DRUM] if drum else []) + list(back)
-    return EP.shot(name, props_back=pb, props_front=list(front), **kw)
-
-
-def W_CURL(at=W_AT, **k):
-    return Actor('whisker', 'curl', at=at, **k)
+def SH(name, ts=None, back=(), front=(), **kw):
+    return EP.shot(name, props_back=[ts or TS()] + list(back), props_front=list(front), **kw)
 
 
 def lookx(a, b, t0, t1, y=0.0):
@@ -720,210 +716,113 @@ def lookx(a, b, t0, t1, y=0.0):
     return lambda tl, d: (e(tl, d), y)
 
 
-def tail_pt(at, sc=None):
-    """Roughly where the bend of Tiger's sitting tail is on screen."""
-    s = (sc if sc is not None else E.depth_scale(at[1])) * 0.68
-    return (at[0] + 185 * s, at[1] - 90 * s)
+# ---- cold open: a bend in it
+T1, M1 = (420, 1780), (720, 1785)
+SH('cold1', lines=['co1'], pre=0.5, post=0.4, music='calm', **NOPUD, rays=0.3, cam=move((470, 1650, 1.7), (510, 1660, 2.0)), sfx=[(2.2, 'thud')],
+   actors=[Actor('tiger', 'sit', at=T1, look=ease_look((0, 0.2), (0.8, 0.8), 4, 5), eye=1, brows=ease(-0.2, -0.8, 4.5, 6), smile=ease(0.4, -0.9, 4.5, 6))])
+SH('cold2', lines=['co2', 'co3'], pre=1.5, gap=0.3, post=0.4, music='playful', **NOPUD, rays=0.3, cam=move((570, 1650, 1.6), (570, 1650, 1.75)), sfx=[(0.1, 'footsteps')],
+   actors=[Actor('tiger', 'sit', at=T1, look=lambda tl, d: (0.8, 0), eye=1, mood='alert', brows=ease(-0.6, 0.9, 4.2, 4.8), smile=-1.1, fur_spiky=ease(0, 0.8, 4.2, 4.8)),
+           Actor('mithu', 'walk', at=(1000, 1785), to=M1, move=(0, 1.4), then='sit', look=(-0.8, 0.5), smile=ease(0.7, -0.4, 5, 6), tilt=ease(0, 0.15, 1.6, 2.2), brows=ease(0, -0.7, 5, 6))])
+HIDE_AT = (470, 1760)
+COVER = ('tarp', HIDE_AT[0], HIDE_AT[1], 0.95)
+SH('cliffhanger', lines=['co4'], pre=0.4, post=1.1, fade=True, music='sad', **NOPUD, rays=0.2, cam=move((490, 1640, 1.6), (480, 1690, 2.2)), front=[COVER], actors=[])
+intro_slot(EP, **NOPUD)
+SH('title', dur=4.2, cam=move((540, 760, 1.02), (540, 960, 1.02)), music='intro', **NOPUD, rays=0.3)
 
+# ---- knock, knock
+SORE = TS(sore=1.0)
+SH('licking', lines=['n1'], pre=0.5, post=0.5, fade=True, music='sad', **NOPUD, rays=0.15, tint=(0.8, 0.84, 1.0),
+   ts=TS(sore=ease(0, 1, 4, 9), lift=ease(0, 1, 0.4, 1.4)), cam=move((640, 1770, 2.0), (650, 1770, 2.3)),
+   actors=[Ti(look=(0.8, 0.9), eye=0.5, brows=-0.5, talk=False, head_dx=ease(8, 24, 0.4, 1.4), head_dy=ease(0, 34, 0.4, 1.4), tilt=ease(0.05, 0.26, 0.4, 1.4),
+              mouth=lambda tl, d: 0.6 * abs(math.sin(tl * 4.2)) * smooth((tl - 1.2) / 0.4) * (1 - smooth((tl - (d - 1.8)) / 0.6)))])
+W_OUT = (770, 1800)
+WO = lambda **k: Actor('whisker', 'sit', at=W_OUT, scale=0.8, **k)
+OUT = lambda z0, z1: move((600, 1660, z0), (600, 1660, z1))
+SH('knock', lines=['w1', 't1'], pre=1.6, gap=0.6, post=0.5, fade=True, card='That evening', music='calm', **EVE, rays=0.3, cam=OUT(1.35, 1.45), sfx=[(0.8, 'tap'), (1.15, 'tap')],
+   front=[COVER], actors=[WO(look=(-0.8, 0.2), eye=0.85, brows=-0.6, smile=0.6, tilt=-0.06)])
+SH('outside', lines=['w2', 't2'], pre=0.3, gap=0.6, post=0.6, **EVE, rays=0.3, cam=OUT(1.45, 1.5), front=[COVER], actors=[WO(look=(-0.8, 0.3), eye=0.8, brows=-0.7, smile=0.5, tilt=-0.08)])
+SH('hurts', lines=['w3', 't3'], pre=0.3, gap=0.5, post=0.5, **EVE, rays=0.3, cam=move((560, 1680, 1.5), (520, 1690, 1.6)), front=[COVER], actors=[WO(look=(-0.8, 0.3), eye=0.8, brows=-0.8, smile=0.2, tilt=-0.08)])
+SH('show_you', lines=['w4'], pre=0.3, post=0.6, music='wise', **EVE, rays=0.3, cam=close('whisker', W_OUT, 1.6, 1.9, scale=0.8), actors=[WO(look=ease_look((-0.8, 0.3), (-0.6, 0), 2, 3), eye=0.8, brows=-0.6, smile=0.4)])
 
-# 1 title
-SH('title', dur=5.8, cam=move((540, 800, 1.02), (560, 1500, 1.25), 0.5, 5.8), music='intro', **NOPUD, rays=0.4,
-   actors=[W_CURL(), Actor('tiger', 'sit', at=T_AT, look=(0.7, 0.8), brows=0.5, eye=0.85)])
+# ---- Whisker's scar
+WSC = 0.86
+SC_ = lambda **k: ('scar', W_AT[0], W_AT[1], WSC, k)
+WS_ = lambda **k: Actor('whisker', 'sit', at=W_AT, scale=WSC, tail_side=-1, **k)
+TS_ = lambda **k: Actor('tiger', 'sit', at=T_AT, scale=0.82, **k)
+SH('scar', lines=['n2', 't4'], pre=0.4, gap=0.4, post=0.5, fade=True, **EVE, rays=0.3, ts=SORE, cam=move((520, 1750, 1.7), (510, 1745, 1.95), 1, 6),
+   front=[SC_(a=ease(0.0, 1.0, 4.4, 5.4), glow=ease(0, 0.7, 5, 7))],
+   actors=[WS_(look=ease_look((0.7, 0.2), (0.9, 0), 3, 4), head_dx=ease(0, 26, 3.2, 4.4), tilt=ease(0, 0.26, 3.2, 4.4), head_dy=ease(0, -6, 3.2, 4.4), eye=0.85, brows=-0.4, smile=0.2),
+           TS_(look=(-0.8, 0.1), eye=1, brows=-0.7, smile=-0.4)])
+SH('a_cold', lines=['w5', 't5'], pre=0.3, gap=0.3, post=0.6, music='playful', **EVE, rays=0.3, ts=SORE, cam=TWO(1.8, 1.95), front=[SC_(glow=0.1)],
+   actors=[WS_(look=ease_look((0.7, 0.1), (0.2, -0.4), 1, 2), head_dx=8, tilt=0.1, eye=0.8, brows=-0.4, smile=ease(0, 1.2, 5.5, 7)),
+           TS_(look=(-0.8, 0), eye=1, brows=-0.5, smile=ease(-0.4, 1.3, 6.5, 8), tilt=lambda tl, d: 0.06 * math.sin(tl * 9) if tl > 8.5 else 0)])
+SH('got_better', lines=['t6', 'w6'], pre=0.4, gap=0.6, post=0.6, music='wise', **EVE, rays=0.3, ts=SORE, cam=TWO(1.85, 2.0), front=[SC_(glow=0.15)],
+   actors=[WS_(look=(0.7, 0.1), head_dx=8, tilt=0.1, eye=0.8, brows=-0.4, smile=0.9), TS_(look=ease_look((-0.7, 0.3), (-0.7, 0), 2, 3), eye=0.95, brows=-0.6, smile=ease(-0.3, 0.5, 5, 7))])
 
-# 2 the bend
-KX, KY = tail_pt(T_SUN)
-SH('bend', lines=['n1'], pre=0.4, post=0.4, music='sad', **NOPUD, rays=0.4, sfx=[(2.3, 'thud')],
-   cam=move((T_SUN[0] + 20, 1690, 2.0), (KX - 10, KY - 30, 3.6), 1.6, 6.5),
-   actors=[Actor('tiger', 'sit', at=T_SUN, look=lookx(0.0, 0.85, 0.8, 2.0, y=0.8), eye=ease(0.9, 0.6, 5, 7.5), brows=ease(0, 1.2, 4, 7.5),
-                 head_dx=ease(0, 14, 0.8, 2.0), tilt=ease(0, 0.12, 0.8, 2.0), tail=1.0)])
-
-# 4 licking it sore
-SH('lick', lines=['n3'], pre=0.4, post=0.55, **NOPUD, rays=0.3,
-   ts=TS(sore=ease(0, 1, 2.0, 6.0), lift=ease(0, 1, 0.2, 1.2)),
-   cam=move((T_SUN[0] + 40, 1670, 2.6), (T_SUN[0] + 52, 1668, 3.5), 2.0, 6.5),
-   actors=[Actor('tiger', 'sit', at=T_SUN, look=(0.8, 0.9), eye=0.45, brows=0.7, talk=False,
-                 head_dx=ease(14, 34, 0.2, 1.2), head_dy=ease(0, 46, 0.2, 1.2), tilt=ease(0.12, 0.34, 0.2, 1.2),
-                 mouth=lambda tl, d: 0.75 * abs(math.sin(tl * 4.2)) * smooth((tl - 1.0) / 0.4) * (1 - smooth((tl - (d - 1.6)) / 0.6)))])
-
-# 5 Mithu asks
-M_AT = (840, 1800)
-SH('wonky', lines=['m1'], pre=1.4, post=0.85, music='playful', **NOPUD, rays=0.35, ts=TS(sore=1.0),
-   sfx=[(0.1, 'footsteps')], cam=move((690, 1650, 1.9), (700, 1660, 2.15)),
-   actors=[Actor('tiger', 'sit', at=(560, 1790), look=lookx(0.3, 0.8, 0.8, 1.6, y=0.1),
-                 eye=lambda tl, d: lerp(0.9, 1.25, smooth((tl - lt('wonky', 'm1') - 1.2) / 0.4)), mood='alert',
-                 brows=lambda tl, d: -0.9 * smooth((tl - lt('wonky', 'm1') - 1.2) / 0.5),
-                 head_dy=lambda tl, d: 10 * smooth((tl - lt('wonky', 'm1') - 1.8) / 0.8)),
-           Actor('mithu', 'walk', at=(1060, 1800), to=M_AT, move=(0, 1.4), then='sit', look=(-0.8, 0.5), smile=0.5,
-                 tilt=lambda tl, d: 0.2 * smooth((tl - 1.5) / 0.5), eye=1.1)])
-
-# 6 under the tarp
-SH('tarp', lines=['n4'], pre=0.4, post=0.4, music='sad', **NOPUD, rays=0.2, ts=TS(sore=1.0),
-   cam=move((400, 1380, 1.5), (345, 1420, 2.2)),
-   front=[('tarp', TARP[0], TARP[1], 0.85)], actors=[])
-
-# 7 ruined
-SH('ruined', lines=['t1', 'w1'], pre=1.3, gap=0.6, post=0.4, card='That evening', fade=True, music='calm', **EVE, rays=0.45,
-   ts=TS(sore=1.0), cam=move((550, 1640, 1.55), (552, 1655, 1.85)),
-   actors=[W_CURL(eye=lambda tl, d: 0.6 * smooth((tl - 1.2) / 0.6), eye_open_r=lambda tl, d: 0.6 * smooth((tl - 1.2) / 0.6),
-                  look=(0.9, 0.2), head_lift=0.3),
-           Actor('tiger', 'sit', at=T_AT, look=(-0.7, 0.5), eye=0.75, brows=-0.9, head_dy=8, fur_spiky=0.4)])
-SH('trying', lines=['t2'], pre=0.3, post=0.4, **EVE, rays=0.45, ts=TS(sore=1.0),
-   cam=move(frame_on(T_AT, 'tiger', zoom=2.6), frame_on(T_AT, 'tiger', zoom=2.9)),
-   actors=[W_CURL(eye=0.6, eye_open_r=0.6, look=(0.9, 0.2), head_lift=0.3),
-           Actor('tiger', 'sit', at=T_AT, look=(-0.8, 0.2), eye=1.15, mood='alert', brows=1.1, fur_spiky=0.7)])
-SH('undo', lines=['w2'], pre=0.5, post=0.65, music='wise', **EVE, rays=0.45, ts=TS(sore=1.0),
-   cam=move(frame_on(W_AT, 'whisker', 'curl', 2.3), frame_on(W_AT, 'whisker', 'curl', 2.7)),
-   actors=[W_CURL(eye=0.6, eye_open_r=0.6, look=(0.9, 0.1), head_lift=0.35, smile=0.3),
-           Actor('tiger', 'sit', at=T_AT, look=(-0.8, 0.2), eye=0.9, brows=0.3)])
-
-# 9 the mended pot
+# ---- the mended pot
 STALL = dict(props=False, puddle_on=False, tod='night', tint=(1.04, 0.95, 0.86), rays=0)
+SW, ST = (400, 1810), (690, 1815)
+stall = lambda shine=1.0, glow=0.5: ('stallback', 0, 0, 1, dict(shine=shine, glow=glow))
+wS = lambda **k: Actor('whisker', 'sit', at=SW, scale=0.86, tail_side=-1, **k)
+tS = lambda **k: Actor('tiger', 'sit', at=ST, scale=0.86, **k)
+SH('pot', lines=['n3'], pre=0.5, post=0.7, fade=True, music='reveal', **STALL, ts=SORE, back=[stall(shine=ease(0, 1, 8.0, 10), glow=ease(0.1, 0.8, 7, 11))],
+   cam=move((540, 1600, 1.4), (645, 900, 2.0), 2.0, 6.5), sfx=[(9.4, 'sparkle')],
+   actors=[wS(look=(0.4, -0.9), eye=0.9, smile=0.6), tS(eye=1, look=(-0.1, -0.9), brows=-0.5)])
+SH('mended_it', lines=['w7'], pre=0.3, post=0.6, music='calm', **STALL, ts=SORE, back=[stall(glow=0.8)], cam=move((540, 1240, 1.12), (540, 1260, 1.18)),
+   actors=[wS(look=(0.4, -0.8), eye=0.85, smile=0.7, brows=-0.3), tS(eye=1, look=(-0.1, -0.9), brows=-0.5)])
+SH('best_bit', lines=['t7'], pre=0.4, post=0.9, **STALL, ts=SORE, back=[stall(glow=0.8)], cam=close('tiger', ST, 1.6, 1.8, scale=0.86), actors=[tS(look=(-0.2, -0.9), eye=1, brows=-0.7, smile=ease(0, 1.1, 0.8, 2))])
+T_BED = (560, 1885)
+SH('day_by_day', lines=['n4'], pre=0.8, post=0.7, fade=True, card='Day by day', music='calm', tod='night', **NOPUD, rays=0, ts=TS(sore=ease(1.0, 0.0, 5, 9)),
+   cam=move((520, 1760, 1.6), (540, 1800, 2.1), 1, 9),
+   actors=[Actor('whisker', 'curl', at=(330, 1800), scale=0.8, eye=0.0, smile=0.8), Actor('tiger', 'curl', at=T_BED, eye=ease(0.8, 0.0, 3.6, 5), look=(0.8, 0.7), head_lift=ease(0.3, 0, 3.6, 5), smile=ease(-0.4, 0.8, 7, 9))])
 
-
-def stall(shine=1.0, glow=0.5):
-    return ('stallback', 0, 0, 1, dict(shine=shine, glow=glow))
-
-
-def w_sit(**k):
-    k.setdefault('look', (0.55, -0.8))
-    return Actor('whisker', 'sit', at=SW, scale=0.86, **k)
-
-
-def t_sit(**k):
-    k.setdefault('look', (-0.3, -0.9))
-    return Actor('tiger', 'sit', at=ST, scale=0.86, **k)
-
-
-SH('pot', lines=['n5', 'n6'], pre=0.5, gap=0.3, post=0.4, drum=False, fade=True, music='reveal', **STALL, ts=TS(sore=1.0),
-   back=[stall(shine=ease(0, 1, 6.5, 8.5), glow=ease(0.1, 0.8, 6, 10))],
-   cam=move((540, 1700, 1.6), (655, 890, 2.2), 3.0, 7.5),
-   actors=[w_sit(), t_sit(eye=ease(0.9, 1.2, 3, 5), mood='alert')])
-SH('mend', lines=['w3'], pre=0.5, post=0.55, drum=False, music='wise', **STALL, ts=TS(sore=1.0), back=[stall(glow=0.8)],
-   cam=move((600, 1000, 1.7), (540, 1150, 1.1), 0, 7),
-   actors=[w_sit(look=lookx(0.55, 0.85, 6.5, 8, y=-0.1)), t_sit(eye=1.15, mood='alert')])
-SH('still', lines=['t3'], pre=0.4, post=0.4, drum=False, **STALL, ts=TS(sore=1.0), back=[stall(glow=0.8)],
-   cam=move(frame_on(ST, 'tiger', zoom=2.3), frame_on(ST, 'tiger', zoom=2.55)),
-   actors=[w_sit(), t_sit(look=lookx(-0.3, -0.8, 0.3, 1.2, y=-0.3), eye=0.9, brows=-0.6, tilt=-0.08)])
-SH('story', lines=['w4'], pre=0.4, post=0.45, drum=False, music='reveal', **STALL, ts=TS(sore=1.0),
-   back=[stall(shine=1.3, glow=1.0)], cam=move((640, 930, 1.75), (655, 900, 2.5), 0.5, 9),
-   actors=[w_sit(), t_sit()])
-
-# 10 Whisker's scar
-WS = 0.86
-SH('scar', lines=['n7', 'w5'], pre=0.4, gap=0.6, post=0.4, drum=False, music='calm', **STALL, ts=TS(sore=1.0),
-   back=[stall(shine=0.6, glow=0.5)],
-   front=[('scar', SW[0], SW[1], WS, dict(a=ease(0.0, 1.0, 1.2, 2.4), glow=ease(0, 0.9, 1.8, 3.6)))],
-   cam=move((SW[0] + 60, SW[1] - 150, 2.0), (SW[0] - 22, SW[1] - 132, 3.3), 1.0, 5.0),
-   actors=[t_sit(look=(-0.9, -0.1), eye=ease(0.95, 1.25, 2.0, 3.0), mood='alert'),
-           w_sit(look=lookx(0.55, 0.9, 0.6, 1.8, y=0.0), head_dx=ease(0, 30, 0.8, 2.2), tilt=ease(0, 0.3, 0.8, 2.2),
-                 head_dy=ease(0, -6, 0.8, 2.2), eye=0.8)])
-SH('looked', lines=['n8'], pre=0.3, post=0.4, drum=False, music='wise', **STALL, ts=TS(sore=1.0), back=[stall(shine=0.6, glow=0.5)],
-   front=[('scar', SW[0], SW[1], WS, dict(glow=0.3))],
-   cam=move((550, 1640, 1.75), (550, 1650, 1.95)),
-   actors=[t_sit(look=(-0.9, -0.1), eye=1.1, smile=ease(0, 0.6, 2.5, 4.5), brows=ease(-0.5, 0, 1, 3)),
-           w_sit(look=(0.9, 0.0), head_dx=30, tilt=0.3, head_dy=-6, eye=0.8, smile=0.6)])
-
-# 11 the hardest thing
-T_BED = (640, 1800)
-NIGHT = dict(tod='night', **NOPUD)
-SH('night', lines=['n9'], pre=1.4, post=0.4, card='That night', fade=True, music='calm', **NIGHT, rays=0, ts=TS(sore=1.0),
-   cam=move((560, 1620, 1.6), (600, 1690, 2.4), 1.0, 8.0),
-   actors=[W_CURL(eye=0.0),
-           Actor('tiger', 'curl', at=T_BED, eye=lambda tl, d: 0.8 * (1 - smooth((tl - (d - 3.0)) / 1.6)),
-                 eye_open_r=lambda tl, d: 0.8 * (1 - smooth((tl - (d - 3.0)) / 1.6)), look=(0.8, 0.7),
-                 head_lift=lambda tl, d: 0.35 * (1 - smooth((tl - (d - 3.0)) / 1.6)), blink=False)])
-SH('days', lines=['n10'], pre=1.2, post=0.65, card='Day by day', fade=True, music='reveal', **NOPUD, rays=0.6,
-   ts=TS(sore=ease(1.0, 0.0, 1.0, 5.0)), cam=move((T_BED[0] - 30, 1730, 3.0), (T_BED[0] - 20, 1728, 3.5)),
-   actors=[Actor('tiger', 'curl', at=T_BED, eye=0.0, smile=ease(0, 0.7, 2, 5))])
-
-# 12 the big market
-def BACK(amt=1.0, n=7):
-    return ('crowd', 0, 1575, 0.6, dict(n=n, seed=4, speed=58, amt=amt))
-
-
-def FRONT(n=3, amt=1.0, seed=9):
-    return ('crowd', 0, 1990, 0.95, dict(n=n, seed=seed, speed=120, dark=0.42, amt=amt, lo=-500.0, hi=1600.0))
-
-
+# ---- the big market
+MKT = dict(tod='night', tint=(0.97, 0.84, 0.8), glow=1.0, rays=0, **NOPUD)
+BACK = lambda amt=1.0, n=7, y=1575, s=0.6: ('crowd', 0, y, s, dict(n=n, seed=4, speed=58, amt=amt))
 LIGHTS = ('lights', 0, 0, 1)
-SACKS = ('sacks', 235, 1640, 0.8)
+SACKS = ('sacks', 260, 1640, 0.8)
+M_LOST = (420, 1790)
+CR = (640, 1840)                       # the box in the market
 CRATE = ('bigcrate', CR[0], CR[1], 1.0)
-SH('market', lines=['n11'], pre=1.4, post=0.75, card='Market evening', fade=True, music='tension', **MKT, rays=0,
-   sfx=[(0.3, 'bell'), (1.0, 'footsteps'), (3.0, 'footsteps'), (5.0, 'meow')],
-   cam=move((540, 1150, 1.0), (430, 1560, 1.75), 1.5, 8.0),
-   back=[LIGHTS, BACK(), SACKS, CRATE], front=[('tears', M_LOST[0], M_LOST[1], E.depth_scale(M_LOST[1]) * 0.7,
-                                                dict(a=ease(0, 1, 4.0, 5.0))), FRONT(n=2)],
-   actors=[Actor('mithu', 'sit', at=M_LOST, look=lookx(-0.8, 0.8, 2, 6, y=-0.6), eye=0.85, brows=-1.0,
-                 mouth=lambda tl, d: 0.6 * smooth((tl - 4.5) / 0.4) * abs(math.sin(tl * 3)), head_dy=6)])
-T_CALL = (900, 1810)
-SH('call', lines=['t4'], pre=0.4, post=0.4, **MKT, rays=0, sfx=[(0.2, 'footsteps')],
-   cam=move((800, 1620, 1.8), (790, 1630, 2.0)),
-   back=[LIGHTS, BACK(), CRATE], front=[FRONT(n=2, seed=5)],
-   actors=[Actor('tiger', 'sit', at=T_CALL, look=lookx(-0.9, 0.4, 0.2, 2.2, y=-0.4), eye=1.2, mood='alert', brows=-0.5,
-                 head_dy=-6)])
-SH('lost', lines=['n12'], pre=0.3, post=0.4, **MKT, rays=0, sfx=[(0.3, 'footsteps'), (2.2, 'meow')],
-   cam=move((M_LOST[0] + 40, 1560, 2.0), (M_LOST[0] + 30, 1575, 2.2)),
-   back=[LIGHTS, BACK(), SACKS], front=[('tears', M_LOST[0], M_LOST[1], E.depth_scale(M_LOST[1]) * 0.7), FRONT(n=3, seed=3)],
-   actors=[Actor('mithu', 'sit', at=M_LOST, look=lookx(-0.7, 0.7, 0.5, 3.5, y=-0.8), eye=0.9, brows=-1.0, head_dy=4,
-                 mouth=lambda tl, d: 0.5 * abs(math.sin(tl * 3)))])
-
-# 13 the flag
-def hop(tl, d):
-    return smooth((tl - 1.0) / 0.7)
+T_UP, T_DOWN = (CR[0], CR[1] - 180), (430, 1850)
+SH('market', lines=['n5'], pre=0.9, post=0.6, card='Market night', fade=True, music='tension', **MKT, sfx=[(0.3, 'bell'), (1.0, 'footsteps'), (3.0, 'footsteps')],
+   cam=move((540, 1150, 1.0), (470, 1600, 1.7), 2.5, 9.0), back=[LIGHTS, BACK(), BACK(1.0, 4, 1700, 0.8), SACKS],
+   actors=[Actor('mithu', 'sit', at=M_LOST, look=lookx(-0.8, 0.8, 5, 9, y=-0.6), eye=0.95, brows=-1.0, smile=-1.1, head_dy=6)])
+SH('lost', lines=['m2'], pre=0.3, post=0.5, **MKT, sfx=[(0.3, 'footsteps')], cam=close('mithu', M_LOST, 1.7, 2.0), back=[LIGHTS, BACK(1.0, 5, 1700, 0.8), SACKS],
+   actors=[Actor('mithu', 'sit', at=M_LOST, look=lookx(-0.7, 0.7, 0.5, 2.5, y=-0.6), eye=0.95, head_dy=4, head_dx=shaky(0.9), **SAD)], front=[tear('mithu', M_LOST)])
+hop = lambda tl, d: smooth((tl / d - 0.36) / 0.06)
+flag_k = lambda tl, d: smooth((tl / d - 0.58) / 0.14)
 
 
-def flag_k(tl, d):
-    return smooth((tl - lt('flag', 'n13') - 3.1) / 1.1)
+class Hopper(Actor):
+    """Tiger jumping up on the box in an arc."""
+    def draw(self, ctx, tl, tg, d, ep):
+        k = hop(tl, d)
+        self.at = (lerp(T_DOWN[0], T_UP[0], k), lerp(T_DOWN[1], T_UP[1], k) - math.sin(k * math.pi) * 110)
+        super().draw(ctx, tl, tg, d, ep)
 
 
-SH('flag', lines=['n13'], pre=0.4, post=1.05, music='reveal', **MKT, rays=0, sfx=[(1.0, 'tap'), (5.0, 'whoosh')],
-   ts=TS(flag=flag_k, glow=lambda tl, d: 0.9 * flag_k(tl, d)),
-   cam=FnCam(lambda tl, d: (lerp(790, 770, flag_k(tl, d)), lerp(1600, 1440, flag_k(tl, d)),
-                            lerp(1.7, 1.55, flag_k(tl, d)) + 0.12 * smooth((tl - 8.5) / 3))),
-   back=[LIGHTS, BACK(amt=0.75), CRATE], front=[FRONT(n=2, amt=1.0, seed=6)],
-   actors=[Actor('tiger', 'sit', at=(T_CALL[0], T_CALL[1]), scale=lambda tl, d: lerp(E.depth_scale(T_CALL[1]), 0.95, hop(tl, d)),
-                 look=lookx(-0.6, -0.8, 1, 3, y=0.2), eye=1.15, mood='alert', brows=ease(-0.4, 0.5, 1, 3),
-                 head_dx=lambda tl, d: 0, head_dy=lambda tl, d: -6 * flag_k(tl, d), smile=lambda tl, d: 0.6 * flag_k(tl, d))])
-# move Tiger up onto the crate with an arc (Actor only moves in straight lines, so animate the spot itself)
-_flag_actor = EP.shots[-1].actors[0]
+SH('flag', lines=['n6'], pre=0.4, post=1.3, fade=True, music='reveal', **MKT, sfx=[(4.4, 'tap'), (7.6, 'slide_up')], ts=TS(flag=flag_k, glow=lambda tl, d: 0.9 * flag_k(tl, d)),
+   cam=move((560, 1640, 1.45), (600, 1540, 1.45), 4, 8), back=[LIGHTS, BACK(0.9), CRATE],
+   actors=[Hopper('tiger', 'sit', at=T_DOWN, scale=0.9, look=lookx(-0.8, 0.8, 0.5, 3, y=-0.2), eye=1, mood='alert', brows=ease(-0.8, -0.2, 5, 7), smile=lambda tl, d: lerp(-1, 1, flag_k(tl, d)))])
+M_HOME = (425, 1845)
+UP = lambda **k: Actor('tiger', 'sit', at=T_UP, scale=0.9, **k)
+SH('found', lines=['m3', 't8'], pre=1.7, gap=0.5, post=0.8, music='playful', **MKT, sfx=[(0.2, 'footsteps'), (1.8, 'tada')], ts=TS(flag=1.0, glow=ease(0.9, 0.4, 2, 6)),
+   cam=move((540, 1600, 1.4), (540, 1620, 1.6), 0.3, 3.0), back=[LIGHTS, BACK(0.6), CRATE],
+   actors=[UP(look=lookx(-0.7, -0.75, 0, 2, y=0.7), eye=1, smile=1.2, head_dy=4, brows=-0.3),
+           Actor('mithu', 'run', at=(-60, 1830), to=M_HOME, move=(0.2, 1.7), then='sit', look=(0.7, -0.8), smile=1.2, brows=-0.3)])
 
+# ---- it's mine
+SH('tiger_asks', lines=['t9'], pre=0.6, post=2.0, fade=True, music='calm', **EVE, rays=0.3, cam=CT(1.7, 2.1), actors=[Ti(look=EYES, eye=1, brows=-0.5, smile=0.4, tilt=ease(0, 0.12, 2, 3.4))])
+SH('who_loves_you', lines=['w8'], pre=0.2, post=0.7, **EVE, rays=0.3, cam=CW(1.7, 2.0), actors=[Wh(look=EYES, eye=0.85, brows=-0.4, smile=1, tilt=0.06)])
+NIGHT = dict(tod='night', **NOPUD)
+SH('mine', lines=['t10'], pre=0.6, post=4.2, fade=True, music='home', **NIGHT, cam=move((520, 1755, 1.85), (530, 1660, 1.45), 3, 8),
+   actors=[Wh(look=(0.7, 0.2), eye=0.75, smile=1.1, tilt=0.06), Ti(look=ease_look((0.8, 0.7), (-0.7, 0), 2, 3), eye=ease(0.85, 0.0, 4.5, 7), smile=1.1, tilt=ease(0, -0.12, 5, 7))])
+story_end(EP, 't10')
+SH('end', lines=['w9'], pre=0.8, post=3.5, music='wise', **NIGHT, cam=move((540, 1340, 1.2), (540, 1310, 1.26)),
+   actors=[Wh(look=EYES, eye=0.8, smile=1), Actor('tiger', 'curl', at=(660, 1890), scale=0.82, eye=0.0, smile=1)])
 
-class _Hop(tuple):
-    pass
-
-
-def _flag_draw(ctx, tl, tg, d, ep, _a=_flag_actor, _draw=Actor.draw):
-    k = hop(tl, d)
-    _a.at = (lerp(T_CALL[0], T_UP[0], k), lerp(T_CALL[1], T_UP[1], k) - math.sin(k * math.pi) * 90)
-    _draw(_a, ctx, tl, tg, d, ep)
-
-
-_flag_actor.draw = _flag_draw
-
-# 14 found
-M_HOME = (CR[0] - 215, 1810)
-SH('found', lines=['m2'], pre=1.5, post=0.55, music='playful', **MKT, rays=0, sfx=[(0.2, 'footsteps'), (1.0, 'meow')],
-   ts=TS(flag=ease(1.0, 0.8, 4, 7), glow=ease(0.9, 0.4, 2, 6)),
-   cam=move((660, 1560, 1.5), (650, 1600, 1.85), 0.3, 3.0),
-   back=[LIGHTS, BACK(amt=0.6), CRATE], front=[],
-   actors=[Actor('tiger', 'sit', at=T_UP, scale=0.95, look=lookx(-0.7, -0.75, 0, 2, y=0.75), eye=1.05, smile=0.9, head_dy=6),
-           Actor('mithu', 'run', at=(60, 1790), to=M_HOME, move=(0.2, 1.8), then='sit', look=(0.7, -0.8), smile=1.0, eye=1.2,
-                 brows=-0.3)])
-
-# 15 on the blue drum
-T_DRUM = (128, 1496)
-W_END = (430, 1790)
-SH('mended', lines=['t5'], pre=1.6, post=0.65, card='Later', fade=True, music='wise', **EVE, rays=0.6, glow=0.7,
-   cam=move((440, 1540, 1.4), (345, 1470, 1.9), 1.0, 6.0),
-   actors=[W_CURL(at=W_END, eye=0.5, eye_open_r=0.5, look=(-0.8, -0.7), head_lift=0.5, smile=0.5),
-           Actor('tiger', 'sit', at=T_DRUM, scale=0.8, look=lookx(0.85, 0.75, 0, 3, y=0.75), eye=1.0,
-                 smile=ease(0.1, 0.9, 1.5, 4.5), head_dx=10, tilt=0.1)])
-SH('whole', lines=['w6'], pre=0.5, post=0.75, music='finale', **EVE, rays=0.7, glow=0.7,
-   cam=move(frame_on(W_END, 'whisker', 'curl', 2.2), frame_on(W_END, 'whisker', 'curl', 2.6)),
-   actors=[W_CURL(at=W_END, eye=0.45, eye_open_r=0.45, look=(-0.6, -0.8), head_lift=0.5, smile=0.9),
-           Actor('tiger', 'sit', at=T_DRUM, scale=0.8, look=(0.8, 0.7), smile=0.9)])
-
-# 16 lesson card
-SH('end', dur=13.0, **EVE, rays=0.9, glow=0.8, cam=move((480, 1480, 1.3), (470, 1450, 1.42)),
-   actors=[W_CURL(at=W_END, eye=0.0, smile=0.8),
-           Actor('tiger', 'sit', at=T_DRUM, scale=0.8, look=(0.3, -0.6), smile=0.9, eye=0.9)])
+# the 2:59 download copy: the cloth, the scar, the shining pot and the flag stay
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('hurts', 'a_cold', 'got_better', 'tiger_asks', 'who_loves_you', 'mended_it', 'licking', 'lost'),
+               hold={'mine': 2.2, 'end': 1.8})

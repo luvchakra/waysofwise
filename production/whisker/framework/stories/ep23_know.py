@@ -1,4 +1,5 @@
-"""Episode 23: To Know That You Do Not Know (knowledge).
+"""Episode 23: The Bird Who Knew Everything (was: To Know That You Do Not Know) (knowledge). Remade 2026-12-22 like season 1: the bird who knows everything
+has never been outside, Whisker once said he could swim, and somebody opens a little door. Voices: ElevenLabs (tts='eleven').
 Pandit-ji the caged myna, the bookshop front, the river seen from the water tank, rear-view cats and Tiger's
 kinked tail are episode props, registered here only (no shared framework changes)."""
 import numpy as np
@@ -6,54 +7,56 @@ import whisker.engine as E
 import whisker.art as A
 import whisker.voices as VO
 from whisker.engine import *
+from whisker.remake import *
 from whisker import score as _sc
 
 S = SPOTS
 EP = Episode(
-    id='ep23', title='To Know That You Do Not Know',
-    nugget="“I don't know” is the door every real learning walks through.",
-    nugget_sub="Knowledge isn't how many facts you can repeat. It's knowing which ones you've truly seen, "
-               "and being honest about the rest.",
-    source='Tao Te Ching, chapter 71', tod='dusk', rain=False, seed=23)
+    id='ep23', title='The Bird Who Knew Everything',
+    nugget="Three exciting words: I don't know!",
+    source='Tao Te Ching, chapter 71', tod='dusk', rain=False, seed=23, rules=True, tts='eleven')
 
-# ------------------------------------------------------------------ voices: Pandit-ji (grand squawk, and a small soft one)
-_PEQ = 'highpass=f=170,equalizer=f=1700:t=q:w=1:g=5,equalizer=f=4200:t=q:w=1.5:g=2,lowpass=f=9500'
-VO.VOICES['pandit'] = dict(voice='am_puck', speed=1.2, pitch=1.2, formant='shifted', eq=_PEQ, gain_db=-1)
-VO.VOICES['pandit_soft'] = dict(voice='am_puck', speed=0.92, pitch=1.2, formant='shifted', eq=_PEQ, gain_db=-3)
+# Pandit-ji: his own ElevenLabs voice ('pandit' in eleven/voices.json); the old Kokoro voice only guesses lengths
+VO.VOICES['pandit'] = dict(voice='am_puck', speed=1.2, pitch=1.2, formant='shifted', eq='highpass=f=170', gain_db=-1)
 E.CAST['pandit'] = dict(pal=None, voice='pandit', size=1, sub='#ffe27a')
-E.CAST['pandit_soft'] = dict(pal=None, voice='pandit_soft', size=1, sub='#ffe27a')
+E.CAST['pandit_soft'] = E.CAST['pandit']
 
 EP.lines([
-    ('n1', 'narrator', 'A little bookshop opened in the lane. In a cage by its door hung a myna bird, named Pandit-ji.'),
-    ('n2', 'narrator', 'Pandit-ji knew everything. Or at least, he said everything.'),
-    ('p1', 'pandit', 'The moon is made of rock! Cats have thirty-two muscles in each ear! The capital of Japan is Tokyo!'),
-    ('t1', 'tiger', 'How do you know so much?'),
-    ('p2', 'pandit', 'I listen. I have heard every book in this shop. Ask me anything!'),
-    ('t2', 'tiger', "Whisker, I'm going to become wise, like Pandit-ji. He knows so much more than you. No offence."),
-    ('w1', 'whisker', 'None taken. Ask him something tomorrow. Something you already know.'),
-    ('t3', 'tiger', 'Pandit-ji, what does the river look like, from the top of the water tank?'),
-    ('p3', 'pandit', 'Ah! The river is three hundred metres wide! It is blue, and flows to the sea!'),
-    ('t4a', 'tiger', "But it's not blue."),
-    ('t4b', 'tiger', "In the evening it's silver, like a ribbon. There's a bridge with lights, and the wind smells of mud and fish."),
-    ('p4', 'pandit', 'The book says blue.'),
-    ('t5', 'tiger', 'Have you ever seen it?'),
-    ('n3', 'narrator', 'The myna shifted on his perch, inside the little cage he had never once left.'),
-    ('p5', 'pandit_soft', 'I have heard about it.'),
-    ('t6', 'tiger', "He knows lots of words. But he's never seen any of the things the words are about."),
-    ('w2', 'whisker', 'That is one kind of not knowing. The worse kind is not knowing, and thinking that you know.'),
-    ('w3', 'whisker', "He never says, I'm not sure. So you cannot tell which of his answers are true."),
-    ('t7', 'tiger', "You say, I don't know, a lot."),
-    ('w4', 'whisker', 'It means I know where my knowing stops. That is the beginning of wisdom.'),
-    ('w5', 'whisker', "A cat who knows she doesn't know can still climb the water tank, and see."),
-    ('n4', 'narrator', 'The next afternoon, Tiger went back to the bookshop.'),
-    ('t8', 'tiger', 'I came to tell you about the river. The real one. If you want.'),
-    ('p6', 'pandit_soft', "Yes. Please. I don't know what it looks like."),
-    ('n5a', 'narrator', 'So Tiger told him. The silver ribbon, the bridge lights, the smell of mud and fish.'),
-    ('n5b', 'narrator', 'And Pandit-ji listened. Really listened.'),
-    ('w6', 'whisker', "I don't know, is the door every real learning walks through."),
+    ('co1', 'narrator', '[playful] This is Pandit-ji. And Pandit-ji knows EVERYTHING.'),
+    ('p1', 'pandit', "[proud] The moon's made of rock! The capital of Japan is Tokyo!"),
+    ('co2', 'narrator', "[whispers] But one very small cat is about to ask him one very small question. [playful] And Pandit-ji won't know what to say."),
+    ('n1', 'narrator', '[warmly] A new bookshop had opened in the lane. And by the door hung a cage. And in the cage sat Pandit-ji.'),
+    ('t1', 'tiger', '[amazed] How do you know so MUCH?'),
+    ('p2', 'pandit', "[proud] I listen! I've heard every book in this shop! Ask me anything!"),
+    ('t2', 'tiger', '[excited] Whisker! Pandit-ji knows everything! [thoughtful] He knows way more than you.'),
+    ('w1', 'whisker', '[amused] Oh, he does. [warmly] Ask him about something you love.'),
+    ('t3', 'tiger', "[happily] Pandit-ji, what's the river like?"),
+    ('p3', 'pandit', '[proud] The river is three hundred metres wide! And the river is BLUE!'),
+    ('t4', 'tiger', "[confused] It's not blue. [softly] In the evening, it goes all silver. And there's a bridge, with lights on. And it smells of mud, and fish."),
+    ('p4', 'pandit', '[nervous] The book says blue.'),
+    ('t5', 'tiger', "[curious] Haven't you ever seen it?"),
+    ('n2', 'narrator', "[softly] And Pandit-ji didn't say anything. He looked at his little cage. [sad] He'd never, ever been outside it."),
+    ('p5', 'pandit', "[quietly] I've only heard about it."),
+    ('t6', 'tiger', "[sad] I made him sad, Whisker. I didn't mean to."),
+    ('w2', 'whisker', "[softly] I know you didn't. [thoughtful] When I was small, I told everybody I could swim. [amused] I'd never even been in a puddle."),
+    ('t7', 'tiger', '[gasps] What happened?'),
+    ('w3', 'whisker', "[chuckles] Somebody said, show us! [softly] And I was so scared to say, I don't know how. I think Pandit-ji is scared too."),
+    ('n3', 'narrator', '[softly] So the next day, Tiger went back.'),
+    ('t8', 'tiger', "[gently] Pandit-ji? I came to tell you about the river. [softly] If you'd like."),
+    ('p6', 'pandit', "[softly] Yes, please. I... I don't know what it's like."),
+    ('n4', 'narrator', '[warmly] They were the bravest words he\'d ever said. So Tiger told him everything. The silver, and the lights, and the mud, and the fish.'),
+    ('n5', 'narrator', '[whispers] And somebody else was listening too. It was the man from the bookshop. [joyful] And that evening, he opened the little door.'),
+    ('p7', 'pandit', "[amazed] Oh! It ISN'T blue!"),
+    ('t9', 'tiger', '[giggles] I told you!'),
+    ('t10', 'tiger', "[curious] Is there something you don't know how to do yet? [whispers] I can't whistle."),
+    ('w4', 'whisker', "[warmly] You can always say, I don't know. [softly] That's how all the good stories start."),
+    ('t11', 'tiger', '[curious] Whisker? How many stars are there?'),
+    ('w5', 'whisker', "[softly] I don't know."),
+    ('t12', 'tiger', "[happily] Me neither! Let's count. [sleepy] One... two... three..."),
+    ('w6', 'whisker', "[warmly] And if you don't know, little one, just say so. [softly] We'll find out together."),
 ])
-# captions read cleaner than the commas added for the voices
-EP.L['t7']['text_show'] = "You say “I don't know” a lot."
+
+
 
 # ------------------------------------------------------------------ Tiger's kinked tail (from story 15 onward)
 A.TIGER['kink'] = True
@@ -1025,17 +1028,81 @@ def river(ctx, ep, s, tl, tg, kw):
         setc(ctx, (1, 0.8, 0.55, 0.12 * g))
         ctx.fill()
 
+# ------------------------------------------------------------------ the little door
+_myna, _cage = myna, cage
+
+
+def myna(ctx, x, y, s=1.0, t=0.0, gone=0.0, **k):
+    if gone < 0.5:
+        _myna(ctx, x, y, s, t, **k)
+
+
+def cage(ctx, t, bird, sway=1.0):
+    """The cage; bird=dict(door=0..1) swings a little door open on its right side."""
+    b = dict(bird)
+    door = b.pop('door', 0.0)
+    _cage(ctx, t, b, sway)
+    if door <= 0.01:
+        return
+    x0, y0, y1 = HOOK[0] + 24, HOOK[1] + 128, HOOK[1] + 236
+    ctx.save()
+    ctx.rectangle(x0, y0, 66, y1 - y0)               # the way out
+    setc(ctx, '#e7a368')
+    ctx.fill()
+    ctx.rectangle(x0, y0, 66, y1 - y0)
+    setc(ctx, LINE)
+    ctx.set_line_width(9)
+    ctx.stroke_preserve()
+    setc(ctx, BRASS)
+    ctx.set_line_width(5)
+    ctx.stroke()
+    hx, w = x0 + 66, 66 * math.sin(door * 1.25) + 2       # the door, hinged on the right
+    sk = 16 * door
+    for col, lw in ((LINE, 9), (BRASS, 5)):
+        ctx.move_to(hx, y0)
+        ctx.line_to(hx + w, y0 - sk)
+        ctx.line_to(hx + w, y1 + sk)
+        ctx.line_to(hx, y1)
+        ctx.close_path()
+        for u in (0.33, 0.66):
+            ctx.move_to(hx + w * u, y0 - sk * u)
+            ctx.line_to(hx + w * u, y1 + sk * u)
+        setc(ctx, col)
+        ctx.set_line_width(lw)
+        ctx.stroke()
+    ctx.restore()
+
+
+
+def river_b(ctx, ep, s, tl, tg, kw):
+    """The river, with Pandit-ji sitting on the tank between the two cats."""
+    kw = dict(kw)
+    b = {k: V(v, tl, s.dur) for k, v in kw.pop('bird').items()}
+    river(ctx, ep, s, tl, tg, kw)
+    setc(ctx, (0.1, 0.08, 0.18, 0.3))
+    ellipse(ctx, 560, 1742, 70, 11)
+    ctx.fill()
+    _myna(ctx, 560, 1738, 0.95, tg, talk=ep.mouth('pandit', tg), **b)
+
+
+def P(name, x, y, sc, **k):
+    return (name, x, y, sc, k)
+
 
 # ------------------------------------------------------------------ staging
 TG = (345, 1712)                              # Tiger under the cage
 T_UP = dict(look=(-0.5, -1.0), head_dy=-16, tilt=-0.16)
-CAGE_C = (292, 1052, 2.3)                     # close on the cage (clear of the captions)
-CAGE_CC = (300, 1048, 2.45)
+CAGE_C = (292, 1052, 2.2)                     # close on the cage (clear of the captions)
+CAGE_CC = (300, 1048, 2.4)
 BOTH = (310, 1150, 1.3)                       # Tiger looking up at the cage
-T_CL = (TG[0] + 10, 1500, 2.3)
-SHOPW = (540, 1030, 1.0)
+BOTH2 = (318, 1160, 1.42)
 WARM = (1.04, 0.99, 0.9)
 EVE = (0.98, 0.9, 0.96)
+W_AT, T_AT = (390, 1890), (620, 1895)
+ALLEY = dict(puddle_on=False, wet=0.3, rays=0.3)
+SHOP = dict(set=bookshop, tint=WARM)
+RIV = dict(set=river, tint=(1, 1, 1))
+jit = lambda amp, f=9.0: (lambda tl, d: math.sin(tl * f) * amp)
 
 
 def tiger(**k):
@@ -1044,86 +1111,85 @@ def tiger(**k):
     return Actor('tiger', 'sit', at=TG, scale=1.0, **kw)
 
 
-jit = lambda amp, f=9.0: (lambda tl, d: math.sin(tl * f) * amp)
-ALLEY = dict(puddle_on=False, wet=0.3, rays=0.3)
-W_CARD = lambda **k: Actor('whisker', 'curl', at=S['CARD'], **k)
-T_AL = (650, 1778)
-AL_TWO = (500, 1610, 1.7)
-W_CL = (S['CARD'][0] - 50, S['CARD'][1] - 90, 2.7)
+Wh = lambda **k: Actor('whisker', 'sit', at=W_AT, tail_side=-1, **k)
+Ti = lambda **k: Actor('tiger', 'sit', at=T_AT, **k)
+TWO = lambda z0=1.8, z1=1.95: move((510, 1755, z0), (510, 1750, z1))
+CW = lambda k0=1.7, k1=2.0: close('whisker', W_AT, k0, k1)
+CT = lambda k0=1.7, k1=2.0: close('tiger', T_AT, k0, k1)
 
-EP.shot('title', dur=4.0, set=bookshop, tint=WARM, cam=move((118, 885, 1.55), (135, 900, 1.66)), music='intro',
-        sfx=[(4.9, 'squawk')],
-        bird=dict(down=lambda tl, d: 0.6 * smooth((tl - 3.2) / 0.5) * (1 - smooth((tl - 4.6) / 0.5)), look=(0.5, 0.3)))
-EP.shot('shop', lines=['n1'], pre=0.3, post=0.3, set=bookshop, tint=WARM, cam=move((540, 1000, 1.0), (330, 1060, 1.9), 1.2, 7.5),
-        sfx=[(5.6, 'squawk')],
-        bird=dict(tilt=lambda tl, d: -0.18 if 4.5 < tl < 6.5 else 0.05, puff=ease(0, 0.5, 5.5, 6.5), look=(0.6, 0.1)))
-EP.shot('knows', lines=['n2', 'p1'], pre=0.3, gap=0.3, post=0.3, set=bookshop, tint=WARM, music='playful',
-        cam=move(CAGE_C, CAGE_CC),
-        bird=dict(puff=ease(0.4, 1.0, 3.5, 5.0), tilt=lambda tl, d: -0.12 + 0.1 * math.sin(tl * 3.1) * (1 if tl > 4.5 else 0),
-                  look=(0.7, -0.2), dx=lambda tl, d: 5 * math.sin(tl * 5) * (1 if tl > 4.8 else 0)),
-        slips=[(0.42, 'moon = rock', 418, 1150), (0.6, '32 ear muscles', 412, 1200), (0.82, 'Japan: Tokyo', 416, 1130)])
-EP.shot('enchanted', lines=['t1', 'p2'], pre=0.3, gap=0.5, post=0.4, set=bookshop, tint=WARM,
-        cam=move(BOTH, (318, 1160, 1.42)),
-        actors=[tiger(smile=1, brows=-0.5, mood='alert', tail=0.8)],
-        bird=dict(puff=ease(0.3, 1.0, 2.2, 3.2), down=lambda tl, d: 0.5 if tl < 2.6 else 0.0,
-                  tilt=lambda tl, d: 0 if tl < 2.6 else -0.2, look=(0.5, 0.6)))
-EP.shot('alley1', lines=['t2', 'w1'], pre=0.7, gap=0.6, post=0.3, fade=True, card='That evening', music='calm', **ALLEY,
-        cam=move(AL_TWO, (470, 1640, 1.95), 5.0, 11.0),
-        actors=[W_CARD(eye=lambda tl, d: 0.0 if tl < 6.5 else 0.5, eye_open_r=lambda tl, d: 0.3 if tl < 6.5 else 0.5,
-                       head_lift=ease(0, 0.3, 8.6, 9.4), look=(0.7, -0.1), smile=ease(0.2, 0.8, 8.5, 9.5)),
-                Actor('tiger', 'sit', at=T_AL, look=lambda tl, d: (-0.3, -0.5) if tl < 4.2 else (-0.85, 0.15),
-                      smile=lambda tl, d: 1.0 if tl < 7.6 else 0.3, brows=lambda tl, d: -0.4 if tl < 7.6 else -0.9,
-                      tilt=lambda tl, d: 0.0 if tl < 7.6 else 0.14, tail=0.5)])
-EP.shot('ask', lines=['t3'], pre=1.0, post=0.4, fade=True, card='The next day', set=bookshop, tint=WARM, music='playful',
-        cam=move(BOTH, (318, 1160, 1.4)),
-        actors=[tiger(smile=0.6, brows=-0.2, tilt=0.12)],
-        bird=dict(down=0.5, puff=0.3, look=(0.5, 0.7)))
-EP.shot('blue', lines=['p3'], pre=0.25, post=0.5, set=bookshop, tint=WARM, cam=move(CAGE_C, (298, 1050, 2.4)),
-        bird=dict(puff=ease(0.5, 1.0, 0, 0.6), tilt=-0.15, look=(0.7, -0.2), dx=jit(3, 6)),
-        page=lambda tl, d: smooth((tl - d * 0.42) / 0.35))
-EP.shot('not_blue', lines=['t4a'], pre=0.5, post=0.3, set=bookshop, tint=WARM, music='none', cam=move(T_CL, (TG[0] + 10, 1500, 2.5)),
-        actors=[tiger(smile=0, brows=0.7, tilt=ease(-0.1, 0.16, 0.2, 0.7))], bird=dict(puff=0.6))
-EP.shot('silver', lines=['t4b'], pre=0.8, post=0.7, set=river, tint=(1, 1, 1), music='reveal', sfx=[(0.2, 'wind'), (6.0, 'wind')],
-        cam=move((540, 1180, 1.22), (540, 980, 1.0), 0.3, 8.5), cats=[('tiger', 560, 0.95)])
-EP.shot('book_says', lines=['p4', 't5'], pre=0.5, gap=1.0, post=0.9, set=bookshop, tint=WARM, music='none',
-        cam=move(BOTH, (318, 1160, 1.42)),
-        actors=[tiger(smile=0, brows=0.2, tilt=0.1, tail=0.1)],
-        bird=dict(puff=ease(0.5, 0, 1.5, 3.0), down=ease(0, 0.5, 2.2, 3.0), look=(0.5, 0.6), small=ease(0, 0.4, 4.0, 5.5),
-                  eye=lambda tl, d: 0.1 if 1.9 < tl < 2.1 or 2.5 < tl < 2.7 else 1.0))
-EP.shot('cage', lines=['n3'], pre=0.8, post=0.5, set=bookshop, tint=EVE, music='sad', sway=1.6,
-        cam=move((255, 1045, 2.9), (290, 1080, 1.75), 0.6, 7.0),
-        bird=dict(small=ease(0.4, 0.9, 0, 3), down=0.3, look=lambda tl, d: (-0.6, 0.2) if tl < 2.2 else ((0.7, -0.3) if tl < 4.2 else (0.2, 0.8)),
-                  dx=lambda tl, d: -16 * smooth((tl - 1.0) / 0.5) + 26 * smooth((tl - 2.8) / 0.5) - 10 * smooth((tl - 4.6) / 0.5),
-                  tilt=lambda tl, d: 0.1 * math.sin(tl * 1.4)))
-EP.shot('heard', lines=['p5'], pre=0.7, post=1.0, set=bookshop, tint=EVE, cam=move(CAGE_C, CAGE_CC),
-        bird=dict(small=1.0, down=0.7, look=(0.2, 0.9), eye=0.6))
-EP.shot('alley2', lines=['t6', 'w2'], pre=0.7, gap=0.6, post=0.3, fade=True, music='wise', **ALLEY,
-        cam=move(AL_TWO, (440, 1650, 2.0), 5.5, 9.0),
-        actors=[W_CARD(eye=0.5, eye_open_r=0.5, head_lift=0.3, look=(0.7, -0.1), smile=0.4),
-                Actor('tiger', 'sit', at=T_AL, look=lambda tl, d: (0.1, 0.7) if tl < 3.0 else (-0.85, 0.15), brows=-0.6,
-                      head_dy=ease(8, 0, 2.6, 3.4), tilt=0.1)])
-EP.shot('not_sure', lines=['w3'], pre=0.4, post=0.5, **ALLEY, cam=move(W_CL, (W_CL[0], W_CL[1], 3.0)),
-        actors=[W_CARD(eye=0.6, eye_open_r=0.6, head_lift=0.4, look=(0.7, -0.1), smile=0.3),
-                Actor('tiger', 'sit', at=T_AL, look=(-0.85, 0.15))])
-EP.shot('idk', lines=['t7', 'w4'], pre=0.3, gap=0.7, post=0.4, **ALLEY, cam=move((520, 1620, 1.85), (480, 1640, 2.1)),
-        actors=[W_CARD(eye=0.55, eye_open_r=0.55, head_lift=0.35, look=(0.7, -0.1), smile=ease(0.3, 1.0, 2.5, 4.0)),
-                Actor('tiger', 'sit', at=T_AL, look=(-0.85, 0.15), brows=-0.7, tilt=ease(0.16, -0.05, 4, 6),
-                      smile=ease(0, 0.5, 6, 8))])
-EP.shot('climb', lines=['w5'], pre=0.6, post=0.9, set=river, tint=(1, 1, 1), music='reveal', sfx=[(0.3, 'wind')],
-        cam=move((540, 1000, 1.0), (560, 1040, 1.18)), cats=[('tiger', 560, 0.95)], glow=0.5)
-EP.shot('back', lines=['n4', 't8'], pre=0.8, gap=0.6, post=0.4, fade=True, set=bookshop,
-        tint=WARM, late=0.8, music='calm', cam=move((400, 1150, 1.12), (318, 1160, 1.42), 0.5, 5.0),
-        actors=[Actor('tiger', 'walk', at=(820, 1730), to=TG, move=(0.3, 3.6), then='sit', scale=1.0, tail_up=0.7,
-                      look=(-0.5, -1.0), head_dy=-16, tilt=-0.16, smile=0.7, brows=-0.3)],
-        bird=dict(small=ease(0.8, 0.5, 4, 8), down=0.5, look=(0.5, 0.7), dx=lambda tl, d: 4 * math.sin(tl * 7) if tl < 4.5 else 0,
-                  tilt=ease(0, -0.22, 6.0, 7.0)))
-EP.shot('please', lines=['p6'], pre=0.6, post=0.9, set=bookshop, tint=WARM, late=0.8, music='finale', cam=move(CAGE_C, CAGE_CC),
-        bird=dict(small=ease(0.5, 0.15, 0, 4), down=0.6, tilt=-0.22, look=(0.4, 0.8)))
-EP.shot('told', lines=['n5a'], pre=0.7, post=0.6, set=river, tint=(1, 1, 1), sfx=[(0.2, 'wind'), (5.0, 'wind')],
-        cam=move((600, 1260, 1.5), (500, 960, 1.05), 0.2, 8.5), cats=[('tiger', 560, 0.95)], glow=0.3)
-EP.shot('listened', lines=['n5b'], pre=0.5, post=1.0, set=bookshop, tint=WARM, late=1.0, cam=move((318, 1160, 1.42), (322, 1150, 1.62)),
-        actors=[tiger(smile=1, brows=-0.3, mouth=lambda tl, d: 0.55 * abs(math.sin(tl * 6.5)) * (0.5 + 0.5 * math.sin(tl * 1.9) ** 2),
-                      paw_raise=lambda tl, d: 0.5 * smooth((tl - 1.2) / 0.4) * (1 - smooth((tl - 3.0) / 0.4)), tail=0.9)],
-        bird=dict(down=0.75, tilt=ease(-0.2, -0.3), look=(0.3, 0.9), eye=ease(1.0, 0.45, 2.0, 4.0), blink=False))
-EP.shot('end', lines=['w6'], pre=0.8, post=3.5, set=river, tint=(1, 1, 1), sfx=[(0.5, 'wind')],
-        cam=move((540, 1010, 1.0), (540, 1040, 1.1)), cats=[('whisker', 420, 0.95), ('tiger', 690, 0.95)], glow=0.6)
+# ---- cold open
+EP.shot('cold1', lines=['co1', 'p1'], pre=0.5, gap=0.3, post=0.5, **SHOP, music='playful', cam=move((292, 1052, 2.0), CAGE_CC),
+        bird=dict(puff=ease(0.3, 1.0, 3.5, 5.0), tilt=lambda tl, d: -0.12 + 0.1 * math.sin(tl * 3.1) * (1 if tl > 5 else 0), look=(0.7, -0.2), dx=lambda tl, d: 5 * math.sin(tl * 5) * (1 if tl > 5 else 0)),
+        slips=[(0.6, 'moon = rock', 418, 1150), (0.8, 'Japan: Tokyo', 416, 1200)])
+EP.shot('cliffhanger', lines=['co2'], pre=0.3, post=1.0, **SHOP, music='tension', cam=move(BOTH, (318, 1160, 1.5)), actors=[tiger(smile=0.4, brows=-0.5, tilt=0.12)],
+        bird=dict(puff=ease(1.0, 0.2, 3, 6), down=0.5, look=(0.5, 0.7)))
+intro_slot(EP, **ALLEY)
+EP.shot('title', dur=4.2, **SHOP, cam=move((118, 885, 1.55), (135, 900, 1.66)), music='intro', bird=dict(look=(0.5, 0.3)))
+
+# ---- he knows everything
+EP.shot('shop', lines=['n1'], pre=0.3, post=0.4, **SHOP, cam=move((540, 1000, 1.0), (330, 1060, 1.9), 1.2, 7.5), music='morning', sfx=[(6.4, 'squawk')],
+        bird=dict(tilt=lambda tl, d: -0.18 if 5 < tl < 7 else 0.05, puff=ease(0, 0.5, 5.5, 6.5), look=(0.6, 0.1)))
+EP.shot('so_much', lines=['t1', 'p2'], pre=0.3, gap=0.5, post=0.4, **SHOP, cam=move(BOTH, BOTH2), music='playful', actors=[tiger(smile=1, brows=-0.5, mood='alert', tail=0.8)],
+        bird=dict(puff=ease(0.3, 1.0, 2.2, 3.2), down=lambda tl, d: 0.5 if tl < 2.6 else 0.0, tilt=lambda tl, d: 0 if tl < 2.6 else -0.2, look=(0.5, 0.6)))
+EP.shot('more_than_you', lines=['t2', 'w1'], pre=0.4, gap=0.6, post=0.6, fade=True, music='calm', **ALLEY, cam=TWO(1.8, 1.95),
+        actors=[Wh(look=(0.7, 0.1), eye=0.8, brows=lambda tl, d: 0.4 if 4.6 < tl < 6.6 else -0.2, smile=ease(0.3, 1.1, 5.5, 7)), Ti(look=(-0.7, 0), eye=1, brows=-0.4, smile=1.2)])
+EP.shot('ask', lines=['t3'], pre=0.5, post=0.4, fade=True, **SHOP, music='playful', cam=move(BOTH, BOTH2), actors=[tiger(smile=0.8, brows=-0.3, tilt=0.12)], bird=dict(down=0.5, puff=0.3, look=(0.5, 0.7)))
+EP.shot('blue', lines=['p3'], pre=0.2, post=0.7, **SHOP, cam=move(CAGE_C, (298, 1050, 2.3)), bird=dict(puff=ease(0.4, 1.0, 0, 0.6), tilt=-0.1, look=(0.7, -0.2), dx=jit(3, 6)),
+        page=lambda tl, d: smooth((tl - d * 0.4) / 0.35))
+EP.shot('silver', lines=['t4'], pre=0.5, post=0.8, fade=True, **RIV, music='reveal', cam=move((540, 1180, 1.22), (540, 980, 1.0), 0.3, 9), cats=[('tiger', 560, 0.95)])
+EP.shot('book_says', lines=['p4', 't5'], pre=0.5, gap=0.8, post=1.0, fade=True, **SHOP, music='none', cam=move(BOTH, BOTH2), actors=[tiger(smile=0.2, brows=-0.5, tilt=0.1, tail=0.1)],
+        bird=dict(puff=ease(0.4, 0, 1.0, 2.5), down=ease(0, 0.5, 2.2, 3.0), look=(0.5, 0.6), small=ease(0, 0.5, 3.4, 5)))
+EP.shot('cage', lines=['n2'], pre=0.5, post=0.6, set=bookshop, tint=EVE, music='sad', sway=1.6, cam=move((260, 1045, 2.5), (290, 1070, 1.85), 0.6, 8),
+        bird=dict(small=ease(0.5, 0.9, 0, 3), down=0.3, look=lambda tl, d: (-0.6, 0.2) if tl < 3.4 else ((0.7, -0.3) if tl < 5.6 else (0.2, 0.8)), tilt=lambda tl, d: 0.1 * math.sin(tl * 1.4)))
+EP.shot('heard', lines=['p5'], pre=0.6, post=1.0, set=bookshop, tint=EVE, cam=move(CAGE_C, CAGE_CC), bird=dict(small=1.0, down=0.7, look=(0.2, 0.9), eye=0.6))
+
+# ---- I can swim
+EP.shot('made_sad', lines=['t6'], pre=0.4, post=0.6, fade=True, music='sad', **ALLEY, cam=CT(1.7, 2.0), actors=[Ti(look=ease_look((0, 0.9), (-0.7, 0), 1.8, 2.8), head_dx=shaky(0.6), **SAD)])
+EP.shot('swim', lines=['w2', 't7'], pre=0.3, gap=0.4, post=0.4, music='calm', **ALLEY, cam=TWO(1.8, 2.0),
+        actors=[Wh(look=lambda tl, d: (0.7, 0.1) if tl < 2.6 or tl > 6.4 else (0.1, -0.6), eye=0.8, brows=-0.4, smile=ease(0.3, 1.1, 5, 7)), Ti(look=(-0.7, 0), eye=1, brows=-0.7, smile=ease(-0.7, 0.5, 4, 7))])
+EP.shot('scared_too', lines=['w3'], pre=0.3, post=1.0, **ALLEY, cam=CW(1.7, 2.1), actors=[Wh(look=ease_look((0.6, 0.1), (0.1, 0.7), 3, 4.4), eye=0.8, brows=-0.6, smile=ease(1.2, 0.1, 2.5, 4.5))])
+
+# ---- the bravest words
+EP.shot('back', lines=['n3', 't8'], pre=0.5, gap=0.8, post=0.5, fade=True, **SHOP, late=0.8, music='morning', cam=move((400, 1150, 1.12), BOTH2, 0.5, 5.0),
+        actors=[Actor('tiger', 'walk', at=(820, 1730), to=TG, move=(0.2, 3.4), then='sit', scale=1.0, tail_up=0.7, look=(-0.5, -1.0), head_dy=-16, tilt=-0.16, smile=0.7, brows=-0.4)],
+        bird=dict(small=ease(0.8, 0.5, 4, 8), down=0.5, look=(0.5, 0.7), tilt=ease(0, -0.22, 6.0, 7.0)))
+EP.shot('please', lines=['p6'], pre=0.6, post=0.9, **SHOP, late=0.8, music='home', cam=move(CAGE_C, CAGE_CC), bird=dict(small=ease(0.5, 0.15, 0, 4), down=0.6, tilt=-0.22, look=(0.4, 0.8)))
+EP.shot('listened', lines=['n4'], pre=0.4, post=0.8, **SHOP, late=1.0, cam=move(BOTH2, (322, 1150, 1.62)),
+        actors=[tiger(smile=1, brows=-0.3, mouth=lambda tl, d: 0.5 * abs(math.sin(tl * 6.5)) * (0.5 + 0.5 * math.sin(tl * 1.9) ** 2) if tl > 3 else 0, tail=0.9)],
+        bird=dict(down=0.75, tilt=ease(-0.2, -0.3), look=(0.3, 0.9), eye=ease(1.0, 0.6, 3.0, 5.0)))
+FD = 0.80                                    # the little door swings on "opened"
+EP.shot('door', lines=['n5'], pre=0.4, post=1.6, fade=True, set=bookshop, tint=EVE, late=1.0, sway=0, music='reveal', cam=move((300, 1060, 1.9), (300, 1055, 2.2)),
+        bird=dict(small=ease(0.3, 0, 4, 7), puff=ease(0, 0.6, 5, 8), look=lambda tl, d: (0.8, 0.1), gone=lambda tl, d: 1 if tl > FD * d + 0.7 else 0, door=lambda tl, d: smooth((tl - FD * d) / 0.6)))
+soften(EP, 'silver')
+_build = EP.build
+
+
+def _with_door():
+    """The door chimes when it opens, whatever the voice's length."""
+    ep = _build()
+    s = next(x for x in ep.shots if x.name == 'door')
+    s.sfx = [(FD * s.dur, 'sparkle')]
+    return ep
+
+
+EP.build = _with_door
+RIV_B = dict(set=river_b, tint=(1, 1, 1))
+CATS = [('whisker', 330, 0.95), ('tiger', 775, 0.95)]
+EP.shot('isnt_blue', lines=['p7', 't9'], pre=1.2, gap=0.5, post=1.2, fade=True, **RIV_B, glow=0.4, music='home', cam=move((560, 1240, 1.3), (540, 1050, 1.02), 0.8, 5.5), cats=CATS,
+        bird=dict(puff=ease(0, 1, 1, 2), look=(0.5, -0.6)))
+
+# ---- I don't know
+E2 = dict(tod='sunset', **ALLEY)
+EP.shot('tiger_asks', lines=['t10'], pre=0.5, post=2.0, fade=True, music='calm', **E2, cam=CT(1.7, 2.1), actors=[Ti(look=EYES, eye=1, brows=-0.4, smile=0.7, tilt=ease(0, 0.12, 2.4, 3.8))])
+EP.shot('good_stories', lines=['w4'], pre=0.2, post=0.7, **E2, cam=CW(1.7, 2.0), actors=[Wh(look=EYES, eye=0.85, brows=-0.3, smile=1, tilt=0.06)])
+N2 = dict(tod='night', puddle_on=False, wet=0.3)
+EP.shot('how_many', lines=['t11', 'w5'], pre=0.5, gap=0.9, post=0.6, fade=True, music='home', **N2, cam=TWO(1.8, 1.9), actors=[Wh(look=ease_look((0.1, -0.9), (0.7, 0.1), 2.6, 3.4), eye=0.85, brows=-0.3, smile=0.8), Ti(look=ease_look((0.1, -0.9), (-0.7, 0), 0.8, 1.4), eye=1, brows=-0.5, smile=0.6)])
+EP.shot('count', lines=['t12'], pre=0.3, post=4.2, **N2, music='home', cam=move((510, 1750, 1.8), (540, 1500, 1.3), 1.5, 8),
+        actors=[Wh(look=(0.1, -0.9), eye=0.85, smile=1), Ti(look=(0.1, -0.9), eye=ease(1, 0, 6, 8), smile=1.1, tilt=ease(0, -0.1, 5, 7.5))])
+story_end(EP, 't12')
+EP.shot('end', lines=['w6'], pre=0.8, post=3.5, **RIV_B, music='wise', cam=move((540, 1010, 1.0), (540, 1040, 1.1)), cats=CATS, glow=0.6, bird=dict(look=(0.4, -0.5)))
+
+# the 2:59 download copy: the question, the cage, the bravest words and the little door stay
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('more_than_you', 'tiger_asks', 'good_stories', 'heard', 'so_much', 'made_sad', 'swim', 'scared_too'),
+               hold={'count': 2.2, 'end': 1.8})
