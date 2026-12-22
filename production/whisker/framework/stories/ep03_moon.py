@@ -1029,9 +1029,9 @@ EP.shot('how_many', lines=['t5', 'w5'], pre=0.2, gap=0.3, post=0.5, **ROOF, cam=
         actors=[R_W(look=ease_look((0.7, 0.1), EYES, 4.0, 4.6), eye=0.85, smile=0.9), R_T(look=(0.0, 0.9), eye=1.0, brows=-0.5, smile=0.6)])
 SHOT_COUNT = EP.shot('count', lines=['c1', 'c2', 'c3', 'c4', 'c5'], pre=0.5, gap=0.35, post=1.3, set=set_puddles,
                      tint=NIGHT_TINT, music='playful', cam=FnCam(count_cam), hl=count_hl)
-EP.shot('same_moon', lines=['t6'], pre=0.3, post=0.8, **ROOF, music='reveal', sfx=[(5.6, 'sparkle')],
-        cam=move((620, 1290, 1.9), (690, 1120, 1.25), 2.6, 6.0),
-        actors=[R_W(look=(0.7, -0.1), eye=0.7, smile=0.7), R_T(look=ease_look((0.1, 0.9), (0.4, -1.0), 2.4, 3.6), eye=1, smile=0.7)])
+EP.shot('same_moon', lines=['t6'], pre=0.3, post=0.8, **ROOF, music='reveal', sfx=[(7.4, 'sparkle')],
+        cam=move((620, 1290, 1.9), (690, 1120, 1.25), 4.0, 7.4),
+        actors=[R_W(look=(0.7, -0.1), eye=0.7, smile=0.7), R_T(look=ease_look((0.1, 0.9), (0.4, -1.0), 4.0, 5.2), eye=1, smile=0.7)])
 EP.shot('sultan_night', lines=['n4'], pre=0.5, post=0.5, set=set_house, tint=NIGHT_TINT, night=1.0, lamp=0.25, music='sad', fog=(590, 1010, 0.9),
         cam=FnCam(lambda tl, d: tuple(lerp(a, b, smooth((tl - 3.4) / 2.6)) for a, b in zip((400, 1150, 1.7), (560, 1010, 1.5)))),
         inside=[SUL_GLASS(look=(0.25, -1.0), eye=1.0, brows=-0.8, smile=-0.8, head_dy=-10, tilt=-0.08)])

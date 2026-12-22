@@ -29,6 +29,9 @@ Episodes opt in with `Episode(..., rules=True)` (first: ep37, season 4 episode 1
    Whisker hairs count as part of the face, and the camera never shows past the painted edges of the alley.
    `whisker/remake.py` has the staging helpers of the 2026-12-22 remakes (`from whisker.remake import *`): `close` for a face,
    `cuts` for cuts inside a shot, `during` to take a neighbour out of a close-up, `tear`, `intro_slot`, `story_end`.
+   **No jumps between shots** (Kunal, 2026-12-22, on ep 1: "the scene seems to be abruptly cut"). Between two shots of the same
+   place every cat keeps its spot and pose, is seen walking in or out, or the next shot starts with `soften(EP, 'shot', ...)`,
+   a short dip to black for time passing. In a close-up of one of two cats sitting side by side, keep both in the picture.
 9. **Captions** at most 2 lines at a time (48-42 px), longer lines paged.
 10. **Length** up to 5:30 (rules.MAX_TOTAL) instead of the 3:00 reel limit.
 11. **Render on GitHub:** push a branch `render/whisker-<anything>`; workflow "Whisker series-rules render" renders the
