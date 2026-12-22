@@ -37,6 +37,7 @@ Episodes opt in with `Episode(..., rules=True)` (first: ep37, season 4 episode 1
     A story longer than about 3:30 needs `rules.reel_cut(EP, shots=(...), lines=(...), hold={...})` at the end of its file: it
     names the shots and lines the Reel copy leaves out (keep the cold open, the heart talk and the ending). ElevenLabs lines
     are spoken 1.1x faster in the Reel copy only. Check that `WHISKER_REEL=1` builds at 179 s or less before you render.
+    A `render/whisker-*` branch must carry a commit that no other pushed branch has yet, or GitHub starts no render.
 13. **Clean sound** (Kunal 2026-12-19: "clean up the sound properly, remove any unnecessary code or filters"):
     series-rules episodes use `Mix.master_clean`: no tanh soft clipper (it distorted loud words), no reverb on music or
     effects, no fake stereo delay; one look-ahead limiter at the end.
