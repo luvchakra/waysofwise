@@ -318,6 +318,7 @@ const I = {
  head:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg>',
  off:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11.5l3 3 3-3"/></svg>',
  offOn:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>',
+ pip:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10V6a2 2 0 00-2-2H5a2 2 0 00-2 2v11a2 2 0 002 2h4"/><rect x="13" y="13" width="8" height="8" rx="1.500" fill="currentColor"/></svg>',
  film:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M10.5 9v6l4.5-3z" fill="currentColor"/></svg>',
  moon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 119.5 4a7 7 0 0010.5 10.5z"/></svg>',
  prev:'<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M19 5v14L8.5 12z"/><rect x="5" y="5" width="2.4" height="14" rx="1"/></svg>',
@@ -456,6 +457,7 @@ function settingsMenu(st){
  openMenu(st, 'Settings', `<span class="qhead">Settings</span>`
   + (audioMode ? '' : `<button class="ic" role="menuitem" data-qopen="1">${I.gear}<b>Quality</b><i>${esc(QPREF === 'high' ? 'Higher' : qPrefName())} &rsaquo;</i></button>`)
   + `<button class="ic" role="menuitemcheckbox" data-auto="1" aria-checked="${auto}">${autoRow()}</button>`
+  + (audioMode || !document.pictureInPictureEnabled ? '' : `<button class="ic" role="menuitem" data-pip="1">${I.pip}<b>Floating window</b><em>Keep watching in a small window over other apps</em></button>`)
   + (OFF ? `<button class="ic" role="menuitem" data-off="1">${I.off}<b>Watch offline</b></button>` : ''));
  paintOff(cur);
 }
@@ -628,7 +630,10 @@ function openSeason(x, id){
 function slide(k){ return feed.querySelector(`.slide[data-i="${k}"]`); }
 function activate(k, opt = {}){
  if (k === cur && !opt.force) return;
- if (cur >= 0){ const old = slide(cur); const m = old && old.querySelector('video,audio'); if (m){ if (PROG && m.currentTime > 0 && EPS[cur]) PROG.tick(EPS[cur], m.currentTime, m.duration); m.pause(); dropHls(m); m.remove(); } old && old.querySelectorAll('.nudge,.nextin,.qz,.qzf,.qzc,.lgm').forEach(n => n.remove()); netHide(); clearInterval(nextT); old && old.querySelector('.stage').classList.remove('playing'); if (!audioMode) old && old.querySelector('.stage').classList.remove('aonly'); }
+ // a floating window (picture-in-picture) carries on into the next episode: the old video stays until the new one takes over
+ let floating = document.pictureInPictureElement;
+ if (floating && (k === cur || cur < 0 || audioMode || bgAudio || !slide(cur)?.contains(floating))) floating = null;
+ if (cur >= 0){ const old = slide(cur); const m = old && old.querySelector('video,audio'); if (m){ if (PROG && m.currentTime > 0 && EPS[cur]) PROG.tick(EPS[cur], m.currentTime, m.duration); m.pause(); dropHls(m); if (m !== floating) m.remove(); } old && old.querySelectorAll('.nudge,.nextin,.qz,.qzf,.qzc,.lgm').forEach(n => n.remove()); netHide(); clearInterval(nextT); old && old.querySelector('.stage').classList.remove('playing'); if (!audioMode) old && old.querySelector('.stage').classList.remove('aonly'); }
  cur = k;
  grid.querySelectorAll('button[data-id]').forEach(b => b.setAttribute('aria-current', b.dataset.id === EPS[k].id ? 'true' : 'false'));
  try { history.replaceState(null, '', CLEAN + '#' + EPS[k].id); } catch(e){}
@@ -636,13 +641,16 @@ function activate(k, opt = {}){
  let v;
  if (useAudio){ v = AUD; v.removeAttribute('src'); }
  else {
-  v = document.createElement('video'); v.poster = e.poster; v.playsInline = true;
+  v = document.createElement('video'); v.poster = e.poster; v.playsInline = true; v.autoPictureInPicture = true;   // Safari floats it by itself when the viewer leaves
   v.setAttribute('controlslist', 'nodownload nofullscreen noremoteplayback'); v.disableRemotePlayback = true; v.draggable = false; // picture-in-picture stays allowed: it shows just the 9:16 video, no page or black sides
  }
  v.preload = 'auto'; v.muted = muted;
  st.classList.toggle('aonly', useAudio);
  st.insertBefore(v, st.querySelector('.tap'));
  const play = opt.play ?? unlocked;
+ if (floating) v.addEventListener('loadedmetadata', () => {
+  v.requestPictureInPicture().then(() => { if (play && cur === k && !userPaused) v.play().catch(() => {}); }, () => { if (document.hidden && cur === k && play) toBgAudio(); }).finally(() => floating.remove());
+ }, {once: true});
  let at = opt.at || 0;
  if (!opt.at && startAt && startId === e.id){ at = startAt; startAt = 0; }          // a shared link with ?t=
  else if (!opt.at && !opt.restart && PROG){ at = PROG.resumeAt(e.id); if (at) toast(`Picking up where you left off, at ${mmss(at)}. Drag the bar to start over.`); }
@@ -850,17 +858,42 @@ if ('mediaSession' in navigator){
  h('seekto', d => { const m = media(); if (m && d.seekTime != null) m.currentTime = d.seekTime; });
  h('previoustrack', () => jump(cur - 1));
  h('nexttrack', () => jump(cur + 1));
- h('enterpictureinpicture', () => pip()); // Android Chrome: leaving the app while a video plays opens the video itself in picture-in-picture
+ h('enterpictureinpicture', () => { pipAsked = Date.now(); return pip(); }); // browsers that float the video by themselves when the viewer leaves: the video itself, not the page
 }
 /* picture-in-picture on the video element itself, so the floating window has the video's own 9:16 shape */
+let pipAsked = 0;
 function pip(){ const m = media(); if (!m || m.tagName !== 'VIDEO' || !document.pictureInPictureEnabled || document.pictureInPictureElement === m) return Promise.resolve(); return m.requestPictureInPicture().catch(() => {}); }
+/* the gear's "Floating window": opens it (or closes it when it is already open) */
+async function floatWindow(){
+ const m = media(); if (!m || m.tagName !== 'VIDEO') return;
+ try {
+  if (document.pictureInPictureElement) return void await document.exitPictureInPicture();
+  unlocked = true; await m.requestPictureInPicture(); if (m.paused) m.play().catch(() => {});
+ } catch(err){ toast(m.readyState ? 'The floating window is not allowed here. Check picture-in-picture for this browser in your phone settings.' : 'The video is still loading. Try again in a moment.'); }
+}
+/* Leaving the app. Best first: (1) the video floats: our own window, or on Android full screen + Home, where Chrome shrinks
+   the whole app into a floating window and does NOT set document.pictureInPictureElement; (2) otherwise the sound goes on
+   as background audio with the phone's media controls. Swapping to audio during (1) would take the video out from under
+   the floating window and close it, leaving only the sound, so first see whether the video is still really playing. */
+function toBgAudio(){ if (bgAudio || audioMode) return; bgAudio = true; reopen({play: true}); }
+let leaveT = 0;
+function leaving(){
+ const m = media(); clearInterval(leaveT);
+ if (!m || m.tagName !== 'VIDEO' || !unlocked || userPaused || document.pictureInPictureElement) return;
+ if (m.ended) return;   // paused is not a reason to stop here: the browser may already have paused the hidden video (userPaused is the viewer's own pause)
+ if (!(/Android/i.test(navigator.userAgent) && document.pictureInPictureEnabled)) return toBgAudio();
+ const t0 = Date.now();
+ leaveT = setInterval(() => {
+  if (!document.hidden || document.pictureInPictureElement || media() !== m || userPaused || bgAudio){ clearInterval(leaveT); return; }
+  if (Date.now() - pipAsked < 1500) return;                 // a floating window is opening
+  if (m.paused || m.ended){ clearInterval(leaveT); toBgAudio(); } // the browser stopped the hidden video: carry on as sound
+  else if (Date.now() - t0 > 4000) clearInterval(leaveT);   // still playing: it is floating, leave it alone
+ }, 400);
+}
 document.addEventListener('visibilitychange', () => {
  if (audioMode || cur < 0) return;
- // a video in picture-in-picture keeps playing as video; only switch to background audio when it isn't floating
- // (Android opens the window just after the page hides, so wait a moment there; elsewhere switch at once, as timers may stop)
- if (document.hidden){ const go_ = () => { const m = media(); if (document.hidden && !document.pictureInPictureElement && m && m.tagName === 'VIDEO' && unlocked && !userPaused){ bgAudio = true; reopen({play: true}); } };
-  if (/Android/i.test(navigator.userAgent) && document.pictureInPictureEnabled) setTimeout(go_, 500); else go_(); }
- else if (bgAudio){ bgAudio = false; reopen(); }
+ if (document.hidden) leaving();
+ else { clearInterval(leaveT); if (bgAudio){ bgAudio = false; reopen(); } }
 });
 function syncAudio(){ document.body.classList.toggle('audm', audioMode); feed.querySelectorAll('.slide[data-i] .stage').forEach(s => s.classList.toggle('aonly', audioMode)); feed.querySelectorAll('.audb').forEach(b => { b.setAttribute('aria-pressed', audioMode); b.querySelector('span').textContent = audioMode ? 'Audio only: on' : 'Audio only: off'; }); }
 function go(k){ if (k >= EPS.length){ feed.querySelector('.fin-s')?.scrollIntoView({behavior: 'smooth'}); return; } k = Math.max(0, k); slide(k).scrollIntoView({behavior: 'smooth'}); }
@@ -909,7 +942,7 @@ async function bigScreen(){
  try {
   if (document.fullscreenElement){ await document.exitFullscreen(); return; }
   if (!document.fullscreenEnabled) throw 0;
-  await root.requestFullscreen();
+  await root.requestFullscreen({navigationUI: 'show'});   // Android keeps its Back and Home at hand, so leaving is one swipe
  } catch(e){ toast('This view does not allow full screen. The feed already fills the page. Open it in its own tab for more room.'); }
 }
 /* no "Save video as…": the long-press / right-click menu is off on the player, and media can't be dragged out */
@@ -961,6 +994,7 @@ feed.addEventListener('click', ev => {
   if (qq.dataset.qopen) return qualityMenu(st);
   if (qq.dataset.qhome) return settingsMenu(st);
   if (qq.dataset.auto){ auto = !auto; try { localStorage.setItem('wotw.autonext', auto ? '1' : '0'); } catch(e){} qq.setAttribute('aria-checked', auto); qq.innerHTML = autoRow(); return; }
+  if (qq.dataset.pip){ st.querySelector('.qm')?.remove(); return floatWindow(); }
   if (qq.dataset.off){ unlocked = true; return offTap(k); }
   if (qq.dataset.qadv) return qualityAdvanced(st);
   if (qq.dataset.qback) return qualityMenu(st);
