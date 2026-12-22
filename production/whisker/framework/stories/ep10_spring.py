@@ -460,8 +460,8 @@ class Path(Actor):
 
 # ------------------------------------------------------------------ story
 EP = Episode(
-    id='ep10', title='Spring Comes, and the Grass Grows by Itself',
-    nugget='Growth happens underground before it shows above.',
+    id='ep10', title="Hurry Up, Little Mango Tree!",
+    nugget="Shhh... something is wiggling under the mud!",
     nugget_sub='You are growing too. And we are in no hurry.',
     source='Zen poem and Tao Te Ching, chapter 64', tod='morning', rain=False, seed=10, rules=True, tts='eleven')
 

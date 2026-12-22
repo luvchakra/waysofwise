@@ -6,8 +6,8 @@ from whisker.remake import *
 
 S = SPOTS
 EP = Episode(
-    id='ep11', title='Giving Without Holding On',
-    nugget='Give the way the sun shines.',
+    id='ep11', title="What Is Whisker Hiding?",
+    nugget="Some purrs hide deep inside. Listen!",
     nugget_sub='Some of us love very quietly. But we do love.',
     source='Tao Te Ching, chapters 2 and 51', tod='morning', rain=False, seed=11, rules=True, tts='eleven')
 

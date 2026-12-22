@@ -67,8 +67,8 @@ if not getattr(SC.Mix, '_ep03_hook', False):
 
 S = SPOTS
 EP = Episode(
-    id='ep03', title='The Moon in Every Puddle',
-    nugget='The whole moon is already in your puddle.',
+    id='ep03', title="Who Dropped the Moon in a Puddle?",
+    nugget="Psst... there's a moon in your puddle too!",
     nugget_sub='And the cat in the big window might be looking at yours.',
     source='Tao Te Ching, chapter 44, and the Zen moon in a dewdrop', tod='dusk', rain=False, seed=3, rules=True, tts='eleven')
 

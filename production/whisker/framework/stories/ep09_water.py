@@ -12,8 +12,8 @@ from whisker.remake import *
 
 S = SPOTS
 EP = Episode(
-    id='ep09', title='Like Water, Good to All',
-    nugget='Be good to the good. Be good to the not-good, too.',
+    id='ep09', title="Help! Bruno Can't Swim!",
+    nugget="Even big, growly cats get wobbly.",
     nugget_sub='You can feel two things at the same time, and still be kind.',
     source='Tao Te Ching, chapters 8 and 49', tod='night', rain=True, seed=9, rules=True, tts='eleven')
 

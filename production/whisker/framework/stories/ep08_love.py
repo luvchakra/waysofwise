@@ -10,8 +10,8 @@ import whisker.engine as _E
 cry = tear                       # this episode has its own drawing called tear below
 S = SPOTS
 EP = Episode(
-    id='ep08', title='To Love Deeply Is to Be Brave',
-    nugget='Love that grips becomes a cage. Love that opens becomes a home.',
+    id='ep08', title="Cheep! Tiger Finds a Baby Bird",
+    nugget="Open paws, flappy wings... whoosh!",
     nugget_sub='When you miss somebody, it is only because you love them.',
     source='Tao Te Ching, chapter 67', tod='morning', rain=False, seed=8, rules=True, tts='eleven')
 
