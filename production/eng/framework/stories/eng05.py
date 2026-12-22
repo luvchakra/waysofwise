@@ -6,7 +6,7 @@ import eng.extras  # registers poster/umbrella/tiffin/ticket
 
 EP = Episode(
     id='eng05', title='Bittu, Bittu, Bittu!', subtitle='The Ways of English · Episode 5',
-    nugget="Say the name once, then let a pronoun take its place.",
+    nugget="Too many Bittus! Quick, call in “he”.",
     nugget_sub="I, you, he, she, it, we and they stand in for names. Say the name first, then the pronoun follows.",
     source='', tod='morning', rain=False, seed=35,
     # From the script's end card (NCERT checks in its notes): Mridang 2 "The Crow" (Let us write: I, we, she),

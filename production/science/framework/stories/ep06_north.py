@@ -46,7 +46,7 @@ score.Mix.sfx_at = _sfx
 # ---------------------------------------------------------------- episode
 EP = Episode(
     id='wos06', title="Don't Sleep Facing North", subtitle='The Ways of Superstitions · Episode 6',
-    nugget="Science-y words don't make a claim science.",
+    nugget="Your bed is not a compass. Snore any way you like!",
     nugget_sub="Kaalu's Rule #6. Ask for the measurement.",
     source='', tod='morning', rain=False, seed=16,
     quotes=[("Earth's magnetic field is about 25 to 65 microtesla. A hospital MRI scanner is 1.5 to 3 tesla, "

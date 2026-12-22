@@ -8,8 +8,8 @@ from eng.sets import PROPS
 from eng.art import setc
 
 EP = Episode(
-    id='eng08', title='Yesterday, Today, Tomorrow', subtitle='The Ways of English · Episode 8',
-    nugget="The verb is the station clock: it tells you when.",
+    id='eng08', title="The Train That Came Tomorrow", subtitle='The Ways of English · Episode 8',
+    nugget="Went, go, will go... is it here yet?",
     nugget_sub="Yesterday: walked, went, ate. Every day: walk. Tomorrow: will walk.",
     source='', tod='morning', rain=False, seed=56,
     # From the script's end card and fact checks: Santoor Grade 4 "Hekko" teaches the past simple with -ed;

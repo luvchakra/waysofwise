@@ -16,7 +16,7 @@ hindi.EDGE.update({'amma': 'Um-maa'})
 
 EP = Episode(
     id='wos12', title='The Left Eye Alert', subtitle='The Ways of Superstitions · Episode 12',
-    nugget="Check the boring explanation first.",
+    nugget="Twitch, twitch. How many cups of chai was that?",
     nugget_sub="Kaalu's Rule #12. A twitching eyelid is a tired muscle, not a fortune teller.",
     source='', tod='morning', rain=False, seed=22,
     quotes=[("Eyelid myokymia is a common, harmless twitch of the muscle around the eye. Tiredness, stress, "

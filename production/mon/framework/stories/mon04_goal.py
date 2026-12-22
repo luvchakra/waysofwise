@@ -10,7 +10,7 @@ from mon.intro import series_intro
 
 EP = Episode(
     id='mon04', title='The Gullak Goal', subtitle='The Ways of Money · Episode 4',
-    nugget='Save a little, share a little, and watch your goal come true.',
+    nugget="Clink, clink... almost there!",
     nugget_sub='Saving is keeping some money now for something later. A goal and a chart make it easier. Sharing helps others.',
     source='', tod='morning', rain=False, seed=34, tts='eleven',
     quotes=[("NFO Grades 1-2 handbook", "Savings · Setting Goals"),

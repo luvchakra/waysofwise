@@ -6,7 +6,7 @@ from sci.kit import *
 
 EP = Episode(
     id='sci05', title='Where Did the Puddle Go?', subtitle='The Ways of Science · Episode 5',
-    nugget='Water never disappears. It just changes form.',
+    nugget="Nobody stole it. It floated up, up, up!",
     nugget_sub='Solid ice, liquid water, invisible water vapour. Heating and cooling turn one into another.',
     source='', tod='morning', rain=False, seed=15, title_hold=2.4)   # shorter: the series intro now comes first
 bind(EP)

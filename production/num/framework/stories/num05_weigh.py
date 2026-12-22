@@ -8,7 +8,7 @@ from num.intro import series_intro
 
 EP = Episode(
     id='num05', title='The Missing Kilo', subtitle='The Ways of Numbers · Episode 5',
-    nugget="One kilogram is a thousand grams.",
+    nugget="How many little weights make one big kilo?",
     nugget_sub="1 kg = 1000 g. Two 500 g weights make 1 kg; so do four 250 g weights. 1 kg and 500 g is 1500 g.",
     source='', tod='morning', rain=False, seed=25, tts='eleven',
     quotes=[("Class 3 Maths · Maths Mela", "Chapter 11: Filling and Lifting"),

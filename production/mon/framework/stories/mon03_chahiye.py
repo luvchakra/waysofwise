@@ -8,7 +8,7 @@ from mon.intro import series_intro
 
 EP = Episode(
     id='mon03', title='Mujhe Chahiye!', subtitle='The Ways of Money · Episode 3',
-    nugget='Needs first, then the want you love most.',
+    nugget="I want this! And this! And THIS! Now pick one.",
     nugget_sub='Needs keep us alive and safe. Wants are nice to have. Money spent on one thing is gone, so choose.',
     source='', tod='morning', rain=False, seed=33, tts='eleven',
     quotes=[("NFO Grades 1-2 handbook", "Spending Money: Needs and Wants"),

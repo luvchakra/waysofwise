@@ -67,7 +67,7 @@ score.Mix.sfx_at = _sfx
 # ---------------------------------------------------------------- episode
 EP = Episode(
     id='wos27', title='Crack! Pop! Arthritis?', subtitle='The Ways of Superstitions · Episode 27',
-    nugget='A fair test changes one thing and compares.',
+    nugget="Pop! That was only a tiny bubble.",
     nugget_sub="Kaalu's Rule #27. Same person, one change.",
     source='', tod='morning', rain=False, seed=27,
     quotes=[("The knuckle 'crack' is a gas cavity forming inside the joint fluid, filmed with real-time MRI.",

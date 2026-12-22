@@ -452,7 +452,7 @@ def baby_tail(t0):
 # ------------------------------------------------------------------ the episode
 EP = Episode(
     id='wos17', title='The Kajal Shield', subtitle='The Ways of Superstitions · Episode 17',
-    nugget="Old isn't automatically safe. Check what's inside.",
+    nugget="Pretty little dot? Behind the ear, never in the eye.",
     nugget_sub="Kaalu's Rule #17. Nothing goes in a baby's eyes. A dot behind the ear keeps the tradition.",
     source='', tod='morning', rain=False, seed=17,
     quotes=[("Some traditional kohl and surma products have been found to contain high levels of lead.",

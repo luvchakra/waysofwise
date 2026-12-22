@@ -20,7 +20,7 @@
 <script src="gate.js?v=20261215a" data-guard></script>
 <script src="auth.js?v=20261215a"></script>
 <script src="progress.js?v=20261215a"></script>
-<script src="browse.js?v=20261222a"></script>
+<script src="browse.js?v=20261222c"></script>
 <style>
 /* Series page: a channel-style header, sticky season chips, then each season as a grid of episode cards */
 .hero{position:relative;overflow:hidden;padding:22px var(--pad) 16px}
@@ -74,7 +74,7 @@ body[data-s=whisker]{--c:#f7882f}body[data-s=vedas]{--c:#8e7dff}body[data-s=scie
 <header class="appbar"><a class="back" href="/" aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a class="brand" href="#top" aria-label="The Ways of Money, back to the top"><img src="/img/logo/mark.svg" alt="" width="30" height="30"><span>The Ways of Money</span></a><nav class="toplinks" aria-label="Site"><a href="/">Home</a><a href="/whisker">Whisker</a><a href="/vedas">Vedas</a><a href="/superstitions">Superstitions</a><a href="/english">English</a><a href="/science">Science</a><a href="/computers">Computers</a><a href="/numbers">Numbers</a><a href="/money" aria-current="page">Money</a><a href="/library">Library</a></nav><a class="icon" href="/account" aria-label="Account"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a></header>
 <main class="page" id="top">
  <section class="hero"><img class="bg" id="bg" alt="" src="img/mon/mon01.webp"><div class="in"><span class="av"><img src="img/home/money.webp" alt=""></span><div><h1>The Ways of Money</h1><p class="ct" id="ct">&nbsp;</p></div></div>
-  <p class="line">Chavanni, a retired 25-paise coin in Nani's gullak, helps Ira and Monty understand money: where it comes from, how to spend, save and grow it.</p><div class="acts"><a class="btn acc" id="play" href="#">&#9654; <span id="playt">Play</span></a></div></section>
+  <p class="line">Chavanni is a very old coin with a lot of stories! Join Ira and Monty and find out where money comes from and where it runs off to.</p><div class="acts"><a class="btn acc" id="play" href="#">&#9654; <span id="playt">Play</span></a></div></section>
  <nav class="chips stick" id="chips" aria-label="Seasons"></nav>
  <div id="list"><div class="wl" role="status" aria-label="Loading"><img src="/img/logo/mark.svg" alt="" width="60" height="60"></div></div>
 </main>
@@ -84,7 +84,7 @@ body[data-s=whisker]{--c:#f7882f}body[data-s=vedas]{--c:#8e7dff}body[data-s=scie
 const KEY = 'mon';
 /* every planned season with its episode titles; seasons with no episode out yet show under On the way */
 const SEASONS = [
- {n: 1, theme: "Money Basics (Classes 1 to 5)", eps: 10, plan: ["The Great Kulfi Swap", "Papa's Magic Money Machine", "Mujhe Chahiye!", "The Gullak Goal", "A Hundred Rupees for the Week", "The Missing Ten Rupees", "Dollars at the Haat", "Why the Bank Doesn't Keep a Box With Your Name", "The Phone That Pays", "Dheeru's Slow Fortune"]},
+ {n: 1, theme: "Money Basics (Classes 1 to 5)", eps: 10, plan: ["The Great Kulfi Swap", "Papa's Magic Money Machine", "Mujhe Chahiye!", "The Gullak Goal", "Gone by Tuesday!", "The Missing Ten Rupees", "Dollars at the Haat", "Where's My Box of Money?", "The Phone That Pays", "The Snail Who Grew a Fortune"]},
  {n: 2, theme: "Money Sums and Smart Choices (Classes 6 to 8)", eps: 10, plan: ["From Cowrie Shells to QR Codes", "Savings, Current and the Passbook", "Mumma's Tiffin Budget", "The Big Sale", "Mumma's Profit and Loss", "Who Pays for the Road?", "Interest at Bharosa Bank", "Why Samosas Cost More Now", "The OTP Trap", "Dheeru Doubles Up"]},
  {n: 3, theme: "Money in Our Town (Classes 9 to 12)", eps: 10, plan: ["Where Did My Hundred Rupees Go?", "What Does the Bank Do With My Money?", "Why Can't We Just Print More?", "Gopal Bhaiya's Loan", "Mumma's Savings Group", "Card or Cash?", "Know Your Rights at the Shop", "The Government's Gullak", "Mumma's Tiffin Grows Up", "Chavanni's Last Story"]}];
 const B = window.WOTW_BROWSE, P = window.WOTW_PROG, esc = B.esc, $ = id => document.getElementById(id);

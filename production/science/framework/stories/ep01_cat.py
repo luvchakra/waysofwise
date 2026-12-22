@@ -5,7 +5,7 @@ from wos.engine import *
 S = SPOTS
 EP = Episode(
     id='wos01', title='The Cat Who Ruined Everything', subtitle='The Ways of Superstitions · Episode 1',
-    nugget="Coincidence is not cause. Count before you conclude.",
+    nugget="Hmm... did the cat do it? Let's count!",
     nugget_sub="Kaalu's Rule #1. Don't just believe. Don't just disbelieve. Test.",
     source='', tod='morning', rain=False, seed=7,
     quotes=[("We remember the hits and forget the misses.", "Confirmation bias, cognitive psychology"),

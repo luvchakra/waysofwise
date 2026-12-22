@@ -8,7 +8,7 @@ from num.intro import series_intro
 
 EP = Episode(
     id='num08', title='Babloo Is Late Again', subtitle='The Ways of Numbers · Episode 8',
-    nugget="The short hand tells the hour. The long hand tells the minutes.",
+    nugget="Tick tock! What is the long hand telling Babloo?",
     nugget_sub="When the long hand is on 12, it is o'clock. When it is on 6, it is half past. One hour is 60 minutes.",
     source='', tod='morning', rain=False, seed=28, tts='eleven',
     quotes=[("Class 3 Maths · Maths Mela", "Chapter 13: Time Goes On"),

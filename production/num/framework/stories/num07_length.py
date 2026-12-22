@@ -8,7 +8,7 @@ from num.intro import series_intro
 
 EP = Episode(
     id='num07', title='How Long Is a Cricket Pitch?', subtitle='The Ways of Numbers · Episode 7',
-    nugget="Steps can be big or small. A metre is the same for everyone.",
+    nugget="My steps, your steps... who's right?",
     nugget_sub="1 metre = 100 centimetres. Two steps of 50 cm make 1 metre. Measure with a scale or a tape, not with steps.",
     source='', tod='morning', rain=False, seed=27, tts='eleven',
     quotes=[("Class 4 Maths · Maths Mela", "Chapter 6: Measuring Length")])

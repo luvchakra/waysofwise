@@ -64,8 +64,8 @@ score.Mix.sfx_at = _sfx
 
 # ---------------------------------------------------------------- episode
 EP = Episode(
-    id='wos24', title='When the Earth Shook', subtitle='The Ways of Superstitions · Episode 24',
-    nugget='Big events have big, measurable causes.',
+    id='wos24', title="Who's Shaking the Plates?", subtitle='The Ways of Superstitions · Episode 24',
+    nugget="Rumble, rumble! Under the table, quick!",
     nugget_sub="Kaalu's Rule #24. Earthquake? Drop, Cover, Hold On.",
     source='', tod='morning', rain=False, seed=24,
     quotes=[("The Indian plate moves north into the Eurasian plate at about 4 to 5 cm a year. "

@@ -10,7 +10,7 @@ from mon.intro import series_intro
 
 EP = Episode(
     id='mon06', title='The Missing Ten Rupees', subtitle='The Ways of Money · Episode 6',
-    nugget='Count your change, and count up from the price.',
+    nugget="Who took the ten? Count up and catch it!",
     nugget_sub='Our money comes as coins and notes. To find the change, count up from the price to the money you gave.',
     source='', tod='morning', rain=False, seed=36, tts='eleven',
     quotes=[("NFO Grade 5, Unit 1", "Fundamentals of Money: denominations"),

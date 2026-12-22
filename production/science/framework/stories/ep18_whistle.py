@@ -434,7 +434,7 @@ def rats_fx(ctx, tl, tg, d):
 # ------------------------------------------------------------------ the episode
 EP = Episode(
     id='wos18', title='Whistle and the Snakes Will Come', subtitle='The Ways of Superstitions · Episode 18',
-    nugget='Ask how it would even work.',
+    nugget="Wheee! Snakes don't have ears like yours.",
     nugget_sub="Kaalu's Rule #18. Snakes feel the ground, they don't hear your whistle.",
     source='', tod='night', rain=False, seed=18,
     quotes=[("Snakes have no outer ears or eardrums; they sense vibrations through the jaw and inner ear, best at about 80-160 Hz.",

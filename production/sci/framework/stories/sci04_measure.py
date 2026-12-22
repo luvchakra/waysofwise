@@ -6,7 +6,7 @@ from sci.kit import *
 
 EP = Episode(
     id='sci04', title='How Long Is a Gappu?', subtitle='The Ways of Science · Episode 4',
-    nugget='Measure with units everyone shares.',
+    nugget="Whose hand are we using? Yours or mine?",
     nugget_sub='Start from the zero mark. Look straight at it. Write the number and the unit.',
     source='', tod='morning', rain=False, seed=14, title_hold=2.4)   # shorter: the series intro now comes first
 bind(EP)

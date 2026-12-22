@@ -6,7 +6,7 @@ from sci.kit import *
 
 EP = Episode(
     id='sci02', title="Gappu's Rainbow Plate", subtitle='The Ways of Science · Episode 2',
-    nugget='A good plate is a rainbow, not a mountain.',
+    nugget="How many colours can you munch today?",
     nugget_sub='Energy food, body-building food, protective food, a little fat, roughage and water.',
     source='', tod='morning', rain=False, seed=12, title_hold=2.4)   # shorter: the series intro now comes first
 bind(EP)

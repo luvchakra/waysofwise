@@ -9,8 +9,8 @@ from mon.staging import *
 from mon.intro import series_intro
 
 EP = Episode(
-    id='mon05', title='A Hundred Rupees for the Week', subtitle='The Ways of Money · Episode 5',
-    nugget='Plan first, then spend, and write it down.',
+    id='mon05', title="Gone by Tuesday!", subtitle='The Ways of Money · Episode 5',
+    nugget="Monty's pocket is empty. Shall we make a plan?",
     nugget_sub='A budget is a plan for your money. A record shows money in, money out, and what is left.',
     source='', tod='morning', rain=False, seed=35, tts='eleven',
     quotes=[("NFO Grades 1-2 handbook", "Budgeting"),

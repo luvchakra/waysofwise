@@ -6,7 +6,7 @@ from sci.kit import *
 
 EP = Episode(
     id='sci10', title='Is the Moon Following Us?', subtitle='The Ways of Science · Episode 10',
-    nugget="The Moon doesn't shine. It borrows light from the Sun.",
+    nugget="The Moon has a secret. That's not its own light!",
     nugget_sub='Its shape seems to change because we see more or less of its sunny side.',
     source='', tod='morning', rain=False, seed=20, title_hold=2.4)   # shorter: the series intro now comes first
 bind(EP)

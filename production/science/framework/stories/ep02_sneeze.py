@@ -4,7 +4,7 @@ from wos.engine import *
 
 EP = Episode(
     id='wos02', title='Achoo! Journey Cancelled', subtitle='The Ways of Superstitions · Episode 2',
-    nugget="Your nose is cleaning house, not reading the future.",
+    nugget="Aaa... aaa... choo! Your nose is only sweeping up.",
     nugget_sub="Kaalu's Rule #2. Cover your sneeze, and go.",
     source='', tod='morning', rain=False, seed=12,
     quotes=[("About 1 in 4 people sneeze when they step into bright light.", "Photic sneeze reflex (ACHOO syndrome)"),

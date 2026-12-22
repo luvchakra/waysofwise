@@ -17,7 +17,7 @@ hindi.EDGE.update({'diwali': 'Dee-vaa-lee'})
 
 EP = Episode(
     id='wos16', title="Don't Step Over Me!", subtitle='The Ways of Superstitions · Season 2 · Episode 6',
-    nugget="Ask what could actually change the result.",
+    nugget="Hop over, hop back. Did you shrink? Nope!",
     nugget_sub="Kaalu's Rule #16. Height listens to genes, food and sleep, not to who walked past.",
     source='', tod='morning', rain=False, seed=16,
     quotes=[("Around 80% of the differences in adult height between people are explained by genes.",

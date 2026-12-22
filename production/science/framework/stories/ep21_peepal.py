@@ -555,7 +555,7 @@ def both(*fs):
 # ------------------------------------------------------------------ the episode
 EP = Episode(
     id='wos21', title='The Peepal Tree at Midnight', subtitle='The Ways of Superstitions · Episode 21',
-    nugget="Don't swap one myth for another.",
+    nugget="Whooo's there? Only a tree, saying goodnight.",
     nugget_sub="Kaalu's Rule #21. Love the tree for true reasons.",
     source='', tod='night', rain=False, seed=21,
     quotes=[("Plants make oxygen only in light (photosynthesis); day and night they also respire, taking in oxygen and giving out carbon dioxide.", "Plant physiology, any school biology text"),

@@ -11,7 +11,7 @@ from eng.extras import NOTICE_AT
 
 EP = Episode(
     id='eng02', title='Chompu Ate the Naming Words', subtitle='The Ways of English · Episode 2',
-    nugget="Everything has a name, and that name is a noun.",
+    nugget="Point at it! What's it called? That's a noun.",
     nugget_sub="Common nouns name any one of a kind: girl, station, goat. Proper nouns are special names: Rumi, Shabdpur, Chompu. They start with a capital letter.",
     source='', tod='morning', rain=False, seed=14,
     quotes=[("Class 2 English · Mridang", "Naming people, places and things (\"This is My Town\")"),

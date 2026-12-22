@@ -8,7 +8,7 @@ hindi.WORDS.update(NEW_WORDS)
 
 EP = Episode(
     id='wos04', title='Nails After Dark', subtitle='The Ways of Superstitions · Episode 4',
-    nugget="Ask why a rule began. If the reason is gone, the rule can retire.",
+    nugget="Snip, snip! Now switch on the light.",
     nugget_sub="Kaalu's Rule #4.",
     source='', tod='night', rain=False, seed=14)
 EP.lines(LINES)

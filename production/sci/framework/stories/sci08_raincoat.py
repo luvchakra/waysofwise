@@ -6,7 +6,7 @@ from sci.kit import *
 
 EP = Episode(
     id='sci08', title='A Raincoat for Dabba', subtitle='The Ways of Science · Episode 8',
-    nugget='Choose the material that fits the job.',
+    nugget="Drip, drop! Would you wear a paper raincoat?",
     nugget_sub='Does water soak in? Does light pass through? Is it hard or soft? Every material is good at something.',
     source='', tod='morning', rain=False, seed=18, title_hold=2.4)   # shorter: the series intro now comes first
 bind(EP)

@@ -20,7 +20,7 @@
 <script src="gate.js?v=20261215a" data-guard></script>
 <script src="auth.js?v=20261215a"></script>
 <script src="progress.js?v=20261215a"></script>
-<script src="browse.js?v=20261222a"></script>
+<script src="browse.js?v=20261222c"></script>
 <style>
 /* Series page: a channel-style header, sticky season chips, then each season as a grid of episode cards */
 .hero{position:relative;overflow:hidden;padding:22px var(--pad) 16px}
@@ -74,7 +74,7 @@ body[data-s=whisker]{--c:#f7882f}body[data-s=vedas]{--c:#8e7dff}body[data-s=scie
 <header class="appbar"><a class="back" href="/" aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a class="brand" href="#top" aria-label="The Ways of Numbers, back to the top"><img src="/img/logo/mark.svg" alt="" width="30" height="30"><span>The Ways of Numbers</span></a><nav class="toplinks" aria-label="Site"><a href="/">Home</a><a href="/whisker">Whisker</a><a href="/vedas">Vedas</a><a href="/superstitions">Superstitions</a><a href="/english">English</a><a href="/science">Science</a><a href="/computers">Computers</a><a href="/numbers" aria-current="page">Numbers</a><a href="/money">Money</a><a href="/library">Library</a></nav><a class="icon" href="/account" aria-label="Account"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a></header>
 <main class="page" id="top">
  <section class="hero"><img class="bg" id="bg" alt="" src="img/num/num01.webp"><div class="in"><span class="av"><img src="img/home/numbers.webp" alt=""></span><div><h1>The Ways of Numbers</h1><p class="ct" id="ct">&nbsp;</p></div></div>
-  <p class="line">Noor, Babloo, Gilli the squirrel and Shunya the talking zero work it out at Dadi's shop. Maths from your school books, as stories.</p><div class="acts"><a class="btn acc" id="play" href="#">&#9654; <span id="playt">Play</span></a></div></section>
+  <p class="line">A talking zero, a cheeky squirrel and a shop full of laddoos. Can you count faster than Babloo?</p><div class="acts"><a class="btn acc" id="play" href="#">&#9654; <span id="playt">Play</span></a></div></section>
  <nav class="chips stick" id="chips" aria-label="Seasons"></nav>
  <div id="list"><div class="wl" role="status" aria-label="Loading"><img src="/img/logo/mark.svg" alt="" width="60" height="60"></div></div>
 </main>
@@ -84,7 +84,7 @@ body[data-s=whisker]{--c:#f7882f}body[data-s=vedas]{--c:#8e7dff}body[data-s=scie
 const KEY = 'num';
 /* every planned season with its episode titles; seasons with no episode out yet show under On the way */
 const SEASONS = [
- {n: 1, theme: "Basic Maths (Classes 1 to 5)", eps: 10, plan: ["Shunya Is Not Nothing", "Babloo Minds the Shop", "The Laddoo Order", "Half for You, Half for Me", "The Missing Kilo", "The Samosa Is a Triangle", "How Long Is a Cricket Pitch?", "Babloo Is Late Again", "The Rangoli Code", "Gilli's Peanut Problem"]},
+ {n: 1, theme: "Basic Maths (Classes 1 to 5)", eps: 10, plan: ["Shunya Is Not Nothing", "Uh-Oh! Babloo Runs the Shop", "The Laddoo Order", "Half for You, Half for Me", "The Missing Kilo", "The Samosa Is a Triangle", "How Long Is a Cricket Pitch?", "Babloo Is Late Again", "The Rangoli Code", "Gilli's Peanut Problem"]},
  {n: 2, theme: "Intermediate Maths (Classes 6 to 8)", eps: 10, plan: ["Below Zero", "Prime Time", "When Do the Vans Meet?", "Dadi's Chai Formula", "The 50% Sale Trick", "Fencing Gilli's Garden", "The Kite Angle", "The Mystery Box Called x", "Babloo's Batting Average", "Rice on a Chessboard"]},
  {n: 3, theme: "Advanced Maths (Classes 9 to 12)", eps: 10, plan: ["The Number That Never Ends", "Baudhayana's Rope", "The Line That Predicts the Bill", "The Curve of a Six", "Who Wins the Toss?", "How Tall Is the Neem Tree?", "Gilli's Savings Plan", "Aryabhata's Wheel", "How Fast Is the Ball Right Now?", "Shunya Meets Ananta"]}];
 const B = window.WOTW_BROWSE, P = window.WOTW_PROG, esc = B.esc, $ = id => document.getElementById(id);

@@ -10,7 +10,7 @@ from mon.intro import series_intro
 
 EP = Episode(
     id='mon07', title='Dollars at the Haat', subtitle='The Ways of Money · Episode 7',
-    nugget='Every country has its own money, and a bank can change it.',
+    nugget="Can a dollar buy a mango here?",
     nugget_sub="India has the rupee, America has the dollar. To spend money from far away, change it at a bank first.",
     source='', tod='morning', rain=False, seed=37, tts='eleven',
     quotes=[("NFO Grade 5, Unit 1", "Fundamentals of Money: What is Currency Exchange?"),

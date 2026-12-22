@@ -412,7 +412,7 @@ BOARDS['insects'] = board_insects
 # ================================================================ the episode
 EP = Episode(
     id='wos03', title='The Lemon Security Guard', subtitle='The Ways of Superstitions · Episode 3',
-    nugget="Feeling safe and being safe are two different experiments.",
+    nugget="One lemon, seven chillies, zero thieves caught.",
     nugget_sub="Kaalu's Rule #3. For safety, use a lock. For sales, use a good price.",
     source='', tod='morning', rain=False, seed=13,
     quotes=[("Small rituals before a stressful task can lower anxiety.", "A. W. Brooks et al., 2016, rituals and performance"),

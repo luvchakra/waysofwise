@@ -50,7 +50,7 @@ score.Mix.sfx_at = _sfx
 # ---------------------------------------------------------------- episode
 EP = Episode(
     id='wos13', title='Pair Mat Hilao', subtitle='The Ways of Superstitions · Episode 13',
-    nugget="Good manners don't need scary stories.",
+    nugget="Jiggle, jiggle! Look, the money is still here.",
     nugget_sub="Kaalu's Rule #13. Sit still to be polite, not to stay rich.",
     source='', tod='morning', rain=False, seed=23,
     quotes=[("Fidgeting and other everyday movement (non-exercise activity thermogenesis, NEAT) can burn a few hundred "

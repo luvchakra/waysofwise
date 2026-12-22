@@ -11,7 +11,7 @@ from mon.intro import series_intro
 
 EP = Episode(
     id='mon09', title='The Phone That Pays', subtitle='The Ways of Money · Episode 9',
-    nugget='A phone can pay, but your PIN stays a secret.',
+    nugget="Beep! It's paid. But your PIN is top secret!",
     nugget_sub='Scanning a QR code tells the bank to move money. Never share a PIN or a code, even for a prize.',
     source='', tod='morning', rain=False, seed=39, tts='eleven',
     quotes=[("NFO Grades 1-2 handbook", "Digital Money & Money Safety"),

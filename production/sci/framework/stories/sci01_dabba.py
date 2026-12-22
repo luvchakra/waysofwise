@@ -5,7 +5,7 @@ from sci.engine import *
 
 EP = Episode(
     id='sci01', title='Is Dabba Alive?', subtitle='The Ways of Science · Episode 1',
-    nugget="Alive isn't one thing. It's a whole checklist.",
+    nugget="Does it eat? Does it grow? Does it... burp?",
     nugget_sub="Move, eat, breathe, grow, sense, get rid of waste, make young ones.",
     source='', tod='morning', rain=False, seed=11, title_hold=2.4,
     quotes=[("Class 3 EVS · Our Wondrous World", "Plants and Animals"),

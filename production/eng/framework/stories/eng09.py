@@ -10,7 +10,7 @@ from eng import scisets
 
 EP = Episode(
     id='eng09', title="Let's Eat, Nanu!", subtitle='The Ways of English · Episode 9',
-    nugget="One tiny comma can save your Nanu.",
+    nugget="Phew! One tiny comma saved Nanu from lunch.",
     nugget_sub="Comma: a short pause, in a list and before a name. Question mark: asks. Exclamation mark: a big feeling.",
     source='', tod='morning', rain=False, seed=63,
     # From the script's end card and fact checks: Santoor Grade 5 "What a Tank!" (exclamatory sentences) and

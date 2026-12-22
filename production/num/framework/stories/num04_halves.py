@@ -8,7 +8,7 @@ from num.intro import series_intro
 
 EP = Episode(
     id='num04', title='Half for You, Half for Me', subtitle='The Ways of Numbers · Episode 4',
-    nugget="A half is one of two equal parts. A fair share is an equal share.",
+    nugget="Hey! Is your half bigger than my half?",
     nugget_sub="Two equal parts: each is one half. Four equal parts: each is one fourth, a quarter. Half of 8 is 4.",
     source='', tod='morning', rain=False, seed=24, tts='eleven',
     quotes=[("Class 3 Maths · Maths Mela", "Chapter 8: Fair Share"),

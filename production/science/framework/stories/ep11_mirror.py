@@ -53,7 +53,7 @@ score.Mix.sfx_at = _sfx
 # ---------------------------------------------------------------- episode
 EP = Episode(
     id='wos11', title='Seven Years for One Mirror', subtitle='The Ways of Superstitions · Episode 11',
-    nugget="Keep the useful advice. Drop the scary story.",
+    nugget="Crash! Fetch the broom, not the bad luck.",
     nugget_sub="Kaalu's Rule #11. Broken glass is a safety problem, not a luck problem.",
     source='', tod='morning', rain=False, seed=21,
     quotes=[("A mirror is a sheet of glass with a thin metal coating (silver or aluminium) on the back. "

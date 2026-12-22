@@ -5,8 +5,8 @@ from sci.engine import *
 from sci.kit import *
 
 EP = Episode(
-    id='sci07', title='Kankar in the Dal', subtitle='The Ways of Science · Episode 7',
-    nugget="Mixtures can be separated. Just find what's different.",
+    id='sci07', title="Crunch! Who Put a Stone in the Dal?", subtitle='The Ways of Science · Episode 7',
+    nugget="Pick it, shake it, blow it. Got you, little stone!",
     nugget_sub='Picking, sieving, winnowing, settling, filtering and evaporating.',
     source='', tod='morning', rain=False, seed=17, title_hold=2.4)   # shorter: the series intro now comes first
 bind(EP)

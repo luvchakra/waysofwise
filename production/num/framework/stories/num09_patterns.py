@@ -8,7 +8,7 @@ from num.intro import series_intro
 
 EP = Episode(
     id='num09', title='The Rangoli Code', subtitle='The Ways of Numbers · Episode 9',
-    nugget="A pattern is a rule that repeats. Find the rule, and you know what comes next.",
+    nugget="Red, yellow, red, yellow... what comes next?",
     nugget_sub="Red, yellow, red, yellow: the next is red. 2, 4, 6: add 2 each time, so 8 comes next. A symmetric design is the same on both sides.",
     source='', tod='sunset', rain=False, seed=29, tts='eleven',
     quotes=[("Class 4 Maths · Maths Mela", "Chapter 3: Pattern Around Us"),

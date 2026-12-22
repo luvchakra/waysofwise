@@ -9,7 +9,7 @@ from eng import shabd
 
 EP = Episode(
     id='eng06', title='The Tiny, Tired, Terribly Late Train', subtitle='The Ways of English · Episode 6',
-    nugget="A naming word tells us what it is. A describing word helps us see it.",
+    nugget="How big? How slow? How very, very wobbly?",
     nugget_sub="Describing words (adjectives) say what kind, what colour, what size, how many. Many have an opposite: tiny and huge, early and late.",
     source='', tod='morning', rain=False, seed=42,
     # From the script's end card (NCERT checks in its notes): Mridang 2 "Picture Reading" (opposites);
