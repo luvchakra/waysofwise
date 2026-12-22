@@ -18,8 +18,11 @@
   let X = null, box = null;
   const link = () => { const sw = box.querySelector('.ws-at input'); return X.urlFor ? X.urlFor(sw && sw.checked ? X.at : 0) : (X.url || SITE); };
   const isEp = () => !!X.title;
-  const msg = () => isEp() ? epMsg(X) : siteMsg();
-  const full = () => msg() + '\n' + link();
+  /* the message starts as ours and can be edited in the sheet (Kunal 2026-12-22); every way of sending uses the edited text */
+  const msg = () => box.querySelector('.m').value.trim();
+  const withLink = gap => (msg() ? msg() + gap : '') + link();
+  const full = () => withLink('\n');
+  const grow = () => { const m = box.querySelector('.m'); m.style.height = 'auto'; m.style.height = m.scrollHeight + 'px'; };
 
   const css = `
 .ws{position:fixed;inset:0;z-index:70;background:rgba(10,5,12,.62);display:flex;align-items:flex-end;justify-content:center}
@@ -29,7 +32,10 @@
 .ws .hd{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .ws .hd b{flex:1;font:800 21px/1.15 'Baloo 2',system-ui,sans-serif}
 .ws .x{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:20px;cursor:pointer}
-.ws .m{margin:0;border-radius:18px;padding:14px 16px;background:#fff;color:#2a1600;font:15.5px/1.5 Inter,system-ui,sans-serif}
+.ws .mw{position:relative}
+.ws .ed{position:absolute;right:8px;top:8px;width:36px;height:36px;border:0;border-radius:50%;background:#f3e6d3;color:#7a4a12;display:grid;place-items:center;cursor:pointer}
+.ws .m:focus{outline:3px solid #f29a2e}
+.ws .m{display:block;width:100%;box-sizing:border-box;border:0;resize:none;overflow:hidden;min-height:64px;margin:0;border-radius:18px;padding:14px 52px 14px 16px;background:#fff;color:#2a1600;font:15.5px/1.5 Inter,system-ui,sans-serif}
 .ws .ln{font-size:13px;color:#cbbbd6;margin:8px 2px 0;word-break:break-all}
 .ws .ws-at{display:flex;align-items:center;gap:8px;margin-top:10px;color:#e8dcef;font-size:14px;cursor:pointer}
 .ws .ch{display:flex;justify-content:center;gap:28px;margin-top:20px}
@@ -44,7 +50,7 @@
     box = document.createElement('section'); box.className = 'ws'; box.hidden = true;
     box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Share');
     box.innerHTML = `<div><div class="hd"><b></b><button type="button" class="x" aria-label="Close">✕</button></div>
-      <p class="m"></p><div class="ln"></div>
+      <div class="mw"><textarea class="m" rows="3" maxlength="1000" aria-label="Your message. You can edit it"></textarea><button type="button" class="ed" aria-label="Edit the message"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4a2.100 2.100 0 013 3L8.500 19z"/><path d="M14.500 6l3 3"/></svg></button></div><div class="ln"></div>
       <label class="ws-at" hidden><input type="checkbox"><span></span></label>
       <div class="ch">
         <a class="wa" target="_blank" rel="noopener"><i style="background:#25d366">✆</i>WhatsApp</a>
@@ -58,16 +64,17 @@
       if (ev.target.closest('.cp')) return copy();
       if (ev.target.closest('.nat')) return native();
     });
+    box.querySelector('.m').addEventListener('input', () => { grow(); links(); });
+    box.querySelector('.ed').addEventListener('click', () => { const m = box.querySelector('.m'); m.focus(); m.setSelectionRange(m.value.length, m.value.length); });
     box.querySelector('.ws-at input').addEventListener('change', links);
     /* while open, keys belong to the sheet (the player's shortcuts stay quiet); Esc closes */
     document.addEventListener('keydown', ev => { if (box.hidden) return; if (ev.key === 'Escape') close(); ev.stopImmediatePropagation(); }, true);
   }
   function links(){
-    const u = link(), m = msg(), e = encodeURIComponent;
-    box.querySelector('.m').textContent = m;
+    const u = link(), e = encodeURIComponent;
     box.querySelector('.ln').textContent = '🔗 ' + u;
-    box.querySelector('.wa').href = 'https://wa.me/?text=' + e(m + '\n' + u);
-    box.querySelector('.em').href = 'mailto:?subject=' + e(isEp() ? X.title + ' · ' + NAME : NAME + ': stories for kids') + '&body=' + e(m + '\n\n' + u);
+    box.querySelector('.wa').href = 'https://wa.me/?text=' + e(full());
+    box.querySelector('.em').href = 'mailto:?subject=' + e(isEp() ? X.title + ' · ' + NAME : NAME + ': stories for kids') + '&body=' + e(withLink('\n\n'));
   }
   async function copy(){
     const s = full();
@@ -87,8 +94,9 @@
     /* phones get their own share sheet; computers without one get Email in its place */
     const hasNative = !!navigator.share;
     box.querySelector('.nat').hidden = !hasNative; box.querySelector('.em').hidden = hasNative;
+    box.querySelector('.m').value = isEp() ? epMsg(X) : siteMsg();
     links();
-    box.hidden = false; box.querySelector('.x').focus();
+    box.hidden = false; grow(); box.querySelector('.x').focus();
   }
   function close(){ if (box) box.hidden = true; if (X && X.onClose) X.onClose(); }
   window.WOTW_SHARE = {open, close, refresh: () => { if (box && !box.hidden) links(); }, message: siteMsg};
