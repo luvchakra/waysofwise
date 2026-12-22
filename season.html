@@ -503,8 +503,22 @@ let ALL = [], EPS = [], SEASON = HERE, io = null, cur = -1, muted = false, unloc
 const toast = t => { document.getElementById('hint').style.opacity = 0; toastEl.textContent = t; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('on'), 3200); };
 
 /* full screen sits at the right end of the bottom bar, as on YouTube, and its icon shows what a tap will do */
-const fsBtn = () => document.fullscreenElement ? `aria-label="Leave full screen">${I.fsx}` : `aria-label="Full screen">${I.fs}`;
-document.addEventListener('fullscreenchange', () => { const on = !!document.fullscreenElement; feed.querySelectorAll('.fsb').forEach(b => { b.innerHTML = on ? I.fsx : I.fs; b.setAttribute('aria-label', on ? 'Leave full screen' : 'Full screen'); }); });
+// Opened as the installed app on a phone, the player fills the screen by itself and never asks the browser for full screen,
+// so Chrome's "Drag from top…" message can't appear. In a browser tab and on computers it is the browser's own full screen.
+const APPFS = (matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) && matchMedia('(pointer: coarse)').matches;
+let appFs = false;
+const isFs = () => appFs || !!document.fullscreenElement;
+const fsBtn = () => isFs() ? `aria-label="Leave full screen">${I.fsx}` : `aria-label="Full screen">${I.fs}`;
+const fsChanged = () => { const on = isFs(); feed.querySelectorAll('.fsb').forEach(b => { b.innerHTML = on ? I.fsx : I.fs; b.setAttribute('aria-label', on ? 'Leave full screen' : 'Full screen'); }); document.dispatchEvent(new CustomEvent('wotw-fs', {detail: on})); };
+document.addEventListener('fullscreenchange', fsChanged);
+function setAppFs(on){
+ if (appFs === on) return; appFs = on;
+ document.querySelector('meta[name=theme-color]').content = on ? '#000000' : '#1a1020';   // the phone's status bar turns black with the video
+ fsChanged();
+}
+// the phone's Back leaves full screen first, and only then the player
+function enterAppFs(){ try { history.scrollRestoration = 'manual'; history.pushState({fs: 1}, '', location.href); history.scrollRestoration = 'manual'; } catch(e){} setAppFs(true); }
+addEventListener('popstate', () => { if (!appFs) return; try { history.replaceState(null, '', CLEAN + '#' + EPS[cur].id); } catch(e){} setAppFs(false); });
 function slideHTML(e, k){
  return `<section class="slide" data-k="${ALL.indexOf(e)}" data-i="${k}" id="${esc(e.id)}"><div class="stage${audioMode ? ' aonly' : ''}">
   <img src="${esc(e.poster)}" alt="" loading="${k < 2 ? 'eager' : 'lazy'}">
@@ -636,7 +650,7 @@ function activate(k, opt = {}){
  if (cur >= 0){ const old = slide(cur); const m = old && old.querySelector('video,audio'); if (m){ if (PROG && m.currentTime > 0 && EPS[cur]) PROG.tick(EPS[cur], m.currentTime, m.duration); m.pause(); dropHls(m); if (m !== floating) m.remove(); } old && old.querySelectorAll('.nudge,.nextin,.qz,.qzf,.qzc,.lgm').forEach(n => n.remove()); netHide(); clearInterval(nextT); old && old.querySelector('.stage').classList.remove('playing'); if (!audioMode) old && old.querySelector('.stage').classList.remove('aonly'); }
  cur = k;
  grid.querySelectorAll('button[data-id]').forEach(b => b.setAttribute('aria-current', b.dataset.id === EPS[k].id ? 'true' : 'false'));
- try { history.replaceState(null, '', CLEAN + '#' + EPS[k].id); } catch(e){}
+ try { history.replaceState(history.state, '', CLEAN + '#' + EPS[k].id); } catch(e){}
  const st = slide(k).querySelector('.stage'), e = EPS[k], useAudio = audioMode || bgAudio;
  let v;
  if (useAudio){ v = AUD; v.removeAttribute('src'); }
@@ -938,6 +952,8 @@ function toggle(){
  if (v.paused) v.play().catch(() => {}); else { userPaused = true; v.pause(); }
 }
 async function bigScreen(){
+ if (appFs){ if (history.state?.fs) history.back(); else setAppFs(false); return; }
+ if (APPFS) return enterAppFs();
  const root = document.documentElement;
  try {
   if (document.fullscreenElement){ await document.exitFullscreen(); return; }
@@ -1008,6 +1024,7 @@ document.addEventListener('keydown', ev => {
  if (document.getElementById('sheet').classList.contains('on')) return;
  if (drawer.classList.contains('on')){ if (ev.key === 'Escape') drawer.classList.remove('on'); return; }
  if (ev.target.closest('input,textarea,select,[contenteditable]')) return;
+ if (ev.key === 'Escape' && appFs){ ev.preventDefault(); bigScreen(); return; }
  if ((ev.key === 'Escape' || ev.key === 'Backspace') && !document.fullscreenElement && !document.body.classList.contains('fs')){ ev.preventDefault(); location.href = document.getElementById('bk').href; return; }
  if (['ArrowDown', 'PageDown', 'j'].includes(ev.key)){ ev.preventDefault(); go(cur + 1); }
  else if (['ArrowUp', 'PageUp', 'k'].includes(ev.key)){ ev.preventDefault(); go(cur - 1); }
@@ -1051,7 +1068,7 @@ Promise.all([fetch(DATA).then(r => r.json()).then(l => window.WOTW && window.WOT
  // pausing brings everything back at once; playing again starts the quiet timer
  let was = playing();
  new MutationObserver(() => { const now = playing(); if (now === was) return; was = now; if (now){ if (B.classList.contains('fs')) arm(); } else { clearTimeout(t); B.classList.remove('calm'); } }).observe(B, {attributes: true, attributeFilter: ['class']});
- document.addEventListener('fullscreenchange', () => { B.classList.toggle('fs', !!document.fullscreenElement); B.classList.remove('calm'); if (document.fullscreenElement){ document.activeElement?.blur?.(); arm(); } else clearTimeout(t); });
+ document.addEventListener('wotw-fs', ({detail: on}) => { B.classList.toggle('fs', on); B.classList.remove('calm'); if (on){ document.activeElement?.blur?.(); arm(); } else clearTimeout(t); });
  // while hidden, the first tap only brings the controls back
  document.addEventListener('click', ev => { if (B.classList.contains('calm') && !ev.target.closest('.tap')){ ev.stopPropagation(); ev.preventDefault(); } wake(); }, true);
  document.addEventListener('pointermove', ev => { if (ev.pointerType === 'mouse') wake(); }, {passive: true});
