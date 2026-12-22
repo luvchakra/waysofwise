@@ -203,3 +203,8 @@ EP.shot('end', lines=['w9'], pre=0.6, post=3.5, **NP, tod='sunset', music='wise'
         actors=[Actor('whisker', 'sit', at=(330, 1740), look=EYES, eye=0.8, smile=0.8),
                 Actor('tiger', 'sit', at=(530, 1760), look=EYES, eye=0.9, smile=0.8),
                 Actor('megh', 'sit', at=(690, 1750), look=EYES, eye=0.9, smile=0.6)])
+
+# the 2:59 download copy: one loud day instead of three; the bowl, the waiting and the name stay
+rules.reel_cut(EP, shots=('cold2', 'cold3', 'ideas', 'day1', 'day2', 'heavy', 'boom', 'giggle', 'did_i', 'right_here', 'dough',
+                          'nobody_ever', 'beautiful'),
+               lines=('n4',), hold={'like_the_bowl': 2.5, 'end': 2.0})
