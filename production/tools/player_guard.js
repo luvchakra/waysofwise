@@ -22,11 +22,13 @@ for (const f of ['episodes.json', 'vedas.json', 'science.json', 'eng.json', 'sci
 const fonts = 'file://' + path.join(ROOT, 'fonts', 'fonts.css');
 const page = `<!doctype html><html><head><meta name=viewport content="width=device-width"><link rel="stylesheet" href="${fonts}"><style>${css}</style></head><body>
 <header class="top"><div><a class="act bk"></a><div class="ttl"><h1>The Ways of Superstitions</h1><nav class="seas"><button>Season 1</button><button>Season 2</button><button>Season 3</button></nav></div><button class="act"></button></div></header>
-<div class="slide"><div class="stage"><div class="meta"><small></small><button class="lgchip">Watch in Hindi</button><h2></h2><p></p></div>
-<div class="rail">${'<button class="act"></button>'.repeat(5)}</div><div class="ctl"><button class="ppb"></button><button class="fsb"></button></div></div></div></body></html>`;
+<main class="feed"><div class="slide"><div class="stage"><div class="meta"><small></small><button class="lgchip">Watch in Hindi</button><h2></h2><p></p></div>
+<div class="rail">${'<button class="act"></button>'.repeat(5)}</div><div class="ctl"><button class="ppb"></button><button class="fsb"></button></div></div></div></main><nav class="sug"><div class="row"></div></nav></body></html>`;
 const file = path.join(os.tmpdir(), 'player_guard.html'); fs.writeFileSync(file, page);
 const SCREENS = [['Pixel 7', devices['Pixel 7']], ['iPhone 14 Pro Max', devices['iPhone 14 Pro Max']], ['iPhone 13 mini', devices['iPhone 13 Mini']],
   ['Galaxy S9+', devices['Galaxy S9+']], ['Galaxy S8 (360x740)', devices['Galaxy S8']], ['iPad Mini', devices['iPad Mini']],
+  // Kunal's phone, installed app (2026-12-22): 100dvh is ~28px taller than the page, so the bottom bar slid under the suggestions
+  ['Android app 388x804, dvh 28px too tall', {viewport: {width: 388, height: 804}, dvh: 28}],
   ['Laptop 1280x720', {viewport: {width: 1280, height: 720}}], ['Desktop 1920x1080', {viewport: {width: 1920, height: 1080}}]];
 (async () => {
   const b = await chromium.launch(); let bad = 0;
@@ -34,8 +36,9 @@ const SCREENS = [['Pixel 7', devices['Pixel 7']], ['iPhone 14 Pro Max', devices[
   for (const [scr, opt] of SCREENS) for (const fs of [false, true]) {
     const name = scr + (fs ? ', full screen' : '');
     if (!opt) { console.log(`skip ${name}: not in this Playwright`); continue; }
-    const c = await b.newContext(opt), p = await c.newPage();
-    await p.goto('file://' + file); await p.evaluate(on => document.body.classList.toggle('fs', on), fs); await p.evaluate(() => document.fonts.ready);
+    const {dvh, ...ctx} = opt, c = await b.newContext(ctx), p = await c.newPage();
+    if (dvh) { await p.setContent(page.replace(css, () => css.replaceAll('100dvh', `calc(100dvh + ${dvh}px)`))); } else await p.goto('file://' + file);
+    await p.evaluate(on => document.body.classList.toggle('fs', on), fs); await p.evaluate(() => document.fonts.ready);
     const r = await p.evaluate(eps => {
       const st = document.querySelector('.stage'), m = st.querySelector('.meta'), rail = st.querySelector('.rail');
       const W = st.clientWidth, H = st.clientHeight, vh = Math.min(H, W * 16 / 9), vw = vh * 9 / 16, top = (H - vh) / 2, left = (W - vw) / 2;
@@ -47,11 +50,12 @@ const SCREENS = [['Pixel 7', devices['Pixel 7']], ['iPhone 14 Pro Max', devices[
       }
       // the top bar's buttons, series name and season chips (not its fade) must end above the captions' top
       const hb = Math.max(...[...document.querySelectorAll('header.top .act, header.top h1, header.top .seas')].map(n => n.getBoundingClientRect().bottom));
-      return {meta: worst, rail: (rail.offsetLeft - left) / vw, head: (hb - st.getBoundingClientRect().top - top) / vh};
+      const sg = document.querySelector('.sug').getBoundingClientRect(), under = sg.width && sg.left <= 0 ? sg.top : innerHeight, ctl = st.querySelector('.ctl').getBoundingClientRect().bottom;
+      return {over: Math.round(ctl - under), meta: worst, rail: (rail.offsetLeft - left) / vw, head: (hb - st.getBoundingClientRect().top - top) / vh};
     }, eps);
-    const ok = r.meta[0] >= CAP_Y1 - 0.002 && r.rail >= CAP_X1 - 0.002 && r.head <= CAP_Y0 + 0.002;
+    const ok = r.meta[0] >= CAP_Y1 - 0.002 && r.rail >= CAP_X1 - 0.002 && r.head <= CAP_Y0 + 0.002 && r.over <= 0;   // over: px of the bottom bar hidden under the suggestions or off the screen
     const pc = v => (v * 100).toFixed(1) + '%';
-    console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}: top bar to ${pc(r.head)} (captions from ${pc(CAP_Y0)}); title block from ${pc(r.meta[0])} (${r.meta[1]}; captions end ${pc(CAP_Y1)}); rail from ${pc(r.rail)} (captions end ${pc(CAP_X1)})`);
+    console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}: top bar to ${pc(r.head)} (captions from ${pc(CAP_Y0)}); title block from ${pc(r.meta[0])} (${r.meta[1]}; captions end ${pc(CAP_Y1)}); rail from ${pc(r.rail)} (captions end ${pc(CAP_X1)})${r.over > 0 ? `; bottom bar cut off by ${r.over}px` : ''}`);
     bad += !ok; await c.close();
   }
   await b.close(); console.log(`${eps.length} episodes checked`); process.exit(bad ? 1 : 0);
