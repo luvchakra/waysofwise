@@ -282,9 +282,10 @@ header.top .bk{transition:opacity .3s,visibility .3s}
 .sug .th em{position:absolute;right:3px;bottom:5px;padding:1px 4px;border-radius:4px;background:rgba(0,0,0,.72);font:600 10.5px/1.3 Inter,system-ui,sans-serif;font-style:normal}
 .sug .th em.seen,.sug .th em.new{right:auto;left:3px;bottom:auto;top:3px;background:rgba(47,107,69,.95)}.sug .th em.new{background:#e50914}
 .sug .pbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.25)}.sug .pbar i{display:block;height:100%;background:#e0566b}
-.sug .tx{flex:1;overflow:hidden}
+.sug .tx{flex:1;overflow:hidden;height:100%;display:flex;flex-direction:column;justify-content:center}.sug .tx>*{flex:none}
 .sug small{display:block;color:var(--acc);font:600 11.5px/1.3 Inter,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sug b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font:600 13.5px/1.28 Inter,system-ui,sans-serif;margin-top:2px}
+.sug .tx i{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px;font:400 13px/15px Kalam,cursive;color:#ffe6c0} /* the lesson: sugFit() gives it the lines that are free */
 .sug a[aria-current=true]{display:none} /* it is already playing above */
 .sug a:focus-visible{outline:3px solid #fff;outline-offset:-1px}
 @media(hover:hover){.sug a:hover{background:#3e2d40}}
@@ -634,21 +635,28 @@ const sugRow = document.querySelector('#sug .row');
 const SHELF = [['', 'episodes.json', 'Whisker'], ['vedas', 'vedas.json', 'Vedas'], ['superstitions', 'science.json', 'Superstitions'], ['sci', 'sci.json', 'Science'], ['eng', 'eng.json', 'English'], ['comp', 'comp.json', 'Computers'], ['num', 'num.json', 'Numbers'], ['mon', 'mon.json', 'Money']];
 const seen = e => !!(PROG && PROG.get(e.id)?.c);
 const freshFirst = l => [...l.filter(e => !seen(e)), ...l.filter(seen)];
-const sugCard = (e, href, label) => `<a href="${esc(href)}" data-id="${esc(e.id)}"><span class="th"><img src="/${esc(e.poster.replace(/^\//, ''))}" alt="" loading="lazy">${pbar(e)}<em>${esc(e.len)}</em>${newTag(e)}</span><span class="tx"><small>${esc(label)}</small><b>${esc(tr(e, 'title'))}</b></span></a>`;
+const sugCard = (e, href, label) => `<a href="${esc(href)}" data-id="${esc(e.id)}"><span class="th"><img src="/${esc(e.poster.replace(/^\//, ''))}" alt="" loading="lazy">${pbar(e)}<em>${esc(e.len)}</em>${newTag(e)}</span><span class="tx"><small>${esc(label)}</small><b>${esc(tr(e, 'title'))}</b><i>${esc(tr(e, 'nugget'))}</i></span></a>`;
+// the lesson fills the room left under the title, in whole lines (none on the smallest phones)
+function sugFit(){
+ const fit = [...sugRow.querySelectorAll('.tx')].filter(t => t.clientHeight).map(t => [t.lastChild, Math.floor((t.clientHeight - t.children[0].offsetHeight - t.children[1].offsetHeight - 4) / 15)]);
+ fit.forEach(([i, n]) => { i.style.display = n > 0 ? '' : 'none'; i.style.webkitLineClamp = Math.max(1, n); });
+}
+document.fonts?.ready.then(sugFit);
 function sugBuild(){
  const other = seasons().filter(x => x !== HERE), order = [...other.filter(x => x > HERE), ...other.filter(x => x < HERE)];
  sugRow.innerHTML = EPS.map(e => sugCard(e, CLEAN + '#' + e.id, '')).join('')
   + order.map(x => freshFirst(ALL.filter(e => seasonOf(e) === x)).slice(0, 3).map(e => sugCard(e, PAGES[x] + '#' + e.id, `Season ${x} · Episode ${epIn(e)}`)).join('')).join('');
  // two episodes of every other series, one of each at a time; a list that doesn't load is left out
  Promise.all(SHELF.filter(x => x[1] !== DATA).map(([key, file, name]) => fetch(file).then(r => r.json()).then(l => window.WOTW && window.WOTW.shown ? window.WOTW.shown(l) : l)
-  .then(l => freshFirst(l.filter(e => e && e.video)).slice(0, 2).map(e => sugCard(e, `/season?s=${e.season || 1}${key ? '&series=' + key : ''}#${e.id}`, 'The Way' + (key === 'vedas' ? '' : 's') + ' of ' + name))).catch(() => [])))
-  .then(ls => sugRow.insertAdjacentHTML('beforeend', [0, 1].map(i => ls.map(l => l[i] || '').join('')).join('')));
+  .then(l => freshFirst(l.filter(e => e && e.video)).slice(0, 2).map(e => sugCard(e, `/season?s=${e.season || 1}${key ? '&series=' + key : ''}#${e.id}`, `${name} · Episode ${key ? e.n : e.n - (e.season - 1) * PER}`))).catch(() => [])))
+  .then(ls => { sugRow.insertAdjacentHTML('beforeend', [0, 1].map(i => ls.map(l => l[i] || '').join('')).join('')); sugFit(); });
 }
 function sugMark(k){
  const c = [...sugRow.children]; if (!c[k]) return;
  EPS.forEach((e, i) => { c[i].setAttribute('aria-current', i === k); c[i].querySelector('small').textContent = (i === k - 1 ? 'Previous' : i === k + 1 ? 'Up next' : `Season ${HERE}`) + ` · Episode ${epIn(e)}`; });
  // the next video in full view, with as much of the previous one beside it as fits (in the column: above it)
  const n = c[k + 1] || c[k - 1]; if (!n) return;
+ sugFit();
  const side = getComputedStyle(sugRow).flexDirection === 'column', prev = k && c[k + 1] ? c[k - 1] : n;
  sugRow.scrollTo({left: side ? 0 : n.offsetLeft - (prev === n ? 10 : Math.max(10, Math.min(prev.offsetWidth + 20, sugRow.clientWidth - n.offsetWidth - 34))), top: side ? prev.offsetTop - sugRow.offsetTop : 0});
 }
