@@ -1,1 +1,230 @@
-[]
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[warmly] Have you ever wanted a friend so, so much... and they just wouldn't come out and play? [softly] That happened to Tiger.",
+    "file": "eleven/mp3/narrator_d07ae707594ce0dc.mp3"
+   },
+   {
+    "id": "co4",
+    "text": "[whispers] But behind the old water cooler, two green eyes were watching him. And they were keeping a secret.",
+    "file": "eleven/mp3/narrator_3f614ec8ba844689.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[warmly] There was a new cat in the alley. She was thin and grey, and she slept behind the broken water cooler. Everyone called her राख. It means ash. [softly] Nobody had asked for her real name.",
+    "file": "eleven/mp3/narrator_136441c9c49757a7.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[softly] And on the third day, the grey cat went even further in, where Tiger couldn't see her at all.",
+    "file": "eleven/mp3/narrator_a5800c33e7a2d7ed.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[softly] So the next morning, Tiger brought no biscuit. No jokes. No feather. Just Tiger.",
+    "file": "eleven/mp3/narrator_a12c8057ec8a2d63.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[whispers] And then came the hardest thing in the whole world. Not saying anything else.",
+    "file": "eleven/mp3/narrator_38c19c78d114479d.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[softly] So they waited. The sun walked slowly across the bricks. And then... a grey nose. A grey paw. And a small grey cat, lying down in the sun. Not close. [warmly] But not far.",
+    "file": "eleven/mp3/narrator_c319159c7f25ed33.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[warmly] Very gently, she pushed something towards Tiger. A little piece of fried dough. It was the only thing she had.",
+    "file": "eleven/mp3/narrator_25f0e09f962c865d.mp3"
+   }
+  ],
+  "prompt": "[warmly] Have you ever wanted a friend so, so much... and they just wouldn't come out and play? [softly] That happened to Tiger.\n\n[whispers] But behind the old water cooler, two green eyes were watching him. And they were keeping a secret.\n\n[warmly] There was a new cat in the alley. She was thin and grey, and she slept behind the broken water cooler. Everyone called her राख. It means ash. [softly] Nobody had asked for her real name.\n\n[softly] And on the third day, the grey cat went even further in, where Tiger couldn't see her at all.\n\n[softly] So the next morning, Tiger brought no biscuit. No jokes. No feather. Just Tiger.\n\n[whispers] And then came the hardest thing in the whole world. Not saying anything else.\n\n[softly] So they waited. The sun walked slowly across the bricks. And then... a grey nose. A grey paw. And a small grey cat, lying down in the sun. Not close. [warmly] But not far.\n\n[warmly] Very gently, she pushed something towards Tiger. A little piece of fried dough. It was the only thing she had."
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "co2",
+    "text": "[pleading] Hello? I brought you a biscuit! And a feather! Please come out?",
+    "file": "eleven/mp3/tiger_11a6810ab04d9cd5.mp3"
+   },
+   {
+    "id": "co3",
+    "text": "[sad] She doesn't like me... does she?",
+    "file": "eleven/mp3/tiger_1b9b80aa65445de7.mp3"
+   },
+   {
+    "id": "t1",
+    "text": "[excited] A new friend! Oh, I've got so many ideas. Come on, come and see!",
+    "file": "eleven/mp3/tiger_e614f85b2cd154b9.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[excited] Hi, hi, hi! I'm Tiger! I brought you a biscuit! Do you like biscuits? Everybody likes biscuits!",
+    "file": "eleven/mp3/tiger_69a583d64b07a665.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[excited] You should sit in the sun! No, not there, HERE! And I know eleven jokes, and the best rooftop, and...",
+    "file": "eleven/mp3/tiger_acc86f217a3ec3e6.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[playful] Look, a feather! Catch it! [softly] Don't you... want to?",
+    "file": "eleven/mp3/tiger_e82c35be99d07428.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[sad] Whisker? I don't think I'm very good at friends.",
+    "file": "eleven/mp3/tiger_6d1877bd3543b4d3.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[upset] I gave her everything! Biscuits, jokes, my best feather. And she hid from me. [voice breaking] What's wrong with me?",
+    "file": "eleven/mp3/tiger_39f74458195c748f.mp3"
+   },
+   {
+    "id": "t7",
+    "text": "[giggles] It does go boom.",
+    "file": "eleven/mp3/tiger_a807491e9b4310bb.mp3"
+   },
+   {
+    "id": "t8",
+    "text": "[surprised] Did I? What did you do?",
+    "file": "eleven/mp3/tiger_9567ecb2791cfc24.mp3"
+   },
+   {
+    "id": "t9",
+    "text": "[thoughtful] I remember that bowl. [curious] It was empty.",
+    "file": "eleven/mp3/tiger_fe3ec3761b85ff31.mp3"
+   },
+   {
+    "id": "t10",
+    "text": "[in awe] My bottle cap. My shiny one!",
+    "file": "eleven/mp3/tiger_a031b9d4cead61e0.mp3"
+   },
+   {
+    "id": "t11",
+    "text": "[thoughtful] So you left a space for me. [softly] And I was so full of talking... I didn't leave any space for her.",
+    "file": "eleven/mp3/tiger_44ac9c2192a7317e.mp3"
+   },
+   {
+    "id": "t12",
+    "text": "[softly] Good morning.",
+    "file": "eleven/mp3/tiger_13146dfc330fee36.mp3"
+   },
+   {
+    "id": "t13",
+    "text": "[whispers] My paws are so itchy. I really want to tell her about the rooftop! [softly] Will you wait with me?",
+    "file": "eleven/mp3/tiger_ada98b40fa207dc6.mp3"
+   },
+   {
+    "id": "t14",
+    "text": "[surprised] For me? [softly] Thank you.",
+    "file": "eleven/mp3/tiger_989a1f528ab99c70.mp3"
+   },
+   {
+    "id": "t15",
+    "text": "[gently] I'm sorry I was so loud. I was just so happy you came.",
+    "file": "eleven/mp3/tiger_e9d968f8f8c97964.mp3"
+   },
+   {
+    "id": "t16",
+    "text": "[in awe] मेघ. [warmly] That's the most beautiful name in the whole alley.",
+    "file": "eleven/mp3/tiger_ba67e839479d782e.mp3"
+   },
+   {
+    "id": "t17",
+    "text": "[excited] Whisker! Whisker! She told me her name! And I didn't even ask!",
+    "file": "eleven/mp3/tiger_9d207c87671af0d7.mp3"
+   },
+   {
+    "id": "t18",
+    "text": "[happy] Like I'm the bowl. [giggles] And somebody put a shiny thing in me!",
+    "file": "eleven/mp3/tiger_1621f31e7f365161.mp3"
+   }
+  ],
+  "prompt": "[pleading] Hello? I brought you a biscuit! And a feather! Please come out?\n\n[sad] She doesn't like me... does she?\n\n[excited] A new friend! Oh, I've got so many ideas. Come on, come and see!\n\n[excited] Hi, hi, hi! I'm Tiger! I brought you a biscuit! Do you like biscuits? Everybody likes biscuits!\n\n[excited] You should sit in the sun! No, not there, HERE! And I know eleven jokes, and the best rooftop, and...\n\n[playful] Look, a feather! Catch it! [softly] Don't you... want to?\n\n[sad] Whisker? I don't think I'm very good at friends.\n\n[upset] I gave her everything! Biscuits, jokes, my best feather. And she hid from me. [voice breaking] What's wrong with me?\n\n[giggles] It does go boom.\n\n[surprised] Did I? What did you do?\n\n[thoughtful] I remember that bowl. [curious] It was empty.\n\n[in awe] My bottle cap. My shiny one!\n\n[thoughtful] So you left a space for me. [softly] And I was so full of talking... I didn't leave any space for her.\n\n[softly] Good morning.\n\n[whispers] My paws are so itchy. I really want to tell her about the rooftop! [softly] Will you wait with me?\n\n[surprised] For me? [softly] Thank you.\n\n[gently] I'm sorry I was so loud. I was just so happy you came.\n\n[in awe] मेघ. [warmly] That's the most beautiful name in the whole alley.\n\n[excited] Whisker! Whisker! She told me her name! And I didn't even ask!\n\n[happy] Like I'm the bowl. [giggles] And somebody put a shiny thing in me!"
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[gently] Oh, come and sit down. That sounds like a heavy thing to carry. What happened?",
+    "file": "eleven/mp3/whisker_c757c04f588b0898.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[warmly] Nothing is wrong with you. You've got a very big heart, Tiger. It goes boom, boom, boom. [chuckles] I can hear it from here.",
+    "file": "eleven/mp3/whisker_530ecf9674cc0e02.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[softly] Do you remember when you were new here? You hid too. Behind that blue drum. For five whole days.",
+    "file": "eleven/mp3/whisker_a5b3b01b1ca79f99.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[softly] I wanted to say hello so badly. But you looked so scared. So I put my bowl down, and I lay near it, and I waited. [chuckles] It was really hard!",
+    "file": "eleven/mp3/whisker_ba14fc7f5c640778.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[chuckles] I had no food left. [warmly] But you came out anyway. And you put something in it. Do you remember what?",
+    "file": "eleven/mp3/whisker_d8803da5fe37584f.mp3"
+   },
+   {
+    "id": "w6",
+    "text": "[softly] I've still got it. See?",
+    "file": "eleven/mp3/whisker_8f9d04c33be727e3.mp3"
+   },
+   {
+    "id": "w7",
+    "text": "[warmly] You were just excited. I love that about you. Go and see how she is. I'll be right here.",
+    "file": "eleven/mp3/whisker_551284759c3d6dca.mp3"
+   },
+   {
+    "id": "w8",
+    "text": "[warmly] Oh, I'm so happy for you! How does it feel?",
+    "file": "eleven/mp3/whisker_eca0fd0294d16081.mp3"
+   },
+   {
+    "id": "w9",
+    "text": "[warmly] Is there somebody quiet near you, little one? Maybe just go and sit beside them today. You never know what they might share.",
+    "file": "eleven/mp3/whisker_176523f6d9066a95.mp3"
+   }
+  ],
+  "prompt": "[gently] Oh, come and sit down. That sounds like a heavy thing to carry. What happened?\n\n[warmly] Nothing is wrong with you. You've got a very big heart, Tiger. It goes boom, boom, boom. [chuckles] I can hear it from here.\n\n[softly] Do you remember when you were new here? You hid too. Behind that blue drum. For five whole days.\n\n[softly] I wanted to say hello so badly. But you looked so scared. So I put my bowl down, and I lay near it, and I waited. [chuckles] It was really hard!\n\n[chuckles] I had no food left. [warmly] But you came out anyway. And you put something in it. Do you remember what?\n\n[softly] I've still got it. See?\n\n[warmly] You were just excited. I love that about you. Go and see how she is. I'll be right here.\n\n[warmly] Oh, I'm so happy for you! How does it feel?\n\n[warmly] Is there somebody quiet near you, little one? Maybe just go and sit beside them today. You never know what they might share."
+ },
+ {
+  "role": "megh",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "lines": [
+   {
+    "id": "m1",
+    "text": "[shyly] You were very loud before. [softly] Today I wasn't scared.",
+    "file": "eleven/mp3/megh_34841bcdf8fdfc58.mp3"
+   },
+   {
+    "id": "m2",
+    "text": "[softly] Nobody was ever happy that I came.",
+    "file": "eleven/mp3/megh_28df2ab3d5853e85.mp3"
+   },
+   {
+    "id": "m3",
+    "text": "[shyly] My name isn't राख. [happy] It's मेघ. It means cloud.",
+    "file": "eleven/mp3/megh_02466ed26ce513da.mp3"
+   }
+  ],
+  "prompt": "[shyly] You were very loud before. [softly] Today I wasn't scared.\n\n[softly] Nobody was ever happy that I came.\n\n[shyly] My name isn't राख. [happy] It's मेघ. It means cloud."
+ }
+]
