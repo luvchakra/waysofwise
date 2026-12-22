@@ -8,8 +8,13 @@ Hindi audio for Season 1 (ep01-12) lives at R2 `hi/`.
 - **Science series rules apply to remakes and new episodes** (Kunal, 2026-12-19). Episodes opt in with
   `Episode(..., rules=True)`; every other episode renders exactly as before. See `framework/SERIES-RULES.md`.
 - Cold open → cliffhanger → **puddle-moon intro** (`framework/series/intro.mp4`, 5.5 s) → title.
-- **Keep the existing voices.** No re-voicing and no ElevenLabs for the cast; new narrator lines use the series
-  narrator (`bm_fable`). (2026-12-19: "you don't need to redo the voiceover for whisker episodes")
+- **Remakes use ElevenLabs voices** (Kunal, 2026-12-22, on S1 ep 1 and 2: the voiceover "has a lot of noise and feels
+  like people are speaking from very far"). `Episode(..., rules=True, tts='eleven')`, cast in `framework/eleven/voices.json`,
+  steps in `framework/SERIES-RULES.md`. Episodes that are not being remade keep their voices.
+- **Whisker is Tiger's big brother** (Kunal, 2026-12-22). Both are emotionally intelligent: they hear each other, say how
+  they really feel and talk heart to heart, and both also talk to the children watching. Whisker asks, listens and tells
+  his own story; Tiger finds the answer himself. It is a story, never a message with characters around it.
+- **S1 ep 1 and 2 remakes wait for Kunal's OK** before they are published (2026-12-22: "tell me when I can review it").
 - Kunal's notes on the S4E1 remake (2026-12-19), for every remake: **slower pace on the website version; Tiger
   expresses his feelings and connects with the children, heart to heart; Whisker's suggestions heartfelt, not
   preachy; clean sound, remove unnecessary code or filters.**
