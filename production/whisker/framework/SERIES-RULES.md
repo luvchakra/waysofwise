@@ -10,6 +10,7 @@ Episodes opt in with `Episode(..., rules=True)` (first: ep37, season 4 episode 1
    to the child, a heart-to-heart last line).
 3. **Music.** `series/music/<cue>.mp3` (the Science cues). A cue starts when a shot's `music=` changes, plays once,
    then silence; ducked under speech. Mood names map: intro -> morning, sad -> calm, tension -> twist, finale -> home.
+   The closing cards never run out in silence: if the last cue started under 18 s before, theirs waits for it (score.py).
 4. **Fun stings** as sfx: slide_up, slide_down, wahwah, sparkle, tada, tiptoe.
 5. **Big lists.** `EP.board(shots, title, [(line_id, keyword, text)])`; captions move below the board.
 6. **Voices.** Remakes from 2026-12-22 on use ElevenLabs: `Episode(..., rules=True, tts='eleven')` (Kunal: the old
