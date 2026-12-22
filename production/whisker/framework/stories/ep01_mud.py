@@ -8,8 +8,8 @@ from whisker.engine import *
 
 S = SPOTS
 EP = Episode(
-    id='ep01', title='Waiting for the Mud to Settle',
-    nugget='Muddy water clears when you leave it alone.',
+    id='ep01', title="Grrr! Who Took My Fish?",
+    nugget="Even a muddy puddle needs a little nap.",
     nugget_sub="And it's much nicer to wait with a friend beside you.",
     source='Tao Te Ching, chapter 15', tod='dusk', rain=False, seed=1, rules=True, tts='eleven')
 

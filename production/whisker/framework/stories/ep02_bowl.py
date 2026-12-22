@@ -7,8 +7,8 @@ from whisker.engine import *
 
 S = SPOTS
 EP = Episode(
-    id='ep02', title='The Emptiness of the Bowl',
-    nugget='Make room, and a friend will fill it.',
+    id='ep02', title="Who's Hiding Behind the Cooler?",
+    nugget="Shhh... new friends come out on tiptoe.",
     nugget_sub='Sometimes the kindest thing to bring is a quiet place beside you.',
     source='Tao Te Ching, chapter 11', tod='morning', rain=False, seed=2, rules=True, tts='eleven')
 

@@ -8,8 +8,8 @@ from whisker.art import TIGER, foreleg
 
 S = SPOTS
 EP = Episode(
-    id='ep05', title='Enough Is a Feast',
-    nugget='Open your paw. You already have enough.',
+    id='ep05', title="Help! My Paw Is Stuck!",
+    nugget="Who's holding who? Wiggle and see!",
     nugget_sub='One claw at a time. We will wait for you.',
     source='Tao Te Ching, chapter 46 · the Zen monkey trap', tod='morning', rain=False, seed=5, rules=True, tts='eleven')
 

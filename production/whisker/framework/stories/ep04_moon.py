@@ -8,8 +8,8 @@ from whisker.remake import *
 
 S = SPOTS
 EP = Episode(
-    id='ep04', title='The Finger Is Not the Moon',
-    nugget='Look past the finger, to the moon.',
+    id='ep04', title="What Is Whisker Pointing At?",
+    nugget="Don't look at the paw. Look up, up, up!",
     nugget_sub='There might be another half to what you heard.',
     source='Zen moon teaching and Tao Te Ching, chapter 1', tod='dusk', rain=False, seed=4, rules=True, tts='eleven')
 

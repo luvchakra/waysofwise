@@ -16,8 +16,8 @@ from whisker.sets import PROPS, pigeon
 
 S = SPOTS
 EP = Episode(
-    id='ep06', title='The Journey Begins Beneath Your Paws',
-    nugget='The step is always waiting at your feet.',
+    id='ep06', title="Can Tiger Climb the Giant Water Tank?",
+    nugget="Tiny paws, giant tank. Ready, steady... one step!",
     nugget_sub='You can be scared, and still take a very small one.',
     source='Tao Te Ching, chapter 64', tod='morning', rain=False, seed=6, rules=True, tts='eleven')
 

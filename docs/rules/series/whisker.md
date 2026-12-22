@@ -29,6 +29,13 @@ Hindi audio for Season 1 (ep01-12) lives at R2 `hi/`.
 - Hindi words through `whisker/hindi.py` + the shared lexicon (respellings ear-checked: Megh "Mayg", Chhotu "Chotu",
   Mithu "Mittu").
 
+- **Titles are fun, never preachy** (Kunal, 2026-12-22: "such titles are very preachy ... something that little kids will get
+  excited with ... makes them curious"). A question, a funny moment or a small mystery from the story, about 7 words at
+  most, no moral and no big abstract words. The line under it (`nugget`) is a playful whisper to the child, not a lesson.
+  Write a few options and pick the one a small child would tap. A sad story gets a soft, gentle title. All picks and
+  runners-up: `production/whisker/docs/titles.md`. Title and nugget are also drawn into the video, so `episodes.json` and the
+  story file must say the same words before a render.
+
 ## Render and publish
 - Render: push branch `render/whisker-<name>` → workflow "Whisker series-rules render" renders ids in
   `framework/rules-episodes.txt` and commits `review/<id>.mp4` back.

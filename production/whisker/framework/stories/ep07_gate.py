@@ -8,8 +8,8 @@ from whisker.art import setc, poly, ellipse, fill_stroke, lin_grad, rad_grad, LI
 
 S = SPOTS
 EP = Episode(
-    id='ep07', title='Who Can Say What Is Good?',
-    nugget='Disappointment is a story told too early.',
+    id='ep07', title="The Secret Behind the Locked Gate",
+    nugget="Maybe... maybe... wait till morning!",
     nugget_sub='You can be sad for as long as you need. Maybe is like a little door.',
     source='Tao Te Ching, chapter 58', tod='dusk', rain=False, seed=7, rules=True, tts='eleven')
 

@@ -10,8 +10,8 @@ import whisker.engine as eng
 
 S = SPOTS
 EP = Episode(
-    id='ep12', title='The Usefulness of the Useless',
-    nugget="Don't measure your worth by someone else's ruler.",
+    id='ep12', title="Six Cats in One Old Drum",
+    nugget="Squish in! The wonky old drum has room for you.",
     nugget_sub='Somebody who stays is the best thing there is.',
     source='sage Zhuangzi, and Tao Te Ching 11', tod='dusk', rain=False, seed=12, rules=True, tts='eleven')
 
