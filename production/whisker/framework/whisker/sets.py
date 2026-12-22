@@ -506,6 +506,7 @@ def topdown(ctx, t, mud=1.0, faces=('tiger',), face_y=0, tiger_mouth=0.0, whiske
         ctx.rotate(swirl)
         ctx.translate(-700, -1200)
         ctx.set_source_surface(mud_texture(), 0, 0)
+        ctx.get_source().set_extend(cairo.EXTEND_REFLECT)   # a turned texture still covers the whole puddle
         ctx.paint_with_alpha(min(1, mud))
         ctx.restore()
         rnd = random.Random(8)
