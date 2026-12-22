@@ -23,7 +23,7 @@ const fonts = 'file://' + path.join(ROOT, 'fonts', 'fonts.css');
 const page = `<!doctype html><html><head><meta name=viewport content="width=device-width"><link rel="stylesheet" href="${fonts}"><style>${css}</style></head><body>
 <header class="top"><div><a class="act bk"></a><div class="ttl"><h1>The Ways of Superstitions</h1><nav class="seas"><button>Season 1</button><button>Season 2</button><button>Season 3</button></nav></div><button class="act"></button></div></header>
 <div class="slide"><div class="stage"><div class="meta"><small></small><button class="lgchip">Watch in Hindi</button><h2></h2><p></p></div>
-<div class="rail">${'<button class="act"></button>'.repeat(8)}</div><div class="ctl"><button class="ppb"></button></div></div></div></body></html>`;
+<div class="rail">${'<button class="act"></button>'.repeat(5)}</div><div class="ctl"><button class="ppb"></button><button class="fsb"></button></div></div></div></body></html>`;
 const file = path.join(os.tmpdir(), 'player_guard.html'); fs.writeFileSync(file, page);
 const SCREENS = [['Pixel 7', devices['Pixel 7']], ['iPhone 14 Pro Max', devices['iPhone 14 Pro Max']], ['iPhone 13 mini', devices['iPhone 13 Mini']],
   ['Galaxy S9+', devices['Galaxy S9+']], ['Galaxy S8 (360x740)', devices['Galaxy S8']], ['iPad Mini', devices['iPad Mini']],

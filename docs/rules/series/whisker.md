@@ -36,5 +36,4 @@ Hindi audio for Season 1 (ep01-12) lives at R2 `hi/`.
   review files (a commit without `[skip ci]` on top) → `whisker-rules-publish.yml` (old file kept at `orig/`, `text/`
   and Reel copies made). Update `episodes.json` `len`.
 - A publish run takes about 8 minutes per episode and stops at 60, so push **at most 5 episodes per publish branch** (two
-  branches queue one after the other). Merge the `episodes.json` change (`len`, `storyEnd`, no `langs`) as the publish
-  starts: with the old, shorter `storyEnd` the player would end a longer new video in the middle of its story.
+  branches queue one after the other). Merge the `episodes.json` change (`len`, no `langs`) as the publish starts.

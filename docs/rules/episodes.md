@@ -8,15 +8,12 @@ unless Kunal asks for that episode.
 - **Cold open → good cliffhanger → series intro → story** in every episode of every series (Kunal, 2026-12-19:
   "always give a good cliffhanger before intro drops in"). The cliffhanger is a shot named `cliffhanger` with lines,
   then the 5.5 s series intro (`intro_slot`), then the title.
-- **Whisker only: the story ends on the character's own moment** (e.g. Tiger's "I feel like me again!"). The closing
-  message after it is optional for the viewer: the episode list carries `"storyEnd"` (seconds) and the player stops
-  there unless the viewer turns **Message** on (off by default). Whisker episodes record their story end
-  (`EP.story_end_after = '<line id>'`, the render writes `timing.json`); ep37 first, then every Whisker episode (storyEnd = start of the 'end' shot, after a 3.5 s musical hold; "Whisker ending rollout"). **The Message toggle is for Whisker
-  episodes only** (Kunal 2026-12-19 15:23 UTC: "keep the message toggle feature for whisker episodes only"); other
-  series keep their full ending and get no `storyEnd`. **The story ending is smooth, never abrupt**: after the last
-  story line the music swells for ~4 s on the character (no speech), `storyEnd` is the end of that shot, and the player
-  fades picture and sound over the last 2.5 s (2026-12-19: "it's ending abruptly ... give it a nice and smooth end with
-  music supporting it").
+- **Whisker only: the story ends on the character's own moment** (e.g. Tiger's "I feel like me again!"), then a short
+  closing card. The viewer always sees the whole video: the player's Message button and its early stop were removed
+  (Kunal, 2026-12-22), so the closing must be brief and warm, never a lecture, and `storyEnd` is no longer used.
+  **The story ending is smooth, never abrupt**: after the last story line the music swells for ~4 s on the character
+  (no speech) before the closing card (2026-12-19: "it's ending abruptly ... give it a nice and smooth end with music
+  supporting it").
 - One small lesson per episode, told through the story. Calm little cartoons for ages 2 to 16.
 
 ## 2. Narration and feeling
