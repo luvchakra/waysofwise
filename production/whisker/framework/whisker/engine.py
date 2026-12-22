@@ -412,17 +412,18 @@ def draw_set(ctx, ep, s, tl, tg):
     elif s.set == 'puddle_top':
         faces = kw.pop('faces', ('tiger',))
         paw_hits = kw.pop('paw_hits', ())
-        paw, splash = None, 0.0
-        for h in paw_hits:
+        paw, splash, at = None, 0.0, (560, 930)
+        for n, h in enumerate(paw_hits):      # left, right, left: each splash starts under the paw
+            hx = 560 + (-95 if n % 2 == 0 else 95)
             dt = tl - h
-            if -0.3 < dt < 0.35:
-                y = 900 - max(0, -dt) / 0.3 * 700 if dt < 0 else 900 - dt / 0.35 * 500
-                paw = (560 + (h - 0.75) * 120, y)
+            if -0.3 < dt < 0.5:
+                y = 930 - max(0, -dt) / 0.3 * 900 if dt < 0 else 930 - smooth((dt - 0.12) / 0.36) * 1000
+                paw = (hx, y, None, 0.10 if n % 2 == 0 else -0.10)
             if 0 <= dt < 0.8:
-                splash = dt / 0.8
+                splash, at = dt / 0.8, (hx, 940)
         warm = {'dusk': 0.0, 'sunset': 0.7}.get(tod, 0.0)
         topdown(ctx, tg, faces=faces, tiger_mouth=ep.mouth('tiger', tg), whisker_mouth=ep.mouth('whisker', tg),
-                splash=splash, warm=kw.pop('warm', warm), **kw)
+                splash=splash, splash_at=at, warm=kw.pop('warm', warm), **kw)
         if paw:
             paw_from_top(ctx, *paw)
     elif s.set == 'sky':
