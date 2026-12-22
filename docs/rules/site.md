@@ -62,6 +62,10 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   first), else the sound goes on with the phone's media controls, and coming back returns to the video at the same moment.
   A page can't open the floating window by itself without a tap. Never swap a video that is still playing while hidden:
   Chrome's own full-screen floating window doesn't show up in `document.pictureInPictureElement` (`leaving()`).
+- **Full screen in the installed app** (Kunal 2026-12-22): on a phone, the installed app fills the screen inside the page and never
+  calls `requestFullscreen`, so Chrome's "Drag from top…" message can't appear. Back leaves full screen first. A browser tab
+  keeps the browser's own full screen (and its message). Trade-off: Chrome floats the video on Home by itself only from its
+  own full screen, so in the app the floating window is gear → Floating window.
 - **The share message can be edited** before sending (Kunal 2026-12-22), with a pencil icon; the link stays separate.
 - "Auto next" is on by default: never claim "no autoplay". Never show a badge or certificate the site hasn't earned.
 
