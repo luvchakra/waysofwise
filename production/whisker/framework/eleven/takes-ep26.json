@@ -1,0 +1,210 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[quietly] At the end of the lane sat a big, big dog. He growled at everybody. And he never, ever left his spot.",
+    "file": "eleven/mp3/narrator_6c10ca608b677387.mp3"
+   },
+   {
+    "id": "co3",
+    "text": "[whispers] He wasn't guarding. He was waiting. [softly] But who was he waiting for?",
+    "file": "eleven/mp3/narrator_dfb14cc794895835.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[amused] Every cat in the lane agreed. शेरू was the grumpiest dog in the whole wide world.",
+    "file": "eleven/mp3/narrator_af192f778c460636.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[softly] So that evening, Tiger lay on top of the wall, as flat as a pancake, and he watched.",
+    "file": "eleven/mp3/narrator_de0842437b140ef1.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[quietly] शेरू didn't bark. He just looked up the road.",
+    "file": "eleven/mp3/narrator_88a60da893ae93cd.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[gently] And when a scooter came by, up went his head. And thump, went his tail. Just once.",
+    "file": "eleven/mp3/narrator_a8c8b33eb89cbbe6.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[sad] Then the scooter was gone. And down went his head again.",
+    "file": "eleven/mp3/narrator_fb7996bcd729693e.mp3"
+   },
+   {
+    "id": "n8",
+    "text": "[whispers] The next evening, Tiger walked down the lane. Slowly, slowly. His knees were wobbling.",
+    "file": "eleven/mp3/narrator_8492d21063714a2a.mp3"
+   },
+   {
+    "id": "n9",
+    "text": "[softly] शेरू growled. So Tiger sat down, a little way off. And he looked where शेरू was looking.",
+    "file": "eleven/mp3/narrator_3f41b6d45bf42e4c.mp3"
+   },
+   {
+    "id": "n10",
+    "text": "[warmly] A scooter came. Up went Sheru's head. And up went Tiger's.",
+    "file": "eleven/mp3/narrator_0a03519779546fd4.mp3"
+   },
+   {
+    "id": "n11",
+    "text": "[softly] It rode away. And they both lay down again.",
+    "file": "eleven/mp3/narrator_fbdd620a24c52ff3.mp3"
+   },
+   {
+    "id": "n12",
+    "text": "[gently] He came back the next evening. And the next.",
+    "file": "eleven/mp3/narrator_2d21f9696b4aea8d.mp3"
+   },
+   {
+    "id": "n13",
+    "text": "[in awe] And on the seventh evening, शेरू shuffled over. He was making room.",
+    "file": "eleven/mp3/narrator_c2f1a6495c3fdea0.mp3"
+   },
+   {
+    "id": "n14",
+    "text": "[playfully] Then one day, कालू came bouncing up the lane! [worried] And शेरू began to growl.",
+    "file": "eleven/mp3/narrator_c7ff37cd30a2d584.mp3"
+   },
+   {
+    "id": "n15",
+    "text": "[amazed] All the cats on the wall held their breath. And शेरू... lay back down.",
+    "file": "eleven/mp3/narrator_38ad41d1929652df.mp3"
+   }
+  ],
+  "prompt": "[quietly] At the end of the lane sat a big, big dog. He growled at everybody. And he never, ever left his spot.\n\n[whispers] He wasn't guarding. He was waiting. [softly] But who was he waiting for?\n\n[amused] Every cat in the lane agreed. शेरू was the grumpiest dog in the whole wide world.\n\n[softly] So that evening, Tiger lay on top of the wall, as flat as a pancake, and he watched.\n\n[quietly] शेरू didn't bark. He just looked up the road.\n\n[gently] And when a scooter came by, up went his head. And thump, went his tail. Just once.\n\n[sad] Then the scooter was gone. And down went his head again.\n\n[whispers] The next evening, Tiger walked down the lane. Slowly, slowly. His knees were wobbling.\n\n[softly] शेरू growled. So Tiger sat down, a little way off. And he looked where शेरू was looking.\n\n[warmly] A scooter came. Up went Sheru's head. And up went Tiger's.\n\n[softly] It rode away. And they both lay down again.\n\n[gently] He came back the next evening. And the next.\n\n[in awe] And on the seventh evening, शेरू shuffled over. He was making room.\n\n[playfully] Then one day, कालू came bouncing up the lane! [worried] And शेरू began to growl.\n\n[amazed] All the cats on the wall held their breath. And शेरू... lay back down."
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "co2",
+    "text": "[whispers] Why does he just sit there? Is he guarding something?",
+    "file": "eleven/mp3/tiger_816a55cb9ff048e2.mp3"
+   },
+   {
+    "id": "t1",
+    "text": "[angry] He barked at me, Whisker! I only walked past! My ears are still ringing!",
+    "file": "eleven/mp3/tiger_2a84bba242242263.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[sulkily] I jumped right out of my fur. He's horrible.",
+    "file": "eleven/mp3/tiger_d2dfb0f09c9011cc.mp3"
+   },
+   {
+    "id": "t2b",
+    "text": "[curious] Don't you know?",
+    "file": "eleven/mp3/tiger_d175a3f7bdeeed4b.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[softly] Whisker... he's waiting for somebody.",
+    "file": "eleven/mp3/tiger_88482805b6e52012.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[voice breaking] They left him?",
+    "file": "eleven/mp3/tiger_ae7580d19f62e7e1.mp3"
+   },
+   {
+    "id": "t4b",
+    "text": "[crying] And I called him horrible.",
+    "file": "eleven/mp3/tiger_e1fda764169ae33c.mp3"
+   },
+   {
+    "id": "t4c",
+    "text": "[softly] What made it better?",
+    "file": "eleven/mp3/tiger_eb49c87e05e4c5ff.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[gently] It's all right, शेरू. He's my friend.",
+    "file": "eleven/mp3/tiger_25e530f6fb3a7128.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[thoughtful] I didn't make him. I just sat where he sits. [softly] And then I could feel how much he misses them.",
+    "file": "eleven/mp3/tiger_cd157fa12aac6adb.mp3"
+   },
+   {
+    "id": "t7",
+    "text": "[softly] Do you know somebody who's always grumpy? [warmly] Maybe they're waiting for somebody, too.",
+    "file": "eleven/mp3/tiger_19c6ed4cd7868e1f.mp3"
+   }
+  ],
+  "prompt": "[whispers] Why does he just sit there? Is he guarding something?\n\n[angry] He barked at me, Whisker! I only walked past! My ears are still ringing!\n\n[sulkily] I jumped right out of my fur. He's horrible.\n\n[curious] Don't you know?\n\n[softly] Whisker... he's waiting for somebody.\n\n[voice breaking] They left him?\n\n[crying] And I called him horrible.\n\n[softly] What made it better?\n\n[gently] It's all right, शेरू. He's my friend.\n\n[thoughtful] I didn't make him. I just sat where he sits. [softly] And then I could feel how much he misses them.\n\n[softly] Do you know somebody who's always grumpy? [warmly] Maybe they're waiting for somebody, too."
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[gently] Oh, Tiger. That must have made you jump.",
+    "file": "eleven/mp3/whisker_e917de6a59266e12.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[thoughtful] Hmm. I wonder what he sees, from down there.",
+    "file": "eleven/mp3/whisker_ebbf8f8ccc9a93ba.mp3"
+   },
+   {
+    "id": "w2b",
+    "text": "[warmly] No. I've never sat in his spot.",
+    "file": "eleven/mp3/whisker_d472ef993ca89e9d.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[softly] Yes. A family used to live above that shop. They had a little brown puppy.",
+    "file": "eleven/mp3/whisker_eb8001a5d49a7532.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[sad] One day they went away, up that road, on a scooter. And the puppy stayed behind.",
+    "file": "eleven/mp3/whisker_a0b476174fe2342f.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[softly] They did. And he still looks for them. Every single evening.",
+    "file": "eleven/mp3/whisker_d75e9dd9ed7af863.mp3"
+   },
+   {
+    "id": "w6",
+    "text": "[gently] You didn't know. [softly] I was left behind once, too. I hissed at everybody. It was easier than crying.",
+    "file": "eleven/mp3/whisker_5f86ceb65b7f7562.mp3"
+   },
+   {
+    "id": "w6b",
+    "text": "[warmly] Somebody came and sat with me. Not too close. She didn't say anything at all.",
+    "file": "eleven/mp3/whisker_d968e2d486d028c7.mp3"
+   },
+   {
+    "id": "w7",
+    "text": "[softly] You can't always mend a sad heart, little one. But you can sit beside it for a while.",
+    "file": "eleven/mp3/whisker_038b1d8e6b5ad09b.mp3"
+   }
+  ],
+  "prompt": "[gently] Oh, Tiger. That must have made you jump.\n\n[thoughtful] Hmm. I wonder what he sees, from down there.\n\n[warmly] No. I've never sat in his spot.\n\n[softly] Yes. A family used to live above that shop. They had a little brown puppy.\n\n[sad] One day they went away, up that road, on a scooter. And the puppy stayed behind.\n\n[softly] They did. And he still looks for them. Every single evening.\n\n[gently] You didn't know. [softly] I was left behind once, too. I hissed at everybody. It was easier than crying.\n\n[warmly] Somebody came and sat with me. Not too close. She didn't say anything at all.\n\n[softly] You can't always mend a sad heart, little one. But you can sit beside it for a while."
+ },
+ {
+  "role": "kitten",
+  "voice_id": "XvLoeRMiL61xTijlXYxl",
+  "lines": [
+   {
+    "id": "m1",
+    "text": "[curious] How did you make शेरू nice?",
+    "file": "eleven/mp3/kitten_be7a90d9008c6b5c.mp3"
+   }
+  ],
+  "prompt": "[curious] How did you make शेरू nice?"
+ }
+]

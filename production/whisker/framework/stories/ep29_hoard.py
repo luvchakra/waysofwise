@@ -1,4 +1,5 @@
-"""Episode 29: The Sage Does Not Hoard (possessions).
+"""Episode 29: Too Much Treasure! (was: The Sage Does Not Hoard) (possessions). Remade 2026-12-22 like season 2: Tiger keeps
+things because he once had nothing, and gives them up for Mithu. Voices: ElevenLabs (tts='eleven').
 
 Episode-specific pieces live in this file, so the shared framework is untouched:
   * Tiger's kinked tail (from story 15 onward) by wrapping art._tail for the TIGER palette only
@@ -12,6 +13,7 @@ import cairo
 import whisker.art as art
 import whisker.engine as eng
 from whisker.engine import *
+from whisker.remake import *
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -27,39 +29,41 @@ g12 = _load('ep12_useless.py', 'ep12_lib')   # drum_side, rain, flash, purr prop
 g11 = _load('ep11_giving.py', 'ep11_lib')    # cap, pile, sparkle, marble, button, bell, ribbon
 
 EP = Episode(
-    id='ep29', title='The Sage Does Not Hoard',
-    nugget='Own more than you need, and it begins to own you.',
-    nugget_sub='Keep little, hold it loosely, and leave room: for your friends, and for the moon.',
-    source='Tao Te Ching 81, and the Zen poet Masahide', tod='morning', rain=False, seed=29)
+    id='ep29', title='Too Much Treasure!',
+    nugget='Shove over, treasure. Here comes the moon!',
+    source='Tao Te Ching 81, and the Zen poet Masahide', tod='morning', rain=False, seed=29, rules=True, tts='eleven')
 
 EP.lines([
-    ('n1', 'narrator', "It began with a gold bottle cap. After that, Tiger couldn't stop."),
-    ('n2', 'narrator', "A blue feather. Three corks. A ribbon. A bent spoon. A doll's shoe. A watch that didn't tick."),
-    ('n3', 'narrator', 'Tiger tucked each one inside the old blue drum, until the pile filled it nearly to its mouth.'),
-    ('n4', 'narrator', 'Tiger stopped going to the sunny wall. Stopped chasing sparrows with Mithu.'),
-    ('n4b', 'narrator', "And slept across the drum's mouth, with one eye open."),
-    ('m1', 'megh', 'Come to the tea stall! The boy has dropped a whole samosa!'),
-    ('t1', 'tiger', "Can't. I'm guarding."),
-    ('w1', 'whisker', 'Tell me. Who owns whom?'),
-    ('t2', 'tiger', 'I own them. Obviously.'),
-    ('w2', 'whisker', 'You have not left this drum in four days. The spoon goes wherever it pleases. '
-                      'Of the two of you, it seems the freer.'),
-    ('n5', 'narrator', 'Tiger pretended not to hear.'),
-    ('n6', 'narrator', 'That night the rain came, cold and sideways. Every cat ran for the one dry place they knew.'),
-    ('n7', 'narrator', 'There was no room. It was full of spoon, and shoe, and corks.'),
-    ('n8', 'narrator', 'They stood in the rain, looking in. Megh. Bruno. Kaalu. And Mithu, smallest of all, already shivering.'),
-    ('n9', 'narrator', 'Tiger looked at the pile. Tiger looked at Mithu.'),
-    ('n10', 'narrator', 'Then Tiger began to shove. Out went the corks, the shoe, the watch, the spoon. '
-                        'And the rain carried them off down the lane.'),
-    ('t3', 'tiger', 'Get in. All of you.'),
-    ('n11', 'narrator', 'They squeezed in, wet and warm, a heap of cats.'),
-    ('n12', 'narrator', 'Late in the night, the rain stopped.'),
-    ('n12b', 'narrator', 'And through the open mouth of the drum, exactly where the pile had been, hung the moon.'),
-    ('t4', 'tiger', "I couldn't see that before. My things were in the way."),
-    ('t5', 'tiger', 'But you keep things, Whisker. My presents.'),
-    ('w3', 'whisker', 'A few. They fit beside me when I sleep.'),
-    ('w3b', 'whisker', 'And if the rain took them tomorrow, I would still have the one who gave them.'),
-    ('n13', 'narrator', "Mithu's head was resting on Tiger's bent tail. Tiger decided that was worth more than a spoon."),
+    ('co1', 'narrator', "[playfully] A feather! A spoon! A shoe! Tiger's blue drum was full of treasure. All the way to the top."),
+    ('co2', 'tiger', "[firmly] Nobody touch anything. I'm guarding."),
+    ('co3', 'narrator', '[whispers] But a big storm was coming. [worried] And there was no room left inside. Not even for a friend.'),
+    ('n1', 'narrator', "[warmly] It all began with one shiny bottle cap. [amused] And after that, Tiger couldn't stop."),
+    ('n2', 'narrator', "[playfully] A blue feather! Three corks. A ribbon. A bent spoon. A doll's shoe. A watch that didn't tick."),
+    ('n3', 'narrator', '[amused] In they went, one by one by one, until the old blue drum was full.'),
+    ('n4', 'narrator', '[sad] Tiger stopped playing. He stopped chasing sparrows with Mithu.'),
+    ('n4b', 'narrator', '[whispers] He even slept with one eye open.'),
+    ('m1', 'megh', '[excited] Tiger! Come quick! The boy dropped a whole samosa!'),
+    ('t1', 'tiger', "[sad] I can't. What if somebody takes my things?"),
+    ('w1', 'whisker', '[gently] That looks like a very big job. [softly] Are you tired, little one?'),
+    ('t2', 'tiger', '[tired] So tired. [softly] But I never had anything before, Whisker. Not one single thing.'),
+    ('w2', 'whisker', '[softly] I know. I remember the night you came. All you had was your wet fur.'),
+    ('t2b', 'tiger', "[voice breaking] If I lose my things, I'll be nobody again."),
+    ('w2b', 'whisker', '[warmly] You were never nobody. You were Tiger, with wet fur. [chuckles] I liked you straight away.'),
+    ('n6', 'narrator', '[worried] That night the rain came, cold and sideways. Every cat ran to the one dry place they knew.'),
+    ('n7', 'narrator', '[sad] But there was no room. It was full of spoon, and shoe, and corks.'),
+    ('n8', 'narrator', '[softly] So they stood in the rain. Megh. Bruno. Kaalu. [sad] And Mithu, the smallest of all, shivering.'),
+    ('n9', 'narrator', '[softly] Tiger looked at his treasure. Tiger looked at Mithu.'),
+    ('t2c', 'tiger', '[softly] She looks just like me. [voice breaking] That first night.'),
+    ('n10', 'narrator', '[excited] And then he began to shove! Out went the corks, the shoe, the watch, the spoon! And the rain washed them all down the lane.'),
+    ('t3', 'tiger', '[shouting] Get in! Everybody, get in!'),
+    ('n11', 'narrator', '[warmly] And they all squeezed in, wet and warm, in one big heap of cats.'),
+    ('n12', 'narrator', '[softly] Late that night, the rain stopped.'),
+    ('n12b', 'narrator', '[in awe] And right there, where all the treasure had been, hung the moon.'),
+    ('t4', 'tiger', "[amazed] Oh! I couldn't see it before. [softly] My things were in the way."),
+    ('t5', 'tiger', "[surprised] Whisker? I thought I'd feel all empty. But I feel all full."),
+    ('w3', 'whisker', "[warmly] Me too. [chuckles] Mostly full of Bruno's elbow."),
+    ('t6', 'tiger', "[whispers] Do you have something you love so much, you're scared to lose it? [softly] I do. She's asleep on my tail."),
+    ('w4', 'whisker', '[softly] Keep the things you love, little one. And always keep a bit of room, so somebody can come and sit beside you.'),
 ])
 
 
@@ -867,6 +871,16 @@ W_CURL = lambda **k: Actor('whisker', 'curl', at=W_CB, **{**dict(eye=0.4, head_l
 
 # ---------------------------------------------------------------- shots: how it began
 DAY = dict(**NOPUD, tod='morning')
+COLD = dict(**NOPUD, tod='dusk')
+EP.shot('cold1', lines=['co1'], pre=0.5, post=0.3, music='playful', **COLD, rays=0.3, cam=move((420, 1530, 1.45), (330, 1520, 1.9)), sfx=[(1.0, 'sparkle')],
+        props_back=[side(0.7), pile(0.95, glint=1.0), incast(t_in('curl', dx=40, dy=6, eye=0.0, eye_open_r=0.9, look=(0.7, 0), head_lift=0.3))], props_front=[SIDE_F])
+EP.shot('cold2', lines=['co2'], pre=0.2, post=0.3, **COLD, cam=move((305, 1630, 2.5), (300, 1625, 2.8)),
+        props_back=[side(0.6), pile(0.95), incast(t_in('sit', dx=20, look=EYES, brows=0.8, smile=-0.6, eye=0.95))], props_front=[SIDE_F])
+EP.shot('cliffhanger', lines=['co3'], pre=0.4, post=1.0, music='tension', **NOPUD, tod='night', wet=1.0, rain=True, cam=move((420, 1480, 1.35), (330, 1560, 1.8)),
+        sfx=[(0.2, 'thunder'), (0.0, 'downpour9')], props_back=[side(0.45), pile(0.95, glint=0.4), incast(t_in('sit', dx=20, look=ease_look((0.7, -0.6), (0.2, 0.3), 4, 5.5), brows=-0.7, eye=1))],
+        props_front=[SIDE_F, ('gutter', 0, 0, 1), rain(0.8), flash(0.2)])
+intro_slot(EP, **NOPUD)
+
 EP.shot('title', dur=6.4, cam=move((540, 1080, 1.12), (540, 1230, 1.28)), music='intro', **DAY, rays=0.4,
         props_back=[side(0.6), CB], props_front=[SIDE_F],
         actors=[W_CURL(eye=0.3), Actor('tiger', 'sit', at=T_OUT, look=(0.3, -0.2), smile=0.4, tail=1)])
@@ -922,7 +936,7 @@ EP.shot('fill', lines=['n3'], pre=0.15, post=0.5, **DAY, rays=0.4, cam=move((420
 EVE = dict(**NOPUD, tod='sunset')
 MX0, MX1 = 1180, -140
 m_x = lambda tl, d: lerp(MX0, MX1, (tl - 2.6) / 3.2)
-EP.shot('stopped', lines=['n4'], pre=0.4, post=0.4, music='sad', **EVE, rays=0.5,
+EP.shot('stopped', lines=['n4'], pre=0.4, post=0.4, music='calm', **EVE, rays=0.5,
         cam=move((540, 1330, 1.15), (500, 1420, 1.35)), sfx=[(2.7, 'footsteps')],
         props_back=[('sparrow', lambda tl, d: m_x(tl, d) - 150, 1500, 1.1, dict(show=lambda tl, d: tl > 2.3)),
                     side(0.6), pile(0.95), incast(t_in('sit', look=lambda tl, d: (lerp(-0.6, 0.9, seg(tl, 2.6, 3.4)) - 1.5 * seg(tl, 4.6, 5.6) * 0 ,
@@ -954,28 +968,19 @@ EP.shot('guarding', lines=['t1'], pre=0.15, post=0.4, music='sad', **DUSK,
         props_back=[side(0.6), pile(0.95), incast(t_in('curl', dx=40, dy=6, eye=0.8, head_lift=0.6, look=(0.8, -0.3)))],
         props_front=[SIDE_F])
 WCAM = (835, 1700, 2.5)
-EP.shot('who_owns', lines=['w1'], pre=0.4, post=0.5, music='wise', **DUSK, rays=0.3,
+EP.shot('tired', lines=['w1'], pre=0.4, post=0.4, music='calm', **DUSK, rays=0.3,
         cam=move(WCAM, (825, 1700, 2.75)),
         props_back=[side(0.6), pile(0.95), CB], props_front=[SIDE_F],
         actors=[W_CURL(eye=0.55, head_lift=0.8, look=(-0.8, 0.0))])
-EP.shot('i_own', lines=['t2'], pre=0.15, post=0.4, **DUSK, cam=move((305, 1630, 2.7), (300, 1625, 2.9)),
-        props_back=[side(0.6), pile(0.95), incast(t_in('sit', dx=20, look=(0.8, -0.2), brows=0.7, eye=0.9, tilt=0.08,
-                                                       paw_raise=lambda tl, d: 0.5 * seg(tl, 0.5, 0.8) * (1 - seg(tl, 1.6, 2.0))))],
-        props_front=[SIDE_F])
-SPOON_CAM = (240, 1385, 3.1)
-EP.shot('freer', lines=['w2'], pre=0.15, post=0.5, **DUSK, rays=0.3,
-        cam=FnCam(lambda tl, d: tuple(lerp(lerp(WCAM[i], (560, 1560, 1.5)[i], seg(tl, 1.0, 3.6)), SPOON_CAM[i],
-                                           seg(tl, wt('freer', 'w2', 'The spoon', -0.5), wt('freer', 'w2', 'The spoon', 1.2)))
-                                      for i in range(3))),
-        props_back=[side(0.6), pile(0.95, glint=1.0),
-                    incast(t_in('sit', dx=20, look=(0.8, -0.1), brows=0.4, eye=0.9)), CB],
-        props_front=[SIDE_F],
-        actors=[W_CURL(eye=0.5, head_lift=0.8, look=(-0.8, 0.0))])
-EP.shot('not_hear', lines=['n5'], pre=0.15, post=0.6, music='sad', **DUSK, cam=move((305, 1630, 2.6), (310, 1640, 2.8)),
-        props_back=[side(0.6), pile(0.95),
-                    incast(t_in('sit', dx=20, look=lambda tl, d: (lerp(0.8, -0.9, seg(tl, 0.3, 0.9)), lerp(-0.1, -0.5, seg(tl, 0.3, 0.9))),
-                                brows=0.2, eye=ease(0.9, 0.35, 0.4, 1.2), tilt=ease(0, -0.12, 0.3, 0.9), tail=2))],
-        props_front=[SIDE_F])
+IN_DRUM = lambda k0, k1: move((305, 1630, k0), (300, 1625, k1))
+EP.shot('never_had', lines=['t2'], pre=0.2, post=0.4, **DUSK, cam=IN_DRUM(2.6, 2.9),
+        props_back=[side(0.6), pile(0.95), incast(t_in('sit', dx=20, look=ease_look((0.8, -0.1), (0, 0.7), 2, 3.5), brows=-0.8, smile=-1.2, eye=0.85))], props_front=[SIDE_F])
+EP.shot('wet_fur', lines=['w2'], pre=0.3, post=0.4, **DUSK, rays=0.3, cam=move((835, 1700, 2.4), (825, 1700, 2.7)),
+        props_back=[side(0.6), pile(0.95), CB], props_front=[SIDE_F], actors=[W_CURL(eye=0.6, eye_open_r=0.6, head_lift=0.8, look=(-0.8, 0.0))])
+EP.shot('nobody', lines=['t2b'], pre=0.3, post=0.4, music='sad', **DUSK, cam=IN_DRUM(2.7, 3.1),
+        props_back=[side(0.6), pile(0.95), incast(t_in('sit', dx=20, look=(0.1, 0.5), eye=0.9, **SAD))], props_front=[SIDE_F])
+EP.shot('somebody', lines=['w2b'], pre=0.3, post=0.7, music='home', **DUSK, rays=0.3, cam=move((835, 1700, 2.5), (825, 1700, 2.8)),
+        props_back=[side(0.6), pile(0.95), CB], props_front=[SIDE_F], actors=[W_CURL(eye=0.65, eye_open_r=0.65, head_lift=0.8, look=(-0.7, 0.0), smile=1)])
 
 # ---------------------------------------------------------------- shots: the rain
 NIGHT = dict(**NOPUD, tod='night', rain=True, wet=1.0)
@@ -1033,7 +1038,7 @@ def face_cam(char, z, dy=150):
     return (min(max(x, 540 / z + 4), 1080 - 540 / z - 4), y - dy * CAST[char]['size'], z)
 
 
-EP.shot('standing', lines=['n8'], pre=0.15, post=0.5, music='sad', **NIGHT, sfx=[(0.0, 'downpour10')],
+EP.shot('standing', lines=['n8'], pre=0.15, post=0.5, **NIGHT, sfx=[(0.0, 'downpour10')],
         cam=cam_keys([(0.0, (700, 1640, 1.45)), (lambda: wt('standing', 'n8', 'Megh', -0.5), (700, 1640, 1.45)),
                       (lambda: wt('standing', 'n8', 'Megh', 0.2), face_cam('megh', 2.3)),
                       (lambda: wt('standing', 'n8', 'Bruno', -0.3), face_cam('megh', 2.3)),
@@ -1046,7 +1051,7 @@ EP.shot('standing', lines=['n8'], pre=0.15, post=0.5, music='sad', **NIGHT, sfx=
         props_front=[SIDE_F, ('gutter', 0, 0, 1), rain(0.9)], actors=WETS(1.0))
 
 LOOK_T = lambda: wt('looked', 'n9', 'Tiger looked at Mithu', -0.25)
-EP.shot('looked', lines=['n9'], pre=0.2, post=0.5, **NIGHT, sfx=[(0.0, 'downpour8')],
+EP.shot('looked', lines=['n9', 't2c'], pre=0.2, gap=0.5, post=0.6, **NIGHT, sfx=[(0.0, 'downpour8')],
         cam=move((330, 1600, 2.5), (340, 1610, 2.9)),
         props_back=[side(0.45), pile(0.95, glint=0.8),
                     T_GUARD(look=lambda tl, d: (lerp(-0.7, 0.9, seg(tl, LOOK_T(), LOOK_T() + 0.5)), lerp(-0.8, 0.5, seg(tl, LOOK_T(), LOOK_T() + 0.5))),
@@ -1076,7 +1081,7 @@ def flung():
     return out
 
 
-EP.shot('shove', lines=['n10'], pre=0.2, post=0.5, music='reveal', **NIGHT,
+EP.shot('shove', lines=['n10'], pre=0.2, post=0.5, music='triumph', **NIGHT,
         cam=move((480, 1560, 1.45), (560, 1500, 1.25), 1.0, 6.0),
         sfx=[(0.0, 'downpour12'), (1.6, 'thud'), (2.6, 'tap'), (3.0, 'splash'), (3.9, 'tap'), (4.3, 'splash'), (5.0, 'tap'), (5.6, 'splash'),
              (6.4, 'splash'), (7.4, 'whoosh')],
@@ -1089,8 +1094,8 @@ EP.shot('shove', lines=['n10'], pre=0.2, post=0.5, music='reveal', **NIGHT,
         actors=[wet_cat('kaalu', look=(-0.6, 0.5)), wet_cat('megh', look=(-0.3, 0.6)), wet_cat('bruno', look=(-0.5, 0.6), brows=-0.5),
                 wet_cat('mithu', shiver=0.6, look=(0.2, 0.7), brows=-0.7)])
 
-EP.shot('get_in', lines=['t3'], pre=0.5, post=0.5, music='calm', **NIGHT, sfx=[(0.0, 'downpour5')],
-        cam=move((330, 1610, 2.6), (345, 1615, 2.9)),
+EP.shot('get_in', lines=['t3'], pre=0.5, post=0.5, **NIGHT, sfx=[(0.0, 'downpour5')],
+        cam=cuts((0, (330, 1610, 2.3), (345, 1615, 2.5)), by_hand=True),
         props_back=[side(0.6), incast(t_in('sit', dx=-20, look=(0.8, 0.1), eye=1, smile=0.5, brows=-0.3,
                                            head_dx=lambda tl, d: 10 * seg(tl, 1.4, 1.7) * (1 - seg(tl, 1.9, 2.3)), tilt=0.08))],
         props_front=[SIDE_F, rain(0.6)], actors=WETS(0.8))
@@ -1119,7 +1124,7 @@ def squeeze_items():
     return sorted(items, key=lambda it: it['rank'])
 
 
-EP.shot('squeeze', lines=['n11'], pre=0.2, post=0.7, music='calm', **NIGHT, cam=move((520, 1560, 1.4), (360, 1540, 2.05), 1.5, 5.8),
+EP.shot('squeeze', lines=['n11'], pre=0.2, post=0.7, music='home', **NIGHT, cam=move((520, 1560, 1.4), (360, 1540, 2.05), 1.5, 5.8),
         sfx=[(0.3, 'footsteps'), (1.8, 'footsteps'), (0.0, 'downpour8'), (4.6, 'purr4')],
         props_back=[side(ease(0.6, 0.85)), ('cast29', 0, 0, 1, dict(items=squeeze_items(), **TLD))],
         props_front=[SIDE_F, ('gutter', 0, 0, 1), rain(0.8)])
@@ -1150,20 +1155,12 @@ EP.shot('moon', lines=['n12b'], pre=0.15, post=1.0, music='reveal', set=pov, tod
         tiger_lift=lambda tl, d: seg(tl, MOON_T(), MOON_T() + 1.5))
 
 TW = ((SEAT['tiger'][0] + SEAT['whisker'][0]) / 2, 1640)
-EP.shot('in_the_way', lines=['t4'], pre=0.4, post=0.5, music='wise', **LATE, cam=move((305, 1630, 2.9), (310, 1625, 3.2)),
+EP.shot('in_the_way', lines=['t4'], pre=0.4, post=0.5, **LATE, cam=move((305, 1630, 2.9), (310, 1625, 3.2)),
         props_back=[side(0.5), heap(tiger=seat('tiger', eye=1, look=(0.4, -0.9), smile=0.5, brows=-0.4, tilt=0.06)),
                     ('moonlight', 0, 0, 1, dict(a=0.8))],
         props_front=[SIDE_F])
-EP.shot('you_keep', lines=['t5'], pre=0.4, post=0.4, **LATE, cam=move((TW[0], TW[1], 2.6), (TW[0] + 10, TW[1], 2.8)),
-        props_back=[side(0.5), heap(tiger=seat('tiger', eye=1, look=(0.9, 0.0), tilt=0.12, brows=-0.2),
-                                    whisker=seat('whisker', eye=0.45, smile=0.6, look=(-0.8, 0.0))),
-                    ('moonlight', 0, 0, 1, dict(a=0.8))],
-        props_front=[SIDE_F])
-EP.shot('a_few', lines=['w3'], pre=0.4, post=0.4, music='finale', **LATE, glow=0.5,
-        cam=move((850, 1740, 2.3), (880, 1770, 3.0)),
-        props_back=[CB, ('pile', 880, 1812, 1.25, dict(glow=ease(0.3, 1.0), spark=0.8))])
-EP.shot('the_one', lines=['w3b'], pre=0.4, post=0.7, **LATE,
-        cam=move((SEAT['whisker'][0] - 10, 1632, 3.1), (TW[0] + 6, 1640, 2.6), 2.2, 6.0),
+EP.shot('all_full', lines=['t5', 'w3'], pre=0.4, gap=0.4, post=0.7, **LATE,
+        cam=move((TW[0], TW[1], 2.5), (TW[0] + 6, 1640, 2.75)),
         props_back=[side(0.55), heap(tiger=seat('tiger', eye=1, look=(0.9, 0.0), tilt=0.12, smile=ease(0, 1, 3.5, 5.5)),
                                      whisker=seat('whisker', eye=ease(0.5, 0.25, 4, 6.5), smile=0.8, look=(-0.8, 0.0))),
                     ('moonlight', 0, 0, 1, dict(a=0.8))],
@@ -1171,17 +1168,23 @@ EP.shot('the_one', lines=['w3b'], pre=0.4, post=0.7, **LATE,
 
 # Mithu asleep on the bent tail
 TT = (250, 1682)
-EP.shot('bent_tail', lines=['n13'], pre=0.3, post=0.6, **LATE, sfx=[(0.5, 'purr7')],
+EP.shot('bent_tail', lines=['t6'], pre=0.4, post=4.2, music='home', **LATE, sfx=[(0.5, 'purr7')],
         cam=move((350, 1655, 3.4), (345, 1630, 2.5), 3.0, 7.5),
         props_back=[side(0.6),
                     incast(seat('bruno', dx=-10, eye=0.0, smile=0.3), seat('kaalu', eye=0.0), seat('megh', dx=6, dy=-8, eye=0.0, tilt=-0.1),
                            seat('whisker', dx=52, dy=-16, eye=0.0, eye_open_r=0.4, smile=0.8)),
                     ('tailflag', 0, 0, 1, dict(hide=1)),
-                    incast(Actor('tiger', 'sit', at=TT, scale=IN_SC, eye=ease(0.9, 0.45, 5, 8), look=(0.8, 0.8), smile=1, tilt=0.12,
+                    incast(Actor('tiger', 'sit', at=TT, scale=IN_SC, eye=1, look=lambda tl, d: (0, 0) if tl < 5.2 else (0.8, 0.8), smile=1, tilt=0.12,
                                  breathe=0.6)),
                     ('tailflag', 0, 0, 1, dict(hide=0)),
                     ('tailrest', TT[0], TT[1], IN_SC * 0.68),
                     ('moonlight', 0, 0, 1, dict(a=0.8)), ('purr', 395, 1640, 0.4, dict(a=ease(0, 0.8, 0.5, 2)))],
         props_front=[SIDE_F])
 
-EP.shot('end', dur=13.0, set=pov, tod='night', cam=move((540, 330, 1.0), (540, 290, 1.05)), cloud=0.0, tiger_lift=1.0, drops=0.6)
+story_end(EP, 't6')
+EP.shot('end', lines=['w4'], pre=1.0, post=3.5, music='wise', set=pov, tod='night', cam=move((540, 330, 1.0), (540, 290, 1.05)), cloud=0.0, tiger_lift=1.0, drops=0.6)
+soften(EP, 'fill', 'samosa', 'one_eye', 'no_room')
+
+# the 2:59 download copy
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('cold2', 'stopped', 'one_eye', 'tired', 'no_room', 'all_full'), hold={'bent_tail': 2.2, 'end': 1.8})

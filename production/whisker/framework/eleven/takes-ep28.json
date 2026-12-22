@@ -1,0 +1,198 @@
+[
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[excited] And then there was a rat! No, two rats! [proudly] As big as a cow!",
+    "file": "eleven/mp3/tiger_bf4166a1285422ed.mp3"
+   },
+   {
+    "id": "t0",
+    "text": "[excited] Did I ever tell you about the time I...",
+    "file": "eleven/mp3/tiger_e5f8934a0140520e.mp3"
+   },
+   {
+    "id": "t1",
+    "text": "[sad] They all went away, Whisker. Nobody wants to hear it any more.",
+    "file": "eleven/mp3/tiger_ce339f9346104236.mp3"
+   },
+   {
+    "id": "t1b",
+    "text": "[softly] When अम्मा counted her coins, and she didn't cry any more.",
+    "file": "eleven/mp3/tiger_b4c959d6e3a72322.mp3"
+   },
+   {
+    "id": "t1c",
+    "text": "[voice breaking] But if I stop telling it... they'll forget I was good.",
+    "file": "eleven/mp3/tiger_6b4a6127dbc0605d.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[whispers] Whisker! Do you do this every night?",
+    "file": "eleven/mp3/tiger_65d9e5bb3cc8504f.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[amazed] But nobody knows! Doesn't that make you sad?",
+    "file": "eleven/mp3/tiger_39cf18d22fbd23cb.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[giggles] Shh! Don't tell him it was me. [whispers] I feel all warm and tickly inside.",
+    "file": "eleven/mp3/tiger_d0bd2f55437e1d20.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[whispers] Do you have a secret good thing, too? [giggles] You can keep it. It stays warm.",
+    "file": "eleven/mp3/tiger_2b97a9ff82938a24.mp3"
+   }
+  ],
+  "prompt": "[excited] And then there was a rat! No, two rats! [proudly] As big as a cow!\n\n[excited] Did I ever tell you about the time I...\n\n[sad] They all went away, Whisker. Nobody wants to hear it any more.\n\n[softly] When अम्मा counted her coins, and she didn't cry any more.\n\n[voice breaking] But if I stop telling it... they'll forget I was good.\n\n[whispers] Whisker! Do you do this every night?\n\n[amazed] But nobody knows! Doesn't that make you sad?\n\n[giggles] Shh! Don't tell him it was me. [whispers] I feel all warm and tickly inside.\n\n[whispers] Do you have a secret good thing, too? [giggles] You can keep it. It stays warm."
+ },
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co2",
+    "text": "[amused] Hmm. Is that really what happened?",
+    "file": "eleven/mp3/narrator_90c4ecc431b424e2.mp3"
+   },
+   {
+    "id": "co3",
+    "text": "[whispers] Tiger had done one very good thing. But his story about it... was growing. And growing.",
+    "file": "eleven/mp3/narrator_ea9dc6ec4f54de11.mp3"
+   },
+   {
+    "id": "n1a",
+    "text": "[warmly] Here is what really happened.",
+    "file": "eleven/mp3/narrator_933437a02b1529ef.mp3"
+   },
+   {
+    "id": "n1b",
+    "text": "[warmly] Amma's coin tin fell into the drain. And Tiger fished it out, and carried it all the way back.",
+    "file": "eleven/mp3/narrator_d2a50ae1650919f9.mp3"
+   },
+   {
+    "id": "n1c",
+    "text": "[proudly] Every single coin was still inside.",
+    "file": "eleven/mp3/narrator_fd54d33ff9bbade8.mp3"
+   },
+   {
+    "id": "n2a",
+    "text": "[playfully] Tiger told मेघ all about it.",
+    "file": "eleven/mp3/narrator_fcc2765f0539e5e9.mp3"
+   },
+   {
+    "id": "n2b",
+    "text": "[playfully] Then he told Bruno.",
+    "file": "eleven/mp3/narrator_5505841f85cce9d9.mp3"
+   },
+   {
+    "id": "n2c",
+    "text": "[playfully] Then he told मिठू. Twice.",
+    "file": "eleven/mp3/narrator_4d3d077e5754af6b.mp3"
+   },
+   {
+    "id": "n2d",
+    "text": "[playfully] Then he told the pigeons.",
+    "file": "eleven/mp3/narrator_55b025f67646fe28.mp3"
+   },
+   {
+    "id": "n3a",
+    "text": "[amused] And every time, the story grew. The drain got deeper.",
+    "file": "eleven/mp3/narrator_962e2fdf4341339e.mp3"
+   },
+   {
+    "id": "n3b",
+    "text": "[amused] Along came a rat.",
+    "file": "eleven/mp3/narrator_8ae180893259d543.mp3"
+   },
+   {
+    "id": "n3c",
+    "text": "[amused] And then there were two rats. Enormous ones!",
+    "file": "eleven/mp3/narrator_af4529fde44ed726.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[playfully] And suddenly, everybody had somewhere else to be.",
+    "file": "eleven/mp3/narrator_57d383713249fd4c.mp3"
+   },
+   {
+    "id": "n5a",
+    "text": "[whispers] At midnight, when everybody was asleep, Whisker climbed down, and walked to the old drain.",
+    "file": "eleven/mp3/narrator_abd043db635ad92b.mp3"
+   },
+   {
+    "id": "n6a",
+    "text": "[softly] One by one, he picked up all the leaves, and all the wrappers. With his teeth. It took him a long, long time.",
+    "file": "eleven/mp3/narrator_9bc59e595c7bdc98.mp3"
+   },
+   {
+    "id": "n8a",
+    "text": "[whispers] The next night, somebody small crept out, all alone. And he picked up every single leaf.",
+    "file": "eleven/mp3/narrator_3b76b8bc56657ac1.mp3"
+   },
+   {
+    "id": "n8b",
+    "text": "[whispers] And he told nobody.",
+    "file": "eleven/mp3/narrator_af141d05913e916f.mp3"
+   },
+   {
+    "id": "n9a",
+    "text": "[playfully] At midnight, Whisker came to clean the drain. [surprised] But it was clean already!",
+    "file": "eleven/mp3/narrator_74407162a908a081.mp3"
+   },
+   {
+    "id": "n9b",
+    "text": "[warmly] He looked this way. He looked that way. And he went back to bed, smiling.",
+    "file": "eleven/mp3/narrator_6db530910111097b.mp3"
+   }
+  ],
+  "prompt": "[amused] Hmm. Is that really what happened?\n\n[whispers] Tiger had done one very good thing. But his story about it... was growing. And growing.\n\n[warmly] Here is what really happened.\n\n[warmly] Amma's coin tin fell into the drain. And Tiger fished it out, and carried it all the way back.\n\n[proudly] Every single coin was still inside.\n\n[playfully] Tiger told मेघ all about it.\n\n[playfully] Then he told Bruno.\n\n[playfully] Then he told मिठू. Twice.\n\n[playfully] Then he told the pigeons.\n\n[amused] And every time, the story grew. The drain got deeper.\n\n[amused] Along came a rat.\n\n[amused] And then there were two rats. Enormous ones!\n\n[playfully] And suddenly, everybody had somewhere else to be.\n\n[whispers] At midnight, when everybody was asleep, Whisker climbed down, and walked to the old drain.\n\n[softly] One by one, he picked up all the leaves, and all the wrappers. With his teeth. It took him a long, long time.\n\n[whispers] The next night, somebody small crept out, all alone. And he picked up every single leaf.\n\n[whispers] And he told nobody.\n\n[playfully] At midnight, Whisker came to clean the drain. [surprised] But it was clean already!\n\n[warmly] He looked this way. He looked that way. And he went back to bed, smiling."
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[gently] I'll listen. [softly] What was the best bit? The real one?",
+    "file": "eleven/mp3/whisker_f398ef35a5f8971e.mp3"
+   },
+   {
+    "id": "w1b",
+    "text": "[warmly] Oh, I like that bit. There are no rats in it at all.",
+    "file": "eleven/mp3/whisker_1cabfa8383846787.mp3"
+   },
+   {
+    "id": "w1c",
+    "text": "[softly] Oh, little one. Come here. [whispers] Can you stay awake tonight?",
+    "file": "eleven/mp3/whisker_d5c00311ce7ab157.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[shyly] Ever since the big flood. So that everybody can sleep dry.",
+    "file": "eleven/mp3/whisker_56a3a483b544a2b9.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[thoughtful] It did, at first. I wanted somebody to say, well done, Whisker.",
+    "file": "eleven/mp3/whisker_471b30f769956795.mp3"
+   },
+   {
+    "id": "w4a",
+    "text": "[softly] And then one night it rained and rained. I sat up here, and I listened to all of you snoring. [warmly] Nice and dry. And I felt so happy, I forgot to be sad.",
+    "file": "eleven/mp3/whisker_a7ba527c8f6333b6.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[softly] You were good when they clapped, little one. And you're just as good when it's quiet.",
+    "file": "eleven/mp3/whisker_d30864b5a61e902d.mp3"
+   }
+  ],
+  "prompt": "[gently] I'll listen. [softly] What was the best bit? The real one?\n\n[warmly] Oh, I like that bit. There are no rats in it at all.\n\n[softly] Oh, little one. Come here. [whispers] Can you stay awake tonight?\n\n[shyly] Ever since the big flood. So that everybody can sleep dry.\n\n[thoughtful] It did, at first. I wanted somebody to say, well done, Whisker.\n\n[softly] And then one night it rained and rained. I sat up here, and I listened to all of you snoring. [warmly] Nice and dry. And I felt so happy, I forgot to be sad.\n\n[softly] You were good when they clapped, little one. And you're just as good when it's quiet."
+ }
+]

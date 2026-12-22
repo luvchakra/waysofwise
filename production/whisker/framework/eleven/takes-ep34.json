@@ -1,0 +1,201 @@
+[
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[worried] I've lost my happy. It was here yesterday.",
+    "file": "eleven/mp3/tiger_47110ae8c7babee1.mp3"
+   },
+   {
+    "id": "t1",
+    "text": "[sad] Whisker, nobody has any. They're all waiting for it. [small voice] And I can't find mine.",
+    "file": "eleven/mp3/tiger_c85d2bf322dac748.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[softly] A bit grey. And I don't even know why.",
+    "file": "eleven/mp3/tiger_c19ce52fff80e625.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[curious] When will you be happy?",
+    "file": "eleven/mp3/tiger_ba5700297da3331c.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[surprised] That's all?",
+    "file": "eleven/mp3/tiger_84fb233bb33e9350.mp3"
+   },
+   {
+    "id": "t8",
+    "text": "[amazed] Oh! There it is!",
+    "file": "eleven/mp3/tiger_6673aac1c7691e9c.mp3"
+   },
+   {
+    "id": "t9",
+    "text": "[laughing] It's only little! I was looking for a big one!",
+    "file": "eleven/mp3/tiger_e4ca8bc30293cf70.mp3"
+   },
+   {
+    "id": "t10",
+    "text": "[happily] Yes! It was on my paw! [softly] Look, मेघ. There's some on yours.",
+    "file": "eleven/mp3/tiger_074e7406007e6987.mp3"
+   },
+   {
+    "id": "t11",
+    "text": "[warmly] Was your day a bit grey, too? [softly] That's all right. Look for one little warm thing. I'll wait.",
+    "file": "eleven/mp3/tiger_0c77b5cb4afa04a7.mp3"
+   }
+  ],
+  "prompt": "[worried] I've lost my happy. It was here yesterday.\n\n[sad] Whisker, nobody has any. They're all waiting for it. [small voice] And I can't find mine.\n\n[softly] A bit grey. And I don't even know why.\n\n[curious] When will you be happy?\n\n[surprised] That's all?\n\n[amazed] Oh! There it is!\n\n[laughing] It's only little! I was looking for a big one!\n\n[happily] Yes! It was on my paw! [softly] Look, मेघ. There's some on yours.\n\n[warmly] Was your day a bit grey, too? [softly] That's all right. Look for one little warm thing. I'll wait."
+ },
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co2",
+    "text": "[playfully] So Tiger went to look for it. Behind the bakery. Up on the wall. Even inside a crate!",
+    "file": "eleven/mp3/narrator_6c6ac4a47ccc14aa.mp3"
+   },
+   {
+    "id": "co3",
+    "text": "[whispers] But it was much closer than that. [mysteriously] And it was creeping towards him, very, very slowly.",
+    "file": "eleven/mp3/narrator_93c4e8147c493d9d.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[warmly] Tiger asked everybody in the lane. When will you be happy?",
+    "file": "eleven/mp3/narrator_a3b5b9ab85fd769f.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[softly] So Tiger took all the answers home to the blue drum. His head was quite heavy.",
+    "file": "eleven/mp3/narrator_711c63a79b9ec875.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[softly] Whisker was lying in one thin stripe of sunshine, washing his paw.",
+    "file": "eleven/mp3/narrator_77bf52a390b8cad1.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[whispers] So Tiger sat. And at first, there was nothing at all.",
+    "file": "eleven/mp3/narrator_a8ba1cfdca94dd2e.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[softly] Then something warm crept over his toes. And somewhere, somebody was making ginger tea.",
+    "file": "eleven/mp3/narrator_e5fca61174bb9dc8.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[whispers] A sparrow was singing. मिठू was asleep in her crate, with one ear going twitch. And Whisker's side went up... and down.",
+    "file": "eleven/mp3/narrator_2992759a21f1aa2d.mp3"
+   },
+   {
+    "id": "n7",
+    "text": "[in awe] And something in Tiger's chest, something that had been all in a knot... came undone.",
+    "file": "eleven/mp3/narrator_3499b1423738638b.mp3"
+   },
+   {
+    "id": "n8",
+    "text": "[warmly] That evening, मेघ came to ask. Did you find it, Tiger?",
+    "file": "eleven/mp3/narrator_498a20c65ae21063.mp3"
+   }
+  ],
+  "prompt": "[playfully] So Tiger went to look for it. Behind the bakery. Up on the wall. Even inside a crate!\n\n[whispers] But it was much closer than that. [mysteriously] And it was creeping towards him, very, very slowly.\n\n[warmly] Tiger asked everybody in the lane. When will you be happy?\n\n[softly] So Tiger took all the answers home to the blue drum. His head was quite heavy.\n\n[softly] Whisker was lying in one thin stripe of sunshine, washing his paw.\n\n[whispers] So Tiger sat. And at first, there was nothing at all.\n\n[softly] Then something warm crept over his toes. And somewhere, somebody was making ginger tea.\n\n[whispers] A sparrow was singing. मिठू was asleep in her crate, with one ear going twitch. And Whisker's side went up... and down.\n\n[in awe] And something in Tiger's chest, something that had been all in a knot... came undone.\n\n[warmly] That evening, मेघ came to ask. Did you find it, Tiger?"
+ },
+ {
+  "role": "bruno",
+  "voice_id": "HL5gV63zyFQqj0CXhajI",
+  "lines": [
+   {
+    "id": "k1",
+    "text": "[eagerly] When I catch the big rat behind the bakery!",
+    "file": "eleven/mp3/bruno_0a9aec86e8e5e155.mp3"
+   },
+   {
+    "id": "b1",
+    "text": "[grumbling] When my leg stops aching.",
+    "file": "eleven/mp3/bruno_59b275e35feef808.mp3"
+   }
+  ],
+  "prompt": "[eagerly] When I catch the big rat behind the bakery!\n\n[grumbling] When my leg stops aching."
+ },
+ {
+  "role": "megh",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "lines": [
+   {
+    "id": "m1",
+    "text": "[shivering] When it's not so cold.",
+    "file": "eleven/mp3/megh_2a3355802d7e1276.mp3"
+   }
+  ],
+  "prompt": "[shivering] When it's not so cold."
+ },
+ {
+  "role": "sultan",
+  "voice_id": "8JCUMl9Ev0c6NwL19LvI",
+  "lines": [
+   {
+    "id": "s1",
+    "text": "[wistfully] When somebody opens the door.",
+    "file": "eleven/mp3/sultan_b331e174996371db.mp3"
+   }
+  ],
+  "prompt": "[wistfully] When somebody opens the door."
+ },
+ {
+  "role": "kitten",
+  "voice_id": "XvLoeRMiL61xTijlXYxl",
+  "lines": [
+   {
+    "id": "mi1",
+    "text": "[excited] When I'm big! Very, very big!",
+    "file": "eleven/mp3/kitten_fa2fbdde7be11a5f.mp3"
+   }
+  ],
+  "prompt": "[excited] When I'm big! Very, very big!"
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[gently] Oh, little one. Has it been a grey sort of day?",
+    "file": "eleven/mp3/whisker_2b41ba42ce2878bb.mp3"
+   },
+   {
+    "id": "w1b",
+    "text": "[softly] That happens to me, too. You don't have to know why. Just sit with me.",
+    "file": "eleven/mp3/whisker_c9750f7cc6702d9f.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[softly] I was. Just now. The sun came and sat on my paw.",
+    "file": "eleven/mp3/whisker_a487774d8ad56c8b.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[warmly] And then you came up the drum, talking. [chuckles] So that makes two.",
+    "file": "eleven/mp3/whisker_bbcecf5d05aa1762.mp3"
+   },
+   {
+    "id": "w9",
+    "text": "[softly] Mm. Hello, happy.",
+    "file": "eleven/mp3/whisker_8527fd12528865bd.mp3"
+   },
+   {
+    "id": "w10",
+    "text": "[softly] Some days, happy is very small, little one. So small, you have to sit still, or you'll miss it.",
+    "file": "eleven/mp3/whisker_cc8f4d29ad94f81f.mp3"
+   }
+  ],
+  "prompt": "[gently] Oh, little one. Has it been a grey sort of day?\n\n[softly] That happens to me, too. You don't have to know why. Just sit with me.\n\n[softly] I was. Just now. The sun came and sat on my paw.\n\n[warmly] And then you came up the drum, talking. [chuckles] So that makes two.\n\n[softly] Mm. Hello, happy.\n\n[softly] Some days, happy is very small, little one. So small, you have to sit still, or you'll miss it."
+ }
+]

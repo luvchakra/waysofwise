@@ -1,4 +1,5 @@
-"""Episode 31: The Five Colours Blind the Eye (perceptions).
+"""Episode 31: The Monster on the Alley Wall (was: The Five Colours Blind the Eye) (perceptions). Remade 2026-12-22 like
+season 2: nobody laughs at Tiger's fright, Whisker had one too, and Tiger helps Mithu with hers. Voices: ElevenLabs.
 Episode-specific pieces live here so shared framework code is untouched:
   - set 'wall': the alley wall seen head-on at night, lit by the street lamp; a snail crawls over the lamp glass and
     its giant shadow slides along the wall (same horn wave for both). `imag` paints what fear adds (eye, teeth, spikes).
@@ -15,43 +16,50 @@ import whisker.engine as _eng
 import whisker.art as _art
 import whisker.score as _score
 from whisker.engine import *
+from whisker.remake import *
 
 S = SPOTS
 EP = Episode(
-    id='ep31', title='The Five Colours Blind the Eye',
-    nugget='The eye sees a shadow. The mind paints the monster.',
-    nugget_sub="When something looms large and terrible, don't stare at the wall. Find what is casting the shadow.",
-    source='Tao Te Ching, chapter 12', tod='night', rain=False, seed=31)
+    id='ep31', title='The Monster on the Alley Wall',
+    nugget='Big shadow, little somebody. Boo!',
+    source='Tao Te Ching, chapter 12', tod='night', rain=False, seed=31, rules=True, tts='eleven')
 
 EP.lines([
-    ('n1', 'narrator', 'Tiger was coming home late, alone, when the monster appeared on the alley wall.'),
-    ('n2', 'narrator', 'It was huge. A humped back as tall as a doorway, and two long horns, waving slowly.'),
-    ('n3', 'narrator', 'Tiger froze. Then it growled, low and far away.'),
-    ('n4', 'narrator', 'Then Tiger saw its eye. One gold eye, glinting in the gutter.'),
-    ('n5', 'narrator', 'Tiger ran.'),
-    ('t1', 'tiger', 'Whisker! A monster! Horns as long as a broom! It growled at me! It has a gold eye!'),
-    ('n6', 'narrator', 'Whisker opened one eye of his own.'),
-    ('w1', 'whisker', 'How big?'),
-    ('t2', 'tiger', 'Big as the wall!'),
-    ('n6b', 'narrator', 'He got up, and stretched.'),
-    ('w2', 'whisker', 'Hm. Then let us go, and be eaten together.'),
-    ('n7', 'narrator', 'He walked down the alley without hurrying. Tiger crept behind his tail.'),
-    ('n8', 'narrator', 'The monster was still there. But Whisker did not look at the wall. He looked up, at the street lamp.'),
-    ('w3', 'whisker', 'There.'),
-    ('n9a', 'narrator', 'On the glass of the lamp, making its slow way across, was a small brown snail.'),
-    ('n9b', 'narrator', 'The light behind it threw its shadow across the whole wall.'),
-    ('t3', 'tiger', 'But it growled.'),
-    ('w4', 'whisker', 'A scooter. Three lanes away.'),
-    ('t4', 'tiger', 'The gold eye...'),
-    ('n10', 'narrator', 'Whisker nudged something in the gutter. A bottle cap rolled over, and winked.'),
-    ('t5', 'tiger', 'It felt so real.'),
-    ('w5', 'whisker', 'It was real. A real shadow. A real snail. A real fright. Only the monster was missing.'),
-    ('w6', 'whisker', 'Your eyes saw a shape, and your fear did the rest. It gave the shape a voice, an eye, and an appetite.'),
-    ('w7', 'whisker', 'When something frightens you, do not stare harder at the wall. Look for the lamp.'),
-    ('n11', 'narrator', "The following week, Mithu came skidding in, shrieking about a white ghost in the tailor's window."),
-    ('n12', 'narrator', 'Tiger stood up and stretched. First the front legs, then the back.'),
-    ('t6', 'tiger', "Come on. Let's go and look for the lamp."),
-    ('n13', 'narrator', 'It was a shirt on a hanger.'),
+    ('co1', 'narrator', '[whispers] It was late. It was dark. And Tiger was all alone.'),
+    ('co2', 'narrator', '[scared] Then, on the wall, something began to grow. Bigger. And bigger. With two... long... horns.'),
+    ('co3', 'tiger', '[whispers] Is it... looking at me?'),
+    ('n1', 'narrator', '[softly] Tiger was trotting home, humming a little tune. [whispers] And then he stopped humming.'),
+    ('n2', 'narrator', '[scared] There was a monster on the wall! With a back as tall as a door, and two long horns, waving at him. Slowly.'),
+    ('n3', 'narrator', '[whispers] Tiger stood as still as a stone. And the monster growled.'),
+    ('n4', 'narrator', '[scared] And down in the gutter, one gold eye went... blink.'),
+    ('n5', 'narrator', '[excited] Tiger ran!'),
+    ('t1', 'tiger', '[panicking] Whisker! Whisker! A monster! It has horns! It growled at me! And it has a gold eye!'),
+    ('n6', 'narrator', '[amused] Whisker opened one eye.'),
+    ('w1', 'whisker', '[sleepily] How big?'),
+    ('t2', 'tiger', '[panicking] As big as the whole wall!'),
+    ('w2', 'whisker', "[gently] Oh, your heart is going so fast. [warmly] Come close. Breathe with me."),
+    ('t2b', 'tiger', "[shaky] You're not going to laugh at me?"),
+    ('w2b', 'whisker', "[softly] Never. When I was small, I hid from a flapping bag for a whole night. [chuckles] I called it Mister Teeth."),
+    ('t2c', 'tiger', "[small voice] Will you come and look? If you hold my tail?"),
+    ('n7', 'narrator', '[softly] So off they went, side by side. Tiger stayed very, very close.'),
+    ('n8', 'narrator', "[whispers] The monster was still there. But Whisker didn't look at the wall. He looked up. Up at the street lamp."),
+    ('w3', 'whisker', '[whispers] There.'),
+    ('n9a', 'narrator', '[delighted] And on the lamp, sliding along the glass, was one tiny brown snail.'),
+    ('n9b', 'narrator', '[laughing] Two tiny horns! And one great big shadow, all the way across the wall!'),
+    ('t3', 'tiger', '[amazed] A snail? [suspicious] But it growled!'),
+    ('w4', 'whisker', '[chuckles] That was a scooter.'),
+    ('t4', 'tiger', '[whispers] And the gold eye?'),
+    ('n10', 'narrator', '[playfully] Tiger stretched out one brave paw. Poke. And a bottle cap rolled over, and winked at him.'),
+    ('t5', 'tiger', "[sheepishly] I feel so silly. I was scared of a snail."),
+    ('w5', 'whisker', "[gently] You weren't silly. You were all by yourself, in the dark. [warmly] And you came back to look. That's brave."),
+    ('t5b', 'tiger', "[softly] It got smaller when you were next to me."),
+    ('w5b', 'whisker', '[softly] Mine too, little one. Mine too.'),
+    ('n11', 'narrator', "[excited] And the very next week, who came skidding round the corner?"),
+    ('i1', 'mithu', "[crying] Tiger! There's a ghost! A big white one! In the tailor's window!"),
+    ('t6', 'tiger', "[gently] Oh, Mithu. Your heart is going so fast. [warmly] Come on. I'll go with you."),
+    ('n13', 'narrator', '[whispers] And there it was. Big, and white, and floating! [laughing] It was a shirt.'),
+    ('t7', 'tiger', "[warmly] Does something scare you in the dark? [softly] Find a paw to hold. And then look for the snail."),
+    ('w7', 'whisker', '[softly] Everybody gets scared, little one. Even big cats. And scary things get smaller, when somebody sits with you.'),
 ])
 
 
@@ -564,13 +572,13 @@ def paw(ctx, x, y, s, t=0.0):
     ctx.line_to(x - 6 * s, y + 6 * s)
     ctx.curve_to(x - 70 * s, y + 6 * s, x - 150 * s, y - 6 * s, x - 260 * s, y - 14 * s)
     ctx.close_path()
-    fill_stroke(ctx, WHISKER['body'], 3 * s, WHISKER['line'])
+    fill_stroke(ctx, TIGER['body'], 3 * s, TIGER['line'])
     ellipse(ctx, x, y - 6 * s, 20 * s, 15 * s)
-    fill_stroke(ctx, WHISKER['white'], 3 * s, WHISKER['line'])
+    fill_stroke(ctx, TIGER['white'], 3 * s, TIGER['line'])
     for k in (-1, 1):
         ctx.move_to(x + 8 * s, y - 6 * s + k * 5 * s)
         ctx.line_to(x + 18 * s, y - 6 * s + k * 5 * s)
-    setc(ctx, WHISKER['line'])
+    setc(ctx, TIGER['line'])
     ctx.set_line_width(1.6 * s)
     ctx.stroke()
 
@@ -657,8 +665,18 @@ T_SEE = (720, 1760)     # where Tiger stops and sees it
 WC = (450, 1786)       # Whisker's place on the cardboard, clear of the front drum
 W_F, T_F = (390, 1800), (650, 1812)   # the two cats in front of the wall
 
+# 0 cold open
+shot('cold1', lines=['co1'], pre=0.5, set='wall', tint=WT, cam=move((620, 1450, 1.4), (640, 1500, 1.6)), music='tension', sn=0.0, sh=0.0, cone=0.0, glint=0.15,
+     sfx=[(0.1, 'crickets:9')], actors=[Actor('tiger', 'walk', at=(1100, 1760), to=T_SEE, move=(0, 3.6), then='sit', scale=0.8, look=(-0.7, -0.5), eye=1, tail_up=0.6)])
+shot('cold2', lines=['co2'], set='wall', tint=WT, cam=move((470, 1130, 1.28), (430, 1090, 1.4)), sn=ease(0.0, 0.08), sh=ease(0, 1, 1.4, 4.6), cone=0.0,
+     glint=0.15, sfx=[(4.6, 'rumble')],
+     actors=[Actor('tiger', 'sit', at=T_SEE, scale=0.8, look=(-0.7, -0.7), mood='alert', eye=1.15, brows=-0.6)])
+shot('cliffhanger', lines=['co3'], pre=0.3, post=1.2, set='wall', tint=WT, cam=move((560, 1640, 1.9), (560, 1635, 2.2)), sn=0.1, cone=0.0, glint=0.2, imag=0.3,
+     actors=[Actor('tiger', 'sit', at=(560, 1800), scale=1.2, look=ease_look((-0.7, -0.6), EYES, 1.0, 1.6), eye=1.2, brows=-1, smile=-0.8, fur_spiky=1, blink=False, head_dx=shaky(2))])
+intro_slot(EP, set='wall', tint=WT, sn=0.1)
+
 # 1 title: the alley at night, Tiger trotting home
-shot('title', cam=move((540, 900, 1.0), (540, 1010, 1.07)), music='intro', sfx=[(0.2, 'crickets:40')], **A,
+shot('title', cam=move((540, 900, 1.0), (540, 1010, 1.07)), dur=5.0, music='intro', sfx=[(0.2, 'crickets:40')], **A,
         actors=[Actor('whisker', 'curl', at=WC),
                 Actor('tiger', 'walk', at=(1180, 1560), to=(640, 1600), then=None, tail_up=0.9)])
 
@@ -706,17 +724,21 @@ shot('oneeye', lines=['n6', 'w1'], cam=move(frame_on(WC, 'whisker', 'curl', 2.3)
 shot('big', lines=['t2'], cam=fixed(*frame_on((710, 1795), 'tiger', 'sit', 2.5)), **A,
         actors=[Actor('tiger', 'sit', at=(710, 1795), fur_spiky=0.8, look=(-0.7, 0.1), mood='alert', eye=1.2, brows=0.6, paw_raise=1.0)])
 
-# 10 Whisker gets up and stretches
-shot('wstretch', lines=['n6b'], cam=fixed(560, 1640, 1.65), **A,
-        props_front=[P('stretch', 450, 1795, depth_scale(1795), char='whisker', face=1,
-                       k=lambda tl, d: min(max((tl - lt('n6b') - 0.3) / (d - lt('n6b') - 0.6), 0), 1))],
-        actors=[Actor('tiger', 'sit', at=(740, 1800), fur_spiky=0.5, look=(-0.8, -0.1), mood='alert', brows=0.4)])
+# 10 breathe with me
+W2, T2 = (460, 1795), (700, 1800)
 
-# 11 "let us go and be eaten together"
-shot('hm', lines=['w2'], cam=move((580, 1640, 1.7), (570, 1630, 1.85)), **A,
-        actors=[Actor('whisker', 'sit', at=(450, 1795), look=(0.7, 0.1), eye=0.7, smile=0.7),
-                Actor('tiger', 'sit', at=(740, 1800), look=(-0.8, -0.1), mood='alert', eye=1.15, brows=0.5,
-                      tilt=after('w2', 3.0, 0.5))])
+
+def pair(wk, tk):
+    return [Actor('whisker', 'sit', at=W2, **wk), Actor('tiger', 'sit', at=T2, **tk)]
+
+
+shot('breathe', lines=['w2', 't2b'], gap=0.6, music='calm', fade=True, cam=move((580, 1650, 1.75), (580, 1650, 1.9)), **A,
+     actors=pair(dict(look=TO_R, eye=0.8, brows=-0.5, smile=0.4),
+                 dict(look=TO_L, eye=ease(1.2, 0.95, 2, 5), brows=-0.9, smile=-0.9, fur_spiky=ease(1, 0.2, 2, 6), head_dx=lambda tl, d: math.sin(tl * 22) * 2 * (1 - smooth((tl - 2) / 3)))))
+shot('teeth', lines=['w2b'], post=0.5, cam=move((580, 1650, 1.85), (570, 1650, 2.0)), **A,
+     actors=pair(dict(look=ease_look((0, 0.5), TO_R, 2, 3.5), eye=0.75, brows=-0.3, smile=ease(0, 1.0, 5, 6.5)), dict(look=TO_L, eye=1, brows=-0.5, smile=ease(-0.6, 0.6, 5.5, 7))))
+shot('hold', lines=['t2c'], post=0.5, cam=close('tiger', T2, 1.8, 2.0, dx=-30), **A,
+     actors=pair(dict(look=TO_R, eye=0.8, smile=0.8), dict(look=TO_L, eye=1, brows=-0.7, smile=-0.2)))
 
 # 12 the unhurried walk
 shot('walk', lines=['n7'], cam=move((480, 1500, 1.25), (600, 1480, 1.3)), **A,
@@ -763,57 +785,49 @@ shot('cap', lines=['t4', 'n10'], set='wall', tint=WT, music='playful', cam=move(
         props_front=[P('paw', lambda tl, d: CAP[0] - 190 + 172 * smooth((tl - lt('n10') - NUDGE + 1.3) / 1.2) - 60 * smooth((tl - lt('n10') - NUDGE - 1.4) / 1.0),
                        CAP[1] + 6, 1.0)])
 
-# 19 "It felt so real."
-shot('real', lines=['t5'], set='wall', tint=WT, music='wise', cam=fixed(T_F[0], T_F[1] - 120, 2.3), sn=0.7, cone=0.6,
-        actors=[Actor('tiger', 'sit', at=T_F, look=(-0.2, 0.8), brows=-0.6, eye=0.75, tilt=0.12, head_dy=8)])
-
-# 20 "It was real..."
-shot('wreal', lines=['w5'], set='wall', tint=WT, cam=move((W_F[0] + 20, W_F[1] - 170, 2.0), (W_F[0] + 20, W_F[1] - 175, 2.2)),
-        sn=ease(0.7, 0.74), cone=0.6,
-        actors=[Actor('whisker', 'sit', at=W_F, look=(0.6, 0.1), eye=0.75, smile=0.6)])
-
-# 21 "...your fear did the rest": the painted-on monster fades off the plain shadow
-shot('fear', lines=['w6'], set='wall', tint=WT, cam=move((400, 1010, 1.5), (430, 1060, 1.38)),
-        sn=ease(0.74, 0.8), cone=0.5, glint=0.3,
-        imag=lambda tl, d: smooth((tl - 0.3) / 1.5) * (1 - smooth((tl - lt('w6') - 4.0) / 3.2)))
-
+# 19 heart to heart by the wall
+shot('silly', lines=['t5'], set='wall', tint=WT, music='calm', cam=move((520, 1650, 1.8), (530, 1650, 1.95)), sn=0.7, cone=0.6,
+     actors=[Actor('whisker', 'sit', at=W_F, look=TO_R, eye=0.75, brows=-0.4), Actor('tiger', 'sit', at=T_F, look=(0.1, 0.8), eye=0.85, **SAD)])
+shot('brave', lines=['w5'], post=0.5, set='wall', tint=WT, cam=move((520, 1650, 1.9), (510, 1650, 2.05)), sn=ease(0.7, 0.74), cone=0.6,
+     actors=[Actor('whisker', 'sit', at=W_F, look=TO_R, eye=0.75, smile=ease(0.2, 1, 4, 6)), Actor('tiger', 'sit', at=T_F, look=ease_look((0.1, 0.8), TO_L, 1.4, 2.4), eye=0.95, brows=-0.5, smile=ease(-1, 0.8, 5, 7))])
 # 22 they watch the snail
 shot('watch', dur=2.6, set='wall', tint=(1.0, 0.96, 0.96),
         cam=FnCam(lambda tl, d: (LP[0] + 30 - 50 * lerp(0.8, 0.83, tl / d) - 6, LP[1] + 22, lerp(7.6, 6.6, smooth(tl / d)))),
         sn=ease(0.8, 0.83), cone=1.0)
 
-# 23 "Look for the lamp."
-shot('lesson', lines=['w7'], set='wall', tint=WT, cam=move((520, 1580, 1.7), (520, 1560, 1.85)), sn=ease(0.83, 0.88), cone=0.6,
-        actors=[Actor('whisker', 'sit', at=W_F, look=(0.7, 0.0), eye=0.75, smile=0.6),
-                Actor('tiger', 'sit', at=T_F, look=lambda tl, d: (-0.7, -0.2) if tl < lt('w7') + 4.6 else (0.5, -0.9),
-                      eye=1.0, smile=after('w7', 4.8, 0.8))])
+# 23 it got smaller
+shot('smaller', lines=['t5b', 'w5b'], gap=0.6, post=0.7, set='wall', tint=WT, music='home', cam=move((520, 1650, 1.85), (520, 1645, 2.0)), sn=ease(0.83, 0.88), cone=0.6,
+     actors=[Actor('whisker', 'sit', at=W_F, look=TO_R, eye=ease(0.75, 0.5, 4, 6), smile=1), Actor('tiger', 'sit', at=T_F, look=TO_L, eye=0.95, brows=-0.3, smile=0.7)])
 
 # 24 the following week: Mithu skids in
-shot('week', lines=['n11'], fade=True, tod='dusk', music='playful', cam=move((620, 1600, 1.4), (650, 1620, 1.5)), **A,
+shot('week', lines=['n11', 'i1'], gap=0.2, fade=True, tod='dusk', music='playful', cam=move((620, 1600, 1.4), (650, 1620, 1.5)), **A,
         sfx=[(0.6, 'footsteps'), (1.7, 'meow')],
         actors=[Actor('whisker', 'curl', at=WC),
                 Actor('tiger', 'sit', at=(690, 1795), look=(0.8, 0.0), smile=0.3),
                 Actor('mithu', 'run', at=(1250, 1720), to=(900, 1800), move=(0.5, 1.8), then='sit', fur_spiky=1,
                       look=(-0.7, -0.2), mood='alert', eye=1.2, brows=0.6, paw_raise=lambda tl, d: 0.5 + 0.5 * math.sin(tl * 6))])
 
-# 25 Tiger stretches, just like Whisker
-shot('tstretch', lines=['n12'], tod='dusk', cam=fixed(680, 1650, 1.7), **A,
-        props_front=[P('stretch', 690, 1795, depth_scale(1795), char='tiger', face=1,
-                       k=lambda tl, d: min(max((tl - lt('n12') - 0.3) / (d - lt('n12') - 0.6), 0), 1))],
-        actors=[Actor('whisker', 'curl', at=WC, eye=0.02, eye_open_r=1.0, look=(0.8, 0), smile=0.6, head_lift=0.4),
-                Actor('mithu', 'sit', at=(910, 1800), fur_spiky=0.6, look=(-0.7, -0.1), mood='alert', eye=1.15)])
-
-# 26 "Let's go and look for the lamp."
-shot('come', lines=['t6'], tod='dusk', cam=move((790, 1650, 1.9), (795, 1650, 2.05)), **A,
-        actors=[Actor('tiger', 'sit', at=(690, 1795), look=(0.8, 0.0), eye=0.8, smile=0.8),
-                Actor('mithu', 'sit', at=(910, 1800), fur_spiky=0.3, look=(-0.7, -0.1), eye=1.1, tilt=-0.12)])
+# 26 Tiger does for Mithu what Whisker did for him
+shot('come', lines=['t6'], tod='dusk', post=0.6, music='calm', cam=move((790, 1650, 1.75), (795, 1650, 1.9)), **A,
+     actors=[Actor('tiger', 'sit', at=(690, 1795), look=TO_R, eye=0.9, brows=-0.4, smile=0.6),
+             Actor('mithu', 'sit', at=(910, 1800), fur_spiky=ease(0.8, 0, 1, 4), look=(-0.7, -0.1), eye=1.1, brows=-0.8, smile=ease(-0.8, 0.3, 3, 5))])
 
 # 27 a shirt on a hanger
-shot('shirt', lines=['n13'], pre=1.0, post=1.2, set='tailor', tint=(0.9, 0.9, 1.0), fade=True,
+shot('shirt', lines=['n13'], pre=0.8, post=1.2, music='playful', set='tailor', tint=(0.9, 0.9, 1.0), fade=True,
         cam=move((540, 1050, 1.12), (540, 960, 1.0)), sfx=[(0.3, 'crickets:8')],
-        props_front=[P('catb', 400, 1830, 0.84, char='tiger', turn=after('n13', 2.2, 0.6)),
+        props_front=[P('catb', 400, 1830, 0.84, char='tiger', turn=after('n13', 5.0, 0.6)),
                      P('catb', 640, 1840, 0.84, char='mithu', turn=-0.5)])
 
-# 28 the lesson card over the lamp and its small traveller
-shot('end', set='wall', tint=WT, music='finale', cam=move((560, 940, 1.0), (600, 900, 1.08)), sn=ease(0.88, 1.0), cone=0.8,
-        glint=0.3, sfx=[(0.5, 'crickets:12')])
+# 28 Tiger, to the children
+shot('paw_to_hold', lines=['t7'], pre=0.6, post=4.2, set='wall', tint=WT, fade=True, music='home', cam=move((560, 1640, 1.85), (560, 1600, 1.6)), sn=ease(0.88, 0.92), cone=0.8,
+     sfx=[(0.3, 'crickets:12')],
+     actors=[Actor('tiger', 'sit', at=(450, 1805), look=EYES, eye=1, brows=-0.2, smile=0.8), Actor('mithu', 'sit', at=(680, 1812), look=lambda tl, d: TO_L if tl < 4 else (0.2, -0.8), eye=1, smile=0.7)])
+story_end(EP, 't7')
+# 29 closing card over the lamp and its small traveller
+shot('end', lines=['w7'], pre=1.0, post=3.5, set='wall', tint=WT, music='wise', cam=move((560, 940, 1.0), (600, 900, 1.08)), sn=ease(0.88, 1.0), cone=0.8,
+     glint=0.3, sfx=[(0.5, 'crickets:12')])
+soften(EP, 'cliffhanger', 'freeze', 'appear', 'tell', 'big', 'walk', 'still', 'growled', 'cap', 'silly', 'smaller', 'come')
+
+# the 2:59 download copy
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('hold', 'watch', 'smaller', 'monster', 'big'), hold={'paw_to_hold': 2.2, 'end': 1.8})

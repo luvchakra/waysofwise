@@ -1,4 +1,6 @@
-"""Episode 25: Deal with the Big While It Is Small (responsibilities).
+"""Episode 25: Uh-Oh! Tiger Is in Charge (was: Deal with the Big While It Is Small) (responsibilities). Remade 2026-12-22 like
+season 2: Tiger tells Whisker how frightened he was, Whisker tells about his own little toothache, and Tiger finds his own
+answer. Voices: ElevenLabs (tts='eleven').
 Everything specific to this episode lives in this file, so shared framework code is untouched:
 Tiger's kinked tail, the tear in the blue tarp (paw-sized to ripped across, then mended), the drain with a loose grate,
 a plank, Whisker's vet basket, Amma's tipped fish basket, a cartoon scuffle cloud, crown, Zzz, lens rain with lightning,
@@ -14,6 +16,8 @@ from whisker.engine import *
 from whisker import voices
 from whisker.art import draw_head, TIGER, WHISKER, setc, poly, ellipse, fill_stroke, lin_grad, mix, LINE
 from whisker.sets import PROPS, TOD
+from whisker.remake import *
+from whisker.remake import tear as cheek
 
 
 def _load(fn):
@@ -28,11 +32,9 @@ E13 = _load('ep13_rules.py')      # amma, fishcart, pomfret
 E17 = _load('ep17_storm.py')      # stall17, tarp17, card17, clutter17, gloom17, rings17, skies 'grey' / 'rainnight'
 
 EP = Episode(
-    id='ep25', title='Deal with the Big While It Is Small',
-    nugget='Big problems are small problems that were told "later."',
-    nugget_sub='Take care of little things while they are little. And when you slip, own it, say "mine," '
-               'and do the next right thing.',
-    source='Tao Te Ching, chapter 63', tod='morning', rain=False, seed=25)
+    id='ep25', title='Uh-Oh! Tiger Is in Charge',
+    nugget='“Later” is a sneaky little monster.',
+    source='Tao Te Ching, chapter 63', tod='morning', rain=False, seed=25, rules=True, tts='eleven')
 
 GINGER = dict(body='#b85a26', shade='#8a3e18', light='#de8a4c', white='#efd6b0',
               eye='#ffe84a', ear='#d39484', stripe='#7a3210', notch=True, eye_size=0.95,
@@ -40,35 +42,46 @@ GINGER = dict(body='#b85a26', shade='#8a3e18', light='#de8a4c', white='#efd6b0',
 E.CAST['ginger'] = dict(pal=GINGER, voice='bruno', size=0.92, sub='#ffc9a0')
 
 LINES = [
-    ('n1', 'narrator', 'Whisker had to go to the animal doctor, for a day. In a basket. Very undignified.'),
-    ('w1', 'whisker', "While I'm gone, you look after the alley."),
-    ('t1', 'tiger', "I'll be in charge!"),
-    ('w2', 'whisker', "You'll be responsible. It's not quite the same."),
-    ('n2a', 'narrator', 'Being in charge was wonderful, for about an hour.'),
-    ('n2b', 'narrator', 'Then Tiger noticed a little tear in the old blue tarp. Only the size of a paw.'),
-    ('t2', 'tiger', "I'll fix that later. It's tiny."),
-    ('n3', 'narrator', 'Then Mithu went to play by the big drain, where the grate was loose.'),
-    ('t3', 'tiger', 'Mithu will be fine.'),
-    ('n4', 'narrator', 'And by the fish cart, Kaalu and a ginger stranger were growling.'),
-    ('t4', 'tiger', "That's their business."),
-    ('n5', 'narrator', 'By evening, three small things had become three big things.'),
-    ('n6', 'narrator', 'The rain came down hard. The tiny tear ripped right across, and water poured in.'),
-    ('n7', 'narrator', 'Mithu slipped through the loose grate, and clung to the edge, terrified.'),
-    ('n8', 'narrator', "By the fish cart, the growl had become a fight. Amma's basket lay in the mud."),
-    ('t5', 'tiger', 'This is my fault. I saw them all, when they were small.'),
-    ('n9', 'narrator', 'Tiger wanted to hide. Instead, Tiger took a breath.'),
-    ('n10', 'narrator', 'First, Mithu. Tiger grabbed the kitten by the scruff, and hauled.'),
-    ('t6', 'tiger', 'Stop! Both of you. Amma feeds all of us. Help me pick up her fish.'),
-    ('n12', 'narrator', 'And, astonishingly, they did.'),
-    ('n13', 'narrator', 'The tarp stayed ripped all night. Everyone was wet. But everyone was safe.'),
-    ('n14', 'narrator', 'Next morning, Whisker came home, smelling of medicine.'),
-    ('t7', 'tiger', "I made a mess. I said later, to everything. I'm sorry."),
-    ('w3', 'whisker', 'And then?'),
-    ('t8', 'tiger', 'Then I fixed what I could. Mithu first.'),
-    ('w4', 'whisker', 'Then you were responsible after all.'),
-    ('w4b', 'whisker', "Responsibility isn't never making mistakes. It's saying, mine, when they're yours. And doing what's needed next."),
-    ('n15', 'narrator', 'That afternoon, Tiger and Megh patched the tarp. They did not wait for later.'),
-    ('w5', 'whisker', 'Deal with the big, while it is still small.'),
+    ('co1', 'narrator', '[playfully] Psst! Have you ever been in charge? Of a whole alley? [whispers] With nobody bigger to help you?'),
+    ('co2', 'tiger', "[proudly] I'm in charge today! [giggles] What could go wrong?"),
+    ('co3', 'narrator', '[whispers] A little rip. A little wobble. A little growl. And one little cat who said... later.'),
+    ('n1', 'narrator', '[warmly] One morning, Whisker had to go to the animal doctor. For a whole day. [amused] In a basket.'),
+    ('w1', 'whisker', "[grumpy] This is very undignified. [gently] Tiger, will you look after everybody while I'm gone?"),
+    ('t1', 'tiger', "[excited] Me? I'll be in charge!"),
+    ('w2', 'whisker', "[warmly] I know you'll do your best."),
+    ('n2a', 'narrator', '[amused] Being in charge was wonderful! For about an hour.'),
+    ('n2b', 'narrator', '[curious] Then Tiger saw a tear in the old blue tarp. A tiny one. No bigger than a paw.'),
+    ('t2', 'tiger', "[cheerfully] Oh, that's teeny. I'll do it later."),
+    ('n3', 'narrator', '[softly] Then little Mithu went to play by the drain. And the grate went wobble, wobble.'),
+    ('t3', 'tiger', "[lazily] She'll be fine. I'll look later."),
+    ('n4', 'narrator', '[whispers] And by the fish cart, Kaalu and a ginger stranger were growling at each other.'),
+    ('t4', 'tiger', "[yawns] I'll sort them out. Right after my nap."),
+    ('n5', 'narrator', "[quietly] But do you know something about little troubles? [whispers] They don't take naps."),
+    ('n6', 'narrator', '[urgently] That night the rain came pouring down. And the teeny tear went rip! All the way across.'),
+    ('m1', 'mithu', "[scared] Tiger! Tiger, help! I can't hold on!"),
+    ('n7', 'narrator', '[worried] The grate had tipped over, and Mithu was hanging on by her paws.'),
+    ('n8', 'narrator', "[worried] And by the cart, the growl was a great big fight now. All of Amma's fish lay in the mud."),
+    ('t5', 'tiger', '[voice breaking] Oh no. I saw them. I saw all of them, when they were little.'),
+    ('t5b', 'tiger', '[crying] I want to hide. [softly] Do you ever want to hide?'),
+    ('n9', 'narrator', '[softly] Tiger shut his eyes. He took one big, wobbly breath.'),
+    ('t5c', 'tiger', '[determined] Mithu first.'),
+    ('n10', 'narrator', '[excited] And Tiger ran! He held on tight, and he pulled, and he pulled... [relieved] and out she came.'),
+    ('t6', 'tiger', "[shouting] Stop! Both of you! [softly] Please. I need help. I can't do this all by myself."),
+    ('n12', 'narrator', '[amazed] And do you know what? They stopped. And they helped.'),
+    ('n13', 'narrator', '[softly] Everybody was wet that night. But everybody was safe.'),
+    ('n14', 'narrator', '[warmly] In the morning, Whisker came home. He smelled of medicine.'),
+    ('t7', 'tiger', "[sad] Don't be nice to me, Whisker. I said later to everything. And then everything got big."),
+    ('w3', 'whisker', '[gently] Oh, little one. Were you frightened?'),
+    ('t8', 'tiger', '[crying] So frightened. Mithu was only holding on with her paws. [voice breaking] And it was because of me.'),
+    ('w4', 'whisker', "[softly] That's a lot to carry, all alone in the rain. [warmly] Shall I tell you a secret?"),
+    ('w4b', 'whisker', '[embarrassed] I had a sore tooth. Just a teeny one. And I said later, too. For three whole weeks.'),
+    ('t9', 'tiger', "[surprised] Is that why you went to the doctor?"),
+    ('w5', 'whisker', "[chuckles] That's why I went in a basket."),
+    ('t10', 'tiger', '[giggles] Whisker!'),
+    ('w6', 'whisker', '[warmly] You were so scared, and you ran to Mithu anyway. [softly] I wish I had seen it. I am so proud of you.'),
+    ('n15', 'narrator', '[warmly] That afternoon, Tiger and Megh patched up the old blue tarp.'),
+    ('t11', 'tiger', "[gasps] Look! There's one more teeny hole. [excited] I'm doing it now! Right now!"),
+    ('w8', 'whisker', '[warmly] Is something small wobbling near you, little one? [softly] Give it a little help today. And if it got big already, come and tell somebody. We can mend it together.'),
 ]
 EP.lines(LINES)
 _TX = {i: (spk, txt) for i, spk, txt in LINES}
@@ -712,6 +725,17 @@ w_drum = lambda **k: Actor('whisker', 'sit', at=(300, LID + 6), scale=0.78, **k)
 T_HEAD = (T_LID[0], T_LID[1] - 205 * TLS * 0.68)          # Tiger's head when sitting on the drum
 
 # ================================================================ shots
+# cold open: king of the alley, then the three little troubles
+SH('cold1', lines=['co1', 'co2'], pre=0.5, gap=0.3, post=0.4, music='playful', rays=0.35, cam=move((330, 1500, 1.6), (305, 1475, 2.2)),
+   front=[('crown25', T_HEAD[0] + 4, T_HEAD[1] - 52, 0.9)],
+   actors=[t_drum(look=ease_look((0.7, 0.1), EYES, 3.2, 4.4), smile=1.1, brows=0.2, tail=0.8, head_dy=-5, tilt=giggle(0.05, 2.4))])
+_c3 = starts(['co3'], 0.4, 0.4)['co3']
+SH('cliffhanger', lines=['co3'], pre=0.4, post=1.0, tod='grey', gloom=0.7, music='tension', dr=dict(wob=lambda tl, d: 0.07 * math.sin(tl * 7)),
+   sfx=[(_c3 + 0.4, 'rip'), (_c3 + 2.2, 'clang'), (_c3 + 4.0, 'growl')],
+   cam=cuts((0, (300, 1330, 2.7), (300, 1330, 3.0)), (_c3 + 1.9, (840, 1760, 2.2), (845, 1770, 2.5)), (_c3 + 3.8, (330, 1500, 2.0), (310, 1480, 2.3)), by_hand=True),
+   front=[('zzz25', 236, 1478, 1.0)], actors=[X('tiger', 'curl', at=(306, LID + 10), scale=0.8, smile=0.6)])
+intro_slot(EP, props=False, puddle_on=False)
+
 # 1 title: a bright morning in the corner
 SH('title', dur=4.0, music='intro', rays=0.3, cam=move((540, 1120, 1.0), (560, 1250, 1.12)),
    actors=[w_drum(look=(0.7, 0.2), eye=0.5, smile=0.4),
@@ -806,7 +830,7 @@ SH('rip', lines=['n6'], **dict(P, post=0.6), **STORM, rain=1.2, flash=(0.35, _rp
 
 # 11 Mithu slips through the grate
 _fall = 1.25
-SH('slip', lines=['n7'], **dict(P, post=0.7), **STORM, rain=1.2, rip=1, pour=1,
+SH('slip', lines=['m1', 'n7'], **dict(P, post=0.7), **STORM, rain=1.2, rip=1, pour=1,
    dr=dict(open=lambda tl, d: seg(tl, _fall - 0.25, _fall + 0.15), wob=lambda tl, d: 0.08 * math.sin(tl * 9) * (1 - seg(tl, 0.9, 1.2))),
    cam=keycam([(0, (790, 1700, 1.9)), (_fall, (800, 1710, 1.95)), (_fall + 1.2, (835, 1752, 2.3)), (99, (835, 1752, 2.3))]),
    sfx=[(_fall - 0.2, 'clang'), (_fall + 0.25, 'splash'), (_fall + 0.6, 'squeak'), (_fall + 2.6, 'squeak')],
@@ -829,26 +853,26 @@ SH('fight', loc='cart', lines=['n8'], **dict(P, post=0.6), **STORM, rain=1.2, fl
 
 # 13-14 "this is my fault" ... and Tiger takes a breath
 T_MID = (540, 1790)
-_s13 = starts(['t5', 'n9'], 0.5, 0.6)
+_s13 = starts(['t5', 't5b', 'n9', 't5c'], 0.5, 0.4)
 _n9 = _s13['n9']
-_br = _n9 + 2.3
+_br = _n9 + 1.6
 
 
 def t_look(tl, d):
     if tl < _n9 - 0.2:
-        return (-0.8, -0.2) if tl < 1.9 else (0.8, -0.1) if tl < 3.2 else (0.0, 0.8)
+        return (-0.8, -0.2) if tl < 1.9 else (0.8, -0.1) if tl < 3.2 else (0.0, 0.8) if tl < _s13['t5b'] + 1.6 else (0, 0)
     if tl < _br - 0.4:
         return (0.9 * math.sin(tl * 4.5), 0.3)
     return (0, 0)
 
 
-SH('fault', lines=['t5', 'n9'], **dict(P, pre=0.5, gap=0.6, post=1.3), **STORM, rain=1.2, rip=1, pour=1, dr=dict(open=1), flash=(0.25,),
+SH('fault', lines=['t5', 't5b', 'n9', 't5c'], fade=True, **dict(P, pre=0.5, gap=0.4, post=0.4), **STORM, rain=1.2, rip=1, pour=1, dr=dict(open=1), flash=(0.25,),
    music='sad', cam=keycam([(0, (540, 1640, 2.1)), (_n9, (540, 1630, 2.6)), (_br + 2.2, (540, 1612, 3.1)), (99, (540, 1612, 3.1))]),
    sfx=[(0.25, 'thunder')],
    front=[('puff25', T_MID[0], T_MID[1] - 150, 1.0, dict(a=lambda tl, d: seg(tl, _br + 1.0, _br + 2.2)))],
    actors=[Actor('tiger', 'sit', at=T_MID, fur_spiky=0.8, blink=False, tail=0.2, look=t_look,
                  eye=lambda tl, d: 1.0 - 0.95 * seg(tl, _br - 0.3, _br) + 0.95 * seg(tl, _br + 1.8, _br + 2.1),
-                 brows=lambda tl, d: lerp(-0.9, 0.7, seg(tl, _br + 1.7, _br + 2.2)),
+                 brows=lambda tl, d: lerp(-1.0, 0.7, seg(tl, _br + 1.7, _br + 2.2)), smile=lambda tl, d: lerp(-1.6, -0.2, seg(tl, _br + 1.7, _br + 2.2)),
                  head_dy=lambda tl, d: 8 * seg(tl, 3.2, 3.9) - 14 * seg(tl, _br, _br + 1.0) + 6 * seg(tl, _br + 1.0, _br + 2.0))])
 
 # 15 first, the most important thing: Mithu
@@ -901,63 +925,58 @@ SH('night', lines=['n13'], **dict(P, pre=0.4, post=0.6), **STORM, rain=0.7, rip=
    actors=[Actor('megh', 'sit', at=(452, 1806), look=(0.6, 0.3), eye=0.5, fur_spiky=0.5),
            Actor('bruno', 'sit', at=(668, 1822), look=(-0.7, 0.3), eye=0.45, fur_spiky=0.4),
            Actor('tiger', 'sit', at=(545, 1846), look=(0.6, 0.7), eye=0.7, smile=0.5, fur_spiky=0.5),
-           Actor('mithu', 'curl', at=(640, 1880), smile=0.6)])
+           Actor('mithu', 'curl', at=(690, 1905), smile=0.6)])
 
 # 20 next morning
 W_HOME, T_HOME = (700, 1866), (478, 1866)
 MORN = dict(tod='morning', wet=0.7, rip=1, dr=dict(open=1), back=[PLANK, ('sun25', 870, 1650, 1.0)])
-MITHU_SUN = Actor('mithu', 'curl', at=(880, 1655), smile=0.7)
 SH('home', lines=['n14'], **dict(P, pre=0.6, post=0.5), **MORN, fade=True, music='calm', rays=0.5, st=dict(who=1),
    cam=move((560, 1450, 1.15), (585, 1590, 1.5)), sfx=[(0.3, 'bell'), (0.9, 'footsteps'), (2.3, 'footsteps')],
    front=[('scent25', W_HOME[0], W_HOME[1] - 300, 1.0, dict(a=lambda tl, d: seg(tl, 3.6, 4.2)))],
-   actors=[MITHU_SUN,
-           Actor('tiger', 'sit', at=T_HOME, look=(0.8, -0.1), brows=-0.7, head_dy=6, eye=0.9),
+   actors=[Actor('tiger', 'sit', at=T_HOME, look=(0.8, -0.1), brows=-0.7, head_dy=6, eye=0.9),
            Actor('whisker', 'walk', at=(1160, W_HOME[1]), to=W_HOME, move=(0.8, 3.5), then='sit', look=(-0.7, 0.1), eye=0.45,
                  brows=0.4)])
 
-# 21 "I made a mess" ... "And then?"
-_q5 = starts(['t7', 'w3', 't8'], 0.25, 0.55)
-_lk = _q5['t7'] + D('t7')
-
-
-def w_look(tl, d):                       # Whisker takes in the ripped tarp, the plank, then Tiger again
-    if tl < _lk - 1.2:
-        return (-0.75, 0.2)
-    if tl < _lk - 0.2:
-        return (-0.6, -0.8)
-    if tl < _lk + 0.55:
-        return (0.8, 0.5)
-    return (-0.75, 0.2)
-
-
-SH('sorry', lines=['t7', 'w3', 't8'], **dict(P, gap=0.55, post=0.4), **MORN, rays=0.45, music='sad',
-   cam=move((590, 1700, 1.9), (590, 1690, 2.15)),
-   actors=[MITHU_SUN,
-           Actor('tiger', 'sit', at=T_HOME, look=lambda tl, d: (0.8, 0.5) if tl < _q5['t8'] else (0.8, -0.3),
-                 brows=lambda tl, d: lerp(-1.0, -0.3, seg(tl, _q5['t8'], _q5['t8'] + 1.0)),
-                 head_dy=lambda tl, d: lerp(12, 0, seg(tl, _q5['t8'], _q5['t8'] + 1.0)), eye=0.9, tail=0.2),
-           Actor('whisker', 'sit', at=W_HOME, look=w_look, eye=0.5, smile=lambda tl, d: 0.5 * seg(tl, _q5['t8'], _q5['t8'] + 1.5))])
-
-# 22 the teaching
-_q6 = starts(['w4', 'w4b'], 0.4, 0.7)
-SH('after', lines=['w4', 'w4b'], **dict(P, pre=0.4, gap=0.7, post=0.7), **MORN, rays=0.5, music='wise',
-   cam=keycam([(0, (430, 1610, 2.0)), (_q6['w4b'] - 0.4, (425, 1600, 2.1)), (_q6['w4b'] + 3.5, (335, 1478, 2.9)), (99, (335, 1478, 2.9))]),
-   actors=[w_drum(look=(0.7, 0.5), eye=0.5, smile=0.6),
-           Actor('tiger', 'sit', at=T_G, look=(-0.7, -0.7), eye=1.0, brows=lambda tl, d: lerp(-0.3, 0.0, seg(tl, 1, 3)),
-                 smile=lambda tl, d: 0.8 * seg(tl, 1.0, 3.0), tilt=lambda tl, d: 0.05 * math.sin(tl * 1.4))])
+# 21 sitting close: "were you frightened?"
+MT = dict(MORN, rays=0.45)
+T_H = lambda **k: Actor('tiger', 'sit', at=T_HOME, **k)
+W_H = lambda **k: Actor('whisker', 'sit', at=W_HOME, **k)
+two = lambda z0=1.75, z1=1.9: move((585, 1700, z0), (585, 1695, z1))
+SH('sorry', lines=['t7'], **dict(P, pre=0.4, post=0.5), **MT, music='calm', cam=close('tiger', T_HOME, 1.75, 2.15),
+   actors=[T_H(look=ease_look((0.7, -0.2), (0, 0.8), 2.0, 3.2), eye=0.9, tail=0.2, **SAD), W_H(look=TO_L, eye=0.7, brows=-0.4)])
+SH('frightened', lines=['w3', 't8'], **dict(P, gap=0.4, post=0.6), **MT, cam=two(),
+   front=[cheek('tiger', T_HOME, a=ease(0, 1, 6.5, 7.5))],
+   actors=[T_H(look=ease_look((0.7, -0.3), (0, 0.7), 4.5, 6), eye=0.95, tail=0.2, **SAD),
+           W_H(look=TO_L, eye=0.8, brows=-0.7, smile=0.2, tilt=-0.06)])
+SH('secret', lines=['w4', 'w4b'], **dict(P, pre=0.4, gap=0.5, post=0.4), **MT, music='wise', cam=close('whisker', W_HOME, 1.7, 2.1),
+   actors=[T_H(look=TO_R, eye=1, brows=-0.6, smile=-0.4),
+           W_H(look=lambda tl, d: (-0.7, 0.0) if tl < d * 0.52 else (0.4, 0.5) if tl < d * 0.8 else (-0.6, 0.0), eye=0.75, brows=ease(-0.5, -0.8, 5, 6.5),
+               smile=ease(0.4, 0.8, 4, 6), tilt=0.05)])
+SH('basket', lines=['t9', 'w5', 't10'], **dict(P, gap=0.25, post=0.6), **MT, cam=two(1.8, 2.0),
+   actors=[T_H(look=TO_R, eye=1, brows=-0.2, smile=ease(0, 1.3, 2.5, 4), tilt=lambda tl, d: 0.07 * math.sin(tl * 9) * seg(tl, d - 2.2, d - 1.6)),
+           W_H(look=TO_L, eye=0.7, smile=1)])
+SH('proud', lines=['w6'], **dict(P, pre=0.4, post=0.8), **MT, music='home', cam=close('whisker', W_HOME, 1.7, 2.0),
+   actors=[T_H(look=TO_R, eye=1, brows=-0.3, smile=0.8), W_H(look=TO_L, eye=0.8, brows=-0.3, smile=1, tilt=-0.05)])
 
 # 23 that afternoon: no more "later"
-SH('patch', lines=['n15'], **dict(P, pre=0.4, post=0.5), tod='sunset', mend=1, back=[PLANK], fade=True, music='finale', rays=0.45,
+_s23 = starts(['n15', 't11'], 0.4, 0.4)['t11']
+SH('patch', lines=['n15', 't11'], **dict(P, pre=0.4, gap=0.4, post=4.2), tod='sunset', mend=1, back=[PLANK], fade=True, music='finale', rays=0.45,
    cam=move((330, 1400, 2.15), (345, 1490, 1.7)),
-   actors=[X('tiger', 'sit', at=(246, LID + 7), scale=0.8, look=(0.2, -0.95), smile=1.0,
-             paw_raise=lambda tl, d: 0.9 * abs(math.sin(tl * 2.2)) * (1 - seg(tl, 3.0, 3.6))),
+   actors=[X('tiger', 'sit', at=(246, LID + 7), scale=0.8, look=lambda tl, d: (0.2, -0.95) if tl < _s23 + 1.6 else EYES if tl < d - 3.6 else (0.2, -0.95), eye=1, smile=1.2,
+             paw_raise=lambda tl, d: 0.9 * abs(math.sin(tl * 2.2)) * (1 - seg(tl, _s23 - 0.8, _s23 - 0.2) * (1 - seg(tl, d - 3.8, d - 3.2)))),
            Actor('megh', 'sit', at=(366, LID + 8), scale=0.8, look=(-0.2, -0.95), smile=0.8),
            Actor('whisker', 'sit', at=(545, 1830), look=(-0.6, -0.6), eye=0.45, smile=0.8)])
 
 # 24 the lesson card
-SH('end', lines=['w5'], pre=0.8, post=3.5, tod='sunset', mend=1, back=[PLANK], rays=0.5,
+story_end(EP, 't11')
+SH('end', lines=['w8'], music='wise', pre=0.8, post=3.5, tod='sunset', mend=1, back=[PLANK], rays=0.5,
    cam=move((520, 1500, 1.2), (520, 1520, 1.3)),
    actors=[w_drum(look=(0.6, 0.4), eye=0.4, smile=0.9),
            Actor('tiger', 'sit', at=T_G, look=(-0.6, -0.5), eye=0.9, smile=0.9),
-           Actor('mithu', 'curl', at=(660, 1850), smile=0.7),
-           Actor('megh', 'curl', at=(880, 1660), smile=0.5)])
+           Actor('mithu', 'curl', at=(660, 1850), smile=0.7)])
+
+soften(EP, 'king', 'fight', 'haul', 'stop', 'drain', 'growl', 'nap', 'slip')
+
+# the 2:59 download copy
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('king', 'basket', 'night', 'growl', 'evening'), lines=('n9',), hold={'patch': 2.2, 'end': 1.8})

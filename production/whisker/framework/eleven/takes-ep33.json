@@ -1,0 +1,183 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[playfully] Oompah! Oompah! Oompah! There was a tuba in the lane. A very, very big one.",
+    "file": "eleven/mp3/narrator_cb28eca2c4862607.mp3"
+   },
+   {
+    "id": "co3",
+    "text": "[whispers] And right beside the tuba, somebody was fast asleep. [amazed] But how?",
+    "file": "eleven/mp3/narrator_013c23a59f92c72f.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[amused] It was wedding season. And nobody in the lane had slept for a week.",
+    "file": "eleven/mp3/narrator_2d2aefb5377c562f.mp3"
+   },
+   {
+    "id": "n2a",
+    "text": "[playfully] Every evening, the band practised. All the same song. All very loud.",
+    "file": "eleven/mp3/narrator_ec5bf92d91fbb16c.mp3"
+   },
+   {
+    "id": "n2b",
+    "text": "[playfully] The sewing machine went rattle, rattle.",
+    "file": "eleven/mp3/narrator_a0830f866bdfa402.mp3"
+   },
+   {
+    "id": "n2c",
+    "text": "[playfully] The scooters went beep.",
+    "file": "eleven/mp3/narrator_aade40f2ef3fec2e.mp3"
+   },
+   {
+    "id": "n2d",
+    "text": "[playfully] The pressure cooker went wheee!",
+    "file": "eleven/mp3/narrator_b97647cc03a5a6d3.mp3"
+   },
+   {
+    "id": "n2e",
+    "text": "[amused] And Bruno snored.",
+    "file": "eleven/mp3/narrator_0640ec9fc3ef5145.mp3"
+   },
+   {
+    "id": "n4a",
+    "text": "[whispers] The temple garden was lovely and quiet. Tiger closed his eyes.",
+    "file": "eleven/mp3/narrator_83fab270b59a7660.mp3"
+   },
+   {
+    "id": "n4b",
+    "text": "[playfully] And then the bell began.",
+    "file": "eleven/mp3/narrator_6d9e4a8b1e67f348.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[amused] The cinema roof was quiet too. Until the boys came to fly their kites.",
+    "file": "eleven/mp3/narrator_76ea481495b180c3.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[playfully] The river had crows. Hundreds of them. All telling each other off.",
+    "file": "eleven/mp3/narrator_890774f5802324f9.mp3"
+   },
+   {
+    "id": "n7",
+    "text": "[laughing] And the park had a man who was selling whistles.",
+    "file": "eleven/mp3/narrator_a33e94be8759bcb9.mp3"
+   },
+   {
+    "id": "n8",
+    "text": "[softly] So home he came, on four sore paws. [sad] And he had not slept one wink.",
+    "file": "eleven/mp3/narrator_2c60fbf97473c027.mp3"
+   },
+   {
+    "id": "n9a",
+    "text": "[playfully] Oompah! Oompah! Oompah!",
+    "file": "eleven/mp3/narrator_a05c666c36ec1ee1.mp3"
+   },
+   {
+    "id": "n9b",
+    "text": "[softly] And there, on the old blue drum, right beside the tuba, lay Whisker. Eyes closed. Paws tucked in.",
+    "file": "eleven/mp3/narrator_f02811eeaf2ea660.mp3"
+   },
+   {
+    "id": "n10",
+    "text": "[softly] So Tiger lay down. But his ears went twitch at every oompah.",
+    "file": "eleven/mp3/narrator_167abd09fa1f4c6e.mp3"
+   },
+   {
+    "id": "n11",
+    "text": "[softly] Then, right beside him, Whisker began to purr. And Tiger was too tired to say stop any more.",
+    "file": "eleven/mp3/narrator_793f7c4014528081.mp3"
+   },
+   {
+    "id": "n12",
+    "text": "[whispers] Oompah, went the tuba. Like rain on a roof. [softly] And purr, went Whisker. In... and out. In... and out.",
+    "file": "eleven/mp3/narrator_f60a0f04e913cb71.mp3"
+   },
+   {
+    "id": "n13",
+    "text": "[whispers] And when the band packed up and went home... nobody on the blue drum noticed.",
+    "file": "eleven/mp3/narrator_025413b420b4348e.mp3"
+   }
+  ],
+  "prompt": "[playfully] Oompah! Oompah! Oompah! There was a tuba in the lane. A very, very big one.\n\n[whispers] And right beside the tuba, somebody was fast asleep. [amazed] But how?\n\n[amused] It was wedding season. And nobody in the lane had slept for a week.\n\n[playfully] Every evening, the band practised. All the same song. All very loud.\n\n[playfully] The sewing machine went rattle, rattle.\n\n[playfully] The scooters went beep.\n\n[playfully] The pressure cooker went wheee!\n\n[amused] And Bruno snored.\n\n[whispers] The temple garden was lovely and quiet. Tiger closed his eyes.\n\n[playfully] And then the bell began.\n\n[amused] The cinema roof was quiet too. Until the boys came to fly their kites.\n\n[playfully] The river had crows. Hundreds of them. All telling each other off.\n\n[laughing] And the park had a man who was selling whistles.\n\n[softly] So home he came, on four sore paws. [sad] And he had not slept one wink.\n\n[playfully] Oompah! Oompah! Oompah!\n\n[softly] And there, on the old blue drum, right beside the tuba, lay Whisker. Eyes closed. Paws tucked in.\n\n[softly] So Tiger lay down. But his ears went twitch at every oompah.\n\n[softly] Then, right beside him, Whisker began to purr. And Tiger was too tired to say stop any more.\n\n[whispers] Oompah, went the tuba. Like rain on a roof. [softly] And purr, went Whisker. In... and out. In... and out.\n\n[whispers] And when the band packed up and went home... nobody on the blue drum noticed."
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "co2",
+    "text": "[exhausted] I only want... one... little... nap.",
+    "file": "eleven/mp3/tiger_1897ec2796fcd9ab.mp3"
+   },
+   {
+    "id": "t1",
+    "text": "[whining] I'm so tired, Whisker, I could cry! I'm going to find somewhere quiet.",
+    "file": "eleven/mp3/tiger_8e8833842b4e4426.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[upset] How are you sleeping?",
+    "file": "eleven/mp3/tiger_d2297d56bcc436e0.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[voice breaking] It won't stop! I told it to stop, and it won't!",
+    "file": "eleven/mp3/tiger_27e3d1bf0bb3fdeb.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[giggling] You bit it?",
+    "file": "eleven/mp3/tiger_6db7ba161927fff6.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[grumpily] Stop. Stop. Stop.",
+    "file": "eleven/mp3/tiger_8e6d9b57c177d69a.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[sleepily] Is it noisy where you are? [softly] Listen. Under all the noise, there's a little purr. [yawns] It might be yours.",
+    "file": "eleven/mp3/tiger_01a1a31c522d51f5.mp3"
+   }
+  ],
+  "prompt": "[exhausted] I only want... one... little... nap.\n\n[whining] I'm so tired, Whisker, I could cry! I'm going to find somewhere quiet.\n\n[upset] How are you sleeping?\n\n[voice breaking] It won't stop! I told it to stop, and it won't!\n\n[giggling] You bit it?\n\n[grumpily] Stop. Stop. Stop.\n\n[sleepily] Is it noisy where you are? [softly] Listen. Under all the noise, there's a little purr. [yawns] It might be yours."
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[sleepily] Mm. Come home for dinner.",
+    "file": "eleven/mp3/whisker_30847b8806070e58.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[gently] Oh, Tiger. You look worn out. Hop up here.",
+    "file": "eleven/mp3/whisker_f8d82edbae4364e1.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[softly] I know. I told it, too, my first summer here. [chuckles] And then I bit the tuba.",
+    "file": "eleven/mp3/whisker_0a788575d2a3f040.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[chuckles] It hurt. My tooth, not the tuba. [softly] So after that, I just let it be loud. And I had my nap.",
+    "file": "eleven/mp3/whisker_e34093b7948b7053.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[whispers] Sleep well, little one. The world can be loud. And you can be cosy, right in the middle of it.",
+    "file": "eleven/mp3/whisker_443d9049a2c6fe6a.mp3"
+   }
+  ],
+  "prompt": "[sleepily] Mm. Come home for dinner.\n\n[gently] Oh, Tiger. You look worn out. Hop up here.\n\n[softly] I know. I told it, too, my first summer here. [chuckles] And then I bit the tuba.\n\n[chuckles] It hurt. My tooth, not the tuba. [softly] So after that, I just let it be loud. And I had my nap.\n\n[whispers] Sleep well, little one. The world can be loud. And you can be cosy, right in the middle of it."
+ }
+]

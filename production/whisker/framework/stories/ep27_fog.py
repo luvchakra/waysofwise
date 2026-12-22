@@ -1,4 +1,5 @@
-"""Episode 27: Dim and Dark, Yet Something True Within (faith).
+"""Episode 27: Who Hid the Whole Town? (was: Dim and Dark, Yet Something True Within) (faith). Remade 2026-12-22 like
+season 2: both cats are scared, and Whisker keeps talking all the way down. Voices: ElevenLabs (tts='eleven').
 
 Episode-specific sets live here; the shared framework is untouched:
   set_roof      cinema rooftop over the river at dusk, with fog that swallows it in three layers
@@ -16,6 +17,7 @@ import whisker.engine as E
 import whisker.score as SC
 import whisker.art as A
 from whisker.engine import *
+from whisker.remake import *
 
 # ------------------------------------------------------------------ hooks (episode-local, idempotent)
 if not getattr(E, '_ep27_hook', False):
@@ -116,40 +118,48 @@ if not getattr(A, '_ep27_tail', False):
 T_PAL, W_PAL = CAST['tiger']['pal'], CAST['whisker']['pal']
 
 EP = Episode(
-    id='ep27', title='Dim and Dark, Yet Something True Within',
-    nugget="Fog hides the path. It never takes it away.",
-    nugget_sub="Faith isn't being sure. It's taking the step you can't see, because you know what is there.",
-    source='Tao Te Ching, chapter 21', tod='dusk', rain=False, seed=27)
+    id='ep27', title='Who Hid the Whole Town?',
+    nugget='Fog is only playing hide-and-seek.',
+    source='Tao Te Ching, chapter 21', tod='dusk', rain=False, seed=27, rules=True, tts='eleven')
 
 EP.lines([
-    ('n1', 'narrator', 'The fog came in the way it does in winter. All at once.'),
-    ('n2', 'narrator', 'Tiger had climbed to the cinema roof at dusk, to watch the river.'),
-    ('n3', 'narrator', "By the time Tiger turned to go home, the river was gone. So was the bridge. So were Tiger's own front paws."),
-    ('n4', 'narrator', 'There was only white, thick as milk, in every direction.'),
-    ('t1', 'tiger', 'Whisker! WHISKER!'),
-    ('w1', 'whisker', 'I am here.'),
-    ('t2', 'tiger', "I can't get down! I can't see the ledge!"),
-    ('w2', 'whisker', 'No. Was it there this afternoon?'),
-    ('t3', 'tiger', 'Yes, but...'),
-    ('w3', 'whisker', 'Has anyone carried it away since?'),
-    ('t4', 'tiger', 'No.'),
-    ('w4', 'whisker', 'Then it is where it was. Fog hides things, little one. It does not remove them.'),
-    ('n5', 'narrator', 'Tiger stretched one paw over the edge. It hung in nothing. Tiger snatched it back.'),
-    ('t5', 'tiger', "What if it isn't there? What if I fall?"),
-    ('w5', 'whisker', 'You are full of doubt. Good. Bring it with you. Doubt may ride on your back. It just may not hold the paws.'),
-    ('n6', 'narrator', 'Tiger thought about the ledge. The crack in its third brick. Tiger had walked it a hundred times.'),
-    ('n7', 'narrator', 'Tiger lowered one paw into the white. Further. Further than seemed possible.'),
-    ('n8', 'narrator', 'Brick.'),
-    ('n9a', 'narrator', 'Then the pipe bracket, exactly where it had always been.'),
-    ('n9b', 'narrator', 'The tin awning.'),
-    ('n9c', 'narrator', 'The windowsill.'),
-    ('n9d', 'narrator', 'The wooden crate.'),
-    ('n10', 'narrator', 'Each time, Tiger stepped into nothing. And each time, something held.'),
-    ('t6', 'tiger', 'How did you know I would make it?'),
-    ('w6', 'whisker', 'I did not know. I trusted. Knowing is for what you can see. Faith is for the fog.'),
-    ('n11', 'narrator', 'By morning the fog had lifted. And there was the alley, every brick in its place.'),
-    ('m1', 'mithu', "Weren't you scared?"),
-    ('t7', 'tiger', 'The whole way down. I just trusted the ledge more than I trusted the fog.'),
+    ('co1', 'narrator', "[whispers] Have you ever been out in the fog? So thick, you couldn't even see your own feet?"),
+    ('co2', 'tiger', "[scared] Hello? Is anybody there? [whispers] I can't see my paws."),
+    ('co3', 'narrator', '[softly] The whole town had disappeared. And one little cat was all alone, high up on the roof.'),
+    ('n1', 'narrator', '[warmly] The fog came the way it does in winter. Quietly, quietly, and all at once.'),
+    ('n2', 'narrator', '[softly] Tiger had climbed up to the cinema roof, to watch the river go to sleep.'),
+    ('n3', 'narrator', '[worried] But when he turned to go home, the river was gone. The bridge was gone. [whispers] Even his own front paws were gone.'),
+    ('t1', 'tiger', '[scared] Whisker? [shouting] Whisker!'),
+    ('w1', 'whisker', "[calling out] I'm here, little one! I'm right at the bottom!"),
+    ('t2', 'tiger', "[crying] I can't get down! I can't see anything! Somebody took it all away!"),
+    ('w2', 'whisker', "[gently] I can't see you either. [softly] But I can hear you. Can you hear me?"),
+    ('t3', 'tiger', '[sniffles] Yes.'),
+    ('w3', 'whisker', "[warmly] Then we're not lost. We're just a bit foggy."),
+    ('w3b', 'whisker', '[curious] When you climbed up this afternoon, was there a ledge under the roof?'),
+    ('t4', 'tiger', '[thoughtful] Yes. With a crack in it. I always step on the crack.'),
+    ('w4', 'whisker', "[warmly] I don't think fog can eat a ledge. [softly] I think it's only hiding it."),
+    ('n5', 'narrator', '[whispers] Tiger stretched one paw down, into the white. There was nothing there. He snatched it back!'),
+    ('t5', 'tiger', "[voice breaking] I'm too scared, Whisker. My tummy has gone all tight. What if it isn't there?"),
+    ('w5', 'whisker', "[softly] I'm scared too. My heart is going bumpety bump down here."),
+    ('t5b', 'tiger', "[surprised] You're scared?"),
+    ('w5b', 'whisker', "[warmly] Oh, yes. So let's be scared together. One paw at a time. I'll keep talking, and I won't stop."),
+    ('n6', 'narrator', '[softly] Tiger shut his eyes. He thought about the ledge. He had walked on it a hundred times.'),
+    ('n7', 'narrator', '[whispers] He put one paw down, into the white. Further. And further.'),
+    ('n8', 'narrator', '[relieved] Brick!'),
+    ('t5c', 'tiger', "[excited] It's here! Whisker! The crack is here!"),
+    ('n9a', 'narrator', '[happily] Then the pipe, right where it always was.'),
+    ('n9b', 'narrator', '[happily] The tin roof.'),
+    ('n9c', 'narrator', '[happily] The windowsill.'),
+    ('n9d', 'narrator', '[happily] The wooden box.'),
+    ('n10', 'narrator', '[in awe] Every time, he stepped into nothing at all. And every time, something was there to catch his paws.'),
+    ('t6', 'tiger', '[relieved] Whisker! [softly] You kept talking. The whole way.'),
+    ('w6', 'whisker', "[chuckles] I told you about every biscuit I've ever eaten. I ran out at the windowsill."),
+    ('t6b', 'tiger', '[giggles] You like the round ones best.'),
+    ('w6b', 'whisker', "[softly] I couldn't see you at all. I just knew you were there. [warmly] I'm so glad you're here."),
+    ('n11', 'narrator', '[warmly] In the morning, the fog went home. And there was the whole town, right where they had left it.'),
+    ('m1', 'mithu', "[curious] Weren't you scared?"),
+    ('t7', 'tiger', '[softly] The whole way down. [warmly] But I could hear my friend. [curious] Who do you call, when you feel scared?'),
+    ('w7', 'whisker', "[softly] If you can't see the way, little one, stay where you are and call out. Somebody who loves you will answer."),
 ])
 
 # ------------------------------------------------------------------ fog
@@ -1028,42 +1038,51 @@ def brick_hit():
 DUSK = (0.98, 0.98, 1.04)
 T_AT, W_AT = (540, 1030), (540, 1650)
 
+EP.shot('cold1', lines=['co1', 'co2'], pre=0.6, gap=0.4, post=0.4, set=set_fogworld, music='calm', tint=DUSK, cam=move((540, 860, 1.7), (540, 880, 2.1)),
+        tiger=dict(at=T_AT, s=0.9, look=lambda tl, d: (0.7 * math.sin(tl * 1.3), 0.2) if tl < d - 2.6 else (0.0, 0.9), brows=0.8, mood='alert', shake=0.6, tail=1.0), sfx=[(0.3, 'wind:7')])
+EP.shot('cliffhanger', lines=['co3'], pre=0.4, post=1.0, set=set_fogworld, music='tension', tint=DUSK, cam=move((540, 880, 2.0), (540, 980, 1.0)),
+        tiger=dict(at=T_AT, s=0.9, look=(0.0, 0.7), brows=1.0, mood='alert', shake=0.8, tail=1.0), sfx=[(0.5, 'wind:6')])
+intro_slot(EP, puddle_on=False)
+
 EP.shot('title', set=set_roof, music='intro', tint=(1.02, 0.98, 0.96), cam=move((540, 1010, 1.06), (540, 960, 1.0)),
         fog=0.0, sfx=[(1.0, 'wind:6')])
 EP.shot('fog_in', lines=['n1'], pre=0.3, post=0.4, set=set_roof, music='calm', tint=(1.02, 0.98, 0.96),
         cam=move((540, 960, 1.0), (560, 1000, 1.12)), fog=ease(0.0, 0.42), sfx=[(0.2, 'wind:7')])
 EP.shot('watch', lines=['n2'], pre=0.2, post=0.3, set=set_roof, tint=(1.0, 0.98, 0.99),
         cam=move((600, 1150, 1.5), (640, 1230, 1.9)), fog=ease(0.42, 0.52))
-EP.shot('gone', lines=['n3'], pre=0.3, post=0.5, set=set_roof, music='sad', tint=DUSK,
+EP.shot('gone', lines=['n3'], pre=0.3, post=0.5, set=set_roof, music='tension', tint=DUSK,
         cam=move((620, 1200, 1.7), (540, 1300, 2.0)), fog=ease(0.52, 1.0, 0.5, 8.2),
         tx=ease(640, 520, 0.4, 2.4), tface=lambda tl, d: -1 if tl > 0.3 else 1, twalk=lambda tl, d: 1 if 0.4 < tl < 2.4 else 0,
         thead=ease(0.0, 0.6, 6.0, 8.0), sfx=[(2.5, 'wind:7')])
-EP.shot('white', lines=['n4'], pre=0.3, post=0.3, set=set_fogworld, tint=DUSK, fade=True,
-        cam=move((540, 900, 2.2), (540, 980, 1.0)),
-        tiger=dict(at=T_AT, s=0.9, look=(0.0, 0.5), brows=0.8, mood='alert', shake=0.6, tail=1.0), sfx=[(0.5, 'wind:6')])
-EP.shot('call', lines=['t1'], pre=0.2, gap=0.2, post=0.2, set=set_fogworld, music='tension', tint=DUSK,
+EP.shot('call', lines=['t1'], pre=0.6, gap=0.2, post=0.2, set=set_fogworld, fade=True, music='tension', tint=DUSK,
         cam=move((540, 860, 1.9), (540, 880, 2.1)),
         tiger=dict(at=T_AT, s=0.9, look=(0.0, 0.9), brows=1.0, mood='alert', shake=1.0, head_dy=8))
-EP.shot('here', lines=['w1'], pre=1.3, post=0.9, set=set_fogworld, music='wise', tint=DUSK,
-        cam=move((540, 900, 1.9), (540, 1500, 1.5), 0.2, 2.6), wvis=ease(0.0, 0.9, 0.6, 3.0),
+EP.shot('here', lines=['w1'], pre=2.0, post=0.9, set=set_fogworld, music='wise', tint=DUSK,
+        cam=move((540, 900, 1.9), (540, 1500, 1.5), 0.1, 2.0), wvis=ease(0.0, 0.9, 0.4, 2.2),
         tiger=dict(at=T_AT, s=0.9, look=(0.0, 0.9), brows=1.0, mood='alert', shake=0.6),
         whisker=dict(at=W_AT, s=0.95, look=(0.0, -0.9), smile=0.5, eye=0.75), sfx=[(1.2, 'chime1')])
 EP.shot('cant', lines=['t2'], pre=0.2, post=0.2, set=set_fogworld, tint=DUSK, cam=move((540, 880, 2.0), (540, 900, 1.8)),
         tiger=dict(at=T_AT, s=0.9, look=(0.0, 0.9), brows=1.0, mood='alert', shake=1.0,
                    head_dx=lambda tl, d: math.sin(tl * 2.2) * 10))
-EP.shot('duet1', lines=['w2', 't3', 'w3', 't4', 'w4'], pre=0.2, gap=0.25, post=0.6, set=set_fogworld, tint=DUSK,
-        cam=move((540, 1150, 1.0), (540, 1170, 1.05)),
-        tiger=dict(at=T_AT, s=0.9, look=(0.0, 0.9), brows=ease(1.0, 0.3), mood='alert', shake=ease(0.8, 0.2),
-                   tilt=lambda tl, d: 0.12 * smooth((tl - 6) / 1.5)),
-        whisker=dict(at=W_AT, s=0.95, look=(0.0, -0.9), smile=0.6, eye=0.75))
+BOTH = lambda a=1.0, b=1.0: move((540, 1150, a), (540, 1170, b))
+F_T = lambda **k: dict(dict(at=T_AT, s=0.9, look=(0.0, 0.9), mood='alert', shake=0.4), **k)
+F_W = lambda **k: dict(dict(at=W_AT, s=0.95, look=(0.0, -0.9), eye=0.8), **k)
+ctf = lambda a=1.8, b=2.1: move((540, 880, a), (540, 885, b))
+cwf = lambda a=1.5, b=1.8: move((540, 1500, a), (540, 1500, b))
+EP.shot('hear', lines=['w2', 't3', 'w3'], pre=0.3, gap=0.3, post=0.5, set=set_fogworld, music='calm', tint=DUSK, cam=BOTH(),
+        tiger=F_T(brows=ease(1.0, 0.4), shake=ease(0.8, 0.2)), whisker=F_W(smile=0.6))
+EP.shot('ledge', lines=['w3b', 't4'], pre=0.2, gap=0.4, post=0.4, set=set_fogworld, tint=DUSK, cam=ctf(1.6, 1.9),
+        tiger=F_T(brows=0.3, look=lambda tl, d: (0.0, 0.9) if tl < d * 0.5 else (0.4, -0.4), tilt=lambda tl, d: 0.12 * smooth((tl - 4) / 1.5)))
+EP.shot('eat_a_ledge', lines=['w4'], pre=0.2, post=0.6, set=set_fogworld, music='wise', tint=DUSK, cam=cwf(), whisker=F_W(smile=0.9))
 EP.shot('paw1', lines=['n5'], pre=0.2, post=0.3, set=set_paw, music='tension', tint=DUSK,
         cam=move((540, 900, 1.0), (540, 960, 1.06)),
         depth=lambda tl, d: 0.72 * smooth((tl - 0.2) / 2.6) * (1 - smooth((tl - 5.6) / 0.35)) - 0.9 * smooth((tl - 5.6) / 0.4),
         tremble=ease(0.5, 2.2, 0, 5.5), sfx=[(5.6, 'whoosh')])
-EP.shot('doubt', lines=['t5', 'w5'], pre=0.2, gap=0.3, post=0.6, set=set_fogworld, music='wise', tint=DUSK,
-        cam=move((540, 1170, 1.05), (540, 1150, 1.0)),
-        tiger=dict(at=T_AT, s=0.9, look=(0.0, 0.9), brows=1.0, mood='alert', shake=ease(1.4, 0.5), fur_spiky=1.0),
-        whisker=dict(at=W_AT, s=0.95, look=(0.0, -0.9), smile=0.7, eye=0.7))
+EP.shot('doubt', lines=['t5'], pre=0.2, post=0.4, set=set_fogworld, tint=DUSK, cam=ctf(1.9, 2.3),
+        tiger=F_T(brows=1.0, shake=1.4, fur_spiky=1.0, look=lambda tl, d: (0.0, 0.9) if tl < 3 else (0.0, 0.1), smile=-1.4))
+EP.shot('me_too', lines=['w5', 't5b'], pre=0.4, gap=0.3, post=0.4, set=set_fogworld, music='wise', tint=DUSK, cam=BOTH(1.05, 1.0),
+        tiger=F_T(brows=ease(1.0, 0.2, 4, 6), shake=0.5), whisker=F_W(smile=0.3, brows=-0.7))
+EP.shot('together', lines=['w5b'], pre=0.3, post=0.7, set=set_fogworld, tint=DUSK, cam=cwf(1.6, 1.95), whisker=F_W(smile=0.9, brows=-0.3))
 EP.shot('memory', lines=['n6'], pre=0.3, post=0.4, set=set_wall, music='calm', tint=(1.1, 1.0, 0.84), fade=True,
         cam=move((250, 700, 1.5), (330, 730, 2.3)), u=1.0, sun=1.0, wisp=0.3, morning=1,
         extra=[(330, 740, 900, 1.0)],
@@ -1072,35 +1091,36 @@ EP.shot('memory', lines=['n6'], pre=0.3, post=0.4, set=set_wall, music='calm', t
         sfx=[(0.4, 'chime0'), (1.0, 'chime2')])
 SH_LOWER = EP.shot('lower', lines=['n7'], pre=0.3, post=0.0, set=set_paw, music='tension', tint=DUSK, fade=True,
                    cam=move((540, 900, 1.0), (540, 1000, 1.1)), depth=ease(0.0, 0.9), tremble=ease(0.6, 1.8))
-SH_BRICK = EP.shot('brick', lines=['n8'], pre=0.3, post=1.9, set=set_paw, music='reveal', tint=(1.0, 0.99, 1.0),
+SH_BRICK = EP.shot('brick', lines=['n8', 't5c'], pre=0.3, gap=0.6, post=1.0, set=set_paw, music='reveal', tint=(1.0, 0.99, 1.0),
                    cam=move((540, 1000, 1.1), (540, 1080, 1.0)),
                    depth=lambda tl, d: lerp(0.9, 1.0, smooth(tl / max(brick_hit(), 0.1))),
                    reveal=lambda tl, d: smooth((tl - brick_hit()) / 1.6),
                    tremble=lambda tl, d: 1.8 * (1 - smooth(tl / max(brick_hit(), 0.1))))
 SH_DESC = EP.shot('descent', lines=['n9a', 'n9b', 'n9c', 'n9d'], pre=0.9, gap=0.25, post=0.5, set=set_wall,
                   music='playful', tint=DUSK, cam=FnCam(cam_descent), u=u_descent, trail=0.5)
-SH_HELD = EP.shot('held', lines=['n10'], pre=0.3, post=0.9, set=set_wall, music='finale', tint=DUSK,
+SH_HELD = EP.shot('held', lines=['n10'], pre=0.3, post=0.9, set=set_wall, music='reveal', tint=DUSK,
                   cam=move((540, 1560, 0.72), (540, 1520, 0.665)), u=u_held, trail=0.85, wisp=0.7,
                   whisker=dict(at=(960, 2668), s=0.9, look=(-0.5, -0.6), smile=0.6, eye=0.75, vis=0.85))
-EP.shot('bottom', lines=['t6', 'w6'], pre=0.4, gap=0.4, post=0.8, set=set_wall, music='wise', tint=DUSK,
+EP.shot('bottom', lines=['t6', 'w6', 't6b', 'w6b'], pre=0.4, gap=0.4, post=0.8, set=set_wall, music='wise', tint=DUSK,
         cam=move((820, 2470, 1.45), (840, 2490, 1.62)), u=6.0, trail=1.0, wisp=0.6,
-        tiger=dict(at=(690, 2668), s=0.64, look=(0.8, -0.35), brows=ease(0.4, -0.2), smile=ease(0, 0.6, 9, 12),
+        tiger=dict(at=(690, 2668), s=0.64, look=(0.8, -0.35), brows=ease(0.4, -0.2), smile=ease(0, 1.0, 3, 6),
                    mouth=lambda tl, d: 0.5 * abs(math.sin(tl * 6)) * (1 - smooth((tl - 0.2) / 0.9)), tail=1.0),
         whisker=dict(at=(960, 2668), s=0.9, look=(-0.7, 0.15), smile=0.8, eye=0.7))
-EP.shot('lifted', lines=['n11'], pre=0.5, post=0.6, set=set_wall, music='finale', tint=(1.0, 1.0, 1.0), fade=True,
+EP.shot('lifted', lines=['n11'], pre=0.5, post=0.6, set=set_wall, music='morning', tint=(1.0, 1.0, 1.0), fade=True,
         cam=move((540, 1520, 0.665), (540, 1560, 0.72)), u=6.0, trail=1.0, morning=1, tiger=None,
         fog=ease(1.0, 0.0, 0.3, 4.6), sun=ease(0.0, 0.8, 2.0, 6.0), sfx=[(1.2, 'chime0'), (2.0, 'chime2'), (2.8, 'chime4')])
 MORN = dict(tod='morning', rain=False, mud=0.1, rays=0.5, puddle_on=False)
-M_AT = (700, 1800)
-EP.shot('morning', lines=['m1', 't7'], pre=0.3, gap=0.3, post=0.7, music='calm', **MORN,
-        cam=move((700, 1600, 1.5), (720, 1610, 1.62)),
+M_AT, T_M = (620, 1800), (775, 1800)
+EP.shot('morning', lines=['m1', 't7'], pre=0.6, gap=0.3, post=4.2, fade=True, music='home', **MORN,
+        cam=move((580, 1600, 1.6), (590, 1610, 1.8)),
         actors=[Actor('whisker', 'curl', at=SPOTS['CARD'], eye=0.5, eye_open_r=0.0, smile=1, look=(0.8, 0)),
                 Actor('mithu', 'sit', at=M_AT, look=(0.8, -0.1), brows=-0.6, mood='alert', tilt=-0.1),
-                Actor('tiger', 'sit', at=SPOTS['TSIT'], look=(-0.8, 0.1), smile=ease(0.2, 1.0), brows=-0.3)])
-EP.shot('end', pre=0.6, post=3.5, music='finale', **MORN, cam=move((560, 1080, 1.1), (540, 980, 1.0)),
-        actors=[Actor('whisker', 'curl', at=SPOTS['CARD'], smile=1),
+                Actor('tiger', 'sit', at=T_M, look=lambda tl, d: (-0.8, 0.1) if tl < d - 8.5 else EYES if tl < d - 4 else (-0.9, 0.0), smile=ease(0.2, 1.0), brows=-0.3)])
+story_end(EP, 't7')
+EP.shot('end', lines=['w7'], pre=0.8, post=3.5, music='wise', **MORN, cam=move((560, 1080, 1.1), (540, 980, 1.0)),
+        actors=[Actor('whisker', 'curl', at=SPOTS['CARD'], eye=0.6, eye_open_r=0.6, head_lift=0.2, smile=1),
                 Actor('mithu', 'sit', at=M_AT, look=(0.8, -0.1), smile=1),
-                Actor('tiger', 'sit', at=SPOTS['TSIT'], look=(-0.6, -0.3), smile=1)])
+                Actor('tiger', 'sit', at=T_M, look=(-0.6, -0.3), smile=1)])
 
 
 def _late_sfx(ep):
@@ -1124,3 +1144,7 @@ def _build2():
 
 
 EP.build = _build2
+
+# the 2:59 download copy
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('hear', 'memory', 'eat_a_ledge', 'watch'), lines=('t6b',), hold={'morning': 2.2, 'end': 1.8})

@@ -1,4 +1,5 @@
-"""Episode 32: With Little, You Find It (simplicity).
+"""Episode 32: A Hundred Tricks and One Big Dog (was: With Little, You Find It) (simplicity). Remade 2026-12-22 like
+season 2: Tiger wants to be as clever as Kesar, and Kesar tells why he learned so many tricks. Voices: ElevenLabs.
 Everything episode-specific lives in this file, so shared framework code is untouched:
   - Kesar (the ginger tom from episode 18, same palette) with his own voice
   - Tiger's kinked tail (from story 15 onward), done by wrapping art._tail for Tiger's palette only
@@ -13,14 +14,15 @@ import cairo
 import whisker.engine as E
 import whisker.art as A
 from whisker.engine import *
+from whisker.remake import *
 from whisker import score as SC, voices
 
 S = SPOTS
 EP = Episode(
-    id='ep32', title='With Little, You Find It',
-    nugget="More isn't safer, and it isn't wiser.",
-    nugget_sub='One simple thing you can do without thinking is worth a hundred clever things you have to choose between.',
-    source='Tao Te Ching, chapter 22', tod='dusk', rain=False, seed=32)
+    id='ep32', title='A Hundred Tricks and One Big Dog',
+    nugget='One good trick is plenty. Zoom!',
+    source='Tao Te Ching, chapter 22, and the old tale of the fox and the cat', tod='sunset', rain=False, seed=32,
+    rules=True, tts='eleven')
 
 # ------------------------------------------------------------------ cast
 GINGER = dict(body='#b85a26', shade='#8a3e18', light='#de8a4c', white='#efd6b0',
@@ -71,34 +73,36 @@ if not getattr(A, '_kink_hook', False):
     A._kink_hook = True
 
 EP.lines([
-    ('n1', 'narrator', 'The ginger tom had a name now. Kesar. And Kesar had seen the city.'),
-    ('k1', 'kesar', 'A hundred! I know a hundred ways to escape a dog.'),
-    ('k2', 'kesar', 'The Double-Back. The Dustbin Feint. The Play-Dead. The Seventeen-Step Zigzag!'),
-    ('n2', 'narrator', 'Tiger was dazzled. For a whole week, Tiger followed Kesar around the alley, learning.'),
-    ('n3', 'narrator', 'By Sunday, Tiger had reached trick number eleven, and kept muddling nine with four.'),
-    ('t1', 'tiger', 'Whisker, how many ways do you know to escape a dog?'),
-    ('w1', 'whisker', 'One.'),
-    ('t2', 'tiger', 'One?'),
-    ('w2', 'whisker', 'I go up.'),
-    ('n4', 'narrator', 'Tiger felt a little embarrassed for him.'),
-    ('n5', 'narrator', 'Two days later, a big yellow dog nobody knew came tearing in from the main road.'),
-    ('k3', 'kesar', 'The Zigzag! No, the Feint! Wait, which side is the dustbin?'),
-    ('n6', 'narrator', "Tiger's head filled with eleven tricks, all shouting at once. Tiger's paws did not move at all."),
-    ('w3', 'whisker', 'Up.'),
-    ('n7', 'narrator', 'Tiger went up. Crate. Windowsill. Wall. It took no thinking whatsoever.'),
-    ('n8', 'narrator', 'Below, Kesar was still choosing.'),
-    ('t3', 'tiger', 'Up, Kesar!'),
-    ('n9', 'narrator', "Kesar went up, at the very last moment, leaving a tuft of ginger fur in the dog's teeth."),
-    ('n10', 'narrator', 'The dog barked at the wall for a while, got bored, and wandered off.'),
-    ('k4', 'kesar', 'A hundred tricks. And I nearly got eaten, choosing one.'),
-    ('w4', 'whisker', 'When you have a little, you find it. When you have a lot, you get lost in it.'),
-    ('n11', 'narrator', 'Tiger thought about it. The best things in the alley were all like that.'),
-    ('n11b', 'narrator', 'One drum.'),
-    ('n11c', 'narrator', 'One sunny wall.'),
-    ('n11d', 'narrator', 'One bowl, at the tea stall.'),
-    ('n12', 'narrator', 'By the end of the week, Tiger had forgotten all eleven tricks, and never once missed them.'),
-    ('n13', 'narrator', 'Kesar kept three. For telling stories.'),
-    ('w5', 'whisker', "More isn't safer. And it isn't wiser."),
+    ('co1', 'kesar', '[proudly] A hundred! I know a hundred ways to run away from a dog!'),
+    ('co2', 'narrator', '[playfully] Tiger thought Kesar was the cleverest cat in the whole world.'),
+    ('co3', 'narrator', '[whispers] But round the corner, a very big dog was coming. [worried] And which trick do you do first, when you know a hundred?'),
+    ('n1', 'narrator', '[warmly] Kesar was the new cat in the lane. And Kesar had lived in the big city.'),
+    ('k2', 'kesar', '[showing off] There is the Double-Back! The Dustbin Feint! The Play-Dead! And the Seventeen-Step Zigzag!'),
+    ('n2', 'narrator', '[playfully] So all week long, Tiger ran behind Kesar, learning tricks. Zig! Zag! Oops. Zig!'),
+    ('n3', 'narrator', '[amused] By Sunday, Tiger knew eleven. But number nine kept turning into number four.'),
+    ('t1', 'tiger', '[curious] Whisker? How many tricks do you know?'),
+    ('w1', 'whisker', '[softly] One.'),
+    ('t2', 'tiger', '[surprised] Only one?'),
+    ('w2', 'whisker', '[warmly] I go up.'),
+    ('t2b', 'tiger', "[whispers] Poor Whisker. [softly] I didn't laugh. But I wanted to, a little bit."),
+    ('n5', 'narrator', '[worried] And then, two days later, a big yellow dog came tearing into the lane!'),
+    ('k3', 'kesar', '[panicking] The Zigzag! No, the Feint! Wait, where is the dustbin?'),
+    ('n6', 'narrator', "[scared] Eleven tricks went round and round in Tiger's head. And his paws forgot how to move."),
+    ('w3', 'whisker', '[shouting] Tiger! Up!'),
+    ('n7', 'narrator', '[excited] And up he went! Onto the crate! Onto the windowsill! Onto the wall!'),
+    ('n8', 'narrator', '[worried] But down below, Kesar was still choosing.'),
+    ('t3', 'tiger', '[shouting] Up, Kesar! Just come up!'),
+    ('n9', 'narrator', '[excited] And up he came, at the very last second! [laughing] He left a bit of orange fluff behind.'),
+    ('n10', 'narrator', '[softly] The dog barked at the wall for a while. Then he got bored, and went home for his dinner.'),
+    ('k4', 'kesar', "[breathless] A hundred tricks. [small voice] And I couldn't find a single one."),
+    ('t4', 'tiger', '[gently] Kesar? Why did you learn so many?'),
+    ('k5', 'kesar', "[softly] In the city, I was all by myself. [sad] There was nobody on the wall to shout, up."),
+    ('t5', 'tiger', "[warmly] There is now."),
+    ('w4', 'whisker', '[chuckles] There are quite a few of us, in fact. [warmly] And Bruno is very loud.'),
+    ('n12', 'narrator', '[softly] That night Tiger forgot all eleven tricks, one by one. And he slept like a stone.'),
+    ('n13', 'narrator', '[amused] Kesar kept three. Just for telling stories.'),
+    ('t6', 'tiger', "[softly] When I was scared, my head got so noisy. Does yours? [warmly] I just listen for one good friend. And then, up I go."),
+    ('w5', 'whisker', "[softly] You don't have to know everything, little one. One good thing, and somebody to call you. That's plenty."),
 ])
 
 
@@ -640,6 +644,22 @@ def dog(x, y, sc=0.95, **k):
     return ('ydog', x, y, sc, k)
 
 
+# ---- 0. cold open
+EP.shot('cold1', lines=['co1'], pre=0.4, post=0.3, **MORN, music='playful', cam=move((KX - 30, 600, 2.3), (KX - 60, 610, 2.0)),
+        actors=[on_top('tiger', TX, look=(0.8, -0.2), eye=1.0, smile=0.8, tilt=0.1),
+                on_top('kesar', KX, look=lambda tl, d: (-0.7, 0) if tl < d * 0.5 else (0.6, -0.2), smile=1, brows=0.6, tilt=-0.1)],
+        props_front=[('tags', KX + 10, 452, 1.0, dict(now=now, size=50, items=[('100!', 0, 0, 0.5, None, -0.08)]))])
+EP.shot('cold2', lines=['co2'], pre=0.2, post=0.3, **MORN, cam=move((TX + 60, 620, 2.1), (TX + 40, 620, 2.4)),
+        actors=[on_top('tiger', TX, look=(0.8, -0.2), eye=1.0, smile=1, brows=-0.4, tilt=0.12),
+                on_top('kesar', KX, look=(0.6, -0.3), smile=1, brows=0.6, tilt=-0.1)])
+EP.shot('cliffhanger', lines=['co3'], pre=0.5, post=0.9, fade=True, music='tension', tod='dusk', **NOPUD,
+        cam=move((560, 1150, 1.5), (500, 1300, 1.25), 1.0, 6.0), sfx=[(0.5, 'far_bark'), (3.0, 'bark2'), (6.5, 'bark2')],
+        props_front=[('ydog', lambda tl, d: lerp(690, 250, smooth((tl - 0.8) / (d - 0.8)) ** 1.3),
+                      lambda tl, d: lerp(1040, 1640, smooth((tl - 0.8) / (d - 0.8)) ** 1.3),
+                      lambda tl, d: lerp(0.16, 0.95, smooth((tl - 0.8) / (d - 0.8)) ** 1.3),
+                      dict(phase=lambda tl, d: tl * 17, run=1, face=-1, bark=lambda tl, d: max(0, math.sin(tl * 9)) if 2.8 < tl < 7 else 0.15))])
+intro_slot(EP, set=wallside, tod='sunset', warm=1.0)
+
 # ---- 1. title
 EP.shot('title', dur=4.0, set=wallside, tod='sunset', warm=1.0, music='intro',
         cam=move((520, 560, 1.25), (520, 700, 1.25)),
@@ -651,13 +671,6 @@ EP.shot('kesar', lines=['n1'], pre=0.4, post=0.3, **MORN, music='playful',
         actors=[on_top('megh', MX, look=(0.8, 0)), on_top('tiger', TX, look=(0.8, -0.1), smile=0.5),
                 on_top('kesar', KX, look=(-0.3, -0.3), smile=1, brows=0.5, tilt=-0.08, tail=0.4),
                 on_top('kaalu', KAX, look=(-0.8, 0), eye=0.7)])
-EP.shot('hundred', lines=['k1'], pre=0.2, post=0.3, **MORN,
-        cam=move((KX - 30, 600, 2.3), (KX - 60, 610, 2.0)),
-        actors=[on_top('tiger', TX, look=(0.8, -0.2), eye=1.0, smile=0.8, tilt=0.1),
-                on_top('kesar', KX, look=lambda tl, d: (-0.7, 0) if tl < d * 0.5 else (0.6, -0.2), smile=1, brows=0.6,
-                       paw_raise=ease(0, 0.9, 0.2, 0.7), tilt=-0.1),
-                on_top('kaalu', KAX, look=(-0.8, 0), eye=0.7, brows=-0.3)],
-        props_front=[('tags', KX + 10, 452, 1.0, dict(now=now, size=50, items=[('100!', 0, 0, 0.5, None, -0.08)]))])
 TR = [('The Double-Back', -170, 0), ('The Dustbin Feint', 165, 10), ('The Play-Dead', -175, 78),
       ('The 17-Step Zigzag!', 150, 88)]
 EP.shot('tricks', lines=['k2'], pre=0.2, post=0.5, **MORN,
@@ -704,15 +717,13 @@ EP.shot('how_many', lines=['t1'], pre=0.5, post=0.3, fade=True, music='calm', **
         cam=move((480, 1560, 1.5), (500, 1600, 1.75)),
         actors=[W_CURL(eye=0.0), Actor('tiger', 'sit', at=T_EVE, look=(-0.8, 0.3), tilt=0.12, smile=0.3)])
 EP.shot('one', lines=['w1', 't2', 'w2'], pre=0.7, gap=0.7, post=0.8, **EVE,
-        cam=move((S['CARD'][0] - 20, S['CARD'][1] - 80, 2.4), (500, 1610, 1.8), 2.2, 4.0),
+        cam=move((490, 1600, 1.8), (500, 1610, 1.95)),
         actors=[W_CURL(eye=0.0, eye_open_r=ease(0, 0.6, 0.2, 0.7), smile=0.5, head_lift=ease(0, 0.25, 4.0, 5.0)),
                 Actor('tiger', 'sit', at=T_EVE, look=(-0.8, 0.3), brows=lambda tl, d: 0 if tl < 2.2 else -0.7,
                       eye=1.0, tilt=lambda tl, d: 0.12 if tl < 2.2 else -0.14, mood='alert')])
-EP.shot('embarrassed', lines=['n4'], pre=0.3, post=0.5, **EVE,
-        cam=move(frame_on(T_EVE, 'tiger', zoom=2.4), frame_on(T_EVE, 'tiger', zoom=2.7)),
+EP.shot('embarrassed', lines=['t2b'], pre=0.3, post=0.6, **EVE, cam=close('tiger', T_EVE, 1.8, 2.1),
         actors=[W_CURL(eye=0.0, smile=0.8),
-                Actor('tiger', 'sit', at=T_EVE, look=ease((-0.8, 0.3)[0], 0.7, 0.4, 1.4) and (lambda tl, d: (lerp(-0.8, 0.7, smooth((tl - 0.4))), 0.5)),
-                      brows=-0.5, eye=0.7, head_dy=ease(0, 8, 0.4, 1.4), smile=0)])
+                Actor('tiger', 'sit', at=T_EVE, look=ease_look((-0.8, 0.3), EYES, 0.8, 1.4), brows=-0.5, eye=0.95, smile=0.3)])
 
 # ---- 5. the dog
 EP.shot('dog_comes', lines=['n5'], pre=0.9, post=0.3, fade=True, card='Two days later', music='tension', tod='dusk', **NOPUD,
@@ -739,8 +750,8 @@ EP.shot('frozen', lines=['n6'], pre=0.3, gap=0.3, post=0.6, **DUSK,
         actors=[Path('tiger', lambda tl, d: (T_G[0] + math.sin(tl * 40) * 1.8, T_G[1], 'sit', {}),
                      look=lambda tl, d: (math.sin(tl * 3.1) * 0.6, -0.5), mood='alert', brows=-0.8, eye=1.0, fur_spiky=1)],
         props_front=[('tags', T_G[0], 1445, 0.78, dict(now=now, size=40, orbit=1.5, items=SWIRL))])
-EP.shot('up', lines=['w3'], pre=2.6, post=1.0, **DUSK, music='none',
-        cam=move((T_G[0], 1520, 2.0), (WX + 30, 640, 2.3), 0.3, 2.3),
+EP.shot('up', lines=['w3'], pre=1.9, post=0.6, **DUSK, 
+        cam=move((T_G[0], 1520, 2.0), (WX + 30, 640, 2.3), 0.2, 1.7),
         actors=[Path('tiger', lambda tl, d: (T_G[0], T_G[1], 'sit', {}), look=ease(0, -0.5) and (lambda tl, d: (-0.4, -0.9)),
                      mood='alert', brows=-0.6, eye=1.0),
                 on_top('whisker', WX, look=(0.5, 0.7), eye=0.55, smile=0.4, head_dy=6)],
@@ -817,44 +828,42 @@ EP.shot('dog_leaves', lines=['n10'], pre=0.2, post=0.4, **DUSK, music='calm',
                            bark=lambda tl, d: 0.7 * max(0, math.sin(tl * 9)) if tl < 2.6 else 0))])
 
 # ---- 8. on the wall
-EP.shot('panting', lines=['k4'], pre=0.5, gap=0.5, post=0.5, **SUNSET,
-        cam=move((K_TOP[0] - 40, 650, 2.3), (K_TOP[0] - 20, 650, 2.0)),
-        actors=[on_top('kesar', K_TOP[0], 'curl', eye=0.45, eye_open_r=0.45, head_lift=0.3, look=(-0.5, 0.3),
-                       mouth=lambda tl, d: 0.45 * abs(math.sin(tl * 8)) if tl < 0.8 else 0),
-                on_top('tiger', T_TOP[0], look=(-0.8, 0.4), smile=0.3)])
-EP.shot('lesson', lines=['w4'], pre=1.5, post=0.8, **SUNSET, music='wise',
-        cam=move((WX + 20, 630, 2.5), (WX + 40, 630, 2.2)),
-        actors=[Path('whisker', lambda tl, d: (WX, TOPY, 'lick' if tl < 1.3 else 'sit', {}), look=(0.5, 0.2), eye=0.55,
-                     smile=0.5),
-                on_top('kesar', K_TOP[0], 'curl', eye=0.4, eye_open_r=0.4, head_lift=0.3, look=(-0.8, -0.2))])
-EP.shot('thinks', lines=['n11'], pre=0.3, post=0.3, **SUNSET,
-        cam=move((T_TOP[0] - 20, 640, 2.4), (T_TOP[0] - 20, 620, 2.7)),
-        actors=[on_top('tiger', T_TOP[0], look=ease(-0.8, 0.1, 0.3, 1.5) and (lambda tl, d: (lerp(-0.8, 0.2, smooth((tl - 0.3) / 1.2)), -0.7)),
-                       eye=0.9, smile=ease(0, 0.6, 1.5, 3.5), tilt=0.1)])
-ONES = dict(tod='sunset', **NOPUD, rays=0.45, pre=0.1, post=0.15)
-EP.shot('one_drum', lines=['n11b'], fade=True, music='reveal', cam=move((262, 1580, 2.1), (262, 1570, 2.3)), **ONES,
-        actors=[Actor('whisker', 'curl', at=(120, 1492), scale=0.62, smile=0.8)])
-EP.shot('one_wall', lines=['n11c'], cam=move((285, 660, 2.0), (270, 640, 2.2)), **ONES,
-        actors=[])
-EP.shot('one_bowl', lines=['n11d'], cam=move((790, 1300, 1.9), (815, 1310, 2.1)), **ONES,
-        props_front=[('bowl', 742, 1428, 1.0, dict(water=1.0))],
-        actors=[Actor('tiger', 'eat', at=(640, 1432), scale=0.62, face=1)])
+TALK = dict(cam=move((715, 640, 1.85), (715, 645, 2.0)))
+EP.shot('panting', lines=['k4', 't4'], pre=0.6, gap=0.6, post=0.4, **SUNSET, **TALK,
+        actors=[on_top('kesar', K_TOP[0], look=lambda tl, d: (0, 0.8) if tl < d - 2.4 else TO_R, eye=0.8, brows=-0.8, smile=-0.8),
+                on_top('tiger', T_TOP[0], look=TO_L, brows=-0.5, smile=0.1)])
+EP.shot('city', lines=['k5'], pre=0.5, post=0.5, music='sad', **SUNSET, cam=move((K_TOP[0] + 90, 640, 1.95), (K_TOP[0] + 70, 645, 2.2)),
+        actors=[on_top('kesar', K_TOP[0], look=ease_look((-0.2, 0.7), (0.4, 0.3), 3.5, 5), eye=0.8, brows=-1, smile=-1),
+                on_top('tiger', T_TOP[0], look=TO_L, brows=-0.8, smile=-0.6)])
+EP.shot('is_now', lines=['t5'], pre=0.4, post=0.5, music='home', **SUNSET, **TALK,
+        actors=[on_top('kesar', K_TOP[0], look=ease_look((0.4, 0.3), TO_R, 0.4, 1), eye=1, brows=-0.4, smile=ease(-0.6, 1, 0.8, 1.8)),
+                on_top('tiger', T_TOP[0], look=TO_L, smile=1)])
+EP.shot('loud_bruno', lines=['w4'], pre=0.3, post=0.7, **SUNSET, cam=move((WX + 130, 640, 1.9), (WX + 130, 640, 2.05)),
+        actors=[on_top('whisker', WX, look=TO_R, eye=0.7, smile=1), on_top('kesar', K_TOP[0], look=TO_L, eye=1, smile=1)])
 
-# ---- 9. end of the week
-EP.shot('forgotten', lines=['n12'], pre=0.5, post=0.3, fade=True, music='finale', **SUNSET,
+# ---- 9. that night
+EP.shot('forgotten', lines=['n12'], pre=0.5, post=0.3, fade=True, music='calm', set=wallside, tod='night',
         cam=move((430, 640, 2.0), (450, 650, 1.8)),
         actors=[on_top('whisker', WX, 'curl', smile=0.8),
                 on_top('tiger', WX + 290, 'curl', smile=1.0, eye=0.0)])
-EP.shot('three', lines=['n13'], pre=0.3, post=0.6, **SUNSET,
+EP.shot('three', lines=['n13'], pre=0.3, post=0.6, fade=True, music='playful', **MORN,
         cam=move((840, 560, 1.75), (850, 560, 1.85)),
         actors=[on_top('kesar', 760, look=(0.6, -0.2), smile=1, brows=0.5, paw_raise=lambda tl, d: 0.5 + 0.4 * math.sin(tl * 3),
                        mouth=lambda tl, d: 0.5 * abs(math.sin(tl * 7)), tilt=lambda tl, d: 0.07 * math.sin(tl * 2)),
                 on_top('megh', 960, look=(-0.8, -0.2), smile=0.6),
                 Actor('mithu', 'sit', at=(1090, TOPY), scale=WS, look=(-0.8, -0.4), eye=1.0, smile=0.8)],
-        props_front=[('tags', 0, 0, 1.0, dict(now=now, size=33, items=[
-            ('The Double-Back', 700, 395, 0.4, None, -0.06), ('The Play-Dead', 985, 400, 0.9, None, 0.05),
+        props_front=[('tags', 0, 0, 1.0, dict(now=now, size=27, items=[
+            ('The Double-Back', 770, 385, 0.4, None, -0.06), ('The Play-Dead', 1005, 400, 0.9, None, 0.05),
             ('The Zigzag', 900, 468, 1.4, None, -0.04)]))])
-EP.shot('end', lines=['w5'], pre=0.8, post=3.5, set=wallside, tod='sunset', warm=1.0,
+EP.shot('one_friend', lines=['t6'], pre=0.6, post=4.2, fade=True, music='home', **SUNSET, cam=move((WX + 140, 640, 1.95), (WX + 140, 610, 1.6)),
+        actors=[on_top('whisker', WX, look=TO_R, eye=0.65, smile=1), on_top('tiger', WX + 270, look=EYES, eye=1, brows=-0.2, smile=0.9)])
+story_end(EP, 't6')
+EP.shot('end', lines=['w5'], pre=1.0, post=3.5, music='wise', set=wallside, tod='sunset', warm=1.0,
         cam=move((520, 640, 1.3), (520, 600, 1.42)),
         actors=[on_top('whisker', WX, 'curl', smile=0.8), on_top('tiger', WX + 290, 'curl', smile=1.0, eye=0.0),
                 on_top('kesar', 860, 'curl', smile=0.6, eye=0.0)])
+soften(EP, 'tiger_up', 'dog_leaves', 'panic', 'panting', 'loud_bruno')
+
+# the 2:59 download copy
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('cold2', 'embarrassed', 'three', 'loud_bruno', 'dog_leaves'), hold={'one_friend': 2.2, 'end': 1.8})

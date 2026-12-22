@@ -1,4 +1,5 @@
-"""Episode 36: Fill the Bowl to the Brim (greed).
+"""Episode 36: One Samosa Too Many (was: Fill the Bowl to the Brim) (greed). Remade 2026-12-22 like season 2: Tiger
+remembers being hungry, and Whisker remembers it with him. Voices: ElevenLabs.
 Episode props in this file: samosa (whole / half), the spilled steel tray, Tiger's stash, crumbs, the steel tumbler
 (falls and rings), the tea boy (side view, argues, turns, raises a broom), flying crows carrying samosas,
 a Runner (Walker that gallops) and trips() which choreographs fetch-and-carry runs.
@@ -8,6 +9,8 @@ import cairo
 import whisker.art as _art
 import whisker.engine as E
 from whisker.engine import *
+from whisker.remake import *
+from whisker.remake import tear as cheek
 from whisker.art import drum as _drum, crow as _crow, cat_walk, cat_sit, TIGER, WHISKER
 from whisker import voices as _voices
 import soundfile as _sf, numpy as _np
@@ -18,60 +21,43 @@ _spec.loader.exec_module(_ep13)          # registers amma, fishcart, wdrum in PR
 
 E.foreground = lambda ctx, t: None       # no stock drum in front
 
-_synth0 = _voices.synth
 
 
-def _synth_trim(text, vkey, out_path=None):
-    path, dur = _synth0(text, vkey, out_path)
-    x, sr = _sf.read(path)
-    x = _np.abs(x if x.ndim == 1 else x.mean(1))
-    idx = _np.where(x > 0.02 * x.max())[0]
-    return path, min(dur, idx[-1] / sr + 0.3)
-
-
-_voices.synth = _synth_trim
-E.CAST['boy'] = dict(pal=None, voice='boy', size=1, sub='#c9f0c8')
 
 EP = Episode(
-    id='ep36', title='Fill the Bowl to the Brim',
-    nugget='Hunger ends when you are full.',
-    nugget_sub='Wanting never ends on its own, so you have to stop it yourself.',
-    source='Tao Te Ching, chapter 9', tod='morning', rain=False, seed=36,
-    quotes=[('Fill your bowl to the brim and it will spill.', 'Tao Te Ching, chapter 9'), ('When hungry, eat.', 'Zen saying')])
+    id='ep36', title='One Samosa Too Many',
+    nugget='Is your tummy hungry, or just your eyes?',
+    source='Tao Te Ching, chapter 9', tod='morning', rain=False, seed=36, rules=True, tts='eleven')
 
 EP.lines([
-    ('n1a', 'narrator', 'Behind the tea stall, the boy dropped a whole tray of samosas.'),
-    ('n1b', 'narrator', 'For one minute, nobody was looking.'),
-    ('n2a', 'narrator', 'Tiger snatched one, and raced back to the blue drum.'),
-    ('n2b', 'narrator', 'Hot, crisp, full of potato. Perfect.'),
-    ('n3', 'narrator', 'Tiger went back for a second. Then a third.'),
-    ('w1', 'whisker', 'Three. That is a feast.'),
-    ('t1', 'tiger', 'There are nine left!'),
-    ('w2', 'whisker', 'There were nine before, too.'),
-    ('n5', 'narrator', 'Tiger was already gone. The fourth was easy. The fifth was easy.'),
-    ('n6', 'narrator', 'On the sixth, Tiger got greedy, and tried for two at once.'),
-    ('n7a', 'narrator', "Three-legged, Tiger knocked over the boy's steel tumbler."),
-    ('n7b', 'narrator', 'It rang like a temple bell.'),
-    ('n8', 'narrator', 'The boy turned around.'),
-    ('b1', 'boy', 'Chor! Thief!'),
-    ('n9', 'narrator', 'Tiger ran. Over the crate, under the cart.'),
-    ('n10', 'narrator', 'One samosa fell from the paw. The other fell from the mouth.'),
-    ('n11', 'narrator', 'Tiger dived behind the dustbins, heart hammering, and peered out.'),
-    ('n12', 'narrator', 'Kaalu was already eating the dropped samosas, very pleased with life.'),
-    ('n13a', 'narrator', 'Tiger slunk back to the blue drum. The stash was gone.'),
-    ('n13b', 'narrator', 'The crows had found it, while Tiger was busy fetching more.'),
-    ('n14', 'narrator', 'Tiger had nothing at all.'),
-    ('n15', 'narrator', 'Beside Whisker sat one samosa, untouched.'),
-    ('w3a', 'whisker', 'I took one.'),
-    ('w3b', 'whisker', 'When you went for your fourth, I came home.'),
-    ('w4', 'whisker', 'Half is yours. I am an old cat. I do not need much.'),
-    ('n16', 'narrator', 'Tiger ate the half very slowly.'),
-    ('t2', 'tiger', 'I had five. I could have kept them.'),
-    ('w5a', 'whisker', 'You could have kept three. Three was enough.'),
-    ('w5b', 'whisker', 'It was the fourth that cost you the other three.'),
-    ('t3', 'tiger', 'How did you know when to stop?'),
-    ('w6', 'whisker', 'I asked myself whether I was still hungry, or only still wanting.'),
-    ('w7', 'whisker', 'Hunger ends when you are full. Wanting never ends on its own.'),
+    ('co1', 'narrator', '[excited] Samosas! A whole tray of them! All over the ground!'),
+    ('co2', 'narrator', '[playfully] One for Tiger. Two for Tiger. Three for Tiger! [whispers] And then he looked back.'),
+    ('co3', 'tiger', '[whispers] Just... one... more.'),
+    ('n1a', 'narrator', '[playfully] Oops! The tea boy had dropped the samosas. [whispers] And nobody was looking.'),
+    ('n2a', 'narrator', '[excited] So Tiger grabbed one, and zoomed home to the blue drum. Hot! Crispy! Full of potato!'),
+    ('n3', 'narrator', '[playfully] Then back for number two. And back for number three.'),
+    ('w1', 'whisker', '[warmly] Three! What a feast. Come and eat with me.'),
+    ('t1', 'tiger', "[breathless] I can't! There are nine more!"),
+    ('n5', 'narrator', '[playfully] And off he went. Number four was easy. Number five was easy.'),
+    ('n6', 'narrator', '[amused] And at number six, he took one in his mouth. And one in his paw.'),
+    ('n7a', 'narrator', "[worried] But you can't run very well on three legs. [playfully] Crash! Went the tea boy's cup. Ting, ting, ting."),
+    ('n8', 'narrator', '[whispers] And the tea boy... turned... around. [shouting] Hey!'),
+    ('n9', 'narrator', '[excited] Run, Tiger! Over the crate! Under the cart!'),
+    ('n10', 'narrator', '[playfully] Plop, went one samosa. Plop, went the other.'),
+    ('n11', 'narrator', '[breathless] He hid behind the dustbins. Boom, boom, boom, went his heart.'),
+    ('n12', 'narrator', '[laughing] And round the corner, Kaalu was having a very nice lunch.'),
+    ('n13a', 'narrator', '[sad] So Tiger crept home to his pile of samosas. [worried] And it was gone! Every crumb! The crows had found it.'),
+    ('t2', 'tiger', "[crying] I had five, Whisker. And now I haven't got any."),
+    ('w3', 'whisker', "[gently] Oh, come here. Did the boy frighten you?"),
+    ('t3', 'tiger', "[small voice] Yes. [softly] I wasn't even hungry any more. I just kept thinking, what if there's none tomorrow?"),
+    ('w4', 'whisker', '[softly] I know that thought. I was hungry for a whole winter once. [sad] My tummy forgot it. My eyes never did.'),
+    ('n15', 'narrator', '[whispers] And there, next to Whisker, was one samosa. He had kept it warm.'),
+    ('w5', 'whisker', "[warmly] Half for you. Half for me."),
+    ('n16', 'narrator', '[softly] And Tiger ate it slowly. It was the best one of all.'),
+    ('t4', 'tiger', "[happily] I'm full, Whisker. [surprised] And it was only half!"),
+    ('w6', 'whisker', "[chuckles] It's bigger when there are two of us."),
+    ('t5', 'tiger', "[softly] Do you ever want one more, and one more, and one more? [warmly] Me too. Now I ask my tummy first."),
+    ('w7', 'whisker', "[softly] And if you're scared there won't be any tomorrow, little one, come and tell me. We'll share."),
 ])
 
 # ------------------------------------------------------------------ Tiger's kinked tail
@@ -547,12 +533,21 @@ def L0(shot, lid, k=0.0):
 FSFX = {}     # shot -> [(fraction, name)], turned into seconds once the timing is known
 WIDE_A = (610, 1500, 1.2)
 
+# 0 cold open
+EP.shot('cold1', lines=['co1'], pre=0.4, post=0.3, music='playful', **NOPUD, rays=0.35, cam=move((760, 1660, 1.6), (780, 1700, 2.1)), props_back=[WD, BOYP(), TUMBP(), TRAYP(0)],
+        actors=[tiger(look=(0.9, 0.1), eye=1.15, mood='alert', brows=-0.4, smile=0.8, tail=0.8)])
+EP.shot('cold2', lines=['co2'], pre=0.2, post=0.4, **NOPUD, rays=0.35, cam=move((T_HOME[0] - 40, 1760, 1.9), (T_HOME[0] - 40, 1760, 2.1)), props_back=[WD, STASHP(3)],
+        actors=[tiger(look=lambda tl, d: (-0.6, 0.6) if tl < d - 2.0 else (0.9, 0.0), eye=1.1, smile=1, brows=-0.3, tail=0.9)])
+EP.shot('cliffhanger', lines=['co3'], pre=0.4, post=1.2, music='tension', **NOPUD, rays=0.35, cam=move((T_HOME[0], 1770, 2.2), (T_HOME[0], 1765, 2.8)), props_back=[WD, STASHP(3)],
+        actors=[tiger(look=(0.9, 0.0), eye=1.2, mood='alert', brows=-0.2, smile=0.3, tail=0.9)])
+intro_slot(EP, **NOPUD)
+
 # 1 title
 EP.shot('title', dur=4.4, tod='morning', cam=move((540, 820, 1.02), (540, 1010, 1.02)), music='intro', **NOPUD, rays=0.35,
         props_back=[WD, TUMBP()], actors=[whisker(), tiger(look=(0.3, 0.2), eye=0.9, tail=0.4)])
 
 # 2 the spill
-EP.shot('spill', lines=['n1a', 'n1b'], pre=0.5, gap=0.1, post=0.5, music='playful', **NOPUD, rays=0.35,
+EP.shot('spill', lines=['n1a'], pre=0.5,  post=0.5, music='playful', **NOPUD, rays=0.35,
         cam=move((640, 1500, 1.2), (760, 1660, 1.75)), sfx=[(0.5, 'thud'), (0.9, 'tap')],
         props_back=[WD, BOYP(), TUMBP(), TRAYP(0)],
         actors=[whisker(eye=ease(0.0, 0.4, 1.0, 1.8), eye_open_r=0.0, look=(0.9, 0.5)),
@@ -561,7 +556,7 @@ EP.shot('spill', lines=['n1a', 'n1b'], pre=0.5, gap=0.1, post=0.5, music='playfu
 
 # 3 the first one
 W1, C1, TK1, ST1 = trips([(0.05, 0.25, 0.33, 0.52)], 0, 0)
-EP.shot('first', lines=['n2a', 'n2b'], pre=0.4, gap=0.3, post=0.6, **NOPUD, rays=0.35,
+EP.shot('first', lines=['n2a'], pre=0.4, post=0.6, **NOPUD, rays=0.35,
         cam=move((640, 1640, 1.45), (470, 1760, 2.1), 3.2, 6.0),
         props_back=[WD, BOYP(), TUMBP(), ('tray', TRAY[0], TRAY[1], 0.9, dict(taken=TK1)),
                     ('stash', STASH[0], STASH[1], 0.9, dict(n=ST1))],
@@ -579,7 +574,7 @@ FSFX['more'] = [(0.03, 'runsteps'), (0.27, 'runsteps'), (0.5, 'runsteps'), (0.74
 
 # 5 "Three. That is a feast."
 TWO = (350, 1700, 1.75)
-EP.shot('three', lines=['w1', 't1', 'w2'], pre=0.5, gap=0.55, post=0.5, music='calm', **NOPUD, rays=0.3,
+EP.shot('three', lines=['w1', 't1'], pre=0.5, gap=0.55, post=0.5, music='calm', **NOPUD, rays=0.3,
         cam=move(TWO, (360, 1690, 1.9)),
         props_back=[WD, STASHP(3)],
         actors=[whisker(eye=0.5, eye_open_r=0.0, look=(0.8, 0.6), head_lift=0.4, smile=0.3),
@@ -613,7 +608,7 @@ EP.shot('sixth', lines=['n6'], pre=0.3, post=0.8, music='tension', **NOPUD, rays
 HIT = 0.36
 W5 = Walker('tiger', [(0.0, T_PK, GY), (0.06, T_PK, GY), (0.62, 490, GY), (1.0, 490, GY)], TS, step=0.05, tail_up=0.5, bob=16,
             eye=lambda tl, d: 1.0 if tl / d < HIT else 1.25)
-EP.shot('tumbler', lines=['n7a', 'n7b'], pre=0.3, gap=0.5, post=0.9, **NOPUD, rays=0.3,
+EP.shot('tumbler', lines=['n7a'], pre=0.3, post=0.9, **NOPUD, rays=0.3,
         cam=move((640, 1730, 2.0), (600, 1740, 2.3), shake=0.0),
         props_back=[WD, BOYP(), ('tumbler', TUMB[0], TUMB[1], 0.95,
                                  dict(fall=lambda tl, d: smooth((tl / d - HIT) / 0.05),
@@ -625,14 +620,14 @@ EP.shot('tumbler', lines=['n7a', 'n7b'], pre=0.3, gap=0.5, post=0.9, **NOPUD, ra
 FSFX['tumbler'] = [(HIT, 'clang'), (HIT + 0.02, 'bell'), (HIT + 0.3, 'bell')]
 
 # 9 the boy turns around
-TURN = lambda tl, d: tl >= L0('turn', 'n8', 0.75)
-GRAB = lambda tl, d: tl >= L0('turn', 'b1', 0.0) - 0.25
-EP.shot('turn', lines=['n8', 'b1'], pre=0.5, gap=0.5, post=0.7, music='none', **NOPUD, rays=0.3,
+TURN = lambda tl, d: tl >= L0('turn', 'n8', 0.6)
+GRAB = lambda tl, d: tl >= L0('turn', 'n8', 0.85)
+EP.shot('turn', lines=['n8'], pre=0.5, post=0.9, **NOPUD, rays=0.3,
         cam=move((780, 1600, 1.9), (805, 1570, 2.1)),
         props_back=[('boy', BOY[0], BOY[1], BS,
                      dict(face=lambda tl, d: -1 if TURN(tl, d) else 1, arm=lambda tl, d: 0.0 if TURN(tl, d) else 1.0,
                           angry=lambda tl, d: 1.0 if TURN(tl, d) else 0.0, broom=lambda tl, d: 1 if GRAB(tl, d) else 0,
-                          mouth=lambda tl, d: EP.mouth('boy', EP.shots[SI['turn']].start + tl) if TURN(tl, d) else 0.4 * abs(math.sin(tl * 7)))),
+                          mouth=lambda tl, d: (0.8 if GRAB(tl, d) else 0.0) if TURN(tl, d) else 0.4 * abs(math.sin(tl * 7)))),
                     ('tumbler', TUMB[0], TUMB[1], 0.95, dict(fall=1.0)), TRAYP(7)],
         sfx=[])
 FSFX['turn'] = []
@@ -678,7 +673,7 @@ def _drop(ch, x0, rest, dy0):
 
 CRATE = (760, 1915)
 CH = Chase(1220, -260, 0.8, jump=CRATE[0])
-EP.shot('chase', lines=['n9'], pre=0.25, post=0.3, music='tension', **NOPUD, rays=0.3, props=False,
+EP.shot('chase', lines=['n9'], pre=0.25, post=0.3, **NOPUD, rays=0.3, props=False,
         cam=FnCam(lambda tl, d: (560 + 4 * math.sin(tl * 31), 1560 + 4 * math.cos(tl * 27), 1.28)),
         props_back=[('bigcrate', CRATE[0], CRATE[1], 1.0),
                     ('boy', lambda tl, d: lerp(1560, 980, smooth(tl / d)), 1870, BS,
@@ -698,7 +693,7 @@ EP.shot('drop', lines=['n10'], pre=0.2, post=0.4, **NOPUD, rays=0.3, props=False
 FSFX['drop'] = [((1250 - DROP_P) / 1500 + 0.1, 'tap1'), ((1250 - DROP_M) / 1500 + 0.1, 'tap1')]
 
 # 11 behind the dustbins
-EP.shot('hide', lines=['n11'], pre=0.4, post=0.8, **NOPUD, rays=0.25, props=False, music='sad',
+EP.shot('hide', lines=['n11'], pre=0.4, post=0.8, **NOPUD, rays=0.25, props=False,
         cam=move((620, 1700, 1.75), (660, 1720, 2.1)), sfx=[(1.2, 'thud'), (1.75, 'thud'), (2.3, 'thud'), (2.85, 'thud'), (3.4, 'thud'), (3.95, 'thud'), (4.5, 'thud')],
         props_front=[('dustbin', 390, 1935, 1.3), ('dustbin', 600, 1945, 1.35),
                      ('heart', 820, 1700, 1.2, dict(a=ease(0, 1, 1.0, 1.5)))],
@@ -725,36 +720,33 @@ def crow_fly(i, t0):
             0.95, dict(landed=lambda tl, d: 1.0 if tl < t0 else 0.0, face=1))
 
 
-EP.shot('gone', lines=['n13a', 'n13b'], pre=0.4, gap=0.3, post=0.7, music='sad', **NOPUD, rays=0.3, fade=True,
+EP.shot('gone', lines=['n13a'], pre=0.4, post=0.7, music='sad', **NOPUD, rays=0.3, fade=True,
         cam=move((560, 1560, 1.3), (440, 1620, 1.6)), sfx=[(1.0, 'crow'), (2.4, 'crow'), (1.2, 'whoosh')],
         props_back=[WD, STASHP(0, crumbs=1.0)],
         props_front=[crow_fly(0, 1.0), crow_fly(1, 1.5)],
         actors=[whisker(eye=0.4, eye_open_r=0.0, look=(0.9, 0.5), head_lift=0.3), W6])
 
-# 14 nothing at all
-EP.shot('nothing', lines=['n14'], pre=0.6, post=1.0, **NOPUD, rays=0.25,
-        cam=move((T_HOME[0], 1790, 2.3), (T_HOME[0], 1780, 2.7)),
-        props_back=[WD, STASHP(0, crumbs=1.0)],
-        actors=[tiger(look=(-0.4, 0.9), eye=0.8, brows=-0.9, smile=-0.6, head_dy=10, tail=0.0)])
-
-# 15 one samosa, untouched
+# 14 heart to heart: nothing at all
 ONE = (318, 1532)
-EP.shot('one', lines=['n15'], pre=0.5, post=0.8, music='reveal', **NOPUD, rays=0.4,
+DRUMW = dict(eye=0.6, eye_open_r=0.0, look=(0.8, 0.6), head_lift=0.5)
+EP.shot('nothing', lines=['t2', 'w3'], pre=0.6, gap=0.5, post=0.4, **NOPUD, rays=0.25, cam=move(TWO, (345, 1690, 1.9)), props_back=[WD, STASHP(0, crumbs=1.0)],
+        props_front=[cheek('tiger', T_HOME, scale=TS, a=ease(0, 1, 1, 2))],
+        actors=[whisker(brows=-0.6, **DRUMW), tiger(look=ease_look((-0.2, 0.8), (-0.8, -0.7), 4, 5), eye=0.95, tail=0.0, **SAD)])
+EP.shot('tomorrow', lines=['t3'], pre=0.3, post=0.5, music='calm', **NOPUD, rays=0.25, cam=close('tiger', T_HOME, 1.9, 2.2, scale=TS), props_back=[WD, STASHP(0, crumbs=1.0)],
+        actors=[tiger(look=ease_look((-0.6, -0.5), (0, 0.7), 1.5, 2.5), eye=0.9, tail=0.0, **SAD)])
+EP.shot('winter', lines=['w4'], pre=0.4, post=0.6, **NOPUD, rays=0.25, cam=move(TWO, (330, 1690, 1.95)), props_back=[WD, STASHP(0, crumbs=1.0)],
+        actors=[whisker(eye=0.55, eye_open_r=0.0, look=ease_look((0.8, 0.6), (0.2, 0.7), 2, 3.5), head_lift=0.4, brows=-0.7), tiger(look=(-0.8, -0.7), eye=1, brows=-0.7, smile=-0.6, tail=0.2)])
+
+# 15 one samosa, kept warm
+EP.shot('one', lines=['n15'], pre=0.5, post=0.8, music='home', **NOPUD, rays=0.4,
         cam=move((275, 1508, 2.0), (262, 1508, 2.6)), sfx=[(1.6, 'bell')],
         props_back=[WD], props_front=[('samosa', ONE[0], ONE[1], 0.95, dict(glow=ease(0, 1, 0.8, 2.0)))],
         actors=[whisker(eye=0.5, look=(0.6, 0.3), smile=0.5, head_lift=0.5)])
 
-# 16 "I took one. ... I came home."
-EP.shot('took', lines=['w3a', 'w3b'], pre=0.5, gap=0.5, post=0.6, music='wise', **NOPUD, rays=0.3,
-        cam=move(TWO, (340, 1690, 1.9)),
-        props_back=[WD, STASHP(0, crumbs=1.0)], props_front=[('samosa', ONE[0], ONE[1], 0.95, dict(glow=0.4))],
-        actors=[whisker(eye=0.55, eye_open_r=0.0, look=(0.8, 0.6), smile=0.4, head_lift=0.5),
-                tiger(look=(-0.8, -0.7), eye=1.0, brows=-0.6, tail=0.2)])
-
 # 17 "Half is yours."
 HALF_REST = (402, 1916)
-HK = lambda tl, d: smooth((tl - L0('half', 'w4', 0.22)) / 0.9)
-EP.shot('half', lines=['w4'], pre=0.5, post=0.8, **NOPUD, rays=0.3,
+HK = lambda tl, d: smooth((tl - L0('half', 'w5', 0.22)) / 0.9)
+EP.shot('half', lines=['w5'], pre=0.5, post=0.8, **NOPUD, rays=0.3,
         cam=move((340, 1690, 1.9), (360, 1700, 2.0)), sfx=[],
         props_back=[WD, STASHP(0, crumbs=1.0)],
         props_front=[('samosa', ONE[0] - 6, ONE[1], 0.95, dict(half=1.0)),
@@ -773,31 +765,22 @@ EP.shot('ate', lines=['n16'], pre=0.5, post=1.2, **NOPUD, rays=0.35,
         actors=[Actor('tiger', 'walk', at=(498, GY), scale=TS, face=-1, tail_up=0.4,
                       head_down=lambda tl, d: 0.85 + 0.12 * abs(math.sin(tl * 2.6)), mouth=lambda tl, d: 0.6 * abs(math.sin(tl * 2.6)), eye=0.5)])
 
-# 19 "I had five."  "Three was enough."
-EP.shot('five', lines=['t2', 'w5a', 'w5b'], pre=0.5, gap=0.55, post=0.6, **NOPUD, rays=0.3,
-        cam=move(TWO, (340, 1685, 1.95)),
-        props_back=[WD, STASHP(0, crumbs=0.6)],
-        actors=[whisker(eye=0.55, eye_open_r=0.0, look=(0.8, 0.6), smile=0.4, head_lift=0.5),
-                tiger(look=lambda tl, d: (-0.2, 0.8) if tl < L0('five', 't2', 1.0) else (-0.8, -0.7), eye=0.9, brows=-0.6,
-                      smile=-0.3, head_dy=lambda tl, d: 8 if tl < L0('five', 't2', 1.0) else 0, tail=0.2)])
-
-# 20 "How did you know when to stop?"
-EP.shot('how', lines=['t3'], pre=0.5, post=0.6, **NOPUD, rays=0.3,
-        cam=move((T_HOME[0], 1790, 2.4), (T_HOME[0], 1780, 2.7)),
+# 19 full
+EP.shot('full', lines=['t4', 'w6'], pre=0.5, gap=0.5, post=0.8, music='playful', **NOPUD, rays=0.3, cam=move(TWO, (340, 1685, 1.95)), props_back=[WD],
+        actors=[whisker(smile=1, **DRUMW), tiger(look=(-0.8, -0.7), eye=1.0, brows=-0.3, smile=1.2, tail=0.8)])
+# 20 Tiger, to the children
+EP.shot('ask_tummy', lines=['t5'], pre=0.6, post=4.2, tod='sunset', fade=True, music='home', **NOPUD, rays=0.4, cam=move((350, 1700, 1.95), (355, 1660, 1.65)), props_back=[WD],
+        actors=[whisker(eye=0.45, eye_open_r=0.0, look=(0.8, 0.6), head_lift=0.4, smile=1), tiger(look=EYES, eye=1, brows=-0.2, smile=0.9, tail=0.6)])
+story_end(EP, 't5')
+# 21 the closing card
+EP.shot('end', lines=['w7'], pre=1.0, post=3.5, tod='sunset', music='wise', **NOPUD, rays=0.4, cam=move((400, 1470, 1.3), (410, 1480, 1.42)),
         props_back=[WD],
-        actors=[tiger(look=(-0.8, -0.7), eye=1.1, brows=-0.3, tilt=0.12, tail=0.6)])
+        actors=[whisker(eye=0.3, eye_open_r=0.0, smile=1.0), Actor('tiger', 'curl', at=(470, 1880), scale=TS, eye=0.0, smile=0.8)])
+soften(EP, 'nothing', 'full', 'easy', 'sixth', 'half')
 
-# 21 "still hungry, or only still wanting"
-EP.shot('wanting', lines=['w6'], pre=0.6, post=1.0, music='finale', **NOPUD, rays=0.45,
-        cam=move((250, 1508, 2.2), (222, 1495, 2.6)),
-        props_back=[WD], props_front=[('samosa', ONE[0] - 6, ONE[1], 0.95, dict(half=1.0))],
-        actors=[whisker(eye=0.6, look=(0.8, 0.5), smile=0.6, head_lift=0.5)])
-
-# 22 the lesson card
-EP.shot('end', lines=['w7'], pre=0.8, post=3.5, tod='sunset', **NOPUD, rays=0.4, cam=move((400, 1470, 1.3), (410, 1480, 1.42)),
-        props_back=[WD],
-        actors=[whisker(eye=0.0, smile=1.0), Actor('tiger', 'curl', at=(470, 1880), scale=TS, eye=0.0, smile=0.8)])
-
+# the 2:59 download copy
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('cold2', 'drop', 'full', 'more'), hold={'ask_tummy': 2.2, 'end': 1.8})
 
 SI = {s.name: i for i, s in enumerate(EP.shots)}
 
@@ -833,5 +816,7 @@ _score.Mix.sfx_at = _sfx
 # fraction-timed sounds need the shot lengths
 EP.build()
 for _name, _items in FSFX.items():
+    if _name not in SI:      # left out of the 2:59 copy
+        continue
     _s = EP.shots[SI[_name]]
     _s.sfx = list(_s.sfx) + [(f * _s.dur, nm) for f, nm in _items]
