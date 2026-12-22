@@ -71,6 +71,8 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   bottom video should be showing"): this season (previous, up next), other seasons, then every other series; one tap plays.
   Upright screens: a row under the player. Wide screens: a column in the empty space on the right. Hidden in full screen and
   on the audio screen. The row must leave the title below the captions (`player_guard.js` checks both modes).
+  Never size the player with `100dvh`: the installed app on Kunal's phone reports it ~28px too tall, which hid the bottom bar
+  under the row. Use the measured `--vh`; `player_guard.js` tests that phone too.
 - **The share message can be edited** before sending (Kunal 2026-12-22), with a pencil icon; the link stays separate.
 - "Auto next" is on by default: never claim "no autoplay". Never show a badge or certificate the site hasn't earned.
 
