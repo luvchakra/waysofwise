@@ -1,7 +1,7 @@
 """Voice casting + TTS with caching. Kokoro-onnx, post-processed with ffmpeg rubberband."""
 import os, re, hashlib, json, subprocess, tempfile
 import numpy as np, soundfile as sf
-from . import hindi
+from . import hindi, eleven
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODELS = os.path.join(ROOT, 'models')
@@ -97,7 +97,7 @@ MOODS = {   # speed multiplier, pitch multiplier, gain dB, pause after the phras
     'thinking': (0.92, 0.99, -0.5, 0.3),
     'sure': (0.97, 1.0, 0.5, 0.24),
 }
-_TAG = re.compile(r'\[(\w+)\]')
+_TAG = re.compile(r'\[(\w[\w ]*)\]')   # one word, or an Eleven v3 tag of a few words
 
 
 def strip_moods(text):
@@ -227,7 +227,27 @@ def auto_moods(text):
     return ' '.join(out) if out else text
 
 
+def _synth_eleven(text, vkey):
+    """An ElevenLabs line (whisker/eleven.py), close and dry: only a rumble filter, no compressor, no EQ, no reverb."""
+    src = eleven.mp3(text, vkey)
+    os.makedirs(CACHE, exist_ok=True)
+    path = os.path.join(CACHE, os.path.basename(src)[:-4] + '_e1.wav')
+    if not os.path.exists(path):
+        with tempfile.NamedTemporaryFile(suffix='.wav', delete=False) as tf:
+            out = tf.name
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-af', 'highpass=f=70,aresample=44100:resampler=soxr',
+                        '-ac', '1', out], check=True)
+        b, _ = sf.read(out)
+        os.remove(out)
+        b = _finish(b, 0)
+        sf.write(path, b / (np.max(np.abs(b)) + 1e-9) * 0.9, 44100)
+    info = sf.info(path)
+    return path, info.frames / info.samplerate
+
+
 def synth(text, vkey, out_path=None):
+    if eleven.handles(vkey):
+        return _synth_eleven(text, vkey)
     """Returns (path, duration). Cached by text+voice settings. Text may carry [mood] tags."""
     v = VOICES[vkey]
     if v.get('engine') == 'edge':

@@ -5,7 +5,7 @@ Moods (set per shot with music='...', lasting until the next change):
 SFX names (per shot sfx=[(t_local, name), ...]):
   splash, crow, footsteps, whoosh, tap, drips, meow, thud, bell
 """
-import os, subprocess, tempfile
+import os, re, subprocess, tempfile
 import numpy as np, soundfile as sf
 from scipy.signal import lfilter, fftconvolve, resample_poly
 
@@ -34,8 +34,19 @@ MUSIC_DUCK = 0.68   # music falls to 32% under speech
 SFX_DUCK = 0.5      # rain and effects fall to 50% under speech
 
 
+LOUDNESS = -15.0   # LUFS for the whole episode: voices sound close on a phone, and level with the series intro (-14)
+
+
+def loudness(path):
+    """Integrated loudness (EBU R128) of a file, in LUFS."""
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', path, '-af', 'ebur128=framelog=quiet', '-f', 'null', '-'],
+                       capture_output=True, text=True).stderr
+    return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', r)[-1])
+
+
 class Mix:
     def __init__(self, total, seed=1):
+        self.loud = False   # True = master at LOUDNESS (episodes with ElevenLabs voices)
         self.N = int((total + 0.5) * SR)
         self.total = total
         self.mus = np.zeros(self.N)
@@ -220,6 +231,11 @@ class Mix:
             ph = 2 * np.pi * np.cumsum(f) / SR
             s = (np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.3 * np.sin(3 * ph)) * adsr(m, 0.05, 0.3, 0.8, 0.15)
             self.add(self.sfx, t, lp(s, 3000), 0.08)
+        elif name == 'plop':   # a clean, tonal water plop (no noise burst)
+            for dt, f0, g in ((0.0, 260, 0.30), (0.09, 420, 0.14), (0.17, 560, 0.09)):
+                m = int(0.22 * SR); tm = np.arange(m) / SR
+                d = np.sin(2 * np.pi * np.cumsum(f0 * (1 + 1.4 * tm / 0.22)) / SR) * np.exp(-tm * 22) * np.minimum(tm / 0.004, 1)
+                self.add(self.sfx, t + dt, d, g)
         elif name == 'thud':
             m = int(0.5 * SR); tm = np.arange(m) / SR
             self.add(self.sfx, t, np.sin(2 * np.pi * (60 + 40 * np.exp(-tm * 20)) * tm) * np.exp(-tm * 10), 0.3)
@@ -351,8 +367,9 @@ class Mix:
         with tempfile.NamedTemporaryFile(suffix='.wav', delete=False) as tf:
             raw = tf.name
         sf.write(raw, mix, SR, subtype='FLOAT')
+        gain = LOUDNESS - loudness(raw) if self.loud else 0.0
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw, '-af',
-                        'alimiter=limit=0.89:attack=5:release=80:level=disabled', '-ac', '2', '-c:a', 'pcm_s16le', path], check=True)
+                        f'volume={gain:.2f}dB,alimiter=limit=0.89:attack=5:release=80:level=disabled', '-ac', '2', '-c:a', 'pcm_s16le', path], check=True)
         os.remove(raw)
 
     def master(self, path):
@@ -380,7 +397,7 @@ SWELL_GAIN = 2.4    # a story-end swell is the only sound in its last seconds: i
 CUE_MIN = 18.0      # a cue plays at least this long before another cue may replace it (no choppy restarts)
 FUN = ('slide_up', 'slide_down', 'wahwah', 'sparkle', 'tada', 'tiptoe')
 # Kunal 2026-12-19: "lot of noise in overall sound": series-rules episodes keep only tonal effects (no noise bursts)
-RULES_SFX = FUN + ('bell', 'chirp', 'meow')
+RULES_SFX = FUN + ('bell', 'chirp', 'meow', 'plop', 'drips')
 
 
 def load_cue(f):
@@ -397,6 +414,7 @@ def build_audio(ep, path):
     from .engine import CAST
     from .voices import VOICES
     m = Mix(ep.total, ep.seed)
+    m.loud = getattr(ep, 'tts', None) == 'eleven'
     rules = getattr(ep, 'rules', False)
     if rules:
         from .rules import cue_file
