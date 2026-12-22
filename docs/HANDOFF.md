@@ -65,7 +65,8 @@ This is a snapshot. Where it disagrees with the repo (`CLAUDE.md`, `docs/rules/`
     the same PR.
 11. Signed-out visitors can't play anything; no individual's name on episodes; downloads only for admins in the admin
     portal (Reel copy at most 2:59). No feature flag on new episodes unless Kunal asks; never switch a flag on yourself.
-12. **The Message toggle (story-only ending) is for Whisker episodes only** (Kunal, 2026-12-19 15:23 UTC).
+12. **No Message toggle any more**: every video plays to its own end (Kunal, 2026-12-22). Quality, Auto next and Watch
+    offline are inside the player's gear.
 13. Write to Kunal in plain, short, full sentences. Lead with the result. Times in India time. When he asks for hourly
     updates, give them until the work is done. Resolve finished threads without asking. DPDP work is on hold.
 
