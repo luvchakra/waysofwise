@@ -31,6 +31,9 @@ Episodes opt in with `Episode(..., rules=True)` (first: ep37, season 4 episode 1
 11. **Render on GitHub:** push a branch `render/whisker-<anything>`; workflow "Whisker series-rules render" renders the
     ids in `rules-episodes.txt` and commits `review/<id>.mp4` back to that branch.
 12. **Admin downloads fit 2:59.** Kunal 2026-12-19: "keep it like that, when i download from admin portal make it 2 min 59 second". The render also makes a Reel copy (WHISKER_REEL=1: no source card, tighter pauses, at most 2:59); "Whisker series-rules publish" (push publish/whisker-*) puts the site video at <id>.mp4 (old one kept at orig/) and the Reel copy at reel/<id>.mp4 + reel/text/<id>.mp4, which /api/video serves for admin downloads.
+    A story longer than about 3:30 needs `rules.reel_cut(EP, shots=(...), lines=(...), hold={...})` at the end of its file: it
+    names the shots and lines the Reel copy leaves out (keep the cold open, the heart talk and the ending). ElevenLabs lines
+    are spoken 1.1x faster in the Reel copy only. Check that `WHISKER_REEL=1` builds at 179 s or less before you render.
 13. **Clean sound** (Kunal 2026-12-19: "clean up the sound properly, remove any unnecessary code or filters"):
     series-rules episodes use `Mix.master_clean`: no tanh soft clipper (it distorted loud words), no reverb on music or
     effects, no fake stereo delay; one look-ahead limiter at the end.

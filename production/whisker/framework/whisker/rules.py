@@ -36,6 +36,21 @@ MOOD_CUE = {'intro': 'morning', 'sad': 'calm', 'tension': 'twist', 'finale': 'ho
 FUN = ('slide_up', 'slide_down', 'wahwah', 'sparkle', 'tada', 'tiptoe')
 
 
+def reel_cut(ep, shots=(), lines=(), hold=None):
+    """Call at the end of a story file: in the 2:59 Reel copy these shots and lines are left out, so the story still
+    makes sense and fits. hold = {shot: seconds} shortens a shot's closing pause. The site copy is not touched."""
+    if os.environ.get('WHISKER_REEL') != '1':
+        return
+    known = {s.name for s in ep.shots}
+    assert set(shots) <= known and set(lines) <= set(ep.L), 'reel_cut names a shot or line that does not exist'
+    ep.shots = [s for s in ep.shots if s.name not in shots]
+    for s in ep.shots:
+        s.line_ids = [i for i in s.line_ids if i not in lines]
+        if hold and s.name in hold:
+            s.post = hold[s.name]
+    ep.title_hold = 3.0
+
+
 def cue_file(name):
     f = os.path.join(MUSIC_DIR, MOOD_CUE.get(name, name) + '.mp3')
     return f if os.path.exists(f) else None

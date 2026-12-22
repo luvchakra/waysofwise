@@ -14,7 +14,8 @@ Hindi audio for Season 1 (ep01-12) lives at R2 `hi/`.
 - **Whisker is Tiger's big brother** (Kunal, 2026-12-22). Both are emotionally intelligent: they hear each other, say how
   they really feel and talk heart to heart, and both also talk to the children watching. Whisker asks, listens and tells
   his own story; Tiger finds the answer himself. It is a story, never a message with characters around it.
-- **S1 ep 1 and 2 remakes wait for Kunal's OK** before they are published (2026-12-22: "tell me when I can review it").
+- **S1 ep 1 and 2 remakes are approved** (Kunal, 2026-12-22: "go live with the first 2 episodes"). The old Hindi audio does
+  not match a rewritten story, so a remade episode drops its `langs` in `episodes.json` until Hindi is redone.
 - Kunal's notes on the S4E1 remake (2026-12-19), for every remake: **slower pace on the website version; Tiger
   expresses his feelings and connects with the children, heart to heart; Whisker's suggestions heartfelt, not
   preachy; clean sound, remove unnecessary code or filters.**

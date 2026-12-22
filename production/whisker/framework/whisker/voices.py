@@ -231,11 +231,14 @@ def _synth_eleven(text, vkey):
     """An ElevenLabs line (whisker/eleven.py), close and dry: only a rumble filter, no compressor, no EQ, no reverb."""
     src = eleven.mp3(text, vkey)
     os.makedirs(CACHE, exist_ok=True)
-    path = os.path.join(CACHE, os.path.basename(src)[:-4] + '_e1.wav')
+    # the 2:59 Reel copy speaks a touch faster, pitch kept (as ep37's)
+    fast = os.environ.get('WHISKER_REEL') == '1'
+    path = os.path.join(CACHE, os.path.basename(src)[:-4] + ('_e1x110.wav' if fast else '_e1.wav'))
     if not os.path.exists(path):
         with tempfile.NamedTemporaryFile(suffix='.wav', delete=False) as tf:
             out = tf.name
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-af', 'highpass=f=70,aresample=44100:resampler=soxr',
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-af',
+                        'highpass=f=70,aresample=44100:resampler=soxr' + (',atempo=1.1' if fast else ''),
                         '-ac', '1', out], check=True)
         b, _ = sf.read(out)
         os.remove(out)

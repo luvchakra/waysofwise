@@ -96,7 +96,7 @@ EP.shot('title', dur=4.0, cam=move((540, 760, 1.02), (540, 940, 1.02)), actors=[
 # ---- the story
 EP.shot('wide', lines=['n1'], pre=0.3, post=0.3, cam=move(WIDE, (380, 1590, 1.75)), actors=[W_CURL()], mud=0.85,
         sfx=[(1.0, 'drips')])
-EP.shot('runs_in', lines=['t1'], pre=0.3, post=0.2, cam=move((420, 1560, 1.45), (438, 1590, 1.6)), mud=0.85,
+EP.shot('runs_in', lines=['t1'], pre=0.3, post=0.2, cam=move((410, 1560, 1.45), (438, 1590, 1.6)), mud=0.85,
         actors=[W_CURL(eye_open_r=ease(0, 0.8, 0.4, 0.9)),
                 Actor('tiger', 'run', at=(1000, 1640), to=(640, 1740), move=(0, 1.3), then='sit', look=TO_W, mood='alert',
                       brows=1, fur_spiky=1)])
@@ -183,3 +183,8 @@ EP.shot('all_clear', lines=['t16'], pre=0.4, post=4.2, mud=0.0, wet=0.5, tod='su
         actors=[W(look=TO_T, eye=0.6, smile=1, tilt=0.12), T(look=EYES, eye=1, smile=1.2, tilt=-0.14)])
 EP.shot('end', lines=['w13'], pre=0.8, post=3.5, set='puddle_top', faces=('tiger', 'whisker'), face_y=820, mud=0.0,
         tod='sunset', tiger_eyes=0.85, music='wise', cam=move((560, 960, 1.0), (560, 960, 1.1)))
+
+# the 2:59 download copy: no lane opening, no 'big cat' memory; the heart talk, the waiting and the fish stay
+rules.reel_cut(EP, shots=('wide', 'angry', 'i_know', 'bruno_eats', 'tiger_asks', 'not_working', 'when_small', 'did_it_hurt', 'with_you',
+                          'whisker_too', 'clever', 'he_stayed', 'best_fish'),
+               hold={'all_clear': 2.5, 'end': 2.0})
