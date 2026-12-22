@@ -100,8 +100,12 @@ EP.shot('runs_in', lines=['t1'], pre=0.3, post=0.2, cam=move((410, 1560, 1.45), 
         actors=[W_CURL(eye_open_r=ease(0, 0.8, 0.4, 0.9)),
                 Actor('tiger', 'run', at=(1000, 1640), to=(640, 1740), move=(0, 1.3), then='sit', look=TO_W, mood='alert',
                       brows=1, fur_spiky=1)])
-EP.shot('come_here', lines=['w1'], pre=0.1, post=0.0, mud=0.85, cam=two(),
-        actors=[W(look=TO_T, eye=0.9, brows=-0.5, head_dy=4), T(look=TO_W, mood='alert', brows=1.1, smile=-1.2, fur_spiky=1)])
+# Kunal 2026-12-22 (at 1:06): "the scene seems to be abruptly cut". One unbroken shot: Whisker gets up on "Oh no", Tiger
+# walks over to him on "Come here, little one" and sits down beside him.
+EP.shot('come_here', lines=['w1'], pre=0.9, post=0.7, mud=0.85, cam=move((483, 1590, 1.44), two().a, 0.8, 3.4),
+        actors=[Actor('whisker', 'curl', at=S['CARD'], to=W_AT, rise=(0.35, 1.0), eye=0.9, head_lift=0.35, look=TO_T, brows=-0.5),
+                Actor('tiger', 'walk', at=(640, 1740), to=T_AT, move=(2.2, 3.5), wait='sit', look=TO_W, face=-1, mood='alert',
+                      brows=1.1, smile=-1.2, fur_spiky=1)])
 EP.shot('angry', lines=['t2'], pre=0.0, post=0.0, mud=0.85, cam=Cam(*[(T_AT[0] + 8, T_AT[1] - 110, z) for z in (3.7, 4.0)], shake=0.25),
         actors=[T(look=(-0.5, -0.4), mood='alert', brows=1.4, smile=-1.6, fur_spiky=1, tilt=lambda tl, d: 0.03 * math.sin(tl * 20))])
 EP.shot('i_know', lines=['w2'], pre=0.3, post=0.3, mud=0.85, cam=close_w(),
@@ -171,9 +175,14 @@ EP.shot('he_stayed', lines=['n6'], pre=0.2, post=0.7, mud=0.0, wet=0.5, tod='sun
         cam=move((UW[0] + 30, UW[1] - 60, 3.2), (UW[0] + 30, UW[1] - 60, 3.6)),
         actors=[Actor('tiger', 'sit', at=UW, scale=0.42 / 0.68, look=EYES, eye=1, smile=ease(0, 0.9, 2.8, 4.2),
                       head_dx=lambda tl, d: 1.6 * math.sin(tl * 22) * max(0, 1 - tl / 3.5))])
-EP.shot('half_for_you', lines=['t15'], pre=0.7, post=0.2, mud=0.0, wet=0.5, tod='sunset', music='home', cam=two(1.95, 2.1),
-        props_front=[FISH(330, 1848, 0.75, part='head'), FISH(440, 1852, 0.75, part='tail')],
-        actors=[W(look=(0.7, 0.3), eye=1, smile=0.8, brows=-0.6), T(look=TO_W, eye=1, smile=1.2)])
+# Tiger carries the two halves in by his mouth and lays them down in front of the two of them
+_fx = lambda off, x1: (lambda tl, d: (960 + (T_AT[0] - 960) * min(tl / 1.6, 1) + off) * (1 - smooth((tl - 1.6) / 0.4)) + x1 * smooth((tl - 1.6) / 0.4))
+_fy = lambda y1: (lambda tl, d: 1722 + (y1 - 1722) * smooth((tl - 1.6) / 0.4))
+EP.shot('half_for_you', lines=['t15'], pre=2.2, post=0.2, mud=0.0, wet=0.5, tod='sunset', music='home',
+        cam=move((445, 1650, 1.7), two(1.95, 2.1).b, 0.6, 3.2),
+        props_front=[FISH(_fx(-128, 330), _fy(1848), 0.75, part='head'), FISH(_fx(-90, 440), _fy(1852), 0.75, part='tail')],
+        actors=[W(look=(0.7, 0.1), eye=1, smile=0.8, brows=-0.6),
+                Actor('tiger', 'walk', at=(960, 1770), to=T_AT, move=(0, 1.6), look=TO_W, eye=1, smile=1.2)])
 EP.shot('best_fish', lines=['w12'], pre=0.3, post=0.6, mud=0.0, wet=0.5, tod='sunset', cam=close_w(2.6, 2.9),
         props_front=[FISH(330, 1848, 0.75, part='head')],
         actors=[W(look=(0.6, 0.3), eye=0.8, smile=1.2, brows=-0.7, tilt=0.08)])

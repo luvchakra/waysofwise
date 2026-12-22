@@ -134,7 +134,10 @@ WIDE = (540, 960, 1.0)
 # ---------------------------------------------------------------- actors
 class Actor:
     """pose: sit | curl | walk | run | eat | lick.  at/to: spots; move=(t0, t1) seconds for walking.
-    then: pose after arriving (default 'sit')."""
+    then: pose after arriving (default 'sit').
+    wait='sit': the pose until the walk starts (move's t0).
+    rise=(t0, t1) with pose 'curl': the lying cat gets up into 'sit' (and glides to `to`, if given), so that a lying shot
+    never jumps to a sitting one (tools/jump_check.py)."""
 
     def __init__(self, char, pose='sit', at=(540, 1700), to=None, move=None, then='sit', scale=None, **kw):
         self.char, self.pose, self.at, self.to, self.move, self.then, self.scale, self.kw = char, pose, at, to, move, then, scale, kw
@@ -145,8 +148,12 @@ class Actor:
         x, y = self.at
         pose = self.pose
         face = kw.pop('face', None)
+        rise, up = kw.pop('rise', None), None
+        wait = kw.pop('wait', None)
+        if rise:
+            up = (tl - rise[0]) / max(rise[1] - rise[0], 1e-6)
         if self.to:
-            t0, t1 = self.move or (0, d)
+            t0, t1 = self.move or rise or (0, d)
             k = min(max((tl - t0) / max(t1 - t0, 1e-6), 0), 1)
             if pose in ('walk', 'run'):
                 pass
@@ -155,9 +162,30 @@ class Actor:
             x, y = lerp(self.at[0], self.to[0], k), lerp(self.at[1], self.to[1], k)
             if face is None:
                 face = 1 if self.to[0] >= self.at[0] else -1
-            if k >= 1 and self.then:
+            if k >= 1 and self.then and not rise:
                 pose = self.then
+            elif wait and tl < t0:
+                pose = wait
         face = face or 1
+        if up is not None:
+            ctx.save()
+            ctx.translate(x, y)
+            if up <= 0:       # still lying; a small squash just before getting up
+                a = smooth(1 + up * 3) if up > -1 / 3 else 0
+                ctx.scale(1 + 0.04 * a, 1 - 0.09 * a)
+            else:             # stretches up from lying height, a touch over, and settles
+                pose = 'sit'
+                u = min(up, 1.0)
+                h = 1 - 0.42 * (1 - u) ** 3 + 0.07 * math.sin(math.pi * u) * u
+                ctx.scale(1 + 0.75 * (1 - h), h)
+            ctx.translate(-x, -y)
+        try:
+            self._draw_pose(ctx, P, kw, x, y, pose, face, tl, tg, d, ep)
+        finally:
+            if up is not None:
+                ctx.restore()
+
+    def _draw_pose(self, ctx, P, kw, x, y, pose, face, tl, tg, d, ep):
         s = (V(self.scale, tl, d) if self.scale is not None else depth_scale(y)) * CAST[self.char]['size']
         mouth = ep.mouth(self.char, tg) if kw.pop('talk', True) else 0.0
         mouth = max(mouth, kw.pop('mouth', 0.0))
