@@ -302,6 +302,13 @@ def draw_head(ctx, P, hx, hy, s, eye_open=1.0, look=(0, 0), mouth=0.0, twitch=0.
         ctx.move_to(hx, ny + 5 * hs)
         ctx.line_to(hx, ny + 10 * hs)
         ctx.stroke()
+    elif smile < -1:   # a clear little frown (smile below -1, to -2): sad or cross, readable on a phone
+        d = min(-smile, 2) * 4 * hs
+        ctx.move_to(hx, ny + 5 * hs)
+        ctx.line_to(hx, ny + 10 * hs)
+        ctx.move_to(hx - 12 * hs, ny + 11 * hs + d)
+        ctx.curve_to(hx - 6 * hs, ny + 10 * hs, hx + 6 * hs, ny + 10 * hs, hx + 12 * hs, ny + 11 * hs + d)
+        ctx.stroke()
     else:
         up = smile * 4 * hs
         ctx.move_to(hx, ny + 5 * hs)
@@ -724,6 +731,52 @@ def scrap_pile(ctx, x, y, s):
     fill_stroke(ctx, '#2a2626', 4)
     ellipse(ctx, x + 90 * s, y - 50 * s, 25 * s, 25 * s)
     fill_stroke(ctx, '#5a4a3a', 3)
+
+
+def fresh_fish(ctx, x, y, s=1.0, part='whole'):
+    """A small silver fish, not eaten yet; part = 'whole', 'head' half or 'tail' half. (x, y) = middle."""
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.scale(s, s)
+    x0, x1 = {'whole': (-90, 90), 'head': (-90, 0), 'tail': (0, 90)}[part]
+    ctx.save()
+    ctx.rectangle(x0, -60, x1 - x0, 120)
+    ctx.clip()
+    ctx.move_to(44, 0)
+    ctx.line_to(80, -24)
+    ctx.curve_to(70, -8, 70, 8, 80, 24)
+    ctx.close_path()
+    fill_stroke(ctx, '#7fa3b5', 4)
+    ctx.move_to(-66, 0)
+    ctx.curve_to(-44, -38, 14, -36, 50, -2)
+    ctx.curve_to(14, 34, -44, 34, -66, 0)
+    fill_stroke(ctx, '#a9c6d3', 4)
+    ctx.move_to(-56, 6)
+    ctx.curve_to(-34, 28, 12, 26, 38, 4)
+    ctx.curve_to(6, 14, -30, 14, -56, 6)
+    setc(ctx, '#e6f1f4')
+    ctx.fill()
+    setc(ctx, '#7fa3b5')
+    ctx.set_line_width(3)
+    for k in (-18, 0, 18):
+        ctx.move_to(k, -12)
+        ctx.curve_to(k + 8, -6, k + 8, 4, k, 10)
+        ctx.stroke()
+    setc(ctx, '#ffffff')
+    ellipse(ctx, -44, -5, 7, 7)
+    ctx.fill()
+    setc(ctx, '#111')
+    ellipse(ctx, -44, -5, 3.5, 3.5)
+    ctx.fill()
+    ctx.restore()
+    if part != 'whole':   # the clean cut
+        setc(ctx, '#f6dcc8')
+        ellipse(ctx, 0, -1, 7, 28)
+        ctx.fill_preserve()
+        setc(ctx, '#3a2420')
+        ctx.set_line_width(4)
+        ctx.stroke()
+    ctx.restore()
 
 
 def fish_head(ctx, x, y, s, eaten=0.0):

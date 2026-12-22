@@ -4,6 +4,8 @@
 # finished video is committed back to the same branch as production/whisker/framework/review/<id>.mp4 (+ poster),
 # with the admin-download Reel copy (WHISKER_REEL=1, 2:59 at most) as review/<id>-reel.mp4.
 # Publish with "Whisker series-rules publish" (push publish/whisker-<anything> carrying the review files).
+# A line "ep01 full" renders only the site cut (a first review); "ep01" alone renders both.
+# Episodes with tts='eleven' use the committed ElevenLabs lines in eleven/mp3 (nothing is generated here).
 # Nothing here touches R2 or the live site; publishing is a separate step after a person has checked the video.
 name: Whisker series-rules render
 on:
@@ -17,14 +19,15 @@ concurrency:
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: {ids: '${{ steps.ids.outputs.ids }}'}
+    outputs: {jobs: '${{ steps.ids.outputs.jobs }}'}
     steps:
       - uses: actions/checkout@v4
       - id: ids
         run: |
-          ids=$(grep -E '^ep[0-9]{2}$' production/whisker/framework/rules-episodes.txt | jq -R . | jq -sc .)
-          [ "$ids" != "[]" ] || { echo "::error::no ids in rules-episodes.txt"; exit 1; }
-          echo "ids=$ids" >> "$GITHUB_OUTPUT"
+          jobs=$(grep -E '^ep[0-9]{2}( full)?$' production/whisker/framework/rules-episodes.txt \
+            | jq -Rc 'split(" ") as $p | (if $p[1] == "full" then ["full"] else ["full", "reel"] end)[] | {id: $p[0], variant: .}' | jq -sc .)
+          [ "$jobs" != "[]" ] || { echo "::error::no ids in rules-episodes.txt"; exit 1; }
+          echo "jobs=$jobs" >> "$GITHUB_OUTPUT"
   render:
     needs: plan
     runs-on: ubuntu-latest
@@ -32,8 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        id: ${{ fromJson(needs.plan.outputs.ids) }}
-        variant: [full, reel]
+        include: ${{ fromJson(needs.plan.outputs.jobs) }}
     defaults: {run: {working-directory: production/whisker/framework}}
     steps:
       - uses: actions/checkout@v4

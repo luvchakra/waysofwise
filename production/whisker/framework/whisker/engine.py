@@ -207,7 +207,7 @@ class Shot:
 class Episode:
     def __init__(self, id, title, subtitle='a Whisker & Tiger story', nugget='', nugget_sub='', source='',
                  tod='dusk', rain=True, seed=1, sub='top', title_hold=None, quotes=(), rules=False,
-                 story_hold=STORY_HOLD, clean=True):
+                 story_hold=STORY_HOLD, clean=True, tts=None):
         self.id, self.title, self.subtitle, self.nugget, self.nugget_sub, self.source = id, title, subtitle, nugget, nugget_sub, source
         self.tod, self.rain, self.seed, self.sub = tod, rain, seed, sub   # sub: 'top' or 'bottom' captions
         self.title_hold = TITLE_HOLD if title_hold is None else title_hold
@@ -234,6 +234,8 @@ class Episode:
         if rules:
             voices.CLEAR = True  # clear Kokoro voices at their natural speed (whisker/voices.py CLEAR)
         self.boards = []
+        self.tts = tts           # 'eleven': ElevenLabs voices (whisker/eleven.py) and the louder, closer mix
+        voices.eleven.ON = tts == 'eleven'
 
     def board(self, shots, title, items):
         """Series rules: a big on-screen list. shots: the shot names it stays up for. items: (line_id, keyword, text):

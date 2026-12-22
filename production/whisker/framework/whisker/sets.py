@@ -732,6 +732,17 @@ def pigeon(ctx, x, y, s=1.0, t=0.0):
     ctx.restore()
 
 
-PROPS = dict(cooler=water_cooler, bowl=steel_bowl, biscuit=biscuit, dough=dough, feather=feather, pigeon=pigeon,
+def tear(ctx, x, y, s=1.0, t=0.0, a=1.0):
+    """One slow tear rolling down a cheek; (x, y) = just under the eye. a = opacity."""
+    u = (t * 0.42) % 1
+    y = y + u * 34 * s
+    ctx.move_to(x, y - 9 * s)
+    ctx.curve_to(x + 7 * s, y, x + 6 * s, y + 8 * s, x, y + 8 * s)
+    ctx.curve_to(x - 6 * s, y + 8 * s, x - 7 * s, y, x, y - 9 * s)
+    setc(ctx, (0.62, 0.84, 1.0, a * min(1, u * 6) * (1 - u) ** 0.5))
+    ctx.fill()
+
+
+PROPS = dict(cooler=water_cooler, tear=tear, fresh_fish=lambda ctx, x, y, s=1.0, t=0.0, **k: fresh_fish(ctx, x, y, s, **k), bowl=steel_bowl, biscuit=biscuit, dough=dough, feather=feather, pigeon=pigeon,
              drum=lambda ctx, x, y, s=1.0, t=0.0: drum(ctx, x, y, s), dustbin=lambda ctx, x, y, s=1.0, t=0.0: dustbin(ctx, x, y, s), fish=lambda ctx, x, y, s=1.0, t=0.0, **k: fish_head(ctx, x, y, s, **k),
              crate=lambda ctx, x, y, s=1.0, t=0.0: crate(ctx, x - 35 * s, y, 70 * s, 60 * s))

@@ -1,2 +1,4 @@
 # Whisker episodes that follow the series rules (SERIES-RULES.md); rendered (site + 2:59 Reel copy) by "Whisker series-rules render"
-ep37
+# "ep01 full" = only the site cut, for a first review
+ep01 full
+ep02 full

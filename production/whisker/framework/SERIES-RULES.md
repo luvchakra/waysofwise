@@ -12,8 +12,17 @@ Episodes opt in with `Episode(..., rules=True)` (first: ep37, season 4 episode 1
    then silence; ducked under speech. Mood names map: intro -> morning, sad -> calm, tension -> twist, finale -> home.
 4. **Fun stings** as sfx: slide_up, slide_down, wahwah, sparkle, tada, tiptoe.
 5. **Big lists.** `EP.board(shots, title, [(line_id, keyword, text)])`; captions move below the board.
-6. **Voices unchanged.** Kunal 2026-12-19: "you don't need to redo the voiceover for whisker episodes". The cast keeps
-   whisker/voices.py (Kokoro + edge-tts child voices); new narrator lines use the series narrator.
+6. **Voices.** Remakes from 2026-12-22 on use ElevenLabs: `Episode(..., rules=True, tts='eleven')` (Kunal: the old
+   voiceover is noisy and sounds far away). ep37 keeps its earlier voices. How to make the lines, once per episode:
+   1. Write the lines with free-form tags (`[softly]`, `[voice breaking]`), then `python3 eleven_manifest.py epNN`
+      writes one take per role to `eleven/takes-epNN.json`.
+   2. Make each take once through the ElevenLabs connector (eleven_v3, stability 0.5) and download it as `epNN_<role>.mp3`.
+   3. Write the line times to `eleven/cuts-epNN.json` and run `python3 eleven_cut.py epNN <folder>`. Check the cuts by
+      recognising the words in each one (pocketsphinx is enough): a pause inside a line can be longer than the pause
+      between two lines.
+   The voices are dry and close (rumble filter only), nothing plays under them that hisses, and the finished episode is
+   mastered at -15 LUFS (`score.LOUDNESS`), level with the intro.
+   **Faces:** close-ups show one actor; `smile=-1.6` draws a real frown for sad or cross; `tear` and `fresh_fish` are props.
 7. **Hindi words** keep the shared lexicon pronunciations (whisker/hindi.py), captions in Roman letters.
 8. **Safe zones and props.** `whisker/autoframe.py` pans/zooms each shot so characters stay inside
    `production/safe-zones.json` key_content (and below a board); `production/tools/scene_check.py` runs before every render.
