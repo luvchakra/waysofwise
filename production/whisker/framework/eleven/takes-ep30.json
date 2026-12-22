@@ -1,0 +1,246 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[whispers] Shhh. Listen. Something is breathing in the dark. Something very, very big.",
+    "file": "eleven/mp3/narrator_672e6f643442adad.mp3"
+   },
+   {
+    "id": "co3",
+    "text": "[whispers] Five little cats crept up to touch it. [mysteriously] And every one of them touched something different.",
+    "file": "eleven/mp3/narrator_da10fb22ad647599.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[softly] The night the lights went out, something enormous came and stood at the end of the lane.",
+    "file": "eleven/mp3/narrator_853a7cdb8d3cf3b6.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[whispers] Nobody could see it. But they could hear it. In... and out. In... and out.",
+    "file": "eleven/mp3/narrator_36113cb5994e510a.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[whispers] So one by one, on their tippy-toes, the cats crept closer.",
+    "file": "eleven/mp3/narrator_eb5ca37502fb8d05.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[softly] And in the morning, all the cats lined up along the wall. And the sun came up. Slowly. Slowly.",
+    "file": "eleven/mp3/narrator_933caf83bd4fe528.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[amazed] Oh! It was an elephant! A great big temple elephant, all dressed in marigolds, and fast asleep on her feet.",
+    "file": "eleven/mp3/narrator_7b4f913f74c144ac.mp3"
+   },
+   {
+    "id": "p1",
+    "text": "[delighted] There was the snake.",
+    "file": "eleven/mp3/narrator_7207978e216f589d.mp3"
+   },
+   {
+    "id": "p2",
+    "text": "[playfully] There were the trees.",
+    "file": "eleven/mp3/narrator_6f6024e9bf0e6831.mp3"
+   },
+   {
+    "id": "p3",
+    "text": "[playfully] There was the fan.",
+    "file": "eleven/mp3/narrator_1f623c5a2c6fc3fb.mp3"
+   },
+   {
+    "id": "p4",
+    "text": "[giggling] There was the rope, with a brush on the end.",
+    "file": "eleven/mp3/narrator_304400b91bb7d7e3.mp3"
+   },
+   {
+    "id": "p5",
+    "text": "[softly] And there was the big warm wall. Exactly where Tiger had left it.",
+    "file": "eleven/mp3/narrator_c292c0cfa816a8ef.mp3"
+   }
+  ],
+  "prompt": "[whispers] Shhh. Listen. Something is breathing in the dark. Something very, very big.\n\n[whispers] Five little cats crept up to touch it. [mysteriously] And every one of them touched something different.\n\n[softly] The night the lights went out, something enormous came and stood at the end of the lane.\n\n[whispers] Nobody could see it. But they could hear it. In... and out. In... and out.\n\n[whispers] So one by one, on their tippy-toes, the cats crept closer.\n\n[softly] And in the morning, all the cats lined up along the wall. And the sun came up. Slowly. Slowly.\n\n[amazed] Oh! It was an elephant! A great big temple elephant, all dressed in marigolds, and fast asleep on her feet.\n\n[delighted] There was the snake.\n\n[playfully] There were the trees.\n\n[playfully] There was the fan.\n\n[giggling] There was the rope, with a brush on the end.\n\n[softly] And there was the big warm wall. Exactly where Tiger had left it."
+ },
+ {
+  "role": "kitten",
+  "voice_id": "XvLoeRMiL61xTijlXYxl",
+  "lines": [
+   {
+    "id": "co2",
+    "text": "[scared] What is it?",
+    "file": "eleven/mp3/kitten_351ac2da593e858d.mp3"
+   },
+   {
+    "id": "i1a",
+    "text": "[giggling] It's a rope! With a brush on the end!",
+    "file": "eleven/mp3/kitten_66c5a0fea41dffd2.mp3"
+   },
+   {
+    "id": "i1b",
+    "text": "[proudly] I bopped it!",
+    "file": "eleven/mp3/kitten_20ae755afcc7e9ee.mp3"
+   },
+   {
+    "id": "i2",
+    "text": "[shyly] I had the best bit.",
+    "file": "eleven/mp3/kitten_ce884ecfa4f328b5.mp3"
+   }
+  ],
+  "prompt": "[scared] What is it?\n\n[giggling] It's a rope! With a brush on the end!\n\n[proudly] I bopped it!\n\n[shyly] I had the best bit."
+ },
+ {
+  "role": "kaalu30",
+  "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+  "lines": [
+   {
+    "id": "k1a",
+    "text": "[shouting] It's a snake!",
+    "file": "eleven/mp3/kaalu30_2700180c40b81ecd.mp3"
+   },
+   {
+    "id": "k1b",
+    "text": "[scared] A fat one, hanging down from the sky. It swung at me!",
+    "file": "eleven/mp3/kaalu30_23d61886dd9c24ca.mp3"
+   },
+   {
+    "id": "q1",
+    "text": "[shouting] Snake!",
+    "file": "eleven/mp3/kaalu30_a8d6a40210afcbd0.mp3"
+   }
+  ],
+  "prompt": "[shouting] It's a snake!\n\n[scared] A fat one, hanging down from the sky. It swung at me!\n\n[shouting] Snake!"
+ },
+ {
+  "role": "bruno",
+  "voice_id": "HL5gV63zyFQqj0CXhajI",
+  "lines": [
+   {
+    "id": "b1a",
+    "text": "[grumpily] Rubbish. It's a tree.",
+    "file": "eleven/mp3/bruno_ecfaf630e40a2134.mp3"
+   },
+   {
+    "id": "b1b",
+    "text": "[grumpily] I walked right into it. Bonk. Ow.",
+    "file": "eleven/mp3/bruno_1484b7ce46d2e3ab.mp3"
+   },
+   {
+    "id": "q2",
+    "text": "[shouting] Tree!",
+    "file": "eleven/mp3/bruno_2485bf2f8cb771a6.mp3"
+   }
+  ],
+  "prompt": "[grumpily] Rubbish. It's a tree.\n\n[grumpily] I walked right into it. Bonk. Ow.\n\n[shouting] Tree!"
+ },
+ {
+  "role": "megh",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "lines": [
+   {
+    "id": "m1a",
+    "text": "[excited] No, no! It's a giant fan!",
+    "file": "eleven/mp3/megh_7281c29091a53f8d.mp3"
+   },
+   {
+    "id": "m1b",
+    "text": "[laughing] It went whoosh, and nearly blew me off the wall!",
+    "file": "eleven/mp3/megh_8e0d424776841bce.mp3"
+   }
+  ],
+  "prompt": "[excited] No, no! It's a giant fan!\n\n[laughing] It went whoosh, and nearly blew me off the wall!"
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "t1a",
+    "text": "[annoyed] You're all wrong. It's a wall.",
+    "file": "eleven/mp3/tiger_fddec626152fdcaf.mp3"
+   },
+   {
+    "id": "t1b",
+    "text": "[in awe] A big warm wall. I put my paw on it.",
+    "file": "eleven/mp3/tiger_dc540349ce3849f0.mp3"
+   },
+   {
+    "id": "q3",
+    "text": "[shouting] Wall! I was there!",
+    "file": "eleven/mp3/tiger_5b1c3fa7959dbc1a.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[upset] Whisker! Nobody believes me!",
+    "file": "eleven/mp3/tiger_2b24e09a7b441273.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[upset] I did! So they must all be fibbing!",
+    "file": "eleven/mp3/tiger_76ab3d9673d27ee5.mp3"
+   },
+   {
+    "id": "t3b",
+    "text": "[thoughtful] No. [quietly] She looks sad. Like me.",
+    "file": "eleven/mp3/tiger_a9ca9f98119038bc.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[amazed] Nobody was fibbing! [softly] We each had one little bit of her.",
+    "file": "eleven/mp3/tiger_63baf2b6116ead46.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[sheepishly] I'm sorry I shouted, मिठू. I was so busy being right, I forgot to ask you.",
+    "file": "eleven/mp3/tiger_ff74d2a42b22283e.mp3"
+   },
+   {
+    "id": "t5b",
+    "text": "[laughing] A moustache!",
+    "file": "eleven/mp3/tiger_f2a3d5f60e508111.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[warmly] Did anybody ever not believe you? [softly] It hurts, doesn't it? Next time, I'm going to say, tell me what you touched.",
+    "file": "eleven/mp3/tiger_95d90c05f6f8e771.mp3"
+   }
+  ],
+  "prompt": "[annoyed] You're all wrong. It's a wall.\n\n[in awe] A big warm wall. I put my paw on it.\n\n[shouting] Wall! I was there!\n\n[upset] Whisker! Nobody believes me!\n\n[upset] I did! So they must all be fibbing!\n\n[thoughtful] No. [quietly] She looks sad. Like me.\n\n[amazed] Nobody was fibbing! [softly] We each had one little bit of her.\n\n[sheepishly] I'm sorry I shouted, मिठू. I was so busy being right, I forgot to ask you.\n\n[laughing] A moustache!\n\n[warmly] Did anybody ever not believe you? [softly] It hurts, doesn't it? Next time, I'm going to say, tell me what you touched."
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[gently] Oh, that stings. [softly] You really did feel a wall.",
+    "file": "eleven/mp3/whisker_1d5e09ba6d8114d8.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[softly] Hmm. Does मिठू look like she's fibbing?",
+    "file": "eleven/mp3/whisker_3c2ccf7d3690a68a.mp3"
+   },
+   {
+    "id": "w2b",
+    "text": "[warmly] Come up here by me. It's dark for everybody tonight. We'll look together in the morning.",
+    "file": "eleven/mp3/whisker_f56fd56aaeae9ec0.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[chuckles] I once hissed at a moustache for a whole week. [warmly] There was a very kind man behind it.",
+    "file": "eleven/mp3/whisker_38cefef55d97ffb2.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[softly] The world is as big as an elephant, little one. Nobody can hold all of it. That's why we have friends.",
+    "file": "eleven/mp3/whisker_e1b581ddb8fa9257.mp3"
+   }
+  ],
+  "prompt": "[gently] Oh, that stings. [softly] You really did feel a wall.\n\n[softly] Hmm. Does मिठू look like she's fibbing?\n\n[warmly] Come up here by me. It's dark for everybody tonight. We'll look together in the morning.\n\n[chuckles] I once hissed at a moustache for a whole week. [warmly] There was a very kind man behind it.\n\n[softly] The world is as big as an elephant, little one. Nobody can hold all of it. That's why we have friends."
+ }
+]

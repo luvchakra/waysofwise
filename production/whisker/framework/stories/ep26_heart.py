@@ -1,4 +1,5 @@
-"""Episode 26: Taking Another's Heart as Your Own (empathy). Sheru's backstory.
+"""Episode 26: Who Is Sheru Waiting For? (was: Taking Another's Heart as Your Own) (empathy). Sheru's backstory. Remade
+2026-12-22 like season 2: Whisker was left behind once, too, and Tiger sits where Sheru sits. Voices: ElevenLabs.
 Sheru, the chemist's shop and the wall come from episode 14 (stories/ep14_courage.py) so he is the same dog;
 this file only adds a sad brow, tail thump and bark to him, a scooter with riders, Tiger's kinked tail,
 a mirrored actor, and the sounds scooter, bark, purr. No shared framework changes."""
@@ -7,59 +8,59 @@ import numpy as np
 from whisker.engine import *
 from whisker import score as _sc
 from whisker import art as _art
-import whisker.engine as _eng
-_eng.EXTRA_PRE, _eng.EXTRA_POST = 0.2, 0.35      # this reel only: slightly shorter pauses to stay under 3:00
+from whisker.remake import *
 
 _p = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ep14_courage.py')
 _spec = importlib.util.spec_from_file_location('ep14_courage', _p)
 E14 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(E14)
 Path, SHOP, WALL, WY, DS = E14.Path, E14.SHOP, E14.WALL, E14.WY, E14.DS
-# staging as this episode was made with it (episode 14's own numbers changed in its remake)
 WS = 0.85
 on_wall = lambda ch, x, **k: Actor(ch, 'sit', at=(x, WY + 4), scale=WS, **k)
-DR1, DR2 = ('drum', 385, 1725, 1.05), ('drum', 645, 1725, 1.05)
-W_DRUM, T_DRUM = (392, 1486), (645, 1486)
-NIGHT = dict(tod='night', tint=(0.74, 0.8, 1.02), glow=1.0, puddle_on=False)
-TWO = (515, 1350, 1.9)
+W_D, T_D, TWO, cwd, ctd, DRUMS = E14.W_D, E14.T_D, E14.TWO, E14.cwd, E14.ctd, E14.NIGHT     # the two blue drums
 
 EP = Episode(
-    id='ep26', title="Taking Another's Heart as Your Own",
-    nugget='Before you judge someone, sit where they sit and look where they look.',
-    nugget_sub="Most \"mean\" is really fear, and most fear is really a broken heart. Empathy doesn't fix it. "
-               "It simply keeps it company, and that is often enough.",
-    source='Tao Te Ching, chapter 49', tod='sunset', rain=False, seed=26)
+    id='ep26', title='Who Is Sheru Waiting For?',
+    nugget='Sit in his spot. What can you see?',
+    source='Tao Te Ching, chapter 49', tod='sunset', rain=False, seed=26, rules=True, tts='eleven')
 
 EP.lines([
-    ('n1', 'narrator', "Every cat in the lane agreed. Sheru, the big brown dog outside the chemist's shop, was just plain mean."),
-    ('n2', 'narrator', 'And he never, ever left that spot.'),
-    ('t1', 'tiger', "He's a big, barking bully!"),
-    ('w1', 'whisker', 'Have you ever wondered why he stays on that one patch?'),
-    ('t2', 'tiger', "Because he's mean!"),
-    ('w2', 'whisker', "Perhaps. Or perhaps not. You'll never know from here."),
-    ('n3', 'narrator', 'So one quiet evening, Tiger lay flat on the wall above the shop, and watched.'),
-    ('n4', 'narrator', "Sheru didn't bark. He just stared up the road."),
-    ('n5', 'narrator', 'Every time a scooter came round the corner, his head came up, and his tail gave one hopeful thump.'),
-    ('n6', 'narrator', 'Then the scooter would pass, and his head would go back down. Again. And again.'),
-    ('t3', 'tiger', "He's waiting for someone, Whisker."),
-    ('w3', 'whisker', 'A family lived above that shop. They had a brown puppy.'),
-    ('w4', 'whisker', 'One day they drove away up that road, on a scooter. They left the puppy behind.'),
-    ('w5', 'whisker', "He has waited there ever since. It's the last place he saw them."),
-    ('t4', 'tiger', 'So when he barks at us...'),
-    ('w6', 'whisker', "He's guarding the only place they might come back to. That's not meanness, little one."),
-    ('w6b', 'whisker', "That's a broken heart, standing guard."),
-    ('n8', 'narrator', 'The next evening, Tiger walked down the lane. Slowly. Ears soft.'),
-    ('n9', 'narrator', 'Sheru growled. Tiger sat down, a little way off, and looked where Sheru looked.'),
-    ('n10', 'narrator', "A scooter came round the corner. Sheru's head lifted. And so did Tiger's."),
-    ('n11', 'narrator', 'The scooter passed. They both lay back down.'),
-    ('n12', 'narrator', 'Tiger came back the next evening. And the next.'),
-    ('n13', 'narrator', 'On the seventh evening, Sheru shifted over, making room.'),
-    ('n14', 'narrator', "Weeks later, Kaalu came bounding up the lane. Sheru's head came up, growling."),
-    ('t5', 'tiger', "It's all right, Sheru. He's with me."),
-    ('n15', 'narrator', 'And Sheru, to the astonishment of every cat on the wall, lay back down.'),
-    ('m1', 'mithu', 'How did you make Sheru stop being mean?'),
-    ('t6', 'tiger', "I didn't make him do anything. I just sat where he sat, and looked where he looked, until I could feel what he felt."),
-    ('w7', 'whisker', 'Before you judge someone, sit where they sit, and look where they look.'),
+    ('co1', 'narrator', '[quietly] At the end of the lane sat a big, big dog. He growled at everybody. And he never, ever left his spot.'),
+    ('co2', 'tiger', '[whispers] Why does he just sit there? Is he guarding something?'),
+    ('co3', 'narrator', "[whispers] He wasn't guarding. He was waiting. [softly] But who was he waiting for?"),
+    ('n1', 'narrator', '[amused] Every cat in the lane agreed. Sheru was the grumpiest dog in the whole wide world.'),
+    ('t1', 'tiger', '[angry] He barked at me, Whisker! I only walked past! My ears are still ringing!'),
+    ('w1', 'whisker', '[gently] Oh, Tiger. That must have made you jump.'),
+    ('t2', 'tiger', "[sulkily] I jumped right out of my fur. He's horrible."),
+    ('w2', 'whisker', '[thoughtful] Hmm. I wonder what he sees, from down there.'),
+    ('t2b', 'tiger', "[curious] Don't you know?"),
+    ('w2b', 'whisker', "[warmly] No. I've never sat in his spot."),
+    ('n3', 'narrator', '[softly] So that evening, Tiger lay on top of the wall, as flat as a pancake, and he watched.'),
+    ('n4', 'narrator', "[quietly] Sheru didn't bark. He just looked up the road."),
+    ('n5', 'narrator', '[gently] And when a scooter came by, up went his head. And thump, went his tail. Just once.'),
+    ('n6', 'narrator', '[sad] Then the scooter was gone. And down went his head again.'),
+    ('t3', 'tiger', "[softly] Whisker... he's waiting for somebody."),
+    ('w3', 'whisker', '[softly] Yes. A family used to live above that shop. They had a little brown puppy.'),
+    ('w4', 'whisker', '[sad] One day they went away, up that road, on a scooter. And the puppy stayed behind.'),
+    ('t4', 'tiger', '[voice breaking] They left him?'),
+    ('w5', 'whisker', '[softly] They did. And he still looks for them. Every single evening.'),
+    ('t4b', 'tiger', '[crying] And I called him horrible.'),
+    ('w6', 'whisker', "[gently] You didn't know. [softly] I was left behind once, too. I hissed at everybody. It was easier than crying."),
+    ('t4c', 'tiger', '[softly] What made it better?'),
+    ('w6b', 'whisker', "[warmly] Somebody came and sat with me. Not too close. She didn't say anything at all."),
+    ('n8', 'narrator', '[whispers] The next evening, Tiger walked down the lane. Slowly, slowly. His knees were wobbling.'),
+    ('n9', 'narrator', '[softly] Sheru growled. So Tiger sat down, a little way off. And he looked where Sheru was looking.'),
+    ('n10', 'narrator', "[warmly] A scooter came. Up went Sheru's head. And up went Tiger's."),
+    ('n11', 'narrator', '[softly] It rode away. And they both lay down again.'),
+    ('n12', 'narrator', '[gently] He came back the next evening. And the next.'),
+    ('n13', 'narrator', '[in awe] And on the seventh evening, Sheru shuffled over. He was making room.'),
+    ('n14', 'narrator', '[playfully] Then one day, Kaalu came bouncing up the lane! [worried] And Sheru began to growl.'),
+    ('t5', 'tiger', "[gently] It's all right, Sheru. He's my friend."),
+    ('n15', 'narrator', '[amazed] All the cats on the wall held their breath. And Sheru... lay back down.'),
+    ('m1', 'mithu', '[curious] How did you make Sheru nice?'),
+    ('t6', 'tiger', "[thoughtful] I didn't make him. I just sat where he sits. [softly] And then I could feel how much he misses them."),
+    ('t7', 'tiger', "[softly] Do you know somebody who's always grumpy? [warmly] Maybe they're waiting for somebody, too."),
+    ('w7', 'whisker', "[softly] You can't always mend a sad heart, little one. But you can sit beside it for a while."),
 ])
 
 # ------------------------------------------------------------------ Sheru from episode 14, plus sad / thump / bark
@@ -351,30 +352,34 @@ def barks(ts):
     return lambda tl, d: max([1 - min(abs(tl - t) / 0.13, 1) for t in ts] or [0])
 
 
+# ---- cold open
+EP.shot('cold1', lines=['co1'], pre=0.5, post=0.3, music='calm', **DUSK, cam=move((560, 1120, 1.5), (500, 1120, 2.0)), sfx=[(3.2, 'growl_low')],
+        props_back=[SCRAP, SHOP, dog(head=ease(0.2, 1, 2.4, 3.2), eye=1, growl=lambda tl, d: 0.6 * smooth((tl - 2.8) / 0.6) * (1 - smooth((tl - 4.8) / 0.6)), look=1)])
+EP.shot('cold2', lines=['co2'], pre=0.2, post=0.4, **DUSK, cam=close('tiger', (640, WY + 4), 1.7, 2.0, scale=WS), props_back=[SHOP, WALL],
+        actors=[on_wall('tiger', 640, look=ease_look((-0.6, -0.7), EYES, 2.2, 3.0), eye=1, brows=-0.5, smile=-0.2)])
+EP.shot('cliffhanger', lines=['co3'], pre=0.3, post=1.0, **EVE, cam=move((500, 1130, 1.9), (480, 1150, 2.4)), sfx=[(1.0, 'scooter'), (1.9, 'thud')],
+        props_back=[scoot(1.0), SCRAP, SHOP, dog(head=pulse((1.0,)), eye=lambda tl, d: 0.5 + 0.5 * pulse((1.0,))(tl, d), sad=0.8, look=1, thump=thumps((1.3,)))])
+intro_slot(EP, **NOPUD)
+
 EP.shot('title', dur=4.0, cam=move((540, 800, 1.02), (540, 980, 1.02)), music='intro', **NOPUD, rays=0.3,
         props_back=[SHOP, dog(head=0, eye=0.5, sad=0.6, look=1)])
 B1 = (4.6, 4.95, 6.3, 6.65, 7.0)
-EP.shot('mean', lines=['n1', 'n2'], pre=0.3, gap=0.3, post=0.2, music='playful', **NOPUD, rays=0.25,
+EP.shot('mean', lines=['n1'], pre=0.3, gap=0.3, post=1.2, music='playful', **NOPUD, rays=0.25,
         cam=move((560, 1120, 1.55), (500, 1120, 2.1), shake=0.1),
         sfx=[(3.6, 'growl')] + [(b, 'bark') for b in B1],
         props_back=[SHOP, dog(head=ease(0.2, 1, 2.6, 3.4), eye=1, growl=ease(0, 0.9, 3.0, 4.2), bark=barks(B1), look=1)],
         actors=[Actor('megh', 'run', at=(690, 1262), to=(1010, 1560), move=(4.6, 6.4), then=None, scale=0.8),
-                Actor('kaalu', 'run', at=(760, 1300), to=(1040, 1640), move=(6.3, 8.2), then=None, scale=0.8)])
-EP.shot('bully', lines=['t1', 'w1'], pre=0.3, gap=0.5, post=0.3, music='calm', **NOPUD,
-        cam=move(TWO, (500, 1360, 2.15)), props_front=[DR1, DR2],
-        actors=[Actor('whisker', 'curl', at=W_DRUM, scale=0.62, eye=ease(0.2, 0.55, 2.2, 3.0), eye_open_r=ease(0.2, 0.55, 2.2, 3.0),
-                      head_lift=ease(0, 0.35, 2.2, 3.2), look=(0.7, 0)),
-                Actor('tiger', 'sit', at=T_DRUM, scale=0.8, look=(-0.6, 0.1), brows=1.0, fur_spiky=0.6, tail=0.5)])
-EP.shot('perhaps', lines=['t2', 'w2'], pre=0.2, gap=0.5, post=0.4, **NOPUD,
-        cam=move((500, 1360, 2.15), (440, 1390, 2.7), 1.6, 5.0), props_front=[DR1, DR2],
-        actors=[Actor('whisker', 'curl', at=W_DRUM, scale=0.62, eye=0.55, eye_open_r=0.55, head_lift=0.35, look=(0.7, 0),
-                      smile=0.5, mouth=lambda tl, d: 0.8 * math.sin(math.pi * min(max((tl - 1.9) / 1.0, 0), 1))),
-                Actor('tiger', 'sit', at=T_DRUM, scale=0.8, look=(-0.8, 0.1), brows=ease(1.0, -0.2, 2.5, 4.5), tilt=ease(0, 0.14, 3, 5))])
-EP.shot('wall', lines=['n3'], pre=0.6, post=0.3, card='One quiet evening', fade=True, music='sad', **DUSK,
+                Actor('kaalu', 'run', at=(880, 1420), to=(1080, 1680), move=(6.3, 8.2), then=None, scale=0.8)])
+EP.shot('barked', lines=['t1', 'w1'], pre=0.3, gap=0.3, post=0.3, music='calm', fade=True, **DRUMS, cam=TWO(1.7, 1.9),
+        actors=[W_D(look=TO_R, eye=0.8, brows=-0.5, smile=0.3), T_D(look=TO_L, eye=1, brows=1.0, smile=-1.4, fur_spiky=ease(1, 0.3, 3, 6), tail=0.6)])
+EP.shot('horrible', lines=['t2', 'w2'], pre=0.2, gap=0.5, post=0.3, **DRUMS, cam=TWO(1.85, 2.0),
+        actors=[W_D(look=ease_look(TO_R, (-0.5, -0.4), 3.8, 5), eye=0.75, smile=0.3), T_D(look=lambda tl, d: (0.5, 0.4) if tl < 3.6 else TO_L, eye=0.9, brows=ease(1, -0.2, 4, 6), smile=ease(-1.5, -0.2, 4, 6))])
+EP.shot('his_spot', lines=['t2b', 'w2b'], pre=0.2, gap=0.4, post=0.5, **DRUMS, cam=cwd(1.6, 1.9),
+        actors=[W_D(look=TO_R, eye=0.8, smile=0.8, tilt=0.05), T_D(look=TO_L, eye=1, tilt=0.08)])
+EP.shot('wall', lines=['n3'], pre=0.6, post=0.3, card='That evening', fade=True, music='sad', **DUSK,
         cam=move((640, 1500, 1.5), (560, 1330, 1.3), 0.5, 6.0), props_back=[SHOP, dog(sad=0.6, eye=0.5, look=1), WALL],
         actors=[Actor('tiger', 'walk', at=(1010, WY + 4), to=(700, WY + 4), move=(0.2, 3.4), then=None, scale=WS, head_down=0.5,
-                      tail_up=0.1, show=1),
-                ])
+                      tail_up=0.1)])
 P5 = (2.2,)
 EP.shot('stares', lines=['n4', 'n5'], pre=0.4, gap=0.5, post=0.5, **DUSK,
         cam=move((540, 1130, 1.8), DOGCAM, 0, 5), sfx=[(5.6, 'scooter'), (6.5, 'thud')],
@@ -388,10 +393,8 @@ EP.shot('again', lines=['n6'], pre=0.2, post=0.6, **EVE,
                         eye=lambda tl, d: 0.45 + 0.55 * max(1 - smooth((tl - 0.6) / 1.4), pulse((3.2,), hold=2.4)(tl, d)),
                         sad=0.8, look=1, thump=thumps((3.4,))), WALL],
         actors=[Actor('tiger', 'curl', at=(700, WY + 4), scale=WS, eye=0.8, eye_open_r=0.8, head_lift=0.5, look=(-0.5, -0.8))])
-EP.shot('waiting', lines=['t3', 'w3'], pre=0.4, gap=0.7, post=0.2, fade=True, music='wise', **NIGHT,
-        cam=move((560, 1370, 2.1), TWO), props_front=[DR1, DR2],
-        actors=[Actor('whisker', 'curl', at=W_DRUM, scale=0.62, eye=0.5, eye_open_r=0.5, head_lift=0.35, look=(0.7, 0)),
-                Actor('tiger', 'sit', at=T_DRUM, scale=0.8, look=(-0.8, 0.1), brows=-0.6, head_dy=4)])
+EP.shot('waiting', lines=['t3', 'w3'], pre=0.4, gap=0.6, post=0.2, fade=True, music='wise', **DRUMS, cam=TWO(1.8, 1.95),
+        actors=[W_D(look=ease_look(TO_R, (-0.4, 0.4), 4, 5.5), eye=0.7, brows=-0.6), T_D(look=TO_L, eye=1, brows=-0.7, smile=-0.6)])
 SEPIA = (1.1, 0.98, 0.78)
 EP.shot('left', lines=['w4'], pre=0.5, post=0.5, fade=True, music='sad', tod='sunset', **NOPUD, tint=SEPIA, rays=0.35,
         cam=move((520, 1120, 2.0), (540, 1090, 1.7)), sfx=[(0.6, 'scooter5.5')],
@@ -399,14 +402,14 @@ EP.shot('left', lines=['w4'], pre=0.5, post=0.5, fade=True, music='sad', tod='su
                     SCRAP, SHOP,
                     ('sheru26', ease(400, 470, 0.6, 2.4), 1236, 0.27, dict(head=1, eye=1, look=1, sad=ease(0, 1, 2.5, 5),
                                                                               thump=lambda tl, d: abs(math.sin(tl * 6)) * (1 - smooth((tl - 2.2) / 1.5))))])
-EP.shot('since', lines=['w5'], pre=0.4, post=0.6, fade=True, **EVE,
-        cam=move((500, 1130, 2.5), (490, 1140, 2.2)),
+EP.shot('since', lines=['t4', 'w5'], pre=0.4, gap=0.5, post=0.6, fade=True, **EVE, cam=move((500, 1130, 2.2), (490, 1140, 2.5)),
         props_back=[SCRAP, SHOP, dog(head=0, eye=0.5, sad=1, look=1)])
-EP.shot('heart', lines=['t4', 'w6', 'w6b'], pre=0.4, gap=0.3, post=0.4, **NIGHT,
-        cam=move(TWO, (470, 1390, 2.5), 2.5, 9.0), props_front=[DR1, DR2],
-        actors=[Actor('whisker', 'curl', at=W_DRUM, scale=0.62, eye=0.55, eye_open_r=0.55, head_lift=0.4, look=(0.7, 0), smile=0.3),
-                Actor('tiger', 'sit', at=T_DRUM, scale=0.8, look=lambda tl, d: (-0.8, 0.1) if tl < d - 3.2 else (-0.2, 0.7),
-                      brows=-0.9, head_dy=ease(2, 12, 6, 10), eye=ease(1, 0.6, 7, 10))])
+EP.shot('sorry', lines=['t4b'], pre=0.4, post=0.4, fade=True, **DRUMS, cam=ctd(1.8, 2.2), props_front=[tear('tiger', E14.T_DRUM, scale=0.78, a=ease(0, 1, 1, 2))],
+        actors=[W_D(look=TO_R, eye=0.8, brows=-0.7), T_D(look=(-0.1, 0.8), eye=0.95, **SAD)])
+EP.shot('left_too', lines=['w6'], pre=0.3, post=0.3, **DRUMS, cam=cwd(1.7, 2.1),
+        actors=[W_D(look=ease_look(TO_R, (0, 0.6), 2.6, 4.2), eye=0.75, brows=ease(-0.4, -0.9, 2.6, 4.2), smile=ease(0.3, -0.7, 3, 5)), T_D(look=TO_L, eye=1, brows=-0.8, smile=-0.8)])
+EP.shot('better', lines=['t4c', 'w6b'], pre=0.2, gap=0.5, post=0.7, music='home', **DRUMS, cam=TWO(1.9, 2.05),
+        actors=[W_D(look=ease_look((0, 0.5), TO_R, 2, 3), eye=0.75, brows=-0.4, smile=ease(-0.2, 1, 3, 5)), T_D(look=TO_L, eye=1, brows=-0.6, smile=ease(-0.6, 0.4, 5, 7))])
 EP.shot('walks', lines=['n8'], pre=0.7, post=0.2, card='The next evening', fade=True, music='calm', **DUSK,
         cam=move((600, 1300, 1.5), (500, 1170, 1.75)), sfx=[(4.0, 'growl_low')],
         props_back=[SCRAP, SHOP, dog(head=ease(0, 1, 2.6, 3.6), eye=ease(0.5, 1, 2.4, 3.0), growl=ease(0, 0.5, 3.6, 5.0), look=1)],
@@ -454,19 +457,26 @@ EP.shot('laydown', lines=['n15'], pre=0.3, post=0.6, music='reveal', **DUSK,
                 on_wall('megh', 640, look=(-0.4, -0.9), mood='alert', brows=-0.7),
                 on_wall('bruno', 840, look=(-0.6, -0.9), mood='alert', brows=-0.5)])
 EP.shot('how', lines=['m1'], pre=0.3, post=0.2, music='calm', **DUSK,
-        cam=move((610, 1480, 2.2), (600, 1480, 2.4)), props_back=[WALL],
+        cam=move((610, 1480, 2.0), (600, 1480, 2.15)), props_back=[WALL], fade=True,
         actors=[on_wall('mithu', 500, look=(0.8, 0), brows=-0.8, eye=1, tilt=-0.1),
                 on_wall('tiger', 700, look=(-0.7, 0.1), smile=0.4, tail=0.3)])
-EP.shot('felt', lines=['t6'], pre=0.3, post=0.8, music='finale', **DUSK,
-        cam=move((640, 1480, 2.4), (700, 1485, 2.9)), props_back=[WALL],
-        props_front=[('heart', 815, ease(1400, 1330, 7.0, 10.5), 0.55,
+EP.shot('felt', lines=['t6'], pre=0.3, post=0.8, music='calm', **DUSK,
+        cam=move((620, 1480, 2.1), (640, 1485, 2.3)), props_back=[WALL],
+        props_front=[('heart', 795, ease(1400, 1330, 7.0, 10.5), 0.55,
                       dict(a=lambda tl, d: smooth((tl - 7.0) / 0.8), crack=ease(1, 0, 8.2, 10.0)))],
         actors=[on_wall('mithu', 500, look=(0.8, 0), brows=-0.5, smile=ease(0, 0.6)),
                 on_wall('tiger', 700, look=lambda tl, d: (0.2, -0.5) if tl < 2.4 else (-0.5, 0.1), smile=0.5,
                         eye=lambda tl, d: 0.3 if tl > d - 2.6 else 1, tail=0.3)])
-EP.shot('end', lines=['w7'], pre=1.2, post=3.5, **EVE, sfx=[(0.2, 'purr5'), (7.0, 'scooter')],
-        cam=move((520, 990, 1.9), (520, 870, 1.6)),
+EP.shot('beside', lines=['t7'], pre=0.6, post=4.2, fade=True, music='home', **EVE, cam=move((520, 1150, 2.1), (520, 1090, 1.8)), sfx=[(0.2, 'purr5')],
+        props_back=[SCRAP, SHOP, dog(dx=DOGX, head=0.1, eye=0.6, sad=0.2, look=-0.2, thump=lambda tl, d: 0.5 * max(0, math.sin((tl - d + 4) * 3)) if tl > d - 4 else 0)],
+        actors=[tig_lie(0.55, pos=NEAR, smile=0.7)])
+story_end(EP, 't7')
+EP.shot('end', lines=['w7'], pre=1.0, post=3.5, music='wise', **EVE, sfx=[(7.0, 'scooter')], cam=move((520, 990, 1.9), (520, 870, 1.6)),
         props_back=[scoot(7.0, col='#8a8f9a'), SCRAP, SHOP,
-                    dog(dx=DOGX, head=pulse((7.0,)), eye=lambda tl, d: 0.35 + 0.65 * pulse((7.0,))(tl, d), sad=0.3, look=1,
-                        thump=thumps((7.3,)))],
+                    dog(dx=DOGX, head=pulse((7.0,)), eye=lambda tl, d: 0.35 + 0.65 * pulse((7.0,))(tl, d), sad=0.3, look=1, thump=thumps((7.3,)))],
         actors=[tig_lie(lambda tl, d: 0.08 + 0.6 * pulse((7.0,))(tl, d), pos=NEAR, smile=0.6)])
+soften(EP, 'days', 'together')
+
+# the 2:59 download copy
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('horrible', 'his_spot', 'again', 'how', 'felt', 'sorry'), hold={'beside': 2.2, 'end': 1.8})

@@ -1,0 +1,180 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[playfully] A feather! A spoon! A shoe! Tiger's blue drum was full of treasure. All the way to the top.",
+    "file": "eleven/mp3/narrator_a604af9d052bb2c6.mp3"
+   },
+   {
+    "id": "co3",
+    "text": "[whispers] But a big storm was coming. [worried] And there was no room left inside. Not even for a friend.",
+    "file": "eleven/mp3/narrator_72336348a0265593.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[warmly] It all began with one shiny bottle cap. [amused] And after that, Tiger couldn't stop.",
+    "file": "eleven/mp3/narrator_999d42b01a7d068c.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[playfully] A blue feather! Three corks. A ribbon. A bent spoon. A doll's shoe. A watch that didn't tick.",
+    "file": "eleven/mp3/narrator_a691a263b359347c.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[amused] In they went, one by one by one, until the old blue drum was full.",
+    "file": "eleven/mp3/narrator_62fd6f4d6c83667f.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[sad] Tiger stopped playing. He stopped chasing sparrows with मिठू.",
+    "file": "eleven/mp3/narrator_ecde722ca4bdc32a.mp3"
+   },
+   {
+    "id": "n4b",
+    "text": "[whispers] He even slept with one eye open.",
+    "file": "eleven/mp3/narrator_809225d592d25f4b.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[worried] That night the rain came, cold and sideways. Every cat ran to the one dry place they knew.",
+    "file": "eleven/mp3/narrator_6bf5f425433d4c11.mp3"
+   },
+   {
+    "id": "n7",
+    "text": "[sad] But there was no room. It was full of spoon, and shoe, and corks.",
+    "file": "eleven/mp3/narrator_11005c8baa005bce.mp3"
+   },
+   {
+    "id": "n8",
+    "text": "[softly] So they stood in the rain. मेघ. Bruno. कालू. [sad] And मिठू, the smallest of all, shivering.",
+    "file": "eleven/mp3/narrator_6b639c657122b673.mp3"
+   },
+   {
+    "id": "n9",
+    "text": "[softly] Tiger looked at his treasure. Tiger looked at मिठू.",
+    "file": "eleven/mp3/narrator_e9c280e07c097401.mp3"
+   },
+   {
+    "id": "n10",
+    "text": "[excited] And then he began to shove! Out went the corks, the shoe, the watch, the spoon! And the rain washed them all down the lane.",
+    "file": "eleven/mp3/narrator_205dd603a4b281c6.mp3"
+   },
+   {
+    "id": "n11",
+    "text": "[warmly] And they all squeezed in, wet and warm, in one big heap of cats.",
+    "file": "eleven/mp3/narrator_19e222e08622ee67.mp3"
+   },
+   {
+    "id": "n12",
+    "text": "[softly] Late that night, the rain stopped.",
+    "file": "eleven/mp3/narrator_49654c0ccdddc74a.mp3"
+   },
+   {
+    "id": "n12b",
+    "text": "[in awe] And right there, where all the treasure had been, hung the moon.",
+    "file": "eleven/mp3/narrator_d0734fbb2d8fa37c.mp3"
+   }
+  ],
+  "prompt": "[playfully] A feather! A spoon! A shoe! Tiger's blue drum was full of treasure. All the way to the top.\n\n[whispers] But a big storm was coming. [worried] And there was no room left inside. Not even for a friend.\n\n[warmly] It all began with one shiny bottle cap. [amused] And after that, Tiger couldn't stop.\n\n[playfully] A blue feather! Three corks. A ribbon. A bent spoon. A doll's shoe. A watch that didn't tick.\n\n[amused] In they went, one by one by one, until the old blue drum was full.\n\n[sad] Tiger stopped playing. He stopped chasing sparrows with मिठू.\n\n[whispers] He even slept with one eye open.\n\n[worried] That night the rain came, cold and sideways. Every cat ran to the one dry place they knew.\n\n[sad] But there was no room. It was full of spoon, and shoe, and corks.\n\n[softly] So they stood in the rain. मेघ. Bruno. कालू. [sad] And मिठू, the smallest of all, shivering.\n\n[softly] Tiger looked at his treasure. Tiger looked at मिठू.\n\n[excited] And then he began to shove! Out went the corks, the shoe, the watch, the spoon! And the rain washed them all down the lane.\n\n[warmly] And they all squeezed in, wet and warm, in one big heap of cats.\n\n[softly] Late that night, the rain stopped.\n\n[in awe] And right there, where all the treasure had been, hung the moon."
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "co2",
+    "text": "[firmly] Nobody touch anything. I'm guarding.",
+    "file": "eleven/mp3/tiger_aca10a654d91fb9b.mp3"
+   },
+   {
+    "id": "t1",
+    "text": "[sad] I can't. What if somebody takes my things?",
+    "file": "eleven/mp3/tiger_c40e26900e413fcd.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[tired] So tired. [softly] But I never had anything before, Whisker. Not one single thing.",
+    "file": "eleven/mp3/tiger_e87c7c19e8d0ef02.mp3"
+   },
+   {
+    "id": "t2b",
+    "text": "[voice breaking] If I lose my things, I'll be nobody again.",
+    "file": "eleven/mp3/tiger_dd500c262c6bd7fe.mp3"
+   },
+   {
+    "id": "t2c",
+    "text": "[softly] She looks just like me. [voice breaking] That first night.",
+    "file": "eleven/mp3/tiger_79df513471d68b50.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[shouting] Get in! Everybody, get in!",
+    "file": "eleven/mp3/tiger_06b4e9d9b7e69e5e.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[amazed] Oh! I couldn't see it before. [softly] My things were in the way.",
+    "file": "eleven/mp3/tiger_9b98f1239b117ca8.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[surprised] Whisker? I thought I'd feel all empty. But I feel all full.",
+    "file": "eleven/mp3/tiger_1cd2df626106dc2c.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[whispers] Do you have something you love so much, you're scared to lose it? [softly] I do. She's asleep on my tail.",
+    "file": "eleven/mp3/tiger_09c41f09fad858c1.mp3"
+   }
+  ],
+  "prompt": "[firmly] Nobody touch anything. I'm guarding.\n\n[sad] I can't. What if somebody takes my things?\n\n[tired] So tired. [softly] But I never had anything before, Whisker. Not one single thing.\n\n[voice breaking] If I lose my things, I'll be nobody again.\n\n[softly] She looks just like me. [voice breaking] That first night.\n\n[shouting] Get in! Everybody, get in!\n\n[amazed] Oh! I couldn't see it before. [softly] My things were in the way.\n\n[surprised] Whisker? I thought I'd feel all empty. But I feel all full.\n\n[whispers] Do you have something you love so much, you're scared to lose it? [softly] I do. She's asleep on my tail."
+ },
+ {
+  "role": "megh",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "lines": [
+   {
+    "id": "m1",
+    "text": "[excited] Tiger! Come quick! The boy dropped a whole समोसा!",
+    "file": "eleven/mp3/megh_ebf8c21e0b3f4eaf.mp3"
+   }
+  ],
+  "prompt": "[excited] Tiger! Come quick! The boy dropped a whole समोसा!"
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[gently] That looks like a very big job. [softly] Are you tired, little one?",
+    "file": "eleven/mp3/whisker_ff93eecf50846514.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[softly] I know. I remember the night you came. All you had was your wet fur.",
+    "file": "eleven/mp3/whisker_9831d635323ae969.mp3"
+   },
+   {
+    "id": "w2b",
+    "text": "[warmly] You were never nobody. You were Tiger, with wet fur. [chuckles] I liked you straight away.",
+    "file": "eleven/mp3/whisker_2f5747155e7fd87d.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[warmly] Me too. [chuckles] Mostly full of Bruno's elbow.",
+    "file": "eleven/mp3/whisker_175c310aa2edc37a.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[softly] Keep the things you love, little one. And always keep a bit of room, so somebody can come and sit beside you.",
+    "file": "eleven/mp3/whisker_ed3d5898761bfa87.mp3"
+   }
+  ],
+  "prompt": "[gently] That looks like a very big job. [softly] Are you tired, little one?\n\n[softly] I know. I remember the night you came. All you had was your wet fur.\n\n[warmly] You were never nobody. You were Tiger, with wet fur. [chuckles] I liked you straight away.\n\n[warmly] Me too. [chuckles] Mostly full of Bruno's elbow.\n\n[softly] Keep the things you love, little one. And always keep a bit of room, so somebody can come and sit beside you."
+ }
+]

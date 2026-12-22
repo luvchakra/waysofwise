@@ -1,0 +1,215 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[whispers] Have you ever been out in the fog? So thick, you couldn't even see your own feet?",
+    "file": "eleven/mp3/narrator_e459a2dfe58487b3.mp3"
+   },
+   {
+    "id": "co3",
+    "text": "[softly] The whole town had disappeared. And one little cat was all alone, high up on the roof.",
+    "file": "eleven/mp3/narrator_efa0b82ed2a0d8ac.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[warmly] The fog came the way it does in winter. Quietly, quietly, and all at once.",
+    "file": "eleven/mp3/narrator_72c3e3e3b6e200b1.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[softly] Tiger had climbed up to the cinema roof, to watch the river go to sleep.",
+    "file": "eleven/mp3/narrator_8a944412f80945a3.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[worried] But when he turned to go home, the river was gone. The bridge was gone. [whispers] Even his own front paws were gone.",
+    "file": "eleven/mp3/narrator_55112c3968e8ad5d.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[whispers] Tiger stretched one paw down, into the white. There was nothing there. He snatched it back!",
+    "file": "eleven/mp3/narrator_d59e3dc114c8ba28.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[softly] Tiger shut his eyes. He thought about the ledge. He had walked on it a hundred times.",
+    "file": "eleven/mp3/narrator_3e3544d14aea1fef.mp3"
+   },
+   {
+    "id": "n7",
+    "text": "[whispers] He put one paw down, into the white. Further. And further.",
+    "file": "eleven/mp3/narrator_1b35dfefc70ec346.mp3"
+   },
+   {
+    "id": "n8",
+    "text": "[relieved] Brick!",
+    "file": "eleven/mp3/narrator_83736fecd4dba695.mp3"
+   },
+   {
+    "id": "n9a",
+    "text": "[happily] Then the pipe, right where it always was.",
+    "file": "eleven/mp3/narrator_8cea8d4d02da8f66.mp3"
+   },
+   {
+    "id": "n9b",
+    "text": "[happily] The tin roof.",
+    "file": "eleven/mp3/narrator_561926b27ddf460d.mp3"
+   },
+   {
+    "id": "n9c",
+    "text": "[happily] The windowsill.",
+    "file": "eleven/mp3/narrator_c919083e076d314a.mp3"
+   },
+   {
+    "id": "n9d",
+    "text": "[happily] The wooden box.",
+    "file": "eleven/mp3/narrator_c98c7d998118c121.mp3"
+   },
+   {
+    "id": "n10",
+    "text": "[in awe] Every time, he stepped into nothing at all. And every time, something was there to catch his paws.",
+    "file": "eleven/mp3/narrator_b5a95144982afd72.mp3"
+   },
+   {
+    "id": "n11",
+    "text": "[warmly] In the morning, the fog went home. And there was the whole town, right where they had left it.",
+    "file": "eleven/mp3/narrator_e68bc25ea5d7f645.mp3"
+   }
+  ],
+  "prompt": "[whispers] Have you ever been out in the fog? So thick, you couldn't even see your own feet?\n\n[softly] The whole town had disappeared. And one little cat was all alone, high up on the roof.\n\n[warmly] The fog came the way it does in winter. Quietly, quietly, and all at once.\n\n[softly] Tiger had climbed up to the cinema roof, to watch the river go to sleep.\n\n[worried] But when he turned to go home, the river was gone. The bridge was gone. [whispers] Even his own front paws were gone.\n\n[whispers] Tiger stretched one paw down, into the white. There was nothing there. He snatched it back!\n\n[softly] Tiger shut his eyes. He thought about the ledge. He had walked on it a hundred times.\n\n[whispers] He put one paw down, into the white. Further. And further.\n\n[relieved] Brick!\n\n[happily] Then the pipe, right where it always was.\n\n[happily] The tin roof.\n\n[happily] The windowsill.\n\n[happily] The wooden box.\n\n[in awe] Every time, he stepped into nothing at all. And every time, something was there to catch his paws.\n\n[warmly] In the morning, the fog went home. And there was the whole town, right where they had left it."
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "co2",
+    "text": "[scared] Hello? Is anybody there? [whispers] I can't see my paws.",
+    "file": "eleven/mp3/tiger_aa658c0af6d950e3.mp3"
+   },
+   {
+    "id": "t1",
+    "text": "[scared] Whisker? [shouting] Whisker!",
+    "file": "eleven/mp3/tiger_a3f0972f75855f95.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[crying] I can't get down! I can't see anything! Somebody took it all away!",
+    "file": "eleven/mp3/tiger_d420573a0b393f97.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[sniffles] Yes.",
+    "file": "eleven/mp3/tiger_cd3f5cbe095f5ce6.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[thoughtful] Yes. With a crack in it. I always step on the crack.",
+    "file": "eleven/mp3/tiger_8dd68aeee3e544a4.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[voice breaking] I'm too scared, Whisker. My tummy has gone all tight. What if it isn't there?",
+    "file": "eleven/mp3/tiger_d266df6d7624ce7f.mp3"
+   },
+   {
+    "id": "t5b",
+    "text": "[surprised] You're scared?",
+    "file": "eleven/mp3/tiger_cb67fdaf87267e32.mp3"
+   },
+   {
+    "id": "t5c",
+    "text": "[excited] It's here! Whisker! The crack is here!",
+    "file": "eleven/mp3/tiger_fa26e4553fc0189f.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[relieved] Whisker! [softly] You kept talking. The whole way.",
+    "file": "eleven/mp3/tiger_662728a229b5051e.mp3"
+   },
+   {
+    "id": "t6b",
+    "text": "[giggles] You like the round ones best.",
+    "file": "eleven/mp3/tiger_454b0bd8fb4765c3.mp3"
+   },
+   {
+    "id": "t7",
+    "text": "[softly] The whole way down. [warmly] But I could hear my friend. [curious] Who do you call, when you feel scared?",
+    "file": "eleven/mp3/tiger_df04024b1706a784.mp3"
+   }
+  ],
+  "prompt": "[scared] Hello? Is anybody there? [whispers] I can't see my paws.\n\n[scared] Whisker? [shouting] Whisker!\n\n[crying] I can't get down! I can't see anything! Somebody took it all away!\n\n[sniffles] Yes.\n\n[thoughtful] Yes. With a crack in it. I always step on the crack.\n\n[voice breaking] I'm too scared, Whisker. My tummy has gone all tight. What if it isn't there?\n\n[surprised] You're scared?\n\n[excited] It's here! Whisker! The crack is here!\n\n[relieved] Whisker! [softly] You kept talking. The whole way.\n\n[giggles] You like the round ones best.\n\n[softly] The whole way down. [warmly] But I could hear my friend. [curious] Who do you call, when you feel scared?"
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[calling out] I'm here, little one! I'm right at the bottom!",
+    "file": "eleven/mp3/whisker_e0eced5af6a8aa0b.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[gently] I can't see you either. [softly] But I can hear you. Can you hear me?",
+    "file": "eleven/mp3/whisker_9572c588b074f0dc.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[warmly] Then we're not lost. We're just a bit foggy.",
+    "file": "eleven/mp3/whisker_a664768d351df916.mp3"
+   },
+   {
+    "id": "w3b",
+    "text": "[curious] When you climbed up this afternoon, was there a ledge under the roof?",
+    "file": "eleven/mp3/whisker_e3fb3738e9303be0.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[warmly] I don't think fog can eat a ledge. [softly] I think it's only hiding it.",
+    "file": "eleven/mp3/whisker_f4af84c2de5122b4.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[softly] I'm scared too. My heart is going bumpety bump down here.",
+    "file": "eleven/mp3/whisker_aaf694894b307973.mp3"
+   },
+   {
+    "id": "w5b",
+    "text": "[warmly] Oh, yes. So let's be scared together. One paw at a time. I'll keep talking, and I won't stop.",
+    "file": "eleven/mp3/whisker_5e1af005f8ff649e.mp3"
+   },
+   {
+    "id": "w6",
+    "text": "[chuckles] I told you about every biscuit I've ever eaten. I ran out at the windowsill.",
+    "file": "eleven/mp3/whisker_9a0cbab5465f2e60.mp3"
+   },
+   {
+    "id": "w6b",
+    "text": "[softly] I couldn't see you at all. I just knew you were there. [warmly] I'm so glad you're here.",
+    "file": "eleven/mp3/whisker_e95056d50cd56584.mp3"
+   },
+   {
+    "id": "w7",
+    "text": "[softly] If you can't see the way, little one, stay where you are and call out. Somebody who loves you will answer.",
+    "file": "eleven/mp3/whisker_5a457fc30b1753ff.mp3"
+   }
+  ],
+  "prompt": "[calling out] I'm here, little one! I'm right at the bottom!\n\n[gently] I can't see you either. [softly] But I can hear you. Can you hear me?\n\n[warmly] Then we're not lost. We're just a bit foggy.\n\n[curious] When you climbed up this afternoon, was there a ledge under the roof?\n\n[warmly] I don't think fog can eat a ledge. [softly] I think it's only hiding it.\n\n[softly] I'm scared too. My heart is going bumpety bump down here.\n\n[warmly] Oh, yes. So let's be scared together. One paw at a time. I'll keep talking, and I won't stop.\n\n[chuckles] I told you about every biscuit I've ever eaten. I ran out at the windowsill.\n\n[softly] I couldn't see you at all. I just knew you were there. [warmly] I'm so glad you're here.\n\n[softly] If you can't see the way, little one, stay where you are and call out. Somebody who loves you will answer."
+ },
+ {
+  "role": "kitten",
+  "voice_id": "XvLoeRMiL61xTijlXYxl",
+  "lines": [
+   {
+    "id": "m1",
+    "text": "[curious] Weren't you scared?",
+    "file": "eleven/mp3/kitten_94e42fda9840c02a.mp3"
+   }
+  ],
+  "prompt": "[curious] Weren't you scared?"
+ }
+]

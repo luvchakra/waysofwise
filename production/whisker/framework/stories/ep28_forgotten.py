@@ -1,4 +1,5 @@
-"""Episode 28: The Work Is Done, Then Forgotten (ego: the need for praise).
+"""Episode 28: The Story That Grew and Grew (was: The Work Is Done, Then Forgotten) (ego: the need for praise). Remade
+2026-12-22 like season 2: Tiger is afraid he is only special when everybody says so. Voices: ElevenLabs (tts='eleven').
 Episode-specific props live in this file: the alley drain with its litter, the coin tin, thought bubbles
 (the growing tale with its rats, the hungry pet, the light tin, the heavy medal), a keyframed walking cat that
 can pick things up with its teeth, and Tiger's kinked tail. Amma and her cart come from ep13_rules.py."""
@@ -19,60 +20,51 @@ from whisker import voices as _voices
 _synth0 = _voices.synth
 
 
-def _synth_trim(text, vkey, out_path=None):
-    path, dur = _synth0(text, vkey, out_path)
-    x, sr = _sf.read(path)
-    x = _np.abs(x if x.ndim == 1 else x.mean(1))
-    idx = _np.where(x > 0.02 * x.max())[0]
-    return path, min(dur, idx[-1] / sr + 0.3)
 
-
-_voices.synth = _synth_trim
+from whisker.remake import *
+from whisker.remake import tear as cheek
 
 EP = Episode(
-    id='ep28', title='The Work Is Done, Then Forgotten',
-    nugget='Do the thing, then let it go.',
-    nugget_sub='Ego wants the good deed and the applause too. A deed done quietly stays light, and lasts longer than any story about it.',
-    source='Tao Te Ching, chapter 2', tod='night', rain=False, seed=28)
+    id='ep28', title='The Story That Grew and Grew',
+    nugget='Shhh... somebody did a secret good thing.',
+    source='Tao Te Ching, chapter 2', tod='night', rain=False, seed=28, rules=True, tts='eleven')
 
 EP.lines([
-    ('n1a', 'narrator', 'Tiger had done something wonderful.'),
-    ('n1b', 'narrator', "Amma's coin tin had fallen into the gutter, and Tiger fished it out and carried it back."),
-    ('n1c', 'narrator', 'Every coin still inside.'),
-    ('n2a', 'narrator', 'Tiger told Megh all about it.'),
-    ('n2b', 'narrator', 'Then Bruno.'),
-    ('n2c', 'narrator', 'Then Mithu. Twice.'),
-    ('n2d', 'narrator', 'Then the pigeons.'),
-    ('n3a', 'narrator', 'Each telling, the story grew. The gutter got deeper.'),
-    ('n3b', 'narrator', 'A rat appeared.'),
-    ('n3c', 'narrator', 'By the third day there were two rats, and they were enormous.'),
-    ('t0', 'tiger', 'Did I ever tell you about the time...'),
-    ('n4', 'narrator', 'By the fourth day, the other cats remembered urgent business elsewhere.'),
-    ('t1', 'tiger', 'Nobody appreciates what I did.'),
-    ('w1', 'whisker', 'Stay awake with me tonight.'),
-    ('n5a', 'narrator', 'At midnight, Whisker climbed down from the blue drum and walked, stiff and slow, to the drain.'),
-    ('n5b', 'narrator', 'The one that had flooded the whole alley in the monsoon.'),
-    ('n6a', 'narrator', "One by one, he picked the day's leaves and wrappers off the grate with his teeth."),
-    ('n6b', 'narrator', 'It took a long time. He was not a young cat.'),
-    ('t2', 'tiger', 'How long have you been doing that?'),
-    ('w2', 'whisker', 'Since the flood.'),
-    ('t3', 'tiger', 'Every night? But nobody has ever thanked you!'),
-    ('w3', 'whisker', 'The alley stays dry. That is the thanks.'),
-    ('t4', 'tiger', "Don't you want them to know?"),
-    ('w4a', 'whisker', 'If they knew, it would become my drain.'),
-    ('w4b', 'whisker', 'I would have to be Whisker Who Clears the Drain.'),
-    ('w4c', 'whisker', 'That is a heavy thing to carry about.'),
-    ('w4d', 'whisker', 'This way, there is only a clear drain.'),
-    ('n7a', 'narrator', 'Tiger thought about the coin tin. It had felt so light at first.'),
-    ('n7b', 'narrator', 'Now the story of it needed feeding every day, like a hungry pet.'),
-    ('n7c', 'narrator', 'And it was never full.'),
-    ('n8a', 'narrator', 'The next night, Tiger crept out alone, and cleared every leaf off the grate.'),
-    ('n8b', 'narrator', 'Tiger told nobody.'),
-    ('n9a', 'narrator', 'At midnight, Whisker walked to the drain, and looked at the clean grate.'),
-    ('n9b', 'narrator', 'He looked at nobody in particular, and went back to bed.'),
-    ('n10a', 'narrator', 'Tiger lay in the dark, grinning.'),
-    ('n10b', 'narrator', 'It felt better than any telling had.'),
-    ('w5', 'whisker', 'Do the thing, then let it go.'),
+    ('co1', 'tiger', "[excited] And then there was a rat! No, two rats! [proudly] As big as a cow!"),
+    ('co2', 'narrator', '[amused] Hmm. Is that really what happened?'),
+    ('co3', 'narrator', '[whispers] Tiger had done one very good thing. But his story about it... was growing. And growing.'),
+    ('n1a', 'narrator', '[warmly] Here is what really happened.'),
+    ('n1b', 'narrator', "[warmly] Amma's coin tin fell into the drain. And Tiger fished it out, and carried it all the way back."),
+    ('n1c', 'narrator', '[proudly] Every single coin was still inside.'),
+    ('n2a', 'narrator', '[playfully] Tiger told Megh all about it.'),
+    ('n2b', 'narrator', '[playfully] Then he told Bruno.'),
+    ('n2c', 'narrator', '[playfully] Then he told Mithu. Twice.'),
+    ('n2d', 'narrator', '[playfully] Then he told the pigeons.'),
+    ('n3a', 'narrator', '[amused] And every time, the story grew. The drain got deeper.'),
+    ('n3b', 'narrator', '[amused] Along came a rat.'),
+    ('n3c', 'narrator', '[amused] And then there were two rats. Enormous ones!'),
+    ('t0', 'tiger', '[excited] Did I ever tell you about the time I...'),
+    ('n4', 'narrator', '[playfully] And suddenly, everybody had somewhere else to be.'),
+    ('t1', 'tiger', '[sad] They all went away, Whisker. Nobody wants to hear it any more.'),
+    ('w1', 'whisker', "[gently] I'll listen. [softly] What was the best bit? The real one?"),
+    ('t1b', 'tiger', "[softly] When Amma counted her coins, and she didn't cry any more."),
+    ('w1b', 'whisker', '[warmly] Oh, I like that bit. There are no rats in it at all.'),
+    ('t1c', 'tiger', "[voice breaking] But if I stop telling it... they'll forget I was good."),
+    ('w1c', 'whisker', '[softly] Oh, little one. Come here. [whispers] Can you stay awake tonight?'),
+    ('n5a', 'narrator', '[whispers] At midnight, when everybody was asleep, Whisker climbed down, and walked to the old drain.'),
+    ('n6a', 'narrator', '[softly] One by one, he picked up all the leaves, and all the wrappers. With his teeth. It took him a long, long time.'),
+    ('t2', 'tiger', '[whispers] Whisker! Do you do this every night?'),
+    ('w2', 'whisker', '[shyly] Ever since the big flood. So that everybody can sleep dry.'),
+    ('t3', 'tiger', "[amazed] But nobody knows! Doesn't that make you sad?"),
+    ('w3', 'whisker', '[thoughtful] It did, at first. I wanted somebody to say, well done, Whisker.'),
+    ('w4a', 'whisker', '[softly] And then one night it rained and rained. I sat up here, and I listened to all of you snoring. [warmly] Nice and dry. And I felt so happy, I forgot to be sad.'),
+    ('n8a', 'narrator', '[whispers] The next night, somebody small crept out, all alone. And he picked up every single leaf.'),
+    ('n8b', 'narrator', '[whispers] And he told nobody.'),
+    ('n9a', 'narrator', '[playfully] At midnight, Whisker came to clean the drain. [surprised] But it was clean already!'),
+    ('n9b', 'narrator', '[warmly] He looked this way. He looked that way. And he went back to bed, smiling.'),
+    ('t4', 'tiger', "[giggles] Shh! Don't tell him it was me. [whispers] I feel all warm and tickly inside."),
+    ('t5', 'tiger', '[whispers] Do you have a secret good thing, too? [giggles] You can keep it. It stays warm.'),
+    ('w5', 'whisker', "[softly] You were good when they clapped, little one. And you're just as good when it's quiet."),
 ])
 
 # ------------------------------------------------------------------ Tiger's kinked tail (from story 15 onward)
@@ -573,6 +565,23 @@ def L0(shot, lid, k=0.0):
 babble = lambda tl, d: 0.25 + 0.6 * abs(math.sin(tl * 9.0)) * (0.5 + 0.5 * math.sin(tl * 2.3 + 1) ** 2)
 wave = lambda tl, d: 0.5 + 0.5 * math.sin(tl * 5.0)
 
+COLD = dict(tod='morning', tint=(1.03, 0.97, 0.92), **NOPUD, rays=0.3, props_back=[WDRUM])
+
+
+def cold_teller(**k):
+    k.setdefault('look', (0.6, -0.6))
+    return tiger((430, 1885), smile=1.0, brows=-0.3, tail=0.8, paw_raise=wave, tilt=lambda tl, d: 0.08 * math.sin(tl * 3.1), **k)
+
+
+EP.shot('cold1', lines=['co1'], pre=0.4, post=0.3, music='playful', cam=move((470, 1700, 1.7), (560, 1440, 1.4), 0.4, 3.0), sfx=[(1.6, 'slide_up')], **COLD,
+        props_front=[('tale', 460, 1635, 1.18, dict(a=ease(0, 1, 0.3, 1.0), mode='tale', depth=1.0, rats=lambda tl, d: smooth((tl - 1.2) / 0.4) + smooth((tl - 2.6) / 0.5),
+                                                    big=lambda tl, d: 1.0 + 0.75 * smooth((tl - 3.4) / 0.7)))],
+        actors=[cold_teller()])
+EP.shot('cliffhanger', lines=['co2', 'co3'], pre=0.2, gap=0.4, post=1.0, music='calm', cam=move((560, 1440, 1.4), (560, 1420, 1.5)), **COLD,
+        props_front=[('tale', 460, 1635, 1.18, dict(mode='tale', depth=1.0, rats=2, big=lambda tl, d: 1.75 + 0.12 * math.sin(tl * 2)))],
+        actors=[cold_teller(mouth=lambda tl, d: 0 if tl > 2.6 else babble(tl, d))])
+intro_slot(EP, **NOPUD)
+
 # 1 title: sunset, Whisker asleep on the blue drum
 EP.shot('title', dur=4.4, tod='sunset', cam=move((540, 800, 1.02), (540, 1000, 1.02)), music='intro', **NOPUD, rays=0.3,
         props_back=[WDRUM, DRAIN(0)], actors=[whisker()])
@@ -590,7 +599,7 @@ def tin_xy(tl, d):
     return lerp(mx, TIN_DOWN[0], k), lerp(my + 22, TIN_DOWN[1], k)
 
 
-EP.shot('deed', lines=['n1a', 'n1b', 'n1c'], pre=0.5, gap=-0.2, post=0.9, tod='morning', music='playful', **NOPUD, rays=0.45,
+EP.shot('deed', lines=['n1a', 'n1b', 'n1c'], pre=0.5, gap=0.0, post=0.9, tod='morning', music='playful', **NOPUD, rays=0.45,
         cam=move((600, 1420, 1.15), (680, 1520, 1.5)), sfx=[(0.4, 'drips'), (1.6, 'footsteps'), (6.6, 'bell'), (7.6, 'meow')],
         props_back=[WDRUM, cart(cover=0.0, fish=0.7)],
         props_front=[('amma', A_X, CART[1] + 40, CS,
@@ -631,7 +640,7 @@ EP.shot('pigeons', lines=['n2d'], pre=0.15, post=0.6, tod='dusk', **NOPUD, sfx=[
 
 # 4 the story grows
 BUB = (TELL[0] + 30, TELL[1] - 250)
-EP.shot('grew', lines=['n3a', 'n3b', 'n3c'], pre=0.4, gap=0.1, post=0.7, tod='morning', tint=(1.03, 0.97, 0.92), music='tension', **NOPUD, rays=0.3, fade=True,
+EP.shot('grew', lines=['n3a', 'n3b', 'n3c'], pre=0.4, gap=0.1, post=0.7, tod='morning', tint=(1.03, 0.97, 0.92), **NOPUD, rays=0.3, fade=True,
         cam=move((560, 1440, 1.36), (575, 1425, 1.46)), sfx=[(4.9, 'tap'), (7.2, 'thud'), (9.4, 'thud')],
         props_back=[WDRUM],
         props_front=[('tale', BUB[0], BUB[1], 1.18,
@@ -644,7 +653,7 @@ EP.shot('grew', lines=['n3a', 'n3b', 'n3c'], pre=0.4, gap=0.1, post=0.7, tod='mo
                       mouth=lambda tl, d: math.sin(min(max((tl - 7.2) / 1.6, 0), 1) * math.pi) * 0.9, talk=False)])
 
 # 5 urgent business elsewhere
-EP.shot('excuse', lines=['t0', 'n4'], pre=0.4, gap=0.5, post=0.3, tod='sunset', music='sad', **NOPUD, rays=0.3,
+EP.shot('excuse', lines=['t0', 'n4'], pre=0.4, gap=0.5, post=0.8, tod='sunset', music='sad', **NOPUD, rays=0.3,
         cam=move((560, 1640, 1.45), (560, 1620, 1.35)), sfx=[(2.9, 'footsteps'), (3.5, 'whoosh'), (4.2, 'footsteps')],
         props_back=[WDRUM],
         actors=[Actor('megh', 'sit', at=(300, 1830), to=(-160, 1800), move=(2.7, 5.2), scale=CAT, look=(0.8, -0.1), then=None),
@@ -654,19 +663,28 @@ EP.shot('excuse', lines=['t0', 'n4'], pre=0.4, gap=0.5, post=0.3, tod='sunset', 
                       look=lambda tl, d: ((-0.8 if tl < 3.6 else 0.8) if tl < 5.2 else 0.0, -0.1 if tl < 5.2 else 0.6)),
                 Actor('mithu', 'sit', at=(700, 1905), to=(1240, 1905), move=(3.0, 4.6), scale=CAT, look=(-0.8, -0.3), then=None)])
 
-# 6 "Nobody appreciates what I did."  "Stay awake with me tonight."
-EP.shot('complain', lines=['t1', 'w1'], pre=0.5, gap=0.7, post=0.6, tod='dusk', music='calm', **NOPUD, fade=True,
-        cam=move((480, 1690, 1.75), (465, 1670, 1.95)),
-        props_back=[WDRUM, DRAIN(0)],
-        actors=[whisker(eye=ease(0.0, 0.5, 2.4, 3.0), eye_open_r=0.0, look=(0.8, 0.6), head_lift=ease(0, 0.4, 2.6, 3.4), smile=0.3),
-                tiger(look=lambda tl, d: (-0.8, -0.5) if tl > 2.6 else (0.2, 0.7), brows=-0.7, smile=-0.4, tail=0.2,
-                      head_dy=lambda tl, d: 8 if tl < 2.6 else 0)])
+# 6 "I'll listen": side by side in front of the drum
+T_SIT, W_SIT = (640, 1890), (410, 1885)
+T_S = lambda **k: Actor('tiger', 'sit', at=T_SIT, **k)
+W_S = lambda **k: Actor('whisker', 'sit', at=W_SIT, tail_side=-1, **k)
+two = lambda z0=1.75, z1=1.9: move((520, 1745, z0), (520, 1740, z1))
+ct = lambda k0=1.8, k1=2.2: close('tiger', T_SIT, k0, k1)
+cw = lambda k0=1.7, k1=2.0: close('whisker', W_SIT, k0, k1)
+EVE = dict(tod='dusk', **NOPUD, props_back=[WDRUM, DRAIN(0)])
+EP.shot('complain', lines=['t1', 'w1'], pre=0.5, gap=0.5, post=0.4, music='calm', fade=True, **EVE, cam=two(),
+        actors=[W_S(look=TO_R, eye=0.75, brows=-0.4, smile=0.5), T_S(look=ease_look((0.1, 0.8), TO_L, 3, 4.2), **SAD)])
+EP.shot('real_bit', lines=['t1b', 'w1b'], pre=0.3, gap=0.5, post=0.4, **EVE, cam=two(1.85, 2.0),
+        actors=[W_S(look=TO_R, eye=0.7, smile=1), T_S(look=ease_look((0.3, -0.5), TO_L, 3, 4.5), eye=0.95, brows=-0.4, smile=ease(-0.6, 0.9, 1.5, 4))])
+EP.shot('forget', lines=['t1c'], pre=0.3, post=0.4, **EVE, cam=ct(1.8, 2.3), props_front=[cheek('tiger', T_SIT, a=ease(0, 1, 2.5, 3.5))],
+        actors=[W_S(look=TO_R, eye=0.8, brows=-0.7), T_S(look=ease_look(TO_L, (0, 0.7), 1.5, 2.8), eye=0.95, **SAD)])
+EP.shot('come_here', lines=['w1c'], pre=0.3, post=0.7, **EVE, cam=cw(),
+        actors=[W_S(look=TO_R, eye=0.8, brows=-0.6, smile=0.6, tilt=0.06), T_S(look=TO_L, eye=1, brows=-0.7)])
 
 # 7 midnight: Whisker climbs down and walks to the drain
 WX = DR[0] - 152                       # where Whisker stands to work
 WY = 1892
 WW = Walker('whisker', [(0.0, 300, 1890), (0.2, 300, 1890), (0.92, WX, WY)], CAT, tail_up=0.35, step=0.05)
-EP.shot('midnight', lines=['n5a', 'n5b'], pre=0.8, gap=0.1, post=0.6, tod='night', card='Midnight', fade=True, music='reveal', **NOPUD,
+EP.shot('midnight', lines=['n5a'], pre=0.8, gap=0.1, post=0.6, tod='night', card='Midnight', fade=True, music='discovery', **NOPUD,
         cam=move((585, 1400, 1.12), (640, 1500, 1.42)), sfx=[(2.4, 'thud'), (3.2, 'footsteps'), (5.4, 'footsteps'), (7.6, 'footsteps')],
         props_back=[WDRUM, DRAIN(0)],
         actors=[tiger((420, 1795), look=lambda tl, d: (lerp(-0.3, 0.9, smooth(tl / d * 1.4)), 0.3), eye=1.0, mood='alert', tail=0.3), WW])
@@ -675,58 +693,20 @@ EP.shot('midnight', lines=['n5a', 'n5b'], pre=0.8, gap=0.1, post=0.6, tod='night
 WC = Walker('whisker', [(0.0, WX, WY), (1.0, WX, WY)], CAT, tail_up=0.35, face=1, eye=0.8)
 HD, REM, PIL, CARRY = clear_job(WC, N, 0.06, 0.93, PILE, DSC)
 WC.hd = HD
-EP.shot('clearing', lines=['n6a', 'n6b'], pre=0.6, gap=1.0, post=1.0, tod='night', tint=NIGHT_TINT, music='wise', **NOPUD,
+EP.shot('clearing', lines=['n6a'], pre=0.6, gap=1.0, post=3.0, tod='night', tint=NIGHT_TINT, **NOPUD,
         cam=move((770, 1670, 1.75), (800, 1700, 2.0)), sfx=[(1.2, 'tap'), (3.2, 'tap'), (5.2, 'tap'), (7.2, 'tap'), (9.2, 'tap'), (11.0, 'tap')],
         props_back=[('drain', DR[0], DR[1], DSC, dict(removed=REM, shine=lambda tl, d: smooth((tl / d - 0.7) / 0.25))),
                     ('pile', PILE[0], PILE[1], DSC, dict(n=PIL))],
         props_front=CARRY, actors=[WC])
 
-# 9 "How long have you been doing that?"
-EP.shot('howlong', lines=['t2', 'w2', 't3'], pre=0.5, gap=0.8, post=0.5, tod='night', tint=NIGHT_TINT, **NOPUD, fade=True,
-        cam=move((480, 1690, 1.7), (470, 1675, 1.9)),
-        props_back=[WDRUM, DRAIN(N, 1.0), PILED(N)],
-        actors=[whisker(eye=0.45, eye_open_r=0.0, look=(0.8, 0.6), head_lift=0.3),
-                tiger(look=(-0.8, -0.6), eye=1.1, mood='alert', brows=-0.5, tail=0.7,
-                      tilt=lambda tl, d: 0.03 * math.sin(tl * 19) if tl > 4.2 else 0.0,
-                      paw_raise=lambda tl, d: 0.7 * smooth((tl - 4.6) / 0.5))])
-
-# 10 "The alley stays dry. That is the thanks."
-EP.shot('thanks', lines=['w3'], pre=0.5, post=0.8, tod='night', tint=NIGHT_TINT, music='wise', **NOPUD,
-        cam=move((W_FACE[0] + 40, W_FACE[1] + 30, 2.2), (W_FACE[0], W_FACE[1], 2.7)),
-        props_back=[WDRUM, DRAIN(N, 1.0)],
-        actors=[whisker(eye=0.6, look=(0.8, 0.5), smile=0.5, head_lift=0.5), tiger(look=(-0.8, -0.6))])
-
-# 11 "Don't you want them to know?"
-EP.shot('know', lines=['t4'], pre=0.4, post=0.5, tod='night', tint=NIGHT_TINT, **NOPUD,
-        cam=move((T_HOME[0], 1790, 2.5), (T_HOME[0], 1780, 2.8)),
-        props_back=[WDRUM, DRAIN(N, 1.0)],
-        actors=[tiger(look=(-0.8, -0.6), brows=-0.4, tilt=0.12, tail=0.5)])
-
-# 12 "Whisker Who Clears the Drain. That is a heavy thing to carry about."
-EP.shot('heavy', lines=['w4a', 'w4b', 'w4c'], pre=0.5, gap=0.1, post=0.9, tod='night', tint=NIGHT_TINT, **NOPUD,
-        cam=move((500, 1420, 1.4), (510, 1400, 1.5)),
-        props_back=[WDRUM, DRAIN(N, 1.0)],
-        props_front=[('tale', 400, 1455, 1.05,
-                      dict(mode='medal', a=lambda tl, d: smooth((tl - L0('heavy', 'w4b', 0.0)) / 0.5),
-                           heavy=lambda tl, d: smooth((tl - L0('heavy', 'w4c', 0.1)) / 1.3)))],
-        actors=[whisker(eye=0.6, look=(0.8, 0.5), smile=0.4, head_lift=0.5), tiger(look=(-0.7, -0.8), eye=1.0)])
-
-# 13 "This way, there is only a clear drain."
-EP.shot('clear', lines=['w4d'], pre=0.7, post=1.1, tod='night', tint=(0.78, 0.82, 1.0), music='reveal', **NOPUD,
-        cam=move((DR[0] - 10, DR[1] - 130, 2.3), (DR[0], DR[1] - 70, 2.9)), sfx=[(0.6, 'drips')],
-        props_back=[DRAIN(N, 1.0)])
-
-# 14 the tin felt light; the story is a hungry pet
-EP.shot('tin', lines=['n7a', 'n7b', 'n7c'], pre=0.5, gap=-0.1, post=1.0, tod='night', tint=NIGHT_TINT, music='sad', **NOPUD,
-        cam=move((660, 1440, 1.36), (670, 1425, 1.46)), sfx=[(1.6, 'bell')],
-        props_back=[WDRUM, DRAIN(N, 1.0)],
-        props_front=[('tale', T_HOME[0] + 20, T_HOME[1] - 250, 1.15,
-                      dict(mode='tin', a=lambda tl, d: smooth(tl / 0.8) * (1 - smooth((tl - L0('tin', 'n7b', 0.0) + 0.5) / 0.5)))),
-                     ('tale', T_HOME[0] + 20, T_HOME[1] - 250, 1.15,
-                      dict(mode='pet', a=lambda tl, d: smooth((tl - L0('tin', 'n7b', 0.0)) / 0.5),
-                           g=lambda tl, d: 0.55 + 0.6 * smooth((tl - L0('tin', 'n7b', 0.2)) / (d - L0('tin', 'n7b', 0.2) - 0.8))))],
-        actors=[tiger(look=lambda tl, d: (0.3, -0.8) if tl < L0('tin', 'n7c', 1.0) + 0.3 else (0.0, 0.7), brows=ease(-0.2, -0.6, 5.0, 9.0),
-                      smile=ease(0.5, -0.3, 4.0, 8.0), tail=0.3)])
+# 9 "do you do this every night?"
+NT = dict(tod='night', tint=(0.8, 0.83, 1.0), **NOPUD, props_back=[WDRUM, DRAIN(N, 1.0)])
+EP.shot('every_night', lines=['t2', 'w2'], pre=0.5, gap=0.5, post=0.5, fade=True, music='wise', **NT, cam=two(),
+        actors=[W_S(look=ease_look(TO_R, (-0.2, 0.6), 3.6, 4.6), eye=0.75, brows=-0.3, smile=0.6), T_S(look=TO_L, eye=1.05, brows=-0.4, smile=0.4, tilt=0.07)])
+EP.shot('nobody_knows', lines=['t3', 'w3'], pre=0.2, gap=0.5, post=0.4, **NT, cam=two(1.85, 2.0),
+        actors=[W_S(look=ease_look(TO_R, (0, 0.6), 4, 5.5), eye=0.75, brows=ease(-0.2, -0.8, 4, 6), smile=ease(0.5, -0.5, 4, 6)), T_S(look=TO_L, eye=1.05, brows=-0.6)])
+EP.shot('snoring', lines=['w4a'], pre=0.4, post=0.9, music='home', **NT, cam=cw(1.7, 2.1),
+        actors=[W_S(look=ease_look((-0.3, -0.6), TO_R, 5, 7), eye=0.7, brows=-0.3, smile=ease(0, 1.1, 4, 7)), T_S(look=TO_L, eye=1, smile=ease(0, 0.8, 6, 9))])
 
 # 15 the next night: Tiger clears the grate alone
 TX = DR[0] - 112
@@ -750,14 +730,20 @@ EP.shot('check', lines=['n9a', 'n9b'], pre=0.7, gap=0.0, post=0.6, tod='night', 
         actors=[Actor('tiger', 'curl', at=T_BED, scale=TS, eye=lambda tl, d: 0.0 if tl / d < 0.3 else 0.5, eye_open_r=0.0, look=(0.9, 0.2),
                       head_lift=0.15, blink=False), WB])
 
-# 17 Tiger in the dark, grinning
-EP.shot('grin', lines=['n10a', 'n10b'], pre=0.6, gap=0.3, post=0.9, tod='night', tint=NIGHT_TINT, music='finale', **NOPUD,
-        cam=move((440, 1650, 1.9), (440, 1670, 2.5)),
-        props_back=[WDRUM, DRAIN(N, 1.0)],
-        actors=[whisker(eye=lambda tl, d: 0.45 if 1.5 < tl < 3.6 else 0.0, eye_open_r=0.0, look=(0.8, 0.8), smile=0.8, blink=False),
-                Actor('tiger', 'curl', at=T_BED, scale=TS, eye=0.0, smile=ease(0.3, 1.0, 0.5, 2.5), head_lift=0.1)])
+# 17 Tiger in the dark, giggling
+GR = dict(tod='night', tint=(0.8, 0.83, 1.0), **NOPUD, props_back=[WDRUM, DRAIN(N, 1.0)])
+EP.shot('grin', lines=['t4'], pre=0.6, post=0.4, music='playful', **GR, cam=move((440, 1650, 1.9), (440, 1670, 2.3)),
+        actors=[whisker(smile=0.9), Actor('tiger', 'curl', at=T_BED, scale=TS, eye=0.9, eye_open_r=0.9, look=lambda tl, d: (0, 0) if tl < 3.2 else (0.3, -0.4), smile=1.2, head_lift=0.35)])
+EP.shot('warm', lines=['t5'], pre=0.3, post=4.2, music='home', **GR, cam=move((440, 1670, 2.3), (450, 1640, 1.8), 4, 9),
+        actors=[whisker(smile=0.9), Actor('tiger', 'curl', at=T_BED, scale=TS, eye=ease(0.95, 0.0, 6.5, 8.5), eye_open_r=ease(0.95, 0.0, 6.5, 8.5), look=(0, 0), smile=1.2, head_lift=ease(0.35, 0.05, 6.5, 8.5))])
+story_end(EP, 't5')
 
-# 18 the lesson card
-EP.shot('end', lines=['w5'], pre=0.8, post=3.5, tod='sunset', **NOPUD, cam=move((560, 1450, 1.3), (570, 1460, 1.42)),
+# 18 the closing card
+EP.shot('end', lines=['w5'], pre=0.8, post=3.5, music='wise', tod='sunset', **NOPUD, cam=move((560, 1450, 1.3), (570, 1460, 1.42)),
         props_back=[WDRUM, DRAIN(N, 0.6)],
-        actors=[whisker(eye=0.0, smile=1.0), Actor('tiger', 'curl', at=T_BED, scale=TS, eye=0.0, smile=0.8)])
+        actors=[whisker(eye=0.6, eye_open_r=0.6, head_lift=0.3, smile=1.0), Actor('tiger', 'curl', at=T_BED, scale=TS, eye=0.0, smile=0.8)])
+soften(EP, 'check', 'bruno')
+
+# the 2:59 download copy
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('bruno', 'pigeons', 'real_bit', 'forget', 'nobody_knows', 'check'), hold={'warm': 2.2, 'end': 1.8})

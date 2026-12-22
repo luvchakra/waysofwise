@@ -1,0 +1,180 @@
+[
+ {
+  "role": "kesar",
+  "voice_id": "pe9sWdzrBDt7ta7LatPr",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[proudly] A hundred! I know a hundred ways to run away from a dog!",
+    "file": "eleven/mp3/kesar_2c6259605c4e5ecb.mp3"
+   },
+   {
+    "id": "k2",
+    "text": "[showing off] There is the Double-Back! The Dustbin Feint! The Play-Dead! And the Seventeen-Step Zigzag!",
+    "file": "eleven/mp3/kesar_b544e6dd858b8c67.mp3"
+   },
+   {
+    "id": "k3",
+    "text": "[panicking] The Zigzag! No, the Feint! Wait, where is the dustbin?",
+    "file": "eleven/mp3/kesar_7b2b2503937b0ee8.mp3"
+   },
+   {
+    "id": "k4",
+    "text": "[breathless] A hundred tricks. [small voice] And I couldn't find a single one.",
+    "file": "eleven/mp3/kesar_912a5c7173b903f2.mp3"
+   },
+   {
+    "id": "k5",
+    "text": "[softly] In the city, I was all by myself. [sad] There was nobody on the wall to shout, up.",
+    "file": "eleven/mp3/kesar_3f10a18234593e0d.mp3"
+   }
+  ],
+  "prompt": "[proudly] A hundred! I know a hundred ways to run away from a dog!\n\n[showing off] There is the Double-Back! The Dustbin Feint! The Play-Dead! And the Seventeen-Step Zigzag!\n\n[panicking] The Zigzag! No, the Feint! Wait, where is the dustbin?\n\n[breathless] A hundred tricks. [small voice] And I couldn't find a single one.\n\n[softly] In the city, I was all by myself. [sad] There was nobody on the wall to shout, up."
+ },
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co2",
+    "text": "[playfully] Tiger thought केसर was the cleverest cat in the whole world.",
+    "file": "eleven/mp3/narrator_f8f32a0a41740ee0.mp3"
+   },
+   {
+    "id": "co3",
+    "text": "[whispers] But round the corner, a very big dog was coming. [worried] And which trick do you do first, when you know a hundred?",
+    "file": "eleven/mp3/narrator_d283f478759c7698.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[warmly] केसर was the new cat in the lane. And केसर had lived in the big city.",
+    "file": "eleven/mp3/narrator_d40616d1d4524b52.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[playfully] So all week long, Tiger ran behind केसर, learning tricks. Zig! Zag! Oops. Zig!",
+    "file": "eleven/mp3/narrator_f411ee395454814a.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[amused] By Sunday, Tiger knew eleven. But number nine kept turning into number four.",
+    "file": "eleven/mp3/narrator_0f7055eac6d9585e.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[worried] And then, two days later, a big yellow dog came tearing into the lane!",
+    "file": "eleven/mp3/narrator_a327430039951f02.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[scared] Eleven tricks went round and round in Tiger's head. And his paws forgot how to move.",
+    "file": "eleven/mp3/narrator_d9b9580e1c9eaa4f.mp3"
+   },
+   {
+    "id": "n7",
+    "text": "[excited] And up he went! Onto the crate! Onto the windowsill! Onto the wall!",
+    "file": "eleven/mp3/narrator_81db9de86e8e57d3.mp3"
+   },
+   {
+    "id": "n8",
+    "text": "[worried] But down below, केसर was still choosing.",
+    "file": "eleven/mp3/narrator_e0e9a4a743215cc1.mp3"
+   },
+   {
+    "id": "n9",
+    "text": "[excited] And up he came, at the very last second! [laughing] He left a bit of orange fluff behind.",
+    "file": "eleven/mp3/narrator_96f7da9fd531fd0c.mp3"
+   },
+   {
+    "id": "n10",
+    "text": "[softly] The dog barked at the wall for a while. Then he got bored, and went home for his dinner.",
+    "file": "eleven/mp3/narrator_fd4dfd638991ee98.mp3"
+   },
+   {
+    "id": "n12",
+    "text": "[softly] That night Tiger forgot all eleven tricks, one by one. And he slept like a stone.",
+    "file": "eleven/mp3/narrator_b7239c329ff98aa8.mp3"
+   },
+   {
+    "id": "n13",
+    "text": "[amused] केसर kept three. Just for telling stories.",
+    "file": "eleven/mp3/narrator_fdb735bed739dce2.mp3"
+   }
+  ],
+  "prompt": "[playfully] Tiger thought केसर was the cleverest cat in the whole world.\n\n[whispers] But round the corner, a very big dog was coming. [worried] And which trick do you do first, when you know a hundred?\n\n[warmly] केसर was the new cat in the lane. And केसर had lived in the big city.\n\n[playfully] So all week long, Tiger ran behind केसर, learning tricks. Zig! Zag! Oops. Zig!\n\n[amused] By Sunday, Tiger knew eleven. But number nine kept turning into number four.\n\n[worried] And then, two days later, a big yellow dog came tearing into the lane!\n\n[scared] Eleven tricks went round and round in Tiger's head. And his paws forgot how to move.\n\n[excited] And up he went! Onto the crate! Onto the windowsill! Onto the wall!\n\n[worried] But down below, केसर was still choosing.\n\n[excited] And up he came, at the very last second! [laughing] He left a bit of orange fluff behind.\n\n[softly] The dog barked at the wall for a while. Then he got bored, and went home for his dinner.\n\n[softly] That night Tiger forgot all eleven tricks, one by one. And he slept like a stone.\n\n[amused] केसर kept three. Just for telling stories."
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "t1",
+    "text": "[curious] Whisker? How many tricks do you know?",
+    "file": "eleven/mp3/tiger_89a4c914451057fa.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[surprised] Only one?",
+    "file": "eleven/mp3/tiger_019533e87f9c6c2c.mp3"
+   },
+   {
+    "id": "t2b",
+    "text": "[whispers] Poor Whisker. [softly] I didn't laugh. But I wanted to, a little bit.",
+    "file": "eleven/mp3/tiger_4e2d9a374fce84a6.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[shouting] Up, केसर! Just come up!",
+    "file": "eleven/mp3/tiger_b5e3a997f76d15fb.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[gently] केसर? Why did you learn so many?",
+    "file": "eleven/mp3/tiger_aafd9fad1070804e.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[warmly] There is now.",
+    "file": "eleven/mp3/tiger_dea34941c8b55371.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[softly] When I was scared, my head got so noisy. Does yours? [warmly] I just listen for one good friend. And then, up I go.",
+    "file": "eleven/mp3/tiger_01179e1d34100eba.mp3"
+   }
+  ],
+  "prompt": "[curious] Whisker? How many tricks do you know?\n\n[surprised] Only one?\n\n[whispers] Poor Whisker. [softly] I didn't laugh. But I wanted to, a little bit.\n\n[shouting] Up, केसर! Just come up!\n\n[gently] केसर? Why did you learn so many?\n\n[warmly] There is now.\n\n[softly] When I was scared, my head got so noisy. Does yours? [warmly] I just listen for one good friend. And then, up I go."
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[softly] One.",
+    "file": "eleven/mp3/whisker_62430e360d9a7ad9.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[warmly] I go up.",
+    "file": "eleven/mp3/whisker_6991a3bbf8d8f2f6.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[shouting] Tiger! Up!",
+    "file": "eleven/mp3/whisker_55aba732e1dbe918.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[chuckles] There are quite a few of us, in fact. [warmly] And Bruno is very loud.",
+    "file": "eleven/mp3/whisker_71ccaedf4ec452dd.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[softly] You don't have to know everything, little one. One good thing, and somebody to call you. That's plenty.",
+    "file": "eleven/mp3/whisker_632e959934add268.mp3"
+   }
+  ],
+  "prompt": "[softly] One.\n\n[warmly] I go up.\n\n[shouting] Tiger! Up!\n\n[chuckles] There are quite a few of us, in fact. [warmly] And Bruno is very loud.\n\n[softly] You don't have to know everything, little one. One good thing, and somebody to call you. That's plenty."
+ }
+]

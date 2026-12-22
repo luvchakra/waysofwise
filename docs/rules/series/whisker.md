@@ -18,7 +18,7 @@ Hindi audio for Season 1 (ep01-12) lives at R2 `hi/`.
   not match a rewritten story, so a remade episode drops its `langs` in `episodes.json` until Hindi is redone.
 - **The rest of the series is remade the same way as S1 ep 1 and 2, and published directly** (Kunal, 2026-12-22: "follow same
   what you did for the first 2 videos", "directly push them live, no need to ask"). Season by season: Season 1 first, then
-  Season 2 (Kunal, 2026-12-22: "okay start working on season 2, create all the videos"). Ask Kunal before starting Season 3.
+  Season 2 (Kunal, 2026-12-22: "okay start working on season 2, create all the videos"). Seasons 3 and 4 (Kunal, 2026-12-22: "check if 3 and 4 done, if not then do it").
 - Kunal's notes on the S4E1 remake (2026-12-19), for every remake: **slower pace on the website version; Tiger
   expresses his feelings and connects with the children, heart to heart; Whisker's suggestions heartfelt, not
   preachy; clean sound, remove unnecessary code or filters.**

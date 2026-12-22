@@ -1,0 +1,163 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[excited] समोसे! A whole tray of them! All over the ground!",
+    "file": "eleven/mp3/narrator_2f99b50a368ae75d.mp3"
+   },
+   {
+    "id": "co2",
+    "text": "[playfully] One for Tiger. Two for Tiger. Three for Tiger! [whispers] And then he looked back.",
+    "file": "eleven/mp3/narrator_ae0459e4c3178847.mp3"
+   },
+   {
+    "id": "n1a",
+    "text": "[playfully] Oops! The tea boy had dropped the समोसे. [whispers] And nobody was looking.",
+    "file": "eleven/mp3/narrator_0297bf4c5c1c1056.mp3"
+   },
+   {
+    "id": "n2a",
+    "text": "[excited] So Tiger grabbed one, and zoomed home to the blue drum. Hot! Crispy! Full of potato!",
+    "file": "eleven/mp3/narrator_00fe7177b956ffca.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[playfully] Then back for number two. And back for number three.",
+    "file": "eleven/mp3/narrator_86daa5e0dd36dd45.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[playfully] And off he went. Number four was easy. Number five was easy.",
+    "file": "eleven/mp3/narrator_0e2f77d142675e67.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[amused] And at number six, he took one in his mouth. And one in his paw.",
+    "file": "eleven/mp3/narrator_090fcf61308e9d5d.mp3"
+   },
+   {
+    "id": "n7a",
+    "text": "[worried] But you can't run very well on three legs. [playfully] Crash! Went the tea boy's cup. Ting, ting, ting.",
+    "file": "eleven/mp3/narrator_3860bb7e25efadbc.mp3"
+   },
+   {
+    "id": "n8",
+    "text": "[whispers] And the tea boy... turned... around. [shouting] Hey!",
+    "file": "eleven/mp3/narrator_2f7427806127610e.mp3"
+   },
+   {
+    "id": "n9",
+    "text": "[excited] Run, Tiger! Over the crate! Under the cart!",
+    "file": "eleven/mp3/narrator_f42008b915d3d579.mp3"
+   },
+   {
+    "id": "n10",
+    "text": "[playfully] Plop, went one समोसा. Plop, went the other.",
+    "file": "eleven/mp3/narrator_bd1389de4e8bfff7.mp3"
+   },
+   {
+    "id": "n11",
+    "text": "[breathless] He hid behind the dustbins. Boom, boom, boom, went his heart.",
+    "file": "eleven/mp3/narrator_7f71f45afad17f5d.mp3"
+   },
+   {
+    "id": "n12",
+    "text": "[laughing] And round the corner, कालू was having a very nice lunch.",
+    "file": "eleven/mp3/narrator_eac91abdff49b5d1.mp3"
+   },
+   {
+    "id": "n13a",
+    "text": "[sad] So Tiger crept home to his pile of समोसे. [worried] And it was gone! Every crumb! The crows had found it.",
+    "file": "eleven/mp3/narrator_afabcaa2aa60f1d9.mp3"
+   },
+   {
+    "id": "n15",
+    "text": "[whispers] And there, next to Whisker, was one समोसा. He had kept it warm.",
+    "file": "eleven/mp3/narrator_d9f2d350439cec31.mp3"
+   },
+   {
+    "id": "n16",
+    "text": "[softly] And Tiger ate it slowly. It was the best one of all.",
+    "file": "eleven/mp3/narrator_1f4418cd4b7e8015.mp3"
+   }
+  ],
+  "prompt": "[excited] समोसे! A whole tray of them! All over the ground!\n\n[playfully] One for Tiger. Two for Tiger. Three for Tiger! [whispers] And then he looked back.\n\n[playfully] Oops! The tea boy had dropped the समोसे. [whispers] And nobody was looking.\n\n[excited] So Tiger grabbed one, and zoomed home to the blue drum. Hot! Crispy! Full of potato!\n\n[playfully] Then back for number two. And back for number three.\n\n[playfully] And off he went. Number four was easy. Number five was easy.\n\n[amused] And at number six, he took one in his mouth. And one in his paw.\n\n[worried] But you can't run very well on three legs. [playfully] Crash! Went the tea boy's cup. Ting, ting, ting.\n\n[whispers] And the tea boy... turned... around. [shouting] Hey!\n\n[excited] Run, Tiger! Over the crate! Under the cart!\n\n[playfully] Plop, went one समोसा. Plop, went the other.\n\n[breathless] He hid behind the dustbins. Boom, boom, boom, went his heart.\n\n[laughing] And round the corner, कालू was having a very nice lunch.\n\n[sad] So Tiger crept home to his pile of समोसे. [worried] And it was gone! Every crumb! The crows had found it.\n\n[whispers] And there, next to Whisker, was one समोसा. He had kept it warm.\n\n[softly] And Tiger ate it slowly. It was the best one of all."
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "co3",
+    "text": "[whispers] Just... one... more.",
+    "file": "eleven/mp3/tiger_a7678fba9719762c.mp3"
+   },
+   {
+    "id": "t1",
+    "text": "[breathless] I can't! There are nine more!",
+    "file": "eleven/mp3/tiger_85680345e197e6d5.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[crying] I had five, Whisker. And now I haven't got any.",
+    "file": "eleven/mp3/tiger_8b04fb50881eda7b.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[small voice] Yes. [softly] I wasn't even hungry any more. I just kept thinking, what if there's none tomorrow?",
+    "file": "eleven/mp3/tiger_0dfa48435d4739d5.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[happily] I'm full, Whisker. [surprised] And it was only half!",
+    "file": "eleven/mp3/tiger_4e1a3d32a2e8fe4a.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[softly] Do you ever want one more, and one more, and one more? [warmly] Me too. Now I ask my tummy first.",
+    "file": "eleven/mp3/tiger_c46b244447c2aeb6.mp3"
+   }
+  ],
+  "prompt": "[whispers] Just... one... more.\n\n[breathless] I can't! There are nine more!\n\n[crying] I had five, Whisker. And now I haven't got any.\n\n[small voice] Yes. [softly] I wasn't even hungry any more. I just kept thinking, what if there's none tomorrow?\n\n[happily] I'm full, Whisker. [surprised] And it was only half!\n\n[softly] Do you ever want one more, and one more, and one more? [warmly] Me too. Now I ask my tummy first."
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[warmly] Three! What a feast. Come and eat with me.",
+    "file": "eleven/mp3/whisker_0220ad81a18db81e.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[gently] Oh, come here. Did the boy frighten you?",
+    "file": "eleven/mp3/whisker_bebbc160ca9a06d1.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[softly] I know that thought. I was hungry for a whole winter once. [sad] My tummy forgot it. My eyes never did.",
+    "file": "eleven/mp3/whisker_61ff001cea129ca2.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[warmly] Half for you. Half for me.",
+    "file": "eleven/mp3/whisker_31cd8f41f522b305.mp3"
+   },
+   {
+    "id": "w6",
+    "text": "[chuckles] It's bigger when there are two of us.",
+    "file": "eleven/mp3/whisker_174939b5a8f586b8.mp3"
+   },
+   {
+    "id": "w7",
+    "text": "[softly] And if you're scared there won't be any tomorrow, little one, come and tell me. We'll share.",
+    "file": "eleven/mp3/whisker_fc5bf1fdf804f301.mp3"
+   }
+  ],
+  "prompt": "[warmly] Three! What a feast. Come and eat with me.\n\n[gently] Oh, come here. Did the boy frighten you?\n\n[softly] I know that thought. I was hungry for a whole winter once. [sad] My tummy forgot it. My eyes never did.\n\n[warmly] Half for you. Half for me.\n\n[chuckles] It's bigger when there are two of us.\n\n[softly] And if you're scared there won't be any tomorrow, little one, come and tell me. We'll share."
+ }
+]

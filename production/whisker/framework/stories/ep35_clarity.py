@@ -1,4 +1,5 @@
-"""Episode 35: Seeing the Small Is Called Clarity (awareness).
+"""Episode 35: The Slowest Walk in the World (was: Seeing the Small Is Called Clarity) (awareness). Remade 2026-12-22 like
+season 2: a very fast Tiger, a very slow walk, and Megh, who has a secret. Voices: ElevenLabs.
 
 Everything episode-specific lives in this file (shared framework code is untouched):
 - set 'lane': a long side-on strip of the alley (Megh's wall, tea stall + tea man, cracked brick, ants on the
@@ -18,45 +19,48 @@ import whisker.engine as _eng
 import whisker.art as _art
 import whisker.score as _sc
 from whisker.engine import *
+from whisker.remake import *
 from whisker.art import W, H
 
 S = SPOTS
 EP = Episode(
-    id='ep35', title='Seeing the Small Is Called Clarity',
-    nugget='Be where your paws are.',
-    nugget_sub='Awareness is not seeing something grand. It is going slowly enough to notice the small things: '
-               'a green door, a turn in the wind, a friend quietly holding up a sore paw.',
-    source='Tao Te Ching, chapter 52', tod='morning', rain=False, seed=35)
+    id='ep35', title='The Slowest Walk in the World',
+    nugget='Tiptoe slowly. The tiny things are hiding!',
+    source='Tao Te Ching, chapter 52', tod='morning', rain=False, seed=35, rules=True, tts='eleven')
 
 EP.lines([
-    ('n1', 'narrator', 'Tiger came tearing down the alley, already talking.'),
-    ('t1', 'tiger', "Whisker! The festival's on Friday! Three carts of sweets! And I've been thinking where to stand, and..."),
-    ('w1', 'whisker', "What colour is the tailor's door?"),
-    ('t2', 'tiger', "What? Brown. It's always been brown."),
-    ('w2', 'whisker', 'He painted it this morning. It is green.'),
-    ('w3', 'whisker', 'Which way is the wind blowing?'),
-    ('n2', 'narrator', 'Tiger had no idea.'),
-    ('w4', 'whisker', 'Who was sitting on the wall, as you came in?'),
-    ('n3', 'narrator', "Tiger had come the whole length of the alley, and seen none of it. Tiger's paws had been here. Tiger's head had been in Friday."),
-    ('t3', 'tiger', "Does it matter? It's only a door."),
-    ('w5', 'whisker', 'Walk with me. Slowly. As slowly as I walk.'),
-    ('n4', 'narrator', 'It was maddening at first. One paw. Then the next. But at that speed, things began to appear.'),
-    ('n5', 'narrator', 'The door was green, and still wet.'),
-    ('n6', 'narrator', 'The wind was from the river, and smelled of rain coming.'),
-    ('n7', 'narrator', 'There was a new crack, in the third brick.'),
-    ('n8', 'narrator', 'A line of ants was carrying something across the gutter, with great seriousness.'),
-    ('n9', 'narrator', "The tea man was humming his grandfather's song."),
-    ('t4', 'tiger', 'There is so much.'),
-    ('w6', 'whisker', "It was all here when you ran through. You were the one who wasn't."),
-    ('n10', 'narrator', 'Then Tiger saw Megh, on the wall where she always sat.'),
-    ('n10b', 'narrator', 'Moving this slowly, Tiger noticed what nobody had. She was holding one front paw, just off the bricks.'),
-    ('t5', 'tiger', "Megh? What's wrong with your paw?"),
-    ('m1', 'megh', "It's nothing. A thorn. Since yesterday. I didn't want to make a fuss."),
-    ('n11', 'narrator', 'It took Tiger three careful tries, to pull it out.'),
-    ('m2', 'megh', 'Nobody noticed. How did you?'),
-    ('t6', 'tiger', 'I was walking slowly.'),
-    ('w7', 'whisker', 'A door is only a door. But the eyes that miss the door, will also miss the thorn.'),
-    ('n12', 'narrator', 'On Friday, there were three carts of sweets. Tiger enjoyed them very much. Mostly, because Tiger was there.'),
+    ('co1', 'narrator', '[excited] Zoom! There went Tiger! Past the wall! Past the tea stall! Past everybody!'),
+    ('co2', 'narrator', "[softly] He was going so fast, he didn't see Megh. [worried] And Megh wasn't all right."),
+    ('co3', 'narrator', '[whispers] She was hiding something, in one little paw. And nobody had noticed.'),
+    ('n1', 'narrator', '[playfully] Tiger came racing home, already talking.'),
+    ('t1', 'tiger', "[excited] Whisker! The festival's on Friday! There'll be three carts of sweets! And I know just where to stand, and..."),
+    ('w1', 'whisker', "[playfully] What colour is the tailor's door?"),
+    ('t2', 'tiger', "[confused] What? Brown. It's always brown."),
+    ('w2', 'whisker', '[amused] He painted it this morning. And who was on the wall, when you ran by?'),
+    ('n2', 'narrator', "[thoughtful] Tiger thought very hard. And he didn't know."),
+    ('n3', 'narrator', "[amused] His paws were here in the lane. But his head had run all the way to Friday."),
+    ('t3', 'tiger', "[sulkily] I like going fast."),
+    ('w5', 'whisker', '[playfully] I know. So let us have a race. [whispers] The slowest one wins.'),
+    ('n4', 'narrator', '[slowly] One paw. And then... the next. It was the slowest walk in the world. [whispers] And things began to peep out.'),
+    ('n5', 'narrator', "[amazed] The door was green! And still wet!"),
+    ('n6', 'narrator', '[softly] The wind smelled of rain.'),
+    ('n7', 'narrator', '[playfully] The wall had a brand-new crack, just like a smile.'),
+    ('n8', 'narrator', '[whispers] And a row of tiny ants was crossing the gutter on a stick, with their shopping. Heave. Ho. Heave. Ho.'),
+    ('n9', 'narrator', "[warmly] Even the tea man was humming."),
+    ('t4', 'tiger', "[amazed] Was all this here before?"),
+    ('w6', 'whisker', '[chuckles] All of it. You were in Friday.'),
+    ('n10', 'narrator', '[softly] And then Tiger saw Megh, sitting where she always sat.'),
+    ('n10b', 'narrator', '[whispers] And this time, he saw her paw. She was holding it up. Just a tiny bit.'),
+    ('t5', 'tiger', "[gently] Megh? Does your paw hurt?"),
+    ('m1', 'megh', "[small voice] It's only a thorn. Since yesterday. I didn't want to be a bother."),
+    ('t5b', 'tiger', "[softly] You're not a bother. You're Megh."),
+    ('n11', 'narrator', '[whispers] He tried once. He tried twice. He tried ever so gently. [excited] And pop! Out it came.'),
+    ('m2', 'megh', "[softly] Everybody said good morning. But nobody saw. [voice breaking] You saw."),
+    ('t6', 'tiger', "[sad] I ran right past you this morning. I'm sorry, Megh."),
+    ('m3', 'megh', '[warmly] You came back slowly. I liked that better.'),
+    ('n12', 'narrator', '[happily] And on Friday, there were three carts of sweets. And Tiger ate one laddoo. Very, very slowly.'),
+    ('t7', 'tiger', "[warmly] Is there somebody who says, I'm fine, in a very small voice? [softly] Go slowly. Look at their paws."),
+    ('w7', 'whisker', '[softly] Run, little one. Running is lovely. And now and then, walk slowly with somebody you love.'),
 ])
 
 
@@ -1114,13 +1118,23 @@ def shot(name, fx=None, top=None, fg=None, **kw):
     return s
 
 
+# 0 cold open
+RUSH_SX = 3.0
+_rx = lambda tl, d: lerp(250, 4720, min(1, tl / d) ** 1.0) * RUSH_SX
+shot('cold1', lines=['co1'], pre=0.3, post=0.0, set='lane', sx=RUSH_SX, music='playful', megh=dict(paw_raise=0.5, look=(0.2, 0.5)), wind=0.6,
+     cam=FnCam(lambda tl, d: (_rx(tl, d) + 60, 1090, 1.0)), fx=dict(hblur=lambda tl, d: 70 * smooth(tl / 0.5) + 2),
+     top=[PR('speed', lambda tl, d: _rx(tl, d), CY + 110, 1.0, a=lambda tl, d: smooth(tl / 0.5)),
+          cat('tiger', 'run', lambda tl, d: _rx(tl, d) - 60, CY + 110, 2.1, face=1)])
+MEGH_SORE = dict(paw_raise=0.5, look=(0.1, 0.6), brows=-0.5, smile=0, eye=0.7)
+shot('cold2', lines=['co2'], pre=0.3, post=0.3, set='lane', megh=MEGH_SORE, music='tension', cam=move((1000, 1160, 1.5), (960, 1120, 1.9)))
+shot('cliffhanger', lines=['co3'], pre=0.3, post=1.0, set='lane', megh=MEGH_SORE, cam=move((960, 1100, 1.9), (945, 1060, 2.4)))
+intro_slot(EP, set='lane', megh=MEGH_SORE)
+
 # 1 title: a bright morning, bunting going up for the festival, Whisker on his drum
 shot('title', dur=6.4, cam=move((540, 800, 1.02), (540, 1010, 1.02)), music='intro', **DRY, rays=0.35,
      props_back=FEST, fg=[whisker_drum(look=(0.5, 0.1), eye=0.7, smile=0.4)])
 
 # 2 the rush: Tiger sprints the whole lane; everything is a streak, and the head is already at Friday
-RUSH_SX = 3.0
-_rx = lambda tl, d: lerp(250, 4720, min(1, tl / d) ** 1.0) * RUSH_SX
 shot('rush', lines=['n1', 't1'], pre=0.1, gap=0.1, post=0.0, set='lane', sx=RUSH_SX, music='playful',
      megh=dict(paw_raise=0.5, look=(0.2, 0.5)), wind=0.6,
      cam=FnCam(lambda tl, d: (_rx(tl, d) + 60, 1090, 1.0), shake=0.5),
@@ -1133,21 +1147,19 @@ shot('rush', lines=['n1', 't1'], pre=0.1, gap=0.1, post=0.0, set='lane', sx=RUSH
 # 3 the first question
 TQ = (455, 1795)
 tq = lambda **k: Actor('tiger', 'sit', at=TQ, **k)
-shot('q1', lines=['w1', 't2'], pre=0.3, gap=0.4, post=0.2, **DRY, music='calm', props_back=FEST,
+shot('q1', lines=['w1', 't2'], pre=0.3, gap=0.4, post=0.4, **DRY, music='calm', props_back=FEST,
      cam=move((345, 1500, 1.6), (345, 1520, 1.7)),
      actors=[tq(look=lambda tl, d: (-0.7, -0.6), brows=lambda tl, d: -0.6 if tl > 3.4 else -0.1,
                 tilt=lambda tl, d: 0.18 * smooth((tl - 3.4) / 0.4), mood='alert', tail=0.4)],
      fg=[whisker_drum(look=(0.6, 0.6), eye=0.75)], sfx=[(0.0, 'thud')])
 
-# 4 green, and the wind
-shot('q2', lines=['w2', 'w3'], pre=0.2, gap=0.5, post=0.2, **DRY, props_back=FEST,
-     cam=move((330, 1420, 2.0), (350, 1500, 1.75), 3.6, 5.6),
-     actors=[tq(look=lambda tl, d: (0.9, -0.2) if 4.3 < tl < 5.6 else (-0.7, -0.6), brows=-0.4, mood='alert',
-                head_dx=lambda tl, d: 10 * smooth((tl - 4.2) / 0.3) * (1 - smooth((tl - 5.5) / 0.3)))],
-     fg=[whisker_drum(look=(0.6, 0.6), eye=0.75, smile=0.3)])
+# 4 green, and who was on the wall
+shot('q2', lines=['w2'], pre=0.2, post=0.3, **DRY, props_back=FEST, cam=move((330, 1480, 1.8), (345, 1500, 1.95)),
+     actors=[tq(look=(-0.7, -0.6), brows=-0.4, mood='alert', eye=1.1)],
+     fg=[whisker_drum(look=(0.6, 0.6), eye=0.75, smile=0.8)])
 
 # 5 no idea
-shot('noidea', lines=['n2', 'w4'], pre=0.2, gap=0.5, post=0.3, **DRY, props_back=FEST,
+shot('noidea', lines=['n2'], pre=0.2, post=0.4, **DRY, props_back=FEST,
      cam=move((455, 1640, 2.3), (440, 1630, 2.6)),
      actors=[tq(look=lambda tl, d: (0.9 * math.sin(tl * 2.4), -0.3) if tl < 3.0 else (-0.6, -0.6),
                 brows=-0.4, mood='alert', tilt=lambda tl, d: 0.1 * math.sin(tl * 2.4) if tl < 3.0 else 0.0,
@@ -1165,7 +1177,7 @@ shot('friday', lines=['n3'], pre=0.3, post=0.3, **DRY, props_back=FEST,
 
 # 7 "only a door"; Whisker says nothing, gets down from the drum
 _hop = lambda tl: smooth((tl - 2.6) / 0.8)
-shot('matter', lines=['t3', 'w5'], pre=0.3, gap=1.5, post=0.3, **DRY, props_back=FEST, music='wise',
+shot('matter', lines=['t3', 'w5'], pre=0.3, gap=1.5, post=0.3, **DRY, props_back=FEST, music='playful',
      cam=move((345, 1500, 1.65), (370, 1560, 1.7), 2.8, 4.2),
      actors=[tq(look=lambda tl, d: (-0.7, -0.6 + 0.5 * _hop(tl)), brows=lambda tl, d: 0.6 if tl < 2.6 else -0.3,
                 mood='calm', tail=1.2)],
@@ -1233,10 +1245,9 @@ shot('somuch', lines=['t4', 'w6'], pre=0.5, gap=0.6, post=0.5, set='lane', leave
      props_front=[cat('whisker', 'sit', 1470, CY + 10, LS, look=(0.7, 0.1), eye=0.7, smile=0.5),
                   cat('tiger', 'sit', 1690, CY + 40, LS, look=lambda tl, d: (0.8 * math.sin(tl * 1.1), -0.5) if tl < 2.6 else (-0.8, -0.2),
                       brows=-0.4, mood='alert', smile=0.8, tail=0.8)],
-     music='reveal')
+     music='discovery')
 
 # 15 then Tiger saw Megh
-MEGH_SORE = dict(paw_raise=0.5, look=(0.1, 0.6), brows=-0.5, smile=0, eye=0.7)
 shot('megh1', lines=['n10'], pre=0.4, post=0.3, set='lane', megh=MEGH_SORE, music='calm',
      cam=move((1010, 1210, 1.22), (975, 1190, 1.35)),
      props_front=[cat('whisker', 'walk', ease(1420, 1330), CY + 10, LS, face=-1, phase=lambda tl, d: tl * 1.6, tail_up=0.7, eye=0.7),
@@ -1246,12 +1257,12 @@ shot('megh1', lines=['n10'], pre=0.4, post=0.3, set='lane', megh=MEGH_SORE, musi
 # 16 what nobody had noticed: slowly in, onto the paw held just off the bricks
 PAW = (MEGH_X - 24 * MEGH_S * 0.74 * 0.82, WALL_TOP - 30)
 shot('megh2', lines=['n10b'], pre=0.3, post=0.5, set='lane', megh=MEGH_SORE,
-     cam=move((965, 1240, 1.5), (PAW[0] + 6, PAW[1] - 16, 4.6), 0.4, 7.4),
+     cam=move((965, 1240, 1.5), (PAW[0] + 40, PAW[1] - 150, 2.5), 0.4, 7.4),
      props_front=[cat('tiger', 'sit', 1130, CY + 46, LS, look=(-0.6, -0.9), brows=-0.4, mood='alert')],
      sfx=[(5.6, 'ting')])
 
 # 17 asking
-shot('ask', lines=['t5', 'm1'], pre=0.3, gap=0.6, post=0.3, set='lane',
+shot('ask', lines=['t5', 'm1', 't5b'], pre=0.3, gap=0.6, post=0.3, set='lane',
      megh=dict(paw_raise=0.5, look=lambda tl, d: (0.6, 0.7) if tl < 3.4 else (0.1, 0.8),
                brows=lambda tl, d: -0.5 if tl < 3.4 else -0.7, mood='alert', smile=0,
                head_dy=lambda tl, d: 8 * smooth((tl - 4.5) / 0.6)),
@@ -1259,26 +1270,25 @@ shot('ask', lines=['t5', 'm1'], pre=0.3, gap=0.6, post=0.3, set='lane',
      props_front=[cat('tiger', 'sit', 1130, CY + 46, LS, look=(-0.6, -0.9), brows=-0.6, mood='calm')])
 
 # 18 three careful tries
-shot('thorn', lines=['n11'], pre=0.2, post=0.3, dur=6.2, set='paw', music='tension', pulls=(1.0, 2.4, 3.8),
+shot('thorn', lines=['n11'], pre=0.2, post=0.3, dur=6.2, set='paw', pulls=(1.0, 2.4, 3.8),
      cam=move((540, 960, 1.0), (540, 980, 1.08)), sfx=[(4.35, 'pop'), (4.45, 'ting')])
 
 # 19 the paw goes down; a long breath
 _down = lambda tl, d: 0.5 * (1 - smooth((tl - 0.3) / 1.0))
-shot('relief', lines=['m2', 't6'], pre=1.8, gap=0.7, post=0.5, set='lane', music='reveal',
+shot('relief', lines=['m2'], pre=1.6, post=0.4, set='lane', music='home',
      megh=dict(paw_raise=_down, look=(0.6, 0.7), brows=-0.4, smile=ease(0, 1, 1.0, 2.0),
                head_dy=lambda tl, d: 6 * math.sin(min(max((tl - 0.7) / 1.3, 0), 1) * math.pi)),
      cam=move((1010, 1170, 1.45), (1010, 1165, 1.4)),
      props_front=[cat('tiger', 'sit', 1130, CY + 46, LS, look=(-0.6, -0.9), smile=1, brows=-0.4, tail=1.0)],
      sfx=[(0.8, 'sigh')])
 
-# 20 back on the drum, chin on paws
-shot('wisdom', lines=['w7'], pre=0.4, post=0.5, **DRY, tod='sunset', props_back=FEST, music='wise', fade=True,
-     cam=move((345, 1520, 1.6), (340, 1490, 1.8)),
-     actors=[tq(look=(-0.7, -0.6), smile=0.7, brows=-0.4, tail=0.6)],
-     fg=[cat('whisker', 'curl', 180, DRUM_TOP[1], WS, eye=0.55, head_lift=0.25, smile=0.6, look=(0.6, 0.4))])
+# 20 sorry
+shot('sorry', lines=['t6', 'm3'], pre=0.3, gap=0.5, post=0.7, set='lane', megh=dict(look=(0.6, 0.7), brows=-0.4, smile=1),
+     cam=move((1010, 1170, 1.5), (1010, 1165, 1.6)),
+     props_front=[cat('tiger', 'sit', 1130, CY + 46, LS, look=ease_look((0.1, 0.8), (-0.6, -0.9), 2.6, 3.6), brows=-0.8, smile=ease(-1, 0.8, 4, 6), tail=0.5)])
 
 # 21 Friday: three carts of sweets, and Tiger is there
-shot('fest', lines=['n12'], pre=0.5, post=0.5, **DRY, tod='night', glow=1.0, tint=(0.8, 0.77, 0.92), music='finale',
+shot('fest', lines=['n12'], pre=0.5, post=0.5, **DRY, tod='night', glow=1.0, tint=(0.8, 0.77, 0.92), music='playful',
      fade=True, cam=move((540, 1380, 1.15), (585, 1650, 2.1), 0.5, 8.5),
      props_back=FEST + [PR('cart', 600, 1140, 0.36, kind=1), PR('cart', 330, 1330, 0.52, kind=0),
                         PR('cart', 800, 1500, 0.66, kind=2), PR('lights', 0, 0)],
@@ -1287,9 +1297,18 @@ shot('fest', lines=['n12'], pre=0.5, post=0.5, **DRY, tod='night', glow=1.0, tin
                    mouth=lambda tl, d: 0.35 * abs(math.sin(tl * 3.2)) if tl > 4.9 else 0.0, blink=False, tail=1.4)],
      props_front=[PR('laddoo', 668, 1806, 0.8, bite=ease(0, 1, 4.4, 4.9))])
 
-# 22 the lesson
-shot('end', dur=13.0, **DRY, tod='night', glow=1.0, tint=(0.8, 0.77, 0.92), cam=move((540, 1300, 1.1), (540, 1240, 1.16)),
-     props_back=FEST + [PR('cart', 600, 1140, 0.36, kind=1), PR('cart', 330, 1330, 0.52, kind=0),
-                        PR('cart', 800, 1500, 0.66, kind=2), PR('lights', 0, 0)],
+# 22 Tiger, to the children
+NIGHTF = dict(**DRY, tod='night', glow=1.0, tint=(0.8, 0.77, 0.92))
+CARTS = FEST + [PR('cart', 600, 1140, 0.36, kind=1), PR('cart', 330, 1330, 0.52, kind=0), PR('cart', 800, 1500, 0.66, kind=2), PR('lights', 0, 0)]
+shot('small_voice', lines=['t7'], pre=0.6, post=4.2, **NIGHTF, music='home', cam=move((500, 1660, 1.95), (500, 1620, 1.65)), props_back=CARTS,
+     actors=[Actor('megh', 'sit', at=(390, 1800), look=TO_R, eye=0.8, smile=1), Actor('tiger', 'sit', at=(620, 1815), look=EYES, eye=1, brows=-0.3, smile=0.8)])
+story_end(EP, 't7')
+# 23 the closing card
+shot('end', lines=['w7'], pre=1.0, post=3.5, **NIGHTF, music='wise', cam=move((540, 1300, 1.1), (540, 1240, 1.16)), props_back=CARTS,
      actors=[Actor('whisker', 'sit', at=(400, 1800), look=(0.4, 0.1), eye=0.5, smile=0.7),
              Actor('tiger', 'sit', at=(600, 1820), look=(-0.4, -0.1), smile=1, tail=1.4)])
+soften(EP, 'megh1', 'megh2', 'somuch', 'small_voice')
+
+# the 2:59 download copy
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('noidea', 'wind', 'tea', 'sorry', 'megh1'), hold={'small_voice': 2.2, 'end': 1.8})

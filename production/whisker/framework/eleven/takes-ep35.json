@@ -1,0 +1,190 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[excited] Zoom! There went Tiger! Past the wall! Past the tea stall! Past everybody!",
+    "file": "eleven/mp3/narrator_1d1e65a471099bb9.mp3"
+   },
+   {
+    "id": "co2",
+    "text": "[softly] He was going so fast, he didn't see मेघ. [worried] And मेघ wasn't all right.",
+    "file": "eleven/mp3/narrator_5d7fc0d2168677f3.mp3"
+   },
+   {
+    "id": "co3",
+    "text": "[whispers] She was hiding something, in one little paw. And nobody had noticed.",
+    "file": "eleven/mp3/narrator_9c4758d72369ef9b.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[playfully] Tiger came racing home, already talking.",
+    "file": "eleven/mp3/narrator_cc3b39db241ce52e.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[thoughtful] Tiger thought very hard. And he didn't know.",
+    "file": "eleven/mp3/narrator_7f696c97ba7c9dc4.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[amused] His paws were here in the lane. But his head had run all the way to Friday.",
+    "file": "eleven/mp3/narrator_074b01124f8c4a5c.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[slowly] One paw. And then... the next. It was the slowest walk in the world. [whispers] And things began to peep out.",
+    "file": "eleven/mp3/narrator_5cd6699c5d3db613.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[amazed] The door was green! And still wet!",
+    "file": "eleven/mp3/narrator_a8f8acfd5ff04be7.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[softly] The wind smelled of rain.",
+    "file": "eleven/mp3/narrator_9a17c8e822390f89.mp3"
+   },
+   {
+    "id": "n7",
+    "text": "[playfully] The wall had a brand-new crack, just like a smile.",
+    "file": "eleven/mp3/narrator_57965aff79b85909.mp3"
+   },
+   {
+    "id": "n8",
+    "text": "[whispers] And a row of tiny ants was crossing the gutter on a stick, with their shopping. Heave. Ho. Heave. Ho.",
+    "file": "eleven/mp3/narrator_ba9437414d9c9c91.mp3"
+   },
+   {
+    "id": "n9",
+    "text": "[warmly] Even the tea man was humming.",
+    "file": "eleven/mp3/narrator_b6cd05004917f16a.mp3"
+   },
+   {
+    "id": "n10",
+    "text": "[softly] And then Tiger saw मेघ, sitting where she always sat.",
+    "file": "eleven/mp3/narrator_012d638eb015f56d.mp3"
+   },
+   {
+    "id": "n10b",
+    "text": "[whispers] And this time, he saw her paw. She was holding it up. Just a tiny bit.",
+    "file": "eleven/mp3/narrator_5fc4804005d1323d.mp3"
+   },
+   {
+    "id": "n11",
+    "text": "[whispers] He tried once. He tried twice. He tried ever so gently. [excited] And pop! Out it came.",
+    "file": "eleven/mp3/narrator_0072b15678155c88.mp3"
+   },
+   {
+    "id": "n12",
+    "text": "[happily] And on Friday, there were three carts of sweets. And Tiger ate one लड्डू. Very, very slowly.",
+    "file": "eleven/mp3/narrator_72c2713c79de6c1f.mp3"
+   }
+  ],
+  "prompt": "[excited] Zoom! There went Tiger! Past the wall! Past the tea stall! Past everybody!\n\n[softly] He was going so fast, he didn't see मेघ. [worried] And मेघ wasn't all right.\n\n[whispers] She was hiding something, in one little paw. And nobody had noticed.\n\n[playfully] Tiger came racing home, already talking.\n\n[thoughtful] Tiger thought very hard. And he didn't know.\n\n[amused] His paws were here in the lane. But his head had run all the way to Friday.\n\n[slowly] One paw. And then... the next. It was the slowest walk in the world. [whispers] And things began to peep out.\n\n[amazed] The door was green! And still wet!\n\n[softly] The wind smelled of rain.\n\n[playfully] The wall had a brand-new crack, just like a smile.\n\n[whispers] And a row of tiny ants was crossing the gutter on a stick, with their shopping. Heave. Ho. Heave. Ho.\n\n[warmly] Even the tea man was humming.\n\n[softly] And then Tiger saw मेघ, sitting where she always sat.\n\n[whispers] And this time, he saw her paw. She was holding it up. Just a tiny bit.\n\n[whispers] He tried once. He tried twice. He tried ever so gently. [excited] And pop! Out it came.\n\n[happily] And on Friday, there were three carts of sweets. And Tiger ate one लड्डू. Very, very slowly."
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "t1",
+    "text": "[excited] Whisker! The festival's on Friday! There'll be three carts of sweets! And I know just where to stand, and...",
+    "file": "eleven/mp3/tiger_232c62f7bdc48860.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[confused] What? Brown. It's always brown.",
+    "file": "eleven/mp3/tiger_aa45d4f3ae9706bf.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[sulkily] I like going fast.",
+    "file": "eleven/mp3/tiger_5528ed1ab23d6e6d.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[amazed] Was all this here before?",
+    "file": "eleven/mp3/tiger_eb728efd45eb291b.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[gently] मेघ? Does your paw hurt?",
+    "file": "eleven/mp3/tiger_90f3712474f7d2bd.mp3"
+   },
+   {
+    "id": "t5b",
+    "text": "[softly] You're not a bother. You're मेघ.",
+    "file": "eleven/mp3/tiger_675483abf499e724.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[sad] I ran right past you this morning. I'm sorry, मेघ.",
+    "file": "eleven/mp3/tiger_9afc154f77fdf81d.mp3"
+   },
+   {
+    "id": "t7",
+    "text": "[warmly] Is there somebody who says, I'm fine, in a very small voice? [softly] Go slowly. Look at their paws.",
+    "file": "eleven/mp3/tiger_9f226da205f8b94d.mp3"
+   }
+  ],
+  "prompt": "[excited] Whisker! The festival's on Friday! There'll be three carts of sweets! And I know just where to stand, and...\n\n[confused] What? Brown. It's always brown.\n\n[sulkily] I like going fast.\n\n[amazed] Was all this here before?\n\n[gently] मेघ? Does your paw hurt?\n\n[softly] You're not a bother. You're मेघ.\n\n[sad] I ran right past you this morning. I'm sorry, मेघ.\n\n[warmly] Is there somebody who says, I'm fine, in a very small voice? [softly] Go slowly. Look at their paws."
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[playfully] What colour is the tailor's door?",
+    "file": "eleven/mp3/whisker_749dc3004a6835d9.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[amused] He painted it this morning. And who was on the wall, when you ran by?",
+    "file": "eleven/mp3/whisker_0ee70c415edbfd37.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[playfully] I know. So let us have a race. [whispers] The slowest one wins.",
+    "file": "eleven/mp3/whisker_020e7a52ad5bc685.mp3"
+   },
+   {
+    "id": "w6",
+    "text": "[chuckles] All of it. You were in Friday.",
+    "file": "eleven/mp3/whisker_ea3fc01a0886dd5a.mp3"
+   },
+   {
+    "id": "w7",
+    "text": "[softly] Run, little one. Running is lovely. And now and then, walk slowly with somebody you love.",
+    "file": "eleven/mp3/whisker_7b9004933906080c.mp3"
+   }
+  ],
+  "prompt": "[playfully] What colour is the tailor's door?\n\n[amused] He painted it this morning. And who was on the wall, when you ran by?\n\n[playfully] I know. So let us have a race. [whispers] The slowest one wins.\n\n[chuckles] All of it. You were in Friday.\n\n[softly] Run, little one. Running is lovely. And now and then, walk slowly with somebody you love."
+ },
+ {
+  "role": "megh",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "lines": [
+   {
+    "id": "m1",
+    "text": "[small voice] It's only a thorn. Since yesterday. I didn't want to be a bother.",
+    "file": "eleven/mp3/megh_6e900a90512ae038.mp3"
+   },
+   {
+    "id": "m2",
+    "text": "[softly] Everybody said good morning. But nobody saw. [voice breaking] You saw.",
+    "file": "eleven/mp3/megh_d4a1af8e5b70b25f.mp3"
+   },
+   {
+    "id": "m3",
+    "text": "[warmly] You came back slowly. I liked that better.",
+    "file": "eleven/mp3/megh_bc5e0d93045fa49e.mp3"
+   }
+  ],
+  "prompt": "[small voice] It's only a thorn. Since yesterday. I didn't want to be a bother.\n\n[softly] Everybody said good morning. But nobody saw. [voice breaking] You saw.\n\n[warmly] You came back slowly. I liked that better."
+ }
+]

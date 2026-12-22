@@ -1,4 +1,5 @@
-"""Episode 30: Front and Back Follow Each Other (perspectives).
+"""Episode 30: What's That Big Thing in the Dark? (was: Front and Back Follow Each Other) (perspectives). Remade 2026-12-22
+like season 2: Tiger is hurt that nobody believes him, and finds out that nobody was fibbing. Voices: ElevenLabs.
 Episode-specific pieces live here so shared framework code is untouched:
   - set 'dalley': the alley during a power cut (power=1 lights on .. 0 blackout, no moon)
   - set 'ele': the temple end of the lane with the temple elephant. Options: parts= (draw only some parts, for the
@@ -16,6 +17,7 @@ import whisker.art as _art
 from whisker import score as _sc
 from whisker import voices as _vo
 from whisker.engine import *
+from whisker.remake import *
 
 S = SPOTS
 
@@ -66,45 +68,51 @@ def _ktail(ctx, P, pts, width, s):
 _art._tail = _ktail
 
 EP = Episode(
-    id='ep30', title='Front and Back Follow Each Other',
-    nugget='Everyone holds a piece of the truth. Nobody holds the whole.',
-    nugget_sub='Before you argue, ask what the other one touched.',
-    source='Tao Te Ching, chapter 2', tod='night', rain=False, seed=30)
+    id='ep30', title="What's That Big Thing in the Dark?",
+    nugget='A snake? A tree? A fan? Ask all your friends!',
+    source='Tao Te Ching, chapter 2, and the old Indian tale of the elephant in the dark', tod='night', rain=False, seed=30,
+    rules=True, tts='eleven')
 
 EP.lines([
-    ('n1', 'narrator', 'The night the lights went out, something enormous came to rest at the temple end of the lane.'),
-    ('n2', 'narrator', 'Nobody could see it. But they could hear it breathing. Slow, and deep.'),
-    ('n3', 'narrator', 'One by one, the cats crept up in the dark.'),
-    ('k1a', 'kaalu', "It's a snake!"),
-    ('k1b', 'kaalu', 'Thick as a drainpipe, hanging down from above. It swung at me!'),
-    ('b1a', 'bruno', "Rubbish. It's a tree."),
-    ('b1b', 'bruno', 'I walked straight into the trunk.'),
-    ('m1a', 'megh', "It's a great leather fan."),
-    ('m1b', 'megh', 'It flapped, and nearly knocked me off the wall.'),
-    ('i1a', 'mithu', "It's a rope, with a brush on the end!"),
-    ('i1b', 'mithu', 'I batted it!'),
-    ('t1a', 'tiger', "You're all wrong. It's a wall."),
-    ('t1b', 'tiger', 'A warm wall. I touched it.'),
-    ('q1', 'kaalu', 'Snake!'),
-    ('q2', 'bruno', 'Tree!'),
-    ('q3', 'tiger', 'Wall! I was there!'),
-    ('w1', 'whisker', 'So was everyone.'),
-    ('t3', 'tiger', "But they can't all be right! A thing can't be a snake, and a tree, and a wall!"),
-    ('w2', 'whisker', 'Can it not? Wait for morning.'),
-    ('n4', 'narrator', 'At dawn, grey light crept down the lane, and the cats lined up on the wall to look.'),
-    ('n5', 'narrator', 'It was the temple elephant, come for the festival, garlanded with marigolds, dozing on her feet.'),
-    ('p1', 'narrator', 'A trunk, hanging like a snake.'),
-    ('p2', 'narrator', 'Legs like tree trunks.'),
-    ('p3', 'narrator', 'Ears like leather fans.'),
-    ('p4', 'narrator', 'A tail like a rope, with a brush on the end.'),
-    ('p5', 'narrator', 'And a great, warm, grey wall of a side.'),
-    ('t4', 'tiger', 'We were all right.'),
-    ('w3', 'whisker', 'And all wrong. Each of you held one end of her, and called it the whole.'),
-    ('w3b', 'whisker', 'The quarrel was never about the elephant. It was about who would let go of their end first.'),
-    ('t5', 'tiger', 'Then how do you see the whole thing?'),
-    ('w4', 'whisker', 'Walk around it. Ask the others what they touched. Then believe them.'),
-    ('n7', 'narrator', 'A week later, Megh and Kaalu were arguing about the new ginger tom. Gentle, said Megh. A thief, said Kaalu.'),
-    ('t6', 'tiger', 'Maybe, you each met a different end of him.'),
+    ('co1', 'narrator', '[whispers] Shhh. Listen. Something is breathing in the dark. Something very, very big.'),
+    ('co2', 'mithu', "[scared] What is it?"),
+    ('co3', 'narrator', '[whispers] Five little cats crept up to touch it. [mysteriously] And every one of them touched something different.'),
+    ('n1', 'narrator', '[softly] The night the lights went out, something enormous came and stood at the end of the lane.'),
+    ('n2', 'narrator', '[whispers] Nobody could see it. But they could hear it. In... and out. In... and out.'),
+    ('n3', 'narrator', '[whispers] So one by one, on their tippy-toes, the cats crept closer.'),
+    ('k1a', 'kaalu', "[shouting] It's a snake!"),
+    ('k1b', 'kaalu', '[scared] A fat one, hanging down from the sky. It swung at me!'),
+    ('b1a', 'bruno', "[grumpily] Rubbish. It's a tree."),
+    ('b1b', 'bruno', '[grumpily] I walked right into it. Bonk. Ow.'),
+    ('m1a', 'megh', "[excited] No, no! It's a giant fan!"),
+    ('m1b', 'megh', '[laughing] It went whoosh, and nearly blew me off the wall!'),
+    ('i1a', 'mithu', "[giggling] It's a rope! With a brush on the end!"),
+    ('i1b', 'mithu', '[proudly] I bopped it!'),
+    ('t1a', 'tiger', "[annoyed] You're all wrong. It's a wall."),
+    ('t1b', 'tiger', '[in awe] A big warm wall. I put my paw on it.'),
+    ('q1', 'kaalu', '[shouting] Snake!'),
+    ('q2', 'bruno', '[shouting] Tree!'),
+    ('q3', 'tiger', '[shouting] Wall! I was there!'),
+    ('t2', 'tiger', "[upset] Whisker! Nobody believes me!"),
+    ('w1', 'whisker', '[gently] Oh, that stings. [softly] You really did feel a wall.'),
+    ('t3', 'tiger', "[upset] I did! So they must all be fibbing!"),
+    ('w2', 'whisker', "[softly] Hmm. Does Mithu look like she's fibbing?"),
+    ('t3b', 'tiger', '[thoughtful] No. [quietly] She looks sad. Like me.'),
+    ('w2b', 'whisker', "[warmly] Come up here by me. It's dark for everybody tonight. We'll look together in the morning."),
+    ('n4', 'narrator', '[softly] And in the morning, all the cats lined up along the wall. And the sun came up. Slowly. Slowly.'),
+    ('n5', 'narrator', '[amazed] Oh! It was an elephant! A great big temple elephant, all dressed in marigolds, and fast asleep on her feet.'),
+    ('p1', 'narrator', '[delighted] There was the snake.'),
+    ('p2', 'narrator', '[playfully] There were the trees.'),
+    ('p3', 'narrator', '[playfully] There was the fan.'),
+    ('p4', 'narrator', '[giggling] There was the rope, with a brush on the end.'),
+    ('p5', 'narrator', '[softly] And there was the big warm wall. Exactly where Tiger had left it.'),
+    ('t4', 'tiger', "[amazed] Nobody was fibbing! [softly] We each had one little bit of her."),
+    ('i2', 'mithu', '[shyly] I had the best bit.'),
+    ('t5', 'tiger', "[sheepishly] I'm sorry I shouted, Mithu. I was so busy being right, I forgot to ask you."),
+    ('w3', 'whisker', '[chuckles] I once hissed at a moustache for a whole week. [warmly] There was a very kind man behind it.'),
+    ('t5b', 'tiger', '[laughing] A moustache!'),
+    ('t6', 'tiger', "[warmly] Did anybody ever not believe you? [softly] It hurts, doesn't it? Next time, I'm going to say, tell me what you touched."),
+    ('w4', 'whisker', "[softly] The world is as big as an elephant, little one. Nobody can hold all of it. That's why we have friends."),
 ])
 
 NIGHT = (0.02, 0.03, 0.09)
@@ -1018,6 +1026,19 @@ NT = (0.6, 0.66, 0.95)       # night tint
 DARK = dict(set='ele', tod='night', tint=(0.66, 0.72, 0.98), bg=False, deco=0.0, sleeper=False)
 
 # 1 title: the alley at night, then every light goes out
+BREATH = dict(set='ele', tod='night', tint=(0.6, 0.66, 0.98), bg=False, side=True, trunk=0.0, flap=0.0, tailsw=0.0)
+EP.shot('cold1', lines=['co1'], pre=0.6, post=0.3, music='tension', dark=0.90,
+        spot=lambda tl, d: (560, 900, 100, 620, 0.80 - 0.10 * math.sin(tl * 1.5 - 1.2)),
+        cam=move((560, 960, 1.4), (560, 940, 1.65)), sfx=[(0.1, 'breath'), (4.3, 'breath')], **BREATH)
+EP.shot('cold2', lines=['co2'], pre=0.2, post=0.4, set='dalley', tod='night', tint=NT, cam=move(on('mithu', 2.2), on('mithu', 2.5)),
+        actors=[Actor('mithu', 'sit', at=G['mithu'], eye=1, look=ease_look((-0.6, -0.6), EYES, 0.9, 1.4), brows=-0.8, smile=-0.6)])
+EP.shot('cliffhanger', lines=['co3'], pre=0.3, post=1.0, set='dalley', tod='night', tint=NT, sfx=[(0.6, 'footsteps'), (3.6, 'breath')],
+        cam=move((560, 1480, 1.4), (560, 1300, 1.7)),
+        actors=[Actor('kaalu', 'walk', at=(400, 1500), to=(520, 1150), move=(0, 7), then='walk', tail_up=0.25),
+                Actor('bruno', 'walk', at=(300, 1660), to=(440, 1330), move=(0.3, 7.2), then='walk', tail_up=0.3),
+                Actor('megh', 'walk', at=(800, 1680), to=(650, 1420), move=(0.5, 7.2), then='walk', tail_up=0.3)])
+intro_slot(EP, set='dalley', tod='night', tint=NT)
+
 EP.shot('title', set='dalley', tod='night', tint=NT, music='intro',
         power=lambda tl, d: 1.0 if tl < 5.25 else (0.55 if 5.33 < tl < 5.42 else 0.0),
         cam=move((540, 900, 1.0), (540, 1010, 1.04)), sfx=[(0.3, 'crickets:7'), (5.25, 'click')],
@@ -1097,24 +1118,23 @@ EP.shot('quarrel', lines=['q1', 'q2', 'q3'], pre=0.2, gap=-0.25, post=0.3, set='
                       megh=dict(brows=0.7, look=(-0.6, 0.2)), mithu=dict(brows=0.5, look=(-0.7, 0.0)),
                       tiger=dict(brows=0.9, look=(-0.3, -0.5), fur_spiky=1.0), whisker=dict(eye=0.3, look=(0.7, 0.6))))
 
-# 11 Whisker, from the blue drum
-WCAM = (364, 1470, 1.5)
-EP.shot('everyone', lines=['w1'], pre=0.5, post=0.5, set='dalley', tod='night', tint=NT, music='calm',
-        cam=move(WCAM, (364, 1450, 1.62)),
-        actors=[Actor('whisker', 'sit', at=WD, scale=0.76, eye=0.45, look=(0.7, 0.6), smile=0.5),
-                Actor('tiger', 'sit', at=(500, 1790), look=(-0.8, -0.8), brows=0.6, mood='alert'),
-                Actor('kaalu', 'sit', at=(700, 1700), look=(-0.8, -0.4), mood='alert')])
-EP.shot('cant', lines=['t3'], pre=0.3, post=0.3, set='dalley', tod='night', tint=NT,
-        cam=move((420, 1600, 1.7), (430, 1610, 1.85)),
-        actors=[Actor('whisker', 'sit', at=WD, scale=0.76, eye=0.45, look=(0.7, 0.6), smile=0.5),
-                Actor('tiger', 'sit', at=(500, 1790), look=(-0.8, -0.8), brows=0.7, mood='alert', paw_raise=ease(0, 0.6, 1.0, 1.6)),
-                Actor('kaalu', 'sit', at=(700, 1700), look=(-0.8, -0.4), mood='alert')])
-EP.shot('wait', lines=['w2'], pre=0.4, post=1.0, set='dalley', tod='night', tint=NT,
-        cam=move((364, 1450, 1.62), (350, 1420, 1.85)),
-        actors=[Actor('whisker', 'sit', at=WD, scale=0.76, eye=lambda tl, d: 0.5 if tl < 2.6 else lerp(0.5, 0.06, smooth((tl - 2.6) / 0.8)),
-                      look=(0.7, 0.6), smile=0.7, mouth=pulse(2.3, 0.3, 0.2, 0.4, 0.8)),
-                Actor('tiger', 'sit', at=(500, 1790), look=(-0.8, -0.8), brows=0.3),
-                Actor('kaalu', 'sit', at=(700, 1700), look=(-0.8, -0.4))])
+# 11 heart to heart by the blue drums
+TW, WW = (640, 1800), (400, 1800)
+NIGHT2 = dict(set='dalley', tod='night', tint=(0.72, 0.78, 1.0))
+
+
+def two(wk, tk):
+    return [Actor('whisker', 'sit', at=WW, **wk), Actor('tiger', 'sit', at=TW, **tk)]
+
+
+EP.shot('nobody', lines=['t2', 'w1'], pre=0.4, gap=0.4, post=0.4, fade=True, music='calm', **NIGHT2, cam=move((520, 1650, 1.75), (520, 1650, 1.9)),
+        actors=two(dict(eye=0.75, look=TO_R, brows=-0.6, smile=0.2), dict(look=TO_L, eye=1, brows=0.8, smile=-1.5, fur_spiky=ease(0.8, 0, 2, 4))))
+EP.shot('fibbing', lines=['t3', 'w2'], pre=0.2, gap=0.5, post=0.4, **NIGHT2, cam=move((520, 1650, 1.85), (520, 1650, 2.0)),
+        actors=two(dict(eye=0.75, look=ease_look(TO_R, (0.9, -0.5), 3.5, 4.5), smile=0.3), dict(look=lambda tl, d: TO_L if tl < 5.4 else (0.9, -0.2), eye=1, brows=ease(0.8, -0.4, 4, 6), smile=ease(-1.4, -0.4, 4, 6))))
+EP.shot('sad_too', lines=['t3b'], pre=0.6, post=0.4, **NIGHT2, cam=move((900, 1600, 2.2), (905, 1600, 2.4)),
+        actors=[Actor('mithu', 'sit', at=(905, 1740), look=(-0.2, 0.8), eye=0.85, **SAD)])
+EP.shot('morning_soon', lines=['w2b'], pre=0.3, post=0.8, music='home', **NIGHT2, cam=move((520, 1650, 1.9), (520, 1650, 2.05)),
+        actors=two(dict(eye=ease(0.75, 0.5, 5, 7), look=TO_R, smile=1), dict(look=TO_L, eye=ease(1, 0.5, 5, 7.5), brows=-0.3, smile=ease(-0.3, 0.6, 2, 4))))
 
 # 12 dawn
 DAWN = (1.05, 0.97, 0.93)
@@ -1147,32 +1167,31 @@ def pair(wk=None, tk=None):
             Actor('tiger', 'sit', at=(TX, WALL - 4), scale=1.0, **dict(dict(look=(-0.7, -0.5)), **(tk or {})))]
 
 
-EP.shot('allright', lines=['t4'], pre=1.0, post=0.4, music='wise', cam=move((560, 1240, 1.35), (590, 1270, 1.6)), **FRONT,
-        actors=pair(tk=dict(look=lambda tl, d: (0, -0.6) if tl < 1.0 else (-0.7, -0.5), brows=-0.3)))
-EP.shot('allwrong', lines=['w3'], pre=0.3, post=0.5, cam=move((520, 1230, 1.5), (480, 1215, 1.7)), **FRONT,
-        actors=pair(wk=dict(eye=0.6)))
-EP.shot('letgo', lines=['w3b'], pre=0.2, post=0.4, cam=move((480, 1215, 1.7), (450, 1200, 1.9)), **FRONT,
-        actors=pair(wk=dict(eye=0.7, look=(0.4, 0.2))))
-EP.shot('how', lines=['t5'], pre=0.3, post=0.3, cam=move((590, 1270, 1.6), (610, 1280, 1.75)), **FRONT,
-        actors=pair(tk=dict(tilt=0.12, brows=-0.4)))
-EP.shot('walk', lines=['w4'], pre=0.4, post=1.0, cam=move((540, 1230, 1.45), (540, 1130, 1.1), 2.0, 8.5), **FRONT,
-        actors=pair(wk=dict(eye=lambda tl, d: 0.6 if tl < 7.0 else 0.25, smile=0.8),
-                    tk=dict(look=lambda tl, d: (-0.7, -0.5) if tl < 7.4 else (-0.2, -0.7), smile=ease(0, 0.8, 6.5, 7.5))))
+TK, MI = (610, WALL - 4), (850, WALL - 4)
 
-# 15 a week later
-DAY = dict(tod='morning', rain=False, puddle_on=False, wet=0.35, rays=0.3)
-EP.shot('week', lines=['n7'], pre=0.5, post=0.3, fade=True, music='playful', card='A week later', cam=move((540, 1330, 1.25), (540, 1400, 1.5)), **DAY,
-        actors=[Actor('ginger', 'walk', at=(700, 1110), to=(430, 1075), move=(0.5, 9.0), then='walk', tail_up=0.9),
-                Actor('megh', 'walk', at=(400, 1520), face=1, mouth=lambda tl, d: abs(math.sin(tl * 9)) * 0.7 if 5.4 < tl < 6.6 else 0.0),
-                Actor('kaalu', 'walk', at=(700, 1520), face=-1, mouth=lambda tl, d: abs(math.sin(tl * 9)) * 0.7 if 7.2 < tl < 8.6 else 0.0),
-                Actor('whisker', 'curl', at=S['CARD'], eye=0.2, smile=0.5),
-                Actor('tiger', 'sit', at=(560, 1750), look=lambda tl, d: (-0.6, -0.7) if tl < 6.8 else (0.6, -0.7))])
-EP.shot('ends', lines=['t6'], pre=0.4, post=1.4, cam=move((500, 1640, 1.75), (480, 1650, 1.95)), **DAY,
-        actors=[Actor('megh', 'walk', at=(400, 1520), face=1), Actor('kaalu', 'walk', at=(700, 1520), face=-1),
-                Actor('whisker', 'curl', at=S['CARD'], eye=lambda tl, d: 0.2 if tl < 3.4 else 0.7, head_lift=ease(0, 0.6, 3.3, 4.0),
-                      smile=0.9, look=(0.7, -0.2)),
-                Actor('tiger', 'sit', at=(560, 1750), look=(0, -0.5), smile=0.7, tilt=0.08)])
 
-# 16 the lesson
-EP.shot('end', set='ele', tod='morning', tint=DAWN, music='finale', wall=True, backs=True, deco=1.0,
+def trio(tk, mk=None, wk=None):
+    out = [Actor('tiger', 'sit', at=TK, scale=1.0, **tk)]
+    if mk is not None:
+        out.append(Actor('mithu', 'sit', at=MI, scale=1.0, **mk))
+    if wk is not None:
+        out.append(Actor('whisker', 'sit', at=(370, WALL - 4), scale=1.0, **wk))
+    return out
+
+
+EP.shot('bits', lines=['t4', 'i2'], pre=0.8, gap=0.4, post=0.5, music='calm', cam=move((735, 1240, 1.7), (735, 1245, 1.85)), **FRONT,
+        actors=trio(dict(look=lambda tl, d: (0, -0.8) if tl < 3 else TO_R, eye=1, smile=0.6, brows=-0.3), dict(look=TO_L, eye=1, smile=0.7)))
+EP.shot('sorry', lines=['t5'], pre=0.3, post=0.6, cam=move((735, 1240, 1.85), (735, 1245, 2.0)), **FRONT,
+        actors=trio(dict(look=ease_look((0, 0.7), TO_R, 0.8, 1.6), eye=0.9, smile=-0.2, brows=-0.8), dict(look=TO_L, eye=1, smile=ease(0, 0.9, 3, 5))))
+EP.shot('moustache', lines=['w3', 't5b'], pre=0.3, gap=0.3, post=0.5, music='playful', cam=move((490, 1240, 1.75), (490, 1245, 1.9)), **FRONT,
+        actors=trio(dict(look=TO_L, eye=1, smile=1.0, head_dx=lambda tl, d: 3 * math.sin(tl * 14) * smooth((tl - d + 2) / 0.3)), wk=dict(eye=0.7, look=TO_R, smile=1.0)))
+EP.shot('ask', lines=['t6'], pre=0.6, post=4.2, music='home', cam=move((490, 1240, 1.9), (490, 1200, 1.6)), **FRONT, sfx=[(0.3, 'birds:12')],
+        actors=trio(dict(look=EYES, eye=1, smile=0.8, brows=-0.2), wk=dict(eye=0.55, look=TO_R, smile=1.0)))
+story_end(EP, 't6')
+EP.shot('end', lines=['w4'], pre=1.0, post=3.5, set='ele', tod='morning', tint=DAWN, music='wise', wall=True, backs=True, deco=1.0,
         cam=move((540, 1060, 1.0), (540, 1030, 1.06)), sfx=[(0.5, 'birds:8')])
+soften(EP, 'kaalu', 'trunk', 'bruno', 'leg', 'megh', 'ear', 'mithu', 'tail', 'tiger', 'side', 'quarrel', 'bits', 'ask')
+
+# the 2:59 download copy
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('breath', 'fibbing', 'sad_too', 'moustache', 'sorry'), hold={'ask': 2.2, 'end': 1.8})

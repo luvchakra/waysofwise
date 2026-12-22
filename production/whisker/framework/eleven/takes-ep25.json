@@ -1,0 +1,230 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[playfully] Psst! Have you ever been in charge? Of a whole alley? [whispers] With nobody bigger to help you?",
+    "file": "eleven/mp3/narrator_7029c8cb3fc73ce2.mp3"
+   },
+   {
+    "id": "co3",
+    "text": "[whispers] A little rip. A little wobble. A little growl. And one little cat who said... later.",
+    "file": "eleven/mp3/narrator_0d201d433b0be5e4.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[warmly] One morning, Whisker had to go to the animal doctor. For a whole day. [amused] In a basket.",
+    "file": "eleven/mp3/narrator_4c50c78b82c9359b.mp3"
+   },
+   {
+    "id": "n2a",
+    "text": "[amused] Being in charge was wonderful! For about an hour.",
+    "file": "eleven/mp3/narrator_dafae6f8c44f3ea5.mp3"
+   },
+   {
+    "id": "n2b",
+    "text": "[curious] Then Tiger saw a tear in the old blue tarp. A tiny one. No bigger than a paw.",
+    "file": "eleven/mp3/narrator_28210e27bb4c52eb.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[softly] Then little मिठू went to play by the drain. And the grate went wobble, wobble.",
+    "file": "eleven/mp3/narrator_60fa864debaa102e.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[whispers] And by the fish cart, कालू and a ginger stranger were growling at each other.",
+    "file": "eleven/mp3/narrator_d657e4daa13ad815.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[quietly] But do you know something about little troubles? [whispers] They don't take naps.",
+    "file": "eleven/mp3/narrator_a9e75663b577c007.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[urgently] That night the rain came pouring down. And the teeny tear went rip! All the way across.",
+    "file": "eleven/mp3/narrator_738a301c27cae471.mp3"
+   },
+   {
+    "id": "n7",
+    "text": "[worried] The grate had tipped over, and मिठू was hanging on by her paws.",
+    "file": "eleven/mp3/narrator_70ecfeaa537c0929.mp3"
+   },
+   {
+    "id": "n8",
+    "text": "[worried] And by the cart, the growl was a great big fight now. All of Amma's fish lay in the mud.",
+    "file": "eleven/mp3/narrator_7a89d77c46d072b4.mp3"
+   },
+   {
+    "id": "n9",
+    "text": "[softly] Tiger shut his eyes. He took one big, wobbly breath.",
+    "file": "eleven/mp3/narrator_d2be6312ce6b6e0b.mp3"
+   },
+   {
+    "id": "n10",
+    "text": "[excited] And Tiger ran! He held on tight, and he pulled, and he pulled... [relieved] and out she came.",
+    "file": "eleven/mp3/narrator_bd84d9c3b66a0c36.mp3"
+   },
+   {
+    "id": "n12",
+    "text": "[amazed] And do you know what? They stopped. And they helped.",
+    "file": "eleven/mp3/narrator_9f986b3e48d63ee0.mp3"
+   },
+   {
+    "id": "n13",
+    "text": "[softly] Everybody was wet that night. But everybody was safe.",
+    "file": "eleven/mp3/narrator_f9cfbc49e7cf8c84.mp3"
+   },
+   {
+    "id": "n14",
+    "text": "[warmly] In the morning, Whisker came home. He smelled of medicine.",
+    "file": "eleven/mp3/narrator_bc9246459bb5aa0b.mp3"
+   },
+   {
+    "id": "n15",
+    "text": "[warmly] That afternoon, Tiger and मेघ patched up the old blue tarp.",
+    "file": "eleven/mp3/narrator_0e3e96a19cdd8c4b.mp3"
+   }
+  ],
+  "prompt": "[playfully] Psst! Have you ever been in charge? Of a whole alley? [whispers] With nobody bigger to help you?\n\n[whispers] A little rip. A little wobble. A little growl. And one little cat who said... later.\n\n[warmly] One morning, Whisker had to go to the animal doctor. For a whole day. [amused] In a basket.\n\n[amused] Being in charge was wonderful! For about an hour.\n\n[curious] Then Tiger saw a tear in the old blue tarp. A tiny one. No bigger than a paw.\n\n[softly] Then little मिठू went to play by the drain. And the grate went wobble, wobble.\n\n[whispers] And by the fish cart, कालू and a ginger stranger were growling at each other.\n\n[quietly] But do you know something about little troubles? [whispers] They don't take naps.\n\n[urgently] That night the rain came pouring down. And the teeny tear went rip! All the way across.\n\n[worried] The grate had tipped over, and मिठू was hanging on by her paws.\n\n[worried] And by the cart, the growl was a great big fight now. All of Amma's fish lay in the mud.\n\n[softly] Tiger shut his eyes. He took one big, wobbly breath.\n\n[excited] And Tiger ran! He held on tight, and he pulled, and he pulled... [relieved] and out she came.\n\n[amazed] And do you know what? They stopped. And they helped.\n\n[softly] Everybody was wet that night. But everybody was safe.\n\n[warmly] In the morning, Whisker came home. He smelled of medicine.\n\n[warmly] That afternoon, Tiger and मेघ patched up the old blue tarp."
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "co2",
+    "text": "[proudly] I'm in charge today! [giggles] What could go wrong?",
+    "file": "eleven/mp3/tiger_5c7933701bdc1531.mp3"
+   },
+   {
+    "id": "t1",
+    "text": "[excited] Me? I'll be in charge!",
+    "file": "eleven/mp3/tiger_9796b28929d18442.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[cheerfully] Oh, that's teeny. I'll do it later.",
+    "file": "eleven/mp3/tiger_a8393b2d64fb7e98.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[lazily] She'll be fine. I'll look later.",
+    "file": "eleven/mp3/tiger_54de0ca625f9b9a5.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[yawns] I'll sort them out. Right after my nap.",
+    "file": "eleven/mp3/tiger_1ed9a3dc31e96734.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[voice breaking] Oh no. I saw them. I saw all of them, when they were little.",
+    "file": "eleven/mp3/tiger_93e329e26a6bed70.mp3"
+   },
+   {
+    "id": "t5b",
+    "text": "[crying] I want to hide. [softly] Do you ever want to hide?",
+    "file": "eleven/mp3/tiger_f0ce59dd35144922.mp3"
+   },
+   {
+    "id": "t5c",
+    "text": "[determined] मिठू first.",
+    "file": "eleven/mp3/tiger_efee0b8f07818296.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[shouting] Stop! Both of you! [softly] Please. I need help. I can't do this all by myself.",
+    "file": "eleven/mp3/tiger_1e63a470fda0c5e7.mp3"
+   },
+   {
+    "id": "t7",
+    "text": "[sad] Don't be nice to me, Whisker. I said later to everything. And then everything got big.",
+    "file": "eleven/mp3/tiger_b2a3fbd57fdd2581.mp3"
+   },
+   {
+    "id": "t8",
+    "text": "[crying] So frightened. मिठू was only holding on with her paws. [voice breaking] And it was because of me.",
+    "file": "eleven/mp3/tiger_fab06f58ac5e7139.mp3"
+   },
+   {
+    "id": "t9",
+    "text": "[surprised] Is that why you went to the doctor?",
+    "file": "eleven/mp3/tiger_f0d6c7213f02157d.mp3"
+   },
+   {
+    "id": "t10",
+    "text": "[giggles] Whisker!",
+    "file": "eleven/mp3/tiger_87867f36db683001.mp3"
+   },
+   {
+    "id": "t11",
+    "text": "[gasps] Look! There's one more teeny hole. [excited] I'm doing it now! Right now!",
+    "file": "eleven/mp3/tiger_8a807adafe390bd5.mp3"
+   }
+  ],
+  "prompt": "[proudly] I'm in charge today! [giggles] What could go wrong?\n\n[excited] Me? I'll be in charge!\n\n[cheerfully] Oh, that's teeny. I'll do it later.\n\n[lazily] She'll be fine. I'll look later.\n\n[yawns] I'll sort them out. Right after my nap.\n\n[voice breaking] Oh no. I saw them. I saw all of them, when they were little.\n\n[crying] I want to hide. [softly] Do you ever want to hide?\n\n[determined] मिठू first.\n\n[shouting] Stop! Both of you! [softly] Please. I need help. I can't do this all by myself.\n\n[sad] Don't be nice to me, Whisker. I said later to everything. And then everything got big.\n\n[crying] So frightened. मिठू was only holding on with her paws. [voice breaking] And it was because of me.\n\n[surprised] Is that why you went to the doctor?\n\n[giggles] Whisker!\n\n[gasps] Look! There's one more teeny hole. [excited] I'm doing it now! Right now!"
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[grumpy] This is very undignified. [gently] Tiger, will you look after everybody while I'm gone?",
+    "file": "eleven/mp3/whisker_e100492ab7fa63d5.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[warmly] I know you'll do your best.",
+    "file": "eleven/mp3/whisker_846328ca9b2b632a.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[gently] Oh, little one. Were you frightened?",
+    "file": "eleven/mp3/whisker_5cb72c878c8f1811.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[softly] That's a lot to carry, all alone in the rain. [warmly] Shall I tell you a secret?",
+    "file": "eleven/mp3/whisker_4c9024a61d83a34c.mp3"
+   },
+   {
+    "id": "w4b",
+    "text": "[embarrassed] I had a sore tooth. Just a teeny one. And I said later, too. For three whole weeks.",
+    "file": "eleven/mp3/whisker_214e2fa66659ff78.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[chuckles] That's why I went in a basket.",
+    "file": "eleven/mp3/whisker_9ce424bf0088c534.mp3"
+   },
+   {
+    "id": "w6",
+    "text": "[warmly] You were so scared, and you ran to मिठू anyway. [softly] I wish I had seen it. I am so proud of you.",
+    "file": "eleven/mp3/whisker_f95780aa9b0b5a1c.mp3"
+   },
+   {
+    "id": "w8",
+    "text": "[warmly] Is something small wobbling near you, little one? [softly] Give it a little help today. And if it got big already, come and tell somebody. We can mend it together.",
+    "file": "eleven/mp3/whisker_1cc9f5bc25ac9ad4.mp3"
+   }
+  ],
+  "prompt": "[grumpy] This is very undignified. [gently] Tiger, will you look after everybody while I'm gone?\n\n[warmly] I know you'll do your best.\n\n[gently] Oh, little one. Were you frightened?\n\n[softly] That's a lot to carry, all alone in the rain. [warmly] Shall I tell you a secret?\n\n[embarrassed] I had a sore tooth. Just a teeny one. And I said later, too. For three whole weeks.\n\n[chuckles] That's why I went in a basket.\n\n[warmly] You were so scared, and you ran to मिठू anyway. [softly] I wish I had seen it. I am so proud of you.\n\n[warmly] Is something small wobbling near you, little one? [softly] Give it a little help today. And if it got big already, come and tell somebody. We can mend it together."
+ },
+ {
+  "role": "kitten",
+  "voice_id": "XvLoeRMiL61xTijlXYxl",
+  "lines": [
+   {
+    "id": "m1",
+    "text": "[scared] Tiger! Tiger, help! I can't hold on!",
+    "file": "eleven/mp3/kitten_248baded947602f4.mp3"
+   }
+  ],
+  "prompt": "[scared] Tiger! Tiger, help! I can't hold on!"
+ }
+]

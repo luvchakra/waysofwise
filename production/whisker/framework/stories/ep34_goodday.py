@@ -1,4 +1,5 @@
-"""Episode 34: Every Day Is a Good Day (happiness).
+"""Episode 34: The Great Happiness Hunt (was: Every Day Is a Good Day) (happiness). Remade 2026-12-22 like season 2:
+Tiger can't find his happy, everybody is waiting for a "when", and he finds it on his own paw. Voices: ElevenLabs.
 Everything episode-specific lives here so shared framework code is untouched:
 Tiger's kinked tail, the big blue drum the cats sit on, the stripe of sunlight (beam, lit band, dust motes),
 Whisker's stretched paw, thought bubbles with icons (rat, spring, running, open door, big cat), neem branch with
@@ -11,48 +12,45 @@ import whisker.art as A
 import whisker.engine as E
 import whisker.score as SC
 from whisker.engine import *
+from whisker.remake import *
 
 S = SPOTS
 EP = Episode(
-    id='ep34', title='Every Day Is a Good Day',
-    nugget='Stop, and notice the sun on your paw.',
-    nugget_sub="Happiness isn't waiting at the end of “I'll be happy when.” It's in the ordinary things "
-               "you step over on the way.",
-    source='Zen master Yunmen, and Tao Te Ching, chapter 80', tod='morning', rain=False, seed=34)
+    id='ep34', title='The Great Happiness Hunt',
+    nugget='Is there sunshine on your paw right now?',
+    source='The Zen master Yunmen: every day is a good day', tod='morning', rain=False, seed=34, rules=True, tts='eleven')
 
 EP.lines([
-    ('n1', 'narrator', 'Tiger wanted to find out what happiness was, and went around the alley, asking.'),
-    ('k1', 'kaalu', "I'll be happy when I catch the big rat behind the bakery."),
-    ('m1', 'megh', "I'll be happy when winter is over."),
-    ('b1', 'bruno', 'When my leg stops aching.'),
-    ('s1', 'sultan', 'When the door opens.'),
-    ('mi1', 'mithu', "When I'm big!"),
-    ('n2', 'narrator', 'Tiger carried the answers back to the blue drum, puzzled.'),
-    ('t1', 'tiger', "Everyone's happiness is somewhere else, Whisker. After the rat. After winter. After the door. Nobody has it now."),
-    ('n3', 'narrator', 'Whisker was lying in a thin stripe of sunlight, washing one front paw.'),
-    ('t3', 'tiger', 'And you? When will you be happy?'),
-    ('w1', 'whisker', 'I was. Just now.'),
-    ('t4', 'tiger', 'Just now? Why? What was it?'),
-    ('w2', 'whisker', 'The sun moved onto my paw.'),
-    ('t5', 'tiger', "That's it?"),
-    ('w3a', 'whisker', 'That is a great deal.'),
-    ('w4', 'whisker', 'Then you came up the drum, talking. That was another one, and it is not yet noon.'),
-    ('t6', 'tiger', 'But those are just... ordinary things.'),
-    ('w5', 'whisker', "Yes. That is where it's kept."),
-    ('w6', 'whisker', 'The others have put their happiness at the end of a when. It is a long road.'),
-    ('w7', 'whisker', 'Kaalu will catch his rat, and by evening, he will want a bigger one.'),
-    ('t7', 'tiger', 'So how do I get it?'),
-    ('w8', 'whisker', "You don't get it. You notice it. Sit."),
-    ('n4', 'narrator', 'Tiger sat. For a while, there was nothing.'),
-    ('n5', 'narrator', 'Then, slowly, there was the warmth under four paws. The smell of ginger tea.'),
-    ('n6', 'narrator', "A sparrow in the neem tree. Mithu asleep in the crate, one ear twitching. Whisker's side, rising and falling."),
-    ('n7', 'narrator', "Something in Tiger's chest loosened, like a knot coming undone."),
-    ('t8', 'tiger', 'Oh.'),
-    ('w9', 'whisker', 'Mm.'),
-    ('t9', 'tiger', 'It was here already.'),
-    ('w10', 'whisker', 'It usually is.'),
-    ('n8', 'narrator', 'That evening, Megh asked whether Tiger had found out what happiness was.'),
-    ('t10', 'tiger', "Yes. It's the sun on your paw. You just have to be there when it arrives."),
+    ('co1', 'tiger', "[worried] I've lost my happy. It was here yesterday."),
+    ('co2', 'narrator', '[playfully] So Tiger went to look for it. Behind the bakery. Up on the wall. Even inside a crate!'),
+    ('co3', 'narrator', "[whispers] But it was much closer than that. [mysteriously] And it was creeping towards him, very, very slowly."),
+    ('n1', 'narrator', '[warmly] Tiger asked everybody in the lane. When will you be happy?'),
+    ('k1', 'kaalu', '[eagerly] When I catch the big rat behind the bakery!'),
+    ('m1', 'megh', "[shivering] When it's not so cold."),
+    ('b1', 'bruno', '[grumbling] When my leg stops aching.'),
+    ('s1', 'sultan', '[wistfully] When somebody opens the door.'),
+    ('mi1', 'mithu', "[excited] When I'm big! Very, very big!"),
+    ('n2', 'narrator', '[softly] So Tiger took all the answers home to the blue drum. His head was quite heavy.'),
+    ('t1', 'tiger', "[sad] Whisker, nobody has any. They're all waiting for it. [small voice] And I can't find mine."),
+    ('w1', 'whisker', '[gently] Oh, little one. Has it been a grey sort of day?'),
+    ('t2', 'tiger', "[softly] A bit grey. And I don't even know why."),
+    ('w1b', 'whisker', "[softly] That happens to me, too. You don't have to know why. Just sit with me."),
+    ('n3', 'narrator', '[softly] Whisker was lying in one thin stripe of sunshine, washing his paw.'),
+    ('t3', 'tiger', '[curious] When will you be happy?'),
+    ('w2', 'whisker', '[softly] I was. Just now. The sun came and sat on my paw.'),
+    ('t5', 'tiger', "[surprised] That's all?"),
+    ('w4', 'whisker', '[warmly] And then you came up the drum, talking. [chuckles] So that makes two.'),
+    ('n4', 'narrator', '[whispers] So Tiger sat. And at first, there was nothing at all.'),
+    ('n5', 'narrator', '[softly] Then something warm crept over his toes. And somewhere, somebody was making ginger tea.'),
+    ('n6', 'narrator', "[whispers] A sparrow was singing. Mithu was asleep in her crate, with one ear going twitch. And Whisker's side went up... and down."),
+    ('n7', 'narrator', "[in awe] And something in Tiger's chest, something that had been all in a knot... came undone."),
+    ('t8', 'tiger', '[amazed] Oh! There it is!'),
+    ('w9', 'whisker', '[softly] Mm. Hello, happy.'),
+    ('t9', 'tiger', "[laughing] It's only little! I was looking for a big one!"),
+    ('n8', 'narrator', '[warmly] That evening, Megh came to ask. Did you find it, Tiger?'),
+    ('t10', 'tiger', "[happily] Yes! It was on my paw! [softly] Look, Megh. There's some on yours."),
+    ('t11', 'tiger', "[warmly] Was your day a bit grey, too? [softly] That's all right. Look for one little warm thing. I'll wait."),
+    ('w10', 'whisker', "[softly] Some days, happy is very small, little one. So small, you have to sit still, or you'll miss it."),
 ])
 
 # ================================================================ framework patches (this process only)
@@ -837,6 +835,20 @@ def bub(kind, x, y, s, t0=0.5, tail=(-1, 1)):
 
 
 # ================================================================ shots
+def peek(tl, d):
+    return 0.5 * math.sin(tl * 1.6)
+
+
+EP.shot('cold1', lines=['co1'], pre=0.4, post=0.4, music='playful', tint=COOL, **BASE, cam=move(TCLOSE, (208, 1346, 3.2)), props_back=BACK,
+        actors=[T(look=lambda tl, d: (0.8 * math.sin(tl * 1.8), 0.4) if tl < 1.9 else EYES, brows=-0.8, smile=-0.8)])
+EP.shot('cold2', lines=['co2'], pre=0.2, post=0.3, tint=COOL, **BASE, cam=FnCam(lambda tl, d: (lerp(480, 640, smooth(tl / d)), lerp(1500, 1330, smooth(tl / d)), 1.6)),
+        props_back=[NEEM, MC], props_front=[STEAM],
+        actors=[Actor('tiger', 'walk', at=(330, 1660), to=(640, 1360), move=(0.0, 6.6), then='sit', head_down=lambda tl, d: 0.3 + 0.3 * math.sin(tl * 2), tail_up=0.8)])
+EP.shot('cliffhanger', lines=['co3'], pre=0.4, post=1.1, music='discovery', tint=WARM, **BASE, cam=move((300, 1400, 2.0), (240, 1430, 2.8)), sfx=[(0.6, 'chime')],
+        props_back=BACK, props_front=[sun(sm(420, 300, 0.5, 8.0), w=60, motes=1.5)],
+        actors=[T(look=ease_look((-0.6, -0.4), (0.7, 0.5), 5, 6), brows=-0.5)])
+intro_slot(EP, tint=COOL, **BASE)
+
 EP.shot('title', cam=move((560, 1010, 1.08), (500, 1150, 1.28)), music='intro', tint=COOL, **BASE,
         sfx=[(0.8, 'chirp'), (3.4, 'chirp')],
         props_back=BACK + [STEAM], props_front=[paw(ext=0.6), sun(190, w=46)],
@@ -896,12 +908,12 @@ EP.shot('back', lines=['n2'], pre=0.2, post=0.3, music='calm', tint=COOL, **BASE
         actors=[Wk(eye=0.0),
                 Actor('tiger', 'walk', at=(880, 1575), to=(660, 1600), move=(0.0, 5.4), then='walk', face=-1, head_down=0.25, tail_up=0.45)])
 
-EP.shot('puzzled', lines=['t1'], pre=0.2, post=0.3, tint=COOL, **BASE,
-        cam=move(TWO, (300, 1338, 2.2)),
+EP.shot('puzzled', lines=['t1', 'w1'], pre=0.2, gap=0.5, post=0.3, tint=COOL, **BASE, cam=move(TWO, (300, 1338, 2.2)),
         props_back=BACK, props_front=[paw(ext=0.6), sun(lin(215, 232, 0, 8), w=50)],
-        actors=[T(brows=0.5, look=lambda tl, d: (0.8, 0.05) if tl < 3.2 or tl > 7.0 else (0.2 + 0.6 * math.sin(tl * 2.2), -0.4),
-                  tilt=lambda tl, d: 0.07 * math.sin(tl * 1.7), head_dy=lambda tl, d: 6 * smooth((tl - 6.6) / 0.8)),
-                Wk(eye=0.25, head_lift=0.2)])
+        actors=[T(brows=-0.7, smile=-1.0, look=ease_look((0.8, 0.05), (0.2, 0.8), 3.5, 5)), Wk(eye=0.6, brows=-0.5)])
+EP.shot('grey', lines=['t2', 'w1b'], pre=0.3, gap=0.5, post=0.5, tint=COOL, **BASE, cam=move((305, 1340, 2.2), (305, 1345, 2.35)),
+        props_back=BACK, props_front=[paw(ext=0.6), sun(lin(232, 238, 0, 8), w=52)],
+        actors=[T(brows=-0.8, smile=ease(-1.2, -0.2, 6, 9), eye=0.85, look=ease_look((0.1, 0.8), (0.8, 0.0), 4, 5)), Wk(eye=0.6, brows=-0.4, smile=0.6, head_lift=0.45)])
 
 EP.shot('stripe', lines=['n3'], pre=0.4, post=0.4, music='wise', tint=WARM, **BASE, sfx=[(0.3, 'chime')],
         cam=move((335, 1400, 2.5), (322, 1418, 3.05)),
@@ -911,18 +923,11 @@ EP.shot('stripe', lines=['n3'], pre=0.4, post=0.4, music='wise', tint=WARM, **BA
                 Wk(eye=0.2, look=(-0.3, 0.6), head_lift=lambda tl, d: 0.05 - 0.2 * math.sin(tl * 3.4),
                    mouth=lambda tl, d: 0.35 + 0.35 * math.sin(tl * 3.4))])
 
-EP.shot('ask', lines=['t3', 'w1'], pre=0.3, gap=0.75, post=0.5, tint=WARM, **BASE,
+EP.shot('ask', lines=['t3'], pre=0.3, post=0.3, tint=WARM, **BASE,
         cam=move(TWO, (318, 1340, 2.25)),
         props_back=BACK, props_front=[paw(ext=sm(0.7, 1.0, 2.6, 3.6)), sun(lin(250, 258, 0, 6), w=56)],
         actors=[T(tilt=0.1, brows=0.2),
                 Wk(eye=sm(0.2, 0.65, 2.2, 3.0), head_lift=sm(0.1, 0.45, 2.2, 3.2), smile=0.4)])
-
-EP.shot('why', lines=['t4'], pre=0.2, post=0.3, tint=WARM, **BASE,
-        cam=move(TCLOSE, (208, 1346, 3.15)),
-        props_back=BACK, props_front=[paw(), sun(260, w=56)],
-        actors=[T(mood='alert', brows=0.4, look=lambda tl, d: (0.9 * math.sin(tl * 2.6), -0.2 + 0.3 * math.cos(tl * 1.9)),
-                  head_dx=lambda tl, d: 9 * math.sin(tl * 2.6), tilt=lambda tl, d: 0.08 * math.sin(tl * 2.6)),
-                Wk()])
 
 EP.shot('sunpaw', lines=['w2'], pre=0.4, post=0.6, tint=GOLD, **BASE, sfx=[(0.4, 'chime')],
         cam=move((300, 1452, 3.7), (290, 1458, 4.3)),
@@ -930,7 +935,7 @@ EP.shot('sunpaw', lines=['w2'], pre=0.4, post=0.6, tint=GOLD, **BASE, sfx=[(0.4,
         props_front=[paw(ext=sm(1.0, 1.5, 0.6, 2.6), spread=sm(0, 1, 1.6, 3.0)), sun(sm(292, 270, 0, 3.2), w=58)],
         actors=[T(look=(0.8, 0.5)), Wk(eye=0.3, look=(-0.6, 0.5), smile=0.6)])
 
-EP.shot('deal', lines=['t5', 'w3a'], pre=0.25, gap=0.7, post=0.4, tint=WARM, **BASE,
+EP.shot('deal', lines=['t5'], pre=0.25, post=0.3, tint=WARM, **BASE,
         cam=move(TWO, (314, 1336, 2.15)),
         props_back=BACK, props_front=[paw(ext=lambda tl, d: 1.5 + 0.15 * math.sin(tl * 2.2), spread=1), sun(270, w=60)],
         actors=[T(mood='alert', brows=0.6, tilt=-0.12, look=(0.8, 0.3)),
@@ -942,85 +947,29 @@ EP.shot('third', lines=['w4'], pre=0.3, post=0.5, tint=WARM, **BASE,
         actors=[T(look=(0.8, 0.0), smile=sm(0, 0.5, 1.0, 2.5), tilt=0.06),
                 Wk(eye=0.65, smile=0.7, head_lift=0.5, look=lambda tl, d: (-0.8, -0.15) if tl < 4.3 else (0.5, -0.8))])
 
-EP.shot('ordinary', lines=['t6', 'w5'], pre=0.25, gap=0.7, post=0.5, tint=WARM, **BASE,
-        cam=move(TWO, (312, 1338, 2.15)),
-        props_back=BACK, props_front=[paw(ext=1.4, spread=0.6), sun(282, w=64)],
-        actors=[T(brows=0.5, look=lambda tl, d: (0.3, 0.7) if 0.8 < tl < 2.6 else (0.8, 0.05)),
-                Wk(eye=0.6, smile=0.5)])
-
-RK = lin(0.2, 0.47, 0, 7.5)
-RB_ = lambda off: (lambda tl, d: lerp(0.56 + off, 0.86 + off * 0.4, smooth(tl / 7.5)))
-EP.shot('road', lines=['w6'], pre=0.3, post=0.4, set='alley', props=False, music='sad', fade=True, tint=(1.0, 1.0, 1.0), **BASE,
-        cam=move((540, 1010, 1.0), (552, 985, 1.07)), sfx=[(0.6, 'footsteps'), (3.2, 'footsteps'), (5.6, 'footsteps')],
-        props_back=[('whenroad', 0, 0, 1.0, dict(dusk=sm(0.0, 0.45, 1.0, 7.5))),
-                    ('roadbubble', RB_(0.03), -235, 0.8, dict(kind='spring')),
-                    ('roadbubble', RB_(0.05), 235, 0.8, dict(kind='door')),
-                    ('roadbubble', RB_(0.0), 0, 1.0, dict(kind='rat')),
-                    ('roadcat', RK, 0, 1.0, dict(char='kaalu', face=1, tail_up=0.8))])
-
-EP.shot('bigger', lines=['w7'], pre=0.2, post=0.6, set='alley', props=False, tint=(1.0, 1.0, 1.0), **BASE, sfx=[(3.6, 'pop')],
-        cam=move((552, 985, 1.07), (566, 950, 1.16)),
-        props_back=[('whenroad', 0, 0, 1.0, dict(dusk=sm(0.45, 0.72, 0, 5))),
-                    ('roadbubble', 0.8, 20, 1.5, dict(kind='bigrat', a=lambda tl, d: smooth((tl - 3.6) / 0.4))),
-                    ('roadcat', 0.47, 0, 1.0, dict(char='kaalu', pose='sit', smile=lambda tl, d: 0.7 * (1 - smooth((tl - 3.4) / 0.5)),
-                                                    look=lambda tl, d: (-0.6, 0.6) if tl < 3.5 else (0.45, -0.8),
-                                                    brows=lambda tl, d: 0.6 * smooth((tl - 3.8) / 0.5))),
-                    ('rat', lambda tl, d: _road(0.47)[0] - 95, lambda tl, d: _road(0.47)[1] + 6, 0.85)])
-
-EP.shot('how', lines=['t7', 'w8'], pre=0.3, gap=0.8, post=0.5, music='calm', fade=True, tint=WARM, **BASE,
-        cam=move(TWO, (312, 1340, 2.2)),
-        props_back=BACK, props_front=[paw(ext=1.3, spread=0.4), sun(lin(284, 290, 0, 8), w=66)],
-        actors=[T(brows=0.3, tilt=0.1),
-                Wk(eye=0.6, smile=0.5, head_lift=lambda tl, d: 0.45 + 0.12 * smooth((tl - 6.3) / 0.4))])
-
-EP.shot('sat', lines=['n4'], pre=0.4, post=0.7, music='none', tint=WARM, **BASE,
+EP.shot('sat', lines=['n4'], pre=0.4, post=0.7, tint=WARM, **BASE,
         cam=move((312, 1340, 2.2), (316, 1330, 2.0)),
         props_back=BACK, props_front=[paw(ext=1.2), sun(lin(290, 296, 0, 6), w=68)],
         actors=[T(look=lambda tl, d: (0.8 * (1 - smooth((tl - 0.3) / 0.9)), 0.0), eye=sm(1.0, 0.12, 1.2, 2.4), brows=sm(0.4, 0.0, 1, 3),
                   head_dy=sm(0, 5, 1.2, 2.6), blink=False),
                 Wk(eye=sm(0.5, 0.1, 1.0, 2.5), head_lift=sm(0.45, 0.1, 1.0, 2.6))])
 
-def _cuts(lid, n):
-    """Local times of the sentence breaks inside one voice line (longest silences)."""
-    import soundfile as sf
-    from whisker import voices
-    l = EP.L[lid]
-    path, dur = voices.synth(l['text'], E.CAST[l['spk']]['voice'])
-    a, sr = sf.read(path)
-    hop = sr // 100
-    env = np.array([np.abs(a[i:i + hop]).max() for i in range(0, len(a) - hop, hop)])
-    quiet = env < 0.03
-    runs, i = [], 0
-    while i < len(quiet):
-        if quiet[i]:
-            j = i
-            while j < len(quiet) and quiet[j]:
-                j += 1
-            if i > 30 and j < len(quiet) - 30:
-                runs.append((j - i, (i + j) / 2 / 100))
-            i = j
-        else:
-            i += 1
-    runs.sort(reverse=True)
-    return sorted(c for _, c in runs[:n])
-
-
 def cutcam(times, cams):
-    """Hard cuts inside one shot: cams[i] = ((x, y, z) start, (x, y, z) end) used until times[i]."""
+    """Hard cuts inside one shot: cams[i] = ((x, y, z) start, (x, y, z) end) used until times[i] (a part of the shot, 0..1)."""
     def f(tl, d):
         t0 = 0.0
         for i, c in enumerate(cams):
-            t1 = times[i] if i < len(times) else d
+            t1 = times[i] * d if i < len(times) else d
             if tl < t1 or i == len(cams) - 1:
                 k = smooth((tl - t0) / max(t1 - t0, 0.1))
                 return tuple(lerp(c[0][j], c[1][j], k) for j in range(3))
             t0 = t1
-    return FnCam(f)
+    cam = FnCam(f)
+    cam.by_hand = True
+    return cam
 
 
-L0 = 0.4 + E.EXTRA_PRE                      # line start inside the two 'noticing' shots (pre=0.4)
-C5 = [L0 + c + 0.1 for c in _cuts('n5', 1)]
-C6 = [L0 + c + 0.1 for c in _cuts('n6', 2)]
+C5, C6 = [0.46], [0.24, 0.66]
 SUNW = dict(w=sm(68, 190, 0, 4.0), motes=1.5)
 EP.shot('warm', lines=['n5'], pre=0.4, post=0.6, music='calm', tint=WARM, **BASE, sfx=[(0.5, 'chime')],
         cam=cutcam(C5, [((215, 1455, 3.6), (205, 1448, 4.1)), ((820, 1150, 2.2), (790, 1120, 2.35))]),
@@ -1029,12 +978,12 @@ EP.shot('warm', lines=['n5'], pre=0.4, post=0.6, music='calm', tint=WARM, **BASE
         actors=[T(look=(0, 0), eye=0.12, blink=False), Wk(eye=0.1, head_lift=0.1)])
 
 EP.shot('notice', lines=['n6'], pre=0.4, post=0.8, tint=WARM, **BASE,
-        sfx=[(0.3, 'chirp'), (1.5, 'chirp'), (C6[0] + 0.9, 'purr'), (C6[1] + 0.2, 'purr')],
+        sfx=[(0.3, 'chirp'), (1.5, 'chirp')],
         cam=cutcam(C6, [((842, 770, 2.5), (836, 764, 2.85)), ((880, 1500, 2.7), (884, 1504, 3.0)),
                         ((400, 1430, 3.2), (392, 1426, 3.45))]),
         props_back=[('neem', 0, 0, 1.0, dict(hop=lambda tl, d: max(0, math.sin(tl * 2.4)) ** 6,
                                              sing=lambda tl, d: max(0, math.sin(tl * 12)) * (1 if (tl % 1.2) < 0.5 else 0), lit=1.0)),
-                    ('mcrate', *CRATE, 1.0, dict(twitch=lambda tl, d: max(0, math.sin((tl - C6[0]) * 4.2)) ** 3 * (1 if tl > C6[0] + 1.2 else 0.2),
+                    ('mcrate', *CRATE, 1.0, dict(twitch=lambda tl, d: max(0, math.sin((tl - 3) * 4.2)) ** 3 * (1 if tl > 4.2 else 0.2),
                                                  sy=lambda tl, d: 1 + 0.03 * math.sin(tl * 2.0))),
                     DRUM,
                     ('catp', *W_AT, CS, dict(char='whisker', pose='curl', eye_open=0.0, smile=0.5,
@@ -1042,7 +991,7 @@ EP.shot('notice', lines=['n6'], pre=0.4, post=0.8, tint=WARM, **BASE,
         props_front=[paw(ext=1.2), sun(228, w=190)],
         actors=[T(look=(0, 0), eye=0.12, blink=False)])
 
-EP.shot('knot', lines=['n7'], pre=0.4, post=0.6, music='reveal', tint=GOLD, **BASE, sfx=[(2.6, 'chime')],
+EP.shot('knot', lines=['n7'], pre=0.4, post=0.6, music='home', tint=GOLD, **BASE, sfx=[(2.6, 'chime')],
         cam=move((208, 1352, 3.0), (212, 1344, 3.4)),
         props_back=BACK,
         props_front=[paw(ext=1.2), sun(sm(228, 250, 0, 5), w=sm(190, 420, 0.5, 5.0), motes=1.6),
@@ -1057,8 +1006,8 @@ EP.shot('oh', lines=['t8', 'w9'], pre=0.5, gap=1.0, post=0.7, tint=GOLD, **BASE,
         actors=[T(smile=1.0, look=lambda tl, d: (0.2 + 0.6 * smooth((tl - 0.8) / 0.8), 0.0), eye=0.9),
                 Wk(eye=sm(0.1, 0.45, 1.0, 2.0), smile=0.8, head_lift=sm(0.1, 0.3, 1.0, 2.0))])
 
-EP.shot('here', lines=['t9', 'w10'], pre=0.4, gap=0.8, post=0.5, music='finale', tint=GOLD, **BASE, sfx=[(3.0, 'chirp')],
-        cam=move((312, 1334, 2.1), (420, 1200, 1.45), 0.5, 7.5),
+EP.shot('here', lines=['t9'], pre=0.3, post=0.8, tint=GOLD, **BASE, sfx=[(3.0, 'chirp')],
+        cam=move((312, 1334, 2.1), (420, 1200, 1.45), 1.5, 4.5),
         props_back=BACK + [STEAM], props_front=[paw(ext=1.2), sun(250, w=430, motes=1.4), ('sunwash', 260, 1400, 1.0, dict(a=0.32))],
         actors=[T(smile=1.0, eye=0.9, look=lambda tl, d: (0.8, 0.05) if tl < 4.5 else (0.3, -0.5)),
                 Wk(eye=0.4, smile=0.9, head_lift=0.3)])
@@ -1066,7 +1015,7 @@ EP.shot('here', lines=['t9', 'w10'], pre=0.4, gap=0.8, post=0.5, music='finale',
 TE, ME = (610, 1612), (770, 1606)
 EVE = [NEEM, ('mcrate', *CRATE, 1.0, dict(kitten=0)), DRUM,
        ('catp', *W_AT, CS, dict(char='whisker', pose='curl', eye_open=0.0, smile=0.5))]
-EP.shot('evening', lines=['n8'], pre=0.4, post=0.2, tod='sunset', fade=True, **BASE,
+EP.shot('evening', lines=['n8'], pre=0.4, post=0.2, music='calm', tod='sunset', fade=True, **BASE,
         cam=move((640, 1330, 1.55), (680, 1410, 1.95)),
         props_back=EVE,
         actors=[Actor('megh', 'sit', at=ME, look=(-0.8, 0.0), tilt=-0.1),
@@ -1080,9 +1029,16 @@ EP.shot('arrives', lines=['t10'], pre=0.2, post=0.5, tod='sunset', **BASE, sfx=[
                 Actor('tiger', 'sit', at=TE, smile=0.9, paw_raise=sm(0, 0.5, 0.9, 1.8),
                       look=lambda tl, d: (-0.3, 0.8) if 1.0 < tl < 2.8 else (0.8, 0.0))])
 
-EP.shot('end', dur=13.0, tod='sunset', **BASE,
-        cam=move((640, 1380, 1.6), (600, 1300, 1.4)),
-        props_back=EVE,
-        props_front=[('sunwash', 600, 1560, 0.5, dict(a=0.8))],
-        actors=[Actor('megh', 'sit', at=ME, look=(-0.4, 0.3), smile=0.6),
-                Actor('tiger', 'sit', at=TE, smile=0.9, paw_raise=0.5, look=(-0.3, 0.8))])
+EP.shot('grey_too', lines=['t11'], pre=0.5, post=4.2, tod='sunset', music='home', **BASE, cam=move((690, 1450, 2.1), (690, 1430, 1.8)),
+        props_back=EVE, props_front=[('sunwash', 640, 1560, 0.5, dict(a=0.8))],
+        actors=[Actor('megh', 'sit', at=ME, look=lambda tl, d: (-0.8, 0.0) if tl < 6 else (-0.2, 0.7), smile=0.7),
+                Actor('tiger', 'sit', at=TE, look=EYES, eye=1, brows=-0.3, smile=0.9)])
+story_end(EP, 't11')
+EP.shot('end', lines=['w10'], pre=1.0, post=3.5, music='wise', tod='sunset', **BASE, cam=move((640, 1380, 1.6), (600, 1300, 1.4)),
+        props_back=EVE, props_front=[('sunwash', 600, 1560, 0.5, dict(a=0.8))],
+        actors=[Actor('megh', 'sit', at=ME, look=(-0.4, 0.3), smile=0.6), Actor('tiger', 'sit', at=TE, smile=0.9, eye=0.5, look=(-0.3, 0.8))])
+soften(EP, 'back', 'puzzled')
+
+# the 2:59 download copy
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('cold2', 'grey', 'deal', 'here'), hold={'grey_too': 2.2, 'end': 1.8})

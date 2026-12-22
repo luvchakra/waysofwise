@@ -1,4 +1,5 @@
-"""Episode 33: Stillness Sets the World Right (peace).
+"""Episode 33: Can Whisker Nap Next to a Tuba? (was: Stillness Sets the World Right) (peace). Remade 2026-12-22 like
+season 2: a very tired Tiger, a nap he can't find anywhere, and Whisker, who once bit a tuba. Voices: ElevenLabs.
 Everything specific to this episode lives in this file, shared framework code is untouched:
   - sets passed as functions (set=fn): the wedding-season alley with a brass band and a big blue drum the cats lie on,
     a temple garden with a swinging bell, a cinema roof with kites, a riverbank of crows, a park with a whistle seller
@@ -15,46 +16,47 @@ import whisker.engine as _eng
 import whisker.art as _art
 import whisker.score as _score
 from whisker.engine import *
+from whisker.remake import *
 from whisker import voices as _voices
 
 EP = Episode(
-    id='ep33', title='Stillness Sets the World Right',
-    nugget='Peace is not a place where the band isn\'t playing.',
-    nugget_sub='It is a stillness you carry inside. You find it when you stop arguing with the world for being loud.',
-    source='Tao Te Ching, chapters 45 and 16', tod='dusk', rain=False, seed=33)
+    id='ep33', title='Can Whisker Nap Next to a Tuba?',
+    nugget='Oompah, oompah... zzzzz.',
+    source='Tao Te Ching, chapters 45 and 16', tod='dusk', rain=False, seed=33, rules=True, tts='eleven')
 
 EP.lines([
-    ('n1', 'narrator', 'It was wedding season, and the alley was unbearable.'),
-    ('n2a', 'narrator', 'A brass band practised in the lane every evening.'),
-    ('n2b', 'narrator', "The tailor's machine rattled past midnight."),
-    ('n2c', 'narrator', 'Scooters honked.'),
-    ('n2d', 'narrator', 'Pressure cookers shrieked.'),
-    ('n2e', 'narrator', 'Bruno snored.'),
-    ('t1', 'tiger', "I can't stand it! I'm going to find somewhere peaceful."),
-    ('w1', 'whisker', 'Mm.'),
-    ('n3', 'narrator', 'So Tiger went looking.'),
-    ('n4a', 'narrator', 'The temple garden was quiet for exactly four minutes.'),
-    ('n4b', 'narrator', 'Then the bell began.'),
-    ('n5', 'narrator', 'The cinema roof was quiet too, until the boys arrived to fly kites.'),
-    ('n6', 'narrator', 'The riverbank had crows. Hundreds of them, all with opinions.'),
-    ('n7', 'narrator', 'The park had a man selling whistles.'),
-    ('n8', 'narrator', 'By evening, Tiger trudged home on sore paws.'),
-    ('n9a', 'narrator', 'The band was in full blast.'),
-    ('n9b', 'narrator', 'And on the old blue drum, not ten steps from the tuba, lay Whisker. Eyes closed. Paws tucked.'),
-    ('t2', 'tiger', 'How are you sleeping?'),
-    ('w2', 'whisker', 'I am not sleeping. I am sitting.'),
-    ('t3', 'tiger', 'In this?'),
-    ('w3', 'whisker', 'The noise is out there. I am in here.'),
-    ('t4', 'tiger', "But it's so loud!"),
-    ('w4', 'whisker', 'It is. And I have not asked it to stop.'),
-    ('w5', 'whisker', 'You went all over town, looking for a quiet place. There is always a bell. '
-                      "Peace is not a place where the band isn't playing."),
-    ('n10', 'narrator', 'Tiger lay down, sulking, ears twitching at every note, arguing with it.'),
-    ('t5', 'tiger', 'Stop. Stop. Stop.'),
-    ('n11', 'narrator', 'Then, because there was nothing else to try, Tiger stopped arguing.'),
-    ('n12', 'narrator', 'The tuba was just a tuba. The drum was just a drum, like rain on a roof. '
-                        "And underneath it all, there was a quiet that hadn't gone anywhere."),
-    ('n13', 'narrator', 'When the band finally packed up and left, neither cat noticed.'),
+    ('co1', 'narrator', '[playfully] Oompah! Oompah! Oompah! There was a tuba in the lane. A very, very big one.'),
+    ('co2', 'tiger', '[exhausted] I only want... one... little... nap.'),
+    ('co3', 'narrator', '[whispers] And right beside the tuba, somebody was fast asleep. [amazed] But how?'),
+    ('n1', 'narrator', '[amused] It was wedding season. And nobody in the lane had slept for a week.'),
+    ('n2a', 'narrator', '[playfully] Every evening, the band practised. All the same song. All very loud.'),
+    ('n2b', 'narrator', '[playfully] The sewing machine went rattle, rattle.'),
+    ('n2c', 'narrator', '[playfully] The scooters went beep.'),
+    ('n2d', 'narrator', '[playfully] The pressure cooker went wheee!'),
+    ('n2e', 'narrator', '[amused] And Bruno snored.'),
+    ('t1', 'tiger', "[whining] I'm so tired, Whisker, I could cry! I'm going to find somewhere quiet."),
+    ('w1', 'whisker', '[sleepily] Mm. Come home for dinner.'),
+    ('n4a', 'narrator', '[whispers] The temple garden was lovely and quiet. Tiger closed his eyes.'),
+    ('n4b', 'narrator', '[playfully] And then the bell began.'),
+    ('n5', 'narrator', '[amused] The cinema roof was quiet too. Until the boys came to fly their kites.'),
+    ('n6', 'narrator', '[playfully] The river had crows. Hundreds of them. All telling each other off.'),
+    ('n7', 'narrator', '[laughing] And the park had a man who was selling whistles.'),
+    ('n8', 'narrator', '[softly] So home he came, on four sore paws. [sad] And he had not slept one wink.'),
+    ('n9a', 'narrator', '[playfully] Oompah! Oompah! Oompah!'),
+    ('n9b', 'narrator', '[softly] And there, on the old blue drum, right beside the tuba, lay Whisker. Eyes closed. Paws tucked in.'),
+    ('t2', 'tiger', '[upset] How are you sleeping?'),
+    ('w2', 'whisker', '[gently] Oh, Tiger. You look worn out. Hop up here.'),
+    ('t4', 'tiger', "[voice breaking] It won't stop! I told it to stop, and it won't!"),
+    ('w3', 'whisker', '[softly] I know. I told it, too, my first summer here. [chuckles] And then I bit the tuba.'),
+    ('t3', 'tiger', '[giggling] You bit it?'),
+    ('w4', 'whisker', '[chuckles] It hurt. My tooth, not the tuba. [softly] So after that, I just let it be loud. And I had my nap.'),
+    ('n10', 'narrator', '[softly] So Tiger lay down. But his ears went twitch at every oompah.'),
+    ('t5', 'tiger', '[grumpily] Stop. Stop. Stop.'),
+    ('n11', 'narrator', '[softly] Then, right beside him, Whisker began to purr. And Tiger was too tired to say stop any more.'),
+    ('n12', 'narrator', '[whispers] Oompah, went the tuba. Like rain on a roof. [softly] And purr, went Whisker. In... and out. In... and out.'),
+    ('n13', 'narrator', '[whispers] And when the band packed up and went home... nobody on the blue drum noticed.'),
+    ('t6', 'tiger', "[sleepily] Is it noisy where you are? [softly] Listen. Under all the noise, there's a little purr. [yawns] It might be yours."),
+    ('w5', 'whisker', "[whispers] Sleep well, little one. The world can be loud. And you can be cosy, right in the middle of it."),
 ])
 
 BEAT = 0.44          # one band beat (two eighth notes), shared by sound and picture
@@ -1043,6 +1045,14 @@ def tiger_ground(x=TGROUND[0], **kw):
     return ('tiger', 'sit', x, TGROUND[1], 0.85, o)
 
 
+DUSKY = dict(set=alley_scene, tod='dusk', lights=0.3)
+EP.shot('cold1', lines=['co1'], pre=0.6, post=0.3, music='none', **DUSKY, cam=move((640, 1200, 1.3), (700, 1200, 1.7)), top=[W_SLEEP], ground=[tiger_ground(look=(0.6, -0.5))])
+EP.shot('cold2', lines=['co2'], pre=0.2, post=0.4, **DUSKY, loud=0.6, words=0.0, cam=move((600, 1650, 2.0), (600, 1650, 2.4)),
+        ground=[tiger_ground(look=ease_look((0.6, -0.5), EYES, 0.6, 1.2), eye=lambda tl, d: 0.55 + 0.2 * math.sin(tl * 3), brows=-1.0, smile=-1.0)])
+EP.shot('cliffhanger', lines=['co3'], pre=0.3, post=1.0, **DUSKY, words=0.4, cam=move((560, 1300, 1.4), (235, 1440, 2.8), 0.2, 4.5), top=[W_SLEEP],
+        ground=[tiger_ground(look=(-0.8, -0.6), eye=1.2)])
+intro_slot(EP, set=alley_scene, tod='dusk', band=0)
+
 EP.shot('title', set=alley_scene, tod='dusk', band=0, lights=0.25, music='intro',
         cam=move((540, 960, 1.0), (500, 1040, 1.12)),
         top=[W_SLEEP], ground=[('tiger', 'curl', 610, 1800, 0.85, dict(smile=0.5))])
@@ -1069,11 +1079,6 @@ EP.shot('cant', lines=['t1', 'w1'], set=alley_scene, tod='dusk', lights=0.3, lou
         ground=[tiger_ground(look=(-0.8, -0.7), brows=-0.8, fur_spiky=0.6)])
 # Whisker keeps the near eye shut: only the far eye half-opens for "Mm."
 EP.shots[-1].setkw['top'][0][5]['eye'] = 0.0
-
-EP.shot('looking', lines=['n3'], set=alley_scene, tod='dusk', lights=0.3, loud=0.8, words=0.6, post=0.5,
-        sfx=[(0.3, 'footsteps')], cam=move((560, 1500, 1.5), (600, 1480, 1.4)),
-        top=[W_SLEEP],
-        ground=[('tiger', 'walk', ease(600, 1220, 0.2, 3.4), 1800, 0.85, dict(face=1, tail_up=0.7))])
 
 EP.shot('temple', lines=['n4a', 'n4b'], set=temple_scene, tint=(1.0, 1.0, 1.0), music='playful', fade=True, gap=0.35,
         post=2.0, cam=FnCam(lambda tl, d: (540, 1010, 1.0), shake=0.0))
@@ -1139,20 +1144,13 @@ EP.shot('how', lines=['t2', 'w2'], set=alley_scene, tod='sunset', lights=0.7, lo
         top=[whisker_top(eye=0.0, eye_open_r=lambda tl, d: 0.8 * smooth((tl - (LA('w2') - SH('how').start) + 0.6) / 0.4))],
         extra=[_jump])
 
-EP.shot('inthis', lines=['t3', 'w3'], set=alley_scene, tod='sunset', lights=0.7, loud=0.85, fly=0.6, gap=0.5,
-        cam=move(CLOSE, (245, 1430, 3.3)),
-        top=[whisker_top(eye=0.0, eye_open_r=0.8, head_lift=lambda tl, d: 0.5 * smooth((tl - (LA('w3') - SH('inthis').start)) / 0.6)),
-             tiger_top(brows=0.4, eye=1.3, fur_spiky=0.4)])
-
-EP.shot('loud', lines=['t4', 'w4'], set=alley_scene, tod='sunset', lights=0.7, loud=0.85, fly=0.7, gap=0.5,
-        cam=move((330, 1420, 3.4), (255, 1430, 3.1), 1.2, 3.4),
-        top=[whisker_top(eye=0.0, head_lift=0.5,
-                         eye_open_r=lambda tl, d: 0.8 * (1 - smooth((tl - (LA('w4') - SH('loud').start + LD('w4') - 0.8)) / 0.8))),
-             tiger_top(brows=-0.6, eye=1.25, fur_spiky=0.5, look=(-0.9, 0.2))])
-
-EP.shot('bell', lines=['w5'], set=alley_scene, tod='sunset', lights=0.7, loud=0.8, fly=0.5, music='wise', post=0.3,
-        cam=move((250, 1435, 3.1), (205, 1445, 4.0)),
-        top=[whisker_top(eye=0.0, head_lift=ease(0.5, 0.15)), tiger_top(brows=-0.2, eye=1.0, look=(-0.9, 0.3))])
+HILL = dict(set=alley_scene, tod='sunset', lights=0.7, loud=0.85, fly=0.6)
+EP.shot('wont_stop', lines=['t4'], gap=0.5, post=0.4, **HILL, music='calm', cam=move((300, 1420, 2.7), (310, 1420, 3.0)),
+        top=[whisker_top(eye=0.0, eye_open_r=0.8, head_lift=0.5), tiger_top(eye=1.0, fur_spiky=0.4, look=(-0.2, 0.6), **SAD)])
+EP.shot('bit', lines=['w3', 't3'], gap=0.3, post=0.3, **HILL, cam=move((290, 1425, 2.8), (290, 1425, 3.0)),
+        top=[whisker_top(eye=0.0, eye_open_r=0.8, head_lift=0.5, smile=1), tiger_top(eye=1.1, brows=ease(-0.8, 0, 4, 6), smile=ease(-0.8, 1.2, 5, 7))])
+EP.shot('let_it', lines=['w4'], gap=0.5, post=0.6, **HILL, cam=move((290, 1425, 2.9), (280, 1430, 3.1)),
+        top=[whisker_top(eye=0.0, eye_open_r=lambda tl, d: 0.8 * (1 - smooth((tl - d + 1.6) / 1.0)), head_lift=0.4, smile=1), tiger_top(eye=1.0, smile=0.4)])
 
 
 def _twitch(tl, tg, amt):
@@ -1199,7 +1197,7 @@ EP.shot('sulk', lines=['n10', 't5'], set=alley_scene, tod='sunset', lights=0.7, 
              tiger_lying(eye=0.85, head_lift=lambda tl, d: 0.3 + 0.5 * _twitch(tl, _tg('sulk', tl), 1.0))],
         extra=[_sulk_extra])
 
-EP.shot('stop', lines=['n11'], set=alley_scene, tod='sunset', lights=0.8, music='reveal', post=1.7,
+EP.shot('stop', lines=['n11'], set=alley_scene, tod='sunset', lights=0.8, music='home', post=1.7,
         loud=lambda tl, d: 0.95 * (0.25 + 0.75 * ep_argue(_tg('stop', tl))),
         fly=lambda tl, d: ep_argue(_tg('stop', tl)),
         hush=lambda tl, d: 0.7 * (1 - ep_argue(_tg('stop', tl))),
@@ -1211,7 +1209,7 @@ EP.shot('stop', lines=['n11'], set=alley_scene, tod='sunset', lights=0.8, music=
                          head_lift=lambda tl, d: ep_argue(_tg('stop', tl)) * (0.3 + 0.5 * _twitch(tl, _tg('stop', tl), 1.0)))],
         extra=[_sulk_extra])
 
-EP.shot('just', lines=['n12'], set=alley_scene, tod='sunset', lights=0.9, music='calm', loud=0.3, words=0.0, hush=0.75,
+EP.shot('just', lines=['n12'], set=alley_scene, tod='sunset', lights=0.9, loud=0.3, words=0.0, hush=0.75,
         post=0.5, cam=move((560, 1260, 1.5), (290, 1430, 3.0), 0.5, 9.0),
         top=[whisker_top(), tiger_lying(eye=0.0, head_lift=0.0, smile=0.7)])
 
@@ -1220,9 +1218,14 @@ EP.shot('left', lines=['n13'], set=alley_scene, tod='night', lights=1.0, fade=Tr
         cam=move((540, 1040, 1.0), (430, 1250, 1.5)),
         top=[whisker_top(), tiger_lying(eye=0.0, head_lift=0.0, smile=0.7)])
 
-EP.shot('end', set=alley_scene, tod='night', band=0, lights=1.0, hush=0.4, music='finale',
-        cam=move((300, 1420, 2.2), (290, 1430, 2.5)),
-        top=[whisker_top(), tiger_lying(eye=0.0, head_lift=0.0, smile=0.7)])
+EP.shot('little_purr', lines=['t6'], set=alley_scene, tod='night', band=0, lights=1.0, hush=0.4, music='home', pre=0.8, post=4.2,
+        cam=move((290, 1420, 2.7), (300, 1430, 2.3)),
+        top=[whisker_top(), tiger_lying(eye=lambda tl, d: 0.75 - 0.3 * smooth((tl - 3) / 4) - 0.45 * smooth((tl - d + 4.5) / 1.5), look=EYES, head_lift=lambda tl, d: 0.5 * (1 - smooth((tl - d + 4.5) / 1.5)), smile=0.7)])
+story_end(EP, 't6')
+EP.shot('end', lines=['w5'], pre=1.0, post=3.5, set=alley_scene, tod='night', band=0, lights=1.0, hush=0.4, music='wise',
+        cam=move((300, 1420, 2.0), (290, 1430, 2.2)),
+        top=[whisker_top(eye=0.0, eye_open_r=lambda tl, d: 0.5 * (1 - smooth((tl - 7) / 1.0)), smile=0.8), tiger_lying(eye=0.0, head_lift=0.0, smile=0.7)])
+soften(EP, 'cold2', 'wont_stop', 'sulk')
 
 
 # ================================================================== sound: the noise layer
@@ -1357,13 +1360,16 @@ def build_noise(m):
     def P(tt, lv, sk=0.0):
         pts.append((max(tt, pts[-1][0] + 1e-3), lv, sk))
 
+    P(0.3, 0.9)
+    P(S('cliffhanger').start + S('cliffhanger').dur - 0.3, 0.9)
+    P(S('intro_slot').start, 0.0)
     P(S('season').start - 0.05, 0)
     P(S('season').start + 0.12, 1.0)
     P(S('montage').start - 0.35, 1.0)
     P(S('montage').start, 0.0)
     P(S('cant').start - 0.05, 0.0)
     P(S('cant').start + 0.3, 0.8)
-    e = S('looking').start + S('looking').dur
+    e = S('cant').start + S('cant').dur
     P(e - 1.1, 0.8)
     P(e - 0.1, 0.0, 0.6)
     P(S('home').start, 0.0, 0.9)
@@ -1442,17 +1448,6 @@ def build_noise(m):
     # ---- cinema roof: boys and kites
     ro = S('roof')
     t0 = LA('n5') + LD('n5') * 0.42
-    shouts = []
-    for txt, vk in (("Hey! That one's mine!", 'kitten'), ('Pull! Pull it!', 'megh'), ('Cut it! Cut it!', 'kitten'),
-                    ('Woo hoo!', 'megh'), ('Look, look, look!', 'kitten'), ('Higher! Higher!', 'megh'), ('Yaaay!', 'kitten')):
-        path, _d = _voices.synth(txt, vk)
-        a, sr = _score.sf.read(path)
-        shouts.append(a / (np.max(np.abs(a)) + 1e-9))
-    tt, k = t0, 0
-    while tt < ro.start + ro.dur - 0.5:
-        add(tt, shouts[k % len(shouts)], rng.uniform(0.2, 0.34))
-        tt += rng.uniform(0.35, 0.7)
-        k += 1
     for _ in range(18):       # paper kites snapping in the wind
         tk = rng.uniform(t0, ro.start + ro.dur)
         n = int(0.12 * SR)
@@ -1486,21 +1481,18 @@ def build_noise(m):
     return buf
 
 
-_orig_master = _score.Mix.master
+NOISE = 0.5     # how loud the lane is: a joke in the background, never over a voice (Kunal: clean sound)
+_orig_master = _score.Mix.master_clean
 
 
 def _master(self, path):
-    t = np.arange(self.N) / SR
-    nz = build_noise(self)
-    duck = 1 - 0.88 * lp(np.clip(self.act, 0, 1), 4.0)     # voices always sit on top of the noise
-    self.sfx += np.tanh(nz * duck * 1.25) / 1.25
-    # the score steps back while the band blares, and comes forward as the band sinks
-    a0 = LA('n11') + LD('n11') * 0.55
-    pts = [(0, 1.0), (SH('season').start, 1.0), (SH('season').start + 0.3, 0.55), (SH('temple').start - 0.3, 0.55),
-           (SH('temple').start, 0.7), (SH('blast').start, 0.7), (SH('blast').start + 0.3, 0.55), (a0, 0.6), (a0 + 3.0, 0.8),
-           (SH('end').start, 0.8), (SH('end').start + 1.5, 1.5), (self.total + 1, 1.5)]
-    self.mus *= np.interp(t, [p[0] for p in pts], [p[1] for p in pts])
+    duck = 1 - 0.85 * lp(np.clip(self.act, 0, 1), 4.0)     # voices always sit on top of the lane
+    self.sfx += build_noise(self) * duck * NOISE
     _orig_master(self, path)
 
 
-_score.Mix.master = _master
+_score.Mix.master_clean = _master
+
+# the 2:59 download copy
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('cold2',), hold={'little_purr': 2.2, 'end': 1.8})

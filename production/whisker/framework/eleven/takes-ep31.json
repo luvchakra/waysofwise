@@ -1,0 +1,205 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[whispers] It was late. It was dark. And Tiger was all alone.",
+    "file": "eleven/mp3/narrator_82a56d049cbfe720.mp3"
+   },
+   {
+    "id": "co2",
+    "text": "[scared] Then, on the wall, something began to grow. Bigger. And bigger. With two... long... horns.",
+    "file": "eleven/mp3/narrator_c3edd9d8075449d2.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[softly] Tiger was trotting home, humming a little tune. [whispers] And then he stopped humming.",
+    "file": "eleven/mp3/narrator_78d93768d0ba6b5b.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[scared] There was a monster on the wall! With a back as tall as a door, and two long horns, waving at him. Slowly.",
+    "file": "eleven/mp3/narrator_c897dcb9a2305699.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[whispers] Tiger stood as still as a stone. And the monster growled.",
+    "file": "eleven/mp3/narrator_5f9df4384ec33f67.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[scared] And down in the gutter, one gold eye went... blink.",
+    "file": "eleven/mp3/narrator_860c637d005806d5.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[excited] Tiger ran!",
+    "file": "eleven/mp3/narrator_cca1335806dd9a6d.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[amused] Whisker opened one eye.",
+    "file": "eleven/mp3/narrator_c049eacc099a437b.mp3"
+   },
+   {
+    "id": "n7",
+    "text": "[softly] So off they went, side by side. Tiger stayed very, very close.",
+    "file": "eleven/mp3/narrator_3a70d6813a1895cf.mp3"
+   },
+   {
+    "id": "n8",
+    "text": "[whispers] The monster was still there. But Whisker didn't look at the wall. He looked up. Up at the street lamp.",
+    "file": "eleven/mp3/narrator_b8993202367a2bda.mp3"
+   },
+   {
+    "id": "n9a",
+    "text": "[delighted] And on the lamp, sliding along the glass, was one tiny brown snail.",
+    "file": "eleven/mp3/narrator_9312c26739faa2cf.mp3"
+   },
+   {
+    "id": "n9b",
+    "text": "[laughing] Two tiny horns! And one great big shadow, all the way across the wall!",
+    "file": "eleven/mp3/narrator_d5127bb5f47ea779.mp3"
+   },
+   {
+    "id": "n10",
+    "text": "[playfully] Tiger stretched out one brave paw. Poke. And a bottle cap rolled over, and winked at him.",
+    "file": "eleven/mp3/narrator_5de8fd705f6e08da.mp3"
+   },
+   {
+    "id": "n11",
+    "text": "[excited] And the very next week, who came skidding round the corner?",
+    "file": "eleven/mp3/narrator_5fdffe65ff0a80ee.mp3"
+   },
+   {
+    "id": "n13",
+    "text": "[whispers] And there it was. Big, and white, and floating! [laughing] It was a shirt.",
+    "file": "eleven/mp3/narrator_b308605e5c402448.mp3"
+   }
+  ],
+  "prompt": "[whispers] It was late. It was dark. And Tiger was all alone.\n\n[scared] Then, on the wall, something began to grow. Bigger. And bigger. With two... long... horns.\n\n[softly] Tiger was trotting home, humming a little tune. [whispers] And then he stopped humming.\n\n[scared] There was a monster on the wall! With a back as tall as a door, and two long horns, waving at him. Slowly.\n\n[whispers] Tiger stood as still as a stone. And the monster growled.\n\n[scared] And down in the gutter, one gold eye went... blink.\n\n[excited] Tiger ran!\n\n[amused] Whisker opened one eye.\n\n[softly] So off they went, side by side. Tiger stayed very, very close.\n\n[whispers] The monster was still there. But Whisker didn't look at the wall. He looked up. Up at the street lamp.\n\n[delighted] And on the lamp, sliding along the glass, was one tiny brown snail.\n\n[laughing] Two tiny horns! And one great big shadow, all the way across the wall!\n\n[playfully] Tiger stretched out one brave paw. Poke. And a bottle cap rolled over, and winked at him.\n\n[excited] And the very next week, who came skidding round the corner?\n\n[whispers] And there it was. Big, and white, and floating! [laughing] It was a shirt."
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "co3",
+    "text": "[whispers] Is it... looking at me?",
+    "file": "eleven/mp3/tiger_a25fe4d1732f9b9f.mp3"
+   },
+   {
+    "id": "t1",
+    "text": "[panicking] Whisker! Whisker! A monster! It has horns! It growled at me! And it has a gold eye!",
+    "file": "eleven/mp3/tiger_0dc70270b333722d.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[panicking] As big as the whole wall!",
+    "file": "eleven/mp3/tiger_fd61af3ff5515917.mp3"
+   },
+   {
+    "id": "t2b",
+    "text": "[shaky] You're not going to laugh at me?",
+    "file": "eleven/mp3/tiger_d98d251d48423d7d.mp3"
+   },
+   {
+    "id": "t2c",
+    "text": "[small voice] Will you come and look? If you hold my tail?",
+    "file": "eleven/mp3/tiger_50b9b760e7439ec9.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[amazed] A snail? [suspicious] But it growled!",
+    "file": "eleven/mp3/tiger_c685978441740458.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[whispers] And the gold eye?",
+    "file": "eleven/mp3/tiger_26fb5f7acbb5049d.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[sheepishly] I feel so silly. I was scared of a snail.",
+    "file": "eleven/mp3/tiger_b48e4fe546cf7f38.mp3"
+   },
+   {
+    "id": "t5b",
+    "text": "[softly] It got smaller when you were next to me.",
+    "file": "eleven/mp3/tiger_64d990c1e4609b60.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[gently] Oh, मिठू. Your heart is going so fast. [warmly] Come on. I'll go with you.",
+    "file": "eleven/mp3/tiger_acc012760c61ad29.mp3"
+   },
+   {
+    "id": "t7",
+    "text": "[warmly] Does something scare you in the dark? [softly] Find a paw to hold. And then look for the snail.",
+    "file": "eleven/mp3/tiger_08022684ab5c92ae.mp3"
+   }
+  ],
+  "prompt": "[whispers] Is it... looking at me?\n\n[panicking] Whisker! Whisker! A monster! It has horns! It growled at me! And it has a gold eye!\n\n[panicking] As big as the whole wall!\n\n[shaky] You're not going to laugh at me?\n\n[small voice] Will you come and look? If you hold my tail?\n\n[amazed] A snail? [suspicious] But it growled!\n\n[whispers] And the gold eye?\n\n[sheepishly] I feel so silly. I was scared of a snail.\n\n[softly] It got smaller when you were next to me.\n\n[gently] Oh, मिठू. Your heart is going so fast. [warmly] Come on. I'll go with you.\n\n[warmly] Does something scare you in the dark? [softly] Find a paw to hold. And then look for the snail."
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[sleepily] How big?",
+    "file": "eleven/mp3/whisker_6d4c20094fb650c0.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[gently] Oh, your heart is going so fast. [warmly] Come close. Breathe with me.",
+    "file": "eleven/mp3/whisker_947db8ccc1a2ee08.mp3"
+   },
+   {
+    "id": "w2b",
+    "text": "[softly] Never. When I was small, I hid from a flapping bag for a whole night. [chuckles] I called it Mister Teeth.",
+    "file": "eleven/mp3/whisker_5f3fd009e4a965e8.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[whispers] There.",
+    "file": "eleven/mp3/whisker_33352acea6094330.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[chuckles] That was a scooter.",
+    "file": "eleven/mp3/whisker_034d9fa5506089c6.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[gently] You weren't silly. You were all by yourself, in the dark. [warmly] And you came back to look. That's brave.",
+    "file": "eleven/mp3/whisker_78c4133265d9ff19.mp3"
+   },
+   {
+    "id": "w5b",
+    "text": "[softly] Mine too, little one. Mine too.",
+    "file": "eleven/mp3/whisker_7681c91a88e0e521.mp3"
+   },
+   {
+    "id": "w7",
+    "text": "[softly] Everybody gets scared, little one. Even big cats. And scary things get smaller, when somebody sits with you.",
+    "file": "eleven/mp3/whisker_8a7f08e5c144eddc.mp3"
+   }
+  ],
+  "prompt": "[sleepily] How big?\n\n[gently] Oh, your heart is going so fast. [warmly] Come close. Breathe with me.\n\n[softly] Never. When I was small, I hid from a flapping bag for a whole night. [chuckles] I called it Mister Teeth.\n\n[whispers] There.\n\n[chuckles] That was a scooter.\n\n[gently] You weren't silly. You were all by yourself, in the dark. [warmly] And you came back to look. That's brave.\n\n[softly] Mine too, little one. Mine too.\n\n[softly] Everybody gets scared, little one. Even big cats. And scary things get smaller, when somebody sits with you."
+ },
+ {
+  "role": "kitten",
+  "voice_id": "XvLoeRMiL61xTijlXYxl",
+  "lines": [
+   {
+    "id": "i1",
+    "text": "[crying] Tiger! There's a ghost! A big white one! In the tailor's window!",
+    "file": "eleven/mp3/kitten_1065e24e1d2ba534.mp3"
+   }
+  ],
+  "prompt": "[crying] Tiger! There's a ghost! A big white one! In the tailor's window!"
+ }
+]
