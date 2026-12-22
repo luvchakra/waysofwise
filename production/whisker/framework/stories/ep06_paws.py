@@ -917,7 +917,8 @@ EP.shot('terrified', lines=['t4', 'w3', 't5'], pre=0.1, gap=0.4, post=0.3, **CIN
 EP.shot('together', lines=['w4'], pre=0.2, post=0.2, **CIN, cam=cw(1.9, 2.1), actors=[g_w(look=ease_look((0.8, 0), (0.5, 1.0), 2.8, 3.4), eye=0.85, smile=1), g_t(look=TO_L)])
 
 # ---- the ant and the crate
-EP.shot('ant', lines=['n3'], pre=0.3, post=0.4, music='calm', **CIN, ant=lambda tl, d: 1, cam=move((W_SPOT[0] + 40, 1720, 2.6), (W_SPOT[0] + 110, 1770, 3.6), 0.3, 6.0))
+EP.shot('ant', lines=['n3'], pre=0.3, post=0.4, music='calm', **CIN, ant=lambda tl, d: 1, cam=cuts((0, (750, 1680, 1.9), (750, 1690, 1.95)), (2.2, (W_SPOT[0] + 40, 1740, 2.8), (W_SPOT[0] + 110, 1770, 3.6))),
+        actors=[during(g_w(look=(0.5, 1.0), eye=0.8, smile=0.8), 0, 2.2), during(g_t(look=(-0.4, 1.0), eye=1, smile=0.3), 0, 2.2)])
 EP.shot('her_feet', lines=['t6'], pre=0.2, post=0.4, **CIN, cam=ct(1.9, 2.2), actors=[g_w(look=(0.6, 0.9)), g_t(look=(-0.3, 1.0), eye=1, brows=-0.2, smile=0.3, tilt=0.1, head_dy=6)])
 EP.shot('only_crate', lines=['t7', 'w5'], pre=0.3, gap=0.4, post=0.5, **CIN, crate_glow=lambda tl, d: smooth((tl - 4.0) / 1.0), cam=move((750, 1680, 1.9), (690, 1660, 1.6), 2.5, 5.0),
         actors=[g_w(look=ease_look((0.8, 0), (0.7, -0.1), 5, 6), eye=0.8, smile=0.9), g_t(look=ease_look((-0.2, -1), (-0.9, 0.1), 2.6, 3.6), eye=1, brows=-0.3, smile=ease(0, 0.9, 5, 7))])
@@ -977,6 +978,9 @@ EP.shot('that_crate', lines=['t14'], pre=0.3, post=4.2, **CIN, crate_glow=lambda
 story_end(EP, 't14')
 EP.shot('end', lines=['w9'], pre=0.8, post=3.5, **CIN, crate_glow=1, music='wise', cam=move((640, 1500, 1.35), (640, 1420, 1.2)),
         actors=[Hopper('mithu', [(0, P_CRATE, 'sit')], look=(0.4, 0), smile=1), Hopper('whisker', [(0, (740, 1800), 'sit')], look=EYES, eye=0.8, smile=0.9)])
+
+# time passes or the place changes here: dip to black instead of a hard cut
+soften(EP, 'cliffhanger', 'wrong', 'did_it')
 
 # the 2:59 download copy: no morning routine and no wobble on the ledge; the ant and the climb stay
 from whisker import rules  # noqa: E402

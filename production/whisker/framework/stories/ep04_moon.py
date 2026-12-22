@@ -581,8 +581,8 @@ EP.shot('bruno_hurt', lines=['n5'], pre=0.4, post=0.4, music='sad', **HID, cam=m
 EP.shot('eat', lines=['m1', 'b1'], pre=0.2, gap=0.4, post=0.4, **HID, cam=move((655, 1585, 2.0), (665, 1590, 2.15)),
         props_back=[HEAP, ('bone', ease(BONE_REST[0], BONE_GIVEN[0], 0.4, 1.6), ease(BONE_REST[1], BONE_GIVEN[1], 0.4, 1.6), 0.62)], props_front=[LEG],
         actors=[megh(look=(0.8, 0.45), eye=0.8, smile=0.5, head_dx=ease(0, 14, 0.3, 1.2)), bruno(eye=0.6, head_lift=ease(0.1, 0.4, 2.5, 3.5), look=(-0.7, -0.2))])
-EP.shot('fool', lines=['m2'], pre=0.3, post=0.2, music='calm', **HID, cam=close('megh', MEGH_AT, 1.9, 2.3), props_back=[HEAP, GIVEN], props_front=[LEG],
-        actors=[megh(look=(0.5, -0.1), eye=0.85, smile=1.1, tilt=lambda tl, d: 0.1 + 0.04 * math.sin(tl * 1.4))])
+EP.shot('fool', lines=['m2'], pre=0.3, post=0.2, music='calm', **HID, cam=move((655, 1585, 2.1), (650, 1580, 2.3)), props_back=[HEAP, GIVEN], props_front=[LEG],
+        actors=[megh(look=(0.5, -0.1), eye=0.85, smile=1.1, tilt=lambda tl, d: 0.1 + 0.04 * math.sin(tl * 1.4)), bruno(eye=0.6, head_lift=0.4, look=(-0.7, -0.2))])
 EP.shot('kindest', lines=['m3', 't9'], pre=0.2, gap=0.5, post=0.8, music='reveal', **HID, props_back=[HEAP], cam=close('tiger', T_GAP, 1.9, 2.6),
         props_front=[TYRE, CHAIR, tear('tiger', T_GAP, a=ease(0, 1, 6, 7))],
         actors=[T_PEEK(look=ease_look((0.85, 0.0), (0.1, 0.5), 4.6, 5.6), eye=1.0, brows=-0.7, smile=ease(-0.6, 0.9, 3, 5), tilt=ease(0, 0.1, 5, 7))])
@@ -594,13 +594,13 @@ EP.shot('roti', lines=['n6'], pre=0.3, post=0.4, music='home', **HID, cam=move(H
         actors=[megh(look=ease_look((0.8, 0.3), (-0.8, 0.3), 1.2, 2.2), eye=0.9, smile=0.9),
                 bruno(eye=ease(0.6, 1.0, 3, 4), head_lift=ease(0.3, 0.7, 3, 4.5), look=(-0.8, 0.1)),
                 Actor('tiger', 'walk', at=T_GAP, to=T_OUT, move=(0.6, 2.7), then='sit', look=(0.8, 0.5), eye=0.9, smile=0.8, tail_up=0.9, face=1)])
-EP.shot('thanks', lines=['b2'], pre=0.4, post=0.6, **HID, cam=move((715, 1600, 2.1), (705, 1600, 2.4)), props_back=[HEAP, GIVEN], props_front=[LEG, ('roti', *ROTI_TO, 0.6)],
-        actors=[megh(look=(-0.4, 0.4), eye=0.8, smile=0.9), bruno(eye=1.0, head_lift=0.7, smile=0.5, look=ease_look((-0.7, 0.6), (-0.8, 0), 1.2, 2.0))])
+EP.shot('thanks', lines=['b2'], pre=0.4, post=0.6, **HID, cam=move((590, 1580, 1.7), (595, 1585, 1.85)), props_back=[HEAP, TYRE, CHAIR, GIVEN], props_front=[LEG, ('roti', *ROTI_TO, 0.6)],
+        actors=[megh(look=(-0.4, 0.4), eye=0.8, smile=0.9), bruno(eye=1.0, head_lift=0.7, smile=0.5, look=ease_look((-0.7, 0.6), (-0.8, 0), 1.2, 2.0)), T_O(look=(0.8, 0.3), eye=0.9, smile=0.6)])
 EP.shot('i_heard', lines=['t10', 'm4', 't11'], pre=0.2, gap=0.4, post=0.5, **HID, cam=move((490, 1570, 1.95), (490, 1565, 2.1)), **OUT,
         actors=[megh(look=(-0.8, 0.1), eye=0.9, brows=ease(-0.2, -0.8, 1, 3), smile=ease(0.2, 0.8, 8, 10)), bruno(eye=0.7, head_lift=0.5, look=(-0.7, 0)),
                 T_O(look=ease_look((0.2, 0.7), (0.8, 0), 4, 5), eye=0.9, brows=-0.8, smile=ease(-1.0, 1.0, 7, 9))])
-EP.shot('tiger_asks', lines=['t12'], pre=0.3, post=2.0, **HID, cam=close('tiger', T_OUT, 1.9, 2.4), **OUT,
-        actors=[T_O(look=EYES, eye=1, brows=-0.4, smile=0.4, tilt=ease(0, 0.14, 2, 3.4))])
+EP.shot('tiger_asks', lines=['t12'], pre=0.3, post=2.0, **HID, cam=move((480, 1565, 1.95), (470, 1565, 2.1)), **OUT,
+        actors=[megh(look=TO_L, eye=0.8, smile=0.7), bruno(eye=0.6, head_lift=0.4, look=(-0.7, 0)), T_O(look=EYES, eye=1, brows=-0.4, smile=0.4, tilt=ease(0, 0.14, 2, 3.4))])
 EP.shot('later', lines=['w9', 't13'], pre=0.9, gap=0.4, post=4.2, card='Later', fade=True, tod='night', music='home', **NOPUD,
         cam=move((490, 1620, 1.9), (560, 1330, 1.25), 4.0, 8.0), props_back=[MOON_N, WASH], props_front=[PAW(ease(0, 1, 5.0, 6.2))],
         actors=[W_SIT(look=ease_look((0.7, 0.1), (0.5, -0.7), 4.6, 5.6), eye=0.8, smile=1), T_S(look=ease_look((-0.8, 0), (0.1, -0.9), 5.6, 6.6), smile=1.2, tilt=giggle(0.05))])
