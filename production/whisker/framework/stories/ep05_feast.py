@@ -363,7 +363,7 @@ EP.shot('drag', lines=['n4'], pre=0.2, post=0.4, **NOPUD, sfx=[(0.3, 'meow')],
 EP.shot('hurt', lines=['w1', 't2'], pre=0.3, gap=0.3, post=0.4, music='sad', **NOPUD, cam=two(1.7, 1.9), **JH,
         actors=[Actor('whisker', 'walk', at=(170, 1790), to=W_SIT, move=(0.0, 1.4), then='sit', look=(0.8, 0.2), eye=1, brows=-0.7),
                 T_H(look=ease_look((0.6, 0.6), (-0.8, 0), 1.4, 2.2), brows=lambda tl, d: 0.9 if tl < 5.4 else -0.8, smile=-1.5)])
-EP.shot('not_laughing', lines=['w2'], pre=0.2, post=0.2, **NOPUD, cam=close('whisker', W_SIT, 1.9, 2.2), **JH,
+EP.shot('not_laughing', lines=['w2'], pre=0.2, post=0.2, **NOPUD, cam=close('whisker', W_SIT, 1.8, 2.1), **JH,
         actors=[W_S(look=TO_R, eye=0.85, brows=-0.6, smile=0.5, tilt=0.08), T_H(look=TO_L, **SAD)])
 EP.shot('for_ever', lines=['t3'], pre=0.2, post=0.4, **NOPUD, cam=close('tiger', T_HELP, 1.9, 2.4), props_front=[on_paw(), tear('tiger', T_HELP, side=-1, a=ease(0, 1, 2.5, 3.5))],
         actors=[W_S(look=TO_R), T_H(look=ease_look((-0.7, 0), (0.6, 0.8), 1.4, 2.4), eye=0.85, **SAD)])
