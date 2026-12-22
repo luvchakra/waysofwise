@@ -35,6 +35,10 @@ Hindi audio for Season 1 (ep01-12) lives at R2 `hi/`.
   Write a few options and pick the one a small child would tap. A sad story gets a soft, gentle title. All picks and
   runners-up: `production/whisker/docs/titles.md`. Title and nugget are also drawn into the video, so `episodes.json` and the
   story file must say the same words before a render.
+- **Covers are pictures, with no story lines on them** (Kunal said yes to new covers for season 2, 2026-12-22). A remade episode
+  gets a new cover from its new story: add the moment and the crop to `production/whisker/framework/covers.py` and run it.
+  A funny or mysterious moment that fits the title and doesn't give the ending away, characters in the lower part. Always a
+  new file name (`img/epNN-v2.webp` + `.jpg`), because the installed app keeps every picture it has already seen.
 
 ## Render and publish
 - Render: push branch `render/whisker-<name>` → workflow "Whisker series-rules render" renders ids in
