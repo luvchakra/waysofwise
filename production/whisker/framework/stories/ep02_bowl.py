@@ -183,10 +183,10 @@ EP.shot('dough', lines=['n6', 't14'], pre=0.3, gap=0.5, post=0.6, **NP, cam=move
         props_back=[COOLER], props_front=[('dough', ease(610, 555, 0.8, 3.0), 1765, 1.4)],
         actors=[lying(look=(0.6, 0.4), smile=ease(0, 0.8, 5, 7)), Actor('megh', 'curl', at=MG, eye=0.8, head_lift=0.35)])
 MS, TS = (700, 1720), (430, 1740)
-EP.shot('not_scared', lines=['m1', 't15'], pre=0.3, gap=0.5, post=0.4, **NP, props_back=[COOLER], music='home',
-        cam=move((565, 1610, 1.9), (570, 1610, 2.15)),
-        actors=[Actor('tiger', 'sit', at=TS, look=(0.8, 0), eye=0.95, brows=-0.5, smile=0.3),
-                Actor('megh', 'sit', at=MS, look=(-0.7, 0.3), eye=0.8, brows=-0.5, head_dy=6)])
+EP.shot('not_scared', lines=['m1', 't15'], pre=1.3, gap=0.5, post=0.4, **NP, props_back=[COOLER], music='home',
+        cam=move((565, 1610, 1.9), (570, 1610, 2.15)),       # both get up in view, no jump from lying to sitting
+        actors=[Actor('tiger', 'curl', at=T_LIE, to=TS, rise=(0.55, 1.2), look=(0.8, 0), eye=0.95, head_lift=0.4, brows=-0.5, smile=0.3),
+                Actor('megh', 'curl', at=MG, to=MS, rise=(0.15, 0.85), look=(-0.7, 0.3), eye=0.8, head_lift=0.35, brows=-0.5, head_dy=6)])
 EP.shot('nobody_ever', lines=['m2'], pre=0.3, post=0.9, **NP, props_back=[COOLER], cam=close_t(3.3, 3.7, MS),
         actors=[Actor('megh', 'sit', at=MS, look=(-0.3, 0.8), eye=0.65, brows=-0.9, smile=-1.2, head_dy=8)])
 EP.shot('name', lines=['m3'], pre=0.4, post=0.6, **NP, sfx=[(3.4, 'sparkle')], props_back=[COOLER],

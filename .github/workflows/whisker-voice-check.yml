@@ -1,0 +1,22 @@
+# Listens to the ElevenLabs lines of the Whisker episodes and compares them with the script (production/tools/voice_check.py).
+# Runs when a line's sound file changes. The result is in the log ("CHECK" lines); nothing is generated, so no credits.
+name: Whisker voice check
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['production/whisker/framework/eleven/mp3/**', 'production/tools/voice_check.py', '.github/workflows/whisker-voice-check.yml']
+  workflow_dispatch:
+permissions: {contents: read}
+concurrency:
+  group: whisker-voice-check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q faster-whisper==1.2.1 'av<14'
+      - run: python3 production/tools/voice_check.py

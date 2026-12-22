@@ -1,1 +1,235 @@
-[]
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[warmly] Have you ever been so angry that your ears went hot, and your tummy went tight? [softly] One rainy evening, that happened to a little cat called Tiger.",
+    "file": "eleven/mp3/narrator_1dc7ae6e1031a588.mp3"
+   },
+   {
+    "id": "co4",
+    "text": "[worried] But Bruno was three times as big as Tiger. [whispers] What do you think happened next?",
+    "file": "eleven/mp3/narrator_085ea8fc0ea73e15.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[warmly] The rain had just stopped, and the whole alley went drip... drip... drip. On his favourite piece of cardboard, Whisker was almost asleep.",
+    "file": "eleven/mp3/narrator_d50439f2345b6557.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[amused] And there was Bruno, up the lane, enjoying every single bite.",
+    "file": "eleven/mp3/narrator_664896718ac7fc85.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[amused] Splash, splash, splash! And do you know what? The more Tiger splashed, the muddier it got.",
+    "file": "eleven/mp3/narrator_c8360874f5f8410a.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[softly] So they sat together, side by side. A crow came home. The tap went drip... drip. And slowly, very slowly, the mud went down to sleep.",
+    "file": "eleven/mp3/narrator_2fad2df4676c90e4.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[warmly] The next evening, when the lamps came on, somebody small and stripy was already sitting under the window.",
+    "file": "eleven/mp3/narrator_2bb0df356e4cc3d4.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[whispers] Tiger's legs were wobbling the whole time. [warmly] But he stayed.",
+    "file": "eleven/mp3/narrator_41a5d7061f767efc.mp3"
+   }
+  ],
+  "prompt": "[warmly] Have you ever been so angry that your ears went hot, and your tummy went tight? [softly] One rainy evening, that happened to a little cat called Tiger.\n\n[worried] But Bruno was three times as big as Tiger. [whispers] What do you think happened next?\n\n[warmly] The rain had just stopped, and the whole alley went drip... drip... drip. On his favourite piece of cardboard, Whisker was almost asleep.\n\n[amused] And there was Bruno, up the lane, enjoying every single bite.\n\n[amused] Splash, splash, splash! And do you know what? The more Tiger splashed, the muddier it got.\n\n[softly] So they sat together, side by side. A crow came home. The tap went drip... drip. And slowly, very slowly, the mud went down to sleep.\n\n[warmly] The next evening, when the lamps came on, somebody small and stripy was already sitting under the window.\n\n[whispers] Tiger's legs were wobbling the whole time. [warmly] But he stayed."
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "co2",
+    "text": "[upset] Whisker! Whisker! Bruno took my fish!",
+    "file": "eleven/mp3/tiger_d621ec66c0d54155.mp3"
+   },
+   {
+    "id": "co3",
+    "text": "[angry] I'm going to get it back. Right now! And I'm NOT scared of him!",
+    "file": "eleven/mp3/tiger_3c668513987207e0.mp3"
+   },
+   {
+    "id": "t1",
+    "text": "[breathless] Whisker, wake up! The auntie threw a fish down for me. For ME! And Bruno just... took it!",
+    "file": "eleven/mp3/tiger_fe0f2079efccebcc.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[angry] I'm not shaking! I'm ANGRY!",
+    "file": "eleven/mp3/tiger_e9e1da1e2a55837a.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[upset] I'm going to scratch his ears! I'm going to... [softly] he's really big, isn't he?",
+    "file": "eleven/mp3/tiger_c094abd8d234e463.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[sighs] Okay. One minute. [annoyed] Why is this puddle so yucky? I can't even see my face!",
+    "file": "eleven/mp3/tiger_50304d9a58fd16c3.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[frustrated] Go away, mud! Go! Away!",
+    "file": "eleven/mp3/tiger_683b732d51b29d00.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[sad] It's not working. [voice breaking] Nothing is working today.",
+    "file": "eleven/mp3/tiger_9d368826545ff4cd.mp3"
+   },
+   {
+    "id": "t7",
+    "text": "[softly] I was saving half of it... for you.",
+    "file": "eleven/mp3/tiger_21f672586059a091.mp3"
+   },
+   {
+    "id": "t8",
+    "text": "[sad] You always share with me. I wanted to share with you. Just once. [voice breaking] And now I've got nothing to give.",
+    "file": "eleven/mp3/tiger_46fae78007d0bced.mp3"
+   },
+   {
+    "id": "t9",
+    "text": "[surprised] Your ear? Did it hurt?",
+    "file": "eleven/mp3/tiger_a5e7f787a92b6f8f.mp3"
+   },
+   {
+    "id": "t10",
+    "text": "[in awe] Whisker, look! I can see me! [giggles] And I can see you!",
+    "file": "eleven/mp3/tiger_0fb3b55670d752ff.mp3"
+   },
+   {
+    "id": "t11",
+    "text": "[thoughtful] My tummy isn't hot any more. I'm still a bit sad. But I'm not all... splashy.",
+    "file": "eleven/mp3/tiger_1516b1edff8180cb.mp3"
+   },
+   {
+    "id": "t12",
+    "text": "[curious] Do you get splashy inside, sometimes? [softly] What does it feel like, for you?",
+    "file": "eleven/mp3/tiger_5de85d7c38578a35.mp3"
+   },
+   {
+    "id": "t13",
+    "text": "[thoughtful] Hmm. The auntie always throws the fish when the lamps come on. [excited] So tomorrow, I could get there first!",
+    "file": "eleven/mp3/tiger_44f47703538315f9.mp3"
+   },
+   {
+    "id": "t14",
+    "text": "[nervous] Hello, Bruno. [confidently] I got here first today.",
+    "file": "eleven/mp3/tiger_4381dc601b008e3c.mp3"
+   },
+   {
+    "id": "t15",
+    "text": "[excited] Whisker! I got it! [warmly] Half for me... and half for you.",
+    "file": "eleven/mp3/tiger_ef9c08241c7f1ddf.mp3"
+   },
+   {
+    "id": "t16",
+    "text": "[happy] And look! My puddle's all clear.",
+    "file": "eleven/mp3/tiger_749262f397e1b18f.mp3"
+   }
+  ],
+  "prompt": "[upset] Whisker! Whisker! Bruno took my fish!\n\n[angry] I'm going to get it back. Right now! And I'm NOT scared of him!\n\n[breathless] Whisker, wake up! The auntie threw a fish down for me. For ME! And Bruno just... took it!\n\n[angry] I'm not shaking! I'm ANGRY!\n\n[upset] I'm going to scratch his ears! I'm going to... [softly] he's really big, isn't he?\n\n[sighs] Okay. One minute. [annoyed] Why is this puddle so yucky? I can't even see my face!\n\n[frustrated] Go away, mud! Go! Away!\n\n[sad] It's not working. [voice breaking] Nothing is working today.\n\n[softly] I was saving half of it... for you.\n\n[sad] You always share with me. I wanted to share with you. Just once. [voice breaking] And now I've got nothing to give.\n\n[surprised] Your ear? Did it hurt?\n\n[in awe] Whisker, look! I can see me! [giggles] And I can see you!\n\n[thoughtful] My tummy isn't hot any more. I'm still a bit sad. But I'm not all... splashy.\n\n[curious] Do you get splashy inside, sometimes? [softly] What does it feel like, for you?\n\n[thoughtful] Hmm. The auntie always throws the fish when the lamps come on. [excited] So tomorrow, I could get there first!\n\n[nervous] Hello, Bruno. [confidently] I got here first today.\n\n[excited] Whisker! I got it! [warmly] Half for me... and half for you.\n\n[happy] And look! My puddle's all clear."
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[softly] Oh no. Come here, little one. You're shaking.",
+    "file": "eleven/mp3/whisker_1c8e6bb9bda8d687.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[gently] I know. I'd be angry too.",
+    "file": "eleven/mp3/whisker_5e4ebfcbcb243ec8.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[chuckles] He is quite big, yes. [warmly] Before you go, will you sit with me for a minute? You don't have to say anything.",
+    "file": "eleven/mp3/whisker_91425f680fdd6e5e.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[softly] Hey. What hurts the most, Tiger? Is it really the fish?",
+    "file": "eleven/mp3/whisker_a7f21836b8dbc730.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[surprised] For me?",
+    "file": "eleven/mp3/whisker_06e6dfd3d8c29539.mp3"
+   },
+   {
+    "id": "w6",
+    "text": "[warmly] Oh, Tiger. You came running to me when you were hurting. That's not nothing. That means everything to me.",
+    "file": "eleven/mp3/whisker_ec6ffbb2d751fc78.mp3"
+   },
+   {
+    "id": "w7",
+    "text": "[softly] Can I tell you something? When I was small, a big cat took my dinner too. I was so angry, I ran straight at him. [chuckles] And that's how I got this ear.",
+    "file": "eleven/mp3/whisker_2130c2ea8aa8ab02.mp3"
+   },
+   {
+    "id": "w8",
+    "text": "[gently] It did. But afterwards, I sat all alone. And that hurt more. [warmly] So I'm sitting here, with you.",
+    "file": "eleven/mp3/whisker_731c2043a672f48c.mp3"
+   },
+   {
+    "id": "w9",
+    "text": "[warmly] There you are. I missed you.",
+    "file": "eleven/mp3/whisker_2644646baf2222b0.mp3"
+   },
+   {
+    "id": "w10",
+    "text": "[warmly] It happens to me too, you know. Even now that I'm all grown up.",
+    "file": "eleven/mp3/whisker_8af2a6b9a1f1f23e.mp3"
+   },
+   {
+    "id": "w11",
+    "text": "[proudly] Now, that is a clever idea. And you thought of it all by yourself.",
+    "file": "eleven/mp3/whisker_14270752bcd700ab.mp3"
+   },
+   {
+    "id": "w12",
+    "text": "[touched] This is the best fish I've ever had. [chuckles] And I haven't even tasted it yet.",
+    "file": "eleven/mp3/whisker_bd9c83c9bd941bae.mp3"
+   },
+   {
+    "id": "w13",
+    "text": "[warmly] And if you ever feel splashy inside, little one, come and sit with us. We'll wait with you.",
+    "file": "eleven/mp3/whisker_a5208135f67e1717.mp3"
+   }
+  ],
+  "prompt": "[softly] Oh no. Come here, little one. You're shaking.\n\n[gently] I know. I'd be angry too.\n\n[chuckles] He is quite big, yes. [warmly] Before you go, will you sit with me for a minute? You don't have to say anything.\n\n[softly] Hey. What hurts the most, Tiger? Is it really the fish?\n\n[surprised] For me?\n\n[warmly] Oh, Tiger. You came running to me when you were hurting. That's not nothing. That means everything to me.\n\n[softly] Can I tell you something? When I was small, a big cat took my dinner too. I was so angry, I ran straight at him. [chuckles] And that's how I got this ear.\n\n[gently] It did. But afterwards, I sat all alone. And that hurt more. [warmly] So I'm sitting here, with you.\n\n[warmly] There you are. I missed you.\n\n[warmly] It happens to me too, you know. Even now that I'm all grown up.\n\n[proudly] Now, that is a clever idea. And you thought of it all by yourself.\n\n[touched] This is the best fish I've ever had. [chuckles] And I haven't even tasted it yet.\n\n[warmly] And if you ever feel splashy inside, little one, come and sit with us. We'll wait with you."
+ },
+ {
+  "role": "bruno",
+  "voice_id": "HL5gV63zyFQqj0CXhajI",
+  "lines": [
+   {
+    "id": "b1",
+    "text": "[grumbling] Oi. That's my spot.",
+    "file": "eleven/mp3/bruno_4461c941f1000c7d.mp3"
+   },
+   {
+    "id": "b2",
+    "text": "[grunts] Hmph. [reluctantly] So you did, kid. So you did.",
+    "file": "eleven/mp3/bruno_d91b80243141b30f.mp3"
+   }
+  ],
+  "prompt": "[grumbling] Oi. That's my spot.\n\n[grunts] Hmph. [reluctantly] So you did, kid. So you did."
+ }
+]

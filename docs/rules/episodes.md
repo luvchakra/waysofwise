@@ -67,6 +67,12 @@ unless Kunal asks for that episode.
   (Kunal, 2026-12-19: "ensure kabir doesn't block the pc screen when he is standing"). Record the screen as a key prop.
 - **Characters stay inside the safe zone and never cover the prop being talked about** (`key_content`;
   `production/tools/scene_check.py` runs before every render and in CI; must be 0 problems). (2026-12-19)
+- **No jump between two shots** (Kunal, 2026-12-22, Whisker ep01 at 1:06: "the scene seems to be abruptly cut ... few
+  scenes seem to have been skipped"). When a character is lying or far away in one shot, never show them sitting somewhere
+  else in the next: draw the getting up and the walk. Whisker: `production/tools/jump_check.py` must list 0 jumps.
+- **The voice says exactly what the caption says** (same day, at 1:14: "what Tiger said didn't match the caption"). After
+  cutting ElevenLabs takes into lines, listen to every line. Whisker: the "Whisker voice check" workflow does it with a
+  speech recogniser (`production/tools/voice_check.py`); look at each CHECK line before rendering.
 - **Big on-screen lists**: when a list is spoken, it builds up on a board (`EP.board(...)`), captions move clear of it.
 - Burned-in text check: `python3 production/safe_zones.py <file.mp4>` exits 1 if text falls in a blocked zone.
 

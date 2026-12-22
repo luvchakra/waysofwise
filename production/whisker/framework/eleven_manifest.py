@@ -9,6 +9,7 @@ sys.path.insert(0, ROOT)
 from whisker import eleven as E, engine
 
 eid = sys.argv[1]
+ALL = '--all' in sys.argv   # list every line, also those already made (to re-cut or listen to them again)
 spec = importlib.util.spec_from_file_location('story', glob.glob(f'{ROOT}/stories/{eid}_*.py')[0])
 mod = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)
@@ -17,13 +18,14 @@ for i in mod.EP.order:
     l = mod.EP.L[i]
     role = engine.CAST[l['spk']]['voice']
     f, say, vid = E.line_file(l['say'], role)
-    if not os.path.exists(f):
+    if ALL or not os.path.exists(f):
         t = takes.setdefault(role, dict(role=role, voice_id=vid, lines=[]))
         t['lines'].append(dict(id=i, text=say, file=os.path.relpath(f, ROOT)))
 for t in takes.values():
     t['prompt'] = '\n\n'.join(x['text'] for x in t['lines'])
 out = f'{ROOT}/eleven/takes-{eid}.json'
-json.dump(list(takes.values()), open(out, 'w'), indent=1, ensure_ascii=False)
+if takes:   # nothing missing: keep the list as it is, the cuts belong to it
+    json.dump(list(takes.values()), open(out, 'w'), indent=1, ensure_ascii=False)
 for t in takes.values():
     print(f"{t['role']}: {len(t['lines'])} lines, {len(t['prompt'])} characters")
 print(out if takes else 'nothing missing')
