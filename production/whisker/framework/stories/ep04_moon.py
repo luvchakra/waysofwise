@@ -607,3 +607,8 @@ EP.shot('later', lines=['w9', 't13'], pre=0.9, gap=0.4, post=4.2, card='Later', 
 story_end(EP, 't13')
 EP.shot('end', lines=['w10'], pre=0.8, post=3.5, tod='night', music='wise', **NOPUD, cam=move((540, 1330, 1.2), (540, 1130, 1.08)), props_back=[MOON_N, WASH],
         actors=[W_SIT(look=EYES, eye=0.8, smile=0.8), Actor('tiger', 'curl', at=(640, 1786), eye=0.5, head_lift=0.3, look=(0.3, -0.8), smile=0.7)])
+
+# the 2:59 download copy: straight from the hurt to sitting together, the moon and going back
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('never', 'what_if', 'tiger_asks'),
+               hold={'later': 2.0, 'end': 1.8})

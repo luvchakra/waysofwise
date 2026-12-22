@@ -555,3 +555,8 @@ EP.shot('a_fish', lines=['b3', 't10'], pre=0.4, gap=0.5, post=4.2, **NOPUD, rays
 story_end(EP, 't10')
 EP.shot('end', lines=['w7'], pre=0.8, post=3.5, puddle_on=False, tod='sunset', rain=False, music='wise', cam=move((540, 1430, 1.25), (540, 1420, 1.35)),
         actors=[Actor('whisker', 'sit', at=(330, 1780), look=EYES, eye=0.8, smile=0.9), Actor('bruno', 'curl', at=(800, 1730), eye=0.0, smile=0.6), Actor('tiger', 'curl', at=(610, 1800), eye=0.0, smile=0.9)])
+
+# the 2:59 download copy: no Kaalu at the window and no talk after; the rescue stays whole
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('all_right', 'laugh', 'tiger_asks', 'two_things'),
+               hold={'a_fish': 2.0, 'end': 1.8})

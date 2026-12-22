@@ -929,7 +929,7 @@ HOP2 = Hopper('tiger', [(0, P_CRATE, 'sit'), (0.27, P_SILL, 'stand', 0.75), (0.5
 EP.shot('chain', lines=['n4'], pre=0.3, post=0.4, **CIN, sun=0.12, cam=follow(HOP2, 1.5, oy=230, win=0.9), actors=[HOP2])
 LED = lambda **k: Hopper('tiger', [(0, P_LEDGE, 'sit')], **k)
 EP.shot('looked_up', lines=['t9'], pre=0.3, post=0.5, **CIN, sun=0.2, music='tension', cam=cuts((0, (330, 610, 1.5), (330, 600, 1.6)), (1.4, (560, -700, 0.7), (760, -1300, 0.62)), (3.0, (330, 640, 2.0), (330, 635, 2.4)), by_hand=True),
-        actors=[LED(look=ease_look((0.5, -1), (0, 0.4), 3, 4), eye=1, brows=-1, smile=-1.5, head_dx=shaky(1.5))])
+        actors=[during(LED(look=ease_look((0.5, -1), (0, 0.4), 3, 4), eye=1, brows=-1, smile=-1.5, head_dx=shaky(1.5)), hide=(1.4, 3.0))])
 EP.shot('proud', lines=['w6', 'w7'], pre=0.2, gap=0.7, post=0.5, **CIN, sun=0.2, cam=close('whisker', W_SPOT, 1.8, 2.2, CS),
         actors=[whisk(look=(-0.5, -1), eye=0.95, brows=-0.5, smile=0.6)])
 EP.shot('okay', lines=['t10'], pre=0.3, post=0.5, **CIN, sun=0.2, music='calm', cam=close('tiger', P_LEDGE, 1.7, 2.1, CS),
@@ -977,3 +977,8 @@ EP.shot('that_crate', lines=['t14'], pre=0.3, post=4.2, **CIN, crate_glow=lambda
 story_end(EP, 't14')
 EP.shot('end', lines=['w9'], pre=0.8, post=3.5, **CIN, crate_glow=1, music='wise', cam=move((640, 1500, 1.35), (640, 1420, 1.2)),
         actors=[Hopper('mithu', [(0, P_CRATE, 'sit')], look=(0.4, 0), smile=1), Hopper('whisker', [(0, (740, 1800), 'sit')], look=EYES, eye=0.8, smile=0.9)])
+
+# the 2:59 download copy: no morning routine and no wobble on the ledge; the ant and the climb stay
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('today', 'breakfast', 'looked_up', 'proud', 'okay', 'tiger_asks'),
+               hold={'that_crate': 2.5, 'end': 2.0})

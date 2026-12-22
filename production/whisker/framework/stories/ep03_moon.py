@@ -996,8 +996,8 @@ EP.shot('cold1', lines=['co1'], pre=0.5, post=0.2, set=set_house, music='calm', 
 EP.shot('cold2', lines=['co2'], pre=0.1, post=0.2, **DRUM_SET, cam=ct(1.8, 2.1), props=ROTI,
         actors=[D_T(look=lambda tl, d: (0.7, lerp(-0.4, 0.7, smooth((tl - 4.4) / 0.8))), **CROSS, fur_spiky=0.6)])
 EP.shot('cliffhanger', lines=['co3', 'co4'], pre=0.4, gap=0.4, post=0.8, set=set_house, **DAY, sfx=[(2.4, 'tiptoe')],
-        cam=move((520, 1150, 1.05), (490, 1010, 2.1), 2.0, 8.0),
-        inside=[SUL_CUSH(eye=1, look=ease_look((0.3, 0.3), (0, 0), 3, 4))], actors=[WATCH(look=(0.4, -0.9), eye=0.8, **SAD)])
+        cam=cuts((0, (520, 1150, 1.05), (520, 1130, 1.15)), (3.6, (490, 1010, 1.8), (490, 1010, 2.2))),
+        inside=[SUL_CUSH(eye=1, look=ease_look((0.3, 0.3), (0, 0), 3, 4))], actors=[during(WATCH(look=(0.4, -0.9), eye=0.8, **SAD), 0, 3.6)])
 intro_slot(EP)
 EP.shot('title', dur=4.2, set=set_puddles, tint=NIGHT_TINT, music='intro', cam=move((540, 1040, 1.25), (540, 980, 1.05)))
 
@@ -1074,3 +1074,8 @@ EP.shot('said_hello', lines=['t13'], pre=0.4, post=4.2, **ROOF, music='home', fa
 story_end(EP, 't13')
 EP.shot('end', lines=['w10'], pre=0.8, post=3.5, set=set_puddles, tint=NIGHT_TINT, music='wise',
         cam=move((540, 1100, 1.35), (540, 1040, 1.12)), hl=lambda tl, d: (0, 0, 0, 0, 0.3))
+
+# the 2:59 download copy: climb straight after the pinch; Whisker still says the pinch comes to him too
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('not_run', 'fluffy_tail', 'did_not', 'morning'),
+               hold={'said_hello': 2.0, 'end': 1.8})

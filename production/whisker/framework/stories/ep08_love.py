@@ -463,7 +463,7 @@ NESTB = lambda **k: [NESTP, chick(NEST[0] + 4, NEST[1] - 12, 0.5, **k)]
 EP.shot('found', lines=['n1'], pre=0.4, post=0.3, music='morning', fade=True, **NOPUD, wet=1.0, cam=move((470, 1340, 1.7), (460, 1400, 2.4)), props_back=[NEEM, *NESTB(shiver=1, look_up=0.4)], **D1,
         actors=[Actor('tiger', 'walk', at=(900, 1560), to=(570, 1500), move=(0.6, 4.2), then='sit', look=(-0.7, 0.6), brows=-0.4, face=-1)])
 EP.shot('cheep', lines=['n2'], pre=0.3, post=0.3, music='playful', **NOPUD, wet=1.0, sfx=[(0.3, 'chirp')], cam=cuts((0, (NEST[0] + 10, NEST[1] - 45, 4.6), (NEST[0] + 10, NEST[1] - 45, 5.0)), (4.0, (530, 1400, 2.5), (530, 1405, 2.7)), by_hand=True), props_back=NESTB(shiver=0.6, look_up=1, beak=cheeps(0.4, 0.6, 1.3)), **D1,
-        actors=[Actor('tiger', 'sit', at=(570, 1500), look=(-0.8, 0.6), eye=1.1, brows=-0.7, smile=ease(0, 1.1, 4.2, 6), tilt=ease(-0.05, 0.14, 4.5, 6.5))])
+        actors=[during(Actor('tiger', 'sit', at=(570, 1500), look=(-0.8, 0.6), eye=1.1, brows=-0.7, smile=ease(0, 1.1, 4.2, 6), tilt=ease(-0.05, 0.14, 4.5, 6.5)), 4.0)])
 EP.shot('call_you', lines=['t1'], pre=0.2, post=0.4, **NOPUD, wet=1.0, cam=move((510, 1400, 2.7), (505, 1405, 3.0)), props_back=NESTB(shiver=0.3, look_up=1), **D1,
         actors=[Actor('tiger', 'sit', at=(570, 1500), look=(-0.8, 0.6), eye=0.9, brows=-0.5, smile=1, head_dx=ease(0, -10, 1, 3), head_dy=ease(0, 8, 1, 3))])
 CH = lambda **k: chick(HOME[0], HOME[1], 0.72, **{**dict(face=1, shiver=0.2), **k})
@@ -531,3 +531,8 @@ EP.shot('mine_too', lines=['t12'], pre=0.3, post=4.2, **SUNSET, music='home', sf
 story_end(EP, 't12')
 EP.shot('end', lines=['w9'], pre=0.8, post=3.5, **SUNSET, music='wise', cam=move((470, 1330, 1.35), (470, 1325, 1.42)), props_back=[NEEM_B, DRUM2, big(*NOSE2, 0.66, face=1)],
         actors=[T_L(eye=0.0, head_lift=0.1, smile=1), Actor('whisker', 'sit', at=W_BY, look=EYES, eye=0.8, smile=0.9)])
+
+# the 2:59 download copy: no Kaalu scene; the talk about letting go and coming home stays
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('gentle', 'kaalu', 'my_family', 'tiger_asks', 'right_here'),
+               hold={'mine_too': 2.5, 'end': 2.0})

@@ -422,3 +422,8 @@ EP.shot('have_it', lines=['t12'], pre=0.3, post=4.2, **SPARROW, music='home', ca
 story_end(EP, 't12')
 EP.shot('end', lines=['w10'], pre=0.8, post=3.5, **NOPUD, tod='sunset', rays=0.5, music='wise', cam=move((580, 1440, 1.25), (580, 1430, 1.36)),
         actors=[Actor('whisker', 'sit', at=(400, 1760), look=EYES, eye=0.8, smile=0.9), Actor('tiger', 'curl', at=(640, 1790), eye=0.0, smile=1)])
+
+# the 2:59 download copy: the stuck paw, the blue wool, letting go, the sunny day and the sparrow stay
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('smell', 'not_laughing', 'for_ever', 'love_jar', 'lose_fish', 'right_here', 'tiger_asks', 'hard_too'),
+               hold={'have_it': 2.5, 'end': 2.0})

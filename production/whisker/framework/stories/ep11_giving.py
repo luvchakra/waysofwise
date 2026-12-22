@@ -363,7 +363,7 @@ EP.shot('for_ever', lines=['b3'], pre=0.2, post=0.6, **NOPUD, cam=close('bruno',
 # ---- a bit of a sad thing
 EP.shot('goes_home', lines=['n4'], pre=0.8, post=0.3, card='That evening', fade=True, **EVE, rays=0.45, cam=move((540, 1600, 1.5), (530, 1630, 1.75)), actors=[W_S(look=TO_R, eye=0.8, smile=0.6), Actor('tiger', 'walk', at=(1060, 1780), to=T_AT, move=(0.4, 3.6), then='sit', face=-1, look=(-0.6, 0.5), head_down=0.2, brows=-0.7, smile=-0.6)])
 EP.shot('sad_thing', lines=['t4', 'w1'], pre=0.2, gap=0.3, post=0.2, **EVE, rays=0.4, cam=two(), actors=[W_S(look=TO_R, eye=0.9, brows=-0.4, smile=0.7, head_dx=ease(0, 12, 3, 5)), T_S(look=(-0.7, 0.2), brows=-0.8, smile=-0.6)])
-EP.shot('or_me', lines=['t5'], pre=0.3, post=0.6, music='sad', **EVE, cam=ct(1.9, 2.5), props_front=[tear('tiger', T_AT, a=ease(0, 1, 7.5, 8.5))], actors=[W_S(look=TO_R), T_S(look=ease_look((-0.7, 0.1), (0, 0.7), 4.5, 5.5), eye=0.9, head_dy=ease(0, 8, 5, 7), **SAD)])
+EP.shot('or_me', lines=['t5'], pre=0.3, post=0.6, music='sad', **EVE, cam=ct(1.9, 2.5), props_front=[tear('tiger', T_AT, a=ease(0, 1, 7.5, 8.5))], actors=[T_S(look=ease_look((-0.7, 0.1), (0, 0.7), 4.5, 5.5), eye=0.9, head_dy=ease(0, 8, 5, 7), **SAD)])
 EP.shot('so_sorry', lines=['w2'], pre=0.3, post=0.5, **EVE, cam=cw(1.9, 2.3), actors=[W_S(look=TO_R, eye=0.85, brows=-0.9, smile=ease(-0.6, 0.5, 7, 9), tilt=0.08, paw_raise=lambda tl, d: 0.5 * smooth((tl - 3) / 0.6) * (1 - smooth((tl - 5) / 0.6)))])
 EP.shot('not_cross', lines=['t6', 'w3'], pre=0.2, gap=0.3, post=0.4, music='calm', **EVE, rays=0.45, cam=two(1.85, 2.05), actors=[W_S(look=TO_R, eye=0.8, smile=1), T_S(look=TO_L, eye=1, brows=-0.7, smile=ease(-0.7, 0.4, 3, 5))])
 
@@ -398,3 +398,8 @@ EP.shot('his_face', lines=['t11'], pre=0.3, post=4.2, music='home', **MORNB, cam
         actors=[Actor('tiger', 'sit', at=HIDE, look=ease_look(EYES, (-0.8, 0.3), 2.0, 2.8), eye=1.05, smile=1.4, tilt=giggle(0.06)), during(Actor('bruno', 'sit', at=STEP, look=(0.6, 0.8), eye=0.8, brows=-0.5, smile=1.3), 5)])
 story_end(EP, 't11')
 EP.shot('end', lines=['w7'], pre=0.8, post=3.5, **EVE, rays=0.8, glow=0.6, music='wise', cam=move((520, 1450, 1.3), (520, 1440, 1.4)), props_back=[PILEP(glow=0.8)], actors=[W_S(look=EYES, eye=0.8, smile=1), Actor('tiger', 'curl', at=(690, 1810), eye=0.0, smile=0.9)])
+
+# the 2:59 download copy: Bruno, the hidden corner and the purr stay
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('find', 'sad_thing', 'every_one', 'tiger_asks', 'quietly'),
+               hold={'his_face': 2.0, 'end': 1.8})

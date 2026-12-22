@@ -41,11 +41,11 @@ def cuts(*parts, by_hand=False):
     return c
 
 
-def during(actor, t0=0, t1=1e9):
-    """The actor is only drawn between t0 and t1 seconds of the shot: takes a neighbour out of the picture while a cut
+def during(actor, t0=0, t1=1e9, hide=(0, 0)):
+    """The actor is only drawn between t0 and t1 seconds of the shot, and not during hide=(from, to): takes a neighbour out of the picture while a cut
     (see cuts) shows someone else's face."""
     draw = actor.draw
-    actor.draw = lambda ctx, tl, *a: draw(ctx, tl, *a) if t0 <= tl < t1 else None
+    actor.draw = lambda ctx, tl, *a: draw(ctx, tl, *a) if t0 <= tl < t1 and not hide[0] <= tl < hide[1] else None
     return actor
 
 

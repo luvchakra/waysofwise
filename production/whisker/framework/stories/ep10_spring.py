@@ -618,3 +618,8 @@ EP.shot('did_it', lines=['mi3'], pre=2.0, post=4.2, card='And one day...', fade=
 story_end(EP, 'mi3')
 EP.shot('end', lines=['w9'], pre=0.8, post=3.5, **EVE, music='wise', cam=move((540, 1240, 1.6), (540, 1225, 1.72)), props_back=[tree(1.0)],
         actors=[Actor('whisker', 'sit', at=WP, look=EYES, eye=0.8, smile=0.9), Actor('tiger', 'curl', at=(545, 1466), scale=BIG(1452), eye=0.0, smile=0.8)])
+
+# the 2:59 download copy: fewer waiting days; the pulled shoot and the heart talk stay
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('mangoes', 'stopped', 'under', 'droop', 'tiger_asks'),
+               hold={'did_it': 2.5, 'end': 2.0})

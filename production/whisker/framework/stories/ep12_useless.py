@@ -731,3 +731,8 @@ story_end(EP, 't10')
 EP.shot('end', lines=['w7'], pre=0.8, post=3.5, **NOPUD, tod='sunset', rays=0.4, music='wise', cam=move((540, 1230, 1.25), (540, 1225, 1.33)),
         props_back=[('drum_side', D2[0], D2[1], 1.0, dict(part='back', glow=1.0)), ('cast', 0, 0, 1, dict(items=[dict(mk=Actor('mithu', 'curl', at=(520, 1716), scale=0.62, smile=1), clip=True)], clip=MC, **TLD))], props_front=[SIDE_F],
         actors=[Actor('tiger', 'curl', at=(T_TOP[0] - 10, T_TOP[1]), scale=0.8, smile=1, eye=0.0), W_T(look=EYES, eye=0.8, smile=1)])
+
+# the 2:59 download copy: no list of jobs; the sore place, the drum and the long night stay
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('good', 'kaalu', 'megh', 'bruno', 'mithu', 'frightened_too', 'tiger_asks', 'carry_it'),
+               hold={'best_drum': 2.0, 'end': 1.8})
