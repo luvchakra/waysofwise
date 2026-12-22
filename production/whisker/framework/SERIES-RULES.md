@@ -55,12 +55,13 @@ Episodes opt in with `Episode(..., rules=True)` (first: ep37, season 4 episode 1
 - Kokoro voices run in CLEAR mode for rules episodes (whisker/voices.py): near natural speed (never under 0.9x), no
   compressor/limiter, soxr resampling. Kunal 2026-12-19: "narrator voice is not clear. clean it properly".
 
-## Story end and the Message toggle (Kunal, 2026-12-19)
+## Story end (Kunal, 2026-12-19; Message toggle removed 2026-12-22)
+- The website plays the whole video, closing card included. The player no longer stops at `storyEnd`, so nothing needs to
+  go into `episodes.json` for it. The musical hold below stays: it gives the story its smooth ending.
 - `EP.story_end_after = '<line id>'` marks the last story line. The render writes `out/<id>/timing.json` with
-  `storyEnd` (end of that line + 0.6 s, before the next line), committed as `review/<id>.json`. Put that number into
-  the episode list as `"storyEnd"`: the player's Message toggle (off by default) stops the video there.
+  `storyEnd` (end of that line + 0.6 s, before the next line), committed as `review/<id>.json`.
 - `storyEnd` is the end of the shot holding that line. Give that shot ~4 s of `post` (no speech) so the music swells on
-  the character and the player's 2.5 s fade lands on music, not on a cut-off word (the Reel copy keeps a short hold).
+  the character before the closing card (the Reel copy keeps a short hold).
 
 ## Story-only ending for every Whisker episode (Kunal 2026-12-19: "this needs to be done for all episodes")
 - Every episode (rules or not) ends its story where the 'end' shot (moral card + wise line) begins, unless it sets
