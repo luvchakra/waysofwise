@@ -9,7 +9,7 @@ from eng.sets import PROPS
 
 EP = Episode(
     id='eng07', title='A Umbrella? An Umbrella!', subtitle='The Ways of English · Episode 7',
-    nugget="Listen, don't look: a vowel sound gets an \"an\".",
+    nugget="Ask your ears, not your eyes. An umbrella!",
     nugget_sub="A goat, a ticket, a uniform. An engine, an umbrella, an hour. \"The\" is for the one we already know.",
     source='', tod='morning', rain=False, seed=49,
     # From the script's end card (NCERT checks in its notes): Mridang 2 "My Bicycle", "Come Back Soon" (a and an words);

@@ -10,7 +10,7 @@ hindi.WORDS.update({'paisa': 'पैसा', 'aa': 'आ', 'raha': 'रहा', '
 
 EP = Episode(
     id='wos05', title='The Itchy Palm Lottery', subtitle='The Ways of Superstitions · Episode 5',
-    nugget="Your skin is talking about weather, not wealth.",
+    nugget="Scratch, scratch! It's dry skin, not a jackpot.",
     nugget_sub="Kaalu's Rule #5. An itch is a nerve signal, not a bank statement.",
     source='', tod='morning', rain=False, seed=15,
     quotes=[("Dry winter air pulls water out of the skin's outer layer, and dry skin itches.",

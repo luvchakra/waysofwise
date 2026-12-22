@@ -45,7 +45,7 @@ for _k, _c in (('lallan', '#c9e6a0'), ('aunty', '#ffd0a0'), ('munna', '#a0d0ff')
 # ---------------------------------------------------------------- episode
 EP = Episode(
     id='wos19', title='The Lucky Sofa Cushion', subtitle='The Ways of Superstitions · Episode 19',
-    nugget='Streaks happen by chance.',
+    nugget="Can a cushion hit a six? Let's find out!",
     nugget_sub="Kaalu's Rule #19. Check with bigger numbers.",
     source='', tod='night', rain=False, seed=19,
     quotes=[("In a run of 100 fair coin flips, a streak of at least five heads or tails in a row turns up about "

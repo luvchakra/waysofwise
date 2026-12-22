@@ -6,7 +6,7 @@ from sci.kit import *
 
 EP = Episode(
     id='sci03', title='Dabba and the Magnet', subtitle='The Ways of Science · Episode 3',
-    nugget='Magnets pull iron, not everything shiny.',
+    nugget="Click! Shiny isn't enough for a magnet.",
     nugget_sub='Every magnet has a north pole and a south pole. Hung freely, it points north and south.',
     source='', tod='morning', rain=False, seed=13, title_hold=2.4)   # shorter: the series intro now comes first
 bind(EP)

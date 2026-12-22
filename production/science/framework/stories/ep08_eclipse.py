@@ -9,7 +9,7 @@ hindi.WORDS.update({'rahu': 'राहु', 'ketu': 'केतु', 'aryabhata':
 
 EP = Episode(
     id='wos08', title='The Great Eclipse Lockdown', subtitle='The Ways of Superstitions · Episode 8',
-    nugget="Fear the real risk, not the imaginary one.",
+    nugget="Special glasses on your eyes. Pickles are fine!",
     nugget_sub="Kaalu's Rule #8. Protect your eyes. Your lunch is fine.",
     source='', tod='morning', rain=False, seed=18,
     quotes=[("Eclipses are shadows: the Moon covers the Sun, and the Earth's shadow covers the Moon.", "Aryabhata, Aryabhatiya, 499 CE"),

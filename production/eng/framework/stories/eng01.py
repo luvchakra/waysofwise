@@ -5,7 +5,7 @@ from eng.engine import *
 
 EP = Episode(
     id='eng01', title='All Aboard the Sentence Express', subtitle='The Ways of English · Episode 1',
-    nugget="A sentence is a train of words: engine in front, guard's van at the back.",
+    nugget="Choo choo! Capital in front, full stop at the back.",
     nugget_sub="Words in an order that makes sense. A capital letter at the start. A full stop at the end.",
     source='', tod='morning', rain=False, seed=21,
     # Checked 2026-12-14: neither book has a chapter on capital letters and full stops; sentence writing runs

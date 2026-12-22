@@ -5,7 +5,7 @@ from mon.engine import *
 
 EP = Episode(
     id='mon01', title='The Great Kulfi Swap', subtitle='The Ways of Money · Episode 1',
-    nugget="Money is money because everybody agrees to take it.",
+    nugget="One toy car for one kulfi? Hmm, no deal!",
     nugget_sub="Swapping only works when both people want each other's things. Money is the giant yes that everybody accepts.",
     source='', tod='morning', rain=False, seed=31,
     quotes=[("NFO Grades 1-2 handbook", "What is Money?"),

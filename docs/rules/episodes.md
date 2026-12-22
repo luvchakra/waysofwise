@@ -15,6 +15,12 @@ unless Kunal asks for that episode.
   (no speech) before the closing card (2026-12-19: "it's ending abruptly ... give it a nice and smooth end with music
   supporting it").
 - One small lesson per episode, told through the story. Calm little cartoons for ages 2 to 16.
+- **Titles and on-site text are fun, never serious or preachy, in every series** (Kunal, 2026-12-22: "everything is child
+  friendly, which makes them curious. It should be fun and not very serious"). Title: a question, a funny moment or a small
+  mystery, about 7 words at most. The line under it (`nugget`): a playful whisper that hints at the lesson. School facts go
+  in `nugget_sub`, not in the line. Safety lines (strangers, PINs, lightning) stay clear about what to do. Taglines talk to
+  the child. Write a few options and pick the one a small child would tap. Picks so far: `docs/fun-titles.md` and
+  `production/whisker/docs/titles.md`. The story file and the series JSON must carry the same title and nugget.
 
 ## 2. Narration and feeling
 - **Storybook narrator**: warm, like a grandparent telling a story; asks the child questions; the last narrator line

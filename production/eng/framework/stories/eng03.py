@@ -9,7 +9,7 @@ from eng import shabd, scisets
 
 EP = Episode(
     id='eng03', title="The Train That Wouldn't Go", subtitle='The Ways of English · Episode 3',
-    nugget="A sentence without a verb is a train without steam. It just sits there.",
+    nugget="No verb, no vroom! Run, jump, wave, GO!",
     nugget_sub="Verbs are doing words: run, eat, wave, whistle. Is, am and are are verbs too: they tell us what something is, or how it is.",
     source='', tod='morning', rain=False, seed=21,
     quotes=[("Class 2 English · Mridang", "Action words (\"It is Fun\")"),

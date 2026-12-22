@@ -6,7 +6,7 @@ from num.intro import series_intro
 
 EP = Episode(
     id='num01', title='Shunya Is Not Nothing', subtitle='The Ways of Numbers · Episode 1',
-    nugget="A zero in the right place can turn one into a hundred.",
+    nugget="I look like nothing. Put me after a one and see!",
     nugget_sub="Ten digits, 0 to 9. What a digit is worth depends on its house: ones, tens or hundreds.",
     source='', tod='morning', rain=False, seed=21,
     quotes=[("Class 3 Maths · Maths Mela", "Chapter 6: House of Hundreds - I"),

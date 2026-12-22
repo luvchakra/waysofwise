@@ -551,7 +551,7 @@ def both(*fs):
 # ------------------------------------------------------------------ the episode
 EP = Episode(
     id='wos26', title='Fish, Milk & Mean Words', subtitle='The Ways of Superstitions · Episode 26',
-    nugget="A myth that blames people hurts real people.",
+    nugget="Hands can be two colours. Friends are friends.",
     nugget_sub="Kaalu's Rule #26. Vitiligo isn't catching, and no food causes it.",
     source='', tod='night', rain=False, seed=26,
     quotes=[("Vitiligo is an autoimmune condition: the immune system attacks melanocytes, the skin's pigment cells.",

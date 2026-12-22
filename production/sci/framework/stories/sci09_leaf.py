@@ -6,7 +6,7 @@ from sci.kit import *
 
 EP = Episode(
     id='sci09', title='What Can a Leaf Tell You?', subtitle='The Ways of Science · Episode 9',
-    nugget='Look at the leaf, and you can guess the root.',
+    nugget="Peek at the leaf, and guess what's underground!",
     nugget_sub='Herbs, shrubs and trees. Net-like veins go with a taproot; parallel veins go with fibrous roots.',
     source='', tod='morning', rain=False, seed=19, title_hold=2.4)   # shorter: the series intro now comes first
 bind(EP)

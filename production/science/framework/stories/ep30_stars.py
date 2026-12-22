@@ -573,8 +573,8 @@ scisets.BOARDS.update(gstall=board_stall, gscore=board_score, forer=board_forer,
 
 # ================================================================ episode
 EP = Episode(
-    id='wos30', title='Your Stars Today', subtitle='The Ways of Superstitions · Episode 30',
-    nugget="If it fits everyone, it tells you nothing.",
+    id='wos30', title="Who Wrote Pappu's Future?", subtitle='The Ways of Superstitions · Episode 30',
+    nugget="Psst... everybody got the very same one!",
     nugget_sub="Kaalu's Rule #30. A reading that would suit anybody isn't really about you.",
     source='', tod='morning', rain=False, seed=30,
     quotes=[("Students rated an identical 'personal' description 4.3 out of 5 for accuracy. Vague, flattering statements feel personal: the Barnum (Forer) effect.",

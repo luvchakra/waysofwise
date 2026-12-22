@@ -610,7 +610,7 @@ def kaalu_milk_look(t0):
 # ------------------------------------------------------------------ the episode
 EP = Episode(
     id='wos22', title='Milk for the Snake', subtitle='The Ways of Superstitions · Episode 22',
-    nugget='Real kindness asks what the other one needs.',
+    nugget="Milk? No, thank you! Hisss... just let me go home.",
     nugget_sub="Kaalu's Rule #22. Snakes need freedom, not milk.",
     source='', tod='morning', rain=False, seed=22,
     quotes=[("Snakes are carnivores: they eat rats, frogs and eggs, and can't digest milk well.", "Herpetology basics; Wildlife SOS"),

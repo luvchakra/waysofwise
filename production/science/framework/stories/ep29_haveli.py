@@ -680,7 +680,7 @@ def lab_book(t0):
 # ------------------------------------------------------------------ the episode
 EP = Episode(
     id='wos29', title='The Haunted Haveli', subtitle='The Ways of Superstitions · Episode 29',
-    nugget='Strange experiences are real. Strange explanations need proof.',
+    nugget="Creak... who's there? Bring a torch and see!",
     nugget_sub="Kaalu's Rule #29. Never sleep with a coal angithi in a closed room.",
     source='', tod='night', rain=False, seed=29,
     quotes=[("About 1 in 12 people have sleep paralysis at least once; it is harmless, though frightening.",

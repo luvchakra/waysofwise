@@ -5,21 +5,21 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const SERIES = {
     whisker: {name: 'The Ways of Whisker', short: 'Whisker', file: 'episodes.json', page: '/whisker', on: true, per: 12,
-      line: 'A calm alley cat who lives by the Tao, and Tiger, the young cat who learns from him.'},
+      line: "Psst! Meet Whisker, a sleepy, clever alley cat, and Tiger, the little cat with a hundred questions. What will they get up to today?"},
     vedas: {name: 'The Way of Vedas', short: 'Vedas', file: 'vedas.json', page: '/vedas', on: !!C.VEDAS_ON_SITE,
-      line: 'Baba and Baby, a Bengali father and daughter, find the Rig Veda in everyday life.'},
+      line: "Baby asks the BIG questions. Baba knows the really, really old stories. Hop up to the rooftop and listen!"},
     science: {name: 'The Ways of Superstitions', short: 'Superstitions', file: 'science.json', page: '/superstitions', slug: 'superstitions', on: !!C.SCIENCE_ON_SITE,
-      line: 'Kaalu, a black cat with lab glasses, and Tara test superstitions with simple science.'},
+      line: "A black cat in lab glasses! Kaalu and Tara poke, count and test every spooky story, and ask: how do we know?"},
     eng: {name: 'The Ways of English', short: 'English', file: 'eng.json', page: '/english', on: !!C.ENG_ON_SITE,
-      line: 'Rumi, Bittu and Myna Ma\'am fix the words at Shabdpur Junction, a little hill railway station. School English, as stories.'},
+      line: "A hungry goat keeps eating the words at Shabdpur station! Help Rumi, Bittu and Myna Ma'am put them back."},
     sci: {name: 'The Ways of Science', short: 'Science', file: 'sci.json', page: '/science', on: !!C.SCI_ON_SITE,
-      line: 'Mili, Gappu, Chipku the gecko and Dabba the robot ask Kyun? and test it. Science from your school books, as stories.'},
+      line: "Kyun? Kyun? Kyun? Mili, Gappu, a talking gecko and a cardboard robot try things out to see what happens!"},
     comp: {name: 'The Ways of Computers', short: 'Computers', file: 'comp.json', page: '/computers', on: !!C.COMP_ON_SITE,
-      line: 'Kabir and Chutki, Mausa-ji the mouse and Pixel from the screen open up the computer. Computers from your school books, as stories.'},
+      line: "Whoosh! Kabir and Chutki tumble inside a computer, into a blocky world of robots, buttons and one busy mouse."},
     num: {name: 'The Ways of Numbers', short: 'Numbers', file: 'num.json', page: '/numbers', on: !!C.NUM_ON_SITE,
-      line: "Noor, Babloo, Gilli the squirrel and Shunya the talking zero work it out at Dadi's shop. Maths from your school books, as stories."},
+      line: "A talking zero, a cheeky squirrel and a shop full of laddoos. Can you count faster than Babloo?"},
     mon: {name: 'The Ways of Money', short: 'Money', file: 'mon.json', page: '/money', on: !!C.MON_ON_SITE,
-      line: "Chavanni, a retired 25-paise coin in Nani's gullak, helps Ira and Monty understand money: where it comes from, how to spend, save and grow it."}
+      line: "Chavanni is a very old coin with a lot of stories! Join Ira and Monty and find out where money comes from and where it runs off to."}
   };
   /* the one round picture of each series, its leads together (production/home-cards/make_cards.py) */
   for (const k in SERIES) SERIES[k].face = 'img/home' + SERIES[k].page + '.webp';

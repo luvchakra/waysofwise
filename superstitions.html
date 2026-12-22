@@ -20,7 +20,7 @@
 <script src="gate.js?v=20261215a" data-guard></script>
 <script src="auth.js?v=20261215a"></script>
 <script src="progress.js?v=20261215a"></script>
-<script src="browse.js?v=20261222a"></script>
+<script src="browse.js?v=20261222c"></script>
 <style>
 /* Series page: a channel-style header, sticky season chips, then each season as a grid of episode cards */
 .hero{position:relative;overflow:hidden;padding:22px var(--pad) 16px}
@@ -74,7 +74,7 @@ body[data-s=whisker]{--c:#f7882f}body[data-s=vedas]{--c:#8e7dff}body[data-s=scie
 <header class="appbar"><a class="back" href="/" aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a class="brand" href="#top" aria-label="The Ways of Superstitions, back to the top"><img src="/img/logo/mark.svg" alt="" width="30" height="30"><span>The Ways of Superstitions</span></a><nav class="toplinks" aria-label="Site"><a href="/">Home</a><a href="/whisker">Whisker</a><a href="/vedas">Vedas</a><a href="/superstitions" aria-current="page">Superstitions</a><a href="/english">English</a><a href="/science">Science</a><a href="/computers">Computers</a><a href="/numbers">Numbers</a><a href="/money">Money</a><a href="/library">Library</a></nav><a class="icon" href="/account" aria-label="Account"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a></header>
 <main class="page" id="top">
  <section class="hero"><img class="bg" id="bg" alt="" src="img/science/ep01.webp"><div class="in"><span class="av"><img src="img/home/superstitions.webp" alt=""></span><div><h1>The Ways of Superstitions</h1><p class="ct" id="ct">&nbsp;</p></div></div>
-  <p class="line">Kaalu, a black cat with lab glasses, and Tara, who always asks &quot;How do we know?&quot;, test superstitions with simple science.</p><div class="acts"><a class="btn acc" id="play" href="#">&#9654; <span id="playt">Play</span></a></div></section>
+  <p class="line">A black cat in lab glasses! Kaalu and Tara poke, count and test every spooky story, and ask: how do we know?</p><div class="acts"><a class="btn acc" id="play" href="#">&#9654; <span id="playt">Play</span></a></div></section>
  <nav class="chips stick" id="chips" aria-label="Seasons"></nav>
  <div id="list"><div class="wl" role="status" aria-label="Loading"><img src="/img/logo/mark.svg" alt="" width="60" height="60"></div></div>
 </main>
@@ -84,8 +84,8 @@ body[data-s=whisker]{--c:#f7882f}body[data-s=vedas]{--c:#8e7dff}body[data-s=scie
 const KEY = 'science';
 const SEASONS = [
  {n: 1, theme: 'Superstitions of Gully No. 7', eps: 10},
- {n: 2, theme: 'Omens at Home', eps: 10, plan: ['Seven Years for One Mirror', 'The Left Eye Alert', 'Pair Mat Hilao', 'Dahi-Cheeni Before the Exam', "Who's Remembering Pappu?", "Don't Step Over Me!", 'The Kajal Shield', 'Whistle and the Snakes Will Come', 'The Lucky Sofa Cushion', 'Forwarded Many Times']},
- {n: 3, theme: 'Nature, Night and Sky', eps: 10, plan: ['The Peepal Tree at Midnight', 'Milk for the Snake', 'The Frog Wedding', 'When the Earth Shook', 'Lightning Never Strikes Twice', 'Fish, Milk and Mean Words', 'Crack! Pop! Arthritis?', 'The Miracle Copper Bracelet', 'The Haunted Haveli', 'Your Stars Today']},
+ {n: 2, theme: 'Omens at Home', eps: 10, plan: ['Seven Years for One Mirror', 'The Left Eye Alert', 'Pair Mat Hilao', 'Dahi-Cheeni Before the Exam', "Who's Remembering Pappu?", "Don't Step Over Me!", 'The Kajal Shield', 'Whistle and the Snakes Will Come', 'The Lucky Sofa Cushion', "Will Gravity Switch Off Tonight?"]},
+ {n: 3, theme: 'Nature, Night and Sky', eps: 10, plan: ['The Peepal Tree at Midnight', 'Milk for the Snake', 'The Frog Wedding', "Who's Shaking the Plates?", 'Lightning Never Strikes Twice', 'Fish, Milk and Mean Words', 'Crack! Pop! Arthritis?', 'The Miracle Copper Bracelet', 'The Haunted Haveli', "Who Wrote Pappu's Future?"]},
  {n: 4, theme: 'WhatsApp Forwards on Trial', eps: 10},
  {n: 5, theme: 'Sky, Stars and Stories', eps: 10},
  {n: 6, theme: 'Lucky Numbers and Luck', eps: 10},

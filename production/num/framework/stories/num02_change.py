@@ -7,8 +7,8 @@ from num.quiz import quiz
 from num.intro import series_intro
 
 EP = Episode(
-    id='num02', title='Babloo Minds the Shop', subtitle='The Ways of Numbers · Episode 2',
-    nugget="To find the change, count up from the price to the money you gave.",
+    id='num02', title="Uh-Oh! Babloo Runs the Shop", subtitle='The Ways of Numbers · Episode 2',
+    nugget="Hop, hop, hop up to the note. That's your change!",
     nugget_sub="Add the prices to know what to pay. Count up from the price to the note to know the change.",
     source='', tod='morning', rain=False, seed=22, tts='eleven',
     quotes=[("Class 3 Maths · Maths Mela", "Chapter 12: Give and Take")])

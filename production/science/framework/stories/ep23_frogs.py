@@ -106,7 +106,7 @@ score.Mix.sfx_at = _sfx
 # ---------------------------------------------------------------- episode
 EP = Episode(
     id='wos23', title='The Frog Wedding', subtitle='The Ways of Superstitions · Episode 23',
-    nugget="If it would have happened anyway, you didn't cause it.",
+    nugget="The frogs got married. But who called the clouds?",
     nugget_sub="Kaalu's Rule #23. Check what was coming before you take the credit.",
     source='', tod='morning', rain=False, seed=23,
     quotes=[("The monsoon is driven by the contrast between the hot Indian landmass and the cooler ocean, which draws "

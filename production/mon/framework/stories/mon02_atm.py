@@ -8,7 +8,7 @@ from mon.intro import series_intro
 
 EP = Episode(
     id='mon02', title="Papa's Magic Money Machine", subtitle='The Ways of Money · Episode 2',
-    nugget="Every rupee is somebody's work.",
+    nugget="Beep, beep! Who put the money in there?",
     nugget_sub="Grown-ups earn money by working. The bank keeps it in an account, and the ATM only gives back what is already there.",
     source='', tod='morning', rain=False, seed=32, tts='eleven',
     quotes=[("NFO Grades 1-2 handbook", "Where Does Money Come From?"),

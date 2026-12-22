@@ -8,7 +8,7 @@ from num.intro import series_intro
 
 EP = Episode(
     id='num06', title='The Samosa Is a Triangle', subtitle='The Ways of Numbers · Episode 6',
-    nugget="Count the sides and the corners, and the shape tells you its name.",
+    nugget="Crunchy corners! How many can you count?",
     nugget_sub="A triangle has 3 sides and 3 corners. A square has 4 equal sides. A rectangle has 4 sides, opposite sides equal. A circle has no corners.",
     source='', tod='morning', rain=False, seed=26, tts='eleven',
     quotes=[("Class 3 Maths · Maths Mela", "Chapter 5: Fun with Shapes"),

@@ -445,8 +445,8 @@ scisets.BOARDS.update(source=board_source, photo=board_photo, pull=board_pull, c
 
 # ================================================================ episode
 EP = Episode(
-    id='wos20', title='Forwarded Many Times', subtitle='The Ways of Superstitions · Episode 20',
-    nugget="Before you forward, find the source.",
+    id='wos20', title="Will Gravity Switch Off Tonight?", subtitle='The Ways of Superstitions · Episode 20',
+    nugget="Hold on to your sofa! Or... just check first.",
     nugget_sub="Kaalu's Rule #20. Scary, urgent and from someone you love is exactly when to check.",
     source='', tod='dusk', rain=False, seed=20,
     quotes=[("The Moon's tidal pull on Earth is more than 10,000 times stronger than any planet's, even Venus at its closest.",

@@ -16,7 +16,7 @@ hindi.EDGE.update({'dahi': 'Duh-hee', 'cheeni': 'Chee-nee'})
 
 EP = Episode(
     id='wos14', title='Dahi-Cheeni Before the Exam', subtitle='The Ways of Superstitions · Episode 14',
-    nugget="A ritual can calm you. Only practice can teach you.",
+    nugget="Yum! But can curd do your sums?",
     nugget_sub="Kaalu's Rule #14. Keep the spoon, keep the practice papers.",
     source='', tod='morning', rain=False, seed=24,
     quotes=[("A short ritual before a stressful task lowered anxiety and improved performance in experiments.",

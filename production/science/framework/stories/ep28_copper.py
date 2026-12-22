@@ -58,7 +58,7 @@ score.Mix.sfx_at = _sfx
 
 EP = Episode(
     id='wos28', title='The Miracle Copper Bracelet', subtitle='The Ways of Superstitions · Episode 28',
-    nugget="No comparison group, no conclusion.",
+    nugget="Real one, fake one... can your knees tell?",
     nugget_sub="Kaalu's Rule #28. Test it against a fake that looks the same.",
     source='', tod='morning', rain=False, seed=28,
     quotes=[("In a randomised, placebo-controlled trial, copper bracelets and magnetic wrist straps did no better "

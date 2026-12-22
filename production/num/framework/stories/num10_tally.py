@@ -9,7 +9,7 @@ from num.intro import series_intro
 
 EP = Episode(
     id='num10', title="Gilli's Peanut Problem", subtitle='The Ways of Numbers · Episode 10',
-    nugget="Count it, mark it, then decide. The tally tells the truth.",
+    nugget="One, two, three, four, slash! Who's winning?",
     nugget_sub="Make one mark for each sale. Every fifth mark crosses the four before it, so you can count in fives. The biggest count tells you what sells most.",
     source='', tod='morning', rain=False, seed=30, tts='eleven',
     quotes=[("Class 4 Maths · Maths Mela", "Chapter 14: Data Handling")])

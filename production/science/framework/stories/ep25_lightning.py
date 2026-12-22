@@ -616,7 +616,7 @@ def drips(x, y, w=160):
 # ------------------------------------------------------------------ the episode
 EP = Episode(
     id='wos25', title='Lightning Never Strikes Twice', subtitle='The Ways of Superstitions · Episode 25',
-    nugget='When safety is at stake, follow the tested advice.',
+    nugget="Boom! Not under the tree. Run inside!",
     nugget_sub="Kaalu's Rule #25. When thunder roars, go indoors.",
     source='', tod='dusk', rain=False, seed=25,
     quotes=[("Lightning kills thousands of people in India every year, many of them working in open fields.",

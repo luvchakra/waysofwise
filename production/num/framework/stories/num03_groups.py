@@ -8,7 +8,7 @@ from num.intro import series_intro
 
 EP = Episode(
     id='num03', title='The Laddoo Order', subtitle='The Ways of Numbers · Episode 3',
-    nugget="When every group has the same number, count in jumps.",
+    nugget="Five, ten, fifteen... jump like Gilli!",
     nugget_sub="4 boxes of 5 is 5, 10, 15, 20. Four fives make twenty: 4 × 5 = 20. That is multiplication.",
     source='', tod='morning', rain=False, seed=23, tts='eleven',
     quotes=[("Class 3 Maths · Maths Mela", "Chapter 7: Raksha Bandhan"),

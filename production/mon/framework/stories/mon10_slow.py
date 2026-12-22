@@ -9,8 +9,8 @@ from mon.staging import *
 from mon.intro import series_intro
 
 EP = Episode(
-    id='mon10', title="Dheeru's Slow Fortune", subtitle='The Ways of Money · Episode 10',
-    nugget='Save a little every week, and let it grow.',
+    id='mon10', title="The Snail Who Grew a Fortune", subtitle='The Ways of Money · Episode 10',
+    nugget="Slow, slow, slow... whoa, look how much!",
     nugget_sub='Ten rupees a week becomes five hundred and twenty in a year. Real saving grows slowly, and that is fine.',
     source='', tod='morning', rain=False, seed=40, tts='eleven',
     quotes=[("NFO Grade 5, Unit 4", "Building Blocks: saving over time"),

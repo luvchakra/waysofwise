@@ -389,7 +389,7 @@ def phone_screen(ctx, cx, cy, a, unread=1.0):
 # ------------------------------------------------------------------ the episode
 EP = Episode(
     id='wos07', title='The Crow Who Ordered Samosas', subtitle='The Ways of Superstitions · Episode 7',
-    nugget="With enough chances, coincidences are guaranteed.",
+    nugget="Caw! Did somebody say samosas?",
     nugget_sub="Kaalu's Rule #7. And always check your messages.",
     source='', tod='morning', rain=False, seed=17,
     quotes=[("Crows caught by people wearing a scary mask kept scolding that mask for years. Even crows that were never caught joined in.",

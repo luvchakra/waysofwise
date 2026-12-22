@@ -9,7 +9,7 @@ from eng.art import setc
 
 EP = Episode(
     id='eng10', title='Rhyme Time on Platform One', subtitle='The Ways of English · Episode 10',
-    nugget="Rhyme is the sound, rhythm is the beat, and together they make words sing.",
+    nugget="Clap, clap, tap! Train, rain, do it again!",
     nugget_sub="Rhyming words end with the same sound: train, rain; six, tricks. Rhythm is the beat you can clap.",
     source='', tod='sunset', rain=False, seed=70,
     # From the script's end card and fact checks (secondary sources): Mridang 1 "Picture Time", Mridang 2 "The Crow",

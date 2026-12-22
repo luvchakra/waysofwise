@@ -13,9 +13,7 @@
 
   /* the one message: written the way a parent would actually say it to a friend */
   const siteMsg = () => `We've been enjoying The Ways of the Wise with the kids: short animated stories, each ending with one small lesson worth keeping. Thought you'd like it too. It's free to watch 🌱`;
-  const epMsg = x => `Thought your little ones would enjoy this short story: "${x.title}"` + (!x.nugget ? ' 🌱'
-    : x.show === 'The Ways of Whisker' ? ` 🐾 ${x.nugget}`   // Whisker's line is a playful whisper, not a lesson
-    : `. It ends with a lovely little lesson: "${x.nugget}" 🌱`);
+  const epMsg = x => `Thought your little ones would enjoy this short story: "${x.title}"` + (x.nugget ? ` ${x.nugget}` : '') + ' 🌱';
 
   let X = null, box = null;
   const link = () => { const sw = box.querySelector('.ws-at input'); return X.urlFor ? X.urlFor(sw && sw.checked ? X.at : 0) : (X.url || SITE); };

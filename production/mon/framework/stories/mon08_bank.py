@@ -9,8 +9,8 @@ from mon.staging import *
 from mon.intro import series_intro
 
 EP = Episode(
-    id='mon08', title="Why the Bank Doesn't Keep a Box With Your Name", subtitle='The Ways of Money · Episode 8',
-    nugget='A bank keeps your money safe, and writes down every rupee.',
+    id='mon08', title="Where's My Box of Money?", subtitle='The Ways of Money · Episode 8',
+    nugget="No box with your name? Shhh, peek in the little book!",
     nugget_sub='Putting money in is a deposit, taking it out is a withdrawal. The passbook shows it all, and the bank adds a little interest.',
     source='', tod='morning', rain=False, seed=38, tts='eleven',
     quotes=[("NFO Grade 5, Unit 2", "Understanding Banks"),

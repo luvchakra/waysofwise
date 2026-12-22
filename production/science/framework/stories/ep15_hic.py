@@ -13,7 +13,7 @@ hindi.EDGE.update({'chacha': 'Chah-chah'})
 
 EP = Episode(
     id='wos15', title="Who's Remembering Pappu?", subtitle='The Ways of Superstitions · Episode 15',
-    nugget="If a claim can't be checked, it can't be trusted.",
+    nugget="Hic! Is it a friend, or just a fizzy drink?",
     nugget_sub="Kaalu's Rule #15. A claim that can never be wrong can never be tested.",
     source='', tod='morning', rain=False, seed=25,
     quotes=[("A hiccup is a sudden spasm of the diaphragm, followed at once by the vocal cords snapping shut: that's the 'hic'.",

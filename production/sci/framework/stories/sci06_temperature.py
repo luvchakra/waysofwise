@@ -6,7 +6,7 @@ from sci.kit import *
 
 EP = Episode(
     id='sci06', title='Hot Hand, Cold Hand', subtitle='The Ways of Science · Episode 6',
-    nugget="Your skin can be fooled. A thermometer can't.",
+    nugget="Brrr! Ouch! Can you trust your own hand?",
     nugget_sub='Temperature tells how hot or cold something is. We measure it in degrees Celsius.',
     source='', tod='morning', rain=False, seed=16, title_hold=2.4)   # shorter: the series intro now comes first
 bind(EP)

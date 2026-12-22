@@ -10,7 +10,7 @@ from eng.extras import NOTICE_AT
 
 EP = Episode(
     id='eng04', title='One Goat, Two Goats, Three Sheeps?', subtitle='The Ways of English · Episode 4',
-    nugget="One is singular, many is plural, and a few odd words make their own rules.",
+    nugget="One mouse, two... mouses? Oops!",
     nugget_sub="Most words add s: goats. Words ending in s, sh, ch or x add es: benches. Story becomes stories. Sheep stays sheep.",
     source='', tod='morning', rain=False, seed=28,
     quotes=[("Class 3 English · Santoor", "One and many: adding s and es (\"Talking Toys\")"),
