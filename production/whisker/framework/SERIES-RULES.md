@@ -32,6 +32,11 @@ Episodes opt in with `Episode(..., rules=True)` (first: ep37, season 4 episode 1
    **No jumps between shots** (Kunal, 2026-12-22, on ep 1: "the scene seems to be abruptly cut"). Between two shots of the same
    place every cat keeps its spot and pose, is seen walking in or out, or the next shot starts with `soften(EP, 'shot', ...)`,
    a short dip to black for time passing. In a close-up of one of two cats sitting side by side, keep both in the picture.
+   **Bodies must look right** (Kunal, 2026-12-22, on ep 5's paw in the jar: "the paw looks broken, keep special care of such
+   things as it's for children"). A cat has two front legs, joined at his own shoulders. A paw that does something is drawn by
+   `cat_sit` itself (`paw_raise`, `point`) or by a prop with `foreleg()` plus `hide_leg=` on the cat; never an arm drawn next to
+   him. No limb floats, no prop's edge crosses a face, nobody's ears stick out from behind another head. Before rendering, look
+   at every shot where a cat touches, holds or sits near a prop at full size.
 9. **Captions** at most 2 lines at a time (48-42 px), longer lines paged.
 10. **Length** up to 5:30 (rules.MAX_TOTAL) instead of the 3:00 reel limit.
 11. **Render on GitHub:** push a branch `render/whisker-<anything>`; workflow "Whisker series-rules render" renders the

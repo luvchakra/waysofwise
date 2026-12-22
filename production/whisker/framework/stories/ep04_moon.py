@@ -415,43 +415,6 @@ def hurt_leg(ctx, x, y, s=1.0, t=0.0):
     ctx.restore()
 
 
-def point_paw(ctx, x, y, s=1.0, t=0.0, r=1.0):
-    """Whisker's raised foreleg, pointing up at the sky. (x, y, s) = sitting Whisker's x, y, drawn scale. r 0..1."""
-    if r < 0.02:
-        return
-    P = WHISKER
-    lx = x + 24 * s
-    # hide the resting leg behind a patch of chest fur
-    ctx.rectangle(lx - 17 * s, y - 84 * s, 24 * s, 66 * s)
-    setc(ctx, P['white'])
-    ctx.fill()
-    ctx.rectangle(lx + 7 * s, y - 84 * s, 11 * s, 66 * s)
-    setc(ctx, P['body'])
-    ctx.fill()
-    ang = lerp(math.pi / 2, -1.02, smooth(r)) + math.sin(t * 1.7) * 0.012 * r
-    _rot(ctx, lx + 6 * s, y - 84 * s, s, ang)
-    L = 112
-    ctx.move_to(0, -17)
-    ctx.line_to(L - 10, -13)
-    ctx.curve_to(L + 12, -13, L + 12, 13, L - 10, 13)
-    ctx.line_to(0, 17)
-    ctx.curve_to(-14, 12, -14, -12, 0, -17)
-    ctx.close_path()
-    path = ctx.copy_path()
-    ctx.set_source(lin_grad(0, 0, L, 0, [(0, P['body']), (0.42, P['body']), (0.6, P['white']), (1, P['white'])]))
-    ctx.fill()
-    ctx.append_path(path)
-    setc(ctx, P['line'])
-    ctx.set_line_width(4)
-    ctx.stroke()
-    for k in (-1, 1):
-        ctx.move_to(L - 4, k * 5)
-        ctx.line_to(L + 5, k * 5.5)
-    ctx.set_line_width(2)
-    ctx.stroke()
-    ctx.restore()
-
-
 def peek(ctx, x, y, s=1.0, t=0.0):
     """Screen-space mask: we look through the gap between the tyre (left) and the chair (right)."""
     ctx.save()
@@ -482,7 +445,7 @@ def peek(ctx, x, y, s=1.0, t=0.0):
 
 
 PROPS.update(moon=moon, kite=kite, washing=washing, heap=heap, tyre=tyre, chair=chair, bone=bone, roti=roti,
-             hurt_leg=hurt_leg, point_paw=point_paw, peek=peek)
+             hurt_leg=hurt_leg, peek=peek)
 
 # ================================================================ staging
 MOON_AT = (700, 262)
@@ -502,7 +465,6 @@ WSC = depth_scale(WS[1])
 TS = (650, 1782)                       # Tiger beside him
 W_SIT = lambda **k: Actor('whisker', 'sit', at=WS, **k)
 W_CURL = lambda **k: Actor('whisker', 'curl', at=S['CARD'], **k)
-PAW = lambda r: ('point_paw', WS[0], WS[1], WSC, dict(r=r))
 
 # behind the scrap pile (alley with props=False and our own clutter)
 HID = dict(props=False, rays=0.12)
@@ -553,17 +515,17 @@ EP.shot('just_sit', lines=['w3', 't4'], pre=0.2, gap=0.6, post=0.5, **NOPUD, cam
         actors=[W_SIT(look=TO_R, eye=0.8, brows=-0.5, smile=0.3), T_S(look=ease_look((0, 0.8), (-0.7, 0), 3.5, 4.4), eye=0.8, **SAD)])
 EP.shot('paw_up', lines=['n2'], pre=0.4, post=0.4, music='calm', **NOPUD,
         cam=cuts((0, (490, 1620, 1.8), (490, 1620, 1.85)), (1.9, (500, 560, 1.3), (560, 500, 1.35)), (4.6, (490, 1600, 1.8), (490, 1595, 1.95))),
-        props_back=SKYP + [kite_p(180, 420, 560, 300, 1.0)], props_front=[PAW(ease(0, 1, 6.2, 7.6))],
-        actors=[W_SIT(look=(0.6, -0.4), eye=0.7, smile=0.4), T_S(look=ease_look((-0.2, 0.8), (-0.8, -0.3), 6.8, 7.8), eye=0.9, brows=-0.4)])
-EP.shot('your_paw', lines=['w4', 't5', 'w5'], pre=0.2, gap=0.4, post=0.3, **NOPUD, cam=move((500, 1590, 1.85), (505, 1580, 2.0)), props_front=[PAW(1)],
-        actors=[W_SIT(look=(0.7, 0.0), eye=0.7, smile=0.9), T_S(look=(-0.8, -0.35), tilt=0.14, brows=0.6, smile=-0.8)])
+        props_back=SKYP + [kite_p(180, 420, 560, 300, 1.0)],
+        actors=[W_SIT(point=ease(0, 1, 6.2, 7.6), look=(0.6, -0.4), eye=0.7, smile=0.4), T_S(look=ease_look((-0.2, 0.8), (-0.8, -0.3), 6.8, 7.8), eye=0.9, brows=-0.4)])
+EP.shot('your_paw', lines=['w4', 't5', 'w5'], pre=0.2, gap=0.4, post=0.3, **NOPUD, cam=move((500, 1590, 1.85), (505, 1580, 2.0)),
+        actors=[W_SIT(point=1, look=(0.7, 0.0), eye=0.7, smile=0.9), T_S(look=(-0.8, -0.35), tilt=0.14, brows=0.6, smile=-0.8)])
 EP.shot('follow', lines=['n3'], pre=0.3, post=0.4, **NOPUD, cam=cuts((0, (490, 1595, 1.9), (490, 1595, 1.95)), (1.8, (520, 640, 1.6), (MOON_AT[0] - 30, MOON_AT[1] + 100, 1.9))),
-        props_back=SKYP + [kite_p(330, 380, 450, 330, 0.9)], props_front=[PAW(1)],
-        actors=[W_SIT(look=(0.7, -0.6), eye=0.6, smile=0.5), T_S(look=(0.1, -1.0), head_dy=-8, eye=1.0)])
-EP.shot('the_moon', lines=['t6'], pre=0.3, post=0.6, music='reveal', **NOPUD, sfx=[(0.3, 'sparkle')], cam=close('tiger', TS, 1.9, 2.3), props_front=[PAW(1)],
-        actors=[W_SIT(look=TO_R, smile=0.7), T_S(look=ease_look((0.1, -1.0), (-0.8, -0.1), 2.0, 2.8), eye=1, brows=-0.3, smile=0.8)])
-EP.shot('go_away', lines=['w6'], pre=0.3, post=0.6, music='wise', **NOPUD, cam=close('whisker', WS, 1.9, 2.4), props_front=[PAW(ease(1, 0, 0.1, 1.2))],
-        actors=[W_SIT(look=ease_look((0.7, 0), (-0.3, 0.5), 2.4, 3.4), eye=0.8, brows=ease(0, -0.9, 3, 5), smile=ease(0.6, -0.5, 3, 5)), T_S(look=TO_L, eye=1)])
+        props_back=SKYP + [kite_p(330, 380, 450, 330, 0.9)],
+        actors=[W_SIT(point=1, look=(0.7, -0.6), eye=0.6, smile=0.5), T_S(look=(0.1, -1.0), head_dy=-8, eye=1.0)])
+EP.shot('the_moon', lines=['t6'], pre=0.3, post=0.6, music='reveal', **NOPUD, sfx=[(0.3, 'sparkle')], cam=close('tiger', TS, 1.9, 2.3),
+        actors=[W_SIT(point=1, look=TO_R, smile=0.7), T_S(look=ease_look((0.1, -1.0), (-0.8, -0.1), 2.0, 2.8), eye=1, brows=-0.3, smile=0.8)])
+EP.shot('go_away', lines=['w6'], pre=0.3, post=0.6, music='wise', **NOPUD, cam=close('whisker', WS, 1.9, 2.4),
+        actors=[W_SIT(point=ease(1, 0, 0.1, 1.2), look=ease_look((0.7, 0), (-0.3, 0.5), 2.4, 3.4), eye=0.8, brows=ease(0, -0.9, 3, 5), smile=ease(0.6, -0.5, 3, 5)), T_S(look=TO_L, eye=1)])
 EP.shot('paw_bit', lines=['t7', 'w7'], pre=0.3, gap=0.3, post=0.5, **NOPUD, cam=two(1.85, 2.0),
         actors=[W_SIT(look=TO_R, eye=0.8, smile=0.8), T_S(look=TO_L, eye=1, tilt=ease(0, 0.14, 0.4, 1.6), brows=-0.3)])
 EP.shot('what_if', lines=['t8', 'w8'], pre=0.3, gap=0.4, post=0.6, **NOPUD, cam=two(1.9, 2.1),
@@ -602,8 +564,8 @@ EP.shot('i_heard', lines=['t10', 'm4', 't11'], pre=0.2, gap=0.4, post=0.5, **HID
 EP.shot('tiger_asks', lines=['t12'], pre=0.3, post=2.0, **HID, cam=move((480, 1565, 1.95), (470, 1565, 2.1)), **OUT,
         actors=[megh(look=TO_L, eye=0.8, smile=0.7), bruno(eye=0.6, head_lift=0.4, look=(-0.7, 0)), T_O(look=EYES, eye=1, brows=-0.4, smile=0.4, tilt=ease(0, 0.14, 2, 3.4))])
 EP.shot('later', lines=['w9', 't13'], pre=0.9, gap=0.4, post=4.2, card='Later', fade=True, tod='night', music='home', **NOPUD,
-        cam=move((490, 1620, 1.9), (560, 1330, 1.25), 4.0, 8.0), props_back=[MOON_N, WASH], props_front=[PAW(ease(0, 1, 5.0, 6.2))],
-        actors=[W_SIT(look=ease_look((0.7, 0.1), (0.5, -0.7), 4.6, 5.6), eye=0.8, smile=1), T_S(look=ease_look((-0.8, 0), (0.1, -0.9), 5.6, 6.6), smile=1.2, tilt=giggle(0.05))])
+        cam=move((490, 1620, 1.9), (560, 1330, 1.25), 4.0, 8.0), props_back=[MOON_N, WASH],
+        actors=[W_SIT(point=ease(0, 1, 5.0, 6.2), look=ease_look((0.7, 0.1), (0.5, -0.7), 4.6, 5.6), eye=0.8, smile=1), T_S(look=ease_look((-0.8, 0), (0.1, -0.9), 5.6, 6.6), smile=1.2, tilt=giggle(0.05))])
 story_end(EP, 't13')
 EP.shot('end', lines=['w10'], pre=0.8, post=3.5, tod='night', music='wise', **NOPUD, cam=move((540, 1330, 1.2), (540, 1130, 1.08)), props_back=[MOON_N, WASH],
         actors=[W_SIT(look=EYES, eye=0.8, smile=0.8), Actor('tiger', 'curl', at=(640, 1786), eye=0.5, head_lift=0.3, look=(0.3, -0.8), smile=0.7)])

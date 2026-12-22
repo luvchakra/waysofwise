@@ -354,16 +354,78 @@ def _tail(ctx, P, pts, width, s):
         ctx.set_dash([])
 
 
+def lerp(a, b, k):
+    return a + (b - a) * k
+
+
+def smooth(k):
+    k = min(max(k, 0), 1)
+    return k * k * (3 - 2 * k)
+
+
+def _body_edge(yy):
+    """Half width of the sitting body, `yy` above the ground (cat units): where the outline really is."""
+    a, b, c, e = ((40, 150), (70, 120), (98, 80), (90, 34)) if yy >= 34 else ((90, 34), (86, 8), (76, 0), (58, 0))
+    lo, hi = 0.0, 1.0
+    for _ in range(14):
+        k = (lo + hi) / 2
+        v = (1 - k) ** 3 * a[1] + 3 * (1 - k) ** 2 * k * b[1] + 3 * (1 - k) * k * k * c[1] + k ** 3 * e[1]
+        lo, hi = (k, hi) if v > yy else (lo, k)
+    return (1 - k) ** 3 * a[0] + 3 * (1 - k) ** 2 * k * b[0] + 3 * (1 - k) * k * k * c[0] + k ** 3 * e[0]
+
+
+def foreleg(ctx, P, pts, s, paw=(19, 10), ang=0.0):
+    """One front leg of a sitting cat, from the shoulder through `pts` (world units) to the paw at the last point: same
+    colour, width and outline as the legs cat_sit draws. The shoulder end is left open so the leg grows out of the chest.
+    Use it with cat_sit(hide_leg=side): a cat has two front legs, never three."""
+    lw = 4 * s
+    ctx.save()
+    ctx.set_line_cap(cairo.LINE_CAP_BUTT)
+    ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    (x0, y0), (x1, y1) = pts[0], pts[1]
+    k = 12 * s / max(math.hypot(x1 - x0, y1 - y0), 1e-6)
+    for col, w, start in ((P['line'], 28 * s + lw * 0.8, pts[0]),
+                          (P['body'] if P.get('dark_legs') else P['white'], 28 * s - lw * 0.8, (x0 - (x1 - x0) * k, y0 - (y1 - y0) * k))):
+        ctx.move_to(*start)
+        for q in pts[1:]:
+            ctx.line_to(*q)
+        setc(ctx, col)
+        ctx.set_line_width(w)
+        ctx.stroke()
+    ctx.translate(*pts[-1])
+    ctx.rotate(ang)
+    rx, ry = paw[0] * s, paw[1] * s
+    ellipse(ctx, 0, 0, rx, ry)
+    fill_stroke(ctx, P['light'] if P.get('dark_legs') else P['white'], lw * 0.8, P['line'])
+    for k in (-1, 1):
+        ctx.move_to(k * rx * 0.32, -ry * 0.1)
+        ctx.line_to(k * rx * 0.32, ry * 0.75)
+        ctx.set_line_width(2 * s)
+        ctx.stroke()
+    ctx.restore()
+
+
+def bent_leg(sx, sy, px, py, bulge):
+    """Shoulder to paw in one soft bend; `bulge` px to the left at the elbow (keep it small: a tight bend creases)."""
+    ex, ey = (sx + px) / 2 - bulge * 2, (sy + py) / 2 + bulge
+    return [((1 - k) ** 2 * sx + 2 * k * (1 - k) * ex + k * k * px, (1 - k) ** 2 * sy + 2 * k * (1 - k) * ey + k * k * py)
+            for k in [i / 12 for i in range(13)]]
+
+
 def cat_sit(ctx, P, x, y, s, t=0.0, eye_open=1.0, look=(0, 0), mouth=0.0, tail=0.0,
             tilt=0.0, mood='calm', head_dx=0.0, head_dy=0.0, brows=0.0, smile=0.0,
-            breathe=1.0, eye_open_r=None, paw_raise=0.0, fur_spiky=0.0):
-    """Sitting cat facing viewer. (x, y) = ground centre."""
+            breathe=1.0, eye_open_r=None, paw_raise=0.0, fur_spiky=0.0, hide_leg=0, point=0.0,
+            tail_side=1):
+    """Sitting cat facing viewer. (x, y) = ground centre. paw_raise 0..1 lifts his front leg on the left, bent at the elbow;
+    point 0..1 stretches the one on the right up at the sky. hide_leg=-1/1 leaves a front leg out, for a prop that draws
+    that same leg itself with foreleg() (a paw in a jar). tail_side=-1 puts the tail on the left."""
     lw = 4 * s
     b = 1 + 0.012 * math.sin(t * 2.2) * breathe
     # tail sweeping on the ground to the right
     sw = math.sin(t * 1.6 + tail) * 18 * s
-    _tail(ctx, P, [(x + 50 * s, y - 14 * s), (x + 130 * s, y + 4 * s), (x + 170 * s, y - 20 * s + sw),
-                   (x + 160 * s, y - 70 * s + sw)], 24 * s, s)
+    ts = tail_side * s
+    _tail(ctx, P, [(x + 50 * ts, y - 14 * s), (x + 130 * ts, y + 4 * s), (x + 170 * ts, y - 20 * s + sw),
+                   (x + 160 * ts, y - 70 * s + sw)], 24 * s, s)
     ctx.save()
     ctx.translate(x, y)
     ctx.scale(P.get('thin', 1.0) * (1.08 if P.get('fluffy') else 1.0), b)
@@ -412,40 +474,48 @@ def cat_sit(ctx, P, x, y, s, t=0.0, eye_open=1.0, look=(0, 0), mouth=0.0, tail=0
     setc(ctx, P['line'])
     ctx.set_line_width(lw)
     ctx.stroke()
-    # spiky wet fur on outline
+    # spiky wet fur, growing out of the outline
     if fur_spiky:
-        setc(ctx, P['body'])
+        ctx.set_line_join(cairo.LINE_JOIN_ROUND)
         for side in (-1, 1):
             for k in range(4):
-                yy = y - (130 - k * 28) * s
-                xx = x + side * (82 + 6 * math.sin(k)) * s
-                ctx.move_to(xx, yy)
-                ctx.line_to(xx + side * 16 * s, yy - 8 * s)
-                ctx.line_to(xx, yy + 10 * s)
-                ctx.close_path()
-                fill_stroke(ctx, P['body'], lw * 0.7, P['line'])
+                h = 122 - k * 27
+                pts = [(x + side * (_body_edge(h + a) + b) * s, y - (h + c) * s)
+                       for a, b, c in ((9, -4, 9), (0, 15, 9), (-9, -4, -9))]
+                ctx.move_to(*pts[0]); ctx.line_to(*pts[1]); ctx.line_to(*pts[2])
+                setc(ctx, P['body'])
+                ctx.fill_preserve()
+                setc(ctx, P['line'])
+                ctx.set_line_width(lw * 0.8)
+                ctx.stroke()
     # front legs + paws
     for side in (-1, 1):
         lx = x + side * 24 * s
-        ry = paw_raise * 60 * s if side == -1 else 0
+        if side == hide_leg or (side == 1 and point > 0.01):
+            continue
+        r = min(max(paw_raise, 0), 1.0) if side == -1 else 0
+        if r > 0.01:
+            px, py = lx - 40 * r * s, y - (6 + 50 * r) * s
+            foreleg(ctx, P, bent_leg(lx, y - 78 * s, px, py, 5 * r * s), s, paw=(lerp(19, 17, r), lerp(10, 14, r)), ang=0.5 * r)
+            continue
         ctx.move_to(lx - 14 * s, y - 80 * s)
-        ctx.line_to(lx - 14 * s, y - 8 * s - ry)
-        ctx.line_to(lx + 14 * s, y - 8 * s - ry)
+        ctx.line_to(lx - 14 * s, y - 8 * s)
+        ctx.line_to(lx + 14 * s, y - 8 * s)
         ctx.line_to(lx + 14 * s, y - 80 * s)
         setc(ctx, P['body'] if P.get('dark_legs') else P['white'])
         ctx.fill()
         ctx.move_to(lx - 14 * s, y - 70 * s)
-        ctx.line_to(lx - 14 * s, y - 8 * s - ry)
+        ctx.line_to(lx - 14 * s, y - 8 * s)
         ctx.move_to(lx + 14 * s, y - 70 * s)
-        ctx.line_to(lx + 14 * s, y - 8 * s - ry)
+        ctx.line_to(lx + 14 * s, y - 8 * s)
         setc(ctx, P['line'])
         ctx.set_line_width(lw * 0.8)
         ctx.stroke()
-        ellipse(ctx, lx, y - 6 * s - ry, 19 * s, 10 * s)
+        ellipse(ctx, lx, y - 6 * s, 19 * s, 10 * s)
         fill_stroke(ctx, P['light'] if P.get('dark_legs') else P['white'], lw * 0.8, P['line'])
         for k in (-1, 1):
-            ctx.move_to(lx + k * 6 * s, y - 12 * s - ry)
-            ctx.line_to(lx + k * 6 * s, y - 2 * s - ry)
+            ctx.move_to(lx + k * 6 * s, y - 12 * s)
+            ctx.line_to(lx + k * 6 * s, y - 2 * s)
             ctx.set_line_width(2 * s)
             ctx.stroke()
     ctx.restore()
@@ -465,6 +535,13 @@ def cat_sit(ctx, P, x, y, s, t=0.0, eye_open=1.0, look=(0, 0), mouth=0.0, tail=0
         setc(ctx, P['line'])
         ctx.set_line_width(2 * s)
         ctx.stroke()
+    if point > 0.01:       # last, so the raised paw passes in front of the cheek
+        r = smooth(point)
+        a = lerp(math.pi / 2, -0.95, r) + math.sin(t * 1.7) * 0.012 * r
+        L = lerp(72, 104, r) * s
+        sx, sy = x + 24 * s, y - 78 * s
+        foreleg(ctx, P, [(sx, sy), (sx + math.cos(a) * L, sy + math.sin(a) * L)], s, paw=(lerp(19, 16, r), lerp(10, 15, r)),
+                ang=a - math.pi / 2)
 
 
 def cat_curl(ctx, P, x, y, s, t=0.0, eye_open=0.0, eye_open_r=None, mouth=0.0, head_lift=0.0,
