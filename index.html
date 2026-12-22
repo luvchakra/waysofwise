@@ -25,7 +25,7 @@
 <script>if (!window.WOTW_GATE.in) document.documentElement.classList.add('out');</script>
 <script src="auth.js?v=20261215a"></script>
 <script src="progress.js?v=20261215a"></script>
-<script src="browse.js?v=20261219a"></script>
+<script src="browse.js?v=20261222a"></script>
 <script src="freenote.js?v=20261215b" defer></script>
 <style>
 /* Home, for children and families: a friendly hello, three big character tiles, a bright "keep watching" card,
@@ -204,13 +204,13 @@ html.out body{padding-bottom:0}
  <section class="hi"><h1 id="hello">Hello! <span>It&#39;s story time.</span></h1><p>Which friend's story shall we watch today?<span data-tier-chip hidden></span></p></section>
  <nav class="pals" aria-label="Series">
   <a class="pal w" href="/whisker"><span class="face" style="--x:50%;--y:50%;--z:1"><img src="img/home/whisker.webp" alt=""></span><span class="t"><b>Whisker</b><small>the calm alley cat</small></span><i id="nw">48</i></a>
-  <a class="pal v" href="/vedas"><span class="face" style="--x:50%;--y:86%;--z:1.35"><img src="img/vedas/ep01.webp" alt=""></span><span class="t"><b>Baba &amp; Baby</b><small>stories from the Vedas</small></span><i id="nv">18</i></a>
+  <a class="pal v" href="/vedas"><span class="face" style="--x:50%;--y:50%;--z:1"><img src="img/home/vedas.webp" alt=""></span><span class="t"><b>Baba &amp; Baby</b><small>stories from the Vedas</small></span><i id="nv">18</i></a>
   <a class="pal s" href="/superstitions"><span class="face" style="--x:50%;--y:50%;--z:1"><img src="img/home/superstitions.webp" alt=""></span><span class="t"><b>Kaalu &amp; Tara</b><small>myth busters</small></span><i id="ns">28</i></a>
   <a class="pal e" href="/english"><span class="face" style="--x:50%;--y:50%;--z:1"><img src="img/home/english.webp" alt=""></span><span class="t"><b>Rumi &amp; Bittu</b><small>school English stories</small></span><i id="ne">1</i></a>
   <a class="pal x" href="/science"><span class="face" style="--x:50%;--y:50%;--z:1"><img src="img/home/science.webp" alt=""></span><span class="t"><b>Mili &amp; Gappu</b><small>school science stories</small></span><i id="nx">1</i></a>
   <a class="pal k" href="/computers"><span class="face" style="--x:50%;--y:50%;--z:1"><img src="img/home/computers.webp" alt=""></span><span class="t"><b>Kabir &amp; Chutki</b><small>computer stories</small></span><i id="nk">1</i></a>
   <a class="pal n" href="/numbers"><span class="face" style="--x:50%;--y:50%;--z:1"><img src="img/home/numbers.webp" alt=""></span><span class="t"><b>Noor &amp; Babloo</b><small>maths stories</small></span><i id="nn">1</i></a>
-  <a class="pal m" href="/money"><span class="face" style="--x:40%;--y:45%;--z:1.5"><img src="img/mon/mon01.webp" alt=""></span><span class="t"><b>Ira &amp; Monty</b><small>money stories</small></span><i id="nm">1</i></a>
+  <a class="pal m" href="/money"><span class="face" style="--x:50%;--y:50%;--z:1"><img src="img/home/money.webp" alt=""></span><span class="t"><b>Ira &amp; Monty</b><small>money stories</small></span><i id="nm">1</i></a>
  </nav>
  <a class="feat" id="feat" href="/season?s=1#ep01"><img class="bg" src="img/ep01.webp" alt=""><span class="th"><img id="fi" src="img/ep01.webp" alt="" fetchpriority="high"></span><div><small id="fk">Start here</small><h2 id="ft">Waiting for the Mud to Settle</h2><p id="fp">Whisker's very first story. One small lesson.</p><span class="go"><b>&#9654;</b><span id="fb">Play</span></span></div></a>
  <section class="shelf c" id="s-cont" hidden><div class="shead"><h2>More to finish</h2><a class="more" href="/library">Library</a></div><div class="row" id="cont"></div></section>
@@ -256,13 +256,13 @@ html.out body{padding-bottom:0}
   <p class="sub">It began with old wisdom: a calm alley cat, a father and daughter exploring the Vedas, and a black cat in lab glasses testing superstitions. Now new friends have joined them to turn school English, science, computers, maths and money into stories too, and more are on the way.</p>
   <div class="friends">
    <div class="fr w"><span class="face" style="--x:50%;--y:50%;--z:1"><img src="img/home/whisker.webp" alt="" loading="lazy"></span><div><b>Whisker</b><small>The Ways of Whisker</small><p>A calm alley cat who lives by the Tao, and Tiger, the young cat who learns from him. Patience, letting go, being kind.</p></div></div>
-   <div class="fr v"><span class="face" style="--x:50%;--y:86%;--z:1.35"><img src="img/vedas/ep01.webp" alt="" loading="lazy"></span><div><b>Baba &amp; Baby</b><small>The Way of Vedas</small><p>A father and daughter find the old ideas of the Rig Veda in everyday life: the sun, the rain, sharing a meal.</p></div></div>
+   <div class="fr v"><span class="face" style="--x:50%;--y:50%;--z:1"><img src="img/home/vedas.webp" alt="" loading="lazy"></span><div><b>Baba &amp; Baby</b><small>The Way of Vedas</small><p>A father and daughter find the old ideas of the Rig Veda in everyday life: the sun, the rain, sharing a meal.</p></div></div>
    <div class="fr s"><span class="face" style="--x:50%;--y:50%;--z:1"><img src="img/home/superstitions.webp" alt="" loading="lazy"></span><div><b>Kaalu &amp; Tara</b><small>The Ways of Superstitions</small><p>Kaalu, a black cat in lab glasses, and Tara test everyday superstitions with simple, safe experiments.</p></div></div>
    <div class="fr e"><span class="face" style="--x:50%;--y:50%;--z:1"><img src="img/home/english.webp" alt="" loading="lazy"></span><div><b>Rumi &amp; Bittu</b><small>The Ways of English</small><p>Rumi, Bittu and Myna Ma&rsquo;am fix the words at Shabdpur Junction, a little hill railway station. English from your school books, as stories.</p></div></div>
    <div class="fr x"><span class="face" style="--x:50%;--y:50%;--z:1"><img src="img/home/science.webp" alt="" loading="lazy"></span><div><b>Mili &amp; Gappu</b><small>The Ways of Science</small><p>Mili, Gappu, Chipku the gecko and Dabba the robot ask &ldquo;Kyun?&rdquo; and test it. Science from your school books, as stories.</p></div></div>
    <div class="fr k"><span class="face" style="--x:50%;--y:50%;--z:1"><img src="img/home/computers.webp" alt="" loading="lazy"></span><div><b>Kabir &amp; Chutki</b><small>The Ways of Computers</small><p>Kabir and Chutki, Mausa-ji the mouse and Pixel from the screen open up the computer. Computers from your school books, as stories.</p></div></div>
    <div class="fr n"><span class="face" style="--x:50%;--y:50%;--z:1"><img src="img/home/numbers.webp" alt="" loading="lazy"></span><div><b>Noor &amp; Babloo</b><small>The Ways of Numbers</small><p>Noor, Babloo, Gilli the squirrel and Shunya the talking zero work it out at Dadi&rsquo;s shop. Maths from your school books, as stories.</p></div></div>
-   <div class="fr m"><span class="face" style="--x:40%;--y:45%;--z:1.5"><img src="img/mon/mon01.webp" alt="" loading="lazy"></span><div><b>Ira &amp; Monty</b><small>The Ways of Money</small><p>Chavanni, a retired 25-paise coin in Nani&rsquo;s gullak, helps Ira and Monty understand money: where it comes from, how to spend, save and grow it.</p></div></div>
+   <div class="fr m"><span class="face" style="--x:50%;--y:50%;--z:1"><img src="img/home/money.webp" alt="" loading="lazy"></span><div><b>Ira &amp; Monty</b><small>The Ways of Money</small><p>Chavanni, a retired 25-paise coin in Nani&rsquo;s gullak, helps Ira and Monty understand money: where it comes from, how to spend, save and grow it.</p></div></div>
   </div>
  </section>
 
@@ -346,7 +346,7 @@ const draw = lists => {
   /* start from the first episode this viewer has not finished, so the shelf moves along with them */
   const at = Math.max(0, l.findIndex(e => !(P && P.get(e.id) && P.get(e.id).c)));
   const pick = l.slice(at, at + 14).concat(at + 14 > l.length ? l.slice(0, Math.min(at, at + 14 - l.length)) : []);
-  el.querySelector('.av').innerHTML = `<img src="${esc(l[0].poster)}" alt="">`;
+  el.querySelector('.av').innerHTML = `<img src="${esc(S.face)}" alt="">`;
   const fresh = B.newCount ? B.newCount(l) : 0;   // episodes still wearing the New episode badge
   el.querySelector('small').textContent = `${S.name} · ${l.length} episodes` + (fresh ? ` · ${fresh} new` : '');
   const nb = $('n' + CL[k]); if (nb){ nb.textContent = fresh ? `${fresh} new` : l.length; nb.classList.toggle('hasnew', !!fresh); nb.title = fresh ? `${fresh} new episode${fresh === 1 ? '' : 's'} this week, ${l.length} in all` : ''; }

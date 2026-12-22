@@ -38,15 +38,17 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 - Phone first, YouTube-like, child friendly, fast; no heavy libraries. Clean URLs only (`/whisker`, never `/index.html`).
 - Player notices (toasts, gesture hint) sit in the vertical middle, left of the button rail, in a solid box.
 - The player's title and the nugget line under it stay as they are; captions move instead (see `production/CAPTIONS.md`).
+- **One round picture per series** (Kunal 2026-12-22): the leads together, `img/home/<page>.webp` from
+  `production/home-cards/make_cards.py`, the same faces as on the share card. Used on the home cards, the shelf headings
+  and the avatar at the top of the series page. Never an episode poster crop that hides the characters.
 - Link preview card: brief and genuine ("Ages 2 to 16 · Free · No ads"). Don't add query tags to share links. When
   the card changes, use a new image filename so WhatsApp refetches.
-- **Message toggle, Whisker only** (Kunal 2026-12-19: "keep the message toggle feature for whisker episodes only";
-  rail button, off by default, remembered per device as `wotw.msg`): an episode with `storyEnd`
-  stops at the end of the story, fading picture and sound over the last 2.5 s (`END_FADE`); with Message on it plays
-  on to the closing message. Kunal 2026-12-19: "by default
-  keep it off ... to ensure that these videos don't sound too preachy". (2026-12-19)
-  Only the English video has the story-only ending: a dubbed copy (Hindi ep01-ep12) plays its full ending and shows
-  no Message button (`storyEndOf` in `season.html`), until that dub is re-cut with the new ending (2026-12-20).
+- **No Message button** (Kunal 2026-12-22: "remove that feature completely because now the videos are better"; the ending
+  of the MP4 he was sent "should be good enough"). It replaces his 2026-12-19 Message toggle: every video in every series
+  plays to its own end, and the player ignores `storyEnd` in `episodes.json`.
+- **Few buttons on the video** (Kunal 2026-12-22: "so that there are less buttons on the screen"). The rail holds only
+  Share, Sound, Language (dubbed episodes), Audio only, Settings (gear) and Full screen. **Quality, Auto next and Watch
+  offline live inside the gear** (`settingsMenu` in `season.html`). A new player option goes in the gear, not on the rail.
 - "Auto next" is on by default: never claim "no autoplay". Never show a badge or certificate the site hasn't earned.
 
 ## Settings and security

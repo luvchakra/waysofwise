@@ -52,7 +52,15 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
 .qm button b{flex:1;font-weight:600}.qm button em{flex-basis:100%;font:500 12.5px/1.3 Inter,system-ui,sans-serif;font-style:normal;opacity:.75;margin-top:2px}
 .qm button i{font-style:normal;opacity:.8}.qm sup{font:800 9px/1 Inter,sans-serif;color:#ff4e45;margin-left:3px;vertical-align:4px}
 .qm button[aria-checked=true] sup{color:#9c1a12}
-.qm button[data-qback]{font-size:15px;gap:6px;padding:8px 10px}
+.qm button[data-qback],.qm button[data-qhome]{font-size:15px;gap:6px;padding:8px 10px}
+/* phone held sideways: the picture is narrower than the menu, so the menu takes its full width */
+@media(max-height:440px){.qm{left:6px;right:6px;bottom:58px;min-width:0;max-width:none;max-height:calc(100% - 66px);overflow-y:auto}}
+/* settings rows: icon, name, value; Auto next carries an on/off switch */
+.qm .ic{align-items:center}.qm .ic svg{flex:none;width:20px;height:20px}.qm .ic em{padding-left:30px;margin-top:0}
+.qm .ic[data-auto][aria-checked]{background:transparent;color:#fff}
+.qm .sw{position:relative;flex:none;width:38px;height:22px;border-radius:99px;background:rgba(255,255,255,.28);opacity:1!important;transition:background .15s}
+.qm .sw::after{content:'';position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.qm [aria-checked=true] .sw{background:var(--acc)}.qm [aria-checked=true] .sw::after{transform:translateX(16px)}
 .qm .qhead{display:block;padding:4px 10px 6px;color:var(--mute);font-size:12px}
 .qb .hd{position:absolute;top:5px;right:3px;padding:2px 3px;border-radius:3px;background:#ff2b1f;color:#fff;font:800 8px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;pointer-events:none}
 .lgchip{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;margin:6px 0 2px;padding:6px 12px;border:0;border-radius:99px;background:rgba(255,255,255,.16);color:#fff;font:700 14px/1.2 Inter,'Noto Sans Devanagari',system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
@@ -60,7 +68,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
 .dcap{position:absolute;z-index:1;left:5%;right:5%;top:12.5%;min-height:16%;display:none;place-items:center;padding:10px 14px;border-radius:16px;background:rgba(24,12,20,.45);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);pointer-events:none;
  color:#fff8ec;font:600 clamp(16px,2.35vh,22px)/1.45 'Noto Sans Devanagari','Mukta',Inter,system-ui,sans-serif;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.6);text-wrap:balance}
 .dcap.on{display:grid}.dcap.low{top:25%}.dcap.n{font-style:normal}
-.stage audio{display:none}.audb[aria-pressed=true],.offb[aria-pressed=true]{background:var(--acc);color:#2b1a1e}
+.stage audio{display:none}.audb[aria-pressed=true]{background:var(--acc);color:#2b1a1e}
 .stage canvas.tf{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .stage.aonly::before{content:'\266A  Audio only';position:absolute;z-index:3;left:14px;top:calc(96px + env(safe-area-inset-top));padding:8px 14px;border-radius:99px;background:rgba(20,10,18,.7);color:#ffe6c0;font:700 15px Inter,system-ui,sans-serif;pointer-events:none}
 .lockc{display:inline-block;margin:4px 0 2px;padding:2px 9px;border-radius:99px;background:rgba(224,86,107,.9);color:#fff;font:700 12px Inter,system-ui,sans-serif}
@@ -149,7 +157,6 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
 .sheet .link{display:flex;gap:8px}.sheet .link input{flex:1;font:14px Inter,sans-serif;padding:9px 10px;border-radius:10px;border:1.5px solid #5a4558;background:#1d1420;color:var(--ink)}
 .sheet .link button{border:0;border-radius:99px;padding:9px 16px;font:700 14px Inter,sans-serif;background:var(--acc);color:#2b1a1e;cursor:pointer}
 .sheet button:focus-visible,.sheet a:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:10px}
-.endfade{position:absolute;inset:0;z-index:2;background:#000;opacity:0;pointer-events:none}
 .nudge{position:absolute;z-index:3;left:50%;top:40%;transform:translateX(-50%);border:0;border-radius:99px;padding:12px 20px;background:var(--acc);color:#2b1a1e;font:700 16px Inter,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45);white-space:nowrap}
 .nudge:focus-visible{outline:3px solid #fff}
 .netoff{position:absolute;z-index:4;top:50%;left:16px;right:76px;margin-inline:auto;width:fit-content;max-width:290px;box-sizing:border-box;transform:translateY(-50%);background:#24151f;border:1.5px solid rgba(240,169,72,.55);box-shadow:0 10px 30px rgba(0,0,0,.55);padding:20px 22px 18px;border-radius:18px;font:500 15px/1.55 Inter,system-ui,sans-serif;text-align:center;text-wrap:balance;color:#fff6ea}
@@ -242,8 +249,6 @@ const I = {
  snd:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg>',
  mute:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>',
  auto:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l10 7-10 7z" fill="currentColor"/><path d="M19 5v14"/></svg>',
- msg:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>',
- msgOff:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z" opacity=".7"/><path d="M3 21L21 3"/></svg>',
  autoOff:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l10 7-10 7z" fill="currentColor" opacity=".7"/><path d="M19 5v14"/><path d="M3 21L21 3"/></svg>',
  head:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg>',
  off:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11.5l3 3 3-3"/></svg>',
@@ -256,35 +261,6 @@ const I = {
 const feed = document.getElementById('feed'), grid = document.getElementById('grid'), drawer = document.getElementById('drawer');
 const toastEl = document.getElementById('toast');
 let auto = true; try { auto = localStorage.getItem('wotw.autonext') !== '0'; } catch(e){}
-/* The closing message (Kunal 2026-12-19). An episode with "storyEnd" (seconds) in its list ends where the story ends;
-   the lesson that follows plays only when the viewer turns "Message" on. Off by default, so the stories never feel preachy. */
-let MSGON = false; try { MSGON = localStorage.getItem('wotw.msg') === '1'; } catch(e){}
-/* The story-only ending fades out gently: over the last END_FADE seconds before storyEnd the picture dims and the sound
-   (the music that closes the story) fades, then the episode ends (Kunal 2026-12-19: "it's ending abruptly ... give it a
-   nice and smooth end with music supporting it"). */
-const END_FADE = 2.5;
-/* Kunal 2026-12-19: "keep the message toggle feature for whisker episodes only" */
-const WHISKER = () => DATA === 'episodes.json';
-/* Only the English video has the story-only ending; dubbed copies (Hindi ep01-ep12) keep their full ending. */
-const storyEndOf = e => WHISKER() && langOf(e) === 'en' ? e.storyEnd || 0 : 0;
-function endFade(st, v, se){
- if (st._fade) return;
- let ov = st.querySelector('.endfade'); if (!ov){ ov = document.createElement('div'); ov.className = 'endfade'; st.appendChild(ov); }
- st._fade = true; st._vol = v.volume;
- const step = () => {
-  if (!st._fade) return;
-  const f = Math.min(1, Math.max(0, (v.currentTime - (se - END_FADE)) / END_FADE));
-  ov.style.opacity = (0.7 * f).toFixed(3);
-  try { v.volume = Math.max(0, st._vol * (1 - f) * (1 - f)); } catch(e){}
-  if (f < 1 && !v.paused) requestAnimationFrame(step);
- };
- requestAnimationFrame(step);
-}
-function endFadeOff(st, v){
- st._fade = false; const ov = st.querySelector('.endfade'); if (ov) ov.style.opacity = 0;
- try { if (st._vol != null) v.volume = st._vol; } catch(e){}
-}
-const msgBtn = () => `${MSGON ? I.msg : I.msgOff}<span>${MSGON ? 'Message on' : 'Message off'}</span>`;
 let audioMode = false; try { audioMode = localStorage.getItem('wotw.audio') === '1'; } catch(e){}
 let bgAudio = false, userPaused = false, LOCK = {};
 /* Languages. An episode lists its dubs in episodes.json: "langs": {"hi": {"name": "हिंदी", "title", "nugget", "vtt"}}.
@@ -388,35 +364,47 @@ function applyQ(h){
  const i = qIndex(h.levels.map(qSide), QPREF);
  if (i < 0){ h.autoLevelCapping = saveData() ? 0 : -1; h.currentLevel = -1; } else { h.autoLevelCapping = -1; h.currentLevel = i; }
 }
-/* the gear's label and HD badge follow what is actually on screen (the video's own size) */
+/* the gear's HD badge follows what is actually on screen (the video's own size) */
 function paintQ(st, v){
  const b = st && st.querySelector('.qb'); if (!b) return;
  const side = v && v.videoWidth ? Math.min(v.videoWidth, v.videoHeight) : 0;
- const now = side ? (side >= 1000 ? 1080 : side >= 700 ? 720 : side >= 500 ? 540 : 360) : 0;
- b.querySelector('span').textContent = 'Quality: ' + (QPREF === 'auto' && now && v.dataset.hls ? `Auto (${now}p)` : now && !v.dataset.hls ? now + 'p' : qPrefName());
- b.querySelector('.hd').hidden = !(now >= 720);
+ b.querySelector('.hd').hidden = side < 700;
+}
+/* The gear opens Settings (Kunal 2026-12-22: fewer buttons on the screen): Quality, Auto next and Watch offline.
+   A new player option goes in here, not on the button rail. */
+const autoRow = () => `${auto ? I.auto : I.autoOff}<b>Auto next</b><i class="sw"></i><em>${auto ? 'The next episode starts by itself' : 'Each episode stops at the end'}</em>`;
+function openMenu(st, label, body){
+ document.getElementById('hint').style.opacity = 0;
+ st.querySelector('.lgm')?.remove();
+ st.insertAdjacentHTML('beforeend', `<div class="lgm qm" role="menu" aria-label="${label}">${body}</div>`);
+ const m = st.querySelector('.qm'); (m.querySelector('[role=menuitemradio][aria-checked=true]') || m.querySelector('button:not([disabled])'))?.focus();
+ const shut = ev => { if (!m.isConnected){ document.removeEventListener('pointerdown', shut, true); return; } if (!m.contains(ev.target) && !ev.target.closest('.qb')){ m.remove(); document.removeEventListener('pointerdown', shut, true); } };
+ document.addEventListener('pointerdown', shut, true);
+}
+function settingsMenu(st){
+ openMenu(st, 'Settings', `<span class="qhead">Settings</span>`
+  + `<button class="ic" role="menuitem" data-qopen="1">${I.gear}<b>Quality</b><i>${esc(QPREF === 'high' ? 'Higher' : qPrefName())} &rsaquo;</i></button>`
+  + `<button class="ic" role="menuitemcheckbox" data-auto="1" aria-checked="${auto}">${autoRow()}</button>`
+  + (OFF ? `<button class="ic" role="menuitem" data-off="1">${I.off}<b>Watch offline</b></button>` : ''));
+ paintOff(cur);
 }
 function qualityMenu(st){
- st.querySelector('.lgm')?.remove();
  const v = media(), levels = v && v._levels || [], hls = !!(v && v.dataset.hls && levels.length);
  const side = v && v.videoWidth ? Math.min(v.videoWidth, v.videoHeight) : 0, nowP = side ? (side >= 1000 ? 1080 : side >= 700 ? 720 : side >= 500 ? 540 : 360) + 'p' : '';
  let body;
  if (!hls){
   const why = !v || v.tagName === 'AUDIO' ? 'Audio only is on, so there is no picture to change.' : /^blob:/.test(v.getAttribute('src') || '') ? 'This episode plays from your offline copy, kept at one quality.' : 'This episode has one quality for now. More choices arrive soon.';
-  body = `<span class="qhead">Quality${nowP ? ' · ' + nowP : ''}</span><button role="menuitem" disabled><b>${esc(why)}</b></button>`;
+  body = `<button data-qhome="1" aria-label="Back to settings">&lsaquo; Quality${nowP ? ' · ' + nowP : ''}</button><hr><button role="menuitem" disabled><b>${esc(why)}</b></button>`;
  } else {
   const item = (p, t, d) => `<button role="menuitemradio" data-q="${p}" aria-checked="${QPREF === p}"><b>${t}</b>${d ? `<em>${d}</em>` : ''}</button>`;
   const fixed = !QNAMES[QPREF];
-  body = `<span class="qhead">Quality for this video${nowP ? ' · ' + nowP : ''}</span>`
+  body = `<button data-qhome="1" aria-label="Back to settings">&lsaquo; Quality${nowP ? ' · ' + nowP : ''}</button><hr>`
    + item('auto', 'Auto (recommended)', 'Adjusts to give you the best picture for your connection')
    + item('high', 'Higher picture quality', 'Uses more data')
    + item('saver', 'Data saver', 'Lower picture quality, uses less data')
    + `<button role="menuitem" data-qadv="1" aria-checked="${fixed}"><b>Advanced</b><i>${fixed ? esc(QPREF + 'p') + ' ' : ''}&rsaquo;</i><em>Pick a specific resolution</em></button>`;
  }
- st.insertAdjacentHTML('beforeend', `<div class="lgm qm" role="menu" aria-label="Video quality">${body}</div>`);
- const m = st.querySelector('.qm'); (m.querySelector('[aria-checked=true]') || m.querySelector('button'))?.focus();
- const shut = ev => { if (!m.isConnected){ document.removeEventListener('pointerdown', shut, true); return; } if (!m.contains(ev.target) && !ev.target.closest('.qb')){ m.remove(); document.removeEventListener('pointerdown', shut, true); } };
- document.addEventListener('pointerdown', shut, true);
+ openMenu(st, 'Video quality', body);
 }
 function qualityAdvanced(st){
  const m = st.querySelector('.qm'), v = media(); if (!m || !v) return;
@@ -449,13 +437,10 @@ function slideHTML(e, k){
   <div class="meta"><small>Season ${seasonOf(e)} · Episode ${epIn(e)} · ${esc(e.len)}</small>${lockChip(e)}${e.langs ? `<button class="lgchip" aria-label="Change language">${chipText(e)}</button>` : ''}<h2>${esc(tr(e, 'title'))}</h2><p>${esc(tr(e, 'nugget'))}</p></div>${e.langs ? '<div class="dcap" aria-live="polite"></div>' : ''}
   <div class="rail">
    <button class="act shb" aria-label="Share ${esc(e.title)}">${I.share}<span>Share</span></button>
-   ${OFF ? `<button class="act offb" aria-label="Save for offline">${I.off}<span>Watch offline</span></button>` : ''}
    <button class="act snd" aria-label="Sound on or off">${muted ? I.mute : I.snd}<span>${muted ? 'Sound off' : 'Sound on'}</span></button>
-   <button class="act autob" aria-label="Auto-play next episode" aria-pressed="${auto}">${auto ? I.auto : I.autoOff}<span>${auto ? 'Auto next on' : 'Auto next off'}</span></button>
-   ${storyEndOf(e) ? `<button class="act msgb" aria-label="Show the closing message" aria-pressed="${MSGON}">${msgBtn()}</button>` : ''}
    ${e.langs ? `<button class="act lgb" aria-label="Language" aria-haspopup="true" aria-pressed="${langOf(e) !== 'en'}"><b>${langOf(e) === 'en' ? 'अ' : 'A'}</b><span>Language: ${esc(LANGS[langOf(e)] || langOf(e))}</span></button>` : ''}
    <button class="act audb" aria-label="Audio only" aria-pressed="${audioMode}">${I.head}<span>${audioMode ? 'Audio only: on' : 'Audio only: off'}</span></button>
-   <button class="act qb" aria-label="Video quality" aria-haspopup="true">${I.gear}<span>Quality: ${esc(qPrefName())}</span><i class="hd" hidden>HD</i></button>
+   <button class="act qb" aria-label="Settings" aria-haspopup="true">${I.gear}<span>Settings</span><i class="hd" hidden>HD</i></button>
    <button class="act fsb" aria-label="Full screen">${I.fs}<span>Full screen</span></button>
   </div><div class="skip l">&#9664;&#9664;<br>10 s</div><div class="skip r">&#9654;&#9654;<br>10 s</div><div class="clock"></div><div class="ctl"><button class="ppb" aria-label="Play">${I.ppPlay}</button><span class="ct cur">0:00</span><div class="bar" role="slider" tabindex="0" aria-label="Seek in ${esc(e.title)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i><b></b></div><span class="ct len">${esc(e.len)}</span></div></div></section>`;
 }
@@ -537,7 +522,7 @@ function openSeason(x, id){
 function slide(k){ return feed.querySelector(`.slide[data-i="${k}"]`); }
 function activate(k, opt = {}){
  if (k === cur && !opt.force) return;
- if (cur >= 0){ const old = slide(cur); const m = old && old.querySelector('video,audio'); if (m){ if (PROG && m.currentTime > 0 && EPS[cur]) PROG.tick(EPS[cur], m.currentTime, m.duration); m.pause(); dropHls(m); m.remove(); } old && old.querySelectorAll('.nudge,.nextin,.tf,.qz,.qzf,.qzc,.endfade').forEach(n => n.remove()); if (old){ const os = old.querySelector('.stage'); if (os){ os._fade = false; os._cut = false; } } netHide(); clearInterval(nextT); old && old.querySelector('.stage').classList.remove('playing', 'aonly'); }
+ if (cur >= 0){ const old = slide(cur); const m = old && old.querySelector('video,audio'); if (m){ if (PROG && m.currentTime > 0 && EPS[cur]) PROG.tick(EPS[cur], m.currentTime, m.duration); m.pause(); dropHls(m); m.remove(); } old && old.querySelectorAll('.nudge,.nextin,.tf,.qz,.qzf,.qzc,.lgm').forEach(n => n.remove()); netHide(); clearInterval(nextT); old && old.querySelector('.stage').classList.remove('playing', 'aonly'); }
  cur = k;
  grid.querySelectorAll('button[data-id]').forEach(b => b.setAttribute('aria-current', b.dataset.id === EPS[k].id ? 'true' : 'false'));
  try { history.replaceState(null, '', CLEAN + '#' + EPS[k].id); } catch(e){}
@@ -618,16 +603,9 @@ function activate(k, opt = {}){
  if (EPS[k + 1]) (useAudio ? videoUrl(EPS[k + 1], 'audio', langOf(EPS[k + 1])) : streamOf(EPS[k + 1], langOf(EPS[k + 1]))).catch(() => {});
  if (!useAudio && !NATIVE_HLS) hlsLib().catch(() => {});
  v.ontimeupdate = () => {
-  // "Message" off: the episode ends where the story ends (only when playback runs into that point, not after a seek past it)
-  const se = storyEndOf(e), tt = v.currentTime;
-  if (se && tt < se - 0.5) st._cut = false;
-  if (se && !MSGON && !st._cut && tt >= se - END_FADE && tt < se) endFade(st, v, se);
-  else if (st._fade && (MSGON || tt < se - END_FADE)) endFadeOff(st, v);
-  if (se && !MSGON && !st._cut && v._lastT != null && v._lastT < se && tt >= se && tt - v._lastT < 2){ st._cut = true; v._lastT = tt; v.pause(); st._fade = false; try { if (st._vol != null) v.volume = st._vol; } catch(e){} finish(); return; }
-  v._lastT = tt;
   paint(st, v); capAt(st, v.currentTime); posState(v); if (PROG && v.currentTime > 0) PROG.tick(e, v.currentTime, v.duration); };
  if (window.WOTW_QUIZ && e.quiz) WOTW_QUIZ.attach(st, v, e);   // tap-to-answer sums (Numbers), quiz.js
- v.onplay = () => { if (st._cut && !MSGON && storyEndOf(e) && v.currentTime >= storyEndOf(e) - 0.1){ st._cut = false; v._lastT = 0; v.currentTime = 0; } if (!st._fade) endFadeOff(st, v); st.querySelectorAll('.nudge,.nextin').forEach(n => n.remove()); if (NET && NET.k === k && !offNow()) netHide(); clearInterval(nextT); if (PROG && !counted){ counted = true; PROG.played(e, {l: lang, a: useAudio}); } userPaused = false; ppIcon(st, true); st.classList.add('playing'); document.body.classList.add('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'playing'; };
+ v.onplay = () => { st.querySelectorAll('.nudge,.nextin').forEach(n => n.remove()); if (NET && NET.k === k && !offNow()) netHide(); clearInterval(nextT); if (PROG && !counted){ counted = true; PROG.played(e, {l: lang, a: useAudio}); } userPaused = false; ppIcon(st, true); st.classList.add('playing'); document.body.classList.add('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'playing'; };
  v.onpause = () => { if (PROG && !v.ended){ PROG.tick(e, v.currentTime, v.duration); PROG.flush(); } ppIcon(st, false); st.classList.remove('playing'); document.body.classList.remove('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'paused'; };
  const finish = () => {
   if (PROG) PROG.done(e, v.duration);
@@ -649,14 +627,12 @@ function activate(k, opt = {}){
 /* ---------- watch offline (offline.js): kept inside the app, never a file on the device ---------- */
 const OFFP = {};   // saving progress per episode key
 function paintOff(k){
- const s = slide(k), b = s && s.querySelector('.offb'), e = EPS[k]; if (!b || !e) return;
+ const s = slide(k), b = s && s.querySelector('.qm [data-off]'), e = EPS[k]; if (!b || !e) return;   // the row in Settings, while it is open
  const lang = langOf(e), key = e.id + ':' + lang;
  OFF.has(e.id, lang).then(st => {
   if (!b.isConnected) return;
   const saving = st === 'saving', ready = st === 'ready';
-  b.setAttribute('aria-pressed', ready); b.classList.toggle('busy', saving);
-  b.innerHTML = (ready ? I.offOn : I.off) + `<span>${saving ? `Saving for offline ${Math.round((OFFP[key] ?? OFF.progress(e.id, lang) ?? 0) * 100)}%` : ready ? 'Saved for offline' : 'Watch offline'}</span>`;
-  b.setAttribute('aria-label', ready ? 'Saved for offline. Tap to remove' : saving ? 'Saving for offline' : 'Save for offline');
+  b.innerHTML = (ready ? I.offOn : I.off) + `<b>Watch offline</b>${saving ? `<i>${Math.round((OFFP[key] ?? OFF.progress(e.id, lang) ?? 0) * 100)}%</i>` : ''}<em>${saving ? 'Saving this episode' : ready ? 'Saved in this app. Tap to remove' : 'Save this episode in the app'}</em>`;
  }).catch(() => {});
 }
 let offAsk = '';
@@ -799,7 +775,6 @@ document.addEventListener('visibilitychange', () => {
 });
 function syncAudio(){ feed.querySelectorAll('.audb').forEach(b => { b.setAttribute('aria-pressed', audioMode); b.querySelector('span').textContent = audioMode ? 'Audio only: on' : 'Audio only: off'; }); }
 function go(k){ if (k >= EPS.length){ feed.querySelector('.fin-s')?.scrollIntoView({behavior: 'smooth'}); return; } k = Math.max(0, k); slide(k).scrollIntoView({behavior: 'smooth'}); }
-function syncAuto(){ feed.querySelectorAll('.autob').forEach(b => { b.setAttribute('aria-pressed', auto); b.innerHTML = (auto ? I.auto : I.autoOff) + `<span>${auto ? 'Auto next on' : 'Auto next off'}</span>`; }); }
 function syncSound(){ feed.querySelectorAll('.snd').forEach(b => b.innerHTML = (muted ? I.mute : I.snd) + `<span>${muted ? 'Sound off' : 'Sound on'}</span>`); }
 const mmss = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
 function paint(st, v){
@@ -873,8 +848,6 @@ feed.addEventListener('click', ev => {
  if (ev.target.closest('.tap')) return tapAt(ev);
  if (ev.target.closest('.ppb')) return toggle();
  if (ev.target.closest('.audb')){ audioMode = !audioMode; bgAudio = false; try { localStorage.setItem('wotw.audio', audioMode ? '1' : '0'); } catch(e){} unlocked = true; syncAudio(); reopen(); toast(audioMode ? 'Audio only: the story keeps playing with the screen off.' : 'Back to video.'); return; }
- if (ev.target.closest('.msgb')){ MSGON = !MSGON; try { localStorage.setItem('wotw.msg', MSGON ? '1' : '0'); } catch(e){} feed.querySelectorAll('.msgb').forEach(b => { b.setAttribute('aria-pressed', MSGON); b.innerHTML = msgBtn(); }); toast(MSGON ? 'Message on: episodes play to the end, with the closing message.' : 'Message off: episodes end with the story.'); return; }
- if (ev.target.closest('.autob')){ auto = !auto; try { localStorage.setItem('wotw.autonext', auto ? '1' : '0'); } catch(e){} syncAuto(); toast(auto ? 'Auto next is on: the next episode starts when one ends.' : 'Auto next is off: each episode stops at the end. Swipe up for the next.'); return; }
  if (ev.target.closest('.snd')){ muted = !muted; const v = slide(cur).querySelector('video,audio'); if (v) v.muted = muted; unlocked = true; syncSound(); if (v && v.paused) v.play().catch(()=>{}); return; }
  const lb = ev.target.closest('.lgm:not(.qm) button');
  if (lb){ const st = slide(k).querySelector('.stage'), e = EPS[k]; st.querySelector('.lgm')?.remove();
@@ -884,13 +857,16 @@ feed.addEventListener('click', ev => {
  if (ev.target.closest('.lgb')){ const st = slide(k).querySelector('.stage'); return st.querySelector('.lgm:not(.qm)') ? st.querySelector('.lgm:not(.qm)').remove() : langMenu(st, EPS[k]); }
  const qq = ev.target.closest('.qm button');
  if (qq){ const st = slide(k).querySelector('.stage');
+  if (qq.dataset.qopen) return qualityMenu(st);
+  if (qq.dataset.qhome) return settingsMenu(st);
+  if (qq.dataset.auto){ auto = !auto; try { localStorage.setItem('wotw.autonext', auto ? '1' : '0'); } catch(e){} qq.setAttribute('aria-checked', auto); qq.innerHTML = autoRow(); return; }
+  if (qq.dataset.off){ unlocked = true; return offTap(k); }
   if (qq.dataset.qadv) return qualityAdvanced(st);
   if (qq.dataset.qback) return qualityMenu(st);
   if (qq.dataset.q){ st.querySelector('.qm')?.remove(); if (qq.dataset.q !== QPREF) setQ(qq.dataset.q); }
   return; }
- if (ev.target.closest('.qb')){ const st = slide(k).querySelector('.stage'); return st.querySelector('.qm') ? st.querySelector('.qm').remove() : qualityMenu(st); }
+ if (ev.target.closest('.qb')){ const st = slide(k).querySelector('.stage'); return st.querySelector('.qm') ? st.querySelector('.qm').remove() : settingsMenu(st); }
  if (ev.target.closest('.fsb')) return bigScreen();
- if (ev.target.closest('.offb')){ unlocked = true; return offTap(k); }
  if (ev.target.closest('.shb, .nudge')){ unlocked = true; clearInterval(nextT); slide(k).querySelector('.nextin')?.remove(); return openShare(EPS[k]); }
 });
 document.addEventListener('keydown', ev => {

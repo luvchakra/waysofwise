@@ -11,10 +11,12 @@ set, cropped square around their faces.
     python3 production/home-cards/make_cards.py comp eng   # some of them
 
 Writes img/home/<key>.webp (600x600). Needs the kits' own packages (pillow, numpy, pycairo).
-Vedas is not here: its Episode 1 picture already shows Baby and Baba side by side, so its card keeps that crop.
+Vedas and Money are square crops of their Episode 1 poster, which already shows both leads side by side.
+The same file is the series' picture everywhere: home page card, "Meet the friends", the shelf heading (`face` in
+browse.js, built from the series' page name) and the round avatar at the top of the series page (Kunal, 2026-12-22).
 ADDING A SERIES: write a function that returns a square RGBA/RGB image with the leads in the middle (faces in the
 middle third, so the round crop keeps them), add it to CARDS, run the script and point the card's <img> at the file
-with style="--x:50%;--y:50%;--z:1".
+with style="--x:50%;--y:50%;--z:1", and the series page's `.hero .av` <img> too. Name the file after the series' page (/money -> money.webp).
 """
 import os
 import sys
@@ -103,9 +105,24 @@ def numbers():
                      'fixed(540, 1450, 1.0)', (160, 460, 920, 1220))
 
 
-# Vedas keeps its Episode 1 crop: it already shows Baby and Baba side by side.
+def poster(path, box):
+    """A square crop of a poster that already shows both leads."""
+    from PIL import Image
+    return Image.open(os.path.join(ROOT, 'img', path)).convert('RGB').crop(box)
+
+
+def vedas():
+    """The Way of Vedas: Baby and Baba on the terrace."""
+    return poster('vedas/ep01.jpg', (0, 410, 540, 950))
+
+
+def money():
+    """The Ways of Money: Ira and Monty under Nani's gullak shelf."""
+    return poster('mon/mon01.jpg', (0, 310, 460, 770))
+
+
 CARDS = {'whisker': whisker, 'superstitions': superstitions, 'english': english, 'science': science,
-         'computers': comp, 'numbers': numbers}
+         'computers': comp, 'numbers': numbers, 'vedas': vedas, 'money': money}
 
 
 def main(keys):

@@ -21,6 +21,8 @@
     mon: {name: 'The Ways of Money', short: 'Money', file: 'mon.json', page: '/money', on: !!C.MON_ON_SITE,
       line: "Chavanni, a retired 25-paise coin in Nani's gullak, helps Ira and Monty understand money: where it comes from, how to spend, save and grow it."}
   };
+  /* the one round picture of each series, its leads together (production/home-cards/make_cards.py) */
+  for (const k in SERIES) SERIES[k].face = 'img/home' + SERIES[k].page + '.webp';
   /* where an episode plays: the site's own player, or (until a series is on the site) its claude.ai page */
   const okSite = (key, u) => (key === 'whisker' ? /^\/season\?s=\d+(#[a-z0-9]+)?$/ : new RegExp('^\\/season\\?series=' + (SERIES[key].slug || key) + '&s=\\d+(#[a-z0-9]+)?$')).test(u || '');
   const okArt = u => /^https:\/\/claude\.ai\/artifact\/[A-Za-z0-9]+(#[a-z0-9]+)?$/.test(u || '');
