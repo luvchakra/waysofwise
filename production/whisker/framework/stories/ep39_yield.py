@@ -1,4 +1,5 @@
-"""Episode 39: Yield, and Remain Whole (yielding).
+"""Episode 39: Nose to Nose on a Tiny Wall (was: Yield, and Remain Whole) (yielding). Remade 2026-12-22 like season 2:
+two cross cats, one breakfast, and the goat that Whisker once stood nose to nose with. Voices: ElevenLabs.
 Episode-specific pieces in this file:
 - set 'wall': side-on view of the one-brick back wall (sun that climbs, far roofs, gutter, dustbin and crates as
   steps, puddle). Props: washing (line that sags, Bruno tangled in the sheet), market (fish stall, heads count),
@@ -13,6 +14,7 @@ import cairo
 import whisker.art as _art
 import whisker.engine as _eng
 from whisker.engine import *
+from whisker.remake import *
 from whisker.art import cat_walk, TIGER, WHISKER, BRUNO, crate as _crate, dustbin as _dustbin, crow as _crow, fish_head, drum as _drum
 from whisker.sets import puddle as _puddle, sky as _sky
 
@@ -22,65 +24,57 @@ from whisker import voices as _voices
 _synth0 = _voices.synth
 
 
-def _synth_trim(text, vkey, out_path=None):
-    path, dur = _synth0(text, vkey, out_path)
-    x, sr = _sf.read(path)
-    x = _np.abs(x if x.ndim == 1 else x.mean(1))
-    idx = _np.where(x > 0.02 * x.max())[0]
-    return path, min(dur, idx[-1] / sr + 0.3)
-
-
-_voices.synth = _synth_trim
-_eng.EXTRA_PRE, _eng.EXTRA_GAP, _eng.EXTRA_POST = 0.2, 0.3, 0.3
 
 
 EP = Episode(
-    id='ep39', title='Yield, and Remain Whole',
-    nugget='Stepping aside is not losing.',
-    nugget_sub='It is choosing where you really want to go.',
-    source='Tao Te Ching, chapter 22', tod='morning', rain=False, seed=39,
-    quotes=[('Yield and remain whole. Bend and be straight.', 'Tao Te Ching, chapter 22')])
+    id='ep39', title='Nose to Nose on a Tiny Wall',
+    nugget="Scoot around, and you're first to breakfast!",
+    source='Tao Te Ching, chapter 22', tod='morning', rain=False, seed=39, rules=True, tts='eleven')
 
 EP.lines([
-    ('n1a', 'narrator', 'The top of the back wall was one brick wide.'),
-    ('n1b', 'narrator', 'Just room enough for one cat.'),
-    ('n2', 'narrator', 'Tiger was halfway along it, on the way to the fish market, when Bruno jumped up at the other end.'),
-    ('n3', 'narrator', 'They met in the middle, nose to nose.'),
-    ('b1', 'bruno', 'Move.'),
-    ('t1', 'tiger', 'You move. I was here first.'),
-    ('n4a', 'narrator', 'Neither moved.'),
-    ('n4b', 'narrator', "Bruno's tail lashed. Tiger's fur stood up."),
-    ('n5a', 'narrator', 'They stared at each other while the sun climbed,'),
-    ('n5b', 'narrator', 'and the fish market opened, and the best heads went to the crows.'),
-    ('n6', 'narrator', 'At last, Bruno swiped. Tiger swiped back.'),
-    ('n7a', 'narrator', 'They both lost their footing, and tumbled off.'),
-    ('n7b', 'narrator', "Bruno, into Amma's washing."),
-    ('n7c', 'narrator', 'Tiger, into a puddle.'),
-    ('n8a', 'narrator', 'Tiger limped home, dripping.'),
-    ('n8b', 'narrator', 'And there was Whisker on the blue drum, finishing a fish head. A big one.'),
-    ('t2', 'tiger', 'How did you get that?'),
-    ('w1', 'whisker', 'I came along the wall behind you.'),
-    ('w2a', 'whisker', 'I got down, walked along the gutter,'),
-    ('w2b', 'whisker', 'and got back up past you both.'),
-    ('w3', 'whisker', 'You were very busy.'),
-    ('t3', 'tiger', 'You went around? You let him win?'),
-    ('w4', 'whisker', 'Win what? The wall?'),
-    ('w5a', 'whisker', 'Bruno got the washing.'),
-    ('w5b', 'whisker', 'You got the puddle.'),
-    ('w5c', 'whisker', 'I got breakfast.'),
-    ('w6', 'whisker', 'Who won?'),
-    ('w7', 'whisker', 'Next time, ask yourself where you are going.'),
-    ('w8', 'whisker', 'If you are going to the market, then go to the market.'),
-    ('w9', 'whisker', 'If you are going to prove you are stronger than Bruno, that is a different journey.'),
-    ('w10', 'whisker', 'And it usually ends in a puddle.'),
-    ('t4', 'tiger', 'But stepping aside feels like losing.'),
-    ('w11', 'whisker', 'Water steps aside for every stone in the stream.'),
-    ('w12', 'whisker', 'And it still reaches the sea.'),
-    ('n10', 'narrator', 'The next morning, Tiger met Bruno on the wall again.'),
-    ('n11a', 'narrator', 'Tiger hopped down without a word, trotted along the gutter,'),
-    ('n11b', 'narrator', 'and got to the market first.'),
-    ('n12', 'narrator', 'Bruno stood alone on the wall for a long time, looking confused.'),
-    ('w13', 'whisker', 'Stepping aside is not losing. It is choosing where you really want to go.'),
+    ('co1', 'narrator', '[whispers] One tiny wall. [playfully] And two very cross cats. Nose to nose.'),
+    ('cob', 'bruno', '[growling] Move.'),
+    ('cot', 'tiger', '[angry] You move!'),
+    ('co2', 'narrator', '[whispers] Bruno leaned. And Tiger leaned. And the wall was very... very... wobbly.'),
+    ('n1', 'narrator', '[warmly] The top of the back wall was one brick wide. [playfully] Just enough room for one cat.'),
+    ('n2', 'narrator', '[excited] Tiger was on his way to the fish market, for breakfast. [surprised] And hop! Up jumped Bruno, at the other end.'),
+    ('n3', 'narrator', '[whispers] They met in the middle. Nose to nose.'),
+    ('b1', 'bruno', '[growling] Move.'),
+    ('t1', 'tiger', '[angry] You move! I was here first!'),
+    ('n4', 'narrator', "[playfully] And nobody moved. Bruno's tail went swish. [whispers] And Tiger's fur went... pouf!"),
+    ('n5a', 'narrator', '[amused] The sun came up. And up. And up. [whispers] And still nobody moved.'),
+    ('n5b', 'narrator', '[excited] The fish market opened! [sad] And the crows had all the best bits.'),
+    ('n6', 'narrator', '[whispers] Then Bruno swiped. [excited] And Tiger swiped back!'),
+    ('n7a', 'narrator', '[playfully] Wobble... wobble... wobble... [shouting] Whoops!'),
+    ('n7b', 'narrator', "[laughing] Bruno landed in Amma's washing."),
+    ('n7c', 'narrator', '[playfully] And Tiger? Splash! In a puddle.'),
+    ('n8a', 'narrator', '[softly] Drip. Drip. Drip. All the way home.'),
+    ('n8b', 'narrator', '[amused] And there was Whisker, on the blue drum. With a fish head. A very big one.'),
+    ('t2', 'tiger', '[astonished] Where did you get that?'),
+    ('w1', 'whisker', '[amused] At the market. I walked right past you both.'),
+    ('w2', 'whisker', '[playfully] Down the bin, along the gutter, and up the crates.'),
+    ('w3', 'whisker', '[chuckles] I did say good morning. But you were very busy.'),
+    ('t3', 'tiger', '[upset] You went around? You let him win?'),
+    ('w4', 'whisker', '[curious] Win what, little one? The wall?'),
+    ('w5a', 'whisker', '[amused] Bruno won the washing.'),
+    ('w5b', 'whisker', '[amused] You won the puddle.'),
+    ('w5c', 'whisker', '[happily] And I won breakfast.'),
+    ('t4', 'tiger', '[small voice] But when I step aside... I feel small.'),
+    ('w6', 'whisker', '[softly] Oh, I know that one. [amused] I once stood nose to nose with a goat. For a whole day.'),
+    ('t5', 'tiger', '[curious] And who moved?'),
+    ('w7', 'whisker', "[laughing] Nobody! He was tied to a post. [warmly] And I missed my lunch, and my dinner."),
+    ('n9', 'narrator', '[laughing] And Tiger laughed so much that all the drips flew off.'),
+    ('n10', 'narrator', "[softly] That evening, Tiger sat and watched the stream. [whispers] It came to a big stone. And it didn't push. [playfully] It just went... swoosh. Around."),
+    ('t6', 'tiger', "[whispers] And it isn't small at all."),
+    ('n11', 'narrator', '[excited] And the next morning, up on the wall... guess who?'),
+    ('b2', 'bruno', '[growling] Move.'),
+    ('t7', 'tiger', '[cheerfully] Okay!'),
+    ('n12', 'narrator', '[playfully] And hop! Down he went. Along the gutter. Trot, trot, trot.'),
+    ('n13', 'narrator', '[excited] And who was first at the fish market? [happily] Tiger!'),
+    ('n14', 'narrator', '[amused] And Bruno stood on that wall for a long, long time. [whispers] He had won. But what had he won?'),
+    ('t8', 'tiger', '[happily] One for you. One for me. [softly] And one for Bruno. He missed his breakfast.'),
+    ('t9', 'tiger', "[curious] Has anybody ever told you to move? [playfully] I was so cross, I forgot I was hungry! [giggles] What do you forget, when you're cross?"),
+    ('w8', 'whisker', '[chuckles] I still say hello to that goat, you know. [warmly] From the other side of the road.'),
 ])
 
 # ------------------------------------------------------------------ Tiger's kinked tail (from story 15 onward)
@@ -795,12 +789,29 @@ def DRIP(a=1.0, at=T_HOME):
     return ('drops', at[0], at[1] - 150, 1.0, dict(a=a))
 
 
+# 0 cold open: nose to nose, then the wobble
+EP.shot('cold1', lines=['co1', 'cob', 'cot'], pre=0.4, gap=0.4, post=0.3, set='wall', sun=0.35, music='tension',
+        cam=move((585, 1080, 1.35), (582, 1005, 2.0)),
+        actors=[tiger_w(head=dict(brows=0.7, smile=-0.4)), bruno_w(head=ANGRY, tail_up=lash)])
+
+
+def lean(x0, face, a, t0=0.4):
+    def fn(tl, d):
+        k = smooth((tl - t0) / max(d - t0 - 1.0, 0.1))
+        return dict(x=x0, y=WT, face=face, phase=0.0, rot=face * a * k * (1 + 0.8 * math.sin(tl * 7) * k))
+    return fn
+
+
+EP.shot('cliffhanger', lines=['co2'], pre=0.3, post=1.1, set='wall', sun=0.35, cam=move((585, 1040, 1.6), (585, 1060, 1.95), shake=0.25),
+        actors=[tiger_w(lean(TXW, 1, 0.06), head=ANGRY, spiky=1.0), bruno_w(lean(BXW, -1, 0.06), head=ANGRY, tail_up=lash)])
+intro_slot(EP, set='wall', sun=0.2)
+
 # 1 title: the empty wall at sunrise
 EP.shot('title', dur=4.4, set='wall', sun=ease(0.0, 0.2), cam=move((540, 1300, 0.92), (540, 1240, 0.97)), music='intro',
         props_front=[WASH])
 
 # 2 one brick wide
-EP.shot('wall', lines=['n1a', 'n1b'], pre=0.4, gap=0.1, post=0.3, set='wall', sun=0.2, music='playful',
+EP.shot('wall', lines=['n1'], pre=0.4, post=0.3, set='wall', sun=0.2, music='playful',
         cam=move((330, 1190, 1.25), (420, 1150, 1.45)), sfx=[(0.6, 'footsteps'), (3.0, 'footsteps')],
         props_front=[WASH],
         actors=[tiger_w(route([(0.0, -260, WT), (1.0, 300, WT)]), head=dict(smile=0.6))])
@@ -820,10 +831,10 @@ EP.shot('move', lines=['b1', 't1'], pre=0.5, gap=0.6, post=0.5, set='wall', sun=
         actors=[tiger_w(head=dict(brows=0.7, smile=-0.4)), bruno_w(head=ANGRY)])
 
 # 5 neither moved
-EP.shot('stare', lines=['n4a', 'n4b'], pre=0.3, gap=0.3, post=0.3, set='wall', sun=0.35,
+EP.shot('stare', lines=['n4'], pre=0.3, post=0.3, set='wall', sun=0.35,
         cam=move((585, 1060, 1.5), (585, 1050, 1.7)),
-        actors=[tiger_w(head=ANGRY, spiky=lambda tl, d: smooth((tl - L0('stare', 'n4b', 0.5)) / 0.4)),
-                bruno_w(head=ANGRY, tail_up=lambda tl, d: lash(tl, d) if tl > L0('stare', 'n4b', 0.05) else 1.0)])
+        actors=[tiger_w(head=ANGRY, spiky=lambda tl, d: smooth((tl - L0('stare', 'n4', 0.85)) / 0.3)),
+                bruno_w(head=ANGRY, tail_up=lambda tl, d: lash(tl, d) if tl > L0('stare', 'n4', 0.3) else 1.0)])
 
 # 6 while the sun climbed
 EP.shot('sun', lines=['n5a'], pre=0.4, post=0.5, set='wall', sun=ease(0.3, 1.0), cam=move((560, 1290, 0.92), (560, 1250, 0.98)),
@@ -865,8 +876,9 @@ EP.shot('swipe', lines=['n6'], pre=0.3, post=0.3, set='wall', sun=1.0, cam=fixed
 
 
 # 9 they both tumbled off
-def wobble_fall(x0, face, dx, t0=1.5):
+def wobble_fall(x0, face, dx):
     def fn(tl, d):
+        t0 = max(L0('tumble', 'n7a', 0.8), 1.5)
         if tl < t0:
             w = smooth(tl / 0.5) * math.sin(tl * 13) * 0.16
             return dict(x=x0, y=WT, face=face, phase=0.0, rot=w)
@@ -875,8 +887,8 @@ def wobble_fall(x0, face, dx, t0=1.5):
     return fn
 
 
-EP.shot('tumble', lines=['n7a'], pre=0.2, post=0.2, set='wall', sun=1.0, cam=move((585, 1150, 1.25), (585, 1200, 1.15), shake=0.4),
-        sfx=[(1.5, 'whoosh'), (1.7, 'meow')], music='playful',
+EP.shot('tumble', lines=['n7a'], pre=0.2, post=0.6, set='wall', sun=1.0, cam=move((585, 1150, 1.25), (585, 1200, 1.15), shake=0.4),
+        sfx=[(1.5, 'whoosh'), (1.7, 'meow')],
         props_front=[WASH],
         actors=[tiger_w(wobble_fall(TXW, 1, -90), head=dict(brows=-0.7, mood='alert'), spiky=1.0),
                 bruno_w(wobble_fall(BXW, -1, 200), head=dict(brows=-0.7, mood='alert'))])
@@ -918,7 +930,7 @@ EP.shot('splash', lines=['n7c'], pre=0.7, post=0.6, set='wall', sun=1.0, cam=fix
 
 # 10 Tiger limps home
 LIMP = route([(0.0, 1180, 1900), (0.85, T_HOME[0] + 40, 1890)], step=0.045)
-EP.shot('limp', lines=['n8a'], pre=0.4, post=0.5, tod='morning', music='calm', fade=True, **NOPUD, rays=0.4,
+EP.shot('limp', lines=['n8a'], pre=0.4, post=0.5, tod='morning', fade=True, **NOPUD, rays=0.4,
         cam=move((640, 1520, 1.2), (600, 1540, 1.3)), sfx=[(0.5, 'footsteps'), (1.0, 'drips')],
         props_back=[WDRUM], props_front=[FISH()],
         actors=[whisker('sit', look=(0.1, 0.8), eye=0.6, head_dy=10, mouth=lambda tl, d: 0.5 * abs(math.sin(tl * 6)), talk=False),
@@ -951,7 +963,7 @@ def follow(tl, d):
     return (min(max(x + 60, 300), 1200), 1330, 0.9)
 
 
-EP.shot('detour', lines=['w2a', 'w2b'], pre=0.9, gap=1.2, post=1.0, set='wall', sun=0.6, tint=SEPIA, fade=True, music='playful',
+EP.shot('detour', lines=['w2'], pre=0.9, post=1.6, set='wall', sun=0.6, tint=SEPIA, fade=True, music='playful',
         cam=FnCam(follow), sfx=[(0.2, 'footsteps'), (1.9, 'thud'), (2.6, 'footsteps'), (4.4, 'footsteps'), (6.6, 'thud')],
         props_front=[WASH],
         actors=[tiger_w(head=ANGRY, spiky=1.0), bruno_w(head=ANGRY, tail_up=lash),
@@ -964,7 +976,7 @@ EP.shot('busy', lines=['w3'], pre=0.3, post=0.5, set='wall', sun=0.7, tint=SEPIA
 # 13 "You went around? You let him win?"
 TCLOSE = (T_HOME[0], T_HOME[1] - 190, 2.2)
 WCLOSE = (W_ON[0] + 10, W_ON[1] - 150, 2.0)
-EP.shot('around', lines=['t3'], pre=0.4, post=0.4, tod='morning', **NOPUD, rays=0.4, fade=True, music='calm',
+EP.shot('around', lines=['t3'], pre=0.4, post=0.4, tod='morning', **NOPUD, rays=0.4, fade=True,
         cam=move(TCLOSE, (T_HOME[0], T_HOME[1] - 195, 2.35)),
         props_back=[WDRUM], props_front=[DRIP()],
         actors=[whisker('sit'), tiger(look=(-0.8, -0.7), brows=-0.8, mood='alert', tail=0.4)])
@@ -989,44 +1001,31 @@ EP.shot('got3', lines=['w5c'], pre=0.3, post=0.4, tod='morning', **NOPUD, rays=0
         props_back=[WDRUM], props_front=[FISH(1.0)],
         actors=[whisker('sit', look=(0.0, 0.8), smile=0.9, eye=0.6)])
 
-EP.shot('who', lines=['w6'], pre=0.4, post=1.6, tod='morning', **NOPUD, rays=0.4,
-        cam=move((470, 1600, 1.55), TWO),
-        props_back=[WDRUM], props_front=[FISH(1.0), DRIP(0.6)],
-        actors=[whisker('sit', look=(0.7, 0.6), smile=0.5),
-                tiger(look=lambda tl, d: (-0.8, -0.6) if tl < L0('who', 'w6', 1.0) + 0.5 else (0.1, 0.8), brows=-0.5,
-                      head_dy=lambda tl, d: 10 * smooth((tl - L0('who', 'w6', 1.0) - 0.5) / 0.6), tail=0.1,
-                      mouth=lambda tl, d: 0.5 * math.sin(min(max((tl - L0('who', 'w6', 1.0) - 0.2) / 0.9, 0), 1) * math.pi), talk=False)])
-
-# 15 where are you going?
-EP.shot('next', lines=['w7', 'w8'], pre=0.4, gap=0.4, post=0.3, tod='morning', **NOPUD, rays=0.45, music='wise',
-        cam=move(WCLOSE, (WCLOSE[0] + 20, WCLOSE[1] + 10, 1.8)),
-        props_back=[WDRUM], props_front=[FISH(1.0)],
-        actors=[whisker('sit', look=(0.7, 0.6), smile=0.4, paw_raise=lambda tl, d: 0.5 * smooth((tl - L0('next', 'w8', 0.0)) / 0.5) * (1 - smooth((tl - L0('next', 'w8', 0.9)) / 0.5)))])
-
-EP.shot('prove', lines=['w9', 'w10'], pre=0.3, gap=0.2, post=0.5, tod='morning', **NOPUD, rays=0.45,
-        cam=move(TWO, (520, 1640, 1.7)),
-        props_back=[WDRUM], props_front=[FISH(1.0), DRIP(0.5)],
-        actors=[whisker('sit', look=(0.7, 0.6), smile=0.5),
-                tiger(look=lambda tl, d: (-0.8, -0.6) if tl < L0('prove', 'w10', 0.3) else (0.0, 0.9), brows=-0.4, tail=0.2,
-                      smile=lambda tl, d: -0.3 + 0.6 * smooth((tl - L0('prove', 'w10', 0.8)) / 0.5))])
-
-# 16 "But stepping aside feels like losing."
-EP.shot('losing', lines=['t4'], pre=0.3, post=0.3, tod='morning', **NOPUD, rays=0.45,
-        cam=move((T_HOME[0], T_HOME[1] - 195, 2.3), TCLOSE),
-        props_back=[WDRUM],
-        actors=[whisker('sit'), tiger(look=(-0.7, -0.5), brows=-0.7, smile=-0.3, tail=0.3)])
+# 15 heart to heart: the goat
+DAY = dict(tod='morning', **NOPUD, rays=0.45, props_back=[WDRUM])
+EP.shot('small', lines=['t4'], pre=0.6, post=0.5, music='sad', cam=close('tiger', T_HOME, 1.95, 2.2, scale=TS), props_front=[DRIP(0.4)], **DAY,
+        actors=[whisker('sit'), tiger(look=ease_look((0.1, 0.8), (-0.7, -0.6), 1.8, 2.6), eye=0.95, tail=0.1, **SAD)])
+EP.shot('goat', lines=['w6', 't5'], pre=0.3, gap=0.4, post=0.3, cam=move((480, 1610, 1.4), (478, 1615, 1.5)), props_front=[FISH(1.0), DRIP(0.3)], **DAY,
+        actors=[whisker('sit', look=ease_look((0.7, 0.6), (0.2, -0.2), 3, 4), smile=0.5, brows=-0.3),
+                tiger(look=(-0.8, -0.6), eye=1.05, brows=-0.5, tail=0.3, tilt=ease(0, 0.1, 4, 5))])
+EP.shot('post', lines=['w7'], pre=0.3, post=0.4, music='playful', cam=close('whisker', W_ON, 1.75, 1.95, scale=CAT), props_front=[FISH(1.0)], **DAY,
+        actors=[whisker('sit', look=(0.6, 0.5), smile=1.0, eye=0.7, tilt=giggle(0.05))])
+EP.shot('laugh', lines=['n9'], pre=0.2, post=0.7, cam=move((478, 1615, 1.5), (480, 1610, 1.4)),
+        props_front=[FISH(1.0), ('drops', T_HOME[0], T_HOME[1] - 150, 1.0, dict(a=ease(1, 0, 2.5, 3.8), w=190))], **DAY,
+        actors=[whisker('sit', look=(0.7, 0.6), smile=1.0, eye=0.6, tilt=giggle(0.04, 8)),
+                tiger(look=(-0.5, -0.4), eye=0.35, smile=1.4, brows=-0.3, tail=0.8, tilt=giggle(0.1, 14))])
 
 # 17 water and the stone
-EP.shot('stream', lines=['w11', 'w12'], pre=0.6, gap=0.8, post=1.0, set='stream', fade=True, music='reveal',
+EP.shot('stream', lines=['n10', 't6'], pre=0.6, gap=0.6, post=1.0, set='stream', fade=True, music='wise',
         cam=FnCam(lambda tl, d: (540, lerp(1760, 1180, smooth((tl - 3.0) / (d - 4.0))), lerp(1.3, 1.0, smooth((tl - 3.0) / (d - 4.0))))),
         sfx=[(0.2, 'drips'), (3.0, 'drips'), (6.0, 'drips')])
 
 # 18 the next morning
-EP.shot('again', lines=['n10'], pre=0.6, post=0.3, set='wall', sun=0.25, card='The next morning', fade=True, music='playful',
-        cam=move((585, 1010, 1.2), (585, 1020, 1.35)), sfx=[(0.4, 'footsteps')],
+EP.shot('again', lines=['n11', 'b2', 't7'], pre=0.6, gap=0.4, post=0.4, set='wall', sun=0.25, fade=True, music='playful',
+        cam=move((585, 1010, 1.3), (585, 1005, 1.9)), sfx=[(0.4, 'footsteps')],
         props_front=[WASH],
-        actors=[tiger_w(route([(0.0, 120, WT), (0.6, TXW, WT)]), head=dict(smile=0.3)),
-                bruno_w(route([(0.0, 1080, WT), (0.6, BXW, WT)]), head=ANGRY)])
+        actors=[tiger_w(route([(0.0, 120, WT), (0.4, TXW, WT)]), head=dict(smile=0.6)),
+                bruno_w(route([(0.0, 1080, WT), (0.4, BXW, WT)]), head=ANGRY)])
 
 TPATH = route([(0.0, TXW, WT), (0.1, TXW, WT), (0.24, 590, G, 'h'), (1.0, 1620, G)], step=0.06)
 
@@ -1037,7 +1036,7 @@ def follow_t(tl, d):
     return (min(max(st['x'] + 110, 585), 1500), lerp(1130, 1330, k), lerp(1.3, 0.95, k))
 
 
-EP.shot('hop', lines=['n11a'], pre=0.5, post=0.2, set='wall', sun=0.3,
+EP.shot('hop', lines=['n12'], pre=0.3, post=0.4, set='wall', sun=0.3,
         cam=FnCam(follow_t), sfx=[(1.2, 'thud'), (1.6, 'footsteps'), (3.4, 'footsteps')],
         props_front=[WASH],
         actors=[bruno_w(head=lambda tl, d: dict(brows=0.8 - 1.3 * smooth((tl / d - 0.15) / 0.2), smile=-0.4,
@@ -1045,8 +1044,8 @@ EP.shot('hop', lines=['n11a'], pre=0.5, post=0.2, set='wall', sun=0.3,
                 tiger_w(TPATH, head=dict(smile=0.7))])
 
 TM = route([(0.0, 1760, MKT[1] + 40), (0.55, MKT[0] - 60, MKT[1] + 40)], step=0.06)
-EP.shot('first', lines=['n11b'], pre=0.4, post=1.1, set='wall', sun=0.4, cam=move(MCAM, (MKT[0], 1450, 1.35)),
-        sfx=[(0.2, 'footsteps'), (2.0, 'bell'), (2.6, 'meow')], music='reveal',
+EP.shot('first', lines=['n13'], pre=0.4, post=1.1, set='wall', sun=0.4, cam=move(MCAM, (MKT[0], 1450, 1.35)),
+        sfx=[(0.2, 'footsteps'), (2.0, 'bell'), (2.6, 'meow')],
         props_back=[('market', MKT[0], MKT[1], 1.0, dict(heads=lambda tl, d: 6 if tl / d < 0.66 else 5))],
         props_front=[('fish', MKT[0] + 40, lambda tl, d: lerp(MKT[1] - 262, MKT[1] + 36, smooth((tl / d - 0.66) / 0.12) ** 2), 0.9,
                       dict(show=lambda tl, d: 1 if tl / d >= 0.66 else 0))],
@@ -1054,13 +1053,30 @@ EP.shot('first', lines=['n11b'], pre=0.4, post=1.1, set='wall', sun=0.4, cam=mov
                                       tail_up=1.0), WS)])
 
 # 19 Bruno, alone and confused
-EP.shot('confused', lines=['n12'], pre=0.4, post=0.7, set='wall', sun=1.0, late=ease(0.0, 0.8), fade=True, music='calm',
+EP.shot('confused', lines=['n14'], pre=0.4, post=0.7, set='wall', sun=1.0, late=ease(0.0, 0.8), fade=True,
         cam=move((700, 1040, 1.5), (700, 1100, 1.1)),
         props_front=[WASH, ('qmark', BXW - 100, WT - 300, 1.0, dict(a=ease(0, 1, 0.6, 1.2)))],
         actors=[bruno_w(lambda tl, d: dict(x=BXW, y=WT, face=-1 if math.sin(tl * 1.3) > -0.2 else 1, phase=0.0),
                         head=dict(brows=-0.6, smile=-0.2), tail_up=0.35)])
 
-# 20 the lesson card, then the source card
-END = dict(tod='sunset', **NOPUD, props_back=[WDRUM],
-           actors=[whisker('curl', eye=0.0, smile=1.0), Actor('tiger', 'curl', at=(520, 1850), scale=TS, eye=0.0, smile=0.9)])
-EP.shot('end', lines=['w13'], pre=0.8, post=2.0, cam=move((500, 1450, 1.3), (510, 1460, 1.38)), music='finale', **END)
+# 20 three fish heads
+def FISH3(n=3):
+    return [('fish', x, 1905, 1.0) for x in (470, 760, 850)[:n]]
+
+
+EP.shot('share', lines=['t8'], pre=0.6, post=0.6, tod='morning', fade=True, **NOPUD, rays=0.45, cam=move((500, 1640, 1.45), (520, 1660, 1.6)),
+        props_back=[WDRUM], props_front=FISH3(),
+        actors=[whisker('sit', look=(0.7, 0.7), smile=0.8), tiger(look=ease_look((-0.7, -0.5), (0.8, 0.5), 2.5, 3.5), smile=1.0, brows=-0.3, tail=0.9)])
+# 21 Tiger, to the children
+EP.shot('ask', lines=['t9'], pre=0.5, post=4.2, tod='morning', music='home', **NOPUD, rays=0.5, cam=move((515, 1650, 1.6), (505, 1630, 1.45)),
+        props_back=[WDRUM], props_front=FISH3(),
+        actors=[whisker('sit', look=(0.7, 0.6), smile=0.8, eye=0.8), tiger(look=EYES, brows=-0.2, smile=1.0, tail=0.8)])
+story_end(EP, 't9')
+# 22 the closing card
+EP.shot('end', lines=['w8'], pre=1.0, post=3.5, cam=move((500, 1450, 1.3), (510, 1460, 1.38)), music='wise', tod='sunset', **NOPUD, props_back=[WDRUM],
+        actors=[whisker('curl', eye=0.3, smile=1.0), Actor('tiger', 'curl', at=(520, 1850), scale=TS, eye=0.0, smile=0.9)])
+soften(EP, 'swipe', 'washing', 'splash')
+
+# the 2:59 download copy
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('sun', 'share', 'busy', 'confused'), hold={'ask': 2.2, 'end': 1.8})

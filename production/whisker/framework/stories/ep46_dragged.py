@@ -1,4 +1,5 @@
-"""Episode 46: Let It Go, or Be Dragged (addiction; Tao Te Ching ch. 46 + Zen saying).
+"""Episode 46: What's in Sultan's Little Bag? (was: Let It Go, or Be Dragged) (one more, one more; Tao Te Ching ch. 46).
+Remade 2026-12-22 like season 2: a tickly little bag, two paws that will not go home, and an empty fish tin. Voices: ElevenLabs.
 Episode-specific pieces in this file: the yellow house front with Sultan behind window bars ('house', full frame,
 with evening and Sultan-state options), paper bag of catnip ('bag', can dangle on a string), catnip heap ('nip'),
 top-down brick floor ('floor'), the gentle pastel "soft and swirly" overlay ('dream'), a colour-drain veil ('grey'),
@@ -10,55 +11,56 @@ import cairo
 import whisker.engine as E
 import whisker.score as SC
 from whisker.engine import *
+from whisker.remake import *
 from whisker.art import draw_head, cat_sit, cat_walk, TIGER, SULTAN, MEGH
 
 _spec = importlib.util.spec_from_file_location('ep44', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ep44_nonbeing.py'))
 M = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(M)      # patches: trimmed-silence synth, Tiger's kinked tail, no front drum, extra sounds
+_spec.loader.exec_module(M)      # patches: Tiger's kinked tail, no front drum, extra sounds
 X, hop, pulse, WALLTOP = M.X, M.hop, M.pulse, M.WALLTOP
 
-E.EXTRA_GAP, E.EXTRA_PRE, E.EXTRA_POST = 0.3, 0.15, 0.3
-
 EP = Episode(
-    id='ep46', title='Let It Go, or Be Dragged',
-    nugget="If you can't stop, it isn't a treat anymore.",
-    nugget_sub="It's a leash, and someone else is holding the other end.",
-    source='Tao Te Ching, chapter 46', tod='dusk', rain=False, seed=46,
-    quotes=[('There is no greater calamity than not knowing what is enough.', 'Tao Te Ching, chapter 46'),
-            ('Let go, or be dragged.', 'Zen saying')])
+    id='ep46', title="What's in Sultan's Little Bag?",
+    nugget="Hey, little bag! Who's the boss here?",
+    source='Tao Te Ching, chapter 46', tod='dusk', rain=False, seed=46, rules=True, tts='eleven')
 
 EP.lines([
-    ('n1', 'narrator', "Sultan's family had been away for a week. They came back with a little paper bag."),
-    ('s1', 'sultan', "A gift. It's called catnip. Try it."),
-    ('n2', 'narrator', 'Tiger sniffed. Then rolled in it.'),
-    ('n3', 'narrator', 'The whole world went soft and swirly and wonderful, and Tiger lay on the bricks, laughing at the clouds.'),
-    ('n4', 'narrator', 'The next morning, Tiger went back to the window.'),
-    ('t1', 'tiger', 'Is there more?'),
-    ('n5', 'narrator', 'There was a little more. Then a little less.'),
-    ('n6', 'narrator', 'Then Sultan, bored with it, started making Tiger beg.'),
-    ('s2', 'sultan', 'Sit. Roll over. Fetch the bottle cap.'),
-    ('g1', 'megh', "We're going to the river. Coming?"),
-    ('t2', 'tiger', 'Later.'),
-    ('m1', 'mithu', 'Will you play bottle cap?'),
-    ('t3', 'tiger', 'Not now.'),
-    ('n8', 'narrator', 'By the end of the week, Tiger hardly left the yellow house.'),
-    ('n9', 'narrator', 'The wonderful feeling grew shorter and shorter. In between, the alley felt grey and dull.'),
-    ('n11', 'narrator', 'One evening, Whisker came and sat beside Tiger, for a long time.'),
-    ('w1', 'whisker', "You haven't been on the wall all week."),
-    ('t4', 'tiger', "I've been busy."),
-    ('w2', 'whisker', 'With what?'),
-    ('n12', 'narrator', "Tiger opened a mouth to answer, and couldn't. There was nothing. Just the bag."),
-    ('w3', 'whisker', 'Tell me. When you first rolled in it, you had the bag. Who has whom now?'),
-    ('n13', 'narrator', 'Tiger looked up at Sultan, dangling the bag between the bars, and smirking.'),
-    ('t5', 'tiger', "It's hard to stop."),
-    ('w4', 'whisker', 'Yes. It will be hard for a few days. Then less hard.'),
-    ('w5', 'whisker', 'The river is still there. So is Megh. So is everything you stopped coming to.'),
-    ('w6', 'whisker', 'I am going up to the wall for the sunset. You can come, or not.'),
-    ('n15', 'narrator', "Tiger's paws wanted to stay. It took every bit of Tiger, to turn around."),
-    ('n16', 'narrator', 'It was hard for a few days. Then less hard.'),
-    ('n17', 'narrator', 'On the fourth evening, Tiger sat on the wall between Megh and Mithu, and watched the sun go down.'),
-    ('n18', 'narrator', 'It had colours in it again.'),
-    ('w7', 'whisker', "If you can't stop, it isn't a treat anymore. It's a leash, and someone else is holding the other end."),
+    ('co1', 'narrator', '[playfully] This is a bag. A very, very small bag. [whispers] And it told a cat what to do.'),
+    ('co2', 'sultan', '[smugly] Sit! And stay!'),
+    ('co3', 'narrator', "[whispers] And Tiger sat. And Tiger stayed. [worried] And when he wanted to go home... his paws wouldn't go."),
+    ('n1', 'narrator', '[warmly] Sultan had been away, on a holiday. And he came back with a little paper bag.'),
+    ('s1', 'sultan', "[proudly] A present. It is called catnip. [warmly] Try it."),
+    ('n2', 'narrator', '[whispers] So Tiger had a little sniff. [laughing] And then he was upside down!'),
+    ('n3', 'narrator', '[laughing] It was tickly. And it was giggly. And it was the funniest thing in the whole wide world.'),
+    ('n4', 'narrator', '[playfully] And the next morning, guess who was at the window?'),
+    ('t1', 'tiger', '[excited] Is there any more?'),
+    ('n5', 'narrator', '[softly] There was a bit more. [whispers] And then, a bit less.'),
+    ('n6', 'narrator', '[amused] And then Sultan had an idea.'),
+    ('s2', 'sultan', '[smugly] Sit! Roll over! And now, fetch the bottle cap!'),
+    ('g1', 'megh', "[cheerfully] We're going to the river! Are you coming?"),
+    ('t2', 'tiger', '[quietly] Later.'),
+    ('m1', 'mithu', '[hopefully] Tiger? Do you want to play bottle cap?'),
+    ('t3', 'tiger', '[quietly] Not now.'),
+    ('n8', 'narrator', "[sad] And soon, Tiger didn't go anywhere at all. He just sat, and looked up at the bag."),
+    ('n9', 'narrator', "[whispers] And it wasn't even tickly any more."),
+    ('n11', 'narrator', '[softly] And one evening, Whisker came, and sat down next to him. For a long, long time.'),
+    ('w1', 'whisker', '[gently] We miss you, up on the wall.'),
+    ('t4', 'tiger', "[quietly] I've been busy."),
+    ('w2', 'whisker', '[curious] Ooh. Busy doing what?'),
+    ('n12', 'narrator', '[whispers] Tiger opened his mouth. [sad] And nothing came out. There was only the bag.'),
+    ('w3', 'whisker', '[gently] Can I ask you a funny question? [curious] Have you got the bag? [whispers] Or has the bag got you?'),
+    ('n13', 'narrator', "[whispers] Tiger looked up. The bag went this way. And Tiger's head went this way. [surprised] And the bag went that way. And so did Tiger's head!"),
+    ('t5', 'tiger', "[crying] I want to go home, Whisker. [small voice] But my paws won't go."),
+    ('w4', 'whisker', '[softly] I know, little one. [amused] I had a fish tin, once. An empty one. I licked it for nine days.'),
+    ('t6', 'tiger', '[surprised] Nine days?'),
+    ('w5', 'whisker', '[chuckles] I missed two birthdays, and a wedding.'),
+    ('w6', 'whisker', "[warmly] The sun is going down. I'm going up to see it. [softly] There's a warm place, right next to me."),
+    ('n15', 'narrator', '[whispers] Sultan shook the bag. Shake, shake, shake. [breathless] And Tiger pulled... and he pulled... [excited] and he turned around!'),
+    ('n16', 'narrator', '[softly] The first night was hard. So Whisker stayed awake, too. [warmly] And the next night was a little bit easier.'),
+    ('n17', 'narrator', '[warmly] And then one evening, there was Tiger. Up on the wall, with Megh, and Mithu, and everybody.'),
+    ('n18', 'narrator', '[whispers] And the sky was orange again.'),
+    ('t7', 'tiger', "[curious] Is there something that always tells you, one more, one more? [playfully] I said, hey, little bag! I'm the boss of my paws! [giggles] And my paws said, hurray!"),
+    ('w7', 'whisker', '[amused] I still have that tin, you know. [warmly] I keep a flower in it.'),
 ])
 
 # ------------------------------------------------------------------ sounds
@@ -478,8 +480,20 @@ def W_(**k):
     return Actor('whisker', 'sit', at=WH, scale=CAT * 0.92, **k)
 
 
+# 0 cold open: the small bag, and who tells whom
+follow_bag = lambda amp, w: (lambda tl, d: (0.9 * math.sin(tl * w), -0.75))
+EP.shot('cold1', lines=['co1', 'co2'], pre=0.5, gap=0.4, post=0.3, tint=EVE, music='playful', **HB, cam=move((HOLD[0] + 20, 1000, 1.9), (590, 1080, 1.3)),
+        props_back=[HOUSE(eve=0.5, s_look=(0.3, 0.85), s_smile=0.7, s_eye=0.6, s_paw=0.9)], props_front=[DANGLE(22, 2.2)],
+        actors=[T_(look=follow_bag(22, 2.2), eye=1.1, tail=0.4)])
+EP.shot('cliffhanger', lines=['co3'], pre=0.3, post=1.2, tint=EVE, music='tension', **HB, cam=move((580, 1200, 1.2), (TG[0], 1400, 1.9)),
+        props_back=[HOUSE(eve=0.5, s_look=(0.3, 0.85), s_smile=0.8, s_eye=0.6, s_paw=0.9)], props_front=[DANGLE(22, 2.2)],
+        actors=[T_(look=lambda tl, d: (0.9 * math.sin(tl * 2.2), -0.75) if tl < L0('cliffhanger', 'co3', 0.55) else (0.0, 0.9), eye=1.05,
+                   brows=lambda tl, d: -0.9 * smooth((tl - L0('cliffhanger', 'co3', 0.5)) / 0.6), smile=-0.3, tail=0.2,
+                   paw_raise=lambda tl, d: 0.25 * abs(math.sin(tl * 9)) * smooth((tl - L0('cliffhanger', 'co3', 0.7)) / 0.3))])
+intro_slot(EP, tint=DAY, **HB, props_back=[HOUSE()])
+
 # 1 title: the yellow house, Sultan at his window, Tiger looking up
-EP.shot('title', dur=6.4, tint=DAY, music='intro', **HB, cam=move((540, 690, 0.8), (540, 715, 0.84)),
+EP.shot('title', dur=4.4, tint=DAY, music='intro', **HB, cam=move((540, 690, 0.8), (540, 715, 0.84)),
         props_back=[HOUSE(s_look=(0.2, 0.7), s_smile=0.4)], props_front=[DANGLE(10, 1.6)],
         actors=[T_(tail=lambda tl, d: 0.5 + 0.3 * math.sin(tl * 3), smile=0.3, eye=1.05)])
 
@@ -495,7 +509,7 @@ def bag_fall(tl, d):
     return 770 + 40 * q, lerp(WB + 40, GROUND + 6, q * q)
 
 
-EP.shot('gift', lines=['n1'], pre=0.5, post=0.8, tint=DAY, music='calm', **HB, cam=move(HCAM, (560, 1150, 1.08)),
+EP.shot('gift', lines=['n1'], pre=0.5, post=0.8, tint=DAY, **HB, cam=move(HCAM, (560, 1150, 1.08)),
         sfx=[(at('gift', 'n1', 0.78), 'rustle'), (at('gift', 'n1', 0.78, 0.75), 'thud')],
         props_back=[HOUSE(s_on=ease(0, 1, 0.4, 1.2), s_look=lambda tl, d: (0.3, 0.6) if tl < L0('gift', 'n1', 0.7) else (0.6, 0.9),
                           s_smile=0.5, s_paw=lambda tl, d: pulse(tl, L0('gift', 'n1', 0.7), 0.9))],
@@ -537,7 +551,7 @@ def t_high(tl, d):
                 mouth=0.35 + 0.3 * abs(math.sin(tl * 5.2)), talk=False)
 
 
-EP.shot('high', lines=['n3'], pre=0.5, post=0.6, tint=(1.03, 1.0, 1.0), music='reveal', **HB,
+EP.shot('high', lines=['n3'], pre=0.5, post=0.6, tint=(1.03, 1.0, 1.0), **HB,
         cam=FnCam(lambda tl, d: (540 + 22 * math.sin(tl * 0.7), 1000 + 18 * math.cos(tl * 0.55), 1.0 + 0.1 * smooth(tl / d))),
         sfx=[(0.2, 'sparkle'), (2.6, 'giggle'), (4.6, 'sparkle'), (5.6, 'giggle')],
         props_back=[('floor', 0, 0, 1.0), ('nip', 330, 1420, 1.3, dict(amt=0.6)), ('nip', 760, 1200, 1.1, dict(amt=0.4))],
@@ -553,7 +567,7 @@ def t_back(tl, d):
                 paw_raise=0.6 * smooth((tl - L0('more', 't1')) / 0.3))
 
 
-EP.shot('more', lines=['n4', 't1'], pre=0.7, gap=0.3, post=0.5, tint=MORN, card='The next morning', fade=True, music='calm', **HB,
+EP.shot('more', lines=['n4', 't1'], pre=0.7, gap=0.3, post=0.5, tint=MORN, fade=True, **HB,
         cam=move(HCAM, (560, 1160, 1.12)), sfx=[(0.1, 'footsteps')],
         props_back=[HOUSE(s_look=(0.3, 0.8), s_smile=0.3, s_eye=0.7)],
         actors=[X('tiger', t_back, CAT)])
@@ -597,7 +611,7 @@ def cap_fetch(tl, d):
     return TG[0] - 90, GROUND + 14
 
 
-EP.shot('tricks', lines=['n6', 's2'], pre=0.4, gap=0.6, post=2.3, tint=MORN, music='tension', **HB,
+EP.shot('tricks', lines=['n6', 's2'], pre=0.4, gap=0.6, post=2.3, tint=MORN, **HB,
         cam=move((560, 1160, 1.08), (560, 1150, 1.0)),
         sfx=[(at('tricks', 's2', 0.36), 'whoosh'), (at('tricks', 's2', 0.75), 'footsteps'), (at('tricks', 's2', 0.75, 2.2), 'tink')],
         props_back=[HOUSE(s_look=(0.3, 0.85), s_smile=0.7, s_eye=0.6, s_brows=0.3, s_paw=0.9, s_tilt=0.05)],
@@ -631,7 +645,7 @@ days = lambda tl, d: 0.5 - 0.5 * math.cos(tl * 2 * math.pi / 3.2)
 EP.shot('week', lines=['n8', 'n9'], pre=0.5, gap=0.4, post=1.0, tint=MORN, fade=True, **HB,
         cam=move((540, 1160, 1.08), (550, 1230, 1.2)),
         props_back=[HOUSE(eve=days, s_on=lambda tl, d: 1.0 if (tl % 6.4) < 3.6 else 0.0, s_look=(-0.6, 0.1), s_smile=0.0, s_eye=0.5)],
-        props_front=[GREY(ease(0.3, 0.7)), ('thinkb', TG[0] - 70, GROUND - 150, 0.9, dict(a=lambda tl, d: smooth((tl - L0('week', 'n9', 0.45)) / 0.8)))],
+        props_front=[GREY(ease(0.3, 0.7)), ('thinkb', TG[0] - 70, GROUND - 150, 0.9, dict(a=lambda tl, d: smooth((tl - L0('week', 'n9', 0.0)) / 0.8)))],
         actors=[Actor('tiger', 'curl', at=(TG[0] - 20, GROUND), scale=CAT, eye=0.8, head_lift=0.6, look=(0.1, -0.9))])
 
 # 13 one evening, Whisker comes and sits, for a long time
@@ -644,7 +658,7 @@ EP.shot('arrive', lines=['n11'], pre=0.6, post=1.3, tint=EVE, music='calm', fade
 
 # 14 "You haven't been on the wall all week." / "I've been busy." / "With what?"
 TWO = (470, 1400, 1.45)
-EP.shot('wall_q', lines=['w1', 't4', 'w2'], pre=0.6, gap=0.4, post=0.5, tint=EVE, music='wise', **HB,
+EP.shot('wall_q', lines=['w1', 't4', 'w2'], pre=0.6, gap=0.4, post=0.5, tint=EVE, **HB,
         cam=move(TWO, (480, 1390, 1.55)),
         props_back=[HOUSE(**EV, s_on=0)], props_front=[GREY(0.5)],
         actors=[W_(look=lambda tl, d: (0.0, 0.0) if tl < 0.5 else (0.7, 0.1)),
@@ -666,34 +680,32 @@ EP.shot('whom', lines=['w3'], pre=0.5, post=0.7, tint=EVE, **HB,
         actors=[W_(smile=0.2, eye=0.85, tilt=0.05)])
 
 # 17 Sultan dangles the bag between the bars, smirking; and there is the leash
-EP.shot('smirk', lines=['n13'], pre=0.4, post=1.0, tint=EVE, music='tension', **HB,
+EP.shot('smirk', lines=['n13'], pre=0.4, post=1.0, tint=EVE, **HB,
         cam=move((580, 1060, 1.3), (590, 1010, 1.42)), sfx=[(0.3, 'rustle'), (at('smirk', 'n13', 0.6), 'rustle')],
         props_back=[HOUSE(**EV, s_look=(0.3, 0.9), s_smile=0.9, s_eye=0.55, s_brows=0.4, s_paw=0.9, s_tilt=0.07)],
         props_front=[DANGLE(24, 3.0), GREY(0.5),
                      ('leash', lambda tl, d: HOLD[0] + 60 + swing(tl, d, 24, 3.0), HOLD[1] + 205, 1.0,
-                      dict(x1=TG[0], y1=GROUND - 235, a=lambda tl, d: 0.9 * smooth((tl - L0('smirk', 'n13', 0.55)) / 1.2), sag=40))],
-        actors=[T_(tail=0.1, eye=1.1, brows=-0.6, smile=-0.3, mood='alert')])
+                      dict(x1=TG[0], y1=GROUND - 235, a=lambda tl, d: 0.9 * smooth((tl - L0('smirk', 'n13', 0.75)) / 1.2), sag=40))],
+        actors=[T_(tail=0.1, eye=1.1, brows=-0.6, smile=-0.3, mood='alert', look=lambda tl, d: (0.95 * math.sin(tl * 3.0), -0.75),
+                   head_dx=lambda tl, d: 9 * math.sin(tl * 3.0))])
 
-# 18 "It's hard to stop." / "Yes. It will be hard for a few days. Then less hard."
-EP.shot('hard', lines=['t5', 'w4'], pre=0.5, gap=0.5, post=0.5, tint=EVE, music='wise', **HB,
-        cam=move((480, 1390, 1.55), (470, 1390, 1.65)),
-        props_back=[HOUSE(**EV, s_on=0)], props_front=[GREY(0.5)],
-        actors=[W_(smile=0.3, eye=0.8),
-                T_(tail=0.05, brows=-0.8, smile=-0.5, head_dy=8, look=lambda tl, d: (0.0, 0.8) if tl < L0('hard', 'w4') else (-0.7, -0.2))])
-
-# 19 "The river is still there. So is Megh."
-EP.shot('still', lines=['w5'], pre=0.4, post=0.6, tint=EVE, **HB,
-        cam=move((480, 1330, 1.4), (480, 1310, 1.5)),
-        props_back=[HOUSE(**EV, s_on=0)],
-        props_front=[GREY(0.4), ('thinkb', TG[0] + 10, GROUND - 330, 1.0, dict(mode='river', flip=-1, a=lambda tl, d: smooth((tl - 0.5) / 0.8)))],
-        actors=[W_(smile=0.4, eye=0.8),
-                T_(tail=0.2, brows=-0.4, look=lambda tl, d: (-0.7, -0.2) if tl < 1.2 else (-0.3, -0.8))])
+# 18 heart to heart: the fish tin
+EP.shot('hard', lines=['t5'], pre=0.5, post=0.5, tint=EVE, music='sad', **HB, cam=move((TG[0], 1400, 2.0), (TG[0], 1390, 2.25)),
+        props_back=[HOUSE(**EV, s_on=0)], props_front=[tear('tiger', TG, scale=CAT, a=ease(0, 1, 1.2, 2.2)), GREY(0.45)],
+        actors=[T_(tail=0.05, head_dy=0, look=ease_look((-0.7, -0.2), (0.0, 0.8), 2.0, 2.8), **SAD)])
+EP.shot('tin', lines=['w4'], pre=0.3, post=0.5, tint=EVE, **HB, cam=move((WH[0] + 30, 1380, 1.9), (WH[0] + 30, 1370, 2.15)),
+        props_back=[HOUSE(**EV, s_on=0)], props_front=[GREY(0.4)],
+        actors=[W_(smile=0.6, eye=0.8, brows=ease(-0.6, 0.0, 1.5, 2.5), look=ease_look((0.7, 0.1), (0.1, -0.5), 2.5, 3.5))])
+EP.shot('ninedays', lines=['t6', 'w5'], pre=0.3, gap=0.4, post=0.8, tint=EVE, music='playful', **HB, cam=move((480, 1390, 1.5), (470, 1390, 1.62)),
+        props_back=[HOUSE(**EV, s_on=0)], props_front=[GREY(0.3)],
+        actors=[W_(smile=1.0, eye=0.7, tilt=giggle(0.04, 6)),
+                T_(tail=0.3, look=(-0.7, -0.1), brows=-0.4, smile=lambda tl, d: 1.1 * smooth((tl - L0('ninedays', 'w5', 0.4)) / 0.5))])
 
 # 20 "I am going up to the wall for the sunset. You can come, or not."
 def w_go(tl, d):
     a = L0('invite', 'w6', 1.0) + 0.3
     if tl < a:
-        return dict(x=WH[0], y=WH[1], look=(0.7, 0.1) if tl > L0('invite', 'w6', 0.55) else (0.2, -0.6), eye=0.8, smile=0.3)
+        return dict(x=WH[0], y=WH[1], look=(0.7, 0.1) if tl > L0('invite', 'w6', 0.6) else (0.2, -0.6), eye=0.8, smile=0.3)
     return dict(x=WH[0] - 85 * (tl - a), y=WH[1], pose='walk', face=-1)
 
 
@@ -703,7 +715,7 @@ EP.shot('invite', lines=['w6'], pre=0.5, post=1.3, tint=EVE, **HB, cam=move((500
 
 # 21 Sultan shakes the bag. It takes every bit of Tiger to turn around.
 def turn_t():
-    return L0('turn', 'n15', 0.62)
+    return L0('turn', 'n15', 0.84)
 
 
 def t_turn(tl, d):
@@ -720,7 +732,7 @@ def leash_end(tl, d):
     return (TG[0] - 105 * max(0.0, tl - a) - (60 if tl > a else 0), GROUND - (235 if tl < a else 150))
 
 
-EP.shot('turn', lines=['n15'], pre=1.6, post=2.2, tint=EVE, music='reveal', **HB,
+EP.shot('turn', lines=['n15'], pre=0.6, post=2.6, tint=EVE, music='tension', **HB,
         cam=move((520, 1180, 1.08), (470, 1200, 1.04)),
         sfx=[(0.2, 'rustle'), (0.7, 'rustle'), (1.2, 'rustle'), (lambda: turn_t() + 0.9, 'tink'), (lambda: turn_t() + 0.1, 'footsteps')],
         props_back=[HOUSE(**EV, s_look=(0.2, 0.9), s_eye=0.7, s_paw=0.9,
@@ -737,7 +749,7 @@ EP.shot('turn', lines=['n15'], pre=1.6, post=2.2, tint=EVE, music='reveal', **HB
                 X('tiger', t_turn, CAT)])
 
 # 22 hard for a few days, then less hard (the alley at night, Whisker close by)
-EP.shot('days', lines=['n16'], pre=0.6, post=0.8, tod='night', set='alley', puddle_on=False, wet=0.3, rays=0.0, music='calm', fade=True,
+EP.shot('days', lines=['n16'], pre=0.6, post=0.8, tod='night', set='alley', puddle_on=False, wet=0.3, rays=0.0, music='home', fade=True,
         cam=move((440, 1640, 1.5), (430, 1620, 1.62)),
         props_front=[GREY(ease(0.5, 0.2))],
         actors=[Actor('whisker', 'sit', at=(560, 1800), scale=0.9, look=(-0.7, 0.3), eye=0.7, smile=0.3),
@@ -757,15 +769,26 @@ def wall_cats(tsmile=0.9):
             Actor('tiger', 'sit', at=(595, WALLTOP), scale=WCAT * 1.08, look=(0, -0.5), smile=tsmile, tail=0.7, eye=1.05)]
 
 
-EP.shot('sunset', lines=['n17', 'n18'], pre=0.6, gap=0.5, post=0.8, tod='sunset', props=False, puddle_on=False, wet=0.3, music='finale', fade=True,
-        rays=lambda tl, d: 0.05 + 0.2 * smooth((tl - L0('sunset', 'n18')) / 1.5), card='The fourth evening',
+EP.shot('sunset', lines=['n17', 'n18'], pre=0.6, gap=0.5, post=0.8, tod='sunset', props=False, puddle_on=False, wet=0.3, fade=True,
+        rays=lambda tl, d: 0.05 + 0.2 * smooth((tl - L0('sunset', 'n18')) / 1.5),
         cam=move((540, 1200, 1.5), (540, 1020, 1.12)), sfx=[(at('sunset', 'n18', 0.2), 'sparkle')],
         props_back=[WALL], props_front=[GREY(colour)],
         actors=wall_cats(ease(0.3, 1.0, 2.0, 6.0)))
 
-# 24 the lesson
-EP.shot('end', lines=['w7'], pre=0.8, post=1.4, tod='sunset', props=False, puddle_on=False, wet=0.3, rays=0.25,
+# 24 Tiger, to the children
+EP.shot('boss', lines=['t7'], pre=0.5, post=4.2, tod='sunset', props=False, puddle_on=False, wet=0.3, rays=0.25, music='home',
+        cam=move((595, WALLTOP - 110, 1.9), (580, 1080, 1.35)), props_back=[WALL],
+        actors=wall_cats()[:-1] + [Actor('tiger', 'sit', at=(595, WALLTOP), scale=WCAT * 1.08, look=EYES, smile=1.0, brows=-0.2, tail=0.7, eye=1.0,
+                                         paw_raise=lambda tl, d: 0.8 * smooth((tl - L0('boss', 't7', 0.75)) / 0.3))])
+story_end(EP, 't7')
+# 25 the closing card
+EP.shot('end', lines=['w7'], pre=1.0, post=3.5, tod='sunset', props=False, puddle_on=False, wet=0.3, rays=0.25, music='wise',
         cam=move((540, 1020, 1.12), (540, 960, 1.0)), props_back=[WALL], actors=wall_cats())
+soften(EP, 'gift', 'sniff', 'less', 'tricks', 'week')
+
+# the 2:59 download copy
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('mithu', 'ninedays', 'less', 'nothing'), hold={'boss': 2.2, 'end': 1.8})
 
 EP.build()
 for _s in EP.shots:

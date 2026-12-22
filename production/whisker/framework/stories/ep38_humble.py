@@ -1,4 +1,5 @@
-"""Episode 38: The Noble Takes the Humble as Its Root (respect).
+"""Episode 38: The Morning the Broom Went Missing (was: The Noble Takes the Humble as Its Root) (respect). Remade
+2026-12-22 like season 2: no swish in the morning, a very smelly lane, and a thank-you that sounds like a purr. Voices: ElevenLabs.
 Episode-specific pieces in this file: Kamla the sweeper (Amma from ep13 in a faded green sari, with a long broom
 that sweeps), the Holi mess (powder, broken pots, banana peels, paper plates) that can be swept away from one side,
 flies, stink lines, strolling rats, gulal bursts, Sultan holding his nose at his window, a closing 'source' card
@@ -12,6 +13,7 @@ import whisker.engine as E
 import whisker.score as SC
 from whisker import voices as _voices
 from whisker.engine import *
+from whisker.remake import *
 
 _spec = importlib.util.spec_from_file_location('ep28_forgotten', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ep28_forgotten.py'))
 _ep28 = importlib.util.module_from_spec(_spec)
@@ -19,47 +21,46 @@ _spec.loader.exec_module(_ep28)          # tail kink, trimmed synth, drain/litte
 _ep13 = _ep28._ep13
 Walker = _ep28.Walker
 
-_voices.VOICES['kamla'] = dict(voice='hf_alpha', speed=0.92, pitch=0.95, formant='preserved',
-                               eq='highpass=f=90,equalizer=f=300:t=q:w=1:g=2', gain_db=1)
 E.CAST['kamla'] = dict(pal=None, voice='kamla', size=1, sub='#dff5d2')
 
-QUOTES = [('The noble takes the humble as its root; the high takes the low as its foundation.', 'Tao Te Ching, chapter 39'),
-          ('Before enlightenment, chop wood, carry water.', 'Zen saying')]
-
 EP = Episode(
-    id='ep38', title='The Noble Takes the Humble as Its Root',
-    nugget='Respect the ones who hold the world together quietly.',
-    nugget_sub='You notice them most on the day they stop.',
-    source='Tao Te Ching, chapter 39', tod='morning', rain=False, seed=38, quotes=QUOTES)
+    id='ep38', title='The Morning the Broom Went Missing',
+    nugget='Swish, swish, swish! Give the broom a wave.',
+    source='Tao Te Ching, chapter 39', tod='morning', rain=False, seed=38, rules=True, tts='eleven')
 
 EP.lines([
-    ('n1a', 'narrator', 'Every morning, before the alley woke, Kamla came with her long broom.'),
-    ('n1b', 'narrator', 'Tiger hardly noticed her. She was just there, like the drums and the dustbins.'),
-    ('n1c', 'narrator', "Sometimes Tiger sat right in her way, and didn't move."),
-    ('k1', 'kamla', 'Shoo, little one.'),
-    ('t1', 'tiger', "Why do you bow your head to her? She's only the sweeper."),
-    ('w1', 'whisker', 'Only. Hmm.'),
-    ('n2a', 'narrator', 'The next day was Holi, and Kamla did not come.'),
-    ('n2b', 'narrator', 'Nor the day after. She had gone to her village for the festival.'),
-    ('n3a', 'narrator', 'By the second evening, the alley was a different place.'),
-    ('n3b', 'narrator', 'Coloured powder and broken pots everywhere. Banana peels. Paper plates in drifts.'),
-    ('n3c', 'narrator', 'The drain clogged and stank. Flies hung over everything in a buzzing cloud.'),
-    ('n3d', 'narrator', 'And the rats grew so bold, they strolled past the blue drum in daylight.'),
-    ('n4', 'narrator', 'Sultan, behind his window, held his nose.'),
-    ('n4b', 'narrator', 'Bruno moved out to the bridge.'),
-    ('t2', 'tiger', "It's disgusting! Who let it get like this?"),
-    ('w2a', 'whisker', 'Nobody let it.'),
-    ('w2b', 'whisker', 'Somebody simply stopped holding it back. Every day. Before you were awake.'),
-    ('n5', 'narrator', 'Tiger stood very still among the peels.'),
-    ('n6a', 'narrator', 'On the fourth morning, a familiar sound came down the lane.'),
-    ('n6b', 'narrator', 'Kamla looked at the mess, and sighed. She tucked up her sari, and began.'),
-    ('n7a', 'narrator', "Tiger didn't sit in her way. Tiger sat beside the wall, and watched the alley come back, one stroke at a time."),
-    ('n7b', 'narrator', 'When she reached the blue drum, Tiger walked over, and rubbed once against her ankle.'),
-    ('k2', 'kamla', 'Oho! And what did I do to deserve this?'),
-    ('t3', 'tiger', 'Everything.'),
-    ('n8', 'narrator', 'said Tiger, though to her it sounded like a purr.'),
-    ('n9', 'narrator', 'Whisker, on the drum, lowered his head to her as she passed. Tiger lowered too.'),
-    ('w5', 'whisker', 'Respect the ones who hold the world together, quietly.'),
+    ('co1', 'narrator', '[playfully] Swish. Swish. Swish. Every morning, somebody woke up the lane. [whispers] Do you know who?'),
+    ('co2', 'tiger', "[sleepily] It's only the broom."),
+    ('co3', 'narrator', '[whispers] And then, one morning... no swish. [worried] No swish at all. And a very, very funny smell.'),
+    ('n1a', 'narrator', '[warmly] Her name was Kamla. She came before the sun did, with a broom as tall as a tree.'),
+    ('n1b', 'narrator', '[amused] And Tiger always sat exactly where she was sweeping.'),
+    ('k1', 'kamla', '[chuckles] Shoo, little one! Shoo!'),
+    ('t1', 'tiger', '[curious] Whisker? Why do you bow your head to her? She only sweeps.'),
+    ('w1', 'whisker', '[softly] Hmm. [warmly] She says good morning to me. Every single day.'),
+    ('n2a', 'narrator', '[excited] Then came Holi! Colours in the air! Colours all over the ground!'),
+    ('n2b', 'narrator', '[softly] And Kamla went home to her village, to see her family.'),
+    ('n3a', 'narrator', '[amused] After one day, the lane looked a bit messy.'),
+    ('n3b', 'narrator', '[worried] And after two days... oh dear. Broken pots. Banana peels. Plates on top of plates.'),
+    ('n3c', 'narrator', '[playfully] The drain went glug. And then it went pooh! And all the flies came to have a look.'),
+    ('n3d', 'narrator', '[laughing] Even the rats came out for a walk, in the middle of the day!'),
+    ('n4', 'narrator', '[amused] Sultan held his nose.'),
+    ('n4b', 'narrator', '[amused] And Bruno packed up, and moved to the bridge.'),
+    ('t2', 'tiger', '[disgusted] Eww! I stepped in something! [upset] Who made all this mess?'),
+    ('w2a', 'whisker', '[amused] All of us, I think. [softly] We make it every day.'),
+    ('t2b', 'tiger', "[confused] Every day? But it's never here in the morning."),
+    ('w2b', 'whisker', '[softly] No. It never is.'),
+    ('n5', 'narrator', '[whispers] Tiger stood very still. And he thought about a swish.'),
+    ('t2c', 'tiger', '[small voice] It was her. Every single day, it was her. [sad] And I sat in her way.'),
+    ('n6a', 'narrator', '[whispers] And on the fourth morning, from very far away... swish.'),
+    ('n6b', 'narrator', '[softly] Kamla looked at the lane. She sighed a big, long sigh. And she began.'),
+    ('n7a', 'narrator', "[warmly] Tiger didn't sit in her way. He sat by the wall, and he watched the lane come back. One swish at a time."),
+    ('n7b', 'narrator', '[softly] And when she came to the blue drum, he walked up to her, and rubbed his head on her foot.'),
+    ('k2', 'kamla', '[laughing] Oho! And what did I do, to get this?'),
+    ('t3', 'tiger', '[softly] Everything.'),
+    ('n8', 'narrator', '[amused] But to Kamla, it only sounded like... purrrr.'),
+    ('n9', 'narrator', '[warmly] And when she went by, Whisker bowed his head. [softly] And this time, so did Tiger.'),
+    ('t4', 'tiger', "[whispers] Does somebody do nice things for you, while you're still asleep? [warmly] I didn't know, either. [giggles] Let's go and give them a purr."),
+    ('w5', 'whisker', "[chuckles] I was a very messy kitten, little one. Somebody swept up after me, too. [softly] I never found out who. So I say good morning to everybody."),
 ])
 
 # ------------------------------------------------------------------ sounds
@@ -492,6 +493,18 @@ def tipx(kx, sp, face=-1):
 
 SP = lambda tl, d: tl * 4.6            # sweeping stroke phase
 
+# cold open: swish, swish; then the morning with no swish
+EP.shot('cold1', lines=['co1', 'co2'], pre=1.0, gap=0.4, post=0.4, music='calm', **NOPUD, rays=0.4, tint=(1.0, 0.98, 1.02),
+        cam=move((640, 1500, 1.3), (610, 1600, 1.55)), sfx=[(0.2, 'swish'), (1.7, 'swish'), (3.2, 'swish'), (4.8, 'swish')],
+        props_back=[WDRUM, DRAIN(), K(ease(960, 880), sweep=1, sp=SP, phase=lambda tl, d: tl * 2.2)],
+        actors=[whisker(), Actor('tiger', 'curl', at=(560, 1895), scale=TS, eye=ease(0.0, 0.5, 6, 7), look=EYES)])
+EP.shot('cliffhanger', lines=['co3'], pre=0.5, post=1.0, tod='sunset', tint=SOUR, music='tension', **NOPUD, rays=0.2, fade=True,
+        cam=move((600, 1500, 1.25), (680, 1660, 1.6)), sfx=[(5.4, 'buzz')],
+        props_back=[WDRUM, DRAIN(True), ('mess', 0, 0, 1.0, dict(pop=False, amount=0.55))],
+        props_front=[('stink', DR[0], DR[1] - 20, 1.0, dict(a=ease(0.0, 1.0, 4.5, 6.0)))],
+        actors=[whisker(), tiger(look=lambda tl, d: (0.8 * math.sin(tl * 1.1), -0.2), eye=1.15, brows=-0.6, mood='alert')])
+intro_slot(EP, **NOPUD, props_back=[WDRUM, DRAIN()])
+
 # 1 title: dawn, the clean alley, Kamla already at work in the distance of the frame
 EP.shot('title', dur=6.4, cam=move((560, 860, 1.02), (560, 1040, 1.02)), music='intro', **NOPUD, rays=0.35,
         props_back=[WDRUM, DRAIN()], actors=[whisker()])
@@ -505,7 +518,7 @@ EP.shot('dawn', lines=['n1a'], pre=0.5, post=0.5, music='calm', **NOPUD, rays=0.
 # 3 just there, like the drums and the dustbins; Tiger in her way
 T_WAY = (585, 1892)
 KX3 = lambda tl, d: lerp(1080, 800, smooth(tl / (d * 0.55)))
-EP.shot('there', lines=['n1b', 'n1c', 'k1'], pre=0.4, gap=0.1, post=1.3, **NOPUD, rays=0.4,
+EP.shot('there', lines=['n1b', 'k1'], pre=0.4, gap=0.1, post=1.3, **NOPUD, rays=0.4,
         cam=move((660, 1500, 1.3), (640, 1560, 1.5)),
         sfx=[(0.5, 'swish'), (2.2, 'swish'), (4.0, 'swish'), (5.8, 'swish')],
         props_back=[WDRUM, DRAIN(),
@@ -571,7 +584,7 @@ EP.shot('bruno', lines=['n4b'], pre=0.2, post=0.5, tod='sunset', tint=SOUR, **NO
 TW = Walker('tiger', [(0.0, 1010, 1900), (0.1, 860, 1880), (0.17, 760, 1908), (0.25, T_HOME[0] + 40, T_HOME[1])], TS, tail_up=0.3, step=0.07,
             hd=lambda tl, d: 0.3 * (1 - smooth((tl / d - 0.2) / 0.05)))
 _ARR = 0.25
-EP.shot('disgust', lines=['t2', 'w2a', 'w2b'], pre=2.2, gap=0.55, post=0.8, tod='sunset', tint=SOUR, music='sad', **NOPUD, rays=0.2, fade=True,
+EP.shot('disgust', lines=['t2', 'w2a'], pre=2.2, gap=0.55, post=0.8, tod='sunset', tint=SOUR, music='sad', **NOPUD, rays=0.2, fade=True,
         cam=move((640, 1640, 1.4), (490, 1670, 1.72), 0.5, 6.0), sfx=[(0.2, 'footsteps'), (0.5, 'buzz')],
         props_back=[WDRUM, DRAIN(True), ('mess', 0, 0, 1.0, dict(pop=False))],
         props_front=[('flies', 800, 1700, 0.9, dict(n=10))],
@@ -579,11 +592,17 @@ EP.shot('disgust', lines=['t2', 'w2a', 'w2b'], pre=2.2, gap=0.55, post=0.8, tod=
                 Seq(TW, Actor('tiger', 'sit', at=(T_HOME[0] + 40, T_HOME[1]), scale=TS, look=(-0.8, -0.5), brows=0.5, mood='alert', tail=0.3, fur_spiky=0.3,
                       paw_raise=lambda tl, d: 0.6 * smooth((tl - L0('disgust', 't2', 0.4)) / 0.3) * (1 - smooth((tl - L0('disgust', 't2', 1.0)) / 0.5))), _ARR)])
 
-# 11 Tiger stood very still among the peels
-EP.shot('still', lines=['n5'], pre=0.8, post=1.3, tod='sunset', tint=SOUR, music='reveal', **NOPUD, rays=0.2,
-        cam=move((640, 1800, 2.1), (635, 1780, 2.6)),
+MESSY = dict(tod='sunset', tint=SOUR, **NOPUD, rays=0.2)
+EP.shot('never_here', lines=['t2b', 'w2b'], pre=0.2, gap=0.6, post=0.7, **MESSY, cam=move((490, 1670, 1.72), (480, 1665, 1.85)),
         props_back=[WDRUM, DRAIN(True), ('mess', 0, 0, 1.0, dict(pop=False))],
-        actors=[tiger((T_HOME[0] + 40, T_HOME[1]), look=lambda tl, d: (-0.6, -0.4) if tl < 1.2 else (0.5, 0.8), eye=1.15, brows=-0.7, blink=False,
+        actors=[whisker(eye=0.5, eye_open_r=0.0, look=(0.8, 0.6), head_lift=0.45, smile=0.3),
+                tiger((T_HOME[0] + 40, T_HOME[1]), look=(-0.8, -0.5), eye=1.05, brows=ease(0.3, -0.6, 1, 3), tail=0.3, tilt=0.08)])
+
+# 11 Tiger stood very still among the peels
+EP.shot('still', lines=['n5', 't2c'], pre=0.6, gap=0.4, post=0.8, tod='sunset', tint=SOUR, music='sad', **NOPUD, rays=0.2,
+        cam=move((640, 1790, 2.1), (635, 1775, 2.5)),
+        props_back=[WDRUM, DRAIN(True), ('mess', 0, 0, 1.0, dict(pop=False))],
+        actors=[tiger((T_HOME[0] + 40, T_HOME[1]), look=lambda tl, d: (0.5, 0.8) if tl < L0('still', 't2c') else EYES, eye=1.05, brows=-0.8, smile=-1.0, blink=False,
                       tail=0.1, breathe=0.2)])
 
 # 12 the fourth morning: swish, swish
@@ -605,7 +624,7 @@ EP.shot('return', lines=['n6a', 'n6b'], pre=1.0, gap=0.9, post=0.9, card='The fo
 T_WALL = (505, 1795)
 KX13 = lambda tl, d: lerp(1010, 730, tl / d)
 CL13 = lambda tl, d: tipx(KX13(tl, d), SP(tl, d)) + 10
-EP.shot('sweep', lines=['n7a'], pre=0.5, post=1.5, music='wise', **NOPUD, rays=lambda tl, d: 0.3 + 0.3 * tl / d,
+EP.shot('sweep', lines=['n7a'], pre=0.5, post=1.0, music='wise', **NOPUD, rays=lambda tl, d: 0.3 + 0.3 * tl / d,
         cam=move((660, 1560, 1.3), (630, 1560, 1.4)),
         sfx=[(k * 1.37, 'swish') for k in range(8)],
         props_back=[WDRUM, ('drain', DR[0], DR[1], 0.9, dict(removed=lambda tl, d: 0 if CL13(tl, d) > DR[0] else 99)),
@@ -622,7 +641,7 @@ TA = Walker('tiger', [(0.0, T_WALL[0], T_WALL[1]), (0.06, T_WALL[0], T_WALL[1]),
             eye=lambda tl, d: 1.0 if tl / d < 0.28 else (0.0 if tl / d < 0.52 else 0.9),
             hd=lambda tl, d: 0.25 * smooth((tl / d - 0.27) / 0.05) * (1 - smooth((tl / d - 0.5) / 0.06)))
 _K2 = lambda k=0.0: L0('ankle', 'k2', k)
-EP.shot('ankle', lines=['n7b', 'k2'], pre=0.4, gap=1.0, post=0.7, music='reveal', **NOPUD, rays=0.55, tint=GOLD, fade=True,
+EP.shot('ankle', lines=['n7b', 'k2'], pre=0.4, gap=1.0, post=0.7, music='home', **NOPUD, rays=0.55, tint=GOLD, fade=True,
         cam=FnCam(lambda tl, d: tuple(lerp(a, b, smooth((tl - _K2() + 0.9) / 1.2)) for a, b in zip((690, 1740, 1.9), (678, 1540, 1.35)))),
         sfx=[(0.6, 'footsteps')],
         props_back=[WDRUM, DRAIN(), ('heap', 560, KY + 34, 0.95, dict(n=1.0)),
@@ -638,7 +657,7 @@ EP.shot('everything', lines=['t3', 'n8'], pre=0.5, gap=0.5, post=0.7, **NOPUD, r
 
 # 16 Whisker lowers his head as she passes; Tiger lowers too
 _N9 = lambda k=0.0: L0('bow', 'n9', k)
-EP.shot('bow', lines=['n9'], pre=0.5, post=2.3, music='finale', **NOPUD, rays=0.6, tint=GOLD, fade=True,
+EP.shot('bow', lines=['n9'], pre=0.5, post=0.9, **NOPUD, rays=0.6, tint=GOLD, fade=True,
         cam=move((600, 1560, 1.25), (520, 1620, 1.5)), sfx=[(0.3, 'swish'), (2.0, 'swish'), (3.8, 'swish'), (5.8, 'swish')],
         props_back=[WDRUM, DRAIN(), K(ease(700, 1190), face=1, sweep=1, sp=SP, phase=lambda tl, d: tl * 2.0),
                     ('heap', lambda tl, d: tipx(lerp(700, 1190, smooth(tl / d)), SP(tl, d), 1) + 60, KY + 30, 0.95, dict(n=1.0))],
@@ -648,8 +667,16 @@ EP.shot('bow', lines=['n9'], pre=0.5, post=2.3, music='finale', **NOPUD, rays=0.
                       eye=lambda tl, d: 1.0 - 0.9 * smooth((tl - _N9(0.85)) / 0.6), smile=0.6, tail=0.6, blink=False,
                       head_dy=lambda tl, d: 20 * smooth((tl - _N9(0.8)) / 0.8), tilt=lambda tl, d: 0.05 * smooth((tl - _N9(0.8)) / 0.8))])
 
-# 17 the lesson card
-EP.shot('end', lines=['w5'], pre=0.8, post=3.5, **NOPUD, cam=move((560, 1450, 1.3), (570, 1460, 1.4)), rays=0.5,
+# 17 Tiger, to the children
+EP.shot('purr_them', lines=['t4'], pre=0.6, post=4.2, music='home', **NOPUD, rays=0.6, tint=GOLD, fade=True, cam=move((500, 1660, 1.75), (520, 1630, 1.6)),
+        sfx=[(0.3, 'purr')], props_back=[WDRUM, DRAIN()],
+        actors=[whisker(eye=0.4, eye_open_r=0.0, look=(0.8, 0.5), head_lift=0.4, smile=0.8), tiger(look=EYES, eye=1.0, brows=-0.2, smile=0.8, tail=0.8)])
+story_end(EP, 't4')
+# 18 the closing card
+EP.shot('end', lines=['w5'], pre=1.0, post=3.5, music='wise', **NOPUD, cam=move((560, 1450, 1.3), (570, 1460, 1.4)), rays=0.5,
         props_back=[WDRUM, DRAIN(), ('broomlean', 520, 1745, 0.8)],
-        actors=[whisker(eye=0.0, smile=1.0), Actor('tiger', 'curl', at=(640, 1890), scale=TS, eye=0.0, smile=0.8)])
+        actors=[whisker(eye=0.0, eye_open_r=0.5, smile=1.0), Actor('tiger', 'curl', at=(640, 1890), scale=TS, eye=0.0, smile=0.8)])
 
+# the 2:59 download copy
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('there', 'bruno'), hold={'purr_them': 2.2, 'end': 1.8})

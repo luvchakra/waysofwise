@@ -1,4 +1,5 @@
-"""Episode 47: Those Who Know Do Not Speak (bragging).
+"""Episode 47: The Rat as Big as a Goat (was: Those Who Know Do Not Speak) (bragging). Remade 2026-12-22 like season 2:
+big stories, one cheeky rat, a quiet grey cat, and the day Whisker said he could fly. Voices: ElevenLabs.
 Episode-specific pieces: low brick 'bwall' the cats sit on (with a drain hole), brag bubble 'brag' (rat tally, rat
 growing to dog and goat size), rat47 (runner, limp when caught), cats as props with eat/lick poses (catx), leap blur
 'streak', dust puff, sweat drop, sparkle eyes, small fish 'sfish', squeak sound, at() line-synced times.
@@ -11,6 +12,7 @@ import whisker.engine as E
 import whisker.score as SC
 from whisker import voices
 from whisker.engine import *
+from whisker.remake import *
 
 
 def _lib(name, fn):
@@ -31,42 +33,45 @@ voices.VOICES['kesar'] = dict(voice='am_puck', speed=1.0, pitch=1.05, formant='p
 E.CAST['kesar'] = dict(pal=KESAR, voice='kesar', size=0.92, sub='#ffc9a0')
 
 EP = Episode(
-    id='ep47', title='Those Who Know Do Not Speak',
-    nugget='Real ability rarely needs announcing.',
-    nugget_sub='It shows when the moment comes, and then it quietly goes back to eating its fish.',
-    source='Tao Te Ching, chapter 56', tod='morning', rain=False, seed=47,
-    quotes=[('Those who know do not speak. Those who speak do not know.', 'Tao Te Ching, chapter 56')])
+    id='ep47', title='The Rat as Big as a Goat',
+    nugget='Shhh... keep your eye on the quiet cat!',
+    source='Tao Te Ching, chapter 56', tod='morning', rain=False, seed=47, rules=True, tts='eleven')
 
 EP.lines([
-    ('n1', 'narrator', "Kesar had a new story every day. And all of them were about Kesar."),
-    ('k1', 'kesar', "Twelve rats! Last night, behind the bakery. Twelve!"),
-    ('k1b', 'kesar', "One was the size of a dog."),
-    ('m1', 'mithu', "Ooooh!"),
-    ('k2', 'kesar', "I'm the best ratter in this whole town. Probably in two towns."),
-    ('n2', 'narrator', "Tiger listened with shining eyes. Tiger listened the next day too, when it was fifteen rats."),
-    ('n2b', 'narrator', "And the day after, when one of them had been the size of a goat."),
-    ('n3', 'narrator', "Nobody listened to Megh, who never said anything about rats at all."),
-    ('n3b', 'narrator', "She mostly sat on the wall, quiet, grooming her torn ear."),
-    ('t1', 'tiger', "Kesar's amazing!"),
-    ('w1', 'whisker', "Kesar talks amazingly. We'll see."),
-    ('n4', 'narrator', "They saw that very evening."),
-    ('n5', 'narrator', "A rat came out of the drain. A real one. Fat, and grey, and bold."),
-    ('n5b', 'narrator', "It ran straight across the alley, toward Amma's fish cart."),
-    ('m2', 'mithu', "Kesar! A rat! Get it!"),
-    ('n6', 'narrator', "Kesar stood up. He looked at the rat. He sat back down."),
-    ('k3', 'kesar', "I'll let this one go. Too small. Not worth my time."),
-    ('n7', 'narrator', "The rat was already at the cart, pulling at a fish."),
-    ('n8', 'narrator', "There was a grey blur off the far wall. A thump. A squeak."),
-    ('n9', 'narrator', "And then Megh was trotting back across the alley, with the rat in her jaws."),
-    ('n9b', 'narrator', "She dropped it in front of Amma, who clapped her hands, and gave her the fish it had been stealing."),
-    ('n10', 'narrator', "Megh carried the fish to the blue drum, lay down, and began to eat. She hadn't said a word."),
-    ('n11', 'narrator', "Tiger looked at Kesar, who was very busy washing his paw. Then at Megh."),
-    ('t2', 'tiger', "How many rats have you caught?"),
-    ('g1', 'megh', "I don't count."),
-    ('t3', 'tiger', "The loud one did nothing. The quiet one did everything."),
-    ('w2', 'whisker', "It is often that way."),
-    ('w3', 'whisker', "A cat who has to tell you, usually hasn't."),
-    ('w4', 'whisker', "A cat who has, usually doesn't need to."),
+    ('co1', 'kesar', '[boastfully] It was a rat as big as a goat! [proudly] And I caught it. With one paw!'),
+    ('co2', 'narrator', "[amused] That's what Kesar said. [whispers] And then, that very evening, a rat came out of the drain. [playfully] A real one."),
+    ('co3', 'narrator', '[whispers] And everybody turned round... and looked at Kesar.'),
+    ('n1', 'narrator', '[warmly] Kesar had a new story every day. [amused] And every story was about Kesar.'),
+    ('k1', 'kesar', '[boastfully] Twelve rats! Last night, behind the bakery. Twelve!'),
+    ('k1b', 'kesar', '[whispers] And one was as big as a dog.'),
+    ('m1', 'mithu', '[amazed] Ooooh!'),
+    ('k2', 'kesar', "[proudly] I'm the best rat catcher in the whole town. Maybe in two towns!"),
+    ('n2', 'narrator', '[softly] Tiger listened, with big, shiny eyes. [amused] And the next day, it was fifteen rats!'),
+    ('n2b', 'narrator', '[playfully] And the day after that... one of them was as big as a goat!'),
+    ('n3', 'narrator', "[softly] And nobody asked Megh. She sat at the end of the wall, washing her ear. She didn't say anything about rats at all."),
+    ('t1', 'tiger', "[excited] Kesar is amazing! [sighs] I've only ever caught a sock."),
+    ('w1', 'whisker', '[amused] A sock is very hard to catch.'),
+    ('n4', 'narrator', '[softly] And then it was evening. [whispers] And something moved.'),
+    ('n5', 'narrator', '[whispers] A rat came out of the drain. [playfully] A big, fat, cheeky one.'),
+    ('n5b', 'narrator', "[excited] And off it ran, all the way across the lane, to Amma's fish cart!"),
+    ('m2', 'mithu', '[shouting] Kesar! A rat! Get it!'),
+    ('n6', 'narrator', '[whispers] Kesar stood up. He looked at the rat. The rat looked at him. [amused] And Kesar sat down again.'),
+    ('k3', 'kesar', "[nervously] I'll let that one go. It's... it's much too small for me."),
+    ('n7', 'narrator', '[worried] And the rat had got hold of a fish!'),
+    ('n8', 'narrator', '[whispers] And then... [excited] whoosh! Something grey! Thump! Squeak!'),
+    ('n9', 'narrator', '[happily] It was Megh! And here she came, trotting back, with the rat.'),
+    ('n9b', 'narrator', '[playfully] Plop! And the rat ran all the way home. [happily] Amma clapped her hands. [warmly] And she gave Megh the fish.'),
+    ('n10', 'narrator', "[softly] So Megh took her fish to the blue drum, and had her supper. [whispers] She didn't say one word."),
+    ('n11', 'narrator', '[amused] Kesar was very, very busy, washing one paw. [softly] So Tiger went over to Megh.'),
+    ('t2', 'tiger', '[whispers] Megh? How many rats have you caught?'),
+    ('g1', 'megh', "[casually] Hmm? Oh. I don't count."),
+    ('t3', 'tiger', "[confused] Whisker? Why didn't she tell us?"),
+    ('w2', 'whisker', '[gently] Did anybody ask her?'),
+    ('t4', 'tiger', '[small voice] No. [softly] We were all looking at Kesar.'),
+    ('w3', 'whisker', '[softly] I told big stories too, once. [amused] I said that I could fly. [warmly] I only wanted somebody to come and sit with me.'),
+    ('t5', 'tiger', '[softly] Oh. Maybe Kesar wants that, too.'),
+    ('t6', 'tiger', "[curious] Who is the quiet one, where you are? [whispers] I asked Megh just one more question. [giggles] And now I know where all the rats live!"),
+    ('w4', 'whisker', "[amused] I never did learn to fly, you know. [chuckles] But I'm very good at sitting."),
 ])
 
 # ================================================================ sounds
@@ -543,11 +548,26 @@ def amma(**k):
     return ('amma', AMMA[0], AMMA[1], CSC, k)
 
 
+# ---- cold open
+EP.shot('cold1', lines=['co1'], pre=0.4, post=0.3, music='playful', tint=WARM, **BASE, cam=move((690, 1150, 2.0), (680, 1140, 2.15)),
+        props_back=[WALL, Ks(look=(-0.3, 0.3), paw_raise=0.8, head_dy=-8, brows=0.3)],
+        props_front=[('brag', 560, 1010, 1.0, dict(tail=(1, 1), kind='goat', a=lambda tl, d: smooth((tl - 0.6) / 0.35),
+                                                  big=lambda tl, d: smooth((tl - 1.2) / 1.6)))])
+CRX = lambda tl, d: float(np.interp(tl, [at('co2', 0.5), at('co2', 0.75), at('co2', 1.0)], [DRAIN[0], DRAIN[0] - 110, DRAIN[0] - 120]))
+EP.shot('cold2', lines=['co2'], pre=0.3, post=0.3, tod='sunset', music='tension', tint=GOLD, fade=True, **BASE,
+        cam=move((800, 1380, 1.7), (840, 1430, 2.5)),
+        props_back=[WALL, ('rat47', CRX, DRAIN[1] + 12, 0.85, dict(face=-1, run=lambda tl, d: 1.0 if at('co2', 0.5) < tl < at('co2', 0.75) else 0.0,
+                                                                   show=lambda tl, d: 1 if tl > at('co2', 0.48) else 0))])
+EP.shot('cliffhanger', lines=['co3'], pre=0.3, post=1.2, tod='sunset', tint=GOLD, **BASE, cam=move((760, 1400, 1.6), (735, 1230, 2.3)),
+        props_back=[WALL, Ks(look=(-0.6, 0.6), smile=0.0, brows=-0.4, eye_open=1.25), Tg(872, 1640, look=(-0.2, -0.8), smile=0.6), Mg(968, 1690, look=(-0.6, -0.8)),
+                    ('sweat', K_AT[0] + 78, K_AT[1] - 240, 1.0, dict(a=lambda tl, d: smooth((tl - at('co3', 0.9)) / 0.4)))])
+intro_slot(EP, tint=WARM, **BASE, props_back=[WALL, SDRUM])
+
 # ---- morning: the boasting
-EP.shot('title', cam=move((700, 1300, 1.2), (740, 1330, 1.45)), music='intro', tint=WARM, **BASE,
+EP.shot('title', dur=4.4, cam=move((700, 1300, 1.2), (740, 1330, 1.45)), music='intro', tint=WARM, **BASE,
         props_back=[WALL, SDRUM, Gs(), Ks(talk=0, mouth=lambda tl, d: 0.5 + 0.5 * math.sin(tl * 9), paw_raise=0.6), Tg(), Mg()])
 
-EP.shot('intro', lines=['n1'], pre=0.3, post=0.3, music='playful', tint=WARM, **BASE,
+EP.shot('intro', lines=['n1'], pre=0.3, post=0.3, tint=WARM, **BASE,
         cam=move((740, 1330, 1.45), (735, 1280, 1.9)),
         props_back=[WALL, Gs(), Ks(talk=0, mouth=lambda tl, d: 0.5 + 0.5 * math.sin(tl * 9),
                                    paw_raise=lambda tl, d: 0.5 + 0.4 * math.sin(tl * 2.2), head_dy=-6), Tg(), Mg()])
@@ -583,16 +603,16 @@ EP.shot('goat', lines=['n2b'], pre=0.1, post=0.4, tint=COOL, **BASE, sfx=[(AT('n
         props_front=[('brag', 560, 1010, 1.0, dict(tail=(1, 1), kind='goat', a=lambda tl, d: smooth((tl - 0.4) / 0.35),
                                                   big=lambda tl, d: smooth((tl - at('n2b', 0.4)) / 1.6)))])
 
-EP.shot('megh', lines=['n3', 'n3b'], pre=0.3, gap=0.2, post=0.5, music='calm', tint=COOL, **BASE,
+EP.shot('megh', lines=['n3'], pre=0.3, post=0.5, tint=COOL, **BASE,
         cam=move((700, 1340, 1.6), (900, 1200, 2.5), 0.5, 5.5),
         props_back=[WALL, Gs(), Ks(talk=0, mouth=lambda tl, d: 0.5 + 0.5 * math.sin(tl * 9), paw_raise=0.6), Tg(), Mg()])
 
 # ---- on the drum
 TD = dict(look=(0.8, 0.05))
-EP.shot('amazing', lines=['t1', 'w1'], pre=0.3, gap=0.7, post=0.6, music='wise', tint=WARM, **BASE,
+EP.shot('amazing', lines=['t1', 'w1'], pre=0.3, gap=0.7, post=0.6, tint=WARM, **BASE,
         cam=move(G.TWO, (318, 1335, 2.2)),
         props_back=[G.DRUM],
-        actors=[G.T(smile=0.8, eye=1.2), G.Wk(eye=lambda tl, d: 0.3 + 0.35 * smooth((tl - at('w1')) / 0.6), smile=0.4)])
+        actors=[G.T(smile=0.8, eye=1.2), G.Wk(eye=lambda tl, d: 0.3 + 0.35 * smooth((tl - at('w1')) / 0.6), smile=0.8)])
 
 # ---- evening: the real rat
 RX = lambda tl, d: float(np.interp(tl, [at('n5', 0.05), at('n5', 0.3), at('n5', 1.0)], [DRAIN[0], DRAIN[0] - 110, DRAIN[0] - 120]))
@@ -621,7 +641,7 @@ EP.shot('getit', lines=['m2'], pre=0.1, post=0.2, tod='sunset', tint=GOLD, **BAS
                     Mg(968, lambda tl, d: 1690 - abs(math.sin(tl * 9)) * 26, look=(-0.6, -0.8), eye_open=1.35, fur_spiky=0.5)])
 
 _s3 = lambda f: at('n6', f)
-EP.shot('stand', lines=['n6'], pre=0.2, post=0.3, tod='sunset', tint=GOLD, music='none', **BASE,
+EP.shot('stand', lines=['n6'], pre=0.2, post=0.3, tod='sunset', tint=GOLD, **BASE,
         cam=move((720, 1200, 2.2), (720, 1195, 2.4)),
         props_back=[WALL,
                     Ks(smile=0.0, brows=-0.4, look=(-0.6, 0.6), show=lambda tl, d: 1 if (tl < _s3(0.08) or tl >= _s3(0.72)) else 0,
@@ -637,14 +657,14 @@ EP.shot('excuse', lines=['k3'], pre=0.3, post=0.4, tod='sunset', tint=GOLD, musi
                              paw_raise=lambda tl, d: 0.7 * smooth((tl - at('k3', 0.4)) / 0.4), head_dy=-6),
                     ('sweat', K_AT[0] + 78, K_AT[1] - 240, 1.0)])
 
-EP.shot('steal', lines=['n7'], pre=0.2, post=0.2, tod='sunset', tint=GOLD, music='tension', **BASE,
+EP.shot('steal', lines=['n7'], pre=0.2, post=0.2, tod='sunset', tint=GOLD, **BASE,
         cam=move((FISH_AT[0] + 30, CARTY - 190, 2.4), (FISH_AT[0] + 30, CARTY - 190, 2.7)),
         props_back=[cart(), amma(worry=0.6),
                     ('sfish', lambda tl, d: FISH_AT[0] + 4 * math.sin(tl * 16), lambda tl, d: FISH_AT[1] + 10 * smooth(tl / 3), 0.55, dict(rot=1.2)),
                     ('rat47', *RAT_AT, 0.8, dict(face=-1, tug=1.0, rot=-0.5))])
 
 # the leap
-LT = lambda: at('n8', 0.18)                      # take-off
+LT = lambda: at('n8', 0.36)                      # take-off
 LD = 0.55                                        # flight time
 LAND = (RAT_AT[0] + 30, CARTY + 20)
 
@@ -676,15 +696,16 @@ EP.shot('blur', lines=['n8'], pre=0.3, post=0.5, tod='sunset', tint=GOLD, **BASE
 TX0, TX1 = 330, 565
 GTX = lambda tl, d: lerp(TX0, TX1, smooth((tl - 0.2) / (at('n9', 0.95) - 0.2)))
 GY = CARTY + 60
-EP.shot('trot', lines=['n9'], pre=0.2, post=0.2, tod='sunset', tint=GOLD, music='reveal', **BASE, sfx=[(0.3, 'footsteps'), (2.4, 'footsteps')],
+EP.shot('trot', lines=['n9'], pre=0.2, post=0.2, tod='sunset', tint=GOLD, music='triumph', **BASE, sfx=[(0.3, 'footsteps'), (2.4, 'footsteps')],
         cam=move((480, 1620, 1.6), (540, 1630, 1.75)),
         props_back=[cart(), amma(face=-1), ('sfish', FISH_AT[0], FISH_AT[1] + 10, 0.55, dict(rot=1.2)),
                     C('megh', 'walk', GTX, GY, CS, face=1, talk=0, phase=lambda tl, d: GTX(tl, d) * 0.045, tail_up=1.0, eye_open=0.8),
                     ('rat47', lambda tl, d: GTX(tl, d) + 88, GY - 92, 0.62, dict(face=1, limp=1.0, rot=1.25))])
 
-DROP = lambda: at('n9b', 0.12)
-CLAP = lambda: at('n9b', 0.42)
-GIVE = lambda: at('n9b', 0.68)
+DROP = lambda: at('n9b', 0.04)
+HOME = lambda: at('n9b', 0.14)                 # the rat scampers off
+CLAP = lambda: at('n9b', 0.45)
+GIVE = lambda: at('n9b', 0.72)
 EP.shot('amma', lines=['n9b'], pre=0.2, post=0.5, tod='sunset', tint=GOLD, **BASE,
         sfx=[(lambda: DROP() + 0.25, 'tap'), (lambda: CLAP(), 'clap'), (lambda: GIVE() + 0.9, 'chime')],
         cam=move((600, 1600, 1.55), (615, 1610, 1.7)),
@@ -696,9 +717,9 @@ EP.shot('amma', lines=['n9b'], pre=0.2, post=0.5, tod='sunset', tint=GOLD, **BAS
                                                (lerp(95, 150, smooth((tl - GIVE()) / 0.8)), lerp(-330, -200, smooth((tl - GIVE()) / 0.8))))))),
                     ('sfish', FISH_AT[0], FISH_AT[1] + 10, 0.55, dict(rot=1.2, show=lambda tl, d: 1 if tl < GIVE() else 0)),
                     C('megh', 'sit', TX1, GY, CS, flip=1, talk=0, look=(-0.3, -0.7), head_dy=-6, eye_open=1.0, smile=0.3),
-                    ('rat47', TX1 + 100, lambda tl, d: lerp(GY - 96, GY + 16, smooth((tl - DROP()) / 0.3)), 0.62,
-                     dict(face=1, limp=1.0, rot=lambda tl, d: lerp(1.25, 0.0, smooth((tl - DROP()) / 0.3)),
-                          show=lambda tl, d: 1 if tl >= 0 else 0)),
+                    ('rat47', lambda tl, d: TX1 + 100 + 420 * max(0.0, tl - HOME()), lambda tl, d: lerp(GY - 96, GY + 16, smooth((tl - DROP()) / 0.3)), 0.62,
+                     dict(face=1, limp=lambda tl, d: 1.0 if tl < HOME() else 0.0, run=lambda tl, d: 1.0 if tl >= HOME() else 0.0,
+                          rot=lambda tl, d: lerp(1.25, 0.0, smooth((tl - DROP()) / 0.3)))),
                     ('sfish', lambda tl, d: lerp(AMMA[0] - 60, TX1 + 10, smooth((tl - GIVE() - 0.8) / 0.6)),
                      lambda tl, d: lerp(AMMA[1] - 130, GY + 14, smooth((tl - GIVE() - 0.8) / 0.6) ** 2), 0.55,
                      dict(rot=0.2, show=lambda tl, d: 1 if tl >= GIVE() + 0.5 else 0))])
@@ -712,7 +733,7 @@ EP.shot('eat', lines=['n10'], pre=0.3, post=0.5, tod='dusk', tint=DUSK, music='c
                      0.5, dict(rot=lambda tl, d: 0.1 if tl < 3.2 else 0.0, bite=lambda tl, d: smooth((tl - 4.5) / 4))),
                     C('megh', 'eat', G_EAT[0], G_EAT[1], CS, face=-1, talk=0, eye_open=0.5, show=lambda tl, d: 1 if tl >= 3.2 else 0)])
 
-CUT = lambda: at('n11', 0.72)
+CUT = lambda: at('n11', 0.62)
 EP.shot('look', lines=['n11'], pre=0.2, post=0.4, tod='dusk', tint=DUSK, **BASE,
         cam=FnCam(lambda tl, d: (730, 1195, 2.4 + 0.02 * tl) if tl < CUT() else (440, 1600, 1.75 + 0.02 * tl)),
         props_back=[WALL, C('kesar', 'lick', *K_AT, CS, talk=0, look=(0.6, 0.3)), ('sweat', K_AT[0] + 78, K_AT[1] - 240, 1.0),
@@ -720,7 +741,7 @@ EP.shot('look', lines=['n11'], pre=0.2, post=0.4, tod='dusk', tint=DUSK, **BASE,
                     C('megh', 'eat', G_EAT[0], G_EAT[1], CS, face=-1, talk=0, eye_open=0.5),
                     Tg(580, 1740, look=(-0.8, 0.1), head_dy=0, smile=0.2, flip=0)])
 
-EP.shot('ask', lines=['t2', 'g1'], pre=0.2, gap=0.9, post=0.6, tod='dusk', tint=DUSK, music='wise', **BASE,
+EP.shot('ask', lines=['t2', 'g1'], pre=0.2, gap=0.9, post=0.6, tod='dusk', tint=DUSK, **BASE,
         cam=move((440, 1600, 1.9), (420, 1610, 2.15)),
         props_back=[SDRUM, ('sfish', G_EAT[0] - 100, G_EAT[1] - 4, 0.5, dict(bite=0.8)),
                     C('megh', 'eat', G_EAT[0], G_EAT[1], CS, face=-1, talk=0, eye_open=0.5, show=lambda tl, d: 1 if tl < at('g1', 0, -0.6) else 0),
@@ -731,19 +752,28 @@ EP.shot('ask', lines=['t2', 'g1'], pre=0.2, gap=0.9, post=0.6, tod='dusk', tint=
                     Tg(580, 1740, look=(-0.8, 0.0), head_dy=0, smile=0.3, tilt=-0.06)])
 
 # ---- later, on the drum
-EP.shot('later', lines=['t3', 'w2'], pre=0.5, gap=0.8, post=0.4, tod='dusk', tint=DUSK, fade=True, **BASE,
-        cam=move(G.TWO, (318, 1335, 2.2)), sfx=[(0.2, 'chime')],
-        props_back=[G.DRUM],
-        actors=[G.T(smile=0.2, tilt=0.06), G.Wk(eye=0.5, smile=0.5)])
-
-EP.shot('wise', lines=['w3', 'w4'], pre=0.4, gap=0.6, post=0.8, tod='dusk', tint=DUSK, music='finale', **BASE,
-        cam=move(G.WCLOSE, (322, 1370, 2.3), 4.0, 9.0),
-        props_back=[G.DRUM],
-        actors=[G.T(smile=lambda tl, d: 0.7 * smooth((tl - 5) / 2)), G.Wk(eye=0.55, smile=0.7, head_lift=0.45)])
-
-EP.shot('end', dur=10.0, tod='dusk', tint=DUSK, **BASE,
+LATER = dict(tod='dusk', tint=DUSK, **BASE, props_back=[G.DRUM])
+EP.shot('later', lines=['t3', 'w2'], pre=0.5, gap=0.5, post=0.4, fade=True, cam=move(G.TWO, (318, 1335, 2.2)), **LATER,
+        actors=[G.T(smile=0.0, brows=-0.4, tilt=0.06), G.Wk(eye=0.6, smile=0.5)])
+EP.shot('looking', lines=['t4'], pre=0.3, post=0.4, music='home', cam=move(G.TCLOSE, (G.TCLOSE[0], G.TCLOSE[1] - 4, G.TCLOSE[2] * 1.08)), **LATER,
+        actors=[G.T(look=ease_look((0.7, 0.0), (0.1, 0.7), 0.6, 1.4), eye=0.95, brows=-0.8, smile=-0.6), G.Wk(eye=0.6)])
+EP.shot('fly', lines=['w3'], pre=0.3, post=0.6, cam=move(G.WCLOSE, (322, 1370, 2.4)), **LATER,
+        actors=[G.T(brows=-0.4), G.Wk(eye=0.6, smile=0.7, head_lift=0.45)])
+EP.shot('maybe', lines=['t5'], pre=0.3, post=0.7, cam=move((318, 1335, 2.2), G.TWO), **LATER,
+        actors=[G.T(look=ease_look((0.8, 0.05), (0.6, -0.5), 0.5, 1.2), brows=-0.6, smile=0.3), G.Wk(eye=0.55, smile=0.9, head_lift=0.4)])
+# ---- Tiger, to the children
+EP.shot('quiet_one', lines=['t6'], pre=0.5, post=4.2, cam=move((318, 1335, 2.3), G.TWO), music='playful', **LATER,
+        actors=[G.T(look=EYES, smile=0.9, brows=-0.2, tail=0.7), G.Wk(eye=0.5, smile=0.9, head_lift=0.35)])
+story_end(EP, 't6')
+# ---- the closing card
+EP.shot('end', lines=['w4'], pre=1.0, post=3.5, tod='dusk', tint=DUSK, music='wise', **BASE,
         cam=move((440, 1600, 1.9), (520, 1500, 1.3)),
         props_back=[WALL, C('kesar', 'curl', K_AT[0], K_AT[1], CS, talk=0, eye_open=0.0),
                     SDRUM, ('sfish', G_EAT[0] - 100, G_EAT[1] - 4, 0.5, dict(bite=1.0)),
                     C('megh', 'curl', G_EAT[0] + 10, G_EAT[1], CS, talk=0, eye_open=0.0, smile=0.7),
                     Tg(580, 1740, look=(-0.6, 0.1), head_dy=0, smile=0.6)])
+soften(EP, 'look', 'shine', 'trot')
+
+# the 2:59 download copy
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('ooh', 'best', 'amazing'), hold={'quiet_one': 2.2, 'end': 1.8})

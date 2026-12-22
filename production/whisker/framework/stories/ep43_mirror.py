@@ -1,4 +1,5 @@
-"""Episode 43: Knowing Yourself Is True Wisdom (self-awareness).
+"""Episode 43: Why Is Everyone So Grumpy Today? (was: Knowing Yourself Is True Wisdom) (self-awareness). Remade 2026-12-22
+like season 2: a horrible morning, a puddle, and a very good chair. Voices: ElevenLabs.
 Episode-specific pieces (shared framework code untouched):
 - Tiger's flattened ears (state prop: ear=0..1) and lashing tail (lash=0..1), on top of ep34's kinked tail.
 - 'mirror' set: looking straight down into the rain puddle; the drum rim, Tiger's and Whisker's reflected faces,
@@ -6,7 +7,6 @@ Episode-specific pieces (shared framework code untouched):
 - callable sets (set=function), lazy line-synced times at('line', fraction), sfx with lazy times.
 - memory vignette frame, low brick wall, tea glass that tips and spills, water flick, flying pigeons, tears, heart,
   thought-bubble icons (megh hissing, mithu crying, tea glass, pigeons, night dogs), sounds hiss / clink / flap.
-- end card in two phases: lesson, then the source quote + reference held on screen (Kunal, 2026-12-11).
 Loads ep34_goodday.py as a library (kinked tail, bubble, catp, neem, crate, steam, sunwash, chirp/chime/pop/purr)."""
 import math, random, os, importlib.util
 import cairo
@@ -15,6 +15,7 @@ import whisker.art as A
 import whisker.engine as E
 import whisker.score as SC
 from whisker.engine import *
+from whisker.remake import *
 
 _sp = importlib.util.spec_from_file_location('ep34lib', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ep34_goodday.py'))
 G = importlib.util.module_from_spec(_sp)
@@ -22,43 +23,44 @@ _sp.loader.exec_module(G)
 lin, sm, catp, cutcam = G.lin, G.sm, G.catp, G.cutcam
 
 S = SPOTS
-QUOTE = 'Knowing others is intelligence; knowing yourself is true wisdom.'
-REF = 'Tao Te Ching, chapter 33'
 EP = Episode(
-    id='ep43', title='Knowing Yourself Is True Wisdom',
-    nugget='Before you blame the weather in everyone else, check the weather inside yourself.',
-    source=REF, quotes=[(QUOTE, REF)], tod='morning', rain=False, seed=43)
+    id='ep43', title='Why Is Everyone So Grumpy Today?',
+    nugget="Uh-oh. Who's that in the puddle?",
+    source='Tao Te Ching, chapter 33', tod='morning', rain=False, seed=43, rules=True, tts='eleven')
 
 EP.lines([
-    ('t1', 'tiger', 'Everyone is horrible today.'),
-    ('w1', 'whisker', 'Everyone?'),
-    ('t2', 'tiger', 'Everyone! Megh hissed at me. Mithu ran away from me. The tea boy flicked water at me.'),
-    ('t2b', 'tiger', 'Even the pigeons flew off when I walked past.'),
-    ('w2', 'whisker', 'How strange. All of them, on the same day.'),
-    ('t3', 'tiger', 'I know!'),
-    ('w3', 'whisker', 'Tell me what happened with Megh.'),
-    ('t4', 'tiger', 'I was walking along the wall, and she was lying right in the way, so I stepped over her...'),
-    ('w4', 'whisker', 'On her?'),
-    ('t5', 'tiger', '...a bit on her tail. And she hissed.'),
-    ('w5', 'whisker', 'And Mithu?'),
-    ('t6', 'tiger', "She wanted to play, and I said go away, I'm busy. Then she cried and ran off. Babyish."),
-    ('w6', 'whisker', 'And the tea boy?'),
-    ('t7', 'tiger', 'I knocked his cup over. By accident! Mostly.'),
-    ('t7b', 'tiger', "Why are you asking all this? They're the problem."),
-    ('n1', 'narrator', 'Whisker said nothing. He just looked down, over the edge of the drum, at the rain puddle.'),
-    ('n2', 'narrator', 'Tiger looked too.'),
-    ('n3a', 'narrator', 'In the puddle was a cat with flattened ears, narrowed eyes,'),
-    ('n3b', 'narrator', 'and a tail thrashing like an angry snake.'),
-    ('n4', 'narrator', 'The crossest-looking cat Tiger had ever seen.'),
-    ('n5a', 'narrator', "Tiger's ears came up, slowly."),
-    ('n5b', 'narrator', "The cat in the puddle's ears came up too."),
-    ('t8', 'tiger', 'Oh.'),
-    ('w7', 'whisker', 'When everyone you meet is in a bad mood, it is worth checking who is doing the meeting.'),
-    ('t9', 'tiger', "I didn't sleep last night. The dogs were barking. I woke up grumpy, and I didn't even notice."),
-    ('w8', 'whisker', 'That is all it takes. Noticing.'),
-    ('w9', 'whisker', 'Knowing the alley is clever. Knowing yourself is wise.'),
-    ('n6', 'narrator', 'That afternoon, Tiger found Megh, and Mithu, and even the tea boy, and was very nice to all of them.'),
-    ('n7', 'narrator', "It was amazing how much better the whole alley's mood got."),
+    ('co1', 'tiger', '[angry] Everybody is horrible today! [shouting] Everybody!'),
+    ('co2', 'narrator', '[playfully] Megh hissed. Mithu cried. And the tea boy went splash. [whispers] And nobody knew why... until somebody looked in a puddle.'),
+    ('t1', 'tiger', '[angry] Hmph! [upset] Everyone is horrible today.'),
+    ('w1', 'whisker', '[surprised] Everyone?'),
+    ('t2', 'tiger', '[angry] Everyone! Megh hissed at me. Mithu ran away from me. And the tea boy splashed me!'),
+    ('t2b', 'tiger', '[upset] Even the pigeons flew away!'),
+    ('w2', 'whisker', '[curious] All of them? On the same day? [amused] How strange.'),
+    ('t3', 'tiger', '[angry] I know!'),
+    ('w3', 'whisker', '[gently] So what happened with Megh?'),
+    ('t4', 'tiger', '[grumbling] Well. I was walking on the wall. And she was lying right in the way. So I stepped over her.'),
+    ('w4', 'whisker', '[amused] Over her?'),
+    ('t5', 'tiger', '[mumbling] On her. A bit. On her tail. [upset] And she hissed!'),
+    ('w5', 'whisker', '[gently] And Mithu?'),
+    ('t6', 'tiger', "[grumbling] She wanted to play. And I said, go away! I'm busy! [quietly] And then she cried. And she ran off."),
+    ('w6', 'whisker', '[gently] And the tea boy?'),
+    ('t7', 'tiger', '[mumbling] I knocked his cup over. By accident! [quietly] Mostly. [upset] And then, splash!'),
+    ('t7b', 'tiger', '[upset] Why are you looking at me like that?'),
+    ('n1', 'narrator', "[whispers] Whisker didn't say a word. He just looked down, over the edge of the drum. At the puddle."),
+    ('n2', 'narrator', '[whispers] So Tiger looked, too.'),
+    ('n3', 'narrator', '[gasps] Oh! [whispers] In the puddle was a cat. A very, very cross cat. [playfully] With flat ears, and tiny eyes, and a tail going swish, swish, swish.'),
+    ('n5a', 'narrator', "[softly] Tiger's ears came up. Slowly."),
+    ('n5b', 'narrator', '[whispers] And in the puddle, the cross cat put his ears up, too.'),
+    ('t8', 'tiger', "[small voice] Oh. [softly] It's me."),
+    ('w7', 'whisker', '[chuckles] Hello, little one. [softly] There you are.'),
+    ('t9', 'tiger', "[small voice] I didn't sleep. The dogs were barking, all night long. [sad] And I woke up all... prickly."),
+    ('w8', 'whisker', '[warmly] I get prickly, too. [amused] Once, I was cross with a chair. All morning.'),
+    ('t10', 'tiger', '[giggles] What did the chair do?'),
+    ('w9', 'whisker', '[chuckles] Nothing. It was a very good chair.'),
+    ('n6', 'narrator', "[happily] So off Tiger went. A big, soft sorry for Megh. [playfully] A game for Mithu. [warmly] And he walked very, very carefully, all the way round the tea boy's cup."),
+    ('n7', 'narrator', '[surprised] And do you know what? [laughing] Everybody was lovely again.'),
+    ('t11', 'tiger', "[curious] Do you ever wake up all prickly? [softly] I do. [giggles] Now I go and say good morning to the puddle first."),
+    ('w10', 'whisker', '[amused] And I did say sorry to that chair, you know. [whispers] It took it very well.'),
 ])
 
 # ================================================================ patches (this process only)
@@ -624,22 +626,6 @@ def mirror(ctx, ep, s, tl, tg, ear=1.0, brows=1.0, eye=0.5, lash=1.0, smile=-1.0
     ctx.stroke()
 
 
-# ================================================================ title card (the stock layout wraps this title onto the subtitle)
-_ov0 = E.overlays
-
-
-def _ov(ctx, ep, s, tl):
-    if s.name != 'title':
-        return _ov0(ctx, ep, s, tl)
-    ctx.identity_matrix()
-    a = smooth((tl - 0.2) / 0.6) * (1 - smooth((tl - (s.dur - E.TITLE_OUT)) / 0.6))
-    E.text_block(ctx, 'Knowing Yourself', 'Yatra One', 84, 480, '#fff1d6', a, outline=11)
-    E.text_block(ctx, 'Is True Wisdom', 'Yatra One', 104, 610, '#ffe0a6', a, outline=13)
-    E.text_block(ctx, ep.subtitle, 'Kalam', 50, 700, '#fff6e6', a * smooth((tl - 0.5) / 0.7), outline=8)
-
-
-E.overlays = _ov
-
 # ================================================================ staging
 BASE = dict(props=False, puddle_on=False, wet=0.9)
 CS = 0.66
@@ -681,7 +667,14 @@ def pop(t0):
 
 
 # ================================================================ shots
-EP.shot('title', cam=move((570, 1020, 1.12), (585, 1090, 1.42)), music='intro', tint=COOL, **BASE,
+EP.shot('cold1', lines=['co1'], pre=0.4, post=0.3, music='tension', tint=COOL, **BASE, cam=move((520, 1150, 2.6), (508, 1146, 3.2)),
+        props_back=[st(1.0, 1.0)] + BACK,
+        actors=[T(look=lambda tl, d: (0.2, 0.1) if tl < d * 0.6 else EYES, head_dy=lambda tl, d: -abs(math.sin(tl * 6.0)) * 7, **CROSS), Wk(eye=0.1, head_lift=0.1)])
+EP.shot('cliffhanger', lines=['co2'], pre=0.3, post=1.2, tint=COOL, **BASE, cam=move((590, 1130, 2.0), (380, 1500, 2.5), 2.0, 9.0),
+        props_back=[st(1.0, 0.8)] + BACK,
+        actors=[T(look=(0.0, 0.3), **CROSS), Wk(eye=0.6, head_lift=0.5, look=lambda tl, d: (lerp(-0.7, -0.9, smooth((tl - 2) / 2)), lerp(-0.1, 0.9, smooth((tl - 2) / 2))))])
+intro_slot(EP, tint=COOL, **BASE, props_back=BACK)
+EP.shot('title', dur=4.4, cam=move((570, 1020, 1.12), (585, 1090, 1.42)), music='intro', tint=COOL, **BASE,
         sfx=[(0.8, 'chirp'), (3.6, 'chirp')],
         props_back=[st(1.0, 0.9)] + BACK,
         actors=[T(look=(-0.3, 0.2), **CROSS), Wk(eye=0.0)])
@@ -694,7 +687,7 @@ EP.shot('horrible', lines=['t1', 'w1'], pre=0.2, gap=0.5, post=0.3, music='playf
                    head_lift=lambda tl, d: 0.1 + 0.3 * smooth((tl - at('t1', 0.9)) / 0.6))])
 
 # the list of complaints: one bubble, three pictures
-_B = [0.22, 0.47, 0.72]
+_B = [0.17, 0.42, 0.68]
 
 
 def _kind(tl, d):
@@ -725,7 +718,7 @@ EP.shot('pigeons', lines=['t2b'], pre=0.15, post=0.35, tint=COOL, **BASE,
         actors=[T(look=lambda tl, d: (0.9, -0.6 + 0.5 * smooth((tl - 2.0) / 0.6)), brows=1.0, eye=0.7, smile=-1.0),
                 Wk(eye=0.6, look=(0.4, -0.6))])
 
-EP.shot('strange', lines=['w2', 't3'], pre=0.3, gap=0.35, post=0.3, music='calm', tint=COOL, **BASE,
+EP.shot('strange', lines=['w2', 't3'], pre=0.3, gap=0.35, post=0.3, tint=COOL, **BASE,
         cam=move((640, 1150, 2.7), (620, 1140, 2.5)),
         props_back=[st(1.0, 0.8)] + BACK,
         actors=[T(look=(0.8, 0.05), brows=1.0, eye=lambda tl, d: 0.62 + 0.3 * smooth((tl - at('t3')) / 0.2), smile=-1.0,
@@ -753,7 +746,7 @@ def _tx(tl, d):
     return 668 + 520 * cl((tl - th - 0.15) / 0.8) ** 0.8      # jumps back the way it came
 
 
-EP.shot('megh_fb', lines=['t4', 'w4', 't5'], pre=0.2, gap=0.3, post=0.45, music='tension', tint=MEMO, fade=True,
+EP.shot('megh_fb', lines=['t4', 'w4', 't5'], pre=0.2, gap=0.3, post=0.45, tint=MEMO, fade=True,
         puddle_on=False, wet=0.4,
         cam=move((560, 1390, 1.85), (575, 1395, 2.1)),
         sfx=[(0.4, 'footsteps'), (lambda: _step(), 'thud'), (lambda: _hiss(), 'hiss')],
@@ -823,14 +816,14 @@ EP.shot('tea_fb', lines=['w6', 't7'], pre=0.2, gap=0.3, post=0.6, tint=MEMO, fad
                     ('flick', TT[0], TT[1] - 150, 1.0, dict(k=lambda tl, d: (tl - _fl()) / 0.3))],
         props_front=[('memory', 0, 0, 1.0)])
 
-EP.shot('problem', lines=['t7b'], pre=0.2, post=0.5, music='tension', tint=COOL, fade=True, **BASE,
+EP.shot('problem', lines=['t7b'], pre=0.2, post=0.5, tint=COOL, fade=True, **BASE,
         cam=move((520, 1150, 2.9), (510, 1148, 3.25)),
         props_back=[st(1.0, 1.0)] + BACK,
         actors=[T(look=(0.8, 0.05), brows=1.0, eye=0.7, smile=-1.0,
                   head_dx=lambda tl, d: 6 * smooth((tl - at('t7b', 0.6)) / 0.2)),
                 Wk(eye=0.55, look=(-0.7, -0.1), head_lift=0.4)])
 
-EP.shot('silent', lines=['n1'], pre=0.9, post=0.5, music='none', tint=COOL, **BASE,
+EP.shot('silent', lines=['n1'], pre=0.9, post=0.5, tint=COOL, **BASE,
         cam=move(WCLOSE, (440, 1470, 2.25), 1.6, 6.6), sfx=[(4.4, 'drips')],
         props_back=[st(1.0, lin(1.0, 0.5, 0, 4))] + BACK,
         actors=[T(look=lambda tl, d: (0.8, 0.05), **CROSS),
@@ -844,12 +837,12 @@ EP.shot('look', lines=['n2'], pre=0.5, post=1.2, tint=COOL, **BASE,
         props_back=[st(1.0, 0.5), ('clutter', 0, 0, 1.0), NEEM, ('pud', *PUD, 1.0, dict(tig=sm(0, 1, 0.8, 1.6))), ('mdrum', 0, 0, 1.0)],
         actors=[T(**LEAN, **CROSS), Wk(eye=0.6, head_lift=0.55, look=(-0.9, 0.9))])
 
-EP.shot('mirror', lines=['n3a', 'n3b', 'n4'], pre=0.7, gap=0.35, post=0.9, set=mirror, music='reveal', tint=COOL, fade=True,
+EP.shot('mirror', lines=['n3'], pre=0.7, post=0.9, set=mirror, music='discovery', tint=COOL, fade=True,
         cam=move((540, 990, 1.0), (560, 960, 1.14)), sfx=[(0.1, 'drips')],
         ear=1.0, brows=1.0, eye=0.5, lash=1.0, smile=-1.0)
 
 LEANED = dict(head_dx=-52, head_dy=30, tilt=-0.2)
-EP.shot('ears', lines=['n5a'], pre=0.5, post=0.5, music='calm', tint=COOL, **BASE,
+EP.shot('ears', lines=['n5a'], pre=0.5, post=0.5, tint=COOL, **BASE,
         cam=move((470, 1160, 3.2), (466, 1158, 3.4)),
         props_back=[st(sm(1.0, 0.0, 1.0, 3.6), sm(0.6, 0.0, 0.3, 1.6))] + BACK,
         actors=[T(look=(-0.7, 0.9), brows=sm(1.0, -0.5, 0.8, 3.0), eye=sm(0.62, 1.0, 0.8, 2.8), smile=sm(-1.0, -0.2, 1, 3),
@@ -861,31 +854,31 @@ EP.shot('ears2', lines=['n5b', 't8'], pre=0.4, gap=0.9, post=0.9, set=mirror, ti
         ear=sm(1.0, 0.0, 0.8, 3.4), brows=sm(1.0, -0.7, 1.0, 3.6), eye=sm(0.5, 1.0, 1.0, 3.2), lash=sm(0.5, 0.0, 0.2, 1.5),
         smile=sm(-1.0, 0.0, 1.0, 3.6), wsmile=0.8)
 
-EP.shot('meeting', lines=['w7'], pre=0.5, post=0.6, music='wise', tint=WARM, **BASE,
-        cam=move(WCLOSE, (640, 1150, 2.5), 2.5, 9.0),
+EP.shot('meeting', lines=['w7'], pre=0.5, post=0.6, music='home', tint=WARM, **BASE,
+        cam=move((650, 1160, 2.7), (620, 1145, 2.4)),
         props_back=[st(0.0, 0.0)] + BACK,
         actors=[T(look=(0.8, 0.05), brows=-0.6, eye=1.0, smile=-0.2),
                 Wk(eye=0.6, look=(-0.7, -0.1), head_lift=0.45, smile=0.6)])
 
 EP.shot('admit', lines=['t9'], pre=0.5, post=0.5, tint=WARM, **BASE,
         cam=move((530, 1130, 2.9), (536, 1126, 3.0)),
-        sfx=[(lambda: at('t9', 0.3), 'pop')],
+        sfx=[(lambda: at('t9', 0.22), 'pop')],
         props_back=[st(0.25, 0.0)] + BACK,
         props_front=[bub('night', 612, 1062, 0.5,
-                         lambda tl, d: smooth((tl - at('t9', 0.3)) / 0.3) * (1 - smooth((tl - at('t9', 0.68)) / 0.3)))],
+                         lambda tl, d: smooth((tl - at('t9', 0.22)) / 0.3) * (1 - smooth((tl - at('t9', 0.68)) / 0.3)))],
         actors=[T(look=lambda tl, d: (0.2, 0.7) if tl < at('t9', 0.62) else (0.8, 0.05), brows=-0.8, eye=0.85, smile=-0.3,
                   head_dy=6),
                 Wk(eye=0.55, look=(-0.7, -0.1), head_lift=0.4, smile=0.6)])
 
-EP.shot('notice', lines=['w8', 'w9'], pre=0.4, gap=0.8, post=0.8, tint=GOLD, **BASE,
-        cam=move((620, 1140, 2.5), (690, 1186, 3.0), 0.5, 8.0), sfx=[(lambda: at('w9', 0.0, -0.4), 'chime')],
+EP.shot('chair', lines=['w8'], pre=0.3, post=0.4, tint=GOLD, **BASE, cam=move(WCLOSE, (686, 1186, 3.25)), props_back=[st(0.0, 0.0)] + BACK,
+        actors=[T(look=(0.8, 0.05), brows=-0.5, eye=1.0), Wk(eye=0.6, look=(-0.7, -0.1), head_lift=0.45, smile=0.8)])
+EP.shot('good_chair', lines=['t10', 'w9'], pre=0.3, gap=0.5, post=0.8, music='playful', tint=GOLD, **BASE, cam=move((605, 1125, 2.3), (612, 1130, 2.5)),
         props_back=[st(0.0, 0.0)] + BACK,
-        actors=[T(look=(0.8, 0.05), brows=-0.3, eye=1.0, smile=sm(0.0, 0.8, 1.0, 5.0)),
-                Wk(eye=sm(0.6, 0.3, 3.0, 7.0), look=(-0.7, -0.1), head_lift=sm(0.45, 0.25, 3.0, 8.0), smile=0.9)])
+        actors=[T(look=(0.8, 0.05), brows=-0.3, eye=0.9, smile=1.2, tilt=giggle(0.06, 11)), Wk(eye=0.5, look=(-0.7, -0.1), head_lift=0.4, smile=1.0)])
 
 # -- that afternoon: three small kindnesses
-_c1 = lambda: at('n6', 0.40)
-_c2 = lambda: at('n6', 0.60)
+_c1 = lambda: at('n6', 0.42)
+_c2 = lambda: at('n6', 0.58)
 _A = lambda tl, d: 1 if tl < _c1() else 0
 _Bw = lambda tl, d: 1 if _c1() <= tl < _c2() else 0
 _C = lambda tl, d: 1 if tl >= _c2() else 0
@@ -903,7 +896,7 @@ def _acam(tl, d):
     return (700, 1365, 2.3 + 0.15 * k)
 
 
-EP.shot('afternoon', lines=['n6'], pre=0.4, post=0.4, music='finale', tod='sunset', fade=True, puddle_on=False, wet=0.3,
+EP.shot('afternoon', lines=['n6'], pre=0.4, post=0.4, tod='sunset', fade=True, puddle_on=False, wet=0.3,
         cam=FnCam(_acam), sfx=[(lambda: _c1() + 0.2, 'meow'), (lambda: _c2() + 0.5, 'purr')],
         props_back=[('catp', 270, 1475, 0.8, dict(char='megh', pose='sit', show=_A, look=(0.8, 0.0), smile=0.8, tilt=0.1)),
                     ('catp', 392, 1480, 0.8, dict(char='tiger', pose='sit', show=_A, look=(-0.8, 0.0), smile=1.0, tilt=-0.14,
@@ -930,9 +923,14 @@ EP.shot('mood', lines=['n7'], pre=0.3, post=0.6, tod='sunset', **BASE, sfx=[(0.6
         props_front=[('sunwash', 560, 1300, 1.3, dict(a=sm(0, 0.5, 0.5, 4)))],
         actors=[T(look=(0.5, 0.0), smile=1.0, eye=0.95), Wk(eye=0.25, smile=0.9, head_lift=0.3)])
 
-ENDKW = dict(tod='sunset', **BASE, props_back=HAPPY, props_front=[('sunwash', 560, 1300, 1.3, dict(a=0.5))])
-EP.shot('end', dur=11.0, cam=move((560, 1260, 1.42), (550, 1230, 1.3)), **ENDKW,
-        actors=[T(look=(0.5, 0.0), smile=1.0, eye=0.9), Wk(eye=0.0, smile=0.9, head_lift=0.15)])
-# the source card, held a little longer than the framework's 7 s so the quote can be read in full
-EP.shot('source', dur=8.5, cam=fixed(550, 1230, 1.3), **ENDKW,
-        actors=[T(look=(0.5, 0.0), smile=1.0, eye=0.9), Wk(eye=0.0, smile=0.9, head_lift=0.15)])
+EP.shot('prickly', lines=['t11'], pre=0.5, post=4.2, tod='sunset', music='home', **BASE, cam=move((540, 1140, 2.5), (570, 1140, 2.1)), props_back=HAPPY,
+        props_front=[('sunwash', 560, 1300, 1.3, dict(a=0.4))],
+        actors=[T(look=EYES, smile=1.0, eye=1.0, brows=-0.2), Wk(eye=0.45, look=(-0.7, -0.1), smile=0.9, head_lift=0.35)])
+story_end(EP, 't11')
+EP.shot('end', lines=['w10'], pre=1.0, post=3.5, tod='sunset', music='wise', **BASE, props_back=HAPPY, props_front=[('sunwash', 560, 1300, 1.3, dict(a=0.5))],
+        cam=move((560, 1260, 1.42), (550, 1230, 1.3)),
+        actors=[T(look=(0.5, 0.0), smile=1.0, eye=0.9), Wk(eye=0.3, smile=0.9, head_lift=0.2)])
+
+# the 2:59 download copy
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('pigeons', 'problem', 'chair', 'good_chair'), hold={'prickly': 2.2, 'end': 1.8})
