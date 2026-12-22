@@ -30,10 +30,12 @@ const SCREENS = [['Pixel 7', devices['Pixel 7']], ['iPhone 14 Pro Max', devices[
   ['Laptop 1280x720', {viewport: {width: 1280, height: 720}}], ['Desktop 1920x1080', {viewport: {width: 1920, height: 1080}}]];
 (async () => {
   const b = await chromium.launch(); let bad = 0;
-  for (const [name, opt] of SCREENS) {
+  // every screen twice: with the suggested videos under the player, and in full screen
+  for (const [scr, opt] of SCREENS) for (const fs of [false, true]) {
+    const name = scr + (fs ? ', full screen' : '');
     if (!opt) { console.log(`skip ${name}: not in this Playwright`); continue; }
     const c = await b.newContext(opt), p = await c.newPage();
-    await p.goto('file://' + file); await p.evaluate(() => document.fonts.ready);
+    await p.goto('file://' + file); await p.evaluate(on => document.body.classList.toggle('fs', on), fs); await p.evaluate(() => document.fonts.ready);
     const r = await p.evaluate(eps => {
       const st = document.querySelector('.stage'), m = st.querySelector('.meta'), rail = st.querySelector('.rail');
       const W = st.clientWidth, H = st.clientHeight, vh = Math.min(H, W * 16 / 9), vw = vh * 9 / 16, top = (H - vh) / 2, left = (W - vw) / 2;

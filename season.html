@@ -21,26 +21,28 @@
    COLOUR and TYPE: dusk plum ground, saffron accent, turquoise support; Yatra One titles, Kalam nuggets, Inter UI
    LAYOUT: full-height snap feed; title and nugget bottom-left, action rail on the right, episode drawer */
 :root{color-scheme:dark;--bg:#170f19;--ink:#f6eadb;--mute:#c7b3a8;--acc:#f29a2e;--sup:#6fbdb5;--card:#2a1d2c}
+/* --ph: the height the player gets; --sab: the phone's bottom safe area, when the player reaches it */
+body{--sug:0px;--sab:env(safe-area-inset-bottom);--ph:calc(100dvh - var(--sug))}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
-.feed{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;
+.feed{height:var(--ph);overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;
  background:radial-gradient(120% 70% at 50% 0%,#3a2440 0%,var(--bg) 70%)}
 .feed::-webkit-scrollbar{display:none}
-.slide{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center}
-.stage{position:relative;height:100dvh;max-width:100vw;aspect-ratio:9/16;background:#000;overflow:hidden}
+.slide{position:relative;height:var(--ph);scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center}
+.stage{position:relative;height:var(--ph);max-width:100vw;aspect-ratio:9/16;background:#000;overflow:hidden}
 @media(min-aspect-ratio:9/16){.stage{border-radius:0}}
 /* contain, not cover: on phones taller than 9:16 (most 19.5:9 and 20:9 screens) cover cut ~10% off each side,
    clipping captions and art; contain shows the whole frame with thin bands above and below */
 .stage img,.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
 .stage{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,transparent 16%,transparent 58%,rgba(10,4,10,.85) 100%)}
-.meta{position:absolute;left:16px;right:84px;bottom:calc(64px + env(safe-area-inset-bottom));pointer-events:none}
+.meta{position:absolute;left:16px;right:84px;bottom:calc(64px + var(--sab));pointer-events:none}
 .meta small{display:block;color:var(--acc);font-weight:600;font-size:13px}
 .meta h2{font:400 clamp(24px,3.4vh,32px)/1.1 'Yatra One',serif;margin:4px 0 6px;text-wrap:balance}
 .meta p{margin:0;font:700 17px/1.3 Kalam,cursive;color:#ffe6c0}
 /* languages: rail button + chooser, and dubbed captions drawn on a frosted band over the burned-in English ones */
 .lgb b{font:700 15px/1 Inter,system-ui,sans-serif;letter-spacing:-.5px}.lgb[aria-pressed=true]{background:var(--acc);color:#2b1a1e}
-.lgm{position:absolute;z-index:4;right:66px;bottom:calc(68px + env(safe-area-inset-bottom));min-width:190px;padding:8px;border-radius:14px;background:rgba(28,16,26,.94);box-shadow:0 8px 30px rgba(0,0,0,.5);backdrop-filter:blur(8px)}
+.lgm{position:absolute;z-index:4;right:66px;bottom:calc(68px + var(--sab));min-width:190px;padding:8px;border-radius:14px;background:rgba(28,16,26,.94);box-shadow:0 8px 30px rgba(0,0,0,.5);backdrop-filter:blur(8px)}
 .lgm small{display:block;padding:4px 10px 6px;color:var(--mute);font-size:12px}
 .lgm button{display:flex;width:100%;align-items:center;gap:10px;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:#fff;font:600 16px/1.2 Inter,'Noto Sans Devanagari',system-ui,sans-serif;text-align:left;cursor:pointer}
 .lgm button[aria-checked=true]{background:var(--acc);color:#2b1a1e}
@@ -76,12 +78,12 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
 .stage.aonly{background:#1b1120}
 .stage.aonly>img,.stage.aonly .meta,.stage.aonly .rail,.stage.aonly .shade,.stage.aonly .tap,.stage.aonly .skip,.stage.aonly .skb,.stage.aonly .clock,.stage.aonly .dcap{display:none}
 .aonly .aud{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;gap:4px;overflow:hidden;text-align:center;
- padding:calc(96px + env(safe-area-inset-top)) 24px calc(218px + env(safe-area-inset-bottom))}
+ padding:calc(96px + env(safe-area-inset-top)) 24px calc(218px + var(--sab))}
 .aud .abg{position:absolute;inset:-12%;width:124%;height:124%;object-fit:cover;object-position:50% 90%;filter:blur(36px) saturate(1.15);opacity:.5}
 .aonly .aud::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(23,15,25,.55),rgba(23,15,25,.72) 45%,rgba(23,15,25,.96) 78%)}
 .aud>*:not(.abg){position:relative;z-index:2}
 /* the cover is the lower part of the poster: the characters, without the caption at the top of the frame */
-.aud .cov{flex:0 1 auto;height:min(66vw,320px,max(104px,calc(100dvh - 512px)));min-height:72px;aspect-ratio:1;border-radius:18px;overflow:hidden;margin-bottom:12px;box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.1)}
+.aud .cov{flex:0 1 auto;height:min(66vw,320px,max(104px,calc(var(--ph) - 512px)));min-height:72px;aspect-ratio:1;border-radius:18px;overflow:hidden;margin-bottom:12px;box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.1)}
 .aud .cov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 90%;display:block}
 .aud>*:not(.abg):not(.cov){flex:none}
 .aud small{display:flex;align-items:center;gap:8px;color:var(--acc);font-weight:600;font-size:13px}
@@ -93,7 +95,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
 .aud .blu{border:0;background:none;color:#d9c8bd;font:400 14px/1.45 Inter,system-ui,sans-serif;max-width:360px;margin-top:4px;padding:4px;border-radius:8px;cursor:pointer;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;flex:none}
 .aud .blu:focus-visible{outline:2px solid var(--acc)}
 .aud.open{overflow-y:auto}.aud.open .blu{display:block}.aud.open .cov{height:96px}
-.aonly .ctl{display:grid;grid-template-columns:repeat(5,1fr);align-items:center;justify-items:center;gap:0;padding:0 18px calc(12px + env(safe-area-inset-bottom));background:none}
+.aonly .ctl{display:grid;grid-template-columns:repeat(5,1fr);align-items:center;justify-items:center;gap:0;padding:0 18px calc(12px + var(--sab));background:none}
 .aonly .ctl .bar{grid-area:1/1/2/6;justify-self:stretch}
 .aonly .ctl .ct{grid-row:2;justify-self:start;color:#d9c8bd;margin-top:-8px}.aonly .ctl .ct.cur{grid-column:1/3}.aonly .ctl .ct.len{grid-column:4/6;justify-self:end;text-align:right}
 .ax{border:0;background:none;color:#fff;font:600 11.5px/1.2 Inter,system-ui,sans-serif;cursor:pointer;border-radius:14px}
@@ -106,18 +108,18 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
 .axr .ax.vid{color:var(--acc)}
 .ax:focus-visible{outline:2px solid #fff}.ax[disabled]{opacity:.35;cursor:default}
 @media(hover:hover){.ax:not([disabled]):hover{color:var(--acc)}}
-.aonly .lgm{right:14px;left:auto;bottom:calc(84px + env(safe-area-inset-bottom));max-width:calc(100% - 28px)}
+.aonly .lgm{right:14px;left:auto;bottom:calc(84px + var(--sab));max-width:calc(100% - 28px)}
 /* the season chips stay while audio plays: there are no captions to clear */
 body.audm.vplay header.top .seas{opacity:1;visibility:visible;pointer-events:auto}
 @media(max-height:620px) and (min-height:481px){.aud .blu{display:none}}
 @media(max-height:480px){
  .stage.aonly{aspect-ratio:auto;width:min(100vw,780px)}body.audm .top>div{width:min(100vw,780px)}
  .aonly .aud{padding:78px 56% 8px 16px;gap:2px}.aud .cov{height:min(34vh,150px);margin-bottom:6px}.aud .blu{display:none}
- .aonly .ctl{left:46%;bottom:0;padding-bottom:calc(8px + env(safe-area-inset-bottom))}.aonly .lgm{bottom:8px;left:auto;max-height:calc(100% - 16px)}
+ .aonly .ctl{left:46%;bottom:0;padding-bottom:calc(8px + var(--sab))}.aonly .lgm{bottom:8px;left:auto;max-height:calc(100% - 16px)}
 }
 @media(prefers-reduced-motion:reduce){.stage.playing .eq i{animation:none;height:8px}}
 .lockc{display:inline-block;margin:4px 0 2px;padding:2px 9px;border-radius:99px;background:rgba(224,86,107,.9);color:#fff;font:700 12px Inter,system-ui,sans-serif}
-.rail{position:absolute;right:10px;bottom:calc(68px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;align-items:center}
+.rail{position:absolute;right:10px;bottom:calc(68px + var(--sab));display:flex;flex-direction:column;gap:14px;align-items:center}
 .rail .act{position:relative}
 .act{width:48px;height:48px;border-radius:50%;border:0;background:rgba(20,10,18,.55);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(4px)}
 @media (hover:hover){.act:hover{background:var(--acc);color:#2b1a1e}}
@@ -133,7 +135,7 @@ body.audm.vplay header.top .seas{opacity:1;visibility:visible;pointer-events:aut
 .stage:has(.lgm) .act.tip span{opacity:0}
 .tap{position:absolute;inset:0;border:0;background:transparent;cursor:pointer}
 /* YouTube-style control bar: play/pause, time, seek bar, length. Always at the bottom; one tap anywhere on the video also plays/pauses */
-.ctl{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;gap:10px;padding:6px 4px calc(8px + env(safe-area-inset-bottom)) 6px;background:linear-gradient(0deg,rgba(10,4,10,.75),transparent)}
+.ctl{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;gap:10px;padding:6px 4px calc(8px + var(--sab)) 6px;background:linear-gradient(0deg,rgba(10,4,10,.75),transparent)}
 .ppb{flex:none;width:48px;height:48px;border:0;border-radius:50%;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer}
 .fsb{flex:none;width:44px;height:48px;margin-left:-6px;border:0;border-radius:50%;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer}.aonly .fsb{display:none}
 @media(hover:hover){.fsb:hover{color:var(--acc)}}
@@ -145,7 +147,7 @@ body.audm.vplay header.top .seas{opacity:1;visibility:visible;pointer-events:aut
 .bar b{position:absolute;bottom:11px;left:0;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--acc);transform:scale(0);transition:transform .15s;pointer-events:none}
 .bar:hover::before,.bar:hover i,.bar.drag::before,.bar.drag i{height:6px}
 .bar b{transform:scale(1)}.bar.drag b{transform:scale(1.25)}
-.clock{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom));z-index:2;font:600 13px/1 Inter,sans-serif;background:rgba(20,10,18,.75);padding:4px 8px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none}
+.clock{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(70px + var(--sab));z-index:2;font:600 13px/1 Inter,sans-serif;background:rgba(20,10,18,.75);padding:4px 8px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none}
 .stage.seeking .clock{opacity:1}
 /* double-tap the sides, as on YouTube: a half-moon ripple with moving arrows and the seconds added up */
 .skip{position:absolute;top:0;bottom:0;z-index:2;width:42%;background:rgba(255,255,255,.17);display:grid;place-content:center;justify-items:center;gap:8px;font:700 14px/1.1 Inter,sans-serif;text-shadow:0 1px 6px rgba(0,0,0,.7);opacity:0;pointer-events:none;transition:opacity .35s}
@@ -161,10 +163,10 @@ body:has(#hint:not([style*="opacity"])) .skb,.stage:has(.netoff) .skb,.stage.aon
 @media(max-height:480px){.skb{display:none}} /* a phone held sideways has no free room beside the title */
 .skb:focus-visible b{outline:3px solid #fff}@media(hover:hover){.skb:hover b{background:var(--acc);color:#2b1a1e}}
 .top{position:fixed;z-index:5;left:0;right:0;top:0;display:flex;justify-content:center;pointer-events:none}
-.top div{width:min(100vw,calc(100dvh*9/16));display:flex;justify-content:space-between;align-items:center;padding:12px 14px}
+.top div{width:min(100vw,calc(var(--ph)*9/16));display:flex;justify-content:space-between;align-items:center;padding:12px 14px}
 .top h1{margin:0;font:400 22px/1 'Yatra One',serif;text-shadow:0 2px 8px rgba(0,0,0,.6)}
 .top button{pointer-events:auto}
-.hint{position:fixed;z-index:4;top:0;bottom:0;left:50%;transform:translateX(-50%);width:min(100vw,calc(100dvh*9/16));overflow:hidden;color:#fff;transition:opacity .6s;pointer-events:none}
+.hint{position:fixed;z-index:4;top:0;bottom:var(--sug);left:50%;transform:translateX(-50%);width:min(100vw,calc(var(--ph)*9/16));overflow:hidden;color:#fff;transition:opacity .6s;pointer-events:none}
 .hint .hz{position:absolute;top:24%;height:38%;width:37%;display:grid;place-content:center;justify-items:center;gap:7px;text-align:center;background:rgba(20,10,18,.66);font:500 13px/1.3 Inter,system-ui,sans-serif}
 .hint .hz b{font-size:15px}.hint .hz.l{left:0;border-radius:0 50% 50% 0/0 50% 50% 0;padding-right:8px}.hint .hz.r{right:0;border-radius:50% 0 0 50%/50% 0 0 50%;padding-left:8px}
 .hint .tapf{width:34px;height:34px;border-radius:50%;border:2px solid #fff;position:relative;animation:dtap 1.6s ease-out infinite}.hint .tapf::after{content:'';position:absolute;inset:8px;border-radius:50%;background:#fff}
@@ -233,12 +235,12 @@ body:has(#hint:not([style*="opacity"])) .skb,.stage:has(.netoff) .skb,.stage.aon
 .netoff .nb .sec{background:transparent;color:#fff6ea;border:1.5px solid rgba(255,246,234,.4)}
 .netoff :focus-visible{outline:3px solid #fff;outline-offset:2px}
 .nextin{position:absolute;z-index:3;left:50%;top:calc(40% + 58px);transform:translateX(-50%);padding:4px 10px;border-radius:99px;background:rgba(20,10,18,.75);font:600 13px Inter,sans-serif;white-space:nowrap;pointer-events:none}
-.empty{height:100dvh;display:grid;place-items:center;color:var(--mute)}
+.empty{height:var(--ph);display:grid;place-items:center;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){.act span,.hint,.toast{transition:none}.arr i,.hint .tapf{animation:none;opacity:1}}
 /* while a video plays, hide the series links and season tabs so the captions show; they come back on pause */
 header.top .pg,header.top .seas{transition:opacity .3s,visibility .3s}
 body.vplay header.top .pg,body.vplay header.top .seas{opacity:0;visibility:hidden;pointer-events:none}
-.fin{position:relative;max-width:min(92vw,calc(100dvh*9/16));}
+.fin{position:relative;max-width:min(92vw,calc(var(--ph)*9/16));}
 .finp{position:absolute;inset:-40vh -10vw;width:calc(100% + 20vw);height:calc(100% + 80vh);object-fit:cover;opacity:.16;filter:blur(6px);z-index:-1;pointer-events:none}
 .fin .paw{color:var(--acc);font-size:28px;margin-bottom:6px}
 .fin p{max-width:520px;margin-inline:auto;text-wrap:pretty}
@@ -264,6 +266,48 @@ a.act{text-decoration:none;pointer-events:auto;flex:none}
 .top .act{width:44px;height:44px}
 header.top .bk{transition:opacity .3s,visibility .3s}
 /* back arrow always shows, also while a video plays (on a PC there is no swipe back) */
+
+/* suggested videos (Kunal 2026-12-22: "at the bottom show all the related videos ... like suggested videos feature in YouTube").
+   Upright screens: a row under the player, which gives up at most the empty band a tall phone has below the picture anyway.
+   Wide screens: a column in the empty space on the right, so the video keeps its size. Never in full screen, nor on the audio screen. */
+.sug{position:fixed;z-index:3;display:none;background:#170f19}
+.sug .row{display:flex;gap:10px;scrollbar-width:none;overscroll-behavior:contain}
+.sug .row::-webkit-scrollbar{display:none}
+.sug a{position:relative;flex:none;display:flex;gap:10px;align-items:center;border-radius:12px;padding:6px;color:var(--ink);text-decoration:none;background:var(--card);-webkit-tap-highlight-color:transparent}
+.sug .th{position:relative;flex:none;height:100%;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:#3e2d40}
+.sug .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 88%;display:block}
+.sug .th em{position:absolute;right:3px;bottom:5px;padding:1px 4px;border-radius:4px;background:rgba(0,0,0,.72);font:600 10.5px/1.3 Inter,system-ui,sans-serif;font-style:normal}
+.sug .th em.seen,.sug .th em.new{right:auto;left:3px;bottom:auto;top:3px;background:rgba(47,107,69,.95)}.sug .th em.new{background:#e50914}
+.sug .pbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.25)}.sug .pbar i{display:block;height:100%;background:#e0566b}
+.sug .tx{flex:1;overflow:hidden}
+.sug small{display:block;color:var(--acc);font:600 11.5px/1.3 Inter,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sug b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font:600 13.5px/1.28 Inter,system-ui,sans-serif;margin-top:2px}
+.sug a[aria-current=true]{display:none} /* it is already playing above */
+.sug a:focus-visible{outline:3px solid #fff;outline-offset:-1px}
+@media(hover:hover){.sug a:hover{background:#3e2d40}}
+@media(max-aspect-ratio:6/5){
+ body:not(.fs):not(.audm){--sug:calc(clamp(88px,100dvh - 177.78vw,140px) + env(safe-area-inset-bottom));--sab:0px}
+ body:not(.fs):not(.audm) .sug{display:block;left:0;right:0;bottom:0;height:var(--sug);padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+ .sug .row{height:100%;overflow-x:auto;padding:0 10px}
+ .sug a{width:clamp(196px,56vw,260px)}
+ .sug .th{aspect-ratio:2/3}
+}
+/* short phones: the player keeps the full width beside the narrower picture, so the title needs fewer lines and stays below the captions */
+@media(max-aspect-ratio:6/5) and (max-width:500px){
+ body:not(.fs):not(.audm) .stage{aspect-ratio:auto;width:100vw}
+ body:not(.fs):not(.audm) .top>div,body:not(.fs):not(.audm) .hint{width:100vw}
+}
+@media(max-aspect-ratio:6/5) and (max-height:700px){
+ body:not(.fs):not(.audm){--sug:calc(76px + env(safe-area-inset-bottom))}
+ body:not(.fs):not(.audm) .sug{padding-top:5px;padding-bottom:calc(5px + env(safe-area-inset-bottom))}
+ body:not(.fs) .meta{bottom:54px;right:72px}body:not(.fs) .meta h2{font-size:22px;margin:2px 0 4px}body:not(.fs) .meta p{font-size:16px;line-height:1.2}
+}
+@media(max-aspect-ratio:6/5) and (min-height:850px){.sug b{-webkit-line-clamp:3}}
+@media(min-aspect-ratio:6/5){
+ body:not(.fs):not(.audm) .sug{display:block;top:0;bottom:0;right:0;width:min(380px,calc((100vw - 56.25dvh)/2 - 12px));padding:12px 12px 12px 0;background:none}
+ .sug .row{height:100%;flex-direction:column;overflow-y:auto}
+ .sug a{height:96px}
+}
 </style>
 <script src="config.js?v=20261219a"></script>
 <script src="auth.js?v=20261215a"></script>
@@ -289,6 +333,7 @@ header.top .bk{transition:opacity .3s,visibility .3s}
 <header class="top"><div><a class="act bk" id="bk" href="/whisker" aria-label="Back to the series"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a><div class="ttl"><h1>The Ways of Whisker</h1><nav class="seas" id="seas" aria-label="Seasons"></nav></div>
  <button class="act" id="list" aria-label="All episodes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="4" width="6" height="7" rx="1"/><rect x="14" y="4" width="6" height="7" rx="1"/><rect x="4" y="14" width="6" height="7" rx="1"/><rect x="14" y="14" width="6" height="7" rx="1"/></svg></button></div></header>
 <main class="feed" id="feed"><div class="empty"><div class="wl" role="status" aria-label="Loading"><img src="/img/logo/mark.svg" alt="" width="60" height="60"></div></div></main>
+<nav class="sug" id="sug" aria-label="Suggested videos"><div class="row"></div></nav>
 <div class="hint" id="hint"><div class="hz l"><span class="tapf"></span><b>Double-tap</b>10 s back<span class="arr"><i></i><i></i><i></i></span></div><div class="hz r"><span class="tapf"></span><b>Double-tap</b>10 s forward<span class="arr"><i></i><i></i><i></i></span></div><div class="up">&#8593; Swipe up for the next episode</div></div>
 <div class="toast" id="toast" role="status"></div>
 <section class="drawer" id="drawer" aria-label="All episodes"><button class="act close" id="close" aria-label="Close">✕</button><h3>All episodes</h3><div id="grid"></div></section>
@@ -500,6 +545,7 @@ document.querySelector('header.top h1').textContent = SHOW;
 document.getElementById('bk').href = '/' + (MON ? 'money' : NUM ? 'numbers' : COMP ? 'computers' : ENG ? 'english' : SCI ? 'science' : SCIENCE ? 'superstitions' : VEDAS ? 'vedas' : 'whisker') + '#s' + HERE;
 const PER = 12, seasonOf = e => VEDAS ? (e.season || 1) : Math.ceil(e.n / PER), epIn = e => VEDAS ? e.n : e.n - (seasonOf(e) - 1) * PER;
 let ALL = [], EPS = [], SEASON = HERE, io = null, cur = -1, muted = false, unlocked = false, tt;
+try { if (sessionStorage.getItem('wotw.play')){ sessionStorage.removeItem('wotw.play'); unlocked = true; } } catch(e){}   // picked from the suggestions of another season or series: start playing at once
 const toast = t => { document.getElementById('hint').style.opacity = 0; toastEl.textContent = t; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('on'), 3200); };
 
 /* full screen sits at the right end of the bottom bar, as on YouTube, and its icon shows what a tap will do */
@@ -577,7 +623,40 @@ function pbar(e){
 }
 /* the Netflix-style New episode flag (config.js WOTW.isNew), left off once this viewer has watched the episode */
 function newTag(e){ const W = window.WOTW, x = PROG && PROG.get(e.id); return W && W.isNew && W.isNew(e) && !(x && x.c) ? '<em class="new">New</em>' : ''; }
-function paintBars(){ grid.querySelectorAll('button[data-id] .th').forEach(th => { const e = ALL.find(x => x.id === th.parentNode.dataset.id); if (!e) return; th.querySelectorAll('.pbar,.seen,.new').forEach(n => n.remove()); th.querySelector('img').insertAdjacentHTML('afterend', pbar(e) + newTag(e)); }); }
+function paintBars(){ document.querySelectorAll('#grid [data-id] .th, #sug [data-id] .th').forEach(th => { const e = ALL.find(x => x.id === th.parentNode.dataset.id); if (!e) return; th.querySelectorAll('.pbar,.seen,.new').forEach(n => n.remove()); th.querySelector('img').insertAdjacentHTML('afterend', pbar(e) + newTag(e)); }); }
+/* ---------- suggested videos: this season in order (previous, up next), then the other seasons, then the other series ---------- */
+const sugRow = document.querySelector('#sug .row');
+const SHELF = [['', 'episodes.json', 'Whisker'], ['vedas', 'vedas.json', 'Vedas'], ['superstitions', 'science.json', 'Superstitions'], ['sci', 'sci.json', 'Science'], ['eng', 'eng.json', 'English'], ['comp', 'comp.json', 'Computers'], ['num', 'num.json', 'Numbers'], ['mon', 'mon.json', 'Money']];
+const seen = e => !!(PROG && PROG.get(e.id)?.c);
+const freshFirst = l => [...l.filter(e => !seen(e)), ...l.filter(seen)];
+const sugCard = (e, href, label) => `<a href="${esc(href)}" data-id="${esc(e.id)}"><span class="th"><img src="/${esc(e.poster.replace(/^\//, ''))}" alt="" loading="lazy">${pbar(e)}<em>${esc(e.len)}</em>${newTag(e)}</span><span class="tx"><small>${esc(label)}</small><b>${esc(tr(e, 'title'))}</b></span></a>`;
+function sugBuild(){
+ const other = seasons().filter(x => x !== HERE), order = [...other.filter(x => x > HERE), ...other.filter(x => x < HERE)];
+ sugRow.innerHTML = EPS.map(e => sugCard(e, CLEAN + '#' + e.id, '')).join('')
+  + order.map(x => freshFirst(ALL.filter(e => seasonOf(e) === x)).slice(0, 3).map(e => sugCard(e, PAGES[x] + '#' + e.id, `Season ${x} · Episode ${epIn(e)}`)).join('')).join('');
+ // two episodes of every other series, one of each at a time; a list that doesn't load is left out
+ Promise.all(SHELF.filter(x => x[1] !== DATA).map(([key, file, name]) => fetch(file).then(r => r.json()).then(l => window.WOTW && window.WOTW.shown ? window.WOTW.shown(l) : l)
+  .then(l => freshFirst(l.filter(e => e && e.video)).slice(0, 2).map(e => sugCard(e, `/season?s=${e.season || 1}${key ? '&series=' + key : ''}#${e.id}`, 'The Way' + (key === 'vedas' ? '' : 's') + ' of ' + name))).catch(() => [])))
+  .then(ls => sugRow.insertAdjacentHTML('beforeend', [0, 1].map(i => ls.map(l => l[i] || '').join('')).join('')));
+}
+function sugMark(k){
+ const c = [...sugRow.children]; if (!c[k]) return;
+ EPS.forEach((e, i) => { c[i].setAttribute('aria-current', i === k); c[i].querySelector('small').textContent = (i === k - 1 ? 'Previous' : i === k + 1 ? 'Up next' : `Season ${HERE}`) + ` · Episode ${epIn(e)}`; });
+ // the next video in full view, with as much of the previous one beside it as fits (in the column: above it)
+ const n = c[k + 1] || c[k - 1]; if (!n) return;
+ const side = getComputedStyle(sugRow).flexDirection === 'column', prev = k && c[k + 1] ? c[k - 1] : n;
+ sugRow.scrollTo({left: side ? 0 : n.offsetLeft - (prev === n ? 10 : Math.max(10, Math.min(prev.offsetWidth + 20, sugRow.clientWidth - n.offsetWidth - 34))), top: side ? prev.offsetTop - sugRow.offsetTop : 0});
+}
+sugRow.addEventListener('click', ev => {
+ const a = ev.target.closest('a'); if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+ const k = EPS.findIndex(e => e.id === a.dataset.id);
+ if (k < 0){ try { sessionStorage.setItem('wotw.play', '1'); } catch(e){} return; }   // another season or series: its own page, which starts playing
+ ev.preventDefault(); a.blur(); unlocked = true; userPaused = false; document.getElementById('hint').style.opacity = 0; openSeason(HERE, EPS[k].id);
+});
+// the row comes and goes with full screen and the audio screen: keep the same episode in view while the slides change height
+let feedAt = 0;
+feed.addEventListener('scroll', () => { feedAt = Math.round(feed.scrollTop / feed.clientHeight); }, {passive: true});
+new ResizeObserver(() => { if (cur < 0) return; const s = feedAt >= EPS.length ? feed.querySelector('.fin-s') : slide(cur); if (s) feed.scrollTop = s.offsetTop; sugMark(cur); }).observe(feed);
 /* ---------- sharing: our own small sheet (WhatsApp first), the phone's share sheet when it has one ---------- */
 let myCode = '', shareE = null, nextT = 0;
 async function shareCode(e){
@@ -630,7 +709,7 @@ function render(){
  EPS = ALL.filter(e => seasonOf(e) === SEASON);
  if (cur >= 0){ const v = feed.querySelector('video,audio'); if (v){ v.pause(); dropHls(v); v.remove(); } }
  cur = -1;
- feed.innerHTML = EPS.map(slideHTML).join('') + finHTML();
+ feed.innerHTML = EPS.map(slideHTML).join('') + finHTML(); sugBuild();
  feed.scrollTop = 0;
  if (io) io.disconnect();
  io = new IntersectionObserver(es => { for (const x of es) if (x.isIntersecting && x.intersectionRatio > 0.6 && x.target.dataset.i) activate(+x.target.dataset.i); }, {root: feed, threshold: [0.6]});
@@ -648,7 +727,7 @@ function activate(k, opt = {}){
  let floating = document.pictureInPictureElement;
  if (floating && (k === cur || cur < 0 || audioMode || bgAudio || !slide(cur)?.contains(floating))) floating = null;
  if (cur >= 0){ const old = slide(cur); const m = old && old.querySelector('video,audio'); if (m){ if (PROG && m.currentTime > 0 && EPS[cur]) PROG.tick(EPS[cur], m.currentTime, m.duration); m.pause(); dropHls(m); if (m !== floating) m.remove(); } old && old.querySelectorAll('.nudge,.nextin,.qz,.qzf,.qzc,.lgm').forEach(n => n.remove()); netHide(); clearInterval(nextT); old && old.querySelector('.stage').classList.remove('playing'); if (!audioMode) old && old.querySelector('.stage').classList.remove('aonly'); }
- cur = k;
+ cur = k; sugMark(k);
  grid.querySelectorAll('button[data-id]').forEach(b => b.setAttribute('aria-current', b.dataset.id === EPS[k].id ? 'true' : 'false'));
  try { history.replaceState(history.state, '', CLEAN + '#' + EPS[k].id); } catch(e){}
  const st = slide(k).querySelector('.stage'), e = EPS[k], useAudio = audioMode || bgAudio;
@@ -953,13 +1032,12 @@ function toggle(){
 }
 async function bigScreen(){
  if (appFs){ if (history.state?.fs) history.back(); else setAppFs(false); return; }
- if (APPFS) return enterAppFs();
+ if (APPFS || !document.fullscreenEnabled) return enterAppFs();   // iPhones have no page full screen: fill the page instead
  const root = document.documentElement;
  try {
   if (document.fullscreenElement){ await document.exitFullscreen(); return; }
-  if (!document.fullscreenEnabled) throw 0;
   await root.requestFullscreen({navigationUI: 'show'});   // Android keeps its Back and Home at hand, so leaving is one swipe
- } catch(e){ toast('This view does not allow full screen. The feed already fills the page. Open it in its own tab for more room.'); }
+ } catch(e){ enterAppFs(); }
 }
 /* no "Save video as…": the long-press / right-click menu is off on the player, and media can't be dragged out */
 /* labels on touch: tap = do it and show the name for 1.5 s; press and hold = just show the name */

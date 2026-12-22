@@ -66,6 +66,11 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   calls `requestFullscreen`, so Chrome's "Drag from top…" message can't appear. Back leaves full screen first. A browser tab
   keeps the browser's own full screen (and its message). Trade-off: Chrome floats the video on Home by itself only from its
   own full screen, so in the app the floating window is gear → Floating window.
+- **Suggested videos** (Kunal 2026-12-22: "at the bottom show all the related videos, previous videos and next videos,
+  upcoming and other related videos ... Only when the user selects full screen, then the whole screen should go full, and no
+  bottom video should be showing"): this season (previous, up next), other seasons, then every other series; one tap plays.
+  Upright screens: a row under the player. Wide screens: a column in the empty space on the right. Hidden in full screen and
+  on the audio screen. The row must leave the title below the captions (`player_guard.js` checks both modes).
 - **The share message can be edited** before sending (Kunal 2026-12-22), with a pencil icon; the link stays separate.
 - "Auto next" is on by default: never claim "no autoplay". Never show a badge or certificate the site hasn't earned.
 
