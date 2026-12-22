@@ -12,7 +12,7 @@ S = SPOTS
 EP = Episode(
     id='ep12', title="Six Cats in One Old Drum",
     nugget="Squish in! The wonky old drum has room for you.",
-    nugget_sub='Somebody who stays is the best thing there is.',
+    nugget_sub="Stay close. That's the best bit!",
     source='sage Zhuangzi, and Tao Te Ching 11', tod='dusk', rain=False, seed=12, rules=True, tts='eleven')
 
 EP.lines([
@@ -731,7 +731,7 @@ EP.shot('tiger_asks', lines=['t9'], pre=0.3, post=1.6, **MSET, rays=0.4, cam=tm(
 EP.shot('carry_it', lines=['w6'], pre=0.2, post=0.7, **MSET, rays=0.4, cam=tm(1.9, 2.1), actors=[W_T(look=ease_look((0, 0), (-0.8, 0), 1.6, 2.4), eye=0.8, brows=-0.5, smile=0.9, head_dx=ease(0, -14, 2, 4)), T_T(look=TO_R, eye=1, brows=-0.6, smile=ease(-0.4, 1, 2, 4), tilt=ease(0, 0.12, 2, 4))])
 EP.shot('best_drum', lines=['t10'], pre=0.3, post=4.2, **MSET, rays=0.5, cam=move((555, TOPY - 40, 1.9), (540, 1400, 1.25), 3.5, 8.5), actors=[W_T(look=(-0.7, 0), eye=0.8, smile=1.2), T_T(look=ease_look((0.8, 0), EYES, 4, 5), smile=1.4, tilt=giggle(0.05))])
 story_end(EP, 't10')
-EP.shot('end', lines=['w7'], pre=0.8, post=3.5, **NOPUD, tod='sunset', rays=0.4, music='wise', cam=move((540, 1230, 1.25), (540, 1225, 1.33)),
+EP.shot('end', lines=['w7'], pre=0.8, post=3.5, **NOPUD, scrap=False, tod='sunset', rays=0.4, music='wise', cam=move((540, 960, 1.0), (540, 955, 1.03)),
         props_back=[('drum_side', D2[0], D2[1], 1.0, dict(part='back', glow=1.0)), ('cast', 0, 0, 1, dict(items=[dict(mk=Actor('mithu', 'curl', at=(520, 1716), scale=0.62, smile=1), clip=True)], clip=MC, **TLD))], props_front=[SIDE_F],
         actors=[Actor('tiger', 'curl', at=(T_TOP[0] - 10, T_TOP[1]), scale=0.8, smile=1, eye=0.0), W_T(look=EYES, eye=0.8, smile=1)])
 
