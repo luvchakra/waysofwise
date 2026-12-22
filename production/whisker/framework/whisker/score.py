@@ -436,7 +436,10 @@ def build_audio(ep, path):
             # Kunal 2026-12-19 "music is choppy": a cue is not restarted for a mood change that comes before it has
             # played out (CUE_MIN s); the running cue carries on, so music never stops and starts every few seconds.
             if last_cue is not None and a - last_cue[0] < CUE_MIN and name != 'finale':
-                continue
+                # the closing cards must not run out in silence: their cue waits for CUE_MIN instead of being dropped
+                if b < ep.total or ep.total - (last_cue[0] + CUE_MIN) < 6.0:
+                    continue
+                a = last_cue[0] + CUE_MIN
             if last_cue is not None and a - last_cue[0] < CUE_MIN:
                 m.cue_cut(last_cue, a)
             f = cue_file(name)
