@@ -1,6 +1,8 @@
-"""Episode 7: Who Can Say What Is Good? (disappointment). Wedding gate, padlock, tarp and garlands are local props."""
+"""Episode 7: Who Can Say What Is Good? (disappointment). Remade 2026-12-22 like ep01/ep02: Whisker lets the sad night
+be sad and tells about his own worst night. Voices: ElevenLabs. Wedding gate, padlock, tarp and garlands are local props."""
 import math, random
 from whisker.engine import *
+from whisker.remake import *
 from whisker.sets import PROPS, wall_pt
 from whisker.art import setc, poly, ellipse, fill_stroke, lin_grad, rad_grad, LINE
 
@@ -8,33 +10,45 @@ S = SPOTS
 EP = Episode(
     id='ep07', title='Who Can Say What Is Good?',
     nugget='Disappointment is a story told too early.',
-    nugget_sub='Before you call something bad, wait. Many locked gates turn out to be doors to something else.',
-    source='Tao Te Ching, chapter 58', tod='dusk', rain=False, seed=7)
+    nugget_sub='You can be sad for as long as you need. Maybe is like a little door.',
+    source='Tao Te Ching, chapter 58', tod='dusk', rain=False, seed=7, rules=True, tts='eleven')
 
 EP.lines([
-    ('n1', 'narrator', 'For a whole week, the lane had been strung with marigolds and tiny lights. A big wedding was coming. And after a big wedding comes a mountain of leftovers.'),
-    ('t1', 'tiger', "I'm going to eat until I can't walk! Bruno says last year there was a whole chicken. A whole one!"),
-    ('n2', 'narrator', 'On the wedding night, Tiger was first at the gate behind the hall.'),
-    ('n3', 'narrator', 'Clang, went the latch. And on it, a new padlock. Shiny, and cold.'),
-    ('n4', 'narrator', 'Tiger tried the wall. Broken glass. Tiger tried the drain. Iron bars.'),
-    ('n5', 'narrator', 'All night, the smell of biryani came over the wall. Not one grain of rice came with it.'),
-    ('t2', 'tiger', "A whole week I waited. And I got nothing! It's the worst night of my whole life."),
-    ('w1', 'whisker', 'Maybe.'),
-    ('t3', 'tiger', "Maybe? It is! There's no maybe!"),
-    ('w2', 'whisker', 'Maybe.'),
-    ('n6', 'narrator', 'Tiger was too sad to argue. So, under the dripping tarp, Whisker told a story.'),
-    ('n7', 'narrator', 'Of the winter he first came to the alley, half starved. And the old tea-stall man, who fed him every morning.'),
-    ('n8', 'narrator', "Tiger fell asleep listening, warm against Whisker's side."),
-    ('m1', 'megh', 'Have you seen Bruno and Kaalu? They sneaked into the wedding kitchen last night.'),
-    ('m2', 'megh', "The cooks chased them halfway across town. Kaalu's limping. And Bruno ate something bad. He's been sick all morning."),
-    ('m3', 'megh', "You're lucky that gate was locked."),
-    ('t4', 'tiger', 'So the locked gate was... good?'),
-    ('w3', 'whisker', 'Maybe.'),
-    ('t5', 'tiger', 'But last night you said maybe when it was bad!'),
-    ('w4', 'whisker', 'Last night, you were sure it was the worst thing. This morning, you are sure it was the best. You were not right either time. You were only in a hurry to decide.'),
-    ('t6', 'tiger', 'Who knows... what a locked gate is for.'),
-    ('w5', 'whisker', 'Now, you are learning.'),
-    ('w6', 'whisker', 'Disappointment is a story told too early.'),
+    ('co1', 'narrator', "[warmly] Have you ever waited and waited for something lovely... and then it didn't happen? [softly] Then you know just how Tiger felt."),
+    ('co2', 'tiger', '[desperate] Open! Please open! I waited a whole WEEK!'),
+    ('co3', 'tiger', "[voice breaking] It's the worst night of my whole life."),
+    ('co4', 'narrator', '[whispers] But that locked gate was hiding something. And nobody would find out until the morning.'),
+    ('n1', 'narrator', '[warmly] All week long, the lane had been hung with marigolds and tiny lights. There was going to be a wedding. And after a wedding, there are always leftovers.'),
+    ('t1', 'tiger', "[excited] I'm going to eat until I'm round! I'll bring you some too, Whisker. The softest bits!"),
+    ('n2', 'narrator', '[softly] On the night of the wedding, Tiger was the very first one at the gate. [worried] And then... clang.'),
+    ('n3', 'narrator', '[sad] Somebody had locked it. All night long, the smell of biryani came floating over the wall. But not one grain of rice.'),
+    ('t2', 'tiger', "[sad] I waited a whole week. And I got nothing. [voice breaking] I couldn't even bring you the soft bits."),
+    ('w1', 'whisker', "[softly] Come in under here, out of the rain. You're soaked."),
+    ('t3', 'tiger', "[upset] It's the worst night ever. Say it is!"),
+    ('w2', 'whisker', "[gently] It really does feel like it, doesn't it?"),
+    ('t4', 'tiger', '[sniffs] Yes.'),
+    ('w3', 'whisker', '[softly] Can I tell you about my worst night?'),
+    ('t5', 'tiger', '[softly] You had one too?'),
+    ('w4', 'whisker', '[softly] My first winter, I had a warm place behind a bakery. One night, they shut the door. [sad] I walked and walked in the cold. I cried the whole way.'),
+    ('t6', 'tiger', '[worried] Where did you go?'),
+    ('w5', 'whisker', "[warmly] I saw a little light. It was the old tea man, here in this alley. He gave me warm milk. [softly] And that's how I came to live here. That's how I found you."),
+    ('t7', 'tiger', "[thoughtful] So if they hadn't shut the door... [softly] I wouldn't have you."),
+    ('w6', 'whisker', "[softly] I didn't know that, that night. That night I was just cold and sad."),
+    ('t8', 'tiger', "[yawns] I'm still sad about the biryani."),
+    ('w7', 'whisker', '[chuckles] Of course you are. You can be sad about the biryani, and be warm, too. Come closer.'),
+    ('n4', 'narrator', "[whispers] And Tiger fell asleep, listening to Whisker's heart, going bump, bump, bump."),
+    ('m1', 'megh', "[breathless] Tiger! Oh, you're here! You're all right!"),
+    ('m2', 'megh', "[worried] Bruno and Kaalu climbed into that kitchen last night. The cooks chased them right across town! Kaalu's limping, and Bruno's been sick all morning."),
+    ('t9', 'tiger', '[shocked] But... I was going to go in there. [softly] I was first at the gate.'),
+    ('m3', 'megh', "[relieved] I'm so glad it was locked."),
+    ('t10', 'tiger', '[amazed] So my worst night... was looking after me?'),
+    ('w8', 'whisker', "[softly] Maybe. [warmly] We never know the whole story, do we? I certainly don't."),
+    ('t11', 'tiger', "[thoughtful] Maybe. [giggles] That's a nice word. It's like a little door."),
+    ('t12', 'tiger', '[curious] Did something go wrong for you today? [gently] Was it a big sad, or a little sad?'),
+    ('t13', 'tiger', "[warmly] Come on, Megh. Let's take Bruno some water. His tummy must hurt."),
+    ('w9', 'whisker', "[touched] That's my Tiger."),
+    ('t14', 'tiger', "[happy] And Whisker? Last night wasn't the worst night. [softly] It was the night you told me your story."),
+    ('w10', 'whisker', "[warmly] If today went wrong, little one, you can be sad for as long as you need. [softly] The story isn't finished yet. And I'm right here."),
 ])
 
 
@@ -440,108 +454,77 @@ def slam_cam(tl, d):
     k = max(0.0, 1 - abs(tl - 0.75) / 0.5) if tl > 0.7 else 0.0
     return (540 + GX + math.sin(tl * 70) * 14 * k, 1330 + math.cos(tl * 57) * 12 * k, 1.5 + 0.06 * k)
 
+W_AT, T_BY_W = (330, 1790), (650, 1782)
+T_B = lambda **k: Actor('tiger', 'sit', at=T_BY_W, **k)
+T_G = lambda **k: Actor('tiger', 'sit', at=GATE_T, **k)
+two = lambda z0=1.8, z1=2.0: move((490, 1630, z0), (490, 1625, z1))
+cw = lambda k0=1.9, k1=2.3: close('whisker', W_AT, k0, k1)
+ct = lambda k0=1.9, k1=2.3: close('tiger', T_BY_W, k0, k1)
+NA = dict(tod='night', rain=True, puddle_on=False, glow=0.5, props_back=[GARL_NIGHT])
+TARP = ('tarp', 0, 0, 1.0)
+WET = dict(props_front=[TARP], **NA)
+MORN = dict(tod='morning', rain=False, puddle_on=False, rays=0.4, props_back=[GARL_MORN])
 
-# 1. the lane dressed for the wedding
-EP.shot('title', dur=4.4, cam=move((540, 700, 1.02), (540, 930, 1.02)), music='intro', **NOPUD, rays=0.3,
-        props_back=[GARL_DAY], actors=[Actor('whisker', 'curl', at=S['CARD'])])
-EP.shot('wedding', lines=['n1'], pre=0.4, post=0.5, music='playful', **NOPUD, rays=0.3,
-        cam=move((540, 1050, 1.25), (560, 1380, 1.45)), props_back=[GARL_DAY],
-        actors=[W_CARD(look=(0.5, -0.3), eye=0.5, smile=0.3),
-                Actor('tiger', 'sit', at=T_BY_W, look=(0, -0.9), smile=1, tilt=lambda tl, d: 0.1 * math.sin(tl * 2))])
-EP.shot('chicken', lines=['t1'], pre=0.3, post=0.5, **NOPUD, cam=move((500, 1640, 1.9), (540, 1650, 2.15)),
-        props_back=[GARL_DAY],
-        actors=[W_CARD(look=(0.7, 0.1), eye=0.5, smile=0.5),
-                Actor('tiger', 'sit', at=T_BY_W, look=(-0.7, -0.2), smile=1, brows=0.2,
-                      paw_raise=lambda tl, d: 0.5 + 0.5 * math.sin(tl * 5), tilt=lambda tl, d: 0.14 * math.sin(tl * 3.2))])
+# ---- cold open
+EP.shot('cold1', lines=['co1'], pre=0.5, post=0.2, **NIGHT, music='calm', cam=move((540 + GX, 1250, 1.25), (540 + GX, 1400, 1.7)), props_back=gate(), actors=[T_G(look=(0, -0.9), **SAD)])
+EP.shot('cold2', lines=['co2', 'co3'], pre=0.1, gap=0.4, post=0.4, **NIGHT, cam=close('tiger', GATE_T, 1.8, 2.3), props_back=gate(), props_front=[tear('tiger', GATE_T, a=ease(0, 1, 3.6, 4.6))],
+        actors=[T_G(look=ease_look((0.1, -1), (0, 0.6), 3.2, 4.0), paw_raise=lambda tl, d: 0.8 * abs(math.sin(tl * 6)) if tl < 3 else 0, **SAD)])
+EP.shot('cliffhanger', lines=['co4'], pre=0.3, post=0.9, **NIGHT, sfx=[(0.3, 'bell')], cam=move((420 + GX, 1330, 2.6), (392 + GX, 1325, 4.2)), props_back=gate())
+intro_slot(EP, **NOPUD)
+EP.shot('title', dur=4.2, cam=move((540, 700, 1.02), (540, 930, 1.02)), music='intro', **NOPUD, rays=0.3, props_back=[GARL_DAY], actors=[Actor('whisker', 'curl', at=S['CARD'])])
 
-# 2. the gate
-EP.shot('first_at_gate', lines=['n2'], pre=0.5, post=0.4, music='calm', fade=True, **NIGHT,
-        cam=move((540 + GX, 1180, 1.5), (540 + GX, 1330, 1.5)), props_back=gate(open=1.0, lock=0.0), sfx=[(0.6, 'footsteps')],
-        actors=[Actor('tiger', 'run', at=(120 + GX, 1740), to=GATE_T, move=(0.5, 2.0), then='sit', look=(0, -0.9), smile=1)])
-EP.shot('slam', dur=2.2, music='tension', **NIGHT, cam=FnCam(slam_cam), sfx=[(0.72, 'thud'), (0.86, 'bell')],
-        props_back=gate(open=ease(1.0, 0.0, 0.45, 0.72), lock=ease(0, 1, 0.9, 1.2)),
-        actors=[Actor('tiger', 'sit', at=GATE_T, look=(0, -0.9), mood='alert', smile=ease(1, 0, 0.3, 0.7),
-                      fur_spiky=ease(0, 1, 0.6, 0.8), head_dy=ease(0, -8, 0.6, 0.8))])
-EP.shot('padlock', lines=['n3'], pre=0.3, post=0.6, **NIGHT, cam=move((420 + GX, 1330, 3.3), (392 + GX, 1325, 4.4)),
-        props_back=gate(), actors=[])
-EP.shot('tries', lines=['n4'], pre=0.3, post=0.5, **NIGHT,
-        cam=FnCam(lambda tl, d: (lerp(700 + GX, 850 + GX, smooth((tl - 2.2) / 2.2)), lerp(1040, 1560, smooth((tl - 2.2) / 2.2)),
-                                 lerp(2.1, 2.3, smooth(tl / d)))),
-        props_back=gate(),
-        actors=[Actor('tiger', 'walk', at=(600 + GX, 1690), to=DRAIN_T, move=(1.5, 4.5), then='sit', look=(0.3, -0.6),
-                      brows=0.3, tail_up=0.3)])
-EP.shot('smell', lines=['n5'], pre=0.5, post=1.2, music='sad', **NIGHT, cam=move((540 + GX, 1430, 1.95), (540 + GX, 1300, 1.5)),
-        props_back=gate(smell=ease(0.3, 1.0), glow=ease(1.0, 0.6)),
-        actors=[Actor('tiger', 'sit', at=GATE_T, look=(0, -0.8), eye=ease(0.9, 0.5), head_dy=ease(-4, 14),
-                      tail=-0.3)])
+# ---- the wedding
+EP.shot('wedding', lines=['n1'], pre=0.3, post=0.3, music='playful', **NOPUD, rays=0.3, fade=True, cam=cuts((0, (540, 760, 1.1), (540, 900, 1.2)), (6.2, (490, 1560, 1.5), (490, 1600, 1.6))), props_back=[GARL_DAY],
+        actors=[W_CARD(look=(0.7, 0), eye=0.8, smile=0.6), T_B(look=(0, -0.9), smile=1.2, tilt=giggle(0.1, 3))])
+EP.shot('round', lines=['t1'], pre=0.2, post=0.4, **NOPUD, cam=two(), props_back=[GARL_DAY],
+        actors=[W_CARD(look=TO_R, eye=0.8, smile=1), T_B(look=ease_look((0.2, -0.6), (-0.8, 0), 2.6, 3.2), smile=1.3, tilt=giggle(0.08, 5), paw_raise=lambda tl, d: 0.5 + 0.4 * math.sin(tl * 6))])
 
-# 3. the worst night
-NIGHT_ALLEY = dict(tod='night', rain=True, puddle_on=False, glow=0.5)
-EP.shot('worst', lines=['t2'], pre=0.9, post=0.5, fade=True, **NIGHT_ALLEY, sfx=[(0.1, 'drips')],
-        cam=move((470, 1560, 1.55), (490, 1630, 1.85)), props_back=[GARL_NIGHT], props_front=[('tarp', 0, 0, 1.0)],
-        actors=[W_CARD(look=(0.6, 0.3), eye=0.55, smile=0.2),
-                Actor('tiger', 'walk', at=(960, 1790), to=(T_SLEEP[0] + 20, T_SLEEP[1]), move=(0, 2.4), then='curl',
-                      eye=0.7, head_lift=0.5, tail_up=0.15, head_down=0.5)])
-EP.shot('maybe1', lines=['w1'], pre=0.8, post=0.9, music='wise', **NIGHT_ALLEY,
-        cam=move(frame_on(W_AT, 'whisker', zoom=2.3), frame_on(W_AT, 'whisker', zoom=2.6)),
-        props_back=[GARL_NIGHT], props_front=[('tarp', 0, 0, 1.0)],
-        actors=[W_CARD(look=(0.6, 0.3), eye=0.5, smile=0.4),
-                Actor('tiger', 'curl', at=(T_SLEEP[0] + 20, T_SLEEP[1]), eye=0.7, head_lift=0.5)])
-EP.shot('no_maybe', lines=['t3', 'w2'], pre=0.3, gap=0.9, post=0.9, **NIGHT_ALLEY,
-        cam=move((490, 1640, 1.9), (480, 1640, 2.05)), props_back=[GARL_NIGHT], props_front=[('tarp', 0, 0, 1.0)],
-        actors=[W_CARD(look=(0.6, 0.3), eye=ease(0.5, 0.0, 5.0, 6.2), smile=0.5, blink=False),
-                Actor('tiger', 'sit', at=T_BY_W, look=(-0.8, -0.2), brows=1.0, mood='alert', fur_spiky=0.6)])
-EP.shot('tells', lines=['n6'], pre=0.4, post=0.5, music='calm', **NIGHT_ALLEY,
-        cam=move((480, 1640, 2.0), (470, 1600, 1.6)), props_back=[GARL_NIGHT], props_front=[('tarp', 0, 0, 1.0)],
-        actors=[W_CARD(look=(0.6, 0.4), eye=0.45, smile=0.5, mouth=lambda tl, d: 0.35 * abs(math.sin(tl * 6)) if tl > 3.5 else 0),
-                Actor('tiger', 'curl', at=T_SLEEP, eye=0.6, head_lift=0.5, look=(-0.6, -0.3))])
-# flashback: the winter Whisker arrived
-EP.shot('winter', lines=['n7'], pre=0.6, post=0.9, fade=True, tod='morning', rain=False, puddle_on=False, tint=SEPIA,
-        music='reveal', card='Long ago', cam=move((760, 1280, 2.0), (790, 1320, 2.5)),
-        props_back=[('tea_hand', 800, ease(1330, 1418, 2.0, 5.0), 1.0)], props_front=[('fog', 0, 0, 1.0, dict(a=0.16))],
-        actors=[Actor('whisker', 'sit', at=(700, 1425), scale=0.44, look=lambda tl, d: (0.8, ease(-0.5, 0.5, 2.0, 5.0)(tl, d)), eye=0.9,
-                      head_dy=ease(8, 0, 4, 6), smile=ease(0, 0.7, 5, 7), tail=-0.4)])
-EP.shot('asleep', lines=['n8'], pre=0.7, post=1.4, fade=True, music='calm', **NIGHT_ALLEY,
-        cam=move((440, 1680, 2.1), (430, 1640, 1.7)), props_back=[GARL_NIGHT], props_front=[('tarp', 0, 0, 1.0)],
-        actors=[Actor('whisker', 'curl', at=(360, 1790), eye=0.0, smile=0.6),
-                Actor('tiger', 'curl', at=(540, 1806), eye=0.0, smile=0.8)])
 
-# 4. the morning after
-MORN = dict(tod='morning', rain=False, puddle_on=False, rays=0.4)
-MEGH_AT = (800, 1770)
-T_MORN = (600, 1790)
-EP.shot('megh', lines=['m1'], pre=1.6, post=0.4, card='The next morning', fade=True, music='tension', **MORN,
-        cam=move((540, 1300, 1.2), (600, 1600, 1.7)), props_back=[GARL_MORN], sfx=[(0.3, 'crow'), (1.2, 'footsteps')],
-        actors=[W_CARD(look=(0.7, 0), eye=0.5, smile=0.3),
-                Actor('tiger', 'sit', at=T_MORN, look=(0.8, -0.1), eye=0.9),
-                Actor('megh', 'walk', at=(1180, 1740), to=MEGH_AT, move=(0.8, 2.6), then='sit', look=(-0.7, 0),
-                      brows=0.4)])
-EP.shot('chased', lines=['m2'], pre=0.3, post=0.6, **MORN, cam=move((600, 1010, 2.6), (585, 1030, 3.1)),
-        props_front=[('queasy', 512, 1010, 1.0)],
-        actors=[Actor('bruno', 'curl', at=(560, 1108), eye=0.25, head_lift=0.0),
-                Actor('kaalu', 'walk', at=(790, 1132), to=(680, 1128), move=(0.5, 7.5), then='sit', look=(-0.5, 0.5),
-                      head_down=0.6, tail_up=0.1, eye=0.6)])
-EP.shot('lucky', lines=['m3'], pre=0.4, post=0.9, music='reveal', **MORN,
-        cam=move((700, 1640, 2.0), (680, 1640, 2.3)), props_back=[GARL_MORN],
-        actors=[Actor('tiger', 'sit', at=T_MORN, look=(0.8, -0.1), eye=1.0, mood='alert', mouth=ease(0, 0.6, 2.2, 2.8)),
-                Actor('megh', 'sit', at=MEGH_AT, look=(-0.7, 0), smile=0.3)])
-EP.shot('good', lines=['t4', 'w3'], pre=0.5, gap=1.0, post=0.8, music='wise', **MORN,
-        cam=move((470, 1640, 1.9), (460, 1640, 2.1)), props_back=[GARL_MORN],
-        actors=[W_CARD(look=(0.7, 0), eye=0.5, smile=0.6),
-                Actor('tiger', 'sit', at=T_MORN, look=(-0.8, -0.1), tilt=0.22, brows=0.2)])
-EP.shot('but', lines=['t5'], pre=0.3, post=0.4, **MORN,
-        cam=move(frame_on(T_MORN, 'tiger', zoom=2.5), frame_on(T_MORN, 'tiger', zoom=2.8)), props_back=[GARL_MORN],
-        actors=[W_CARD(look=(0.7, 0), eye=0.5, smile=0.6),
-                Actor('tiger', 'sit', at=T_MORN, look=(-0.8, -0.1), brows=0.5, tilt=-0.1, paw_raise=0.6)])
-EP.shot('hurry', lines=['w4'], pre=0.5, post=0.8, **MORN,
-        cam=move(frame_on(W_AT, 'whisker', zoom=2.2), frame_on(W_AT, 'whisker', zoom=2.6)), props_back=[GARL_MORN],
-        actors=[W_CARD(look=(0.6, 0.1), eye=0.55, smile=0.5),
-                Actor('tiger', 'sit', at=T_MORN, look=(-0.8, -0.1))])
-EP.shot('who_knows', lines=['t6', 'w5'], pre=0.8, gap=1.0, post=1.0, music='finale', **MORN,
-        cam=move((470, 1640, 2.0), (480, 1600, 1.7)), props_back=[GARL_MORN],
-        actors=[W_CARD(look=(0.7, 0), eye=ease(0.5, 0.15, 5, 7), smile=ease(0.5, 1, 4, 6)),
-                Actor('tiger', 'sit', at=T_MORN, look=lambda tl, d: (ease(0.2, -0.7, 3.5, 5)(tl, d), -0.5), smile=ease(0, 0.8, 2.5, 5), eye=0.85)])
-EP.shot('end', lines=['w6'], pre=0.8, post=3.5, tod='morning', rain=False, puddle_on=False, rays=0.5,
-        cam=move((500, 1480, 1.3), (500, 1500, 1.4)), props_back=[GARL_MORN],
-        actors=[Actor('whisker', 'curl', at=(360, 1790), eye=0.0, smile=0.8),
-                Actor('tiger', 'sit', at=(600, 1790), look=(0.2, -0.7), eye=0.85, smile=0.7)])
+def slam_cam(tl, d):
+    k = max(0.0, 1 - abs(tl - 0.75) / 0.5) if tl > 0.7 else 0.0
+    return (540 + GX + math.sin(tl * 70) * 14 * k, 1330 + math.cos(tl * 57) * 12 * k, 1.5 + 0.06 * k)
+
+SLAM = 6.2
+EP.shot('first_at_gate', lines=['n2'], pre=0.5, post=1.2, music='calm', fade=True, **NIGHT, sfx=[(SLAM, 'bell')],
+        cam=FnCam(lambda tl, d: (540 + GX, lerp(1250, 1400, smooth(tl / 4)), 1.45) if tl < SLAM - 0.7 else slam_cam(tl - SLAM + 0.75, d)),
+        props_back=gate(open=ease(1.0, 0.0, SLAM - 0.3, SLAM), lock=ease(0, 1, SLAM + 0.2, SLAM + 0.5)),
+        actors=[Actor('tiger', 'run', at=(120 + GX, 1740), to=GATE_T, move=(0.3, 1.8), then='sit', look=(0, -0.9), smile=ease(1.2, -1.2, SLAM - 0.2, SLAM + 0.3), brows=ease(0, -1, SLAM - 0.1, SLAM + 0.3))])
+EP.shot('locked', lines=['n3'], pre=0.3, post=0.6, music='sad', **NIGHT, cam=cuts((0, (420 + GX, 1330, 3.3), (392 + GX, 1325, 4.0)), (2.4, (540 + GX, 1420, 1.8), (540 + GX, 1360, 1.5))),
+        props_back=gate(smell=ease(0.3, 1.0), glow=ease(1.0, 0.6)), actors=[T_G(look=(0, -0.8), eye=0.85, head_dy=ease(-4, 12), tail=-0.3, **SAD)])
+
+# ---- under the tarp
+EP.shot('soaked', lines=['t2'], pre=0.8, post=0.3, fade=True, **NA, cam=ct(1.8, 2.2), props_front=[TARP, tear('tiger', T_BY_W, a=ease(0, 1, 5, 6))], actors=[W_CARD(look=TO_R), T_B(look=ease_look((0, 0.7), (-0.8, 0.1), 3.4, 4.2), eye=0.85, fur_spiky=0.4, **SAD)])
+EP.shot('come_in', lines=['w1', 't3'], pre=0.2, gap=0.3, post=0.2, **WET, cam=two(), actors=[W_CARD(look=TO_R, eye=0.9, brows=-0.7, smile=0.3, head_dx=ease(0, 12, 0.5, 2)), T_B(look=TO_L, fur_spiky=0.3, brows=ease(-0.9, 1.1, 3, 3.6), smile=-1.6)])
+EP.shot('feels_like_it', lines=['w2', 't4'], pre=0.2, gap=0.5, post=0.5, **WET, cam=cw(), actors=[W_CARD(look=TO_R, eye=0.8, brows=-0.7, smile=0.2, tilt=0.08), T_B(look=TO_L)])
+EP.shot('one_too', lines=['w3', 't5'], pre=0.3, gap=0.4, post=0.3, music='wise', **WET, cam=two(1.85, 2.05), actors=[W_CARD(look=TO_R, eye=0.8, smile=0.5), T_B(look=TO_L, eye=1.05, brows=-0.7, smile=ease(-1, 0, 2, 4))])
+EP.shot('bakery', lines=['w4'], pre=0.3, post=0.3, **NA, cam=cw(1.9, 2.4), props_front=[TARP, tear('whisker', W_AT, a=ease(0, 1, 8.5, 9.5))],
+        actors=[W_CARD(look=ease_look((0.7, 0), (-0.3, 0.5), 1.5, 2.8), eye=0.8, brows=ease(-0.4, -1, 4, 6), smile=ease(0.3, -1, 4, 6)), T_B(look=TO_L)])
+EP.shot('winter', lines=['t6', 'w5'], pre=0.4, gap=0.4, post=0.6, fade=True, tod='morning', rain=False, puddle_on=False, tint=SEPIA, music='reveal', card='Long ago', cam=move((760, 1280, 2.0), (780, 1320, 2.5)),
+        props_back=[('tea_hand', 800, ease(1330, 1418, 4.0, 7.0), 1.0)], props_front=[('fog', 0, 0, 1.0, dict(a=0.16))],
+        actors=[Actor('whisker', 'sit', at=(700, 1425), scale=0.44, talk=False, look=ease_look((0.8, -0.5), (0.8, 0.5), 4, 7), eye=0.95, brows=-0.7, smile=ease(-0.8, 1, 6, 8.5), tail=-0.4)])
+EP.shot('wouldnt_have', lines=['t7'], pre=0.4, post=0.5, fade=True, **WET, cam=ct(1.9, 2.3), actors=[W_CARD(look=TO_R), T_B(look=ease_look((0.2, -0.3), (-0.8, 0), 2.6, 3.4), eye=1, brows=-0.7, smile=ease(-0.5, 0.7, 3, 5))])
+EP.shot('cold_and_sad', lines=['w6', 't8'], pre=0.3, gap=0.4, post=0.2, **WET, cam=two(), actors=[W_CARD(look=TO_R, eye=0.8, brows=-0.5, smile=0.3), T_B(look=TO_L, eye=ease(1, 0.5, 5.5, 7), brows=-0.6, smile=-0.4)])
+EP.shot('warm_too', lines=['w7'], pre=0.2, post=0.4, music='home', **WET, cam=cw(1.9, 2.2), actors=[W_CARD(look=TO_R, eye=0.8, smile=1.1, tilt=0.1), T_B(look=TO_L)])
+EP.shot('asleep', lines=['n4'], pre=0.6, post=1.0, fade=True, **WET, cam=move((450, 1660, 2.1), (450, 1620, 1.8)), actors=[Actor('whisker', 'curl', at=(360, 1790), eye=0.0, smile=0.8), Actor('tiger', 'curl', at=(560, 1806), eye=0.0, smile=0.8)])
+
+# ---- the morning after
+MEGH_AT, T_MORN = (832, 1755), (620, 1790)
+W_M = lambda **k: W_CARD(**k)
+T_M = lambda **k: Actor('tiger', 'sit', at=T_MORN, **k)
+MG = lambda **k: Actor('megh', 'sit', at=MEGH_AT, **k)
+EP.shot('megh', lines=['m1'], pre=1.5, post=0.3, card='The next morning', fade=True, music='morning', **MORN, cam=move((580, 1530, 1.45), (590, 1540, 1.55)),
+        actors=[W_M(look=TO_R, eye=0.8), T_M(look=TO_R, eye=1), Actor('megh', 'run', at=(1200, 1740), to=MEGH_AT, move=(0.2, 1.4), then='sit', face=-1, look=(-0.7, 0), brows=-0.7)])
+EP.shot('chased', lines=['m2'], pre=0.2, post=0.4, **{**MORN, 'props_back': []}, cam=move((620, 1010, 2.4), (600, 1030, 2.8)), props_front=[('queasy', 512, 1010, 1.0)],
+        actors=[Actor('bruno', 'curl', at=(560, 1108), eye=0.35, head_lift=0.0, **{'smile': -1}), Actor('kaalu', 'walk', at=(790, 1132), to=(690, 1128), move=(0.5, 7.5), then='sit', face=-1, look=(-0.5, 0.5), head_down=0.6, tail_up=0.1, eye=0.7)])
+EP.shot('first_at', lines=['t9'], pre=0.3, post=0.3, **MORN, cam=close('tiger', T_MORN, 1.8, 2.2), actors=[T_M(look=ease_look((0.8, 0), (0, 0.5), 2.4, 3.2), eye=1.15, brows=-0.9, smile=-0.8)])
+EP.shot('glad_locked', lines=['m3', 't10'], pre=0.2, gap=0.5, post=0.5, music='reveal', **MORN, cam=move((720, 1620, 1.8), (720, 1615, 2.0)), actors=[MG(look=(-0.8, 0), eye=0.9, brows=-0.5, smile=1), T_M(look=ease_look((0.8, 0), (-0.2, -0.4), 2.4, 3.2), eye=1.1, brows=-0.5, smile=ease(-0.5, 0.6, 4, 6))])
+EP.shot('maybe', lines=['w8'], pre=0.3, post=0.4, music='wise', **MORN, cam=cw(1.9, 2.2), actors=[W_M(look=TO_R, eye=0.8, smile=0.9, tilt=0.08)])
+EP.shot('little_door', lines=['t11'], pre=0.2, post=0.3, **MORN, cam=close('tiger', T_MORN, 1.8, 2.1), actors=[T_M(look=ease_look((-0.5, -0.5), (-0.7, 0), 1.4, 2.2), smile=1.2, tilt=giggle(0.05))])
+EP.shot('tiger_asks', lines=['t12'], pre=0.2, post=2.0, **MORN, cam=close('tiger', T_MORN, 1.9, 2.4), actors=[T_M(look=EYES, eye=1, brows=-0.7, smile=0.3, tilt=ease(0, 0.14, 1.5, 3))])
+EP.shot('bruno_water', lines=['t13', 'w9'], pre=0.3, gap=0.5, post=0.4, music='home', **MORN, cam=move((580, 1540, 1.5), (570, 1545, 1.6)),
+        actors=[W_M(look=TO_R, eye=0.8, smile=1.2), T_M(look=TO_R, smile=0.8), MG(look=(-0.8, 0), smile=1)])
+EP.shot('your_story', lines=['t14'], pre=0.3, post=4.2, **MORN, cam=move((480, 1625, 1.9), (490, 1560, 1.5), 4.5, 9),
+        actors=[W_M(look=TO_R, eye=ease(0.85, 0.6, 5, 7), brows=-0.3, smile=1.2, tilt=ease(0, 0.1, 5, 7)), T_M(look=TO_L, smile=1.1, tilt=ease(0, -0.12, 5, 7))])
+story_end(EP, 't14')
+EP.shot('end', lines=['w10'], pre=0.8, post=3.5, tod='sunset', rain=False, puddle_on=False, rays=0.4, music='wise', cam=move((520, 1440, 1.25), (520, 1440, 1.35)), props_back=[GARL_MORN],
+        actors=[W_M(look=EYES, eye=0.8, smile=0.8), Actor('tiger', 'curl', at=(620, 1795), eye=0.0, smile=0.8)])

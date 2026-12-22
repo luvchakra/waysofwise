@@ -23,6 +23,7 @@ MIN_ZOOM = 0.72        # never zoom out further than this share of the shot's ow
 BOARD_MIN_ZOOM = 0.6   # the same while a big on-screen list is up
 NO_ACTOR_SETS = ('screen', 'diary')
 DS = 8
+FLOOR = 2200           # the alley's ground is painted down to here
 OX, OY, WW, WH = -1500, -1500, 4080, 4920   # world area drawn for a character's box
 
 
@@ -35,7 +36,18 @@ class Framed:
 
     def at(self, tl, d):
         cx, cy, z = self.base.at(tl, d)
-        return cx + self.ox, cy + self.oy, z * self.k
+        return self._keep_in((cx + self.ox, cy + self.oy, z * self.k))
+
+    alley = False          # the drawn alley ends at the picture's own edges: never show past them
+
+    def _keep_in(self, cam):
+        if not self.alley:
+            return cam
+        cx, cy, z = cam
+        z = max(z, 1.0)
+        hw, hh = W / 2 / z, H / 2 / z
+        cx = min(max(cx, hw), W - hw)
+        return cx, min(cy, FLOOR - hh), z
 
 
 class Framed2(Framed):
@@ -49,7 +61,7 @@ class Framed2(Framed):
         u = min(1.0, max(0.0, (tl / max(d, 1e-3) - 0.4) / 0.2))
         u = u * u * (3 - 2 * u)
         ox, oy, k = (a + (b - a) * u for a, b in zip(self.f0, self.f1))
-        return cx + ox, cy + oy, z * k
+        return self._keep_in((cx + ox, cy + oy, z * k))
 
 
 def _moving(a, tl, d):
@@ -67,7 +79,7 @@ def world_box(a, ep, s, tl):
     a.draw(ctx, tl, s.start + tl, s.dur, ep)
     surf.flush()
     al = np.ndarray((WH // DS, WW // DS, 4), np.uint8, surf.get_data())[..., 3]
-    ys, xs = np.where(al > 96)
+    ys, xs = np.where(al > 40)      # low enough to see the thin whisker hairs, as the check does
     if not len(xs):
         return None
     return xs.min() * DS + OX, ys.min() * DS + OY, (xs.max() + 1) * DS + OX, (ys.max() + 1) * DS + OY
@@ -166,15 +178,20 @@ def autoframe(ep):
     if os.environ.get('WHISKER_AUTOFRAME') == '0':
         return
     for s in ep.shots:
-        if isinstance(s.cam, Framed):
+        if isinstance(s.cam, Framed) or getattr(s.cam, 'by_hand', False):
             continue
         f = fit_shot(ep, s)
+        base = s.cam
         if f and f[0] == 'two':
             s.cam = Framed2(s.cam, f[1], f[2], s.dur)
             print(f'  autoframe {s.name}: pan {f[1][0]:+.0f},{f[1][1]:+.0f} x{f[1][2]:.2f} -> {f[2][0]:+.0f},{f[2][1]:+.0f} x{f[2][2]:.2f}')
         elif f:
             s.cam = Framed(s.cam, *f)
             print(f'  autoframe {s.name}: pan {f[0]:+.0f},{f[1]:+.0f} zoom x{f[2]:.2f}')
+        elif s.set == 'alley':
+            s.cam = Framed(s.cam, 0.0, 0.0, 1.0)      # nothing to correct, but still kept inside the drawn alley
+        if s.cam is not base:
+            s.cam.alley = s.set == 'alley'
 
 
 W, H = 1080, 1920

@@ -1,0 +1,218 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[warmly] Have you ever looked at somebody else's things, and suddenly your own didn't feel nice any more? [softly] One evening, that happened to Tiger.",
+    "file": "eleven/mp3/narrator_1d2f445291f28a74.mp3"
+   },
+   {
+    "id": "co4",
+    "text": "[whispers] But the white cat in the window had a secret. And Tiger was going to find it out, that very night.",
+    "file": "eleven/mp3/narrator_f458cff008481105.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[warmly] At the end of the alley stood a yellow house, with a big glass window. And in that window sat Sultan. Every day he had cream in a china saucer. And every day, Tiger watched him.",
+    "file": "eleven/mp3/narrator_25508047f3d37674.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[softly] That night, when the moon was high, they climbed up and up, across the tin roofs.",
+    "file": "eleven/mp3/narrator_39e48cfce429e7ec.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[in awe] It had rained that evening. And down below, in every single puddle, there was a moon.",
+    "file": "eleven/mp3/narrator_e2b597f5d8c5cad4.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[softly] Then Tiger looked down at the yellow house. The velvet cushion was empty. Sultan was pressed against the glass, looking up.",
+    "file": "eleven/mp3/narrator_2c18fa51e1ae1aad.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[warmly] The next morning, Tiger ate his old रोटी in the sun. And do you know, it tasted lovely.",
+    "file": "eleven/mp3/narrator_1480f2f7999ba920.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[softly] Then he trotted all the way down to the yellow house, and put his nose against the glass.",
+    "file": "eleven/mp3/narrator_e2658a4a1b24b9e1.mp3"
+   },
+   {
+    "id": "n7",
+    "text": "[whispers] And on the other side of the glass, a little silver bell went ting, ting, ting.",
+    "file": "eleven/mp3/narrator_be8f02943eb83010.mp3"
+   }
+  ],
+  "prompt": "[warmly] Have you ever looked at somebody else's things, and suddenly your own didn't feel nice any more? [softly] One evening, that happened to Tiger.\n\n[whispers] But the white cat in the window had a secret. And Tiger was going to find it out, that very night.\n\n[warmly] At the end of the alley stood a yellow house, with a big glass window. And in that window sat Sultan. Every day he had cream in a china saucer. And every day, Tiger watched him.\n\n[softly] That night, when the moon was high, they climbed up and up, across the tin roofs.\n\n[in awe] It had rained that evening. And down below, in every single puddle, there was a moon.\n\n[softly] Then Tiger looked down at the yellow house. The velvet cushion was empty. Sultan was pressed against the glass, looking up.\n\n[warmly] The next morning, Tiger ate his old रोटी in the sun. And do you know, it tasted lovely.\n\n[softly] Then he trotted all the way down to the yellow house, and put his nose against the glass.\n\n[whispers] And on the other side of the glass, a little silver bell went ting, ting, ting."
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "co2",
+    "text": "[annoyed] Cream! A velvet cushion! And a silver BELL! [sad] And what have I got? Old रोटी.",
+    "file": "eleven/mp3/tiger_af06e7f74520cd13.mp3"
+   },
+   {
+    "id": "co3",
+    "text": "[whispers] I wish I was him.",
+    "file": "eleven/mp3/tiger_8d2e8040a5cb045a.mp3"
+   },
+   {
+    "id": "t1",
+    "text": "[grumpy] Look at him, Whisker. He doesn't even have to run for it.",
+    "file": "eleven/mp3/tiger_813a8ec843c8953b.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[upset] I'm faster than him. I'm nicer than him! [sad] So why does he get everything?",
+    "file": "eleven/mp3/tiger_77251001fccb7634.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[softly] It does. Right here. Like a little pinch. [sad] Even my रोटी tastes sad now.",
+    "file": "eleven/mp3/tiger_97f8a69025bccc64.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[giggles] You did not!",
+    "file": "eleven/mp3/tiger_205aa534e8398804.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[in awe] Whisker... how many moons are there?",
+    "file": "eleven/mp3/tiger_c45c1d24d9b54a8b.mp3"
+   },
+   {
+    "id": "c1",
+    "text": "[curious] One in the big puddle.",
+    "file": "eleven/mp3/tiger_0be8d22c11c27c39.mp3"
+   },
+   {
+    "id": "c2",
+    "text": "[happy] One in the bucket!",
+    "file": "eleven/mp3/tiger_e0810c53b3dbf4e0.mp3"
+   },
+   {
+    "id": "c3",
+    "text": "[excited] One on top of the drum!",
+    "file": "eleven/mp3/tiger_08f6e2c74086608f.mp3"
+   },
+   {
+    "id": "c4",
+    "text": "[excited] One in Megh's water bowl!",
+    "file": "eleven/mp3/tiger_8b09f6e6b1982949.mp3"
+   },
+   {
+    "id": "c5",
+    "text": "[laughs] They're everywhere!",
+    "file": "eleven/mp3/tiger_481c513a5e9089f6.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[thoughtful] And the one in the puddle is just as round as the big one up there. [in awe] It's the same moon.",
+    "file": "eleven/mp3/tiger_02eba9b12eaf48aa.mp3"
+   },
+   {
+    "id": "t7",
+    "text": "[surprised] He's... looking at us.",
+    "file": "eleven/mp3/tiger_c8e408a548e9c821.mp3"
+   },
+   {
+    "id": "t8",
+    "text": "[softly] Can't he come out?",
+    "file": "eleven/mp3/tiger_54914296d3c9b2be.mp3"
+   },
+   {
+    "id": "t9",
+    "text": "[sad] Oh. [softly] He's got a bell, and nobody to play with. [voice breaking] And I was being so cross with him.",
+    "file": "eleven/mp3/tiger_472850a23b39bd43.mp3"
+   },
+   {
+    "id": "t10",
+    "text": "[curious] Do you get that pinch, sometimes? [softly] When somebody has something that you want?",
+    "file": "eleven/mp3/tiger_b19e5ff32f8a8c7a.mp3"
+   },
+   {
+    "id": "t11",
+    "text": "[thoughtful] I've got a whole sky. And puddles. [warmly] And you.",
+    "file": "eleven/mp3/tiger_ba27b72860a5c3dc.mp3"
+   },
+   {
+    "id": "t12",
+    "text": "[warmly] Hello, Sultan. I'm Tiger. [excited] Tonight, I'll wave to you from the roof!",
+    "file": "eleven/mp3/tiger_39db869b1c783b3d.mp3"
+   },
+   {
+    "id": "t13",
+    "text": "[happy] Whisker! He said hello back!",
+    "file": "eleven/mp3/tiger_f1ca372c29fa46d4.mp3"
+   }
+  ],
+  "prompt": "[annoyed] Cream! A velvet cushion! And a silver BELL! [sad] And what have I got? Old रोटी.\n\n[whispers] I wish I was him.\n\n[grumpy] Look at him, Whisker. He doesn't even have to run for it.\n\n[upset] I'm faster than him. I'm nicer than him! [sad] So why does he get everything?\n\n[softly] It does. Right here. Like a little pinch. [sad] Even my रोटी tastes sad now.\n\n[giggles] You did not!\n\n[in awe] Whisker... how many moons are there?\n\n[curious] One in the big puddle.\n\n[happy] One in the bucket!\n\n[excited] One on top of the drum!\n\n[excited] One in Megh's water bowl!\n\n[laughs] They're everywhere!\n\n[thoughtful] And the one in the puddle is just as round as the big one up there. [in awe] It's the same moon.\n\n[surprised] He's... looking at us.\n\n[softly] Can't he come out?\n\n[sad] Oh. [softly] He's got a bell, and nobody to play with. [voice breaking] And I was being so cross with him.\n\n[curious] Do you get that pinch, sometimes? [softly] When somebody has something that you want?\n\n[thoughtful] I've got a whole sky. And puddles. [warmly] And you.\n\n[warmly] Hello, Sultan. I'm Tiger. [excited] Tonight, I'll wave to you from the roof!\n\n[happy] Whisker! He said hello back!"
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[gently] You've been looking at that window a lot, little one.",
+    "file": "eleven/mp3/whisker_b0094d620151fb3e.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[softly] That sounds like it really hurts.",
+    "file": "eleven/mp3/whisker_f8e0f3c4d65ca554.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[warmly] I know that pinch. When I was young, there was a cat with a long, fluffy tail. [chuckles] I looked at that tail so much, I walked into a wall.",
+    "file": "eleven/mp3/whisker_0f964bb0b9b095b6.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[amused] I did. Twice. [warmly] Come on. I want to show you my favourite place.",
+    "file": "eleven/mp3/whisker_7cd633d6185905ae.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[playful] You tell me. Shall we all count?",
+    "file": "eleven/mp3/whisker_eaf392b5d97ddb64.mp3"
+   },
+   {
+    "id": "w6",
+    "text": "[softly] He's there every night. I wave my tail, and he taps the glass.",
+    "file": "eleven/mp3/whisker_01295b7dcdc1899b.mp3"
+   },
+   {
+    "id": "w7",
+    "text": "[gently] That door stays shut. I don't think he's ever felt the rain.",
+    "file": "eleven/mp3/whisker_095fa729c9eb819e.mp3"
+   },
+   {
+    "id": "w8",
+    "text": "[warmly] You didn't know. The pinch comes to me too, sometimes. Even now. [softly] It gets smaller when I tell you about it.",
+    "file": "eleven/mp3/whisker_2da2c7a8303a5074.mp3"
+   },
+   {
+    "id": "w9",
+    "text": "[touched] And I've got you.",
+    "file": "eleven/mp3/whisker_684c50f257ca8aa3.mp3"
+   },
+   {
+    "id": "w10",
+    "text": "[warmly] When you see the moon tonight, little one, wave to it. [softly] Somebody else is looking at it too.",
+    "file": "eleven/mp3/whisker_454e3910c8f183ca.mp3"
+   }
+  ],
+  "prompt": "[gently] You've been looking at that window a lot, little one.\n\n[softly] That sounds like it really hurts.\n\n[warmly] I know that pinch. When I was young, there was a cat with a long, fluffy tail. [chuckles] I looked at that tail so much, I walked into a wall.\n\n[amused] I did. Twice. [warmly] Come on. I want to show you my favourite place.\n\n[playful] You tell me. Shall we all count?\n\n[softly] He's there every night. I wave my tail, and he taps the glass.\n\n[gently] That door stays shut. I don't think he's ever felt the rain.\n\n[warmly] You didn't know. The pinch comes to me too, sometimes. Even now. [softly] It gets smaller when I tell you about it.\n\n[touched] And I've got you.\n\n[warmly] When you see the moon tonight, little one, wave to it. [softly] Somebody else is looking at it too."
+ }
+]

@@ -1,53 +1,56 @@
-"""Episode 12: The Usefulness of the Useless (utility / self-worth).
-Episode-specific props (truck, men, steel drums, the tipped-over drum, rain, lightning) and extra
-sound effects live in this file, so the shared framework is untouched."""
+"""Episode 12: The Usefulness of the Useless (utility / self-worth). Remade 2026-12-22 like ep01/ep02: Whisker has the
+same sore place, a kicked drum keeps everybody dry, and Tiger stays with Mithu. Voices: ElevenLabs (tts='eleven').
+Episode-specific props (truck, men, steel drums, the tipped-over drum, rain, lightning) live in this file, so the shared
+framework is untouched."""
 import random
 import numpy as np
 from whisker.engine import *
+from whisker.remake import *
 import whisker.engine as eng
-from whisker import voices, score
-from whisker.score import SR, lp
 
 S = SPOTS
 EP = Episode(
     id='ep12', title='The Usefulness of the Useless',
     nugget="Don't measure your worth by someone else's ruler.",
-    nugget_sub='What the world calls useless, an old drum, a quiet purr, a gentle presence, '
-               'is often what everyone needs most when the storm comes.',
-    source='sage Zhuangzi, and Tao Te Ching 11', tod='dusk', rain=False, seed=12)
-
-# ---------------------------------------------------------------- extra voice (the scrap man)
-voices.VOICES['man'] = dict(voice='am_onyx', speed=0.95, pitch=0.96, formant='preserved',
-                            eq='highpass=f=70,equalizer=f=2500:t=q:w=1.2:g=2', gain_db=0)
-CAST['man'] = dict(pal=None, voice='man', size=1, sub='#ffd2b0')
+    nugget_sub='Somebody who stays is the best thing there is.',
+    source='sage Zhuangzi, and Tao Te Ching 11', tod='dusk', rain=False, seed=12, rules=True, tts='eleven')
 
 EP.lines([
-    ('n1', 'narrator', 'Every cat in the alley was good at something.'),
+    ('co1', 'narrator', '[warmly] Have you ever thought, everybody is good at something... except me? [softly] Tiger thought so too.'),
+    ('co2', 'tiger', "[sad] Kaalu's good at catching. Bruno's good at being big. [voice breaking] And I'm good at nothing."),
+    ('co3', 'narrator', '[whispers] But that night, a terrible storm was coming. And somebody very small would need the one thing that only Tiger could do.'),
+    ('n1', 'narrator', '[warmly] In the alley, everybody had a job.'),
     ('n1b', 'narrator', 'Kaalu could catch a rat in the dark.'),
     ('n1c', 'narrator', 'Megh knew every kitchen window.'),
-    ('n1d', 'narrator', 'Bruno could scare off any dog.'),
-    ('n1e', 'narrator', 'Even little Mithu could squeeze through any gap.'),
-    ('t1', 'tiger', "And what am I good for? I can't catch rats. I can't scare dogs. I'm useless."),
-    ('n2', 'narrator', 'At the end of the alley, a truck had stopped.'),
-    ('m1', 'megh', "They're clearing the alley!"),
-    ('n3', 'narrator', 'The men took everything useful. The shiny steel drums. The new crates. The copper pipe.'),
-    ('n3b', 'narrator', 'Then one of them came to the old blue drum. And kicked it.'),
-    ('man1', 'man', "This one's useless. Leave it."),
-    ('n4', 'narrator', 'The truck rumbled away.'),
-    ('n4b', 'narrator', 'And that night, the rain came. Hard, and cold, and sideways.'),
-    ('n5', 'narrator', 'There was only one dry place left. The old dented drum, lying on its side.'),
-    ('n5b', 'narrator', 'In went Megh. Then Mithu. Kaalu, dripping. Bruno, squashing everyone. Tiger. And Whisker, last of all.'),
-    ('n6', 'narrator', 'Every cat, warm and dry, in the one thing nobody had wanted.'),
-    ('t2', 'tiger', 'Huh.'),
-    ('n7', 'narrator', 'But the thunder was loud, and Mithu was very small.'),
-    ('n7b', 'narrator', "Tiger couldn't fight thunder. So Tiger did the only thing Tiger knew."),
-    ('n7c', 'narrator', 'Curled around the shivering kitten, and purred. Low and steady, all night long.'),
-    ('mi1', 'mithu', 'Best sleep ever! Tiger made the thunder not scary.'),
-    ('t3', 'tiger', 'The men thought it was useless. And then it saved all of us.'),
-    ('w1', 'whisker', 'The crooked tree is never cut down. So it lives to give the most shade.'),
-    ('t4', 'tiger', 'I always thought being useful meant being good at what the others were good at.'),
-    ('w2', 'whisker', 'Everyone knows the use of the useful. Few know the use of the useless.'),
-    ('w3', 'whisker', 'You are not useless, little one. You are simply useful in a way that has no name.'),
+    ('n1d', 'narrator', 'Bruno could scare away any dog.'),
+    ('n1e', 'narrator', '[amused] Even little Mithu could squeeze through any gap.'),
+    ('t1', 'tiger', '[sad] Whisker, what am I good at?'),
+    ('w1', 'whisker', '[warmly] Hm. What makes you ask?'),
+    ('t2', 'tiger', "[upset] I tried to catch a rat, and it laughed at me. I tried to scare a dog, and he licked me. [voice breaking] I'm no use to anybody."),
+    ('w2', 'whisker', "[softly] Oh, that's a sore place. I've got one just like it."),
+    ('t3', 'tiger', '[surprised] You?'),
+    ('w3', 'whisker', "[softly] I'm old, Tiger. I can't jump like I used to. Some days I sit here on this old drum, and I think, what use am I now?"),
+    ('t4', 'tiger', "[shocked] But you're WHISKER! You're... [softly] you're the one I come home to."),
+    ('w4', 'whisker', '[touched] Am I? [softly] Thank you. I needed to hear that.'),
+    ('n2', 'narrator', '[worried] Just then, a big truck came rumbling into the alley. The men took the shiny drums, and the new crates, and the copper pipe.'),
+    ('n3', 'narrator', '[softly] Then one of them came to the old blue drum. He gave it a kick. Useless, he said. And he left it there.'),
+    ('t5', 'tiger', '[sad] Poor old drum. [softly] I know how you feel.'),
+    ('n4', 'narrator', '[worried] And that night, the rain came. Hard, and cold, and sideways. And there was only one dry place in the whole alley.'),
+    ('n5b', 'narrator', '[excited] In went Megh! In went Mithu! Kaalu, dripping wet. Bruno, squashing everybody. Tiger. And Whisker, last of all.'),
+    ('t6', 'tiger', "[in awe] We're all inside the useless drum!"),
+    ('n6', 'narrator', '[scared] Then came the thunder. And little Mithu started to shake.'),
+    ('mi1', 'mithu', '[crying] I want it to stop! I want my mummy!'),
+    ('t7', 'tiger', "[worried] I can't stop the thunder. [softly] I don't know what to do. [gently] Can I just... hold you?"),
+    ('n7', 'narrator', '[softly] So Tiger curled himself around that shivering little kitten. And he purred. Low, and slow, and warm. All night long.'),
+    ('mi2', 'mithu', '[happy] I slept! I slept the whole night! Tiger made the thunder go small!'),
+    ('m1', 'megh', "[warmly] It wasn't just you, Mithu. I heard him purring, and I stopped being frightened too."),
+    ('b1', 'bruno', "[gruffly] I wasn't frightened. [quietly] But it was nice."),
+    ('t8', 'tiger', "[amazed] I didn't do anything. I only stayed."),
+    ('w5', 'whisker', "[softly] I know. [warmly] I've had a lot of cold nights, Tiger. Somebody who stays is the best thing there is."),
+    ('t9', 'tiger', "[curious] Do you ever feel like you're not good at anything? [softly] I do. It feels really heavy."),
+    ('w6', 'whisker', '[gently] I do, too. [warmly] Then we can carry it together.'),
+    ('t10', 'tiger', "[happy] Whisker? I think this is the best drum in the whole world. [giggles] And I think it's got the best cats in it."),
+    ('w7', 'whisker', "[warmly] You don't have to be the fastest, little one. Or the biggest. [softly] I'm just so glad that you're here."),
 ])
 
 
@@ -458,48 +461,6 @@ PROPS.update(blue_drum=blue_drum, steel=steel_drum, newcrate=new_crate, pipe=pip
              drum_side=drum_side, cast=cast_prop, rain=rain_prop, flash=flash_prop, purr=purr_prop, rat=rat)
 eng.foreground = lambda ctx, t: None     # this episode places the drum itself (it gets kicked and tipped over)
 
-
-# ---------------------------------------------------------------- extra sound effects (this episode only)
-_orig_sfx = score.Mix.sfx_at
-
-
-def _sfx_at(self, t, name):
-    r = self.rng
-    if name == 'thunder':
-        m = int(4.5 * SR); tm = np.arange(m) / SR
-        rumble = lp(lp(r.standard_normal(m), 140), 220) * np.exp(-tm * 0.9) * (1 + 0.6 * np.sin(2 * np.pi * 1.7 * tm + 1) * np.exp(-tm * 0.5))
-        crack = lp(r.standard_normal(m), 2600) * np.exp(-tm * 9)
-        self.add(self.sfx, t, rumble / (np.max(np.abs(rumble)) + 1e-9) + 0.5 * crack / np.max(np.abs(crack)), 0.42)
-    elif name.startswith('truck'):
-        dur = float(name[5:] or 4)
-        m = int(dur * SR); tm = np.arange(m) / SR
-        ph = 2 * np.pi * np.cumsum(46 + 6 * np.sin(2 * np.pi * 0.4 * tm)) / SR
-        e = lp(2 * ((ph / 6.283) % 1) - 1, 260) * (0.7 + 0.3 * np.sin(2 * np.pi * 11 * tm))
-        e += 0.3 * lp(r.standard_normal(m), 500)
-        self.add(self.sfx, t, e * np.sin(np.pi * tm / dur) ** 0.7, 0.10)
-    elif name == 'bonk':
-        m = int(1.0 * SR); tm = np.arange(m) / SR
-        s = sum(np.sin(2 * np.pi * f * tm) * np.exp(-tm * dcy) * g for f, dcy, g in ((96, 7, 1.0), (173, 10, 0.6), (311, 14, 0.4), (540, 22, 0.25)))
-        s += lp(r.standard_normal(m), 1500) * np.exp(-tm * 45) * 0.8
-        self.add(self.sfx, t, s, 0.3)
-    elif name.startswith('purr'):
-        dur = float(name[4:] or 6)
-        m = int(dur * SR); tm = np.arange(m) / SR
-        pulse = (0.5 + 0.5 * np.sin(2 * np.pi * 26 * tm)) ** 3
-        breath = 0.55 + 0.45 * np.sin(2 * np.pi * 0.38 * tm) ** 2
-        s = (lp(r.standard_normal(m), 420) * 2.2 + np.sin(2 * np.pi * 52 * tm) * 0.5) * pulse * breath
-        self.add(self.sfx, t, s * np.clip(tm / 1.5, 0, 1) * np.clip((dur - tm) / 2.0, 0, 1), 0.085)
-    elif name.startswith('downpour'):
-        dur = float(name[8:] or 6)
-        m = int(dur * SR); tm = np.arange(m) / SR
-        s = lp(r.standard_normal(m), 5200) - 0.6 * lp(r.standard_normal(m), 300)
-        self.add(self.sfx, t, s * np.clip(tm / 1.2, 0, 1) * np.clip((dur - tm) / 1.5, 0, 1), 0.05)
-    else:
-        _orig_sfx(self, t, name)
-
-
-score.Mix.sfx_at = _sfx_at
-
 # ---------------------------------------------------------------- layout
 B = (300, 1770)                 # the upright blue drum
 BS = 1.45
@@ -530,130 +491,17 @@ DAY = dict(**NOPUD, props_back=[*JUNK, DRUM])
 W_SEAT = lambda **k: Actor('whisker', 'sit', at=W_ON, scale=ON_SC, **k)
 T_SEAT = lambda pose='curl', **k: Actor('tiger', pose, at=T_ON, scale=ON_SC, **k)
 
-# ---------------------------------------------------------------- shots: the afternoon
-EP.shot('title', dur=4.0, cam=move((540, 800, 1.02), (540, 960, 1.02)), music='intro', **DAY, rays=0.3,
-        actors=[W_SEAT(eye=0.35, smile=0.3), T_SEAT(eye=0.7, head_lift=0.2)])
-EP.shot('good', lines=['n1'], pre=0.4, post=0.3, cam=move((540, 1300, 1.25), (540, 1340, 1.4)), music='playful', **DAY,
-        actors=[Actor('kaalu', 'sit', at=(700, 1700), look=(-0.4, 0.2)), Actor('megh', 'sit', at=(830, 1560), look=(-0.6, 0)),
-                Actor('bruno', 'sit', at=(560, 1830), look=(0.3, -0.3), smile=0.4),
-                Actor('mithu', 'walk', at=(940, 1800), to=(820, 1800), move=(0, 3)),
-                W_SEAT(eye=0.35, smile=0.3), T_SEAT(eye=0.8, head_lift=0.4, look=(0.8, 0))])
-EP.shot('kaalu', lines=['n1b'], pre=0.2, post=0.2, tod='night', **NOPUD, glow=0.4,
-        cam=move((720, 1640, 2.0), (840, 1650, 2.3), 1.2, 2.4),
-        props_back=[DRUM, ('rat', ease(960, 1010, 0, 1.6), 1745, 1.0, dict(show=lambda tl, d: 1 if tl < 1.75 else 0))],
-        sfx=[(1.75, 'whoosh')],
-        actors=[Actor('kaalu', 'walk', at=(560, 1750), to=(940, 1750), move=(1.6, 1.95), then='sit', mood='alert', tail_up=0.3,
-                      look=(0.8, 0.3), smile=ease(0, 1, 2.2, 2.8))])
-EP.shot('megh', lines=['n1c'], pre=0.2, post=0.2, **NOPUD, glow=1.0, cam=move((300, 1180, 1.9), (290, 1260, 2.1)),
-        props_back=[DRUM, ('fish', 380, ease(1010, 1392, 1.2, 1.9), 0.7)], sfx=[(1.9, 'tap')],
-        actors=[Actor('megh', 'sit', at=(300, 1400), look=lambda tl, d: (0.5, -0.8 + 1.6 * seg(tl, 1.2, 1.9)), smile=0.8, tail=1)])
-EP.shot('bruno', lines=['n1d'], pre=0.2, post=0.2, **NOPUD, cam=move((560, 1560, 1.9), (560, 1520, 2.2)),
-        props_back=[DRUM], sfx=[(0.6, 'thud')],
-        actors=[Actor('bruno', 'sit', at=(560, 1800), scale=ease(0.86, 1.0, 0.4, 1.2), fur_spiky=ease(0, 1, 0.4, 1.2),
-                      brows=1.0, mood='alert', look=(0.4, 0), smile=0.3)])
-EP.shot('mithu', lines=['n1e'], pre=0.2, post=0.3, **NOPUD, cam=move((560, 1420, 2.2), (600, 1410, 2.5)),
-        props_back=[*JUNK[:3]], props_front=[('newcrate', 520, 1500, 0.9), ('newcrate', 700, 1500, 0.9)],
-        actors=[Actor('mithu', 'walk', at=(420, 1480), to=(608, 1480), move=(0.3, 2.6), then='sit', scale=0.5, smile=1,
-                      look=(0, 0.2))])
-TCL = frame_on((T_ON[0] - 30, T_ON[1]), 'tiger', 'curl', 2.6)
-EP.shot('useless', lines=['t1'], pre=0.5, post=0.7, music='sad', **DAY,
-        cam=move((330, BTOP - 110, 2.1), (350, BTOP - 100, 2.5)),
-        actors=[W_SEAT(eye=0.4, look=(0.6, 0.3)), T_SEAT(eye=0.75, head_lift=0.35, look=(-0.2, 0.5))])
-EP.shot('truck', lines=['n2'], pre=0.4, post=0.6, music='tension', **NOPUD, sfx=[(2.2, 'truck4.5')],
-        cam=move((330, BTOP - 100, 2.3), (500, 1180, 1.25), 1.6, 4.6),
-        props_back=[('truck', TRUCK[0], ease(900, TRUCK[1], 2.4, 5.0), ease(TS * 0.55, TS, 2.4, 5.0),
-                     dict(rumble=lambda tl, d: 1 if tl < 5.4 else 0)), *JUNK, DRUM],
-        actors=[W_SEAT(eye=ease(0.4, 0.75, 0.8, 1.6), look=(0.6, -0.5)), T_SEAT(eye=0.9, head_lift=0.6, look=(0.5, -0.4))])
-EP.shot('megh_calls', lines=['m1'], pre=0.3, post=0.4, **NOPUD, cam=move((330, 1100, 2.0), (330, 1090, 2.3), shake=0.3),
-        props_back=[('truck', TRUCK[0], TRUCK[1], TS), *JUNK[:3]],
-        actors=[Actor('megh', 'sit', at=(288, 1172), scale=0.55, mood='alert', brows=0.6, look=(0.8, 0.2), fur_spiky=0.6)])
+# ---------------------------------------------------------------- shots
+cw = lambda k0=1.8, k1=2.1: close('whisker', W_ON, k0, k1, ON_SC, dx=10)
+ct = lambda k0=1.8, k1=2.2: close('tiger', T_ON, k0, k1, ON_SC, dx=10)
+two = lambda z0=2.0, z1=2.2: move((330, BTOP - 70, z0), (330, BTOP - 75, z1))
+T_SIT = lambda **k: T_SEAT('sit', **k)
+
+# ---- cold open
+EP.shot('cold1', lines=['co1'], pre=0.5, post=0.2, music='calm', **DAY, cam=move((440, 1370, 1.5), (420, 1360, 1.8)), actors=[T_SIT(look=(0.3, 0.7), eye=0.9, **SAD)])
+EP.shot('cold2', lines=['co2'], pre=0.1, post=0.4, **DAY, cam=ct(1.8, 2.3), props_front=[tear('tiger', T_ON, ON_SC, a=ease(0, 1, 5, 6))], actors=[T_SIT(look=ease_look((0.6, -0.1), (0, 0.7), 3.4, 4.4), eye=0.9, **SAD)])
 
 
-# the clearing: men carry things to the truck. Times are fractions of the shot.
-def carry_path(u0, u1, src, lift=1.0):
-    """Returns (x, y, scale-factor) functions for an item carried from src to the truck between u0..u1."""
-    def k(tl, d):
-        return seg(tl / d, u0, u1)
-    fx = lambda tl, d: lerp(src[0], TRUCK[0], k(tl, d))
-    fy0 = lambda tl, d: lerp(src[1], TRUCK[1] - 40, k(tl, d))
-    up = lambda tl, d: seg(tl / d, u0 - 0.03, u0 + 0.02) * lift
-    fy = lambda tl, d: fy0(tl, d) - up(tl, d) * 340 * ds(fy0(tl, d))
-    show = lambda tl, d: 1 if tl / d < u1 else 0
-    return fx, fy, fy0, show
-
-
-def carried(kind, u0, u1, src, sc):
-    fx, fy, fy0, show = carry_path(u0, u1, src)
-    return (kind, fx, fy, lambda tl, d: ds(fy0(tl, d)) * sc, dict(show=show))
-
-
-def worker(legs, vest='#f08a24', shirt='#5d7fa3'):
-    """legs: [(u0, u1, (x0, y0), (x1, y1), carrying)] in order."""
-    def cur(tl, d):
-        u = tl / d
-        for u0, u1, a, b, c in legs:
-            if u < u1:
-                k = min(max((u - u0) / (u1 - u0), 0), 1)
-                return lerp(a[0], b[0], k), lerp(a[1], b[1], k), c, (1 if 0 < k < 1 else 0), (1 if b[1] > a[1] else 0)
-        u0, u1, a, b, c = legs[-1]
-        return b[0], b[1], 0, 0, 1
-    return ('man', lambda tl, d: cur(tl, d)[0] + 78 * ds(cur(tl, d)[1]) * (1 if cur(tl, d)[2] else 0), lambda tl, d: cur(tl, d)[1] + 12,
-            lambda tl, d: ds(cur(tl, d)[1]),
-            dict(carry=lambda tl, d: cur(tl, d)[2], walk=lambda tl, d: cur(tl, d)[3], front=lambda tl, d: cur(tl, d)[4],
-                 vest=vest, shirt=shirt))
-
-
-TK = (TRUCK[0], TRUCK[1] - 40)
-LOAD = lambda tl, d: sum(1 for u in (0.26, 0.42, 0.58, 0.8, 0.98) if tl / d >= u)
-MAN_A = worker([(0.0, 0.07, (540, 1130), ST[0], 0), (0.08, 0.26, ST[0], TK, 1), (0.27, 0.39, (640, 1120), ST[1], 0),
-                (0.40, 0.58, ST[1], TK, 1), (0.59, 0.80, (640, 1120), ST[2], 0), (0.81, 0.98, ST[2], TK, 1)])
-MAN_B = worker([(0.0, 0.2, (470, 1130), CR[0], 0), (0.22, 0.42, CR[0], TK, 1), (0.43, 0.6, (450, 1120), (130, 1640), 0),
-                (0.62, 0.8, (130, 1640), TK, 1), (0.82, 1.0, (450, 1120), (470, 1300), 0)], vest='#d8e23a', shirt='#8a5a4a')
-WATCH = [Actor('megh', 'sit', at=(288, 1172), scale=0.5, look=(0.8, 0.4), mood='alert', brows=0.4)]
-EP.shot('clearing', lines=['n3'], pre=0.5, post=0.5, **NOPUD, cam=move((560, 1260, 1.3), (540, 1230, 1.45)),
-        sfx=[(2.6, 'thud'), (4.6, 'thud'), (6.4, 'bonk'), (8.6, 'thud')],
-        props_back=[('truck', TRUCK[0], TRUCK[1], TS, dict(load=LOAD)),
-                    ('steel', ST[2][0], ST[2][1], ds(ST[2][1]) * 0.62, dict(show=lambda tl, d: tl / d < 0.81)),
-                    carried('steel', 0.81, 0.98, ST[2], 0.62),
-                    ('newcrate', CR[0][0], CR[0][1], ds(CR[0][1]), dict(show=lambda tl, d: tl / d < 0.22)),
-                    ('newcrate', CR[1][0] + 6, CR[1][1] - 46, ds(CR[1][1]) * 0.9, dict(show=lambda tl, d: tl / d < 0.22)),
-                    carried('newcrate', 0.22, 0.42, CR[0], 1.0),
-                    ('pipe', PIPE0[0], PIPE0[1], 1.0, dict(show=lambda tl, d: tl / d < 0.62)),
-                    ('pipe', lambda tl, d: carry_path(0.62, 0.8, (130, 1640))[0](tl, d) - 60 * ds(carry_path(0.62, 0.8, (130, 1640))[2](tl, d)),
-                     carry_path(0.62, 0.8, (130, 1640))[1], lambda tl, d: ds(carry_path(0.62, 0.8, (130, 1640))[2](tl, d)) * 1.1,
-                     dict(ang=-0.12, show=lambda tl, d: 0.62 <= tl / d < 0.8)),
-                    MAN_B, MAN_A,
-                    ('steel', ST[0][0], ST[0][1], ds(ST[0][1]) * 0.62, dict(show=lambda tl, d: tl / d < 0.08)),
-                    carried('steel', 0.08, 0.26, ST[0], 0.62),
-                    ('steel', ST[1][0], ST[1][1], ds(ST[1][1]) * 0.62, dict(show=lambda tl, d: tl / d < 0.40)),
-                    carried('steel', 0.40, 0.58, ST[1], 0.62),
-                    DRUM],
-        actors=[W_SEAT(eye=0.6, look=(0.7, -0.4)), T_SEAT('sit', eye=1, look=(0.6, -0.5), brows=0.4)])
-MX = 640
-EP.shot('approach', lines=['n3b'], pre=0.3, post=0.2, **NOPUD, cam=move((490, 1330, 1.12), (460, 1360, 1.2)),
-        sfx=[(0.3, 'footsteps')],
-        props_back=[('truck', TRUCK[0], TRUCK[1], TS, dict(load=5)), DRUM],
-        props_front=[('man', MX, ease(1420, 1830, 0.2, 3.4), lambda tl, d: ds(lerp(1420, 1830, seg(tl, 0.2, 3.4))),
-                      dict(walk=lambda tl, d: 1 if 0.2 < tl < 3.4 else 0, front=1, vest='#d8e23a', shirt='#8a5a4a', face=-1))],
-        actors=[Actor('tiger', 'sit', at=(190, 1500), look=(0.7, -0.3), brows=0.5, mood='alert'),
-                Actor('whisker', 'sit', at=(105, 1570), look=(0.7, -0.3), eye=0.6)])
-KT = 0.6
-shk = lambda tl, d: 0 if tl < KT else math.sin((tl - KT) * 38) * math.exp(-(tl - KT) * 3.2)
-EP.shot('kick', lines=['man1'], pre=1.3, post=0.6, **NOPUD, cam=move((460, 1360, 1.2), (425, 1400, 1.3)),
-        sfx=[(KT, 'bonk'), (KT, 'thud')],
-        props_back=[('truck', TRUCK[0], TRUCK[1], TS, dict(load=5)), ('blue_drum', B[0], B[1], BS, dict(shake=shk))],
-        props_front=[('man', MX, 1830, ds(1830), dict(front=1, vest='#d8e23a', shirt='#8a5a4a', face=-1,
-                                                      kick=lambda tl, d: seg(tl, KT - 0.28, KT) * (1 - seg(tl, KT + 0.05, KT + 0.5))))],
-        actors=[Actor('tiger', 'sit', at=(190, 1500), look=(0.7, -0.2), brows=0.8, mood='alert',
-                      fur_spiky=lambda tl, d: seg(tl, KT, KT + 0.15) * (1 - seg(tl, KT + 1.2, KT + 2.5))),
-                Actor('whisker', 'sit', at=(105, 1570), look=(0.7, -0.3), eye=0.6)])
-EP.shot('away', lines=['n4'], pre=0.4, post=0.8, music='sad', tod='sunset', **NOPUD, sfx=[(0.0, 'truck5')],
-        cam=move((540, 1240, 1.3), (540, 1100, 1.0)),
-        props_back=[('truck', TRUCK[0], ease(TRUCK[1], 985, 0.3, 4.5), ease(TS, TS * 0.3, 0.3, 4.5),
-                     dict(load=5, rumble=1, show=lambda tl, d: tl < 4.6)), DRUM],
-        actors=[W_SEAT(eye=0.5, look=(0.5, -0.5)), T_SEAT('sit', eye=1, look=(0.5, -0.6), brows=-0.3, head_dy=6)])
-
-# ---------------------------------------------------------------- shots: the night of rain
 D2 = (540, 1730)
 MC = (D2[0], D2[1] - R0, R0 - 22)        # mouth clip circle
 NIGHT = dict(**NOPUD, tod='night', rain=True, wet=1.0)
@@ -698,14 +546,119 @@ def huddle(mithu_shake=0.0, tiger=None, mithu=None, whisker=None, awake=1.0):
     ]
     return [dict(mk=a, clip=True) for a in acts]
 
+EP.shot('cliffhanger', lines=['co3'], pre=0.4, post=0.9, **NIGHT, cam=move((540, 1050, 1.0), (540, 1420, 1.5), 0.5, 7), props_back=[SIDE_B], props_front=[SIDE_F, RAIN, flash(0.6, 4.6)])
+intro_slot(EP, **NOPUD)
+EP.shot('title', dur=4.2, cam=move((540, 800, 1.02), (540, 960, 1.02)), music='intro', **DAY, rays=0.3, actors=[W_SEAT(eye=0.6, smile=0.3), T_SEAT(eye=0.7, head_lift=0.2)])
 
-EP.shot('rain', lines=['n4b'], pre=0.9, post=0.6, music='tension', fade=True, **NIGHT,
-        cam=move((540, 1000, 1.0), (540, 1250, 1.2)), sfx=[(0.3, 'thunder'), (0.0, 'downpour9')],
-        props_back=[SIDE_B], props_front=[SIDE_F, RAIN, flash(0.3)])
-EP.shot('one_dry', lines=['n5'], pre=0.3, post=0.4, **NIGHT, cam=move((540, 1300, 1.25), (540, 1470, 1.8)),
-        sfx=[(0.0, 'downpour9')],
-        props_back=[SIDE_B], props_front=[SIDE_F, RAIN])
+# ---- everybody had a job
+EP.shot('good', lines=['n1'], pre=0.4, post=0.3, cam=move((540, 1300, 1.25), (540, 1340, 1.4)), music='playful', **DAY,
+        actors=[Actor('kaalu', 'sit', at=(700, 1700), look=(-0.4, 0.2)), Actor('megh', 'sit', at=(800, 1560), look=(-0.6, 0)),
+                Actor('bruno', 'sit', at=(560, 1830), look=(0.3, -0.3), smile=0.4),
+                Actor('mithu', 'walk', at=(850, 1800), to=(790, 1800), move=(0, 3)),
+                W_SEAT(eye=0.35, smile=0.3), T_SEAT(eye=0.8, head_lift=0.4, look=(0.8, 0))])
+EP.shot('kaalu', lines=['n1b'], pre=0.2, post=0.2, tod='night', **NOPUD, glow=0.4,
+        cam=move((720, 1640, 2.0), (790, 1650, 2.0), 1.2, 2.4),
+        props_back=[DRUM, ('rat', ease(880, 930, 0, 1.6), 1745, 1.0, dict(show=lambda tl, d: 1 if tl < 1.75 else 0))],
+        sfx=[(1.75, 'whoosh')],
+        actors=[Actor('kaalu', 'walk', at=(560, 1750), to=(840, 1750), move=(1.6, 1.95), then='sit', mood='alert', tail_up=0.3,
+                      look=(0.8, 0.3), smile=ease(0, 1, 2.2, 2.8))])
+EP.shot('megh', lines=['n1c'], pre=0.2, post=0.2, **NOPUD, glow=1.0, cam=move((300, 1180, 1.9), (290, 1260, 2.1)),
+        props_back=[DRUM, ('fish', 380, ease(1010, 1392, 1.2, 1.9), 0.7)], sfx=[(1.9, 'tap')],
+        actors=[Actor('megh', 'sit', at=(300, 1400), look=lambda tl, d: (0.5, -0.8 + 1.6 * seg(tl, 1.2, 1.9)), smile=0.8, tail=1)])
+EP.shot('bruno', lines=['n1d'], pre=0.2, post=0.2, **NOPUD, cam=move((560, 1560, 1.9), (560, 1520, 2.2)),
+        props_back=[DRUM], sfx=[(0.6, 'thud')],
+        actors=[Actor('bruno', 'sit', at=(560, 1800), scale=ease(0.86, 1.0, 0.4, 1.2), fur_spiky=ease(0, 1, 0.4, 1.2),
+                      brows=1.0, mood='alert', look=(0.4, 0), smile=0.3)])
+EP.shot('mithu', lines=['n1e'], pre=0.2, post=0.3, **NOPUD, cam=move((560, 1420, 2.2), (600, 1410, 2.5)),
+        props_back=[*JUNK[:3]], props_front=[('newcrate', 520, 1500, 0.9), ('newcrate', 700, 1500, 0.9)],
+        actors=[Actor('mithu', 'walk', at=(420, 1480), to=(608, 1480), move=(0.3, 2.6), then='sit', scale=0.5, smile=1,
+                      look=(0, 0.2))])
 
+
+# ---- a sore place
+EP.shot('good_at', lines=['t1', 'w1'], pre=0.3, gap=0.3, post=0.2, music='sad', **DAY, cam=two(), actors=[W_SEAT(look=(0.8, 0.1), eye=0.85, brows=-0.3, smile=0.7), T_SIT(look=ease_look((0, 0.7), (-0.8, 0), 1.0, 1.8), **SAD)])
+EP.shot('no_use', lines=['t2'], pre=0.2, post=0.5, **DAY, cam=ct(1.8, 2.3), props_front=[tear('tiger', T_ON, ON_SC, a=ease(0, 1, 7, 8))], actors=[T_SIT(look=ease_look((-0.6, 0), (0, 0.7), 5.5, 6.5), eye=0.9, brows=ease(0.6, -1, 5, 6), smile=-1.5)])
+EP.shot('sore_place', lines=['w2', 't3'], pre=0.3, gap=0.3, post=0.2, **DAY, cam=two(2.05, 2.25), actors=[W_SEAT(look=TO_R, eye=0.8, brows=-0.7, smile=0.2, tilt=0.08), T_SIT(look=TO_L, eye=1.1, brows=-0.6, smile=-0.5)])
+EP.shot('old', lines=['w3'], pre=0.3, post=0.5, music='wise', **DAY, cam=cw(1.8, 2.2), actors=[W_SEAT(look=ease_look((0.6, 0), (-0.2, 0.7), 1.6, 2.8), eye=0.8, brows=-0.9, smile=-0.4)])
+EP.shot('come_home_to', lines=['t4', 'w4'], pre=0.1, gap=0.5, post=0.8, music='home', **DAY, cam=two(2.05, 2.3), actors=[W_SEAT(look=ease_look((0, 0.6), (0.8, 0), 0.4, 1.2), eye=0.9, brows=-0.7, smile=ease(-0.4, 1.1, 4, 7)), T_SIT(look=TO_L, eye=1.1, brows=-0.5, smile=ease(-0.2, 1, 3, 5))])
+
+
+# ---- the truck
+def carry_path(u0, u1, src, lift=1.0):
+    """Returns (x, y, scale-factor) functions for an item carried from src to the truck between u0..u1."""
+    def k(tl, d):
+        return seg(tl / d, u0, u1)
+    fx = lambda tl, d: lerp(src[0], TRUCK[0], k(tl, d))
+    fy0 = lambda tl, d: lerp(src[1], TRUCK[1] - 40, k(tl, d))
+    up = lambda tl, d: seg(tl / d, u0 - 0.03, u0 + 0.02) * lift
+    fy = lambda tl, d: fy0(tl, d) - up(tl, d) * 340 * ds(fy0(tl, d))
+    show = lambda tl, d: 1 if tl / d < u1 else 0
+    return fx, fy, fy0, show
+
+
+def carried(kind, u0, u1, src, sc):
+    fx, fy, fy0, show = carry_path(u0, u1, src)
+    return (kind, fx, fy, lambda tl, d: ds(fy0(tl, d)) * sc, dict(show=show))
+
+
+def worker(legs, vest='#f08a24', shirt='#5d7fa3'):
+    """legs: [(u0, u1, (x0, y0), (x1, y1), carrying)] in order."""
+    def cur(tl, d):
+        u = tl / d
+        for u0, u1, a, b, c in legs:
+            if u < u1:
+                k = min(max((u - u0) / (u1 - u0), 0), 1)
+                return lerp(a[0], b[0], k), lerp(a[1], b[1], k), c, (1 if 0 < k < 1 else 0), (1 if b[1] > a[1] else 0)
+        u0, u1, a, b, c = legs[-1]
+        return b[0], b[1], 0, 0, 1
+    return ('man', lambda tl, d: cur(tl, d)[0] + 78 * ds(cur(tl, d)[1]) * (1 if cur(tl, d)[2] else 0), lambda tl, d: cur(tl, d)[1] + 12,
+            lambda tl, d: ds(cur(tl, d)[1]),
+            dict(carry=lambda tl, d: cur(tl, d)[2], walk=lambda tl, d: cur(tl, d)[3], front=lambda tl, d: cur(tl, d)[4],
+                 vest=vest, shirt=shirt))
+
+
+TK = (TRUCK[0], TRUCK[1] - 40)
+LOAD = lambda tl, d: sum(1 for u in (0.26, 0.42, 0.58, 0.8, 0.98) if tl / d >= u)
+MAN_A = worker([(0.0, 0.07, (540, 1130), ST[0], 0), (0.08, 0.26, ST[0], TK, 1), (0.27, 0.39, (640, 1120), ST[1], 0),
+                (0.40, 0.58, ST[1], TK, 1), (0.59, 0.80, (640, 1120), ST[2], 0), (0.81, 0.98, ST[2], TK, 1)])
+MAN_B = worker([(0.0, 0.2, (470, 1130), CR[0], 0), (0.22, 0.42, CR[0], TK, 1), (0.43, 0.6, (450, 1120), (130, 1640), 0),
+                (0.62, 0.8, (130, 1640), TK, 1), (0.82, 1.0, (450, 1120), (470, 1300), 0)], vest='#d8e23a', shirt='#8a5a4a')
+WATCH = [Actor('megh', 'sit', at=(288, 1172), scale=0.5, look=(0.8, 0.4), mood='alert', brows=0.4)]
+
+CLEAR = [('truck', TRUCK[0], ease(1000, TRUCK[1], 0.2, 2.6), ease(TS * 0.6, TS, 0.2, 2.6), dict(load=LOAD, rumble=lambda tl, d: 1 if tl < 2.8 else 0))]
+EP.shot('clearing', lines=['n2'], pre=0.4, post=0.4, **NOPUD, music='tension', cam=move((500, 1240, 1.25), (500, 1250, 1.35)),
+        props_back=[('truck', TRUCK[0], TRUCK[1], TS, dict(load=LOAD)),
+                    ('steel', ST[2][0], ST[2][1], ds(ST[2][1]) * 0.62, dict(show=lambda tl, d: tl / d < 0.81)),
+                    carried('steel', 0.81, 0.98, ST[2], 0.62),
+                    ('newcrate', CR[0][0], CR[0][1], ds(CR[0][1]), dict(show=lambda tl, d: tl / d < 0.22)),
+                    ('newcrate', CR[1][0] + 6, CR[1][1] - 46, ds(CR[1][1]) * 0.9, dict(show=lambda tl, d: tl / d < 0.22)),
+                    carried('newcrate', 0.22, 0.42, CR[0], 1.0),
+                    ('pipe', PIPE0[0], PIPE0[1], 1.0, dict(show=lambda tl, d: tl / d < 0.62)),
+                    MAN_B, MAN_A,
+                    ('steel', ST[0][0], ST[0][1], ds(ST[0][1]) * 0.62, dict(show=lambda tl, d: tl / d < 0.08)),
+                    carried('steel', 0.08, 0.26, ST[0], 0.62),
+                    ('steel', ST[1][0], ST[1][1], ds(ST[1][1]) * 0.62, dict(show=lambda tl, d: tl / d < 0.40)),
+                    carried('steel', 0.40, 0.58, ST[1], 0.62),
+                    DRUM],
+        props_front=[('pipe', lambda tl, d: carry_path(0.62, 0.8, (130, 1640))[0](tl, d) - 60 * ds(carry_path(0.62, 0.8, (130, 1640))[2](tl, d)),
+                     carry_path(0.62, 0.8, (130, 1640))[1], lambda tl, d: ds(carry_path(0.62, 0.8, (130, 1640))[2](tl, d)) * 1.1,
+                     dict(ang=-0.12, show=lambda tl, d: 0.62 <= tl / d < 0.8))],
+
+        actors=[W_SEAT(eye=0.9, look=(0.7, -0.4), brows=-0.6), T_SIT(eye=1, look=(0.6, -0.5), brows=-0.8, smile=-0.8)])
+MX = 690
+KT = lambda: wt('kick', 'n3', 'kick')
+shk = lambda tl, d: 0 if tl < KT() else math.sin((tl - KT()) * 38) * math.exp(-(tl - KT()) * 3.2)
+WT_L, WW_L = (210, 1520), (1, 1)
+EP.shot('kick', lines=['n3'], pre=0.3, post=0.5, **NOPUD, cam=move((470, 1360, 1.2), (440, 1390, 1.3)),
+        props_back=[('truck', TRUCK[0], TRUCK[1], TS, dict(load=5)), ('blue_drum', B[0], B[1], BS, dict(shake=shk))],
+        props_front=[('man', MX, ease(1420, 1830, 0.2, 3.0), lambda tl, d: ds(lerp(1420, 1830, seg(tl, 0.2, 3.0))),
+                      dict(walk=lambda tl, d: 1 if 0.2 < tl < 3.0 else 0, front=1, vest='#d8e23a', shirt='#8a5a4a', face=-1,
+                           kick=lambda tl, d: seg(tl, KT() - 0.28, KT()) * (1 - seg(tl, KT() + 0.05, KT() + 0.5))))],
+        actors=[Actor('tiger', 'sit', at=(330, 1440), look=(0.7, -0.3), brows=-0.8, smile=-1, fur_spiky=lambda tl, d: seg(tl, KT(), KT() + 0.15) * (1 - seg(tl, KT() + 1.2, KT() + 2.5)))])
+EP.shot('poor_drum', lines=['t5'], pre=0.5, post=0.7, music='sad', tod='sunset', **NOPUD, props_back=[DRUM], cam=ct(1.8, 2.2), actors=[T_SIT(look=(0, 0.9), eye=0.85, paw_raise=lambda tl, d: 0.3 * abs(math.sin(tl * 2.5)), **SAD)])
+
+# ---- the night of rain
+EP.shot('rain', lines=['n4'], pre=0.6, post=0.4, music='tension', fade=True, **NIGHT, cam=move((540, 1000, 1.0), (540, 1470, 1.7), 2.5, 8), props_back=[SIDE_B], props_front=[SIDE_F, RAIN, flash(0.3)])
 # cats run in one by one, timed to the narration
 ORDER = [('megh', 'Megh', -1), ('mithu', 'Mithu', 1), ('kaalu', 'Kaalu', -1), ('bruno', 'Bruno', 1), ('tiger', 'Tiger', -1),
          ('whisker', 'Whisker', 1)]
@@ -733,100 +686,48 @@ def run_in_items():
     ins = sorted(items[1::2], key=lambda it: rank[it['mk'].__defaults__[0]])
     return ins + items[0::2]
 
+EP.shot('run_in', lines=['n5b'], pre=0.4, post=0.7, music='playful', **NIGHT, cam=move((540, 1450, 1.45), (540, 1480, 1.6)),
+        props_back=[SIDE_B, ('cast', 0, 0, 1, dict(items=run_in_items(), clip=MC, **TLD))], props_front=[SIDE_F, RAIN])
 
-EP.shot('run_in', lines=['n5b'], pre=0.5, post=0.9, **NIGHT, cam=move((540, 1450, 1.45), (540, 1480, 1.6)),
-        sfx=[(0.6, 'footsteps'), (3.0, 'footsteps'), (5.4, 'footsteps'), (7.8, 'footsteps'), (0.0, 'downpour16'), (6.5, 'thunder')],
-        props_back=[SIDE_B, ('cast', 0, 0, 1, dict(items=run_in_items(), clip=MC, **TLD))],
-        props_front=[SIDE_F, RAIN, flash(6.5)])
-EP.shot('warm', lines=['n6'], pre=0.5, post=0.5, music='reveal', **NIGHT, cam=move((540, 1500, 1.9), (540, 1520, 2.25)),
-        sfx=[(0.0, 'downpour8')],
-        props_back=[('drum_side', D2[0], D2[1], 1.0, dict(part='back', glow=0.6)),
-                    ('cast', 0, 0, 1, dict(items=huddle(), clip=MC, **TLD))],
-        props_front=[SIDE_F, ('rain', 0, 0, 1, dict(amt=0.6))])
-EP.shot('huh', lines=['t2'], pre=0.5, post=0.9, **NIGHT, cam=move((520, 1610, 3.0), (515, 1605, 3.3)),
-        props_back=[('drum_side', D2[0], D2[1], 1.0, dict(part='back', glow=0.6)),
-                    ('cast', 0, 0, 1, dict(items=huddle(tiger=inside('tiger', eye=1, look=(0.5, -0.6), tilt=0.2, smile=0.3)),
-                                           clip=MC, **TLD))],
-        props_front=[SIDE_F, ('rain', 0, 0, 1, dict(amt=0.4))])
-EP.shot('thunder', lines=['n7'], pre=1.0, post=0.5, music='tension', **NIGHT,
-        cam=move((500, 1560, 2.3), (470, 1600, 2.9), shake=0.5), sfx=[(0.25, 'thunder'), (0.0, 'downpour8'), (3.6, 'thunder')],
-        props_back=[('drum_side', D2[0], D2[1], 1.0, dict(part='back', glow=0.5)),
-                    ('cast', 0, 0, 1, dict(items=huddle(mithu_shake=1.0), clip=MC, **TLD))],
-        props_front=[SIDE_F, ('rain', 0, 0, 1, dict(amt=0.8)), flash(0.25, 3.6)])
-EP.shot('only_thing', lines=['n7b'], pre=0.4, post=0.5, music='wise', **NIGHT, cam=move((500, 1600, 2.9), (505, 1610, 3.1)),
-        sfx=[(0.0, 'downpour9')],
-        props_back=[('drum_side', D2[0], D2[1], 1.0, dict(part='back', glow=0.55)),
-                    ('cast', 0, 0, 1, dict(items=huddle(mithu_shake=0.8, tiger=inside('tiger', eye=1, look=(-0.7, 0.4), brows=-0.3, tilt=-0.15)),
-                                           clip=MC, **TLD))],
-        props_front=[SIDE_F, ('rain', 0, 0, 1, dict(amt=0.6))])
-calm = lambda tl, d: 1 - seg(tl, 2.0, 6.5)
-EP.shot('purr', lines=['n7c'], pre=0.6, post=1.4, music='calm', **NIGHT, cam=move((495, 1625, 3.1), (520, 1560, 2.2), 3.5, 10),
-        sfx=[(1.2, 'purr12'), (0.0, 'downpour14'), (5.5, 'thunder')],
-        props_back=[('drum_side', D2[0], D2[1], 1.0, dict(part='back', glow=ease(0.55, 0.85))),
-                    ('cast', 0, 0, 1, dict(items=huddle(
-                        awake=0.0,
-                        tiger=Actor('tiger', 'curl', at=(IN['tiger'][0] + 28, IN['tiger'][1] - 34), scale=0.7, eye=ease(0.7, 0.0, 5, 8),
-                                    head_lift=0.25, smile=1, look=(-0.5, 0.4)),
-                        mithu=Actor('mithu', 'curl', at=(IN['mithu'][0] + 22, IN['mithu'][1] - 20), scale=0.62,
-                                    eye=ease(0.9, 0.0, 2.5, 5.5), head_lift=ease(0.4, 0.0, 2.5, 5.5), smile=ease(0, 1, 3, 6)),
-                        whisker=inside('whisker', eye=0.0, eye_open_r=ease(0.5, 0, 4, 6), smile=0.8)), clip=MC, **TLD)),
-                    ('purr', 520, 1600, 0.5, dict(a=ease(0, 1, 1.2, 3)))],
-        props_front=[SIDE_F, ('rain', 0, 0, 1, dict(amt=ease(0.7, 0.25))), flash(5.5)])
 
-# ---------------------------------------------------------------- shots: the morning after
+def INN(glow=0.6, amt=0.5, fl=(), items=(), extra=()):
+    return dict(props_back=[('drum_side', D2[0], D2[1], 1.0, dict(part='back', glow=glow)), ('cast', 0, 0, 1, dict(items=items, clip=MC, **TLD)), *extra],
+                props_front=[SIDE_F, ('rain', 0, 0, 1, dict(amt=amt)), flash(*fl)], **NIGHT)
+
+
+EP.shot('all_inside', lines=['t6'], pre=0.3, post=0.6, music='reveal', cam=move((540, 1500, 1.9), (530, 1570, 2.4)), **INN(items=huddle(tiger=inside('tiger', eye=1.1, look=(0.4, -0.6), smile=1.2, tilt=giggle(0.05, 5)))))
+EP.shot('thunder', lines=['n6', 'mi1'], pre=0.5, gap=0.2, post=0.3, music='sad', cam=move((500, 1560, 2.2), (470, 1610, 3.0)), **INN(0.5, 0.8, (0.25, 3.4), huddle(mithu_shake=1.0, mithu=inside('mithu', eye=1, look=(0.2, 0.2), brows=-1, smile=-1.6))))
+EP.shot('hold_you', lines=['t7'], pre=0.3, post=0.6, cam=move((490, 1600, 2.8), (490, 1610, 3.2)), **INN(0.55, 0.6, (), huddle(mithu_shake=0.8, tiger=inside('tiger', eye=1, look=ease_look((0.2, -0.5), (-0.7, 0.4), 2.2, 3.2), brows=-0.8, smile=-0.2, tilt=ease(0, -0.14, 5, 7)), mithu=inside('mithu', eye=1, look=(0.7, 0), brows=-1, smile=-1))))
+EP.shot('purr', lines=['n7'], pre=0.4, post=1.4, music='calm', cam=move((495, 1625, 3.1), (520, 1560, 2.2), 3.5, 9), **INN(0.75, ease(0.7, 0.25), (), huddle(
+    awake=0.0,
+    tiger=Actor('tiger', 'curl', at=(IN['tiger'][0] + 28, IN['tiger'][1] - 34), scale=0.7, eye=ease(0.7, 0.0, 5, 8), head_lift=0.25, smile=1, look=(-0.5, 0.4)),
+    mithu=Actor('mithu', 'curl', at=(IN['mithu'][0] + 22, IN['mithu'][1] - 20), scale=0.62, eye=ease(0.9, 0.0, 2.5, 5.5), head_lift=ease(0.4, 0.0, 2.5, 5.5), smile=ease(0, 1, 3, 6)),
+    whisker=inside('whisker', eye=0.0, eye_open_r=ease(0.6, 0, 4, 6), smile=0.8)), [('purr', 520, 1600, 0.5, dict(a=ease(0, 1, 1.2, 3)))]))
+
+# ---- the morning after
 MORN = dict(**NOPUD, tod='morning', wet=1.0)
 TOPY = D2[1] - 2 * R0 + 6
 T_TOP, W_TOP = (470, TOPY + 4), (640, TOPY + 8)
-EP.shot('best_sleep', lines=['mi1'], pre=1.0, post=0.6, fade=True, music='playful', card='Morning', **MORN, rays=0.5,
-        cam=move((540, 1420, 1.35), (560, 1560, 1.9), 0.5, 3.5), sfx=[(0.3, 'bell')],
-        props_back=[('drum_side', D2[0], D2[1], 1.0, dict(part='back', glow=0.9)),
-                    ('cast', 0, 0, 1, dict(items=[dict(mk=inside('bruno', eye=0.5, look=(0.6, 0.5)), clip=True),
-                                                  dict(mk=inside('whisker', dx=-110, dy=-70, eye=0.35, smile=0.6), clip=True)],
-                                           clip=MC, **TLD))],
-        props_front=[SIDE_F],
-        actors=[Actor('megh', 'sit', at=(900, 1760), look=(-0.7, 0.2), smile=0.5),
-                Actor('kaalu', 'sit', at=(160, 1790), look=(0.7, 0.2), smile=0.3),
-                Actor('tiger', 'sit', at=(740, 1840), look=(-0.6, 0.3), eye=0.9, tilt=0.15, brows=-0.2),
-                Actor('mithu', 'sit', at=(520, 1850), look=(0.5, -0.3), smile=1, eye=1,
-                      head_dy=lambda tl, d: -8 * seg(tl, 0.2, 1.0) * (1 - seg(tl, 1.0, 1.6)))])
-EP.shot('all_look', dur=2.2, **MORN, rays=0.4, cam=move(frame_on((740, 1840), 'tiger', zoom=2.3), frame_on((740, 1840), 'tiger', zoom=2.7)),
-        props_back=[('drum_side', D2[0], D2[1], 1.0, dict(part='back', glow=0.9))], props_front=[SIDE_F],
-        actors=[Actor('megh', 'sit', at=(900, 1760), look=(-0.8, 0.5), smile=0.6),
-                Actor('tiger', 'sit', at=(740, 1840), look=(0, 0), eye=1, tilt=0.1, brows=-0.3, smile=ease(0, 0.6, 1.0, 2.2)),
-                Actor('mithu', 'sit', at=(520, 1850), look=(0.8, -0.2), smile=1)])
+
 SIDE_M = ('drum_side', D2[0], D2[1], 1.0, dict(part='back', glow=0.8))
-TWO = ((T_TOP[0] + W_TOP[0]) / 2, TOPY - 90)
-EP.shot('saved_us', lines=['t3'], pre=0.6, post=0.6, music='wise', fade=True, **MORN, rays=0.4,
-        cam=move((540, 1330, 1.3), (TWO[0], TWO[1] + 60, 1.9), 0.3, 5),
-        props_back=[SIDE_M], props_front=[SIDE_F],
-        actors=[Actor('whisker', 'sit', at=W_TOP, scale=0.8, eye=0.45, look=(-0.6, 0.1), smile=0.4),
-                Actor('tiger', 'sit', at=T_TOP, scale=0.8, look=(0.3, 0.6), eye=0.9,
-                      paw_raise=lambda tl, d: 0.5 * abs(math.sin(tl * 3.2)) * seg(tl, 1.0, 1.6) * (1 - seg(tl, 4.2, 5.0)))])
+
+MSET = dict(props_back=[SIDE_M], props_front=[SIDE_F], **MORN)
+MI, TI, ME, BR = (415, 1850), (580, 1845), (725, 1775), (270, 1790)
+EP.shot('slept', lines=['mi2'], pre=0.9, post=0.3, fade=True, music='morning', card='Morning', **MSET, rays=0.5, cam=move((520, 1560, 1.6), (520, 1610, 1.9), 0.5, 3.0),
+        actors=[Actor('mithu', 'sit', at=MI, look=EYES, smile=1.4, eye=1.1, head_dy=lambda tl, d: -6 * abs(math.sin(tl * 5))), Actor('tiger', 'sit', at=TI, look=TO_L, eye=1, brows=-0.4, smile=0.5)])
+EP.shot('frightened_too', lines=['m1', 'b1'], pre=0.2, gap=0.4, post=0.6, **MSET, rays=0.5, cam=move((519, 1590, 1.36), (519, 1590, 1.4)),
+        actors=[Actor('bruno', 'sit', at=BR, look=ease_look((0.8, 0), (-0.5, 0.4), 6, 7), eye=0.85, smile=0.4), Actor('mithu', 'sit', at=MI, look=(0.7, 0), smile=1), Actor('megh', 'sit', at=ME, look=(-0.7, 0.1), smile=1.1), Actor('tiger', 'sit', at=TI, look=lambda tl, d: (0.8, 0) if tl < 5.5 else (-0.8, 0), eye=1.1, brows=-0.6, smile=0.6)])
 W_T = lambda **k: Actor('whisker', 'sit', at=W_TOP, scale=0.8, **k)
 T_T = lambda **k: Actor('tiger', 'sit', at=T_TOP, scale=0.8, **k)
-EP.shot('crooked_tree', lines=['w1'], pre=0.5, post=0.8, **MORN, rays=0.4,
-        cam=move((W_TOP[0] - 20, TOPY - 120, 2.3), (W_TOP[0] - 30, TOPY - 125, 2.6)),
-        props_back=[SIDE_M], props_front=[SIDE_F],
-        actors=[T_T(look=(0.8, -0.1), eye=0.9), W_T(look=(-0.5, 0.1), eye=0.5, smile=0.4)])
-EP.shot('thought', lines=['t4'], pre=0.4, post=0.6, **MORN, rays=0.4,
-        cam=move((T_TOP[0] + 20, TOPY - 90, 2.5), (T_TOP[0] + 30, TOPY - 95, 2.75)),
-        props_back=[SIDE_M], props_front=[SIDE_F],
-        actors=[T_T(look=(0.6, 0.4), eye=0.85, brows=-0.3, head_dy=5), W_T(look=(-0.6, 0), eye=0.45, smile=0.4)])
-EP.shot('use_of_useless', lines=['w2'], pre=0.5, post=0.7, music='finale', **MORN, rays=0.5,
-        cam=move((TWO[0], TWO[1] + 20, 1.9), (TWO[0] + 30, TWO[1], 2.15)),
-        props_back=[SIDE_M], props_front=[SIDE_F],
-        actors=[T_T(look=(0.8, -0.1), eye=1), W_T(look=(-0.3, 0.2), eye=0.3, smile=0.5)])
-EP.shot('no_name', lines=['w3'], pre=0.5, post=0.8, **MORN, rays=0.5,
-        cam=move((W_TOP[0] - 40, TOPY - 115, 2.5), (TWO[0], TWO[1] + 10, 2.0), 3.0, 8.5),
-        props_back=[SIDE_M], props_front=[SIDE_F],
-        actors=[T_T(look=(0.8, -0.1), eye=1, smile=ease(0, 1, 4.5, 6.5), tilt=ease(0, 0.12, 4.5, 6.5)),
-                W_T(look=(-0.7, 0.1), eye=ease(0.5, 0.2, 5, 8), smile=0.7)])
-EP.shot('end', dur=13.0, **NOPUD, tod='sunset', rays=0.4, cam=move((540, 1380, 1.25), (540, 1400, 1.35)),
-        props_back=[('drum_side', D2[0], D2[1], 1.0, dict(part='back', glow=1.0)),
-                    ('cast', 0, 0, 1, dict(items=[dict(mk=Actor('mithu', 'curl', at=(520, 1716), scale=0.62, smile=1), clip=True)],
-                                           clip=MC, **TLD))],
-        props_front=[SIDE_F],
-        actors=[Actor('tiger', 'curl', at=(T_TOP[0] + 40, T_TOP[1]), scale=0.8, smile=1, eye=0.0),
-                Actor('whisker', 'curl', at=(W_TOP[0] + 60, W_TOP[1]), scale=0.8, smile=1),
-                Actor('megh', 'sit', at=(900, 1770), look=(-0.5, -0.3), smile=0.6, eye=0.7),
-                Actor('bruno', 'curl', at=(190, 1800), smile=0.6)])
+
+WTS = 0.8
+tm = lambda z0=1.8, z1=2.0: move((555, TOPY - 40, z0), (555, TOPY - 45, z1))
+EP.shot('only_stayed', lines=['t8'], pre=0.6, post=0.4, music='home', fade=True, **MSET, rays=0.4, cam=tm(1.7, 1.9), actors=[W_T(look=(-0.7, 0), eye=0.8, smile=0.9), T_T(look=ease_look((0.3, 0.7), (0.8, 0), 1.6, 2.4), eye=1, brows=-0.6, smile=0.4)])
+EP.shot('who_stays', lines=['w5'], pre=0.3, post=0.7, **MSET, rays=0.4, cam=close('whisker', W_TOP, 1.8, 2.3, WTS), actors=[W_T(look=ease_look((-0.7, 0), (0.2, -0.5), 1.0, 2.0), eye=0.8, brows=-0.5, smile=ease(0.3, 1.1, 5, 8), tilt=-0.08)])
+EP.shot('tiger_asks', lines=['t9'], pre=0.3, post=1.6, **MSET, rays=0.4, cam=close('tiger', T_TOP, 1.8, 2.3, WTS), actors=[T_T(look=EYES, eye=1, brows=-0.7, smile=ease(0.3, -0.7, 3.5, 5), tilt=ease(0, 0.14, 1.5, 3))])
+EP.shot('carry_it', lines=['w6'], pre=0.2, post=0.7, **MSET, rays=0.4, cam=tm(1.9, 2.1), actors=[W_T(look=ease_look((0, 0), (-0.8, 0), 1.6, 2.4), eye=0.8, brows=-0.5, smile=0.9, head_dx=ease(0, -14, 2, 4)), T_T(look=TO_R, eye=1, brows=-0.6, smile=ease(-0.4, 1, 2, 4), tilt=ease(0, 0.12, 2, 4))])
+EP.shot('best_drum', lines=['t10'], pre=0.3, post=4.2, **MSET, rays=0.5, cam=move((555, TOPY - 40, 1.9), (540, 1400, 1.25), 3.5, 8.5), actors=[W_T(look=(-0.7, 0), eye=0.8, smile=1.2), T_T(look=ease_look((0.8, 0), EYES, 4, 5), smile=1.4, tilt=giggle(0.05))])
+story_end(EP, 't10')
+EP.shot('end', lines=['w7'], pre=0.8, post=3.5, **NOPUD, tod='sunset', rays=0.4, music='wise', cam=move((540, 1230, 1.25), (540, 1225, 1.33)),
+        props_back=[('drum_side', D2[0], D2[1], 1.0, dict(part='back', glow=1.0)), ('cast', 0, 0, 1, dict(items=[dict(mk=Actor('mithu', 'curl', at=(520, 1716), scale=0.62, smile=1), clip=True)], clip=MC, **TLD))], props_front=[SIDE_F],
+        actors=[Actor('tiger', 'curl', at=(T_TOP[0] - 10, T_TOP[1]), scale=0.8, smile=1, eye=0.0), W_T(look=EYES, eye=0.8, smile=1)])

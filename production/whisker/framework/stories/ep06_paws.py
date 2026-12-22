@@ -1,5 +1,5 @@
-"""Episode 6: The Journey Begins Beneath Your Paws (motivation).
-
+"""Episode 6: The Journey Begins Beneath Your Paws (motivation). Remade 2026-12-22 like ep01/ep02: Whisker is scared of
+big walls too; Tiger learns from an ant and only climbs the crate... and then the next thing. Voices: ElevenLabs.
 Episode-specific pieces live here so the shared framework stays untouched:
   - set 'cinema': tall side-on view of the old cinema building (crate, tailor's sill, tin awning, ledge, pipe,
     rooftop, gap, ladder, water tank)
@@ -10,6 +10,7 @@ import math, random
 import cairo
 import whisker.engine as engine
 from whisker.engine import *
+from whisker.remake import *
 from whisker.art import cat_sit, cat_curl, cat_walk, drum as art_drum, crate as art_crate
 from whisker.sets import PROPS, pigeon
 
@@ -17,35 +18,45 @@ S = SPOTS
 EP = Episode(
     id='ep06', title='The Journey Begins Beneath Your Paws',
     nugget='The step is always waiting at your feet.',
-    nugget_sub="Don't wait to feel motivated. Take the step in front of you, then the next. "
-               "The feeling follows the walking.",
-    source='Tao Te Ching, chapter 64', tod='morning', rain=False, seed=6)
+    nugget_sub='You can be scared, and still take a very small one.',
+    source='Tao Te Ching, chapter 64', tod='morning', rain=False, seed=6, rules=True, tts='eleven')
 
 EP.lines([
-    ('n1', 'narrator', 'High above the alley, on top of the old cinema, stood a rusty water tank. From up there, the pigeons said, you could see the river shining.'),
-    ('t1', 'tiger', "One day, I'll climb it. One day soon."),
-    ('n2', 'narrator', 'But every morning, Tiger looked up, sighed, and lay back down on the blue drum.'),
-    ('t2', 'tiger', "I'll go when I feel ready. When I feel strong. Some mornings I can feel it! Then I have breakfast, and the feeling goes away."),
-    ('n3', 'narrator', 'Whisker was watching an ant drag a grain of rice, ten times its size. The ant did not seem to be waiting for a feeling.'),
-    ('w1', 'whisker', 'Where is the tank?'),
-    ('t3', 'tiger', 'Up there. On the cinema.'),
-    ('w2', 'whisker', 'And where is the first step?'),
-    ('t4', 'tiger', 'There?'),
-    ('w3', 'whisker', 'Then that is the only step you need to think about.'),
-    ('t5', 'tiger', 'Okay. Now what?'),
-    ('w4', 'whisker', 'Now, there is another first step.'),
-    ('n4', 'narrator', "The crate led to the tailor's windowsill. The sill led to the tin awning. The awning led to a ledge, where the pipes ran up the wall."),
-    ('t6', 'tiger', "I can't. It's still so far."),
-    ('w5', 'whisker', "Don't look at the tank. Look at your paws. Where is the next place they can go?"),
-    ('n5', 'narrator', 'Tiger did not feel ready. Tiger did not feel strong. Tiger just put one paw on the bracket. And then the next.'),
-    ('n6', 'narrator', 'Pipe. Ledge. Rooftop. A gap, jumped. A railing, climbed. There was always just one more small step.'),
-    ('n7', 'narrator', 'And then, there was nothing left to climb.'),
-    ('n8', 'narrator', 'The whole city spread out below. And far away, the river shone like a silver ribbon.'),
-    ('t7', 'tiger', "Whisker! I saw the river! I didn't even feel ready. I just kept going!"),
-    ('w6', 'whisker', 'Motivation is a guest. It comes and goes as it pleases. The step is always waiting at your feet.'),
-    ('n9', 'narrator', 'The next morning, a kitten named Mithu stared up at Tiger.'),
-    ('m1', 'mithu', "Is it true you climbed the cinema? How? It's so high!"),
-    ('t8', 'tiger', 'Start there.'),
+    ('co1', 'narrator', "[warmly] Have you ever looked at something so big, that your legs said, no thank you? [amused] Tiger's legs said that every single morning."),
+    ('co2', 'tiger', "[in awe] One day, I'm going to climb all the way up there."),
+    ('co3', 'tiger', '[softly] Just... not today.'),
+    ('co4', 'narrator', '[whispers] But that very same evening, a very small cat would be sitting on the very top of the city. [curious] How do you think he got there?'),
+    ('n1', 'narrator', '[warmly] High above the alley, on top of the old cinema, stood a rusty water tank. The pigeons said that from up there, you could see the river.'),
+    ('t1', 'tiger', "[excited] I've never seen a river! Today's the day. I can feel it!"),
+    ('n2', 'narrator', '[amused] Then he had breakfast. And the feeling went away.'),
+    ('t2', 'tiger', "[sad] Whisker, I think something's wrong with me. I really, really want to go. And then I just... don't."),
+    ('w1', 'whisker', '[gently] Come and tell me. What happens, when you look up?'),
+    ('t3', 'tiger', "[softly] It's so big. And I'm so small. [voice breaking] And my tummy says, you can't."),
+    ('w2', 'whisker', '[warmly] Mine says that too. You know the big wall, by the station? I sat under it for a whole summer. I told everyone I was resting.'),
+    ('t4', 'tiger', '[giggles] Were you resting?'),
+    ('w3', 'whisker', "[chuckles] I was terrified. [softly] Nobody knew. I'm telling you."),
+    ('t5', 'tiger', "[softly] I'm terrified, too."),
+    ('w4', 'whisker', "[warmly] Then let's be terrified together. [playful] Oh, look who's here."),
+    ('n3', 'narrator', '[in awe] It was an ant. She was carrying a grain of rice, ten times as big as herself. One tiny step. And then one tiny step.'),
+    ('t6', 'tiger', "[thoughtful] She isn't looking at how far it is. [curious] She's only looking at her feet."),
+    ('t7', 'tiger', "[thoughtful] What if I don't climb the whole cinema? [softly] What if I only climb... that crate?"),
+    ('w5', 'whisker', "[warmly] I'd love to see that."),
+    ('t8', 'tiger', "[excited] I did it! Did you see? [curious] Now there's a windowsill!"),
+    ('n4', 'narrator', '[warmly] From the crate, he hopped to the windowsill. From the windowsill, to the tin roof. And from the tin roof, to a very high ledge.'),
+    ('t9', 'tiger', "[scared] Whisker? I looked up. I shouldn't have looked up! [voice breaking] I can't do it."),
+    ('w6', 'whisker', "[calling] I'm here, Tiger! I can see you! You can come down, and I'll be just as proud."),
+    ('w7', 'whisker', '[gently] Where are your paws?'),
+    ('t10', 'tiger', "[nervous] On the ledge. [softly] They're... okay, actually. [thoughtful] And there's a pipe. It's quite close."),
+    ('n5', 'narrator', "[softly] He wasn't ready. He wasn't feeling brave. He just put one paw on the pipe. And then the other one."),
+    ('n6', 'narrator', '[excited] Up the pipe! Along the roof! Over the gap! One more little step. And one more. And one more...'),
+    ('n7', 'narrator', '[whispers] And then, there was nothing left to climb.'),
+    ('t11', 'tiger', "[in awe] Oh... [whispers] the river. It's all silver."),
+    ('t12', 'tiger', "[softly] Is there something that's too big for you, right now? [warmly] I was so scared. I'm still a bit scared. And I'm here!"),
+    ('t13', 'tiger', '[excited] Whisker! I saw it! I saw the river!'),
+    ('w8', 'whisker', '[warmly] Tell me everything. Start from the crate.'),
+    ('mi1', 'mithu', "[in awe] Did you really climb the cinema? But it's so HIGH!"),
+    ('t14', 'tiger', "[warmly] It is, isn't it? I was scared too. [softly] Shall we just look at that crate?"),
+    ('w9', 'whisker', "[warmly] If something feels much too big today, little one, don't worry about the top. [softly] What's the very first little step? I'd love to see it."),
 ])
 
 # ================================================================ geometry of the cinema set
@@ -866,82 +877,69 @@ def ant(ctx, x, y, s=1.0, t=0.0):
 PROPS['ant'] = ant
 
 # ================================================================ shots
-NOPUD = dict(puddle_on=False)
 CIN = dict(set='cinema')
-W_AT = (520, 1790)
+WC, DRUM_T = W_SPOT, P_DRUM
 whisk = lambda **k: Hopper('whisker', [(0, W_SPOT, 'sit')], **k)
 on_drum = lambda pose='sit', **k: Hopper('tiger', [(0, P_DRUM, pose)], **k)
+WG, TG = (600, 1800), (900, 1800)                         # side by side on the ground
+g_w = lambda **k: Hopper('whisker', [(0, WG, 'sit')], **k)
+g_t = lambda **k: Hopper('tiger', [(0, TG, 'sit')], **k)
+cw = lambda k0=1.9, k1=2.2: close('whisker', WG, k0, k1, CS)
+ct = lambda k0=1.9, k1=2.3: close('tiger', TG, k0, k1, CS)
+g_two = lambda z0=1.8, z1=2.0: move((750, 1680, z0), (750, 1680, z1))
+HOME6 = dict(puddle_on=False)
 
-EP.shot('title', dur=6.2, cam=move((540, 760, 1.02), (540, 940, 1.02)), music='intro', **NOPUD, rays=0.3,
+# ---- cold open
+EP.shot('cold1', lines=['co1'], pre=0.5, post=0.2, **CIN, music='calm', cam=cuts((0, (640, -900, 0.8), (640, -1100, 0.9)), (3.4, (420, 1400, 1.4), (400, 1430, 1.6))),
+        actors=[whisk(look=(-0.4, 0.2), eye=0.7), on_drum(look=(0.4, -1), eye=1.1, brows=-0.8, smile=-0.4)])
+EP.shot('cold2', lines=['co2', 'co3'], pre=0.1, gap=0.7, post=0.4, **CIN, cam=close('tiger', P_DRUM, 1.9, 2.3, CS),
+        actors=[on_drum(look=ease_look((0.4, -1), (0, 0.4), 3.6, 4.6), brows=ease(0.2, -0.8, 3.6, 4.6), smile=ease(0.9, -0.8, 3.6, 4.6), head_dy=ease(0, 8, 3.8, 4.8))])
+EP.shot('cliffhanger', lines=['co4'], pre=0.3, post=0.9, set='vista', tod='sunset', sfx=[(0.3, 'sparkle')], cam=move((430, 1330, 1.35), (500, 1200, 1.15)),
+        actors=[Hopper('tiger', [(0, (360, 1560), 'sit')], scale=1.7, look=(0.9, -0.35), smile=1, tail=0.2)])
+intro_slot(EP, **HOME6)
+EP.shot('title', dur=4.2, cam=move((540, 760, 1.02), (540, 940, 1.02)), music='intro', **HOME6, rays=0.3,
         props_back=[('pigeon', 130, 1505, 0.8)], actors=[Actor('whisker', 'curl', at=S['CARD'])])
 
-EP.shot('tank', lines=['n1'], pre=0.5, post=0.6, **CIN, music='calm',
-        cam=move((560, 1150, 0.95), (880, -1560, 1.05), 0.6, None),
-        actors=[whisk(look=(-0.4, 0.2), eye=0.55), on_drum(look=(0.3, -1), smile=0.4)])
+# ---- something's wrong with me
+EP.shot('tank', lines=['n1'], pre=0.4, post=0.3, **CIN, music='morning', fade=True, cam=move((720, 200, 0.95), (900, -1560, 1.05), 0.4, None))
+EP.shot('today', lines=['t1'], pre=0.2, post=0.3, **CIN, cam=close('tiger', P_DRUM, 1.7, 2.0, CS), actors=[on_drum(look=(0.5, -1), smile=1.2, tilt=giggle(0.08, 6))])
+EP.shot('breakfast', lines=['n2'], pre=0.3, post=0.5, **CIN, sfx=[(3.0, 'wahwah')], cam=move((400, 1430, 1.7), (400, 1470, 1.9)),
+        actors=[Hopper('tiger', [(0, P_DRUM, 'sit'), (2.6, P_DRUM, 'curl', 0)], look=(0.5, 0), smile=0, brows=-0.3, eye=ease(1, 0.45, 2.6, 4), head_lift=0.15)])
+EP.shot('wrong', lines=['t2'], pre=0.3, post=0.3, **CIN, music='sad', cam=ct(1.8, 2.2),
+        actors=[g_w(look=TO_R), g_t(look=ease_look((-0.7, 0), (0, 0.8), 4.0, 5.0), eye=0.85, **SAD)])
+EP.shot('tell_me', lines=['w1'], pre=0.2, post=0.2, **CIN, cam=g_two(), actors=[g_w(look=TO_R, eye=0.85, brows=-0.6, smile=0.5, tilt=0.08), g_t(look=TO_L, **SAD)])
+EP.shot('so_big', lines=['t3'], pre=0.3, post=0.6, **CIN, cam=ct(1.9, 2.4), props_front=[tear('tiger', TG, CS, a=ease(0, 1, 5, 6))],
+        actors=[g_w(look=TO_R), g_t(look=ease_look((-0.3, -1), (0, 0.7), 2.0, 3.2), eye=0.9, **SAD)])
+EP.shot('station_wall', lines=['w2'], pre=0.2, post=0.3, **CIN, music='wise', cam=cw(1.9, 2.3),
+        actors=[g_w(look=ease_look((0.7, 0), (-0.3, -0.6), 2.4, 3.4), eye=0.8, brows=-0.3, smile=ease(0.3, 0.8, 6, 8)), g_t(look=TO_L)])
+EP.shot('terrified', lines=['t4', 'w3', 't5'], pre=0.1, gap=0.4, post=0.3, **CIN, cam=g_two(1.85, 2.1),
+        actors=[g_w(look=TO_R, eye=0.85, smile=0.7, head_dx=ease(0, 14, 3, 5)), g_t(look=TO_L, brows=-0.6, smile=0.5, tilt=ease(0, -0.1, 5, 7))])
+EP.shot('together', lines=['w4'], pre=0.2, post=0.2, **CIN, cam=cw(1.9, 2.1), actors=[g_w(look=ease_look((0.8, 0), (0.5, 1.0), 2.8, 3.4), eye=0.85, smile=1), g_t(look=TO_L)])
 
-EP.shot('oneday', lines=['t1'], pre=0.4, post=0.5, **CIN, cam=move((420, 1420, 1.9), (400, 1400, 2.15)),
-        actors=[whisk(look=(-0.6, 0), eye=0.55), on_drum(look=(0.5, -1), smile=1, brows=0.2, tilt=-0.1)])
-
-EP.shot('sigh', lines=['n2'], pre=0.4, post=0.5, **CIN, music='sad', cam=move((440, 1400, 1.7), (460, 1440, 1.55)),
-        actors=[whisk(look=(-0.6, 0), eye=0.55),
-                Hopper('tiger', [(0, P_DRUM, 'sit'), (3.2, P_DRUM, 'curl', 0)], look=(0.5, -1), smile=0, brows=-0.3,
-                       eye=ease(1, 0.45, 3.2, 5), head_lift=0.15)])
-
-EP.shot('ready', lines=['t2'], pre=0.4, post=0.5, **CIN, cam=move((400, 1440, 2.0), (420, 1440, 2.3)),
-        actors=[Hopper('tiger', [(0, P_DRUM, 'curl')], eye=lambda tl, d: 0.6 + 0.4 * smooth((tl - 3.5) / 0.5) - 0.5 * smooth((tl - 7.5) / 1),
-                       head_lift=lambda tl, d: 0.35 + 0.45 * smooth((tl - 3.5) / 0.5) - 0.6 * smooth((tl - 7.5) / 1), look=(0.6, 0))])
-
-EP.shot('ant', lines=['n3'], pre=0.5, post=0.5, music='wise', **CIN, ant=lambda tl, d: 1,
-        cam=move((W_SPOT[0], 1640, 2.0), (W_SPOT[0] + 110, 1790, 3.4), 0.5, 7.0),
-        actors=[whisk(look=lambda tl, d: (0.3 + tl * 0.03, 1.0), eye=0.6, smile=0.4, head_dy=6)])
-
-EP.shot('where', lines=['w1', 't3'], pre=0.4, gap=0.5, post=0.4, **CIN, cam=move((520, 1440, 1.45), (500, 1420, 1.55)),
-        actors=[whisk(look=(-0.7, -0.3), eye=0.6, smile=0.3),
-                on_drum(look=lambda tl, d: (0.6 - 0.3 * smooth((tl - 2.4) / 0.4), -smooth((tl - 2.4) / 0.4)),
-                        paw_raise=lambda tl, d: 0.9 * smooth((tl - 2.5) / 0.4), brows=0.2)])
-
-EP.shot('firststep', lines=['w2', 't4'], pre=0.4, gap=1.3, post=0.7, **CIN,
-        cam=move((520, 1420, 1.55), (470, 1500, 2.0), 2.0, None),
-        crate_glow=lambda tl, d: smooth((tl - 3.4) / 1.2),
-        actors=[whisk(look=(-0.7, -0.2), eye=0.6, smile=0.4),
-                on_drum(look=lambda tl, d: (lerp(0.3, 0.9, smooth((tl - 3.3) / 0.6)), lerp(-1, 0.8, smooth((tl - 3.3) / 0.6))),
-                        brows=-0.2, tilt=lambda tl, d: 0.15 * smooth((tl - 3.3) / 0.6))])
-
-EP.shot('only', lines=['w3'], pre=0.4, post=0.6, **CIN, crate_glow=1,
-        cam=move((W_SPOT[0], 1670, 2.3), (W_SPOT[0], 1670, 2.65)),
-        actors=[whisk(look=(-0.7, -0.1), eye=0.55, smile=0.6)])
-
-HOP1 = Hopper('tiger', [(0, P_DRUM, 'sit'), (1.3, P_CRATE, 'sit', 0.7)], look=(0.8, 0.3), smile=0.6, brows=0.2)
-EP.shot('hop', lines=['t5', 'w4'], pre=1.7, gap=0.6, post=0.7, **CIN, music='playful', sfx=[(1.3, 'thud')],
-        crate_glow=ease(1, 0, 1.5, 3),
-        cam=move((560, 1500, 1.75), (600, 1330, 1.45), 4.0, None),
-        actors=[whisk(look=(-0.7, -0.4), eye=0.6, smile=0.6), HOP1])
-
+# ---- the ant and the crate
+EP.shot('ant', lines=['n3'], pre=0.3, post=0.4, music='calm', **CIN, ant=lambda tl, d: 1, cam=move((W_SPOT[0] + 40, 1720, 2.6), (W_SPOT[0] + 110, 1770, 3.6), 0.3, 6.0))
+EP.shot('her_feet', lines=['t6'], pre=0.2, post=0.4, **CIN, cam=ct(1.9, 2.2), actors=[g_w(look=(0.6, 0.9)), g_t(look=(-0.3, 1.0), eye=1, brows=-0.2, smile=0.3, tilt=0.1, head_dy=6)])
+EP.shot('only_crate', lines=['t7', 'w5'], pre=0.3, gap=0.4, post=0.5, **CIN, crate_glow=lambda tl, d: smooth((tl - 4.0) / 1.0), cam=move((750, 1680, 1.9), (690, 1660, 1.6), 2.5, 5.0),
+        actors=[g_w(look=ease_look((0.8, 0), (0.7, -0.1), 5, 6), eye=0.8, smile=0.9), g_t(look=ease_look((-0.2, -1), (-0.9, 0.1), 2.6, 3.6), eye=1, brows=-0.3, smile=ease(0, 0.9, 5, 7))])
+HOP1 = Hopper('tiger', [(0, (660, 1800), 'sit'), (0.9, P_CRATE, 'sit', 0.7)], look=ease_look((0, 0), (0.6, -0.8), 3.2, 4.0), smile=1.2)
+EP.shot('did_it', lines=['t8'], pre=1.2, post=0.3, **CIN, music='playful', sfx=[(1.0, 'tada')], cam=move((560, 1580, 1.7), (560, 1500, 1.6), 2.5, 5.0), actors=[HOP1])
 HOP2 = Hopper('tiger', [(0, P_CRATE, 'sit'), (0.27, P_SILL, 'stand', 0.75), (0.56, P_AWN, 'stand', 0.75),
                         (0.86, P_LEDGE, 'stand', 0.8)], frac=True)
-EP.shot('chain', lines=['n4'], pre=0.3, post=0.6, **CIN, sun=0.12, cam=follow(HOP2, 1.5, oy=230, win=0.9),
-        sfx=[(2.6, 'thud'), (5.6, 'tap')], actors=[whisk(look=(-0.5, -0.8), eye=0.6, smile=0.4), HOP2])
 
-EP.shot('cant', lines=['t6'], pre=0.5, post=0.4, **CIN, sun=0.2, music='tension',
-        cam=move((330, 620, 2.1), (340, 600, 2.35)),
-        actors=[Hopper('tiger', [(0, P_LEDGE, 'sit')], look=(0.5, -1), brows=-0.6, eye=0.9,
-                       head_dy=lambda tl, d: 4 * math.sin(tl * 7), tilt=0.1)])
-
-EP.shot('sofar', dur=3.0, **CIN, sun=0.2, cam=move((420, 400, 1.0), (760, -1300, 0.62), 0.2, 2.6),
-        actors=[Hopper('tiger', [(0, P_LEDGE, 'sit')], look=(0.5, -1), brows=-0.6)])
-
-EP.shot('paws', lines=['w5'], pre=0.4, post=0.6, **CIN, sun=0.2, music='wise',
-        cam=move((540, 960, 0.85), (600, 1060, 1.0), 4.0, None),
-        actors=[whisk(look=(-0.5, -1), eye=0.65, smile=0.4),
-                Hopper('tiger', [(0, P_LEDGE, 'sit')], look=lambda tl, d: (0.5, lerp(-1, 1, smooth((tl - 3.5) / 0.8))), brows=-0.3)])
-
+EP.shot('chain', lines=['n4'], pre=0.3, post=0.4, **CIN, sun=0.12, cam=follow(HOP2, 1.5, oy=230, win=0.9), actors=[HOP2])
+LED = lambda **k: Hopper('tiger', [(0, P_LEDGE, 'sit')], **k)
+EP.shot('looked_up', lines=['t9'], pre=0.3, post=0.5, **CIN, sun=0.2, music='tension', cam=cuts((0, (330, 610, 1.5), (330, 600, 1.6)), (1.4, (560, -700, 0.7), (760, -1300, 0.62)), (3.0, (330, 640, 2.0), (330, 635, 2.4)), by_hand=True),
+        actors=[LED(look=ease_look((0.5, -1), (0, 0.4), 3, 4), eye=1, brows=-1, smile=-1.5, head_dx=shaky(1.5))])
+EP.shot('proud', lines=['w6', 'w7'], pre=0.2, gap=0.7, post=0.5, **CIN, sun=0.2, cam=close('whisker', W_SPOT, 1.8, 2.2, CS),
+        actors=[whisk(look=(-0.5, -1), eye=0.95, brows=-0.5, smile=0.6)])
+EP.shot('okay', lines=['t10'], pre=0.3, post=0.5, **CIN, sun=0.2, music='calm', cam=close('tiger', P_LEDGE, 1.7, 2.1, CS),
+        actors=[LED(look=ease_look((0.2, 1), (0.9, -0.2), 4.6, 5.4), eye=0.95, brows=ease(-0.9, -0.2, 2, 4), smile=ease(-0.9, 0.5, 2, 5))])
 HOP3 = Hopper('tiger', [(0, P_LEDGE, 'sit'), (0.60, (PIPE_X, BRACKETS[0]), 'cling', 1.0),
                         (0.86, (PIPE_X, BRACKETS[1]), 'cling', 0.9)], frac=True,
               look=(0.6, 1), brows=lambda tl, d: -0.3 + 0.5 * smooth((tl - 4) / 1), eye=0.9,
               paw_raise=lambda tl, d: 0.8 * smooth((tl - 4.2) / 0.8))
-EP.shot('bracket', lines=['n5'], pre=0.4, post=0.7, **CIN, sun=0.25, music='calm',
-        cam=follow(HOP3, 2.0, oy=240, win=1.0, xr=(300, 520)), sfx=[(6.2, 'tap')], actors=[HOP3])
 
+EP.shot('bracket', lines=['n5'], pre=0.3, post=0.5, **CIN, sun=0.25, cam=follow(HOP3, 1.9, oy=240, win=1.0, xr=(300, 520)), actors=[HOP3])
 PX = PIPE_X
 HOP4 = Hopper('tiger', [(0, (PX, BRACKETS[1]), 'cling'), (0.07, (PX, BRACKETS[2]), 'cling', 0.5),
                         (0.14, (PX, BRACKETS[3]), 'cling', 0.5), (0.21, (PX, BRACKETS[4]), 'cling', 0.5),
@@ -950,45 +948,32 @@ HOP4 = Hopper('tiger', [(0, (PX, BRACKETS[1]), 'cling'), (0.07, (PX, BRACKETS[2]
                         (0.61, (815, BALC[2]), 'stand', 0.7), (0.70, (TOWER[0], -1290), 'cling', 0.7),
                         (0.78, (TOWER[0], -1480), 'cling', 0.6), (0.86, (935, TOWER[2]), 'stand', 0.5),
                         (0.97, (TANK[0], -1640), 'cling', 0.8)], frac=True)
-EP.shot('montage', lines=['n6'], pre=0.3, post=0.8, **CIN, sun=ease(0.3, 0.82), music='playful',
-        cam=follow(HOP4, 1.45, oy=250, win=0.8, xr=(400, 800)), sfx=[(0.5, 'footsteps'), (5.0, 'whoosh'), (7.0, 'footsteps')],
-        actors=[HOP4])
 
+EP.shot('montage', lines=['n6'], pre=0.3, post=0.8, **CIN, sun=ease(0.3, 0.82), music='playful', cam=follow(HOP4, 1.45, oy=250, win=0.8, xr=(400, 800)), sfx=[(0.4, 'slide_up')], actors=[HOP4])
 HOP5 = Hopper('tiger', [(0, (TANK[0], -1640), 'cling'), (1.2, (TANK[0], -1800), 'cling', 0.9),
                         (2.4, (980, TANK[3]), 'stand', 0.8), (3.6, P_TOP, 'sit', 0.5, 'run')],
               look=(-0.6, -0.1), smile=ease(0, 1, 3.8, 4.6), eye=1)
-EP.shot('nothing', lines=['n7'], pre=0.9, post=1.0, **CIN, sun=0.9, music='reveal',
-        cam=follow(HOP5, lambda tl, d: lerp(1.7, 1.3, smooth((tl - 2.5) / 3)), oy=230, win=1.0, xr=(700, 960)),
-        actors=[HOP5])
 
-EP.shot('vista', lines=['n8'], pre=1.2, post=1.4, set='vista', tod='sunset', fade=True, sfx=[(0.6, 'bell')],
-        cam=move((500, 1260, 1.3), (540, 960, 1.0), 0, 7),
-        actors=[Hopper('tiger', [(0, (360, 1560), 'sit')], scale=1.7, look=(0.9, -0.35), smile=1, eye=1, brows=0.3,
-                       tilt=-0.08)])
+EP.shot('nothing', lines=['n7'], pre=0.9, post=0.9, **CIN, sun=0.9, music='reveal',
+        cam=follow(HOP5, lambda tl, d: lerp(1.7, 1.3, smooth((tl - 2.5) / 3)), oy=230, win=1.0, xr=(700, 960)), actors=[HOP5])
+T_V = lambda **k: Hopper('tiger', [(0, (380, 1560), 'sit')], scale=1.7, **k)
+VIS = dict(set='vista', tod='sunset')
+EP.shot('vista', lines=['t11'], pre=1.4, post=1.2, **VIS, fade=True, sfx=[(0.6, 'bell')], cam=move((480, 1240, 1.3), (540, 960, 1.0), 0, 6),
+        actors=[T_V(look=(0.9, -0.35), smile=1, eye=1.1, brows=-0.3, tilt=-0.08)])
+EP.shot('tiger_asks', lines=['t12'], pre=0.3, post=1.8, **VIS, cam=move((440, 1330, 1.15), (440, 1320, 1.4)),
+        actors=[T_V(look=EYES, eye=1, brows=-0.4, smile=ease(0.2, 1.1, 4, 7), tilt=ease(0, 0.12, 1, 2.4))])
 
-EP.shot('home', lines=['t7'], pre=0.3, post=0.4, fade=True, card='Nearly dark', tod='dusk', glow=1, music='playful',
-        **NOPUD, sfx=[(0.1, 'footsteps')], cam=move((520, 1620, 1.4), (450, 1640, 1.7)),
-        actors=[Actor('whisker', 'curl', at=S['CARD'], eye=0.3, eye_open_r=0.6),
-                Actor('tiger', 'run', at=(980, 1700), to=(640, 1775), move=(0, 1.5), smile=1, look=(-0.8, 0),
-                      tilt=lambda tl, d: 0.1 * math.sin(tl * 4))])
-
-EP.shot('guest', lines=['w6'], pre=0.5, post=0.7, tod='dusk', glow=1, music='finale', **NOPUD,
-        cam=move(frame_on(S['CARD'], 'whisker', 'curl', 2.5), frame_on(S['CARD'], 'whisker', 'curl', 3.0)),
-        actors=[Actor('whisker', 'curl', at=S['CARD'], eye=0.0, eye_open_r=0.75, smile=0.8, head_lift=0.25)])
-
-M_AT = (560, 1800)
-EP.shot('mithu', lines=['n9', 'm1'], pre=0.6, gap=0.5, post=0.4, **CIN, fade=True, card='The next morning', music='calm',
-        cam=move((430, 1440, 1.6), (440, 1470, 1.8)),
-        actors=[Hopper('mithu', [(0, M_AT, 'sit')], look=(-0.7, -1), eye=1, brows=0.3, tilt=0.12),
-                on_drum(look=(0.7, 0.9), smile=0.6, eye=0.8)])
-
-EP.shot('start', lines=['t8'], pre=0.6, post=1.0, **CIN, crate_glow=lambda tl, d: smooth((tl - 0.4) / 1.0),
-        cam=move((440, 1470, 1.8), (470, 1520, 2.15)),
-        actors=[Hopper('mithu', [(0, M_AT, 'sit')], look=lambda tl, d: (-0.7 * (1 - smooth((tl - 1.6) / 0.5)) - 0.5 * smooth((tl - 1.6) / 0.5),
-                                                               lerp(-1, -0.2, smooth((tl - 1.6) / 0.5))), eye=1, brows=0.3),
-                on_drum(look=(0.9, 0.6), smile=0.9, eye=0.8, paw_raise=lambda tl, d: 0.9 * smooth((tl - 0.3) / 0.5))])
-
-HOPM = Hopper('mithu', [(0, M_AT, 'sit'), (2.6, (P_CRATE[0], P_CRATE[1]), 'sit', 0.8)], look=(0.3, -1), smile=1, brows=0.3)
-EP.shot('end', dur=13.0, **CIN, crate_glow=1, sfx=[(2.6, 'thud')],
-        cam=move((480, 1420, 1.45), (500, 1290, 1.2), 0, 11),
-        actors=[HOPM, on_drum(look=(0.8, -0.2), smile=1, eye=0.75)])
+# ---- home
+WD, TD = (330, 1790), (650, 1782)
+EP.shot('home', lines=['t13', 'w8'], pre=0.9, gap=0.3, post=0.7, fade=True, card='Nearly dark', tod='dusk', glow=1, music='home', **HOME6, cam=move((520, 1620, 1.6), (490, 1630, 1.9)),
+        actors=[Actor('whisker', 'sit', at=WD, look=TO_R, eye=0.8, smile=1.2, tilt=0.08),
+                Actor('tiger', 'run', at=(1080, 1720), to=TD, move=(0, 1.3), then='sit', smile=1.3, look=(-0.8, 0), tilt=giggle(0.08, 5))])
+M_AT = (600, 1800)
+EP.shot('mithu', lines=['mi1'], pre=0.9, post=0.3, **CIN, fade=True, card='The next morning', music='morning', cam=close('mithu', M_AT, 1.5, 1.8, CS),
+        actors=[Hopper('mithu', [(0, M_AT, 'sit')], look=(-0.5, -1), eye=1.1, brows=-0.4, smile=0.5, tilt=0.12), Hopper('tiger', [(0, (900, 1800), 'sit')], look=TO_L, smile=0.8)])
+EP.shot('that_crate', lines=['t14'], pre=0.3, post=4.2, **CIN, crate_glow=lambda tl, d: smooth((tl - 3.6) / 1.0), cam=move((750, 1690, 1.8), (680, 1640, 1.45), 3.0, 7.0),
+        actors=[Hopper('mithu', [(0, M_AT, 'sit'), (8.0, P_CRATE, 'sit', 0.7)], look=ease_look((0.7, -0.2), (-0.7, -0.2), 3.6, 4.4), smile=ease(0, 1.2, 5, 6)),
+                Hopper('tiger', [(0, (900, 1800), 'sit')], look=ease_look((-0.7, 0.2), (-0.9, 0), 3, 4), eye=0.9, smile=1)])
+story_end(EP, 't14')
+EP.shot('end', lines=['w9'], pre=0.8, post=3.5, **CIN, crate_glow=1, music='wise', cam=move((640, 1500, 1.35), (640, 1420, 1.2)),
+        actors=[Hopper('mithu', [(0, P_CRATE, 'sit')], look=(0.4, 0), smile=1), Hopper('whisker', [(0, (740, 1800), 'sit')], look=EYES, eye=0.8, smile=0.9)])

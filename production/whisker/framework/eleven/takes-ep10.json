@@ -1,0 +1,205 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[warmly] Are you good at waiting? [amused] Tiger is not good at waiting. Not one little bit.",
+    "file": "eleven/mp3/narrator_756d445c3037cb7e.mp3"
+   },
+   {
+    "id": "co4",
+    "text": "[gasps] Oh no. Tiger, don't! [whispers] But it was too late.",
+    "file": "eleven/mp3/narrator_38760d4cc64d8199.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[warmly] Behind the tea stall, in an old cracked pot, somebody had dropped a mango seed. And one morning, up came a tiny green shoot, curled like a question mark.",
+    "file": "eleven/mp3/narrator_49e03099a01661ba.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[warmly] Every morning, Tiger ran to look. Two little leaves opened. [softly] And then... nothing. Nothing on Monday. Nothing on Tuesday. Nothing at all.",
+    "file": "eleven/mp3/narrator_4c9bde7eec9e8383.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[softly] But Tiger couldn't bear it. So while Whisker was asleep, he dug around the roots, and he pulled. Just a little. To help.",
+    "file": "eleven/mp3/narrator_ca8aeacf615a0a57.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[sad] By the afternoon, the two little leaves were hanging down.",
+    "file": "eleven/mp3/narrator_b063185f37d70a7a.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[softly] It was so hard. He wanted to dig. He wanted to check. So he sat on his paws.",
+    "file": "eleven/mp3/narrator_31a5a8bb5cb2efa5.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[whispers] On the fourth day, the leaves lifted up their heads. [in awe] And on the tenth day, there was a new one. Red, and soft as a kitten's ear.",
+    "file": "eleven/mp3/narrator_6fd61c48d62a0338.mp3"
+   },
+   {
+    "id": "n7",
+    "text": "[warmly] The rains came, and the rains went. Winter came, and winter went. Tiger grew a little bit bigger. And so did the tree.",
+    "file": "eleven/mp3/narrator_825dcbe7737054b3.mp3"
+   }
+  ],
+  "prompt": "[warmly] Are you good at waiting? [amused] Tiger is not good at waiting. Not one little bit.\n\n[gasps] Oh no. Tiger, don't! [whispers] But it was too late.\n\n[warmly] Behind the tea stall, in an old cracked pot, somebody had dropped a mango seed. And one morning, up came a tiny green shoot, curled like a question mark.\n\n[warmly] Every morning, Tiger ran to look. Two little leaves opened. [softly] And then... nothing. Nothing on Monday. Nothing on Tuesday. Nothing at all.\n\n[softly] But Tiger couldn't bear it. So while Whisker was asleep, he dug around the roots, and he pulled. Just a little. To help.\n\n[sad] By the afternoon, the two little leaves were hanging down.\n\n[softly] It was so hard. He wanted to dig. He wanted to check. So he sat on his paws.\n\n[whispers] On the fourth day, the leaves lifted up their heads. [in awe] And on the tenth day, there was a new one. Red, and soft as a kitten's ear.\n\n[warmly] The rains came, and the rains went. Winter came, and winter went. Tiger grew a little bit bigger. And so did the tree."
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "co2",
+    "text": "[impatient] Grow! Come on! Grow, grow, grow!",
+    "file": "eleven/mp3/tiger_b72795b18fbff5a0.mp3"
+   },
+   {
+    "id": "co3",
+    "text": "[whispers] Maybe if I just pull it a little...",
+    "file": "eleven/mp3/tiger_b55051eb8a592cca.mp3"
+   },
+   {
+    "id": "t1",
+    "text": "[excited] Whisker! There's somebody in the pot!",
+    "file": "eleven/mp3/tiger_1b953f56471eda6e.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[excited] A TREE? With mangoes? Is it ready tomorrow?",
+    "file": "eleven/mp3/tiger_0c2df26a02dd01de.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[worried] It's stopped. Maybe it doesn't like me.",
+    "file": "eleven/mp3/tiger_a099cc58883ef3cf.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[crying] Whisker! I broke it! I only wanted to help! [voice breaking] I've killed it.",
+    "file": "eleven/mp3/tiger_9dbd5fff38df406b.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[sad] Are you cross with me?",
+    "file": "eleven/mp3/tiger_3e0965316b25b2f0.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[softly] Why didn't you?",
+    "file": "eleven/mp3/tiger_5640c8abd200e82e.mp3"
+   },
+   {
+    "id": "t7",
+    "text": "[thoughtful] So... I put the soil back. And I give it some water. [softly] And then I sit still?",
+    "file": "eleven/mp3/tiger_d22b31684672f062.mp3"
+   },
+   {
+    "id": "t8",
+    "text": "[whispers] My paws are so wiggly. [curious] What's the longest you've ever waited for something?",
+    "file": "eleven/mp3/tiger_b92b33a8f936ad41.mp3"
+   },
+   {
+    "id": "t9",
+    "text": "[whispers] Hello. [voice breaking] You stayed.",
+    "file": "eleven/mp3/tiger_8e24322ec01113aa.mp3"
+   },
+   {
+    "id": "t10",
+    "text": "[gently] Come with me. I want to show you my friend.",
+    "file": "eleven/mp3/tiger_cb68bd3db6b301fe.mp3"
+   },
+   {
+    "id": "t11",
+    "text": "[softly] I was in such a hurry, I nearly lost it. [warmly] And it was growing the whole time. Down where I couldn't see.",
+    "file": "eleven/mp3/tiger_9138368826716d41.mp3"
+   },
+   {
+    "id": "t12",
+    "text": "[warmly] I think you are. [chuckles] I'll sit with you while you do it.",
+    "file": "eleven/mp3/tiger_0b90f0176d1c49b7.mp3"
+   }
+  ],
+  "prompt": "[impatient] Grow! Come on! Grow, grow, grow!\n\n[whispers] Maybe if I just pull it a little...\n\n[excited] Whisker! There's somebody in the pot!\n\n[excited] A TREE? With mangoes? Is it ready tomorrow?\n\n[worried] It's stopped. Maybe it doesn't like me.\n\n[crying] Whisker! I broke it! I only wanted to help! [voice breaking] I've killed it.\n\n[sad] Are you cross with me?\n\n[softly] Why didn't you?\n\n[thoughtful] So... I put the soil back. And I give it some water. [softly] And then I sit still?\n\n[whispers] My paws are so wiggly. [curious] What's the longest you've ever waited for something?\n\n[whispers] Hello. [voice breaking] You stayed.\n\n[gently] Come with me. I want to show you my friend.\n\n[softly] I was in such a hurry, I nearly lost it. [warmly] And it was growing the whole time. Down where I couldn't see.\n\n[warmly] I think you are. [chuckles] I'll sit with you while you do it."
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[chuckles] Hello, somebody. [in awe] Tiger, that's a mango tree.",
+    "file": "eleven/mp3/whisker_6463cd2c6997b43d.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[amused] Not quite tomorrow.",
+    "file": "eleven/mp3/whisker_90f1f7eb8cf5ca37.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[softly] Or maybe it's busy, down where we can't see.",
+    "file": "eleven/mp3/whisker_d28ef63384b1d428.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[gently] Oh, come here. Come here. You're shaking.",
+    "file": "eleven/mp3/whisker_ce2466f3f3f7718d.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[softly] No. I'm sad for the little tree. And I'm sad for you. [warmly] I'm not cross.",
+    "file": "eleven/mp3/whisker_65b0c0086aed7308.mp3"
+   },
+   {
+    "id": "w6",
+    "text": "[softly] When you were small, you couldn't jump onto the drum. Do you remember? Every day, you fell off. And every day, I wanted to pick you up and put you there.",
+    "file": "eleven/mp3/whisker_7e40b3df05fb6869.mp3"
+   },
+   {
+    "id": "w7",
+    "text": "[warmly] Because you were growing. [chuckles] It nearly killed me, sitting still.",
+    "file": "eleven/mp3/whisker_46bcc963e4bdb501.mp3"
+   },
+   {
+    "id": "w8",
+    "text": "[warmly] We sit still. I'll keep you company.",
+    "file": "eleven/mp3/whisker_71d218a815934514.mp3"
+   },
+   {
+    "id": "w9",
+    "text": "[warmly] You're growing too, little one. Right now. Even when you can't see it. [softly] And we're in no hurry at all.",
+    "file": "eleven/mp3/whisker_e5364557502fcb63.mp3"
+   }
+  ],
+  "prompt": "[chuckles] Hello, somebody. [in awe] Tiger, that's a mango tree.\n\n[amused] Not quite tomorrow.\n\n[softly] Or maybe it's busy, down where we can't see.\n\n[gently] Oh, come here. Come here. You're shaking.\n\n[softly] No. I'm sad for the little tree. And I'm sad for you. [warmly] I'm not cross.\n\n[softly] When you were small, you couldn't jump onto the drum. Do you remember? Every day, you fell off. And every day, I wanted to pick you up and put you there.\n\n[warmly] Because you were growing. [chuckles] It nearly killed me, sitting still.\n\n[warmly] We sit still. I'll keep you company.\n\n[warmly] You're growing too, little one. Right now. Even when you can't see it. [softly] And we're in no hurry at all."
+ },
+ {
+  "role": "kitten",
+  "voice_id": "XvLoeRMiL61xTijlXYxl",
+  "lines": [
+   {
+    "id": "mi1",
+    "text": "[frustrated] I can't jump on the wall! I've tried all WEEK! [sad] I'm never going to get big.",
+    "file": "eleven/mp3/kitten_28d76721e59394f1.mp3"
+   },
+   {
+    "id": "mi2",
+    "text": "[in awe] Am I growing, down where I can't see?",
+    "file": "eleven/mp3/kitten_6a62a6500139693a.mp3"
+   },
+   {
+    "id": "mi3",
+    "text": "[excited] Tiger! I DID it!",
+    "file": "eleven/mp3/kitten_5dec2917ffed6e5a.mp3"
+   }
+  ],
+  "prompt": "[frustrated] I can't jump on the wall! I've tried all WEEK! [sad] I'm never going to get big.\n\n[in awe] Am I growing, down where I can't see?\n\n[excited] Tiger! I DID it!"
+ }
+]

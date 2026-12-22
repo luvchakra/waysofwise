@@ -1,25 +1,57 @@
-"""Episode 8: To Love Deeply Is to Be Brave (love). Tiger raises Chhotu the sparrow chick, then lets him fly.
-
-Everything special to this episode (sparrow, nest, neem tree, big paw, bird sounds) lives in this file,
-so the shared framework stays untouched.
+"""Episode 8: To Love Deeply Is to Be Brave (love). Tiger raises Chhotu the sparrow chick, then lets him fly. Remade
+2026-12-22 like ep01/ep02: Whisker tells Tiger how he shook every time Tiger went out alone. Voices: ElevenLabs.
+Everything special to this episode (sparrow, nest, neem tree, big paw) lives in this file, so the shared framework stays untouched.
 """
 import random
 from whisker.engine import *
+from whisker.remake import *
 import whisker.engine as _E
-from whisker import voices as _V, score as _S
 
+cry = tear                       # this episode has its own drawing called tear below
 S = SPOTS
 EP = Episode(
     id='ep08', title='To Love Deeply Is to Be Brave',
     nugget='Love that grips becomes a cage. Love that opens becomes a home.',
-    nugget_sub='To love deeply takes courage: enough to protect what you love, and enough to let it fly.',
-    source='Tao Te Ching, chapter 67', tod='morning', rain=False, seed=8)
+    nugget_sub='When you miss somebody, it is only because you love them.',
+    source='Tao Te Ching, chapter 67', tod='morning', rain=False, seed=8, rules=True, tts='eleven')
 
-# ---- say "Chhotu" properly while captions keep the real spelling
-if not getattr(_V, '_ep08', False):
-    _synth = _V.synth
-    _V.synth = lambda text, vkey, *a, **k: _synth(text.replace('Chhotu', 'Choh-too'), vkey, *a, **k)
-    _V._ep08 = True
+EP.lines([
+    ('co1', 'narrator', '[warmly] Have you ever loved somebody so much, that you never, ever wanted them to go? [softly] Tiger loved somebody very, very small.'),
+    ('co2', 'tiger', "[panicked] Whisker, help me! He's going to fly away!"),
+    ('co3', 'tiger', '[desperate] I could put him in the crate. [softly] Just until he stops wanting to.'),
+    ('co4', 'narrator', '[whispers] Would you shut the lid? [softly] Let me tell you what Tiger did.'),
+    ('n1', 'narrator', '[warmly] After a big storm, Tiger found a nest on the ground. And in the nest sat one tiny baby sparrow, shivering.'),
+    ('n2', 'narrator', "[amused] Cheep! he said, as loud as he could, to a great big cat. [softly] And Tiger's heart went all soft."),
+    ('t1', 'tiger', "[softly] Hello, little one. Did you lose your mummy? [warmly] I'll look after you. I'm going to call you Chhotu."),
+    ('w1', 'whisker', "[warmly] You're being so gentle with him."),
+    ('t2', 'tiger', "[whispers] He's so small, Whisker. I'm scared I'll drop him."),
+    ('w2', 'whisker', '[chuckles] I felt just like that, when you came.'),
+    ('n3', 'narrator', '[softly] Tiger fed him crumbs of roti. And every night he curled around him, to keep him warm.'),
+    ('n4', 'narrator', "[worried] When hungry Kaalu came sniffing, little Tiger stood up as tall as he could. [confidently] And he didn't move."),
+    ('t3', 'tiger', "[fiercely] You leave him alone! He's my family!"),
+    ('n5', 'narrator', '[warmly] Chhotu grew feathers. He hopped. He fluttered. And one morning he flew right up to the top of the blue drum. In the neem tree, the other sparrows were singing.'),
+    ('t4', 'tiger', '[worried] Why is he looking at them like that? [voice breaking] Whisker, he wants to go.'),
+    ('w3', 'whisker', '[softly] Oh, Tiger. Come here.'),
+    ('t5', 'tiger', "[crying] I gave him my crumbs. I kept him warm. [sad] Doesn't he love me?"),
+    ('w4', 'whisker', "[gently] I think he loves you very much. [softly] Can I tell you something I've never told you?"),
+    ('w5', 'whisker', '[softly] The first time you climbed on the roof all by yourself, I wanted to shout, come down! I wanted to keep you on this cardboard for ever.'),
+    ('t6', 'tiger', '[surprised] You did? But you said, have fun!'),
+    ('w6', 'whisker', '[chuckles] I said, have fun. [softly] And then I sat here, and I shook, until you came home.'),
+    ('t7', 'tiger', '[softly] I always come home.'),
+    ('w7', 'whisker', "[warmly] I know. [voice breaking] Every time, it's the best part of my day."),
+    ('n6', 'narrator', '[softly] Tiger looked at his paw. It was squeezed up tight. [whispers] And very slowly, he opened it.'),
+    ('t8', 'tiger', "[thoughtful] If I put him in the crate, he'd be safe. [sad] But he wouldn't be Chhotu any more."),
+    ('n7', 'narrator', '[softly] So Tiger climbed up beside his little friend. And he did the bravest thing he had ever done.'),
+    ('t9', 'tiger', "[voice breaking] Go on, Chhotu. It's all right. [softly] I'll be here."),
+    ('n8', 'narrator', '[in awe] And Chhotu wobbled... and caught the wind... and he was gone, into the green leaves.'),
+    ('t10', 'tiger', "[softly] Have you ever had to say goodbye to someone? [sad] It's really hard, isn't it?"),
+    ('w8', 'whisker', "[gently] It is. I'm staying right here with you."),
+    ('n9', 'narrator', '[softly] That evening, Tiger lay on the drum, feeling very empty. [whispers] And then, something small and brown landed right next to his nose.'),
+    ('t11', 'tiger', '[gasps] Chhotu! [joyfully] You came home!'),
+    ('n10', 'narrator', '[warmly] And he came back the next evening. And the one after that.'),
+    ('t12', 'tiger', "[happy] Whisker! It's the best part of my day, too!"),
+    ('w9', 'whisker', "[warmly] When you miss somebody, little one, it's only because you love them. [softly] Shall we miss them together?"),
+])
 
 # ---- the blue drum is drawn by this episode (so cats can sit ON it), not by the shared foreground
 _E.foreground = lambda ctx, t: None
@@ -362,79 +394,6 @@ def tear(ctx, x, y, s=1.0, t=0.0, a=1.0):
 PROPS.update(bird=bird, nest=nest, neem=neem, crumbs=crumbs, bottlecap=bottlecap, bigpaw=bigpaw, neemleaf=neemleaf,
              tear=tear)
 
-
-# ---------------------------------------------------------------- episode sounds
-if not getattr(_S.Mix, '_ep08', False):
-    _sfx = _S.Mix.sfx_at
-
-    def _cheep(m, t, f=3600, g=0.07, dur=0.13):
-        n = int(dur * _S.SR)
-        tm = np.arange(n) / _S.SR
-        fr = f * (1 + 0.32 * np.sin(np.pi * tm / dur)) * (1 - 0.12 * tm / dur)
-        ph = 2 * np.pi * np.cumsum(fr) / _S.SR
-        m.add(m.sfx, t, (np.sin(ph) + 0.25 * np.sin(2 * ph)) * np.sin(np.pi * tm / dur) ** 1.5, g)
-
-    def sfx_at(self, t, name):
-        r = self.rng
-        if name == 'cheep':
-            _cheep(self, t)
-            _cheep(self, t + 0.17, 3900, 0.05, 0.1)
-        elif name == 'cheep1':
-            _cheep(self, t, 3500, 0.075, 0.16)
-        elif name == 'birds':      # sparrows calling in the tree
-            tt = t
-            while tt < t + 5.5:
-                f = r.uniform(3000, 4600)
-                for k in range(int(r.integers(1, 4))):
-                    _cheep(self, tt + k * 0.14, f * r.uniform(0.95, 1.05), r.uniform(0.012, 0.03), 0.09)
-                tt += r.uniform(0.25, 0.8)
-        elif name == 'flutter':
-            n = int(1.3 * _S.SR)
-            tm = np.arange(n) / _S.SR
-            s = _S.lp(r.standard_normal(n), 2600) * (0.5 + 0.5 * np.sin(2 * np.pi * 13 * tm)) ** 3 * np.sin(np.pi * tm / 1.3)
-            self.add(self.sfx, t, s, 0.16)
-        elif name == 'hiss':
-            n = int(1.0 * _S.SR)
-            tm = np.arange(n) / _S.SR
-            w = r.standard_normal(n)
-            s = (w - _S.lp(w, 2500)) * np.minimum(tm / 0.05, 1) * np.exp(-tm * 2.2)
-            self.add(self.sfx, t, _S.lp(s, 9000), 0.11)
-        else:
-            _sfx(self, t, name)
-
-    _S.Mix.sfx_at = sfx_at
-    _S.Mix._ep08 = True
-
-
-# ---------------------------------------------------------------- script
-EP.lines([
-    ('n1', 'narrator', 'After the storm, Tiger found a fallen nest behind the dustbins.'),
-    ('n2', 'narrator', 'In it sat one tiny sparrow chick, too young to fly.'),
-    ('n3', 'narrator', 'Every cat in the alley knew what a sparrow chick was for. Tiger knew it too.'),
-    ('n4', 'narrator', 'It cheeped, as if to scare away a whole cat. Tiger sat down.'),
-    ('t1', 'tiger', "I'm going to keep him. His name is Chhotu. He's mine now."),
-    ('w1', 'whisker', 'Is he?'),
-    ('n5', 'narrator', 'Tiger fed Chhotu crumbs of roti.'),
-    ('n5b', 'narrator', 'And curled around him all night, to keep him warm.'),
-    ('n6', 'narrator', 'Then Kaalu came sniffing, with a hungry look.'),
-    ('n6b', 'narrator', "Tiger, half his size, hissed so fiercely that Kaalu stepped back."),
-    ('w2', 'whisker', 'Love does that. It makes small cats very large.'),
-    ('n7', 'narrator', 'Chhotu grew feathers. He began to hop, and then to flutter.'),
-    ('n7b', 'narrator', 'One morning, he flew up to the edge of the blue drum. In the neem tree, other sparrows were calling.'),
-    ('t3', 'tiger', "He's going to leave. Whisker, help me!"),
-    ('t3b', 'tiger', "I could put him in the crate. I'd keep him safe forever."),
-    ('w3b', 'whisker', 'Hold out your paw. Now make it a fist. Hold on tight.'),
-    ('w4', 'whisker', 'Can anything land on it?'),
-    ('n8', 'narrator', 'Tiger looked at the clenched paw. Then slowly opened it.'),
-    ('w5b', 'whisker', 'Love is not a crate, little one. A crate keeps a bird. An open paw is where a bird chooses to come back to.'),
-    ('n9', 'narrator', 'Tiger climbed up beside the sparrow, and did the bravest thing of all.'),
-    ('t4', 'tiger', "Go on. It's okay. Go."),
-    ('n10', 'narrator', 'Chhotu lifted, wobbled, caught the wind, and was gone into the green of the neem tree.'),
-    ('n11', 'narrator', "That evening, as Tiger lay on the drum feeling hollow, something small and brown landed beside Tiger's nose."),
-    ('n12', 'narrator', 'It came back the next evening too. And the one after that.'),
-    ('w6', 'whisker', 'Love that grips becomes a cage. Love that opens becomes a home.'),
-])
-
 # ---------------------------------------------------------------- staging
 NOPUD = dict(puddle_on=False)
 TREE = (0, 1010)
@@ -479,116 +438,60 @@ SP1 = ('bird', 250, 962, 0.5, dict(grown=1, hop=0.4, face=-1))
 SP2 = ('bird', 368, 1030, 0.5, dict(grown=1, hop=0.25))
 SP3 = ('bird', 150, 968, 0.46, dict(grown=1, face=1))
 
-# 1 ---- title: the morning after the storm
-EP.shot('title', dur=6.2, cam=move((520, 760, 1.05), (470, 1180, 1.25)), music='intro', **NOPUD, rays=0.3, wet=1.0,
-        props_back=[NEEM, NESTP, chick(NEST[0] + 4, NEST[1] - 12, 0.5, shiver=1)], props_front=[DRUM],
-        actors=[W_CURL()])
-# 2 ---- Tiger finds the nest
-EP.shot('found', lines=['n1'], pre=0.5, post=0.6, music='calm', **NOPUD, wet=1.0, sfx=[(0.6, 'drips')],
-        cam=move((440, 1330, 1.5), (430, 1400, 2.3)),
-        props_back=[NEEM, NESTP, chick(NEST[0] + 4, NEST[1] - 12, 0.5, shiver=1)], props_front=[DRUM],
-        actors=[Actor('tiger', 'walk', at=(900, 1560), to=(560, 1500), move=(1.0, 5.5), then='sit', look=(-0.7, 0.5),
-                      brows=0.3, face=-1)])
-# 3 ---- the chick
-EP.shot('chick', lines=['n2'], pre=0.4, gap=0.5, post=0.4, **NOPUD, wet=1.0,
-        cam=move((NEST[0] + 10, NEST[1] - 40, 4.2), (NEST[0] + 10, NEST[1] - 45, 5.2)),
-        props_back=[NESTP, chick(NEST[0] + 4, NEST[1] - 12, 0.5, shiver=1, look_up=0.5)], props_front=[DRUM])
-# 4 ---- what a sparrow chick is for
-EP.shot('knows', lines=['n3'], pre=0.4, post=0.3, music='tension', **NOPUD, wet=1.0,
-        cam=move((480, 1420, 3.0), (485, 1410, 3.4)),
-        props_back=[NESTP, chick(NEST[0] + 4, NEST[1] - 12, 0.5, shiver=1, look_up=0.6)], props_front=[DRUM],
-        actors=[Actor('tiger', 'sit', at=(560, 1500), look=(-0.8, 0.6), eye=0.6, mood='alert', brows=0.9, head_dx=-10,
-                      head_dy=10, tilt=-0.1)])
-EP.shot('cheep', dur=1.9, music='none', **NOPUD, wet=1.0, sfx=[(0.5, 'cheep'), (1.2, 'cheep')],
-        cam=move((NEST[0] + 10, NEST[1] - 45, 5.2), (NEST[0] + 10, NEST[1] - 45, 5.6)),
-        props_back=[NESTP, chick(NEST[0] + 4, NEST[1] - 12, 0.5, shiver=0.6, look_up=1, beak=cheeps(0.5, 0.67, 1.2, 1.37))],
-        props_front=[DRUM])
-EP.shot('sits', lines=['n4'], pre=0.3, post=0.5, music='playful', **NOPUD, wet=1.0,
-        cam=move((485, 1410, 3.2), (480, 1415, 2.8)),
-        props_back=[NESTP, chick(NEST[0] + 4, NEST[1] - 12, 0.5, shiver=0.4, look_up=0.8)], props_front=[DRUM],
-        actors=[Actor('tiger', 'sit', at=(560, 1500), look=(-0.8, 0.6), eye=ease(1.15, 1.0), brows=ease(0.6, -0.2, 0.5, 3),
-                      smile=ease(0, 1, 3.5, 5.5), tilt=ease(-0.1, 0.18, 1, 4), head_dx=-6)])
-# 5 ---- "He's mine now"
-CARRY_X = lambda tl, d: lerp(980, T_AT[0], min(max(tl / 2.2, 0), 1))
-EP.shot('mine', lines=['t1'], pre=1.9, post=0.5, **NOPUD, sfx=[(0.1, 'footsteps')],
-        cam=move((560, 1640, 1.6), (500, 1650, 1.95)),
-        props_back=[NEEM],
-        props_front=[chick(lambda tl, d: CARRY_X(tl, d) - 70 if tl < 2.2 else lerp(T_AT[0] - 70, HOME[0], smooth((tl - 2.2) / 0.5)),
-                           lambda tl, d: 1785 - 64 + math.sin(tl * 14) * 3 if tl < 2.2 else lerp(1721, HOME[1], smooth((tl - 2.2) / 0.5)),
-                           0.55, shiver=0.3, face=-1), DRUM],
-        actors=[W_CARD(look=(0.7, 0.1), eye=0.6, smile=0.3),
-                Actor('tiger', 'walk', at=(980, T_AT[1]), to=T_AT, move=(0, 2.2), then='sit', look=(-0.7, 0.1), smile=0.9,
-                      brows=-0.2, face=-1)])
-EP.shot('is_he', lines=['w1'], pre=0.9, post=0.8, music='wise', **NOPUD,
-        cam=move(frame_on(W_AT, 'whisker', zoom=2.4), frame_on(W_AT, 'whisker', zoom=2.75)),
-        props_front=[chick(HOME[0], HOME[1], 0.72, shiver=0.2, face=-1, look_up=0.6), DRUM],
-        actors=[W_CARD(look=(0.7, 0.5), eye=0.55, smile=0.35, tilt=0.06),
-                Actor('tiger', 'sit', at=T_AT, look=(-0.8, 0.2), smile=0.8)])
-# 6 ---- caring
-EP.shot('feeds', lines=['n5'], pre=0.4, post=0.6, music='playful', **NOPUD,
-        cam=move((560, 1730, 2.7), (550, 1740, 3.1)),
-        props_back=[('crumbs', 545, 1822, 1.0, dict(eaten=ease(0, 0.8))), ('bottlecap', 468, 1826, 1.0)],
-        props_front=[chick(HOME[0], HOME[1], 0.72, face=1, hop=0.5, beak=lambda tl, d: abs(math.sin(tl * 5)) * 0.8,
-                           tilt=lambda tl, d: 0.25 + 0.2 * math.sin(tl * 5)), DRUM],
-        actors=[Actor('tiger', 'sit', at=T_AT, look=(-0.8, 0.7), smile=1, tilt=-0.12, head_dx=-8, head_dy=6)])
-EP.shot('night', lines=['n5b'], pre=0.7, post=0.7, music='calm', tod='night', fade=True, **NOPUD,
-        cam=move((600, 1700, 2.2), (585, 1715, 2.7)),
-        props_front=[chick(548, 1794, 0.62, face=-1), DRUM],
-        actors=[W_CURL(), Actor('tiger', 'curl', at=(620, 1800), eye=ease(0.5, 0.0, 1.5, 4.5), smile=0.8, head_lift=0.05)])
-# 7 ---- Kaalu
-K_IN, K_NEAR, K_BACK = (1260, 1800), (905, 1800), (1020, 1800)
-GUARD = (610, 1800)
-EP.shot('kaalu', lines=['n6'], pre=0.5, post=0.4, music='tension', fade=True, **NOPUD,
-        cam=move((640, 1640, 1.55), (680, 1660, 1.8)), sfx=[(0.8, 'footsteps')],
-        props_front=[chick(HOME[0] - 30, HOME[1], 0.72, shiver=lambda tl, d: 1.0 if tl > 2.5 else 0, face=1), DRUM],
-        actors=[W_CURL(eye=0.3, eye_open_r=0.5),
-                Actor('tiger', 'sit', at=GUARD, look=lambda tl, d: (lerp(-0.5, 0.9, smooth((tl - 1.5) / 1.0)), 0), brows=ease(0, 0.9, 1.5, 3), mood='alert'),
-                Actor('kaalu', 'walk', at=K_IN, to=K_NEAR, move=(0.8, 4.6), then=None, head_down=0.35, swagger=0.6)])
-EP.shot('hiss', lines=['n6b'], pre=0.9, post=0.4, **NOPUD, sfx=[(3.4, 'hiss'), (3.9, 'thud')],
-        cam=FnCam(lambda tl, d: (lerp(660, 700, smooth((tl - 3.3) / 0.5)), 1688, lerp(2.1, 1.9, smooth((tl - 3.3) / 0.5))), shake=0.0),
-        props_front=[chick(HOME[0] - 30, HOME[1], 0.72, shiver=1, face=1), DRUM],
-        actors=[Actor('tiger', 'sit', at=GUARD, look=(0.9, -0.1), brows=ease(0.8, 1.4, 3.1, 3.5), mood='alert', fur_spiky=ease(0.2, 1, 3.2, 3.5), tilt=0.08,
-                      mouth=lambda tl, d: max(0.0, 1 - abs(tl - 3.8) / 0.6), scale=ease(0.84, 0.98, 3.2, 3.5)),
-                Actor('kaalu', 'walk', at=K_NEAR, to=K_BACK, move=(3.9, 5.2), then=None, face=-1)])
-# 8 ---- "It makes small cats very large"
-EP.shot('large', lines=['w2'], pre=0.9, post=0.6, music='wise', **NOPUD,
-        cam=move((500, 1650, 1.95), (480, 1650, 2.2)),
-        props_front=[chick(HOME[0], HOME[1], 0.72, face=1, hop=0.3), DRUM],
-        actors=[W_CARD(look=(0.7, 0.2), eye=0.5, smile=0.6),
-                Actor('tiger', 'sit', at=T_AT, look=(-0.8, 0.0), smile=ease(0, 0.8, 2, 4), eye=1.1, brows=-0.3, tilt=0.1)])
-# 9 ---- Chhotu grows
-GROW = ease(0.0, 1.0, 0.5, 3.5)
-EP.shot('grows', lines=['n7'], pre=0.5, gap=0.5, post=0.5, card='The days passed', fade=True, music='playful', **NOPUD,
-        cam=move((560, 1720, 2.5), (540, 1700, 2.2)),
-        props_front=[chick(lambda tl, d: HOME[0] + 60 * math.sin(tl * 0.9),
-                           lambda tl, d: HOME[1] - (abs(math.sin(tl * 3.2)) * 46 * smooth((tl - 3.8) / 1.5) if tl > 3.8 else 0),
-                           0.72, grown=GROW, hop=lambda tl, d: 1.0 if tl < 3.8 else 0.0,
-                           face=lambda tl, d: 1 if math.cos(tl * 0.9) > 0 else -1,
-                           flap=lambda tl, d: tl * 30 if tl > 4.0 else None), DRUM],
-        actors=[Actor('tiger', 'sit', at=T_AT, look=lambda tl, d: (-0.8 + 0.25 * math.sin(tl * 0.9), 0.5), smile=1,
-                      tilt=lambda tl, d: 0.08 * math.sin(tl * 0.9))])
-FX, FY = fly((430, 1800), RIM, 1.2, 3.4, arc=150, wob=10)
-EP.shot('to_drum', lines=['n7b'], pre=0.5, post=0.5, music='calm', **NOPUD, sfx=[(1.2, 'flutter'), (5.0, 'birds')],
-        cam=FnCam(lambda tl, d: tuple(lerp(lerp(a, b, smooth((tl - 1.0) / 3.0)), c, smooth((tl - 4.6) / 3.0)) for a, b, c in zip((330, 1640, 1.9), (220, 1470, 2.5), (300, 1250, 1.8)))),
-        props_back=[NEEM_B, DRUM, SP1, SP2, SP3, chick(FX, FY, 0.72, grown=1, flap=flapping(1.2, 3.4), face=-1,
-                                        look_up=ease(0, 1, 4.2, 5.5), tilt=ease(0, -0.15, 4.2, 5.5))],
-        props_front=[NEEM_F],
-        actors=[Actor('tiger', 'sit', at=(500, 1800), look=lambda tl, d: (-0.8, -0.6 * smooth((tl - 1) / 2)), smile=ease(0.9, 0.2, 3.5, 5))])
-# 10 ---- the fear
-EP.shot('leave', lines=['t3'], pre=0.5, gap=0.5, post=0.3, music='sad', **NOPUD,
-        cam=move(frame_on(T_AT, 'tiger', zoom=2.7), frame_on(T_AT, 'tiger', zoom=3.1)),
-        props_front=[DRUM],
-        actors=[W_CARD(look=(0.7, 0.1), eye=0.55),
-                Actor('tiger', 'sit', at=T_AT, look=(-0.8, -0.2), eye=1.15, brows=-0.9, smile=-0.6,
-                      tilt=-0.08, fur_spiky=0.3)])
-EP.shot('crate', lines=['t3b'], pre=0.3, gap=0.5, post=0.6, music='tension', **NOPUD,
-        cam=move((500, 1650, 1.9), (510, 1660, 2.1)),
-        props_back=[('crate', 850, 1800, 1.5)], props_front=[DRUM],
-        actors=[W_CARD(look=(0.7, 0.1), eye=0.5),
-                Actor('tiger', 'sit', at=T_AT, look=lambda tl, d: (0.9 if 0.8 < tl < 3.2 else -0.8, 0.1), brows=-0.8,
-                      smile=-0.5, eye=1.1, paw_raise=lambda tl, d: 0.5 * smooth((tl - 0.6) / 0.5) * (1 - smooth((tl - 3.0) / 0.5)))])
-# 11 ---- the paw
-PAW = (640, 1790)
+T_S = lambda **k: Actor('tiger', 'sit', at=T_AT, **k)
+two = lambda z0=1.8, z1=2.0: move((500, 1630, z0), (500, 1625, z1))
+cw = lambda k0=1.9, k1=2.3: close('whisker', W_AT, k0, k1)
+ct = lambda k0=1.9, k1=2.3: close('tiger', T_AT, k0, k1)
+D1 = dict(props_front=[DRUM])
+# for scenes up on the drum it stands further in, so faces fit the safe zones
+DRUM2, RIM2, TD2, TLIE2, NOSE2 = ('drum', 275, 1720, 1.05), (372, LID_Y - 2), (240, LID_Y + 6), (320, LID_Y + 4), (186, LID_Y)
+T_D = lambda **k: Actor('tiger', 'sit', at=TD2, scale=0.78, **k)
+UP = dict(props_front=[NEEM_F], rays=0.4, **NOPUD)
+big = lambda x, y, s=0.72, **k: chick(x, y, s, grown=1, **k)
+
+# ---- cold open
+EP.shot('cold1', lines=['co1'], pre=0.5, post=0.2, music='calm', **NOPUD, rays=0.3, cam=move((600, 1690, 2.0), (600, 1695, 2.4)), props_front=[big(HOME[0] + 10, HOME[1], face=1, hop=0.3, look_up=0.4), DRUM],
+        actors=[T_S(look=(-0.8, 0.6), eye=0.9, smile=1.1, tilt=-0.1)])
+EP.shot('cold2', lines=['co2', 'co3'], pre=0.1, gap=0.4, post=0.4, **NOPUD, cam=ct(), props_back=[('crate', 850, 1800, 1.5)], **D1,
+        actors=[W_CARD(look=TO_R), T_S(look=ease_look((-0.8, -0.2), (0.8, 0.3), 3.2, 4), eye=1.1, brows=-1, smile=-1.3, head_dx=shaky(1.5))])
+EP.shot('cliffhanger', lines=['co4'], pre=0.3, post=0.9, **UP, sfx=[(0.4, 'chirp')], cam=move((370, 1420, 2.2), (340, 1380, 2.6)), props_back=[NEEM_B, DRUM2, big(300, LID_Y, face=1, look_up=0.9, tilt=-0.15, hop=0.2)])
+intro_slot(EP, **NOPUD)
+EP.shot('title', dur=4.2, cam=move((520, 760, 1.05), (500, 1100, 1.2)), music='intro', **NOPUD, rays=0.3, wet=1.0, props_back=[NEEM, NESTP, chick(NEST[0] + 4, NEST[1] - 12, 0.5, shiver=1)], props_front=[DRUM], actors=[W_CURL()])
+
+# ---- Chhotu
+NESTB = lambda **k: [NESTP, chick(NEST[0] + 4, NEST[1] - 12, 0.5, **k)]
+EP.shot('found', lines=['n1'], pre=0.4, post=0.3, music='morning', fade=True, **NOPUD, wet=1.0, cam=move((470, 1340, 1.7), (460, 1400, 2.4)), props_back=[NEEM, *NESTB(shiver=1, look_up=0.4)], **D1,
+        actors=[Actor('tiger', 'walk', at=(900, 1560), to=(570, 1500), move=(0.6, 4.2), then='sit', look=(-0.7, 0.6), brows=-0.4, face=-1)])
+EP.shot('cheep', lines=['n2'], pre=0.3, post=0.3, music='playful', **NOPUD, wet=1.0, sfx=[(0.3, 'chirp')], cam=cuts((0, (NEST[0] + 10, NEST[1] - 45, 4.6), (NEST[0] + 10, NEST[1] - 45, 5.0)), (4.0, (530, 1400, 2.5), (530, 1405, 2.7)), by_hand=True), props_back=NESTB(shiver=0.6, look_up=1, beak=cheeps(0.4, 0.6, 1.3)), **D1,
+        actors=[Actor('tiger', 'sit', at=(570, 1500), look=(-0.8, 0.6), eye=1.1, brows=-0.7, smile=ease(0, 1.1, 4.2, 6), tilt=ease(-0.05, 0.14, 4.5, 6.5))])
+EP.shot('call_you', lines=['t1'], pre=0.2, post=0.4, **NOPUD, wet=1.0, cam=move((510, 1400, 2.7), (505, 1405, 3.0)), props_back=NESTB(shiver=0.3, look_up=1), **D1,
+        actors=[Actor('tiger', 'sit', at=(570, 1500), look=(-0.8, 0.6), eye=0.9, brows=-0.5, smile=1, head_dx=ease(0, -10, 1, 3), head_dy=ease(0, 8, 1, 3))])
+CH = lambda **k: chick(HOME[0], HOME[1], 0.72, **{**dict(face=1, shiver=0.2), **k})
+EP.shot('gentle', lines=['w1', 't2', 'w2'], pre=0.4, gap=0.4, post=0.5, music='calm', fade=True, **NOPUD, cam=two(1.8, 2.0), props_front=[CH(look_up=0.5), DRUM],
+        actors=[W_CARD(look=ease_look((0.7, 0.4), (0.8, 0), 5, 6), eye=0.8, smile=1), T_S(look=ease_look((-0.8, 0.6), (-0.8, 0), 2.8, 3.6), eye=0.9, brows=-0.6, smile=0.4)])
+EP.shot('warm', lines=['n3'], pre=0.5, post=0.5, tod='night', fade=True, **NOPUD, cam=move((600, 1690, 2.1), (595, 1700, 2.5)), props_front=[chick(640, 1822, 0.62, face=-1), DRUM],
+        actors=[Actor('tiger', 'curl', at=(620, 1800), eye=ease(0.7, 0.0, 3.5, 6), smile=1, head_lift=0.05)])
+K_IN, K_NEAR, GUARD = (1260, 1800), (850, 1795), (560, 1800)
+EP.shot('kaalu', lines=['n4'], pre=0.4, post=0.3, music='tension', fade=True, **NOPUD, sfx=[(0.6, 'tiptoe')], cam=move((610, 1620, 1.5), (620, 1640, 1.65)), props_front=[chick(420, 1815, 0.72, shiver=1, face=1), DRUM],
+        actors=[Actor('tiger', 'sit', at=GUARD, look=(0.9, 0), brows=ease(-0.5, 1.2, 3.5, 5), smile=-1, scale=ease(0.8, 0.95, 3.5, 5), fur_spiky=ease(0, 0.8, 3.5, 5)),
+                Actor('kaalu', 'walk', at=K_IN, to=K_NEAR, move=(0.4, 3.4), then='sit', face=-1, look=(-0.8, 0.3), brows=0.6)])
+EP.shot('my_family', lines=['t3'], pre=0.1, post=0.5, **NOPUD, cam=close('tiger', GUARD, 1.8, 2.1, 0.95), props_front=[chick(400, 1815, 0.72, shiver=0.6, face=1), DRUM], actors=[Actor('tiger', 'sit', at=GUARD, scale=0.95, look=(0.8, -0.1), fur_spiky=0.9, **CROSS)])
+FX, FY = fly((470, 1800), (300, LID_Y), 5.2, 7.2, arc=150, wob=10)
+EP.shot('grows', lines=['n5'], pre=0.5, post=0.6, card='The days passed', fade=True, music='playful', **NOPUD, sfx=[(9.4, 'chirp'), (10.4, 'chirp')],
+        cam=cuts((0, (600, 1680, 2.0), (570, 1670, 2.0)), (5.0, (400, 1520, 1.7), (370, 1440, 1.8)), (9.0, (290, 1200, 2.0), (290, 1190, 2.1)), by_hand=True),
+        props_back=[NEEM_B, DRUM2, SP1, SP2, SP3, chick(FX, FY, 0.72, grown=ease(0, 1, 0.6, 2.8), flap=lambda tl, d: tl * 30 if 3.4 < tl < 4.4 or 5.2 < tl < 7.2 else None, hop=lambda tl, d: 1 if tl < 3.4 else 0, look_up=ease(0, 1, 7.6, 8.6), face=lambda tl, d: 1 if tl < 5.2 or tl > 7.4 else -1)],
+        props_front=[NEEM_F], actors=[during(T_S(look=(-0.8, 0.5), smile=1), 0, 5)])
+
+# ---- the best part of my day
+EP.shot('wants_to_go', lines=['t4'], pre=0.3, post=0.3, music='sad', **NOPUD, cam=ct(1.9, 2.4), **D1, actors=[W_CARD(look=TO_R), T_S(look=ease_look((-0.6, -0.9), (-0.8, 0), 3, 3.8), eye=1, **SAD)])
+EP.shot('come_here', lines=['w3'], pre=0.1, post=0.3, **NOPUD, cam=two(), **D1, actors=[W_CARD(look=TO_R, eye=0.85, brows=-0.8, smile=0.2, head_dx=ease(0, 12, 0.5, 2)), T_S(look=TO_L, **SAD)])
+EP.shot('crumbs', lines=['t5'], pre=0.2, post=0.4, **NOPUD, cam=ct(1.9, 2.4), props_front=[DRUM, cry('tiger', T_AT), cry('tiger', T_AT, side=-1, a=ease(0, 1, 3, 4))], actors=[W_CARD(look=TO_R), T_S(look=ease_look((0, 0.7), (-0.7, 0), 3.4, 4.2), eye=0.9, **SAD)])
+EP.shot('loves_you', lines=['w4'], pre=0.2, post=0.3, **NOPUD, cam=cw(), **D1, actors=[W_CARD(look=TO_R, eye=0.8, brows=-0.6, smile=0.7, tilt=0.08), T_S(look=TO_L)])
+EP.shot('the_roof', lines=['w5'], pre=0.3, post=0.2, music='wise', **NOPUD, cam=cw(1.9, 2.4), **D1, actors=[W_CARD(look=ease_look((0.6, 0), (-0.2, -0.8), 1.4, 2.4), eye=0.85, brows=-0.9, smile=0), T_S(look=TO_L)])
+EP.shot('have_fun', lines=['t6', 'w6'], pre=0.1, gap=0.3, post=0.4, **NOPUD, cam=two(1.85, 2.05), **D1, actors=[W_CARD(look=ease_look((0.8, 0), (0.2, 0.7), 5.0, 6.0), eye=0.8, brows=-0.5, smile=0.7), T_S(look=TO_L, eye=1.05, brows=-0.7, smile=0.2)])
+EP.shot('always_home', lines=['t7', 'w7'], pre=0.3, gap=0.4, post=0.8, music='home', **NOPUD, cam=cuts((0, (650, 1620, 2.3), (650, 1618, 2.4)), (2.3, (345, 1600, 2.1), (345, 1600, 2.4)), by_hand=True), props_front=[DRUM, cry('whisker', W_AT, a=ease(0, 1, 5, 6))],
+        actors=[during(W_CARD(look=TO_R, eye=0.8, brows=-0.7, smile=1.1), 2.3), during(T_S(look=TO_L, eye=0.95, brows=-0.5, smile=0.7), 0, 2.3)])
+PAW = (560, 1790)
 def shade(ctx, x, y, s=1.0, t=0.0):
     ctx.rectangle(-200, 800, 1500, 1500)
     setc(ctx, (0.1, 0.05, 0.08, 0.5))
@@ -597,71 +500,34 @@ def shade(ctx, x, y, s=1.0, t=0.0):
 
 PROPS['shade'] = shade
 SHADE = ('shade', 0, 0, 1)
-PAWCAM = move((640, 1700, 2.3), (640, 1690, 2.5))
-EP.shot('fist', lines=['w3b', 'w4'], pre=0.7, gap=0.9, post=0.6, music='wise', **NOPUD, cam=PAWCAM,
-        props_front=[SHADE, ('bigpaw', PAW[0], ease(2100, PAW[1], 1.2, 2.3), 1.0,
-                      dict(open=lambda tl, d: 0.75 * (1 - smooth((tl - 3.3) / 1.2)), shake=lambda tl, d: smooth((tl - 4.8) / 0.8)))])
-LEAF_K = lambda tl: smooth((tl - 4.2) / 2.3)
-EP.shot('opens', lines=['n8'], pre=0.5, gap=0.5, post=1.3, music='reveal', **NOPUD, cam=PAWCAM,
-        props_front=[SHADE, ('bigpaw', PAW[0], PAW[1], 1.0, dict(open=ease(0, 1, 3.2, 5.0), shake=lambda tl, d: 1 - smooth((tl - 1.5) / 1.2))),
-                     ('neemleaf', lambda tl, d: lerp(560, 622, LEAF_K(tl)) + math.sin(tl * 3) * 40 * (1 - LEAF_K(tl)),
-                      lambda tl, d: lerp(1380, 1786, LEAF_K(tl)), 1.0,
-                      dict(rot=lambda tl, d: 0.2 + math.sin(tl * 3) * 0.7 * (1 - LEAF_K(tl)), show=lambda tl, d: 1 if tl > 4.0 else 0))])
-EP.shot('open_paw', lines=['w5b'], pre=0.5, post=0.6, music='wise', **NOPUD,
-        cam=move((480, 1640, 1.9), (330, 1560, 1.75)),
-        props_back=[NEEM_B, DRUM, chick(RIM[0], RIM[1], 0.72, grown=1, face=-1, look_up=0.9, tilt=-0.15)],
-        props_front=[NEEM_F],
-        actors=[W_CARD(look=(0.7, 0.1), eye=0.5, smile=0.6),
-                Actor('tiger', 'sit', at=T_AT, look=(-0.9, -0.3), brows=-0.5, eye=1.05,
-                      head_dy=ease(0, -6, 3, 5))])
-# 12 ---- the bravest thing
-DRUMCAM_A, DRUMCAM_B = (238, 1420, 2.3), (200, 1410, 2.75)
-EP.shot('on_drum', lines=['n9'], pre=0.6, post=0.5, **NOPUD, rays=0.4,
-        cam=move((320, 1460, 1.7), DRUMCAM_A),
-        props_back=[NEEM_B, DRUM, chick(RIM[0], RIM[1], 0.72, grown=1, face=-1, look_up=ease(0.9, 0.2, 2, 3.5), tilt=-0.1)],
-        props_front=[NEEM_F],
-        actors=[Actor('tiger', 'sit', at=T_DRUM, scale=0.78, look=(0.8, 0.3), brows=-0.5, smile=ease(-0.3, 0.2))])
-EP.shot('go', lines=['t4'], pre=0.6, gap=0.9, post=1.0, music='reveal', **NOPUD, rays=0.4,
-        cam=move(DRUMCAM_A, DRUMCAM_B),
-        props_back=[NEEM_B, DRUM, chick(RIM[0], RIM[1], 0.72, grown=1, face=-1, look_up=0.2, hop=0.2)],
-        props_front=[NEEM_F],
-        actors=[Actor('tiger', 'sit', at=T_DRUM, scale=0.78, look=(0.8, 0.3), brows=-0.6, smile=0.5, eye=0.85,
-                      tilt=0.1, head_dx=6)])
-GX, GY = fly(RIM, LEAVES, 2.6, 7.6, arc=70, wob=26)
-EP.shot('flies', lines=['n10'], pre=1.5, post=1.3, music='finale', **NOPUD, rays=0.5,
-        sfx=[(0.5, 'cheep1'), (2.6, 'flutter'), (3.8, 'flutter'), (5.0, 'flutter'), (7.2, 'birds')],
-        cam=FnCam(lambda tl, d: (lerp(200, 312, smooth((tl - 2.4) / 5.0)), lerp(1410, 1230, smooth((tl - 2.4) / 5.0)),
-                                 lerp(2.75, 1.75, smooth((tl - 2.4) / 5.0)))),
-        props_back=[NEEM_B, DRUM, SP1, SP2,
-                    chick(GX, GY, lambda tl, d: lerp(0.72, 0.55, smooth((tl - 2.6) / 4)), grown=1,
-                          face=lambda tl, d: -1 if tl < 2.3 else 1, flap=flapping(2.5, 7.7), beak=cheeps(0.5), show=lambda tl, d: 1 if tl < 7.7 else 0,
-                          look_up=lambda tl, d: smooth((tl - 1.0) / 1.2) if tl < 2.5 else 0,
-                          tilt=lambda tl, d: -0.35 if 2.5 < tl < 7.7 else 0.0)],
-        props_front=[NEEM_F],
-        actors=[Actor('tiger', 'sit', at=T_DRUM, scale=0.78, look=lambda tl, d: (0.8, lerp(0.3, -0.9, smooth((tl - 2.6) / 2.5))),
-                      brows=-0.6, smile=0.3, eye=0.95, head_dy=lambda tl, d: -8 * smooth((tl - 2.6) / 2.5))])
-# 13 ---- he comes back
-T_LIE = (176, LID_Y + 4)
-NOSE = (40, LID_Y)
-LX, LY = fly(LEAVES, NOSE, 5.6, 7.6, arc=-40, wob=10)
-EP.shot('evening', lines=['n11'], pre=0.9, post=1.3, card='That evening', fade=True, tod='sunset', **NOPUD,
-        sfx=[(5.7, 'flutter'), (8.6, 'cheep')], cam=move((275, 1400, 2.0), (185, 1440, 3.0), 4.5, 8.5),
-        props_back=[NEEM_B, DRUM,
-                    chick(LX, LY, 0.66, grown=1, face=1, flap=flapping(5.6, 7.6), show=lambda tl, d: 1 if tl > 5.6 else 0,
-                          beak=cheeps(8.6, 8.77), hop=lambda tl, d: 0.6 if tl > 7.7 else 0,
-                          tilt=lambda tl, d: -0.2 * smooth((tl - 8.3) / 0.4))],
-        props_front=[NEEM_F],
-        actors=[Actor('tiger', 'curl', at=T_LIE, scale=0.74, eye=ease(0.25, 1.1, 7.6, 8.1), look=(-0.8, 0.2),
-                      head_lift=ease(0, 0.45, 7.7, 8.4), smile=ease(-0.3, 1, 8.6, 9.6))])
-EP.shot('again', lines=['n12'], pre=0.6, gap=0.6, post=1.0, music='finale', tod='sunset', **NOPUD,
-        cam=move((228, 1420, 2.4), (362, 1560, 1.5)),
-        props_back=[NEEM_B, DRUM, chick(NOSE[0], NOSE[1], 0.66, grown=1, face=1, hop=0.5)],
-        props_front=[NEEM_F],
-        actors=[W_CURL(eye=0.0, eye_open_r=0.6, smile=1),
-                Actor('tiger', 'curl', at=T_LIE, scale=0.74, eye=0.75, look=(-0.8, 0.2), head_lift=0.4, smile=1)])
-EP.shot('end', lines=['w6'], pre=0.8, gap=0.6, post=4.0, tod='sunset', **NOPUD,
-        cam=move((375, 1500, 1.45), (340, 1470, 1.6)),
-        props_back=[NEEM_B, DRUM, chick(NOSE[0], NOSE[1], 0.66, grown=1, face=1)],
-        props_front=[NEEM_F],
-        actors=[W_CURL(eye=0.0, eye_open_r=0.0, smile=1),
-                Actor('tiger', 'curl', at=T_LIE, scale=0.74, eye=0.0, head_lift=0.1, smile=1)])
+
+PAWCAM = move((560, 1690, 2.2), (560, 1680, 2.4))
+EP.shot('opens', lines=['n6'], pre=0.4, post=0.9, music='calm', **NOPUD, cam=PAWCAM, props_front=[SHADE, ('bigpaw', PAW[0], PAW[1], 1.0, dict(open=ease(0, 1, 5.0, 7.6), shake=lambda tl, d: 1 - smooth((tl - 3.5) / 1.5)))])
+EP.shot('not_chhotu', lines=['t8'], pre=0.3, post=0.6, **NOPUD, cam=ct(1.9, 2.3), props_back=[('crate', 850, 1800, 1.5)], **D1, actors=[W_CARD(look=TO_R), T_S(look=ease_look((0.8, 0.3), (-0.4, -0.6), 3.2, 4.2), eye=0.9, brows=-0.8, smile=-0.5)])
+
+# ---- the bravest thing
+EP.shot('on_drum', lines=['n7'], pre=0.4, post=0.4, fade=True, **UP, cam=move((360, 1420, 1.9), (330, 1410, 2.3)), props_back=[NEEM_B, DRUM2, big(*RIM2, face=-1, look_up=ease(0.9, 0.2, 2, 3.5))],
+        actors=[T_D(look=(0.8, 0.3), brows=-0.7, smile=-0.2)])
+EP.shot('go_on', lines=['t9'], pre=0.4, post=0.9, music='reveal', **UP, cam=move((310, 1410, 2.4), (300, 1405, 2.8)), props_back=[NEEM_B, DRUM2, big(*RIM2, face=-1, look_up=0.3, hop=0.2)],
+        actors=[T_D(look=(0.8, 0.3), brows=-0.9, smile=0.4, eye=0.9, tilt=0.1, head_dx=6)])
+GX, GY = fly(RIM2, LEAVES, 1.6, 6.4, arc=70, wob=26)
+EP.shot('flies', lines=['n8'], pre=0.5, post=1.2, **UP, sfx=[(0.3, 'chirp')], cam=move((310, 1380, 2.2), (330, 1290, 1.8), 1.5, 6),
+        props_back=[NEEM_B, DRUM2, SP1, SP2, chick(GX, GY, ease(0.72, 0.55, 1.6, 5.6), grown=1, face=lambda tl, d: -1 if tl < 1.3 else 1, flap=flapping(1.5, 6.5), show=lambda tl, d: 1 if tl < 6.5 else 0, tilt=lambda tl, d: -0.35 if 1.5 < tl else 0)],
+        actors=[T_D(look=ease_look((0.8, 0.3), (0.5, -0.9), 1.6, 4), brows=-0.8, smile=0.3, eye=1)])
+EP.shot('tiger_asks', lines=['t10'], pre=0.4, post=1.8, music='sad', **{**UP, 'props_front': [NEEM_F, cry('tiger', TD2, 0.78)]}, cam=close('tiger', TD2, 1.8, 2.3, 0.78), props_back=[NEEM_B, DRUM2], actors=[T_D(look=ease_look((0, 0.6), EYES, 0.4, 1.2), eye=0.95, brows=-0.9, smile=-0.4, tilt=ease(0, 0.1, 2, 3.4))])
+EP.shot('right_here', lines=['w8'], pre=0.2, post=0.8, **NOPUD, cam=cw(1.9, 2.2), **D1, actors=[W_CARD(look=ease_look((-0.4, -0.7), EYES, 1.2, 2), eye=0.8, brows=-0.6, smile=0.6)])
+
+# ---- he comes back
+LX, LY = fly(LEAVES, NOSE2, 7.0, 9.2, arc=-40, wob=10)
+SUNSET = dict(tod='sunset', props_front=[NEEM_F], **NOPUD)
+T_L = lambda **k: Actor('tiger', 'curl', at=TLIE2, scale=0.74, **k)
+EP.shot('evening', lines=['n9'], pre=0.8, post=0.5, card='That evening', fade=True, **SUNSET, cam=move((330, 1400, 1.9), (300, 1430, 2.6), 4.5, 9), props_back=[NEEM_B, DRUM2, big(LX, LY, 0.66, face=1, flap=flapping(7.0, 9.2), show=lambda tl, d: 1 if tl > 7.0 else 0)],
+        actors=[T_L(eye=ease(0.3, 1.1, 9.0, 9.5), look=(-0.8, 0.2), head_lift=ease(0, 0.45, 9.1, 9.8), brows=-0.8, smile=ease(-0.8, 0.8, 9.3, 9.9))])
+EP.shot('came_home', lines=['t11'], pre=0.1, post=0.7, music='triumph', **SUNSET, sfx=[(0.2, 'chirp')], cam=move((290, 1430, 2.6), (280, 1430, 2.9)), props_back=[NEEM_B, DRUM2, big(*NOSE2, 0.66, face=1, hop=0.6)], actors=[T_L(eye=1.1, look=(-0.8, 0.1), head_lift=0.5, smile=1.4)])
+EP.shot('again', lines=['n10'], pre=0.6, post=0.4, fade=True, **SUNSET, cam=move((330, 1420, 2.2), (380, 1500, 1.7)), props_back=[NEEM_B, DRUM2, big(*NOSE2, 0.66, face=1, hop=0.5)], actors=[T_L(eye=0.7, look=(-0.8, 0.2), head_lift=0.4, smile=1.2)])
+W_BY = (560, 1790)
+EP.shot('mine_too', lines=['t12'], pre=0.3, post=4.2, **SUNSET, music='home', sfx=[(3.4, 'chirp')], cam=move((420, 1530, 1.7), (420, 1500, 1.5), 1.5, 6), props_back=[NEEM_B, DRUM2, big(*NOSE2, 0.66, face=1, hop=0.3)],
+        actors=[T_L(eye=0.95, look=(0.8, 0.5), head_lift=0.6, smile=1.4), Actor('whisker', 'sit', at=W_BY, look=(-0.7, -0.6), eye=0.8, smile=1.3)])
+story_end(EP, 't12')
+EP.shot('end', lines=['w9'], pre=0.8, post=3.5, **SUNSET, music='wise', cam=move((470, 1330, 1.35), (470, 1325, 1.42)), props_back=[NEEM_B, DRUM2, big(*NOSE2, 0.66, face=1)],
+        actors=[T_L(eye=0.0, head_lift=0.1, smile=1), Actor('whisker', 'sit', at=W_BY, look=EYES, eye=0.8, smile=0.9)])

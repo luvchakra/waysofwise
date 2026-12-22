@@ -1,8 +1,11 @@
-"""Episode 10: Spring Comes, and the Grass Grows by Itself (patience / growing).
+"""Episode 10: Spring Comes, and the Grass Grows by Itself (patience / growing). Remade 2026-12-22 like ep01/ep02:
+Tiger hurts the little tree by helping too much, Whisker holds him first, and a year later Tiger sits with Mithu.
+Voices: ElevenLabs (tts='eleven').
 Episode-only props live here (mango pot, mango tree, underground cutaway, low brick wall) and are
 registered into PROPS under ep10_* names, so nothing in the shared framework changes."""
 import random
 from whisker.engine import *
+from whisker.remake import *
 
 S = SPOTS
 
@@ -455,55 +458,58 @@ class Path(Actor):
         self.at = self.fn(tl, d)
         super().draw(ctx, tl, tg, d, ep)
 
-
 # ------------------------------------------------------------------ story
 EP = Episode(
     id='ep10', title='Spring Comes, and the Grass Grows by Itself',
     nugget='Growth happens underground before it shows above.',
-    nugget_sub="You can't pull something into growing faster. Keep the soil, give it water, and trust the roots.",
-    source='Zen poem and Tao Te Ching, chapter 64', tod='morning', rain=False, seed=10)
+    nugget_sub='You are growing too. And we are in no hurry.',
+    source='Zen poem and Tao Te Ching, chapter 64', tod='morning', rain=False, seed=10, rules=True, tts='eleven')
 
 EP.lines([
-    ('n1', 'narrator', 'Behind the tea stall, in a cracked clay pot, someone had spat out a mango seed.'),
-    ('n1b', 'narrator', 'One morning, Tiger found a tiny green shoot, curled like a question mark.'),
-    ('t1', 'tiger', "Whisker! Something's growing in the pot!"),
-    ('w1', 'whisker', 'A mango tree.'),
-    ('t2', 'tiger', 'A tree? With mangoes on it? When?'),
-    ('w2', 'whisker', 'Oh... some time.'),
-    ('n2', 'narrator', 'Every morning, Tiger checked the pot. Two small leaves opened. And then, nothing at all.'),
-    ('t3', 'tiger', "It's stopped. It's broken. It's not growing anymore."),
-    ('w3', 'whisker', 'It is growing. Just not where you can see.'),
-    ('n3', 'narrator', 'On the fifth day, while Whisker napped, Tiger dug around the roots...'),
-    ('n3b', 'narrator', 'and pulled the shoot up. Just a little. To help it grow faster.'),
-    ('n4', 'narrator', 'By afternoon, the two little leaves had drooped, and gone pale.'),
-    ('t4', 'tiger', 'I killed it! I was only trying to help it hurry!'),
-    ('w4', 'whisker', 'Push the soil back. Gently. Give it water. Then, do the hardest thing.'),
-    ('t5', 'tiger', "What's the hardest thing?"),
-    ('w5', 'whisker', 'Nothing.'),
-    ('n5', 'narrator', 'Megh carried water from the dripping tap. Then, they left it alone.'),
-    ('n6', 'narrator', 'Every day, Tiger wanted to dig, to check, to help. Every day, Tiger sat on paws instead.'),
-    ('n6b', 'narrator', 'On the fourth day, the leaves lifted.'),
-    ('n6c', 'narrator', "On the tenth, a new leaf appeared. Red, and soft as a kitten's ear."),
-    ('n7', 'narrator', 'The rains came and went.'),
-    ('n7b', 'narrator', 'Winter came and went.'),
-    ('n7c', 'narrator', 'Tiger grew a little bigger. And so, without anyone pulling it, did the tree.'),
-    ('m1', 'mithu', "I've practised jumping onto the wall all week, and I still can't do it!"),
-    ('n8', 'narrator', 'Tiger said nothing. Tiger just walked Mithu to the tea stall.'),
-    ('t6', 'tiger', 'I almost killed this, because I wanted it to hurry.'),
-    ('t6b', 'tiger', "It was growing the whole time. Just underneath, where I couldn't see."),
-    ('n9', 'narrator', 'Mithu looked at the tree for a long while.'),
-    ('n9b', 'narrator', 'Then went back, and jumped at the wall again.'),
-    ('w6', 'whisker', 'Sitting quietly, doing nothing, spring comes, and the grass grows by itself.'),
+    ('co1', 'narrator', '[warmly] Are you good at waiting? [amused] Tiger is not good at waiting. Not one little bit.'),
+    ('co2', 'tiger', '[impatient] Grow! Come on! Grow, grow, grow!'),
+    ('co3', 'tiger', '[whispers] Maybe if I just pull it a little...'),
+    ('co4', 'narrator', "[gasps] Oh no. Tiger, don't! [whispers] But it was too late."),
+    ('n1', 'narrator', '[warmly] Behind the tea stall, in an old cracked pot, somebody had dropped a mango seed. And one morning, up came a tiny green shoot, curled like a question mark.'),
+    ('t1', 'tiger', "[excited] Whisker! There's somebody in the pot!"),
+    ('w1', 'whisker', "[chuckles] Hello, somebody. [in awe] Tiger, that's a mango tree."),
+    ('t2', 'tiger', '[excited] A TREE? With mangoes? Is it ready tomorrow?'),
+    ('w2', 'whisker', '[amused] Not quite tomorrow.'),
+    ('n2', 'narrator', '[warmly] Every morning, Tiger ran to look. Two little leaves opened. [softly] And then... nothing. Nothing on Monday. Nothing on Tuesday. Nothing at all.'),
+    ('t3', 'tiger', "[worried] It's stopped. Maybe it doesn't like me."),
+    ('w3', 'whisker', "[softly] Or maybe it's busy, down where we can't see."),
+    ('n3', 'narrator', "[softly] But Tiger couldn't bear it. So while Whisker was asleep, he dug around the roots, and he pulled. Just a little. To help."),
+    ('n4', 'narrator', '[sad] By the afternoon, the two little leaves were hanging down.'),
+    ('t4', 'tiger', "[crying] Whisker! I broke it! I only wanted to help! [voice breaking] I've killed it."),
+    ('w4', 'whisker', "[gently] Oh, come here. Come here. You're shaking."),
+    ('t5', 'tiger', '[sad] Are you cross with me?'),
+    ('w5', 'whisker', "[softly] No. I'm sad for the little tree. And I'm sad for you. [warmly] I'm not cross."),
+    ('w6', 'whisker', "[softly] When you were small, you couldn't jump onto the drum. Do you remember? Every day, you fell off. And every day, I wanted to pick you up and put you there."),
+    ('t6', 'tiger', "[softly] Why didn't you?"),
+    ('w7', 'whisker', '[warmly] Because you were growing. [chuckles] It nearly killed me, sitting still.'),
+    ('t7', 'tiger', '[thoughtful] So... I put the soil back. And I give it some water. [softly] And then I sit still?'),
+    ('w8', 'whisker', "[warmly] We sit still. I'll keep you company."),
+    ('n5', 'narrator', '[softly] It was so hard. He wanted to dig. He wanted to check. So he sat on his paws.'),
+    ('t8', 'tiger', "[whispers] My paws are so wiggly. [curious] What's the longest you've ever waited for something?"),
+    ('n6', 'narrator', "[whispers] On the fourth day, the leaves lifted up their heads. [in awe] And on the tenth day, there was a new one. Red, and soft as a kitten's ear."),
+    ('t9', 'tiger', '[whispers] Hello. [voice breaking] You stayed.'),
+    ('n7', 'narrator', '[warmly] The rains came, and the rains went. Winter came, and winter went. Tiger grew a little bit bigger. And so did the tree.'),
+    ('mi1', 'mithu', "[frustrated] I can't jump on the wall! I've tried all WEEK! [sad] I'm never going to get big."),
+    ('t10', 'tiger', '[gently] Come with me. I want to show you my friend.'),
+    ('t11', 'tiger', "[softly] I was in such a hurry, I nearly lost it. [warmly] And it was growing the whole time. Down where I couldn't see."),
+    ('mi2', 'mithu', "[in awe] Am I growing, down where I can't see?"),
+    ('t12', 'tiger', "[warmly] I think you are. [chuckles] I'll sit with you while you do it."),
+    ('mi3', 'mithu', '[excited] Tiger! I DID it!'),
+    ('w9', 'whisker', "[warmly] You're growing too, little one. Right now. Even when you can't see it. [softly] And we're in no hurry at all."),
 ])
 
-POT = (680, 1412)
-PS = 1.15
-TP, WP, MP = (552, 1446), (418, 1458), (812, 1462)     # Tiger, Whisker, Megh beside the pot
-WALLXY = (800, 1650)
+POT, PS = (690, 1412), 1.15
+TP, WP = (552, 1446), (340, 1462)                      # Tiger and Whisker beside the pot
+WALLXY = (770, 1650)
 WALL = ('ep10_wall', WALLXY[0], WALLXY[1], 1.0)
 NOPUD = dict(puddle_on=False)
-GROUP = (600, 1330, 2.25)
-CLOSE = (650, 1352, 3.1)
+CLOSE = (650, 1352, 3.0)
+EVE = dict(tod='sunset', **NOPUD)
 
 
 def pot(**k):
@@ -514,104 +520,70 @@ def tree(grow):
     return ('ep10_tree', POT[0], POT[1], PS, dict(grow=grow))
 
 
-BIG = lambda y: depth_scale(y) * 1.22      # Tiger, a year older
+BIG = lambda y: depth_scale(y) * 1.22                  # Tiger, a year older
+T = lambda **k: Actor('tiger', 'sit', at=TP, **k)
+WH = lambda **k: Actor('whisker', 'sit', at=WP, **k)
+ct = lambda k0=1.8, k1=2.2, **k: close('tiger', TP, k0, k1, **k)
+cw = lambda k0=1.8, k1=2.2: close('whisker', WP, k0, k1)
+two = lambda z0=2.2, z1=2.4: move((470, 1330, z0), (470, 1330, z1))
+BROKEN = dict(leaves=1, dug=1, lift=1, droop=1, pale=1)
 
-EP.shot('title', dur=6.2, cam=move((540, 760, 1.02), (560, 1000, 1.12)), music='intro', **NOPUD, rays=0.35,
-        props_back=[pot(sprout=0.9), WALL], actors=[Actor('whisker', 'curl', at=S['CARD'])])
+# ---- cold open
+EP.shot('cold1', lines=['co1'], pre=0.5, post=0.2, **NOPUD, music='calm', rays=0.3, cam=move((600, 1320, 2.1), (620, 1335, 2.6)), props_back=[pot(leaves=1)],
+        actors=[T(look=(0.9, 0.3), eye=1.1, brows=0.3, smile=-0.3, head_dx=6, tilt=giggle(0.05, 6))])
+EP.shot('cold2', lines=['co2', 'co3'], pre=0.1, gap=0.5, post=0.2, **NOPUD, cam=ct(1.8, 2.2, dx=40), props_back=[pot(leaves=1)],
+        actors=[T(look=ease_look((0.9, 0.3), (0.9, 0.6), 3, 3.6), brows=lambda tl, d: 1.0 if tl < 3.3 else -0.2, mood='alert', smile=-0.6, head_dx=shaky(2),
+                  paw_raise=ease(0, 0.7, 3.8, 4.8))])
+EP.shot('cliffhanger', lines=['co4'], pre=0.2, post=0.9, **NOPUD, sfx=[(0.2, 'slide_up')], cam=move(CLOSE, (670, 1350, 3.4)), props_back=[pot(leaves=1, dug=0.7, lift=ease(0, 1, 0.3, 1.6))],
+        actors=[T(look=(0.9, 0.4), eye=1.1, head_dx=8, paw_raise=0.7)])
+intro_slot(EP, **NOPUD)
+EP.shot('title', dur=4.2, cam=move((540, 760, 1.02), (560, 1000, 1.12)), music='intro', **NOPUD, rays=0.35, props_back=[pot(sprout=0.9), WALL], actors=[Actor('whisker', 'curl', at=S['CARD'])])
 
-EP.shot('seed', lines=['n1', 'n1b'], pre=0.1, gap=0.4, post=0.4, **NOPUD, rays=0.3,
-        cam=move((760, 1290, 1.7), CLOSE),
-        props_back=[pot(sprout=fr(0.0, 1.0, 0.25, 0.6))],
-        actors=[Actor('tiger', 'walk', at=(250, 1470), to=TP, move=(5.4, 8.2), look=(0.9, 0.3), mood='alert')],
-        sfx=[(5.5, 'footsteps')])
+# ---- somebody in the pot
+EP.shot('seed', lines=['n1'], pre=0.3, post=0.4, **NOPUD, rays=0.3, fade=True, music='morning', cam=move((740, 1290, 1.7), (690, 1345, 3.0)), props_back=[pot(sprout=fr(0.0, 1.0, 0.5, 0.8))])
+EP.shot('found', lines=['t1', 'w1'], pre=0.3, gap=0.4, post=0.2, music='playful', **NOPUD, cam=move((510, 1330, 2.0), (510, 1330, 2.15)), props_back=[pot()],
+        actors=[Actor('whisker', 'walk', at=(150, 1475), to=WP, move=(0.6, 2.4), then='sit', look=(0.8, 0.3), eye=0.9, smile=1), T(look=ease_look((0.9, 0.4), (-0.8, 0), 0.6, 1.2), smile=1.2, tilt=giggle(0.08, 6))])
+EP.shot('mangoes', lines=['t2', 'w2'], pre=0.1, gap=0.4, post=0.5, **NOPUD, cam=move((500, 1330, 2.1), (490, 1330, 2.25)), props_back=[pot()],
+        actors=[WH(look=TO_R, eye=0.8, smile=1.1), T(look=TO_L, eye=1.15, smile=1.3, paw_raise=lambda tl, d: 0.5 + 0.4 * math.sin(tl * 7))])
+EP.shot('checks', lines=['n2'], pre=0.6, post=0.4, card='Every morning', music='calm', **NOPUD, sfx=[(8.4, 'wahwah')], cam=move((620, 1345, 2.6), (640, 1350, 3.0)), props_back=[pot(leaves=fr(0, 1, 0.18, 0.4))],
+        actors=[T(look=(0.9, 0.35), head_dx=6, brows=fr(-0.2, 0.7, 0.5, 0.8), smile=fr(1, -0.8, 0.45, 0.8))])
+EP.shot('stopped', lines=['t3'], pre=0.2, post=0.3, **NOPUD, cam=ct(1.9, 2.3), props_back=[pot(leaves=1)], actors=[T(look=ease_look((0.8, 0.3), (-0.6, 0.3), 1.4, 2.2), eye=0.9, **SAD)])
+EP.shot('under', lines=['w3'], pre=0.6, post=1.2, music='reveal', cam=fixed(*WIDE), **NOPUD, fade=True, props_back=[('ep10_veil', 0, 0, 1)], props_front=[('ep10_under', 0, 0, 1, dict(g=fr(0.16, 0.8)))],
+        actors=[Actor('tiger', 'sit', at=(292, 1120), scale=2.0, look=(0.8, 0.5), brows=-0.3, eye=1.1)])
+EP.shot('digs', lines=['n3'], pre=0.5, post=0.5, card='Day five', music='tension', fade=True, **NOPUD, sfx=[(7.0, 'slide_up')], cam=move((590, 1335, 2.2), (630, 1350, 2.7)),
+        props_back=[pot(leaves=1, dug=fr(0, 1, 0.4, 0.6), lift=fr(0, 1, 0.72, 0.86))],
+        actors=[T(look=ease_look((-0.7, 0.1), (0.9, 0.5), 1.6, 2.6), head_dx=8, head_dy=6, brows=0.4,
+                  paw_raise=lambda tl, d: (0.35 + 0.65 * abs(math.sin(tl * 6.5))) if 0.4 < tl / d < 0.86 else 0.0)])
+EP.shot('droop', lines=['n4'], pre=0.3, post=0.5, music='sad', **EVE, cam=move((640, 1352, 2.7), (650, 1350, 3.0)), props_back=[pot(leaves=1, dug=1, lift=1, droop=fr(0, 1, 0.1, 0.6), pale=fr(0, 1, 0.2, 0.8))],
+        actors=[T(look=(0.9, 0.3), eye=1.0, head_dy=5, **SAD)])
 
-EP.shot('found', lines=['t1', 'w1', 't2', 'w2'], pre=0.2, gap=0.45, post=0.6, music='playful', **NOPUD, cam=move(GROUP, (590, 1335, 2.4)),
-        props_back=[pot()],
-        actors=[Actor('whisker', 'walk', at=(150, 1475), to=WP, move=(1.2, 3.6), look=(0.7, 0.3), eye=0.6, smile=0.4),
-                Actor('tiger', 'sit', at=TP, look=lambda tl, d: (-0.8, 0) if tl < 2.2 or tl > 5 else (0.9, 0.4),
-                      smile=0.9, brows=0.3, mood='alert', tilt=lambda tl, d: 0.1 * math.sin(tl * 2.2))])
+# ---- I'm not cross
+EP.shot('broke_it', lines=['t4'], pre=0.2, post=0.4, **EVE, cam=ct(1.9, 2.4), props_back=[pot(**BROKEN)], props_front=[tear('tiger', TP), tear('tiger', TP, side=-1, a=ease(0, 1, 4, 5))],
+        actors=[T(look=ease_look((-0.8, -0.1), (0.3, 0.7), 4.0, 5.0), head_dx=shaky(1.5), **SAD)])
+EP.shot('come_here', lines=['w4', 't5'], pre=0.2, gap=0.5, post=0.3, **EVE, cam=two(2.1, 2.3), props_back=[pot(**BROKEN)], props_front=[tear('tiger', TP)],
+        actors=[WH(look=TO_R, eye=0.9, brows=-0.8, smile=0.3, head_dx=ease(0, 14, 0.5, 2)), T(look=ease_look((0, 0.8), (-0.8, 0), 3.6, 4.4), eye=0.9, **SAD)])
+EP.shot('not_cross', lines=['w5'], pre=0.3, post=0.4, **EVE, cam=cw(1.8, 2.2), props_back=[pot(**BROKEN)], actors=[WH(look=TO_R, eye=0.85, brows=-0.7, smile=ease(0, 0.8, 5, 7), tilt=0.08)])
+EP.shot('when_small', lines=['w6'], pre=0.3, post=0.3, music='wise', **EVE, cam=two(2.15, 2.35), props_back=[pot(**BROKEN)],
+        actors=[WH(look=ease_look((0.8, 0), (-0.2, -0.5), 2.5, 3.5), eye=0.8, smile=0.7), T(look=TO_L, eye=1, brows=-0.7, smile=ease(-1, 0.3, 5, 8))])
+EP.shot('sitting_still', lines=['t6', 'w7'], pre=0.1, gap=0.4, post=0.4, **EVE, cam=cw(1.8, 2.1), props_back=[pot(**BROKEN)], actors=[WH(look=TO_R, eye=0.8, brows=-0.3, smile=1)])
+EP.shot('soil_back', lines=['t7', 'w8'], pre=0.3, gap=0.4, post=0.6, music='calm', **EVE, cam=move((520, 1330, 2.0), (520, 1330, 2.15)),
+        props_back=[pot(leaves=1, droop=1, pale=1, dug=ease(1, 0, 1.0, 2.6), lift=ease(1, 0, 0.8, 2.2), wet=ease(0, 1, 4.0, 5.4))],
+        props_front=[('ep10_drops', POT[0] + 22, POT[1] - 92, 1.2, dict(show=lambda tl, d: 1 if 3.4 < tl < 5.4 else 0))],
+        actors=[WH(look=TO_R, eye=0.8, smile=0.9), T(look=ease_look((0.9, 0.4), (-0.8, 0), 5.2, 6), brows=-0.4, smile=ease(-0.5, 0.6, 5, 7), paw_raise=lambda tl, d: 0.5 + 0.12 * math.sin(tl * 20) if tl < 2.6 else 0)])
+EP.shot('on_his_paws', lines=['n5'], pre=0.4, post=0.4, music='playful', **NOPUD, rays=0.3, fade=True, cam=move((500, 1330, 2.0), (510, 1335, 2.2)), props_back=[pot(leaves=1, droop=1, pale=0.9, wet=0.6)],
+        actors=[WH(look=(0.8, 0.2), eye=0.7, smile=0.8), T(look=lambda tl, d: (0.9, 0.3) if int(tl * 1.2) % 2 else (-0.4, -0.3), brows=0.4, tilt=giggle(0.05, 10), head_dx=shaky(1.2))])
+EP.shot('tiger_asks', lines=['t8'], pre=0.2, post=2.0, **NOPUD, rays=0.3, cam=ct(1.8, 2.3), props_back=[pot(leaves=1, droop=1, pale=0.9, wet=0.6)],
+        actors=[T(look=ease_look((0.2, 0.9), EYES, 2.0, 2.8), brows=-0.4, smile=0.6, tilt=ease(0, 0.14, 2.6, 4))])
+EP.shot('lifted', lines=['n6'], pre=0.6, post=0.6, card='Day four', music='reveal', **NOPUD, rays=0.35, cam=move((630, 1350, 2.7), (650, 1350, 3.1)), sfx=[(7.4, 'sparkle')],
+        props_back=[pot(leaves=1, droop=fr(1, 0.05, 0.12, 0.4), pale=fr(0.9, 0.0, 0.12, 0.5), wet=0.4, red=fr(0, 1, 0.52, 0.72))], actors=[T(look=(0.9, 0.2), eye=1.1, brows=-0.5, smile=fr(-0.4, 1.1, 0.4, 0.8), head_dx=6)])
+EP.shot('you_stayed', lines=['t9'], pre=0.3, post=0.9, **NOPUD, rays=0.4, cam=ct(1.9, 2.3, dx=30), props_back=[pot(leaves=1, droop=0.05, red=1, wet=0.3)], props_front=[tear('tiger', TP, a=ease(0, 1, 1.5, 2.3))],
+        actors=[T(look=(0.9, 0.2), eye=0.9, brows=-0.7, smile=1, head_dx=ease(0, 12, 0.5, 2))])
 
-EP.shot('checks', lines=['n2'], pre=0.4, post=0.5, card='Every morning', music='calm', **NOPUD, cam=move(CLOSE, (655, 1350, 3.3)),
-        props_back=[pot(leaves=fr(0, 1, 0.3, 0.62))],
-        actors=[Actor('tiger', 'sit', at=TP, look=(0.9, 0.35), mood='alert', head_dx=6, blink=False,
-                      brows=fr(0, 0.8, 0.7, 1.0))])
-
-EP.shot('stopped', lines=['t3'], pre=0.1, post=0.2, **NOPUD, cam=move(GROUP, (585, 1335, 2.45)),
-        props_back=[pot(leaves=1)],
-        actors=[Actor('whisker', 'sit', at=WP, look=(0.7, 0.2), eye=0.5, smile=0.4),
-                Actor('tiger', 'sit', at=TP, look=(-0.8, 0), brows=1.0, mood='alert', fur_spiky=0.5)])
-
-EP.shot('under', lines=['w3'], pre=0.7, post=1.4, music='reveal', cam=fixed(*WIDE), **NOPUD, fade=True,
-        props_back=[('ep10_veil', 0, 0, 1)], props_front=[('ep10_under', 0, 0, 1, dict(g=fr(0.16, 0.8)))],
-        actors=[Actor('tiger', 'sit', at=(292, 1120), scale=2.0, look=(0.8, 0.5), brows=0.6, mood='alert')])
-
-EP.shot('digs', lines=['n3', 'n3b'], pre=0.4, gap=0.3, post=0.6, card='Day five', music='tension', fade=True, **NOPUD,
-        cam=move((600, 1340, 2.3), (640, 1352, 2.9)),
-        props_back=[pot(leaves=1, dug=fr(0, 1, 0.3, 0.6), lift=fr(0, 1, 0.68, 0.84))],
-        actors=[Actor('whisker', 'curl', at=(400, 1470)),
-                Actor('tiger', 'sit', at=(575, 1444), look=(0.9, 0.5), mood='alert', head_dx=8, head_dy=6, brows=0.5,
-                      paw_raise=lambda tl, d: (0.35 + 0.65 * abs(math.sin(tl * 6.5))) if 0.28 < tl / d < 0.9 else 0.0)],
-        sfx=[(3.4, 'tap'), (4.1, 'tap'), (4.8, 'tap'), (5.5, 'tap')])
-
-EP.shot('droop', lines=['n4'], pre=0.4, post=0.6, music='sad', tod='sunset', **NOPUD, cam=move((650, 1352, 2.9), (655, 1350, 3.3)),
-        props_back=[pot(leaves=1, dug=1, lift=1, droop=fr(0, 1, 0.1, 0.6), pale=fr(0, 1, 0.2, 0.8))],
-        actors=[Actor('tiger', 'sit', at=TP, look=(0.9, 0.3), mood='alert', brows=-0.6, head_dy=5,
-                      eye=1.0, blink=False)])
-
-EP.shot('panic', lines=['t4'], pre=0.2, post=0.5, tod='sunset', **NOPUD, sfx=[(0.1, 'footsteps')],
-        cam=move((500, 1640, 1.6), (460, 1650, 1.85)),
-        actors=[Actor('whisker', 'curl', at=S['CARD'], eye=fr(0.0, 0.6, 0.1, 0.4), head_lift=fr(0, 0.4, 0.1, 0.4)),
-                Actor('tiger', 'run', at=(820, 1560), to=(620, 1775), move=(0, 1.3), look=(-0.8, 0), mood='alert',
-                      brows=-0.7, fur_spiky=1)])
-
-EP.shot('hardest', lines=['w4', 't5'], pre=0.4, gap=0.6, post=0.2, music='wise', tod='sunset', **NOPUD,
-        cam=move(GROUP, (590, 1335, 2.45)),
-        props_back=[pot(leaves=1, dug=1, lift=1, droop=1, pale=1)],
-        actors=[Actor('whisker', 'sit', at=WP, look=(0.8, 0.4), eye=0.55, smile=0.2),
-                Actor('tiger', 'sit', at=TP, look=(-0.8, 0.1), brows=-0.6, tilt=0.15, head_dy=6)])
-
-EP.shot('nothing', lines=['w5'], pre=0.9, post=1.1, tod='sunset', **NOPUD,
-        cam=move(frame_on(WP, 'whisker', zoom=3.0), frame_on(WP, 'whisker', zoom=3.4)),
-        props_back=[pot(leaves=1, dug=1, lift=1, droop=1, pale=1)],
-        actors=[Actor('whisker', 'sit', at=WP, look=(0.6, 0), eye=0.5, smile=0.6)])
-
-EP.shot('water', lines=['n5'], pre=0.4, post=0.7, music='calm', tod='sunset', **NOPUD,
-        cam=move((640, 1345, 2.5), (670, 1345, 2.7)),
-        props_back=[pot(leaves=1, droop=1, pale=1, dug=fr(1, 0, 0.05, 0.3), lift=fr(1, 0, 0.05, 0.3), wet=fr(0, 1, 0.55, 0.8))],
-        props_front=[('ep10_drops', POT[0] + 22, POT[1] - 92, 1.2, dict(show=lambda tl, d: 1 if 0.45 < tl / d < 0.75 else 0))],
-        actors=[Actor('tiger', 'sit', at=(575, 1444), look=(0.9, 0.5), brows=-0.4, head_dx=6, head_dy=5,
-                      paw_raise=lambda tl, d: (0.5 + 0.12 * math.sin(tl * 22)) if tl / d < 0.3 else 0.0),
-                Actor('megh', 'walk', at=(1000, 1480), to=(795, 1456), move=(0.8, 2.8), then='sit', look=(-0.8, 0.4),
-                      eye=0.85)],
-        sfx=[(3.2, 'drips')])
-
-EP.shot('sat', lines=['n6'], pre=0.4, post=0.5, **NOPUD, rays=0.3, fade=True, cam=move((600, 1350, 2.5), (590, 1350, 2.3)),
-        props_back=[pot(leaves=1, droop=1, pale=0.9, wet=0.6)],
-        actors=[Actor('tiger', 'curl', at=(520, 1452), eye=0.9, head_lift=0.35, look=(0.8, 0), face=-1)])
-
-EP.shot('lifted', lines=['n6b'], pre=0.4, post=0.6, card='Day four', music='reveal', **NOPUD, rays=0.35,
-        cam=move(CLOSE, (655, 1350, 3.3)),
-        props_back=[pot(leaves=1, droop=fr(1, 0.3, 0.2, 0.8), pale=fr(0.9, 0.3, 0.2, 0.9), wet=0.5)],
-        actors=[Actor('tiger', 'curl', at=(520, 1452), eye=1.0, head_lift=fr(0.3, 0.7, 0.3, 0.7))])
-
-EP.shot('redleaf', lines=['n6c'], pre=0.4, post=0.9, card='Day ten', **NOPUD, rays=0.4, cam=move((655, 1350, 3.3), (660, 1340, 3.5)),
-        props_back=[pot(leaves=1, droop=0.05, pale=0, wet=0.3, red=fr(0, 1, 0.2, 0.7))],
-        actors=[Actor('tiger', 'sit', at=TP, look=(0.9, 0.2), smile=fr(0, 1, 0.4, 0.8), mood='alert')])
-
+# ---- a year
 TL_CAM = (600, 1270, 2.0)
-EP.shot('rains', lines=['n7'], pre=0.5, post=0.5, music='calm', tod='dusk', rain=True, wet=1.0, fade=True, **NOPUD,
-        cam=fixed(*TL_CAM), props_back=[tree(fr(0.08, 0.36))],
-        actors=[Actor('tiger', 'curl', at=(520, 1452), eye=0.8, head_lift=0.3)])
-EP.shot('winter', lines=['n7b'], pre=0.5, post=0.5, tod='sunset', fade=True, **NOPUD, rays=0.2,
-        cam=fixed(*TL_CAM), props_back=[tree(fr(0.36, 0.64))],
-        actors=[Actor('tiger', 'curl', at=(520, 1452), scale=depth_scale(1452) * 1.1),
-                Actor('megh', 'curl', at=(400, 1462))])
-EP.shot('grew', lines=['n7c'], pre=0.5, post=1.0, music='reveal', fade=True, **NOPUD, rays=0.45,
-        cam=move(TL_CAM, (610, 1240, 1.85)), props_back=[tree(fr(0.64, 1.0, 0.0, 0.85))],
-        actors=[Actor('tiger', 'sit', at=(530, 1450), scale=BIG(1450), look=(0.7, -0.7), smile=0.8)])
-
-MW = (832, 1716)       # Mithu at the foot of the wall
-MSCALE = depth_scale(1716)
+EP.shot('seasons', lines=['n7'], pre=0.6, post=0.7, fade=True, music='calm', **EVE, rays=0.35, cam=move(TL_CAM, (610, 1240, 1.8)), props_back=[tree(fr(0.08, 1.0, 0.05, 0.9))],
+        actors=[Actor('tiger', 'sit', at=(530, 1450), scale=fr(depth_scale(1450), BIG(1450), 0.2, 0.9), look=(0.7, -0.6), smile=0.9)])
+MW, MSCALE = (770, 1722), depth_scale(1716) * 0.92
 
 
 def hops(tl, d):
@@ -619,56 +591,30 @@ def hops(tl, d):
     h = math.sin(math.pi * ph / 0.75) * 92 if ph < 0.75 else 0
     return (MW[0], MW[1] - h)
 
-
-EP.shot('mithu', lines=['m1'], pre=1.5, post=0.3, card='One year later', music='playful', fade=True, **NOPUD,
-        cam=move((820, 1500, 2.0), (810, 1500, 2.15)), props_back=[WALL, tree(1.0)],
-        actors=[Actor('tiger', 'walk', at=(380, 1740), to=(640, 1730), move=(0.6, 2.8), scale=BIG(1730),
-                      look=(0.8, 0), smile=0.3),
-                Path('mithu', 'sit', lambda tl, d: hops(tl, d) if tl < 1.7 else MW, scale=MSCALE,
-                     look=lambda tl, d: (0, -0.8) if tl < 1.7 else (-0.7, 0), brows=-0.7, mood='alert',
-                     paw_raise=lambda tl, d: 0.8 if tl < 1.7 and (tl % 1.7) < 0.75 else 0)],
-        sfx=[(0.75, 'thud')])
-
-EP.shot('walks', lines=['n8'], pre=0.3, post=0.6, music='calm', **NOPUD, rays=0.4,
-        cam=move((720, 1500, 1.6), (610, 1250, 1.95), 0.8, 6.0), props_back=[WALL, tree(1.0)],
-        actors=[Actor('tiger', 'walk', at=(640, 1730), to=(545, 1452), move=(0.8, 5.2), scale=BIG(1452),
-                      look=(0.7, -0.6), smile=0.4),
-                Actor('mithu', 'walk', at=(832, 1716), to=(440, 1462), move=(1.2, 6.0), look=(0.7, -0.8), mood='alert')])
-
-EP.shot('almost', lines=['t6'], pre=0.3, post=0.3, music='wise', **NOPUD, rays=0.4, cam=move((560, 1300, 2.2), (550, 1310, 2.4)),
-        props_back=[tree(1.0)],
-        actors=[Actor('mithu', 'sit', at=(440, 1462), look=(0.7, -0.5), mood='alert'),
-                Actor('tiger', 'sit', at=(545, 1452), scale=BIG(1452), look=(-0.7, 0.1), smile=0.4, brows=-0.2)])
-
-EP.shot('under2', lines=['t6b'], pre=0.6, post=1.2, music='reveal', cam=fixed(*WIDE), fade=True, **NOPUD,
-        props_back=[('ep10_veil', 0, 0, 1)], props_front=[('ep10_under', 0, 0, 1, dict(g=1.0, big=fr(0.25, 1.0, 0.0, 0.7)))],
-        actors=[Actor('tiger', 'sit', at=(275, 1130), scale=2.25, look=(0.8, 0.5), smile=0.6),
-                Actor('mithu', 'sit', at=(820, 1110), scale=1.9, look=(-0.8, 0.6), mood='alert')])
-
-EP.shot('looks', lines=['n9'], pre=0.4, post=1.0, music='calm', fade=True, **NOPUD, rays=0.45,
-        cam=move((560, 1280, 2.1), (590, 1230, 2.0)), props_back=[tree(1.0)],
-        actors=[Actor('mithu', 'sit', at=(440, 1462), look=(0.6, -0.9), mood='alert', tilt=0.12, blink=False),
-                Actor('tiger', 'sit', at=(545, 1452), scale=BIG(1452), look=(-0.7, 0.1), eye=0.7, smile=0.6)])
+T_WALL = (520, 1735)
+EP.shot('mithu', lines=['mi1'], pre=1.7, post=0.3, card='One year later', music='playful', fade=True, **NOPUD, cam=move((690, 1530, 1.8), (700, 1540, 2.0)), props_back=[WALL, tree(1.0)],
+        actors=[Actor('tiger', 'sit', at=T_WALL, scale=BIG(1735), look=(0.8, 0), smile=0.3, brows=-0.4),
+                Path('mithu', 'sit', lambda tl, d: hops(tl, d) if tl < 1.7 else MW, scale=MSCALE, look=lambda tl, d: (0, -0.8) if tl < 1.7 else (-0.7, 0), brows=lambda tl, d: 0.8 if tl < 5 else -1.0, smile=-1.5, eye=0.95)])
+EP.shot('with_me', lines=['t10'], pre=0.2, post=0.4, **NOPUD, cam=close('tiger', T_WALL, 1.8, 2.1, BIG(1735)), props_back=[WALL, tree(1.0)],
+        actors=[Actor('tiger', 'sit', at=T_WALL, scale=BIG(1735), look=TO_R, eye=0.9, brows=-0.4, smile=0.9, tilt=0.1)])
+MT, TT = (400, 1462), (560, 1452)
+EP.shot('nearly_lost', lines=['t11'], pre=0.5, post=0.4, music='wise', fade=True, **NOPUD, rays=0.4, cam=move((560, 1260, 1.9), (490, 1320, 2.2)), props_back=[tree(1.0)],
+        actors=[Actor('mithu', 'sit', at=MT, look=ease_look((0.6, -0.9), (0.8, -0.1), 3, 4), eye=1.1), Actor('tiger', 'sit', at=TT, scale=BIG(1452), look=ease_look((0.6, -0.7), (-0.7, 0.2), 2, 3), smile=0.6, brows=-0.4)])
+EP.shot('under2', lines=['mi2'], pre=0.5, post=1.0, music='reveal', cam=fixed(*WIDE), fade=True, **NOPUD, props_back=[('ep10_veil', 0, 0, 1)], props_front=[('ep10_under', 0, 0, 1, dict(g=1.0, big=fr(0.25, 1.0, 0.0, 0.7)))],
+        actors=[Actor('tiger', 'sit', at=(290, 1130), scale=2.1, look=(0.8, 0.5), smile=0.8), Actor('mithu', 'sit', at=(695, 1110), scale=1.9, look=(-0.8, 0.6), eye=1.1, smile=0.4)])
+EP.shot('sit_with_you', lines=['t12'], pre=0.3, post=0.8, music='home', fade=True, **NOPUD, rays=0.45, cam=move((480, 1320, 2.1), (490, 1310, 2.3)), props_back=[tree(1.0)],
+        actors=[Actor('mithu', 'sit', at=MT, look=TO_R, eye=1, smile=ease(0, 1.1, 1, 3), tilt=0.1), Actor('tiger', 'sit', at=TT, scale=BIG(1452), look=TO_L, eye=0.8, smile=1)])
 
 
 def last_jump(tl, d):
-    if tl < 3.4:
-        return hops(tl, d)
-    k = clamp((tl - 3.4) / 0.9)
+    k = clamp((tl - 0.9) / 0.9)
     top = (WALLXY[0] + 80, WALLXY[1] - 158)
     return (lerp(MW[0], top[0], k), lerp(MW[1], top[1], k) - math.sin(math.pi * k) * 70)
 
 
-EP.shot('again', lines=['n9b'], pre=0.4, post=1.3, music='playful', **NOPUD, cam=move((820, 1500, 2.0), (830, 1480, 2.2)),
-        props_back=[WALL, tree(1.0)],
-        actors=[Path('mithu', 'sit', last_jump, scale=MSCALE, look=(0, -0.6), mood='alert',
-                     smile=lambda tl, d: 1.0 if tl > 4.3 else 0.0,
-                     paw_raise=lambda tl, d: 0.8 if (tl < 3.4 and (tl % 1.7) < 0.75) or 3.4 <= tl < 4.2 else 0)],
-        sfx=[(0.75, 'thud'), (2.45, 'thud'), (4.3, 'bell')])
-
-EP.shot('end', lines=['w6'], pre=1.0, post=3.5, tod='sunset', music='finale', **NOPUD, cam=move((570, 1270, 1.7), (575, 1250, 1.82)),
-        props_back=[tree(1.0)],
-        actors=[Actor('megh', 'curl', at=(790, 1472), eye=0.0),
-                Actor('tiger', 'sit', at=(565, 1452), scale=BIG(1452), look=(0.5, -0.8), eye=0.8, smile=0.7),
-                Actor('mithu', 'sit', at=(468, 1466), look=(0.6, -0.8), smile=0.7),
-                Actor('whisker', 'curl', at=(350, 1496), eye=0.45, eye_open_r=0.45, smile=0.8, head_lift=0.2)])
+EP.shot('did_it', lines=['mi3'], pre=2.0, post=4.2, card='And one day...', fade=True, **NOPUD, rays=0.4, sfx=[(1.8, 'tada')], cam=move((690, 1510, 1.7), (690, 1480, 1.5), 3, 7), props_back=[WALL, tree(1.0)],
+        actors=[Actor('tiger', 'sit', at=T_WALL, scale=BIG(1735), look=(0.8, -0.4), smile=ease(0.3, 1.4, 1.8, 2.3), tilt=lambda tl, d: 0.07 * math.sin(tl * 7) if tl > 2 else 0),
+                Path('mithu', 'sit', last_jump, scale=MSCALE, look=ease_look((0, -0.6), (-0.7, 0.2), 1.9, 2.3), smile=ease(0, 1.4, 1.8, 2.2), paw_raise=lambda tl, d: 0.6 + 0.3 * math.sin(tl * 8) if tl > 2 else 0)])
+story_end(EP, 'mi3')
+EP.shot('end', lines=['w9'], pre=0.8, post=3.5, **EVE, music='wise', cam=move((540, 1240, 1.6), (540, 1225, 1.72)), props_back=[tree(1.0)],
+        actors=[Actor('whisker', 'sit', at=WP, look=EYES, eye=0.8, smile=0.9), Actor('tiger', 'curl', at=(545, 1466), scale=BIG(1452), eye=0.0, smile=0.8)])
