@@ -101,7 +101,7 @@ EP.shot('runs_in', lines=['t1'], pre=0.3, post=0.2, cam=move((420, 1560, 1.45), 
                 Actor('tiger', 'run', at=(1000, 1640), to=(640, 1740), move=(0, 1.3), then='sit', look=TO_W, mood='alert',
                       brows=1, fur_spiky=1)])
 EP.shot('come_here', lines=['w1'], pre=0.1, post=0.0, mud=0.85, cam=two(),
-        actors=[W(look=TO_T, eye=0.9, brows=-0.5, head_dy=4), T(look=TO_W, mood='alert', brows=1.1, smile=-1, fur_spiky=1)])
+        actors=[W(look=TO_T, eye=0.9, brows=-0.5, head_dy=4), T(look=TO_W, mood='alert', brows=1.1, smile=-1.2, fur_spiky=1)])
 EP.shot('angry', lines=['t2'], pre=0.0, post=0.0, mud=0.85, cam=Cam(*[(T_AT[0] + 8, T_AT[1] - 110, z) for z in (3.7, 4.0)], shake=0.25),
         actors=[T(look=(-0.5, -0.4), mood='alert', brows=1.4, smile=-1.6, fur_spiky=1, tilt=lambda tl, d: 0.03 * math.sin(tl * 20))])
 EP.shot('i_know', lines=['w2'], pre=0.3, post=0.3, mud=0.85, cam=close_w(),

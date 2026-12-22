@@ -302,7 +302,7 @@ def draw_head(ctx, P, hx, hy, s, eye_open=1.0, look=(0, 0), mouth=0.0, twitch=0.
         ctx.move_to(hx, ny + 5 * hs)
         ctx.line_to(hx, ny + 10 * hs)
         ctx.stroke()
-    elif smile <= -1:   # a clear little frown (smile -1 .. -2): sad or cross, readable on a phone
+    elif smile < -1:   # a clear little frown (smile below -1, to -2): sad or cross, readable on a phone
         d = min(-smile, 2) * 4 * hs
         ctx.move_to(hx, ny + 5 * hs)
         ctx.line_to(hx, ny + 10 * hs)
