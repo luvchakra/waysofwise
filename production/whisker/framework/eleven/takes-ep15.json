@@ -1,0 +1,227 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[warmly] Every night, somebody left a little saucer of milk out for मिठू. [sad] And every morning, the saucer was empty.",
+    "file": "eleven/mp3/narrator_178d137aea10fa32.mp3"
+   },
+   {
+    "id": "co4",
+    "text": "[whispers] So Tiger made a plan, with a big, heavy dustbin lid. [playful] But the lid had a plan of its own.",
+    "file": "eleven/mp3/narrator_eb195876f4b7766f.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[softly] Tiger had hidden behind a sack, and he had seen the thief. [whispers] It was कालू. Lap, lap, lap. All gone.",
+    "file": "eleven/mp3/narrator_33543d44a6b33848.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[whispers] And before the sun was up, there was Tiger, on the ledge, with the lid. And along came कालू. [softly] And Tiger pushed.",
+    "file": "eleven/mp3/narrator_d6e398bc4ef5bc8c.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[softly] कालू ran one way. The milk ran the other way. [sad] And little मिठू had no breakfast at all.",
+    "file": "eleven/mp3/narrator_2f3aad345c586586.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[thoughtful] So Tiger watched. And he saw something. When कालू came to sit in the sun, everybody else got up and went away.",
+    "file": "eleven/mp3/narrator_74629de0351d4e12.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[softly] And when the rain came, they all squeezed into the old blue drum. And nobody called कालू.",
+    "file": "eleven/mp3/narrator_9d3842f25a38b933.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[sad] Tiger found him under a scooter. He was dripping wet. And he looked very small.",
+    "file": "eleven/mp3/narrator_55767f2207615639.mp3"
+   },
+   {
+    "id": "n7",
+    "text": "[warmly] And the next morning, somebody was sitting beside the saucer, to keep it safe. It was कालू. And मिठू drank every single drop.",
+    "file": "eleven/mp3/narrator_a7020282b45a5857.mp3"
+   }
+  ],
+  "prompt": "[warmly] Every night, somebody left a little saucer of milk out for मिठू. [sad] And every morning, the saucer was empty.\n\n[whispers] So Tiger made a plan, with a big, heavy dustbin lid. [playful] But the lid had a plan of its own.\n\n[softly] Tiger had hidden behind a sack, and he had seen the thief. [whispers] It was कालू. Lap, lap, lap. All gone.\n\n[whispers] And before the sun was up, there was Tiger, on the ledge, with the lid. And along came कालू. [softly] And Tiger pushed.\n\n[softly] कालू ran one way. The milk ran the other way. [sad] And little मिठू had no breakfast at all.\n\n[thoughtful] So Tiger watched. And he saw something. When कालू came to sit in the sun, everybody else got up and went away.\n\n[softly] And when the rain came, they all squeezed into the old blue drum. And nobody called कालू.\n\n[sad] Tiger found him under a scooter. He was dripping wet. And he looked very small.\n\n[warmly] And the next morning, somebody was sitting beside the saucer, to keep it safe. It was कालू. And मिठू drank every single drop."
+ },
+ {
+  "role": "kitten",
+  "voice_id": "XvLoeRMiL61xTijlXYxl",
+  "lines": [
+   {
+    "id": "co2",
+    "text": "[sad] Somebody drank it. Again.",
+    "file": "eleven/mp3/kitten_5c52cb05121eb27a.mp3"
+   }
+  ],
+  "prompt": "[sad] Somebody drank it. Again."
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "co3",
+    "text": "[angry] I know who it was. And I'm going to GET him!",
+    "file": "eleven/mp3/tiger_cb7bb8a62675fa2f.mp3"
+   },
+   {
+    "id": "t1",
+    "text": "[angry] It's not FAIR! Mithu's so little! And कालू can catch his own dinner!",
+    "file": "eleven/mp3/tiger_d898f56d67f83c82.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[huffy] I'm so angry, my ears are hot.",
+    "file": "eleven/mp3/tiger_97dcd709bad39432.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[excited] I want to push the big lid on top of him. CLANG!",
+    "file": "eleven/mp3/tiger_09af669bbc70d4c9.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[giggles] On the nose?",
+    "file": "eleven/mp3/tiger_6de8b2b4833da91b.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[stubborn] Well, I won't miss.",
+    "file": "eleven/mp3/tiger_aecbdb9d792b0e62.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[crying out] Owww! My tail!",
+    "file": "eleven/mp3/tiger_1d59decf432ec1a2.mp3"
+   },
+   {
+    "id": "t7",
+    "text": "[crying] It didn't help, Whisker. It made everything worse.",
+    "file": "eleven/mp3/tiger_429e029d6a5bd0bf.mp3"
+   },
+   {
+    "id": "t8",
+    "text": "[sad] My tail hurts. [voice breaking] And Mithu's still hungry.",
+    "file": "eleven/mp3/tiger_35eeccf334a7523e.mp3"
+   },
+   {
+    "id": "t9",
+    "text": "[quietly] But what do we do about कालू?",
+    "file": "eleven/mp3/tiger_47f5ed33cf5a1b2e.mp3"
+   },
+   {
+    "id": "t10",
+    "text": "[softly] I was going to. But you look sad.",
+    "file": "eleven/mp3/tiger_0ea72e3149f8ed3d.mp3"
+   },
+   {
+    "id": "t11",
+    "text": "[gently] There's a place in the drum. [firmly] But Mithu's milk is Mithu's.",
+    "file": "eleven/mp3/tiger_c35f93ba1032490d.mp3"
+   },
+   {
+    "id": "t12",
+    "text": "[surprised] Whisker, I'm not angry any more. [curious] Where did it go?",
+    "file": "eleven/mp3/tiger_40e5afee845c7b9a.mp3"
+   },
+   {
+    "id": "t13",
+    "text": "[curious] Have you ever been so angry that your ears got hot? [softly] What did you do?",
+    "file": "eleven/mp3/tiger_7b89ed8ebcd1806b.mp3"
+   },
+   {
+    "id": "t14",
+    "text": "[sleepy] Whisker? Move up a bit. [softly] Kaalu's cold.",
+    "file": "eleven/mp3/tiger_61a97232ba9bdbe8.mp3"
+   }
+  ],
+  "prompt": "[angry] I know who it was. And I'm going to GET him!\n\n[angry] It's not FAIR! Mithu's so little! And कालू can catch his own dinner!\n\n[huffy] I'm so angry, my ears are hot.\n\n[excited] I want to push the big lid on top of him. CLANG!\n\n[giggles] On the nose?\n\n[stubborn] Well, I won't miss.\n\n[crying out] Owww! My tail!\n\n[crying] It didn't help, Whisker. It made everything worse.\n\n[sad] My tail hurts. [voice breaking] And Mithu's still hungry.\n\n[quietly] But what do we do about कालू?\n\n[softly] I was going to. But you look sad.\n\n[gently] There's a place in the drum. [firmly] But Mithu's milk is Mithu's.\n\n[surprised] Whisker, I'm not angry any more. [curious] Where did it go?\n\n[curious] Have you ever been so angry that your ears got hot? [softly] What did you do?\n\n[sleepy] Whisker? Move up a bit. [softly] Kaalu's cold."
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[gently] You're very angry.",
+    "file": "eleven/mp3/whisker_09556c715ab84946.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[softly] I'd be angry too. It isn't fair. [curious] What do you want to do?",
+    "file": "eleven/mp3/whisker_a9d5285678913f47.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[thoughtful] Hmm. A crow stole my fish once. I was so cross, I threw a stone at him. [amused] It bounced off the wall, and it hit me on the nose.",
+    "file": "eleven/mp3/whisker_b4c62562e205ca2f.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[chuckles] Right here. That crow laughed until sunset.",
+    "file": "eleven/mp3/whisker_46ac0476d428b3a2.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[gently] Oh, come here. Does it hurt?",
+    "file": "eleven/mp3/whisker_9c3fb54b92b21aa1.mp3"
+   },
+   {
+    "id": "w6",
+    "text": "[softly] I'm not cross with you. You wanted to look after her. [warmly] That's a good thing to want.",
+    "file": "eleven/mp3/whisker_7e22269b36379085.mp3"
+   },
+   {
+    "id": "w7",
+    "text": "[softly] Look up. They say there's a net up there, as wide as the sky. The holes look very big. [whispers] But nothing ever slips through. Let's just wait, and watch.",
+    "file": "eleven/mp3/whisker_e0ef56de305afd02.mp3"
+   },
+   {
+    "id": "w8",
+    "text": "[warmly] I think you let it in, out of the rain.",
+    "file": "eleven/mp3/whisker_e51d2bd4ae47dab6.mp3"
+   },
+   {
+    "id": "w9",
+    "text": "[gently] It's all right to be angry. Just come and tell somebody, before you pick up the lid.",
+    "file": "eleven/mp3/whisker_c7331b436d7db898.mp3"
+   },
+   {
+    "id": "w10",
+    "text": "[warmly] The big lid didn't help anybody, little one. [softly] Making room did.",
+    "file": "eleven/mp3/whisker_a68cf084eb924bfb.mp3"
+   }
+  ],
+  "prompt": "[gently] You're very angry.\n\n[softly] I'd be angry too. It isn't fair. [curious] What do you want to do?\n\n[thoughtful] Hmm. A crow stole my fish once. I was so cross, I threw a stone at him. [amused] It bounced off the wall, and it hit me on the nose.\n\n[chuckles] Right here. That crow laughed until sunset.\n\n[gently] Oh, come here. Does it hurt?\n\n[softly] I'm not cross with you. You wanted to look after her. [warmly] That's a good thing to want.\n\n[softly] Look up. They say there's a net up there, as wide as the sky. The holes look very big. [whispers] But nothing ever slips through. Let's just wait, and watch.\n\n[warmly] I think you let it in, out of the rain.\n\n[gently] It's all right to be angry. Just come and tell somebody, before you pick up the lid.\n\n[warmly] The big lid didn't help anybody, little one. [softly] Making room did."
+ },
+ {
+  "role": "bruno",
+  "voice_id": "HL5gV63zyFQqj0CXhajI",
+  "lines": [
+   {
+    "id": "k1",
+    "text": "[bitterly] Go on, then. Laugh.",
+    "file": "eleven/mp3/bruno_eb827bef4a6c94a7.mp3"
+   },
+   {
+    "id": "k2",
+    "text": "[quietly] Nobody keeps a place for me any more.",
+    "file": "eleven/mp3/bruno_133d3aca0da67135.mp3"
+   },
+   {
+    "id": "k3",
+    "text": "[softly] All right. [quietly] I'm sorry about the milk.",
+    "file": "eleven/mp3/bruno_1c175f16c846e3bd.mp3"
+   }
+  ],
+  "prompt": "[bitterly] Go on, then. Laugh.\n\n[quietly] Nobody keeps a place for me any more.\n\n[softly] All right. [quietly] I'm sorry about the milk."
+ }
+]

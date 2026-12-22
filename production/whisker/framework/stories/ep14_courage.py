@@ -1,48 +1,61 @@
-"""Episode 14: The Courage Not to Dare (bravery). Sheru the dog, the chemist's shop, the wall and the moth
-are episode props, registered here only (no shared framework changes)."""
+"""Episode 14: Tiger and the Big Dog Dare (was: The Courage Not to Dare) (bravery). Remade 2026-12-22 like season 1: Tiger tells Whisker he is scared,
+Whisker tells how he once jumped half a drain, and Tiger says a small no. Voices: ElevenLabs (tts='eleven').
+Sheru the dog, the chemist's shop, the wall and the moth are episode props, registered here only."""
 import numpy as np
 from whisker.engine import *
+from whisker.remake import *
 from whisker import score as _sc
 
 S = SPOTS
 EP = Episode(
-    id='ep14', title='The Courage Not to Dare',
-    nugget="True courage doesn't need to prove itself.",
-    nugget_sub="Sometimes it is saying no when everyone is watching, and stepping forward, calmly, when someone truly needs you.",
-    source='Tao Te Ching, chapter 73', tod='sunset', rain=False, seed=14)
+    id='ep14', title='Tiger and the Big Dog Dare',
+    nugget='Sometimes brave is very, very quiet.',
+    source='Tao Te Ching, chapter 73', tod='sunset', rain=False, seed=14, rules=True, tts='eleven')
 
 EP.lines([
-    ('n1', 'narrator', 'At the far end of the lane lived Sheru, the big brown street dog.'),
-    ('n1b', 'narrator', "He did not like cats anywhere near his patch, outside the chemist's shop."),
-    ('k1', 'kaalu', "A real cat would walk right past Sheru's nose. Slowly. Tail up."),
-    ('k1b', 'kaalu', 'Unless some cats are scared.'),
-    ('t1', 'tiger', "I'm not scared!"),
-    ('k2', 'kaalu', 'Prove it. Tomorrow. Everyone will watch.'),
-    ('n2', 'narrator', "That night, Tiger couldn't sleep."),
-    ('t2', 'tiger', "If I don't do it, everyone will think I'm a coward. Whisker, what does a brave cat do?"),
-    ('w1', 'whisker', 'There are two kinds of brave. One is brave enough to dare. That kind often gets killed.'),
-    ('w2', 'whisker', 'The other is brave enough not to dare. That kind lives, to be brave again.'),
-    ('t3', 'tiger', 'But not daring looks like being scared.'),
-    ('w3', 'whisker', 'Yes. That is why it takes more courage.'),
-    ('n3', 'narrator', 'Every cat in the alley had come.'),
-    ('k3', 'kaalu', 'Well?'),
-    ('t4', 'tiger', "No. I'm not doing it."),
-    ('t4b', 'tiger', "Walking past a dog to prove something to you isn't brave. It's just silly."),
-    ('n4', 'narrator', "Kaalu laughed. A few others laughed too. But Tiger didn't look away."),
-    ('n5', 'narrator', 'Just then, little Mithu went tumbling off the end of the wall, chasing a moth...'),
-    ('n6', 'narrator', '...and landed right in front of Sheru.'),
-    ('n6b', 'narrator', 'Sheru growled. Mithu froze.'),
-    ('n7', 'narrator', 'On the wall, nobody moved.'),
-    ('n7b', 'narrator', 'Tiger was already walking.'),
-    ('n8', 'narrator', 'Not running. Not hissing. Slowly, quietly, the way Whisker walked through everything.'),
-    ('n9', 'narrator', 'Tiger stood between the kitten and the dog, and simply waited. Calm, like a stone in a river.'),
-    ('n10', 'narrator', 'After a long, long moment, Sheru huffed, laid his head on his paws, and closed his eyes.'),
-    ('n11', 'narrator', 'Tiger and Mithu walked back up the lane together. Nobody on the wall said a word.'),
-    ('t5', 'tiger', 'I was so scared, Whisker. Both times.'),
-    ('w4', 'whisker', 'That is the only kind of brave there is, little one.'),
-    ('w4b', 'whisker', "The kind that's scared, and does the right thing anyway."),
-    ('w5', 'whisker', "True courage doesn't need to prove itself."),
+    ('co1', 'narrator', '[warmly] What does a brave cat look like? [playful] Is he big? Is he loud? Does he walk right up to dogs?'),
+    ('co2', 'kaalu', '[mocking] Are you scared, little Tiger?'),
+    ('co3', 'tiger', "[defensive] I'm NOT scared!"),
+    ('co4', 'narrator', '[whispers] But Tiger was scared. He was very scared. And tomorrow, the whole alley was coming to watch.'),
+    ('n1', 'narrator', "[warmly] At the end of the lane, outside the chemist's shop, lived Sheru. Sheru was a very big dog. And he did not like cats anywhere near his patch."),
+    ('k1', 'kaalu', "[slyly] A real cat would walk right past Sheru's nose. Slowly. With his tail up."),
+    ('t1', 'tiger', '[nervous] Well... I could do that.'),
+    ('k2', 'kaalu', "[mocking] Then do it. Tomorrow. We'll all come and watch."),
+    ('n2', 'narrator', "[softly] That night, Tiger couldn't sleep."),
+    ('t2', 'tiger', "[whispers] Whisker? If I don't do it, they'll all laugh at me. [voice breaking] But if I do it, Sheru might bite me."),
+    ('w1', 'whisker', "[gently] Oh, Tiger. That's a very big worry to take to bed. [softly] I'm glad you told me."),
+    ('t3', 'tiger', "[sad] Kaalu's never scared of anything."),
+    ('w2', 'whisker', '[chuckles] Is that what he told you?'),
+    ('w3', 'whisker', "[thoughtful] When I was as small as you, somebody dared me to jump over the big drain. [softly] My whole tummy said no. But I didn't want them to laugh at me."),
+    ('t4', 'tiger', '[curious] Did you jump it?'),
+    ('w4', 'whisker', '[amused] I jumped half of it. [laughs] I smelled for a week.'),
+    ('t5', 'tiger', '[giggles] Poor Whisker!'),
+    ('w5', 'whisker', "[softly] I wish I'd listened to my tummy. [gently] What does yours say?"),
+    ('t6', 'tiger', '[quietly] It says no. [nervous] But saying no is even scarier than the dog.'),
+    ('w6', 'whisker', "[warmly] I know it is. [softly] Whatever you say tomorrow, you're coming home to me."),
+    ('n3', 'narrator', '[softly] The next evening, everybody came.'),
+    ('k3', 'kaalu', '[slyly] Well? Off you go.'),
+    ('t7', 'tiger', "[nervous] No. [bravely] No, thank you. I don't want to. And I'm not going to."),
+    ('n4', 'narrator', "[sad] Kaalu laughed, and laughed. And Tiger's ears went very hot. But he didn't change his mind."),
+    ('n5', 'narrator', '[playful] And just then, little Mithu saw a moth. She reached... and she reached... [gasps] and she fell right off the wall!'),
+    ('n6', 'narrator', '[whispers] She landed right in front of Sheru. And Sheru growled.'),
+    ('m1', 'mithu', '[scared] Tiger! Help!'),
+    ('n7', 'narrator', '[whispers] Nobody on the wall moved. Not even Kaalu. [softly] But Tiger was already walking.'),
+    ('t8', 'tiger', "[nervous] Hello, Sheru. [softly] She's only little. She fell. We're just going home."),
+    ('n8', 'narrator', "[softly] He didn't run. He didn't hiss. He stood in front of Mithu, with his heart going bump, bump, bump. And he waited."),
+    ('n9', 'narrator', '[relieved] And then that big, big dog went... huff. And he put his head down on his paws, and he shut his eyes.'),
+    ('t9', 'tiger', "[whispers] Come on, Mithu. Nice and slowly. I've got you."),
+    ('n10', 'narrator', '[warmly] And when they came back, nobody was laughing at all.'),
+    ('k4', 'kaalu', "[quietly] I was too scared. [softly] I couldn't move."),
+    ('t10', 'tiger', '[gently] I was scared too, Kaalu. [whispers] My knees are still wobbling.'),
+    ('t11', 'tiger', '[softly] I was so scared, Whisker. Both times.'),
+    ('w7', 'whisker', '[warmly] I know. I was watching you. [softly] I was scared too. And I was so proud.'),
+    ('t12', 'tiger', '[curious] Did anybody ever dare you to do something? [softly] What did your tummy say?'),
+    ('w8', 'whisker', "[gently] It's all right to say no. I'd still think you were brave."),
+    ('t13', 'tiger', "[yawns] Whisker? My tummy's saying something else now. [sleepy] It says... goodnight."),
+    ('w9', 'whisker', "[warmly] Brave isn't always big and loud, little one. [softly] Sometimes it's one very small no."),
 ])
+
 
 # ------------------------------------------------------------------ episode props
 D_BODY, D_SHADE, D_LIGHT, D_EAR = '#a06c3a', '#7d5129', '#d2a56e', '#5e3d1f'
@@ -341,7 +354,6 @@ class Path(Actor):
         self.at = (x, y)
         super().draw(ctx, tl, tg, d, ep)
 
-
 # ------------------------------------------------------------------ staging
 NOPUD = dict(puddle_on=False)
 SHOP = ('chemist', 350, 1196, 0.5)
@@ -355,101 +367,98 @@ def dog(**k):
 
 WY = 1640                                   # top of the wall
 WALL = ('brickwall', 330, WY, 1.0)
-WS = 0.85
-MX, GX, TX, KX, BX = 405, 535, 675, 825, 965    # Mithu, Megh, Tiger, Kaalu, Bruno on the wall
+WS = 0.8
+MX, GX, TX, KX = 408, 520, 640, 778         # Mithu, Megh, Tiger, Kaalu on the wall
 on_wall = lambda ch, x, **k: Actor(ch, 'sit', at=(x, WY + 4), scale=WS, **k)
-GROUP = (690, 1450, 1.45)
-T_CLOSE = (TX, 1485, 2.7)
+ONW = dict(props_back=[WALL])
+GROUP = (620, 1490, 1.45)
+twall = lambda k0=1.8, k1=2.2: close('tiger', (TX, WY + 4), k0, k1, scale=WS)
+TK = lambda z0=2.2, z1=2.35: move((715, 1520, z0), (715, 1515, z1))        # Tiger and Kaalu
 # night: Whisker and Tiger on two blue drums
 DR1, DR2 = ('drum', 385, 1725, 1.05), ('drum', 645, 1725, 1.05)
-W_DRUM, T_DRUM = (392, 1486), (645, 1486)
-NIGHT = dict(tod='night', tint=(0.74, 0.8, 1.02), glow=1.0, **NOPUD)
-TWO = (515, 1350, 1.9)
-MITHU_DOWN = (692, 1236)
-T_STAND = (618, 1240)
+W_DRUM, T_DRUM = (400, 1486), (640, 1486)
+NIGHT = dict(tod='night', tint=(0.78, 0.83, 1.02), glow=1.0, **NOPUD, props_front=[DR1, DR2])
+TWO = lambda z0=1.85, z1=2.0: move((505, 1370, z0), (505, 1365, z1))
+W_D = lambda **k: Actor('whisker', 'sit', at=W_DRUM, scale=0.72, tail_side=-1, **k)
+T_D = lambda **k: Actor('tiger', 'sit', at=T_DRUM, scale=0.78, **k)
+cwd = lambda k0=1.7, k1=2.0: close('whisker', W_DRUM, k0, k1, scale=0.72)
+ctd = lambda k0=1.8, k1=2.2: close('tiger', T_DRUM, k0, k1, scale=0.78)
+MITHU_DOWN = (700, 1236)
+T_STAND = (612, 1240)
 GS = depth_scale(1236)
+DUSK = dict(tod='dusk', **NOPUD)
+RUDE = dict(smile=1, brows=0.8)
 
-EP.shot('title', dur=4.0, cam=move((540, 760, 1.02), (540, 960, 1.02)), music='intro', **NOPUD, rays=0.3,
-        props_back=[SHOP, dog()])
-EP.shot('sheru', lines=['n1', 'n1b'], pre=0.3, gap=0.4, post=0.4, **NOPUD, rays=0.25,
-        cam=move((500, 1090, 1.7), (450, 1110, 2.9)), sfx=[(7.2, 'growl_low')],
-        props_back=[SHOP, dog(head=ease(0, 1, 5.8, 6.8), eye=ease(0, 0.8, 5.6, 6.2), growl=ease(0, 0.6, 6.9, 7.8))])
-EP.shot('dare', lines=['k1', 'k1b'], pre=0.3, gap=0.4, post=0.3, music='playful', **NOPUD,
-        cam=move(GROUP, (745, 1470, 1.85)), props_back=[WALL],
-        actors=[on_wall('mithu', MX, look=(-0.6, -0.4)),
-                on_wall('megh', GX, look=(0.7, 0.1), tilt=0.1),
-                on_wall('tiger', TX, look=(0.7, 0.3), brows=ease(0, 0.8), smile=0),
-                on_wall('kaalu', KX, look=lambda tl, d: (-0.9 if tl > d * 0.55 else 0, 0), smile=1, brows=0.8,
-                        tilt=lambda tl, d: -0.12 if tl > d * 0.55 else 0.05, tail=0.6),
-                on_wall('bruno', BX, look=(-0.7, 0.2), eye=0.8)])
-EP.shot('not_scared', lines=['t1'], pre=0.3, post=0.5, music='tension', **NOPUD,
-        cam=move(T_CLOSE, (TX, 1485, 3.0), shake=0.15), props_back=[WALL],
-        actors=[on_wall('megh', GX, look=(0.8, 0)),
-                on_wall('tiger', TX, look=(0.8, -0.1), brows=1.2, mood='alert', fur_spiky=1),
-                on_wall('kaalu', KX, look=(-0.9, 0), smile=1, brows=0.8)])
-EP.shot('prove', lines=['k2'], pre=0.3, post=0.5, **NOPUD, cam=move((750, 1470, 2.1), (760, 1470, 2.3)), props_back=[WALL],
-        actors=[on_wall('megh', GX, look=(0.8, 0.1), brows=-0.3),
-                on_wall('tiger', TX, look=(0.6, 0.5), brows=0.5, fur_spiky=ease(1, 0.3), head_dy=ease(0, 10)),
-                on_wall('kaalu', KX, look=(-0.9, 0.1), smile=1, brows=1, tilt=-0.15),
-                on_wall('bruno', BX, look=(-0.7, 0.4), eye=0.7, brows=-0.4)])
-EP.shot('night', lines=['n2', 't2'], pre=0.7, gap=0.8, post=0.4, fade=True, music='sad', **NIGHT,
-        cam=move((640, 430, 1.3), TWO, 0.3, 4.2), props_front=[DR1, DR2],
-        actors=[Actor('whisker', 'curl', at=W_DRUM, scale=0.62, eye=0.25, eye_open_r=0.25),
-                Actor('tiger', 'sit', at=T_DRUM, scale=0.8, look=lambda tl, d: (0.2, -0.8) if tl < 7 else (-0.8, 0.1),
-                      brows=-0.5, head_dy=4)])
-EP.shot('two_kinds', lines=['w1', 'w2'], pre=0.4, gap=0.7, post=0.5, music='wise', **NIGHT,
-        cam=move((430, 1400, 2.5), (420, 1400, 3.0)), props_front=[DR1, DR2],
-        actors=[Actor('whisker', 'curl', at=W_DRUM, scale=0.62, eye=0.55, eye_open_r=0.55, head_lift=0.35, look=(0.6, -0.2),
-                      smile=0.3),
-                Actor('tiger', 'sit', at=T_DRUM, scale=0.8, look=(-0.8, 0.1), brows=-0.3)])
-EP.shot('looks_scared', lines=['t3', 'w3'], pre=0.3, gap=0.8, post=0.5, **NIGHT,
-        cam=move(TWO, (515, 1360, 2.1)), props_front=[DR1, DR2],
-        actors=[Actor('whisker', 'curl', at=W_DRUM, scale=0.62, eye=0.5, eye_open_r=0.5, head_lift=0.35, look=(0.7, 0),
-                      smile=0.6),
-                Actor('tiger', 'sit', at=T_DRUM, scale=0.8, look=(-0.8, 0.2), brows=-0.6, tilt=0.15)])
-EP.shot('next_evening', lines=['n3', 'k3'], pre=1.0, gap=0.9, post=0.5, card='The next evening', fade=True,
-        music='tension', tod='dusk', **NOPUD, cam=move((560, 1230, 1.12), (700, 1450, 1.5), 0.5, 5.5),
+# ---- cold open
+EP.shot('cold1', lines=['co1'], pre=0.5, post=0.2, music='calm', **NOPUD, rays=0.3, **ONW, cam=twall(1.6, 2.0),
+        actors=[on_wall('tiger', TX, look=ease_look((0, 0.2), (-0.8, -0.3), 4.5, 5.5), eye=1, brows=-0.3, smile=0.2)])
+EP.shot('cold2', lines=['co2', 'co3'], pre=0.1, gap=0.2, post=0.4, **NOPUD, **ONW, cam=TK(),
+        actors=[on_wall('tiger', TX, look=(0.8, -0.1), brows=lambda tl, d: -0.6 if tl < 2.9 else 1.2, mood='alert', smile=-1.2, fur_spiky=ease(0, 1, 2.6, 3.1)),
+                on_wall('kaalu', KX, look=(-0.9, 0.1), tilt=-0.12, **RUDE)])
+EP.shot('cliffhanger', lines=['co4'], pre=0.3, post=0.9, **NOPUD, **ONW, cam=twall(1.7, 2.3),
+        actors=[on_wall('tiger', TX, look=ease_look((0.5, 0), (0, 0.8), 1.5, 2.5), eye=1, brows=-0.9, smile=-1.2, head_dx=shaky(1.2))])
+intro_slot(EP, **NOPUD)
+EP.shot('title', dur=4.2, cam=move((540, 760, 1.02), (540, 960, 1.02)), music='intro', **NOPUD, rays=0.3, props_back=[SHOP, dog()])
+
+# ---- the dare
+EP.shot('sheru', lines=['n1'], pre=0.4, post=0.4, fade=True, music='morning', **NOPUD, rays=0.25,
+        cam=move((500, 1090, 1.7), (450, 1110, 2.8)), sfx=[(9.6, 'growl_low')],
+        props_back=[SHOP, dog(head=ease(0, 1, 7.4, 8.4), eye=ease(0, 0.8, 7.2, 7.8), growl=ease(0, 0.6, 8.6, 9.6))])
+EP.shot('dare', lines=['k1'], pre=0.3, post=0.3, music='playful', **NOPUD, **ONW, cam=move(GROUP, (640, 1500, 1.6)),
+        actors=[on_wall('mithu', MX, look=(0.8, -0.1)), on_wall('megh', GX, look=(0.7, 0.1), brows=-0.3),
+                on_wall('tiger', TX, look=(0.8, 0), brows=-0.4), on_wall('kaalu', KX, look=(-0.7, 0), tilt=lambda tl, d: 0.06 * math.sin(tl * 1.8), **RUDE)])
+EP.shot('do_it', lines=['t1', 'k2'], pre=0.2, gap=0.3, post=0.6, **NOPUD, **ONW, cam=TK(2.1, 2.35),
+        actors=[on_wall('tiger', TX, look=ease_look((0.8, 0), (0, 0.8), 5, 6), brows=-0.8, smile=-0.8, head_dy=ease(0, 8, 5, 6)),
+                on_wall('kaalu', KX, look=(-0.9, 0.1), tilt=-0.12, **RUDE)])
+
+# ---- what does your tummy say?
+EP.shot('night', lines=['n2'], pre=0.8, post=0.4, fade=True, music='sad', **NIGHT, cam=move((520, 560, 1.3), (515, 1380, 1.7), 0.3, 3.6),
+        actors=[W_D(eye=0.0, smile=0.3), T_D(look=(0.2, -0.8), eye=1, brows=-0.7, smile=-0.8)])
+EP.shot('worry', lines=['t2'], pre=0.3, post=0.4, **NIGHT, cam=ctd(1.8, 2.3),
+        actors=[T_D(look=ease_look((-0.8, 0), (0, 0.7), 4.5, 5.5), eye=1, head_dy=ease(0, 6, 5, 6), **SAD)])
+EP.shot('told_me', lines=['w1'], pre=0.3, post=0.3, **NIGHT, cam=TWO(1.8, 1.95),
+        actors=[W_D(look=TO_R, eye=ease(0.2, 0.85, 0, 0.8), brows=-0.7, smile=0.5, tilt=0.07), T_D(look=TO_L, brows=-0.8, smile=-1.1)])
+EP.shot('never_scared', lines=['t3', 'w2'], pre=0.2, gap=0.4, post=0.4, music='calm', **NIGHT, cam=TWO(1.9, 2.05),
+        actors=[W_D(look=TO_R, eye=0.8, smile=1), T_D(look=ease_look((0, 0.7), (-0.7, 0), 2.6, 3.4), brows=-0.6, smile=-0.8)])
+EP.shot('drain', lines=['w3'], pre=0.3, post=0.3, music='wise', **NIGHT, cam=cwd(1.7, 2.1),
+        actors=[W_D(look=ease_look((0.7, 0), (-0.3, -0.5), 1.8, 2.8), eye=0.8, brows=ease(0, -0.7, 4, 6), smile=0.3)])
+EP.shot('half_of_it', lines=['t4', 'w4', 't5'], pre=0.1, gap=0.3, post=0.5, music='playful', **NIGHT, cam=TWO(1.9, 2.1), sfx=[(4.0, 'plop')],
+        actors=[W_D(look=ease_look((0.7, 0), (0.2, 0.5), 3.5, 4.5), eye=0.75, smile=1.2), T_D(look=TO_L, eye=1, smile=ease(0, 1.3, 3.4, 4.6), tilt=lambda tl, d: 0.07 * math.sin(tl * 9) if tl > 5 else 0.05)])
+EP.shot('tummy', lines=['w5', 't6'], pre=0.3, gap=0.5, post=0.4, music='calm', **NIGHT, cam=TWO(1.9, 2.1),
+        actors=[W_D(look=TO_R, eye=0.8, brows=-0.4, smile=0.5, tilt=0.06), T_D(look=lambda tl, d: (-0.7, 0) if tl < 5 or tl > 7 else (0, 0.8), eye=1, brows=-0.8, smile=-0.8)])
+EP.shot('coming_home', lines=['w6'], pre=0.3, post=0.7, **NIGHT, cam=TWO(1.95, 2.2),
+        actors=[W_D(look=TO_R, eye=0.75, smile=1, tilt=0.09), T_D(look=TO_L, eye=0.9, brows=-0.4, smile=ease(-0.5, 0.8, 3, 4.5))])
+
+# ---- one small no
+EP.shot('next_evening', lines=['n3', 'k3'], pre=1.0, gap=0.7, post=0.4, card='The next evening', fade=True,
+        music='tension', **DUSK, cam=move((560, 1330, 1.15), (630, 1480, 1.5), 0.5, 4.5),
         props_back=[SHOP, dog(), WALL],
-        actors=[on_wall('mithu', MX, look=(-0.7, -0.5), smile=0.6),
-                on_wall('megh', GX, look=(0.7, 0.2), brows=-0.4),
-                on_wall('tiger', TX, look=(0, 0.6), brows=-0.3, head_dy=8),
-                on_wall('kaalu', KX, look=(-0.9, 0), smile=1, brows=0.8, tilt=-0.12, tail=0.6),
-                on_wall('bruno', BX, look=(-0.8, 0.1), eye=0.8)])
-EP.shot('no', lines=['t4', 't4b'], pre=1.0, gap=0.7, post=0.6, music='reveal', tod='dusk', **NOPUD,
-        cam=move((TX, 1485, 3.0), (720, 1480, 2.2), 2.0, 5.0), props_back=[WALL],
-        actors=[on_wall('megh', GX, look=(0.8, 0), smile=ease(0, 0.6, 3, 5)),
-                on_wall('tiger', TX, look=lambda tl, d: (0, 0.5) if tl < 1.0 else (0.85, -0.05),
-                        eye=lambda tl, d: 0.15 if tl < 1.0 else 1, brows=0.5, head_dy=ease(8, -4, 0.6, 1.4)),
-                on_wall('kaalu', KX, look=(-0.9, 0), smile=ease(1, 0, 1.5, 3), brows=0.6),
-                on_wall('bruno', BX, look=(-0.8, 0), eye=0.9)])
-EP.shot('laugh', lines=['n4'], pre=0.3, post=0.5, music='tension', tod='dusk', **NOPUD,
-        cam=move((720, 1470, 1.7), (690, 1480, 2.5)), props_back=[WALL],
-        actors=[on_wall('megh', GX, look=(0.8, 0.1), brows=-0.5),
-                on_wall('tiger', TX, look=(0.85, -0.05), brows=0.3, head_dy=-2, tail=0.2),
-                on_wall('kaalu', KX, look=(-0.6, -0.5), eye=0.25, smile=1,
-                        mouth=lambda tl, d: abs(math.sin(tl * 9)) * (0.9 if tl < d * 0.55 else 0),
-                        tilt=lambda tl, d: 0.14 * math.sin(tl * 9) * (1 if tl < d * 0.55 else 0),
-                        head_dy=lambda tl, d: -8 * abs(math.sin(tl * 9)) * (1 if tl < d * 0.55 else 0)),
-                on_wall('bruno', BX, look=(-0.7, 0), smile=ease(0.8, 0, 3, 5), eye=0.7)])
+        actors=[on_wall('mithu', MX, look=(-0.7, -0.5), smile=0.6), on_wall('megh', GX, look=(0.7, 0.2), brows=-0.4),
+                on_wall('tiger', TX, look=(0, 0.6), brows=-0.6, smile=-0.6, head_dy=8), on_wall('kaalu', KX, look=(-0.9, 0), tilt=-0.12, tail=0.6, **RUDE)])
+EP.shot('no', lines=['t7'], pre=1.0, post=0.6, **DUSK, **ONW, cam=twall(1.9, 2.3),
+        actors=[on_wall('tiger', TX, look=lambda tl, d: (0, 0.5) if tl < 1.0 else (0.8, -0.05), eye=lambda tl, d: 0.1 if tl < 1.0 else 1,
+                        brows=ease(-0.8, 0.4, 2, 3.2), smile=-0.3, head_dy=ease(8, -4, 1.8, 3))])
+EP.shot('laugh', lines=['n4'], pre=0.3, post=0.5, music='sad', **DUSK, **ONW, cam=TK(2.0, 2.35),
+        actors=[on_wall('tiger', TX, look=ease_look((0.8, 0), (0, 0.7), 2, 3.5), brows=-0.8, smile=-1.3),
+                on_wall('kaalu', KX, look=(-0.6, -0.5), eye=0.25, smile=1, mouth=lambda tl, d: abs(math.sin(tl * 9)) * (0.9 if tl < 3.6 else 0),
+                        tilt=lambda tl, d: 0.14 * math.sin(tl * 9) * (1 if tl < 3.6 else 0))])
+
+# ---- Mithu falls
+T_FALL = 7.2                                 # seconds into the shot when she slips
 
 
 def mithu_leap(tl, d):
-    t0 = d * 0.7
-    if tl < t0:
-        return MX, WY + 4, 'sit'
-    k = (tl - t0) / 1.0
-    return MX - 250 * k, WY - 20 - 330 * k + 760 * k * k, 'run'
+    if tl < T_FALL:
+        return MX - 14 * smooth((tl - 3) / 3), WY + 4, 'sit'
+    k = (tl - T_FALL) / 1.0
+    return MX - 14 - 230 * k, WY - 20 - 330 * k + 760 * k * k, 'run'
 
 
-moth_x = lambda tl, d: lerp(330, 150, smooth((tl - d * 0.55) / 1.6))
-EP.shot('moth', lines=['n5'], pre=0.5, post=0.3, music='playful', tod='dusk', **NOPUD,
-        cam=move((520, 1470, 1.9), (470, 1500, 1.9), 2.5, 4.5), props_back=[WALL],
-        props_front=[('moth', moth_x, lambda tl, d: 1440 + 30 * math.sin(tl * 2.2), 1.0)],
-        sfx=[(0.3, 'meow')],
-        actors=[Path('mithu', mithu_leap, scale=WS, look=(-0.8, -0.7), smile=1, paw_raise=lambda tl, d: 0.8 * abs(math.sin(tl * 4)),
-                     face=-1),
-                on_wall('megh', GX, look=(0.7, 0.2)),
-                on_wall('tiger', TX, look=(0.85, -0.05), brows=0.3)])
+moth_x = lambda tl, d: lerp(330, 170, smooth((tl - T_FALL + 1) / 1.6))
+EP.shot('moth', lines=['n5'], pre=0.5, post=0.4, music='playful', **DUSK, cam=move((500, 1490, 1.75), (460, 1500, 1.75), 5.5, 7.5), **ONW,
+        props_front=[('moth', moth_x, lambda tl, d: 1440 + 30 * math.sin(tl * 2.2), 1.0)], sfx=[(T_FALL, 'slide_down')],
+        actors=[Path('mithu', mithu_leap, scale=WS, look=(-0.8, -0.7), smile=1, paw_raise=lambda tl, d: 0.9 * abs(math.sin(tl * 2.4)), face=-1),
+                on_wall('megh', GX, look=(0.7, 0.2)), on_wall('tiger', TX, look=(0.3, 0.7), brows=-0.7, smile=-1.1)])
 
 
 def mithu_fall(tl, d):
@@ -460,50 +469,58 @@ def mithu_fall(tl, d):
 
 def mithu_down(shiver=1.4, **k):
     return Path('mithu', lambda tl, d: (MITHU_DOWN[0] + math.sin(tl * 46) * shiver, MITHU_DOWN[1], 'sit'), scale=GS, **k)
-EP.shot('lands', lines=['n6', 'n6b'], pre=0.8, gap=1.0, post=0.5, music='tension', tod='dusk', **NOPUD,
-        cam=move((500, 1130, 2.0), (510, 1140, 2.5), 0.6, 6.0, shake=0.25), sfx=[(0.55, 'thud'), (3.2, 'growl')],
-        props_back=[SHOP, dog(head=ease(0, 1, 0.9, 1.7), eye=ease(0, 1, 0.7, 1.1), growl=ease(0, 1, 2.6, 3.6), look=1)],
-        actors=[Path('mithu', mithu_fall, scale=GS, look=(-0.9, 0), mood='alert', brows=-0.8, fur_spiky=ease(0, 1, 1.0, 2.0))])
-EP.shot('frozen', lines=['n7', 'n7b'], pre=0.4, gap=1.0, post=0.6, music='none', tod='dusk', **NOPUD,
-        cam=move((700, 1460, 1.6), (690, 1470, 2.0)), props_back=[WALL], sfx=[(0.2, 'growl_low')],
-        actors=[on_wall('megh', GX, look=lambda tl, d: (-0.9, 0.3) if tl < d * 0.5 else (0.6, 0.6), mood='alert', brows=-0.6),
-                on_wall('kaalu', KX, look=lambda tl, d: (-0.9, 0.3) if tl < d * 0.55 else (-0.5, 0.7), mood='alert',
-                        brows=-0.8, smile=0),
-                on_wall('bruno', BX, look=(-0.9, 0.3), mood='alert', brows=-0.6)])
-EP.shot('walking', lines=['n8'], pre=0.5, post=0.5, music='wise', tod='dusk', **NOPUD,
-        cam=FnCam(lambda tl, d: (lerp(700, 560, smooth(tl / d)), lerp(1430, 1150, smooth(tl / d)), lerp(1.9, 2.5, smooth(tl / d)))),
-        props_back=[SHOP, dog(head=1, eye=1, growl=0.8, look=1)], sfx=[(0.3, 'growl_low'), (4.6, 'growl_low')],
-        actors=[mithu_down(look=(-0.9, 0), mood='alert', brows=-0.8, fur_spiky=1),
-                Actor('tiger', 'walk', at=(790, 1590), to=T_STAND, move=(0.3, 9.5), then='sit', head_down=0.3, tail_up=0.12,
-                      eye=0.7, look=(-0.4, 0.5))])
-EP.shot('between', lines=['n9'], pre=0.4, post=0.8, tod='dusk', **NOPUD,
-        cam=move((540, 1140, 2.5), (540, 1145, 2.9)), sfx=[(0.2, 'growl_low'), (4.0, 'growl_low')],
-        props_back=[SHOP, dog(head=1, eye=1, growl=ease(0.8, 0.3), look=1)],
-        actors=[mithu_down(look=(-0.8, 0.1), brows=-0.8, fur_spiky=ease(1, 0.3), shiver=0.9),
-                Actor('tiger', 'sit', at=T_STAND, look=(-0.2, 0.75), eye=0.55, smile=0.2, tail=0.1)])
-EP.shot('huff', lines=['n10'], pre=0.8, post=1.3, music='reveal', tod='dusk', **NOPUD,
-        cam=move((535, 1150, 2.8), (520, 1160, 3.0)), sfx=[(4.3, 'huff')],
-        props_back=[SHOP, dog(head=ease(1, 0, 5.2, 7.0), eye=ease(1, 0, 6.6, 7.6), growl=ease(0.3, 0, 0, 1.5),
-                              sniff=lambda tl, d: math.sin(math.pi * min(max((tl - 1.2) / 2.6, 0), 1)), look=1)],
-        actors=[mithu_down(look=(-0.8, 0.1), brows=-0.4, shiver=0.3),
-                Actor('tiger', 'sit', at=T_STAND, look=(-0.2, 0.75), eye=0.55, smile=0.2, tail=0.1)])
-EP.shot('back', lines=['n11'], pre=0.4, post=0.6, music='calm', tod='dusk', **NOPUD,
-        cam=move((600, 1330, 1.35), (680, 1440, 1.6)), props_back=[SHOP, dog(), WALL],
-        actors=[Actor('tiger', 'walk', at=(450, 1300), to=(250, 1620), move=(0, 9), then=None, tail_up=0.2, face=1),
-                Actor('mithu', 'walk', at=(380, 1296), to=(150, 1640), move=(0, 9), then=None, tail_up=0.5, face=1),
-                on_wall('megh', GX, look=(-0.8, 0.3), smile=0.7),
-                on_wall('kaalu', KX, look=(-0.1, 0.9), eye=0.5, brows=-0.9, head_dy=12),
-                on_wall('bruno', BX, look=(-0.8, 0.3), eye=0.9, brows=-0.3)])
-EP.shot('scared', lines=['t5'], pre=1.0, post=0.6, fade=True, card='Later that night', music='calm', **NIGHT,
-        cam=move((560, 1370, 2.2), (540, 1360, 2.0)), props_front=[DR1, DR2],
-        actors=[Actor('whisker', 'curl', at=W_DRUM, scale=0.62, eye=0.5, eye_open_r=0.5, head_lift=0.35, look=(0.7, 0), smile=0.4),
-                Path('tiger', lambda tl, d: (T_DRUM[0] + math.sin(tl * 38) * 1.6, T_DRUM[1], 'sit'), scale=0.8,
-                     look=(-0.7, 0.5), brows=-0.8, head_dy=10, fur_spiky=0.5)])
-EP.shot('only_brave', lines=['w4', 'w4b'], pre=0.6, gap=0.8, post=1.0, music='finale', **NIGHT,
-        cam=move((430, 1400, 2.6), (420, 1400, 3.0)), props_front=[DR1, DR2],
-        actors=[Actor('whisker', 'curl', at=W_DRUM, scale=0.62, eye=0.6, eye_open_r=0.6, head_lift=0.4, look=(0.7, 0), smile=1),
-                Actor('tiger', 'sit', at=T_DRUM, scale=0.8, look=(-0.8, 0.2), brows=-0.3, smile=ease(0, 0.7))])
-EP.shot('end', lines=['w5'], pre=0.6, post=3.5, **NIGHT, cam=move((530, 1040, 1.25), (520, 1100, 1.35)),
-        props_front=[DR1, DR2],
-        actors=[Actor('whisker', 'curl', at=W_DRUM, scale=0.62, smile=1),
-                Actor('tiger', 'curl', at=T_DRUM, scale=0.8, smile=1)])
+
+
+EP.shot('lands', lines=['n6', 'm1'], pre=0.8, gap=0.5, post=0.5, music='tension', **DUSK,
+        cam=move((520, 1130, 1.9), (530, 1140, 2.2), 0.6, 6.0), sfx=[(0.55, 'plop'), (4.4, 'growl')],
+        props_back=[SHOP, dog(head=ease(0, 1, 0.9, 1.7), eye=ease(0, 1, 0.7, 1.1), growl=ease(0, 1, 3.8, 4.6), look=1)],
+        actors=[Path('mithu', mithu_fall, scale=GS, look=(-0.9, 0), mood='alert', brows=-0.9, smile=-1.4, fur_spiky=ease(0, 1, 1.0, 2.0))])
+EP.shot('frozen', lines=['n7'], pre=0.4, post=0.5, music='none', **DUSK, cam=move((650, 1490, 1.6), (640, 1500, 1.75)), **ONW, sfx=[(0.2, 'growl_low')],
+        actors=[on_wall('megh', GX, look=(-0.9, 0.3), mood='alert', brows=-0.8, smile=-1),
+                during(on_wall('tiger', TX, look=(-0.9, 0.3), mood='alert', brows=-0.8, smile=-1), 0, 3.4),
+                on_wall('kaalu', KX, look=(-0.9, 0.3), mood='alert', brows=-0.9, smile=-1.2)])
+DOGUP = dict(head=1, eye=1, look=1)
+EP.shot('walking', lines=['t8'], pre=3.2, post=0.6, music='calm', **DUSK, cam=move((560, 1190, 1.7), (540, 1140, 2.3), 0, 4),
+        props_back=[SHOP, dog(growl=0.7, **DOGUP)], sfx=[(0.3, 'growl_low')],
+        actors=[mithu_down(look=(-0.9, 0), mood='alert', brows=-0.8, smile=-1, fur_spiky=1),
+                Actor('tiger', 'walk', at=(640, 1500), to=T_STAND, move=(0.1, 3.0), then='sit', face=-1, head_down=0.2, tail_up=0.12,
+                      eye=0.95, look=(-0.7, 0), brows=-0.7, smile=-0.5)])
+STANDS = lambda **k: Actor('tiger', 'sit', at=T_STAND, **k)
+EP.shot('between', lines=['n8'], pre=0.4, post=0.8, **DUSK, cam=move((525, 1140, 2.3), (530, 1142, 2.5)), sfx=[(0.2, 'growl_low')],
+        props_back=[SHOP, dog(growl=ease(0.7, 0.2), **DOGUP)],
+        actors=[mithu_down(look=(-0.8, 0.1), brows=-0.8, smile=-0.8, fur_spiky=ease(1, 0.3), shiver=0.9),
+                STANDS(look=ease_look((-0.8, 0), (-0.3, 0.4), 5, 7), eye=0.9, brows=-0.7, smile=-0.4, tail=0.1, head_dx=shaky(0.7))])
+EP.shot('huff', lines=['n9'], pre=0.6, post=0.9, music='reveal', **DUSK, cam=move((525, 1142, 2.4), (525, 1150, 2.5)), sfx=[(4.4, 'huff')],
+        props_back=[SHOP, dog(head=ease(1, 0, 5.2, 7.2), eye=ease(1, 0, 7.4, 8.4), growl=ease(0.2, 0, 0, 1.5), look=1,
+                              sniff=lambda tl, d: math.sin(math.pi * min(max((tl - 1.2) / 2.6, 0), 1)))],
+        actors=[mithu_down(look=(-0.8, 0.1), brows=-0.4, smile=ease(-0.8, 0.6, 7, 8.5), shiver=0.3),
+                STANDS(look=(-0.7, 0.1), eye=1, brows=-0.6, smile=ease(-0.4, 0.8, 7, 8.5), tail=0.1)])
+EP.shot('got_you', lines=['t9'], pre=0.3, post=0.5, **DUSK, cam=move((640, 1135, 2.7), (640, 1135, 2.9)), props_back=[SHOP, dog()],
+        actors=[mithu_down(look=(-0.7, 0), smile=0.5, shiver=0), STANDS(look=ease_look((-0.6, 0.1), (0.8, 0), 0, 0.6), eye=1, brows=-0.5, smile=0.8)])
+
+# ---- nobody was laughing
+EP.shot('not_laughing', lines=['n10'], pre=0.4, post=0.4, fade=True, **DUSK, **ONW, cam=move((620, 1490, 1.45), (630, 1495, 1.55)),
+        actors=[on_wall('mithu', MX, look=(0.8, 0), smile=1), on_wall('megh', GX, look=(0.6, 0), smile=0.8),
+                on_wall('tiger', TX, look=(0, 0.3), smile=0.3, brows=-0.3), on_wall('kaalu', KX, look=(-0.1, 0.9), eye=0.7, brows=-0.9, smile=-1.2, head_dy=10)])
+EP.shot('knees', lines=['k4', 't10'], pre=0.3, gap=0.5, post=0.7, **DUSK, **ONW, cam=TK(2.1, 2.35),
+        actors=[on_wall('tiger', TX, look=(0.8, 0), eye=0.95, brows=-0.5, smile=0.7, head_dx=shaky(0.8)),
+                on_wall('kaalu', KX, look=ease_look((0, 0.9), (-0.8, 0.1), 1.6, 2.6), eye=0.8, brows=-0.9, smile=ease(-1.2, 0.5, 5, 7), head_dy=6)])
+
+# ---- goodnight
+EP.shot('both_times', lines=['t11', 'w7'], pre=0.9, gap=0.4, post=0.6, fade=True, card='Later that night', music='home', **NIGHT, cam=TWO(1.8, 2.05),
+        actors=[W_D(look=TO_R, eye=0.8, brows=-0.4, smile=0.9, tilt=0.07), T_D(look=TO_L, eye=0.95, brows=-0.7, smile=ease(-0.6, 0.9, 6, 9))])
+EP.shot('tiger_asks', lines=['t12'], pre=0.4, post=1.9, **NIGHT, cam=ctd(1.8, 2.3), actors=[T_D(look=EYES, eye=1, brows=-0.4, smile=0.4, tilt=ease(0, 0.13, 2, 3.4))])
+EP.shot('still_brave', lines=['w8'], pre=0.2, post=0.7, **NIGHT, cam=cwd(1.7, 2.0), actors=[W_D(look=EYES, eye=0.85, brows=-0.3, smile=0.9, tilt=0.06)])
+EP.shot('goodnight', lines=['t13'], pre=0.4, post=4.2, **NIGHT, cam=move((505, 1375, 1.95), (510, 1300, 1.5), 4, 9),
+        actors=[W_D(look=TO_R, eye=ease(0.75, 0.5, 4, 7), smile=1.1), T_D(look=TO_L, eye=ease(0.8, 0.0, 2.5, 6), smile=1, tilt=ease(0, -0.14, 4, 6))])
+story_end(EP, 't13')
+EP.shot('end', lines=['w9'], pre=0.8, post=3.5, music='wise', **NIGHT, cam=move((520, 1200, 1.25), (520, 1190, 1.35)),
+        actors=[W_D(look=EYES, eye=0.8, smile=1), Actor('tiger', 'curl', at=(675, 1486), scale=0.72, eye=0.0, smile=1)])
+
+# time passes or the place changes here: dip to black instead of a hard cut
+soften(EP, 'lands', 'walking')
+
+# the 2:59 download copy: the dare, the drain, the small no and Sheru stay
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('do_it', 'told_me', 'never_scared', 'laugh', 'got_you', 'tiger_asks', 'still_brave', 'knees', 'coming_home', 'not_laughing'),
+               hold={'goodnight': 2.2, 'end': 1.8})

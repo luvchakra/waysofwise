@@ -1,47 +1,56 @@
-"""Episode 17: A Storm Does Not Last All Day (sadness).
+"""Episode 17: The Quiet Morning at the Tea Stall (was: A Storm Does Not Last All Day) (sadness). Remade 2026-12-22 like season 1: the old tea stall man has died,
+Whisker cries too, and the two of them miss him together. Voices: ElevenLabs (tts='eleven').
 Everything special to this episode lives here and is process-local: the tea stall with a roller shutter and
-its two keepers, the tarp corner, rain, grey skies, tears, the "stone" in Tiger's chest, and three sounds.
-Shared framework files are not touched."""
+its two keepers, the tarp corner, rain, grey skies, tears, the "stone" in Tiger's chest, and three sounds."""
 import random
 import numpy as np
 from whisker.engine import *
+from whisker.remake import *
 import whisker.engine as E
 import whisker.score as SC
 from whisker.sets import PROPS, TOD, cardboard
 
 EP = Episode(
-    id='ep17', title='A Storm Does Not Last All Day',
-    nugget='Let it rain. No storm lasts all day.',
-    nugget_sub="Sadness isn't something to fix. It's weather to sit through. And what we lose often returns in a new shape.",
-    source='Tao Te Ching, chapter 23 · Zen: "When sad, be sad"', tod='morning', rain=False, seed=17)
+    id='ep17', title='The Quiet Morning at the Tea Stall',
+    nugget='Some days are for sitting close and listening to the rain.',
+    source='Tao Te Ching, chapter 23 · Zen: "When sad, be sad"', tod='morning', rain=False, seed=17, rules=True, tts='eleven')
 
 EP.lines([
-    ('n1', 'narrator', "One morning, the tea stall didn't open. The little steel bowl was dry."),
-    ('n3', 'narrator', 'The old man with the white moustache had fed a starving Whisker for a whole winter, long ago.'),
-    ('n4', 'narrator', 'He had died in the night. Peacefully, in his sleep.'),
-    ('n5', 'narrator', "Tiger didn't know what to do with the feeling. It sat in the chest, like a stone."),
-    ('t1', 'tiger', "I don't want to feel like this. How do I make it stop?"),
-    ('n6', 'narrator', "Whisker didn't answer. Tiger looked closer. Whisker's eyes were wet."),
-    ('t2', 'tiger', "You're sad too."),
-    ('w1', 'whisker', "Yes. He fed me, when I had nothing. Of course I'm sad."),
-    ('t3', 'tiger', "But you're Whisker! I thought wise cats didn't get sad."),
-    ('w2', 'whisker', 'Wise cats get exactly as sad as the thing deserves. And then, they let it rain.'),
-    ('n7', 'narrator', 'That evening, it rained. Long, and soft, and steady.'),
-    ('n8', 'narrator', "Tiger stopped fighting the stone, and let it be heavy. Tiger cried a little, into Whisker's side. Whisker didn't tell Tiger to stop."),
-    ('t4', 'tiger', 'Will it always feel like this?'),
-    ('w3', 'whisker', 'Look at the rain. Has any storm ever lasted forever?'),
-    ('w4', 'whisker', "Then neither will this. But you can't hurry a storm. You can only sit with it, until it's done."),
-    ('n9a', 'narrator', 'The rain fell all night, and into the morning.'),
-    ('n9c', 'narrator', 'The day after, the sky was pale, and quiet.'),
-    ('n10', 'narrator', 'On the third day, the shutters of the tea stall rattled up.'),
-    ('n11', 'narrator', "Behind the counter stood a young man with the same smile. The old man's grandson."),
-    ('n12', 'narrator', 'He filled the little steel bowl, set it down in the same spot as always, and nodded at the two cats on the blue drum.'),
-    ('n13', 'narrator', 'The stone was still there. But smaller now, with something warm beside it.'),
-    ('t6', 'tiger', "He's still here. Sort of. In the bowl."),
-    ('w5', 'whisker', "Things don't end, little one. They change shape. The kettle keeps boiling."),
-    ('n14', 'narrator', 'That morning, for the first time in three days, Tiger ate.'),
-    ('w6', 'whisker', 'Let it rain, little one. No storm lasts all day.'),
+    ('co1', 'narrator', '[warmly] Every single morning, the old man at the tea stall filled a little steel bowl for the cats. [softly] And then, one morning, he didn\'t.'),
+    ('co2', 'tiger', "[worried] Whisker? The bowl's empty. Where is he?"),
+    ('co3', 'narrator', "[softly] Whisker didn't say anything at all. [whispers] And when Tiger looked up... Whisker was crying."),
+    ('n1', 'narrator', '[warmly] The old man had a white moustache, and very kind hands. Long ago, when Whisker was small and hungry, he fed him for one whole, cold winter.'),
+    ('n2', 'narrator', "[gently] He was very, very old. And in the night, he died. [softly] He wouldn't be coming back to the stall any more."),
+    ('w1', 'whisker', '[sad] He was my friend, Tiger.'),
+    ('t1', 'tiger', "[quietly] I've got a funny feeling. Just here. [sad] It's like I swallowed a stone."),
+    ('w2', 'whisker', "[softly] I've got one too. That's what missing somebody feels like."),
+    ('t2', 'tiger', "[surprised] But you're Whisker. I thought you never got sad."),
+    ('w3', 'whisker', '[gently] I get just as sad as you do. [softly] I loved him a lot. So it hurts a lot.'),
+    ('t3', 'tiger', '[sad] How do we make it stop?'),
+    ('w4', 'whisker', "[softly] I don't think we do. I think we let it rain."),
+    ('n3', 'narrator', '[softly] And that evening, it did rain. It was long, and soft, and steady.'),
+    ('n4', 'narrator', "[gently] Tiger cried into Whisker's side. And Whisker cried too. And nobody said, don't cry."),
+    ('w5', 'whisker', '[fondly] He used to sing to me, you know. [amused] He was a terrible singer.'),
+    ('t4', 'tiger', '[small laugh] Really?'),
+    ('w6', 'whisker', '[chuckles] Even the crows flew away.'),
+    ('t5', 'tiger', "[giggles] Poor crows! [worried] Oh. I'm laughing. Is that all right?"),
+    ('w7', 'whisker', "[warmly] Of course it is. He'd like that."),
+    ('t6', 'tiger', '[quietly] Will it always feel like this?'),
+    ('w8', 'whisker', "[softly] Listen to the rain. It sounds as if it'll never, ever stop. [gently] But it always gets softer. And we'll wait together."),
+    ('n5', 'narrator', '[softly] It rained all that night. And the next day, the sky was pale, and very quiet.'),
+    ('n6', 'narrator', '[playful] And on the third morning, the shutter of the tea stall went rattle, rattle, rattle... and up!'),
+    ('n7', 'narrator', "[warmly] And there stood a young man, with the very same smile. He was the old man's grandson."),
+    ('n8', 'narrator', '[softly] He filled the little steel bowl. He put it down, in the very same spot. [amused] And then, he sang. Terribly.'),
+    ('t7', 'tiger', '[delighted] Whisker! He sings just like him!'),
+    ('w9', 'whisker', '[laughs softly] He does. [emotional] He really does.'),
+    ('t8', 'tiger', "[thoughtful] The stone's still here. [softly] But it's smaller. And there's something warm next to it."),
+    ('w10', 'whisker', "[softly] That's him, I think. [warmly] That's where we keep him now."),
+    ('t9', 'tiger', '[gently] Do you miss somebody, too? [softly] What do you remember about them?'),
+    ('w11', 'whisker', '[warmly] You can cry about them. And you can laugh about them. [gently] And you can always tell somebody a story about them.'),
+    ('t10', 'tiger', '[sleepy] Whisker? Tell me another one. [softly] About when he sang.'),
+    ('w12', 'whisker', "[softly] Let it rain, little one. No storm lasts all day. [warmly] And you don't have to sit in it alone."),
 ])
+
 
 # ------------------------------------------------------------------ skies for this episode
 TOD['grey'] = dict(sky=('#565e6e', '#808a9a', '#a9afb8', '#c6c9cb'), sun=(0.75, 0.78, 0.85), glow=0.7, lamp=0.0,
@@ -766,137 +775,108 @@ def fr(a, b, f0, f1):
 def fr2(a, b, f0, f1):
     return lambda tl, d: tuple(lerp(a[i], b[i], smooth((tl / d - f0) / max(f1 - f0, 1e-6))) for i in range(len(a)))
 
-
-P = dict(pre=0.25, post=0.35, gap=0.35)      # tight pads; the engine adds its own pauses on top
+# ------------------------------------------------------------------ staging: both cats share the big drum, under the tarp
+DRUM = (400, 1830, 1.6)
+LID = DRUM[1] - 210 * DRUM[2]                # 1494
+WD, TD = (322, LID + 8), (512, LID + 8)
+WSC, TSC = 0.66, 0.74
+T_NEAR = (446, LID + 10)                     # Tiger tucked into Whisker's side
+Wh = lambda **k: Actor('whisker', 'sit', at=WD, scale=WSC, tail_side=-1, **k)
+Ti = lambda **k: Actor('tiger', 'sit', at=TD, scale=TSC, **k)
+TWO = lambda z0=1.85, z1=2.0: move((425, LID - 130, z0), (425, LID - 135, z1))
+CW = lambda z0=2.2, z1=2.6: move((WD[0] + 10, LID - 115, z0), (WD[0] + 8, LID - 125, z1))
+CT = lambda z0=2.3, z1=2.7: move((TD[0], LID - 110, z0), (TD[0], LID - 118, z1))
+STW = lambda **k: tears_on(sit_head('whisker', WD, WSC), **k)
+CHEST = (TD[0], TD[1] - 86 * TSC * CAST['tiger']['size'])
+SEPIA = (1.10, 0.96, 0.76)
+OLDMAN = dict(shut=0.0, who=1, old=1, stove=1, steam=1, glasses=1, nod=lambda tl, d: 0.5 + 0.5 * math.sin(tl * 0.9))
 SUN = dict(tod='sunset', rays=0.2)
+BLUE = dict(brows=-0.8, smile=-0.9)
 
-SH('title', dur=3.2 + 65 / 24, music='intro', rays=0.25, cam=move((540, 1120, 1.0), (560, 1250, 1.12)),
-   actors=[w_drum(), Actor('tiger', 'sit', at=T_G, look=(0.7, -0.3), brows=-0.4, eye=0.8)])
-SH('closed', lines=['n1'], **dict(P, post=0.6), music='sad', rays=0.2,
-   cam=FnCam(fr2((775, 1262, 1.65), (790, 1395, 2.7), 0.45, 0.8)))
-SH('memory', lines=['n3'], **dict(P, pre=0.5), fade=True, card='A winter, long ago', tint=SEPIA, rays=0.5, drum=False,
-   st=dict(shut=0.0, who=1, old=1, stove=1, steam=1, glasses=1, nod=lambda tl, d: 0.5 + 0.5 * math.sin(tl * 0.9)), bowl=1,
-   cam=move((800, 1270, 1.9), (790, 1300, 2.25)),
-   actors=[Actor('whisker', 'eat', at=(668, 1500), face=1, scale=0.5)])
-SH('knew', lines=['n4'], **dict(P, pre=0.4, post=0.6), fade=True, **SUN, sfx=[(0.4, 'bell')],
-   cam=move((560, 1300, 1.12), (580, 1380, 1.3)),
-   actors=[Actor('kaalu', 'sit', at=(648, 1476), look=(0.8, -0.2), eye=0.6, brows=-0.5, head_dy=5),
-           Actor('megh', 'sit', at=(700, 1596), look=(0.8, -0.3), eye=0.65, brows=-0.6, head_dy=6),
-           Actor('mithu', 'sit', at=(806, 1650), look=(0.6, -0.5), eye=0.8, brows=-0.6, tilt=0.08),
-           Actor('bruno', 'sit', at=(566, 1556), look=(0.8, -0.2), eye=0.5, brows=-0.4, head_dy=8),
-           w_drum(eye=0.45),
-           Actor('tiger', 'sit', at=T_G, look=(0.7, -0.3), brows=-0.7, eye=0.85, head_dy=5)])
-SH('stone', lines=['n5'], **dict(P, post=0.9), **SUN,
-   cam=move((T_G[0], TG_H[1] + 10, 2.5), (T_G[0], TG_H[1] + 40, 2.9)),
-   front=[('stone17', T_G[0], T_G[1] - 47, 0.5, dict(a=fr(0, 0.95, 0.5, 0.72)))],
-   actors=[Actor('tiger', 'sit', at=T_G, look=(0.0, 0.7), brows=-0.9, eye=fr(0.9, 0.55, 0.15, 0.55), head_dy=fr(0, 10, 0.15, 0.55),
-                 tail=1.5)])
-SH('ask', lines=['t1'], **P, **SUN, cam=move(TWO_A, (425, 1600, 2.12)),
-   actors=[w_drum(eye=0.45, blink=False),
-           Actor('tiger', 'sit', at=T_G, look=(-0.7, -0.7), brows=-0.9, eye=1, tilt=-0.1, head_dy=-4)])
-SH('wet', lines=['n6'], **dict(P, pre=0.6, post=1.0), **SUN,
-   cam=FnCam(fr2((425, 1600, 2.12), (WH_ON[0] - 6, WH_ON[1] + 8, 4.0), 0.3, 0.86)),
-   front=[tears_on(WH_ON, a=fr(0, 1, 0.55, 0.8), drops=fr(0, 1, 0.78, 0.88))],
-   actors=[w_drum(eye=0.5, blink=False),
-           Actor('tiger', 'sit', at=T_G, look=(-0.7, -0.7), brows=fr(-0.9, 0.7, 0.3, 0.4), eye=1, tilt=-0.1, head_dy=-4,
-                 mood=lambda tl, d: 'alert' if tl > d * 0.35 else 'calm')])
-SH('sadtoo', lines=['t2', 'w1'], **dict(P, gap=0.7, post=0.7), **SUN, music='wise',
-   cam=move((425, 1590, 2.15), (415, 1570, 2.4)),
-   front=[tears_on(WH_ON)],
-   actors=[w_drum(eye=0.5, look=fr2((-0.85, -0.05), (0.75, 0.6), 0.16, 0.3)),
-           Actor('tiger', 'sit', at=T_G, look=(-0.7, -0.7), brows=-0.6, eye=1, tilt=-0.12, head_dy=-4)])
-SH('but', lines=['t3'], **P, **SUN,
-   cam=move((T_G[0] - 10, TG_H[1] + 6, 2.7), (T_G[0] - 14, TG_H[1], 2.95)),
-   actors=[Actor('tiger', 'sit', at=T_G, look=(-0.7, -0.7), brows=0.5, eye=1, tilt=-0.14, head_dy=-5, mood='alert')])
-SH('deserves', lines=['w2'], **dict(P, pre=0.4, post=1.5), **SUN,
-   sfx=[(8.0, 'rumble')], gloom=fr(0, 1, 0.5, 0.95),
-   cam=FnCam(fr2((WH_ON[0] - 20, WH_ON[1] + 14, 3.2), (470, 1010, 1.22), 0.56, 0.96)),
-   front=[tears_on(WH_ON, drops=0.6)],
-   actors=[w_drum(eye=0.55, look=fr2((0.75, 0.6), (0.2, -0.9), 0.48, 0.62), head_lift=fr(0.55, 0.95, 0.48, 0.62), smile=0.15),
-           Actor('tiger', 'sit', at=T_G, look=fr2((-0.7, -0.8), (0.0, -0.8), 0.6, 0.72), brows=-0.3, eye=1, head_dy=-5)])
+# ---- cold open: the bowl
+SH('cold1', lines=['co1'], pre=0.5, post=0.5, music='calm', rays=0.4, bowl=1, st=OLDMAN, cam=move((790, 1270, 1.7), (780, 1300, 2.0)),
+   actors=[Actor('whisker', 'eat', at=(655, 1500), face=1, scale=0.42)])
+SH('cold2', lines=['co2'], pre=0.8, post=0.4, fade=True, music='sad', rays=0.2, cam=move((740, 1350, 1.9), (715, 1390, 2.3)),
+   actors=[Actor('tiger', 'sit', at=(640, 1516), look=ease_look((0.8, 0.7), (-0.8, -0.3), 1.4, 2.2), brows=-0.7, smile=-0.8, eye=1)])
+SH('cliffhanger', lines=['co3'], pre=0.4, post=1.2, rays=0.2, cam=CW(2.0, 2.7), front=[STW(a=ease(0, 1, 3.6, 5), drops=ease(0, 1, 5, 6))],
+   actors=[Wh(look=(0.6, 0.5), eye=0.8, blink=False, **BLUE)])
+intro_slot(EP, puddle_on=False)
+SH('title', dur=4.2, music='intro', rays=0.25, cam=move((540, 960, 1.0), (560, 1100, 1.06)))
 
-RAIN_SIT = [Actor('whisker', 'sit', at=W_T, look=(0.7, -0.15), eye=0.5, smile=0.0),
-            M('tiger', 'sit', at=T_T, look=(0.6, -0.1), brows=-0.8, eye=0.8, head_dy=6)]
-SH('rain', lines=['n7'], **dict(P, pre=0.6, post=0.6), fade=True, tod='grey', gloom=1.0, rain=fr(0.35, 1.0, 0, 0.4), music='sad',
-   sfx=[(0.3, 'rumble')], cam=move((545, 1180, 1.02), (560, 1330, 1.22)), actors=RAIN_SIT)
-WT_H = sit_head('whisker', W_T)
-T_LEAN = (592, 1802)
-TS = depth_scale(T_LEAN[1]) * 0.68
-SH('cry', lines=['n8'], **dict(P, post=1.0), tod='grey', gloom=1.0, rain=1.0,
-   cam=move((TWO_T[0], 1660, 2.0), (TWO_T[0] - 6, 1650, 2.5)),
-   front=[('stone17', T_LEAN[0] + 2, T_LEAN[1] - 47, 0.5, dict(a=lambda tl, d: 0.9 * smooth((tl / d - 0.05) / 0.1) * (1 - smooth((tl / d - 0.42) / 0.12)))),
-          ('tears17', T_LEAN[0] - 26, T_LEAN[1] - 205 * TS + 8, TS * 1.12, dict(a=fr(0, 1, 0.56, 0.68), es=0.25))],
-   actors=[Actor('whisker', 'sit', at=W_T, look=(0.75, 0.45), eye=0.42, smile=0.15, tilt=fr(0, 0.1, 0.5, 0.65)),
-           M('tiger', 'sit', at=T_LEAN, lean=fr(0.0, -0.17, 0.44, 0.58), look=(0, 0.6), brows=-1.0,
-             eye=fr(0.7, 0.0, 0.46, 0.54), blink=False, head_dx=-10, head_dy=8)])
-NIGHT = dict(tod='rainnight', gloom=1.0, dark=1.0, rain=1.0)
-SH('late', lines=['t4', 'w3'], **dict(P, pre=0.5, gap=0.75), fade=True, card='Very late', music='wise', **NIGHT,
-   cam=move((TWO_T[0], 1640, 2.1), (TWO_T[0], 1630, 2.3)),
-   actors=[Actor('whisker', 'sit', at=W_T, look=fr2((0.75, 0.5), (0.75, -0.35), 0.3, 0.45), eye=0.5, smile=0.25),
-           M('tiger', 'sit', at=T_LEAN, lean=-0.08, look=fr2((-0.7, -0.5), (0.5, -0.4), 0.5, 0.65),
-             brows=-0.7, eye=0.9, head_dy=2)])
-SH('hurry', lines=['w4'], **dict(P, post=1.2), **NIGHT,
-   cam=move((WT_H[0] + 14, WT_H[1] + 14, 2.8), (WT_H[0] + 10, WT_H[1] + 10, 3.2)),
-   actors=[Actor('whisker', 'sit', at=W_T, look=fr2((-0.2, -0.3), (0.75, 0.4), 0.55, 0.72), eye=0.5, smile=0.4),
-           M('tiger', 'sit', at=T_LEAN, lean=-0.14, look=(0.3, 0.2), brows=-0.5, eye=0.55, head_dx=-8, head_dy=6)])
-SH('allnight', lines=['n9a'], **dict(P, pre=0.4, post=0.5), fade=True, music='sad', **NIGHT, cam=move((550, 1250, 1.08), (558, 1320, 1.2)),
-   actors=[Actor('whisker', 'curl', at=(505, 1802), eye=0.0, smile=0.0),
-           Actor('tiger', 'curl', at=(650, 1806), eye=0.0)])
-SH('pale', lines=['n9c'], **dict(P, pre=0.4, post=0.6), fade=True, tod='pale', wet=1.0, rays=0.3, music='calm', sfx=[(0.6, 'drips'), (3.0, 'drips')],
-   cam=move((560, 1260, 1.12), (555, 1180, 1.04)),
-   actors=[Actor('whisker', 'sit', at=W_T, look=(0.6, -0.5), eye=0.5),
-           Actor('tiger', 'sit', at=T_T, look=(0.3, -0.6), brows=-0.4, eye=0.85)])
+# ---- missing somebody
+SH('memory', lines=['n1'], pre=0.6, post=0.5, fade=True, card='A winter, long ago', tint=SEPIA, rays=0.5, music='wise', st=OLDMAN, bowl=1,
+   cam=move((790, 1290, 1.8), (780, 1310, 2.15)), actors=[Actor('whisker', 'eat', at=(674, 1500), face=1, scale=0.36)])
+SH('died', lines=['n2'], pre=0.6, post=0.8, fade=True, music='sad', **SUN, sfx=[(0.4, 'bell')], cam=move((560, 1360, 1.25), (520, 1390, 1.4)),
+   actors=[Wh(look=(0.8, -0.2), eye=0.75, head_dy=5, **BLUE), Ti(look=(0.8, -0.2), eye=0.9, head_dy=4, **BLUE),
+           Actor('mithu', 'sit', at=(690, 1660), look=(0.7, -0.6), eye=0.9, **BLUE), Actor('megh', 'sit', at=(810, 1640), look=(0.4, -0.6), eye=0.8, **BLUE)])
+SH('friend', lines=['w1'], pre=0.4, post=0.5, **SUN, cam=CW(2.2, 2.5), front=[STW(drops=0.7)], actors=[Wh(look=(0.7, 0.2), eye=0.75, blink=False, **BLUE)])
+SH('stone', lines=['t1'], pre=0.3, post=0.6, **SUN, cam=CT(2.2, 2.7), front=[('stone17', CHEST[0], CHEST[1], 0.46, dict(a=ease(0, 0.95, 3.6, 5)))],
+   actors=[Ti(look=ease_look((-0.7, 0), (0, 0.9), 1.6, 2.6), eye=0.9, brows=-0.9, smile=-1)])
+SH('one_too', lines=['w2'], pre=0.3, post=0.4, **SUN, cam=TWO(1.85, 2.0),
+   actors=[Wh(look=(0.7, 0.1), eye=0.75, brows=-0.7, smile=-0.2, tilt=0.06), Ti(look=(-0.7, 0), eye=0.95, **BLUE)])
+SH('never_sad', lines=['t2', 'w3'], pre=0.2, gap=0.5, post=0.6, music='wise', **SUN, cam=TWO(1.95, 2.15),
+   actors=[Wh(look=(0.7, 0.1), eye=0.75, brows=-0.7, smile=0.1, tilt=0.07), Ti(look=(-0.7, 0), eye=1, brows=-0.7, smile=ease(-0.2, -0.9, 6, 8))])
+SH('let_it_rain', lines=['t3', 'w4'], pre=0.3, gap=0.6, post=1.6, **SUN, sfx=[(7.0, 'rumble')], gloom=fr(0, 1, 0.5, 0.95),
+   cam=FnCam(fr2((425, LID - 135, 2.0), (500, 1060, 1.2), 0.55, 0.97)),
+   actors=[Wh(look=ease_look((0.7, 0.1), (0.2, -0.9), 4.6, 5.6), eye=0.8, brows=-0.6, smile=0.2), Ti(look=ease_look((-0.7, 0), (0, -0.9), 6.4, 7.2), eye=0.95, **BLUE)])
 
+# ---- rain
+SH('rain', lines=['n3'], pre=0.6, post=0.7, fade=True, tod='grey', gloom=1.0, rain=fr(0.35, 0.9, 0, 0.4), music='sad', sfx=[(0.3, 'rumble')],
+   cam=move((540, 1180, 1.02), (500, 1330, 1.25)), actors=[Wh(look=(0.6, -0.2), eye=0.75, **BLUE), Ti(look=(0.5, -0.2), eye=0.9, **BLUE)])
+WET = dict(tod='grey', gloom=1.0, rain=0.7)
+LEAN = lambda a=-0.12, **k: M('tiger', 'sit', at=T_NEAR, scale=TSC, lean=a, **k)
+SNUG = lambda z0, z1: move((400, LID - 130, z0), (398, LID - 135, z1))
+SH('cry', lines=['n4'], pre=0.4, post=1.2, fade=True, **WET, cam=SNUG(2.0, 2.4), front=[STW(drops=0.8)],
+   actors=[Wh(look=(0.6, 0.6), eye=0.6, brows=-0.8, smile=-0.2, tilt=0.08, blink=False), LEAN(look=(0, 0.6), brows=-1.0, smile=-1, eye=ease(0.7, 0.0, 1, 2), blink=False, head_dx=shaky(0.9))])
+NIGHT = dict(tod='rainnight', gloom=1.0, dark=1.0, rain=0.5)
+SH('singer', lines=['w5', 't4', 'w6'], pre=0.7, gap=0.4, post=0.5, fade=True, card='Very late', music='calm', **NIGHT, cam=SNUG(2.0, 2.2),
+   actors=[Wh(look=ease_look((0.1, -0.6), (0.7, 0.3), 3.4, 4.4), eye=0.75, brows=-0.4, smile=ease(0.3, 1.2, 4, 6)), LEAN(-0.08, look=ease_look((0, 0.4), (-0.6, -0.3), 5, 6), eye=0.95, brows=-0.6, smile=ease(-0.6, 0.9, 6, 8))])
+SH('laughing', lines=['t5', 'w7'], pre=0.1, gap=0.5, post=0.6, **NIGHT, cam=SNUG(2.1, 2.3),
+   actors=[Wh(look=(0.7, 0.3), eye=0.75, brows=-0.4, smile=1.1, tilt=0.08), LEAN(-0.05, look=(-0.6, -0.3), eye=1, brows=lambda tl, d: -0.2 if tl < 1.8 else -0.8, smile=lambda tl, d: 1.3 if tl < 1.8 else 0.0 if tl < 6 else 0.7)])
+SH('softer', lines=['t6', 'w8'], pre=0.4, gap=0.7, post=1.2, music='wise', tod='rainnight', gloom=1.0, dark=1.0, rain=fr(0.6, 0.2, 0.4, 1.0), cam=SNUG(2.1, 2.4),
+   actors=[Wh(look=fr2((0.7, 0.3), (0.6, -0.5), 0.3, 0.42), eye=0.75, brows=-0.5, smile=0.5), LEAN(-0.12, look=fr2((-0.6, -0.3), (0.4, -0.4), 0.4, 0.5), eye=fr(0.95, 0.35, 0.6, 0.95), brows=-0.7, smile=fr(-0.6, 0.4, 0.6, 0.9))])
+SH('pale', lines=['n5'], pre=0.5, post=0.7, fade=True, tod='pale', wet=1.0, music='calm', sfx=[(0.6, 'drips'), (3.0, 'drips')], cam=move((540, 1260, 1.15), (520, 1180, 1.06)),
+   actors=[Wh(look=(0.5, -0.5), eye=0.75, brows=-0.5), Ti(look=(0.2, -0.6), eye=0.9, brows=-0.6, smile=-0.3)])
+
+# ---- the shutter goes up
 MORN = dict(tod='morning', wet=0.6)
 OPEN = dict(shut=0.0, who=1, stove=1, steam=1, glasses=1, jug=1)
-
-
-def ON_DRUM(wk=None, tk=None):
-    return [Actor('whisker', 'sit', at=W_D, scale=WD_S, **dict(dict(look=(0.8, 0.0), eye=0.5, smile=0.3), **(wk or {}))),
-            Actor('tiger', 'sit', at=T_D, scale=TD_S, **dict(dict(look=(0.8, 0.0), eye=1, brows=-0.2), **(tk or {})))]
-
-
-SH('shutter', lines=['n10'], **dict(P, pre=0.7, post=1.1), fade=True, card='The third day', music='reveal', rays=0.45, **MORN,
-   st=dict(shut=ease(1.0, 0.0, 3.3, 5.5), who=1, glasses=0), sfx=[(3.2, 'rattle')],
-   cam=move((790, 1262, 1.8), (800, 1240, 2.05)))
-SH('grandson', lines=['n11'], **dict(P, post=1.0), music='calm', rays=0.5, **MORN, sfx=[(4.6, 'whoosh')],
-   st=dict(shut=0.0, who=1, stove=ease(0, 1, 5.2, 6.0), steam=ease(0, 1, 6.0, 7.5), glasses=0, jug=1),
-   cam=move((820, 1215, 2.3), (838, 1168, 3.3), 0.4, 4.6))
+SH('shutter', lines=['n6'], pre=0.7, post=0.9, fade=True, card='The third morning', music='reveal', rays=0.45, **MORN,
+   st=dict(shut=ease(1.0, 0.0, 4.0, 6.6), who=1, glasses=0), sfx=[(3.8, 'rattle')], cam=move((790, 1262, 1.8), (800, 1240, 2.0)))
+SH('grandson', lines=['n7'], pre=0.3, post=0.8, music='calm', rays=0.5, **MORN, st=dict(shut=0.0, who=1, stove=1, steam=ease(0, 1, 3, 5), glasses=0, jug=1),
+   cam=move((815, 1215, 2.1), (825, 1180, 2.5), 0.4, 4.6))
 
 
 def bowl_y(tl, d):
-    return lerp(BOWL[1] - 190, BOWL[1], smooth((tl - 1.6) / 1.9))
+    return lerp(BOWL[1] - 190, BOWL[1], smooth((tl - 2.6) / 1.9))
 
 
 def hand_y(tl, d):
-    return bowl_y(tl, d) - 34 * BS - 330 * smooth((tl - 4.0) / 1.2)
+    return bowl_y(tl, d) - 34 * BS - 330 * smooth((tl - 5.0) / 1.2)
 
 
-def nod_f(tl, d):
-    return max(0.0, math.sin((tl - 7.3) / 1.5 * math.pi)) if 7.3 < tl < 8.8 else 0.0
+SING = lambda tl, d: 0.5 + 0.5 * math.sin(tl * 4.2) if tl > 7 else 0.0
+SH('same_spot', lines=['n8'], pre=0.3, post=1.0, rays=0.5, **MORN, bowl=None, sfx=[(0.6, 'pour'), (4.45, 'thud')],
+   st=dict(OPEN, who=lambda tl, d: 1 if tl > 6.2 else 0, nod=SING),
+   cam=FnCam(lambda tl, d: tuple(lerp(a, b, smooth((tl - 5.4) / 1.8)) for a, b in ((765, 815), (1530, 1220), (3.0, 2.2)))),
+   front=[('bowl', BOWL[0], bowl_y, BS, dict(water=1)), ('hand17', BOWL[0] - 6, hand_y, 0.5, dict(show=lambda tl, d: 1 if tl < 6.2 else 0))])
+SH('just_like_him', lines=['t7', 'w9'], pre=0.3, gap=0.4, post=0.8, music='reveal', rays=0.5, **MORN, bowl=1, st=OPEN, cam=TWO(1.85, 2.1),
+   front=[STW(a=ease(0, 0.8, 3, 4.5), drops=0.4)],
+   actors=[Wh(look=(0.8, -0.1), eye=0.8, brows=-0.7, smile=1.1, blink=False), Ti(look=ease_look((0.8, -0.1), (-0.7, 0), 1, 1.8), eye=1, brows=-0.4, smile=1.3)])
+SH('warm', lines=['t8'], pre=0.4, post=0.8, music='calm', rays=0.5, **MORN, bowl=1, st=OPEN, cam=CT(2.3, 2.7),
+   front=[('stone17', CHEST[0], CHEST[1], 0.46, dict(a=0.95, size=fr(1.0, 0.62, 0.3, 0.55), warm=fr(0, 1, 0.55, 0.8)))],
+   actors=[Ti(look=(0, 0.9), eye=0.9, brows=-0.5, smile=fr(-0.4, 0.8, 0.5, 0.85))])
+SH('keep_him', lines=['w10'], pre=0.3, post=0.9, music='home', rays=0.5, **MORN, bowl=1, st=OPEN, cam=TWO(1.95, 2.2),
+   actors=[Wh(look=(0.7, 0.2), eye=0.75, brows=-0.5, smile=0.9, tilt=0.08), Ti(look=(-0.7, 0), eye=0.95, brows=-0.5, smile=0.8)])
+SH('tiger_asks', lines=['t9'], pre=0.4, post=2.0, music='calm', rays=0.5, **MORN, bowl=1, st=OPEN, cam=CT(2.2, 2.6), actors=[Ti(look=EYES, eye=1, brows=-0.5, smile=0.3, tilt=ease(0, 0.12, 2, 3.4))])
+SH('tell_a_story', lines=['w11'], pre=0.2, post=0.7, rays=0.5, **MORN, bowl=1, st=OPEN, cam=CW(2.1, 2.4), actors=[Wh(look=EYES, eye=0.85, brows=-0.4, smile=0.9, tilt=0.06)])
+SH('another_one', lines=['t10'], pre=0.6, post=4.2, fade=True, music='home', **SUN, bowl=1, st=OPEN, cam=move((400, LID - 130, 2.1), (450, LID - 200, 1.5), 3, 8),
+   actors=[Wh(look=(0.7, 0.3), eye=0.75, brows=-0.4, smile=1.1, tilt=0.06), LEAN(-0.1, look=(-0.6, -0.3), eye=ease(0.8, 0.0, 4, 7), smile=1, brows=-0.4)])
+story_end(EP, 't10')
+SH('end', lines=['w12'], pre=0.9, post=3.5, music='wise', **SUN, bowl=1, st=OPEN, cam=move((500, 1290, 1.2), (500, 1270, 1.28)),
+   actors=[Wh(look=EYES, eye=0.8, smile=0.9, brows=-0.3), LEAN(-0.1, eye=0.0, smile=0.9)])
 
-
-SH('setdown', lines=['n12'], **dict(P, post=1.3), rays=0.5, **MORN, bowl=None, sfx=[(0.3, 'pour'), (3.45, 'thud')],
-   st=dict(OPEN, who=lambda tl, d: 1 if tl > 5.3 else 0, nod=nod_f),
-   cam=FnCam(lambda tl, d: tuple(lerp(a, b, smooth((tl - 4.6) / 2.4)) for a, b in ((765, 825), (1530, 1190), (3.4, 2.6)))),
-   front=[('bowl', BOWL[0], bowl_y, BS, dict(water=1)),
-          ('hand17', BOWL[0] - 6, hand_y, 0.5, dict(show=lambda tl, d: 1 if tl < 5.3 else 0))])
-TD_SC = TD_S * 0.68
-SH('warm', lines=['n13'], **dict(P, post=1.1), rays=0.5, **MORN, bowl=1, music='wise', st=OPEN,
-   cam=move((T_D[0] - 20, T_D[1] - 150 * TD_SC, 3.0), (T_D[0] - 20, T_D[1] - 130 * TD_SC, 3.4)),
-   front=[('stone17', T_D[0], T_D[1] - 86 * TD_SC, 0.52,
-           dict(a=fr(0, 0.95, 0.03, 0.15), size=fr(1.0, 0.62, 0.36, 0.56), warm=fr(0, 1, 0.6, 0.82)))],
-   actors=ON_DRUM(dict(), dict(look=(0.5, 0.3), brows=-0.3, eye=fr(0.7, 1.0, 0.6, 0.8), smile=fr(0, 0.5, 0.62, 0.85), head_dy=4)))
-SH('stillhere', lines=['t6', 'w5'], **dict(P, gap=0.75, post=0.9), rays=0.55, **MORN, bowl=1, st=OPEN,
-   cam=move((312, 1452, 2.3), (312, 1440, 2.55)),
-   actors=ON_DRUM(dict(look=fr2((0.8, 0.0), (0.8, 0.3), 0.3, 0.4), smile=fr(0.3, 0.75, 0.3, 0.6), eye=0.45),
-                  dict(look=fr2((0.8, 0.2), (-0.7, -0.3), 0.36, 0.46), smile=fr(0.2, 0.7, 0.25, 0.5), brows=0.0, tilt=0.06)))
-SH('ate', lines=['n14'], **dict(P, pre=0.3, post=0.8), rays=0.65, **MORN, bowl=1, music='finale', sfx=[(0.3, 'footsteps')], st=OPEN,
-   cam=move((690, 1420, 2.0), (700, 1400, 2.3)),
-   front=[('biscuit', 668, 1540, 1.0), ('biscuit', 700, 1548, 0.9)],
-   actors=[Actor('whisker', 'sit', at=(452, 1572), look=(0.8, 0.3), eye=0.4, smile=0.8),
-           Actor('tiger', 'eat', at=(622, 1556), face=1)])
-SH('end', lines=['w6'], pre=0.9, post=3.5, rays=0.7, **MORN, bowl=1, st=OPEN,
-   cam=move((640, 1330, 1.25), (650, 1300, 1.38)),
-   actors=[Actor('whisker', 'sit', at=(520, 1560), look=(0.5, -0.3), eye=0.4, smile=0.9),
-           Actor('tiger', 'sit', at=(628, 1566), look=(-0.5, -0.4), eye=0.9, smile=0.9)])
+# the 2:59 download copy: the bowl, the crying, the singing and the shutter stay
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('one_too', 'laughing', 'softer', 'pale', 'tiger_asks', 'tell_a_story', 'friend', 'memory'),
+               hold={'another_one': 2.2, 'end': 1.8})

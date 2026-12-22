@@ -1,53 +1,59 @@
-"""Episode 22: Who Stands on Tiptoe Cannot Stand Long (ego).
+"""Episode 22: The Great Sunny Spot Fight (was: Who Stands on Tiptoe Cannot Stand Long) (ego). Remade 2026-12-22 like season 1: Tiger wins a fight with
+Megh and gets a tummy ache, Whisker was once right for nine whole days. Voices: ElevenLabs (tts='eleven').
 Episode-only pieces live here (no shared framework changes): the sunny wall-top set ('wall'), Tiger's kinked tail
 (wraps art._tail for the TIGER palette), Bruno on tiptoe / toppling into the dustbin, the new cream cat ('naya'),
 a flying pigeon, potato peel, and the sounds clang, flap, purr."""
 import numpy as np
 from whisker.engine import *
+from whisker.remake import *
 import whisker.engine as _eng
 import whisker.art as _art
 from whisker import score as _sc
 
 S = SPOTS
 EP = Episode(
-    id='ep22', title='Who Stands on Tiptoe Cannot Stand Long',
-    nugget='Being right is lonely. Make room.',
-    nugget_sub='Ego stands on tiptoe to look big, and cannot stand there long. Put your feet back on the ground, '
-               'and the sun shines just as warm on two as on one.',
-    source='Tao Te Ching, chapter 24', tod='morning', rain=False, seed=22)
+    id='ep22', title='The Great Sunny Spot Fight',
+    nugget="Scooch over! There's room for two.",
+    source='Tao Te Ching, chapter 24', tod='morning', rain=False, seed=22, rules=True, tts='eleven')
 
 EP.lines([
-    ('n1', 'narrator', 'There was one perfect sunny spot on the wall above the alley. Just one.'),
-    ('n2', 'narrator', 'One morning, Tiger and Megh arrived at exactly the same time.'),
-    ('t1', 'tiger', 'I was here first.'),
-    ('m1', 'megh', 'No, I was. I was up the drainpipe before you even left the drum.'),
-    ('t2', 'tiger', 'You were not!'),
-    ('n3', 'narrator', "There was room for two. But something hot and prickly had risen in Tiger's chest."),
-    ('t3', 'tiger', "It's my spot. Everyone knows it's my spot."),
-    ('m2', 'megh', 'Fine. Keep it.'),
-    ('n4', 'narrator', 'Tiger lay in the sun, feeling victorious. For about ten minutes. Then, lonely.'),
-    ('n5', 'narrator', "The next day, Megh didn't come to the wall. Nor the day after."),
-    ('n5b', 'narrator', 'By the tea stall, she looked the other way.'),
-    ('t4', 'tiger', 'She should apologise, Whisker. I was there first.'),
-    ('w1', 'whisker', 'Perhaps you were.'),
-    ('t5', 'tiger', "So I'm right!"),
-    ('w2', 'whisker', 'Perhaps. Come and watch Bruno.'),
-    ('n6', 'narrator', 'Bruno was trying to impress a new cat. Up on the very tips of his toes, to look bigger.'),
-    ('n7', 'narrator', 'Holding it. Holding it. Wobbling...'),
-    ('n8', 'narrator', 'Then a pigeon flapped past, and Bruno toppled sideways into the dustbin.'),
-    ('n9', 'narrator', 'The new cat walked away, unimpressed.'),
-    ('w3', 'whisker', 'Whoever stands on tiptoe cannot stand for long.'),
-    ('w3b', 'whisker', 'He was so busy looking big, he forgot to stand on his own feet.'),
-    ('t6', 'tiger', "I've been on tiptoe. About the wall."),
-    ('w4', 'whisker', 'For three days now. It must be very tiring.'),
-    ('n10', 'narrator', "It was. All that being right. And the wall hadn't even felt warm since."),
-    ('w5', 'whisker', 'Would you rather be right, or warm?'),
-    ('n11', 'narrator', 'The next morning, Tiger lay down at one end of the sunny spot. Just the edge.'),
-    ('n12', 'narrator', 'It was a long time before a grey shape came up the drainpipe.'),
-    ('t7', 'tiger', "I don't actually know who was first. I just wanted to win. I'm sorry."),
-    ('n13', 'narrator', "Megh was quiet for a moment. Then she lay down in the other half, pressed against Tiger's side."),
-    ('n14', 'narrator', 'It turned out there had always been room for two.'),
+    ('co1', 'narrator', "[playful] This is Bruno. And he's standing on the very tips of his toes."),
+    ('b0', 'bruno', "[straining] I'm... ENORMOUS."),
+    ('co2', 'narrator', "[whispers] Uh oh. He's wobbling. [excited] Any second now, something's going to go very, very wrong. [playful] Three... two..."),
+    ('n1', 'narrator', '[warmly] Up on the wall, there was one lovely sunny spot. And one morning, two cats got there at exactly the same time.'),
+    ('t1', 'tiger', '[cross] I was here first!'),
+    ('m1', 'megh', "[cross] No, you weren't! I was!"),
+    ('n2', 'narrator', "[softly] Now, there was room for two. But something hot and prickly had got into Tiger's tummy."),
+    ('t2', 'tiger', "[shouting] It's MINE!"),
+    ('m2', 'megh', '[hurt] Fine. Keep it.'),
+    ('n3', 'narrator', "[softly] So Tiger won. He had the whole sunny spot, all to himself. [sad] And do you know what? It wasn't very warm."),
+    ('n4', 'narrator', "[sad] The next day, Megh didn't come. And the day after that, she didn't come either."),
+    ('t3', 'tiger', "[grumpy] I WAS first, Whisker. So I'm right."),
+    ('w1', 'whisker', '[gently] Maybe you are.'),
+    ('t4', 'tiger', '[sad] Then why does my tummy hurt?'),
+    ('w2', 'whisker', '[thoughtful] My friend and I had a race once. And we argued about who won. [softly] I was right, you know. [amused] I was right, all by myself, for nine whole days.'),
+    ('t5', 'tiger', '[curious] Was it nice, being right?'),
+    ('w3', 'whisker', '[softly] No. It was very, very quiet.'),
+    ('n5', 'narrator', '[playful] And just then, along came Bruno. He wanted a new cat to think he was big. So up he went, on the tips of his toes.'),
+    ('b1', 'bruno', "[straining] I'm always... this tall."),
+    ('n6', 'narrator', '[playful] He held it. And he held it. [whispers] And he wobbled.'),
+    ('n7', 'narrator', '[playful] And then a pigeon flew past. [excited] And Bruno fell in the dustbin!'),
+    ('b2', 'bruno', '[embarrassed] I meant to do that.'),
+    ('t6', 'tiger', "[giggles] Oh, Bruno! [thoughtful] Whisker? [softly] I think I'm on my tiptoes too."),
+    ('w4', 'whisker', '[softly] I know. Do your toes hurt?'),
+    ('t7', 'tiger', '[voice breaking] Yes. I miss her.'),
+    ('w5', 'whisker', "[warmly] Then come down, Tiger. You don't have to be big. [softly] Not with me, and not with Megh."),
+    ('n8', 'narrator', '[softly] So the next morning, Tiger lay down on the sunny spot. Only on the very edge. And he waited. And he waited.'),
+    ('n9', 'narrator', '[whispers] And then, two grey ears came up over the wall.'),
+    ('t8', 'tiger', "[nervous] Megh? I don't know who was first. I just wanted to win. [softly] I'm sorry."),
+    ('m3', 'megh', '[softly] I missed you, you silly thing.'),
+    ('n10', 'narrator', '[warmly] And she lay down, right beside him. And there was room for two. [softly] There always had been.'),
+    ('t9', 'tiger', '[curious] Did you ever have a fight with your friend? [softly] Who said sorry first?'),
+    ('w6', 'whisker', "[warmly] Saying sorry is hard. I think it's one of the bravest things there is."),
+    ('t10', 'tiger', "[sleepy] It's so much warmer with two. [giggles softly] But I was first."),
+    ('w7', 'whisker', '[warmly] If you miss somebody, little one, [softly] go and tell them. They might be missing you too.'),
 ])
+
 
 # ================================================================== Tiger's kinked tail (from story 15 on)
 _orig_tail = _art._tail
@@ -542,8 +548,9 @@ COOL = (0.95, 0.99, 1.06)
 DRY = dict(puddle_on=False, wet=0.35)
 CS = 1.5                           # cat scale on the wall
 G = WY - 10                        # paws on the wall
-TX, MX = 440, 665                  # the quarrel
-TE, ME = 372, 652                  # the making up: Tiger at the edge, Megh in the other half
+TX, MX = 430, 665                  # the quarrel
+TE, ME = 388, 662                  # the making up: Tiger at the edge, Megh in the other half
+W_AT, T_AT = (390, 1890), (620, 1895)
 
 
 def P(name, x, y, sc, **k):
@@ -558,163 +565,138 @@ def step(t0, a=0.0, b=1.0):
     return lambda tl, d: b if tl >= t0 else a
 
 
-_shot = EP.shot
+Wh = lambda **k: Actor('whisker', 'sit', at=W_AT, tail_side=-1, **k)
+Ti = lambda **k: Actor('tiger', 'sit', at=T_AT, **k)
+TWO = lambda z0=1.8, z1=1.95: move((510, 1755, z0), (510, 1750, z1))
+CW = lambda k0=1.7, k1=2.0: close('whisker', W_AT, k0, k1)
+CT = lambda k0=1.7, k1=2.0: close('tiger', T_AT, k0, k1)
 
-
-def _tight(name, **kw):          # trim pauses a little so the reel stays under 3:00
-    if kw.get('lines'):
-        kw.setdefault('pre', 0.15)
-        kw.setdefault('post', 0.3)
-    return _shot(name, **kw)
-
-
-EP.shot = _tight
-
-# --- 1 title: the empty sunny spot
-EP.shot('title', set='wall', cam=move((540, 800, 1.02), (540, 980, 1.02)), music='intro', tint=GOLD)
-
-EP.shot('spot', set='wall', lines=['n1'], cam=move((540, 980, 1.02), (550, 1200, 1.55)), tint=GOLD, sun=ease(0.9, 1.15))
-
-# --- 2 both arrive at once
-EP.shot('arrive', set='wall', lines=['n2'], cam=fixed(550, 1130, 1.3), tint=GOLD, sfx=[(0.3, 'footsteps')],
-        actors=[Actor('tiger', 'walk', at=(-40, G), to=(TX, G), move=(0.2, 3.3), then='sit', scale=CS, tail_up=0.9, look=(0.7, 0)),
-                Actor('megh', 'walk', at=(1140, G), to=(MX, G), move=(0.2, 3.3), then='sit', scale=CS, tail_up=0.9, look=(-0.7, 0))])
-
-EP.shot('quarrel', set='wall', lines=['t1', 'm1', 't2'], cam=move((552, 1110, 1.6), (552, 1100, 1.72)), tint=GOLD, music='playful',
-        actors=[on('tiger', 'sit', TX, look=(0.8, -0.1), brows=lambda tl, d: 0.3 if tl < 7.0 else 0.9, mood='alert'),
-                on('megh', 'sit', MX, look=(-0.8, 0.1), brows=0.3, tilt=0.06)])
-
-# --- 3 something hot and prickly
-EP.shot('prickly', set='wall', lines=['n3'], cam=move((530, 1100, 1.7), (TX + 20, 1120, 2.5), 2.2, 6.0), tint=(1.1, 0.96, 0.86),
-        music='tension', sun=ease(1.0, 0.8),
-        actors=[on('tiger', 'sit', TX, look=(0.8, 0.0), brows=ease(0.3, 1.0, 2.2, 4.2), mood='alert', fur_spiky=step(3.0), tail=2.0),
-                on('megh', 'sit', MX, look=(-0.8, 0.1), brows=0.0, smile=ease(0.5, 0.0, 2, 4))],
-        props_front=[P('prickle', TX, G - 118, 1.0, a=ease(0, 1, 2.6, 4.0))])
-
-EP.shot('myspot', set='wall', lines=['t3', 'm2'], gap=0.7, cam=fixed(552, 1100, 1.72), tint=(1.08, 0.97, 0.87),
-        actors=[on('tiger', 'sit', TX, look=(0.8, -0.1), brows=1.0, mood='alert', fur_spiky=1, head_dx=8),
-                on('megh', 'sit', MX, look=lambda tl, d: (-0.8, 0.1) if tl < 5.9 else (0.5, 0.4), brows=-0.5,
-                   eye=lambda tl, d: 1.0 if tl < 3.6 else 0.55, head_dx=lambda tl, d: 0 if tl < 5.9 else 10)],
-        props_front=[P('prickle', TX, G - 118, 1.0, a=0.8)])
-
-EP.shot('megh_goes', set='wall', dur=2.5, cam=move((552, 1100, 1.72), (560, 1120, 1.4)), tint=GOLD, music='sad',
-        sfx=[(0.2, 'footsteps')],
-        actors=[on('tiger', 'sit', TX, look=(0.6, 0.1), brows=0.4, smile=0.5),
-                Actor('megh', 'walk', at=(MX, G), to=(1220, G), move=(0.1, 2.5), then=None, scale=CS, tail_up=0.25, head_down=0.3)])
-
-# --- 4 victorious, then lonely
-EP.shot('alone', set='wall', lines=['n4'], cam=move((530, 1150, 1.75), (540, 1010, 1.05), 2.6, 7.2),
-        tint=COOL, sun=ease(1.0, 0.55, 3.0, 7),
-        actors=[on('tiger', 'curl', 540, eye=lambda tl, d: 0.25 if tl < 3.0 else 0.95, smile=ease(1.0, 0.0, 3.0, 4.8),
-                   head_lift=ease(0.0, 0.8, 4.4, 5.6), look=lambda tl, d: (0, 0) if tl < 4.8 else (math.sin((tl - 4.8) * 1.5) * 0.8, 0))])
-
-EP.shot('days', set='wall', lines=['n5'], cam=move((560, 1080, 1.25), (600, 1080, 1.35)), tint=COOL, sun=0.5, fade=True,
-        actors=[on('tiger', 'sit', 500, look=(0.9, 0.1), brows=-0.6, tail=1.0)])
-
-# --- 5 by the tea stall
-TEA_M, TEA_MI = (742, 1432), (560, 1478)
-EP.shot('teastall', lines=['n5b'], cam=move((560, 1330, 2.0), (590, 1330, 2.2)), **DRY, tint=COOL,
-        actors=[Actor('megh', 'sit', at=TEA_M, look=(0.95, -0.1), brows=0.4, head_dx=10, eye=0.7),
-                Actor('mithu', 'sit', at=TEA_MI, look=lambda tl, d: (0.8 if math.sin(tl * 2.2) > 0 else -0.8, 0), brows=-0.7),
-                Actor('tiger', 'walk', at=(270, 1530), to=(400, 1530), move=(0, 1.5), then='sit', look=(0.8, -0.1), brows=-0.4)])
-
-# --- 6 "She should apologise"
-TWO = two_shot(S['CARD'], S['TSTAND'], 1.9)
-W_CLOSE = frame_on(S['CARD'], 'whisker', 'curl', 2.5)
-T_CLOSE = frame_on(S['TSTAND'], 'tiger', 'sit', 2.6)
-whisk = lambda **k: Actor('whisker', 'curl', at=S['CARD'], **k)
-tig = lambda **k: Actor('tiger', 'sit', at=S['TSTAND'], **k)
-
-EP.shot('complain', lines=['t4', 'w1'], cam=move(TWO, (TWO[0], TWO[1], 2.05)), **DRY, music='calm',
-        actors=[whisk(eye_open_r=lambda tl, d: 0.0 if tl < 4.2 else 0.8, eye=0.0, head_lift=ease(0, 0.4, 4.0, 4.8)),
-                tig(look=(-0.8, 0.2), brows=0.8, mood='alert', tail=2.0)])
-
-EP.shot('right', lines=['t5', 'w2'], gap=0.6, cam=fixed(*TWO), **DRY,
-        actors=[whisk(eye=lambda tl, d: 0.75 if tl > 1.6 else 0.3, head_lift=0.5, smile=0.4),
-                tig(look=(-0.8, 0.2), brows=lambda tl, d: 0.2 if tl < 1.8 else -0.3, smile=lambda tl, d: 0.8 if tl < 1.8 else 0.0,
-                    paw_raise=lambda tl, d: 0.6 if 0.4 < tl < 1.4 else 0.0)])
-
-# --- 7 Bruno on tiptoe
+# ---- Bruno on tiptoe (also the cold open)
 BRX, BRY, BRS = 345, 1404, 0.66
-NAYA_AT = (535, 1414)
-B_WIDE = (345, 1262, 2.05)
-B_CLOSE = (350, 1240, 2.9)
+NAYA_AT = (515, 1414)
+B_WIDE = (400, 1290, 1.9)
 naya = lambda **k: Actor('naya', 'sit', at=NAYA_AT, **k)
-
-EP.shot('tiptoe', lines=['n6'], cam=move((370, 1290, 1.7), B_WIDE, 0, 4), **DRY, music='playful',
-        props_back=[P('bruno_tip', BRX, BRY, BRS, tip=ease(0, 1, 3.0, 4.6), puff=ease(0, 1, 4.4, 6.0), wob=ease(0, 0.25, 5, 7.5),
-                      smile=0.8, eye=0.7)],
+EP.shot('cold1', lines=['co1', 'b0'], pre=0.5, gap=0.4, post=0.6, **DRY, music='playful', cam=move((420, 1300, 1.7), (395, 1290, 2.0)), sfx=[(1.2, 'slide_up')],
+        props_back=[P('bruno_tip', BRX, BRY, BRS, tip=ease(0, 1, 1.0, 2.6), puff=ease(0, 1, 2.4, 4.0), wob=ease(0, 0.4, 4, 7), smile=0.8, eye=0.7)],
         actors=[naya(look=(-0.8, -0.1), eye=0.75, tail=1.0)])
+EP.shot('cliffhanger', lines=['co2'], pre=0.3, post=0.9, **DRY, music='tension', cam=move((395, 1290, 2.0), (380, 1275, 2.25)),
+        props_back=[P('bruno_tip', BRX, BRY, BRS, tip=1, puff=1, wob=ease(0.4, 2.4), smile=ease(0.8, 0.0, 0.5, 2), eye=1.0, brows=ease(0, -0.9, 0.5, 2))],
+        actors=[naya(look=(-0.8, -0.2), eye=0.8)])
+intro_slot(EP, **DRY)
+EP.shot('title', dur=4.2, set='wall', cam=move((540, 800, 1.02), (540, 980, 1.02)), music='intro', tint=GOLD)
 
-EP.shot('holding', lines=['n7'], gap=0.25, cam=move(B_CLOSE, (350, 1230, 3.1)), **DRY,
-        props_back=[P('bruno_tip', BRX, BRY, BRS, tip=1, puff=1, wob=ease(0.3, 2.2), smile=ease(0.8, 0.0), eye=ease(0.7, 1.0),
-                      brows=ease(0, -0.8))],
+# ---- one sunny spot, two cats
+EP.shot('arrive', set='wall', lines=['n1'], pre=0.5, post=0.4, cam=move((550, 1040, 1.1), (550, 1130, 1.4), 0, 7), tint=GOLD, music='morning', sfx=[(4.2, 'footsteps')],
+        actors=[Actor('tiger', 'walk', at=(-60, G), to=(TX, G), move=(4.0, 7.0), then='sit', scale=CS, tail_up=0.9, look=(0.7, 0), tail_side=-1),
+                Actor('megh', 'walk', at=(1180, G), to=(MX, G), move=(4.0, 7.0), then='sit', scale=CS, tail_up=0.9, look=(-0.7, 0))])
+EP.shot('quarrel', set='wall', lines=['t1', 'm1'], pre=0.3, gap=0.3, post=0.5, cam=move((552, 1110, 1.55), (552, 1100, 1.7)), tint=GOLD, music='tension',
+        actors=[on('tiger', 'sit', TX, look=(0.8, -0.1), brows=0.9, smile=-0.8, mood='alert', tail_side=-1),
+                on('megh', 'sit', MX, look=(-0.8, 0.1), brows=0.8, smile=-0.6)])
+EP.shot('prickly', set='wall', lines=['n2', 't2'], pre=0.4, gap=0.3, post=0.5, cam=move((530, 1100, 1.6), (TX + 20, 1120, 2.0), 1.5, 5.0), tint=(1.1, 0.96, 0.86), sun=ease(1.0, 0.8),
+        actors=[on('tiger', 'sit', TX, look=(0.8, 0.0), brows=ease(0.6, 1.0, 2.2, 4.2), smile=-1.2, mood='alert', fur_spiky=step(3.0), tail=2.0, tail_side=-1),
+                on('megh', 'sit', MX, look=(-0.8, 0.1), brows=0.2, smile=-0.4)],
+        props_front=[P('prickle', TX, G - 118, 1.0, a=ease(0, 1, 2.6, 4.0))])
+EP.shot('keep_it', set='wall', lines=['m2'], pre=0.6, post=1.0, music='sad', cam=move((MX, 1120, 1.8), (MX, 1115, 2.0)), tint=GOLD,
+        actors=[on('megh', 'sit', MX, look=ease_look((-0.7, 0.1), (0.4, 0.8), 1.4, 2.4), eye=ease(1, 0.6, 1, 2.2), **SAD)])
+
+# ---- he won
+EP.shot('alone', set='wall', lines=['n3'], pre=0.5, post=1.0, fade=True, cam=move((530, 1150, 1.6), (540, 1010, 1.05), 2.6, 8), tint=COOL, sun=ease(1.0, 0.55, 3.0, 8),
+        actors=[on('tiger', 'curl', 540, eye=lambda tl, d: 0.25 if tl < 2.6 else 0.95, smile=ease(1.0, -0.8, 3.0, 5.5), brows=ease(0.2, -0.9, 3.5, 5.5),
+                   head_lift=ease(0.0, 0.8, 4.4, 5.6), look=lambda tl, d: (0, 0) if tl < 4.8 else (math.sin((tl - 4.8) * 1.2) * 0.8, 0))])
+EP.shot('days', set='wall', lines=['n4'], pre=0.3, post=0.9, cam=move((560, 1080, 1.25), (560, 1090, 1.4)), tint=COOL, sun=0.5, fade=True,
+        actors=[on('tiger', 'sit', 480, look=ease_look((0.9, 0.0), (0.2, 0.8), 3.5, 5), tail=1.0, **SAD)])
+
+# ---- being right
+EP.shot('tummy', lines=['t3', 'w1', 't4'], pre=0.4, gap=0.6, post=0.6, fade=True, music='calm', **DRY, cam=TWO(1.8, 1.95),
+        actors=[Wh(look=(0.7, 0.1), eye=0.8, brows=-0.4, smile=0.3), Ti(look=lambda tl, d: (-0.7, 0) if tl < 6.2 else (-0.2, 0.8), brows=ease(0.9, -0.9, 5, 6.4), smile=-1)])
+EP.shot('race', lines=['w2'], pre=0.4, post=0.7, **DRY, cam=CW(1.7, 2.1), actors=[Wh(look=ease_look((0.5, 0.1), (-0.3, -0.5), 1.0, 2.4), eye=0.8, brows=-0.6, smile=ease(0.5, -0.2, 4, 7))])
+EP.shot('very_quiet', lines=['t5', 'w3'], pre=0.2, gap=0.8, post=1.0, **DRY, cam=TWO(1.85, 2.05), actors=[Wh(look=ease_look((0.7, 0.1), (0.1, 0.7), 3, 4), eye=0.7, **SAD), Ti(look=(-0.7, 0), eye=1, brows=-0.6, smile=0)])
+
+# ---- Bruno
+EP.shot('tiptoe', lines=['n5', 'b1'], pre=0.4, gap=0.3, post=0.4, fade=True, cam=move((420, 1300, 1.6), B_WIDE, 2, 8), **DRY, music='playful', sfx=[(5.4, 'slide_up')],
+        props_back=[P('bruno_tip', BRX, BRY, BRS, tip=ease(0, 1, 5.2, 7.0), puff=ease(0, 1, 6.6, 8.0), wob=ease(0, 0.4, 8, 11), smile=0.8, eye=0.7)],
+        actors=[naya(look=(-0.8, -0.1), eye=0.75, tail=1.0)])
+EP.shot('holding', lines=['n6'], pre=0.2, post=0.6, music='tension', cam=move(B_WIDE, (380, 1275, 2.2)), **DRY,
+        props_back=[P('bruno_tip', BRX, BRY, BRS, tip=1, puff=1, wob=ease(0.4, 2.2), smile=ease(0.8, 0.0), eye=ease(0.7, 1.0), brows=ease(0, -0.9))],
         actors=[naya(look=(-0.8, -0.2), eye=0.6)])
+def _legs(ctx, x, y, s=1.0, t=0.0, kick=1.0):
+    """Hind legs and tail out of the bin, with proper round paws and pads."""
+    P_ = BRUNO
+    _orig_tail(ctx, P_, [(x + 34 * s, y + 20 * s), (x + 60 * s, y - 40 * s), (x + 84 * s + math.sin(t * 7) * 10 * s * kick, y - 90 * s),
+                         (x + 70 * s, y - 130 * s)], 22 * s, s)
+    for k, lx in enumerate((-30, 14)):
+        ctx.save()
+        ctx.translate(x + lx * s, y + 26 * s)
+        ctx.rotate(math.sin(t * 13 + k * 2.4) * 0.3 * kick + (k - 0.6) * 0.3)
+        ctx.scale(s, s)
+        ctx.move_to(-15, 0)
+        ctx.line_to(-12, -100)
+        ctx.line_to(12, -100)
+        ctx.line_to(15, 0)
+        ctx.close_path()
+        fill_stroke(ctx, P_['shade'] if k == 0 else P_['body'], 4, P_['line'])
+        ellipse(ctx, 0, -112, 23, 21)
+        fill_stroke(ctx, P_['shade'] if k == 0 else P_['body'], 4, P_['line'])
+        setc(ctx, '#c9a08a')
+        ellipse(ctx, 0, -106, 9, 7)
+        ctx.fill()
+        for tx, ty in ((-12, -117), (0, -122), (12, -117)):
+            ellipse(ctx, tx, ty, 4, 4.5)
+            ctx.fill()
+        ctx.restore()
 
-FALL0, FALL1 = 3.5, 4.2
 
-
-def _fk(tl):
-    return min(max((tl - FALL0) / (FALL1 - FALL0), 0), 1)
+PROPS['legs_up'] = _legs
+FF = 0.60                                    # he lands in the bin at this share of the shot
+f1 = lambda d: FF * d
+fk = lambda tl, d: min(max((tl - f1(d) + 0.7) / 0.7, 0), 1)
 
 
 def _crash_cam(tl, d):
-    a = 16 * math.exp(-(tl - FALL1) * 3.5) if tl >= FALL1 else 0
-    return (B_WIDE[0] + math.sin(tl * 51) * a / 2.05, B_WIDE[1] + math.cos(tl * 43) * a / 2.05, B_WIDE[2])
+    a = 16 * math.exp(-(tl - f1(d)) * 3.5) if tl >= f1(d) else 0
+    k = smooth(tl / d)
+    return (lerp(390, 325, k) + math.sin(tl * 51) * a / 2, 1290 + math.cos(tl * 43) * a / 2, 1.9)
 
 
-EP.shot('topple', lines=['n8'], post=1.1, cam=FnCam(_crash_cam), **DRY,
-        sfx=[(0.8, 'flap'), (FALL1, 'clang'), (FALL1, 'thud'), (FALL1 + 0.5, 'meow')],
-        props_back=[P('bruno_tip', lambda tl, d: lerp(BRX, 222, _fk(tl) ** 1.5), lambda tl, d: lerp(BRY, BIN_TOP + 6, smooth(_fk(tl))), BRS,
-                      tip=1, puff=1, wob=lambda tl, d: 2.2 if tl < FALL0 else 0,
-                      rot=lambda tl, d: -0.1 * smooth((tl - 2.9) / 0.6) - 2.2 * _fk(tl) ** 2,
-                      eye=1.0, brows=-0.9, look=lambda tl, d: (0.3, -0.9) if 1.2 < tl < 3.0 else (0.8, -0.2),
-                      clip_bin=True, show=step(FALL1, 1, 0)),
-                    P('legs_up', BIN[0], BIN_TOP, BRS, show=step(FALL1), kick=lambda tl, d: 1.0 if tl < FALL1 + 2 else 0.5),
-                    P('binfront', BIN[0], BIN[1], BIN_S),
-                    P('peel', lambda tl, d: BIN[0] + 30 + (tl - FALL1) * 70, lambda tl, d: BIN_TOP - 20 - 330 * (tl - FALL1) + 420 * (tl - FALL1) ** 2,
-                      0.5, rot=lambda tl, d: tl * 9, show=lambda tl, d: 1 if FALL1 <= tl < FALL1 + 1.1 else 0)],
-        props_front=[P('flybird', lambda tl, d: lerp(700, -40, (tl - 0.8) / 2.4), lambda tl, d: 1150 - 30 * math.sin((tl - 0.8) * 1.2), 0.5,
-                       show=lambda tl, d: 1 if 0.8 < tl < 3.2 else 0)],
-        actors=[naya(look=lambda tl, d: (-0.8, -0.5) if tl < FALL0 else (-0.9, 0.0), eye=lambda tl, d: 0.6 if tl < FALL1 else 1.0)])
+CRASH = FnCam(_crash_cam)
+CRASH.by_hand = True                         # the dustbin has to stay in the picture
+EP.shot('topple', lines=['n7'], pre=0.3, post=1.4, cam=CRASH, **DRY,
+        props_back=[P('bruno_tip', lambda tl, d: lerp(BRX, 222, fk(tl, d) ** 1.5), lambda tl, d: lerp(BRY, BIN_TOP + 6, smooth(fk(tl, d))), BRS,
+                      tip=1, puff=1, wob=lambda tl, d: 2.2 if fk(tl, d) <= 0 else 0, rot=lambda tl, d: -0.1 * smooth((tl - f1(d) + 1.3) / 0.6) - 2.2 * fk(tl, d) ** 2,
+                      eye=1.0, brows=-0.9, look=lambda tl, d: (0.3, -0.9) if 1.2 < tl < f1(d) - 1 else (0.8, -0.2), clip_bin=True, show=lambda tl, d: 0 if tl >= f1(d) else 1),
+                    P('legs_up', BIN[0], BIN_TOP, BRS, show=lambda tl, d: 1 if tl >= f1(d) else 0, kick=lambda tl, d: 1.0 if tl < f1(d) + 2 else 0.5),
+                    P('binfront', BIN[0], BIN[1], BIN_S)],
+        props_front=[P('flybird', lambda tl, d: lerp(760, -60, (tl - 0.9) / 2.6), lambda tl, d: 1130 - 30 * math.sin((tl - 0.8) * 1.2), 0.5, show=lambda tl, d: 1 if 0.9 < tl < 3.5 else 0)],
+        actors=[naya(look=lambda tl, d: (-0.8, -0.5) if tl < f1(d) else (-0.9, 0.0), eye=lambda tl, d: 0.6 if tl < f1(d) else 1.0)])
+_build = EP.build
 
-EP.shot('unimpressed', lines=['n9'], cam=move(B_WIDE, (420, 1262, 2.05)), **DRY,
-        props_back=[P('legs_up', BIN[0], BIN_TOP, BRS, kick=0.45), P('binfront', BIN[0], BIN[1], BIN_S)],
-        actors=[Actor('naya', 'walk', at=NAYA_AT, to=(760, 1440), move=(0.7, 4.0), then=None, tail_up=1.0, eye=0.4)])
 
-# --- 8 "cannot stand for long"
-EP.shot('teach', lines=['w3'], cam=move(W_CLOSE, (W_CLOSE[0], W_CLOSE[1], 2.7)), **DRY, music='wise',
-        actors=[whisk(eye=0.7, head_lift=0.7, smile=0.4), tig(look=(-0.6, -0.4))])
+def _with_fall():
+    """The clang lands when Bruno does, whatever the voice's length."""
+    ep = _build()
+    s = next(x for x in ep.shots if x.name == 'topple')
+    s.sfx = [(1.0, 'flap'), (f1(s.dur), 'clang'), (f1(s.dur), 'thud')]
+    return ep
 
+
+EP.build = _with_fall
 HB = (BIN[0], BIN_TOP - 4)
-EP.shot('peel', lines=['w3b'], cam=move((235, 1215, 2.9), (235, 1205, 3.1)), **DRY,
-        props_back=[P('bruno_head', HB[0], lambda tl, d: HB[1] + 70 - 78 * smooth((tl - 0.5) / 1.1), 0.62,
-                      eye=lambda tl, d: 0.9 if tl < 3.4 else 0.45, look=lambda tl, d: (0.7, 0.1) if tl < 2.6 else (0.2, 0.8),
-                      brows=-0.8, shake=lambda tl, d: 1.0 if 3.6 < tl < 4.3 else 0.0),
-                    P('peel', lambda tl, d: HB[0] + 4 + max(0, tl - 3.9) * 110,
-                      lambda tl, d: HB[1] + 70 - 78 * smooth((tl - 0.5) / 1.1) - 50 - 160 * max(0, tl - 3.9) + 520 * max(0, tl - 3.9) ** 2,
-                      0.62, rot=lambda tl, d: max(0, tl - 3.9) * 8, show=lambda tl, d: 1 if tl < 4.9 else 0),
+EP.shot('meant_to', lines=['b2'], pre=1.7, post=1.1, cam=move((300, 1225, 2.0), (290, 1215, 2.2)), **DRY, sfx=[(1.0, 'plop')],
+        props_back=[P('bruno_head', HB[0], lambda tl, d: HB[1] + 70 - 122 * smooth((tl - 0.5) / 1.1), 0.62, eye=0.8, look=lambda tl, d: (0.7, 0.1) if tl < 2.6 else (0.2, 0.7), brows=-0.8),
+                    P('peel', HB[0] + 4, lambda tl, d: HB[1] + 20 - 122 * smooth((tl - 0.5) / 1.1), 0.62),
                     P('binfront', BIN[0], BIN[1], BIN_S)])
 
-EP.shot('familiar', lines=['t6'], cam=move(T_CLOSE, (T_CLOSE[0], T_CLOSE[1], 2.8)), **DRY,
-        actors=[whisk(eye=0.6, head_lift=0.6), tig(look=lambda tl, d: (-0.3, 0.7) if tl < 1.4 else (-0.8, 0.1), brows=-0.5, tail=1.0)])
+# ---- come down
+EP.shot('me_too', lines=['t6'], pre=0.4, post=0.6, fade=True, music='calm', **DRY, cam=CT(1.7, 2.1),
+        actors=[Ti(look=lambda tl, d: (-0.6, -0.3) if tl < 2.4 else ((-0.7, 0) if tl < 4.2 else (0, 0.8)), eye=0.95, brows=ease(-0.2, -0.9, 2.6, 4.5), smile=ease(1.3, -0.7, 2.4, 4.5))])
+EP.shot('miss_her', lines=['w4', 't7'], pre=0.3, gap=0.7, post=0.9, music='sad', **DRY, cam=TWO(1.8, 2.0),
+        actors=[Wh(look=(0.7, 0.1), eye=0.8, brows=-0.6, smile=0.4, tilt=0.06), Ti(look=ease_look((-0.7, 0.1), (0.1, 0.8), 3.4, 4.4), head_dx=shaky(0.7), **SAD)])
+EP.shot('come_down', lines=['w5'], pre=0.4, post=0.8, music='home', **DRY, cam=CW(1.7, 2.05), actors=[Wh(look=(0.7, 0.1), eye=0.8, brows=-0.6, smile=0.9, tilt=0.08)])
 
-EP.shot('tiring', lines=['w4'], cam=fixed(*TWO), **DRY,
-        actors=[whisk(eye=0.6, head_lift=0.6, smile=0.7), tig(look=(-0.8, 0.2), brows=-0.6)])
-
-EP.shot('weary', lines=['n10'], cam=move(T_CLOSE, (T_CLOSE[0], T_CLOSE[1] + 6, 3.0)), **DRY, tint=COOL, music='sad',
-        actors=[tig(look=(-0.2, 0.6), brows=-0.9, eye=ease(0.9, 0.5), head_dy=ease(0, 12), tail=0.5)])
-
-EP.shot('warm', lines=['w5'], cam=move(TWO, W_CLOSE, 0.5, 5), **DRY, music='wise',
-        actors=[whisk(eye=0.75, head_lift=0.8, smile=0.6), tig(look=(-0.8, 0.1), brows=-0.3)])
-
-# --- 9 the next morning: just the edge
-EP.shot('edge', set='wall', lines=['n11'], cam=move((480, 1080, 1.2), (500, 1110, 1.45)), tint=GOLD, fade=True, music='reveal',
-        sfx=[(0.2, 'footsteps')],
-        actors=[Actor('tiger', 'walk', at=(-60, G), to=(TE, G), move=(0.1, 2.8), then='curl', scale=CS, tail_up=0.6,
-                      eye=0.9, look=(0.2, 0.3), head_lift=0.3)])
-
-RX = 800
+# ---- just the edge
+EP.shot('edge', set='wall', lines=['n8'], pre=0.4, post=0.8, cam=move((480, 1060, 1.15), (500, 1110, 1.4)), tint=GOLD, fade=True, music='morning', sfx=[(0.2, 'footsteps')],
+        actors=[Actor('tiger', 'walk', at=(-60, G), to=(TE, G), move=(0.1, 3.2), then='curl', scale=CS, tail_up=0.6, eye=0.9, look=(0.6, 0.0), head_lift=0.3, brows=-0.6)])
+RX = 782
 
 
 def _rise(tl, d):
@@ -725,28 +707,30 @@ def _rise(tl, d):
     return (RX, y if tl < 4.4 else G, 'sit')
 
 
-EP.shot('megh_back', set='wall', lines=['n12'], post=1.3, cam=move((520, 1100, 1.4), (590, 1110, 1.45), 0.8, 5.0), tint=GOLD,
-        actors=[on('tiger', 'curl', TE, eye=0.9, look=(-0.3, 0.3), head_lift=0.3),
+EP.shot('megh_back', set='wall', lines=['n9'], pre=0.3, post=1.6, cam=move((520, 1100, 1.4), (590, 1110, 1.45), 0.8, 5.0), tint=GOLD, music='reveal',
+        actors=[on('tiger', 'curl', TE, eye=0.95, look=lambda tl, d: (-0.3, 0.3) if tl < 2.4 else (0.8, 0), head_lift=ease(0.3, 0.55, 2.2, 3), brows=-0.6),
                 Path('megh', _rise, behind=lambda tl: tl < 4.4, scale=CS, look=(-0.8, 0.1), brows=-0.4, mood='alert')],
         props_front=[P('paws', RX, WY - 34, 1.1, show=lambda tl, d: 1 if 1.5 < tl < 3.7 else 0)])
+EP.shot('sorry', set='wall', lines=['t8'], pre=0.4, post=0.8, cam=move((585, 1110, 1.45), (570, 1120, 1.6)), tint=GOLD, music='calm',
+        actors=[on('tiger', 'curl', TE, eye=0.9, look=lambda tl, d: (0.7, 0.0) if tl < 3 or tl > 7 else (0, 0.6), head_lift=0.55, **SAD),
+                on('megh', 'sit', RX, look=(-0.8, 0.2), brows=-0.4, smile=ease(-0.4, 0.5, 5, 8))])
+EP.shot('missed_you', set='wall', lines=['m3'], pre=0.5, post=0.8, cam=move((RX - 20, 1120, 1.8), (RX - 20, 1115, 2.0)), tint=GOLD, music='home',
+        actors=[on('megh', 'sit', RX, look=(-0.7, 0.1), eye=0.9, brows=-0.6, smile=ease(0.2, 1.1, 0.8, 2.2), tilt=-0.06)])
+EP.shot('together', set='wall', lines=['n10'], pre=0.4, post=1.2, cam=move((560, 1110, 1.5), (520, 1130, 1.6), 2.5, 7.5), tint=GOLD, sun=ease(1.0, 1.25, 3.5, 7.5), sfx=[(5.6, 'purr')],
+        actors=[on('tiger', 'curl', TE, eye=lambda tl, d: 0.85 if tl < 6.0 else 0.0, look=(0.6, 0.0), head_lift=ease(0.55, 0.0, 5.4, 6.4), smile=ease(0.3, 1.2, 2, 4)),
+                Actor('megh', 'walk', at=(RX, G), to=(ME, G), move=(0.6, 2.8), then='curl', scale=CS, tail_up=0.5, eye=lambda tl, d: 0.8 if tl < 6.3 else 0.0, smile=ease(0.4, 1.1, 2, 4))])
 
-EP.shot('sorry', set='wall', lines=['t7'], gap=0.6, cam=move((500, 1140, 1.7), (470, 1150, 1.9)), tint=GOLD, music='calm',
-        actors=[on('tiger', 'curl', TE, eye=0.85, look=lambda tl, d: (-0.4, 0.5) if tl < 4.4 else (0.7, 0.0), head_lift=0.55),
-                on('megh', 'sit', RX, look=(-0.8, 0.2), brows=-0.3)])
+# ---- the two of us
+E2 = dict(tod='sunset', rays=0.3, **DRY)
+EP.shot('tiger_asks', lines=['t9'], pre=0.5, post=2.0, fade=True, music='calm', **E2, cam=CT(1.7, 2.1), actors=[Ti(look=EYES, eye=1, brows=-0.4, smile=0.5, tilt=ease(0, 0.12, 2.4, 3.8))])
+EP.shot('bravest', lines=['w6'], pre=0.2, post=0.7, **E2, cam=CW(1.7, 2.0), actors=[Wh(look=EYES, eye=0.85, brows=-0.4, smile=0.9, tilt=0.06)])
+EP.shot('warmer', set='wall', lines=['t10'], pre=0.6, post=4.2, fade=True, music='home', cam=move((520, 1120, 1.55), (540, 1000, 1.1), 3, 8), tint=(1.08, 1.0, 0.86), sun=1.3,
+        actors=[on('tiger', 'curl', TE, eye=ease(0.5, 0.0, 4, 6), smile=1.2, head_lift=ease(0.3, 0, 4, 6)), on('megh', 'curl', ME, eye=lambda tl, d: 0.6 if 5.2 < tl < 6.6 else 0.0, smile=1.0)])
+story_end(EP, 't10')
+EP.shot('end', set='wall', lines=['w7'], pre=0.8, post=3.5, cam=fixed(540, 940, 1.05), tint=(1.08, 1.0, 0.86), sun=1.3, music='wise',
+        actors=[on('tiger', 'curl', TE, eye=0.0, smile=1.0), on('megh', 'curl', ME, eye=0.0, smile=1.0)], props_front=[P('zzz', 520, G - 150, 1.0, a=0.7)])
 
-EP.shot('together', set='wall', lines=['n13'], cam=move((560, 1130, 1.6), (520, 1150, 1.75), 2.5, 7.5), tint=GOLD, music='finale',
-        sun=ease(1.0, 1.25, 3.5, 7.5), sfx=[(5.6, 'purr')],
-        actors=[on('tiger', 'curl', TE, eye=lambda tl, d: 0.85 if tl < 6.0 else 0.0, look=(0.6, 0.0), head_lift=ease(0.55, 0.0, 5.4, 6.4),
-                   smile=ease(0, 1, 4.6, 6)),
-                Actor('megh', 'walk', at=(RX, G), to=(ME, G), move=(2.4, 4.4), then='curl', scale=CS, tail_up=0.5,
-                      eye=lambda tl, d: 0.8 if tl < 6.3 else 0.0, smile=ease(0, 1, 4.6, 6))],
-        props_front=[P('zzz', 520, G - 150, 1.0, a=ease(0, 1, 5.8, 7.0))])
-
-EP.shot('room', set='wall', lines=['n14'], post=1.2, cam=move((520, 1150, 1.75), (540, 940, 1.05)), tint=(1.08, 1.0, 0.86), sun=1.3,
-        sfx=[(0.5, 'purr')],
-        actors=[on('tiger', 'curl', TE, eye=0.0, smile=1.0), on('megh', 'curl', ME, eye=0.0, smile=1.0)],
-        props_front=[P('zzz', 520, G - 150, 1.0)])
-
-EP.shot('end', set='wall', cam=fixed(540, 940, 1.05), tint=(1.08, 1.0, 0.86), sun=1.3, sfx=[(1.0, 'bell')],
-        actors=[on('tiger', 'curl', TE, eye=0.0, smile=1.0), on('megh', 'curl', ME, eye=0.0, smile=1.0)],
-        props_front=[P('zzz', 520, G - 150, 1.0, a=0.7)])
+# the 2:59 download copy: the fight, the bin and the making up stay
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('days', 'holding', 'tiger_asks', 'bravest', 'keep_it', 'meant_to', 'come_down', 'very_quiet'),
+               hold={'warmer': 2.2, 'end': 1.8})

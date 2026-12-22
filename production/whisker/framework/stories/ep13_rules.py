@@ -1,44 +1,60 @@
-"""Episode 13: When the Way Is Lost, There Are Rules (morality).
-Episode-specific props (Amma, her fish cart, pomfret, crows on a wire) live in this file."""
+"""Episode 13: Who's Watching the Fish Cart? (was: When the Way Is Lost, There Are Rules) (morality). Remade 2026-12-22 like season 1: Tiger tells Whisker how
+much he wants the fish, Whisker tells about a bun he once took, and Tiger looks at Amma's cart and finds his own answer.
+Voices: ElevenLabs (tts='eleven'). Episode-specific props (Amma, her fish cart, pomfret, crows on a wire) live in this file."""
 import math, random
 import cairo
 from whisker.engine import *
+from whisker.remake import *
 from whisker.art import crow as _crow, drum as _drum
 
 S = SPOTS
 EP = Episode(
-    id='ep13', title='When the Way Is Lost, There Are Rules',
-    nugget='When you truly see someone, you need no rule.',
-    nugget_sub="Morality isn't remembering rules. It's remembering others. Real goodness is what you do when nobody is watching.",
-    source='Tao Te Ching, chapter 38', tod='night', rain=False, seed=13)
+    id='ep13', title="Who's Watching the Fish Cart?",
+    nugget='Look again! What do you see this time?',
+    source='Tao Te Ching, chapter 38', tod='night', rain=False, seed=13, rules=True, tts='eleven')
 
 EP.lines([
-    ('n1', 'narrator', 'Every evening, old Amma the fish-seller pushed her cart past the alley. And every evening, she tossed the cats her leftover scraps.'),
-    ('n2', 'narrator', 'But one night, her grandson came running. Amma hurried away, and left the cart behind.'),
-    ('n2b', 'narrator', 'The basket was still half full. And nobody was watching.'),
-    ('t1', 'tiger', 'Whisker... is there a rule about this?'),
-    ('w1', 'whisker', 'About what?'),
-    ('t2', 'tiger', "About taking fish when nobody is there. Kaalu says the street belongs to whoever is fastest."),
-    ('t2b', 'tiger', "So it's not really stealing. It's more like... finding."),
-    ('w2', 'whisker', 'Hmm. That is a lot of thinking.'),
-    ('t3', 'tiger', "So it's allowed?"),
-    ('w3', 'whisker', 'When cats need a rule to tell them not to take, they have already forgotten something.'),
-    ('w3b', 'whisker', 'Go and look again. Not at the fish. At the cart.'),
-    ('n3', 'narrator', 'Tiger looked. The wheels were worn almost flat. The handle was wrapped in old cloth. And in a corner sat a little tin of coins, and a photo of a small boy.'),
-    ('n4', 'narrator', 'Tiger thought of the scraps she threw every single evening. Even when her basket was nearly empty.'),
-    ('n4b', 'narrator', 'Tiger stopped thinking about rules.'),
-    ('n5', 'narrator', 'At midnight, Tiger sat on top of the cart. Two crows watched from the wire. And Kaalu prowled in the shadows.'),
-    ('t4', 'tiger', 'Not tonight, Kaalu.'),
-    ('k1', 'kaalu', 'Who made you the fish guard?'),
-    ('t5', 'tiger', "Nobody. That's the point."),
-    ('n6', 'narrator', 'Kaalu looked at Tiger for a long moment. Then he wandered away.'),
-    ('n7', 'narrator', 'At dawn, Amma came hurrying back. She pulled back the cloth, and stopped. Every fish was there.'),
-    ('n8', 'narrator', 'She laughed. And she set the fattest pomfret in front of Tiger. Not a scrap. The best one.'),
-    ('t6', 'tiger', "I didn't need a rule. I just had to look at her properly."),
-    ('w4', 'whisker', "The rule says, don't. The heart says, how could I?"),
-    ('w4b', 'whisker', 'The second one never needs to be written down.'),
-    ('w5', 'whisker', 'When you truly see someone, you need no rule.'),
+    ('co1', 'narrator', '[warmly] Have you ever been all alone with something you really, really wanted? [whispers] And nobody was looking?'),
+    ('co2', 'tiger', '[whispers] Whisker? Is there a rule about fish?'),
+    ('co3', 'whisker', '[sleepy] Hm? What sort of fish?'),
+    ('co4', 'tiger', "[nervous] The sort that's... somebody else's."),
+    ('co5', 'narrator', '[whispers] One big basket of fish. One hungry little cat. And a whole, long night to decide.'),
+    ('n1', 'narrator', '[warmly] Every evening, old Amma the fish seller pushed her cart past the alley. And every evening she stopped, and threw the cats her last few scraps.'),
+    ('t1', 'tiger', '[happy] Thank you, Amma! [giggles] She always saves me a tail.'),
+    ('n2', 'narrator', "[worried] But one night, Amma's little grandson was ill. She hurried home to him, as fast as she could. And she left her cart behind."),
+    ('t2', 'tiger', "[sniffs] Mmm. It's still half full. [whispers] And nobody's watching."),
+    ('t3', 'tiger', "[quietly] Whisker, are you awake? Kaalu says, if nobody's there, it isn't stealing. It's finding."),
+    ('w1', 'whisker', '[gently] Come and sit with me. [softly] Are you hungry?'),
+    ('t4', 'tiger', "[sad] So hungry. [softly] And I feel all funny inside. Like I've already done something bad."),
+    ('w2', 'whisker', "[warmly] You haven't done anything bad. You came and told me. That was brave."),
+    ('t5', 'tiger', '[hopeful] So... is there a rule?'),
+    ('w3', 'whisker', "[thoughtful] I don't know all the rules. [softly] When I was small, I took a bun out of an old man's bag. Nobody saw me."),
+    ('t6', 'tiger', '[curious] Was it a good bun?'),
+    ('w4', 'whisker', '[chuckles] Delicious. [softly] Then he sat down for his dinner, and he looked in his bag. And he looked again. [sad] I can still see his face.'),
+    ('t7', 'tiger', '[quietly] Oh.'),
+    ('w5', 'whisker', "[gently] Go and have a look at Amma's cart. Not at the fish. Just at the cart. [softly] I'm right here."),
+    ('n3', 'narrator', '[softly] So Tiger looked. The wheels were worn almost flat. The handle was wrapped in old cloth, for her sore hands. And in the corner sat a little tin of coins, and a picture of a small boy.'),
+    ('t8', 'tiger', "[softly] That's her grandson. [sad] She hasn't got very much, has she? [voice breaking] And she still gives us her fish."),
+    ('n4', 'narrator', "[softly] And then a funny thing happened. Tiger was still hungry. But he didn't want that fish any more."),
+    ('t9', 'tiger', "[determined] Somebody should look after it for her. [softly] I think it's me."),
+    ('w6', 'whisker', '[warmly] Would you like some company?'),
+    ('t10', 'tiger', "[nervous] Yes, please. [whispers] It's quite dark."),
+    ('n5', 'narrator', '[whispers] At midnight, two yellow eyes came out of the shadows. It was Kaalu. And Kaalu loves fish.'),
+    ('k1', 'kaalu', '[slyly] Well, well. All that fish. And only one little guard.'),
+    ('t11', 'tiger', "[scared] My legs are shaking, Kaalu. [bravely] But I'm not going to move. It's Amma's fish."),
+    ('k2', 'kaalu', '[scoffs] And who told you to guard it?'),
+    ('t12', 'tiger', "[softly] Nobody. She's my friend."),
+    ('k3', 'kaalu', "[quietly] Hm. Nobody ever stayed up all night for me."),
+    ('n6', 'narrator', '[softly] And Kaalu turned around, and he went away, very quietly.'),
+    ('n7', 'narrator', '[warmly] At sunrise, Amma came hurrying back. Her grandson was better! She lifted the cloth... [in awe] and every single fish was there.'),
+    ('n8', 'narrator', '[amused] And next to the basket, there was one very sleepy cat. [warmly] Amma laughed and laughed. Then she picked out the fattest fish of all.'),
+    ('t13', 'tiger', '[amazed] For me? The whole thing? [excited] Whisker! Half of it is yours!'),
+    ('t14', 'tiger', "[curious] Did you ever want something that wasn't yours? [softly] I did. I wanted it so, so much."),
+    ('w7', 'whisker', "[gently] Wanting something isn't bad. I want things too. [chuckles] Mostly buns."),
+    ('t15', 'tiger', '[softly] I kept thinking about her face, when she looked in the basket. [happy] And did you see it? She was smiling!'),
+    ('w8', 'whisker', "[warmly] When you really look at somebody, little one, you don't need a rule. [softly] Your heart already knows."),
 ])
+
 
 # ------------------------------------------------------------------ episode props
 SARI, SARI_SH, BORDER, SKIN, SKIN_SH = '#efe8da', '#d3c9b6', '#b98f8a', '#b57a55', '#8f5a3c'
@@ -545,32 +561,34 @@ CART = (660, 1775)
 CTOP = CART[1] - 272 * CS                  # platform top
 WDRUM = ('wdrum', 335, 1738, 1.0)
 W_ON = (342, 1540)                         # Whisker on his blue drum
-T_GROUND = (575, 1890)                     # Tiger in front of the cart
 T_CART = (CART[0] - 160 * CS, CTOP + 4)    # Tiger on the cart
 CAT = 0.8
 NOPUD = dict(puddle_on=False, wet=0.5)
 HANDLE = (112, -404)                        # Amma's hand on the cart handle (her local coords)
+T_AT, W_AT = (630, 1905), (395, 1900)       # side by side on the ground, in front of the cart
+NIGHT = dict(tod='night', tint=(0.80, 0.83, 0.99), **NOPUD)
+T_S = lambda **k: Actor('tiger', 'sit', at=T_AT, **k)
+W_S = lambda **k: Actor('whisker', 'sit', at=W_AT, tail_side=-1, **k)
+ct = lambda k0=1.9, k1=2.3: close('tiger', T_AT, k0, k1)
+cw = lambda k0=1.8, k1=2.1: close('whisker', W_AT, k0, k1)
+two = lambda z0=1.8, z1=1.95: move((510, 1760, z0), (510, 1755, z1))
 
 
 def cart(x=CART[0], **k):
     return ('fishcart', x, CART[1], CS, k)
 
 
-def whisker(**k):
+def w_drum(**k):
     k.setdefault('eye', 0.0)
     return Actor('whisker', 'curl', at=W_ON, scale=CAT, **k)
-
-
-def tiger_ground(**k):
-    return Actor('tiger', 'sit', at=T_GROUND, scale=CAT * 1.06, **k)
 
 
 def tiger_cart(pose='sit', **k):
     return Actor('tiger', pose, at=T_CART, scale=CAT, **k)
 
 
-def toss(i, t0, to):
-    """A scrap thrown from Amma's hand to the cats."""
+def toss(t0, to):
+    """A scrap thrown from Amma's hand to the cats; it lies on the ground in front of them."""
     x0, y0 = 800, 1420
     def k(tl):
         return min(max((tl - t0) / 0.9, 0), 1)
@@ -579,72 +597,64 @@ def toss(i, t0, to):
             dict(show=lambda tl, d: 1 if tl >= t0 else 0))
 
 
-WIDE_CART = (585, 1330, 1.1)
-W_FACE = (285, 1478)
-DUSK_TINT = (0.86, 0.8, 0.95)
-NIGHT_TINT = (0.72, 0.76, 0.98)
+HALF_CART = dict(props_back=[WDRUM, cart(cover=0.86, lamp=1.0)])
 
-# 1 title: the alley at sunset, Whisker asleep on the blue drum
+# ---- cold open
+EP.shot('cold1', lines=['co1'], pre=0.5, post=0.2, music='calm', **NIGHT, cam=move((660, 1500, 1.7), (650, 1740, 1.75), 0.5, 5.5), **HALF_CART,
+        actors=[T_S(look=ease_look((0.3, -0.9), (0, 0), 4.5, 6), eye=1, brows=-0.4, head_dy=ease(0, 5, 4, 6))])
+EP.shot('cold2', lines=['co2', 'co3'], pre=0.1, gap=0.3, post=0.3, **NIGHT, cam=move((440, 1690, 1.55), (440, 1690, 1.65)), **HALF_CART,
+        actors=[w_drum(eye=ease(0, 0.55, 2.6, 3.4), eye_open_r=ease(0, 0.3, 2.8, 3.6), look=(0.7, 0.6), head_lift=ease(0, 0.3, 2.6, 3.4)),
+                T_S(look=(-0.7, -0.6), eye=1, brows=-0.5, smile=-0.3, head_dx=shaky(1))])
+EP.shot('cold3', lines=['co4'], pre=0.2, post=0.4, **NIGHT, cam=ct(1.9, 2.2), **HALF_CART,
+        actors=[T_S(look=ease_look((-0.7, -0.4), (0.5, -0.8), 1.4, 2.0), eye=1, brows=-0.7, smile=-0.8)])
+EP.shot('cliffhanger', lines=['co5'], pre=0.3, post=0.9, **NIGHT, sfx=[(0.4, 'tiptoe')], cam=move((655, 1500, 2.1), (650, 1640, 1.5)), **HALF_CART,
+        actors=[T_S(look=(0.2, -0.9), eye=1, brows=-0.5, smile=-0.4)])
+intro_slot(EP, **NOPUD)
 EP.shot('title', dur=4.4, tod='sunset', cam=move((540, 800, 1.02), (540, 1000, 1.02)), music='intro', **NOPUD, rays=0.3,
-        props_back=[WDRUM], actors=[whisker()])
+        props_back=[WDRUM], actors=[w_drum()])
 
-# 2 every evening: Amma, her cart, and the scraps
+# ---- every evening
 AX = lambda tl, d: lerp(1500, CART[0], smooth(tl / 3.2))
-EP.shot('amma', lines=['n1'], pre=0.5, post=0.9, tod='sunset', music='calm', **NOPUD, rays=0.35,
-        cam=move((589, 1340, 1.1), (575, 1380, 1.22)), sfx=[(0.2, 'footsteps'), (5.3, 'meow'), (7.6, 'meow')],
+AMMA_X = CART[0] + 345
+EVE = dict(tod='sunset', rays=0.35, **NOPUD)
+EP.shot('amma', lines=['n1'], pre=0.5, post=0.7, fade=True, music='morning', **EVE,
+        cam=move((600, 1420, 1.12), (585, 1470, 1.25)), sfx=[(0.2, 'footsteps'), (5.6, 'meow')],
         props_back=[WDRUM, ('fishcart', AX, CART[1], CS, dict(cover=0.0, fish=0.4)),
                     ('amma', lambda tl, d: AX(tl, d) + 345, CART[1] + 12, CS,
                      dict(phase=lambda tl, d: tl * 7 if tl < 3.2 else 0,
-                          hand=lambda tl, d: HANDLE if tl < 4.2 else (lerp(60, 150, abs(math.sin((tl - 4.2) * 1.45))), lerp(-330, -470, abs(math.sin((tl - 4.2) * 1.45))))))],
-        props_front=[toss(0, 5.0, (330, 1850)), toss(1, 7.2, (480, 1880)), toss(2, 9.3, (200, 1900))],
-        actors=[whisker(eye=0.35, look=(0.6, -0.2), smile=0.5),
-                Actor('megh', 'sit', at=(470, 1900), scale=CAT, look=(0.7, -0.6), smile=0.8),
-                Actor('tiger', 'sit', at=(310, 1880), scale=CAT, look=(0.8, -0.6), smile=1, tilt=lambda tl, d: 0.1 * math.sin(tl * 2.4)),
-                Actor('mithu', 'sit', at=(190, 1915), scale=CAT, look=(0.8, -0.6), smile=0.8)])
-
-# 3 one night she hurries away
-EP.shot('hurry', lines=['n2'], pre=0.5, post=0.5, tod='night', tint=DUSK_TINT, music='tension', **NOPUD, fade=True,
-        cam=move((589, 1330, 1.1), (560, 1400, 1.2)), sfx=[(1.6, 'footsteps'), (2.6, 'footsteps')],
+                          hand=lambda tl, d: HANDLE if tl < 4.6 else (lerp(60, 150, abs(math.sin((tl - 4.6) * 1.45))), lerp(-330, -470, abs(math.sin((tl - 4.6) * 1.45))))))],
+        props_front=[toss(5.4, (555, 1925)), toss(7.6, (380, 1935))],
+        actors=[Actor('megh', 'sit', at=(300, 1890), scale=CAT, look=(0.7, -0.6), smile=0.8),
+                Actor('tiger', 'sit', at=(480, 1880), scale=CAT, look=(0.8, -0.6), smile=1, tilt=giggle(0.08, 2.4))])
+EP.shot('thank_you', lines=['t1'], pre=0.2, post=0.3, **EVE, cam=close('tiger', (480, 1880), 1.7, 2.0, scale=CAT),
+        props_back=[WDRUM, cart(cover=0.0, fish=0.2)], props_front=[('fish', 555, 1925, 0.55)],
+        actors=[Actor('megh', 'sit', at=(300, 1890), scale=CAT, look=(0.7, -0.6), smile=0.8),
+                Actor('tiger', 'sit', at=(480, 1880), scale=CAT, look=ease_look((0.8, -0.6), EYES, 1.4, 2.0), smile=1.3, eye=1, tilt=giggle(0.07, 5))])
+EP.shot('hurry', lines=['n2'], pre=0.5, post=0.5, tod='night', tint=(0.86, 0.8, 0.95), music='tension', **NOPUD, fade=True,
+        cam=move((600, 1420, 1.12), (585, 1480, 1.2)), sfx=[(3.4, 'footsteps'), (4.6, 'footsteps')],
         props_back=[WDRUM, cart(cover=1.0, lamp=0.6),
-                    ('amma', lambda tl, d: lerp(1005, 1330, smooth((tl - 1.8) / 2.6)), CART[1] + 12, CS,
-                     dict(face=lambda tl, d: -1 if tl < 1.6 else 1, phase=lambda tl, d: 0 if tl < 1.8 else tl * 11,
-                          worry=1.0, hand=lambda tl, d: HANDLE if tl < 1.4 else (70, -330)))],
-        actors=[whisker(), Actor('tiger', 'sit', at=(330, 1890), scale=CAT, look=(0.9, -0.3), mood='alert')])
+                    ('amma', lambda tl, d: lerp(AMMA_X, 1360, smooth((tl - 3.2) / 2.8)), CART[1] + 12, CS,
+                     dict(face=lambda tl, d: -1 if tl < 3.0 else 1, phase=lambda tl, d: 0 if tl < 3.2 else tl * 11,
+                          worry=1.0, hand=lambda tl, d: HANDLE if tl < 2.6 else (70, -330)))],
+        actors=[Actor('tiger', 'sit', at=(480, 1880), scale=CAT, look=(0.9, -0.3), mood='alert', brows=-0.6)])
+EP.shot('sniff', lines=['t2'], pre=0.6, post=0.5, fade=True, **NIGHT, cam=move((650, 1640, 1.5), (650, 1700, 1.85)), **HALF_CART,
+        actors=[T_S(look=ease_look((0.2, -0.9), (-0.8, 0), 3.4, 4.2), eye=1, head_dy=-5, brows=0.3, smile=ease(0.8, -0.2, 3, 4), tilt=giggle(0.04, 3))])
 
-# 4 the basket, half full; nobody watching
-EP.shot('basket', lines=['n2b'], pre=0.5, post=0.8, tod='night', tint=NIGHT_TINT, **NOPUD,
-        cam=move((700, 1500, 1.9), (705, 1470, 2.6)),
-        props_back=[WDRUM, cart(cover=0.86, lamp=1.0)],
-        actors=[tiger_ground(look=(0.5, -0.9), eye=1.0, mood='alert', tail=0.6)])
+# ---- sit with me
+EP.shot('finding', lines=['t3'], pre=0.4, post=0.3, music='calm', **NIGHT, cam=ct(1.8, 2.1), **HALF_CART,
+        actors=[T_S(look=(-0.7, -0.5), eye=1, brows=-0.4, smile=-0.3, paw_raise=lambda tl, d: 0.5 * smooth((tl - 3) / 0.6) * (1 - smooth((tl - 5.4) / 0.6)))])
+EP.shot('sit_with_me', lines=['w1', 't4'], pre=0.3, gap=0.4, post=0.4, **NIGHT, cam=two(1.65, 1.95), **HALF_CART,
+        actors=[W_S(look=TO_R, eye=0.8, brows=-0.4, smile=0.6, tilt=0.06), T_S(look=ease_look((-0.7, 0), (0, 0.8), 5.6, 6.6), brows=-0.8, smile=-1.3)])
+EP.shot('told_me', lines=['w2', 't5'], pre=0.2, gap=0.3, post=0.4, **NIGHT, cam=two(1.9, 2.05), **HALF_CART,
+        actors=[W_S(look=TO_R, eye=0.75, brows=-0.3, smile=0.9), T_S(look=TO_L, eye=1, brows=-0.6, smile=ease(-1, 0.3, 2, 4))])
+EP.shot('bun', lines=['w3'], pre=0.3, post=0.3, music='wise', **NIGHT, cam=cw(1.75, 2.05), **HALF_CART,
+        actors=[W_S(look=ease_look((0.7, 0), (-0.3, -0.5), 2.4, 3.4), eye=0.8, brows=-0.5, smile=0.3)])
+EP.shot('his_face', lines=['t6', 'w4', 't7'], pre=0.1, gap=0.3, post=0.5, **NIGHT, cam=two(1.85, 2.1), **HALF_CART,
+        actors=[W_S(look=ease_look((0.7, 0), (0, 0.7), 4.6, 5.8), eye=0.75, brows=ease(-0.2, -0.9, 4, 6), smile=ease(0.9, -0.9, 4, 6.5)),
+                T_S(look=TO_L, eye=1, brows=-0.4, smile=ease(0.6, -0.8, 5, 8), tilt=0.06)])
+EP.shot('go_look', lines=['w5'], pre=0.3, post=0.4, **NIGHT, cam=cw(1.8, 2.0), **HALF_CART,
+        actors=[W_S(look=TO_R, eye=0.8, smile=0.6, tilt=0.05)])
 
-# 5 "is there a rule about this?"
-EP.shot('rule', lines=['t1', 'w1'], pre=0.5, gap=0.7, post=0.4, tod='night', tint=NIGHT_TINT, **NOPUD,
-        cam=move((480, 1690, 1.75), (470, 1680, 1.9)),
-        props_back=[WDRUM, cart(cover=0.86, lamp=1.0)],
-        actors=[whisker(eye=ease(0.0, 0.5, 2.6, 3.2), eye_open_r=0.0, look=(0.8, 0.6)),
-                tiger_ground(look=lambda tl, d: (lerp(0.5, -0.8, smooth((tl - 0.2) / 0.7)), -0.6), head_dx=ease(0, -8, 0.2, 0.9),
-                             tilt=lambda tl, d: 0.035 * math.sin(tl * 21), brows=0.4)])
-
-# 6 Tiger's clever reasons
-EP.shot('reasons', lines=['t2', 't2b'], pre=0.3, gap=0.8, post=0.4, tod='night', tint=NIGHT_TINT, **NOPUD,
-        cam=move((575, 1790, 2.5), (580, 1780, 2.9)),
-        props_back=[WDRUM, cart(cover=0.86, lamp=1.0)],
-        actors=[tiger_ground(look=lambda tl, d: (-0.8 if (tl % 5.2) < 3.4 else 0.7, -0.5), brows=0.5, smile=0.3,
-                             tilt=lambda tl, d: 0.1 * math.sin(tl * 1.7), paw_raise=ease(0, 0.7, 5.0, 5.8))])
-
-# 7 "that is a lot of thinking"
-EP.shot('thinking', lines=['w2', 't3'], pre=0.4, gap=0.8, post=0.5, tod='night', tint=NIGHT_TINT, music='wise', **NOPUD,
-        cam=move((*W_FACE, 2.5), (W_FACE[0] + 40, W_FACE[1] + 30, 2.2)),
-        props_back=[WDRUM, cart(cover=0.86, lamp=1.0)],
-        actors=[whisker(eye=0.55, eye_open_r=0.0, look=(0.8, 0.6), smile=0.5, head_lift=0.3), tiger_ground(look=(-0.8, -0.6))])
-
-# 8 the teaching
-EP.shot('forgotten', lines=['w3', 'w3b'], pre=0.4, gap=0.9, post=0.7, tod='night', tint=NIGHT_TINT, **NOPUD,
-        cam=move((W_FACE[0] + 10, W_FACE[1], 2.4), (W_FACE[0], W_FACE[1] - 5, 2.9)),
-        props_back=[WDRUM, cart(cover=0.86, lamp=1.0)],
-        actors=[whisker(eye=0.6, look=(0.8, 0.5), smile=0.4, head_lift=0.5), tiger_ground(look=(-0.8, -0.6))])
-
-# 9 look at the cart: wheel, handle, the tin and the photo
 WHEEL = (CART[0] + 150 * CS, CART[1] - 96 * CS, 2.9)
 HAND = (CART[0] + 318 * CS, CART[1] - 318 * CS, 3.6)
 TIN = (CART[0] + 244 * CS, CART[1] - 300 * CS, 5.2)
@@ -652,7 +662,7 @@ ALL = (640, 1560, 1.5)
 
 
 def look_cam(tl, d):
-    keys = [(0.0, ALL), (0.10, ALL), (0.24, WHEEL), (0.40, WHEEL), (0.52, HAND), (0.70, HAND), (0.82, TIN), (1.0, (TIN[0], TIN[1], 5.6))]
+    keys = [(0.0, ALL), (0.10, ALL), (0.22, WHEEL), (0.36, WHEEL), (0.46, HAND), (0.64, HAND), (0.74, TIN), (1.0, (TIN[0], TIN[1], 5.6))]
     f = tl / d
     for (fa, a), (fb, b) in zip(keys, keys[1:]):
         if f <= fb:
@@ -661,104 +671,83 @@ def look_cam(tl, d):
     return keys[-1][1]
 
 
-EP.shot('look', lines=['n3'], pre=0.9, post=1.4, tod='night', tint=(0.82, 0.82, 0.98), music='sad', **NOPUD,
-        cam=FnCam(look_cam), props_back=[WDRUM, cart(cover=0.86, lamp=1.0)],
-        actors=[Actor('tiger', 'sit', at=(520, 1900), scale=CAT, look=(0.8, -0.5), eye=1.0, brows=-0.2)])
+LOOKCAM = FnCam(look_cam)
+LOOKCAM.by_hand = True
+EP.shot('look', lines=['n3'], pre=0.8, post=1.2, tod='night', tint=(0.86, 0.86, 0.98), music='sad', **NOPUD, cam=LOOKCAM, **HALF_CART)
+EP.shot('grandson', lines=['t8'], pre=0.3, post=0.5, **NIGHT, cam=ct(1.9, 2.4), **HALF_CART, props_front=[tear('tiger', T_AT, a=ease(0, 1, 5.5, 6.5))],
+        actors=[T_S(look=ease_look((0.6, -0.8), (0, 0.5), 5, 6.5), eye=0.95, **SAD)])
+EP.shot('funny_thing', lines=['n4'], pre=0.4, post=0.5, music='reveal', **NIGHT, cam=ct(1.7, 2.1), **HALF_CART,
+        actors=[T_S(look=ease_look((0.3, -0.8), (0, 0.1), 3, 5), eye=0.9, brows=-0.3, smile=ease(-0.4, 0.8, 4, 6.5))])
+EP.shot('its_me', lines=['t9', 'w6', 't10'], pre=0.2, gap=0.3, post=0.5, **NIGHT, cam=two(1.8, 2.0), **HALF_CART,
+        actors=[W_S(look=TO_R, eye=0.8, smile=0.9), T_S(look=lambda tl, d: (0.5, -0.7) if tl < 3.2 else (-0.7, 0), eye=1, brows=lambda tl, d: 0.5 if tl < 3.2 else -0.6, smile=0.5)])
 
-# 10 the memory of her kindness (warm, at sunset)
-EP.shot('memory', lines=['n4'], pre=0.5, post=0.6, tod='sunset', tint=(1.1, 0.95, 0.8), music='reveal', fade=True, **NOPUD, rays=0.5,
-        cam=move((640, 1500, 1.5), (600, 1560, 1.3)),
-        props_back=[WDRUM, cart(cover=0.0, fish=0.0),
-                    ('amma', 1005, CART[1] + 12, CS,
-                     dict(hand=lambda tl, d: (lerp(60, 150, abs(math.sin(tl * 1.3))), lerp(-330, -470, abs(math.sin(tl * 1.3))))))],
-        props_front=[toss(0, 1.2, (360, 1860)), toss(1, 3.6, (500, 1890))],
-        actors=[Actor('megh', 'sit', at=(480, 1900), scale=CAT, look=(0.7, -0.6), smile=0.8),
-                Actor('tiger', 'sit', at=(330, 1880), scale=CAT, look=(0.8, -0.6), smile=1)])
-
-# 11 Tiger stops thinking about rules
-EP.shot('stopped', lines=['n4b'], pre=0.7, post=1.0, tod='night', tint=NIGHT_TINT, fade=True, **NOPUD,
-        cam=move((575, 1780, 2.7), (575, 1770, 3.1)),
-        props_back=[WDRUM, cart(cover=0.86, lamp=1.0)],
-        actors=[tiger_ground(look=lambda tl, d: (lerp(0.5, 0.0, smooth((tl - 0.5) / 1.5)), lerp(-0.8, 0.1, smooth((tl - 0.5) / 1.5))), eye=ease(1.0, 0.75, 0.5, 2.0), smile=ease(0, 0.7, 1.0, 2.5), brows=-0.2)])
-
-# 12 midnight: Tiger keeps watch
+# ---- midnight
 CROWS = [('wire', 0, 1178, 1), ('crow', 610, 1190, 0.62, dict(face=-1)), ('crow', 700, 1192, 0.62, dict(face=-1))]
-EP.shot('midnight', lines=['n5'], pre=0.9, post=0.6, tod='night', card='Midnight', fade=True, music='tension', **NOPUD,
-        cam=move((585, 1330, 1.1), (585, 1420, 1.28)), sfx=[(4.2, 'crow'), (5.6, 'crow')],
+MID = dict(tod='night', tint=(0.76, 0.80, 0.99), **NOPUD)
+EP.shot('midnight', lines=['n5'], pre=0.9, post=0.5, card='Midnight', fade=True, music='tension', **MID,
+        cam=move((600, 1420, 1.15), (610, 1510, 1.4)), sfx=[(1.6, 'crow')],
         props_back=[WDRUM, *CROWS, cart(cover=0.86, lamp=1.0),
-                    ('eyes', ease(1010, 930, 6.0, 9.5), 1795, 1.0, dict(a=ease(0, 1, 5.5, 7.0)))],
-        actors=[whisker(eye=ease(0.0, 0.5, 1.2, 1.8), eye_open_r=0.0, look=(0.8, -0.2)),
-                tiger_cart(look=lambda tl, d: (0.3, -0.9) if tl < 6.5 else (0.9, 0.3), eye=1.0, mood='alert', tail=0.8)])
+                    ('eyes', ease(930, 850, 1.5, 5.5), 1795, 1.0, dict(a=ease(0, 1, 1.0, 2.2)))],
+        actors=[w_drum(eye=0.45, look=(0.8, 0.2), head_lift=0.2), tiger_cart(look=lambda tl, d: (0.3, -0.7) if tl < 2.5 else (0.9, 0.4), eye=1.0, mood='alert', brows=-0.5, tail=0.8)])
+K_AT = (770, 1905)
+KS = lambda **k: Actor('kaalu', 'sit', at=K_AT, scale=CAT, **k)
+EP.shot('kaalu', lines=['k1'], pre=1.3, post=0.3, **MID, cam=move((650, 1660, 1.6), (650, 1650, 1.75)), **HALF_CART,
+        actors=[tiger_cart(look=(0.8, 0.7), eye=1, brows=-0.7, tail=0.8, head_dx=shaky(1.2)),
+                Actor('kaalu', 'walk', at=(1180, 1905), to=K_AT, move=(0, 1.5), then='sit', face=-1, scale=CAT, look=(-0.8, -0.8), brows=0.8, smile=0.9)])
+EP.shot('not_moving', lines=['t11'], pre=0.2, post=0.4, **MID, cam=close('tiger', T_CART, 1.7, 2.1, scale=CAT), **HALF_CART,
+        actors=[tiger_cart(look=(0.7, 0.6), eye=1, brows=ease(-0.9, 0.5, 2.4, 3.4), smile=ease(-1.4, -0.3, 2.4, 3.4), head_dx=shaky(1.6), fur_spiky=ease(1, 0, 2.4, 3.6))])
+EP.shot('friend', lines=['k2', 't12', 'k3'], pre=0.2, gap=0.5, post=0.5, music='calm', **MID, cam=move((660, 1650, 1.75), (660, 1655, 1.9)), **HALF_CART,
+        actors=[tiger_cart(look=(0.8, 0.7), eye=0.95, brows=-0.4, smile=0.3, tail=0.8),
+                KS(look=ease_look((-0.8, -0.8), (0.1, 0.6), 5.4, 6.6), brows=ease(0.8, -0.7, 5, 6.2), smile=-0.4)])
+EP.shot('leaves', lines=['n6'], pre=0.3, post=1.0, **MID, cam=move((650, 1640, 1.75), (640, 1600, 1.5)), sfx=[(2.0, 'footsteps')], **HALF_CART,
+        actors=[tiger_cart(look=(0.8, 0.6), eye=0.9, brows=-0.3, smile=0.3, tail=0.8),
+                Actor('kaalu', 'walk', at=K_AT, to=(1290, 1905), move=(1.6, 4.6), wait='sit', scale=CAT, look=(0.1, 0.6), then=None, head_down=0.25)])
 
-# 13 "Not tonight, Kaalu."
-K_AT = (800, 1905)
-EP.shot('standoff', lines=['t4', 'k1', 't5'], pre=0.5, gap=0.8, post=0.6, tod='night', tint=NIGHT_TINT, **NOPUD,
-        cam=move((650, 1660, 1.65), (640, 1650, 1.85)),
-        props_back=[WDRUM, cart(cover=0.86, lamp=1.0)],
-        actors=[tiger_cart(look=(0.8, 0.7), eye=0.9, brows=0.5, tail=0.8),
-                Actor('kaalu', 'walk', at=(1180, 1905), to=K_AT, move=(0, 1.6), then='sit', scale=CAT, look=(-0.8, -0.8),
-                      brows=0.8, mood='alert')])
-
-# 14 Kaalu wanders away
-EP.shot('leaves', lines=['n6'], pre=0.4, post=0.8, tod='night', tint=NIGHT_TINT, music='calm', **NOPUD,
-        cam=move((640, 1650, 1.85), (620, 1620, 1.6)), sfx=[(4.0, 'footsteps')],
-        props_back=[WDRUM, cart(cover=0.86, lamp=1.0)],
-        actors=[tiger_cart(look=(0.8, 0.7), eye=0.9, brows=0.3, tail=0.8),
-                Actor('kaalu', 'sit', at=K_AT, to=(1260, 1905), move=(3.6, 6.4), scale=CAT, look=(-0.8, -0.8), then=None)])
-
-# 15 the long cold night: crows
-EP.shot('watch', dur=3.8, tod='night', tint=NIGHT_TINT, **NOPUD, sfx=[(0.5, 'crow'), (1.7, 'crow'), (2.0, 'whoosh')],
-        cam=move((600, 1480, 1.6), (600, 1470, 1.7)),
-        props_back=[WDRUM, ('wire', 0, 1178, 1), ('crow', 610, 1190, 0.62, dict(face=-1)), cart(cover=0.86, lamp=1.0)],
-        props_front=[('crow', lambda tl, d: lerp(700, 640, smooth((tl - 0.8) / 1.0)) + 150 * smooth((tl - 2.1) / 1.2),
-                      lambda tl, d: lerp(1192, 1440, smooth((tl - 0.8) / 1.0)) - 320 * smooth((tl - 2.1) / 1.2), 0.62,
-                      dict(face=-1, landed=lambda tl, d: 1.0 if tl < 0.8 else 0.0))],
-        actors=[tiger_cart(look=lambda tl, d: (0.6, -0.8), eye=1.0, mood='alert', brows=0.6, tail=0.9,
-                           paw_raise=lambda tl, d: math.sin(min(max((tl - 1.6) / 0.8, 0), 1) * math.pi),
-                           tilt=lambda tl, d: 0.03 * math.sin(tl * 26), fur_spiky=0.5)])
-
-# 16 dawn: Amma comes hurrying back
+# ---- sunrise
 A_END = 905
-EP.shot('dawn', lines=['n7'], pre=1.0, post=0.9, tod='morning', card='Dawn', fade=True, music='calm', **NOPUD, rays=0.45,
-        cam=move((585, 1330, 1.1), (640, 1420, 1.4)), sfx=[(0.6, 'bell'), (1.4, 'footsteps'), (2.4, 'footsteps')],
-        props_back=[WDRUM, cart(cover=ease(0.86, 0.12, 5.3, 6.5), lamp=0.0)],
+DAWN = dict(tod='morning', rays=0.45, **NOPUD)
+EP.shot('dawn', lines=['n7'], pre=0.9, post=0.6, card='Sunrise', fade=True, music='morning', **DAWN,
+        cam=move((600, 1400, 1.12), (640, 1450, 1.35)), sfx=[(0.6, 'bell'), (1.4, 'footsteps')],
+        props_back=[WDRUM, cart(cover=ease(0.86, 0.12, 6.4, 7.6), lamp=0.0)],
         props_front=[('amma', lambda tl, d: lerp(1330, A_END, smooth((tl - 1.0) / 2.6)), CART[1] + 40, CS,
-                      dict(phase=lambda tl, d: tl * 11 if 1.0 < tl < 3.6 else 0, worry=ease(1.0, 0.0, 7.0, 7.8),
-                           hand=lambda tl, d: (lerp(80, 250, smooth((tl - 4.2) / 1.0)) - 190 * smooth((tl - 5.3) / 1.2),
-                                               lerp(-330, -415, smooth((tl - 4.2) / 1.0)))))],
-        actors=[whisker(), tiger_cart('curl', eye=ease(0.0, 0.5, 6.3, 7.3), head_lift=ease(0, 0.4, 6.3, 7.3))])
-
-# 17 the fattest pomfret
-PX = lambda tl, d: lerp(735, 598, smooth((tl - 2.6) / 1.6))
-PY = lambda tl, d: lerp(1440, CTOP - 22, smooth((tl - 2.6) / 1.6)) - 60 * math.sin(smooth((tl - 2.6) / 1.6) * math.pi)
-EP.shot('pomfret', lines=['n8'], pre=0.5, post=1.2, tod='morning', music='reveal', **NOPUD, rays=0.5,
-        cam=move((650, 1430, 1.55), (620, 1470, 1.9)), sfx=[(4.2, 'thud')],
+                      dict(phase=lambda tl, d: tl * 11 if 1.0 < tl < 3.6 else 0, worry=ease(1.0, 0.0, 3.5, 5.0),
+                           hand=lambda tl, d: (lerp(80, 250, smooth((tl - 5.2) / 1.0)) - 190 * smooth((tl - 6.4) / 1.2),
+                                               lerp(-330, -415, smooth((tl - 5.2) / 1.0)))))],
+        actors=[tiger_cart('curl', eye=0.0)])
+PX = lambda tl, d: lerp(735, 598, smooth((tl - 8.2) / 1.6))
+PY = lambda tl, d: lerp(1440, CTOP - 22, smooth((tl - 8.2) / 1.6)) - 60 * math.sin(smooth((tl - 8.2) / 1.6) * math.pi)
+EP.shot('fattest', lines=['n8'], pre=0.3, post=1.6, music='reveal', **DAWN,
+        cam=move((650, 1430, 1.5), (630, 1470, 1.8)), sfx=[(9.8, 'plop')],
         props_back=[WDRUM, cart(cover=0.12, lamp=0.0)],
         props_front=[('amma', A_END, CART[1] + 40, CS,
-                      dict(laugh=lambda tl, d: 1.0 if 0.3 < tl < 2.6 or tl > 5.0 else 0.0,
-                           hand=lambda tl, d: ((A_END - PX(tl, d)) / CS + 6, (PY(tl, d) - CART[1] - 40) / CS - 10) if tl < 4.6
-                           else (lerp((A_END - 598) / CS, 90, smooth((tl - 4.6) / 1.0)), lerp((CTOP - 62 - CART[1]) / CS, -330, smooth((tl - 4.6) / 1.0))))),
-                     ('pomfret', PX, PY, 0.62, dict(show=lambda tl, d: 1 if tl > 1.9 else 0))],
-        actors=[whisker(eye=0.4, look=(0.8, -0.1), smile=0.6),
-                tiger_cart(look=lambda tl, d: (0.8, -0.5) if tl < 4.2 else (0.5, 0.6), eye=1.0,
-                           smile=ease(0.0, 1.0, 4.0, 5.0), brows=-0.3)])
+                      dict(laugh=lambda tl, d: 1.0 if 3.8 < tl < 7.0 or tl > 10.6 else 0.0,
+                           hand=lambda tl, d: (90, -330) if tl < 7.2 else ((A_END - PX(tl, d)) / CS + 6, (PY(tl, d) - CART[1] - 40) / CS - 10) if tl < 10.2
+                           else (lerp((A_END - 598) / CS, 90, smooth((tl - 10.2) / 1.0)), lerp((CTOP - 62 - CART[1]) / CS, -330, smooth((tl - 10.2) / 1.0))))),
+                     ('pomfret', PX, PY, 0.62, dict(show=lambda tl, d: 1 if tl > 7.4 else 0))],
+        actors=[tiger_cart('curl', eye=ease(0.0, 0.7, 3.4, 5), head_lift=ease(0, 0.4, 3.4, 5), look=(0.7, -0.4), smile=ease(0, 1, 7, 9))])
 
-# 18 Tiger brings half of it to Whisker
-T_HOME = (590, 1880)
-HALF = ('pomfret', 480, 1876, 0.85, dict(half=1.0))
-EP.shot('home', lines=['t6'], pre=0.6, post=0.6, tod='morning', music='wise', fade=True, **NOPUD, rays=0.4,
-        cam=move((480, 1700, 1.7), (470, 1690, 1.9)), props_back=[WDRUM], props_front=[HALF],
-        actors=[whisker(eye=0.6, look=(0.8, 0.6), smile=0.6, head_lift=0.4),
-                Actor('tiger', 'sit', at=T_HOME, scale=CAT * 1.06, look=(-0.8, -0.7), smile=0.8, eye=0.95)])
+# ---- half of it
+T_HOME, W_HOME = (635, 1890), (400, 1880)
+FISH = ('pomfret', 510, 1935, 0.62)
+TH = lambda **k: Actor('tiger', 'sit', at=T_HOME, **k)
+WH = lambda **k: Actor('whisker', 'sit', at=W_HOME, tail_side=-1, **k)
+HOME = dict(tod='morning', rays=0.45, **NOPUD, props_back=[WDRUM], props_front=[FISH])
+EP.shot('half', lines=['t13'], pre=0.3, post=0.6, fade=True, music='playful', sfx=[(0.3, 'tada')], **HOME, cam=move((510, 1750, 1.75), (510, 1750, 1.9)),
+        actors=[WH(look=ease_look((0.8, 0.1), (0.6, 0.8), 3, 4), eye=0.85, smile=1), TH(look=ease_look((-0.3, 0.8), (-0.7, 0), 3, 3.8), eye=1, smile=1.3, tilt=giggle(0.06))])
+EP.shot('tiger_asks', lines=['t14'], pre=0.4, post=1.9, music='calm', **HOME, cam=close('tiger', T_HOME, 1.8, 2.3),
+        actors=[TH(look=EYES, eye=1, brows=-0.5, smile=0.3, tilt=ease(0, 0.12, 2, 3.4))])
+EP.shot('buns', lines=['w7'], pre=0.2, post=0.8, **HOME, cam=close('whisker', W_HOME, 1.7, 2.0),
+        actors=[WH(look=EYES, eye=0.8, brows=-0.3, smile=1, tilt=0.06)])
+EP.shot('smiling', lines=['t15'], pre=0.3, post=4.2, music='home', **HOME, cam=move((510, 1755, 1.9), (510, 1735, 1.6), 5, 10),
+        actors=[WH(look=TO_R, eye=0.7, smile=1), TH(look=ease_look((0, 0.6), (-0.7, 0), 4.5, 5.2), eye=1, smile=ease(0.2, 1.4, 4, 5.4))])
+story_end(EP, 't15')
+EP.shot('end', lines=['w8'], pre=0.8, post=3.5, music='wise', tod='sunset', **NOPUD, rays=0.4, cam=move((510, 1590, 1.3), (510, 1580, 1.4)), props_back=[WDRUM],
+        actors=[WH(look=EYES, eye=0.8, smile=1), Actor('tiger', 'curl', at=(690, 1900), eye=0.0, smile=0.9)])
 
-# 19 "the heart says, how could I?"
-EP.shot('heart', lines=['w4', 'w4b'], pre=0.5, gap=0.9, post=0.9, tod='morning', music='finale', **NOPUD, rays=0.5,
-        cam=move((W_FACE[0] + 10, W_FACE[1], 2.4), (W_FACE[0], W_FACE[1] - 5, 2.9)), props_back=[WDRUM],
-        actors=[whisker(eye=0.55, look=(0.8, 0.5), smile=0.9, head_lift=0.5),
-                Actor('tiger', 'sit', at=T_HOME, scale=CAT * 1.06, look=(-0.8, -0.7), smile=0.8)])
+# time passes or the place changes here: dip to black instead of a hard cut
+soften(EP, 'sit_with_me', 'grandson')
 
-# 20 the lesson card
-EP.shot('end', lines=['w5'], pre=0.8, post=3.5, tod='sunset', **NOPUD, cam=move((520, 1560, 1.3), (520, 1570, 1.42)),
-        props_back=[WDRUM], props_front=[HALF],
-        actors=[whisker(eye=0.0, smile=1.0),
-                Actor('tiger', 'curl', at=(640, 1885), scale=CAT * 1.06, eye=0.0, smile=0.8)])
+# the 2:59 download copy: the bun, the cart, the long night and the fattest fish stay
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('thank_you', 'finding', 'told_me', 'go_look', 'its_me', 'tiger_asks', 'buns', 'funny_thing', 'grandson', 'not_moving'),
+               hold={'smiling': 2.2, 'end': 1.8})

@@ -1,0 +1,188 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[warmly] Every single morning, the old man at the tea stall filled a little steel bowl for the cats. [softly] And then, one morning, he didn't.",
+    "file": "eleven/mp3/narrator_3edfba864b21569f.mp3"
+   },
+   {
+    "id": "co3",
+    "text": "[softly] Whisker didn't say anything at all. [whispers] And when Tiger looked up... Whisker was crying.",
+    "file": "eleven/mp3/narrator_c424e7664c561f0c.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[warmly] The old man had a white moustache, and very kind hands. Long ago, when Whisker was small and hungry, he fed him for one whole, cold winter.",
+    "file": "eleven/mp3/narrator_ec37a4cb54d1542f.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[gently] He was very, very old. And in the night, he died. [softly] He wouldn't be coming back to the stall any more.",
+    "file": "eleven/mp3/narrator_c969c4363e5266cb.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[softly] And that evening, it did rain. It was long, and soft, and steady.",
+    "file": "eleven/mp3/narrator_a1e7ed209aba996a.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[gently] Tiger cried into Whisker's side. And Whisker cried too. And nobody said, don't cry.",
+    "file": "eleven/mp3/narrator_ae5422358b96ee6a.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[softly] It rained all that night. And the next day, the sky was pale, and very quiet.",
+    "file": "eleven/mp3/narrator_d6b5a87e9c5fea44.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[playful] And on the third morning, the shutter of the tea stall went rattle, rattle, rattle... and up!",
+    "file": "eleven/mp3/narrator_6cdf87c68fa8f512.mp3"
+   },
+   {
+    "id": "n7",
+    "text": "[warmly] And there stood a young man, with the very same smile. He was the old man's grandson.",
+    "file": "eleven/mp3/narrator_d229124826fcd9c7.mp3"
+   },
+   {
+    "id": "n8",
+    "text": "[softly] He filled the little steel bowl. He put it down, in the very same spot. [amused] And then, he sang. Terribly.",
+    "file": "eleven/mp3/narrator_5cdde20c48f57b31.mp3"
+   }
+  ],
+  "prompt": "[warmly] Every single morning, the old man at the tea stall filled a little steel bowl for the cats. [softly] And then, one morning, he didn't.\n\n[softly] Whisker didn't say anything at all. [whispers] And when Tiger looked up... Whisker was crying.\n\n[warmly] The old man had a white moustache, and very kind hands. Long ago, when Whisker was small and hungry, he fed him for one whole, cold winter.\n\n[gently] He was very, very old. And in the night, he died. [softly] He wouldn't be coming back to the stall any more.\n\n[softly] And that evening, it did rain. It was long, and soft, and steady.\n\n[gently] Tiger cried into Whisker's side. And Whisker cried too. And nobody said, don't cry.\n\n[softly] It rained all that night. And the next day, the sky was pale, and very quiet.\n\n[playful] And on the third morning, the shutter of the tea stall went rattle, rattle, rattle... and up!\n\n[warmly] And there stood a young man, with the very same smile. He was the old man's grandson.\n\n[softly] He filled the little steel bowl. He put it down, in the very same spot. [amused] And then, he sang. Terribly."
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "co2",
+    "text": "[worried] Whisker? The bowl's empty. Where is he?",
+    "file": "eleven/mp3/tiger_24c80874c67a3794.mp3"
+   },
+   {
+    "id": "t1",
+    "text": "[quietly] I've got a funny feeling. Just here. [sad] It's like I swallowed a stone.",
+    "file": "eleven/mp3/tiger_511e0f0d012ec6e6.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[surprised] But you're Whisker. I thought you never got sad.",
+    "file": "eleven/mp3/tiger_e7ec6ae1b016e12d.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[sad] How do we make it stop?",
+    "file": "eleven/mp3/tiger_8bb3a47d3907bb35.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[small laugh] Really?",
+    "file": "eleven/mp3/tiger_28020964e863608b.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[giggles] Poor crows! [worried] Oh. I'm laughing. Is that all right?",
+    "file": "eleven/mp3/tiger_7fabb2f4631ea89a.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[quietly] Will it always feel like this?",
+    "file": "eleven/mp3/tiger_11d9684e3887b8d4.mp3"
+   },
+   {
+    "id": "t7",
+    "text": "[delighted] Whisker! He sings just like him!",
+    "file": "eleven/mp3/tiger_780e79135b631691.mp3"
+   },
+   {
+    "id": "t8",
+    "text": "[thoughtful] The stone's still here. [softly] But it's smaller. And there's something warm next to it.",
+    "file": "eleven/mp3/tiger_623452fc1eee7f8a.mp3"
+   },
+   {
+    "id": "t9",
+    "text": "[gently] Do you miss somebody, too? [softly] What do you remember about them?",
+    "file": "eleven/mp3/tiger_e29e22d1f9dc4cdd.mp3"
+   },
+   {
+    "id": "t10",
+    "text": "[sleepy] Whisker? Tell me another one. [softly] About when he sang.",
+    "file": "eleven/mp3/tiger_19ef612c735fc099.mp3"
+   }
+  ],
+  "prompt": "[worried] Whisker? The bowl's empty. Where is he?\n\n[quietly] I've got a funny feeling. Just here. [sad] It's like I swallowed a stone.\n\n[surprised] But you're Whisker. I thought you never got sad.\n\n[sad] How do we make it stop?\n\n[small laugh] Really?\n\n[giggles] Poor crows! [worried] Oh. I'm laughing. Is that all right?\n\n[quietly] Will it always feel like this?\n\n[delighted] Whisker! He sings just like him!\n\n[thoughtful] The stone's still here. [softly] But it's smaller. And there's something warm next to it.\n\n[gently] Do you miss somebody, too? [softly] What do you remember about them?\n\n[sleepy] Whisker? Tell me another one. [softly] About when he sang."
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[sad] He was my friend, Tiger.",
+    "file": "eleven/mp3/whisker_924977d692b5e98f.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[softly] I've got one too. That's what missing somebody feels like.",
+    "file": "eleven/mp3/whisker_101e5e04cc8235f4.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[gently] I get just as sad as you do. [softly] I loved him a lot. So it hurts a lot.",
+    "file": "eleven/mp3/whisker_5c8b12d0b71656a7.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[softly] I don't think we do. I think we let it rain.",
+    "file": "eleven/mp3/whisker_db9c503421010dfc.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[fondly] He used to sing to me, you know. [amused] He was a terrible singer.",
+    "file": "eleven/mp3/whisker_ba9c3ca153e32b62.mp3"
+   },
+   {
+    "id": "w6",
+    "text": "[chuckles] Even the crows flew away.",
+    "file": "eleven/mp3/whisker_4e69da348de5b084.mp3"
+   },
+   {
+    "id": "w7",
+    "text": "[warmly] Of course it is. He'd like that.",
+    "file": "eleven/mp3/whisker_cf3e4358547bce2b.mp3"
+   },
+   {
+    "id": "w8",
+    "text": "[softly] Listen to the rain. It sounds as if it'll never, ever stop. [gently] But it always gets softer. And we'll wait together.",
+    "file": "eleven/mp3/whisker_d8716b6803623c18.mp3"
+   },
+   {
+    "id": "w9",
+    "text": "[laughs softly] He does. [emotional] He really does.",
+    "file": "eleven/mp3/whisker_10c485102ddae111.mp3"
+   },
+   {
+    "id": "w10",
+    "text": "[softly] That's him, I think. [warmly] That's where we keep him now.",
+    "file": "eleven/mp3/whisker_a1dbb0981fe45cac.mp3"
+   },
+   {
+    "id": "w11",
+    "text": "[warmly] You can cry about them. And you can laugh about them. [gently] And you can always tell somebody a story about them.",
+    "file": "eleven/mp3/whisker_13ff8d60b1ac0a58.mp3"
+   },
+   {
+    "id": "w12",
+    "text": "[softly] Let it rain, little one. No storm lasts all day. [warmly] And you don't have to sit in it alone.",
+    "file": "eleven/mp3/whisker_1f9a6e7bba977c81.mp3"
+   }
+  ],
+  "prompt": "[sad] He was my friend, Tiger.\n\n[softly] I've got one too. That's what missing somebody feels like.\n\n[gently] I get just as sad as you do. [softly] I loved him a lot. So it hurts a lot.\n\n[softly] I don't think we do. I think we let it rain.\n\n[fondly] He used to sing to me, you know. [amused] He was a terrible singer.\n\n[chuckles] Even the crows flew away.\n\n[warmly] Of course it is. He'd like that.\n\n[softly] Listen to the rain. It sounds as if it'll never, ever stop. [gently] But it always gets softer. And we'll wait together.\n\n[laughs softly] He does. [emotional] He really does.\n\n[softly] That's him, I think. [warmly] That's where we keep him now.\n\n[warmly] You can cry about them. And you can laugh about them. [gently] And you can always tell somebody a story about them.\n\n[softly] Let it rain, little one. No storm lasts all day. [warmly] And you don't have to sit in it alone."
+ }
+]

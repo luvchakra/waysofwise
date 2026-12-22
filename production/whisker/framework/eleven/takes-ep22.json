@@ -1,0 +1,212 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[playful] This is Bruno. And he's standing on the very tips of his toes.",
+    "file": "eleven/mp3/narrator_11c155a3868f0d8f.mp3"
+   },
+   {
+    "id": "co2",
+    "text": "[whispers] Uh oh. He's wobbling. [excited] Any second now, something's going to go very, very wrong. [playful] Three... two...",
+    "file": "eleven/mp3/narrator_4203d3851c14339c.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[warmly] Up on the wall, there was one lovely sunny spot. And one morning, two cats got there at exactly the same time.",
+    "file": "eleven/mp3/narrator_2d1bd0ef5da9b75c.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[softly] Now, there was room for two. But something hot and prickly had got into Tiger's tummy.",
+    "file": "eleven/mp3/narrator_b29b2d6b00169e73.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[softly] So Tiger won. He had the whole sunny spot, all to himself. [sad] And do you know what? It wasn't very warm.",
+    "file": "eleven/mp3/narrator_a0c12b09f272fbb8.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[sad] The next day, मेघ didn't come. And the day after that, she didn't come either.",
+    "file": "eleven/mp3/narrator_401bd260b55ecf3f.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[playful] And just then, along came Bruno. He wanted a new cat to think he was big. So up he went, on the tips of his toes.",
+    "file": "eleven/mp3/narrator_b9926feced7c3469.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[playful] He held it. And he held it. [whispers] And he wobbled.",
+    "file": "eleven/mp3/narrator_7661b84ea0ab0398.mp3"
+   },
+   {
+    "id": "n7",
+    "text": "[playful] And then a pigeon flew past. [excited] And Bruno fell in the dustbin!",
+    "file": "eleven/mp3/narrator_bf4e2db557d22290.mp3"
+   },
+   {
+    "id": "n8",
+    "text": "[softly] So the next morning, Tiger lay down on the sunny spot. Only on the very edge. And he waited. And he waited.",
+    "file": "eleven/mp3/narrator_57cf9fcb2cd59c86.mp3"
+   },
+   {
+    "id": "n9",
+    "text": "[whispers] And then, two grey ears came up over the wall.",
+    "file": "eleven/mp3/narrator_1335d4bac16253f5.mp3"
+   },
+   {
+    "id": "n10",
+    "text": "[warmly] And she lay down, right beside him. And there was room for two. [softly] There always had been.",
+    "file": "eleven/mp3/narrator_7791ee5c743397e1.mp3"
+   }
+  ],
+  "prompt": "[playful] This is Bruno. And he's standing on the very tips of his toes.\n\n[whispers] Uh oh. He's wobbling. [excited] Any second now, something's going to go very, very wrong. [playful] Three... two...\n\n[warmly] Up on the wall, there was one lovely sunny spot. And one morning, two cats got there at exactly the same time.\n\n[softly] Now, there was room for two. But something hot and prickly had got into Tiger's tummy.\n\n[softly] So Tiger won. He had the whole sunny spot, all to himself. [sad] And do you know what? It wasn't very warm.\n\n[sad] The next day, मेघ didn't come. And the day after that, she didn't come either.\n\n[playful] And just then, along came Bruno. He wanted a new cat to think he was big. So up he went, on the tips of his toes.\n\n[playful] He held it. And he held it. [whispers] And he wobbled.\n\n[playful] And then a pigeon flew past. [excited] And Bruno fell in the dustbin!\n\n[softly] So the next morning, Tiger lay down on the sunny spot. Only on the very edge. And he waited. And he waited.\n\n[whispers] And then, two grey ears came up over the wall.\n\n[warmly] And she lay down, right beside him. And there was room for two. [softly] There always had been."
+ },
+ {
+  "role": "bruno",
+  "voice_id": "HL5gV63zyFQqj0CXhajI",
+  "lines": [
+   {
+    "id": "b0",
+    "text": "[straining] I'm... ENORMOUS.",
+    "file": "eleven/mp3/bruno_4aeb4e81e8106faf.mp3"
+   },
+   {
+    "id": "b1",
+    "text": "[straining] I'm always... this tall.",
+    "file": "eleven/mp3/bruno_399aa51060628ab8.mp3"
+   },
+   {
+    "id": "b2",
+    "text": "[embarrassed] I meant to do that.",
+    "file": "eleven/mp3/bruno_6155009810c08f8f.mp3"
+   }
+  ],
+  "prompt": "[straining] I'm... ENORMOUS.\n\n[straining] I'm always... this tall.\n\n[embarrassed] I meant to do that."
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "t1",
+    "text": "[cross] I was here first!",
+    "file": "eleven/mp3/tiger_ed91efc0e0999c18.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[shouting] It's MINE!",
+    "file": "eleven/mp3/tiger_ba030c6f66541f72.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[grumpy] I WAS first, Whisker. So I'm right.",
+    "file": "eleven/mp3/tiger_0c44955c39326fdc.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[sad] Then why does my tummy hurt?",
+    "file": "eleven/mp3/tiger_720d251e2d4bdc43.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[curious] Was it nice, being right?",
+    "file": "eleven/mp3/tiger_6860ddb50c897565.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[giggles] Oh, Bruno! [thoughtful] Whisker? [softly] I think I'm on my tiptoes too.",
+    "file": "eleven/mp3/tiger_74b55e9752357e3f.mp3"
+   },
+   {
+    "id": "t7",
+    "text": "[voice breaking] Yes. I miss her.",
+    "file": "eleven/mp3/tiger_2c359adc1940008d.mp3"
+   },
+   {
+    "id": "t8",
+    "text": "[nervous] मेघ? I don't know who was first. I just wanted to win. [softly] I'm sorry.",
+    "file": "eleven/mp3/tiger_1bb54efa705f027b.mp3"
+   },
+   {
+    "id": "t9",
+    "text": "[curious] Did you ever have a fight with your friend? [softly] Who said sorry first?",
+    "file": "eleven/mp3/tiger_4015ab17c7bb2bb0.mp3"
+   },
+   {
+    "id": "t10",
+    "text": "[sleepy] It's so much warmer with two. [giggles softly] But I was first.",
+    "file": "eleven/mp3/tiger_5ac630655c3c03da.mp3"
+   }
+  ],
+  "prompt": "[cross] I was here first!\n\n[shouting] It's MINE!\n\n[grumpy] I WAS first, Whisker. So I'm right.\n\n[sad] Then why does my tummy hurt?\n\n[curious] Was it nice, being right?\n\n[giggles] Oh, Bruno! [thoughtful] Whisker? [softly] I think I'm on my tiptoes too.\n\n[voice breaking] Yes. I miss her.\n\n[nervous] मेघ? I don't know who was first. I just wanted to win. [softly] I'm sorry.\n\n[curious] Did you ever have a fight with your friend? [softly] Who said sorry first?\n\n[sleepy] It's so much warmer with two. [giggles softly] But I was first."
+ },
+ {
+  "role": "megh",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "lines": [
+   {
+    "id": "m1",
+    "text": "[cross] No, you weren't! I was!",
+    "file": "eleven/mp3/megh_b095975916e454c9.mp3"
+   },
+   {
+    "id": "m2",
+    "text": "[hurt] Fine. Keep it.",
+    "file": "eleven/mp3/megh_c1d921d5db3dbb5b.mp3"
+   },
+   {
+    "id": "m3",
+    "text": "[softly] I missed you, you silly thing.",
+    "file": "eleven/mp3/megh_e7d12096a49ec177.mp3"
+   }
+  ],
+  "prompt": "[cross] No, you weren't! I was!\n\n[hurt] Fine. Keep it.\n\n[softly] I missed you, you silly thing."
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[gently] Maybe you are.",
+    "file": "eleven/mp3/whisker_7e8e5605eb61fe91.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[thoughtful] My friend and I had a race once. And we argued about who won. [softly] I was right, you know. [amused] I was right, all by myself, for nine whole days.",
+    "file": "eleven/mp3/whisker_f37848aa273c1b7c.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[softly] No. It was very, very quiet.",
+    "file": "eleven/mp3/whisker_ef4d972d599b0895.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[softly] I know. Do your toes hurt?",
+    "file": "eleven/mp3/whisker_81e73c76c211b8ba.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[warmly] Then come down, Tiger. You don't have to be big. [softly] Not with me, and not with मेघ.",
+    "file": "eleven/mp3/whisker_f6b8d165ef0c2f95.mp3"
+   },
+   {
+    "id": "w6",
+    "text": "[warmly] Saying sorry is hard. I think it's one of the bravest things there is.",
+    "file": "eleven/mp3/whisker_70cd9ff55858c60d.mp3"
+   },
+   {
+    "id": "w7",
+    "text": "[warmly] If you miss somebody, little one, [softly] go and tell them. They might be missing you too.",
+    "file": "eleven/mp3/whisker_13e51273dc8d0fbe.mp3"
+   }
+  ],
+  "prompt": "[gently] Maybe you are.\n\n[thoughtful] My friend and I had a race once. And we argued about who won. [softly] I was right, you know. [amused] I was right, all by myself, for nine whole days.\n\n[softly] No. It was very, very quiet.\n\n[softly] I know. Do your toes hurt?\n\n[warmly] Then come down, Tiger. You don't have to be big. [softly] Not with me, and not with मेघ.\n\n[warmly] Saying sorry is hard. I think it's one of the bravest things there is.\n\n[warmly] If you miss somebody, little one, [softly] go and tell them. They might be missing you too."
+ }
+]

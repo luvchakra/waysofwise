@@ -537,8 +537,8 @@ def overlays(ctx, ep, s, tl):
         return
     if s.name == 'season' and ep.season_end:
         n = ep.season_end
-        text_block(ctx, f'End of Season {n}', 'Yatra One', 104, 560, '#ffe0a6', smooth((tl - 0.5) / 0.9), outline=14)
-        y = text_block(ctx, 'Thank you for walking the alley with Whisker and Tiger.', 'Kalam', 58, 700, '#fff1d6',
+        y = text_block(ctx, f'End of Season {n}', 'Yatra One', 104, 560, '#ffe0a6', smooth((tl - 0.5) / 0.9), outline=14)
+        y = text_block(ctx, 'Thank you for walking the alley with Whisker and Tiger.', 'Kalam', 58, max(700, y), '#fff1d6',
                        smooth((tl - 1.4) / 0.9), weight=cairo.FONT_WEIGHT_BOLD, outline=10, lh=1.22)
         text_block(ctx, f'The Way goes on. See you in Season {n + 1}.', 'Cormorant Garamond', 58, y + 50, '#ffd9a0',
                    smooth((tl - 2.8) / 0.9), slant=cairo.FONT_SLANT_ITALIC, weight=cairo.FONT_WEIGHT_BOLD, outline=8)

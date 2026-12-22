@@ -1,0 +1,198 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[softly] It was very late. And at the corner, by the chemist's shop, somebody was sitting all alone.",
+    "file": "eleven/mp3/narrator_768f1e0d9bacd4e6.mp3"
+   },
+   {
+    "id": "co5",
+    "text": "[whispers] That night, Tiger carried something very heavy, all the way home. [mysteriously] And he didn't even know it was there.",
+    "file": "eleven/mp3/narrator_4566f02096e46bc2.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[softly] A scooter had bumped into कालू. His head was going round, and round, and round. And his home was on the other side of the big, big road.",
+    "file": "eleven/mp3/narrator_aee4de68e6e2f097.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[softly] So कालू leaned on Whisker. Slow step, by slow step. They waited for the trucks to go by. And then they went across.",
+    "file": "eleven/mp3/narrator_b3bc8384ee7be8ba.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[softly] कालू went in at his gate. And he didn't even say thank you.",
+    "file": "eleven/mp3/narrator_23f04a9fc1f7624d.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[playful] Tiger said nothing for one whole street. He said nothing for two. And then...",
+    "file": "eleven/mp3/narrator_51477518ed0baef9.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[playful] Past the sweet shop. Past the cinema. Past the नीम tree. Tiger was cross all the way home.",
+    "file": "eleven/mp3/narrator_8ec23598d079ac12.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[softly] There was jasmine on the wall that night. And there was a big, round moon. And Tiger hadn't seen any of it.",
+    "file": "eleven/mp3/narrator_cdb852db4d51ad6e.mp3"
+   },
+   {
+    "id": "n7",
+    "text": "[amused] And कालू was fast asleep. He wasn't thinking about Tiger at all.",
+    "file": "eleven/mp3/narrator_1665ed1e8effd8dd.mp3"
+   },
+   {
+    "id": "n8",
+    "text": "[softly] Tiger took a big breath in. And a long breath out. And those old words got smaller... and smaller... and smaller.",
+    "file": "eleven/mp3/narrator_105fd0a166a610a5.mp3"
+   }
+  ],
+  "prompt": "[softly] It was very late. And at the corner, by the chemist's shop, somebody was sitting all alone.\n\n[whispers] That night, Tiger carried something very heavy, all the way home. [mysteriously] And he didn't even know it was there.\n\n[softly] A scooter had bumped into कालू. His head was going round, and round, and round. And his home was on the other side of the big, big road.\n\n[softly] So कालू leaned on Whisker. Slow step, by slow step. They waited for the trucks to go by. And then they went across.\n\n[softly] कालू went in at his gate. And he didn't even say thank you.\n\n[playful] Tiger said nothing for one whole street. He said nothing for two. And then...\n\n[playful] Past the sweet shop. Past the cinema. Past the नीम tree. Tiger was cross all the way home.\n\n[softly] There was jasmine on the wall that night. And there was a big, round moon. And Tiger hadn't seen any of it.\n\n[amused] And कालू was fast asleep. He wasn't thinking about Tiger at all.\n\n[softly] Tiger took a big breath in. And a long breath out. And those old words got smaller... and smaller... and smaller."
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "co2",
+    "text": "[whispers] Whisker, it's कालू. He looks all wobbly.",
+    "file": "eleven/mp3/tiger_ea8359f20be34721.mp3"
+   },
+   {
+    "id": "co4",
+    "text": "[upset] No! Not HIM.",
+    "file": "eleven/mp3/tiger_74b207fcfe620029.mp3"
+   },
+   {
+    "id": "t1",
+    "text": "[hurt] Last week, he pushed me against the wall. And he called me a striped rat! [voice breaking] In front of everybody.",
+    "file": "eleven/mp3/tiger_c48e8dac2bd4fd3e.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[quietly] Yes.",
+    "file": "eleven/mp3/tiger_4cc914430a138074.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[angry] He called me a striped RAT, Whisker! And you HELPED him!",
+    "file": "eleven/mp3/tiger_04e2684cd9493590.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[angry] And he didn't even say thank you!",
+    "file": "eleven/mp3/tiger_042728fb5a39980d.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[confused] I'm not carrying him! I'm not... [softly] Oh.",
+    "file": "eleven/mp3/tiger_37f23df3a813018b.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[tired] He's so heavy, Whisker. I've been carrying him all week.",
+    "file": "eleven/mp3/tiger_957933d0fce436d4.mp3"
+   },
+   {
+    "id": "t7",
+    "text": "[surprised] A whole winter?",
+    "file": "eleven/mp3/tiger_3ed334c703ab9192.mp3"
+   },
+   {
+    "id": "t8",
+    "text": "[softly] How do I put कालू down?",
+    "file": "eleven/mp3/tiger_4ba6a4575d6abadf.mp3"
+   },
+   {
+    "id": "t9",
+    "text": "[sad] Everybody laughed. [voice breaking] And I thought, maybe I AM just a rat.",
+    "file": "eleven/mp3/tiger_8112e1ec08e75285.mp3"
+   },
+   {
+    "id": "t10",
+    "text": "[in wonder] Whisker? [softly] I can smell flowers.",
+    "file": "eleven/mp3/tiger_eea0558b7363e0b9.mp3"
+   },
+   {
+    "id": "t11",
+    "text": "[curious] Are you carrying somebody's words, too? [softly] Who could you tell?",
+    "file": "eleven/mp3/tiger_c07ae811d29d432f.mp3"
+   },
+   {
+    "id": "t12",
+    "text": "[sleepy] Whisker? There's more room up here now.",
+    "file": "eleven/mp3/tiger_0106faddbe4c31b3.mp3"
+   }
+  ],
+  "prompt": "[whispers] Whisker, it's कालू. He looks all wobbly.\n\n[upset] No! Not HIM.\n\n[hurt] Last week, he pushed me against the wall. And he called me a striped rat! [voice breaking] In front of everybody.\n\n[quietly] Yes.\n\n[angry] He called me a striped RAT, Whisker! And you HELPED him!\n\n[angry] And he didn't even say thank you!\n\n[confused] I'm not carrying him! I'm not... [softly] Oh.\n\n[tired] He's so heavy, Whisker. I've been carrying him all week.\n\n[surprised] A whole winter?\n\n[softly] How do I put कालू down?\n\n[sad] Everybody laughed. [voice breaking] And I thought, maybe I AM just a rat.\n\n[in wonder] Whisker? [softly] I can smell flowers.\n\n[curious] Are you carrying somebody's words, too? [softly] Who could you tell?\n\n[sleepy] Whisker? There's more room up here now."
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "co3",
+    "text": "[concerned] Oh dear. Come on. Let's help him home.",
+    "file": "eleven/mp3/whisker_b9ff016ac4fd63da.mp3"
+   },
+   {
+    "id": "w1",
+    "text": "[gently] That was a horrible thing to say. Does it still hurt?",
+    "file": "eleven/mp3/whisker_5866d0445353547b.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[softly] You don't have to help him, Tiger. Just stay close to me.",
+    "file": "eleven/mp3/whisker_f33f4acfbfefd90c.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[calmly] No. He didn't.",
+    "file": "eleven/mp3/whisker_79e93f02ee62a741.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[gently] Tiger? I put कालू down at his gate. [softly] I think you're still carrying him.",
+    "file": "eleven/mp3/whisker_4a3648568ced2576.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[thoughtful] I know. An old friend of mine once ate a fish that we were meant to share. [quietly] I didn't speak to him for a whole winter.",
+    "file": "eleven/mp3/whisker_2065a270798042f7.mp3"
+   },
+   {
+    "id": "w6",
+    "text": "[wistful] It was a very cold winter. [softly] And I missed him.",
+    "file": "eleven/mp3/whisker_aca4eb0f575de261.mp3"
+   },
+   {
+    "id": "w7",
+    "text": "[gently] You don't have to say it was all right. It wasn't. [softly] Just tell me where it hurts.",
+    "file": "eleven/mp3/whisker_4e3f08c816c4bb65.mp3"
+   },
+   {
+    "id": "w8",
+    "text": "[warmly] You're not a rat. [softly] You're my Tiger.",
+    "file": "eleven/mp3/whisker_5ede5f64538687dd.mp3"
+   },
+   {
+    "id": "w9",
+    "text": "[warmly] Tell somebody who loves you. It's much lighter with two.",
+    "file": "eleven/mp3/whisker_eb908c2d5e73c0cb.mp3"
+   },
+   {
+    "id": "w10",
+    "text": "[softly] You can put it down now, little one. [warmly] It's been a long walk.",
+    "file": "eleven/mp3/whisker_0f9cca6621d3d585.mp3"
+   }
+  ],
+  "prompt": "[concerned] Oh dear. Come on. Let's help him home.\n\n[gently] That was a horrible thing to say. Does it still hurt?\n\n[softly] You don't have to help him, Tiger. Just stay close to me.\n\n[calmly] No. He didn't.\n\n[gently] Tiger? I put कालू down at his gate. [softly] I think you're still carrying him.\n\n[thoughtful] I know. An old friend of mine once ate a fish that we were meant to share. [quietly] I didn't speak to him for a whole winter.\n\n[wistful] It was a very cold winter. [softly] And I missed him.\n\n[gently] You don't have to say it was all right. It wasn't. [softly] Just tell me where it hurts.\n\n[warmly] You're not a rat. [softly] You're my Tiger.\n\n[warmly] Tell somebody who loves you. It's much lighter with two.\n\n[softly] You can put it down now, little one. [warmly] It's been a long walk."
+ }
+]

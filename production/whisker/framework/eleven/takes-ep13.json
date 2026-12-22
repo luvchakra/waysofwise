@@ -1,0 +1,225 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[warmly] Have you ever been all alone with something you really, really wanted? [whispers] And nobody was looking?",
+    "file": "eleven/mp3/narrator_e811f925db1fb8f2.mp3"
+   },
+   {
+    "id": "co5",
+    "text": "[whispers] One big basket of fish. One hungry little cat. And a whole, long night to decide.",
+    "file": "eleven/mp3/narrator_8f62d7083cc083b4.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[warmly] Every evening, old अम्मा the fish seller pushed her cart past the alley. And every evening she stopped, and threw the cats her last few scraps.",
+    "file": "eleven/mp3/narrator_c0b59cd361691fb4.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[worried] But one night, Amma's little grandson was ill. She hurried home to him, as fast as she could. And she left her cart behind.",
+    "file": "eleven/mp3/narrator_93309fe24bdcd007.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[softly] So Tiger looked. The wheels were worn almost flat. The handle was wrapped in old cloth, for her sore hands. And in the corner sat a little tin of coins, and a picture of a small boy.",
+    "file": "eleven/mp3/narrator_3ae38a6f94779d66.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[softly] And then a funny thing happened. Tiger was still hungry. But he didn't want that fish any more.",
+    "file": "eleven/mp3/narrator_57fd4b71310f50ee.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[whispers] At midnight, two yellow eyes came out of the shadows. It was कालू. And कालू loves fish.",
+    "file": "eleven/mp3/narrator_bc724579f7d97708.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[softly] And कालू turned around, and he went away, very quietly.",
+    "file": "eleven/mp3/narrator_174279ce2d4fb506.mp3"
+   },
+   {
+    "id": "n7",
+    "text": "[warmly] At sunrise, अम्मा came hurrying back. Her grandson was better! She lifted the cloth... [in awe] and every single fish was there.",
+    "file": "eleven/mp3/narrator_cac68ab35ca5cf23.mp3"
+   },
+   {
+    "id": "n8",
+    "text": "[amused] And next to the basket, there was one very sleepy cat. [warmly] अम्मा laughed and laughed. Then she picked out the fattest fish of all.",
+    "file": "eleven/mp3/narrator_698f6f62874d7425.mp3"
+   }
+  ],
+  "prompt": "[warmly] Have you ever been all alone with something you really, really wanted? [whispers] And nobody was looking?\n\n[whispers] One big basket of fish. One hungry little cat. And a whole, long night to decide.\n\n[warmly] Every evening, old अम्मा the fish seller pushed her cart past the alley. And every evening she stopped, and threw the cats her last few scraps.\n\n[worried] But one night, Amma's little grandson was ill. She hurried home to him, as fast as she could. And she left her cart behind.\n\n[softly] So Tiger looked. The wheels were worn almost flat. The handle was wrapped in old cloth, for her sore hands. And in the corner sat a little tin of coins, and a picture of a small boy.\n\n[softly] And then a funny thing happened. Tiger was still hungry. But he didn't want that fish any more.\n\n[whispers] At midnight, two yellow eyes came out of the shadows. It was कालू. And कालू loves fish.\n\n[softly] And कालू turned around, and he went away, very quietly.\n\n[warmly] At sunrise, अम्मा came hurrying back. Her grandson was better! She lifted the cloth... [in awe] and every single fish was there.\n\n[amused] And next to the basket, there was one very sleepy cat. [warmly] अम्मा laughed and laughed. Then she picked out the fattest fish of all."
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "co2",
+    "text": "[whispers] Whisker? Is there a rule about fish?",
+    "file": "eleven/mp3/tiger_c937ccf0443374eb.mp3"
+   },
+   {
+    "id": "co4",
+    "text": "[nervous] The sort that's... somebody else's.",
+    "file": "eleven/mp3/tiger_1a3975b3fb435179.mp3"
+   },
+   {
+    "id": "t1",
+    "text": "[happy] Thank you, अम्मा! [giggles] She always saves me a tail.",
+    "file": "eleven/mp3/tiger_974327563ba7fe62.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[sniffs] Mmm. It's still half full. [whispers] And nobody's watching.",
+    "file": "eleven/mp3/tiger_9d5e7bb440b58175.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[quietly] Whisker, are you awake? कालू says, if nobody's there, it isn't stealing. It's finding.",
+    "file": "eleven/mp3/tiger_a950f1e0b2fc1250.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[sad] So hungry. [softly] And I feel all funny inside. Like I've already done something bad.",
+    "file": "eleven/mp3/tiger_3ddb5e411bb4daee.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[hopeful] So... is there a rule?",
+    "file": "eleven/mp3/tiger_8ce96a404bb6ba5c.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[curious] Was it a good bun?",
+    "file": "eleven/mp3/tiger_7dab7289979a2396.mp3"
+   },
+   {
+    "id": "t7",
+    "text": "[quietly] Oh.",
+    "file": "eleven/mp3/tiger_4c6bf3b49ebca8f8.mp3"
+   },
+   {
+    "id": "t8",
+    "text": "[softly] That's her grandson. [sad] She hasn't got very much, has she? [voice breaking] And she still gives us her fish.",
+    "file": "eleven/mp3/tiger_6f3084d13197fafe.mp3"
+   },
+   {
+    "id": "t9",
+    "text": "[determined] Somebody should look after it for her. [softly] I think it's me.",
+    "file": "eleven/mp3/tiger_69310629a19439eb.mp3"
+   },
+   {
+    "id": "t10",
+    "text": "[nervous] Yes, please. [whispers] It's quite dark.",
+    "file": "eleven/mp3/tiger_4b5dd64ea6288d12.mp3"
+   },
+   {
+    "id": "t11",
+    "text": "[scared] My legs are shaking, कालू. [bravely] But I'm not going to move. It's Amma's fish.",
+    "file": "eleven/mp3/tiger_5a1724caf83ca169.mp3"
+   },
+   {
+    "id": "t12",
+    "text": "[softly] Nobody. She's my friend.",
+    "file": "eleven/mp3/tiger_21a57938bf93a37b.mp3"
+   },
+   {
+    "id": "t13",
+    "text": "[amazed] For me? The whole thing? [excited] Whisker! Half of it is yours!",
+    "file": "eleven/mp3/tiger_751f7e1fceba358e.mp3"
+   },
+   {
+    "id": "t14",
+    "text": "[curious] Did you ever want something that wasn't yours? [softly] I did. I wanted it so, so much.",
+    "file": "eleven/mp3/tiger_d2ab18340234848c.mp3"
+   },
+   {
+    "id": "t15",
+    "text": "[softly] I kept thinking about her face, when she looked in the basket. [happy] And did you see it? She was smiling!",
+    "file": "eleven/mp3/tiger_f4eed5ab0e5d67ba.mp3"
+   }
+  ],
+  "prompt": "[whispers] Whisker? Is there a rule about fish?\n\n[nervous] The sort that's... somebody else's.\n\n[happy] Thank you, अम्मा! [giggles] She always saves me a tail.\n\n[sniffs] Mmm. It's still half full. [whispers] And nobody's watching.\n\n[quietly] Whisker, are you awake? कालू says, if nobody's there, it isn't stealing. It's finding.\n\n[sad] So hungry. [softly] And I feel all funny inside. Like I've already done something bad.\n\n[hopeful] So... is there a rule?\n\n[curious] Was it a good bun?\n\n[quietly] Oh.\n\n[softly] That's her grandson. [sad] She hasn't got very much, has she? [voice breaking] And she still gives us her fish.\n\n[determined] Somebody should look after it for her. [softly] I think it's me.\n\n[nervous] Yes, please. [whispers] It's quite dark.\n\n[scared] My legs are shaking, कालू. [bravely] But I'm not going to move. It's Amma's fish.\n\n[softly] Nobody. She's my friend.\n\n[amazed] For me? The whole thing? [excited] Whisker! Half of it is yours!\n\n[curious] Did you ever want something that wasn't yours? [softly] I did. I wanted it so, so much.\n\n[softly] I kept thinking about her face, when she looked in the basket. [happy] And did you see it? She was smiling!"
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "co3",
+    "text": "[sleepy] Hm? What sort of fish?",
+    "file": "eleven/mp3/whisker_540a882b3bbdd14d.mp3"
+   },
+   {
+    "id": "w1",
+    "text": "[gently] Come and sit with me. [softly] Are you hungry?",
+    "file": "eleven/mp3/whisker_43eee56e1dd86ede.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[warmly] You haven't done anything bad. You came and told me. That was brave.",
+    "file": "eleven/mp3/whisker_6a32ab53c48dd498.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[thoughtful] I don't know all the rules. [softly] When I was small, I took a bun out of an old man's bag. Nobody saw me.",
+    "file": "eleven/mp3/whisker_db2c822910287358.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[chuckles] Delicious. [softly] Then he sat down for his dinner, and he looked in his bag. And he looked again. [sad] I can still see his face.",
+    "file": "eleven/mp3/whisker_133163806b22954d.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[gently] Go and have a look at Amma's cart. Not at the fish. Just at the cart. [softly] I'm right here.",
+    "file": "eleven/mp3/whisker_cdc7ddb4c13e27cd.mp3"
+   },
+   {
+    "id": "w6",
+    "text": "[warmly] Would you like some company?",
+    "file": "eleven/mp3/whisker_63a1b54da519746c.mp3"
+   },
+   {
+    "id": "w7",
+    "text": "[gently] Wanting something isn't bad. I want things too. [chuckles] Mostly buns.",
+    "file": "eleven/mp3/whisker_9d65653385e88f8b.mp3"
+   },
+   {
+    "id": "w8",
+    "text": "[warmly] When you really look at somebody, little one, you don't need a rule. [softly] Your heart already knows.",
+    "file": "eleven/mp3/whisker_e45ade614ae76fd3.mp3"
+   }
+  ],
+  "prompt": "[sleepy] Hm? What sort of fish?\n\n[gently] Come and sit with me. [softly] Are you hungry?\n\n[warmly] You haven't done anything bad. You came and told me. That was brave.\n\n[thoughtful] I don't know all the rules. [softly] When I was small, I took a bun out of an old man's bag. Nobody saw me.\n\n[chuckles] Delicious. [softly] Then he sat down for his dinner, and he looked in his bag. And he looked again. [sad] I can still see his face.\n\n[gently] Go and have a look at Amma's cart. Not at the fish. Just at the cart. [softly] I'm right here.\n\n[warmly] Would you like some company?\n\n[gently] Wanting something isn't bad. I want things too. [chuckles] Mostly buns.\n\n[warmly] When you really look at somebody, little one, you don't need a rule. [softly] Your heart already knows."
+ },
+ {
+  "role": "bruno",
+  "voice_id": "HL5gV63zyFQqj0CXhajI",
+  "lines": [
+   {
+    "id": "k1",
+    "text": "[slyly] Well, well. All that fish. And only one little guard.",
+    "file": "eleven/mp3/bruno_2ca9b4820af4164d.mp3"
+   },
+   {
+    "id": "k2",
+    "text": "[scoffs] And who told you to guard it?",
+    "file": "eleven/mp3/bruno_4ca0c5ae6cf0fddd.mp3"
+   },
+   {
+    "id": "k3",
+    "text": "[quietly] Hm. Nobody ever stayed up all night for me.",
+    "file": "eleven/mp3/bruno_70583a1107b04dc2.mp3"
+   }
+  ],
+  "prompt": "[slyly] Well, well. All that fish. And only one little guard.\n\n[scoffs] And who told you to guard it?\n\n[quietly] Hm. Nobody ever stayed up all night for me."
+ }
+]

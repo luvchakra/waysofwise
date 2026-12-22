@@ -1,4 +1,5 @@
-"""Episode 21: The Duck's Short Legs (comparisons).
+"""Episode 21: Why Did Tiger Roll in Soot? (was: The Duck's Short Legs) (comparisons). Remade 2026-12-22 like season 1: Tiger wishes he was everybody else,
+Whisker once wanted to be a pigeon, and somebody wishes she had stripes. Voices: ElevenLabs (tts='eleven').
 Everything episode-specific lives in this file and is patched in for this process only:
   - Tiger's kinked tail (TIGER['kink']) and a soot-covered Tiger (Tg(..., soot=0..1))
   - X: an Actor that can be nudged, lifted and rotated (rolls, shakes, tumbles)
@@ -6,7 +7,6 @@ Everything episode-specific lives in this file and is patched in for this proces
     'birdsky' (egret and duck flying), 'imagine' (parchment daydream with standing birds whose legs
     stretch and shrink), 'tap' (wash under the tap), 'bowl' (steel bowl seen from above with a reflection)
   - props: bubble (thought bubble with any cat's face), puffs, burst, sparkles, bucket, butterfly, winfront
-  - sounds: sneeze, clang, laugh, pop, boing, boing_down, water:N, sparkle, cough
 """
 import math, random
 import numpy as np
@@ -15,45 +15,49 @@ import whisker.engine as _eng
 import whisker.art as _art
 from whisker import score as _score, voices as _voices
 from whisker.engine import *
+from whisker.remake import *
 
 S = SPOTS
 EP = Episode(
-    id='ep21', title="The Duck's Short Legs",
-    nugget="Stop measuring yourself with someone else's stick.",
-    nugget_sub='Long legs or short, stripes or grey: each is perfect for the one who has it. Comparison always has a loser, and it is always you.',
-    source='Zhuangzi, and Tao Te Ching chapter 2', tod='morning', rain=False, seed=21)
+    id='ep21', title='Why Did Tiger Roll in Soot?',
+    nugget='Short legs, long legs, waddle, waddle, hooray!',
+    source='Zhuangzi, and Tao Te Ching chapter 2', tod='morning', rain=False, seed=21, rules=True, tts='eleven')
 
 EP.lines([
-    ('n1', 'narrator', 'It began the night Tiger saw Kaalu slip through the shadows. Black as ink. Invisible.'),
-    ('t1', 'tiger', 'I wish I were black. Stripes are so loud.'),
-    ('n2', 'narrator', 'Next day, Megh walked a narrow ledge, without a single wobble.'),
-    ('t2', 'tiger', 'I wish I were graceful, like Megh.'),
-    ('n3a', 'narrator', 'Then Sultan, fluffy as a cloud.'),
-    ('t3a', 'tiger', 'I wish I were fluffy.'),
-    ('n3b', 'narrator', 'Then Bruno, big and broad.'),
-    ('t3b', 'tiger', 'I wish I were big.'),
-    ('n4', 'narrator', 'By the end of the week, Tiger had wished to be every cat in the alley. And felt smaller every day.'),
-    ('n5', 'narrator', 'On the seventh night, Tiger rolled in the soot behind the bakery, until every stripe was gone.'),
-    ('n6b', 'narrator', 'It almost worked. Until Tiger sneezed, and walked straight into a bucket.'),
-    ('t4', 'tiger', "Everyone else is something. Kaalu is dark. Megh is graceful. And I'm just... stripy."),
-    ('w1b', 'whisker', "Look up. The egret's legs are long. The duck's legs are short."),
-    ('w2', 'whisker', 'Suppose you felt sorry for the duck, and stretched its legs?'),
-    ('t5', 'tiger', 'It would hurt the duck.'),
-    ('w3', 'whisker', "And if you cut the egret's legs short?"),
-    ('t6', 'tiger', 'That would hurt the egret.'),
-    ('w4', 'whisker', 'Each is exactly right. Each is only wrong, when held next to the other.'),
-    ('w5', 'whisker', "Measure yourself with someone else's stick, and you will always come up short."),
-    ('w6', 'whisker', 'Megh came to me yesterday. She wished she had stripes like yours.'),
-    ('t7', 'tiger', 'Megh? Wishes she were me?'),
-    ('w7a', 'whisker', 'Kaalu wishes nobody flinched at him in the dark.'),
-    ('w7b', 'whisker', 'Sultan wishes he could go outside.'),
-    ('w7c', 'whisker', 'Every cat is comparing. And every cat is losing.'),
-    ('n7a', 'narrator', 'That morning, Tiger washed off every bit of soot.'),
-    ('n7b', 'narrator', 'In the steel bowl, the stripes shone back. Orange, and bright.'),
-    ('n8', 'narrator', 'And the bent tail, kinked to one side.'),
-    ('t8', 'tiger', 'Exactly right. For a Tiger.'),
-    ('w8', 'whisker', "The duck's legs are short. And exactly right."),
+    ('co1', 'narrator', '[playful] Do you see that black cat? That\'s Tiger. [amused] Yes, really. He used to be orange.'),
+    ('co2', 'tiger', "[grumpy] Don't laugh."),
+    ('co3', 'narrator', '[amused] Tiger was trying very hard to be somebody else. [whispers] And it was just about to go very, very wrong.'),
+    ('n1', 'narrator', '[softly] It all began when Tiger saw Kaalu, slipping through the dark. Nobody could see him at all.'),
+    ('t1', 'tiger', '[wistful] I wish I was black. My stripes are so LOUD.'),
+    ('n2', 'narrator', '[playful] Then he saw Megh, walking along a tiny ledge. She didn\'t wobble once.'),
+    ('t2', 'tiger', '[wistful] I wish I was like Megh.'),
+    ('n3', 'narrator', '[playful] And then he saw Sultan, as fluffy as a cloud.'),
+    ('t3', 'tiger', '[sighs] I wish I was fluffy.'),
+    ('n4', 'narrator', '[softly] And by the end of the week, Tiger had wished he was everybody. [sad] Everybody, except Tiger.'),
+    ('n5', 'narrator', '[playful] So that night, he rolled in the soot behind the bakery. He rolled, and he rolled, until there wasn\'t one single stripe left.'),
+    ('n6', 'narrator', '[excited] And it almost worked! But then the soot got up his nose. And he sneezed. [playful] And he walked straight into a bucket!'),
+    ('t4', 'tiger', "[sad] Everybody else is something, Whisker. Kaalu's dark. Megh never wobbles. [voice breaking] And I'm just... stripy."),
+    ('w1', 'whisker', '[thoughtful] When I was small, I wanted to be a pigeon.'),
+    ('t5', 'tiger', '[surprised] A PIGEON?'),
+    ('w2', 'whisker', '[amused] I flapped, and I flapped. [chuckles] I fell in the porridge.'),
+    ('w3', 'whisker', "[softly] Look up there. The egret's legs are long. And the duck's legs are short. [curious] What if somebody stretched that little duck's legs?"),
+    ('t6', 'tiger', "[giggles] Poor duck! He'd fall over!"),
+    ('w4', 'whisker', "[playful] And what if they made the egret's legs short?"),
+    ('t7', 'tiger', "[giggles] She'd get her tummy wet!"),
+    ('w5', 'whisker', "[warmly] So which one's got the right legs?"),
+    ('t8', 'tiger', '[thoughtful] Hmm. [softly] Both of them.'),
+    ('w6', 'whisker', '[whispers] Shall I tell you a secret? Megh came to see me yesterday. She wishes she had stripes. [softly] Stripes just like yours.'),
+    ('t9', 'tiger', '[amazed] MEGH? Wishes she was like ME?'),
+    ('w7', 'whisker', "[softly] And if you were somebody else, Tiger, I'd miss you. I'd miss you so much."),
+    ('n7', 'narrator', '[warmly] And that morning, Tiger stood under the tap. And the soot ran away, and away, and away. [joyful] And there they were. Orange, and bright, and LOUD.'),
+    ('t10', 'tiger', '[happily] Hello, stripes!'),
+    ('t11', 'tiger', '[curious] Did you ever wish you were somebody else? [softly] Who did you want to be?'),
+    ('w8', 'whisker', "[warmly] There's only one of you in the whole world. [softly] And I'm so glad it's you."),
+    ('t12', 'tiger', "[sleepy] Whisker? [giggles softly] You'd have been a terrible pigeon."),
+    ('w9', 'whisker', "[warmly] You don't have to be anybody else, little one. [softly] You're already just right."),
 ])
+
+
 
 
 def LD(i):
@@ -1185,258 +1189,131 @@ DRY = dict(puddle_on=False, wet=0.35)
 DAWN = (1.07, 0.96, 0.9)
 OCHRE = ('#e3b077', '#bd8048')
 YELLOW = ('#f3d67a', '#d9a644')
-BRICK = ('#a8644a', '#7a4636')
-PRE, POST = 0.15, 0.25
 
 
 def P(name, x, y, sc=1.0, **k):
     return (name, x, y, sc, k)
 
 
-def W_SIT(**k):
-    k.setdefault('look', (0.7, 0.0))
-    k.setdefault('eye', 0.55)
-    return Actor('whisker', 'sit', at=S['WSIT'], **k)
+W_AT, T_AT = (390, 1890), (620, 1895)
+Wh = lambda **k: Actor('whisker', 'sit', at=W_AT, tail_side=-1, **k)
+Ti = lambda soot=0.0, **k: Tg('sit', soot=soot, at=T_AT, **k)
+TWO = lambda z0=1.75, z1=1.9: move((525, 1750, z0), (525, 1745, z1))
+CW = lambda k0=1.7, k1=2.0: close('whisker', W_AT, k0, k1)
+CT = lambda k0=1.7, k1=2.0: close('tiger', T_AT, k0, k1)
+fr = lambda a, b, f0, f1: (lambda tl, d: lerp(a, b, smooth((tl / d - f0) / (f1 - f0))))
+NIGHT = dict(tod='night', **DRY)
 
+# ---- cold open: he used to be orange
+EP.shot('cold1', lines=['co1', 'co2'], pre=0.6, gap=0.5, post=0.6, music='playful', **NIGHT, cam=CT(1.6, 2.1),
+        actors=[Ti(1.0, look=lambda tl, d: EYES if tl < 3 or tl > 7 else (0.7, 0.3), eye=1, brows=ease(-0.3, 0.8, 7.5, 8.2), smile=-0.8)])
+EP.shot('cliffhanger', lines=['co3'], pre=0.4, post=1.0, fade=True, music='tension', **NIGHT, cam=move((520, 1420, 1.5), (560, 1430, 1.7)), sfx=[(0.6, 'tiptoe'), (4.0, 'tiptoe')],
+        props_back=[P('bucket', 800, 1585, 1.0)],
+        actors=[Tg('walk', at=(260, 1590), to=(600, 1590), move=(0.2, 9.5), then=None, scale=0.95, soot=1.0, tail_up=0.3)])
+intro_slot(EP, **DRY)
+EP.shot('title', dur=4.2, cam=move((540, 760, 1.02), (540, 960, 1.02)), music='intro', **DRY, rays=0.3)
 
-def T_SIT(soot=0.55, **k):
-    k.setdefault('look', (-0.8, 0.0))
-    return Tg('sit', soot=soot, at=S['TSIT'], **k)
-
-
-TWO = (690, 1680, 1.6)
-
-# 1 title: night in the alley, Tiger gazing at the moon
-EP.shot('title', dur=6.4, tod='night', cam=move((540, 800, 1.02), (540, 960, 1.02)), music='intro', **DRY,
-        actors=[Actor('whisker', 'curl', at=S['CARD']),
-                Tg('sit', at=(600, 1560), look=(0.2, -0.9), tilt=0.08)])
-
-# 2 Kaalu melts into the dark
-T_N = (430, 1690)
-EP.shot('kaalu', lines=['n1'], pre=0.2, post=0.3, tod='night', **DRY, music='calm',
-        cam=move((640, 1400, 1.45), (500, 1400, 1.7)), sfx=[(0.4, 'footsteps')],
-        actors=[Actor('whisker', 'curl', at=S['CARD']),
-                Actor('kaalu', 'walk', at=(1010, 1500), to=(250, 1345), move=(0.2, 6.6), then=None, tail_up=0.5,
-                      scale=ease(0.72, 0.6)),
-                Tg('sit', at=T_N, look=lambda tl, d: (lerp(0.9, -0.7, clamp(tl / 6.0)), -0.5), mood='alert')])
-
-# 3 "I wish I were black"
-EP.shot('wish_black', lines=['t1'], pre=PRE, post=0.25, tod='night', **DRY,
-        cam=move(frame_on(T_N, 'tiger', zoom=2.5), frame_on(T_N, 'tiger', zoom=2.8)),
-        actors=[Tg('sit', at=T_N, look=lambda tl, d: (0.5, 0.9) if tl < 1.9 else (-0.2, 0.2), brows=-0.5,
-                   head_dy=lambda tl, d: 8 if tl < 1.9 else 0)])
-
-# 4 Megh on the ledge, Tiger watching from below
-_m_end = lstart(0.4, ['n2', 't2'], 1)
-EP.shot('megh', lines=['n2', 't2'], pre=0.4, post=0.35, set='wall', col=OCHRE, ledge=1000, fade=True, music='playful',
-        cam=keycam([(0, (480, 800, 1.35)), (_m_end - 1.6, (600, 800, 1.35)), (_m_end + 0.2, (500, 1500, 1.55))]),
-        actors=[Actor('megh', 'walk', at=(140, 990), to=(1120, 990), move=(0, _m_end + 2.5), then=None, scale=1.3, tail_up=1.0),
-                Tg('sit', at=(440, 1760), scale=1.5, look=lambda tl, d: (lerp(-0.6, 0.9, clamp(tl / _m_end)), -0.9) if tl < _m_end + 1.6 else (0, 0.4),
-                   brows=-0.4)])
-
-# 5 Sultan, fluffy as a cloud
-_s_end = lstart(PRE, ['n3a', 't3a'], 1)
+# ---- I wish, I wish, I wish
+T_N = (430, 1700)
+EP.shot('kaalu', lines=['n1', 't1'], pre=0.4, gap=0.4, post=0.5, fade=True, music='calm', **NIGHT, cam=move((560, 1450, 1.35), (500, 1500, 1.7)), sfx=[(0.4, 'tiptoe')],
+        actors=[Actor('kaalu', 'walk', at=(860, 1510), to=(300, 1370), move=(0.2, 6.4), then=None, tail_up=0.5, scale=0.66),
+                Tg('sit', at=T_N, look=lambda tl, d: (lerp(0.9, -0.5, clamp(tl / 6.0)), -0.4) if tl < 6.8 else (0, 0.7), eye=1, brows=-0.6, smile=ease(0.3, -0.8, 6, 7.5))])
+EP.shot('megh', lines=['n2', 't2'], pre=0.4, gap=0.5, post=0.5, set='wall', col=OCHRE, ledge=1000, fade=True, music='playful',
+        cam=FnCam(lambda tl, d: tuple(lerp(a, b, smooth((tl / d - 0.5) / 0.25)) for a, b in ((540, 520), (880, 1610), (1.75, 1.75)))),
+        actors=[Actor('megh', 'walk', at=(300, 990), to=(800, 990), move=(0, 6.0), then=None, scale=1.2, tail_up=1.0),
+                Tg('sit', at=(470, 1760), scale=1.4, look=(0.2, -0.8), eye=1, brows=-0.7, smile=-0.6)])
 WIN = (540, 860, 460, 520)
-EP.shot('sultan', lines=['n3a', 't3a'], pre=PRE, post=0.3, set='wall', col=YELLOW, window=WIN, win_warm=0.5, seed=8,
-        cam=keycam([(0, (540, 930, 1.3)), (_s_end - 0.5, (540, 900, 1.42)), (_s_end + 0.5, (430, 1420, 1.5))]),
-        actors=[Actor('sultan', 'sit', at=(540, 1118), scale=1.38, look=(0.1, -0.2), eye=0.6, smile=0.8, tilt=0.06),
-                Tg('sit', at=(330, 1770), scale=1.4, look=(0.5, -1.0), brows=-0.4)],
-        props_front=[P('winfront', 540, 860)], sfx=[(0.6, 'bell')])
+EP.shot('sultan', lines=['n3', 't3'], pre=0.4, gap=0.5, post=0.5, fade=True, set='wall', col=YELLOW, window=WIN, win_warm=0.5, seed=8, sfx=[(0.6, 'bell')],
+        cam=FnCam(lambda tl, d: tuple(lerp(a, b, smooth((tl / d - 0.45) / 0.25)) for a, b in ((540, 480), (870, 1640), (1.72, 1.75)))),
+        actors=[Actor('sultan', 'sit', at=(540, 1118), scale=1.38, look=(0.1, -0.2), eye=0.8, smile=0.8, tilt=0.06),
+                Tg('sit', at=(430, 1760), scale=1.4, look=(0.3, -0.9), eye=1, brows=-0.7, smile=-0.6)], props_front=[P('winfront', 540, 860)])
+EP.shot('everybody', lines=['n4'], pre=0.4, post=0.7, tod='sunset', **DRY, music='sad', fade=True, cam=move((540, 1360, 1.35), (540, 1400, 1.45)),
+        sfx=[(0.7, 'plop'), (1.7, 'plop'), (2.7, 'plop')],
+        actors=[Tg('sit', at=(540, 1680), scale=ease(0.95, 0.74, 2.0, 8), look=(0, 0.7), head_dy=ease(0, 8, 2.0, 6.0), **SAD)],
+        props_front=[P('bubble', 340, 1300, 0.9, char='kaalu', pop=lambda tl, d: popk(tl, 0.7), tail=(110, 190)),
+                     P('bubble', 540, 1190, 0.9, char='megh', pop=lambda tl, d: popk(tl, 1.7), tail=(0, 200)),
+                     P('bubble', 740, 1300, 0.9, char='sultan', pop=lambda tl, d: popk(tl, 2.7), tail=(-110, 190), hs=0.88)])
 
-# 6 Bruno, big and broad
-_b_end = lstart(PRE, ['n3b', 't3b'], 1)
-EP.shot('bruno', lines=['n3b', 't3b'], pre=PRE, post=0.35, **DRY, cam=move((560, 1500, 1.5), (540, 1500, 1.62)),
-        sfx=[(0.3, 'thud'), (1.0, 'thud'), (1.7, 'thud'), (2.4, 'thud')],
-        actors=[Tg('sit', at=(600, 1600), scale=0.95, look=lambda tl, d: (lerp(0.9, -0.9, clamp(tl / 3.6)), 0.1) if tl < _b_end else (0, 0.6),
-                   brows=-0.5),
-                Actor('bruno', 'walk', at=(1180, 1790), to=(-260, 1790), move=(0, 4.4), then=None, swagger=1, tail_up=0.9,
-                      scale=1.3)])
-
-# 7 every cat in the alley; Tiger shrinking
-_n4 = LD('n4')
-EP.shot('smaller', lines=['n4'], pre=0.3, post=0.3, tod='sunset', **DRY, music='sad', fade=True,
-        cam=move((540, 1330, 1.55), (540, 1250, 1.15)),
-        sfx=[(0.7, 'pop'), (1.5, 'pop'), (2.3, 'pop'), (3.1, 'pop')],
-        actors=[Actor('whisker', 'curl', at=S['CARD']),
-                Tg('sit', at=(540, 1580), scale=ease(1.05, 0.62, 1.0, _n4 + 0.6), look=(0, 0.7), brows=-0.7,
-                   head_dy=ease(0, 14, 2.0, 6.0))],
-        props_front=[P('bubble', 250, 1160, 0.95, char='kaalu', pop=lambda tl, d: popk(tl, 0.7), tail=(160, 230)),
-                     P('bubble', 440, 1010, 0.95, char='megh', pop=lambda tl, d: popk(tl, 1.5), tail=(60, 300)),
-                     P('bubble', 650, 1010, 0.95, char='sultan', pop=lambda tl, d: popk(tl, 2.3), tail=(-60, 300), hs=0.88),
-                     P('bubble', 840, 1160, 0.95, char='bruno', pop=lambda tl, d: popk(tl, 3.1), tail=(-160, 230))])
-
-# 8 rolling in the soot behind the bakery
-_n5 = LD('n5')
-_r0, _r1 = 1.2, 0.45 + _n5 - 0.6
+# ---- soot
+R0, R1 = 1.0, 0.72
 
 
 def _roll(tl, d):
-    return smooth((tl - _r0) / (_r1 - _r0)) * math.pi * 6
+    return smooth((tl - R0) / (R1 * d - R0)) * math.pi * 6
 
 
-EP.shot('soot', lines=['n5'], pre=PRE, post=1.0, set='bakery', tod='night', fade=True, music='playful',
-        cam=move((540, 1250, 1.2), (520, 1420, 1.6)),
-        sfx=[(_r0, 'footsteps'), (_r0 + 1.5, 'footsteps'), (_r0 + 3.0, 'footsteps'), (_r1 + 0.7, 'sparkle')],
-        actors=[Tg('walk', at=(520, 1570), scale=1.35, soot=ease(0.0, 1.0, _r0 + 0.3, _r1), rot=_roll, pivot=120,
-                   dx=lambda tl, d: math.sin(tl * 2.6) * 70 * smooth((tl - _r0) / 0.5) * smooth((_r1 - tl) / 0.5),
-                   dy=lambda tl, d: 30 * smooth((tl - _r0) / 0.4) * smooth((_r1 - tl) / 0.4), tail_up=0.9)],
-        props_front=[P('puffs', 520, 1600, 1.0, on=lambda tl, d: smooth((tl - _r0) / 0.5) * smooth((_r1 + 0.6 - tl) / 0.8))])
-
-# 10 the sneeze and the bucket
-_c0 = lstart(0.2, ['n6b'])
-T1 = _c0 + LD('n6b') * 0.60                  # sneeze
-T2 = _c0 + LD('n6b') + 0.15      # crash
-
-
-def _bx(tl, d):
-    a = tl - T2
-    return 800 if a < 0 else min(800 + a * 300, 985)
+rolling = lambda tl, d: smooth((tl - R0) / 0.5) * smooth((R1 * d - tl) / 0.5)
+EP.shot('soot', lines=['n5'], pre=0.5, post=1.2, set='bakery', tod='night', fade=True, music='playful', cam=move((540, 1300, 1.25), (520, 1440, 1.55)),
+        actors=[Tg('walk', at=(520, 1570), scale=1.3, soot=fr(0.0, 1.0, 0.15, R1), rot=_roll, pivot=120, dx=lambda tl, d: math.sin(tl * 2.6) * 70 * rolling(tl, d),
+                   dy=lambda tl, d: 30 * rolling(tl, d), tail_up=0.9)],
+        props_front=[P('puffs', 520, 1600, 1.0, on=rolling)])
+F1, F2 = 0.56, 0.80                          # the sneeze and the bucket, as shares of the shot
 
 
 def _by(tl, d):
-    a = tl - T2
-    if a < 0:
-        return 1585
-    return 1585 - abs(math.sin(min(a, 1.2) * math.pi / 0.6)) * 120 * math.exp(-a * 2.2) + (22 if a > 0.9 else a * 24)
+    a = tl - F2 * d
+    return 1585 if a < 0 else 1585 - abs(math.sin(min(a, 1.2) * math.pi / 0.6)) * 90 * math.exp(-a * 2.2) + min(a * 24, 22)
 
 
-EP.shot('crash', lines=['n6b'], pre=0.2, post=2.0, tod='night', **DRY, music='tension',
-        cam=keycam([(0, (520, 1420, 1.6)), (T2, (740, 1430, 1.7)), (T2 + 1.6, (760, 1450, 1.95))], shake_at=T2),
-        sfx=[(T1, 'sneeze'), (T2, 'clang'), (T2 + 0.1, 'splash'), (T2 + 0.25, 'meow')],
-        props_back=[P('bucket', _bx, _by, 1.0, rot=lambda tl, d: 0 if tl < T2 else min((tl - T2) * 5.0, math.pi / 2 + 0.05))],
-        actors=[Tg('walk', at=(215, 1580), to=(725, 1580), move=(0, T2), then='sit', scale=0.95, tail_up=0.25,
-                   soot=lambda tl, d: 1.0 if tl < T2 else lerp(1.0, 0.55, smooth((tl - T2) / 0.5)),
-                   dy=lambda tl, d: -34 * math.exp(-((tl - T1) * 5) ** 2) - (60 * math.sin(clamp((tl - T2) / 0.5) * math.pi) if tl > T2 else 0),
-                   rot=lambda tl, d: 0.0 if tl < T2 else math.sin(clamp((tl - T2) / 0.5) * math.pi) * -0.5,
-                   fur_spiky=1, mood='alert', brows=1.0,
-                   look=lambda tl, d: (math.cos(tl * 9) * 0.8, math.sin(tl * 9) * 0.8) if tl < T2 + 1.5 else (0, 0.3))],
-        props_front=[P('puffs', lerp(215, 725, T1 / T2) + 60, 1440, 0.5, col=(0.75, 0.75, 0.78), n=5, seed=9,
-                       on=lambda tl, d: math.exp(-((tl - T1 - 0.15) * 4) ** 2)),
-                     P('burst', 790, 1560, 1.0, age=lambda tl, d: tl - T2, n=22, seed=6),
-                     P('burst', 730, 1480, 0.8, age=lambda tl, d: tl - T2 - 0.1, n=12, seed=8, col=(0.2, 0.2, 0.22))])
+SNZ = lambda tl, d: math.exp(-((tl - F1 * d) * 5) ** 2)
+crash = lambda tl, d: tl - F2 * d
+EP.shot('crash', lines=['n6'], pre=0.3, post=1.7, **NIGHT, fade=True, music='playful', cam=FnCam(lambda tl, d: (lerp(520, 690, smooth(tl / d / F2)), 1430, 1.6)),
+        props_back=[P('bucket', lambda tl, d: 790 if crash(tl, d) < 0 else min(790 + crash(tl, d) * 120, 850), _by, 1.0, rot=lambda tl, d: clamp(crash(tl, d) * 5.0, 0, math.pi / 2 + 0.05))],
+        actors=[Tg('walk', at=(260, 1580), to=(690, 1580), move=(0, 9.2), then='sit', scale=0.95, tail_up=0.25,
+                   soot=lambda tl, d: 1.0 if crash(tl, d) < 0 else lerp(1.0, 0.55, smooth(crash(tl, d) / 0.5)),
+                   dy=lambda tl, d: -30 * SNZ(tl, d) - (45 * math.sin(clamp(crash(tl, d) / 0.5) * math.pi) if crash(tl, d) > 0 else 0),
+                   fur_spiky=1, mood='alert', brows=-0.6, smile=-0.8, look=lambda tl, d: (math.cos(tl * 7) * 0.7, math.sin(tl * 7) * 0.7) if crash(tl, d) < 1.3 else (0, 0.3))],
+        props_front=[P('burst', 780, 1550, 0.8, age=crash, n=16, seed=6)])
+_build = EP.build
 
-# 11 Bruno on the wall, laughing himself silly
-EP.shot('laugh', dur=2.4, set='wall', tod='night', col=BRICK, bricks=1.0, top=1100, seed=4, music='playful',
-        cam=move((540, 960, 1.25), (540, 930, 1.45)), sfx=[(0.15, 'laugh'), (1.3, 'laugh')],
-        actors=[X('bruno', 'sit', at=(540, 1072), scale=1.45, eye=0.12, blink=False, smile=1.0,
-                  mouth=lambda tl, d: 0.45 + 0.55 * abs(math.sin(tl * 16)),
-                  dy=lambda tl, d: -abs(math.sin(tl * 16)) * 10,
-                  rot=lambda tl, d: math.sin(tl * 3.1) * 0.10 + 0.34 * math.exp(-((tl - 1.7) * 3) ** 2), pivot=0)])
 
-# 12 Tiger, sooty and miserable
-EP.shot('stripy', lines=['t4'], pre=0.6, post=0.4, **DRY, tint=DAWN, fade=True, music='sad', rays=0.3,
-        cam=move((S['TSIT'][0] - 90, S['TSIT'][1] - 150, 2.1), (S['TSIT'][0] - 120, S['TSIT'][1] - 150, 2.3)),
-        sfx=[(0.15, 'cough')],
-        actors=[W_SIT(), T_SIT(fur_spiky=1, brows=-0.7, look=lambda tl, d: (-0.6, 0.5) if tl < 5.5 else (0, 0.9),
-                               dy=lambda tl, d: -10 * (math.exp(-((tl - 0.2) * 9) ** 2) + math.exp(-((tl - 0.46) * 9) ** 2)))],
-        props_front=[P('puffs', S['TSIT'][0], S['TSIT'][1] - 190, 0.45, n=5, seed=3, on=lambda tl, d: math.exp(-((tl - 0.45) * 2.6) ** 2))])
+def _with_crash():
+    """The sneeze and the clang land on the words, whatever the voice's length."""
+    ep = _build()
+    s = next(x for x in ep.shots if x.name == 'crash')
+    s.actors[0].move = (0, F2 * s.dur)
+    s.sfx = [(F1 * s.dur, 'sneeze'), (F2 * s.dur, 'clang')]
+    return ep
 
-# 14 the egret and the duck
-_w1b = lstart(PRE, ['w1b'])
-_mid = _w1b + LD('w1b') * 0.56
-EP.shot('birds', lines=['w1b'], pre=PRE, post=0.5, set='birdsky', fade=True, music='wise',
-        cam=keycam([(0, (540, 960, 1.0)), (_w1b + 1.0, (330, 830, 1.8)), (_mid - 0.2, (300, 830, 1.9)),
-                    (_mid + 0.6, (700, 1045, 2.1)), (_mid + 2.4, (690, 1040, 2.2)), (_mid + 3.6, (560, 950, 1.25))]))
 
-# 15 stretch the duck's legs?
-_w2 = lstart(PRE, ['w2', 't5'])
-_st0 = _w2 + LD('w2') * 0.62
-EP.shot('stretch', lines=['w2', 't5'], pre=PRE, post=0.45, set='imagine', fade=True, music='playful',
-        cam=move((540, 1060, 1.12), (540, 1000, 1.0), _st0 - 0.2, _st0 + 1.3),
-        duck=540, duck_leg=ease(38, 300, _st0, _st0 + 1.5), dw=ease(0, 1, _st0 + 0.2, _st0 + 1.3),
-        dwob=ease(0, 1, _st0 + 0.3, _st0 + 1.4), happy=lambda tl, d: 1.0 if tl < _st0 else 0.0,
-        sfx=[(_st0, 'boing')])
+EP.build = _with_crash
 
-# 16 cut the egret's legs short?
-_w3 = lstart(PRE, ['w3', 't6'])
-_cu0 = _w3 + LD('w3') * 0.55
-EP.shot('shrink', lines=['w3', 't6'], pre=PRE, post=0.45, set='imagine',
-        cam=move((540, 1000, 1.0), (540, 1090, 1.15), _cu0, _cu0 + 1.3),
-        egret=520, egret_leg=ease(300, 46, _cu0, _cu0 + 1.3), ew=ease(0, 1, _cu0 + 0.3, _cu0 + 1.3),
-        happy=lambda tl, d: 1.0 if tl < _cu0 else 0.0, sfx=[(_cu0, 'boing_down'), (_cu0 + 1.3, 'thud')])
+# ---- just stripy
+EVE = dict(tint=DAWN, rays=0.3, **DRY)
+SOOTY = 0.55
+EP.shot('stripy', lines=['t4'], pre=0.6, post=0.5, fade=True, music='sad', **EVE, cam=CT(1.7, 2.1), actors=[Ti(SOOTY, look=ease_look((-0.6, 0.1), (0, 0.9), 5.5, 6.5), eye=0.95, head_dx=shaky(0.7), **SAD)])
+EP.shot('pigeon', lines=['w1', 't5', 'w2'], pre=0.4, gap=0.4, post=0.6, music='playful', **EVE, cam=TWO(1.8, 1.95), sfx=[(8.6, 'plop')],
+        actors=[Wh(look=ease_look((0.7, 0.1), (0.1, -0.7), 0.5, 1.4), eye=0.85, brows=-0.3, smile=ease(0.3, 1.2, 4, 6)), Ti(SOOTY, look=(-0.7, 0), eye=1, brows=-0.5, smile=ease(-0.8, 1.2, 3.5, 6), tilt=lambda tl, d: 0.06 * math.sin(tl * 9) if tl > 8.6 else 0)])
 
-# 17 each is exactly right; only wrong next to the other
-_w4 = lstart(PRE, ['w4'])
-_sk = _w4 + LD('w4') * 0.44
-EP.shot('each', lines=['w4'], pre=PRE, post=0.5, set='imagine', music='wise', cam=move((540, 1010, 1.0), (540, 1000, 1.06)),
-        duck=310, egret=760, stick=ease(0, 1, _sk, _sk + 1.1), dw=ease(0, 0.8, _sk + 0.5, _sk + 1.4),
-        ew=ease(0, 0.45, _sk + 0.5, _sk + 1.4), happy=lambda tl, d: 1.0 if tl < _sk + 0.4 else 0.0)
+# ---- the egret and the duck
+EP.shot('birds', lines=['w3'], pre=0.4, post=0.5, set='birdsky', fade=True, music='wise', cam=FnCam(lambda tl, d: tuple(
+    lerp(lerp(a, b, smooth((tl / d - 0.12) / 0.12)), c, smooth((tl / d - 0.38) / 0.12)) for a, b, c in ((540, 440, 640), (960, 790, 1000), (1.0, 1.5, 1.7)))))
+EP.shot('stretch', lines=['t6'], pre=1.5, post=0.8, set='imagine', fade=True, music='playful', cam=move((540, 1060, 1.12), (540, 1000, 1.0), 0.2, 1.7),
+        duck=540, duck_leg=ease(38, 300, 0.4, 1.9), dw=ease(0, 1, 0.6, 1.7), dwob=ease(0, 1, 0.7, 1.8), happy=lambda tl, d: 1.0 if tl < 0.4 else 0.0, sfx=[(0.4, 'slide_up')])
+EP.shot('shrink', lines=['w4', 't7'], pre=0.3, gap=0.9, post=0.8, set='imagine', fade=True, cam=move((540, 1000, 1.0), (540, 1090, 1.15), 2, 4),
+        egret=520, egret_leg=ease(300, 46, 2.2, 3.7), ew=ease(0, 1, 2.6, 3.7), happy=lambda tl, d: 1.0 if tl < 2.2 else 0.0, sfx=[(2.2, 'slide_down')])
+EP.shot('both', lines=['w5', 't8'], pre=0.3, gap=0.5, post=0.9, set='imagine', fade=True, music='wise', cam=move((540, 1010, 1.0), (540, 1000, 1.06)), duck=310, egret=720, happy=1.0)
 
-# 18 someone else's stick
-EP.shot('stick', lines=['w5'], pre=PRE, post=0.4, **DRY, tint=DAWN, fade=True, rays=0.3,
-        cam=move((S['WSIT'][0] + 30, S['WSIT'][1] - 160, 2.4), TWO, 2.4, 5.6),
-        actors=[W_SIT(smile=0.3, look=lambda tl, d: (0.7, 0.0) if tl < 3.2 else (0.8, 0.5)),
-                T_SIT(fur_spiky=1, brows=-0.3, look=lambda tl, d: (-0.8, 0.0) if tl < 3.4 else (0.0, 0.9))])
+# ---- a secret
+EP.shot('secret', lines=['w6'], pre=0.4, post=0.5, fade=True, music='calm', **EVE, cam=CW(1.7, 2.1), actors=[Wh(look=(0.7, 0.1), eye=0.85, brows=-0.4, smile=0.9, tilt=ease(0, 0.1, 0.5, 1.5))])
+EP.shot('like_me', lines=['t9'], pre=0.2, post=0.6, music='reveal', **EVE, cam=CT(1.8, 2.0), actors=[Ti(SOOTY, look=(-0.7, 0), eye=1, brows=-0.6, smile=ease(-0.2, 1, 1, 2.4), mood='alert')])
+EP.shot('miss_you', lines=['w7'], pre=0.4, post=1.0, music='home', **EVE, cam=TWO(1.85, 2.05), actors=[Wh(look=(0.7, 0.1), eye=0.8, brows=-0.6, smile=0.9, tilt=0.08), Ti(SOOTY, look=(-0.7, 0), eye=0.95, brows=-0.7, smile=ease(0.2, 0.9, 3, 5))])
+flow = lambda tl, d: smooth(tl / 0.4) * smooth((d - 2.2 - tl) / 0.4)
+EP.shot('wash', lines=['n7'], pre=0.4, post=1.4, set='tap', fade=True, music='reveal', cam=move((540, 1080, 1.0), (540, 1230, 1.25)), flow=flow, pool=ease(0.2, 1.0), dirty=ease(0.9, 0.0, 1.0, 6.0),
+        actors=[Tg('sit', at=(TAPX, 1560), scale=1.8, soot=ease(SOOTY, 0.0, 0.8, 7.0), fur_spiky=1, eye=lambda tl, d: 0.08 if tl < d - 2.2 else 1.0, blink=False, smile=ease(0, 1.2, 2.0, 5.0), talk=False)],
+        props_front=[P('wash_spray', TAPX, 1190, 1.0, on=flow, dirty=ease(0.9, 0.0, 1.0, 6.0)), P('sparkles', TAPX, 1330, 1.0, on=lambda tl, d: smooth((tl - (d - 1.8)) / 0.4), spread=260, n=9)])
+EP.shot('hello_stripes', lines=['t10'], pre=0.9, post=1.0, set='bowl', fade=True, cam=move((540, 1000, 1.0), (540, 1010, 1.1)), show=ease(0, 1, 0.1, 0.9), smile=1.0, glint=ease(0, 1, 0.8, 2), sfx=[(0.8, 'sparkle')])
 
-# 19 Megh's secret wish
-_w6 = lstart(PRE, ['w6'])
-_pop = _w6 + LD('w6') * 0.5
-EP.shot('megh_wish', lines=['w6'], pre=PRE, post=0.3, set='wall', col=OCHRE, ledge=1000, fade=True, music='reveal',
-        cam=move((560, 1340, 1.25), (590, 1300, 1.4)), sfx=[(_pop, 'pop'), (_pop + 0.4, 'sparkle')],
-        actors=[Actor('megh', 'sit', at=(430, 1720), scale=1.6, look=lambda tl, d: (0.1, 0.6) if tl < _pop - 0.5 else (0.7, -0.9),
-                      brows=-0.5, smile=ease(0, 0.6, _pop, _pop + 1))],
-        props_front=[P('bubble', 730, 1130, 1.25, char='tiger', pop=lambda tl, d: popk(tl, _pop), tail=(-170, 190), smile=0.8),
-                     P('sparkles', 730, 1130, 1.0, on=lambda tl, d: smooth((tl - _pop - 0.3) / 0.5), spread=190, n=8)])
+# ---- just right
+E2 = dict(tod='sunset', rays=0.3, **DRY)
+EP.shot('tiger_asks', lines=['t11'], pre=0.5, post=2.0, fade=True, music='calm', **E2, cam=CT(1.7, 2.1), actors=[Ti(look=EYES, eye=1, brows=-0.4, smile=0.6, tilt=ease(0, 0.12, 2.4, 3.8))])
+EP.shot('one_of_you', lines=['w8'], pre=0.2, post=0.7, **E2, cam=CW(1.7, 2.0), actors=[Wh(look=EYES, eye=0.85, brows=-0.3, smile=1, tilt=0.06)])
+EP.shot('terrible_pigeon', lines=['t12'], pre=0.6, post=4.2, fade=True, music='home', **NIGHT, cam=move((520, 1755, 1.85), (530, 1660, 1.45), 3, 8),
+        actors=[Wh(look=(0.7, 0.2), eye=0.75, smile=1.3, tilt=0.06), Ti(look=(-0.7, 0), eye=ease(0.85, 0.0, 4, 6.5), smile=1.2, tilt=ease(0, -0.12, 4.5, 6.5))])
+story_end(EP, 't12')
+EP.shot('end', lines=['w9'], pre=0.8, post=3.5, music='wise', **NIGHT, cam=move((540, 1340, 1.2), (540, 1310, 1.26)), actors=[Wh(look=EYES, eye=0.8, smile=1), Ti(eye=0.0, smile=1.1, tilt=-0.12)])
 
-# 20 "Megh? Wishes she were me?"
-EP.shot('me', lines=['t7'], pre=0.3, post=0.45, **DRY, tint=DAWN, fade=True, rays=0.3,
-        cam=move((852, S['TSIT'][1] - 150, 2.3), (858, S['TSIT'][1] - 155, 2.5)),
-        actors=[W_SIT(), T_SIT(fur_spiky=1, mood='alert', brows=-0.2, tilt=0.12, mouth=0.35)])
-
-# 21 Kaalu, alone under the lamp
-EP.shot('kaalu_wish', lines=['w7a'], pre=0.3, post=0.35, tod='night', **DRY, fade=True, music='calm',
-        cam=move((760, 1380, 1.7), (790, 1400, 2.1)),
-        actors=[Actor('kaalu', 'sit', at=(800, 1560), scale=0.85, look=(-0.3, 0.8), eye=0.6, brows=-0.7, head_dy=8)])
-
-# 22 Sultan, behind the glass
-EP.shot('sultan_wish', lines=['w7b'], pre=0.3, post=0.4, set='wall', col=YELLOW, window=WIN, win_warm=0.2, seed=8,
-        cam=move((540, 900, 1.3), (560, 880, 1.5)),
-        actors=[Actor('sultan', 'sit', at=(540, 1118), scale=1.38, look=lambda tl, d: (0.6 + 0.3 * math.sin(tl * 1.3), -0.6),
-                      brows=-0.6, paw_raise=0.9, eye=0.8)],
-        props_front=[P('winfront', 540, 860, glass=1.0),
-                     P('butterfly', lambda tl, d: 760 + math.sin(tl * 1.3) * 90 + tl * 14, lambda tl, d: 700 + math.sin(tl * 2.1) * 50 - tl * 16, 1.5)])
-
-# 23 every cat is comparing
-EP.shot('losing', lines=['w7c'], pre=0.35, post=0.4, **DRY, tint=DAWN, fade=True, music='wise', rays=0.4,
-        cam=move(TWO, (600, 1420, 1.2)),
-        actors=[W_SIT(smile=0.4, eye=0.45), T_SIT(fur_spiky=1, look=lambda tl, d: (-0.8, 0) if tl < 2.6 else (0, 0.9), tilt=0.08)])
-
-# 24 washing off the soot
-_n7 = LD('n7a')
-_wd = 0.3 + PRE + _n7 + 2.3
-T_W = (TAPX, 1560)
-EP.shot('wash', lines=['n7a'], pre=PRE, post=1.8, set='tap', fade=True, music='finale',
-        cam=move((540, 1080, 1.0), (540, 1230, 1.3)),
-        flow=lambda tl, d: smooth(tl / 0.4) * smooth((d - 1.5 - tl) / 0.4), pool=ease(0.2, 1.0), dirty=ease(0.9, 0.0, 1.0, 5.0),
-        sfx=[(0.1, f'water:{_wd - 1.6:.1f}'), (_wd - 1.3, 'sparkle')],
-        actors=[Tg('sit', at=T_W, scale=1.9, soot=ease(0.55, 0.0, 0.8, _wd - 2.2), fur_spiky=1,
-                   eye=lambda tl, d: 0.08 if tl < d - 1.5 else 1.0, blink=False, smile=ease(0, 1, 2.0, 5.0),
-                   dx=lambda tl, d: math.sin(tl * 31) * 3 + (math.sin(tl * 40) * 14 * math.exp(-((tl - (d - 1.2)) * 4) ** 2)))],
-        props_front=[P('wash_spray', TAPX, 1190, 1.0, on=lambda tl, d: smooth(tl / 0.4) * smooth((d - 1.5 - tl) / 0.4),
-                       dirty=ease(0.9, 0.0, 1.0, 5.0)),
-                     P('burst', TAPX, 1300, 1.2, age=lambda tl, d: tl - (d - 1.3), n=26, seed=4, speed=520),
-                     P('sparkles', TAPX, 1330, 1.0, on=lambda tl, d: smooth((tl - (d - 1.1)) / 0.4), spread=260, n=9)])
-
-# 25 the stripes shine back from the bowl
-EP.shot('bowl', lines=['n7b'], pre=0.5, post=0.4, set='bowl', fade=True, music='reveal',
-        cam=move((540, 1000, 1.0), (540, 1010, 1.12)), show=ease(0, 1, 0.2, 1.4), smile=ease(0.2, 1.0, 2.0, 4.0),
-        glint=ease(0, 1, 1.0, 2.5), sfx=[(0.3, 'drips'), (2.4, 'sparkle')])
-
-# 26 the bent tail
-T_END = (600, 1650)
-EP.shot('tail', lines=['n8'], pre=0.3, post=0.4, **DRY, rays=0.4, music='calm',
-        cam=move((T_END[0] - 150, T_END[1] - 255, 3.0), (T_END[0] - 30, T_END[1] - 190, 1.9), 1.0, 3.6),
-        actors=[Actor('whisker', 'curl', at=S['CARD'], eye_open_r=0.5, smile=0.8),
-                Tg('walk', at=T_END, scale=1.5, face=1, tail_up=1.0)])
-
-# 27 "Exactly right. For a Tiger."
-EP.shot('right', lines=['t8'], pre=0.3, post=0.8, **DRY, rays=0.5, music='finale',
-        cam=move(frame_on(T_END, 'tiger', zoom=1.9), frame_on(T_END, 'tiger', zoom=2.3)),
-        sfx=[(0.2, 'sparkle')],
-        actors=[Actor('whisker', 'curl', at=S['CARD'], eye_open_r=0.5, smile=0.8),
-                Tg('sit', at=T_END, scale=1.5, smile=1.0, tilt=ease(0, 0.1, 0.5, 1.5), look=(0, 0))],
-        props_front=[P('sparkles', T_END[0], T_END[1] - 260, 1.0, on=ease(0, 0.8, 0.2, 1.2), spread=230, n=8)])
-
-# 28 end card over the two birds flying into the sunrise
-EP.shot('end', lines=['w8'], pre=0.9, post=3.5, set='birdsky', warm=0.55, egret=(380, 1260), duck=(700, 1420),
-        es=0.8, ds=0.75, cam=move((540, 960, 1.0), (540, 940, 1.08)))
+# the 2:59 download copy: the soot, the bucket, the birds and the tap stay
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('sultan', 'pigeon', 'tiger_asks', 'one_of_you', 'hello_stripes', 'like_me', 'secret', 'megh'),
+               hold={'terrible_pigeon': 2.2, 'end': 1.8})

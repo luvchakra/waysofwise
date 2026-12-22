@@ -1,4 +1,6 @@
-"""Episode 24: Returning to the Root (Death). A gentle one: Whisker is ageing, the neem leaves are falling.
+"""Episode 24: Where Do the Leaves Go? (was: Returning to the Root) (Death). A gentle one: Whisker is ageing, the neem leaves are falling. Remade
+2026-12-22 like season 1: Tiger asks the biggest question he has, Whisker tells him about his own mother, and nobody
+makes a speech. Voices: ElevenLabs (tts='eleven').
 
 Episode-specific pieces live in this file (nothing shared is changed on disk):
   - neem tree set ('neem'): autumn or spring canopy of neem sprigs, leaf litter, wind-blown falling leaves
@@ -15,46 +17,46 @@ import whisker.engine as _eng
 import whisker.art as _art
 import whisker.score as _score
 from whisker.engine import *
+from whisker.remake import *
 
 S = SPOTS
 EP = Episode(
-    id='ep24', title='Returning to the Root',
-    nugget='What we love returns to the root.',
-    nugget_sub="Death isn't an end but a returning, like a leaf going back to feed the tree it fell from. "
-               "What we love grows again in us.",
-    source='Tao Te Ching, chapter 16', tod='sunset', rain=False, seed=24)
+    id='ep24', title='Where Do the Leaves Go?',
+    nugget='Twirl, twirl, down. The tree remembers every leaf.',
+    source='Tao Te Ching, chapter 16', tod='sunset', rain=False, seed=24, rules=True, tts='eleven')
 
 EP.lines([
-    ('n1', 'narrator', 'That autumn, Tiger noticed things about Whisker that had not been there before.'),
-    ('n2a', 'narrator', 'He slept longer in the mornings.'),
-    ('n2b', 'narrator', 'There was white in the fur around his muzzle.'),
-    ('n3', 'narrator', 'One evening, Tiger could not hold it in.'),
-    ('t1', 'tiger', 'Whisker... are you going to die?'),
-    ('w1', 'whisker', 'Yes. One day. So are you. So is everything.'),
-    ('t2', 'tiger', "I don't want you to! It's the worst thing there is."),
-    ('n4', 'narrator', 'Whisker did not answer. He led Tiger to the old neem tree.'),
-    ('w2', 'whisker', 'Watch one.'),
-    ('n5', 'narrator', 'Tiger watched a leaf twirl down, slowly, slowly, until it came to rest.'),
-    ('w3', 'whisker', 'Is that the worst thing there is?'),
-    ('t3', 'tiger', "It didn't look scared. It looked like it was dancing."),
-    ('t3b', 'tiger', 'Where do they go?'),
-    ('w4a', 'whisker', 'Into the ground. The rain softens them. They become earth.'),
-    ('w4b', 'whisker', 'The roots drink the earth.'),
-    ('w4c', 'whisker', 'And in spring, the tree puts out new leaves. Made, in a way, out of these.'),
-    ('t4', 'tiger', "So they don't really... end?"),
-    ('w5a', 'whisker', 'Everything returns to its root.'),
-    ('w5b', 'whisker', 'The rain goes back to the river. The river goes back to the sea, and rises again as cloud.'),
-    ('w5c', 'whisker', 'Nothing is ever lost. It just changes where it lives.'),
-    ('t5', 'tiger', "Will I be sad? When it's you?"),
-    ('w6', 'whisker', 'Yes. For a while. That is love, wearing its other face.'),
-    ('w7a', 'whisker', 'But you will look for me, and you will find me.'),
-    ('w7b', 'whisker', 'In the way you sit with Mithu, when the thunder comes.'),
-    ('w7c', 'whisker', 'In the way you wait for the mud to settle.'),
-    ('w7d', 'whisker', 'I will have gone back into the roots of you.'),
-    ('n7', 'narrator', "A leaf drifted down and landed on Whisker's head. He did not shake it off."),
-    ('w8', 'whisker', 'But not today. Today, I would like my dinner.'),
-    ('n8', 'narrator', "Tiger laughed, a wet, surprised laugh. And they walked home together, slowly, through the falling leaves."),
+    ('co1', 'narrator', "[whispers] Shh. Whisker's asleep. [softly] He's been sleeping a lot, this autumn."),
+    ('co2', 'narrator', "[softly] And look. There's something new on his face. A little bit of white."),
+    ('co3', 'narrator', "[whispers] Tiger's seen it too. And tonight, he's going to ask Whisker a question. [softly] The biggest question he's ever asked."),
+    ('n1', 'narrator', '[softly] The leaves were coming down. And all day long, Tiger had been very, very quiet.'),
+    ('w0', 'whisker', "[gently] You haven't touched your fish, Tiger. What is it?"),
+    ('t1', 'tiger', '[voice breaking] Whisker? Are you going to die?'),
+    ('w1', 'whisker', "[softly] Yes. One day. Everybody does. [gently] But I don't think it's soon."),
+    ('t2', 'tiger', "[crying] I don't WANT you to!"),
+    ('w2', 'whisker', "[softly] I know. [voice breaking] I don't want to leave you, either."),
+    ('n2', 'narrator', "[softly] And Whisker didn't say anything clever. He just sat with him, until the crying got small."),
+    ('w3', 'whisker', '[gently] Come on. I want to show you something.'),
+    ('w4', 'whisker', '[softly] My mother used to bring me here. Every autumn.'),
+    ('t3', 'tiger', '[quietly] Where is she now?'),
+    ('w5', 'whisker', "[softly] She died. When I was a little bit bigger than you. [sad] And I was so sad, I couldn't eat."),
+    ('n3', 'narrator', '[softly] And just then, a leaf came down. It turned, and it turned, and it lay down on the ground.'),
+    ('t4', 'tiger', '[curious] Where do they go?'),
+    ('w6', 'whisker', '[softly] Into the ground. The rain makes them soft. And the old tree drinks them up. [warmly] And then, in spring...'),
+    ('t5', 'tiger', '[amazed] New leaves!'),
+    ('w7', 'whisker', '[warmly] My mother used to wash my ears, every night, just before I fell asleep.'),
+    ('t6', 'tiger', '[surprised] But... you do that to ME.'),
+    ('w8', 'whisker', "[softly] Yes. I do. So she isn't all gone, you see. [warmly] She's there every night."),
+    ('n4', 'narrator', "[softly] And Tiger thought about that. [playful] And a leaf came down, and it landed right on Whisker's head."),
+    ('w9', 'whisker', "[amused] And I'm still here too. [playful] And I'd like my dinner."),
+    ('t7', 'tiger', "[laughing] You've got a leaf on your head!"),
+    ('t8', 'tiger', '[gently] Do you miss somebody? [softly] What did they do, that you do too?'),
+    ('w10', 'whisker', "[softly] It's all right to be sad. [warmly] And it's all right to tell somebody. It helps."),
+    ('t9', 'tiger', '[sleepy] Whisker? Will you wash my ears tonight?'),
+    ('w11', 'whisker', '[softly] Of course I will.'),
+    ('w12', 'whisker', "[warmly] Somebody you love is never all gone, little one. [softly] You'll find them in the things you do."),
 ])
+
 
 # ================================================================== character patches (this process only)
 _orig_tail = _art._tail
@@ -979,24 +981,6 @@ def _sfx_at(self, t, name):
     else:
         _orig_sfx(self, t, name)
 
-
-_score.Mix.sfx_at = _sfx_at
-
-# Pacing: this story is long, so the automatic padding around each shot is trimmed a little (pauses between
-# lines stay) to keep the reel under Instagram's 3:00.
-_eng.EXTRA_PRE, _eng.EXTRA_POST = 0.2, 0.3
-_SHOT = EP.shot
-
-
-def _shot(name, **kw):
-    kw.setdefault('pre', 0.3)
-    kw.setdefault('post', 0.4)
-    return _SHOT(name, **kw)
-
-
-EP.shot = _shot
-
-
 # ================================================================== staging
 def P(name, x, y, sc, **k):
     return (name, x, y, sc, k)
@@ -1014,258 +998,101 @@ def AUTUMN(back=(), front=(), fall=True, **k):
 
 
 GOLD = (1.05, 0.97, 0.88)
-MEM = (1.08, 1.0, 0.86)
-W_CARD = S['CARD']
-T_BY = (700, 1790)
-W_EVE, T_EVE = (400, 1800), (760, 1800)
 UP = (-0.5, -0.8)
+W_AT, T_AT = (390, 1890), (620, 1895)
+Wh = lambda **k: Actor('whisker', 'sit', at=W_AT, tail_side=-1, **k)
+Ti = lambda **k: Actor('tiger', 'sit', at=T_AT, **k)
+TWO = lambda z0=1.8, z1=1.95: move((510, 1755, z0), (510, 1750, z1))
+CW = lambda k0=1.7, k1=2.0: close('whisker', W_AT, k0, k1)
+CT = lambda k0=1.7, k1=2.0: close('tiger', T_AT, k0, k1)
+# under the neem: Tiger left, Whisker right, side by side
+TS, WS = (585, 1705), (755, 1712)
+N_TWO = lambda z0=1.75, z1=1.95: move((665, 1560, z0), (665, 1555, z1))
+NT = lambda k0=1.7, k1=2.0: close('tiger', TS, k0, k1, scale=1.0)
+NW = lambda k0=1.7, k1=2.0: close('whisker', WS, k0, k1, scale=1.0)
+tn = lambda **k: Actor('tiger', 'sit', at=TS, scale=1.0, tail_side=-1, **k)
+wn = lambda **k: Actor('whisker', 'sit', at=WS, scale=1.0, **k)
+NEEM = dict(set='neem', tint=GOLD, fall=0.6)
 
-# neem tree staging: Tiger left, Whisker right, both a little in front of the roots
-TN, WN = (540, 1705), (810, 1715)
-CS = 1.0
-TREE_WIDE = (540, 960, 1.0)
-TREE_TWO = (675, 1500, 1.9)
+# ---- cold open
+CARD = S['CARD']
+EP.shot('cold1', lines=['co1'], pre=0.8, post=0.6, **AUTUMN(fall=False), rays=0.4, music='calm', cam=move((520, 1700, 1.6), (480, 1700, 1.75)),
+        actors=[Actor('whisker', 'curl', at=(440, 1850)), Actor('tiger', 'sit', at=(720, 1860), look=(-0.9, 0.3), eye=0.95, brows=-0.7, smile=-0.3, tail=0.3)])
+EP.shot('white', lines=['co2'], pre=0.4, post=0.8, fade=True, tod='morning', **AUTUMN(fall=False), rays=0.4, cam=CW(1.7, 2.2), actors=[Wh(look=(0.3, 0.1), eye=0.65, smile=0.4)])
+EP.shot('cliffhanger', lines=['co3'], pre=0.3, post=1.0, fade=True, **AUTUMN(fall=False), music='sad', cam=CT(1.7, 2.1), actors=[Ti(look=ease_look((-0.7, 0.1), (0, 0.8), 5, 6.5), eye=0.95, **SAD)])
+intro_slot(EP, **AUTUMN())
+EP.shot('title', dur=4.4, cam=move((540, 900, 1.04), (540, 1060, 1.04)), music='intro', sfx=[(0.6, 'wind5'), (2.4, 'rustle')], **AUTUMN(), rays=0.35)
 
+# ---- the biggest question
+EP.shot('quiet', lines=['n1', 'w0'], pre=0.4, gap=0.6, post=0.6, **AUTUMN(), rays=0.3, music='calm', cam=move((520, 1700, 1.5), (510, 1750, 1.85), 0, 8),
+        actors=[Wh(look=(0.7, 0.1), eye=0.8, brows=-0.6, smile=0.2, tilt=ease(0, 0.08, 6, 7.5)), Ti(look=(0.1, 0.9), eye=0.8, **SAD)])
+EP.shot('ask', lines=['t1'], pre=0.9, post=1.2, **AUTUMN(fall=False), music='none', cam=CT(1.8, 2.2), actors=[Ti(look=ease_look((0, 0.8), (-0.7, 0), 0.6, 1.6), eye=1, head_dx=shaky(0.6), **SAD)])
+EP.shot('one_day', lines=['w1'], pre=0.6, post=0.8, **AUTUMN(fall=False), music='sad', cam=CW(1.75, 2.1), actors=[Wh(look=(0.7, 0.1), eye=0.75, brows=-0.8, smile=ease(0, 0.5, 4, 6))])
+EP.shot('dont_want', lines=['t2'], pre=0.2, post=0.7, **AUTUMN(fall=False, front=[tear('tiger', T_AT, a=ease(0, 1, 0.3, 1.0))]), cam=CT(1.9, 2.1), actors=[Ti(look=(-0.7, 0), eye=0.95, head_dx=shaky(1.2), **SAD)])
+NUZ = lambda t0: (lambda tl, d: smooth((tl - t0) / 1.2))
+EP.shot('either', lines=['w2', 'n2'], pre=0.4, gap=0.9, post=1.4, **AUTUMN(fall=False), music='home', cam=TWO(1.8, 2.1),
+        actors=[Actor('whisker', 'sit', at=(440, 1890), tail_side=-1, look=(0.7, 0.2), eye=lambda tl, d: 0.75 * (1 - smooth((tl - 5.6) / 0.8)), brows=-0.8, smile=0.2, head_dx=lambda tl, d: 30 * NUZ(5)(tl, d), tilt=lambda tl, d: 0.2 * NUZ(5)(tl, d)),
+                Actor('tiger', 'sit', at=(600, 1895), look=(-0.7, 0.2), eye=lambda tl, d: 0.9 * (1 - smooth((tl - 5.8) / 0.8)), **SAD)])
 
-def tn(**k):
-    return Actor('tiger', 'sit', at=TN, scale=CS, **k)
-
-
-def wn(**k):
-    return Actor('whisker', 'sit', at=WN, scale=CS, **k)
-
-
-T_HEAD = (TN[0], TN[1] - 205 * 0.68 * CS)
-W_HEAD = (WN[0], WN[1] - 205 * CS)
-T_CLOSE = (T_HEAD[0], T_HEAD[1] + 20, 3.3)
-W_CLOSE = (W_HEAD[0], W_HEAD[1] + 30, 2.7)
-
-# 1 title: the alley on an autumn evening, leaves drifting through
-EP.shot('title', dur=6.4, cam=move((540, 900, 1.04), (540, 1080, 1.04)), music='intro', sfx=[(0.6, 'wind5'), (3.0, 'rustle')],
-        **AUTUMN(), rays=0.35,
-        actors=[Actor('whisker', 'curl', at=W_CARD),
-                Actor('tiger', 'sit', at=T_BY, look=(-0.8, 0.3), tail=0.4)])
-
-# 2 Tiger notices
-EP.shot('notice', lines=['n1'], cam=move((560, 1640, 1.5), (640, 1640, 2.0)), music='calm', **AUTUMN(), rays=0.3,
-        actors=[Actor('whisker', 'curl', at=W_CARD),
-                Actor('tiger', 'sit', at=T_BY, look=(-0.9, 0.35), brows=-0.3, tilt=ease(0, -0.08), tail=0.4)])
-
-# 3 he slept longer in the mornings
-EP.shot('sleep', lines=['n2a'], cam=move((400, 1700, 2.1), (360, 1690, 2.4)), tod='morning', **AUTUMN(fall=False), rays=0.5,
-        post=0.5, fade=True,
-        actors=[Actor('whisker', 'curl', at=W_CARD),
-                Actor('tiger', 'sit', at=(640, 1800), look=(-0.9, 0.2), tail=0.4)])
-
-# 4 white in the fur
-EP.shot('white', lines=['n2b'], cam=move(frame_on(W_EVE, 'whisker', 'sit', 2.6), frame_on(W_EVE, 'whisker', 'sit', 3.5)),
-        tod='morning', **AUTUMN(fall=False), rays=0.4,
-        actors=[Actor('whisker', 'sit', at=W_EVE, look=(0.3, 0.1), eye=0.62, smile=0.3)])
-
-# 6 one evening
-EP.shot('evening', lines=['n3'], cam=move((580, 1560, 1.35), (580, 1620, 1.6)), music='sad', fade=True, **AUTUMN(), rays=0.3,
-        actors=[Actor('whisker', 'sit', at=W_EVE, look=(0.2, 0.3), eye=0.6),
-                Actor('tiger', 'sit', at=T_EVE, look=(-0.8, 0.5), brows=-0.5, head_dy=6, tail=0.2)])
-
-# 7 the question
-EP.shot('ask', lines=['t1'], pre=0.6, post=0.9, cam=move(frame_on(T_EVE, 'tiger', 'sit', 3.0), frame_on(T_EVE, 'tiger', 'sit', 3.4)),
-        **AUTUMN(fall=False),
-        actors=[Actor('tiger', 'sit', at=T_EVE, look=lambda tl, d: (-0.8 * smooth((tl - 0.2) / 0.8), 0.2), brows=-0.8, eye=0.95, head_dy=5, mood='alert')])
-
-# 8 yes
-EP.shot('yes', lines=['w1'], pre=0.5, post=0.6, cam=move(frame_on(W_EVE, 'whisker', 'sit', 2.7), frame_on(W_EVE, 'whisker', 'sit', 3.0)),
-        **AUTUMN(fall=False),
-        actors=[Actor('whisker', 'sit', at=W_EVE, look=(0.75, 0.1), eye=0.7, smile=0.4)])
-
-# 9 the worst thing
-EP.shot('worst', lines=['t2'], cam=fixed(*frame_on(T_EVE, 'tiger', 'sit', 2.8), shake=0.15), **AUTUMN(fall=False),
-        actors=[Actor('tiger', 'sit', at=T_EVE, look=(-0.8, -0.1), brows=-1.0, eye=1.0, mood='alert',
-                      head_dy=lambda tl, d: 4 * math.sin(tl * 9) * (1 - smooth(tl / 3)))])
-
-# 10 to the neem tree
-EP.shot('walk', lines=['n4'], cam=move((540, 1450, 1.15), (620, 1450, 1.25)), music='calm', sfx=[(1.0, 'wind6'), (2.0, 'footsteps')],
-        **AUTUMN(), rays=0.3,
-        actors=[Actor('whisker', 'walk', at=(380, 1790), to=(1010, 1660), move=(0.4, 7.2), then='walk', tail_up=0.5, eye=0.7),
-                Actor('tiger', 'walk', at=(140, 1810), to=(800, 1700), move=(1.3, 7.6), then='walk', tail_up=0.75, head_down=0.15)])
-
-# 11 the tree
-EP.shot('tree', dur=3.2, set='neem', cam=move((540, 700, 1.0), (540, 1010, 1.0), 0.2, 2.9), tint=GOLD, fade=True,
-        sfx=[(0.3, 'wind6'), (1.2, 'rustle'), (3.2, 'rustle')],
-        actors=[tn(look=UP, eye=1.0, head_dy=-6), wn(look=(-0.6, -0.7), eye=0.7)])
-
-# 12 watch one
-EP.shot('watch', lines=['w2'], set='neem', cam=move(TREE_TWO, (700, 1470, 2.1)), tint=GOLD,
-        actors=[tn(look=lambda tl, d: (lerp(0.8, -0.3, smooth((tl - 1.2))), lerp(-0.2, -0.8, smooth((tl - 1.2)))), brows=-0.4), wn(look=(-0.5, -0.8), eye=0.7, smile=0.3)])
+# ---- the neem tree
+EP.shot('walk', lines=['w3'], pre=0.4, post=2.4, fade=True, **AUTUMN(), rays=0.3, music='calm', sfx=[(1.0, 'wind6'), (1.4, 'footsteps')], cam=move((540, 1450, 1.15), (600, 1450, 1.25)),
+        actors=[Actor('whisker', 'walk', at=(420, 1790), to=(900, 1660), move=(0.4, 6.4), then='walk', tail_up=0.5, eye=0.7),
+                Actor('tiger', 'walk', at=(200, 1810), to=(690, 1700), move=(0.6, 6.4), then='walk', tail_up=0.5, head_down=0.15)])
+EP.shot('mother', lines=['w4'], pre=0.8, post=0.7, set='neem', tint=GOLD, fall=0.8, fade=True, music='morning', cam=move((540, 860, 1.0), (560, 1040, 1.05), 0.2, 4), sfx=[(0.3, 'wind6'), (1.2, 'rustle')],
+        actors=[tn(look=UP, eye=1.0), wn(look=UP, eye=0.75, smile=0.7)])
+EP.shot('she_died', lines=['t3', 'w5'], pre=0.4, gap=0.8, post=1.1, **NEEM, music='sad', cam=N_TWO(1.75, 2.0), actors=[tn(look=(0.7, -0.1), eye=1, brows=-0.7, smile=0), wn(look=ease_look((-0.7, 0.1), (0.1, 0.7), 5, 6.5), eye=0.75, **SAD)])
 
 
-# 13 the leaf
 def _k(tl, d):
-    return min(max((tl - 0.5) / (d - 2.3), 0), 1)
+    return min(max((tl - 0.5) / (d - 1.9), 0), 1)
 
 
 def _leafcam(tl, d):
     k = _k(tl, d)
     x, y, _, _ = hero_xy(k)
-    z = lerp(2.5, 1.85, smooth((k - 0.55) / 0.45))
-    return (lerp(x, 600, 0.45), min(y + 40, 1500), z)
+    e = smooth((k - 0.4) / 0.5)
+    return (lerp(lerp(x, 640, 0.6), 665, e), lerp(min(y + 120, 1480), 1545, e), lerp(2.1, 1.75, e))
 
 
-EP.shot('leaf', lines=['n5'], set='neem', cam=FnCam(_leafcam), tint=GOLD, music='wise', fall=0.6, pre=0.5, post=1.1,
-        sfx=[(0.2, 'wind5'), (1.0, 'chime')],
-        props_front=[P('heroleaf', 0, 0, 1, k=_k)],
-        actors=[tn(look=lambda tl, d: (0.25, lerp(-0.9, 0.75, _k(tl, d))), eye=1.0, head_dy=lambda tl, d: lerp(-6, 6, _k(tl, d))),
-                wn(look=(-0.7, 0.2), eye=0.65)])
+LEAF = FnCam(_leafcam)
+LEAF.by_hand = True                      # it follows the leaf, then settles on the two of them
+EP.shot('leaf', lines=['n3'], pre=0.5, post=1.4, **NEEM, music='wise', cam=LEAF, sfx=[(0.2, 'wind5'), (1.0, 'chime')], props_front=[P('heroleaf', 0, 0, 1, k=_k)],
+        actors=[tn(look=lambda tl, d: (0.1, lerp(-0.9, 0.75, _k(tl, d))), eye=1.0), wn(look=(-0.7, 0.2), eye=0.7)])
+EP.shot('where', lines=['t4'], pre=0.3, post=0.5, **NEEM, cam=NT(1.8, 2.0), actors=[tn(look=(0.7, -0.1), eye=1, brows=-0.5, tilt=ease(0, 0.12, 0.4, 1.4))])
+FS, FR = 0.40, 0.72                               # the rain, then the roots, then spring
+EP.shot('soil', lines=['w6'], pre=0.5, post=0.9, set='soil', tint=(1.0, 0.98, 0.95), fade=True, music='reveal', cam=move((640, 800, 1.5), (540, 760, 1.0), 2.0, 9),
+        wet=lambda tl, d: smooth(tl / d / FS), crumble=lambda tl, d: smooth((tl / d - 0.25) / 0.25), drink=lambda tl, d: smooth((tl / d - 0.45) / 0.45))
+EP.shot('spring', lines=['t5'], pre=1.8, post=1.6, set='neem', tint=(1.0, 1.02, 0.98), fade=True, spring=1.0, bare=0.0, wind=0.6, pile=0.2, fall=0, cam=move((690, 760, 2.0), (640, 760, 1.3)),
+        grow=lambda tl, d: 0.12 + 0.88 * smooth(tl / 2.6), sfx=[(0.5, 'chime')])
 
-# 14 is that the worst thing?
-EP.shot('isit', lines=['w3'], set='neem', cam=move(W_CLOSE, (W_CLOSE[0] - 20, W_CLOSE[1], 2.9)), tint=GOLD, fall=0.6,
-        props_front=[P('heroleaf', 0, 0, 1, k=1.0)],
-        actors=[tn(look=(0.2, 0.7)), wn(look=(-0.85, 0.2), eye=0.7, smile=0.5)])
+# ---- she's there every night
+EP.shot('wash_ears', lines=['w7'], pre=0.4, post=0.6, **NEEM, fade=True, music='home', cam=NW(1.7, 2.0), actors=[wn(look=ease_look((-0.6, 0.1), (0.1, -0.6), 0.8, 2.2), eye=0.75, brows=-0.4, smile=1.0)])
+EP.shot('to_me', lines=['t6'], pre=0.4, post=0.9, **NEEM, cam=NT(1.8, 2.15), actors=[tn(look=(0.7, -0.1), eye=1, brows=ease(-0.2, -0.8, 1, 2), smile=ease(0, 0.6, 2, 3.4), mood='alert')])
+EP.shot('every_night', lines=['w8'], pre=0.4, post=1.6, **NEEM, cam=N_TWO(1.8, 2.1),
+        actors=[tn(look=(0.7, -0.2), eye=lambda tl, d: 1 - 0.95 * smooth((tl - d + 2.4) / 0.6), brows=-0.5, smile=ease(0.3, 1, 2, 5)),
+                wn(look=(-0.7, 0.3), eye=lambda tl, d: 0.75 * (1 - smooth((tl - d + 2.4) / 0.6)), brows=-0.4, smile=1, head_dx=lambda tl, d: -30 * smooth((tl - d + 2.8) / 1.1), tilt=lambda tl, d: -0.2 * smooth((tl - d + 2.8) / 1.1))])
 
-# 15 dancing / where do they go
-EP.shot('dancing', lines=['t3', 't3b'], gap=0.9, set='neem', cam=move(T_CLOSE, (T_CLOSE[0] + 60, T_CLOSE[1] + 20, 2.4)), tint=GOLD, fall=0.6,
-        props_front=[P('heroleaf', 0, 0, 1, k=1.0)],
-        actors=[tn(look=lambda tl, d: (0.2, 0.7) if tl < 4.2 else (0.85, -0.2), brows=-0.15, eye=1.0, tilt=ease(0, 0.1, 4.0, 5.0)),
-                wn(look=(-0.8, 0.2), eye=0.7, smile=0.4)])
-
-# 16 into the ground
-EP.shot('soil', lines=['w4a'], set='soil', cam=move((640, 800, 1.5), (660, 880, 1.32)), tint=(1.0, 0.98, 0.95), music='reveal', fade=True,
-        post=0.6,
-        wet=lambda tl, d: smooth((tl - 0.8) / (d * 0.45)),
-        crumble=lambda tl, d: smooth((tl - d * 0.5) / (d * 0.5)))
-
-# 17 the roots drink
-EP.shot('drink', lines=['w4b'], set='soil', cam=move((660, 880, 1.32), (540, 760, 1.0)), tint=(1.0, 0.98, 0.95), pre=0.3, post=1.6,
-        sfx=[(1.6, 'chime')], wet=1.0, crumble=1.0, drink=lambda tl, d: smooth((tl - 0.2) / (d - 0.6)))
-
-# 18 spring
-EP.shot('spring', lines=['w4c'], set='neem', cam=move((690, 760, 2.0), (640, 700, 1.45)), tint=(1.0, 1.02, 0.98), fade=True,
-        spring=1.0, bare=0.0, wind=0.6, pile=0.2, fall=0, grow=lambda tl, d: 0.12 + 0.88 * smooth(tl / (d * 0.75)),
-        sfx=[(0.6, 'chime')], post=0.7)
-
-# 19 they don't end?
-EP.shot('noend', lines=['t4'], set='neem', cam=move((T_CLOSE[0], T_CLOSE[1], 2.9), T_CLOSE), tint=GOLD, fall=0.6, music='wise', fade=True,
-        actors=[tn(look=(0.85, -0.25), eye=1.0, brows=-0.2, tilt=0.08), wn(look=(-0.8, 0.2), eye=0.7, smile=0.4)])
-
-# 20 everything returns to its root
-EP.shot('root', lines=['w5a'], set='neem', cam=move((540, 1120, 1.12), (540, 960, 1.0)), tint=GOLD, pre=0.4, post=0.6,
-        sfx=[(0.2, 'wind5'), (1.4, 'rustle')],
-        actors=[tn(look=UP, eye=1.0), wn(look=(-0.5, -0.7), eye=0.7, smile=0.4)])
-
-
-# 21 rain, river, sea, cloud
-def _rivcam(tl, d):
-    keys = [(0, (470, 520, 1.5)), (0.3, (540, 800, 1.45)), (0.62, (560, 1360, 1.35)), (1.0, (640, 600, 1.2))]
-    u = tl / d
-    for (u0, a), (u1, b) in zip(keys, keys[1:]):
-        if u <= u1:
-            k = smooth((u - u0) / (u1 - u0))
-            return tuple(lerp(a[i], b[i], k) for i in range(3))
-    return keys[-1][1]
-
-
-EP.shot('river', lines=['w5b'], set='river', cam=FnCam(_rivcam), tint=(1.02, 0.98, 0.95), fade=True, post=0.9,
-        rise=lambda tl, d: smooth((tl - d * 0.45) / (d * 0.3)))
-
-# 22 nothing is ever lost
-EP.shot('lost', lines=['w5c'], set='neem', cam=move(W_CLOSE, (W_CLOSE[0] - 60, W_CLOSE[1] + 10, 2.3)), tint=GOLD, fall=0.7, fade=True,
-        actors=[tn(look=(0.85, -0.25), eye=1.0), wn(look=lambda tl, d: (lerp(-0.2, -0.85, smooth((tl - 1.5) / 1.5)), 0.1), eye=0.72, smile=0.5)])
-
-# 23 will I be sad?
-EP.shot('sad', lines=['t5'], set='neem', cam=move((T_CLOSE[0], T_CLOSE[1], 3.0), (T_CLOSE[0], T_CLOSE[1], 3.5)), tint=GOLD, fall=0.5,
-        music='sad', pre=0.8, post=0.8,
-        actors=[tn(look=lambda tl, d: (lerp(0.1, 0.85, smooth((tl - 0.8) / 1.2)), 0.2), eye=0.9, brows=-0.7, head_dy=7), wn(look=(-0.8, 0.2), eye=0.7)])
-
-# 24 love's other face, and the nuzzle
-TS, WS = (585, 1705), (745, 1712)
-EP.shot('love', lines=['w6'], set='neem', cam=move((660, 1500, 2.3), (650, 1505, 2.6)), tint=GOLD, fall=0.6, pre=0.4, post=2.4,
-        actors=[Actor('tiger', 'sit', at=TS, scale=CS, look=(0.85, -0.2), brows=-0.5,
-                      eye=lambda tl, d: 0.9 * (1 - smooth((tl - (d - 3.2)) / 0.6)), smile=ease(0, 0.8, 6, 8), head_dy=6),
-                Actor('whisker', 'sit', at=WS, scale=CS, look=(-0.85, 0.3),
-                      eye=lambda tl, d: 0.72 * (1 - smooth((tl - (d - 3.4)) / 0.6)), smile=0.6,
-                      head_dx=lambda tl, d: -46 * smooth((tl - (d - 3.6)) / 1.1),
-                      head_dy=lambda tl, d: 16 * smooth((tl - (d - 3.6)) / 1.1),
-                      tilt=lambda tl, d: -0.3 * smooth((tl - (d - 3.6)) / 1.1))])
-
-# 25 you will find me
-EP.shot('find', lines=['w7a'], set='neem', cam=move((660, 1505, 2.2), (660, 1490, 2.0)), tint=GOLD, fall=0.6, music='wise',
-        actors=[Actor('tiger', 'sit', at=TS, scale=CS, look=(0.85, -0.3), eye=1.0, brows=-0.2),
-                Actor('whisker', 'sit', at=WS, scale=CS, look=(-0.85, 0.3), eye=0.72, smile=0.6)])
-
-# 26 memory: with Mithu in the thunder
-MT, MM = (520, 1760), (665, 1772)
-EP.shot('mithu', lines=['w7b'], cam=move((590, 1600, 1.9), (590, 1620, 2.2)), tod='night', rain=True, tint=(0.74, 0.76, 0.95), fade=True,
-        sfx=[(0.5, 'rumble')], puddle_on=False,
-        actors=[Actor('tiger', 'sit', at=MT, look=(0.7, 0.3), eye=0.75, smile=0.5),
-                Actor('mithu', 'sit', at=MM, look=(-0.6, -0.3), eye=lambda tl, d: 1.0 - 0.6 * smooth((tl - 1.5) / 1.5), brows=-0.5,
-                      head_dx=ease(0, -22, 1.0, 2.5), tilt=ease(0, -0.15, 1.0, 2.5))])
-
-# 27 memory: waiting for the mud to settle
-EP.shot('mud', lines=['w7c'], set='puddle_top', tod='dusk', faces=('tiger',), mud=lambda tl, d: 1.0 - 0.95 * smooth(tl / (d * 0.85)),
-        tint=MEM, fade=True, post=0.6)
-
-# 28 the roots of you
-EP.shot('roots', lines=['w7d'], set='neem', cam=move((660, 1490, 2.0), (640, 1380, 1.45)), tint=GOLD, fall=0.8, fade=True, post=0.8,
-        sfx=[(0.5, 'wind5')],
-        actors=[Actor('tiger', 'sit', at=TS, scale=CS, look=(0.85, -0.3), eye=ease(1.0, 0.25, 2.5, 4.0), smile=0.7,
-                      head_dx=ease(0, 16, 2.5, 4.0), tilt=ease(0, 0.14, 2.5, 4.0)),
-                Actor('whisker', 'sit', at=WS, scale=CS, look=(-0.85, 0.3), eye=0.6, smile=0.7)])
-
-# 29 a leaf lands on Whisker's head
-HEAD_TOP = (WS[0] - 14, WS[1] - (205 + 60) * CS)
-
-
-def _ly(tl, d):
-    return lerp(HEAD_TOP[1] - 520, HEAD_TOP[1], min(tl / 3.6, 1))
-
-
-def _lx(tl, d):
-    k = min(tl / 3.6, 1)
-    return HEAD_TOP[0] + 70 * math.sin(k * math.tau * 1.5) * (1 - k)
-
-
-def _la(tl, d):
-    k = min(tl / 3.6, 1)
-    return 0.15 + math.cos(k * math.tau * 1.5) * 0.9 * (1 - k)
-
-
-def _lsq(tl, d):
-    k = min(tl / 3.6, 1)
-    return lerp(0.5 + 0.45 * math.cos(tl * 4), 0.6, smooth((k - 0.8) / 0.2))
-
-
+# ---- the leaf on his head
+HEAD_TOP = (WS[0] - 14, WS[1] - 262)
+LK = lambda tl, d: min(max((tl - 0.45 * d) / (0.35 * d), 0), 1)
+EP.shot('lands', lines=['n4'], pre=0.4, post=0.8, **NEEM, music='playful', cam=N_TWO(1.7, 1.9),
+        props_front=[P('leaf', lambda tl, d: HEAD_TOP[0] + 70 * math.sin(LK(tl, d) * math.tau * 1.5) * (1 - LK(tl, d)), lambda tl, d: lerp(HEAD_TOP[1] - 620, HEAD_TOP[1], LK(tl, d)), 1.5,
+                       ang=lambda tl, d: 0.15 + math.cos(LK(tl, d) * math.tau * 1.5) * 0.9 * (1 - LK(tl, d)), squash=lambda tl, d: lerp(0.5 + 0.45 * math.cos(tl * 4), 0.6, smooth((LK(tl, d) - 0.8) / 0.2)), col='#f4cc48')],
+        actors=[tn(look=lambda tl, d: (0.1, 0.6) if LK(tl, d) < 0.2 else (0.7, lerp(-0.9, -0.4, LK(tl, d))), eye=1.0, brows=-0.3, smile=ease(0, 0.6, 5, 7)), wn(look=lambda tl, d: (-0.6, 0.1) if LK(tl, d) < 0.95 else (0, -0.9), eye=0.75, smile=0.6)])
 HEADLEAF = P('leaf', HEAD_TOP[0], HEAD_TOP[1], 1.5, ang=0.15, squash=0.6, col='#f4cc48')
-EP.shot('lands', lines=['n7'], set='neem', cam=move((WS[0] - 30, WS[1] - 300, 2.0), (WS[0] - 20, WS[1] - 210, 2.6)), tint=GOLD, fall=0.5,
-        music='playful', sfx=[(3.6, 'tap')][:0],
-        props_front=[P('leaf', _lx, _ly, 1.5, ang=_la, squash=_lsq, col='#f4cc48')],
-        actors=[Actor('tiger', 'sit', at=TS, scale=CS, look=(0.8, -0.7), eye=1.0, brows=-0.2),
-                Actor('whisker', 'sit', at=WS, scale=CS, look=lambda tl, d: (0.0, -0.9 * smooth((tl - 3.4) / 0.6) * (1 - smooth((tl - 5.2) / 0.8))),
-                      eye=0.72, smile=0.5)])
+EP.shot('dinner', lines=['w9', 't7'], pre=0.3, gap=0.4, post=1.3, **NEEM, cam=N_TWO(1.8, 2.0), props_front=[HEADLEAF],
+        actors=[tn(look=(0.7, -0.5), eye=lambda tl, d: 0.9 if tl < 4.5 else 0.6, smile=ease(0.5, 1.4, 3.5, 5), head_dy=lambda tl, d: -5 * abs(math.sin(tl * 9)) if tl > d - 1.6 else 0), wn(look=(-0.7, 0.2), eye=0.8, smile=1.2)])
 
-# 30 but not today
-EP.shot('dinner', lines=['w8'], set='neem', cam=move((WS[0] - 20, WS[1] - 210, 2.6), (WS[0] - 20, WS[1] - 215, 2.8)), tint=GOLD, fall=0.5,
-        props_front=[HEADLEAF], post=0.6,
-        actors=[Actor('tiger', 'sit', at=TS, scale=CS, look=(0.8, -0.6), eye=1.0, brows=-0.2),
-                Actor('whisker', 'sit', at=WS, scale=CS, look=lambda tl, d: (lerp(-0.85, 0.0, smooth((tl - 2.5) / 0.7)), 0.1), eye=0.75, smile=1.0,
-                      eye_open_r=lambda tl, d: 0.75 if tl < d - 1.3 else 0.1)])
+# ---- do you miss somebody?
+EP.shot('tiger_asks', lines=['t8'], pre=0.6, post=2.2, fade=True, **AUTUMN(fall=False), rays=0.3, music='calm', cam=CT(1.7, 2.1), actors=[Ti(look=EYES, eye=1, brows=-0.7, smile=0.3, tilt=ease(0, 0.1, 2, 3.4))])
+EP.shot('all_right', lines=['w10'], pre=0.3, post=0.9, **AUTUMN(fall=False), rays=0.3, cam=CW(1.7, 2.0), actors=[Wh(look=EYES, eye=0.8, brows=-0.7, smile=0.6, tilt=0.06)])
+EP.shot('my_ears', lines=['t9', 'w11'], pre=0.6, gap=0.7, post=4.2, fade=True, tod='night', **AUTUMN(fall=False), music='home', cam=move((520, 1750, 1.9), (530, 1690, 1.5), 4, 9),
+        actors=[Actor('whisker', 'sit', at=(440, 1890), tail_side=-1, look=(0.7, 0.3), eye=ease(0.75, 0.05, 5.5, 6.5), brows=-0.4, smile=1.1, head_dx=ease(0, 32, 5.0, 6.4), tilt=ease(0, 0.2, 5.0, 6.4)),
+                Actor('tiger', 'sit', at=(600, 1895), look=(-0.7, 0), eye=ease(0.8, 0.0, 5, 6.4), brows=-0.4, smile=1.1)])
+story_end(EP, 'w11')
+EP.shot('end', lines=['w12'], pre=0.9, post=3.5, set='neem', tint=GOLD, fall=1.0, music='wise', cam=move((540, 900, 1.0), (540, 840, 1.06)), sfx=[(0.5, 'wind6'), (2.0, 'chime')],
+        actors=[tn(look=UP, eye=1.0, smile=0.6), wn(look=UP, eye=0.7, smile=0.6)])
 
-# 31 Tiger laughs
-EP.shot('laugh', dur=2.5, set='neem', cam=move((TS[0] + 40, TS[1] - 150, 2.7), (TS[0] + 50, TS[1] - 150, 2.5)), tint=GOLD, fall=0.6,
-        props_front=[HEADLEAF],
-        actors=[Actor('tiger', 'sit', at=TS, scale=CS, look=(0.8, -0.4), eye=lambda tl, d: 0.25 if 0.4 < tl < 2.0 else 0.9, smile=1.0, brows=0.0,
-                      mouth=lambda tl, d: 0.75 * abs(math.sin(tl * 9)) * smooth((tl - 0.4) / 0.2) * (1 - smooth((tl - 1.9) / 0.4)),
-                      head_dy=lambda tl, d: -5 * abs(math.sin(tl * 9)) * (1 if 0.4 < tl < 2.0 else 0)),
-                Actor('whisker', 'sit', at=WS, scale=CS, look=(-0.85, 0.3), eye=0.6, smile=1.0)])
-
-# 32 home, slowly, through the falling leaves
-WALK_LEAF = P('leaf', lambda tl, d: lerp(1150, 520, min(max((tl - 0.3) / (d - 0.6), 0), 1)) - 118 * 0.84,
-              lambda tl, d: lerp(1690, 1780, min(max((tl - 0.3) / (d - 0.6), 0), 1)) - 232 * 0.8, 0.8, ang=3.0, squash=-0.5)
-EP.shot('home', lines=['n8'], cam=move((560, 1420, 1.12), (540, 1250, 1.0)), music='finale', fade=True, pre=0.3, post=0.9,
-        sfx=[(0.5, 'wind6'), (5.0, 'rustle'), (8.0, 'wind5')],
-        **AUTUMN(front=[P('leaffall', 0, 0, 1, n=30, seed=9, ytop=250, yg0=1350, yg1=1900, wind=0.8)]), rays=0.4,
-        actors=[Actor('tiger', 'walk', at=(960, 1760), to=(330, 1850), move=(0.3, 10.5), then='walk', tail_up=0.9, face=-1),
-                Actor('whisker', 'walk', at=(1150, 1690), to=(520, 1780), move=(0.3, 10.5), then='walk', tail_up=0.7, eye=0.7, face=-1)])
-
-# 33 the lesson, under the tree
-EP.shot('end', dur=13.0, set='neem', cam=move((540, 900, 1.0), (540, 840, 1.06)), tint=GOLD, fall=1.0,
-        sfx=[(0.5, 'wind6'), (6.0, 'wind6'), (2.0, 'chime')],
-        actors=[tn(look=UP, eye=1.0, smile=0.6), wn(look=(-0.5, -0.7), eye=0.7, smile=0.6)])
+# the 2:59 download copy: the question, the leaf and the ears stay
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('tiger_asks', 'all_right', 'lands', 'dinner', 'white', 'she_died'), hold={'my_ears': 2.4, 'end': 1.8})

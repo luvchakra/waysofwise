@@ -1,0 +1,190 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[playful] This is पंडित-जी. And पंडित-जी knows EVERYTHING.",
+    "file": "eleven/mp3/narrator_371eefc2ef995ddb.mp3"
+   },
+   {
+    "id": "co2",
+    "text": "[whispers] But one very small cat is about to ask him one very small question. [playful] And पंडित-जी won't know what to say.",
+    "file": "eleven/mp3/narrator_fbde23f99531fd75.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[warmly] A new bookshop had opened in the lane. And by the door hung a cage. And in the cage sat पंडित-जी.",
+    "file": "eleven/mp3/narrator_f598151bbe9cab50.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[softly] And पंडित-जी didn't say anything. He looked at his little cage. [sad] He'd never, ever been outside it.",
+    "file": "eleven/mp3/narrator_eeefb18bf6b3d916.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[softly] So the next day, Tiger went back.",
+    "file": "eleven/mp3/narrator_801dfcc0e757e978.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[warmly] They were the bravest words he'd ever said. So Tiger told him everything. The silver, and the lights, and the mud, and the fish.",
+    "file": "eleven/mp3/narrator_a3bf5b0052d35a06.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[whispers] And somebody else was listening too. It was the man from the bookshop. [joyful] And that evening, he opened the little door.",
+    "file": "eleven/mp3/narrator_fc50eb243e9c4079.mp3"
+   }
+  ],
+  "prompt": "[playful] This is पंडित-जी. And पंडित-जी knows EVERYTHING.\n\n[whispers] But one very small cat is about to ask him one very small question. [playful] And पंडित-जी won't know what to say.\n\n[warmly] A new bookshop had opened in the lane. And by the door hung a cage. And in the cage sat पंडित-जी.\n\n[softly] And पंडित-जी didn't say anything. He looked at his little cage. [sad] He'd never, ever been outside it.\n\n[softly] So the next day, Tiger went back.\n\n[warmly] They were the bravest words he'd ever said. So Tiger told him everything. The silver, and the lights, and the mud, and the fish.\n\n[whispers] And somebody else was listening too. It was the man from the bookshop. [joyful] And that evening, he opened the little door."
+ },
+ {
+  "role": "pandit",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "lines": [
+   {
+    "id": "p1",
+    "text": "[proud] The moon's made of rock! The capital of Japan is Tokyo!",
+    "file": "eleven/mp3/pandit_9eff7f2ed1c12854.mp3"
+   },
+   {
+    "id": "p2",
+    "text": "[proud] I listen! I've heard every book in this shop! Ask me anything!",
+    "file": "eleven/mp3/pandit_f39eee57f5bad929.mp3"
+   },
+   {
+    "id": "p3",
+    "text": "[proud] The river is three hundred metres wide! And the river is BLUE!",
+    "file": "eleven/mp3/pandit_2822885e0db83035.mp3"
+   },
+   {
+    "id": "p4",
+    "text": "[nervous] The book says blue.",
+    "file": "eleven/mp3/pandit_d7a15cdcc5a3a588.mp3"
+   },
+   {
+    "id": "p5",
+    "text": "[quietly] I've only heard about it.",
+    "file": "eleven/mp3/pandit_3352e3d63a09ce43.mp3"
+   },
+   {
+    "id": "p6",
+    "text": "[softly] Yes, please. I... I don't know what it's like.",
+    "file": "eleven/mp3/pandit_4e55607e5ccf484a.mp3"
+   },
+   {
+    "id": "p7",
+    "text": "[amazed] Oh! It ISN'T blue!",
+    "file": "eleven/mp3/pandit_c03fd8cfc24ae374.mp3"
+   }
+  ],
+  "prompt": "[proud] The moon's made of rock! The capital of Japan is Tokyo!\n\n[proud] I listen! I've heard every book in this shop! Ask me anything!\n\n[proud] The river is three hundred metres wide! And the river is BLUE!\n\n[nervous] The book says blue.\n\n[quietly] I've only heard about it.\n\n[softly] Yes, please. I... I don't know what it's like.\n\n[amazed] Oh! It ISN'T blue!"
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "t1",
+    "text": "[amazed] How do you know so MUCH?",
+    "file": "eleven/mp3/tiger_0b42775638ce831d.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[excited] Whisker! पंडित-जी knows everything! [thoughtful] He knows way more than you.",
+    "file": "eleven/mp3/tiger_60700536779438fe.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[happily] पंडित-जी, what's the river like?",
+    "file": "eleven/mp3/tiger_5f39399bb6f8f437.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[confused] It's not blue. [softly] In the evening, it goes all silver. And there's a bridge, with lights on. And it smells of mud, and fish.",
+    "file": "eleven/mp3/tiger_e11c64e5fd1ecdcd.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[curious] Haven't you ever seen it?",
+    "file": "eleven/mp3/tiger_9dabcfed94a7aa68.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[sad] I made him sad, Whisker. I didn't mean to.",
+    "file": "eleven/mp3/tiger_8faa1cc91799dff9.mp3"
+   },
+   {
+    "id": "t7",
+    "text": "[gasps] What happened?",
+    "file": "eleven/mp3/tiger_d8d843f9661e9c3f.mp3"
+   },
+   {
+    "id": "t8",
+    "text": "[gently] पंडित-जी? I came to tell you about the river. [softly] If you'd like.",
+    "file": "eleven/mp3/tiger_0bad9235c35d5095.mp3"
+   },
+   {
+    "id": "t9",
+    "text": "[giggles] I told you!",
+    "file": "eleven/mp3/tiger_a24baed54000cf7b.mp3"
+   },
+   {
+    "id": "t10",
+    "text": "[curious] Is there something you don't know how to do yet? [whispers] I can't whistle.",
+    "file": "eleven/mp3/tiger_4731e5b27e8d9cd7.mp3"
+   },
+   {
+    "id": "t11",
+    "text": "[curious] Whisker? How many stars are there?",
+    "file": "eleven/mp3/tiger_49784d466fa9ae44.mp3"
+   },
+   {
+    "id": "t12",
+    "text": "[happily] Me neither! Let's count. [sleepy] One... two... three...",
+    "file": "eleven/mp3/tiger_7bcf1f055984b3d6.mp3"
+   }
+  ],
+  "prompt": "[amazed] How do you know so MUCH?\n\n[excited] Whisker! पंडित-जी knows everything! [thoughtful] He knows way more than you.\n\n[happily] पंडित-जी, what's the river like?\n\n[confused] It's not blue. [softly] In the evening, it goes all silver. And there's a bridge, with lights on. And it smells of mud, and fish.\n\n[curious] Haven't you ever seen it?\n\n[sad] I made him sad, Whisker. I didn't mean to.\n\n[gasps] What happened?\n\n[gently] पंडित-जी? I came to tell you about the river. [softly] If you'd like.\n\n[giggles] I told you!\n\n[curious] Is there something you don't know how to do yet? [whispers] I can't whistle.\n\n[curious] Whisker? How many stars are there?\n\n[happily] Me neither! Let's count. [sleepy] One... two... three..."
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[amused] Oh, he does. [warmly] Ask him about something you love.",
+    "file": "eleven/mp3/whisker_07fc1ea61cfede4a.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[softly] I know you didn't. [thoughtful] When I was small, I told everybody I could swim. [amused] I'd never even been in a puddle.",
+    "file": "eleven/mp3/whisker_70e19cd2b5901aaf.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[chuckles] Somebody said, show us! [softly] And I was so scared to say, I don't know how. I think पंडित-जी is scared too.",
+    "file": "eleven/mp3/whisker_62ed6897b6fef397.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[warmly] You can always say, I don't know. [softly] That's how all the good stories start.",
+    "file": "eleven/mp3/whisker_f97d87240c417775.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[softly] I don't know.",
+    "file": "eleven/mp3/whisker_acf5320413583094.mp3"
+   },
+   {
+    "id": "w6",
+    "text": "[warmly] And if you don't know, little one, just say so. [softly] We'll find out together.",
+    "file": "eleven/mp3/whisker_d132ca82159b1097.mp3"
+   }
+  ],
+  "prompt": "[amused] Oh, he does. [warmly] Ask him about something you love.\n\n[softly] I know you didn't. [thoughtful] When I was small, I told everybody I could swim. [amused] I'd never even been in a puddle.\n\n[chuckles] Somebody said, show us! [softly] And I was so scared to say, I don't know how. I think पंडित-जी is scared too.\n\n[warmly] You can always say, I don't know. [softly] That's how all the good stories start.\n\n[softly] I don't know.\n\n[warmly] And if you don't know, little one, just say so. [softly] We'll find out together."
+ }
+]
