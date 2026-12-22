@@ -4,6 +4,7 @@ The glass jar, dried fish, paratha, sparrow and scent props live in this file on
 from whisker.engine import *
 from whisker.remake import *
 from whisker.sets import PROPS
+from whisker.art import TIGER, foreleg
 
 S = SPOTS
 EP = Episode(
@@ -86,18 +87,24 @@ def dried_fish(ctx, x, y, s=1.0, t=0.0, rot=0.0, glow=0.0):
     _fish(ctx, x, y, s, rot)
 
 
-def glass_jar(ctx, x, y, s=1.0, t=0.0, rot=0.0, fish=1.0, held=0.0, arm=0.0, reach=1.0, fist=1.0,
-              arm_from=(-150, -330), glint=0.0, lift=0.0):
+def glass_jar(ctx, x, y, s=1.0, t=0.0, rot=0.0, fish=1.0, held=0.0, cat=None, reach=1.0, fist=1.0, glint=0.0, lift=0.0):
     """(x, y) = ground point under the jar. rot in radians (0 upright, -pi/2 lying with its neck to the left).
-    arm=1 draws Tiger's foreleg going in through the neck; reach 0..1 = how deep; fist 1 closed, 0 open.
-    held=1 puts the fish inside the fist. Local units: body 84 wide, 150 tall."""
+    cat=(x, y, scale) of the sitting Tiger draws HIS right foreleg from his own shoulder into the neck (put hide_leg=1 on
+    Tiger, so that he has two front legs and not three); reach -1 = the paw is still on the ground, 0 = at the neck,
+    1 = at the bottom; fist 1 closed, 0 open. held=1 puts the fish inside the fist. Local units: body 86 wide, 146 tall."""
     k = abs(math.sin(rot))
     # soft ground shadow
     setc(ctx, (0, 0, 0, 0.22))
     ellipse(ctx, x, y, (48 + 40 * k) * s, 11 * s)
     ctx.fill()
+    cx, cy = x, y - (75 * abs(math.cos(rot)) + 43 * k) * s - lift * s
+
+    def world(lx, ly):       # jar units -> picture
+        a, b = lx * s, (ly + 75) * s
+        return cx + a * math.cos(rot) - b * math.sin(rot), cy + a * math.sin(rot) + b * math.cos(rot)
+
     ctx.save()
-    ctx.translate(x, y - lerp(75, 44, k) * s - lift * s)
+    ctx.translate(cx, cy)
     ctx.rotate(rot)
     ctx.scale(s, s)
     ctx.translate(0, 75)   # local origin = base centre, y up is negative
@@ -118,40 +125,34 @@ def glass_jar(ctx, x, y, s=1.0, t=0.0, rot=0.0, fish=1.0, held=0.0, arm=0.0, rea
     outline()
     ctx.set_source(lin_grad(-43, 0, 43, 0, [(0, hexc('#bfe3e6', 0.50)), (0.5, hexc('#eefbfa', 0.26)), (1, hexc('#9fcfd6', 0.52))]))
     ctx.fill()
-    fy = lerp(-168, -27, reach)
+    fy = lerp(-150, -27, max(reach, 0))
     if fish > 0.5:
         if held > 0.5:
             _fish(ctx, 0, fy + 4, 1.0, 0.25)
         else:
             _fish(ctx, 2, -13, 1.0, 0.06)
-    if arm > 0.5:
-        pts = [arm_from, (0, -150), (0, fy)] if fy > -150 else [arm_from, (0, fy)]
-        ctx.set_line_cap(cairo.LINE_CAP_ROUND)
-        ctx.set_line_join(cairo.LINE_JOIN_ROUND)
-        for col, w in ((LINE, 31), ('#ee9440', 25)):
-            ctx.move_to(*pts[0])
-            for p in pts[1:]:
-                ctx.line_to(*p)
-            setc(ctx, col)
-            ctx.set_line_width(w)
-            ctx.stroke()
-        # stripes on the foreleg
-        setc(ctx, '#c8692a')
-        ctx.set_line_width(4)
-        for yy in range(int(fy) - 30, -150, -22):
-            if yy > -140 or yy < -150:
-                ctx.move_to(-11, yy)
-                ctx.line_to(11, yy + 3)
-                ctx.stroke()
-        rx, ry = lerp(14, 27, fist), lerp(24, 23, fist)
-        ellipse(ctx, 0, fy, rx, ry)
-        fill_stroke(ctx, '#fbe8c4', 3)
-        setc(ctx, LINE)
-        ctx.set_line_width(2.2)
-        for dx in (-0.36, 0.0, 0.36):
-            ctx.move_to(dx * rx * 1.5, fy + ry * 0.35)
-            ctx.line_to(dx * rx * 1.5, fy + ry * 0.92)
-            ctx.stroke()
+    if cat:
+        tx, ty, ts = cat
+        ts *= CAST['tiger']['size']
+        sh = (tx + 24 * ts, ty - 78 * ts)
+        ctx.save()
+        ctx.translate(0, -75)
+        ctx.scale(1 / s, 1 / s)
+        ctx.rotate(-rot)
+        ctx.translate(-cx, -cy)      # back to picture units
+        mouth, end = world(0, -150), world(0, fy)
+        if reach < 0:                # on the way: up from the ground, over to the neck
+            q = smooth(reach + 1)
+            end = (lerp(tx + 24 * ts, mouth[0], q), lerp(ty - 6 * ts, mouth[1], q) - 26 * ts * math.sin(q * math.pi))
+            pts, ang = [sh, end], (rot * q)
+        else:
+            pre = world(0, -176)     # the leg turns gently into the line of the neck
+            pts = [((1 - u) ** 2 * sh[0] + 2 * u * (1 - u) * pre[0] + u * u * mouth[0],
+                    (1 - u) ** 2 * sh[1] + 2 * u * (1 - u) * pre[1] + u * u * mouth[1]) for u in [i / 12 for i in range(13)]]
+            pts, ang = pts + ([end] if fy > -149 else []), rot
+        q = smooth(reach + 1) if reach < 0 else 1.0
+        foreleg(ctx, TIGER, pts, ts, paw=(lerp(19, lerp(17, 24, fist), q), lerp(10, lerp(17, 21, fist), q)), ang=ang)
+        ctx.restore()
     # glass front: highlights, rim, outline
     setc(ctx, (1, 1, 1, 0.55 + 0.35 * glint))
     ctx.set_line_width(7)
@@ -284,26 +285,27 @@ PROPS.update(jar=glass_jar, dfish=dried_fish, paratha=paratha, sparrow=sparrow, 
 NOPUD = dict(puddle_on=False)
 SHOP = (735, 1452)                 # where the jar lands, by the stall
 JAR0 = ('jar', SHOP[0], SHOP[1], 0.62, dict(glint=1.0))
-BIG = (560, 1800)                  # close-up jar spot (front of the alley)
-T_HELP, JAR_HELP = (610, 1760), (742, 1792)
-W_SIT = (430, 1800)
 LYING = -math.pi / 2
-ARM_SIDE = (-10, -238)             # foreleg comes in sideways when the jar lies on the ground
-
-
-def jar_help(**k):
-    return ('jar', JAR_HELP[0], JAR_HELP[1], 0.62, dict(dict(rot=LYING, arm=1, held=1, arm_from=ARM_SIDE), **k))
+STUCK = -1.3                       # the jar on Tiger's paw: neck up towards his shoulder
 
 
 def tug(tl, d):       # fist yanking up against the shoulders of the jar
     return 0.63 + 0.37 * (0.5 + 0.5 * math.cos(tl * 5.2)) ** 3
 
 # room for each face alone, and nothing behind the blue drum
-W_SIT, T_HELP, JAR_HELP, BIG, B_T = (330, 1795), (645, 1765), (777, 1797), (680, 1800), (410, 1790)
+W_SIT, T_HELP, JAR_HELP = (330, 1795), (645, 1765), (744, 1792)
 W_S = lambda **k: Actor('whisker', 'sit', at=W_SIT, **k)
-T_H = lambda **k: Actor('tiger', 'sit', at=T_HELP, **k)
-JH = dict(props_front=[jar_help()])
-BIGJAR = lambda **k: [('jar', BIG[0], BIG[1], 1.9, dict(dict(arm=1, held=1), **k))]
+T_H = lambda **k: Actor('tiger', 'sit', at=T_HELP, hide_leg=1, tail_side=-1, **k)      # his right front leg is the one in the jar
+
+
+def on_paw(tx=T_HELP[0], dy=0.0, **k):
+    """The jar on Tiger's paw, with his own leg going in. tx: Tiger's x (may move)."""
+    at = lambda tl, d: (V(tx, tl, d), T_HELP[1] - V(dy, tl, d), depth_scale(T_HELP[1]))
+    return ('jar', lambda tl, d: V(tx, tl, d) + JAR_HELP[0] - T_HELP[0], JAR_HELP[1], 0.62, dict(dict(rot=STUCK, held=1, reach=0.8, cat=at), **k))
+
+
+JH = dict(props_front=[on_paw()])
+NEAR = lambda z0, z1, **k: move((690, 1715, z0), (690, 1715, z1), **k)       # Tiger and the jar, close
 two = lambda z0=1.85, z1=2.0: move((510, 1640, z0), (510, 1640, z1))
 
 # ---- cold open
@@ -311,8 +313,9 @@ EP.shot('cold1', lines=['co1'], pre=0.5, post=0.2, music='calm', **NOPUD, rays=0
         **JH, actors=[T_H(look=(0.8, 0.5), eye=1, brows=0.5, smile=-0.6, tilt=giggle(0.05, 5))])
 EP.shot('cold2', lines=['co2', 'co3'], pre=0.1, gap=0.3, post=0.4, **NOPUD, cam=close('tiger', T_HELP, 1.9, 2.3), **JH,
         actors=[T_H(look=ease_look((-0.6, -0.1), (0.7, 0.7), 2.4, 3.0), brows=-0.9, mood='alert', smile=-1.4, fur_spiky=0.8, head_dx=shaky(2))])
-EP.shot('cliffhanger', lines=['co4'], pre=0.3, post=0.8, **NOPUD, sfx=[(0.3, 'wahwah')], cam=move((BIG[0], 1640, 2.2), (BIG[0], 1610, 2.7)),
-        props_front=BIGJAR(reach=lambda tl, d: 0.63 + 0.37 * (0.5 + 0.5 * math.cos(tl * 2.6)) ** 3))
+EP.shot('cliffhanger', lines=['co4'], pre=0.3, post=0.8, **NOPUD, sfx=[(0.3, 'wahwah')], cam=NEAR(2.6, 3.3),
+        props_front=[on_paw(reach=lambda tl, d: 0.63 + 0.3 * (0.5 + 0.5 * math.cos(tl * 2.6)) ** 3)],
+        actors=[T_H(look=(0.8, 0.6), eye=1, brows=-0.6, smile=-0.6)])
 intro_slot(EP, **NOPUD)
 EP.shot('title', dur=4.2, cam=move((560, 900, 1.02), (600, 1080, 1.15)), music='intro', **NOPUD, rays=0.35,
         props_back=[JAR0], actors=[Actor('whisker', 'curl', at=S['CARD'])])
@@ -322,31 +325,38 @@ EP.shot('jar', lines=['n1'], pre=0.4, post=0.3, **NOPUD, rays=0.3, fade=True, mu
 EP.shot('smell', lines=['t1'], pre=0.4, post=0.4, **NOPUD, cam=move((420, 1580, 1.7), (400, 1610, 2.2)),
         props_front=[('scent', SHOP[0], 1400, 1.0, dict(to=(372, 1622), amount=ease(0, 1, 0, 1.2)))], props_back=[JAR0],
         actors=[Actor('tiger', 'sit', at=(330, 1720), look=(0.8, -0.5), smile=ease(0, 1.2, 0.8, 1.6), head_dy=-6, tilt=giggle(0.1, 2.5))])
-EP.shot('reach', lines=['n2'], pre=0.3, post=0.3, music='playful', **NOPUD, sfx=[(6.4, 'plop')], cam=move((BIG[0] - 100, 1610, 1.7), (BIG[0] - 100, 1640, 2.0)),
-        props_front=[('jar', BIG[0], BIG[1], 1.9, dict(arm=1, reach=ease(0.0, 1.0, 4.0, 6.4), fist=ease(0.0, 1.0, 6.8, 7.3), held=ease(0, 1, 7.0, 7.2)))],
-        actors=[Actor('tiger', 'sit', at=B_T, scale=1.55, look=(0.9, 0.5), smile=0.8, brows=0.2, head_dx=10)])
-EP.shot('stuck', lines=['n3'], pre=0.3, post=0.4, **NOPUD, sfx=[(3.2, 'wahwah')], cam=move((BIG[0] - 100, 1640, 2.0), (BIG[0] - 100, 1600, 1.8), shake=0.25),
-        props_front=BIGJAR(reach=tug, lift=lambda tl, d: 16 * (1 - (tug(tl, d) - 0.63) / 0.37)),
-        actors=[Actor('tiger', 'sit', at=B_T, scale=1.55, look=(0.9, 0.5), brows=1.0, mood='alert', head_dx=10, fur_spiky=ease(0, 1, 1.0, 2.5))])
+EP.shot('reach', lines=['n2'], pre=0.3, post=0.3, music='playful', **NOPUD, sfx=[(6.4, 'plop')], cam=NEAR(2.4, 2.9),
+        props_front=[on_paw(reach=lambda tl, d: lerp(-1, 0, smooth((tl - 2.6) / 1.4)) + smooth((tl - 4.0) / 2.4), fist=ease(0.0, 1.0, 6.8, 7.3), held=ease(0, 1, 7.0, 7.2))],
+        actors=[T_H(look=(0.9, 0.5), smile=0.8, brows=0.2, head_dx=ease(0, 8, 2.6, 4))])
+EP.shot('stuck', lines=['n3'], pre=0.3, post=0.4, **NOPUD, sfx=[(3.2, 'wahwah')], cam=NEAR(2.9, 2.6, shake=0.25),
+        props_front=[on_paw(reach=tug, rot=lambda tl, d: STUCK + 0.07 * math.sin(tl * 9))],
+        actors=[T_H(look=(0.9, 0.5), brows=1.0, mood='alert', head_dx=lambda tl, d: 8 - 8 * (1 - (tug(tl, d) - 0.63) / 0.37), fur_spiky=ease(0, 1, 1.0, 2.5))])
 
 
+def _shuffle(self, ctx, tl, tg, d, ep):
+    ctx.save()
+    ctx.translate(drag_x(tl, d) - T_HELP[0], -hop(tl, d))
+    Actor.draw(self, ctx, tl, tg, d, ep)
+    ctx.restore()
+
+
+# he shuffles backwards on his bottom, hop by hop, and the jar bumps along with him
 def drag_x(tl, d):
-    return lerp(800, 610, smooth(min(tl / (d - 1.2), 1))) + 7 * math.sin(tl * 23)
+    u = min(tl / (d - 1.2), 1) * 6
+    return lerp(860, T_HELP[0], (int(u) + smooth((u % 1) / 0.6)) / 6 if u < 6 else 1)
+
+
+def hop(tl, d):
+    u = min(tl / (d - 1.2), 1) * 6
+    return 0.0 if u >= 6 else 16 * math.sin(math.pi * min((u % 1) / 0.6, 1))
 
 
 EP.shot('drag', lines=['n4'], pre=0.2, post=0.4, **NOPUD, sfx=[(0.3, 'meow')],
-        cam=FnCam(lambda tl, d: (drag_x(tl, d) - 100 + 5 * math.sin(tl * 31), 1640 + 4 * math.cos(tl * 27), 1.6)),
-                props_front=[('jar', lambda tl, d: drag_x(tl, d) + 104, lambda tl, d: 1774 - abs(math.sin(tl * 9)) * 16, 0.62,
-                              dict(rot=lambda tl, d: LYING + 0.22 * math.sin(tl * 11), arm=1, held=1, arm_from=ARM_SIDE))],
-                actors=[Actor('bruno', 'sit', at=(480, 1700), look=(0.8, 0.3), smile=1.2, eye=0.45,
-                              head_dy=lambda tl, d: 5 * math.sin(tl * 16) if tl > 3 else 0.0),
-                        Actor('tiger', 'walk', at=(900, 1760))])
-# the walk is driven by drag_x: a Tiger that is placed by the function
-_drag = EP.shots[-1]
-_drag.actors[1] = type('DragTiger', (Actor,), {
-    'draw': lambda self, ctx, tl, tg, d, ep: cat_walk(ctx, TIGER, drag_x(tl, d), 1762, depth_scale(1762) * 0.68, tg,
-                                                       phase=-tg * 15, face=1, tail_up=0.25, eye_open=0.9,
-                                                       mouth=0.5 * abs(math.sin(tg * 6)))})('tiger', 'walk')
+        cam=FnCam(lambda tl, d: (lerp(700, 610, smooth(tl / d)), 1640, 1.6)),
+        props_front=[on_paw(drag_x, hop, reach=0.7, lift=lambda tl, d: hop(tl, d) * 0.7, rot=lambda tl, d: STUCK + 0.10 * math.sin(tl * 11))],
+        actors=[Actor('bruno', 'sit', at=(480, 1700), look=(0.8, 0.3), smile=1.2, eye=0.45,
+                      head_dy=lambda tl, d: 5 * math.sin(tl * 16) if tl > 3 else 0.0),
+                type('ShuffleTiger', (Actor,), {'draw': _shuffle})('tiger', 'sit', at=T_HELP, hide_leg=1, tail_side=-1, look=(0.8, 0.5), brows=0.9, smile=-1.0)])
 
 
 # ---- with a jar on
@@ -355,32 +365,28 @@ EP.shot('hurt', lines=['w1', 't2'], pre=0.3, gap=0.3, post=0.4, music='sad', **N
                 T_H(look=ease_look((0.6, 0.6), (-0.8, 0), 1.4, 2.2), brows=lambda tl, d: 0.9 if tl < 5.4 else -0.8, smile=-1.5)])
 EP.shot('not_laughing', lines=['w2'], pre=0.2, post=0.2, **NOPUD, cam=close('whisker', W_SIT, 1.9, 2.2), **JH,
         actors=[W_S(look=TO_R, eye=0.85, brows=-0.6, smile=0.5, tilt=0.08), T_H(look=TO_L, **SAD)])
-EP.shot('for_ever', lines=['t3'], pre=0.2, post=0.4, **NOPUD, cam=close('tiger', T_HELP, 1.9, 2.4), props_front=[jar_help(), tear('tiger', T_HELP, side=-1, a=ease(0, 1, 2.5, 3.5))],
+EP.shot('for_ever', lines=['t3'], pre=0.2, post=0.4, **NOPUD, cam=close('tiger', T_HELP, 1.9, 2.4), props_front=[on_paw(), tear('tiger', T_HELP, side=-1, a=ease(0, 1, 2.5, 3.5))],
         actors=[W_S(look=TO_R), T_H(look=ease_look((-0.7, 0), (0.6, 0.8), 1.4, 2.4), eye=0.85, **SAD)])
 EP.shot('love_jar', lines=['w3', 't4'], pre=0.2, gap=0.2, post=0.5, **NOPUD, cam=two(1.85, 2.05), **JH,
         actors=[W_S(look=ease_look((0.8, 0), (0.8, 0.7), 2.8, 3.5), eye=0.8, smile=1.2), T_H(look=ease_look((-0.8, 0), (0.6, 0.7), 5.5, 6.2), smile=ease(-1, 1.2, 3.5, 5), tilt=giggle(0.05))])
 EP.shot('feels', lines=['w4', 't5'], pre=0.3, gap=0.4, post=0.4, music='calm', **NOPUD, cam=two(1.9, 2.1), **JH,
         actors=[W_S(look=TO_R, eye=0.85, smile=0.5), T_H(look=ease_look((-0.8, 0), (0.7, 0.8), 2.8, 3.8), eye=0.85, brows=-0.6, smile=-0.5)])
-EP.shot('wool', lines=['w5'], pre=0.3, post=0.4, music='wise', **NOPUD, cam=close('whisker', W_SIT, 1.9, 2.4), **JH,
+EP.shot('wool', lines=['w5'], pre=0.3, post=0.4, music='wise', **NOPUD, cam=two(1.85, 2.05), **JH,
         actors=[W_S(look=ease_look((0.7, 0), (-0.3, -0.5), 1.6, 2.6), eye=0.8, brows=-0.4, smile=ease(0.3, 0.9, 8, 9.5)), T_H(look=TO_L)])
 EP.shot('breakfast', lines=['t6', 'w6'], pre=0.1, gap=0.3, post=0.4, **NOPUD, cam=two(1.9, 2.05), **JH,
         actors=[W_S(look=ease_look((0.8, 0), (0, -0.4), 3, 4), eye=0.8, smile=0.9), T_H(look=TO_L, eye=1, brows=-0.3, tilt=0.08)])
 EP.shot('lose_fish', lines=['t7'], pre=0.3, post=0.3, **NOPUD, cam=close('tiger', T_HELP, 1.9, 2.3), **JH,
         actors=[W_S(look=TO_R), T_H(look=ease_look((-0.7, 0), (0.7, 0.7), 1.4, 2.4), eye=0.95, brows=-0.9, smile=-0.9)])
-EP.shot('right_here', lines=['w7'], pre=0.2, post=0.5, **NOPUD, cam=close('whisker', W_SIT, 2.0, 2.3), **JH,
+EP.shot('right_here', lines=['w7'], pre=0.2, post=0.5, **NOPUD, cam=two(1.95, 2.1), **JH,
         actors=[W_S(look=TO_R, eye=0.8, smile=0.8, tilt=0.1), T_H(look=TO_L)])
 
 
 def _open(a, b):      # eased 0..1 between fractions a..b of the shot
     return lambda tl, d: smooth(min(max((tl / d - a) / (b - a), 0), 1))
 
-EP.shot('letgo', lines=['n5'], pre=0.3, post=1.2, **NOPUD, sfx=[(11.8, 'plop')], cam=move((BIG[0] - 110, 1610, 1.8), (BIG[0] - 90, 1610, 2.0)),
-        props_front=[('jar', BIG[0], BIG[1], 1.9, dict(
-            arm=1, fist=lambda tl, d: 1 - _open(0.72, 0.9)(tl, d), held=lambda tl, d: 1 - _open(0.9, 0.91)(tl, d), reach=0.9))],
-        actors=[Actor('tiger', 'sit', at=B_T, scale=1.55, look=ease_look((0.9, 0.6), (0.6, 0.9), 2, 4), brows=-0.8, head_dx=10, head_dy=ease(0, -8, 5, 6.5))])
-T_FREE = (640, 1770)
-JAR_REST = ('jar', 770, 1806, 0.62, dict(rot=0.0))
-
+EP.shot('letgo', lines=['n5'], pre=0.3, post=1.2, **NOPUD, sfx=[(11.8, 'plop')], cam=NEAR(2.5, 2.9),
+        props_front=[on_paw(fist=lambda tl, d: 1 - _open(0.72, 0.9)(tl, d), held=lambda tl, d: 1 - _open(0.9, 0.91)(tl, d), reach=0.85)],
+        actors=[T_H(look=ease_look((0.9, 0.6), (0.6, 0.9), 2, 4), brows=-0.8, head_dx=10, head_dy=ease(0, -8, 5, 6.5))])
 T_FREE, JAR_REST = (650, 1770), ('jar', 800, 1806, 0.62, dict(rot=0.0))
 T_F = lambda **k: Actor('tiger', 'sit', at=T_FREE, **k)
 REST = dict(props_front=[JAR_REST])

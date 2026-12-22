@@ -73,6 +73,9 @@ unless Kunal asks for that episode.
 - **The voice says exactly what the caption says** (same day, at 1:14: "what Tiger said didn't match the caption"). After
   cutting ElevenLabs takes into lines, listen to every line. Whisker: the "Whisker voice check" workflow does it with a
   speech recogniser (`production/tools/voice_check.py`); look at each CHECK line before rendering.
+- **Bodies must look right, always** (Kunal, 2026-12-22, on a paw stuck in a jar: "the paw looks broken, keep special care of
+  such things as it's for children"). Every arm, leg and paw is joined to its own body, nobody has an extra one, and no prop
+  is drawn across a face. Look at every shot with a hand, paw or prop at full size before rendering.
 - **Big on-screen lists**: when a list is spoken, it builds up on a board (`EP.board(...)`), captions move clear of it.
 - Burned-in text check: `python3 production/safe_zones.py <file.mp4>` exits 1 if text falls in a blocked zone.
 

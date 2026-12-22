@@ -348,8 +348,11 @@ def drum_side(ctx, x, y, s=1.0, t=0.0, part='back', glow=0.35):
         ctx.fill_preserve()
         setc(ctx, LINE); ctx.set_line_width(4); ctx.stroke()
         # dent in the rim (top right)
+        ctx.save()
+        ctx.arc(x, cy, R - 3, 0, 6.3); ctx.arc_negative(x, cy, R - rim + 3, 6.3, 0); ctx.clip()
         ctx.arc(x + R * 0.62, cy - R * 0.7, 46 * s, 0, 6.3)
         setc(ctx, '#17385c', 0.55); ctx.fill()
+        ctx.restore()
         # inner floor shading
         ctx.save()
         ctx.arc(x, cy, R - rim, 0, 6.3)
@@ -523,7 +526,7 @@ def flash(*times):
 
 
 # seats inside the drum: (x, y, scale)
-IN = dict(bruno=(430, 1650, 0.5), kaalu=(560, 1640, 0.5), megh=(668, 1662, 0.5), tiger=(505, 1716, 0.62),
+IN = dict(bruno=(430, 1650, 0.5), kaalu=(560, 1640, 0.5), megh=(715, 1640, 0.5), tiger=(505, 1716, 0.62),
           mithu=(452, 1722, 0.62), whisker=(640, 1722, 0.58))
 
 
@@ -711,7 +714,7 @@ T_TOP, W_TOP = (470, TOPY + 4), (640, TOPY + 8)
 
 SIDE_M = ('drum_side', D2[0], D2[1], 1.0, dict(part='back', glow=0.8))
 
-MSET = dict(props_back=[SIDE_M], props_front=[SIDE_F], **MORN)
+MSET = dict(props_back=[SIDE_M, SIDE_F], **MORN)   # the cats sit in front of the drum: its rim goes behind their heads
 MI, TI, ME, BR = (415, 1850), (580, 1845), (725, 1775), (270, 1790)
 EP.shot('slept', lines=['mi2'], pre=0.9, post=0.3, fade=True, music='morning', card='Morning', **MSET, rays=0.5, cam=move((520, 1560, 1.6), (520, 1610, 1.9), 0.5, 3.0),
         actors=[Actor('mithu', 'sit', at=MI, look=EYES, smile=1.4, eye=1.1, head_dy=lambda tl, d: -6 * abs(math.sin(tl * 5))), Actor('tiger', 'sit', at=TI, look=TO_L, eye=1, brows=-0.4, smile=0.5)])
