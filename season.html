@@ -69,8 +69,53 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
  color:#fff8ec;font:600 clamp(16px,2.35vh,22px)/1.45 'Noto Sans Devanagari','Mukta',Inter,system-ui,sans-serif;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.6);text-wrap:balance}
 .dcap.on{display:grid}.dcap.low{top:25%}.dcap.n{font-style:normal}
 .stage audio{display:none}.audb[aria-pressed=true]{background:var(--acc);color:#2b1a1e}
-.stage canvas.tf{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
-.stage.aonly::before{content:'\266A  Audio only';position:absolute;z-index:3;left:14px;top:calc(96px + env(safe-area-inset-top));padding:8px 14px;border-radius:99px;background:rgba(20,10,18,.7);color:#ffe6c0;font:700 15px Inter,system-ui,sans-serif;pointer-events:none}
+/* the audio screen (Kunal 2026-12-22: "a nice screen where all the information about the episode is given along with
+   the controls", like an audiobook app). Audio only swaps the picture for this; the seek bar and play button are the
+   player's own .ctl, laid out bigger, so seeking, times and icons work the same in both. */
+.aud,.ctl .ax,.ctl .axr{display:none}
+.stage.aonly{background:#1b1120}
+.stage.aonly>img,.stage.aonly .meta,.stage.aonly .rail,.stage.aonly .shade,.stage.aonly .tap,.stage.aonly .skip,.stage.aonly .skb,.stage.aonly .clock,.stage.aonly .dcap{display:none}
+.aonly .aud{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;gap:4px;overflow:hidden;text-align:center;
+ padding:calc(96px + env(safe-area-inset-top)) 24px calc(218px + env(safe-area-inset-bottom))}
+.aud .abg{position:absolute;inset:-12%;width:124%;height:124%;object-fit:cover;object-position:50% 90%;filter:blur(36px) saturate(1.15);opacity:.5}
+.aonly .aud::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(23,15,25,.55),rgba(23,15,25,.72) 45%,rgba(23,15,25,.96) 78%)}
+.aud>*:not(.abg){position:relative;z-index:2}
+/* the cover is the lower part of the poster: the characters, without the caption at the top of the frame */
+.aud .cov{flex:0 1 auto;height:min(66vw,320px,max(104px,calc(100dvh - 512px)));min-height:72px;aspect-ratio:1;border-radius:18px;overflow:hidden;margin-bottom:12px;box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.1)}
+.aud .cov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 90%;display:block}
+.aud>*:not(.abg):not(.cov){flex:none}
+.aud small{display:flex;align-items:center;gap:8px;color:var(--acc);font-weight:600;font-size:13px}
+.aud .eq{display:inline-flex;align-items:flex-end;gap:2px;height:12px}.aud .eq i{width:3px;height:4px;border-radius:2px;background:var(--acc)}
+.stage.playing .eq i{animation:eq 1s ease-in-out infinite alternate}.stage.playing .eq i:nth-child(2){animation-delay:-.6s}.stage.playing .eq i:nth-child(3){animation-delay:-.3s}
+@keyframes eq{from{height:3px}to{height:12px}}
+.aud h2{font:400 clamp(22px,3.3vh,30px)/1.12 'Yatra One',serif;margin:2px 0;text-wrap:balance}
+.aud .nug{margin:0;font:700 17px/1.3 Kalam,cursive;color:#ffe6c0;text-wrap:balance}
+.aud .blu{border:0;background:none;color:#d9c8bd;font:400 14px/1.45 Inter,system-ui,sans-serif;max-width:360px;margin-top:4px;padding:4px;border-radius:8px;cursor:pointer;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;flex:none}
+.aud .blu:focus-visible{outline:2px solid var(--acc)}
+.aud.open{overflow-y:auto}.aud.open .blu{display:block}.aud.open .cov{height:96px}
+.aonly .ctl{display:grid;grid-template-columns:repeat(5,1fr);align-items:center;justify-items:center;gap:0;padding:0 18px calc(12px + env(safe-area-inset-bottom));background:none}
+.aonly .ctl .bar{grid-area:1/1/2/6;justify-self:stretch}
+.aonly .ctl .ct{grid-row:2;justify-self:start;color:#d9c8bd;margin-top:-8px}.aonly .ctl .ct.cur{grid-column:1/3}.aonly .ctl .ct.len{grid-column:4/6;justify-self:end;text-align:right}
+.ax{border:0;background:none;color:#fff;font:600 11.5px/1.2 Inter,system-ui,sans-serif;cursor:pointer;border-radius:14px}
+.aonly .ctl .ax{display:grid;place-items:center;min-width:48px;height:48px;padding:0}
+.aonly .ctl>.ax,.aonly .ctl .ppb{grid-row:3;margin:6px 0 10px}
+.aonly .ctl .ax.pv{grid-column:1}.aonly .ctl .ax.b10{grid-column:2}.aonly .ctl .ppb{grid-column:3;width:72px;height:72px;background:var(--acc);color:#2b1a1e;box-shadow:0 8px 22px rgba(0,0,0,.4)}.aonly .ctl .ax.f10{grid-column:4}.aonly .ctl .ax.nx{grid-column:5}
+.aonly .ctl .ppb svg{width:34px;height:34px}
+.aonly .ctl .axr{grid-area:4/1/5/6;justify-self:stretch;display:flex;justify-content:space-between}
+.aonly .axr .ax{flex:1;height:52px;align-content:center;gap:5px;color:#e9dccf}.axr .ax b{font:700 17px/22px Inter,system-ui,sans-serif}
+.axr .ax.vid{color:var(--acc)}
+.ax:focus-visible{outline:2px solid #fff}.ax[disabled]{opacity:.35;cursor:default}
+@media(hover:hover){.ax:not([disabled]):hover{color:var(--acc)}}
+.aonly .lgm{right:14px;left:auto;bottom:calc(84px + env(safe-area-inset-bottom));max-width:calc(100% - 28px)}
+/* the season chips stay while audio plays: there are no captions to clear */
+body.audm.vplay header.top .seas{opacity:1;visibility:visible;pointer-events:auto}
+@media(max-height:620px) and (min-height:481px){.aud .blu{display:none}}
+@media(max-height:480px){
+ .stage.aonly{aspect-ratio:auto;width:min(100vw,780px)}body.audm .top>div{width:min(100vw,780px)}
+ .aonly .aud{padding:78px 56% 8px 16px;gap:2px}.aud .cov{height:min(34vh,150px);margin-bottom:6px}.aud .blu{display:none}
+ .aonly .ctl{left:46%;bottom:0;padding-bottom:calc(8px + env(safe-area-inset-bottom))}.aonly .lgm{bottom:8px;left:auto;max-height:calc(100% - 16px)}
+}
+@media(prefers-reduced-motion:reduce){.stage.playing .eq i{animation:none;height:8px}}
 .lockc{display:inline-block;margin:4px 0 2px;padding:2px 9px;border-radius:99px;background:rgba(224,86,107,.9);color:#fff;font:700 12px Inter,system-ui,sans-serif}
 .rail{position:absolute;right:10px;bottom:calc(68px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;align-items:center}
 .rail .act{position:relative}
@@ -88,9 +133,11 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
 .stage:has(.lgm) .act.tip span{opacity:0}
 .tap{position:absolute;inset:0;border:0;background:transparent;cursor:pointer}
 /* YouTube-style control bar: play/pause, time, seek bar, length. Always at the bottom; one tap anywhere on the video also plays/pauses */
-.ctl{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;gap:10px;padding:6px 14px calc(8px + env(safe-area-inset-bottom)) 6px;background:linear-gradient(0deg,rgba(10,4,10,.75),transparent)}
+.ctl{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;gap:10px;padding:6px 4px calc(8px + env(safe-area-inset-bottom)) 6px;background:linear-gradient(0deg,rgba(10,4,10,.75),transparent)}
 .ppb{flex:none;width:48px;height:48px;border:0;border-radius:50%;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer}
-.ppb:focus-visible{outline:3px solid #fff}
+.fsb{flex:none;width:44px;height:48px;margin-left:-6px;border:0;border-radius:50%;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer}.aonly .fsb{display:none}
+@media(hover:hover){.fsb:hover{color:var(--acc)}}
+.ppb:focus-visible,.fsb:focus-visible{outline:3px solid #fff}
 .ctl .ct{flex:none;font:600 13px/1 Inter,sans-serif;color:#fff;font-variant-numeric:tabular-nums;min-width:34px}
 .bar{position:relative;flex:1;height:36px;cursor:pointer;touch-action:none}
 .bar::before{content:'';position:absolute;left:0;right:0;bottom:16px;height:4px;background:rgba(255,255,255,.22);transition:height .15s}
@@ -100,13 +147,30 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
 .bar b{transform:scale(1)}.bar.drag b{transform:scale(1.25)}
 .clock{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom));z-index:2;font:600 13px/1 Inter,sans-serif;background:rgba(20,10,18,.75);padding:4px 8px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none}
 .stage.seeking .clock{opacity:1}
-.skip{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:96px;height:96px;border-radius:50%;background:rgba(20,10,18,.6);display:grid;place-items:center;font:700 15px/1.1 Inter,sans-serif;text-align:center;opacity:0;pointer-events:none;transition:opacity .35s}
-.skip.l{left:8%}.skip.r{right:8%}.skip.on{opacity:1;transition:none}
+/* double-tap the sides, as on YouTube: a half-moon ripple with moving arrows and the seconds added up */
+.skip{position:absolute;top:0;bottom:0;z-index:2;width:42%;background:rgba(255,255,255,.17);display:grid;place-content:center;justify-items:center;gap:8px;font:700 14px/1.1 Inter,sans-serif;text-shadow:0 1px 6px rgba(0,0,0,.7);opacity:0;pointer-events:none;transition:opacity .35s}
+.skip.l{left:0;border-radius:0 50% 50% 0/0 50% 50% 0}.skip.r{right:0;border-radius:50% 0 0 50%/50% 0 0 50%}.skip.on{opacity:1;transition:none}
+.arr{display:inline-flex;gap:2px}.arr i{width:0;height:0;border:8px solid transparent;border-left:12px solid #fff;border-right:0;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6));opacity:.35;animation:arr 1s linear infinite}
+.arr i:nth-child(2){animation-delay:.2s}.arr i:nth-child(3){animation-delay:.4s}.l>.arr{transform:scaleX(-1)}
+@keyframes arr{0%,60%,100%{opacity:.35}25%{opacity:1}}
+/* while a video is paused: 10 s buttons on both sides (one tap works too) that also teach the double tap */
+.skb{position:absolute;z-index:2;top:min(42%,calc(100% - 390px));width:76px;border:0;background:none;color:#fff;display:grid;justify-items:center;gap:5px;padding:0;font:600 11.5px/1.2 Inter,system-ui,sans-serif;text-shadow:0 1px 5px #000;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .2s}
+.skb.l{left:6px}.skb.r{right:6px}.skb b{width:52px;height:52px;border-radius:50%;background:rgba(20,10,18,.62);display:grid;place-items:center}
+.stage:has(video):not(.playing):not(.aonly) .skb{opacity:1;visibility:visible;transition-delay:.35s}
+body:has(#hint:not([style*="opacity"])) .skb,.stage:has(.netoff) .skb,.stage.aonly .skb{opacity:0!important;visibility:hidden!important}
+@media(max-height:480px){.skb{display:none}} /* a phone held sideways has no free room beside the title */
+.skb:focus-visible b{outline:3px solid #fff}@media(hover:hover){.skb:hover b{background:var(--acc);color:#2b1a1e}}
 .top{position:fixed;z-index:5;left:0;right:0;top:0;display:flex;justify-content:center;pointer-events:none}
 .top div{width:min(100vw,calc(100dvh*9/16));display:flex;justify-content:space-between;align-items:center;padding:12px 14px}
 .top h1{margin:0;font:400 22px/1 'Yatra One',serif;text-shadow:0 2px 8px rgba(0,0,0,.6)}
 .top button{pointer-events:auto}
-.hint{position:fixed;z-index:4;top:50%;transform:translateY(-50%);left:16px;right:84px;margin-inline:auto;width:fit-content;max-width:300px;box-sizing:border-box;background:#24151f;border:1.5px solid rgba(240,169,72,.55);box-shadow:0 10px 30px rgba(0,0,0,.55);padding:16px 22px;border-radius:18px;font:500 15px/1.55 Inter,system-ui,sans-serif;text-align:center;text-wrap:balance;color:#fff6ea;transition:opacity .6s;pointer-events:none}
+.hint{position:fixed;z-index:4;top:0;bottom:0;left:50%;transform:translateX(-50%);width:min(100vw,calc(100dvh*9/16));overflow:hidden;color:#fff;transition:opacity .6s;pointer-events:none}
+.hint .hz{position:absolute;top:24%;height:38%;width:37%;display:grid;place-content:center;justify-items:center;gap:7px;text-align:center;background:rgba(20,10,18,.66);font:500 13px/1.3 Inter,system-ui,sans-serif}
+.hint .hz b{font-size:15px}.hint .hz.l{left:0;border-radius:0 50% 50% 0/0 50% 50% 0;padding-right:8px}.hint .hz.r{right:0;border-radius:50% 0 0 50%/50% 0 0 50%;padding-left:8px}
+.hint .tapf{width:34px;height:34px;border-radius:50%;border:2px solid #fff;position:relative;animation:dtap 1.6s ease-out infinite}.hint .tapf::after{content:'';position:absolute;inset:8px;border-radius:50%;background:#fff}
+@keyframes dtap{0%,24%,48%,100%{transform:scale(1);opacity:.75}12%,36%{transform:scale(.72);opacity:1}}
+.hint .up{position:absolute;left:50%;bottom:calc(30% + 0px);transform:translateX(-50%);white-space:nowrap;background:rgba(20,10,18,.8);padding:8px 14px;border-radius:99px;font:600 13px/1.2 Inter,system-ui,sans-serif}
+.hint.known .hz{display:none}
 .toast{position:fixed;z-index:9;top:50%;left:20px;right:88px;margin-inline:auto;width:fit-content;max-width:280px;box-sizing:border-box;transform:translateY(-50%);background:#24151f;border:1.5px solid rgba(240,169,72,.55);box-shadow:0 10px 30px rgba(0,0,0,.55);padding:18px 22px;border-radius:18px;font:500 16px/1.55 Inter,system-ui,sans-serif;letter-spacing:.01em;text-align:center;text-wrap:balance;color:#fff6ea;opacity:0;transition:opacity .3s;pointer-events:none}
 .toast.on{opacity:1}
 .pg{pointer-events:auto;display:inline-block;margin-left:10px;padding:5px 11px;border-radius:99px;background:rgba(20,10,18,.6);color:var(--acc);font:600 13px/1.2 Inter,sans-serif;text-decoration:none;vertical-align:middle;backdrop-filter:blur(4px)}
@@ -170,7 +234,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
 .netoff :focus-visible{outline:3px solid #fff;outline-offset:2px}
 .nextin{position:absolute;z-index:3;left:50%;top:calc(40% + 58px);transform:translateX(-50%);padding:4px 10px;border-radius:99px;background:rgba(20,10,18,.75);font:600 13px Inter,sans-serif;white-space:nowrap;pointer-events:none}
 .empty{height:100dvh;display:grid;place-items:center;color:var(--mute)}
-@media(prefers-reduced-motion:reduce){.act span,.hint,.toast{transition:none}}
+@media(prefers-reduced-motion:reduce){.act span,.hint,.toast{transition:none}.arr i,.hint .tapf{animation:none;opacity:1}}
 /* while a video plays, hide the series links and season tabs so the captions show; they come back on pause */
 header.top .pg,header.top .seas{transition:opacity .3s,visibility .3s}
 body.vplay header.top .pg,body.vplay header.top .seas{opacity:0;visibility:hidden;pointer-events:none}
@@ -185,7 +249,7 @@ body.vplay header.top .pg,body.vplay header.top .seas{opacity:0;visibility:hidde
 /* full screen: while a video plays, after a few quiet seconds every control fades away and only the video shows; a tap brings them back.
    A paused video always shows everything: title, nugget, captions, season tabs and controls (body.vplay is only set while playing) */
 body.fs header.top,body.fs .rail,body.fs .meta,body.fs .ctl,body.fs .shade,body.fs .hint{transition:opacity .9s ease,visibility .9s}
-body.fs.calm header.top,body.fs.calm .rail,body.fs.calm .meta,body.fs.calm .ctl,body.fs.calm .shade,body.fs.calm .hint,body.fs.calm .clock{opacity:0!important;visibility:hidden;pointer-events:none!important}
+body.fs.calm header.top,body.fs.calm .rail,body.fs.calm .meta,body.fs.calm .ctl,body.fs.calm .shade,body.fs.calm .hint,body.fs.calm .clock,body.fs.calm .skb{opacity:0!important;visibility:hidden;pointer-events:none!important}
 body.fs.calm,body.fs.calm .tap{cursor:none}
 
 /* top bar: back to the series page, the series name with its season chips (one swipeable row), and the episode list */
@@ -217,7 +281,7 @@ header.top .bk{transition:opacity .3s,visibility .3s}
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ways of Wise">
 <script src="install.js?v=20261215a" defer></script>
-<script src="share.js?v=20261215e" defer></script>
+<script src="share.js?v=20261222a" defer></script>
 <script src="quiz.js?v=20261219b" defer></script>
 <link rel="stylesheet" href="/loader.css">
 </head>
@@ -225,7 +289,7 @@ header.top .bk{transition:opacity .3s,visibility .3s}
 <header class="top"><div><a class="act bk" id="bk" href="/whisker" aria-label="Back to the series"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a><div class="ttl"><h1>The Ways of Whisker</h1><nav class="seas" id="seas" aria-label="Seasons"></nav></div>
  <button class="act" id="list" aria-label="All episodes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="4" width="6" height="7" rx="1"/><rect x="14" y="4" width="6" height="7" rx="1"/><rect x="4" y="14" width="6" height="7" rx="1"/><rect x="14" y="14" width="6" height="7" rx="1"/></svg></button></div></header>
 <main class="feed" id="feed"><div class="empty"><div class="wl" role="status" aria-label="Loading"><img src="/img/logo/mark.svg" alt="" width="60" height="60"></div></div></main>
-<div class="hint" id="hint">Swipe up for the next episode · double-tap the sides to skip 10 s, the middle for full screen</div>
+<div class="hint" id="hint"><div class="hz l"><span class="tapf"></span><b>Double-tap</b>10 s back<span class="arr"><i></i><i></i><i></i></span></div><div class="hz r"><span class="tapf"></span><b>Double-tap</b>10 s forward<span class="arr"><i></i><i></i><i></i></span></div><div class="up">&#8593; Swipe up for the next episode</div></div>
 <div class="toast" id="toast" role="status"></div>
 <section class="drawer" id="drawer" aria-label="All episodes"><button class="act close" id="close" aria-label="Close">✕</button><h3>All episodes</h3><div id="grid"></div></section>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Share this episode"><div>
@@ -246,6 +310,7 @@ const I = {
  dl:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
  gear:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>',
  fs:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+ fsx:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>',
  snd:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg>',
  mute:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>',
  auto:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l10 7-10 7z" fill="currentColor"/><path d="M19 5v14"/></svg>',
@@ -253,6 +318,12 @@ const I = {
  head:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg>',
  off:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11.5l3 3 3-3"/></svg>',
  offOn:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>',
+ film:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M10.5 9v6l4.5-3z" fill="currentColor"/></svg>',
+ moon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 119.5 4a7 7 0 0010.5 10.5z"/></svg>',
+ prev:'<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M19 5v14L8.5 12z"/><rect x="5" y="5" width="2.4" height="14" rx="1"/></svg>',
+ next:'<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5v14l10.500-7z"/><rect x="16.600" y="5" width="2.4" height="14" rx="1"/></svg>',
+ b10:'<svg width="36" height="36" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7.500A11 11 0 1116 27 11 11 0 015.500 19"/><path d="M13.500 3L8.500 7.500l5 4.500"/><text x="16" y="20.500" text-anchor="middle" font-size="10" font-weight="700" font-family="Inter,sans-serif" fill="currentColor" stroke="none">10</text></svg>',
+ f10:'<svg width="36" height="36" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7.500A11 11 0 1016 27a11 11 0 0010.500-8"/><path d="M18.500 3l5 4.500-5 4.500"/><text x="16" y="20.500" text-anchor="middle" font-size="10" font-weight="700" font-family="Inter,sans-serif" fill="currentColor" stroke="none">10</text></svg>',
  share:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 3.5L2.8 10.2l7.4 3.3 3.3 7.4z"/><path d="M21.5 3.5L10.2 13.5"/></svg>',
  play:'<svg width="32" height="36" viewBox="0 0 30 34"><path d="M0 0L30 17L0 34Z" fill="#2b1a1e"/></svg>',
  ppPlay:'<svg width="26" height="26" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>',
@@ -378,12 +449,12 @@ function openMenu(st, label, body){
  st.querySelector('.lgm')?.remove();
  st.insertAdjacentHTML('beforeend', `<div class="lgm qm" role="menu" aria-label="${label}">${body}</div>`);
  const m = st.querySelector('.qm'); (m.querySelector('[role=menuitemradio][aria-checked=true]') || m.querySelector('button:not([disabled])'))?.focus();
- const shut = ev => { if (!m.isConnected){ document.removeEventListener('pointerdown', shut, true); return; } if (!m.contains(ev.target) && !ev.target.closest('.qb')){ m.remove(); document.removeEventListener('pointerdown', shut, true); } };
+ const shut = ev => { if (!m.isConnected){ document.removeEventListener('pointerdown', shut, true); return; } if (!m.contains(ev.target) && !ev.target.closest('.qb,[data-ax]')){ m.remove(); document.removeEventListener('pointerdown', shut, true); } };
  document.addEventListener('pointerdown', shut, true);
 }
 function settingsMenu(st){
  openMenu(st, 'Settings', `<span class="qhead">Settings</span>`
-  + `<button class="ic" role="menuitem" data-qopen="1">${I.gear}<b>Quality</b><i>${esc(QPREF === 'high' ? 'Higher' : qPrefName())} &rsaquo;</i></button>`
+  + (audioMode ? '' : `<button class="ic" role="menuitem" data-qopen="1">${I.gear}<b>Quality</b><i>${esc(QPREF === 'high' ? 'Higher' : qPrefName())} &rsaquo;</i></button>`)
   + `<button class="ic" role="menuitemcheckbox" data-auto="1" aria-checked="${auto}">${autoRow()}</button>`
   + (OFF ? `<button class="ic" role="menuitem" data-off="1">${I.off}<b>Watch offline</b></button>` : ''));
  paintOff(cur);
@@ -429,20 +500,55 @@ const PER = 12, seasonOf = e => VEDAS ? (e.season || 1) : Math.ceil(e.n / PER), 
 let ALL = [], EPS = [], SEASON = HERE, io = null, cur = -1, muted = false, unlocked = false, tt;
 const toast = t => { document.getElementById('hint').style.opacity = 0; toastEl.textContent = t; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('on'), 3200); };
 
+/* full screen sits at the right end of the bottom bar, as on YouTube, and its icon shows what a tap will do */
+const fsBtn = () => document.fullscreenElement ? `aria-label="Leave full screen">${I.fsx}` : `aria-label="Full screen">${I.fs}`;
+document.addEventListener('fullscreenchange', () => { const on = !!document.fullscreenElement; feed.querySelectorAll('.fsb').forEach(b => { b.innerHTML = on ? I.fsx : I.fs; b.setAttribute('aria-label', on ? 'Leave full screen' : 'Full screen'); }); });
 function slideHTML(e, k){
- return `<section class="slide" data-k="${ALL.indexOf(e)}" data-i="${k}" id="${esc(e.id)}"><div class="stage">
+ return `<section class="slide" data-k="${ALL.indexOf(e)}" data-i="${k}" id="${esc(e.id)}"><div class="stage${audioMode ? ' aonly' : ''}">
   <img src="${esc(e.poster)}" alt="" loading="${k < 2 ? 'eager' : 'lazy'}">
   <button class="tap" aria-label="Play or pause ${esc(e.title)}"></button>
   <div class="shade"></div>
   <div class="meta"><small>Season ${seasonOf(e)} · Episode ${epIn(e)} · ${esc(e.len)}</small>${lockChip(e)}${e.langs ? `<button class="lgchip" aria-label="Change language">${chipText(e)}</button>` : ''}<h2>${esc(tr(e, 'title'))}</h2><p>${esc(tr(e, 'nugget'))}</p></div>${e.langs ? '<div class="dcap" aria-live="polite"></div>' : ''}
   <div class="rail">
-   <button class="act shb" aria-label="Share ${esc(e.title)}">${I.share}<span>Share</span></button>
    <button class="act snd" aria-label="Sound on or off">${muted ? I.mute : I.snd}<span>${muted ? 'Sound off' : 'Sound on'}</span></button>
    ${e.langs ? `<button class="act lgb" aria-label="Language" aria-haspopup="true" aria-pressed="${langOf(e) !== 'en'}"><b>${langOf(e) === 'en' ? 'अ' : 'A'}</b><span>Language: ${esc(LANGS[langOf(e)] || langOf(e))}</span></button>` : ''}
    <button class="act audb" aria-label="Audio only" aria-pressed="${audioMode}">${I.head}<span>${audioMode ? 'Audio only: on' : 'Audio only: off'}</span></button>
+   <button class="act shb" aria-label="Share ${esc(e.title)}">${I.share}<span>Share</span></button>
    <button class="act qb" aria-label="Settings" aria-haspopup="true">${I.gear}<span>Settings</span><i class="hd" hidden>HD</i></button>
-   <button class="act fsb" aria-label="Full screen">${I.fs}<span>Full screen</span></button>
-  </div><div class="skip l">&#9664;&#9664;<br>10 s</div><div class="skip r">&#9654;&#9654;<br>10 s</div><div class="clock"></div><div class="ctl"><button class="ppb" aria-label="Play">${I.ppPlay}</button><span class="ct cur">0:00</span><div class="bar" role="slider" tabindex="0" aria-label="Seek in ${esc(e.title)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i><b></b></div><span class="ct len">${esc(e.len)}</span></div></div></section>`;
+  </div><div class="skip l"><span class="arr"><i></i><i></i><i></i></span><span class="n">10 seconds</span></div><div class="skip r"><span class="arr"><i></i><i></i><i></i></span><span class="n">10 seconds</span></div><button class="skb l" data-skb="-10" aria-label="Back 10 seconds"><b>${I.b10}</b>or double-tap</button><button class="skb r" data-skb="10" aria-label="Forward 10 seconds"><b>${I.f10}</b>or double-tap</button><div class="clock"></div>${audHTML(e)}<div class="ctl"><button class="ppb" aria-label="Play">${I.ppPlay}</button><span class="ct cur">0:00</span><div class="bar" role="slider" tabindex="0" aria-label="Seek in ${esc(e.title)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i><b></b></div><span class="ct len">${esc(e.len)}</span><button class="fsb" ${fsBtn()}</button>${axHTML(e, k)}</div></div></section>`;
+}
+/* ---------- the audio screen: cover, episode details, big controls, speed and a sleep timer ---------- */
+const SPEEDS = [0.75, 1, 1.25, 1.5]; let SPEED = 1; try { SPEED = SPEEDS.includes(+localStorage.getItem('wotw.speed')) ? +localStorage.getItem('wotw.speed') : 1; } catch(e){}
+let SLEEP = 0;   // 0 off, 'end' = when this episode ends, else the time (ms) to stop at
+function audHTML(e){
+ return `<div class="aud"><img class="abg" src="${esc(e.poster)}" alt="" loading="lazy"><div class="cov"><img src="${esc(e.poster)}" alt="" loading="lazy"></div>`
+  + `<small><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>Season ${seasonOf(e)} · Episode ${epIn(e)}</small>${lockChip(e)}<h2>${esc(tr(e, 'title'))}</h2><p class="nug">${esc(tr(e, 'nugget'))}</p>`
+  + (e.langs ? `<button class="lgchip" aria-label="Change language">${chipText(e)}</button>` : '')
+  + (e.blurb ? `<button class="blu" aria-expanded="false" aria-label="About this episode: ${esc(e.blurb)}">${esc(e.blurb)}</button>` : '') + `</div>`;
+}
+const speedText = () => String(SPEED).replace(/^0/, '') + '×';
+const sleepText = () => SLEEP === 'end' ? 'At the end' : SLEEP ? Math.max(1, Math.ceil((SLEEP - Date.now()) / 60000)) + ' min' : 'Sleep';
+function axHTML(e, k){
+ return `<button class="ax pv" data-ax="prev" aria-label="Previous episode"${k ? '' : ' disabled'}>${I.prev}</button><button class="ax b10" data-ax="back" aria-label="Back 10 seconds">${I.b10}</button>`
+  + `<button class="ax f10" data-ax="fwd" aria-label="Forward 10 seconds">${I.f10}</button><button class="ax nx" data-ax="next" aria-label="Next episode"${k + 1 < EPS.length ? '' : ' disabled'}>${I.next}</button>`
+  + `<div class="axr"><button class="ax" data-ax="speed" aria-haspopup="true"><b>${speedText()}</b>Speed</button><button class="ax" data-ax="sleep" aria-haspopup="true">${I.moon}<span>${sleepText()}</span></button>`
+  + `<button class="ax vid" data-ax="video" aria-label="Back to video">${I.film}Video</button><button class="ax shb" aria-label="Share ${esc(e.title)}">${I.share}Share</button><button class="ax" data-ax="set" aria-haspopup="true">${I.gear}Settings</button></div>`;
+}
+function setSleep(x){ SLEEP = x; paintAx(); }
+function paintAx(){ const a = sleepText(), b = speedText(); feed.querySelectorAll('[data-ax=sleep] span').forEach(n => { if (n.textContent !== a) n.textContent = a; }); feed.querySelectorAll('[data-ax=speed] b').forEach(n => { if (n.textContent !== b) n.textContent = b; }); }
+function setSpeed(x){ SPEED = x; try { localStorage.setItem('wotw.speed', x); } catch(e){} AUD.defaultPlaybackRate = AUD.playbackRate = x; paintAx(); }
+AUD.defaultPlaybackRate = AUD.playbackRate = SPEED;
+function audMenu(st, label, items){
+ const open = st.querySelector('.qm')?.getAttribute('aria-label') === label; st.querySelector('.lgm')?.remove(); if (open) return;
+ openMenu(st, label, `<span class="qhead">${label}</span>` + items);
+}
+const speedMenu = st => audMenu(st, 'Speed', SPEEDS.map(x => `<button role="menuitemradio" data-speed="${x}" aria-checked="${x === SPEED}"><b>${x === 1 ? 'Normal' : x + '×'}</b></button>`).join(''));
+const sleepMenu = st => audMenu(st, 'Sleep timer', [[0, 'Off'], [5, '5 minutes'], [15, '15 minutes'], [30, '30 minutes'], ['end', 'When this episode ends']].map(([x, t]) => `<button role="menuitemradio" data-sleep="${x}" aria-checked="${x === SLEEP}"><b>${t}</b></button>`).join(''));
+/* audio only on or off, for every slide, so the next episode already shows the right screen while swiping */
+function setAudio(on){
+ audioMode = on; bgAudio = false; try { localStorage.setItem('wotw.audio', on ? '1' : '0'); } catch(e){}
+ unlocked = true; if (on){ muted = false; syncSound(); document.getElementById('hint').style.opacity = 0; } else SLEEP = 0;
+ paintAx(); syncAudio(); reopen(); (slide(cur)?.querySelector(on ? '.ppb' : '.audb'))?.focus({preventScroll: true});
 }
 /* ---------- watch progress (progress.js keeps it in the browser and syncs it for signed-in viewers) ---------- */
 const PROG = window.WOTW_PROG, PARAM_T = Math.max(0, parseFloat(QS.get('t')) || 0), PARAM_R = (QS.get('r') || '').toLowerCase();
@@ -522,7 +628,7 @@ function openSeason(x, id){
 function slide(k){ return feed.querySelector(`.slide[data-i="${k}"]`); }
 function activate(k, opt = {}){
  if (k === cur && !opt.force) return;
- if (cur >= 0){ const old = slide(cur); const m = old && old.querySelector('video,audio'); if (m){ if (PROG && m.currentTime > 0 && EPS[cur]) PROG.tick(EPS[cur], m.currentTime, m.duration); m.pause(); dropHls(m); m.remove(); } old && old.querySelectorAll('.nudge,.nextin,.tf,.qz,.qzf,.qzc,.lgm').forEach(n => n.remove()); netHide(); clearInterval(nextT); old && old.querySelector('.stage').classList.remove('playing', 'aonly'); }
+ if (cur >= 0){ const old = slide(cur); const m = old && old.querySelector('video,audio'); if (m){ if (PROG && m.currentTime > 0 && EPS[cur]) PROG.tick(EPS[cur], m.currentTime, m.duration); m.pause(); dropHls(m); m.remove(); } old && old.querySelectorAll('.nudge,.nextin,.qz,.qzf,.qzc,.lgm').forEach(n => n.remove()); netHide(); clearInterval(nextT); old && old.querySelector('.stage').classList.remove('playing'); if (!audioMode) old && old.querySelector('.stage').classList.remove('aonly'); }
  cur = k;
  grid.querySelectorAll('button[data-id]').forEach(b => b.setAttribute('aria-current', b.dataset.id === EPS[k].id ? 'true' : 'false'));
  try { history.replaceState(null, '', CLEAN + '#' + EPS[k].id); } catch(e){}
@@ -534,7 +640,6 @@ function activate(k, opt = {}){
   v.setAttribute('controlslist', 'nodownload nofullscreen noremoteplayback'); v.disableRemotePlayback = true; v.draggable = false; // picture-in-picture stays allowed: it shows just the 9:16 video, no page or black sides
  }
  v.preload = 'auto'; v.muted = muted;
- if (useAudio) titlePage(st, e, k);
  st.classList.toggle('aonly', useAudio);
  st.insertBefore(v, st.querySelector('.tap'));
  const play = opt.play ?? unlocked;
@@ -603,15 +708,17 @@ function activate(k, opt = {}){
  if (EPS[k + 1]) (useAudio ? videoUrl(EPS[k + 1], 'audio', langOf(EPS[k + 1])) : streamOf(EPS[k + 1], langOf(EPS[k + 1]))).catch(() => {});
  if (!useAudio && !NATIVE_HLS) hlsLib().catch(() => {});
  v.ontimeupdate = () => {
+  if (useAudio && SLEEP){ if (SLEEP !== 'end' && Date.now() >= SLEEP){ setSleep(0); userPaused = true; v.pause(); return; } paintAx(); }
   paint(st, v); capAt(st, v.currentTime); posState(v); if (PROG && v.currentTime > 0) PROG.tick(e, v.currentTime, v.duration); };
  if (window.WOTW_QUIZ && e.quiz) WOTW_QUIZ.attach(st, v, e);   // tap-to-answer sums (Numbers), quiz.js
- v.onplay = () => { st.querySelectorAll('.nudge,.nextin').forEach(n => n.remove()); if (NET && NET.k === k && !offNow()) netHide(); clearInterval(nextT); if (PROG && !counted){ counted = true; PROG.played(e, {l: lang, a: useAudio}); } userPaused = false; ppIcon(st, true); st.classList.add('playing'); document.body.classList.add('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'playing'; };
+ v.onplay = () => { if (SLEEP && SLEEP !== 'end' && Date.now() >= SLEEP) setSleep(0); st.querySelectorAll('.nudge,.nextin').forEach(n => n.remove()); if (NET && NET.k === k && !offNow()) netHide(); clearInterval(nextT); if (PROG && !counted){ counted = true; PROG.played(e, {l: lang, a: useAudio}); } userPaused = false; ppIcon(st, true); st.classList.add('playing'); document.body.classList.add('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'playing'; };
  v.onpause = () => { if (PROG && !v.ended){ PROG.tick(e, v.currentTime, v.duration); PROG.flush(); } ppIcon(st, false); st.classList.remove('playing'); document.body.classList.remove('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'paused'; };
  const finish = () => {
   if (PROG) PROG.done(e, v.duration);
   // the moment people most want to pass a lesson on: right after it lands
   const fg = !document.hidden && !useAudio;
   if (fg && !st.querySelector('.nudge')) st.insertAdjacentHTML('beforeend', `<button class="nudge" data-share="1">${I.share.replace('width="22" height="22"', 'width="18" height="18" style="vertical-align:-3px;margin-right:6px"')}Share this lesson</button>`);
+  if (useAudio && SLEEP === 'end'){ setSleep(0); userPaused = true; return; }
   if (!auto) return;
   if (k + 1 >= EPS.length){ feed.querySelector('.fin-s')?.scrollIntoView({behavior: 'smooth'}); return; }
   if (!fg){ activate(k + 1, {play: true}); slide(k + 1).scrollIntoView(); return; } // keep playing with the screen off
@@ -665,25 +772,6 @@ function lockChip(e){
  return `<span class="lockc">&#128274; ${f.video && f.audio ? 'Members' : f.video ? 'Video for members · audio free' : 'Audio for members · video free'}</span>`;
 }
 function media(){ return cur >= 0 ? slide(cur)?.querySelector('video,audio') : null; }
-/* audio only: show the episode's title page (the opening frame of its video) instead of a mid-story frame.
-   A detached video loads just that moment, it is painted onto a canvas, then the video is dropped. */
-const TITLE_AT = SERIES === 'vedas' ? 5.5 : 3;
-function titlePage(st, e, k){
- videoUrl(e, 'video').then(u => {
-  if (cur !== k) return;
-  const t = document.createElement('video'); t.muted = true; t.playsInline = true; t.preload = 'auto';
-  const done = () => { t.removeAttribute('src'); t.load(); };
-  t.onseeked = () => {
-   if (cur !== k || !st.classList.contains('aonly')) return done();
-   const c = document.createElement('canvas'); c.className = 'tf'; c.width = t.videoWidth || 540; c.height = t.videoHeight || 960;
-   try { c.getContext('2d').drawImage(t, 0, 0, c.width, c.height); st.querySelector('.tf')?.remove(); st.querySelector('img').after(c); } catch(err){}
-   done();
-  };
-  t.onloadedmetadata = () => { t.currentTime = Math.min(TITLE_AT, (t.duration || 10) / 2); };
-  t.onerror = done;
-  t.src = u;
- }).catch(() => {});   // locked video: the poster stays
-}
 /* ---------- languages: dubbed captions (WebVTT) and the chooser ---------- */
 const vttCache = {};
 function parseVTT(txt){
@@ -733,7 +821,8 @@ function setLang(l, e){
  feed.querySelectorAll('.slide[data-i]').forEach(s => {
   const x = EPS[+s.dataset.i]; if (!x) return;
   s.querySelector('.meta h2').textContent = tr(x, 'title'); s.querySelector('.meta p').textContent = tr(x, 'nugget');
-  const c = s.querySelector('.lgchip'); if (c) c.innerHTML = chipText(x);
+  s.querySelector('.aud h2').textContent = tr(x, 'title'); s.querySelector('.aud .nug').textContent = tr(x, 'nugget');
+  s.querySelectorAll('.lgchip').forEach(c => { c.innerHTML = chipText(x); });
   const b = s.querySelector('.lgb'); if (b){ const on = langOf(x) !== 'en'; b.setAttribute('aria-pressed', on); b.querySelector('b').textContent = on ? 'A' : 'अ'; b.querySelector('span').textContent = 'Language: ' + (LANGS[langOf(x)] || langOf(x)); }
  });
  unlocked = true; reopen();
@@ -773,7 +862,7 @@ document.addEventListener('visibilitychange', () => {
   if (/Android/i.test(navigator.userAgent) && document.pictureInPictureEnabled) setTimeout(go_, 500); else go_(); }
  else if (bgAudio){ bgAudio = false; reopen(); }
 });
-function syncAudio(){ feed.querySelectorAll('.audb').forEach(b => { b.setAttribute('aria-pressed', audioMode); b.querySelector('span').textContent = audioMode ? 'Audio only: on' : 'Audio only: off'; }); }
+function syncAudio(){ document.body.classList.toggle('audm', audioMode); feed.querySelectorAll('.slide[data-i] .stage').forEach(s => s.classList.toggle('aonly', audioMode)); feed.querySelectorAll('.audb').forEach(b => { b.setAttribute('aria-pressed', audioMode); b.querySelector('span').textContent = audioMode ? 'Audio only: on' : 'Audio only: off'; }); }
 function go(k){ if (k >= EPS.length){ feed.querySelector('.fin-s')?.scrollIntoView({behavior: 'smooth'}); return; } k = Math.max(0, k); slide(k).scrollIntoView({behavior: 'smooth'}); }
 function syncSound(){ feed.querySelectorAll('.snd').forEach(b => b.innerHTML = (muted ? I.mute : I.snd) + `<span>${muted ? 'Sound off' : 'Sound on'}</span>`); }
 const mmss = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
@@ -781,7 +870,7 @@ function paint(st, v){
  const p = v.duration ? v.currentTime / v.duration * 100 : 0, b = st.querySelector('.bar');
  b.querySelector('i').style.width = p + '%'; b.querySelector('b').style.left = p + '%'; b.setAttribute('aria-valuenow', Math.round(p));
  st.querySelector('.clock').textContent = mmss(v.currentTime) + ' / ' + mmss(v.duration);
- st.querySelector('.ct.cur').textContent = mmss(v.currentTime); if (v.duration) st.querySelector('.ct.len').textContent = mmss(v.duration);
+ st.querySelector('.ct.cur').textContent = mmss(v.currentTime); if (v.duration) st.querySelector('.ct.len').textContent = st.classList.contains('aonly') ? '-' + mmss(v.duration - v.currentTime) : mmss(v.duration);
 }
 function ppIcon(st, on){ const b = st.querySelector('.ppb'); if (b){ b.innerHTML = on ? I.ppPause : I.ppPlay; b.setAttribute('aria-label', on ? 'Pause' : 'Play'); } }
 let seekTip;
@@ -789,7 +878,7 @@ function seekBy(d, side){
  const st = slide(cur)?.querySelector('.stage'), v = st?.querySelector('video,audio'); if (!v || !v.duration) return;
  v.currentTime = Math.max(0, Math.min(v.duration - 0.2, v.currentTime + d)); paint(st, v);
  st.classList.add('seeking'); clearTimeout(seekTip); seekTip = setTimeout(() => st.classList.remove('seeking'), 1200);
- if (side){ const k = st.querySelector('.skip.' + side); k.classList.add('on'); clearTimeout(k._t); k._t = setTimeout(() => k.classList.remove('on'), 450); }
+ if (side){ const k = st.querySelector('.skip.' + side); k._n = k.classList.contains('on') ? k._n + Math.abs(d) : Math.abs(d); k.querySelector('.n').textContent = k._n + ' seconds'; k.classList.add('on'); clearTimeout(k._t); k._t = setTimeout(() => k.classList.remove('on'), 700); }
 }
 let lastTap = 0, lastSide = '', skipping = false;
 function tapAt(ev){
@@ -797,7 +886,7 @@ function tapAt(ev){
  const now = Date.now(), dbl = side === lastSide && now - lastTap < 320, quick = side && dbl;
  lastTap = now; lastSide = side;
  if (dbl && !side){ lastTap = 0; toggle(); unlocked = true; return bigScreen(); } // double tap in the middle: undo the pause, full screen on/off
- if (quick){ if (!skipping) toggle(); skipping = true; unlocked = true; return seekBy(side === 'l' ? -10 : 10, side); } // double tap: undo the pause, skip 10 s
+ if (quick){ if (!skipping) toggle(); skipping = true; unlocked = true; try { localStorage.setItem('wotw.dtap', '1'); } catch(e){} return seekBy(side === 'l' ? -10 : 10, side); } // double tap: undo the pause, skip 10 s
  skipping = false; toggle();
 }
 feed.addEventListener('pointerdown', ev => {
@@ -847,7 +936,17 @@ feed.addEventListener('click', ev => {
  if (ev.target.closest('.netoff')){ if (ev.target.closest('.nrt')){ unlocked = true; if (offNow()){ const sm = ev.target.closest('.netoff').querySelector('small'); if (sm) sm.textContent = 'Still no internet. We keep checking and carry on by ourselves.'; } else netBack(); } return; }
  if (ev.target.closest('.tap')) return tapAt(ev);
  if (ev.target.closest('.ppb')) return toggle();
- if (ev.target.closest('.audb')){ audioMode = !audioMode; bgAudio = false; try { localStorage.setItem('wotw.audio', audioMode ? '1' : '0'); } catch(e){} unlocked = true; syncAudio(); reopen(); toast(audioMode ? 'Audio only: the story keeps playing with the screen off.' : 'Back to video.'); return; }
+ const sk = ev.target.closest('.skb'); if (sk) return seekBy(+sk.dataset.skb, +sk.dataset.skb < 0 ? 'l' : 'r');
+ if (ev.target.closest('.audb')) return setAudio(true);
+ const ax = ev.target.closest('[data-ax]');
+ if (ax){ const st = slide(k).querySelector('.stage'), a = ax.dataset.ax;
+  if (a === 'video') return setAudio(false);
+  if (a === 'back' || a === 'fwd') return seekBy(a === 'back' ? -10 : 10);
+  if (a === 'prev' || a === 'next'){ unlocked = true; return go(a === 'prev' ? k - 1 : k + 1); }
+  if (a === 'speed') return speedMenu(st);
+  if (a === 'sleep') return sleepMenu(st);
+  return st.querySelector('.qm[aria-label=Settings]') ? st.querySelector('.qm').remove() : settingsMenu(st); }
+ const blu = ev.target.closest('.blu'); if (blu){ blu.setAttribute('aria-expanded', blu.parentNode.classList.toggle('open')); return; }
  if (ev.target.closest('.snd')){ muted = !muted; const v = slide(cur).querySelector('video,audio'); if (v) v.muted = muted; unlocked = true; syncSound(); if (v && v.paused) v.play().catch(()=>{}); return; }
  const lb = ev.target.closest('.lgm:not(.qm) button');
  if (lb){ const st = slide(k).querySelector('.stage'), e = EPS[k]; st.querySelector('.lgm')?.remove();
@@ -857,6 +956,8 @@ feed.addEventListener('click', ev => {
  if (ev.target.closest('.lgb')){ const st = slide(k).querySelector('.stage'); return st.querySelector('.lgm:not(.qm)') ? st.querySelector('.lgm:not(.qm)').remove() : langMenu(st, EPS[k]); }
  const qq = ev.target.closest('.qm button');
  if (qq){ const st = slide(k).querySelector('.stage');
+  if (qq.dataset.speed){ setSpeed(+qq.dataset.speed); st.querySelector('.qm')?.remove(); return; }
+  if (qq.dataset.sleep){ const x = qq.dataset.sleep; setSleep(x === 'end' ? x : +x ? Date.now() + x * 60000 : 0); st.querySelector('.qm')?.remove(); return; }
   if (qq.dataset.qopen) return qualityMenu(st);
   if (qq.dataset.qhome) return settingsMenu(st);
   if (qq.dataset.auto){ auto = !auto; try { localStorage.setItem('wotw.autonext', auto ? '1' : '0'); } catch(e){} qq.setAttribute('aria-checked', auto); qq.innerHTML = autoRow(); return; }
@@ -897,6 +998,8 @@ document.getElementById('list').addEventListener('click', () => { drawer.classLi
 document.getElementById('close').addEventListener('click', () => drawer.classList.remove('on'));
 grid.addEventListener('click', ev => { const b = ev.target.closest('button[data-id]'); if (!b) return; drawer.classList.remove('on'); unlocked = true; const e = ALL.find(x => x.id === b.dataset.id); openSeason(seasonOf(e), e.id); });
 document.getElementById('seas').addEventListener('click', ev => { const b = ev.target.closest('button[data-season]'); if (b) openSeason(+b.dataset.season); });
+try { if (localStorage.getItem('wotw.dtap') === '1') document.getElementById('hint').classList.add('known'); } catch(e){}   // they already double-tap: only the swipe hint
+if (audioMode){ document.body.classList.add('audm'); document.getElementById('hint').style.opacity = 0; }   // the hint is about the video's gestures
 setTimeout(() => document.getElementById('hint').style.opacity = 0, 6000);
 Promise.all([fetch(DATA).then(r => r.json()).then(l => window.WOTW && window.WOTW.shown ? window.WOTW.shown(l) : l), VAPI ? fetch('/api/paywall').then(r => r.ok ? r.json() : {}).catch(() => ({})) : {}]).then(([list, lock]) => { LOCK = lock || {}; ALL = list.filter(e => e && e.video).map(e => ({...e, src: VAPI ? '' : VBASE + e.video})).sort((a, b) => a.n - b.n); for (const e of ALL) PAGES[seasonOf(e)] = '/season?s=' + seasonOf(e) + QSER; if (!PAGES[HERE]) PAGES[HERE] = '/season?s=' + HERE + QSER; const h = ALL.find(e => '#' + e.id === location.hash); SEASON = HERE; if (h) startId = h.id; if (h && PROG && PARAM_R) PROG.noteRef(h.id, PARAM_R, PARAM_T); render(); if (h) openSeason(SEASON, h.id); if (PROG) PROG.pull().then(ok => ok && paintBars()); })
  .catch(() => { feed.innerHTML = '<div class="empty">Could not load the episode list. Reload the page.</div>'; });
@@ -908,7 +1011,7 @@ Promise.all([fetch(DATA).then(r => r.json()).then(l => window.WOTW && window.WOT
  const busy = () => document.querySelector('.drawer.on, .igd.on, .bar.drag');
  // only while a video plays (body.vplay): a paused video keeps all its text, captions and controls on screen
  const playing = () => B.classList.contains('vplay');
- const calm = () => { if (!B.classList.contains('fs') || !playing()) return; if (!busy()) B.classList.add('calm'); else arm(); };
+ const calm = () => { if (!B.classList.contains('fs') || B.classList.contains('audm') || !playing()) return; if (!busy()) B.classList.add('calm'); else arm(); };
  const arm = () => { clearTimeout(t); if (playing()) t = setTimeout(calm, IDLE); };
  const wake = () => { B.classList.remove('calm'); if (B.classList.contains('fs')) arm(); };
  // pausing brings everything back at once; playing again starts the quiet timer

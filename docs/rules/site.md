@@ -44,8 +44,17 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   of the MP4 he was sent "should be good enough"). It replaces his 2026-12-19 Message toggle: every video in every series
   plays to its own end, and the player ignores `storyEnd` in `episodes.json`.
 - **Few buttons on the video** (Kunal 2026-12-22: "so that there are less buttons on the screen"). The rail holds only
-  Share, Sound, Language (dubbed episodes), Audio only, Settings (gear) and Full screen. **Quality, Auto next and Watch
+  Sound, Language (dubbed episodes), Audio only, Share and Settings (gear), in that order: Share sits just above the gear. **Full screen** sits at the right end of the
+  bottom bar, after the length, and its icon changes while full screen is on, as on YouTube. **Quality, Auto next and Watch
   offline live inside the gear** (`settingsMenu` in `season.html`). A new player option goes in the gear, not on the rail.
+- **Audio only is its own screen**, like an audiobook app but in our own style (Kunal 2026-12-22: "all the information
+  about the episode is given along with the ... controls"): cover (the poster's lower part, no caption), season and
+  episode, title, nugget, blurb, and big controls with previous, 10 s back, play, 10 s forward, next, speed, sleep timer,
+  Video, Share, Settings. Never show a video frame there. "Video" goes back to the normal player at the same moment.
+- **Double-tap is shown, not hidden** (Kunal 2026-12-22, "similar to how it is done in YouTube"): both sides show a
+  double-tap hint when the page opens, until the viewer has used it once on that device; a paused video shows 10 s
+  buttons on both sides; a double tap shows a ripple with the seconds added up.
+- **The share message can be edited** before sending (Kunal 2026-12-22), with a pencil icon; the link stays separate.
 - "Auto next" is on by default: never claim "no autoplay". Never show a badge or certificate the site hasn't earned.
 
 ## Settings and security
