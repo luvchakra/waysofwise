@@ -375,7 +375,7 @@ def street_lamp(ctx, t, on=1.0):
 
 
 def alley(ctx, t, tod='dusk', mud=0.8, glow=None, props=True, wet=1.0, crow_state=None, ripple=0.0, rain=True,
-          puddle_on=True):
+          puddle_on=True, scrap=True):
     P = TOD[tod]
     glow = P['glow'] if glow is None else glow
     sky(ctx, t, tod)
@@ -385,7 +385,8 @@ def alley(ctx, t, tod='dusk', mud=0.8, glow=None, props=True, wet=1.0, crow_stat
     wires(ctx, t)
     street_lamp(ctx, t, P['lamp'])
     if props:
-        scrap_pile(ctx, 612, 1062, 0.42)
+        if scrap:   # off when a head sits right in front of it (the pile then looks like a hat)
+            scrap_pile(ctx, 612, 1062, 0.42)
         crate(ctx, 250, 1280, 70, 60)
         crate(ctx, 262, 1222, 54, 50, '#b98a5a')
         dustbin(ctx, 150, 1360, 0.75)
