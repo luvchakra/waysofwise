@@ -1,6 +1,7 @@
 """Staging helpers for the 2026-12-22 remakes (Episode(rules=True, tts='eleven')): close faces, two-shots, frowns and
 tears, as first made for ep01/ep02. Import after the engine: from whisker.remake import *"""
 import math
+import os
 from .engine import Actor, CAST, FnCam, depth_scale, ease, lerp, move, smooth
 from . import rules
 
@@ -47,6 +48,15 @@ def during(actor, t0=0, t1=1e9, hide=(0, 0)):
     draw = actor.draw
     actor.draw = lambda ctx, tl, *a: draw(ctx, tl, *a) if t0 <= tl < t1 and not hide[0] <= tl < hide[1] else None
     return actor
+
+
+def soften(EP, *names, reel=()):
+    """These shots start with a short dip to black (no extra time). Use it wherever a cat's place or pose changes between two
+    shots and nobody is seen moving: a hard cut there looks as if a piece of the video is missing. reel: shots that only
+    need it in the 2:59 copy, because the shot before them is left out there."""
+    names += tuple(reel) if os.environ.get('WHISKER_REEL') == '1' else ()
+    for n in names:
+        next(s for s in EP.shots if s.name == n).fade = True
 
 
 def tear(char, at, scale=None, side=1, **k):

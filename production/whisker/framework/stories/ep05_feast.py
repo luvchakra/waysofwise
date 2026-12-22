@@ -352,7 +352,7 @@ _drag.actors[1] = type('DragTiger', (Actor,), {
 # ---- with a jar on
 EP.shot('hurt', lines=['w1', 't2'], pre=0.3, gap=0.3, post=0.4, music='sad', **NOPUD, cam=two(1.7, 1.9), **JH,
         actors=[Actor('whisker', 'walk', at=(170, 1790), to=W_SIT, move=(0.0, 1.4), then='sit', look=(0.8, 0.2), eye=1, brows=-0.7),
-                T_H(look=ease_look((0.6, 0.6), (-0.8, 0), 1.4, 2.2), brows=lambda tl, d: 0.9 if tl < 4.2 else -0.8, smile=-1.5)])
+                T_H(look=ease_look((0.6, 0.6), (-0.8, 0), 1.4, 2.2), brows=lambda tl, d: 0.9 if tl < 5.4 else -0.8, smile=-1.5)])
 EP.shot('not_laughing', lines=['w2'], pre=0.2, post=0.2, **NOPUD, cam=close('whisker', W_SIT, 1.9, 2.2), **JH,
         actors=[W_S(look=TO_R, eye=0.85, brows=-0.6, smile=0.5, tilt=0.08), T_H(look=TO_L, **SAD)])
 EP.shot('for_ever', lines=['t3'], pre=0.2, post=0.4, **NOPUD, cam=close('tiger', T_HELP, 1.9, 2.4), props_front=[jar_help(), tear('tiger', T_HELP, side=-1, a=ease(0, 1, 2.5, 3.5))],
@@ -395,8 +395,8 @@ M_AT = (832, 1735)
 EP.shot('paratha', lines=['m1'], pre=0.9, post=0.3, **NOPUD, rays=0.6, cam=move((600, 1580, 1.45), (600, 1590, 1.55)),
         props_front=[JAR_REST, ('paratha', M_AT[0] - 70, 1712, 0.55, dict(show=lambda tl, d: 1 if tl > 1.5 else 0))],
         actors=[W_S(look=TO_R, smile=0.9), Actor('megh', 'walk', at=(1200, 1770), to=M_AT, move=(0, 1.5), face=-1, then='sit', look=(-0.7, 0.1), smile=1), T_F(look=(0.8, 0), eye=1, brows=-0.3, smile=0.6)])
-EP.shot('all_here', lines=['t10'], pre=0.2, post=0.7, **NOPUD, rays=0.6, cam=close('tiger', T_FREE, 1.8, 2.3), **REST,
-        actors=[W_S(look=TO_R, smile=1), T_F(look=lambda tl, d: (0.7, 0) if tl < 1.4 else (math.sin((tl - 1.4) * 1.1) * -0.7, -0.2), eye=1, smile=ease(0.3, 1.2, 4, 9))])
+EP.shot('all_here', lines=['t10'], pre=0.2, post=0.7, **NOPUD, rays=0.6, cam=move((750, 1610, 1.75), (755, 1605, 1.95)), **REST,
+        actors=[Actor('megh', 'sit', at=M_AT, look=(-0.7, 0.1), smile=1), T_F(look=lambda tl, d: (0.7, 0) if tl < 1.4 else (math.sin((tl - 1.4) * 1.1) * -0.7, -0.2), eye=1, smile=ease(0.3, 1.2, 4, 9))])
 EP.shot('feast', lines=['n7'], pre=0.4, post=0.8, **NOPUD, rays=0.55, cam=move((575, 1610, 1.6), (575, 1585, 1.5)),
         props_front=[('paratha', 590, 1795, 1.7, dict(parts=3, spread=ease(0, 1, 0.8, 2.6)))],
         actors=[Actor('megh', 'sit', at=(820, 1745), look=(-0.6, 0.6), smile=0.8, eye=0.75), Actor('whisker', 'sit', at=(345, 1765), look=(0.6, 0.6), smile=0.8, eye=0.6),
@@ -422,6 +422,9 @@ EP.shot('have_it', lines=['t12'], pre=0.3, post=4.2, **SPARROW, music='home', ca
 story_end(EP, 't12')
 EP.shot('end', lines=['w10'], pre=0.8, post=3.5, **NOPUD, tod='sunset', rays=0.5, music='wise', cam=move((580, 1440, 1.25), (580, 1430, 1.36)),
         actors=[Actor('whisker', 'sit', at=(400, 1760), look=EYES, eye=0.8, smile=0.9), Actor('tiger', 'curl', at=(640, 1790), eye=0.0, smile=1)])
+
+# time passes or the place changes here: dip to black instead of a hard cut
+soften(EP, 'reach', 'drag', 'hurt', 'letgo', 'hello_paw', 'feast', 'tiger_asks')
 
 # the 2:59 download copy: the stuck paw, the blue wool, letting go, the sunny day and the sparrow stay
 from whisker import rules  # noqa: E402

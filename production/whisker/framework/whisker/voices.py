@@ -234,7 +234,7 @@ def _synth_eleven(text, vkey):
     # the 2:59 Reel copy speaks a touch faster, pitch kept (as ep37's)
     fast = os.environ.get('WHISKER_REEL') == '1'
     path = os.path.join(CACHE, os.path.basename(src)[:-4] + ('_e1x110.wav' if fast else '_e1.wav'))
-    if not os.path.exists(path):
+    if not os.path.exists(path) or os.path.getmtime(path) < os.path.getmtime(src):   # made, or cut again
         with tempfile.NamedTemporaryFile(suffix='.wav', delete=False) as tf:
             out = tf.name
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-af',

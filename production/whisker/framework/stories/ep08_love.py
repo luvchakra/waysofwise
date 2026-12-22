@@ -515,7 +515,9 @@ EP.shot('flies', lines=['n8'], pre=0.5, post=1.2, **UP, sfx=[(0.3, 'chirp')], ca
         props_back=[NEEM_B, DRUM2, SP1, SP2, chick(GX, GY, ease(0.72, 0.55, 1.6, 5.6), grown=1, face=lambda tl, d: -1 if tl < 1.3 else 1, flap=flapping(1.5, 6.5), show=lambda tl, d: 1 if tl < 6.5 else 0, tilt=lambda tl, d: -0.35 if 1.5 < tl else 0)],
         actors=[T_D(look=ease_look((0.8, 0.3), (0.5, -0.9), 1.6, 4), brows=-0.8, smile=0.3, eye=1)])
 EP.shot('tiger_asks', lines=['t10'], pre=0.4, post=1.8, music='sad', **{**UP, 'props_front': [NEEM_F, cry('tiger', TD2, 0.78)]}, cam=close('tiger', TD2, 1.8, 2.3, 0.78), props_back=[NEEM_B, DRUM2], actors=[T_D(look=ease_look((0, 0.6), EYES, 0.4, 1.2), eye=0.95, brows=-0.9, smile=-0.4, tilt=ease(0, 0.1, 2, 3.4))])
-EP.shot('right_here', lines=['w8'], pre=0.2, post=0.8, **NOPUD, cam=cw(1.9, 2.2), **D1, actors=[W_CARD(look=ease_look((-0.4, -0.7), EYES, 1.2, 2), eye=0.8, brows=-0.6, smile=0.6)])
+EP.shot('right_here', lines=['w8'], pre=1.5, post=0.8, **UP, cam=move((420, 1500, 1.55), (420, 1510, 1.7)), props_back=[NEEM_B, DRUM2],
+        actors=[T_D(look=(0.7, 0.3), eye=0.8, brows=-0.8, smile=ease(-0.8, 0.2, 2, 4)),
+                Actor('whisker', 'walk', at=(1150, 1800), to=(560, 1790), move=(0, 1.5), face=-1, then='sit', look=(-0.7, -0.6), eye=0.8, brows=-0.6, smile=0.6)])
 
 # ---- he comes back
 LX, LY = fly(LEAVES, NOSE2, 7.0, 9.2, arc=-40, wob=10)
@@ -524,7 +526,7 @@ T_L = lambda **k: Actor('tiger', 'curl', at=TLIE2, scale=0.74, **k)
 EP.shot('evening', lines=['n9'], pre=0.8, post=0.5, card='That evening', fade=True, **SUNSET, cam=move((330, 1400, 1.9), (300, 1430, 2.6), 4.5, 9), props_back=[NEEM_B, DRUM2, big(LX, LY, 0.66, face=1, flap=flapping(7.0, 9.2), show=lambda tl, d: 1 if tl > 7.0 else 0)],
         actors=[T_L(eye=ease(0.3, 1.1, 9.0, 9.5), look=(-0.8, 0.2), head_lift=ease(0, 0.45, 9.1, 9.8), brows=-0.8, smile=ease(-0.8, 0.8, 9.3, 9.9))])
 EP.shot('came_home', lines=['t11'], pre=0.1, post=0.7, music='triumph', **SUNSET, sfx=[(0.2, 'chirp')], cam=move((290, 1430, 2.6), (280, 1430, 2.9)), props_back=[NEEM_B, DRUM2, big(*NOSE2, 0.66, face=1, hop=0.6)], actors=[T_L(eye=1.1, look=(-0.8, 0.1), head_lift=0.5, smile=1.4)])
-EP.shot('again', lines=['n10'], pre=0.6, post=0.4, fade=True, **SUNSET, cam=move((330, 1420, 2.2), (380, 1500, 1.7)), props_back=[NEEM_B, DRUM2, big(*NOSE2, 0.66, face=1, hop=0.5)], actors=[T_L(eye=0.7, look=(-0.8, 0.2), head_lift=0.4, smile=1.2)])
+EP.shot('again', lines=['n10'], pre=0.6, post=0.4, fade=True, **SUNSET, cam=move((330, 1420, 2.2), (380, 1500, 1.7)), props_back=[NEEM_B, DRUM2, big(*NOSE2, 0.66, face=1, hop=0.5)], actors=[Actor('whisker', 'sit', at=(560, 1790), look=(-0.7, -0.6), eye=0.7, smile=1), T_L(eye=0.7, look=(-0.8, 0.2), head_lift=0.4, smile=1.2)])
 W_BY = (560, 1790)
 EP.shot('mine_too', lines=['t12'], pre=0.3, post=4.2, **SUNSET, music='home', sfx=[(3.4, 'chirp')], cam=move((420, 1530, 1.7), (420, 1500, 1.5), 1.5, 6), props_back=[NEEM_B, DRUM2, big(*NOSE2, 0.66, face=1, hop=0.3)],
         actors=[T_L(eye=0.95, look=(0.8, 0.5), head_lift=0.6, smile=1.4), Actor('whisker', 'sit', at=W_BY, look=(-0.7, -0.6), eye=0.8, smile=1.3)])

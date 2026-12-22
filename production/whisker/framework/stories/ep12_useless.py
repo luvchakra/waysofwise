@@ -577,9 +577,9 @@ EP.shot('mithu', lines=['n1e'], pre=0.2, post=0.3, **NOPUD, cam=move((560, 1420,
 
 # ---- a sore place
 EP.shot('good_at', lines=['t1', 'w1'], pre=0.3, gap=0.3, post=0.2, music='sad', **DAY, cam=two(), actors=[W_SEAT(look=(0.8, 0.1), eye=0.85, brows=-0.3, smile=0.7), T_SIT(look=ease_look((0, 0.7), (-0.8, 0), 1.0, 1.8), **SAD)])
-EP.shot('no_use', lines=['t2'], pre=0.2, post=0.5, **DAY, cam=ct(1.8, 2.3), props_front=[tear('tiger', T_ON, ON_SC, a=ease(0, 1, 7, 8))], actors=[T_SIT(look=ease_look((-0.6, 0), (0, 0.7), 5.5, 6.5), eye=0.9, brows=ease(0.6, -1, 5, 6), smile=-1.5)])
+EP.shot('no_use', lines=['t2'], pre=0.2, post=0.5, **DAY, cam=two(2.15, 2.4), props_front=[tear('tiger', T_ON, ON_SC, a=ease(0, 1, 7, 8))], actors=[W_SEAT(look=TO_R, eye=0.85, brows=-0.6), T_SIT(look=ease_look((-0.6, 0), (0, 0.7), 5.5, 6.5), eye=0.9, brows=ease(0.6, -1, 5, 6), smile=-1.5)])
 EP.shot('sore_place', lines=['w2', 't3'], pre=0.3, gap=0.3, post=0.2, **DAY, cam=two(2.05, 2.25), actors=[W_SEAT(look=TO_R, eye=0.8, brows=-0.7, smile=0.2, tilt=0.08), T_SIT(look=TO_L, eye=1.1, brows=-0.6, smile=-0.5)])
-EP.shot('old', lines=['w3'], pre=0.3, post=0.5, music='wise', **DAY, cam=cw(1.8, 2.2), actors=[W_SEAT(look=ease_look((0.6, 0), (-0.2, 0.7), 1.6, 2.8), eye=0.8, brows=-0.9, smile=-0.4)])
+EP.shot('old', lines=['w3'], pre=0.3, post=0.5, music='wise', **DAY, cam=two(2.15, 2.4), actors=[W_SEAT(look=ease_look((0.6, 0), (-0.2, 0.7), 1.6, 2.8), eye=0.8, brows=-0.9, smile=-0.4), T_SIT(look=TO_L, eye=1.1, brows=-0.7, smile=-0.4)])
 EP.shot('come_home_to', lines=['t4', 'w4'], pre=0.1, gap=0.5, post=0.8, music='home', **DAY, cam=two(2.05, 2.3), actors=[W_SEAT(look=ease_look((0, 0.6), (0.8, 0), 0.4, 1.2), eye=0.9, brows=-0.7, smile=ease(-0.4, 1.1, 4, 7)), T_SIT(look=TO_L, eye=1.1, brows=-0.5, smile=ease(-0.2, 1, 3, 5))])
 
 
@@ -654,8 +654,8 @@ EP.shot('kick', lines=['n3'], pre=0.3, post=0.5, **NOPUD, cam=move((470, 1360, 1
         props_front=[('man', MX, ease(1420, 1830, 0.2, 3.0), lambda tl, d: ds(lerp(1420, 1830, seg(tl, 0.2, 3.0))),
                       dict(walk=lambda tl, d: 1 if 0.2 < tl < 3.0 else 0, front=1, vest='#d8e23a', shirt='#8a5a4a', face=-1,
                            kick=lambda tl, d: seg(tl, KT() - 0.28, KT()) * (1 - seg(tl, KT() + 0.05, KT() + 0.5))))],
-        actors=[Actor('tiger', 'sit', at=(330, 1440), look=(0.7, -0.3), brows=-0.8, smile=-1, fur_spiky=lambda tl, d: seg(tl, KT(), KT() + 0.15) * (1 - seg(tl, KT() + 1.2, KT() + 2.5)))])
-EP.shot('poor_drum', lines=['t5'], pre=0.5, post=0.7, music='sad', tod='sunset', **NOPUD, props_back=[DRUM], cam=ct(1.8, 2.2), actors=[T_SIT(look=(0, 0.9), eye=0.85, paw_raise=lambda tl, d: 0.3 * abs(math.sin(tl * 2.5)), **SAD)])
+        actors=[W_SEAT(eye=1, look=(0.7, -0.4), brows=-0.8), T_SIT(look=(0.7, -0.3), brows=-0.8, smile=-1, fur_spiky=lambda tl, d: seg(tl, KT(), KT() + 0.15) * (1 - seg(tl, KT() + 1.2, KT() + 2.5)))])
+EP.shot('poor_drum', lines=['t5'], pre=0.5, post=0.7, music='sad', tod='sunset', **NOPUD, props_back=[DRUM], cam=two(2.1, 2.35), actors=[W_SEAT(look=(0.6, 0.4), eye=0.75, brows=-0.7), T_SIT(look=(0, 0.9), eye=0.85, paw_raise=lambda tl, d: 0.3 * abs(math.sin(tl * 2.5)), **SAD)])
 
 # ---- the night of rain
 EP.shot('rain', lines=['n4'], pre=0.6, post=0.4, music='tension', fade=True, **NIGHT, cam=move((540, 1000, 1.0), (540, 1470, 1.7), 2.5, 8), props_back=[SIDE_B], props_front=[SIDE_F, RAIN, flash(0.3)])
@@ -715,22 +715,25 @@ MSET = dict(props_back=[SIDE_M], props_front=[SIDE_F], **MORN)
 MI, TI, ME, BR = (415, 1850), (580, 1845), (725, 1775), (270, 1790)
 EP.shot('slept', lines=['mi2'], pre=0.9, post=0.3, fade=True, music='morning', card='Morning', **MSET, rays=0.5, cam=move((520, 1560, 1.6), (520, 1610, 1.9), 0.5, 3.0),
         actors=[Actor('mithu', 'sit', at=MI, look=EYES, smile=1.4, eye=1.1, head_dy=lambda tl, d: -6 * abs(math.sin(tl * 5))), Actor('tiger', 'sit', at=TI, look=TO_L, eye=1, brows=-0.4, smile=0.5)])
-EP.shot('frightened_too', lines=['m1', 'b1'], pre=0.2, gap=0.4, post=0.6, **MSET, rays=0.5, cam=move((519, 1590, 1.36), (519, 1590, 1.4)),
-        actors=[Actor('bruno', 'sit', at=BR, look=ease_look((0.8, 0), (-0.5, 0.4), 6, 7), eye=0.85, smile=0.4), Actor('mithu', 'sit', at=MI, look=(0.7, 0), smile=1), Actor('megh', 'sit', at=ME, look=(-0.7, 0.1), smile=1.1), Actor('tiger', 'sit', at=TI, look=lambda tl, d: (0.8, 0) if tl < 5.5 else (-0.8, 0), eye=1.1, brows=-0.6, smile=0.6)])
+EP.shot('frightened_too', lines=['m1', 'b1'], pre=1.2, gap=0.4, post=0.6, **MSET, rays=0.5, cam=move((519, 1590, 1.36), (519, 1590, 1.4)),
+        actors=[Actor('bruno', 'walk', at=(-160, 1800), to=BR, move=(0, 1.3), then='sit', look=ease_look((0.8, 0), (-0.5, 0.4), 7, 8), eye=0.85, smile=0.4), Actor('mithu', 'sit', at=MI, look=(0.7, 0), smile=1), Actor('megh', 'walk', at=(1200, 1785), to=ME, move=(0, 1.2), face=-1, then='sit', look=(-0.7, 0.1), smile=1.1), Actor('tiger', 'sit', at=TI, look=lambda tl, d: (0.8, 0) if tl < 6.5 else (-0.8, 0), eye=1.1, brows=-0.6, smile=0.6)])
 W_T = lambda **k: Actor('whisker', 'sit', at=W_TOP, scale=0.8, **k)
 T_T = lambda **k: Actor('tiger', 'sit', at=T_TOP, scale=0.8, **k)
 
 WTS = 0.8
 tm = lambda z0=1.8, z1=2.0: move((555, TOPY - 40, z0), (555, TOPY - 45, z1))
 EP.shot('only_stayed', lines=['t8'], pre=0.6, post=0.4, music='home', fade=True, **MSET, rays=0.4, cam=tm(1.7, 1.9), actors=[W_T(look=(-0.7, 0), eye=0.8, smile=0.9), T_T(look=ease_look((0.3, 0.7), (0.8, 0), 1.6, 2.4), eye=1, brows=-0.6, smile=0.4)])
-EP.shot('who_stays', lines=['w5'], pre=0.3, post=0.7, **MSET, rays=0.4, cam=close('whisker', W_TOP, 1.8, 2.3, WTS), actors=[W_T(look=ease_look((-0.7, 0), (0.2, -0.5), 1.0, 2.0), eye=0.8, brows=-0.5, smile=ease(0.3, 1.1, 5, 8), tilt=-0.08)])
-EP.shot('tiger_asks', lines=['t9'], pre=0.3, post=1.6, **MSET, rays=0.4, cam=close('tiger', T_TOP, 1.8, 2.3, WTS), actors=[T_T(look=EYES, eye=1, brows=-0.7, smile=ease(0.3, -0.7, 3.5, 5), tilt=ease(0, 0.14, 1.5, 3))])
+EP.shot('who_stays', lines=['w5'], pre=0.3, post=0.7, **MSET, rays=0.4, cam=tm(1.9, 2.15), actors=[T_T(look=(0.8, 0), eye=0.9, smile=0.6), W_T(look=ease_look((-0.7, 0), (0.2, -0.5), 1.0, 2.0), eye=0.8, brows=-0.5, smile=ease(0.3, 1.1, 5, 8), tilt=-0.08)])
+EP.shot('tiger_asks', lines=['t9'], pre=0.3, post=1.6, **MSET, rays=0.4, cam=tm(1.95, 2.2), actors=[W_T(look=(-0.7, 0), eye=0.7, smile=0.8), T_T(look=EYES, eye=1, brows=-0.7, smile=ease(0.3, -0.7, 3.5, 5), tilt=ease(0, 0.14, 1.5, 3))])
 EP.shot('carry_it', lines=['w6'], pre=0.2, post=0.7, **MSET, rays=0.4, cam=tm(1.9, 2.1), actors=[W_T(look=ease_look((0, 0), (-0.8, 0), 1.6, 2.4), eye=0.8, brows=-0.5, smile=0.9, head_dx=ease(0, -14, 2, 4)), T_T(look=TO_R, eye=1, brows=-0.6, smile=ease(-0.4, 1, 2, 4), tilt=ease(0, 0.12, 2, 4))])
 EP.shot('best_drum', lines=['t10'], pre=0.3, post=4.2, **MSET, rays=0.5, cam=move((555, TOPY - 40, 1.9), (540, 1400, 1.25), 3.5, 8.5), actors=[W_T(look=(-0.7, 0), eye=0.8, smile=1.2), T_T(look=ease_look((0.8, 0), EYES, 4, 5), smile=1.4, tilt=giggle(0.05))])
 story_end(EP, 't10')
 EP.shot('end', lines=['w7'], pre=0.8, post=3.5, **NOPUD, tod='sunset', rays=0.4, music='wise', cam=move((540, 1230, 1.25), (540, 1225, 1.33)),
         props_back=[('drum_side', D2[0], D2[1], 1.0, dict(part='back', glow=1.0)), ('cast', 0, 0, 1, dict(items=[dict(mk=Actor('mithu', 'curl', at=(520, 1716), scale=0.62, smile=1), clip=True)], clip=MC, **TLD))], props_front=[SIDE_F],
         actors=[Actor('tiger', 'curl', at=(T_TOP[0] - 10, T_TOP[1]), scale=0.8, smile=1, eye=0.0), W_T(look=EYES, eye=0.8, smile=1)])
+
+# time passes or the place changes here: dip to black instead of a hard cut
+soften(EP, 'kaalu', 'megh', 'bruno', 'mithu', 'good_at')
 
 # the 2:59 download copy: no list of jobs; the sore place, the drum and the long night stay
 from whisker import rules  # noqa: E402

@@ -332,7 +332,7 @@ EP.shot('cold1', lines=['co1'], pre=0.5, post=0.2, **NOPUD, rays=0.35, music='ca
 EP.shot('cold2', lines=['co2', 'co3'], pre=0.1, gap=0.4, post=0.3, **NOPUD, rays=0.35, cam=two(), props_back=[CAPP],
         actors=[W_CURL(eye=ease(0, 0.6, 2.8, 3.4), eye_open_r=ease(0, 0.6, 2.8, 3.4), look=(0.8, 0.2), head_lift=ease(0, 0.3, 2.6, 3.4)), T_S(look=(-0.8, 0.2), eye=1.15, smile=1.3, paw_raise=lambda tl, d: 0.5 + 0.4 * math.sin(tl * 7) if tl < 2.8 else 0)])
 EP.shot('cold3', lines=['co4'], pre=0.3, post=0.3, **NOPUD, cam=ct(1.9, 2.3), props_back=[CAPP], actors=[T_S(look=(-0.7, 0.4), eye=1, brows=ease(-0.2, -1, 0.3, 1.4), smile=ease(0.3, -1.6, 0.3, 1.4))])
-EP.shot('cliffhanger', lines=['co5'], pre=0.3, post=0.9, **NOPUD, sfx=[(2.6, 'sparkle')], cam=move((540, 1660, 1.8), (490, 1690, 2.4), 2, 6), props_back=[('pile', PILE_AT[0], PILE_AT[1], 0.72, dict(glow=ease(0, 1, 2.4, 4), spark=1.2))], actors=[W_CURL(**SLEEP)])
+EP.shot('cliffhanger', lines=['co5'], pre=0.3, post=0.9, **NOPUD, sfx=[(2.6, 'sparkle')], cam=cuts((0, (540, 1650, 1.75), (540, 1650, 1.85)), (2.6, (470, 1690, 2.3), (460, 1695, 2.6))), props_back=[('pile', PILE_AT[0], PILE_AT[1], 0.72, dict(glow=ease(0, 1, 2.8, 4), spark=1.2))], actors=[W_CURL(**SLEEP), during(T_S(look=(-0.3, 0.8), eye=0.9, **SAD), 0, 2.6)])
 intro_slot(EP, **NOPUD)
 EP.shot('title', dur=4.2, cam=move((540, 760, 1.02), (540, 940, 1.02)), music='intro', **NOPUD, rays=0.35, props_back=[PIGEON], actors=[W_CURL()])
 
@@ -376,8 +376,8 @@ def lit(tl, d):
 
 PILEP = lambda **k: ('pile', PILE_AT[0], PILE_AT[1], 0.72, k)
 W_SHIFT, PILE_AT = (380, 1790), (552, 1772)   # his face stays clear of the blue drum
-EP.shot('shift', lines=['n5'], pre=0.4, post=0.6, music='reveal', **EVE, rays=0.6, sfx=[(4.6, 'sparkle')], cam=move((500, 1680, 1.9), (520, 1735, 2.5), 3.2, 5.6), props_back=[PILEP(glow=ease(0, 0.7, 3, 5), lit=lit, spark=ease(0, 1, 3, 5))],
-        actors=[Actor('whisker', 'curl', at=W_AT, to=W_SHIFT, move=(0.9, 2.9), then=None, face=-1, eye=0.6, eye_open_r=0.6, look=(0.8, 0.2), head_lift=0.25, smile=0.8)])
+EP.shot('shift', lines=['n5'], pre=0.4, post=0.6, music='reveal', **EVE, rays=0.6, sfx=[(4.6, 'sparkle')], cam=cuts((0, (540, 1660, 1.7), (540, 1665, 1.75)), (3.8, (490, 1730, 2.2), (500, 1735, 2.4))), props_back=[PILEP(glow=ease(0, 0.7, 3, 5), lit=lit, spark=ease(0, 1, 3, 5))],
+        actors=[during(T_S(look=(-0.8, 0.3), eye=1.1, brows=-0.5, smile=0.3), 0, 3.8), Actor('whisker', 'curl', at=W_AT, to=W_SHIFT, move=(1.2, 3.2), then=None, face=-1, eye=0.6, eye_open_r=0.6, look=(0.8, 0.2), head_lift=0.25, smile=0.8)])
 WC2 = lambda **k: W_CURL(at=W_SHIFT, **{**dict(face=-1, eye=0.7, eye_open_r=0.7, look=(0.8, 0), head_lift=0.4, smile=0.9), **k})
 EP.shot('my_marble', lines=['t7'], pre=0.2, post=0.4, **EVE, rays=0.6, cam=ct(1.9, 2.3), props_back=[PILEP(glow=1.0)], actors=[T_S(look=ease_look((-0.7, 0.8), (-0.8, 0), 4.4, 5.2), eye=1.15, brows=-0.7, smile=ease(0.2, 1, 3, 5), head_dy=5)])
 EP.shot('every_one', lines=['w4'], pre=0.3, post=0.3, **EVE, rays=0.6, cam=move((540, 1640, 1.5), (540, 1650, 1.6)), props_back=[PILEP(glow=1.0)], actors=[WC2(look=ease_look((0.8, -0.1), (0.6, 0.7), 6, 7)), T_S(look=ease_look((-0.8, 0.1), (-0.7, 0.8), 6.4, 7.2), brows=-0.6, smile=0.9)])
@@ -394,10 +394,13 @@ HIDE = (800, 1640)
 EP.shot('shiny', lines=['n7'], pre=0.8, post=0.3, card='The next morning', fade=True, music='playful', **MORNB, sfx=[(2.4, 'sparkle')], cam=move((560, 1600, 1.5), (520, 1640, 1.8)), props_front=[('cap', 560, 1800, 0.9, dict(glow=0.8))],
         actors=[Actor('bruno', 'walk', at=(-120, 1770), to=STEP, move=(0.3, 3.0), then='sit', look=ease_look((0.6, 0.8), (-0.6, 0), 5, 6), eye=0.95)])
 EP.shot('for_me', lines=['b4'], pre=0.3, post=0.7, **MORNB, cam=close('bruno', STEP, 1.8, 2.2), props_front=[('cap', 560, 1800, 0.9, dict(glow=0.8))], actors=[Actor('bruno', 'sit', at=STEP, look=ease_look((0.7, 0.8), (0.2, 0.5), 2, 3), eye=1, brows=-0.7, smile=ease(-0.2, 1, 2, 4))])
-EP.shot('his_face', lines=['t11'], pre=0.3, post=4.2, music='home', **MORNB, cam=cuts((0, (HIDE[0] - 70, HIDE[1] - 130, 2.4), (HIDE[0] - 70, HIDE[1] - 130, 2.5)), (5.0, (620, 1620, 1.45), (620, 1610, 1.4)), by_hand=True), props_front=[('dustbin', HIDE[0] - 95, HIDE[1] + 40, 0.9), ('cap', 560, 1800, 0.9, dict(glow=0.8))],
+EP.shot('his_face', lines=['t11'], pre=0.3, post=4.2, music='home', **MORNB, cam=cuts((0, (HIDE[0] - 40, HIDE[1] - 110, 2.7), (HIDE[0] - 40, HIDE[1] - 110, 2.8)), (5.0, (620, 1620, 1.45), (620, 1610, 1.4)), by_hand=True), props_front=[('dustbin', HIDE[0] - 95, HIDE[1] + 40, 0.9), ('cap', 560, 1800, 0.9, dict(glow=0.8))],
         actors=[Actor('tiger', 'sit', at=HIDE, look=ease_look(EYES, (-0.8, 0.3), 2.0, 2.8), eye=1.05, smile=1.4, tilt=giggle(0.06)), during(Actor('bruno', 'sit', at=STEP, look=(0.6, 0.8), eye=0.8, brows=-0.5, smile=1.3), 5)])
 story_end(EP, 't11')
 EP.shot('end', lines=['w7'], pre=0.8, post=3.5, **EVE, rays=0.8, glow=0.6, music='wise', cam=move((520, 1450, 1.3), (520, 1440, 1.4)), props_back=[PILEP(glow=0.8)], actors=[W_S(look=EYES, eye=0.8, smile=1), Actor('tiger', 'curl', at=(690, 1810), eye=0.0, smile=0.9)])
+
+# time passes or the place changes here: dip to black instead of a hard cut
+soften(EP, 'shift', 'imagine', 'asleep', 'sulk', 'all_along', 'tiger_asks', 'his_face')
 
 # the 2:59 download copy: Bruno, the hidden corner and the purr stay
 from whisker import rules  # noqa: E402

@@ -1009,8 +1009,8 @@ EP.shot('not_run', lines=['t1', 'w1'], pre=0.2, gap=0.3, post=0.1, **DRUM_SET, c
         actors=[D_W(look=TO_R, eye=0.8, brows=-0.4), D_T(look=ease_look((0.8, -0.3), (-0.7, 0), 3.6, 4.4), **CROSS)])
 EP.shot('everything', lines=['t2'], pre=0.1, post=0.4, **DRUM_SET, cam=ct(2.0, 2.4), props=ROTI,
         actors=[D_T(look=(-0.4, 0), mood='alert', brows=ease(1.3, -1.0, 2.8, 3.8), smile=-1.6)])
-EP.shot('hurts', lines=['w2'], pre=0.2, post=0.2, **DRUM_SET, music='sad', cam=cw(), props=ROTI,
-        actors=[D_W(look=TO_R, eye=0.8, brows=-0.7, tilt=0.08)])
+EP.shot('hurts', lines=['w2'], pre=0.2, post=0.2, **DRUM_SET, music='sad', cam=d_two(2.0, 2.05), props=ROTI,
+        actors=[D_W(look=TO_R, eye=0.8, brows=-0.7, tilt=0.08), D_T(look=(-0.4, 0.3), **SAD)])
 EP.shot('pinch', lines=['t3'], pre=0.3, post=0.6, **DRUM_SET, cam=ct(2.1, 2.5), props=ROTI,
         actors=[D_T(look=ease_look((0.1, 0.9), (0.6, 0.8), 3.6, 4.4), eye=0.75, head_dy=8, paw_raise=ease(0, 0.45, 1.0, 1.8), **SAD)])
 EP.shot('fluffy_tail', lines=['w3'], pre=0.2, post=0.2, **DRUM_SET, music='playful', cam=d_two(2.0, 2.2), props=ROTI, sfx=[(9.2, 'thud')],
@@ -1029,9 +1029,9 @@ EP.shot('how_many', lines=['t5', 'w5'], pre=0.2, gap=0.3, post=0.5, **ROOF, cam=
         actors=[R_W(look=ease_look((0.7, 0.1), EYES, 4.0, 4.6), eye=0.85, smile=0.9), R_T(look=(0.0, 0.9), eye=1.0, brows=-0.5, smile=0.6)])
 SHOT_COUNT = EP.shot('count', lines=['c1', 'c2', 'c3', 'c4', 'c5'], pre=0.5, gap=0.35, post=1.3, set=set_puddles,
                      tint=NIGHT_TINT, music='playful', cam=FnCam(count_cam), hl=count_hl)
-EP.shot('same_moon', lines=['t6'], pre=0.3, post=0.8, **ROOF, music='reveal', sfx=[(5.6, 'sparkle')],
-        cam=move((620, 1290, 1.9), (690, 1120, 1.25), 2.6, 6.0),
-        actors=[R_W(look=(0.7, -0.1), eye=0.7, smile=0.7), R_T(look=ease_look((0.1, 0.9), (0.4, -1.0), 2.4, 3.6), eye=1, smile=0.7)])
+EP.shot('same_moon', lines=['t6'], pre=0.3, post=0.8, **ROOF, music='reveal', sfx=[(7.4, 'sparkle')],
+        cam=move((620, 1290, 1.9), (690, 1120, 1.25), 4.0, 7.4),
+        actors=[R_W(look=(0.7, -0.1), eye=0.7, smile=0.7), R_T(look=ease_look((0.1, 0.9), (0.4, -1.0), 4.0, 5.2), eye=1, smile=0.7)])
 EP.shot('sultan_night', lines=['n4'], pre=0.5, post=0.5, set=set_house, tint=NIGHT_TINT, night=1.0, lamp=0.25, music='sad', fog=(590, 1010, 0.9),
         cam=FnCam(lambda tl, d: tuple(lerp(a, b, smooth((tl - 3.4) / 2.6)) for a, b in zip((400, 1150, 1.7), (560, 1010, 1.5)))),
         inside=[SUL_GLASS(look=(0.25, -1.0), eye=1.0, brows=-0.8, smile=-0.8, head_dy=-10, tilt=-0.08)])
@@ -1045,8 +1045,8 @@ EP.shot('nobody', lines=['t9'], pre=0.2, post=0.7, **ROOF, cam=rt(2.0, 2.5), fro
 EP.shot('didnt_know', lines=['w8'], pre=0.2, post=0.6, **ROOF, cam=r_two(1.75, 1.95),
         actors=[R_W(look=(0.8, 0.1), eye=0.8, brows=-0.5, smile=0.5, tilt=ease(0, 0.12, 4, 7), head_dx=ease(0, 12, 4, 7)),
                 R_T(look=TO_L, eye=1, brows=-0.6, smile=ease(-1.2, 0.5, 5, 8), tilt=ease(0, -0.12, 5, 8))])
-EP.shot('tiger_asks', lines=['t10'], pre=0.2, post=2.0, **ROOF, cam=rt(1.9, 2.5),
-        actors=[R_T(look=EYES, eye=1, brows=-0.4, smile=0.3, tilt=ease(0, 0.14, 2, 3.4))])
+EP.shot('tiger_asks', lines=['t10'], pre=0.2, post=2.0, **ROOF, cam=r_two(1.85, 2.1),
+        actors=[R_W(look=TO_R, eye=0.7, smile=0.6), R_T(look=EYES, eye=1, brows=-0.4, smile=0.3, tilt=ease(0, 0.14, 2, 3.4))])
 EP.shot('whole_sky', lines=['t11', 'w9'], pre=0.3, gap=0.5, post=1.0, **ROOF, music='home', cam=move((560, 1250, 1.5), (510, 1290, 1.85)),
         actors=[R_W(look=(0.8, 0.1), eye=ease(0.9, 0.6, 5, 7), smile=1, tilt=ease(0, 0.12, 4, 6)),
                 R_T(look=ease_look((0.3, -1.0), (-0.8, 0), 3.4, 4.2), eye=1, smile=1)])
@@ -1074,6 +1074,10 @@ EP.shot('said_hello', lines=['t13'], pre=0.4, post=4.2, **ROOF, music='home', fa
 story_end(EP, 't13')
 EP.shot('end', lines=['w10'], pre=0.8, post=3.5, set=set_puddles, tint=NIGHT_TINT, music='wise',
         cam=move((540, 1100, 1.35), (540, 1040, 1.12)), hl=lambda tl, d: (0, 0, 0, 0, 0.3))
+
+# time passes or the place changes here: dip to black instead of a hard cut
+soften(EP, 'cold2', 'cliffhanger', 'not_run', 'noses',
+         reel=('everything',))
 
 # the 2:59 download copy: climb straight after the pinch; Whisker still says the pinch comes to him too
 from whisker import rules  # noqa: E402

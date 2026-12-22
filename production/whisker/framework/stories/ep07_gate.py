@@ -529,6 +529,9 @@ story_end(EP, 't14')
 EP.shot('end', lines=['w10'], pre=0.8, post=3.5, tod='sunset', rain=False, puddle_on=False, rays=0.4, music='wise', cam=move((520, 1440, 1.25), (520, 1440, 1.35)), props_back=[GARL_MORN],
         actors=[W_M(look=EYES, eye=0.8, smile=0.8), Actor('tiger', 'curl', at=(620, 1795), eye=0.0, smile=0.8)])
 
+# time passes or the place changes here: dip to black instead of a hard cut
+soften(EP, 'cliffhanger', 'chased', 'first_at')
+
 # the 2:59 download copy: everything but the talk to the children and the little door
 from whisker import rules  # noqa: E402
 rules.reel_cut(EP, shots=('little_door', 'tiger_asks'),
