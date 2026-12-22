@@ -23,8 +23,10 @@ def state(a, tl, dur):
     """(x, y, pose) of an actor tl seconds into its shot, as Actor.draw works it out."""
     if not a.to:
         return a.at[0], a.at[1], a.pose
-    t0, t1 = a.move or (0, dur)
+    t0, t1 = a.move or a.kw.get('rise') or (0, dur)
     k = min(max((tl - t0) / max(t1 - t0, 1e-6), 0), 1)
+    if a.kw.get('rise'):
+        return (a.at[0] + (a.to[0] - a.at[0]) * k, a.at[1] + (a.to[1] - a.at[1]) * k, 'sit' if tl > a.kw['rise'][0] else a.pose)
     return (a.at[0] + (a.to[0] - a.at[0]) * k, a.at[1] + (a.to[1] - a.at[1]) * k, a.then if k >= 1 and a.then else a.pose)
 
 
@@ -33,13 +35,14 @@ def jumps(ep):
     for p, q in zip(ep.shots, ep.shots[1:]):
         if p.name in SKIP or q.name in SKIP or p.set != q.set or q.fade:
             continue
-        if p.setkw.get('tod', ep.tod) != q.setkw.get('tod', ep.tod):
-            continue
-        before = {a.char: a for a in p.actors if hasattr(a, 'char')}
-        for b in (a for a in q.actors if hasattr(a, 'char')):
+        if p.setkw.get('tod', ep.tod) != q.setkw.get('tod', ep.tod) or p.tint != q.tint or q.card:
+            continue      # another time of day, a memory (tint) or a time card ("Day two"): a jump is meant there
+        before = {a.char: a for a in p.actors if hasattr(a, 'char') and hasattr(a, 'move')}
+        for b in (a for a in q.actors if hasattr(a, 'char') and hasattr(a, 'move')):
             a = before.get(b.char)
-            if a is None:
-                continue
+            if a is None or (b.to and b.pose in ('walk', 'run') and (b.move or (0, 1))[0] < 0.5 and
+                             ((b.to[0] - b.at[0]) ** 2 + (b.to[1] - b.at[1]) ** 2) ** 0.5 > FAR * 2):
+                continue      # comes walking in from out of the picture
             x0, y0, p0 = state(a, p.dur, p.dur)
             x1, y1, p1 = state(b, 0, q.dur)
             far = ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5
