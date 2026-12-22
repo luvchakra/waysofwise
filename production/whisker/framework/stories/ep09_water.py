@@ -27,7 +27,7 @@ EP.lines([
     ('w1', 'whisker', '[calling] Tiger! Are you all right down there?'),
     ('t1', 'tiger', "[scared] I'm all right! I'm just a bit wobbly!"),
     ('n3', 'narrator', '[worried] And then, on an old paint tin, spinning in the water, they saw Bruno.'),
-    ('k1', 'kaalu', '[laughs] Ha! Look at the big bully now!'),
+    ('k1', 'narrator', '[amused] Ha! laughed Kaalu, up on his windowsill. Look at the big bully now!'),
     ('t2', 'tiger', "[grumpy] Good. He took my fish. He takes everybody's things."),
     ('w2', 'whisker', "[gently] He does. He hurt you. You don't have to forget that."),
     ('t3', 'tiger', '[upset] So why do I feel all horrible inside?'),

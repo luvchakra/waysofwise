@@ -29,6 +29,11 @@
     "file": "eleven/mp3/narrator_5a194371d2264bc3.mp3"
    },
    {
+    "id": "k1",
+    "text": "[amused] Ha! laughed कालू, up on his windowsill. Look at the big bully now!",
+    "file": "eleven/mp3/narrator_d5f8b356fd475ced.mp3"
+   },
+   {
     "id": "n4",
     "text": "[scared] The paint tin tipped. And for one moment, Bruno looked straight at Tiger. He wasn't big at all. He was only frightened.",
     "file": "eleven/mp3/narrator_7787a01699132188.mp3"
@@ -54,7 +59,7 @@
     "file": "eleven/mp3/narrator_653fff52524e0038.mp3"
    }
   ],
-  "prompt": "[warmly] Has somebody ever been really mean to you? [softly] And then, one day, they needed help?\n\n[whispers] The water was rising, and only Tiger was close enough. What would you do?\n\n[warmly] The monsoon came all at once that night. The drain was blocked, and the brown water rose, and rose, right over the bricks.\n\n[softly] All the cats climbed up as high as they could. Tiger sat on the blue drum, with his fur sticking out everywhere.\n\n[worried] And then, on an old paint tin, spinning in the water, they saw Bruno.\n\n[scared] The paint tin tipped. And for one moment, Bruno looked straight at Tiger. He wasn't big at all. He was only frightened.\n\n[excited] Tiger hooked the plank with both paws. And he pushed as hard as he could!\n\n[softly] One shaky step. Two shaky steps. Three. [relieved] And a big, wet, heavy cat tumbled onto the drum.\n\n[softly] Bruno didn't say anything. But very slowly, very stiffly, he leaned his big wet side against Tiger's. And they sat like that until the morning.\n\n[amused] And after that, whenever कालू tried to push Tiger out of the sunny spot, somebody very large would come along... and just sit there."
+  "prompt": "[warmly] Has somebody ever been really mean to you? [softly] And then, one day, they needed help?\n\n[whispers] The water was rising, and only Tiger was close enough. What would you do?\n\n[warmly] The monsoon came all at once that night. The drain was blocked, and the brown water rose, and rose, right over the bricks.\n\n[softly] All the cats climbed up as high as they could. Tiger sat on the blue drum, with his fur sticking out everywhere.\n\n[worried] And then, on an old paint tin, spinning in the water, they saw Bruno.\n\n[amused] Ha! laughed कालू, up on his windowsill. Look at the big bully now!\n\n[scared] The paint tin tipped. And for one moment, Bruno looked straight at Tiger. He wasn't big at all. He was only frightened.\n\n[excited] Tiger hooked the plank with both paws. And he pushed as hard as he could!\n\n[softly] One shaky step. Two shaky steps. Three. [relieved] And a big, wet, heavy cat tumbled onto the drum.\n\n[softly] Bruno didn't say anything. But very slowly, very stiffly, he leaned his big wet side against Tiger's. And they sat like that until the morning.\n\n[amused] And after that, whenever कालू tried to push Tiger out of the sunny spot, somebody very large would come along... and just sit there."
  },
  {
   "role": "bruno",
@@ -64,11 +69,6 @@
     "id": "co2",
     "text": "[scared] Help! Somebody! I can't swim!",
     "file": "eleven/mp3/bruno_d64a39d899e6879b.mp3"
-   },
-   {
-    "id": "k1",
-    "text": "[laughs] Ha! Look at the big bully now!",
-    "file": "eleven/mp3/bruno_f84937fb761b4533.mp3"
    },
    {
     "id": "b1",
@@ -86,7 +86,7 @@
     "file": "eleven/mp3/bruno_2ceb65b4a749d701.mp3"
    }
   ],
-  "prompt": "[scared] Help! Somebody! I can't swim!\n\n[laughs] Ha! Look at the big bully now!\n\n[panting] Why'd you do that, kid? [ashamed] I took your fish.\n\n[quietly] I was. [softly] Nobody ever came for me before.\n\n[gruffly] Morning, kid. [reluctantly] I, um. I brought you a fish."
+  "prompt": "[scared] Help! Somebody! I can't swim!\n\n[panting] Why'd you do that, kid? [ashamed] I took your fish.\n\n[quietly] I was. [softly] Nobody ever came for me before.\n\n[gruffly] Morning, kid. [reluctantly] I, um. I brought you a fish."
  },
  {
   "role": "tiger",
