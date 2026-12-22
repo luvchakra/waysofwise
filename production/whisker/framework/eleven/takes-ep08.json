@@ -1,0 +1,198 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[warmly] Have you ever loved somebody so much, that you never, ever wanted them to go? [softly] Tiger loved somebody very, very small.",
+    "file": "eleven/mp3/narrator_236766c3849042d9.mp3"
+   },
+   {
+    "id": "co4",
+    "text": "[whispers] Would you shut the lid? [softly] Let me tell you what Tiger did.",
+    "file": "eleven/mp3/narrator_e5b1c647b9313d66.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[warmly] After a big storm, Tiger found a nest on the ground. And in the nest sat one tiny baby sparrow, shivering.",
+    "file": "eleven/mp3/narrator_42fbfd6f40643572.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[amused] Cheep! he said, as loud as he could, to a great big cat. [softly] And Tiger's heart went all soft.",
+    "file": "eleven/mp3/narrator_e75d319763e4c446.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[softly] Tiger fed him crumbs of रोटी. And every night he curled around him, to keep him warm.",
+    "file": "eleven/mp3/narrator_e5690af0ac09f4ad.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[worried] When hungry कालू came sniffing, little Tiger stood up as tall as he could. [confidently] And he didn't move.",
+    "file": "eleven/mp3/narrator_5989ced3ca0c11d0.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[warmly] छोटू grew feathers. He hopped. He fluttered. And one morning he flew right up to the top of the blue drum. In the नीम tree, the other sparrows were singing.",
+    "file": "eleven/mp3/narrator_926cb4c1ff1aff99.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[softly] Tiger looked at his paw. It was squeezed up tight. [whispers] And very slowly, he opened it.",
+    "file": "eleven/mp3/narrator_9de8a33a1dc31890.mp3"
+   },
+   {
+    "id": "n7",
+    "text": "[softly] So Tiger climbed up beside his little friend. And he did the bravest thing he had ever done.",
+    "file": "eleven/mp3/narrator_901f2fef2b1abbff.mp3"
+   },
+   {
+    "id": "n8",
+    "text": "[in awe] And छोटू wobbled... and caught the wind... and he was gone, into the green leaves.",
+    "file": "eleven/mp3/narrator_60247a32f7e7b4e3.mp3"
+   },
+   {
+    "id": "n9",
+    "text": "[softly] That evening, Tiger lay on the drum, feeling very empty. [whispers] And then, something small and brown landed right next to his nose.",
+    "file": "eleven/mp3/narrator_5ee29622d9eb3b54.mp3"
+   },
+   {
+    "id": "n10",
+    "text": "[warmly] And he came back the next evening. And the one after that.",
+    "file": "eleven/mp3/narrator_f0c91661c12378fc.mp3"
+   }
+  ],
+  "prompt": "[warmly] Have you ever loved somebody so much, that you never, ever wanted them to go? [softly] Tiger loved somebody very, very small.\n\n[whispers] Would you shut the lid? [softly] Let me tell you what Tiger did.\n\n[warmly] After a big storm, Tiger found a nest on the ground. And in the nest sat one tiny baby sparrow, shivering.\n\n[amused] Cheep! he said, as loud as he could, to a great big cat. [softly] And Tiger's heart went all soft.\n\n[softly] Tiger fed him crumbs of रोटी. And every night he curled around him, to keep him warm.\n\n[worried] When hungry कालू came sniffing, little Tiger stood up as tall as he could. [confidently] And he didn't move.\n\n[warmly] छोटू grew feathers. He hopped. He fluttered. And one morning he flew right up to the top of the blue drum. In the नीम tree, the other sparrows were singing.\n\n[softly] Tiger looked at his paw. It was squeezed up tight. [whispers] And very slowly, he opened it.\n\n[softly] So Tiger climbed up beside his little friend. And he did the bravest thing he had ever done.\n\n[in awe] And छोटू wobbled... and caught the wind... and he was gone, into the green leaves.\n\n[softly] That evening, Tiger lay on the drum, feeling very empty. [whispers] And then, something small and brown landed right next to his nose.\n\n[warmly] And he came back the next evening. And the one after that."
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "co2",
+    "text": "[panicked] Whisker, help me! He's going to fly away!",
+    "file": "eleven/mp3/tiger_08279969472061bb.mp3"
+   },
+   {
+    "id": "co3",
+    "text": "[desperate] I could put him in the crate. [softly] Just until he stops wanting to.",
+    "file": "eleven/mp3/tiger_541f4efe5b4320b1.mp3"
+   },
+   {
+    "id": "t1",
+    "text": "[softly] Hello, little one. Did you lose your mummy? [warmly] I'll look after you. I'm going to call you छोटू.",
+    "file": "eleven/mp3/tiger_2e54339588306a2b.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[whispers] He's so small, Whisker. I'm scared I'll drop him.",
+    "file": "eleven/mp3/tiger_c9086076e9848047.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[fiercely] You leave him alone! He's my family!",
+    "file": "eleven/mp3/tiger_541acf2a81fb21ac.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[worried] Why is he looking at them like that? [voice breaking] Whisker, he wants to go.",
+    "file": "eleven/mp3/tiger_28225401f46d34f7.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[crying] I gave him my crumbs. I kept him warm. [sad] Doesn't he love me?",
+    "file": "eleven/mp3/tiger_a256c28e2781dd1d.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[surprised] You did? But you said, have fun!",
+    "file": "eleven/mp3/tiger_ea0c38474ebaf43e.mp3"
+   },
+   {
+    "id": "t7",
+    "text": "[softly] I always come home.",
+    "file": "eleven/mp3/tiger_b3b5cbf757d1c70a.mp3"
+   },
+   {
+    "id": "t8",
+    "text": "[thoughtful] If I put him in the crate, he'd be safe. [sad] But he wouldn't be छोटू any more.",
+    "file": "eleven/mp3/tiger_c910a89d89f50c21.mp3"
+   },
+   {
+    "id": "t9",
+    "text": "[voice breaking] Go on, छोटू. It's all right. [softly] I'll be here.",
+    "file": "eleven/mp3/tiger_d592a205ed7b8e92.mp3"
+   },
+   {
+    "id": "t10",
+    "text": "[softly] Have you ever had to say goodbye to someone? [sad] It's really hard, isn't it?",
+    "file": "eleven/mp3/tiger_affadde9c58c928e.mp3"
+   },
+   {
+    "id": "t11",
+    "text": "[gasps] छोटू! [joyfully] You came home!",
+    "file": "eleven/mp3/tiger_cf0efa986ffac176.mp3"
+   },
+   {
+    "id": "t12",
+    "text": "[happy] Whisker! It's the best part of my day, too!",
+    "file": "eleven/mp3/tiger_2568a906481a18d3.mp3"
+   }
+  ],
+  "prompt": "[panicked] Whisker, help me! He's going to fly away!\n\n[desperate] I could put him in the crate. [softly] Just until he stops wanting to.\n\n[softly] Hello, little one. Did you lose your mummy? [warmly] I'll look after you. I'm going to call you छोटू.\n\n[whispers] He's so small, Whisker. I'm scared I'll drop him.\n\n[fiercely] You leave him alone! He's my family!\n\n[worried] Why is he looking at them like that? [voice breaking] Whisker, he wants to go.\n\n[crying] I gave him my crumbs. I kept him warm. [sad] Doesn't he love me?\n\n[surprised] You did? But you said, have fun!\n\n[softly] I always come home.\n\n[thoughtful] If I put him in the crate, he'd be safe. [sad] But he wouldn't be छोटू any more.\n\n[voice breaking] Go on, छोटू. It's all right. [softly] I'll be here.\n\n[softly] Have you ever had to say goodbye to someone? [sad] It's really hard, isn't it?\n\n[gasps] छोटू! [joyfully] You came home!\n\n[happy] Whisker! It's the best part of my day, too!"
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[warmly] You're being so gentle with him.",
+    "file": "eleven/mp3/whisker_742a3baf73dbee4e.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[chuckles] I felt just like that, when you came.",
+    "file": "eleven/mp3/whisker_725faa6093f6a804.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[softly] Oh, Tiger. Come here.",
+    "file": "eleven/mp3/whisker_c30bedb5d26d60e5.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[gently] I think he loves you very much. [softly] Can I tell you something I've never told you?",
+    "file": "eleven/mp3/whisker_33b6b34e70308cd5.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[softly] The first time you climbed on the roof all by yourself, I wanted to shout, come down! I wanted to keep you on this cardboard for ever.",
+    "file": "eleven/mp3/whisker_a778736110ed8638.mp3"
+   },
+   {
+    "id": "w6",
+    "text": "[chuckles] I said, have fun. [softly] And then I sat here, and I shook, until you came home.",
+    "file": "eleven/mp3/whisker_032f9375a9195cb5.mp3"
+   },
+   {
+    "id": "w7",
+    "text": "[warmly] I know. [voice breaking] Every time, it's the best part of my day.",
+    "file": "eleven/mp3/whisker_8bdd0d7c2950fc64.mp3"
+   },
+   {
+    "id": "w8",
+    "text": "[gently] It is. I'm staying right here with you.",
+    "file": "eleven/mp3/whisker_d9566ebafa0937f5.mp3"
+   },
+   {
+    "id": "w9",
+    "text": "[warmly] When you miss somebody, little one, it's only because you love them. [softly] Shall we miss them together?",
+    "file": "eleven/mp3/whisker_7593e1b18bbc0fbd.mp3"
+   }
+  ],
+  "prompt": "[warmly] You're being so gentle with him.\n\n[chuckles] I felt just like that, when you came.\n\n[softly] Oh, Tiger. Come here.\n\n[gently] I think he loves you very much. [softly] Can I tell you something I've never told you?\n\n[softly] The first time you climbed on the roof all by yourself, I wanted to shout, come down! I wanted to keep you on this cardboard for ever.\n\n[chuckles] I said, have fun. [softly] And then I sat here, and I shook, until you came home.\n\n[warmly] I know. [voice breaking] Every time, it's the best part of my day.\n\n[gently] It is. I'm staying right here with you.\n\n[warmly] When you miss somebody, little one, it's only because you love them. [softly] Shall we miss them together?"
+ }
+]

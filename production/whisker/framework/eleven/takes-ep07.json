@@ -1,0 +1,205 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[warmly] Have you ever waited and waited for something lovely... and then it didn't happen? [softly] Then you know just how Tiger felt.",
+    "file": "eleven/mp3/narrator_0762b3383ae37b67.mp3"
+   },
+   {
+    "id": "co4",
+    "text": "[whispers] But that locked gate was hiding something. And nobody would find out until the morning.",
+    "file": "eleven/mp3/narrator_1dd7605fa9c1d0eb.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[warmly] All week long, the lane had been hung with marigolds and tiny lights. There was going to be a wedding. And after a wedding, there are always leftovers.",
+    "file": "eleven/mp3/narrator_4423b9c48bf491d7.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[softly] On the night of the wedding, Tiger was the very first one at the gate. [worried] And then... clang.",
+    "file": "eleven/mp3/narrator_c48c43cd66d3f8dd.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[sad] Somebody had locked it. All night long, the smell of बिरयानी came floating over the wall. But not one grain of rice.",
+    "file": "eleven/mp3/narrator_c7fb21393257d64d.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[whispers] And Tiger fell asleep, listening to Whisker's heart, going bump, bump, bump.",
+    "file": "eleven/mp3/narrator_1e19cfbd679232a3.mp3"
+   }
+  ],
+  "prompt": "[warmly] Have you ever waited and waited for something lovely... and then it didn't happen? [softly] Then you know just how Tiger felt.\n\n[whispers] But that locked gate was hiding something. And nobody would find out until the morning.\n\n[warmly] All week long, the lane had been hung with marigolds and tiny lights. There was going to be a wedding. And after a wedding, there are always leftovers.\n\n[softly] On the night of the wedding, Tiger was the very first one at the gate. [worried] And then... clang.\n\n[sad] Somebody had locked it. All night long, the smell of बिरयानी came floating over the wall. But not one grain of rice.\n\n[whispers] And Tiger fell asleep, listening to Whisker's heart, going bump, bump, bump."
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "co2",
+    "text": "[desperate] Open! Please open! I waited a whole WEEK!",
+    "file": "eleven/mp3/tiger_e98f412864dbc3ca.mp3"
+   },
+   {
+    "id": "co3",
+    "text": "[voice breaking] It's the worst night of my whole life.",
+    "file": "eleven/mp3/tiger_1a972d6d7e46882d.mp3"
+   },
+   {
+    "id": "t1",
+    "text": "[excited] I'm going to eat until I'm round! I'll bring you some too, Whisker. The softest bits!",
+    "file": "eleven/mp3/tiger_1ed76bf33b268c63.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[sad] I waited a whole week. And I got nothing. [voice breaking] I couldn't even bring you the soft bits.",
+    "file": "eleven/mp3/tiger_d75e650ea4ab006f.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[upset] It's the worst night ever. Say it is!",
+    "file": "eleven/mp3/tiger_a8eaa4c55028199e.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[sniffs] Yes.",
+    "file": "eleven/mp3/tiger_cc7ae8396ecff631.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[softly] You had one too?",
+    "file": "eleven/mp3/tiger_c57132f660bb7975.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[worried] Where did you go?",
+    "file": "eleven/mp3/tiger_5dcd41e4ef4eba97.mp3"
+   },
+   {
+    "id": "t7",
+    "text": "[thoughtful] So if they hadn't shut the door... [softly] I wouldn't have you.",
+    "file": "eleven/mp3/tiger_827e10a3ed2a6987.mp3"
+   },
+   {
+    "id": "t8",
+    "text": "[yawns] I'm still sad about the बिरयानी.",
+    "file": "eleven/mp3/tiger_581208d954f03a89.mp3"
+   },
+   {
+    "id": "t9",
+    "text": "[shocked] But... I was going to go in there. [softly] I was first at the gate.",
+    "file": "eleven/mp3/tiger_e8dcae9ac710bbfd.mp3"
+   },
+   {
+    "id": "t10",
+    "text": "[amazed] So my worst night... was looking after me?",
+    "file": "eleven/mp3/tiger_fc1e2a5c4f739b8f.mp3"
+   },
+   {
+    "id": "t11",
+    "text": "[thoughtful] Maybe. [giggles] That's a nice word. It's like a little door.",
+    "file": "eleven/mp3/tiger_8b969221c74c28d5.mp3"
+   },
+   {
+    "id": "t12",
+    "text": "[curious] Did something go wrong for you today? [gently] Was it a big sad, or a little sad?",
+    "file": "eleven/mp3/tiger_a21dc65fb43e530a.mp3"
+   },
+   {
+    "id": "t13",
+    "text": "[warmly] Come on, मेघ. Let's take Bruno some water. His tummy must hurt.",
+    "file": "eleven/mp3/tiger_2c6c3599ec98ad6d.mp3"
+   },
+   {
+    "id": "t14",
+    "text": "[happy] And Whisker? Last night wasn't the worst night. [softly] It was the night you told me your story.",
+    "file": "eleven/mp3/tiger_c4493590cb47725a.mp3"
+   }
+  ],
+  "prompt": "[desperate] Open! Please open! I waited a whole WEEK!\n\n[voice breaking] It's the worst night of my whole life.\n\n[excited] I'm going to eat until I'm round! I'll bring you some too, Whisker. The softest bits!\n\n[sad] I waited a whole week. And I got nothing. [voice breaking] I couldn't even bring you the soft bits.\n\n[upset] It's the worst night ever. Say it is!\n\n[sniffs] Yes.\n\n[softly] You had one too?\n\n[worried] Where did you go?\n\n[thoughtful] So if they hadn't shut the door... [softly] I wouldn't have you.\n\n[yawns] I'm still sad about the बिरयानी.\n\n[shocked] But... I was going to go in there. [softly] I was first at the gate.\n\n[amazed] So my worst night... was looking after me?\n\n[thoughtful] Maybe. [giggles] That's a nice word. It's like a little door.\n\n[curious] Did something go wrong for you today? [gently] Was it a big sad, or a little sad?\n\n[warmly] Come on, मेघ. Let's take Bruno some water. His tummy must hurt.\n\n[happy] And Whisker? Last night wasn't the worst night. [softly] It was the night you told me your story."
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[softly] Come in under here, out of the rain. You're soaked.",
+    "file": "eleven/mp3/whisker_2f4b6b713a414297.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[gently] It really does feel like it, doesn't it?",
+    "file": "eleven/mp3/whisker_5fd1a04698f7ea62.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[softly] Can I tell you about my worst night?",
+    "file": "eleven/mp3/whisker_592440c90651c866.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[softly] My first winter, I had a warm place behind a bakery. One night, they shut the door. [sad] I walked and walked in the cold. I cried the whole way.",
+    "file": "eleven/mp3/whisker_2321a7a136ab76a8.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[warmly] I saw a little light. It was the old tea man, here in this alley. He gave me warm milk. [softly] And that's how I came to live here. That's how I found you.",
+    "file": "eleven/mp3/whisker_a12f22f518b6c514.mp3"
+   },
+   {
+    "id": "w6",
+    "text": "[softly] I didn't know that, that night. That night I was just cold and sad.",
+    "file": "eleven/mp3/whisker_25b43b010d77a6f4.mp3"
+   },
+   {
+    "id": "w7",
+    "text": "[chuckles] Of course you are. You can be sad about the बिरयानी, and be warm, too. Come closer.",
+    "file": "eleven/mp3/whisker_efd0c06ac2c77af2.mp3"
+   },
+   {
+    "id": "w8",
+    "text": "[softly] Maybe. [warmly] We never know the whole story, do we? I certainly don't.",
+    "file": "eleven/mp3/whisker_2a7688f07d72eba3.mp3"
+   },
+   {
+    "id": "w9",
+    "text": "[touched] That's my Tiger.",
+    "file": "eleven/mp3/whisker_b9c2c37913eac413.mp3"
+   },
+   {
+    "id": "w10",
+    "text": "[warmly] If today went wrong, little one, you can be sad for as long as you need. [softly] The story isn't finished yet. And I'm right here.",
+    "file": "eleven/mp3/whisker_6c7a5ebbd51e4ab0.mp3"
+   }
+  ],
+  "prompt": "[softly] Come in under here, out of the rain. You're soaked.\n\n[gently] It really does feel like it, doesn't it?\n\n[softly] Can I tell you about my worst night?\n\n[softly] My first winter, I had a warm place behind a bakery. One night, they shut the door. [sad] I walked and walked in the cold. I cried the whole way.\n\n[warmly] I saw a little light. It was the old tea man, here in this alley. He gave me warm milk. [softly] And that's how I came to live here. That's how I found you.\n\n[softly] I didn't know that, that night. That night I was just cold and sad.\n\n[chuckles] Of course you are. You can be sad about the बिरयानी, and be warm, too. Come closer.\n\n[softly] Maybe. [warmly] We never know the whole story, do we? I certainly don't.\n\n[touched] That's my Tiger.\n\n[warmly] If today went wrong, little one, you can be sad for as long as you need. [softly] The story isn't finished yet. And I'm right here."
+ },
+ {
+  "role": "megh",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "lines": [
+   {
+    "id": "m1",
+    "text": "[breathless] Tiger! Oh, you're here! You're all right!",
+    "file": "eleven/mp3/megh_e283e39fc6f0a24e.mp3"
+   },
+   {
+    "id": "m2",
+    "text": "[worried] Bruno and कालू climbed into that kitchen last night. The cooks chased them right across town! Kaalu's limping, and Bruno's been sick all morning.",
+    "file": "eleven/mp3/megh_128563c6b26b2aa0.mp3"
+   },
+   {
+    "id": "m3",
+    "text": "[relieved] I'm so glad it was locked.",
+    "file": "eleven/mp3/megh_98041193beba1a90.mp3"
+   }
+  ],
+  "prompt": "[breathless] Tiger! Oh, you're here! You're all right!\n\n[worried] Bruno and कालू climbed into that kitchen last night. The cooks chased them right across town! Kaalu's limping, and Bruno's been sick all morning.\n\n[relieved] I'm so glad it was locked."
+ }
+]

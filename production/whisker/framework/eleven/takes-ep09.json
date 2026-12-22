@@ -1,0 +1,195 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[warmly] Has somebody ever been really mean to you? [softly] And then, one day, they needed help?",
+    "file": "eleven/mp3/narrator_0936328b58855bc8.mp3"
+   },
+   {
+    "id": "co4",
+    "text": "[whispers] The water was rising, and only Tiger was close enough. What would you do?",
+    "file": "eleven/mp3/narrator_7496cda4367b86c8.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[warmly] The monsoon came all at once that night. The drain was blocked, and the brown water rose, and rose, right over the bricks.",
+    "file": "eleven/mp3/narrator_302552faaef03b5b.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[softly] All the cats climbed up as high as they could. Tiger sat on the blue drum, with his fur sticking out everywhere.",
+    "file": "eleven/mp3/narrator_13c9344be98ff3c3.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[worried] And then, on an old paint tin, spinning in the water, they saw Bruno.",
+    "file": "eleven/mp3/narrator_5a194371d2264bc3.mp3"
+   },
+   {
+    "id": "k1",
+    "text": "[amused] Ha! laughed कालू, up on his windowsill. Look at the big bully now!",
+    "file": "eleven/mp3/narrator_d5f8b356fd475ced.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[scared] The paint tin tipped. And for one moment, Bruno looked straight at Tiger. He wasn't big at all. He was only frightened.",
+    "file": "eleven/mp3/narrator_7787a01699132188.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[excited] Tiger hooked the plank with both paws. And he pushed as hard as he could!",
+    "file": "eleven/mp3/narrator_b2b91372f40a9fa3.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[softly] One shaky step. Two shaky steps. Three. [relieved] And a big, wet, heavy cat tumbled onto the drum.",
+    "file": "eleven/mp3/narrator_51fde63477687a49.mp3"
+   },
+   {
+    "id": "n7",
+    "text": "[softly] Bruno didn't say anything. But very slowly, very stiffly, he leaned his big wet side against Tiger's. And they sat like that until the morning.",
+    "file": "eleven/mp3/narrator_1aadd7a5e537a336.mp3"
+   },
+   {
+    "id": "n8",
+    "text": "[amused] And after that, whenever कालू tried to push Tiger out of the sunny spot, somebody very large would come along... and just sit there.",
+    "file": "eleven/mp3/narrator_653fff52524e0038.mp3"
+   }
+  ],
+  "prompt": "[warmly] Has somebody ever been really mean to you? [softly] And then, one day, they needed help?\n\n[whispers] The water was rising, and only Tiger was close enough. What would you do?\n\n[warmly] The monsoon came all at once that night. The drain was blocked, and the brown water rose, and rose, right over the bricks.\n\n[softly] All the cats climbed up as high as they could. Tiger sat on the blue drum, with his fur sticking out everywhere.\n\n[worried] And then, on an old paint tin, spinning in the water, they saw Bruno.\n\n[amused] Ha! laughed कालू, up on his windowsill. Look at the big bully now!\n\n[scared] The paint tin tipped. And for one moment, Bruno looked straight at Tiger. He wasn't big at all. He was only frightened.\n\n[excited] Tiger hooked the plank with both paws. And he pushed as hard as he could!\n\n[softly] One shaky step. Two shaky steps. Three. [relieved] And a big, wet, heavy cat tumbled onto the drum.\n\n[softly] Bruno didn't say anything. But very slowly, very stiffly, he leaned his big wet side against Tiger's. And they sat like that until the morning.\n\n[amused] And after that, whenever कालू tried to push Tiger out of the sunny spot, somebody very large would come along... and just sit there."
+ },
+ {
+  "role": "bruno",
+  "voice_id": "HL5gV63zyFQqj0CXhajI",
+  "lines": [
+   {
+    "id": "co2",
+    "text": "[scared] Help! Somebody! I can't swim!",
+    "file": "eleven/mp3/bruno_d64a39d899e6879b.mp3"
+   },
+   {
+    "id": "b1",
+    "text": "[panting] Why'd you do that, kid? [ashamed] I took your fish.",
+    "file": "eleven/mp3/bruno_7f2abb66a962d1b3.mp3"
+   },
+   {
+    "id": "b2",
+    "text": "[quietly] I was. [softly] Nobody ever came for me before.",
+    "file": "eleven/mp3/bruno_af79bcd4570cb125.mp3"
+   },
+   {
+    "id": "b3",
+    "text": "[gruffly] Morning, kid. [reluctantly] I, um. I brought you a fish.",
+    "file": "eleven/mp3/bruno_2ceb65b4a749d701.mp3"
+   }
+  ],
+  "prompt": "[scared] Help! Somebody! I can't swim!\n\n[panting] Why'd you do that, kid? [ashamed] I took your fish.\n\n[quietly] I was. [softly] Nobody ever came for me before.\n\n[gruffly] Morning, kid. [reluctantly] I, um. I brought you a fish."
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "co3",
+    "text": "[shocked] It's Bruno. [quietly] The one who took my fish.",
+    "file": "eleven/mp3/tiger_1f2c4a5be1cc1e30.mp3"
+   },
+   {
+    "id": "t1",
+    "text": "[scared] I'm all right! I'm just a bit wobbly!",
+    "file": "eleven/mp3/tiger_1c80935778dc0f73.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[grumpy] Good. He took my fish. He takes everybody's things.",
+    "file": "eleven/mp3/tiger_9df75accbadaf7b9.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[upset] So why do I feel all horrible inside?",
+    "file": "eleven/mp3/tiger_5e9513630942ce63.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[softly] Like when I was little, and I fell in the drain. [voice breaking] And I thought nobody was coming.",
+    "file": "eleven/mp3/tiger_b7eb469d2d77895e.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[determined] Oh... Whisker! There's a plank!",
+    "file": "eleven/mp3/tiger_329478ccdc82accc.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[shouting] Bruno! Walk! Look at me, not at the water! Just look at me!",
+    "file": "eleven/mp3/tiger_d4ee20c0772da146.mp3"
+   },
+   {
+    "id": "t7",
+    "text": "[softly] I know. I was really angry with you. [gently] But you looked so scared.",
+    "file": "eleven/mp3/tiger_7e57be663e2b433a.mp3"
+   },
+   {
+    "id": "t8",
+    "text": "[softly] Whisker came for me, once. [warmly] It's nice, isn't it?",
+    "file": "eleven/mp3/tiger_345eb471e5227855.mp3"
+   },
+   {
+    "id": "t9",
+    "text": "[thoughtful] I didn't want to help him, you know. Not at first. [curious] Do you ever feel two things at the same time?",
+    "file": "eleven/mp3/tiger_bef135436795570b.mp3"
+   },
+   {
+    "id": "t10",
+    "text": "[surprised] For me? [warmly] Half for me... and half for you.",
+    "file": "eleven/mp3/tiger_75e1299758d3f2fb.mp3"
+   }
+  ],
+  "prompt": "[shocked] It's Bruno. [quietly] The one who took my fish.\n\n[scared] I'm all right! I'm just a bit wobbly!\n\n[grumpy] Good. He took my fish. He takes everybody's things.\n\n[upset] So why do I feel all horrible inside?\n\n[softly] Like when I was little, and I fell in the drain. [voice breaking] And I thought nobody was coming.\n\n[determined] Oh... Whisker! There's a plank!\n\n[shouting] Bruno! Walk! Look at me, not at the water! Just look at me!\n\n[softly] I know. I was really angry with you. [gently] But you looked so scared.\n\n[softly] Whisker came for me, once. [warmly] It's nice, isn't it?\n\n[thoughtful] I didn't want to help him, you know. Not at first. [curious] Do you ever feel two things at the same time?\n\n[surprised] For me? [warmly] Half for me... and half for you."
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[calling] Tiger! Are you all right down there?",
+    "file": "eleven/mp3/whisker_4bf9cc9fcad28f9a.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[gently] He does. He hurt you. You don't have to forget that.",
+    "file": "eleven/mp3/whisker_aef13ad031d791d0.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[softly] What does it feel like?",
+    "file": "eleven/mp3/whisker_608806650bd01eb5.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[softly] I remember. I've never run so fast in my life.",
+    "file": "eleven/mp3/whisker_a923fd87856cd186.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[firmly] Keep your back paws on the drum! I'm watching you!",
+    "file": "eleven/mp3/whisker_d9784c6a2d27e9ff.mp3"
+   },
+   {
+    "id": "w6",
+    "text": "[chuckles] I do. All the time. [warmly] I was proud of you, and I was scared to bits.",
+    "file": "eleven/mp3/whisker_7bb46967a9cfd805.mp3"
+   },
+   {
+    "id": "w7",
+    "text": "[warmly] Were you ever kind when it was hard, little one? [softly] I'd love to hear about it. Tell somebody you love, tonight.",
+    "file": "eleven/mp3/whisker_7ff23c0be700e36c.mp3"
+   }
+  ],
+  "prompt": "[calling] Tiger! Are you all right down there?\n\n[gently] He does. He hurt you. You don't have to forget that.\n\n[softly] What does it feel like?\n\n[softly] I remember. I've never run so fast in my life.\n\n[firmly] Keep your back paws on the drum! I'm watching you!\n\n[chuckles] I do. All the time. [warmly] I was proud of you, and I was scared to bits.\n\n[warmly] Were you ever kind when it was hard, little one? [softly] I'd love to hear about it. Tell somebody you love, tonight."
+ }
+]

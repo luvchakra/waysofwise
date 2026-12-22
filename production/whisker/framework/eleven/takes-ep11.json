@@ -1,0 +1,200 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[warmly] Have you ever given somebody a present, and waited for their big, happy face? [softly] Tiger did.",
+    "file": "eleven/mp3/narrator_5439c4c634189771.mp3"
+   },
+   {
+    "id": "co5",
+    "text": "[whispers] Tiger's heart went crack. But Whisker was hiding something in the corner of his cardboard.",
+    "file": "eleven/mp3/narrator_b6dd4e8e5e605085.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[warmly] It was a gold bottle cap, with a red star in the middle. Tiger had found it by the puddle, and it was the most beautiful thing in the whole neighbourhood.",
+    "file": "eleven/mp3/narrator_4d1a4840858239ee.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[softly] But Whisker had been awake all night with a sore paw. He looked at the cap, he said thank you, and he fell fast asleep again.",
+    "file": "eleven/mp3/narrator_bb695ad4b126b020.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[amused] Tiger sat behind the dustbin, and he sulked so hard that even Bruno noticed.",
+    "file": "eleven/mp3/narrator_71de1bbec7bd7543.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[softly] That made Tiger think. And when the sun was going down, he went home.",
+    "file": "eleven/mp3/narrator_9616c1219a2e15d7.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[whispers] And Whisker shifted over, just a little. And there in the corner... [in awe] a blue marble. A feather. A ribbon. A button. A tiny bell.",
+    "file": "eleven/mp3/narrator_9fa48d9d82446912.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[softly] So Tiger put his ear on Whisker's side. And there it was. A big, slow, rumbly purr. It had been there all along.",
+    "file": "eleven/mp3/narrator_11203d5a0ff0d43a.mp3"
+   },
+   {
+    "id": "n7",
+    "text": "[amused] The next morning, Bruno found something shiny on his favourite step. And nobody there at all.",
+    "file": "eleven/mp3/narrator_0a466444607438ae.mp3"
+   }
+  ],
+  "prompt": "[warmly] Have you ever given somebody a present, and waited for their big, happy face? [softly] Tiger did.\n\n[whispers] Tiger's heart went crack. But Whisker was hiding something in the corner of his cardboard.\n\n[warmly] It was a gold bottle cap, with a red star in the middle. Tiger had found it by the puddle, and it was the most beautiful thing in the whole neighbourhood.\n\n[softly] But Whisker had been awake all night with a sore paw. He looked at the cap, he said thank you, and he fell fast asleep again.\n\n[amused] Tiger sat behind the dustbin, and he sulked so hard that even Bruno noticed.\n\n[softly] That made Tiger think. And when the sun was going down, he went home.\n\n[whispers] And Whisker shifted over, just a little. And there in the corner... [in awe] a blue marble. A feather. A ribbon. A button. A tiny bell.\n\n[softly] So Tiger put his ear on Whisker's side. And there it was. A big, slow, rumbly purr. It had been there all along.\n\n[amused] The next morning, Bruno found something shiny on his favourite step. And nobody there at all."
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "co2",
+    "text": "[excited] For you! It's the best thing I ever found!",
+    "file": "eleven/mp3/tiger_a820b78ddbf5b1b6.mp3"
+   },
+   {
+    "id": "co4",
+    "text": "[hurt] That's... all?",
+    "file": "eleven/mp3/tiger_924fd13173a00e0c.mp3"
+   },
+   {
+    "id": "t1",
+    "text": "[excited] Whisker's going to love it. His eyes will go THIS big! He might even purr!",
+    "file": "eleven/mp3/tiger_7d8b0b986615ef13.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[upset] I gave Whisker the best present in the whole world. [sad] And he didn't care.",
+    "file": "eleven/mp3/tiger_21e0dd3248a26b54.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[surprised] Really? [giggles] What would your face do?",
+    "file": "eleven/mp3/tiger_7b3f54d9677506d9.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[nervous] Whisker? Can I tell you something? It's a bit of a sad thing.",
+    "file": "eleven/mp3/tiger_9fb2d0fbd3bcbdd1.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[sad] When I gave you the star, I wanted you to be really, really happy. And you just went to sleep. [voice breaking] It felt like you didn't want it. Or me.",
+    "file": "eleven/mp3/tiger_a4de443448632b84.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[softly] So you're not cross with me?",
+    "file": "eleven/mp3/tiger_e8ed30db7e1483f9.mp3"
+   },
+   {
+    "id": "t7",
+    "text": "[amazed] That's my marble. [in awe] And my feather! That's... everything I ever gave you.",
+    "file": "eleven/mp3/tiger_00c34957e52244c3.mp3"
+   },
+   {
+    "id": "t8",
+    "text": "[whispers] My star.",
+    "file": "eleven/mp3/tiger_1d8cb6cc485ce8c6.mp3"
+   },
+   {
+    "id": "t9",
+    "text": "[giggles] Can I hear it?",
+    "file": "eleven/mp3/tiger_08aadcd1096b233a.mp3"
+   },
+   {
+    "id": "t10",
+    "text": "[curious] Did you ever give somebody a present, and it didn't go how you wanted? [softly] Did it hurt a bit?",
+    "file": "eleven/mp3/tiger_0b21fe17cdac4d3b.mp3"
+   },
+   {
+    "id": "t11",
+    "text": "[whispers] Don't tell him it was me. [giggles] Look at his face!",
+    "file": "eleven/mp3/tiger_d9052faf6ce5d8e3.mp3"
+   }
+  ],
+  "prompt": "[excited] For you! It's the best thing I ever found!\n\n[hurt] That's... all?\n\n[excited] Whisker's going to love it. His eyes will go THIS big! He might even purr!\n\n[upset] I gave Whisker the best present in the whole world. [sad] And he didn't care.\n\n[surprised] Really? [giggles] What would your face do?\n\n[nervous] Whisker? Can I tell you something? It's a bit of a sad thing.\n\n[sad] When I gave you the star, I wanted you to be really, really happy. And you just went to sleep. [voice breaking] It felt like you didn't want it. Or me.\n\n[softly] So you're not cross with me?\n\n[amazed] That's my marble. [in awe] And my feather! That's... everything I ever gave you.\n\n[whispers] My star.\n\n[giggles] Can I hear it?\n\n[curious] Did you ever give somebody a present, and it didn't go how you wanted? [softly] Did it hurt a bit?\n\n[whispers] Don't tell him it was me. [giggles] Look at his face!"
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "co3",
+    "text": "[sleepy] Hm? Oh. Thank you, Tiger.",
+    "file": "eleven/mp3/whisker_6367b832fb2848b4.mp3"
+   },
+   {
+    "id": "w1",
+    "text": "[warmly] Of course. I'm awake now. Tell me.",
+    "file": "eleven/mp3/whisker_719f984289ecdf5c.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[softly] Oh, Tiger. I'm so sorry. [gently] My paw hurt all night, and I was so tired. But I should have told you. Thank you for telling me.",
+    "file": "eleven/mp3/whisker_a6c5f28fb94bc38b.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[warmly] Cross? [softly] Move your tail a bit. I want to show you something.",
+    "file": "eleven/mp3/whisker_7c6f06401562fff3.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[softly] Every single one. When you're out playing, and I miss you, I look at them. [warmly] And look what's on top.",
+    "file": "eleven/mp3/whisker_d483bc0b3c135b0b.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[chuckles] I'm not very good at big happy faces. [softly] But inside, I was purring.",
+    "file": "eleven/mp3/whisker_87262667dd9804a1.mp3"
+   },
+   {
+    "id": "w6",
+    "text": "[gently] Some of us love very quietly. But we do love.",
+    "file": "eleven/mp3/whisker_2be4aae81fe0f73f.mp3"
+   },
+   {
+    "id": "w7",
+    "text": "[warmly] Who would you like to surprise today, little one? [whispers] You don't even have to tell them it was you.",
+    "file": "eleven/mp3/whisker_96272b8e46f1036a.mp3"
+   }
+  ],
+  "prompt": "[sleepy] Hm? Oh. Thank you, Tiger.\n\n[warmly] Of course. I'm awake now. Tell me.\n\n[softly] Oh, Tiger. I'm so sorry. [gently] My paw hurt all night, and I was so tired. But I should have told you. Thank you for telling me.\n\n[warmly] Cross? [softly] Move your tail a bit. I want to show you something.\n\n[softly] Every single one. When you're out playing, and I miss you, I look at them. [warmly] And look what's on top.\n\n[chuckles] I'm not very good at big happy faces. [softly] But inside, I was purring.\n\n[gently] Some of us love very quietly. But we do love.\n\n[warmly] Who would you like to surprise today, little one? [whispers] You don't even have to tell them it was you."
+ },
+ {
+  "role": "bruno",
+  "voice_id": "HL5gV63zyFQqj0CXhajI",
+  "lines": [
+   {
+    "id": "b1",
+    "text": "[gruffly] What's up with you, kid?",
+    "file": "eleven/mp3/bruno_a2bc4023c7db7ab8.mp3"
+   },
+   {
+    "id": "b2",
+    "text": "[grunts] Hm. [softly] Nobody ever gave me a present. [gruffly] I'd be no good at it either. I wouldn't know what to do with my face.",
+    "file": "eleven/mp3/bruno_9154ef9b823b6fba.mp3"
+   },
+   {
+    "id": "b3",
+    "text": "[embarrassed] Dunno. Nothing, probably. [quietly] But I'd keep it for ever.",
+    "file": "eleven/mp3/bruno_f81f59f8d3aa8df9.mp3"
+   },
+   {
+    "id": "b4",
+    "text": "[surprised] For me? Who... [softly] Huh.",
+    "file": "eleven/mp3/bruno_74c9e99b84503931.mp3"
+   }
+  ],
+  "prompt": "[gruffly] What's up with you, kid?\n\n[grunts] Hm. [softly] Nobody ever gave me a present. [gruffly] I'd be no good at it either. I wouldn't know what to do with my face.\n\n[embarrassed] Dunno. Nothing, probably. [quietly] But I'd keep it for ever.\n\n[surprised] For me? Who... [softly] Huh."
+ }
+]

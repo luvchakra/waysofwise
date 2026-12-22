@@ -26,6 +26,9 @@ Episodes opt in with `Episode(..., rules=True)` (first: ep37, season 4 episode 1
 7. **Hindi words** keep the shared lexicon pronunciations (whisker/hindi.py), captions in Roman letters.
 8. **Safe zones and props.** `whisker/autoframe.py` pans/zooms each shot so characters stay inside
    `production/safe-zones.json` key_content (and below a board); `production/tools/scene_check.py` runs before every render.
+   Whisker hairs count as part of the face, and the camera never shows past the painted edges of the alley.
+   `whisker/remake.py` has the staging helpers of the 2026-12-22 remakes (`from whisker.remake import *`): `close` for a face,
+   `cuts` for cuts inside a shot, `during` to take a neighbour out of a close-up, `tear`, `intro_slot`, `story_end`.
 9. **Captions** at most 2 lines at a time (48-42 px), longer lines paged.
 10. **Length** up to 5:30 (rules.MAX_TOTAL) instead of the 3:00 reel limit.
 11. **Render on GitHub:** push a branch `render/whisker-<anything>`; workflow "Whisker series-rules render" renders the

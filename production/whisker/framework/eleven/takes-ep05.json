@@ -1,0 +1,205 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[warmly] Have you ever wanted something so, so much, that you just couldn't let go of it? [amused] Well. Look at Tiger.",
+    "file": "eleven/mp3/narrator_7db2cb673ff2b2b6.mp3"
+   },
+   {
+    "id": "co4",
+    "text": "[whispers] Now, a jar hasn't got any hands. So who was holding on to who?",
+    "file": "eleven/mp3/narrator_d19896864136e5eb.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[warmly] That morning, the cook at the sweet shop threw out an old glass jar. And right at the bottom lay one little dried fish, golden and crunchy.",
+    "file": "eleven/mp3/narrator_ea6b5544f7219e6e.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[amused] The neck of the jar was very narrow. But Tiger's paw was very small. In it went... down, down... and snap! He had it.",
+    "file": "eleven/mp3/narrator_8d917aabaa8d71c0.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[worried] Then Tiger pulled. [amused] And the paw did not come out.",
+    "file": "eleven/mp3/narrator_debe8492e50f7bfa.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[playful] He tugged. He twisted. He dragged that jar all the way down the alley. Bump, bump, bump.",
+    "file": "eleven/mp3/narrator_72ea5c56284dce4c.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[softly] Tiger looked at the fish. He looked at his paw. He took a big, wobbly breath. [whispers] And one by one... he let his claws go.",
+    "file": "eleven/mp3/narrator_33f50d0349fa4867.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[softly] Then the wind went by, and the sun came over the wall, and it was warm on his back. He hadn't even noticed it was a sunny day.",
+    "file": "eleven/mp3/narrator_22d4db46fad37b30.mp3"
+   },
+   {
+    "id": "n7",
+    "text": "[warmly] So they tore it in three, and they ate it in the sun.",
+    "file": "eleven/mp3/narrator_eb8541b5894aa173.mp3"
+   },
+   {
+    "id": "n8",
+    "text": "[softly] Later, when nobody was pulling, the little fish slid out of the jar, all by itself. And a hungry sparrow came hopping by.",
+    "file": "eleven/mp3/narrator_0f73fa3401abc287.mp3"
+   }
+  ],
+  "prompt": "[warmly] Have you ever wanted something so, so much, that you just couldn't let go of it? [amused] Well. Look at Tiger.\n\n[whispers] Now, a jar hasn't got any hands. So who was holding on to who?\n\n[warmly] That morning, the cook at the sweet shop threw out an old glass jar. And right at the bottom lay one little dried fish, golden and crunchy.\n\n[amused] The neck of the jar was very narrow. But Tiger's paw was very small. In it went... down, down... and snap! He had it.\n\n[worried] Then Tiger pulled. [amused] And the paw did not come out.\n\n[playful] He tugged. He twisted. He dragged that jar all the way down the alley. Bump, bump, bump.\n\n[softly] Tiger looked at the fish. He looked at his paw. He took a big, wobbly breath. [whispers] And one by one... he let his claws go.\n\n[softly] Then the wind went by, and the sun came over the wall, and it was warm on his back. He hadn't even noticed it was a sunny day.\n\n[warmly] So they tore it in three, and they ate it in the sun.\n\n[softly] Later, when nobody was pulling, the little fish slid out of the jar, all by itself. And a hungry sparrow came hopping by."
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "co2",
+    "text": "[panicked] Whisker! WHISKER! The jar's got me!",
+    "file": "eleven/mp3/tiger_1e6011282e3e004d.mp3"
+   },
+   {
+    "id": "co3",
+    "text": "[straining] It won't... let... go!",
+    "file": "eleven/mp3/tiger_7e2ed24b645afeae.mp3"
+   },
+   {
+    "id": "t1",
+    "text": "[sniffs] Ooh. I smell fish. [excited] That's mine!",
+    "file": "eleven/mp3/tiger_1115014aedab30ac.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[upset] No. I'm STUCK. And everybody's laughing at me.",
+    "file": "eleven/mp3/tiger_24cf2a63e32e2bdd.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[softly] A little bit. [voice breaking] What if I have a jar on my paw for ever?",
+    "file": "eleven/mp3/tiger_deb2d6217e647ced.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[giggles] It's a silly jar.",
+    "file": "eleven/mp3/tiger_59729b532c0ea7eb.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[thoughtful] Tight. Really tight. [softly] I'm squeezing the fish so hard, it aches.",
+    "file": "eleven/mp3/tiger_8feb40ac04b3f9ae.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[curious] What happened to it?",
+    "file": "eleven/mp3/tiger_77be03048223cba6.mp3"
+   },
+   {
+    "id": "t7",
+    "text": "[thoughtful] Your paw opened... [nervous] But if I open mine, I'll lose my fish.",
+    "file": "eleven/mp3/tiger_ca6eb918c8e97ebd.mp3"
+   },
+   {
+    "id": "t8",
+    "text": "[gasps] It came out! [relieved] Oh, it came out! Hello, paw!",
+    "file": "eleven/mp3/tiger_cec95962ba081bc0.mp3"
+   },
+   {
+    "id": "t9",
+    "text": "[sad] But now I haven't got anything.",
+    "file": "eleven/mp3/tiger_d7c3b48789ccbb22.mp3"
+   },
+   {
+    "id": "t10",
+    "text": "[surprised] For us? [thoughtful] Whisker... it was all here. The sun, and मेघ, and you. I just couldn't see it. [giggles] I was looking in a jar.",
+    "file": "eleven/mp3/tiger_b910cd7fb5f80d46.mp3"
+   },
+   {
+    "id": "t11",
+    "text": "[curious] Is there something you hold on to really, really tight? [softly] What does it feel like?",
+    "file": "eleven/mp3/tiger_dc10ade9aaea189f.mp3"
+   },
+   {
+    "id": "t12",
+    "text": "[gently] Go on. You have it. [happy] I'm full up!",
+    "file": "eleven/mp3/tiger_6fda8ff64f65fcff.mp3"
+   }
+  ],
+  "prompt": "[panicked] Whisker! WHISKER! The jar's got me!\n\n[straining] It won't... let... go!\n\n[sniffs] Ooh. I smell fish. [excited] That's mine!\n\n[upset] No. I'm STUCK. And everybody's laughing at me.\n\n[softly] A little bit. [voice breaking] What if I have a jar on my paw for ever?\n\n[giggles] It's a silly jar.\n\n[thoughtful] Tight. Really tight. [softly] I'm squeezing the fish so hard, it aches.\n\n[curious] What happened to it?\n\n[thoughtful] Your paw opened... [nervous] But if I open mine, I'll lose my fish.\n\n[gasps] It came out! [relieved] Oh, it came out! Hello, paw!\n\n[sad] But now I haven't got anything.\n\n[surprised] For us? [thoughtful] Whisker... it was all here. The sun, and मेघ, and you. I just couldn't see it. [giggles] I was looking in a jar.\n\n[curious] Is there something you hold on to really, really tight? [softly] What does it feel like?\n\n[gently] Go on. You have it. [happy] I'm full up!"
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[concerned] Tiger! Are you hurt?",
+    "file": "eleven/mp3/whisker_5f35fbe10bd26898.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[gently] I'm not laughing. [softly] Let me sit down next to you. Are you scared?",
+    "file": "eleven/mp3/whisker_75aa8c53c5690e0a.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[warmly] Then I'll love you with a jar on. [chuckles] It's quite a nice jar.",
+    "file": "eleven/mp3/whisker_2de3388f3df9d3ee.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[curious] What does your paw feel like, in there?",
+    "file": "eleven/mp3/whisker_0d7550707d4b2478.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[softly] I did that once, with a ball of blue wool. I held it for two whole days. I wouldn't eat. I wouldn't play. [chuckles] I was so afraid somebody would take it.",
+    "file": "eleven/mp3/whisker_c508a06e3605681e.mp3"
+   },
+   {
+    "id": "w6",
+    "text": "[warmly] I fell asleep, and my paw opened. And when I woke up, the wool was still there. And so was my breakfast.",
+    "file": "eleven/mp3/whisker_82819ce5036a5d20.mp3"
+   },
+   {
+    "id": "w7",
+    "text": "[gently] You might. I'll be right here, whatever you do.",
+    "file": "eleven/mp3/whisker_e745fe6e704ad572.mp3"
+   },
+   {
+    "id": "w8",
+    "text": "[laughs] Hello, paw! We missed you.",
+    "file": "eleven/mp3/whisker_e3312f3b29e66677.mp3"
+   },
+   {
+    "id": "w9",
+    "text": "[warmly] It's hard, letting go. It's hard for me too.",
+    "file": "eleven/mp3/whisker_211319b746071fef.mp3"
+   },
+   {
+    "id": "w10",
+    "text": "[warmly] You don't have to let go all at once, little one. [softly] Just one claw at a time. We'll wait.",
+    "file": "eleven/mp3/whisker_107542516029f65d.mp3"
+   }
+  ],
+  "prompt": "[concerned] Tiger! Are you hurt?\n\n[gently] I'm not laughing. [softly] Let me sit down next to you. Are you scared?\n\n[warmly] Then I'll love you with a jar on. [chuckles] It's quite a nice jar.\n\n[curious] What does your paw feel like, in there?\n\n[softly] I did that once, with a ball of blue wool. I held it for two whole days. I wouldn't eat. I wouldn't play. [chuckles] I was so afraid somebody would take it.\n\n[warmly] I fell asleep, and my paw opened. And when I woke up, the wool was still there. And so was my breakfast.\n\n[gently] You might. I'll be right here, whatever you do.\n\n[laughs] Hello, paw! We missed you.\n\n[warmly] It's hard, letting go. It's hard for me too.\n\n[warmly] You don't have to let go all at once, little one. [softly] Just one claw at a time. We'll wait."
+ },
+ {
+  "role": "megh",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "lines": [
+   {
+    "id": "m1",
+    "text": "[warmly] Tiger! There you are! I've got पराठा. It's too big for just me.",
+    "file": "eleven/mp3/megh_e87de220608f1591.mp3"
+   }
+  ],
+  "prompt": "[warmly] Tiger! There you are! I've got पराठा. It's too big for just me."
+ }
+]

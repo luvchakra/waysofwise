@@ -1,38 +1,53 @@
-"""Episode 5: Enough Is a Feast (desires). The glass jar, dried fish, paratha, sparrow and scent
-props live in this file only (registered into PROPS at import), so shared framework code is untouched."""
+"""Episode 5: Enough Is a Feast (desires). Remade 2026-12-22 like ep01/ep02: Whisker is with Tiger first ('I'll love you
+with a jar on'), tells about his ball of wool, and Tiger opens the paw himself. Voices: ElevenLabs (tts='eleven').
+The glass jar, dried fish, paratha, sparrow and scent props live in this file only (registered into PROPS at import)."""
 from whisker.engine import *
+from whisker.remake import *
 from whisker.sets import PROPS
 
 S = SPOTS
 EP = Episode(
     id='ep05', title='Enough Is a Feast',
     nugget='Open your paw. You already have enough.',
-    nugget_sub="You aren't trapped by what you want. You're trapped by refusing to let go.",
-    source='Tao Te Ching, chapter 46 · the Zen monkey trap', tod='morning', rain=False, seed=5)
+    nugget_sub='One claw at a time. We will wait for you.',
+    source='Tao Te Ching, chapter 46 · the Zen monkey trap', tod='morning', rain=False, seed=5, rules=True, tts='eleven')
 
 EP.lines([
-    ('n1', 'narrator', 'Behind the sweet shop, the cook threw out an old glass jar. At the bottom of it lay a single dried fish, golden and crisp.'),
-    ('n2', 'narrator', 'Tiger smelled it from three walls away.'),
-    ('n3', 'narrator', "The jar's neck was narrow, but Tiger's paw was small. In it went. Down, down, until the claws closed around the fish."),
-    ('n4', 'narrator', "Tiger pulled. The paw didn't come out."),
-    ('n5', 'narrator', 'Tiger yanked, and twisted, and dragged the jar halfway down the alley. Bruno laughed until he coughed.'),
-    ('t1', 'tiger', "Whisker! The jar's got me!"),
-    ('n6', 'narrator', 'Whisker came down without hurrying, and looked at the jar for a long time.'),
-    ('w1', 'whisker', "The jar isn't holding anything. Open your paw."),
-    ('t2', 'tiger', "But then I'll drop the fish!"),
-    ('w2', 'whisker', 'Yes.'),
-    ('t3', 'tiger', 'But I want the fish!'),
-    ('w3', 'whisker', 'And the fish is why you are stuck.'),
-    ('w3b', 'whisker', 'A closed paw is bigger than the opening. An open paw slips right out.'),
-    ('n7', 'narrator', 'With a groan from somewhere very deep, Tiger uncurled the claws. The fish dropped. The paw slid free.'),
-    ('t4', 'tiger', 'Now I have nothing.'),
-    ('w4', 'whisker', 'Is that so?'),
-    ('n8', 'narrator', 'Tiger looked around. The sun was warm on the stones. Megh was coming with a piece of paratha to share. A minute ago, the whole world had been the size of a jar.'),
-    ('t5', 'tiger', "I didn't even like dried fish that much. I just wanted it because it was there."),
-    ('w5', 'whisker', "Most wanting is like that. The tighter we hold, the more we're held."),
-    ('n9', 'narrator', 'Tiger tore the paratha in three. They ate in the sun, and it was plenty.'),
-    ('n10', 'narrator', 'Later, the fish fell out on its own. Tiger saw it, and let a sparrow have it.'),
-    ('w6', 'whisker', "Open your paw, and you'll find you already have enough."),
+    ('co1', 'narrator', "[warmly] Have you ever wanted something so, so much, that you just couldn't let go of it? [amused] Well. Look at Tiger."),
+    ('co2', 'tiger', "[panicked] Whisker! WHISKER! The jar's got me!"),
+    ('co3', 'tiger', "[straining] It won't... let... go!"),
+    ('co4', 'narrator', "[whispers] Now, a jar hasn't got any hands. So who was holding on to who?"),
+    ('n1', 'narrator', '[warmly] That morning, the cook at the sweet shop threw out an old glass jar. And right at the bottom lay one little dried fish, golden and crunchy.'),
+    ('t1', 'tiger', "[sniffs] Ooh. I smell fish. [excited] That's mine!"),
+    ('n2', 'narrator', "[amused] The neck of the jar was very narrow. But Tiger's paw was very small. In it went... down, down... and snap! He had it."),
+    ('n3', 'narrator', '[worried] Then Tiger pulled. [amused] And the paw did not come out.'),
+    ('n4', 'narrator', '[playful] He tugged. He twisted. He dragged that jar all the way down the alley. Bump, bump, bump.'),
+    ('w1', 'whisker', '[concerned] Tiger! Are you hurt?'),
+    ('t2', 'tiger', "[upset] No. I'm STUCK. And everybody's laughing at me."),
+    ('w2', 'whisker', "[gently] I'm not laughing. [softly] Let me sit down next to you. Are you scared?"),
+    ('t3', 'tiger', '[softly] A little bit. [voice breaking] What if I have a jar on my paw for ever?'),
+    ('w3', 'whisker', "[warmly] Then I'll love you with a jar on. [chuckles] It's quite a nice jar."),
+    ('t4', 'tiger', "[giggles] It's a silly jar."),
+    ('w4', 'whisker', '[curious] What does your paw feel like, in there?'),
+    ('t5', 'tiger', "[thoughtful] Tight. Really tight. [softly] I'm squeezing the fish so hard, it aches."),
+    ('w5', 'whisker', "[softly] I did that once, with a ball of blue wool. I held it for two whole days. I wouldn't eat. I wouldn't play. [chuckles] I was so afraid somebody would take it."),
+    ('t6', 'tiger', '[curious] What happened to it?'),
+    ('w6', 'whisker', '[warmly] I fell asleep, and my paw opened. And when I woke up, the wool was still there. And so was my breakfast.'),
+    ('t7', 'tiger', "[thoughtful] Your paw opened... [nervous] But if I open mine, I'll lose my fish."),
+    ('w7', 'whisker', "[gently] You might. I'll be right here, whatever you do."),
+    ('n5', 'narrator', '[softly] Tiger looked at the fish. He looked at his paw. He took a big, wobbly breath. [whispers] And one by one... he let his claws go.'),
+    ('t8', 'tiger', '[gasps] It came out! [relieved] Oh, it came out! Hello, paw!'),
+    ('w8', 'whisker', '[laughs] Hello, paw! We missed you.'),
+    ('t9', 'tiger', "[sad] But now I haven't got anything."),
+    ('n6', 'narrator', "[softly] Then the wind went by, and the sun came over the wall, and it was warm on his back. He hadn't even noticed it was a sunny day."),
+    ('m1', 'megh', "[warmly] Tiger! There you are! I've got paratha. It's too big for just me."),
+    ('t10', 'tiger', "[surprised] For us? [thoughtful] Whisker... it was all here. The sun, and Megh, and you. I just couldn't see it. [giggles] I was looking in a jar."),
+    ('n7', 'narrator', '[warmly] So they tore it in three, and they ate it in the sun.'),
+    ('t11', 'tiger', '[curious] Is there something you hold on to really, really tight? [softly] What does it feel like?'),
+    ('w9', 'whisker', "[warmly] It's hard, letting go. It's hard for me too."),
+    ('n8', 'narrator', '[softly] Later, when nobody was pulling, the little fish slid out of the jar, all by itself. And a hungry sparrow came hopping by.'),
+    ('t12', 'tiger', "[gently] Go on. You have it. [happy] I'm full up!"),
+    ('w10', 'whisker', "[warmly] You don't have to let go all at once, little one. [softly] Just one claw at a time. We'll wait."),
 ])
 
 
@@ -283,127 +298,132 @@ def jar_help(**k):
 def tug(tl, d):       # fist yanking up against the shoulders of the jar
     return 0.63 + 0.37 * (0.5 + 0.5 * math.cos(tl * 5.2)) ** 3
 
+# room for each face alone, and nothing behind the blue drum
+W_SIT, T_HELP, JAR_HELP, BIG, B_T = (330, 1795), (645, 1765), (777, 1797), (680, 1800), (410, 1790)
+W_S = lambda **k: Actor('whisker', 'sit', at=W_SIT, **k)
+T_H = lambda **k: Actor('tiger', 'sit', at=T_HELP, **k)
+JH = dict(props_front=[jar_help()])
+BIGJAR = lambda **k: [('jar', BIG[0], BIG[1], 1.9, dict(dict(arm=1, held=1), **k))]
+two = lambda z0=1.85, z1=2.0: move((510, 1640, z0), (510, 1640, z1))
 
-EP.shot('title', dur=4.4, cam=move((560, 900, 1.02), (620, 1180, 1.25)), music='intro', **NOPUD, rays=0.35,
+# ---- cold open
+EP.shot('cold1', lines=['co1'], pre=0.5, post=0.2, music='calm', **NOPUD, rays=0.3, cam=move((640, 1500, 1.5), (640, 1610, 1.9)),
+        **JH, actors=[T_H(look=(0.8, 0.5), eye=1, brows=0.5, smile=-0.6, tilt=giggle(0.05, 5))])
+EP.shot('cold2', lines=['co2', 'co3'], pre=0.1, gap=0.3, post=0.4, **NOPUD, cam=close('tiger', T_HELP, 1.9, 2.3), **JH,
+        actors=[T_H(look=ease_look((-0.6, -0.1), (0.7, 0.7), 2.4, 3.0), brows=-0.9, mood='alert', smile=-1.4, fur_spiky=0.8, head_dx=shaky(2))])
+EP.shot('cliffhanger', lines=['co4'], pre=0.3, post=0.8, **NOPUD, sfx=[(0.3, 'wahwah')], cam=move((BIG[0], 1640, 2.2), (BIG[0], 1610, 2.7)),
+        props_front=BIGJAR(reach=lambda tl, d: 0.63 + 0.37 * (0.5 + 0.5 * math.cos(tl * 2.6)) ** 3))
+intro_slot(EP, **NOPUD)
+EP.shot('title', dur=4.2, cam=move((560, 900, 1.02), (600, 1080, 1.15)), music='intro', **NOPUD, rays=0.35,
         props_back=[JAR0], actors=[Actor('whisker', 'curl', at=S['CARD'])])
-EP.shot('jar', lines=['n1'], pre=0.5, post=0.7, **NOPUD, rays=0.3, sfx=[(0.6, 'thud')],
-        cam=move((SHOP[0], 1400, 2.3), (SHOP[0], 1408, 4.2)), props_back=[JAR0])
-EP.shot('smell', lines=['n2'], pre=0.5, post=0.8, music='playful', **NOPUD,
-        cam=move((470, 1560, 1.5), (430, 1600, 2.0)),
-        props_front=[('scent', SHOP[0], 1400, 1.0, dict(to=(372, 1622), amount=ease(0, 1, 0, 2.2)))],
-        props_back=[JAR0],
-        actors=[Actor('tiger', 'sit', at=(330, 1720), look=(0.8, -0.5), smile=ease(0, 1, 1.5, 2.6), head_dy=-6,
-                      tilt=lambda tl, d: 0.1 * math.sin(tl * 2.5), eye=ease(0.5, 1, 1.4, 2.0))])
-EP.shot('reach', lines=['n3'], pre=0.4, post=0.6, **NOPUD, sfx=[(0.2, 'footsteps')],
-        cam=move((BIG[0], 1610, 1.9), (BIG[0], 1640, 2.5)),
-        props_front=[('jar', BIG[0], BIG[1], 1.9, dict(arm=1, reach=ease(0.0, 1.0, 3.2, 7.2),
-                                                       fist=ease(0.0, 1.0, 8.6, 9.4), held=ease(0, 1, 8.9, 9.1)))],
-        actors=[Actor('tiger', 'sit', at=(270, 1790), scale=1.55, look=(0.9, 0.5), smile=0.8, brows=0.2, head_dx=10)])
-EP.shot('stuck', lines=['n4'], pre=0.4, gap=0.9, post=1.0, music='tension', **NOPUD, sfx=[(0.5, 'thud'), (1.7, 'thud'), (2.9, 'thud')],
-        cam=move((BIG[0], 1640, 2.5), (BIG[0], 1600, 2.2), shake=0.25),
-        props_front=[('jar', BIG[0], BIG[1], 1.9, dict(arm=1, held=1, reach=tug,
-                                                       lift=lambda tl, d: 16 * (1 - (tug(tl, d) - 0.63) / 0.37)))],
-        actors=[Actor('tiger', 'sit', at=(270, 1790), scale=1.55, look=(0.9, 0.5), brows=1.0, mood='alert', head_dx=10,
-                      fur_spiky=ease(0, 1, 1.0, 2.5))])
+
+# ---- the fish
+EP.shot('jar', lines=['n1'], pre=0.4, post=0.3, **NOPUD, rays=0.3, fade=True, music='morning', cam=move((SHOP[0], 1400, 2.3), (SHOP[0], 1408, 4.2)), props_back=[JAR0])
+EP.shot('smell', lines=['t1'], pre=0.4, post=0.4, **NOPUD, cam=move((420, 1580, 1.7), (400, 1610, 2.2)),
+        props_front=[('scent', SHOP[0], 1400, 1.0, dict(to=(372, 1622), amount=ease(0, 1, 0, 1.2)))], props_back=[JAR0],
+        actors=[Actor('tiger', 'sit', at=(330, 1720), look=(0.8, -0.5), smile=ease(0, 1.2, 0.8, 1.6), head_dy=-6, tilt=giggle(0.1, 2.5))])
+EP.shot('reach', lines=['n2'], pre=0.3, post=0.3, music='playful', **NOPUD, sfx=[(6.4, 'plop')], cam=move((BIG[0] - 100, 1610, 1.7), (BIG[0] - 100, 1640, 2.0)),
+        props_front=[('jar', BIG[0], BIG[1], 1.9, dict(arm=1, reach=ease(0.0, 1.0, 4.0, 6.4), fist=ease(0.0, 1.0, 6.8, 7.3), held=ease(0, 1, 7.0, 7.2)))],
+        actors=[Actor('tiger', 'sit', at=B_T, scale=1.55, look=(0.9, 0.5), smile=0.8, brows=0.2, head_dx=10)])
+EP.shot('stuck', lines=['n3'], pre=0.3, post=0.4, **NOPUD, sfx=[(3.2, 'wahwah')], cam=move((BIG[0] - 100, 1640, 2.0), (BIG[0] - 100, 1600, 1.8), shake=0.25),
+        props_front=BIGJAR(reach=tug, lift=lambda tl, d: 16 * (1 - (tug(tl, d) - 0.63) / 0.37)),
+        actors=[Actor('tiger', 'sit', at=B_T, scale=1.55, look=(0.9, 0.5), brows=1.0, mood='alert', head_dx=10, fur_spiky=ease(0, 1, 1.0, 2.5))])
 
 
 def drag_x(tl, d):
-    return lerp(900, 520, smooth(min(tl / (d - 1.2), 1))) + 7 * math.sin(tl * 23)
+    return lerp(800, 610, smooth(min(tl / (d - 1.2), 1))) + 7 * math.sin(tl * 23)
 
 
-EP.shot('drag', lines=['n5'], pre=0.3, post=0.7, music='playful', **NOPUD,
-        sfx=[(0.3, 'thud'), (1.2, 'thud'), (2.1, 'thud'), (3.0, 'thud'), (4.0, 'thud'), (0.2, 'meow')],
-        cam=FnCam(lambda tl, d: (drag_x(tl, d) - 40 + 5 * math.sin(tl * 31), 1640 + 4 * math.cos(tl * 27), 2.0)),
-        props_front=[('jar', lambda tl, d: drag_x(tl, d) + 104, lambda tl, d: 1774 - abs(math.sin(tl * 9)) * 16, 0.62,
-                      dict(rot=lambda tl, d: LYING + 0.22 * math.sin(tl * 11), arm=1, held=1, arm_from=ARM_SIDE))],
-        actors=[Actor('bruno', 'sit', at=(330, 1700), look=(0.8, 0.3), smile=1, eye=0.45,
-                      mouth=lambda tl, d: 0.75 * abs(math.sin(tl * 9)) if tl > 3.5 else 0.0,
-                      head_dy=lambda tl, d: 6 * math.sin(tl * 18) if tl > 3.5 else 0.0),
-                Actor('tiger', 'walk', at=(900, 1760), to=(520, 1760), then=None, face=-1, tail_up=0.3,
-                      move=(0, 99), scale=lambda tl, d: 1.0)])
-# the walk above is driven by drag_x through its own x: replace with a lambda-positioned actor
+EP.shot('drag', lines=['n4'], pre=0.2, post=0.4, **NOPUD, sfx=[(0.3, 'meow')],
+        cam=FnCam(lambda tl, d: (drag_x(tl, d) - 100 + 5 * math.sin(tl * 31), 1640 + 4 * math.cos(tl * 27), 1.6)),
+                props_front=[('jar', lambda tl, d: drag_x(tl, d) + 104, lambda tl, d: 1774 - abs(math.sin(tl * 9)) * 16, 0.62,
+                              dict(rot=lambda tl, d: LYING + 0.22 * math.sin(tl * 11), arm=1, held=1, arm_from=ARM_SIDE))],
+                actors=[Actor('bruno', 'sit', at=(480, 1700), look=(0.8, 0.3), smile=1.2, eye=0.45,
+                              head_dy=lambda tl, d: 5 * math.sin(tl * 16) if tl > 3 else 0.0),
+                        Actor('tiger', 'walk', at=(900, 1760))])
+# the walk is driven by drag_x: a Tiger that is placed by the function
 _drag = EP.shots[-1]
 _drag.actors[1] = type('DragTiger', (Actor,), {
     'draw': lambda self, ctx, tl, tg, d, ep: cat_walk(ctx, TIGER, drag_x(tl, d), 1762, depth_scale(1762) * 0.68, tg,
                                                        phase=-tg * 15, face=1, tail_up=0.25, eye_open=0.9,
                                                        mouth=0.5 * abs(math.sin(tg * 6)))})('tiger', 'walk')
 
-EP.shot('help', lines=['t1'], pre=0.4, post=0.8, music='sad', **NOPUD, cam=move((560, 1610, 1.5), (540, 1630, 1.75)),
-        props_front=[jar_help()],
-        actors=[Actor('whisker', 'curl', at=S['CARD'], eye=0.3, eye_open_r=0.8, head_lift=0.3),
-                Actor('tiger', 'sit', at=T_HELP, look=(-0.8, -0.2), brows=-0.8, mood='alert', eye=1, tilt=-0.1)])
-EP.shot('whisker_comes', lines=['n6'], pre=0.4, post=1.6, music='calm', **NOPUD, sfx=[(0.3, 'footsteps')],
-        cam=move((550, 1630, 1.7), (585, 1650, 1.95)), props_front=[jar_help()],
-        actors=[Actor('whisker', 'walk', at=(250, 1790), to=W_SIT, move=(0.2, 2.6), look=(0.9, 0.75), eye=0.55, smile=0.25),
-                Actor('tiger', 'sit', at=T_HELP, look=(-0.8, 0.0), brows=-0.6, tilt=-0.1)])
-EP.shot('open', lines=['w1', 't2', 'w2', 't3'], pre=0.5, gap=0.7, post=0.5, music='wise', **NOPUD,
-        cam=move((575, 1650, 1.95), (575, 1655, 2.1)), props_front=[jar_help()],
-        actors=[Actor('whisker', 'sit', at=W_SIT, look=(0.8, 0.2), eye=0.55, smile=0.35),
-                Actor('tiger', 'sit', at=T_HELP, look=(-0.8, 0.0), brows=0.9, mood='alert', tilt=0.08)])
-EP.shot('why', lines=['w3'], pre=0.5, post=0.8, **NOPUD,
-        cam=move(frame_on(W_SIT, 'whisker', zoom=2.4), frame_on(W_SIT, 'whisker', zoom=2.75)),
-        actors=[Actor('whisker', 'sit', at=W_SIT, look=(0.7, 0.1), eye=0.5, smile=0.45, blink=False)])
-EP.shot('paw', lines=['w3b'], pre=0.5, gap=0.8, post=0.8, **NOPUD,
-        cam=move((BIG[0], 1620, 2.3), (BIG[0], 1610, 2.6)),
-        props_front=[('jar', BIG[0], BIG[1], 1.9, dict(arm=1, held=1,
-                      reach=lambda tl, d: 0.63 + 0.37 * (0.5 + 0.5 * math.cos(tl * 2.4)) ** 2))])
+
+# ---- with a jar on
+EP.shot('hurt', lines=['w1', 't2'], pre=0.3, gap=0.3, post=0.4, music='sad', **NOPUD, cam=two(1.7, 1.9), **JH,
+        actors=[Actor('whisker', 'walk', at=(170, 1790), to=W_SIT, move=(0.0, 1.4), then='sit', look=(0.8, 0.2), eye=1, brows=-0.7),
+                T_H(look=ease_look((0.6, 0.6), (-0.8, 0), 1.4, 2.2), brows=lambda tl, d: 0.9 if tl < 4.2 else -0.8, smile=-1.5)])
+EP.shot('not_laughing', lines=['w2'], pre=0.2, post=0.2, **NOPUD, cam=close('whisker', W_SIT, 1.9, 2.2), **JH,
+        actors=[W_S(look=TO_R, eye=0.85, brows=-0.6, smile=0.5, tilt=0.08), T_H(look=TO_L, **SAD)])
+EP.shot('for_ever', lines=['t3'], pre=0.2, post=0.4, **NOPUD, cam=close('tiger', T_HELP, 1.9, 2.4), props_front=[jar_help(), tear('tiger', T_HELP, side=-1, a=ease(0, 1, 2.5, 3.5))],
+        actors=[W_S(look=TO_R), T_H(look=ease_look((-0.7, 0), (0.6, 0.8), 1.4, 2.4), eye=0.85, **SAD)])
+EP.shot('love_jar', lines=['w3', 't4'], pre=0.2, gap=0.2, post=0.5, **NOPUD, cam=two(1.85, 2.05), **JH,
+        actors=[W_S(look=ease_look((0.8, 0), (0.8, 0.7), 2.8, 3.5), eye=0.8, smile=1.2), T_H(look=ease_look((-0.8, 0), (0.6, 0.7), 5.5, 6.2), smile=ease(-1, 1.2, 3.5, 5), tilt=giggle(0.05))])
+EP.shot('feels', lines=['w4', 't5'], pre=0.3, gap=0.4, post=0.4, music='calm', **NOPUD, cam=two(1.9, 2.1), **JH,
+        actors=[W_S(look=TO_R, eye=0.85, smile=0.5), T_H(look=ease_look((-0.8, 0), (0.7, 0.8), 2.8, 3.8), eye=0.85, brows=-0.6, smile=-0.5)])
+EP.shot('wool', lines=['w5'], pre=0.3, post=0.4, music='wise', **NOPUD, cam=close('whisker', W_SIT, 1.9, 2.4), **JH,
+        actors=[W_S(look=ease_look((0.7, 0), (-0.3, -0.5), 1.6, 2.6), eye=0.8, brows=-0.4, smile=ease(0.3, 0.9, 8, 9.5)), T_H(look=TO_L)])
+EP.shot('breakfast', lines=['t6', 'w6'], pre=0.1, gap=0.3, post=0.4, **NOPUD, cam=two(1.9, 2.05), **JH,
+        actors=[W_S(look=ease_look((0.8, 0), (0, -0.4), 3, 4), eye=0.8, smile=0.9), T_H(look=TO_L, eye=1, brows=-0.3, tilt=0.08)])
+EP.shot('lose_fish', lines=['t7'], pre=0.3, post=0.3, **NOPUD, cam=close('tiger', T_HELP, 1.9, 2.3), **JH,
+        actors=[W_S(look=TO_R), T_H(look=ease_look((-0.7, 0), (0.7, 0.7), 1.4, 2.4), eye=0.95, brows=-0.9, smile=-0.9)])
+EP.shot('right_here', lines=['w7'], pre=0.2, post=0.5, **NOPUD, cam=close('whisker', W_SIT, 2.0, 2.3), **JH,
+        actors=[W_S(look=TO_R, eye=0.8, smile=0.8, tilt=0.1), T_H(look=TO_L)])
 
 
 def _open(a, b):      # eased 0..1 between fractions a..b of the shot
     return lambda tl, d: smooth(min(max((tl / d - a) / (b - a), 0), 1))
 
-
-EP.shot('letgo', lines=['n7'], pre=0.5, post=1.2, music='reveal', **NOPUD, sfx=[(5.9, 'tap'), (7.6, 'whoosh')],
-        cam=move((BIG[0], 1610, 2.6), (BIG[0], 1590, 2.2)),
+EP.shot('letgo', lines=['n5'], pre=0.3, post=1.2, **NOPUD, sfx=[(11.8, 'plop')], cam=move((BIG[0] - 110, 1610, 1.8), (BIG[0] - 90, 1610, 2.0)),
         props_front=[('jar', BIG[0], BIG[1], 1.9, dict(
-            arm=1, fist=lambda tl, d: 1 - _open(0.36, 0.50)(tl, d), held=lambda tl, d: 1 - _open(0.46, 0.47)(tl, d),
-            reach=lambda tl, d: 0.9 - 0.9 * _open(0.62, 0.80)(tl, d)))])
+            arm=1, fist=lambda tl, d: 1 - _open(0.72, 0.9)(tl, d), held=lambda tl, d: 1 - _open(0.9, 0.91)(tl, d), reach=0.9))],
+        actors=[Actor('tiger', 'sit', at=B_T, scale=1.55, look=ease_look((0.9, 0.6), (0.6, 0.9), 2, 4), brows=-0.8, head_dx=10, head_dy=ease(0, -8, 5, 6.5))])
 T_FREE = (640, 1770)
 JAR_REST = ('jar', 770, 1806, 0.62, dict(rot=0.0))
-EP.shot('nothing', lines=['t4', 'w4'], pre=0.6, gap=1.0, post=1.1, music='sad', **NOPUD,
-        cam=move((560, 1640, 1.9), (550, 1640, 2.05)), props_front=[JAR_REST],
-        actors=[Actor('whisker', 'sit', at=W_SIT, look=(0.8, 0.1), eye=0.5, smile=0.5),
-                Actor('tiger', 'lick', at=T_FREE, brows=-0.5, look=(-0.3, 0.6), head_dy=6)])
 
-
-def megh_x(tl, d):
-    return lerp(1180, 940, min(max((tl - 5.0) / 4.5, 0), 1))
-
-
-EP.shot('look_around', lines=['n8'], pre=0.6, post=1.0, music='reveal', **NOPUD, rays=lambda tl, d: 0.25 + 0.4 * tl / d,
-        sfx=[(1.0, 'bell'), (4.6, 'footsteps')],
-        cam=move(frame_on(T_FREE, 'tiger', zoom=2.5), (560, 1330, 1.12), 0.8, 9.0),
-        props_back=[JAR_REST], props_front=[('paratha', lambda tl, d: megh_x(tl, d) - 66, 1722, 0.55)],
-        actors=[Actor('whisker', 'sit', at=W_SIT, look=(0.6, -0.2), eye=0.4, smile=0.6),
-                Actor('megh', 'walk', at=(1180, 1790), to=(940, 1790), move=(5.0, 9.5), then=None, face=-1),
-                Actor('tiger', 'sit', at=T_FREE, look=lambda tl, d: (math.sin(tl * 0.8) * 0.8, -0.35),
-                      eye=1, smile=ease(0, 0.7, 3, 6), tilt=lambda tl, d: 0.08 * math.sin(tl * 0.8))])
-EP.shot('admit', lines=['t5', 'w5'], pre=0.5, gap=0.9, post=0.9, music='wise', **NOPUD,
-        cam=move((545, 1650, 1.95), (540, 1650, 2.15)), props_front=[JAR_REST],
-        actors=[Actor('whisker', 'sit', at=W_SIT, look=(0.8, 0.1), eye=0.5, smile=0.5),
-                Actor('tiger', 'sit', at=T_FREE, look=(-0.8, 0.1), smile=0.4, tilt=0.12, head_dy=4)])
-EP.shot('feast', lines=['n9'], pre=0.6, post=1.4, music='finale', **NOPUD, rays=0.55,
-        cam=move((600, 1640, 2.0), (600, 1620, 1.7)),
-        props_front=[('paratha', 600, 1790, 1.7, dict(parts=3, spread=ease(0, 1, 0.8, 2.6)))],
-        actors=[Actor('megh', 'sit', at=(770, 1745), look=(-0.6, 0.6), smile=0.8, eye=0.75),
-                Actor('whisker', 'sit', at=(420, 1760), look=(0.6, 0.6), smile=0.8, eye=0.45),
-                Actor('tiger', 'sit', at=(600, 1722), look=(0, 0.8), smile=1, eye=ease(1, 0.5, 3, 5),
-                      mouth=lambda tl, d: 0.5 * abs(math.sin(tl * 7)) if tl > d * 0.55 else 0.0)])
+T_FREE, JAR_REST = (650, 1770), ('jar', 800, 1806, 0.62, dict(rot=0.0))
+T_F = lambda **k: Actor('tiger', 'sit', at=T_FREE, **k)
+REST = dict(props_front=[JAR_REST])
+EP.shot('hello_paw', lines=['t8', 'w8'], pre=0.1, gap=0.2, post=0.5, music='reveal', **NOPUD, sfx=[(0.2, 'tada')], cam=two(1.85, 2.0), **REST,
+        actors=[W_S(look=TO_R, eye=0.8, smile=1.2), T_F(look=(-0.3, 0.5), eye=1, smile=1.3, paw_raise=lambda tl, d: 0.75 + 0.25 * math.sin(tl * 8))])
+EP.shot('nothing', lines=['t9'], pre=0.4, post=0.4, **NOPUD, cam=close('tiger', T_FREE, 1.9, 2.3), **REST,
+        actors=[W_S(look=TO_R), T_F(look=(0.5, 0.8), eye=0.8, head_dy=6, **SAD)])
+EP.shot('sunny', lines=['n6'], pre=0.4, post=0.4, music='home', **NOPUD, rays=lambda tl, d: 0.2 + 0.5 * tl / d, sfx=[(1.0, 'bell')],
+        cam=move((590, 1610, 2.1), (560, 1480, 1.35), 0.8, 8.0), **REST,
+        actors=[W_S(look=(0.6, -0.2), eye=0.6, smile=0.7), T_F(look=lambda tl, d: (math.sin(tl * 0.8) * 0.8, lerp(0.6, -0.5, smooth((tl - 1.5) / 1.5))), smile=ease(-1, 0.9, 3, 6))])
+M_AT = (832, 1735)
+EP.shot('paratha', lines=['m1'], pre=0.9, post=0.3, **NOPUD, rays=0.6, cam=move((600, 1580, 1.45), (600, 1590, 1.55)),
+        props_front=[JAR_REST, ('paratha', M_AT[0] - 70, 1712, 0.55, dict(show=lambda tl, d: 1 if tl > 1.5 else 0))],
+        actors=[W_S(look=TO_R, smile=0.9), Actor('megh', 'walk', at=(1200, 1770), to=M_AT, move=(0, 1.5), face=-1, then='sit', look=(-0.7, 0.1), smile=1), T_F(look=(0.8, 0), eye=1, brows=-0.3, smile=0.6)])
+EP.shot('all_here', lines=['t10'], pre=0.2, post=0.7, **NOPUD, rays=0.6, cam=close('tiger', T_FREE, 1.8, 2.3), **REST,
+        actors=[W_S(look=TO_R, smile=1), T_F(look=lambda tl, d: (0.7, 0) if tl < 1.4 else (math.sin((tl - 1.4) * 1.1) * -0.7, -0.2), eye=1, smile=ease(0.3, 1.2, 4, 9))])
+EP.shot('feast', lines=['n7'], pre=0.4, post=0.8, **NOPUD, rays=0.55, cam=move((575, 1610, 1.6), (575, 1585, 1.5)),
+        props_front=[('paratha', 590, 1795, 1.7, dict(parts=3, spread=ease(0, 1, 0.8, 2.6)))],
+        actors=[Actor('megh', 'sit', at=(820, 1745), look=(-0.6, 0.6), smile=0.8, eye=0.75), Actor('whisker', 'sit', at=(345, 1765), look=(0.6, 0.6), smile=0.8, eye=0.6),
+                Actor('tiger', 'sit', at=(600, 1722), look=(0, 0.8), smile=1, mouth=lambda tl, d: 0.5 * abs(math.sin(tl * 7)) if tl > d * 0.55 else 0.0)])
+EP.shot('tiger_asks', lines=['t11'], pre=0.3, post=1.9, **NOPUD, rays=0.55, cam=close('tiger', T_FREE, 1.8, 2.4),
+        actors=[W_S(look=TO_R, eye=0.7), T_F(look=EYES, eye=1, brows=-0.5, smile=0.4, tilt=ease(0, 0.14, 2, 3.4), paw_raise=ease(0, 0.6, 1, 2))])
+EP.shot('hard_too', lines=['w9'], pre=0.2, post=0.7, **NOPUD, rays=0.55, cam=close('whisker', W_SIT, 1.8, 2.2),
+        actors=[W_S(look=ease_look((0.7, 0), (0, 0), 2, 2.8), eye=0.85, smile=0.8, tilt=0.08)])
 
 
 def sp_x(tl, d):
     return lerp(1010, 722, smooth(min(max((tl - 2.2) / 2.6, 0), 1)))
 
-
-EP.shot('sparrow', lines=['n10'], pre=0.6, post=1.6, card='Later', fade=True, music='calm', **NOPUD, tod='sunset',
-        rays=0.4, sfx=[(0.5, 'tap')],
-        cam=move((560, 1650, 1.8), (575, 1660, 2.05)),
+SPARROW = dict(tod='sunset', rays=0.4, **NOPUD)
+EP.shot('sparrow', lines=['n8'], pre=0.6, post=0.3, card='Later', fade=True, music='calm', **SPARROW, sfx=[(6.4, 'chirp')], cam=move((560, 1650, 1.8), (560, 1660, 1.95)),
+        props_front=[('jar', 560, 1800, 0.62, dict(rot=-LYING, fish=0)), ('dfish', ease(600, 668, 2.6, 4.0), 1792, 0.62, dict(glow=0.5)),
+                     ('sparrow', lambda tl, d: sp_x(tl - 3.4, d) + 40, lambda tl, d: 1796 - abs(math.sin(tl * 7)) * 14 * (1 if 5.6 < tl < 8.2 else 0), 1.0, dict(face=-1))],
+        actors=[Actor('tiger', 'curl', at=(400, 1790), eye=0.85, head_lift=0.35, look=(0.8, 0.1), smile=ease(0.2, 1, 6, 8))])
+EP.shot('have_it', lines=['t12'], pre=0.3, post=4.2, **SPARROW, music='home', cam=move((540, 1660, 1.95), (560, 1600, 1.6), 1.5, 6),
         props_front=[('jar', 560, 1800, 0.62, dict(rot=-LYING, fish=0)), ('dfish', 668, 1792, 0.62, dict(glow=0.5)),
-                     ('sparrow', sp_x, lambda tl, d: 1796 - abs(math.sin(tl * 7)) * 14 * (1 if 2.2 < tl < 4.8 else 0), 1.0,
-                      dict(face=-1, peck=ease(0, 1, 4.9, 5.3)))],
-        actors=[Actor('tiger', 'curl', at=(400, 1790), eye=0.85, head_lift=0.35, look=(0.8, 0.1), smile=ease(0.2, 1, 4, 6))])
-EP.shot('end', lines=['w6'], pre=0.8, post=3.5, **NOPUD, tod='sunset', rays=0.5, cam=move((600, 1480, 1.3), (600, 1470, 1.42)),
-        
-        actors=[Actor('megh', 'curl', at=(820, 1750), eye=0.0, smile=0.8),
-                Actor('whisker', 'sit', at=(400, 1760), look=(0.5, -0.2), eye=0.35, smile=0.9),
-                Actor('tiger', 'sit', at=(610, 1722), look=(-0.5, -0.3), eye=0.8, smile=1)])
+                     ('sparrow', ease(762, 722, 1.8, 2.8), 1796, 1.0, dict(face=-1, peck=ease(0, 1, 3.2, 3.6)))],
+        actors=[Actor('tiger', 'curl', at=(400, 1790), eye=ease(0.95, 0.6, 3, 5), head_lift=0.4, look=(0.8, 0.1), smile=1.2)])
+story_end(EP, 't12')
+EP.shot('end', lines=['w10'], pre=0.8, post=3.5, **NOPUD, tod='sunset', rays=0.5, music='wise', cam=move((580, 1440, 1.25), (580, 1430, 1.36)),
+        actors=[Actor('whisker', 'sit', at=(400, 1760), look=EYES, eye=0.8, smile=0.9), Actor('tiger', 'curl', at=(640, 1790), eye=0.0, smile=1)])
+
+# the 2:59 download copy: the stuck paw, the blue wool, letting go, the sunny day and the sparrow stay
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('smell', 'not_laughing', 'for_ever', 'love_jar', 'lose_fish', 'right_here', 'tiger_asks', 'hard_too'),
+               hold={'have_it': 2.5, 'end': 2.0})

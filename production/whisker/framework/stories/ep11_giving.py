@@ -1,49 +1,52 @@
-"""Episode 11: Giving Without Holding On (expectations).
+"""Episode 11: Giving Without Holding On (expectations). Remade 2026-12-22 like ep01/ep02: Tiger dares to say that it
+hurt, Whisker says sorry, and Tiger hears the quiet purr. Voices: ElevenLabs (tts='eleven').
 Episode-only props (gold bottle cap, treasure pile, imagined string, thought bubble) live in this file."""
 from whisker.engine import *
+from whisker.remake import *
 
 S = SPOTS
 EP = Episode(
     id='ep11', title='Giving Without Holding On',
     nugget='Give the way the sun shines.',
-    nugget_sub='An expectation is a string tied to a gift. Give freely, without waiting for thanks, '
-               'and you will never be disappointed. Often, you will be surprised.',
-    source='Tao Te Ching, chapters 2 and 51', tod='morning', rain=False, seed=11)
+    nugget_sub='Some of us love very quietly. But we do love.',
+    source='Tao Te Ching, chapters 2 and 51', tod='morning', rain=False, seed=11, rules=True, tts='eleven')
 
 EP.lines([
-    ('n1', 'narrator', 'Tiger had found the most beautiful thing in the whole neighbourhood. A gold bottle cap, with a red star in the middle.'),
-    ('n2', 'narrator', "All the way home, Tiger imagined the moment. Whisker's eyes would go wide. Maybe he would even purr."),
-    ('t1', 'tiger', 'For you!'),
-    ('n3', 'narrator', 'Whisker opened his eyes. He looked at the bottle cap. He looked at Tiger.'),
-    ('w1', 'whisker', 'Thank you.'),
-    ('n4', 'narrator', 'And he closed his eyes again. That was all.'),
-    ('n5', 'narrator', 'Tiger sat behind the dustbins, and sulked so hard that even Bruno noticed.'),
-    ('b1', 'bruno', "What's wrong with you?"),
-    ('t2', 'tiger', "I gave Whisker the best present in the world, and he didn't even care."),
-    ('b2', 'bruno', 'Did you give it to make him happy? Or to make him say nice things to you?'),
-    ('n6', 'narrator', "Tiger opened a mouth, and found there wasn't a good answer."),
-    ('t3', 'tiger', "You didn't like it."),
-    ('w2', 'whisker', 'What did you expect?'),
-    ('t4', 'tiger', 'I expected you to be happy! To say it was wonderful!'),
-    ('w3', 'whisker', "Ah. So the gift came with a string tied to it. And when I didn't pull the string the way you wanted, it hurt you."),
-    ('t5', 'tiger', 'I just wanted it to matter.'),
-    ('w4', 'whisker', 'Look at the sun. Does it wait for thanks, before it rises tomorrow?'),
-    ('t6', 'tiger', 'No.'),
-    ('w5', 'whisker', 'Is it any less warm, because nobody thanks it?'),
-    ('n7', 'narrator', 'Then Whisker shifted, just a little. And Tiger saw what was tucked in the corner of the cardboard. A blue marble. A feather. A ribbon. A button. A tiny bell.'),
-    ('n8', 'narrator', 'Every single thing Tiger had ever brought him. And right on top, the gold bottle cap.'),
-    ('t7', 'tiger', 'You kept them. All of them.'),
-    ('w6', 'whisker', 'When you give freely, you never know where the gift will land. That is the beauty of it.'),
-    ('w7', 'whisker', 'Give the way the sun shines. Freely, and without waiting for thanks.'),
+    ('co1', 'narrator', '[warmly] Have you ever given somebody a present, and waited for their big, happy face? [softly] Tiger did.'),
+    ('co2', 'tiger', "[excited] For you! It's the best thing I ever found!"),
+    ('co3', 'whisker', '[sleepy] Hm? Oh. Thank you, Tiger.'),
+    ('co4', 'tiger', "[hurt] That's... all?"),
+    ('co5', 'narrator', "[whispers] Tiger's heart went crack. But Whisker was hiding something in the corner of his cardboard."),
+    ('n1', 'narrator', '[warmly] It was a gold bottle cap, with a red star in the middle. Tiger had found it by the puddle, and it was the most beautiful thing in the whole neighbourhood.'),
+    ('t1', 'tiger', "[excited] Whisker's going to love it. His eyes will go THIS big! He might even purr!"),
+    ('n2', 'narrator', '[softly] But Whisker had been awake all night with a sore paw. He looked at the cap, he said thank you, and he fell fast asleep again.'),
+    ('n3', 'narrator', '[amused] Tiger sat behind the dustbin, and he sulked so hard that even Bruno noticed.'),
+    ('b1', 'bruno', "[gruffly] What's up with you, kid?"),
+    ('t2', 'tiger', "[upset] I gave Whisker the best present in the whole world. [sad] And he didn't care."),
+    ('b2', 'bruno', "[grunts] Hm. [softly] Nobody ever gave me a present. [gruffly] I'd be no good at it either. I wouldn't know what to do with my face."),
+    ('t3', 'tiger', '[surprised] Really? [giggles] What would your face do?'),
+    ('b3', 'bruno', "[embarrassed] Dunno. Nothing, probably. [quietly] But I'd keep it for ever."),
+    ('n4', 'narrator', '[softly] That made Tiger think. And when the sun was going down, he went home.'),
+    ('t4', 'tiger', "[nervous] Whisker? Can I tell you something? It's a bit of a sad thing."),
+    ('w1', 'whisker', "[warmly] Of course. I'm awake now. Tell me."),
+    ('t5', 'tiger', "[sad] When I gave you the star, I wanted you to be really, really happy. And you just went to sleep. [voice breaking] It felt like you didn't want it. Or me."),
+    ('w2', 'whisker', "[softly] Oh, Tiger. I'm so sorry. [gently] My paw hurt all night, and I was so tired. But I should have told you. Thank you for telling me."),
+    ('t6', 'tiger', "[softly] So you're not cross with me?"),
+    ('w3', 'whisker', '[warmly] Cross? [softly] Move your tail a bit. I want to show you something.'),
+    ('n5', 'narrator', '[whispers] And Whisker shifted over, just a little. And there in the corner... [in awe] a blue marble. A feather. A ribbon. A button. A tiny bell.'),
+    ('t7', 'tiger', "[amazed] That's my marble. [in awe] And my feather! That's... everything I ever gave you."),
+    ('w4', 'whisker', "[softly] Every single one. When you're out playing, and I miss you, I look at them. [warmly] And look what's on top."),
+    ('t8', 'tiger', '[whispers] My star.'),
+    ('w5', 'whisker', "[chuckles] I'm not very good at big happy faces. [softly] But inside, I was purring."),
+    ('t9', 'tiger', '[giggles] Can I hear it?'),
+    ('n6', 'narrator', "[softly] So Tiger put his ear on Whisker's side. And there it was. A big, slow, rumbly purr. It had been there all along."),
+    ('t10', 'tiger', "[curious] Did you ever give somebody a present, and it didn't go how you wanted? [softly] Did it hurt a bit?"),
+    ('w6', 'whisker', '[gently] Some of us love very quietly. But we do love.'),
+    ('n7', 'narrator', '[amused] The next morning, Bruno found something shiny on his favourite step. And nobody there at all.'),
+    ('b4', 'bruno', '[surprised] For me? Who... [softly] Huh.'),
+    ('t11', 'tiger', "[whispers] Don't tell him it was me. [giggles] Look at his face!"),
+    ('w7', 'whisker', "[warmly] Who would you like to surprise today, little one? [whispers] You don't even have to tell them it was you."),
 ])
-
-
-def lt(shot, lid):
-    """Local start time of a line inside a shot (known after build)."""
-    for s in EP.shots:
-        if s.name == shot:
-            return dict(s.line_at)[lid]
-    return 0.0
 
 
 # ---------------------------------------------------------------- episode props
@@ -315,160 +318,88 @@ def walk_xy(a, b, t0, t1):
         return lambda tl, d: lerp(a[i], b[i], min(max((tl - t0) / max(t1 - t0, 1e-6), 0), 1))
     return f(0), f(1)
 
+T_S = lambda **k: Actor('tiger', 'sit', at=T_AT, **k)
+CAPP = ('cap', CAP_AT[0], CAP_AT[1], 0.9)
+ct = lambda k0=1.9, k1=2.3: close('tiger', T_AT, k0, k1)
+two = lambda z0=1.8, z1=1.95: move((540, 1650, z0), (540, 1650, z1))
+SLEEP = dict(eye=0.0, head_lift=0.0)
+WS = (380, 1785)
+W_S = lambda **k: Actor('whisker', 'sit', at=WS, **k)
+cw = lambda k0=1.9, k1=2.2: close('whisker', WS, k0, k1)
 
-# 1 title
-EP.shot('title', dur=4.2, cam=move((540, 760, 1.02), (540, 940, 1.02)), music='intro', **NOPUD, rays=0.35,
-        props_back=[PIGEON], actors=[W_CURL()])
+# ---- cold open
+EP.shot('cold1', lines=['co1'], pre=0.5, post=0.2, **NOPUD, rays=0.35, music='calm', cam=move((560, 1640, 1.6), (590, 1650, 1.9)), props_back=[CAPP], actors=[W_CURL(**SLEEP), T_S(look=(-0.8, 0.3), eye=1.1, smile=1.2, tilt=giggle(0.06, 4))])
+EP.shot('cold2', lines=['co2', 'co3'], pre=0.1, gap=0.4, post=0.3, **NOPUD, rays=0.35, cam=two(), props_back=[CAPP],
+        actors=[W_CURL(eye=ease(0, 0.6, 2.8, 3.4), eye_open_r=ease(0, 0.6, 2.8, 3.4), look=(0.8, 0.2), head_lift=ease(0, 0.3, 2.6, 3.4)), T_S(look=(-0.8, 0.2), eye=1.15, smile=1.3, paw_raise=lambda tl, d: 0.5 + 0.4 * math.sin(tl * 7) if tl < 2.8 else 0)])
+EP.shot('cold3', lines=['co4'], pre=0.3, post=0.3, **NOPUD, cam=ct(1.9, 2.3), props_back=[CAPP], actors=[T_S(look=(-0.7, 0.4), eye=1, brows=ease(-0.2, -1, 0.3, 1.4), smile=ease(0.3, -1.6, 0.3, 1.4))])
+EP.shot('cliffhanger', lines=['co5'], pre=0.3, post=0.9, **NOPUD, sfx=[(2.6, 'sparkle')], cam=move((540, 1660, 1.8), (490, 1690, 2.4), 2, 6), props_back=[('pile', PILE_AT[0], PILE_AT[1], 0.72, dict(glow=ease(0, 1, 2.4, 4), spark=1.2))], actors=[W_CURL(**SLEEP)])
+intro_slot(EP, **NOPUD)
+EP.shot('title', dur=4.2, cam=move((540, 760, 1.02), (540, 940, 1.02)), music='intro', **NOPUD, rays=0.35, props_back=[PIGEON], actors=[W_CURL()])
 
-# 2 the find: a gold cap glinting at the edge of the puddle
-FIND = (760, 1790)
-EP.shot('find', lines=['n1'], pre=0.5, post=0.7, music='playful', rays=0.4, mud=0.35,
-        cam=move((640, 1640, 1.5), (735, 1735, 3.0), 1.0, 7.5),
-        props_front=[('cap', FIND[0], FIND[1], 1.0, dict(glow=ease(0, 0.8, 2.5, 5)))],
-        sfx=[(0.3, 'footsteps'), (3.2, 'splash')],
-        actors=[Actor('tiger', 'run', at=(330, 1700), to=(610, 1770), move=(0, 1.3), look=(0.8, 0.7), smile=1,
-                      eye=1.15, mood='alert', paw_raise=lambda tl, d: 0.8 * smooth((tl - 2.6) / 0.5) * (1 - smooth((tl - 3.6) / 0.6)))])
-
-# 3 walking home, imagining the moment
-A, B = (130, 1640), (760, 1720)
-wx, wy = walk_xy(A, B, 0, 9.0)
-EP.shot('imagine', lines=['n2'], pre=0.5, post=0.8, **NOPUD, rays=0.35, sfx=[(0.2, 'footsteps'), (4.0, 'footsteps')],
-        cam=FnCam(lambda tl, d: (wx(tl, d) + 60, wy(tl, d) - 250, 1.75)),
+# ---- the best present in the world
+FIND = (700, 1790)
+EP.shot('find', lines=['n1'], pre=0.4, post=0.3, music='morning', rays=0.4, mud=0.35, fade=True, sfx=[(3.0, 'sparkle')], cam=move((590, 1620, 1.5), (640, 1690, 2.1), 1.0, 6), props_front=[('cap', FIND[0], FIND[1], 1.0, dict(glow=ease(0, 0.8, 1.5, 3)))],
+        actors=[Actor('tiger', 'run', at=(250, 1700), to=(550, 1770), move=(0, 1.3), then='sit', look=(0.8, 0.7), smile=1.2, eye=1.15)])
+A, B = (330, 1690), (770, 1745)
+wx, wy = walk_xy(A, B, 0, 8.0)
+EP.shot('imagine', lines=['t1'], pre=0.4, post=0.5, music='playful', **NOPUD, rays=0.35, cam=FnCam(lambda tl, d: (wx(tl, d) + 30, wy(tl, d) - 210, 1.75)),
         props_front=[('cap', lambda tl, d: wx(tl, d) + 72, lambda tl, d: wy(tl, d) - 62 + math.sin(tl * 7) * 3, 0.5, dict(spark=0.8)),
-                     ('bubble', lambda tl, d: wx(tl, d) + 40, lambda tl, d: wy(tl, d) - 150, 1.05,
-                      dict(a=lambda tl, d: smooth((tl - 1.6) / 0.8) * (1 - smooth((tl - (d - 0.7)) / 0.6))))],
-        actors=[Actor('tiger', 'walk', at=A, to=B, move=(0, 9.0), then=None, tail_up=1.0, smile=1)])
+                     ('bubble', lambda tl, d: wx(tl, d) + 30, lambda tl, d: wy(tl, d) - 150, 0.95, dict(a=lambda tl, d: smooth((tl - 1.0) / 0.8)))],
+        actors=[Actor('tiger', 'walk', at=A, to=B, move=(0, 8.0), then=None, tail_up=1.0, smile=1.2)])
+EP.shot('asleep', lines=['n2'], pre=0.4, post=0.6, music='calm', **NOPUD, cam=move((540, 1660, 1.8), (520, 1665, 2.0)), props_back=[CAPP],
+        actors=[W_CURL(eye=lambda tl, d: 0.5 * smooth((tl - 3.0) / 0.6) * (1 - smooth((tl - 6.4) / 1.2)), eye_open_r=lambda tl, d: 0.5 * smooth((tl - 3.0) / 0.6) * (1 - smooth((tl - 6.4) / 1.2)), look=(0.6, 0.6), head_lift=lambda tl, d: 0.3 * smooth((tl - 3) / 0.8) * (1 - smooth((tl - 6.4) / 1.2)), blink=False),
+                T_S(look=(-0.8, 0.2), eye=1, brows=ease(0, -0.9, 6, 8), smile=ease(1.2, -1.2, 6, 8))])
+SULKT, BT = (330, 1470), (590, 1490)
+BIN = dict(props_front=[('dustbin', 235, 1505, 0.8)])
+EP.shot('sulk', lines=['n3'], pre=0.4, post=0.3, music='sad', **NOPUD, **BIN, sfx=[(3.2, 'wahwah')], cam=move((400, 1330, 1.9), (450, 1335, 1.8)),
+        actors=[Actor('tiger', 'sit', at=SULKT, look=(-0.3, 0.8), fur_spiky=0.6, head_dy=8, **CROSS), Actor('bruno', 'walk', at=(1050, 1530), to=BT, move=(2.4, 5.2), then='sit', face=-1, tail_up=0.8, look=(-0.7, 0.2))])
+bt = lambda z0=2.2, z1=2.35: move((460, 1335, z0), (460, 1335, z1))
+B_S = lambda **k: Actor('bruno', 'sit', at=BT, **k)
+T_K = lambda **k: Actor('tiger', 'sit', at=SULKT, **k)
+EP.shot('whats_up', lines=['b1', 't2'], pre=0.2, gap=0.4, post=0.4, **NOPUD, **BIN, cam=bt(), actors=[T_K(look=(0.7, -0.1), brows=lambda tl, d: 1.0 if tl < 5.2 else -1.0, smile=-1.5), B_S(look=(-0.8, 0.2), eye=0.8)])
+EP.shot('my_face', lines=['b2', 't3'], pre=0.2, gap=0.3, post=0.2, music='calm', **NOPUD, **BIN, cam=bt(2.25, 2.4), actors=[T_K(look=(0.7, -0.1), eye=1.05, brows=-0.5, smile=ease(-0.8, 1.1, 8, 10)), B_S(look=ease_look((-0.7, 0.1), (0.5, 0.6), 1.2, 2.2), eye=0.8, brows=-0.5)])
+EP.shot('for_ever', lines=['b3'], pre=0.2, post=0.6, **NOPUD, cam=close('bruno', BT, 1.8, 2.1), actors=[B_S(look=ease_look((0.6, 0.5), (-0.5, 0.1), 2.8, 3.6), eye=0.8, brows=-0.7, smile=0.3)])
 
-# 4 the gift
-EP.shot('gift', lines=['t1'], pre=0.9, post=0.9, **NOPUD, rays=0.3, sfx=[(0.1, 'footsteps'), (1.0, 'tap')],
-        cam=move((540, 1640, 1.7), (540, 1660, 1.95)),
-        props_back=[('cap', CAP_AT[0], CAP_AT[1], 0.9, dict(show=lambda tl, d: 1 if tl > 1.0 else 0))],
-        actors=[W_CURL(),
-                Actor('tiger', 'run', at=(980, 1760), to=T_AT, move=(0, 0.9), look=(-0.8, 0.2), smile=1, eye=1.1,
-                      tail=0.6)])
-
-# 5 Whisker looks at the cap, looks at Tiger, says thank you, closes his eyes
-def w_eye(tl, d):
-    o = smooth((tl - lt('look', 'n3')) / 0.9)
-    c = smooth((tl - lt('look', 'n4') + 0.1) / 1.0)
-    return 0.75 * o * (1 - c)
+# ---- a bit of a sad thing
+EP.shot('goes_home', lines=['n4'], pre=0.8, post=0.3, card='That evening', fade=True, **EVE, rays=0.45, cam=move((540, 1600, 1.5), (530, 1630, 1.75)), actors=[W_S(look=TO_R, eye=0.8, smile=0.6), Actor('tiger', 'walk', at=(1060, 1780), to=T_AT, move=(0.4, 3.6), then='sit', face=-1, look=(-0.6, 0.5), head_down=0.2, brows=-0.7, smile=-0.6)])
+EP.shot('sad_thing', lines=['t4', 'w1'], pre=0.2, gap=0.3, post=0.2, **EVE, rays=0.4, cam=two(), actors=[W_S(look=TO_R, eye=0.9, brows=-0.4, smile=0.7, head_dx=ease(0, 12, 3, 5)), T_S(look=(-0.7, 0.2), brows=-0.8, smile=-0.6)])
+EP.shot('or_me', lines=['t5'], pre=0.3, post=0.6, music='sad', **EVE, cam=ct(1.9, 2.5), props_front=[tear('tiger', T_AT, a=ease(0, 1, 7.5, 8.5))], actors=[T_S(look=ease_look((-0.7, 0.1), (0, 0.7), 4.5, 5.5), eye=0.9, head_dy=ease(0, 8, 5, 7), **SAD)])
+EP.shot('so_sorry', lines=['w2'], pre=0.3, post=0.5, **EVE, cam=cw(1.9, 2.3), actors=[W_S(look=TO_R, eye=0.85, brows=-0.9, smile=ease(-0.6, 0.5, 7, 9), tilt=0.08, paw_raise=lambda tl, d: 0.5 * smooth((tl - 3) / 0.6) * (1 - smooth((tl - 5) / 0.6)))])
+EP.shot('not_cross', lines=['t6', 'w3'], pre=0.2, gap=0.3, post=0.4, music='calm', **EVE, rays=0.45, cam=two(1.85, 2.05), actors=[W_S(look=TO_R, eye=0.8, smile=1), T_S(look=TO_L, eye=1, brows=-0.7, smile=ease(-0.7, 0.4, 3, 5))])
 
 
-def w_look(tl, d):
-    k = smooth((tl - (lt('look', 'n3') + 3.4)) / 0.7)
-    return (lerp(0.55, 0.9, k), lerp(0.75, -0.15, k))
-
-
-EP.shot('look', lines=['n3', 'w1', 'n4'], pre=0.4, gap=0.7, post=0.5, music='calm', **NOPUD,
-        cam=move((455, 1700, 2.3), (440, 1690, 2.6)),
-        props_back=[('cap', CAP_AT[0], CAP_AT[1], 0.9)],
-        actors=[W_CURL(eye=w_eye, eye_open_r=w_eye, look=w_look, head_lift=lambda tl, d: 0.35 * w_eye(tl, d) / 0.75,
-                       blink=False),
-                Actor('tiger', 'sit', at=T_AT, look=(-0.8, 0.2), smile=1, eye=1.1)])
-
-# 6 that was all
-EP.shot('waits', dur=4.0, music='sad', **NOPUD,
-        cam=move(frame_on(T_AT, 'tiger', zoom=2.5), frame_on(T_AT, 'tiger', zoom=2.9)),
-        props_back=[('cap', CAP_AT[0], CAP_AT[1], 0.9, dict(spark=0.4))],
-        actors=[W_CURL(),
-                Actor('tiger', 'sit', at=T_AT, look=lookx(-0.8, -0.5, 1.5, 3.5, y=0.4), smile=ease(1, 0, 0.8, 2.6),
-                      eye=ease(1.1, 0.8, 1.5, 3.5), brows=ease(0, -0.5, 1.5, 3.5), head_dy=ease(0, 9, 1.8, 3.8),
-                      tilt=lambda tl, d: 0.1 * smooth((tl - 0.3) / 0.6) * (1 - smooth((tl - 1.6) / 0.8)))])
-
-# 7 sulking behind the dustbins
-EP.shot('sulk', lines=['n5'], pre=0.5, post=0.5, **NOPUD, cam=move((300, 1280, 1.75), (380, 1300, 1.6)),
-        props_front=[('dustbin', 150, 1470, 0.9)], sfx=[(3.4, 'footsteps')],
-        actors=[Actor('tiger', 'sit', at=SULK, look=(-0.3, 0.8), eye=0.6, brows=1.1, fur_spiky=0.8, head_dy=8,
-                      tail=lambda tl, d: math.sin(tl * 5) * 0.5),
-                Actor('bruno', 'walk', at=(1000, 1520), to=B_AT, move=(2.6, 5.4), then='sit', swagger=0.7, tail_up=0.8,
-                      look=(-0.7, 0.2))])
-EP.shot('bruno', lines=['b1', 't2', 'b2'], pre=0.3, gap=0.55, post=0.6, **NOPUD,
-        cam=move((400, 1300, 1.75), (410, 1295, 1.95)), props_front=[('dustbin', 150, 1470, 0.9)],
-        actors=[Actor('tiger', 'sit', at=SULK, look=(0.6, 0.3), eye=0.75, brows=1.0, fur_spiky=0.6, head_dy=5),
-                Actor('bruno', 'sit', at=B_AT, look=(-0.8, 0.2), eye=0.8,
-                      tilt=lambda tl, d: 0.14 * smooth((tl - lt('bruno', 'b2')) / 0.6))])
-EP.shot('no_answer', lines=['n6'], pre=0.3, post=0.8, music='none', **NOPUD,
-        cam=move(frame_on(SULK, 'tiger', zoom=2.9), frame_on(SULK, 'tiger', zoom=3.3)),
-        props_front=[('dustbin', 150, 1470, 0.9)],
-        actors=[Actor('tiger', 'sit', at=SULK, talk=False, look=lookx(0.6, 0.1, 1.5, 3.0, y=0.6), eye=ease(0.8, 1.0, 0.5, 1.5),
-                      brows=ease(1.0, -0.2, 1.0, 2.5), fur_spiky=ease(0.6, 0, 1, 3),
-                      mouth=lambda tl, d: 0.7 * smooth((tl - 0.6) / 0.4) * (1 - smooth((tl - 2.6) / 0.9)))])
-
-# 8 evening: back at the cardboard
-EP.shot('evening', lines=['t3', 'w2', 't4'], pre=1.6, gap=0.6, post=0.5, card='That evening', fade=True, music='calm',
-        **EVE, rays=0.45, cam=move((530, 1620, 1.55), (540, 1650, 1.85)), sfx=[(0.2, 'footsteps')],
-        actors=[W_CURL(eye=lambda tl, d: 0.6 * smooth((tl - 1.4) / 0.6), eye_open_r=lambda tl, d: 0.6 * smooth((tl - 1.4) / 0.6),
-                       look=(0.9, -0.1), head_lift=0.3, smile=0.3),
-                Actor('tiger', 'walk', at=(1000, 1770), to=T_AT, move=(0, 1.5), then='sit', look=(-0.8, 0.3),
-                      brows=0.7, eye=0.85, head_dy=4)])
-
-# 9 the string
-EP.shot('string', lines=['w3'], pre=0.4, post=0.7, music='wise', **EVE, rays=0.45,
-        cam=move((540, 1650, 1.85), (545, 1640, 2.05)),
-        props_front=[('string', 520, 1560, 1.25, dict(
-            x2=T_AT[0] - 28, y2=T_AT[1] - 36,
-            a=lambda tl, d: smooth((tl - 2.2) / 1.0) * (1 - smooth((tl - (d - 0.9)) / 0.7)),
-            pull=lambda tl, d: 0.75 * smooth((tl - 6.5) / 1.2)))],
-        actors=[W_CURL(eye=0.6, eye_open_r=0.6, look=(0.9, -0.1), head_lift=0.3, smile=0.4),
-                Actor('tiger', 'sit', at=T_AT, look=lookx(-0.8, -0.7, 2, 4, y=0.1), eye=0.85, brows=ease(0.7, 0, 2, 5),
-                      head_dy=4, paw_raise=lambda tl, d: 0.35 * smooth((tl - 2.4) / 0.8))])
-
-# 10 I just wanted it to matter
-EP.shot('matter', lines=['t5'], pre=0.5, post=0.9, **EVE,
-        cam=move(frame_on(T_AT, 'tiger', zoom=2.7), frame_on(T_AT, 'tiger', zoom=3.0)),
-        actors=[W_CURL(eye=0.6, eye_open_r=0.6, look=(0.9, -0.1), head_lift=0.3),
-                Actor('tiger', 'sit', at=T_AT, look=(-0.5, 0.7), eye=0.7, brows=-0.7, head_dy=10, tilt=-0.08)])
-
-# 11 the sun, warming every cat in the alley
-EP.shot('sun', lines=['w4', 't6', 'w5'], pre=0.8, gap=0.8, post=0.9, music='reveal', **EVE, glow=0.6,
-        rays=ease(0.45, 0.95, 0, 6), cam=move((540, 1330, 1.3), (540, 930, 1.0), 0.3, 7.0),
-        props_back=[PIGEON],
-        actors=[Actor('kaalu', 'curl', at=(700, 1180)), Actor('mithu', 'sit', at=(800, 1400), look=(-0.3, -0.8), smile=0.6),
-                Actor('megh', 'curl', at=(450, 1500), eye=0.0),
-                Actor('bruno', 'curl', at=(880, 1600)),
-                W_CURL(eye=0.6, eye_open_r=0.6, look=(0.3, -0.9), head_lift=0.45, smile=0.4),
-                Actor('tiger', 'sit', at=T_AT, look=lookx(-0.8, -0.2, 0.5, 2.0, y=-0.8), eye=0.95, head_dy=ease(4, -6, 0.5, 2.0),
-                      brows=-0.2)])
-
-# 12 Whisker shifts, and the keepsakes appear
 def lit(tl, d):
-    t0 = lt('shift', 'n7')
-    dur = EP.L['n7']['dur']
-    k = (tl - t0) / dur
-    if k < 0.53 or k > 1.04:
-        return -1
-    return min(4, int((k - 0.53) / 0.47 * 5))
+    t0 = dict(next(s for s in EP.shots if s.name == 'shift').line_at)['n5']
+    k = (tl - t0) / EP.L['n5']['dur']
+    return -1 if k < 0.5 or k > 1.04 else min(4, int((k - 0.5) / 0.5 * 5))
 
 
-EP.shot('shift', lines=['n7'], pre=0.5, post=0.8, music='wise', **EVE, rays=0.6,
-        cam=move((500, 1680, 1.9), (506, 1737, 3.3), 1.5, 7.5),
-        props_back=[('pile', PILE_AT[0], PILE_AT[1], 0.72, dict(glow=ease(0, 0.7, 3, 6), lit=lit, spark=ease(0, 1, 3, 5)))],
-        actors=[Actor('whisker', 'curl', at=W_AT, to=W_SHIFT, move=(0.9, 2.9), then=None, eye=0.45, eye_open_r=0.45,
-                      look=(0.8, 0.2), head_lift=0.25, smile=0.5),
-                Actor('tiger', 'sit', at=T_AT, look=lookx(-0.8, -0.75, 2, 4, y=0.5), eye=ease(0.95, 1.2, 2.6, 3.6), mood='alert',
-                      head_dy=ease(0, 6, 2.6, 3.6))])
-EP.shot('top', lines=['n8'], pre=0.4, post=0.9, music='reveal', **EVE, rays=0.7,
-        cam=move((506, 1737, 3.3), (508, 1730, 4.3)),
-        props_back=[('pile', PILE_AT[0], PILE_AT[1], 0.72, dict(glow=ease(0.7, 1.0), spark=1.3))],
-        actors=[W_CURL(at=W_SHIFT, eye=0.45, eye_open_r=0.45, look=(0.8, 0.2), head_lift=0.25, smile=0.5),
-                Actor('tiger', 'sit', at=T_AT, look=(-0.75, 0.6), eye=1.2, mood='alert')])
+PILEP = lambda **k: ('pile', PILE_AT[0], PILE_AT[1], 0.72, k)
+W_SHIFT, PILE_AT = (380, 1790), (552, 1772)   # his face stays clear of the blue drum
+EP.shot('shift', lines=['n5'], pre=0.4, post=0.6, music='reveal', **EVE, rays=0.6, sfx=[(4.6, 'sparkle')], cam=move((500, 1680, 1.9), (520, 1735, 2.5), 3.2, 5.6), props_back=[PILEP(glow=ease(0, 0.7, 3, 5), lit=lit, spark=ease(0, 1, 3, 5))],
+        actors=[Actor('whisker', 'curl', at=W_AT, to=W_SHIFT, move=(0.9, 2.9), then=None, face=-1, eye=0.6, eye_open_r=0.6, look=(0.8, 0.2), head_lift=0.25, smile=0.8)])
+WC2 = lambda **k: W_CURL(at=W_SHIFT, **{**dict(face=-1, eye=0.7, eye_open_r=0.7, look=(0.8, 0), head_lift=0.4, smile=0.9), **k})
+EP.shot('my_marble', lines=['t7'], pre=0.2, post=0.4, **EVE, rays=0.6, cam=ct(1.9, 2.3), props_back=[PILEP(glow=1.0)], actors=[T_S(look=ease_look((-0.7, 0.8), (-0.8, 0), 4.4, 5.2), eye=1.15, brows=-0.7, smile=ease(0.2, 1, 3, 5), head_dy=5)])
+EP.shot('every_one', lines=['w4'], pre=0.3, post=0.3, **EVE, rays=0.6, cam=move((540, 1640, 1.5), (540, 1650, 1.6)), props_back=[PILEP(glow=1.0)], actors=[WC2(look=ease_look((0.8, -0.1), (0.6, 0.7), 6, 7)), T_S(look=ease_look((-0.8, 0.1), (-0.7, 0.8), 6.4, 7.2), brows=-0.6, smile=0.9)])
+EP.shot('my_star', lines=['t8'], pre=0.4, post=0.8, **EVE, rays=0.7, sfx=[(0.2, 'sparkle')], cam=move((552, 1735, 3.4), (554, 1728, 4.2)), props_back=[PILEP(glow=1.0, spark=1.3)])
+EP.shot('purring', lines=['w5', 't9'], pre=0.2, gap=0.3, post=0.4, music='home', **EVE, rays=0.6, cam=move((500, 1650, 1.85), (500, 1650, 2.0)), props_back=[PILEP(glow=0.7)], actors=[WC2(smile=1.2), T_S(look=TO_L, smile=1.2, tilt=giggle(0.05))])
+EP.shot('all_along', lines=['n6'], pre=0.4, post=1.0, **EVE, rays=0.6, cam=move((520, 1640, 1.55), (520, 1650, 1.75)), props_back=[PILEP(glow=0.7)], actors=[WC2(eye=0.0, eye_open_r=0.0, head_lift=0.1, smile=1), Actor('tiger', 'curl', at=(680, 1806), eye=ease(0.8, 0.0, 3, 6), smile=1.2, head_lift=0.15)])
+EP.shot('tiger_asks', lines=['t10'], pre=0.4, post=1.9, **EVE, rays=0.6, cam=ct(1.9, 2.4), actors=[T_S(look=EYES, eye=1, brows=-0.6, smile=0.3, tilt=ease(0, 0.14, 2, 3.6))])
+EP.shot('quietly', lines=['w6'], pre=0.2, post=0.8, **EVE, rays=0.6, cam=cw(1.9, 2.2), actors=[W_S(look=EYES, eye=0.8, brows=-0.4, smile=0.9, tilt=0.08)])
 
-# 13 you kept them
-EP.shot('kept', lines=['t7'], pre=0.7, post=0.9, **EVE, rays=0.6,
-        cam=move(frame_on(T_AT, 'tiger', zoom=2.8), frame_on(T_AT, 'tiger', zoom=3.2)),
-        props_back=[('pile', PILE_AT[0], PILE_AT[1], 0.72, dict(glow=1.0))],
-        actors=[W_CURL(at=W_SHIFT, eye=0.0, smile=0.6),
-                Actor('tiger', 'sit', at=T_AT, look=lookx(-0.75, -0.85, 1.5, 3, y=0.2), eye=1.2, mood='alert', brows=-0.5,
-                      smile=ease(0, 0.7, 2.2, 4.0), head_dy=ease(6, 0, 1.5, 3))])
-EP.shot('freely', lines=['w6'], pre=0.5, post=1.0, music='finale', **EVE, rays=0.6,
-        cam=move(frame_on(W_SHIFT, 'whisker', 'curl', 2.5), frame_on(W_SHIFT, 'whisker', 'curl', 2.9)),
-        props_back=[('pile', PILE_AT[0], PILE_AT[1], 0.72, dict(glow=1.0))],
-        actors=[W_CURL(at=W_SHIFT, eye=0.0, eye_open_r=0.0, smile=1, head_lift=0.1),
-                Actor('tiger', 'sit', at=T_AT, look=(-0.85, 0.1), eye=1.0, smile=0.7)])
+# ---- nobody there at all
+STEP = (430, 1770)
+MORNB = dict(tod='morning', rays=0.45, **NOPUD)
+HIDE = (800, 1640)
+EP.shot('shiny', lines=['n7'], pre=0.8, post=0.3, card='The next morning', fade=True, music='playful', **MORNB, sfx=[(2.4, 'sparkle')], cam=move((560, 1600, 1.5), (520, 1640, 1.8)), props_front=[('cap', 560, 1800, 0.9, dict(glow=0.8))],
+        actors=[Actor('bruno', 'walk', at=(-120, 1770), to=STEP, move=(0.3, 3.0), then='sit', look=ease_look((0.6, 0.8), (-0.6, 0), 5, 6), eye=0.95)])
+EP.shot('for_me', lines=['b4'], pre=0.3, post=0.7, **MORNB, cam=close('bruno', STEP, 1.8, 2.2), props_front=[('cap', 560, 1800, 0.9, dict(glow=0.8))], actors=[Actor('bruno', 'sit', at=STEP, look=ease_look((0.7, 0.8), (0.2, 0.5), 2, 3), eye=1, brows=-0.7, smile=ease(-0.2, 1, 2, 4))])
+EP.shot('his_face', lines=['t11'], pre=0.3, post=4.2, music='home', **MORNB, cam=cuts((0, (HIDE[0] - 70, HIDE[1] - 130, 2.4), (HIDE[0] - 70, HIDE[1] - 130, 2.5)), (5.0, (620, 1620, 1.45), (620, 1610, 1.4)), by_hand=True), props_front=[('dustbin', HIDE[0] - 95, HIDE[1] + 40, 0.9), ('cap', 560, 1800, 0.9, dict(glow=0.8))],
+        actors=[Actor('tiger', 'sit', at=HIDE, look=ease_look(EYES, (-0.8, 0.3), 2.0, 2.8), eye=1.05, smile=1.4, tilt=giggle(0.06)), during(Actor('bruno', 'sit', at=STEP, look=(0.6, 0.8), eye=0.8, brows=-0.5, smile=1.3), 5)])
+story_end(EP, 't11')
+EP.shot('end', lines=['w7'], pre=0.8, post=3.5, **EVE, rays=0.8, glow=0.6, music='wise', cam=move((520, 1450, 1.3), (520, 1440, 1.4)), props_back=[PILEP(glow=0.8)], actors=[W_S(look=EYES, eye=0.8, smile=1), Actor('tiger', 'curl', at=(690, 1810), eye=0.0, smile=0.9)])
 
-# 14 lesson card
-EP.shot('end', lines=['w7'], pre=0.6, post=3.5, **EVE, rays=0.9, glow=0.7,
-        cam=move((530, 1500, 1.35), (530, 1480, 1.45)),
-        props_back=[('pile', PILE_AT[0], PILE_AT[1], 0.72, dict(glow=0.8))],
-        actors=[W_CURL(at=W_SHIFT, eye=0.0, smile=0.8),
-                Actor('tiger', 'curl', at=(690, 1810), eye=0.0, smile=0.8)])
+# the 2:59 download copy: Bruno, the hidden corner and the purr stay
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('find', 'sad_thing', 'every_one', 'tiger_asks', 'quietly'),
+               hold={'his_face': 2.0, 'end': 1.8})

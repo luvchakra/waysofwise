@@ -1,46 +1,59 @@
-"""Episode 4: The Finger Is Not the Moon (misunderstanding).
+"""Episode 4: The Finger Is Not the Moon (misunderstanding). Remade 2026-12-22 like ep01/ep02: Whisker first sits with
+the hurt, then tells his own story; Tiger finds the other half of the sentence himself. Voices: ElevenLabs (tts='eleven').
 Episode-specific props (moon, kite, washing, scrap heap, tyre, chair, bone, roti, bandage, pointing paw, peek mask)
 live in this file and are registered into PROPS here, so shared framework code is untouched."""
 import random
 from whisker.engine import *
+from whisker.remake import *
 
 S = SPOTS
 EP = Episode(
     id='ep04', title='The Finger Is Not the Moon',
     nugget='Look past the finger, to the moon.',
-    nugget_sub='Words point at the truth, but they are not the truth. Before you judge, listen for the other half of the sentence.',
-    source='Zen moon teaching and Tao Te Ching, chapter 1', tod='dusk', rain=False, seed=4)
+    nugget_sub='There might be another half to what you heard.',
+    source='Zen moon teaching and Tao Te Ching, chapter 1', tod='dusk', rain=False, seed=4, rules=True, tts='eleven')
 
 EP.lines([
-    ('n1', 'narrator', 'Tiger came back from the scrap pile with ears flat, and tail low.'),
-    ('t1', 'tiger', "I'm done with Megh!"),
-    ('w1', 'whisker', 'Done?'),
-    ('t2', 'tiger', 'I heard her. Behind the scrap pile, talking to Bruno. Bruno, of all cats!'),
-    ('m0', 'megh', 'Tiger is such a fool.'),
-    ('t3a', 'tiger', 'Those exact words. And then, she gave him the chicken bone.'),
-    ('t3b', 'tiger', 'The one I left for her, this morning.'),
-    ('n2a', 'narrator', 'Whisker said nothing for a while. A kite drifted over the rooftops.'),
-    ('n2b', 'narrator', 'Then he raised one paw, and pointed at the sky.'),
-    ('w2', 'whisker', 'What is that?'),
-    ('t4', 'tiger', 'Your paw.'),
-    ('w3', 'whisker', 'Look again.'),
-    ('n3', 'narrator', 'Tiger followed the line of it. Past the wires and the washing, up to the pale half moon.'),
-    ('t5', 'tiger', 'The moon. Obviously.'),
-    ('w4', 'whisker', 'Yet first, you saw my paw. Words are paws, pointing at things. You bit the paw, and never looked where it pointed.'),
-    ('w5', 'whisker', "Go. Don't ask her anything. Just look."),
-    ('n4', 'narrator', 'Tiger crept back, and peered through a gap, between an old tyre and a broken chair.'),
-    ('n5', 'narrator', 'Bruno lay on his side. One leg swollen, wrapped in torn plastic. He could barely lift his head.'),
-    ('m1', 'megh', "Eat. You can't hunt like this."),
-    ('b1', 'bruno', "Why does the little striped one keep leaving food for you? Doesn't he know you just give it away?"),
-    ('m2', 'megh', 'Tiger is such a fool. He gives away his breakfast every single day, and thinks nobody notices.'),
-    ('m3', 'megh', "He'd give it to you too, if you'd ever been kind to him. That's why I love him."),
-    ('n6b', 'narrator', 'Tiger sat very still. Then walked out, set down the roti saved for later, and pushed it toward Bruno.'),
-    ('n7', 'narrator', 'For once, Bruno had nothing to say.'),
-    ('t6', 'tiger', 'I almost lost a friend, over half a sentence.'),
-    ('w6', 'whisker', 'Most quarrels are fought over half a sentence. Very few survive the other half.'),
-    ('w7', 'whisker', 'Before you judge, look past the finger, to the moon.'),
+    ('co1', 'narrator', '[warmly] Has a friend ever said something that made your tummy drop, right down to your toes? [softly] Listen to what Tiger heard.'),
+    ('co2', 'megh', '[laughs] Tiger is such a fool.'),
+    ('co3', 'tiger', '[shocked] Megh? [voice breaking] My Megh?'),
+    ('co4', 'narrator', '[whispers] Poor Tiger ran away so fast, he never heard the rest. And the rest was the important part.'),
+    ('n1', 'narrator', '[softly] Tiger came home with his ears flat, and his tail dragging in the dust.'),
+    ('t1', 'tiger', "[angry] I'm never talking to Megh again!"),
+    ('w1', 'whisker', '[concerned] Oh, Tiger. Come here. What happened?'),
+    ('t2', 'tiger', '[upset] She called me a fool! To Bruno! And then she gave him the chicken bone. [voice breaking] The one I left for HER.'),
+    ('w2', 'whisker', '[softly] Ouch. That would hurt me too.'),
+    ('t3', 'tiger', '[sad] I thought she was my friend. [softly] I told her my secret jokes and everything.'),
+    ('w3', 'whisker', '[gently] Do you want me to say something? Or just sit with you?'),
+    ('t4', 'tiger', '[sniffs] Just sit.'),
+    ('n2', 'narrator', '[softly] So Whisker just sat. A red kite danced over the rooftops. And after a while, Whisker lifted one paw.'),
+    ('w4', 'whisker', '[playful] What can you see?'),
+    ('t5', 'tiger', '[grumpy] Your paw.'),
+    ('w5', 'whisker', '[chuckles] Anything else?'),
+    ('n3', 'narrator', '[warmly] Tiger looked along the paw. Past the wires. Past the washing. All the way up.'),
+    ('t6', 'tiger', "[surprised] Oh! The moon! [softly] I didn't see it. I only saw your paw."),
+    ('w6', 'whisker', "[warmly] I do that too. Once, my best friend said, go away, Whisker. I was so hurt, I didn't speak to him for a week. [softly] He was only sick. He didn't want me to catch it."),
+    ('t7', 'tiger', '[thoughtful] So you only heard... the paw bit.'),
+    ('w7', 'whisker', '[chuckles] I only heard the paw bit. [softly] I missed him so much, that week.'),
+    ('t8', 'tiger', '[nervous] What if I go and look, and she really is being mean?'),
+    ('w8', 'whisker', "[warmly] Then you come straight back here. And I'll sit with you as long as you like."),
+    ('n4', 'narrator', '[whispers] So Tiger crept back, on the tips of his toes, and peeped through a gap.'),
+    ('n5', 'narrator', "[softly] There lay big Bruno, on his side. His leg was all swollen. He couldn't even stand up."),
+    ('m1', 'megh', "[gently] Eat, Bruno. You can't hunt like this."),
+    ('b1', 'bruno', '[weakly] Why does that little stripy one keep leaving you food? You only give it away.'),
+    ('m2', 'megh', "[laughs softly] Tiger is such a fool. [warmly] He gives away his own breakfast every single day. And he thinks I don't know."),
+    ('m3', 'megh', "[softly] He's the kindest cat I ever met. That's why I love him."),
+    ('t9', 'tiger', '[whispers] She loves me. [voice breaking] And I nearly never found out.'),
+    ('n6', 'narrator', "[warmly] Tiger walked out. He put down the roti he'd been saving, and he pushed it over to Bruno."),
+    ('b2', 'bruno', '[gruffly] For me? [softly] Huh. Thanks, kid.'),
+    ('t10', 'tiger', '[sheepish] Megh... I heard you say fool. And I ran away. I was so sad.'),
+    ('m4', 'megh', "[softly] Oh, Tiger. I'm sorry. Next time, come and ask me?"),
+    ('t11', 'tiger', "[warmly] Next time, I'll ask."),
+    ('t12', 'tiger', '[curious] Has that ever happened to you? You heard one little bit, and your tummy went all funny?'),
+    ('w9', 'whisker', "[proudly] I'm so glad you went back."),
+    ('t13', 'tiger', '[giggles] Can you do the paw again?'),
+    ('w10', 'whisker', '[warmly] If something somebody said is hurting you, little one, tell someone you trust. [softly] And maybe go and ask. There might be another half.'),
 ])
-
 
 # ================================================================ episode props
 def _rot(ctx, x, y, s, a=0.0):
@@ -493,149 +506,109 @@ PAW = lambda r: ('point_paw', WS[0], WS[1], WSC, dict(r=r))
 
 # behind the scrap pile (alley with props=False and our own clutter)
 HID = dict(props=False, rays=0.12)
-GY = 1660
-T_GAP = (405, 1650)
-MEGH_AT = (660, GY + 6)
-BRUNO_AT = (870, GY + 12)
+T_GAP, MEGH_AT, BRUNO_AT = (305, 1650), (560, 1666), (770, 1672)
 BSC = depth_scale(BRUNO_AT[1]) * 1.05
-HEAP = ('heap', 745, 1600, 0.95)
-TYRE = ('tyre', 270, 1688, 0.92)
-CHAIR = ('chair', 535, 1672, 0.74)
+HEAP, TYRE, CHAIR = ('heap', 645, 1600, 0.95), ('tyre', 170, 1688, 0.92), ('chair', 435, 1672, 0.74)
 LEG = ('hurt_leg', BRUNO_AT[0], BRUNO_AT[1], BSC)
-BONE_REST = (720, 1700)
-BONE_GIVEN = (775, 1704)
-HWIDE = (590, 1490, 1.42)
+BONE_REST, BONE_GIVEN = (620, 1700), (675, 1704)
+HWIDE = (520, 1490, 1.42)
 megh = lambda **k: Actor('megh', 'sit', at=MEGH_AT, **k)
 bruno = lambda **k: Actor('bruno', 'curl', at=BRUNO_AT, **k)
 
 # ================================================================ shots
-EP.shot('title', dur=4.0, cam=move((560, 620, 1.05), (540, 940, 1.02)), music='intro', **NOPUD, rays=0.25,
-        props_back=SKYP + [kite_p(250, 300, 330, 250, 0.8)],
-        actors=[W_CURL()])
+T_S = lambda **k: Actor('tiger', 'sit', at=TS, **k)
+T_PEEK = lambda **k: Actor('tiger', 'sit', at=T_GAP, **k)
+PEEKING = dict(props_back=[HEAP], props_front=[TYRE, CHAIR])
+two = lambda z0=1.8, z1=1.95: move((490, 1630, z0), (490, 1625, z1))
+GIVEN = ('bone', *BONE_GIVEN, 0.62)
 
-EP.shot('arrives', lines=['n1'], pre=0.5, post=0.9, music='sad', **NOPUD,
-        cam=move((640, 1620, 1.45), (520, 1650, 1.7)), sfx=[(0.3, 'footsteps'), (3.35, 'thud')],
-        actors=[W_CURL(),
-                Actor('tiger', 'walk', at=(1130, 1770), to=TS, move=(0.2, 3.3), then='curl', head_down=0.32, tail_up=0.12,
-                      eye=0.75, head_lift=0.0)])
+# ---- cold open
+EP.shot('cold1', lines=['co1'], pre=0.5, post=0.2, music='calm', **HID, **PEEKING, cam=move((370, 1530, 1.7), (320, 1545, 2.2)),
+        actors=[megh(look=(0.8, 0.3), eye=0.8), T_PEEK(look=(0.85, 0), eye=1, brows=-0.3, smile=0.5, paw_raise=ease(0, 0.4, 1, 2))])
+EP.shot('cold2', lines=['co2'], pre=0.2, post=0.2, tint=(0.84, 0.9, 1.1), **HID, cam=move((580, 1580, 2.3), (587, 1576, 2.55)),
+        props_back=[HEAP, ('bone', *BONE_REST, 0.62)], props_front=[('peek', 0, 0, 1)],
+        actors=[megh(look=(0.8, 0.25), eye=0.8, smile=0.9, tilt=0.1)])
+EP.shot('cold3', lines=['co3'], pre=0.1, post=0.4, **HID, **PEEKING, cam=close('tiger', T_GAP, 2.0, 2.6),
+        actors=[T_PEEK(look=(0.85, 0), eye=1.0, brows=-1.0, smile=-1.6, head_dy=ease(0, 10, 1.5, 2.5))])
+EP.shot('cliffhanger', lines=['co4'], pre=0.3, post=0.8, **HID, **PEEKING, sfx=[(0.4, 'tiptoe')], cam=move((320, 1540, 1.6), (540, 1530, 1.75), 2.5, 6.0),
+        actors=[megh(look=ease_look((0.8, 0.3), (0, 0), 4, 5), eye=0.9),
+                Actor('tiger', 'walk', at=T_GAP, to=(-200, 1665), move=(0.3, 2.4), face=-1, look=(-0.6, 0.4), eye=0.8, **SAD)])
+intro_slot(EP, **NOPUD)
+EP.shot('title', dur=4.2, cam=move((560, 620, 1.05), (540, 940, 1.02)), music='intro', **NOPUD, rays=0.25,
+        props_back=SKYP + [kite_p(250, 300, 330, 250, 0.8)], actors=[W_CURL()])
 
-EP.shot('done', lines=['t1', 'w1'], pre=0.3, gap=0.9, post=0.6, music='tension', **NOPUD,
-        cam=move((500, 1650, 1.75), (480, 1650, 1.9)),
-        actors=[W_CURL(eye=0.0, eye_open_r=ease(0.0, 0.85, 1.6, 2.2), head_lift=ease(0, 0.25, 1.8, 2.6)),
-                Actor('tiger', 'curl', at=TS, eye=1.0, head_lift=ease(0.2, 0.8, 0, 0.5), look=(-0.6, 0))])
-
-EP.shot('heard', lines=['t2'], pre=0.3, post=0.5, **NOPUD,
-        cam=move(frame_on(TS, 'tiger', zoom=2.3), frame_on(TS, 'tiger', zoom=2.6)),
-        actors=[W_SIT(look=(0.7, 0.1), eye=0.6),
-                Actor('tiger', 'sit', at=TS, look=(-0.7, -0.1), brows=1.1, mood='alert', fur_spiky=1,
-                      tilt=lambda tl, d: 0.07 * math.sin(tl * 4.2))])
-
-EP.shot('flash', lines=['m0', 't3a'], pre=0.7, gap=0.8, post=0.7, fade=True, tint=(0.84, 0.9, 1.1), **HID,
-        cam=move((680, 1580, 2.3), (687, 1576, 2.55)),
-        props_back=[HEAP, ('bone', ease(BONE_REST[0], BONE_GIVEN[0] + 30, 5.2, 7.0), BONE_REST[1], 0.62)],
-        props_front=[('peek', 0, 0, 1)],
-        actors=[megh(look=(0.8, 0.25), eye=0.8, smile=0.5, tilt=0.1)])
-
-EP.shot('wobble', lines=['t3b'], pre=0.5, post=1.0, fade=True, music='sad', **NOPUD,
-        cam=move(frame_on(TS, 'tiger', zoom=2.6), frame_on(TS, 'tiger', zoom=2.9)),
-        actors=[W_SIT(look=(0.7, 0.1), eye=0.6),
-                Actor('tiger', 'sit', at=TS, look=(-0.2, 0.8), eye=0.7, brows=-0.4, head_dy=ease(0, 14), tilt=-0.08)])
-
-EP.shot('silence', lines=['n2a'], pre=0.6, post=1.0, music='wise', **NOPUD,
-        cam=move((500, 1500, 1.5), (560, 520, 1.5), 0.2, 5.2),
-        props_back=SKYP + [kite_p(180, 420, 560, 300, 1.0)],
-        actors=[W_SIT(look=(0.2, -0.6), eye=0.55, smile=0.2),
-                Actor('tiger', 'sit', at=TS, look=(-0.2, 0.8), eye=0.7, brows=-0.4, head_dy=14, tilt=-0.08)])
-
-EP.shot('raises', lines=['n2b'], pre=0.4, post=0.9, **NOPUD,
-        cam=move((490, 1620, 1.8), (500, 1590, 1.9)),
-        props_front=[PAW(ease(0, 1, 1.0, 2.6))],
-        actors=[W_SIT(look=(0.6, -0.5), eye=0.6, smile=0.3),
-                Actor('tiger', 'sit', at=TS, look=lambda tl, d: (-0.7, ease(0.6, -0.2, 1.5, 2.8)(tl, d)), eye=ease(0.7, 1, 1.5, 2.8), head_dy=ease(14, 0, 1.5, 2.8))])
-
-EP.shot('what', lines=['w2', 't4', 'w3'], pre=0.3, gap=0.7, post=0.8, **NOPUD,
-        cam=move((500, 1590, 1.9), (505, 1575, 2.05)),
-        props_front=[PAW(1)],
-        actors=[W_SIT(look=(0.7, 0.0), eye=0.55, smile=0.4),
-                Actor('tiger', 'sit', at=TS, look=(-0.8, -0.35), tilt=0.14, brows=0.2)])
-
-EP.shot('follow', lines=['n3'], pre=0.6, post=0.9, **NOPUD,
-        cam=move((470, 1560, 2.0), (MOON_AT[0] - 30, MOON_AT[1] + 60, 2.1), 0.5, 6.2),
+# ---- just sit with me
+EP.shot('arrives', lines=['n1'], pre=0.5, post=0.4, music='sad', **NOPUD, fade=True, cam=move((640, 1620, 1.45), (520, 1640, 1.75)),
+        actors=[W_SIT(look=TO_R, eye=0.9, brows=-0.5),
+                Actor('tiger', 'walk', at=(1130, 1770), to=TS, move=(0.2, 3.3), then='sit', head_down=0.32, tail_up=0.12, look=(-0.2, 0.8), eye=0.75, **SAD)])
+EP.shot('never', lines=['t1', 'w1'], pre=0.2, gap=0.3, post=0.2, **NOPUD, cam=two(),
+        actors=[W_SIT(look=TO_R, eye=0.9, brows=-0.6), T_S(look=ease_look((0.5, 0.2), (-0.8, 0), 2.6, 3.4), **CROSS)])
+EP.shot('she_called', lines=['t2'], pre=0.1, post=0.5, **NOPUD, cam=close('tiger', TS, 2.0, 2.5), props_front=[tear('tiger', TS, a=ease(0, 1, 6.5, 7.5))],
+        actors=[W_SIT(look=TO_R), T_S(look=ease_look((-0.7, -0.1), (0.0, 0.7), 5.5, 6.5), mood='alert', brows=ease(1.2, -1.0, 5.2, 6.2), smile=-1.6)])
+EP.shot('ouch', lines=['w2'], pre=0.2, post=0.2, **NOPUD, cam=close('whisker', WS, 2.0, 2.3),
+        actors=[W_SIT(look=TO_R, eye=0.8, brows=-0.8, tilt=0.08), T_S(look=(-0.2, 0.8), **SAD)])
+EP.shot('secret_jokes', lines=['t3'], pre=0.2, post=0.4, **NOPUD, cam=close('tiger', TS, 2.1, 2.5), props_front=[tear('tiger', TS)],
+        actors=[W_SIT(look=TO_R), T_S(look=(-0.4, 0.6), eye=0.75, head_dy=8, **SAD)])
+EP.shot('just_sit', lines=['w3', 't4'], pre=0.2, gap=0.6, post=0.5, **NOPUD, cam=two(1.8, 2.0),
+        actors=[W_SIT(look=TO_R, eye=0.8, brows=-0.5, smile=0.3), T_S(look=ease_look((0, 0.8), (-0.7, 0), 3.5, 4.4), eye=0.8, **SAD)])
+EP.shot('paw_up', lines=['n2'], pre=0.4, post=0.4, music='calm', **NOPUD,
+        cam=cuts((0, (490, 1620, 1.8), (490, 1620, 1.85)), (1.9, (500, 560, 1.3), (560, 500, 1.35)), (4.6, (490, 1600, 1.8), (490, 1595, 1.95))),
+        props_back=SKYP + [kite_p(180, 420, 560, 300, 1.0)], props_front=[PAW(ease(0, 1, 6.2, 7.6))],
+        actors=[W_SIT(look=(0.6, -0.4), eye=0.7, smile=0.4), T_S(look=ease_look((-0.2, 0.8), (-0.8, -0.3), 6.8, 7.8), eye=0.9, brows=-0.4)])
+EP.shot('your_paw', lines=['w4', 't5', 'w5'], pre=0.2, gap=0.4, post=0.3, **NOPUD, cam=move((500, 1590, 1.85), (505, 1580, 2.0)), props_front=[PAW(1)],
+        actors=[W_SIT(look=(0.7, 0.0), eye=0.7, smile=0.9), T_S(look=(-0.8, -0.35), tilt=0.14, brows=0.6, smile=-0.8)])
+EP.shot('follow', lines=['n3'], pre=0.3, post=0.4, **NOPUD, cam=cuts((0, (490, 1595, 1.9), (490, 1595, 1.95)), (1.8, (520, 640, 1.6), (MOON_AT[0] - 30, MOON_AT[1] + 100, 1.9))),
         props_back=SKYP + [kite_p(330, 380, 450, 330, 0.9)], props_front=[PAW(1)],
-        actors=[W_SIT(look=(0.7, -0.6), eye=0.55, smile=0.4),
-                Actor('tiger', 'sit', at=TS, look=(0.1, -1.0), head_dy=-8, eye=1.0)])
+        actors=[W_SIT(look=(0.7, -0.6), eye=0.6, smile=0.5), T_S(look=(0.1, -1.0), head_dy=-8, eye=1.0)])
+EP.shot('the_moon', lines=['t6'], pre=0.3, post=0.6, music='reveal', **NOPUD, sfx=[(0.3, 'sparkle')], cam=close('tiger', TS, 1.9, 2.3), props_front=[PAW(1)],
+        actors=[W_SIT(look=TO_R, smile=0.7), T_S(look=ease_look((0.1, -1.0), (-0.8, -0.1), 2.0, 2.8), eye=1, brows=-0.3, smile=0.8)])
+EP.shot('go_away', lines=['w6'], pre=0.3, post=0.6, music='wise', **NOPUD, cam=close('whisker', WS, 1.9, 2.4), props_front=[PAW(ease(1, 0, 0.1, 1.2))],
+        actors=[W_SIT(look=ease_look((0.7, 0), (-0.3, 0.5), 2.4, 3.4), eye=0.8, brows=ease(0, -0.9, 3, 5), smile=ease(0.6, -0.5, 3, 5)), T_S(look=TO_L, eye=1)])
+EP.shot('paw_bit', lines=['t7', 'w7'], pre=0.3, gap=0.3, post=0.5, **NOPUD, cam=two(1.85, 2.0),
+        actors=[W_SIT(look=TO_R, eye=0.8, smile=0.8), T_S(look=TO_L, eye=1, tilt=ease(0, 0.14, 0.4, 1.6), brows=-0.3)])
+EP.shot('what_if', lines=['t8', 'w8'], pre=0.3, gap=0.4, post=0.6, **NOPUD, cam=two(1.9, 2.1),
+        actors=[W_SIT(look=TO_R, eye=0.8, smile=0.9, tilt=ease(0, 0.1, 4, 6), head_dx=ease(0, 12, 4, 6)), T_S(look=TO_L, brows=-0.9, smile=ease(-1.1, 0.5, 5, 8))])
 
-EP.shot('moon', lines=['t5'], pre=0.9, gap=0.5, post=1.2, music='reveal', **NOPUD,
-        cam=move((MOON_AT[0] - 30, MOON_AT[1] + 60, 2.1), (MOON_AT[0] - 10, MOON_AT[1] + 20, 2.7)),
-        props_back=SKYP + [kite_p(450, 330, 540, 300, 0.9)])
-
-EP.shot('bit', lines=['w4'], pre=0.5, post=0.8, music='wise', **NOPUD,
-        cam=move(frame_on(WS, 'whisker', zoom=2.2), frame_on(WS, 'whisker', zoom=2.55)),
-        props_front=[PAW(ease(1, 0, 0.2, 1.8))],
-        actors=[W_SIT(look=(0.6, 0.05), eye=0.5, smile=0.45),
-                Actor('tiger', 'sit', at=TS, look=(-0.8, 0.0), eye=1.0)])
-
-EP.shot('go', lines=['w5'], pre=0.5, post=1.0, **NOPUD,
-        cam=move((500, 1620, 1.85), (510, 1630, 1.7)),
-        actors=[W_SIT(look=(0.7, 0.0), eye=0.5, smile=0.5),
-                Actor('tiger', 'sit', at=TS, look=lambda tl, d: (-0.7, ease(0.5, -0.1, 2.5, 3.5)(tl, d)), brows=0.2, tilt=ease(0, 0.15, 3, 4))])
-
-EP.shot('creeps', lines=['n4'], pre=0.7, post=0.8, fade=True, music='tension', **HID,
-        cam=move((560, 1500, 1.5), (520, 1510, 1.75)), sfx=[(0.4, 'footsteps')],
+# ---- the other half
+EP.shot('creeps', lines=['n4'], pre=0.5, post=0.4, fade=True, music='tension', **HID, cam=move((460, 1500, 1.5), (380, 1520, 1.75)), sfx=[(0.6, 'tiptoe')],
         props_back=[HEAP], props_front=[TYRE, CHAIR, LEG],
         actors=[megh(look=(0.8, 0.3), eye=0.8), bruno(eye=0.4, head_lift=0.05),
-                Actor('tiger', 'walk', at=(150, 1650), to=T_GAP, move=(0.3, 3.6), then='sit', head_down=0.3, tail_up=0.2,
-                      look=(0.9, 0.0), eye=1.0, brows=0.5)])
-
-EP.shot('bruno', lines=['n5'], pre=0.6, post=0.9, music='sad', **HID,
-        cam=move((790, 1590, 1.9), (835, 1600, 2.3)),
+                Actor('tiger', 'walk', at=(150, 1650), to=T_GAP, move=(0.3, 3.6), then='sit', head_down=0.3, tail_up=0.2, look=(0.9, 0.0), eye=1.0, brows=-0.5)])
+EP.shot('bruno_hurt', lines=['n5'], pre=0.4, post=0.4, music='sad', **HID, cam=move((690, 1590, 1.9), (735, 1600, 2.3)),
         props_back=[HEAP, ('bone', *BONE_REST, 0.62)], props_front=[LEG],
-        actors=[megh(look=(0.8, 0.4), eye=0.75),
-                bruno(eye=0.45, head_lift=lambda tl, d: 0.05 + 0.3 * smooth((tl - 5.6) / 1.0) * (1 - smooth((tl - 7.4) / 1.0)))])
-
-EP.shot('eat', lines=['m1', 'b1'], pre=0.5, gap=0.7, post=0.7, **HID,
-        cam=move((755, 1585, 2.0), (765, 1590, 2.15)),
-        props_back=[HEAP, ('bone', ease(BONE_REST[0], BONE_GIVEN[0], 0.4, 1.6), ease(BONE_REST[1], BONE_GIVEN[1], 0.4, 1.6), 0.62)],
-        props_front=[LEG],
-        actors=[megh(look=(0.8, 0.45), eye=0.8, smile=0.3, head_dx=ease(0, 14, 0.3, 1.2)),
-                bruno(eye=0.6, head_lift=ease(0.1, 0.4, 2.5, 3.5), look=(-0.7, -0.2))])
-
-EP.shot('fool', lines=['m2'], pre=0.6, post=0.5, music='calm', **HID,
-        cam=move(frame_on(MEGH_AT, 'megh', zoom=2.5), frame_on(MEGH_AT, 'megh', zoom=2.9)),
-        props_back=[HEAP, ('bone', *BONE_GIVEN, 0.62)], props_front=[LEG],
-        actors=[megh(look=(0.5, -0.1), eye=0.85, smile=0.9, tilt=lambda tl, d: 0.1 + 0.04 * math.sin(tl * 1.4)),
-                bruno(eye=0.6, head_lift=0.4, look=(-0.7, -0.2))])
-
-EP.shot('love', lines=['m3'], pre=0.5, post=1.3, music='reveal', **HID,
-        cam=move(frame_on(T_GAP, 'tiger', zoom=2.5), frame_on(T_GAP, 'tiger', zoom=3.1)),
-        props_back=[HEAP], props_front=[TYRE, CHAIR],
-        actors=[Actor('tiger', 'sit', at=T_GAP, look=(0.85, 0.0), eye=1.0, brows=ease(0.5, -0.3, 1, 4),
-                      smile=ease(0, 0.7, 5.5, 7.5), tilt=ease(0, 0.1, 5, 7))])
-
-ROTI_FROM, ROTI_TO = (590, 1742), (740, 1740)
-T_OUT = (510, 1736)
-EP.shot('roti', lines=['n6b'], pre=0.3, post=1.0, music='finale', **HID, cam=move(HWIDE, (640, 1530, 1.6)),
-        sfx=[(2.2, 'footsteps')],
-        props_back=[HEAP, TYRE, CHAIR, ('bone', *BONE_GIVEN, 0.62)],
-        props_front=[LEG, ('roti', ease(ROTI_FROM[0], ROTI_TO[0], 6.2, 7.8), ROTI_FROM[1], 0.6,
-                           dict(show=lambda tl, d: 1 if tl > 4.6 else 0))],
-        actors=[megh(look=lambda tl, d: (ease(0.8, -0.8, 2.4, 3.4)(tl, d), 0.3), eye=0.9, smile=0.9),
+        actors=[megh(look=(0.8, 0.4), eye=0.75, brows=-0.7),
+                bruno(eye=0.45, head_lift=lambda tl, d: 0.05 + 0.3 * smooth((tl - 5.0) / 1.0) * (1 - smooth((tl - 6.6) / 1.0)))])
+EP.shot('eat', lines=['m1', 'b1'], pre=0.2, gap=0.4, post=0.4, **HID, cam=move((655, 1585, 2.0), (665, 1590, 2.15)),
+        props_back=[HEAP, ('bone', ease(BONE_REST[0], BONE_GIVEN[0], 0.4, 1.6), ease(BONE_REST[1], BONE_GIVEN[1], 0.4, 1.6), 0.62)], props_front=[LEG],
+        actors=[megh(look=(0.8, 0.45), eye=0.8, smile=0.5, head_dx=ease(0, 14, 0.3, 1.2)), bruno(eye=0.6, head_lift=ease(0.1, 0.4, 2.5, 3.5), look=(-0.7, -0.2))])
+EP.shot('fool', lines=['m2'], pre=0.3, post=0.2, music='calm', **HID, cam=close('megh', MEGH_AT, 1.9, 2.3), props_back=[HEAP, GIVEN], props_front=[LEG],
+        actors=[megh(look=(0.5, -0.1), eye=0.85, smile=1.1, tilt=lambda tl, d: 0.1 + 0.04 * math.sin(tl * 1.4))])
+EP.shot('kindest', lines=['m3', 't9'], pre=0.2, gap=0.5, post=0.8, music='reveal', **HID, props_back=[HEAP], cam=close('tiger', T_GAP, 1.9, 2.6),
+        props_front=[TYRE, CHAIR, tear('tiger', T_GAP, a=ease(0, 1, 6, 7))],
+        actors=[T_PEEK(look=ease_look((0.85, 0.0), (0.1, 0.5), 4.6, 5.6), eye=1.0, brows=-0.7, smile=ease(-0.6, 0.9, 3, 5), tilt=ease(0, 0.1, 5, 7))])
+ROTI_FROM, ROTI_TO, T_OUT = (490, 1742), (640, 1740), (410, 1736)
+T_O = lambda **k: Actor('tiger', 'sit', at=T_OUT, **k)
+OUT = dict(props_back=[HEAP, TYRE, CHAIR, GIVEN], props_front=[LEG, ('roti', *ROTI_TO, 0.6)])
+EP.shot('roti', lines=['n6'], pre=0.3, post=0.4, music='home', **HID, cam=move(HWIDE, (640, 1530, 1.6)), props_back=[HEAP, TYRE, CHAIR, GIVEN],
+        props_front=[LEG, ('roti', ease(ROTI_FROM[0], ROTI_TO[0], 4.6, 6.2), ROTI_FROM[1], 0.6, dict(show=lambda tl, d: 1 if tl > 3.0 else 0))],
+        actors=[megh(look=ease_look((0.8, 0.3), (-0.8, 0.3), 1.2, 2.2), eye=0.9, smile=0.9),
                 bruno(eye=ease(0.6, 1.0, 3, 4), head_lift=ease(0.3, 0.7, 3, 4.5), look=(-0.8, 0.1)),
-                Actor('tiger', 'walk', at=T_GAP, to=T_OUT, move=(2.2, 4.3), then='sit', look=(0.8, 0.5), eye=0.9,
-                      smile=0.8, tail_up=0.9, face=1)])
+                Actor('tiger', 'walk', at=T_GAP, to=T_OUT, move=(0.6, 2.7), then='sit', look=(0.8, 0.5), eye=0.9, smile=0.8, tail_up=0.9, face=1)])
+EP.shot('thanks', lines=['b2'], pre=0.4, post=0.6, **HID, cam=move((715, 1600, 2.1), (705, 1600, 2.4)), props_back=[HEAP, GIVEN], props_front=[LEG, ('roti', *ROTI_TO, 0.6)],
+        actors=[megh(look=(-0.4, 0.4), eye=0.8, smile=0.9), bruno(eye=1.0, head_lift=0.7, smile=0.5, look=ease_look((-0.7, 0.6), (-0.8, 0), 1.2, 2.0))])
+EP.shot('i_heard', lines=['t10', 'm4', 't11'], pre=0.2, gap=0.4, post=0.5, **HID, cam=move((490, 1570, 1.95), (490, 1565, 2.1)), **OUT,
+        actors=[megh(look=(-0.8, 0.1), eye=0.9, brows=ease(-0.2, -0.8, 1, 3), smile=ease(0.2, 0.8, 8, 10)), bruno(eye=0.7, head_lift=0.5, look=(-0.7, 0)),
+                T_O(look=ease_look((0.2, 0.7), (0.8, 0), 4, 5), eye=0.9, brows=-0.8, smile=ease(-1.0, 1.0, 7, 9))])
+EP.shot('tiger_asks', lines=['t12'], pre=0.3, post=2.0, **HID, cam=close('tiger', T_OUT, 1.9, 2.4), **OUT,
+        actors=[T_O(look=EYES, eye=1, brows=-0.4, smile=0.4, tilt=ease(0, 0.14, 2, 3.4))])
+EP.shot('later', lines=['w9', 't13'], pre=0.9, gap=0.4, post=4.2, card='Later', fade=True, tod='night', music='home', **NOPUD,
+        cam=move((490, 1620, 1.9), (560, 1330, 1.25), 4.0, 8.0), props_back=[MOON_N, WASH], props_front=[PAW(ease(0, 1, 5.0, 6.2))],
+        actors=[W_SIT(look=ease_look((0.7, 0.1), (0.5, -0.7), 4.6, 5.6), eye=0.8, smile=1), T_S(look=ease_look((-0.8, 0), (0.1, -0.9), 5.6, 6.6), smile=1.2, tilt=giggle(0.05))])
+story_end(EP, 't13')
+EP.shot('end', lines=['w10'], pre=0.8, post=3.5, tod='night', music='wise', **NOPUD, cam=move((540, 1330, 1.2), (540, 1130, 1.08)), props_back=[MOON_N, WASH],
+        actors=[W_SIT(look=EYES, eye=0.8, smile=0.8), Actor('tiger', 'curl', at=(640, 1786), eye=0.5, head_lift=0.3, look=(0.3, -0.8), smile=0.7)])
 
-EP.shot('nothing', lines=['n7'], pre=0.6, post=1.5, **HID,
-        cam=move((815, 1600, 2.1), (805, 1600, 2.4)),
-        props_back=[HEAP, ('bone', *BONE_GIVEN, 0.62)], props_front=[LEG, ('roti', *ROTI_TO, 0.6)],
-        actors=[megh(look=(-0.4, 0.4), eye=0.8, smile=0.9),
-                bruno(eye=1.0, head_lift=0.7, look=lambda tl, d: (-0.8, 0.5 - smooth((tl - 2.2) / 0.8) * 0.5))])
-
-EP.shot('later', lines=['t6', 'w6'], pre=2.3, gap=0.9, post=1.1, card='Later', fade=True, tod='night', **NOPUD,
-        cam=move((600, 640, 1.25), (500, 1625, 1.9), 0.3, 3.0), props_back=[MOON_N, WASH],
-        actors=[W_SIT(look=(0.6, 0.3), eye=0.5, smile=0.6),
-                Actor('tiger', 'curl', at=(640, 1786), eye=0.8, head_lift=0.45, look=(-0.5, -0.5), smile=0.5)])
-
-EP.shot('end', lines=['w7'], pre=0.8, post=3.5, tod='night', **NOPUD,
-        cam=move((560, 1010, 1.0), (580, 930, 1.12)), props_back=[MOON_N, WASH],
-        actors=[W_SIT(look=(0.4, -0.7), eye=0.5, smile=0.6),
-                Actor('tiger', 'curl', at=(640, 1786), eye=0.5, head_lift=0.3, look=(0.3, -0.8), smile=0.7)])
+# the 2:59 download copy: straight from the hurt to sitting together, the moon and going back
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('never', 'what_if', 'tiger_asks'),
+               hold={'later': 2.0, 'end': 1.8})

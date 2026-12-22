@@ -1,5 +1,5 @@
-"""Episode 9: Like Water, Good to All (friendship with an enemy). Tiger saves Bruno in a monsoon flood.
-
+"""Episode 9: Like Water, Good to All (friendship with an enemy). Tiger saves Bruno in a monsoon flood. Remade 2026-12-22
+like ep01/ep02: Tiger is allowed to be angry, remembers being scared himself, and chooses. Voices: ElevenLabs.
 Everything flood-specific (water, paint tin, plank, storm clouds, rain streaks, lightning, thunder) lives in this
 file, so the shared framework is untouched.
 """
@@ -8,40 +8,49 @@ import numpy as np
 import whisker.engine as E
 import whisker.score as SC
 from whisker.engine import *
+from whisker.remake import *
 
 S = SPOTS
 EP = Episode(
     id='ep09', title='Like Water, Good to All',
     nugget='Be good to the good. Be good to the not-good, too.',
-    nugget_sub="Friendship isn't only kept, it's made. Sometimes with the very one who hurt you.",
-    source='Tao Te Ching, chapters 8 and 49', tod='night', rain=True, seed=9)
+    nugget_sub='You can feel two things at the same time, and still be kind.',
+    source='Tao Te Ching, chapters 8 and 49', tod='night', rain=True, seed=9, rules=True, tts='eleven')
 
 EP.lines([
-    ('n1', 'narrator', 'The monsoon came all at once. By evening the drain had choked, and brown water rose over the bricks.'),
-    ('n2', 'narrator', 'The cats scattered upward. Whisker sat on the highest crate, perfectly dry, and perfectly calm.'),
-    ('n2b', 'narrator', 'Tiger perched on the blue drum, fur on end.'),
-    ('n3', 'narrator', 'Then Tiger heard a yowl.'),
-    ('n4', 'narrator', 'Across the alley, on a wobbling paint tin, was Bruno. His eyes wide.'),
-    ('k1', 'kaalu', 'Ha! Look at the big bully now!'),
-    ('t1', 'tiger', 'Serves him right.'),
-    ('w1', 'whisker', 'Water is the softest thing there is. And it is good to everything.'),
-    ('w1b', 'whisker', "It gives itself to the rose, and to the weed. It doesn't ask which one deserves it."),
-    ('t2', 'tiger', "But he's Bruno! He was never good to me."),
-    ('w2', 'whisker', 'No. And who will you be tonight? That is the only part you get to choose.'),
-    ('n5', 'narrator', 'The paint tin tipped.'),
-    ('n5b', 'narrator', 'Tiger looked at a broken plank, floating near the drum.'),
-    ('t3', 'tiger', 'Ugh... Fine!'),
-    ('n6', 'narrator', 'Tiger hooked the plank with both paws, and shoved.'),
-    ('t4', 'tiger', 'Walk! Bruno, walk on it! Now!'),
-    ('n7', 'narrator', 'Shaking, limping, Bruno crossed the plank, and tumbled onto the drum. Dripping, miserable, and alive.'),
-    ('b1', 'bruno', "Why'd you do that? I took your fish head."),
-    ('t5', 'tiger', "I don't know. I guess I didn't want to be a cat who laughs."),
-    ('n8', 'narrator', "Very stiffly, the way you do something you've never done before, Bruno pressed his big wet side against Tiger's."),
-    ('n8b', 'narrator', 'They sat like that until morning, when the water went down, and the sun came out.'),
-    ('n9', 'narrator', 'From then on, whenever Kaalu tried to push Tiger out of the sunny spot, a large shape would appear, and simply sit there.'),
-    ('t6', 'tiger', 'I think I have a new friend.'),
-    ('w3', 'whisker', 'Water wears down stone. Not by hitting it. By being good to it, long enough.'),
-    ('w4', 'whisker', 'Kindness is how enemies turn into friends.'),
+    ('co1', 'narrator', '[warmly] Has somebody ever been really mean to you? [softly] And then, one day, they needed help?'),
+    ('co2', 'bruno', "[scared] Help! Somebody! I can't swim!"),
+    ('co3', 'tiger', "[shocked] It's Bruno. [quietly] The one who took my fish."),
+    ('co4', 'narrator', '[whispers] The water was rising, and only Tiger was close enough. What would you do?'),
+    ('n1', 'narrator', '[warmly] The monsoon came all at once that night. The drain was blocked, and the brown water rose, and rose, right over the bricks.'),
+    ('n2', 'narrator', '[softly] All the cats climbed up as high as they could. Tiger sat on the blue drum, with his fur sticking out everywhere.'),
+    ('w1', 'whisker', '[calling] Tiger! Are you all right down there?'),
+    ('t1', 'tiger', "[scared] I'm all right! I'm just a bit wobbly!"),
+    ('n3', 'narrator', '[worried] And then, on an old paint tin, spinning in the water, they saw Bruno.'),
+    ('k1', 'narrator', '[amused] Ha! laughed Kaalu, up on his windowsill. Look at the big bully now!'),
+    ('t2', 'tiger', "[grumpy] Good. He took my fish. He takes everybody's things."),
+    ('w2', 'whisker', "[gently] He does. He hurt you. You don't have to forget that."),
+    ('t3', 'tiger', '[upset] So why do I feel all horrible inside?'),
+    ('w3', 'whisker', '[softly] What does it feel like?'),
+    ('t4', 'tiger', '[softly] Like when I was little, and I fell in the drain. [voice breaking] And I thought nobody was coming.'),
+    ('w4', 'whisker', "[softly] I remember. I've never run so fast in my life."),
+    ('n4', 'narrator', "[scared] The paint tin tipped. And for one moment, Bruno looked straight at Tiger. He wasn't big at all. He was only frightened."),
+    ('t5', 'tiger', "[determined] Oh... Whisker! There's a plank!"),
+    ('w5', 'whisker', "[firmly] Keep your back paws on the drum! I'm watching you!"),
+    ('n5', 'narrator', '[excited] Tiger hooked the plank with both paws. And he pushed as hard as he could!'),
+    ('t6', 'tiger', '[shouting] Bruno! Walk! Look at me, not at the water! Just look at me!'),
+    ('n6', 'narrator', '[softly] One shaky step. Two shaky steps. Three. [relieved] And a big, wet, heavy cat tumbled onto the drum.'),
+    ('b1', 'bruno', "[panting] Why'd you do that, kid? [ashamed] I took your fish."),
+    ('t7', 'tiger', '[softly] I know. I was really angry with you. [gently] But you looked so scared.'),
+    ('b2', 'bruno', '[quietly] I was. [softly] Nobody ever came for me before.'),
+    ('t8', 'tiger', "[softly] Whisker came for me, once. [warmly] It's nice, isn't it?"),
+    ('n7', 'narrator', "[softly] Bruno didn't say anything. But very slowly, very stiffly, he leaned his big wet side against Tiger's. And they sat like that until the morning."),
+    ('t9', 'tiger', "[thoughtful] I didn't want to help him, you know. Not at first. [curious] Do you ever feel two things at the same time?"),
+    ('w6', 'whisker', '[chuckles] I do. All the time. [warmly] I was proud of you, and I was scared to bits.'),
+    ('n8', 'narrator', '[amused] And after that, whenever Kaalu tried to push Tiger out of the sunny spot, somebody very large would come along... and just sit there.'),
+    ('b3', 'bruno', '[gruffly] Morning, kid. [reluctantly] I, um. I brought you a fish.'),
+    ('t10', 'tiger', '[surprised] For me? [warmly] Half for me... and half for you.'),
+    ('w7', 'whisker', "[warmly] Were you ever kind when it was hard, little one? [softly] I'd love to hear about it. Tell somebody you love, tonight."),
 ])
 
 # ------------------------------------------------------------------ extra sounds (this episode only)
@@ -78,7 +87,7 @@ TIN = (805, 1742)                        # top of the paint tin (where Bruno sit
 PLANK_A, PLANK_L = (452, 1822), 285
 W_TOP = (392, 1166)                      # top of Whisker's crate stack
 SILL = (318, 930)                        # Kaalu's windowsill
-AWN_M, AWN_K = (830, 1108), (935, 1108)  # Megh and Mithu on the tailor's awning
+AWN_M, AWN_K = (775, 1108), (855, 1108)  # Megh and Mithu on the tailor's awning
 
 
 def depth_px(y, level):
@@ -447,59 +456,52 @@ ACTION = (482, 1640, 1.25)    # drum, plank and paint tin
 DUO = ((T_LID[0] + B_LID[0]) / 2, LID_Y - 90, 2.25)
 
 # ------------------------------------------------------------------ shots
-F('title', dur=4.4, cam=move((540, 800, 1.0), (540, 960, 1.0)), music='intro', flash=(1.3,),
-  fl=dict(level=ease(0.25, 0.6)), actors=extras() + [whisker_top(), tiger_lid()])
-F('monsoon', lines=['n1'], pre=0.4, post=0.6, music='tension', cam=move((540, 1100, 1.05), (560, 1500, 1.5)),
-  fl=dict(level=ease(0.5, 1.0, 0, 6)), actors=extras() + [whisker_top(), tiger_lid()])
-F('scatter', lines=['n2', 'n2b'], pre=0.3, gap=0.9, post=0.5,
-  cam=FnCam(lambda tl, d: tuple(lerp(a, b, smooth((tl - 6.6) / 2.2)) for a, b in
-                                zip(frame_on(W_TOP, 'whisker', zoom=2.5), frame_on(T_LID, 'tiger', zoom=2.6)))),
-  actors=extras() + [whisker_top(look=(0.2, 0.5), eye=0.45, smile=0.5), tiger_lid(look=(0.3, 0.6))])
-F('yowl', lines=['n3'], pre=1.5, post=0.7, sfx=[(0.35, 'yowl')],
-  cam=move(frame_on(T_LID, 'tiger', zoom=2.6), frame_on(T_LID, 'tiger', zoom=2.9), 0.3, 1.2),
-  actors=[whisker_top(), tiger_lid(look=LK(0.2, 0.9, 0.5, 0.9, 0.1), tilt=ease(0, 0.14, 0.5, 1.0), eye=1.0)])
-F('bruno', lines=['n4'], pre=0.4, post=0.6, sfx=[(0.2, 'yowl'), (4.0, 'splash')], flash=(4.6,),
-  cam=move((700, 1560, 1.45), frame_on(TIN, 'bruno', zoom=2.25)),
-  actors=[bruno_tin(wob(0.075), mouth=lambda tl, d: 0.9 * smooth(1 - abs(tl - 0.7) / 0.6)), tiger_lid()])
-F('laugh', lines=['k1'], pre=0.3, post=0.5, music='playful',
-  cam=move((SILL[0] + 10, SILL[1] - 40, 3.3), (SILL[0] + 10, SILL[1] - 45, 3.7)),
-  actors=[Actor('kaalu', 'sit', at=SILL, scale=0.36, look=(0.8, 0.7), smile=1.0, brows=-0.4,
-                tilt=lambda tl, d: 0.1 * math.sin(tl * 9))])
-F('serves', lines=['t1'], pre=0.4, post=0.9, music='tension', cam=move(WB, (300, 1410, 1.72)),
-  actors=[whisker_top(look=(0.3, 0.8), eye=0.5, smile=0.2),
-          tiger_lid(look=LK(0.8, -0.5, 1.6, 2.2, -0.5), brows=-0.7, fur_spiky=0.5, smile=0.4,
-                    head_dy=ease(0, -6, 1.6, 2.2))])
-F('water', lines=['w1'], pre=0.6, post=0.5, music='wise',
-  cam=move(frame_on(W_TOP, 'whisker', zoom=2.5), frame_on(W_TOP, 'whisker', zoom=2.9)),
-  actors=[whisker_top(look=(0.4, 0.8), eye=0.5, smile=0.4)])
-F('rose', lines=['w1b'], pre=0.5, post=0.8, rain_amt=0.7, cam=move((560, 1380, 1.7), (600, 1560, 2.1)),
-  fl=dict(tin_on=False), actors=[])
-F('but', lines=['t2', 'w2'], pre=0.3, gap=0.8, post=0.9, cam=move(WB, (300, 1415, 1.75)),
-  actors=[whisker_top(look=LK(0.3, -0.5, 3.0, 3.8, 0.8), eye=0.55, smile=0.4,
-                      head_dy=ease(0, 5, 3.0, 3.8)),
-          tiger_lid(look=(-0.5, -0.7), brows=-0.5, fur_spiky=0.4, head_dy=-6,
-                    tilt=lambda tl, d: 0.08 * math.sin(tl * 4) * (tl < 3))])
-F('tips', lines=['n5'], pre=0.4, post=0.8, music='tension', sfx=[(0.5, 'splash'), (0.6, 'yowl')], flash=(0.4,),
-  cam=move(frame_on(TIN, 'bruno', zoom=2.0), frame_on(TIN, 'bruno', zoom=2.3), shake=0.5),
-  fl=dict(rock=lambda tl, d: 0.17 * math.sin(tl * 3.1) * (0.6 + 0.4 * math.sin(tl * 1.3))),
-  actors=[bruno_tin(lambda tl, d: 0.17 * math.sin(tl * 3.1) * (0.6 + 0.4 * math.sin(tl * 1.3)),
-                    mouth=lambda tl, d: 0.9 * smooth(1 - abs(tl - 0.9) / 0.5), brows=-1.0)])
-F('plank', lines=['n5b'], pre=0.3, post=0.5,
-  cam=FnCam(lambda tl, d: tuple(lerp(a, b, smooth((tl - 1.6) / 1.6)) for a, b in
-                                zip(frame_on(T_LID, 'tiger', zoom=2.5), (430, 1800, 2.0)))),
-  fl=dict(plank_th=-1.25), actors=[tiger_lid(look=LK(0.8, 0.5, 1.2, 2.0, 0.7), head_dy=ease(0, 9, 1.2, 2.0), fur_spiky=0.5)])
-F('fine', lines=['t3'], pre=0.5, post=0.5, cam=move(frame_on(T_LID, 'tiger', zoom=2.9), frame_on(T_LID, 'tiger', zoom=3.2)),
-  fl=dict(plank_th=-1.25),
-  actors=[tiger_lid(look=LK(0.3, 0.9, 0.9, 1.4, 0.1), brows=-0.8, fur_spiky=0.3, eye=ease(0.45, 1.0, 0.9, 1.3),
-                    head_dy=ease(-8, 0, 0.9, 1.4))])
-F('shove', lines=['n6', 't4'], pre=0.3, gap=0.7, post=0.6, music='reveal', sfx=[(2.4, 'splash'), (4.3, 'thud')],
-  cam=move((430, 1700, 1.6), ACTION, 1.5, 4.5),
-  fl=dict(plank_th=ease(-1.25, 0.0, 2.3, 4.4), rock=wob(0.09, 3.0)),
-  actors=[tiger_lid(look=(0.9, 0.5), fur_spiky=0.3, brows=-0.3, paw_raise=lambda tl, d: 0.9 * smooth((tl - 1.2) / 0.6) * (1 - smooth((tl - 2.6) / 0.5)),
-                    head_dx=lambda tl, d: 10 * smooth((tl - 1.2) / 0.8)),
-          bruno_tin(wob(0.09, 3.0))])
+# the drum, the plank and the tin stand a little further in, so every face fits the safe zones without showing the edge of the set
+DRUM = (320, 1960, 1.5)
+T_LID, B_LID, TIN = (235, LID_Y + 6), (408, LID_Y + 8), (750, 1742)
+PLANK_A, PLANK_L = (518, 1822), 178
+AWN_M, AWN_K = (760, 1108), (820, 1108)
+WB, ACTION, DUO = (345, 1310, 1.6), (505, 1500, 1.15), ((T_LID[0] + B_LID[0]) / 2 + 10, LID_Y - 90, 2.25)
+TL = lambda k0=1.7, k1=2.1: close('tiger', T_LID, k0, k1, TS)
+BL = lambda k0=1.7, k1=2.1: close('bruno', B_LID, k0, k1, BS)
+BT = lambda k0=1.5, k1=1.9: close('bruno', TIN, k0, k1, BS, dx=-25, dy=20)
+WT = lambda k0=1.8, k1=2.2: close('whisker', W_TOP, k0, k1)
+NO = dict(tin_on=False)
+SAFE = dict(tin_on=False, plank_th=0.0, rings=0.6)
 
+# ---- cold open
+F('cold1', lines=['co1'], pre=0.5, post=0.2, music='calm', cam=move((540, 1380, 1.08), (505, 1490, 1.15)), actors=[bruno_tin(wob(0.06)), tiger_lid(look=(0.9, 0.2), brows=-0.5)])
+F('cold2', lines=['co2'], pre=0.1, post=0.2, flash=(0.3,), cam=BT(), fl=dict(rock=wob(0.1, 3)), actors=[bruno_tin(wob(0.1, 3), look=(-0.7, 0), brows=-1, smile=-1.5)])
+F('cold3', lines=['co3'], pre=0.1, post=0.2, cam=TL(), fl=NO, actors=[tiger_lid(look=ease_look((0.9, 0.1), (0.2, 0.5), 1.4, 2.2), brows=ease(-0.7, 0.6, 1.4, 2.4), smile=-1)])
+F('cliffhanger', lines=['co4'], pre=0.3, post=0.9, cam=move(ACTION, (505, 1510, 1.2)), actors=[bruno_tin(wob(0.08)), tiger_lid(look=ease_look((0.9, 0.2), EYES, 3.4, 4.2), brows=-0.7)])
+intro_slot(EP)
+F('title', dur=4.2, cam=move((540, 800, 1.0), (540, 960, 1.0)), music='intro', flash=(1.3,), fl=dict(level=ease(0.25, 0.6)), actors=extras() + [whisker_top(), tiger_lid()])
 
+# ---- the flood
+F('monsoon', lines=['n1'], pre=0.3, post=0.3, music='tension', cam=move((540, 1100, 1.05), (560, 1480, 1.4)), fl=dict(level=ease(0.5, 1.0, 0, 6), tin_on=False), actors=extras() + [whisker_top(), tiger_lid()])
+F('climbed', lines=['n2'], pre=0.2, post=0.3, fl=NO, cam=cuts((0, (540, 1080, 1.15), (540, 1090, 1.2)), (3.6, (310, 1560, 1.9), (305, 1560, 2.1)), by_hand=True),
+  actors=extras() + [during(whisker_top(look=(-0.3, 0.8), eye=0.8), 0, 3.6), tiger_lid(look=(0.2, -0.3), brows=-0.7, smile=-0.6)])
+F('all_right', lines=['w1', 't1'], pre=0.2, gap=0.3, post=0.3, fl=NO, cam=move(WB, (340, 1310, 1.66)),
+  actors=[whisker_top(look=(-0.3, 0.9), eye=1, brows=-0.7), tiger_lid(look=(0.4, -0.8), brows=-0.6, smile=0.3, head_dx=shaky(2))])
+F('bruno', lines=['n3'], pre=0.3, post=0.4, flash=(3.0,), cam=move((690, 1530, 1.4), (TIN[0] - 20, TIN[1] - 170, 1.9)), fl=dict(rock=wob(0.09, 3)), actors=[bruno_tin(wob(0.09, 3), brows=-1, smile=-1.2)])
+F('laugh', lines=['k1'], pre=0.1, post=0.3, cam=move((SILL[0] + 10, SILL[1] - 40, 3.3), (SILL[0] + 10, SILL[1] - 45, 3.7)),
+  actors=[Actor('kaalu', 'sit', at=SILL, scale=0.36, look=(0.8, 0.7), smile=1.2, brows=0.6, tilt=giggle(0.1, 9))])
+F('good', lines=['t2'], pre=0.2, post=0.3, cam=TL(1.6, 2.0), fl=NO, actors=[tiger_lid(look=(0.8, 0.1), fur_spiky=0.5, **{**CROSS})])
+F('hurt_you', lines=['w2'], pre=0.2, post=0.3, music='sad', cam=WT(), fl=NO, actors=[whisker_top(look=(-0.4, 0.8), eye=0.8, brows=-0.7, smile=0.2)])
+F('horrible', lines=['t3', 'w3'], pre=0.2, gap=0.3, post=0.2, cam=move(WB, (340, 1310, 1.68)), fl=NO,
+  actors=[whisker_top(look=(-0.3, 0.9), eye=0.8, brows=-0.6), tiger_lid(look=ease_look((0.8, 0.2), (0.4, -0.9), 1.0, 1.8), fur_spiky=0.4, **SAD)])
+F('nobody_coming', lines=['t4'], pre=0.3, post=0.5, cam=TL(1.8, 2.3), fl=NO, props_front=[tear('tiger', T_LID, TS, a=ease(0, 1, 4.5, 5.5))],
+  actors=[tiger_lid(look=ease_look((0.3, -0.6), (0, 0.7), 1.5, 2.8), fur_spiky=0.2, eye=0.85, **{**SAD})])
+F('run_so_fast', lines=['w4'], pre=0.2, post=0.6, cam=WT(1.9, 2.3), fl=NO, actors=[whisker_top(look=(-0.4, 0.8), eye=0.8, brows=-0.7, smile=0.5, tilt=-0.08)])
+
+# ---- the plank
+F('tips', lines=['n4'], pre=0.3, post=0.4, music='tension', flash=(0.4,), cam=move((TIN[0] - 60, TIN[1] - 150, 1.6), (TIN[0] - 20, TIN[1] - 175, 2.2)), fl=dict(rock=lambda tl, d: 0.15 * math.sin(tl * 3.1) * (1 - 0.6 * smooth((tl - 2) / 2))),
+  actors=[bruno_tin(lambda tl, d: 0.15 * math.sin(tl * 3.1) * (1 - 0.6 * smooth((tl - 2) / 2)), look=ease_look((0.2, 0.6), (-0.8, 0), 2, 2.8), brows=-1.0, smile=-1.6)])
+F('a_plank', lines=['t5', 'w5'], pre=0.2, gap=0.2, post=0.2, fl=dict(plank_th=-1.25), cam=cuts((0, (330, 1600, 1.8), (330, 1605, 1.9)), (2.9, (400, 1000, 2.0), (400, 995, 2.2)), by_hand=True),
+  actors=[during(whisker_top(look=(-0.3, 0.9), eye=1, brows=0.4), 2.9), during(tiger_lid(look=ease_look((0.8, 0.1), (0.8, 0.8), 0.8, 1.4), brows=0.5, fur_spiky=0.2, smile=0), 0, 2.9)])
+F('push', lines=['n5', 't6'], pre=0.2, gap=0.2, post=0.4, music='reveal', cam=move((500, 1540, 1.25), ACTION, 1.0, 3.5), fl=dict(plank_th=ease(-1.25, 0.0, 1.6, 4.0), rock=wob(0.07, 3.0)),
+  actors=[tiger_lid(look=ease_look((0.9, 0.6), (0.9, 0.1), 4, 5), fur_spiky=0.3, brows=0.7, paw_raise=lambda tl, d: 0.9 * smooth((tl - 0.6) / 0.6) * (1 - smooth((tl - 2.6) / 0.5)),
+                    head_dx=lambda tl, d: 10 * smooth((tl - 1.2) / 0.8)), bruno_tin(wob(0.07, 3.0), look=(-0.8, 0.1), brows=-0.9)])
 def cross_path(tl, d):
     x0, y0 = TIN
     py = PLANK_A[1] - 6
@@ -514,56 +516,47 @@ def cross_path(tl, d):
         return (lerp(480, B_LID[0], k), lerp(py, B_LID[1], k) - math.sin(k * math.pi) * 95)
     return B_LID
 
-
-F('cross', lines=['n7'], pre=0.5, post=1.0, sfx=[(1.3, 'tap'), (7.3, 'thud'), (8.0, 'splash')],
-  cam=FnCam(lambda tl, d: tuple(lerp(a, b, smooth((tl - 5.5) / 2.5)) for a, b in zip(ACTION, (400, 1620, 1.6)))),
-  fl=dict(plank_th=0.0, rock=lambda tl, d: 0.07 * math.sin(tl * 2.6) if tl < 1.4 else 0.0,
-          roll=ease(0, 1.45, 1.5, 4.0), tin_dx=ease(0, 150, 1.5, 7.5)),
-  actors=[tiger_lid(look=(0.9, 0.4), fur_spiky=0.2, mood='calm', smile=ease(0, 0.5, 7.3, 8.5)),
+F('cross', lines=['n6'], pre=0.5, post=1.0, sfx=[(8.2, 'plop')], cam=FnCam(lambda tl, d: tuple(lerp(a, b, smooth((tl - 5.5) / 2.5)) for a, b in zip(ACTION, (440, 1540, 1.35)))),
+  fl=dict(plank_th=0.0, rock=lambda tl, d: 0.07 * math.sin(tl * 2.6) if tl < 1.4 else 0.0, roll=ease(0, 1.45, 1.5, 4.0), tin_dx=ease(0, 150, 1.5, 7.5)),
+  actors=[tiger_lid(look=(0.9, 0.3), fur_spiky=0.2, mood='calm', brows=-0.3, smile=ease(0, 0.8, 7.3, 8.5)),
           X('bruno', 'walk', at=TIN, scale=BS, path=cross_path, face=-1, tail_up=0.2, mood='alert', fur_spiky=0.8,
             posef=lambda tl, d: 'sit' if (tl < 0.25 or tl >= 7.3) else 'walk',
-            rock=lambda tl, d: (math.sin(tl * 41) * 1.6, 0, 0.05 * math.sin(tl * 3.4) if 1.4 < tl < 6.4 else 0),
-            look=(-0.3, 0.6), eye=0.8, brows=0.5, head_dy=8)])
-F('why', lines=['b1', 't5'], pre=0.8, gap=1.0, post=0.8, music='calm', rain_amt=0.55, cam=move(DUO, (DUO[0], DUO[1], 2.5)),
-  fl=dict(tin_on=False, plank_th=0.0, rings=0.6),
-  actors=[tiger_lid(look=LK(0.2, 0.8, 5.5, 6.2, 0.2), fur_spiky=0, mood='calm', eye=0.85, tilt=ease(0, 0.12, 4.6, 5.4)),
-          X('bruno', 'sit', at=B_LID, scale=BS, rock=SHIVER, look=LK(0.2, -0.8, 0.6, 1.4, 0.2), eye=0.75, brows=0.6,
-            fur_spiky=0.7, head_dy=6)])
-F('press', lines=['n8'], pre=0.6, post=1.4, rain_amt=ease(0.5, 0.25), cam=move((DUO[0], DUO[1], 2.5), (DUO[0] + 20, DUO[1] - 30, 1.9)),
-  fl=dict(tin_on=False, plank_th=0.0, rings=0.4, clouds=ease(1, 0.7)),
-  actors=[tiger_lid(look=(0.5, 0.3), fur_spiky=0, mood='calm', eye=ease(0.85, 0.5, 5, 7), smile=ease(0, 0.7, 5, 6.5)),
-          X('bruno', 'sit', path=lambda tl, d: (lerp(B_LID[0], B_LID[0] - 38, smooth((tl - 4.4) / 1.6)), B_LID[1]),
-            scale=BS, look=LK(-0.2, -0.7, 4.4, 5.5, 0.2), eye=ease(0.75, 0.5, 5.5, 7.5), brows=0.4,
-            fur_spiky=ease(0.7, 0.3), head_dy=6, smile=ease(0, 0.4, 6, 7.5),
-            rock=lambda tl, d: (math.sin(tl * 41) * 1.4 * (1 - smooth((tl - 5) / 2)), 0, 0))])
-F('dawn', lines=['n8b'], pre=0.9, post=1.3, fade=True, music='reveal', tod='morning', rain=False, rain_amt=0.0, wet=1.0,
-  rays=ease(0.1, 0.6), cam=move((330, 1560, 1.75), (400, 1420, 1.3)), sfx=[(1.2, 'bell'), (3.5, 'drips')],
-  fl=dict(tin_on=False, plank_th=None, rings=0.0, clouds=0.0, level=ease(1.0, 0.0, 1.0, 6.5)),
-  actors=[whisker_top(look=(-0.3, 0.8), eye=0.4, smile=0.7),
-          Actor('tiger', 'curl', at=(T_LID[0] + 6, T_LID[1] + 2), scale=TS, smile=0.6),
-          Actor('bruno', 'curl', at=(B_LID[0] - 26, B_LID[1]), scale=BS, smile=0.4)])
+            rock=lambda tl, d: (math.sin(tl * 41) * 1.6, 0, 0.05 * math.sin(tl * 3.4) if 1.4 < tl < 6.4 else 0), look=(-0.5, 0.3), eye=0.9, brows=-0.8, head_dy=8)])
 
+# ---- side by side
+b_lid = lambda **k: X('bruno', 'sit', at=B_LID, scale=BS, **{**dict(rock=SHIVER, fur_spiky=0.6, head_dy=6), **k})
+D2 = lambda z0=1.8, z1=2.0: move((DUO[0], DUO[1] - 30, z0), (DUO[0], DUO[1] - 30, z1))
+F('why', lines=['b1', 't7'], pre=0.5, gap=0.5, post=0.4, music='calm', rain_amt=0.55, cam=D2(), fl=SAFE,
+  actors=[tiger_lid(look=TO_R, fur_spiky=0, mood='calm', eye=0.9, brows=ease(0, -0.6, 4, 6), smile=0.2), b_lid(look=ease_look((-0.8, 0), (0.1, 0.7), 1.8, 2.6), eye=0.8, brows=-0.8, smile=-0.8)])
+F('nobody_ever', lines=['b2', 't8'], pre=0.4, gap=0.5, post=0.6, rain_amt=0.5, cam=D2(1.9, 2.1), fl=SAFE,
+  actors=[tiger_lid(look=TO_R, fur_spiky=0, mood='calm', brows=-0.6, smile=ease(-0.4, 0.9, 5, 7), tilt=ease(0, 0.12, 5, 7)), b_lid(look=ease_look((0.1, 0.8), (-0.8, 0), 5.5, 6.5), eye=0.8, brows=-0.8, smile=ease(-0.9, 0.3, 6, 8))])
+F('lean', lines=['n7'], pre=0.4, post=1.0, music='home', rain_amt=ease(0.5, 0.2), cam=D2(2.0, 1.7), fl=dict(tin_on=False, plank_th=0.0, rings=0.4, clouds=ease(1, 0.7)),
+  actors=[tiger_lid(look=(0.5, 0.2), fur_spiky=0, mood='calm', eye=ease(0.9, 0.55, 6, 8), smile=ease(0.2, 1, 5, 6.5)),
+          X('bruno', 'sit', path=lambda tl, d: (lerp(B_LID[0], B_LID[0] - 38, smooth((tl - 3.4) / 2.4)), B_LID[1]), scale=BS, look=LK(-0.2, -0.7, 3.4, 4.5, 0.2), eye=ease(0.8, 0.55, 5.5, 7.5),
+            brows=-0.3, fur_spiky=ease(0.6, 0.2), head_dy=6, smile=ease(0, 0.6, 6, 7.5), rock=lambda tl, d: (math.sin(tl * 41) * 1.4 * (1 - smooth((tl - 5) / 2)), 0, 0))])
+
+# ---- the sunny spot
 NOPUD = dict(puddle_on=False, tod='morning', rain=False)
-SUN = (620, 1720)
-EP.shot('sunny', lines=['n9'], pre=0.5, post=1.2, music='playful', **NOPUD, rays=0.55, sfx=[(0.3, 'footsteps'), (4.4, 'footsteps')],
-        cam=move((600, 1570, 1.4), (590, 1580, 1.6)),
-        actors=[X('kaalu', 'walk', at=(1180, 1790), to=(875, 1750), move=(0.2, 2.6), then=None, swagger=1, tail_up=0.9,
-                  show=(0, 7.6)),
-                X('kaalu', 'walk', at=(875, 1750), to=(1250, 1800), move=(7.6, 10.2), then=None, tail_up=0.1, show=(7.6, 99)),
-                Actor('bruno', 'walk', at=(-140, 1740), to=(455, 1730), move=(4.2, 6.6), then='sit', look=(0.9, 0.1),
-                      eye=0.6, brows=-0.3),
-                Actor('tiger', 'sit', at=SUN, look=LK(0.8, -0.6, 6.5, 7.5, 0.0), smile=ease(0, 1, 6.6, 7.6),
-                      brows=ease(0.6, 0, 5.5, 6.6), eye=0.9)])
-W_CARD = (330, 1790)
-T_BY_W = (640, 1780)
-EP.shot('friend', lines=['t6'], pre=0.5, post=0.7, **NOPUD, rays=0.4, cam=move((490, 1640, 1.8), (490, 1650, 2.0)),
-        actors=[Actor('whisker', 'sit', at=W_CARD, look=(0.6, 0.2), eye=0.5, smile=0.5),
-                Actor('tiger', 'sit', at=T_BY_W, look=(-0.7, 0), smile=1, tilt=0.12)])
-EP.shot('stone', lines=['w3'], pre=0.5, post=1.0, music='finale', **NOPUD, rays=0.45,
-        cam=move(frame_on(W_CARD, 'whisker', zoom=2.4), frame_on(W_CARD, 'whisker', zoom=2.8)),
-        actors=[Actor('whisker', 'sit', at=W_CARD, look=(0.6, 0.1), eye=0.45, smile=0.6),
-                Actor('tiger', 'sit', at=T_BY_W, look=(-0.8, 0))])
-EP.shot('end', lines=['w4'], pre=0.8, post=3.5, puddle_on=False, tod='sunset', rain=False,
-        cam=move((600, 1480, 1.35), (600, 1490, 1.45)),
-        actors=[Actor('bruno', 'sit', at=(520, 1700), look=(0.5, 0), eye=0.7, smile=0.5),
-                Actor('tiger', 'sit', at=(690, 1705), look=(-0.6, -0.2), eye=0.8, smile=0.8)])
+W_CARD, T_BY_W, SUN = (330, 1790), (650, 1782), (620, 1720)
+EP.shot('tiger_asks', lines=['t9'], pre=0.9, post=1.9, **NOPUD, fade=True, card='The next morning', music='morning', rays=0.4, cam=close('tiger', T_BY_W, 1.8, 2.4),
+        actors=[Actor('whisker', 'sit', at=W_CARD, look=TO_R), Actor('tiger', 'sit', at=T_BY_W, look=ease_look((-0.6, 0.2), EYES, 3.6, 4.4), eye=1, brows=-0.5, smile=0.3, tilt=ease(0, 0.14, 4.4, 5.6))])
+EP.shot('two_things', lines=['w6'], pre=0.2, post=0.7, **NOPUD, rays=0.4, cam=move((490, 1630, 1.8), (490, 1625, 2.0)),
+        actors=[Actor('whisker', 'sit', at=W_CARD, look=TO_R, eye=0.8, smile=1, tilt=0.08), Actor('tiger', 'sit', at=T_BY_W, look=TO_L, smile=1.1)])
+EP.shot('sunny', lines=['n8'], pre=0.4, post=0.6, music='playful', **NOPUD, rays=0.55, cam=move((560, 1540, 1.35), (560, 1550, 1.5)), sfx=[(8.4, 'wahwah')],
+        actors=[X('kaalu', 'walk', at=(1180, 1790), to=(830, 1750), move=(0.2, 2.6), then=None, face=-1, swagger=1, tail_up=0.9, show=(0, 8.2)),
+                X('kaalu', 'walk', at=(830, 1750), to=(1250, 1800), move=(8.2, 10.4), then=None, tail_up=0.1, show=(8.2, 99)),
+                Actor('bruno', 'walk', at=(-140, 1740), to=(415, 1730), move=(4.6, 7.0), then='sit', look=(0.9, 0.1), eye=0.7, brows=0.5),
+                Actor('tiger', 'sit', at=SUN, look=LK(0.8, -0.6, 6.5, 7.5, 0.0), smile=ease(-0.6, 1.2, 6.6, 7.6), brows=ease(-0.6, 0, 5.5, 6.6), eye=0.9)])
+BB, TT = (380, 1740), (680, 1735)
+EP.shot('a_fish', lines=['b3', 't10'], pre=0.4, gap=0.5, post=4.2, **NOPUD, rays=0.55, music='home', cam=move((530, 1590, 1.7), (530, 1560, 1.45), 4, 9),
+        props_front=[('fresh_fish', 535, 1800, 0.8)],
+        actors=[Actor('bruno', 'sit', at=BB, look=ease_look((0.1, 0.8), (0.8, 0), 3.6, 4.6), eye=0.85, brows=-0.4, smile=ease(0, 0.9, 5, 7)),
+                Actor('tiger', 'sit', at=TT, look=ease_look((-0.3, 0.9), (-0.8, 0), 6, 6.8), eye=1, brows=-0.3, smile=1.2, tilt=ease(0, -0.12, 6, 7.4))])
+story_end(EP, 't10')
+EP.shot('end', lines=['w7'], pre=0.8, post=3.5, puddle_on=False, tod='sunset', rain=False, music='wise', cam=move((540, 1430, 1.25), (540, 1420, 1.35)),
+        actors=[Actor('whisker', 'sit', at=(330, 1780), look=EYES, eye=0.8, smile=0.9), Actor('bruno', 'curl', at=(800, 1730), eye=0.0, smile=0.6), Actor('tiger', 'curl', at=(610, 1800), eye=0.0, smile=0.9)])
+
+# the 2:59 download copy: no Kaalu at the window and no talk after; the rescue stays whole
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('all_right', 'laugh', 'tiger_asks', 'two_things'),
+               hold={'a_fish': 2.0, 'end': 1.8})

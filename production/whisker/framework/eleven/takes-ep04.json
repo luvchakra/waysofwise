@@ -1,0 +1,232 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[warmly] Has a friend ever said something that made your tummy drop, right down to your toes? [softly] Listen to what Tiger heard.",
+    "file": "eleven/mp3/narrator_252162331240b894.mp3"
+   },
+   {
+    "id": "co4",
+    "text": "[whispers] Poor Tiger ran away so fast, he never heard the rest. And the rest was the important part.",
+    "file": "eleven/mp3/narrator_af498ac2a292b311.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[softly] Tiger came home with his ears flat, and his tail dragging in the dust.",
+    "file": "eleven/mp3/narrator_2657856d4d5304a7.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[softly] So Whisker just sat. A red kite danced over the rooftops. And after a while, Whisker lifted one paw.",
+    "file": "eleven/mp3/narrator_f7d2eeb98f986080.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[warmly] Tiger looked along the paw. Past the wires. Past the washing. All the way up.",
+    "file": "eleven/mp3/narrator_ffa038da845da7db.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[whispers] So Tiger crept back, on the tips of his toes, and peeped through a gap.",
+    "file": "eleven/mp3/narrator_e9267e36cbcecaa0.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[softly] There lay big Bruno, on his side. His leg was all swollen. He couldn't even stand up.",
+    "file": "eleven/mp3/narrator_1c5cee393ba5f3ae.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[warmly] Tiger walked out. He put down the रोटी he'd been saving, and he pushed it over to Bruno.",
+    "file": "eleven/mp3/narrator_bf1080665016cbf5.mp3"
+   }
+  ],
+  "prompt": "[warmly] Has a friend ever said something that made your tummy drop, right down to your toes? [softly] Listen to what Tiger heard.\n\n[whispers] Poor Tiger ran away so fast, he never heard the rest. And the rest was the important part.\n\n[softly] Tiger came home with his ears flat, and his tail dragging in the dust.\n\n[softly] So Whisker just sat. A red kite danced over the rooftops. And after a while, Whisker lifted one paw.\n\n[warmly] Tiger looked along the paw. Past the wires. Past the washing. All the way up.\n\n[whispers] So Tiger crept back, on the tips of his toes, and peeped through a gap.\n\n[softly] There lay big Bruno, on his side. His leg was all swollen. He couldn't even stand up.\n\n[warmly] Tiger walked out. He put down the रोटी he'd been saving, and he pushed it over to Bruno."
+ },
+ {
+  "role": "megh",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "lines": [
+   {
+    "id": "co2",
+    "text": "[laughs] Tiger is such a fool.",
+    "file": "eleven/mp3/megh_5b91c511d53ec169.mp3"
+   },
+   {
+    "id": "m1",
+    "text": "[gently] Eat, Bruno. You can't hunt like this.",
+    "file": "eleven/mp3/megh_2273575b8352fa90.mp3"
+   },
+   {
+    "id": "m2",
+    "text": "[laughs softly] Tiger is such a fool. [warmly] He gives away his own breakfast every single day. And he thinks I don't know.",
+    "file": "eleven/mp3/megh_2c89722222343287.mp3"
+   },
+   {
+    "id": "m3",
+    "text": "[softly] He's the kindest cat I ever met. That's why I love him.",
+    "file": "eleven/mp3/megh_71b67b90f006487a.mp3"
+   },
+   {
+    "id": "m4",
+    "text": "[softly] Oh, Tiger. I'm sorry. Next time, come and ask me?",
+    "file": "eleven/mp3/megh_324d7a5bf5ef8d45.mp3"
+   }
+  ],
+  "prompt": "[laughs] Tiger is such a fool.\n\n[gently] Eat, Bruno. You can't hunt like this.\n\n[laughs softly] Tiger is such a fool. [warmly] He gives away his own breakfast every single day. And he thinks I don't know.\n\n[softly] He's the kindest cat I ever met. That's why I love him.\n\n[softly] Oh, Tiger. I'm sorry. Next time, come and ask me?"
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "co3",
+    "text": "[shocked] मेघ? [voice breaking] My मेघ?",
+    "file": "eleven/mp3/tiger_9bebaf5e32730602.mp3"
+   },
+   {
+    "id": "t1",
+    "text": "[angry] I'm never talking to मेघ again!",
+    "file": "eleven/mp3/tiger_a67905c7995b132c.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[upset] She called me a fool! To Bruno! And then she gave him the chicken bone. [voice breaking] The one I left for HER.",
+    "file": "eleven/mp3/tiger_1e6bd960bb8bed52.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[sad] I thought she was my friend. [softly] I told her my secret jokes and everything.",
+    "file": "eleven/mp3/tiger_2a1f34ebf5f529ad.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[sniffs] Just sit.",
+    "file": "eleven/mp3/tiger_9777f347132e0a20.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[grumpy] Your paw.",
+    "file": "eleven/mp3/tiger_ea35b9b28e1daab5.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[surprised] Oh! The moon! [softly] I didn't see it. I only saw your paw.",
+    "file": "eleven/mp3/tiger_c790d04852c28644.mp3"
+   },
+   {
+    "id": "t7",
+    "text": "[thoughtful] So you only heard... the paw bit.",
+    "file": "eleven/mp3/tiger_1419126f6f3b9387.mp3"
+   },
+   {
+    "id": "t8",
+    "text": "[nervous] What if I go and look, and she really is being mean?",
+    "file": "eleven/mp3/tiger_61344dfa1b3ecc86.mp3"
+   },
+   {
+    "id": "t9",
+    "text": "[whispers] She loves me. [voice breaking] And I nearly never found out.",
+    "file": "eleven/mp3/tiger_577c2cc0c41f9afc.mp3"
+   },
+   {
+    "id": "t10",
+    "text": "[sheepish] मेघ... I heard you say fool. And I ran away. I was so sad.",
+    "file": "eleven/mp3/tiger_3bc13df4f3a0e2ad.mp3"
+   },
+   {
+    "id": "t11",
+    "text": "[warmly] Next time, I'll ask.",
+    "file": "eleven/mp3/tiger_018607e45144d718.mp3"
+   },
+   {
+    "id": "t12",
+    "text": "[curious] Has that ever happened to you? You heard one little bit, and your tummy went all funny?",
+    "file": "eleven/mp3/tiger_1cf644525d1d6f52.mp3"
+   },
+   {
+    "id": "t13",
+    "text": "[giggles] Can you do the paw again?",
+    "file": "eleven/mp3/tiger_6dcabffdb8a361f7.mp3"
+   }
+  ],
+  "prompt": "[shocked] मेघ? [voice breaking] My मेघ?\n\n[angry] I'm never talking to मेघ again!\n\n[upset] She called me a fool! To Bruno! And then she gave him the chicken bone. [voice breaking] The one I left for HER.\n\n[sad] I thought she was my friend. [softly] I told her my secret jokes and everything.\n\n[sniffs] Just sit.\n\n[grumpy] Your paw.\n\n[surprised] Oh! The moon! [softly] I didn't see it. I only saw your paw.\n\n[thoughtful] So you only heard... the paw bit.\n\n[nervous] What if I go and look, and she really is being mean?\n\n[whispers] She loves me. [voice breaking] And I nearly never found out.\n\n[sheepish] मेघ... I heard you say fool. And I ran away. I was so sad.\n\n[warmly] Next time, I'll ask.\n\n[curious] Has that ever happened to you? You heard one little bit, and your tummy went all funny?\n\n[giggles] Can you do the paw again?"
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[concerned] Oh, Tiger. Come here. What happened?",
+    "file": "eleven/mp3/whisker_98b4a2eb0e8961af.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[softly] Ouch. That would hurt me too.",
+    "file": "eleven/mp3/whisker_23662573c8d91971.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[gently] Do you want me to say something? Or just sit with you?",
+    "file": "eleven/mp3/whisker_39269e19b4426d99.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[playful] What can you see?",
+    "file": "eleven/mp3/whisker_de77b11c6199aa78.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[chuckles] Anything else?",
+    "file": "eleven/mp3/whisker_abe4c6e138d6c73f.mp3"
+   },
+   {
+    "id": "w6",
+    "text": "[warmly] I do that too. Once, my best friend said, go away, Whisker. I was so hurt, I didn't speak to him for a week. [softly] He was only sick. He didn't want me to catch it.",
+    "file": "eleven/mp3/whisker_2211553ad65cd724.mp3"
+   },
+   {
+    "id": "w7",
+    "text": "[chuckles] I only heard the paw bit. [softly] I missed him so much, that week.",
+    "file": "eleven/mp3/whisker_37ed221456b1d1ee.mp3"
+   },
+   {
+    "id": "w8",
+    "text": "[warmly] Then you come straight back here. And I'll sit with you as long as you like.",
+    "file": "eleven/mp3/whisker_92ea4933f120a17d.mp3"
+   },
+   {
+    "id": "w9",
+    "text": "[proudly] I'm so glad you went back.",
+    "file": "eleven/mp3/whisker_157eecdd308a7800.mp3"
+   },
+   {
+    "id": "w10",
+    "text": "[warmly] If something somebody said is hurting you, little one, tell someone you trust. [softly] And maybe go and ask. There might be another half.",
+    "file": "eleven/mp3/whisker_e0918c09a2989790.mp3"
+   }
+  ],
+  "prompt": "[concerned] Oh, Tiger. Come here. What happened?\n\n[softly] Ouch. That would hurt me too.\n\n[gently] Do you want me to say something? Or just sit with you?\n\n[playful] What can you see?\n\n[chuckles] Anything else?\n\n[warmly] I do that too. Once, my best friend said, go away, Whisker. I was so hurt, I didn't speak to him for a week. [softly] He was only sick. He didn't want me to catch it.\n\n[chuckles] I only heard the paw bit. [softly] I missed him so much, that week.\n\n[warmly] Then you come straight back here. And I'll sit with you as long as you like.\n\n[proudly] I'm so glad you went back.\n\n[warmly] If something somebody said is hurting you, little one, tell someone you trust. [softly] And maybe go and ask. There might be another half."
+ },
+ {
+  "role": "bruno",
+  "voice_id": "HL5gV63zyFQqj0CXhajI",
+  "lines": [
+   {
+    "id": "b1",
+    "text": "[weakly] Why does that little stripy one keep leaving you food? You only give it away.",
+    "file": "eleven/mp3/bruno_0052b0ce4fb22f4e.mp3"
+   },
+   {
+    "id": "b2",
+    "text": "[gruffly] For me? [softly] Huh. Thanks, kid.",
+    "file": "eleven/mp3/bruno_e83fb4675d64becb.mp3"
+   }
+  ],
+  "prompt": "[weakly] Why does that little stripy one keep leaving you food? You only give it away.\n\n[gruffly] For me? [softly] Huh. Thanks, kid."
+ }
+]

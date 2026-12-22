@@ -1,0 +1,219 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[warmly] Have you ever thought, everybody is good at something... except me? [softly] Tiger thought so too.",
+    "file": "eleven/mp3/narrator_217bdedccbc56f8e.mp3"
+   },
+   {
+    "id": "co3",
+    "text": "[whispers] But that night, a terrible storm was coming. And somebody very small would need the one thing that only Tiger could do.",
+    "file": "eleven/mp3/narrator_a8d09aad4db8b3b6.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[warmly] In the alley, everybody had a job.",
+    "file": "eleven/mp3/narrator_6ea3821fafae58e1.mp3"
+   },
+   {
+    "id": "n1b",
+    "text": "कालू could catch a rat in the dark.",
+    "file": "eleven/mp3/narrator_6346d16ffd749f81.mp3"
+   },
+   {
+    "id": "n1c",
+    "text": "मेघ knew every kitchen window.",
+    "file": "eleven/mp3/narrator_ff4aae7d985b0b40.mp3"
+   },
+   {
+    "id": "n1d",
+    "text": "Bruno could scare away any dog.",
+    "file": "eleven/mp3/narrator_e3ded38fd9783568.mp3"
+   },
+   {
+    "id": "n1e",
+    "text": "[amused] Even little मिठू could squeeze through any gap.",
+    "file": "eleven/mp3/narrator_9540e1d77c19d05a.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[worried] Just then, a big truck came rumbling into the alley. The men took the shiny drums, and the new crates, and the copper pipe.",
+    "file": "eleven/mp3/narrator_775771203d7d7134.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[softly] Then one of them came to the old blue drum. He gave it a kick. Useless, he said. And he left it there.",
+    "file": "eleven/mp3/narrator_b0b29f3bfd06f666.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[worried] And that night, the rain came. Hard, and cold, and sideways. And there was only one dry place in the whole alley.",
+    "file": "eleven/mp3/narrator_a50d13c92dd7157e.mp3"
+   },
+   {
+    "id": "n5b",
+    "text": "[excited] In went मेघ! In went मिठू! कालू, dripping wet. Bruno, squashing everybody. Tiger. And Whisker, last of all.",
+    "file": "eleven/mp3/narrator_b8251c2c0f4d0a92.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[scared] Then came the thunder. And little मिठू started to shake.",
+    "file": "eleven/mp3/narrator_9931c9bbe79f05ff.mp3"
+   },
+   {
+    "id": "n7",
+    "text": "[softly] So Tiger curled himself around that shivering little kitten. And he purred. Low, and slow, and warm. All night long.",
+    "file": "eleven/mp3/narrator_d5623fd54bf0c5e9.mp3"
+   }
+  ],
+  "prompt": "[warmly] Have you ever thought, everybody is good at something... except me? [softly] Tiger thought so too.\n\n[whispers] But that night, a terrible storm was coming. And somebody very small would need the one thing that only Tiger could do.\n\n[warmly] In the alley, everybody had a job.\n\nकालू could catch a rat in the dark.\n\nमेघ knew every kitchen window.\n\nBruno could scare away any dog.\n\n[amused] Even little मिठू could squeeze through any gap.\n\n[worried] Just then, a big truck came rumbling into the alley. The men took the shiny drums, and the new crates, and the copper pipe.\n\n[softly] Then one of them came to the old blue drum. He gave it a kick. Useless, he said. And he left it there.\n\n[worried] And that night, the rain came. Hard, and cold, and sideways. And there was only one dry place in the whole alley.\n\n[excited] In went मेघ! In went मिठू! कालू, dripping wet. Bruno, squashing everybody. Tiger. And Whisker, last of all.\n\n[scared] Then came the thunder. And little मिठू started to shake.\n\n[softly] So Tiger curled himself around that shivering little kitten. And he purred. Low, and slow, and warm. All night long."
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "co2",
+    "text": "[sad] Kaalu's good at catching. Bruno's good at being big. [voice breaking] And I'm good at nothing.",
+    "file": "eleven/mp3/tiger_4b63110283b2a587.mp3"
+   },
+   {
+    "id": "t1",
+    "text": "[sad] Whisker, what am I good at?",
+    "file": "eleven/mp3/tiger_00637fb6879cc8dd.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[upset] I tried to catch a rat, and it laughed at me. I tried to scare a dog, and he licked me. [voice breaking] I'm no use to anybody.",
+    "file": "eleven/mp3/tiger_32eee9c5a827aa5e.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[surprised] You?",
+    "file": "eleven/mp3/tiger_1889e43ac5c49303.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[shocked] But you're WHISKER! You're... [softly] you're the one I come home to.",
+    "file": "eleven/mp3/tiger_ef5672b1c0defc0f.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[sad] Poor old drum. [softly] I know how you feel.",
+    "file": "eleven/mp3/tiger_47963bdef07ee258.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[in awe] We're all inside the useless drum!",
+    "file": "eleven/mp3/tiger_1e6c89d8b5eba43b.mp3"
+   },
+   {
+    "id": "t7",
+    "text": "[worried] I can't stop the thunder. [softly] I don't know what to do. [gently] Can I just... hold you?",
+    "file": "eleven/mp3/tiger_234609e9421b1086.mp3"
+   },
+   {
+    "id": "t8",
+    "text": "[amazed] I didn't do anything. I only stayed.",
+    "file": "eleven/mp3/tiger_bf650fdcf45d086b.mp3"
+   },
+   {
+    "id": "t9",
+    "text": "[curious] Do you ever feel like you're not good at anything? [softly] I do. It feels really heavy.",
+    "file": "eleven/mp3/tiger_15a40ef0f314fad8.mp3"
+   },
+   {
+    "id": "t10",
+    "text": "[happy] Whisker? I think this is the best drum in the whole world. [giggles] And I think it's got the best cats in it.",
+    "file": "eleven/mp3/tiger_735e01de6467354b.mp3"
+   }
+  ],
+  "prompt": "[sad] Kaalu's good at catching. Bruno's good at being big. [voice breaking] And I'm good at nothing.\n\n[sad] Whisker, what am I good at?\n\n[upset] I tried to catch a rat, and it laughed at me. I tried to scare a dog, and he licked me. [voice breaking] I'm no use to anybody.\n\n[surprised] You?\n\n[shocked] But you're WHISKER! You're... [softly] you're the one I come home to.\n\n[sad] Poor old drum. [softly] I know how you feel.\n\n[in awe] We're all inside the useless drum!\n\n[worried] I can't stop the thunder. [softly] I don't know what to do. [gently] Can I just... hold you?\n\n[amazed] I didn't do anything. I only stayed.\n\n[curious] Do you ever feel like you're not good at anything? [softly] I do. It feels really heavy.\n\n[happy] Whisker? I think this is the best drum in the whole world. [giggles] And I think it's got the best cats in it."
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[warmly] Hm. What makes you ask?",
+    "file": "eleven/mp3/whisker_f97eae99045875ea.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[softly] Oh, that's a sore place. I've got one just like it.",
+    "file": "eleven/mp3/whisker_d896dbf32b920edf.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[softly] I'm old, Tiger. I can't jump like I used to. Some days I sit here on this old drum, and I think, what use am I now?",
+    "file": "eleven/mp3/whisker_6a8026b8eb31b299.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[touched] Am I? [softly] Thank you. I needed to hear that.",
+    "file": "eleven/mp3/whisker_ff2f075817c68702.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[softly] I know. [warmly] I've had a lot of cold nights, Tiger. Somebody who stays is the best thing there is.",
+    "file": "eleven/mp3/whisker_dc65a6f13703243a.mp3"
+   },
+   {
+    "id": "w6",
+    "text": "[gently] I do, too. [warmly] Then we can carry it together.",
+    "file": "eleven/mp3/whisker_c6c7ff4cef7984df.mp3"
+   },
+   {
+    "id": "w7",
+    "text": "[warmly] You don't have to be the fastest, little one. Or the biggest. [softly] I'm just so glad that you're here.",
+    "file": "eleven/mp3/whisker_cca3d6bdb15590ea.mp3"
+   }
+  ],
+  "prompt": "[warmly] Hm. What makes you ask?\n\n[softly] Oh, that's a sore place. I've got one just like it.\n\n[softly] I'm old, Tiger. I can't jump like I used to. Some days I sit here on this old drum, and I think, what use am I now?\n\n[touched] Am I? [softly] Thank you. I needed to hear that.\n\n[softly] I know. [warmly] I've had a lot of cold nights, Tiger. Somebody who stays is the best thing there is.\n\n[gently] I do, too. [warmly] Then we can carry it together.\n\n[warmly] You don't have to be the fastest, little one. Or the biggest. [softly] I'm just so glad that you're here."
+ },
+ {
+  "role": "kitten",
+  "voice_id": "XvLoeRMiL61xTijlXYxl",
+  "lines": [
+   {
+    "id": "mi1",
+    "text": "[crying] I want it to stop! I want my mummy!",
+    "file": "eleven/mp3/kitten_a4b8690452e8894f.mp3"
+   },
+   {
+    "id": "mi2",
+    "text": "[happy] I slept! I slept the whole night! Tiger made the thunder go small!",
+    "file": "eleven/mp3/kitten_c7dea24552a02418.mp3"
+   }
+  ],
+  "prompt": "[crying] I want it to stop! I want my mummy!\n\n[happy] I slept! I slept the whole night! Tiger made the thunder go small!"
+ },
+ {
+  "role": "megh",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "lines": [
+   {
+    "id": "m1",
+    "text": "[warmly] It wasn't just you, मिठू. I heard him purring, and I stopped being frightened too.",
+    "file": "eleven/mp3/megh_8895a76036de15f9.mp3"
+   }
+  ],
+  "prompt": "[warmly] It wasn't just you, मिठू. I heard him purring, and I stopped being frightened too."
+ },
+ {
+  "role": "bruno",
+  "voice_id": "HL5gV63zyFQqj0CXhajI",
+  "lines": [
+   {
+    "id": "b1",
+    "text": "[gruffly] I wasn't frightened. [quietly] But it was nice.",
+    "file": "eleven/mp3/bruno_88d7e4ad511c70b1.mp3"
+   }
+  ],
+  "prompt": "[gruffly] I wasn't frightened. [quietly] But it was nice."
+ }
+]

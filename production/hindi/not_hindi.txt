@@ -1503,3 +1503,11 @@ shyly
 splashy
 tts
 yucky
+cheep
+gasps
+gruffly
+joyfully
+panting
+peeped
+sheepish
+yawns

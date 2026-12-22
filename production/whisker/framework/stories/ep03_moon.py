@@ -1,8 +1,9 @@
-"""Episode 3: The Moon in Every Puddle (jealousy).
+"""Episode 3: The Moon in Every Puddle (jealousy). Remade 2026-12-22 like ep01/ep02 (Kunal: Whisker as a big brother,
+heart to heart, talking to the children, a story and not a message). Whisker hears the 'pinch' first and tells his own
+silly story; Tiger sees Sultan's side for himself and makes a friend. Voices: ElevenLabs (tts='eleven').
 
-Episode-specific sets (yellow house window, drum top, night rooftop, top-down moonlit alley, bucket/lake
-dissolve, window cutaway) and a few extra sounds live in this file; the shared framework is untouched.
-A shot's `set=` may be a function here: set_fn(ctx, ep, shot, tl, tg, **options).
+Episode-specific sets (yellow house window, drum top, night rooftop, top-down moonlit alley, window cutaway) live in
+this file; a shot's `set=` may be a function here: set_fn(ctx, ep, shot, tl, tg, **options).
 """
 import math, random
 import numpy as np
@@ -10,6 +11,7 @@ import cairo
 import whisker.engine as E
 import whisker.score as SC
 from whisker.engine import *
+from whisker.remake import *
 
 # ------------------------------------------------------------------ hooks (episode-local, idempotent)
 if not getattr(E, '_ep03_hook', False):
@@ -67,38 +69,49 @@ S = SPOTS
 EP = Episode(
     id='ep03', title='The Moon in Every Puddle',
     nugget='The whole moon is already in your puddle.',
-    nugget_sub="The same moon shines in a palace lake and an alley puddle. Stop measuring your puddle against someone else's lake.",
-    source='Tao Te Ching, chapter 44, and the Zen moon in a dewdrop', tod='dusk', rain=False, seed=3)
+    nugget_sub='And the cat in the big window might be looking at yours.',
+    source='Tao Te Ching, chapter 44, and the Zen moon in a dewdrop', tod='dusk', rain=False, seed=3, rules=True, tts='eleven')
 
 EP.lines([
-    ('n1', 'narrator', 'At the end of the alley stood a yellow house, with a big glass window. And in that window, lived Sultan.'),
-    ('n2', 'narrator', 'Cream in a china saucer. A red velvet cushion. And a tiny silver bell.'),
-    ('n3', 'narrator', 'Tiger had started watching him. Every day.'),
-    ('t1', 'tiger', "It isn't fair. Cream. Velvet. A bell! I'm faster than him. And I get stale roti."),
-    ('w1', 'whisker', 'Does your roti taste worse, since you started watching that window?'),
-    ('n4', 'narrator', 'It did, actually. Lately, everything did.'),
-    ('w2', 'whisker', 'Come with me tonight.'),
-    ('n5', 'narrator', 'When the moon was high, Whisker led Tiger up, across the tin roofs.'),
-    ('n6', 'narrator', 'Below them, every puddle from the evening rain, held a small silver moon.'),
-    ('w3', 'whisker', 'Look. How many moons?'),
-    ('c1', 'tiger', 'One in the big puddle.'),
-    ('c2', 'tiger', 'One in the bucket.'),
-    ('c3', 'tiger', 'One in the dent of the drum.'),
-    ('c4', 'tiger', "One in Megh's water bowl."),
-    ('c5', 'tiger', 'Dozens!'),
-    ('w4', 'whisker', 'Is the moon in the bucket, smaller than the moon in the lake across the city?'),
-    ('t3', 'tiger', "No. It's the same moon."),
-    ('w5', 'whisker', 'Mm. Now, look there.'),
-    ('n7', 'narrator', 'The velvet cushion was empty. Sultan sat pressed against the glass, staring up, at the open sky.'),
-    ('t4', 'tiger', "He's... watching us."),
-    ('w6', 'whisker', 'Every night.'),
-    ('w6b', 'whisker', "He has never walked on a roof. Never felt the rain. He has a bell, and a door that doesn't open."),
-    ('n8', 'narrator', 'Tiger was quiet, for a long time.'),
-    ('t5', 'tiger', 'I was so busy looking at his window, I forgot to look at my sky.'),
-    ('w7', 'whisker', "Jealousy is a thief, little one. It doesn't take what the other cat has. It takes what you have."),
-    ('n9', 'narrator', 'The next morning, Tiger ate the stale roti in the sun. And it tasted fine.'),
-    ('n10', 'narrator', 'Then Tiger trotted down to the yellow house, and touched noses with Sultan through the glass. The way you greet a friend.'),
-    ('w8', 'whisker', 'The same moon shines in a palace lake, and an alley puddle.'),
+    ('co1', 'narrator', "[warmly] Have you ever looked at somebody else's things, and suddenly your own didn't feel nice any more? [softly] One evening, that happened to Tiger."),
+    ('co2', 'tiger', '[annoyed] Cream! A velvet cushion! And a silver BELL! [sad] And what have I got? Old roti.'),
+    ('co3', 'tiger', '[whispers] I wish I was him.'),
+    ('co4', 'narrator', '[whispers] But the white cat in the window had a secret. And Tiger was going to find it out, that very night.'),
+    ('n1', 'narrator', '[warmly] At the end of the alley stood a yellow house, with a big glass window. And in that window sat Sultan. Every day he had cream in a china saucer. And every day, Tiger watched him.'),
+    ('t1', 'tiger', "[grumpy] Look at him, Whisker. He doesn't even have to run for it."),
+    ('w1', 'whisker', "[gently] You've been looking at that window a lot, little one."),
+    ('t2', 'tiger', "[upset] I'm faster than him. I'm nicer than him! [sad] So why does he get everything?"),
+    ('w2', 'whisker', '[softly] That sounds like it really hurts.'),
+    ('t3', 'tiger', '[softly] It does. Right here. Like a little pinch. [sad] Even my roti tastes sad now.'),
+    ('w3', 'whisker', '[warmly] I know that pinch. When I was young, there was a cat with a long, fluffy tail. [chuckles] I looked at that tail so much, I walked into a wall.'),
+    ('t4', 'tiger', '[giggles] You did not!'),
+    ('w4', 'whisker', '[amused] I did. Twice. [warmly] Come on. I want to show you my favourite place.'),
+    ('n2', 'narrator', '[softly] That night, when the moon was high, they climbed up and up, across the tin roofs.'),
+    ('n3', 'narrator', '[in awe] It had rained that evening. And down below, in every single puddle, there was a moon.'),
+    ('t5', 'tiger', '[in awe] Whisker... how many moons are there?'),
+    ('w5', 'whisker', '[playful] You tell me. Shall we all count?'),
+    ('c1', 'tiger', '[curious] One in the big puddle.'),
+    ('c2', 'tiger', '[happy] One in the bucket!'),
+    ('c3', 'tiger', '[excited] One on top of the drum!'),
+    ('c4', 'tiger', "[excited] One in Megh's water bowl!"),
+    ('c5', 'tiger', "[laughs] They're everywhere!"),
+    ('t6', 'tiger', "[thoughtful] And the one in the puddle is just as round as the big one up there. [in awe] It's the same moon."),
+    ('n4', 'narrator', '[softly] Then Tiger looked down at the yellow house. The velvet cushion was empty. Sultan was pressed against the glass, looking up.'),
+    ('t7', 'tiger', "[surprised] He's... looking at us."),
+    ('w6', 'whisker', "[softly] He's there every night. I wave my tail, and he taps the glass."),
+    ('t8', 'tiger', "[softly] Can't he come out?"),
+    ('w7', 'whisker', "[gently] That door stays shut. I don't think he's ever felt the rain."),
+    ('t9', 'tiger', "[sad] Oh. [softly] He's got a bell, and nobody to play with. [voice breaking] And I was being so cross with him."),
+    ('w8', 'whisker', "[warmly] You didn't know. The pinch comes to me too, sometimes. Even now. [softly] It gets smaller when I tell you about it."),
+    ('t10', 'tiger', '[curious] Do you get that pinch, sometimes? [softly] When somebody has something that you want?'),
+    ('t11', 'tiger', "[thoughtful] I've got a whole sky. And puddles. [warmly] And you."),
+    ('w9', 'whisker', "[touched] And I've got you."),
+    ('n5', 'narrator', '[warmly] The next morning, Tiger ate his old roti in the sun. And do you know, it tasted lovely.'),
+    ('n6', 'narrator', '[softly] Then he trotted all the way down to the yellow house, and put his nose against the glass.'),
+    ('t12', 'tiger', "[warmly] Hello, Sultan. I'm Tiger. [excited] Tonight, I'll wave to you from the roof!"),
+    ('n7', 'narrator', '[whispers] And on the other side of the glass, a little silver bell went ting, ting, ting.'),
+    ('t13', 'tiger', '[happy] Whisker! He said hello back!'),
+    ('w10', 'whisker', "[warmly] When you see the moon tonight, little one, wave to it. [softly] Somebody else is looking at it too."),
 ])
 
 BIG = (-600, -800, 2400, 3600)
@@ -847,119 +860,6 @@ def count_cam(tl, d):
         cur = tuple(lerp(cur[i], stops[k][i], f) for i in range(3))
     return cur
 
-
-# ================================================================== SET: bucket moon dissolving into the lake moon
-MM = (540, 1210, 128)
-
-
-def set_moonmatch(ctx, ep, s, tl, tg, mixv=0.0):
-    mx, my, mr = MM
-    if mixv > 0.001:
-        # the lake across the city
-        ctx.rectangle(*BIG)
-        ctx.set_source(lin_grad(0, 0, 0, 900, [(0, '#060a20'), (0.6, '#16215a'), (1, '#3a4a92')]))
-        ctx.fill()
-        rnd = random.Random(40)
-        for _ in range(90):
-            setc(ctx, (1, 1, 0.92, rnd.uniform(0.3, 0.9) * (0.6 + 0.4 * math.sin(tg * 2 + rnd.random() * 9))))
-            ellipse(ctx, rnd.uniform(0, 1080), rnd.uniform(0, 760), 2, 2)
-            ctx.fill()
-        # palace on the far shore
-        setc(ctx, '#0e1438')
-        ctx.rectangle(120, 780, 840, 130)
-        ctx.fill()
-        for cx_, r in ((250, 62), (540, 96), (830, 62)):
-            ctx.arc(cx_, 790, r, math.pi, 0)
-            ctx.fill()
-            ctx.rectangle(cx_ - 3, 790 - r - 46, 6, 50)
-            ctx.fill()
-        for tx in (120, 400, 680, 960):
-            ctx.rectangle(tx - 22, 690, 44, 220)
-            ctx.fill()
-            ctx.arc(tx, 690, 26, math.pi, 0)
-            ctx.fill()
-        for k in range(13):
-            ax = 160 + k * 63
-            setc(ctx, '#ffcf70', 0.92)
-            ctx.arc(ax, 852, 15, math.pi, 0)
-            ctx.rectangle(ax - 15, 852, 30, 40)
-            ctx.fill()
-        ctx.set_source(rad_grad(540, 860, 20, 520, [(0, (1, 0.8, 0.45, 0.28)), (1, (1, 0.7, 0.4, 0))]))
-        ctx.paint()
-        # water
-        ctx.rectangle(-600, 910, 2400, 1700)
-        ctx.set_source(lin_grad(0, 910, 0, 1920, [(0, '#33439a'), (0.4, '#1c2a6e'), (1, '#0a1034')]))
-        ctx.fill()
-        for k in range(13):          # palace lights dripping into the water
-            ax = 160 + k * 63
-            for j in range(5):
-                setc(ctx, (1, 0.82, 0.45, 0.30 - j * 0.05))
-                ellipse(ctx, ax + math.sin(tg * 1.3 + k + j) * 5, 925 + j * 17, 12 - j, 3)
-                ctx.fill()
-        rnd = random.Random(41)
-        for _ in range(60):          # ripples
-            x, y = rnd.uniform(-50, 1130), rnd.uniform(950, 1900)
-            setc(ctx, (0.6, 0.72, 1, 0.14))
-            ellipse(ctx, x + math.sin(tg * 0.8 + y) * 10, y, rnd.uniform(30, 110), 2.2)
-            ctx.fill()
-        for k in range(16):          # moon path
-            yy = my + mr + 30 + k * 34
-            setc(ctx, (1, 1, 0.92, 0.5 * (1 - k / 16)))
-            ellipse(ctx, mx + math.sin(tg * 1.4 + k * 1.7) * (14 + k * 2), yy, (mr * 0.9) * (1 - k / 22), 4.5)
-            ctx.fill()
-    if mixv < 0.999:
-        ctx.push_group()
-        ctx.rectangle(*BIG)
-        setc(ctx, '#11163a')
-        ctx.fill()
-        rnd = random.Random(52)
-        for _ in range(300):
-            x, y = rnd.uniform(-60, 1140), rnd.uniform(-100, 2000)
-            rx, ry = rnd.uniform(48, 92), rnd.uniform(36, 64)
-            setc(ctx, mix('#1a2150', '#2b3670', rnd.random()))
-            ellipse(ctx, x, y, rx, ry)
-            ctx.fill()
-            setc(ctx, (0.55, 0.65, 1, 0.16))
-            ctx.set_line_width(3)
-            ctx.arc(x, y, min(rx, ry) * 0.9, math.pi * 1.1, math.pi * 1.7)
-            ctx.stroke()
-        R = 400
-        ellipse(ctx, mx + 40, my + 50, R * 1.05, R * 1.05)
-        setc(ctx, (0, 0, 0.05, 0.45))
-        ctx.fill()
-        ellipse(ctx, mx, my, R, R)
-        ctx.set_source(lin_grad(mx - R, my - R, mx + R, my + R, [(0, '#c4cdec'), (0.5, '#6a76aa'), (1, '#39427a')]))
-        ctx.fill_preserve()
-        setc(ctx, (0.05, 0.06, 0.18))
-        ctx.set_line_width(8)
-        ctx.stroke()
-        ellipse(ctx, mx, my, R * 0.86, R * 0.86)
-        ctx.set_source(rad_grad(mx - 80, my - 80, 30, R, [(0, '#3d54a6'), (0.7, '#22347a'), (1, '#16215a')]))
-        ctx.fill_preserve()
-        setc(ctx, (0.05, 0.06, 0.18))
-        ctx.set_line_width(6)
-        ctx.stroke()
-        rnd = random.Random(6)
-        for _ in range(14):   # dents and rust on the rim
-            a = rnd.uniform(0, 6.28)
-            setc(ctx, '#7a4a2c', 0.45)
-            ellipse(ctx, mx + math.cos(a) * R * 0.93, my + math.sin(a) * R * 0.93, rnd.uniform(8, 20), rnd.uniform(6, 14))
-            ctx.fill()
-        ctx.arc(mx, my, R * 1.04, 0.2, math.pi - 0.2)
-        setc(ctx, (0.8, 0.85, 1, 0.95))
-        ctx.set_line_width(12)
-        ctx.stroke()
-        ctx.pop_group_to_source()
-        ctx.paint_with_alpha(1 - mixv)
-    moon_disc(ctx, mx, my, mr, tg, glow=1.0, water=True, seed=2)
-
-
-def mm_mix(tl, d):
-    (_, a), (_, b) = SHOT_SAME.line_at
-    L = EP.L['w4']['dur']
-    return smooth((tl - a - L * 0.42) / 1.6) * (1 - smooth((tl - b - 0.9) / 1.5))
-
-
 # ================================================================== SET: window cutaway (nose to nose through the glass)
 GX, SILL = 540, 1500
 
@@ -1069,157 +969,113 @@ def set_cutaway(ctx, ep, s, tl, tg, tx=380, tphase=0.0, lean=0.0, sx=742, spark=
             ctx.stroke()
     light_rays(ctx, tg, 0.16)
 
-
 # ================================================================== shots
 RW, RT = (380, LEDGE_Y), (640, LEDGE_Y)                 # where Whisker and Tiger sit on the ledge
 R_W = lambda **k: Actor('whisker', 'sit', at=RW, scale=1.0, **k)
 R_T = lambda **k: Actor('tiger', 'sit', at=RT, scale=1.0, **k)
-D_W = lambda **k: Actor('whisker', 'curl', at=ON_DRUM_W, scale=0.82, **k)
-D_T = lambda **k: Actor('tiger', 'sit', at=ON_DRUM_T, scale=0.86, **k)
+DW, DT = (225, DTOP + 4), (440, DTOP + 10)
+D_W = lambda **k: Actor('whisker', 'sit', at=DW, scale=0.74, **k)
+D_T = lambda **k: Actor('tiger', 'sit', at=DT, scale=0.82, **k)
 SUL_CUSH = lambda **k: Actor('sultan', 'sit', at=(CUSHION[0], CUSHION[1] - 42), scale=1.28, **k)
-DOWN = (0.15, 0.9)
-gust = lambda tl, d: 0.5 + 0.5 * math.sin(tl * 2.3)
-DRUM2 = two_shot(ON_DRUM_W, ON_DRUM_T, 2.0, lift=110)
-
-EP.shot('title', dur=5.0, set=set_puddles, tint=NIGHT_TINT, music='intro', sfx=[(0.0, 'crickets:5.4')],
-        cam=move((540, 1040, 1.25), (540, 980, 1.05)))
-
-EP.shot('house', lines=['n1'], pre=0.7, post=0.9, set=set_house, tint=(1.02, 1.0, 0.96), fade=True, music='calm',
-        sfx=[(5.6, 'bell')], cam=move((540, 1010, 0.9), (540, 1000, 1.22), 1.0, 7.5),
-        inside=[SUL_CUSH(eye=ease(0.25, 0.9, 4.6, 5.4), smile=0.7, look=(0, 0))])
-EP.shot('cream', lines=['n2'], pre=0.4, gap=0.5, post=0.8, set=set_house, tint=(1.02, 1.0, 0.96), sfx=[(8.3, 'bell')],
-        cam=FnCam(lambda tl, d: tuple(lerp(a, b, smooth((tl - 3.4) / 2.2)) for a, b in
-                                      zip((720, 1190, 2.5), (500, 1040, 1.75)))),
-        inside=[SUL_CUSH(eye=0.3, smile=1.0, tilt=lambda tl, d: 0.06 * math.sin(tl * 1.2))])
-EP.shot('watching', lines=['n3'], pre=0.5, gap=0.5, post=1.0, set=set_house, tint=(1.0, 1.0, 0.98), music='sad',
-        cam=move((540, 1040, 1.5), (500, 1400, 1.0), 0.2, 3.6),
-        inside=[SUL_CUSH(eye=0.2, smile=1.0)],
-        actors=[Actor('tiger', 'sit', at=(260, 1890), scale=1.35, look=(0.5, -0.9), brows=0.9, mood='alert',
-                      tail=1.5, head_dy=-6)])
-
-EP.shot('unfair', lines=['t1'], pre=0.5, post=0.6, set=set_drum, cam=move((DRUM2[0], DRUM2[1], 1.7), DRUM2),
-        props=[('roti', 560, DTOP + 22, 0.8)],
-        actors=[D_W(), D_T(look=(0.9, -0.3), brows=1.1, mood='alert', fur_spiky=0.6,
-                        tilt=lambda tl, d: 0.08 * math.sin(tl * 2.2))])
-EP.shot('roti', lines=['w1'], pre=0.6, post=0.9, set=set_drum, music='wise',
-        cam=move(frame_on(ON_DRUM_W, 'whisker', 'curl', 2.9), frame_on(ON_DRUM_W, 'whisker', 'curl', 3.2)),
-        props=[('roti', 560, DTOP + 22, 0.8)],
-        actors=[D_W(eye=0.0, eye_open_r=ease(0, 0.5, 3.2, 3.9), smile=0.3),
-                D_T(look=(-0.8, 0.2), brows=0.4)])
-EP.shot('thin', lines=['n4'], pre=0.6, gap=0.5, post=0.9, set=set_drum, grey=ease(0, 1, 0.5, 3.5),
-        cam=move((ON_DRUM_T[0] + 40, ON_DRUM_T[1] - 120, 2.5), (ON_DRUM_T[0] + 50, ON_DRUM_T[1] - 100, 2.9)),
-        props=[('roti', 560, DTOP + 22, 0.8)],
-        actors=[D_W(), D_T(look=(0.5, 0.9), brows=0.0, eye=0.7, head_dy=8, tilt=-0.12)])
-EP.shot('come', lines=['w2'], pre=0.5, post=1.2, set=set_drum, cam=move(DRUM2, (DRUM2[0], DRUM2[1], 2.25)),
-        props=[('roti', 560, DTOP + 22, 0.8)],
-        actors=[D_W(eye=0.6, eye_open_r=0.6, head_lift=0.5, smile=0.5, look=(0.8, 0)),
-                D_T(look=(-0.8, 0.1), tilt=0.15, eye=1.0)])
-
-EP.shot('climb', lines=['n5'], pre=1.2, post=1.0, set=set_roof, tint=NIGHT_TINT, fade=True, card='That night',
-        music='calm', sfx=[(0.0, 'crickets:60'), (1.4, 'footsteps'), (3.4, 'footsteps')],
-        cam=move((540, 1160, 1.0), (540, 1200, 1.12)),
-        actors=[Actor('whisker', 'walk', at=(1250, LEDGE_Y), to=RW, move=(0.6, 5.0), then='sit', scale=1.0, look=DOWN, eye=0.6),
-                Actor('tiger', 'walk', at=(1510, LEDGE_Y), to=RT, move=(0.6, 5.0), then='sit', scale=1.0, look=(0.1, 0.9))])
-EP.shot('glitter', lines=['n6'], pre=0.9, gap=0.5, post=1.2, set=set_puddles, tint=NIGHT_TINT, music='reveal',
-        sfx=[(0.6, 'chime2'), (1.5, 'chime4'), (2.6, 'chime3')],
-        cam=move((540, 1500, 1.9), (540, 1000, 1.0), 0.2, 7.5), hl=lambda tl, d: (0, 0, 0, 0, 0.35 * smooth(tl / 3)))
-EP.shot('howmany', lines=['w3'], pre=0.6, gap=0.7, post=0.9, set=set_roof, tint=NIGHT_TINT, music='wise',
-        cam=move((510, 1290, 1.75), (510, 1300, 1.95)),
-        actors=[R_W(look=(0.5, 0.8), eye=0.55, smile=0.4), R_T(look=(-0.1, 0.9), eye=1.0, mood='alert')])
-SHOT_COUNT = EP.shot('count', lines=['c1', 'c2', 'c3', 'c4', 'c5'], pre=0.8, gap=0.25, post=2.6, set=set_puddles,
-                     tint=NIGHT_TINT, music='playful', cam=FnCam(count_cam), hl=count_hl)
-SHOT_SAME = EP.shot('same', lines=['w4', 't3'], pre=0.8, gap=1.3, post=1.3, set=set_moonmatch, tint=NIGHT_TINT,
-                    music='reveal', mixv=mm_mix, cam=move((540, 1100, 1.0), (540, 1130, 1.1)))
-EP.shot('looknow', lines=['w5'], pre=0.6, gap=0.6, post=1.0, set=set_roof, tint=NIGHT_TINT, music='sad',
-        cam=move((510, 1300, 1.9), (540, 1420, 1.6), 1.2, 4.0),
-        actors=[R_W(look=(0.6, 0.9), eye=0.55, tilt=ease(0, 0.22, 1.2, 2.2), head_dx=ease(0, 10, 1.2, 2.2)),
-                R_T(look=lambda tl, d: (lerp(-0.7, 0.2, smooth((tl - 2.0) / 0.8)), lerp(0, 0.95, smooth((tl - 2.0) / 0.8))),
-                    eye=1.0)])
 SUL_GLASS = lambda **k: Actor('sultan', 'sit', at=(560, 1322), scale=1.6, **k)
-EP.shot('sultan_night', lines=['n7'], pre=0.9, gap=0.5, post=1.2, set=set_house, tint=NIGHT_TINT, night=1.0, lamp=0.25,
-        show_saucer=True, fog=(590, 1010, 0.9),
-        cam=FnCam(lambda tl, d: tuple(lerp(a, b, smooth((tl - 2.2) / 3.4)) + (lerp(0, c, smooth((tl - 7.2) / 5.0)))
-                                      for a, b, c in zip((380, 1150, 2.3), (560, 1000, 1.45), (10, -40, 0.3)))),
-        inside=[SUL_GLASS(look=(0.25, -1.0), eye=1.0, brows=-0.3, head_dy=-10, tilt=-0.08,
-                          tail=lambda tl, d: 2.0 + 2.2 * math.sin(tl * 4.2))])
-EP.shot('watching_us', lines=['t4'], pre=0.7, post=1.0, set=set_roof, tint=NIGHT_TINT,
-        cam=move(frame_on(RT, 'tiger', zoom=2.5), frame_on(RT, 'tiger', zoom=2.9)),
-        actors=[R_W(look=(0.6, 0.9), eye=0.5), R_T(look=(0.2, 0.95), eye=1.0, mood='alert', brows=-0.4, head_dy=6)])
-EP.shot('door', lines=['w6', 'w6b'], pre=0.5, gap=0.6, post=1.2, set=set_house, tint=NIGHT_TINT, night=1.0, lamp=0.25,
-        fog=(590, 1010, 0.9), sfx=[(6.0, 'bell')],
-        cam=move((575, 930, 1.9), (540, 1000, 0.95), 1.0, 8.0),
-        inside=[SUL_GLASS(look=(0.25, -1.0), eye=0.9, brows=-0.5, head_dy=-10, tilt=-0.08,
-                          tail=lambda tl, d: 2.0 + 1.2 * math.sin(tl * 2.2))])
-EP.shot('quiet', lines=['n8'], pre=1.6, gap=0.5, post=1.4, set=set_roof, tint=NIGHT_TINT, wind=gust,
-        sfx=[(0.3, 'wind'), (5.2, 'softmeow'), (6.6, 'softmeow')],
-        cam=move((540, 1180, 1.05), (590, 1300, 1.7), 0.5, 8.0),
-        actors=[R_W(look=(0.4, 0.5), eye=0.3, smile=0.3),
-                R_T(look=(0.1, 0.8), eye=0.75, head_dy=8, fur_spiky=lambda tl, d: 0.55 * smooth(tl / 1.5) * (0.6 + 0.4 * math.sin(tl * 5)))])
-EP.shot('my_sky', lines=['t5'], pre=0.8, post=1.6, set=set_roof, tint=NIGHT_TINT, music='reveal',
-        sfx=[(3.6, 'chime1'), (4.3, 'chime3')],
-        cam=move(frame_on(RT, 'tiger', zoom=2.4), (700, 1080, 1.12), 2.6, 7.0),
-        actors=[R_W(look=(0.7, -0.2), eye=0.5, smile=0.5),
-                R_T(look=lambda tl, d: (lerp(0.1, 0.35, smooth((tl - 2.4) / 1.2)), lerp(0.9, -1.0, smooth((tl - 2.4) / 1.2))),
-                    eye=1.0, smile=ease(0, 0.8, 3.0, 4.5), head_dy=ease(8, -10, 2.4, 3.6))])
-EP.shot('thief', lines=['w7'], pre=0.7, post=1.5, set=set_roof, tint=NIGHT_TINT, music='wise',
-        cam=move((510, 1290, 1.7), frame_on(RW, 'whisker', zoom=2.3), 3.0, 9.5),
-        actors=[R_W(look=(0.7, 0.0), eye=0.55, smile=0.45), R_T(look=(-0.8, -0.1), eye=1.0, smile=0.5, tilt=0.12)])
+ROTI = [('roti', 570, DTOP + 22, 0.8)]
+DAY = dict(tint=(1.02, 1.0, 0.96))
+ROOF = dict(set=set_roof, tint=NIGHT_TINT)
+DRUM_SET = dict(set=set_drum)
+d_two = lambda z0=1.95, z1=2.1: move((335, DTOP - 130, z0), (335, DTOP - 130, z1))
+r_two = lambda z0=1.7, z1=1.85: move((510, 1290, z0), (510, 1295, z1))
+cw = lambda k0=2.0, k1=2.3: close('whisker', DW, k0, k1, 0.74)
+ct = lambda k0=2.0, k1=2.3: close('tiger', DT, k0, k1, 0.82)
+rw = lambda k0=2.0, k1=2.3: close('whisker', RW, k0, k1, 1.0)
+rt = lambda k0=2.0, k1=2.3: close('tiger', RT, k0, k1, 1.0)
+WATCH = lambda **k: Actor('tiger', 'sit', at=(260, 1890), scale=1.35, **k)
 
-EP.shot('morning', lines=['n9'], pre=1.0, gap=0.5, post=1.1, set=set_drum, tod='morning', rays=0.45, fade=True,
-        card='The next morning', music='playful', tint=(1.03, 1.01, 0.97),
-        cam=move((ON_DRUM_T[0] - 30, ON_DRUM_T[1] - 150, 1.75), (ON_DRUM_T[0] + 30, ON_DRUM_T[1] - 100, 2.4)),
-        props=[('roti', 548, DTOP + 22, 0.8, dict(bite=ease(0, 1, 1.5, 5.5)))],
-        actors=[Actor('tiger', 'sit', at=ON_DRUM_T, scale=0.86, look=(0.6, 0.7), smile=1.0, eye=0.75,
-                      mouth=lambda tl, d: 0.55 * abs(math.sin(tl * 6.5)) * (1 if 1.2 < tl < 6.2 else 0), talk=False)])
+# ---- cold open
+EP.shot('cold1', lines=['co1'], pre=0.5, post=0.2, set=set_house, music='calm', **DAY, cam=move((540, 1010, 0.95), (520, 1010, 1.25)),
+        inside=[SUL_CUSH(eye=ease(0.25, 0.9, 2, 3), smile=0.7)], actors=[WATCH(look=(0.4, -0.9), brows=0.3)])
+EP.shot('cold2', lines=['co2'], pre=0.1, post=0.2, **DRUM_SET, cam=ct(1.8, 2.1), props=ROTI,
+        actors=[D_T(look=lambda tl, d: (0.7, lerp(-0.4, 0.7, smooth((tl - 4.4) / 0.8))), **CROSS, fur_spiky=0.6)])
+EP.shot('cliffhanger', lines=['co3', 'co4'], pre=0.4, gap=0.4, post=0.8, set=set_house, **DAY, sfx=[(2.4, 'tiptoe')],
+        cam=cuts((0, (520, 1150, 1.05), (520, 1130, 1.15)), (3.6, (490, 1010, 1.8), (490, 1010, 2.2))),
+        inside=[SUL_CUSH(eye=1, look=ease_look((0.3, 0.3), (0, 0), 3, 4))], actors=[during(WATCH(look=(0.4, -0.9), eye=0.8, **SAD), 0, 3.6)])
+intro_slot(EP)
+EP.shot('title', dur=4.2, set=set_puddles, tint=NIGHT_TINT, music='intro', cam=move((540, 1040, 1.25), (540, 980, 1.05)))
+
+# ---- the pinch
+EP.shot('house', lines=['n1'], pre=0.3, post=0.4, set=set_house, fade=True, sfx=[(0.8, 'bell')], **DAY,
+        cam=move((540, 1010, 0.95), (520, 1040, 1.55), 1.0, 9.0),
+        inside=[SUL_CUSH(eye=ease(0.3, 0.8, 3, 4), smile=0.8, tilt=lambda tl, d: 0.05 * math.sin(tl * 1.2))])
+EP.shot('not_run', lines=['t1', 'w1'], pre=0.2, gap=0.3, post=0.1, **DRUM_SET, cam=d_two(), props=ROTI,
+        actors=[D_W(look=TO_R, eye=0.8, brows=-0.4), D_T(look=ease_look((0.8, -0.3), (-0.7, 0), 3.6, 4.4), **CROSS)])
+EP.shot('everything', lines=['t2'], pre=0.1, post=0.4, **DRUM_SET, cam=ct(2.0, 2.4), props=ROTI,
+        actors=[D_T(look=(-0.4, 0), mood='alert', brows=ease(1.3, -1.0, 2.8, 3.8), smile=-1.6)])
+EP.shot('hurts', lines=['w2'], pre=0.2, post=0.2, **DRUM_SET, music='sad', cam=cw(), props=ROTI,
+        actors=[D_W(look=TO_R, eye=0.8, brows=-0.7, tilt=0.08)])
+EP.shot('pinch', lines=['t3'], pre=0.3, post=0.6, **DRUM_SET, cam=ct(2.1, 2.5), props=ROTI,
+        actors=[D_T(look=ease_look((0.1, 0.9), (0.6, 0.8), 3.6, 4.4), eye=0.75, head_dy=8, paw_raise=ease(0, 0.45, 1.0, 1.8), **SAD)])
+EP.shot('fluffy_tail', lines=['w3'], pre=0.2, post=0.2, **DRUM_SET, music='playful', cam=d_two(2.0, 2.2), props=ROTI, sfx=[(9.2, 'thud')],
+        actors=[D_W(look=ease_look((0.7, 0.1), (-0.2, -0.8), 1.8, 2.6), eye=0.85, smile=0.7), D_T(look=TO_L, eye=1, brows=-0.4, smile=ease(-0.8, 0.8, 7, 9.5))])
+EP.shot('did_not', lines=['t4', 'w4'], pre=0.0, gap=0.2, post=0.5, **DRUM_SET, cam=d_two(2.0, 2.15), props=ROTI,
+        actors=[D_W(look=TO_R, eye=0.8, smile=1.1), D_T(look=TO_L, smile=1.2, tilt=giggle())])
+
+# ---- the roof
+EP.shot('climb', lines=['n2'], pre=0.9, post=0.5, **ROOF, fade=True, card='That night', music='calm', sfx=[(1.0, 'footsteps')],
+        cam=cuts((0, (540, 1160, 1.0), (540, 1200, 1.12)), by_hand=True),
+        actors=[Actor('whisker', 'walk', at=(1400, LEDGE_Y), to=RW, move=(0.4, 4.6), then='sit', scale=1.0, look=(0.15, 0.9), eye=0.6),
+                Actor('tiger', 'walk', at=(1660, LEDGE_Y), to=RT, move=(0.4, 4.6), then='sit', scale=1.0, look=(0.1, 0.9))])
+EP.shot('glitter', lines=['n3'], pre=0.4, post=0.6, set=set_puddles, tint=NIGHT_TINT, music='reveal', sfx=[(0.6, 'chime2'), (1.5, 'chime4')],
+        cam=move((540, 1500, 1.9), (540, 1000, 1.0), 0.2, 6.5), hl=lambda tl, d: (0, 0, 0, 0, 0.35 * smooth(tl / 3)))
+EP.shot('how_many', lines=['t5', 'w5'], pre=0.2, gap=0.3, post=0.5, **ROOF, cam=r_two(),
+        actors=[R_W(look=ease_look((0.7, 0.1), EYES, 4.0, 4.6), eye=0.85, smile=0.9), R_T(look=(0.0, 0.9), eye=1.0, brows=-0.5, smile=0.6)])
+SHOT_COUNT = EP.shot('count', lines=['c1', 'c2', 'c3', 'c4', 'c5'], pre=0.5, gap=0.35, post=1.3, set=set_puddles,
+                     tint=NIGHT_TINT, music='playful', cam=FnCam(count_cam), hl=count_hl)
+EP.shot('same_moon', lines=['t6'], pre=0.3, post=0.8, **ROOF, music='reveal', sfx=[(5.6, 'sparkle')],
+        cam=move((620, 1290, 1.9), (690, 1120, 1.25), 2.6, 6.0),
+        actors=[R_W(look=(0.7, -0.1), eye=0.7, smile=0.7), R_T(look=ease_look((0.1, 0.9), (0.4, -1.0), 2.4, 3.6), eye=1, smile=0.7)])
+EP.shot('sultan_night', lines=['n4'], pre=0.5, post=0.5, set=set_house, tint=NIGHT_TINT, night=1.0, lamp=0.25, music='sad', fog=(590, 1010, 0.9),
+        cam=FnCam(lambda tl, d: tuple(lerp(a, b, smooth((tl - 3.4) / 2.6)) for a, b in zip((400, 1150, 1.7), (560, 1010, 1.5)))),
+        inside=[SUL_GLASS(look=(0.25, -1.0), eye=1.0, brows=-0.8, smile=-0.8, head_dy=-10, tilt=-0.08)])
+EP.shot('looking_at_us', lines=['t7', 'w6'], pre=0.2, gap=0.3, post=0.2, **ROOF, cam=r_two(1.75, 1.9),
+        actors=[R_W(look=(0.6, 0.6), eye=0.8, smile=0.3, brows=-0.5), R_T(look=ease_look((0.2, 0.95), (-0.7, 0), 3.4, 4.2), eye=1.0, brows=-0.5)])
+EP.shot('come_out', lines=['t8', 'w7'], pre=0.1, gap=0.4, post=0.6, set=set_house, tint=NIGHT_TINT, night=1.0, lamp=0.25,
+        fog=(590, 1010, 0.9), cam=move((570, 960, 1.75), (550, 1000, 1.2)),
+        inside=[SUL_GLASS(look=(0.25, -1.0), eye=0.9, **SAD, head_dy=-10, tilt=-0.08)])
+EP.shot('nobody', lines=['t9'], pre=0.2, post=0.7, **ROOF, cam=rt(2.0, 2.5), front=[tear('tiger', RT, 1.0, a=ease(0, 1, 4.5, 5.5))],
+        actors=[R_T(look=(0.1, 0.8), eye=0.8, head_dy=8, **SAD)])
+EP.shot('didnt_know', lines=['w8'], pre=0.2, post=0.6, **ROOF, cam=r_two(1.75, 1.95),
+        actors=[R_W(look=(0.8, 0.1), eye=0.8, brows=-0.5, smile=0.5, tilt=ease(0, 0.12, 4, 7), head_dx=ease(0, 12, 4, 7)),
+                R_T(look=TO_L, eye=1, brows=-0.6, smile=ease(-1.2, 0.5, 5, 8), tilt=ease(0, -0.12, 5, 8))])
+EP.shot('tiger_asks', lines=['t10'], pre=0.2, post=2.0, **ROOF, cam=rt(1.9, 2.5),
+        actors=[R_T(look=EYES, eye=1, brows=-0.4, smile=0.3, tilt=ease(0, 0.14, 2, 3.4))])
+EP.shot('whole_sky', lines=['t11', 'w9'], pre=0.3, gap=0.5, post=1.0, **ROOF, music='home', cam=move((560, 1250, 1.5), (510, 1290, 1.85)),
+        actors=[R_W(look=(0.8, 0.1), eye=ease(0.9, 0.6, 5, 7), smile=1, tilt=ease(0, 0.12, 4, 6)),
+                R_T(look=ease_look((0.3, -1.0), (-0.8, 0), 3.4, 4.2), eye=1, smile=1)])
+
+# ---- the next day
+EP.shot('morning', lines=['n5'], pre=0.6, post=0.4, **DRUM_SET, tod='morning', rays=0.45, fade=True, card='The next morning', music='morning',
+        cam=move((DT[0] - 20, DTOP - 150, 1.75), (DT[0] + 40, DTOP - 110, 2.2)),
+        props=[('roti', 570, DTOP + 22, 0.8, dict(bite=ease(0, 1, 1.5, 5.5)))],
+        actors=[D_T(look=(0.6, 0.7), smile=1.0, eye=0.8, mouth=lambda tl, d: 0.55 * abs(math.sin(tl * 6.5)) * (1 if 1.2 < tl < 5.6 else 0))])
 
 
 def _walk_k(tl):
-    return min(max((tl - 0.6) / 3.6, 0), 1)
+    return min(max((tl - 0.4) / 3.4, 0), 1)
 
 
-def _touch():
-    """Local time of the nose touch: on the words 'touched noses' in the narration."""
-    return EP.shots[-1 if EP.shots[-1].name == 'noses' else -2].line_at[0][1] + EP.L['n10']['dur'] * 0.47
-
-
-EP.shot('noses', lines=['n10'], pre=0.9, gap=0.5, post=1.8, set=set_cutaway, music='finale', tint=(1.03, 1.01, 0.97),
-        sfx=[(0.6, 'footsteps'), (2.2, 'footsteps')],
+CUT = dict(set=set_cutaway, tint=(1.03, 1.01, 0.97))
+EP.shot('noses', lines=['n6'], pre=0.4, post=0.6, **CUT, sfx=[(0.4, 'footsteps'), (2.0, 'footsteps'), (5.4, 'chime3')],
         tx=lambda tl, d: lerp(-150, 318, _walk_k(tl)), tphase=lambda tl, d: _walk_k(tl) * 8 * math.pi,
-        sx=lambda tl, d: lerp(1010, 786, smooth((tl - 2.0) / 2.4)),
-        lean=lambda tl, d: smooth((tl - _touch() + 0.5) / 0.7) * (1 - 0.6 * smooth((tl - _touch() - 2.4) / 1.2)),
-        spark=lambda tl, d: smooth((tl - _touch()) / 0.5) * (1 - smooth((tl - _touch() - 2.6) / 1.6)),
-        cam=move((500, 1240, 1.15), (540, 1290, 1.75), 3.2, 7.0))
-
-EP.shot('end', lines=['w8'], pre=1.2, post=4.0, set=set_puddles, tint=NIGHT_TINT, sfx=[(0.0, 'crickets:20')],
+        sx=ease(1010, 786, 2.0, 4.4), lean=ease(0, 1, 4.6, 5.4), spark=ease(0, 1, 5.2, 5.7),
+        cam=move((500, 1240, 1.15), (540, 1290, 1.7), 3.0, 6.0))
+EP.shot('hello_sultan', lines=['t12', 'n7'], pre=0.1, gap=0.4, post=0.6, **CUT, tx=318, tphase=0, sx=786, lean=0.5, spark=0,
+        sfx=[(7.8, 'bell'), (8.6, 'bell'), (9.4, 'bell')], cam=move((540, 1290, 1.7), (560, 1280, 1.9)))
+EP.shot('said_hello', lines=['t13'], pre=0.4, post=4.2, **ROOF, music='home', fade=True, cam=move((510, 1290, 1.8), (560, 1180, 1.15), 1.5, 7),
+        actors=[R_W(look=TO_R, eye=0.7, smile=1.1, tilt=0.1), R_T(look=ease_look((-0.8, 0), EYES, 1.6, 2.4), eye=1, smile=1.3, paw_raise=lambda tl, d: 0.5 + 0.4 * math.sin(tl * 6))])
+story_end(EP, 't13')
+EP.shot('end', lines=['w10'], pre=0.8, post=3.5, set=set_puddles, tint=NIGHT_TINT, music='wise',
         cam=move((540, 1100, 1.35), (540, 1040, 1.12)), hl=lambda tl, d: (0, 0, 0, 0, 0.3))
 
-
-# keep the reel inside Instagram's three minutes: cap the hand-set pauses (the framework's own pauses still apply)
-for _s in EP.shots:
-    if _s.name not in ('end', 'count', 'noses', 'my_sky', 'quiet', 'title'):
-        _s.pre, _s.post = min(_s.pre, 0.5), min(_s.post, 0.75)
-EP.shots[0].fixed_dur = 4.0
-SHOT_COUNT.post = 1.3
-for _s in EP.shots:
-    if _s.name == 'my_sky':
-        _s.post = 1.1
-    if _s.name == 'quiet':
-        _s.pre = 1.0
-    if _s.name == 'noses':
-        _s.post = 1.4
-SHOT_SAME.gap = 1.0
-
-
-def _late_sfx(ep):
-    n = next(x for x in ep.shots if x.name == 'noses')
-    n.sfx += [(_touch(), 'chime3'), (_touch() + 0.05, 'bell')]
-
-
-_build = EP.build
-def _build2():
-    ep = _build()
-    if not getattr(ep, '_late', False):
-        _late_sfx(ep)
-        ep._late = True
-    return ep
-EP.build = _build2
+# the 2:59 download copy: climb straight after the pinch; Whisker still says the pinch comes to him too
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('not_run', 'fluffy_tail', 'did_not', 'morning'),
+               hold={'said_hello': 2.0, 'end': 1.8})
