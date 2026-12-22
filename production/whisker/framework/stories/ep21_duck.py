@@ -1219,12 +1219,12 @@ EP.shot('kaalu', lines=['n1', 't1'], pre=0.4, gap=0.4, post=0.5, fade=True, musi
         actors=[Actor('kaalu', 'walk', at=(860, 1510), to=(300, 1370), move=(0.2, 6.4), then=None, tail_up=0.5, scale=0.66),
                 Tg('sit', at=T_N, look=lambda tl, d: (lerp(0.9, -0.5, clamp(tl / 6.0)), -0.4) if tl < 6.8 else (0, 0.7), eye=1, brows=-0.6, smile=ease(0.3, -0.8, 6, 7.5))])
 EP.shot('megh', lines=['n2', 't2'], pre=0.4, gap=0.5, post=0.5, set='wall', col=OCHRE, ledge=1000, fade=True, music='playful',
-        cam=FnCam(lambda tl, d: tuple(lerp(a, b, smooth((tl / d - 0.5) / 0.25)) for a, b in ((540, 520), (880, 1610), (1.75, 1.75)))),
+        cam=FnCam(lambda tl, d: tuple(lerp(a, b, smooth((tl / d - 0.5) / 0.25)) for a, b in ((540, 520), (880, 1700), (1.75, 1.75)))),
         actors=[Actor('megh', 'walk', at=(300, 990), to=(800, 990), move=(0, 6.0), then=None, scale=1.2, tail_up=1.0),
                 Tg('sit', at=(470, 1760), scale=1.4, look=(0.2, -0.8), eye=1, brows=-0.7, smile=-0.6)])
 WIN = (540, 860, 460, 520)
 EP.shot('sultan', lines=['n3', 't3'], pre=0.4, gap=0.5, post=0.5, fade=True, set='wall', col=YELLOW, window=WIN, win_warm=0.5, seed=8, sfx=[(0.6, 'bell')],
-        cam=FnCam(lambda tl, d: tuple(lerp(a, b, smooth((tl / d - 0.45) / 0.25)) for a, b in ((540, 480), (870, 1640), (1.72, 1.75)))),
+        cam=FnCam(lambda tl, d: tuple(lerp(a, b, smooth((tl / d - 0.45) / 0.25)) for a, b in ((540, 480), (870, 1730), (1.72, 1.75)))),
         actors=[Actor('sultan', 'sit', at=(540, 1118), scale=1.38, look=(0.1, -0.2), eye=0.8, smile=0.8, tilt=0.06),
                 Tg('sit', at=(430, 1760), scale=1.4, look=(0.3, -0.9), eye=1, brows=-0.7, smile=-0.6)], props_front=[P('winfront', 540, 860)])
 EP.shot('everybody', lines=['n4'], pre=0.4, post=0.7, tod='sunset', **DRY, music='sad', fade=True, cam=move((540, 1360, 1.35), (540, 1400, 1.45)),

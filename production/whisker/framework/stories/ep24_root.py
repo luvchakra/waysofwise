@@ -1051,7 +1051,7 @@ def _leafcam(tl, d):
     k = _k(tl, d)
     x, y, _, _ = hero_xy(k)
     e = smooth((k - 0.4) / 0.5)
-    return (lerp(lerp(x, 640, 0.6), 665, e), lerp(min(y + 120, 1480), 1545, e), lerp(2.1, 1.75, e))
+    return (lerp(lerp(x, 640, 0.6), 688, e), lerp(min(y + 120, 1480), 1545, e), lerp(2.1, 1.75, e))
 
 
 LEAF = FnCam(_leafcam)

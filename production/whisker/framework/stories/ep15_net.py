@@ -518,7 +518,7 @@ EP.shot('what_now', lines=['t9'], pre=0.2, post=0.4, tod='sunset', **NOPUD, cam=
 def net_cam(tl, d):
     k = smooth((tl - 1.2) / 4.0)
     a = (510, 1755, 1.8)
-    b = (540, 1005, 1.0)
+    b = (540, 1022, 1.0)
     return tuple(lerp(a[i], b[i], k) for i in range(3))
 
 

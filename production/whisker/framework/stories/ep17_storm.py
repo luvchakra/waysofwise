@@ -795,7 +795,7 @@ BLUE = dict(brows=-0.8, smile=-0.9)
 
 # ---- cold open: the bowl
 SH('cold1', lines=['co1'], pre=0.5, post=0.5, music='calm', rays=0.4, bowl=1, st=OLDMAN, cam=move((790, 1270, 1.7), (780, 1300, 2.0)),
-   actors=[Actor('whisker', 'eat', at=(655, 1500), face=1, scale=0.42)])
+   actors=[Actor('whisker', 'eat', at=(640, 1500), face=1, scale=0.42)])
 SH('cold2', lines=['co2'], pre=0.8, post=0.4, fade=True, music='sad', rays=0.2, cam=move((740, 1350, 1.9), (715, 1390, 2.3)),
    actors=[Actor('tiger', 'sit', at=(640, 1516), look=ease_look((0.8, 0.7), (-0.8, -0.3), 1.4, 2.2), brows=-0.7, smile=-0.8, eye=1)])
 SH('cliffhanger', lines=['co3'], pre=0.4, post=1.2, rays=0.2, cam=CW(2.0, 2.7), front=[STW(a=ease(0, 1, 3.6, 5), drops=ease(0, 1, 5, 6))],
@@ -848,7 +848,7 @@ SH('grandson', lines=['n7'], pre=0.3, post=0.8, music='calm', rays=0.5, **MORN, 
 
 
 def bowl_y(tl, d):
-    return lerp(BOWL[1] - 190, BOWL[1], smooth((tl - 2.6) / 1.9))
+    return lerp(BOWL[1] - 110, BOWL[1], smooth((tl - 2.6) / 1.9))
 
 
 def hand_y(tl, d):
@@ -858,7 +858,7 @@ def hand_y(tl, d):
 SING = lambda tl, d: 0.5 + 0.5 * math.sin(tl * 4.2) if tl > 7 else 0.0
 SH('same_spot', lines=['n8'], pre=0.3, post=1.0, rays=0.5, **MORN, bowl=None, sfx=[(0.6, 'pour'), (4.45, 'thud')],
    st=dict(OPEN, who=lambda tl, d: 1 if tl > 6.2 else 0, nod=SING),
-   cam=FnCam(lambda tl, d: tuple(lerp(a, b, smooth((tl - 5.4) / 1.8)) for a, b in ((765, 815), (1530, 1220), (3.0, 2.2)))),
+   cam=FnCam(lambda tl, d: tuple(lerp(a, b, smooth((tl - 5.4) / 1.8)) for a, b in ((765, 815), (1440, 1220), (2.6, 2.2)))),
    front=[('bowl', BOWL[0], bowl_y, BS, dict(water=1)), ('hand17', BOWL[0] - 6, hand_y, 0.5, dict(show=lambda tl, d: 1 if tl < 6.2 else 0))])
 SH('just_like_him', lines=['t7', 'w9'], pre=0.3, gap=0.4, post=0.8, music='reveal', rays=0.5, **MORN, bowl=1, st=OPEN, cam=TWO(1.85, 2.1),
    front=[STW(a=ease(0, 0.8, 3, 4.5), drops=0.4)],

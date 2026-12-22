@@ -353,7 +353,7 @@ def _sultan(ctx, t, look_back=0.0):
     u = (t % per) / per
     k = u * 2 if u < 0.5 else 2 - u * 2
     face = 1 if u < 0.5 else -1
-    x = lerp(WX0 + 185, WX1 - 185, k)
+    x = lerp(WX0 + 235, WX1 - 235, k)
     # puffed-out tail: a fuzzy halo behind the tail
     sc = 1.02
     bx, by = x - face * 150 * sc, FLOOR - 235 * sc

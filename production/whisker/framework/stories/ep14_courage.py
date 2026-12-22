@@ -346,13 +346,19 @@ if not getattr(_sc.Mix, '_ep14', False):
 class Path(Actor):
     """Actor whose place and pose come from fn(tl, d) -> (x, y, pose)."""
     def __init__(self, char, fn, **kw):
+        self.behind = kw.pop('behind', None)     # (shot seconds, y): from then on only what is above y shows
         super().__init__(char, 'sit', **kw)
         self.fn = fn
 
     def draw(self, ctx, tl, tg, d, ep):
         x, y, self.pose = self.fn(tl, d)
         self.at = (x, y)
+        ctx.save()
+        if self.behind and tl > self.behind[0]:
+            ctx.rectangle(-400, -400, 1900, 400 + self.behind[1])
+            ctx.clip()
         super().draw(ctx, tl, tg, d, ep)
+        ctx.restore()
 
 # ------------------------------------------------------------------ staging
 NOPUD = dict(puddle_on=False)
@@ -376,8 +382,8 @@ twall = lambda k0=1.8, k1=2.2: close('tiger', (TX, WY + 4), k0, k1, scale=WS)
 TK = lambda z0=2.2, z1=2.35: move((715, 1520, z0), (715, 1515, z1))        # Tiger and Kaalu
 # night: Whisker and Tiger on two blue drums
 DR1, DR2 = ('drum', 385, 1725, 1.05), ('drum', 645, 1725, 1.05)
-W_DRUM, T_DRUM = (400, 1486), (640, 1486)
-NIGHT = dict(tod='night', tint=(0.78, 0.83, 1.02), glow=1.0, **NOPUD, props_front=[DR1, DR2])
+W_DRUM, T_DRUM = (400, 1511), (640, 1511)
+NIGHT = dict(tod='night', tint=(0.78, 0.83, 1.02), glow=1.0, **NOPUD, props_back=[DR1, DR2])
 TWO = lambda z0=1.85, z1=2.0: move((505, 1370, z0), (505, 1365, z1))
 W_D = lambda **k: Actor('whisker', 'sit', at=W_DRUM, scale=0.72, tail_side=-1, **k)
 T_D = lambda **k: Actor('tiger', 'sit', at=T_DRUM, scale=0.78, **k)
@@ -451,13 +457,13 @@ def mithu_leap(tl, d):
     if tl < T_FALL:
         return MX - 14 * smooth((tl - 3) / 3), WY + 4, 'sit'
     k = (tl - T_FALL) / 1.0
-    return MX - 14 - 230 * k, WY - 20 - 330 * k + 760 * k * k, 'run'
+    return MX - 14 + 130 * k, WY - 420 * k + 900 * k * k, 'run'       # a hop, then down behind the wall
 
 
 moth_x = lambda tl, d: lerp(330, 170, smooth((tl - T_FALL + 1) / 1.6))
 EP.shot('moth', lines=['n5'], pre=0.5, post=0.4, music='playful', **DUSK, cam=move((500, 1490, 1.75), (460, 1500, 1.75), 5.5, 7.5), **ONW,
         props_front=[('moth', moth_x, lambda tl, d: 1440 + 30 * math.sin(tl * 2.2), 1.0)], sfx=[(T_FALL, 'slide_down')],
-        actors=[Path('mithu', mithu_leap, scale=WS, look=(-0.8, -0.7), smile=1, paw_raise=lambda tl, d: 0.9 * abs(math.sin(tl * 2.4)), face=-1),
+        actors=[Path('mithu', mithu_leap, behind=(T_FALL + 0.24, WY - 14), scale=WS, look=(-0.8, -0.7), smile=1, paw_raise=lambda tl, d: 0.9 * abs(math.sin(tl * 2.4)), face=-1),
                 on_wall('megh', GX, look=(0.7, 0.2)), on_wall('tiger', TX, look=(0.3, 0.7), brows=-0.7, smile=-1.1)])
 
 

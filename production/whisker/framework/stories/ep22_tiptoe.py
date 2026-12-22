@@ -174,11 +174,11 @@ def _houses(ctx, t):
 def _wall(ctx, t, sun=1.0):
     rnd = random.Random(73)
     y0 = WY + 30
-    ctx.rectangle(-300, y0, 1700, 700)
+    ctx.rectangle(-300, y0, 1700, 1000)
     setc(ctx, '#6e3a2a')
     ctx.fill()
     bh, bw, row, yy = 50, 112, 0, y0
-    while yy < 1960:
+    while yy < 2160:
         xx = -300 - (bw / 2 if row % 2 else 0)
         while xx < 1400:
             ctx.rectangle(xx + 3, yy + 3, bw - 6, bh - 6)
@@ -187,7 +187,7 @@ def _wall(ctx, t, sun=1.0):
             xx += bw
         yy += bh
         row += 1
-    ctx.rectangle(-300, y0, 1700, 700)
+    ctx.rectangle(-300, y0, 1700, 1000)
     ctx.set_source(lin_grad(0, y0, 0, 1960, [(0, (0.1, 0.04, 0.1, 0.05)), (1, (0.1, 0.04, 0.1, 0.6))]))
     ctx.fill()
     if sun > 0:                                       # warm light spilling down the bricks
@@ -226,8 +226,8 @@ def _wall(ctx, t, sun=1.0):
         ctx.line_to(40 + k * 170, WY + 32)
         ctx.stroke()
     # drainpipe on the wall face
-    px = 930
-    ctx.rectangle(px - 15, WY - 52, 30, 800)
+    px = 1010
+    ctx.rectangle(px - 15, WY - 52, 30, 1000)
     ctx.set_source(lin_grad(px - 15, 0, px + 15, 0, [(0, hexc('#566068')), (0.4, hexc('#b2bcc4')), (1, hexc('#454d55'))]))
     ctx.fill_preserve()
     setc(ctx, LINE)
@@ -586,7 +586,7 @@ intro_slot(EP, **DRY)
 EP.shot('title', dur=4.2, set='wall', cam=move((540, 800, 1.02), (540, 980, 1.02)), music='intro', tint=GOLD)
 
 # ---- one sunny spot, two cats
-EP.shot('arrive', set='wall', lines=['n1'], pre=0.5, post=0.4, cam=move((550, 1040, 1.1), (550, 1130, 1.4), 0, 7), tint=GOLD, music='morning', sfx=[(4.2, 'footsteps')],
+EP.shot('arrive', set='wall', lines=['n1'], pre=0.5, post=0.4, cam=move((550, 1030, 1.17), (550, 1130, 1.4), 0, 7), tint=GOLD, music='morning', sfx=[(4.2, 'footsteps')],
         actors=[Actor('tiger', 'walk', at=(-60, G), to=(TX, G), move=(4.0, 7.0), then='sit', scale=CS, tail_up=0.9, look=(0.7, 0), tail_side=-1),
                 Actor('megh', 'walk', at=(1180, G), to=(MX, G), move=(4.0, 7.0), then='sit', scale=CS, tail_up=0.9, look=(-0.7, 0))])
 EP.shot('quarrel', set='wall', lines=['t1', 'm1'], pre=0.3, gap=0.3, post=0.5, cam=move((552, 1110, 1.55), (552, 1100, 1.7)), tint=GOLD, music='tension',

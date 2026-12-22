@@ -734,7 +734,7 @@ WH = lambda **k: Actor('whisker', 'sit', at=W_HOME, tail_side=-1, **k)
 HOME = dict(tod='morning', rays=0.45, **NOPUD, props_back=[WDRUM], props_front=[FISH])
 EP.shot('half', lines=['t13'], pre=0.3, post=0.6, fade=True, music='playful', sfx=[(0.3, 'tada')], **HOME, cam=move((510, 1750, 1.75), (510, 1750, 1.9)),
         actors=[WH(look=ease_look((0.8, 0.1), (0.6, 0.8), 3, 4), eye=0.85, smile=1), TH(look=ease_look((-0.3, 0.8), (-0.7, 0), 3, 3.8), eye=1, smile=1.3, tilt=giggle(0.06))])
-EP.shot('tiger_asks', lines=['t14'], pre=0.4, post=1.9, music='calm', **HOME, cam=close('tiger', T_HOME, 1.8, 2.3),
+EP.shot('tiger_asks', lines=['t14'], pre=0.4, post=1.9, music='calm', **dict(HOME, props_front=[]), cam=close('tiger', T_HOME, 1.8, 2.3),
         actors=[TH(look=EYES, eye=1, brows=-0.5, smile=0.3, tilt=ease(0, 0.12, 2, 3.4))])
 EP.shot('buns', lines=['w7'], pre=0.2, post=0.8, **HOME, cam=close('whisker', W_HOME, 1.7, 2.0),
         actors=[WH(look=EYES, eye=0.8, brows=-0.3, smile=1, tilt=0.06)])
