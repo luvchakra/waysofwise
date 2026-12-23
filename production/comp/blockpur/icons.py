@@ -64,6 +64,13 @@ def sock(d):
     g(d, [(16, 14), (20, 17), (18, 21), (15, 20)], R)
 
 
+def laddoo(d):
+    e(d, 3, 4, 21, 21, (226, 134, 28)); e(d, 4, 4, 18, 17, (250, 172, 52))
+    for x, y in ((8, 7), (13, 6), (16, 10), (10, 12), (14, 15), (6, 12), (18, 14), (11, 18)):
+        r(d, x, y, x + 1, y, (255, 218, 128))
+    r(d, 11, 9, 13, 9, (96, 160, 62))
+
+
 def ball(d):
     e(d, 4, 4, 19, 19, R); d.arc([0, 2, 13, 21], 290, 70, fill=W_ + (255,)); e(d, 7, 6, 10, 9, (245, 140, 120))
 
@@ -282,7 +289,7 @@ def snake(d):
 ICONS = {
     'mango': lambda d: mango(d, (252, 178, 50), (255, 225, 140)), 'rawmango': lambda d: mango(d, (120, 185, 75), (185, 225, 130)),
     'parcel': parcel, 'lock': lock, 'key': key, 'goldblock': goldblock, 'broom': broom, 'moustache': moustache, 'sock': sock,
-    'ball': ball, 'stumps': stumps, 'stumps_down': lambda d: stumps(d, True), 'tick': tick, 'cross': cross, 'heart': heart,
+    'laddoo': laddoo, 'ball': ball, 'stumps': stumps, 'stumps_down': lambda d: stumps(d, True), 'tick': tick, 'cross': cross, 'heart': heart,
     'star': star, 'note': note, 'phone': phone, 'laptop': laptop, 'cup': cup, 'kettle': kettle, 'mop': mop, 'scrap': scrap,
     'onion': onion, 'candle': candle, 'ghee': ghee, 'sugar': sugar, 'jalebi': jalebi, 'plate': plate, 'book': book,
     'wetbook': lambda d: book(d, True), 'wire': wire, 'radio': radio, 'tv': tv, 'fan': fan, 'coin': coin, 'hook': hook,

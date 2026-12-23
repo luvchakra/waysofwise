@@ -852,6 +852,22 @@ def opening(cue='arrival'):
             dict(set='title', cue=cue, cast={}, steps=[('beat', 'title', 3.0)])]
 
 
+DEPTH = {'chutki': 4.4, 'mausa': 5.6, 'pixel': 4.2, 'oont': 6.0}
+
+
+def cast(names, x0=0.4):
+    """Blocky actors standing side by side, left to right: cast('kabir chutki mausa pixel'). Pixel floats, so it goes last."""
+    who = names.split()
+    gap = {1: 0, 2: 4.4, 3: 4.2, 4: 3.5}.get(len(who), 3.15)
+    return {w: (12.6 if w == 'pixel' and i == len(who) - 1 else round(x0 + gap * i, 1), DEPTH.get(w, 5.0)) for i, w in enumerate(who)}
+
+
+def now_you_try(steps, names, props=(), y=625, **kw):
+    """The game near the end: a sign over the picture, and whoever plays."""
+    sign = P(A('label', 'NOW YOU TRY!', 60, (60, 40, 20), (255, 214, 80, 250), 'pix', (20, 26)), (500, y), 'start')
+    return shot('meadow', steps, cast(names), 'game', [sign] + list(props), **kw)
+
+
 def words(lines=''):
     """Three Tech Words cards and where the lesson comes from. `lines`: the three lines Pixel says, 'e28 e29 e30'
     (every finished episode has them); without them the cards are silent."""
