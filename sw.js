@@ -1,6 +1,6 @@
 /* Service worker: lets the site be installed as an app, and keeps the pages the player needs for watching offline.
    Only touches same-origin page, script, style, font and image requests.
-   Never touches /api/, share links (/e/), videos (/r2/ or any range request), Supabase or anything on another origin.
+   Never touches /api/, share links (/e/), videos (/r2/ or any range request), or anything on another origin.
    Episodes kept for offline are NOT here: offline.js keeps them encrypted in IndexedDB. offline.js also fills the
    "wotw-offline-shell" cache with the player pages when the first episode is saved; it is never cleared here.
    Watch offline in the background: where the browser has Background Fetch, offline.js hands an episode's pieces to the

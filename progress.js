@@ -1,7 +1,7 @@
 /* Watch progress, history and sharing for The Ways of the Wise. Needs config.js and auth.js first. No libraries.
 
    Local first: every position is kept in this browser (localStorage "wotw.prog"), so resume is instant and works
-   signed out. Signed-in viewers also sync to Supabase (supabase/002_library.sql), in batches: every 20 s while
+   signed out. Signed-in viewers also sync to the server, in batches: every 20 s while
    something changed, on pause / end / episode change, and when the page is hidden or closed. One call carries
    every changed episode. Anything not yet sent waits in "wotw.dirty" and goes with the next sync.
    What this device keeps belongs to one account (see own() below): signing in as someone else, or signing out,
@@ -17,7 +17,7 @@
      .recent(n)               newest local entries [{id, ...}]
      .resumeAt(id)            seconds to resume from, or 0 (finished, barely started or near the end)
      .remove(id) / .clear()   forget locally (history)
-     .rpc(fn, args, {keepalive}) call a Supabase SQL function as the viewer
+     .rpc(fn, args, {keepalive}) call a server function as the viewer
      .shareUrl(id, at, code)  short link with link preview: /e/<id>?t=<s>&r=<code>
      .claim()                 record share links opened while signed out, once signed in */
 (function(){

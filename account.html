@@ -414,7 +414,7 @@ $('dzf').addEventListener('submit', async ev => {
  }
 });
 let JUST = false;   // a sign-in happened on this page (not a session that was already here)
-let WAS_IN = !!(window.WOTW.session && window.WOTW.session());   // Supabase also says SIGNED_IN when an existing session wakes up
+let WAS_IN = !!(window.WOTW.session && window.WOTW.session());   // the library also says SIGNED_IN when an existing session wakes up
 function goHome(){ const G = window.WOTW_GATE, nx = G && G.pending && G.pending(); try { localStorage.removeItem('wotw.next'); } catch(e){} location.replace(nx && !/^\/(account|library)(\.html)?([?#]|$)/.test(nx) ? nx : '/'); }
 if (A.onChange) A.onChange(ev => { if (ev === 'PASSWORD_RECOVERY') return showRecover(); if (ev === 'SIGNED_IN' && !WAS_IN) JUST = true; setTimeout(show, 0); });
 show();

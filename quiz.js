@@ -1,9 +1,9 @@
-/* Sums the children answer while an episode plays (The Ways of Numbers from episode 2; Kunal, 2026-12-19).
+/* Sums the children answer while an episode plays (The Ways of Numbers from episode 2).
    An episode lists its sums in its series JSON: "quiz": [{"t0", "t1", "ans", "q", "opts"}].
      t0  every choice is on screen (seconds into the video)      t1  where the video shows the right answer
    The video itself waits 10 seconds with "Waiting for your answer..." (so a downloaded Reel works on its own).
    Here, between t0 and t1, three tap targets sit exactly over the choices A, B, C drawn in the picture
-   (QUIZ_BOX, fractions of the 1080x1920 frame: production/num/framework/num/quiz.py OPT_BOX must match).
+   (QUIZ_BOX, fractions of the 1080x1920 frame; they must match the video's own layout).
    A tap jumps straight to t1 and says right or wrong; a right answer gets applause and confetti.
    Seeking back before a sum lets the child answer it again. Nothing is stored or sent anywhere. */
 (function(){

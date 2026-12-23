@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Ways of Whisker</title>
-<meta name="claude:search" content="A reels-style feed of short animated episodes about Whisker, a calm alley cat who follows the Tao, and Tiger, the young cat who learns from him. Swipe up or scroll for the next episode, like Instagram Reels or YouTube Shorts; drag the progress bar or double-tap the sides to skip 10 seconds; with full screen, an episode list and a Post to Instagram button. Warm dusk colours with a painted Indian alley feel.">
 <meta name="description" content="Swipe through short animated stories, each ending with one lesson worth keeping.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Ways of the Wise">
@@ -21,7 +20,7 @@
    COLOUR and TYPE: dusk plum ground, saffron accent, turquoise support; Yatra One titles, Kalam nuggets, Inter UI
    LAYOUT: full-height snap feed; title and nugget bottom-left, action rail on the right, episode drawer */
 :root{color-scheme:dark;--bg:#170f19;--ink:#f6eadb;--mute:#c7b3a8;--acc:#f29a2e;--sup:#6fbdb5;--card:#2a1d2c}
-/* --vh: the page's real height, measured by the script below. Kunal's installed app reports 100dvh taller than what is on screen
+/* --vh: the page's real height, measured by the script below. an installed app can report 100dvh taller than what is on screen
    (by ~28px, 2026-12-22), which pushed the bottom bar under the suggestions: never size the player with dvh directly.
    --ph: the height the player gets; --sab: the phone's bottom safe area, when the player reaches it */
 body{--vh:100dvh;--sug:0px;--sab:env(safe-area-inset-bottom);--ph:calc(var(--vh) - var(--sug))}
@@ -74,8 +73,8 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
  color:#fff8ec;font:600 clamp(16px,2.35vh,22px)/1.45 'Noto Sans Devanagari','Mukta',Inter,system-ui,sans-serif;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.6);text-wrap:balance}
 .dcap.on{display:grid}.dcap.low{top:25%}.dcap.n{font-style:normal}
 .stage audio{display:none}.audb[aria-pressed=true]{background:var(--acc);color:#2b1a1e}
-/* the audio screen (Kunal 2026-12-22: "a nice screen where all the information about the episode is given along with
-   the controls", like an audiobook app). Audio only swaps the picture for this; the seek bar and play button are the
+/* the audio screen (everything about the episode along with
+   the controls, like an audiobook app). Audio only swaps the picture for this; the seek bar and play button are the
    player's own .ctl, laid out bigger, so seeking, times and icons work the same in both. */
 .aud,.ctl .ax,.ctl .axr{display:none}
 .stage.aonly{background:#1b1120}
@@ -270,7 +269,7 @@ a.act{text-decoration:none;pointer-events:auto;flex:none}
 header.top .bk{transition:opacity .3s,visibility .3s}
 /* back arrow always shows, also while a video plays (on a PC there is no swipe back) */
 
-/* suggested videos (Kunal 2026-12-22: "at the bottom show all the related videos ... like suggested videos feature in YouTube").
+/* suggested videos (related episodes at the bottom).
    Upright screens: a row under the player, which gives up at most the empty band a tall phone has below the picture anyway.
    Wide screens: a column in the empty space on the right, so the video keeps its size. Never in full screen, nor on the audio screen. */
 .sug{position:fixed;z-index:3;display:none;background:#170f19}
@@ -493,7 +492,7 @@ function paintQ(st, v){
  const side = v && v.videoWidth ? Math.min(v.videoWidth, v.videoHeight) : 0;
  b.querySelector('.hd').hidden = side < 700;
 }
-/* The gear opens Settings (Kunal 2026-12-22: fewer buttons on the screen): Quality, Auto next and Watch offline.
+/* The gear opens Settings (fewer buttons on the screen): Quality, Auto next and Watch offline.
    A new player option goes in here, not on the button rail. */
 const autoRow = () => `${auto ? I.auto : I.autoOff}<b>Auto next</b><i class="sw"></i><em>${auto ? 'The next episode starts by itself' : 'Each episode stops at the end'}</em>`;
 function openMenu(st, label, body){

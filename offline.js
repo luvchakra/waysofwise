@@ -14,8 +14,8 @@
 
    Rules:
    - signed in only; at most N episodes per account at a time, across all its devices. N is set by platform admins
-     (Admin -> Settings -> Watch offline; Supabase app_settings.offline_max, default 3, 0 = off) and checked by the
-     server before every save (supabase/016_offline_limit.sql offline_claim). Until that is set up, 3 per device.
+     (Admin -> Settings -> Watch offline; app_settings.offline_max, default 3, 0 = off) and checked by the
+     server before every save (offline_claim). Until that is set up, 3 per device.
    - each copy belongs to the viewer who saved it; signing out (auth.js) deletes every copy on this device
    - online, every copy is re-checked with the server at most once every 12 h (same sign-in and paywall rules
      as streaming): one that is no longer open to this viewer is deleted
@@ -93,7 +93,7 @@
     if (!id){ id = (crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('')).toLowerCase(); await tx('keys', 'readwrite', s => { s.put(id, '#device'); }); }
     return id;
   }
-  /* Supabase SQL functions as the viewer. Answers undefined when the database doesn't have them yet (404). */
+  /* Server functions as the viewer. Answers undefined when the database doesn't have them yet (404). */
   async function rpc(fn, args){
     const t = A ? await A.token() : ''; if (!t) throw Object.assign(new Error('sign in first'), {status: 401});
     const r = await fetch(`${C.SUPABASE_URL}/rest/v1/rpc/${fn}`, {method: 'POST', cache: 'no-store',
@@ -131,7 +131,7 @@
   }
   /* Pieces come straight from storage when its CORS rule lets this site read them (no load on the site's server).
      Without that rule the browser refuses, and the pieces come through the site's own /r2/ path instead
-     (vercel.json rewrites it to the same signed link). Which one works is remembered for the visit. */
+     (it leads to the same signed link). Which one works is remembered for the visit. */
   let viaSite = false;
   const via = u => { try { const x = new URL(u); return /\.r2\.cloudflarestorage\.com$/.test(x.hostname) ? '/r2' + x.pathname + x.search : u; } catch(e){ return u; } };
   async function piece(u, a, b, signal){

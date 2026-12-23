@@ -18,7 +18,7 @@
   let X = null, box = null;
   const link = () => { const sw = box.querySelector('.ws-at input'); return X.urlFor ? X.urlFor(sw && sw.checked ? X.at : 0) : (X.url || SITE); };
   const isEp = () => !!X.title;
-  /* the message starts as ours and can be edited in the sheet (Kunal 2026-12-22); every way of sending uses the edited text */
+  /* the message starts as ours and can be edited in the sheet; every way of sending uses the edited text */
   const msg = () => box.querySelector('.m').value.trim();
   const withLink = gap => (msg() ? msg() + gap : '') + link();
   const full = () => withLink('\n');
