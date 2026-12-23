@@ -1,0 +1,700 @@
+[
+ {
+  "name": "adv2_noor1",
+  "role": "noor",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "lines": [
+   {
+    "ep": "num21",
+    "id": "m1",
+    "text": "Maybe my scissors are wrong. Or maybe Dadi's ruler is wrong.",
+    "file": "eleven/mp3/noor_ffd62d829442bc04.mp3"
+   },
+   {
+    "ep": "num21",
+    "id": "r3",
+    "text": "A real place, but no last digit. Like a house with no back door.",
+    "file": "eleven/mp3/noor_eed551f0affd8f64.mp3"
+   },
+   {
+    "ep": "num22",
+    "id": "r3",
+    "text": "Twelve. One, two, three... Oh, I see it now. It's a ruler you can bend!",
+    "file": "eleven/mp3/noor_28daa3602d10d231.mp3"
+   },
+   {
+    "ep": "num23",
+    "id": "m2",
+    "text": "And if he says a hundred and ten, in the middle of the road?",
+    "file": "eleven/mp3/noor_87701a29c4408896.mp3"
+   },
+   {
+    "ep": "num23",
+    "id": "w4",
+    "text": "One hundred and five. It starts lower, but its line climbs faster. We'll take the first auto.",
+    "file": "eleven/mp3/noor_201ab2806c5367b5.mp3"
+   },
+   {
+    "ep": "num23",
+    "id": "r3",
+    "text": "Then our money stops too, गिल्ली. Seven kilometres, and not a rupee more.",
+    "file": "eleven/mp3/noor_0f2665b2a1d5fb4e.mp3"
+   },
+   {
+    "ep": "num24",
+    "id": "m3",
+    "text": "Four seconds is a lot of time, बबलू. Breathe.",
+    "file": "eleven/mp3/noor_96b913e910f7b882.mp3"
+   },
+   {
+    "ep": "num24",
+    "id": "n1",
+    "text": "Does that rule really know the whole flight? Let's test it.",
+    "file": "eleven/mp3/noor_ce045c03e69c5bc7.mp3"
+   },
+   {
+    "ep": "num24",
+    "id": "w4",
+    "text": "Five times one times three. Fifteen metres, just as we saw!",
+    "file": "eleven/mp3/noor_6ff3d36184b7702d.mp3"
+   },
+   {
+    "ep": "num25",
+    "id": "m2",
+    "text": "Your hand hits sixes, बबलू. But the coin has never met your hand.",
+    "file": "eleven/mp3/noor_16e40b61f0acd454.mp3"
+   },
+   {
+    "ep": "num25",
+    "id": "n4",
+    "text": "Nobody at all. But it's fun to hope!",
+    "file": "eleven/mp3/noor_77a9f577b0a6ee43.mp3"
+   },
+   {
+    "ep": "num26",
+    "id": "m2",
+    "text": "We'll save it, गिल्ली. But first we have to know how far the tree can fall.",
+    "file": "eleven/mp3/noor_eebd4fde69de001e.mp3"
+   },
+   {
+    "ep": "num27",
+    "id": "n1",
+    "text": "Could you tell me about day one hundred, without counting all the days?",
+    "file": "eleven/mp3/noor_e791e68603beedba.mp3"
+   },
+   {
+    "ep": "num27",
+    "id": "r3",
+    "text": "Then let's take the days one step at a time, and see where they go.",
+    "file": "eleven/mp3/noor_7460f7d5d6e4cc38.mp3"
+   },
+   {
+    "ep": "num28",
+    "id": "n3",
+    "text": "Up to the top, back to zero, down, and up again. Over and over.",
+    "file": "eleven/mp3/noor_1c83e4c8af63f548.mp3"
+   },
+   {
+    "ep": "num28",
+    "id": "r2",
+    "text": "All of us, गिल्ली. Nobody's going home without you.",
+    "file": "eleven/mp3/noor_16fffab807e200f8.mp3"
+   },
+   {
+    "ep": "num29",
+    "id": "n1",
+    "text": "And at five seconds? Must we creep up to it all over again?",
+    "file": "eleven/mp3/noor_5fab7061116bcd3e.mp3"
+   },
+   {
+    "ep": "num29",
+    "id": "r1",
+    "text": "So a moment does have a speed. It isn't standing still at all.",
+    "file": "eleven/mp3/noor_71da096e14347e5d.mp3"
+   },
+   {
+    "ep": "num30",
+    "id": "m3",
+    "text": "Not even दादी, with all her khatas!",
+    "file": "eleven/mp3/noor_927039e2a777279c.mp3"
+   },
+   {
+    "ep": "num30",
+    "id": "w4",
+    "text": "Twenty! And nobody is ever left alone. So there are just as many even numbers as numbers!",
+    "file": "eleven/mp3/noor_f7ed7dc4775d5e21.mp3"
+   }
+  ],
+  "prompt": "Maybe my scissors are wrong. Or maybe Dadi's ruler is wrong.\n\nA real place, but no last digit. Like a house with no back door.\n\nTwelve. One, two, three... Oh, I see it now. It's a ruler you can bend!\n\nAnd if he says a hundred and ten, in the middle of the road?\n\nOne hundred and five. It starts lower, but its line climbs faster. We'll take the first auto.\n\nThen our money stops too, गिल्ली. Seven kilometres, and not a rupee more.\n\nFour seconds is a lot of time, बबलू. Breathe.\n\nDoes that rule really know the whole flight? Let's test it.\n\nFive times one times three. Fifteen metres, just as we saw!\n\nYour hand hits sixes, बबलू. But the coin has never met your hand.\n\nNobody at all. But it's fun to hope!\n\nWe'll save it, गिल्ली. But first we have to know how far the tree can fall.\n\nCould you tell me about day one hundred, without counting all the days?\n\nThen let's take the days one step at a time, and see where they go.\n\nUp to the top, back to zero, down, and up again. Over and over.\n\nAll of us, गिल्ली. Nobody's going home without you.\n\nAnd at five seconds? Must we creep up to it all over again?\n\nSo a moment does have a speed. It isn't standing still at all.\n\nNot even दादी, with all her khatas!\n\nTwenty! And nobody is ever left alone. So there are just as many even numbers as numbers!"
+ },
+ {
+  "name": "adv2_dadi_n1",
+  "role": "dadi_n",
+  "voice_id": "mQJ1qmU7GLkqK1RNbM4L",
+  "lines": [
+   {
+    "ep": "num21",
+    "id": "m2",
+    "text": "My ruler is older than you, बेटा, and it has never been wrong.",
+    "file": "eleven/mp3/dadi_n_6bd7a218bb590cbc.mp3"
+   },
+   {
+    "ep": "num22",
+    "id": "m2",
+    "text": "Any rope at all. Peg it at three, at four and at five, and pull.",
+    "file": "eleven/mp3/dadi_n_ff3069a6df5748bc.mp3"
+   },
+   {
+    "ep": "num22",
+    "id": "r2",
+    "text": "My mother had no ruler and no machine. Only this rope. Count the parts.",
+    "file": "eleven/mp3/dadi_n_0bd8bd330565adf1.mp3"
+   },
+   {
+    "ep": "num26",
+    "id": "e1",
+    "text": "This tree gave us shade for fifty years. Must we cut it?",
+    "file": "eleven/mp3/dadi_n_3fb8f26f85c63ff8.mp3"
+   },
+   {
+    "ep": "num29",
+    "id": "e3",
+    "text": "[annoyed] बबलू!",
+    "file": "eleven/mp3/dadi_n_19722286d3dd61ad.mp3"
+   }
+  ],
+  "prompt": "My ruler is older than you, बेटा, and it has never been wrong.\n\nAny rope at all. Peg it at three, at four and at five, and pull.\n\nMy mother had no ruler and no machine. Only this rope. Count the parts.\n\nThis tree gave us shade for fifty years. Must we cut it?\n\n[annoyed] बबलू!"
+ },
+ {
+  "name": "adv2_shunya1",
+  "role": "shunya",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "lines": [
+   {
+    "ep": "num21",
+    "id": "m3",
+    "text": "The ruler is fine. It's the number that's strange. It's one of the oldest surprises in maths.",
+    "file": "eleven/mp3/shunya_1f7cbdbf5dcd64dc.mp3"
+   },
+   {
+    "ep": "num21",
+    "id": "n2",
+    "text": "Almost. Look for its neighbours. Nine and sixteen are easy squares.",
+    "file": "eleven/mp3/shunya_5019c48005d52dfe.mp3"
+   },
+   {
+    "ep": "num21",
+    "id": "r2",
+    "text": "On the number line, just like the others. It has its own place, between one point four and one point five.",
+    "file": "eleven/mp3/shunya_72daf01ee6dc37ae.mp3"
+   },
+   {
+    "ep": "num22",
+    "id": "w4",
+    "text": "No! The two small squares don't match the big one. So it isn't a right angle.",
+    "file": "eleven/mp3/shunya_127b2bd3f68bf6bc.mp3"
+   },
+   {
+    "ep": "num23",
+    "id": "n3",
+    "text": "For a short ride, the second one is cheaper. The two lines meet at six kilometres.",
+    "file": "eleven/mp3/shunya_137d8af2bbf9936b.mp3"
+   },
+   {
+    "ep": "num24",
+    "id": "n2",
+    "text": "One small line of writing, and the whole flight is folded up inside it.",
+    "file": "eleven/mp3/shunya_314df9cfb5e11cb7.mp3"
+   },
+   {
+    "ep": "num24",
+    "id": "r2",
+    "text": "Once when it leaves, and once when it comes home. Everything in between is sky.",
+    "file": "eleven/mp3/shunya_96150db4700fcd40.mp3"
+   },
+   {
+    "ep": "num25",
+    "id": "n2",
+    "text": "And if you roll ten times without a six, it's still one out of six. A dice doesn't remember, either.",
+    "file": "eleven/mp3/shunya_ed4794c4f4dadc43.mp3"
+   },
+   {
+    "ep": "num25",
+    "id": "r2",
+    "text": "They happened. But they can't push the coin.",
+    "file": "eleven/mp3/shunya_bc4aadd32072c8d7.mp3"
+   },
+   {
+    "ep": "num26",
+    "id": "n2",
+    "text": "Come back in the evening, and your shadow will be as long as the lane. But you'll still be you.",
+    "file": "eleven/mp3/shunya_4f09f550be39102f.mp3"
+   },
+   {
+    "ep": "num26",
+    "id": "r2",
+    "text": "People have measured mountains the same way. And even how far away the moon is.",
+    "file": "eleven/mp3/shunya_e5a0770d1a31623e.mp3"
+   },
+   {
+    "ep": "num27",
+    "id": "n2",
+    "text": "Easy. For Gilli's peanuts, just double the day.",
+    "file": "eleven/mp3/shunya_9f9495a0994eba8a.mp3"
+   },
+   {
+    "ep": "num27",
+    "id": "n3",
+    "text": "That's why a rule is wonderful. It takes you to any day you like, in one jump.",
+    "file": "eleven/mp3/shunya_8ea9bb4a1e05dec5.mp3"
+   },
+   {
+    "ep": "num28",
+    "id": "w4",
+    "text": "Zero! That's me again. Half a round, and you're level with the middle.",
+    "file": "eleven/mp3/shunya_84293386ac05980c.mp3"
+   },
+   {
+    "ep": "num29",
+    "id": "m3",
+    "text": "Thinkers argued about that for two thousand years, you know.",
+    "file": "eleven/mp3/shunya_6c0d984aaa21b48d.mp3"
+   },
+   {
+    "ep": "num29",
+    "id": "n2",
+    "text": "No need. Look. At one second the speed is two. At two seconds, four. At three seconds, six.",
+    "file": "eleven/mp3/shunya_34bdef24930b2f9e.mp3"
+   },
+   {
+    "ep": "num29",
+    "id": "n3",
+    "text": "Finding a rule like that has a big name, calculus. And you did it with a ball and a hill.",
+    "file": "eleven/mp3/shunya_154ebfbf8b185326.mp3"
+   },
+   {
+    "ep": "num29",
+    "id": "r3",
+    "text": "You could, गिल्ली. And now we can prove it.",
+    "file": "eleven/mp3/shunya_cdfb03191d89d720.mp3"
+   },
+   {
+    "ep": "num30",
+    "id": "n3",
+    "text": "Even half of my sister is as big as my sister. That's दीदी for you.",
+    "file": "eleven/mp3/shunya_1904f2c9b24cac3d.mp3"
+   },
+   {
+    "ep": "num30",
+    "id": "r1",
+    "text": "दीदी, was I very small when I left home?",
+    "file": "eleven/mp3/shunya_1a6b461c44739db5.mp3"
+   }
+  ],
+  "prompt": "The ruler is fine. It's the number that's strange. It's one of the oldest surprises in maths.\n\nAlmost. Look for its neighbours. Nine and sixteen are easy squares.\n\nOn the number line, just like the others. It has its own place, between one point four and one point five.\n\nNo! The two small squares don't match the big one. So it isn't a right angle.\n\nFor a short ride, the second one is cheaper. The two lines meet at six kilometres.\n\nOne small line of writing, and the whole flight is folded up inside it.\n\nOnce when it leaves, and once when it comes home. Everything in between is sky.\n\nAnd if you roll ten times without a six, it's still one out of six. A dice doesn't remember, either.\n\nThey happened. But they can't push the coin.\n\nCome back in the evening, and your shadow will be as long as the lane. But you'll still be you.\n\nPeople have measured mountains the same way. And even how far away the moon is.\n\nEasy. For Gilli's peanuts, just double the day.\n\nThat's why a rule is wonderful. It takes you to any day you like, in one jump.\n\nZero! That's me again. Half a round, and you're level with the middle.\n\nThinkers argued about that for two thousand years, you know.\n\nNo need. Look. At one second the speed is two. At two seconds, four. At three seconds, six.\n\nFinding a rule like that has a big name, calculus. And you did it with a ball and a hill.\n\nYou could, गिल्ली. And now we can prove it.\n\nEven half of my sister is as big as my sister. That's दीदी for you.\n\nदीदी, was I very small when I left home?"
+ },
+ {
+  "name": "adv2_gilli1",
+  "role": "gilli",
+  "voice_id": "XvLoeRMiL61xTijlXYxl",
+  "lines": [
+   {
+    "ep": "num21",
+    "id": "n1",
+    "text": "Can you guess where a square root lives, without a long sum?",
+    "file": "eleven/mp3/gilli_0a739685672ac26f.mp3"
+   },
+   {
+    "ep": "num21",
+    "id": "n3",
+    "text": "Three and a bit. I'd bring four peanuts, to be safe.",
+    "file": "eleven/mp3/gilli_5bf7c090075db0f5.mp3"
+   },
+   {
+    "ep": "num22",
+    "id": "n1",
+    "text": "I made a corner too. My sides are four, five and six. Is it perfect?",
+    "file": "eleven/mp3/gilli_f853b5acec549352.mp3"
+   },
+   {
+    "ep": "num22",
+    "id": "n2",
+    "text": "So that's why I wobbled! Pass me the rope.",
+    "file": "eleven/mp3/gilli_abbff1f51e7c6f6e.mp3"
+   },
+   {
+    "ep": "num22",
+    "id": "r1",
+    "text": "My grandmother is coming tonight! She can't see me wobble!",
+    "file": "eleven/mp3/gilli_851ed7ed5dc79ac4.mp3"
+   },
+   {
+    "ep": "num23",
+    "id": "m3",
+    "text": "Then I'm not getting in. I have very small legs!",
+    "file": "eleven/mp3/gilli_e75bc1bf650c6eea.mp3"
+   },
+   {
+    "ep": "num23",
+    "id": "r2",
+    "text": "And what if we stop for a समोसा on the way?",
+    "file": "eleven/mp3/gilli_981b3af827af4a88.mp3"
+   },
+   {
+    "ep": "num24",
+    "id": "m1",
+    "text": "Dadi's mango pickle! It took her the whole summer!",
+    "file": "eleven/mp3/gilli_941a64a531b3b592.mp3"
+   },
+   {
+    "ep": "num24",
+    "id": "r1",
+    "text": "Zero and four. So the ball touches the ground only twice?",
+    "file": "eleven/mp3/gilli_4c0947e49ecafb48.mp3"
+   },
+   {
+    "ep": "num25",
+    "id": "n1",
+    "text": "What about a dice? I always want a six!",
+    "file": "eleven/mp3/gilli_c48396475e3888d7.mp3"
+   },
+   {
+    "ep": "num25",
+    "id": "n3",
+    "text": "So nobody owes me a six?",
+    "file": "eleven/mp3/gilli_1c1336806d6d98d4.mp3"
+   },
+   {
+    "ep": "num25",
+    "id": "r3",
+    "text": "Good. Nobody likes to be pushed.",
+    "file": "eleven/mp3/gilli_32ea5a6d8be135c2.mp3"
+   },
+   {
+    "ep": "num26",
+    "id": "m1",
+    "text": "My house is in that tree! My whole peanut room is up there!",
+    "file": "eleven/mp3/gilli_c546f37fa8116698.mp3"
+   },
+   {
+    "ep": "num26",
+    "id": "n1",
+    "text": "Can a shadow measure anything? Can it measure बबलू?",
+    "file": "eleven/mp3/gilli_38a498d1b029819b.mp3"
+   },
+   {
+    "ep": "num26",
+    "id": "r3",
+    "text": "And has anyone measured the moon for peanuts?",
+    "file": "eleven/mp3/gilli_56e9abc26b86d453.mp3"
+   },
+   {
+    "ep": "num27",
+    "id": "m3",
+    "text": "No, thank you. Day four is eight peanuts, and I promised eight.",
+    "file": "eleven/mp3/gilli_1a5699c87a548c63.mp3"
+   },
+   {
+    "ep": "num27",
+    "id": "w4",
+    "text": "Two hundred, in one day? I'd need a bigger tree!",
+    "file": "eleven/mp3/gilli_cab1a4f52805c109.mp3"
+   },
+   {
+    "ep": "num27",
+    "id": "r1",
+    "text": "I'm small. So I'll start small.",
+    "file": "eleven/mp3/gilli_4333dc957619a41b.mp3"
+   },
+   {
+    "ep": "num28",
+    "id": "m1",
+    "text": "I can see my house! I don't want to see my house. I want to be in my house!",
+    "file": "eleven/mp3/gilli_c71274377352cc30.mp3"
+   },
+   {
+    "ep": "num28",
+    "id": "m3",
+    "text": "One. Two. Oh no. I dropped one.",
+    "file": "eleven/mp3/gilli_96fd7fd809ec4d54.mp3"
+   },
+   {
+    "ep": "num28",
+    "id": "r1",
+    "text": "Is anyone still down there?",
+    "file": "eleven/mp3/gilli_77f58c0fa5b59d34.mp3"
+   },
+   {
+    "ep": "num29",
+    "id": "m1",
+    "text": "Standing still? But I can see it moving!",
+    "file": "eleven/mp3/gilli_9a7ec03da77e6629.mp3"
+   },
+   {
+    "ep": "num29",
+    "id": "r2",
+    "text": "I told you. I could see it moving.",
+    "file": "eleven/mp3/gilli_78ad91af50f5c681.mp3"
+   }
+  ],
+  "prompt": "Can you guess where a square root lives, without a long sum?\n\nThree and a bit. I'd bring four peanuts, to be safe.\n\nI made a corner too. My sides are four, five and six. Is it perfect?\n\nSo that's why I wobbled! Pass me the rope.\n\nMy grandmother is coming tonight! She can't see me wobble!\n\nThen I'm not getting in. I have very small legs!\n\nAnd what if we stop for a समोसा on the way?\n\nDadi's mango pickle! It took her the whole summer!\n\nZero and four. So the ball touches the ground only twice?\n\nWhat about a dice? I always want a six!\n\nSo nobody owes me a six?\n\nGood. Nobody likes to be pushed.\n\nMy house is in that tree! My whole peanut room is up there!\n\nCan a shadow measure anything? Can it measure बबलू?\n\nAnd has anyone measured the moon for peanuts?\n\nNo, thank you. Day four is eight peanuts, and I promised eight.\n\nTwo hundred, in one day? I'd need a bigger tree!\n\nI'm small. So I'll start small.\n\nI can see my house! I don't want to see my house. I want to be in my house!\n\nOne. Two. Oh no. I dropped one.\n\nIs anyone still down there?\n\nStanding still? But I can see it moving!\n\nI told you. I could see it moving."
+ },
+ {
+  "name": "adv2_narrator1",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "ep": "num21",
+    "id": "q4",
+    "text": "The square root of ten. Which two numbers does it sit between?",
+    "file": "eleven/mp3/narrator_b6a1ba64bd6936ef.mp3"
+   },
+   {
+    "ep": "num22",
+    "id": "m3",
+    "text": "They pulled the rope tight, and there it was. A corner as neat as the corner of a book.",
+    "file": "eleven/mp3/narrator_568e5634e8447d28.mp3"
+   },
+   {
+    "ep": "num22",
+    "id": "q4",
+    "text": "Four fours and five fives make forty one. Six sixes are thirty six. Is it a perfect corner?",
+    "file": "eleven/mp3/narrator_9ada7d4602f77919.mp3"
+   },
+   {
+    "ep": "num23",
+    "id": "n1",
+    "text": "Just then a second auto stopped. Nothing to start, it said, but fifteen rupees for every kilometre.",
+    "file": "eleven/mp3/narrator_ce921638b35db31b.mp3"
+   },
+   {
+    "ep": "num23",
+    "id": "q4",
+    "text": "Seven kilometres, at fifteen rupees each. What is the fare?",
+    "file": "eleven/mp3/narrator_cf786a5666a727c2.mp3"
+   },
+   {
+    "ep": "num24",
+    "id": "q4",
+    "text": "The height is five times t, times four minus t. Put in one second. How high is the ball?",
+    "file": "eleven/mp3/narrator_5ebe8917ce14feb4.mp3"
+   },
+   {
+    "ep": "num25",
+    "id": "q4",
+    "text": "A dice has six sides, and each is just as likely. What is the chance of a six?",
+    "file": "eleven/mp3/narrator_337de2f1614278df.mp3"
+   },
+   {
+    "ep": "num26",
+    "id": "q4",
+    "text": "Babloo's shadow is two point six metres long, twice as long as he is. How tall is बबलू?",
+    "file": "eleven/mp3/narrator_871980923390359b.mp3"
+   },
+   {
+    "ep": "num27",
+    "id": "m1",
+    "text": "By day four Gilli's paws were sore, and the pile still looked very small.",
+    "file": "eleven/mp3/narrator_c0a9c89f29c4eb83.mp3"
+   },
+   {
+    "ep": "num27",
+    "id": "q4",
+    "text": "The rule is two times the day. How many peanuts on day one hundred?",
+    "file": "eleven/mp3/narrator_46ec3101da39a55b.mp3"
+   },
+   {
+    "ep": "num28",
+    "id": "n1",
+    "text": "Slowly, slowly, they turned the great wheel. And the ladder touched her seat.",
+    "file": "eleven/mp3/narrator_425d1b9f23fe5649.mp3"
+   },
+   {
+    "ep": "num28",
+    "id": "q4",
+    "text": "After half a round, the arm points straight out to the other side. How far above the middle is the seat?",
+    "file": "eleven/mp3/narrator_2891d3eba3393b00.mp3"
+   },
+   {
+    "ep": "num29",
+    "id": "q4",
+    "text": "One gives two. Two gives four. Three gives six. What is the speed at five seconds?",
+    "file": "eleven/mp3/narrator_2b0d2e1ee829aeab.mp3"
+   },
+   {
+    "ep": "num30",
+    "id": "q4",
+    "text": "Every number holds hands with its double. Who does number ten hold hands with?",
+    "file": "eleven/mp3/narrator_6f8a62e4ab17e695.mp3"
+   }
+  ],
+  "prompt": "The square root of ten. Which two numbers does it sit between?\n\nThey pulled the rope tight, and there it was. A corner as neat as the corner of a book.\n\nFour fours and five fives make forty one. Six sixes are thirty six. Is it a perfect corner?\n\nJust then a second auto stopped. Nothing to start, it said, but fifteen rupees for every kilometre.\n\nSeven kilometres, at fifteen rupees each. What is the fare?\n\nThe height is five times t, times four minus t. Put in one second. How high is the ball?\n\nA dice has six sides, and each is just as likely. What is the chance of a six?\n\nBabloo's shadow is two point six metres long, twice as long as he is. How tall is बबलू?\n\nBy day four Gilli's paws were sore, and the pile still looked very small.\n\nThe rule is two times the day. How many peanuts on day one hundred?\n\nSlowly, slowly, they turned the great wheel. And the ladder touched her seat.\n\nAfter half a round, the arm points straight out to the other side. How far above the middle is the seat?\n\nOne gives two. Two gives four. Three gives six. What is the speed at five seconds?\n\nEvery number holds hands with its double. Who does number ten hold hands with?"
+ },
+ {
+  "name": "adv2_babloo1",
+  "role": "babloo",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "lines": [
+   {
+    "ep": "num21",
+    "id": "w4",
+    "text": "Three threes are nine, and four fours are sixteen. Ten is in between. So it's three and a bit!",
+    "file": "eleven/mp3/babloo_03c2753f58800cf0.mp3"
+   },
+   {
+    "ep": "num21",
+    "id": "r1",
+    "text": "So where does it live, this number with no end?",
+    "file": "eleven/mp3/babloo_b737917325b8235c.mp3"
+   },
+   {
+    "ep": "num22",
+    "id": "m1",
+    "text": "So any rope with twelve equal parts can do this?",
+    "file": "eleven/mp3/babloo_6dee3e97fd6f9b58.mp3"
+   },
+   {
+    "ep": "num23",
+    "id": "m1",
+    "text": "I'll just ask him the fare at every corner.",
+    "file": "eleven/mp3/babloo_c0ea08556413b805.mp3"
+   },
+   {
+    "ep": "num23",
+    "id": "n2",
+    "text": "Nothing to start? That must be cheaper!",
+    "file": "eleven/mp3/babloo_b9fc7f12b2dc31af.mp3"
+   },
+   {
+    "ep": "num23",
+    "id": "r1",
+    "text": "I can see the big wheel already, in my head!",
+    "file": "eleven/mp3/babloo_71aa60d3d30a91b5.mp3"
+   },
+   {
+    "ep": "num24",
+    "id": "m2",
+    "text": "I'll catch it. I just need to know how long I've got!",
+    "file": "eleven/mp3/babloo_0ac65ce3ac8f5515.mp3"
+   },
+   {
+    "ep": "num24",
+    "id": "m4",
+    "text": "It doesn't feel like a lot!",
+    "file": "eleven/mp3/babloo_cdcd2d90215cc4e1.mp3"
+   },
+   {
+    "ep": "num24",
+    "id": "r3",
+    "text": "Then I want to be there when it comes home.",
+    "file": "eleven/mp3/babloo_e3297dadcbfef979.mp3"
+   },
+   {
+    "ep": "num25",
+    "id": "m1",
+    "text": "Only half? But my hand was feeling so lucky.",
+    "file": "eleven/mp3/babloo_776685b9982c8516.mp3"
+   },
+   {
+    "ep": "num25",
+    "id": "w4",
+    "text": "One side out of six. So a six is much harder to get than heads.",
+    "file": "eleven/mp3/babloo_4ac07c5b4611eece.mp3"
+   },
+   {
+    "ep": "num25",
+    "id": "r1",
+    "text": "So every toss is new. The old tails don't count at all?",
+    "file": "eleven/mp3/babloo_6c2bbd82f5bae1e8.mp3"
+   },
+   {
+    "ep": "num26",
+    "id": "w4",
+    "text": "One point three metres! I've grown! Last year I was one point two.",
+    "file": "eleven/mp3/babloo_fd6a1ee479e76f3d.mp3"
+   },
+   {
+    "ep": "num26",
+    "id": "r1",
+    "text": "A stick, a shadow and an angle. We measured a whole temple!",
+    "file": "eleven/mp3/babloo_17f6ba7205215a8c.mp3"
+   },
+   {
+    "ep": "num27",
+    "id": "m2",
+    "text": "Can I carry some for you?",
+    "file": "eleven/mp3/babloo_e7ff154efc6fe847.mp3"
+   },
+   {
+    "ep": "num27",
+    "id": "r2",
+    "text": "But a hundred is so far away!",
+    "file": "eleven/mp3/babloo_68d9a3e3de249dc8.mp3"
+   },
+   {
+    "ep": "num28",
+    "id": "m2",
+    "text": "Hold on, गिल्ली! Close your eyes and count peanuts!",
+    "file": "eleven/mp3/babloo_60aa6339b09170d9.mp3"
+   },
+   {
+    "ep": "num28",
+    "id": "n2",
+    "text": "And if they had turned it further, half a round from the side?",
+    "file": "eleven/mp3/babloo_bb1dc32a8a1263bd.mp3"
+   },
+   {
+    "ep": "num29",
+    "id": "m2",
+    "text": "In a photo it's standing still. But the ball isn't.",
+    "file": "eleven/mp3/babloo_35b24d1d14d5c00e.mp3"
+   },
+   {
+    "ep": "num29",
+    "id": "w4",
+    "text": "Ten! The speed is always double the time!",
+    "file": "eleven/mp3/babloo_55b0f03e90e886b2.mp3"
+   },
+   {
+    "ep": "num30",
+    "id": "m1",
+    "text": "So if I count for my whole life, I'll never finish?",
+    "file": "eleven/mp3/babloo_b93ff4e6769db1c5.mp3"
+   },
+   {
+    "ep": "num30",
+    "id": "n1",
+    "text": "अनंत, are there more counting numbers, or more even numbers?",
+    "file": "eleven/mp3/babloo_a2d7099b6e0cd721.mp3"
+   }
+  ],
+  "prompt": "Three threes are nine, and four fours are sixteen. Ten is in between. So it's three and a bit!\n\nSo where does it live, this number with no end?\n\nSo any rope with twelve equal parts can do this?\n\nI'll just ask him the fare at every corner.\n\nNothing to start? That must be cheaper!\n\nI can see the big wheel already, in my head!\n\nI'll catch it. I just need to know how long I've got!\n\nIt doesn't feel like a lot!\n\nThen I want to be there when it comes home.\n\nOnly half? But my hand was feeling so lucky.\n\nOne side out of six. So a six is much harder to get than heads.\n\nSo every toss is new. The old tails don't count at all?\n\nOne point three metres! I've grown! Last year I was one point two.\n\nA stick, a shadow and an angle. We measured a whole temple!\n\nCan I carry some for you?\n\nBut a hundred is so far away!\n\nHold on, गिल्ली! Close your eyes and count peanuts!\n\nAnd if they had turned it further, half a round from the side?\n\nIn a photo it's standing still. But the ball isn't.\n\nTen! The speed is always double the time!\n\nSo if I count for my whole life, I'll never finish?\n\nअनंत, are there more counting numbers, or more even numbers?"
+ },
+ {
+  "name": "adv2_ananta1",
+  "role": "ananta",
+  "voice_id": "Rg5w9usCZCJdEdW501zk",
+  "lines": [
+   {
+    "ep": "num30",
+    "id": "m2",
+    "text": "Never. And isn't that lovely? Nobody can ever use up all the numbers.",
+    "file": "eleven/mp3/ananta_a7cb29329bf1b0b2.mp3"
+   },
+   {
+    "ep": "num30",
+    "id": "n2",
+    "text": "Let them hold hands. One with two. Two with four. Three with six. Every number with its double.",
+    "file": "eleven/mp3/ananta_afb5796d2e4160ac.mp3"
+   },
+   {
+    "ep": "num30",
+    "id": "r2",
+    "text": "You were nothing at all, शून्य. And I missed you every single day.",
+    "file": "eleven/mp3/ananta_5fe211ac2a6802b8.mp3"
+   }
+  ],
+  "prompt": "Never. And isn't that lovely? Nobody can ever use up all the numbers.\n\nLet them hold hands. One with two. Two with four. Three with six. Every number with its double.\n\nYou were nothing at all, शून्य. And I missed you every single day."
+ }
+]

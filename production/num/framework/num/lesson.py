@@ -249,8 +249,13 @@ def teach(EP, name, ids, steps, who='shunya', music='playful', pre=0.3, post=0.5
                    fig_a=fig_a, number=number, number_k=number_k, cam=fixed(540, 960, 1.0), actors=_low(EP, ids, who), **kw)
 
 
-def sum_(EP, n, line, q, opts, ans, pic=(), who='shunya'):
-    """One sum for the children: the narrator reads it, "Is it A, B, or C?", 10 s to answer, the right choice."""
+def sum_(EP, n, line, q, opts, ans, pic=(), who='shunya', reel=True):
+    """One sum for the children: the narrator reads it, "Is it A, B, or C?", 10 s to answer, the right choice.
+    n is only for reading the story: the sums number themselves in order, also in the Reel copy, which leaves out the
+    ones with reel=False."""
+    if REEL and not reel:
+        return None
+    n = 1 + sum(1 for s in EP.shots if getattr(s, 'quiz', None))
     pid = f'pick{n}'
     if pid not in EP.L:
         lines(EP, [(pid, 'narrator', 'curious', PICK)])

@@ -28,18 +28,36 @@ lines(EP, [
     ('h', 'narrator', 'kind', "Little one, even the tallest ones need to lean on somebody sometimes. That's not weak. That's how they stay standing."),
     ('z', 'shunya', 'sure', "Ask the shadow, or ask the angle."),
 ])
+# the longer website story (Kunal, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
+lines(EP, [
+    ('m1', 'gilli', 'scared', "My house is in that tree! My whole peanut room is up there!"),
+    ('m2', 'noor', 'kind', "We'll save it, Gilli. But first we have to know how far the tree can fall."),
+    ('n1', 'gilli', 'curious', "Can a shadow measure anything? Can it measure Babloo?"),
+    ('q4', 'narrator', 'curious', "Babloo's shadow is two point six metres long, twice as long as he is. How tall is Babloo?"),
+    ('w4', 'babloo', 'proud', "One point three metres! I've grown! Last year I was one point two."),
+    ('n2', 'shunya', 'smug', "Come back in the evening, and your shadow will be as long as the lane. But you'll still be you."),
+    ('r1', 'babloo', 'surprised', "A stick, a shadow and an angle. We measured a whole temple!"),
+    ('r2', 'shunya', 'kind', "People have measured mountains the same way. And even how far away the moon is."),
+    ('r3', 'gilli', 'curious', "And has anyone measured the moon for peanuts?"),
+])
 S = lambda **k: ('sight', k)
 SH = lambda t: S(shadow=True, base=('2 m', '16 m'), height=('1 m', t))
 scene(EP, 'open', ['a1', 'a2'], 'dadi noor', 'lane', music='playful')
 scene(EP, 'climb', ['a3'], 'babloo dadi', 'lane')
 cliffhanger(EP, ['c1'], 'noor babloo', 'lane')
+scene(EP, 'house', ['m1', 'm2'], 'gilli noor', 'lane', reel=False)
 teach(EP, 't1s', ['t1', 't2'], [('t1', 0.2, SH('?'), None), ('t1', 0.7, None, '1 m : 2 m'), ('t2', 0.5, None, 'shadow = 2 × height')], 'shunya')
 sum_(EP, 1, 'q1', "The tree's shadow is 16 m. How tall is the tree?", ['8 m', '16 m', '32 m'], 0, pic=['?', '×', '2', '=', '16'])
 teach(EP, 'w1s', ['w1', 't3'], [('w1', 0.0, SH('8 m'), '16 ÷ 2 = 8 m')], 'noor babloo')
 teach(EP, 't4s', ['t4'], [('t4', 0.1, S(deg=45, base='8 m', height='?'), None), ('t4', 0.6, None, '45° : height = distance')], 'shunya')
 sum_(EP, 2, 'q2', 'She stands 8 m away and looks up at 45°. How tall is the tree?', ['4 m', '8 m', '45 m'], 1, pic=['45°', ',', '8 m', ',', '?'])
 teach(EP, 'w2s', ['w2'], [('w2', 0.0, S(deg=45, base='8 m', height='8 m'), '8 m < 10 m')], 'noor shunya')
+scene(EP, 'anything', ['n1'], 'gilli babloo', 'lane', reel=False)
+sum_(EP, 0, 'q4', "Babloo's shadow is 2.6 m, twice his height. How tall is he?", ['1.3 m', '2.6 m', '5.2 m'], 0, pic=['?', '×', '2', '=', '2.6'], reel=False)
+teach(EP, 'w4s', ['w4'], [('w4', 0.0, S(shadow=True, base=('2 m', '2.6 m'), height=('1 m', '1.3 m')), '2.6 ÷ 2 = 1.3 m')], 'babloo gilli', reel=False)
+scene(EP, 'evening', ['n2'], 'shunya babloo', 'lane', reel=False)
 teach(EP, 't5s', ['t5'], [('t5', 0.1, S(deg=60, base='10 m', height='?', tower=True), None), ('t5', 0.6, None, 'tan 60° ≈ 1.7')], 'shunya', reel=False)
 sum_(EP, 3, 'q3', 'The tower is 10 m away, at 60°. 10 × 1.7 = ?', ['11.7 m', '17 m', '60 m'], 1, pic=['10', '×', '1.7', '=', '?'])
 teach(EP, 'w3s', ['w3'], [('w3', 0.0, S(deg=60, base='10 m', height='17 m', tower=True), '10 × 1.7 = 17 m')], 'babloo shunya')
+scene(EP, 'warm', ['r1', 'r2', 'r3'], 'babloo shunya gilli', 'lane', reel=False)
 finish(EP, ['e1', 'e2'], 'h', 'z', 'dadi noor babloo', 'lane', tod='sunset')

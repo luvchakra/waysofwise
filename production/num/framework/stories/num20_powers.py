@@ -29,6 +29,20 @@ lines(EP, [
     ('h', 'narrator', 'kind', "Little one, small things grow big when they double. One kind word, passed on to two, then four. Will you start it today?"),
     ('z', 'shunya', 'sure', "Double, and double, and double again."),
 ])
+# the longer website story (Kunal, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
+lines(EP, [
+    ('n1', 'noor', 'thinking', "How much rice have we used so far? One, two, four and eight."),
+    ('q4', 'narrator', 'curious', "One and two and four and eight. How many grains is that all together?"),
+    ('w4', 'noor', 'surprised', "Fifteen. Just one less than the next square!"),
+    ('n2', 'shunya', 'smug', "It always is. The next square alone holds more than all the squares before it."),
+    ('m1', 'dadi_n', 'happy', "But thirty two grains isn't even one spoon! Keep going, beta, keep going."),
+    ('m2', 'shunya', 'worried', "That's just what the king said, in the old story."),
+    ('m3', 'babloo', 'curious', "What king?"),
+    ('m4', 'shunya', 'wonder', "The one who promised this very prize to the man who gave him chess. He laughed at first, too."),
+    ('r1', 'gilli', 'scared', "The whole world's rice? Where would we even put it?"),
+    ('r2', 'dadi_n', 'surprised', "And I said done, without counting. My own khata is laughing at me."),
+    ('r3', 'shunya', 'kind', "Doubling is very quiet at first, Dadi. Then it roars."),
+])
 CH = lambda n: ('chess', dict(n=n))
 scene(EP, 'open', ['a1', 'a2'], 'babloo dadi', 'shop', music='playful', jump='babloo')
 scene(EP, 'wish', ['a3', 'a4'], 'babloo dadi', 'shop')
@@ -38,7 +52,12 @@ sum_(EP, 1, 'q1', '1, 2, 4, 8... how many grains on the fifth square?', ['10', '
 teach(EP, 'w1s', ['w1', 't2'], [('w1', 0.0, CH(5), '8 × 2 = 16'), ('t2', 0.3, ('words', dict(rows=['2 × 2 = 4', '2 × 2 × 2 = 8'])), 'powers of 2')], 'noor shunya')
 sum_(EP, 2, 'q2', '2 to the power 5 = 2 × 2 × 2 × 2 × 2. What is it?', ['10', '25', '32'], 2, pic=['2', '×', '2', '×', '2', '×', '2', '×', '2'])
 teach(EP, 'w2s', ['w2'], [('w2', 0.0, ('words', dict(rows=['2, 4, 8, 16, 32'], size=80)), None), ('w2', 0.6, None, '2 to the power 5 = 32')], 'babloo shunya')
+scene(EP, 'sofar', ['n1'], 'noor babloo', 'shop', reel=False)
+sum_(EP, 0, 'q4', 'How many grains are on the first four squares?', ['14', '15', '16'], 1, pic=['1', '+', '2', '+', '4', '+', '8'], reel=False)
+teach(EP, 'w4s', ['w4', 'n2'], [('w4', 0.0, CH(4), '1 + 2 + 4 + 8 = 15'), ('n2', 0.2, CH(5), 'next square: 16')], 'noor shunya', reel=False)
+scene(EP, 'king', ['m1', 'm2', 'm3', 'm4'], 'babloo shunya dadi', 'shop', reel=False)
 teach(EP, 't3s', ['t3'], [('t3', 0.0, CH(11), None)], 'noor', reel=False)
 sum_(EP, 3, 'q3', 'Square 11 has 1024 grains. How many on square 12?', ['1026', '1124', '2048'], 2, pic=['1024', '×', '2', '=', '?'])
 teach(EP, 'w3s', ['w3', 'e1'], [('w3', 0.0, CH(12), '1024 × 2 = 2048'), ('e1', 0.0, CH(30), '')], 'babloo shunya')
+scene(EP, 'warm', ['r1', 'r2', 'r3'], 'gilli shunya dadi', 'shop', reel=False)
 finish(EP, ['e2', 'e3'], 'h', 'z', 'noor babloo dadi', 'shop')

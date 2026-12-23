@@ -28,6 +28,20 @@ lines(EP, [
     ('h', 'narrator', 'kind', "Little one, luck has no memory. A bad day doesn't mean tomorrow will be bad. Every new day is a fresh toss."),
     ('z', 'shunya', 'sure', "The coin doesn't remember."),
 ])
+# the longer website story (Kunal, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
+lines(EP, [
+    ('m1', 'babloo', 'curious', "Only half? But my hand was feeling so lucky."),
+    ('m2', 'noor', 'kind', "Your hand hits sixes, Babloo. But the coin has never met your hand."),
+    ('n1', 'gilli', 'curious', "What about a dice? I always want a six!"),
+    ('q4', 'narrator', 'curious', "A dice has six sides, and each is just as likely. What is the chance of a six?"),
+    ('w4', 'babloo', 'thinking', "One side out of six. So a six is much harder to get than heads."),
+    ('n2', 'shunya', 'kind', "And if you roll ten times without a six, it's still one out of six. A dice doesn't remember, either."),
+    ('n3', 'gilli', 'small', "So nobody owes me a six?"),
+    ('n4', 'noor', 'happy', "Nobody at all. But it's fun to hope!"),
+    ('r1', 'babloo', 'thinking', "So every toss is new. The old tails don't count at all?"),
+    ('r2', 'shunya', 'sure', "They happened. But they can't push the coin."),
+    ('r3', 'gilli', 'happy', "Good. Nobody likes to be pushed."),
+])
 C = lambda *r, **k: ('coins', dict(rows=r, **k))
 scene(EP, 'open', ['a1', 'a2'], 'gilli babloo', 'lane', music='playful', sfx=[(0.4, 'ting')])
 scene(EP, 'due', ['a3'], 'gilli babloo', 'lane')
@@ -35,10 +49,16 @@ cliffhanger(EP, ['c1', 'c2'], 'babloo noor', 'lane')
 teach(EP, 't1s', ['t1'], [('t1', 0.3, C('HT'), None)], 'shunya')
 sum_(EP, 1, 'q1', 'You toss one fair coin. What is the chance of heads?', ['1 out of 1', '1 out of 2', '1 out of 4'], 1, pic=[('ht', 1, 'H'), '?', ('ht', 1, 'T')])
 teach(EP, 'w1s', ['w1'], [('w1', 0.0, C('H', 'T', win=0), '1 out of 2 = 1/2')], 'noor shunya')
+scene(EP, 'lucky', ['m1', 'm2'], 'babloo noor', 'lane', reel=False)
 teach(EP, 't2s', ['t2'], [('t2', 0.0, C('TTTT?'), None)], 'babloo shunya', reel=False)
 sum_(EP, 2, 'q2', '4 tails in a row. What is the chance of heads now?', ['less than 1/2', 'exactly 1/2', 'more than 1/2'], 1, pic=[('ht', 4, 'T'), '?'])
 teach(EP, 'w2s', ['w2'], [('w2', 0.0, C('TTTT?'), 'still 1/2')], 'shunya babloo')
+scene(EP, 'warm', ['r1', 'r2', 'r3'], 'babloo shunya gilli', 'lane', reel=False)
 scene(EP, 'two', ['t3'], 'gilli shunya', 'lane', reel=False)
 sum_(EP, 3, 'q3', 'Two coins: HH, HT, TH, TT. What is the chance of two heads?', ['1/2', '1/3', '1/4'], 2, pic=[('ht', 2, 'H'), '=', '?'])
 teach(EP, 'w3s', ['w3'], [('w3', 0.0, C('HH', 'HT', 'TH', 'TT', win=0), None), ('w3', 0.7, None, '1 out of 4')], 'noor shunya')
+scene(EP, 'dice', ['n1'], 'gilli babloo', 'lane', reel=False)
+sum_(EP, 0, 'q4', 'A dice has 6 sides. What is the chance of a 6?', ['1 out of 2', '1 out of 6', '6 out of 6'], 1, pic=['1', '2', '3', '4', '5', '6'], reel=False)
+teach(EP, 'w4s', ['w4', 'n2'], [('w4', 0.0, ('words', dict(rows=['1  2  3  4  5  6'], size=80)), None), ('w4', 0.3, None, '1 out of 6 = 1/6'), ('n2', 0.4, None, 'still 1/6')], 'babloo shunya', reel=False)
+scene(EP, 'hope', ['n3', 'n4'], 'gilli noor', 'lane', reel=False)
 finish(EP, ['e1', 'e2', 'e3'], 'h', 'z', 'noor babloo', 'lane')

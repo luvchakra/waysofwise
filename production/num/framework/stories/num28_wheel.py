@@ -28,11 +28,25 @@ lines(EP, [
     ('h', 'narrator', 'kind', "Little one, some days you're at the top, and some days at the bottom. The wheel keeps turning. Hold on, and enjoy the view."),
     ('z', 'shunya', 'sure', "Round and round makes a wave."),
 ])
+# the longer website story (Kunal, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
+lines(EP, [
+    ('m1', 'gilli', 'scared', "I can see my house! I don't want to see my house. I want to be in my house!"),
+    ('m2', 'babloo', 'kind', "Hold on, Gilli! Close your eyes and count peanuts!"),
+    ('m3', 'gilli', 'small', "One. Two. Oh no. I dropped one."),
+    ('n1', 'narrator', 'tense', "Slowly, slowly, they turned the great wheel. And the ladder touched her seat."),
+    ('n2', 'babloo', 'curious', "And if they had turned it further, half a round from the side?"),
+    ('q4', 'narrator', 'curious', "After half a round, the arm points straight out to the other side. How far above the middle is the seat?"),
+    ('w4', 'shunya', 'happy', "Zero! That's me again. Half a round, and you're level with the middle."),
+    ('n3', 'noor', 'wonder', "Up to the top, back to zero, down, and up again. Over and over."),
+    ('r1', 'gilli', 'small', "Is anyone still down there?"),
+    ('r2', 'noor', 'kind', "All of us, Gilli. Nobody's going home without you."),
+])
 W = lambda **k: ('wheel', k)
 BIG = lambda s=1.2: [('bigwheel', 640, 1450, s)]
 scene(EP, 'open', ['a1', 'a2'], 'noor gilli', 'lane', music='playful', props=BIG(), at={'noor': 190, 'gilli': 640}, lift={'gilli': (1168, 0.42)})
 scene(EP, 'stuck', ['a3'], 'babloo noor', 'lane')
 cliffhanger(EP, ['c1'], 'noor gilli', 'lane', props=BIG(), at={'noor': 190, 'gilli': 640}, lift={'gilli': (1168, 0.42)})
+scene(EP, 'count', ['m1', 'm2', 'm3'], 'babloo gilli', 'lane', props=BIG(), at={'babloo': 190, 'gilli': 640}, lift={'gilli': (1168, 0.42)}, reel=False)
 teach(EP, 't1s', ['t1'], [('t1', 0.0, ('words', dict(rows=['Aryabhata', 'the year 499'])), None), ('t1', 0.5, W(deg=360, R=''), 'one round = 360°')], 'shunya')
 sum_(EP, 1, 'q1', 'A quarter of a round is how many degrees?', ['45°', '90°', '180°'], 1, pic=['360°', '÷', '4', '=', '?'])
 teach(EP, 'w1s', ['w1', 't2'], [('w1', 0.0, W(deg=90, R=''), '360 ÷ 4 = 90°'), ('t2', 0.3, W(deg=90, frm=89.9), 'arm = 10 m')], 'noor shunya')
@@ -41,5 +55,9 @@ teach(EP, 'w2s', ['w2'], [('w2', 0.0, W(deg=90, frm=89.9, R='', height='10 m'), 
 teach(EP, 't3s', ['t3'], [('t3', 0.1, W(deg=30, frm=90), None), ('t3', 0.75, None, 'sin 30° = 1/2')], 'shunya')
 sum_(EP, 3, 'q3', 'The arm is 10 m. At 30° the height is half of it. How high?', ['3 m', '5 m', '30 m'], 1, pic=['10', '×', '1/2', '=', '?'])
 teach(EP, 'w3s', ['w3'], [('w3', 0.0, W(deg=30, frm=29.9, height='5 m'), '10 × 1/2 = 5 m')], 'noor shunya')
+scene(EP, 'warm', ['r1', 'r2'], 'noor babloo gilli', 'lane', props=BIG(), at={'noor': 190, 'babloo': 400, 'gilli': 640}, lift={'gilli': (1168, 0.42)}, reel=False)
+scene(EP, 'ladder', ['n1', 'n2'], 'babloo noor', 'lane', reel=False)
+sum_(EP, 0, 'q4', 'Half a round: the arm points to the other side. How far above the middle?', ['0 m', '5 m', '10 m'], 0, pic=['180°', ',', '10 m', ',', '?'], reel=False)
+teach(EP, 'w4s', ['w4', 'n3'], [('w4', 0.0, W(deg=180, frm=90, R=''), None), ('w4', 0.3, None, 'sin 180° = 0'), ('n3', 0.1, W(deg=360, frm=180, R='', slow=2.5), '0, 1, 0, −1, 0')], 'shunya noor', reel=False)
 teach(EP, 't4s', ['t4'], [('t4', 0.1, W(deg=360, R='', wave=True, slow=3.5), None)], 'shunya', reel=False)
 finish(EP, ['e1', 'e2', 'e3'], 'h', 'z', 'babloo gilli noor', 'lane')

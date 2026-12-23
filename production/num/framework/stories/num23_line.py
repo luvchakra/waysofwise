@@ -27,12 +27,27 @@ lines(EP, [
     ('h', 'narrator', 'kind', "Little one, a plan is a line you draw before you go. And don't forget to draw the way back home."),
     ('z', 'shunya', 'sure', "Start, then add the same each time."),
 ])
+# the longer website story (Kunal, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
+lines(EP, [
+    ('m1', 'babloo', 'smug', "I'll just ask him the fare at every corner."),
+    ('m2', 'noor', 'worried', "And if he says a hundred and ten, in the middle of the road?"),
+    ('m3', 'gilli', 'scared', "Then I'm not getting in. I have very small legs!"),
+    ('n1', 'narrator', 'kind', "Just then a second auto stopped. Nothing to start, it said, but fifteen rupees for every kilometre."),
+    ('n2', 'babloo', 'curious', "Nothing to start? That must be cheaper!"),
+    ('q4', 'narrator', 'curious', "Seven kilometres, at fifteen rupees each. What is the fare?"),
+    ('w4', 'noor', 'thinking', "One hundred and five. It starts lower, but its line climbs faster. We'll take the first auto."),
+    ('n3', 'shunya', 'kind', "For a short ride, the second one is cheaper. The two lines meet at six kilometres."),
+    ('r1', 'babloo', 'happy', "I can see the big wheel already, in my head!"),
+    ('r2', 'gilli', 'curious', "And what if we stop for a samosa on the way?"),
+    ('r3', 'noor', 'smug', "Then our money stops too, Gilli. Seven kilometres, and not a rupee more."),
+])
 PL = lambda **k: ('plane', dict(dict(xr=(0, 7), yr=(0, 100), ystep=20, xname='kilometres', yname='rupees'), **k))
 FN = lambda x: 30 + 10 * x
 AUTO = ('auto', 760, 1600, 1.0)
 scene(EP, 'open', ['a1', 'a2'], 'noor babloo', 'lane', music='playful', props=[AUTO], at={'noor': 170, 'babloo': 410}, sfx=[(0.3, 'scooter')])
 scene(EP, 'halfway', ['a3'], 'gilli noor', 'lane')
 cliffhanger(EP, ['c1'], 'noor babloo', 'lane')
+scene(EP, 'corner', ['m1', 'm2', 'm3'], 'babloo gilli noor', 'lane', reel=False)
 teach(EP, 't1s', ['t1'], [('t1', 0.25, PL(), None), ('t1', 0.5, PL(pts=[(0, 30)]), '0 km : ₹30'), ('t1', 0.85, PL(pts=[(0, 30), (1, 40)]), '1 km : ₹40')], 'shunya')
 sum_(EP, 1, 'q1', '₹30 to start, ₹10 for each km. What is the fare for 2 km?', ['₹40', '₹50', '₹60'], 1, pic=['30', '+', '10', '×', '2', '=', '?'])
 teach(EP, 'w1s', ['w1', 't2'], [('w1', 0.0, PL(pts=[(0, 30), (1, 40), (2, 50)]), '30 + 20 = 50'), ('t2', 0.1, PL(pts=[(0, 30), (1, 40), (2, 50)], fn=FN), 'fare = 30 + 10 × km')], 'babloo shunya')
@@ -40,4 +55,8 @@ sum_(EP, 2, 'q2', 'Follow the line to 5 km. What is the fare?', ['₹50', '₹80
 teach(EP, 'w2s', ['w2', 't3'], [('w2', 0.0, PL(fn=FN, drop=(5, 80)), '5 km : ₹80')], 'noor gilli')
 sum_(EP, 3, 'q3', 'They have ₹100. How many km can they go?', ['7 km', '10 km', '13 km'], 0, pic=['30', '+', '10', '×', '?', '=', '100'])
 teach(EP, 'w3s', ['w3'], [('w3', 0.0, PL(fn=FN, drop=(7, 100)), '100 − 30 = 70'), ('w3', 0.6, None, '70 ÷ 10 = 7 km')], 'noor shunya')
+scene(EP, 'warm', ['r1', 'r2', 'r3'], 'babloo gilli noor', 'lane', reel=False)
+scene(EP, 'second', ['n1', 'n2'], 'noor babloo', 'lane', props=[AUTO], at={'noor': 170, 'babloo': 410}, reel=False, sfx=[(0.3, 'scooter')])
+sum_(EP, 0, 'q4', '₹0 to start, ₹15 for each km. What is the fare for 7 km?', ['₹100', '₹105', '₹115'], 1, pic=['7', '×', '15', '=', '?'], reel=False)
+teach(EP, 'w4s', ['w4', 'n3'], [('w4', 0.0, PL(yr=(0, 120), fn=lambda x: 15 * x, drop=(7, 105)), '7 × 15 = 105'), ('n3', 0.4, ('words', dict(rows=['30 + 10 × 6 = 90', '15 × 6 = 90'])), 'same at 6 km')], 'noor shunya', reel=False)
 finish(EP, ['e1', 'e2', 'e3'], 'h', 'z', 'babloo noor shunya', 'lane', props=[('bigwheel', 540, 820, 0.9)])
