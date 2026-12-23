@@ -104,7 +104,8 @@ def haldi_strips(ctx, x, y, s=1.0, t=0.0, k=0.0, n=4, names=True):
             ellipse(ctx, cx, y - 200 * s, 48 * s * kk, 84 * s * kk)
             setc(ctx, mix('#f6c62e', '#b92b1f', base) if base else '#eab92a'); ctx.fill()
         if names:
-            _stext(ctx, nm, cx, y - 5 * s, (28 if len(nm) > 6 else 34) * s, INK, 1.0, font='Kalam')
+            for j, w in enumerate(reversed(nm.split())):      # above the strip: below it the dark counter hides them
+                _tag(ctx, w, cx, y - (392 + 52 * j) * s, 38 * s)
 
 
 def ant(ctx, x, y, s=1.0, t=0.0):
