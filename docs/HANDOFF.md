@@ -85,12 +85,12 @@ Published = entries in the series JSON. Planned = `const SEASONS` in the series 
 | The Ways of English (`eng.json`, `eng01`..) | 30 (Basic, Intermediate and Advanced complete) | 30 | All 30 made and live: eng11-22 and eng23-30 on 2026-12-23, full length (5:03 to 5:29), ElevenLabs voices (every line committed in `production/eng/framework/eleven/mp3/`, never regenerate). |
 | The Ways of Computers (`comp.json`, `cmp01`..) | 30 (all three levels complete) | 30 | Finished 2026-12-23. cmp01-10 Basic, cmp11-20 Intermediate, cmp21-30 Advanced: all public, no flags, 5:02 to 9:56 each. The new levels are staged from data (`story_<id>.py`, `stage.py`); voices are long ElevenLabs takes cut into lines (never order them again), see `docs/rules/series/computers.md`. |
 | The Ways of Numbers (`num.json`, `num01`..) | 30 (all three levels complete) | 30 | Finished 2026-12-23. num01-10 Basic, num11-20 Intermediate, num21-30 Advanced: all public, no flags, series intro and sums with tap-to-answer (four sums in num11-30). The older levels use `num/lesson.py` and `num/figs.py`; voices are long ElevenLabs takes cut into lines (about 19,700 credits, never order them again), see `docs/rules/series/numbers.md`. |
-| The Ways of Money (`mon.json`, `mon01`..) | 10 (Season 1 complete) | 30 | Eps 2-10 made and live 2026-12-20 (PRs 232, 233, 235, 236 and this one): new kit parts, `mon-render.yml`, new ElevenLabs voices for the cast (~12,900 credits for the nine; mon01 keeps its voices), no flags. Shunya from Numbers visits in ep 6. Publish via `media/<id>` + `mon.json`, see `docs/rules/series/money.md`. Season 2 not started. mon01 narration script (PR 183) not voiced. |
-| **Total** | **244** | **411** | |
+| The Ways of Money (`mon.json`, `mon01`..) | 30 (all three levels complete) | 30 | Finished 2026-12-23. mon01-10 Basic, mon11-20 Intermediate, mon21-30 Advanced: all public, no flags, the older levels 4:11 to 5:02. They use `mon/lesson.py`, `mon/figs.py` and `mon/town.py`; voices are long ElevenLabs takes cut into lines (about 24,500 credits, never order them again), see `docs/rules/series/money.md`. mon01 narration script (PR 183) not voiced. |
+| **Total** | **264** | **411** | |
 
 Nothing new was published or merged between 2026-12-19 17:05 UTC and this refresh.
 
-Behind flags right now: none that are off (Science's `sci-season1` is on; `num-sums` was removed). So all 244 are visible to everyone.
+Behind flags right now: none that are off (Science's `sci-season1` is on; `num-sums` was removed). So all 264 are visible to everyone.
 
 ---
 

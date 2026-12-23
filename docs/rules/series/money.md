@@ -29,6 +29,8 @@ Nani's gullak. Season 1 (Classes 1 to 5) titles are in `money.html` (`plan`); ke
 - Continuity: if somebody holds the gullak, take it off the shelf (`gullak_on=False`). After mon30 the old one is broken and
   the children's own gullak is yellow (`newgullak`, `gullak_col`).
 - A Reel copy that is too long first leaves out the riddle: `paheli(..., reel=False)`.
+- Look at the left and right edges of wide outdoor shots in the finished render: a place must be drawn well past the
+  picture (from -400 to W + 400), or a black gap shows beside the buildings. `kamal._flats` now draws a hedge there.
 
 ## Voices (ElevenLabs, from mon02)
 - Whole levels, the cheapest way: `eleven_takes.py` plans one long take per voice, "Money voices" (push `voices/mon-*`) hears
@@ -48,6 +50,8 @@ Nani's gullak. Season 1 (Classes 1 to 5) titles are in `money.html` (`plan`); ke
   `_poster.jpg` and `_len.json` back to that branch. Never merge a render branch.
 - Remake of a live episode: the render also puts its files at R2 `rerender/...`; push `publish/mon-*` (ids in
   `rerender/episodes.txt`) → "Money publish" (old files kept at `orig/mon/`), then update `mon.json` `len`.
+- A whole batch of new episodes: "Money publish" works for them too (at most 5 ids a branch), then the `mon.json` PR, then
+  start `hls.yml` and `fulltext.yml` with `only=<ids>`.
 - Publish a new episode: branch `media/<id>` from main with `upload/mon/<id>.mp4` (captions copy), `upload/clean/mon/<id>.mp4`,
   `upload/reel/mon/<id>.mp4` (upload-media.yml; HLS and Full text follow by themselves), delete the branch, then
   a PR with the `mon.json` entry (`added`, no `flag`) and `img/mon/<id>.webp` + `.jpg` (540x960, from `_poster.jpg`).
