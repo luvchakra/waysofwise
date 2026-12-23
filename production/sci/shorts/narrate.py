@@ -1,4 +1,5 @@
-"""Makes the narration (free, on this machine) and the timeline: out/vo/*.wav and out/timeline.json."""
+"""Puts the narrator's lines (voice/<episode>/*.flac, made by act.py) on the timeline: OUT/vo/*.wav and OUT/timeline.json.
+  python3 narrate.py OUT"""
 import json
 import os
 import re
@@ -6,13 +7,12 @@ import sys
 import numpy as np
 import soundfile as sf
 import script_gecko as SC
-from voice import Teller
 
+HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'out'
 GAP = 0.32
 
 os.makedirs(f'{OUT}/vo', exist_ok=True)
-teller = Teller(SC.VOICE, SC.LANG)
 t, beats = 0.0, {}
 for bid, lines, before, after in SC.BEATS:
     b = dict(start=t, lines=[])
@@ -21,11 +21,13 @@ for bid, lines, before, after in SC.BEATS:
     t += before
     for i, s in enumerate(lines):
         mood, s = re.match(r'\[(\w+)\] (.*)', s).groups()
-        a, sr = teller.say(s.replace('*', ''), mood, SC.S)[:2]
-        v = np.where(np.abs(a) > 0.008)[0]
+        a, sr = sf.read(f'{HERE}/voice/{SC.NAME}/{bid}_{i}.flac', dtype='float32')
+        v = np.where(np.abs(a) > 0.012)[0]
         a = a[max(0, v[0] - 500):v[-1] + 2200].copy()
         a[:200] *= np.linspace(0, 1, 200)
         a[-1200:] *= np.linspace(1, 0, 1200)
+        loud = np.sqrt(np.mean(a[np.abs(a) > 0.02] ** 2))       # every line equally loud, hushed ones a little softer
+        a *= min((0.085 if mood == 'hush' else 0.105) / loud, 0.95 / np.abs(a).max())
         f = f'{bid}_{i}.wav'
         sf.write(f'{OUT}/vo/{f}', a, sr)
         d = len(a) / sr
