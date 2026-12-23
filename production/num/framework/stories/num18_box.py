@@ -1,0 +1,44 @@
+"""The Ways of Numbers, Intermediate, Episode 8: The Mystery Box Called x (simple equations)."""
+from num.lesson import *
+
+EP = episode('num18', 'The Mystery Box Called x',
+             "Don't peek! Can you guess what x weighs?",
+             "x is a number we don't know yet. Do the same thing to both sides and the balance stays level: x + 2 = 7, so x = 5.",
+             [("Class 7 Maths · Ganita Prakash", "Chapter 4: Expressions using Letter-Numbers"),
+              ("Class 7 Maths · Ganita Prakash, Part 2", "Finding the Unknown")])
+
+lines(EP, [
+    ('a1', 'narrator', 'kind', "One morning there was a purple box on Dadi's counter. It had just one letter on it."),
+    ('a2', 'babloo', '!excited', "X! Is it a treasure? Let's open it!"),
+    ('a3', 'dadi_n', 'smug', "No opening. Whoever finds its weight first may keep what's inside."),
+    ('c1', 'gilli', '!worried', "I can't lift it. I can't open it. So how will anybody ever know?"),
+    ('t1', 'shunya', 'kind', "X is just a name for a number we don't know yet. Put it on the balance and it'll tell us."),
+    ('q1', 'narrator', 'curious', "The box and a two kilo weight balance seven kilos. How heavy is the box?"),
+    ('w1', 'noor', 'happy', "Take two kilos off both sides. It stays level! The box is five kilos."),
+    ('t2', 'dadi_n', 'smug', "Too easy? Here are two more boxes, both the same."),
+    ('q2', 'narrator', 'curious', "Two equal boxes balance twelve kilos. How heavy is one box?"),
+    ('w2', 'babloo', 'happy', "Share it in two. Half of twelve is six!"),
+    ('t3', 'shunya', 'curious', "Last one. Two equal boxes and one more kilo balance nine kilos."),
+    ('q3', 'narrator', 'curious', "Two boxes and one kilo make nine kilos. How heavy is each box?"),
+    ('w3', 'noor', 'thinking', "First take away the one. Eight is left. Then share it by two. Four!"),
+    ('e1', 'dadi_n', 'happy', "Well done. Now open the purple box, all of you."),
+    ('e2', 'babloo', 'surprised', "It's full of old khatas. And here's a tiny drawing of Shunya!"),
+    ('e3', 'shunya', 'small', "That's me on my very first page. [warmly]You kept it, Dadi."),
+    ('h', 'narrator', 'kind', "Little one, not knowing isn't scary. Give it a name, keep things balanced, and find it one step at a time."),
+    ('z', 'shunya', 'sure', "Same thing, both sides."),
+])
+BX = ('mysterybox', 700, 1160, 1.7)
+B = lambda l, r, **k: ('balance', dict(left=l, right=r, **k))
+scene(EP, 'open', ['a1', 'a2'], 'babloo', 'shop', music='playful', props=[BX], at={'babloo': 330}, jump='babloo')
+scene(EP, 'rule', ['a3'], 'dadi babloo', 'shop', post=0.5)
+cliffhanger(EP, ['c1'], 'gilli', 'shop', props=[('mysterybox', 760, 1890, 2.0)], at={'gilli': 420})
+teach(EP, 't1s', ['t1'], [('t1', 0.0, B(('x',), (), tilt=1.0), None), ('t1', 0.6, B(('x', '2'), ('7',)), 'x + 2 = 7')], 'shunya')
+sum_(EP, 1, 'q1', 'x + 2 = 7. How heavy is the box x?', ['5 kg', '7 kg', '9 kg'], 0, pic=[('box', 1), '+', ('weight', 1, '2 kg'), '=', ('weight', 1, '7 kg')])
+teach(EP, 'w1s', ['w1'], [('w1', 0.0, B(('x', '2'), ('7',)), 'x + 2 = 7'), ('w1', 0.35, B(('x',), ('5',)), 'x = 7 − 2'), ('w1', 0.85, None, 'x = 5')], 'noor shunya')
+scene(EP, 'easy', ['t2'], 'dadi babloo', 'shop', reel=False)
+sum_(EP, 2, 'q2', 'Two equal boxes balance 12 kg. How heavy is one box?', ['6 kg', '10 kg', '24 kg'], 0, pic=[('box', 2), '=', ('weight', 1, '12 kg')])
+teach(EP, 'w2s', ['w2'], [('w2', 0.0, B(('x', 'x'), ('12',)), '2x = 12'), ('w2', 0.5, B(('x',), ('6',)), 'x = 6')], 'babloo shunya')
+teach(EP, 't3s', ['t3'], [('t3', 0.3, B(('x', 'x', '1'), ('9',)), '2x + 1 = 9')], 'shunya', reel=False)
+sum_(EP, 3, 'q3', '2x + 1 = 9. How heavy is each box?', ['4 kg', '5 kg', '8 kg'], 0, pic=[('box', 2), '+', ('weight', 1, '1 kg'), '=', ('weight', 1, '9 kg')])
+teach(EP, 'w3s', ['w3'], [('w3', 0.0, B(('x', 'x', '1'), ('9',)), '2x + 1 = 9'), ('w3', 0.4, B(('x', 'x'), ('8',)), '2x = 8'), ('w3', 0.85, B(('x',), ('4',)), 'x = 4')], 'noor shunya')
+finish(EP, ['e1', 'e2', 'e3'], 'h', 'z', 'babloo shunya dadi', 'shop')
