@@ -1,3 +1,22 @@
 # English episodes to swap in by the "English publish" workflow: one id per line.
 # Upload the new files to rerender/eng/<id>.mp4 and rerender/clean/eng/<id>.mp4 first (media/ branch).
-eng01
+eng11
+eng12
+eng13
+eng14
+eng15
+eng16
+eng17
+eng18
+eng19
+eng20
+eng21
+eng22
+eng23
+eng24
+eng25
+eng26
+eng27
+eng28
+eng29
+eng30
