@@ -1,0 +1,26 @@
+# WonderWorks Skill Up course videos -> private R2 bucket skillup-courses-media-apac.
+# Lives only on media/skillup-* branches, never merged. This repository is public, so the files on the branch are
+# encrypted: each is sealed to a public key whose private half is derived here from the R2 secret and never printed.
+name: Skill Up course media to R2
+on:
+  push:
+    branches: ['media/skillup-**']
+permissions:
+  contents: read
+concurrency:
+  group: skillup-media
+  cancel-in-progress: false
+env:
+  R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+  AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+  AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+  AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+  AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pynacl boto3
+      - run: python3 upload.py
