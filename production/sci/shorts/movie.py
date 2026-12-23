@@ -443,8 +443,9 @@ def frame(t):
     if t < B['intro']['start']:                                      # ---- cold open and cliffhanger
         c1, c2, c3 = A('c1'), A('c2'), A('cliffhanger')
         z = keys(t, [(0, 0.8), (c2 - 0.2, 0.8), (c2 + 1.6, 0.92), (c3 - 0.3, 0.92), (c3 + 1.2, 1.32)])
-        slide1, slide2 = ramp(t, c1 - 0.5, 2.3), ramp(t, c1 + 2.35, 0.9)
-        y = 560 + 330 * slide1 - 110 * ramp(t, c1 + 1.95, 0.4) + 330 * slide2
+        again = A('c1', 1)
+        slide1, slide2 = ramp(t, c1 - 0.5, again - c1 - 0.1), ramp(t, again + 0.1, 0.9)
+        y = 560 + 330 * slide1 - 110 * ramp(t, again - 0.35, 0.4) + 330 * slide2
         y -= 60 * ramp(t, c2 + 1.5, 0.6) - 60 * ramp(t, c2 + 2.75, 0.5)
         sliding = max(math.sin(math.pi * slide1), math.sin(math.pi * slide2))
         cx, cy = keys(t, [(0, (540, 440)), (c2 - 0.2, (540, 440)), (c2 + 1.6, (600, 455)), (c3 - 0.3, (600, 455)), (c3 + 1.2, (560, 985))])
@@ -480,10 +481,10 @@ def frame(t):
             top.append(bottle)
         m_on = False
     elif t < S('e1'):                                                # ---- toe pads and tiny hairs
-        f3, f3b, f4, f5 = A('f3'), A('f3', 1), A('f4'), A('f5')
+        f3, f3b, f4, f5 = A('f3'), A('f3', 1), A('f4', 1), A('f5')
         foot = (708, 860)
         cx, cy, z = keys(t, [(S('f3'), (540, 1000, 1.1)), (f3 + 0.3, (540, 960, 1.15)), (f3b - 0.55, (560, 940, 1.2)), (f3b + 0.2, (*foot, 2.3)),
-                             (E_('f4') + 0.1, (*foot, 2.3)), (f5 + 0.5, (540, 900, 1.3)), (S('e1'), (540, 900, 1.3))])
+                             (E_('f4', 1) + 0.1, (*foot, 2.3)), (f5 + 0.5, (540, 900, 1.3)), (S('e1'), (540, 900, 1.3))])
         cam = Cam(cx, cy, z, 540, 1000)
         step = [0, 0, 0, 0]
         if t > f5:
@@ -493,12 +494,15 @@ def frame(t):
                 mid = a + (e - a) * 0.55
                 v = ramp(t, a, 0.3) * (1 - ramp(t, mid, 0.18))
                 step[1 - i] = max(step[1 - i], v)
+            for a in (A('f6', 2) + 0.9, E_('f6', 2) + 0.5):          # and with the child: both hands
+                v = ramp(t, a, 0.3) * (1 - ramp(t, a + 0.5, 0.18))
+                step[0], step[1] = max(step[0], v), max(step[1], v)
         g.update(curl=tuple(step), smile=0.8, look=(0.8 * step[1] - 0.8 * step[0], -0.4), open=0.0, wig=0.15)
-        lu = ramp(t, f3b + 0.1, 0.5) * (1 - ramp(t, E_('f4') + 0.15, 0.35))
+        lu = ramp(t, f3b + 0.1, 0.5) * (1 - ramp(t, E_('f4', 1) + 0.15, 0.35))
         press = ramp(t, f4 + 0.1, 0.5)
         if lu > 0.02:
             top.append(lambda: lens(img, lu, press, t))
-            top.append(lambda: chip(img, 'glue: 0', 540, 1370, ramp(t, A('f4') + 1.0, 0.4) * lu))
+            top.append(lambda: chip(img, 'glue: 0', 540, 1370, ramp(t, E_('f4', 1) - 1.2, 0.4) * lu))
         for i in (0, 1):
             a, e = A('f6', i), E_('f6', i)
             mid = a + (e - a) * 0.55 + 0.16
@@ -546,9 +550,9 @@ def frame(t):
         m_on = False
     elif t < S('w1'):                                                # ---- the cat and the tail
         k1, k1b, k2, k3, k4 = A('k1'), A('k1', 1), A('k2'), A('k3'), A('k4')
-        off = k2 + 1.05                                              # the pop
+        off = E_('k2') - 0.75                                              # the pop
         up = ramp(t, k1 - 0.1, 0.8) * (1 - ramp(t, A('k3', 2) + 0.2, 0.9))
-        grab = ramp(t, k1b - 0.1, 0.45)
+        grab = ramp(t, k1b + 0.55, 0.45)
         run = ramp(t, off + 0.05, 0.9)
         cx, cy, z = keys(t, [(S('k1'), (540, 836.25, 1.6)), (k1 + 0.3, (520, 1130, 0.92)), (off - 0.1, (520, 1130, 0.92)), (off + 0.8, (520, 990, 0.92)),
                              (A('k3', 1) + 1.0, (520, 990, 0.92)), (A('k3', 2) + 0.9, (UPX, UPY + 25, 1.35)), (S('w1'), (UPX, UPY + 10, 1.3))])
@@ -740,10 +744,10 @@ def audio(path):
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{HERE}/../framework/eleven/intro.mp4', '-ac', '1', '-ar', str(score.SR), intro], check=True)
     ia, _ = sf.read(intro)
     m.add(m.cues, S('intro'), ia * 0.42 / (np.abs(ia).max() + 1e-9))
-    fx = [(A('c1') - 0.4, 'slide_down'), (A('c1', 1) - 0.1, 'slide_down'), (E_('c2', 1), 'thud'), (E_('cliffhanger') + 0.15, 'gulp'), (A('t1') - 0.1, 'pop'),
+    fx = [(A('c1') - 0.4, 'slide_down'), (A('c1', 1) - 0.1, 'slide_down'), (E_('c2', 1), 'thud'), (E_('cliffhanger', 1) + 0.15, 'gulp'), (A('t1') - 0.1, 'pop'),
           (A('f1', 1) + 1.5, 'tiptoe'), (A('f2') + 0.55, 'splash'), (A('f2', 2) + 1.35, 'boing'), (A('f3') + 0.35, 'pop'), (A('f3') + 0.5, 'pop'), (A('f3', 1) + 0.1, 'whoosh'),
-          (E_('f4') + 0.1, 'ding'), (A('e1') + 0.3, 'click'), (A('e2') + 0.6, 'pop'), (A('e2') + 0.75, 'pop'), (E_('e2', 1), 'sparkle'), (E_('d2') + 0.15, 'tiptoe'),
-          (E_('d3', 1) + 0.25, 'ting'), (E_('k1') + 0.02, 'meow'), (A('k2') + 1.05, 'pop'), (A('k2') + 1.1, 'boing'), (E_('k4', 1) - 0.4, 'sparkle'), (A('w2') + 0.1, 'clap'),
+          (E_('f4', 1) + 0.1, 'ding'), (A('e1') + 0.3, 'click'), (A('e2') + 0.6, 'pop'), (A('e2') + 0.75, 'pop'), (E_('e2', 1), 'sparkle'), (E_('d2') + 0.15, 'tiptoe'),
+          (E_('d3', 1) + 0.25, 'ting'), (E_('k1') + 0.02, 'meow'), (E_('k2') - 0.75, 'pop'), (E_('k2') - 0.7, 'boing'), (E_('k4', 1) - 0.4, 'sparkle'), (A('w2') + 0.1, 'clap'),
           (E_('w2', 1) + 0.1, 'gulp'), (A('r1', 3) + 0.2, 'boing'), (A('r2') + 0.1, 'sparkle')]
     for i in (0, 1):
         a, e = A('f6', i), E_('f6', i)
