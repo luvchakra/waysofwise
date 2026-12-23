@@ -404,7 +404,9 @@ def _synth_eleven(text, vkey, v):
     the num11-30 soundtracks (2026-12-23)."""
     src = eleven.mp3(text, vkey)
     eq = 'highpass=f=80,lowpass=f=9500' + (',lowpass=f=9500' if vkey == 'narrator' else '')
-    h = hashlib.sha1(json.dumps([os.path.basename(src), eq, LEVEL, v.get('gain_db', 0)]).encode()).hexdigest()[:16]
+    with open(src, 'rb') as f:   # the content, not only the name: a line cut again keeps its name
+        content = hashlib.sha1(f.read()).hexdigest()
+    h = hashlib.sha1(json.dumps([os.path.basename(src), content, eq, LEVEL, v.get('gain_db', 0)]).encode()).hexdigest()[:16]
     os.makedirs(CACHE, exist_ok=True)
     path = os.path.join(CACHE, f'{vkey}_eleven_{h}.wav')
     if not os.path.exists(path):
