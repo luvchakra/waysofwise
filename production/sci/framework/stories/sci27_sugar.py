@@ -70,7 +70,7 @@ title(kids(('shrug', 'curious'), ('book', 'curious')))
 diary('diary', 'm2', ('Where does sugar', 'go in water?'), 'sugar', sfx_n=2)
 xr('zoom', ['d1', 'c1', 'm3'], [('sugar_glass', 490, 1330, 1.6, dict(k=lambda tl, d: 0.15 + 0.85 * smooth((tl - T('c1')) / 4.5)))], music='reveal', cam=fixed(540, 960, 1.0), sfx=[(at('d1', 0.1), 'whir'), (at('m3', end=True), 'sparkle')])
 kt('solution', ['c2'], kids(('down', 'curious'), ('book', 'curious'), chip=True), chip=True, music='none')
-tb('test', ['x1', 'x2'], [('color_glasses', 470, 1190, 0.95, dict(items=[('SALT', '#d9eef8', '#d9eef8'), ('SAND', '#d9eef8', '#e2cfa0'), ('OIL', '#d9eef8', '#f0e39a')], k=lambda tl, d: smooth((tl - T('x2', 1.0)) / 0.5) + smooth((tl - T('x2', 2.4)) / 0.6) + smooth((tl - T('x2', -1.4, end=True)) / 0.6)))],
+tb('test', ['x1', 'x2'], [('color_glasses', 470, 1190, 0.95, dict(items=[('SALT', '#b9def1', '#b9def1'), ('SAND', '#b9def1', '#d9b36a', 'sinks'), ('OIL', '#b9def1', '#f2c93a', 'floats')], k=lambda tl, d: smooth((tl - T('x2', 1.0)) / 0.5) + smooth((tl - T('x2', 2.4)) / 0.6) + smooth((tl - T('x2', -1.4, end=True)) / 0.6)))],
    [gappu_t('chin', 'curious')], chip=False, music='playful', sfx=[(at('x2', 1.0), 'pop'), (at('x2', 2.4), 'pop'), (at('x2', -1.4, end=True), 'pop')])
 screen('dissolves', ['x3'], mode='checks', music='none', checks=lambda tl, d: checks('DOES IT DISSOLVE IN WATER?', [('Sugar', 1), ('Salt', 1), ('Sand', 0), ('Oil', 0)], k=min(4, 0.4 + 4 * tl / d)), sfx=[(0.8, 'ding'), (at('x3', end=True), 'ding')])
 kt('air', ['x4', 'x5', 'x6'], kids((pick('x5', 'down', 'up'), pick('x5', 'curious', 'joy')), ('down', 'happy'), 'happy', chip=True), chip=True, music='calm')
