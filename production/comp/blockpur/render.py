@@ -46,6 +46,21 @@ VOICE_FX = {'gadbad': 'asetrate=44100*1.32,aresample=44100,atempo=0.758',
             'ai': 'asetrate=44100*1.12,aresample=44100,atempo=0.893'}   # the Oont: Mausa-ji's voice, lower and slower
 NOSPEAK = {'narrator'}
 
+
+def soften(a, limit=0.015):
+    """Turns down only the hiss above 9 kHz of a line that has too much of it (Jeebo and the Gadbads can come out shrill,
+    and the audio check then stops the render). A line at or under the limit is returned untouched."""
+    f = np.fft.rfftfreq(len(a), 1 / SR)
+    A = np.fft.rfft(a)
+    P = np.abs(A) ** 2
+    hi, tot = P[f >= 11000].sum(), P.sum() + 1e-20
+    if hi / tot <= limit:
+        return a
+    g = np.sqrt(limit * (tot - hi) / hi)
+    ramp = np.clip((f - 9000) / 2000, 0, 1)
+    return np.fft.irfft(A * (1 - (1 - g) * ramp), len(a)).astype(np.float32)
+
+
 # Safe-zone / blocking check (Kunal 2026-12-19): while LAYOUT is a list, every actor and key prop drawn in a frame
 # is recorded here so safe_check() can test it against production/safe-zones.json.
 LAYOUT = None
@@ -140,7 +155,7 @@ class Ep:
                     if not os.path.exists(f):     # lines every episode shares ("Tech Words!", the sign-off)
                         f = os.path.join(ROOT, 'voices', 'common', f'{lid}.mp3')
                     if os.path.exists(f):
-                        a = read_audio(f, VOICE_FX.get(who))
+                        a = soften(read_audio(f, VOICE_FX.get(who)))
                         a = trim(a)
                         rms = float(np.sqrt(np.mean(a ** 2))) + 1e-9
                         a = np.clip(a * min(4.0, (0.12 if who == 'narrator' else 0.1) / rms), -1, 1)
