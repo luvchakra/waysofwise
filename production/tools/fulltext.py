@@ -50,6 +50,11 @@ def series_of(eid):
     if eid.startswith('mon'): return 'mon'
     return 'vedas'
 
+LEVELS = {'sci': ['Basic', 'Intermediate', 'Advanced']}   # the site's names for Science seasons (config.js LEVELS)
+def season_name(series, n):
+    names = LEVELS.get(series, [])
+    return names[n - 1] if n <= len(names) else f'Season {n}'
+
 def episode(eid):
     s = series_of(eid); f, show, pre = SERIES[s]
     e = next(x for x in json.load(open(os.path.join(ROOT, f))) if x['id'] == eid)
@@ -92,7 +97,7 @@ def overlay(e):
     fn, nl, ns = fit(d, e['nugget'], 'Kalam-Bold.ttf', [46, 44], width, 2)
     if len(nl) > 2: fn, nl, ns = fit(d, e['nugget'], 'Kalam-Bold.ttf', [44, 40], width, 3)
     fs = font('YatraOne.ttf', 42); fe = inter(34)
-    rows = [(e['show'], fs, INK, 42 * 1.15, 6), (f"Season {e['season']} · Episode {e['ep']}", fe, ACC, 34 * 1.3, 8)]
+    rows = [(e['show'], fs, INK, 42 * 1.15, 6), (f"{season_name(e['series'], e['season'])} · Episode {e['ep']}", fe, ACC, 34 * 1.3, 8)]
     rows += [(l, ft, INK, ts * 1.08, 0) for l in tl]; rows[-1] = rows[-1][:4] + (10,)
     rows += [(l, fn, CREAM, ns * 1.3, 0) for l in nl]
     total = sum(r[3] + r[4] for r in rows)

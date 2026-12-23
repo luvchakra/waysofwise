@@ -117,6 +117,12 @@ window.WOTW = {
     var age = (now || Date.now()) - t;
     return age >= -36e5 && age < C.NEW_DAYS * 864e5;
   };
+  /* What a season is called on the site. The Ways of Science calls its seasons Basic, Intermediate and Advanced (Kunal,
+     2026-12-23); every other series says "Season 1". Links, ids and the "season" field in sci.json stay numbers.
+     C.epTag is the short form on small labels: "S1 E4", or "Basic E4" for Science. */
+  C.LEVELS = {sci: ['Basic', 'Intermediate', 'Advanced']};
+  C.seasonName = function(series, n){ return (C.LEVELS[series] || [])[n - 1] || 'Season ' + n; };
+  C.epTag = function(series, s, ep){ return ((C.LEVELS[series] || [])[s - 1] || 'S' + s) + ' E' + ep; };
   C.isAdminViewer = function(){ var t = session() && C.tier(); return !!(t && t.k === 'admin'); };
   C.shown = function(list){
     list = Array.isArray(list) ? list : [];

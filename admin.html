@@ -195,11 +195,11 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
 .bprog{margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--ink);font-size:14px}
 .bprog button{border:1.5px solid rgba(224,86,107,.5);background:transparent;color:#ffb3bf;border-radius:99px;padding:6px 12px;min-height:34px;font:600 13px/1 Inter,sans-serif;cursor:pointer}
 </style>
-<script src="config.js?v=20261219a"></script>
+<script src="config.js?v=20261223a"></script>
 <script src="gate.js?v=20261215a" data-guard></script>
 <script src="/vendor/supabase.js"></script>
 <script src="auth.js?v=20261215a"></script>
-<script src="admin-upload.js?v=20261215a"></script>
+<script src="admin-upload.js?v=20261223a"></script>
 <link rel="stylesheet" href="/loader.css">
 </head>
 <body>
@@ -469,7 +469,7 @@ const epSer = id => /^ep/.test(id) ? 'whisker' : /^wos/.test(id) ? 'science' : /
 const bar = (label, right, frac, c) => `<div class="br" style="--c:${c}"><b>${esc(label)}</b><span>${esc(right)}</span><div class="tr"><i style="width:${Math.max(2, Math.round(frac * 100))}%"></i></div></div>`;
 // an episode's bar: title on up to 2 lines, then "Series · Season N, Episode N" under it
 const epBar = (id, right, frac) => { const e = (window.WOTW_EPS || []).find(x => x.id === id), k = epSer(id);
- const where = e ? `${SER_NAME[k]} · Season ${e.s}, Episode ${e.ep}` : SER_NAME[k];
+ const where = e ? `${SER_NAME[k]} · ${window.WOTW.seasonName(k, e.s)}, Episode ${e.ep}` : SER_NAME[k];
  return `<div class="br epb" style="--c:${SER_C[k]}"><b>${esc(epName(id))}</b><span>${esc(right)}</span><small>${esc(where)}</small><div class="tr"><i style="width:${Math.max(2, Math.round(frac * 100))}%"></i></div></div>`; };
 const pc = (a, b) => b ? Math.round(100 * a / b) : 0;
 const DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -690,7 +690,7 @@ function ffDraw(rows, eps){
  if (!keys.length){ $('ffList').innerHTML = '<div class="empty">No feature flags yet. Give episodes "flag": "a-name" in their series list and the flag shows up here, switched off.</div>'; return; }
  $('ffList').innerHTML = keys.map(k => {
   const f = by[k], list = (eps[k] || []).sort((a, b) => a.s - b.s || a.n - b.n);
-  const what = list.length ? list.map(e => `${e.show} S${e.s} E${e.ep} · ${e.title}`).join('\n') : 'No episodes use this flag right now.';
+  const what = list.length ? list.map(e => `${e.show} ${window.WOTW.epTag(e.show === 'Science' ? 'sci' : '', e.s, e.ep)} · ${e.title}`).join('\n') : 'No episodes use this flag right now.';
   return `<div class="pl"><b>${esc(f.label || k)}</b><span class="chip${f.enabled ? ' joined' : ''}">${f.enabled ? 'On · everyone sees it' : 'Off · admins only'}</span>`
    + `<small>${list.length} episode${list.length === 1 ? '' : 's'} · flag <code>${esc(k)}</code>${f.updated_at ? ' · changed ' + esc(day(f.updated_at)) : ''}</small>`
    + `<small style="white-space:pre-line">${esc(what)}</small>`
@@ -966,8 +966,8 @@ function render(){
   const eps = EPS.filter(e => e.g === s), [sk, sn] = s.split(':'), lk = eps.filter(isLocked).length, hasAudio = eps.some(e => e.audio);
   const shown = FILTER === 'locked' ? eps.filter(isLocked) : eps;
   if (FILTER === 'locked' && !shown.length) return '';
-  return `<details class="sea" data-s="${s}"${open.has(s) || FILTER === 'locked' ? ' open' : ''}><summary><span><b>${SER === 'all' ? SNAME[sk] + ' · ' : ''}Season ${sn}</b><br><small>${eps.length} episode${eps.length > 1 ? 's' : ''}</small></span><span class="lk${lk ? '' : ' zero'}">${lk ? lk + ' for members' : 'All free'}</span></summary>
-   <div class="bulk"><button type="button" data-bulk="video" data-s="${s}">Members: all videos</button>${hasAudio ? `<button type="button" data-bulk="audio" data-s="${s}">Members: all audio</button>` : ''}<button type="button" data-bulk="free" data-s="${s}">Season free</button></div>`
+  return `<details class="sea" data-s="${s}"${open.has(s) || FILTER === 'locked' ? ' open' : ''}><summary><span><b>${SER === 'all' ? SNAME[sk] + ' · ' : ''}${window.WOTW.seasonName(sk, +sn)}</b><br><small>${eps.length} episode${eps.length > 1 ? 's' : ''}</small></span><span class="lk${lk ? '' : ' zero'}">${lk ? lk + ' for members' : 'All free'}</span></summary>
+   <div class="bulk"><button type="button" data-bulk="video" data-s="${s}">Members: all videos</button>${hasAudio ? `<button type="button" data-bulk="audio" data-s="${s}">Members: all audio</button>` : ''}<button type="button" data-bulk="free" data-s="${s}">${sk === 'sci' ? 'Level' : 'Season'} free</button></div>`
    + shown.map(e => `<div class="ep"><img src="${esc(e.poster)}" alt="" loading="lazy"><b>${esc(e.title)}<small>Episode ${e.ep}${e.len ? ' · ' + esc(e.len) : ''}</small></b><div class="sws">${tg(e, 'video', 'Video')}${tg(e, 'audio', 'Audio')}${dlx(e)}</div>${upl(e)}</div>`).join('') + '</details>';
  }).join('') || (SER === 'all' ? `<div class="note">No episodes are for members right now. Everything is free.</div>` : `<div class="note">No ${esc($('series').selectedOptions[0].textContent.replace(/ \(\d+\)$/, ''))} episodes are for members right now. Everything in this series is free.</div>`);
  status();
