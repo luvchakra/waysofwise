@@ -12,7 +12,7 @@ Rafiq Chacha far left; with him in the shop Mausa-ji hops to the desk just right
 """
 ID = 'cmp06'
 TITLE = 'The Giant Laddoo Problem'
-SEASON_LINE = 'Season 1 \u00b7 Episode 6'
+SEASON_LINE = 'Basic \u00b7 Episode 6'
 SOURCE = ['From the textbook', 'Class 4 to 6 Computer books, Computational Thinking: Decomposition',
           'Also: planning steps for a task (most Class 3 to 5 books)']
 WORDS = [('Decompose', 'break a big problem into smaller parts'), ('Task', 'one small job, part of a bigger one'),

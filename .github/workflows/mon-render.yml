@@ -6,7 +6,8 @@
 # Results are committed back to the same branch (never merge a render branch):
 #   production/mon/framework/out/<id>_captions.mp4, <id>_clean.mp4, <id>_reel.mp4 (each ~60 MB, keyframes every 2 s),
 #   <id>_phone.mp4 (~540 px, ~13 MB, for Kunal's phone), <id>_poster.jpg (540x960), <id>_len.json.
-# Nothing goes to R2 and nothing on the site changes. Publish a new episode with upload-media.yml: a media/<id> branch
+# The three videos also go to R2 rerender/mon/, rerender/clean/mon/ and rerender/reel/mon/ for review; the live files are
+# not touched. For a remake, "Money publish" (a publish/mon-* branch) swaps them in. Publish a new episode with upload-media.yml: a media/<id> branch
 # with upload/mon/<id>.mp4, upload/clean/mon/<id>.mp4 and upload/reel/mon/<id>.mp4, plus a mon.json entry and the
 # poster at img/mon/<id>.webp/.jpg in a PR. Pushing episodes.txt again cancels a running render on that branch.
 name: Money render
@@ -54,6 +55,12 @@ jobs:
     env:
       ID: ${{ matrix.id }}
       VARIANT: ${{ matrix.variant }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET: waysofwise-media-apac
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
     defaults:
       run:
         working-directory: production/mon/framework
@@ -85,6 +92,14 @@ jobs:
             ffmpeg -loglevel error -y -i $f -vf scale=540:-2 -c:v libx264 -preset medium -b:v ${vb}k -maxrate $((vb*2))k -bufsize $((vb*2))k -c:a aac -b:a 96k -movflags +faststart res/${ID}_phone.mp4
           fi
           ls -l res
+      - name: Upload to R2 for review (live files untouched)
+        run: |
+          set -euo pipefail
+          EP="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+          d() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }
+          p=mon; [ "$VARIANT" = clean ] && p=clean/mon; [ "$VARIANT" = reel ] && p=reel/mon
+          aws --endpoint-url "$EP" --region auto s3 cp --only-show-errors "s3://$R2_BUCKET/$p/$ID.mp4" /tmp/live.mp4 && echo "Live: $(d /tmp/live.mp4) s   New: $(d res/${ID}_$VARIANT.mp4) s" || echo "No live $p/$ID.mp4 to compare with"
+          aws --endpoint-url "$EP" --region auto s3 cp --only-show-errors --content-type video/mp4 "res/${ID}_$VARIANT.mp4" "s3://$R2_BUCKET/rerender/$p/$ID.mp4"
       - name: Commit the results to this branch
         run: |
           mkdir -p out && mv res/* out/

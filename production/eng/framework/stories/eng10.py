@@ -79,7 +79,7 @@ EP.lines([
     ('b12', 'bittu', "[proud]Mine is ready! My name is Bittu, I like my food. When I am hungry, I'm in a bad mood!"),
     ('n3', 'nanu', "[sarcastic]That one is a true story."),
     # 7 end
-    ('b13', 'bittu', "[announce]Attention please! Season one has reached its last stop. Thank you for travelling with us!"),
+    ('b13', 'bittu', "[announce]Attention please! Basic English has reached its last stop. Thank you for travelling with us!"),
     ('m12a', 'myna', "[sure]Rhyme is the sound, rhythm is the beat, and together they make words sing."),
     ('m12b', 'myna', "[kind]Mind your words, and your words will mind you. [sure]This was The Ways of English."),
 ])
