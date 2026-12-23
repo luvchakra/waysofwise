@@ -9,7 +9,9 @@
 #      audio check (no whine, no shrill air, no clipping).
 #   3. web copies under 95 MB (GitHub's file limit), keyframes every 2 s for HLS: out/<id>_web.mp4, out/<id>_clean_web.mp4.
 #   4. commits voices/<id>/ and out/<id>_* back to the same render branch (never merge a render branch).
-# Nothing is uploaded to R2 and nothing on the site changes. Publish a new episode with upload-media.yml (a media/
+#   5. uploads the web copies to R2 rerender/comp/ and rerender/clean/comp/ for review. The live files are not touched:
+#      for a remake, "Computers publish" (a publish/comp-* branch) swaps them in.
+# Nothing on the site changes. Publish a new episode with upload-media.yml (a media/
 # branch whose upload/comp/<id>.mp4 and upload/clean/comp/<id>.mp4 are the web copies) and a comp.json entry.
 # Pushing episodes.txt again cancels a running render on that branch (cancel-in-progress).
 name: Computers Blockpur render
@@ -44,6 +46,12 @@ jobs:
         id: ${{ fromJson(needs.plan.outputs.ids) }}
     env:
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET: waysofwise-media-apac
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
       ID: ${{ matrix.id }}
     defaults:
       run:
@@ -85,6 +93,14 @@ jobs:
           rm -f out/p* out/$ID.mp4 out/${ID}_clean.mp4
           python3 -c "import json; print(json.dumps({'id': '$ID', 'total': round(float('$dur'), 2)}))" > out/${ID}_len.json
           ls -l out
+      - name: Upload the web copies to R2 for review (live files untouched)
+        run: |
+          set -euo pipefail
+          EP="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+          d() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }
+          aws --endpoint-url "$EP" --region auto s3 cp --only-show-errors "s3://$R2_BUCKET/comp/$ID.mp4" /tmp/live.mp4 && echo "Live: $(d /tmp/live.mp4) s   New: $(d out/${ID}_web.mp4) s" || echo "No live comp/$ID.mp4 to compare with"
+          aws --endpoint-url "$EP" --region auto s3 cp --only-show-errors --content-type video/mp4 out/${ID}_web.mp4 "s3://$R2_BUCKET/rerender/comp/$ID.mp4"
+          aws --endpoint-url "$EP" --region auto s3 cp --only-show-errors --content-type video/mp4 out/${ID}_clean_web.mp4 "s3://$R2_BUCKET/rerender/clean/comp/$ID.mp4"
       - name: Commit the results to this branch
         run: |
           cd "$GITHUB_WORKSPACE"

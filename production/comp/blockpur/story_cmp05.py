@@ -9,7 +9,7 @@ In the shop nobody stands in front of the PC screen (Mausa-ji sits on the desk l
 """
 ID = 'cmp05'
 TITLE = 'Spot the Pattern, Catch the Thief'
-SEASON_LINE = 'Season 1 \u00b7 Episode 5'
+SEASON_LINE = 'Basic \u00b7 Episode 5'
 SOURCE = ['From the textbook', 'Class 3 to 6 Computer books, Patterns and Logical Thinking',
           'Also: Maths, Patterns (NCERT Class 3 to 5)']
 WORDS = [('Pattern', 'something that repeats the same way'), ('Predict', 'use a pattern to guess what comes next'),
