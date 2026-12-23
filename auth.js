@@ -1,23 +1,23 @@
-/* Sign-in for viewers (Supabase Auth: email + password, emailed magic link, or Google). Needs config.js first.
-   The Supabase library (~220 KB) is loaded only when needed: video pages just read the saved session token,
+/* Sign-in for viewers (email + password, emailed magic link, or Google). Needs config.js first.
+   The sign-in library (~220 KB) is loaded only when needed: video pages just read the saved session token,
    and load the library only to refresh an expired token. /account and /admin load it up front.
    window.WOTW_AUTH.token()   -> the viewer's access token, or '' when signed out
    window.WOTW_AUTH.account() -> {signed_in, email, is_admin, is_member, membership_status, member_until}
    window.WOTW_AUTH.signIn(email)              -> emails a magic sign-in link
    window.WOTW_AUTH.signUp(name, email, pw)    -> {needsConfirm}  (needsConfirm: a confirmation email was sent)
    window.WOTW_AUTH.logIn(email, pw), .google(), .resetPassword(email), .setPassword(pw)
-   window.WOTW_AUTH.settings()                 -> {google, signup, autoconfirm} from Supabase (which sign-in ways are switched on)
-   window.WOTW_AUTH.user()                     -> the signed-in Supabase user (with user_metadata), or null
+   window.WOTW_AUTH.settings()                 -> {google, signup, autoconfirm} from the server (which sign-in ways are switched on)
+   window.WOTW_AUTH.user()                     -> the signed-in user (with user_metadata), or null
    window.WOTW_AUTH.signOut(), .onChange(fn)
-   window.WOTW_AUTH.deleteAccount()            -> deletes the account and all its data on the server (Supabase delete_my_account), then wipes this device
+   window.WOTW_AUTH.deleteAccount()            -> deletes the account and all its data on the server (delete_my_account), then wipes this device
    window.WOTW_AUTH.check()                    -> false (and signed out on this device) when the server has ended the session
    window.WOTW_AUTH.arrived()                  -> true when this page was opened by a sign-in link
-   Every sign-in comes back to /account (add it to Supabase -> Authentication -> URL Configuration -> Redirect URLs). */
+   Every sign-in comes back to /account (it must be on the sign-in service's list of redirect addresses). */
 (function(){
   const C = window.WOTW || {}, LIB = '/vendor/supabase.js';
   const REF = (C.SUPABASE_URL || '').replace(/^https:\/\//, '').split('.')[0], KEY = `sb-${REF}-auth-token`;
   let sbp = null;
-  // true when this page was opened by a sign-in link (email confirmation, magic link, Google): read before Supabase clears the address bar
+  // true when this page was opened by a sign-in link (email confirmation, magic link, Google): read before the library clears the address bar
   const ARRIVED = /(^#|&)access_token=/.test(location.hash);
   function client(){
     if (!C.SUPABASE_URL) return Promise.resolve(null);
@@ -54,7 +54,7 @@
     const sb = await need();
     const {data, error} = await sb.auth.signUp({email, password, options: {emailRedirectTo: BACK(), data: {display_name: name || ''}}});
     if (error) throw error;
-    // Supabase answers a sign-up for an email that already has an account with a user that has no identities
+    // The server answers a sign-up for an email that already has an account with a user that has no identities
     if (data && data.user && Array.isArray(data.user.identities) && !data.user.identities.length) throw Object.assign(new Error('already registered'), {code: 'user_already_exists'});
     return {needsConfirm: !(data && data.session)};
   }
@@ -100,7 +100,7 @@
     const sb = await client(); if (sb) try { await sb.auth.signOut({scope: 'local'}); } catch(e){}
     wipeLocal();
   }
-  /* Deletes the signed-in account for good (supabase/025_delete_account.sql removes the auth user, and every table of
+  /* Deletes the signed-in account for good (removes the auth user, and every table of
      theirs goes with it). Then this device forgets everything, exactly as on sign out, plus the "has an account" hints. */
   async function deleteAccount(){
     const sb = await need();

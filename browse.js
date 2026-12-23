@@ -21,17 +21,16 @@
     mon: {name: 'The Ways of Money', short: 'Money', file: 'mon.json', page: '/money', on: !!C.MON_ON_SITE,
       line: "Chavanni is a very old coin with a lot of stories! Join Ira and Monty and find out where money comes from and where it runs off to."}
   };
-  /* the one round picture of each series, its leads together (production/home-cards/make_cards.py) */
+  /* the one round picture of each series, its leads together */
   for (const k in SERIES) SERIES[k].face = 'img/home' + SERIES[k].page + '.webp';
-  /* where an episode plays: the site's own player, or (until a series is on the site) its claude.ai page */
+  /* where an episode plays: the site's own player, or (until a series is on the site) nowhere yet */
   const okSite = (key, u) => (key === 'whisker' ? /^\/season\?s=\d+(#[a-z0-9]+)?$/ : new RegExp('^\\/season\\?series=' + (SERIES[key].slug || key) + '&s=\\d+(#[a-z0-9]+)?$')).test(u || '');
-  const okArt = u => /^https:\/\/claude\.ai\/artifact\/[A-Za-z0-9]+(#[a-z0-9]+)?$/.test(u || '');
   function season(key, e){ return key === 'whisker' ? Math.ceil(e.n / 12) : (e.season || 1); }
   function url(key, e){
     const S = SERIES[key];
     if (key === 'whisker') return `/season?s=${season(key, e)}#${e.id}`;
     if (S.on) return okSite(key, e.src) ? e.src : `/season?series=${S.slug || key}&s=${season(key, e)}#${e.id}`;
-    return okArt(e.artifact) ? e.artifact : '';
+    return '';
   }
   const cache = {};
   function load(key){

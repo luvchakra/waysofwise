@@ -294,10 +294,10 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
  <section id="email" hidden>
   <div class="card">
    <h2>Email settings</h2>
-   <p>The mailbox the site sends invites from. GoDaddy: host smtpout.secureserver.net, port 465. The password is stored encrypted and is never shown again.</p>
+   <p>The mailbox the site sends invites from. Use your email provider's outgoing (SMTP) host and port 465. The password is stored encrypted and is never shown again.</p>
    <form class="inv" id="mailForm" autocomplete="off" novalidate>
     <div class="two" style="grid-template-columns:2fr 1fr">
-     <label>SMTP host<input type="text" id="mHost" placeholder="smtpout.secureserver.net" autocapitalize="off" spellcheck="false"></label>
+     <label>SMTP host<input type="text" id="mHost" placeholder="smtp.yourprovider.com" autocapitalize="off" spellcheck="false"></label>
      <label>Port<input type="number" id="mPort" inputmode="numeric" placeholder="465" min="1" max="65535"></label>
     </div>
     <label>Mailbox (login)<input type="email" id="mUser" inputmode="email" placeholder="hello@yourdomain.com" autocomplete="off"></label>
@@ -320,11 +320,11 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
   </div>
   <div class="card">
    <h2>Sign-in emails <span class="hk" id="hkState">Not connected</span></h2>
-   <p>Send every sign-up, magic link and password email from your mailbox with the templates below, instead of Supabase's limited mailer.</p>
+   <p>Send every sign-up, magic link and password email from your mailbox with the templates below, instead of the sign-in service's limited mailer.</p>
    <ol class="steps">
-    <li>In Supabase, open <b>Authentication, Hooks</b>, add a <b>Send Email</b> hook, choose <b>HTTPS</b> and use this URL:
-     <div class="url"><span id="hkUrl">https://uunbndrocnohsicgiqdm.supabase.co/functions/v1/send-email</span><button type="button" id="hkCopy">Copy</button></div></li>
-    <li>Press <b>Generate secret</b>, copy it, and paste it below. Save here first, then turn the hook on in Supabase.</li>
+    <li>In the sign-in service's dashboard, open <b>Authentication, Hooks</b>, add a <b>Send Email</b> hook, choose <b>HTTPS</b> and use this URL:
+     <div class="url"><span id="hkUrl"></span><button type="button" id="hkCopy">Copy</button></div></li>
+    <li>Press <b>Generate secret</b>, copy it, and paste it below. Save here first, then turn the hook on there.</li>
    </ol>
    <form class="inv" autocomplete="off" novalidate><label>Hook secret<input type="password" id="hkSecret" autocomplete="new-password" placeholder="v1,whsec_..."></label>
     <div class="row2"><button type="button" class="sv" id="hkSave">Save hook secret</button></div></form>
@@ -380,17 +380,17 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
    <div class="out" id="vRun" role="status" hidden></div>
   </div>
   <div class="card">
-   <h2>Claude's worker access</h2>
-   <p>Lets Claude make voices with the saved key and upload or fetch episode files on its own, without this page. Claude holds the access token; only a fingerprint of it is stored here.</p>
+   <h2>Assistant's worker access</h2>
+   <p>Lets the assistant make voices with the saved key and upload or fetch episode files on its own, without this page. The assistant holds the access token; only a fingerprint of it is stored here.</p>
    <p id="wState">Checking…</p>
-   <div class="row2"><button type="button" class="ts" id="wOff" hidden>Turn off Claude's worker access</button></div>
+   <div class="row2"><button type="button" class="ts" id="wOff" hidden>Turn off the assistant's worker access</button></div>
   </div>
  </section>
 </main>
 <div class="bar" id="bar" hidden><span id="dirty">No changes</span><button type="button" class="ghost" id="undo">Undo</button><button type="button" id="save">Save changes</button></div>
 <script>
 /* Offers & pilots tab: invite pilots by email or WhatsApp, see and revoke them, and see the tiers.
-   Data: Supabase functions admin_invites, admin_tiers, admin_set_tier, admin_revoke_invite (supabase/005);
+   Data: server functions admin_invites, admin_tiers, admin_set_tier, admin_revoke_invite;
    creating an invite and emailing it goes through /api/invite. */
 {
 const $ = id => document.getElementById(id);
@@ -416,7 +416,7 @@ let mailLoaded = false, useLoaded = false, voiceLoaded = false, setLoaded = fals
 const DUB_JOBS = ['ep01-hi', 'ep02-hi', 'ep03-hi', 'ep04-hi', 'ep05-hi', 'ep06-hi', 'ep07-hi', 'ep08-hi', 'ep09-hi', 'ep10-hi', 'ep11-hi', 'ep12-hi'];
 const vout = (id, t, k) => { const o = $(id); o.hidden = !t; o.textContent = t; o.className = 'out' + (k ? ' ' + k : ''); };
 async function loadWorker(){
- try { const w = await call('admin_worker_status'); $('wState').textContent = w && w.on ? `On since ${new Date(w.updated_at).toLocaleString()}.` : 'Off. Claude will ask you before turning it back on.'; $('wOff').hidden = !(w && w.on); }
+ try { const w = await call('admin_worker_status'); $('wState').textContent = w && w.on ? `On since ${new Date(w.updated_at).toLocaleString()}.` : 'Off. The assistant will ask you before turning it back on.'; $('wOff').hidden = !(w && w.on); }
  catch(e){ $('wState').textContent = 'Could not check: ' + e.message; }
 }
 $('wOff').addEventListener('click', async () => { $('wOff').disabled = true; try { await call('admin_worker_off'); await loadWorker(); } catch(e){ $('wState').textContent = 'Could not turn it off: ' + e.message; } finally { $('wOff').disabled = false; } });
@@ -459,7 +459,7 @@ $('vJobs').addEventListener('click', async ev => {
   }
   const rest = miss.concat(todo.slice(done + miss.length));
   try { rest.length ? localStorage.setItem(KEY, JSON.stringify(rest)) : localStorage.removeItem(KEY); } catch(e){}
-  vout('vRun', rest.length ? `Made ${done} of ${todo.length}. ${rest.length} still to make (${last}). Press the button again to make just those.` : `Done: made all ${done} lines. Tell Claude they're ready.`, rest.length ? 'err' : 'ok');
+  vout('vRun', rest.length ? `Made ${done} of ${todo.length}. ${rest.length} still to make (${last}). Press the button again to make just those.` : `Done: made all ${done} lines. Tell the assistant they're ready.`, rest.length ? 'err' : 'ok');
  } catch(e){ vout('vRun', 'Could not run the job: ' + e.message, 'err'); } finally { b.disabled = false; }
 });
 const SER_NAME = {whisker: 'Whisker', vedas: 'Vedas', science: 'Superstitions', eng: 'English', sci: 'Science', comp: 'Computers', num: 'Numbers', mon: 'Money'}, SER_C = {whisker: '#f29a2e', vedas: '#8e7dff', science: '#22b8a9', eng: '#e5533d', sci: '#3fb950', comp: '#e85d9a', num: '#3b82f6', mon: '#c99a2e'};
@@ -570,7 +570,7 @@ function fillMail(c){
 }
 async function loadMail(){
  loadTpls();
- try { const c = await call('admin_email_settings'); fillMail(c); hookState(c); alertState(c); if (!$('mHost').value) $('mHost').value = 'smtpout.secureserver.net'; }
+ try { const c = await call('admin_email_settings'); fillMail(c); hookState(c); alertState(c); }
  catch(e){ mout('Could not load the email settings: ' + e.message + '. The database may still need its update for email.', 'err'); }
 }
 
@@ -631,11 +631,12 @@ $('tTest').addEventListener('click', async () => {
  } catch(e){ tout('Not sent: ' + e.message, 'err'); }
  $('tTest').disabled = false;
 });
+$('hkUrl').textContent = `${window.WOTW.SUPABASE_URL}/functions/v1/send-email`;
 $('hkCopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText($('hkUrl').textContent); $('hkCopy').textContent = 'Copied'; } catch(e){ $('hkCopy').textContent = 'Select it'; } setTimeout(() => $('hkCopy').textContent = 'Copy', 2000); });
 $('hkSave').addEventListener('click', async () => {
- const v = $('hkSecret').value.trim(); if (!/^(v1,)?whsec_[A-Za-z0-9+/=]{16,}$/.test(v)){ hout('Paste the secret Supabase generated. It starts with v1,whsec_', 'err'); return; }
+ const v = $('hkSecret').value.trim(); if (!/^(v1,)?whsec_[A-Za-z0-9+/=]{16,}$/.test(v)){ hout('Paste the secret the sign-in service generated. It starts with v1,whsec_', 'err'); return; }
  $('hkSave').disabled = true;
- try { hookState(await call('admin_save_hook_secret', {secret: v})); $('hkSecret').value = ''; hout('Saved. Now turn the Send Email hook on in Supabase, then try a magic link to check it.', 'ok'); }
+ try { hookState(await call('admin_save_hook_secret', {secret: v})); $('hkSecret').value = ''; hout('Saved. Now turn the Send Email hook on in the sign-in service, then try a magic link to check it.', 'ok'); }
  catch(e){ hout('Not saved: ' + e.message, 'err'); }
  $('hkSave').disabled = false;
 });
@@ -646,7 +647,7 @@ $('tabUse').addEventListener('click', () => tab('usage'));
 $('rng').addEventListener('click', ev => { const b = ev.target.closest('button[data-d]'); if (b) loadUsage(+b.dataset.d); });
 $('mSave').addEventListener('click', async () => {
  const host = $('mHost').value.trim(), user = $('mUser').value.trim(), port = parseInt($('mPort').value, 10) || 465;
- if (!/^[A-Za-z0-9.-]{3,253}$/.test(host)){ mout('Type the SMTP host, for GoDaddy: smtpout.secureserver.net', 'err'); return; }
+ if (!/^[A-Za-z0-9.-]{3,253}$/.test(host)){ mout('Type the SMTP host your email provider gives', 'err'); return; }
  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(user)){ mout('Type the full mailbox address used to log in.', 'err'); return; }
  const from = $('mFrom').value.trim(); if (from && !/^[^@\s<>]+@[^@\s<>]+\.[^@\s<>]+$/.test(from)){ mout('The sender address does not look right.', 'err'); return; }
  $('mSave').disabled = true; mout('Saving…');
@@ -670,7 +671,7 @@ $('mTest').addEventListener('click', async () => {
 $('tabPay').addEventListener('click', () => tab('paywall'));
 $('tabOff').addEventListener('click', () => tab('offers'));
 
-/* Feature flags (supabase/026_feature_flags.sql). Episodes join a flag with "flag": "<key>" in their series list;
+/* Feature flags. Episodes join a flag with "flag": "<key>" in their series list;
    the flags shown here are the ones those lists use plus any the database already has. Off = admins only. */
 const FF_LISTS = [['episodes.json', 'Whisker'], ['vedas.json', 'Vedas'], ['science.json', 'Superstitions'], ['eng.json', 'English'], ['sci.json', 'Science'], ['comp.json', 'Computers'], ['num.json', 'Numbers'], ['mon.json', 'Money']];
 let FF_EPS = null;
@@ -698,7 +699,7 @@ function ffDraw(rows, eps){
 }
 async function loadFlags(){
  try { const [rows, eps] = await Promise.all([call('admin_feature_flags'), ffEpisodes()]); ffDraw(rows, eps); }
- catch(e){ $('ffList').innerHTML = ''; ffout('Could not load feature flags: ' + e.message + '. The database may still need its update (supabase/026_feature_flags.sql). Until then flagged episodes stay hidden from viewers.', 'err'); }
+ catch(e){ $('ffList').innerHTML = ''; ffout('Could not load feature flags: ' + e.message + '. The database may still need its update. Until then flagged episodes stay hidden from viewers.', 'err'); }
 }
 $('ffList').addEventListener('click', async ev => {
  const b = ev.target.closest('button[data-ff]'); if (!b) return;
@@ -708,10 +709,10 @@ $('ffList').addEventListener('click', async ev => {
  catch(e){ ffout('Not changed: ' + e.message, 'err'); b.disabled = false; }
 });
 
-/* Watch offline limit (supabase/016_offline_limit.sql: app_settings.offline_max, checked by offline_claim before each save) */
+/* Watch offline limit (app_settings.offline_max, checked by offline_claim before each save) */
 const oout = (t, kind) => { const o = $('offOut'); o.hidden = !t; o.textContent = t; o.className = 'out' + (kind ? ' ' + kind : ''); };
 function offFill(c){ if (!c) return; $('offMax').value = c.offline_max; $('offUse').textContent = c.offline_viewers ? `In use now: ${c.offline_in_use} episode${c.offline_in_use === 1 ? '' : 's'} kept by ${c.offline_viewers} viewer${c.offline_viewers === 1 ? '' : 's'}.` : 'Nobody keeps episodes offline yet.'; }
-async function loadOffline(){ try { offFill(await call('admin_app_settings')); } catch(e){ oout('Could not load this setting: ' + e.message + '. The database may still need its update for offline viewing (supabase/016_offline_limit.sql). Until then the limit is 3 per device.', 'err'); } }
+async function loadOffline(){ try { offFill(await call('admin_app_settings')); } catch(e){ oout('Could not load this setting: ' + e.message + '. The database may still need its update for offline viewing. Until then the limit is 3 per device.', 'err'); } }
 $('offForm').addEventListener('submit', async ev => {
  ev.preventDefault(); const n = parseInt($('offMax').value, 10);
  if (!(n >= 0 && n <= 50)){ oout('Choose a number from 0 to 50.', 'err'); return; }
@@ -913,7 +914,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const PER = 12;
 let KEY = '', EPS = [], ALL = {}, SER = 'all', saved = {}, flags = {};
 let UPOPEN = new Map(); // episode id -> language of its open Insta / YT panel
-let FULL = new Set(); // episodes with a "Full text" file in R2 (text/<key>, production/tools/fulltext.py), from /api/video?list=text
+let FULL = new Set(); // episodes with a "Full text" file (text/<key>), from /api/video?list=text
 const msg = (t, err) => { $('msg').textContent = t; $('msg').className = 'msg' + (err ? ' err' : ''); };
 /* every request gives up after 15 s, so no button or message can hang */
 const timed = (url, opt = {}) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 15000); return fetch(url, {...opt, signal: c.signal}).finally(() => clearTimeout(t)); };
@@ -953,7 +954,7 @@ function render(){
   const on = !!(flags[e.id] || {})[kind], was = !!(saved[e.id] || {})[kind];
   return `<button type="button" class="tg${on !== was ? ' chg' : ''}" data-id="${esc(e.id)}" data-kind="${kind}" aria-pressed="${on}" aria-label="${label} of ${esc(e.title)}: ${on ? 'members only' : 'free'}">${label}: ${on ? 'Members' : 'Free'}</button>`; };
  /* downloads live only here, on the admin page; /api/video?download=1 refuses anyone who is not an admin */
- /* Two downloads per episode (Kunal, 2026-12-14): "With captions" (the video as it plays) and "Full text"
+ /* Two downloads per episode : "With captions" (the video as it plays) and "Full text"
     (captions plus series, season and episode, title and moral burned in). No audio-only or caption-free downloads here. */
  const dlx = e => `<button type="button" class="dlx" data-dl="video" data-id="${esc(e.id)}" aria-label="Download ${esc(e.title)} with captions">&#8595; With captions</button>`
   + (FULL.has(e.id) ? `<button type="button" class="dlx" data-dl="video" data-v="text" data-id="${esc(e.id)}" aria-label="Download ${esc(e.title)} with full text: captions, title and moral">&#8595; Full text</button>` : '')

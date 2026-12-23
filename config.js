@@ -1,29 +1,29 @@
 /* Site settings for The Ways of the Wise.
-   VIDEO_API:  '/api/video' (the Vercel function in api/video.js). For each episode it checks the paywall
+   VIDEO_API:  '/api/video' (the video endpoint). For each episode it checks the paywall
                flags set on /admin and answers {"url": "<short-lived link>", "ttl": 600}, or 402 when
                that episode's video or audio is for members. The page never sees a permanent video URL.
    VIDEO_BASE: used only when VIDEO_API is '' (e.g. a plain static host): a public folder URL (ending in /)
                holding ep01.mp4, ep02.mp4 ... (the "video" names in episodes.json).
-   SUPABASE_URL / SUPABASE_KEY: the Supabase project used for sign-in and memberships. The key is the
-               public "publishable" key; it is safe in the page (row-level security protects the data). */
+   SUPABASE_URL / SUPABASE_KEY: the service used for sign-in and memberships. The key is the
+               public "publishable" key; it is safe in the page (the server decides what each account can see). */
 window.WOTW = {
   VIDEO_API: '/api/video',
   VIDEO_BASE: '',
-  VEDAS_ON_SITE: true, // true once the Vedas videos are uploaded to R2 (vedas/<id>.mp4, e.g. vedas/v01.mp4, vedas/s2e01.mp4)
-  ENG_ON_SITE: true, // The Ways of English (key eng, eng.json): plays on the site; videos in R2 as eng/<id>.mp4, e.g. eng/eng01.mp4
-  SCIENCE_ON_SITE: true, // true once the Science videos are uploaded to R2 (science/<id>.mp4, e.g. science/wos01.mp4)
-  NUM_ON_SITE: true, // The Ways of Numbers (key num, num.json): plays on the site; videos in R2 as num/<id>.mp4, e.g. num/num01.mp4
-  MON_ON_SITE: true, // The Ways of Money (key mon, mon.json): plays on the site; videos in R2 as mon/<id>.mp4, e.g. mon/mon01.mp4
-  COMP_ON_SITE: true, // The Ways of Computers (key comp, comp.json): plays on the site; videos in R2 as comp/<id>.mp4, e.g. comp/cmp01.mp4
-  SCI_ON_SITE: true, // The Ways of Science (key sci, sci.json): plays on the site; videos in R2 as sci/<id>.mp4, e.g. sci/sci01.mp4
+  VEDAS_ON_SITE: true, // true once the Vedas videos are uploaded (vedas/<id>.mp4, e.g. vedas/v01.mp4, vedas/s2e01.mp4)
+  ENG_ON_SITE: true, // The Ways of English (key eng, eng.json): plays on the site; videos stored as eng/<id>.mp4, e.g. eng/eng01.mp4
+  SCIENCE_ON_SITE: true, // true once the Science videos are uploaded (science/<id>.mp4, e.g. science/wos01.mp4)
+  NUM_ON_SITE: true, // The Ways of Numbers (key num, num.json): plays on the site; videos stored as num/<id>.mp4, e.g. num/num01.mp4
+  MON_ON_SITE: true, // The Ways of Money (key mon, mon.json): plays on the site; videos stored as mon/<id>.mp4, e.g. mon/mon01.mp4
+  COMP_ON_SITE: true, // The Ways of Computers (key comp, comp.json): plays on the site; videos stored as comp/<id>.mp4, e.g. comp/cmp01.mp4
+  SCI_ON_SITE: true, // The Ways of Science (key sci, sci.json): plays on the site; videos stored as sci/<id>.mp4, e.g. sci/sci01.mp4
   SUPABASE_URL: 'https://uunbndrocnohsicgiqdm.supabase.co',
   SUPABASE_KEY: 'sb_publishable_nd3-B_p48ErIHqVgA9-D6w_Al_xJkoi'
 };
 
 /* Sign-in state shared by every page (no libraries, runs before anything else):
-   1. Domain move: waysofwise.vercel.app/handoff passes a signed-in viewer's session (and resume points)
+   1. Domain move: the old address passes a signed-in viewer's session (and resume points)
       to waysofwise.com in the URL fragment (#...&wotw_handoff=...; a fragment never reaches any server).
-      Here it is stored the way Supabase stores it and removed from the address bar, so nobody has to sign in again.
+      Here it is stored the way the sign-in library stores it and removed from the address bar, so nobody has to sign in again.
    2. The account icon in the top bar shows the viewer's initial when signed in, so it matches the Account page. */
 (function(){
   var C = window.WOTW, REF = C.SUPABASE_URL.replace(/^https:\/\//, '').split('.')[0], KEY = 'sb-' + REF + '-auth-token';
@@ -45,7 +45,7 @@ window.WOTW = {
   C.AVATARS = [].concat.apply([], C.AVATAR_SECTIONS.map(function(s){ return s.items.map(function(i){ return i[0]; }); }));   // img/avatars/<id>.svg
   C.avatarSrc = function(id){ return C.AVATARS.indexOf(id) >= 0 ? '/img/avatars/' + id + '.svg' : ''; };
   /* Membership badge: a small emblem and ring colour on the viewer's picture, by the kind of member they are.
-     The tier comes from my_account() (Supabase) and is remembered on this device (wotw.tier) so every page can
+     The tier comes from my_account() and is remembered on this device (wotw.tier) so every page can
      draw it at once; it is checked again in the background every 10 minutes, so a change of tier shows by itself.
      Paid plans (monthly, annual, family) get their badge as soon as payments set membership_plan. */
   C.TIERS = {
@@ -77,7 +77,7 @@ window.WOTW = {
     paintIcon();
     try { document.dispatchEvent(new CustomEvent('wotw:tier', {detail: k})); } catch(e){}
   };
-  /* ask Supabase for the tier without loading its library: the saved token goes straight to /rest/v1/rpc */
+  /* ask the server for the tier without loading its library: the saved token goes straight to /rest/v1/rpc */
   C.refreshTier = function(force){
     var s = session(), t = C.tier();
     if (!s || !s.access_token || !(s.expires_at * 1000 > Date.now() + 30000)) return;
@@ -86,7 +86,7 @@ window.WOTW = {
       headers: {apikey: C.SUPABASE_KEY, Authorization: 'Bearer ' + s.access_token, 'Content-Type': 'application/json'}, body: '{}'})
       .then(function(r){ return r.ok ? r.json() : null; }).then(function(a){ if (a) C.setTier(a); }).catch(function(){});
   };
-  /* Feature flags (supabase/026_feature_flags.sql, switched on the admin page, Settings tab). An episode with
+  /* Feature flags (switched on the admin page, Settings tab). An episode with
      "flag": "<key>" in its series list is shown only to admins until that flag is on; a flag the database doesn't
      know, or can't be asked about, counts as off. /api/video applies the same rule, so this only decides the lists.
      C.shown(list) -> Promise of the episodes this viewer may see; admins get every one, flagged-off ones marked flagOff. */
@@ -96,7 +96,7 @@ window.WOTW = {
       headers: {apikey: C.SUPABASE_KEY, Authorization: 'Bearer ' + C.SUPABASE_KEY, 'Content-Type': 'application/json'}, body: '{}'})
       .then(function(r){ return r.ok ? r.json() : {}; }).then(function(f){ return f && typeof f === 'object' ? f : {}; }).catch(function(){ return {}; }));
   };
-  /* When each flag that is on was switched on, {"<key>": "<ISO time>"} (supabase/027_new_badge.sql). A flagged episode
+  /* When each flag that is on was switched on, {"<key>": "<ISO time>"}. A flagged episode
      counts as new from then, not from when it was uploaded. A database without that function gives {}. */
   var FLAG_ON = null;
   C.flagsOnAt = function(){
@@ -108,7 +108,7 @@ window.WOTW = {
      the series list (UTC, ISO), or for a flagged episode the later of that and when its flag went on (C.shown sets
      e.newFrom). An episode with no "added", or one an admin sees only because its flag is still off, is never new. */
   C.NEW_DAYS = 7;
-  /* Kunal 2026-12-19: only episodes that reach viewers on 19 Dec 2026 (India time) or later count as new; everything
+  /* Only episodes that reach viewers on 19 Dec 2026 (India time) or later count as new; everything
      already on the site before the badge existed is not. */
   C.NEW_SINCE = Date.parse('2026-12-18T18:30:00Z');
   C.isNew = function(e, now){
