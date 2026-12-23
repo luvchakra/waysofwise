@@ -25,13 +25,14 @@ def size(k):
 box, up, same = SealedBox(key), 0, 0
 for f in sorted(pathlib.Path("sealed").rglob("*.box")) if os.path.isdir("sealed") else []:
     k = str(f.relative_to("sealed"))[:-4]
-    if not re.fullmatch(r"[a-z0-9-]+/[a-z0-9-]+\.(mp4|vtt|tar\.gz)", k):
+    if not re.fullmatch(r"[a-z0-9-]+/[a-z0-9-]+\.(mp4|vtt|tar\.gz|json|pdf|sql|csv)", k):
         sys.exit(f"::error::Unexpected name {k}")
     data = box.decrypt(f.read_bytes())
-    if size(k) == len(data):
+    # Study files are small and may change without changing size, so they always go up.
+    if size(k) == len(data) and not re.search(r"\.(json|pdf|sql|csv)$", k):
         same += 1
         continue
-    s3.put_object(Bucket=BUCKET, Key=k, Body=data, ContentType={"mp4": "video/mp4", "vtt": "text/vtt; charset=utf-8"}.get(k[-3:], "application/gzip"))
+    s3.put_object(Bucket=BUCKET, Key=k, Body=data, ContentType={"mp4": "video/mp4", "vtt": "text/vtt; charset=utf-8", "json": "application/json", "pdf": "application/pdf", "sql": "text/plain; charset=utf-8", "csv": "text/csv; charset=utf-8"}.get(k.rsplit(".", 1)[1], "application/gzip"))
     if size(k) != len(data):
         sys.exit(f"::error::{k} has the wrong size after upload")
     up += 1
@@ -44,7 +45,7 @@ for course, names in kept.items():
     if len(names) < 8:
         continue
     for o in s3.list_objects_v2(Bucket=BUCKET, Prefix=course + "/").get("Contents", []):
-        if o["Key"].split("/")[1].rsplit(".", 1)[0] not in names:
+        if o["Key"].rsplit(".", 1)[1] in ("mp4", "vtt") and o["Key"].split("/")[1].rsplit(".", 1)[0] not in names:
             s3.delete_object(Bucket=BUCKET, Key=o["Key"])
             gone.append(o["Key"])
 if gone:
