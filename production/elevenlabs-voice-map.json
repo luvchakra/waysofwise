@@ -1,0 +1,13 @@
+{
+ "_how": "ElevenLabs account switch, 2026-12-23. Each kit's voices.json keeps the OLD id of these voices, because recorded files are named from it: changing it there would make every recorded line look missing. New lines are recorded with the id on the right (the same voice, cloned in the new account) and saved under the file name the manifest gives. Library voices have the same id in both accounts and are not listed.",
+ "names": {
+  "mQJ1qmU7GLkqK1RNbM4L": "Aai (Science), Dadi (Numbers)",
+  "0RYOTApHtSPe49LXeVRt": "Chipku (Science), Shunya (Numbers, Money), Pandit (Whisker)",
+  "2KL8tbuUgIgREF3mK5XK": "Dabba (Science)"
+ },
+ "record_with": {
+  "mQJ1qmU7GLkqK1RNbM4L": null,
+  "0RYOTApHtSPe49LXeVRt": null,
+  "2KL8tbuUgIgREF3mK5XK": null
+ }
+}
