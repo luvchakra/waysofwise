@@ -1014,6 +1014,9 @@ def fruit_cart(ctx, x, y, s=1.0, t=0.0):
 
 def _flats(ctx, t, tod):
     """The colony flats behind the ground: three low blocks with balconies and water tanks."""
+    ctx.rectangle(-400, 1190, W + 800, 90)   # hedge behind the flats, or a wide shot shows black beside them
+    setc(ctx, '#8fae6c')
+    ctx.fill()
     rnd = random.Random(4)
     tint = {'sunset': 0.18, 'morning': 0.0}.get(tod, 0.08)
     for bx, bw, bh, col in ((-120, 420, 560, '#e9d2a8'), (300, 460, 640, '#f0c9a0'), (760, 460, 520, '#d9d0b8')):
@@ -1048,9 +1051,6 @@ def haat(ctx, t, sky_tod='morning', bell=0.0, kulfi_at=(720, 1720), gopal_cart=T
     tod = sky_tod
     ctx.save()
     sky(ctx, t, tod)
-    ctx.rectangle(-400, 1190, W + 800, 90)   # hedge behind the flats, or a wide shot shows black beside them
-    setc(ctx, '#8fae6c')
-    ctx.fill()
     _flats(ctx, t, tod)
     for nx in (60, 1020):   # neem trees at the edge of the ground
         ctx.rectangle(nx - 16, 1000, 32, 270)
