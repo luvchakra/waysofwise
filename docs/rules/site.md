@@ -22,6 +22,10 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   website keeps the full-length episode. (2026-12-13, 2026-12-14, 2026-12-19)
 - **Watch offline** keeps videos encrypted inside the app only, "under no circumstances" a download to the device;
   limit per account set in Admin → Settings. (2026-12-14)
+- **No internet → straight to the saved videos** (Kunal, 2026-12-23: "when network is not available, directly route to library to
+  the saved videos section"). Home and the series pages go to `/library#s-off` when they open, come back to the front or lose
+  the connection (`config.js`, and `sw.js` when the page can't be fetched). The player stays put: it plays saved episodes and
+  waits for the internet for the others. The saved list must never wait for the server.
 - Admins' own activity is never counted in Admin → Usage; top 10 episodes show season + episode; only active pilot
   invites count. Edits to `admin_usage`/`admin_planning` start from `supabase/028_usage_without_admins.sql`. (2026-12-19)
 

@@ -21,6 +21,7 @@ h1{font:400 clamp(30px,6vw,44px)/1.1 'Yatra One',serif;margin:0 0 4px}
 .btn{display:inline-block;border:0;border-radius:99px;padding:9px 16px;font:700 14px Inter,sans-serif;background:var(--acc);color:#2b1a1e;text-decoration:none;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid #5a4558}
 section{margin-top:28px}
+#s-off{scroll-margin-top:220px}   /* a link here also shows the page title and the "No internet" line, clear of the top bar */
 h2{font:400 24px/1.2 'Yatra One',serif;margin:0 0 12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 h2 small{font:14px Inter,sans-serif;color:var(--mute)}
 h2 .btn{margin-left:auto;font-size:13px;padding:6px 12px}
@@ -54,11 +55,11 @@ h3{font:600 14px Inter,sans-serif;color:var(--mute);margin:18px 0 10px;text-tran
 .toast.on{opacity:1}
 [hidden]{display:none!important}
 </style>
-<script src="config.js?v=20261223c"></script>
+<script src="config.js?v=20261223d"></script>
 <script src="gate.js?v=20261215a" data-guard></script>
 <script src="auth.js?v=20261215a"></script>
 <script src="progress.js?v=20261215a"></script>
-<script src="offline.js?v=20261219q"></script>
+<script src="offline.js?v=20261223a"></script>
 <link rel="manifest" href="/manifest.webmanifest">
 <script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e});</script>
 
@@ -153,14 +154,16 @@ function paint(lib){
 }
 /* ---------- watch offline (offline.js) ---------- */
 const OFF = window.WOTW_OFFLINE, mb = n => n ? (n / 1048576).toFixed(n > 1e8 ? 0 : 1) + ' MB' : '';
+function offCount(st){
+ $('offn').textContent = `${st.used} of ${st.max} in use` + (st.elsewhere ? '' : ' on this device');
+ $('offo').hidden = !st.elsewhere;
+ $('offo').innerHTML = st.elsewhere ? `${st.elsewhere} of them ${st.elsewhere === 1 ? 'is' : 'are'} kept on your other phones or computers. Lost one, or reset it? <button class="btn ghost" id="offfree" type="button" style="font-size:13px;padding:5px 12px">Free those places</button>` : '';
+}
 async function paintOff(){
  if (!OFF || !P.signedIn()) return;
  let L = []; try { L = await OFF.list(); } catch(e){}
  $('s-off').hidden = false;
- const st = await OFF.state().catch(() => ({max: OFF.max(), used: L.length, elsewhere: 0}));
- $('offn').textContent = `${st.used} of ${st.max} in use` + (st.elsewhere ? '' : ' on this device');
- $('offo').hidden = !st.elsewhere;
- $('offo').innerHTML = st.elsewhere ? `${st.elsewhere} of them ${st.elsewhere === 1 ? 'is' : 'are'} kept on your other phones or computers. Lost one, or reset it? <button class="btn ghost" id="offfree" type="button" style="font-size:13px;padding:5px 12px">Free those places</button>` : '';
+ OFF.state().catch(() => ({max: OFF.max(), used: L.length, elsewhere: 0})).then(offCount);   // the saved videos never wait for the server
  $('off').className = L.length ? 'row' : '';   // empty: the note is one wide card, not a narrow slot in the sideways row
  $('off').innerHTML = L.length ? L.map(m => {
   // progress = pieces saved of pieces in the episode (mp4 pieces or HLS pieces: both counted in m.parts)
@@ -170,7 +173,7 @@ async function paintOff(){
    : `<span class="st w">${going ? `Saving ${Math.round(now * 100)}%` : `Paused at ${pct}%`}</span>`;
   const sub = (m.lang && m.lang !== 'en' ? 'हिंदी · ' : '') + (m.ready ? mb(m.size) : m.bgLive ? 'saving in the background: you can close the app' : going ? 'saving… keep this page open' : 'not finished: tap to finish saving (cleared after 2 hours)');
   return `<div class="card"><a href="${esc(m.page || '#')}"${m.ready ? '' : ` data-offgo="${esc(m.k)}"`}><span class="th"><img src="/${esc(String(m.poster || '').replace(/^\//, ''))}" alt="" loading="lazy">${st}<em>${esc(m.len || '')}</em></span><b>${esc(m.title)}</b>${CAT[m.id] ? `<i class="tag">${esc(tag(CAT[m.id]))}</i>` : ''}<small>${esc(sub)}</small></a><button class="x" data-offrm="${esc(m.id)}" data-lang="${esc(m.lang)}" aria-label="Remove ${esc(m.title)} from offline">&#10005;</button></div>`;
- }).join('') : '<p class="ecard"><i aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11.5l3 3 3-3"/></svg></i><span><b>Nothing saved yet.</b> Open an episode, tap the <b>gear</b> on the right side of the player, then <b>Watch offline</b>.</span></p>';
+ }).join('') : '<p class="ecard"><i aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11.5l3 3 3-3"/></svg></i><span><b>Nothing saved yet.</b> ' + (navigator.onLine === false ? 'When you are back online, open' : 'Open') + ' an episode, tap the <b>gear</b> on the right side of the player, then <b>Watch offline</b>.</span></p>';
 }
 if (OFF) OFF.onChange(paintOff);
 /* progress of a save the browser carries on in the background (started on an episode page, or before the app was closed) */
@@ -195,6 +198,7 @@ async function load(){
  $('cta').hidden = signed;
  paint(null);                                  // this browser's history straight away
  if (!signed){ $('who').textContent = 'On this browser only.'; return; }
+ if (navigator.onLine === false){ $('who').textContent = 'No internet right now. Only your saved videos play.'; return; }
  try {
   await P.flush(); await P.claim();
   const lib = await P.rpc('my_library');
@@ -222,6 +226,8 @@ document.addEventListener('click', async ev => {
   toast("History cleared. Resume points are kept."); load();
  }
 });
+addEventListener('online', () => load());
+addEventListener('offline', () => load());
 load();
 }
 </script>
