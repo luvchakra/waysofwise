@@ -651,8 +651,9 @@ def cow(ctx, x, y, s=1.0, t=0.0, half=0.0, face=1):
                   font='Inter', bold=True, outline='#5a3010', ow=6 * s)
 
 
-def gullak(ctx, x, y, s=1.0, t=0.0, rattle=0.0):
-    """Nani's round clay gullak (piggy bank pot), painted with flowers. (x, y) = its base."""
+def gullak(ctx, x, y, s=1.0, t=0.0, rattle=0.0, col=None):
+    """Nani's round clay gullak (piggy bank pot), painted with flowers. (x, y) = its base.
+    col: the clay painted in this colour (the children's own yellow one)."""
     lw = 3.8 * s
     jig = math.sin(t * 38) * 0.06 * rattle
     ctx.save()
@@ -666,13 +667,14 @@ def gullak(ctx, x, y, s=1.0, t=0.0, rattle=0.0):
     ctx.curve_to(24 * s, -158 * s, 30 * s, -150 * s, 50 * s, -140 * s)
     ctx.curve_to(110 * s, -110 * s, 100 * s, -10 * s, 40 * s, 0)
     ctx.close_path()
-    ctx.set_source(lin_grad(-100 * s, 0, 100 * s, 0, [(0, '#e08c55'), (0.5, '#c8673a'), (1, '#8f4422')]))
+    ctx.set_source(lin_grad(-100 * s, 0, 100 * s, 0, [(0, mix(col, '#ffffff', 0.35)), (0.5, col), (1, mix(col, '#7a4a10', 0.45))] if col else
+                            [(0, '#e08c55'), (0.5, '#c8673a'), (1, '#8f4422')]))
     ctx.fill_preserve()
     setc(ctx, LINE)
     ctx.set_line_width(lw)
     ctx.stroke()
     ellipse(ctx, 0, -170 * s, 22 * s, 7 * s)   # knob top
-    fill_stroke(ctx, '#b0552c', lw * 0.8, LINE)
+    fill_stroke(ctx, mix(col, '#7a4a10', 0.25) if col else '#b0552c', lw * 0.8, LINE)
     _rr(ctx, -24 * s, -128 * s, 48 * s, 9 * s, 4 * s)   # the slot
     setc(ctx, '#2a140a')
     ctx.fill()
@@ -682,11 +684,11 @@ def gullak(ctx, x, y, s=1.0, t=0.0, rattle=0.0):
     setc(ctx, '#f6e7c4')
     ctx.set_line_width(6 * s)
     ctx.stroke()
-    for fx, fy, col in ((-50, -88, '#f2c12e'), (0, -96, '#ffffff'), (50, -88, '#f2c12e'), (-26, -30, '#ffffff'), (30, -30, '#f6e7c4')):
+    for fx, fy, fc in ((-50, -88, '#e8504a' if col else '#f2c12e'), (0, -96, '#ffffff'), (50, -88, '#e8504a' if col else '#f2c12e'), (-26, -30, '#ffffff'), (30, -30, '#f6e7c4')):
         for p in range(5):
             a = p * 1.2566 + t * 0.0
             ellipse(ctx, (fx + math.cos(a) * 8) * s, (fy + math.sin(a) * 8) * s, 6 * s, 6 * s)
-            setc(ctx, col)
+            setc(ctx, fc)
             ctx.fill()
         ellipse(ctx, fx * s, fy * s, 4 * s, 4 * s)
         setc(ctx, '#c0392b')
@@ -1205,7 +1207,7 @@ SHELF_Y = 1060
 TULSI = (880, 1600)        # base of the tulsi pot on the balcony; its rim is at y - 170
 
 
-def room(ctx, t, rattle=0.0, gullak_on=True, balcony_tod='morning', rain=0.0, **kw):
+def room(ctx, t, rattle=0.0, gullak_on=True, gullak_col=None, balcony_tod='morning', rain=0.0, **kw):
     """Ira and Monty's room: a shelf with Nani's flowered gullak, a bunk bed, a rug, and the open balcony
     door at the right with the tulsi pot where Dheeru lives. rattle (0..1) shakes the gullak. rain (0..1): a monsoon
     shower seen through the balcony door (grey sky, falling streaks)."""
@@ -1287,7 +1289,7 @@ def room(ctx, t, rattle=0.0, gullak_on=True, balcony_tod='morning', rain=0.0, **
         _rr(ctx, 440 + k * 30, SHELF_Y - 140 + (k % 2) * 16, 28, 140 - (k % 2) * 16, 4)
         fill_stroke(ctx, col, 3, LINE)
     if gullak_on:
-        gullak(ctx, GULLAK[0], GULLAK[1], 1.0, t, rattle)
+        gullak(ctx, GULLAK[0], GULLAK[1], 1.0, t, rattle, gullak_col)
     # bunk bed corner at the far left, below the shelf
     ctx.rectangle(-60, 1260, 380, 330)
     fill_stroke(ctx, '#6a8fc4', 4, LINE)

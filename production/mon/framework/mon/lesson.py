@@ -129,7 +129,7 @@ def places(names, x0=150, x1=880):
     return out
 
 
-WHERE = dict(room=dict(set='room'), haat=dict(set='haat'), kitchen=dict(set='kitchen', tiffins=0, slate_y=850), bank=dict(set='bharosa'),
+WHERE = dict(room=dict(set='room'), haat=dict(set='haat'), kitchen=dict(set='kitchen', tiffins=0, slate_y=900), bank=dict(set='bharosa'),
              counter=dict(set='bharosa', inside=True), road=dict(set='road'), toyshop=dict(set='toyshop'),
              park=dict(set='park'), shopfront=dict(set='shopfront'))
 
@@ -267,13 +267,13 @@ def teach(EP, name, ids, steps, who='chavanni monty', music=None, pre=0.3, post=
                    cam=fixed(540, 960, 1.0), actors=_low(EP, ids, who), **kw)
 
 
-def finish(EP, heart, words, tryit, last, who='chavanni ira monty', where='room', hold=None, heart_hold=None, tod='sunset', reel_heart=False, props=()):
-    """Heart to heart, Money Words, Try it at home, the end card."""
+def finish(EP, heart, words, tryit, last, who='chavanni ira monty', where='room', hold=None, heart_hold=None, tod='sunset', reel_heart=False, props=(), **room):
+    """Heart to heart, Money Words, Try it at home, the end card. room: extra settings for the room set."""
     EP.lines([('signoff_', 'chavanni', SIGNOFF)])
     EP.L['signoff_']['mood'] = 'kind'
     scene(EP, 'heart', [heart], who, where, music='wise', tod=tod, listen='kind', hold=heart_hold, post=0.6, reel=reel_heart,
-          arms={n: 'down' for n in who.split() if n not in ('chavanni', 'dheeru', 'shunya')}, props=props)
+          arms={n: 'down' for n in who.split() if n not in ('chavanni', 'dheeru', 'shunya')}, props=props, **room)
     w = S.words_shot(EP, words[0], words[1], EP.T, EP.when)
     w.reel = False
-    scene(EP, 'try', [tryit], 'chavanni ira monty', 'room', fade=True, hold=hold or {'ira': 'marker'}, listen='joy', reel=False, post=0.6)
+    scene(EP, 'try', [tryit], 'chavanni ira monty', 'room', fade=True, hold=hold or {'ira': 'marker'}, listen='joy', reel=False, post=0.6, **room)
     return S.end_shot(EP, [last, 'signoff_'])

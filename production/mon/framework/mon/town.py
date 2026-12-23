@@ -132,9 +132,9 @@ def shopfront(ctx, t, sign='KIRANA', sky_tod='morning', goods=('rice', 'water', 
     """A small shop on the colony lane: a painted name board, an awning, a counter with goods behind it."""
     sky(ctx, t, sky_tod)
     _ground(ctx, 1500, '#d9c39a', '#b8996a')
-    ctx.rectangle(-60, 560, W + 120, 950)
+    ctx.rectangle(-400, 560, W + 800, 950)
     fill_stroke(ctx, '#f0dcb4', 5, LINE)
-    ctx.rectangle(60, 860, 960, 420)
+    ctx.rectangle(60, 920, 960, 360)
     setc(ctx, '#5a4028')
     ctx.fill()
     for r, y in enumerate((1050, 1255)):
@@ -142,10 +142,10 @@ def shopfront(ctx, t, sign='KIRANA', sky_tod='morning', goods=('rice', 'water', 
         fill_stroke(ctx, '#9a6a3c', 3, LINE)
         for i in range(7):
             G.pic(ctx, goods[(i + r * 2) % len(goods)], 130 + i * 138, y - 72, 104, 132, t)
-    kamal._awning(ctx, 30, 1050, 845, col, '#fff4e0', t)
-    _rr(ctx, 90, 705, 900, 116, 16)   # under the captions
+    kamal._awning(ctx, 30, 1050, 905, col, '#fff4e0', t)
+    _rr(ctx, 90, 765, 900, 116, 16)   # under the captions
     fill_stroke(ctx, col, 6, LINE)
-    _text(ctx, sign, 520, 760, G.fit(ctx, sign, 72, 780, 'Yatra One', False), '#fff3c0', font='Yatra One', outline='#12281e', ow=8)
+    _text(ctx, sign, 520, 820, G.fit(ctx, sign, 72, 780, 'Yatra One', False), '#fff3c0', font='Yatra One', outline='#12281e', ow=8)
     ctx.rectangle(20, 1280, 1040, 240)
     fill_stroke(ctx, '#a8784a', 5, LINE)
     ctx.rectangle(0, 1262, 1080, 26)
@@ -153,7 +153,7 @@ def shopfront(ctx, t, sign='KIRANA', sky_tod='morning', goods=('rice', 'water', 
 
 
 K.ICONS.update(milk=lambda c, x, y, s, t, a, it: (_rr(c, x - 44 * s, y - 60 * s, 88 * s, 120 * s, 10 * s),
-                                                  fill_stroke(c, '#f4f8ff', 4 * s, LINE), _text(c, 'DOODH', x, y, 24 * s, '#2f6fdc', font='Inter', bold=True)))
+                                                  fill_stroke(c, '#f4f8ff', 4 * s, LINE), _text(c, 'DOODH', x, y, 19 * s, '#2f6fdc', font='Inter', bold=True)))
 scisets.SETS.update(road=(road, None), toyshop=(toyshop, None), park=(park, None), shopfront=(shopfront, None))
 
 
@@ -186,7 +186,7 @@ people.HOLDS.update(
     bill=_hold('bill', 170, 0, -60), torch=_hold('torch', 150, 0, -20), torch_dead=_hold('torch', 150, 0, -20, broken=True),
     phone_otp=_hold('phone', 170, 0, -60, screen='msg', msg='OTP|4 8 2 1|TELL|NO ONE'), ball=_hold('ball', 90, 0, -30),
     phone_call=_hold('phone', 170, 0, -60, screen='msg', msg='CALLING|UNKNOWN|NUMBER'),
-    note500=_hold('note', 110, 6, -24, val='500'), gullak=_hold('gullak', 190, -30, -60), milk=_hold('milk', 90, 0, -30),
+    note500=_hold('note', 110, 6, -24, val='500'), gullak=_hold('gullak', 190, -30, -60), newgullak=_hold('gullak', 190, -30, -60, col='#f2c12e'), milk=_hold('milk', 90, 0, -30),
     water=_hold('water', 130, 0, -50), bicyclebell=_hold('coin', 60, 0, -30), old25=_hold('old25', 70, 0, -30),
 )
 

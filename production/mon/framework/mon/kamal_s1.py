@@ -538,7 +538,7 @@ ICONS = {
     'note': lambda c, x, y, s, t, a, it: money_note(c, x, y, s, it.get('val', '100'), it.get('sym', '₹'), it.get('col'),
                                                     it.get('ang', 0.0), face=it.get('face', False), t=t),
     'coin': lambda c, x, y, s, t, a, it: rupee_coin(c, x, y, s, it.get('val', '10')),
-    'gullak': lambda c, x, y, s, t, a, it: gullak(c, x, y, s, t),
+    'gullak': lambda c, x, y, s, t, a, it: gullak(c, x, y, s, t, 0.0, it.get('col')),
     'tiffin': lambda c, x, y, s, t, a, it: tiffin(c, x, y, s),
     'book': lambda c, x, y, s, t, a, it: account_book(c, x, y, s, it.get('title', 'ACCOUNT'), it.get('rows', ())),
     'passbook': lambda c, x, y, s, t, a, it: passbook(c, x, y, s, it.get('rows', ())),
