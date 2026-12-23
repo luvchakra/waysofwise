@@ -77,7 +77,7 @@ jobs:
         run: |
           set -euo pipefail
           if [ "$VARIANT" = reel ] && [ "$SERIES" != num ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; echo "Reel copy is for Numbers only"; exit 0; fi
-          story=$(grep -l "id='$ID'" stories/*.py | head -1)
+          story=$(grep -lE "id='$ID'|story\('$ID'" stories/*.py | head -1)
           [ -n "$story" ] || { echo "::error::No story file for $ID"; exit 1; }
           echo "Story: $story"
           if [ "$VARIANT" = reel ] && ! grep -q "tts='eleven'" "$story"; then echo "skip=1" >> "$GITHUB_OUTPUT"; echo "$ID has no Reel copy (made before the 2:59 Reel rule)"; exit 0; fi
