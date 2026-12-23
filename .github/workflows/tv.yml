@@ -36,13 +36,6 @@ jobs:
     if: needs.changes.outputs.app == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - {n: a, gpu: swiftshader_indirect -feature -Vulkan, build: ''}
-          - {n: b, gpu: swangle_indirect, build: ''}
-          - {n: c, gpu: swiftshader_indirect, build: '11237101'}
     steps:
       - uses: actions/checkout@v4
         with: {lfs: false}
@@ -57,7 +50,7 @@ jobs:
         run: gradle --no-daemon -q lintRelease assembleDebug bundleRelease
       - uses: actions/upload-artifact@v4
         with:
-          name: tv-app-${{ matrix.n }}
+          name: tv-app
           path: |
             tv-app/app/build/outputs/apk/debug/app-debug.apk
             tv-app/app/build/outputs/bundle/release/app-release.aab
@@ -67,6 +60,7 @@ jobs:
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      # swangle: the emulator's other software renderer (swiftshader) crashes while the app draws
       - name: Press the remote on an Android TV emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -77,13 +71,12 @@ jobs:
           disable-animations: true
           cores: 4
           ram-size: 4096M
-          emulator-build: ${{ matrix.build }}
-          emulator-options: -no-window -gpu ${{ matrix.gpu }} -noaudio -no-boot-anim -camera-back none
+          emulator-options: -no-window -gpu swangle_indirect -noaudio -no-boot-anim -camera-back none
           script: |
             node production/tools/tv_check.js --serve 8000 > serve.log 2>&1 & curl -s --retry 60 --retry-delay 2 --retry-connrefused -o /dev/null http://localhost:8000/ && node tv-app/emulator_test.js tv-app/app/build/outputs/apk/debug/app-debug.apk tv-shots
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: 'tv-app-screenshots-${{ matrix.n }}', path: tv-shots, retention-days: 14}
+        with: {name: tv-app-screenshots, path: tv-shots, retention-days: 14}
       - name: The pictures and the test app as text, for sessions that can't open artifacts
         if: always()
         run: |

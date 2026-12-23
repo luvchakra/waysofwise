@@ -53,7 +53,8 @@ const V = "document.querySelector('.stage video')", awake = () => /KEEP_SCREEN_O
   await is('OK on the email box opens the keyboard', () => /mInputShown=true/.test(sh('dumpsys input_method'))); await wait(1200); shot('4-keyboard');
   sh('input text a@b.co'); await is('typing works', "document.getElementById('email').value === 'a@b.co'");
   await key('BACK'); await is('Back closes the keyboard first', () => !/mInputShown=true/.test(sh('dumpsys input_method')) && front());
-  sh('am force-stop ' + PKG); adb('reverse', '--remove-all'); start(); await wait(6000); shot('5-no-internet');
+  // a TV that opened the app before shows its saved Home without internet; a new one gets our message
+  sh('pm clear ' + PKG); adb('reverse', '--remove-all'); start(); await wait(6000); shot('5-no-internet');
   await is('no connection: our own message, not a browser error', () => { sh('uiautomator dump /sdcard/u.xml'); return /No internet right now/.test(sh('cat /sdcard/u.xml')); });
   adb('reverse', 'tcp:8000', 'tcp:8000'); await key('DPAD_CENTER'); await is('Try again brings the site back', "document.documentElement.classList.contains('tv')", 30000);
   sh('am force-stop ' + PKG); sh(`am start -W -n ${PKG}/.MainActivity`); await wait(15000); shot('6-live-site'); try { console.log('live site: ' + await page('location.href + ", TV mode " + document.documentElement.classList.contains("tv")')); } catch (e) { console.log('live site: ' + e.message); }
