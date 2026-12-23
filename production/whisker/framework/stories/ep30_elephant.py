@@ -1037,17 +1037,23 @@ EP.shot('cliffhanger', lines=['co3'], pre=0.3, post=1.0, set='dalley', tod='nigh
         actors=[Actor('kaalu', 'walk', at=(400, 1500), to=(520, 1150), move=(0, 7), then='walk', tail_up=0.25),
                 Actor('bruno', 'walk', at=(300, 1660), to=(440, 1330), move=(0.3, 7.2), then='walk', tail_up=0.3),
                 Actor('megh', 'walk', at=(800, 1680), to=(650, 1420), move=(0.5, 7.2), then='walk', tail_up=0.3)])
+def by_hand(cam):
+    """This camera already frames its cats: auto-framing would pan past the edge of the drawn lane."""
+    cam.by_hand = True
+    return cam
+
+
 intro_slot(EP, set='dalley', tod='night', tint=NT)
 
 EP.shot('title', set='dalley', tod='night', tint=NT, music='intro',
         power=lambda tl, d: 1.0 if tl < 5.25 else (0.55 if 5.33 < tl < 5.42 else 0.0),
-        cam=move((540, 900, 1.0), (540, 1010, 1.04)), sfx=[(0.3, 'crickets:7'), (5.25, 'click')],
+        cam=by_hand(move((540, 960, 1.0), (535, 1000, 1.05))), sfx=[(0.3, 'crickets:7'), (5.25, 'click')],
         actors=[Actor('whisker', 'sit', at=WD, scale=0.76, eye=0.2, smile=0.4),
                 Actor('tiger', 'curl', at=(420, 1790)), Actor('megh', 'curl', at=(700, 1700))])
 
 # 2 something arrives at the temple end
 EP.shot('arrive', lines=['n1'], pre=0.5, post=0.5, set='dalley', tod='night', tint=NT, music='tension',
-        cam=move((540, 1300, 1.25), (540, 1040, 2.3)), sfx=[(0.2, 'crickets:9'), (3.2, 'rumble'), (6.4, 'thud')],
+        cam=by_hand(move((455, 1180, 1.28), (385, 1200, 1.5))), sfx=[(0.2, 'crickets:9'), (3.2, 'rumble'), (6.4, 'thud')],
         actors=[Actor('whisker', 'sit', at=WD, scale=0.76, eye=lambda tl, d: 0.2 if tl < 3.6 else 0.8, look=(0.7, -0.5)),
                 Actor('tiger', 'curl', at=(420, 1790), eye=lambda tl, d: 0.0 if tl < 3.5 else 1.0, head_lift=ease(0, 1, 3.4, 4.0), look=(0.5, -0.6)),
                 Actor('megh', 'curl', at=(700, 1700), eye=lambda tl, d: 0.0 if tl < 3.9 else 1.0, head_lift=ease(0, 1, 3.8, 4.4), look=(-0.2, -0.6))])
@@ -1131,7 +1137,7 @@ EP.shot('nobody', lines=['t2', 'w1'], pre=0.4, gap=0.4, post=0.4, fade=True, mus
         actors=two(dict(eye=0.75, look=TO_R, brows=-0.6, smile=0.2), dict(look=TO_L, eye=1, brows=0.8, smile=-1.5, fur_spiky=ease(0.8, 0, 2, 4))))
 EP.shot('fibbing', lines=['t3', 'w2'], pre=0.2, gap=0.5, post=0.4, **NIGHT2, cam=move((520, 1650, 1.85), (520, 1650, 2.0)),
         actors=two(dict(eye=0.75, look=ease_look(TO_R, (0.9, -0.5), 3.5, 4.5), smile=0.3), dict(look=lambda tl, d: TO_L if tl < 5.4 else (0.9, -0.2), eye=1, brows=ease(0.8, -0.4, 4, 6), smile=ease(-1.4, -0.4, 4, 6))))
-EP.shot('sad_too', lines=['t3b'], pre=0.6, post=0.4, **NIGHT2, cam=move((900, 1600, 2.2), (905, 1600, 2.4)),
+EP.shot('sad_too', lines=['t3b'], pre=0.6, post=0.4, **NIGHT2, cam=by_hand(move((815, 1600, 2.2), (835, 1600, 2.4))),
         actors=[Actor('mithu', 'sit', at=(905, 1740), look=(-0.2, 0.8), eye=0.85, **SAD)])
 EP.shot('morning_soon', lines=['w2b'], pre=0.3, post=0.8, music='home', **NIGHT2, cam=move((520, 1650, 1.9), (520, 1650, 2.05)),
         actors=two(dict(eye=ease(0.75, 0.5, 5, 7), look=TO_R, smile=1), dict(look=TO_L, eye=ease(1, 0.5, 5, 7.5), brows=-0.3, smile=ease(-0.3, 0.6, 2, 4))))
