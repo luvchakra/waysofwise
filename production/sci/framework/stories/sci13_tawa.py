@@ -30,6 +30,11 @@ EP.lines([
     ('d2', 'dabba', "One gram of gold can be pulled into a wire two kilometres long. That is called ductile."),
     ('g5', 'gappu', "[wonder]Two kilometres? That's all the way to school, and back for lunch!"),
     ('m3', 'mili', "Metals also let heat and electricity through. So the tawa is metal, but its handle is wood or plastic."),
+    ('x1', 'mili', "[joy]Habit four! Look at this new steel plate. It shines like a mirror!"),
+    ('x2', 'gappu', "[smug]Hello, handsome."),
+    ('x3', 'chipku', "That shine has a name. Lustre. It's why people have made jewellery from gold and silver for thousands of years."),
+    ('x4', 'dabba', "Two metals break the rules. Mercury is a liquid, even on a normal day. And sodium is so soft that a knife can cut it."),
+    ('x5', 'gappu', "[shock]You can cut a metal like paneer?"),
     ('n3', 'narrator', "Now Gappu was in love with metals. He thought they were the strongest things in the world."),
     ('c4', 'chipku', "[smug]Strong? Leave an iron nail in water for a few days. Leave another one dry."),
     ('n4', 'narrator', "One day. Two days. Five days. What do you think happened?"),
@@ -37,8 +42,15 @@ EP.lines([
     ('c5', 'chipku', "That's rust. Iron, water and air together make it. It eats the iron, slowly."),
     ('m4', 'mili', "So that's why Aai wipes the tawa dry, and rubs a little oil on it!"),
     ('a3', 'aai', "[proud]Finally. Somebody noticed."),
+    ('x6', 'narrator', "But there's one piece of iron in India that nobody oils, and nobody wipes. And it has been standing in the rain for a very long time."),
+    ('x7', 'dabba', "The Iron Pillar of Delhi. More than sixteen hundred years old. Almost no rust."),
+    ('x8', 'gappu', "[wonder]Sixteen hundred years! Who takes care of it?"),
+    ('x9', 'chipku', "[proud]The people who made it already did. The iron was made so cleverly, that a thin skin grew over it, and that skin keeps the rust away."),
+    ('x10', 'mili', "Like the paint on our gate! If air and water can't touch the iron, it can't rust."),
     ('g7', 'gappu', "So metals win, and non-metals lose?"),
     ('c6', 'chipku', "[kind]Breathe in, beta. Oxygen is a non-metal. You need both teams."),
+    ('x11', 'chipku', "The black tip of Mili's pencil is a non-metal too. And chlorine, another one, helps to keep our water clean."),
+    ('x12', 'gappu', "Okay, okay. [kind]Sorry, non-metals. You can join the band."),
     ('d3', 'dabba', "Malleable: can be beaten into sheets. Ductile: can be pulled into wires. Rust: the orange coat on wet iron."),
     ('m5', 'mili', "Tap ten things with a spoon, gently. Which go ting? Which go thud? Make two lists in your Why Diary."),
     ('a4', 'aai', "[sure]Not the glasses. And not Dabba."),
@@ -67,12 +79,18 @@ tb('coal_hit', ['a2', 'g4'], [('hit_test', 430, 1190, 1.0, dict(kind='coal', k=r
    [gappu_t(pick('g4', 'chin', 'up'), pick('g4', 'curious', 'shock'), at=(560, 2070))], chip=False, gap=0.8, sfx=[(at('a2', 0.4, end=True), 'thud'), (at('g4', end=True), 'slide_down')])
 kt('names', ['c3'], board=True, actors=kids(('chin', 'curious'), ('book', 'curious')), music='none')
 kt('gold', ['zf', 'd2', 'g5', 'm3'], board=True, actors=kids((pick('g5', 'down', 'up'), pick('g5', 'curious', 'joy')), (pick('m3', 'down', 'chin'), 'curious'), 'happy'), music='discovery', sfx=[(at('g5', -0.1), 'slide_up')])
+kt('shine', ['x1', 'x2', 'x3'], kids((pick('x2', 'down', 'hips'), pick('x2', 'curious', 'smug')), ('point_up', 'joy'), chip=True), chip=True, music='playful', sfx=[(at('x1', 0.6), 'sparkle')])
+screen('rules', ['x4'], mode='checks', music='none', checks=lambda tl, d: checks('METALS THAT BREAK RULES', [('Mercury', 'a liquid'), ('Sodium', 'soft as paneer')], k=(tl > T('x4', 2.0)) + (tl > T('x4', -3.4, end=True))), sfx=[(at('x4', 2.0), 'ding')])
+kt('paneer', ['x5'], kids(('up', 'shock'), ('down', 'happy'), 'happy'), sfx=[(at('x5', -0.1), 'boing')])
 tb('strong', ['n3', 'c4'], [('nails', 400, 1130, 0.8, dict(rust=0.0))], [gappu_t('fist', 'smug', at=(520, 2090))], music='twist')
 tb('rusting', ['n4', 'g6', 'c5'], [('nails', 400, 1130, 0.8, dict(rust=lambda tl, d: smooth(tl / max(T('n4', end=True), 1))))],
    [gappu_t(pick('g6', 'chin', 'up'), pick('g6', 'curious', 'shock'), at=(520, 2090))], fade=True, sfx=[(at('n4', 0.1), 'tap'), (at('g6', -0.1), 'boing')])
 kt('oil', ['m4', 'a3'], [aai(at=(850, 1872), arms=pick('a3', 'down', 'hips'), expr=pick('a3', 'kind', 'proud'), look=(-0.6, 0.0)), gappu('down', 'happy', at=(560, 1885)),
                          mili('clap', 'joy', at=(290, 1872))], music='playful', sfx=[(at('a3', end=True), 'tada')])
+xr('pillar', ['x6', 'zg', 'x7', 'x8'], [('pillar', 490, 1400, 1.0)], music='wise', cam=fixed(540, 960, 1.0), sfx=[(at('x7', 0.1), 'ding')])
+kt('skin', ['x9', 'x10'], kids(('up', 'joy'), (pick('x10', 'down', 'clap'), pick('x10', 'curious', 'joy')), chip=True), chip=True, music='none')
 kt('both', ['g7', 'c6'], kids(('fist', 'smug'), ('hips', 'curious'), chip=True), chip=True, music='none')
+kt('join', ['x11', 'x12'], kids((pick('x12', 'down', 'cheer'), pick('x12', 'curious', 'joy')), ('book', 'happy'), chip=True), chip=True, music='home', sfx=[(at('x12', end=True), 'bell')])
 wonder('d3', [('MALLEABLE', 'can be beaten into thin sheets'), ('DUCTILE', 'can be pulled into wires'), ('RUST', 'the orange coat that grows on wet iron')])
 kt('try', ['zt', 'm5', 'a4'], board=True, actors=[aai(at=(850, 1872), arms=pick('a4', 'down', 'offer'), expr='kind', look=(-0.6, 0.0)), gappu('cheer', 'joy', at=(560, 1885)), mili('book', 'happy', at=(285, 1872), book=True)],
    music='home', fade=True, post=0.8)

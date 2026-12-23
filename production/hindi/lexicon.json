@@ -1494,6 +1494,33 @@
   "saree": {
    "hi": "साड़ी",
    "say": "SAA-ree: flapped r"
+  },
+  "aditya": {
+   "hi": "आदित्य"
+  },
+  "arunachal": {
+   "hi": "अरुणाचल"
+  },
+  "bhatura": {
+   "hi": "भटूरा"
+  },
+  "bhaturas": {
+   "hi": "भटूरे"
+  },
+  "dosa": {
+   "hi": "डोसा"
+  },
+  "kheer": {
+   "hi": "खीर"
+  },
+  "makar": {
+   "hi": "मकर"
+  },
+  "sankranti": {
+   "hi": "संक्रांति"
+  },
+  "sharbat": {
+   "hi": "शरबत"
   }
  }
 }

@@ -27,6 +27,12 @@ EP.lines([
     ('c2', 'chipku', "Sour things, like lemon, imli and dahi, have acids in them. Haldi stays yellow for them."),
     ('c3', 'chipku', "Soap and baking soda are bases. Bases feel slippery, and they turn haldi red."),
     ('d1', 'dabba', "Salt water and sugar water are neither. They are neutral."),
+    ('x1', 'narrator', "But one detective is never enough. So Aai went up to the terrace, and came back with a red hibiscus flower."),
+    ('x2', 'aai', "[kind]Soak the petals in warm water, and you get pink water. Now try your lemon in that."),
+    ('x3', 'mili', "Lemon makes it bright, bright pink! And soap makes it... [surprised]green?"),
+    ('x4', 'gappu', "[wonder]A flower that tells tales!"),
+    ('x5', 'chipku', "[smug]Haldi only catches bases. Hibiscus catches acids and bases, both. We call them indicators."),
+    ('x6', 'dabba', "Scientists use one called litmus. It comes from lichen, which grows on trees and rocks. Acid turns blue litmus red. A base turns red litmus blue."),
     ('g4', 'gappu', "So I can taste everything, and find the acids!"),
     ('a2', 'aai', "[worried]No, Gappu! Some acids and bases burn. We never taste or touch things to test them."),
     ('c4', 'chipku', "That's why we send haldi. Haldi doesn't mind."),
@@ -38,6 +44,12 @@ EP.lines([
     ('d2', 'dabba', "An ant's bite pushes in a tiny bit of acid."),
     ('m5', 'mili', "[excited]Then we need a base! Aai, baking soda paste?"),
     ('g6', 'gappu', "Ahh. Better. [smug]Bad luck, ant."),
+    ('x7', 'dabba', "Farmers do this too. If the soil is too acidic, they mix in a little lime. Lime is a base."),
+    ('x8', 'mili', "So a farmer is a doctor for the soil!"),
+    ('x9', 'chipku', "[sure]Exactly. And when a tummy makes too much acid, the doctor gives a medicine with a gentle base in it."),
+    ('x10', 'gappu', "My tummy only needs one medicine. [joy]Laddoos!"),
+    ('x11', 'aai', "[smug]Your tummy needs a rest from laddoos."),
+    ('x12', 'narrator', "So, little one, if something spills on your clothes today, what will you do? Cry? Or turn into a detective?"),
     ('d3', 'dabba', "Acid: sour, found in lemon and dahi. Base: slippery, like soap. Neutral: neither one."),
     ('m6', 'mili', "Rub wet haldi on paper, and let it dry. With a grown-up, dab on lemon, soap and salt water."),
     ('a3', 'aai', "And wear an OLD kurta."),
@@ -66,6 +78,13 @@ tb('strips', ['n3', 'g2', 'm3', 'g3'], LAB, [gappu_t(pick('g3', 'chin', 'up', 1.
 screen('sorted', ['c2', 'c3', 'd1'], mode='checks', music='calm', gap=0.4,
        checks=lambda tl, d: checks('WHAT DID HALDI SAY?', [('Lemon, imli, dahi', 'ACID'), ('Soap, baking soda', 'BASE'), ('Salt water, sugar water', 'NEUTRAL')],
                                    k=(tl > T('c2', 0.6)) + (tl > T('c3', 0.4)) + (tl > T('d1', 0.3))), sfx=[(at('c2', 0.6), 'ding'), (at('c3', 0.4), 'ding'), (at('d1', 0.3), 'ding')])
+kt('flower', ['x1', 'x2'], [aai(at=(825, 1872), arms='hips', expr='kind', look=(-0.6, 0.0)), gappu('chin', 'curious', at=(545, 1885)), mili('down', 'curious', at=(280, 1872))], music='discovery')
+tb('hibiscus', ['x3', 'x4'], [('color_glasses', 500, 1190, 0.92, dict(items=[('LEMON', '#e58ab0', '#ff2f86'), ('PLAIN', '#e58ab0', '#e58ab0'), ('SOAP', '#e58ab0', '#5fae5a')],
+                                                                         k=lambda tl, d: smooth((tl - T('x3', 0.3)) / 0.8) + (1 + smooth((tl - T('x3', -1.0, end=True)) / 0.7) if tl > T('x3', -1.0, end=True) else 0)))],
+   [gappu_t(pick('x4', 'chin', 'up'), pick('x4', 'curious', 'joy'))], chip=False, music='none', sfx=[(at('x3', 0.3), 'drips'), (at('x3', -0.9, end=True), 'sparkle')])
+screen('indicators', ['x5', 'x6'], mode='checks', gap=0.4,
+       checks=lambda tl, d: checks('THE COLOUR DETECTIVES', [('Haldi + base', 'RED'), ('Hibiscus + acid', 'DARK PINK'), ('Hibiscus + base', 'GREEN'), ('Blue litmus + acid', 'RED'), ('Red litmus + base', 'BLUE')],
+                                   k=(tl > T('x5', 0.6)) + (tl > T('x5', 2.6)) + (tl > T('x5', 3.6)) + (tl > T('x6', -4.2, end=True)) + (tl > T('x6', -2.0, end=True))), sfx=[(at('x5', 0.6), 'ding'), (at('x6', 0.2), 'ding')])
 kt('no_taste', ['g4', 'a2', 'c4'], [chipku(smile=0.7), aai(at=(825, 1872), arms=pick('a2', 'down', 'hips'), expr=pick('a2', 'kind', 'worried'), look=(-0.6, 0.0)),
                                     gappu(pick('a2', 'cheer', 'cover_eyes', 0.6), pick('a2', 'joy', 'worried'), at=(500, 1885)), mili('hips', 'smug', at=(235, 1872))],
    chip=True, music='none', sfx=[(at('a2', -0.1), 'boing')])
@@ -77,6 +96,10 @@ kt('ant', ['n5', 'd2', 'm5', 'g6'], [dabba(look=(-0.5, 0.3)), gappu(pick('n5', '
                                       at=(570, 1885), jump=lambda tl, d: 0.4 if 0 < tl - T('n5', -0.6, end=True) < 0.35 else 0),
                                      mili(pick('m5', 'down', 'cheer'), pick('m5', 'worried', 'joy'), at=(290, 1872))],
    props_front=_ant, music='playful', sfx=[(at('n5', -0.6, end=True), 'boing'), (at('d2'), 'blip'), (at('g6'), 'sparkle')])
+kt('farmer', ['x7', 'x8'], kids(('chin', 'curious'), (pick('x8', 'down', 'clap'), pick('x8', 'curious', 'joy')), 'happy'), music='calm', sfx=[(at('x7'), 'blip')])
+kt('medicine', ['x9', 'x10', 'x11'], [chipku(smile=0.7), aai(at=(825, 1872), arms='hips', expr=pick('x11', 'kind', 'smug'), look=(-0.6, 0.0)), gappu(pick('x10', 'down', 'cheer', 1.6), pick('x10', 'curious', 'joy', 1.6), at=(520, 1885)), mili('down', 'happy', at=(255, 1872))],
+   chip=True, music='none', sfx=[(at('x11', end=True), 'wahwah')])
+kt('you', ['x12'], [gappu('down', 'happy', at=(620, 1885)), mili('hips', 'happy', at=(330, 1872))], music='home')
 wonder('d3', [('ACID', 'sour things have it: lemon, imli, dahi'), ('BASE', 'slippery things like soap and baking soda'), ('NEUTRAL', 'neither one: salt water, sugar water')])
 kt('try', ['zt', 'm6', 'a3'], board=True, actors=[aai(at=(850, 1872), expr='kind', look=(-0.6, 0.0)), gappu('cheer', 'joy', at=(560, 1885)), mili('book', 'happy', at=(285, 1872), book=True)],
    music='home', fade=True, post=0.8, sfx=[(at('a3', end=True), 'wahwah')])

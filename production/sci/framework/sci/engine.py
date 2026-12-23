@@ -18,6 +18,8 @@ from . import scisets
 from . import joshi   # The Ways of Science: Joshi family, Chipku, Dabba, their sets (registers itself)
 from . import extras  # Season 1 episodes 2-10: more sets, props, holds, screen pictures (registers itself)
 from . import props2  # Intermediate (episodes 11-20): props and doodles (registers itself)
+from . import props3  # Advanced (episodes 21-30): the same
+from . import props4  # more Intermediate props (full-length parts)
 
 FPS = 24
 # Pacing defaults (Kunal: more pauses). Every shot gets these on top of its own pre/gap/post.
