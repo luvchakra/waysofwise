@@ -696,7 +696,7 @@ def title_card(ep, s, t, text):
         paste_center(img, label('COMPUTERS', int(90 + 40 * k), (255, 220, 90), None, 'baloo', (0, 0), 0, stroke=6), 510, 650,
                      alpha=k)
         k2 = ease((a - 0.25) / 0.2)
-        paste_center(img, label('Season 1 \u00b7 Episode 1', 46, (230, 236, 255), None, 'fredoka', (0, 0), 0), 510, 820,
+        paste_center(img, label('Basic \u00b7 Episode 1', 46, (230, 236, 255), None, 'fredoka', (0, 0), 0), 510, 820,
                      alpha=k2)
         paste_center(img, label(ep.st.TITLE, 64, (255, 255, 255), (230, 90, 120, 255), 'baloo', (10, 34), 30), 510, 940,
                      alpha=k2)

@@ -31,6 +31,8 @@ Nani's gullak. Season 1 (Classes 1 to 5) titles are in `money.html` (`plan`); ke
   one per line). `.github/workflows/mon-render.yml` runs the caption and Hindi guards, renders captions, clean and
   Reel copies, checks size and the Reel length, and commits `out/<id>_captions|clean|reel|phone.mp4`,
   `_poster.jpg` and `_len.json` back to that branch. Never merge a render branch.
-- Publish: branch `media/<id>` from main with `upload/mon/<id>.mp4` (captions copy), `upload/clean/mon/<id>.mp4`,
+- Remake of a live episode: the render also puts its files at R2 `rerender/...`; push `publish/mon-*` (ids in
+  `rerender/episodes.txt`) → "Money publish" (old files kept at `orig/mon/`), then update `mon.json` `len`.
+- Publish a new episode: branch `media/<id>` from main with `upload/mon/<id>.mp4` (captions copy), `upload/clean/mon/<id>.mp4`,
   `upload/reel/mon/<id>.mp4` (upload-media.yml; HLS and Full text follow by themselves), delete the branch, then
   a PR with the `mon.json` entry (`added`, no `flag`) and `img/mon/<id>.webp` + `.jpg` (540x960, from `_poster.jpg`).

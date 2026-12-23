@@ -11,8 +11,8 @@ bright again -> back in the shop (Rafiq Chacha's radio) -> Tech Words -> try it 
 In the shop nobody stands in front of the PC screen (Mausa-ji sits on the desk left, Chutki under it, Kabir right).
 """
 ID = 'cmp09'
-TITLE = 'Hardware or Software?'
-SEASON_LINE = 'Season 1 \u00b7 Episode 9'
+TITLE = 'Wake Up, Computer!'
+SEASON_LINE = 'Basic \u00b7 Episode 9'
 SOURCE = ['From the textbook', 'Class 3 to 5 Computer books, Hardware and Software',
           'Also: Class 6 Computer Science, Parts of a Computer and Starting Up']
 WORDS = [('Hardware', 'the parts you can touch'), ('Software', 'instructions that tell the hardware what to do'),

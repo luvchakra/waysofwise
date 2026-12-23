@@ -12,7 +12,7 @@ In the shop nobody stands in front of the PC screen (Mausa-ji sits on the desk l
 """
 ID = 'cmp10'
 TITLE = 'The Stranger Who Said Hi'
-SEASON_LINE = 'Season 1 \u00b7 Episode 10'
+SEASON_LINE = 'Basic \u00b7 Episode 10'
 SOURCE = ['From the textbook', 'Class 3 to 6 Computer books, Internet Safety and Being Safe Online',
           'Also: Good touch, safe talk and trusted adults (Class 1 to 5 life skills)']
 WORDS = [('Online', 'using the internet, like a game or a message'),
