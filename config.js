@@ -201,3 +201,25 @@ window.WOTW = {
   document.documentElement.classList.add('tv');
   document.write('<link rel="stylesheet" href="/tv.css"><script src="/tv.js"><\/script>');
 })();
+
+/* No internet: the browsing pages (Home and the series pages) have nothing that plays, so a signed-in viewer goes straight
+   to the saved videos in Library (Kunal, 2026-12-23). Checked when such a page opens, when the app comes back to the front,
+   and when the connection drops while it is open. sw.js does the same when a page can't be fetched at all. The player is left
+   alone: it plays saved episodes, and pauses and carries on by itself for the others. Not on a TV (nothing is saved there). */
+(function(){
+  if (typeof document === 'undefined' || document.documentElement.classList.contains('tv')) return;
+  if (!/^\/(index|whisker|vedas|superstitions|science|english|computers|numbers|money)?(\.html)?$/.test(location.pathname)) return;
+  var busy = false;
+  function check(){
+    if (busy || navigator.onLine !== false || document.visibilityState === 'hidden' || !window.WOTW.session()) return;
+    busy = true;
+    /* some computers say "offline" while the internet works: make sure with one tiny request (HEAD never comes from a cache here) */
+    fetch('/favicon.svg', {method: 'HEAD', cache: 'no-store'}).then(function(){ busy = false; }, function(){
+      busy = false; if (navigator.onLine === false) location.replace('/library#s-off');
+    });
+  }
+  check();
+  addEventListener('offline', function(){ setTimeout(check, 2000); });   // a blip of a second or two moves nobody
+  addEventListener('pageshow', function(e){ if (e.persisted) check(); });
+  document.addEventListener('visibilitychange', check);
+})();
