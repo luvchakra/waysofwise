@@ -120,6 +120,14 @@ them curious. It should be fun and not very serious." Titles that were already f
 | eng20 | The Mystery of the Lost Suitcase | A note, a bell, and a goat on a suitcase. |  | Every word is a little lamp! |
 | eng21 | Has the Train Left, or Did It Leave? | One shoe on, one shoe off. Did she miss it? |  | Yesterday is over. Just now is still warm! |
 | eng22 | Could, Should, Must | Must! Must! Must! Oh no, everybody left. |  | Must pushes. Could opens the door! |
+| eng23 | If the Train Comes Late... | What if a whale ate the train? |  | If worries knock, sort your ifs! |
+| eng24 | As Brave as a Lion | My tummy is a washing machine! |  | Paint it with words! |
+| eng25 | Two Roads at Shabdpur | Two roads. One Rumi. Which way? |  | A poem has an upstairs! |
+| eng26 | Who Is Telling This Story? | A monster? Lightning? Or a very small goat? |  | Ask who is holding the pen! |
+| eng27 | Reading Between the Lines | He said fine. But look at his tea! |  | Read the tea, not just the words! |
+| eng28 | Notice! Notice! | 100 laddoos, 0 guests. What went wrong? |  | What? When? Where? Who? Done! |
+| eng29 | The Great Platform Debate | Save Chompu! With words, not shouting. |  | Loud is not right. Reasons are! |
+| eng30 | Words That Came by Train | Who put a jungle in the trunk? |  | Words love to travel. So can you! |
 
 ## The Ways of Computers
 

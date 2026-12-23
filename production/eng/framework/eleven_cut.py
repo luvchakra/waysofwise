@@ -11,6 +11,7 @@ import json
 import re
 import subprocess
 import sys
+from difflib import SequenceMatcher
 from pathlib import Path
 
 import numpy as np
@@ -35,7 +36,7 @@ PHONES = {
     'simile': 'S IH M AH L IY', 'wriggling': 'R IH G L IH NG',
     'antonyms': 'AE N T AH N IH M Z', 'bleat': 'B L IY T', 'clonk': 'K L AA NG K', 'eye-land': 'AY L AE N D',
     'fluttery': 'F L AH T ER IY', 'letterbox': 'L EH T ER B AA K S', 'parathas': 'P AH R AA T AH Z',
-    'pinches': 'P IH N CH IH Z',
+    'pinches': 'P IH N CH IH Z', 'पराठा': 'P AH R AA T AA', 'लड्डू-full': 'L AH D UW F UH L',
 }
 
 
@@ -94,7 +95,7 @@ def align_take(job):
                 if d.lookup_word(key) is None:
                     d.add_word(key, PHONES[w], True)
             elif d.lookup_word(w) is None:
-                raise SystemExit(f'{take["take"]}: add "{w}" to PHONES')
+                raise ValueError(f'{take["take"]}: add "{w}" to PHONES')
             names.append(key)
             owner.append(k)
     x16 = pcm(path, 16000)
@@ -103,11 +104,20 @@ def align_take(job):
     d.process_raw((np.clip(x16, -1, 1) * 32767).astype(np.int16).tobytes(), full_utt=True)
     d.end_utt()
     segs = [s for s in (d.seg() or []) if not s.word.startswith(('<', '[', '+', '(NULL'))]
+    pairs = list(zip(segs, owner))
     if len(segs) != len(names):
-        print(f"{take['take']}: alignment failed ({len(segs)} of {len(names)} words)")
-        return take['take'], None, 1
+        # the aligner can drop a word or two of a long take: match the words it did place, and go on if every line has some
+        heard = [re.sub(r'\(\d+\)$', '', s.word) for s in segs]
+        blocks = SequenceMatcher(None, heard, names, autojunk=False).get_matching_blocks()
+        pairs = [(segs[b.a + i], owner[b.b + i]) for b in blocks for i in range(b.size)]
+        lost = sorted(set(range(len(names))) - {b.b + i for b in blocks for i in range(b.size)})
+        print(f"{take['take']}: {len(segs)} of {len(names)} words placed, not placed: "
+              + ', '.join(f"{names[i]} ({take['lines'][owner[i]]['id']})" for i in lost[:12]))
+        if len(lost) > 0.02 * len(names) or {k for _, k in pairs} != set(owner):
+            print(f"{take['take']}: alignment failed")
+            return take['take'], None, 1
     spans = {}
-    for s, k in zip(segs, owner):
+    for s, k in pairs:
         a, b = spans.get(k, (s.start_frame / 100, 0))
         spans[k] = (a, (s.end_frame + 1) / 100)
     db = level(tame_noise(pcm(path)))
