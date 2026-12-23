@@ -756,7 +756,7 @@ def audio(path):
         m.sfx_at(t, n)
     for b in B.values():
         for l in b['lines']:
-            m.voice(l['at'], f"{OUT}/vo/{l['file']}")
+            m.voice(l['at'], f"{OUT}/vo/{l['file']}", -2 if l['mood'] == 'hush' else 0)
     m.master(path)
 
 

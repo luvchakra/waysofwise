@@ -10,7 +10,7 @@ import script_gecko as SC
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'out'
-GAP = 0.32
+GAP = 0.42
 
 os.makedirs(f'{OUT}/vo', exist_ok=True)
 t, beats = 0.0, {}

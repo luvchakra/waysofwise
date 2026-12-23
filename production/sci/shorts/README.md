@@ -2,10 +2,13 @@
 
 About two minutes, one narrator, one animal built problem by problem. First one: the gecko (for review, not published).
 
-- Voice: Kokoro `af_heart` (free, American), picked by Kunal from five samples (2026-12-23), in place of ElevenLabs. Narrator only, no character voices.
-- Tone (Kunal, 2026-12-23): excited and curious, as if talking to the child who is watching. Each line starts with a mood (`[excited]`, `[curious]`, `[warm]`, `[hush]`); `voice.py` makes the tune of that line livelier. Ask the child questions and leave a pause to answer.
-- Title card words: `TITLE` in `script_gecko.py`.
-- Needs: `pip install kokoro-onnx onnx soundfile pycairo opencv-python-headless`, the Kokoro model files in `~/models/`, the Baloo 2 font.
+- **Voice (Kunal, 2026-12-23): Heart, acted, with a bit of a smile.** One narrator, no character voices, no ElevenLabs credits.
+  Kokoro makes Heart but cannot act, so `act.py` lets Chatterbox speak in her sound from a short cheerful clip (`ref_smile.wav`).
+- **Tone:** excited and curious, talking to the child who is watching. Each line starts with a mood (`[excited]`, `[curious]`,
+  `[warm]`, `[hush]`). Ask the child questions and leave a pause to answer.
+- Record: push a change to `script_<animal>.py`; the workflow "Nature narrator" commits the lines to `voice/<animal>/` with a
+  `report.txt` (words heard, mood, pitch). `ONLY` in the workflow names beats to make again. Don't push to the branch while it runs.
+- Very short lines ("Snap!") come out garbled alone: put their beat in `JOIN`, so it is said in one breath and then cut.
 - Build: `python3 narrate.py OUT`, then `python3 movie.py OUT video` (about 3 minutes on 4 cores) writes `OUT/gecko.mp4`.
-- Look at frames first: `python3 movie.py OUT still 10 25.5 40`.
-- `script_gecko.py` words and pauses, `gecko_cast.py` characters, `clay.py` the clay look, `movie.py` scenes and sound.
+  Look at frames first: `python3 movie.py OUT still 10 25.5 40`. Needs pycairo, opencv, soundfile and the Baloo 2 font.
+- `script_gecko.py` words and pauses (`TITLE` = the title card), `gecko_cast.py` characters, `clay.py` the clay look, `movie.py` scenes and sound.
