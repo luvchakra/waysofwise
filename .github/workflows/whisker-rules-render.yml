@@ -56,7 +56,7 @@ jobs:
           cp out/${{ matrix.id }}/poster.jpg ../../../result/${{ matrix.id }}$sfx.jpg
           cp out/${{ matrix.id }}/timing.json ../../../result/${{ matrix.id }}$sfx.json
       - uses: actions/upload-artifact@v4
-        with: {name: '${{ matrix.id }}-${{ matrix.variant }}', path: result/*, retention-days: 7}
+        with: {name: '${{ matrix.id }}-${{ matrix.variant }}', path: result/*, retention-days: 2}
   commit:
     needs: render
     if: ${{ !cancelled() }}   # one failed episode doesn't throw away the finished ones
