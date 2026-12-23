@@ -1,6 +1,7 @@
 """The Ways of Numbers, Advanced, Episode 4: Why Does a Six Fly in a Curve? (quadratics and parabolas)."""
 from num.lesson import *
 
+# id='num24', tts='eleven' (series-rerender.yml finds the story by these words)
 EP = episode('num24', 'Why Does a Six Fly in a Curve?',
              "Up, up, up... where will it come down?",
              "A ball's height can be 20t − 5t². Its graph is a curve called a parabola. It rises, stops at the top, and falls the same way it rose.",

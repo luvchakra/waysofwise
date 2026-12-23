@@ -1,6 +1,7 @@
 """The Ways of Numbers, Advanced, Episode 7: Gilli's Growing Peanut Pile (arithmetic progressions)."""
 from num.lesson import *
 
+# id='num27', tts='eleven' (series-rerender.yml finds the story by these words)
 EP = episode('num27', "Gilli's Growing Peanut Pile",
              "2, 4, 6, 8... will it be enough for winter?",
              "When you add the same amount every time, pair the first with the last. Each pair has the same total: 5 pairs of 22 make 110.",

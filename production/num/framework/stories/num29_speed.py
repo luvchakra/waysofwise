@@ -1,6 +1,7 @@
 """The Ways of Numbers, Advanced, Episode 9: How Fast Is the Ball Right Now? (rates of change, limits)."""
 from num.lesson import *
 
+# id='num29', tts='eleven' (series-rerender.yml finds the story by these words)
 EP = episode('num29', 'How Fast Is the Ball Right Now?',
              "In no time at all, a ball goes nowhere. So is it standing still?",
              "To find the speed at one moment, measure over a shorter and shorter time: 7, 6.1, 6.01... It gets closer and closer to 6. That's called a limit.",

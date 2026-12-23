@@ -1,6 +1,7 @@
 """The Ways of Numbers, Advanced, Episode 1: The Number That Never Ends (square roots, irrational numbers)."""
 from num.lesson import *
 
+# id='num21', tts='eleven' (series-rerender.yml finds the story by these words)
 EP = episode('num21', 'The Number That Never Ends',
              "1.4142135... will it ever stop?",
              "√9 = 3, because 3 × 3 = 9. But √2 = 1.41421356... never ends and never repeats. No fraction is exactly equal to it.",

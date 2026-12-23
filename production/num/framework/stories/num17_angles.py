@@ -1,6 +1,7 @@
 """The Ways of Numbers, Intermediate, Episode 7: Why Won't the Kite Fly Straight? (angles and triangles)."""
 from num.lesson import *
 
+# id='num17', tts='eleven' (series-rerender.yml finds the story by these words)
 EP = episode('num17', "Why Won't the Kite Fly Straight?",
              "Wobble, wobble... crash! Is it the corners?",
              "A square corner is 90°. A straight line is 180°. The three angles of any triangle always add up to 180°.",

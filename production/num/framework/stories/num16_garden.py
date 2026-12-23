@@ -1,6 +1,7 @@
 """The Ways of Numbers, Intermediate, Episode 6: Oops! Gilli's Fence Is Too Short (perimeter and area)."""
 from num.lesson import *
 
+# id='num16', tts='eleven' (series-rerender.yml finds the story by these words)
 EP = episode('num16', "Oops! Gilli's Fence Is Too Short",
              "Around it, or inside it? Gilli mixed them up!",
              "Perimeter is the distance around: 5 + 3 + 5 + 3 = 16 m. Area is the space inside: 5 × 3 = 15 square metres.",

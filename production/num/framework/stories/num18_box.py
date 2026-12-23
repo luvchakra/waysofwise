@@ -1,6 +1,7 @@
 """The Ways of Numbers, Intermediate, Episode 8: The Mystery Box Called x (simple equations)."""
 from num.lesson import *
 
+# id='num18', tts='eleven' (series-rerender.yml finds the story by these words)
 EP = episode('num18', 'The Mystery Box Called x',
              "Don't peek! Can you guess what x weighs?",
              "x is a number we don't know yet. Do the same thing to both sides and the balance stays level: x + 2 = 7, so x = 5.",

@@ -1,6 +1,7 @@
 """The Ways of Numbers, Advanced, Episode 3: Can a Line Tell the Future? (linear equations and their graphs)."""
 from num.lesson import *
 
+# id='num23', tts='eleven' (series-rerender.yml finds the story by these words)
 EP = episode('num23', 'Can a Line Tell the Future?',
              "₹100 in my pocket. How far can we go?",
              "The fare is 30 + 10 × km. Mark the points and they make a straight line. Follow the line to find any fare, even for a ride you haven't taken.",

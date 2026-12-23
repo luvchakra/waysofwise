@@ -1,6 +1,7 @@
 """The Ways of Numbers, Intermediate, Episode 2: The Peanuts Nobody Can Share (factors and prime numbers)."""
 from num.lesson import *
 
+# id='num12', tts='eleven' (series-rerender.yml finds the story by these words)
 EP = episode('num12', 'The Peanuts Nobody Can Share',
              "Six fits. Eight fits. Why won't seven fit?",
              "A prime number has just two factors: 1 and itself. 2, 3, 5, 7 and 11 are prime. 12 is not, because 3 × 4 = 12.",

@@ -1,6 +1,7 @@
 """The Ways of Numbers, Intermediate, Episode 3: When Do the Vans Meet? (multiples and the LCM)."""
 from num.lesson import *
 
+# id='num13', tts='eleven' (series-rerender.yml finds the story by these words)
 EP = episode('num13', 'When Do the Vans Meet?',
              "Samosas AND kulfi on the same day? When?!",
              "Write the multiples of both numbers. The first one they share is the lowest common multiple. For 4 and 6 it is 12.",

@@ -1,6 +1,7 @@
 """The Ways of Numbers, Intermediate, Episode 9: Is Babloo Really the Best Batter? (averages)."""
 from num.lesson import *
 
+# id='num19', tts='eleven' (series-rerender.yml finds the story by these words)
 EP = episode('num19', 'Is Babloo Really the Best Batter?',
              "One big fifty. But what about the other days?",
              "Average = add them all, then share equally. Noor: 20 + 18 + 22 + 20 = 80, and 80 ÷ 4 = 20 runs a match.",

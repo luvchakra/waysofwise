@@ -1,6 +1,7 @@
 """The Ways of Numbers, Advanced, Episode 2: The Rope That Knew a Secret (the Baudhayana-Pythagoras theorem)."""
 from num.lesson import *
 
+# id='num22', tts='eleven' (series-rerender.yml finds the story by these words)
 EP = episode('num22', 'The Rope That Knew a Secret',
              "3, 4, 5... how can a rope make a perfect corner?",
              "In a right-angled triangle, the squares on the two short sides add up to the square on the long side: 3 × 3 + 4 × 4 = 5 × 5.",

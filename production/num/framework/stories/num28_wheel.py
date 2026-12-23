@@ -1,6 +1,7 @@
 """The Ways of Numbers, Advanced, Episode 8: Round and Round with Aryabhata (sine, waves)."""
 from num.lesson import *
 
+# id='num28', tts='eleven' (series-rerender.yml finds the story by these words)
 EP = episode('num28', 'Round and Round with Aryabhata',
              "Gilli is stuck on the giant wheel. How high is she?",
              "Sine tells you how high a point on a turning wheel is. At 30° it's half the radius, at 90° the whole of it. Aryabhata wrote a table of these in the year 499.",

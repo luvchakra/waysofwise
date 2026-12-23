@@ -1,6 +1,7 @@
 """The Ways of Numbers, Intermediate, Episode 4: Dadi's Secret Chai Formula (ratio and proportion)."""
 from num.lesson import *
 
+# id='num14', tts='eleven' (series-rerender.yml finds the story by these words)
 EP = episode('num14', "Dadi's Secret Chai Formula",
              "Shhh! The secret is hiding in the cups.",
              "A ratio compares two amounts. 2 cups of milk to 1 cup of water is 2 : 1. Double both and the taste stays the same: 4 : 2.",

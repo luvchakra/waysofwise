@@ -1,6 +1,7 @@
 """The Ways of Numbers, Advanced, Episode 6: How Tall Is the Neem Tree? (similar triangles, trigonometry)."""
 from num.lesson import *
 
+# id='num26', tts='eleven' (series-rerender.yml finds the story by these words)
 EP = episode('num26', 'How Tall Is the Neem Tree?',
              "Can you measure a tree without climbing it?",
              "At the same moment, every shadow keeps the same share. And at an angle of 45°, the height is the same as your distance from the tree.",

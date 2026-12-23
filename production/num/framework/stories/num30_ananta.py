@@ -1,6 +1,7 @@
 """The Ways of Numbers, Advanced, Episode 10: Shunya Meets Ananta (infinity). The last episode of the series."""
 from num.lesson import *
 
+# id='num30', tts='eleven' (series-rerender.yml finds the story by these words)
 EP = episode('num30', 'Shunya Meets Ananta',
              "What is the biggest number of all?",
              "There's no biggest number: you can always add 1. And 1/2 + 1/4 + 1/8 + 1/16... goes on for ever, yet it only creeps up to 1.",

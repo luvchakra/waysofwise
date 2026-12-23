@@ -1,6 +1,7 @@
 """The Ways of Numbers, Intermediate, Episode 5: The Sneaky 50% Sale (percentages)."""
 from num.lesson import *
 
+# id='num15', tts='eleven' (series-rerender.yml finds the story by these words)
 EP = episode('num15', 'The Sneaky 50% Sale',
              "50% off, then 50% off again. So it's free... right?",
              "Percent means out of a hundred. 50% is half. The second 50% is taken from what is left, so ₹200 becomes ₹100, then ₹50.",

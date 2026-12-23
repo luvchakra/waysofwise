@@ -1,6 +1,7 @@
 """The Ways of Numbers, Intermediate, Episode 10: One Grain, Then Two... Uh-Oh! (powers). Last of Intermediate."""
 from num.lesson import *
 
+# id='num20', tts='eleven' (series-rerender.yml finds the story by these words)
 EP = episode('num20', 'One Grain, Then Two... Uh-Oh!',
              "Just one grain of rice. What could go wrong?",
              "Doubling grows fast: 1, 2, 4, 8, 16... Two multiplied by itself ten times is 1024. We say 2 to the power 10.",

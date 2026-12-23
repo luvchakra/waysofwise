@@ -1,6 +1,7 @@
 """The Ways of Numbers, Advanced, Episode 5: Who Wins the Toss? (probability)."""
 from num.lesson import *
 
+# id='num25', tts='eleven' (series-rerender.yml finds the story by these words)
 EP = episode('num25', 'Who Wins the Toss?',
              "Tails, tails, tails, tails... now it MUST be heads?",
              "A fair coin has a 1 in 2 chance of heads, every single time. It doesn't remember. For two heads in a row, the chance is 1 in 4.",
