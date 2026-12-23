@@ -121,7 +121,7 @@ window.WOTW = {
      (Kunal, 2026-12-23); the others say "Season 1". Links, ids and the "season" field in the lists stay numbers.
      C.epTag is the short form on small labels: "S1 E4", or "Basic E4". */
   var BIA = ['Basic', 'Intermediate', 'Advanced'];
-  C.LEVELS = {sci: BIA, eng: BIA, comp: BIA, num: BIA, mon: BIA};
+  C.LEVELS = {sci: BIA.concat('How Nature Built It'), eng: BIA, comp: BIA, num: BIA, mon: BIA};
   C.seasonName = function(series, n){ return (C.LEVELS[series] || [])[n - 1] || 'Season ' + n; };
   C.epTag = function(series, s, ep){ return ((C.LEVELS[series] || [])[s - 1] || 'S' + s) + ' E' + ep; };
   C.isAdminViewer = function(){ var t = session() && C.tier(); return !!(t && t.k === 'admin'); };

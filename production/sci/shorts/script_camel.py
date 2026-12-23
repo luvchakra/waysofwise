@@ -25,6 +25,6 @@ BEATS = [
     ('r1', ["[excited] Squishy *feet!*", "[excited] A nose that *shuts!*", "[excited] Curtains for her *eyes!*", "[excited] And a *lunch box* on her back!"], 0.4, 0.4),
     ('r2', ["[excited] And *you* just built a *camel!*"], 0.1, 1.5),
     ('h1', ["[hush] Do you want to know a *secret?*", "[warm] Nobody built her in a *day*.", "[warm] Nature took *millions* and *millions* of years."], 0.4, 0.5),
-    ('h2', ["[warm] So when the way feels *long*, little one,", "[warm] think of the camel.", "[warm] One soft *step*, and then *another*. You'll get there *too*."], 0.2, 4.2),
+    ('h2', ["[warm] So when the way feels *long*, little one,", "[warm] think of the camel.", "[warm] One soft *step*, and then *another*.", "[warm] You'll get there *too*."], 0.2, 4.2),
 ]
 INTRO = 5.5

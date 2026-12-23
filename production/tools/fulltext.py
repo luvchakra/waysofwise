@@ -51,6 +51,7 @@ def series_of(eid):
     return 'vedas'
 
 LEVELS = {s: ['Basic', 'Intermediate', 'Advanced'] for s in ('sci', 'eng', 'comp', 'num', 'mon')}   # same as config.js LEVELS
+LEVELS['sci'].append('How Nature Built It')
 def season_name(series, n):
     names = LEVELS.get(series, [])
     return names[n - 1] if n <= len(names) else f'Season {n}'
