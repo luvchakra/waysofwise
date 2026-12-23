@@ -10,7 +10,7 @@ Read [../episodes.md](../episodes.md) first. Kit: `production/eng/framework/` (`
 - Narrator voice `bm_fable`. Hindi words: shared lexicon + per-voice edge respellings; American/British Kokoro get an
   English r for the Hindi tap (`names.py`). Ear-check with `production/hindi/earcheck.py` (workflow "Hindi ear-check").
 - **Episode 11 on (Intermediate and Advanced)** use `eng/kit.py` and ElevenLabs voices (`eng/eleven.py`):
-  - Website length about 5:10 to 5:30, like Basic. Scenes made with `more(...)` are only in the website video;
+  - Website length about 5:10 to 5:30, close to Basic (5:35 to 5:44); pauses are 1.25 times wider in the full version. Scenes made with `more(...)` are only in the website video;
     `ENG_REEL=1` leaves them out, which gives the download copy of at most 2:59 (R2 `reel/eng/<id>.mp4`). So the scenes
     made with `scene(...)` must tell a whole story by themselves.
   - Voices: `eleven_manifest.py <batch> eng11 ...` lists only the lines still missing, one take per role; make each take
