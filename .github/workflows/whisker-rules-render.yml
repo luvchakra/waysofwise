@@ -65,13 +65,17 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: {path: dl}
-      # A line "run 123456" in rules-episodes.txt also collects the finished videos of that earlier render run
-      # (later lines win, and this run's own renders win over them), for example when one of its episodes failed and was rendered again on its own.
+      # A line "run 123456" in rules-episodes.txt also collects the finished videos of that earlier render run, for example
+      # when one of its episodes failed and was rendered again on its own. "run 123456 ep37 ep40" takes only those episodes:
+      # collect at most 5 per branch (the size of one publish), because a push of 24 big videos takes very long.
+      # Later lines win, and this run's own renders win over them.
       - env: {GH_TOKEN: '${{ github.token }}'}
         run: |
-          for r in $(sed -n 's/^run \([0-9]*\)$/\1/p' production/whisker/framework/rules-episodes.txt); do
-            gh run download "$r" -R "$GITHUB_REPOSITORY" -D "old/$r"
-            mkdir -p dl/0runs && cp old/$r/*/* dl/0runs/
+          mkdir -p dl/0runs
+          sed -n 's/^run //p' production/whisker/framework/rules-episodes.txt | while read -r r ids; do
+            pat=(); for i in $ids; do pat+=(-p "$i-*"); done
+            gh run download "$r" -R "$GITHUB_REPOSITORY" -D "old/$r" "${pat[@]}" < /dev/null
+            cp old/$r/*/* dl/0runs/
           done
       - run: |
           set -e
