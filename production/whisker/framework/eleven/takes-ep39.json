@@ -1,0 +1,245 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[whispers] One tiny wall. [playfully] And two very cross cats. Nose to nose.",
+    "file": "eleven/mp3/narrator_123bccb68d452328.mp3"
+   },
+   {
+    "id": "co2",
+    "text": "[whispers] Bruno leaned. And Tiger leaned. And the wall was very... very... wobbly.",
+    "file": "eleven/mp3/narrator_368d61e5adea0a6c.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[warmly] The top of the back wall was one brick wide. [playfully] Just enough room for one cat.",
+    "file": "eleven/mp3/narrator_833a19e065415dbc.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[excited] Tiger was on his way to the fish market, for breakfast. [surprised] And hop! Up jumped Bruno, at the other end.",
+    "file": "eleven/mp3/narrator_5af2faf81442eed7.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[whispers] They met in the middle. Nose to nose.",
+    "file": "eleven/mp3/narrator_91c9e42cfd80b8bb.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[playfully] And nobody moved. Bruno's tail went swish. [whispers] And Tiger's fur went... pouf!",
+    "file": "eleven/mp3/narrator_2c4357d4b255b968.mp3"
+   },
+   {
+    "id": "n5a",
+    "text": "[amused] The sun came up. And up. And up. [whispers] And still nobody moved.",
+    "file": "eleven/mp3/narrator_d7a11854844b0164.mp3"
+   },
+   {
+    "id": "n5b",
+    "text": "[excited] The fish market opened! [sad] And the crows had all the best bits.",
+    "file": "eleven/mp3/narrator_a8df963676ee208e.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[whispers] Then Bruno swiped. [excited] And Tiger swiped back!",
+    "file": "eleven/mp3/narrator_e97f438721a19089.mp3"
+   },
+   {
+    "id": "n7a",
+    "text": "[playfully] Wobble... wobble... wobble... [shouting] Whoops!",
+    "file": "eleven/mp3/narrator_4322fee38c07e4b0.mp3"
+   },
+   {
+    "id": "n7b",
+    "text": "[laughing] Bruno landed in Amma's washing.",
+    "file": "eleven/mp3/narrator_a4e3ae0c0e01f164.mp3"
+   },
+   {
+    "id": "n7c",
+    "text": "[playfully] And Tiger? Splash! In a puddle.",
+    "file": "eleven/mp3/narrator_329219b4f2ca0708.mp3"
+   },
+   {
+    "id": "n8a",
+    "text": "[softly] Drip. Drip. Drip. All the way home.",
+    "file": "eleven/mp3/narrator_e43611fb6753dea1.mp3"
+   },
+   {
+    "id": "n8b",
+    "text": "[amused] And there was Whisker, on the blue drum. With a fish head. A very big one.",
+    "file": "eleven/mp3/narrator_65b84893054d5f3d.mp3"
+   },
+   {
+    "id": "n9",
+    "text": "[laughing] And Tiger laughed so much that all the drips flew off.",
+    "file": "eleven/mp3/narrator_8d3548e20ff83757.mp3"
+   },
+   {
+    "id": "n10",
+    "text": "[softly] That evening, Tiger sat and watched the stream. [whispers] It came to a big stone. And it didn't push. [playfully] It just went... swoosh. Around.",
+    "file": "eleven/mp3/narrator_aa19903968377fed.mp3"
+   },
+   {
+    "id": "n11",
+    "text": "[excited] And the next morning, up on the wall... guess who?",
+    "file": "eleven/mp3/narrator_c0bb714a301f9637.mp3"
+   },
+   {
+    "id": "n12",
+    "text": "[playfully] And hop! Down he went. Along the gutter. Trot, trot, trot.",
+    "file": "eleven/mp3/narrator_534f602cb5358df7.mp3"
+   },
+   {
+    "id": "n13",
+    "text": "[excited] And who was first at the fish market? [happily] Tiger!",
+    "file": "eleven/mp3/narrator_10e49641e3035798.mp3"
+   },
+   {
+    "id": "n14",
+    "text": "[amused] And Bruno stood on that wall for a long, long time. [whispers] He had won. But what had he won?",
+    "file": "eleven/mp3/narrator_59edda9659805985.mp3"
+   }
+  ],
+  "prompt": "[whispers] One tiny wall. [playfully] And two very cross cats. Nose to nose.\n\n[whispers] Bruno leaned. And Tiger leaned. And the wall was very... very... wobbly.\n\n[warmly] The top of the back wall was one brick wide. [playfully] Just enough room for one cat.\n\n[excited] Tiger was on his way to the fish market, for breakfast. [surprised] And hop! Up jumped Bruno, at the other end.\n\n[whispers] They met in the middle. Nose to nose.\n\n[playfully] And nobody moved. Bruno's tail went swish. [whispers] And Tiger's fur went... pouf!\n\n[amused] The sun came up. And up. And up. [whispers] And still nobody moved.\n\n[excited] The fish market opened! [sad] And the crows had all the best bits.\n\n[whispers] Then Bruno swiped. [excited] And Tiger swiped back!\n\n[playfully] Wobble... wobble... wobble... [shouting] Whoops!\n\n[laughing] Bruno landed in Amma's washing.\n\n[playfully] And Tiger? Splash! In a puddle.\n\n[softly] Drip. Drip. Drip. All the way home.\n\n[amused] And there was Whisker, on the blue drum. With a fish head. A very big one.\n\n[laughing] And Tiger laughed so much that all the drips flew off.\n\n[softly] That evening, Tiger sat and watched the stream. [whispers] It came to a big stone. And it didn't push. [playfully] It just went... swoosh. Around.\n\n[excited] And the next morning, up on the wall... guess who?\n\n[playfully] And hop! Down he went. Along the gutter. Trot, trot, trot.\n\n[excited] And who was first at the fish market? [happily] Tiger!\n\n[amused] And Bruno stood on that wall for a long, long time. [whispers] He had won. But what had he won?"
+ },
+ {
+  "role": "bruno",
+  "voice_id": "HL5gV63zyFQqj0CXhajI",
+  "lines": [
+   {
+    "id": "cob",
+    "text": "[growling] Move.",
+    "file": "eleven/mp3/bruno_6f144c4fbb7931b6.mp3"
+   },
+   {
+    "id": "b1",
+    "text": "[growling] Move.",
+    "file": "eleven/mp3/bruno_6f144c4fbb7931b6.mp3"
+   },
+   {
+    "id": "b2",
+    "text": "[growling] Move.",
+    "file": "eleven/mp3/bruno_6f144c4fbb7931b6.mp3"
+   }
+  ],
+  "prompt": "[growling] Move.\n\n[growling] Move.\n\n[growling] Move."
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "cot",
+    "text": "[angry] You move!",
+    "file": "eleven/mp3/tiger_efebd4caa0197afc.mp3"
+   },
+   {
+    "id": "t1",
+    "text": "[angry] You move! I was here first!",
+    "file": "eleven/mp3/tiger_a93bfec5eaf6c24a.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[astonished] Where did you get that?",
+    "file": "eleven/mp3/tiger_449696d229323ff8.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[upset] You went around? You let him win?",
+    "file": "eleven/mp3/tiger_d7790e71fe747701.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[small voice] But when I step aside... I feel small.",
+    "file": "eleven/mp3/tiger_8015f1dd33b0cfe8.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[curious] And who moved?",
+    "file": "eleven/mp3/tiger_570e05f3ccc45812.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[whispers] And it isn't small at all.",
+    "file": "eleven/mp3/tiger_22a5dfc9de0c5ea8.mp3"
+   },
+   {
+    "id": "t7",
+    "text": "[cheerfully] Okay!",
+    "file": "eleven/mp3/tiger_df5ca781d6c62846.mp3"
+   },
+   {
+    "id": "t8",
+    "text": "[happily] One for you. One for me. [softly] And one for Bruno. He missed his breakfast.",
+    "file": "eleven/mp3/tiger_437f840d45f0f26c.mp3"
+   },
+   {
+    "id": "t9",
+    "text": "[curious] Has anybody ever told you to move? [playfully] I was so cross, I forgot I was hungry! [giggles] What do you forget, when you're cross?",
+    "file": "eleven/mp3/tiger_208f37d72941f155.mp3"
+   }
+  ],
+  "prompt": "[angry] You move!\n\n[angry] You move! I was here first!\n\n[astonished] Where did you get that?\n\n[upset] You went around? You let him win?\n\n[small voice] But when I step aside... I feel small.\n\n[curious] And who moved?\n\n[whispers] And it isn't small at all.\n\n[cheerfully] Okay!\n\n[happily] One for you. One for me. [softly] And one for Bruno. He missed his breakfast.\n\n[curious] Has anybody ever told you to move? [playfully] I was so cross, I forgot I was hungry! [giggles] What do you forget, when you're cross?"
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[amused] At the market. I walked right past you both.",
+    "file": "eleven/mp3/whisker_b779c8371c5c1f5b.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[playfully] Down the bin, along the gutter, and up the crates.",
+    "file": "eleven/mp3/whisker_cd62d6d54fec286d.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[chuckles] I did say good morning. But you were very busy.",
+    "file": "eleven/mp3/whisker_e153112624c80bee.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[curious] Win what, little one? The wall?",
+    "file": "eleven/mp3/whisker_18285e4d3676a137.mp3"
+   },
+   {
+    "id": "w5a",
+    "text": "[amused] Bruno won the washing.",
+    "file": "eleven/mp3/whisker_e94e1217f4631306.mp3"
+   },
+   {
+    "id": "w5b",
+    "text": "[amused] You won the puddle.",
+    "file": "eleven/mp3/whisker_5a3af9e20a541082.mp3"
+   },
+   {
+    "id": "w5c",
+    "text": "[happily] And I won breakfast.",
+    "file": "eleven/mp3/whisker_42d3338a44b34a88.mp3"
+   },
+   {
+    "id": "w6",
+    "text": "[softly] Oh, I know that one. [amused] I once stood nose to nose with a goat. For a whole day.",
+    "file": "eleven/mp3/whisker_f8415c6aea6dfd72.mp3"
+   },
+   {
+    "id": "w7",
+    "text": "[laughing] Nobody! He was tied to a post. [warmly] And I missed my lunch, and my dinner.",
+    "file": "eleven/mp3/whisker_a7b862f794bbf6dc.mp3"
+   },
+   {
+    "id": "w8",
+    "text": "[chuckles] I still say hello to that goat, you know. [warmly] From the other side of the road.",
+    "file": "eleven/mp3/whisker_07121f21f6214b3f.mp3"
+   }
+  ],
+  "prompt": "[amused] At the market. I walked right past you both.\n\n[playfully] Down the bin, along the gutter, and up the crates.\n\n[chuckles] I did say good morning. But you were very busy.\n\n[curious] Win what, little one? The wall?\n\n[amused] Bruno won the washing.\n\n[amused] You won the puddle.\n\n[happily] And I won breakfast.\n\n[softly] Oh, I know that one. [amused] I once stood nose to nose with a goat. For a whole day.\n\n[laughing] Nobody! He was tied to a post. [warmly] And I missed my lunch, and my dinner.\n\n[chuckles] I still say hello to that goat, you know. [warmly] From the other side of the road."
+ }
+]

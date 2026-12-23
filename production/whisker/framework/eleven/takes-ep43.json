@@ -1,0 +1,183 @@
+[
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[angry] Everybody is horrible today! [shouting] Everybody!",
+    "file": "eleven/mp3/tiger_93627f4029347a8e.mp3"
+   },
+   {
+    "id": "t1",
+    "text": "[angry] Hmph! [upset] Everyone is horrible today.",
+    "file": "eleven/mp3/tiger_af66b63592feedac.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[angry] Everyone! मेघ hissed at me. मिठू ran away from me. And the tea boy splashed me!",
+    "file": "eleven/mp3/tiger_a96cea09ca72cfb0.mp3"
+   },
+   {
+    "id": "t2b",
+    "text": "[upset] Even the pigeons flew away!",
+    "file": "eleven/mp3/tiger_d07dfacb5e055033.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[angry] I know!",
+    "file": "eleven/mp3/tiger_5518d687494ca051.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[grumbling] Well. I was walking on the wall. And she was lying right in the way. So I stepped over her.",
+    "file": "eleven/mp3/tiger_c0a18285aff493e8.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[mumbling] On her. A bit. On her tail. [upset] And she hissed!",
+    "file": "eleven/mp3/tiger_4813c1db8f207381.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[grumbling] She wanted to play. And I said, go away! I'm busy! [quietly] And then she cried. And she ran off.",
+    "file": "eleven/mp3/tiger_02b8a04c5c2b8360.mp3"
+   },
+   {
+    "id": "t7",
+    "text": "[mumbling] I knocked his cup over. By accident! [quietly] Mostly. [upset] And then, splash!",
+    "file": "eleven/mp3/tiger_aa94588d9066bc70.mp3"
+   },
+   {
+    "id": "t7b",
+    "text": "[upset] Why are you looking at me like that?",
+    "file": "eleven/mp3/tiger_84b8278f6960035c.mp3"
+   },
+   {
+    "id": "t8",
+    "text": "[small voice] Oh. [softly] It's me.",
+    "file": "eleven/mp3/tiger_81a7585ba23d5e04.mp3"
+   },
+   {
+    "id": "t9",
+    "text": "[small voice] I didn't sleep. The dogs were barking, all night long. [sad] And I woke up all... prickly.",
+    "file": "eleven/mp3/tiger_cd1cbe945f7b4a25.mp3"
+   },
+   {
+    "id": "t10",
+    "text": "[giggles] What did the chair do?",
+    "file": "eleven/mp3/tiger_004ab1f316c29e7b.mp3"
+   },
+   {
+    "id": "t11",
+    "text": "[curious] Do you ever wake up all prickly? [softly] I do. [giggles] Now I go and say good morning to the puddle first.",
+    "file": "eleven/mp3/tiger_40a20915b65b0c90.mp3"
+   }
+  ],
+  "prompt": "[angry] Everybody is horrible today! [shouting] Everybody!\n\n[angry] Hmph! [upset] Everyone is horrible today.\n\n[angry] Everyone! मेघ hissed at me. मिठू ran away from me. And the tea boy splashed me!\n\n[upset] Even the pigeons flew away!\n\n[angry] I know!\n\n[grumbling] Well. I was walking on the wall. And she was lying right in the way. So I stepped over her.\n\n[mumbling] On her. A bit. On her tail. [upset] And she hissed!\n\n[grumbling] She wanted to play. And I said, go away! I'm busy! [quietly] And then she cried. And she ran off.\n\n[mumbling] I knocked his cup over. By accident! [quietly] Mostly. [upset] And then, splash!\n\n[upset] Why are you looking at me like that?\n\n[small voice] Oh. [softly] It's me.\n\n[small voice] I didn't sleep. The dogs were barking, all night long. [sad] And I woke up all... prickly.\n\n[giggles] What did the chair do?\n\n[curious] Do you ever wake up all prickly? [softly] I do. [giggles] Now I go and say good morning to the puddle first."
+ },
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co2",
+    "text": "[playfully] मेघ hissed. मिठू cried. And the tea boy went splash. [whispers] And nobody knew why... until somebody looked in a puddle.",
+    "file": "eleven/mp3/narrator_c0ba5425385f1af7.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[whispers] Whisker didn't say a word. He just looked down, over the edge of the drum. At the puddle.",
+    "file": "eleven/mp3/narrator_351d1581aee0bd18.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[whispers] So Tiger looked, too.",
+    "file": "eleven/mp3/narrator_e484b0309812c7e5.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[gasps] Oh! [whispers] In the puddle was a cat. A very, very cross cat. [playfully] With flat ears, and tiny eyes, and a tail going swish, swish, swish.",
+    "file": "eleven/mp3/narrator_a63b66d04caa2246.mp3"
+   },
+   {
+    "id": "n5a",
+    "text": "[softly] Tiger's ears came up. Slowly.",
+    "file": "eleven/mp3/narrator_3c05297150114868.mp3"
+   },
+   {
+    "id": "n5b",
+    "text": "[whispers] And in the puddle, the cross cat put his ears up, too.",
+    "file": "eleven/mp3/narrator_b654f549c0e991f1.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[happily] So off Tiger went. A big, soft sorry for मेघ. [playfully] A game for मिठू. [warmly] And he walked very, very carefully, all the way round the tea boy's cup.",
+    "file": "eleven/mp3/narrator_925107970a943a58.mp3"
+   },
+   {
+    "id": "n7",
+    "text": "[surprised] And do you know what? [laughing] Everybody was lovely again.",
+    "file": "eleven/mp3/narrator_4e8eec1a41bde753.mp3"
+   }
+  ],
+  "prompt": "[playfully] मेघ hissed. मिठू cried. And the tea boy went splash. [whispers] And nobody knew why... until somebody looked in a puddle.\n\n[whispers] Whisker didn't say a word. He just looked down, over the edge of the drum. At the puddle.\n\n[whispers] So Tiger looked, too.\n\n[gasps] Oh! [whispers] In the puddle was a cat. A very, very cross cat. [playfully] With flat ears, and tiny eyes, and a tail going swish, swish, swish.\n\n[softly] Tiger's ears came up. Slowly.\n\n[whispers] And in the puddle, the cross cat put his ears up, too.\n\n[happily] So off Tiger went. A big, soft sorry for मेघ. [playfully] A game for मिठू. [warmly] And he walked very, very carefully, all the way round the tea boy's cup.\n\n[surprised] And do you know what? [laughing] Everybody was lovely again."
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[surprised] Everyone?",
+    "file": "eleven/mp3/whisker_a9e378026519fcdc.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[curious] All of them? On the same day? [amused] How strange.",
+    "file": "eleven/mp3/whisker_b1845c8ca5039ca7.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[gently] So what happened with मेघ?",
+    "file": "eleven/mp3/whisker_822459b19e107c86.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[amused] Over her?",
+    "file": "eleven/mp3/whisker_c793e1281d12e536.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[gently] And मिठू?",
+    "file": "eleven/mp3/whisker_ea7673b468b344e3.mp3"
+   },
+   {
+    "id": "w6",
+    "text": "[gently] And the tea boy?",
+    "file": "eleven/mp3/whisker_36bd5c8aed4d82c1.mp3"
+   },
+   {
+    "id": "w7",
+    "text": "[chuckles] Hello, little one. [softly] There you are.",
+    "file": "eleven/mp3/whisker_85db58e77b2805b6.mp3"
+   },
+   {
+    "id": "w8",
+    "text": "[warmly] I get prickly, too. [amused] Once, I was cross with a chair. All morning.",
+    "file": "eleven/mp3/whisker_98ae274eefaf07bf.mp3"
+   },
+   {
+    "id": "w9",
+    "text": "[chuckles] Nothing. It was a very good chair.",
+    "file": "eleven/mp3/whisker_0e2bf059fffe7536.mp3"
+   },
+   {
+    "id": "w10",
+    "text": "[amused] And I did say sorry to that chair, you know. [whispers] It took it very well.",
+    "file": "eleven/mp3/whisker_a54b59ab8fbcba25.mp3"
+   }
+  ],
+  "prompt": "[surprised] Everyone?\n\n[curious] All of them? On the same day? [amused] How strange.\n\n[gently] So what happened with मेघ?\n\n[amused] Over her?\n\n[gently] And मिठू?\n\n[gently] And the tea boy?\n\n[chuckles] Hello, little one. [softly] There you are.\n\n[warmly] I get prickly, too. [amused] Once, I was cross with a chair. All morning.\n\n[chuckles] Nothing. It was a very good chair.\n\n[amused] And I did say sorry to that chair, you know. [whispers] It took it very well."
+ }
+]

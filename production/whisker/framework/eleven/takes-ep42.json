@@ -1,0 +1,197 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[whispers] All the lights were out. [playfully] And up on the wall, all the cats looked just the same.",
+    "file": "eleven/mp3/narrator_b4c8d8cb87f0b536.mp3"
+   },
+   {
+    "id": "co2",
+    "text": "[whispers] And the torch went along the wall... along... and along... [surprised] and it stopped. On a very funny tail.",
+    "file": "eleven/mp3/narrator_cf4711bd1ccebcd3.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[amused] Tiger had a tail. [softly] And Tiger did not like it.",
+    "file": "eleven/mp3/narrator_5400f95c330e8045.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[playfully] Megh's tail was straight. Bruno's tail was straight. [amused] And even tiny Mithu's tail was as straight as a pencil.",
+    "file": "eleven/mp3/narrator_47907cf4e71266a2.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[playfully] But Tiger's tail went up, and up... [surprised] and boing! It bent over, like a question mark.",
+    "file": "eleven/mp3/narrator_7d6821605c40b5a6.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[softly] So Tiger tried to fix it.",
+    "file": "eleven/mp3/narrator_ea5e46a9c88c4aec.mp3"
+   },
+   {
+    "id": "n5a",
+    "text": "[playfully] He licked it flat. Lick, lick, lick.",
+    "file": "eleven/mp3/narrator_ece1f3184ca6be5c.mp3"
+   },
+   {
+    "id": "n5b",
+    "text": "[whispers] He slept on it, all night long. [surprised] Boing!",
+    "file": "eleven/mp3/narrator_68dd0243775ea5ad.mp3"
+   },
+   {
+    "id": "n5c",
+    "text": "[amused] And he tied it to a stick, with a bit of string. [shouting] Whoops! [laughing] And he fell off the box.",
+    "file": "eleven/mp3/narrator_d46da76af495666d.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[softly] And that night... [surprised] click! All the lights went out.",
+    "file": "eleven/mp3/narrator_6bc7d61ab654f138.mp3"
+   },
+   {
+    "id": "n7",
+    "text": "[whispers] It was as dark as the inside of a boot. [worried] And down the lane came a little girl, with a torch. She had lost her kitten.",
+    "file": "eleven/mp3/narrator_6144a6f2f77f4a45.mp3"
+   },
+   {
+    "id": "n8a",
+    "text": "[whispers] The torch went along the wall. One cat. Two cats. Three cats.",
+    "file": "eleven/mp3/narrator_7570ba0d3c24fa78.mp3"
+   },
+   {
+    "id": "n8b",
+    "text": "[surprised] And then it stopped. On a tail. [playfully] Up, and up... and bent over, like a question mark.",
+    "file": "eleven/mp3/narrator_bb6fb64c4ddbaebc.mp3"
+   },
+   {
+    "id": "n9a",
+    "text": "[softly] And there she was. One tiny kitten, all snuggled up to Tiger.",
+    "file": "eleven/mp3/narrator_1cb74cd6d29496d1.mp3"
+   },
+   {
+    "id": "n9b",
+    "text": "[happily] The girl scooped her up, and gave her a great big hug. [warmly] And she gave Tiger a pat, too. Pat, pat.",
+    "file": "eleven/mp3/narrator_536abe019dc6f93c.mp3"
+   },
+   {
+    "id": "n10",
+    "text": "[softly] And Tiger sat in the dark for a long, long time.",
+    "file": "eleven/mp3/narrator_718bb03069499619.mp3"
+   },
+   {
+    "id": "n11",
+    "text": "[playfully] And the tail went... flick. All by itself. [warmly] And this time, Tiger let it.",
+    "file": "eleven/mp3/narrator_7c56e17ea23b9aa0.mp3"
+   }
+  ],
+  "prompt": "[whispers] All the lights were out. [playfully] And up on the wall, all the cats looked just the same.\n\n[whispers] And the torch went along the wall... along... and along... [surprised] and it stopped. On a very funny tail.\n\n[amused] Tiger had a tail. [softly] And Tiger did not like it.\n\n[playfully] Megh's tail was straight. Bruno's tail was straight. [amused] And even tiny Mithu's tail was as straight as a pencil.\n\n[playfully] But Tiger's tail went up, and up... [surprised] and boing! It bent over, like a question mark.\n\n[softly] So Tiger tried to fix it.\n\n[playfully] He licked it flat. Lick, lick, lick.\n\n[whispers] He slept on it, all night long. [surprised] Boing!\n\n[amused] And he tied it to a stick, with a bit of string. [shouting] Whoops! [laughing] And he fell off the box.\n\n[softly] And that night... [surprised] click! All the lights went out.\n\n[whispers] It was as dark as the inside of a boot. [worried] And down the lane came a little girl, with a torch. She had lost her kitten.\n\n[whispers] The torch went along the wall. One cat. Two cats. Three cats.\n\n[surprised] And then it stopped. On a tail. [playfully] Up, and up... and bent over, like a question mark.\n\n[softly] And there she was. One tiny kitten, all snuggled up to Tiger.\n\n[happily] The girl scooped her up, and gave her a great big hug. [warmly] And she gave Tiger a pat, too. Pat, pat.\n\n[softly] And Tiger sat in the dark for a long, long time.\n\n[playfully] And the tail went... flick. All by itself. [warmly] And this time, Tiger let it."
+ },
+ {
+  "role": "girl",
+  "voice_id": "m6hUIEYgmiiZhDVrbFQM",
+  "lines": [
+   {
+    "id": "cog",
+    "text": "[worried] Kitty? Which one is mine?",
+    "file": "eleven/mp3/girl_10174874e372269a.mp3"
+   },
+   {
+    "id": "g1",
+    "text": "[worried] Which one is mine? They all look the same!",
+    "file": "eleven/mp3/girl_ca28a4bf66c808bf.mp3"
+   },
+   {
+    "id": "g2",
+    "text": "[excited] That one! The bendy tail! My kitten always sits next to the bendy tail!",
+    "file": "eleven/mp3/girl_86e36f4161e2c0f3.mp3"
+   }
+  ],
+  "prompt": "[worried] Kitty? Which one is mine?\n\n[worried] Which one is mine? They all look the same!\n\n[excited] That one! The bendy tail! My kitten always sits next to the bendy tail!"
+ },
+ {
+  "role": "kesar",
+  "voice_id": "pe9sWdzrBDt7ta7LatPr",
+  "lines": [
+   {
+    "id": "k1",
+    "text": "[laughing] Ha! Bendy-tail! Bendy-tail!",
+    "file": "eleven/mp3/kesar_3a3de96b3fb0d11e.mp3"
+   }
+  ],
+  "prompt": "[laughing] Ha! Bendy-tail! Bendy-tail!"
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "t1",
+    "text": "[upset] It won't go straight!",
+    "file": "eleven/mp3/tiger_3afc831c63e1450a.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[crying] I hate it. [small voice] Everybody laughs.",
+    "file": "eleven/mp3/tiger_8487b2c511596172.mp3"
+   },
+   {
+    "id": "t2b",
+    "text": "[giggles] A cabbage leaf?",
+    "file": "eleven/mp3/tiger_ebe67308cb216af2.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[softly] It's the same tail, Whisker. [curious] It's still bendy.",
+    "file": "eleven/mp3/tiger_bdd162ceb5073d67.mp3"
+   },
+   {
+    "id": "t3b",
+    "text": "[softly] But if it was straight... she'd still be looking.",
+    "file": "eleven/mp3/tiger_c2339dc9ddbdf74d.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[curious] Is there something about you that's a little bit bendy? [warmly] Don't hide it under a cabbage leaf. [giggles] Somebody might be looking for you!",
+    "file": "eleven/mp3/tiger_8416c74d9dcb6509.mp3"
+   }
+  ],
+  "prompt": "[upset] It won't go straight!\n\n[crying] I hate it. [small voice] Everybody laughs.\n\n[giggles] A cabbage leaf?\n\n[softly] It's the same tail, Whisker. [curious] It's still bendy.\n\n[softly] But if it was straight... she'd still be looking.\n\n[curious] Is there something about you that's a little bit bendy? [warmly] Don't hide it under a cabbage leaf. [giggles] Somebody might be looking for you!"
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[chuckles] No. It never does what it is told. I like that about it.",
+    "file": "eleven/mp3/whisker_1eaa911708f0cb74.mp3"
+   },
+   {
+    "id": "w2a",
+    "text": "[softly] Oh, little one. [amused] Do you see my ear? It has a bite out of it. I used to hide it, under a cabbage leaf.",
+    "file": "eleven/mp3/whisker_3de218af71a7753e.mp3"
+   },
+   {
+    "id": "w2b",
+    "text": "[chuckles] For a whole week. I was a cat with a salad on his head.",
+    "file": "eleven/mp3/whisker_36f7fab0e5082cbc.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[warmly] Still bendy.",
+    "file": "eleven/mp3/whisker_a8b4dd0b460a1e04.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[chuckles] I kept that leaf for years, you know. [whispers] Well. Until lunch.",
+    "file": "eleven/mp3/whisker_dfe09a3a497fac59.mp3"
+   }
+  ],
+  "prompt": "[chuckles] No. It never does what it is told. I like that about it.\n\n[softly] Oh, little one. [amused] Do you see my ear? It has a bite out of it. I used to hide it, under a cabbage leaf.\n\n[chuckles] For a whole week. I was a cat with a salad on his head.\n\n[warmly] Still bendy.\n\n[chuckles] I kept that leaf for years, you know. [whispers] Well. Until lunch."
+ }
+]

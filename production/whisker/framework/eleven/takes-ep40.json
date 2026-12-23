@@ -1,0 +1,210 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[whispers] Somebody lives under the tailor's step. Can you see two eyes?",
+    "file": "eleven/mp3/narrator_0b84aa5f8d9f4323.mp3"
+   },
+   {
+    "id": "co3",
+    "text": "[whispers] So Tiger crept up close. And closer. [surprised] And something under the step went... mew.",
+    "file": "eleven/mp3/narrator_e587a2951f799bfa.mp3"
+   },
+   {
+    "id": "n1a",
+    "text": "[warmly] A new cat came to the lane on Monday.",
+    "file": "eleven/mp3/narrator_aaf17e17e323e1a2.mp3"
+   },
+   {
+    "id": "n1b",
+    "text": "[softly] She was thin and scruffy, with one torn ear, and a very patchy tail.",
+    "file": "eleven/mp3/narrator_cecedc097f178c52.mp3"
+   },
+   {
+    "id": "n1c",
+    "text": "[whispers] And she slept under the tailor's step.",
+    "file": "eleven/mp3/narrator_e7576b1cd15b55a4.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[worried] And on Tuesday, Tiger's best red ribbon was gone!",
+    "file": "eleven/mp3/narrator_72fa3a5c23a0f94b.mp3"
+   },
+   {
+    "id": "n3a",
+    "text": "[sad] And after that, nobody talked to the new cat.",
+    "file": "eleven/mp3/narrator_13632d9cd71ef80f.mp3"
+   },
+   {
+    "id": "n3b",
+    "text": "[softly] She came to the tea stall, to say hello. And they all turned round.",
+    "file": "eleven/mp3/narrator_c36492cbe48bb75f.mp3"
+   },
+   {
+    "id": "n3c",
+    "text": "[softly] She sat down on the wall. Hop. Hop. And they all got off.",
+    "file": "eleven/mp3/narrator_f971b6230e9bc80b.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[whispers] And Whisker saw it all, from the blue drum.",
+    "file": "eleven/mp3/narrator_1c48ffda88991189.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[softly] Tiger opened his mouth. And he closed it again. [whispers] He didn't know.",
+    "file": "eleven/mp3/narrator_1c07eaa94f8fa767.mp3"
+   },
+   {
+    "id": "n5b",
+    "text": "[whispers] And Tiger thought about a box. [softly] With somebody inside it. [sad] And a great big label on the front.",
+    "file": "eleven/mp3/narrator_99084d4d5262db91.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[whispers] So Tiger crept to the tailor's step. And he peeped underneath.",
+    "file": "eleven/mp3/narrator_149ccd75e3e49229.mp3"
+   },
+   {
+    "id": "n7a",
+    "text": "[gasps] Oh! [whispers] Three tiny kittens. All fast asleep.",
+    "file": "eleven/mp3/narrator_54a7df2ad487c5e1.mp3"
+   },
+   {
+    "id": "n7b",
+    "text": "[softly] And tucked around the smallest one, to keep it warm... was a red ribbon.",
+    "file": "eleven/mp3/narrator_cbe668d62aa0ef6f.mp3"
+   },
+   {
+    "id": "n8",
+    "text": "[softly] Tiger looked at the ribbon. And he looked at the kitten. [whispers] And he looked at that poor torn ear.",
+    "file": "eleven/mp3/narrator_1399492bd39d695b.mp3"
+   },
+   {
+    "id": "n9b",
+    "text": "[softly] And do you know, she had walked all the way from the railway yard? Carrying her kittens. One at a time.",
+    "file": "eleven/mp3/narrator_fecb39aa14bc31a5.mp3"
+   }
+  ],
+  "prompt": "[whispers] Somebody lives under the tailor's step. Can you see two eyes?\n\n[whispers] So Tiger crept up close. And closer. [surprised] And something under the step went... mew.\n\n[warmly] A new cat came to the lane on Monday.\n\n[softly] She was thin and scruffy, with one torn ear, and a very patchy tail.\n\n[whispers] And she slept under the tailor's step.\n\n[worried] And on Tuesday, Tiger's best red ribbon was gone!\n\n[sad] And after that, nobody talked to the new cat.\n\n[softly] She came to the tea stall, to say hello. And they all turned round.\n\n[softly] She sat down on the wall. Hop. Hop. And they all got off.\n\n[whispers] And Whisker saw it all, from the blue drum.\n\n[softly] Tiger opened his mouth. And he closed it again. [whispers] He didn't know.\n\n[whispers] And Tiger thought about a box. [softly] With somebody inside it. [sad] And a great big label on the front.\n\n[whispers] So Tiger crept to the tailor's step. And he peeped underneath.\n\n[gasps] Oh! [whispers] Three tiny kittens. All fast asleep.\n\n[softly] And tucked around the smallest one, to keep it warm... was a red ribbon.\n\n[softly] Tiger looked at the ribbon. And he looked at the kitten. [whispers] And he looked at that poor torn ear.\n\n[softly] And do you know, she had walked all the way from the railway yard? Carrying her kittens. One at a time."
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "co2",
+    "text": "[whispers] It's a thief! I just know it.",
+    "file": "eleven/mp3/tiger_e47111bce4b1550a.mp3"
+   },
+   {
+    "id": "t1",
+    "text": "[whispers] I think she's a thief. Look at her! She even walks like a thief.",
+    "file": "eleven/mp3/tiger_96196c651c745383.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[shouting] Thief! [proudly] I told you so!",
+    "file": "eleven/mp3/tiger_883542daeb577b26.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[surprised] Who? The thief?",
+    "file": "eleven/mp3/tiger_2de1848396500d8c.mp3"
+   },
+   {
+    "id": "t3b",
+    "text": "[laughing] Stinky?",
+    "file": "eleven/mp3/tiger_bfa2a0d7b379326a.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[small voice] What if there's somebody nice in there?",
+    "file": "eleven/mp3/tiger_9199ecb1fad64f82.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[softly] No. I think it's hers now.",
+    "file": "eleven/mp3/tiger_1e36ef943ecbf920.mp3"
+   },
+   {
+    "id": "t5b",
+    "text": "[shyly] I'm Tiger. What's your name?",
+    "file": "eleven/mp3/tiger_a1f332db9880a0c6.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[excited] Listen, everybody! Her name is रानी! [laughing] And I was wrong! I was so, so wrong!",
+    "file": "eleven/mp3/tiger_b83402b2104649f9.mp3"
+   },
+   {
+    "id": "t7",
+    "text": "[softly] I called her a thief, before I even said hello. [curious] What's your name? [giggles] Ooh. That's a good one. [warmly] I'm so glad I asked.",
+    "file": "eleven/mp3/tiger_3ef8b88f0bdca903.mp3"
+   }
+  ],
+  "prompt": "[whispers] It's a thief! I just know it.\n\n[whispers] I think she's a thief. Look at her! She even walks like a thief.\n\n[shouting] Thief! [proudly] I told you so!\n\n[surprised] Who? The thief?\n\n[laughing] Stinky?\n\n[small voice] What if there's somebody nice in there?\n\n[softly] No. I think it's hers now.\n\n[shyly] I'm Tiger. What's your name?\n\n[excited] Listen, everybody! Her name is रानी! [laughing] And I was wrong! I was so, so wrong!\n\n[softly] I called her a thief, before I even said hello. [curious] What's your name? [giggles] Ooh. That's a good one. [warmly] I'm so glad I asked."
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[gently] Tiger? What's her name?",
+    "file": "eleven/mp3/whisker_bfd473a8499590bd.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[amused] Hmm. That's a funny name to give a kitten.",
+    "file": "eleven/mp3/whisker_e5b96db1581246e0.mp3"
+   },
+   {
+    "id": "w3a",
+    "text": "[chuckles] Do you know what they called me, when I was new here? Stinky.",
+    "file": "eleven/mp3/whisker_3b8b50d591affcf1.mp3"
+   },
+   {
+    "id": "w3b",
+    "text": "[amused] I fell in the fish bin. Once! [sad] And after that, nobody saw me any more. They only saw Stinky.",
+    "file": "eleven/mp3/whisker_594c5803a9bcfd32.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[warmly] Then she must be waiting for somebody to say hello.",
+    "file": "eleven/mp3/whisker_32c24221e46df914.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[chuckles] Old कालू still calls me Stinky, you know. [whispers] But only on Tuesdays.",
+    "file": "eleven/mp3/whisker_2df63c37f4a4e1e9.mp3"
+   }
+  ],
+  "prompt": "[gently] Tiger? What's her name?\n\n[amused] Hmm. That's a funny name to give a kitten.\n\n[chuckles] Do you know what they called me, when I was new here? Stinky.\n\n[amused] I fell in the fish bin. Once! [sad] And after that, nobody saw me any more. They only saw Stinky.\n\n[warmly] Then she must be waiting for somebody to say hello.\n\n[chuckles] Old कालू still calls me Stinky, you know. [whispers] But only on Tuesdays."
+ },
+ {
+  "role": "rani",
+  "voice_id": "Rg5w9usCZCJdEdW501zk",
+  "lines": [
+   {
+    "id": "r1",
+    "text": "[softly] I found it in the gutter. My little one was so cold.",
+    "file": "eleven/mp3/rani_18edc4f1ed603e3f.mp3"
+   },
+   {
+    "id": "r2",
+    "text": "[worried] Oh! I'm sorry. Is it yours?",
+    "file": "eleven/mp3/rani_e1ab7fa06239c9ce.mp3"
+   },
+   {
+    "id": "r3",
+    "text": "[warmly] रानी. [softly] Nobody has asked me that before.",
+    "file": "eleven/mp3/rani_9dbb0f0bc0db06d1.mp3"
+   }
+  ],
+  "prompt": "[softly] I found it in the gutter. My little one was so cold.\n\n[worried] Oh! I'm sorry. Is it yours?\n\n[warmly] रानी. [softly] Nobody has asked me that before."
+ }
+]

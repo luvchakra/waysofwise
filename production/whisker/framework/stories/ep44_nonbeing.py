@@ -1,8 +1,9 @@
-"""Episode 44: Non-Being Is What We Use (the importance of not being; Tao Te Ching ch. 11).
+"""Episode 44: What's in the Middle of a Wheel? (was: Non-Being Is What We Use) (making room; Tao Te Ching ch. 11).
+Remade 2026-12-22 like season 2: a bottle cap game, a spinning wheel, and somebody big and orange. Voices: ElevenLabs.
 Episode-specific pieces in this file: Amma's window with her spinning wheel (charkha: turning, hub hole that can
 be plugged, glow), a brick wall cats sit on, the gutter slope with a rolling bottle cap, a beetle, a 'rules' speech
 bubble, a wheel thought bubble, the X actor (any pose from a function), Tiger's kinked tail, sounds giggle, giggle2,
-roll, tink, whirr:N, grind. The closing source card is the framework's (Episode(quotes=...))."""
+roll, tink, whirr:N, grind."""
 import math, random
 import numpy as np
 import cairo
@@ -10,62 +11,52 @@ import whisker.art as _art
 import whisker.engine as E
 import whisker.score as SC
 from whisker.engine import *
+from whisker.remake import *
 from whisker.art import draw_head, cat_walk, TIGER
 
-# count a line as over shortly after its last audible sample (clips end in up to a second of silence)
-import soundfile as _sf
-from whisker import voices as _voices
-_synth0 = _voices.synth
 
 
-def _synth_trim(text, vkey, out_path=None):
-    path, dur = _synth0(text, vkey, out_path)
-    x, sr = _sf.read(path)
-    x = np.abs(x if x.ndim == 1 else x.mean(1))
-    idx = np.where(x > 0.02 * x.max())[0]
-    return path, min(dur, idx[-1] / sr + 0.3)
-
-
-_voices.synth = _synth_trim
 
 EP = Episode(
-    id='ep44', title='Non-Being Is What We Use',
-    nugget='Sometimes the most useful thing you can offer is the space you leave.',
-    nugget_sub='A wheel turns around an empty hub. A game, a talk, a friendship can turn around the room you make for others.',
-    source='Tao Te Ching, chapter 11', tod='morning', rain=False, seed=44,
-    quotes=[('Thirty spokes share one hub. It is the hole in the middle that makes the wheel useful.', 'Tao Te Ching, chapter 11'),
-            ('We work with being, but non-being is what we use.', 'Tao Te Ching, chapter 11')])
+    id='ep44', title="What's in the Middle of a Wheel?",
+    nugget="Nothing at all! That's why it spins.",
+    source='Tao Te Ching, chapter 11', tod='morning', rain=False, seed=44, rules=True, tts='eleven')
 
 EP.lines([
-    ('n1', 'narrator', 'Tiger was always in the middle.'),
-    ('n2', 'narrator', 'When Megh found a beetle, Tiger was in the middle of it.'),
-    ('n3', 'narrator', 'When the cats sat on the wall to watch the sunset, Tiger sat in the middle.'),
-    ('n4', 'narrator', 'When Mithu tried to tell a story, Tiger finished it for her. Louder.'),
-    ('t1', 'tiger', "I'm just helping!"),
-    ('n5', 'narrator', 'One afternoon, Megh and Mithu invented a game, with a bottle cap in the gutter.'),
-    ('n6', 'narrator', 'Megh flicked it, it spun down the slope, and Mithu pounced.'),
-    ('n7', 'narrator', 'They laughed so hard, Tiger heard it from the drum.'),
-    ('t2', 'tiger', 'Let me! Let me!'),
-    ('n8', 'narrator', 'Tiger flicked the cap, chased it, pounced on it, and flicked it again.'),
-    ('n9', 'narrator', 'Then Tiger explained the rules properly, since theirs were wrong.'),
-    ('n10', 'narrator', 'Somehow, the laughing stopped. Mithu wandered off. Megh lay down, and watched the clouds.'),
-    ('n11', 'narrator', "Tiger played alone for a while. It wasn't much fun."),
-    ('t3', 'tiger', 'Games are boring today.'),
-    ('n12', 'narrator', "Whisker nodded at Amma's window. Inside stood her spinning wheel."),
-    ('w1', 'whisker', 'What makes a wheel turn?'),
-    ('t4', 'tiger', 'The spokes.'),
-    ('w2', 'whisker', 'And where do the spokes meet?'),
-    ('n13', 'narrator', 'Tiger looked. In the very middle of the wheel was a hole. Nothing at all.'),
-    ('w3', 'whisker', 'If that hole were filled in, the wheel would not go round.'),
-    ('w4', 'whisker', 'The empty space in the middle is what lets it turn.'),
-    ('n14', 'narrator', 'Tiger thought about the bottle cap game. About who had been in the middle of it.'),
-    ('n15', 'narrator', 'The next day, when the game began again, Tiger lay on the wall above, and simply watched.'),
-    ('n16', 'narrator', 'Not helping. Not explaining. Just not being there.'),
-    ('n17', 'narrator', 'The laughter came back almost at once.'),
-    ('m1', 'mithu', 'Tiger! Come play! You can be the goal!'),
-    ('n18', 'narrator', 'Tiger sat very still at the bottom of the slope, and let the bottle cap bounce off a paw.'),
-    ('n19', 'narrator', 'It was the best game of the whole week.'),
-    ('w5', 'whisker', 'Sometimes the most useful thing you can offer, is the space you leave.'),
+    ('co1', 'narrator', "[playfully] Here is a wheel. Round and round and round it goes. [whispers] And right in the middle of it... there's a secret."),
+    ('co2', 'tiger', "[curious] What is it? What's in the middle?"),
+    ('co3', 'narrator', '[whispers] So Tiger looked closer. And closer. And closer. [gasps] Oh!'),
+    ('n1', 'narrator', '[amused] Tiger liked to be in the middle. Always.'),
+    ('n2', 'narrator', '[playfully] Megh found a beetle! And who was in the middle? Tiger.'),
+    ('n3', 'narrator', '[softly] Everybody sat down, to watch the sunset. [playfully] Hop! And who was in the middle? [amused] Tiger.'),
+    ('n4', 'narrator', '[playfully] And when Mithu told a story, Tiger told the end of it. [amused] Louder.'),
+    ('t1', 'tiger', "[cheerfully] I'm only helping!"),
+    ('n5', 'narrator', '[excited] Then one day, Megh and Mithu made up a game, with a shiny bottle cap. Flick! Whirr! Pounce!'),
+    ('n7', 'narrator', '[laughing] And they laughed so much that Tiger heard it from the blue drum.'),
+    ('t2', 'tiger', '[excited] Let me! Let me! Let me!'),
+    ('n8', 'narrator', '[breathless] So Tiger flicked it. And Tiger chased it. And Tiger pounced on it. And Tiger flicked it again.'),
+    ('tr', 'tiger', '[bossy] No, no, no. Rule number one. You have to do it like this.'),
+    ('n10', 'narrator', '[sad] And somehow, the laughing stopped. Mithu went for a walk. And Megh looked at the clouds.'),
+    ('n11', 'narrator', '[softly] And Tiger played all by himself. Flick. Whirr. [sad] And nobody pounced.'),
+    ('t3', 'tiger', "[upset] That's a boring game. [small voice] And nobody wants to play with me."),
+    ('w0', 'whisker', '[softly] Come and sit with me a minute. [warmly] Look. Up there. Amma is spinning.'),
+    ('w1', 'whisker', '[curious] What do you think makes it go round?'),
+    ('t4', 'tiger', '[proudly] The sticks! All those sticks!'),
+    ('w2', 'whisker', "[playfully] Hmm. And what's in the middle of all those sticks?"),
+    ('n13', 'narrator', '[whispers] Tiger looked. And right in the middle of the wheel, there was... [surprised] a hole! With nothing in it. Nothing at all.'),
+    ('w3', 'whisker', '[amused] Now. What if somebody big and orange came along, and sat in that hole?'),
+    ('t5', 'tiger', '[giggles] It would stop!'),
+    ('n14', 'narrator', '[whispers] And Tiger thought about the bottle cap game. And about who had been in the middle of it.'),
+    ('t6', 'tiger', '[small voice] Oh. [softly] I was the big orange one.'),
+    ('w4', 'whisker', '[warmly] When I was little, I sang all the songs by myself. Very loudly. [chuckles] And everybody remembered that they had to go home.'),
+    ('n15', 'narrator', "[playfully] So the next day, Tiger sat up on the wall. [whispers] And he didn't help. Not even a little bit."),
+    ('t7', 'tiger', "[whispers] It's very, very hard."),
+    ('n17', 'narrator', '[happily] And down below, the laughing came back.'),
+    ('m1', 'mithu', '[excited] Tiger! Come and play! You can be the goal!'),
+    ('n18', 'narrator', '[playfully] So Tiger sat very, very still. And boing! The bottle cap bounced right off his paw.'),
+    ('n19', 'narrator', '[happily] And it was the best game of the whole week.'),
+    ('t8', 'tiger', '[curious] Who goes first, when you play? [warmly] I said, after you, Mithu. [giggles] And then it was my turn. And everybody clapped!'),
+    ('w5', 'whisker', '[amused] I still sing, you know. [whispers] But now I leave a little gap in the middle. So you can sing, too.'),
 ])
 
 # ------------------------------------------------------------------ Tiger's kinked tail (from story 15 onward)
@@ -647,8 +638,22 @@ def game_sfx(n, t0=0.4, laugh=True):
 
 GAMECAM = (600, 1600, 1.32)
 
+# 0 cold open: the wheel in Amma's window
+def WHEEL(**k):
+    k.setdefault('ang', spin(0.9))
+    return [('charkha', 0, 0, 1.0, k)]
+
+
+spin = lambda w, a0=0.0: (lambda tl, d: a0 + tl * w)
+WIN = dict(set='alley', tod='dusk', **BASE, rays=0.0)
+EP.shot('cold1', lines=['co1'], pre=0.6, post=0.4, music='calm', tint=GOLD, **WIN, cam=move((540, 1010, 1.0), (560, 950, 1.5)), props_front=WHEEL())
+EP.shot('cold2', lines=['co2'], pre=0.2, post=0.3, tod='dusk', **BASE, rays=0.12, cam=close('tiger', (700, 1890), 1.9, 2.1, scale=CAT), props_back=[WALL],
+        actors=[Actor('tiger', 'sit', at=(700, 1890), scale=CAT, look=(0.3, -0.8), eye=1.1, brows=-0.4, tail=0.7, tilt=0.08)])
+EP.shot('cliffhanger', lines=['co3'], pre=0.3, post=0.9, music='tension', tint=GOLD, **WIN, cam=move((560, 950, 1.5), (WC[0], WC[1], 2.6)), props_front=WHEEL(ang=spin(0.9, 5.0)))
+intro_slot(EP, tod='sunset', **BASE, props_back=[WALL, GUT])
+
 # 1 title: sunset, the wall across the lane, three cats on it (Tiger in the middle, of course)
-EP.shot('title', dur=6.4, tod='sunset', music='intro', **BASE, rays=0.12, cam=move((540, 840, 1.0), (540, 960, 1.0)),
+EP.shot('title', dur=4.4, tod='sunset', music='intro', **BASE, rays=0.12, cam=move((540, 840, 1.0), (540, 960, 1.0)),
         props_back=[WALL, GUT], props_front=[DRUM],
         actors=[Actor('megh', 'sit', at=(360, WALLTOP), scale=CAT, look=(0.3, -0.5), tilt=-0.1),
                 Actor('mithu', 'sit', at=(720, WALLTOP), scale=CAT, look=(-0.3, -0.5), tilt=0.1),
@@ -699,7 +704,7 @@ EP.shot('story', lines=['n4', 't1'], pre=0.4, gap=0.3, post=0.5, tint=AFT, **BAS
                       paw_raise=lambda tl, d: wave(tl * 1.4, d) if tl > 2.7 else 0.0, smile=0.9, tail=0.9)])
 
 # 5 the bottle cap game
-EP.shot('game', lines=['n5', 'n6'], pre=0.5, gap=0.3, post=0.6, tint=AFT, music='playful', **BASE, rays=0.12, fade=True,
+EP.shot('game', lines=['n5'], pre=0.5, post=1.6, tint=AFT, **BASE, rays=0.12, fade=True,
         cam=move((600, 1560, 1.22), GAMECAM), sfx=game_sfx(4),
         props_back=[WALL, GUT], props_front=[CAP()],
         actors=[megh_play(), mithu_play()])
@@ -746,7 +751,7 @@ def cap_take(tl):
     return 0.0, 0.0
 
 
-EP.shot('takeover', lines=['n8'], pre=0.3, post=0.9, tint=AFT, music='tension', **BASE, rays=0.12,
+EP.shot('takeover', lines=['n8'], pre=0.3, post=0.9, tint=AFT, **BASE, rays=0.12,
         cam=move(GAMECAM, (600, 1600, 1.3)), sfx=game_sfx(3, 0.3, laugh=False) + [(0.1, 'footsteps'), (1.6, 'footsteps'), (3.6, 'footsteps'), (5.0, 'footsteps')],
         props_back=[WALL, GUT], props_front=[CAP(cap_take)],
         actors=[Actor('megh', 'sit', at=(275, 1680), scale=CAT, look=lambda tl, d: (0.7, 0.5), smile=ease(0.5, -0.3, 1.0, 4.0), brows=ease(0, -0.5, 1.0, 4.0),
@@ -756,7 +761,7 @@ EP.shot('takeover', lines=['n8'], pre=0.3, post=0.9, tint=AFT, music='tension', 
                 X('tiger', t_take, CAT)])
 
 # 8 the rules, explained properly
-EP.shot('rules', lines=['n9'], pre=0.3, post=0.6, tint=AFT, **BASE, rays=0.12,
+EP.shot('rules', lines=['tr'], pre=0.3, post=0.6, tint=AFT, **BASE, rays=0.12,
         cam=move((560, 1600, 1.55), (560, 1590, 1.68)), sfx=[(0.6, 'tap')],
         props_back=[WALL, GUT],
         props_front=[('rules', 640, 1610, 1.0, dict(a=ease(0, 1, 0.3, 0.7), n=lambda tl, d: 1 + (tl - 0.7) / 1.1)),
@@ -765,7 +770,7 @@ EP.shot('rules', lines=['n9'], pre=0.3, post=0.6, tint=AFT, **BASE, rays=0.12,
                 Actor('mithu', 'sit', at=(800, 1865), scale=CAT, look=lambda tl, d: (-0.7, -0.1) if tl < 2.6 else (0.6, 0.5), brows=-0.6, smile=-0.5, tail=0.1,
                       head_dy=ease(0, 12, 1.5, 3.5)),
                 Actor('tiger', 'sit', at=(560, 1870), scale=CAT * 1.05, look=lambda tl, d: (0.7 * math.sin(tl * 1.6), -0.1),
-                      mouth=babble, paw_raise=wave, smile=0.8, tail=0.9, talk=False)])
+                      paw_raise=wave, smile=0.8, tail=0.9)])
 
 # 9 the laughing stops
 EP.shot('stopped', lines=['n10'], pre=0.5, post=0.6, tod='dusk', tint=(1.0, 0.98, 0.98), music='sad', **BASE, rays=0.12, fade=True,
@@ -810,28 +815,19 @@ def T_(**k):
     return Actor('tiger', 'sit', at=TG, scale=CAT, **k)
 
 
-EP.shot('boring', lines=['t3'], pre=0.5, post=0.5, music='calm', fade=True, **TALK,
+EP.shot('boring', lines=['t3'], pre=0.5, post=0.5, fade=True, **TALK,
         cam=move(TWOCAM, (560, 1640, 1.75)), props_back=[WALL], props_front=[DRUM],
         actors=[W_(), T_(brows=-0.7, smile=-0.5, tail=0.1, head_dy=8, look=lambda tl, d: (0.0, 0.7) if tl < 2.0 else (-0.7, -0.3))])
 
 # 12 Whisker nods at Amma's window
-EP.shot('nod', lines=['n12'], pre=0.3, post=0.4, **TALK,
+EP.shot('nod', lines=['w0'], pre=0.3, post=0.4, **TALK,
         cam=move((560, 1640, 1.75), (540, 1600, 1.6)), props_back=[WALL], props_front=[DRUM],
-        actors=[W_(look=ease((0.7, 0.2), (0.7, -0.7), 0.5, 1.2) if False else (lambda tl, d: (0.7, lerp(0.2, -0.8, smooth((tl - 0.5) / 0.6)))),
-                   head_dy=lambda tl, d: 10 * pulse(tl, 0.9, 0.7), tilt=0.06),
-                T_(brows=-0.3, tail=0.3, look=lambda tl, d: (-0.7, -0.3) if tl < 1.4 else (0.5, -0.8))])
-
-WIN = dict(set='alley', tod='dusk', **BASE, rays=0.0)
-spin = lambda w, a0=0.0: (lambda tl, d: a0 + tl * w)
-
-
-def WHEEL(**k):
-    k.setdefault('ang', spin(0.9))
-    return [('charkha', 0, 0, 1.0, k)]
-
+        actors=[W_(look=ease((0.7, 0.2), (0.7, -0.7), 0.5, 1.2) if False else (lambda tl, d: (0.7, lerp(0.2, -0.8, smooth((tl - L0('nod', 'w0', 0.45)) / 0.6)))),
+                   head_dy=lambda tl, d: 10 * pulse(tl, L0('nod', 'w0', 0.45), 0.7), tilt=0.06),
+                T_(brows=-0.3, tail=0.3, look=lambda tl, d: (-0.7, -0.3) if tl < L0('nod', 'w0', 0.6) else (0.5, -0.8))])
 
 # 13 "What makes a wheel turn?"
-EP.shot('window', lines=['w1'], pre=1.2, post=0.6, music='wise', tint=GOLD, **WIN,
+EP.shot('window', lines=['w1'], pre=0.8, post=0.5, music='wise', tint=GOLD, **WIN,
         cam=move((540, 1010, 1.0), (530, 1000, 1.18)), sfx=[(0.1, 'whirr:5')], props_front=WHEEL())
 
 # 14 "The spokes."
@@ -845,37 +841,33 @@ EP.shot('meet', lines=['w2'], pre=0.5, post=0.6, **TALK,
         actors=[W_(look=(0.7, -0.5), smile=0.4, eye=0.8)])
 
 # 16 the hole in the very middle
-EP.shot('hole', lines=['n13'], pre=0.5, post=0.9, music='reveal', tint=GOLD, **WIN,
+EP.shot('hole', lines=['n13'], pre=0.5, post=0.9, music='discovery', tint=GOLD, **WIN,
         cam=move((530, 1000, 1.25), (WC[0], WC[1], 3.3), 0.3, 5.2), sfx=[(0.0, 'whirr:7'), (4.4, 'bell')],
-        props_front=WHEEL(ang=spin(0.9, 2.0), glow=lambda tl, d: smooth((tl - L0('hole', 'n13', 0.35)) / 1.5)))
+        props_front=WHEEL(ang=spin(0.9, 2.0), glow=lambda tl, d: smooth((tl - L0('hole', 'n13', 0.5)) / 1.2)))
 
 # 17 "If that hole were filled in, the wheel would not go round."
 def ang_stop(tl, d):
-    t0 = L0('filled', 'w3', 0.3)
+    t0 = L0('filled', 'w3', 0.95)
     if tl < t0:
         return 3.0 + tl * 0.9
     k = min((tl - t0) / 1.6, 1.0)
     return 3.0 + t0 * 0.9 + 0.9 * 1.6 * (k - k * k / 2)
 
 
-EP.shot('filled', lines=['w3'], pre=0.5, post=1.0, music='tension', tint=(0.95, 0.93, 0.98), **WIN,
+EP.shot('filled', lines=['w3', 't5'], pre=0.5, gap=0.9, post=1.0, tint=(0.95, 0.93, 0.98), **WIN,
         cam=move((WC[0], WC[1], 1.7), (WC[0], WC[1], 1.5)),
         sfx=[(0.0, 'whirr:2'), (2.0, 'grind'), (3.6, 'thud')],
-        props_front=WHEEL(ang=ang_stop, fill=lambda tl, d: 1.15 * smooth((tl - L0('filled', 'w3', 0.12)) / 1.0),
-                          shake=lambda tl, d: pulse(tl, L0('filled', 'w3', 0.3), 1.9)))
-
-# 18 "The empty space in the middle is what lets it turn."
-EP.shot('turns', lines=['w4'], pre=0.6, post=1.2, music='reveal', tint=GOLD, **WIN,
-        cam=move((WC[0], WC[1], 1.5), (540, 1010, 1.05)), sfx=[(0.2, 'bell'), (0.4, 'whirr:6')],
-        props_front=WHEEL(ang=lambda tl, d: 4.0 + 1.1 * tl * smooth(tl / 1.2), fill=lambda tl, d: 1 - smooth(tl / 0.5),
-                          glow=lambda tl, d: 0.9 * smooth(tl / 1.0)))
+        props_front=WHEEL(ang=ang_stop, fill=lambda tl, d: 1.15 * smooth((tl - L0('filled', 'w3', 0.75)) / 1.0),
+                          shake=lambda tl, d: pulse(tl, L0('filled', 'w3', 0.95), 1.9)))
 
 # 19 who had been in the middle of it
-EP.shot('thinks', lines=['n14'], pre=0.5, post=0.9, music='calm', **TALK,
+EP.shot('thinks', lines=['n14', 't6'], pre=0.5, gap=0.5, post=0.6, music='sad', **TALK,
         cam=move((560, 1470, 1.4), (560, 1450, 1.5)), props_back=[WALL], props_front=[
             DRUM, ('think', TG[0] - 20, TG[1] - 250, 1.15, dict(flip=-1, a=ease(0, 1, 0.3, 1.0), full=lambda tl, d: smooth((tl - L0('thinks', 'n14', 0.5)) / 0.7)))],
-        actors=[W_(eye=0.5, smile=0.4), T_(look=lambda tl, d: (0.3, -0.8) if tl < L0('thinks', 'n14', 0.95) else (0.0, 0.6), brows=ease(-0.2, -0.6, 3.0, 5.0),
-                                           tail=0.2, eye=1.05)])
+        actors=[W_(eye=0.5, smile=0.4), T_(look=lambda tl, d: (0.3, -0.8) if tl < L0('thinks', 'n14', 0.95) else (0.0, 0.6), brows=ease(-0.2, -0.8, 3.0, 5.0),
+                                           smile=ease(0, -0.7, 3, 5), tail=0.2, eye=1.05)])
+EP.shot('songs', lines=['w4'], pre=0.3, post=0.8, music='playful', **TALK, cam=move(TWOCAM, (540, 1640, 1.75)), props_back=[WALL], props_front=[DRUM],
+        actors=[W_(smile=0.9, tilt=giggle(0.04, 5)), T_(brows=ease(-0.7, -0.2, 3, 5), smile=ease(-0.4, 1.0, 4, 6), tail=0.5)])
 
 # 20 the next day: Tiger on the wall above, simply watching
 T_WALL = (640, WALLTOP - 4)
@@ -887,16 +879,16 @@ def t_up(**k):
     return Actor('tiger', 'curl', at=T_WALL, scale=CAT * 1.05, eye=0.95, **k)
 
 
-EP.shot('nextday', lines=['n15'], pre=0.9, post=0.5, tod='morning', card='The next day', fade=True, music='playful', **BASE, rays=0.12,
+EP.shot('nextday', lines=['n15'], pre=0.9, post=0.5, tod='morning', fade=True, **BASE, rays=0.12,
         cam=move((600, 1480, 1.16), (600, 1540, 1.26)), sfx=game_sfx(3, 0.4, laugh=False),
         props_back=[WALL, GUT], props_front=[CAP()],
         actors=[t_up(smile=0.3), megh_play(smile=0.5), mithu_play(smile=0.6)])
 
 # 21 not helping, not explaining, just not being there
-EP.shot('notbeing', lines=['n16'], pre=0.4, post=0.7, tod='morning', **BASE, rays=0.12,
+EP.shot('notbeing', lines=['t7'], pre=0.4, post=0.7, tod='morning', **BASE, rays=0.12,
         cam=move((T_WALL[0] - 40, WALLTOP - 70, 2.2), (T_WALL[0] - 50, WALLTOP - 80, 2.6)),
         props_back=[WALL],
-        actors=[t_up(smile=ease(0.2, 0.8, 2.0, 4.5), look=lambda tl, d: (0.25 * math.sin(tl * 1.5), 0.8))])
+        actors=[t_up(smile=-0.3, brows=-0.7, look=lambda tl, d: (0.25 * math.sin(tl * 3), 0.8) if tl < 0.4 else EYES)])
 
 # 22 the laughter comes back
 EP.shot('laughter', lines=['n17'], pre=0.3, post=1.1, tod='morning', **BASE, rays=0.12,
@@ -941,7 +933,7 @@ def goal_sfx(n):
     return out
 
 
-EP.shot('goal', lines=['n18', 'n19'], pre=0.5, gap=0.9, post=1.4, tod='morning', tint=(1.04, 1.0, 0.94), music='finale', **BASE, rays=0.12, fade=True,
+EP.shot('goal', lines=['n18', 'n19'], pre=0.5, gap=0.6, post=0.8, tod='morning', tint=(1.04, 1.0, 0.94), **BASE, rays=0.12, fade=True,
         cam=move(GAMECAM, (600, 1560, 1.2)), sfx=goal_sfx(4),
         props_back=[WALL, GUT], props_front=[CAP(cap_goal)],
         actors=[Actor('megh', 'sit', at=MEGH_AT, scale=CAT, look=(0.8, 0.4), smile=1.0, tail=0.7,
@@ -951,7 +943,17 @@ EP.shot('goal', lines=['n18', 'n19'], pre=0.5, gap=0.9, post=1.4, tod='morning',
                 Actor('tiger', 'sit', at=GOAL, scale=CAT * 1.05, look=(-0.5, 0.2), smile=ease(0.6, 1.0, 0.5, 3.0), tail=0.15,
                       paw_raise=lambda tl, d: 0.55 * pulse(pg(tl), 0.46, 0.14), eye=1.0)])
 
-# 25 the lesson card, over the turning wheel
-EP.shot('end', lines=['w5'], pre=0.8, post=3.5, tint=GOLD, **WIN, cam=move((540, 1000, 1.0), (535, 995, 1.1)),
-        sfx=[(0.3, 'whirr:8')], props_front=WHEEL(ang=spin(0.7), glow=0.8))
+# 25 Tiger, to the children
+EP.shot('after_you', lines=['t8'], pre=0.5, post=4.2, tod='morning', tint=(1.04, 1.0, 0.94), music='home', **BASE, rays=0.12,
+        cam=move((790, 1720, 1.75), (740, 1680, 1.5)), props_back=[WALL, GUT],
+        actors=[Actor('mithu', 'sit', at=(560, 1730), scale=CAT, look=(0.7, 0.3), smile=1.0, tail=0.9),
+                Actor('tiger', 'sit', at=GOAL, scale=CAT * 1.05, look=EYES, smile=1.0, brows=-0.2, tail=0.4)])
+story_end(EP, 't8')
+# 26 the closing card, over the turning wheel
+EP.shot('end', lines=['w5'], pre=1.0, post=3.5, tint=GOLD, music='wise', **WIN, cam=move((540, 1000, 1.0), (535, 995, 1.1)),
+        props_front=WHEEL(ang=spin(0.7), glow=0.8))
+soften(EP, 'takeover', 'rules', 'alone', 'thinks', 'invite', 'cold2')
 
+# the 2:59 download copy
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('sunset', 'rules', 'songs', 'laughter'), hold={'after_you': 2.2, 'end': 1.8})

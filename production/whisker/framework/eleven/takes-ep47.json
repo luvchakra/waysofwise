@@ -1,0 +1,214 @@
+[
+ {
+  "role": "kesar",
+  "voice_id": "pe9sWdzrBDt7ta7LatPr",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[boastfully] It was a rat as big as a goat! [proudly] And I caught it. With one paw!",
+    "file": "eleven/mp3/kesar_72178fabef3119f5.mp3"
+   },
+   {
+    "id": "k1",
+    "text": "[boastfully] Twelve rats! Last night, behind the bakery. Twelve!",
+    "file": "eleven/mp3/kesar_de8949a20efe6814.mp3"
+   },
+   {
+    "id": "k1b",
+    "text": "[whispers] And one was as big as a dog.",
+    "file": "eleven/mp3/kesar_8bb5f98caf36e0db.mp3"
+   },
+   {
+    "id": "k2",
+    "text": "[proudly] I'm the best rat catcher in the whole town. Maybe in two towns!",
+    "file": "eleven/mp3/kesar_9fcc8f78aeebb0d6.mp3"
+   },
+   {
+    "id": "k3",
+    "text": "[nervously] I'll let that one go. It's... it's much too small for me.",
+    "file": "eleven/mp3/kesar_c5ad0fe4ba460c18.mp3"
+   }
+  ],
+  "prompt": "[boastfully] It was a rat as big as a goat! [proudly] And I caught it. With one paw!\n\n[boastfully] Twelve rats! Last night, behind the bakery. Twelve!\n\n[whispers] And one was as big as a dog.\n\n[proudly] I'm the best rat catcher in the whole town. Maybe in two towns!\n\n[nervously] I'll let that one go. It's... it's much too small for me."
+ },
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co2",
+    "text": "[amused] That's what केसर said. [whispers] And then, that very evening, a rat came out of the drain. [playfully] A real one.",
+    "file": "eleven/mp3/narrator_ea3215aa780ea068.mp3"
+   },
+   {
+    "id": "co3",
+    "text": "[whispers] And everybody turned round... and looked at केसर.",
+    "file": "eleven/mp3/narrator_133bdaaef8d4e335.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[warmly] केसर had a new story every day. [amused] And every story was about केसर.",
+    "file": "eleven/mp3/narrator_46aa507c9b9f7169.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[softly] Tiger listened, with big, shiny eyes. [amused] And the next day, it was fifteen rats!",
+    "file": "eleven/mp3/narrator_6be3ccfbc54f0ced.mp3"
+   },
+   {
+    "id": "n2b",
+    "text": "[playfully] And the day after that... one of them was as big as a goat!",
+    "file": "eleven/mp3/narrator_142332ad83099648.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[softly] And nobody asked मेघ. She sat at the end of the wall, washing her ear. She didn't say anything about rats at all.",
+    "file": "eleven/mp3/narrator_70a9272804c7ce6d.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[softly] And then it was evening. [whispers] And something moved.",
+    "file": "eleven/mp3/narrator_70fe6a8472c8990d.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[whispers] A rat came out of the drain. [playfully] A big, fat, cheeky one.",
+    "file": "eleven/mp3/narrator_41c2354b413a2578.mp3"
+   },
+   {
+    "id": "n5b",
+    "text": "[excited] And off it ran, all the way across the lane, to Amma's fish cart!",
+    "file": "eleven/mp3/narrator_803c4e7784676c0e.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[whispers] केसर stood up. He looked at the rat. The rat looked at him. [amused] And केसर sat down again.",
+    "file": "eleven/mp3/narrator_6d0393096ffeac93.mp3"
+   },
+   {
+    "id": "n7",
+    "text": "[worried] And the rat had got hold of a fish!",
+    "file": "eleven/mp3/narrator_9b320038b9f90fe6.mp3"
+   },
+   {
+    "id": "n8",
+    "text": "[whispers] And then... [excited] whoosh! Something grey! Thump! Squeak!",
+    "file": "eleven/mp3/narrator_8f296df45a8c60a8.mp3"
+   },
+   {
+    "id": "n9",
+    "text": "[happily] It was मेघ! And here she came, trotting back, with the rat.",
+    "file": "eleven/mp3/narrator_fcf68c514e192cfe.mp3"
+   },
+   {
+    "id": "n9b",
+    "text": "[playfully] Plop! And the rat ran all the way home. [happily] अम्मा clapped her hands. [warmly] And she gave मेघ the fish.",
+    "file": "eleven/mp3/narrator_8cd862dad5439f58.mp3"
+   },
+   {
+    "id": "n10",
+    "text": "[softly] So मेघ took her fish to the blue drum, and had her supper. [whispers] She didn't say one word.",
+    "file": "eleven/mp3/narrator_5ec385e2ed501687.mp3"
+   },
+   {
+    "id": "n11",
+    "text": "[amused] केसर was very, very busy, washing one paw. [softly] So Tiger went over to मेघ.",
+    "file": "eleven/mp3/narrator_523e4008e3bfcb5e.mp3"
+   }
+  ],
+  "prompt": "[amused] That's what केसर said. [whispers] And then, that very evening, a rat came out of the drain. [playfully] A real one.\n\n[whispers] And everybody turned round... and looked at केसर.\n\n[warmly] केसर had a new story every day. [amused] And every story was about केसर.\n\n[softly] Tiger listened, with big, shiny eyes. [amused] And the next day, it was fifteen rats!\n\n[playfully] And the day after that... one of them was as big as a goat!\n\n[softly] And nobody asked मेघ. She sat at the end of the wall, washing her ear. She didn't say anything about rats at all.\n\n[softly] And then it was evening. [whispers] And something moved.\n\n[whispers] A rat came out of the drain. [playfully] A big, fat, cheeky one.\n\n[excited] And off it ran, all the way across the lane, to Amma's fish cart!\n\n[whispers] केसर stood up. He looked at the rat. The rat looked at him. [amused] And केसर sat down again.\n\n[worried] And the rat had got hold of a fish!\n\n[whispers] And then... [excited] whoosh! Something grey! Thump! Squeak!\n\n[happily] It was मेघ! And here she came, trotting back, with the rat.\n\n[playfully] Plop! And the rat ran all the way home. [happily] अम्मा clapped her hands. [warmly] And she gave मेघ the fish.\n\n[softly] So मेघ took her fish to the blue drum, and had her supper. [whispers] She didn't say one word.\n\n[amused] केसर was very, very busy, washing one paw. [softly] So Tiger went over to मेघ."
+ },
+ {
+  "role": "kitten",
+  "voice_id": "XvLoeRMiL61xTijlXYxl",
+  "lines": [
+   {
+    "id": "m1",
+    "text": "[amazed] Ooooh!",
+    "file": "eleven/mp3/kitten_068baa7581f13931.mp3"
+   },
+   {
+    "id": "m2",
+    "text": "[shouting] केसर! A rat! Get it!",
+    "file": "eleven/mp3/kitten_2b7f9efafc7110da.mp3"
+   }
+  ],
+  "prompt": "[amazed] Ooooh!\n\n[shouting] केसर! A rat! Get it!"
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "t1",
+    "text": "[excited] केसर is amazing! [sighs] I've only ever caught a sock.",
+    "file": "eleven/mp3/tiger_3c2e4645d259e70c.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[whispers] मेघ? How many rats have you caught?",
+    "file": "eleven/mp3/tiger_d4126aad150ae862.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[confused] Whisker? Why didn't she tell us?",
+    "file": "eleven/mp3/tiger_e3bd89005cce39fe.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[small voice] No. [softly] We were all looking at केसर.",
+    "file": "eleven/mp3/tiger_8fd7e195d9417286.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[softly] Oh. Maybe केसर wants that, too.",
+    "file": "eleven/mp3/tiger_b1664afa51264f37.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[curious] Who is the quiet one, where you are? [whispers] I asked मेघ just one more question. [giggles] And now I know where all the rats live!",
+    "file": "eleven/mp3/tiger_a7f7ae20af0b6d61.mp3"
+   }
+  ],
+  "prompt": "[excited] केसर is amazing! [sighs] I've only ever caught a sock.\n\n[whispers] मेघ? How many rats have you caught?\n\n[confused] Whisker? Why didn't she tell us?\n\n[small voice] No. [softly] We were all looking at केसर.\n\n[softly] Oh. Maybe केसर wants that, too.\n\n[curious] Who is the quiet one, where you are? [whispers] I asked मेघ just one more question. [giggles] And now I know where all the rats live!"
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[amused] A sock is very hard to catch.",
+    "file": "eleven/mp3/whisker_21986a3bd288cc02.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[gently] Did anybody ask her?",
+    "file": "eleven/mp3/whisker_9734cef2c1fc08e6.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[softly] I told big stories too, once. [amused] I said that I could fly. [warmly] I only wanted somebody to come and sit with me.",
+    "file": "eleven/mp3/whisker_575b784f461ac9a0.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[amused] I never did learn to fly, you know. [chuckles] But I'm very good at sitting.",
+    "file": "eleven/mp3/whisker_aa5ef227398ae22b.mp3"
+   }
+  ],
+  "prompt": "[amused] A sock is very hard to catch.\n\n[gently] Did anybody ask her?\n\n[softly] I told big stories too, once. [amused] I said that I could fly. [warmly] I only wanted somebody to come and sit with me.\n\n[amused] I never did learn to fly, you know. [chuckles] But I'm very good at sitting."
+ },
+ {
+  "role": "megh",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "lines": [
+   {
+    "id": "g1",
+    "text": "[casually] Hmm? Oh. I don't count.",
+    "file": "eleven/mp3/megh_43b9965d33ac2cb5.mp3"
+   }
+  ],
+  "prompt": "[casually] Hmm? Oh. I don't count."
+ }
+]

@@ -487,7 +487,7 @@ def build_audio(ep, path):
     for i, l in ep.L.items():
         if 'at' not in l:   # a line whose shot this cut leaves out (the Reel copy)
             continue
-        m.voice(l['at'], l['path'], VOICES[CAST[l['spk']]['voice']].get('gain_db', 0))
+        m.voice(l['at'], l['path'], VOICES.get(CAST[l['spk']]['voice'], {}).get('gain_db', 0))   # ElevenLabs-only voices have no entry
     if rules or getattr(ep, 'clean', False):
         m.master_clean(path)
     else:

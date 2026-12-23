@@ -1,0 +1,190 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[playfully] Swish. Swish. Swish. Every morning, somebody woke up the lane. [whispers] Do you know who?",
+    "file": "eleven/mp3/narrator_ee6538fa34dd8a78.mp3"
+   },
+   {
+    "id": "co3",
+    "text": "[whispers] And then, one morning... no swish. [worried] No swish at all. And a very, very funny smell.",
+    "file": "eleven/mp3/narrator_1a5af67ce66bf7cd.mp3"
+   },
+   {
+    "id": "n1a",
+    "text": "[warmly] Her name was कमला. She came before the sun did, with a broom as tall as a tree.",
+    "file": "eleven/mp3/narrator_385297ad5e3772f0.mp3"
+   },
+   {
+    "id": "n1b",
+    "text": "[amused] And Tiger always sat exactly where she was sweeping.",
+    "file": "eleven/mp3/narrator_1b6fa771250247dc.mp3"
+   },
+   {
+    "id": "n2a",
+    "text": "[excited] Then came होली! Colours in the air! Colours all over the ground!",
+    "file": "eleven/mp3/narrator_ed5877199ee375f5.mp3"
+   },
+   {
+    "id": "n2b",
+    "text": "[softly] And कमला went home to her village, to see her family.",
+    "file": "eleven/mp3/narrator_cc6d25030758a84f.mp3"
+   },
+   {
+    "id": "n3a",
+    "text": "[amused] After one day, the lane looked a bit messy.",
+    "file": "eleven/mp3/narrator_4f065ba6a5c73fc3.mp3"
+   },
+   {
+    "id": "n3b",
+    "text": "[worried] And after two days... oh dear. Broken pots. Banana peels. Plates on top of plates.",
+    "file": "eleven/mp3/narrator_94db03a8ef424b08.mp3"
+   },
+   {
+    "id": "n3c",
+    "text": "[playfully] The drain went glug. And then it went pooh! And all the flies came to have a look.",
+    "file": "eleven/mp3/narrator_c70a8ccacae25385.mp3"
+   },
+   {
+    "id": "n3d",
+    "text": "[laughing] Even the rats came out for a walk, in the middle of the day!",
+    "file": "eleven/mp3/narrator_6128b205cfcd83b4.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[amused] Sultan held his nose.",
+    "file": "eleven/mp3/narrator_8a0159f24c4ab3da.mp3"
+   },
+   {
+    "id": "n4b",
+    "text": "[amused] And Bruno packed up, and moved to the bridge.",
+    "file": "eleven/mp3/narrator_c6e24cb8737558d9.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[whispers] Tiger stood very still. And he thought about a swish.",
+    "file": "eleven/mp3/narrator_3c72aae9f49eb7cc.mp3"
+   },
+   {
+    "id": "n6a",
+    "text": "[whispers] And on the fourth morning, from very far away... swish.",
+    "file": "eleven/mp3/narrator_692082d0af7bfddd.mp3"
+   },
+   {
+    "id": "n6b",
+    "text": "[softly] कमला looked at the lane. She sighed a big, long sigh. And she began.",
+    "file": "eleven/mp3/narrator_6ac9c0b4c5a2d22a.mp3"
+   },
+   {
+    "id": "n7a",
+    "text": "[warmly] Tiger didn't sit in her way. He sat by the wall, and he watched the lane come back. One swish at a time.",
+    "file": "eleven/mp3/narrator_e4c557d4594efe1e.mp3"
+   },
+   {
+    "id": "n7b",
+    "text": "[softly] And when she came to the blue drum, he walked up to her, and rubbed his head on her foot.",
+    "file": "eleven/mp3/narrator_095fbc971c83c3c0.mp3"
+   },
+   {
+    "id": "n8",
+    "text": "[amused] But to कमला, it only sounded like... purrrr.",
+    "file": "eleven/mp3/narrator_538dfb84619f7f78.mp3"
+   },
+   {
+    "id": "n9",
+    "text": "[warmly] And when she went by, Whisker bowed his head. [softly] And this time, so did Tiger.",
+    "file": "eleven/mp3/narrator_912f6752daa903d2.mp3"
+   }
+  ],
+  "prompt": "[playfully] Swish. Swish. Swish. Every morning, somebody woke up the lane. [whispers] Do you know who?\n\n[whispers] And then, one morning... no swish. [worried] No swish at all. And a very, very funny smell.\n\n[warmly] Her name was कमला. She came before the sun did, with a broom as tall as a tree.\n\n[amused] And Tiger always sat exactly where she was sweeping.\n\n[excited] Then came होली! Colours in the air! Colours all over the ground!\n\n[softly] And कमला went home to her village, to see her family.\n\n[amused] After one day, the lane looked a bit messy.\n\n[worried] And after two days... oh dear. Broken pots. Banana peels. Plates on top of plates.\n\n[playfully] The drain went glug. And then it went pooh! And all the flies came to have a look.\n\n[laughing] Even the rats came out for a walk, in the middle of the day!\n\n[amused] Sultan held his nose.\n\n[amused] And Bruno packed up, and moved to the bridge.\n\n[whispers] Tiger stood very still. And he thought about a swish.\n\n[whispers] And on the fourth morning, from very far away... swish.\n\n[softly] कमला looked at the lane. She sighed a big, long sigh. And she began.\n\n[warmly] Tiger didn't sit in her way. He sat by the wall, and he watched the lane come back. One swish at a time.\n\n[softly] And when she came to the blue drum, he walked up to her, and rubbed his head on her foot.\n\n[amused] But to कमला, it only sounded like... purrrr.\n\n[warmly] And when she went by, Whisker bowed his head. [softly] And this time, so did Tiger."
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "co2",
+    "text": "[sleepily] It's only the broom.",
+    "file": "eleven/mp3/tiger_a6ea161a1ce6a109.mp3"
+   },
+   {
+    "id": "t1",
+    "text": "[curious] Whisker? Why do you bow your head to her? She only sweeps.",
+    "file": "eleven/mp3/tiger_285a14fd69432f1e.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[disgusted] Eww! I stepped in something! [upset] Who made all this mess?",
+    "file": "eleven/mp3/tiger_07bfb57dcaa738dd.mp3"
+   },
+   {
+    "id": "t2b",
+    "text": "[confused] Every day? But it's never here in the morning.",
+    "file": "eleven/mp3/tiger_f84df67c5215bfd4.mp3"
+   },
+   {
+    "id": "t2c",
+    "text": "[small voice] It was her. Every single day, it was her. [sad] And I sat in her way.",
+    "file": "eleven/mp3/tiger_03b638ceb74c855e.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[softly] Everything.",
+    "file": "eleven/mp3/tiger_a1622c60dbce72b8.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[whispers] Does somebody do nice things for you, while you're still asleep? [warmly] I didn't know, either. [giggles] Let's go and give them a purr.",
+    "file": "eleven/mp3/tiger_55f144df63846093.mp3"
+   }
+  ],
+  "prompt": "[sleepily] It's only the broom.\n\n[curious] Whisker? Why do you bow your head to her? She only sweeps.\n\n[disgusted] Eww! I stepped in something! [upset] Who made all this mess?\n\n[confused] Every day? But it's never here in the morning.\n\n[small voice] It was her. Every single day, it was her. [sad] And I sat in her way.\n\n[softly] Everything.\n\n[whispers] Does somebody do nice things for you, while you're still asleep? [warmly] I didn't know, either. [giggles] Let's go and give them a purr."
+ },
+ {
+  "role": "kamla",
+  "voice_id": "q1RcEXDXpiVKpD9oeCVh",
+  "lines": [
+   {
+    "id": "k1",
+    "text": "[chuckles] Shoo, little one! Shoo!",
+    "file": "eleven/mp3/kamla_972359535147a455.mp3"
+   },
+   {
+    "id": "k2",
+    "text": "[laughing] ओहो! And what did I do, to get this?",
+    "file": "eleven/mp3/kamla_4a901d75470c2df7.mp3"
+   }
+  ],
+  "prompt": "[chuckles] Shoo, little one! Shoo!\n\n[laughing] ओहो! And what did I do, to get this?"
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[softly] Hmm. [warmly] She says good morning to me. Every single day.",
+    "file": "eleven/mp3/whisker_dc6d9276d626e9d3.mp3"
+   },
+   {
+    "id": "w2a",
+    "text": "[amused] All of us, I think. [softly] We make it every day.",
+    "file": "eleven/mp3/whisker_8580f144fe4d4877.mp3"
+   },
+   {
+    "id": "w2b",
+    "text": "[softly] No. It never is.",
+    "file": "eleven/mp3/whisker_0c2a116ad3c5e481.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[chuckles] I was a very messy kitten, little one. Somebody swept up after me, too. [softly] I never found out who. So I say good morning to everybody.",
+    "file": "eleven/mp3/whisker_1da5d9c09e001936.mp3"
+   }
+  ],
+  "prompt": "[softly] Hmm. [warmly] She says good morning to me. Every single day.\n\n[amused] All of us, I think. [softly] We make it every day.\n\n[softly] No. It never is.\n\n[chuckles] I was a very messy kitten, little one. Somebody swept up after me, too. [softly] I never found out who. So I say good morning to everybody."
+ }
+]

@@ -1,0 +1,200 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[excited] Crash! Boom! [worried] And in the middle of the big, big storm, one tiny kitten ran... and ran... and ran.",
+    "file": "eleven/mp3/narrator_36907503e7e241aa.mp3"
+   },
+   {
+    "id": "co2",
+    "text": "[softly] Right into the back of a broken crate. [whispers] And when the rain stopped... she didn't come out.",
+    "file": "eleven/mp3/narrator_6ff73dc348aea4e5.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[warmly] मिठू was the smallest cat in the lane. [whispers] And she did not like thunder. Not one bit.",
+    "file": "eleven/mp3/narrator_88c69daff11266bb.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[softly] The storm had gone home. But मिठू hadn't.",
+    "file": "eleven/mp3/narrator_d94e89dc5038b67d.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[whispers] मिठू went further back.",
+    "file": "eleven/mp3/narrator_f7c59dfb94660e67.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[playfully] So Tiger put in a paw, to help her out. [surprised] Hiss! Scratch!",
+    "file": "eleven/mp3/narrator_8b99989363f4d513.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[playfully] Then Tiger pushed the crate. Push! Push! [breathless] Oof. It was much too heavy.",
+    "file": "eleven/mp3/narrator_60e30044b42cc3a2.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[amused] Then he sang her a song, to cheer her up. It was a very, very loud song.",
+    "file": "eleven/mp3/narrator_6d1114835ae2bc27.mp3"
+   },
+   {
+    "id": "n7",
+    "text": "[amused] And then Bruno came to help.",
+    "file": "eleven/mp3/narrator_a17a0c740ecf78a1.mp3"
+   },
+   {
+    "id": "n8",
+    "text": "[whispers] And the two little eyes... went away.",
+    "file": "eleven/mp3/narrator_4e9fa87a4a4a0cbb.mp3"
+   },
+   {
+    "id": "n9a",
+    "text": "[softly] Whisker had heard it all, from the blue drum.",
+    "file": "eleven/mp3/narrator_c4ab15cacbf8b629.mp3"
+   },
+   {
+    "id": "n9b",
+    "text": "[whispers] Down he came. Slowly, slowly. And he lay down by the crate. Not too close. [softly] Just near.",
+    "file": "eleven/mp3/narrator_1089a58a66b317d7.mp3"
+   },
+   {
+    "id": "n10",
+    "text": "[whispers] He didn't say, come out. He didn't say anything at all. [softly] He just closed his eyes, and went... purrrr.",
+    "file": "eleven/mp3/narrator_353b04648bec16bd.mp3"
+   },
+   {
+    "id": "n12",
+    "text": "[softly] So they waited. Bruno went home for his dinner. And the sun walked all the way across the wall.",
+    "file": "eleven/mp3/narrator_e4a00a4640dba5a7.mp3"
+   },
+   {
+    "id": "n14",
+    "text": "[whispers] And then... a little white nose. [softly] Two round eyes. And one... careful... paw.",
+    "file": "eleven/mp3/narrator_46b6175dd6bcee9e.mp3"
+   },
+   {
+    "id": "n15",
+    "text": "[whispers] मिठू crept out, and curled up right against Whisker. [softly] And she was asleep before you could count to three.",
+    "file": "eleven/mp3/narrator_51febd70433fe1e4.mp3"
+   },
+   {
+    "id": "n16",
+    "text": "[amused] So Tiger lay down on the other side, and he tried a purr, too. [playfully] Prr... krr... prrk. It was a bit rusty.",
+    "file": "eleven/mp3/narrator_06d0810d7380e73c.mp3"
+   },
+   {
+    "id": "n17",
+    "text": "[whispers] But मिठू didn't mind.",
+    "file": "eleven/mp3/narrator_0e7a5c3c6bffb700.mp3"
+   }
+  ],
+  "prompt": "[excited] Crash! Boom! [worried] And in the middle of the big, big storm, one tiny kitten ran... and ran... and ran.\n\n[softly] Right into the back of a broken crate. [whispers] And when the rain stopped... she didn't come out.\n\n[warmly] मिठू was the smallest cat in the lane. [whispers] And she did not like thunder. Not one bit.\n\n[softly] The storm had gone home. But मिठू hadn't.\n\n[whispers] मिठू went further back.\n\n[playfully] So Tiger put in a paw, to help her out. [surprised] Hiss! Scratch!\n\n[playfully] Then Tiger pushed the crate. Push! Push! [breathless] Oof. It was much too heavy.\n\n[amused] Then he sang her a song, to cheer her up. It was a very, very loud song.\n\n[amused] And then Bruno came to help.\n\n[whispers] And the two little eyes... went away.\n\n[softly] Whisker had heard it all, from the blue drum.\n\n[whispers] Down he came. Slowly, slowly. And he lay down by the crate. Not too close. [softly] Just near.\n\n[whispers] He didn't say, come out. He didn't say anything at all. [softly] He just closed his eyes, and went... purrrr.\n\n[softly] So they waited. Bruno went home for his dinner. And the sun walked all the way across the wall.\n\n[whispers] And then... a little white nose. [softly] Two round eyes. And one... careful... paw.\n\n[whispers] मिठू crept out, and curled up right against Whisker. [softly] And she was asleep before you could count to three.\n\n[amused] So Tiger lay down on the other side, and he tried a purr, too. [playfully] Prr... krr... prrk. It was a bit rusty.\n\n[whispers] But मिठू didn't mind."
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "co3",
+    "text": "[whispers] मिठू? Are you... in there?",
+    "file": "eleven/mp3/tiger_525c2420038bc57a.mp3"
+   },
+   {
+    "id": "t1",
+    "text": "[excited] मिठू! It's all finished! Come on out!",
+    "file": "eleven/mp3/tiger_5b241597dab1fac3.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[hurt] Ow! Ow, ow, ow!",
+    "file": "eleven/mp3/tiger_21d1c1075e418ae3.mp3"
+   },
+   {
+    "id": "ts",
+    "text": "[singing] Meeee-ow! Meeee-ow-wow-wow!",
+    "file": "eleven/mp3/tiger_b136afd1ce07fdfa.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[sad] I was only trying to help. [small voice] And I made it worse.",
+    "file": "eleven/mp3/tiger_704f33bfc7a825d6.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[whispers] Whisker? What are you doing?",
+    "file": "eleven/mp3/tiger_3be2ac9db97f4bab.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[small voice] I was scared of the thunder, too. [whispers] That's why I was so loud.",
+    "file": "eleven/mp3/tiger_8d470fb5934d4627.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[whispers] How did you know what to do?",
+    "file": "eleven/mp3/tiger_f5f6e9def60d7a76.mp3"
+   },
+   {
+    "id": "t7",
+    "text": "[whispers] And did you come out?",
+    "file": "eleven/mp3/tiger_822ba499607aa6ff.mp3"
+   },
+   {
+    "id": "t8",
+    "text": "[whispers] Shhh. She's sleeping. [softly] What do you do, when there's a big, loud storm? [warmly] Next time, I'm going to find somebody warm.",
+    "file": "eleven/mp3/tiger_e76a21acb7c7f2ec.mp3"
+   }
+  ],
+  "prompt": "[whispers] मिठू? Are you... in there?\n\n[excited] मिठू! It's all finished! Come on out!\n\n[hurt] Ow! Ow, ow, ow!\n\n[singing] Meeee-ow! Meeee-ow-wow-wow!\n\n[sad] I was only trying to help. [small voice] And I made it worse.\n\n[whispers] Whisker? What are you doing?\n\n[small voice] I was scared of the thunder, too. [whispers] That's why I was so loud.\n\n[whispers] How did you know what to do?\n\n[whispers] And did you come out?\n\n[whispers] Shhh. She's sleeping. [softly] What do you do, when there's a big, loud storm? [warmly] Next time, I'm going to find somebody warm."
+ },
+ {
+  "role": "bruno",
+  "voice_id": "HL5gV63zyFQqj0CXhajI",
+  "lines": [
+   {
+    "id": "b1",
+    "text": "[shouting] Out!",
+    "file": "eleven/mp3/bruno_c819a06377d4678f.mp3"
+   }
+  ],
+  "prompt": "[shouting] Out!"
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[whispers] I'm keeping her company.",
+    "file": "eleven/mp3/whisker_a62fe72905995a7c.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[softly] I know, little one. [warmly] Come and sit with us.",
+    "file": "eleven/mp3/whisker_9bef043d77c20cfb.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[softly] When I was as small as her, I hid in a drainpipe. For a whole day. [warmly] And an old grey cat came and sat outside. She didn't say one word.",
+    "file": "eleven/mp3/whisker_48b2386d0cbec3cd.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[chuckles] At dinner time.",
+    "file": "eleven/mp3/whisker_a8aa826ff12e47b6.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[whispers] Don't tell Tiger, but I don't like thunder, either. [chuckles] That's why I sleep so close to him.",
+    "file": "eleven/mp3/whisker_929ed6e8d8823a10.mp3"
+   }
+  ],
+  "prompt": "[whispers] I'm keeping her company.\n\n[softly] I know, little one. [warmly] Come and sit with us.\n\n[softly] When I was as small as her, I hid in a drainpipe. For a whole day. [warmly] And an old grey cat came and sat outside. She didn't say one word.\n\n[chuckles] At dinner time.\n\n[whispers] Don't tell Tiger, but I don't like thunder, either. [chuckles] That's why I sleep so close to him."
+ }
+]

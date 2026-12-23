@@ -1,4 +1,5 @@
-"""Episode 42: Bent, and So Whole (acceptance).
+"""Episode 42: The Tail in the Torchlight (was: Bent, and So Whole) (acceptance). Remade 2026-12-22 like season 2: a tail
+that will not go straight, a cabbage leaf, and one little torch. Voices: ElevenLabs.
 Episode-specific pieces in this file:
   - Tiger's kinked tail with a state (ST): 'up' (every sitting cat holds its tail straight up), 'kink' (0 = forced
     straight .. 1 = bent), 'splint' (stick and string), 'flick'.
@@ -10,28 +11,17 @@ Episode-specific pieces in this file:
 import math, random
 import cairo
 import numpy as _np
-import soundfile as _sf
 import whisker.art as A
 import whisker.engine as E
 import whisker.sets as SETS
 import whisker.score as SC
 from whisker.engine import *
+from whisker.remake import *
 from whisker.art import TIGER, WHISKER, MEGH, BRUNO, MITHU, KAALU
 from whisker import voices
 
-# count a line as over shortly after its last audible sample (clips end in up to a second of silence)
-_synth0 = voices.synth
 
 
-def _synth_trim(text, vkey, out_path=None):
-    path, dur = _synth0(text, vkey, out_path)
-    x, sr = _sf.read(path)
-    x = _np.abs(x if x.ndim == 1 else x.mean(1))
-    idx = _np.where(x > 0.02 * x.max())[0]
-    return path, min(dur, idx[-1] / sr + 0.3)
-
-
-voices.synth = _synth_trim
 
 # ------------------------------------------------------------------ cast
 GINGER = dict(body='#b85a26', shade='#8a3e18', light='#de8a4c', white='#efd6b0',
@@ -47,48 +37,43 @@ E.CAST['girl'] = dict(pal=None, voice='girl', size=1.0, sub='#ffd3e4')
 E.CAST['kit'] = dict(pal=KIT, voice='kitten', size=0.42, sub='#ffffff')
 
 EP = Episode(
-    id='ep42', title='Bent, and So Whole',
-    nugget="Acceptance doesn't change what is.",
-    nugget_sub='It changes how heavy it feels to carry.',
-    source='Tao Te Ching, chapter 22', tod='dusk', rain=False, seed=42,
-    quotes=[('Be bent, and you will remain whole.', 'Tao Te Ching, chapter 22'),
-            ('Things are just as they are.', 'Zen saying')])
+    id='ep42', title='The Tail in the Torchlight',
+    nugget='Straight tails are nice. Bendy ones are famous!',
+    source='Tao Te Ching, chapter 22', tod='dusk', rain=False, seed=42, rules=True, tts='eleven')
 
 EP.lines([
-    ('n1', 'narrator', 'Tiger had always hated the tail.'),
-    ('n2a', 'narrator', 'Every other cat had a straight tail.'),
-    ('n2b', 'narrator', "Megh's was thin and grey and straight. Bruno's was thick and straight."),
-    ('n2c', 'narrator', "Even Mithu's tiny tail was straight as a pencil."),
-    ('n3a', 'narrator', "But Tiger's went up, and then, halfway along, it bent sideways,"),
-    ('n3b', 'narrator', 'like a question mark that had changed its mind.'),
-    ('k1', 'kesar', 'Ha! Kinky-tail!'),
-    ('n4', 'narrator', 'So Tiger tried to fix it.'),
-    ('n5a', 'narrator', 'Tiger licked it flat.'),
-    ('n5b', 'narrator', 'Tiger slept on it.'),
-    ('n5c', 'narrator', 'Tiger tried tying it to a stick with a bit of string,'),
-    ('n5d', 'narrator', 'and fell off the crate.'),
-    ('t1', 'tiger', "It won't go straight!"),
-    ('w1', 'whisker', 'No. It is not that kind of tail.'),
-    ('t2', 'tiger', 'I hate it.'),
-    ('w2a', 'whisker', 'Hmm.'),
-    ('w2b', 'whisker', 'That is a great deal of work, hating a tail. Does it help?'),
-    ('n6', 'narrator', 'That evening, the lights went out across the whole neighbourhood.'),
-    ('n7a', 'narrator', "In the pitch dark, Amma's little granddaughter came down the alley with a torch,"),
-    ('n7b', 'narrator', 'calling for her kitten, who had followed Tiger out.'),
-    ('g1', 'girl', "Which one is mine? They're all black in the dark!"),
-    ('n8a', 'narrator', 'The torchlight swept along the wall. A row of cat shapes, all the same.'),
-    ('n8b', 'narrator', 'Then the light caught one tail, up, and bent sideways. Unmistakable, even as a shadow.'),
-    ('g2', 'girl', 'That one! The kink-tail! Mine is always next to the kink-tail!'),
-    ('n9a', 'narrator', 'And there was the kitten, curled beside Tiger.'),
-    ('n9b', 'narrator', "The girl scooped her up, laughing, and patted Tiger's head before she went."),
-    ('n10', 'narrator', 'Tiger sat in the dark a long time after.'),
-    ('t3', 'tiger', "It's the same tail. It hasn't changed at all."),
-    ('w3a', 'whisker', 'No. Only you have.'),
-    ('w3b', 'whisker', 'A crooked thing you fight is a burden.'),
-    ('w3c', 'whisker', 'A crooked thing you accept is simply yours.'),
-    ('n11a', 'narrator', 'Tiger looked back at the tail. It flicked, crooked as ever.'),
-    ('n11b', 'narrator', 'For the first time, Tiger let it.'),
-    ('w4', 'whisker', "Acceptance doesn't change what is. It changes how heavy it feels to carry."),
+    ('co1', 'narrator', '[whispers] All the lights were out. [playfully] And up on the wall, all the cats looked just the same.'),
+    ('cog', 'girl', '[worried] Kitty? Which one is mine?'),
+    ('co2', 'narrator', '[whispers] And the torch went along the wall... along... and along... [surprised] and it stopped. On a very funny tail.'),
+    ('n1', 'narrator', '[amused] Tiger had a tail. [softly] And Tiger did not like it.'),
+    ('n2', 'narrator', "[playfully] Megh's tail was straight. Bruno's tail was straight. [amused] And even tiny Mithu's tail was as straight as a pencil."),
+    ('n3', 'narrator', "[playfully] But Tiger's tail went up, and up... [surprised] and boing! It bent over, like a question mark."),
+    ('k1', 'kesar', '[laughing] Ha! Bendy-tail! Bendy-tail!'),
+    ('n4', 'narrator', '[softly] So Tiger tried to fix it.'),
+    ('n5a', 'narrator', '[playfully] He licked it flat. Lick, lick, lick.'),
+    ('n5b', 'narrator', '[whispers] He slept on it, all night long. [surprised] Boing!'),
+    ('n5c', 'narrator', '[amused] And he tied it to a stick, with a bit of string. [shouting] Whoops! [laughing] And he fell off the box.'),
+    ('t1', 'tiger', "[upset] It won't go straight!"),
+    ('w1', 'whisker', '[chuckles] No. It never does what it is told. I like that about it.'),
+    ('t2', 'tiger', '[crying] I hate it. [small voice] Everybody laughs.'),
+    ('w2a', 'whisker', '[softly] Oh, little one. [amused] Do you see my ear? It has a bite out of it. I used to hide it, under a cabbage leaf.'),
+    ('t2b', 'tiger', '[giggles] A cabbage leaf?'),
+    ('w2b', 'whisker', '[chuckles] For a whole week. I was a cat with a salad on his head.'),
+    ('n6', 'narrator', '[softly] And that night... [surprised] click! All the lights went out.'),
+    ('n7', 'narrator', '[whispers] It was as dark as the inside of a boot. [worried] And down the lane came a little girl, with a torch. She had lost her kitten.'),
+    ('g1', 'girl', "[worried] Which one is mine? They all look the same!"),
+    ('n8a', 'narrator', '[whispers] The torch went along the wall. One cat. Two cats. Three cats.'),
+    ('n8b', 'narrator', '[surprised] And then it stopped. On a tail. [playfully] Up, and up... and bent over, like a question mark.'),
+    ('g2', 'girl', '[excited] That one! The bendy tail! My kitten always sits next to the bendy tail!'),
+    ('n9a', 'narrator', '[softly] And there she was. One tiny kitten, all snuggled up to Tiger.'),
+    ('n9b', 'narrator', '[happily] The girl scooped her up, and gave her a great big hug. [warmly] And she gave Tiger a pat, too. Pat, pat.'),
+    ('n10', 'narrator', '[softly] And Tiger sat in the dark for a long, long time.'),
+    ('t3', 'tiger', "[softly] It's the same tail, Whisker. [curious] It's still bendy."),
+    ('w3', 'whisker', '[warmly] Still bendy.'),
+    ('t3b', 'tiger', "[softly] But if it was straight... she'd still be looking."),
+    ('n11', 'narrator', '[playfully] And the tail went... flick. All by itself. [warmly] And this time, Tiger let it.'),
+    ('t4', 'tiger', "[curious] Is there something about you that's a little bit bendy? [warmly] Don't hide it under a cabbage leaf. [giggles] Somebody might be looking for you!"),
+    ('w4', 'whisker', '[chuckles] I kept that leaf for years, you know. [whispers] Well. Until lunch.'),
 ])
 
 # ------------------------------------------------------------------ tails
@@ -629,7 +614,7 @@ def SH(a=0.36):
 
 
 # 1 title: sunset, Tiger scowling back at the tail
-EP.shot('title', dur=6.4, tod='sunset', music='intro', **NOPUD, rays=0.3,
+EP.shot('title', dur=4.4, tod='sunset', music='intro', **NOPUD, rays=0.3,
         cam=move((560, 1480, 1.3), (580, 1560, 1.5)),
         actors=[W(), T(look=(0.9, 0.5), brows=0.4, smile=-0.3, head_dx=6, tilt=0.06)])
 
@@ -640,22 +625,21 @@ EP.shot('hated', lines=['n1'], pre=0.3, post=0.5, tod='morning', **NOPUD, rays=0
 
 # 3 every other cat had a straight tail
 C_MEGH, C_BRUNO, C_MITHU = (255, 1815), (540, 1820), (815, 1815)
-EP.shot('straight', lines=['n2a', 'n2b', 'n2c'], pre=0.3, gap=0.0, post=0.5, tod='morning', music='playful', **NOPUD, rays=0.4,
-        cam=keycam((0, (540, 1600, 1.25)), (at('straight', 'n2b', -0.1), (540, 1600, 1.3)),
-                   (at('straight', 'n2b', 0.25), (300, 1640, 1.75)), (at('straight', 'n2b', 0.5), (300, 1640, 1.78)),
-                   (at('straight', 'n2b', 0.8), (560, 1640, 1.75)), (at('straight', 'n2c', 0.0), (560, 1640, 1.78)),
-                   (at('straight', 'n2c', 0.35), (800, 1690, 2.1)), (at('straight', 'n2c', 1.5), (805, 1690, 2.2))),
+EP.shot('straight', lines=['n2'], pre=0.3, post=0.5, tod='morning', music='playful', **NOPUD, rays=0.4,
+        cam=keycam((0, (300, 1640, 1.7)), (at('straight', 'n2', 0.28), (300, 1640, 1.78)),
+                   (at('straight', 'n2', 0.38), (560, 1640, 1.75)), (at('straight', 'n2', 0.52), (560, 1640, 1.78)),
+                   (at('straight', 'n2', 0.66), (800, 1690, 2.1)), (at('straight', 'n2', 1.3), (805, 1690, 2.2))),
         props_back=[TST(up=1.0)],
         actors=[Actor('megh', 'sit', at=C_MEGH, look=(0.3, -0.2), smile=0.6, tail=0.3),
                 Actor('bruno', 'sit', at=C_BRUNO, look=(0.0, 0.0), smile=0.3, eye=0.7, tail=1.7),
                 Actor('mithu', 'sit', at=C_MITHU, look=(-0.3, -0.2), smile=0.8, tail=2.9,
-                      paw_raise=lambda tl, d: 0.5 * smooth((tl - L0('straight', 'n2c', 0.5)) / 0.4))])
+                      paw_raise=lambda tl, d: 0.5 * smooth((tl - L0('straight', 'n2', 0.8)) / 0.4))])
 
 # 4 but Tiger's bent sideways
 T_BIG = (520, 1815)
-BEND = at('bent', 'n3a', 0.7)
+BEND = at('bent', 'n3', 0.5)
 bent_k = lambda tl, d: smooth((tl - BEND()) / 0.22)
-EP.shot('bent', lines=['n3a', 'n3b'], pre=0.3, gap=0.1, post=0.6, tod='morning', **NOPUD, rays=0.4,
+EP.shot('bent', lines=['n3'], pre=0.3, post=0.6, tod='morning', **NOPUD, rays=0.4,
         cam=move((580, 1560, 1.7), (600, 1545, 1.9)), sfx=[(BEND, 'boing')],
         props_back=[TST(up=1.0, kink=lambda tl, d: bent_k(tl, d) * (1 + 0.25 * math.exp(-max(tl - BEND(), 0) * 5) * math.cos((tl - BEND()) * 18)))],
         actors=[T(T_BIG, scale=1.25, look=lambda tl, d: (0.9 * bent_k(tl, d), -0.5 * bent_k(tl, d)),
@@ -664,20 +648,20 @@ EP.shot('bent', lines=['n3a', 'n3b'], pre=0.3, gap=0.1, post=0.6, tod='morning',
 
 # 5 "Ha! Kinky-tail!"
 K_AT = (330, 1805)
-EP.shot('kesar', lines=['k1', 'n4'], pre=0.3, gap=0.5, post=0.4, tod='morning', music='tension', **NOPUD, rays=0.4, fade=True,
+EP.shot('kesar', lines=['k1', 'n4'], pre=0.3, gap=0.5, post=0.4, tod='morning', **NOPUD, rays=0.4, fade=True,
         cam=move((530, 1650, 1.7), (560, 1655, 1.85)),
         actors=[Actor('kesar', 'sit', at=K_AT, look=(0.8, 0.1), smile=1.0, brows=0.3, paw_raise=0.8,
                       head_dy=lambda tl, d: 5 * math.sin(tl * 15) * (1 - smooth((tl - 2.6) / 0.5)),
-                      tilt=lambda tl, d: 0.1 * math.sin(tl * 7.5), eye=0.5, mouth=lambda tl, d: 0.5 * (1 - smooth((tl - 2.6) / 0.5))),
+                      tilt=lambda tl, d: 0.1 * math.sin(tl * 7.5), eye=0.5),
                 T(look=lambda tl, d: (-0.5, 0.2) if tl < 1.4 else (0.2, 0.8), brows=-0.7, smile=-0.6,
                   head_dy=ease(0, 10, 1.2, 2.2), tail=0.4)])
 
 # 6 licked it flat / slept on it / tied it to a stick
-EP.shot('lick', lines=['n5a'], pre=0.2, post=0.3, tod='morning', music='playful', **NOPUD, rays=0.4,
+EP.shot('lick', lines=['n5a'], pre=0.2, post=0.3, tod='morning', **NOPUD, rays=0.4,
         cam=move((570, 1650, 1.9), (580, 1655, 2.0)),
         actors=[Actor('tiger', 'lick', at=T_BIG, scale=1.25, look=(0.8, 0.6), brows=0.3, tilt=0.1)])
 
-POP = at('sleep', 'n5b', 1.0, 0.25)
+POP = at('sleep', 'n5b', 0.82)
 EP.shot('sleep', lines=['n5b'], pre=0.2, post=1.1, tod='night', tint=(0.74, 0.78, 0.98), **NOPUD, sfx=[(POP, 'pop')],
         cam=move((500, 1700, 1.95), (500, 1705, 2.05)),
         props_back=[TST(kink=lambda tl, d: -0.15 + 1.15 * smooth((tl - POP()) / 0.12) * (1 + 0.3 * math.exp(-max(tl - POP(), 0) * 6) * math.cos((tl - POP()) * 20)))],
@@ -687,11 +671,11 @@ EP.shot('sleep', lines=['n5b'], pre=0.2, post=1.1, tod='night', tint=(0.74, 0.78
 BOX = (680, 1840)
 BH = 150
 T_BOX = (BOX[0], BOX[1] - BH - 12)
-FALL = at('stick', 'n5d', 0.3)
+FALL = at('stick', 'n5c', 0.55)
 fall_k = lambda tl, d: min(max((tl - FALL()) / 0.5, 0), 1)
 SBIG = 1.25 * 0.68
-EP.shot('stick', lines=['n5c', 'n5d'], pre=0.3, gap=0.25, post=1.2, tod='morning', **NOPUD, rays=0.4,
-        cam=move((620, 1560, 1.5), (580, 1600, 1.6)), sfx=[(at('stick', 'n5d', 0.3, 0.45), 'thud'), (at('stick', 'n5d', 0.3, 0.85), 'boing')],
+EP.shot('stick', lines=['n5c'], pre=0.3, post=1.2, tod='morning', **NOPUD, rays=0.4,
+        cam=move((620, 1560, 1.5), (580, 1600, 1.6)), sfx=[(at('stick', 'n5c', 0.55, 0.45), 'thud'), (at('stick', 'n5c', 0.55, 0.85), 'boing')],
         props_back=[TST(up=lambda tl, d: 1.0 - 0.6 * smooth((tl - FALL() - 0.7) / 0.3),
                         kink=lambda tl, d: smooth((tl - FALL() - 0.75) / 0.15),
                         splint=lambda tl, d: 1 - smooth((tl - FALL() - 0.7) / 0.15)),
@@ -706,7 +690,7 @@ EP.shot('stick', lines=['n5c', 'n5d'], pre=0.3, gap=0.25, post=1.2, tod='morning
                        look=lambda tl, d: (0.5, -0.6) if tl < FALL() else (0, 0))])
 
 # 7 "It won't go straight!"  "No. It is not that kind of tail."
-EP.shot('wontgo', lines=['t1', 'w1'], pre=0.4, gap=0.6, post=0.5, music='calm', **NOPUD, fade=True,
+EP.shot('wontgo', lines=['t1', 'w1'], pre=0.4, gap=0.6, post=0.5, **NOPUD, fade=True,
         cam=move((550, 1640, 1.65), (540, 1640, 1.8)),
         actors=[W(eye=lambda tl, d: 0.5 * smooth((tl - L0('wontgo', 't1', 0.8)) / 0.4), look=(0.8, 0.3),
                   head_lift=lambda tl, d: 0.4 * smooth((tl - L0('wontgo', 't1', 0.9)) / 0.6), smile=0.3),
@@ -715,21 +699,19 @@ EP.shot('wontgo', lines=['t1', 'w1'], pre=0.4, gap=0.6, post=0.5, music='calm', 
                   tilt=lambda tl, d: 0.06 * math.sin(tl * 8) * (1 - smooth((tl - L0('wontgo', 't1', 1.0)) / 0.4)))])
 
 # 8 "I hate it."
-EP.shot('hate', lines=['t2'], pre=0.4, post=0.5, **NOPUD,
+EP.shot('hate', lines=['t2'], pre=0.4, post=0.5, music='sad', **NOPUD,
         cam=move((T_HEAD[0] + 20, T_HEAD[1] + 20, 2.7), (T_HEAD[0] + 20, T_HEAD[1] + 14, 3.0)),
-        actors=[W(eye=0.5, head_lift=0.4), T(look=(0.5, 0.8), brows=-0.6, smile=-0.6, head_dy=8, tail=0.4)])
+        actors=[W(eye=0.5, head_lift=0.4), T(look=ease_look((0.6, 0.8), (-0.6, 0.3), 2.0, 3.0), head_dy=8, tail=0.4, **SAD)])
 
-# 9 "That is a great deal of work, hating a tail. Does it help?"
-EP.shot('work', lines=['w2a', 'w2b'], pre=0.4, gap=0.5, post=0.7, music='wise', **NOPUD,
-        cam=keycam((0, (W_HEAD[0] + 60, W_HEAD[1] + 10, 2.5)), (at('work', 'w2b', 0.3), (W_HEAD[0] + 70, W_HEAD[1] + 5, 2.65)),
-                   (at('work', 'w2b', 1.0, 0.7), (540, 1650, 1.9))),
-        actors=[W(eye=0.55, look=(0.9, 0.1), head_lift=0.5, smile=0.5),
-                T(look=lambda tl, d: (0.5, 0.8) if tl < L0('work', 'w2b', 0.75) else (-0.8, -0.1),
-                  brows=lambda tl, d: -0.6 if tl < L0('work', 'w2b', 0.75) else -0.2, smile=-0.4, tail=0.4,
-                  head_dy=lambda tl, d: 8 * (1 - smooth((tl - L0('work', 'w2b', 0.75)) / 0.4)))])
+# 9 the cabbage leaf
+EP.shot('leaf', lines=['w2a'], pre=0.3, post=0.4, **NOPUD, cam=move((W_HEAD[0] + 60, W_HEAD[1] + 10, 2.4), (W_HEAD[0] + 60, W_HEAD[1] + 5, 2.7)),
+        actors=[W(eye=0.6, look=ease_look((0.9, 0.1), (0.1, -0.7), 2.5, 3.5), head_lift=0.5, smile=0.5, tilt=ease(0, 0.1, 2.5, 3.5))])
+EP.shot('salad', lines=['t2b', 'w2b'], pre=0.3, gap=0.4, post=0.8, music='playful', **NOPUD, cam=move((545, 1645, 1.75), (540, 1650, 1.9)),
+        actors=[W(eye=0.55, look=(0.9, 0.1), head_lift=0.5, smile=0.9),
+                T(look=(-0.8, -0.1), brows=-0.3, smile=1.2, tail=0.7, tilt=giggle(0.05, 11))])
 
 # 10 that evening the lights went out
-CUT = at('cut', 'n6', 0.42)
+CUT = at('cut', 'n6', 0.5)
 
 
 def power(tl, d):
@@ -802,7 +784,7 @@ def path(*keys):
     return fn
 
 
-wall('girl', lines=['n7a', 'n7b'], pre=0.6, gap=0.1, post=0.4, music='calm', fade=True,
+wall('girl', lines=['n7'], pre=0.6, post=0.4, fade=True,
      beam=path((0.3, (-320, 1640)), (2.9, (170, 1600)), (5.4, (420, 1660)), (7.6, (300, 1540)), (10.0, (520, 1600))),
      girl_x=lambda tl, d: lerp(-420, 300, smooth((tl - 0.2) / 4.6)), R=0.85,
      cam=move((540, 1000, 1.0), (540, 1040, 1.04)), sfx=[(1.2, 'footsteps'), (3.0, 'footsteps'), (6.0, 'meow')],
@@ -812,12 +794,12 @@ wall('which', lines=['g1'], pre=0.3, post=0.5,
      beam=path((0, (520, 1600)), (1.2, (760, 1500)), (2.4, (330, 1470)), (3.6, (600, 1520)), (5.0, (420, 1480))),
      girl_x=lambda tl, d: 300 + 14 * math.sin(tl * 1.9), R=0.85, cam=fixed(540, 1040, 1.04), actors=row())
 
-wall('sweep', lines=['n8a'], pre=0.3, post=0.3, music='tension',
+wall('sweep', lines=['n8a'], pre=0.3, post=0.3,
      beam=path((0, (420, 1480)), (0.9, (40, 1210)), (at('sweep', 'n8a', 0.5), (250, 1200)), (at('sweep', 'n8a', 0.78), (420, 1200)),
                (at('sweep', 'n8a', 1.0, 0.3), (560, 1215))),
      girl_x=300, R=0.85, cam=move((540, 1040, 1.04), (500, 1120, 1.3)), actors=row())
 
-wall('caught', lines=['n8b'], pre=0.2, post=0.6, music='reveal',
+wall('caught', lines=['n8b'], pre=0.2, post=0.6, music='discovery',
      beam=path((0, (560, 1215)), (at('caught', 'n8b', 0.22), (TAILPT[0], TAILPT[1] + 10)), (99, (TAILPT[0], TAILPT[1] + 10))),
      girl_x=300, R=lambda tl, d: 0.85 - 0.2 * smooth((tl - L0('caught', 'n8b', 0.2)) / 1.0),
      cam=keycam((0, (500, 1120, 1.3)), (at('caught', 'n8b', 0.3), (TAILPT[0] - 30, TAILPT[1] + 30, 2.3)),
@@ -826,7 +808,7 @@ wall('caught', lines=['n8b'], pre=0.2, post=0.6, music='reveal',
      actors=row())
 
 lit_in = lambda tl, d: smooth((tl - 0.3) / 0.7)
-wall('thatone', lines=['g2'], pre=0.3, post=0.6, music='playful',
+wall('thatone', lines=['g2'], pre=0.3, post=0.6,
      beam=path((0, (TAILPT[0], TAILPT[1] + 10)), (0.9, (770, 1215)), (99, (770, 1215))),
      girl_on=False, R=lambda tl, d: 0.65 + 0.95 * smooth((tl - 0.1) / 0.9), eyes_t=lambda tl, d: 1 - lit_in(tl, d),
      cam=move((TAILPT[0] - 30, TAILPT[1] + 30, 2.3), (775, 1205, 1.95), 0.0, 1.2),
@@ -869,6 +851,7 @@ class Kit(Shadow):
     def draw(self, ctx, tl, tg, d, ep):
         self.at = kit_xy(tl, d)
         Shadow.draw(self, ctx, tl, tg, d, ep)
+        self.at = K_L
 
 
 _scoop_row = row(lit_t=1.0, lit_k=1.0,
@@ -879,7 +862,7 @@ _scoop_row.append(Kit('kit', 'curl', at=K_L, scale=TROW, lit=1.0, eye=0.9, head_
 wall('scoop', lines=['n9b'], pre=0.3, post=1.4,
      beam=path((0, (770, 1215)), (GO, (770, 1215)), (at('scoop', 'n9b', 1.0, 1.7), (300, 1900))),
      girl_on=False, R=lambda tl, d: 1.6 - 0.7 * smooth((tl - GO()) / 1.0), eyes_t=lambda tl, d: smooth((tl - GO() - 0.5) / 0.6),
-     cam=move((815, 1235, 2.3), (760, 1215, 1.9), 0.0, 1.5), music='wise',
+     cam=move((815, 1235, 2.3), (760, 1215, 1.9), 0.0, 1.5),
      sfx=[(at('scoop', 'n9b', 0.05, 0.5), 'meow'), (at('scoop', 'n9b', 0.55, 0.55), 'pat'), (at('scoop', 'n9b', 0.55, 1.39), 'pat'),
           (at('scoop', 'n9b', 1.0, 0.5), 'footsteps')],
      front=[('arm', lambda tl, d: kit_xy(tl, d)[0] - 46, hands_y, 0.8, dict(lean=-0.12, flip=-1, a=lambda tl, d: 1.0 if tl > SC0() else 0.0)),
@@ -898,40 +881,60 @@ def dark_shot(name, **kw):
     return s
 
 
-dark_shot('after', lines=['n10'], pre=1.0, post=1.2, music='sad', fade=True,
+dark_shot('after', lines=['n10'], pre=1.0, post=0.8, music='home', fade=True,
           cam=move((560, 1420, 1.15), (600, 1580, 1.55)), props_front=[SH(0.34)],
           actors=[W(), T(look=(0.9, 0.5), tail=0.5, eye=0.9)])
 
-dark_shot('same', lines=['t3', 'w3a'], pre=0.4, gap=0.8, post=0.6, music='calm',
+dark_shot('same', lines=['t3', 'w3'], pre=0.4, gap=0.6, post=0.4,
           cam=move(TWO, (530, 1640, 1.9)), props_front=[SH(0.3)],
-          actors=[W(eye=lambda tl, d: 0.5 * smooth((tl - L0('same', 't3', 0.7)) / 0.5), look=(0.8, 0.2),
-                    head_lift=lambda tl, d: 0.45 * smooth((tl - L0('same', 't3', 0.8)) / 0.6), smile=0.5),
+          actors=[W(eye=0.5, look=(0.8, 0.2), head_lift=0.45, smile=0.6),
                   T(look=lambda tl, d: (0.9, 0.5) if tl < L0('same', 't3', 0.45) else (-0.8, -0.1), brows=-0.3, tail=0.5)])
+dark_shot('looking', lines=['t3b'], pre=0.3, post=1.0,
+          cam=move((T_HEAD[0] + 20, T_HEAD[1] + 14, 2.6), (T_HEAD[0] + 20, T_HEAD[1] + 10, 2.9)), props_front=[SH(0.24)],
+          actors=[W(eye=0.5, look=(0.8, 0.2), head_lift=0.45, smile=0.6),
+                  T(look=ease_look((0.1, 0.7), (0, 0), 1.8, 2.6), brows=-0.6, eye=1.05, smile=ease(-0.2, 0.9, 1.8, 3.2), tail=0.5)])
 
-dark_shot('crooked', lines=['w3b', 'w3c'], pre=0.5, gap=0.4, post=0.6, music='wise',
-          cam=keycam((0, (W_HEAD[0] + 60, W_HEAD[1] + 10, 2.5)), (at('crooked', 'w3b', 1.0), (W_HEAD[0] + 70, W_HEAD[1] + 5, 2.7)),
-                     (at('crooked', 'w3c', 0.1), (W_HEAD[0] + 70, W_HEAD[1] + 5, 2.7)), (at('crooked', 'w3c', 1.0, 0.8), (540, 1650, 1.9))),
-          props_front=[SH(0.26)],
-          actors=[W(eye=0.55, look=(0.8, 0.2), head_lift=0.5, smile=0.6), T(look=(-0.8, -0.1), brows=-0.2, tail=0.5)])
-
-FL = at('flick', 'n11a', 0.5)
-BACK = at('flick', 'n11b', 1.0, 0.7)
+FL = at('flick', 'n11', 0.32)
+BACK = at('flick', 'n11', 1.0, 0.5)
 back_k = lambda tl, d: smooth((tl - BACK()) / 0.9)
 flick_k = lambda tl, d: (math.exp(-max(tl - FL(), 0) * 1.6) if tl > FL() else 0.0) + 0.6 * (math.exp(-max(tl - BACK() + 0.4, 0) * 1.2) if tl > BACK() - 0.4 else 0.0)
-s_fl = EP.shot('flick', lines=['n11a', 'n11b'], pre=0.5, gap=0.6, post=1.9, tod='night', tint=NIGHT_TINT, music='finale', **NOPUD,
+s_fl = EP.shot('flick', lines=['n11'], pre=0.5, post=1.5, tod='night', tint=NIGHT_TINT, **NOPUD,
                glow=back_k, cam=move((740, 1690, 2.3), (700, 1660, 1.9), 1.0, 99.0),
-               sfx=[(at('flick', 'n11a', 0.5), 'whoosh'), (at('flick', 'n11b', 1.0, 0.7), 'bell')],
+               sfx=[(at('flick', 'n11', 1.0, 0.5), 'bell')],
                props_back=[TST(flick=flick_k)],
                props_front=[('shade', 0, 0, 1, dict(a=lambda tl, d: 0.3 * (1 - back_k(tl, d))))],
                actors=[W(eye=0.0, smile=0.8),
                        T(look=(0.9, 0.6), head_dx=6, tilt=0.06, tail=0.5,
-                         brows=lambda tl, d: -0.3 * (1 - smooth((tl - L0('flick', 'n11b', 0.0)) / 0.8)),
-                         smile=lambda tl, d: 1.0 * smooth((tl - L0('flick', 'n11b', 0.0)) / 1.0),
-                         eye=lambda tl, d: 0.95 - 0.4 * smooth((tl - L0('flick', 'n11b', 0.6)) / 0.8))])
+                         brows=lambda tl, d: -0.3 * (1 - smooth((tl - L0('flick', 'n11', 0.55)) / 0.8)),
+                         smile=lambda tl, d: 1.0 * smooth((tl - L0('flick', 'n11', 0.55)) / 1.0),
+                         eye=lambda tl, d: 0.95 - 0.4 * smooth((tl - L0('flick', 'n11', 0.8)) / 0.8))])
 s_fl.power = back_k
 
-# 13 the lesson, then where it comes from
-EP.shot('end', lines=['w4'], pre=0.9, post=1.4, tod='night', **NOPUD,
+# 13 Tiger, to the children
+EP.shot('bendy', lines=['t4'], pre=0.6, post=4.2, tod='night', music='home', **NOPUD, cam=move((600, 1650, 1.95), (580, 1620, 1.7)),
+        props_back=[TST(flick=lambda tl, d: 0.35 * max(0.0, math.sin(tl * 0.9)) ** 6)],
+        actors=[W(eye=0.4, look=(0.8, 0.2), head_lift=0.35, smile=0.9), T(look=EYES, brows=-0.2, smile=1.0, tail=0.6)])
+story_end(EP, 't4')
+# 14 the closing card
+EP.shot('end', lines=['w4'], pre=1.0, post=3.5, tod='night', music='wise', **NOPUD,
         cam=move((560, 1500, 1.3), (570, 1540, 1.42)),
         props_back=[TST(flick=lambda tl, d: 0.35 * max(0.0, math.sin(tl * 0.9)) ** 6)],
-        actors=[W(eye=0.0, smile=1.0), T(look=(0.5, 0.5), eye=0.12, smile=1.0, tail=0.5, blink=False)])
+        actors=[W(eye=0.2, smile=1.0), T(look=(0.5, 0.5), eye=0.12, smile=1.0, tail=0.5, blink=False)])
+
+# 0 cold open (made here, because it uses the night wall above; it plays first)
+_n = len(EP.shots)
+wall('cold1', lines=['co1', 'cog'], pre=0.5, gap=0.4, post=0.3, music='tension',
+     beam=path((0, (200, 1700)), (2.0, (500, 1600)), (3.6, (250, 1450)), (5.6, (600, 1500)), (8.0, (420, 1480))),
+     girl_x=300, R=0.85, cam=move((540, 1040, 1.0), (540, 1060, 1.08)), actors=row())
+wall('cliffhanger', lines=['co2'], pre=0.3, post=1.2,
+     beam=path((0, (420, 1480)), (0.8, (40, 1210)), (at('cliffhanger', 'co2', 0.6), (560, 1215)), (at('cliffhanger', 'co2', 0.72), (TAILPT[0], TAILPT[1] + 10)), (99, (TAILPT[0], TAILPT[1] + 10))),
+     girl_x=300, R=0.7, sfx=[(at('cliffhanger', 'co2', 0.72), 'bell')],
+     cam=keycam((0, (540, 1060, 1.08)), (at('cliffhanger', 'co2', 0.6), (520, 1110, 1.3)), (at('cliffhanger', 'co2', 1.0, 0.5), (TAILPT[0] - 30, TAILPT[1] + 30, 2.3))),
+     actors=row())
+intro_slot(EP, tod='sunset', **NOPUD)
+EP.shots[:] = EP.shots[_n:] + EP.shots[:_n]
+soften(EP, 'lick', 'stick', 'bendy')
+
+# the 2:59 download copy
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('hated', 'which', 'after'), hold={'bendy': 2.2, 'end': 1.8})

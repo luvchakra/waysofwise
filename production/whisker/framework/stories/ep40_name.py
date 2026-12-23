@@ -1,4 +1,5 @@
-"""Episode 40: The Name That Can Be Named (labelling).
+"""Episode 40: Who Lives Under the Tailor's Step? (was: The Name That Can Be Named) (labelling). Remade 2026-12-22 like
+season 2: a missing ribbon, a wrong label, and why they once called Whisker Stinky. Voices: ElevenLabs.
 Episode-specific pieces live in this file: Rani (scruffy mother cat with a torn ear and a patchy tail) and her three
 kittens, Tiger's red ribbon (bow and strip), the tailor's shop front with its raised step (set 'shop'), the nook under
 the step (set 'nook'), the label box (set 'box'), the night walk along the railway (set 'rail'), a low brick wall, and
@@ -8,6 +9,7 @@ import cairo
 import whisker.art as _art
 import whisker.engine as _eng
 from whisker.engine import *
+from whisker.remake import *
 from whisker.art import draw_head, cat_walk, cat_sit, cat_curl, TIGER, WHISKER, MEGH, KAALU, MITHU
 from whisker import voices as _voices
 
@@ -86,45 +88,47 @@ def _tail_patchy(ctx, P, pts, width, s):
 _art._tail = _tail_patchy
 
 EP = Episode(
-    id='ep40', title='The Name That Can Be Named',
-    nugget='Take the label off, and look again.',
-    nugget_sub='Once you put a label on someone, you stop seeing them.',
-    source='Tao Te Ching, chapter 1', tod='morning', rain=False, seed=40,
-    quotes=[('The name that can be named is not the eternal name.', 'Tao Te Ching, chapter 1'),
-            ("In the beginner's mind there are many possibilities.", 'Zen master Shunryu Suzuki')])
+    id='ep40', title="Who Lives Under the Tailor's Step?",
+    nugget='Oops, wrong label! Peel it off and peek.',
+    source='Tao Te Ching, chapter 1', tod='morning', rain=False, seed=40, rules=True, tts='eleven')
 
 EP.lines([
-    ('n1a', 'narrator', 'A new cat moved into the alley on Monday.'),
-    ('n1b', 'narrator', 'She was thin and scruffy, with one torn ear, and a patchy tail.'),
-    ('n1c', 'narrator', "She slept under the tailor's step."),
-    ('t1', 'tiger', "She's a thief. Look at her! Definitely a thief."),
-    ('n2', 'narrator', "On Tuesday, Tiger's red ribbon went missing."),
-    ('t2', 'tiger', 'Thief! I told you.'),
-    ('n3a', 'narrator', 'Nobody spoke to the new cat after that.'),
-    ('n3b', 'narrator', 'When she came near the tea stall, the others turned their backs.'),
-    ('n3c', 'narrator', 'When she sat on the wall, they got off.'),
-    ('n4', 'narrator', 'Whisker watched it all from the blue drum, and said nothing until Thursday.'),
-    ('w1', 'whisker', 'Tiger. What is her name?'),
-    ('t3', 'tiger', "Whose? The thief's?"),
-    ('w2', 'whisker', 'That is what you call her. What does she call herself?'),
-    ('n5', 'narrator', "Tiger didn't know. Nobody had asked."),
-    ('w3a', 'whisker', 'When you named her thief, you stopped looking at her.'),
-    ('w3b', 'whisker', 'A name is a box.'),
-    ('w3c', 'whisker', 'You put her in it, and closed the lid.'),
-    ('w3d', 'whisker', 'Now, you only see the box.'),
-    ('t4', 'tiger', 'But she is a...'),
-    ('w4', 'whisker', 'Is she? Go and look. Really look. Without the box.'),
-    ('n6', 'narrator', "So, grumbling, Tiger went to the tailor's step, and peered underneath."),
-    ('n7a', 'narrator', 'The new cat was curled around three tiny kittens, all fast asleep.'),
-    ('n7b', 'narrator', 'And tucked under the smallest one, keeping it warm, was a strip of red ribbon.'),
-    ('r1', 'rani', 'It was in the gutter. The little one was cold.'),
-    ('r2', 'rani', "I'm sorry. Is it yours?"),
-    ('n8', 'narrator', 'Tiger looked at the ribbon, and the kitten, and the torn ear.'),
-    ('t5', 'tiger', "No. I think it's hers now."),
-    ('n9a', 'narrator', 'Her name, it turned out, was Rani.'),
-    ('n9b', 'narrator', 'She had walked all the way from the railway yard with her kittens, one at a time, in her mouth.'),
-    ('n10', 'narrator', 'That evening, Tiger told everyone that, too.'),
-    ('w5', 'whisker', 'Take the label off, and look again.'),
+    ('co1', 'narrator', "[whispers] Somebody lives under the tailor's step. Can you see two eyes?"),
+    ('co2', 'tiger', "[whispers] It's a thief! I just know it."),
+    ('co3', 'narrator', '[whispers] So Tiger crept up close. And closer. [surprised] And something under the step went... mew.'),
+    ('n1a', 'narrator', '[warmly] A new cat came to the lane on Monday.'),
+    ('n1b', 'narrator', '[softly] She was thin and scruffy, with one torn ear, and a very patchy tail.'),
+    ('n1c', 'narrator', "[whispers] And she slept under the tailor's step."),
+    ('t1', 'tiger', "[whispers] I think she's a thief. Look at her! She even walks like a thief."),
+    ('n2', 'narrator', "[worried] And on Tuesday, Tiger's best red ribbon was gone!"),
+    ('t2', 'tiger', '[shouting] Thief! [proudly] I told you so!'),
+    ('n3a', 'narrator', '[sad] And after that, nobody talked to the new cat.'),
+    ('n3b', 'narrator', '[softly] She came to the tea stall, to say hello. And they all turned round.'),
+    ('n3c', 'narrator', '[softly] She sat down on the wall. Hop. Hop. And they all got off.'),
+    ('n4', 'narrator', '[whispers] And Whisker saw it all, from the blue drum.'),
+    ('w1', 'whisker', "[gently] Tiger? What's her name?"),
+    ('t3', 'tiger', '[surprised] Who? The thief?'),
+    ('w2', 'whisker', "[amused] Hmm. That's a funny name to give a kitten."),
+    ('n5', 'narrator', "[softly] Tiger opened his mouth. And he closed it again. [whispers] He didn't know."),
+    ('w3a', 'whisker', '[chuckles] Do you know what they called me, when I was new here? Stinky.'),
+    ('t3b', 'tiger', '[laughing] Stinky?'),
+    ('w3b', 'whisker', '[amused] I fell in the fish bin. Once! [sad] And after that, nobody saw me any more. They only saw Stinky.'),
+    ('n5b', 'narrator', '[whispers] And Tiger thought about a box. [softly] With somebody inside it. [sad] And a great big label on the front.'),
+    ('t4', 'tiger', "[small voice] What if there's somebody nice in there?"),
+    ('w4', 'whisker', "[warmly] Then she must be waiting for somebody to say hello."),
+    ('n6', 'narrator', "[whispers] So Tiger crept to the tailor's step. And he peeped underneath."),
+    ('n7a', 'narrator', '[gasps] Oh! [whispers] Three tiny kittens. All fast asleep.'),
+    ('n7b', 'narrator', '[softly] And tucked around the smallest one, to keep it warm... was a red ribbon.'),
+    ('r1', 'rani', '[softly] I found it in the gutter. My little one was so cold.'),
+    ('r2', 'rani', "[worried] Oh! I'm sorry. Is it yours?"),
+    ('n8', 'narrator', '[softly] Tiger looked at the ribbon. And he looked at the kitten. [whispers] And he looked at that poor torn ear.'),
+    ('t5', 'tiger', "[softly] No. I think it's hers now."),
+    ('t5b', 'tiger', "[shyly] I'm Tiger. What's your name?"),
+    ('r3', 'rani', '[warmly] Rani. [softly] Nobody has asked me that before.'),
+    ('n9b', 'narrator', '[softly] And do you know, she had walked all the way from the railway yard? Carrying her kittens. One at a time.'),
+    ('t6', 'tiger', "[excited] Listen, everybody! Her name is Rani! [laughing] And I was wrong! I was so, so wrong!"),
+    ('t7', 'tiger', "[softly] I called her a thief, before I even said hello. [curious] What's your name? [giggles] Ooh. That's a good one. [warmly] I'm so glad I asked."),
+    ('w5', 'whisker', '[chuckles] Old Kaalu still calls me Stinky, you know. [whispers] But only on Tuesdays.'),
 ])
 
 _LT = {}
@@ -629,13 +633,24 @@ def kits_out(x, y, s=0.26, look=(0, 0)):
     return out
 
 
+# 0 cold open: two eyes under the step
+UNDER = dict(set='shop', tod='sunset', tint=DUSK_TINT, inside=1.0, lamp=0.8)
+EP.shot('cold1', lines=['co1'], pre=0.8, post=0.5, music='tension', cam=move((620, 1560, 1.35), (640, 1660, 2.3)),
+        eyes=lambda tl, d: 0.8 * smooth((tl - L0('cold1', 'co1', 0.45)) / 0.4), **UNDER)
+EP.shot('cold2', lines=['co2'], pre=0.3, post=0.3, cam=close('tiger', (330, FRONT + 6), 1.9, 2.1, scale=TS), eyes=0.6, **UNDER,
+        actors=[Actor('tiger', 'sit', at=(330, FRONT + 6), scale=TS, look=ease_look((0.8, 0.0), EYES, 0.6, 1.1), eye=1.1, brows=0.4, tail=0.7)])
+EP.shot('cliffhanger', lines=['co3'], pre=0.3, post=1.0, cam=move((480, 1540, 1.35), (520, 1660, 1.9)), sfx=[(0.4, 'footsteps')], **UNDER,
+        actors=[Walker('tiger', [(0.0, 60, FRONT), (0.6, 300, FRONT - 40), (1.0, 300, FRONT - 40)], TS, tail_up=0.4, step=0.05,
+                       hd=lambda tl, d: 0.25 + 0.5 * smooth((tl / d - 0.55) / 0.12))])
+intro_slot(EP, set='shop', tod='morning')
+
 # 1 title: the tailor's shop on a Monday morning
 EP.shot('title', dur=4.4, set='shop', tod='morning', cam=move((600, 960, 1.0), (600, 1000, 1.0)), music='intro')
 
 # 2 a new cat arrives
 RW = Walker('rani', [(0.0, 1320, FRONT), (0.78, 700, FRONT), (1.0, 700, FRONT)], CAT, tail_up=0.25, hd=0.25, step=0.05)
-EP.shot('arrive', lines=['n1a'], pre=0.4, post=0.5, set='shop', tod='morning', card='Monday', music='calm',
-        cam=move((660, 1600, 1.3), (680, 1620, 1.4)), sfx=[(0.6, 'footsteps'), (2.2, 'footsteps')], actors=[RW])
+EP.shot('arrive', lines=['n1a'], pre=0.4, post=0.5, set='shop', tod='morning', music='calm',
+        cam=move((790, 1565, 1.72), (735, 1565, 1.76)), sfx=[(0.6, 'footsteps'), (2.2, 'footsteps')], actors=[RW])
 
 # 3 thin and scruffy, a torn ear, a patchy tail
 RSIT = (690, FRONT)
@@ -659,7 +674,7 @@ EP.shot('gossip', lines=['t1'], pre=0.5, post=0.5, tod='morning', music='playful
                 Actor('megh', 'sit', at=MG, scale=CAT, look=lambda tl, d: (-0.7, -0.1) if tl < 2.2 else (0.8, 0.0), brows=-0.3, eye=1.0)])
 
 # 6 Tuesday: the ribbon is gone
-EP.shot('missing', lines=['n2'], pre=0.5, post=0.4, tod='morning', tint=(1.0, 0.98, 0.96), card='Tuesday', music='tension', **NOPUD, rays=0.3, fade=True,
+EP.shot('missing', lines=['n2'], pre=0.5, post=0.4, tod='morning', tint=(1.0, 0.98, 0.96), music='tension', **NOPUD, rays=0.3, fade=True,
         cam=move((T_HOME[0], 1770, 2.3), (T_HOME[0], 1775, 2.6)), sfx=[(2.2, 'whoosh')],
         props_back=[WDRUM],
         actors=[tiger(look=lambda tl, d: (0.0, 0.9) if tl < 2.2 else ((-0.8, 0.2) if tl < 3.0 else (0.8, 0.2)), mood='alert', brows=-0.7,
@@ -700,14 +715,14 @@ EP.shot('wall', lines=['n3c'], pre=0.3, post=0.7, tod='sunset', **NOPUD, rays=0.
                 Actor('mithu', 'sit', at=(800, WT - 20), to=(960, 1915), move=(2.6, 3.0), then='walk', scale=CAT * 0.9, look=(-0.8, 0.0), tail_up=0.5)])
 
 # 11 Whisker watched it all
-EP.shot('watch', lines=['n4'], pre=0.4, post=0.6, tod='dusk', music='calm', **NOPUD, fade=True,
+EP.shot('watch', lines=['n4'], pre=0.4, post=0.6, tod='dusk', **NOPUD, fade=True,
         cam=move((W_FACE[0] + 120, W_FACE[1] + 60, 1.7), (W_FACE[0] + 20, W_FACE[1] + 10, 2.5)),
         props_back=[WDRUM],
         actors=[whisker(eye=0.5, eye_open_r=0.0, look=lambda tl, d: (0.8, 0.1 + 0.3 * math.sin(tl * 0.7)), head_lift=0.3)])
 
 # 12 "Tiger. What is her name?"  "Whose? The thief's?"
 TWO = dict(tod='dusk', **NOPUD, props_back=[WDRUM])
-EP.shot('name', lines=['w1', 't3'], pre=0.6, gap=0.5, post=0.3, card='Thursday', music='wise', cam=move((480, 1690, 1.75), (470, 1675, 1.9)), **TWO,
+EP.shot('name', lines=['w1', 't3'], pre=0.6, gap=0.5, post=0.3, music='wise', cam=move((480, 1690, 1.75), (470, 1675, 1.9)), **TWO,
         actors=[whisker(eye=0.55, look=(0.8, 0.6), head_lift=0.4),
                 tiger(look=(-0.8, -0.6), brows=lambda tl, d: 0.5 * smooth((tl - L0('name', 't3', 0.4)) / 0.3), tail=0.5,
                       tilt=lambda tl, d: 0.12 * smooth((tl - L0('name', 't3', 0.0)) / 0.3))])
@@ -721,28 +736,29 @@ EP.shot('asked', lines=['n5'], pre=0.3, post=0.5, cam=move((T_HOME[0], 1790, 2.5
         actors=[tiger(look=lambda tl, d: (-0.8, -0.6) if tl < 0.8 else ((0.6, 0.2) if tl < 2.0 else (0.0, 0.8)), brows=-0.6, tail=0.2,
                       head_dy=lambda tl, d: 10 * smooth((tl - 2.0) / 0.5), tilt=-0.08)])
 
-# 15 "When you named her thief, you stopped looking at her."
-EP.shot('named', lines=['w3a'], pre=0.3, post=0.3, cam=move((470, 1680, 1.85), (465, 1670, 1.95)), **TWO,
-        actors=[whisker(eye=0.6, look=(0.8, 0.6), head_lift=0.5), tiger(look=(-0.8, -0.6), brows=-0.4, tail=0.3)])
+# 15 what they called Whisker
+EP.shot('stinky', lines=['w3a', 't3b'], pre=0.3, gap=0.3, post=0.3, music='playful', cam=move((470, 1680, 1.8), (465, 1670, 1.95)), **TWO,
+        actors=[whisker(eye=0.6, look=(0.8, 0.6), head_lift=0.5, smile=0.6),
+                tiger(look=(-0.8, -0.6), brows=lambda tl, d: -0.5 if tl > L0('stinky', 't3b') - 0.3 else 0.0, smile=lambda tl, d: 1.4 * smooth((tl - L0('stinky', 't3b') + 0.3) / 0.3), tail=0.6)])
+EP.shot('fishbin', lines=['w3b'], pre=0.2, post=0.6, cam=move((W_FACE[0] + 40, W_FACE[1] + 30, 2.2), (W_FACE[0], W_FACE[1], 2.6)), **TWO,
+        actors=[whisker(eye=lambda tl, d: 0.6 - 0.15 * smooth((tl - 3) / 1), look=ease_look((0.8, 0.5), (0.1, 0.7), 2.6, 3.6), brows=ease(0, -0.8, 2.6, 3.6), head_lift=0.5)])
 
-# 16 "A name is a box."
-EP.shot('box', lines=['w3b', 'w3c', 'w3d'], pre=0.4, gap=0.35, post=1.0, set='box', tod='dusk', tint=(1, 1, 1), music='tension', fade=True,
+# 16 the box and its label
+EP.shot('box', lines=['n5b'], pre=0.4, post=1.2, set='box', tod='dusk', tint=(1, 1, 1), music='sad', fade=True,
         cam=move((540, 1130, 1.0), (540, 1150, 1.12)),
-        sfx=[(1.6, 'whoosh'), (5.6, 'thud')],
-        drop=lambda tl, d: smooth((tl - L0('box', 'w3b', 0.75)) / (L0('box', 'w3c', 0.45) - L0('box', 'w3b', 0.75))) ** 1.5,
-        lid=lambda tl, d: smooth((tl - L0('box', 'w3c', 0.5)) / 0.7),
-        label=lambda tl, d: (tl - L0('box', 'w3c', 1.0) - 0.15) / 0.22)
+        drop=lambda tl, d: smooth((tl - L0('box', 'n5b', 0.12)) / (L0('box', 'n5b', 0.55) - L0('box', 'n5b', 0.12))) ** 1.5,
+        lid=lambda tl, d: smooth((tl - L0('box', 'n5b', 0.57)) / 0.7),
+        label=lambda tl, d: (tl - L0('box', 'n5b', 0.8)) / 0.25)
 
-# 17 "But she is a..."  "Is she? Go and look."
-EP.shot('but', lines=['t4', 'w4'], pre=0.3, gap=0.2, post=0.6, music='wise', fade=True, cam=move((480, 1690, 1.75), (465, 1670, 2.0)), **TWO,
-        actors=[whisker(eye=0.6, look=(0.8, 0.6), head_lift=0.5, smile=0.3),
-                tiger(look=(-0.8, -0.6), brows=lambda tl, d: 0.4 if tl < L0('but', 't4', 1.0) + 0.2 else -0.5,
-                      paw_raise=lambda tl, d: 0.7 * (1 - smooth((tl - L0('but', 't4', 1.0)) / 0.4)), tail=0.6)])
+# 17 somebody nice in there
+EP.shot('but', lines=['t4', 'w4'], pre=0.4, gap=0.5, post=0.6, fade=True, cam=move((480, 1690, 1.75), (465, 1670, 2.0)), **TWO,
+        actors=[whisker(eye=0.6, look=(0.8, 0.6), head_lift=0.5, smile=0.6),
+                tiger(look=ease_look((0.1, 0.8), (-0.8, -0.6), 1.6, 2.4), eye=1.05, brows=-0.8, smile=-0.4, tail=0.2)])
 
 # 18 grumbling, Tiger goes to the tailor's step and peers underneath
 TP = Walker('tiger', [(0.0, -160, FRONT), (0.5, 300, FRONT - 40), (1.0, 300, FRONT - 40)], TS, tail_up=0.5, step=0.07,
             hd=lambda tl, d: 0.25 + 0.55 * smooth((tl / d - 0.55) / 0.15))
-EP.shot('peer', lines=['n6'], pre=0.3, post=0.9, set='shop', tod='sunset', tint=SUN_TINT, inside=1.0, lamp=0.4, music='reveal', fade=True,
+EP.shot('peer', lines=['n6'], pre=0.3, post=0.9, set='shop', tod='sunset', tint=SUN_TINT, inside=1.0, lamp=0.4, music='discovery', fade=True,
         kits=lambda tl, d: 0.5 * smooth((tl / d - 0.75) / 0.2),
         cam=move((480, 1500, 1.25), (520, 1660, 1.9)), sfx=[(0.4, 'footsteps'), (1.8, 'footsteps')], actors=[TP])
 
@@ -756,13 +772,13 @@ EP.shot('ribbon', lines=['n7b'], pre=0.3, post=0.8, set='nook', tod='sunset', ti
         cam=move((700, 1300, 1.7), (830, 1370, 2.7)))
 
 # 21 "It was in the gutter. The little one was cold. I'm sorry. Is it yours?"
-EP.shot('sorry', lines=['r1', 'r2'], pre=0.5, gap=0.5, post=0.6, set='nook', tod='sunset', tint=(1.02, 0.97, 0.92), tig=0.0, music='sad',
+EP.shot('sorry', lines=['r1', 'r2'], pre=0.5, gap=0.5, post=0.6, set='nook', tod='sunset', tint=(1.02, 0.97, 0.92), tig=0.0,
         eye=ease(0.0, 0.85, 0.0, 0.5), look=lambda tl, d: (-0.8, 0.0) if tl < L0('sorry', 'r1', 0.5) or tl > L0('sorry', 'r2', 0.0) else (0.8, 0.6),
         glow=0.5, cam=move((520, 1230, 1.5), (500, 1220, 1.7)))
 
 # 22 the ribbon, and the kitten, and the torn ear
 def _three(tl, d):
-    a, b = L0('looked', 'n8', 0.48), L0('looked', 'n8', 0.72)
+    a, b = L0('looked', 'n8', 0.36), L0('looked', 'n8', 0.66)
     if tl < a:
         return (850, 1400, 2.6)
     if tl < b:
@@ -773,34 +789,26 @@ def _three(tl, d):
 EP.shot('looked', lines=['n8'], pre=0.3, post=0.8, set='nook', tod='sunset', tint=(1.02, 0.97, 0.92), tig=0.0, eye=0.8, look=(-0.8, 0.1),
         glow=0.6, cam=FnCam(_three))
 
-# 23 "No. I think it's hers now."
-EP.shot('hers', lines=['t5'], pre=0.6, post=0.9, set='nook', tod='sunset', tint=(1.02, 0.97, 0.92), tig=1.0, music='wise',
-        eye=0.85, look=(-0.8, 0.0), smile=lambda tl, d: smooth((tl - L0('hers', 't5', 1.0)) / 0.6), glow=0.5,
+# 23 "What's your name?"
+EP.shot('hers', lines=['t5', 't5b', 'r3'], pre=0.6, gap=0.6, post=0.9, set='nook', tod='sunset', tint=(1.02, 0.97, 0.92), tig=1.0, music='home',
+        eye=0.85, look=(-0.8, 0.0), smile=lambda tl, d: smooth((tl - L0('hers', 't5b', 0.8)) / 0.6), glow=0.5,
         tig_smile=lambda tl, d: smooth((tl - L0('hers', 't5', 0.25)) / 0.6),
         tig_look=lambda tl, d: (0.8, 0.6) if tl < L0('hers', 't5', 0.0) else (0.8, 0.2),
-        cam=move((330, 1200, 1.45), (300, 1200, 1.6)))
-
-# 24 her name was Rani
-RN = (650, FRONT)
-EP.shot('rani', lines=['n9a'], pre=0.4, post=0.5, set='shop', tod='sunset', tint=SUN_TINT, lamp=0.5, music='reveal', fade=True,
-        cam=move((640, 1640, 1.6), (650, 1650, 1.85)),
-        props_front=kits_out(760, FRONT + 26, 0.27, look=(-0.5, -0.5)),
-        actors=[Actor('tiger', 'sit', at=(400, FRONT + 6), scale=TS, look=(0.8, -0.1), smile=0.7, tail=0.6),
-                rani_sit(RN, look=(-0.6, 0.0), smile=0.6, fur_spiky=0.4, tail=0.5)])
+        cam=move((400, 1200, 1.25), (400, 1200, 1.4)))
 
 # 25 all the way from the railway yard
 EP.shot('walk', lines=['n9b'], pre=0.3, post=0.6, set='rail', tod='night', tint=(0.86, 0.9, 1.06),
         cam=move((560, 1300, 1.12), (600, 1330, 1.3)), sfx=[(0.3, 'footsteps'), (2.6, 'footsteps'), (5.0, 'footsteps')])
 
 # 26 Tiger told everyone that, too
-EP.shot('everyone', lines=['n10'], pre=0.3, post=0.6, tod='sunset', music='finale', **NOPUD, rays=0.35, fade=True,
+EP.shot('everyone', lines=['t6'], pre=0.4, post=0.6, tod='sunset', music='playful', **NOPUD, rays=0.35, fade=True,
         cam=move((640, 1660, 1.45), (640, 1670, 1.55)),
         props_back=[WDRUM],
         actors=[whisker(eye=0.45, eye_open_r=0.0, look=(0.8, 0.6), smile=0.9),
                 Actor('kaalu', 'sit', at=(930, 1880), scale=CAT, look=(-0.8, 0.0), smile=0.5),
                 Actor('megh', 'sit', at=MG, scale=CAT, look=(-0.7, 0.0), smile=0.6, eye=1.0),
                 Actor('mithu', 'sit', at=(660, 1915), scale=CAT * 0.9, look=(-0.5, -0.4), smile=0.7),
-                tiger((480, 1890), look=(0.8, 0.0), mouth=babble, paw_raise=wave, smile=0.9, brows=-0.3, tail=0.8,
+                tiger((480, 1890), look=(0.8, 0.0), paw_raise=wave, smile=0.9, brows=-0.3, tail=0.8,
                       tilt=lambda tl, d: 0.08 * math.sin(tl * 3.1))])
 
 # 27 the lesson card: everyone at the tailor's step
@@ -815,5 +823,13 @@ def family():
                         rani_sit((600, FRONT - 6), look=(0.3, 0.5), smile=0.8, fur_spiky=0.3, tail=0.5, eye=0.7)])
 
 
-EP.shot('end', lines=['w5'], pre=0.8, post=3.5, cam=move((590, 1590, 1.12), (590, 1600, 1.18)), **FAMILY, **family())
+EP.shot('ask_name', lines=['t7'], pre=0.5, post=4.2, music='home', fade=True, cam=move((450, 1700, 1.75), (500, 1650, 1.4)), **FAMILY,
+        props_front=kits_out(700, FRONT + 30, 0.27, look=(0, -0.3)),
+        actors=[Actor('tiger', 'sit', at=(400, FRONT + 6), scale=TS, look=ease_look((0.3, 0.6), EYES, 1.0, 1.8), brows=-0.3, smile=0.9, tail=0.7),
+                rani_sit((600, FRONT - 6), look=(-0.4, 0.2), smile=0.8, fur_spiky=0.3, tail=0.5, eye=0.8)])
+story_end(EP, 't7')
+EP.shot('end', lines=['w5'], pre=1.0, post=3.5, music='wise', cam=move((590, 1480, 1.22), (590, 1490, 1.28)), **FAMILY, **family())
 
+# the 2:59 download copy
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('wall', 'everyone', 'arrive'), hold={'ask_name': 2.2, 'end': 1.8})

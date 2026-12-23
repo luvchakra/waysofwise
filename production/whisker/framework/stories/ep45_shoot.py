@@ -1,4 +1,5 @@
-"""Episode 45: A Tree That Fills the Arms Grows from a Tiny Shoot (habits).
+"""Episode 45: Help! My Paws Did It Again! (was: A Tree That Fills the Arms Grows from a Tiny Shoot) (habits). Remade
+2026-12-22 like season 2: a scratched basket, a tomato, and two paws that learn a new way. Voices: ElevenLabs.
 Episode-specific pieces live in this file:
 - set 'walltop': the top of the back wall seen from the alley side, with Whisker's polished path (shine= 0..1) running
   to the sunny corner (late= adds a sunset wash). Cats stand on it at y = YW.
@@ -17,6 +18,7 @@ import whisker.engine as E
 import whisker.score as SC
 from whisker import voices as VO
 from whisker.engine import *
+from whisker.remake import *
 
 
 def _lib(name):
@@ -33,59 +35,49 @@ VO.VOICES['amma'] = dict(voice='hf_alpha', speed=1.0, pitch=0.9, formant='preser
                          eq='highpass=f=90,equalizer=f=320:t=q:w=1:g=2,equalizer=f=2800:t=q:w=1.2:g=2', gain_db=1)
 E.CAST['amma'] = dict(pal=None, voice='amma', size=1, sub='#ffe9c9')
 
-import soundfile as _sf
-_synth0 = VO.synth
 
 
-def _synth_trim(text, vkey, out_path=None):
-    path, dur = _synth0(text, vkey, out_path)
-    x, sr = _sf.read(path)
-    x = np.abs(x if x.ndim == 1 else x.mean(1))
-    idx = np.where(x > 0.02 * x.max())[0]
-    return path, min(dur, idx[-1] / sr + 0.3)
-
-
-VO.synth = _synth_trim                       # narrator clips end in up to a second of silence
-E.EXTRA_PRE, E.EXTRA_GAP, E.EXTRA_POST = 0.2, 0.3, 0.3
 
 EP = Episode(
-    id='ep45', title='A Tree That Fills the Arms Grows from a Tiny Shoot',
-    nugget="You don't make a habit in a day.",
-    nugget_sub='You make it one ordinary step at a time, and then it starts carrying you.',
-    source='Tao Te Ching, chapter 64', tod='morning', rain=False, seed=45,
-    quotes=[("A tree that fills a man's embrace grows from a tiny shoot.", 'Tao Te Ching, chapter 64'),
-            ('How you do anything is how you do everything.', 'Zen saying')])
+    id='ep45', title='Help! My Paws Did It Again!',
+    nugget='Tip, tap, tip. Where are your paws taking you?',
+    source='Tao Te Ching, chapter 64', tod='morning', rain=False, seed=45, rules=True, tts='eleven')
 
 EP.lines([
-    ('n1', 'narrator', "There was a smooth path worn into the top of the back wall."),
-    ('n2', 'narrator', "The bricks there were polished, almost shiny, in a line exactly one cat wide."),
-    ('t1', 'tiger', "Who made that?"),
-    ('w1a', 'whisker', "I did."),
-    ('w1b', 'whisker', "Walking to the sunny corner. Every morning, for eleven years."),
-    ('t2', 'tiger', "You didn't make it. You just walked."),
-    ('w2', 'whisker', "That is how all paths are made."),
-    ('n3', 'narrator', "Tiger thought nothing more about it until the next morning, when Amma shouted."),
-    ('a1', 'amma', "Again! Every day! Every single day, this one!"),
-    ('n4', 'narrator', "She held up her fish basket. One side was shredded to strings."),
-    ('n5', 'narrator', "It was true. Every morning, Tiger trotted past her cart and gave the basket a good scratch."),
-    ('n6', 'narrator', "Tiger didn't even decide to anymore. The paws just did it, the way paws do."),
-    ('t3', 'tiger', "I don't mean to. It just happens."),
-    ('w3a', 'whisker', "Yes. That is what a habit is."),
-    ('w3b', 'whisker', "A path you walked so many times, your paws go there without you."),
-    ('t4', 'tiger', "Can I unwalk it?"),
-    ('w4', 'whisker', "No. But you can walk a new one."),
-    ('n7', 'narrator', "Whisker nodded at the old scratching post by the tailor's step, a wooden beam nobody used."),
-    ('w5a', 'whisker', "Every morning, at the cart, turn left instead. Scratch there."),
-    ('w5b', 'whisker', "It will feel wrong. Do it anyway."),
-    ('n8', 'narrator', "The first day, Tiger forgot completely and shredded the basket again. Amma threw a tomato."),
-    ('n9', 'narrator', "The second day, Tiger remembered halfway through."),
-    ('n10a', 'narrator', "The third day, Tiger stopped at the cart, paws twitching, and turned left."),
-    ('n10b', 'narrator', "It felt like walking backwards. The beam was rough and boring."),
-    ('n11', 'narrator', "Tiger went back to it on the fourth day. And the fifth. And the twentieth."),
-    ('n12a', 'narrator', "One morning, a month later, Tiger was halfway through a good long scratch on the beam before noticing where Tiger was."),
-    ('n12b', 'narrator', "The paws had gone there all by themselves."),
-    ('n13', 'narrator', "Tiger looked down. On the old wood, there was a pale, worn patch, just the width of two small paws."),
-    ('n14', 'narrator', "Amma passed by with a brand new basket, and gave Tiger a fish head."),
+    ('co1', 'narrator', "[playfully] Scritch. Scratch. Scritch. [whispers] Every single morning, somebody scratched up Amma's fish basket."),
+    ('co2', 'tiger', "[whispers] It wasn't me. [small voice] It was my paws."),
+    ('a0', 'amma', "[angry] Who is scratching my basket? [determined] Today, I am going to catch you!"),
+    ('n1', 'narrator', '[warmly] Up on the back wall, there was a tiny little path.'),
+    ('n2', 'narrator', '[whispers] It was smooth. It was shiny. And it was just as wide as one cat.'),
+    ('t1', 'tiger', '[curious] Who made that?'),
+    ('w1a', 'whisker', '[proudly] I did.'),
+    ('w1b', 'whisker', '[softly] I go to the sunny corner, every morning. Tip, tap, tip, tap. [warmly] For eleven years.'),
+    ('t2', 'tiger', "[laughing] You didn't make it! You only walked!"),
+    ('w2', 'whisker', '[chuckles] I know. It was a big surprise to me, too.'),
+    ('n3', 'narrator', '[playfully] And the next morning... [surprised] oh dear. Somebody was shouting.'),
+    ('a1', 'amma', '[angry] Again! Every day! Every single day, this one!'),
+    ('n4', 'narrator', '[gasps] Amma held up her fish basket. [amused] One side was all spaghetti.'),
+    ('n5', 'narrator', '[playfully] Because every morning, Tiger trotted past. And every morning... scritch, scratch, scritch.'),
+    ('n6', 'narrator', "[whispers] He didn't even decide to do it. [amused] His paws just went."),
+    ('t3', 'tiger', "[crying] I don't mean to, Whisker! It's my paws! [small voice] They did it again."),
+    ('w3a', 'whisker', '[gently] Show me those paws. [warmly] Hmm. Very nice paws.'),
+    ('w3b', 'whisker', '[softly] They have been that way so many times, little one. They could do it with their eyes shut. [amused] Just like mine.'),
+    ('t4', 'tiger', '[small voice] Can I un-walk it?'),
+    ('w4', 'whisker', '[softly] I never found out how. [warmly] But I do know how to make a new one.'),
+    ('n7', 'narrator', "[whispers] And there, by the tailor's step, was an old wooden post. Nobody ever scratched it."),
+    ('tp', 'tiger', '[thinking] So... not the basket. [excited] Left! To the post! And scratch there!'),
+    ('w5b', 'whisker', "[chuckles] Your paws won't like it. [warmly] Not at first."),
+    ('n8', 'narrator', '[playfully] On the first day, Tiger forgot. Scritch, scratch... [shouting] Splat! [laughing] A tomato!'),
+    ('n9', 'narrator', '[playfully] On the second day, he remembered. [amused] In the middle.'),
+    ('n10a', 'narrator', '[whispers] On the third day, he stopped. His paws went twitch, twitch, twitch. [excited] And he turned left!'),
+    ('n10b', 'narrator', '[amused] The post was hard. The post was boring. [softly] It felt all wrong.'),
+    ('n11', 'narrator', '[warmly] But he came back on the fourth day. And the fifth. [excited] And the twentieth!'),
+    ('n12a', 'narrator', '[softly] And then, one morning, Tiger was having a lovely long scratch. [surprised] And he stopped. He was at the post!'),
+    ('t5', 'tiger', '[astonished] Whisker! My paws did it again! [laughing] They did the good one!'),
+    ('n13', 'narrator', '[whispers] And on the old wood, there was a little shiny patch. [softly] Just as wide as two small paws.'),
+    ('n14', 'narrator', '[happily] And along came Amma, with a brand new basket. [warmly] And a fish head, for somebody with very good paws.'),
+    ('t6', 'tiger', "[curious] What do your paws do, all by themselves? [playfully] Mine go tip, tap, tip. [giggles] Oh! They're taking me to breakfast!"),
+    ('w6', 'whisker', "[amused] Mine go to sleep, all by themselves. [sleepily] They're doing it... now."),
 ])
 
 # ================================================================ sounds
@@ -727,21 +719,6 @@ def sunpool(ctx, x, y, s=1.0, t=0.0, a=1.0):
 PROPS.update(cat=cat, tokri=tokri, beam=beam, tstep=tstep, shreds=shreds, scratchfx=scratchfx, tomato=tomato, splat=splat,
              bang=bang, daytxt=daytxt, route=route, sunpool=sunpool)
 
-_ov0 = E.overlays
-
-
-def _overlays(ctx, ep, s, tl):
-    if s.name != 'title':
-        return _ov0(ctx, ep, s, tl)
-    ctx.identity_matrix()
-    a = smooth((tl - 0.2) / 0.6) * (1 - smooth((tl - (s.dur - E.TITLE_OUT)) / 0.6))
-    E.text_block(ctx, 'A Tree That Fills the Arms', 'Yatra One', 66, 450, '#fff1d6', a, outline=10)
-    E.text_block(ctx, 'Grows from a Tiny Shoot', 'Yatra One', 108, 590, '#ffe0a6', a, outline=14, lh=1.08, maxw=820)
-    E.text_block(ctx, ep.subtitle, 'Kalam', 50, 590 + 108 * 1.08 * 2 + 20, '#fff6e6', a * smooth((tl - 0.5) / 0.7), outline=8)
-
-
-E.overlays = _overlays
-
 # ================================================================ staging
 BASE = dict(puddle_on=False, wet=0.45)
 SEPIA = (1.08, 0.98, 0.84)
@@ -833,16 +810,27 @@ def day(txt, t0=0.3, t1=None):
 
 
 # ================================================================ shots
+# 0 cold open
+EP.shot('cold1', lines=['co1'], pre=0.5, post=0.3, music='playful', **BASE, cam=move((470, 1620, 1.8), (445, 1665, 2.4)),
+        props_back=[TSTEP, BEAM(), cartp(), basket(shred=0.8, shake=0.6), scratching(TB[0], TB[1], TS, eye_open=0.0, head_down=0.25, rot=-0.55),
+                    ('shreds', BK[0] - 80, BK[1] - 110, 1.0, dict(a=1.0))])
+EP.shot('cold2', lines=['co2'], pre=0.3, post=0.3, **BASE, cam=move((400, 1660, 2.4), (400, 1655, 2.7)),
+        props_back=[cartp(), basket(shred=0.9), C('tiger', 'sit', TB[0] + 10, TB[1], TS * 0.9, look=(0, 0), brows=-0.7, eye_open=1.1, paw_raise=ease(0, 0.8, 1.2, 1.8))])
+EP.shot('cliffhanger', lines=['a0'], pre=0.3, post=1.2, music='tension', **BASE, cam=move((690, 1430, 1.45), (770, 1400, 1.8)),
+        props_back=[cartp(), basket(shred=0.9),
+                    ammap(worry=1.0, hand=lambda tl, d: (150 + 6 * math.sin(tl * 8), lerp(-300, -500, smooth(tl / 0.6)) + 10 * math.sin(tl * 8)))])
+intro_slot(EP, set='walltop')
+
 # 1 title: morning on the back wall; Tiger wanders along and finds the path
 TX0 = lin(640, 1120, 0.4, 5.6)
-EP.shot('title', set='walltop', cam=move((1230, 1130, 0.95), (1300, 1190, 1.08)), music='intro',
+EP.shot('title', dur=4.4, set='walltop', cam=move((1230, 1130, 0.95), (1300, 1190, 1.08)), music='intro',
         sfx=[(0.8, 'chirp'), (3.4, 'chirp')],
         props_back=[Wc(eye_open=0.0, head_lift=0.0),
                     C('tiger', 'walk', TX0, YW + 6, WS, phase=lambda tl, d: TX0(tl, d) * 0.055, tail_up=1.0, eye_open=1.0,
                       head_down=sm(0.0, 0.7, 4.6, 5.8))])
 
 # 2 the path
-EP.shot('path1', set='walltop', lines=['n1'], pre=0.2, post=0.3, music='calm', sfx=[(1.0, 'chime')],
+EP.shot('path1', set='walltop', lines=['n1'], pre=0.2, post=0.3, music='calm',
         cam=move((760, 1430, 2.5), (1060, 1400, 2.1)),
         props_back=[C('tiger', 'walk', 1120, YW + 6, WS, phase=0.0, tail_up=0.9, eye_open=1.0, head_down=0.8)])
 
@@ -855,7 +843,7 @@ EP.shot('who', set='walltop', lines=['t1'], pre=0.3, post=0.3, cam=move(CAM_TWO,
         props_back=[Wc(eye_open=sm(0.0, 0.55, 0.8, 1.8), head_lift=sm(0.0, 0.35, 0.8, 1.8)),
                     Tw(look=(0.8, 0.1), tilt=0.07, tail=0.6)])
 
-EP.shot('idid', set='walltop', lines=['w1a'], pre=0.3, post=0.2, music='wise', cam=move(CAM_W, (1595, 1368, 2.75)),
+EP.shot('idid', set='walltop', lines=['w1a'], pre=0.3, post=0.2, cam=move(CAM_W, (1595, 1368, 2.75)),
         props_back=[Wc(eye_open=0.6, smile=0.5), Tw()])
 
 # 3 eleven years of mornings: ghost Whiskers walking the same line while the path wears in
@@ -873,12 +861,12 @@ EP.shot('years', set='walltop', lines=['w1b'], pre=0.3, post=0.3, tint=SEPIA, fa
 EP.shot('just', set='walltop', lines=['t2'], pre=0.3, post=0.3, fade=True, cam=move(CAM_T, (1340, 1343, 3.05)),
         props_back=[Wc(), Tw(look=(0.8, -0.1), brows=-0.5, tilt=-0.06, tail=0.7)])
 
-EP.shot('allpaths', set='walltop', lines=['w2'], pre=0.4, post=0.5, sfx=[(lambda: lt('w2', 0.9), 'chime')],
+EP.shot('allpaths', set='walltop', lines=['w2'], pre=0.4, post=0.5, 
         cam=move((1595, 1368, 2.75), (1540, 1340, 2.0)),
         props_back=[Wc(eye_open=0.6, smile=0.7, head_lift=0.45), Tw(look=(0.6, 0.5))])
 
 # 4 the next morning: Amma shouts
-EP.shot('nextday', lines=['n3'], pre=0.3, post=0.2, music='playful', fade=True, **BASE,
+EP.shot('nextday', lines=['n3'], pre=0.3, post=0.2, fade=True, **BASE,
         cam=FnCam(lambda tl, d: (lerp(520, 600, smooth(tl / d)), 1500, 1.3), shake=0.0),
         sfx=[(0.3, 'footsteps'), (1.8, 'chirp'), (lambda: lt('n3', 0.86), 'thud')],
         props_back=[TSTEP, BEAM(), cartp(),
@@ -925,7 +913,7 @@ def _flash(ctx, x=0, y=0, s=1.0, t=0.0, a=0.0):
 
 
 PROPS['flash'] = _flash
-EP.shot('true', lines=['n5'], pre=0.2, post=0.3, tint=SEPIA, music='playful', fade=True, **BASE,
+EP.shot('true', lines=['n5'], pre=0.2, post=0.3, tint=SEPIA, fade=True, **BASE,
         cam=move((500, 1560, 1.65), (510, 1580, 1.8)),
         sfx=[(lambda k=k: EP_dur('true') / 3 * (k + 0.5), 'scr') for k in range(3)],
         props_back=[TSTEP, BEAM(), cartp(), ammap(x=AX + 40, face=1),
@@ -933,7 +921,7 @@ EP.shot('true', lines=['n5'], pre=0.2, post=0.3, tint=SEPIA, music='playful', fa
                     C('tiger', 'walk', _lx, TB[1], TS, phase=lambda tl, d: _lx(tl, d) * 0.055 if _lon(tl, d) < 0.05 else math.sin(tl * 13) * 1.25,
                       rot=lambda tl, d: -0.66 * _lon(tl, d), head_down=lambda tl, d: 0.55 * _lon(tl, d), tail_up=1.0, eye_open=0.9),
                     ('shreds', BK[0] - 80, BK[1] - 110, 1.0, dict(a=_lon)),
-                    day('Every. Single. Morning.', 0.6)],
+                    ],
         props_front=[('flash', 0, 0, 1, dict(a=lambda tl, d: max(0, 1 - min(_loop(tl, d)[0], _loop(tl, d)[1] - _loop(tl, d)[0]) / 0.12) if tl > 0.3 and tl < d - 0.3 else 0))])
 
 
@@ -952,11 +940,11 @@ EP.shot('mean', set='walltop', lines=['t3'], pre=0.4, post=0.4, music='sad', fad
         cam=move((1380, 1330, 2.2), (1345, 1345, 2.7)),
         props_back=[Wc(), Tw(look=(0.3, 0.7), brows=-0.8, head_dy=12, eye_open=0.75, tilt=-0.05, tail=0.1)])
 
-EP.shot('habit', set='walltop', lines=['w3a'], pre=0.3, post=0.2, music='wise', cam=move(CAM_W, (1595, 1368, 2.75)),
+EP.shot('habit', set='walltop', lines=['w3a'], pre=0.3, post=0.3, cam=move(CAM_W, (1595, 1368, 2.75)),
         props_back=[Wc(eye_open=0.6), Tw(look=(0.5, 0.6), brows=-0.6, head_dy=10)])
 
-EP.shot('without', set='walltop', lines=['w3b'], pre=0.3, post=0.5, sfx=[(1.2, 'chime')],
-        cam=move((1500, 1400, 2.3), (900, 1420, 2.3), 0.4, 7.5),
+EP.shot('without', set='walltop', lines=['w3b'], pre=0.3, post=0.5,
+        cam=move((1595, 1368, 2.75), (1540, 1340, 2.0)),
         props_back=[Wc(eye_open=0.6), Tw(look=(0.2, 0.7), brows=-0.4, head_dy=8)])
 
 EP.shot('unwalk', set='walltop', lines=['t4'], pre=0.3, post=0.3, cam=move(CAM_T, (1340, 1343, 3.05)),
@@ -968,24 +956,24 @@ EP.shot('newone', set='walltop', lines=['w4'], pre=0.3, post=0.5, cam=move((1590
                     Tw(look=(0.8, -0.1), tilt=0.07, brows=-0.2)])
 
 # 7 the old beam by the tailor's step
-EP.shot('beam', lines=['n7'], pre=0.3, post=0.3, music='reveal', fade=True, **BASE, sfx=[(2.6, 'chime')],
+EP.shot('beam', lines=['n7'], pre=0.3, post=0.3, music='discovery', fade=True, **BASE, 
         cam=move((420, 1480, 1.55), BEAMC, 0.5, 5.5),
         props_back=[('sunpool', 300, 1600, 1.0, dict(a=sm(0, 1, 2.5, 5))), TSTEP, BEAM(), cartp(), basket(shred=1.0)])
 
 OLD = [(70, 1840), (230, 1850), (TB[0] + 60, TB[1] + 20)]
 NEW = [(TB[0] + 60, TB[1] + 10), (440, 1720), (410, 1640), (TM[0] + 40, TM[1] + 16)]
-EP.shot('plan', lines=['w5a'], pre=0.3, post=0.4, music='wise', **BASE,
+EP.shot('plan', lines=['tp'], pre=0.3, post=0.6, **BASE,
         cam=move((500, 1560, 1.5), (470, 1570, 1.6)),
-        props_back=[TSTEP, BEAM(glow=lambda tl, d: smooth((tl - lt('w5a', 0.72)) / 0.6)), cartp(), basket(shred=1.0),
+        props_back=[TSTEP, BEAM(glow=lambda tl, d: smooth((tl - lt('tp', 0.7)) / 0.6)), cartp(), basket(shred=1.0),
                     ('route', 0, 0, 1, dict(pts=OLD, k=lambda tl, d: smooth((tl - 0.3) / 1.4), col=(0.95, 0.5, 0.4),
-                                            cross=lambda tl, d: smooth((tl - lt('w5a', 0.5)) / 0.3))),
-                    ('route', 0, 0, 1, dict(pts=NEW, k=lambda tl, d: smooth((tl - lt('w5a', 0.45)) / 1.3)))])
+                                            cross=lambda tl, d: smooth((tl - lt('tp', 0.3)) / 0.3))),
+                    ('route', 0, 0, 1, dict(pts=NEW, k=lambda tl, d: smooth((tl - lt('tp', 0.42)) / 1.3)))])
 
 EP.shot('anyway', set='walltop', lines=['w5b'], pre=0.3, post=0.6, cam=move((1560, 1350, 2.3), (1500, 1320, 1.8)),
         props_back=[Wc(eye_open=0.65, smile=0.6, head_lift=0.45), Tw(look=(0.8, 0.0), brows=-0.3, tail=0.5)])
 
 # 8 the first day: forgets completely
-_T8 = lambda: lt('n8', 0.80)          # the tomato leaves Amma's hand
+_T8 = lambda: lt('n8', 0.6) - 0.45          # the tomato leaves Amma's hand
 
 
 def _tom(tl, d):
@@ -1018,7 +1006,7 @@ EP.shot('day1', lines=['n8'], pre=0.5, post=0.6, music='playful', fade=True, **B
                     day('Day 1')])
 
 # 9 the second day: remembers halfway through
-_T9 = lambda: lt('n9', 0.55)
+_T9 = lambda: lt('n9', 0.62)
 EP.shot('day2', lines=['n9'], pre=0.5, post=0.7, fade=True, **BASE, sfx=[(0.2, 'scr:5'), (lambda: _T9(), 'pop')],
         cam=move((470, 1640, 1.9), (455, 1650, 2.15)),
         props_back=[cartp(), basket(shred=1.0, shake=lambda tl, d: 1.0 if tl < _T9() else 0),
@@ -1033,7 +1021,7 @@ EP.shot('day2', lines=['n9'], pre=0.5, post=0.7, fade=True, **BASE, sfx=[(0.2, '
                     day('Day 2')])
 
 # 10 the third day: stops, twitches, turns left
-_T10 = lambda: lt('n10a', 0.72)        # the turn
+_T10 = lambda: lt('n10a', 0.74)        # the turn
 _twx = lambda tl, d: TB[0] - 60 + (3.5 * math.sin(tl * 31) if 2.0 < tl < _T10() else 0)
 
 
@@ -1042,7 +1030,7 @@ def _walk3(tl, d):
     return lerp(TB[0] - 60, TM[0], k), lerp(TB[1], TM[1], k), lerp(TS, TS2, k)
 
 
-EP.shot('day3', lines=['n10a'], pre=0.8, post=0.9, music='tension', fade=True, **BASE,
+EP.shot('day3', lines=['n10a'], pre=0.8, post=0.9, fade=True, **BASE,
         sfx=[(0.2, 'footsteps'), (lambda: _T10() + 0.5, 'footsteps')],
         cam=move((480, 1570, 1.6), (430, 1540, 1.75)),
         props_back=[TSTEP, BEAM(), cartp(), basket(shred=1.0),
@@ -1055,7 +1043,7 @@ EP.shot('day3', lines=['n10a'], pre=0.8, post=0.9, music='tension', fade=True, *
                       show=lambda tl, d: 1 if tl >= _T10() + 0.35 else 0),
                     day('Day 3')])
 
-EP.shot('boring', lines=['n10b'], pre=0.3, post=0.5, music='calm', **BASE, sfx=[(1.2, 'scr:2'), (4.2, 'scr:2')],
+EP.shot('boring', lines=['n10b'], pre=0.3, post=0.5, **BASE, sfx=[(1.2, 'scr:2'), (4.2, 'scr:2')],
         cam=move((300, 1470, 2.2), (290, 1465, 2.4)),
         props_back=[TSTEP, BEAM(web=0.6, marks=sm(0, 0.5, 1.0, 5.0)),
                     scratching(TM[0], TM[1], TS2, flip=1, speed=4.5, eye_open=0.5, tail_up=0.25, head_down=0.5)])
@@ -1083,7 +1071,7 @@ def _daylabel(ctx, x=0, y=0, s=1.0, t=0.0, tl=0.0):
 
 PROPS['daylabel'] = _daylabel
 _k11 = lambda tl, d: smooth((tl - lt('n11', 0.3)) / max(lt('n11', 1.0) - lt('n11', 0.3), 0.5))
-EP.shot('days', lines=['n11'], pre=0.3, post=0.8, tint=WARM, music='playful', **BASE,
+EP.shot('days', lines=['n11'], pre=0.3, post=0.8, tint=WARM, **BASE,
         sfx=[(0.5, 'scr:4'), (2.6, 'scr:4'), (4.6, 'scr:6'), (lambda: lt('n11', 0.98), 'pop')],
         cam=move((305, 1470, 2.0), (300, 1460, 2.2)),
         props_back=[('sunpool', lambda tl, d: 240 + 140 * _k11(tl, d), 1610, 1.0, dict(a=0.9)), TSTEP,
@@ -1094,8 +1082,8 @@ EP.shot('days', lines=['n11'], pre=0.3, post=0.8, tint=WARM, music='playful', **
                     ('daylabel', 0, 0, 1, dict(tl=lambda tl, d: tl))])
 
 # 12 a month later
-_T12 = lambda: lt('n12a', 0.80)
-EP.shot('month', lines=['n12a'], pre=0.4, post=0.5, tint=GOLD, music='calm', fade=True, **BASE,
+_T12 = lambda: lt('n12a', 0.68)
+EP.shot('month', lines=['n12a'], pre=0.4, post=0.5, tint=GOLD, music='home', fade=True, **BASE,
         sfx=[(0.3, 'scr:5'), (3.0, 'scr:5'), (5.6, 'scr:4'), (lambda: _T12(), 'pop'), (1.5, 'chirp')],
         cam=move((330, 1480, 1.8), (310, 1460, 2.3)),
         props_back=[('sunpool', 330, 1610, 1.0, dict(a=1.0)), TSTEP, BEAM(web=0.0, patch=0.85, marks=0.3),
@@ -1107,13 +1095,13 @@ EP.shot('month', lines=['n12a'], pre=0.4, post=0.5, tint=GOLD, music='calm', fad
                       show=lambda tl, d: 1 if tl >= _T12() else 0),
                     ('shreds', BM[0] + 30, BM[1] - 170, 0.6, dict(a=lambda tl, d: 0.7 if tl < _T12() else 0, dirx=1.0, col=(0.9, 0.8, 0.6))),
                     ('bang', TM[0] + 20, TM[1] - 330, 0.9, dict(a=lambda tl, d: smooth((tl - _T12()) / 0.15) * (1 - smooth((tl - _T12() - 1.3) / 0.3)), ch='?')),
-                    day('One month later', 0.3, 3.6)])
+                    ])
 
-EP.shot('themselves', lines=['n12b'], pre=0.4, post=0.6, tint=GOLD, music='wise', **BASE, sfx=[(lambda: lt('n12b', 0.9), 'chime')],
+EP.shot('themselves', lines=['t5'], pre=0.4, post=0.6, tint=GOLD, music='playful', **BASE,
         cam=move((350, 1480, 2.5), (345, 1475, 2.75)),
         props_back=[('sunpool', 330, 1610, 1.0, dict(a=1.0)), TSTEP, BEAM(web=0.0, patch=0.85, marks=0.3),
                     C('tiger', 'sit', TM[0] + 50, TM[1] + 14, TS2, paw_raise=0.85, look=(-0.35, 0.75), brows=-0.3,
-                      smile=sm(0.0, 0.7, 2.0, 3.5), eye_open=1.1, tail=0.6)])
+                      smile=sm(0.3, 1.0, 1.0, 2.5), eye_open=1.1, tail=0.6)])
 
 EP.shot('patch', lines=['n13'], pre=0.4, post=0.5, tint=GOLD, **BASE,
         cam=move((250, 1420, 3.0), (236, 1408, 4.2), 0.5, 7.0),
@@ -1122,7 +1110,7 @@ EP.shot('patch', lines=['n13'], pre=0.4, post=0.5, tint=GOLD, **BASE,
 
 # 13 Amma passes with a brand new basket
 _AXW = lambda tl, d: lerp(1380, 760, smooth(tl / 3.6))
-_T14 = lambda: lt('n14', 0.72)
+_T14 = lambda: lt('n14', 0.52)
 T_END = (400, 1650)
 
 
@@ -1131,7 +1119,7 @@ def _fh(tl, d):
     return lerp(760 - 70, T_END[0] + 90, k), lerp(AY - 200, T_END[1] - 4, k) - math.sin(k * math.pi) * 230
 
 
-EP.shot('gift', lines=['n14'], pre=0.4, post=1.2, tint=GOLD, music='finale', fade=True, **BASE,
+EP.shot('gift', lines=['n14'], pre=0.4, post=1.2, tint=GOLD, fade=True, **BASE,
         sfx=[(0.3, 'footsteps'), (1.8, 'footsteps'), (lambda: _T14(), 'whoosh'), (lambda: _T14() + 0.9, 'meow'), (lambda: _T14() + 1.6, 'purr')],
         cam=move((520, 1500, 1.35), (490, 1510, 1.5)),
         props_back=[('sunpool', 330, 1610, 1.0, dict(a=1.0)), TSTEP, BEAM(web=0.0, patch=0.95, marks=0.2),
@@ -1146,10 +1134,19 @@ EP.shot('gift', lines=['n14'], pre=0.4, post=1.2, tint=GOLD, music='finale', fad
                            hand=(70, -250))),
                      ('tokri', lambda tl, d: _AXW(tl, d) - 70 * CS * 1.05 - 10, AY + 30 - 250 * CS * 1.05 + 104, 0.8, dict(new=1.0))])
 
-# 14 lesson card: evening, two cats walking the shiny path to the sunny corner
+# 14 Tiger, to the children
+EP.shot('mine_go', set='walltop', lines=['t6'], pre=0.5, post=4.2, tod='sunset', late=0.6, music='home', fade=True, cam=move((1400, 1335, 2.1), (1430, 1320, 1.75)),
+        props_back=[Wc(eye_open=0.4, smile=0.8), Tw(look=(0, 0), smile=1.0, brows=-0.2, tail=0.8, paw_raise=lambda tl, d: 0.5 * max(0, math.sin(tl * 5)) if lt('t6', 0.45) < tl < lt('t6', 0.65) else 0)])
+story_end(EP, 't6')
+# 15 the closing card: two cats walking the shiny path to the sunny corner
 WXE = lin(1100, 1500, 0.0, 17.0)
-EP.shot('end', set='walltop', dur=10.0, tod='sunset', late=1.0, sfx=[(0.5, 'chime')],
+EP.shot('end', set='walltop', lines=['w6'], pre=1.0, post=3.5, tod='sunset', late=1.0, music='wise',
         cam=move((1250, 1150, 1.25), (1300, 1090, 1.08)),
         props_back=[C('whisker', 'walk', WXE, YW + 4, WS, talk=0, phase=lambda tl, d: WXE(tl, d) * 0.05, tail_up=0.8, eye_open=0.6),
                     C('tiger', 'walk', lambda tl, d: WXE(tl, d) - 250, YW + 6, WS, talk=0,
                       phase=lambda tl, d: (WXE(tl, d) - 250) * 0.075, tail_up=1.0, eye_open=1.0)])
+soften(EP, 'cold2', 'again', 'themselves', 'boring')
+
+# the 2:59 download copy
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('path2', 'shredded', 'paws', 'anyway', 'boring', 'patch'), hold={'mine_go': 2.2, 'end': 1.8})

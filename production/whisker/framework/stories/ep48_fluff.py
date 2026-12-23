@@ -1,4 +1,5 @@
-"""Episode 48: To Speak Little Is Natural (gossip). Season 2 finale.
+"""Episode 48: The Secret That Flew Away (was: To Speak Little Is Natural) (gossip). Remade 2026-12-22 like season 2:
+one little secret, a cushion full of fluff, and a dark step with room for two. Voices: ElevenLabs.
 Episode-specific pieces live here: the tailor's shop front with a raised step (cats lie in the dark gap under it),
 gossip speech bubbles that grow with each telling (lvl 1..3), a low brick wall with a row of giggling cats, flat ears
 (catx flat=), the torn cushion, cotton fluff (burst from the cushion, drifting on the wind, settled tufts), the rooftop
@@ -9,11 +10,11 @@ and chime / pop / purr sounds."""
 import math, random, os, importlib.util
 import cairo
 import numpy as np
-import soundfile as _sf
 import whisker.art as A
 import whisker.engine as E
 import whisker.score as SC
 from whisker.engine import *
+from whisker.remake import *
 from whisker import voices
 
 _sp = importlib.util.spec_from_file_location('ep34lib', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ep34_goodday.py'))
@@ -21,19 +22,8 @@ G = importlib.util.module_from_spec(_sp)
 _sp.loader.exec_module(G)          # patches: kinked tail, no stock front drum, chime/chirp/pop/purr sounds
 
 # count a line as over shortly after its last audible sample (clips end in up to a second of silence)
-_synth0 = voices.synth
 
 
-def _synth_trim(text, vkey, out_path=None):
-    path, dur = _synth0(text, vkey, out_path)
-    x, sr = _sf.read(path)
-    x = np.abs(x if x.ndim == 1 else x.mean(1))
-    idx = np.where(x > 0.02 * x.max())[0]
-    return path, min(dur, idx[-1] / sr + 0.3)
-
-
-voices.synth = _synth_trim
-E.EXTRA_PRE, E.EXTRA_GAP, E.EXTRA_POST = 0.2, 0.3, 0.3      # this process only: the finale card needs the room
 
 # ------------------------------------------------------------------ cast
 GINGER = dict(body='#b85a26', shade='#8a3e18', light='#de8a4c', white='#efd6b0',
@@ -42,45 +32,48 @@ GINGER = dict(body='#b85a26', shade='#8a3e18', light='#de8a4c', white='#efd6b0',
 voices.VOICES['kaalu'] = dict(voice='am_michael', speed=1.0, pitch=0.97, formant='preserved',
                               eq='highpass=f=80,equalizer=f=2800:t=q:w=1.2:g=2', gain_db=0)
 E.CAST['kesar'] = dict(pal=GINGER, voice='bruno', size=0.92, sub='#ffc9a0')
-E.CAST['kaalu'] = dict(E.CAST['kaalu'], voice='kaalu')
+E.CAST['kaalu'] = dict(E.CAST['kaalu'], voice='kaalu30')
 
 EP = Episode(
-    id='ep48', title='To Speak Little Is Natural',
-    nugget='Words fly off like fluff on the wind.',
-    nugget_sub='You can never gather them all back. Before you speak about someone, picture them listening.',
-    source='Tao Te Ching, chapter 23', tod='morning', rain=False, seed=48,
-    quotes=[('To speak little is natural.', 'Tao Te Ching, chapter 23'),
-            ('Speak only if it improves upon the silence.', 'Zen saying')])
+    id='ep48', title='The Secret That Flew Away',
+    nugget='Poof! Secrets are fluffier than they look.',
+    source='Tao Te Ching, chapter 23', tod='morning', rain=False, seed=48, rules=True, tts='eleven')
 
 EP.lines([
-    ('n1', 'narrator', "Tiger had a secret, and it was a delicious one."),
-    ('n2', 'narrator', "Last night, during the power cut, Tiger had seen Bruno, big, tough Bruno, crouched under the tailor's step, whimpering."),
-    ('n2b', 'narrator', "Bruno was scared of the dark."),
-    ('t1', 'tiger', "Don't tell anyone, but Bruno is scared of the dark."),
-    ('m1', 'megh', "Don't tell anyone, but Bruno cries in the dark."),
-    ('k1', 'kaalu', "Don't tell anyone, but Bruno cries for his mother when the lights go off."),
-    ('n3', 'narrator', "By evening, the whole alley knew."),
-    ('n4', 'narrator', "When Bruno walked past the tea stall, the cats on the wall went quiet. And then, someone giggled."),
-    ('n5a', 'narrator', "Bruno's ears went flat."),
-    ('n5b', 'narrator', "He didn't come out the next day at all."),
-    ('n6', 'narrator', "Tiger felt a little sick."),
-    ('t2', 'tiger', "I only said it to Megh. Just once."),
-    ('n7', 'narrator', "Whisker didn't answer. He pulled out the torn cushion that lived behind the dustbins, stuffed with white cotton fluff."),
-    ('w1', 'whisker', "Carry this up to the roof. Tear it open, and shake it out over the alley."),
-    ('n8', 'narrator', "Puzzled, Tiger did. The wind caught the fluff at once."),
-    ('n9', 'narrator', "It went everywhere. Into gutters, onto washing lines, over the walls, down the lane."),
-    ('w2', 'whisker', "Good. Now go, and gather it all back."),
-    ('t3', 'tiger', "I can't. It's gone everywhere."),
-    ('w3', 'whisker', "Yes. So are your words."),
-    ('n10', 'narrator', "Tiger sat on the roof for a long time."),
-    ('n11a', 'narrator', "That night, the lights went out again."),
-    ('n11b', 'narrator', "Tiger went down to the tailor's step, where something big was breathing fast in the dark, and lay down beside it."),
-    ('b1', 'bruno', "What do you want?"),
-    ('t4', 'tiger', "Nothing. I'm scared of the dark too. Can I stay here?"),
-    ('n12', 'narrator', "After a while, Bruno's breathing slowed."),
-    ('n13', 'narrator', "Tiger never could gather the fluff back. But from then on, before saying anything about anyone, Tiger asked one question first."),
-    ('t5', 'tiger', "Would I say this, if they were sitting right here?"),
-    ('wz', 'whisker', "Every season ends. The Way goes on. Walk softly, friend."),
+    ('co1', 'narrator', '[whispers] One morning, Tiger told a secret. [amused] Just one little secret, to just one little cat.'),
+    ('co2', 'narrator', '[playfully] And by the evening, it was everywhere. [softly] And it had grown!'),
+    ('co3', 'narrator', '[whispers] And then, round the corner... came Bruno.'),
+    ('n1', 'narrator', '[playfully] Tiger had a secret, and it was wriggling to get out.'),
+    ('n2', 'narrator', "[softly] Last night, all the lights had gone out. [whispers] And under the tailor's step, Tiger saw somebody shaking. [surprised] It was Bruno. Big, strong Bruno!"),
+    ('n2b', 'narrator', '[gently] Bruno was scared of the dark.'),
+    ('t1', 'tiger', "[whispers] Megh! Don't tell anyone. [excited] Bruno is scared of the dark!"),
+    ('m1', 'megh', "[whispers] Kaalu! Don't tell anyone. Bruno cries in the dark!"),
+    ('k1', 'kaalu', "[whispers] Kesar! Don't tell anyone. [amused] Bruno cries for his mummy when the lights go out!"),
+    ('n3', 'narrator', '[softly] And by the evening, the whole alley knew.'),
+    ('n4', 'narrator', '[softly] Bruno came walking past the wall. All the cats went quiet. [whispers] And then... somebody giggled.'),
+    ('n5a', 'narrator', "[sadly] Bruno's ears went flat."),
+    ('n5b', 'narrator', "[softly] And the next day, he didn't come out at all."),
+    ('n6', 'narrator', "[gently] Tiger's tummy felt all funny."),
+    ('t2', 'tiger', '[small voice] I only said it to Megh. Just once. [sadly] Can I put it back?'),
+    ('n7', 'narrator', "[softly] Whisker didn't say yes, and he didn't say no. [playfully] He went behind the dustbins, and he came back pulling an old cushion."),
+    ('w1', 'whisker', '[warmly] Bring this up to the roof with me. [amused] And give it a really good shake.'),
+    ('n8', 'narrator', '[excited] So Tiger did. One, two, three... whoosh!'),
+    ('n9', 'narrator', "[laughs] Fluff! Fluff on the washing. Fluff on the wall. Fluff all the way down the lane. [amused] And one bit that Mithu couldn't catch."),
+    ('w2', 'whisker', '[amused] Now, can you put it all back?'),
+    ('t3', 'tiger', "[laughs] No! It's gone everywhere!"),
+    ('t3b', 'tiger', "[small voice] Oh. [softly] Like Bruno's secret."),
+    ('w3', 'whisker', "[softly] I let one fly away once, too. It was my best friend's. [gently] I never could catch it. [warmly] So I went and sat with him."),
+    ('n10', 'narrator', '[softly] Tiger stayed on the roof for a long time, thinking.'),
+    ('n11a', 'narrator', '[whispers] And that night, the lights went out again.'),
+    ('n11b', 'narrator', "[softly] Tiger went down to the tailor's step, all by himself. Somebody big was there, breathing very fast. [gently] And Tiger lay down beside him."),
+    ('b1', 'bruno', '[gruffly] What do you want?'),
+    ('t4', 'tiger', "[softly] I'm sorry, Bruno. [whispers] I'm scared of the dark, too. Can I stay here?"),
+    ('b2', 'bruno', '[gently] Hmm. [softly] Move up, then.'),
+    ('n12', 'narrator', "[softly] So they breathed together, in... and out. [whispers] And the dark wasn't quite so big."),
+    ('m2', 'megh', '[curious] Tiger! What did Bruno say to you last night?'),
+    ('t5', 'tiger', "[happily] That one's Bruno's. Ask him!"),
+    ('t6', 'tiger', "[giggles] Does a secret ever tickle your tongue? Mine does! [whispers] Bruno says I can tell you this one. [giggles] He snores!"),
+    ('w4', 'whisker', "[amused] I've got a secret, too. [whispers] It's about a fish. [chuckles] And I'm keeping it."),
 ])
 
 # ================================================================ sounds
@@ -752,23 +745,6 @@ PROPS.update(catx=catx, shop=shop, shopfront=shopfront, dark=dark, lampglow=lamp
              wline=wline, roof=roof, sunwall=sunwall, sdrum=sdrum)
 
 # -- the closing season card
-_ov0 = E.overlays
-BOLD = cairo.FONT_WEIGHT_BOLD
-
-
-def _ov(ctx, ep, s, tl):
-    if s.name != 'season':
-        return _ov0(ctx, ep, s, tl)
-    ctx.identity_matrix()
-    text_block(ctx, 'End of Season 4', 'Yatra One', 104, 440, '#ffe0a6', smooth((tl - 0.7) / 0.9), outline=14)
-    y = text_block(ctx, 'Thank you for walking the alley with Whisker and Tiger.', 'Kalam', 58, 570, '#fff1d6',
-                   smooth((tl - 1.7) / 0.9), weight=BOLD, outline=10, lh=1.22, maxw=780)
-    text_block(ctx, 'The Way goes on. See you in Season 5.', 'Cormorant Garamond', 58, y + 50, '#ffd9a0',
-               smooth((tl - 3.2) / 0.9), slant=cairo.FONT_SLANT_ITALIC, weight=BOLD, outline=8, maxw=780)
-
-
-E.overlays = _ov
-
 # ================================================================ staging
 BASE = dict(puddle_on=False, wet=0.5)
 BARE = dict(props=False, puddle_on=False, wet=0.3, rays=0.0)
@@ -798,7 +774,30 @@ def Tg(x, y, sc=CS, **k):
 
 
 # ---------------------------------------------------------------- shots
-SHOT('title', cam=move((540, 1400, 1.15), (560, 1500, 1.45)), music='intro', tint=SOFT, **BASE,
+BUBS = [(250, 1010, 0.8, 0.3), (640, 880, 0.62, 0.7), (880, 1100, 0.85, 1.1), (460, 1290, 0.9, 1.5), (760, 1420, 0.75, 1.9),
+        (180, 1380, 0.7, 2.2)]
+CATS4 = [C('megh', 'sit', 300, 1640, 0.66, talk=0, eye_open=1.0, look=(0.6, 0)),
+         C('kesar', 'sit', 470, 1660, 0.66, talk=0, eye_open=1.0, look=(-0.6, 0)),
+         C('mithu', 'sit', 780, 1700, 0.7, talk=0, eye_open=1.2, look=(0.5, 0)),
+         C('kaalu', 'sit', 930, 1690, 0.7, talk=0, eye_open=1.0, look=(-0.6, 0), smile=0.5)]
+SHOT('cold1', lines=['co1'], pre=0.4, post=0.4, music='playful', tint=SOFT, **BASE, cam=move((540, 1400, 1.8), (540, 1390, 2.05)),
+     sfx=[(at('cold1', 'co1', 0.5), 'pop')],
+     props_back=[Tg(430, 1700, look=(0.8, 0.0), tilt=0.12, head_dx=10, smile=0.6, paw_raise=0.6),
+                 C('megh', 'sit', 660, 1700, CS, talk=0, eye_open=1.2, look=(-0.8, 0.0), tilt=-0.08)],
+     props_front=[('gossip', 520, 1300, 1.0, dict(lvl=1, px=-0.6, a=lambda tl, d: smooth((tl - L0('cold1', 'co1', 0.5)) / 0.3)))])
+SHOT('cold2', lines=['co2'], pre=0.2, post=0.4, tod='sunset', tint=WARM, **BASE, cam=move((540, 1280, 1.05), (540, 1300, 1.18)),
+     sfx=[(b[3] + 0.4, 'pop') for b in BUBS], props_back=[DRUM] + CATS4,
+     props_front=[('gossip', bx, by, bs, dict(lvl=3, px=0.0, a=sm(0, 1, bt + 0.4, bt + 0.7))) for bx, by, bs, bt in BUBS])
+SHOT('cliffhanger', lines=['co3'], pre=0.3, post=1.3, tod='sunset', tint=WARM, music='tension', **BASE,
+     cam=move((560, 1420, 1.35), (560, 1470, 1.7)),
+     props_back=[('lowwall', 440, 1440, 1.0, dict(w=700, h=250))] + [
+         C(c, 'sit', x_, 1424, 0.56, talk=0, look=(-0.8, 0.6), eye_open=1.25)
+         for c, x_ in (('megh', 520), ('kaalu', 660), ('kesar', 810), ('mithu', 950))] + [
+         C('bruno', 'walk', lambda tl, d: lerp(-140, 400, smooth((tl - 0.8) / 3.4)), 1790, 0.86, face=1, talk=0, swagger=0.6,
+           phase=lambda tl, d: 6.5 * min(max(tl - 0.8, 0), 3.4), eye_open=1.0)])
+intro_slot(EP, tint=SOFT, **BASE, props_back=[DRUM, Wd(eye_open=0.0)])
+
+SHOT('title', dur=4.4, cam=move((540, 1400, 1.15), (560, 1500, 1.45)), music='intro', tint=SOFT, **BASE,
      props_back=[DRUM, Wd(eye_open=0.0), Tg(560, 1700, smile=0.8, look=lambda tl, d: (0.8 * math.sin(tl * 1.3), 0.0),
                                             tail=lambda tl, d: 0.5 + 0.5 * math.sin(tl * 5))])
 
@@ -825,7 +824,7 @@ SHOT('cut', lines=['n2'], pre=0.3, post=0.2, music='tension', set='alley', tod='
      sfx=[(CUT1 - 0.1, 'powerdown'), (4.4, 'whimper'), (7.2, 'whimper'), (2.0, 'footsteps')],
      props_back=[('shop', 0, 0, 1.0),
                  bruno_in(x=lambda tl, d: BX + math.sin(tl * 31) * 2.5, flat=0.8),
-                 ('tears', BX + 96, BY - 62, 0.7, dict(a=sm(0, 1, 4.0, 5.0))),
+                 ('tears', BX + 96, BY - 62, 0.7, dict(a=lambda tl, d: smooth((tl - L0('cut', 'n2', 0.62)) / 0.8))),
                  ('shopfront', 0, 0, 1.0, dict(shade=0.25)),
                  C('tiger', 'walk', lin(1260, 985, 2.0, 4.6), 1640, 0.8, face=-1, tail_up=0.6,
                    phase=lambda tl, d: tl * 7 if tl < 4.6 else 0.0, eye_open=1.25, head_down=sm(0, 0.3, 4.6, 5.2))],
@@ -877,7 +876,7 @@ SHOT('knew', lines=['n3'], pre=0.3, post=0.4, tod='sunset', tint=WARM, music='te
 WALLY = 1440
 ROW = [('megh', 520), ('kaalu', 660), ('kesar', 810), ('mithu', 950)]
 GIG = lambda: L0('walk', 'n4', 0.86)
-QUIET = lambda: L0('walk', 'n4', 0.5)
+QUIET = lambda: L0('walk', 'n4', 0.55)
 BWX = lambda tl, d: lerp(-140, 560, min(tl / max(QUIET() + 0.6, 1), 1))
 
 
@@ -896,7 +895,7 @@ def row(giggle):
 
 HEES = [('hee', 590, 1210, 1.0, dict(a=lambda tl, d: smooth((tl - GIG()) / 0.25))),
         ('hee', 880, 1190, 0.9, dict(a=lambda tl, d: smooth((tl - GIG() - 0.5) / 0.25), txt='hee hee hee'))]
-SHOT('walk', lines=['n4'], pre=0.2, post=0.9, tod='sunset', tint=WARM, music='none', **BASE,
+SHOT('walk', lines=['n4'], pre=0.2, post=0.9, tod='sunset', tint=WARM, **BASE,
      cam=move((560, 1420, 1.35), (590, 1440, 1.6), 3.0, 8.0),
      sfx=[(0.3, 'footsteps'), (2.4, 'footsteps'), (at('walk', 'n4', 0.86, 0.05), 'giggle'), (at('walk', 'n4', 0.86, 0.75), 'giggle')],
      props_back=[('lowwall', 440, WALLY, 1.0, dict(w=700, h=250))] + row(True) + [
@@ -907,11 +906,11 @@ SHOT('walk', lines=['n4'], pre=0.2, post=0.9, tod='sunset', tint=WARM, music='no
      props_front=HEES)
 
 SHOT('flat', lines=['n5a'], pre=0.2, post=0.5, tod='sunset', tint=WARM, music='sad', **BASE,
-     cam=move((560, 1560, 2.5), (560, 1575, 2.8)),
+     cam=move((560, 1470, 1.75), (560, 1500, 1.95)),
      props_back=[('lowwall', 440, WALLY, 1.0, dict(w=700, h=250))] + [
                      C(c, 'sit', x_, WALLY - 16, 0.56, talk=0, look=(0.2, 0.8), eye_open=0.8) for c, x_ in ROW] + [
                  C('bruno', 'sit', 560, 1790, 0.86, talk=0, flat=sm(0.5, 1.0, 0.0, 1.2), brows=-1.0, eye_open=sm(1.0, 0.55, 0.5, 2.0),
-                   look=sm(0.0, 0.0, 0, 1) if False else (lambda tl, d: (0.0, 0.3 + 0.5 * smooth(tl / 1.6))),
+                   look=lambda tl, d: (0.0, 0.3 + 0.5 * smooth(tl / 1.6)),
                    head_dy=sm(0, 16, 0.4, 2.0), smile=-0.6)])
 
 SHOT('gone', lines=['n5b'], pre=0.3, post=0.5, tint=GREY, **BARE,
@@ -931,7 +930,7 @@ def Ws(**k):
     return C('whisker', 'sit', *W_AT, CS, **k)
 
 
-SHOT('sick', lines=['n6', 't2'], pre=0.3, gap=0.4, post=0.4, tint=GREY, music='sad', **BASE,
+SHOT('sick', lines=['n6', 't2'], pre=0.3, gap=0.4, post=0.4, tint=GREY, **BASE,
      cam=FnCam(lambda tl, d: (lerp(680, 540, smooth((tl - L0('sick', 'n6', 1.0, 0.1)) / 0.9)),
                               lerp(1620, 1560, smooth((tl - L0('sick', 'n6', 1.0, 0.1)) / 0.9)),
                               lerp(2.7, 1.9, smooth((tl - L0('sick', 'n6', 1.0, 0.1)) / 0.9)))),
@@ -942,7 +941,7 @@ SHOT('sick', lines=['n6', 't2'], pre=0.3, gap=0.4, post=0.4, tint=GREY, music='s
 CWX = lin(170, 470, 1.6, 5.6)
 CWY = lin(1420, 1730, 1.6, 5.6)
 CWS = lin(0.5, CS, 1.6, 5.6)
-SHOT('cushion', lines=['n7'], pre=0.2, post=0.3, tint=SOFT, music='wise', **BASE, sfx=[(1.6, 'footsteps'), (4.0, 'footsteps')],
+SHOT('cushion', lines=['n7'], pre=0.2, post=0.3, tint=SOFT, music='playful', **BASE, sfx=[(1.6, 'footsteps'), (4.0, 'footsteps')],
      cam=move((430, 1440, 1.45), (520, 1560, 1.8), 1.5, 7.5),
      props_back=[Tg(*T_AT, brows=-0.5, look=(-0.8, -0.1), tilt=0.06),
                  ('cushion', lambda tl, d: CWX(tl, d) + 120 * CWS(tl, d), lambda tl, d: CWY(tl, d) + 4, lambda tl, d: CWS(tl, d) * 1.0,
@@ -958,20 +957,20 @@ SHOT('carry', lines=['w1'], pre=0.3, post=0.4, tint=SOFT, **BASE,
 # -- the roof
 TR = (640, ROOF_Y)
 WR = (330, ROOF_Y)
-SHK = lambda tl, d: smooth((tl - L0('roof1', 'n8', 0.3)) / 0.4)
-SHOT('roof1', lines=['n8'], pre=0.3, post=1.6, tint=COOL, music='reveal', **BARE,
+SHK = lambda tl, d: smooth((tl - L0('roof1', 'n8', 0.72)) / 0.4)
+SHOT('roof1', lines=['n8'], pre=0.3, post=1.6, tint=COOL, music='discovery', **BARE,
      cam=move((560, 1150, 1.2), (560, 1080, 1.0), 2.0, 7.0),
-     sfx=[(0.0, 'wind:9'), (at('roof1', 'n8', 0.3), 'whoosh'), (at('roof1', 'n8', 0.3, 1.0), 'whoosh')],
+     sfx=[(0.0, 'wind:9'), (at('roof1', 'n8', 0.72), 'whoosh'), (at('roof1', 'n8', 0.72, 1.0), 'whoosh')],
      props_back=[('roof', 0, 0, 1.0),
                  C('whisker', 'sit', *WR, 0.74, talk=0, eye_open=0.6, look=(0.7, -0.2)),
                  C('tiger', 'walk', TR[0], TR[1], 0.9, face=1, talk=0, tail_up=0.8, eye_open=1.0,
                    phase=0.0, head_down=lambda tl, d: 0.25 + 0.3 * SHK(tl, d) * math.sin(tl * 15)),
                  ('cushion', lambda tl, d: TR[0] + 118, lambda tl, d: TR[1] - 20 + 34 * SHK(tl, d) * math.sin(tl * 15), 0.62,
                   dict(torn=lambda tl, d: 0.4 + 0.6 * SHK(tl, d), rot=lambda tl, d: 0.5 + 0.35 * SHK(tl, d) * math.sin(tl * 15),
-                       limp=lambda tl, d: 0.8 * smooth((tl - L0('roof1', 'n8', 0.3) - 3.5) / 2.5))),
-                 ('burst', TR[0] + 140, TR[1] - 120, 1.0, dict(tl=lambda tl, d: tl, t0=lambda tl, d: L0('roof1', 'n8', 0.3, 0.2)))])
+                       limp=lambda tl, d: 0.8 * smooth((tl - L0('roof1', 'n8', 0.72) - 3.5) / 2.5))),
+                 ('burst', TR[0] + 140, TR[1] - 120, 1.0, dict(tl=lambda tl, d: tl, t0=lambda tl, d: L0('roof1', 'n8', 0.72, 0.2)))])
 
-SHOT('every', lines=['n9'], pre=0.3, post=0.5, tod='dusk', tint=SOFT, music='calm', **BASE,
+SHOT('every', lines=['n9'], pre=0.3, post=0.5, tod='dusk', tint=SOFT, **BASE,
      cam=move((540, 1000, 1.0), (540, 1330, 1.22)), sfx=[(0.0, 'wind:9')],
      props_back=[DRUM, ('wline', 110, 930, 1.0, dict(tufts=sm(0, 1, 2.0, 6.5))),
                  ('settled', 0, 0, 1.0, dict(k=sm(0, 1, 1.0, 7.0))),
@@ -979,7 +978,7 @@ SHOT('every', lines=['n9'], pre=0.3, post=0.5, tod='dusk', tint=SOFT, music='cal
                    paw_raise=lambda tl, d: 0.8 * max(0, math.sin(tl * 2.2)))],
      props_front=[('drift', 0, 0, 1.0, dict(n=90, y0=420, y1=1800, speed=1.5))])
 
-SHOT('gather', lines=['w2', 't3', 'w3'], pre=0.4, gap=0.75, post=0.9, tint=SOFT, music='none', **BARE,
+SHOT('gather', lines=['w2', 't3', 't3b', 'w3'], pre=0.4, gap=0.6, post=0.9, tint=SOFT, music='home', **BARE,
      cam=FnCam(lambda tl, d: (lerp(500, 500, 0), 1290, lerp(1.6, 1.75, smooth(tl / d)))),
      sfx=[(0.0, 'wind:14'), (at('gather', 'w3', 1.0, 0.2), 'chime')],
      props_back=[('roof', 0, 0, 1.0, dict(late=0.25)),
@@ -987,12 +986,12 @@ SHOT('gather', lines=['w2', 't3', 'w3'], pre=0.4, gap=0.75, post=0.9, tint=SOFT,
                  C('whisker', 'sit', *WR, 0.74, eye_open=0.6, look=(0.7, 0.0)),
                  ('cushion', 790, ROOF_Y + 2, 0.6, dict(torn=0.3, limp=0.85)),
                  Tg(TR[0] - 40, TR[1], 0.9,
-                    look=lambda tl, d: (0.5, -0.5) if tl < L0('gather', 't3', 1.0, 0.2) else (-0.3, 0.7),
-                    brows=lambda tl, d: -0.4 - 0.5 * smooth((tl - L0('gather', 't3', 0.0)) / 0.5),
-                    head_dy=lambda tl, d: 12 * smooth((tl - L0('gather', 'w3', 0.3)) / 1.0),
-                    eye_open=lambda tl, d: 1.15 - 0.4 * smooth((tl - L0('gather', 'w3', 0.3)) / 1.0))])
+                    look=lambda tl, d: (0.5, -0.5) if tl < L0('gather', 't3', 1.0, 0.2) else ((0.1, 0.7) if tl < L0('gather', 'w3', 0.0) else (-0.8, -0.1)),
+                    brows=lambda tl, d: 0.2 - 1.0 * smooth((tl - L0('gather', 't3b', 0.0)) / 0.5),
+                    head_dy=lambda tl, d: 12 * smooth((tl - L0('gather', 't3b', 0.0)) / 1.0) * (1 - smooth((tl - L0('gather', 'w3', 0.0)) / 0.8)),
+                    eye_open=lambda tl, d: 1.15 - 0.3 * smooth((tl - L0('gather', 't3b', 0.0)) / 1.0))])
 
-SHOT('long', lines=['n10'], pre=0.5, post=1.0, tint=WARM, music='sad', fade=True, **BARE,
+SHOT('long', lines=['n10'], pre=0.5, post=1.0, tint=WARM, fade=True, **BARE,
      cam=move((560, 1150, 1.25), (540, 1020, 1.0)), sfx=[(0.0, 'wind:6')],
      props_back=[('roof', 0, 0, 1.0, dict(late=sm(0.35, 1.0, 0.0, 4.5))),
                  ('drift', 0, 0, 1.0, dict(n=14, y0=600, y1=1200, speed=0.5, size=0.55, a=0.7, seed=6)),
@@ -1002,7 +1001,7 @@ SHOT('long', lines=['n10'], pre=0.5, post=1.0, tint=WARM, music='sad', fade=True
 
 # -- that night
 TNX = lin(1200, 760, 0.3, 4.0)
-LIE = lambda: L0('night', 'n11b', 0.78)
+LIE = lambda: L0('night', 'n11b', 0.82)
 SHOT('night', lines=['n11a', 'n11b'], pre=0.3, gap=0.3, post=0.5, tod='night', tint=NIGHT, music='tension', **BARE,
      cam=FnCam(lambda tl, d: (545, lerp(1250, 1430, smooth((tl - 1.0) / 6.0)), lerp(1.25, 1.9, smooth((tl - 1.0) / 6.0)))),
      sfx=[(0.5, 'powerdown'), (at('night', 'n11b', 0.0, 0.2), 'footsteps'), (at('night', 'n11b', 0.45), 'whimper')],
@@ -1028,7 +1027,7 @@ def under(b_kw, t_kw, puff_rate=2.4, puff_a=1.0, shade=0.25, dk=0.33):
                 props_front=[('dark', 0, 0, 1.0, dict(a=dk))])
 
 
-SHOT('want', lines=['b1', 't4'], pre=0.4, gap=0.7, post=0.5, tod='night', tint=NIGHT, music='calm', **BARE,
+SHOT('want', lines=['b1', 't4', 'b2'], pre=0.4, gap=0.7, post=0.5, tod='night', tint=NIGHT, music='calm', **BARE,
      cam=move((545, 1440, 2.0), (545, 1450, 2.25)),
      **under(dict(flat=0.8, look=(0.8, 0.0), eye_open=1.0, head_lift=0.4),
              dict(eye_open=1.0, head_lift=0.45, look=(-0.7, 0.0), smile=0.3)))
@@ -1042,36 +1041,38 @@ SHOT('slow', lines=['n12'], pre=0.5, post=1.2, tod='night', tint=NIGHT, music='w
                   look=(-0.7, 0.0), smile=0.6, blinks=0),
              puff_rate=0.55, puff_a=lambda tl, d: 1 - 0.5 * SLOW(tl, d)))
 
-# -- from then on
-TUX = lambda tl, d: lerp(-60, 1150, tl / d)
-ASK = lambda: L0('ask', 't5', 0.0)
-SHOT('ask', lines=['n13', 't5'], pre=0.4, gap=0.5, post=1.0, tod='morning', tint=SOFT, music='wise', fade=True, **BASE,
-     cam=move((540, 1520, 1.5), (560, 1540, 1.75), 5.0, 11.0), sfx=[(at('ask', 't5', 1.0, 0.3), 'chime')],
-     props_back=[DRUM, Wd(eye_open=0.4), ('settled', 0, 0, 1.0, dict(pts=SETTLED[:6], a=0.9)),
-                 C('megh', 'sit', 790, 1720, CS, talk=0, look=(-0.8, 0.0), eye_open=1.0, tilt=-0.06),
-                 C('bruno', 'sit', 330, 1725, CS, talk=0, look=(0.6, 0.0), eye_open=1.0, smile=0.5,
-                   alpha=lambda tl, d: 0.62 * smooth((tl - ASK() + 0.6) / 0.8)),
-                 Tg(580, 1725, tilt=lambda tl, d: 0.1 * (1 - smooth((tl - ASK() + 1.2) / 0.5)) * smooth((tl - 5.0) / 0.6),
-                    paw_raise=lambda tl, d: 0.6 * (1 - smooth((tl - ASK() + 1.2) / 0.5)) * smooth((tl - 5.0) / 0.6),
-                    look=lambda tl, d: (0.8, 0.0) if tl < ASK() - 1.2 else ((-0.8, 0.0) if tl < ASK() + 1.6 else (0.0, 0.0)),
-                    smile=lambda tl, d: 0.7 * smooth((tl - ASK() - 1.0) / 0.8))],
-     props_front=[('drift', 0, 0, 1.0, dict(n=5, y0=1150, y1=1500, speed=0.6, size=0.8, seed=12))])
+# -- in the morning
+RT = ('settled', 0, 0, 1.0, dict(pts=SETTLED[:6], a=0.9))
+FEW = [('drift', 0, 0, 1.0, dict(n=5, y0=1150, y1=1500, speed=0.6, size=0.8, seed=12))]
 
-SHOT('end', dur=10.0, tod='sunset', **BASE, music='calm',
-     cam=move((560, 1540, 1.75), (540, 1400, 1.2)),
-     props_back=[DRUM, Wd(eye_open=0.0), ('settled', 0, 0, 1.0, dict(pts=SETTLED[:6], a=0.9)),
-                 C('megh', 'sit', 790, 1720, CS, talk=0, look=(-0.6, 0.0), eye_open=1.0, smile=0.5),
-                 C('bruno', 'sit', 330, 1725, CS, talk=0, look=(0.6, 0.0), eye_open=0.9, smile=0.6),
-                 Tg(580, 1725, talk=0, look=(-0.5, 0.0), smile=0.7)],
-     props_front=[('drift', 0, 0, 1.0, dict(n=5, y0=1150, y1=1500, speed=0.6, size=0.8, seed=12))])
 
-# -- season card (the engine puts the source card between 'end' and this)
-SWY = 1386
-SIL = (0.105, 0.05, 0.1, 1.0)
-SHOT('season', lines=['wz'], pre=3.6, dur=12.5, fade=True, music='finale', tint=(1.04, 0.98, 0.94), **BARE,
-     cam=move((540, 880, 1.0), (540, 868, 1.05)), sfx=[(0.6, 'chime'), (1.2, 'wind:9')],
-     props_back=[('sunwall', 0, 0, 1.0, dict(tl=lambda tl, d: tl)),
-                 C('whisker', 'sit', 410, SWY, 1.5, talk=0, sil=SIL, blinks=0, tail=0.3),
-                 C('tiger', 'sit', 700, SWY, 1.5, talk=0, sil=SIL, blinks=0, tilt=-0.05,
-                   tail=lambda tl, d: 0.5 + 0.5 * math.sin(tl * 1.6)),
-                 ('drift', 0, 0, 1.0, dict(n=9, y0=900, y1=1340, speed=0.45, size=0.8, a=0.85, seed=31))])
+def morning(tg, megh=None, bru=None):
+    return dict(props_back=[DRUM, Wd(eye_open=0.4), RT,
+                            C('megh', 'sit', 790, 1720, CS, **(megh or dict(talk=0, look=(-0.8, 0.0), eye_open=1.0, smile=0.4))),
+                            C('bruno', 'sit', 330, 1725, CS, talk=0, **(bru or dict(look=(0.6, 0.0), eye_open=0.9, smile=0.6))),
+                            Tg(580, 1725, **tg)],
+                props_front=FEW)
+
+
+ANS = lambda: L0('ask', 't5', 0.0)
+SHOT('ask', lines=['m2', 't5'], pre=0.5, gap=0.6, post=0.8, tod='morning', tint=SOFT, music='home', fade=True, **BASE,
+     cam=move((560, 1500, 1.5), (560, 1530, 1.7)),
+     **morning(dict(look=lambda tl, d: (0.8, 0.0) if tl < ANS() + 0.9 else (-0.8, 0.0), smile=0.7),
+               megh=dict(look=(-0.8, 0.0), eye_open=1.1, tilt=-0.08),
+               bru=dict(look=(0.7, 0.0), eye_open=lambda tl, d: 1.15 - 0.25 * smooth((tl - ANS() - 0.6) / 0.6),
+                        smile=lambda tl, d: 0.8 * smooth((tl - ANS() - 0.6) / 0.6))))
+# ---- Tiger, to the children
+SHOT('tickle', lines=['t6'], pre=0.4, post=4.2, tod='morning', tint=SOFT, music='playful', **BASE,
+     cam=move((570, 1560, 1.95), (560, 1500, 1.5)),
+     **morning(dict(look=(0.0, 0.0), smile=0.9, tail=0.7),
+               bru=dict(look=lambda tl, d: (0.6, 0.0), smile=0.6,
+                        eye_open=lambda tl, d: 0.9 + 0.35 * smooth((tl - L0('tickle', 't6', 0.9)) / 0.3))))
+story_end(EP, 't6')
+# ---- the closing card
+SHOT('end', lines=['w4'], pre=1.0, post=3.5, tod='sunset', tint=SOFT, music='wise', **BASE, cam=move((560, 1540, 1.7), (540, 1400, 1.2)),
+     **morning(dict(talk=0, look=(-0.5, 0.0), smile=0.7)))
+soften(EP, 'tickle')
+
+# the 2:59 download copy
+from whisker import rules  # noqa: E402
+rules.reel_cut(EP, shots=('secret', 'scared', 'gone', 'long'), hold={'tickle': 2.2, 'end': 1.8})

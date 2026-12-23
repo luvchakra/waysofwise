@@ -14,9 +14,13 @@ jobs:
   listen:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    strategy:   # 48 episodes one after another take close to an hour
+      fail-fast: false
+      matrix:
+        first: [1, 7, 13, 19, 25, 31, 37, 43]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install -q faster-whisper==1.2.1 'av<14'
-      - run: python3 production/tools/voice_check.py
+      - run: python3 production/tools/voice_check.py $(seq -f 'ep%02g' ${{ matrix.first }} $((${{ matrix.first }} + 5)))
