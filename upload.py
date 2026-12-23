@@ -25,15 +25,23 @@ def size(k):
 box, up, same = SealedBox(key), 0, 0
 for f in sorted(pathlib.Path("sealed").rglob("*.box")) if os.path.isdir("sealed") else []:
     k = str(f.relative_to("sealed"))[:-4]
-    if not re.fullmatch(r"[a-z0-9-]+/[a-z0-9-]+\.(mp4|vtt)", k):
+    if not re.fullmatch(r"[a-z0-9-]+/[a-z0-9-]+\.(mp4|vtt|tar\.gz)", k):
         sys.exit(f"::error::Unexpected name {k}")
     data = box.decrypt(f.read_bytes())
     if size(k) == len(data):
         same += 1
         continue
-    s3.put_object(Bucket=BUCKET, Key=k, Body=data, ContentType="video/mp4" if k.endswith("mp4") else "text/vtt; charset=utf-8")
+    s3.put_object(Bucket=BUCKET, Key=k, Body=data, ContentType={"mp4": "video/mp4", "vtt": "text/vtt; charset=utf-8"}.get(k[-3:], "application/gzip"))
     if size(k) != len(data):
         sys.exit(f"::error::{k} has the wrong size after upload")
     up += 1
+# A renamed lesson's first copy, uploaded by mistake on 2026-12-23.
+for k in ("iam-season-3/1-1-control-powerful-access.mp4", "iam-season-3/1-1-control-powerful-access.vtt"):
+    s3.delete_object(Bucket=BUCKET, Key=k)
 n = sum(p["KeyCount"] for p in s3.get_paginator("list_objects_v2").paginate(Bucket=BUCKET))
+c = {}
+for p in s3.get_paginator("list_objects_v2").paginate(Bucket=BUCKET):
+    for o in p.get("Contents", []):
+        c[o["Key"].split("/")[0]] = c.get(o["Key"].split("/")[0], 0) + 1
+print("::notice title=courses::" + ", ".join(f"{a} {b}" for a, b in sorted(c.items())))
 print(f"::notice title=result::uploaded {up}, already there {same}, files in bucket {n}")
