@@ -35,3 +35,6 @@ h1_2           warm     words 1.00 happy 0.21 pitch 226 2.43 s | Nature took mil
 h2_0           warm     words 1.00 happy 0.49 pitch 221 2.8 s | So tonight, close your eyes and listen, little one. | So tonight, close your eyes and listen, little one.
 h2_1           curious  words 1.00 happy 0.65 pitch 339 0.76 s | Who knows? | Who knows?
 h2_2           curious  words 1.00 happy 0.23 pitch 253 2.55 s | Somebody soft may be flying by, to say goodnight. | Somebody soft may be flying by, to say goodnight.
+
+all lines:
+c1_0           excited  words 0.99 happy 0.89 pitch 275 4.08 s | Oops! Look! She flew right into a branch! Ouch, again! | Oops, look, she flew right into a branch.  Ouch, again.

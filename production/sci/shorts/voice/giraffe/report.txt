@@ -34,3 +34,6 @@ h1_2           warm     words 1.00 happy 0.21 pitch 226 2.43 s | Nature took mil
 h2_0           warm     words 1.00 happy 0.13 pitch 216 1.83 s | So if something is too high for you today, | So if something is too high for you today...
 h2_1           warm     words 1.00 happy 0.79 pitch 216 1.33 s | don't you worry, little one. | Don't you worry, little one.
 h2_2           warm     words 1.00 happy 0.68 pitch 206 1.11 s | You're still growing, too. | You're still growing, too.
+
+all lines:
+d1_0           curious  words 0.99 happy 0.31 pitch 295 4.56 s | Now he's thirsty. But the water is so low! So he does the splits! | Now he's thirsty, but the water is so low.  So he does the splits.

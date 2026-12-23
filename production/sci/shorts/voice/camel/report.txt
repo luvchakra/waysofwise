@@ -36,3 +36,7 @@ h2_0           warm     words 1.00 happy 0.74 pitch 269 1.65 s | So when the way
 h2_1           warm     words 1.00 happy 0.40 pitch 222 1.03 s | think of the camel. | Think of the camel.
 h2_2           warm     words 1.00 happy 0.77 pitch 248 2.02 s | One soft step, and then another. | one soft step, and then another.
 h2_3           warm     words 1.00 happy 0.43 pitch 304 0.82 s | You'll get there too. | You'll get there too.
+
+all lines:
+f3_0           excited  words 1.00 happy 0.52 pitch 264 3.17 s | So let's give her big, wide feet, as soft as cushions! | So let's give her big wide feet as soft as cushions.
+r1_0           excited  words 0.97 happy 0.16 pitch 245 4.33 s | Squishy feet! A nose that shuts! Curtains for her eyes! And a lunch box on her back! | Squishy feet, a nose that shuts, curtains for her eyes, and a lint box on her back.
