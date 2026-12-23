@@ -40,4 +40,4 @@ jobs:
       - run: python3 rerender/batch_r2.py --shard ${{ matrix.shard }} --shards 16 --only "${{ inputs.only }}" ${{ inputs.force && '--force' || '' }} ${{ inputs.review && '--review' || '' }}
       - if: always()
         uses: actions/upload-artifact@v4
-        with: {name: 'logs-${{ matrix.shard }}', path: 'production/whisker/framework/work/*.log', if-no-files-found: ignore, retention-days: 7}
+        with: {name: 'logs-${{ matrix.shard }}', path: 'production/whisker/framework/work/*.log', if-no-files-found: ignore, retention-days: 2}

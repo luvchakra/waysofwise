@@ -147,7 +147,7 @@ publish → phone copy to Kunal → JSON `len` (+ `added`, `flag` if new) → HL
 | Superstitions | `superstitions-rerender.yml` (`render/superstitions-*`) | `superstitions-publish.yml` |
 | Computers | `comp-blockpur.yml` on the kit branch (renders ids in `episodes.txt`; `[skip ci]` skips) | new eps: `upload-media.yml` via a `media/` branch; remakes: `comp-publish.yml` (`publish/comp-*`) |
 | Vedas | Duet's own pipeline (`production/vedas/`) | — |
-| All | `hls.yml` (HLS 360p/540p/full; runs after every publish, or dispatch `only=<ids> force=true`), `fulltext.yml` (admin "Full text" copy), `media-audit.yml` (push `audit/<name>`; report committed back), `caption-guard.yml`, `hindi-guard.yml`, `rules-docs.yml`, `hindi-earcheck.yml`, `num-phone.yml` (phone copies) | |
+| All | `hls.yml` (HLS 360p/540p/full; runs after every publish and every 6 hours, starting machines only when an episode is out of date, or dispatch `only=<ids> force=true`), `fulltext.yml` (admin "Full text" copy), `media-audit.yml` (push `audit/<name>`; report committed back), `caption-guard.yml`, `hindi-guard.yml`, `rules-docs.yml`, `hindi-earcheck.yml`, `num-phone.yml` (phone copies) | |
 
 Gotchas: pushing the trigger file again cancels a running render (cancel-in-progress). A workflow needs to be on
 `main` to be dispatched. Cloud containers can't download Actions artifacts; workflows commit results back to the branch.

@@ -1,6 +1,7 @@
 """Make the "Full text" copy of every episode and upload it to R2 text/<key> (run by .github/workflows/fulltext.yml).
 
-  python3 production/tools/fulltext_batch.py [--shard I --shards N] [--only ep01,wos03] [--force]
+  python3 production/tools/fulltext_batch.py [--shard I --shards N] [--only ep01,wos03] [--force] [--plan]
+--plan makes nothing: it prints the shards that have an episode to make, as JSON on the last line ("[]" = all up to date).
 
 Reads <key> (and clean/<key> for Vedas/Science) from R2, renders with fulltext.py, uploads text/<key>.
 Skips episodes whose text/<key> is newer than both <key> and clean/<key> (so a replaced captioned or clean
@@ -11,7 +12,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fulltext as F
 
 p = argparse.ArgumentParser(); p.add_argument('--shard', type=int, default=0); p.add_argument('--shards', type=int, default=1)
-p.add_argument('--only', default=''); p.add_argument('--force', action='store_true'); a = p.parse_args()
+p.add_argument('--only', default=''); p.add_argument('--force', action='store_true')
+p.add_argument('--plan', action='store_true'); a = p.parse_args()
 EP = f"https://{os.environ['R2_ACCOUNT_ID']}.r2.cloudflarestorage.com"; B = os.environ['R2_BUCKET']
 def aws(*args, check=True): return subprocess.run(['aws', '--endpoint-url', EP, '--region', 'auto', *args], check=check, capture_output=True, text=True)
 
@@ -19,7 +21,7 @@ ids = []
 for f in ('episodes.json', 'vedas.json', 'science.json', 'eng.json', 'sci.json', 'comp.json', 'num.json', 'mon.json'):
     ids += [e['id'] for e in json.load(open(os.path.join(F.ROOT, f))) if e.get('video')]
 if a.only: ids = [i for i in ids if i in a.only.split(',')]
-ids = [i for n, i in enumerate(ids) if n % a.shards == a.shard]
+if not a.plan: ids = [i for n, i in enumerate(ids) if n % a.shards == a.shard]
 def listing(prefix, delim=False):
     out, tok = {}, None
     while True:
@@ -32,6 +34,11 @@ mod = {**listing('', True), **listing('vedas/'), **listing('science/'), **listin
 def fresh(key):
     t = mod.get(f'text/{key}')
     return bool(t) and t > mod.get(key, '') and t > mod.get(f'clean/{key}', '')
+if a.plan:
+    keys = [(n % a.shards, i, F.episode(i)['key']) for n, i in enumerate(ids)]
+    todo = [(n, i) for n, i, key in keys if key in mod and (a.force or not fresh(key))]
+    print('to make:', ', '.join(i for _, i in todo) or 'nothing')
+    print(json.dumps(sorted({n for n, _ in todo}))); sys.exit(0)
 done, failed = [], []
 for i in ids:
     e = F.episode(i); key = e['key']

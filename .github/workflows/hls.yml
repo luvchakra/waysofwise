@@ -2,14 +2,15 @@
 # R2 hls/<base>/ (production/tools/hls_batch.py). The player (season.html) switches to it on its own once an
 # episode's master.m3u8 is there; until then, and as a fallback, it plays the mp4.
 # Uses the same R2 secrets as "Full text videos". Each run re-makes only episodes whose mp4 is newer than their HLS
-# copy, so replaced episodes (e.g. a Whisker redraw) catch up on their own every 2 hours. "force" re-makes regardless.
-# The "cors" job lets the site's own pages read from the bucket (GET/HEAD with Range, origin waysofwise.com only), so
+# copy, so replaced episodes (e.g. a Whisker redraw) catch up on their own. "force" re-makes regardless.
+# The "plan" job looks for out-of-date episodes first; the encoding machines start only for the shards that have one.
+# Its "cors" step lets the site's own pages read from the bucket (GET/HEAD with Range, origin waysofwise.com only), so
 # pieces load straight from R2 instead of through Vercel. It needs an R2 token with bucket settings access; if the
-# token can't, the job warns and the player keeps using the site's /r2/ path.
+# token can't, the step warns and the player keeps using the site's /r2/ path.
 name: Adaptive streaming
 on:
   schedule:
-    - cron: '47 */2 * * *'
+    - cron: '47 */6 * * *'
   # GitHub's schedule is best-effort and skipped runs for hours on 2026-12-14/15, so a published video kept its old
   # copy. Also run right after any publish/upload finishes (only out-of-date episodes are re-made).
   workflow_run:
@@ -29,12 +30,20 @@ env:
   AWS_REQUEST_CHECKSUM_CALCULATION: when_required
   AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
 jobs:
-  cors:
+  plan:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    continue-on-error: true
+    outputs: {shards: '${{ steps.plan.outputs.shards }}'}
     steps:
-      - run: |
+      - uses: actions/checkout@v4
+      - id: plan
+        env: {ONLY: '${{ inputs.only }}'}
+        run: |
+          python3 production/tools/hls_batch.py --plan --shards 16 --only "$ONLY" ${{ inputs.force && '--force' || '' }} > plan.txt || { cat plan.txt; exit 1; }
+          cat plan.txt; echo "shards=$(tail -n 1 plan.txt)" >> "$GITHUB_OUTPUT"
+      - name: cors
+        continue-on-error: true
+        run: |
           cat > cors.json <<'J'
           {"CORSRules": [{"AllowedOrigins": ["https://waysofwise.com"], "AllowedMethods": ["GET", "HEAD"], "AllowedHeaders": ["range"],
             "ExposeHeaders": ["Content-Length", "Content-Range", "Accept-Ranges"], "MaxAgeSeconds": 86400}]}
@@ -44,11 +53,13 @@ jobs:
           aws --endpoint-url "$EP" --region auto s3api put-bucket-cors --bucket "$R2_BUCKET" --cors-configuration file://cors.json \
             && echo "CORS set" || echo "::warning::Could not set CORS on the bucket (token lacks bucket settings access). Pieces go through /r2/ on the site."
   encode:
+    needs: plan
+    if: needs.plan.outputs.shards != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
       fail-fast: false
-      matrix: {shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}
+      matrix: {shard: '${{ fromJSON(needs.plan.outputs.shards) }}'}
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg

@@ -1,6 +1,7 @@
 """Make the adaptive-streaming (HLS) copy of every episode and upload it to R2 hls/<base>/ (run by .github/workflows/hls.yml).
 
-  python3 production/tools/hls_batch.py [--shard I --shards N] [--only ep01,wos03] [--force]
+  python3 production/tools/hls_batch.py [--shard I --shards N] [--only ep01,wos03] [--force] [--plan]
+--plan makes nothing: it prints the shards that have an episode to make, as JSON on the last line ("[]" = all up to date).
 
 For each episode video in R2 (<key> = ep01.mp4, vedas/v01.mp4, science/wos01.mp4, eng/eng01.mp4, sci/sci01.mp4, comp/cmp01.mp4, num/num01.mp4, mon/mon01.mp4, and dubs such as hi/ep01.mp4) it
 makes 2 or 3 quality levels, cut into 4-second pieces, so the player can switch between them as the connection
@@ -50,7 +51,8 @@ def encode(src, out):
 
 def main():
     p = argparse.ArgumentParser(); p.add_argument('--shard', type=int, default=0); p.add_argument('--shards', type=int, default=1)
-    p.add_argument('--only', default=''); p.add_argument('--force', action='store_true'); a = p.parse_args()
+    p.add_argument('--only', default=''); p.add_argument('--force', action='store_true')
+    p.add_argument('--plan', action='store_true'); a = p.parse_args()
     EP = f"https://{os.environ['R2_ACCOUNT_ID']}.r2.cloudflarestorage.com"; B = os.environ['R2_BUCKET']
     def aws(*args, check=True): return subprocess.run(['aws', '--endpoint-url', EP, '--region', 'auto', *args], check=check, capture_output=True, text=True)
     def listing(prefix, delim=False):
@@ -71,15 +73,21 @@ def main():
     if a.only:
         want = set(a.only.split(','))
         jobs = [j for j in jobs if j[0] in want or j[0].split(':')[0] in want]
-    jobs = [j for n, j in enumerate(jobs) if n % a.shards == a.shard]
+    every = jobs
+    if not a.plan: jobs = [j for n, j in enumerate(jobs) if n % a.shards == a.shard]
     langs = sorted({k.split('/')[0] for _, k in jobs if k.count('/') and k.split('/')[0] not in ('vedas', 'science', 'eng', 'sci', 'comp', 'num', 'mon')})
     mod = {**listing('', True), **listing('vedas/'), **listing('science/'), **listing('eng/'), **listing('sci/'), **listing('comp/'), **listing('num/'), **listing('mon/'), **{k: v for l in langs for k, v in listing(l + '/').items()}}
     masters = {k: v for k, v in listing('hls/').items() if k.endswith('/master.m3u8')}
+    def fresh(key): return not a.force and masters.get(f'hls/{key[:-4]}/master.m3u8', '') > mod[key]
+    if a.plan:
+        todo = [(n % a.shards, jid) for n, (jid, key) in enumerate(every) if key in mod and not fresh(key)]
+        print('to make:', ', '.join(jid for _, jid in todo) or 'nothing')
+        print(json.dumps(sorted({n for n, _ in todo}))); return
     done, failed = [], []
     for jid, key in jobs:
         base = key[:-4]; mk = f'hls/{base}/master.m3u8'
         if key not in mod: print('skip', jid, '(no video in R2)', flush=True); continue
-        if not a.force and masters.get(mk, '') > mod[key]: print('skip', jid, flush=True); continue
+        if fresh(key): print('skip', jid, flush=True); continue
         try:
             with tempfile.TemporaryDirectory() as d:
                 src, out = os.path.join(d, 'src.mp4'), os.path.join(d, 'out')
