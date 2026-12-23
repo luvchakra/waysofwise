@@ -35,9 +35,20 @@ for f in sorted(pathlib.Path("sealed").rglob("*.box")) if os.path.isdir("sealed"
     if size(k) != len(data):
         sys.exit(f"::error::{k} has the wrong size after upload")
     up += 1
-# A renamed lesson's first copy, uploaded by mistake on 2026-12-23.
-for k in ("iam-season-3/1-1-control-powerful-access.mp4", "iam-season-3/1-1-control-powerful-access.vtt"):
-    s3.delete_object(Bucket=BUCKET, Key=k)
+# A course sent whole replaces the one before it: a lesson file no longer in it (a renamed lesson) goes.
+kept = {}
+for f in pathlib.Path("sealed").rglob("*.mp4.box") if os.path.isdir("sealed") else []:
+    kept.setdefault(f.parent.name, set()).add(f.name[:-8])
+gone = []
+for course, names in kept.items():
+    if len(names) < 8:
+        continue
+    for o in s3.list_objects_v2(Bucket=BUCKET, Prefix=course + "/").get("Contents", []):
+        if o["Key"].split("/")[1].rsplit(".", 1)[0] not in names:
+            s3.delete_object(Bucket=BUCKET, Key=o["Key"])
+            gone.append(o["Key"])
+if gone:
+    print("::notice title=removed::" + ", ".join(gone))
 n = sum(p["KeyCount"] for p in s3.get_paginator("list_objects_v2").paginate(Bucket=BUCKET))
 c = {}
 for p in s3.get_paginator("list_objects_v2").paginate(Bucket=BUCKET):
