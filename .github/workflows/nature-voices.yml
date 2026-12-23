@@ -1,0 +1,50 @@
+# The narrator of "How Nature Built It" (production/sci/shorts/act.py): Heart's sound, acted by an open voice model.
+# Runs when the words, the clips or the voice code change on a claude/** branch, and commits the lines to
+# production/sci/shorts/voice/<episode>/ on that branch. No keys, no credits.
+name: Nature narrator
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['production/sci/shorts/act.py', 'production/sci/shorts/script_*.py', 'production/sci/shorts/ref_*.wav', '.github/workflows/nature-voices.yml']
+permissions: {contents: read}
+concurrency:
+  group: nature-voices-${{ github.ref }}
+  cancel-in-progress: true
+env: {EPISODE: gecko}
+jobs:
+  act:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        ref: [smile, smile2]
+        part: [0, 1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts==0.1.7 "setuptools<81" faster-whisper==1.2.1 'av<14'
+      - run: python3 production/sci/shorts/act.py script_$EPISODE make ${{ matrix.ref }} ${{ matrix.part }} 5 out
+      - uses: actions/upload-artifact@v4
+        with: {name: 'lines-${{ matrix.ref }}-${{ matrix.part }}', path: out}
+  save:
+    needs: act
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: got, merge-multiple: true}
+      - run: |
+          python3 production/sci/shorts/act.py script_$EPISODE pick got production/sci/shorts/voice/$EPISODE
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add production/sci/shorts/voice
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Narrator lines: $EPISODE (${GITHUB_SHA::7})"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
