@@ -37,7 +37,7 @@ lines(EP, [
 scene(EP, 'dead', ['a1', 'a2'], 'monty ira', tod='night', hold={'monty': 'torch_dead'}, music='playful')
 scene(EP, 'sold', ['a3', 'a4'], 'cobbler ira monty', 'toyshop', plain=True, sign='TOYS & MORE', hold={'ira': 'water', 'monty': 'torch_dead'})
 cliffhanger(EP, ['a5'], 'monty ira', 'toyshop', plain=True, sign='TOYS & MORE', hold={'monty': 'torch_dead', 'ira': 'water'})
-paheli(EP, 'i1', ['Thin as a leaf,', 'often thrown away.', 'It makes a big', 'shopkeeper listen.'])
+paheli(EP, 'i1', ['Thin as a leaf,', 'often thrown away.', 'It makes a big', 'shopkeeper listen.'], reel=False)
 wakes(EP, 'c1')
 teach(EP, 'mrp', ['c2', 'b1', 'c3'], [('c2', 0.1, ('row', dict(items=[('water', 'MRP ₹20'), (('big', dict(txt='₹25', col='#ff9fb0')), 'he asked')])), None), ('b1', 0.0, None, 'MRP = the most he can ask'), ('c3', 'the law', None, '25 - 20 = 5 to give back')], who='chavanni ira', music='wise')
 teach(EP, 'date', ['b2', 'c4'], [('c4', 0.2, ('row', dict(items=[('milk', 'milk'), ('medicine', 'medicine'), ('toffee', 'sweets')])), 'Best before: check it', 5.0)], who='chavanni monty', reel=False)

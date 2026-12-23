@@ -193,8 +193,11 @@ def cliffhanger(EP, ids, who='monty ira', where='room', **kw):
     return s
 
 
-def paheli(EP, lid, lines4):
-    return S.paheli_shot(EP, lid, lines4, EP.T)
+def paheli(EP, lid, lines4, reel=True):
+    """The riddle on the fridge board. reel=False: a long episode leaves it out of the Reel copy (its answer is in wakes)."""
+    s = S.paheli_shot(EP, lid, lines4, EP.T)
+    s.reel = reel
+    return s
 
 
 def wakes(EP, c_lid, reel=False):

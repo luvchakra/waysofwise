@@ -18,7 +18,22 @@ Nani's gullak. Season 1 (Classes 1 to 5) titles are in `money.html` (`plan`); ke
   `REEL_CUT` / `REEL_LINES` block.
 - Crossovers are introduced by the narrator (mon06: Shunya from The Ways of Numbers).
 
+## Intermediate and Advanced (mon11 to mon30, made 2026-12-23)
+- Full length, as long as Basic (Kunal: "don't compromise on episodes length"): 4:10 to 5:02. Titles are the plan in `money.html`.
+- A story file is mostly story: `mon/lesson.py` (lines with a mood each, `scene`, `cliffhanger`, `paheli`, `wakes`, `teach`,
+  `finish`) works out who looks where, faces, arms and places. `mon/figs.py` draws the money boards (bars, bills, cards,
+  dots, flows); `mon/town.py` has the road, toy shop, park, shop front and more things to hold.
+- Look before paying for voices: `python3 preview.py mon11` gives pictures of every shot, the scene check, the length and
+  the letters ElevenLabs will charge for. `PREVIEW_VOICES=1` does the same with the recorded voices.
+- Sums are round and worked out in the story file's first lines. Real rates are only ever said to be examples.
+- Continuity: if somebody holds the gullak, take it off the shelf (`gullak_on=False`). After mon30 the old one is broken and
+  the children's own gullak is yellow (`newgullak`, `gullak_col`).
+- A Reel copy that is too long first leaves out the riddle: `paheli(..., reel=False)`.
+
 ## Voices (ElevenLabs, from mon02)
+- Whole levels, the cheapest way: `eleven_takes.py` plans one long take per voice, "Money voices" (push `voices/mon-*`) hears
+  every word, `eleven_cut.py` cuts the lines, and the same workflow listens to every cut line (`eleven/listen.txt`) for
+  `eleven_cut.py --check`. Edges it can't find go in `eleven/cuts.json`. Raw takes are never made twice.
 - `eleven/voices.json`: narrator, chavanni, ira, monty, mumma, papa, dheeru, kulfi, gopal, shunya. mon01 keeps its
   first voices. Model `eleven_v3`, voice_settings stability 0.5, one take per call.
 - Cheapest way: one combined take per voice per episode (lines joined by blank lines), cut at the word times the
