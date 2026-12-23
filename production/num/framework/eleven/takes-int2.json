@@ -1,0 +1,710 @@
+[
+ {
+  "name": "int2_babloo1",
+  "role": "babloo",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "lines": [
+   {
+    "ep": "num11",
+    "id": "m1",
+    "text": "शून्य, does anything else live down there, on your left?",
+    "file": "eleven/mp3/babloo_9ff4af844e1b32e2.mp3"
+   },
+   {
+    "ep": "num12",
+    "id": "m2",
+    "text": "How many factors does it have, all together?",
+    "file": "eleven/mp3/babloo_ac2024b80bbd79f4.mp3"
+   },
+   {
+    "ep": "num12",
+    "id": "n2",
+    "text": "Even the number on my jersey? Ten?",
+    "file": "eleven/mp3/babloo_978147db49bf0c88.mp3"
+   },
+   {
+    "ep": "num12",
+    "id": "r3",
+    "text": "I'll find one today! Thirteen! Oh. Somebody found it already.",
+    "file": "eleven/mp3/babloo_9c2549648c23f21c.mp3"
+   },
+   {
+    "ep": "num13",
+    "id": "m1",
+    "text": "Why don't we just ask the drivers?",
+    "file": "eleven/mp3/babloo_4d5fdab9de7f217d.mp3"
+   },
+   {
+    "ep": "num13",
+    "id": "n1",
+    "text": "And when do they come together after that? I want a party too!",
+    "file": "eleven/mp3/babloo_e5fbe6ce57078818.mp3"
+   },
+   {
+    "ep": "num13",
+    "id": "w4",
+    "text": "Twelve and twelve. Day twenty four!",
+    "file": "eleven/mp3/babloo_e34d025f4fd0fed1.mp3"
+   },
+   {
+    "ep": "num13",
+    "id": "r3",
+    "text": "I've drawn twelve circles on the wall. I cross one out every night.",
+    "file": "eleven/mp3/babloo_ab61a7a1265667cb.mp3"
+   },
+   {
+    "ep": "num14",
+    "id": "m3",
+    "text": "I always thought दादी just guessed.",
+    "file": "eleven/mp3/babloo_e126fcc37f784875.mp3"
+   },
+   {
+    "ep": "num14",
+    "id": "n2",
+    "text": "Don't panic. In every three cups, two are milk and one is water.",
+    "file": "eleven/mp3/babloo_29e94962d482a5a0.mp3"
+   },
+   {
+    "ep": "num14",
+    "id": "n3",
+    "text": "Eight of milk and four of water. No puddles today!",
+    "file": "eleven/mp3/babloo_de6325bea8f5ff5f.mp3"
+   },
+   {
+    "ep": "num14",
+    "id": "r1",
+    "text": "Dadi's umbrella! She's coming back! Quick, pour, pour!",
+    "file": "eleven/mp3/babloo_03c576726170da9a.mp3"
+   },
+   {
+    "ep": "num15",
+    "id": "m1",
+    "text": "But the sign said fifty and fifty. I'm sure I added it right.",
+    "file": "eleven/mp3/babloo_e8a0724e85c70b75.mp3"
+   },
+   {
+    "ep": "num15",
+    "id": "n2",
+    "text": "So it's still a good sale. It's just not a free one.",
+    "file": "eleven/mp3/babloo_f804a8237998228e.mp3"
+   },
+   {
+    "ep": "num16",
+    "id": "m1",
+    "text": "The goat is coming closer. One step. Now two.",
+    "file": "eleven/mp3/babloo_ddc6a532fb936469.mp3"
+   },
+   {
+    "ep": "num16",
+    "id": "n1",
+    "text": "But how will you get in, गिल्ली? You've closed every side.",
+    "file": "eleven/mp3/babloo_2468234958688abc.mp3"
+   },
+   {
+    "ep": "num16",
+    "id": "r3",
+    "text": "You measure. I'll talk to the goat. I'm good with goats.",
+    "file": "eleven/mp3/babloo_658713dd6f1b30d4.mp3"
+   },
+   {
+    "ep": "num17",
+    "id": "m2",
+    "text": "It doesn't fit. And I cut these sticks myself. I was so proud.",
+    "file": "eleven/mp3/babloo_16ec8d9ef069ddc6.mp3"
+   },
+   {
+    "ep": "num17",
+    "id": "n1",
+    "text": "The top of my kite is a triangle. Its point is eighty degrees, and the two sides are equal.",
+    "file": "eleven/mp3/babloo_c53fcb670ae5270c.mp3"
+   },
+   {
+    "ep": "num17",
+    "id": "r2",
+    "text": "Everyone else is flying already.",
+    "file": "eleven/mp3/babloo_1242366dd4a00a88.mp3"
+   },
+   {
+    "ep": "num18",
+    "id": "w4",
+    "text": "Take one box off both sides! Now two boxes are six kilos. So one box is three!",
+    "file": "eleven/mp3/babloo_e520fc96bb84c97f.mp3"
+   },
+   {
+    "ep": "num18",
+    "id": "r1",
+    "text": "Do you think there's gold inside?",
+    "file": "eleven/mp3/babloo_c6bc9c77b68574ae.mp3"
+   },
+   {
+    "ep": "num19",
+    "id": "m1",
+    "text": "So I'm not really a fifty batter. I'm a fourteen batter.",
+    "file": "eleven/mp3/babloo_1899c4aee38ed88a.mp3"
+   },
+   {
+    "ep": "num19",
+    "id": "r1",
+    "text": "Fifty is bigger than anything नूर ever made. What's there to choose?",
+    "file": "eleven/mp3/babloo_b2e0217eadfbb6c9.mp3"
+   },
+   {
+    "ep": "num20",
+    "id": "m3",
+    "text": "What king?",
+    "file": "eleven/mp3/babloo_afee3a92083a829d.mp3"
+   }
+  ],
+  "prompt": "शून्य, does anything else live down there, on your left?\n\nHow many factors does it have, all together?\n\nEven the number on my jersey? Ten?\n\nI'll find one today! Thirteen! Oh. Somebody found it already.\n\nWhy don't we just ask the drivers?\n\nAnd when do they come together after that? I want a party too!\n\nTwelve and twelve. Day twenty four!\n\nI've drawn twelve circles on the wall. I cross one out every night.\n\nI always thought दादी just guessed.\n\nDon't panic. In every three cups, two are milk and one is water.\n\nEight of milk and four of water. No puddles today!\n\nDadi's umbrella! She's coming back! Quick, pour, pour!\n\nBut the sign said fifty and fifty. I'm sure I added it right.\n\nSo it's still a good sale. It's just not a free one.\n\nThe goat is coming closer. One step. Now two.\n\nBut how will you get in, गिल्ली? You've closed every side.\n\nYou measure. I'll talk to the goat. I'm good with goats.\n\nIt doesn't fit. And I cut these sticks myself. I was so proud.\n\nThe top of my kite is a triangle. Its point is eighty degrees, and the two sides are equal.\n\nEveryone else is flying already.\n\nTake one box off both sides! Now two boxes are six kilos. So one box is three!\n\nDo you think there's gold inside?\n\nSo I'm not really a fifty batter. I'm a fourteen batter.\n\nFifty is bigger than anything नूर ever made. What's there to choose?\n\nWhat king?"
+ },
+ {
+  "name": "int2_shunya1",
+  "role": "shunya",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "lines": [
+   {
+    "ep": "num11",
+    "id": "m2",
+    "text": "Lots! Snowy mountain towns. The floors under a lift. Even the deep sea, counted down from the top of the water.",
+    "file": "eleven/mp3/shunya_6d8ef9aea14c57a4.mp3"
+   },
+   {
+    "ep": "num12",
+    "id": "n1",
+    "text": "Here's my favourite secret. Break any number as small as it goes, and you always find primes inside.",
+    "file": "eleven/mp3/shunya_f65c43e783981a29.mp3"
+   },
+   {
+    "ep": "num12",
+    "id": "n3",
+    "text": "And twelve is two times two times three. Primes are the bricks. The other numbers are the houses.",
+    "file": "eleven/mp3/shunya_1643b6c52f90904e.mp3"
+   },
+   {
+    "ep": "num12",
+    "id": "r2",
+    "text": "They never run out. People are still hunting for bigger ones, with huge computers, this very minute.",
+    "file": "eleven/mp3/shunya_0943dad3c819dd9d.mp3"
+   },
+   {
+    "ep": "num13",
+    "id": "n2",
+    "text": "On day twelve they both begin again, side by side. So it takes twelve more days.",
+    "file": "eleven/mp3/shunya_5cafe7958a3d27ba.mp3"
+   },
+   {
+    "ep": "num14",
+    "id": "m4",
+    "text": "She did, once, a long time ago. Then she wrote it down in the खाता.",
+    "file": "eleven/mp3/shunya_1804e77fdd35feff.mp3"
+   },
+   {
+    "ep": "num15",
+    "id": "m2",
+    "text": "You did. But they weren't fifty of the same thing. The first was half of two hundred. The second was half of one hundred.",
+    "file": "eleven/mp3/shunya_e3501273966fec1f.mp3"
+   },
+   {
+    "ep": "num15",
+    "id": "w4",
+    "text": "He saves one hundred and fifty out of two hundred. That's seventy five out of every hundred. Seventy five percent!",
+    "file": "eleven/mp3/shunya_9569569aef4770a7.mp3"
+   },
+   {
+    "ep": "num16",
+    "id": "n3",
+    "text": "And look. Sixteen metres around, sixteen squares inside. The same number, but not the same thing at all.",
+    "file": "eleven/mp3/shunya_fa9ec7600a858147.mp3"
+   },
+   {
+    "ep": "num17",
+    "id": "w4",
+    "text": "Eighty from one eighty leaves one hundred. Share it by two. Fifty degrees each!",
+    "file": "eleven/mp3/shunya_e4bac2b0bc84a95e.mp3"
+   },
+   {
+    "ep": "num18",
+    "id": "m2",
+    "text": "Then it would tip over. A balance likes to be fair. Whatever you do on one side, you do on the other.",
+    "file": "eleven/mp3/shunya_2898149f45d54247.mp3"
+   },
+   {
+    "ep": "num19",
+    "id": "m3",
+    "text": "नूर is right. One number can't tell the whole story. Always look at the scores too.",
+    "file": "eleven/mp3/shunya_93ee618d869cde7d.mp3"
+   },
+   {
+    "ep": "num19",
+    "id": "w4",
+    "text": "One hundred and ten, shared by five. Twenty two. It goes up, but only a little.",
+    "file": "eleven/mp3/shunya_5164b98441ead234.mp3"
+   },
+   {
+    "ep": "num20",
+    "id": "n2",
+    "text": "It always is. The next square alone holds more than all the squares before it.",
+    "file": "eleven/mp3/shunya_88f6b0daed1a4cbf.mp3"
+   },
+   {
+    "ep": "num20",
+    "id": "m2",
+    "text": "That's just what the king said, in the old story.",
+    "file": "eleven/mp3/shunya_75bc06d06ae8bfc9.mp3"
+   },
+   {
+    "ep": "num20",
+    "id": "m4",
+    "text": "The one who promised this very prize to the man who gave him chess. He laughed at first, too.",
+    "file": "eleven/mp3/shunya_842530a6890daf3c.mp3"
+   },
+   {
+    "ep": "num20",
+    "id": "r3",
+    "text": "Doubling is very quiet at first, दादी. Then it roars.",
+    "file": "eleven/mp3/shunya_5fdc953ec3b282ae.mp3"
+   }
+  ],
+  "prompt": "Lots! Snowy mountain towns. The floors under a lift. Even the deep sea, counted down from the top of the water.\n\nHere's my favourite secret. Break any number as small as it goes, and you always find primes inside.\n\nAnd twelve is two times two times three. Primes are the bricks. The other numbers are the houses.\n\nThey never run out. People are still hunting for bigger ones, with huge computers, this very minute.\n\nOn day twelve they both begin again, side by side. So it takes twelve more days.\n\nShe did, once, a long time ago. Then she wrote it down in the खाता.\n\nYou did. But they weren't fifty of the same thing. The first was half of two hundred. The second was half of one hundred.\n\nHe saves one hundred and fifty out of two hundred. That's seventy five out of every hundred. Seventy five percent!\n\nAnd look. Sixteen metres around, sixteen squares inside. The same number, but not the same thing at all.\n\nEighty from one eighty leaves one hundred. Share it by two. Fifty degrees each!\n\nThen it would tip over. A balance likes to be fair. Whatever you do on one side, you do on the other.\n\nनूर is right. One number can't tell the whole story. Always look at the scores too.\n\nOne hundred and ten, shared by five. Twenty two. It goes up, but only a little.\n\nIt always is. The next square alone holds more than all the squares before it.\n\nThat's just what the king said, in the old story.\n\nThe one who promised this very prize to the man who gave him chess. He laughed at first, too.\n\nDoubling is very quiet at first, दादी. Then it roars."
+ },
+ {
+  "name": "int2_noor1",
+  "role": "noor",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "lines": [
+   {
+    "ep": "num11",
+    "id": "m3",
+    "text": "So you're the ground floor, शून्य. Everybody counts from you, up or down.",
+    "file": "eleven/mp3/noor_719cb3e661f39d16.mp3"
+   },
+   {
+    "ep": "num11",
+    "id": "w4",
+    "text": "Warmer means hop to the right. Six hops from minus eight. Minus two!",
+    "file": "eleven/mp3/noor_376401e8cb817023.mp3"
+   },
+   {
+    "ep": "num11",
+    "id": "r3",
+    "text": "Five hops to the right, and you're back at zero.",
+    "file": "eleven/mp3/noor_2e3b09f1f3abc2c6.mp3"
+   },
+   {
+    "ep": "num12",
+    "id": "m3",
+    "text": "One and twelve. Two and six. Three and four. Six factors, and they come in pairs!",
+    "file": "eleven/mp3/noor_052f77fedc8dd8a3.mp3"
+   },
+   {
+    "ep": "num12",
+    "id": "w4",
+    "text": "Two and five! Two fives are ten, and neither of them can be broken any more.",
+    "file": "eleven/mp3/noor_609010135192898d.mp3"
+   },
+   {
+    "ep": "num12",
+    "id": "r1",
+    "text": "शून्य, are there many primes?",
+    "file": "eleven/mp3/noor_e2a0257664d84244.mp3"
+   },
+   {
+    "ep": "num13",
+    "id": "m3",
+    "text": "Then we'll have to find it ourselves. We'll write down every day they come.",
+    "file": "eleven/mp3/noor_8f88ef8738978b7e.mp3"
+   },
+   {
+    "ep": "num13",
+    "id": "n3",
+    "text": "And then thirty six, and forty eight. They'll keep on meeting for ever.",
+    "file": "eleven/mp3/noor_0490bf8873c4d6ce.mp3"
+   },
+   {
+    "ep": "num13",
+    "id": "r1",
+    "text": "Nine days to go. Eight. I've never waited so long for anything.",
+    "file": "eleven/mp3/noor_d7c897ffedbda574.mp3"
+   },
+   {
+    "ep": "num14",
+    "id": "m2",
+    "text": "It's turning brown already. It smells like a rainy evening at home!",
+    "file": "eleven/mp3/noor_d81dd2ecd2fa0eb0.mp3"
+   },
+   {
+    "ep": "num14",
+    "id": "n1",
+    "text": "Wait, more guests are coming up the lane! Now we need twelve cups of चाय.",
+    "file": "eleven/mp3/noor_042dccc5115d244e.mp3"
+   },
+   {
+    "ep": "num14",
+    "id": "w4",
+    "text": "Twelve is four threes. Each three has two cups of milk. Eight!",
+    "file": "eleven/mp3/noor_060459b3b19ebfd0.mp3"
+   },
+   {
+    "ep": "num14",
+    "id": "r2",
+    "text": "Slowly, बबलू. The sum is right. Trust it.",
+    "file": "eleven/mp3/noor_741e2ba6142afa81.mp3"
+   },
+   {
+    "ep": "num15",
+    "id": "n1",
+    "text": "So what was the real discount, all together?",
+    "file": "eleven/mp3/noor_cdbdcb7c3f27452c.mp3"
+   },
+   {
+    "ep": "num16",
+    "id": "m3",
+    "text": "Keep working, गिल्ली. Sixteen metres. Now we know exactly how much to buy.",
+    "file": "eleven/mp3/noor_92f2c395e1781d67.mp3"
+   },
+   {
+    "ep": "num16",
+    "id": "w4",
+    "text": "Fifteen metres of fence, and one gate that shuts tight. Sixteen, all the way around!",
+    "file": "eleven/mp3/noor_7d5f198c3d4433bd.mp3"
+   },
+   {
+    "ep": "num16",
+    "id": "r2",
+    "text": "Then no more guessing. How long is the whole edge, all the way around?",
+    "file": "eleven/mp3/noor_fb96f49bcd463399.mp3"
+   },
+   {
+    "ep": "num17",
+    "id": "m1",
+    "text": "Put the folded corner on the sticks. It should fit exactly twice.",
+    "file": "eleven/mp3/noor_ff08e5035b6f439e.mp3"
+   },
+   {
+    "ep": "num17",
+    "id": "n2",
+    "text": "Now both sides match. Tie the sticks tight, with a perfect corner in the middle.",
+    "file": "eleven/mp3/noor_d8c295bfb9f7489d.mp3"
+   },
+   {
+    "ep": "num17",
+    "id": "r3",
+    "text": "And we'll be the only ones who know why ours flies.",
+    "file": "eleven/mp3/noor_0e21785c352f5be7.mp3"
+   },
+   {
+    "ep": "num19",
+    "id": "m2",
+    "text": "You're both, बबलू. The average knows about most days. It doesn't know how your big day felt.",
+    "file": "eleven/mp3/noor_0058d50613f8d343.mp3"
+   },
+   {
+    "ep": "num19",
+    "id": "n1",
+    "text": "If I make thirty runs today, will my average go up?",
+    "file": "eleven/mp3/noor_cd46323ba3f5bebd.mp3"
+   },
+   {
+    "ep": "num19",
+    "id": "n3",
+    "text": "A tiny bit each. That's why I like to keep playing.",
+    "file": "eleven/mp3/noor_adf856455fedc1e8.mp3"
+   },
+   {
+    "ep": "num19",
+    "id": "r2",
+    "text": "He's right. Maybe I should just carry the water.",
+    "file": "eleven/mp3/noor_784a581c52b9815f.mp3"
+   },
+   {
+    "ep": "num20",
+    "id": "n1",
+    "text": "How much rice have we used so far? One, two, four and eight.",
+    "file": "eleven/mp3/noor_ffe9ed556b54de96.mp3"
+   },
+   {
+    "ep": "num20",
+    "id": "w4",
+    "text": "Fifteen. Just one less than the next square!",
+    "file": "eleven/mp3/noor_20b8cf892f6a77e8.mp3"
+   }
+  ],
+  "prompt": "So you're the ground floor, शून्य. Everybody counts from you, up or down.\n\nWarmer means hop to the right. Six hops from minus eight. Minus two!\n\nFive hops to the right, and you're back at zero.\n\nOne and twelve. Two and six. Three and four. Six factors, and they come in pairs!\n\nTwo and five! Two fives are ten, and neither of them can be broken any more.\n\nशून्य, are there many primes?\n\nThen we'll have to find it ourselves. We'll write down every day they come.\n\nAnd then thirty six, and forty eight. They'll keep on meeting for ever.\n\nNine days to go. Eight. I've never waited so long for anything.\n\nIt's turning brown already. It smells like a rainy evening at home!\n\nWait, more guests are coming up the lane! Now we need twelve cups of चाय.\n\nTwelve is four threes. Each three has two cups of milk. Eight!\n\nSlowly, बबलू. The sum is right. Trust it.\n\nSo what was the real discount, all together?\n\nKeep working, गिल्ली. Sixteen metres. Now we know exactly how much to buy.\n\nFifteen metres of fence, and one gate that shuts tight. Sixteen, all the way around!\n\nThen no more guessing. How long is the whole edge, all the way around?\n\nPut the folded corner on the sticks. It should fit exactly twice.\n\nNow both sides match. Tie the sticks tight, with a perfect corner in the middle.\n\nAnd we'll be the only ones who know why ours flies.\n\nYou're both, बबलू. The average knows about most days. It doesn't know how your big day felt.\n\nIf I make thirty runs today, will my average go up?\n\nA tiny bit each. That's why I like to keep playing.\n\nHe's right. Maybe I should just carry the water.\n\nHow much rice have we used so far? One, two, four and eight.\n\nFifteen. Just one less than the next square!"
+ },
+ {
+  "name": "int2_narrator1",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "ep": "num11",
+    "id": "n1",
+    "text": "Then somebody left the freezer door open, and the कुल्फ़ी began to drip.",
+    "file": "eleven/mp3/narrator_fdb4438eac0c92fe.mp3"
+   },
+   {
+    "ep": "num11",
+    "id": "q4",
+    "text": "Minus eight, and six degrees warmer. What does the screen say now?",
+    "file": "eleven/mp3/narrator_cf1ce9f0d6f8ae57.mp3"
+   },
+   {
+    "ep": "num12",
+    "id": "q4",
+    "text": "Which two prime numbers multiply together to make ten?",
+    "file": "eleven/mp3/narrator_1c8dd650ba279a19.mp3"
+   },
+   {
+    "ep": "num13",
+    "id": "q4",
+    "text": "They met on day twelve. On which day do they meet the second time?",
+    "file": "eleven/mp3/narrator_93a2b249376d974f.mp3"
+   },
+   {
+    "ep": "num14",
+    "id": "m1",
+    "text": "This time बबलू poured very slowly, one cup at a time, with his tongue between his teeth.",
+    "file": "eleven/mp3/narrator_e625758f6bf99382.mp3"
+   },
+   {
+    "ep": "num14",
+    "id": "q4",
+    "text": "Twelve cups of चाय. Two cups in every three are milk. How much milk is that?",
+    "file": "eleven/mp3/narrator_c522b15d8bcb3e8c.mp3"
+   },
+   {
+    "ep": "num15",
+    "id": "q4",
+    "text": "The ball was two hundred rupees, and he pays fifty. How many percent off is that?",
+    "file": "eleven/mp3/narrator_9dce17f5b0420ed7.mp3"
+   },
+   {
+    "ep": "num16",
+    "id": "q4",
+    "text": "Sixteen metres all the way around, and one metre is a gate. How much fence does गिल्ली need?",
+    "file": "eleven/mp3/narrator_42760fef09cf6578.mp3"
+   },
+   {
+    "ep": "num17",
+    "id": "q4",
+    "text": "The point is eighty degrees, and the other two angles are equal. How big is each one?",
+    "file": "eleven/mp3/narrator_23b14a8ae1ffc7d4.mp3"
+   },
+   {
+    "ep": "num17",
+    "id": "r1",
+    "text": "Over their heads the other kites danced and dipped, and a red one came floating down.",
+    "file": "eleven/mp3/narrator_67030f2d2b15782a.mp3"
+   },
+   {
+    "ep": "num18",
+    "id": "q4",
+    "text": "Three equal boxes balance one box and six kilos. How heavy is each box?",
+    "file": "eleven/mp3/narrator_b1cba65e6bef167e.mp3"
+   },
+   {
+    "ep": "num19",
+    "id": "q4",
+    "text": "Eighty runs in four matches, and then thirty more. What is Noor's average for five matches?",
+    "file": "eleven/mp3/narrator_7c81f5e80f0e0203.mp3"
+   },
+   {
+    "ep": "num20",
+    "id": "q4",
+    "text": "One and two and four and eight. How many grains is that all together?",
+    "file": "eleven/mp3/narrator_dd10fea5cdbe4fa7.mp3"
+   }
+  ],
+  "prompt": "Then somebody left the freezer door open, and the कुल्फ़ी began to drip.\n\nMinus eight, and six degrees warmer. What does the screen say now?\n\nWhich two prime numbers multiply together to make ten?\n\nThey met on day twelve. On which day do they meet the second time?\n\nThis time बबलू poured very slowly, one cup at a time, with his tongue between his teeth.\n\nTwelve cups of चाय. Two cups in every three are milk. How much milk is that?\n\nThe ball was two hundred rupees, and he pays fifty. How many percent off is that?\n\nSixteen metres all the way around, and one metre is a gate. How much fence does गिल्ली need?\n\nThe point is eighty degrees, and the other two angles are equal. How big is each one?\n\nOver their heads the other kites danced and dipped, and a red one came floating down.\n\nThree equal boxes balance one box and six kilos. How heavy is each box?\n\nEighty runs in four matches, and then thirty more. What is Noor's average for five matches?\n\nOne and two and four and eight. How many grains is that all together?"
+ },
+ {
+  "name": "int2_dadi_n1",
+  "role": "dadi_n",
+  "voice_id": "mQJ1qmU7GLkqK1RNbM4L",
+  "lines": [
+   {
+    "ep": "num11",
+    "id": "n2",
+    "text": "It was minus eight. It's warmed up by six degrees already!",
+    "file": "eleven/mp3/dadi_n_b5bb886fbfaccb19.mp3"
+   },
+   {
+    "ep": "num11",
+    "id": "n4",
+    "text": "Shut the door, गिल्ली. Minus two is still cold enough. We saved it, just in time.",
+    "file": "eleven/mp3/dadi_n_63cd298929246397.mp3"
+   },
+   {
+    "ep": "num11",
+    "id": "r2",
+    "text": "Nobody takes tails here, गिल्ली. You owe a little, so you pay back a little. That's all.",
+    "file": "eleven/mp3/dadi_n_808c42121ab93e34.mp3"
+   },
+   {
+    "ep": "num13",
+    "id": "m2",
+    "text": "I did. Each one said, दादी, I only know my own days.",
+    "file": "eleven/mp3/dadi_n_3be4dad8b0c0f41e.mp3"
+   },
+   {
+    "ep": "num13",
+    "id": "r2",
+    "text": "Waiting is part of the party, बेटा. The समोसे will taste better for it.",
+    "file": "eleven/mp3/dadi_n_35b2f3b36f568f51.mp3"
+   },
+   {
+    "ep": "num15",
+    "id": "m3",
+    "text": "The sign didn't lie, बेटा. It only hoped you wouldn't look closely.",
+    "file": "eleven/mp3/dadi_n_e62d7efbd9b04622.mp3"
+   },
+   {
+    "ep": "num15",
+    "id": "r2",
+    "text": "And how much was it yesterday, गिल्ली?",
+    "file": "eleven/mp3/dadi_n_7d17b89c7f5d3cc9.mp3"
+   },
+   {
+    "ep": "num17",
+    "id": "m3",
+    "text": "My first kite fell straight into the well, बेटा. The second one flew.",
+    "file": "eleven/mp3/dadi_n_07cc9f8819025152.mp3"
+   },
+   {
+    "ep": "num18",
+    "id": "n1",
+    "text": "One more. And this time there are boxes on both sides.",
+    "file": "eleven/mp3/dadi_n_082b96344631fd69.mp3"
+   },
+   {
+    "ep": "num18",
+    "id": "n2",
+    "text": "You took a box away without even knowing its weight. That's algebra, बेटा.",
+    "file": "eleven/mp3/dadi_n_1e7806fa41060e0d.mp3"
+   },
+   {
+    "ep": "num18",
+    "id": "r3",
+    "text": "Everything smells like peanuts to you, गिल्ली.",
+    "file": "eleven/mp3/dadi_n_3e41a4e816b6cbab.mp3"
+   },
+   {
+    "ep": "num20",
+    "id": "m1",
+    "text": "But thirty two grains isn't even one spoon! Keep going, बेटा, keep going.",
+    "file": "eleven/mp3/dadi_n_97fc351eeeb9436b.mp3"
+   },
+   {
+    "ep": "num20",
+    "id": "r2",
+    "text": "And I said done, without counting. My own खाता is laughing at me.",
+    "file": "eleven/mp3/dadi_n_b5dce079557c33c3.mp3"
+   }
+  ],
+  "prompt": "It was minus eight. It's warmed up by six degrees already!\n\nShut the door, गिल्ली. Minus two is still cold enough. We saved it, just in time.\n\nNobody takes tails here, गिल्ली. You owe a little, so you pay back a little. That's all.\n\nI did. Each one said, दादी, I only know my own days.\n\nWaiting is part of the party, बेटा. The समोसे will taste better for it.\n\nThe sign didn't lie, बेटा. It only hoped you wouldn't look closely.\n\nAnd how much was it yesterday, गिल्ली?\n\nMy first kite fell straight into the well, बेटा. The second one flew.\n\nOne more. And this time there are boxes on both sides.\n\nYou took a box away without even knowing its weight. That's algebra, बेटा.\n\nEverything smells like peanuts to you, गिल्ली.\n\nBut thirty two grains isn't even one spoon! Keep going, बेटा, keep going.\n\nAnd I said done, without counting. My own खाता is laughing at me."
+ },
+ {
+  "name": "int2_gilli1",
+  "role": "gilli",
+  "voice_id": "XvLoeRMiL61xTijlXYxl",
+  "lines": [
+   {
+    "ep": "num11",
+    "id": "n3",
+    "text": "It was me. I only wanted to say good night to the कुल्फ़ी.",
+    "file": "eleven/mp3/gilli_dcac2e54d48bb31b.mp3"
+   },
+   {
+    "ep": "num11",
+    "id": "r1",
+    "text": "Minus five rupees? Will दादी come and take my tail?",
+    "file": "eleven/mp3/gilli_d4390bcfd15c4505.mp3"
+   },
+   {
+    "ep": "num12",
+    "id": "m1",
+    "text": "So twelve is a friendly number. It lets everybody stand in rows.",
+    "file": "eleven/mp3/gilli_c22f825e89e7ba41.mp3"
+   },
+   {
+    "ep": "num13",
+    "id": "n4",
+    "text": "समोसे for ever? I like maths now.",
+    "file": "eleven/mp3/gilli_1c26623fe29df01f.mp3"
+   },
+   {
+    "ep": "num14",
+    "id": "r3",
+    "text": "Can I blow on it? I'm very good at blowing on things.",
+    "file": "eleven/mp3/gilli_c0acda3c963a37e9.mp3"
+   },
+   {
+    "ep": "num15",
+    "id": "r1",
+    "text": "So my sack is two hundred and seventy rupees today. Who wants one?",
+    "file": "eleven/mp3/gilli_34f56870b04c4527.mp3"
+   },
+   {
+    "ep": "num15",
+    "id": "r3",
+    "text": "Two hundred and fifty. I'll change the sign.",
+    "file": "eleven/mp3/gilli_a783969771ef80e5.mp3"
+   },
+   {
+    "ep": "num16",
+    "id": "m2",
+    "text": "Don't look at it! Goats know when you look at them.",
+    "file": "eleven/mp3/gilli_86112567fe3ea8ea.mp3"
+   },
+   {
+    "ep": "num16",
+    "id": "n2",
+    "text": "Oh! I need a gate. One metre wide, so that my tail fits.",
+    "file": "eleven/mp3/gilli_7976097f12edb824.mp3"
+   },
+   {
+    "ep": "num16",
+    "id": "r1",
+    "text": "My little carrots! I only planted them on Monday!",
+    "file": "eleven/mp3/gilli_9d13a2d65bb5dd1c.mp3"
+   },
+   {
+    "ep": "num18",
+    "id": "m1",
+    "text": "But why did you take two kilos off both sides? Why not just one?",
+    "file": "eleven/mp3/gilli_617e7fe5af360a0e.mp3"
+   },
+   {
+    "ep": "num18",
+    "id": "m3",
+    "text": "So if बबलू gets a peanut, I get a peanut. I like this balance!",
+    "file": "eleven/mp3/gilli_538e4ef6475e29ec.mp3"
+   },
+   {
+    "ep": "num18",
+    "id": "r2",
+    "text": "Peanuts. It smells like peanuts to me.",
+    "file": "eleven/mp3/gilli_7174e857c46696bc.mp3"
+   },
+   {
+    "ep": "num19",
+    "id": "n2",
+    "text": "So one good day lifts up all the other days?",
+    "file": "eleven/mp3/gilli_4fda075522443345.mp3"
+   },
+   {
+    "ep": "num19",
+    "id": "r3",
+    "text": "Nobody carries any water until we've done the sum.",
+    "file": "eleven/mp3/gilli_6dcf8e5157ba4d68.mp3"
+   },
+   {
+    "ep": "num20",
+    "id": "r1",
+    "text": "The whole world's rice? Where would we even put it?",
+    "file": "eleven/mp3/gilli_bc7750485421d16d.mp3"
+   }
+  ],
+  "prompt": "It was me. I only wanted to say good night to the कुल्फ़ी.\n\nMinus five rupees? Will दादी come and take my tail?\n\nSo twelve is a friendly number. It lets everybody stand in rows.\n\nसमोसे for ever? I like maths now.\n\nCan I blow on it? I'm very good at blowing on things.\n\nSo my sack is two hundred and seventy rupees today. Who wants one?\n\nTwo hundred and fifty. I'll change the sign.\n\nDon't look at it! Goats know when you look at them.\n\nOh! I need a gate. One metre wide, so that my tail fits.\n\nMy little carrots! I only planted them on Monday!\n\nBut why did you take two kilos off both sides? Why not just one?\n\nSo if बबलू gets a peanut, I get a peanut. I like this balance!\n\nPeanuts. It smells like peanuts to me.\n\nSo one good day lifts up all the other days?\n\nNobody carries any water until we've done the sum.\n\nThe whole world's rice? Where would we even put it?"
+ }
+]
