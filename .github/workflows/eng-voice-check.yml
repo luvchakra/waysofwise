@@ -19,7 +19,8 @@ jobs:
       matrix:
         takes: ['inter/narrator inter/aunty', 'inter/bittu', 'inter/rumi', 'inter/myna inter/nanu', 'adv/narrator adv/narrator-2 adv/aunty', 'adv/bittu', 'adv/rumi', 'adv/myna adv/nanu',
                 'full-a/narrator full-a/aunty', 'full-a/bittu', 'full-a/bittu-2', 'full-a/rumi', 'full-a/rumi-2 full-a/myna', 'full-a/nanu',
-                'full-b/narrator full-b/aunty full-b/myna full-b/nanu', 'full-b/bittu full-b/rumi full-c/narrator full-c/bittu full-c/rumi full-c/nanu']
+                'full-b/narrator full-b/aunty full-b/myna full-b/nanu', 'full-b/bittu full-b/rumi full-c/narrator full-c/bittu full-c/rumi full-c/nanu',
+                'full-d/narrator full-d/aunty', 'full-d/bittu full-d/bittu-2', 'full-d/rumi full-d/rumi-2', 'full-d/myna full-d/nanu']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
