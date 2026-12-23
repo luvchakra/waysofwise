@@ -55,6 +55,9 @@ def split(x, texts, fixed=None):
     t0 = ps[0][1] if ps and ps[0][0] < 0.05 else 0.0
     t1 = ps[-1][0] if ps and ps[-1][1] > len(x) / SR - 0.1 else len(x) / SR
     inner = [p for p in ps if p[0] > t0 and p[1] < t1]
+    # a line said straight after the one before has no pause: its start in cuts.json is a cut point all the same
+    inner = sorted(inner + [(v - 0.1, v) for v in fixed.values() if t0 < v < t1 and all(abs(p[1] - v) > 0.1 for p in ps)],
+                   key=lambda p: p[1])
     w = np.array([weight(t) for t in texts], float)
     rate = (t1 - t0) / w.sum()
     # points: 0 = start, 1..m = inner pauses, m+1 = end
