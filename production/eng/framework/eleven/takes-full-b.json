@@ -1,0 +1,330 @@
+[
+ {
+  "take": "bittu",
+  "role": "bittu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "lines": [
+   {
+    "id": "eng21/doors1",
+    "text": "So the simple past is a shut door. And the other one is a door that is still open?",
+    "file": "eleven/mp3/bittu_965b4e3363eed8e0.mp3"
+   },
+   {
+    "id": "eng21/doors5",
+    "text": "Then you are getting wet! Right now! The door is open, and the rain is coming in!",
+    "file": "eleven/mp3/bittu_fb961826e6111a53.mp3"
+   },
+   {
+    "id": "eng21/diary4",
+    "text": "Forty! Have you eaten?",
+    "file": "eleven/mp3/bittu_afb4ecb160c70c16.mp3"
+   },
+   {
+    "id": "eng21/diary6",
+    "text": "I have saved half a लड्डू. It has been in my pocket, but it is still quite round.",
+    "file": "eleven/mp3/bittu_1cefa1a22ba09be8.mp3"
+   },
+   {
+    "id": "eng21/since3",
+    "text": "I have been hungry since breakfast, and I have been handsome for my whole life.",
+    "file": "eleven/mp3/bittu_84be05f2d8ea82e6.mp3"
+   },
+   {
+    "id": "eng21/sky4",
+    "text": "Aunty, where were you going, in such a hurry?",
+    "file": "eleven/mp3/bittu_8048f384e81e7294.mp3"
+   },
+   {
+    "id": "eng22/smile1",
+    "text": "But if I say could, what if they say no?",
+    "file": "eleven/mp3/bittu_ab50d9125adb8fc5.mp3"
+   },
+   {
+    "id": "eng22/smile4",
+    "text": "I like it when people sit next to me at lunch!",
+    "file": "eleven/mp3/bittu_b468706e52cc8bb2.mp3"
+   },
+   {
+    "id": "eng22/weigh4",
+    "text": "You must give me a लड्डू?",
+    "file": "eleven/mp3/bittu_f3e70118f765fe95.mp3"
+   },
+   {
+    "id": "eng22/weigh6",
+    "text": "It was a very big wish.",
+    "file": "eleven/mp3/bittu_ebfac25a80f22e02.mp3"
+   },
+   {
+    "id": "eng22/can3",
+    "text": "I can eat nine लड्डू!",
+    "file": "eleven/mp3/bittu_9a0cdf7fd1aae95a.mp3"
+   },
+   {
+    "id": "eng22/can5",
+    "text": "[quietly] After six, I should stop. After seven, I must sit down.",
+    "file": "eleven/mp3/bittu_4fdb1baa26d7328e.mp3"
+   },
+   {
+    "id": "eng22/practice2",
+    "text": "You must... no. Wait. You might like to stand here. It is nearer the door.",
+    "file": "eleven/mp3/bittu_8b585a4359d1199d.mp3"
+   },
+   {
+    "id": "eng22/practice4",
+    "text": "It is magic! I said less, and you did more!",
+    "file": "eleven/mp3/bittu_c22e184485da882c.mp3"
+   },
+   {
+    "id": "eng22/bench2",
+    "text": "All of them? Must I go?",
+    "file": "eleven/mp3/bittu_da417385e089ef83.mp3"
+   },
+   {
+    "id": "eng22/bench5",
+    "text": "I am sorry that I shouted. Would you like to come back? I could carry something.",
+    "file": "eleven/mp3/bittu_d8f08233505b3d05.mp3"
+   },
+   {
+    "id": "eng22/after2",
+    "text": "[whispers] नानू! I did not tell her to sit there. She just did.",
+    "file": "eleven/mp3/bittu_048e9468df07d48f.mp3"
+   },
+   {
+    "id": "eng22/cap2",
+    "text": "May I keep it for five more minutes? Please?",
+    "file": "eleven/mp3/bittu_db8826ac665cf41c.mp3"
+   }
+  ],
+  "prompt": "So the simple past is a shut door. And the other one is a door that is still open?\n\nThen you are getting wet! Right now! The door is open, and the rain is coming in!\n\nForty! Have you eaten?\n\nI have saved half a लड्डू. It has been in my pocket, but it is still quite round.\n\nI have been hungry since breakfast, and I have been handsome for my whole life.\n\nAunty, where were you going, in such a hurry?\n\nBut if I say could, what if they say no?\n\nI like it when people sit next to me at lunch!\n\nYou must give me a लड्डू?\n\nIt was a very big wish.\n\nI can eat nine लड्डू!\n\n[quietly] After six, I should stop. After seven, I must sit down.\n\nYou must... no. Wait. You might like to stand here. It is nearer the door.\n\nIt is magic! I said less, and you did more!\n\nAll of them? Must I go?\n\nI am sorry that I shouted. Would you like to come back? I could carry something.\n\n[whispers] नानू! I did not tell her to sit there. She just did.\n\nMay I keep it for five more minutes? Please?"
+ },
+ {
+  "take": "myna",
+  "role": "myna",
+  "voice_id": "3bMMFnv44fDwVPsFtKwZ",
+  "lines": [
+   {
+    "id": "eng21/doors2",
+    "text": "That is better than my own lesson, dear. Listen. I lost my umbrella, last year.",
+    "file": "eleven/mp3/myna_dee3dc20e45d0b4e.mp3"
+   },
+   {
+    "id": "eng21/doors4",
+    "text": "And, I have lost my umbrella.",
+    "file": "eleven/mp3/myna_2995622ed4cf1f0d.mp3"
+   },
+   {
+    "id": "eng21/since2",
+    "text": "For counts how long. Since tells you where it began. Since the first day of school.",
+    "file": "eleven/mp3/myna_05384a9086cea2e6.mp3"
+   },
+   {
+    "id": "eng22/can2",
+    "text": "Can is about what you are able to do, dear. I can fly. बिट्टू can whistle.",
+    "file": "eleven/mp3/myna_cda6f5787a051209.mp3"
+   }
+  ],
+  "prompt": "That is better than my own lesson, dear. Listen. I lost my umbrella, last year.\n\nAnd, I have lost my umbrella.\n\nFor counts how long. Since tells you where it began. Since the first day of school.\n\nCan is about what you are able to do, dear. I can fly. बिट्टू can whistle."
+ },
+ {
+  "take": "rumi",
+  "role": "rumi",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "lines": [
+   {
+    "id": "eng21/doors3",
+    "text": "Shut door. It is a story now.",
+    "file": "eleven/mp3/rumi_b82778de32ebf295.mp3"
+   },
+   {
+    "id": "eng21/diary2",
+    "text": "Yesterday. Monday. Two shut doors. What happened this evening, Aunty?",
+    "file": "eleven/mp3/rumi_f745049ac061906e.mp3"
+   },
+   {
+    "id": "eng21/since1",
+    "text": "There are two more little words. Since, and for. I have known बिट्टू for six years.",
+    "file": "eleven/mp3/rumi_71fca52429e856a2.mp3"
+   },
+   {
+    "id": "eng21/since4",
+    "text": "[laughs] The grammar is right, anyway.",
+    "file": "eleven/mp3/rumi_79dcccc36570880f.mp3"
+   },
+   {
+    "id": "eng21/sky6",
+    "text": "Never is an open door too, Aunty. You can still walk through it.",
+    "file": "eleven/mp3/rumi_c863ec2f5420efc0.mp3"
+   },
+   {
+    "id": "eng22/smile3",
+    "text": "And if you say must, they may do it. But they will not sit next to you at lunch.",
+    "file": "eleven/mp3/rumi_66cc19ec4415f652.mp3"
+   },
+   {
+    "id": "eng22/weigh3",
+    "text": "You must wear your seat belt! Clonk. Oh, that is a heavy one.",
+    "file": "eleven/mp3/rumi_84a89fd1e87b6848.mp3"
+   },
+   {
+    "id": "eng22/can1",
+    "text": "What about can? I use can all day long.",
+    "file": "eleven/mp3/rumi_68bd63a8d2cce133.mp3"
+   },
+   {
+    "id": "eng22/practice1",
+    "text": "Let us practise, बिट्टू. I am a passenger. I have a heavy bag, and I am standing in the wrong place.",
+    "file": "eleven/mp3/rumi_e877f7d9dddb43d5.mp3"
+   },
+   {
+    "id": "eng22/practice3",
+    "text": "And now I want to help you!",
+    "file": "eleven/mp3/rumi_72f7992c3a160a57.mp3"
+   },
+   {
+    "id": "eng22/cap3",
+    "text": "He said may! And please! In the same sentence!",
+    "file": "eleven/mp3/rumi_0a25592ad71981d9.mp3"
+   }
+  ],
+  "prompt": "Shut door. It is a story now.\n\nYesterday. Monday. Two shut doors. What happened this evening, Aunty?\n\nThere are two more little words. Since, and for. I have known बिट्टू for six years.\n\n[laughs] The grammar is right, anyway.\n\nNever is an open door too, Aunty. You can still walk through it.\n\nAnd if you say must, they may do it. But they will not sit next to you at lunch.\n\nYou must wear your seat belt! Clonk. Oh, that is a heavy one.\n\nWhat about can? I use can all day long.\n\nLet us practise, बिट्टू. I am a passenger. I have a heavy bag, and I am standing in the wrong place.\n\nAnd now I want to help you!\n\nHe said may! And please! In the same sentence!"
+ },
+ {
+  "take": "narrator",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "eng21/doors6",
+    "text": "And बिट्टू held his school bag over her head, though the sky was perfectly clear.",
+    "file": "eleven/mp3/narrator_2f5aaa9f5ceb6a05.mp3"
+   },
+   {
+    "id": "eng21/diary5",
+    "text": "Aunty opened her mouth, and closed it again. In all that hurry, nobody had asked her that. Not even Aunty.",
+    "file": "eleven/mp3/narrator_6ca25bbcbcbe2fb6.mp3"
+   },
+   {
+    "id": "eng21/sky1",
+    "text": "So they all sat down in a row, and नानू turned the big lamp low. And one by one, the stars came out.",
+    "file": "eleven/mp3/narrator_55953da1ba5be929.mp3"
+   },
+   {
+    "id": "eng22/weigh1",
+    "text": "Then नानू brought out the old luggage scale, and he said, let us weigh your words.",
+    "file": "eleven/mp3/narrator_50eb3ae129c68f75.mp3"
+   },
+   {
+    "id": "eng22/practice5",
+    "text": "He took off the big cap, and he looked inside it, to see if the magic was kept in there.",
+    "file": "eleven/mp3/narrator_03a062a8aefc287b.mp3"
+   },
+   {
+    "id": "eng22/bench4",
+    "text": "बिट्टू looked at that small word for a long time. Then he picked up the cap, and he walked over, all by himself.",
+    "file": "eleven/mp3/narrator_ab2d9de74062834a.mp3"
+   },
+   {
+    "id": "eng22/after1",
+    "text": "And the bench filled up again, one bag at a time. A small girl sat down right next to him.",
+    "file": "eleven/mp3/narrator_1575cf8c09ef1797.mp3"
+   }
+  ],
+  "prompt": "And बिट्टू held his school bag over her head, though the sky was perfectly clear.\n\nAunty opened her mouth, and closed it again. In all that hurry, nobody had asked her that. Not even Aunty.\n\nSo they all sat down in a row, and नानू turned the big lamp low. And one by one, the stars came out.\n\nThen नानू brought out the old luggage scale, and he said, let us weigh your words.\n\nHe took off the big cap, and he looked inside it, to see if the magic was kept in there.\n\nबिट्टू looked at that small word for a long time. Then he picked up the cap, and he walked over, all by himself.\n\nAnd the bench filled up again, one bag at a time. A small girl sat down right next to him."
+ },
+ {
+  "take": "aunty",
+  "role": "aunty",
+  "voice_id": "txr788pXFXPLmGDWSPwy",
+  "lines": [
+   {
+    "id": "eng21/diary1",
+    "text": "I had such a plan for tonight. I packed my bag yesterday. I bought my ticket on Monday.",
+    "file": "eleven/mp3/aunty_e28607dff9851b39.mp3"
+   },
+   {
+    "id": "eng21/diary3",
+    "text": "I have watered the plants. I have fed the cat. I have folded forty handkerchiefs.",
+    "file": "eleven/mp3/aunty_c569ff43a21ac217.mp3"
+   },
+   {
+    "id": "eng21/sky2",
+    "text": "[softly] Oh! Have they always been there?",
+    "file": "eleven/mp3/aunty_8ae52096e142732a.mp3"
+   },
+   {
+    "id": "eng21/sky5",
+    "text": "To my sister's. We had a small quarrel, long ago. I have never said sorry.",
+    "file": "eleven/mp3/aunty_844e7db4a325c9c9.mp3"
+   },
+   {
+    "id": "eng21/sky7",
+    "text": "Hmm. Then I shall take the ten o'clock. And I shall keep both my shoes on.",
+    "file": "eleven/mp3/aunty_1a06a22c26bd3bf7.mp3"
+   }
+  ],
+  "prompt": "I had such a plan for tonight. I packed my bag yesterday. I bought my ticket on Monday.\n\nI have watered the plants. I have fed the cat. I have folded forty handkerchiefs.\n\n[softly] Oh! Have they always been there?\n\nTo my sister's. We had a small quarrel, long ago. I have never said sorry.\n\nHmm. Then I shall take the ten o'clock. And I shall keep both my shoes on."
+ },
+ {
+  "take": "nanu",
+  "role": "nanu",
+  "voice_id": "LuN0fbpldemhhWn9yLaT",
+  "lines": [
+   {
+    "id": "eng21/since5",
+    "text": "And I have loved this station since I was a boy, no taller than that bell.",
+    "file": "eleven/mp3/nanu_9479343184e62b37.mp3"
+   },
+   {
+    "id": "eng21/sky3",
+    "text": "Every single night. They have waited for you very politely.",
+    "file": "eleven/mp3/nanu_fb770424f0eaae95.mp3"
+   },
+   {
+    "id": "eng22/smile2",
+    "text": "Then they have said no. And you are both still friends.",
+    "file": "eleven/mp3/nanu_657044a608a1790f.mp3"
+   },
+   {
+    "id": "eng22/weigh2",
+    "text": "Put a must on it, रूमी.",
+    "file": "eleven/mp3/nanu_4eb0f375a5d31128.mp3"
+   },
+   {
+    "id": "eng22/weigh5",
+    "text": "[laughs] Look, the needle did not even move. That one was only a wish, dressed up as a rule.",
+    "file": "eleven/mp3/nanu_51084e826b6dffd7.mp3"
+   },
+   {
+    "id": "eng22/can4",
+    "text": "You can, child. The question is whether you should.",
+    "file": "eleven/mp3/nanu_f6dbb1e7f7c92328.mp3"
+   },
+   {
+    "id": "eng22/bench1",
+    "text": "There is one more job. The people whom you shouted at are sitting behind the tea stall.",
+    "file": "eleven/mp3/nanu_6ee490e81536bc7d.mp3"
+   },
+   {
+    "id": "eng22/bench3",
+    "text": "No, child. You could.",
+    "file": "eleven/mp3/nanu_07d15256a068a03a.mp3"
+   },
+   {
+    "id": "eng22/after3",
+    "text": "[whispers] I know, child. That is how you can tell that it worked.",
+    "file": "eleven/mp3/nanu_4fef394e9ce56e82.mp3"
+   },
+   {
+    "id": "eng22/cap1",
+    "text": "The hour is over, station master. You may give me back my cap.",
+    "file": "eleven/mp3/nanu_72092a4bbb8d65db.mp3"
+   },
+   {
+    "id": "eng22/cap4",
+    "text": "[laughs] Then you may keep it until the last train has gone.",
+    "file": "eleven/mp3/nanu_2e2db3e180bb66f9.mp3"
+   }
+  ],
+  "prompt": "And I have loved this station since I was a boy, no taller than that bell.\n\nEvery single night. They have waited for you very politely.\n\nThen they have said no. And you are both still friends.\n\nPut a must on it, रूमी.\n\n[laughs] Look, the needle did not even move. That one was only a wish, dressed up as a rule.\n\nYou can, child. The question is whether you should.\n\nThere is one more job. The people whom you shouted at are sitting behind the tea stall.\n\nNo, child. You could.\n\n[whispers] I know, child. That is how you can tell that it worked.\n\nThe hour is over, station master. You may give me back my cap.\n\n[laughs] Then you may keep it until the last train has gone."
+ }
+]

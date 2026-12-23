@@ -128,7 +128,7 @@ def main():
         scene_check.guard(ep)
         if mode == 'scene':
             return
-    out = os.path.join(ROOT, 'out', ep.id + ('-clean' if os.environ.get('ENG_CLEAN') == '1' else ''))   # clean = no overlay text
+    out = os.path.join(ROOT, 'out', ep.id + ('-clean' if os.environ.get('ENG_CLEAN') == '1' else '-reel' if os.environ.get('ENG_REEL') == '1' else ''))   # clean = no overlay text, reel = at most 2:59
     os.makedirs(out, exist_ok=True)
     print(f'{ep.id}: {len(ep.shots)} shots, {ep.total:.1f}s')
     for s in ep.shots:

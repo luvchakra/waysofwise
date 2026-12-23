@@ -160,6 +160,11 @@
    "hi": "दिवाली",
    "say": "di-VAA-lee: soft d, long aa"
   },
+  "saree": {
+   "hi": "साड़ी",
+   "say": "SAA-ree: long aa, flapped r",
+   "edge": "saaree"
+  },
   "laddoo": {
    "hi": "लड्डू",
    "say": "LUD-doo: hard doubled d",

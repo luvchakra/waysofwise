@@ -103,6 +103,18 @@ them curious. It should be fun and not very serious." Titles that were already f
 | eng08 | **The Train That Came Tomorrow** | Went, go, will go... is it here yet? | Did It Come, or Is It Coming? | Yesterday, Today, Tomorrow · The verb is the station clock: it tells you when. |
 | eng09 | Let's Eat, Nanu! | Phew! One tiny comma saved Nanu from lunch. |  | One tiny comma can save your Nanu. |
 | eng10 | Rhyme Time on Platform One | Clap, clap, tap! Train, rain, do it again! |  | Rhyme is the sound, rhythm is the beat, and together they make words sing. |
+| eng11 | Knock Knock, Who's Silent? | Shh! Who is hiding in your knee? |  | Psst! Some letters just listen. |
+| eng12 | Big, Huge, Gigantic | Big is too small! Climb the word stairs. |  | Climb the word stairs, one step at a time! |
+| eng13 | Slowly, Suddenly, Somewhere | The goat walked. But HOW did the goat walk? |  | How? When? Where? Adverbs know! |
+| eng14 | Over the Bridge, Through the Tunnel | Over? Under? Behind? Follow that cap! |  | Where is it? Ask the tiny words! |
+| eng15 | And, But, Because | Hook up the train and catch the laddoo thief! |  | Hook it up! And, but, because! |
+| eng16 | The Ticket Was Eaten by Chompu | Somebody ate it. Somebody is very quiet! |  | Who did it? Put them first! |
+| eng17 | "I'm Late!" Said the Train | I am late? No, no, THE TRAIN is late! |  | Carry the news, not just the words! |
+| eng18 | Dear Station Master | One letter for a fan, and one for Mummy. |  | Dear You, love Me! |
+| eng19 | Raining Cats and Dogs at Shabdpur | Quick, Bittu, catch a puppy! |  | Words in fancy dress? Idioms! |
+| eng20 | The Mystery of the Lost Suitcase | A note, a bell, and a goat on a suitcase. |  | Every word is a little lamp! |
+| eng21 | Has the Train Left, or Did It Leave? | One shoe on, one shoe off. Did she miss it? |  | Yesterday is over. Just now is still warm! |
+| eng22 | Could, Should, Must | Must! Must! Must! Oh no, everybody left. |  | Must pushes. Could opens the door! |
 
 ## The Ways of Computers
 

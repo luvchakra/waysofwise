@@ -4,8 +4,9 @@
 #
 # How to run: push a branch named render/eng-<anything>, render/sci-<anything> or render/num-<anything>. The episodes rendered are the ids in
 # production/<series>/framework/rerender/episodes.txt. Each episode gets two jobs side by side, the captioned video and
-# the clean one (no on-screen text). Numbers also gets a third job, the Reel copy (NUM_REEL=1: at most 2:59, the sums
-# show "Waiting for your answer..." for 10 s), uploaded to rerender/reel/num/<id>.mp4. Captioned and Reel files are
+# the clean one (no on-screen text). Numbers and English also get a third job, the Reel copy of at most 2:59, uploaded to
+# rerender/reel/<series>/<id>.mp4 (NUM_REEL=1: the sums show "Waiting for your answer..." for 10 s; ENG_REEL=1: English
+# from episode 11 on, without the scenes made with kit.more). Captioned and Reel files are
 # kept 7 days as run artifacts, with the quiz.json timings (out/<id>/quiz.json) that go into num.json "quiz".
 # Same pattern as "Superstitions re-render". Uses the R2 repo secrets; nothing here prints them.
 name: Series re-render
@@ -50,7 +51,7 @@ jobs:
       fail-fast: false
       matrix:
         id: ${{ fromJson(needs.plan.outputs.ids) }}
-        variant: [captions, clean, reel]   # reel: Numbers only, the other series skip it
+        variant: [captions, clean, reel]   # reel: Numbers and English, Science skips it
     env:
       R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
       AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
@@ -76,14 +77,14 @@ jobs:
         id: r
         run: |
           set -euo pipefail
-          if [ "$VARIANT" = reel ] && [ "$SERIES" != num ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; echo "Reel copy is for Numbers only"; exit 0; fi
-          story=$(grep -l "id='$ID'" stories/*.py | head -1)
+          if [ "$VARIANT" = reel ] && [ "$SERIES" = sci ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; echo "Science has no Reel copy here"; exit 0; fi
+          story=$(grep -lE "id='$ID'|story\('$ID'" stories/*.py | head -1)
           [ -n "$story" ] || { echo "::error::No story file for $ID"; exit 1; }
           echo "Story: $story"
-          if [ "$VARIANT" = reel ] && ! grep -q "tts='eleven'" "$story"; then echo "skip=1" >> "$GITHUB_OUTPUT"; echo "$ID has no Reel copy (made before the 2:59 Reel rule)"; exit 0; fi
+          if [ "$VARIANT" = reel ] && ! grep -qE "tts='eleven'|story\('$ID'" "$story"; then echo "skip=1" >> "$GITHUB_OUTPUT"; echo "$ID has no Reel copy (made before the 2:59 Reel rule)"; exit 0; fi
           up=$(echo "$SERIES" | tr a-z A-Z)
           if [ "$VARIANT" = clean ]; then export ${up}_CLEAN=1; dir=out/$ID-clean
-          elif [ "$VARIANT" = reel ]; then export NUM_REEL=1; dir=out/$ID-reel
+          elif [ "$VARIANT" = reel ]; then export ${up}_REEL=1; dir=out/$ID-reel
           else dir=out/$ID; fi
           python3 make.py "$story" reel 4 2>&1 | grep --line-buffered -v -i parselmouth
           test -s "$dir/$ID.mp4"

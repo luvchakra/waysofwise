@@ -23,6 +23,8 @@ EXTRA_PRE, EXTRA_GAP, EXTRA_POST = 0.3, 0.45, 0.5
 END_HOLD = 13.0   # minimum length of the final lesson card, so it can be read fully
 TITLE_HOLD = 4.5  # seconds the opening title (and subtitle) stay fully visible; set Episode(title_hold=...) to override
 MAX_TOTAL = 345.0   # The Ways of English episodes run about 5 minutes (same plan as The Ways of Science); build() tightens pauses past 5:30
+REEL = os.environ.get('ENG_REEL') == '1'   # ENG_REEL=1 renders the download copy of an episode from 11 on: at most
+SHORT_TOTAL = 178.0                        # 2:59, without the scenes made with kit.more(); the website gets the full length
 SEASON_LEN = 10     # episodes per season (Kunal, 2026-12-11); the last episode of a season gets a closing card
 SEASON_HOLD = 7.0
 LEVELS = ['Basic', 'Intermediate', 'Advanced']   # what seasons 1, 2 and 3 are called (Kunal, 2026-12-23)
@@ -142,7 +144,11 @@ class Actor:
     then: pose after arriving (default 'sit')."""
 
     def __init__(self, char, pose='sit', at=(540, 1700), to=None, move=None, then='sit', scale=None, **kw):
-        self.char, self.pose, self.at, self.to, self.move, self.then, self.scale, self.kw = char, pose, at, to, move, then, scale, kw
+        self.char, self.pose, self.at, self.to, self._move, self.then, self.scale, self.kw = char, pose, at, to, move, then, scale, kw
+
+    @property
+    def move(self):   # a time may be a function: 'when line 3 starts' is only known after timing
+        return tuple(m() if callable(m) else m for m in self._move) if self._move else self._move
 
     def draw(self, ctx, tl, tg, d, ep):
         P = CAST[self.char]['pal']
@@ -241,7 +247,8 @@ class Shot:
 
 class Episode:
     def __init__(self, id, title, subtitle='a Whisker & Tiger story', nugget='', nugget_sub='', source='',
-                 tod='dusk', rain=True, seed=1, sub='top', title_hold=None, quotes=()):
+                 tod='dusk', rain=True, seed=1, sub='top', title_hold=None, quotes=(), tts=None):
+        self.tts = tts   # 'eleven': ElevenLabs voices and recorded music cues (eng/eleven.py; every episode from eng11)
         self.id, self.title, self.subtitle, self.nugget, self.nugget_sub, self.source = id, title, subtitle, nugget, nugget_sub, source
         self.tod, self.rain, self.seed, self.sub = tod, rain, seed, sub   # sub: 'top' or 'bottom' captions
         self.title_hold = TITLE_HOLD if title_hold is None else title_hold
@@ -251,6 +258,7 @@ class Episode:
             quotes = QUOTES.get(id, ())
         self.quotes = [tuple(q) for q in quotes]
         self.season_end = None   # set automatically for the last episode of a season (see build)
+        self.max_total = SHORT_TOTAL if tts == 'eleven' and REEL else MAX_TOTAL
         self.pad = 1.0           # pause scale; build() lowers it if the reel would run past MAX_TOTAL
         self.L = {}
         self.order = []
@@ -275,7 +283,7 @@ class Episode:
             end = next((s for s in self.shots if s.name == 'end'), None)
             if end is not None:
                 src = copy.copy(end)
-                src.name, src.line_ids, src.sfx, src.fixed_dur, src.fade, src.music = 'source', [], [], SOURCE_HOLD, False, None
+                src.name, src.line_ids, src.sfx, src.fixed_dur, src.fade, src.music = 'source', [], [], 5.0 if self.tts == 'eleven' else SOURCE_HOLD, False, None
                 src.end_cam = end.cam
                 self.shots.insert(self.shots.index(end) + 1, src)
         try:
@@ -290,16 +298,24 @@ class Episode:
                 sea.name, sea.fixed_dur, sea.line_ids, sea.sfx, sea.music = 'season', SEASON_HOLD, [], [], None
                 self.shots.insert(self.shots.index(src) + 1, sea)
                 self.season_end = num // SEASON_LEN
+        from . import eleven
+        eleven.ON = self.tts == 'eleven'
         for i, l in self.L.items():
             path, dur = voices.synth(l.get('say', l['text']), CAST[l['spk']]['voice'])
             l['path'], l['dur'] = path, dur
             l['env'] = voices.envelope(path, FPS)
-        for self.pad in (1.0, 0.85, 0.7, 0.55, 0.4, 0.3):
+        # full-length ElevenLabs episodes breathe a little more, to stay near the 5:35 of episodes 1-10
+        # (Kunal, 2026-12-23: "don't shrink the episodes")
+        relaxed = (1.25,) if self.tts == 'eleven' and not REEL else ()
+        for self.pad in relaxed + (1.0, 0.85, 0.7, 0.55, 0.4, 0.3):
             self._timing()
-            if self.total <= MAX_TOTAL:
+            if self.total <= self.max_total:
                 break
-        if self.total > MAX_TOTAL:
-            print(f'WARNING {self.id}: {self.total:.1f}s is over {MAX_TOTAL}s even with tight pauses')
+        if self.total > self.max_total:
+            print(f'WARNING {self.id}: {self.total:.1f}s is over {self.max_total}s even with tight pauses')
+        if self.tts == 'eleven':   # from episode 11: characters inside the safe zones (safe-zones.json key_content)
+            from . import autoframe
+            autoframe.autoframe(self)
         return self._done()
 
     def _timing(self):
@@ -317,11 +333,11 @@ class Episode:
                 t -= gap
             s.dur = s.fixed_dur if s.fixed_dur else t + (s.post + (EXTRA_POST if s.line_ids else 0)) * (k if s.name != 'end' else 1)
             if s.name == 'end':
-                s.dur = max(s.dur, (END_HOLD_SRC if self.quotes else END_HOLD) * (1 if k >= 0.55 else 0.85))
+                s.dur = max(s.dur, ((8.0 if self.tts == 'eleven' else END_HOLD_SRC) if self.quotes else END_HOLD) * (1 if k >= 0.55 else 0.85))
             if s.name in ('source', 'season') and hasattr(s, 'end_cam'):
                 prev = self.shots[self.shots.index(s) - 1]
                 s.cam = fixed(*prev.cam.at(prev.dur, prev.dur))
-            if s.name == 'title':
+            if s.name == 'title' and s.set != 'intro':
                 s.dur = max(s.dur, TITLE_IN + self.title_hold + TITLE_OUT)
             s.start = T
             T += s.dur
@@ -403,6 +419,11 @@ def draw_set(ctx, ep, s, tl, tg):
     elif s.set in scisets.SETS or s.set == 'lane':
         back, front = (scisets.lane_morning, None) if s.set == 'lane' else scisets.SETS[s.set]
         kw.pop('rays', None)
+        if ep.tts == 'eleven':   # episodes 1-10 keep the look they were made with (always a morning sky, only tinted)
+            kw['tod'] = tod
+            kw.setdefault('rain', ep.rain)
+            if s.set == 'intro':
+                kw['tl'] = tl
         props_b, props_f = kw.pop('props_back', ()), kw.pop('props_front', ())
         fx = kw.pop('fx', None)   # fx(ctx, tl, tg, d): extra drawing in world space, after actors
         back(ctx, tg, **kw)
@@ -509,6 +530,8 @@ def source_card(ctx, quotes, tl, dur):
 
 def overlays(ctx, ep, s, tl):
     ctx.identity_matrix()
+    if s.name == 'title' and s.set == 'intro':   # the series intro draws its own words (eng/intro.py)
+        return
     if s.name == 'title':
         a = smooth((tl - 0.2) / 0.6) * (1 - smooth((tl - (s.dur - TITLE_OUT)) / 0.6))
         words = ep.title.split()
@@ -526,10 +549,10 @@ def overlays(ctx, ep, s, tl):
     if s.name == 'season' and ep.season_end:
         n = ep.season_end
         level = lambda k: LEVELS[k - 1] if k <= len(LEVELS) else f'Season {k}'
-        text_block(ctx, f'End of {level(n)}', 'Yatra One', 104, 560, '#ffe0a6', smooth((tl - 0.5) / 0.9), outline=14)
-        y = text_block(ctx, getattr(ep, 'season_thanks', 'Thank you for walking the alley with Whisker and Tiger.'), 'Kalam', 58, 700, '#fff1d6',
+        y0 = text_block(ctx, f'End of {level(n)}', 'Yatra One', 104, 560, '#ffe0a6', smooth((tl - 0.5) / 0.9), outline=14)
+        y = text_block(ctx, getattr(ep, 'season_thanks', 'Thank you for walking the alley with Whisker and Tiger.'), 'Kalam', 58, max(700, y0 + 10), '#fff1d6',
                        smooth((tl - 1.4) / 0.9), weight=cairo.FONT_WEIGHT_BOLD, outline=10, lh=1.22, maxw=780)
-        text_block(ctx, f'The Way goes on. See you in {level(n + 1)}.', 'Cormorant Garamond', 58, y + 50, '#ffd9a0',
+        text_block(ctx, getattr(ep, 'season_next', f'The Way goes on. See you in {level(n + 1)}.'), 'Cormorant Garamond', 58, y + 50, '#ffd9a0',
                    smooth((tl - 2.8) / 0.9), slant=cairo.FONT_SLANT_ITALIC, weight=cairo.FONT_WEIGHT_BOLD, outline=8, maxw=780)
         return
     if s.name == 'end':
