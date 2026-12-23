@@ -83,5 +83,7 @@ jobs:
           cp dl/*/* production/whisker/framework/review/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config core.bigFileThreshold 1m   # videos don't compress: without these the push spent 20+ minutes trying
+          git config core.compression 0
           git add production/whisker/framework/review
           git commit -m "Whisker series-rules review renders [skip ci]" && git pull --rebase && git push || echo "nothing new"
