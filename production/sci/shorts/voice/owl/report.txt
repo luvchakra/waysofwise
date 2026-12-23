@@ -1,0 +1,37 @@
+
+all lines:
+c1_0           excited  words 1.00 happy 0.91 pitch 270 2.82 s | Oops! Look! She flew right into a branch! | Oops, look, she flew right into a branch.
+c1_1           excited  words 0.67 happy 0.37 pitch 203 1.39 s | Ouch, again! | Gekulogu, again.
+c2_0           curious  words 1.00 happy 0.32 pitch 297 1.9 s | It's so dark in the forest tonight. | It's so dark in the forest tonight.
+c2_1           warm     words 1.00 happy 0.88 pitch 224 1.28 s | She just can't see a thing. | She just can't see a thing.
+cliffhanger_0  excited  words 1.00 happy 0.09 pitch 259 2.72 s | Quick! Can you fix her, before she bumps her head again? | Quick, can you fix her before she bumps her head again?
+t1_0           excited  words 1.00 happy 0.97 pitch 238 1.83 s | Ooh, let's build an owl! | Ooh, let's build an owl!
+f1_0           warm     words 0.97 happy 0.59 pitch 215 2.48 s | Hmm. Her eyes are much too tiny. | Mmm, her eyes are much too tiny.
+f1_1           curious  words 1.00 happy 0.67 pitch 283 0.89 s | What would you give her? | What would you give her?
+f2_0           excited  words 0.98 happy 0.82 pitch 299 3.17 s | A torch? Uh-oh! Oh no, now everybody is awake! | A torch.  Uh-oh.  Oh no, now everybody is awake.
+f3_0           excited  words 1.00 happy 0.96 pitch 254 2.57 s | So let's give her great, big eyes, | So let's give her great big eyes.
+f3_1           excited  words 1.00 happy 0.73 pitch 315 1.14 s | to drink up the moonlight! | to drink up the moonlight.
+n1_0           excited  words 1.00 happy 0.74 pitch 250 2.42 s | Uh-oh! Now her eyes are too big. | Uh-oh, now her eyes are too big.
+n1_1           warm     words 1.00 happy 0.52 pitch 253 2.93 s | They're stuck! They can't look left, or right. | They're stuck. They can't look left or right.
+n2_0           curious  words 1.00 happy 0.21 pitch 265 1.65 s | Hmm, what would you do? | Hmm, what would you do?
+n3_0           excited  words 1.00 happy 0.75 pitch 258 4.02 s | Let's give her a neck that turns! Round, and round, and almost all the way round! | Let's give her a neck that turns, round and round and almost all the way round.
+n4_0           curious  words 1.00 happy 0.34 pitch 228 2.25 s | Can you look behind you, without moving your feet? | Can you look behind you without moving your feet?
+e1_0           hush     words 0.99 happy 0.30 pitch 263 2.75 s | Shh! Something is hiding under the leaves. | Shhh, something is hiding under the leaves.
+e1_1           curious  words 1.00 happy 0.37 pitch 300 2.81 s | She can't see it. So how will she find it? | She can't see it, so how will she find it?
+e2_0           excited  words 1.00 happy 0.56 pitch 221 2.24 s | Let's give her a face like a round, round dish! | Let's give her a face like a round, round dish.
+e2_1           warm     words 1.00 happy 0.73 pitch 253 2.01 s | It catches every tiny little sound. | It catches every tiny little sound.
+e3_0           hush     words 1.00 happy 0.02 pitch 313 2.26 s | Tip, tap, tip, tap. It's a mouse! | Tip, tap, tip, tap. It's a mouse.
+q1_0           excited  words 0.98 happy 0.78 pitch 317 1.55 s | Off she goes! Flap, flap, flap! | Off she goes.  Flap, flap, flap.
+q1_1           excited  words 1.00 happy 0.34 pitch 326 3.5 s | Oh no, that's much too loud! The mouse can hear her. | Oh no! That's much too loud! The mouse can hear her!
+q2_0           excited  words 1.00 happy 0.61 pitch 265 2.36 s | So let's give her soft, fluffy feathers. | So let's give her soft, fluffy feathers.
+q2_1           warm     words 1.00 happy 0.70 pitch 191 0.79 s | Now listen. | Now listen.
+q3_0           hush     words 1.00 happy 0.22 pitch 285 1.98 s | Not a whoosh. Not a sound. | Not a whoosh, not a sound.
+w1_0           excited  words 1.00 happy 0.58 pitch 279 4.47 s | Swoop! Oh! The mouse popped into her hole! Not tonight, Owl! | Swoop! Oh! The mouse popped into her hole. Not tonight, Owl.
+r1_0           excited  words 0.99 happy 0.79 pitch 284 5.31 s | Big eyes! A twisty neck! A face like a dish! And feathers as quiet as a whisper! | big eyes, a twisty neck, a face like a dish,  and feathers as quiet as a whisper.
+r2_0           excited  words 1.00 happy 0.35 pitch 274 1.31 s | And you just built an owl! | and you just built an owl.
+h1_0           hush     words 1.00 happy 0.60 pitch 254 1.18 s | Do you want to know a secret? | Do you want to know a secret?
+h1_1           warm     words 1.00 happy 0.51 pitch 241 1.28 s | Nobody built her in a day. | Nobody built her in a day.
+h1_2           warm     words 1.00 happy 0.21 pitch 226 2.43 s | Nature took millions and millions of years. | Nature took millions and millions of years.
+h2_0           warm     words 1.00 happy 0.49 pitch 221 2.8 s | So tonight, close your eyes and listen, little one. | So tonight, close your eyes and listen, little one.
+h2_1           curious  words 1.00 happy 0.65 pitch 339 0.76 s | Who knows? | Who knows?
+h2_2           curious  words 1.00 happy 0.23 pitch 253 2.55 s | Somebody soft may be flying by, to say goodnight. | Somebody soft may be flying by, to say goodnight.
