@@ -50,9 +50,12 @@ Read [../episodes.md](../episodes.md) first. List: `comp.json`, ids `cmp01`..., 
 - **Fewest ElevenLabs credits**: `takes.json` puts all of one voice's lines for five episodes in one long take, and
   `cut_takes.py` cuts them into lines (about 1,600 credits an episode instead of about 2,500). Raw takes are in the project files,
   `comp-blockpur/takes/`; never generate them again. "Tech Words!" and the
-  sign-off are shared (`voices/common/`); intro and music are reused. Takes with `"recorded": false` are ready to record, in
-  order: each block (cmp11-13, 14-16, 17-20, 21-23, 24-26, 27-30) completes whole episodes.
+  sign-off are shared (`voices/common/`); intro and music are reused. All takes are recorded (2026-12-23; the longer ones are in
+  `comp-blockpur/takes-long/`). The narrator's later takes start with `[warmly, smiling]` (Kunal: "a bit of smile in the voice").
+- **Measure the length with the real voices before rendering** (`render.Ep(id).total`): estimates ran up to 20 seconds long, and
+  seven episodes needed a few more lines (`f1`..) to stay over 5 minutes.
 - **Cut by word times, not by guessing pauses** (guessing was wrong for about a third of the lines): "Computers take timings"
-  (`time_takes.py`) listens to each take and gives every line's start, which goes in `cuts.json`.
+  (`time_takes.py`) listens to each take and gives every line's start, which goes in `cuts.json`. It often misses a short first
+  word ("Jee!", a Hindi name, a giggle) and then starts the line too late: check those starts against the pauses.
 - "Computers voice check" (`comp-voice-check.yml`) listens to every line and compares it with its caption.
 - Look at every episode by eye before rendering: `python3 render.py sheet <id>`.

@@ -13,7 +13,7 @@ GANG = {'kabir': (0.4, 5.0), 'chutki': (3.8, 4.4), 'seekho': (7.4, 5.0), 'pixel'
 SHOTS = [
     shot('yard', 'n1 e01 e02 c1 e03', {'mausa': (0.2, 5.4), 'chutki': (3.4, 4.4), 'kabir': (6.6, 5.0), 'seekho': (10.2, 5.0)}, 'arrival', props=[
         P(A('tag', 'cup', 'aam ras', 170), (240, 680), 'n1@aam ras', 'n1@ripe here', bob=10), P(RIPE('RIPE'), (300, 760), 'n1@ripe here', then=[('c1@every', RIPE('RIPE'))]), P(RIPE('RAW', 'rawmango'), (700, 760), 'n1@raw there'), P(A('label', '200 mangoes!', 54, (60, 40, 20), (255, 214, 80, 250)), (500, 960), 'e02@two hundred', 'e03')], acts={'chutki': [('hop', 'c1')]}),
-    shot('yard_night', 'n2 e04 e05 e06 cz wait:0.8', {'jeebo': (0.6, 5.0), 'mausa': (4.4, 5.4), 'gadbad': (10.0, 7.6)}, 'gadbad', poster=None, enter={'gadbad': ('walk', 0)}, props=[
+    shot('yard_night', 'n2 e04 e05 f1 e06 cz wait:0.8', {'jeebo': (0.6, 5.0), 'mausa': (4.4, 5.4), 'gadbad': (10.0, 7.6)}, 'gadbad', poster=None, enter={'gadbad': ('walk', 0)}, props=[
         P('mango', (300, 700), 'start', 'cz', anim='none', sfx=''), P('rawmango', (700, 700), 'start', 'cz', anim='none', sfx=''),
         P(A('label', 'RIPE', 46, (255, 255, 255), (230, 130, 30, 250)), (300, 840), 'start', 'cz', anim='none', sfx='', move=[('n2@swap', (700, 840), 0.5), ('n2@swap#2', (300, 840), 0.5), ('n2@swap#3', (700, 840), 0.5)]),
         P(A('label', 'RAW', 46, (255, 255, 255), (70, 140, 60, 250)), (700, 840), 'start', 'cz', anim='none', sfx='', move=[('n2@swap', (300, 840), 0.5), ('n2@swap#2', (700, 840), 0.5), ('n2@swap#3', (300, 840), 0.5)]),
@@ -31,7 +31,7 @@ SHOTS = [
         P(A('label', 'all the different kinds', 52, (60, 40, 20), (255, 214, 80, 250)), (500, 960), 'e17@all the')], acts={'pixel': [('hop', 'e17')]}),
     shot('yard', 'k3 x1 x2 e18', cast('kabir mausa seekho pixel'), None, props=[
         P(A('tag', 'chest', 'hidden for the test', 220, ts=42), (500, 760), 'k3@mangoes'), P(A('icon', 'lock', 110), (740, 690), 'x1@hidden', 'x2'), P(A('card', 'EXAM', ['Answers:', 'A  C  B'], 'red', size=44), (770, 640), 'x2+0.3', scale=0.8, guard=False), P(A('card', 'EXAM', ['1. B', '2. D', '1. How?'], 'paper', 2, 44), (240, 700), 'e18@question', then=[], guard=False)]),
-    shot('yard', 'n4 e19 c3 e20 e21 m1 wait:0.6', cast('kabir chutki mausa seekho pixel'), 'quiz', poster='c3+1.2', props=[
+    shot('yard', 'n4 e19 c3 e20 e21 f2 m1 wait:0.6', cast('kabir chutki mausa seekho pixel'), 'quiz', poster='c3+1.2', props=[
         P(RIPE('RIPE'), (200, 680), 'n4@ripe', 'm1'), P(RIPE('RIPE'), (400, 680), 'n4@ripe#2', 'm1'), P(RIPE('RAW', 'rawmango'), (600, 680), 'n4@raw', 'm1'), P(RIPE('RIPE'), (800, 680), 'n4@ripe#3', 'm1'),
         P(A('label', '19 out of 20', 60), (500, 890), 'c3@nineteen', 'e21'), P(A('label', '95%', 80, (60, 40, 20), (255, 214, 80, 250), 'pix'), (500, 1030), 'c3@ninety', 'e21', sfx='ding'), P(RIPE('RIPE', 'rawmango'), (500, 940), 'e21@this one', 'm1'),
         P(A('tag', 'cup', 'aam ras', 220, ts=46), (500, 760), 'm1'), P(burst(('heart', 'mango'), (500, 760)), (0, 0), 'm1@now', sfx='sparkle')], acts={'mausa': [('hop', 'm1@now')]}),

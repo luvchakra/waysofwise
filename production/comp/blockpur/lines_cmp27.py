@@ -48,6 +48,7 @@ LINES = [
     ('e23', 'chutki', "You don't need a moustache. If you want to come in, you have to stop breaking things. Can you do that?"),
     ('e24', 'gadbad', "Gad... good?"),
     ('e25', 'kabir', "We'll see. Come back tomorrow, and show us."),
+    ('f1', 'narrator', "That night, nobody in Blockpur heard a single crash. It was so quiet that Kabir got up twice, just to check."),
     ('e26', 'narrator', "And it did come back. The next day, and the next. And on the tenth day, Kabir added one new name to the list."),
     ('tw', 'pixel', "Tech Words!"),
     ('e27', 'pixel', "And: true, only when both of them are true."),
