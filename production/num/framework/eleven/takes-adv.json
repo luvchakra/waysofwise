@@ -1,0 +1,1218 @@
+[
+ {
+  "name": "adv_narrator1",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "ep": "num21",
+    "id": "a1",
+    "text": "नूर had a square window, one metre on each side. She wanted a string of lights from corner to corner.",
+    "file": "eleven/mp3/narrator_d8a38431d73c4e42.mp3"
+   },
+   {
+    "ep": "num21",
+    "id": "q1",
+    "text": "What is the square root of nine?",
+    "file": "eleven/mp3/narrator_5ba6e1c231df0536.mp3"
+   },
+   {
+    "ep": "num21",
+    "id": "q2",
+    "text": "One point five times one point five is two point two five. So is the square root of two smaller, equal, or bigger than one point five?",
+    "file": "eleven/mp3/narrator_698ece743366743f.mp3"
+   },
+   {
+    "ep": "num21",
+    "id": "q3",
+    "text": "Which of these can be written as a simple fraction?",
+    "file": "eleven/mp3/narrator_0794461e5ffc4a30.mp3"
+   },
+   {
+    "ep": "num21",
+    "id": "h",
+    "text": "Little one, some things can't be finished, like stars to count, or questions to ask. That's what makes them wonderful.",
+    "file": "eleven/mp3/narrator_9920e7d592f37772.mp3"
+   },
+   {
+    "ep": "num22",
+    "id": "a1",
+    "text": "The children were building a stage for the school play. But the corners looked crooked.",
+    "file": "eleven/mp3/narrator_da582a34490a6568.mp3"
+   },
+   {
+    "ep": "num22",
+    "id": "q1",
+    "text": "Three times three, plus four times four. How much is that?",
+    "file": "eleven/mp3/narrator_9fe37b9b1991ae46.mp3"
+   },
+   {
+    "ep": "num22",
+    "id": "q2",
+    "text": "The short sides are six and eight. How long is the line from corner to corner?",
+    "file": "eleven/mp3/narrator_aa18be858c5e01d2.mp3"
+   },
+   {
+    "ep": "num22",
+    "id": "q3",
+    "text": "The ladder is five metres long. Its foot is three metres from the wall. How high does it reach?",
+    "file": "eleven/mp3/narrator_90b4a1f922d2d3de.mp3"
+   },
+   {
+    "ep": "num22",
+    "id": "h",
+    "text": "Little one, old things often hold clever secrets. Ask someone older at home to share one with you tonight.",
+    "file": "eleven/mp3/narrator_8f5d7e8bee2cdc67.mp3"
+   },
+   {
+    "ep": "num23",
+    "id": "a1",
+    "text": "The मेला was seven kilometres away. नूर and बबलू had one hundred rupees, and one auto stood waiting.",
+    "file": "eleven/mp3/narrator_b17e0650b8f083cc.mp3"
+   },
+   {
+    "ep": "num23",
+    "id": "q1",
+    "text": "Thirty rupees to start, and ten for each kilometre. What is the fare for two kilometres?",
+    "file": "eleven/mp3/narrator_cc9eb19e71be04d6.mp3"
+   },
+   {
+    "ep": "num23",
+    "id": "q2",
+    "text": "Follow the line to five kilometres. What is the fare?",
+    "file": "eleven/mp3/narrator_d6226fe6e11de146.mp3"
+   },
+   {
+    "ep": "num23",
+    "id": "q3",
+    "text": "They have one hundred rupees. How many kilometres can they go?",
+    "file": "eleven/mp3/narrator_e2cc8574b4bb6b83.mp3"
+   },
+   {
+    "ep": "num23",
+    "id": "h",
+    "text": "Little one, a plan is a line you draw before you go. And don't forget to draw the way back home.",
+    "file": "eleven/mp3/narrator_0f65a8b58d62dba3.mp3"
+   },
+   {
+    "ep": "num24",
+    "id": "a1",
+    "text": "Last ball of the match. नूर bowled, and बबलू swung with all his might.",
+    "file": "eleven/mp3/narrator_b9625701dfce1de5.mp3"
+   },
+   {
+    "ep": "num24",
+    "id": "q1",
+    "text": "It was fifteen metres high at one second. It's at the top at two seconds. How high is it at three seconds?",
+    "file": "eleven/mp3/narrator_aa77d09034c26072.mp3"
+   }
+  ],
+  "prompt": "नूर had a square window, one metre on each side. She wanted a string of lights from corner to corner.\n\nWhat is the square root of nine?\n\nOne point five times one point five is two point two five. So is the square root of two smaller, equal, or bigger than one point five?\n\nWhich of these can be written as a simple fraction?\n\nLittle one, some things can't be finished, like stars to count, or questions to ask. That's what makes them wonderful.\n\nThe children were building a stage for the school play. But the corners looked crooked.\n\nThree times three, plus four times four. How much is that?\n\nThe short sides are six and eight. How long is the line from corner to corner?\n\nThe ladder is five metres long. Its foot is three metres from the wall. How high does it reach?\n\nLittle one, old things often hold clever secrets. Ask someone older at home to share one with you tonight.\n\nThe मेला was seven kilometres away. नूर and बबलू had one hundred rupees, and one auto stood waiting.\n\nThirty rupees to start, and ten for each kilometre. What is the fare for two kilometres?\n\nFollow the line to five kilometres. What is the fare?\n\nThey have one hundred rupees. How many kilometres can they go?\n\nLittle one, a plan is a line you draw before you go. And don't forget to draw the way back home.\n\nLast ball of the match. नूर bowled, and बबलू swung with all his might.\n\nIt was fifteen metres high at one second. It's at the top at two seconds. How high is it at three seconds?"
+ },
+ {
+  "name": "adv_narrator2",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "ep": "num24",
+    "id": "q2",
+    "text": "Two seconds up. So how many seconds after the hit will it land?",
+    "file": "eleven/mp3/narrator_9e7b4a55f945b5d3.mp3"
+   },
+   {
+    "ep": "num24",
+    "id": "q3",
+    "text": "When is t times four minus t equal to zero?",
+    "file": "eleven/mp3/narrator_05b80e71189ab358.mp3"
+   },
+   {
+    "ep": "num24",
+    "id": "e1",
+    "text": "Start time again. Three seconds. Four...",
+    "file": "eleven/mp3/narrator_762c38916e832f43.mp3"
+   },
+   {
+    "ep": "num24",
+    "id": "h",
+    "text": "Little one, whatever goes up will slow down and turn. It's all right to come down. That's how the next ball begins.",
+    "file": "eleven/mp3/narrator_4e24fd05aa7b22df.mp3"
+   },
+   {
+    "ep": "num25",
+    "id": "a1",
+    "text": "बबलू was captain, and he always called heads. Four matches, four tosses.",
+    "file": "eleven/mp3/narrator_b1210ea7ea2dded8.mp3"
+   },
+   {
+    "ep": "num25",
+    "id": "q1",
+    "text": "You toss one fair coin. What is the chance of heads?",
+    "file": "eleven/mp3/narrator_b875893e683574c1.mp3"
+   },
+   {
+    "ep": "num25",
+    "id": "q2",
+    "text": "Four tails have come in a row. What is the chance of heads now?",
+    "file": "eleven/mp3/narrator_a37c1cb37b8408f8.mp3"
+   },
+   {
+    "ep": "num25",
+    "id": "q3",
+    "text": "Two coins. Heads heads, heads tails, tails heads, tails tails. What is the chance of two heads?",
+    "file": "eleven/mp3/narrator_852ade1936f05037.mp3"
+   },
+   {
+    "ep": "num25",
+    "id": "e3",
+    "text": "The coin went up. Tails, again. And बबलू laughed, and picked up his bat.",
+    "file": "eleven/mp3/narrator_c57025ef34b2f140.mp3"
+   },
+   {
+    "ep": "num25",
+    "id": "h",
+    "text": "Little one, luck has no memory. A bad day doesn't mean tomorrow will be bad. Every new day is a fresh toss.",
+    "file": "eleven/mp3/narrator_195638ee7a92a6f7.mp3"
+   },
+   {
+    "ep": "num26",
+    "id": "a1",
+    "text": "Last night's storm had cracked the old नीम tree. Now it was leaning, right towards Dadi's shop.",
+    "file": "eleven/mp3/narrator_07fe7a03aa79692f.mp3"
+   },
+   {
+    "ep": "num26",
+    "id": "q1",
+    "text": "The tree's shadow is sixteen metres long. How tall is the tree?",
+    "file": "eleven/mp3/narrator_b24532de183f9edb.mp3"
+   },
+   {
+    "ep": "num26",
+    "id": "q2",
+    "text": "नूर sees the top at forty five degrees from eight metres away. How tall is the tree?",
+    "file": "eleven/mp3/narrator_d53437392a679768.mp3"
+   },
+   {
+    "ep": "num26",
+    "id": "q3",
+    "text": "The temple tower is ten metres away, at sixty degrees. Ten times one point seven is how many metres?",
+    "file": "eleven/mp3/narrator_75b5e754e3799b2e.mp3"
+   },
+   {
+    "ep": "num26",
+    "id": "h",
+    "text": "Little one, even the tallest ones need to lean on somebody sometimes. That's not weak. That's how they stay standing.",
+    "file": "eleven/mp3/narrator_41902fd37d3453f4.mp3"
+   },
+   {
+    "ep": "num27",
+    "id": "a1",
+    "text": "The first cold wind blew through the lane. गिल्ली sat up straight.",
+    "file": "eleven/mp3/narrator_e6cb45d73550dd5c.mp3"
+   },
+   {
+    "ep": "num27",
+    "id": "q1",
+    "text": "How many peanuts will गिल्ली bring on day ten?",
+    "file": "eleven/mp3/narrator_8d60dd3bd544648e.mp3"
+   },
+   {
+    "ep": "num27",
+    "id": "q2",
+    "text": "Ten days make five pairs, and each pair is twenty two. What is the total?",
+    "file": "eleven/mp3/narrator_f0d275fb0bc36563.mp3"
+   },
+   {
+    "ep": "num27",
+    "id": "q3",
+    "text": "Five, eight, eleven. What comes next?",
+    "file": "eleven/mp3/narrator_d4f0f836cc95fe69.mp3"
+   }
+  ],
+  "prompt": "Two seconds up. So how many seconds after the hit will it land?\n\nWhen is t times four minus t equal to zero?\n\nStart time again. Three seconds. Four...\n\nLittle one, whatever goes up will slow down and turn. It's all right to come down. That's how the next ball begins.\n\nबबलू was captain, and he always called heads. Four matches, four tosses.\n\nYou toss one fair coin. What is the chance of heads?\n\nFour tails have come in a row. What is the chance of heads now?\n\nTwo coins. Heads heads, heads tails, tails heads, tails tails. What is the chance of two heads?\n\nThe coin went up. Tails, again. And बबलू laughed, and picked up his bat.\n\nLittle one, luck has no memory. A bad day doesn't mean tomorrow will be bad. Every new day is a fresh toss.\n\nLast night's storm had cracked the old नीम tree. Now it was leaning, right towards Dadi's shop.\n\nThe tree's shadow is sixteen metres long. How tall is the tree?\n\nनूर sees the top at forty five degrees from eight metres away. How tall is the tree?\n\nThe temple tower is ten metres away, at sixty degrees. Ten times one point seven is how many metres?\n\nLittle one, even the tallest ones need to lean on somebody sometimes. That's not weak. That's how they stay standing.\n\nThe first cold wind blew through the lane. गिल्ली sat up straight.\n\nHow many peanuts will गिल्ली bring on day ten?\n\nTen days make five pairs, and each pair is twenty two. What is the total?\n\nFive, eight, eleven. What comes next?"
+ },
+ {
+  "name": "adv_narrator3",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "ep": "num27",
+    "id": "e1",
+    "text": "Ten days later the cold came, and गिल्ली counted her pile. A hundred and ten.",
+    "file": "eleven/mp3/narrator_034bdb4f5433b4be.mp3"
+   },
+   {
+    "ep": "num27",
+    "id": "h",
+    "text": "Little one, big things don't need a big start. Do a little today, and a little more tomorrow. You'll be amazed.",
+    "file": "eleven/mp3/narrator_5105f3b0023f6fc6.mp3"
+   },
+   {
+    "ep": "num28",
+    "id": "a1",
+    "text": "At the मेला, गिल्ली jumped into the giant wheel without a ticket. Up she went. And then, clunk.",
+    "file": "eleven/mp3/narrator_180fa0344741de04.mp3"
+   },
+   {
+    "ep": "num28",
+    "id": "q1",
+    "text": "From the side to the very top is a quarter of a round. How many degrees is that?",
+    "file": "eleven/mp3/narrator_5542be44bb9122bf.mp3"
+   },
+   {
+    "ep": "num28",
+    "id": "q2",
+    "text": "So how far above the middle of the wheel is गिल्ली?",
+    "file": "eleven/mp3/narrator_bec234038cf20e21.mp3"
+   },
+   {
+    "ep": "num28",
+    "id": "q3",
+    "text": "The arm is ten metres. At thirty degrees the height is half of it. How high is that?",
+    "file": "eleven/mp3/narrator_662c6be1be9a90a4.mp3"
+   },
+   {
+    "ep": "num28",
+    "id": "h",
+    "text": "Little one, some days you're at the top, and some days at the bottom. The wheel keeps turning. Hold on, and enjoy the view.",
+    "file": "eleven/mp3/narrator_29a62e5f465bb3b2.mp3"
+   },
+   {
+    "ep": "num29",
+    "id": "a1",
+    "text": "Babloo's ball went rolling down the hill, faster and faster.",
+    "file": "eleven/mp3/narrator_33c6490645b86e77.mp3"
+   },
+   {
+    "ep": "num29",
+    "id": "q1",
+    "text": "A ball goes sixty metres in three seconds. How far does it go in one second?",
+    "file": "eleven/mp3/narrator_21a41ff9b602d5c6.mp3"
+   },
+   {
+    "ep": "num29",
+    "id": "q2",
+    "text": "From nine metres to sixteen. How far did it roll in that one second?",
+    "file": "eleven/mp3/narrator_6149166aa3001ffc.mp3"
+   },
+   {
+    "ep": "num29",
+    "id": "q3",
+    "text": "Seven. Six point one. Six point zero one. Which number is it getting closer and closer to?",
+    "file": "eleven/mp3/narrator_44f5ec8da733d3d7.mp3"
+   },
+   {
+    "ep": "num29",
+    "id": "h",
+    "text": "Little one, this moment, right now, is very small. But you're in it. Look around. Who's sitting beside you?",
+    "file": "eleven/mp3/narrator_d1abff49b7f17ce8.mp3"
+   },
+   {
+    "ep": "num30",
+    "id": "a1",
+    "text": "One warm night, बबलू lay in the lane, counting stars.",
+    "file": "eleven/mp3/narrator_900ca8500bc7e80d.mp3"
+   },
+   {
+    "ep": "num30",
+    "id": "q1",
+    "text": "What is nine hundred and ninety nine, plus one?",
+    "file": "eleven/mp3/narrator_4dfea1bb83342ac3.mp3"
+   },
+   {
+    "ep": "num30",
+    "id": "q2",
+    "text": "One half and one quarter. How much of the लड्डू is that?",
+    "file": "eleven/mp3/narrator_3e3007708a363948.mp3"
+   },
+   {
+    "ep": "num30",
+    "id": "q3",
+    "text": "But the total creeps closer and closer to one number. Which one?",
+    "file": "eleven/mp3/narrator_e07e4fd9528bd24f.mp3"
+   },
+   {
+    "ep": "num30",
+    "id": "h",
+    "text": "Little one, you began with zero, with nothing at all. And look how much you know now. Keep counting. There's no last number, and no last wonder.",
+    "file": "eleven/mp3/narrator_46715d9638893d55.mp3"
+   }
+  ],
+  "prompt": "Ten days later the cold came, and गिल्ली counted her pile. A hundred and ten.\n\nLittle one, big things don't need a big start. Do a little today, and a little more tomorrow. You'll be amazed.\n\nAt the मेला, गिल्ली jumped into the giant wheel without a ticket. Up she went. And then, clunk.\n\nFrom the side to the very top is a quarter of a round. How many degrees is that?\n\nSo how far above the middle of the wheel is गिल्ली?\n\nThe arm is ten metres. At thirty degrees the height is half of it. How high is that?\n\nLittle one, some days you're at the top, and some days at the bottom. The wheel keeps turning. Hold on, and enjoy the view.\n\nBabloo's ball went rolling down the hill, faster and faster.\n\nA ball goes sixty metres in three seconds. How far does it go in one second?\n\nFrom nine metres to sixteen. How far did it roll in that one second?\n\nSeven. Six point one. Six point zero one. Which number is it getting closer and closer to?\n\nLittle one, this moment, right now, is very small. But you're in it. Look around. Who's sitting beside you?\n\nOne warm night, बबलू lay in the lane, counting stars.\n\nWhat is nine hundred and ninety nine, plus one?\n\nOne half and one quarter. How much of the लड्डू is that?\n\nBut the total creeps closer and closer to one number. Which one?\n\nLittle one, you began with zero, with nothing at all. And look how much you know now. Keep counting. There's no last number, and no last wonder."
+ },
+ {
+  "name": "adv_noor1",
+  "role": "noor",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "lines": [
+   {
+    "ep": "num21",
+    "id": "a2",
+    "text": "दादी, cut me the exact length, please!",
+    "file": "eleven/mp3/noor_f1f2167c259a16f0.mp3"
+   },
+   {
+    "ep": "num21",
+    "id": "w1",
+    "text": "Three! Three times three is nine.",
+    "file": "eleven/mp3/noor_87cebf92d8d2d61c.mp3"
+   },
+   {
+    "ep": "num21",
+    "id": "w3",
+    "text": "Zero point five is just one half. The other two go on for ever!",
+    "file": "eleven/mp3/noor_97fe17687b62f76f.mp3"
+   },
+   {
+    "ep": "num21",
+    "id": "e1",
+    "text": "Then I'll never have the exact string.",
+    "file": "eleven/mp3/noor_64548e6d08f6ee78.mp3"
+   },
+   {
+    "ep": "num22",
+    "id": "c1",
+    "text": "[worried] A rope? The play is tonight! How can a soft rope make a perfect corner?",
+    "file": "eleven/mp3/noor_ce2277652c11b3fb.mp3"
+   },
+   {
+    "ep": "num22",
+    "id": "t3",
+    "text": "Our stage is bigger. Its sides are six and eight metres.",
+    "file": "eleven/mp3/noor_981fab0614d3034e.mp3"
+   },
+   {
+    "ep": "num22",
+    "id": "w2",
+    "text": "Thirty six and sixty four is a hundred. Ten times ten. It's ten metres!",
+    "file": "eleven/mp3/noor_3de162e18472c6c7.mp3"
+   },
+   {
+    "ep": "num22",
+    "id": "e3",
+    "text": "Then tonight, दादी, the first seat is yours.",
+    "file": "eleven/mp3/noor_1b36943b05dbeaa4.mp3"
+   },
+   {
+    "ep": "num23",
+    "id": "c1",
+    "text": "[worried] Then we walk home in the dark. Can we know the fare before we even start?",
+    "file": "eleven/mp3/noor_1c44489ee4f23dc5.mp3"
+   },
+   {
+    "ep": "num23",
+    "id": "w2",
+    "text": "Eighty rupees. We didn't even sit in the auto!",
+    "file": "eleven/mp3/noor_6251387a0ee88703.mp3"
+   },
+   {
+    "ep": "num23",
+    "id": "w3",
+    "text": "[excited] Take away thirty, seventy is left. Seven tens. Seven kilometres. That's the मेला!",
+    "file": "eleven/mp3/noor_68ebb63b86be4df9.mp3"
+   },
+   {
+    "ep": "num23",
+    "id": "e2",
+    "text": "Wait. बबलू, how do we get home?",
+    "file": "eleven/mp3/noor_2ddce556e8f9ec73.mp3"
+   },
+   {
+    "ep": "num24",
+    "id": "c1",
+    "text": "[nervous] Run! But run where? When will it land?",
+    "file": "eleven/mp3/noor_83e3103c81128ec7.mp3"
+   },
+   {
+    "ep": "num24",
+    "id": "w1",
+    "text": "The sides match, so it's fifteen metres again!",
+    "file": "eleven/mp3/noor_9ef42481a7410b6c.mp3"
+   },
+   {
+    "ep": "num24",
+    "id": "e3",
+    "text": "Which means you're out, बबलू.",
+    "file": "eleven/mp3/noor_3e33c32065139786.mp3"
+   },
+   {
+    "ep": "num25",
+    "id": "c2",
+    "text": "[worried] Your bat? बबलू, stop! Does the coin even know it's your turn?",
+    "file": "eleven/mp3/noor_cbf16efcd32f256c.mp3"
+   },
+   {
+    "ep": "num25",
+    "id": "w1",
+    "text": "One out of two. Half.",
+    "file": "eleven/mp3/noor_3e2b3c3a00d45ddc.mp3"
+   },
+   {
+    "ep": "num25",
+    "id": "w3",
+    "text": "Four ways it can land, and only one is two heads. One out of four.",
+    "file": "eleven/mp3/noor_dfb4d9436bc6ab84.mp3"
+   },
+   {
+    "ep": "num25",
+    "id": "e2",
+    "text": "Keep the bat. Lose the toss. Then win the match!",
+    "file": "eleven/mp3/noor_2d4a99626a4fa7d4.mp3"
+   }
+  ],
+  "prompt": "दादी, cut me the exact length, please!\n\nThree! Three times three is nine.\n\nZero point five is just one half. The other two go on for ever!\n\nThen I'll never have the exact string.\n\n[worried] A rope? The play is tonight! How can a soft rope make a perfect corner?\n\nOur stage is bigger. Its sides are six and eight metres.\n\nThirty six and sixty four is a hundred. Ten times ten. It's ten metres!\n\nThen tonight, दादी, the first seat is yours.\n\n[worried] Then we walk home in the dark. Can we know the fare before we even start?\n\nEighty rupees. We didn't even sit in the auto!\n\n[excited] Take away thirty, seventy is left. Seven tens. Seven kilometres. That's the मेला!\n\nWait. बबलू, how do we get home?\n\n[nervous] Run! But run where? When will it land?\n\nThe sides match, so it's fifteen metres again!\n\nWhich means you're out, बबलू.\n\n[worried] Your bat? बबलू, stop! Does the coin even know it's your turn?\n\nOne out of two. Half.\n\nFour ways it can land, and only one is two heads. One out of four.\n\nKeep the bat. Lose the toss. Then win the match!"
+ },
+ {
+  "name": "adv_noor2",
+  "role": "noor",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "lines": [
+   {
+    "ep": "num26",
+    "id": "c1",
+    "text": "[nervous] No! It could fall any minute! How do we measure a tree we can't even touch?",
+    "file": "eleven/mp3/noor_8911e3d1a226147c.mp3"
+   },
+   {
+    "ep": "num26",
+    "id": "w1",
+    "text": "Half of sixteen. Eight metres!",
+    "file": "eleven/mp3/noor_4db5c67d50afdf86.mp3"
+   },
+   {
+    "ep": "num26",
+    "id": "w2",
+    "text": "[happy] Eight again! It can't reach the shop. दादी, you're safe!",
+    "file": "eleven/mp3/noor_59983c15d485d90b.mp3"
+   },
+   {
+    "ep": "num26",
+    "id": "e2",
+    "text": "No, दादी. We'll tie it up, and give it a strong stick to lean on.",
+    "file": "eleven/mp3/noor_49e0ef30e946e8c1.mp3"
+   },
+   {
+    "ep": "num27",
+    "id": "c1",
+    "text": "[worried] Only two today? Oh, गिल्ली. Will you have a hundred before the cold comes?",
+    "file": "eleven/mp3/noor_ebc6aae9d1a49998.mp3"
+   },
+   {
+    "ep": "num27",
+    "id": "w2",
+    "text": "[happy] A hundred and ten! गिल्ली, it's enough!",
+    "file": "eleven/mp3/noor_832217b3f555c15a.mp3"
+   },
+   {
+    "ep": "num28",
+    "id": "c1",
+    "text": "[worried] And the rescue ladder is short. How far must they turn it before we can reach her?",
+    "file": "eleven/mp3/noor_417b4c267f5205df.mp3"
+   },
+   {
+    "ep": "num28",
+    "id": "w1",
+    "text": "Three sixty divided by four. Ninety degrees.",
+    "file": "eleven/mp3/noor_a395776bb323c667.mp3"
+   },
+   {
+    "ep": "num28",
+    "id": "w3",
+    "text": "[excited] Five metres! The ladder will reach. Turn it to thirty degrees!",
+    "file": "eleven/mp3/noor_c9eaa5766031e7cf.mp3"
+   },
+   {
+    "ep": "num29",
+    "id": "c1",
+    "text": "[curious] Wait. In one single moment, no time passes, so the ball goes nowhere. Then... is it standing still?",
+    "file": "eleven/mp3/noor_8d938336ec17ea41.mp3"
+   },
+   {
+    "ep": "num29",
+    "id": "w1",
+    "text": "Sixty divided by three. Twenty metres every second.",
+    "file": "eleven/mp3/noor_aeb52847b0223bc6.mp3"
+   },
+   {
+    "ep": "num29",
+    "id": "w3",
+    "text": "[excited] Six! At exactly three seconds, its speed was six!",
+    "file": "eleven/mp3/noor_352a37bf75fb9bd9.mp3"
+   },
+   {
+    "ep": "num30",
+    "id": "c2",
+    "text": "[sad] Home? शून्य, no! You're not leaving us... are you?",
+    "file": "eleven/mp3/noor_e496067b646ed3c2.mp3"
+   },
+   {
+    "ep": "num30",
+    "id": "t2",
+    "text": "Then here's half my लड्डू for you, अनंत. And half of what's left. And half again...",
+    "file": "eleven/mp3/noor_7cf857476752307f.mp3"
+   },
+   {
+    "ep": "num30",
+    "id": "w2",
+    "text": "Three quarters. There's always a bit left to share.",
+    "file": "eleven/mp3/noor_624fbe4d1b1ce467.mp3"
+   }
+  ],
+  "prompt": "[nervous] No! It could fall any minute! How do we measure a tree we can't even touch?\n\nHalf of sixteen. Eight metres!\n\n[happy] Eight again! It can't reach the shop. दादी, you're safe!\n\nNo, दादी. We'll tie it up, and give it a strong stick to lean on.\n\n[worried] Only two today? Oh, गिल्ली. Will you have a hundred before the cold comes?\n\n[happy] A hundred and ten! गिल्ली, it's enough!\n\n[worried] And the rescue ladder is short. How far must they turn it before we can reach her?\n\nThree sixty divided by four. Ninety degrees.\n\n[excited] Five metres! The ladder will reach. Turn it to thirty degrees!\n\n[curious] Wait. In one single moment, no time passes, so the ball goes nowhere. Then... is it standing still?\n\nSixty divided by three. Twenty metres every second.\n\n[excited] Six! At exactly three seconds, its speed was six!\n\n[sad] Home? शून्य, no! You're not leaving us... are you?\n\nThen here's half my लड्डू for you, अनंत. And half of what's left. And half again...\n\nThree quarters. There's always a bit left to share."
+ },
+ {
+  "name": "adv_dadi_n1",
+  "role": "dadi_n",
+  "voice_id": "mQJ1qmU7GLkqK1RNbM4L",
+  "lines": [
+   {
+    "ep": "num21",
+    "id": "a3",
+    "text": "One point four, too short. One point five, too long. One point four one, still short!",
+    "file": "eleven/mp3/dadi_n_33dc119cbbec7b83.mp3"
+   },
+   {
+    "ep": "num21",
+    "id": "e2",
+    "text": "Close is enough for lights, बेटा. Cut it a tiny bit long, and tie a bow.",
+    "file": "eleven/mp3/dadi_n_0773799515c80895.mp3"
+   },
+   {
+    "ep": "num22",
+    "id": "a3",
+    "text": "You need a perfect corner. Take my old rope. It has twelve equal parts.",
+    "file": "eleven/mp3/dadi_n_76d52f736de115a3.mp3"
+   },
+   {
+    "ep": "num22",
+    "id": "e2",
+    "text": "My mother built our house with that rope.",
+    "file": "eleven/mp3/dadi_n_abe7670f16d0b6da.mp3"
+   },
+   {
+    "ep": "num26",
+    "id": "a2",
+    "text": "The shop is ten metres away. If the tree is taller than that...",
+    "file": "eleven/mp3/dadi_n_aa3299ba9c771205.mp3"
+   },
+   {
+    "ep": "num26",
+    "id": "e1",
+    "text": "This tree gave us shade for fifty years. Must we cut it?",
+    "file": "eleven/mp3/dadi_n_3fb8f26f85c63ff8.mp3"
+   },
+   {
+    "ep": "num29",
+    "id": "e3",
+    "text": "[annoyed] बबलू!",
+    "file": "eleven/mp3/dadi_n_19722286d3dd61ad.mp3"
+   }
+  ],
+  "prompt": "One point four, too short. One point five, too long. One point four one, still short!\n\nClose is enough for lights, बेटा. Cut it a tiny bit long, and tie a bow.\n\nYou need a perfect corner. Take my old rope. It has twelve equal parts.\n\nMy mother built our house with that rope.\n\nThe shop is ten metres away. If the tree is taller than that...\n\nThis tree gave us shade for fifty years. Must we cut it?\n\n[annoyed] बबलू!"
+ },
+ {
+  "name": "adv_babloo1",
+  "role": "babloo",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "lines": [
+   {
+    "ep": "num21",
+    "id": "c1",
+    "text": "[worried] I've written six more digits and it still isn't exact. Will this number ever end?",
+    "file": "eleven/mp3/babloo_2c047c4675ee3756.mp3"
+   },
+   {
+    "ep": "num21",
+    "id": "w2",
+    "text": "Two point two five is too much. So it must be a little smaller.",
+    "file": "eleven/mp3/babloo_2c090962b090383f.mp3"
+   },
+   {
+    "ep": "num21",
+    "id": "e3",
+    "text": "[happy] It's glowing! A bow at the end of a number that never ends!",
+    "file": "eleven/mp3/babloo_86c67f39fa8d3e95.mp3"
+   },
+   {
+    "ep": "num22",
+    "id": "w1",
+    "text": "Nine and sixteen, twenty five. And five times five is twenty five!",
+    "file": "eleven/mp3/babloo_b08c3ce83acab1cf.mp3"
+   },
+   {
+    "ep": "num22",
+    "id": "t4",
+    "text": "I'll hang the curtain. My ladder is five metres, and its foot is three metres from the wall.",
+    "file": "eleven/mp3/babloo_303184aaffdb7508.mp3"
+   },
+   {
+    "ep": "num23",
+    "id": "a2",
+    "text": "How much is it, भैया? He says, thirty rupees to start, then ten for every kilometre.",
+    "file": "eleven/mp3/babloo_47fc89c6595e3e74.mp3"
+   },
+   {
+    "ep": "num23",
+    "id": "w1",
+    "text": "Thirty, and two tens. Fifty rupees!",
+    "file": "eleven/mp3/babloo_1fc787844074cd5a.mp3"
+   },
+   {
+    "ep": "num23",
+    "id": "e1",
+    "text": "[happy] Exactly a hundred! We made it!",
+    "file": "eleven/mp3/babloo_44d344d1570cd672.mp3"
+   },
+   {
+    "ep": "num24",
+    "id": "a2",
+    "text": "[happy] It's a six! Look how high it's going!",
+    "file": "eleven/mp3/babloo_f7097d042cd4eb00.mp3"
+   },
+   {
+    "ep": "num24",
+    "id": "t3",
+    "text": "It took two seconds to reach the top.",
+    "file": "eleven/mp3/babloo_1cd42e15e47577e8.mp3"
+   },
+   {
+    "ep": "num24",
+    "id": "w2",
+    "text": "Two up and two down. Four seconds!",
+    "file": "eleven/mp3/babloo_37a3c7b69469d351.mp3"
+   },
+   {
+    "ep": "num24",
+    "id": "e2",
+    "text": "[happy] Got it! Right in my hands, just above the pickle!",
+    "file": "eleven/mp3/babloo_76e26cecf9f78590.mp3"
+   },
+   {
+    "ep": "num25",
+    "id": "a2",
+    "text": "Tails, tails, tails, tails! This coin hates me.",
+    "file": "eleven/mp3/babloo_eac308d9ce6f74c1.mp3"
+   },
+   {
+    "ep": "num25",
+    "id": "c1",
+    "text": "[smugly] Yes! I'm so sure, I'll bet my whole bat on it.",
+    "file": "eleven/mp3/babloo_dc196f6fc356996c.mp3"
+   },
+   {
+    "ep": "num25",
+    "id": "t2",
+    "text": "But after four tails? Surely heads is due!",
+    "file": "eleven/mp3/babloo_33f8dc31fa8b275d.mp3"
+   },
+   {
+    "ep": "num25",
+    "id": "e1",
+    "text": "So I nearly gave away my bat to a coin that can't even remember me.",
+    "file": "eleven/mp3/babloo_29f11e9b8215f0e4.mp3"
+   },
+   {
+    "ep": "num26",
+    "id": "a3",
+    "text": "I'll climb up and measure it!",
+    "file": "eleven/mp3/babloo_049ae1eec9101e3f.mp3"
+   },
+   {
+    "ep": "num26",
+    "id": "t3",
+    "text": "But are we sure? Can we check it another way?",
+    "file": "eleven/mp3/babloo_c9fdc5af71ae403e.mp3"
+   },
+   {
+    "ep": "num26",
+    "id": "w3",
+    "text": "Seventeen metres! And I never left the ground.",
+    "file": "eleven/mp3/babloo_7069f4a7e3afc8e3.mp3"
+   },
+   {
+    "ep": "num27",
+    "id": "w1",
+    "text": "Ten times two. Twenty, all in one day!",
+    "file": "eleven/mp3/babloo_162b2c3478669455.mp3"
+   },
+   {
+    "ep": "num27",
+    "id": "t4",
+    "text": "My runs grow like that too. Five, then eight, then eleven.",
+    "file": "eleven/mp3/babloo_07ece4ef50ebbfd1.mp3"
+   },
+   {
+    "ep": "num27",
+    "id": "e3",
+    "text": "गिल्ली, you're sharing peanuts? Is it really you?",
+    "file": "eleven/mp3/babloo_a83c8f93ee4660e3.mp3"
+   },
+   {
+    "ep": "num28",
+    "id": "a3",
+    "text": "The motor's broken. They can only turn it by hand, a little at a time.",
+    "file": "eleven/mp3/babloo_f1c7ac0ad801d01e.mp3"
+   },
+   {
+    "ep": "num28",
+    "id": "w2",
+    "text": "All ten metres! The ladder only reaches five metres above the middle.",
+    "file": "eleven/mp3/babloo_ed14507b9088e4f4.mp3"
+   },
+   {
+    "ep": "num28",
+    "id": "e2",
+    "text": "It's fixed now. And I've got four tickets.",
+    "file": "eleven/mp3/babloo_ac53802d36a090ca.mp3"
+   },
+   {
+    "ep": "num29",
+    "id": "a2",
+    "text": "Look at it go! I'm the fastest bowler in the lane!",
+    "file": "eleven/mp3/babloo_a3285e1d340fb2e4.mp3"
+   },
+   {
+    "ep": "num29",
+    "id": "w2",
+    "text": "Seven metres. So its speed was seven!",
+    "file": "eleven/mp3/babloo_6c17abdb395feec5.mp3"
+   },
+   {
+    "ep": "num29",
+    "id": "e1",
+    "text": "And how fast is my ball right now?",
+    "file": "eleven/mp3/babloo_cdb5b95b0909f181.mp3"
+   },
+   {
+    "ep": "num30",
+    "id": "a2",
+    "text": "Nine hundred and ninety seven, ninety eight, ninety nine... What's the last number, शून्य?",
+    "file": "eleven/mp3/babloo_20560744c99355b1.mp3"
+   },
+   {
+    "ep": "num30",
+    "id": "w1",
+    "text": "One thousand! And one more is a thousand and one. Oh! It never stops!",
+    "file": "eleven/mp3/babloo_10593efb65ea2587.mp3"
+   }
+  ],
+  "prompt": "[worried] I've written six more digits and it still isn't exact. Will this number ever end?\n\nTwo point two five is too much. So it must be a little smaller.\n\n[happy] It's glowing! A bow at the end of a number that never ends!\n\nNine and sixteen, twenty five. And five times five is twenty five!\n\nI'll hang the curtain. My ladder is five metres, and its foot is three metres from the wall.\n\nHow much is it, भैया? He says, thirty rupees to start, then ten for every kilometre.\n\nThirty, and two tens. Fifty rupees!\n\n[happy] Exactly a hundred! We made it!\n\n[happy] It's a six! Look how high it's going!\n\nIt took two seconds to reach the top.\n\nTwo up and two down. Four seconds!\n\n[happy] Got it! Right in my hands, just above the pickle!\n\nTails, tails, tails, tails! This coin hates me.\n\n[smugly] Yes! I'm so sure, I'll bet my whole bat on it.\n\nBut after four tails? Surely heads is due!\n\nSo I nearly gave away my bat to a coin that can't even remember me.\n\nI'll climb up and measure it!\n\nBut are we sure? Can we check it another way?\n\nSeventeen metres! And I never left the ground.\n\nTen times two. Twenty, all in one day!\n\nMy runs grow like that too. Five, then eight, then eleven.\n\nगिल्ली, you're sharing peanuts? Is it really you?\n\nThe motor's broken. They can only turn it by hand, a little at a time.\n\nAll ten metres! The ladder only reaches five metres above the middle.\n\nIt's fixed now. And I've got four tickets.\n\nLook at it go! I'm the fastest bowler in the lane!\n\nSeven metres. So its speed was seven!\n\nAnd how fast is my ball right now?\n\nNine hundred and ninety seven, ninety eight, ninety nine... What's the last number, शून्य?\n\nOne thousand! And one more is a thousand and one. Oh! It never stops!"
+ },
+ {
+  "name": "adv_shunya1",
+  "role": "shunya",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "lines": [
+   {
+    "ep": "num21",
+    "id": "t1",
+    "text": "Start with an easy one. A square has an area of nine. Its side times itself makes nine. That's a square root.",
+    "file": "eleven/mp3/shunya_1fc4857f54f7a0e9.mp3"
+   },
+   {
+    "ep": "num21",
+    "id": "t2",
+    "text": "Noor's string is the side of a square with an area of two. So we need the square root of two.",
+    "file": "eleven/mp3/shunya_f9ef7939b002bbc1.mp3"
+   },
+   {
+    "ep": "num21",
+    "id": "t3",
+    "text": "One point four one four two one... The digits never end, and they never repeat. We call it irrational.",
+    "file": "eleven/mp3/shunya_066077e6b29c4704.mp3"
+   },
+   {
+    "ep": "num21",
+    "id": "z",
+    "text": "Some numbers never end.",
+    "file": "eleven/mp3/shunya_52517168f64fdc24.mp3"
+   },
+   {
+    "ep": "num22",
+    "id": "t1",
+    "text": "बौधायन knew, nearly three thousand years ago. Bend it into sides of three, four and five.",
+    "file": "eleven/mp3/shunya_c8f55fd8258e8259.mp3"
+   },
+   {
+    "ep": "num22",
+    "id": "t2",
+    "text": "Now draw a square on each side. The two small squares together fill the big one, exactly.",
+    "file": "eleven/mp3/shunya_196b10f686af59bb.mp3"
+   },
+   {
+    "ep": "num22",
+    "id": "w3",
+    "text": "Twenty five take away nine is sixteen. So, four metres.",
+    "file": "eleven/mp3/shunya_7eb525a624290d8b.mp3"
+   },
+   {
+    "ep": "num22",
+    "id": "z",
+    "text": "Two small squares fill the big one.",
+    "file": "eleven/mp3/shunya_f6050fee54a1e85b.mp3"
+   },
+   {
+    "ep": "num23",
+    "id": "t1",
+    "text": "I can see the future! Mark each ride as a dot. Zero kilometres, thirty rupees. One kilometre, forty.",
+    "file": "eleven/mp3/shunya_d393a7ba31171710.mp3"
+   },
+   {
+    "ep": "num23",
+    "id": "t2",
+    "text": "Now join the dots. They make one straight line, and the line keeps going, past every ride we've taken.",
+    "file": "eleven/mp3/shunya_b41a5d96e5921393.mp3"
+   },
+   {
+    "ep": "num23",
+    "id": "e3",
+    "text": "The line knew that too. You never asked.",
+    "file": "eleven/mp3/shunya_de348cd469724c2a.mp3"
+   },
+   {
+    "ep": "num23",
+    "id": "z",
+    "text": "Start, then add the same each time.",
+    "file": "eleven/mp3/shunya_41a395f147a5a9f8.mp3"
+   },
+   {
+    "ep": "num24",
+    "id": "t1",
+    "text": "Stop time! Watch its height. After one second, fifteen metres. After two, twenty.",
+    "file": "eleven/mp3/shunya_686b68ccb8f904ec.mp3"
+   },
+   {
+    "ep": "num24",
+    "id": "t2",
+    "text": "Then it falls, the same way it rose. The two sides of the curve match. It's called a parabola.",
+    "file": "eleven/mp3/shunya_29098b4bc270415d.mp3"
+   },
+   {
+    "ep": "num24",
+    "id": "t4",
+    "text": "Here's how grown ups write it. The height is zero when t times four minus t is zero.",
+    "file": "eleven/mp3/shunya_8f04e2eb650978d7.mp3"
+   },
+   {
+    "ep": "num24",
+    "id": "w3",
+    "text": "Zero times anything is me! So at zero seconds, and at four. The hit, and the landing.",
+    "file": "eleven/mp3/shunya_175e6d20ee09d5b6.mp3"
+   },
+   {
+    "ep": "num24",
+    "id": "z",
+    "text": "Up and down, the same on both sides.",
+    "file": "eleven/mp3/shunya_7105b69c7f840f08.mp3"
+   },
+   {
+    "ep": "num25",
+    "id": "t1",
+    "text": "Let's ask the coin. It has two sides, and each is just as likely as the other.",
+    "file": "eleven/mp3/shunya_884a4d11c3c25bd7.mp3"
+   },
+   {
+    "ep": "num25",
+    "id": "w2",
+    "text": "Still one out of two. A coin has no memory. It doesn't know what came before.",
+    "file": "eleven/mp3/shunya_c01a627df99cfa8c.mp3"
+   },
+   {
+    "ep": "num25",
+    "id": "z",
+    "text": "The coin doesn't remember.",
+    "file": "eleven/mp3/shunya_87a1cd4086b14b80.mp3"
+   },
+   {
+    "ep": "num26",
+    "id": "t1",
+    "text": "Ask its shadow. This stick is one metre tall, and its shadow is two metres long.",
+    "file": "eleven/mp3/shunya_cbb2a9d7118fb2cb.mp3"
+   },
+   {
+    "ep": "num26",
+    "id": "t2",
+    "text": "The sun treats the tree the same way. Every shadow is twice as long as the thing.",
+    "file": "eleven/mp3/shunya_0b747eddedf0bf5e.mp3"
+   }
+  ],
+  "prompt": "Start with an easy one. A square has an area of nine. Its side times itself makes nine. That's a square root.\n\nNoor's string is the side of a square with an area of two. So we need the square root of two.\n\nOne point four one four two one... The digits never end, and they never repeat. We call it irrational.\n\nSome numbers never end.\n\nबौधायन knew, nearly three thousand years ago. Bend it into sides of three, four and five.\n\nNow draw a square on each side. The two small squares together fill the big one, exactly.\n\nTwenty five take away nine is sixteen. So, four metres.\n\nTwo small squares fill the big one.\n\nI can see the future! Mark each ride as a dot. Zero kilometres, thirty rupees. One kilometre, forty.\n\nNow join the dots. They make one straight line, and the line keeps going, past every ride we've taken.\n\nThe line knew that too. You never asked.\n\nStart, then add the same each time.\n\nStop time! Watch its height. After one second, fifteen metres. After two, twenty.\n\nThen it falls, the same way it rose. The two sides of the curve match. It's called a parabola.\n\nHere's how grown ups write it. The height is zero when t times four minus t is zero.\n\nZero times anything is me! So at zero seconds, and at four. The hit, and the landing.\n\nUp and down, the same on both sides.\n\nLet's ask the coin. It has two sides, and each is just as likely as the other.\n\nStill one out of two. A coin has no memory. It doesn't know what came before.\n\nThe coin doesn't remember.\n\nAsk its shadow. This stick is one metre tall, and its shadow is two metres long.\n\nThe sun treats the tree the same way. Every shadow is twice as long as the thing."
+ },
+ {
+  "name": "adv_shunya2",
+  "role": "shunya",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "lines": [
+   {
+    "ep": "num26",
+    "id": "t4",
+    "text": "With an angle! Stand where you look up at exactly forty five degrees. Your distance and the height are then equal.",
+    "file": "eleven/mp3/shunya_0aa3cd7be5d6503b.mp3"
+   },
+   {
+    "ep": "num26",
+    "id": "t5",
+    "text": "For other angles there's a helper called tan. For sixty degrees, tan is about one point seven.",
+    "file": "eleven/mp3/shunya_360b87a73392dcdf.mp3"
+   },
+   {
+    "ep": "num26",
+    "id": "z",
+    "text": "Ask the shadow, or ask the angle.",
+    "file": "eleven/mp3/shunya_619767a7adb741bf.mp3"
+   },
+   {
+    "ep": "num27",
+    "id": "t1",
+    "text": "Look at the steps. Each day is two more than the day before. Day one, two. Day two, four. Day three, six.",
+    "file": "eleven/mp3/shunya_2a869cd37fc0d9e0.mp3"
+   },
+   {
+    "ep": "num27",
+    "id": "t3",
+    "text": "Here's a trick. Put the first with the last. Two and twenty make twenty two. Four and eighteen, twenty two again!",
+    "file": "eleven/mp3/shunya_9112667c3015e8ab.mp3"
+   },
+   {
+    "ep": "num27",
+    "id": "w3",
+    "text": "Three more each time. Fourteen!",
+    "file": "eleven/mp3/shunya_dba9350adf673393.mp3"
+   },
+   {
+    "ep": "num27",
+    "id": "z",
+    "text": "Pair the first with the last.",
+    "file": "eleven/mp3/shunya_ea01646643800807.mp3"
+   },
+   {
+    "ep": "num28",
+    "id": "t1",
+    "text": "आर्यभट asked questions like this fifteen hundred years ago. Start with the turn. One full round is three hundred and sixty degrees.",
+    "file": "eleven/mp3/shunya_924b23f67ba9e8cc.mp3"
+   },
+   {
+    "ep": "num28",
+    "id": "t2",
+    "text": "Now the height. The wheel's arm is ten metres long. At ninety degrees, it points straight up.",
+    "file": "eleven/mp3/shunya_ab34c062f4bedd79.mp3"
+   },
+   {
+    "ep": "num28",
+    "id": "t3",
+    "text": "Then turn her down to thirty degrees. There, the height is exactly half the arm. That number is called the sine.",
+    "file": "eleven/mp3/shunya_bd4565c4068bbedd.mp3"
+   },
+   {
+    "ep": "num28",
+    "id": "t4",
+    "text": "And watch her height as the wheel goes round. Up and down, up and down. It draws a wave!",
+    "file": "eleven/mp3/shunya_6387fa5eb1720a6f.mp3"
+   },
+   {
+    "ep": "num28",
+    "id": "z",
+    "text": "Round and round makes a wave.",
+    "file": "eleven/mp3/shunya_fc49d711a270fa85.mp3"
+   },
+   {
+    "ep": "num29",
+    "id": "t1",
+    "text": "What a question! Start simply. Speed is how far, divided by how long.",
+    "file": "eleven/mp3/shunya_60d0e9e01866e4e5.mp3"
+   },
+   {
+    "ep": "num29",
+    "id": "t2",
+    "text": "But our ball keeps speeding up. After three seconds it had rolled nine metres. After four, sixteen.",
+    "file": "eleven/mp3/shunya_835cd3c26d1cc946.mp3"
+   },
+   {
+    "ep": "num29",
+    "id": "t3",
+    "text": "That's over a whole second. Now make the time tiny. Over a tenth of a second, six point one. Over a hundredth, six point zero one.",
+    "file": "eleven/mp3/shunya_39e9932637d785b5.mp3"
+   },
+   {
+    "ep": "num29",
+    "id": "t4",
+    "text": "We never let the time become zero. We only creep closer. That's called a limit, and it can catch a moment.",
+    "file": "eleven/mp3/shunya_16f821ef347205ab.mp3"
+   },
+   {
+    "ep": "num29",
+    "id": "z",
+    "text": "Closer, and closer, and closer.",
+    "file": "eleven/mp3/shunya_9989b99bef3e3ba1.mp3"
+   },
+   {
+    "ep": "num30",
+    "id": "a4",
+    "text": "दीदी! My big sister!",
+    "file": "eleven/mp3/shunya_d039bf5693a05f1c.mp3"
+   },
+   {
+    "ep": "num30",
+    "id": "w3",
+    "text": "One. One whole लड्डू. So something endless can fit in the palm of your hand.",
+    "file": "eleven/mp3/shunya_b6080b28dd244765.mp3"
+   },
+   {
+    "ep": "num30",
+    "id": "e1",
+    "text": "दीदी, I'm staying. Every time a child starts to count, someone has to be there at the beginning.",
+    "file": "eleven/mp3/shunya_4bd0fa3db929a724.mp3"
+   },
+   {
+    "ep": "num30",
+    "id": "z",
+    "text": "Always one more.",
+    "file": "eleven/mp3/shunya_ca9f1643a6297aae.mp3"
+   }
+  ],
+  "prompt": "With an angle! Stand where you look up at exactly forty five degrees. Your distance and the height are then equal.\n\nFor other angles there's a helper called tan. For sixty degrees, tan is about one point seven.\n\nAsk the shadow, or ask the angle.\n\nLook at the steps. Each day is two more than the day before. Day one, two. Day two, four. Day three, six.\n\nHere's a trick. Put the first with the last. Two and twenty make twenty two. Four and eighteen, twenty two again!\n\nThree more each time. Fourteen!\n\nPair the first with the last.\n\nआर्यभट asked questions like this fifteen hundred years ago. Start with the turn. One full round is three hundred and sixty degrees.\n\nNow the height. The wheel's arm is ten metres long. At ninety degrees, it points straight up.\n\nThen turn her down to thirty degrees. There, the height is exactly half the arm. That number is called the sine.\n\nAnd watch her height as the wheel goes round. Up and down, up and down. It draws a wave!\n\nRound and round makes a wave.\n\nWhat a question! Start simply. Speed is how far, divided by how long.\n\nBut our ball keeps speeding up. After three seconds it had rolled nine metres. After four, sixteen.\n\nThat's over a whole second. Now make the time tiny. Over a tenth of a second, six point one. Over a hundredth, six point zero one.\n\nWe never let the time become zero. We only creep closer. That's called a limit, and it can catch a moment.\n\nCloser, and closer, and closer.\n\nदीदी! My big sister!\n\nOne. One whole लड्डू. So something endless can fit in the palm of your hand.\n\nदीदी, I'm staying. Every time a child starts to count, someone has to be there at the beginning.\n\nAlways one more."
+ },
+ {
+  "name": "adv_gilli1",
+  "role": "gilli",
+  "voice_id": "XvLoeRMiL61xTijlXYxl",
+  "lines": [
+   {
+    "ep": "num22",
+    "id": "a2",
+    "text": "I stood on it, and it wobbled!",
+    "file": "eleven/mp3/gilli_c068d44c38f23471.mp3"
+   },
+   {
+    "ep": "num22",
+    "id": "e1",
+    "text": "[happy] I'm jumping on it, and it doesn't wobble at all!",
+    "file": "eleven/mp3/gilli_935082788050e4d4.mp3"
+   },
+   {
+    "ep": "num23",
+    "id": "a3",
+    "text": "And if the money runs out halfway?",
+    "file": "eleven/mp3/gilli_db9eb98bd586365b.mp3"
+   },
+   {
+    "ep": "num23",
+    "id": "t3",
+    "text": "But we have a hundred. Can the line work backwards?",
+    "file": "eleven/mp3/gilli_eed234860fd693ec.mp3"
+   },
+   {
+    "ep": "num24",
+    "id": "a3",
+    "text": "It's going up. But Dadi's pickle jars are drying in the sun, and it has to come down.",
+    "file": "eleven/mp3/gilli_89ea32f69a76a2c8.mp3"
+   },
+   {
+    "ep": "num25",
+    "id": "a3",
+    "text": "Then today it must be heads. It's your turn!",
+    "file": "eleven/mp3/gilli_973c01b1abac5534.mp3"
+   },
+   {
+    "ep": "num25",
+    "id": "t3",
+    "text": "What if we toss two coins and I want two heads?",
+    "file": "eleven/mp3/gilli_9cd88093c32ea5ef.mp3"
+   },
+   {
+    "ep": "num27",
+    "id": "a2",
+    "text": "Winter in ten days! I need a hundred peanuts, and I have none!",
+    "file": "eleven/mp3/gilli_0dcbc151bfbc4fc1.mp3"
+   },
+   {
+    "ep": "num27",
+    "id": "a3",
+    "text": "Right. Two today. Four tomorrow. Then six. Two more every day.",
+    "file": "eleven/mp3/gilli_aa264fb50b404cb6.mp3"
+   },
+   {
+    "ep": "num27",
+    "id": "t2",
+    "text": "But what's the total? Adding ten numbers takes me all winter!",
+    "file": "eleven/mp3/gilli_a68d8c20f60b25b5.mp3"
+   },
+   {
+    "ep": "num27",
+    "id": "e2",
+    "text": "I needed a hundred. So these ten are for you. Two each, and two for Dadi's tea.",
+    "file": "eleven/mp3/gilli_b7964d7ec047bf18.mp3"
+   },
+   {
+    "ep": "num28",
+    "id": "a2",
+    "text": "[nervous] It's stopped! Why has it stopped? I'm at the very top!",
+    "file": "eleven/mp3/gilli_31c33baa76b1cf9a.mp3"
+   },
+   {
+    "ep": "num28",
+    "id": "e1",
+    "text": "Ground! Lovely, flat ground! I'm never riding that again.",
+    "file": "eleven/mp3/gilli_70950b70c9cad615.mp3"
+   },
+   {
+    "ep": "num28",
+    "id": "e3",
+    "text": "[happy] Well... once more, then!",
+    "file": "eleven/mp3/gilli_ba2065551a2c58ee.mp3"
+   },
+   {
+    "ep": "num29",
+    "id": "a3",
+    "text": "How fast is it right now? No, now! No... now!",
+    "file": "eleven/mp3/gilli_48e093cbcfc5f4d1.mp3"
+   },
+   {
+    "ep": "num29",
+    "id": "e2",
+    "text": "Zero. It's in Dadi's bucket.",
+    "file": "eleven/mp3/gilli_d34b70e72de384b2.mp3"
+   }
+  ],
+  "prompt": "I stood on it, and it wobbled!\n\n[happy] I'm jumping on it, and it doesn't wobble at all!\n\nAnd if the money runs out halfway?\n\nBut we have a hundred. Can the line work backwards?\n\nIt's going up. But Dadi's pickle jars are drying in the sun, and it has to come down.\n\nThen today it must be heads. It's your turn!\n\nWhat if we toss two coins and I want two heads?\n\nWinter in ten days! I need a hundred peanuts, and I have none!\n\nRight. Two today. Four tomorrow. Then six. Two more every day.\n\nBut what's the total? Adding ten numbers takes me all winter!\n\nI needed a hundred. So these ten are for you. Two each, and two for Dadi's tea.\n\n[nervous] It's stopped! Why has it stopped? I'm at the very top!\n\nGround! Lovely, flat ground! I'm never riding that again.\n\n[happy] Well... once more, then!\n\nHow fast is it right now? No, now! No... now!\n\nZero. It's in Dadi's bucket."
+ },
+ {
+  "name": "adv_ananta1",
+  "role": "ananta",
+  "voice_id": "Rg5w9usCZCJdEdW501zk",
+  "lines": [
+   {
+    "ep": "num30",
+    "id": "a3",
+    "text": "There isn't one, little one. I should know. I am अनंत, the one without an end.",
+    "file": "eleven/mp3/ananta_2ebeca6d5b6a3b64.mp3"
+   },
+   {
+    "ep": "num30",
+    "id": "c1",
+    "text": "Come home with me, शून्य. The sky has plenty of numbers to look after.",
+    "file": "eleven/mp3/ananta_dbd750a2f639fc0d.mp3"
+   },
+   {
+    "ep": "num30",
+    "id": "t1",
+    "text": "बबलू, tell me the biggest number you know. I'll make it bigger with just one.",
+    "file": "eleven/mp3/ananta_6b80b510d4c30252.mp3"
+   },
+   {
+    "ep": "num30",
+    "id": "t3",
+    "text": "Keep adding halves for ever. An eighth, a sixteenth... The pieces never end.",
+    "file": "eleven/mp3/ananta_0b86f199f72d388c.mp3"
+   },
+   {
+    "ep": "num30",
+    "id": "e2",
+    "text": "Then I'll wait at the other end. They'll never reach me. But oh, how far they'll go!",
+    "file": "eleven/mp3/ananta_1c637d5fa35af03b.mp3"
+   }
+  ],
+  "prompt": "There isn't one, little one. I should know. I am अनंत, the one without an end.\n\nCome home with me, शून्य. The sky has plenty of numbers to look after.\n\nबबलू, tell me the biggest number you know. I'll make it bigger with just one.\n\nKeep adding halves for ever. An eighth, a sixteenth... The pieces never end.\n\nThen I'll wait at the other end. They'll never reach me. But oh, how far they'll go!"
+ }
+]

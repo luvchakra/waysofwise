@@ -153,6 +153,26 @@ them curious. It should be fun and not very serious." Titles that were already f
 | num08 | Babloo Is Late Again | Tick tock! What is the long hand telling Babloo? |  | The short hand tells the hour. The long hand tells the minutes. |
 | num09 | The Rangoli Code | Red, yellow, red, yellow... what comes next? |  | A pattern is a rule that repeats. Find the rule, and you know what comes next. |
 | num10 | Gilli's Peanut Problem | One, two, three, four, slash! Who's winning? |  | Count it, mark it, then decide. The tally tells the truth. |
+| num11 | **Can You Have Less Than Zero?** | Psst... what's hiding on the other side of zero? |  | Planned as: Below Zero |
+| num12 | **The Peanuts Nobody Can Share** | Six fits. Eight fits. Why won't seven fit? |  | Planned as: Prime Time |
+| num13 | When Do the Vans Meet? | Samosas AND kulfi on the same day? When?! |  |  |
+| num14 | **Dadi's Secret Chai Formula** | Shhh! The secret is hiding in the cups. |  | Planned as: Dadi's Chai Formula |
+| num15 | **The Sneaky 50% Sale** | 50% off, then 50% off again. So it's free... right? |  | Planned as: The 50% Sale Trick |
+| num16 | **Oops! Gilli's Fence Is Too Short** | Around it, or inside it? Gilli mixed them up! |  | Planned as: Fencing Gilli's Garden |
+| num17 | **Why Won't the Kite Fly Straight?** | Wobble, wobble... crash! Is it the corners? |  | Planned as: The Kite Angle |
+| num18 | The Mystery Box Called x | Don't peek! Can you guess what x weighs? |  |  |
+| num19 | **Is Babloo Really the Best Batter?** | One big fifty. But what about the other days? |  | Planned as: Babloo's Batting Average |
+| num20 | **One Grain, Then Two... Uh-Oh!** | Just one grain of rice. What could go wrong? |  | Planned as: Rice on a Chessboard |
+| num21 | The Number That Never Ends | 1.4142135... will it ever stop? |  |  |
+| num22 | **The Rope That Knew a Secret** | 3, 4, 5... how can a rope make a perfect corner? |  | Planned as: Baudhayana's Rope |
+| num23 | **Can a Line Tell the Future?** | ₹100 in my pocket. How far can we go? |  | Planned as: The Line That Predicts the Bill |
+| num24 | **Why Does a Six Fly in a Curve?** | Up, up, up... where will it come down? |  | Planned as: The Curve of a Six |
+| num25 | Who Wins the Toss? | Tails, tails, tails, tails... now it MUST be heads? |  |  |
+| num26 | How Tall Is the Neem Tree? | Can you measure a tree without climbing it? |  |  |
+| num27 | **Gilli's Growing Peanut Pile** | 2, 4, 6, 8... will it be enough for winter? |  | Planned as: Gilli's Savings Plan |
+| num28 | **Round and Round with Aryabhata** | Gilli is stuck on the giant wheel. How high is she? |  | Planned as: Aryabhata's Wheel |
+| num29 | How Fast Is the Ball Right Now? | In no time at all, a ball goes nowhere. So is it standing still? |  |  |
+| num30 | Shunya Meets Ananta | What is the biggest number of all? |  |  |
 
 ## The Ways of Money
 

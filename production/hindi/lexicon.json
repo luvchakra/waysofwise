@@ -1495,6 +1495,38 @@
    "hi": "वाला",
    "say": "WAA-laa"
   },
+  "ananta": {
+   "hi": "अनंत",
+   "say": "a-NUNT: endless"
+  },
+  "baudhayana": {
+   "hi": "बौधायन",
+   "say": "bow-DHAA-yun"
+  },
+  "khichdi": {
+   "hi": "खिचड़ी",
+   "say": "KHICH-ree"
+  },
+  "makar": {
+   "hi": "मकर",
+   "say": "MUH-kur"
+  },
+  "sankranti": {
+   "hi": "संक्रांति",
+   "say": "sun-KRAAN-tee"
+  },
+  "ganita": {
+   "hi": "गणित",
+   "say": "GUH-nit: maths"
+  },
+  "manjari": {
+   "hi": "मंजरी",
+   "say": "MUN-juh-ree"
+  },
+  "prakash": {
+   "hi": "प्रकाश",
+   "say": "pruh-KAASH"
+  },
   "ghati": {
    "hi": "घटी",
    "say": "GHUH-tee: hard t"
@@ -1528,12 +1560,6 @@
   },
   "kheer": {
    "hi": "खीर"
-  },
-  "makar": {
-   "hi": "मकर"
-  },
-  "sankranti": {
-   "hi": "संक्रांति"
   },
   "sharbat": {
    "hi": "शरबत"

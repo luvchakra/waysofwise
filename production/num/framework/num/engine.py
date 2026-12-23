@@ -60,6 +60,7 @@ CAST.update({
     'dadi_n': dict(pal=None, kind='human', voice='dadi_n', size=1.0, sub='#ffc9c0'),
     'shunya': dict(pal=None, kind='zero', voice='shunya', size=1.0, sub='#ffe08a'),
     'gilli': dict(pal=None, kind='squirrel', voice='gilli', size=1.0, sub='#f2d4b0'),
+    'ananta': dict(pal=None, kind='loop', voice='ananta', size=1.0, sub='#a8d4ff'),   # Shunya's big sister, num30
 })
 for _k in ('pappu', 'tara', 'dadi'):   # dressed-up variants (episode 2 wedding): same voice and caption colour
     CAST[_k + '_wed'] = dict(CAST[_k])
@@ -181,6 +182,10 @@ class Actor:
         kind = CAST[self.char].get('kind')
         if kind == 'zero':
             kirana.zero(ctx, x, y, s, tg + seed, mouth=mouth, eye_open=eye, **_only(kirana.zero, kw))
+            return
+        if kind == 'loop':
+            from .figs import ananta
+            ananta(ctx, x, y, s, tg + seed, mouth=mouth, eye_open=eye, **_only(ananta, kw))
             return
         if kind == 'squirrel':
             kirana.squirrel(ctx, x, y, s, tg + seed, mouth=mouth, eye_open=eye, pose=pose, **_only(kirana.squirrel, kw))
@@ -547,10 +552,10 @@ def overlays(ctx, ep, s, tl):
     if s.name == 'season' and ep.season_end:
         n = ep.season_end
         level = lambda k: LEVELS[k - 1] if k <= len(LEVELS) else f'Season {k}'
-        text_block(ctx, f'End of {level(n)}', 'Yatra One', 104, 560, '#ffe0a6', smooth((tl - 0.5) / 0.9), outline=14)
+        text_block(ctx, f'End of {level(n)}', 'Yatra One', 104 if len(level(n)) < 9 else 74, 560, '#ffe0a6', smooth((tl - 0.5) / 0.9), outline=14)
         y = text_block(ctx, getattr(ep, 'season_thanks', 'Thank you for walking the alley with Whisker and Tiger.'), 'Kalam', 58, 700, '#fff1d6',
                        smooth((tl - 1.4) / 0.9), weight=cairo.FONT_WEIGHT_BOLD, outline=10, lh=1.22, maxw=780)
-        text_block(ctx, f'The Way goes on. See you in {level(n + 1)}.', 'Cormorant Garamond', 58, y + 50, '#ffd9a0',
+        text_block(ctx, f'The Way goes on. See you in {level(n + 1)}.' if n < len(LEVELS) else getattr(ep, 'series_end', 'The Way goes on.'), 'Cormorant Garamond', 58, y + 50, '#ffd9a0',
                    smooth((tl - 2.8) / 0.9), slant=cairo.FONT_SLANT_ITALIC, weight=cairo.FONT_WEIGHT_BOLD, outline=8, maxw=780)
         return
     if s.name == 'end':
