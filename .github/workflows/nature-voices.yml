@@ -10,7 +10,8 @@ permissions: {contents: read}
 concurrency:
   group: nature-voices-${{ github.ref }}
   cancel-in-progress: true
-env: {EPISODE: gecko}
+# ONLY: beats to make again; leave it empty for every line of the episode
+env: {EPISODE: gecko, ONLY: 'cliffhanger,f2,f4,f6,d3,w1,w2,r1'}
 jobs:
   act:
     runs-on: ubuntu-latest
@@ -18,8 +19,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ref: [smile, smile2]
-        part: [0, 1, 2, 3, 4]
+        ref: [smile]
+        part: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
@@ -29,7 +30,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           pip install -q chatterbox-tts==0.1.7 "setuptools<81" faster-whisper==1.2.1 'av<14'
-      - run: python3 production/sci/shorts/act.py script_$EPISODE make ${{ matrix.ref }} ${{ matrix.part }} 5 out
+      - run: python3 production/sci/shorts/act.py script_$EPISODE make ${{ matrix.ref }} ${{ matrix.part }} 4 out
       - uses: actions/upload-artifact@v4
         with: {name: 'lines-${{ matrix.ref }}-${{ matrix.part }}', path: out}
   save:
