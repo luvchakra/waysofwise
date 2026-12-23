@@ -7,7 +7,7 @@
 const fs = require('fs'), path = require('path'), os = require('os'), http = require('http'), {execFileSync} = require('child_process');
 const ROOT = path.join(__dirname, '..', '..'), arg = k => { const i = process.argv.indexOf(k); return i < 0 ? '' : process.argv[i + 1]; };
 const TYPES = {html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', svg: 'image/svg+xml', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', woff2: 'font/woff2', webm: 'video/webm', webmanifest: 'application/manifest+json'};
-const VIDEO = path.join(os.tmpdir(), 'tv_check.webm');
+const VIDEO = process.env.TV_VIDEO || path.join(os.tmpdir(), 'tv_check.webm');   // TV_VIDEO: a real episode, for the store pictures
 if (!fs.existsSync(VIDEO)) execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'testsrc=size=360x640:rate=10:duration=130', '-f', 'lavfi', '-i', 'sine=frequency=220:duration=130', '-c:v', 'libvpx', '-deadline', 'realtime', '-b:v', '200k', '-g', '10', '-c:a', 'libopus', VIDEO]);
 const SESSION = {access_token: 'test', refresh_token: 'test', token_type: 'bearer', expires_in: 1e6, expires_at: 4e9, user: {id: '00000000-0000-0000-0000-000000000000', email: 'tv@example.com', user_metadata: {display_name: 'Tara'}}};
 function send(req, res, file){

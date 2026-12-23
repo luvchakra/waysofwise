@@ -77,8 +77,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: tv-app-screenshots, path: tv-shots, retention-days: 14}
-      - name: The pictures and the test app as text, for sessions that can't open artifacts
+      - name: The pictures, the test app and the unsigned Play Store bundle as text, for sessions that can't open artifacts
         if: always()
         run: |
           for f in tv-shots/*.png; do ffmpeg -v error -y -i "$f" -vf scale=960:-1 -q:v 6 /tmp/s.jpg && echo "@@ $(basename "$f" .png).jpg $(base64 -w0 /tmp/s.jpg)"; done
           a=tv-app/app/build/outputs/apk/debug/app-debug.apk; ls -l "$a"; sha256sum "$a"; base64 -w4000 "$a" | sed 's/^/@@ app-debug.apk /'
+          a=tv-app/app/build/outputs/bundle/release/app-release.aab; sha256sum "$a"; base64 -w4000 "$a" | sed 's/^/@@ app-release.aab /'   # unsigned: tv-app/sign.sh signs it
