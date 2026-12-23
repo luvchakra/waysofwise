@@ -1,0 +1,38 @@
+
+all lines:
+c1_0           excited  words 1.00 happy 0.90 pitch 337 2.55 s | Uh-oh! Look! She's sinking in the sand! | Uh oh, look, she's sinking in the sand!
+c1_1           excited  words 1.00 happy 0.80 pitch 283 1.89 s | Oh no, deeper! | Oh no, deeper.
+c2_0           curious  words 1.00 happy 0.50 pitch 252 2.12 s | See that yummy green bush, far, far away? | See that yummy green bush, far, far away?
+c2_1           warm     words 1.00 happy 0.87 pitch 294 1.18 s | She just can't get to it. | She just can't get to it.
+cliffhanger_0  excited  words 1.00 happy 0.11 pitch 282 2.55 s | Quick! Can you fix her, before the sand swallows her up? | Quick, can you fix her before the sand swallows her up?
+t1_0           excited  words 1.00 happy 0.53 pitch 335 1.67 s | Ooh, let's build a camel! | Ooh, let's build a camel!
+f1_0           warm     words 1.00 happy 0.43 pitch 245 2.13 s | Hmm. Her feet are as thin as sticks. | Hmm, her feet are as thin as sticks.
+f1_1           curious  words 1.00 happy 0.67 pitch 283 0.89 s | What would you give her? | What would you give her?
+f2_0           excited  words 1.00 happy 0.89 pitch 319 3.66 s | Rain boots? Uh-oh! Oh no, now they're full of sand! | Rain boots? Uh oh. Oh no! Now they're full of sand!
+f3_0           excited  words 1.00 happy 0.47 pitch 228 2.19 s | So let's give her big, wide feet, | So let's give her big, wide feet.
+f3_1           excited  words 0.90 happy 0.55 pitch 290 1.77 s | as soft as cushions! | Eat as soft as cushions.
+f4_0           warm     words 0.99 happy 0.82 pitch 300 4.23 s | Squish, and spread. Squish, and spread! Can you spread your fingers like that? | Squish and spread, squish and spread.  Can you spread your fingers like that?
+n1_0           hush     words 1.00 happy 0.32 pitch 320 1.9 s | Shh! Can you hear that whoosh? | Shh, can you hear that whoosh?
+n1_1           excited  words 1.00 happy 0.17 pitch 300 2.55 s | It's a sandstorm! There's sand up her nose! | It's a sandstorm. There's sand up her nose.
+n2_0           curious  words 1.00 happy 0.21 pitch 265 1.65 s | Hmm, what would you do? | Hmm, what would you do?
+n3_0           excited  words 1.00 happy 0.49 pitch 306 3.64 s | Let's give her a nose that can shut! Open, and shut. Open, and shut! | Let's give her a nose that can shut, open and shut, open and shut.
+n4_0           excited  words 1.00 happy 0.87 pitch 285 1.8 s | And long, long eyelashes, | and long, long eyelashes.
+n4_1           warm     words 1.00 happy 0.68 pitch 263 1.53 s | to keep the sand out of her eyes. | to keep the sand out of her eyes.
+b1_0           warm     words 1.00 happy 0.54 pitch 219 2.15 s | Phew! It's such a long way to walk. | Phew, it's such a long way to walk.
+b1_1           curious  words 0.99 happy 0.14 pitch 225 2.35 s | And there's nothing to eat. Listen to her tummy! | and there's nothing to eat.  Listen to her tummy.
+b2_0           excited  words 0.98 happy 0.64 pitch 274 3.31 s | So let's give her a great big hump! Is it full of water? Nope! | So let's give her a great big hump.  Is it full of water?  Nope.
+b3_0           excited  words 0.98 happy 0.10 pitch 288 3.32 s | It's full of fat. It's her very own lunch box! | It's full of fat.  It's her very own lunchbox.
+m1_0           excited  words 1.00 happy 0.66 pitch 309 1.99 s | Look! She made it to the bush! | Look, she made it to the bush.
+m1_1           excited  words 1.00 happy 0.81 pitch 243 1.98 s | Ouch! It's all thorns! | Ouch! It's all thorns!
+m2_0           excited  words 1.00 happy 0.09 pitch 261 2.08 s | So let's give her a tough, tough mouth. | So let's give her a tough, tough mouth.
+m2_1           warm     words 1.00 happy 0.09 pitch 199 2.09 s | Now the thorns don't bother her one bit. | Now the thorns don't bother her one bit.
+w1_0           excited  words 1.00 happy 0.40 pitch 232 3.69 s | Crunch, crunch, crunch! Yum! Dinner time! | Crunch, crunch, crunch, yum, dinner time.
+r1_0           excited  words 0.97 happy 0.16 pitch 245 4.33 s | Squishy feet! A nose that shuts! Curtains for her eyes! And a lunch box on her back! | Squishy feet, a nose that shuts, curtains for her eyes, and a lint box on her back.
+r2_0           excited  words 1.00 happy 0.33 pitch 241 1.3 s | And you just built a camel! | and you just built a camel.
+h1_0           hush     words 1.00 happy 0.60 pitch 254 1.18 s | Do you want to know a secret? | Do you want to know a secret?
+h1_1           warm     words 1.00 happy 0.51 pitch 241 1.28 s | Nobody built her in a day. | Nobody built her in a day.
+h1_2           warm     words 1.00 happy 0.21 pitch 226 2.43 s | Nature took millions and millions of years. | Nature took millions and millions of years.
+h2_0           warm     words 1.00 happy 0.74 pitch 269 1.65 s | So when the way feels long, little one, | So when the way feels long, little one...
+h2_1           warm     words 1.00 happy 0.40 pitch 222 1.03 s | think of the camel. | Think of the camel.
+h2_2           warm     words 1.00 happy 0.77 pitch 248 2.02 s | One soft step, and then another. | one soft step, and then another.
+h2_3           warm     words 1.00 happy 0.43 pitch 304 0.82 s | You'll get there too. | You'll get there too.
