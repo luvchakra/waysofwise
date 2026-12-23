@@ -32,6 +32,7 @@ SEASON_HOLD = 7.0
 LEVELS = ['Basic', 'Intermediate', 'Advanced']   # what Science calls seasons 1, 2 and 3 (Kunal, 2026-12-23)
 SOURCE_HOLD = 7.0      # closing source card (Tao Te Ching / Zen quote + reference), auto-added after 'end' when Episode(quotes=...) is set
 END_HOLD_SRC = 10.0    # lesson card minimum when a source card follows (the source moves to its own card)
+SPARE_LINES = ('zf', 'zg')   # kit2.COMMON's "Fact loaded" lines: an episode may leave them out
 TITLE_IN, TITLE_OUT = 1.2, 0.7   # title fades in over the first 1.2 s (subtitle included) and out over the last 0.7 s
 CAST = {
     # key: palette, voice, size multiplier, display colour for subtitles
@@ -286,6 +287,11 @@ class Episode:
                 src.name, src.line_ids, src.sfx, src.fixed_dur, src.fade, src.music = 'source', [], [], SOURCE_HOLD, False, None
                 src.end_cam = end.cam
                 self.shots.insert(self.shots.index(end) + 1, src)
+        placed = {i for s in self.shots for i in s.line_ids}
+        for i in [i for i in self.L if i not in placed]:
+            if i not in SPARE_LINES:   # the sound mix needs a time for every line: stop here, not after an hour of drawing
+                raise ValueError(f"{self.id}: line '{i}' is in no shot, so nobody would hear it: {self.L[i]['text']}")
+            del self.L[i]; self.order.remove(i)
         try:
             num = int(''.join(ch for ch in self.id if ch.isdigit()))
         except ValueError:
@@ -542,8 +548,9 @@ def overlays(ctx, ep, s, tl):
         half = len(words) // 2 if len(words) > 3 else 0
         top, big = (' '.join(words[:half]), ' '.join(words[half:])) if half else ('', ep.title)
         text_block(ctx, top, 'Yatra One', 70, 470, '#fff1d6', a, outline=10)
-        text_block(ctx, big, 'Yatra One', 116, 600, '#ffe0a6', a, outline=14, lh=1.05)
-        text_block(ctx, ep.subtitle, 'Kalam', 50, 600 + 116 * 1.05 * (1 if len(big) < 15 else 2) + 10, '#fff6e6',
+        end = text_block(ctx, big, 'Yatra One', 116, 600, '#ffe0a6', a, outline=14, lh=1.05)
+        rows = 2 if len(big) >= 15 or end - 600 > 116 * 1.05 * 1.3 else 1   # wide letters can wrap a short title too
+        text_block(ctx, ep.subtitle, 'Kalam', 50, 600 + 116 * 1.05 * rows + 10, '#fff6e6',
                    a * smooth((tl - 0.5) / 0.7), outline=8)
         return
     if s.name == 'source':

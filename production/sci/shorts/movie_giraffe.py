@@ -272,7 +272,7 @@ def frame(t):
         g.update(x=gx, dist=gx, gait=hit(t, a1, 0.9), hop=0, ang=-0.02 * ow, worry=sad, smile=lerp(0.9, -0.8, sad), open=max(0.8 * ow, 0.5 * clamp(out) * (1 - back)), tongue=out * (1 - back), wrap=wrap, look=(0.8, -0.2) if t < t2b or t > t3b else (0, 0.1),
                  lean=-1.32 - 0.05 * ow + 0.03 * hit(t, a1b - 0.5, 0.8), chew=ramp(t, m + 0.7, 0.1) * (1 - ramp(t, S('d1') - 0.35, 0.3)), blink=0.9 * ow if ow > 0.2 else 0)
         top.append(lambda: burst(img, cam, hx + 60, hy - 20, (t - a1b + 0.05) / 0.5, 9, 140, 2, ('#ff5d73', '#ffffff', '#ffd23f')))
-        top.append(lambda: qmark(img, cam, hx - 130, hy + 270, t - E_('t2', 1) + 0.25))
+        top.append(lambda: qmark(img, cam, hx - 130, hy + 270, t - E_('t2', 1) + 0.75))
         top.append(lambda: burst(img, cam, hx + 130, hy + 40, (t - t3 - 0.1) / 0.7, 12, 190, 4, ('#b98cff', '#ffffff', '#ffd23f')))
         top.append(lambda: burst(img, cam, hx + 160, hy - 60, (t - m - 0.35) / 0.6, 10, 150, 9, ('#62c26f', '#bff0b0', '#ffffff')))
     elif t < S('r1'):                                                # ---- the splits, and a drink

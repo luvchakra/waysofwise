@@ -1,6 +1,6 @@
 """Words and timing of the camel short (same rules as script_gecko.py)."""
 NAME = 'camel'
-JOIN = ('cliffhanger', 'f2', 'f4', 'n3', 'b2', 'w1', 'r1')
+JOIN = ('cliffhanger', 'f2', 'f3', 'f4', 'n3', 'b2', 'w1', 'r1')
 TITLE = ["How Nature Built It", 'CAMEL!']
 BEATS = [
     ('c1', ["[excited] Uh-oh! Look! She's *sinking* in the sand!", "[excited] Oh no, *deeper!*"], 0.9, 0.35),
@@ -8,12 +8,12 @@ BEATS = [
     ('cliffhanger', ["[excited] Quick!", "[curious] Can *you* fix her, before the sand *swallows* her up?"], 0.1, 1.2),
     ('intro', [], 0, 0),
     ('t1', ["[excited] Ooh, let's build a *camel!*"], 0.9, 0.9),
-    ('f1', ["[warm] Hmm. Her feet are as thin as *sticks*.", "[curious] What would *you* give her?"], 0.2, 1.5),
+    ('f1', ["[warm] Hmm. Her feet are as thin as *sticks*.", "[curious] What would *you* give her?"], 0.2, 2.2),
     ('f2', ["[excited] *Rain boots?*", "[excited] Uh-oh!", "[excited] Oh no, now they're *full* of sand!"], 0.35, 0.8),
     ('f3', ["[excited] So let's give her big, *wide* feet,", "[excited] as soft as *cushions!*"], 0.2, 0.4),
-    ('f4', ["[warm] *Squish*, and *spread*.", "[excited] *Squish*, and *spread!*", "[curious] Can *you* spread your *fingers* like that?"], 0.1, 1.5),
+    ('f4', ["[warm] *Squish*, and *spread*.", "[excited] *Squish*, and *spread!*", "[curious] Can *you* spread your *fingers* like that?"], 0.1, 2.2),
     ('n1', ["[hush] Shh! Can you hear that *whoosh?*", "[excited] It's a *sandstorm!* There's sand up her *nose!*"], 0.3, 0.3),
-    ('n2', ["[curious] Hmm, what would *you* do?"], 0.1, 1.5),
+    ('n2', ["[curious] Hmm, what would *you* do?"], 0.1, 2.2),
     ('n3', ["[excited] Let's give her a nose that can *shut!*", "[warm] *Open*, and *shut*.", "[excited] *Open*, and *shut!*"], 0.1, 0.4),
     ('n4', ["[excited] And long, long *eyelashes*,", "[warm] to keep the sand *out* of her eyes."], 0.1, 0.8),
     ('b1', ["[warm] Phew! It's such a *long* way to walk.", "[curious] And there's *nothing* to eat. Listen to her *tummy!*"], 0.3, 0.8),
