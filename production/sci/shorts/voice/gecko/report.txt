@@ -1,0 +1,113 @@
+smile: 53/53 lines, words 0.92, happy 0.54, pitch 244
+smile2: 53/53 lines, words 0.90, happy 0.53, pitch 250
+kept: smile
+
+smile
+c1_0           excited  words 1.00 happy 0.96 pitch 311 2.61 s | Uh-oh! Look! He's sliding down the wall! | Uh-oh, look, he's sliding down the wall.
+c1_1           excited  words 1.00 happy 0.59 pitch 268 1.96 s | Whoa, again! | Whoa again
+c2_0           curious  words 1.00 happy 0.72 pitch 266 1.89 s | See that yummy moth, up by the light? | See that yummy moth up by the light?
+c2_1           warm     words 1.00 happy 0.47 pitch 275 1.0 s | He just can't reach it. | He just can't reach it.
+cliffhanger_0  excited  words 0.09 happy 0.64 pitch 256 1.12 s | Quick! | Cough me the dough!
+cliffhanger_1  curious  words 1.00 happy 0.15 pitch 279 2.24 s | Can you fix him, before the moth flies away? | Can you fix him before the moth flies away?
+t1_0           excited  words 1.00 happy 0.99 pitch 243 1.9 s | Ooh, let's build a gecko! | Ooh, let's build a gecko!
+f1_0           warm     words 1.00 happy 0.89 pitch 216 1.9 s | Hmm. His feet are much too smooth. | Hmm his feet are much too smooth
+f1_1           curious  words 1.00 happy 0.52 pitch 219 0.79 s | What would you give him? | What would you give him?
+f2_0           curious  words 1.00 happy 0.89 pitch 215 1.01 s | Glue? | Glue
+f2_1           excited  words 0.91 happy 0.86 pitch 260 0.98 s | Uh-oh! | Muh-oh.
+f2_2           excited  words 1.00 happy 0.24 pitch 293 1.3 s | Oh no, now he's stuck! | Oh no, now he's stuck.
+f3_0           excited  words 1.00 happy 0.07 pitch 245 1.63 s | So let's give each toe a soft pad, | So let's give each toe a soft pad.
+f3_1           excited  words 1.00 happy 0.59 pitch 283 2.78 s | with thousands of tiny, tiny hairs! | with thousands of tiny, tiny hairs.
+f4_0           curious  words 0.86 happy 0.98 pitch 280 1.98 s | And guess what? | AKA guess what?
+f4_1           excited  words 1.00 happy 0.12 pitch 301 2.21 s | They hold on tight, with no glue at all! | They hold on tight, with no glue at all.
+f5_0           curious  words 1.00 happy 0.74 pitch 263 1.25 s | And when he wants to let go? | And when he wants to let go...
+f5_1           warm     words 1.00 happy 0.43 pitch 214 1.34 s | He just curls up his toes. | He just curls up his toes.
+f6_0           warm     words 0.90 happy 0.68 pitch 206 1.21 s | Peel, and stick. | Kneel and stick.
+f6_1           excited  words 0.83 happy 0.54 pitch 241 1.34 s | Peel, and stick! | Legal and stick.
+f6_2           curious  words 1.00 happy 0.70 pitch 283 1.27 s | Can you do it with your fingers? | Can you do it with your fingers?
+e1_0           curious  words 1.00 happy 0.54 pitch 286 2.55 s | Oh! It's so dark! Where did the moth go? | Oh, it's so dark. Where did the moth go?
+e2_0           excited  words 1.00 happy 0.58 pitch 258 1.8 s | Let's give him great big eyes, | Let's give him great big eyes.
+e2_1           excited  words 1.00 happy 0.39 pitch 261 1.27 s | that open wide at night! | That open wide at night?
+d1_0           excited  words 1.00 happy 0.41 pitch 247 2.41 s | Uh-oh! There's dust in his eye! | Uh-oh! There's dust in his eye!
+d1_1           warm     words 1.00 happy 0.13 pitch 253 2.12 s | And he has no eyelids, so he can't blink. | And he has no eyelids, so he can't blink.
+d2_0           curious  words 1.00 happy 0.35 pitch 204 1.49 s | Hmm, what would you do? | Hmm, what would you do?
+d3_0           excited  words 0.87 happy 0.61 pitch 311 1.33 s | He licks it clean! | Here, he licks it clean.
+d3_1           excited  words 0.15 happy 0.77 pitch 188 1.22 s | Slurp! | There's merch like that
+k1_0           hush     words 1.00 happy 0.42 pitch 264 1.9 s | Shh! Can you see who's watching him? | Shh, can you see who's watching him?
+k1_1           excited  words 1.00 happy 0.19 pitch 322 2.37 s | A cat! And she's caught his tail! | A cat, and she's caught his tail.
+k2_0           excited  words 0.97 happy 0.33 pitch 272 2.03 s | So let's give him a tail that pops right off! | So let's give them a tail that pops right off.
+k3_0           excited  words 1.00 happy 0.86 pitch 306 1.96 s | Look! It wiggles, and it wiggles! | Look it wiggles and it wiggles
+k3_1           hush     words 1.00 happy 0.59 pitch 263 1.29 s | The cat watches the tail, | The cat watches the tail.
+k3_2           excited  words 1.00 happy 0.47 pitch 283 0.82 s | and off he goes! | And off he goes!
+k4_0           warm     words 1.00 happy 0.67 pitch 179 1.01 s | Don't worry, little one. | Don't worry, little one.
+k4_1           warm     words 1.00 happy 0.58 pitch 217 1.44 s | He'll grow a new one. | He'll grow a new one.
+w1_0           curious  words 1.00 happy 0.64 pitch 187 1.61 s | Now, are you ready? Up, | Now, are you ready? Up!
+w1_1           curious  words 0.10 happy 0.94 pitch 243 1.21 s | up, | Thank you very much.
+w1_2           excited  words 0.06 happy 0.68 pitch 262 1.29 s | up! | That's it for now, see you next time!
+w2_0           excited  words 0.86 happy 0.02 pitch 0 0.59 s | Snap! | NAP.
+w2_1           excited  words 1.00 happy 0.21 pitch 269 1.61 s | Yum! Dinner time! | Yum! Dinner time!
+r1_0           excited  words 0.90 happy 0.35 pitch 221 1.24 s | Sticky toes! | Icky toes
+r1_1           excited  words 1.00 happy 0.95 pitch 0 1.03 s | Big eyes! | BIG EYES!
+r1_2           excited  words 1.00 happy 0.46 pitch 218 1.32 s | A tongue for a wiper! | A tongue for a wiper.
+r1_3           excited  words 1.00 happy 0.37 pitch 271 1.69 s | And a tail he can leave behind! | and a tail he can leave behind.
+r2_0           excited  words 1.00 happy 0.72 pitch 211 1.72 s | And you just built a gecko! | And you just built a gecko!
+h1_0           hush     words 1.00 happy 0.60 pitch 254 1.18 s | Do you want to know a secret? | Do you want to know a secret?
+h1_1           warm     words 1.00 happy 0.16 pitch 245 1.27 s | Nobody built him in a day. | Nobody built him in a day.
+h1_2           warm     words 1.00 happy 0.21 pitch 226 2.43 s | Nature took millions and millions of years. | Nature took millions and millions of years.
+h2_0           warm     words 1.00 happy 0.71 pitch 222 2.24 s | So tonight, look up at your wall, little one. | So tonight, look up at your wall, little one.
+h2_1           curious  words 1.00 happy 0.65 pitch 339 0.76 s | Who knows? | Who knows?
+h2_2           curious  words 1.00 happy 0.11 pitch 240 1.93 s | Somebody amazing may be looking back at you! | Somebody amazing may be looking back at you.
+
+smile2
+c1_0           excited  words 1.00 happy 0.96 pitch 304 2.8 s | Uh-oh! Look! He's sliding down the wall! | Uh-oh. Look, he's sliding down the wall.
+c1_1           excited  words 1.00 happy 0.49 pitch 312 1.13 s | Whoa, again! | Whoa again
+c2_0           curious  words 1.00 happy 0.90 pitch 250 1.72 s | See that yummy moth, up by the light? | See that yummy moth? Up by the light?
+c2_1           warm     words 1.00 happy 0.36 pitch 258 1.09 s | He just can't reach it. | He just can't reach it.
+cliffhanger_0  excited  words 0.07 happy 0.25 pitch 0 1.02 s | Quick! | YA-KAH-HAR!  DIGGLE-GLE!
+cliffhanger_1  curious  words 1.00 happy 0.11 pitch 273 1.98 s | Can you fix him, before the moth flies away? | Can you fix him before the moth flies away?
+t1_0           excited  words 1.00 happy 0.99 pitch 337 1.62 s | Ooh, let's build a gecko! | Ooh, let's build a gecko.
+f1_0           warm     words 1.00 happy 0.72 pitch 214 2.05 s | Hmm. His feet are much too smooth. | Hmm his feet are much too smooth
+f1_1           curious  words 1.00 happy 0.48 pitch 309 0.99 s | What would you give him? | What would you give him?
+f2_0           curious  words 1.00 happy 0.75 pitch 305 0.92 s | Glue? | Glue?
+f2_1           excited  words 0.77 happy 0.63 pitch 0 0.9 s | Uh-oh! | Ah, uh-oh.
+f2_2           excited  words 1.00 happy 0.04 pitch 269 1.77 s | Oh no, now he's stuck! | Oh no, now he's stuck!
+f3_0           excited  words 1.00 happy 0.06 pitch 258 1.94 s | So let's give each toe a soft pad, | So let's give each toe a soft pad.
+f3_1           excited  words 1.00 happy 0.67 pitch 299 2.34 s | with thousands of tiny, tiny hairs! | with thousands of tiny, tiny hairs.
+f4_0           curious  words 1.00 happy 0.31 pitch 258 0.77 s | And guess what? | And guess what?
+f4_1           excited  words 1.00 happy 0.04 pitch 215 2.43 s | They hold on tight, with no glue at all! | They hold on tight, with no glue at all.
+f5_0           curious  words 1.00 happy 0.47 pitch 226 1.57 s | And when he wants to let go? | And when he wants to let go?
+f5_1           warm     words 1.00 happy 0.62 pitch 296 1.17 s | He just curls up his toes. | He just curls up his toes.
+f6_0           warm     words 1.00 happy 0.39 pitch 285 1.31 s | Peel, and stick. | Peel and stick.
+f6_1           excited  words 0.83 happy 0.09 pitch 275 1.11 s | Peel, and stick! | Eagle and Stick.
+f6_2           curious  words 1.00 happy 0.81 pitch 267 1.31 s | Can you do it with your fingers? | Can you do it with your fingers?
+e1_0           curious  words 1.00 happy 0.80 pitch 304 3.18 s | Oh! It's so dark! Where did the moth go? | Oh, it's so dark. Where did the moth go?
+e2_0           excited  words 1.00 happy 0.59 pitch 232 1.7 s | Let's give him great big eyes, | Let's give him great big eyes.
+e2_1           excited  words 1.00 happy 0.64 pitch 240 1.48 s | that open wide at night! | That open wide at night?
+d1_0           excited  words 1.00 happy 0.72 pitch 255 1.85 s | Uh-oh! There's dust in his eye! | Uh-oh, there's dust in his eye.
+d1_1           warm     words 1.00 happy 0.33 pitch 271 2.04 s | And he has no eyelids, so he can't blink. | And he has no eyelids, so he can't blink.
+d2_0           curious  words 1.00 happy 0.71 pitch 292 1.43 s | Hmm, what would you do? | Hmm, what would you do?
+d3_0           excited  words 1.00 happy 0.05 pitch 288 1.63 s | He licks it clean! | He licks it clean.
+d3_1           excited  words 0.35 happy 0.47 pitch 232 0.88 s | Slurp! | Clerp, dinner.
+k1_0           hush     words 1.00 happy 0.49 pitch 299 2.21 s | Shh! Can you see who's watching him? | Shh, can you see who's watching him?
+k1_1           excited  words 1.00 happy 0.46 pitch 250 2.26 s | A cat! And she's caught his tail! | A cat, and she's caught his tail.
+k2_0           excited  words 1.00 happy 0.51 pitch 261 1.88 s | So let's give him a tail that pops right off! | So let's give him a tail that pops right off.
+k3_0           excited  words 1.00 happy 0.93 pitch 271 2.64 s | Look! It wiggles, and it wiggles! | Look it wiggles and it wiggles
+k3_1           hush     words 1.00 happy 0.72 pitch 228 1.2 s | The cat watches the tail, | The cat watches the tail.
+k3_2           excited  words 1.00 happy 0.83 pitch 263 1.29 s | and off he goes! | And off he goes
+k4_0           warm     words 1.00 happy 0.57 pitch 179 0.93 s | Don't worry, little one. | Don't worry, little one.
+k4_1           warm     words 1.00 happy 0.54 pitch 208 1.06 s | He'll grow a new one. | He'll grow a new one.
+w1_0           curious  words 1.00 happy 0.82 pitch 205 1.8 s | Now, are you ready? Up, | Now, are you ready? Up!
+w1_1           curious  words 0.08 happy 0.62 pitch 208 1.31 s | up, | Thank you for watching!
+w1_2           excited  words 0.11 happy 0.56 pitch 316 1.2 s | up! | Woeing up, how are they gonna pair?
+w2_0           excited  words 0.16 happy 0.82 pitch 317 0.98 s | Snap! | I'm not going anywhere.
+w2_1           excited  words 1.00 happy 0.16 pitch 220 1.63 s | Yum! Dinner time! | YUM! Dinner time!
+r1_0           excited  words 1.00 happy 0.69 pitch 385 1.01 s | Sticky toes! | Sticky toes
+r1_1           excited  words 0.62 happy 0.75 pitch 0 0.86 s | Big eyes! | the eyes
+r1_2           excited  words 1.00 happy 0.32 pitch 297 1.15 s | A tongue for a wiper! | a tongue for a wiper.
+r1_3           excited  words 0.92 happy 0.55 pitch 307 1.42 s | And a tail he can leave behind! | And a tail you can leave behind?
+r2_0           excited  words 1.00 happy 0.44 pitch 269 1.5 s | And you just built a gecko! | And you just built a gecko!
+h1_0           hush     words 1.00 happy 0.35 pitch 209 1.04 s | Do you want to know a secret? | Do you want to know a secret?
+h1_1           warm     words 1.00 happy 0.13 pitch 244 1.27 s | Nobody built him in a day. | Nobody built him in a day.
+h1_2           warm     words 1.00 happy 0.39 pitch 238 2.44 s | Nature took millions and millions of years. | Nature took millions and millions of years.
+h2_0           warm     words 1.00 happy 0.71 pitch 245 2.1 s | So tonight, look up at your wall, little one. | So tonight, look up at your wall, little one.
+h2_1           curious  words 1.00 happy 0.92 pitch 306 0.62 s | Who knows? | Who knows?
+h2_2           curious  words 1.00 happy 0.28 pitch 212 2.1 s | Somebody amazing may be looking back at you! | Somebody amazing may be looking back at you.
