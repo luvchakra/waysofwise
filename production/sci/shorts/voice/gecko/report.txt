@@ -111,3 +111,13 @@ h1_2           warm     words 1.00 happy 0.39 pitch 238 2.44 s | Nature took mil
 h2_0           warm     words 1.00 happy 0.71 pitch 245 2.1 s | So tonight, look up at your wall, little one. | So tonight, look up at your wall, little one.
 h2_1           curious  words 1.00 happy 0.92 pitch 306 0.62 s | Who knows? | Who knows?
 h2_2           curious  words 1.00 happy 0.28 pitch 212 2.1 s | Somebody amazing may be looking back at you! | Somebody amazing may be looking back at you.
+
+made again:
+cliffhanger_0  excited  words 1.00 happy 0.21 pitch 284 2.6 s | Quick! Can you fix him, before the moth flies away? | Quick, can you fix him before the moth flies away?
+f2_0           excited  words 1.00 happy 0.62 pitch 326 3.07 s | Glue? Uh-oh! Oh no, now he's stuck! | Glue? Uh oh. Oh no, now he's stuck.
+f4_0           curious  words 1.00 happy 0.11 pitch 240 2.83 s | And guess what? They hold on tight, with no glue at all! | And guess what? They hold on tight with no glue at all.
+f6_0           warm     words 0.98 happy 0.25 pitch 274 3.75 s | Peel, and stick. Peel, and stick! Can you do it with your fingers? | Peel and stick.  Peel and stick.  Can you do it with your fingers?
+d3_0           excited  words 1.00 happy 0.68 pitch 268 1.63 s | He licks it clean! Slurp! | He licks it clean. Slurp!
+w1_0           excited  words 0.98 happy 0.37 pitch 217 2.34 s | Now, are you ready? Up, up, up! | Now, are you ready?  Up, up, up.
+w2_0           excited  words 1.00 happy 0.03 pitch 238 1.78 s | Snap! Yum! Dinner time! | Snap. Yum. Dinner time.
+r1_0           excited  words 1.00 happy 0.25 pitch 293 5.05 s | Sticky toes! Big eyes! A tongue for a wiper! And a tail he can leave behind! | Sticky toes, big eyes, a tongue for a wiper, and a tail he can leave behind.
