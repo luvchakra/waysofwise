@@ -312,7 +312,7 @@ header.top .bk{transition:opacity .3s,visibility .3s}
  .sug a{height:96px}
 }
 </style>
-<script src="config.js?v=20261223a"></script>
+<script src="config.js?v=20261223b"></script>
 <script src="auth.js?v=20261215a"></script>
 <script src="progress.js?v=20261215a"></script>
 <script src="offline.js?v=20261219q"></script>
@@ -548,7 +548,7 @@ function setQ(p){
 document.title = `${SHOW} · ${window.WOTW.seasonName(SERIES, HERE)}`;
 document.querySelector('header.top h1').textContent = SHOW;
 document.getElementById('bk').href = '/' + (MON ? 'money' : NUM ? 'numbers' : COMP ? 'computers' : ENG ? 'english' : SCI ? 'science' : SCIENCE ? 'superstitions' : VEDAS ? 'vedas' : 'whisker') + '#s' + HERE;
-const sName = n => window.WOTW.seasonName(SERIES, n);   // 'Season 1', or 'Basic' for The Ways of Science
+const sName = n => window.WOTW.seasonName(SERIES, n);   // 'Season 1', or 'Basic' (config.js LEVELS)
 const PER = 12, seasonOf = e => VEDAS ? (e.season || 1) : Math.ceil(e.n / PER), epIn = e => VEDAS ? e.n : e.n - (seasonOf(e) - 1) * PER;
 let ALL = [], EPS = [], SEASON = HERE, io = null, cur = -1, muted = false, unlocked = false, tt;
 try { if (sessionStorage.getItem('wotw.play')){ sessionStorage.removeItem('wotw.play'); unlocked = true; } } catch(e){}   // picked from the suggestions of another season or series: start playing at once

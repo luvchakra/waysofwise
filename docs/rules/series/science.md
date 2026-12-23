@@ -5,11 +5,7 @@ Read [../episodes.md](../episodes.md) first. **This series sets the template the
 `production/sci/narration/`. List: `sci.json`, ids `sci01`..., R2 `sci/<id>.mp4`, posters `img/sci/`.
 School science as stories (one per NCERT Class 6 *Curiosity* chapter in Season 1).
 
-## Names of the seasons (Kunal, 2026-12-23)
-- Season 1, 2 and 3 are called **Basic, Intermediate and Advanced** everywhere people see them: site, player, admin,
-  Instagram and YouTube text, Full text downloads and the closing card. Never "Season 1" for Science. The names live in
-  `config.js` `LEVELS` (site), `production/tools/fulltext.py` and `sci/engine.py`. Links, ids and `"season"` in
-  `sci.json` stay numbers. New stories say "level", not "season", in narration.
+Its seasons are called Basic, Intermediate and Advanced (see [../site.md](../site.md)).
 
 ## Rules (Kunal, 2026-12-19, built into the engine)
 - **Cold open → cliffhanger → 5.5 s series intro** (`eleven/intro.mp4`) → story. `intro_slot` must follow a shot

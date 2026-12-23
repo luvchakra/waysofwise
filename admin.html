@@ -195,7 +195,7 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
 .bprog{margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--ink);font-size:14px}
 .bprog button{border:1.5px solid rgba(224,86,107,.5);background:transparent;color:#ffb3bf;border-radius:99px;padding:6px 12px;min-height:34px;font:600 13px/1 Inter,sans-serif;cursor:pointer}
 </style>
-<script src="config.js?v=20261223a"></script>
+<script src="config.js?v=20261223b"></script>
 <script src="gate.js?v=20261215a" data-guard></script>
 <script src="/vendor/supabase.js"></script>
 <script src="auth.js?v=20261215a"></script>
@@ -680,7 +680,7 @@ async function ffEpisodes(){
  if (FF_EPS) return FF_EPS;
  const lists = await Promise.all(FF_LISTS.map(([f]) => fetch('/' + f, {cache: 'no-store'}).then(r => r.ok ? r.json() : []).catch(() => [])));
  FF_EPS = {};
- lists.forEach((l, i) => { for (const e of Array.isArray(l) ? l : []) if (e && e.flag) (FF_EPS[e.flag] ||= []).push({...e, show: FF_LISTS[i][1], ep: e.season ? e.n : e.n - (Math.ceil(e.n / 12) - 1) * 12, s: e.season || Math.ceil(e.n / 12)}); });
+ lists.forEach((l, i) => { for (const e of Array.isArray(l) ? l : []) if (e && e.flag) (FF_EPS[e.flag] ||= []).push({...e, show: FF_LISTS[i][1], key: FF_LISTS[i][0].replace('.json', ''), ep: e.season ? e.n : e.n - (Math.ceil(e.n / 12) - 1) * 12, s: e.season || Math.ceil(e.n / 12)}); });
  return FF_EPS;
 }
 function ffDraw(rows, eps){
@@ -690,7 +690,7 @@ function ffDraw(rows, eps){
  if (!keys.length){ $('ffList').innerHTML = '<div class="empty">No feature flags yet. Give episodes "flag": "a-name" in their series list and the flag shows up here, switched off.</div>'; return; }
  $('ffList').innerHTML = keys.map(k => {
   const f = by[k], list = (eps[k] || []).sort((a, b) => a.s - b.s || a.n - b.n);
-  const what = list.length ? list.map(e => `${e.show} ${window.WOTW.epTag(e.show === 'Science' ? 'sci' : '', e.s, e.ep)} · ${e.title}`).join('\n') : 'No episodes use this flag right now.';
+  const what = list.length ? list.map(e => `${e.show} ${window.WOTW.epTag(e.key, e.s, e.ep)} · ${e.title}`).join('\n') : 'No episodes use this flag right now.';
   return `<div class="pl"><b>${esc(f.label || k)}</b><span class="chip${f.enabled ? ' joined' : ''}">${f.enabled ? 'On · everyone sees it' : 'Off · admins only'}</span>`
    + `<small>${list.length} episode${list.length === 1 ? '' : 's'} · flag <code>${esc(k)}</code>${f.updated_at ? ' · changed ' + esc(day(f.updated_at)) : ''}</small>`
    + `<small style="white-space:pre-line">${esc(what)}</small>`
@@ -967,7 +967,7 @@ function render(){
   const shown = FILTER === 'locked' ? eps.filter(isLocked) : eps;
   if (FILTER === 'locked' && !shown.length) return '';
   return `<details class="sea" data-s="${s}"${open.has(s) || FILTER === 'locked' ? ' open' : ''}><summary><span><b>${SER === 'all' ? SNAME[sk] + ' · ' : ''}${window.WOTW.seasonName(sk, +sn)}</b><br><small>${eps.length} episode${eps.length > 1 ? 's' : ''}</small></span><span class="lk${lk ? '' : ' zero'}">${lk ? lk + ' for members' : 'All free'}</span></summary>
-   <div class="bulk"><button type="button" data-bulk="video" data-s="${s}">Members: all videos</button>${hasAudio ? `<button type="button" data-bulk="audio" data-s="${s}">Members: all audio</button>` : ''}<button type="button" data-bulk="free" data-s="${s}">${sk === 'sci' ? 'Level' : 'Season'} free</button></div>`
+   <div class="bulk"><button type="button" data-bulk="video" data-s="${s}">Members: all videos</button>${hasAudio ? `<button type="button" data-bulk="audio" data-s="${s}">Members: all audio</button>` : ''}<button type="button" data-bulk="free" data-s="${s}">${window.WOTW.LEVELS[sk] ? 'Level' : 'Season'} free</button></div>`
    + shown.map(e => `<div class="ep"><img src="${esc(e.poster)}" alt="" loading="lazy"><b>${esc(e.title)}<small>Episode ${e.ep}${e.len ? ' · ' + esc(e.len) : ''}</small></b><div class="sws">${tg(e, 'video', 'Video')}${tg(e, 'audio', 'Audio')}${dlx(e)}</div>${upl(e)}</div>`).join('') + '</details>';
  }).join('') || (SER === 'all' ? `<div class="note">No episodes are for members right now. Everything is free.</div>` : `<div class="note">No ${esc($('series').selectedOptions[0].textContent.replace(/ \(\d+\)$/, ''))} episodes are for members right now. Everything in this series is free.</div>`);
  status();

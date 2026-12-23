@@ -50,7 +50,7 @@ def series_of(eid):
     if eid.startswith('mon'): return 'mon'
     return 'vedas'
 
-LEVELS = {'sci': ['Basic', 'Intermediate', 'Advanced']}   # the site's names for Science seasons (config.js LEVELS)
+LEVELS = {s: ['Basic', 'Intermediate', 'Advanced'] for s in ('sci', 'eng', 'comp', 'num', 'mon')}   # same as config.js LEVELS
 def season_name(series, n):
     names = LEVELS.get(series, [])
     return names[n - 1] if n <= len(names) else f'Season {n}'
