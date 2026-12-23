@@ -23,8 +23,8 @@ EXTRA_PRE, EXTRA_GAP, EXTRA_POST = 0.3, 0.45, 0.5
 END_HOLD = 13.0   # minimum length of the final lesson card, so it can be read fully
 TITLE_HOLD = 4.5  # seconds the opening title (and subtitle) stay fully visible; set Episode(title_hold=...) to override
 MAX_TOTAL = 345.0   # The Ways of English episodes run about 5 minutes (same plan as The Ways of Science); build() tightens pauses past 5:30
-SHORT_TOTAL = 178.0   # episode 11 on (Kunal, 2026-12-23: optimise ElevenLabs credits): one version of at most 2:59 is
-# the website video, the Reel and the admin download, so no separate Reel copy is made
+REEL = os.environ.get('ENG_REEL') == '1'   # ENG_REEL=1 renders the download copy of an episode from 11 on: at most
+SHORT_TOTAL = 178.0                        # 2:59, without the scenes made with kit.more(); the website gets the full length
 SEASON_LEN = 10     # episodes per season (Kunal, 2026-12-11); the last episode of a season gets a closing card
 SEASON_HOLD = 7.0
 LEVELS = ['Basic', 'Intermediate', 'Advanced']   # what seasons 1, 2 and 3 are called (Kunal, 2026-12-23)
@@ -258,7 +258,7 @@ class Episode:
             quotes = QUOTES.get(id, ())
         self.quotes = [tuple(q) for q in quotes]
         self.season_end = None   # set automatically for the last episode of a season (see build)
-        self.max_total = SHORT_TOTAL if tts == 'eleven' else MAX_TOTAL
+        self.max_total = SHORT_TOTAL if tts == 'eleven' and REEL else MAX_TOTAL
         self.pad = 1.0           # pause scale; build() lowers it if the reel would run past MAX_TOTAL
         self.L = {}
         self.order = []

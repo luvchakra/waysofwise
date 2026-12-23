@@ -15,10 +15,13 @@ Views: 'say' = the whole platform, cast standing in front, captions in the top s
 (Flippy, a paper, or a picture from eng/pics.py) with the cast small below it, captions in the low slot between them.
 {mood} or {mood_arms} in a line is the acting: a face from people.EXPR and arms from people.ARMS. [tag] goes to the
 voice (it costs characters: use few). Panels: flip(...), paper(...), pic('name', ...); each (i, panel) appears at line i.
-Length: one version of at most 2:59 is the website video, the Reel and the download (engine SHORT_TOTAL).
+Length (Kunal, 2026-12-23: "don't shrink the episodes"): the website video is full length, about 5 to 5½ minutes. Scenes
+made with more(...) are only in that version; ENG_REEL=1 leaves them out, which gives the download copy of at most 2:59.
+So the scenes made with scene(...) must tell a whole story by themselves.
 """
 import math
 import cairo
+from . import engine
 from .engine import Episode, Actor, fixed, move, ease, CAST
 from .sets import smooth, lerp, PROPS
 from . import shabd, scisets, extras, pics, people
@@ -448,6 +451,12 @@ def scene(ep, name, lines, cast='', view='say', panel=None, place='platform', mu
     s._slot = ('low', 'center') if view == 'board' else ('top', 'center')
     ref[0] = s
     return s
+
+
+def more(ep, *a, **kw):
+    """A scene for the full-length website version only: the 2:59 copy (ENG_REEL=1) leaves it out."""
+    if not engine.REEL:
+        return scene(ep, *a, **kw)
 
 
 def ending(ep, place_tod=None, **kw):

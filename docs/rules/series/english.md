@@ -9,5 +9,14 @@ Read [../episodes.md](../episodes.md) first. Kit: `production/eng/framework/` (`
   line `m0`. Last narrator line speaks to the child, before the try-at-home line.
 - Narrator voice `bm_fable`. Hindi words: shared lexicon + per-voice edge respellings; American/British Kokoro get an
   English r for the Hindi tap (`names.py`). Ear-check with `production/hindi/earcheck.py` (workflow "Hindi ear-check").
+- **Episode 11 on (Intermediate and Advanced)** use `eng/kit.py` and ElevenLabs voices (`eng/eleven.py`):
+  - Website length about 5:10 to 5:30, like Basic. Scenes made with `more(...)` are only in the website video;
+    `ENG_REEL=1` leaves them out, which gives the download copy of at most 2:59 (R2 `reel/eng/<id>.mp4`). So the scenes
+    made with `scene(...)` must tell a whole story by themselves.
+  - Voices: `eleven_manifest.py <batch> eng11 ...` lists only the lines still missing, one take per role; make each take
+    **once**, then `eleven_cut.py align` and `cut`. Lines live in `eleven/mp3/`: never regenerate one, never change the
+    words of a line that is recorded. Use a new batch name each time (cuts of older batches were fixed by hand). Pushing
+    new lines runs "English voice check", which hears every line and compares it with its caption.
+  - Cost: about 0.5 credit a character, about 1,450 credits for a full episode.
 - Voice filters run at 44.1 kHz (Myna Ma'am whine fix, PR 152).
 - Render: `render/eng-*` → "Series re-render"; publish after OK via `publish/eng-*` → "English publish".
