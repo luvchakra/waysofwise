@@ -828,7 +828,7 @@ EP.shot('ask_name', lines=['t7'], pre=0.5, post=4.2, music='home', fade=True, ca
         actors=[Actor('tiger', 'sit', at=(400, FRONT + 6), scale=TS, look=ease_look((0.3, 0.6), EYES, 1.0, 1.8), brows=-0.3, smile=0.9, tail=0.7),
                 rani_sit((600, FRONT - 6), look=(-0.4, 0.2), smile=0.8, fur_spiky=0.3, tail=0.5, eye=0.8)])
 story_end(EP, 't7')
-EP.shot('end', lines=['w5'], pre=1.0, post=3.5, music='wise', cam=move((590, 1480, 1.22), (590, 1490, 1.28)), **FAMILY, **family())
+EP.shot('end', lines=['w5'], pre=1.0, post=3.5, music='wise', cam=cuts((0, (588, 1545, 1.23), (588, 1552, 1.26)), by_hand=True), **FAMILY, **family())
 
 # the 2:59 download copy
 from whisker import rules  # noqa: E402
