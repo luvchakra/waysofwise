@@ -1,0 +1,23 @@
+# Finds where every line starts in the long ElevenLabs takes of The Ways of Computers (production/comp/blockpur/time_takes.py).
+# Push a branch render/comp-takes-<name> with the raw takes in takes/<take name>.mp3 (never merge it; no credits spent).
+# The word times are committed back to that branch as take_words.json, for cut_takes.py.
+name: Computers take timings
+on:
+  push:
+    branches: ['render/comp-takes-**']
+    paths: ['takes/**']
+permissions: {contents: write}
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q faster-whisper==1.2.1 'av<14'
+      - run: python3 production/comp/blockpur/time_takes.py takes
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          git add -f take_words.json && git commit -q -m "Word times of the takes ($GITHUB_RUN_ID)" && git push -q origin "HEAD:$GITHUB_REF_NAME"
