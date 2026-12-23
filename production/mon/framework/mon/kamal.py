@@ -1048,6 +1048,9 @@ def haat(ctx, t, sky_tod='morning', bell=0.0, kulfi_at=(720, 1720), gopal_cart=T
     tod = sky_tod
     ctx.save()
     sky(ctx, t, tod)
+    ctx.rectangle(-400, 1190, W + 800, 90)   # hedge behind the flats, or a wide shot shows black beside them
+    setc(ctx, '#8fae6c')
+    ctx.fill()
     _flats(ctx, t, tod)
     for nx in (60, 1020):   # neem trees at the edge of the ground
         ctx.rectangle(nx - 16, 1000, 32, 270)
