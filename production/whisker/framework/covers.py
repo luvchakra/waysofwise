@@ -18,6 +18,18 @@ from whisker import engine
 
 VERSION = 'v2'
 COVERS = {
+    'ep01': (71.8, 110, 0, 800, 1),        # Tiger is cross, Whisker sits down beside him
+    'ep02': (75.9, 180, 0, 900, 1),        # somebody grey behind the cooler
+    'ep03': (157.8, 130, 0, 900, 0.88),    # a big moon over the roofs
+    'ep04': (98.1, 40, 0, 920, 1),         # Whisker's paw goes up
+    'ep05': (80.3, 100, 100, 760, 1),      # a paw stuck in the jar
+    'ep06': (213, 270, 100, 790, 1),        # climbing up to the tank
+    'ep07': (83.3, 230, 0, 800, 0.85),     # the smell comes over the locked gate
+    'ep08': (69.1, 15, 0, 920, 1),         # Tiger and the nest
+    'ep09': (74.2, 220, 240, 760, 0.82),   # Bruno on a wobbling paint tin
+    'ep10': (94.9, 40, 0, 1000, 1),        # peeping at what grows under the mud
+    'ep11': (27.2, 90, 40, 720, 1),        # Whisker asleep on his secret
+    'ep12': (168.9, 170, 0, 900, 0.72),    # six cats in one drum
     'ep13': (214.5, 90, 40, 900, 0.88),    # Tiger guards the fish cart, Kaalu below
     'ep14': (199, 0, 0, 940, 1),           # Sheru growls, Tiger in front of Mithu
     'ep15': (115, 30, 0, 950, 1),          # the dustbin lid, about to roll the wrong way

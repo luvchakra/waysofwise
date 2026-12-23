@@ -35,7 +35,7 @@ module.exports = async (req, res) => {
   const t = Math.max(0, Math.floor(+req.query.t || 0)), r = /^[a-z0-9]{8}$/.test(req.query.r || '') ? req.query.r : '';
   const q = (t ? `&t=${t}` : '') + (r ? `&r=${r}` : '');
   const to = e.page ? `${origin}${e.page}${q}#${e.id}` : /^https:\/\/claude\.ai\/artifact\/[A-Za-z0-9]+(#[a-z0-9]+)?$/.test(e.ext || '') ? e.ext : origin + '/';
-  const img = origin + '/' + String(e.poster || 'img/ep01.webp').replace(/\.webp$/, '.jpg');
+  const img = origin + '/' + String(e.poster || 'img/ep01-v2.webp').replace(/\.webp$/, '.jpg');
   const mm = Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
   const title = `${e.title} · ${e.show}`, desc = `\u201C${e.nugget || ''}\u201D ${e.len ? '· a ' + e.len + ' story' : ''}${t ? ' · starts at ' + mm : ''}`.trim();
   const self = `${origin}/e/${e.id}`;
