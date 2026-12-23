@@ -7,7 +7,7 @@ title card -> Pixel leads Chutki into Blockpur -> the Thinking Table (RAM) -> th
 """
 ID = 'cmp03'
 TITLE = 'Where Did My Drawing Go?'
-SEASON_LINE = 'Season 1 \u00b7 Episode 3'
+SEASON_LINE = 'Basic \u00b7 Episode 3'
 SOURCE = ['From the textbook', 'Class 4 to 6 Computer books, Memory and Storage',
           'Also in most Class 3 computer books (Save your work)']
 WORDS = [('RAM', 'quick memory that forgets when the power goes'), ('Storage', 'keeps things safe, even with the power off'),
