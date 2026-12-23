@@ -42,7 +42,8 @@ def main(ep):
     out = os.path.join(ROOT, 'voices', ep)
     os.makedirs(out, exist_ok=True)
     want = {lid: (voices[who], text) for lid, who, text in mod.LINES
-            if not os.path.exists(os.path.join(out, f'{lid}.mp3'))}
+            if not os.path.exists(os.path.join(out, f'{lid}.mp3'))
+            and not os.path.exists(os.path.join(ROOT, 'voices', 'common', f'{lid}.mp3'))}   # shared by every episode
     print(len(mod.LINES), 'lines,', len(want), 'to fetch')
     links = os.path.join(ROOT, f'voice_urls_{ep}.json')
     if want and os.path.exists(links):     # signed links from the connector: no API key needed

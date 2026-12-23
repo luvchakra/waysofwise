@@ -118,6 +118,26 @@ them curious. It should be fun and not very serious." Titles that were already f
 | cmp08 | Chutki Moves the Robot | Step, step, turn! And again! And again! |  | Exact steps, right order. Repeat with a loop! |
 | cmp09 | **Wake Up, Computer!** | You can poke the screen. Can you poke the song? | Why Is Pixel Fading? | Hardware or Software? · Hardware you can touch. Software tells it what to do. |
 | cmp10 | The Stranger Who Said Hi | Stranger says hi? Stop, and run to a grown-up. |  | Stop. Don't answer. Tell a grown-up you trust. |
+| cmp11 | **Who Is Blinking the Lights?** | Blink, blink! Who's at the switch? |  | Only Zeros and Ones (planned) |
+| cmp12 | How Does a Message Reach Nani? | Shhh... your message is in pieces! |  | How Does a Message Reach Nani? (planned) |
+| cmp13 | **The Shop With the Sneaky L** | i or l? Look again. Closer! |  | What's in a Web Address? (planned) |
+| cmp14 | **Who Turned Mausa-ji Upside Down?** | Oops! His whiskers are on the wrong side. |  | A Web Page for Fix-It Point (planned) |
+| cmp15 | **Achoo! Pixel Catches a Virus** | Free gift! Hurry! ...Hmm, really? |  | Pixel Catches a Virus (planned) |
+| cmp16 | **The Photo That Wouldn't Go Away** | Say cheese! Wait... did you ask first? |  | Footprints That Never Wash Away (planned) |
+| cmp17 | **The Machine That Copied Kabir** | Psst... somebody is copying you! |  | Can a Computer Learn? (planned) |
+| cmp18 | **Who Swapped the Mango Labels?** | Mmm, sweet mango... EWW, raw! |  | Teach the Machine Mangoes (planned) |
+| cmp19 | **The Robot Who Picked Only Tall Kids** | Watch her bowl first. Then choose! |  | The Unfair Robot (planned) |
+| cmp20 | **Who Owns Chutki's Peacock?** | Nice peacock! Who drew it, though? |  | Who Owns Chutki's Drawing? (planned) |
+| cmp21 | **Hello, Python! (Not the Snake)** | Sssss! No, not that python. |  | Hello, Python! (planned) |
+| cmp22 | **The Chai That Wouldn't Stop** | One cup, two cups, three... STOP! |  | The Chai Loop (planned) |
+| cmp23 | **Chacha's Flying Shopping List** | Zero, one, two... jalebi! |  | Chacha's Shopping List (planned) |
+| cmp24 | **The Upside-Down House** | Roof first, walls later. What could go wrong? |  | A Recipe Inside a Recipe (planned) |
+| cmp25 | **Don't Pull the Bottom Plate!** | Wobble... wobble... nobody breathe! |  | The Stack of Steel Plates (planned) |
+| cmp26 | **The Soggy Bill Book** | Splash! There go twenty years of sums. |  | Chacha's Bill Book Goes Digital (planned) |
+| cmp27 | **The Moustache at the Gate** | Hello. I am definitely not a Gadbad. |  | AND, OR, NOT (planned) |
+| cmp28 | **Why Did Nani Send Boxes?** | Even the laughing face has a number! |  | Why Is "A" Number 65? (planned) |
+| cmp29 | **The Laptop Nobody Won** | You won! Wait... you never even played. |  | The Fake Prize Message (planned) |
+| cmp30 | **The Robot Who Locked the Shop** | Click! Er... who locked the door? |  | Build Your Own AI (planned) |
 
 ## The Ways of Numbers
 

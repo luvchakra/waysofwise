@@ -37,11 +37,13 @@ PLATE = SAFE['rules']['backing_plate']
 
 COLORS = {'kabir': (255, 196, 120), 'chutki': (255, 170, 205), 'mausa': (235, 235, 210), 'pixel': (140, 235, 255),
           'rafiq': (190, 235, 180), 'jeebo': (255, 214, 110), 'gadbad': (210, 170, 255), 'narrator': (70, 45, 20),
-          'oont': (240, 200, 140)}
-SCALE = {'kabir': 1.8, 'chutki': 1.8, 'rafiq': 1.75, 'mausa': 1.3, 'jeebo': 1.25, 'pixel': 1.3, 'gadbad': 1.0, 'oont': 1.35}
-FLOAT = {'pixel': 250}
+          'oont': (240, 200, 140), 'ai': (190, 220, 255)}
+SCALE = {'kabir': 1.8, 'chutki': 1.8, 'rafiq': 1.75, 'mausa': 1.3, 'jeebo': 1.25, 'pixel': 1.3, 'gadbad': 1.0, 'oont': 1.35,
+         'nani': 1.6, 'golu': 1.75, 'lady': 1.7, 'man': 1.75, 'seekho': 1.35, 'coach': 1.5, 'ai': 1.35, 'pixel2': 1.0}
+FLOAT = {'pixel': 250, 'pixel2': 60}
 VOICE_FX = {'gadbad': 'asetrate=44100*1.32,aresample=44100,atempo=0.758',
-            'oont': 'asetrate=44100*0.8,aresample=44100,atempo=1.25'}   # the Oont: Mausa-ji's voice, lower and slower
+            'oont': 'asetrate=44100*0.8,aresample=44100,atempo=1.25',
+            'ai': 'asetrate=44100*1.12,aresample=44100,atempo=0.893'}   # the Oont: Mausa-ji's voice, lower and slower
 NOSPEAK = {'narrator'}
 
 # Safe-zone / blocking check (Kunal 2026-12-19): while LAYOUT is a list, every actor and key prop drawn in a frame
@@ -107,11 +109,16 @@ def robot(a):
 # ---------------------------------------------------------------- story and timing
 class Ep:
     def __init__(self, ep_id):
+        sys.modules.setdefault('render', sys.modules[__name__])
         self.st = load(os.path.join(ROOT, f'story_{ep_id}.py'), 'story')
         self.id = ep_id
         # optional per-episode staging (props, gags, sounds) in ep_<id>.py; cmp01's lives in this file
+        # cmp11 on: no such file, the scenes are data (props, acts, tint) read by stage.py
         hp = os.path.join(ROOT, f'ep_{ep_id}.py')
         self.hook = load(hp, f'ep_{ep_id}') if os.path.exists(hp) else None
+        if self.hook is None and ep_id != 'cmp01':
+            import stage
+            self.hook = stage
         if self.hook is not None:
             self.hook.X = sys.modules[__name__]
         lines = load(os.path.join(ROOT, f'lines_{ep_id}.py'), 'lines').LINES
@@ -130,6 +137,8 @@ class Ep:
                     lid = step[1]
                     who, text = self.lines[lid]
                     f = os.path.join(vdir, f'{lid}.mp3')
+                    if not os.path.exists(f):     # lines every episode shares ("Tech Words!", the sign-off)
+                        f = os.path.join(ROOT, 'voices', 'common', f'{lid}.mp3')
                     if os.path.exists(f):
                         a = read_audio(f, VOICE_FX.get(who))
                         a = trim(a)
@@ -143,7 +152,7 @@ class Ep:
                                       for i in range(len(a) // hop + 2)])
                         self.env[lid] = np.clip((e / (e.max() + 1e-9) - 0.08) / 0.5, 0, 1)
                     else:
-                        dur = max(1.0, len(plain(text)) / 14.0)
+                        dur = max(1.0, len(plain(text)) / 11.4)     # not recorded yet: the cast's measured speed
                     ev = dict(kind='say', lid=lid, who=who, text=plain(text), t0=t, t1=t + dur, shot=si, k=k)
                     t += dur + GAP
                 else:
@@ -154,6 +163,7 @@ class Ep:
             t += SHOT_OUT if pad else 0
             self.shots.append(dict(i=si, set=shot['set'], cue=shot.get('cue'), cast=dict(shot.get('cast', {})),
                                    cam=shot.get('cam'), slot=shot.get('slot'), enter=shot.get('enter', {}),
+                                   **{q: shot.get(q) for q in ('props', 'acts', 'tint', 'grey', 'sfx', 'poster')},
                                    t0=s0, t1=t, events=evs))
         self.total = t
         self.nframes = int(math.ceil(t * FPS))
@@ -471,11 +481,15 @@ def draw_actor(ep, s, img, who, t, ev):
         e = ep.ev(s, 'j5')
         if e and t > e['t1']:
             bl, arm = True, 0.0
-    tq = int(t * 8) if who in ('pixel', 'jeebo', 'gadbad') else 0
+    tq = int(t * 8) if who in ('pixel', 'pixel2', 'jeebo', 'gadbad', 'seekho', 'coach', 'ai') else 0
     sp, (ax, ay) = sprite(who, round(mouth * 2) / 2, bl, look, round(arm * 4) / 4, tq, round(k, 2))
     if lying:
         sp = sp.rotate(90 if who == 'kabir' else -90, expand=True, resample=Image.NEAREST)
         ax, ay = sp.width / 2, sp.height - 10
+    if ep.hook is not None and hasattr(ep.hook, 'tweak'):
+        sp, ax, ay = ep.hook.tweak(ep, s, who, t, sp, ax, ay)
+        if sp is None:
+            return
     if a < 1:
         sp = sp.copy(); sp.putalpha(sp.getchannel('A').point(lambda q: int(q * a)))
     shadow(img, x, y, sp.width * 0.4 if who != 'pixel' else 60, FLOAT.get(who, 0))
@@ -1066,8 +1080,13 @@ def title_frame(ep, s, t, text):
         paste_center(img, label('BLOCKPUR', 64, (255, 236, 140), None, 'pix', (0, 0), 0, stroke=6), 540, 560, alpha=k)
         k2 = ease((a - 0.2) / 0.2)
         paste_center(img, label(ep.st.SEASON_LINE, 46, (240, 244, 255), None, 'fred', (0, 0), 0, stroke=3), 540, 700, alpha=k2)
-        paste_center(img, label(ep.st.TITLE, 60, (255, 255, 255), (230, 90, 120, 255), 'baloo', (12, 34), 30), 540, 820,
-                     alpha=k2)
+        ttl = ep.st.TITLE       # a long title takes two lines, so it stays inside the safe width
+        if _meas.textlength(ttl, font=S.baloo(60)) + 68 > TX1 - TX0:
+            ws = ttl.split()
+            k_ = min(range(1, len(ws)), key=lambda i: max(_meas.textlength(' '.join(q), font=S.baloo(60)) for q in (ws[:i], ws[i:])))
+            ttl = ' '.join(ws[:k_]) + '\n' + ' '.join(ws[k_:])
+        paste_center(img, label(ttl, 60, (255, 255, 255), (230, 90, 120, 255), 'baloo', (12, 34), 30), 540,
+                     820 + (34 if '\n' in ttl else 0), alpha=k2)
     sp, (ax, ay) = sprite('pixel', 0, False, 0.0, 0.0, int(t * 8), 1.2)
     img.alpha_composite(sp, (int(540 - ax), int(1400 - ay - 30 * abs(math.sin(t * 4)))))
     return img
@@ -1112,7 +1131,8 @@ def soft_bg(name):
 
 def words_frame(ep, s, t, text, img):
     img.alpha_composite(soft_bg('field'))
-    says = [e['lid'] for e in s['events'] if e.get('lid')]
+    # the cards come with spoken lines, or (cmp11 on, to save voice credits) with silent beats named w1, w2, w3...
+    says = [e.get('lid') or e['name'] for e in s['events'] if e.get('lid') or re.fullmatch(r'w\d', e.get('name', ''))]
     p8 = ep.ev(s, says[0])
     if text:
         paste_center(img, label('TECH WORDS', 54, (255, 236, 140), None, 'pix', (0, 0), 0, stroke=5), 540, 330,
