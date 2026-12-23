@@ -392,15 +392,24 @@ def _boy(ctx, x, y, s, up=1):
     ctx.restore()
 
 
-def big_spoon(ctx, x, y, s=1.0, t=0.0, side='in', k=1.0):
+def big_spoon(ctx, x, y, s=1.0, t=0.0, side='in', k=1.0, finger=0.0):
     """A giant steel spoon standing up, (x, y) the middle of its bowl. side 'in': curved in, Gappu upside down;
-    'out': curved out, right way up and small."""
+    'out': curved out, right way up and small. finger 0..1: a fingertip held very close, big and the right way up."""
     _line(ctx, [(x, y + 230 * s), (x, y + 640 * s)], LINE, 62 * s); _line(ctx, [(x, y + 230 * s), (x, y + 640 * s)], '#c3cbd4', 48 * s)
     ellipse(ctx, x, y, 205 * s, 260 * s)
     ctx.set_source(rad_grad(x - 60 * s, y - 80 * s, 20 * s, 300 * s, [(0, '#f7fafc'), (0.6, '#c6ced7'), (1, '#8e98a4')] if side == 'out' else [(0, '#aab4bf'), (0.7, '#d9e0e6'), (1, '#f7fafc')]))
     ctx.fill_preserve(); setc(ctx, LINE); ctx.set_line_width(7 * s); ctx.stroke()
     if k > 0.02:
         _boy(ctx, x, y + (6 if side == 'out' else 0) * s, (1.05 if side == 'out' else 1.35) * s * k, 1 if side == 'out' else -1)
+    if finger > 0.02:
+        ctx.save(); ellipse(ctx, x, y, 200 * s, 255 * s); ctx.clip()
+        w, top = 92 * s, y + lerp(280, -150, smooth(finger)) * s
+        ctx.new_path(); ctx.move_to(x - w, y + 300 * s); ctx.line_to(x - w, top + w); ctx.arc(x, top + w, w, math.pi, 2 * math.pi)
+        ctx.line_to(x + w, y + 300 * s); ctx.close_path(); fill_stroke(ctx, '#b9774f', 7 * s, LINE)
+        ellipse(ctx, x, top + 88 * s, 54 * s, 62 * s); fill_stroke(ctx, '#f0c4a8', 5 * s, LINE)
+        for dy in (235, 262):
+            _line(ctx, [(x - 46 * s, top + dy * s), (x + 46 * s, top + dy * s)], '#8f5636', 6 * s)
+        ctx.restore(); ctx.new_path()
 
 
 def curved_rays(ctx, x, y, s=1.0, t=0.0, side='in', k=1.0):

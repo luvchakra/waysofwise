@@ -65,7 +65,9 @@ xr('liquid', ['m3', 'c3'], [('particles', *P, 1.15, dict(state='liquid'))], cam=
 xr('gas', ['g3', 'c4', 'g4'], [('particles', *P, 1.15, dict(state='gas'))], cam=fixed(540, 960, 1.0), music='playful', sfx=[(at('c4'), 'whoosh'), (at('g4', end=True), 'bell')])
 kt('stored', ['zf', 'd2'], kids(('cheer', 'joy'), ('clap', 'happy'), 'happy'), music='none')
 tb('squeeze', ['x3', 'x4'], [('squeeze', 395, 960, 0.78, dict(kind='air', k=lambda tl, d: 0.62 * smooth((tl - T('x3', -0.6, end=True)) / 0.7)))], [gappu_t(pick('x4', 'chin', 'up'), pick('x4', 'curious', 'joy'))], music='playful', sfx=[(at('x3', -0.6, end=True), 'slide_down')])
-tb('squeeze2', ['x5', 'x6', 'x7'], [('squeeze', 395, 960, 0.78, dict(kind='water', k=lambda tl, d: 0.02 * math.sin(tl * 9) if tl < T('x5', end=True) else 0.0))], [mili_t('chin', 'thinking')], music='none', sfx=[(at('x5', end=True), 'thud')])
+tb('squeeze2', ['x5'], [('squeeze', 395, 960, 0.78, dict(kind='water', k=lambda tl, d: 0.02 * math.sin(tl * 9) if tl < T('x5', end=True) else 0.0))], [mili_t('chin', 'thinking')], music='none', sfx=[(at('x5', end=True), 'thud')])
+LIQ = lambda tl: T('x6', -2.6, end=True) < tl < T('x7', -0.1)   # "In a liquid, they're already side by side"
+tb('squeeze3', ['x6', 'x7'], [('squeeze', 395, 960, 0.78, dict(kind=lambda tl, d: 'water' if LIQ(tl) else 'air', k=lambda tl, d: 0.0 if LIQ(tl) else 0.62 * smooth((tl - T('x6', 3.2)) / 0.9)))], [mili_t('chin', 'curious')], music='none')
 tb('call', ['m4', 'g5', 'c5'], [('jalebi_plate', 440, 1190, 1.0), ('smell_trail', 440, 1110, 1.0, dict(k=lambda tl, d: 0.1 + 0.9 * smooth(tl / 5)))], [gappu_t(pick('g5', 'chin', 'cheer'), pick('g5', 'curious', 'joy'))], music='discovery', sfx=[(at('g5', end=True), 'tada')])
 kt('leak', ['x8', 'x9', 'x10', 'x11'], board=True, actors=[aai(at=(825, 1872), arms='hips', expr=pick('x10', 'tense', 'kind'), look=(-0.6, 0.0)), gappu(pick('x11', 'down', 'hips'), pick('x11', 'curious', 'proud'), at=(545, 1885)), mili('down', 'curious', at=(280, 1872))], music='none', sfx=[(at('x11', end=True), 'tada')])
 kt('smell_now', ['x12'], [gappu('chin', 'happy', at=(620, 1885)), mili('down', 'happy', at=(330, 1872))], music='home')
