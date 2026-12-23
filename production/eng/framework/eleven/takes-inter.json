@@ -1,0 +1,1020 @@
+[
+ {
+  "take": "narrator",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "eng11/cold1",
+    "text": "One foggy night, somebody knocked on the Reading Room door. Knock. Knock. Knock.",
+    "file": "eleven/mp3/narrator_4866db603c7a6f18.mp3"
+   },
+   {
+    "id": "eng11/cliffhanger1",
+    "text": "In your knee, little one? Now who could be hiding in there?",
+    "file": "eleven/mp3/narrator_ce496f2b48a0d054.mp3"
+   },
+   {
+    "id": "eng11/heart1",
+    "text": "Some friends are like that K. They hardly make a sound, and nothing is right without them. Which quiet friend will you sit beside tomorrow, little one?",
+    "file": "eleven/mp3/narrator_d61e2204a1ccd07c.mp3"
+   },
+   {
+    "id": "eng12/cold1",
+    "text": "Aunty's suitcase was stuck in the train door, and the guard was looking at his watch.",
+    "file": "eleven/mp3/narrator_766ed094513a8a59.mp3"
+   },
+   {
+    "id": "eng12/cliffhanger1",
+    "text": "One minute until the whistle. Can a better word really move a suitcase?",
+    "file": "eleven/mp3/narrator_0b410e46e52342d0.mp3"
+   },
+   {
+    "id": "eng12/heart1",
+    "text": "When someone asks how you are, little one, don't only say fine. Stand on your own staircase. Which step are you on tonight?",
+    "file": "eleven/mp3/narrator_31136f2986eeb700.mp3"
+   },
+   {
+    "id": "eng13/cold1",
+    "text": "One sleepy afternoon, बिट्टू told the shortest story in the whole world.",
+    "file": "eleven/mp3/narrator_8ed9be7ceef1825a.mp3"
+   },
+   {
+    "id": "eng13/cliffhanger1",
+    "text": "So Myna Ma'am opened a little jar. And inside it, two letters were wriggling.",
+    "file": "eleven/mp3/narrator_237513604736c5d0.mp3"
+   },
+   {
+    "id": "eng13/heart1",
+    "text": "Tonight, little one, tell somebody about your day. Not only what you did. Tell them how. Slowly. Softly. Truly.",
+    "file": "eleven/mp3/narrator_2177c584731888a2.mp3"
+   },
+   {
+    "id": "eng14/cold1",
+    "text": "Whoosh! The wind snatched Bittu's cap, and ran away with it.",
+    "file": "eleven/mp3/narrator_a9fed69b8b436c88.mp3"
+   },
+   {
+    "id": "eng14/cliffhanger1",
+    "text": "One small word was missing, and the whole station was looking in the wrong place. So where was the cap?",
+    "file": "eleven/mp3/narrator_73c4eaa6949cbe35.mp3"
+   },
+   {
+    "id": "eng14/heart1",
+    "text": "Big words like to show off, but small words show the way. Where are you right now, little one? On something soft? Beside someone you love?",
+    "file": "eleven/mp3/narrator_75284cae110f234d.mp3"
+   },
+   {
+    "id": "eng15/cold1",
+    "text": "Crack! Bittu's toy train fell to pieces. And so did his sentence.",
+    "file": "eleven/mp3/narrator_c0837b6bad4c67e1.mp3"
+   },
+   {
+    "id": "eng15/cliffhanger1",
+    "text": "Every hook was missing. And somebody had sugar on his beard. Who took the लड्डू?",
+    "file": "eleven/mp3/narrator_47715fe0b4e2c25e.mp3"
+   },
+   {
+    "id": "eng15/heart1",
+    "text": "Because is a kind word, little one. Next time you are cross, say because, and tell them why. Then watch what happens.",
+    "file": "eleven/mp3/narrator_56398f87b72559bc.mp3"
+   },
+   {
+    "id": "eng16/cliffhanger1",
+    "text": "What a slippery little sentence! Somebody has been left out of it. Can you guess who?",
+    "file": "eleven/mp3/narrator_bc7d93acc7fd5c9b.mp3"
+   },
+   {
+    "id": "eng16/heart1",
+    "text": "Mistakes were made is easy to say. I made a mistake is harder, and so much braver. Which one will you try, little one?",
+    "file": "eleven/mp3/narrator_14ff1abea99a925e.mp3"
+   },
+   {
+    "id": "eng17/cold1",
+    "text": "Flippy the board blinked, and clacked, and wobbled. He had something important to say.",
+    "file": "eleven/mp3/narrator_a821d973564fc563.mp3"
+   },
+   {
+    "id": "eng17/cliffhanger1",
+    "text": "Poor बिट्टू! He carried exactly the right words, and still brought the wrong news. What went wrong?",
+    "file": "eleven/mp3/narrator_4c429051f550c681.mp3"
+   },
+   {
+    "id": "eng17/heart1",
+    "text": "Words bend when they travel. So if you carry somebody's words, little one, carry them gently, and set them down just as they were.",
+    "file": "eleven/mp3/narrator_e37ae4e6bfb7aacc.mp3"
+   },
+   {
+    "id": "eng18/cold1",
+    "text": "A letter landed on Nanu's desk with an angry little thump.",
+    "file": "eleven/mp3/narrator_1594d074d303e0f7.mp3"
+   },
+   {
+    "id": "eng18/cliffhanger1",
+    "text": "Somewhere on that platform sat one very hot person, and nobody knew who. How would help ever find them?",
+    "file": "eleven/mp3/narrator_fe3961eff46548c9.mp3"
+   },
+   {
+    "id": "eng18/heart1",
+    "text": "Is there someone who would love a letter from you, little one? Two lines are enough. Dear you. I was thinking of you.",
+    "file": "eleven/mp3/narrator_4f0479e6ef6a67c8.mp3"
+   },
+   {
+    "id": "eng19/cold3",
+    "text": "And he ran out into the rain, with a basket.",
+    "file": "eleven/mp3/narrator_281544124865bef7.mp3"
+   },
+   {
+    "id": "eng19/cliffhanger1",
+    "text": "There he stood, dripping wet, waiting for the first puppy. Would one ever fall?",
+    "file": "eleven/mp3/narrator_93bb73504f8f6228.mp3"
+   },
+   {
+    "id": "eng19/heart1",
+    "text": "Sometimes words wear fancy dress, little one, just for fun. So what do you think it means, when your heart is over the moon?",
+    "file": "eleven/mp3/narrator_3d91fe0b507ad90a.mp3"
+   },
+   {
+    "id": "eng20/cold1",
+    "text": "The last train had gone, the lamps were low, and Aunty's suitcase had vanished.",
+    "file": "eleven/mp3/narrator_4a0d217fe32a4813.mp3"
+   },
+   {
+    "id": "eng20/cliffhanger1",
+    "text": "A letter from a suitcase? Read it slowly, little one. Can you find him before रूमी does?",
+    "file": "eleven/mp3/narrator_b5bad52c57373f62.mp3"
+   },
+   {
+    "id": "eng20/heart1",
+    "text": "You found him too, didn't you? Every word you learn is a little lamp, little one. Keep them lit. The next train climbs up into the big hills, and we will want you with us.",
+    "file": "eleven/mp3/narrator_2f10ace5fbf66fa8.mp3"
+   }
+  ],
+  "prompt": "One foggy night, somebody knocked on the Reading Room door. Knock. Knock. Knock.\n\nIn your knee, little one? Now who could be hiding in there?\n\nSome friends are like that K. They hardly make a sound, and nothing is right without them. Which quiet friend will you sit beside tomorrow, little one?\n\nAunty's suitcase was stuck in the train door, and the guard was looking at his watch.\n\nOne minute until the whistle. Can a better word really move a suitcase?\n\nWhen someone asks how you are, little one, don't only say fine. Stand on your own staircase. Which step are you on tonight?\n\nOne sleepy afternoon, बिट्टू told the shortest story in the whole world.\n\nSo Myna Ma'am opened a little jar. And inside it, two letters were wriggling.\n\nTonight, little one, tell somebody about your day. Not only what you did. Tell them how. Slowly. Softly. Truly.\n\nWhoosh! The wind snatched Bittu's cap, and ran away with it.\n\nOne small word was missing, and the whole station was looking in the wrong place. So where was the cap?\n\nBig words like to show off, but small words show the way. Where are you right now, little one? On something soft? Beside someone you love?\n\nCrack! Bittu's toy train fell to pieces. And so did his sentence.\n\nEvery hook was missing. And somebody had sugar on his beard. Who took the लड्डू?\n\nBecause is a kind word, little one. Next time you are cross, say because, and tell them why. Then watch what happens.\n\nWhat a slippery little sentence! Somebody has been left out of it. Can you guess who?\n\nMistakes were made is easy to say. I made a mistake is harder, and so much braver. Which one will you try, little one?\n\nFlippy the board blinked, and clacked, and wobbled. He had something important to say.\n\nPoor बिट्टू! He carried exactly the right words, and still brought the wrong news. What went wrong?\n\nWords bend when they travel. So if you carry somebody's words, little one, carry them gently, and set them down just as they were.\n\nA letter landed on Nanu's desk with an angry little thump.\n\nSomewhere on that platform sat one very hot person, and nobody knew who. How would help ever find them?\n\nIs there someone who would love a letter from you, little one? Two lines are enough. Dear you. I was thinking of you.\n\nAnd he ran out into the rain, with a basket.\n\nThere he stood, dripping wet, waiting for the first puppy. Would one ever fall?\n\nSometimes words wear fancy dress, little one, just for fun. So what do you think it means, when your heart is over the moon?\n\nThe last train had gone, the lamps were low, and Aunty's suitcase had vanished.\n\nA letter from a suitcase? Read it slowly, little one. Can you find him before रूमी does?\n\nYou found him too, didn't you? Every word you learn is a little lamp, little one. Keep them lit. The next train climbs up into the big hills, and we will want you with us."
+ },
+ {
+  "take": "bittu",
+  "role": "bittu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "lines": [
+   {
+    "id": "eng11/cold2",
+    "text": "[whispers] Who is there?",
+    "file": "eleven/mp3/bittu_21a07946ef9c6380.mp3"
+   },
+   {
+    "id": "eng11/knee2",
+    "text": "So the K just sits there? Like me in class?",
+    "file": "eleven/mp3/bittu_5fa82a90c48085b5.mp3"
+   },
+   {
+    "id": "eng11/more2",
+    "text": "Lamb-b-b! He tickles my lips!",
+    "file": "eleven/mp3/bittu_766ad81a5a46f273.mp3"
+   },
+   {
+    "id": "eng11/bite2",
+    "text": "So the quiet one was doing a job, all along.",
+    "file": "eleven/mp3/bittu_2d82395de3f40595.mp3"
+   },
+   {
+    "id": "eng11/seat1",
+    "text": "In class, I never put my hand up. Nobody even knows that I am there.",
+    "file": "eleven/mp3/bittu_7375c907b6b0d81a.mp3"
+   },
+   {
+    "id": "eng11/quiz2",
+    "text": "[excited] The T! Shh, do not wake him!",
+    "file": "eleven/mp3/bittu_327349c4b1510eac.mp3"
+   },
+   {
+    "id": "eng12/cold2",
+    "text": "Aunty, he is big! Very, very, very big!",
+    "file": "eleven/mp3/bittu_d351b6148f323862.mp3"
+   },
+   {
+    "id": "eng12/syn3",
+    "text": "Is he large?",
+    "file": "eleven/mp3/bittu_a579600f9020fad2.mp3"
+   },
+   {
+    "id": "eng12/syn5",
+    "text": "Huge?",
+    "file": "eleven/mp3/bittu_ba2781d5f2d4300b.mp3"
+   },
+   {
+    "id": "eng12/push1",
+    "text": "[shouting] Gigantic! Enormous! He is a mountain with a handle!",
+    "file": "eleven/mp3/bittu_8ac5625dbe931d3c.mp3"
+   },
+   {
+    "id": "eng12/raja3",
+    "text": "[gasps] Sorry, your majesty.",
+    "file": "eleven/mp3/bittu_b8efd28c4bad930e.mp3"
+   },
+   {
+    "id": "eng12/fit3",
+    "text": "But yesterday, you said it was volcanic!",
+    "file": "eleven/mp3/bittu_c7098c2eba600b1c.mp3"
+   },
+   {
+    "id": "eng13/cold2",
+    "text": "The goat walked. The goat ate. The end.",
+    "file": "eleven/mp3/bittu_c8248e7843206230.mp3"
+   },
+   {
+    "id": "eng13/ly3",
+    "text": "Look at him! He is doing it!",
+    "file": "eleven/mp3/bittu_cd7102ee899dd4ed.mp3"
+   },
+   {
+    "id": "eng13/run1",
+    "text": "Not so quickly! That was my homework!",
+    "file": "eleven/mp3/bittu_e211f2e7fb5103bb.mp3"
+   },
+   {
+    "id": "eng13/back2",
+    "text": "Then... politely, the goat gave it back.",
+    "file": "eleven/mp3/bittu_087bea4a488b28b3.mp3"
+   },
+   {
+    "id": "eng13/again1",
+    "text": "[whispers] Yesterday, the goat crept silently into the shop. Suddenly, he sneezed!",
+    "file": "eleven/mp3/bittu_64d3c114e790b4a9.mp3"
+   },
+   {
+    "id": "eng13/again3",
+    "text": "Then everybody ran everywhere!",
+    "file": "eleven/mp3/bittu_d4ac19f84ae558ca.mp3"
+   },
+   {
+    "id": "eng13/quiz2",
+    "text": "Loudly! And beautifully. You forgot beautifully.",
+    "file": "eleven/mp3/bittu_8b3164b51bac0049.mp3"
+   },
+   {
+    "id": "eng14/cold2",
+    "text": "My cap! It went over there! Under that! Near the thing!",
+    "file": "eleven/mp3/bittu_77841369a4194e7d.mp3"
+   },
+   {
+    "id": "eng14/fly2",
+    "text": "And through the tunnel!",
+    "file": "eleven/mp3/bittu_9251e9051c1a5334.mp3"
+   },
+   {
+    "id": "eng14/at1",
+    "text": "Are we at the station, or in the station?",
+    "file": "eleven/mp3/bittu_d35fb74043cf0a59.mp3"
+   },
+   {
+    "id": "eng14/found1",
+    "text": "Then where is it now?",
+    "file": "eleven/mp3/bittu_d3733e7b77517662.mp3"
+   },
+   {
+    "id": "eng14/found3",
+    "text": "[laughs] It is on चोम्पू, between his ears!",
+    "file": "eleven/mp3/bittu_7cfee596d3be2b1d.mp3"
+   },
+   {
+    "id": "eng14/quiz2",
+    "text": "[excited] Under the hut! I win! Can I have it back, please?",
+    "file": "eleven/mp3/bittu_5378f0264ce3e86c.mp3"
+   },
+   {
+    "id": "eng15/cold2",
+    "text": "I was hungry. I ate nothing. The लड्डू was gone.",
+    "file": "eleven/mp3/bittu_7514d2444a55d02f.mp3"
+   },
+   {
+    "id": "eng15/hooks3",
+    "text": "I was hungry, but I ate nothing, because the लड्डू was gone!",
+    "file": "eleven/mp3/bittu_b8c130b36b304b95.mp3"
+   },
+   {
+    "id": "eng15/although3",
+    "text": "[gasps] You ate my लड्डू!",
+    "file": "eleven/mp3/bittu_6e01b3fb89e176fc.mp3"
+   },
+   {
+    "id": "eng15/why1",
+    "text": "I am cross with you, because I was saving it for रूमी.",
+    "file": "eleven/mp3/bittu_d114f896d5bdea89.mp3"
+   },
+   {
+    "id": "eng15/share3",
+    "text": "So is my new favourite word!",
+    "file": "eleven/mp3/bittu_69f7a688b61db211.mp3"
+   },
+   {
+    "id": "eng16/cold2",
+    "text": "The ticket... was eaten.",
+    "file": "eleven/mp3/bittu_a73003b2368a7d3f.mp3"
+   },
+   {
+    "id": "eng16/try1",
+    "text": "The bell was rung by नानू! The songs were sung by birds!",
+    "file": "eleven/mp3/bittu_5ee9b3b5e7cd880d.mp3"
+   },
+   {
+    "id": "eng16/truth1",
+    "text": "[quietly] नानू, the ticket was fed to चोम्पू. By me.",
+    "file": "eleven/mp3/bittu_9fcbffebd2c34038.mp3"
+   },
+   {
+    "id": "eng16/truth3",
+    "text": "I fed it to him. He looked so hungry. I am sorry.",
+    "file": "eleven/mp3/bittu_fe1fdb17d508451b.mp3"
+   },
+   {
+    "id": "eng17/cold2",
+    "text": "[shouting] Aunty! Flippy says, I am late!",
+    "file": "eleven/mp3/bittu_8d9c107a37bf445e.mp3"
+   },
+   {
+    "id": "eng17/direct3",
+    "text": "The train said that it was late!",
+    "file": "eleven/mp3/bittu_6a9fc24ed011c6ed.mp3"
+   },
+   {
+    "id": "eng17/tea2",
+    "text": "नानू, Aunty said that she wanted her tea there, that day.",
+    "file": "eleven/mp3/bittu_a7676581343a6d34.mp3"
+   },
+   {
+    "id": "eng17/spice3",
+    "text": "नानू said that we must not add spice to the tea.",
+    "file": "eleven/mp3/bittu_8457044545f0bc07.mp3"
+   },
+   {
+    "id": "eng18/me1",
+    "text": "[sheepishly] It was me. I was hot, and I was cross.",
+    "file": "eleven/mp3/bittu_d4244d549ec48aa3.mp3"
+   },
+   {
+    "id": "eng18/body2",
+    "text": "Dear Sir, the fan in the Reading Room has not worked since Monday. Kindly have it repaired.",
+    "file": "eleven/mp3/bittu_763100829b90db49.mp3"
+   },
+   {
+    "id": "eng18/fan2",
+    "text": "[excited] It works! My hair is flying!",
+    "file": "eleven/mp3/bittu_1e9ae2110440bcea.mp3"
+   },
+   {
+    "id": "eng18/quiz2",
+    "text": "Yours faithfully. But I do love her a little.",
+    "file": "eleven/mp3/bittu_25edf61bd7bdb779.mp3"
+   },
+   {
+    "id": "eng19/cold2",
+    "text": "Cats and dogs? Oh no! I will catch them!",
+    "file": "eleven/mp3/bittu_335a25bf6940c912.mp3"
+   },
+   {
+    "id": "eng19/idiom3",
+    "text": "So... no puppies?",
+    "file": "eleven/mp3/bittu_118ac72df2bd0b4c.mp3"
+   },
+   {
+    "id": "eng19/cake2",
+    "text": "[excited] There is cake?",
+    "file": "eleven/mp3/bittu_744ec9a4a3e69c5d.mp3"
+   },
+   {
+    "id": "eng19/cake4",
+    "text": "No puppies. No cake. I do not like idioms.",
+    "file": "eleven/mp3/bittu_1023a7cd7ff551b2.mp3"
+   },
+   {
+    "id": "eng19/bag2",
+    "text": "There is no cat. There is no bag. So... he told a secret?",
+    "file": "eleven/mp3/bittu_70bec46fad7001d1.mp3"
+   },
+   {
+    "id": "eng19/kitten2",
+    "text": "[excited] I told you! I told you it was raining cats!",
+    "file": "eleven/mp3/bittu_0a90db352aaf5724.mp3"
+   },
+   {
+    "id": "eng20/one2",
+    "text": "Carried by nobody. So nobody carried him!",
+    "file": "eleven/mp3/bittu_2d199f84de0e7f3b.mp3"
+   },
+   {
+    "id": "eng20/two3",
+    "text": "The telephone is beside your handbag, Aunty. In your hand.",
+    "file": "eleven/mp3/bittu_f3112eb393a119ce.mp3"
+   },
+   {
+    "id": "eng20/three1",
+    "text": "Clue three! Quickly. That is an adverb.",
+    "file": "eleven/mp3/bittu_2ac4c4a2e1945cdf.mp3"
+   },
+   {
+    "id": "eng20/bell2",
+    "text": "[whispers] Quietly, Aunty. Also an adverb.",
+    "file": "eleven/mp3/bittu_7e5288a27aeafe64.mp3"
+   }
+  ],
+  "prompt": "[whispers] Who is there?\n\nSo the K just sits there? Like me in class?\n\nLamb-b-b! He tickles my lips!\n\nSo the quiet one was doing a job, all along.\n\nIn class, I never put my hand up. Nobody even knows that I am there.\n\n[excited] The T! Shh, do not wake him!\n\nAunty, he is big! Very, very, very big!\n\nIs he large?\n\nHuge?\n\n[shouting] Gigantic! Enormous! He is a mountain with a handle!\n\n[gasps] Sorry, your majesty.\n\nBut yesterday, you said it was volcanic!\n\nThe goat walked. The goat ate. The end.\n\nLook at him! He is doing it!\n\nNot so quickly! That was my homework!\n\nThen... politely, the goat gave it back.\n\n[whispers] Yesterday, the goat crept silently into the shop. Suddenly, he sneezed!\n\nThen everybody ran everywhere!\n\nLoudly! And beautifully. You forgot beautifully.\n\nMy cap! It went over there! Under that! Near the thing!\n\nAnd through the tunnel!\n\nAre we at the station, or in the station?\n\nThen where is it now?\n\n[laughs] It is on चोम्पू, between his ears!\n\n[excited] Under the hut! I win! Can I have it back, please?\n\nI was hungry. I ate nothing. The लड्डू was gone.\n\nI was hungry, but I ate nothing, because the लड्डू was gone!\n\n[gasps] You ate my लड्डू!\n\nI am cross with you, because I was saving it for रूमी.\n\nSo is my new favourite word!\n\nThe ticket... was eaten.\n\nThe bell was rung by नानू! The songs were sung by birds!\n\n[quietly] नानू, the ticket was fed to चोम्पू. By me.\n\nI fed it to him. He looked so hungry. I am sorry.\n\n[shouting] Aunty! Flippy says, I am late!\n\nThe train said that it was late!\n\nनानू, Aunty said that she wanted her tea there, that day.\n\nनानू said that we must not add spice to the tea.\n\n[sheepishly] It was me. I was hot, and I was cross.\n\nDear Sir, the fan in the Reading Room has not worked since Monday. Kindly have it repaired.\n\n[excited] It works! My hair is flying!\n\nYours faithfully. But I do love her a little.\n\nCats and dogs? Oh no! I will catch them!\n\nSo... no puppies?\n\n[excited] There is cake?\n\nNo puppies. No cake. I do not like idioms.\n\nThere is no cat. There is no bag. So... he told a secret?\n\n[excited] I told you! I told you it was raining cats!\n\nCarried by nobody. So nobody carried him!\n\nThe telephone is beside your handbag, Aunty. In your hand.\n\nClue three! Quickly. That is an adverb.\n\n[whispers] Quietly, Aunty. Also an adverb."
+ },
+ {
+  "take": "rumi",
+  "role": "rumi",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "lines": [
+   {
+    "id": "eng11/cold3",
+    "text": "Nobody! Just a note. I live in your knee, but you never hear me.",
+    "file": "eleven/mp3/rumi_937e29358ed6cc48.mp3"
+   },
+   {
+    "id": "eng11/knee1",
+    "text": "Look! Knee starts with a K. But we only say nee.",
+    "file": "eleven/mp3/rumi_7dd8f1829e48dcd1.mp3"
+   },
+   {
+    "id": "eng11/more3",
+    "text": "But how do I spell a letter I cannot hear?",
+    "file": "eleven/mp3/rumi_5e72dfe025a9b6dc.mp3"
+   },
+   {
+    "id": "eng11/bite1",
+    "text": "चोम्पू! He has eaten the K! Now our knight is only a night!",
+    "file": "eleven/mp3/rumi_d02d13d233885e1a.mp3"
+   },
+   {
+    "id": "eng11/seat2",
+    "text": "I know. You are the one who always saves me a seat.",
+    "file": "eleven/mp3/rumi_56e296c3c31cc16f.mp3"
+   },
+   {
+    "id": "eng12/syn1",
+    "text": "We need a synonym! A word with nearly the same meaning.",
+    "file": "eleven/mp3/rumi_17e866c26c61dd69.mp3"
+   },
+   {
+    "id": "eng12/raja1",
+    "text": "Aunty, why do you call him Raja?",
+    "file": "eleven/mp3/rumi_3e2b2986debe55a4.mp3"
+   },
+   {
+    "id": "eng12/quiz1",
+    "text": "Your turn! Tired, sleepy, exhausted. Which one is the top step?",
+    "file": "eleven/mp3/rumi_4764d991389057c3.mp3"
+   },
+   {
+    "id": "eng13/cold3",
+    "text": "That's not a story. That's a yawn!",
+    "file": "eleven/mp3/rumi_29b9eb2db69f7a59.mp3"
+   },
+   {
+    "id": "eng13/ly2",
+    "text": "So, slowly, the goat walked.",
+    "file": "eleven/mp3/rumi_c0ee826fe8e091b5.mp3"
+   },
+   {
+    "id": "eng13/ly4",
+    "text": "Now quickly!",
+    "file": "eleven/mp3/rumi_b5e4e634fa07a527.mp3"
+   },
+   {
+    "id": "eng13/back1",
+    "text": "You did say quickly. Words are like reins, बिट्टू. Hold them carefully.",
+    "file": "eleven/mp3/rumi_8369eac4b8d1ea95.mp3"
+   },
+   {
+    "id": "eng13/back3",
+    "text": "[laughs] Partly. He gave it back partly.",
+    "file": "eleven/mp3/rumi_a272f31715929aaa.mp3"
+   },
+   {
+    "id": "eng13/three2",
+    "text": "And does fast become fastly?",
+    "file": "eleven/mp3/rumi_dd247e1a0218cbe0.mp3"
+   },
+   {
+    "id": "eng13/again2",
+    "text": "[laughs] Loudly! And then?",
+    "file": "eleven/mp3/rumi_d7e6cc1c1d26a32b.mp3"
+   },
+   {
+    "id": "eng14/place1",
+    "text": "You need prepositions, बिट्टू! Little words that tell us where.",
+    "file": "eleven/mp3/rumi_12ca8f686a052798.mp3"
+   },
+   {
+    "id": "eng14/fly1",
+    "text": "I saw it! It flew over the bridge!",
+    "file": "eleven/mp3/rumi_811ded429097a1a1.mp3"
+   },
+   {
+    "id": "eng14/fly3",
+    "text": "And stopped between two coaches!",
+    "file": "eleven/mp3/rumi_c9f3f74a3ccb2b5d.mp3"
+   },
+   {
+    "id": "eng14/found2",
+    "text": "Look behind you. Beside the bench. Above the beard.",
+    "file": "eleven/mp3/rumi_de4f74b0b4912d14.mp3"
+   },
+   {
+    "id": "eng14/quiz1",
+    "text": "Your turn! Where is the cap this time?",
+    "file": "eleven/mp3/rumi_009c0b5ce8f93a97.mp3"
+   },
+   {
+    "id": "eng15/cold3",
+    "text": "[laughs] You sound like hiccups!",
+    "file": "eleven/mp3/rumi_1fa3d02614bc7981.mp3"
+   },
+   {
+    "id": "eng15/hooks4",
+    "text": "It runs!",
+    "file": "eleven/mp3/rumi_e9af1c2b21513b5f.mp3"
+   },
+   {
+    "id": "eng15/although1",
+    "text": "Now one with although.",
+    "file": "eleven/mp3/rumi_2fee976fbef328a6.mp3"
+   },
+   {
+    "id": "eng15/why2",
+    "text": "For me? Oh, बिट्टू!",
+    "file": "eleven/mp3/rumi_c9ed1a59d7fada88.mp3"
+   },
+   {
+    "id": "eng15/share2",
+    "text": "बिट्टू, I have one लड्डू left, so we will break it in two.",
+    "file": "eleven/mp3/rumi_21a2b69b0845a85a.mp3"
+   },
+   {
+    "id": "eng15/quiz2",
+    "text": "But! Unless you love rain. Then it is because!",
+    "file": "eleven/mp3/rumi_80b58728b526333e.mp3"
+   },
+   {
+    "id": "eng16/cold3",
+    "text": "Was eaten? Eaten by whom?",
+    "file": "eleven/mp3/rumi_2f69428e633c6581.mp3"
+   },
+   {
+    "id": "eng16/active2",
+    "text": "चोम्पू ate the ticket. That is active. The doer comes first!",
+    "file": "eleven/mp3/rumi_9dcf229cf76f2cfb.mp3"
+   },
+   {
+    "id": "eng16/try3",
+    "text": "So we use it when we do not know who did it.",
+    "file": "eleven/mp3/rumi_554518a61e18e273.mp3"
+   },
+   {
+    "id": "eng16/quiz1",
+    "text": "Your turn! Aunty lost the key. Now start with the key.",
+    "file": "eleven/mp3/rumi_48de32983c5b8218.mp3"
+   },
+   {
+    "id": "eng16/truth2",
+    "text": "Try it the active way.",
+    "file": "eleven/mp3/rumi_21165ba2c2fe4f0f.mp3"
+   },
+   {
+    "id": "eng17/direct1",
+    "text": "If you use the exact words, put them in quotation marks. That is direct speech.",
+    "file": "eleven/mp3/rumi_fca925d806e3ba67.mp3"
+   },
+   {
+    "id": "eng17/spice1",
+    "text": "Yesterday I said I was tired. By evening, the whole station thought I had fainted!",
+    "file": "eleven/mp3/rumi_b649bc8fc98427b2.mp3"
+   },
+   {
+    "id": "eng17/quiz2",
+    "text": "रूमी said that she was happy. And she still is!",
+    "file": "eleven/mp3/rumi_cd3a8a8e98c10436.mp3"
+   },
+   {
+    "id": "eng18/cold3",
+    "text": "And no date. Maybe it is a hundred years old.",
+    "file": "eleven/mp3/rumi_fff8edbd8da3bbd8.mp3"
+   },
+   {
+    "id": "eng18/top1",
+    "text": "At the top, where you are, and the date. Then who it is for.",
+    "file": "eleven/mp3/rumi_1cb3e54f25f4c141.mp3"
+   },
+   {
+    "id": "eng18/friend1",
+    "text": "And to my best friend? Must I be yours faithfully?",
+    "file": "eleven/mp3/rumi_67e07a3b23564a3e.mp3"
+   },
+   {
+    "id": "eng18/quiz1",
+    "text": "Your turn! You are writing to your headmistress. Is it lots of love, or yours faithfully?",
+    "file": "eleven/mp3/rumi_b869f27be838d8d3.mp3"
+   },
+   {
+    "id": "eng19/idiom1",
+    "text": "[laughs] बिट्टू, come in! It is an idiom. The words say one thing, and mean another.",
+    "file": "eleven/mp3/rumi_8d0bd081d49cb1b0.mp3"
+   },
+   {
+    "id": "eng19/bag1",
+    "text": "Try this one. नानू let the cat out of the bag.",
+    "file": "eleven/mp3/rumi_a5e8a834692dbeb1.mp3"
+   },
+   {
+    "id": "eng19/bag3",
+    "text": "You got it!",
+    "file": "eleven/mp3/rumi_31e633b31f4a1a34.mp3"
+   },
+   {
+    "id": "eng19/kitten1",
+    "text": "Wait. Who said meow?",
+    "file": "eleven/mp3/rumi_7dd833d50b3f8cbf.mp3"
+   },
+   {
+    "id": "eng20/cold3",
+    "text": "Look, a note! And it is signed... Raja.",
+    "file": "eleven/mp3/rumi_4f539de8c37d2871.mp3"
+   },
+   {
+    "id": "eng20/one1",
+    "text": "Clue one. I was carried by nobody. That is passive voice!",
+    "file": "eleven/mp3/rumi_9a227a72df0d391b.mp3"
+   },
+   {
+    "id": "eng20/one3",
+    "text": "Then he rolled! Raja has wheels!",
+    "file": "eleven/mp3/rumi_b34218996e1f9b7a.mp3"
+   },
+   {
+    "id": "eng20/two1",
+    "text": "Clue two. Beside. A preposition! Beside the thing that rings.",
+    "file": "eleven/mp3/rumi_f8eb2fca6182c0e1.mp3"
+   },
+   {
+    "id": "eng20/three2",
+    "text": "[shouting] So run!",
+    "file": "eleven/mp3/rumi_676ee910e2c3df49.mp3"
+   },
+   {
+    "id": "eng20/myna1",
+    "text": "But suitcases cannot write.",
+    "file": "eleven/mp3/rumi_6a46894606f26623.mp3"
+   }
+  ],
+  "prompt": "Nobody! Just a note. I live in your knee, but you never hear me.\n\nLook! Knee starts with a K. But we only say nee.\n\nBut how do I spell a letter I cannot hear?\n\nचोम्पू! He has eaten the K! Now our knight is only a night!\n\nI know. You are the one who always saves me a seat.\n\nWe need a synonym! A word with nearly the same meaning.\n\nAunty, why do you call him Raja?\n\nYour turn! Tired, sleepy, exhausted. Which one is the top step?\n\nThat's not a story. That's a yawn!\n\nSo, slowly, the goat walked.\n\nNow quickly!\n\nYou did say quickly. Words are like reins, बिट्टू. Hold them carefully.\n\n[laughs] Partly. He gave it back partly.\n\nAnd does fast become fastly?\n\n[laughs] Loudly! And then?\n\nYou need prepositions, बिट्टू! Little words that tell us where.\n\nI saw it! It flew over the bridge!\n\nAnd stopped between two coaches!\n\nLook behind you. Beside the bench. Above the beard.\n\nYour turn! Where is the cap this time?\n\n[laughs] You sound like hiccups!\n\nIt runs!\n\nNow one with although.\n\nFor me? Oh, बिट्टू!\n\nबिट्टू, I have one लड्डू left, so we will break it in two.\n\nBut! Unless you love rain. Then it is because!\n\nWas eaten? Eaten by whom?\n\nचोम्पू ate the ticket. That is active. The doer comes first!\n\nSo we use it when we do not know who did it.\n\nYour turn! Aunty lost the key. Now start with the key.\n\nTry it the active way.\n\nIf you use the exact words, put them in quotation marks. That is direct speech.\n\nYesterday I said I was tired. By evening, the whole station thought I had fainted!\n\nरूमी said that she was happy. And she still is!\n\nAnd no date. Maybe it is a hundred years old.\n\nAt the top, where you are, and the date. Then who it is for.\n\nAnd to my best friend? Must I be yours faithfully?\n\nYour turn! You are writing to your headmistress. Is it lots of love, or yours faithfully?\n\n[laughs] बिट्टू, come in! It is an idiom. The words say one thing, and mean another.\n\nTry this one. नानू let the cat out of the bag.\n\nYou got it!\n\nWait. Who said meow?\n\nLook, a note! And it is signed... Raja.\n\nClue one. I was carried by nobody. That is passive voice!\n\nThen he rolled! Raja has wheels!\n\nClue two. Beside. A preposition! Beside the thing that rings.\n\n[shouting] So run!\n\nBut suitcases cannot write."
+ },
+ {
+  "take": "myna",
+  "role": "myna",
+  "voice_id": "3bMMFnv44fDwVPsFtKwZ",
+  "lines": [
+   {
+    "id": "eng11/knee3",
+    "text": "He is a silent letter, dear. Long ago, people really did say k-nee.",
+    "file": "eleven/mp3/myna_6b0b56c4ee83d230.mp3"
+   },
+   {
+    "id": "eng11/more1",
+    "text": "W hides in write. G hides in gnat. And B hides in lamb.",
+    "file": "eleven/mp3/myna_1c654cd7a114d40b.mp3"
+   },
+   {
+    "id": "eng11/more4",
+    "text": "Say it the silly way, once, inside your head. K-nife. Com-b. Lis-ten.",
+    "file": "eleven/mp3/myna_6be5b351622a7b0c.mp3"
+   },
+   {
+    "id": "eng11/quiz1",
+    "text": "Now you, my dear, at home. Who is asleep inside the word castle?",
+    "file": "eleven/mp3/myna_d60c507f912953ad.mp3"
+   },
+   {
+    "id": "eng12/syn2",
+    "text": "Nearly, dear. Not exactly. Words are a staircase. Climb gently.",
+    "file": "eleven/mp3/myna_4ee9ca94211d8582.mp3"
+   },
+   {
+    "id": "eng12/fit1",
+    "text": "Cool, cold, freezing. Glad, happy, overjoyed. Choose the step that fits.",
+    "file": "eleven/mp3/myna_3ada3d656c59b9a3.mp3"
+   },
+   {
+    "id": "eng13/ly1",
+    "text": "L and Y, dears! They turn slow into slowly. They make adverbs.",
+    "file": "eleven/mp3/myna_6108534009cbe189.mp3"
+   },
+   {
+    "id": "eng13/three1",
+    "text": "Adverbs answer three questions. How? Slowly. When? Yesterday. Where? Somewhere.",
+    "file": "eleven/mp3/myna_42fdb5f99ec4d058.mp3"
+   },
+   {
+    "id": "eng13/three3",
+    "text": "Never! Run fast. Work hard. Those two travel without a tail.",
+    "file": "eleven/mp3/myna_ae5fa5d7a58bb2c8.mp3"
+   },
+   {
+    "id": "eng13/quiz1",
+    "text": "Your turn, dears. बिट्टू sang loudly in the bath. Which word tells us how?",
+    "file": "eleven/mp3/myna_d5199f8d13630b5b.mp3"
+   },
+   {
+    "id": "eng14/place2",
+    "text": "On the hut. Under the hut. Beside the hut. Change one word, and the cap jumps!",
+    "file": "eleven/mp3/myna_0f2c81586671d073.mp3"
+   },
+   {
+    "id": "eng14/at2",
+    "text": "Meet me at the station: that is a point on the map. Sit in the waiting room: now you are inside.",
+    "file": "eleven/mp3/myna_e5179b9ce7db6d1f.mp3"
+   },
+   {
+    "id": "eng15/hooks2",
+    "text": "And adds one more. But turns the story round. Because tells us why.",
+    "file": "eleven/mp3/myna_de1310e7cf0addf0.mp3"
+   },
+   {
+    "id": "eng15/although2",
+    "text": "Although चोम्पू looks innocent, there is sugar on his beard.",
+    "file": "eleven/mp3/myna_cf71a68a92de5128.mp3"
+   },
+   {
+    "id": "eng15/quiz1",
+    "text": "Your turn. It was raining, dot dot dot, we danced. And, but, or because?",
+    "file": "eleven/mp3/myna_77e55d76fa2c799e.mp3"
+   },
+   {
+    "id": "eng16/active1",
+    "text": "Aha! The passive voice. The ticket sits in front, and the doer hides at the back.",
+    "file": "eleven/mp3/myna_bae1ec81e736bcfb.mp3"
+   },
+   {
+    "id": "eng16/active3",
+    "text": "Now turn it round. Bring the ticket forward. Add was. Then use eaten, the third form.",
+    "file": "eleven/mp3/myna_c6efea715aafd10e.mp3"
+   },
+   {
+    "id": "eng16/try4",
+    "text": "Or when somebody does not want us to know. Hmm, बिट्टू?",
+    "file": "eleven/mp3/myna_26245d7847a3a28d.mp3"
+   },
+   {
+    "id": "eng16/quiz2",
+    "text": "The key was lost by Aunty. Well done, you!",
+    "file": "eleven/mp3/myna_14f838d4af064861.mp3"
+   },
+   {
+    "id": "eng17/direct2",
+    "text": "If you only carry the news, that is reported speech. I becomes it. Am becomes was.",
+    "file": "eleven/mp3/myna_7673e0d46964623e.mp3"
+   },
+   {
+    "id": "eng17/quiz1",
+    "text": "Your turn. रूमी said, I am happy. How will you report it?",
+    "file": "eleven/mp3/myna_2f79579048e83723.mp3"
+   },
+   {
+    "id": "eng18/top2",
+    "text": "Next, the subject. One line that says what it is all about.",
+    "file": "eleven/mp3/myna_9202374910c7818e.mp3"
+   },
+   {
+    "id": "eng18/body3",
+    "text": "Yours faithfully. And your name, dear! This time, your name.",
+    "file": "eleven/mp3/myna_8362c06a76f1b5d0.mp3"
+   },
+   {
+    "id": "eng18/friend2",
+    "text": "Goodness, no! To a friend, write the way you talk. Dear बिट्टू. Lots of love.",
+    "file": "eleven/mp3/myna_d3de9e4aa6109dcd.mp3"
+   },
+   {
+    "id": "eng19/cake3",
+    "text": "It means it is easy, dear.",
+    "file": "eleven/mp3/myna_930f231a65ee21f8.mp3"
+   },
+   {
+    "id": "eng19/bag4",
+    "text": "You cannot open an idiom word by word. Look at the story around it.",
+    "file": "eleven/mp3/myna_dc7fed8ac113991d.mp3"
+   },
+   {
+    "id": "eng19/quiz1",
+    "text": "Your turn. Aunty says, I am all ears. What is she doing?",
+    "file": "eleven/mp3/myna_359fb166877dbe26.mp3"
+   },
+   {
+    "id": "eng20/myna2",
+    "text": "No. But a proud old teacher can. I wanted to see how far my little class had come.",
+    "file": "eleven/mp3/myna_fa6de8f34f028ed8.mp3"
+   }
+  ],
+  "prompt": "He is a silent letter, dear. Long ago, people really did say k-nee.\n\nW hides in write. G hides in gnat. And B hides in lamb.\n\nSay it the silly way, once, inside your head. K-nife. Com-b. Lis-ten.\n\nNow you, my dear, at home. Who is asleep inside the word castle?\n\nNearly, dear. Not exactly. Words are a staircase. Climb gently.\n\nCool, cold, freezing. Glad, happy, overjoyed. Choose the step that fits.\n\nL and Y, dears! They turn slow into slowly. They make adverbs.\n\nAdverbs answer three questions. How? Slowly. When? Yesterday. Where? Somewhere.\n\nNever! Run fast. Work hard. Those two travel without a tail.\n\nYour turn, dears. बिट्टू sang loudly in the bath. Which word tells us how?\n\nOn the hut. Under the hut. Beside the hut. Change one word, and the cap jumps!\n\nMeet me at the station: that is a point on the map. Sit in the waiting room: now you are inside.\n\nAnd adds one more. But turns the story round. Because tells us why.\n\nAlthough चोम्पू looks innocent, there is sugar on his beard.\n\nYour turn. It was raining, dot dot dot, we danced. And, but, or because?\n\nAha! The passive voice. The ticket sits in front, and the doer hides at the back.\n\nNow turn it round. Bring the ticket forward. Add was. Then use eaten, the third form.\n\nOr when somebody does not want us to know. Hmm, बिट्टू?\n\nThe key was lost by Aunty. Well done, you!\n\nIf you only carry the news, that is reported speech. I becomes it. Am becomes was.\n\nYour turn. रूमी said, I am happy. How will you report it?\n\nNext, the subject. One line that says what it is all about.\n\nYours faithfully. And your name, dear! This time, your name.\n\nGoodness, no! To a friend, write the way you talk. Dear बिट्टू. Lots of love.\n\nIt means it is easy, dear.\n\nYou cannot open an idiom word by word. Look at the story around it.\n\nYour turn. Aunty says, I am all ears. What is she doing?\n\nNo. But a proud old teacher can. I wanted to see how far my little class had come."
+ },
+ {
+  "take": "nanu",
+  "role": "nanu",
+  "voice_id": "LuN0fbpldemhhWn9yLaT",
+  "lines": [
+   {
+    "id": "eng11/knee4",
+    "text": "Then tongues grew lazy, and the spelling was left behind, like a bag on the platform.",
+    "file": "eleven/mp3/nanu_d98c4f9e8bb3642e.mp3"
+   },
+   {
+    "id": "eng11/seat3",
+    "text": "You see? Take away the quiet one, and the whole word goes wrong.",
+    "file": "eleven/mp3/nanu_dfa4819c05d4d48c.mp3"
+   },
+   {
+    "id": "eng12/fit2",
+    "text": "And do not climb too high for small things. My tea is hot. It is not volcanic.",
+    "file": "eleven/mp3/nanu_ff8b882c8ed335cf.mp3"
+   },
+   {
+    "id": "eng14/cold3",
+    "text": "Under what, child? Near which thing?",
+    "file": "eleven/mp3/nanu_c10db0c038d2a714.mp3"
+   },
+   {
+    "id": "eng14/fly4",
+    "text": "Good. Into the tunnel means it went in. In the tunnel means it is still there.",
+    "file": "eleven/mp3/nanu_f3cfe1668a4fcf6b.mp3"
+   },
+   {
+    "id": "eng14/at3",
+    "text": "And I have been on this platform for forty years.",
+    "file": "eleven/mp3/nanu_22cea9e0ef112620.mp3"
+   },
+   {
+    "id": "eng15/hooks1",
+    "text": "Coaches need hooks, child. So do ideas. We call those hooks conjunctions.",
+    "file": "eleven/mp3/nanu_81c4d62aa842ada9.mp3"
+   },
+   {
+    "id": "eng15/why3",
+    "text": "There. We did not know why he was sad, until he said because.",
+    "file": "eleven/mp3/nanu_2ac3674f621d7b45.mp3"
+   },
+   {
+    "id": "eng15/share1",
+    "text": "And do not hook twenty coaches together. A sentence must stop, and breathe.",
+    "file": "eleven/mp3/nanu_872f0a322c79be4e.mp3"
+   },
+   {
+    "id": "eng16/cold1",
+    "text": "My last ticket! Who ate it?",
+    "file": "eleven/mp3/nanu_00b5806eb48e1d22.mp3"
+   },
+   {
+    "id": "eng16/try2",
+    "text": "Sometimes it is useful. This station was built long ago. Nobody knows by whom.",
+    "file": "eleven/mp3/nanu_2172a72fa6b8fa03.mp3"
+   },
+   {
+    "id": "eng16/truth4",
+    "text": "[warmly] Thank you, child. That was the shortest sentence today, and the bravest.",
+    "file": "eleven/mp3/nanu_8faf3277968872f7.mp3"
+   },
+   {
+    "id": "eng17/tea3",
+    "text": "[laughs] Perfect! Here became there, and today became that day.",
+    "file": "eleven/mp3/nanu_9fd79e3ebf70822d.mp3"
+   },
+   {
+    "id": "eng17/spice2",
+    "text": "Everybody adds a little spice when they carry words. Please, do not.",
+    "file": "eleven/mp3/nanu_7835472665f386de.mp3"
+   },
+   {
+    "id": "eng18/cold2",
+    "text": "Hey! Fix the fan! It is too hot! Bye! ...No name. Which fan? Which room?",
+    "file": "eleven/mp3/nanu_29991353d3d14d19.mp3"
+   },
+   {
+    "id": "eng18/me2",
+    "text": "Then let us write it again, so that it can find its way.",
+    "file": "eleven/mp3/nanu_c60f83ef2a6dba8a.mp3"
+   },
+   {
+    "id": "eng18/body1",
+    "text": "Then tell me three things. What is wrong, since when, and what you would like me to do.",
+    "file": "eleven/mp3/nanu_ee0496763194b2b6.mp3"
+   },
+   {
+    "id": "eng18/fan1",
+    "text": "A clear letter, and a cool breeze!",
+    "file": "eleven/mp3/nanu_e9fc9983a68a80af.mp3"
+   },
+   {
+    "id": "eng19/cake1",
+    "text": "Do not worry. Learning idioms is a piece of cake.",
+    "file": "eleven/mp3/nanu_a9374fdcd67eb381.mp3"
+   },
+   {
+    "id": "eng20/two4",
+    "text": "The station bell!",
+    "file": "eleven/mp3/nanu_d10f492486c1b40c.mp3"
+   },
+   {
+    "id": "eng20/myna3",
+    "text": "Ten lessons ago, that note was only ink. Tonight, it was a map.",
+    "file": "eleven/mp3/nanu_5df6a9afdf428401.mp3"
+   }
+  ],
+  "prompt": "Then tongues grew lazy, and the spelling was left behind, like a bag on the platform.\n\nYou see? Take away the quiet one, and the whole word goes wrong.\n\nAnd do not climb too high for small things. My tea is hot. It is not volcanic.\n\nUnder what, child? Near which thing?\n\nGood. Into the tunnel means it went in. In the tunnel means it is still there.\n\nAnd I have been on this platform for forty years.\n\nCoaches need hooks, child. So do ideas. We call those hooks conjunctions.\n\nThere. We did not know why he was sad, until he said because.\n\nAnd do not hook twenty coaches together. A sentence must stop, and breathe.\n\nMy last ticket! Who ate it?\n\nSometimes it is useful. This station was built long ago. Nobody knows by whom.\n\n[warmly] Thank you, child. That was the shortest sentence today, and the bravest.\n\n[laughs] Perfect! Here became there, and today became that day.\n\nEverybody adds a little spice when they carry words. Please, do not.\n\nHey! Fix the fan! It is too hot! Bye! ...No name. Which fan? Which room?\n\nThen let us write it again, so that it can find its way.\n\nThen tell me three things. What is wrong, since when, and what you would like me to do.\n\nA clear letter, and a cool breeze!\n\nDo not worry. Learning idioms is a piece of cake.\n\nThe station bell!\n\nTen lessons ago, that note was only ink. Tonight, it was a map."
+ },
+ {
+  "take": "aunty",
+  "role": "aunty",
+  "voice_id": "txr788pXFXPLmGDWSPwy",
+  "lines": [
+   {
+    "id": "eng12/cold3",
+    "text": "[gasps] Big? Only big? My Raja is insulted. Now he will not move!",
+    "file": "eleven/mp3/aunty_96aa04c40e14c2f9.mp3"
+   },
+   {
+    "id": "eng12/syn4",
+    "text": "Warmer.",
+    "file": "eleven/mp3/aunty_f795864d752d0b90.mp3"
+   },
+   {
+    "id": "eng12/syn6",
+    "text": "Go on, go on!",
+    "file": "eleven/mp3/aunty_dd10cdeff657fb8f.mp3"
+   },
+   {
+    "id": "eng12/push2",
+    "text": "[laughs] Now that is my Raja! Push!",
+    "file": "eleven/mp3/aunty_635b1eaf3df29b9b.mp3"
+   },
+   {
+    "id": "eng12/raja2",
+    "text": "He carried my books to college, and my साड़ी to my wedding. To call him just a bag? Never!",
+    "file": "eleven/mp3/aunty_a3b4e42f8cb1246f.mp3"
+   },
+   {
+    "id": "eng12/quiz2",
+    "text": "Exhausted! That is me, after all this pushing.",
+    "file": "eleven/mp3/aunty_987b9280706495f9.mp3"
+   },
+   {
+    "id": "eng17/cold3",
+    "text": "You are late? Late for what, child?",
+    "file": "eleven/mp3/aunty_e635b3f0f05aff6b.mp3"
+   },
+   {
+    "id": "eng17/direct4",
+    "text": "Ah! Now I understand.",
+    "file": "eleven/mp3/aunty_03373c36511b622e.mp3"
+   },
+   {
+    "id": "eng17/tea1",
+    "text": "Now tell नानू this. I want my tea here, today!",
+    "file": "eleven/mp3/aunty_ddd8df7abda71745.mp3"
+   },
+   {
+    "id": "eng17/tea4",
+    "text": "Lovely grammar. But where is my tea?",
+    "file": "eleven/mp3/aunty_aa91f1976fc50ce1.mp3"
+   },
+   {
+    "id": "eng19/cold1",
+    "text": "[shouting] Quick, open the umbrella! It is raining cats and dogs!",
+    "file": "eleven/mp3/aunty_de0e105223fa03b1.mp3"
+   },
+   {
+    "id": "eng19/idiom2",
+    "text": "I only meant that it is raining very hard, my dear.",
+    "file": "eleven/mp3/aunty_febbfb9242ae51be.mp3"
+   },
+   {
+    "id": "eng19/quiz2",
+    "text": "Listening, of course! I have only two, and lovely earrings on both.",
+    "file": "eleven/mp3/aunty_b42d37529e49100e.mp3"
+   },
+   {
+    "id": "eng20/cold2",
+    "text": "[crying] My Raja! Stolen! Kidnapped!",
+    "file": "eleven/mp3/aunty_ac433477eeb99b09.mp3"
+   },
+   {
+    "id": "eng20/two2",
+    "text": "The telephone?",
+    "file": "eleven/mp3/aunty_eb2b36c4a312784a.mp3"
+   },
+   {
+    "id": "eng20/bell1",
+    "text": "[gasps] Raja! And... is that a goat, asleep on his head?",
+    "file": "eleven/mp3/aunty_3b2e82e406af3932.mp3"
+   }
+  ],
+  "prompt": "[gasps] Big? Only big? My Raja is insulted. Now he will not move!\n\nWarmer.\n\nGo on, go on!\n\n[laughs] Now that is my Raja! Push!\n\nHe carried my books to college, and my साड़ी to my wedding. To call him just a bag? Never!\n\nExhausted! That is me, after all this pushing.\n\nYou are late? Late for what, child?\n\nAh! Now I understand.\n\nNow tell नानू this. I want my tea here, today!\n\nLovely grammar. But where is my tea?\n\n[shouting] Quick, open the umbrella! It is raining cats and dogs!\n\nI only meant that it is raining very hard, my dear.\n\nListening, of course! I have only two, and lovely earrings on both.\n\n[crying] My Raja! Stolen! Kidnapped!\n\nThe telephone?\n\n[gasps] Raja! And... is that a goat, asleep on his head?"
+ }
+]

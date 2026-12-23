@@ -1,7 +1,7 @@
 """Voice casting + TTS with caching. Kokoro-onnx, post-processed with ffmpeg rubberband."""
 import os, re, hashlib, json, subprocess, tempfile
 import numpy as np, soundfile as sf
-from . import hindi
+from . import hindi, eleven
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODELS = os.path.join(ROOT, 'models')
@@ -201,10 +201,11 @@ def _intonate(b, sr, mood, text):
         print('intonation skipped:', e)
         return b
 _TAG = re.compile(r'\[(\w+)\]')
+_ANY = re.compile(r'\[[a-z][a-z ]*\]|\{\w+\}')   # [voice tag] and {acting mood, never sent to the voice} (eng/kit.py)
 
 
 def strip_moods(text):
-    return ' '.join(_TAG.sub(' ', text).split())
+    return ' '.join(_ANY.sub(' ', text).split())
 
 
 def _style(k, voice):
@@ -372,8 +373,33 @@ def auto_moods(text):
     return ' '.join(out) if out else text
 
 
+def _synth_eleven(text, vkey):
+    """An ElevenLabs line (eng/eleven.py), close and dry: a rumble filter and a gentle lowpass at 44.1 kHz, no
+    compressor, no EQ, no reverb. Then the shared audio check, so a whine or a shrill take stops the render."""
+    src = eleven.mp3(text, vkey)
+    os.makedirs(CACHE, exist_ok=True)
+    h = hashlib.sha1(open(src, 'rb').read()).hexdigest()[:12]
+    path = os.path.join(CACHE, f'{vkey}_eleven_{h}.wav')
+    if not os.path.exists(path):
+        with tempfile.NamedTemporaryFile(suffix='.wav', delete=False) as tf:
+            out = tf.name
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-af',
+                        'aresample=44100:resampler=soxr,highpass=f=70,lowpass=f=9500', '-ac', '1', out], check=True)
+        b, _ = sf.read(out)
+        os.remove(out)
+        b = _finish(b, 0)
+        b = b / (np.max(np.abs(b)) + 1e-9) * 0.9
+        from .audiocheck import check_voice
+        check_voice(b, 44100, f'{vkey}: {text[:50]}')
+        sf.write(path, b, 44100)
+    info = sf.info(path)
+    return path, info.frames / info.samplerate
+
+
 def synth(text, vkey, out_path=None):
-    """Returns (path, duration). Cached by text+voice settings. Text may carry [mood] tags."""
+    if eleven.handles(vkey):
+        return _synth_eleven(text, vkey)
+    # Returns (path, duration). Cached by text+voice settings. Text may carry [mood] tags.
     v = VOICES[vkey]
     if v.get('engine') == 'edge':
         text = auto_moods(text)

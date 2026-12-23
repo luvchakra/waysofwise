@@ -5,6 +5,7 @@ Moods (set per shot with music='...', lasting until the next change):
 SFX names (per shot sfx=[(t_local, name), ...]):
   splash, crow, footsteps, whoosh, tap, drips, meow, thud, bell
 """
+import os, subprocess, tempfile
 import numpy as np, soundfile as sf
 from scipy.signal import lfilter, fftconvolve, resample_poly
 
@@ -30,6 +31,29 @@ def adsr(n, a, d, s, r):
 
 VO_RMS = 0.2        # speech level of every line before the final normalise
 MUSIC_DUCK = 0.68   # music falls to 32% under speech
+# Recorded ElevenLabs music cues for episodes with tts='eleven' (Kunal, 2026-12-19: "for new episodes always use
+# eleven labs"). They are the shared children's-score cues already made for The Ways of Science
+# (production/sci/framework/eleven/music, prompts in CUES.md), so no new credits. A shot's music= starts its cue, which
+# plays ONCE and then leaves silence (episodes.md: cues once at a mood change); 'none' is silence.
+MUSIC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'sci', 'framework', 'eleven', 'music')
+CUE_ALIAS = {'sad': 'calm', 'finale': 'home', 'tension': 'twist'}
+CUE_RMS, CUE_DUCK = 0.055, 0.6
+
+
+def cue_file(name):
+    f = os.path.join(MUSIC_DIR, CUE_ALIAS.get(name, name) + '.mp3')
+    return f if os.path.exists(f) else None
+
+
+def load_cue(f):
+    with tempfile.NamedTemporaryFile(suffix='.wav', delete=False) as tf:
+        w = tf.name
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f, '-ac', '1', '-ar', str(SR), w], check=True)
+    a, _ = sf.read(w)
+    os.remove(w)
+    fr = a[:len(a) // 4096 * 4096].reshape(-1, 4096)
+    r = np.sqrt((fr ** 2).mean(1))
+    return a * CUE_RMS / (np.sqrt(np.mean(r[r > r.max() * 0.1] ** 2)) + 1e-9)
 SFX_DUCK = 0.5      # rain and effects fall to 50% under speech
 
 
@@ -312,6 +336,18 @@ class Mix:
             v = lp(r.standard_normal(m), 900) * env * adsr(m, 0.4, 1, 0.9, 0.8)
             v += lp(r.standard_normal(m), 300) * 0.4 * adsr(m, 0.4, 1, 0.9, 0.8)
             self.add(self.sfx, t, v, 0.12)
+        elif name == 'ding':      # two bright notes: got it!
+            for dt, f in ((0.0, 1046), (0.12, 1568)):
+                m = int(0.6 * SR); tm = np.arange(m) / SR
+                self.add(self.sfx, t + dt, np.sin(2 * np.pi * f * tm) * np.exp(-tm * 7), 0.10)
+        elif name == 'claps':     # a small crowd clapping, 1.6 s
+            for dt in r.uniform(0, 1.5, 60):
+                m = int(0.03 * SR); tm = np.arange(m) / SR
+                self.add(self.sfx, t + dt, lp(r.standard_normal(m), 4500) * np.exp(-tm * 160), 0.10 * (1 - dt / 2.2))
+        elif name == 'knock':     # three knuckles on a wooden door
+            for dt in (0.0, 0.32, 0.64):
+                m = int(0.16 * SR); tm = np.arange(m) / SR
+                self.add(self.sfx, t + dt, np.sin(2 * np.pi * (190 - 300 * tm) * tm) * np.exp(-tm * 38), 0.45)
         elif name == 'click':     # a word card clicking onto a coach
             m = int(0.08 * SR); tm = np.arange(m) / SR
             self.add(self.sfx, t, np.sin(2 * np.pi * 1400 * tm) * np.exp(-tm * 80) + lp(r.standard_normal(m), 3000) * np.exp(-tm * 120) * 0.5, 0.12)
@@ -351,11 +387,23 @@ class Mix:
         ir /= np.sqrt(np.sum(ir ** 2))
         return x * (1 - wet) + fftconvolve(x, ir)[:len(x)] * wet * 0.9
 
+    def cue(self, f, t0, t1):
+        """A recorded cue from t0, played once, cut with a fade if its scene ends first."""
+        a = load_cue(f)
+        n = min(int((t1 - t0 + 1.0) * SR), len(a))
+        out = a[:n].copy()
+        fi, fo = min(int(0.5 * SR), n // 3), min(int(1.2 * SR), n // 2)
+        out[:fi] *= np.linspace(0, 1, fi)
+        out[-fo:] *= np.linspace(1, 0, fo)
+        self.add(self.cues, max(0.0, t0 - 0.2), out)
+
     def master(self, path):
         # Voices are DRY: no reverb or room on speech (Kunal, 2026-12-11). Music and effects drop well
         # under speech, and the rain/ambience bed is ducked too so nothing hisses behind the words.
         act = lp(np.clip(self.act, 0, 1), 3.0)
         mus = self.reverb(self.mus, 3.0, 0.4) * (1 - MUSIC_DUCK * act)
+        if getattr(self, 'cues', None) is not None:
+            mus = mus + self.cues * (1 - CUE_DUCK * act)   # recorded cues are already mixed: no added reverb
         sfx = self.reverb(self.sfx, 1.4, 0.2) * (1 - SFX_DUCK * act)
         vo = np.tanh(self.vo / 0.95) * 0.95   # soft ceiling for the rare peak
         dl = int(0.012 * SR)
@@ -372,15 +420,24 @@ def build_audio(ep, path):
     from .engine import CAST
     from .voices import VOICES
     m = Mix(ep.total, ep.seed)
-    m.tanpura(0, ep.total - 1.0)
+    files = getattr(ep, 'tts', None) == 'eleven'
+    if files:
+        m.cues = np.zeros(m.N)
+    else:
+        m.tanpura(0, ep.total - 1.0)
     # mood segments
     segs, cur, t0 = [], 'intro', 0.0
     for s in ep.shots:
-        if s.music and s.music != cur:
+        if s.music and (s.music != cur or files):
             segs.append((cur, t0, s.start))
             cur, t0 = s.music, s.start
     segs.append((cur, t0, ep.total))
     for name, a, b in segs:
+        if files:
+            f = cue_file(name) if name != 'none' and b - a >= 0.3 else None
+            if f:
+                m.cue(f, a, b)
+            continue
         m.mood(name, a, b)
     # rain mask
     mask = np.zeros(m.N)
@@ -396,5 +453,7 @@ def build_audio(ep, path):
         if s.fade or s.name == 'end':
             m.sfx_at(s.start, 'whoosh')
     for i, l in ep.L.items():
+        if 'at' not in l:   # a line of a shot left out of this copy (the Reel)
+            continue
         m.voice(l['at'], l['path'], VOICES[CAST[l['spk']]['voice']].get('gain_db', 0))
     m.master(path)
