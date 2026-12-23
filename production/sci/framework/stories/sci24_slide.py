@@ -9,7 +9,7 @@ EP = Episode(
     source='', tod='morning', rain=False, seed=54, title_hold=2.4)
 bind(EP)
 school(EP, ('Class 8 Science · Curiosity', 'Chapter 5: Exploring Forces'))
-EP.poster_t = 3.0
+EP.poster_t = 8.6
 
 EP.lines([
     ('n1', 'narrator', "Aai had just mopped the floor. And Gappu had just put on his new socks."),
