@@ -13,11 +13,17 @@ def _glass(ctx, cx, y, w, h, col, s, level=0.82):
 
 
 def color_glasses(ctx, x, y, s=1.0, t=0.0, items=(), k=9.0):
-    """A row of glasses, (x, y) the middle of their feet. items: (label, colour before, colour after); k turns them one by one."""
+    """A row of glasses, (x, y) the middle of their feet. items: (label, colour before, colour after); k turns them one by one.
+    A fourth word keeps the water clear and adds the second colour as a layer: 'sinks' lies at the bottom, 'floats' on top."""
     n = len(items); step = 250 * s
-    for i, (name, a, b) in enumerate(items):
-        cx = x + (i - (n - 1) / 2) * step
-        _glass(ctx, cx, y, 88 * s, 230 * s, mix(a, b, smooth(k - i)), s)
+    for i, (name, a, b, *layer) in enumerate(items):
+        cx = x + (i - (n - 1) / 2) * step; u = smooth(k - i)
+        w, h = 88 * s, 230 * s
+        _glass(ctx, cx, y, w, h, a if layer else mix(a, b, u), s)
+        if layer and u > 0.02:
+            at = lambda f: w * (0.8 + 0.16 * f / 0.82)   # half width of the water at height f of the glass
+            lo, hi = (0.03, 0.03 + 0.2 * u) if layer[0] == 'sinks' else (0.82 - 0.17 * u, 0.82)
+            poly(ctx, [(cx - at(hi), y - h * hi), (cx + at(hi), y - h * hi), (cx + at(lo), y - h * lo), (cx - at(lo), y - h * lo)]); setc(ctx, b); ctx.fill()
         _tag(ctx, name, cx, y - 285 * s, 38 * s)
 
 
