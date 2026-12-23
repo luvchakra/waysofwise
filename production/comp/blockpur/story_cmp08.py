@@ -13,7 +13,7 @@ In the Hole Field the friends watch from the front; Jeebo walks the squares behi
 """
 ID = 'cmp08'
 TITLE = 'Chutki Moves the Robot'
-SEASON_LINE = 'Season 1 \u00b7 Episode 8'
+SEASON_LINE = 'Basic \u00b7 Episode 8'
 SOURCE = ['From the textbook', 'Class 1 to 4 Computer books, Giving Instructions, Sequence and Loops',
           'Also: Maths, Left, Right and Maps (NCERT Class 2 to 5)']
 WORDS = [('Instruction', 'one exact step, like forward 2'), ('Sequence', 'steps in the right order'),

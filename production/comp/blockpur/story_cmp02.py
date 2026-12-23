@@ -7,7 +7,7 @@ step and the lemon tower topples onto everyone (cliffhanger) -> the Ways of Comp
 """
 ID = 'cmp02'
 TITLE = 'The Nimbu Pani Algorithm'
-SEASON_LINE = 'Season 1 \u00b7 Episode 2'
+SEASON_LINE = 'Basic \u00b7 Episode 2'
 SOURCE = ['From the textbook', 'Class 6 Computer Science, Algorithms and Flowcharts',
           'Also in most Class 3 to 5 computer books']
 WORDS = [('Algorithm', 'a list of steps to get a job done'), ('Sequence', 'the order of the steps'),

@@ -118,16 +118,24 @@ def words(ctx, tl, d, ep):
     # the episode: a ribbon low in the text area
     e = smooth((tl - T_EP) / 0.6) * out
     if e > 0.01:
-        n = ''.join(c for c in ep.id if c.isdigit()).lstrip('0') or '1'
+        from .engine import SEASON_LEN, LEVELS
+        n = int(''.join(c for c in ep.id if c.isdigit()) or 1) - 1
+        lv, n = n // SEASON_LEN, n % SEASON_LEN + 1   # num11 is Intermediate, Episode 1 (as on the website)
+        tag = f'Episode {n}' if lv == 0 else f'{LEVELS[lv]} · Episode {n}'
         y = 600 + (1 - e) * 40
         ctx.save()
         ctx.rectangle(110, y - 70, 860, 150)
         setc(ctx, (0.35, 0.10, 0.25, 0.55 * e))
         ctx.fill()
         ctx.restore()
-        _text(ctx, f'Episode {n}', 540, y - 30, 44, '#ffd9a0', e, font='Kalam', bold=True, outline='#3a0f22', ow=6)
-        _text(ctx, ep.title, 540, y + 30, 66 if len(ep.title) <= 22 else 54, '#ffffff', e, font='Yatra One',
-              outline='#3a0f22', ow=9)
+        _text(ctx, tag, 540, y - 30, 44, '#ffd9a0', e, font='Kalam', bold=True, outline='#3a0f22', ow=6)
+        size = 66 if len(ep.title) <= 22 else 54
+        ctx.select_font_face('Yatra One', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL)
+        ctx.set_font_size(size)
+        while ctx.text_extents(ep.title).x_advance > 740 and size > 38:   # a long title stays in the text area
+            size -= 2
+            ctx.set_font_size(size)
+        _text(ctx, ep.title, 540, y + 30, size, '#ffffff', e, font='Yatra One', outline='#3a0f22', ow=9)
 
 
 def cast():

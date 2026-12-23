@@ -1,7 +1,8 @@
 # Swaps fixed English episodes in for the live ones (same steps as "Superstitions publish").
 # For each id in production/eng/framework/rerender/episodes.txt:
 #   1. keeps the current live files once, at orig/eng/<id>.mp4 and orig/clean/eng/<id>.mp4 (never overwritten),
-#   2. copies rerender/eng/<id>.mp4 -> eng/<id>.mp4 and rerender/clean/eng/<id>.mp4 -> clean/eng/<id>.mp4.
+#   2. copies rerender/eng/<id>.mp4 -> eng/<id>.mp4 and rerender/clean/eng/<id>.mp4 -> clean/eng/<id>.mp4,
+#   3. from episode 11 on, copies rerender/reel/eng/<id>.mp4 -> reel/eng/<id>.mp4 (admin download, at most 2:59).
 # Put the new files at rerender/... first with the upload-media workflow (a media/ branch). Then push a branch named
 # publish/eng-<anything>. The site plays the new files straight away; "Adaptive streaming" and "Full text videos"
 # re-make their copies on their next run because the mp4s are newer. To undo, copy orig/ back the same way.
@@ -47,4 +48,7 @@ jobs:
             [ "$(size "$live")" = "$(size "rerender/$live")" ] || { echo "::error::$live size mismatch after copy"; exit 1; }
             echo "Live $live replaced ($(size "$live") bytes)"; n=$((n+1))
           done; done
+          for id in $ids; do
+            if has "rerender/reel/eng/$id.mp4"; then cpy "rerender/reel/eng/$id.mp4" "reel/eng/$id.mp4"; echo "Reel copy reel/eng/$id.mp4 ($(size "reel/eng/$id.mp4") bytes)"; n=$((n+1)); fi
+          done
           echo "Replaced $n file(s)."

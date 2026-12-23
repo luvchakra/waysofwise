@@ -19,12 +19,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="site.css">
-<script src="config.js?v=20261219a"></script>
+<script src="config.js?v=20261223b"></script>
 <script src="gate.js?v=20261215a"></script>
 <script>if (!window.WOTW_GATE.in) document.documentElement.classList.add('out');</script>
 <script src="auth.js?v=20261215a"></script>
 <script src="progress.js?v=20261215a"></script>
-<script src="browse.js?v=20261222c"></script>
+<script src="browse.js?v=20261223a"></script>
 <script src="freenote.js?v=20261215b" defer></script>
 <style>
 /* Home, for children and families: a friendly hello, three big character tiles, a bright "keep watching" card,
@@ -38,9 +38,9 @@ body{background:radial-gradient(90% 50% at 0% 0%,rgba(255,159,67,.20),transparen
 /* character tiles */
 .pals{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 10px;padding:16px var(--pad) 4px}
 @media(min-width:600px){.pals{grid-template-columns:repeat(4,1fr)}}
-@media(min-width:900px){.pals{grid-template-columns:repeat(8,1fr)}}
+@media(min-width:1200px){.pals{grid-template-columns:repeat(8,1fr)}}
 .pals>.pal:last-child:nth-child(odd){grid-column:1/-1}@media(min-width:600px){.pals>.pal:last-child:nth-child(odd){grid-column:auto}}
-.pal{--c:#ff9f43;position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px 12px;border-radius:24px;text-decoration:none;color:#fff;text-align:center;
+.pal{--c:#ff9f43;position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:42px 6px 12px;border-radius:24px;text-decoration:none;color:#fff;text-align:center;
  background:linear-gradient(160deg,color-mix(in srgb,var(--c) 92%,#fff) 0%,var(--c) 45%,color-mix(in srgb,var(--c) 70%,#000) 100%);
  box-shadow:0 6px 0 color-mix(in srgb,var(--c) 55%,#000),0 14px 26px rgba(0,0,0,.35);transition:transform .15s,box-shadow .15s}
 .pal:active{transform:translateY(4px);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 55%,#000),0 8px 16px rgba(0,0,0,.3)}
@@ -48,10 +48,12 @@ body{background:radial-gradient(90% 50% at 0% 0%,rgba(255,159,67,.20),transparen
 .pal.w{--c:#f7882f}.pal.v{--c:#7b61ff}.pal.s{--c:#14a89a}.pal.e{--c:#e5533d}.pal.x{--c:#2ea043}.pal.k{--c:#e85d9a}.pal.n{--c:#3b82f6}.pal.m{--c:#c99a2e}
 .face{display:block;width:min(24vw,104px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:#000;border:4px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 .face img{width:100%;height:100%;object-fit:cover;object-position:var(--x) var(--y);transform:scale(var(--z));transform-origin:var(--x) var(--y)}
+/* the series name in a band across the top of each tile; the count badge sits just below it */
+.pal .ser{position:absolute;top:0;left:0;right:0;height:32px;display:flex;align-items:center;justify-content:center;border-radius:24px 24px 0 0;background:color-mix(in srgb,var(--c) 45%,#000);font:800 clamp(13px,3.9vw,16px)/1 'Baloo 2',sans-serif;letter-spacing:.2px;white-space:nowrap}
 .pal .t{display:flex;flex-direction:column;align-items:center;gap:3px}
 .pal b{font:800 clamp(16px,4.6vw,22px)/1.05 'Baloo 2',sans-serif;text-shadow:0 2px 0 rgba(0,0,0,.18)}
 .pal small{font:700 12px/1.2 Inter,sans-serif;opacity:.92}
-.pal i{position:absolute;top:-8px;right:-4px;font-style:normal;font:800 12px/1 Inter,sans-serif;background:#fff;color:#2b1a1e;padding:5px 8px;border-radius:99px;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.pal i{position:absolute;top:38px;right:6px;font-style:normal;font:800 12px/1 Inter,sans-serif;background:#fff;color:#2b1a1e;padding:5px 8px;border-radius:99px;box-shadow:0 3px 8px rgba(0,0,0,.25)}
 .pal i.hasnew{background:#e50914;color:#fff}
 /* keep watching / start here card */
 .feat{position:relative;display:flex;gap:14px;align-items:center;margin:20px var(--pad) 0;padding:12px;border-radius:26px;overflow:hidden;isolation:isolate;color:inherit;text-decoration:none;
@@ -65,7 +67,7 @@ body{background:radial-gradient(90% 50% at 0% 0%,rgba(255,159,67,.20),transparen
 .feat .go{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px 0 8px;border-radius:99px;background:#ffd166;color:#3a2400;font:800 17px/1 'Baloo 2',sans-serif;box-shadow:0 4px 0 #c99a2e}
 .feat .go b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#3a2400;color:#ffd166;font-size:14px}
 .feat .pb{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.3)}.feat .pb i{display:block;height:100%;background:var(--red)}
-@media(min-width:900px){.feat{padding:18px;gap:28px}.feat .th{width:170px}.pals{gap:18px}.pal{flex-direction:row;justify-content:center;gap:16px;padding:16px;text-align:left}.pal .t{align-items:flex-start}}
+@media(min-width:900px){.feat{padding:18px;gap:28px}.feat .th{width:170px}.pals{gap:18px}}@media(min-width:1200px){.pals{gap:14px}.pal .ser{font-size:13.5px;letter-spacing:0}.pal b{font-size:18px}}
 /* colourful shelves */
 .shelf{--c:#f7882f}.shelf.w{--c:#f7882f}.shelf.v{--c:#8e7dff}.shelf.s{--c:#22b8a9}.shelf.e{--c:#e5533d}.shelf.x{--c:#3fb950}.shelf.k{--c:#ff8fc0}.shelf.n{--c:#6fa8ff}.shelf.m{--c:#e8c25a}.shelf.c{--c:#ff6b8b}
 .shead h2{font:800 22px/1.1 'Baloo 2',sans-serif}
@@ -202,14 +204,14 @@ html.out body{padding-bottom:0}
 <main class="page app-only">
  <section class="hi"><h1 id="hello">Hello! <span>It&#39;s story time.</span></h1><p>Which friend's story shall we watch today?<span data-tier-chip hidden></span></p></section>
  <nav class="pals" aria-label="Series">
-  <a class="pal w" href="/whisker"><span class="face" style="--x:50%;--y:50%;--z:1"><img src="img/home/whisker.webp" alt=""></span><span class="t"><b>Whisker</b><small>the calm alley cat</small></span><i id="nw">48</i></a>
-  <a class="pal v" href="/vedas"><span class="face" style="--x:50%;--y:50%;--z:1"><img src="img/home/vedas.webp" alt=""></span><span class="t"><b>Baba &amp; Baby</b><small>stories from the Vedas</small></span><i id="nv">18</i></a>
-  <a class="pal s" href="/superstitions"><span class="face" style="--x:50%;--y:50%;--z:1"><img src="img/home/superstitions.webp" alt=""></span><span class="t"><b>Kaalu &amp; Tara</b><small>myth busters</small></span><i id="ns">28</i></a>
-  <a class="pal e" href="/english"><span class="face" style="--x:50%;--y:50%;--z:1"><img src="img/home/english.webp" alt=""></span><span class="t"><b>Rumi &amp; Bittu</b><small>school English stories</small></span><i id="ne">1</i></a>
-  <a class="pal x" href="/science"><span class="face" style="--x:50%;--y:50%;--z:1"><img src="img/home/science.webp" alt=""></span><span class="t"><b>Mili &amp; Gappu</b><small>school science stories</small></span><i id="nx">1</i></a>
-  <a class="pal k" href="/computers"><span class="face" style="--x:50%;--y:50%;--z:1"><img src="img/home/computers.webp" alt=""></span><span class="t"><b>Kabir &amp; Chutki</b><small>computer stories</small></span><i id="nk">1</i></a>
-  <a class="pal n" href="/numbers"><span class="face" style="--x:50%;--y:50%;--z:1"><img src="img/home/numbers.webp" alt=""></span><span class="t"><b>Noor &amp; Babloo</b><small>maths stories</small></span><i id="nn">1</i></a>
-  <a class="pal m" href="/money"><span class="face" style="--x:50%;--y:50%;--z:1"><img src="img/home/money.webp" alt=""></span><span class="t"><b>Ira &amp; Monty</b><small>money stories</small></span><i id="nm">1</i></a>
+  <a class="pal w" href="/whisker"><span class="ser">Whisker Series</span><span class="face" style="--x:50%;--y:50%;--z:1"><img src="img/home/whisker.webp" alt=""></span><span class="t"><b>Whisker</b><small>the calm alley cat</small></span><i id="nw">48</i></a>
+  <a class="pal v" href="/vedas"><span class="ser">Veda Series</span><span class="face" style="--x:50%;--y:50%;--z:1"><img src="img/home/vedas.webp" alt=""></span><span class="t"><b>Baba &amp; Baby</b><small>stories from the Vedas</small></span><i id="nv">18</i></a>
+  <a class="pal s" href="/superstitions"><span class="ser">Superstitions Series</span><span class="face" style="--x:50%;--y:50%;--z:1"><img src="img/home/superstitions.webp" alt=""></span><span class="t"><b>Kaalu &amp; Tara</b><small>myth busters</small></span><i id="ns">28</i></a>
+  <a class="pal e" href="/english"><span class="ser">English Series</span><span class="face" style="--x:50%;--y:50%;--z:1"><img src="img/home/english.webp" alt=""></span><span class="t"><b>Rumi &amp; Bittu</b><small>school English stories</small></span><i id="ne">1</i></a>
+  <a class="pal x" href="/science"><span class="ser">Science Series</span><span class="face" style="--x:50%;--y:50%;--z:1"><img src="img/home/science.webp" alt=""></span><span class="t"><b>Mili &amp; Gappu</b><small>school science stories</small></span><i id="nx">1</i></a>
+  <a class="pal k" href="/computers"><span class="ser">Computer Series</span><span class="face" style="--x:50%;--y:50%;--z:1"><img src="img/home/computers.webp" alt=""></span><span class="t"><b>Kabir &amp; Chutki</b><small>computer stories</small></span><i id="nk">1</i></a>
+  <a class="pal n" href="/numbers"><span class="ser">Maths Series</span><span class="face" style="--x:50%;--y:50%;--z:1"><img src="img/home/numbers.webp" alt=""></span><span class="t"><b>Noor &amp; Babloo</b><small>maths stories</small></span><i id="nn">1</i></a>
+  <a class="pal m" href="/money"><span class="ser">Money Series</span><span class="face" style="--x:50%;--y:50%;--z:1"><img src="img/home/money.webp" alt=""></span><span class="t"><b>Ira &amp; Monty</b><small>money stories</small></span><i id="nm">1</i></a>
  </nav>
  <a class="feat" id="feat" href="/season?s=1#ep01"><img class="bg" src="img/ep01-v2.webp" alt=""><span class="th"><img id="fi" src="img/ep01-v2.webp" alt="" fetchpriority="high"></span><div><small id="fk">Start here</small><h2 id="ft">Grrr! Who Took My Fish?</h2><p id="fp">Whisker's very first story. One small lesson.</p><span class="go"><b>&#9654;</b><span id="fb">Play</span></span></div></a>
  <section class="shelf c" id="s-cont" hidden><div class="shead"><h2>More to finish</h2><a class="more" href="/library">Library</a></div><div class="row" id="cont"></div></section>
@@ -349,7 +351,7 @@ const draw = lists => {
   const fresh = B.newCount ? B.newCount(l) : 0;   // episodes still wearing the New episode badge
   el.querySelector('small').textContent = `${S.name} · ${l.length} episodes` + (fresh ? ` · ${fresh} new` : '');
   const nb = $('n' + CL[k]); if (nb){ nb.textContent = fresh ? `${fresh} new` : l.length; nb.classList.toggle('hasnew', !!fresh); nb.title = fresh ? `${fresh} new episode${fresh === 1 ? '' : 's'} this week, ${l.length} in all` : ''; }
-  el.querySelector('.row').innerHTML = pick.map(e => B.card(e, `Season ${e.s} · Episode ${e.ep}`)).join('');
+  el.querySelector('.row').innerHTML = pick.map(e => B.card(e, `${window.WOTW.seasonName(e.series, e.s)} · Episode ${e.ep}`)).join('');
  });
  /* Continue watching and the big card at the top */
  const rec = P ? P.recent(20).filter(x => all[x.id] && !x.c && x.p > 5) : [];
@@ -359,7 +361,7 @@ const draw = lists => {
   const x = rec[0], e = all[x.id], f = $('feat');
   f.href = e.url; f.querySelector('.bg').src = $('fi').src = e.poster;
   $('fk').textContent = 'Keep watching'; $('ft').textContent = e.title;
-  $('fp').textContent = `${B.SERIES[e.series].name} · Season ${e.s}, Episode ${e.ep}`;
+  $('fp').textContent = `${B.SERIES[e.series].name} · ${window.WOTW.seasonName(e.series, e.s)}, Episode ${e.ep}`;
   $('fb').textContent = 'Carry on from ' + B.mmss(x.p);
   const pb = f.querySelector('.th .pb') || f.querySelector('.th').appendChild(Object.assign(document.createElement('span'), {className: 'pb', innerHTML: '<i></i>'}));
   pb.firstChild.style.width = x.d ? Math.min(100, x.p / x.d * 100).toFixed(1) + '%' : '0';

@@ -17,6 +17,7 @@ EP = Episode(
             ("SCO International Finance Olympiad, Grade 4", "Banking Basics and Introduction to Interest")])
 EP.source_head = 'Find this in your Olympiad and school books'
 EP.syllabus = True
+EP.season_thanks = 'Thank you for saving with Chavanni, Ira and Monty.'
 T, F, pick, after, at = timers(EP)
 
 EP.lines([

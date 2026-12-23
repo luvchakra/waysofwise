@@ -160,6 +160,11 @@
    "hi": "दिवाली",
    "say": "di-VAA-lee: soft d, long aa"
   },
+  "saree": {
+   "hi": "साड़ी",
+   "say": "SAA-ree: long aa, flapped r",
+   "edge": "saaree"
+  },
   "laddoo": {
    "hi": "लड्डू",
    "say": "LUD-doo: hard doubled d",
@@ -279,6 +284,22 @@
    "edge": "laakh"
   },
   "_computers": "The Ways of Computers (Fix-It Point)",
+  "seekho": {
+   "hi": "सीखो",
+   "say": "SEE-kho"
+  },
+  "golu": {
+   "hi": "गोलू",
+   "say": "GO-loo"
+  },
+  "aam": {
+   "hi": "आम",
+   "say": "aam"
+  },
+  "ras": {
+   "hi": "रस",
+   "say": "rus"
+  },
   "kabir": {
    "hi": "कबीर",
    "say": "kuh-BEER",
@@ -1478,6 +1499,75 @@
   "wala": {
    "hi": "वाला",
    "say": "WAA-laa"
+  },
+  "ananta": {
+   "hi": "अनंत",
+   "say": "a-NUNT: endless"
+  },
+  "baudhayana": {
+   "hi": "बौधायन",
+   "say": "bow-DHAA-yun"
+  },
+  "khichdi": {
+   "hi": "खिचड़ी",
+   "say": "KHICH-ree"
+  },
+  "makar": {
+   "hi": "मकर",
+   "say": "MUH-kur"
+  },
+  "sankranti": {
+   "hi": "संक्रांति",
+   "say": "sun-KRAAN-tee"
+  },
+  "ganita": {
+   "hi": "गणित",
+   "say": "GUH-nit: maths"
+  },
+  "manjari": {
+   "hi": "मंजरी",
+   "say": "MUN-juh-ree"
+  },
+  "prakash": {
+   "hi": "प्रकाश",
+   "say": "pruh-KAASH"
+  },
+  "ghati": {
+   "hi": "घटी",
+   "say": "GHUH-tee: hard t"
+  },
+  "imli": {
+   "hi": "इमली",
+   "say": "IM-lee"
+  },
+  "kurta": {
+   "hi": "कुर्ता",
+   "say": "KOOR-taa: soft t"
+  },
+  "saree": {
+   "hi": "साड़ी",
+   "say": "SAA-ree: flapped r"
+  },
+  "aditya": {
+   "hi": "आदित्य"
+  },
+  "arunachal": {
+   "hi": "अरुणाचल"
+  },
+  "bhatura": {
+   "hi": "भटूरा"
+  },
+  "bhaturas": {
+   "hi": "भटूरे"
+  },
+  "dosa": {
+   "hi": "डोसा"
+  },
+  "kheer": {
+   "hi": "खीर"
+  },
+  "sharbat": {
+   "hi": "शरबत"
   }
  }
 }

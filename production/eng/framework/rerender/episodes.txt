@@ -1,3 +1,15 @@
 # English episodes to swap in by the "English publish" workflow: one id per line.
 # Upload the new files to rerender/eng/<id>.mp4 and rerender/clean/eng/<id>.mp4 first (media/ branch).
-eng01
+eng11
+eng12
+eng13
+eng14
+eng15
+eng16
+eng17
+eng18
+eng19
+eng20
+eng21
+eng22
+# 2026-12-23: Intermediate (11-20) and Advanced 1-2 (21, 22), full length

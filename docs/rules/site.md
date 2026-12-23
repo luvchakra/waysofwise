@@ -38,9 +38,17 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 - Phone first, YouTube-like, child friendly, fast; no heavy libraries. Clean URLs only (`/whisker`, never `/index.html`).
 - Player notices (toasts, gesture hint) sit in the vertical middle, left of the button rail, in a solid box.
 - The player's title and the nugget line under it stay as they are; captions move instead (see `production/CAPTIONS.md`).
+- **Basic, Intermediate and Advanced, not Season 1, 2 and 3** (Kunal 2026-12-23), in the series that follow the school
+  classes: Science, English, Computers, Numbers and Money. Everywhere people see them: site, player, admin, Instagram and
+  YouTube text, Full text downloads and the closing card. The names live in `config.js` `LEVELS`,
+  `production/tools/fulltext.py` and each kit's `engine.py`. Links, ids and `"season"` in the lists stay numbers. New
+  stories and blurbs in these series don't say "Season 1". Whisker, Vedas and Superstitions keep Season N.
 - **One round picture per series** (Kunal 2026-12-22): the leads together, `img/home/<page>.webp` from
   `production/home-cards/make_cards.py`, the same faces as on the share card. Used on the home cards, the shelf headings
   and the avatar at the top of the series page. Never an episode poster crop that hides the characters.
+- **Every home card says its series at the top** (Kunal 2026-12-23: "Just by looking at the card, it is clear what it is
+  about"): a band across the top of the card with Whisker, Veda, Superstitions, English, Science, Computer, Maths or Money
+  + "Series" (`.pal .ser` in `index.html`). The count / "new" badge sits below the band, never on it. A new series gets one too.
 - Link preview card: brief and genuine ("Ages 2 to 16 · Free · No ads"). Don't add query tags to share links. When
   the card changes, use a new image filename so WhatsApp refetches.
 - **No Message button** (Kunal 2026-12-22: "remove that feature completely because now the videos are better"; the ending

@@ -11,7 +11,7 @@ Cold open (real world, round art): shop -> bug board -> Mausa-ji -> Kabir goes f
 """
 ID = 'cmp01'
 TITLE = 'Is the Computer Clever?'
-SEASON_LINE = 'Season 1 \u00b7 Episode 1'
+SEASON_LINE = 'Basic \u00b7 Episode 1'
 SOURCE = ['From the textbook', 'Class 9 Computer Applications, Unit 1: Basics of Information Technology',
           'Also in most Class 1 to 3 computer books']
 WORDS = [('Input', 'what goes into a computer'), ('Process', 'the work it does by following instructions'),

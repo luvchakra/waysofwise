@@ -17,6 +17,9 @@ from .people import PEOPLE, person, scooter_front, fish, paper
 from . import scisets
 from . import joshi   # The Ways of Science: Joshi family, Chipku, Dabba, their sets (registers itself)
 from . import extras  # Season 1 episodes 2-10: more sets, props, holds, screen pictures (registers itself)
+from . import props2  # Intermediate (episodes 11-20): props and doodles (registers itself)
+from . import props3  # Advanced (episodes 21-30): the same
+from . import props4  # more Intermediate props (full-length parts)
 
 FPS = 24
 # Pacing defaults (Kunal: more pauses). Every shot gets these on top of its own pre/gap/post.
@@ -26,6 +29,7 @@ TITLE_HOLD = 4.5  # seconds the opening title (and subtitle) stay fully visible;
 MAX_TOTAL = 330.0   # The Ways of Science episodes run about 5 minutes (Kunal, 2026-12-14); build() tightens pauses past 5:30
 SEASON_LEN = 10     # episodes per season (Kunal, 2026-12-11); the last episode of a season gets a closing card
 SEASON_HOLD = 7.0
+LEVELS = ['Basic', 'Intermediate', 'Advanced']   # what Science calls seasons 1, 2 and 3 (Kunal, 2026-12-23)
 SOURCE_HOLD = 7.0      # closing source card (Tao Te Ching / Zen quote + reference), auto-added after 'end' when Episode(quotes=...) is set
 END_HOLD_SRC = 10.0    # lesson card minimum when a source card follows (the source moves to its own card)
 TITLE_IN, TITLE_OUT = 1.2, 0.7   # title fades in over the first 1.2 s (subtitle included) and out over the last 0.7 s
@@ -547,11 +551,11 @@ def overlays(ctx, ep, s, tl):
         source_card(ctx, ep.quotes, tl, s.dur)
         return
     if s.name == 'season' and ep.season_end:
-        n = ep.season_end
-        text_block(ctx, f'End of Season {n}', 'Yatra One', 104, 560, '#ffe0a6', smooth((tl - 0.5) / 0.9), outline=14)
+        n = ep.season_end; level = lambda k: LEVELS[k - 1] if k <= len(LEVELS) else f'Season {k}'
+        text_block(ctx, f'End of {level(n)}', 'Yatra One', 104 if len(level(n)) < 9 else 80, 560, '#ffe0a6', smooth((tl - 0.5) / 0.9), outline=14)
         y = text_block(ctx, getattr(ep, 'season_thanks', 'Thank you for walking the alley with Whisker and Tiger.'), 'Kalam', 58, 700, '#fff1d6',
                        smooth((tl - 1.4) / 0.9), weight=cairo.FONT_WEIGHT_BOLD, outline=10, lh=1.22, maxw=780)
-        text_block(ctx, getattr(ep, 'season_next', 'The Way goes on. See you in Season {n}.').format(n=n + 1), 'Cormorant Garamond', 58, y + 50, '#ffd9a0',
+        text_block(ctx, getattr(ep, 'season_next', 'The Way goes on. See you in {n}.').format(n=level(n + 1)), 'Cormorant Garamond', 58, y + 50, '#ffd9a0',
                    smooth((tl - 2.8) / 0.9), slant=cairo.FONT_SLANT_ITALIC, weight=cairo.FONT_WEIGHT_BOLD, outline=8, maxw=780)
         return
     if s.name == 'end':

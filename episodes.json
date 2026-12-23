@@ -13,7 +13,8 @@
   "card": 1,
   "season": 1,
   "video": "ep01.mp4",
-  "audio": "ep01.m4a"
+  "audio": "ep01.m4a",
+  "langs": {"hi": {"name": "हिंदी", "len": "4:56"}}
  },
  {
   "id": "ep02",
@@ -29,7 +30,8 @@
   "card": 1,
   "season": 1,
   "video": "ep02.mp4",
-  "audio": "ep02.m4a"
+  "audio": "ep02.m4a",
+  "langs": {"hi": {"name": "हिंदी", "len": "5:05"}}
  },
  {
   "id": "ep03",
@@ -45,7 +47,8 @@
   "card": 1,
   "season": 1,
   "video": "ep03.mp4",
-  "audio": "ep03.m4a"
+  "audio": "ep03.m4a",
+  "langs": {"hi": {"name": "हिंदी", "len": "4:18"}}
  },
  {
   "id": "ep04",
@@ -61,7 +64,8 @@
   "card": 1,
   "season": 1,
   "video": "ep04.mp4",
-  "audio": "ep04.m4a"
+  "audio": "ep04.m4a",
+  "langs": {"hi": {"name": "हिंदी", "len": "3:58"}}
  },
  {
   "id": "ep05",
@@ -77,7 +81,8 @@
   "card": 1,
   "season": 1,
   "video": "ep05.mp4",
-  "audio": "ep05.m4a"
+  "audio": "ep05.m4a",
+  "langs": {"hi": {"name": "हिंदी", "len": "4:12"}}
  },
  {
   "id": "ep06",
@@ -93,7 +98,8 @@
   "card": 1,
   "season": 1,
   "video": "ep06.mp4",
-  "audio": "ep06.m4a"
+  "audio": "ep06.m4a",
+  "langs": {"hi": {"name": "हिंदी", "len": "4:20"}}
  },
  {
   "id": "ep07",
@@ -109,7 +115,8 @@
   "card": 1,
   "season": 1,
   "video": "ep07.mp4",
-  "audio": "ep07.m4a"
+  "audio": "ep07.m4a",
+  "langs": {"hi": {"name": "हिंदी", "len": "4:08"}}
  },
  {
   "id": "ep08",
@@ -125,7 +132,8 @@
   "card": 1,
   "season": 1,
   "video": "ep08.mp4",
-  "audio": "ep08.m4a"
+  "audio": "ep08.m4a",
+  "langs": {"hi": {"name": "हिंदी", "len": "4:23"}}
  },
  {
   "id": "ep09",
@@ -141,7 +149,8 @@
   "card": 1,
   "season": 1,
   "video": "ep09.mp4",
-  "audio": "ep09.m4a"
+  "audio": "ep09.m4a",
+  "langs": {"hi": {"name": "हिंदी", "len": "4:03"}}
  },
  {
   "id": "ep10",
@@ -157,7 +166,8 @@
   "card": 1,
   "season": 1,
   "video": "ep10.mp4",
-  "audio": "ep10.m4a"
+  "audio": "ep10.m4a",
+  "langs": {"hi": {"name": "हिंदी", "len": "4:22"}}
  },
  {
   "id": "ep11",
@@ -173,7 +183,8 @@
   "card": 1,
   "season": 1,
   "video": "ep11.mp4",
-  "audio": "ep11.m4a"
+  "audio": "ep11.m4a",
+  "langs": {"hi": {"name": "हिंदी", "len": "4:13"}}
  },
  {
   "id": "ep12",
@@ -189,7 +200,8 @@
   "card": 1,
   "season": 1,
   "video": "ep12.mp4",
-  "audio": "ep12.m4a"
+  "audio": "ep12.m4a",
+  "langs": {"hi": {"name": "हिंदी", "len": "4:25"}}
  },
  {
   "id": "ep13",

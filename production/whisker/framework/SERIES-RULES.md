@@ -79,3 +79,13 @@ Episodes opt in with `Episode(..., rules=True)` (first: ep37, season 4 episode 1
 - Every re-render uses the clean chain (`Episode(clean=True)` default: voices.CLEAR + master_clean).
 - Roll out with "Whisker ending rollout": list ids in `ending-episodes.txt`, push `rollout/whisker-<name>`; each episode
   renders and publishes straight to R2, and `review/<id>.json` (storyEnd, total) comes back for `episodes.json`.
+
+## Hindi voices (Season 1)
+Same pictures, music, captions and English text; only the voices change, and every shot is timed to the Hindi lines
+(`whisker/hindub.py`, switched on by `WHISKER_LANG=hi`).
+1. Write the lines in `hi/season1.txt` (`== ep01`, then `line id | Hindi with the same [tags]`; every line id of the story).
+2. `WHISKER_LANG=hi python3 eleven_manifest.py ep01` writes `eleven/takes-hi-ep01.json`. Make each take once (cast:
+   `eleven/voices-hi.json`). Small roles of several episodes can share one take.
+3. Put the line times in `eleven/cuts-hi-ep01.json` and run `python3 eleven_cut.py hi-ep01 <folder>` (takes named
+   `hi-ep01_<role>.mp3`). Hear every cut line again with a speech recogniser set to Hindi and compare it with the script.
+4. Render with a line `hi ep01` in `rules-episodes.txt`; publish the same way.

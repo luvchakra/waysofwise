@@ -950,6 +950,9 @@ def _hills(ctx, t, tod='morning'):
     if warm:
         layers = [(560, '#b88a9a', '#e0b0a8', 0.9, 2), (700, '#9a7a90', '#c09aa0', 0.8, 5),
                   (840, '#6a7a62', '#8a9470', 1.0, 9), (980, '#4d6a4c', '#6a8460', 1.0, 13)]
+    if tod == 'night':
+        layers = [(560, '#4a5680', '#6a76a0', 0.9, 2), (700, '#3a4668', '#56628a', 0.8, 5),
+                  (840, '#2a3a4e', '#40526a', 1.0, 9), (980, '#223244', '#34485c', 1.0, 13)]
     for (base, c0, c1, a, seed) in layers:
         rnd = random.Random(seed)
         ph = [rnd.uniform(0, 6) for _ in range(4)]
@@ -978,7 +981,7 @@ def _hills(ctx, t, tod='morning'):
         # drifting mist band in front of each layer
         for m in range(3):
             mx = (m * 520 + t * (8 + seed)) % 1700 - 400
-            ctx.set_source(rad_grad(mx, base + 10, 10, 360, [(0, (1, 1, 1, 0.38)), (1, (1, 1, 1, 0))]))
+            ctx.set_source(rad_grad(mx, base + 10, 10, 360, [(0, (1, 1, 1, 0.12 if tod == 'night' else 0.38)), (1, (1, 1, 1, 0))]))
             ctx.save()
             ctx.translate(mx, base + 10)
             ctx.scale(1, 0.22)
@@ -1034,7 +1037,7 @@ SPOT = dict(myna=(240, 618), flippy=(560, 520, 480, 300), bench=(820, 1690), not
 
 def platform(ctx, t, tod='morning', clock=(9, 12), flip=('', '', ''), flip_k=1.0, flip_mood='on_time', flip_eye=1.0,
              flip_look=(0, 0), flip_wobble=0.0, flip_head='ARRIVALS', notice_on=True, notice_dots=True,
-             notice_eaten=0.0, notice_hi=None, train_x=None, train_moving=0.0, bench=True, **kw):
+             notice_eaten=0.0, notice_hi=None, train_x=None, train_moving=0.0, bench=True, letterbox=True, **kw):
     """Shabdpur Junction: misty hills, the track behind the platform, the station building with its clock tower
     on the left, Flippy hanging from the canopy bracket, the bench and the red post box on the right."""
     sky(ctx, t, tod)
@@ -1140,18 +1143,19 @@ def platform(ctx, t, tod='morning', clock=(9, 12), flip=('', '', ''), flip_k=1.0
         ctx.fill()
         notice(ctx, nx + 40, ny, 340, 220, dots=notice_dots, eaten=notice_eaten, t=t, hi=notice_hi)
     # red post box
-    px, py = SPOT['post']
-    ctx.rectangle(px - 46, py - 210, 92, 210)
-    ctx.set_source(lin_grad(px - 46, 0, px + 46, 0, [(0, '#e2483e'), (1, '#a8261f')]))
-    ctx.fill_preserve()
-    setc(ctx, LINE)
-    ctx.set_line_width(4)
-    ctx.stroke()
-    ellipse(ctx, px, py - 210, 52, 24)
-    fill_stroke(ctx, '#c0352d', 4, LINE)
-    ctx.rectangle(px - 30, py - 160, 60, 10)
-    setc(ctx, LINE)
-    ctx.fill()
+    if letterbox:
+        px, py = SPOT['post']
+        ctx.rectangle(px - 46, py - 210, 92, 210)
+        ctx.set_source(lin_grad(px - 46, 0, px + 46, 0, [(0, '#e2483e'), (1, '#a8261f')]))
+        ctx.fill_preserve()
+        setc(ctx, LINE)
+        ctx.set_line_width(4)
+        ctx.stroke()
+        ellipse(ctx, px, py - 210, 52, 24)
+        fill_stroke(ctx, '#c0352d', 4, LINE)
+        ctx.rectangle(px - 30, py - 160, 60, 10)
+        setc(ctx, LINE)
+        ctx.fill()
     # bench
     if bench:
         bx, by = SPOT['bench']
@@ -1169,6 +1173,16 @@ def platform_front(ctx, t, **kw):
     ctx.rectangle(-300, 1700, 1700, 1100)
     ctx.set_source(lin_grad(0, 1700, 0, 2400, [(0, (0, 0, 0, 0)), (1, (0.1, 0.08, 0.06, 0.25))]))
     ctx.fill()
+    if kw.get('rain') and kw.get('tod'):   # rain in front of everybody (episode 11 on: they pass their own sky)
+        rnd = random.Random(21)
+        setc(ctx, (0.85, 0.92, 1, 0.42))
+        ctx.set_line_width(3)
+        for _ in range(130):
+            xx = rnd.uniform(-60, 1200)
+            yy = (rnd.uniform(0, 1960) + t * rnd.uniform(1300, 1700)) % 1960 - 20
+            ctx.move_to(xx, yy)
+            ctx.line_to(xx - 12, yy + 46)
+        ctx.stroke()
 
 
 def endcard(ctx, t, tod='morning', **kw):

@@ -103,6 +103,18 @@ them curious. It should be fun and not very serious." Titles that were already f
 | eng08 | **The Train That Came Tomorrow** | Went, go, will go... is it here yet? | Did It Come, or Is It Coming? | Yesterday, Today, Tomorrow · The verb is the station clock: it tells you when. |
 | eng09 | Let's Eat, Nanu! | Phew! One tiny comma saved Nanu from lunch. |  | One tiny comma can save your Nanu. |
 | eng10 | Rhyme Time on Platform One | Clap, clap, tap! Train, rain, do it again! |  | Rhyme is the sound, rhythm is the beat, and together they make words sing. |
+| eng11 | Knock Knock, Who's Silent? | Shh! Who is hiding in your knee? |  | Psst! Some letters just listen. |
+| eng12 | Big, Huge, Gigantic | Big is too small! Climb the word stairs. |  | Climb the word stairs, one step at a time! |
+| eng13 | Slowly, Suddenly, Somewhere | The goat walked. But HOW did the goat walk? |  | How? When? Where? Adverbs know! |
+| eng14 | Over the Bridge, Through the Tunnel | Over? Under? Behind? Follow that cap! |  | Where is it? Ask the tiny words! |
+| eng15 | And, But, Because | Hook up the train and catch the laddoo thief! |  | Hook it up! And, but, because! |
+| eng16 | The Ticket Was Eaten by Chompu | Somebody ate it. Somebody is very quiet! |  | Who did it? Put them first! |
+| eng17 | "I'm Late!" Said the Train | I am late? No, no, THE TRAIN is late! |  | Carry the news, not just the words! |
+| eng18 | Dear Station Master | One letter for a fan, and one for Mummy. |  | Dear You, love Me! |
+| eng19 | Raining Cats and Dogs at Shabdpur | Quick, Bittu, catch a puppy! |  | Words in fancy dress? Idioms! |
+| eng20 | The Mystery of the Lost Suitcase | A note, a bell, and a goat on a suitcase. |  | Every word is a little lamp! |
+| eng21 | Has the Train Left, or Did It Leave? | One shoe on, one shoe off. Did she miss it? |  | Yesterday is over. Just now is still warm! |
+| eng22 | Could, Should, Must | Must! Must! Must! Oh no, everybody left. |  | Must pushes. Could opens the door! |
 
 ## The Ways of Computers
 
@@ -118,6 +130,26 @@ them curious. It should be fun and not very serious." Titles that were already f
 | cmp08 | Chutki Moves the Robot | Step, step, turn! And again! And again! |  | Exact steps, right order. Repeat with a loop! |
 | cmp09 | **Wake Up, Computer!** | You can poke the screen. Can you poke the song? | Why Is Pixel Fading? | Hardware or Software? · Hardware you can touch. Software tells it what to do. |
 | cmp10 | The Stranger Who Said Hi | Stranger says hi? Stop, and run to a grown-up. |  | Stop. Don't answer. Tell a grown-up you trust. |
+| cmp11 | **Who Is Blinking the Lights?** | Blink, blink! Who's at the switch? |  | Only Zeros and Ones (planned) |
+| cmp12 | How Does a Message Reach Nani? | Shhh... your message is in pieces! |  | How Does a Message Reach Nani? (planned) |
+| cmp13 | **The Shop With the Sneaky L** | i or l? Look again. Closer! |  | What's in a Web Address? (planned) |
+| cmp14 | **Who Turned Mausa-ji Upside Down?** | Oops! His whiskers are on the wrong side. |  | A Web Page for Fix-It Point (planned) |
+| cmp15 | **Achoo! Pixel Catches a Virus** | Free gift! Hurry! ...Hmm, really? |  | Pixel Catches a Virus (planned) |
+| cmp16 | **The Photo That Wouldn't Go Away** | Say cheese! Wait... did you ask first? |  | Footprints That Never Wash Away (planned) |
+| cmp17 | **The Machine That Copied Kabir** | Psst... somebody is copying you! |  | Can a Computer Learn? (planned) |
+| cmp18 | **Who Swapped the Mango Labels?** | Mmm, sweet mango... EWW, raw! |  | Teach the Machine Mangoes (planned) |
+| cmp19 | **The Robot Who Picked Only Tall Kids** | Watch her bowl first. Then choose! |  | The Unfair Robot (planned) |
+| cmp20 | **Who Owns Chutki's Peacock?** | Nice peacock! Who drew it, though? |  | Who Owns Chutki's Drawing? (planned) |
+| cmp21 | **Hello, Python! (Not the Snake)** | Sssss! No, not that python. |  | Hello, Python! (planned) |
+| cmp22 | **The Chai That Wouldn't Stop** | One cup, two cups, three... STOP! |  | The Chai Loop (planned) |
+| cmp23 | **Chacha's Flying Shopping List** | Zero, one, two... jalebi! |  | Chacha's Shopping List (planned) |
+| cmp24 | **The Upside-Down House** | Roof first, walls later. What could go wrong? |  | A Recipe Inside a Recipe (planned) |
+| cmp25 | **Don't Pull the Bottom Plate!** | Wobble... wobble... nobody breathe! |  | The Stack of Steel Plates (planned) |
+| cmp26 | **The Soggy Bill Book** | Splash! There go twenty years of sums. |  | Chacha's Bill Book Goes Digital (planned) |
+| cmp27 | **The Moustache at the Gate** | Hello. I am definitely not a Gadbad. |  | AND, OR, NOT (planned) |
+| cmp28 | **Why Did Nani Send Boxes?** | Even the laughing face has a number! |  | Why Is "A" Number 65? (planned) |
+| cmp29 | **The Laptop Nobody Won** | You won! Wait... you never even played. |  | The Fake Prize Message (planned) |
+| cmp30 | **The Robot Who Locked the Shop** | Click! Er... who locked the door? |  | Build Your Own AI (planned) |
 
 ## The Ways of Numbers
 
@@ -133,6 +165,26 @@ them curious. It should be fun and not very serious." Titles that were already f
 | num08 | Babloo Is Late Again | Tick tock! What is the long hand telling Babloo? |  | The short hand tells the hour. The long hand tells the minutes. |
 | num09 | The Rangoli Code | Red, yellow, red, yellow... what comes next? |  | A pattern is a rule that repeats. Find the rule, and you know what comes next. |
 | num10 | Gilli's Peanut Problem | One, two, three, four, slash! Who's winning? |  | Count it, mark it, then decide. The tally tells the truth. |
+| num11 | **Can You Have Less Than Zero?** | Psst... what's hiding on the other side of zero? |  | Planned as: Below Zero |
+| num12 | **The Peanuts Nobody Can Share** | Six fits. Eight fits. Why won't seven fit? |  | Planned as: Prime Time |
+| num13 | When Do the Vans Meet? | Samosas AND kulfi on the same day? When?! |  |  |
+| num14 | **Dadi's Secret Chai Formula** | Shhh! The secret is hiding in the cups. |  | Planned as: Dadi's Chai Formula |
+| num15 | **The Sneaky 50% Sale** | 50% off, then 50% off again. So it's free... right? |  | Planned as: The 50% Sale Trick |
+| num16 | **Oops! Gilli's Fence Is Too Short** | Around it, or inside it? Gilli mixed them up! |  | Planned as: Fencing Gilli's Garden |
+| num17 | **Why Won't the Kite Fly Straight?** | Wobble, wobble... crash! Is it the corners? |  | Planned as: The Kite Angle |
+| num18 | The Mystery Box Called x | Don't peek! Can you guess what x weighs? |  |  |
+| num19 | **Is Babloo Really the Best Batter?** | One big fifty. But what about the other days? |  | Planned as: Babloo's Batting Average |
+| num20 | **One Grain, Then Two... Uh-Oh!** | Just one grain of rice. What could go wrong? |  | Planned as: Rice on a Chessboard |
+| num21 | The Number That Never Ends | 1.4142135... will it ever stop? |  |  |
+| num22 | **The Rope That Knew a Secret** | 3, 4, 5... how can a rope make a perfect corner? |  | Planned as: Baudhayana's Rope |
+| num23 | **Can a Line Tell the Future?** | ₹100 in my pocket. How far can we go? |  | Planned as: The Line That Predicts the Bill |
+| num24 | **Why Does a Six Fly in a Curve?** | Up, up, up... where will it come down? |  | Planned as: The Curve of a Six |
+| num25 | Who Wins the Toss? | Tails, tails, tails, tails... now it MUST be heads? |  |  |
+| num26 | How Tall Is the Neem Tree? | Can you measure a tree without climbing it? |  |  |
+| num27 | **Gilli's Growing Peanut Pile** | 2, 4, 6, 8... will it be enough for winter? |  | Planned as: Gilli's Savings Plan |
+| num28 | **Round and Round with Aryabhata** | Gilli is stuck on the giant wheel. How high is she? |  | Planned as: Aryabhata's Wheel |
+| num29 | How Fast Is the Ball Right Now? | In no time at all, a ball goes nowhere. So is it standing still? |  |  |
+| num30 | Shunya Meets Ananta | What is the biggest number of all? |  |  |
 
 ## The Ways of Money
 

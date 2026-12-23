@@ -2,7 +2,7 @@
 
 Read [../episodes.md](../episodes.md) first. Kit: `production/whisker/` (start with `README.md`,
 `framework/SERIES-RULES.md`, `SAFE-ZONES.md`). List: `episodes.json` (ids `ep01`...; seasons of 12, S4E1 = ep37).
-Hindi audio for Season 1 (ep01-12) lives at R2 `hi/`.
+Hindi for Season 1 lives at R2 `hi/` (rule below).
 
 ## Rules
 - **Science series rules apply to remakes and new episodes** (Kunal, 2026-12-19). Episodes opt in with
@@ -16,6 +16,13 @@ Hindi audio for Season 1 (ep01-12) lives at R2 `hi/`.
   his own story; Tiger finds the answer himself. It is a story, never a message with characters around it.
 - **S1 ep 1 and 2 remakes are approved** (Kunal, 2026-12-22: "go live with the first 2 episodes"). The old Hindi audio does
   not match a rewritten story, so a remade episode drops its `langs` in `episodes.json` until Hindi is redone.
+- **Hindi voices for Season 1 only** (Kunal, 2026-12-23: "re-record the Hindi narration and Hindi voiceovers only for season one,
+  not for other seasons, and give that option to toggle to Hindi", "no need to change the actual fonts or the text on the
+  screen. It can remain English"). Rewritten Hindi script in `framework/hi/season1.txt`: everyday spoken Hindi, the way a
+  warm older brother or a storyteller talks to a small child, not a word-for-word translation. ElevenLabs voices in
+  `framework/eleven/voices-hi.json`. Captions, title and cards stay English, so `langs.hi` in `episodes.json` has only a
+  `name` (no `vtt`, `title` or `nugget`). All 12 episodes have it.
+  When a Season 1 story line changes, change its Hindi line too, or the Hindi render stops.
 - **The rest of the series is remade the same way as S1 ep 1 and 2, and published directly** (Kunal, 2026-12-22: "follow same
   what you did for the first 2 videos", "directly push them live, no need to ask"). Season by season: Season 1 first, then
   Season 2 (Kunal, 2026-12-22: "okay start working on season 2, create all the videos"). Seasons 3 and 4 (Kunal, 2026-12-22: "check if 3 and 4 done, if not then do it").
@@ -48,3 +55,5 @@ Hindi audio for Season 1 (ep01-12) lives at R2 `hi/`.
   and Reel copies made). Update `episodes.json` `len`.
 - A publish run takes about 8 minutes per episode and stops at 60, so push **at most 5 episodes per publish branch** (two
   branches queue one after the other). Merge the `episodes.json` change (`len`, no `langs`) as the publish starts.
+- **Hindi**: lines `hi ep01` in `rules-episodes.txt` render and publish the Hindi copy (the publish branch must carry `episodes.json` with their `langs`) (`review/hi-ep01.mp4`, R2 `hi/`, `reel/hi/`
+  and its streaming copy). Merge the `langs` entry only after that publish is green, because it switches the button on.
