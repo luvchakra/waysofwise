@@ -820,7 +820,7 @@ def bruno_in(**k):
 
 
 SHOT('cut', lines=['n2'], pre=0.3, post=0.2, music='tension', set='alley', tod='night', tint=NIGHT, **BARE,
-     cam=move((540, 960, 1.0), (545, 1400, 1.75), 4.6, 7.6),
+     cam=cuts((0, (540, 960, 1.0), (540, 962, 1.02)), (4.6, (545, 1390, 1.62), (545, 1400, 1.78)), by_hand=True),
      sfx=[(CUT1 - 0.1, 'powerdown'), (4.4, 'whimper'), (7.2, 'whimper'), (2.0, 'footsteps')],
      props_back=[('shop', 0, 0, 1.0),
                  bruno_in(x=lambda tl, d: BX + math.sin(tl * 31) * 2.5, flat=0.8),
