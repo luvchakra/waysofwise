@@ -304,7 +304,10 @@ class Episode:
             path, dur = voices.synth(l.get('say', l['text']), CAST[l['spk']]['voice'])
             l['path'], l['dur'] = path, dur
             l['env'] = voices.envelope(path, FPS)
-        for self.pad in (1.0, 0.85, 0.7, 0.55, 0.4, 0.3):
+        # full-length ElevenLabs episodes breathe a little more, to stay near the 5:35 of episodes 1-10
+        # (Kunal, 2026-12-23: "don't shrink the episodes")
+        relaxed = (1.25,) if self.tts == 'eleven' and not REEL else ()
+        for self.pad in relaxed + (1.0, 0.85, 0.7, 0.55, 0.4, 0.3):
             self._timing()
             if self.total <= self.max_total:
                 break

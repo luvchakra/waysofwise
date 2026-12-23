@@ -1,0 +1,59 @@
+[
+ {
+  "take": "nanu",
+  "role": "nanu",
+  "voice_id": "LuN0fbpldemhhWn9yLaT",
+  "lines": [
+   {
+    "id": "eng21/gone1",
+    "text": "Here is a tricky pair. My brother has gone to Delhi. My neighbour has been to Delhi.",
+    "file": "eleven/mp3/nanu_3eb1c1c30cf79fe5.mp3"
+   },
+   {
+    "id": "eng21/gone4",
+    "text": "[laughs] He did. And I have eaten every single one of them.",
+    "file": "eleven/mp3/nanu_8c9f69d2ba48d6bd.mp3"
+   }
+  ],
+  "prompt": "Here is a tricky pair. My brother has gone to Delhi. My neighbour has been to Delhi.\n\n[laughs] He did. And I have eaten every single one of them."
+ },
+ {
+  "take": "rumi",
+  "role": "rumi",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "lines": [
+   {
+    "id": "eng21/gone2",
+    "text": "Has gone. So he is still there, and his chair at home is empty.",
+    "file": "eleven/mp3/rumi_e4d1ba0591f2d0c0.mp3"
+   }
+  ],
+  "prompt": "Has gone. So he is still there, and his chair at home is empty."
+ },
+ {
+  "take": "bittu",
+  "role": "bittu",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "lines": [
+   {
+    "id": "eng21/gone3",
+    "text": "And has been means he came back again! Did he bring any sweets?",
+    "file": "eleven/mp3/bittu_475586d65ba67a58.mp3"
+   }
+  ],
+  "prompt": "And has been means he came back again! Did he bring any sweets?"
+ },
+ {
+  "take": "narrator",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "eng21/gone5",
+    "text": "बिट्टू looked at नानू for a long time, the way you look at a friend who has not shared.",
+    "file": "eleven/mp3/narrator_5571ad01eb04c432.mp3"
+   }
+  ],
+  "prompt": "बिट्टू looked at नानू for a long time, the way you look at a friend who has not shared."
+ }
+]

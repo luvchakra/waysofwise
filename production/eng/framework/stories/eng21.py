@@ -64,6 +64,15 @@ more(EP, 'since', [
     ('nanu', '{kind_relax} And I have loved this station since I was a boy, no taller than that bell.'),
 ], cast='rumi bittu nanu myna', view='board', music='teamwork', sfx=[(2, 3.4, 'boing')],
     panel=[(0, flip('SINCE', 'FOR', head='TWO WORDS')), (1, flip('FOR SIX YEARS', 'SINCE MONDAY', head='HAVE + ...'))])
+more(EP, 'gone', [
+    ('nanu', '{kind_give} Here is a tricky pair. My brother has gone to Delhi. My neighbour has been to Delhi.'),
+    ('rumi', '{curious_chin} Has gone. So he is still there, and his chair at home is empty.'),
+    ('bittu', '{joy_point_up} And has been means he came back again! Did he bring any sweets?'),
+    ('nanu', '{kind_relax} [laughs] He did. And I have eaten every single one of them.'),
+    ('narrator', 'Bittu looked at Nanu for a long time, the way you look at a friend who has not shared.'),
+], cast='rumi bittu nanu', view='board', music='playful', sfx=[(4, 0.1, 'boing')],
+    panel=[(0, flip('HAS GONE TO', 'HAS BEEN TO', head='DELHI')), (1, flip('HAS GONE', 'STILL THERE', head='BROTHER')),
+           (2, flip('HAS BEEN', 'BACK HOME', head='NEIGHBOUR')), (3, flip('HAS EATEN', 'ALL GONE', head='SWEETS'))])
 scene(EP, 'stars', [
     ('aunty', '{worried_shrug} So I have missed it.'),
     ('nanu', '{kind_point_up} Have you ever watched the stars from this platform?'),

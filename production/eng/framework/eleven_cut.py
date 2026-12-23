@@ -33,6 +33,9 @@ PHONES = {
     'aunty': 'AA N T IY', "aunty's": 'AA N T IY Z', 'clacked': 'K L AE K T', 'dears': 'D IH R Z',
     'preposition': 'P R EH P AH Z IH SH AH N', 'prepositions': 'P R EH P AH Z IH SH AH N Z',
     'simile': 'S IH M AH L IY', 'wriggling': 'R IH G L IH NG',
+    'antonyms': 'AE N T AH N IH M Z', 'bleat': 'B L IY T', 'clonk': 'K L AA NG K', 'eye-land': 'AY L AE N D',
+    'fluttery': 'F L AH T ER IY', 'letterbox': 'L EH T ER B AA K S', 'parathas': 'P AH R AA T AH Z',
+    'pinches': 'P IH N CH IH Z',
 }
 
 

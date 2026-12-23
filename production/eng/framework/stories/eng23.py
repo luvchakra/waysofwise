@@ -3,7 +3,7 @@ from eng.kit import *
 
 EP = story('eng23', 'If the Train Comes Late...', tod='night', rain=True,
            nugget='If worries knock, sort your ifs!',
-           sub='If it comes, we will wait: real. If I were a whale, I would fly: a dream. If we had left early, we would have won: over.',
+           sub='If it comes, we will wait: real. If I had wings, I would fly: a dream. If we had left early, we would have won: over.',
            quotes=[('Conditional sentences', 'Secondary English grammar, Classes 9 and 10'),
                    ('Clauses, a review', 'Class 11 English Core, grammar')])
 
