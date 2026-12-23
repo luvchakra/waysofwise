@@ -18,6 +18,10 @@
 - **ElevenLabs**: the container can't reach elevenlabs.io; use the ElevenLabs connector (half price until
   2026-12-31) and download from the `fallback_download_url`. Account on Creator plan. Minimise credits.
   Many lines at once: one text list node per voice (up to 64 lines) into one `eleven_v3` speech node, run with 1 take.
+  Account switched 2026-12-23: Aai, Chipku and Dabba (also Dadi, Shunya, Pandit) are own-made voices with new ids. Never
+  change ids in a `voices.json` (file names depend on them); record with the id in `production/elevenlabs-voice-map.json`.
+  Only Kunal can upload a clone sample. Test a new clone with a few real lines and `production/tools/voice_match.py`
+  before recording the rest: a mixed-up sample cost us two clones.
 - **Worker token / presigned links**: using the worker token needs Kunal's explicit OK each time. Don't turn the
   worker back on after Kunal switches it off.
 - Never put secrets in the repo, Vercel env, or chat. Settings live in the admin portal (Supabase, Vault).
