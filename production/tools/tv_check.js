@@ -112,6 +112,10 @@ server.listen(0, async () => {
 
   /* the other pages, and signed out */
   for (const u of ['/library', '/vedas', '/superstitions', '/english', '/science', '/computers', '/numbers', '/money']) { await p.goto(O + u); await is(`${u} starts with a highlight`, () => document.activeElement !== document.body); if (u === '/library' || u === '/science') await shot(u.slice(1)); }
+  await p.goto(O + '/feedback'); await is('/feedback starts with a highlight', () => document.activeElement !== document.body); await shot('feedback');
+  await p.locator('[name=kind]').first().focus(); await key('ArrowRight'); await key('Enter'); ok('OK picks "A problem"', await p.evaluate(() => document.querySelector('[name=kind]:checked').value) === 'issue', await at());
+  for (let i = 0; i < 8 && (await at()).id !== 't'; i++) await key('ArrowDown'); ok('down reaches the message', (await at()).id === 't', await at());
+  for (let i = 0; i < 4 && (await at()).id !== 'go'; i++) await key('ArrowDown'); ok('and then Send', (await at()).id === 'go', await at()); await shot('feedback-send');
   await p.goto(O + '/?out=1'); await is('signed out: the highlight starts on "I have an account"', () => document.activeElement.classList.contains('si')); await shot('welcome');
   await key('Enter'); await is('OK opens the log-in page on the email box', () => location.pathname === '/account' && document.activeElement.id === 'email'); await shot('login');
   await p.keyboard.type('a@b.co'); await key('ArrowDown'); ok('down goes on to the password', (await at()).id === 'pw', await at());

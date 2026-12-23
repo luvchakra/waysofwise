@@ -181,6 +181,7 @@
   if (DIR[k]){ touched = true; stop(); if (PLAYER) playerKey(DIR[k]); else move(DIR[k]); return; }
   if (PLAYER && (k === 'Enter' || k === ' ')){ touched = true; stop(); if (!ev.repeat) playerKey('ok'); }
   else if (k === 'Enter' && ev.repeat) stop();   // holding OK must not open things twice
+  else if (k === 'Enter' && at && at.matches('input[type=checkbox],input[type=radio]')){ stop(); at.click(); }   // the browser would send the form instead of ticking the box
  }, true);
  D.addEventListener('focusout', ev => { if (ev.target.dataset) delete ev.target.dataset.tvkb; });
 
