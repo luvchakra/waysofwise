@@ -34,6 +34,13 @@ Its seasons are called Basic, Intermediate and Advanced (see [../site.md](../sit
   lengths, and `production/tools/scene_check.py --estimate sci ...` finds covered faces. Fix the pictures and words
   first, because a changed line has to be paid for again.
 
+## How Nature Built It (season 4, `sci31`-`sci35`)
+Short films (about 2 minutes), one animal built problem by problem. Kit and steps: `production/sci/shorts/README.md`. Kunal, 2026-12-23:
+- Name: "How Nature Built It" (more "How ..." seasons may follow). **Only a narrator, no character voices.**
+- **Voice: Heart, acted, with a bit of a smile** ("i like heart, but bring a bit of smile in the voice"): excited, curious, talking
+  to the child who is watching. Made free on GitHub Actions, **not ElevenLabs**. Plain Kokoro was turned down, because it can't act.
+- Same rules as every episode: cold open, cliffhanger, series intro, story, questions to the child, heart-to-heart ending.
+
 ## Render and publish
 - Render: push `render/sci-*` (ids in `episodes.txt`) → "Series re-render". Publish: `publish/sci-*` → "Science
   publish" (old files at `orig/sci/`). Update `sci.json` `len`.
