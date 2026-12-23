@@ -16,6 +16,7 @@ import numpy as np
 from scipy.signal import welch, stft
 
 TONE_DB = 60.0     # a line this far above the local median (dB) above 5 kHz is a whine...
+SILENT = 1e-4      # a stretch that never gets above -80 dBFS is silence: nobody hears what is in it (the faded end of mon14)
 TONE_NEAR = 15.0   # ...when it is also loud: within this many dB of the loudest part of the sound at that moment
 TONE_MIN_S = 0.3   # ...if it lasts at least this long in total (short dings and pings are fine)
 AIR_MAX = 0.03     # max share of energy above 11 kHz
@@ -97,7 +98,7 @@ def check_mix(st, sr, label='soundtrack'):
     n = int(10 * sr)
     for a in range(0, len(x), n):
         w = x[a:a + n]
-        if len(w) < sr:
+        if len(w) < sr or np.abs(w).max() < SILENT:
             continue
         p = problems(measure(w, sr))
         if p:
