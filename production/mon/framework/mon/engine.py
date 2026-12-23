@@ -569,10 +569,11 @@ def overlays(ctx, ep, s, tl):
     if s.name == 'season' and ep.season_end:
         n = ep.season_end
         level = lambda k: LEVELS[k - 1] if k <= len(LEVELS) else f'Season {k}'
-        text_block(ctx, f'End of {level(n)}', 'Yatra One', 104, 560, '#ffe0a6', smooth((tl - 0.5) / 0.9), outline=14)
+        text_block(ctx, f'End of {level(n)}', 'Yatra One', 104 if len(level(n)) < 10 else 78, 560,   # one line, so it stays clear of the thanks
+                   '#ffe0a6', smooth((tl - 0.5) / 0.9), outline=14)
         y = text_block(ctx, getattr(ep, 'season_thanks', 'Thank you for walking the alley with Whisker and Tiger.'), 'Kalam', 58, 700, '#fff1d6',
                        smooth((tl - 1.4) / 0.9), weight=cairo.FONT_WEIGHT_BOLD, outline=10, lh=1.22, maxw=780)
-        text_block(ctx, f'The Way goes on. See you in {level(n + 1)}.', 'Cormorant Garamond', 58, y + 50, '#ffd9a0',
+        text_block(ctx, f'The Way goes on. See you in {level(n + 1)}.' if n < len(LEVELS) else getattr(ep, 'series_end', 'The Way goes on.'), 'Cormorant Garamond', 58, y + 50, '#ffd9a0',
                    smooth((tl - 2.8) / 0.9), slant=cairo.FONT_SLANT_ITALIC, weight=cairo.FONT_WEIGHT_BOLD, outline=8, maxw=780)
         return
     if s.name == 'end':
@@ -580,12 +581,12 @@ def overlays(ctx, ep, s, tl):
             k = 1 - smooth((tl - (s.dur - 0.6)) / 0.6)
             text_block(ctx, ep.nugget, 'Kalam', 80, 560, '#fff1d6', k * smooth((tl - 0.6) / 0.8),
                        weight=cairo.FONT_WEIGHT_BOLD, outline=12, lh=1.15)
-            text_block(ctx, ep.nugget_sub, 'Inter', 44, 940, '#f6efe4', k * smooth((tl - 2.6) / 0.8), outline=7, lh=1.35,
+            text_block(ctx, ep.nugget_sub, 'Inter', 44, getattr(ep, 'sub_y', 940), '#f6efe4', k * smooth((tl - 2.6) / 0.8), outline=7, lh=1.35,
                        maxw=800)
             return
         text_block(ctx, ep.nugget, 'Kalam', 80, 560, '#fff1d6', smooth((tl - 0.6) / 0.8),
                    weight=cairo.FONT_WEIGHT_BOLD, outline=12, lh=1.15)
-        text_block(ctx, ep.nugget_sub, 'Inter', 44, 940, '#f6efe4', smooth((tl - 2.6) / 0.8), outline=7, lh=1.35,
+        text_block(ctx, ep.nugget_sub, 'Inter', 44, getattr(ep, 'sub_y', 940), '#f6efe4', smooth((tl - 2.6) / 0.8), outline=7, lh=1.35,
                    maxw=800)
         if ep.source:
             text_block(ctx, 'inspired by the ' + ep.source, 'Cormorant Garamond', 42, 330, '#ffe6c0',

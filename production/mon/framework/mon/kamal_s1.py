@@ -538,7 +538,7 @@ ICONS = {
     'note': lambda c, x, y, s, t, a, it: money_note(c, x, y, s, it.get('val', '100'), it.get('sym', '₹'), it.get('col'),
                                                     it.get('ang', 0.0), face=it.get('face', False), t=t),
     'coin': lambda c, x, y, s, t, a, it: rupee_coin(c, x, y, s, it.get('val', '10')),
-    'gullak': lambda c, x, y, s, t, a, it: gullak(c, x, y, s, t),
+    'gullak': lambda c, x, y, s, t, a, it: gullak(c, x, y, s, t, 0.0, it.get('col')),
     'tiffin': lambda c, x, y, s, t, a, it: tiffin(c, x, y, s),
     'book': lambda c, x, y, s, t, a, it: account_book(c, x, y, s, it.get('title', 'ACCOUNT'), it.get('rows', ())),
     'passbook': lambda c, x, y, s, t, a, it: passbook(c, x, y, s, it.get('rows', ())),
@@ -621,9 +621,9 @@ def cards(ctx, t, items=(), k=0.0, title='', title_k=None, hl=None, cross=(), ci
     _glow_back(ctx, t)
     if words:
         for i, (wd, sub) in enumerate(words):
-            a = smooth(min(1, max(0, wk - i)) * 1.6)
+            a = smooth(min(1, max(0, wk - i - (0.22 if i else 0))) * 2.0)   # after the word before it has gone
             if i < len(words) - 1:
-                a *= 1 - smooth(min(1, max(0, wk - i - 1)) * 1.6)
+                a *= 1 - smooth(min(1, max(0, wk - i - 1)) * 4.5)
             if a <= 0.01:
                 continue
             y = 1150
@@ -705,20 +705,21 @@ def cards(ctx, t, items=(), k=0.0, title='', title_k=None, hl=None, cross=(), ci
 
 
 # ---------------------------------------------------------------- sets: Bharosa Bank at the colony gate, Mumma's kitchen
-def bharosa(ctx, t, sky_tod='dusk', atm_notes=0.0, atm_light=1.0, inside=False, **kw):
+def bharosa(ctx, t, sky_tod='dusk', atm_notes=0.0, atm_light=1.0, inside=False, sign_up=0, **kw):
     """The Bharosa Bank branch at the colony gate: green signboard, the branch door on the left, the glass ATM room
-    on the right (its machine at x 760, base y 1600). inside=True: the cashier's counter inside the branch."""
+    on the right (its machine at x 760, base y 1600). inside=True: the cashier's counter inside the branch. sign_up: the
+    signboard this much higher, so captions don't cover it in a wide shot."""
     if inside:
         ctx.rectangle(-400, -700, W + 800, H + 1400)
         ctx.set_source(lin_grad(0, 0, 0, 1500, [(0, '#e9e4d6'), (1, '#d8d0bc')]))
         ctx.fill()
-        ctx.rectangle(-400, 1500, W + 800, 900)
+        ctx.rectangle(-400, 1500, W + 800, 1600)
         setc(ctx, '#b9a88a')
         ctx.fill()
-        _rr(ctx, 120, 360, 840, 150, 14)
+        _rr(ctx, 120, 360 - sign_up, 840, 150, 14)
         fill_stroke(ctx, '#1f7a5a', 6, LINE)
-        _text(ctx, 'BHAROSA BANK', 540, 425, 64, '#fff4d0', font='Inter', bold=True, outline='#0c3a2a', ow=5)
-        _text(ctx, 'CASH · DEPOSIT · WITHDRAWAL', 540, 482, 30, '#f4d35e', font='Inter', bold=True)
+        _text(ctx, 'BHAROSA BANK', 540, 425 - sign_up, 64, '#fff4d0', font='Inter', bold=True, outline='#0c3a2a', ow=5)
+        _text(ctx, 'CASH · DEPOSIT · WITHDRAWAL', 540, 482 - sign_up, 30, '#f4d35e', font='Inter', bold=True)
         ctx.rectangle(-100, 1180, W + 200, 330)   # counter
         ctx.set_source(lin_grad(0, 1180, 0, 1510, [(0, '#a8784a'), (1, '#7a5230')]))
         ctx.fill_preserve()
@@ -738,7 +739,7 @@ def bharosa(ctx, t, sky_tod='dusk', atm_notes=0.0, atm_light=1.0, inside=False, 
             money_note(ctx, 490 + k * 50, 1110, 0.45, ('100', '50', '200')[k], ang=0.1 * (k - 1))
         return
     sky(ctx, t, sky_tod)
-    ctx.rectangle(-400, 1500, W + 800, 900)   # pavement
+    ctx.rectangle(-600, 1500, W + 1200, 1500)   # pavement
     ctx.set_source(lin_grad(0, 1500, 0, 2400, [(0, '#b8b2a6'), (1, '#8a8478')]))
     ctx.fill()
     for k in range(-3, 12):
@@ -747,15 +748,18 @@ def bharosa(ctx, t, sky_tod='dusk', atm_notes=0.0, atm_light=1.0, inside=False, 
     setc(ctx, (0.3, 0.3, 0.3, 0.2))
     ctx.set_line_width(3)
     ctx.stroke()
-    scisets._plaster(ctx, -400, 300, W + 400, 1200, '#efe6d2', seed=9, blot=0.04)
-    _rr(ctx, 60, 330, 960, 170, 16)   # signboard
-    ctx.set_source(lin_grad(0, 330, 0, 500, [(0, '#1f7a5a'), (1, '#145a42')]))
+    ctx.rectangle(-600, 300 - sign_up, W + 1200, 1200 + sign_up)   # the wall goes on past both edges (a wide shot showed black there)
+    setc(ctx, '#efe6d2')
+    ctx.fill()
+    scisets._plaster(ctx, -400, 300 - sign_up, W + 800, 1200 + sign_up, '#efe6d2', seed=9, blot=0.04)
+    _rr(ctx, 60, 330 - sign_up, 960, 170, 16)   # signboard
+    ctx.set_source(lin_grad(0, 330 - sign_up, 0, 500 - sign_up, [(0, '#1f7a5a'), (1, '#145a42')]))
     ctx.fill_preserve()
     setc(ctx, LINE)
     ctx.set_line_width(6)
     ctx.stroke()
-    _text(ctx, 'BHAROSA BANK', 540, 400, 72, '#fff4d0', font='Inter', bold=True, outline='#0c3a2a', ow=5)
-    _text(ctx, 'Kamal Vihar Branch', 540, 465, 36, '#f4d35e', font='Kalam', bold=True)
+    _text(ctx, 'BHAROSA BANK', 540, 400 - sign_up, 72, '#fff4d0', font='Inter', bold=True, outline='#0c3a2a', ow=5)
+    _text(ctx, 'Kamal Vihar Branch', 540, 465 - sign_up, 36, '#f4d35e', font='Kalam', bold=True)
     # the branch door (left)
     ctx.rectangle(80, 640, 380, 860)
     setc(ctx, '#5a3a22')
@@ -789,7 +793,7 @@ def bharosa(ctx, t, sky_tod='dusk', atm_notes=0.0, atm_light=1.0, inside=False, 
     ctx.fill()
 
 
-def kitchen(ctx, t, tiffins=8, napkins=0.0, steam=1.0, slate_lines=('TODAY: 20 TIFFINS', 'DAL · RICE', 'SABZI · 2 ROTI'), **kw):
+def kitchen(ctx, t, tiffins=8, napkins=0.0, steam=1.0, slate_lines=('TODAY: 20 TIFFINS', 'DAL · RICE', 'SABZI · 2 ROTI'), slate_y=None, **kw):
     """Shalini's Tiffin Service: tiled wall, the stove with a pot (steam), the order slate, a counter with stacked
     steel tiffins (tiffins = how many) and a pile of napkins (napkins 0..1, how big the pile still is)."""
     ctx.rectangle(-400, -700, W + 800, H + 1400)
@@ -810,7 +814,7 @@ def kitchen(ctx, t, tiffins=8, napkins=0.0, steam=1.0, slate_lines=('TODAY: 20 T
     ctx.rectangle(-400, 1240, W + 800, 30)
     setc(ctx, '#3a3d42')
     ctx.fill()
-    slate(ctx, 250, 640, 1.0, slate_lines)
+    slate(ctx, 250, slate_y or 640, 1.0, slate_lines)
     # stove and pot, right
     _rr(ctx, 700, 1170, 300, 70, 10)
     fill_stroke(ctx, '#3a3d42', 4, LINE)

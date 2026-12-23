@@ -71,9 +71,9 @@ jobs:
       - name: Render (safe-zone check and audio check included)
         run: |
           set -euo pipefail
-          story=$(grep -l "id='$ID'" stories/*.py | head -1)
+          story=$(ls stories/${ID}_*.py | head -1)
           [ -n "$story" ] || { echo "::error::No story file for $ID"; exit 1; }
-          grep -q "tts='eleven'" "$story" || { echo "::error::$ID is not an ElevenLabs episode"; exit 1; }
+          grep -qE "tts='eleven'|from mon.lesson import" "$story" || { echo "::error::$ID is not an ElevenLabs episode"; exit 1; }
           python3 make.py "$story" voices
           dir=out/$ID
           if [ "$VARIANT" = clean ]; then export MON_CLEAN=1; dir=out/$ID-clean; fi
