@@ -1,6 +1,6 @@
 """Words and timing of the giraffe short (same rules as script_gecko.py)."""
 NAME = 'giraffe'
-JOIN = ('cliffhanger', 'f2', 'f4', 'b3', 't3', 'w1', 'r1')
+JOIN = ('cliffhanger', 'f2', 'f4', 'b3', 't3', 'd1', 'w1', 'r1')
 TITLE = ["How Nature Built It", 'GIRAFFE!']
 BEATS = [
     ('c1', ["[excited] Hop! Look! He's *jumping* for the leaves!", "[excited] Oh no, he *missed!*"], 0.9, 0.35),

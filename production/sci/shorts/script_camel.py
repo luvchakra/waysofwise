@@ -1,6 +1,6 @@
 """Words and timing of the camel short (same rules as script_gecko.py)."""
 NAME = 'camel'
-JOIN = ('cliffhanger', 'f2', 'f4', 'n3', 'b2', 'w1', 'r1')
+JOIN = ('cliffhanger', 'f2', 'f3', 'f4', 'n3', 'b2', 'w1', 'r1')
 TITLE = ["How Nature Built It", 'CAMEL!']
 BEATS = [
     ('c1', ["[excited] Uh-oh! Look! She's *sinking* in the sand!", "[excited] Oh no, *deeper!*"], 0.9, 0.35),

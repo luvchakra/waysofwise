@@ -1,6 +1,6 @@
 """Words and timing of the owl short (same rules as script_gecko.py)."""
 NAME = 'owl'
-JOIN = ('cliffhanger', 'f2', 'n3', 'e3', 'q3', 'w1', 'r1')
+JOIN = ('c1', 'cliffhanger', 'f2', 'n3', 'e3', 'q3', 'w1', 'r1')
 TITLE = ["How Nature Built It", 'OWL!']
 BEATS = [
     ('c1', ["[excited] Oops! Look! She flew right into a *branch!*", "[excited] Ouch, *again!*"], 0.9, 0.35),
