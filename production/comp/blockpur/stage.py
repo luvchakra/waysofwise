@@ -852,10 +852,12 @@ def opening(cue='arrival'):
             dict(set='title', cue=cue, cast={}, steps=[('beat', 'title', 3.0)])]
 
 
-def words():
-    """Three Tech Words cards, shown in silence for reading together, and where the lesson comes from."""
+def words(lines=''):
+    """Three Tech Words cards and where the lesson comes from. `lines`: the three lines Pixel says, 'e28 e29 e30'
+    (every finished episode has them); without them the cards are silent."""
+    cards = [('say', x) for x in lines.split()] or [('beat', w, 2.6) for w in ('w1', 'w2', 'w3')]
     return dict(set='words', cue='quiz', cast={'pixel': (13.6, 4.0)},
-                steps=[('say', 'tw'), ('beat', 'w1', 2.6), ('beat', 'w2', 2.6), ('beat', 'w3', 2.6), ('beat', 'source', 2.8)])
+                steps=[('say', 'tw')] + cards + [('beat', 'source', 2.8)])
 
 
 def ending(cast, props=()):
