@@ -1,52 +1,15 @@
-"""Draws and mixes the gecko short.
-  python3 narrate.py OUT ; python3 movie.py OUT still 10.2 25 ... ; python3 movie.py OUT video"""
-import json
+"""The gecko: scenes and sound. Words are in script_gecko.py, the characters in gecko_cast.py."""
 import math
-import os
 import random
-import subprocess
-import sys
 import cairo
 import cv2
 import numpy as np
-from clay import (W, H, Cam, Clay, Flat, blob, fill, stroke, rrect, lerp, clamp, ease, pop, mix, rgb)
-from gecko_cast import gecko, cat, paw, moth, glue_bottle, draw_tail, INK, GREEN, STRIDE
-import script_gecko as SC
+import kit
+from kit import (A, E_, S, B, SC, TOTAL, W, H, Cam, Clay, Flat, blob, fill, stroke, rrect, lerp, clamp, ease, pop, mix, rgb, ramp, keys,
+                 big_words, star, burst, night, chip, qmark)
+from gecko_cast import gecko, cat, paw, moth, glue_bottle, draw_tail, GREEN
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = sys.argv[1]
-FPS = 24
-TL = json.load(open(f'{OUT}/timeline.json'))
-B, TOTAL = TL['beats'], TL['total']
-SKIP_CAP = ('t1',)                 # the title card says these words
 LAMP = (800, 40)
-
-
-def A(b, i=0):
-    return B[b]['lines'][i]['at']
-
-
-def E_(b, i=0):
-    return B[b]['lines'][i]['end']
-
-
-def S(b):
-    return B[b]['start']
-
-
-def ramp(t, a, d):
-    return ease((t - a) / d)
-
-
-def keys(t, ks):
-    """[(time, value or tuple)] with eased moves between them."""
-    if t <= ks[0][0]:
-        return ks[0][1]
-    for (t0, v0), (t1, v1) in zip(ks, ks[1:]):
-        if t < t1:
-            u = ease((t - t0) / (t1 - t0))
-            return tuple(lerp(p, q, u) for p, q in zip(v0, v1)) if isinstance(v0, tuple) else lerp(v0, v1, u)
-    return ks[-1][1]
 
 
 # ------------------------------------------------------------------ the wall
@@ -214,132 +177,6 @@ def front_shelf(img, cam):
         k.onto(img, shadow=0.35, off=(0, 26))
 
 
-# ------------------------------------------------------------------ words
-def font(c, size):
-    c.select_font_face('Baloo 2', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
-    c.set_font_size(size)
-
-
-def chunks(text):
-    """[(word, yellow)] from *starred* text."""
-    out, on = [], False
-    for w in text.split():
-        a = w.startswith('*')
-        on = on or a
-        out.append((w.replace('*', ''), on))
-        if '*' in w[1:]:
-            on = False
-    return out
-
-
-CX, CW = 512, 690                 # captions: x 160-864, y 14%-25%, two lines at most
-
-
-def caption(img, t):
-    for bid, b in B.items():
-        if bid in SKIP_CAP:
-            continue
-        ls = b['lines']
-        for i, l in enumerate(ls):
-            nxt = ls[i + 1]['at'] if i + 1 < len(ls) else l['end'] + 0.35
-            if l['at'] - 0.05 <= t < nxt - 0.02:
-                words = chunks(l['text'])
-                with Flat(img) as c:
-                    for size in range(62, 45, -2):                   # long lines get a little smaller (never under 46)
-                        font(c, size)
-                        sp = c.text_extents('n n').x_advance - c.text_extents('nn').x_advance
-                        wd = [c.text_extents(w).x_advance for w, _ in words]
-                        rows = [list(range(len(words)))]
-                        if sum(wd) + sp * (len(wd) - 1) > CW:        # break where the two lines are most even
-                            best = min(range(1, len(words)), key=lambda n: abs(sum(wd[:n]) + sp * (n - 1) - (sum(wd[n:]) + sp * (len(wd) - n - 1))))
-                            rows = [rows[0][:best], rows[0][best:]]
-                        rw = [sum(wd[j] for j in r) + sp * (len(r) - 1) for r in rows]
-                        if max(rw) <= CW:
-                            break
-                    assert max(rw) <= CW, l['text']
-                    y0 = 385 - (len(rows) - 1) * 36
-                    k = 0.9 + 0.1 * pop((t - l['at'] + 0.05) / 0.22)
-                    c.translate(CX, 385)
-                    c.scale(k, k)
-                    c.translate(-CX, -385)
-                    pw, ph = max(rw) + 64, 72 * len(rows) + 30
-                    rrect(c, CX - pw / 2, y0 - 62, pw, ph, 26)
-                    fill(c, '#120b2a', 0.45)
-                    for q, r in enumerate(rows):
-                        x, y = CX - rw[q] / 2, y0 + q * 72
-                        for j in r:
-                            c.move_to(x, y)
-                            c.text_path(words[j][0])
-                            c.set_line_join(cairo.LINE_JOIN_ROUND)
-                            c.set_line_width(11)
-                            c.set_source_rgb(*rgb('#1b1036')[:3])
-                            c.stroke_preserve()
-                            fill(c, '#ffd23f' if words[j][1] else '#ffffff')
-                            x += wd[j] + sp
-                return
-
-
-def big_words(img, rows, t, y, sizes, cols):
-    with Flat(img) as c:
-        n = 0
-        for i, (row, size, col) in enumerate(zip(rows, sizes, cols)):
-            font(c, size)
-            y += size * 0.92 if i else 0
-            tw = c.text_extents(row).x_advance
-            x = CX - tw / 2
-            for ch in row:
-                adv = c.text_extents(ch).x_advance
-                k = pop((t - n * 0.035) / 0.3)
-                if k > 0.02 and ch != ' ':
-                    c.save()
-                    c.translate(x + adv / 2, y - size * 0.3)
-                    c.rotate(0.05 * math.sin(n * 1.7 + t * 2))
-                    c.scale(k, k)
-                    c.move_to(-adv / 2, size * 0.3)
-                    c.text_path(ch)
-                    c.set_line_join(cairo.LINE_JOIN_ROUND)
-                    c.set_line_width(size * 0.2)
-                    c.set_source_rgb(*rgb('#1b1036')[:3])
-                    c.stroke_preserve()
-                    fill(c, col)
-                    c.restore()
-                x += adv
-                n += 1
-
-
-def star(c, x, y, r, col, a=1.0, rot=0.0):
-    for i in range(8):
-        q = r if i % 2 == 0 else r * 0.36
-        an = rot + i * math.pi / 4
-        (c.move_to if i == 0 else c.line_to)(x + math.cos(an) * q, y + math.sin(an) * q)
-    c.close_path()
-    fill(c, col, a)
-
-
-def burst(img, cam, x, y, u, n=10, r=150, seed=1, cols=('#ffd23f', '#ffffff', '#ff9ab0')):
-    if not 0 < u < 1:
-        return
-    q = random.Random(seed)
-    with Flat(img, cam) as c:
-        for i in range(n):
-            a = i / n * 6.283 + q.uniform(-0.2, 0.2)
-            d = r * (1 - (1 - u) ** 3) * q.uniform(0.75, 1.15)
-            star(c, x + math.cos(a) * d, y + math.sin(a) * d, 24 * (1 - u) + 5, cols[i % len(cols)], 1 - u * u, a)
-
-
-def night(img, k, holes=()):
-    """Darkens the picture by k; holes (screen x, y, radius) stay lighter."""
-    if k < 0.01:
-        return
-    m = np.full((H // 8, W // 8), 1.0, np.float32)
-    yy, xx = np.mgrid[0:H // 8, 0:W // 8].astype(np.float32) * 8
-    for x, y, r in holes:
-        m *= 1 - 0.8 * np.exp(-((xx - x) ** 2 + (yy - y) ** 2) / (2 * r * r))
-    m = cv2.resize(m, (W, H))
-    f = cv2.merge([1 - k * 0.72 * m, 1 - k * 0.86 * m, 1 - k * 0.92 * m])
-    img[:] = cv2.multiply(img, f, dtype=cv2.CV_8U)
-
-
 def lens(img, u, press, t):
     """The magnifying glass on one toe: a forest of tiny hairs that press on to the wall."""
     if u < 0.02:
@@ -379,39 +216,6 @@ def lens(img, u, press, t):
         c.fill()
         blob(c, x - 130, y - 235, 90, 34, -0.5)
         fill(c, '#ffffff', 0.16)
-
-
-def chip(img, text, x, y, u, col='#ffd23f'):
-    if u < 0.02:
-        return
-    with Flat(img) as c:
-        font(c, 60)
-        w = c.text_extents(text).x_advance
-        c.translate(x, y)
-        c.scale(pop(u), pop(u))
-        rrect(c, -w / 2 - 34, -48, w + 68, 96, 48)
-        fill(c, col)
-        c.move_to(-w / 2, 21)
-        c.text_path(text)
-        fill(c, '#1b1036')
-
-
-def qmark(img, cam, x, y, t):
-    u = pop(t / 0.35) * (1 - ramp(t, 1.7, 0.25))
-    if u < 0.03:
-        return
-    with Flat(img, cam) as c:
-        c.translate(x, y + 8 * math.sin(t * 5))
-        c.rotate(0.14 * math.sin(t * 4))
-        c.scale(u, u)
-        font(c, 210)
-        c.move_to(-c.text_extents('?').x_advance / 2, 70)
-        c.text_path('?')
-        c.set_line_width(34)
-        c.set_line_join(cairo.LINE_JOIN_ROUND)
-        c.set_source_rgb(*rgb('#1b1036')[:3])
-        c.stroke_preserve()
-        fill(c, '#ffd23f')
 
 
 # ------------------------------------------------------------------ the story
@@ -711,101 +515,23 @@ def frame(t):
     night(img, dark, holes)
     for f in top:
         f()
-    v = (t - S('r1')) / 0.4                                          # a yellow circle closes over the lamp and opens on his spot
-    if -1 < v < 1:
-        with Flat(img) as c:
-            blob(c, 540, 960, 1150 * ease(1 + min(v, 0)), 1150 * ease(1 + min(v, 0)))
-            if v > 0:
-                c.new_sub_path()
-                c.arc_negative(540, 960, 1150 * ease(v), 2 * math.pi, 0)
-                c.set_fill_rule(cairo.FILL_RULE_EVEN_ODD)
-            fill(c, '#ffd23f')
-    caption(img, t)
-    fade = min(1, t / 0.3) * (1 - ramp(t, TOTAL - 1.0, 0.95))
-    if t > S('t1') - 0.01 and t < S('t1') + 0.35:                    # opens out of the white circle of the intro
-        cv2.addWeighted(img, clamp((t - S('t1')) / 0.35), np.full_like(img, 255), 1 - clamp((t - S('t1')) / 0.35), 0, dst=img)
-    if fade < 1:
-        img[:] = cv2.convertScaleAbs(img, alpha=fade)
+    kit.iris(img, t, S('r1'))
     return img
 
 
 # ------------------------------------------------------------------ sound
-def audio(path):
-    os.environ['SCI_MUSIC'] = 'files'
-    sys.path.insert(0, os.path.join(HERE, '..', 'framework'))
-    import soundfile as sf
-    from sci import score
-    m = score.Mix(TOTAL, 3)
-    m.cues = np.zeros(m.N)
-    for name, a, b in (('twist', 0.1, S('intro') - 0.1), ('playful', S('t1') + 0.3, A('f2', 1)), ('discovery', A('f3', 1) - 0.2, S('e1')),
-                       ('reveal', S('k1'), A('k3', 2) + 0.5), ('triumph', A('r2'), S('h1')), ('wise', S('h1') + 0.1, TOTAL)):
-        m.cue(score.cue_file(name), a, b)              # each once, at a mood change, then silence
-    intro = f'{OUT}/intro.wav'
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{HERE}/../framework/eleven/intro.mp4', '-ac', '1', '-ar', str(score.SR), intro], check=True)
-    ia, _ = sf.read(intro)
-    m.add(m.cues, S('intro'), ia * 0.42 / (np.abs(ia).max() + 1e-9))
-    fx = [(A('c1') - 0.4, 'slide_down'), (A('c1', 1) - 0.1, 'slide_down'), (E_('c2', 1), 'thud'), (E_('cliffhanger', 1) + 0.15, 'gulp'), (A('t1') - 0.1, 'pop'),
+def cues():
+    return (('twist', 0.1, S('intro') - 0.1), ('playful', S('t1') + 0.3, A('f2', 1)), ('discovery', A('f3', 1) - 0.2, S('e1')),
+                       ('reveal', S('k1'), A('k3', 2) + 0.5), ('triumph', A('r2'), S('h1')), ('wise', S('h1') + 0.1, TOTAL))              # each once, at a mood change, then silence
+
+
+def fx():
+    out = [(A('c1') - 0.4, 'slide_down'), (A('c1', 1) - 0.1, 'slide_down'), (E_('c2', 1), 'thud'), (E_('cliffhanger', 1) + 0.15, 'gulp'), (A('t1') - 0.1, 'pop'),
           (A('f1', 1) + 1.5, 'tiptoe'), (A('f2') + 0.55, 'splash'), (A('f2', 2) + 1.35, 'boing'), (A('f3') + 0.35, 'pop'), (A('f3') + 0.5, 'pop'), (A('f3', 1) + 0.1, 'whoosh'),
           (E_('f4', 1) + 0.1, 'ding'), (A('e1') + 0.3, 'click'), (A('e2') + 0.6, 'pop'), (A('e2') + 0.75, 'pop'), (E_('e2', 1), 'sparkle'), (E_('d2') + 0.15, 'tiptoe'),
           (E_('d3', 1) + 0.25, 'ting'), (E_('k1') + 0.02, 'meow'), (E_('k2') - 0.75, 'pop'), (E_('k2') - 0.7, 'boing'), (E_('k4', 1) - 0.4, 'sparkle'), (A('w2') + 0.1, 'clap'),
           (E_('w2', 1) + 0.1, 'gulp'), (A('r1', 3) + 0.2, 'boing'), (A('r2') + 0.1, 'sparkle')]
     for i in (0, 1):
         a, e = A('f6', i), E_('f6', i)
-        fx += [(a + (e - a) * 0.55 + 0.14, 'pop')]
-    for t, n in fx:
-        m.sfx_at(t, n)
-    for b in B.values():
-        for l in b['lines']:
-            m.voice(l['at'], f"{OUT}/vo/{l['file']}", -2 if l['mood'] == 'hush' else 0)
-    m.master(path)
-
-
-def picture(t, cap=None):
-    a = S('intro')
-    if a <= t < a + SC.INTRO:                          # the series intro, as it is
-        if picture.intro is None:
-            v = cv2.VideoCapture(f'{HERE}/../framework/eleven/intro.mp4')
-            picture.intro = []
-            while True:
-                ok, f = v.read()
-                if not ok:
-                    break
-                picture.intro.append(cv2.imencode('.jpg', f, [1, 95])[1])
-        i = min(len(picture.intro) - 1, int((t - a) * 24))
-        return cv2.imdecode(picture.intro[i], 1)
-    return frame(t)
-
-
-picture.intro = None
-
-
-def part(k, n):
-    N = int(TOTAL * FPS)
-    a, b = N * k // n, N * (k + 1) // n
-    p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264',
-                          '-preset', 'veryfast', '-crf', '17', '-pix_fmt', 'yuv420p', '-threads', '1', f'{OUT}/part{k}.mp4'], stdin=subprocess.PIPE)
-    for i in range(a, b):
-        p.stdin.write(picture(i / FPS).tobytes())
-    p.stdin.close()
-    assert p.wait() == 0
-
-
-if __name__ == '__main__':
-    mode = sys.argv[2]
-    if mode == 'still':
-        ims = [cv2.resize(picture(float(x)), (360, 640), interpolation=cv2.INTER_AREA) for x in sys.argv[3:]]
-        while len(ims) % 6 and len(ims) > 6:
-            ims.append(np.zeros_like(ims[0]))
-        cv2.imwrite(f'{OUT}/stills.png', np.vstack([np.hstack(ims[i:i + 6]) for i in range(0, len(ims), 6)]))
-    elif mode == 'part':
-        part(int(sys.argv[3]), int(sys.argv[4]))
-    elif mode == 'audio':
-        audio(f'{OUT}/mix.wav')
-    elif mode == 'video':
-        n = os.cpu_count()
-        ps = [subprocess.Popen([sys.executable, __file__, OUT, 'part', str(k), str(n)]) for k in range(n)]
-        audio(f'{OUT}/mix.wav')
-        assert all(p.wait() == 0 for p in ps)
-        open(f'{OUT}/parts.txt', 'w').write(''.join(f"file 'part{k}.mp4'\n" for k in range(n)))
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', f'{OUT}/parts.txt', '-i', f'{OUT}/mix.wav', '-c:v', 'copy', '-af', 'loudnorm=I=-15:TP=-1.5:LRA=11',
-                        '-ar', '44100', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', '-shortest', f'{OUT}/gecko.mp4'], check=True)
+        out += [(a + (e - a) * 0.55 + 0.14, 'pop')]
+    return out

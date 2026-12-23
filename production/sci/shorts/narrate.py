@@ -1,15 +1,14 @@
 """Puts the narrator's lines (voice/<episode>/*.flac, made by act.py) on the timeline: OUT/vo/*.wav and OUT/timeline.json.
-  python3 narrate.py OUT"""
+  python3 narrate.py NAME OUT"""
 import json
 import os
 import re
 import sys
 import numpy as np
 import soundfile as sf
-import script_gecko as SC
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = sys.argv[1] if len(sys.argv) > 1 else 'out'
+SC, OUT = __import__(f'script_{sys.argv[1]}'), sys.argv[2]
 GAP = 0.42
 
 os.makedirs(f'{OUT}/vo', exist_ok=True)
