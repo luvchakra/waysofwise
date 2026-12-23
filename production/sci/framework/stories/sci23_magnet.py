@@ -9,7 +9,7 @@ EP = Episode(
     source='', tod='morning', rain=False, seed=53, title_hold=2.4)
 bind(EP)
 school(EP, ('Class 8 Science · Curiosity', 'Chapter 4: Electricity: Magnetic and Heating Effects'))
-EP.poster_t = 4.0
+EP.poster_t = 97.7
 
 EP.lines([
     ('n1', 'narrator', "Crash! A whole box of paper clips, all over the kitchen."),
