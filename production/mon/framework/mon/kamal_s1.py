@@ -805,7 +805,7 @@ def kitchen(ctx, t, tiffins=8, napkins=0.0, steam=1.0, slate_lines=('TODAY: 20 T
     setc(ctx, (0.75, 0.62, 0.45, 0.22))
     ctx.set_line_width(2)
     ctx.stroke()
-    ctx.rectangle(-400, 1560, W + 800, 900)   # floor
+    ctx.rectangle(-400, 1560, W + 800, 1600)   # floor
     setc(ctx, '#c9a77a')
     ctx.fill()
     ctx.rectangle(-400, 1260, W + 800, 300)   # counter
