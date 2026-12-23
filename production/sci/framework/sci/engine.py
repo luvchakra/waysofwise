@@ -542,8 +542,9 @@ def overlays(ctx, ep, s, tl):
         half = len(words) // 2 if len(words) > 3 else 0
         top, big = (' '.join(words[:half]), ' '.join(words[half:])) if half else ('', ep.title)
         text_block(ctx, top, 'Yatra One', 70, 470, '#fff1d6', a, outline=10)
-        text_block(ctx, big, 'Yatra One', 116, 600, '#ffe0a6', a, outline=14, lh=1.05)
-        text_block(ctx, ep.subtitle, 'Kalam', 50, 600 + 116 * 1.05 * (1 if len(big) < 15 else 2) + 10, '#fff6e6',
+        end = text_block(ctx, big, 'Yatra One', 116, 600, '#ffe0a6', a, outline=14, lh=1.05)
+        rows = 2 if len(big) >= 15 or end - 600 > 116 * 1.05 * 1.3 else 1   # wide letters can wrap a short title too
+        text_block(ctx, ep.subtitle, 'Kalam', 50, 600 + 116 * 1.05 * rows + 10, '#fff6e6',
                    a * smooth((tl - 0.5) / 0.7), outline=8)
         return
     if s.name == 'source':
