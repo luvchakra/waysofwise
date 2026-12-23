@@ -10,7 +10,7 @@ In the shop nobody stands in front of the PC screen (Mausa-ji sits on the desk l
 """
 ID = 'cmp04'
 TITLE = 'Ye Button Kya Karta Hai?'
-SEASON_LINE = 'Season 1 \u00b7 Episode 4'
+SEASON_LINE = 'Basic \u00b7 Episode 4'
 SOURCE = ['From the textbook', 'Class 3 to 5 Computer books, Input and Output Devices',
           'Also: using icons safely (most Class 2 to 4 books)']
 WORDS = [('Input', 'goes INTO the computer'), ('Output', 'comes OUT of the computer'),

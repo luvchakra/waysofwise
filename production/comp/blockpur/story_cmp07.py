@@ -13,7 +13,7 @@ Rafiq Chacha far left).
 """
 ID = 'cmp07'
 TITLE = 'The Map That Left Things Out'
-SEASON_LINE = 'Season 1 \u00b7 Episode 7'
+SEASON_LINE = 'Basic \u00b7 Episode 7'
 SOURCE = ['From the textbook', 'Class 6 to 8 Computer Science, Computational Thinking: Abstraction',
           'Also: Geography, Maps, Sketches and Symbols (NCERT Class 6)']
 WORDS = [('Abstraction', 'keep only what matters, leave the rest out'), ('Detail', 'a small part you may or may not need'),
