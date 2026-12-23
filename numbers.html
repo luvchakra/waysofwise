@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="site.css">
-<script src="config.js?v=20261223a"></script>
+<script src="config.js?v=20261223b"></script>
 <script src="gate.js?v=20261215a" data-guard></script>
 <script src="auth.js?v=20261215a"></script>
 <script src="progress.js?v=20261215a"></script>
@@ -74,7 +74,7 @@ body[data-s=whisker]{--c:#f7882f}body[data-s=vedas]{--c:#8e7dff}body[data-s=scie
 <main class="page" id="top">
  <section class="hero"><img class="bg" id="bg" alt="" src="img/num/num01.webp"><div class="in"><span class="av"><img src="img/home/numbers.webp" alt=""></span><div><h1>The Ways of Numbers</h1><p class="ct" id="ct">&nbsp;</p></div></div>
   <p class="line">A talking zero, a cheeky squirrel and a shop full of laddoos. Can you count faster than Babloo?</p><div class="acts"><a class="btn acc" id="play" href="#">&#9654; <span id="playt">Play</span></a></div></section>
- <nav class="chips stick" id="chips" aria-label="Seasons"></nav>
+ <nav class="chips stick" id="chips" aria-label="Levels"></nav>
  <div id="list"><div class="wl" role="status" aria-label="Loading"><img src="/img/logo/mark.svg" alt="" width="60" height="60"></div></div>
 </main>
 <nav class="tabbar" aria-label="Site"><a href="/"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="/whisker"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l4 4h8l4-4v9a8 7 0 01-16 0z"/><circle cx="9" cy="12.5" r="1" fill="currentColor"/><circle cx="15" cy="12.5" r="1" fill="currentColor"/></svg><span>Whisker</span></a><a href="/vedas"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1 6.5-1 9 1 2.5-2 6-2 9-1v13c-3-1-6.5-1-9 1-2.5-2-6-2-9-1z"/><path d="M12 6.5v13"/></svg><span>Vedas</span></a><a href="/superstitions"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.4 9.3A1.8 1.8 0 006.2 21h11.6a1.8 1.8 0 001.6-2.7L14 9V3"/><path d="M7.5 15h9"/></svg><span>Superstitions</span></a><a href="/english"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l4.5-13h1L13 19"/><path d="M4.8 14.5h6.4"/><path d="M15 12.5a3 3 0 106 0v-1a3 3 0 00-6 0zM21 9.5V19"/></svg><span>English</span></a><a href="/science"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><span>Science</span></a><a href="/computers"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Computers</span></a><a href="/numbers" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v6M4 7h6M14 7h6M5 15l4 4M9 15l-4 4M14 16h6M14 19h6"/></svg><span>Numbers</span></a><a href="/money"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 7.5h7M8.5 10.5h7M10 7.5c3.5 0 3.5 6-1.5 6l5 4"/></svg><span>Money</span></a><a href="/library"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M20 7v10"/><path d="M8 9.5l4.5 2.5L8 14.5z" fill="currentColor"/></svg><span>Library</span></a></nav>
@@ -83,26 +83,26 @@ body[data-s=whisker]{--c:#f7882f}body[data-s=vedas]{--c:#8e7dff}body[data-s=scie
 const KEY = 'num';
 /* every planned season with its episode titles; seasons with no episode out yet show under On the way */
 const SEASONS = [
- {n: 1, theme: "Basic Maths (Classes 1 to 5)", eps: 10, plan: ["Shunya Is Not Nothing", "Uh-Oh! Babloo Runs the Shop", "The Laddoo Order", "Half for You, Half for Me", "The Missing Kilo", "The Samosa Is a Triangle", "How Long Is a Cricket Pitch?", "Babloo Is Late Again", "The Rangoli Code", "Gilli's Peanut Problem"]},
- {n: 2, theme: "Intermediate Maths (Classes 6 to 8)", eps: 10, plan: ["Below Zero", "Prime Time", "When Do the Vans Meet?", "Dadi's Chai Formula", "The 50% Sale Trick", "Fencing Gilli's Garden", "The Kite Angle", "The Mystery Box Called x", "Babloo's Batting Average", "Rice on a Chessboard"]},
- {n: 3, theme: "Advanced Maths (Classes 9 to 12)", eps: 10, plan: ["The Number That Never Ends", "Baudhayana's Rope", "The Line That Predicts the Bill", "The Curve of a Six", "Who Wins the Toss?", "How Tall Is the Neem Tree?", "Gilli's Savings Plan", "Aryabhata's Wheel", "How Fast Is the Ball Right Now?", "Shunya Meets Ananta"]}];
+ {n: 1, name: "Basic", theme: "Classes 1 to 5", eps: 10, plan: ["Shunya Is Not Nothing", "Uh-Oh! Babloo Runs the Shop", "The Laddoo Order", "Half for You, Half for Me", "The Missing Kilo", "The Samosa Is a Triangle", "How Long Is a Cricket Pitch?", "Babloo Is Late Again", "The Rangoli Code", "Gilli's Peanut Problem"]},
+ {n: 2, name: "Intermediate", theme: "Classes 6 to 8", eps: 10, plan: ["Below Zero", "Prime Time", "When Do the Vans Meet?", "Dadi's Chai Formula", "The 50% Sale Trick", "Fencing Gilli's Garden", "The Kite Angle", "The Mystery Box Called x", "Babloo's Batting Average", "Rice on a Chessboard"]},
+ {n: 3, name: "Advanced", theme: "Classes 9 to 12", eps: 10, plan: ["The Number That Never Ends", "Baudhayana's Rope", "The Line That Predicts the Bill", "The Curve of a Six", "Who Wins the Toss?", "How Tall Is the Neem Tree?", "Gilli's Savings Plan", "Aryabhata's Wheel", "How Fast Is the Ball Right Now?", "Shunya Meets Ananta"]}];
 const B = window.WOTW_BROWSE, P = window.WOTW_PROG, esc = B.esc, $ = id => document.getElementById(id);
 B.load(KEY).then(l => {
  if (!l.length){ $('list').innerHTML = '<p class="empty">Could not load the episodes. Reload the page.</p>'; return; }
  const by = n => l.filter(e => e.s === n), live = SEASONS.filter(s => by(s.n).length);
- $('ct').textContent = `${l.length} episode${l.length > 1 ? 's' : ''} · ${live.length} season${live.length > 1 ? 's' : ''} out${SEASONS.length > live.length ? ` · ${SEASONS.length - live.length} on the way` : ''}`;
- $('chips').innerHTML = SEASONS.map(s => `<a href="#s${s.n}" class="${by(s.n).length ? '' : 'off'}">Season ${s.n}</a>`).join('');
+ $('ct').textContent = `${l.length} episode${l.length > 1 ? 's' : ''} · ${live.length} level${live.length > 1 ? 's' : ''} out${SEASONS.length > live.length ? ` · ${SEASONS.length - live.length} on the way` : ''}`;
+ $('chips').innerHTML = SEASONS.map(s => `<a href="#s${s.n}" class="${by(s.n).length ? '' : 'off'}">${s.name}</a>`).join('');
  const soon = SEASONS.filter(s => !by(s.n).length);
  $('list').innerHTML = live.map(s => {
   const eps = by(s.n), out = new Set(eps.map(e => e.ep));
   /* planned titles not out yet, numbered as in the plan */
   const todo = (s.plan || []).map((t, i) => [t, i]).filter(([, i]) => !out.has(i + 1));
-  return `<section class="sea" id="s${s.n}"><h2><span>Season ${s.n}</span>${esc(s.theme)}</h2><p>${eps.length} of ${s.eps} episodes</p><div class="grid">${eps.map(e => B.card(e, `Episode ${e.ep}`)).join('')}</div>${todo.length ? `<div class="next"><h3>Coming next</h3><ol>${todo.map(([t, i]) => `<li value="${i + 1}">${esc(t)}</li>`).join('')}</ol></div>` : ''}</section>`;
- }).join('') + (soon.length ? `<section class="later"><h2>On the way</h2>${soon.map(s => `<div class="soon" id="s${s.n}"><span>Season ${s.n} · ${s.eps} episodes planned</span><h3>${esc(s.theme)}</h3>${s.plan ? `<ol>${s.plan.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}</div>`).join('')}</section>` : '');
+  return `<section class="sea" id="s${s.n}"><h2><span>${s.theme}</span>${s.name}</h2><p>${eps.length} of ${s.eps} episodes</p><div class="grid">${eps.map(e => B.card(e, `Episode ${e.ep}`)).join('')}</div>${todo.length ? `<div class="next"><h3>Coming next</h3><ol>${todo.map(([t, i]) => `<li value="${i + 1}">${esc(t)}</li>`).join('')}</ol></div>` : ''}</section>`;
+ }).join('') + (soon.length ? `<section class="later"><h2>On the way</h2>${soon.map(s => `<div class="soon" id="s${s.n}"><span>${s.theme} · ${s.eps} episodes planned</span><h3>${s.name}</h3>${s.plan ? `<ol>${s.plan.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}</div>`).join('')}</section>` : '');
  /* Play: the episode this viewer is part-way through, else the first one not finished */
  const g = id => P && P.get(id), mid = l.find(e => g(e.id) && !g(e.id).c && g(e.id).p > 5), next = mid || l.find(e => !(g(e.id) && g(e.id).c)) || l[0];
  const pl = $('play'); pl.href = next.url; if (/^https:/.test(next.url)){ pl.target = '_blank'; pl.rel = 'noopener'; }
- $('playt').textContent = mid ? `Resume S${next.s} E${next.ep}` : next === l[0] ? 'Play from the start' : `Play S${next.s} E${next.ep}`;
+ $('playt').textContent = mid ? `Resume ${window.WOTW.epTag(KEY, next.s, next.ep)}` : next === l[0] ? 'Play from the start' : `Play ${window.WOTW.epTag(KEY, next.s, next.ep)}`;
  /* highlight the chip of the season in view */
  const chips = [...$('chips').children];
  if ('IntersectionObserver' in window){

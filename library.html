@@ -54,7 +54,7 @@ h3{font:600 14px Inter,sans-serif;color:var(--mute);margin:18px 0 10px;text-tran
 .toast.on{opacity:1}
 [hidden]{display:none!important}
 </style>
-<script src="config.js?v=20261223a"></script>
+<script src="config.js?v=20261223b"></script>
 <script src="gate.js?v=20261215a" data-guard></script>
 <script src="auth.js?v=20261215a"></script>
 <script src="progress.js?v=20261215a"></script>
@@ -100,11 +100,11 @@ async function catalog(){
  for (const e of w) if (e && e.video) M[e.id] = {...e, show: 'Whisker', s: Math.ceil(e.n / 12), ep: e.n - (Math.ceil(e.n / 12) - 1) * 12, url: `/season?s=${Math.ceil(e.n / 12)}#${e.id}`};
  for (const e of s) if (e && e.video) M[e.id] = {...e, show: 'Superstitions', s: e.season || 1, ep: e.n, url: C.SCIENCE_ON_SITE ? `/season?s=${e.season || 1}&series=superstitions#${e.id}` : e.artifact};
  for (const e of v) if (e && e.video) M[e.id] = {...e, show: 'Vedas', s: e.season || 1, ep: e.n, url: C.VEDAS_ON_SITE ? `/season?s=${e.season || 1}&series=vedas#${e.id}` : e.artifact};
- for (const e of g) if (e && e.video) M[e.id] = {...e, show: 'English', s: e.season || 1, ep: e.n, url: C.ENG_ON_SITE ? `/season?s=${e.season || 1}&series=eng#${e.id}` : e.artifact};
- for (const e of x) if (e && e.video) M[e.id] = {...e, show: 'Science', s: e.season || 1, ep: e.n, url: C.SCI_ON_SITE ? `/season?s=${e.season || 1}&series=sci#${e.id}` : e.artifact};
- for (const e of cp) if (e && e.video) M[e.id] = {...e, show: 'Computers', s: e.season || 1, ep: e.n, url: C.COMP_ON_SITE ? `/season?s=${e.season || 1}&series=comp#${e.id}` : e.artifact};
- for (const e of nm) if (e && e.video) M[e.id] = {...e, show: 'Numbers', s: e.season || 1, ep: e.n, url: C.NUM_ON_SITE ? `/season?s=${e.season || 1}&series=num#${e.id}` : e.artifact};
- for (const e of mn) if (e && e.video) M[e.id] = {...e, show: 'Money', s: e.season || 1, ep: e.n, url: C.MON_ON_SITE ? `/season?s=${e.season || 1}&series=mon#${e.id}` : e.artifact};
+ for (const e of g) if (e && e.video) M[e.id] = {...e, show: 'English', key: 'eng', s: e.season || 1, ep: e.n, url: C.ENG_ON_SITE ? `/season?s=${e.season || 1}&series=eng#${e.id}` : e.artifact};
+ for (const e of x) if (e && e.video) M[e.id] = {...e, show: 'Science', key: 'sci', s: e.season || 1, ep: e.n, url: C.SCI_ON_SITE ? `/season?s=${e.season || 1}&series=sci#${e.id}` : e.artifact};
+ for (const e of cp) if (e && e.video) M[e.id] = {...e, show: 'Computers', key: 'comp', s: e.season || 1, ep: e.n, url: C.COMP_ON_SITE ? `/season?s=${e.season || 1}&series=comp#${e.id}` : e.artifact};
+ for (const e of nm) if (e && e.video) M[e.id] = {...e, show: 'Numbers', key: 'num', s: e.season || 1, ep: e.n, url: C.NUM_ON_SITE ? `/season?s=${e.season || 1}&series=num#${e.id}` : e.artifact};
+ for (const e of mn) if (e && e.video) M[e.id] = {...e, show: 'Money', key: 'mon', s: e.season || 1, ep: e.n, url: C.MON_ON_SITE ? `/season?s=${e.season || 1}&series=mon#${e.id}` : e.artifact};
  return M;
 }
 function ago(ms){
@@ -112,7 +112,7 @@ function ago(ms){
  if (d < 90) return 'just now'; if (d < 3600) return Math.round(d / 60) + ' min ago'; if (d < 86400) return Math.round(d / 3600) + ' h ago';
  if (d < 7 * 86400) return Math.round(d / 86400) + ' d ago'; return new Date(ms).toLocaleDateString();
 }
-const tag = e => e && e.n ? `${e.show} · ${C.epTag(e.show === 'Science' ? 'sci' : '', e.s, e.ep)}` : (e && e.show) || '';   // "Superstitions · S2 E4"
+const tag = e => e && e.n ? `${e.show} · ${C.epTag(e.key, e.s, e.ep)}` : (e && e.show) || '';   // "Superstitions · S2 E4"
 function card(e, x, opt = {}){
  const f = x && x.d ? Math.min(1, x.p / x.d) : 0, at = opt.at != null ? opt.at : (x && !x.c && x.p > 5 ? x.p : 0);
  const href = e.url && at && /^\/season\b/.test(e.url) ? e.url.replace('#', '&t=' + Math.floor(at) + '#') : e.url;

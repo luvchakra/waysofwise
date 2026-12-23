@@ -32,6 +32,7 @@ if REEL:
     MAX_TOTAL = 178.5
 SEASON_LEN = 10     # episodes per season (Kunal, 2026-12-11); the last episode of a season gets a closing card
 SEASON_HOLD = 7.0
+LEVELS = ['Basic', 'Intermediate', 'Advanced']   # what seasons 1, 2 and 3 are called (Kunal, 2026-12-23)
 SOURCE_HOLD = 7.0      # closing source card (Tao Te Ching / Zen quote + reference), auto-added after 'end' when Episode(quotes=...) is set
 END_HOLD_SRC = 10.0    # lesson card minimum when a source card follows (the source moves to its own card)
 TITLE_IN, TITLE_OUT = 1.2, 0.7   # title fades in over the first 1.2 s (subtitle included) and out over the last 0.7 s
@@ -567,10 +568,11 @@ def overlays(ctx, ep, s, tl):
         return
     if s.name == 'season' and ep.season_end:
         n = ep.season_end
-        text_block(ctx, f'End of Season {n}', 'Yatra One', 104, 560, '#ffe0a6', smooth((tl - 0.5) / 0.9), outline=14)
+        level = lambda k: LEVELS[k - 1] if k <= len(LEVELS) else f'Season {k}'
+        text_block(ctx, f'End of {level(n)}', 'Yatra One', 104, 560, '#ffe0a6', smooth((tl - 0.5) / 0.9), outline=14)
         y = text_block(ctx, getattr(ep, 'season_thanks', 'Thank you for walking the alley with Whisker and Tiger.'), 'Kalam', 58, 700, '#fff1d6',
                        smooth((tl - 1.4) / 0.9), weight=cairo.FONT_WEIGHT_BOLD, outline=10, lh=1.22, maxw=780)
-        text_block(ctx, f'The Way goes on. See you in Season {n + 1}.', 'Cormorant Garamond', 58, y + 50, '#ffd9a0',
+        text_block(ctx, f'The Way goes on. See you in {level(n + 1)}.', 'Cormorant Garamond', 58, y + 50, '#ffd9a0',
                    smooth((tl - 2.8) / 0.9), slant=cairo.FONT_SLANT_ITALIC, weight=cairo.FONT_WEIGHT_BOLD, outline=8, maxw=780)
         return
     if s.name == 'end':
