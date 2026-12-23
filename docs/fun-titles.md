@@ -90,6 +90,9 @@ them curious. It should be fun and not very serious." Titles that were already f
 | sci10 | Is the Moon Following Us? | The Moon has a secret. That's not its own light! |  | The Moon doesn't shine. It borrows light from the Sun. |
 | sci31 | Why Doesn't a Gecko Fall Down? | Peel... stick! Can your fingers do that? |  | new |
 | sci35 | Who Is This Wobbly Somebody? | Floppy, wobbly, stiff as a robot... guess who! |  | new |
+| sci32 | What's Inside a Camel's Hump? | It isn't water! Can you guess? |  | new |
+| sci33 | Who Made the Giraffe So Tall? | Stretch! Your neck has a giraffe secret too. |  | new |
+| sci34 | Why Does an Owl Twist Its Head? | Shhh... tip, tap. Who's under the leaves? |  | new |
 
 ## The Ways of English
 
