@@ -1,2 +1,11 @@
 # Science (The Ways of Science, Dabba) episodes for "Series re-render" and "Science publish": one id per line.
-sci01
+sci11
+sci12
+sci13
+sci14
+sci15
+sci16
+sci17
+sci18
+sci19
+sci20
