@@ -463,5 +463,1225 @@
     ]
    }
   ]
+ },
+ {
+  "id": "num11",
+  "added": "2026-12-23T10:33:30Z",
+  "n": 1,
+  "title": "Can You Have Less Than Zero?",
+  "len": "5:11",
+  "src": "/season?series=num&s=2#num11",
+  "poster": "img/num/num11.webp",
+  "blurb": "Dadi's new kulfi freezer says minus three, and Shunya gets a fright: something is smaller than zero! Hop along the number line with Noor and Babloo, find the coldest shelf, and save the kulfi when somebody leaves the door open. Four sums for you to solve about numbers below zero.",
+  "nugget": "Psst... what's hiding on the other side of zero?",
+  "source": "Class 6 Maths (Ganita Prakash), Chapter 10: The Other Side of Zero · Class 7 Maths (Ganita Prakash, Part 2), Integers: Multiplication and Division",
+  "season": 2,
+  "page": "/season?series=num&s=2",
+  "video": "num11.mp4",
+  "quiz": [
+   {
+    "t0": 62.4,
+    "t1": 73.67,
+    "ans": 1,
+    "q": "It is 2°. It gets 5° colder. What does the screen say?",
+    "opts": [
+     "3°",
+     "−3°",
+     "−7°"
+    ]
+   },
+   {
+    "t0": 129.68,
+    "t1": 140.94,
+    "ans": 2,
+    "q": "Which is the coldest?",
+    "opts": [
+     "0°",
+     "−3°",
+     "−8°"
+    ]
+   },
+   {
+    "t0": 174.85,
+    "t1": 186.11,
+    "ans": 1,
+    "q": "It is −8°. It gets 6° warmer. What does the screen say?",
+    "opts": [
+     "−14°",
+     "−2°",
+     "2°"
+    ]
+   },
+   {
+    "t0": 228.91,
+    "t1": 240.18,
+    "ans": 0,
+    "q": "Gilli has ₹10 and spends ₹15. Where is she now?",
+    "opts": [
+     "−5",
+     "5",
+     "−25"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "num12",
+  "added": "2026-12-23T10:33:30Z",
+  "n": 2,
+  "title": "The Peanuts Nobody Can Share",
+  "len": "5:01",
+  "src": "/season?series=num&s=2#num12",
+  "poster": "img/num/num12.webp",
+  "blurb": "Gilli packs picnic peanuts in neat, equal rows. Six fits. Eight fits. But seven always leaves one over. Is somebody playing a trick? Four sums for you to solve about factors and prime numbers, the bricks that build every other number.",
+  "nugget": "Six fits. Eight fits. Why won't seven fit?",
+  "source": "Class 6 Maths (Ganita Prakash), Chapter 5: Prime Time",
+  "season": 2,
+  "page": "/season?series=num&s=2",
+  "video": "num12.mp4",
+  "quiz": [
+   {
+    "t0": 58.05,
+    "t1": 69.31,
+    "ans": 1,
+    "q": "12 peanuts in 3 equal rows. How many in each row?",
+    "opts": [
+     "3",
+     "4",
+     "6"
+    ]
+   },
+   {
+    "t0": 123.71,
+    "t1": 134.97,
+    "ans": 1,
+    "q": "Which one is a prime number?",
+    "opts": [
+     "9",
+     "11",
+     "15"
+    ]
+   },
+   {
+    "t0": 171.57,
+    "t1": 182.84,
+    "ans": 1,
+    "q": "Which two primes multiply to make 10?",
+    "opts": [
+     "1 and 10",
+     "2 and 5",
+     "4 and 6"
+    ]
+   },
+   {
+    "t0": 214.83,
+    "t1": 226.1,
+    "ans": 1,
+    "q": "Which is the smallest prime number?",
+    "opts": [
+     "1",
+     "2",
+     "3"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "num13",
+  "added": "2026-12-23T10:33:30Z",
+  "n": 3,
+  "title": "When Do the Vans Meet?",
+  "len": "4:58",
+  "src": "/season?series=num&s=2#num13",
+  "poster": "img/num/num13.webp",
+  "blurb": "The samosa van comes every four days and the kulfi van every six. Noor's birthday party needs both on the same day, but which day will that be? Four sums for you to solve about multiples and the first number that two rows share.",
+  "nugget": "Samosas AND kulfi on the same day? When?!",
+  "source": "Class 6 Maths (Ganita Prakash), Chapter 5: Prime Time · Class 7 Maths (Ganita Prakash, Part 2), Finding Common Ground",
+  "season": 2,
+  "page": "/season?series=num&s=2",
+  "video": "num13.mp4",
+  "quiz": [
+   {
+    "t0": 74.36,
+    "t1": 85.63,
+    "ans": 1,
+    "q": "Day 4, day 8... when does the samosa van come next?",
+    "opts": [
+     "day 10",
+     "day 12",
+     "day 14"
+    ]
+   },
+   {
+    "t0": 109.84,
+    "t1": 121.11,
+    "ans": 1,
+    "q": "Every 4 days and every 6 days. When do the vans first meet?",
+    "opts": [
+     "day 10",
+     "day 12",
+     "day 24"
+    ]
+   },
+   {
+    "t0": 162.8,
+    "t1": 174.06,
+    "ans": 1,
+    "q": "The vans met on day 12. When do they meet the second time?",
+    "opts": [
+     "day 18",
+     "day 24",
+     "day 36"
+    ]
+   },
+   {
+    "t0": 212.38,
+    "t1": 223.64,
+    "ans": 1,
+    "q": "Gilli: every 3 hours. Babloo: every 5 hours. When are they hungry together?",
+    "opts": [
+     "8 hours",
+     "15 hours",
+     "35 hours"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "num14",
+  "added": "2026-12-23T10:33:30Z",
+  "n": 4,
+  "title": "Dadi's Secret Chai Formula",
+  "len": "4:57",
+  "src": "/season?series=num&s=2#num14",
+  "poster": "img/num/num14.webp",
+  "blurb": "Dadi goes out in the rain and leaves Babloo in charge of the chai. He pours in more water, and it tastes like a puddle, with guests at the door! Four sums for you to solve about ratios, the secret that keeps a taste the same.",
+  "nugget": "Shhh! The secret is hiding in the cups.",
+  "source": "Class 8 Maths (Ganita Prakash), Chapter 7: Proportional Reasoning",
+  "season": 2,
+  "page": "/season?series=num&s=2",
+  "video": "num14.mp4",
+  "quiz": [
+   {
+    "t0": 63.5,
+    "t1": 74.76,
+    "ans": 1,
+    "q": "2 cups of milk need 1 cup of water. How much water for 6 cups of milk?",
+    "opts": [
+     "2 cups",
+     "3 cups",
+     "5 cups"
+    ]
+   },
+   {
+    "t0": 126.14,
+    "t1": 137.41,
+    "ans": 0,
+    "q": "1 spoon of tea for 2 cups. How many spoons for 10 cups?",
+    "opts": [
+     "5",
+     "8",
+     "20"
+    ]
+   },
+   {
+    "t0": 173.07,
+    "t1": 184.33,
+    "ans": 1,
+    "q": "12 cups of chai. 2 cups in every 3 are milk. How much milk?",
+    "opts": [
+     "6 cups",
+     "8 cups",
+     "10 cups"
+    ]
+   },
+   {
+    "t0": 215.56,
+    "t1": 226.83,
+    "ans": 2,
+    "q": "Dadi's chai is 2 : 1. Which tastes the same?",
+    "opts": [
+     "4 : 1",
+     "3 : 2",
+     "4 : 2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "num15",
+  "added": "2026-12-23T10:33:30Z",
+  "n": 5,
+  "title": "The Sneaky 50% Sale",
+  "len": "4:50",
+  "src": "/season?series=num&s=2#num15",
+  "poster": "img/num/num15.webp",
+  "blurb": "Fifty percent off, and then another fifty percent off! Babloo is sure the cricket ball is free, and he has already told all his friends. Four sums for you to solve about percentages, before anyone pays.",
+  "nugget": "50% off, then 50% off again. So it's free... right?",
+  "source": "Class 8 Maths (Ganita Prakash, Part 2), Fractions in Disguise",
+  "season": 2,
+  "page": "/season?series=num&s=2",
+  "video": "num15.mp4",
+  "quiz": [
+   {
+    "t0": 61.75,
+    "t1": 73.01,
+    "ans": 1,
+    "q": "A ball costs ₹200. What is it after 50% off?",
+    "opts": [
+     "₹50",
+     "₹100",
+     "₹150"
+    ]
+   },
+   {
+    "t0": 99.68,
+    "t1": 110.95,
+    "ans": 2,
+    "q": "₹100 is left. Take another 50% off. What must he pay?",
+    "opts": [
+     "₹0",
+     "₹25",
+     "₹50"
+    ]
+   },
+   {
+    "t0": 162.82,
+    "t1": 174.08,
+    "ans": 1,
+    "q": "The ball was ₹200. He pays ₹50. How much is off?",
+    "opts": [
+     "50%",
+     "75%",
+     "100%"
+    ]
+   },
+   {
+    "t0": 210.07,
+    "t1": 221.33,
+    "ans": 1,
+    "q": "The sack costs ₹300. How much is 10% of it?",
+    "opts": [
+     "₹10",
+     "₹30",
+     "₹290"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "num16",
+  "added": "2026-12-23T10:33:30Z",
+  "n": 6,
+  "title": "Oops! Gilli's Fence Is Too Short",
+  "len": "4:55",
+  "src": "/season?series=num&s=2#num16",
+  "poster": "img/num/num16.webp",
+  "blurb": "Gilli plants a garden and buys eight metres of fence, but two sides are still wide open, and a hungry goat is watching. Four sums for you to solve about going all the way around, and the space inside.",
+  "nugget": "Around it, or inside it? Gilli mixed them up!",
+  "source": "Class 6 Maths (Ganita Prakash), Chapter 6: Perimeter and Area · Class 8 Maths (Ganita Prakash, Part 2), Area",
+  "season": 2,
+  "page": "/season?series=num&s=2",
+  "video": "num16.mp4",
+  "quiz": [
+   {
+    "t0": 72.35,
+    "t1": 83.62,
+    "ans": 2,
+    "q": "The garden is 5 m by 3 m. How much fence goes all around?",
+    "opts": [
+     "8 m",
+     "15 m",
+     "16 m"
+    ]
+   },
+   {
+    "t0": 126.99,
+    "t1": 138.26,
+    "ans": 1,
+    "q": "5 squares in a row, 3 rows. How many squares inside?",
+    "opts": [
+     "8",
+     "15",
+     "16"
+    ]
+   },
+   {
+    "t0": 170.57,
+    "t1": 181.83,
+    "ans": 2,
+    "q": "Same 16 m fence, but 4 m by 4 m. How many squares inside?",
+    "opts": [
+     "12",
+     "15",
+     "16"
+    ]
+   },
+   {
+    "t0": 216.82,
+    "t1": 228.09,
+    "ans": 0,
+    "q": "16 m all around, and 1 m is a gate. How much fence?",
+    "opts": [
+     "15 m",
+     "16 m",
+     "17 m"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "num17",
+  "added": "2026-12-23T10:33:30Z",
+  "n": 7,
+  "title": "Why Won't the Kite Fly Straight?",
+  "len": "5:00",
+  "src": "/season?series=num&s=2#num17",
+  "poster": "img/num/num17.webp",
+  "blurb": "It is Makar Sankranti and the sky is full of kites, all except Babloo's. It spins and crashes every time. Four sums for you to solve about angles and triangles, before the big kite race at sunset.",
+  "nugget": "Wobble, wobble... crash! Is it the corners?",
+  "source": "Class 6 Maths (Ganita Prakash), Chapter 2: Lines and Angles · Class 7 Maths (Ganita Prakash), Chapter 7: A Tale of Three Intersecting Lines",
+  "season": 2,
+  "page": "/season?series=num&s=2",
+  "video": "num17.mp4",
+  "quiz": [
+   {
+    "t0": 53.53,
+    "t1": 64.8,
+    "ans": 1,
+    "q": "Fold a 90° corner exactly in half. How big is each part?",
+    "opts": [
+     "30°",
+     "45°",
+     "60°"
+    ]
+   },
+   {
+    "t0": 116.87,
+    "t1": 128.13,
+    "ans": 1,
+    "q": "A straight line is 180°. One side is 60°. The other side?",
+    "opts": [
+     "90°",
+     "120°",
+     "240°"
+    ]
+   },
+   {
+    "t0": 176.71,
+    "t1": 187.97,
+    "ans": 0,
+    "q": "A triangle's angles make 180°. Two are 90° and 60°. The third?",
+    "opts": [
+     "30°",
+     "60°",
+     "150°"
+    ]
+   },
+   {
+    "t0": 220.5,
+    "t1": 231.76,
+    "ans": 0,
+    "q": "The point is 80°. The other two angles are equal. How big is each?",
+    "opts": [
+     "50°",
+     "80°",
+     "100°"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "num18",
+  "added": "2026-12-23T10:33:30Z",
+  "n": 8,
+  "title": "The Mystery Box Called x",
+  "len": "4:47",
+  "src": "/season?series=num&s=2#num18",
+  "poster": "img/num/num18.webp",
+  "blurb": "A purple box sits on Dadi's counter with just one letter on it: x. Nobody may open it, but whoever finds its weight may keep what's inside. Four balance puzzles for you to solve, and your first real algebra.",
+  "nugget": "Don't peek! Can you guess what x weighs?",
+  "source": "Class 7 Maths (Ganita Prakash), Chapter 4: Expressions using Letter-Numbers · Class 7 Maths (Ganita Prakash, Part 2), Finding the Unknown",
+  "season": 2,
+  "page": "/season?series=num&s=2",
+  "video": "num18.mp4",
+  "quiz": [
+   {
+    "t0": 54.77,
+    "t1": 66.04,
+    "ans": 0,
+    "q": "x + 2 = 7. How heavy is the box x?",
+    "opts": [
+     "5 kg",
+     "7 kg",
+     "9 kg"
+    ]
+   },
+   {
+    "t0": 115.38,
+    "t1": 126.65,
+    "ans": 0,
+    "q": "Two equal boxes balance 12 kg. How heavy is one box?",
+    "opts": [
+     "6 kg",
+     "10 kg",
+     "24 kg"
+    ]
+   },
+   {
+    "t0": 167.12,
+    "t1": 178.39,
+    "ans": 0,
+    "q": "2x + 1 = 9. How heavy is each box?",
+    "opts": [
+     "4 kg",
+     "5 kg",
+     "8 kg"
+    ]
+   },
+   {
+    "t0": 207.8,
+    "t1": 219.06,
+    "ans": 1,
+    "q": "3x = x + 6. How heavy is each box?",
+    "opts": [
+     "2 kg",
+     "3 kg",
+     "6 kg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "num19",
+  "added": "2026-12-23T10:33:30Z",
+  "n": 9,
+  "title": "Is Babloo Really the Best Batter?",
+  "len": "4:54",
+  "src": "/season?series=num&s=2#num19",
+  "poster": "img/num/num19.webp",
+  "blurb": "Babloo once made fifty runs. Noor never has. Only one of them can open the final, and it starts in ten minutes. Four sums for you to solve about averages, and about what one big day can hide.",
+  "nugget": "One big fifty. But what about the other days?",
+  "source": "Class 7 Maths (Ganita Prakash, Part 2), Connecting the Dots · Class 8 Maths (Ganita Prakash, Part 2), Tales by Dots and Lines",
+  "season": 2,
+  "page": "/season?series=num&s=2",
+  "video": "num19.mp4",
+  "quiz": [
+   {
+    "t0": 71.16,
+    "t1": 82.42,
+    "ans": 1,
+    "q": "Noor made 80 runs in 4 matches. What is her average?",
+    "opts": [
+     "16",
+     "20",
+     "80"
+    ]
+   },
+   {
+    "t0": 110.29,
+    "t1": 121.55,
+    "ans": 0,
+    "q": "Babloo made 56 runs in 4 matches. What is his average?",
+    "opts": [
+     "14",
+     "28",
+     "50"
+    ]
+   },
+   {
+    "t0": 172.47,
+    "t1": 183.73,
+    "ans": 1,
+    "q": "3, 5 and 7 peanuts in 3 days. What is Gilli's average?",
+    "opts": [
+     "3",
+     "5",
+     "15"
+    ]
+   },
+   {
+    "t0": 212.91,
+    "t1": 224.18,
+    "ans": 0,
+    "q": "80 runs in 4 matches, then 30 more. Average for 5 matches?",
+    "opts": [
+     "22",
+     "25",
+     "30"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "num20",
+  "added": "2026-12-23T10:33:30Z",
+  "n": 10,
+  "title": "One Grain, Then Two... Uh-Oh!",
+  "len": "5:04",
+  "src": "/season?series=num&s=2#num20",
+  "poster": "img/num/num20.webp",
+  "blurb": "Babloo beats Dadi at chess and asks for a tiny prize: one grain of rice, then two, then four, doubling on every square. Dadi says done! Four sums for you to solve about powers, and a very big surprise.",
+  "nugget": "Just one grain of rice. What could go wrong?",
+  "source": "Class 8 Maths (Ganita Prakash), Chapter 2: Power Play",
+  "season": 2,
+  "page": "/season?series=num&s=2",
+  "video": "num20.mp4",
+  "quiz": [
+   {
+    "t0": 59.98,
+    "t1": 71.25,
+    "ans": 2,
+    "q": "1, 2, 4, 8... how many grains on the fifth square?",
+    "opts": [
+     "10",
+     "12",
+     "16"
+    ]
+   },
+   {
+    "t0": 97.77,
+    "t1": 109.04,
+    "ans": 2,
+    "q": "2 to the power 5 = 2 × 2 × 2 × 2 × 2. What is it?",
+    "opts": [
+     "10",
+     "25",
+     "32"
+    ]
+   },
+   {
+    "t0": 138.68,
+    "t1": 149.95,
+    "ans": 1,
+    "q": "How many grains are on the first four squares?",
+    "opts": [
+     "14",
+     "15",
+     "16"
+    ]
+   },
+   {
+    "t0": 205.87,
+    "t1": 217.13,
+    "ans": 2,
+    "q": "Square 11 has 1024 grains. How many on square 12?",
+    "opts": [
+     "1026",
+     "1124",
+     "2048"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "num21",
+  "added": "2026-12-23T10:33:30Z",
+  "n": 1,
+  "title": "The Number That Never Ends",
+  "len": "5:05",
+  "src": "/season?series=num&s=3#num21",
+  "poster": "img/num/num21.webp",
+  "blurb": "Noor wants a string of lights from corner to corner of her square window. One point four is too short, one point five is too long, and the number in between never ends. Four sums for you to solve about square roots and irrational numbers.",
+  "nugget": "1.4142135... will it ever stop?",
+  "source": "Class 9 Maths (Ganita Manjari), Chapter 3: The World of Numbers · Class 8 Maths (Ganita Prakash), Chapter 1: A Square and a Cube",
+  "season": 3,
+  "page": "/season?series=num&s=3",
+  "video": "num21.mp4",
+  "quiz": [
+   {
+    "t0": 80.8,
+    "t1": 92.07,
+    "ans": 0,
+    "q": "What is √9, the square root of 9?",
+    "opts": [
+     "3",
+     "4.5",
+     "81"
+    ]
+   },
+   {
+    "t0": 125.07,
+    "t1": 136.34,
+    "ans": 0,
+    "q": "1.5 × 1.5 = 2.25. So √2 is...",
+    "opts": [
+     "smaller than 1.5",
+     "equal to 1.5",
+     "bigger than 1.5"
+    ]
+   },
+   {
+    "t0": 164.05,
+    "t1": 175.32,
+    "ans": 1,
+    "q": "Which one can be written as a simple fraction?",
+    "opts": [
+     "√2",
+     "0.5",
+     "π"
+    ]
+   },
+   {
+    "t0": 227.96,
+    "t1": 239.23,
+    "ans": 1,
+    "q": "√10 sits between which two numbers?",
+    "opts": [
+     "2 and 3",
+     "3 and 4",
+     "5 and 6"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "num22",
+  "added": "2026-12-23T10:33:30Z",
+  "n": 2,
+  "title": "The Rope That Knew a Secret",
+  "len": "4:59",
+  "src": "/season?series=num&s=3#num22",
+  "poster": "img/num/num22.webp",
+  "blurb": "The stage for the school play wobbles, and the play is tonight. Dadi says her old rope can make a perfect corner. Four sums for you to solve with Baudhayana's secret about right triangles, nearly three thousand years old.",
+  "nugget": "3, 4, 5... how can a rope make a perfect corner?",
+  "source": "Class 8 Maths (Ganita Prakash, Part 2), The Baudhayana-Pythagoras Theorem",
+  "season": 3,
+  "page": "/season?series=num&s=3",
+  "video": "num22.mp4",
+  "quiz": [
+   {
+    "t0": 85.23,
+    "t1": 96.49,
+    "ans": 1,
+    "q": "3 × 3 + 4 × 4 = ?",
+    "opts": [
+     "14",
+     "25",
+     "49"
+    ]
+   },
+   {
+    "t0": 148.78,
+    "t1": 160.04,
+    "ans": 0,
+    "q": "The short sides are 6 m and 8 m. How long is the third side?",
+    "opts": [
+     "10 m",
+     "14 m",
+     "48 m"
+    ]
+   },
+   {
+    "t0": 190.71,
+    "t1": 201.97,
+    "ans": 1,
+    "q": "A 5 m ladder stands 3 m from the wall. How high does it reach?",
+    "opts": [
+     "2 m",
+     "4 m",
+     "8 m"
+    ]
+   },
+   {
+    "t0": 232.38,
+    "t1": 243.65,
+    "ans": 1,
+    "q": "Sides 4, 5 and 6. 16 + 25 = 41, but 6 × 6 = 36. A perfect corner?",
+    "opts": [
+     "yes",
+     "no",
+     "only at night"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "num23",
+  "added": "2026-12-23T10:33:30Z",
+  "n": 3,
+  "title": "Can a Line Tell the Future?",
+  "len": "4:40",
+  "src": "/season?series=num&s=3#num23",
+  "poster": "img/num/num23.webp",
+  "blurb": "The mela is seven kilometres away, and Noor and Babloo have one hundred rupees and one waiting auto. Can they know the fare before they start? Four sums for you to solve with a line on a graph that sees ahead.",
+  "nugget": "₹100 in my pocket. How far can we go?",
+  "source": "Class 9 Maths (Ganita Manjari), Chapter 2: Introduction to Linear Polynomials · Class 10 Maths (NCERT), Chapter 3: Pair of Linear Equations in Two Variables",
+  "season": 3,
+  "page": "/season?series=num&s=3",
+  "video": "num23.mp4",
+  "quiz": [
+   {
+    "t0": 74.71,
+    "t1": 85.97,
+    "ans": 1,
+    "q": "₹30 to start, ₹10 for each km. What is the fare for 2 km?",
+    "opts": [
+     "₹40",
+     "₹50",
+     "₹60"
+    ]
+   },
+   {
+    "t0": 112.67,
+    "t1": 123.93,
+    "ans": 1,
+    "q": "Follow the line to 5 km. What is the fare?",
+    "opts": [
+     "₹50",
+     "₹80",
+     "₹150"
+    ]
+   },
+   {
+    "t0": 145.03,
+    "t1": 156.29,
+    "ans": 0,
+    "q": "They have ₹100. How many km can they go?",
+    "opts": [
+     "7 km",
+     "10 km",
+     "13 km"
+    ]
+   },
+   {
+    "t0": 209.0,
+    "t1": 220.27,
+    "ans": 1,
+    "q": "₹0 to start, ₹15 for each km. What is the fare for 7 km?",
+    "opts": [
+     "₹100",
+     "₹105",
+     "₹115"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "num24",
+  "added": "2026-12-23T10:33:30Z",
+  "n": 4,
+  "title": "Why Does a Six Fly in a Curve?",
+  "len": "4:45",
+  "src": "/season?series=num&s=3#num24",
+  "poster": "img/num/num24.webp",
+  "blurb": "Babloo hits a six, and it is coming down right where Dadi's pickle jars are drying in the sun! Stop time and follow the curve. Four sums for you to solve about the parabola and the equation folded up inside it.",
+  "nugget": "Up, up, up... where will it come down?",
+  "source": "Class 10 Maths (NCERT), Chapter 4: Quadratic Equations · Class 10 Maths (NCERT), Chapter 2: Polynomials",
+  "season": 3,
+  "page": "/season?series=num&s=3",
+  "video": "num24.mp4",
+  "quiz": [
+   {
+    "t0": 75.08,
+    "t1": 86.35,
+    "ans": 1,
+    "q": "15 m high at 1 second. The top is at 2 seconds. How high at 3 seconds?",
+    "opts": [
+     "5 m",
+     "15 m",
+     "25 m"
+    ]
+   },
+   {
+    "t0": 107.86,
+    "t1": 119.13,
+    "ans": 1,
+    "q": "2 seconds up to the top. How many seconds after the hit does it land?",
+    "opts": [
+     "3",
+     "4",
+     "20"
+    ]
+   },
+   {
+    "t0": 155.34,
+    "t1": 166.61,
+    "ans": 0,
+    "q": "t × (4 − t) = 0. What can t be?",
+    "opts": [
+     "0 or 4",
+     "2 or 4",
+     "only 5"
+    ]
+   },
+   {
+    "t0": 215.19,
+    "t1": 226.45,
+    "ans": 1,
+    "q": "height = 5 × t × (4 − t). How high at t = 1?",
+    "opts": [
+     "9 m",
+     "15 m",
+     "20 m"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "num25",
+  "added": "2026-12-23T10:33:30Z",
+  "n": 5,
+  "title": "Who Wins the Toss?",
+  "len": "4:45",
+  "src": "/season?series=num&s=3#num25",
+  "poster": "img/num/num25.webp",
+  "blurb": "Four matches, four tosses, four tails. Babloo is so sure heads is due that he wants to bet his bat. Four sums for you to solve about chance, coins and dice, and why luck has no memory.",
+  "nugget": "Tails, tails, tails, tails... now it MUST be heads?",
+  "source": "Class 9 Maths (Ganita Manjari), Chapter 7: The Mathematics of Maybe · Class 10 Maths (NCERT), Chapter 14: Probability",
+  "season": 3,
+  "page": "/season?series=num&s=3",
+  "video": "num25.mp4",
+  "quiz": [
+   {
+    "t0": 57.39,
+    "t1": 68.65,
+    "ans": 1,
+    "q": "You toss one fair coin. What is the chance of heads?",
+    "opts": [
+     "1 out of 1",
+     "1 out of 2",
+     "1 out of 4"
+    ]
+   },
+   {
+    "t0": 104.49,
+    "t1": 115.76,
+    "ans": 1,
+    "q": "4 tails in a row. What is the chance of heads now?",
+    "opts": [
+     "less than 1/2",
+     "exactly 1/2",
+     "more than 1/2"
+    ]
+   },
+   {
+    "t0": 160.5,
+    "t1": 171.76,
+    "ans": 2,
+    "q": "Two coins: HH, HT, TH, TT. What is the chance of two heads?",
+    "opts": [
+     "1/2",
+     "1/3",
+     "1/4"
+    ]
+   },
+   {
+    "t0": 198.06,
+    "t1": 209.32,
+    "ans": 1,
+    "q": "A dice has 6 sides. What is the chance of a 6?",
+    "opts": [
+     "1 out of 2",
+     "1 out of 6",
+     "6 out of 6"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "num26",
+  "added": "2026-12-23T10:33:30Z",
+  "n": 6,
+  "title": "How Tall Is the Neem Tree?",
+  "len": "4:52",
+  "src": "/season?series=num&s=3#num26",
+  "poster": "img/num/num26.webp",
+  "blurb": "A storm has cracked the old neem tree, and it leans towards Dadi's shop. How do you measure a tree you can't touch? Four sums for you to solve with a stick, a shadow and an angle.",
+  "nugget": "Can you measure a tree without climbing it?",
+  "source": "Class 10 Maths (NCERT), Chapter 8: Introduction to Trigonometry · Class 10 Maths (NCERT), Chapter 9: Some Applications of Trigonometry",
+  "season": 3,
+  "page": "/season?series=num&s=3",
+  "video": "num26.mp4",
+  "quiz": [
+   {
+    "t0": 74.35,
+    "t1": 85.61,
+    "ans": 0,
+    "q": "The tree's shadow is 16 m. How tall is the tree?",
+    "opts": [
+     "8 m",
+     "16 m",
+     "32 m"
+    ]
+   },
+   {
+    "t0": 120.14,
+    "t1": 131.41,
+    "ans": 1,
+    "q": "She stands 8 m away and looks up at 45°. How tall is the tree?",
+    "opts": [
+     "4 m",
+     "8 m",
+     "45 m"
+    ]
+   },
+   {
+    "t0": 158.33,
+    "t1": 169.59,
+    "ans": 0,
+    "q": "Babloo's shadow is 2.6 m, twice his height. How tall is he?",
+    "opts": [
+     "1.3 m",
+     "2.6 m",
+     "5.2 m"
+    ]
+   },
+   {
+    "t0": 213.31,
+    "t1": 224.57,
+    "ans": 1,
+    "q": "The tower is 10 m away, at 60°. 10 × 1.7 = ?",
+    "opts": [
+     "11.7 m",
+     "17 m",
+     "60 m"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "num27",
+  "added": "2026-12-23T10:33:30Z",
+  "n": 7,
+  "title": "Gilli's Growing Peanut Pile",
+  "len": "4:47",
+  "src": "/season?series=num&s=3#num27",
+  "poster": "img/num/num27.webp",
+  "blurb": "Winter is ten days away, and Gilli needs a hundred peanuts but has none. Two today, four tomorrow, then six. Will it be enough? Four sums for you to solve about number patterns, and a quick trick for adding them up.",
+  "nugget": "2, 4, 6, 8... will it be enough for winter?",
+  "source": "Class 9 Maths (Ganita Manjari), Chapter 8: Sequences and Progressions · Class 10 Maths (NCERT), Chapter 5: Arithmetic Progressions",
+  "season": 3,
+  "page": "/season?series=num&s=3",
+  "video": "num27.mp4",
+  "quiz": [
+   {
+    "t0": 70.27,
+    "t1": 81.53,
+    "ans": 1,
+    "q": "Day 1: 2, day 2: 4, day 3: 6. How many on day 10?",
+    "opts": [
+     "12",
+     "20",
+     "100"
+    ]
+   },
+   {
+    "t0": 118.82,
+    "t1": 130.08,
+    "ans": 1,
+    "q": "5 pairs, and each pair makes 22. What is the total?",
+    "opts": [
+     "27",
+     "110",
+     "220"
+    ]
+   },
+   {
+    "t0": 170.42,
+    "t1": 181.69,
+    "ans": 1,
+    "q": "5, 8, 11... what comes next?",
+    "opts": [
+     "12",
+     "14",
+     "19"
+    ]
+   },
+   {
+    "t0": 211.0,
+    "t1": 222.27,
+    "ans": 1,
+    "q": "Peanuts = 2 × the day. How many on day 100?",
+    "opts": [
+     "102",
+     "200",
+     "1000"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "num28",
+  "added": "2026-12-23T10:33:30Z",
+  "n": 8,
+  "title": "Round and Round with Aryabhata",
+  "len": "4:59",
+  "src": "/season?series=num&s=3#num28",
+  "poster": "img/num/num28.webp",
+  "blurb": "Gilli is stuck at the very top of the giant wheel, and the rescue ladder is short. How far must they turn the wheel? Four sums for you to solve about angles, height and the wave that hides in a circle.",
+  "nugget": "Gilli is stuck on the giant wheel. How high is she?",
+  "source": "Class 11 Maths (NCERT), Chapter 3: Trigonometric Functions · Class 10 Maths (NCERT), Chapter 8: Introduction to Trigonometry",
+  "season": 3,
+  "page": "/season?series=num&s=3",
+  "video": "num28.mp4",
+  "quiz": [
+   {
+    "t0": 78.19,
+    "t1": 89.45,
+    "ans": 1,
+    "q": "A quarter of a round is how many degrees?",
+    "opts": [
+     "45°",
+     "90°",
+     "180°"
+    ]
+   },
+   {
+    "t0": 114.76,
+    "t1": 126.02,
+    "ans": 1,
+    "q": "The arm is 10 m and points straight up. How far above the middle is Gilli?",
+    "opts": [
+     "5 m",
+     "10 m",
+     "90 m"
+    ]
+   },
+   {
+    "t0": 160.48,
+    "t1": 171.74,
+    "ans": 1,
+    "q": "The arm is 10 m. At 30° the height is half of it. How high?",
+    "opts": [
+     "3 m",
+     "5 m",
+     "30 m"
+    ]
+   },
+   {
+    "t0": 215.99,
+    "t1": 227.26,
+    "ans": 0,
+    "q": "Half a round: the arm points to the other side. How far above the middle?",
+    "opts": [
+     "0 m",
+     "5 m",
+     "10 m"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "num29",
+  "added": "2026-12-23T10:33:30Z",
+  "n": 9,
+  "title": "How Fast Is the Ball Right Now?",
+  "len": "5:04",
+  "src": "/season?series=num&s=3#num29",
+  "poster": "img/num/num29.webp",
+  "blurb": "Babloo's ball rolls down the hill, faster and faster. But in one single moment, is it moving at all? Four sums for you to solve as you creep closer and closer to the speed of right now.",
+  "nugget": "In no time at all, a ball goes nowhere. So is it standing still?",
+  "source": "Class 11 Maths (NCERT), Chapter 12: Limits and Derivatives",
+  "season": 3,
+  "page": "/season?series=num&s=3",
+  "video": "num29.mp4",
+  "quiz": [
+   {
+    "t0": 74.1,
+    "t1": 85.37,
+    "ans": 0,
+    "q": "60 m in 3 seconds. How far in 1 second?",
+    "opts": [
+     "20 m",
+     "57 m",
+     "180 m"
+    ]
+   },
+   {
+    "t0": 113.93,
+    "t1": 125.2,
+    "ans": 0,
+    "q": "From 9 m to 16 m in one second. How far did it roll?",
+    "opts": [
+     "7 m",
+     "16 m",
+     "25 m"
+    ]
+   },
+   {
+    "t0": 159.17,
+    "t1": 170.43,
+    "ans": 1,
+    "q": "7, 6.1, 6.01... which number is it getting closer to?",
+    "opts": [
+     "0",
+     "6",
+     "7"
+    ]
+   },
+   {
+    "t0": 236.69,
+    "t1": 247.95,
+    "ans": 1,
+    "q": "Speed at 1, 2, 3 seconds: 2, 4, 6. What is it at 5 seconds?",
+    "opts": [
+     "8",
+     "10",
+     "25"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "num30",
+  "added": "2026-12-23T10:33:30Z",
+  "n": 10,
+  "title": "Shunya Meets Ananta",
+  "len": "5:18",
+  "src": "/season?series=num&s=3#num30",
+  "poster": "img/num/num30.webp",
+  "blurb": "One warm night Babloo counts the stars and asks for the last number, and Shunya's big sister Ananta comes down from the sky. Will Shunya leave the lane? Four sums for you to solve in the last episode of The Ways of Numbers.",
+  "nugget": "What is the biggest number of all?",
+  "source": "Class 11 Maths (NCERT), Chapter 8: Sequences and Series · Class 11 Maths (NCERT), Chapter 12: Limits and Derivatives",
+  "season": 3,
+  "page": "/season?series=num&s=3",
+  "video": "num30.mp4",
+  "quiz": [
+   {
+    "t0": 65.25,
+    "t1": 76.51,
+    "ans": 0,
+    "q": "999 + 1 = ?",
+    "opts": [
+     "1000",
+     "9991",
+     "9999"
+    ]
+   },
+   {
+    "t0": 125.83,
+    "t1": 137.1,
+    "ans": 1,
+    "q": "1/2 + 1/4 = ?",
+    "opts": [
+     "2/6",
+     "3/4",
+     "1"
+    ]
+   },
+   {
+    "t0": 164.84,
+    "t1": 176.11,
+    "ans": 0,
+    "q": "1/2 + 1/4 + 1/8 + 1/16... The total gets closer to?",
+    "opts": [
+     "1",
+     "2",
+     "100"
+    ]
+   },
+   {
+    "t0": 216.55,
+    "t1": 227.81,
+    "ans": 1,
+    "q": "Every number holds hands with its double. Who holds hands with 10?",
+    "opts": [
+     "12",
+     "20",
+     "100"
+    ]
+   }
+  ]
  }
 ]
