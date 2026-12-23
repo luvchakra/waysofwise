@@ -5,9 +5,10 @@
 
 takes.json lists every take: its voice, its prompt (the lines joined by blank lines) and the lines in order. One take
 holds a voice's lines for several episodes, so 20 episodes need about 30 generations instead of 500.
-The cut points are pauses: of all ways to pick them, the one whose pieces best match the lengths of the texts wins
-(dynamic programming). "Computers voice check" (GitHub) then listens to every line. A wrong cut is put right in
-CUTS in cuts.json: {"<take>": {"<line index>": seconds}} fixes the start of that line. Lossless until the one mp3 encode.
+The cut points are pauses. cuts.json, {"<take>": {"<line index>": seconds}}, says where each line starts: it comes from
+"Computers take timings" (time_takes.py listens to the take). Never cut without it: matching pauses to text lengths
+alone was wrong for about a third of the lines. Lines it doesn't name are placed by the best match of pauses to text
+lengths. "Computers voice check" then listens to every line. Lossless until the one mp3 encode.
 """
 import json, os, re, subprocess, sys
 import numpy as np
