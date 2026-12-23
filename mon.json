@@ -150,6 +150,21 @@
   "video": "mon10.mp4"
  },
  {
+  "id": "mon17",
+  "added": "2026-12-23T20:03:09Z",
+  "n": 7,
+  "title": "Interest at Bharosa Bank",
+  "len": "4:33",
+  "src": "/season?series=mon&s=2#mon17",
+  "poster": "img/mon/mon17.webp",
+  "blurb": "Nani put a thousand rupees in the bank for Ira, and it came back with thirty-one rupees too many. Did the bank make a mistake? Meet simple interest, and compound interest, which is interest on interest.",
+  "nugget": "Shhh! The money is having babies.",
+  "source": "Class 7 and 8 Maths: simple and compound interest · Class 9 Social Science: Personal finance: savings and deposits",
+  "season": 2,
+  "page": "/season?series=mon&s=2",
+  "video": "mon17.mp4"
+ },
+ {
   "id": "mon19",
   "added": "2026-12-23T19:38:29Z",
   "n": 9,
@@ -163,6 +178,36 @@
   "season": 2,
   "page": "/season?series=mon&s=2",
   "video": "mon19.mp4"
+ },
+ {
+  "id": "mon22",
+  "added": "2026-12-23T20:03:36Z",
+  "n": 2,
+  "title": "What Does the Bank Do With My Money?",
+  "len": "4:40",
+  "src": "/season?series=mon&s=3#mon22",
+  "poster": "img/mon/mon22.webp",
+  "blurb": "Monty puts a thousand rupees in the bank, and out walks the kulfi man with ten thousand. Is that Monty's money? See how a bank lends savings, keeps some ready, and pays you for the wait.",
+  "nugget": "Hey! That's MY money he's walking out with!",
+  "source": "Class 10 Economics: Money and Credit: loans from banks · Class 12 Economics: Money and Banking",
+  "season": 3,
+  "page": "/season?series=mon&s=3",
+  "video": "mon22.mp4"
+ },
+ {
+  "id": "mon25",
+  "added": "2026-12-23T20:03:09Z",
+  "n": 5,
+  "title": "Mumma's Savings Group",
+  "len": "4:24",
+  "src": "/season?series=mon&s=3#mon25",
+  "poster": "img/mon/mon25.webp",
+  "blurb": "Ten aunties meet under the neem tree with a tin and a red notebook, and then give the whole tin to one of them. Find out how a savings group works, and how a little from each can lift one friend at a time.",
+  "nugget": "Ten aunties, one tin, and a very big secret.",
+  "source": "Class 10 Economics: Money and Credit: self help groups · Class 12 Economics: Rural development and credit",
+  "season": 3,
+  "page": "/season?series=mon&s=3",
+  "video": "mon25.mp4"
  },
  {
   "id": "mon26",
@@ -208,5 +253,20 @@
   "season": 3,
   "page": "/season?series=mon&s=3",
   "video": "mon28.mp4"
+ },
+ {
+  "id": "mon30",
+  "added": "2026-12-23T20:03:09Z",
+  "n": 10,
+  "title": "Chavanni's Last Story",
+  "len": "5:01",
+  "src": "/season?series=mon&s=3#mon30",
+  "poster": "img/mon/mon30.webp",
+  "blurb": "Nani's old gullak is full to the top, and the only way to open it is to break it. But it is Chavanni's home! Save, spend, share, and a new yellow gullak, in the last story of The Ways of Money.",
+  "nugget": "To open the gullak, you have to break it. But she lives inside!",
+  "source": "Class 9 Social Science: Personal finance: saving, spending, giving · The Ways of Money: All thirty stories",
+  "season": 3,
+  "page": "/season?series=mon&s=3",
+  "video": "mon30.mp4"
  }
 ]
