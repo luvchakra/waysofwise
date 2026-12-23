@@ -94,3 +94,17 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 - Emails: slim one-line footer, plain personal tone, no List-Unsubscribe; pilot invite is a plain letter.
 - Update `/privacy` and `/terms` when payments go live or new data/providers are added. DPDP work is on hold.
 - New series: add its cast to `production/avatars/make_avatars.py`. Never rename or remove an avatar id in use.
+
+## TV mode and the Android TV app (Kunal 2026-12-23)
+- The TV app (`tv-app/`) is a thin wrapper that opens waysofwise.com full screen, so a site change reaches TVs at once and
+  the app itself rarely needs an update. TV mode is `tv.js` + `tv.css`, loaded by `config.js` only inside that app or after
+  opening `/?tv=1` on a computer (`/?tv=0` turns it off). Phones and computers never download it.
+- **Everything must work with the remote alone**: arrows, OK, Back, play/pause. A new button, menu, sheet or page needs to be
+  reachable that way, with the bright highlight, or be hidden in `tv.css`. `production/tools/tv_check.js` tests it on every PR.
+- Player on a TV: OK plays or pauses, left/right skip 10 s, up opens the suggested stories, down the controls. The title,
+  buttons and stories sit beside the video, never on it, and fade while it plays. Sums (`quiz.js`) are answered with OK.
+- Back goes up one level (player, the page it was opened from, Home, out of the app), never through the browser history.
+- Google Play's TV rules: a story pauses when the viewer switches to another app (no background sound on a TV); nothing opens
+  a browser or another site; black beside the video; nothing important within 48 px of the sides.
+- Not on the TV: share, downloads, watch offline, floating window, install, admin, and Google sign-in (Google blocks it
+  inside TV apps). Viewers log in with email and password.

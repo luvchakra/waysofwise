@@ -189,3 +189,15 @@ window.WOTW = {
   window.addEventListener('storage', function(e){ if (e.key === null || e.key === KEY || e.key === 'wotw.tier') paintIcon(); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
+
+/* TV mode (tv.js, tv.css): the site driven by a TV remote. On inside the Android TV app (tv-app/, which adds
+   "WaysOfWiseTV" to its browser name), or on any browser after opening /?tv=1 (/?tv=0 turns it off). Nobody else
+   downloads those two files. document.write keeps them ahead of the page, so it never flashes the phone layout. */
+(function(){
+  if (typeof document === 'undefined') return;
+  var on = /WaysOfWiseTV/.test(navigator.userAgent), q = /[?&]tv=([01])\b/.exec(location.search);
+  try { if (q) localStorage.setItem('wotw.tv', q[1]); on = on || localStorage.getItem('wotw.tv') === '1'; } catch(e){}
+  if (!on) return;
+  document.documentElement.classList.add('tv');
+  document.write('<link rel="stylesheet" href="/tv.css"><script src="/tv.js"><\/script>');
+})();

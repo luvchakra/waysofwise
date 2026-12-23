@@ -1,0 +1,17 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.waysofwise.tv'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.waysofwise.tv'   // permanent once the app is on Google Play
+        minSdk 23
+        targetSdk 36
+        versionCode 1                       // must go up by one with every upload to Google Play
+        versionName '1.0'
+    }
+    buildFeatures { buildConfig true }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { abortOnError true }
+}
+// no libraries: the app is one screen with the system's WebView, so it stays tiny and works on 32- and 64-bit TVs

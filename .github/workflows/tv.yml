@@ -1,0 +1,76 @@
+# TV mode and the Android TV app (docs/rules/site.md, tv-app/README.md).
+# site: drives the pages with a TV remote (production/tools/tv_check.js). app: builds the app, runs it on an Android TV
+# emulator with real remote buttons, and keeps the test APK, the unsigned Play Store bundle and screenshots as artifacts.
+name: TV
+on:
+  pull_request:
+    paths: ['*.html', '*.js', '*.css', 'tv-app/**', 'production/tools/tv_check.js', '.github/workflows/tv.yml']
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  changes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs: {app: "${{ steps.d.outputs.app }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0, filter: 'blob:none', lfs: false}
+      - id: d
+        env: {BASE: "${{ github.event.pull_request.base.sha }}"}
+        run: |
+          if [ -z "$BASE" ] || git diff --name-only "$BASE"...HEAD | grep -qE '^(tv-app/|tv\.(js|css)$|production/tools/tv_check\.js|\.github/workflows/tv\.yml)'; then echo app=true; else echo app=false; fi >> "$GITHUB_OUTPUT"
+  site:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {lfs: false}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: npm i --no-save --no-package-lock --silent playwright@1.56.1 && npx playwright install --with-deps chromium-headless-shell >/dev/null
+      - run: node production/tools/tv_check.js --shots shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: tv-site-screenshots, path: shots, retention-days: 14}
+  app:
+    needs: changes
+    if: needs.changes.outputs.app == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: {lfs: false}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: '8.13'}
+      - name: Build the test APK and the Play Store bundle (unsigned)
+        working-directory: tv-app
+        run: gradle --no-daemon -q lintRelease assembleDebug bundleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tv-app
+          path: |
+            tv-app/app/build/outputs/apk/debug/app-debug.apk
+            tv-app/app/build/outputs/bundle/release/app-release.aab
+          retention-days: 90
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: Let the emulator use the machine's virtualisation
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Press the remote on an Android TV emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: android-tv
+          arch: x86
+          profile: tv_1080p
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: |
+            node production/tools/tv_check.js --serve 8000 > serve.log 2>&1 & sleep 5; node tv-app/emulator_test.js tv-app/app/build/outputs/apk/debug/app-debug.apk tv-shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: tv-app-screenshots, path: tv-shots, retention-days: 14}

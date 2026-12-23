@@ -1,0 +1,127 @@
+#!/usr/bin/env node
+/* TV mode check: drives the real pages with a TV remote (arrow keys, OK, Back, media keys) and fails when something
+   can't be reached or doesn't answer. Uses a small copy of the site on this machine: a pretend sign-in and one short
+   test video for every episode, so it needs no account, no internet and never touches the live site.
+   node production/tools/tv_check.js [--shots DIR]   run the checks (needs Playwright with Chromium, and ffmpeg)
+   node production/tools/tv_check.js --serve 8000    only serve that copy (the Android app's emulator test uses it) */
+const fs = require('fs'), path = require('path'), os = require('os'), http = require('http'), {execFileSync} = require('child_process');
+const ROOT = path.join(__dirname, '..', '..'), arg = k => { const i = process.argv.indexOf(k); return i < 0 ? '' : process.argv[i + 1]; };
+const TYPES = {html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', svg: 'image/svg+xml', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', woff2: 'font/woff2', webm: 'video/webm', webmanifest: 'application/manifest+json'};
+const VIDEO = path.join(os.tmpdir(), 'tv_check.webm');
+if (!fs.existsSync(VIDEO)) execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'testsrc=size=360x640:rate=10:duration=130', '-f', 'lavfi', '-i', 'sine=frequency=220:duration=130', '-c:v', 'libvpx', '-deadline', 'realtime', '-b:v', '200k', '-g', '10', '-c:a', 'libopus', VIDEO]);
+const SESSION = {access_token: 'test', refresh_token: 'test', token_type: 'bearer', expires_in: 1e6, expires_at: 4e9, user: {id: '00000000-0000-0000-0000-000000000000', email: 'tv@example.com', user_metadata: {display_name: 'Tara'}}};
+function send(req, res, file){
+  const size = fs.statSync(file).size, type = TYPES[path.extname(file).slice(1)] || 'application/octet-stream', m = /bytes=(\d+)-(\d*)/.exec(req.headers.range || '');
+  const a = m ? +m[1] : 0, z = m && m[2] ? +m[2] : size - 1;
+  res.writeHead(m ? 206 : 200, {'Content-Type': type, 'Accept-Ranges': 'bytes', 'Content-Length': z - a + 1, 'Cache-Control': 'no-store', ...(m ? {'Content-Range': `bytes ${a}-${z}/${size}`} : {})});
+  fs.createReadStream(file, {start: a, end: z}).pipe(res);
+}
+const server = http.createServer((req, res) => {
+  const u = new URL(req.url, 'http://localhost'), json = x => { res.writeHead(200, {'Content-Type': 'application/json'}); res.end(JSON.stringify(x)); };
+  let p = path.posix.normalize(decodeURIComponent(u.pathname));
+  if (p === '/__video.webm') return send(req, res, VIDEO);
+  if (p === '/api/video') return json({url: '/__video.webm', ttl: 600});
+  if (p.startsWith('/api/')) return json({});
+  if (p === '/sb/auth/v1/user') return json(SESSION.user);
+  if (p === '/sb/auth/v1/settings') return json({external: {google: true, email: true}});
+  if (p.startsWith('/sb/')) return json(p.endsWith('my_account') ? {signed_in: true, email: SESSION.user.email} : p.endsWith('my_profile') ? {display_name: 'Tara'} : {});
+  if (p === '/') p = '/index'; if (!path.extname(p)) p += '.html';
+  const file = path.join(ROOT, p); if (!file.startsWith(ROOT) || !fs.existsSync(file)) { res.writeHead(404); return res.end('not found'); }
+  if (p === '/config.js') { res.writeHead(200, {'Content-Type': 'text/javascript'});   // the pretend sign-in service, and signed in unless /?out=1 was opened
+    return res.end(fs.readFileSync(file, 'utf8').replace(/SUPABASE_URL: '[^']+'/, "SUPABASE_URL: location.origin + '/sb'")
+      .replace('/* Sign-in state shared by every page', () => `(function(){ var k = 'sb-' + window.WOTW.SUPABASE_URL.replace(/^https:\\/\\//, '').split('.')[0] + '-auth-token'; if (/[?&]out=1/.test(location.search)) sessionStorage.setItem('testout', '1'); if (sessionStorage.getItem('testout')) localStorage.removeItem(k); else localStorage.setItem(k, ${JSON.stringify(JSON.stringify(SESSION))}); })();\n/* Sign-in state shared by every page`)); }
+  send(req, res, file);
+});
+if (process.argv.includes('--serve')) { server.listen(+arg('--serve') || 8000, () => console.log('serving')); return; }
+
+const {chromium} = require('playwright');
+server.listen(0, async () => {
+  const O = `http://localhost:${server.address().port}`, SHOTS = arg('--shots'); let bad = 0, n = 0;
+  if (SHOTS) fs.mkdirSync(SHOTS, {recursive: true});
+  const b = await chromium.launch({args: ['--autoplay-policy=no-user-gesture-required']});
+  // exactly what a 1080p Android TV gives a web page
+  const c = await b.newContext({viewport: {width: 960, height: 540}, deviceScaleFactor: 2, serviceWorkers: 'block', userAgent: 'Mozilla/5.0 (Linux; Android 14; TV) AppleWebKit/537.36 Chrome/130 Safari/537.36 WaysOfWiseTV/1.0'});
+  c.setDefaultTimeout(8000); const p = await c.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
+  const ok = (name, v, more = '') => { n++; if (!v) bad++; console.log(`${v ? 'ok  ' : 'FAIL'} ${name}${v ? '' : ' ' + JSON.stringify(more)}`); };
+  const shot = async name => { if (SHOTS) { await p.waitForTimeout(500); await p.screenshot({path: path.join(SHOTS, name + '.png')}); } };
+  const key = async (k, times = 1) => { for (let i = 0; i < times; i++) { await p.keyboard.press(k); await p.waitForTimeout(90); } };
+  const at = () => p.evaluate(() => { const a = document.activeElement, r = a.getBoundingClientRect(); return {tag: a.tagName, id: a.id, cls: a.className, href: a.getAttribute('href') || '', inside: r.top >= 0 && r.bottom <= innerHeight + 1 && r.left >= 0 && r.right <= innerWidth + 1}; });
+  const vid = () => p.evaluate(() => { const v = document.querySelector('.stage video'); return v ? {t: v.currentTime, paused: v.paused, ep: location.hash} : {}; });
+  const is = async (name, f, ms = 6000) => { const v = await p.waitForFunction(f, null, {timeout: ms}).then(() => true, () => false); ok(name, v, v || await at()); };
+
+  /* Home */
+  await p.goto(O + '/'); await p.waitForFunction(() => document.activeElement.id === 'feat', null, {timeout: 5000}).catch(() => {});
+  ok('Home starts on the big Play card', (await at()).id === 'feat', await at()); await shot('home');
+  await key('ArrowDown'); ok('down reaches the series tiles', /pal/.test((await at()).cls), await at());
+  await key('ArrowRight'); ok('right moves one tile', (await at()).href === '/vedas' || (await at()).href === '/superstitions', await at()); await p.waitForTimeout(500); await shot('home-tiles');
+  const got = new Set(); await p.evaluate(() => scrollTo(0, 0)); await p.locator('.pal').first().focus();
+  for (let i = 0; i < 8; i++) { got.add((await at()).href); if (i === 3) { await key('ArrowDown'); await key('ArrowLeft', 4); } else await key('ArrowRight'); }
+  ok('all eight series can be reached', got.size === 8, [...got]);
+  await key('ArrowDown', 2); await p.waitForTimeout(600); ok('down reaches the story shelves, in full view', (await at()).cls === 'ep' && (await at()).inside, await at()); await shot('home-shelf');
+  await key('ArrowRight', 9); await p.waitForTimeout(700); ok('a shelf scrolls along with the highlight', (await at()).cls === 'ep' && (await at()).inside, await at());
+  await key('Escape'); await p.waitForTimeout(700); ok('Back returns to the top of Home first', await p.evaluate(() => scrollY < 50 && document.activeElement.id === 'feat'));
+  ok('Back at the top of Home closes the app', await p.evaluate(() => wotwBack() === false));
+
+  /* a series page and its episodes */
+  await p.locator('.pal').first().focus(); await key('Enter'); await is('OK opens the series', () => location.pathname === '/whisker' && document.activeElement.id === 'play'); await shot('series');
+  await key('ArrowDown', 3); await p.waitForTimeout(500); ok('down reaches the episodes', (await at()).cls === 'ep' && (await at()).inside, await at()); await shot('series-episodes');
+  await p.locator('#chips a').nth(1).focus(); await key('Enter'); await p.waitForTimeout(700); ok('OK on Season 2 goes to its first episode', await p.evaluate(() => !!document.activeElement.closest('#s2 .ep'))); await p.locator('#s1 .ep').first().focus();
+  await key('ArrowRight', 2); const ep = (await at()).href; await key('Enter');
+
+  /* the player */
+  await p.waitForURL(/season/); await is('OK on an episode plays it at once', () => { const v = document.querySelector('.stage video'); return v && !v.paused && v.currentTime > 0.3; });
+  await shot('player-controls');
+  await key('Enter'); ok('OK pauses', (await vid()).paused); await key('Enter'); await p.waitForTimeout(200); ok('OK plays again', !(await vid()).paused);
+  let t = (await vid()).t; await key('ArrowRight', 2); ok('right skips 20 s in two presses', (await vid()).t - t > 18, await vid());
+  t = (await vid()).t; await key('ArrowLeft'); ok('left goes back 10 s', (await vid()).t < t - 7, await vid());
+  await is('the controls fade while it plays', () => !document.body.classList.contains('tvui') && getComputedStyle(document.querySelector('.ctl')).visibility === 'hidden', 8000); await shot('player-video-only');
+  for (const [k, want] of [['MediaPlayPause', true], ['MediaPlayPause', false], ['MediaPause', true], ['MediaPlay', false]]) { await p.evaluate(k => dispatchEvent(new KeyboardEvent('keydown', {key: k})), k); await p.waitForTimeout(150); ok(`${k} works`, (await vid()).paused === want); }
+  const over = await p.evaluate(() => { const S = innerHeight * 9 / 16, L = (innerWidth - S) / 2, R = L + S; document.body.classList.add('tvui'); return ['.meta', '.rail', 'header.top .ttl', '#sug'].filter(q => { const r = (document.querySelector(location.hash).querySelector(q) || document.querySelector(q)).getBoundingClientRect(); return r.right > L + 1 && r.left < R - 1; }); });
+  ok('the title, buttons and stories never cover the video', !over.length, over);
+  const cut = await p.evaluate(() => [...document.querySelectorAll('header.top h1, .tvkeys, #sug .row, ' + location.hash + ' .meta, ' + location.hash + ' .rail .act, ' + location.hash + ' .ctl')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.left < 40 || r.right > innerWidth - 40 || r.top < 20 || r.bottom > innerHeight - 10); }).map(e => e.className));
+  ok('nothing sits at the very edge of the screen', !cut.length, cut);
+  await key('ArrowDown'); ok('down goes to the play button', (await at()).cls === 'ppb', await at());
+  await key('ArrowUp'); ok('up from there goes to Settings', /qb/.test((await at()).cls), await at());
+  await key('Enter'); ok('OK opens Settings', await p.locator('.qm').count() === 1); await shot('player-settings');
+  await key('ArrowDown'); ok('the menu keeps the highlight', await p.evaluate(() => !!document.activeElement.closest('.qm')));
+  await key('Escape'); ok('Back closes only the menu', await p.locator('.qm').count() === 0 && /season/.test(p.url())); ok('and returns to Settings', /qb/.test((await at()).cls), await at());
+  await key('ArrowRight'); ok('right goes to the suggested stories', await p.evaluate(() => !!document.activeElement.closest('#sug'))); await shot('player-stories');
+  const before = (await vid()).ep; await key('Enter'); await is('OK there plays the next story', new Function(`const v = document.querySelector('.stage video'); return location.hash !== '${before}' && v && !v.paused && v.currentTime > 0.2`));
+  await key('Escape'); await is('Back leaves the player for the series page', () => location.pathname === '/whisker');
+  await is('with the highlight back on that episode', new Function(`return document.activeElement.getAttribute('href') === '${ep}'`));
+  await key('Escape'); await is('Back goes up to Home', () => location.pathname === '/');
+
+  /* the very last page of a season, and every tile that has a language choice */
+  await p.evaluate(() => { sessionStorage.setItem('wotw.play', '1'); location.href = '/season?s=1#ep12'; }); await is('the last episode plays', () => location.hash === '#ep12' && document.querySelector('.stage video')?.currentTime > 0.2);
+  await key('ArrowDown'); await key('ArrowUp', 2); ok('the Language button can be reached', /lgb/.test((await at()).cls), await at()); await key('Enter'); await shot('player-language'); await key('Escape');
+  await p.evaluate(() => wotwRemote('next')); await is('Next after the last episode shows the season page, ready for OK', () => !!document.activeElement.closest('.fin-s')); await p.waitForTimeout(700); await shot('player-season-end');
+  await key('ArrowUp'); await is('up goes back to the episode', () => { const f = document.getElementById('feed'); return Math.round(f.scrollTop / f.clientHeight) === 11; });
+
+  /* sums to answer (Numbers) */
+  const q = JSON.parse(fs.readFileSync(path.join(ROOT, 'num.json'))).find(e => e.quiz && e.video && e.quiz[0].t0 < 100);
+  if (q) {
+    await p.evaluate(u => { sessionStorage.setItem('wotw.play', '1'); location.href = u; }, `/season?series=num&s=${q.season || 1}#${q.id}`); await p.waitForFunction(() => document.querySelector('.stage video')?.currentTime > 0.2, null, {timeout: 8000}).catch(() => {});
+    await p.evaluate(t => { document.querySelector('.stage video').currentTime = t; }, q.quiz[0].t0 + 0.5);
+    await is('a sum puts the highlight on its answers', () => !!document.activeElement.closest('.qz')); await shot('player-sum');
+    await key('ArrowDown', q.quiz[0].ans); await key('Enter'); await is('OK answers it', () => !!document.querySelector('.qzf.ok'));
+  }
+  /* leaving the app pauses the story */
+  await p.evaluate(() => { const v = document.querySelector('.stage video'); v.currentTime = 1; return v.play(); });
+  await p.evaluate(() => { Object.defineProperty(document, 'hidden', {value: true, configurable: true}); document.dispatchEvent(new Event('visibilitychange')); }); await p.waitForTimeout(300);
+  ok('switching to another app pauses it', await p.evaluate(() => [...document.querySelectorAll('.stage video, .stage audio')].every(m => m.paused)));
+
+  /* the other pages, and signed out */
+  for (const u of ['/library', '/vedas', '/superstitions', '/english', '/science', '/computers', '/numbers', '/money']) { await p.goto(O + u); await is(`${u} starts with a highlight`, () => document.activeElement !== document.body); if (u === '/library' || u === '/science') await shot(u.slice(1)); }
+  await p.goto(O + '/?out=1'); await is('signed out: the highlight starts on "I have an account"', () => document.activeElement.classList.contains('si')); await shot('welcome');
+  await key('Enter'); await is('OK opens the log-in page on the email box', () => location.pathname === '/account' && document.activeElement.id === 'email'); await shot('login');
+  await p.keyboard.type('a@b.co'); await key('ArrowDown'); ok('down goes on to the password', (await at()).id === 'pw', await at());
+  await key('ArrowDown'); ok('and then to Log in', (await at()).id === 'sub', await at());
+  ok('no Google button, which Google blocks inside TV apps', !(await p.locator('#g').isVisible()));
+  await key('Escape'); await is('Back goes to the welcome page', () => location.pathname === '/');
+  ok('no script errors', !errs.length, errs);
+
+  /* everyone else: nothing of this is loaded */
+  const c2 = await b.newContext({serviceWorkers: 'block'}), p2 = await c2.newPage(), seen = []; p2.on('request', r => seen.push(new URL(r.url()).pathname));
+  await p2.goto(O + '/'); await p2.goto(O + '/season?s=1#ep01'); ok('phones and computers never load TV mode', !seen.some(x => /^\/tv\./.test(x)) && !(await p2.evaluate(() => document.documentElement.classList.contains('tv'))));
+  await b.close(); server.close(); console.log(`${n - bad} of ${n} checks passed`); process.exit(bad ? 1 : 0);
+});

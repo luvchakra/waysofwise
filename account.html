@@ -104,7 +104,7 @@ html.out .tabbar,html.out .toplinks{display:none!important}html.out body{padding
 .tile b{display:block;font:800 19px/1.15 'Baloo 2',sans-serif}
 .tile small{display:block;color:var(--mute);font-size:13.5px;line-height:1.3}
 .tile .ar{margin-left:auto;color:var(--mute);font-size:22px}
-.out{display:block;margin:22px auto 0;min-height:46px;padding:0 22px;border-radius:99px;border:2px solid rgba(255,255,255,.18);background:transparent;color:var(--ink);font:700 15px Inter,sans-serif;cursor:pointer}
+button.out{display:block;margin:22px auto 0;min-height:46px;padding:0 22px;border-radius:99px;border:2px solid rgba(255,255,255,.18);background:transparent;color:var(--ink);font:700 15px Inter,sans-serif;cursor:pointer}
 /* Delete account: tucked under Sign out as small grey text. Opening it shows what goes, a grown-up sum and a word to type,
    so a child tapping around can't delete the account by accident. "Keep my account" is the big, bright button. */
 .del{display:block;margin:34px auto 0;border:0;background:none;padding:8px;color:var(--mute);font:600 12.5px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:.75}
@@ -163,6 +163,7 @@ html.out .tabbar,html.out .toplinks{display:none!important}html.out body{padding
    </form>
    <p class="msg" id="msg" role="status" aria-live="polite"></p>
    <div class="alt" id="alt"><button type="button" class="lnk" id="magic">Email me a magic link instead</button><button type="button" class="lnk" id="forgot">Forgot password?</button></div>
+   <p class="tvnote" id="tvnote" hidden>New here, or do you sign in with Google? On your phone, open <b>waysofwise.com</b> to join, or tap <b>Log in</b>, then <b>Forgot password?</b> to choose a password. Then log in here with your email and that password.</p>
    <p class="grown">Under 13? Ask a grown-up to help you sign up.</p>
    <p class="grown">By joining you agree to our <a href="/terms" style="color:inherit">Terms</a> and <a href="/privacy" style="color:inherit">Privacy Policy</a>. <a href="/parents" style="color:inherit">Our promises to parents</a>.</p>
   </div>
@@ -388,6 +389,7 @@ $('rf').addEventListener('submit', async ev => {
  try { await A.setPassword($('npw').value); r.className = 'msg'; r.textContent = 'Saved! You are signed in.'; RECOVER = false; setTimeout(goHome, 1200); }
  catch(e){ r.className = 'msg err'; r.textContent = friendly(e); }
 });
+$('tvnote').hidden = !document.documentElement.classList.contains('tv');
 setMode(/[?&]mode=signup/.test(location.search) ? 'signup' : /[?&]mode=login/.test(location.search) || localStorage.getItem('wotw.hasAccount') ? 'login' : 'signup');
 A.settings().then(st => { $('g').hidden = !st.google; $('or').hidden = !st.google; if (!st.signup){ $('t-signup').hidden = true; setMode('login'); } });
 // after signing out, load the page afresh so nothing of the viewer is left in this page's memory either
