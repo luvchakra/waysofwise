@@ -86,6 +86,13 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 - **The share message can be edited** before sending (Kunal 2026-12-22), with a pencil icon; the link stays separate.
 - "Auto next" is on by default: never claim "no autoplay". Never show a badge or certificate the site hasn't earned.
 
+## Feedback from viewers
+- Signed-in viewers can send an idea, a problem, a note about a feature or a comment (Kunal 2026-12-23: "create option for users
+  to provide feedback on the features, functionalities, idea, issues, comments of the application"). Page `/feedback`, reached
+  from Account, the end of Home and the player's gear (which attaches the episode). Admins read it in Admin → Feedback.
+- It is private: never show one viewer's feedback to another. Ask for no personal details; the sender's email reaches the
+  admin page only when they tick "You may reply". Database: `supabase/029_feedback.sql`.
+
 ## Settings and security
 - **Avoid Vercel env vars for config.** Put settings (SMTP, voices, keys) in the admin portal, stored admin-only in
   Supabase, secrets in Vault. (2026-12-13)
