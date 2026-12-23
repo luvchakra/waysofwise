@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        who: [design-teacher, design-explorer, design-auntie, aiden, chatterbox]
+        who: [design-teacher, design-host, design-mother, chatterbox-heart]
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
@@ -26,7 +26,7 @@ jobs:
       - name: Voice model
         run: |
           pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
-          if [ "${{ matrix.who }}" = chatterbox ]; then pip install -q chatterbox-tts==0.1.7 "setuptools<81"; else pip install -q qwen-tts==0.1.1; fi
+          if [ "${{ matrix.who }}" = chatterbox-heart ]; then pip install -q chatterbox-tts==0.1.7 "setuptools<81"; else pip install -q qwen-tts==0.1.1; fi
       - run: python3 production/sci/shorts/voice_samples.py ${{ matrix.who }} out
       - name: Listen back
         run: |

@@ -15,12 +15,13 @@ LINES = ["Uh-oh! Look! He's sliding down the wall!",
          "Don't worry, little one. He'll grow a new one.",
          "So tonight, look up at your wall. Somebody amazing may be looking back at you!"]
 TEXT = ' '.join(LINES)
-HOW = (" She is telling a story to one small child sitting right beside her. Very expressive: excited gasps, real wonder, "
-       "curious questions that rise at the end, a hushed playful whisper for secrets, and a tender, comforting tone when she reassures. "
-       "Clear General American accent, natural pace with small pauses, clean studio recording.")
-DESIGN = {'design-teacher': "A warm, cheerful American woman in her early thirties, like a beloved preschool teacher at story time, with a bright, smiling voice." + HOW,
-          'design-explorer': "A lively young American woman in her twenties, like the host of a children's nature show, energetic, curious and full of delight." + HOW,
-          'design-auntie': "A gentle, playful American woman in her forties, like a favourite aunt reading a picture book, with a rich, soft and friendly voice." + HOW}
+HOW = (" Medium-low adult pitch, mature and natural, never childish, never squeaky, never cartoonish. She is a professional audiobook "
+       "storyteller with a very expressive delivery: real surprise, honest curiosity in the questions, a hushed secretive moment, "
+       "then tender and comforting at the end. Clear General American accent, unhurried, close and intimate studio recording.")
+# "bright", "small child" and "gasps" gave voices as high as a toddler's, so the words here ask for a grown-up.
+DESIGN = {'design-teacher': "A grown American woman, about 40 years old, with a warm, rich, smiling mezzo voice." + HOW,
+          'design-host': "A grown American woman, about 30 years old, with a clear, friendly, lively alto voice, like a nature documentary host who loves her subject." + HOW,
+          'design-mother': "A grown American woman, about 35 years old, with a soft, warm, slightly husky low voice, like a loving mother telling a bedtime story." + HOW}
 AIDEN = ("Tell this as a story to one small child, very expressively: excited and surprised at first, curious when asking questions, "
          "whispering playfully for the secret, then tender and full of wonder at the end.")
 TAKES = 3
@@ -39,10 +40,11 @@ def save(out, who, n, wav, sr):
 def make(who, out):
     import torch
     torch.set_num_threads(os.cpu_count())
-    if who == 'chatterbox':
+    if who.startswith('chatterbox'):
         import numpy as np
         from chatterbox.tts import ChatterboxTTS
         m = ChatterboxTTS.from_pretrained(device='cpu')
+        m.prepare_conditionals(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'heart_ref.wav'), exaggeration=0.75)      # the sound of Heart, which Kunal picked
         for n in range(1, TAKES + 1):
             torch.manual_seed(n)
             parts = []
