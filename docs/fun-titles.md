@@ -88,6 +88,7 @@ them curious. It should be fun and not very serious." Titles that were already f
 | sci08 | A Raincoat for Dabba | Drip, drop! Would you wear a paper raincoat? |  | Choose the material that fits the job. |
 | sci09 | What Can a Leaf Tell You? | Peek at the leaf, and guess what's underground! |  | Look at the leaf, and you can guess the root. |
 | sci10 | Is the Moon Following Us? | The Moon has a secret. That's not its own light! |  | The Moon doesn't shine. It borrows light from the Sun. |
+| sci31 | Why Doesn't a Gecko Fall Down? | Peel... stick! Can your fingers do that? |  | new |
 
 ## The Ways of English
 
