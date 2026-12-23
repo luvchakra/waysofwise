@@ -125,12 +125,15 @@ def words(ctx, tl, d, ep):
     _text(ctx, 'Count it, save it, grow it!', 540, 552, 54, '#ffffff', a, font='Kalam', bold=True, outline='#0b3d3a', ow=9)
     e = smooth((tl - T_EP) / 0.6) * out
     if e > 0.01:
-        n = ''.join(c for c in ep.id if c.isdigit()).lstrip('0') or '1'
+        from .engine import SEASON_LEN, LEVELS
+        n = int(''.join(c for c in ep.id if c.isdigit()) or 1) - 1
+        lv, n = n // SEASON_LEN, n % SEASON_LEN + 1   # mon11 is Intermediate, Episode 1 (as on the website)
+        tag = f'Episode {n}' if lv == 0 else f'{LEVELS[lv]} · Episode {n}'
         y = 600 + (1 - e) * 40
         ctx.rectangle(110, y - 70, 860, 150)
         setc(ctx, (0.05, 0.22, 0.22, 0.6 * e))
         ctx.fill()
-        _text(ctx, f'Episode {n}', 540, y - 30, 44, '#ffe39a', e, font='Kalam', bold=True, outline='#06221f', ow=6)
+        _text(ctx, tag, 540, y - 30, 44, '#ffe39a', e, font='Kalam', bold=True, outline='#06221f', ow=6)
         _text(ctx, ep.title, 540, y + 30, 64 if len(ep.title) <= 22 else (52 if len(ep.title) <= 30 else 40), '#ffffff', e,
               font='Yatra One', outline='#06221f', ow=9)
 

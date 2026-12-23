@@ -21,7 +21,7 @@ MARGIN = 14            # px inside the lines, so rounding never trips the check
 MARGIN_X = 26
 MIN_ZOOM = 0.72        # never zoom out further than this share of the shot's own zoom
 BOARD_MIN_ZOOM = 0.6   # the same while a big on-screen list is up
-NO_ACTOR_SETS = ('screen', 'diary', 'quiz', 'sums', 'intro', 'mon_intro', 'cards')
+NO_ACTOR_SETS = ('screen', 'diary', 'quiz', 'sums', 'intro', 'mon_intro', 'cards', 'board')
 DS = 8
 OX, OY, WW, WH = -1500, -1500, 4080, 4920   # world area drawn for a character's box
 
