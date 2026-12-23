@@ -38,8 +38,9 @@ Read [../episodes.md](../episodes.md) first. List: `comp.json`, ids `cmp01`..., 
 - **Full length, like Basic: 5 to 6 minutes. Never shorten an episode to save credits** (Kunal, 2026-12-23: "don't shrink the
   episodes", "don't compromise on episodes length"). A first 2-minute version was made and never published.
 - Order: cold open, cliffhanger, 5.5 s intro, title, story, a "how it works" part (`x1`..`x4`), spoken Tech Words, a
-  "Now you try" game, heart-to-heart (`nh`), sign-off. Lines `e01`.. are the ones added for full length; the
-  `SHOTS` in `story_cmp11`..`30` still stage only the short version and must take in every line before a render.
+  "Now you try" game, heart-to-heart (`nh`), sign-off. Lines `e01`.. are the ones added for full length;
+  every line is staged in `SHOTS`. In shop shots nobody stands past the left edge of the screen (x about 7.4), and the
+  "Now you try" game uses `now_you_try('eA eB eC', cast, props)`.
 - **Stage from data, not code**: `story_<id>.py` lists shots with `stage.py`: `shot(set, 'n1 c1 wait:0.8', cast, cue, props)`,
   `P(picture, (x, y), 'n1@word', off)`, `acts`, `tint`, `grey`, `sfx`. No `ep_<id>.py` needed. Times are moments in a line
   (`'n1'`, `'n1@word'`, `'n1.end-0.3'`), never seconds, so a new voice take moves everything with it.

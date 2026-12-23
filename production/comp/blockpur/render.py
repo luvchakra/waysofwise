@@ -152,7 +152,7 @@ class Ep:
                                       for i in range(len(a) // hop + 2)])
                         self.env[lid] = np.clip((e / (e.max() + 1e-9) - 0.08) / 0.5, 0, 1)
                     else:
-                        dur = max(1.0, len(plain(text)) / 14.0)
+                        dur = max(1.0, len(plain(text)) / 11.4)     # not recorded yet: the cast's measured speed
                     ev = dict(kind='say', lid=lid, who=who, text=plain(text), t0=t, t1=t + dur, shot=si, k=k)
                     t += dur + GAP
                 else:
