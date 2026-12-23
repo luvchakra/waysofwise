@@ -1478,6 +1478,22 @@
   "wala": {
    "hi": "वाला",
    "say": "WAA-laa"
+  },
+  "ghati": {
+   "hi": "घटी",
+   "say": "GHUH-tee: hard t"
+  },
+  "imli": {
+   "hi": "इमली",
+   "say": "IM-lee"
+  },
+  "kurta": {
+   "hi": "कुर्ता",
+   "say": "KOOR-taa: soft t"
+  },
+  "saree": {
+   "hi": "साड़ी",
+   "say": "SAA-ree: flapped r"
   }
  }
 }

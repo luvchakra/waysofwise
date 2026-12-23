@@ -3,7 +3,9 @@
 Read [../episodes.md](../episodes.md) first. **This series sets the template the other series copy.** Kit:
 `production/sci/framework/` (`README.md`, `eleven/README.md`), stories in `production/sci/SEASON1.md`, narration in
 `production/sci/narration/`. List: `sci.json`, ids `sci01`..., R2 `sci/<id>.mp4`, posters `img/sci/`.
-School science as stories (one per NCERT Class 6 *Curiosity* chapter in Season 1).
+School science as stories, one per NCERT *Curiosity* chapter: Basic = Class 6 (`sci01`-`10`), Intermediate = Class 7
+(`sci11`-`20`, scripts in `production/sci/INTERMEDIATE.md`), Advanced = Class 8 (`sci21`-`30`). In `sci.json`, `n` starts
+again at 1 in each level and `season` is 1, 2 or 3. Class 7's Adolescence chapter is left out (young audience).
 
 Its seasons are called Basic, Intermediate and Advanced (see [../site.md](../site.md)).
 
@@ -19,6 +21,14 @@ Its seasons are called Basic, Intermediate and Advanced (see [../site.md](../sit
 - `sci/autoframe.py` keeps characters in the safe zone and below boards. Max 5:30; voices speed to 1.1x if longer.
 - S1 E2-E10 carry flag `sci-season1` (switched ON 2026-12-19). New episodes get no flag unless Kunal asks (2026-12-19).
 - Re-renders of existing Science episodes may go straight to the site (2026-12-19 08:42).
+
+- **From Intermediate on, build stories with `sci/kit2.py`** (short shot helpers on top of `kit.py`, plus props in
+  `sci/props2.py`). About 2,000 characters of speech an episode, 3 to 4 minutes. Every episode uses the same recorded
+  catchphrases (`kit2.COMMON`: "Wonder Words!", "Ding. Fact loaded.", "Try it at home!", Chipku's sign-off), so they are
+  paid for once. Reuse the recorded music; don't buy new cues.
+- Look before you voice: `python3 tools/preview.py stories/sciNN_*.py out.jpg` draws a contact sheet with guessed voice
+  lengths, and `production/tools/scene_check.py --estimate sci ...` finds covered faces. Fix the pictures and words
+  first, because a changed line has to be paid for again.
 
 ## Render and publish
 - Render: push `render/sci-*` (ids in `episodes.txt`) → "Series re-render". Publish: `publish/sci-*` → "Science
