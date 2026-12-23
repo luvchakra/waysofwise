@@ -1,10 +1,10 @@
 # The narrator of "How Nature Built It" (production/sci/shorts/act.py): Heart's sound, acted by an open voice model.
-# Runs when record.txt changes on a claude/** branch, and commits the lines to
+# Runs when record.txt changes on a voices/** branch (never on claude/**: merging main there would start it), and commits to
 # production/sci/shorts/voice/<episode>/ on that branch. No keys, no credits.
 name: Nature narrator
 on:
   push:
-    branches: ['claude/**']
+    branches: ['voices/**']
     paths: ['production/sci/shorts/record.txt']
 permissions: {contents: read}
 concurrency:
