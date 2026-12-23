@@ -58,6 +58,7 @@ jobs:
         with: {name: '${{ matrix.id }}-${{ matrix.variant }}', path: result/*, retention-days: 7}
   commit:
     needs: render
+    if: ${{ !cancelled() }}   # one failed episode doesn't throw away the finished ones
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
