@@ -426,7 +426,7 @@ def scene(ep, name, lines, cast='', view='say', panel=None, place='platform', mu
         kw.update(act.get(w, {}))
         if enter and w in enter:
             i = enter[w]
-            a = Actor(w, 'walk' if w != 'myna' else 'sit', at=(1420 if view == 'say' else 1300, y), to=(x, y), scale=sc,
+            a = Actor(w, 'walk' if w != 'myna' else 'sit', at=(1640 if view == 'say' else 1300, y), to=(x, y), scale=sc,
                       move=(lambda i=i: ref[0].line_at[i][1] - 0.2, lambda i=i: ref[0].line_at[i][1] + 1.3), **kw)
         else:
             a = Actor(w, 'stand', at=(x, y), scale=sc, **kw)

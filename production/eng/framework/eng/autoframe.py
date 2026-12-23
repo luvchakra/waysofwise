@@ -56,7 +56,9 @@ def _moving(a, tl, d):
     if not getattr(a, 'to', None):
         return False
     mv = tuple((m() if callable(m) else m) for m in a.move) if a.move else (0, d)
-    return mv[0] - 0.1 <= tl <= mv[1] + 0.1
+    # someone who is still waiting off stage before walking in must not pull the camera towards them (eng13, "run")
+    waiting = tl < mv[0] and not 0 <= a.at[0] <= W
+    return waiting or mv[0] - 0.1 <= tl <= mv[1] + 0.1
 
 
 def world_box(a, ep, s, tl):
