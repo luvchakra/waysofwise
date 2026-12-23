@@ -21,6 +21,7 @@ def road(ctx, t, sky_tod='morning', hole=0.0, lamp_on=None, chalk=False, **kw):
     """The colony road: the school and the clinic behind, a footpath, a street light, the road in front.
     hole (0..1): a pothole full of water. chalk: hopscotch squares on the footpath."""
     sky(ctx, t, sky_tod)
+    _ground(ctx, 1190, '#9fc07a', '#9fc07a', 1400)   # grass behind the school, or a wide shot shows black there
     kamal._flats(ctx, t, sky_tod)
     G.building(ctx, 250, 1330, 1.45, 'SCHOOL', flag=True)
     G.building(ctx, 790, 1330, 1.35, 'CLINIC', '#eef3f6', '#3aa08a', cross=True)
