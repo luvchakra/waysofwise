@@ -23,5 +23,5 @@ Class 6 science book. Episodes 2 to 10 use two helper modules:
 - `sci/extras.py`: the extra sets (`table`, `garden`, `nightsky`), props (magnets, rulers, glass, thermometer,
   chhalni, soop, leaves, moon phases and more), hold poses and diary doodles.
 
-Episode 10 is the last of the season, so it gets the End of Season card; `EP.season_next` sets its last line.
+Episode 10 is the last of the season, so it gets the closing card ("End of Basic"); `EP.season_next` sets its last line, with `{n}` as the next level's name.
 New Hindi words go in `production/hindi/lexicon.json`.

@@ -52,7 +52,7 @@
       + `</span><b>${esc(e.title)}</b>${e.flagOff ? '<i class="tag" style="color:#c9bfff">Hidden · only admins see this</i>' : ''}${opt.tag ? `<i class="tag">${esc(opt.tag)}</i>` : ''}${sub ? `<small>${esc(sub)}</small>` : ''}</a>`;
   }
   /* "Superstitions · S2 E4": the short label shown on Continue watching and History cards */
-  const tag = e => `${SERIES[e.series].short} · S${e.s} E${e.ep}`;
+  const tag = e => `${SERIES[e.series].short} · ${C.epTag(e.series, e.s, e.ep)}`;
   /* how many of a series' episodes carry the New episode badge right now */
   const newCount = l => C.isNew ? l.filter(e => C.isNew(e)).length : 0;
   window.WOTW_BROWSE = {SERIES, load, card, esc, mmss, tag, newCount};

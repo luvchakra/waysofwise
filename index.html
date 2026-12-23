@@ -19,12 +19,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="site.css">
-<script src="config.js?v=20261219a"></script>
+<script src="config.js?v=20261223a"></script>
 <script src="gate.js?v=20261215a"></script>
 <script>if (!window.WOTW_GATE.in) document.documentElement.classList.add('out');</script>
 <script src="auth.js?v=20261215a"></script>
 <script src="progress.js?v=20261215a"></script>
-<script src="browse.js?v=20261222c"></script>
+<script src="browse.js?v=20261223a"></script>
 <script src="freenote.js?v=20261215b" defer></script>
 <style>
 /* Home, for children and families: a friendly hello, three big character tiles, a bright "keep watching" card,
@@ -349,7 +349,7 @@ const draw = lists => {
   const fresh = B.newCount ? B.newCount(l) : 0;   // episodes still wearing the New episode badge
   el.querySelector('small').textContent = `${S.name} · ${l.length} episodes` + (fresh ? ` · ${fresh} new` : '');
   const nb = $('n' + CL[k]); if (nb){ nb.textContent = fresh ? `${fresh} new` : l.length; nb.classList.toggle('hasnew', !!fresh); nb.title = fresh ? `${fresh} new episode${fresh === 1 ? '' : 's'} this week, ${l.length} in all` : ''; }
-  el.querySelector('.row').innerHTML = pick.map(e => B.card(e, `Season ${e.s} · Episode ${e.ep}`)).join('');
+  el.querySelector('.row').innerHTML = pick.map(e => B.card(e, `${window.WOTW.seasonName(e.series, e.s)} · Episode ${e.ep}`)).join('');
  });
  /* Continue watching and the big card at the top */
  const rec = P ? P.recent(20).filter(x => all[x.id] && !x.c && x.p > 5) : [];
@@ -359,7 +359,7 @@ const draw = lists => {
   const x = rec[0], e = all[x.id], f = $('feat');
   f.href = e.url; f.querySelector('.bg').src = $('fi').src = e.poster;
   $('fk').textContent = 'Keep watching'; $('ft').textContent = e.title;
-  $('fp').textContent = `${B.SERIES[e.series].name} · Season ${e.s}, Episode ${e.ep}`;
+  $('fp').textContent = `${B.SERIES[e.series].name} · ${window.WOTW.seasonName(e.series, e.s)}, Episode ${e.ep}`;
   $('fb').textContent = 'Carry on from ' + B.mmss(x.p);
   const pb = f.querySelector('.th .pb') || f.querySelector('.th').appendChild(Object.assign(document.createElement('span'), {className: 'pb', innerHTML: '<i></i>'}));
   pb.firstChild.style.width = x.d ? Math.min(100, x.p / x.d * 100).toFixed(1) + '%' : '0';
