@@ -29,7 +29,30 @@ Read [../episodes.md](../episodes.md) first. List: `comp.json`, ids `cmp01`..., 
   (copy the two web copies out of the render branch with `git show`, then `git push`; the API can't make branches here), add it
   to `comp.json` with `"added"` and a poster at `img/comp/<id>.webp`/`.jpg`. A remake of a live one: the render puts it at R2 `rerender/...`, then
   `publish/comp-*` → "Computers publish" (old files kept at `orig/comp/`).
-- Live: eps 1 to 10 (Blockpur), Season 1 complete. In the last shop scene (with Rafiq Chacha) Mausa-ji sits on the
+- Live: Basic (cmp01-10). Intermediate (cmp11-20) and Advanced (cmp21-30) are written but not live. In the last shop scene (with Rafiq Chacha) Mausa-ji sits on the
   desk just right of the PC screen at `(612, 1162, 0.5)` (eps 6, 7, 9, 10; in ep 8 he sits left of it); eps 1, 2, 3 and 5 still have him at `(455, 1162, 0.5)`,
   partly in front of the screen. `safecheck` lets a small character cover part of a prop, so check shop shots by eye too.
 - Per-episode hooks: `ep_<id>.py` in the kit (props, gags, sounds, poster frame).
+
+## How Intermediate and Advanced are made (started 2026-12-23)
+- **Full length, like Basic: 5 to 6 minutes. Never shorten an episode to save credits** (Kunal, 2026-12-23: "don't shrink the
+  episodes", "don't compromise on episodes length"). A first 2-minute version was made and never published.
+- Order: cold open, cliffhanger, 5.5 s intro, title, story, a "how it works" part (`x1`..`x4`), spoken Tech Words, a
+  "Now you try" game, heart-to-heart (`nh`), sign-off. Lines `e01`.. are the ones added for full length;
+  every line is staged in `SHOTS`. In shop shots nobody stands past the left edge of the screen (x about 7.4), and the
+  "Now you try" game uses `now_you_try('eA eB eC', cast, props)`.
+- **Stage from data, not code**: `story_<id>.py` lists shots with `stage.py`: `shot(set, 'n1 c1 wait:0.8', cast, cue, props)`,
+  `P(picture, (x, y), 'n1@word', off)`, `acts`, `tint`, `grey`, `sfx`. No `ep_<id>.py` needed. Times are moments in a line
+  (`'n1'`, `'n1@word'`, `'n1.end-0.3'`), never seconds, so a new voice take moves everything with it.
+- Pictures: `icons.py` (pixel-art icons) and the arts in `stage.py` (code window, table, card, phone, browser, gate, hut,
+  plates, bulbs...). Extra cast in `voxel.py`: Nani, Golu, a lady, a man, Seekho, the coach, the AI helper, the fake Pixel.
+- Keep prop tops below about y 500 (captions sit above) and characters' `gz` at 5.2 or more for Mausa-ji.
+- **Fewest ElevenLabs credits**: `takes.json` puts all of one voice's lines for five episodes in one long take, and
+  `cut_takes.py` cuts them into lines (about 1,600 credits an episode instead of about 2,500). Raw takes are in the project files,
+  `comp-blockpur/takes/`; never generate them again. "Tech Words!" and the
+  sign-off are shared (`voices/common/`); intro and music are reused. Takes with `"recorded": false` are ready to record, in
+  order: each block (cmp11-13, 14-16, 17-20, 21-23, 24-26, 27-30) completes whole episodes.
+- **Cut by word times, not by guessing pauses** (guessing was wrong for about a third of the lines): "Computers take timings"
+  (`time_takes.py`) listens to each take and gives every line's start, which goes in `cuts.json`.
+- "Computers voice check" (`comp-voice-check.yml`) listens to every line and compares it with its caption.
+- Look at every episode by eye before rendering: `python3 render.py sheet <id>`.

@@ -1,0 +1,27 @@
+# Listens to the recorded lines of The Ways of Computers and compares them with the script
+# (production/comp/blockpur/voice_check.py). Runs when a line's sound file changes. The result is in the log ("CHECK"
+# lines); nothing is generated, so no credits.
+name: Computers voice check
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['production/comp/blockpur/voices/**', 'production/comp/blockpur/voice_check.py', '.github/workflows/comp-voice-check.yml']
+  workflow_dispatch:
+permissions: {contents: read}
+concurrency:
+  group: comp-voice-check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        first: [11, 16, 21, 26]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q faster-whisper==1.2.1 'av<14'
+      - run: python3 production/comp/blockpur/voice_check.py $(seq -f 'cmp%02g' ${{ matrix.first }} $((${{ matrix.first }} + 4)))
