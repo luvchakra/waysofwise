@@ -183,7 +183,8 @@
   "card": 1,
   "season": 1,
   "video": "ep11.mp4",
-  "audio": "ep11.m4a"
+  "audio": "ep11.m4a",
+  "langs": {"hi": {"name": "हिंदी", "len": "4:13"}}
  },
  {
   "id": "ep12",
@@ -199,7 +200,8 @@
   "card": 1,
   "season": 1,
   "video": "ep12.mp4",
-  "audio": "ep12.m4a"
+  "audio": "ep12.m4a",
+  "langs": {"hi": {"name": "हिंदी", "len": "4:25"}}
  },
  {
   "id": "ep13",
