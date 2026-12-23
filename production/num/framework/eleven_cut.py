@@ -50,7 +50,7 @@ def words(t):
             out += spell(int(w))
         else:
             out.append(w.replace("'", ''))
-    return [w for w in out if w]
+    return [w.replace('metre', 'meter') for w in out if w]   # the recogniser spells the American way
 
 
 def load(path):
@@ -106,17 +106,25 @@ def edges(take, heard, x):
             pos = m.a + d - owner.index(k)
             first.setdefault(k, (ht[m.b + d][0], pos))
             last[k] = (ht[m.b + d][1], owner.count(k) - 1 - pos)
+    fixed = json.loads((HERE / 'eleven/cuts.json').read_text())   # edges set by hand: "take ep line": [end, next start]
     db = level(x)
     quiet = np.percentile(db, 95) - 38
     sil = silences(db, quiet)
     n = len(take['lines'])
     cuts, sure = [], []
     for k in range(n - 1):
-        if k not in last or k + 1 not in first:
+        hand = fixed.get(f"{take['name']} {take['lines'][k]['ep']} {take['lines'][k]['id']}")
+        if hand:
+            cuts.append(tuple(hand))
+            sure.append(True)
+            continue
+        if k not in last and k + 1 not in first:
             cuts.append(None)
             sure.append(False)
             continue
-        (a, miss_a), (b, miss_b) = last[k], first[k + 1]
+        # a line of one name ("Babloo!") that the recogniser spells its own way: look on both sides of it
+        (a, miss_a) = last.get(k) or (first[k + 1][0] - 1.0, 0)
+        (b, miss_b) = first.get(k + 1) or (last[k][0] + 1.0, 0)
         cand = [(min(e, b + 0.35 + 0.45 * miss_b) - max(s, a - 0.35), s, e) for s, e in sil
                 if e > a - 0.35 and s < b + 0.35]
         if not cand:
@@ -169,6 +177,8 @@ def check(batch):
     heard = {}
     for f in glob.glob(str(HERE / 'eleven/heard/lines-*.json')):
         heard.update(json.load(open(f)))
+    if not any(heard.values()):
+        sys.exit('nothing heard yet: push the lines on a voices/num-* branch with eleven/listen.txt first')
     bad = n = 0
     for take in json.loads((HERE / f'eleven/takes-{batch}.json').read_text()):
         for l in take['lines']:

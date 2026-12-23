@@ -114,6 +114,9 @@ VOICES.update({
     # Dadi of Ek Number Kirana Store: brisk, sharp, loving. Kokoro hf_alpha, older and lower (not Aai, not hf_beta).
     'dadi_n': dict(voice='hf_alpha', accent='in', speed=0.92, pitch=0.9, formant='shifted',
                    eq='highpass=f=80,equalizer=f=3000:t=q:w=1.2:g=2', gain_db=1.5),
+    # Ananta: Shunya's big sister, infinity (num30). Always an ElevenLabs voice; the Kokoro one is only a stand-in.
+    'ananta': dict(voice='hf_beta', accent='in', speed=0.95, pitch=1.0, formant='preserved',
+                   eq='highpass=f=80,equalizer=f=3000:t=q:w=1.2:g=2', gain_db=1),
 })
 
 

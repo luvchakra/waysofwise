@@ -24,10 +24,13 @@ def main(sid):
         if not os.path.exists(f):
             seen[f] = len(say)
     ep = ep.build()
+    only = os.environ.get('PREVIEW_ONLY', '')   # first letters of line ids, e.g. mnr: just the shots with those lines
     frames = []
     for s in ep.shots:
         for k in ((0.3, 0.6, 0.93) if s.set == 'maths' else (0.6,)):
             if s.name.endswith('_wait') or s.name == 'title' and not os.environ.get('PREVIEW_ALL'):
+                continue
+            if only and not any(i[0] in only for i in s.line_ids):
                 continue
             frames.append(E.render_frame(ep, int((s.start + s.dur * k) * E.FPS)))
     cols = int(os.environ.get('PREVIEW_COLS', 9))

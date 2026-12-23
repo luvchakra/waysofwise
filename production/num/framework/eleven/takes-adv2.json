@@ -149,21 +149,9 @@
     "id": "r2",
     "text": "My mother had no ruler and no machine. Only this rope. Count the parts.",
     "file": "eleven/mp3/dadi_n_0bd8bd330565adf1.mp3"
-   },
-   {
-    "ep": "num26",
-    "id": "e1",
-    "text": "This tree gave us shade for fifty years. Must we cut it?",
-    "file": "eleven/mp3/dadi_n_3fb8f26f85c63ff8.mp3"
-   },
-   {
-    "ep": "num29",
-    "id": "e3",
-    "text": "[annoyed] बबलू!",
-    "file": "eleven/mp3/dadi_n_19722286d3dd61ad.mp3"
    }
   ],
-  "prompt": "My ruler is older than you, बेटा, and it has never been wrong.\n\nAny rope at all. Peg it at three, at four and at five, and pull.\n\nMy mother had no ruler and no machine. Only this rope. Count the parts.\n\nThis tree gave us shade for fifty years. Must we cut it?\n\n[annoyed] बबलू!"
+  "prompt": "My ruler is older than you, बेटा, and it has never been wrong.\n\nAny rope at all. Peg it at three, at four and at five, and pull.\n\nMy mother had no ruler and no machine. Only this rope. Count the parts."
  },
  {
   "name": "adv2_shunya1",
