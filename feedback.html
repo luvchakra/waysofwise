@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Send feedback · The Ways of the Wise</title>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="site.css">
+<style>
+/* Feedback: a signed-in viewer sends an idea, a problem, a note about a feature, or a comment to the team, and sees what
+   became of earlier ones. Private: only admins read it (Admin portal -> Feedback). Database: supabase/029_feedback.sql.
+   /feedback?ep=<id> (from the player's gear) attaches the episode that was playing. */
+body{background:radial-gradient(90% 45% at 0% 0%,rgba(34,184,169,.18),transparent 60%),radial-gradient(80% 40% at 100% 10%,rgba(142,125,255,.2),transparent 60%),var(--bg) fixed}
+main{max-width:620px;margin:auto;padding:18px var(--pad) 40px}
+h1{margin:0;font:800 clamp(28px,7vw,40px)/1.05 'Baloo 2',sans-serif}
+.sub{margin:6px 0 16px;color:var(--mute)}
+.card{border-radius:24px;padding:18px 16px;background:var(--card);border:2px solid rgba(255,255,255,.06)}
+fieldset{margin:0 0 18px;padding:0;border:0}
+legend,.lb{display:block;margin:0 0 8px;padding:0;font:800 17px/1.2 'Baloo 2',sans-serif}
+.kinds{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kinds label{position:relative;display:flex;align-items:center;gap:10px;min-height:64px;padding:10px 12px;border-radius:18px;background:rgba(255,255,255,.06);border:2px solid transparent;font:800 16px/1.15 'Baloo 2',sans-serif;cursor:pointer}
+.kinds i{flex:none;font-style:normal;font-size:24px;line-height:1}
+.kinds input,.areas input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.kinds label:has(:checked){background:rgba(255,209,102,.16);border-color:#ffd166}
+.areas{display:flex;flex-wrap:wrap;gap:8px}
+.areas label{position:relative;padding:11px 14px;border-radius:99px;background:rgba(255,255,255,.08);font:700 14px/1.1 Inter,sans-serif;cursor:pointer}
+.areas label:has(:checked){background:var(--ink);color:var(--bg)}
+label:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
+textarea{display:block;width:100%;min-height:140px;padding:12px 14px;border-radius:16px;border:2px solid rgba(255,255,255,.18);background:rgba(0,0,0,.25);color:#fff;font:16px/1.45 Inter,sans-serif;resize:vertical}
+textarea:focus{outline:none;border-color:#ffd166}
+.under{display:flex;justify-content:space-between;gap:12px;margin:6px 2px 14px;color:var(--mute);font-size:13px;line-height:1.4}
+.under span:last-child{flex:none}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:15px;line-height:1.4;cursor:pointer}
+.ck input{flex:none;width:22px;height:22px;margin:0;accent-color:#ffd166}
+.go{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:12px;border:0;border-radius:99px;background:#ffd166;color:#3a2400;font:800 19px/1 'Baloo 2',sans-serif;cursor:pointer;box-shadow:0 4px 0 #c99a2e}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 #c99a2e}
+.go[disabled]{opacity:.6;cursor:progress}
+.msg{margin:12px 0 0;text-align:center;font-size:15px}.msg:empty{display:none}.msg.err{color:#ff9aa8}
+.thanks{text-align:center;padding:28px 16px}
+.thanks .em{font-size:52px;line-height:1}
+.thanks h2{margin:10px 0 4px;font:800 26px/1.1 'Baloo 2',sans-serif}
+.thanks p{margin:0 0 8px;color:var(--mute)}
+h2.past{margin:28px 0 10px;font:800 21px/1.1 'Baloo 2',sans-serif}
+.it{padding:13px 14px;border-radius:18px;background:var(--card);margin-bottom:10px}
+.it .r{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--mute);font-size:13px}
+.it p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.45}
+.st{flex:none;padding:4px 10px;border-radius:99px;font:700 12px/1.2 Inter,sans-serif;background:rgba(255,255,255,.1);color:var(--ink)}
+.st.planned{background:rgba(142,125,255,.25);color:#d4ccff}.st.done{background:rgba(91,209,127,.2);color:#9fe0b4}
+</style>
+<script src="config.js?v=20261223b"></script>
+<script src="gate.js?v=20261215a" data-guard></script>
+<script src="/vendor/supabase.js"></script>
+<script src="auth.js?v=20261217a"></script>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1a1020">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/img/app/apple-180.png">
+</head>
+<body>
+<header class="appbar"><a class="back" href="/account" id="bk" aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a class="brand" href="/" aria-label="The Ways of the Wise, home"><img src="/img/logo/mark.svg" alt="" width="30" height="30"><span>The Ways of the Wise</span></a><nav class="toplinks" aria-label="Site"><a href="/">Home</a><a href="/whisker">Whisker</a><a href="/vedas">Vedas</a><a href="/superstitions">Superstitions</a><a href="/english">English</a><a href="/science">Science</a><a href="/computers">Computers</a><a href="/numbers">Numbers</a><a href="/money">Money</a><a href="/library">Library</a></nav><a class="icon" href="/account" aria-label="Account"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a></header>
+<main>
+ <h1>Send feedback</h1>
+ <p class="sub">Tell us what you love, what's broken, or what you wish we had. Only our team reads it.</p>
+ <form class="card" id="f" novalidate>
+  <fieldset><legend>What is it?</legend><div class="kinds">
+   <label><input type="radio" name="kind" value="idea" checked><i aria-hidden="true">&#128161;</i>An idea</label>
+   <label><input type="radio" name="kind" value="issue"><i aria-hidden="true">&#128736;&#65039;</i>A problem</label>
+   <label><input type="radio" name="kind" value="feature"><i aria-hidden="true">&#127899;&#65039;</i>About a feature</label>
+   <label><input type="radio" name="kind" value="comment"><i aria-hidden="true">&#128172;</i>A comment</label>
+  </div></fieldset>
+  <fieldset><legend>Which part of the app?</legend><div class="areas">
+   <label><input type="radio" name="area" value="stories">Stories</label>
+   <label><input type="radio" name="area" value="player">Video player</label>
+   <label><input type="radio" name="area" value="account">Account</label>
+   <label><input type="radio" name="area" value="app">App and offline</label>
+   <label><input type="radio" name="area" value="other" checked>Something else</label>
+  </div></fieldset>
+  <label class="lb" for="t">Your message</label>
+  <textarea id="t" maxlength="2000" aria-describedby="hint"></textarea>
+  <div class="under"><span id="hint">Please leave out phone numbers, addresses and school names.</span><span id="n">0 / 2000</span></div>
+  <label class="ck" id="epw" hidden><input type="checkbox" id="epc" checked><span>Include the story I was watching: <b id="epn"></b></span></label>
+  <label class="ck"><input type="checkbox" id="rep"><span>You may reply to my account email</span></label>
+  <button class="go" id="go">Send feedback</button>
+  <p class="msg" id="m" role="status" aria-live="polite"></p>
+ </form>
+ <section class="card thanks" id="ok" hidden tabindex="-1"><div class="em" aria-hidden="true">&#128155;</div><h2>Thank you!</h2><p>We got your message. You can follow it below.</p><button type="button" class="go" id="more">Send another</button></section>
+ <section id="past" hidden><h2 class="past">What you've sent</h2><div id="list"></div></section>
+</main>
+<nav class="tabbar" aria-label="Site"><a href="/"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="/whisker"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l4 4h8l4-4v9a8 7 0 01-16 0z"/><circle cx="9" cy="12.5" r="1" fill="currentColor"/><circle cx="15" cy="12.5" r="1" fill="currentColor"/></svg><span>Whisker</span></a><a href="/vedas"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1 6.5-1 9 1 2.5-2 6-2 9-1v13c-3-1-6.5-1-9 1-2.5-2-6-2-9-1z"/><path d="M12 6.5v13"/></svg><span>Vedas</span></a><a href="/superstitions"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.4 9.3A1.8 1.8 0 006.2 21h11.6a1.8 1.8 0 001.6-2.7L14 9V3"/><path d="M7.5 15h9"/></svg><span>Superstitions</span></a><a href="/english"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l4.5-13h1L13 19"/><path d="M4.8 14.5h6.4"/><path d="M15 12.5a3 3 0 106 0v-1a3 3 0 00-6 0zM21 9.5V19"/></svg><span>English</span></a><a href="/science"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><span>Science</span></a><a href="/computers"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Computers</span></a><a href="/numbers"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v6M4 7h6M14 7h6M5 15l4 4M9 15l-4 4M14 16h6M14 19h6"/></svg><span>Numbers</span></a><a href="/money"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 7.5h7M8.5 10.5h7M10 7.5c3.5 0 3.5 6-1.5 6l5 4"/></svg><span>Money</span></a><a href="/library"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M20 7v10"/><path d="M8 9.5l4.5 2.5L8 14.5z" fill="currentColor"/></svg><span>Library</span></a></nav>
+<script>
+{
+const $ = id => document.getElementById(id), A = window.WOTW_AUTH, W = window.WOTW;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const KIND = {idea: '\u{1F4A1} Idea', issue: '\u{1F6E0}\uFE0F Problem', feature: '\u{1F39B}\uFE0F Feature', comment: '\u{1F4AC} Comment'};
+const ST = {new: 'Received', planned: 'Planned', done: 'Done', closed: 'Read'};
+const PH = {idea: 'I wish the app could\u2026', issue: 'What happened, and what were you doing just before?', feature: 'Which feature, and what would make it better?', comment: 'Tell us anything\u2026'};
+const FILES = ['episodes', 'vedas', 'science', 'eng', 'sci', 'comp', 'num', 'mon'];
+const q = new URLSearchParams(location.search).get('ep') || '';
+let EP = '';
+const pick = n => document.querySelector(`input[name=${n}]:checked`).value;
+const msg = (t, err) => { $('m').textContent = t; $('m').className = 'msg' + (err ? ' err' : ''); };
+/* what helps to find a bug, and nothing that identifies the person: phone or computer type, browser, app or tab, screen size */
+function device(){
+ const u = navigator.userAgent, os = /iPhone|iPad/.test(u) ? 'iOS' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows' : /Mac OS/.test(u) ? 'Mac' : /Linux|CrOS/.test(u) ? 'Linux' : 'Other';
+ const b = /Edg/.test(u) ? 'Edge' : /OPR|Opera/.test(u) ? 'Opera' : /SamsungBrowser/.test(u) ? 'Samsung Internet' : /Firefox|FxiOS/.test(u) ? 'Firefox' : /Chrome|CriOS/.test(u) ? 'Chrome' : /Safari/.test(u) ? 'Safari' : 'Other browser';
+ const app = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+ return `${os}, ${b}, ${app ? 'installed app' : 'browser tab'}, ${innerWidth}x${innerHeight}`;
+}
+function draw(l){
+ $('past').hidden = !(l && l.length);
+ $('list').innerHTML = (l || []).map(x => `<div class="it"><div class="r"><span>${KIND[x.kind] || ''} \u00b7 ${new Date(x.created_at).toLocaleDateString(undefined, {day: 'numeric', month: 'short', year: 'numeric'})}</span><span class="st ${esc(x.status)}">${ST[x.status] || ''}</span></div><p>${esc(x.message)}</p></div>`).join('');
+}
+async function rpc(fn, args){ const sb = await A.client(); if (!sb) throw new Error('offline'); const {data, error} = await sb.rpc(fn, args || {}); if (error) throw error; return data; }
+function why(e){
+ if (e.code === 'PGRST202') return 'Feedback opens very soon. Until then, please write to hello@waysofwise.com.';
+ if (/too many/.test(e.message || '')) return 'You have sent 10 messages today. Thank you! Please send the rest tomorrow.';
+ return 'Could not send it. Your message is still here: check your internet and try again.';
+}
+const ph = () => { $('t').placeholder = PH[pick('kind')]; };
+document.querySelectorAll('input[name=kind]').forEach(r => r.addEventListener('change', ph)); ph();
+$('t').addEventListener('input', () => { $('n').textContent = $('t').value.length + ' / 2000'; });
+$('f').addEventListener('submit', async ev => {
+ ev.preventDefault(); const t = $('t').value.trim();
+ if (t.length < 3){ msg('Please write a few words first.', true); $('t').focus(); return; }
+ $('go').disabled = true; $('go').textContent = 'Sending\u2026'; msg('');
+ try {
+  const l = await rpc('send_feedback', {kind: pick('kind'), message: t, area: pick('area'), episode: EP && $('epc').checked ? EP : null, device: device(), reply_ok: $('rep').checked});
+  $('t').value = ''; $('n').textContent = '0 / 2000'; $('f').hidden = true; $('ok').hidden = false; $('ok').focus(); draw(l);
+ } catch(e){ msg(why(e), true); }
+ $('go').disabled = false; $('go').textContent = 'Send feedback';
+});
+$('more').addEventListener('click', () => { $('ok').hidden = true; $('f').hidden = false; $('t').focus(); });
+rpc('my_feedback').then(draw).catch(e => { if (e.code === 'PGRST202') msg(why(e), true); });
+if (/^[a-z0-9]{2,16}$/.test(q)){
+ document.querySelector('input[name=area][value=player]').checked = true;
+ $('bk').addEventListener('click', ev => { if (history.length > 1){ ev.preventDefault(); history.back(); } });   // back to the story
+ Promise.all(FILES.map(f => fetch('/' + f + '.json').then(r => r.json()).catch(() => []))).then(ls => { const e = ls.flat().find(x => x && x.id === q); if (e){ EP = q; $('epn').textContent = e.title; $('epw').hidden = false; } });
+}
+}
+</script>
+</body>
+</html>
