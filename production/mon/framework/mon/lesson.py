@@ -129,8 +129,8 @@ def places(names, x0=150, x1=880):
     return out
 
 
-WHERE = dict(room=dict(set='room'), haat=dict(set='haat'), kitchen=dict(set='kitchen', tiffins=0, slate_y=900), bank=dict(set='bharosa'),
-             counter=dict(set='bharosa', inside=True), road=dict(set='road'), toyshop=dict(set='toyshop'),
+WHERE = dict(room=dict(set='room'), haat=dict(set='haat'), kitchen=dict(set='kitchen', tiffins=0, slate_y=900), bank=dict(set='bharosa', sign_up=190),
+             counter=dict(set='bharosa', inside=True, sign_up=190), road=dict(set='road'), toyshop=dict(set='toyshop'),
              park=dict(set='park'), shopfront=dict(set='shopfront'))
 
 
