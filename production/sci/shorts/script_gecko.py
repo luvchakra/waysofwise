@@ -1,10 +1,11 @@
-"""Words and timing of "Oops! Let's Build a Gecko!". One narrator (Kokoro "Emma", the voice of the WonderWorks courses).
+"""Words and timing of the gecko short. One narrator (Kokoro "Heart", American).
 
 Each beat: (id, [(sentence, speed)], gap before the beat, gap after). *stars* mark the yellow words in the captions."""
-VOICE, LANG = 'bf_emma', 'en-gb'
-S = 0.9
+VOICE, LANG = 'af_heart', 'en-us'          # Kunal's pick, 2026-12-23
+S = 0.96
+TITLE = ["How Nature Built It", 'GECKO!']        # the title card
 BEATS = [
-    ('c1', ["Oops! He's *sliding* down the wall.", "*Again!*"], 0.9, 0.35),
+    ('c1', ["Oops! He's *sliding* down the wall!", "*Again!*"], 0.9, 0.35),
     ('c2', ["There's a yummy *moth*, up by the light.", "But he *can't* reach it."], 0.1, 0.35),
     ('cliffhanger', ["Can you *fix* him, before the moth flies *away?*"], 0.1, 1.2),
     ('intro', [], 0, 0),                                   # the 5.5 s Ways of Science intro

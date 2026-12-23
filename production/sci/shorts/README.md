@@ -1,8 +1,9 @@
-# "Oops! Let's Build a..." shorts (The Ways of Science)
+# "How Nature Built It" (a season of short films in The Ways of Science)
 
 About two minutes, one narrator, one animal built problem by problem. First one: the gecko (for review, not published).
 
-- Voice: Kokoro `bf_emma` (free), matched to the WonderWorks courses at Kunal's request (2026-12-23), in place of ElevenLabs.
+- Voice: Kokoro `af_heart` (free, American), picked by Kunal from five samples (2026-12-23), in place of ElevenLabs. Narrator only, no character voices.
+- Title card words: `TITLE` in `script_gecko.py`.
 - Needs: `pip install kokoro-onnx soundfile pycairo opencv-python-headless`, the Kokoro model files in `~/models/`, the Baloo 2 font.
 - Build: `python3 narrate.py OUT`, then `python3 movie.py OUT video` (about 3 minutes on 4 cores) writes `OUT/gecko.mp4`.
 - Look at frames first: `python3 movie.py OUT still 10 25.5 40`.

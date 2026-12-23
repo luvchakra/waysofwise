@@ -1,4 +1,4 @@
-"""Draws and mixes "Oops! Let's Build a Gecko!".
+"""Draws and mixes the gecko short.
   python3 narrate.py OUT ; python3 movie.py OUT still 10.2 25 ... ; python3 movie.py OUT video"""
 import json
 import math
@@ -457,7 +457,7 @@ def frame(t):
         cam = Cam(540, 1010, lerp(0.86, 0.96, ramp(t, S('t1') + 0.3, S('f1') - S('t1') - 0.3)), 540, 1090)
         g.update(squash=0.8 * math.sin(max(0, u) * 9) * math.exp(-max(0, u) * 3), smile=0.8, wave=ramp(t, A('t1') + 0.6, 0.3) * (1 - ramp(t, S('f1') - 0.45, 0.35)))
         if u > -0.15:
-            top.append(lambda: big_words(img, ["Oops! Let's Build a", 'GECKO!'], u + 0.15, 345, [70, 128], ['#ffffff', '#ffd23f']))
+            top.append(lambda: big_words(img, SC.TITLE, u + 0.15, 345, [70, 128], ['#ffffff', '#ffd23f']))
         m_on = False
     elif t < S('f3'):                                                # ---- smooth feet, glue
         q, gl = A('f1', 1), A('f2')
