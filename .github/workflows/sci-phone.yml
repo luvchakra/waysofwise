@@ -1,0 +1,46 @@
+# Phone copies of Science renders for Kunal to watch (his Android phone can't preview 60 MB files): ~540 px wide,
+# ~13 MB. Push a branch named phone/sci-<anything>: for each id in production/sci/framework/rerender/episodes.txt it
+# takes rerender/sci/<id>.mp4 from R2, shrinks it and commits the
+# copies to that same branch under phone/ ([skip ci]). Live files are not touched. Uses the R2 repo secrets.
+name: Science phone copies
+on:
+  push:
+    branches: ['phone/sci-**']
+permissions: {contents: write}
+concurrency:
+  group: sci-phone-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  phone:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET: waysofwise-media-apac
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Shrink
+        run: |
+          set -euo pipefail
+          EP="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+          mkdir -p phone
+          for id in $(grep -E '^sci[0-9]{2,3}$' production/sci/framework/rerender/episodes.txt); do
+            for k in "rerender/sci/$id.mp4:$id"; do
+              key=${k%%:*}; name=${k##*:}
+              aws --endpoint-url "$EP" --region auto s3 cp --only-show-errors "s3://$R2_BUCKET/$key" /tmp/in.mp4 || { echo "no $key"; continue; }
+              d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 /tmp/in.mp4)
+              vb=$(python3 -c "print(max(150, int(13*8*1024/float('$d') - 96)))")
+              ffmpeg -loglevel error -y -i /tmp/in.mp4 -vf scale=540:-2 -c:v libx264 -preset medium -b:v ${vb}k -maxrate $((vb*2))k -bufsize $((vb*2))k -c:a aac -b:a 96k -movflags +faststart phone/$name.mp4
+              echo "$name: $(stat -c %s phone/$name.mp4) bytes, $d s"
+            done
+          done
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add phone && git commit -m "Science phone copies [skip ci]" && git push || echo "nothing new"
