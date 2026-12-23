@@ -76,3 +76,18 @@ copied from this one should keep both: filters at 44.1 kHz, and the audio check.
   shuru!" and the episode's number and title. Music cue `num_intro` (`eleven/music/num_intro.mp3`), also in episode 1.
 - The intro set is in autoframe's NO_ACTOR_SETS: its places are fixed inside key_content (scene_check passes).
 - An older snarky Shunya line before the cliffhanger stays as a site-only `tease` shot (`reel=False`).
+
+## lesson.py, figs.py, preview.py and long takes (2026-12-23, num11 to num30)
+- A story is about 60 lines: see `stories/num11_belowzero.py`. Keep its comment line `id='numNN', tts='eleven'`: the
+  "Series re-render" workflow finds the story file by those words.
+- `teach(EP, name, ids, [(line, share of the line, (figure, {params}) or None, 'working' or None), ...], who)`: at that
+  moment the picture and/or the working changes. `''` as working clears it. `slow=` in a figure's params stretches its
+  drawing (num28's wave).
+- Figures (`num/figs.py` FIGS): numline, tracks, grid, cups, strips, bars, stairs, garden, angle, triangle, right_tri,
+  square, halves, chess, balance, coins, plane, sight, wheel, words. Sum-card pictures added: tri, rect, angle, box, ht, cup, ball.
+- `scene(..., lift={'gilli': (y, scale)})` puts someone up high; `props=[('bigwheel', x, y, scale)]` and friends stand
+  behind the people.
+- Voices: `python3 eleven_takes.py <batch> num11 ...` -> `eleven/takes-<batch>.json`; make each take once through the
+  connector; put the mp3s in `eleven/takes/` on a `voices/num-*` branch (they are not merged); copy the `eleven/heard/`
+  results back; `python3 eleven_cut.py <batch> <takes folder>`; then `eleven/listen.txt` with the batch name on the
+  `voices/` branch hears the cut lines, and `python3 eleven_cut.py --check <batch>` lists what differs from the captions.

@@ -544,29 +544,36 @@ def sums_set(ctx, t, rows=(), row_k=None, row_y=(560, 760, 960), row_s=1.6, numb
 scisets.SETS.update(quiz=(quiz_set, None), sums=(sums_set, None))
 
 
-def quiz(EP, n, line, q, opts, ans, pic=(), actors=(), at=(0.30, 0.62, 0.80, 0.95), cam=None, reel_line=None):
+def quiz(EP, n, line, q, opts, ans, pic=(), actors=(), at=(0.30, 0.62, 0.80, 0.95), cam=None, reel_line=None,
+         choices=None):
     """Adds the three shots of sum n (q<n>, q<n>_wait, q<n>_show). line: id of the narrator line that reads the sum
     and its choices (already in EP.lines). at: fractions of that line when the card's picture row and choices
     A, B, C pop in, matching when the narrator says them. reel_line: a shorter reading (the sum without the choices
-    read out) used in the 2:59 Reel copy instead; its choices pop in one after another near its end. Returns the shots."""
+    read out) used in the 2:59 Reel copy instead; its choices pop in one after another near its end. choices: id of a
+    second line said after it ("Is it A, B, or C?", num/lesson.py): the choices pop in with its three letters, and `at`
+    and reel_line are not needed. Returns the shots."""
     from .engine import fixed, REEL
-    if REEL and reel_line:
+    if REEL and reel_line and not choices:
         line, at = reel_line, (0.05, 0.80, 0.88, 0.96)
     cam = cam or fixed(540, 960, 1.0)
-    base = dict(set='quiz', q=q, opts=tuple(opts), pic=tuple(pic), ans=ans, n=n, nocap=True)
+    base = dict(tod='morning', set='quiz', q=q, opts=tuple(opts), pic=tuple(pic), ans=ans, n=n, nocap=True)
+
+    ref = choices or line   # the line whose words the choices pop in with
+    if choices:
+        at = (0.0, 0.25, 0.50, 0.75)
 
     def T(dt=0.0, end=False):
-        s = next(s for s in EP.shots if line in s.line_ids)
-        l = EP.L[line]
+        s = next(s for s in EP.shots if s.name == f'q{n}')
+        l = EP.L[ref]
         return l['at'] - s.start + dt + (l['dur'] if end else 0)
 
     def F(f):
-        return T() + EP.L[line]['dur'] * f
+        return T() + EP.L[ref]['dur'] * f
 
     def opt_k(tl, d):
         return tuple(smooth((tl - F(f)) / 0.35) for f in at[1:])
 
-    s1 = EP.shot(f'q{n}', lines=[line], pre=1.0, post=0.4, music='calm', **base,
+    s1 = EP.shot(f'q{n}', lines=[line] + ([choices] if choices else []), pre=1.0, post=0.4, music='calm', **base,
                  cardk=lambda tl, d: smooth(tl / 0.7), opt_k=opt_k, cam=cam,
                  sfx=[(0.1, 'whoosh'), (lambda: F(at[1]), 'pop'), (lambda: F(at[2]), 'pop'), (lambda: F(at[3]), 'pop')],
                  actors=list(actors))
