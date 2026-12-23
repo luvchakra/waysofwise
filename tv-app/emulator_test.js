@@ -17,12 +17,13 @@ async function page(js) {   // runs js in the page that is showing
   const out = await new Promise((ok, no) => { setTimeout(() => no(new Error('page did not answer')), 8000); ws.onmessage = m => ok(JSON.parse(m.data)); ws.send(JSON.stringify({id: 1, method: 'Runtime.evaluate', params: {expression: js, returnByValue: true}})); });
   ws.close(); return out.result.result.value;
 }
+const crashes = () => sh('logcat -d -b crash').split('\n').slice(-40).join('\n').trim();
 let bad = 0;
 async function is(name, js, ms = 15000) {   // js: page code, or a function here
   const end = Date.now() + ms; let v;
   do { try { v = typeof js === 'function' ? await js() : await page(js); } catch (e) { v = false; } if (!v) await wait(400); } while (!v && Date.now() < end);
   console.log((v ? 'ok   ' : 'FAIL ') + name);
-  if (!v) { bad++; try { shot('FAIL-' + bad); console.log(await page('location.href + " focus:" + document.activeElement.outerHTML.slice(0, 200)')); } catch (e) { console.log(e.message); } }
+  if (!v) { bad++; try { shot('FAIL-' + bad); console.log(crashes() || 'no crash'); console.log(await page('location.href + " focus:" + document.activeElement.outerHTML.slice(0, 200)')); } catch (e) { console.log(e.message); } }
 }
 const V = "document.querySelector('.stage video')", awake = () => /KEEP_SCREEN_ON/.test(sh('dumpsys window windows').split('Window #').filter(w => w.includes(PKG + '/')).join(''));
 (async () => {
@@ -31,6 +32,7 @@ const V = "document.querySelector('.stage video')", awake = () => /KEEP_SCREEN_O
   const start = () => sh(`am start -W -n ${PKG}/.MainActivity -e url http://localhost:8000/`);
   start();
   await is('the app opens Home in TV mode', "document.documentElement.classList.contains('tv') && document.activeElement.id === 'feat'", 60000);
+  if (bad) { console.log(sh('logcat -d -t 400 | grep -iE "waysofwise|chromium|webview|ActivityTaskManager|ActivityManager" | tail -60')); process.exit(1); }
   console.log(await page('innerWidth + "x" + innerHeight + " @" + devicePixelRatio + " " + navigator.userAgent')); await wait(1500); shot('1-home');
   await key('DPAD_DOWN'); await is('down moves to the series tiles', "document.activeElement.matches('.pal')");
   await key('DPAD_LEFT', 'DPAD_LEFT', 'DPAD_CENTER'); await is('OK opens Whisker', "location.pathname === '/whisker' && document.activeElement.id === 'play'"); await wait(800); shot('2-series');
