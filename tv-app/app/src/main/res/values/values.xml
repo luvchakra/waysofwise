@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">The Ways of the Wise</string>
+    <string name="offline_title">No internet right now</string>
+    <string name="offline_text">Check the TV\'s Wi-Fi, then try again.</string>
+    <string name="retry">Try again</string>
+    <string name="webview_title">This TV needs an update</string>
+    <string name="webview_text">Open the Play Store on this TV, update \"Android System WebView\", then come back.</string>
+    <color name="bg">#170f19</color>
+    <color name="ink">#f6eadb</color>
+    <color name="accent">#ffd166</color>
+    <color name="on_accent">#3a2400</color>
+    <style name="App" parent="android:Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@drawable/splash</item>
+        <item name="android:colorAccent">@color/accent</item>
+    </style>
+</resources>

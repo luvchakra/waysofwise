@@ -1,0 +1,72 @@
+/* TV mode (tv.js; loaded by config.js only inside the Android TV app or after /?tv=1). A 1080p TV shows the page as
+   960 x 540 CSS px. 48 px at the sides and 27 px at the top and bottom stay free: some TVs cut the edges off. */
+html.tv{--pad:48px;--hl:#ffd166;scrollbar-width:none;cursor:none}
+html.tv::-webkit-scrollbar{display:none}
+html.tv body{padding-bottom:27px}
+/* the highlight: impossible to miss from the sofa */
+html.tv :focus{outline:4px solid var(--hl)!important;outline-offset:3px!important}
+html.tv .ep:focus{outline:0!important}
+html.tv .ep:focus .th{outline:4px solid var(--hl)!important;outline-offset:3px;transform:scale(1.05)}
+html.tv .ep:focus b{color:var(--hl)}
+html.tv .ep .th,html.tv .pal{transition:transform .15s}
+html.tv .pal:focus{transform:scale(1.05);z-index:2}
+html.tv .shead:focus{outline-offset:6px!important;border-radius:16px}
+/* TV chips are slow at blurring */
+html.tv *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.tv .hero .bg,html.tv .feat .bg{display:none}
+
+/* browsing pages */
+html.tv .tabbar,html.tv .toplinks,html.tv .back,html.tv .tell,html.tv .getapp,html.tv .foot,html.tv #adm,html.tv #freeNote{display:none!important}
+html.tv .appbar{position:static;height:auto;padding:27px var(--pad) 6px;background:none;border:0}
+html.tv .page{max-width:none}
+html.tv .hi{padding-top:0}
+html.tv .hi h1{font-size:30px}html.tv .hi p{font-size:16px;margin:0}
+html.tv .app-only.page{display:flex;flex-direction:column}
+html.tv .feat{order:1;margin-top:12px;padding:14px}html.tv .feat .th{width:92px;transform:none}html.tv .feat h2{font-size:28px}
+html.tv .pals{order:2;grid-template-columns:repeat(4,1fr);gap:18px 16px;padding-top:22px}
+html.tv #s-cont{order:3}html.tv #shelves{order:4}html.tv .bye{order:5}
+html.tv .row{grid-auto-columns:150px;gap:18px;scroll-snap-type:none;scroll-padding-inline:var(--pad);padding-block:16px 10px}
+html.tv .grid{grid-template-columns:repeat(5,1fr);gap:22px 18px;padding-top:12px}
+html.tv .ep b{font-size:15px;margin-top:13px}html.tv .ep small,html.tv .ep .tag{font-size:13px}
+html.tv .chips.stick{position:static;background:none}
+html.tv .chips a,html.tv .chips button{font-size:16px;padding:10px 16px}
+html.tv .hero2{padding-top:10px;grid-template-columns:1.2fr .8fr}html.tv .hero2 h1{font-size:50px}html.tv .fan{height:330px}
+html.tv-library main,html.tv-account main{padding-inline:var(--pad)}html.tv-library main{max-width:none}
+html.tv-library .row{padding-inline:8px}html.tv-library #s-off{display:none!important}
+html.tv .card a:focus{outline:0!important}html.tv .card a:focus .th{outline:4px solid var(--hl);outline-offset:3px}
+
+/* log-in page: email and password. Google refuses its sign-in inside TV apps, and emailed links open on another device */
+html.tv #g,html.tv #or,html.tv #magic,html.tv #forgot,html.tv #device,html.tv .amark,html.tv-account.out main>h1{display:none!important}
+.tvnote{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:rgba(111,189,181,.16);font-size:14.5px;line-height:1.45}
+
+/* player: the video fills the height in the middle; title and buttons on the left, stories on the right, seek bar below.
+   Everything but the video fades while it plays (tv.js puts tvui on the body) */
+html.tv .stage{width:100vw;aspect-ratio:auto}
+html.tv .feed,html.tv .stage{background:#000}
+html.tv .shade,html.tv .hint,html.tv .clock,html.tv .skb,html.tv .nudge,html.tv .fsb,html.tv .bk,html.tv .top #list,html.tv .seas,html.tv .lgchip,
+html.tv .rail .snd,html.tv .rail .audb,html.tv .rail .shb,html.tv .qm [data-pip],html.tv .qm [data-off]{display:none!important}
+html.tv .meta,html.tv .rail,html.tv .ctl,html.tv header.top,html.tv .sug{transition:opacity .25s,visibility .25s}
+html.tv body:not(.tvui) .meta,html.tv body:not(.tvui) .rail,html.tv body:not(.tvui) .ctl,html.tv body:not(.tvui) header.top,html.tv body:not(.tvui) .sug{opacity:0!important;visibility:hidden!important}
+html.tv header.top{justify-content:flex-start}
+html.tv .top>div{width:300px;padding:27px 0 0 48px!important;background:none}
+html.tv .top .ttl{overflow:visible}html.tv .top h1{white-space:normal;font-size:20px!important}
+html.tv .tvkeys{margin:0;color:var(--mute);font:500 12.5px/1.9 Inter,system-ui,sans-serif}
+html.tv .tvkeys b{display:inline-block;padding:0 6px;border-radius:5px;background:rgba(255,255,255,.14);color:#fff;font-weight:700}
+html.tv .meta{left:48px;right:auto;width:258px;bottom:188px}
+html.tv .meta h2{font-size:26px}html.tv .meta p{font-size:18px}
+html.tv .rail{left:48px;right:auto;bottom:86px;gap:10px;align-items:flex-start}
+html.tv .rail .act{display:inline-flex;align-items:center;gap:10px;width:auto;height:40px;padding:0 16px;border-radius:99px;background:#2a1d2c;color:#fff}
+html.tv .rail .act span,html.tv .rail .act.tip span{position:static;opacity:1;transform:none;padding:0;border:0;background:none;box-shadow:none;color:inherit;max-width:200px}
+html.tv .rail .act span::after,html.tv .qb .hd{display:none}
+html.tv .rail .act:focus,html.tv .ppb:focus{background:var(--hl);color:#2b1a1e}
+html.tv .ctl{left:48px;right:48px;bottom:14px;padding:0;background:none}
+html.tv .ctl .ct{font-size:15px;min-width:44px;text-shadow:0 1px 4px #000}
+html.tv .bar::before,html.tv .bar i{height:6px}html.tv .bar b{bottom:12px}
+html.tv .skip{width:328px;background:none}
+html.tv .lgm{left:48px;right:auto;bottom:76px;width:270px;max-width:none;max-height:430px;overflow-y:auto;background:#24151f;z-index:6}
+html.tv body.tvui .sug{display:block;top:27px;bottom:76px;right:48px;width:256px;padding:0}
+html.tv .sug .row{padding:7px;overflow-y:auto}
+html.tv .sug a:focus{background:#4a3550}
+html.tv .toast{right:20px}
+html.tv .fin button:focus,html.tv .fin a.btn:focus{outline-offset:5px!important}
+html.tv .qz button:focus{box-shadow:0 0 0 6px #fff,0 0 30px 10px rgba(255,211,74,.9);animation:none;background:rgba(255,211,74,.22)}
