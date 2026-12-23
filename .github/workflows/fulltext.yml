@@ -2,11 +2,13 @@
 # Needs repository secrets R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY (an R2 API token with
 # Object Read & Write on the media bucket). Run it from the Actions tab (Full text videos > Run workflow).
 # Each run re-makes only episodes whose captioned or clean video in R2 is newer than their Full text copy,
-# so replaced episodes catch up on their own (every 2 hours, or press Run workflow). "force" re-makes regardless.
+# so replaced episodes catch up on their own (after each publish, every 6 hours, or press Run workflow). "force"
+# re-makes regardless. The "plan" job looks for out-of-date episodes first; the rendering machines start only for the
+# shards that have one.
 name: Full text videos
 on:
   schedule:
-    - cron: '17 */2 * * *'
+    - cron: '17 */6 * * *'
   # GitHub's schedule is best-effort and skipped runs for hours on 2026-12-14/15, so a published video kept its old
   # copy. Also run right after any publish/upload finishes (only out-of-date episodes are re-made).
   workflow_run:
@@ -18,20 +20,34 @@ on:
       force: {description: 'Re-make even if the file is already in R2', type: boolean, default: false}
 permissions: {contents: read}
 concurrency: {group: fulltext, cancel-in-progress: false}
+env:
+  R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+  AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+  AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+  R2_BUCKET: waysofwise-media-apac
+  AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+  AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs: {shards: '${{ steps.plan.outputs.shards }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow numpy
+      - id: plan
+        env: {ONLY: '${{ inputs.only }}'}
+        run: |
+          python3 production/tools/fulltext_batch.py --plan --shards 8 --only "$ONLY" ${{ inputs.force && '--force' || '' }} > plan.txt || { cat plan.txt; exit 1; }
+          cat plan.txt; echo "shards=$(tail -n 1 plan.txt)" >> "$GITHUB_OUTPUT"
   render:
+    needs: plan
+    if: needs.plan.outputs.shards != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
       fail-fast: false
-      matrix: {shard: [0, 1, 2, 3, 4, 5, 6, 7]}
-    env:
-      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
-      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-      R2_BUCKET: waysofwise-media-apac
-      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
-      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+      matrix: {shard: '${{ fromJSON(needs.plan.outputs.shards) }}'}
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter
