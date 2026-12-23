@@ -31,14 +31,14 @@ def tower(steps, x=500, base=1130, w=230, sway=()):
 
 GANG = {'kabir': (0.4, 5.0), 'chutki': (3.8, 4.4), 'mausa': (7.4, 5.5), 'pixel': (12.0, 4.2)}
 SHOTS = [
-    shot('yard', 'n1 e01 e02 m1 e03 k1 e04 cz wait:1.2', {'mausa': (0.0, 5.5), 'kabir': (4.4, 5.0), 'chutki': (7.6, 4.4), 'jeebo': (11.2, 5.0)}, 'arrival', props=[
+    shot('yard', 'n1 e01 e02 m1 e03 f1 k1 e04 cz wait:1.2', {'mausa': (0.0, 5.5), 'kabir': (4.4, 5.0), 'chutki': (7.6, 4.4), 'jeebo': (11.2, 5.0)}, 'arrival', props=[
         P(tower([('start', 6), ('n1@washed', 14), ('n1@steel', 24), ('n1@stacked', 32), ('n1@sky', 37)], sway=[('cz@sway', 7)]), (0, 0), 'start'),
         P(A('label', 'Mausa-ji', 44, (60, 40, 20), (255, 214, 80, 250)), (770, 1100), 'm1@name', guard=False), P(A('tag', 'laddoo', 'from this plate only', 130), (200, 760), 'e03@laddoos', 'k1', bob=8, guard=False), P(A('label', '99 others!', 50), (200, 760), 'e04@ninety', 'cz', guard=False)],
         acts={'kabir': [('hop', 'k1')], 'jeebo': [('hop', 'e02')], 'chutki': [('hop', 'e04')], 'mausa': [('to', 'cz', 60, 0, 0.5), ('hop', 'cz')]}, sfx=[('n1@washed', 'pop'), ('n1@steel', 'pop'), ('n1@stacked', 'pop'), ('n1@sky', 'ding'), ('cz@sway', 'crumble')]),
     *opening('mystery'),
     shot('yard', 'e05 j1 e06 e07', {'jeebo': (0.4, 5.0), 'mausa': (4.4, 5.5), 'lady': (8.4, 5.6), 'man': (11.6, 5.8)}, None, props=[
         P(tower([('start', 37)], x=430, sway=[('start', 7)]), (0, 0), 'start'), P(A('label', 'ting!', 56, (60, 40, 20), (255, 214, 80, 250)), (700, 600), 'e07@ting', sfx='ding', guard=False)], acts={'jeebo': [('shake', 'j1', 1.4)], 'mausa': [('shake', 'e06', 1.0)]}, sfx=[('e05@left', 'crumble'), ('e05@right', 'crumble')]),
-    shot('yard', 'p1 e08 e09 k2 e10 c1 e11 n2 e12 e13', {'jeebo': (0.0, 5.0), 'chutki': (3.2, 4.4), 'kabir': (6.2, 5.0), 'mausa': (9.4, 5.6), 'pixel': (13.4, 4.0)}, None, poster='c1', props=[
+    shot('yard', 'p1 e08 e09 k2 e10 c1 e11 n2 e12 e13 f2', {'jeebo': (0.0, 5.0), 'chutki': (3.2, 4.4), 'kabir': (6.2, 5.0), 'mausa': (9.4, 5.6), 'pixel': (13.4, 4.0)}, None, poster='c1', props=[
         P(tower([('start', 37), ('k2@push', 38), ('k2@pop', 37), ('c1', 36), ('c1@pop!#2', 35), ('c1@pop!#3', 34), ('e11', 32), ('e11@chutki', 30), ('e11@guests', 27), ('e11@round', 24), ('n2', 22), ('n2@from the top', 20), ('n2@nobody', 18), ('e12', 15), ('e13', 10), ('e13@jealous', 4)], x=430, sway=[('start', 3), ('c1', 0)]), (0, 0), 'start'),
         P(A('label', 'last on, first off', 42), (720, 700), 'p1@the last', 'k2', guard=False), P(A('label', 'PUSH', 50, (255, 255, 255), (60, 160, 90, 250), 'pix'), (740, 620), 'k2@push', guard=False), P(A('label', 'POP', 50, (60, 40, 20), (255, 214, 80, 250), 'pix'), (740, 740), 'k2@pop', guard=False), P(A('label', '99 pops', 46), (740, 880), 'e10@ninety', 'e12', guard=False), P(A('label', '50 left', 50), (740, 880), 'e12@fifty', guard=False)],
         sfx=[('c1', 'pop'), ('c1@pop!#2', 'pop'), ('c1@pop!#3', 'pop'), ('n2', 'pop'), ('n2@from the top', 'pop'), ('n2@nobody', 'pop')], acts={'chutki': [('hop', 'c1'), ('hop', 'c1.end-0.5')], 'mausa': [('shake', 'e13', 0.6)]}),

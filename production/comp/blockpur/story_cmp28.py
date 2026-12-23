@@ -20,11 +20,11 @@ SHOTS = [
         P(A('icon', 'phone', 150), (180, 700), 'start', anim='none', sfx=''), P(MSG(HI), (560, 640), 'n1@hindi'), P(A('label', 'SEND', 50, (255, 255, 255), (70, 170, 95, 255)), (690, 760), 'c1@send', 'n2', sfx='whoosh'),
         P(BOX, (560, 880), 'n2@nothing', sfx='pop'), P(A('icon', 'laugh', 110), (860, 760), 'e01@laughing', 'c1@send')], acts={'chutki': [('hop', 'c1@send')], 'kabir': [('hop', 'e02')]}),
     *opening('mystery'),
-    shot('street', 'e05', {'kabir': (1.0, 5.0), 'chutki': (6.4, 4.4)}, None, props=[P(BOX, (500, 760), 'start', anim='none', sfx='')], acts={'kabir': [('hop', 'e05@crows')]}),
+    shot('street', 'e05 f1', {'kabir': (1.0, 5.0), 'chutki': (6.4, 4.4)}, None, props=[P(BOX, (500, 760), 'start', anim='none', sfx='')], acts={'kabir': [('hop', 'e05@crows')]}),
     shot('bshop', 'p1 e06 e07 k1 e08 e09', {'kabir': (0.6, 4.6), 'chutki': (4.4, 4.2), 'pixel': (11.0, 4.2)}, None, props=[
         P(NUM('A', '65'), (430, 700), 'p1@every letter', 'e07', guard=False), P(A('row', [A('label', c, 62, (255, 255, 255), (60, 160, 90, 250) if c == '1' else (90, 90, 110, 250), 'pix') for c in '1000001'], 8), (430, 740), 'e07@switches', 'k1', guard=False), P(NUM('A', '65'), (430, 700), 'k1', 'e09', guard=False),
         P(A('row', [NUM('A', '65'), NUM('B', '66'), NUM('C', '67')], 24), (430, 700), 'e09@capital', guard=False)], acts={'pixel': [('hop', 'e09')]}),
-    shot('bshop', 'p2 e10 c2 e11 e12 e13 p3 e14 e15 e16', {'kabir': (0.4, 4.6), 'chutki': (3.6, 4.2), 'jeebo': (7.0, 4.8), 'pixel': (12.2, 4.2)}, None, props=[
+    shot('bshop', 'p2 e10 c2 e11 e12 e13 p3 e14 e15 e16 f2', {'kabir': (0.4, 4.6), 'chutki': (3.6, 4.2), 'jeebo': (7.0, 4.8), 'pixel': (12.2, 4.2)}, None, props=[
         P(A('table', ('letter', 'number'), (('A', '65'), ('B', '66'), ('C', '67'), ('Z', '90')), size=44), (330, 730), 'p2', 'e12', guard=False),
         P(A('label', 'ASCII', 60, (60, 40, 20), (255, 214, 80, 250), 'pix'), (680, 620), 'p2@agreed', 'p3', guard=False), P(NUM('\u0905', '???'), (690, 820), 'c2', 'e12', guard=False), P(A('label', '128 places: FULL', 46, (255, 255, 255), (210, 60, 60, 250)), (430, 990), 'e10@full', 'c2', guard=False), P(BOX, (430, 760), 'e12@empty', 'p3', guard=False),
         P(A('label', 'UNICODE', 64, (60, 40, 20), (255, 214, 80, 250), 'pix'), (430, 620), 'p3@unicode', guard=False, sfx='ding'), P(NUM('\u0905', '2309'), (190, 800), 'p3@hindi', guard=False),
@@ -32,7 +32,7 @@ SHOTS = [
     shot('meadow', 'x1 e17 x2 e18 e19 x3 x4 e20 wait:0.3', cast('kabir chutki mausa pixel'), 'quiz', poster='x4.end', props=[
         P(A('label', 'KABIR', 80, font='pix'), (500, 620), 'x1', 'e18'), P(NUM('K', '75'), (240, 860), 'x2', 'e18'), P(NUM('A', '65'), (500, 860), 'x2@a is', 'e18'), P(NUM('B', '66'), (760, 860), 'x2@b is', 'e18'), P(NUM('\u0905', '?'), (500, 760), 'e18', 'x3', then=[('e19', NUM('\u0905', '2309'))]),
         P(SMILE('?'), (500, 760), 'x3', then=[('x4@fourteen', SMILE('128514'))], bob=8)], acts={'chutki': [('hop', 'x3')]}, sfx=[('x4@fourteen', 'ding'), ('e19', 'ding')]),
-    shot('street', 'n3 e21 e22 c3', {'kabir': (0.2, 5.0), 'chutki': (3.4, 4.4), 'jeebo': (7.0, 5.0), 'pixel': (12.2, 4.2)}, 'home', props=[
+    shot('street', 'n3 e21 f3 e22 c3', {'kabir': (0.2, 5.0), 'chutki': (3.4, 4.4), 'jeebo': (7.0, 5.0), 'pixel': (12.2, 4.2)}, 'home', props=[
         P(BOX, (500, 660), 'start', anim='none', sfx='', then=[('e22@one curly', MSG(BACK, (200, 50, 100)))]), P(A('label', 'UPDATE', 54, (255, 255, 255), (60, 160, 90, 250), 'pix'), (500, 860), 'n3@one update', 'e22', sfx='blip'),
         P(A('person', 'nani', 1.1), (500, 930), 'c3'), P(burst(('heart', 'star'), (500, 760)), (0, 0), 'c3', sfx='sparkle')], acts={'chutki': [('hop', 'c3'), ('hop', 'c3.end-0.6')]}, sfx=[('e22@one curly', 'sparkle'), ('e22@shivered', 'glitch')]),
     shot('meadow_night', 'e23 e24 wait:0.5', {'chutki': (1.6, 4.4), 'mausa': (8.0, 5.5)}, None, props=[

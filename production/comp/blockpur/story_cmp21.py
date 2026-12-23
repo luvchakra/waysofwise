@@ -21,17 +21,17 @@ SHOTS = [
     shot('meadow', 'cz e06 wait:0.8', {'chutki': (2.0, 4.4), 'jeebo': (8.4, 5.0)}, 'mystery', grey=[('cz@turning', 1.0)], props=[
         P(A('label', '. . .', 60, (40, 40, 66), (255, 255, 255, 240)), (690, 1010), 'cz@stopped', anim='fade')], acts={'chutki': [('hop', 'cz')]}, sfx=[('cz@turning', 'whoosh')]),
     *opening(),
-    shot('bshop', 'n3 e07 e08 e09 e10', {'kabir': (0.6, 4.6), 'mausa': (4.8, 5.4)}, 'home', props=[
+    shot('bshop', 'n3 e07 f1 e08 e09 e10 f2', {'kabir': (0.6, 4.6), 'mausa': (4.8, 5.4)}, 'home', props=[
         P(A('code', BAD, err=0, title='hello.py', out=ERR), (450, 700), 'start', 'e08', anim='none', sfx='', guard=False), P(A('row', [A('icon', 'radio', 150)] * 3), (450, 700), 'e08@radios', guard=False),
         P(A('row', [A('icon', 'gear', 80), A('icon', 'wire', 90), A('icon', 'gear', 80)]), (450, 860), 'e10@broke', sfx='crumble', guard=False)]),
-    shot('bshop', 'p1 e11 k2 e12 e13 p2 k3 e14', {'kabir': (0.6, 4.6), 'chutki': (4.6, 4.2), 'pixel': (11.0, 4.2)}, None, poster='k2.end', props=[
+    shot('bshop', 'p1 e11 k2 e12 e13 p2 k3 e14 f3', {'kabir': (0.6, 4.6), 'chutki': (4.6, 4.2), 'pixel': (11.0, 4.2)}, None, poster='k2.end', props=[
         P(A('code', BAD, err=0, title='hello.py', out=ERR), (450, 700), 'start', anim='none', sfx='', guard=False, then=[('k2@line one', A('code', BAD, hi=0, title='hello.py', out=ERR))]),
         P(A('label', '(  hug  )', 64, (60, 40, 20), (255, 200, 220, 250), 'pix'), (450, 930), 'e13@hug', 'p2', guard=False), P(A('label', ')  ?', 70, (60, 40, 20), (255, 214, 80, 250), 'pix'), (450, 930), 'p2@exact', guard=False, sfx='ding')],
         acts={'kabir': [('hop', 'k3')]}),
     shot('meadow', 'n4 e15 j1 e16 c2 e17 e18', GANG, None, grey=[('start', 1.0), ('j1', 0.0)], props=[
         P(A('code', BAD, title='hello.py'), (500, 680), 'start', anim='none', sfx='', then=[('n4@typed', A('code', GOOD, hi=0, title='hello.py')), ('j1', A('code', GOOD, title='hello.py', out='Hello, world!'))]),
         P(burst(('star', 'heart'), (500, 760)), (0, 0), 'c2', sfx='sparkle')], acts={'jeebo': [('hop', 'j1')], 'chutki': [('hop', 'c2')]}, sfx=[('n4@pressed', 'blip'), ('e16@plonk', 'thunk')]),
-    shot('meadow', 'p3 e19 e20 e21 e22', GANG, None, props=[
+    shot('meadow', 'p3 e19 e20 e21 e22 f4', GANG, None, props=[
         P(A('code', GOOD, title='hello.py', out='Hello, world!'), (500, 680), 'start', anim='none', sfx='', then=[('e21', A('code', ('print("Chutki is the boss")',), title='hello.py')), ('e21@there', A('code', ('print("Chutki is the boss")',), title='hello.py', out='Chutki is the boss'))]),
         P('star', (500, 960), 'p3@first', scale=0.8, sfx='ding')], acts={'kabir': [('hop', 'e19')], 'chutki': [('hop', 'e20'), ('hop', 'e22')]}),
     shot('meadow', 'x1 x2 x3 e23 x4 wait:0.3', GANG, None, props=[

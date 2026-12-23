@@ -5498,5 +5498,106 @@
     "text": "Stopping. The door is open. Good evening, everybody."
    }
   ]
+ },
+ {
+  "name": "narrator_cmp18_cmp28_more",
+  "who": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "prompt": "[warmly, smiling] All night the Gadbads had sat on the wall, admiring their work. They thought it was the best joke in the whole of Blockpur.\n\nSo they showed it ten more little green ones. And Seekho never made that mistake again.\n\nHe pushed the keyboard away. And for a little while, nobody said anything.\n\nSuch a little thing. And it had stopped a whole world.\n\nSo the screen said it, in big bright letters. Chutki is the boss. And she stood and looked at it, with her hands on her hips, for quite a long time.\n\nThe lady looked into her handbag. She took a little sip. She said it could do with some more sugar.\n\nEveryone looked at the drop. The drop looked as if it was thinking about it.\n\nHe held it in both hands. He wasn't quite sure what to do with it. But he liked having it.\n\nHe looked inside his hat, just to check. There were three more lots of candles in there.\n\nChacha thought about that. He thought about all the pencils he had worn down to nothing, just from crossing things out.\n\nShe had given it to him when he was six. He could find it in the dark, just by the sound it made.\n\nForty left. Thirty. Somebody's uncle began to count out loud, and soon the whole garden was counting with him.\n\nThat night, nobody in Blockpur heard a single crash. It was so quiet that Kabir got up twice, just to check.\n\nBut Chutki's lip had started to wobble. She had used her very best words.\n\nSomewhere in that list is a letter from a village on a mountain. And somewhere is a letter that was once pressed into wet clay, before there was any paper at all.\n\nNobody breathed. Even Jeebo, who never does, breathed a little less.",
+  "lines": [
+   {
+    "ep": "cmp18",
+    "id": "f1",
+    "text": "All night the Gadbads had sat on the wall, admiring their work. They thought it was the best joke in the whole of Blockpur."
+   },
+   {
+    "ep": "cmp18",
+    "id": "f2",
+    "text": "So they showed it ten more little green ones. And Seekho never made that mistake again."
+   },
+   {
+    "ep": "cmp21",
+    "id": "f1",
+    "text": "He pushed the keyboard away. And for a little while, nobody said anything."
+   },
+   {
+    "ep": "cmp21",
+    "id": "f3",
+    "text": "Such a little thing. And it had stopped a whole world."
+   },
+   {
+    "ep": "cmp21",
+    "id": "f4",
+    "text": "So the screen said it, in big bright letters. Chutki is the boss. And she stood and looked at it, with her hands on her hips, for quite a long time."
+   },
+   {
+    "ep": "cmp22",
+    "id": "f1",
+    "text": "The lady looked into her handbag. She took a little sip. She said it could do with some more sugar."
+   },
+   {
+    "ep": "cmp22",
+    "id": "f2",
+    "text": "Everyone looked at the drop. The drop looked as if it was thinking about it."
+   },
+   {
+    "ep": "cmp22",
+    "id": "f3",
+    "text": "He held it in both hands. He wasn't quite sure what to do with it. But he liked having it."
+   },
+   {
+    "ep": "cmp23",
+    "id": "f1",
+    "text": "He looked inside his hat, just to check. There were three more lots of candles in there."
+   },
+   {
+    "ep": "cmp23",
+    "id": "f2",
+    "text": "Chacha thought about that. He thought about all the pencils he had worn down to nothing, just from crossing things out."
+   },
+   {
+    "ep": "cmp25",
+    "id": "f1",
+    "text": "She had given it to him when he was six. He could find it in the dark, just by the sound it made."
+   },
+   {
+    "ep": "cmp25",
+    "id": "f2",
+    "text": "Forty left. Thirty. Somebody's uncle began to count out loud, and soon the whole garden was counting with him."
+   },
+   {
+    "ep": "cmp27",
+    "id": "f1",
+    "text": "That night, nobody in Blockpur heard a single crash. It was so quiet that Kabir got up twice, just to check."
+   },
+   {
+    "ep": "cmp28",
+    "id": "f1",
+    "text": "But Chutki's lip had started to wobble. She had used her very best words."
+   },
+   {
+    "ep": "cmp28",
+    "id": "f2",
+    "text": "Somewhere in that list is a letter from a village on a mountain. And somewhere is a letter that was once pressed into wet clay, before there was any paper at all."
+   },
+   {
+    "ep": "cmp28",
+    "id": "f3",
+    "text": "Nobody breathed. Even Jeebo, who never does, breathed a little less."
+   }
+  ]
+ },
+ {
+  "name": "mausa_cmp18_cmp28_more",
+  "who": "mausa",
+  "voice_id": "LrnwgcdTLxc99sutUxGU",
+  "prompt": "All of them! My own father's radio, I broke three times. After that, it only played the cricket.",
+  "lines": [
+   {
+    "ep": "cmp21",
+    "id": "f2",
+    "text": "All of them! My own father's radio, I broke three times. After that, it only played the cricket."
+   }
+  ]
  }
 ]

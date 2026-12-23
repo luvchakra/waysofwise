@@ -18,7 +18,7 @@ def boxes_(items, hi=-1, num=True):
 ON, SU, CA, GH, JA = ('onion', 'onions'), ('sugar', 'sugar'), ('candle', 'candles'), ('ghee', 'ghee'), ('jalebi', 'jalebi')
 GANG = {'rafiq': (0.2, 5.2), 'kabir': (3.6, 5.0), 'chutki': (7.0, 4.4), 'pixel': (12.4, 4.2)}
 SHOTS = [
-    shot('street', 'n1 e01 r1 e02 e03', {'rafiq': (2.6, 5.2), 'chutki': (7.6, 4.4)}, 'shop', props=[
+    shot('street', 'n1 e01 r1 e02 e03 f1', {'rafiq': (2.6, 5.2), 'chutki': (7.6, 4.4)}, 'shop', props=[
         P(A('row', [A('icon', 'scrap', 110)] * 6, 4), (500, 640), 'n1@fifty'), P(A('row', [A('icon', 'scrap', 110)] * 6, 4), (500, 760), 'n1@little'),
         P(A('tag', 'sugar', 'sugar', 130), (240, 940), 'r1@sugar'), P(A('tag', 'candle', 'candles', 130), (500, 940), 'r1@candles'), P(A('tag', 'ghee', '???', 130), (760, 940), 'r1@ghee')], acts={'rafiq': [('shake', 'r1@somewhere', 0.6)], 'chutki': [('hop', 'e02')]}),
     shot('street', 'n2 e04 e05 cz wait:0.9', {'rafiq': (2.6, 5.2), 'chutki': (7.6, 4.4)}, 'mystery', tint=[(None, (0, 0, 0, 0)), ('n2@wind', (70, 90, 130, 80))], props=[
@@ -30,7 +30,7 @@ SHOTS = [
         P(A('over', A('icon', 'scrap', 260), A('label', 'onions', 46, (40, 40, 66), (255, 255, 255, 0))), (500, 760), 'n3@one scrap', 'k1', then=[('e07@an onion', A('icon', 'onion', 280))]), P(A('card', 'ONE LIST', ['0', '1', '2'], 'paper', size=52), (500, 780), 'k1@one list')]),
     shot('street', 'p1 e11', cast('rafiq kabir jeebo pixel'), None, props=[
         P(A('code', ('shop = ["onions"]',), title='list.py'), (500, 640), 'p1'), P(A('label', '.append( )', 56, (60, 40, 20), (255, 214, 80, 250), 'pix'), (500, 860), 'p1@append'), P(A('row', [A('label', q, 60, (60, 40, 20), (255, 240, 200, 250), 'pix', (30, 40), 6) for q in '0123'], 10), (500, 1010), 'e11@one box', sfx='land')], acts={'jeebo': [('hop', 'e11')]}),
-    shot('street', 'c1 e12 r2 k2 e13 e14 c2 p2 e15 e16 e17', GANG, 'game', poster='c1.end', props=[
+    shot('street', 'c1 e12 r2 k2 e13 e14 f2 c2 p2 e15 e16 e17', GANG, 'game', poster='c1.end', props=[
         P(boxes_([ON]), (500, 760), 'start', anim='none', sfx='', then=[('c1+0.3', boxes_([ON, SU])), ('c1@append candles', boxes_([ON, SU, CA])), ('c1@append ghee', boxes_([ON, SU, CA, GH])), ('k2@gone', boxes_([ON, CA, GH])), ('c2@number', boxes_([ON, CA, GH], 0))]),
         P('cross', (425, 730), 'k2@remove', 'k2@gone', sfx='thunk', guard=False), P(A('label', 'len(shop) = 3', 52, (190, 255, 190), (24, 74, 50, 250), 'pix'), (500, 980), 'k2@three', 'c2'), P(A('label', '0, 1, 2 ...', 60, (60, 40, 20), (255, 214, 80, 250), 'pix'), (500, 980), 'p2', 'e16'), P(A('label', 'steps from the door: 0', 48, (60, 40, 20), (255, 214, 80, 250)), (500, 980), 'e16@how many', 'e17'), P(A('label', 'Monday: period 0', 50), (500, 980), 'e17')],
         sfx=[('c1+0.3', 'pop'), ('c1@append candles', 'pop'), ('c1@append ghee', 'pop'), ('k2@gone', 'whoosh')], acts={'chutki': [('hop', 'c1')], 'rafiq': [('shake', 'r2', 0.5)]}),
