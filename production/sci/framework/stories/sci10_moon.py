@@ -12,7 +12,7 @@ EP = Episode(
 bind(EP)
 school(EP, ("Class 6 Science · Curiosity", "Chapter 12: Beyond Earth"))
 EP.season_thanks = 'Thank you for asking Why with Mili, Gappu, Chipku and Dabba.'
-EP.season_next = 'Stay curious. See you in Season {n}.'
+EP.season_next = 'Stay curious. See you in {n}.'
 EP.poster_t = 14.0
 
 EP.lines([

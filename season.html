@@ -312,7 +312,7 @@ header.top .bk{transition:opacity .3s,visibility .3s}
  .sug a{height:96px}
 }
 </style>
-<script src="config.js?v=20261219a"></script>
+<script src="config.js?v=20261223a"></script>
 <script src="auth.js?v=20261215a"></script>
 <script src="progress.js?v=20261215a"></script>
 <script src="offline.js?v=20261219q"></script>
@@ -546,9 +546,10 @@ function setQ(p){
  if (v && v.dataset.hls && NATIVE_HLS) reopen();   // Safari's own player only does Auto: a fixed pick moves to hls.js
  else paintQ(st, v);
 }
-document.title = `${SHOW} · Season ${HERE}`;
+document.title = `${SHOW} · ${window.WOTW.seasonName(SERIES, HERE)}`;
 document.querySelector('header.top h1').textContent = SHOW;
 document.getElementById('bk').href = '/' + (MON ? 'money' : NUM ? 'numbers' : COMP ? 'computers' : ENG ? 'english' : SCI ? 'science' : SCIENCE ? 'superstitions' : VEDAS ? 'vedas' : 'whisker') + '#s' + HERE;
+const sName = n => window.WOTW.seasonName(SERIES, n);   // 'Season 1', or 'Basic' for The Ways of Science
 const PER = 12, seasonOf = e => VEDAS ? (e.season || 1) : Math.ceil(e.n / PER), epIn = e => VEDAS ? e.n : e.n - (seasonOf(e) - 1) * PER;
 let ALL = [], EPS = [], SEASON = HERE, io = null, cur = -1, muted = false, unlocked = false, tt;
 try { if (sessionStorage.getItem('wotw.play')){ sessionStorage.removeItem('wotw.play'); unlocked = true; } } catch(e){}   // picked from the suggestions of another season or series: start playing at once
@@ -576,7 +577,7 @@ function slideHTML(e, k){
   <img src="${esc(e.poster)}" alt="" loading="${k < 2 ? 'eager' : 'lazy'}">
   <button class="tap" aria-label="Play or pause ${esc(e.title)}"></button>
   <div class="shade"></div>
-  <div class="meta"><small>Season ${seasonOf(e)} · Episode ${epIn(e)} · <span data-len>${esc(tr(e, 'len'))}</span></small>${lockChip(e)}${e.langs ? `<button class="lgchip" aria-label="Change language">${chipText(e)}</button>` : ''}<h2>${esc(tr(e, 'title'))}</h2><p>${esc(tr(e, 'nugget'))}</p></div>${e.langs ? '<div class="dcap" aria-live="polite"></div>' : ''}
+  <div class="meta"><small>${sName(seasonOf(e))} · Episode ${epIn(e)} · <span data-len>${esc(tr(e, 'len'))}</span></small>${lockChip(e)}${e.langs ? `<button class="lgchip" aria-label="Change language">${chipText(e)}</button>` : ''}<h2>${esc(tr(e, 'title'))}</h2><p>${esc(tr(e, 'nugget'))}</p></div>${e.langs ? '<div class="dcap" aria-live="polite"></div>' : ''}
   <div class="rail">
    <button class="act snd" aria-label="Sound on or off">${muted ? I.mute : I.snd}<span>${muted ? 'Sound off' : 'Sound on'}</span></button>
    ${e.langs ? `<button class="act lgb" aria-label="Language" aria-haspopup="true" aria-pressed="${langOf(e) !== 'en'}"><b>${langOf(e) === 'en' ? 'अ' : 'A'}</b><span>Language: ${esc(LANGS[langOf(e)] || langOf(e))}</span></button>` : ''}
@@ -590,7 +591,7 @@ const SPEEDS = [0.75, 1, 1.25, 1.5]; let SPEED = 1; try { SPEED = SPEEDS.include
 let SLEEP = 0;   // 0 off, 'end' = when this episode ends, else the time (ms) to stop at
 function audHTML(e){
  return `<div class="aud"><img class="abg" src="${esc(e.poster)}" alt="" loading="lazy"><div class="cov"><img src="${esc(e.poster)}" alt="" loading="lazy"></div>`
-  + `<small><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>Season ${seasonOf(e)} · Episode ${epIn(e)}</small>${lockChip(e)}<h2>${esc(tr(e, 'title'))}</h2><p class="nug">${esc(tr(e, 'nugget'))}</p>`
+  + `<small><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>${sName(seasonOf(e))} · Episode ${epIn(e)}</small>${lockChip(e)}<h2>${esc(tr(e, 'title'))}</h2><p class="nug">${esc(tr(e, 'nugget'))}</p>`
   + (e.langs ? `<button class="lgchip" aria-label="Change language">${chipText(e)}</button>` : '')
   + (e.blurb ? `<button class="blu" aria-expanded="false" aria-label="About this episode: ${esc(e.blurb)}">${esc(e.blurb)}</button>` : '') + `</div>`;
 }
@@ -645,7 +646,7 @@ document.fonts?.ready.then(sugFit);
 function sugBuild(){
  const other = seasons().filter(x => x !== HERE), order = [...other.filter(x => x > HERE), ...other.filter(x => x < HERE)];
  sugRow.innerHTML = EPS.map(e => sugCard(e, CLEAN + '#' + e.id, '')).join('')
-  + order.map(x => freshFirst(ALL.filter(e => seasonOf(e) === x)).slice(0, 3).map(e => sugCard(e, PAGES[x] + '#' + e.id, `Season ${x} · Episode ${epIn(e)}`)).join('')).join('');
+  + order.map(x => freshFirst(ALL.filter(e => seasonOf(e) === x)).slice(0, 3).map(e => sugCard(e, PAGES[x] + '#' + e.id, `${sName(x)} · Episode ${epIn(e)}`)).join('')).join('');
  // two episodes of every other series, one of each at a time; a list that doesn't load is left out
  Promise.all(SHELF.filter(x => x[1] !== DATA).map(([key, file, name]) => fetch(file).then(r => r.json()).then(l => window.WOTW && window.WOTW.shown ? window.WOTW.shown(l) : l)
   .then(l => freshFirst(l.filter(e => e && e.video)).slice(0, 2).map(e => sugCard(e, `/season?s=${e.season || 1}${key ? '&series=' + key : ''}#${e.id}`, `${name} · Episode ${key ? e.n : e.n - (e.season - 1) * PER}`))).catch(() => [])))
@@ -653,7 +654,7 @@ function sugBuild(){
 }
 function sugMark(k){
  const c = [...sugRow.children]; if (!c[k]) return;
- EPS.forEach((e, i) => { c[i].setAttribute('aria-current', i === k); c[i].querySelector('small').textContent = (i === k - 1 ? 'Previous' : i === k + 1 ? 'Up next' : `Season ${HERE}`) + ` · Episode ${epIn(e)}`; });
+ EPS.forEach((e, i) => { c[i].setAttribute('aria-current', i === k); c[i].querySelector('small').textContent = (i === k - 1 ? 'Previous' : i === k + 1 ? 'Up next' : `${sName(HERE)}`) + ` · Episode ${epIn(e)}`; });
  // the next video in full view, with as much of the previous one beside it as fits (in the column: above it)
  const n = c[k + 1] || c[k - 1]; if (!n) return;
  sugFit();
@@ -703,22 +704,22 @@ const goSeason = (x, label) => x === HERE ? `<button data-season="${x}">${label}
 function finHTML(){
  const nx = seasons().find(x => x > SEASON), n = EPS.length, done = VEDAS ? !!nx : n >= PER;
  const last = EPS[n - 1];
- const head = done ? `Season ${SEASON} complete` : `That's all of Season ${SEASON} so far`;
+ const head = done ? `${sName(SEASON)} complete` : `That's all of ${sName(SEASON)} so far`;
  const body = done
   ? (MON ? `${n} money riddles solved with Ira, Monty and Chavanni. Count it, save it, grow it!` : NUM ? `${n} puzzles solved at Ek Number Kirana Store with Noor, Babloo, Gilli and Shunya. Keep counting!` : COMP ? `${n} bugs from Kabir's Bug Book, found and fixed. Keep asking "How does it work?"` : SCI ? `${n} questions from Mili's Kyun Diary, asked and tested. Keep asking "Kyun?"` : ENG ? `${n} episodes at Shabdpur Junction with Rumi, Bittu and Myna Ma'am. Mind your words, and your words will mind you.` : SCIENCE ? `${n} superstitions tested in Kaalu's Lab. Keep asking "How do we know?"` : VEDAS ? `${n} episodes with Baby, Baba and Ma. Thank you for listening along.` : `${n} stories from the alley, one small lesson at a time. Thank you for walking with Whisker and Tiger.`)
-  : (VEDAS ? `New episodes of Season ${SEASON} are on the way.` : `New episodes of Season ${SEASON} are on the way. Whisker is curled up on his cardboard, waiting quietly.`);
+  : (VEDAS ? `New episodes of ${sName(SEASON)} are on the way.` : `New episodes of ${sName(SEASON)} are on the way. Whisker is curled up on his cardboard, waiting quietly.`);
  const next = nx
-  ? `<p class="nx">Season ${nx} continues on its own page.</p>` + goSeason(nx, `Start Season ${nx}`)
-  : (done ? `<p class="nx">Season ${SEASON + 1} is on its way.</p>` : '') + goSeason(seasons()[0], `Watch from Season ${seasons()[0]}`);
+  ? `<p class="nx">${sName(nx)} continues on its own page.</p>` + goSeason(nx, `Start ${sName(nx)}`)
+  : (done ? `<p class="nx">${sName(SEASON + 1)} is on its way.</p>` : '') + goSeason(seasons()[0], `Watch from ${sName(seasons()[0])}`);
  return `<section class="slide fin-s" data-fin="1"><div class="fin">` + (last ? `<img class="finp" src="${esc(last.poster)}" alt="">` : '')
   + `<div class="paw">&#10022;</div><h2>${head}</h2><p>${body}</p><p class="sig">&ldquo;The river does not hurry, yet it reaches the sea.&rdquo;</p>` + next + `</div></section>`;
 }
 function render(){
  if (!ALL.length){ feed.innerHTML = '<div class="empty">No episodes yet.</div>'; return; }
  const ss = seasons();
- document.getElementById('seas').innerHTML = ss.length > 1 ? ss.map(x => x === HERE ? `<button data-season="${x}" aria-pressed="true">Season ${x}</button>` : `<a href="${esc(PAGES[x])}">Season ${x}</a>`).join('') : '';
+ document.getElementById('seas').innerHTML = ss.length > 1 ? ss.map(x => x === HERE ? `<button data-season="${x}" aria-pressed="true">${sName(x)}</button>` : `<a href="${esc(PAGES[x])}">${sName(x)}</a>`).join('') : '';
  grid.innerHTML = [HERE].map(x => { const list = ALL.filter(e => seasonOf(e) === x);
-  return `<h4>Season ${x}<small>${list.length} episode${list.length === 1 ? '' : 's'}</small></h4><div class="grid">` + list.map(e => `<button data-id="${esc(e.id)}"><span class="th"><img src="${esc(e.poster)}" alt="" loading="lazy">${pbar(e)}<em>${esc(e.len)}</em>${newTag(e)}</span><b>${epIn(e)}. ${esc(e.title)}</b></button>`).join('') + `</div>`; }).join('');
+  return `<h4>${sName(x)}<small>${list.length} episode${list.length === 1 ? '' : 's'}</small></h4><div class="grid">` + list.map(e => `<button data-id="${esc(e.id)}"><span class="th"><img src="${esc(e.poster)}" alt="" loading="lazy">${pbar(e)}<em>${esc(e.len)}</em>${newTag(e)}</span><b>${epIn(e)}. ${esc(e.title)}</b></button>`).join('') + `</div>`; }).join('');
  EPS = ALL.filter(e => seasonOf(e) === SEASON);
  if (cur >= 0){ const v = feed.querySelector('video,audio'); if (v){ v.pause(); dropHls(v); v.remove(); } }
  cur = -1;
@@ -948,7 +949,7 @@ function setMeta(e){
  if (!('mediaSession' in navigator)) return;
  try {
   const art = new URL(e.poster.replace(/\.webp$/, '.jpg'), location.href).href;
-  navigator.mediaSession.metadata = new MediaMetadata({title: tr(e, 'title'), artist: SHOW, album: `Season ${seasonOf(e)} · Episode ${epIn(e)}`, artwork: [{src: art, sizes: '540x960', type: 'image/jpeg'}]});
+  navigator.mediaSession.metadata = new MediaMetadata({title: tr(e, 'title'), artist: SHOW, album: `${sName(seasonOf(e))} · Episode ${epIn(e)}`, artwork: [{src: art, sizes: '540x960', type: 'image/jpeg'}]});
  } catch(err){}
 }
 function posState(v){

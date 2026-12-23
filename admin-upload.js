@@ -23,7 +23,7 @@ const cut = (s, n) => s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '
 function parts(e, lang){
   const hi = lang === 'hi' && e.langs && e.langs.hi, L = hi ? e.langs.hi : {};
   const show = SHOW[e.series] || 'The Ways of the Wise', title = L.title || e.title, moral = L.nugget || e.nugget || '';
-  const where = hi ? `${show} · सीज़न ${e.s}, एपिसोड ${e.ep}` : `${show} · Season ${e.s}, Episode ${e.ep}`;
+  const where = hi ? `${show} · सीज़न ${e.s}, एपिसोड ${e.ep}` : `${show} · ${window.WOTW.seasonName(e.series, e.s)}, Episode ${e.ep}`;
   const link = `${SITE}/${PAGE[e.series] || e.series}`;
   const tags = [...(TAGS[e.series] || []), ...TAGS.all, ...(hi ? HI_TAGS : [])];
   const hash = n => tags.slice(0, n).map(t => '#' + t.replace(/\s+/g, '')).join(' ');
