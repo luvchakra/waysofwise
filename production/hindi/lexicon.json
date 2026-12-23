@@ -1483,6 +1483,49 @@
   "wala": {
    "hi": "वाला",
    "say": "WAA-laa"
+  },
+  "ghati": {
+   "hi": "घटी",
+   "say": "GHUH-tee: hard t"
+  },
+  "imli": {
+   "hi": "इमली",
+   "say": "IM-lee"
+  },
+  "kurta": {
+   "hi": "कुर्ता",
+   "say": "KOOR-taa: soft t"
+  },
+  "saree": {
+   "hi": "साड़ी",
+   "say": "SAA-ree: flapped r"
+  },
+  "aditya": {
+   "hi": "आदित्य"
+  },
+  "arunachal": {
+   "hi": "अरुणाचल"
+  },
+  "bhatura": {
+   "hi": "भटूरा"
+  },
+  "bhaturas": {
+   "hi": "भटूरे"
+  },
+  "dosa": {
+   "hi": "डोसा"
+  },
+  "kheer": {
+   "hi": "खीर"
+  },
+  "makar": {
+   "hi": "मकर"
+  },
+  "sankranti": {
+   "hi": "संक्रांति"
+  },
+  "sharbat": {
+   "hi": "शरबत"
   }
  }
 }

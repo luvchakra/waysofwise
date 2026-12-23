@@ -10,7 +10,11 @@ unless you set them (`SCI_TTS=kokoro SCI_MUSIC=synth` gives the old stand-in voi
   A render that finds the file spends no credits. A render that doesn't find it STOPS (no surprise full-price credits).
 - New episode: `python3 eleven_manifest.py sci03` writes `lines-sci03.json` (voice_id, exact text, file path).
   Make those lines through the ElevenLabs connector (half price): model `eleven_v3`, stability 0.5, MP3 44.1 kHz 128 kbps,
-  saved at exactly the listed path. Don't change the text.
+  saved at exactly the listed path. Don't change the text. The same file can be listed for more than one episode (shared
+  catchphrases): make it once.
+- Many lines in one connector run: the status answer links only the first 20 files of a run, so make lists of at most 20
+  lines. For a bigger run, `creative_execute_sandbox` can join finished files into one to download and split (it costs a
+  little).
 - Hindi words go to ElevenLabs in Devanagari (`sci/eleven.py` hindi_say, from `sci/hindi.py` + `production/hindi/lexicon.json`);
   captions keep Roman letters.
 - If an episode would run past 5:30 even with tight pauses, `Episode.build` speeds the voices up to 1.1x (pitch kept).

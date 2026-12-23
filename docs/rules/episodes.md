@@ -87,8 +87,8 @@ unless Kunal asks for that episode.
 
 ## 6. Length
 - Website version: up to 5:30 for Science-rules episodes (series files give limits).
-- **Never shrink an episode to save credits** (Kunal, 2026-12-23: "don't shrink the episodes", "don't compromise on
-  episodes length"). When credits run short, make fewer full-length episodes and tell Kunal what is left.
+- **Never shorten episodes to save credits** (Kunal, 2026-12-23: "don't shrink the episodes"). A new level is as long as
+  the live episodes of its series; if credits run out, finish the scripts and wait.
 - **Reel / admin-download copy: 2:59 or less** (Kunal, 2026-12-19: "when i download from admin portal make it 2 min 59
   second"). Make it from the same final version (tighter pauses, no closing source card).
 
