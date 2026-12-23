@@ -336,6 +336,15 @@ CAST = {
                    shoe=rgb('d9483b'), hstyle='pigtails', h=0.9, frock=True),
     'rafiq': dict(P=15, skin=rgb('a46a45'), hair=rgb('2a2a2a'), shirt=rgb('6aa86a'), pants=rgb('e9e2d0'),
                   shoe=rgb('5e3a1e'), hstyle='cap', h=1.15, beard=True),
+    # Intermediate and Advanced: Nani, Golu from the next town, and two customers
+    'nani': dict(P=13, skin=rgb('b97a52'), hair=rgb('e8e6ea'), shirt=rgb('8d5bd6'), pants=rgb('8d5bd6'), shoe=rgb('5e3a1e'),
+                 hstyle='bun', h=1.0, frock=True, specs=True),
+    'golu': dict(P=12, skin=rgb('c58660'), hair=rgb('3a2418'), shirt=rgb('5fb8e8'), pants=rgb('6b5b4a'), shoe=rgb('2a2a2a'),
+                 hstyle='flat', h=0.95),
+    'lady': dict(P=14, skin=rgb('a46a45'), hair=rgb('20181a'), shirt=rgb('2bb3a3'), pants=rgb('2bb3a3'), shoe=rgb('d9483b'),
+                 hstyle='bun', h=1.1, frock=True),
+    'man': dict(P=15, skin=rgb('b97a52'), hair=rgb('20181a'), shirt=rgb('e9e2d0'), pants=rgb('4a4a62'), shoe=rgb('5e3a1e'),
+                hstyle='flat', h=1.15, tash=True),
 }
 
 
@@ -412,12 +421,24 @@ def draw_person(name, mouth=0.0, blinkk=False, look=0.0, arm=0.0, t=0.0, scale=1
     elif c['hstyle'] == 'cap':
         obox(d, hx - 0.1 * P, hy - 1.6 * P, hw + 0.2 * P, 2.0 * P, dep, rgb('f4f1ea'))
         px_rect(d, hx, hy, P, [(0, 0.4, 8, 0.6)], rgb('d9cfb8'))
+    elif c['hstyle'] == 'bun':
+        obox(d, hx + 2.4 * P, hy - 2.6 * P, 3.2 * P, 2.2 * P, int(dep * 0.6), hair)
+        obox(d, hx - 0.1 * P, hy - 0.8 * P, hw + 0.2 * P, 1.6 * P, dep, hair)
+        px_rect(d, hx, hy, P, [(0, 0, 8, 1.4), (0, 1.4, 1, 3), (7, 1.4, 1, 3)], hair)
+    elif c['hstyle'] == 'flat':
+        obox(d, hx - 0.1 * P, hy - 1.0 * P, hw + 0.2 * P, 1.7 * P, dep, hair)
+        px_rect(d, hx, hy, P, [(0, 0, 8, 1.3), (0, 1.3, 1, 1.4), (7, 1.3, 1, 1.4), (4, 1.3, 3, 0.7)], hair)
     if c.get('beard'):
         px_rect(d, hx, hy, P, [(0.6, 5.6, 6.8, 2.4), (0.6, 4.6, 1, 1), (6.4, 4.6, 1, 1)], rgb('3a3030'))
         px_rect(d, hx, hy, P, [(2, 5.2, 4, 0.6)], rgb('3a3030'))
     face(d, hx, hy + (0.3 * P if c['hstyle'] == 'cap' else 0), P, mouth if not c.get('beard') else mouth, blinkk, look)
     if c.get('beard') and mouth > 0.2:
         px_rect(d, hx, hy, P, [(3, 6.4, 2, 0.8 if mouth > 0.55 else 0.5)], (110, 40, 50))
+    if c.get('specs'):
+        for ex in (1.2, 4.2):
+            d.rectangle([hx + ex * P, hy + 2.7 * P, hx + (ex + 2.6) * P, hy + 5.3 * P], outline=rgb('5e3a1e') + (255,), width=int(max(2, 0.35 * P)))
+    if c.get('tash'):
+        px_rect(d, hx, hy, P, [(2.2, 5.5, 3.6, 0.6)], hair)
     # cheeks
     px_rect(d, hx, hy, P, [(0.8, 5.4, 1, 0.6), (6.2, 5.4, 1, 0.6)], shade(c['skin'], 1.15) if name != 'chutki' else (240, 140, 150))
     return im, (cx + dep * 0.35, feet)
@@ -671,8 +692,111 @@ def draw_oont(mouth=0.0, blinkk=False, look=0.0, arm=0.0, t=0.0, scale=1.0):
     return im, (x0 + 9.5 * P, feet)
 
 
+def draw_seekho(mouth=0.0, blinkk=False, look=0.0, arm=0.0, t=0.0, scale=1.0):
+    """Seekho: a small teal learning machine on wheels with one big curious eye."""
+    P = 14 * scale
+    dep = int(2.6 * P)
+    Wd, Hd = int(20 * P + dep), int(21 * P + dep)
+    im = Image.new('RGBA', (Wd, Hd), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    teal, grey, dark = rgb('2bb3a3'), rgb('c3c5ce'), rgb('2a2f45')
+    cx, feet = Wd / 2 - dep / 2, Hd - 6
+    for k in (-3.6, 0, 3.6):                                   # wheels
+        d.ellipse([cx + (k - 1.5) * P, feet - 3 * P, cx + (k + 1.5) * P, feet], fill=dark + (255,), outline=(20, 20, 30, 255), width=3)
+        d.ellipse([cx + (k - 0.5) * P, feet - 2 * P, cx + (k + 0.5) * P, feet - 1 * P], fill=grey + (255,))
+    by = feet - 2.4 * P - 11 * P
+    for side_ in (-1, 1):                                      # arms
+        ax = cx - 5 * P - 1.8 * P if side_ < 0 else cx + 5 * P
+        ay = by + 5 * P - arm * (3 if side_ > 0 else 1.2) * P
+        obox(d, ax, ay, 1.8 * P, 4 * P, int(dep * 0.5), grey)
+    obox(d, cx - 5 * P, by, 10 * P, 11 * P, dep, teal)
+    d.line([(cx + dep * 0.5, by - dep), (cx + dep * 0.5, by - dep - 2.4 * P)], fill=dark + (255,), width=int(max(2, 0.5 * P)))
+    d.rectangle([cx + dep * 0.5 - 0.7 * P, by - dep - 3.6 * P, cx + dep * 0.5 + 0.7 * P, by - dep - 2.2 * P], fill=(255, 210, 70, 255))
+    d.rectangle([cx - 3.9 * P, by + 1 * P, cx + 3.9 * P, by + 7 * P], fill=dark + (255,))
+    if blinkk:
+        d.rectangle([cx - 3.1 * P, by + 3.8 * P, cx + 3.1 * P, by + 4.4 * P], fill=(150, 235, 255, 255))
+    else:
+        d.rectangle([cx - 3.1 * P, by + 1.7 * P, cx + 3.1 * P, by + 6.3 * P], fill=(250, 250, 250, 255))
+        lx = 1.0 * (1 if look > 0.3 else -1 if look < -0.3 else math.sin(t * 0.9) * 0.6)
+        d.rectangle([cx + (lx - 1.4) * P, by + 2.5 * P, cx + (lx + 1.4) * P, by + 5.7 * P], fill=rgb('3d6fd6') + (255,))
+        d.rectangle([cx + (lx - 0.7) * P, by + 3.2 * P, cx + (lx + 0.7) * P, by + 5.0 * P], fill=(20, 20, 40, 255))
+        d.rectangle([cx + (lx - 1.1) * P, by + 2.8 * P, cx + (lx - 0.5) * P, by + 3.4 * P], fill=(255, 255, 255, 255))
+    d.rectangle([cx - 1.6 * P, by + 8.4 * P, cx + 1.6 * P, by + (8.9 + mouth) * P], fill=dark + (255,))
+    return im, (cx + dep * 0.35, feet)
+
+
+def draw_coach(mouth=0.0, blinkk=False, look=0.0, arm=0.0, t=0.0, scale=1.0):
+    """The cricket coach: a tall white robot with a blue cap, a red light face and a measuring tape down its side."""
+    P = 12 * scale
+    dep = int(2.4 * P)
+    Wd, Hd = int(17 * P + dep), int(31 * P + dep)
+    im = Image.new('RGBA', (Wd, Hd), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    white, blue, dark, yel = rgb('eef0f4'), rgb('3d6fd6'), rgb('2a2f45'), rgb('f5cf3f')
+    cx, feet = Wd / 2 - dep / 2, Hd - 6
+    for k in (-3, 0.6):
+        obox(d, cx + k * P, feet - 7 * P, 2.4 * P, 7 * P, int(dep * 0.6), white)
+        d.rectangle([cx + k * P, feet - 1.2 * P, cx + (k + 2.4) * P, feet], fill=dark + (255,))
+    by = feet - 17 * P
+    for side_ in (-1, 1):
+        ax = cx - 3.6 * P - 1.8 * P if side_ < 0 else cx + 3.6 * P
+        obox(d, ax, by + 0.6 * P - arm * (3 if side_ > 0 else 0) * P, 1.8 * P, 7 * P, int(dep * 0.5), white)
+    obox(d, cx - 3.6 * P, by, 7.2 * P, 10 * P, dep, blue)
+    d.rectangle([cx - 3.0 * P, by + 0.5 * P, cx - 1.8 * P, by + 9.6 * P], fill=yel + (255,))
+    for k in range(9):
+        d.line([(cx - 3.0 * P, by + (1 + k) * P), (cx - (2.3 if k % 2 else 1.9) * P, by + (1 + k) * P)], fill=dark + (255,), width=2)
+    hy, hx = by - 7.4 * P, cx - 3.6 * P
+    obox(d, hx, hy, 7.2 * P, 6.6 * P, dep, white)
+    obox(d, hx - 0.2 * P, hy - 1.6 * P, 7.6 * P, 1.8 * P, dep, blue)
+    d.rectangle([hx - 2.0 * P, hy - 0.4 * P, hx + 3 * P, hy + 0.4 * P], fill=shade(blue, 0.8) + (255,))
+    d.rectangle([hx + 0.8 * P, hy + 1.6 * P, hx + 6.4 * P, hy + 3.4 * P], fill=dark + (255,))
+    if not blinkk:
+        lx = 2.0 * math.sin(t * 2.2)
+        d.rectangle([hx + (3.0 + lx) * P, hy + 1.9 * P, hx + (4.2 + lx) * P, hy + 3.1 * P], fill=(255, 90, 90, 255))
+    d.rectangle([hx + 2 * P, hy + 4.8 * P, hx + 5.2 * P, hy + (5.2 + mouth) * P], fill=dark + (255,))
+    return im, (cx + dep * 0.35, feet)
+
+
+def draw_ai(mouth=0.0, blinkk=False, look=0.0, arm=0.0, t=0.0, scale=1.0):
+    """Kabir's science-fair helper: a white box shopkeeper with a screen face and a red bow tie."""
+    P = 14 * scale
+    dep = int(2.6 * P)
+    Wd, Hd = int(19 * P + dep), int(23 * P + dep)
+    im = Image.new('RGBA', (Wd, Hd), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    white, dark, red = rgb('eef0f4'), rgb('22304f'), rgb('d9483b')
+    cx, feet = Wd / 2 - dep / 2, Hd - 6
+    obox(d, cx - 4 * P, feet - 1.6 * P, 8 * P, 1.6 * P, dep, rgb('4a4a52'))
+    by = feet - 9 * P
+    for side_ in (-1, 1):
+        ax = cx - 3.6 * P - 1.8 * P if side_ < 0 else cx + 3.6 * P
+        obox(d, ax, by + 0.8 * P - arm * (3 if side_ > 0 else 1) * P, 1.8 * P, 4.6 * P, int(dep * 0.5), white)
+    obox(d, cx - 3.6 * P, by, 7.2 * P, 7.4 * P, dep, white)
+    for k in (-1, 1):
+        d.polygon([(cx, by + 1.4 * P), (cx + k * 2.2 * P, by + 0.4 * P), (cx + k * 2.2 * P, by + 2.4 * P)], fill=red + (255,))
+    d.ellipse([cx - 0.6 * P, by + 3.6 * P, cx + 0.6 * P, by + 4.8 * P], fill=red + (255,))
+    hy, hx = by - 8.6 * P, cx - 5 * P
+    obox(d, hx, hy, 10 * P, 8 * P, dep, white)
+    d.rectangle([hx + 0.8 * P, hy + 0.8 * P, hx + 9.2 * P, hy + 7.2 * P], fill=dark + (255,))
+    lx = 0.5 * (1 if look > 0.3 else -1 if look < -0.3 else 0)
+    for ex in (2.2, 6.0):
+        h_ = 0.4 if blinkk else 1.9
+        d.rectangle([hx + (ex + lx) * P, hy + (3.2 - h_ / 2) * P, hx + (ex + 1.8 + lx) * P, hy + (3.2 + h_ / 2) * P], fill=(120, 240, 255, 255))
+    d.rectangle([hx + 3.4 * P, hy + 5.2 * P, hx + 6.6 * P, hy + (5.7 + 0.9 * mouth) * P], fill=(120, 240, 255, 255))
+    return im, (cx + dep * 0.35, feet)
+
+
+def draw_pixel2(scale=1.0, **kw):
+    """A fake Pixel (the virus copies): the same cube, purple and grumpy."""
+    im, a = draw_pixel(scale=scale, **kw)
+    r, g_, b, al = im.split()
+    im = Image.merge('RGBA', (g_.point(lambda q: int(q * 0.72)), r.point(lambda q: int(q * 0.55)), b, al))
+    return im, a
+
+
 def draw(name, **kw):
     if name in CAST:
         return draw_person(name, **kw)
     return {'mausa': draw_mausa, 'pixel': draw_pixel, 'jeebo': draw_jeebo, 'gadbad': draw_gadbad,
-            'cat': draw_cat, 'oont': draw_oont}[name](**kw)
+            'cat': draw_cat, 'oont': draw_oont, 'seekho': draw_seekho, 'coach': draw_coach, 'ai': draw_ai,
+            'pixel2': draw_pixel2}[name](**kw)

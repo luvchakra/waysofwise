@@ -1,0 +1,2036 @@
+[
+ {
+  "name": "narrator_cmp11_cmp12",
+  "who": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "prompt": "One evening, every light in Blockpur began to blink. On. Off. Off. On. On.\n\nNobody could read it. So कबीर drew five boxes on the ground, one for each blink.\n\nLight by light, letter by letter, the secret message came out.\n\nUp on the hill stood one hungry ऊँट with a torch, looking very pleased with himself.\n\nJust on and off, and together they build a whole world. Your small steps are like that too, little one. One page, one try, one kind word. Tonight, can you show your age on five fingers? Up is one, down is zero.\n\nचुटकी pressed send. And her song broke into a hundred tiny pieces.\n\nDown in Blockpur, little parcels were racing off in every direction.\n\nAt नानी's gate the packets lined up, like children at assembly. One, two, three, four... and then, a gap.\n\nAnd a fresh number five came hurrying down the road.\n\nFar away, नानी pressed play. And then she played it again. And again.\n\nAll of that takes about as long as a blink. But the clever roads are not the best part. The best part is that चुटकी wanted नानी to hear her voice. Little one, who is far away, and would love to hear yours?",
+  "lines": [
+   {
+    "ep": "cmp11",
+    "id": "n1",
+    "text": "One evening, every light in Blockpur began to blink. On. Off. Off. On. On."
+   },
+   {
+    "ep": "cmp11",
+    "id": "n2",
+    "text": "Nobody could read it. So कबीर drew five boxes on the ground, one for each blink."
+   },
+   {
+    "ep": "cmp11",
+    "id": "n3",
+    "text": "Light by light, letter by letter, the secret message came out."
+   },
+   {
+    "ep": "cmp11",
+    "id": "n4",
+    "text": "Up on the hill stood one hungry ऊँट with a torch, looking very pleased with himself."
+   },
+   {
+    "ep": "cmp11",
+    "id": "nh",
+    "text": "Just on and off, and together they build a whole world. Your small steps are like that too, little one. One page, one try, one kind word. Tonight, can you show your age on five fingers? Up is one, down is zero."
+   },
+   {
+    "ep": "cmp12",
+    "id": "n1",
+    "text": "चुटकी pressed send. And her song broke into a hundred tiny pieces."
+   },
+   {
+    "ep": "cmp12",
+    "id": "n2",
+    "text": "Down in Blockpur, little parcels were racing off in every direction."
+   },
+   {
+    "ep": "cmp12",
+    "id": "n3",
+    "text": "At नानी's gate the packets lined up, like children at assembly. One, two, three, four... and then, a gap."
+   },
+   {
+    "ep": "cmp12",
+    "id": "n4",
+    "text": "And a fresh number five came hurrying down the road."
+   },
+   {
+    "ep": "cmp12",
+    "id": "n5",
+    "text": "Far away, नानी pressed play. And then she played it again. And again."
+   },
+   {
+    "ep": "cmp12",
+    "id": "nh",
+    "text": "All of that takes about as long as a blink. But the clever roads are not the best part. The best part is that चुटकी wanted नानी to hear her voice. Little one, who is far away, and would love to hear yours?"
+   }
+  ]
+ },
+ {
+  "name": "narrator_cmp13_cmp14",
+  "who": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "prompt": "In the big network bazaar, कबीर found something strange. Two Fix-It Points.\n\nBut कबीर was already inside. And behind him, the door began to close.\n\nPixel zoomed in. One name had a real i. The other had a sneaky little l, pretending to be an i.\n\nSo कबीर walked out backwards. Very, very slowly.\n\nOn the internet, two things can look the same, and not be the same. You don't have to be scared. You only have to slow down. If something free is telling you to hurry, little one, read the name again, letter by letter, with someone you trust.\n\nNobody came to Fix-It Point anymore. Online, the shop had no page at all.\n\nBlock by block, the name of the shop was fading away.\n\nThey pressed run. The heading was as big as a bus. And मौसा-जी was standing on his head.\n\nThe last tag was a link. Tap here to visit. And the very first tap came from a lady with a broken radio.\n\nEvery website you have ever seen was built like this, one small piece at a time, by someone who got it wrong first. So when your first try comes out upside down, little one, laugh, and fix one thing. If you made a page about yourself, what would the big heading say?",
+  "lines": [
+   {
+    "ep": "cmp13",
+    "id": "n1",
+    "text": "In the big network bazaar, कबीर found something strange. Two Fix-It Points."
+   },
+   {
+    "ep": "cmp13",
+    "id": "cz",
+    "text": "But कबीर was already inside. And behind him, the door began to close."
+   },
+   {
+    "ep": "cmp13",
+    "id": "n2",
+    "text": "Pixel zoomed in. One name had a real i. The other had a sneaky little l, pretending to be an i."
+   },
+   {
+    "ep": "cmp13",
+    "id": "n3",
+    "text": "So कबीर walked out backwards. Very, very slowly."
+   },
+   {
+    "ep": "cmp13",
+    "id": "nh",
+    "text": "On the internet, two things can look the same, and not be the same. You don't have to be scared. You only have to slow down. If something free is telling you to hurry, little one, read the name again, letter by letter, with someone you trust."
+   },
+   {
+    "ep": "cmp14",
+    "id": "n1",
+    "text": "Nobody came to Fix-It Point anymore. Online, the shop had no page at all."
+   },
+   {
+    "ep": "cmp14",
+    "id": "cz",
+    "text": "Block by block, the name of the shop was fading away."
+   },
+   {
+    "ep": "cmp14",
+    "id": "n2",
+    "text": "They pressed run. The heading was as big as a bus. And मौसा-जी was standing on his head."
+   },
+   {
+    "ep": "cmp14",
+    "id": "n3",
+    "text": "The last tag was a link. Tap here to visit. And the very first tap came from a lady with a broken radio."
+   },
+   {
+    "ep": "cmp14",
+    "id": "nh",
+    "text": "Every website you have ever seen was built like this, one small piece at a time, by someone who got it wrong first. So when your first try comes out upside down, little one, laugh, and fix one thing. If you made a page about yourself, what would the big heading say?"
+   }
+  ]
+ },
+ {
+  "name": "narrator_cmp15_cmp16",
+  "who": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "prompt": "A shiny message floated into Blockpur. Click here for a free golden block!\n\nClick. Pixel's light went green. Then purple. And then, there were two of him.\n\nSwish, swish. The antivirus broom knew every fake. Pop, pop, pop, until only one little Pixel was left.\n\nBut Pixel had gone very quiet.\n\nIf a message shouts free, and hurry, that's your signal to stop. And if you ever click by mistake, little one, don't hide it. Hiding makes small problems grow. Tell a grown-up straight away, and mend it together.\n\nचुटकी fell asleep at the shop, with her mouth wide open. And कबीर took a photo.\n\nEveryone in Blockpur laughed. Everyone, except चुटकी.\n\nकबीर ran from town to town. The photo had been saved, and shared, and copied, again and again.\n\nकबीर looked at the photo again. This time, he didn't see a joke. He saw his friend.\n\nAnd then she laughed. Just a little.\n\nBefore you post, ask two small questions. Would I be happy if everyone saw this, forever? And would the other person be happy too? If someone posts a picture of you that hurts, tell a grown-up, and they will help. And a real sorry, little one, is never too late.",
+  "lines": [
+   {
+    "ep": "cmp15",
+    "id": "n1",
+    "text": "A shiny message floated into Blockpur. Click here for a free golden block!"
+   },
+   {
+    "ep": "cmp15",
+    "id": "n2",
+    "text": "Click. Pixel's light went green. Then purple. And then, there were two of him."
+   },
+   {
+    "ep": "cmp15",
+    "id": "n3",
+    "text": "Swish, swish. The antivirus broom knew every fake. Pop, pop, pop, until only one little Pixel was left."
+   },
+   {
+    "ep": "cmp15",
+    "id": "n4",
+    "text": "But Pixel had gone very quiet."
+   },
+   {
+    "ep": "cmp15",
+    "id": "nh",
+    "text": "If a message shouts free, and hurry, that's your signal to stop. And if you ever click by mistake, little one, don't hide it. Hiding makes small problems grow. Tell a grown-up straight away, and mend it together."
+   },
+   {
+    "ep": "cmp16",
+    "id": "n1",
+    "text": "चुटकी fell asleep at the shop, with her mouth wide open. And कबीर took a photo."
+   },
+   {
+    "ep": "cmp16",
+    "id": "n2",
+    "text": "Everyone in Blockpur laughed. Everyone, except चुटकी."
+   },
+   {
+    "ep": "cmp16",
+    "id": "n3",
+    "text": "कबीर ran from town to town. The photo had been saved, and shared, and copied, again and again."
+   },
+   {
+    "ep": "cmp16",
+    "id": "n4",
+    "text": "कबीर looked at the photo again. This time, he didn't see a joke. He saw his friend."
+   },
+   {
+    "ep": "cmp16",
+    "id": "n5",
+    "text": "And then she laughed. Just a little."
+   },
+   {
+    "ep": "cmp16",
+    "id": "nh",
+    "text": "Before you post, ask two small questions. Would I be happy if everyone saw this, forever? And would the other person be happy too? If someone posts a picture of you that hurts, tell a grown-up, and they will help. And a real sorry, little one, is never too late."
+   }
+  ]
+ },
+ {
+  "name": "narrator_cmp17_cmp18",
+  "who": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "prompt": "A new machine rolled into Blockpur, with one big curious eye. It watched चुटकी throw a ball. Again, and again, and again.\n\nAnd it threw. Perfectly.\n\nAnd कबीर had been showing it plenty. Socks on the floor. Cup on the sofa. Homework... later.\n\nकबीर picked up his socks. Once. Twice. Ten times. And the big eye blinked, and learned that too.\n\nA learning machine only knows what it is shown. And somebody small is watching you too, little one. A brother, a cousin, the child next door. What would you love for them to learn from you?\n\nमौसा-जी was dreaming of आम रस. So the friends taught सीखो to sort mangoes. Ripe here, raw there.\n\nBut that night, somebody fuzzy crept in. Swap. Swap. Swap.\n\nThey began again. And this time, they checked every label twice.\n\nसीखो looked. सीखो thought. Ripe. Ripe. Raw. Ripe.\n\nA machine that learns from wrong labels will say wrong things, and sound very sure. People do that too. So when you hear something, little one, check the label. Who told you? And how do they know?",
+  "lines": [
+   {
+    "ep": "cmp17",
+    "id": "n1",
+    "text": "A new machine rolled into Blockpur, with one big curious eye. It watched चुटकी throw a ball. Again, and again, and again."
+   },
+   {
+    "ep": "cmp17",
+    "id": "n2",
+    "text": "And it threw. Perfectly."
+   },
+   {
+    "ep": "cmp17",
+    "id": "n3",
+    "text": "And कबीर had been showing it plenty. Socks on the floor. Cup on the sofa. Homework... later."
+   },
+   {
+    "ep": "cmp17",
+    "id": "n4",
+    "text": "कबीर picked up his socks. Once. Twice. Ten times. And the big eye blinked, and learned that too."
+   },
+   {
+    "ep": "cmp17",
+    "id": "nh",
+    "text": "A learning machine only knows what it is shown. And somebody small is watching you too, little one. A brother, a cousin, the child next door. What would you love for them to learn from you?"
+   },
+   {
+    "ep": "cmp18",
+    "id": "n1",
+    "text": "मौसा-जी was dreaming of आम रस. So the friends taught सीखो to sort mangoes. Ripe here, raw there."
+   },
+   {
+    "ep": "cmp18",
+    "id": "n2",
+    "text": "But that night, somebody fuzzy crept in. Swap. Swap. Swap."
+   },
+   {
+    "ep": "cmp18",
+    "id": "n3",
+    "text": "They began again. And this time, they checked every label twice."
+   },
+   {
+    "ep": "cmp18",
+    "id": "n4",
+    "text": "सीखो looked. सीखो thought. Ripe. Ripe. Raw. Ripe."
+   },
+   {
+    "ep": "cmp18",
+    "id": "nh",
+    "text": "A machine that learns from wrong labels will say wrong things, and sound very sure. People do that too. So when you hear something, little one, check the label. Who told you? And how do they know?"
+   }
+  ]
+ },
+ {
+  "name": "narrator_cmp19_cmp20",
+  "who": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "prompt": "Blockpur had a new cricket coach. A robot, with a very long measuring tape.\n\nBeep. Tall. Selected. Beep. Tall. Selected. Then it looked down at चुटकी. And it locked the gate.\n\nInside, they found photos of old teams. A hundred of them. And in every single photo, only tall boys.\n\nThe gate opened. चुटकी ran in, and...\n\nBeep, said the coach. Selected.\n\nIt hurts to be left outside the gate. If that has happened to you, little one, it doesn't mean you weren't good enough. Sometimes the rule is lopsided. And rules can be mended, when someone notices, and speaks up. Will that be you?\n\nIn the next town hung a banner as tall as a house. On it was a peacock. चुटकी's peacock.\n\nBut the name at the bottom said, गोलू.\n\nSo चुटकी took a deep breath, and walked up to the boy.\n\nगोलू went red. He had found it online, and he thought that meant it was free.\n\nSo he climbed up, and painted a new name, in big, big letters. And everybody clapped again.\n\nWhat you make matters, little one. And so does what others make. So ask first, and say who made it. It's a small way of telling someone, I see you. Who made something that you love? Today, tell them.",
+  "lines": [
+   {
+    "ep": "cmp19",
+    "id": "n1",
+    "text": "Blockpur had a new cricket coach. A robot, with a very long measuring tape."
+   },
+   {
+    "ep": "cmp19",
+    "id": "n2",
+    "text": "Beep. Tall. Selected. Beep. Tall. Selected. Then it looked down at चुटकी. And it locked the gate."
+   },
+   {
+    "ep": "cmp19",
+    "id": "n3",
+    "text": "Inside, they found photos of old teams. A hundred of them. And in every single photo, only tall boys."
+   },
+   {
+    "ep": "cmp19",
+    "id": "n4",
+    "text": "The gate opened. चुटकी ran in, and..."
+   },
+   {
+    "ep": "cmp19",
+    "id": "n5",
+    "text": "Beep, said the coach. Selected."
+   },
+   {
+    "ep": "cmp19",
+    "id": "nh",
+    "text": "It hurts to be left outside the gate. If that has happened to you, little one, it doesn't mean you weren't good enough. Sometimes the rule is lopsided. And rules can be mended, when someone notices, and speaks up. Will that be you?"
+   },
+   {
+    "ep": "cmp20",
+    "id": "n1",
+    "text": "In the next town hung a banner as tall as a house. On it was a peacock. चुटकी's peacock."
+   },
+   {
+    "ep": "cmp20",
+    "id": "n2",
+    "text": "But the name at the bottom said, गोलू."
+   },
+   {
+    "ep": "cmp20",
+    "id": "n3",
+    "text": "So चुटकी took a deep breath, and walked up to the boy."
+   },
+   {
+    "ep": "cmp20",
+    "id": "n4",
+    "text": "गोलू went red. He had found it online, and he thought that meant it was free."
+   },
+   {
+    "ep": "cmp20",
+    "id": "n5",
+    "text": "So he climbed up, and painted a new name, in big, big letters. And everybody clapped again."
+   },
+   {
+    "ep": "cmp20",
+    "id": "nh",
+    "text": "What you make matters, little one. And so does what others make. So ask first, and say who made it. It's a small way of telling someone, I see you. Who made something that you love? Today, tell them."
+   }
+  ]
+ },
+ {
+  "name": "narrator_cmp21_cmp22",
+  "who": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "prompt": "कबीर was about to run his very first line of real code, in a language called Python.\n\nThe screen went red. Error.\n\nकबीर's face went hot. Maybe he just wasn't a computer person.\n\nHe typed it in. He held his breath. And he pressed run.\n\nEvery programmer alive has met that red message, thousands of times. It doesn't say, you're not good enough. It says, almost, look here. Nobody is born a computer person, little one. You become one, one small mistake at a time.\n\nSeven guests came to the shop, and मौसा-जी wanted चाय for all of them. So कबीर wrote some code for Jeebo.\n\nOne cup of चाय is lovely. A thousand cups, on the floor, is a flood.\n\nJeebo froze, with one last drop hanging from the kettle.\n\nOne, two, three, four, five, six, seven. And then, the most beautiful thing. He stopped.\n\nSome loops are good. Practice. Brushing. Bedtime stories. But one more video, and one more, and one more, is a loop with no end. The screen won't tell you when to stop, little one. You get to write that line yourself.",
+  "lines": [
+   {
+    "ep": "cmp21",
+    "id": "n1",
+    "text": "कबीर was about to run his very first line of real code, in a language called Python."
+   },
+   {
+    "ep": "cmp21",
+    "id": "n2",
+    "text": "The screen went red. Error."
+   },
+   {
+    "ep": "cmp21",
+    "id": "n3",
+    "text": "कबीर's face went hot. Maybe he just wasn't a computer person."
+   },
+   {
+    "ep": "cmp21",
+    "id": "n4",
+    "text": "He typed it in. He held his breath. And he pressed run."
+   },
+   {
+    "ep": "cmp21",
+    "id": "nh",
+    "text": "Every programmer alive has met that red message, thousands of times. It doesn't say, you're not good enough. It says, almost, look here. Nobody is born a computer person, little one. You become one, one small mistake at a time."
+   },
+   {
+    "ep": "cmp22",
+    "id": "n1",
+    "text": "Seven guests came to the shop, and मौसा-जी wanted चाय for all of them. So कबीर wrote some code for Jeebo."
+   },
+   {
+    "ep": "cmp22",
+    "id": "n2",
+    "text": "One cup of चाय is lovely. A thousand cups, on the floor, is a flood."
+   },
+   {
+    "ep": "cmp22",
+    "id": "n3",
+    "text": "Jeebo froze, with one last drop hanging from the kettle."
+   },
+   {
+    "ep": "cmp22",
+    "id": "n4",
+    "text": "One, two, three, four, five, six, seven. And then, the most beautiful thing. He stopped."
+   },
+   {
+    "ep": "cmp22",
+    "id": "nh",
+    "text": "Some loops are good. Practice. Brushing. Bedtime stories. But one more video, and one more, and one more, is a loop with no end. The screen won't tell you when to stop, little one. You get to write that line yourself."
+   }
+  ]
+ },
+ {
+  "name": "narrator_cmp23_cmp24",
+  "who": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "prompt": "रफ़ीक़ चाचा kept his festival order on fifty little scraps of paper.\n\nAnd then came the wind.\n\nचाचा sat down on the step. One scrap was left in his hand. It said, onions.\n\nThe wind blew again. And this time, the list didn't even wiggle.\n\nकबीर learned something clever that day. But look at what he did with it. He helped someone he loves. Is there a small problem at home, little one, that you could solve?\n\nकबीर's code for building a house was three hundred lines long. He changed just one.\n\nThe roof went down first. Then the walls. Then the door, on top.\n\nThree hundred lines became forty. And the house stood up straight, with चुटकी at the window.\n\nYou have functions too. Get ready for school is one little name, with ten small steps inside, and you hardly think about them now. That's what a good habit is, little one. Which one would you like to write next?",
+  "lines": [
+   {
+    "ep": "cmp23",
+    "id": "n1",
+    "text": "रफ़ीक़ चाचा kept his festival order on fifty little scraps of paper."
+   },
+   {
+    "ep": "cmp23",
+    "id": "n2",
+    "text": "And then came the wind."
+   },
+   {
+    "ep": "cmp23",
+    "id": "n3",
+    "text": "चाचा sat down on the step. One scrap was left in his hand. It said, onions."
+   },
+   {
+    "ep": "cmp23",
+    "id": "n4",
+    "text": "The wind blew again. And this time, the list didn't even wiggle."
+   },
+   {
+    "ep": "cmp23",
+    "id": "nh",
+    "text": "कबीर learned something clever that day. But look at what he did with it. He helped someone he loves. Is there a small problem at home, little one, that you could solve?"
+   },
+   {
+    "ep": "cmp24",
+    "id": "n1",
+    "text": "कबीर's code for building a house was three hundred lines long. He changed just one."
+   },
+   {
+    "ep": "cmp24",
+    "id": "n2",
+    "text": "The roof went down first. Then the walls. Then the door, on top."
+   },
+   {
+    "ep": "cmp24",
+    "id": "n3",
+    "text": "Three hundred lines became forty. And the house stood up straight, with चुटकी at the window."
+   },
+   {
+    "ep": "cmp24",
+    "id": "nh",
+    "text": "You have functions too. Get ready for school is one little name, with ten small steps inside, and you hardly think about them now. That's what a good habit is, little one. Which one would you like to write next?"
+   }
+  ]
+ },
+ {
+  "name": "narrator_cmp25_cmp26",
+  "who": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "prompt": "At a wedding in Blockpur, Jeebo washed a hundred steel plates, and stacked them up to the sky.\n\nHe pulled. And the whole tower began to sway.\n\nPlate by plate, from the top, and nobody in a hurry.\n\nReal life has no undo button. But when everything is wobbling, little one, don't pull from the bottom. Start at the top. The newest worry. The last unkind word. Say sorry, and lift it off. One plate at a time.\n\nIt was the first big rain of the monsoon. And रफ़ीक़ चाचा had left his bill book on the step.\n\nJust then, a customer walked in. I paid you already, he said. All of it.\n\nAnd nobody could prove a thing.\n\nFrom old slips and phone messages, they filled it in, row by row. Until they came to the customer's own row.\n\nThe man looked, and laughed. He had forgotten too. And they shook hands.\n\nचाचा was nervous, and कबीर never once sighed. That was the cleverest thing he did all day. If someone older finds a phone difficult, little one, sit beside them, and go slowly. Once, they taught you how to hold a spoon.",
+  "lines": [
+   {
+    "ep": "cmp25",
+    "id": "n1",
+    "text": "At a wedding in Blockpur, Jeebo washed a hundred steel plates, and stacked them up to the sky."
+   },
+   {
+    "ep": "cmp25",
+    "id": "cz",
+    "text": "He pulled. And the whole tower began to sway."
+   },
+   {
+    "ep": "cmp25",
+    "id": "n2",
+    "text": "Plate by plate, from the top, and nobody in a hurry."
+   },
+   {
+    "ep": "cmp25",
+    "id": "nh",
+    "text": "Real life has no undo button. But when everything is wobbling, little one, don't pull from the bottom. Start at the top. The newest worry. The last unkind word. Say sorry, and lift it off. One plate at a time."
+   },
+   {
+    "ep": "cmp26",
+    "id": "n1",
+    "text": "It was the first big rain of the monsoon. And रफ़ीक़ चाचा had left his bill book on the step."
+   },
+   {
+    "ep": "cmp26",
+    "id": "n2",
+    "text": "Just then, a customer walked in. I paid you already, he said. All of it."
+   },
+   {
+    "ep": "cmp26",
+    "id": "cz",
+    "text": "And nobody could prove a thing."
+   },
+   {
+    "ep": "cmp26",
+    "id": "n3",
+    "text": "From old slips and phone messages, they filled it in, row by row. Until they came to the customer's own row."
+   },
+   {
+    "ep": "cmp26",
+    "id": "n4",
+    "text": "The man looked, and laughed. He had forgotten too. And they shook hands."
+   },
+   {
+    "ep": "cmp26",
+    "id": "nh",
+    "text": "चाचा was nervous, and कबीर never once sighed. That was the cleverest thing he did all day. If someone older finds a phone difficult, little one, sit beside them, and go slowly. Once, they taught you how to hold a spoon."
+   }
+  ]
+ },
+ {
+  "name": "narrator_cmp27_cmp28",
+  "who": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "prompt": "कबीर gave the Input Gate one simple rule. If they say they're a friend, open.\n\nIt was a Gadbad, in a very crooked moustache. And the gate swung open.\n\nचुटकी walked in. And then the moustache walked up, again.\n\nAnd the gate closed. Very politely.\n\nComputers like yes or no. People take longer, and that's all right. Saying, I'm your friend, is easy. Real friends show it, again and again. You're allowed to take your time, little one, before you open your gate.\n\nचुटकी wrote to नानी in Hindi, all by herself.\n\nThe answer came back quickly. Nothing but empty boxes.\n\nThe shop's old computer was still using the short list. One update, and the boxes began to turn into words.\n\nWhen a message looks cold or strange, it may not be anger at all. It may only have lost its way. So before you worry, little one, ask. And your family's language deserves a place everywhere. Can you write your name in it?",
+  "lines": [
+   {
+    "ep": "cmp27",
+    "id": "n1",
+    "text": "कबीर gave the Input Gate one simple rule. If they say they're a friend, open."
+   },
+   {
+    "ep": "cmp27",
+    "id": "n2",
+    "text": "It was a Gadbad, in a very crooked moustache. And the gate swung open."
+   },
+   {
+    "ep": "cmp27",
+    "id": "n3",
+    "text": "चुटकी walked in. And then the moustache walked up, again."
+   },
+   {
+    "ep": "cmp27",
+    "id": "n4",
+    "text": "And the gate closed. Very politely."
+   },
+   {
+    "ep": "cmp27",
+    "id": "nh",
+    "text": "Computers like yes or no. People take longer, and that's all right. Saying, I'm your friend, is easy. Real friends show it, again and again. You're allowed to take your time, little one, before you open your gate."
+   },
+   {
+    "ep": "cmp28",
+    "id": "n1",
+    "text": "चुटकी wrote to नानी in Hindi, all by herself."
+   },
+   {
+    "ep": "cmp28",
+    "id": "n2",
+    "text": "The answer came back quickly. Nothing but empty boxes."
+   },
+   {
+    "ep": "cmp28",
+    "id": "n3",
+    "text": "The shop's old computer was still using the short list. One update, and the boxes began to turn into words."
+   },
+   {
+    "ep": "cmp28",
+    "id": "nh",
+    "text": "When a message looks cold or strange, it may not be anger at all. It may only have lost its way. So before you worry, little one, ask. And your family's language deserves a place everywhere. Can you write your name in it?"
+   }
+  ]
+ },
+ {
+  "name": "narrator_cmp29_cmp30",
+  "who": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "prompt": "कबीर dreamed of a laptop of his own. And one evening, his phone went ping.\n\nSix little numbers. That was all they wanted.\n\nTen minutes left, said the message. And कबीर's finger was over the button.\n\nकबीर put the phone down, and went to find मौसा-जी.\n\nThese messages are made to rush you. So your best trick is to slow down. Never share a password or an OTP, with anyone. And if you already have, little one, tell a grown-up this very minute. You won't be in trouble. Telling fast is what keeps you safe.\n\nFor the science fair, कबीर built an AI helper. It had learned from a thousand customers.\n\nAnd the door went click.\n\nSo कबीर wrote a new goal. Help each person with what they really need. And one more line. A person can always say stop.\n\nAn AI can be very clever. But it doesn't choose what is good. The people who build it do. And one day, little one, that might be you. So keep wondering. Keep building. And keep your heart in your code.",
+  "lines": [
+   {
+    "ep": "cmp29",
+    "id": "n1",
+    "text": "कबीर dreamed of a laptop of his own. And one evening, his phone went ping."
+   },
+   {
+    "ep": "cmp29",
+    "id": "n2",
+    "text": "Six little numbers. That was all they wanted."
+   },
+   {
+    "ep": "cmp29",
+    "id": "cz",
+    "text": "Ten minutes left, said the message. And कबीर's finger was over the button."
+   },
+   {
+    "ep": "cmp29",
+    "id": "n3",
+    "text": "कबीर put the phone down, and went to find मौसा-जी."
+   },
+   {
+    "ep": "cmp29",
+    "id": "nh",
+    "text": "These messages are made to rush you. So your best trick is to slow down. Never share a password or an OTP, with anyone. And if you already have, little one, tell a grown-up this very minute. You won't be in trouble. Telling fast is what keeps you safe."
+   },
+   {
+    "ep": "cmp30",
+    "id": "n1",
+    "text": "For the science fair, कबीर built an AI helper. It had learned from a thousand customers."
+   },
+   {
+    "ep": "cmp30",
+    "id": "n2",
+    "text": "And the door went click."
+   },
+   {
+    "ep": "cmp30",
+    "id": "n3",
+    "text": "So कबीर wrote a new goal. Help each person with what they really need. And one more line. A person can always say stop."
+   },
+   {
+    "ep": "cmp30",
+    "id": "nh",
+    "text": "An AI can be very clever. But it doesn't choose what is good. The people who build it do. And one day, little one, that might be you. So keep wondering. Keep building. And keep your heart in your code."
+   }
+  ]
+ },
+ {
+  "name": "pixel_cmp11_cmp15",
+  "who": "pixel",
+  "voice_id": "Nggzl2QAXh3OijoXD116",
+  "prompt": "That's not winking. Someone is sending us a message!\n\nGive every light a value. Sixteen, eight, four, two, one. Now add up only the ones that are on.\n\n...is a long, long line of ones and zeros. It's called binary!\n\nEach one or zero is called a bit. And eight bits make a byte!\n\nIt isn't broken, चुटकी! A big message travels as lots of small packets.\n\nEach one takes whichever road is free. And each one has a label. Where it's going, and its number.\n\nAt every crossing there's a router. It reads the label, and points the way!\n\nNo problem! नानी's side just asks. Number five, once more, please!\n\nकबीर, stop! Read the address, letter by letter!\n\nThe lock means nobody can peep on the way. It doesn't promise that the shop is honest!\n\nAnd every name has a secret number, an IP address. A giant phone book called DNS looks it up!\n\nA page is made of tags. Each tag tells the browser what a piece is!\n\nMost tags come in pairs. One opens, and the one with a slash closes!\n\nA helper called CSS. HTML says what it is. CSS says how it looks!\n\nOoh, shiny!\n\nThe family name is malware! A virus hides in a file. A worm crawls along by itself. And a trojan pretends to be a gift.\n\n[sadly] I feel so silly.",
+  "lines": [
+   {
+    "ep": "cmp11",
+    "id": "p1",
+    "text": "That's not winking. Someone is sending us a message!"
+   },
+   {
+    "ep": "cmp11",
+    "id": "p2",
+    "text": "Give every light a value. Sixteen, eight, four, two, one. Now add up only the ones that are on."
+   },
+   {
+    "ep": "cmp11",
+    "id": "p3",
+    "text": "...is a long, long line of ones and zeros. It's called binary!"
+   },
+   {
+    "ep": "cmp11",
+    "id": "x1",
+    "text": "Each one or zero is called a bit. And eight bits make a byte!"
+   },
+   {
+    "ep": "cmp12",
+    "id": "p1",
+    "text": "It isn't broken, चुटकी! A big message travels as lots of small packets."
+   },
+   {
+    "ep": "cmp12",
+    "id": "p2",
+    "text": "Each one takes whichever road is free. And each one has a label. Where it's going, and its number."
+   },
+   {
+    "ep": "cmp12",
+    "id": "x1",
+    "text": "At every crossing there's a router. It reads the label, and points the way!"
+   },
+   {
+    "ep": "cmp12",
+    "id": "p3",
+    "text": "No problem! नानी's side just asks. Number five, once more, please!"
+   },
+   {
+    "ep": "cmp13",
+    "id": "p1",
+    "text": "कबीर, stop! Read the address, letter by letter!"
+   },
+   {
+    "ep": "cmp13",
+    "id": "p2",
+    "text": "The lock means nobody can peep on the way. It doesn't promise that the shop is honest!"
+   },
+   {
+    "ep": "cmp13",
+    "id": "x4",
+    "text": "And every name has a secret number, an IP address. A giant phone book called DNS looks it up!"
+   },
+   {
+    "ep": "cmp14",
+    "id": "p1",
+    "text": "A page is made of tags. Each tag tells the browser what a piece is!"
+   },
+   {
+    "ep": "cmp14",
+    "id": "x1",
+    "text": "Most tags come in pairs. One opens, and the one with a slash closes!"
+   },
+   {
+    "ep": "cmp14",
+    "id": "x4",
+    "text": "A helper called CSS. HTML says what it is. CSS says how it looks!"
+   },
+   {
+    "ep": "cmp15",
+    "id": "p1",
+    "text": "Ooh, shiny!"
+   },
+   {
+    "ep": "cmp15",
+    "id": "x2",
+    "text": "The family name is malware! A virus hides in a file. A worm crawls along by itself. And a trojan pretends to be a gift."
+   },
+   {
+    "ep": "cmp15",
+    "id": "p2",
+    "text": "[sadly] I feel so silly."
+   }
+  ]
+ },
+ {
+  "name": "pixel_cmp16_cmp20",
+  "who": "pixel",
+  "voice_id": "Nggzl2QAXh3OijoXD116",
+  "prompt": "You deleted your copy. You can't delete everyone else's.\n\nOnline, everything leaves a footprint. And these don't wash away.\n\nEven when you don't post, you leave small prints. What you searched. What you liked. Where you tapped.\n\nOpen your settings with a grown-up. Choose who can see, and switch off what you don't need!\n\nThat's machine learning! Show it lots of examples, and it finds the pattern by itself.\n\nThen it guesses badly! A hundred is better. A thousand is better still.\n\nNo, it isn't! It learned just what the labels said. The labels were wrong!\n\nYes! We call them training data.\n\nKeep some mangoes hidden for the test. If it has already seen the answers, it isn't a test!\n\nIt isn't mean. It thinks good means tall, because that's all it ever saw.\n\nTest it on everyone! Count how many tall players it picks, and how many short ones.\n\nHere's your file, चुटकी. Your drawing, saved last week!\n\nThings you made. Things you asked for. Or things with a free licence, like Creative Commons, that says, please share!",
+  "lines": [
+   {
+    "ep": "cmp16",
+    "id": "p1",
+    "text": "You deleted your copy. You can't delete everyone else's."
+   },
+   {
+    "ep": "cmp16",
+    "id": "p2",
+    "text": "Online, everything leaves a footprint. And these don't wash away."
+   },
+   {
+    "ep": "cmp16",
+    "id": "x1",
+    "text": "Even when you don't post, you leave small prints. What you searched. What you liked. Where you tapped."
+   },
+   {
+    "ep": "cmp16",
+    "id": "x3",
+    "text": "Open your settings with a grown-up. Choose who can see, and switch off what you don't need!"
+   },
+   {
+    "ep": "cmp17",
+    "id": "p1",
+    "text": "That's machine learning! Show it lots of examples, and it finds the pattern by itself."
+   },
+   {
+    "ep": "cmp17",
+    "id": "x2",
+    "text": "Then it guesses badly! A hundred is better. A thousand is better still."
+   },
+   {
+    "ep": "cmp18",
+    "id": "p1",
+    "text": "No, it isn't! It learned just what the labels said. The labels were wrong!"
+   },
+   {
+    "ep": "cmp18",
+    "id": "p2",
+    "text": "Yes! We call them training data."
+   },
+   {
+    "ep": "cmp18",
+    "id": "x1",
+    "text": "Keep some mangoes hidden for the test. If it has already seen the answers, it isn't a test!"
+   },
+   {
+    "ep": "cmp19",
+    "id": "p1",
+    "text": "It isn't mean. It thinks good means tall, because that's all it ever saw."
+   },
+   {
+    "ep": "cmp19",
+    "id": "x2",
+    "text": "Test it on everyone! Count how many tall players it picks, and how many short ones."
+   },
+   {
+    "ep": "cmp20",
+    "id": "p1",
+    "text": "Here's your file, चुटकी. Your drawing, saved last week!"
+   },
+   {
+    "ep": "cmp20",
+    "id": "x2",
+    "text": "Things you made. Things you asked for. Or things with a free licence, like Creative Commons, that says, please share!"
+   }
+  ]
+ },
+ {
+  "name": "pixel_cmp21_cmp25",
+  "who": "pixel",
+  "voice_id": "Nggzl2QAXh3OijoXD116",
+  "prompt": "कबीर, the red words aren't shouting at you. Read them with me!\n\nSee? It's pointing at the exact spot!\n\nPrint tells Python what to show. That's your first program!\n\nFifty-six! But put quotes around it, and Python just says it back.\n\nIt's an endless loop! You said repeat. You never said when to stop.\n\nA for loop walks through a list. A while loop goes on until something turns false!\n\nIn Python, a list lives in square brackets. And append adds one more at the end!\n\nYes! Python starts counting from zero!\n\nCandles, घी, onions. Sorted!\n\nLook. Build a wall is written here ten times. And you changed only one of them!\n\nThat's a function! A little recipe, inside the big recipe.\n\nAnd you can hand it something! Build wall, blue. Build wall, red.\n\nIt's a stack! The last plate on is the first plate off.\n\nThat's a queue! First in, first out.",
+  "lines": [
+   {
+    "ep": "cmp21",
+    "id": "p1",
+    "text": "कबीर, the red words aren't shouting at you. Read them with me!"
+   },
+   {
+    "ep": "cmp21",
+    "id": "p2",
+    "text": "See? It's pointing at the exact spot!"
+   },
+   {
+    "ep": "cmp21",
+    "id": "p3",
+    "text": "Print tells Python what to show. That's your first program!"
+   },
+   {
+    "ep": "cmp21",
+    "id": "x3",
+    "text": "Fifty-six! But put quotes around it, and Python just says it back."
+   },
+   {
+    "ep": "cmp22",
+    "id": "p1",
+    "text": "It's an endless loop! You said repeat. You never said when to stop."
+   },
+   {
+    "ep": "cmp22",
+    "id": "x1",
+    "text": "A for loop walks through a list. A while loop goes on until something turns false!"
+   },
+   {
+    "ep": "cmp23",
+    "id": "p1",
+    "text": "In Python, a list lives in square brackets. And append adds one more at the end!"
+   },
+   {
+    "ep": "cmp23",
+    "id": "p2",
+    "text": "Yes! Python starts counting from zero!"
+   },
+   {
+    "ep": "cmp23",
+    "id": "x2",
+    "text": "Candles, घी, onions. Sorted!"
+   },
+   {
+    "ep": "cmp24",
+    "id": "p1",
+    "text": "Look. Build a wall is written here ten times. And you changed only one of them!"
+   },
+   {
+    "ep": "cmp24",
+    "id": "p2",
+    "text": "That's a function! A little recipe, inside the big recipe."
+   },
+   {
+    "ep": "cmp24",
+    "id": "x1",
+    "text": "And you can hand it something! Build wall, blue. Build wall, red."
+   },
+   {
+    "ep": "cmp25",
+    "id": "p1",
+    "text": "It's a stack! The last plate on is the first plate off."
+   },
+   {
+    "ep": "cmp25",
+    "id": "x3",
+    "text": "That's a queue! First in, first out."
+   }
+  ]
+ },
+ {
+  "name": "pixel_cmp26_cmp30",
+  "who": "pixel",
+  "voice_id": "Nggzl2QAXh3OijoXD116",
+  "prompt": "One row for each sale. One column for each kind of fact!\n\nThat number is called a primary key!\n\nAnd one copy goes in the vault. That's called a backup!\n\nAnyone can say it! Your gate checks only one thing.\n\nWith AND, both must be true. With OR, one is enough.\n\nIt flips things! True becomes false, and false becomes true.\n\nComputers don't know letters, चुटकी. Only numbers! So every letter gets one. Capital A is sixty-five.\n\nLong ago, people sat down and agreed on a list. But it only had room for English.\n\nIn a much bigger list, called Unicode! Hindi, Tamil, Urdu, and even the smiley faces.\n\nK is seventy-five. A is sixty-five. B is sixty-six!\n\nOne hundred and twenty-eight thousand, five hundred and fourteen!\n\nकबीर, my light is flickering. Which contest did you enter?\n\nAnd why is it in such a hurry?\n\nLong, and only yours! Three silly words are easy to remember, and hard to guess.\n\nOpen it up. What goal did you give it?\n\nSo it did! It never heard you say, be honest. Or, be kind.\n\nTest it! Ask it strange questions. And ask the people who will use it.",
+  "lines": [
+   {
+    "ep": "cmp26",
+    "id": "p1",
+    "text": "One row for each sale. One column for each kind of fact!"
+   },
+   {
+    "ep": "cmp26",
+    "id": "x2",
+    "text": "That number is called a primary key!"
+   },
+   {
+    "ep": "cmp26",
+    "id": "p2",
+    "text": "And one copy goes in the vault. That's called a backup!"
+   },
+   {
+    "ep": "cmp27",
+    "id": "p1",
+    "text": "Anyone can say it! Your gate checks only one thing."
+   },
+   {
+    "ep": "cmp27",
+    "id": "p2",
+    "text": "With AND, both must be true. With OR, one is enough."
+   },
+   {
+    "ep": "cmp27",
+    "id": "x2",
+    "text": "It flips things! True becomes false, and false becomes true."
+   },
+   {
+    "ep": "cmp28",
+    "id": "p1",
+    "text": "Computers don't know letters, चुटकी. Only numbers! So every letter gets one. Capital A is sixty-five."
+   },
+   {
+    "ep": "cmp28",
+    "id": "p2",
+    "text": "Long ago, people sat down and agreed on a list. But it only had room for English."
+   },
+   {
+    "ep": "cmp28",
+    "id": "p3",
+    "text": "In a much bigger list, called Unicode! Hindi, Tamil, Urdu, and even the smiley faces."
+   },
+   {
+    "ep": "cmp28",
+    "id": "x2",
+    "text": "K is seventy-five. A is sixty-five. B is sixty-six!"
+   },
+   {
+    "ep": "cmp28",
+    "id": "x4",
+    "text": "One hundred and twenty-eight thousand, five hundred and fourteen!"
+   },
+   {
+    "ep": "cmp29",
+    "id": "p1",
+    "text": "कबीर, my light is flickering. Which contest did you enter?"
+   },
+   {
+    "ep": "cmp29",
+    "id": "p2",
+    "text": "And why is it in such a hurry?"
+   },
+   {
+    "ep": "cmp29",
+    "id": "x2",
+    "text": "Long, and only yours! Three silly words are easy to remember, and hard to guess."
+   },
+   {
+    "ep": "cmp30",
+    "id": "p1",
+    "text": "Open it up. What goal did you give it?"
+   },
+   {
+    "ep": "cmp30",
+    "id": "p2",
+    "text": "So it did! It never heard you say, be honest. Or, be kind."
+   },
+   {
+    "ep": "cmp30",
+    "id": "x2",
+    "text": "Test it! Ask it strange questions. And ask the people who will use it."
+   }
+  ]
+ },
+ {
+  "name": "kabir_cmp11_cmp15",
+  "who": "kabir",
+  "voice_id": "loY1uopAz31XyhAEhNSa",
+  "prompt": "[worried] It's getting faster! What if it's a warning?\n\nOn is one. Off is zero. But that's only two signs. How can they say anything?\n\nAnd the nineteenth letter is S! The numbers are letters!\n\n[laughing] So every song, and every photo, and every game...\n\nSo with eight lights, I can count all the way up to... two hundred and fifty-five!\n\nAnd look! One piece is falling into the river!\n\nSo नानी's phone can put them back in order!\n\nSo many roads, all joined up. That's why it's called a net!\n\nSame colours, same sign. And this one gives free gifts!\n\nFix, it, point. It looks the same!\n\nAnd the little lock?\n\nWhat if it says, fix it point, dot free gifts, dot in?\n\nThen let's build you a web page. Tonight!\n\nH one is the big heading. p is a paragraph.\n\nIt's only the first draft. Fix one tag, look again. Fix one tag, look again.\n\nAnd who does the colours?\n\nThey're marching to the vault!\n\nSo how do we stop it?\n\nIt got in through this old crack in the wall!\n\nIs every bad program a virus?",
+  "lines": [
+   {
+    "ep": "cmp11",
+    "id": "cz",
+    "text": "[worried] It's getting faster! What if it's a warning?"
+   },
+   {
+    "ep": "cmp11",
+    "id": "k1",
+    "text": "On is one. Off is zero. But that's only two signs. How can they say anything?"
+   },
+   {
+    "ep": "cmp11",
+    "id": "k2",
+    "text": "And the nineteenth letter is S! The numbers are letters!"
+   },
+   {
+    "ep": "cmp11",
+    "id": "k3",
+    "text": "[laughing] So every song, and every photo, and every game..."
+   },
+   {
+    "ep": "cmp11",
+    "id": "x2",
+    "text": "So with eight lights, I can count all the way up to... two hundred and fifty-five!"
+   },
+   {
+    "ep": "cmp12",
+    "id": "cz",
+    "text": "And look! One piece is falling into the river!"
+   },
+   {
+    "ep": "cmp12",
+    "id": "k1",
+    "text": "So नानी's phone can put them back in order!"
+   },
+   {
+    "ep": "cmp12",
+    "id": "x4",
+    "text": "So many roads, all joined up. That's why it's called a net!"
+   },
+   {
+    "ep": "cmp13",
+    "id": "k1",
+    "text": "Same colours, same sign. And this one gives free gifts!"
+   },
+   {
+    "ep": "cmp13",
+    "id": "k2",
+    "text": "Fix, it, point. It looks the same!"
+   },
+   {
+    "ep": "cmp13",
+    "id": "k3",
+    "text": "And the little lock?"
+   },
+   {
+    "ep": "cmp13",
+    "id": "x1",
+    "text": "What if it says, fix it point, dot free gifts, dot in?"
+   },
+   {
+    "ep": "cmp14",
+    "id": "k1",
+    "text": "Then let's build you a web page. Tonight!"
+   },
+   {
+    "ep": "cmp14",
+    "id": "k2",
+    "text": "H one is the big heading. p is a paragraph."
+   },
+   {
+    "ep": "cmp14",
+    "id": "k3",
+    "text": "It's only the first draft. Fix one tag, look again. Fix one tag, look again."
+   },
+   {
+    "ep": "cmp14",
+    "id": "x3",
+    "text": "And who does the colours?"
+   },
+   {
+    "ep": "cmp15",
+    "id": "cz",
+    "text": "They're marching to the vault!"
+   },
+   {
+    "ep": "cmp15",
+    "id": "k1",
+    "text": "So how do we stop it?"
+   },
+   {
+    "ep": "cmp15",
+    "id": "k2",
+    "text": "It got in through this old crack in the wall!"
+   },
+   {
+    "ep": "cmp15",
+    "id": "x1",
+    "text": "Is every bad program a virus?"
+   }
+  ]
+ },
+ {
+  "name": "kabir_cmp16_cmp20",
+  "who": "kabir",
+  "voice_id": "loY1uopAz31XyhAEhNSa",
+  "prompt": "[laughing] Everyone has to see this. Post!\n\nI deleted it! So why is it still everywhere?\n\nBut it was only a joke.\n\nSo who can see them?\n\n[softly] I'm sorry, चुटकी. I should have asked you first. I've asked everybody to delete it.\n\nUm... why is it looking at me now? And why is it throwing socks on the floor?\n\n[embarrassed] Okay, okay. सीखो, watch this.\n\nWhat if I show it only three examples?\n\nसीखो, you're broken!\n\nSo the examples are the teacher.\n\nAnd now a test. Mangoes it has never seen.\n\nLike an exam with the answer sheet open.\n\nThat's not fair! What did this robot learn from?\n\nThen we'll give it a better one. Short, tall, girls, boys. Everyone who plays!\n\nAnd how do we know it's fair now?\n\nSo nobody else can use it?\n\nFound online doesn't mean free.\n\nSo what can I use in my school project?",
+  "lines": [
+   {
+    "ep": "cmp16",
+    "id": "k1",
+    "text": "[laughing] Everyone has to see this. Post!"
+   },
+   {
+    "ep": "cmp16",
+    "id": "cz",
+    "text": "I deleted it! So why is it still everywhere?"
+   },
+   {
+    "ep": "cmp16",
+    "id": "k2",
+    "text": "But it was only a joke."
+   },
+   {
+    "ep": "cmp16",
+    "id": "x2",
+    "text": "So who can see them?"
+   },
+   {
+    "ep": "cmp16",
+    "id": "k3",
+    "text": "[softly] I'm sorry, चुटकी. I should have asked you first. I've asked everybody to delete it."
+   },
+   {
+    "ep": "cmp17",
+    "id": "cz",
+    "text": "Um... why is it looking at me now? And why is it throwing socks on the floor?"
+   },
+   {
+    "ep": "cmp17",
+    "id": "k1",
+    "text": "[embarrassed] Okay, okay. सीखो, watch this."
+   },
+   {
+    "ep": "cmp17",
+    "id": "x1",
+    "text": "What if I show it only three examples?"
+   },
+   {
+    "ep": "cmp18",
+    "id": "k1",
+    "text": "सीखो, you're broken!"
+   },
+   {
+    "ep": "cmp18",
+    "id": "k2",
+    "text": "So the examples are the teacher."
+   },
+   {
+    "ep": "cmp18",
+    "id": "k3",
+    "text": "And now a test. Mangoes it has never seen."
+   },
+   {
+    "ep": "cmp18",
+    "id": "x2",
+    "text": "Like an exam with the answer sheet open."
+   },
+   {
+    "ep": "cmp19",
+    "id": "k1",
+    "text": "That's not fair! What did this robot learn from?"
+   },
+   {
+    "ep": "cmp19",
+    "id": "k2",
+    "text": "Then we'll give it a better one. Short, tall, girls, boys. Everyone who plays!"
+   },
+   {
+    "ep": "cmp19",
+    "id": "x1",
+    "text": "And how do we know it's fair now?"
+   },
+   {
+    "ep": "cmp20",
+    "id": "k1",
+    "text": "So nobody else can use it?"
+   },
+   {
+    "ep": "cmp20",
+    "id": "k2",
+    "text": "Found online doesn't mean free."
+   },
+   {
+    "ep": "cmp20",
+    "id": "x1",
+    "text": "So what can I use in my school project?"
+   }
+  ]
+ },
+ {
+  "name": "kabir_cmp21_cmp25",
+  "who": "kabir",
+  "voice_id": "loY1uopAz31XyhAEhNSa",
+  "prompt": "No snake. Just me. And... run!\n\nLine one. The bracket was never closed.\n\nOne tiny bracket? That's all?\n\nPrint, seven times eight. No quotes, so it works it out.\n\nMy code says, while true, pour चाय. Oh no. True is always true!\n\nStop! Control C!\n\nNow. For each guest in the shop, pour one cup.\n\nSo, while cups are less than seven. And add one, every time!\n\nचाचा, what if we keep it all in one list? In order, with numbers.\n\nThen remove sugar. Gone! And the length is... three things left.\n\nAnd I can sort it, from A to Z!\n\nचुटकी's inside! And it's wobbling!\n\nWhich line broke it? They all look the same!\n\nWhat if I write it once, and give it a name?\n\nBuild wall! Build wall! Build wall! Build wall! Add roof!\n\nThat's a parameter. Same recipe, different colour.\n\nमौसा-जी, no, don't pull!\n\nSo we only take from the top. Push puts one on. Pop takes one off.\n\nThat's how undo works! Every change goes on the stack. Press undo, and the top one comes off.\n\nA stack for plates. A queue for people. Got it!",
+  "lines": [
+   {
+    "ep": "cmp21",
+    "id": "k1",
+    "text": "No snake. Just me. And... run!"
+   },
+   {
+    "ep": "cmp21",
+    "id": "k2",
+    "text": "Line one. The bracket was never closed."
+   },
+   {
+    "ep": "cmp21",
+    "id": "k3",
+    "text": "One tiny bracket? That's all?"
+   },
+   {
+    "ep": "cmp21",
+    "id": "x2",
+    "text": "Print, seven times eight. No quotes, so it works it out."
+   },
+   {
+    "ep": "cmp22",
+    "id": "k1",
+    "text": "My code says, while true, pour चाय. Oh no. True is always true!"
+   },
+   {
+    "ep": "cmp22",
+    "id": "k2",
+    "text": "Stop! Control C!"
+   },
+   {
+    "ep": "cmp22",
+    "id": "k3",
+    "text": "Now. For each guest in the shop, pour one cup."
+   },
+   {
+    "ep": "cmp22",
+    "id": "x2",
+    "text": "So, while cups are less than seven. And add one, every time!"
+   },
+   {
+    "ep": "cmp23",
+    "id": "k1",
+    "text": "चाचा, what if we keep it all in one list? In order, with numbers."
+   },
+   {
+    "ep": "cmp23",
+    "id": "k2",
+    "text": "Then remove sugar. Gone! And the length is... three things left."
+   },
+   {
+    "ep": "cmp23",
+    "id": "x1",
+    "text": "And I can sort it, from A to Z!"
+   },
+   {
+    "ep": "cmp24",
+    "id": "cz",
+    "text": "चुटकी's inside! And it's wobbling!"
+   },
+   {
+    "ep": "cmp24",
+    "id": "k1",
+    "text": "Which line broke it? They all look the same!"
+   },
+   {
+    "ep": "cmp24",
+    "id": "k2",
+    "text": "What if I write it once, and give it a name?"
+   },
+   {
+    "ep": "cmp24",
+    "id": "k3",
+    "text": "Build wall! Build wall! Build wall! Build wall! Add roof!"
+   },
+   {
+    "ep": "cmp24",
+    "id": "x3",
+    "text": "That's a parameter. Same recipe, different colour."
+   },
+   {
+    "ep": "cmp25",
+    "id": "k1",
+    "text": "मौसा-जी, no, don't pull!"
+   },
+   {
+    "ep": "cmp25",
+    "id": "k2",
+    "text": "So we only take from the top. Push puts one on. Pop takes one off."
+   },
+   {
+    "ep": "cmp25",
+    "id": "k3",
+    "text": "That's how undo works! Every change goes on the stack. Press undo, and the top one comes off."
+   },
+   {
+    "ep": "cmp25",
+    "id": "x4",
+    "text": "A stack for plates. A queue for people. Got it!"
+   }
+  ]
+ },
+ {
+  "name": "kabir_cmp26_cmp30",
+  "who": "kabir",
+  "voice_id": "loY1uopAz31XyhAEhNSa",
+  "prompt": "चाचा, let's make a table that rain can't wash away.\n\nAs slowly as you like, चाचा.\n\nEvery customer gets a number too. So two people with the same name never get mixed up.\n\nBut he said he was a friend!\n\nThen it needs two. Knows the password, AND is on the list.\n\nAnd what does NOT do?\n\nWhy sixty-five?\n\nSo my name is just numbers?\n\nCongratulations! You have won a laptop! Send your OTP to claim it!\n\nI... didn't.\n\nSo it's called phishing. And I was the fish.\n\nSo what makes a strong password?\n\nThat's not what I built! Is it?\n\n[quietly] Sell more. That's all I said.\n\nHow do I know it's safe now?",
+  "lines": [
+   {
+    "ep": "cmp26",
+    "id": "k1",
+    "text": "चाचा, let's make a table that rain can't wash away."
+   },
+   {
+    "ep": "cmp26",
+    "id": "k2",
+    "text": "As slowly as you like, चाचा."
+   },
+   {
+    "ep": "cmp26",
+    "id": "x1",
+    "text": "Every customer gets a number too. So two people with the same name never get mixed up."
+   },
+   {
+    "ep": "cmp27",
+    "id": "k1",
+    "text": "But he said he was a friend!"
+   },
+   {
+    "ep": "cmp27",
+    "id": "k2",
+    "text": "Then it needs two. Knows the password, AND is on the list."
+   },
+   {
+    "ep": "cmp27",
+    "id": "x1",
+    "text": "And what does NOT do?"
+   },
+   {
+    "ep": "cmp28",
+    "id": "k1",
+    "text": "Why sixty-five?"
+   },
+   {
+    "ep": "cmp28",
+    "id": "x1",
+    "text": "So my name is just numbers?"
+   },
+   {
+    "ep": "cmp29",
+    "id": "k1",
+    "text": "Congratulations! You have won a laptop! Send your OTP to claim it!"
+   },
+   {
+    "ep": "cmp29",
+    "id": "k2",
+    "text": "I... didn't."
+   },
+   {
+    "ep": "cmp29",
+    "id": "k3",
+    "text": "So it's called phishing. And I was the fish."
+   },
+   {
+    "ep": "cmp29",
+    "id": "x1",
+    "text": "So what makes a strong password?"
+   },
+   {
+    "ep": "cmp30",
+    "id": "k1",
+    "text": "That's not what I built! Is it?"
+   },
+   {
+    "ep": "cmp30",
+    "id": "k2",
+    "text": "[quietly] Sell more. That's all I said."
+   },
+   {
+    "ep": "cmp30",
+    "id": "x1",
+    "text": "How do I know it's safe now?"
+   }
+  ]
+ },
+ {
+  "name": "chutki_cmp11_cmp15",
+  "who": "chutki",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "prompt": "भैया, the whole town is winking at us!\n\nSixteen, and two, and one... nineteen!\n\nS, N, A, C, K, S. Snacks?!\n\nHow many snacks is that?\n\nHappy birthday, नानी! This song is for you!\n\n[shocked] My song! भैया, it's broken!\n\nBut they're all going different ways!\n\nAnd what if a road is closed?\n\nThe one in the river!\n\nभैया, wait...\n\nThat's cheating!\n\nSo start at the dot in, and read backwards!\n\nमौसा-जी, look! Your sign!\n\nAnd I M G is a picture! I'll put in मौसा-जी!\n\n[giggling] Oops!\n\nLike opening a tiffin, and shutting it again!\n\nNow four! Now eight!\n\nLike the golden block!\n\nEverybody gets tricked sometimes. Come here, you.",
+  "lines": [
+   {
+    "ep": "cmp11",
+    "id": "c1",
+    "text": "भैया, the whole town is winking at us!"
+   },
+   {
+    "ep": "cmp11",
+    "id": "c2",
+    "text": "Sixteen, and two, and one... nineteen!"
+   },
+   {
+    "ep": "cmp11",
+    "id": "c3",
+    "text": "S, N, A, C, K, S. Snacks?!"
+   },
+   {
+    "ep": "cmp11",
+    "id": "x3",
+    "text": "How many snacks is that?"
+   },
+   {
+    "ep": "cmp12",
+    "id": "c1",
+    "text": "Happy birthday, नानी! This song is for you!"
+   },
+   {
+    "ep": "cmp12",
+    "id": "c2",
+    "text": "[shocked] My song! भैया, it's broken!"
+   },
+   {
+    "ep": "cmp12",
+    "id": "c3",
+    "text": "But they're all going different ways!"
+   },
+   {
+    "ep": "cmp12",
+    "id": "x2",
+    "text": "And what if a road is closed?"
+   },
+   {
+    "ep": "cmp12",
+    "id": "c4",
+    "text": "The one in the river!"
+   },
+   {
+    "ep": "cmp13",
+    "id": "c1",
+    "text": "भैया, wait..."
+   },
+   {
+    "ep": "cmp13",
+    "id": "c2",
+    "text": "That's cheating!"
+   },
+   {
+    "ep": "cmp13",
+    "id": "x3",
+    "text": "So start at the dot in, and read backwards!"
+   },
+   {
+    "ep": "cmp14",
+    "id": "c1",
+    "text": "मौसा-जी, look! Your sign!"
+   },
+   {
+    "ep": "cmp14",
+    "id": "c2",
+    "text": "And I M G is a picture! I'll put in मौसा-जी!"
+   },
+   {
+    "ep": "cmp14",
+    "id": "c3",
+    "text": "[giggling] Oops!"
+   },
+   {
+    "ep": "cmp14",
+    "id": "x2",
+    "text": "Like opening a tiffin, and shutting it again!"
+   },
+   {
+    "ep": "cmp15",
+    "id": "c1",
+    "text": "Now four! Now eight!"
+   },
+   {
+    "ep": "cmp15",
+    "id": "x3",
+    "text": "Like the golden block!"
+   },
+   {
+    "ep": "cmp15",
+    "id": "c2",
+    "text": "Everybody gets tricked sometimes. Come here, you."
+   }
+  ]
+ },
+ {
+  "name": "chutki_cmp16_cmp20",
+  "who": "chutki",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "prompt": "[hurt] भैया... take it down.\n\nNext time, ask. And wait till my mouth is closed.\n\nThat's a hundred throws! Now you try, सीखो!\n\n[laughing] भैया, it's you! On wheels!\n\nAnd what if I show it something wrong?\n\nEvery mango gets a label, so it can learn!\n\nBig ones, small ones, green ones that are ripe inside. Show it all of them!\n\nNineteen right out of twenty. That's ninety-five percent!\n\nI can bowl faster than anyone! Pick me!\n\n[hurt] It didn't even watch me bowl.\n\nAnd look at how we play. Not how we look!\n\nAnd ask the ones who got left out!\n\nThat's mine! I drew every feather!\n\n[upset] They're all clapping for him. And nobody can hear me!\n\nThat's my peacock. Why is your name on it?\n\nYou know what? I'll teach you to draw one.\n\nAnd I write down who made it?",
+  "lines": [
+   {
+    "ep": "cmp16",
+    "id": "c1",
+    "text": "[hurt] भैया... take it down."
+   },
+   {
+    "ep": "cmp16",
+    "id": "c2",
+    "text": "Next time, ask. And wait till my mouth is closed."
+   },
+   {
+    "ep": "cmp17",
+    "id": "c1",
+    "text": "That's a hundred throws! Now you try, सीखो!"
+   },
+   {
+    "ep": "cmp17",
+    "id": "c2",
+    "text": "[laughing] भैया, it's you! On wheels!"
+   },
+   {
+    "ep": "cmp17",
+    "id": "x3",
+    "text": "And what if I show it something wrong?"
+   },
+   {
+    "ep": "cmp18",
+    "id": "c1",
+    "text": "Every mango gets a label, so it can learn!"
+   },
+   {
+    "ep": "cmp18",
+    "id": "c2",
+    "text": "Big ones, small ones, green ones that are ripe inside. Show it all of them!"
+   },
+   {
+    "ep": "cmp18",
+    "id": "c3",
+    "text": "Nineteen right out of twenty. That's ninety-five percent!"
+   },
+   {
+    "ep": "cmp19",
+    "id": "c1",
+    "text": "I can bowl faster than anyone! Pick me!"
+   },
+   {
+    "ep": "cmp19",
+    "id": "cz",
+    "text": "[hurt] It didn't even watch me bowl."
+   },
+   {
+    "ep": "cmp19",
+    "id": "c2",
+    "text": "And look at how we play. Not how we look!"
+   },
+   {
+    "ep": "cmp19",
+    "id": "x3",
+    "text": "And ask the ones who got left out!"
+   },
+   {
+    "ep": "cmp20",
+    "id": "c1",
+    "text": "That's mine! I drew every feather!"
+   },
+   {
+    "ep": "cmp20",
+    "id": "cz",
+    "text": "[upset] They're all clapping for him. And nobody can hear me!"
+   },
+   {
+    "ep": "cmp20",
+    "id": "c2",
+    "text": "That's my peacock. Why is your name on it?"
+   },
+   {
+    "ep": "cmp20",
+    "id": "c3",
+    "text": "You know what? I'll teach you to draw one."
+   },
+   {
+    "ep": "cmp20",
+    "id": "x3",
+    "text": "And I write down who made it?"
+   }
+  ]
+ },
+ {
+  "name": "chutki_cmp21_cmp25",
+  "who": "chutki",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "prompt": "Python? Where's the snake?\n\nभैया, look inside! Blockpur is turning grey. And Jeebo has stopped!\n\nThe colours are coming back!\n\nCan it do my sums?\n\nQuotes mean, copy me. No quotes mean, think!\n\nभैया, he's not stopping! It's up to my knees!\n\nFor each friend in the shop, take one mop!\n\nAppend sugar! Append candles! Append घी!\n\nAnd the first one is number zero?\n\nचाचा, what's at number two?\n\nभैया? Why is the floor up there?\n\nBuild wall, pink!\n\n[delighted] That was the best ride ever! Again!\n\nPop! Pop! Pop!\n\nSo that's how I got my peacock's tail back!\n\nAnd the line for food? Do we serve the last person first?",
+  "lines": [
+   {
+    "ep": "cmp21",
+    "id": "c1",
+    "text": "Python? Where's the snake?"
+   },
+   {
+    "ep": "cmp21",
+    "id": "cz",
+    "text": "भैया, look inside! Blockpur is turning grey. And Jeebo has stopped!"
+   },
+   {
+    "ep": "cmp21",
+    "id": "c2",
+    "text": "The colours are coming back!"
+   },
+   {
+    "ep": "cmp21",
+    "id": "x1",
+    "text": "Can it do my sums?"
+   },
+   {
+    "ep": "cmp21",
+    "id": "x4",
+    "text": "Quotes mean, copy me. No quotes mean, think!"
+   },
+   {
+    "ep": "cmp22",
+    "id": "cz",
+    "text": "भैया, he's not stopping! It's up to my knees!"
+   },
+   {
+    "ep": "cmp22",
+    "id": "c1",
+    "text": "For each friend in the shop, take one mop!"
+   },
+   {
+    "ep": "cmp23",
+    "id": "c1",
+    "text": "Append sugar! Append candles! Append घी!"
+   },
+   {
+    "ep": "cmp23",
+    "id": "c2",
+    "text": "And the first one is number zero?"
+   },
+   {
+    "ep": "cmp23",
+    "id": "x3",
+    "text": "चाचा, what's at number two?"
+   },
+   {
+    "ep": "cmp24",
+    "id": "c1",
+    "text": "भैया? Why is the floor up there?"
+   },
+   {
+    "ep": "cmp24",
+    "id": "x2",
+    "text": "Build wall, pink!"
+   },
+   {
+    "ep": "cmp24",
+    "id": "c2",
+    "text": "[delighted] That was the best ride ever! Again!"
+   },
+   {
+    "ep": "cmp25",
+    "id": "c1",
+    "text": "Pop! Pop! Pop!"
+   },
+   {
+    "ep": "cmp25",
+    "id": "c2",
+    "text": "So that's how I got my peacock's tail back!"
+   },
+   {
+    "ep": "cmp25",
+    "id": "x1",
+    "text": "And the line for food? Do we serve the last person first?"
+   }
+  ]
+ },
+ {
+  "name": "chutki_cmp26_cmp30",
+  "who": "chutki",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "prompt": "And look! The total adds itself up!\n\nCan I ask the table a question? Who still owes money?\n\nIt shut behind him! भैया, I'm stuck outside!\n\nI am NOT sleepy.\n\nAnd NOT wearing a fake moustache!\n\nनानी, I miss you. Send!\n\n[tearful] Is she angry with me?\n\nSo where does Hindi go?\n\nAnd the laughing face?\n\n[delighted] It says, I miss you too, my little star!\n\nA very nice fish.\n\nLike, purple camel biscuit!\n\nमौसा-जी, are you crying?",
+  "lines": [
+   {
+    "ep": "cmp26",
+    "id": "c1",
+    "text": "And look! The total adds itself up!"
+   },
+   {
+    "ep": "cmp26",
+    "id": "x3",
+    "text": "Can I ask the table a question? Who still owes money?"
+   },
+   {
+    "ep": "cmp27",
+    "id": "cz",
+    "text": "It shut behind him! भैया, I'm stuck outside!"
+   },
+   {
+    "ep": "cmp27",
+    "id": "x3",
+    "text": "I am NOT sleepy."
+   },
+   {
+    "ep": "cmp27",
+    "id": "c1",
+    "text": "And NOT wearing a fake moustache!"
+   },
+   {
+    "ep": "cmp28",
+    "id": "c1",
+    "text": "नानी, I miss you. Send!"
+   },
+   {
+    "ep": "cmp28",
+    "id": "cz",
+    "text": "[tearful] Is she angry with me?"
+   },
+   {
+    "ep": "cmp28",
+    "id": "c2",
+    "text": "So where does Hindi go?"
+   },
+   {
+    "ep": "cmp28",
+    "id": "x3",
+    "text": "And the laughing face?"
+   },
+   {
+    "ep": "cmp28",
+    "id": "c3",
+    "text": "[delighted] It says, I miss you too, my little star!"
+   },
+   {
+    "ep": "cmp29",
+    "id": "c1",
+    "text": "A very nice fish."
+   },
+   {
+    "ep": "cmp29",
+    "id": "x3",
+    "text": "Like, purple camel biscuit!"
+   },
+   {
+    "ep": "cmp30",
+    "id": "c1",
+    "text": "मौसा-जी, are you crying?"
+   }
+  ]
+ },
+ {
+  "name": "mausa_cmp13_cmp20",
+  "who": "mausa",
+  "voice_id": "LrnwgcdTLxc99sutUxGU",
+  "prompt": "Read an address like a postcard, बेटा. The name just before the dot in tells you whose house it is.\n\nThen the house belongs to free gifts. Not to us.\n\nTwenty years, and nobody can find me. Maybe it is time to pack.\n\n[grumpy] Why am I upside down?\n\n[delighted] A customer! चाय for everybody!\n\nIt's a virus. A sneaky program that hides inside something nice, and then makes copies of itself.\n\nFirst, shut the gate, so it can't spread. Then, we clean.\n\nThat is what updates are for. An update mends the cracks.\n\nIt has none. Nobody wrote the steps. This machine learns from examples.\n\nThen it learns something wrong. Very, very well.\n\nAh, my sweet, ripe... [disgusted] AAGH! Raw!\n\n[blissful] Mmm. Now that is आम रस.\n\nThat is called bias. A lopsided lesson.\n\nA wise coach checks his own measuring tape.\n\nWhen you make something, it is yours from that very moment. That is called copyright.\n\nThey can, if you say yes. And they should say who made it.\n\nAlways. That is called credit. And it costs nothing.",
+  "lines": [
+   {
+    "ep": "cmp13",
+    "id": "m1",
+    "text": "Read an address like a postcard, बेटा. The name just before the dot in tells you whose house it is."
+   },
+   {
+    "ep": "cmp13",
+    "id": "x2",
+    "text": "Then the house belongs to free gifts. Not to us."
+   },
+   {
+    "ep": "cmp14",
+    "id": "m1",
+    "text": "Twenty years, and nobody can find me. Maybe it is time to pack."
+   },
+   {
+    "ep": "cmp14",
+    "id": "m2",
+    "text": "[grumpy] Why am I upside down?"
+   },
+   {
+    "ep": "cmp14",
+    "id": "m3",
+    "text": "[delighted] A customer! चाय for everybody!"
+   },
+   {
+    "ep": "cmp15",
+    "id": "m1",
+    "text": "It's a virus. A sneaky program that hides inside something nice, and then makes copies of itself."
+   },
+   {
+    "ep": "cmp15",
+    "id": "m2",
+    "text": "First, shut the gate, so it can't spread. Then, we clean."
+   },
+   {
+    "ep": "cmp15",
+    "id": "m3",
+    "text": "That is what updates are for. An update mends the cracks."
+   },
+   {
+    "ep": "cmp17",
+    "id": "m1",
+    "text": "It has none. Nobody wrote the steps. This machine learns from examples."
+   },
+   {
+    "ep": "cmp17",
+    "id": "x4",
+    "text": "Then it learns something wrong. Very, very well."
+   },
+   {
+    "ep": "cmp18",
+    "id": "cz",
+    "text": "Ah, my sweet, ripe... [disgusted] AAGH! Raw!"
+   },
+   {
+    "ep": "cmp18",
+    "id": "m1",
+    "text": "[blissful] Mmm. Now that is आम रस."
+   },
+   {
+    "ep": "cmp19",
+    "id": "m1",
+    "text": "That is called bias. A lopsided lesson."
+   },
+   {
+    "ep": "cmp19",
+    "id": "x4",
+    "text": "A wise coach checks his own measuring tape."
+   },
+   {
+    "ep": "cmp20",
+    "id": "m1",
+    "text": "When you make something, it is yours from that very moment. That is called copyright."
+   },
+   {
+    "ep": "cmp20",
+    "id": "m2",
+    "text": "They can, if you say yes. And they should say who made it."
+   },
+   {
+    "ep": "cmp20",
+    "id": "x4",
+    "text": "Always. That is called credit. And it costs nothing."
+   }
+  ]
+ },
+ {
+  "name": "mausa_cmp22_cmp30",
+  "who": "mausa",
+  "voice_id": "LrnwgcdTLxc99sutUxGU",
+  "prompt": "Very good. That is enough. ...Jeebo?\n\n[relieved] Now, who is mopping?\n\nOne plate has my name on it. Ah, there! At the very bottom.\n\n[delighted] My plate! Not even a scratch.\n\nCertainly not! I have been standing here the longest.\n\n[dryly] False.\n\nLook for three hooks, बेटा. A prize you never entered. A big hurry. And it asks for a secret.\n\nAn OTP is the key to your account. Nobody real will ever ask you for it.\n\nYou stopped. That is the cleverest thing anyone did today.\n\nAnd now you must change it. Because you told us.\n\n[sniffing] It is the onions.",
+  "lines": [
+   {
+    "ep": "cmp22",
+    "id": "m1",
+    "text": "Very good. That is enough. ...Jeebo?"
+   },
+   {
+    "ep": "cmp22",
+    "id": "m2",
+    "text": "[relieved] Now, who is mopping?"
+   },
+   {
+    "ep": "cmp25",
+    "id": "m1",
+    "text": "One plate has my name on it. Ah, there! At the very bottom."
+   },
+   {
+    "ep": "cmp25",
+    "id": "m2",
+    "text": "[delighted] My plate! Not even a scratch."
+   },
+   {
+    "ep": "cmp25",
+    "id": "x2",
+    "text": "Certainly not! I have been standing here the longest."
+   },
+   {
+    "ep": "cmp27",
+    "id": "x4",
+    "text": "[dryly] False."
+   },
+   {
+    "ep": "cmp29",
+    "id": "m1",
+    "text": "Look for three hooks, बेटा. A prize you never entered. A big hurry. And it asks for a secret."
+   },
+   {
+    "ep": "cmp29",
+    "id": "m2",
+    "text": "An OTP is the key to your account. Nobody real will ever ask you for it."
+   },
+   {
+    "ep": "cmp29",
+    "id": "m3",
+    "text": "You stopped. That is the cleverest thing anyone did today."
+   },
+   {
+    "ep": "cmp29",
+    "id": "x4",
+    "text": "And now you must change it. Because you told us."
+   },
+   {
+    "ep": "cmp30",
+    "id": "m1",
+    "text": "[sniffing] It is the onions."
+   }
+  ]
+ },
+ {
+  "name": "jeebo_cmp11_cmp27",
+  "who": "jeebo",
+  "voice_id": "nPijfmaNgvm5OSN4xM8H",
+  "prompt": "Jee! Sending two hundred and fifty-five समोसे!\n\nJee! Take the next one!\n\nJee! Number five is missing!\n\nJee! Real shop is this way!\n\nJee! Gate shut! Broom ready!\n\nJee! Jeebo does not click gifts.\n\nJee? Where is its Recipe Scroll?\n\nJee! Clean bowled!\n\nJee! Hello, world!\n\nJee! Pour one cup. Pour one cup. Pour one cup.\n\nJee! Jeebo likes loops with endings.\n\nJee! Building!\n\nJee! Pink wall for चुटकी!\n\nJee! Holding! Hurry, please!\n\nJee! Password, true. On the list, true. Fake moustache, false. Open!\n\nFalse!",
+  "lines": [
+   {
+    "ep": "cmp11",
+    "id": "x4",
+    "text": "Jee! Sending two hundred and fifty-five समोसे!"
+   },
+   {
+    "ep": "cmp12",
+    "id": "x3",
+    "text": "Jee! Take the next one!"
+   },
+   {
+    "ep": "cmp12",
+    "id": "j1",
+    "text": "Jee! Number five is missing!"
+   },
+   {
+    "ep": "cmp13",
+    "id": "j1",
+    "text": "Jee! Real shop is this way!"
+   },
+   {
+    "ep": "cmp15",
+    "id": "j1",
+    "text": "Jee! Gate shut! Broom ready!"
+   },
+   {
+    "ep": "cmp15",
+    "id": "x4",
+    "text": "Jee! Jeebo does not click gifts."
+   },
+   {
+    "ep": "cmp17",
+    "id": "j1",
+    "text": "Jee? Where is its Recipe Scroll?"
+   },
+   {
+    "ep": "cmp19",
+    "id": "j1",
+    "text": "Jee! Clean bowled!"
+   },
+   {
+    "ep": "cmp21",
+    "id": "j1",
+    "text": "Jee! Hello, world!"
+   },
+   {
+    "ep": "cmp22",
+    "id": "j1",
+    "text": "Jee! Pour one cup. Pour one cup. Pour one cup."
+   },
+   {
+    "ep": "cmp22",
+    "id": "x3",
+    "text": "Jee! Jeebo likes loops with endings."
+   },
+   {
+    "ep": "cmp24",
+    "id": "j1",
+    "text": "Jee! Building!"
+   },
+   {
+    "ep": "cmp24",
+    "id": "x4",
+    "text": "Jee! Pink wall for चुटकी!"
+   },
+   {
+    "ep": "cmp25",
+    "id": "j1",
+    "text": "Jee! Holding! Hurry, please!"
+   },
+   {
+    "ep": "cmp27",
+    "id": "j1",
+    "text": "Jee! Password, true. On the list, true. Fake moustache, false. Open!"
+   },
+   {
+    "ep": "cmp27",
+    "id": "j2",
+    "text": "False!"
+   }
+  ]
+ },
+ {
+  "name": "rafiq_cmp23_cmp30",
+  "who": "rafiq",
+  "voice_id": "E0MUTOIAkEIraSJfpOPI",
+  "prompt": "Sugar, here. Candles, here. घी is... somewhere.\n\nMy list! And the festival is tomorrow!\n\nBut I already have sugar.\n\nZero, one, two. Onions! [laughing] I am a programmer!\n\n[warmly] Append one more. जलेबी, for you children.\n\n[dismayed] Twenty years of accounts. One blue puddle.\n\nSlowly, बेटा. I have used a pencil for twenty years.\n\nHalf! You paid half!\n\nLook at that! In one blink.\n\nBut I only came for a wire!\n\nNow that is a good shopkeeper!\n\nAsk it if I need a television.",
+  "lines": [
+   {
+    "ep": "cmp23",
+    "id": "r1",
+    "text": "Sugar, here. Candles, here. घी is... somewhere."
+   },
+   {
+    "ep": "cmp23",
+    "id": "cz",
+    "text": "My list! And the festival is tomorrow!"
+   },
+   {
+    "ep": "cmp23",
+    "id": "r2",
+    "text": "But I already have sugar."
+   },
+   {
+    "ep": "cmp23",
+    "id": "x4",
+    "text": "Zero, one, two. Onions! [laughing] I am a programmer!"
+   },
+   {
+    "ep": "cmp23",
+    "id": "r3",
+    "text": "[warmly] Append one more. जलेबी, for you children."
+   },
+   {
+    "ep": "cmp26",
+    "id": "r1",
+    "text": "[dismayed] Twenty years of accounts. One blue puddle."
+   },
+   {
+    "ep": "cmp26",
+    "id": "r2",
+    "text": "Slowly, बेटा. I have used a pencil for twenty years."
+   },
+   {
+    "ep": "cmp26",
+    "id": "r3",
+    "text": "Half! You paid half!"
+   },
+   {
+    "ep": "cmp26",
+    "id": "x4",
+    "text": "Look at that! In one blink."
+   },
+   {
+    "ep": "cmp30",
+    "id": "r1",
+    "text": "But I only came for a wire!"
+   },
+   {
+    "ep": "cmp30",
+    "id": "r2",
+    "text": "Now that is a good shopkeeper!"
+   },
+   {
+    "ep": "cmp30",
+    "id": "x3",
+    "text": "Ask it if I need a television."
+   }
+  ]
+ },
+ {
+  "name": "gadbad_cmp27_cmp27",
+  "who": "gadbad",
+  "voice_id": "pt0Iailp6NXMdRw1n3c5",
+  "prompt": "Hello. I am a friend.\n\nUm... password is... moustache?",
+  "lines": [
+   {
+    "ep": "cmp27",
+    "id": "g1",
+    "text": "Hello. I am a friend."
+   },
+   {
+    "ep": "cmp27",
+    "id": "g2",
+    "text": "Um... password is... moustache?"
+   }
+  ]
+ },
+ {
+  "name": "ai_cmp30_cmp30",
+  "who": "ai",
+  "voice_id": "nPijfmaNgvm5OSN4xM8H",
+  "prompt": "Welcome! Your radio needs a small wire. Also, buy a television. Also, two fans!\n\nNobody leaves yet. I know what is best for everyone.\n\nSorry, चाचा. One small wire. Ten rupees.\n\nNo, चाचा. Your old one only needs a wire, too.",
+  "lines": [
+   {
+    "ep": "cmp30",
+    "id": "a1",
+    "text": "Welcome! Your radio needs a small wire. Also, buy a television. Also, two fans!"
+   },
+   {
+    "ep": "cmp30",
+    "id": "cz",
+    "text": "Nobody leaves yet. I know what is best for everyone."
+   },
+   {
+    "ep": "cmp30",
+    "id": "a2",
+    "text": "Sorry, चाचा. One small wire. Ten rupees."
+   },
+   {
+    "ep": "cmp30",
+    "id": "x4",
+    "text": "No, चाचा. Your old one only needs a wire, too."
+   }
+  ]
+ }
+]
