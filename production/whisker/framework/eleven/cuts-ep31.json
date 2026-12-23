@@ -146,5 +146,14 @@
    0,
    6.08
   ]
+ },
+ "_retakes": {
+  "tiger/co3": {
+   "take": "ep31_tiger_retake.mp3",
+   "cut": [
+    0.1,
+    2.95
+   ]
+  }
  }
 }

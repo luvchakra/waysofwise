@@ -88,11 +88,11 @@
   ],
   "b1": [
    4.18,
-   4.92
+   5.72
   ],
   "b2": [
-   5.23,
-   9.69
+   8.36,
+   9.68
   ]
  },
  "tiger": {
@@ -178,5 +178,21 @@
    34.52,
    38.67
   ]
+ },
+ "_retakes": {
+  "narrator/n7c": {
+   "take": "ep39_narrator_retake.mp3",
+   "cut": [
+    4.7,
+    9.0
+   ]
+  },
+  "narrator/n8a": {
+   "take": "ep39_narrator_retake.mp3",
+   "cut": [
+    9.45,
+    15.44
+   ]
+  }
  }
 }
