@@ -84,8 +84,8 @@ const KEY = 'num';
 /* every planned season with its episode titles; seasons with no episode out yet show under On the way */
 const SEASONS = [
  {n: 1, name: "Basic", theme: "Classes 1 to 5", eps: 10, plan: ["Shunya Is Not Nothing", "Uh-Oh! Babloo Runs the Shop", "The Laddoo Order", "Half for You, Half for Me", "The Missing Kilo", "The Samosa Is a Triangle", "How Long Is a Cricket Pitch?", "Babloo Is Late Again", "The Rangoli Code", "Gilli's Peanut Problem"]},
- {n: 2, name: "Intermediate", theme: "Classes 6 to 8", eps: 10, plan: ["Below Zero", "Prime Time", "When Do the Vans Meet?", "Dadi's Chai Formula", "The 50% Sale Trick", "Fencing Gilli's Garden", "The Kite Angle", "The Mystery Box Called x", "Babloo's Batting Average", "Rice on a Chessboard"]},
- {n: 3, name: "Advanced", theme: "Classes 9 to 12", eps: 10, plan: ["The Number That Never Ends", "Baudhayana's Rope", "The Line That Predicts the Bill", "The Curve of a Six", "Who Wins the Toss?", "How Tall Is the Neem Tree?", "Gilli's Savings Plan", "Aryabhata's Wheel", "How Fast Is the Ball Right Now?", "Shunya Meets Ananta"]}];
+ {n: 2, name: "Intermediate", theme: "Classes 6 to 8", eps: 10, plan: ["Can You Have Less Than Zero?", "The Peanuts Nobody Can Share", "When Do the Vans Meet?", "Dadi's Secret Chai Formula", "The Sneaky 50% Sale", "Oops! Gilli's Fence Is Too Short", "Why Won't the Kite Fly Straight?", "The Mystery Box Called x", "Is Babloo Really the Best Batter?", "One Grain, Then Two... Uh-Oh!"]},
+ {n: 3, name: "Advanced", theme: "Classes 9 to 12", eps: 10, plan: ["The Number That Never Ends", "The Rope That Knew a Secret", "Can a Line Tell the Future?", "Why Does a Six Fly in a Curve?", "Who Wins the Toss?", "How Tall Is the Neem Tree?", "Gilli's Growing Peanut Pile", "Round and Round with Aryabhata", "How Fast Is the Ball Right Now?", "Shunya Meets Ananta"]}];
 const B = window.WOTW_BROWSE, P = window.WOTW_PROG, esc = B.esc, $ = id => document.getElementById(id);
 B.load(KEY).then(l => {
  if (!l.length){ $('list').innerHTML = '<p class="empty">Could not load the episodes. Reload the page.</p>'; return; }

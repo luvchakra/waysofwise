@@ -32,3 +32,19 @@ ids `num01`..., R2 `num/<id>.mp4`. School maths at Dadi's Ek Number Kirana Store
   `rerender/reel/num/<id>.mp4`; Numbers publish copies it to `reel/num/<id>.mp4`.
 - **Safe zones**: `num/autoframe.py` (from the Science kit) re-frames shop shots so everyone stays inside
   `production/safe-zones.json` key_content; the sum cards are never re-framed (the website's tap targets sit on them).
+
+## Intermediate and Advanced (num11 to num30, made 2026-12-23)
+- Written with **`num/lesson.py`**, not shot by shot: `episode()`, `lines()` (each line has a mood, and faces, arms and
+  eyes follow it), `scene()` for the story, `cliffhanger()` (adds the series intro), `teach()` for a maths picture with
+  a line of working under it, `sum_()` for a sum, `finish()` for the ending. New maths pictures go in `num/figs.py`.
+- Look before you pay: `python3 preview.py num11` makes one frame per shot, runs the scene check and counts the letters
+  to be voiced, with no voices made.
+- **Save ElevenLabs credits** (Kunal, 2026-12-23: "Try and optimize 11 labs credit consumption"): at most about 1,300
+  letters an episode (about 640 credits), "Is it A, B, or C?" is one recording shared by every sum, the intro, cues and
+  stings are reused, and a mood tag is sent to the voice only where the line needs it. A whole level is recorded in
+  about ten long takes, one voice per take (`eleven_takes.py`), then the "Numbers voices" workflow (push `voices/num-*`)
+  writes down when each word is said, `eleven_cut.py` cuts the lines and `eleven_cut.py --check` compares every cut
+  line with its caption. Never make a take twice.
+- Each episode has three sums and names its school-book chapter on the last card. Advanced goes up to Class 11 ideas
+  (sine, limits, infinity), always told as a story in the lane.
+- Ananta (the infinity sign, Shunya's big sister) appears only in num30, the last episode of the series.
