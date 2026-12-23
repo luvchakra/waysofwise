@@ -5,7 +5,7 @@
 #   - text/<id>.mp4 ("Full text" download) is made again from it
 #   - reel/<id>.mp4 and reel/text/<id>.mp4 get the 2:59 Reel copy; /api/video serves reel/ for admin downloads
 #   - <id>.m4a (the player's audio-only mode) is cut from the new video; the old one is kept once at orig/<id>.m4a
-# (--copy-props none: R2 has no object tags, and copying a big file inside R2 fails without it.)
+# (s3api copy-object, not s3 cp: R2 has no object tags, and s3 cp asks for them when it copies inside R2.)
 # A file already in R2 with the same size is not uploaded again, so re-pushing a publish branch only fills gaps.
 # "hi ep01" lines publish the Hindi dub (review/hi-ep01.mp4 + -reel.mp4) to hi/<id>.mp4, hi/<id>.m4a and reel/hi/<id>.mp4,
 # and make its HLS copy in the same run (dubs have no Full text copies). Merge its "langs" entry in episodes.json to main
@@ -44,10 +44,10 @@ jobs:
             rl=$(d $R/$id-reel.mp4); echo "$id: site $(d $R/$id.mp4) s, reel $rl s"
             python3 -c "import sys; sys.exit(0 if float('$rl') <= 179.4 else 1)" || { echo "::error::$id reel copy is over 2:59"; exit 1; }
             if ! s3 ls "s3://$R2_BUCKET/orig/$id.mp4" >/dev/null 2>&1; then
-              s3 cp --only-show-errors --copy-props none "s3://$R2_BUCKET/$id.mp4" "s3://$R2_BUCKET/orig/$id.mp4"; echo "kept old $id at orig/"
+              aws --endpoint-url "$EP" --region auto s3api copy-object --bucket "$R2_BUCKET" --copy-source "$R2_BUCKET/$id.mp4" --key "orig/$id.mp4" >/dev/null; echo "kept old $id at orig/"
             fi
             if ! s3 ls "s3://$R2_BUCKET/orig/$id.m4a" >/dev/null 2>&1 && s3 ls "s3://$R2_BUCKET/$id.m4a" >/dev/null 2>&1; then
-              s3 cp --only-show-errors --copy-props none "s3://$R2_BUCKET/$id.m4a" "s3://$R2_BUCKET/orig/$id.m4a"; echo "kept old $id.m4a at orig/"
+              aws --endpoint-url "$EP" --region auto s3api copy-object --bucket "$R2_BUCKET" --copy-source "$R2_BUCKET/$id.m4a" --key "orig/$id.m4a" >/dev/null; echo "kept old $id.m4a at orig/"
             fi
             size() { aws --endpoint-url "$EP" --region auto s3api head-object --bucket "$R2_BUCKET" --key "$1" --query ContentLength --output text 2>/dev/null || echo 0; }
             up() { if [ "$(size "$2")" = "$(stat -c %s "$1")" ]; then echo "same $2 already live"; return; fi
@@ -74,7 +74,7 @@ jobs:
           up() { if [ "$(size "$2")" = "$(stat -c %s "$1")" ]; then echo "same $2 already live"; return; fi
                  s3 cp --only-show-errors --content-type "${3:-video/mp4}" "$1" "s3://$R2_BUCKET/$2"; echo "uploaded $2"; }
           keep() { if [ "$(size "orig/$1")" = 0 ] && [ "$(size "$1")" != 0 ]; then
-                     s3 cp --only-show-errors --copy-props none "s3://$R2_BUCKET/$1" "s3://$R2_BUCKET/orig/$1"; echo "kept old $1 at orig/"; fi; }
+                     aws --endpoint-url "$EP" --region auto s3api copy-object --bucket "$R2_BUCKET" --copy-source "$R2_BUCKET/$1" --key "orig/$1" >/dev/null; echo "kept old $1 at orig/"; fi; }
           R=production/whisker/framework/review; made=()
           for id in $(sed -nE 's/^hi (ep[0-9]{2})$/\1/p' production/whisker/framework/rules-episodes.txt); do
             [ -f $R/hi-$id.mp4 ] && [ -f $R/hi-$id-reel.mp4 ] || { echo "::error::no review files for hi $id"; exit 1; }
