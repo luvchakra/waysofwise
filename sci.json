@@ -157,5 +157,20 @@
   "page": "/season?series=sci&s=1",
   "video": "sci10.mp4",
   "flag": "sci-season1"
+ },
+ {
+  "id": "sci31",
+  "added": "2026-12-23T10:10:59Z",
+  "n": 1,
+  "title": "Why Doesn't a Gecko Fall Down?",
+  "len": "2:03",
+  "src": "/season?series=sci&s=4#sci31",
+  "poster": "img/sci/sci31.webp",
+  "blurb": "A plain clay gecko keeps sliding down the wall. Give him sticky toes, big night eyes, a tongue for a wiper and a tail he can leave behind, and see how nature built him.",
+  "nugget": "Peel... stick! Can your fingers do that?",
+  "source": "How Nature Built It: bodies and what they are for",
+  "season": 4,
+  "page": "/season?series=sci&s=4",
+  "video": "sci31.mp4"
  }
 ]

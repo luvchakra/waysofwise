@@ -312,7 +312,7 @@ header.top .bk{transition:opacity .3s,visibility .3s}
  .sug a{height:96px}
 }
 </style>
-<script src="config.js?v=20261223b"></script>
+<script src="config.js?v=20261223c"></script>
 <script src="auth.js?v=20261215a"></script>
 <script src="progress.js?v=20261215a"></script>
 <script src="offline.js?v=20261219q"></script>
@@ -358,6 +358,7 @@ header.top .bk{transition:opacity .3s,visibility .3s}
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const I = {
  dl:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
+ fb:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-8 8H4l2-3.2A8 8 0 1121 12z"/><path d="M9 10.5h8M9 14h5"/></svg>',
  gear:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>',
  fs:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
  fsx:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>',
@@ -509,7 +510,8 @@ function settingsMenu(st){
   + (audioMode ? '' : `<button class="ic" role="menuitem" data-qopen="1">${I.gear}<b>Quality</b><i>${esc(QPREF === 'high' ? 'Higher' : qPrefName())} &rsaquo;</i></button>`)
   + `<button class="ic" role="menuitemcheckbox" data-auto="1" aria-checked="${auto}">${autoRow()}</button>`
   + (audioMode || !document.pictureInPictureEnabled ? '' : `<button class="ic" role="menuitem" data-pip="1">${I.pip}<b>Floating window</b><em>Keep watching in a small window over other apps</em></button>`)
-  + (OFF ? `<button class="ic" role="menuitem" data-off="1">${I.off}<b>Watch offline</b></button>` : ''));
+  + (OFF ? `<button class="ic" role="menuitem" data-off="1">${I.off}<b>Watch offline</b></button>` : '')
+  + `<button class="ic" role="menuitem" data-fb="1">${I.fb}<b>Send feedback</b></button>`);
  paintOff(cur);
 }
 function qualityMenu(st){
@@ -1104,6 +1106,7 @@ feed.addEventListener('click', ev => {
   if (qq.dataset.qhome) return settingsMenu(st);
   if (qq.dataset.auto){ auto = !auto; try { localStorage.setItem('wotw.autonext', auto ? '1' : '0'); } catch(e){} qq.setAttribute('aria-checked', auto); qq.innerHTML = autoRow(); return; }
   if (qq.dataset.pip){ st.querySelector('.qm')?.remove(); return floatWindow(); }
+  if (qq.dataset.fb){ location.href = '/feedback?ep=' + encodeURIComponent(EPS[k].id); return; }
   if (qq.dataset.off){ unlocked = true; return offTap(k); }
   if (qq.dataset.qadv) return qualityAdvanced(st);
   if (qq.dataset.qback) return qualityMenu(st);

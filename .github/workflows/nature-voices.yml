@@ -1,0 +1,71 @@
+# The narrator of "How Nature Built It" (production/sci/shorts/act.py): Heart's sound, acted by an open voice model.
+# Runs when record.txt changes on a claude/** branch, and commits the lines to
+# production/sci/shorts/voice/<episode>/ on that branch. No keys, no credits.
+name: Nature narrator
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['production/sci/shorts/record.txt']
+permissions: {contents: read}
+concurrency:
+  group: nature-voices-${{ github.ref }}
+  cancel-in-progress: true
+# What to record is in production/sci/shorts/record.txt: one "<episode> <beats to make again, or all>" per line.
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {rows: '${{ steps.p.outputs.rows }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - id: p
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'EOF'
+          import json, re
+          rows = []
+          for l in open('production/sci/shorts/record.txt'):
+              m = re.fullmatch(r'([a-z]+) ([a-z0-9,]+)', l.strip())
+              if m:
+                  rows.append({'ep': m[1], 'only': '' if m[2] == 'all' else m[2]})
+          print('rows=' + json.dumps(rows))
+          EOF
+  act:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    strategy:
+      fail-fast: false
+      matrix:
+        row: ${{ fromJson(needs.plan.outputs.rows) }}
+        part: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts==0.1.7 "setuptools<81" faster-whisper==1.2.1 'av<14'
+      - run: python3 production/sci/shorts/act.py script_$EPISODE make smile ${{ matrix.part }} 4 out/$EPISODE
+        env: {EPISODE: '${{ matrix.row.ep }}', ONLY: '${{ matrix.row.only }}'}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'lines-${{ matrix.row.ep }}-${{ matrix.part }}', path: out}
+  save:
+    needs: act
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: got, merge-multiple: true}
+      - run: |
+          for d in got/*/; do e=$(basename "$d"); python3 production/sci/shorts/act.py script_$e pick got/$e production/sci/shorts/voice/$e; done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add production/sci/shorts/voice
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Narrator lines (${GITHUB_SHA::7})"
+          git pull -q --rebase origin "$GITHUB_REF_NAME"      # other work may have been pushed meanwhile
+          git push origin "HEAD:${GITHUB_REF_NAME}"

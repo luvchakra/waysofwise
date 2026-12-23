@@ -100,7 +100,7 @@ html.out .tabbar,html.out .toplinks{display:none!important}html.out body{padding
 .tile{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:22px;background:var(--card);color:var(--ink);text-decoration:none;border:2px solid rgba(255,255,255,.06)}
 .tile:hover{border-color:rgba(255,255,255,.2)}
 .tile i{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:#8e7dff;color:#fff;font-style:normal}
-.tile.adm i{background:#22b8a9}
+.tile.adm i{background:#22b8a9}.tile.fb i{background:#ef5d8a}
 .tile b{display:block;font:800 19px/1.15 'Baloo 2',sans-serif}
 .tile small{display:block;color:var(--mute);font-size:13.5px;line-height:1.3}
 .tile .ar{margin-left:auto;color:var(--mute);font-size:22px}
@@ -121,7 +121,7 @@ html.out .tabbar,html.out .toplinks{display:none!important}html.out body{padding
 .kill[disabled]{opacity:.5;cursor:not-allowed}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
 </style>
-<script src="config.js?v=20261223b"></script>
+<script src="config.js?v=20261223c"></script>
 <script src="/vendor/supabase.js"></script>
 <script src="auth.js?v=20261217a"></script>
 <script src="freenote.js?v=20261215b"></script>
@@ -197,6 +197,7 @@ html.out .tabbar,html.out .toplinks{display:none!important}html.out body{padding
   <p class="since">Member since <b id="joined">–</b></p>
   <nav class="tiles" aria-label="Shortcuts">
    <a class="tile" href="/library"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M20 7v10"/><path d="M8 9.5l4.5 2.5L8 14.5z" fill="currentColor"/></svg></i><span><b>Your library</b><small>History, resume points and episodes shared with you</small></span><span class="ar">&rsaquo;</span></a>
+   <a class="tile fb" href="/feedback"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 01-8 8H4l2-3.2A8 8 0 1121 12z"/><path d="M9 10.5h8M9 14h5"/></svg></i><span><b>Send feedback</b><small>Share an idea, a problem or a comment with us</small></span><span class="ar">&rsaquo;</span></a>
    <a class="tile adm" id="adm" href="/admin" hidden><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i><span><b>Admin portal</b><small>Paywall, offers and pilot invites</small></span><span class="ar">&rsaquo;</span></a>
   </nav>
   <button class="out" id="out-b" type="button">Sign out</button>
@@ -204,7 +205,7 @@ html.out .tabbar,html.out .toplinks{display:none!important}html.out body{padding
   <section class="dz" id="dz" hidden aria-labelledby="dzh">
    <h2 id="dzh">Grown-ups only: delete this account?</h2>
    <p>This deletes the account <b id="dzwho"></b> for good. It can't be undone. These go with it:</p>
-   <ul><li>Your name and picture</li><li>Watch history and where you stopped in each story</li><li>Episodes shared with you and by you</li><li>Episodes kept to watch offline, on every device</li><li>Any membership or pilot access on this account</li></ul>
+   <ul><li>Your name and picture</li><li>Watch history and where you stopped in each story</li><li>Episodes shared with you and by you</li><li>Feedback you sent us</li><li>Episodes kept to watch offline, on every device</li><li>Any membership or pilot access on this account</li></ul>
    <form id="dzf" novalidate autocomplete="off">
     <label class="fld"><span>Grown-up check: what is <span class="q" id="dzq"></span>?</span><input id="dza" inputmode="numeric" autocomplete="off" maxlength="4"></label>
     <label class="fld">Type DELETE in capital letters<input id="dzw" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10"></label>
