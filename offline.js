@@ -95,6 +95,7 @@
   }
   /* Server functions as the viewer. Answers undefined when the database doesn't have them yet (404). */
   async function rpc(fn, args){
+    if (navigator.onLine === false) throw new Error('offline');   // at once: refreshing an old sign-in would hold the saved list up
     const t = A ? await A.token() : ''; if (!t) throw Object.assign(new Error('sign in first'), {status: 401});
     const r = await fetch(`${C.SUPABASE_URL}/rest/v1/rpc/${fn}`, {method: 'POST', cache: 'no-store',
       headers: {apikey: C.SUPABASE_KEY, Authorization: 'Bearer ' + t, 'Content-Type': 'application/json'}, body: JSON.stringify(args || {})});

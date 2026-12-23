@@ -6,12 +6,24 @@
    Watch offline in the background: where the browser has Background Fetch, offline.js hands an episode's pieces to the
    browser's download manager, which carries on with the app closed. When it is done, the backgroundfetch handlers at
    the end of this file encrypt the pieces into the same IndexedDB storage, with the same key, as offline.js would. */
-const C = 'wotw-v6', SHELL = 'wotw-offline-shell';
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['/', '/site.css', '/browse.js', '/img/app/icon-192.png', '/img/logo/mark.svg']).catch(() => {}))); });
+const C = 'wotw-v7', SHELL = 'wotw-offline-shell';
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['/', '/library', '/config.js', '/gate.js', '/auth.js', '/progress.js', '/offline.js', '/install.js', '/loader.css', '/fonts/fonts.css', '/site.css', '/browse.js', '/img/app/icon-192.png', '/img/logo/mark.svg']).catch(() => {}))); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C && k !== SHELL).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 /* offline: the exact page or file if it was seen before, else the same one with any ?query (e.g. /season?s=2 -> /season,
-   /browse.js?v=... -> /browse.js as the offline shell keeps it), else home */
-const fallback = r => caches.match(r).then(m => m || caches.match(r, {ignoreSearch: true})).then(m => m || (r.mode === 'navigate' ? caches.match('/') : Response.error()));
+   /browse.js?v=... -> /browse.js as the offline shell keeps it), else home. The newest copies (C) go before the shell's,
+   which date from when the first episode was saved. */
+const kept = async (r, o) => (await (await caches.open(C)).match(r, o)) || caches.match(r, o);
+/* the browsing pages have nothing that plays without internet: with saved episodes on this device they lead to them (Kunal,
+   2026-12-23). With none saved the page itself is shown, and config.js decides. Signing out deletes every saved episode. */
+const BROWSE = /^\/(index|whisker|vedas|superstitions|science|english|computers|numbers|money)?(\.html)?$/;
+async function anySaved(){
+  try { const d = await odb(); try { return (await oreq(d.transaction('meta').objectStore('meta').getAll())).some(m => m.ready); } finally { d.close(); } } catch(e){ return false; }
+}
+async function fallback(r){
+  const nav = r.mode === 'navigate';
+  if (nav && BROWSE.test(new URL(r.url).pathname) && await anySaved()) return Response.redirect('/library#s-off');
+  return (await kept(r)) || (await kept(r, {ignoreSearch: true})) || (nav ? caches.match('/') : Response.error());
+}
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== location.origin || u.pathname.startsWith('/api/') || u.pathname.startsWith('/e/') || u.pathname.startsWith('/r2/') || r.headers.has('range')) return;
