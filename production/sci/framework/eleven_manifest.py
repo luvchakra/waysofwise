@@ -8,6 +8,8 @@ sys.path.insert(0, ROOT); os.chdir(ROOT)
 os.environ['SCI_TTS'] = 'eleven'
 from sci import eleven as E, engine
 vo = E.load_voices()
+NEW = json.load(open(os.path.join(ROOT, '..', '..', 'elevenlabs-voice-map.json')))['record_with']   # old id -> id in today's account
+waiting = set()
 out = []
 for sid in sys.argv[1:]:
     path = glob.glob(f'stories/{sid}_*.py')[0]
@@ -21,7 +23,11 @@ for sid in sys.argv[1:]:
         h = hashlib.sha1(json.dumps([vo[role], body], sort_keys=True).encode()).hexdigest()[:16]
         f = f'eleven/mp3/{role}_{h}.mp3'
         if not os.path.exists(f):
-            out.append(dict(episode=sid, line=i, role=role, voice_id=vo[role], text=say, file='production/sci/framework/' + f))
+            if vo[role] in NEW and not NEW[vo[role]]:
+                waiting.add(role)
+            out.append(dict(episode=sid, line=i, role=role, voice_id=NEW.get(vo[role]) or vo[role], text=say, file='production/sci/framework/' + f))
 name = f'eleven/lines-{"-".join(sys.argv[1:])}.json'
 json.dump(out, open(name, 'w'), indent=1, ensure_ascii=False)
 print(f'{name}: {len(out)} lines to make, {sum(len(x["text"]) for x in out)} characters')
+if waiting:
+    print('  not in the current ElevenLabs account yet, clone first (production/elevenlabs-voice-map.json): ' + ', '.join(sorted(waiting)))

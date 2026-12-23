@@ -71,7 +71,7 @@ xr('straight', ['c2', 'm3'], [('pipe_light', 480, 860, 0.86, dict(bent=lambda tl
 xr('blocked', ['c3'], [('torch_beam', 130, 900, 1.0, dict(ang=0.0)), ('monster', 860, 900, 0.62, dict(a=0.75))], [chipku(at=(430, 900), scale=0.6, smile=0.7)], cam=fixed(540, 960, 1.0))
 xr('grow', ['n3', 'g3'], [('light_pool', 480, 900, 1.05), ('monster', 480, 880, lambda tl, d: 0.4 + 0.42 * smooth((tl - 0.5) / 3) - 0.45 * smooth((tl - T('g3', 1.4)) / 1.0))], music='twist',
    sfx=[(0.6, 'slide_up'), (at('g3', 1.4), 'slide_down')], cam=fixed(540, 960, 1.0))
-screen('through', ['x1', 'x2', 'x3'], mode='checks', music='none', checks=lambda tl, d: checks('HOW MUCH LIGHT GETS THROUGH?', [('Window glass', 'nearly all'), ('Butter paper', 'a little'), ('Dabba', 'none')], k=(tl > T('x1', 3.4)) + (tl > T('x2', 1.0)) + (tl > T('x3', -1.6, end=True))),
+screen('through', ['x1', 'x2', 'x3'], mode='checks', music='none', checks=lambda tl, d: checks('DOES LIGHT PASS?', [('Window glass', 'nearly all'), ('Butter paper', 'a little'), ('Dabba', 'none')], k=(tl > T('x1', 3.4)) + (tl > T('x2', 1.0)) + (tl > T('x3', -1.6, end=True))),
        sfx=[(at('x1', 3.4), 'ding'), (at('x2', 1.0), 'ding'), (at('x3', -1.6, end=True), 'ding')])
 kt('opaque', ['x4'], [dabba(eyes='happy'), gappu('hips', 'smug', at=(560, 1885)), mili('down', 'happy', at=(290, 1872))], base=DARK, sfx=[(at('x4', end=True), 'wahwah')])
 xr('bird', ['m4', 'n4'], [('light_pool', 480, 900, 1.05), ('hand_shadow', 480, 900, 1.05)], music='playful', cam=fixed(540, 960, 1.0), post=1.2, sfx=[(at('n4', end=True), 'birds')])

@@ -6,8 +6,8 @@ About two minutes, one narrator, one animal built problem by problem. Science se
   Kokoro makes Heart but cannot act, so `act.py` lets Chatterbox speak in her sound from a short cheerful clip (`ref_smile.wav`).
 - **Tone:** excited and curious, talking to the child who is watching. Each line starts with a mood (`[excited]`, `[curious]`,
   `[warm]`, `[hush]`). Ask the child questions and leave a pause to answer.
-- Record: write `<episode> all` (or `<episode> beat,beat` to make some lines again) in `record.txt` and push a `claude/` branch. The
-  workflow "Nature narrator" commits the lines to `voice/<episode>/` with a `report.txt` (words heard, mood, pitch). Pull before you go on.
+- Record: write `<episode> all` (or `<episode> beat,beat` to make some lines again) in `record.txt` and push it to a `voices/<name>` branch. The
+  workflow "Nature narrator" commits the lines to `voice/<episode>/` with a `report.txt` (words heard, mood, pitch). Merge that branch into yours before you go on.
 - Very short lines ("Snap!") come out garbled alone: put their beat in `JOIN`, so it is said in one breath and then cut.
 - Look first: `python3 narrate.py NAME OUT`, then `python3 make.py NAME OUT still 10 25.5 40` (all modes in `make.py`). Needs pycairo,
   opencv, soundfile and the font `Baloo2.ttf` (SIL Open Font License; copy it to `~/.fonts`).
