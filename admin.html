@@ -78,13 +78,22 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
 .bar button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);font:700 14px Inter,sans-serif}
 .bar button:disabled{opacity:.45;cursor:default}
 
+/* feedback */
+.nb{display:inline-block;margin-left:5px;min-width:18px;padding:3px 5px;border-radius:99px;background:#e0566b;color:#fff;font:800 11px/1 Inter,sans-serif;text-align:center}
+.fb{padding:14px 2px;border-top:1px solid rgba(255,255,255,.07)}
+.fb .h{display:flex;justify-content:space-between;gap:10px;font:700 13.5px/1.3 Inter,sans-serif}.fb .h span:last-child{flex:none;color:var(--mute);font-weight:600}
+.fb p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.45}
+.fb small{display:block;color:var(--mute);font-size:12.5px;line-height:1.4;overflow-wrap:anywhere}
+.fb .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.fb .acts button,.fb .acts a{display:inline-flex;align-items:center;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:6px 12px;min-height:36px;font:600 12.5px/1 Inter,sans-serif;text-decoration:none;cursor:pointer}
+.fb .acts [aria-pressed=true]{background:#ffd166;border-color:#ffd166;color:#3a2400}
 /* tabs: size to their labels, one row; scrolls sideways on narrow screens instead of wrapping */
 .atabs{display:flex;width:max-content;max-width:100%;gap:2px;padding:4px;margin:0 0 16px;border-radius:99px;background:var(--card);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .atabs::-webkit-scrollbar{display:none}
 .atabs button{flex:0 0 auto;white-space:nowrap;border:0;border-radius:99px;min-height:38px;padding:0 16px;background:transparent;color:var(--mute);font:800 15px/1.05 'Baloo 2',sans-serif;cursor:pointer}
 .atabs button:hover{color:var(--ink)}
-/* phones: all six tabs fit in one row, none hidden off the edge (it still scrolls if a tab is ever added and they can't fit) */
-@media(max-width:640px){.atabs{width:100%;gap:0;padding:3px}.atabs button{flex:1 1 auto;padding:0 clamp(4px,1.5vw,12px);font-size:clamp(12px,3.5vw,15px)}}
+/* phones: seven tabs don't fit in one row, so they keep a readable size and the row scrolls sideways; Feedback (with its count) stays in view */
+@media(max-width:640px){.atabs{width:100%}.atabs button{padding:0 11px;font-size:14px}}
 .pw{display:flex;gap:8px}.pw input{flex:1}
 .saved{font:700 12.5px/1.3 Inter,sans-serif;color:#9fe0b4}
 .row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.row2 button{flex:1 1 160px;border:0;border-radius:16px;min-height:52px;font:800 16px/1 'Baloo 2',sans-serif;cursor:pointer}
@@ -209,7 +218,7 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
  <p class="sub">Choose which episodes need a membership, for video and audio separately. Everything is free unless you switch it on.</p>
  <div class="login" id="login">Sign in with your admin email on the <a href="/account">account page</a>, then come back here.</div>
  <div class="msg" id="msg" role="status"></div>
- <nav class="atabs" id="atabs" role="tablist" aria-label="Admin sections" hidden><button type="button" role="tab" id="tabPay" aria-selected="true" aria-controls="panel">Paywall</button><button type="button" role="tab" id="tabOff" aria-selected="false" aria-controls="offers">Offers</button><button type="button" role="tab" id="tabUse" aria-selected="false" aria-controls="usage">Usage</button><button type="button" role="tab" id="tabMail" aria-selected="false" aria-controls="email">Email</button><button type="button" role="tab" id="tabVoice" aria-selected="false" aria-controls="voices">Voices</button><button type="button" role="tab" id="tabSet" aria-selected="false" aria-controls="settings">Settings</button></nav>
+ <nav class="atabs" id="atabs" role="tablist" aria-label="Admin sections" hidden><button type="button" role="tab" id="tabPay" aria-selected="true" aria-controls="panel">Paywall</button><button type="button" role="tab" id="tabOff" aria-selected="false" aria-controls="offers">Offers</button><button type="button" role="tab" id="tabUse" aria-selected="false" aria-controls="usage">Usage</button><button type="button" role="tab" id="tabFb" aria-selected="false" aria-controls="feedback">Feedback<span class="nb" id="fbN" hidden></span></button><button type="button" role="tab" id="tabMail" aria-selected="false" aria-controls="email">Email</button><button type="button" role="tab" id="tabVoice" aria-selected="false" aria-controls="voices">Voices</button><button type="button" role="tab" id="tabSet" aria-selected="false" aria-controls="settings">Settings</button></nav>
  <section id="panel" hidden>
   <label class="pick"><span>Series</span><select id="series" aria-label="Series"><option value="all">All series</option><option value="whisker">The Ways of Whisker</option><option value="vedas">The Way of Vedas</option><option value="science">The Ways of Superstitions</option><option value="eng">The Ways of English</option><option value="sci">The Ways of Science</option><option value="comp">The Ways of Computers</option><option value="num">The Ways of Numbers</option><option value="mon">The Ways of Money</option></select></label>
   <div class="sum"><div><b id="nv">0</b><small>videos for members</small></div><div><b id="na">0</b><small>audios for members</small></div><div><b id="nf">0</b><small>episodes fully free</small></div></div>
@@ -345,6 +354,16 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
    <iframe class="prev" id="tPrev" title="Email preview" sandbox=""></iframe>
   </div>
  </section>
+ <section id="feedback" hidden>
+  <div class="card">
+   <h2>What viewers tell us</h2>
+   <p>Only admins see this. The sender sees the status you pick: Received, Planned, Done or Read.</p>
+   <div class="pf" id="fbS" role="group" aria-label="Status"></div>
+   <div class="pf" id="fbK" role="group" aria-label="Type"></div>
+   <div id="fbList"><div class="empty">Loading…</div></div>
+   <div class="out" id="fbOut" role="status" hidden></div>
+  </div>
+ </section>
  <section id="settings" hidden>
   <div class="card">
    <h2>Feature flags</h2>
@@ -409,7 +428,7 @@ async function call(fn, args){
  const {data, error} = await sb.rpc(fn, args || {}); if (error) throw new Error(error.message); return data;
 }
 const SUB = {paywall: 'Choose which episodes need a membership, for video and audio separately. Everything is free unless you switch it on.',
- offers: 'Invite pilots to test every episode, and manage the offers people can join.', usage: 'How people are using the site: who watches, what, and how much. Admins are not counted.', email: 'Set up the mailbox the site sends from, and what each email says.', voices: 'The voice service for dubbed episodes (Hindi and more), and the voice-making jobs.',
+ offers: 'Invite pilots to test every episode, and manage the offers people can join.', feedback: 'Ideas, problems and comments that viewers send from the app.', usage: 'How people are using the site: who watches, what, and how much. Admins are not counted.', email: 'Set up the mailbox the site sends from, and what each email says.', voices: 'The voice service for dubbed episodes (Hindi and more), and the voice-making jobs.',
  settings: 'Site-wide settings, such as how many episodes each account can keep for offline viewing.'};
 let mailLoaded = false, useLoaded = false, voiceLoaded = false, setLoaded = false, DAYS = 30;
 /* Voices tab: the Sarvam key (Vault, via admin_save_voice_key) and dub jobs from dubs/<job>.json run through /api/dub */
@@ -553,6 +572,7 @@ async function loadUsage(d){
 }
 
 function tab(which){
+ $('tabFb').setAttribute('aria-selected', which === 'feedback'); $('feedback').hidden = which !== 'feedback'; if (which === 'feedback') loadFb();
  $('tabPay').setAttribute('aria-selected', which === 'paywall'); $('tabOff').setAttribute('aria-selected', which === 'offers'); $('tabMail').setAttribute('aria-selected', which === 'email'); $('tabUse').setAttribute('aria-selected', which === 'usage'); $('usage').hidden = which !== 'usage'; $('tabVoice').setAttribute('aria-selected', which === 'voices'); $('tabSet').setAttribute('aria-selected', which === 'settings'); $('settings').hidden = which !== 'settings'; if (which === 'settings' && !setLoaded){ setLoaded = true; loadOffline(); loadFlags(); } $('voices').hidden = which !== 'voices'; if (which === 'voices' && !voiceLoaded){ voiceLoaded = true; loadVoices(); }
  $('panel').hidden = which !== 'paywall'; $('offers').hidden = which !== 'offers'; $('email').hidden = which !== 'email'; $('bar').hidden = which !== 'paywall';
  document.querySelector('p.sub').textContent = SUB[which];
@@ -644,6 +664,33 @@ $('tabMail').addEventListener('click', () => tab('email'));
 $('tabVoice').addEventListener('click', () => tab('voices'));
 $('tabSet').addEventListener('click', () => tab('settings'));
 $('tabUse').addEventListener('click', () => tab('usage'));
+/* Feedback tab: what viewers send from /feedback (supabase/029_feedback.sql) */
+$('tabFb').addEventListener('click', () => tab('feedback'));
+let FB = {counts: {}, items: []}, FBS = 'new', FBK = 'all';
+const FB_ST = {new: 'New', planned: 'Planned', done: 'Done', closed: 'Read'}, FB_KIND = {idea: 'Idea', issue: 'Problem', feature: 'Feature', comment: 'Comment'};
+const FB_AREA = {stories: 'Stories', player: 'Video player', account: 'Account', app: 'App and offline', other: 'Something else'};
+const fbout = (t, k) => { const o = $('fbOut'); o.hidden = !t; o.textContent = t; o.className = 'out' + (k ? ' ' + k : ''); };
+function fbDraw(){
+ const n = FB.counts || {}, all = Object.values(n).reduce((a, b) => a + b, 0);
+ $('fbN').hidden = !n.new; $('fbN').textContent = n.new > 99 ? '99+' : n.new || '';
+ const chip = (a, v, t, on) => `<button type="button" data-${a}="${v}" aria-pressed="${on}">${t}</button>`;
+ $('fbS').innerHTML = Object.keys(FB_ST).map(s => chip('s', s, `${FB_ST[s]} ${n[s] || 0}`, FBS === s)).join('') + chip('s', 'all', `All ${all}`, FBS === 'all');
+ $('fbK').innerHTML = chip('k', 'all', 'Every type', FBK === 'all') + Object.keys(FB_KIND).map(k => chip('k', k, FB_KIND[k], FBK === k)).join('');
+ const l = (FB.items || []).filter(x => (FBS === 'all' || x.status === FBS) && (FBK === 'all' || x.kind === FBK));
+ $('fbList').innerHTML = l.length ? l.map(x => `<div class="fb"><div class="h"><span>${FB_KIND[x.kind]} \u00b7 ${FB_AREA[x.area] || ''}</span><span>${new Date(x.created_at).toLocaleString(undefined, {day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit'})}</span></div><p>${esc(x.message)}</p><small>${x.episode ? `Watching: ${esc(epName(x.episode))} \u00b7 ` : ''}${esc(x.device)}</small><div class="acts">${Object.keys(FB_ST).map(s => `<button type="button" data-id="${x.id}" data-to="${s}" aria-pressed="${x.status === s}">${FB_ST[s]}</button>`).join('')}${x.email ? `<a href="mailto:${esc(encodeURIComponent(x.email).replace('%40', '@'))}?subject=${encodeURIComponent('Your feedback to The Ways of the Wise')}">Reply by email</a>` : ''}</div></div>`).join('') : `<div class="empty">${all ? 'Nothing here with these filters.' : 'No feedback yet. Viewers send it from Account, Home or the gear in the player.'}</div>`;
+}
+async function loadFb(quiet){
+ try { FB = await call('admin_feedback'); fbout(''); fbDraw(); }
+ catch(e){ if (!quiet){ $('fbList').innerHTML = ''; fbout('Could not load feedback: ' + e.message + '. The database may still need its update (029_feedback.sql).', 'err'); } }
+}
+$('feedback').addEventListener('click', async ev => {
+ const b = ev.target.closest('button'); if (!b) return;
+ if (b.dataset.s){ FBS = b.dataset.s; return fbDraw(); }
+ if (b.dataset.k){ FBK = b.dataset.k; return fbDraw(); }
+ if (!b.dataset.to) return;
+ b.disabled = true;
+ try { FB = await call('admin_set_feedback', {feedback_id: +b.dataset.id, new_status: b.dataset.to}); fbout(''); fbDraw(); } catch(e){ b.disabled = false; fbout('Not saved: ' + e.message, 'err'); }
+});
 $('rng').addEventListener('click', ev => { const b = ev.target.closest('button[data-d]'); if (b) loadUsage(+b.dataset.d); });
 $('mSave').addEventListener('click', async () => {
  const host = $('mHost').value.trim(), user = $('mUser').value.trim(), port = parseInt($('mPort').value, 10) || 465;
@@ -904,7 +951,7 @@ $('bulkOut').addEventListener('click', ev => {
  const b = ev.target.closest('button[data-bwa]'); if (!b) return;
  const r = BULK[+b.dataset.bwa]; if (r) whatsapp(r.email, r.phone, null, $('bulkOut').dataset.acc || access(+$('bulkDays').value || 0));
 });
-window.WOTW_OFFERS = {ready(k){ KEY = k; if (location.hash === '#offers') tab('offers'); if (location.hash === '#email') tab('email'); if (location.hash === '#usage') tab('usage'); if (location.hash === '#voices') tab('voices'); if (location.hash === '#settings') tab('settings'); }};
+window.WOTW_OFFERS = {ready(k){ KEY = k; if (location.hash === '#offers') tab('offers'); if (location.hash === '#email') tab('email'); if (location.hash === '#usage') tab('usage'); if (location.hash === '#feedback') tab('feedback'); else loadFb(true); if (location.hash === '#voices') tab('voices'); if (location.hash === '#settings') tab('settings'); }};
 }
 </script>
 <script>
