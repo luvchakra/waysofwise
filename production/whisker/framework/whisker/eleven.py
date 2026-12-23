@@ -8,6 +8,7 @@ tts='eleven'); every other episode keeps its Kokoro/edge voices. Same method as 
   consistent); make each take once through the connector, then eleven_cut.py cuts it into the line files.
 - Tags: the old [mood] words become Eleven v3 audio tags; any other tag ([chuckles], [voice breaking]) goes as written.
   Hindi words go in Devanagari (captions keep Roman letters).
+- WHISKER_LANG=hi: the Hindi dub (whisker/hindub.py). Its lines come from hi/season1.txt, its cast from voices-hi.json.
 """
 import hashlib, json, os, re
 
@@ -24,7 +25,11 @@ _TAG = re.compile(r'\[([a-z][a-z ]*)\]')
 
 def load_voices():
     with open(VOICES_JSON) as f:
-        return json.load(f)
+        voices = json.load(f)
+    if os.environ.get('WHISKER_LANG') == 'hi':   # the Hindi cast; a role not named there keeps its voice
+        with open(os.path.join(DIR, 'voices-hi.json')) as f:
+            voices.update(json.load(f))
+    return voices
 
 
 def handles(vkey):

@@ -73,6 +73,8 @@ def main():
     if a.only:
         want = set(a.only.split(','))
         jobs = [j for j in jobs if j[0] in want or j[0].split(':')[0] in want]
+        missing = want - {j[0] for j in jobs}
+        if missing: sys.exit(f"not in this branch's episode lists (a dub needs its langs entry): {', '.join(sorted(missing))}")
     every = jobs
     if not a.plan: jobs = [j for n, j in enumerate(jobs) if n % a.shards == a.shard]
     langs = sorted({k.split('/')[0] for _, k in jobs if k.count('/') and k.split('/')[0] not in ('vedas', 'science', 'eng', 'sci', 'comp', 'num', 'mon')})

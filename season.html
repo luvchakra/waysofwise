@@ -385,7 +385,8 @@ const toastEl = document.getElementById('toast');
 let auto = true; try { auto = localStorage.getItem('wotw.autonext') !== '0'; } catch(e){}
 let audioMode = false; try { audioMode = localStorage.getItem('wotw.audio') === '1'; } catch(e){}
 let bgAudio = false, userPaused = false, LOCK = {};
-/* Languages. An episode lists its dubs in episodes.json: "langs": {"hi": {"name": "हिंदी", "title", "nugget", "vtt"}}.
+/* Languages. An episode lists its dubs in episodes.json: "langs": {"hi": {"name": "हिंदी", "len", "title", "nugget", "vtt"}}
+   (only name is needed: what is left out stays English, and without a vtt the captions drawn in the video stay as they are).
    The dubbed files sit beside the English ones under the language code (hi/ep01.mp4, hi/ep01.m4a), served by /api/video?lang=hi.
    The choice is remembered for every episode; one without that language plays in English. */
 const LANGS = {en: 'English', hi: 'हिंदी'};
@@ -576,7 +577,7 @@ function slideHTML(e, k){
   <img src="${esc(e.poster)}" alt="" loading="${k < 2 ? 'eager' : 'lazy'}">
   <button class="tap" aria-label="Play or pause ${esc(e.title)}"></button>
   <div class="shade"></div>
-  <div class="meta"><small>${sName(seasonOf(e))} · Episode ${epIn(e)} · ${esc(e.len)}</small>${lockChip(e)}${e.langs ? `<button class="lgchip" aria-label="Change language">${chipText(e)}</button>` : ''}<h2>${esc(tr(e, 'title'))}</h2><p>${esc(tr(e, 'nugget'))}</p></div>${e.langs ? '<div class="dcap" aria-live="polite"></div>' : ''}
+  <div class="meta"><small>${sName(seasonOf(e))} · Episode ${epIn(e)} · <span data-len>${esc(tr(e, 'len'))}</span></small>${lockChip(e)}${e.langs ? `<button class="lgchip" aria-label="Change language">${chipText(e)}</button>` : ''}<h2>${esc(tr(e, 'title'))}</h2><p>${esc(tr(e, 'nugget'))}</p></div>${e.langs ? '<div class="dcap" aria-live="polite"></div>' : ''}
   <div class="rail">
    <button class="act snd" aria-label="Sound on or off">${muted ? I.mute : I.snd}<span>${muted ? 'Sound off' : 'Sound on'}</span></button>
    ${e.langs ? `<button class="act lgb" aria-label="Language" aria-haspopup="true" aria-pressed="${langOf(e) !== 'en'}"><b>${langOf(e) === 'en' ? 'अ' : 'A'}</b><span>Language: ${esc(LANGS[langOf(e)] || langOf(e))}</span></button>` : ''}
@@ -937,6 +938,7 @@ function setLang(l, e){
   s.querySelector('.meta h2').textContent = tr(x, 'title'); s.querySelector('.meta p').textContent = tr(x, 'nugget');
   s.querySelector('.aud h2').textContent = tr(x, 'title'); s.querySelector('.aud .nug').textContent = tr(x, 'nugget');
   s.querySelectorAll('.lgchip').forEach(c => { c.innerHTML = chipText(x); });
+  s.querySelectorAll('[data-len]').forEach(c => { c.textContent = tr(x, 'len'); });   // a dub can be shorter or longer
   const b = s.querySelector('.lgb'); if (b){ const on = langOf(x) !== 'en'; b.setAttribute('aria-pressed', on); b.querySelector('b').textContent = on ? 'A' : 'अ'; b.querySelector('span').textContent = 'Language: ' + (LANGS[langOf(x)] || langOf(x)); }
  });
  unlocked = true; reopen();

@@ -12,7 +12,7 @@ import cairo
 from PIL import Image, ImageFilter
 from .art import *
 from .sets import *
-from . import voices
+from . import hindub, voices
 
 FPS = 24
 # Pacing defaults (Kunal: more pauses). Every shot gets these on top of its own pre/gap/post.
@@ -305,6 +305,8 @@ class Episode:
                 sea.name, sea.fixed_dur, sea.line_ids, sea.sfx, sea.music = 'season', SEASON_HOLD, [], [], None
                 self.shots.insert(self.shots.index(src) + 1, sea)
                 self.season_end = num // SEASON_LEN
+        if hindub.on():   # same pictures and English captions, Hindi voices
+            hindub.apply(self)
         for i, l in self.L.items():
             path, dur = voices.synth(l.get('say', l['text']), CAST[l['spk']]['voice'])
             l['path'], l['dur'] = path, dur
