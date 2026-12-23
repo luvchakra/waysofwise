@@ -1,0 +1,200 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[excited] There was going to be a race! All along the top of the walls. And Tiger wanted to win it more than anything.",
+    "file": "eleven/mp3/narrator_9a721fd1a76c6005.mp3"
+   },
+   {
+    "id": "co3",
+    "text": "[whispers] He practised all day. He practised all night. And then came the morning of the race. [worried] And the walls... began to wobble.",
+    "file": "eleven/mp3/narrator_9837b953b0d2c2dd.mp3"
+   },
+   {
+    "id": "n1a",
+    "text": "[playfully] From the tea stall, all the way to the temple. Along every wall in the lane.",
+    "file": "eleven/mp3/narrator_5ac61da834c7eb10.mp3"
+   },
+   {
+    "id": "n1c",
+    "text": "[excited] And the winner would be the Fastest Cat in the Alley! For a whole year!",
+    "file": "eleven/mp3/narrator_3d38de2964c7a973.mp3"
+   },
+   {
+    "id": "n3a",
+    "text": "[playfully] So he ran at sunrise.",
+    "file": "eleven/mp3/narrator_4b9fc495f0eecb2d.mp3"
+   },
+   {
+    "id": "n3b",
+    "text": "[amused] He ran at noon, when you could fry an egg on the bricks.",
+    "file": "eleven/mp3/narrator_dae62d365c8b2a43.mp3"
+   },
+   {
+    "id": "n3c",
+    "text": "[softly] And he ran in the middle of the night.",
+    "file": "eleven/mp3/narrator_99d21f330eaa2b43.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[worried] He ran right past his dinner. And right past his bed.",
+    "file": "eleven/mp3/narrator_e7e1419b43b70fbd.mp3"
+   },
+   {
+    "id": "n5a",
+    "text": "[softly] On the morning of the race, Tiger's legs felt like soup.",
+    "file": "eleven/mp3/narrator_1c984ae59c2177c5.mp3"
+   },
+   {
+    "id": "n6a",
+    "text": "[worried] He got as far as the first drainpipe. And he sat down. Bump.",
+    "file": "eleven/mp3/narrator_76acdadf246e7839.mp3"
+   },
+   {
+    "id": "n6b",
+    "text": "[happily] And मेघ won!",
+    "file": "eleven/mp3/narrator_951a3ddd566a46f9.mp3"
+   },
+   {
+    "id": "n6c",
+    "text": "[sad] And Tiger didn't even see it.",
+    "file": "eleven/mp3/narrator_7686ca074cccec23.mp3"
+   },
+   {
+    "id": "n7",
+    "text": "[softly] That night, he was shivering. So Whisker came and sat right beside him, to keep him warm.",
+    "file": "eleven/mp3/narrator_e94540b4cd12f848.mp3"
+   },
+   {
+    "id": "n9x",
+    "text": "[playfully] So Tiger ate.",
+    "file": "eleven/mp3/narrator_0dddbf9553c4232c.mp3"
+   },
+   {
+    "id": "n9y",
+    "text": "[whispers] And Tiger slept.",
+    "file": "eleven/mp3/narrator_d61cd7336e83bb5f.mp3"
+   },
+   {
+    "id": "n9z",
+    "text": "[warmly] And Tiger lay in the sun, and did nothing at all.",
+    "file": "eleven/mp3/narrator_940aebdd87e76789.mp3"
+   },
+   {
+    "id": "n9b",
+    "text": "[excited] And then one morning, his legs woke up first! And off they went, all along the wall, just for fun!",
+    "file": "eleven/mp3/narrator_77c16a5dc75f6060.mp3"
+   }
+  ],
+  "prompt": "[excited] There was going to be a race! All along the top of the walls. And Tiger wanted to win it more than anything.\n\n[whispers] He practised all day. He practised all night. And then came the morning of the race. [worried] And the walls... began to wobble.\n\n[playfully] From the tea stall, all the way to the temple. Along every wall in the lane.\n\n[excited] And the winner would be the Fastest Cat in the Alley! For a whole year!\n\n[playfully] So he ran at sunrise.\n\n[amused] He ran at noon, when you could fry an egg on the bricks.\n\n[softly] And he ran in the middle of the night.\n\n[worried] He ran right past his dinner. And right past his bed.\n\n[softly] On the morning of the race, Tiger's legs felt like soup.\n\n[worried] He got as far as the first drainpipe. And he sat down. Bump.\n\n[happily] And मेघ won!\n\n[sad] And Tiger didn't even see it.\n\n[softly] That night, he was shivering. So Whisker came and sat right beside him, to keep him warm.\n\n[playfully] So Tiger ate.\n\n[whispers] And Tiger slept.\n\n[warmly] And Tiger lay in the sun, and did nothing at all.\n\n[excited] And then one morning, his legs woke up first! And off they went, all along the wall, just for fun!"
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "co2",
+    "text": "[breathless] No time to stop! I have to practise!",
+    "file": "eleven/mp3/tiger_a525cc0417ac602e.mp3"
+   },
+   {
+    "id": "tf1",
+    "text": "[excited] I want it so much! Do you ever want something so much, your tummy goes fizzy?",
+    "file": "eleven/mp3/tiger_7801a5fa8bbcaeba.mp3"
+   },
+   {
+    "id": "tf2",
+    "text": "[exhausted] My tummy is growling at me. [whispers] Shh, tummy. I'm busy.",
+    "file": "eleven/mp3/tiger_2d4a55f49b6b91ea.mp3"
+   },
+   {
+    "id": "t1",
+    "text": "[shouting] No time!",
+    "file": "eleven/mp3/tiger_3099eaf504c17f89.mp3"
+   },
+   {
+    "id": "tf3",
+    "text": "[shaky] Why is everybody wobbling?",
+    "file": "eleven/mp3/tiger_c9230a65e96cd244.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[crying] I practised so hard, Whisker. And then I just sat down. [sad] In front of everybody.",
+    "file": "eleven/mp3/tiger_bf24d4e250ff7a62.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[giggles] On your head? [small voice] Whisker, I wanted them all to say, there goes the Fastest Cat.",
+    "file": "eleven/mp3/tiger_bc498b0659f9704c.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[thoughtful] A fish. [yawns] And a nap. [small voice] And I want my legs back.",
+    "file": "eleven/mp3/tiger_10ff2ce616eda5e7.mp3"
+   },
+   {
+    "id": "tf5",
+    "text": "[whining] Nothing is so boring, Whisker!",
+    "file": "eleven/mp3/tiger_28ea97aac777f4fe.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[laughing] My legs came back! And nobody's even racing! [warmly] Did you have a snack today? Did you have a nap? [excited] Then ready, set, zoom!",
+    "file": "eleven/mp3/tiger_65d1efa24290840f.mp3"
+   }
+  ],
+  "prompt": "[breathless] No time to stop! I have to practise!\n\n[excited] I want it so much! Do you ever want something so much, your tummy goes fizzy?\n\n[exhausted] My tummy is growling at me. [whispers] Shh, tummy. I'm busy.\n\n[shouting] No time!\n\n[shaky] Why is everybody wobbling?\n\n[crying] I practised so hard, Whisker. And then I just sat down. [sad] In front of everybody.\n\n[giggles] On your head? [small voice] Whisker, I wanted them all to say, there goes the Fastest Cat.\n\n[thoughtful] A fish. [yawns] And a nap. [small voice] And I want my legs back.\n\n[whining] Nothing is so boring, Whisker!\n\n[laughing] My legs came back! And nobody's even racing! [warmly] Did you have a snack today? Did you have a nap? [excited] Then ready, set, zoom!"
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[gently] Little one, you look so tired. [warmly] I saved you a warm spot. Just for a minute?",
+    "file": "eleven/mp3/whisker_d1778929813d7408.mp3"
+   },
+   {
+    "id": "w2a",
+    "text": "[gently] I saw. [softly] I wanted to run out there, and carry you home.",
+    "file": "eleven/mp3/whisker_31e261d3fe271f1a.mp3"
+   },
+   {
+    "id": "w2s1",
+    "text": "[softly] When I was young, I chased pigeons. All day long. No dinner. No nap. [chuckles] And I fell asleep in a gutter, with a pigeon sitting on my head.",
+    "file": "eleven/mp3/whisker_e4adce806bb05d90.mp3"
+   },
+   {
+    "id": "w3a",
+    "text": "[softly] Of course you did. I'd have liked it, too. [gently] And what do you want right now?",
+    "file": "eleven/mp3/whisker_2e812e317f03750f.mp3"
+   },
+   {
+    "id": "w4a",
+    "text": "[chuckles] Fish, I have. [warmly] Nap, I will keep watch. And your legs will come home by themselves. You will see.",
+    "file": "eleven/mp3/whisker_29a0c3aa951139c1.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[warmly] Run as fast as you like, little one. [softly] And when you're tired, come home. I'll keep your spot warm.",
+    "file": "eleven/mp3/whisker_0df0f42e76dee8d3.mp3"
+   }
+  ],
+  "prompt": "[gently] Little one, you look so tired. [warmly] I saved you a warm spot. Just for a minute?\n\n[gently] I saw. [softly] I wanted to run out there, and carry you home.\n\n[softly] When I was young, I chased pigeons. All day long. No dinner. No nap. [chuckles] And I fell asleep in a gutter, with a pigeon sitting on my head.\n\n[softly] Of course you did. I'd have liked it, too. [gently] And what do you want right now?\n\n[chuckles] Fish, I have. [warmly] Nap, I will keep watch. And your legs will come home by themselves. You will see.\n\n[warmly] Run as fast as you like, little one. [softly] And when you're tired, come home. I'll keep your spot warm."
+ },
+ {
+  "role": "bruno",
+  "voice_id": "HL5gV63zyFQqj0CXhajI",
+  "lines": [
+   {
+    "id": "b1",
+    "text": "[shouting] Ready! Set! Go!",
+    "file": "eleven/mp3/bruno_1eb74080b72954ab.mp3"
+   }
+  ],
+  "prompt": "[shouting] Ready! Set! Go!"
+ }
+]

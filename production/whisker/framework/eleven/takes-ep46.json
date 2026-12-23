@@ -1,0 +1,224 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[playfully] This is a bag. A very, very small bag. [whispers] And it told a cat what to do.",
+    "file": "eleven/mp3/narrator_97e7e48938e07b34.mp3"
+   },
+   {
+    "id": "co3",
+    "text": "[whispers] And Tiger sat. And Tiger stayed. [worried] And when he wanted to go home... his paws wouldn't go.",
+    "file": "eleven/mp3/narrator_bfc099ecb04e05e2.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[warmly] Sultan had been away, on a holiday. And he came back with a little paper bag.",
+    "file": "eleven/mp3/narrator_006bff444b433094.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[whispers] So Tiger had a little sniff. [laughing] And then he was upside down!",
+    "file": "eleven/mp3/narrator_66201b2e1cc442f1.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[laughing] It was tickly. And it was giggly. And it was the funniest thing in the whole wide world.",
+    "file": "eleven/mp3/narrator_34ae89ff1f0744c0.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[playfully] And the next morning, guess who was at the window?",
+    "file": "eleven/mp3/narrator_48969834837f7b57.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[softly] There was a bit more. [whispers] And then, a bit less.",
+    "file": "eleven/mp3/narrator_4d8abaa6c08b0f0a.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[amused] And then Sultan had an idea.",
+    "file": "eleven/mp3/narrator_d6b0e7d3c3a9aea6.mp3"
+   },
+   {
+    "id": "n8",
+    "text": "[sad] And soon, Tiger didn't go anywhere at all. He just sat, and looked up at the bag.",
+    "file": "eleven/mp3/narrator_22a51192e17f2131.mp3"
+   },
+   {
+    "id": "n9",
+    "text": "[whispers] And it wasn't even tickly any more.",
+    "file": "eleven/mp3/narrator_cb4e9bab5ce88992.mp3"
+   },
+   {
+    "id": "n11",
+    "text": "[softly] And one evening, Whisker came, and sat down next to him. For a long, long time.",
+    "file": "eleven/mp3/narrator_89f878836ed605a9.mp3"
+   },
+   {
+    "id": "n12",
+    "text": "[whispers] Tiger opened his mouth. [sad] And nothing came out. There was only the bag.",
+    "file": "eleven/mp3/narrator_2dee5c6697a10a1b.mp3"
+   },
+   {
+    "id": "n13",
+    "text": "[whispers] Tiger looked up. The bag went this way. And Tiger's head went this way. [surprised] And the bag went that way. And so did Tiger's head!",
+    "file": "eleven/mp3/narrator_ee3f9d2c0e07d6b9.mp3"
+   },
+   {
+    "id": "n15",
+    "text": "[whispers] Sultan shook the bag. Shake, shake, shake. [breathless] And Tiger pulled... and he pulled... [excited] and he turned around!",
+    "file": "eleven/mp3/narrator_c375e9550ae67385.mp3"
+   },
+   {
+    "id": "n16",
+    "text": "[softly] The first night was hard. So Whisker stayed awake, too. [warmly] And the next night was a little bit easier.",
+    "file": "eleven/mp3/narrator_6f3424a186926489.mp3"
+   },
+   {
+    "id": "n17",
+    "text": "[warmly] And then one evening, there was Tiger. Up on the wall, with मेघ, and मिठू, and everybody.",
+    "file": "eleven/mp3/narrator_f2d4849b495beb46.mp3"
+   },
+   {
+    "id": "n18",
+    "text": "[whispers] And the sky was orange again.",
+    "file": "eleven/mp3/narrator_240b5a25edaa05bd.mp3"
+   }
+  ],
+  "prompt": "[playfully] This is a bag. A very, very small bag. [whispers] And it told a cat what to do.\n\n[whispers] And Tiger sat. And Tiger stayed. [worried] And when he wanted to go home... his paws wouldn't go.\n\n[warmly] Sultan had been away, on a holiday. And he came back with a little paper bag.\n\n[whispers] So Tiger had a little sniff. [laughing] And then he was upside down!\n\n[laughing] It was tickly. And it was giggly. And it was the funniest thing in the whole wide world.\n\n[playfully] And the next morning, guess who was at the window?\n\n[softly] There was a bit more. [whispers] And then, a bit less.\n\n[amused] And then Sultan had an idea.\n\n[sad] And soon, Tiger didn't go anywhere at all. He just sat, and looked up at the bag.\n\n[whispers] And it wasn't even tickly any more.\n\n[softly] And one evening, Whisker came, and sat down next to him. For a long, long time.\n\n[whispers] Tiger opened his mouth. [sad] And nothing came out. There was only the bag.\n\n[whispers] Tiger looked up. The bag went this way. And Tiger's head went this way. [surprised] And the bag went that way. And so did Tiger's head!\n\n[whispers] Sultan shook the bag. Shake, shake, shake. [breathless] And Tiger pulled... and he pulled... [excited] and he turned around!\n\n[softly] The first night was hard. So Whisker stayed awake, too. [warmly] And the next night was a little bit easier.\n\n[warmly] And then one evening, there was Tiger. Up on the wall, with मेघ, and मिठू, and everybody.\n\n[whispers] And the sky was orange again."
+ },
+ {
+  "role": "sultan",
+  "voice_id": "8JCUMl9Ev0c6NwL19LvI",
+  "lines": [
+   {
+    "id": "co2",
+    "text": "[smugly] Sit! And stay!",
+    "file": "eleven/mp3/sultan_70fa52801cbdaf4a.mp3"
+   },
+   {
+    "id": "s1",
+    "text": "[proudly] A present. It is called catnip. [warmly] Try it.",
+    "file": "eleven/mp3/sultan_3800f7b8f41d7d8c.mp3"
+   },
+   {
+    "id": "s2",
+    "text": "[smugly] Sit! Roll over! And now, fetch the bottle cap!",
+    "file": "eleven/mp3/sultan_af473ac63e9cb112.mp3"
+   }
+  ],
+  "prompt": "[smugly] Sit! And stay!\n\n[proudly] A present. It is called catnip. [warmly] Try it.\n\n[smugly] Sit! Roll over! And now, fetch the bottle cap!"
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "t1",
+    "text": "[excited] Is there any more?",
+    "file": "eleven/mp3/tiger_d7e6d99d447105d7.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[quietly] Later.",
+    "file": "eleven/mp3/tiger_31a1744860055bbd.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[quietly] Not now.",
+    "file": "eleven/mp3/tiger_6d82482620cf4b49.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[quietly] I've been busy.",
+    "file": "eleven/mp3/tiger_fa0bfbad8563f254.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[crying] I want to go home, Whisker. [small voice] But my paws won't go.",
+    "file": "eleven/mp3/tiger_128a0c3ecc3a1c0b.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[surprised] Nine days?",
+    "file": "eleven/mp3/tiger_9bdfb928b7cf5932.mp3"
+   },
+   {
+    "id": "t7",
+    "text": "[curious] Is there something that always tells you, one more, one more? [playfully] I said, hey, little bag! I'm the boss of my paws! [giggles] And my paws said, hurray!",
+    "file": "eleven/mp3/tiger_20a4d268bf5095e9.mp3"
+   }
+  ],
+  "prompt": "[excited] Is there any more?\n\n[quietly] Later.\n\n[quietly] Not now.\n\n[quietly] I've been busy.\n\n[crying] I want to go home, Whisker. [small voice] But my paws won't go.\n\n[surprised] Nine days?\n\n[curious] Is there something that always tells you, one more, one more? [playfully] I said, hey, little bag! I'm the boss of my paws! [giggles] And my paws said, hurray!"
+ },
+ {
+  "role": "megh",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "lines": [
+   {
+    "id": "g1",
+    "text": "[cheerfully] We're going to the river! Are you coming?",
+    "file": "eleven/mp3/megh_b64ecafbfa7a7809.mp3"
+   }
+  ],
+  "prompt": "[cheerfully] We're going to the river! Are you coming?"
+ },
+ {
+  "role": "kitten",
+  "voice_id": "XvLoeRMiL61xTijlXYxl",
+  "lines": [
+   {
+    "id": "m1",
+    "text": "[hopefully] Tiger? Do you want to play bottle cap?",
+    "file": "eleven/mp3/kitten_e625cce50b1167d8.mp3"
+   }
+  ],
+  "prompt": "[hopefully] Tiger? Do you want to play bottle cap?"
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[gently] We miss you, up on the wall.",
+    "file": "eleven/mp3/whisker_ef5f0e2abea00c4e.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[curious] Ooh. Busy doing what?",
+    "file": "eleven/mp3/whisker_d31c9b5974e64b75.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[gently] Can I ask you a funny question? [curious] Have you got the bag? [whispers] Or has the bag got you?",
+    "file": "eleven/mp3/whisker_83d9552e2fb9eaa9.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[softly] I know, little one. [amused] I had a fish tin, once. An empty one. I licked it for nine days.",
+    "file": "eleven/mp3/whisker_db95f7b06087ad75.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[chuckles] I missed two birthdays, and a wedding.",
+    "file": "eleven/mp3/whisker_5f2aa437e6f5421d.mp3"
+   },
+   {
+    "id": "w6",
+    "text": "[warmly] The sun is going down. I'm going up to see it. [softly] There's a warm place, right next to me.",
+    "file": "eleven/mp3/whisker_889245f48fc48e44.mp3"
+   },
+   {
+    "id": "w7",
+    "text": "[amused] I still have that tin, you know. [warmly] I keep a flower in it.",
+    "file": "eleven/mp3/whisker_8ab80308225aa4f7.mp3"
+   }
+  ],
+  "prompt": "[gently] We miss you, up on the wall.\n\n[curious] Ooh. Busy doing what?\n\n[gently] Can I ask you a funny question? [curious] Have you got the bag? [whispers] Or has the bag got you?\n\n[softly] I know, little one. [amused] I had a fish tin, once. An empty one. I licked it for nine days.\n\n[chuckles] I missed two birthdays, and a wedding.\n\n[warmly] The sun is going down. I'm going up to see it. [softly] There's a warm place, right next to me.\n\n[amused] I still have that tin, you know. [warmly] I keep a flower in it."
+ }
+]

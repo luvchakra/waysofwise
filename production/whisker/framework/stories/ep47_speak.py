@@ -591,7 +591,7 @@ EP.shot('best', lines=['k2'], pre=0.2, post=0.4, tint=WARM, **BASE,
                     Tg(), Mg()])
 
 EP.shot('shine', lines=['n2'], pre=0.2, post=0.2, tint=WARM, **BASE, sfx=[(0.6, 'chime'), (AT('n2', 0.8), 'pop')],
-        cam=move((640, 1470, 2.7), (650, 1440, 2.2), 2.5, 6.0),
+        cam=move((640, 1330, 1.9), (650, 1320, 1.75), 2.5, 6.0),
         props_back=[WALL, Ks(talk=0, mouth=lambda tl, d: 0.5 + 0.5 * math.sin(tl * 9), paw_raise=0.7),
                     Tg(eye_open=1.3), ('sparkle', T_GR[0], T_GR[1] - 150, 0.85, dict(a=lambda tl, d: 1 - smooth((tl - at('n2', 0.5)) / 0.5)))],
         props_front=[('veil', 0, 0, 1.0, dict(a=lambda tl, d: 0.18 * smooth((tl - at('n2', 0.42)) / 0.4), col=(0.9, 0.5, 0.2))),
@@ -635,7 +635,7 @@ EP.shot('dash', lines=['n5b'], pre=0.2, post=0.2, tod='sunset', tint=GOLD, **BAS
                     ('rat47', RUNX, RUNY, 0.8, dict(face=-1, run=1.0))])
 
 EP.shot('getit', lines=['m2'], pre=0.1, post=0.2, tod='sunset', tint=GOLD, **BASE,
-        cam=move((820, 1480, 2.0), (810, 1470, 2.15), shake=0.2),
+        cam=move((800, 1330, 1.6), (795, 1330, 1.7), shake=0.2),
         props_back=[WALL, Ks(look=(-0.6, 0.6), smile=0.0, brows=-0.4, eye_open=1.2),
                     Tg(872, 1640, look=(-0.2, -0.8), smile=0.6),
                     Mg(968, lambda tl, d: 1690 - abs(math.sin(tl * 9)) * 26, look=(-0.6, -0.8), eye_open=1.35, fur_spiky=0.5)])
@@ -776,4 +776,4 @@ soften(EP, 'look', 'shine', 'trot')
 
 # the 2:59 download copy
 from whisker import rules  # noqa: E402
-rules.reel_cut(EP, shots=('ooh', 'best', 'amazing'), hold={'quiet_one': 2.2, 'end': 1.8})
+rules.reel_cut(EP, shots=('ooh', 'best', 'amazing', 'eat'), hold={'quiet_one': 2.2, 'end': 1.8})

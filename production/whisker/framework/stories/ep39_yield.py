@@ -1079,4 +1079,4 @@ soften(EP, 'swipe', 'washing', 'splash')
 
 # the 2:59 download copy
 from whisker import rules  # noqa: E402
-rules.reel_cut(EP, shots=('sun', 'share', 'busy', 'confused'), hold={'ask': 2.2, 'end': 1.8})
+rules.reel_cut(EP, shots=('sun', 'limp', 'detour', 'share', 'busy', 'confused'), hold={'ask': 2.2, 'end': 1.8})

@@ -1,0 +1,214 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[whispers] One morning, Tiger told a secret. [amused] Just one little secret, to just one little cat.",
+    "file": "eleven/mp3/narrator_4c48ae822894d836.mp3"
+   },
+   {
+    "id": "co2",
+    "text": "[playfully] And by the evening, it was everywhere. [softly] And it had grown!",
+    "file": "eleven/mp3/narrator_c3fe5ff2e8ef4a85.mp3"
+   },
+   {
+    "id": "co3",
+    "text": "[whispers] And then, round the corner... came Bruno.",
+    "file": "eleven/mp3/narrator_5c43aa8b1b24721e.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[playfully] Tiger had a secret, and it was wriggling to get out.",
+    "file": "eleven/mp3/narrator_7c9ba381e5567ed1.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[softly] Last night, all the lights had gone out. [whispers] And under the tailor's step, Tiger saw somebody shaking. [surprised] It was Bruno. Big, strong Bruno!",
+    "file": "eleven/mp3/narrator_0572cf593c9638a2.mp3"
+   },
+   {
+    "id": "n2b",
+    "text": "[gently] Bruno was scared of the dark.",
+    "file": "eleven/mp3/narrator_9b39e2dfbc90dcd9.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[softly] And by the evening, the whole alley knew.",
+    "file": "eleven/mp3/narrator_934bf50aac14b4d2.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[softly] Bruno came walking past the wall. All the cats went quiet. [whispers] And then... somebody giggled.",
+    "file": "eleven/mp3/narrator_e53523f2af9072ee.mp3"
+   },
+   {
+    "id": "n5a",
+    "text": "[sadly] Bruno's ears went flat.",
+    "file": "eleven/mp3/narrator_adf74e1dff6cb566.mp3"
+   },
+   {
+    "id": "n5b",
+    "text": "[softly] And the next day, he didn't come out at all.",
+    "file": "eleven/mp3/narrator_c0ac0ea9ed374baf.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[gently] Tiger's tummy felt all funny.",
+    "file": "eleven/mp3/narrator_f6d52fa5d5c82bf1.mp3"
+   },
+   {
+    "id": "n7",
+    "text": "[softly] Whisker didn't say yes, and he didn't say no. [playfully] He went behind the dustbins, and he came back pulling an old cushion.",
+    "file": "eleven/mp3/narrator_a321774ca2e5b4bc.mp3"
+   },
+   {
+    "id": "n8",
+    "text": "[excited] So Tiger did. One, two, three... whoosh!",
+    "file": "eleven/mp3/narrator_d52e5ae307692a10.mp3"
+   },
+   {
+    "id": "n9",
+    "text": "[laughs] Fluff! Fluff on the washing. Fluff on the wall. Fluff all the way down the lane. [amused] And one bit that मिठू couldn't catch.",
+    "file": "eleven/mp3/narrator_a52b6329ee91fe8c.mp3"
+   },
+   {
+    "id": "n10",
+    "text": "[softly] Tiger stayed on the roof for a long time, thinking.",
+    "file": "eleven/mp3/narrator_076bd7f7fc23eb91.mp3"
+   },
+   {
+    "id": "n11a",
+    "text": "[whispers] And that night, the lights went out again.",
+    "file": "eleven/mp3/narrator_8ed93a8cc4a9a7a8.mp3"
+   },
+   {
+    "id": "n11b",
+    "text": "[softly] Tiger went down to the tailor's step, all by himself. Somebody big was there, breathing very fast. [gently] And Tiger lay down beside him.",
+    "file": "eleven/mp3/narrator_e7963504d8dfd91f.mp3"
+   },
+   {
+    "id": "n12",
+    "text": "[softly] So they breathed together, in... and out. [whispers] And the dark wasn't quite so big.",
+    "file": "eleven/mp3/narrator_013b857cad3c00aa.mp3"
+   }
+  ],
+  "prompt": "[whispers] One morning, Tiger told a secret. [amused] Just one little secret, to just one little cat.\n\n[playfully] And by the evening, it was everywhere. [softly] And it had grown!\n\n[whispers] And then, round the corner... came Bruno.\n\n[playfully] Tiger had a secret, and it was wriggling to get out.\n\n[softly] Last night, all the lights had gone out. [whispers] And under the tailor's step, Tiger saw somebody shaking. [surprised] It was Bruno. Big, strong Bruno!\n\n[gently] Bruno was scared of the dark.\n\n[softly] And by the evening, the whole alley knew.\n\n[softly] Bruno came walking past the wall. All the cats went quiet. [whispers] And then... somebody giggled.\n\n[sadly] Bruno's ears went flat.\n\n[softly] And the next day, he didn't come out at all.\n\n[gently] Tiger's tummy felt all funny.\n\n[softly] Whisker didn't say yes, and he didn't say no. [playfully] He went behind the dustbins, and he came back pulling an old cushion.\n\n[excited] So Tiger did. One, two, three... whoosh!\n\n[laughs] Fluff! Fluff on the washing. Fluff on the wall. Fluff all the way down the lane. [amused] And one bit that मिठू couldn't catch.\n\n[softly] Tiger stayed on the roof for a long time, thinking.\n\n[whispers] And that night, the lights went out again.\n\n[softly] Tiger went down to the tailor's step, all by himself. Somebody big was there, breathing very fast. [gently] And Tiger lay down beside him.\n\n[softly] So they breathed together, in... and out. [whispers] And the dark wasn't quite so big."
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "t1",
+    "text": "[whispers] मेघ! Don't tell anyone. [excited] Bruno is scared of the dark!",
+    "file": "eleven/mp3/tiger_3377d664683959c6.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[small voice] I only said it to मेघ. Just once. [sadly] Can I put it back?",
+    "file": "eleven/mp3/tiger_33274e3288667c8e.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[laughs] No! It's gone everywhere!",
+    "file": "eleven/mp3/tiger_f231db087d3b1fc7.mp3"
+   },
+   {
+    "id": "t3b",
+    "text": "[small voice] Oh. [softly] Like Bruno's secret.",
+    "file": "eleven/mp3/tiger_f93bd5357b2eb5c3.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[softly] I'm sorry, Bruno. [whispers] I'm scared of the dark, too. Can I stay here?",
+    "file": "eleven/mp3/tiger_b943028a8b0a058f.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[happily] That one's Bruno's. Ask him!",
+    "file": "eleven/mp3/tiger_9c362dd1a337c4ea.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[giggles] Does a secret ever tickle your tongue? Mine does! [whispers] Bruno says I can tell you this one. [giggles] He snores!",
+    "file": "eleven/mp3/tiger_b8968b41ac018d0c.mp3"
+   }
+  ],
+  "prompt": "[whispers] मेघ! Don't tell anyone. [excited] Bruno is scared of the dark!\n\n[small voice] I only said it to मेघ. Just once. [sadly] Can I put it back?\n\n[laughs] No! It's gone everywhere!\n\n[small voice] Oh. [softly] Like Bruno's secret.\n\n[softly] I'm sorry, Bruno. [whispers] I'm scared of the dark, too. Can I stay here?\n\n[happily] That one's Bruno's. Ask him!\n\n[giggles] Does a secret ever tickle your tongue? Mine does! [whispers] Bruno says I can tell you this one. [giggles] He snores!"
+ },
+ {
+  "role": "megh",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "lines": [
+   {
+    "id": "m1",
+    "text": "[whispers] कालू! Don't tell anyone. Bruno cries in the dark!",
+    "file": "eleven/mp3/megh_ea4aac53d3a2d8b5.mp3"
+   },
+   {
+    "id": "m2",
+    "text": "[curious] Tiger! What did Bruno say to you last night?",
+    "file": "eleven/mp3/megh_1d063be5b0e1a020.mp3"
+   }
+  ],
+  "prompt": "[whispers] कालू! Don't tell anyone. Bruno cries in the dark!\n\n[curious] Tiger! What did Bruno say to you last night?"
+ },
+ {
+  "role": "kaalu30",
+  "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+  "lines": [
+   {
+    "id": "k1",
+    "text": "[whispers] केसर! Don't tell anyone. [amused] Bruno cries for his mummy when the lights go out!",
+    "file": "eleven/mp3/kaalu30_d5c8f7c66afe885b.mp3"
+   }
+  ],
+  "prompt": "[whispers] केसर! Don't tell anyone. [amused] Bruno cries for his mummy when the lights go out!"
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1",
+    "text": "[warmly] Bring this up to the roof with me. [amused] And give it a really good shake.",
+    "file": "eleven/mp3/whisker_5432130933925c0a.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[amused] Now, can you put it all back?",
+    "file": "eleven/mp3/whisker_8154c9efec86d803.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[softly] I let one fly away once, too. It was my best friend's. [gently] I never could catch it. [warmly] So I went and sat with him.",
+    "file": "eleven/mp3/whisker_3ebd9ce1db041031.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[amused] I've got a secret, too. [whispers] It's about a fish. [chuckles] And I'm keeping it.",
+    "file": "eleven/mp3/whisker_769a056db825d0d4.mp3"
+   }
+  ],
+  "prompt": "[warmly] Bring this up to the roof with me. [amused] And give it a really good shake.\n\n[amused] Now, can you put it all back?\n\n[softly] I let one fly away once, too. It was my best friend's. [gently] I never could catch it. [warmly] So I went and sat with him.\n\n[amused] I've got a secret, too. [whispers] It's about a fish. [chuckles] And I'm keeping it."
+ },
+ {
+  "role": "bruno",
+  "voice_id": "HL5gV63zyFQqj0CXhajI",
+  "lines": [
+   {
+    "id": "b1",
+    "text": "[gruffly] What do you want?",
+    "file": "eleven/mp3/bruno_8a83c990549c37cc.mp3"
+   },
+   {
+    "id": "b2",
+    "text": "[gently] Hmm. [softly] Move up, then.",
+    "file": "eleven/mp3/bruno_97ff358201dae1a2.mp3"
+   }
+  ],
+  "prompt": "[gruffly] What do you want?\n\n[gently] Hmm. [softly] Move up, then."
+ }
+]

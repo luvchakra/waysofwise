@@ -482,10 +482,10 @@ def W_(**k):
 
 # 0 cold open: the small bag, and who tells whom
 follow_bag = lambda amp, w: (lambda tl, d: (0.9 * math.sin(tl * w), -0.75))
-EP.shot('cold1', lines=['co1', 'co2'], pre=0.5, gap=0.4, post=0.3, tint=EVE, music='playful', **HB, cam=move((HOLD[0] + 20, 1000, 1.9), (590, 1080, 1.3)),
+EP.shot('cold1', lines=['co1', 'co2'], pre=0.5, gap=0.4, post=0.3, tint=EVE, music='playful', **HB, cam=move((590, 1035, 1.12), (590, 1020, 1.25)),
         props_back=[HOUSE(eve=0.5, s_look=(0.3, 0.85), s_smile=0.7, s_eye=0.6, s_paw=0.9)], props_front=[DANGLE(22, 2.2)],
         actors=[T_(look=follow_bag(22, 2.2), eye=1.1, tail=0.4)])
-EP.shot('cliffhanger', lines=['co3'], pre=0.3, post=1.2, tint=EVE, music='tension', **HB, cam=move((580, 1200, 1.2), (TG[0], 1400, 1.9)),
+EP.shot('cliffhanger', lines=['co3'], pre=0.3, post=1.2, tint=EVE, music='tension', **HB, cam=move((590, 1030, 1.2), (590, 1005, 1.34)),
         props_back=[HOUSE(eve=0.5, s_look=(0.3, 0.85), s_smile=0.8, s_eye=0.6, s_paw=0.9)], props_front=[DANGLE(22, 2.2)],
         actors=[T_(look=lambda tl, d: (0.9 * math.sin(tl * 2.2), -0.75) if tl < L0('cliffhanger', 'co3', 0.55) else (0.0, 0.9), eye=1.05,
                    brows=lambda tl, d: -0.9 * smooth((tl - L0('cliffhanger', 'co3', 0.5)) / 0.6), smile=-0.3, tail=0.2,
@@ -643,7 +643,7 @@ EP.shot('mithu', lines=['m1', 't3'], pre=0.5, gap=0.5, post=1.6, tint=DAY, **HB,
 # 11 by the end of the week: days pass, the colour drains
 days = lambda tl, d: 0.5 - 0.5 * math.cos(tl * 2 * math.pi / 3.2)
 EP.shot('week', lines=['n8', 'n9'], pre=0.5, gap=0.4, post=1.0, tint=MORN, fade=True, **HB,
-        cam=move((540, 1160, 1.08), (550, 1230, 1.2)),
+        cam=move((540, 1070, 1.08), (550, 1230, 1.2)),
         props_back=[HOUSE(eve=days, s_on=lambda tl, d: 1.0 if (tl % 6.4) < 3.6 else 0.0, s_look=(-0.6, 0.1), s_smile=0.0, s_eye=0.5)],
         props_front=[GREY(ease(0.3, 0.7)), ('thinkb', TG[0] - 70, GROUND - 150, 0.9, dict(a=lambda tl, d: smooth((tl - L0('week', 'n9', 0.0)) / 0.8)))],
         actors=[Actor('tiger', 'curl', at=(TG[0] - 20, GROUND), scale=CAT, eye=0.8, head_lift=0.6, look=(0.1, -0.9))])
@@ -681,7 +681,7 @@ EP.shot('whom', lines=['w3'], pre=0.5, post=0.7, tint=EVE, **HB,
 
 # 17 Sultan dangles the bag between the bars, smirking; and there is the leash
 EP.shot('smirk', lines=['n13'], pre=0.4, post=1.0, tint=EVE, **HB,
-        cam=move((580, 1060, 1.3), (590, 1010, 1.42)), sfx=[(0.3, 'rustle'), (at('smirk', 'n13', 0.6), 'rustle')],
+        cam=move((580, 1010, 1.3), (590, 955, 1.42)), sfx=[(0.3, 'rustle'), (at('smirk', 'n13', 0.6), 'rustle')],
         props_back=[HOUSE(**EV, s_look=(0.3, 0.9), s_smile=0.9, s_eye=0.55, s_brows=0.4, s_paw=0.9, s_tilt=0.07)],
         props_front=[DANGLE(24, 3.0), GREY(0.5),
                      ('leash', lambda tl, d: HOLD[0] + 60 + swing(tl, d, 24, 3.0), HOLD[1] + 205, 1.0,

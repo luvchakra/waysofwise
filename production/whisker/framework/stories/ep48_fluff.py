@@ -906,7 +906,7 @@ SHOT('walk', lines=['n4'], pre=0.2, post=0.9, tod='sunset', tint=WARM, **BASE,
      props_front=HEES)
 
 SHOT('flat', lines=['n5a'], pre=0.2, post=0.5, tod='sunset', tint=WARM, music='sad', **BASE,
-     cam=move((560, 1560, 2.5), (560, 1575, 2.8)),
+     cam=move((560, 1470, 1.75), (560, 1500, 1.95)),
      props_back=[('lowwall', 440, WALLY, 1.0, dict(w=700, h=250))] + [
                      C(c, 'sit', x_, WALLY - 16, 0.56, talk=0, look=(0.2, 0.8), eye_open=0.8) for c, x_ in ROW] + [
                  C('bruno', 'sit', 560, 1790, 0.86, talk=0, flat=sm(0.5, 1.0, 0.0, 1.2), brows=-1.0, eye_open=sm(1.0, 0.55, 0.5, 2.0),
@@ -1075,4 +1075,4 @@ soften(EP, 'tickle')
 
 # the 2:59 download copy
 from whisker import rules  # noqa: E402
-rules.reel_cut(EP, shots=('scared', 'gone', 'long'), hold={'tickle': 2.2, 'end': 1.8})
+rules.reel_cut(EP, shots=('secret', 'scared', 'gone', 'long'), hold={'tickle': 2.2, 'end': 1.8})

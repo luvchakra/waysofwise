@@ -670,7 +670,7 @@ def pop(t0):
 EP.shot('cold1', lines=['co1'], pre=0.4, post=0.3, music='tension', tint=COOL, **BASE, cam=move((520, 1150, 2.6), (508, 1146, 3.2)),
         props_back=[st(1.0, 1.0)] + BACK,
         actors=[T(look=lambda tl, d: (0.2, 0.1) if tl < d * 0.6 else EYES, head_dy=lambda tl, d: -abs(math.sin(tl * 6.0)) * 7, **CROSS), Wk(eye=0.1, head_lift=0.1)])
-EP.shot('cliffhanger', lines=['co2'], pre=0.3, post=1.2, tint=COOL, **BASE, cam=move((590, 1130, 2.0), (380, 1500, 2.5), 2.0, 9.0),
+EP.shot('cliffhanger', lines=['co2'], pre=0.3, post=1.2, tint=COOL, **BASE, cam=move((590, 1130, 2.0), (420, 1330, 1.7), 4.0, 9.0),
         props_back=[st(1.0, 0.8)] + BACK,
         actors=[T(look=(0.0, 0.3), **CROSS), Wk(eye=0.6, head_lift=0.5, look=lambda tl, d: (lerp(-0.7, -0.9, smooth((tl - 2) / 2)), lerp(-0.1, 0.9, smooth((tl - 2) / 2))))])
 intro_slot(EP, tint=COOL, **BASE, props_back=BACK)

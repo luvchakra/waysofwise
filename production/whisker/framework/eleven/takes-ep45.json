@@ -1,0 +1,200 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[playfully] Scritch. Scratch. Scritch. [whispers] Every single morning, somebody scratched up Amma's fish basket.",
+    "file": "eleven/mp3/narrator_7c7df678b0ebd7ee.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[warmly] Up on the back wall, there was a tiny little path.",
+    "file": "eleven/mp3/narrator_6cd2a47863e3bc18.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[whispers] It was smooth. It was shiny. And it was just as wide as one cat.",
+    "file": "eleven/mp3/narrator_33cec0a6562c1e2b.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[playfully] And the next morning... [surprised] oh dear. Somebody was shouting.",
+    "file": "eleven/mp3/narrator_ca664e1f3728bf2d.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[gasps] अम्मा held up her fish basket. [amused] One side was all spaghetti.",
+    "file": "eleven/mp3/narrator_dd102cfc2734dbe8.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[playfully] Because every morning, Tiger trotted past. And every morning... scritch, scratch, scritch.",
+    "file": "eleven/mp3/narrator_ae687f99133d8347.mp3"
+   },
+   {
+    "id": "n6",
+    "text": "[whispers] He didn't even decide to do it. [amused] His paws just went.",
+    "file": "eleven/mp3/narrator_8848c09fd43d05f5.mp3"
+   },
+   {
+    "id": "n7",
+    "text": "[whispers] And there, by the tailor's step, was an old wooden post. Nobody ever scratched it.",
+    "file": "eleven/mp3/narrator_31be21dc9fc8c4bf.mp3"
+   },
+   {
+    "id": "n8",
+    "text": "[playfully] On the first day, Tiger forgot. Scritch, scratch... [shouting] Splat! [laughing] A tomato!",
+    "file": "eleven/mp3/narrator_663a20a683562f0d.mp3"
+   },
+   {
+    "id": "n9",
+    "text": "[playfully] On the second day, he remembered. [amused] In the middle.",
+    "file": "eleven/mp3/narrator_431edebfbc71a362.mp3"
+   },
+   {
+    "id": "n10a",
+    "text": "[whispers] On the third day, he stopped. His paws went twitch, twitch, twitch. [excited] And he turned left!",
+    "file": "eleven/mp3/narrator_545cdcf69616de1d.mp3"
+   },
+   {
+    "id": "n10b",
+    "text": "[amused] The post was hard. The post was boring. [softly] It felt all wrong.",
+    "file": "eleven/mp3/narrator_c024e2facbb19705.mp3"
+   },
+   {
+    "id": "n11",
+    "text": "[warmly] But he came back on the fourth day. And the fifth. [excited] And the twentieth!",
+    "file": "eleven/mp3/narrator_805e206a92fa771a.mp3"
+   },
+   {
+    "id": "n12a",
+    "text": "[softly] And then, one morning, Tiger was having a lovely long scratch. [surprised] And he stopped. He was at the post!",
+    "file": "eleven/mp3/narrator_e17c127727ed0bff.mp3"
+   },
+   {
+    "id": "n13",
+    "text": "[whispers] And on the old wood, there was a little shiny patch. [softly] Just as wide as two small paws.",
+    "file": "eleven/mp3/narrator_e9fd80f0d5085634.mp3"
+   },
+   {
+    "id": "n14",
+    "text": "[happily] And along came अम्मा, with a brand new basket. [warmly] And a fish head, for somebody with very good paws.",
+    "file": "eleven/mp3/narrator_2ff15fc580642f33.mp3"
+   }
+  ],
+  "prompt": "[playfully] Scritch. Scratch. Scritch. [whispers] Every single morning, somebody scratched up Amma's fish basket.\n\n[warmly] Up on the back wall, there was a tiny little path.\n\n[whispers] It was smooth. It was shiny. And it was just as wide as one cat.\n\n[playfully] And the next morning... [surprised] oh dear. Somebody was shouting.\n\n[gasps] अम्मा held up her fish basket. [amused] One side was all spaghetti.\n\n[playfully] Because every morning, Tiger trotted past. And every morning... scritch, scratch, scritch.\n\n[whispers] He didn't even decide to do it. [amused] His paws just went.\n\n[whispers] And there, by the tailor's step, was an old wooden post. Nobody ever scratched it.\n\n[playfully] On the first day, Tiger forgot. Scritch, scratch... [shouting] Splat! [laughing] A tomato!\n\n[playfully] On the second day, he remembered. [amused] In the middle.\n\n[whispers] On the third day, he stopped. His paws went twitch, twitch, twitch. [excited] And he turned left!\n\n[amused] The post was hard. The post was boring. [softly] It felt all wrong.\n\n[warmly] But he came back on the fourth day. And the fifth. [excited] And the twentieth!\n\n[softly] And then, one morning, Tiger was having a lovely long scratch. [surprised] And he stopped. He was at the post!\n\n[whispers] And on the old wood, there was a little shiny patch. [softly] Just as wide as two small paws.\n\n[happily] And along came अम्मा, with a brand new basket. [warmly] And a fish head, for somebody with very good paws."
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "co2",
+    "text": "[whispers] It wasn't me. [small voice] It was my paws.",
+    "file": "eleven/mp3/tiger_382cc8308ded4a5b.mp3"
+   },
+   {
+    "id": "t1",
+    "text": "[curious] Who made that?",
+    "file": "eleven/mp3/tiger_56ad5d8226064a96.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[laughing] You didn't make it! You only walked!",
+    "file": "eleven/mp3/tiger_24d892a57e2b6b1f.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[crying] I don't mean to, Whisker! It's my paws! [small voice] They did it again.",
+    "file": "eleven/mp3/tiger_c165f6e616e02abb.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[small voice] Can I un-walk it?",
+    "file": "eleven/mp3/tiger_fd1e460ccfd8b00c.mp3"
+   },
+   {
+    "id": "tp",
+    "text": "[thoughtful] So... not the basket. [excited] Left! To the post! And scratch there!",
+    "file": "eleven/mp3/tiger_5ad504c15d04681c.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[astonished] Whisker! My paws did it again! [laughing] They did the good one!",
+    "file": "eleven/mp3/tiger_4b3055763ed8208d.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[curious] What do your paws do, all by themselves? [playfully] Mine go tip, tap, tip. [giggles] Oh! They're taking me to breakfast!",
+    "file": "eleven/mp3/tiger_df3a9af5c21b5d0f.mp3"
+   }
+  ],
+  "prompt": "[whispers] It wasn't me. [small voice] It was my paws.\n\n[curious] Who made that?\n\n[laughing] You didn't make it! You only walked!\n\n[crying] I don't mean to, Whisker! It's my paws! [small voice] They did it again.\n\n[small voice] Can I un-walk it?\n\n[thoughtful] So... not the basket. [excited] Left! To the post! And scratch there!\n\n[astonished] Whisker! My paws did it again! [laughing] They did the good one!\n\n[curious] What do your paws do, all by themselves? [playfully] Mine go tip, tap, tip. [giggles] Oh! They're taking me to breakfast!"
+ },
+ {
+  "role": "amma",
+  "voice_id": "n0MOLNKA3iF53bhcIQ8y",
+  "lines": [
+   {
+    "id": "a0",
+    "text": "[angry] Who is scratching my basket? [determined] Today, I am going to catch you!",
+    "file": "eleven/mp3/amma_cb27b3dafb283c9d.mp3"
+   },
+   {
+    "id": "a1",
+    "text": "[angry] Again! Every day! Every single day, this one!",
+    "file": "eleven/mp3/amma_3159b67c001ea948.mp3"
+   }
+  ],
+  "prompt": "[angry] Who is scratching my basket? [determined] Today, I am going to catch you!\n\n[angry] Again! Every day! Every single day, this one!"
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w1a",
+    "text": "[proudly] I did.",
+    "file": "eleven/mp3/whisker_75d1ce30520e99f4.mp3"
+   },
+   {
+    "id": "w1b",
+    "text": "[softly] I go to the sunny corner, every morning. Tip, tap, tip, tap. [warmly] For eleven years.",
+    "file": "eleven/mp3/whisker_2ec13df0ac843890.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[chuckles] I know. It was a big surprise to me, too.",
+    "file": "eleven/mp3/whisker_7dc603cc32cab51a.mp3"
+   },
+   {
+    "id": "w3a",
+    "text": "[gently] Show me those paws. [warmly] Hmm. Very nice paws.",
+    "file": "eleven/mp3/whisker_9548470951296d44.mp3"
+   },
+   {
+    "id": "w3b",
+    "text": "[softly] They have been that way so many times, little one. They could do it with their eyes shut. [amused] Just like mine.",
+    "file": "eleven/mp3/whisker_8d3f29353aa7f6b1.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[softly] I never found out how. [warmly] But I do know how to make a new one.",
+    "file": "eleven/mp3/whisker_4d5de8aaf3524307.mp3"
+   },
+   {
+    "id": "w5b",
+    "text": "[chuckles] Your paws won't like it. [warmly] Not at first.",
+    "file": "eleven/mp3/whisker_37a80da7069cabc7.mp3"
+   },
+   {
+    "id": "w6",
+    "text": "[amused] Mine go to sleep, all by themselves. [sleepily] They're doing it... now.",
+    "file": "eleven/mp3/whisker_cfdd58fa414cf273.mp3"
+   }
+  ],
+  "prompt": "[proudly] I did.\n\n[softly] I go to the sunny corner, every morning. Tip, tap, tip, tap. [warmly] For eleven years.\n\n[chuckles] I know. It was a big surprise to me, too.\n\n[gently] Show me those paws. [warmly] Hmm. Very nice paws.\n\n[softly] They have been that way so many times, little one. They could do it with their eyes shut. [amused] Just like mine.\n\n[softly] I never found out how. [warmly] But I do know how to make a new one.\n\n[chuckles] Your paws won't like it. [warmly] Not at first.\n\n[amused] Mine go to sleep, all by themselves. [sleepily] They're doing it... now."
+ }
+]

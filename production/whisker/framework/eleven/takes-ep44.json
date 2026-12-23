@@ -1,0 +1,200 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[playfully] Here is a wheel. Round and round and round it goes. [whispers] And right in the middle of it... there's a secret.",
+    "file": "eleven/mp3/narrator_86ad1d8ef4ebf501.mp3"
+   },
+   {
+    "id": "co3",
+    "text": "[whispers] So Tiger looked closer. And closer. And closer. [gasps] Oh!",
+    "file": "eleven/mp3/narrator_3c484ff46c400e34.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[amused] Tiger liked to be in the middle. Always.",
+    "file": "eleven/mp3/narrator_9077455a122bdf57.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[playfully] मेघ found a beetle! And who was in the middle? Tiger.",
+    "file": "eleven/mp3/narrator_36f2679d88f2c8af.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[softly] Everybody sat down, to watch the sunset. [playfully] Hop! And who was in the middle? [amused] Tiger.",
+    "file": "eleven/mp3/narrator_e016d76c604cbaee.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[playfully] And when मिठू told a story, Tiger told the end of it. [amused] Louder.",
+    "file": "eleven/mp3/narrator_41ad9c8cc596b4a2.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[excited] Then one day, मेघ and मिठू made up a game, with a shiny bottle cap. Flick! Whirr! Pounce!",
+    "file": "eleven/mp3/narrator_1efd01d023f5e810.mp3"
+   },
+   {
+    "id": "n7",
+    "text": "[laughing] And they laughed so much that Tiger heard it from the blue drum.",
+    "file": "eleven/mp3/narrator_0099e4b33ae88084.mp3"
+   },
+   {
+    "id": "n8",
+    "text": "[breathless] So Tiger flicked it. And Tiger chased it. And Tiger pounced on it. And Tiger flicked it again.",
+    "file": "eleven/mp3/narrator_62ab35e8465d95b7.mp3"
+   },
+   {
+    "id": "n10",
+    "text": "[sad] And somehow, the laughing stopped. मिठू went for a walk. And मेघ looked at the clouds.",
+    "file": "eleven/mp3/narrator_43c4a38c77cf0630.mp3"
+   },
+   {
+    "id": "n11",
+    "text": "[softly] And Tiger played all by himself. Flick. Whirr. [sad] And nobody pounced.",
+    "file": "eleven/mp3/narrator_977089e7ed0f1472.mp3"
+   },
+   {
+    "id": "n13",
+    "text": "[whispers] Tiger looked. And right in the middle of the wheel, there was... [surprised] a hole! With nothing in it. Nothing at all.",
+    "file": "eleven/mp3/narrator_733f0035d60ebc62.mp3"
+   },
+   {
+    "id": "n14",
+    "text": "[whispers] And Tiger thought about the bottle cap game. And about who had been in the middle of it.",
+    "file": "eleven/mp3/narrator_d4fc49153c0f8a41.mp3"
+   },
+   {
+    "id": "n15",
+    "text": "[playfully] So the next day, Tiger sat up on the wall. [whispers] And he didn't help. Not even a little bit.",
+    "file": "eleven/mp3/narrator_846117c944e3ac0a.mp3"
+   },
+   {
+    "id": "n17",
+    "text": "[happily] And down below, the laughing came back.",
+    "file": "eleven/mp3/narrator_667bcb429aa5f8be.mp3"
+   },
+   {
+    "id": "n18",
+    "text": "[playfully] So Tiger sat very, very still. And boing! The bottle cap bounced right off his paw.",
+    "file": "eleven/mp3/narrator_c16dfe0ce522c439.mp3"
+   },
+   {
+    "id": "n19",
+    "text": "[happily] And it was the best game of the whole week.",
+    "file": "eleven/mp3/narrator_eb42561237bf7a96.mp3"
+   }
+  ],
+  "prompt": "[playfully] Here is a wheel. Round and round and round it goes. [whispers] And right in the middle of it... there's a secret.\n\n[whispers] So Tiger looked closer. And closer. And closer. [gasps] Oh!\n\n[amused] Tiger liked to be in the middle. Always.\n\n[playfully] मेघ found a beetle! And who was in the middle? Tiger.\n\n[softly] Everybody sat down, to watch the sunset. [playfully] Hop! And who was in the middle? [amused] Tiger.\n\n[playfully] And when मिठू told a story, Tiger told the end of it. [amused] Louder.\n\n[excited] Then one day, मेघ and मिठू made up a game, with a shiny bottle cap. Flick! Whirr! Pounce!\n\n[laughing] And they laughed so much that Tiger heard it from the blue drum.\n\n[breathless] So Tiger flicked it. And Tiger chased it. And Tiger pounced on it. And Tiger flicked it again.\n\n[sad] And somehow, the laughing stopped. मिठू went for a walk. And मेघ looked at the clouds.\n\n[softly] And Tiger played all by himself. Flick. Whirr. [sad] And nobody pounced.\n\n[whispers] Tiger looked. And right in the middle of the wheel, there was... [surprised] a hole! With nothing in it. Nothing at all.\n\n[whispers] And Tiger thought about the bottle cap game. And about who had been in the middle of it.\n\n[playfully] So the next day, Tiger sat up on the wall. [whispers] And he didn't help. Not even a little bit.\n\n[happily] And down below, the laughing came back.\n\n[playfully] So Tiger sat very, very still. And boing! The bottle cap bounced right off his paw.\n\n[happily] And it was the best game of the whole week."
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "co2",
+    "text": "[curious] What is it? What's in the middle?",
+    "file": "eleven/mp3/tiger_26ddc5bf5df6af68.mp3"
+   },
+   {
+    "id": "t1",
+    "text": "[cheerfully] I'm only helping!",
+    "file": "eleven/mp3/tiger_f78f40d54083da6b.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[excited] Let me! Let me! Let me!",
+    "file": "eleven/mp3/tiger_50da1b26f89c4d6d.mp3"
+   },
+   {
+    "id": "tr",
+    "text": "[bossy] No, no, no. Rule number one. You have to do it like this.",
+    "file": "eleven/mp3/tiger_9c16601e5ef03120.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[upset] That's a boring game. [small voice] And nobody wants to play with me.",
+    "file": "eleven/mp3/tiger_ef56a3988cbaacd1.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[proudly] The sticks! All those sticks!",
+    "file": "eleven/mp3/tiger_45d473607e5954c8.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[giggles] It would stop!",
+    "file": "eleven/mp3/tiger_b2590d9c0e761c67.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[small voice] Oh. [softly] I was the big orange one.",
+    "file": "eleven/mp3/tiger_e12ed66c224fea58.mp3"
+   },
+   {
+    "id": "t7",
+    "text": "[whispers] It's very, very hard.",
+    "file": "eleven/mp3/tiger_0613c12bcaefd3d6.mp3"
+   },
+   {
+    "id": "t8",
+    "text": "[curious] Who goes first, when you play? [warmly] I said, after you, मिठू. [giggles] And then it was my turn. And everybody clapped!",
+    "file": "eleven/mp3/tiger_91f53a59bddfea42.mp3"
+   }
+  ],
+  "prompt": "[curious] What is it? What's in the middle?\n\n[cheerfully] I'm only helping!\n\n[excited] Let me! Let me! Let me!\n\n[bossy] No, no, no. Rule number one. You have to do it like this.\n\n[upset] That's a boring game. [small voice] And nobody wants to play with me.\n\n[proudly] The sticks! All those sticks!\n\n[giggles] It would stop!\n\n[small voice] Oh. [softly] I was the big orange one.\n\n[whispers] It's very, very hard.\n\n[curious] Who goes first, when you play? [warmly] I said, after you, मिठू. [giggles] And then it was my turn. And everybody clapped!"
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w0",
+    "text": "[softly] Come and sit with me a minute. [warmly] Look. Up there. अम्मा is spinning.",
+    "file": "eleven/mp3/whisker_2d3422223c5ad9b3.mp3"
+   },
+   {
+    "id": "w1",
+    "text": "[curious] What do you think makes it go round?",
+    "file": "eleven/mp3/whisker_e681d2563bb99c42.mp3"
+   },
+   {
+    "id": "w2",
+    "text": "[playfully] Hmm. And what's in the middle of all those sticks?",
+    "file": "eleven/mp3/whisker_73c2d8804266c504.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[amused] Now. What if somebody big and orange came along, and sat in that hole?",
+    "file": "eleven/mp3/whisker_d23bca19aede5179.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[warmly] When I was little, I sang all the songs by myself. Very loudly. [chuckles] And everybody remembered that they had to go home.",
+    "file": "eleven/mp3/whisker_6d82012b3ef9a623.mp3"
+   },
+   {
+    "id": "w5",
+    "text": "[amused] I still sing, you know. [whispers] But now I leave a little gap in the middle. So you can sing, too.",
+    "file": "eleven/mp3/whisker_35f1d10cbf2abdf7.mp3"
+   }
+  ],
+  "prompt": "[softly] Come and sit with me a minute. [warmly] Look. Up there. अम्मा is spinning.\n\n[curious] What do you think makes it go round?\n\n[playfully] Hmm. And what's in the middle of all those sticks?\n\n[amused] Now. What if somebody big and orange came along, and sat in that hole?\n\n[warmly] When I was little, I sang all the songs by myself. Very loudly. [chuckles] And everybody remembered that they had to go home.\n\n[amused] I still sing, you know. [whispers] But now I leave a little gap in the middle. So you can sing, too."
+ },
+ {
+  "role": "kitten",
+  "voice_id": "XvLoeRMiL61xTijlXYxl",
+  "lines": [
+   {
+    "id": "m1",
+    "text": "[excited] Tiger! Come and play! You can be the goal!",
+    "file": "eleven/mp3/kitten_80276e2ca53a4a72.mp3"
+   }
+  ],
+  "prompt": "[excited] Tiger! Come and play! You can be the goal!"
+ }
+]

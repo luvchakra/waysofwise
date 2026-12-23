@@ -650,7 +650,7 @@ EP.shot('title', dur=4.4, set='shop', tod='morning', cam=move((600, 960, 1.0), (
 # 2 a new cat arrives
 RW = Walker('rani', [(0.0, 1320, FRONT), (0.78, 700, FRONT), (1.0, 700, FRONT)], CAT, tail_up=0.25, hd=0.25, step=0.05)
 EP.shot('arrive', lines=['n1a'], pre=0.4, post=0.5, set='shop', tod='morning', music='calm',
-        cam=move((660, 1600, 1.3), (680, 1620, 1.4)), sfx=[(0.6, 'footsteps'), (2.2, 'footsteps')], actors=[RW])
+        cam=move((790, 1565, 1.72), (735, 1565, 1.76)), sfx=[(0.6, 'footsteps'), (2.2, 'footsteps')], actors=[RW])
 
 # 3 thin and scruffy, a torn ear, a patchy tail
 RSIT = (690, FRONT)
@@ -828,7 +828,7 @@ EP.shot('ask_name', lines=['t7'], pre=0.5, post=4.2, music='home', fade=True, ca
         actors=[Actor('tiger', 'sit', at=(400, FRONT + 6), scale=TS, look=ease_look((0.3, 0.6), EYES, 1.0, 1.8), brows=-0.3, smile=0.9, tail=0.7),
                 rani_sit((600, FRONT - 6), look=(-0.4, 0.2), smile=0.8, fur_spiky=0.3, tail=0.5, eye=0.8)])
 story_end(EP, 't7')
-EP.shot('end', lines=['w5'], pre=1.0, post=3.5, music='wise', cam=move((590, 1590, 1.12), (590, 1600, 1.18)), **FAMILY, **family())
+EP.shot('end', lines=['w5'], pre=1.0, post=3.5, music='wise', cam=move((590, 1480, 1.22), (590, 1490, 1.28)), **FAMILY, **family())
 
 # the 2:59 download copy
 from whisker import rules  # noqa: E402
