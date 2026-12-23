@@ -990,6 +990,7 @@ let leaveT = 0;
 function leaving(){
  const m = media(); clearInterval(leaveT);
  if (!m || m.tagName !== 'VIDEO' || !unlocked || userPaused || document.pictureInPictureElement) return;
+ if (document.documentElement.classList.contains('tv')){ userPaused = true; m.pause(); return; }   // on a TV a story pauses when the viewer goes to another app (Google Play rule TV-NP)
  if (m.ended) return;   // paused is not a reason to stop here: the browser may already have paused the hidden video (userPaused is the viewer's own pause)
  if (!(/Android/i.test(navigator.userAgent) && document.pictureInPictureEnabled)) return toBgAudio();
  const t0 = Date.now();
@@ -1130,6 +1131,7 @@ document.addEventListener('keydown', ev => {
  else if (ev.key === 'm'){ feed.querySelector(`.slide[data-i="${cur}"] .snd`)?.click(); }
  else if (ev.key === 'f'){ bigScreen(); }
 });
+window.WOTW_PLAYER = {go, toggle, seekBy, media, cur: () => cur, count: () => EPS.length};   // for the TV remote (tv.js)
 document.getElementById('list').addEventListener('click', () => { drawer.classList.add('on'); grid.querySelector('[aria-current=true]')?.focus(); });
 {
  const sh = document.getElementById('sheet'), shut = () => { sh.classList.remove('on'); shareE = null; };

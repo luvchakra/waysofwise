@@ -105,7 +105,7 @@
     btn.addEventListener('click', ev => { ev.stopPropagation(); answer(i, j); });
     box.appendChild(btn);
    });
-   const h = document.createElement('div'); h.className = 'qzh'; h.textContent = 'Tap your answer!';
+   const h = document.createElement('div'); h.className = 'qzh'; h.textContent = document.documentElement.classList.contains('tv') ? 'Pick with the arrows, then press OK' : 'Tap your answer!';
    h.style.top = (1128 / 1920 * 100) + '%'; box.appendChild(h);
    box.hidden = false;
   };
