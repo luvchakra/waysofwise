@@ -255,6 +255,21 @@
   "video": "mon17.mp4"
  },
  {
+  "id": "mon18",
+  "added": "2026-12-23T22:37:31Z",
+  "n": 8,
+  "title": "Why Samosas Cost More Now",
+  "len": "4:41",
+  "src": "/season?series=mon&s=2#mon18",
+  "poster": "img/mon/mon18.webp",
+  "blurb": "Sixty rupees always bought six samosas. This Friday it bought only five. Is the samosa man cheating? Chavanni shows how prices climb, and why the same money slowly buys a little less.",
+  "nugget": "One rupee for a samosa? Nani, that's a fairy tale!",
+  "source": "Class 7 Social Science: Understanding Markets · Class 12 Economics: prices, demand and supply",
+  "season": 2,
+  "page": "/season?series=mon&s=2",
+  "video": "mon18.mp4"
+ },
+ {
   "id": "mon19",
   "added": "2026-12-23T19:38:29Z",
   "n": 9,
@@ -313,6 +328,36 @@
   "season": 3,
   "page": "/season?series=mon&s=3",
   "video": "mon22.mp4"
+ },
+ {
+  "id": "mon23",
+  "added": "2026-12-23T22:37:31Z",
+  "n": 3,
+  "title": "Why Can't We Just Print More?",
+  "len": "4:43",
+  "src": "/season?series=mon&s=3#mon23",
+  "poster": "img/mon/mon23.webp",
+  "blurb": "Monty draws his own money with crayons so that everybody can be rich. Five children, five laddoos and a big bag of Monty-money later, he finds out why a country can't just print more.",
+  "nugget": "Everyone's a millionaire! And nobody can buy a laddoo.",
+  "source": "Class 12 Economics: Money and Banking: the central bank · Class 10 Economics: Money and Credit",
+  "season": 3,
+  "page": "/season?series=mon&s=3",
+  "video": "mon23.mp4"
+ },
+ {
+  "id": "mon24",
+  "added": "2026-12-23T22:37:31Z",
+  "n": 4,
+  "title": "Gopal Bhaiya's Loan",
+  "len": "4:30",
+  "src": "/season?series=mon&s=3#mon24",
+  "poster": "img/mon/mon24.webp",
+  "blurb": "Gopal Bhaiya wants a cycle cart. A man in a silk shirt offers money at five rupees on a hundred, and the bank wants ten. So why does Ira shout wait? Learn to read the tiny word before you borrow.",
+  "nugget": "Only five rupees? Read that tiny line again, Bhaiya!",
+  "source": "Class 10 Economics: Money and Credit: terms of credit · Class 9 Social Science: Personal finance: loans and EMIs",
+  "season": 3,
+  "page": "/season?series=mon&s=3",
+  "video": "mon24.mp4"
  },
  {
   "id": "mon25",
