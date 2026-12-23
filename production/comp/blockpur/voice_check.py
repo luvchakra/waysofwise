@@ -20,6 +20,7 @@ def main(ids):
     from faster_whisper import WhisperModel
     model = WhisperModel('small.en', device='cpu', compute_type='int8')
     n = bad = 0
+    missing = []
     for ep in ids:
         spec = importlib.util.spec_from_file_location('lines', os.path.join(ROOT, f'lines_{ep}.py'))
         mod = importlib.util.module_from_spec(spec)
@@ -28,8 +29,7 @@ def main(ids):
             p = next((q for q in (os.path.join(ROOT, 'voices', d, f'{lid}.mp3') for d in (ep, 'common')) if os.path.exists(q)), None)
             n += 1
             if not p:
-                print(f'CHECK {ep} {who:9}{lid:4} file is missing')
-                bad += 1
+                missing.append(f'{ep}/{lid}')
                 continue
             segs, _ = model.transcribe(p, beam_size=5, condition_on_previous_text=False, temperature=0.0)
             heard = ' '.join(s.text.strip() for s in segs)
@@ -39,7 +39,7 @@ def main(ids):
             bad += flag
             script = ' '.join(re.sub(r'\[[^\]]*\]', ' ', text).split())
             print(f"{'CHECK' if flag else 'ok   '} {ep} {who:9}{lid:4}{r:.2f}  {script}" + (f'\n      heard: {heard}' if flag else ''), flush=True)
-    print(f'{n} lines, {bad} to look at')
+    print(f'{n} lines, {bad} to look at, {len(missing)} not recorded yet: ' + ' '.join(missing))
 
 
 if __name__ == '__main__':
