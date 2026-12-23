@@ -1,0 +1,37 @@
+
+all lines:
+c1_0           excited  words 1.00 happy 0.96 pitch 283 2.25 s | Uh-oh! Look! She's all floppy! | Uh-oh, look, she's all floppy.
+c1_1           excited  words 0.89 happy 0.66 pitch 281 1.66 s | Whoa, down she goes again! | Ooh, down she goes again!
+c2_0           curious  words 1.00 happy 0.67 pitch 271 1.83 s | See that yummy mango, up in the tree? | See that yummy mango up in the tree?
+c2_1           warm     words 1.00 happy 0.80 pitch 217 1.15 s | She can't even stand up. | She can't even stand up.
+cliffhanger_0  excited  words 1.00 happy 0.43 pitch 232 2.78 s | Quick! Can you fix her? And can you guess who she is? | Quick, can you fix her and can you guess who she is?
+t1_0           excited  words 1.00 happy 0.73 pitch 243 2.06 s | Ooh, let's build somebody special! | Ooh, let's build somebody special.
+f1_0           warm     words 1.00 happy 0.44 pitch 209 2.37 s | Hmm. She's as wobbly as jelly. | Hmm, she's as wobbly as jelly.
+f1_1           curious  words 1.00 happy 0.67 pitch 283 0.89 s | What would you give her? | What would you give her?
+f2_0           excited  words 1.00 happy 0.86 pitch 245 2.93 s | A big stick? Uh-oh! Oh no, she slid right down it! | A big stick? Uh oh. Oh no, she slid right down it.
+f3_0           excited  words 1.00 happy 0.31 pitch 243 2.0 s | So let's give her strong, white bones, | So let's give her strong white bones.
+f3_1           excited  words 0.77 happy 0.00 pitch 304 1.8 s | more than two hundred of them! | More than 200 of them.
+j1_0           excited  words 1.00 happy 0.70 pitch 313 1.85 s | Hooray! She's standing up! | Hooray! She's standing up!
+j1_1           warm     words 1.00 happy 0.23 pitch 268 2.27 s | But oh dear, she's as stiff as a robot. | But oh dear, she's as stiff as a robot.
+j2_0           curious  words 1.00 happy 0.21 pitch 265 1.65 s | Hmm, what would you do? | Hmm, what would you do?
+j3_0           excited  words 0.99 happy 0.42 pitch 285 4.88 s | Let's give her knees and elbows that bend! Bend, and stretch. Bend, and stretch! | Let's give her knees and elbows that bend.  Bend and stretch, bend and stretch.
+j4_0           curious  words 1.00 happy 0.39 pitch 315 1.04 s | Can you do it with her? | Can you do it with her?
+g1_0           excited  words 1.00 happy 0.39 pitch 244 2.32 s | Now, jump! She's got the mango! | Now, jump, she's got the mango.
+g1_1           excited  words 1.00 happy 0.67 pitch 238 2.19 s | Oops! It slipped right out of her hand! | Oops, it slipped right out of her hand.
+g2_0           curious  words 1.00 happy 0.60 pitch 290 2.1 s | Look at her hand. Something is missing. | Look at her hand, something is missing.
+g2_1           curious  words 1.00 happy 0.46 pitch 225 1.1 s | Can you see what? | Can you see what?
+g3_0           excited  words 1.00 happy 0.16 pitch 234 2.83 s | A thumb! Now she can grab it, and hold on tight! | a thumb. Now she can grab it and hold on tight.
+s1_0           warm     words 1.00 happy 0.85 pitch 233 2.73 s | Phew! All that jumping made her so hot. | Phew! All that jumping made her so hot!
+s1_1           curious  words 1.00 happy 0.48 pitch 287 1.14 s | How will she cool down? | How will she cool down?
+s2_0           excited  words 1.00 happy 0.21 pitch 218 2.36 s | Let's give her skin that makes tiny drops of water! | Let's give her skin that makes tiny drops of water.
+s2_1           warm     words 1.00 happy 0.54 pitch 247 1.68 s | That's sweat, and it cools her down. | That's sweat, and it cools her down.
+w1_0           excited  words 0.99 happy 0.42 pitch 245 4.21 s | Now, are you ready? Bite! Yum! Sweet, juicy mango! | Now, are you ready?  Bite, yum, sweet, juicy mango.
+r1_0           excited  words 1.00 happy 0.57 pitch 266 4.25 s | Strong bones! Bendy knees! Clever thumbs! And skin that keeps you cool! | Strong bones, bendy knees, clever thumbs, and skin that keeps you cool.
+r2_0           curious  words 1.00 happy 0.69 pitch 309 1.78 s | So, who did you just build? | So, who did you just build?
+r2_1           excited  words 1.00 happy 0.12 pitch 245 1.09 s | You built YOU! | You built you.
+h1_0           hush     words 1.00 happy 0.60 pitch 254 1.18 s | Do you want to know a secret? | Do you want to know a secret?
+h1_1           warm     words 1.00 happy 0.02 pitch 211 1.66 s | Nobody built you in a day. | Nobody built you in a day.
+h1_2           warm     words 1.00 happy 0.21 pitch 226 2.43 s | Nature took millions and millions of years. | Nature took millions and millions of years.
+h2_0           warm     words 1.00 happy 0.48 pitch 234 1.96 s | And in all that time, little one, | and in all that time, little one.
+h2_1           warm     words 1.00 happy 0.46 pitch 247 1.94 s | there was never, ever, | There was never, ever.
+h2_2           warm     words 1.00 happy 0.53 pitch 297 1.27 s | anybody just like you. | anybody just like you.
