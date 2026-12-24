@@ -328,6 +328,12 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
    <div class="row2"><button type="button" class="sv" id="alBtn">Turn alerts off</button></div>
    <div class="out" id="alOut" role="status" hidden></div>
   </div>
+  <div class="card" id="erCard" hidden>
+   <h2>Crash alerts <span class="hk" id="erState">On</span></h2>
+   <p>Get an email when something breaks on the site or its server. It goes to the same admin emails. Each problem is mailed at most once a day, and never says who the viewer was.</p>
+   <div class="row2"><button type="button" class="sv" id="erBtn">Turn alerts off</button></div>
+   <div class="out" id="erOut" role="status" hidden></div>
+  </div>
   <div class="card">
    <h2>Sign-in emails <span class="hk" id="hkState">Not connected</span></h2>
    <p>Send every sign-up, magic link and password email from your mailbox with the templates below, instead of the sign-in service's limited mailer.</p>
@@ -591,7 +597,7 @@ function fillMail(c){
 }
 async function loadMail(){
  loadTpls();
- try { const c = await call('admin_email_settings'); fillMail(c); hookState(c); alertState(c); }
+ try { const c = await call('admin_email_settings'); fillMail(c); hookState(c); alertState(c); errorState(c); }
  catch(e){ mout('Could not load the email settings: ' + e.message + '. The database may still need its update for email.', 'err'); }
 }
 
@@ -613,6 +619,17 @@ $('alBtn').addEventListener('click', async () => {
  try { alertState(await call('admin_set_signup_alerts', {enabled: want})); o.hidden = false; o.className = 'out ok'; o.textContent = want ? 'Alerts are on. You will get an email for each new user.' : 'Alerts are off.'; }
  catch(e){ o.hidden = false; o.className = 'out err'; o.textContent = 'Not changed: ' + e.message; }
  $('alBtn').disabled = false;
+});
+function errorState(c){
+ $('erCard').hidden = typeof c.error_alerts !== 'boolean'; const on = c.error_alerts !== false; // hidden until supabase/031 is in the database
+ $('erState').textContent = on ? 'On' : 'Off'; $('erState').className = 'hk' + (on ? ' on' : '');
+ $('erBtn').textContent = on ? 'Turn alerts off' : 'Turn alerts on'; $('erBtn').dataset.on = on ? '1' : '';
+}
+$('erBtn').addEventListener('click', async () => {
+ const want = !$('erBtn').dataset.on, o = $('erOut'); $('erBtn').disabled = true;
+ try { errorState(await call('admin_set_error_alerts', {enabled: want})); o.hidden = false; o.className = 'out ok'; o.textContent = want ? 'Alerts are on. You will get an email when something breaks.' : 'Alerts are off.'; }
+ catch(e){ o.hidden = false; o.className = 'out err'; o.textContent = 'Not changed: ' + e.message; }
+ $('erBtn').disabled = false;
 });
 function hookState(c){ const on = !!(c && c.has_hook_secret); $('hkState').textContent = on ? 'Secret saved' : 'Not connected'; $('hkState').className = 'hk' + (on ? ' on' : ''); }
 function showTpl(){

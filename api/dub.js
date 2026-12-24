@@ -6,9 +6,10 @@
    reaches the page. GET /api/dub?job=ep01-hi lists the job for the admin page. */
 const fs = require('fs'), path = require('path');
 const {rpc, bearer, presign} = require('../lib/shared.js');
+const {guard} = require('../lib/alert.js');
 const job = id => { if (!/^[a-z0-9-]{3,40}$/.test(id || '')) return null; try { return JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'dubs', id + '.json'), 'utf8')); } catch(e){ return null; } };
 
-module.exports = async (req, res) => {
+module.exports = guard('dub', async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   // Either an admin's sign-in (the Voices tab) or Claude's worker token (see api/worker.js).
   const w = String(req.headers['x-worker-token'] || ''), t = w ? '' : bearer(req);
@@ -39,4 +40,4 @@ module.exports = async (req, res) => {
   if (!put.ok) return res.status(502).json({error: 'could not save the audio (' + put.status + ')'});
   const listen = presign({accountId: E.R2_ACCOUNT_ID, accessKeyId: E.R2_ACCESS_KEY_ID, secret: E.R2_SECRET_ACCESS_KEY, bucket: E.R2_BUCKET, key: k, expires: 3600});
   return res.status(200).json({ok: true, key: k, bytes: audio.length, listen});
-};
+});
