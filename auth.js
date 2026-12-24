@@ -12,27 +12,58 @@
    window.WOTW_AUTH.deleteAccount()            -> deletes the account and all its data on the server (delete_my_account), then wipes this device
    window.WOTW_AUTH.check()                    -> false (and signed out on this device) when the server has ended the session
    window.WOTW_AUTH.arrived()                  -> true when this page was opened by a sign-in link
+   window.WOTW_AUTH.link()                     -> {email, accept()} when a sign-in link this browser didn't ask for is waiting for the viewer's yes, or null
+   window.WOTW_AUTH.linkError()                -> {code, kind, email} when the page was opened by a link that no longer works, or null
    window.WOTW_AUTH.recovering()               -> true when this page was opened by a "choose a new password" link
    Every sign-in comes back to /account (it must be on the sign-in service's list of redirect addresses). */
 (function(){
   const C = window.WOTW || {}, LIB = '/vendor/supabase.js';
   const REF = (C.SUPABASE_URL || '').replace(/^https:\/\//, '').split('.')[0], KEY = `sb-${REF}-auth-token`;
   let sbp = null;
-  // true when this page was opened by a sign-in link (email confirmation, magic link, Google): read before the library clears the address bar
-  const ARRIVED = /(^#|&)access_token=/.test(location.hash);
+  /* Sign-in links (email confirmation, magic link, new password, Google) come back with the session in the address (#access_token=...).
+     Anyone can make such a link for their OWN account and send it to somebody, who would then watch inside a stranger's account.
+     So a link signs in by itself only when this browser asked for it (wotw.asked, kept when the email was requested) or already
+     holds that account. Any other link waits for the viewer's yes on /account, which shows whose account it is. */
+  const HASH = new URLSearchParams(location.hash.slice(1)), QUERY = new URLSearchParams(location.search), NOW = Date.now(), ASK = 'wotw.asked';
+  const ARRIVED = HASH.has('access_token'), HERE = /\/account(\.html)?$/.test(location.pathname);
+  const ERR = HASH.get('error_code') || HASH.get('error') || (HERE && (QUERY.get('error_code') || QUERY.get('error'))) || '';
   // the link in a "forgot password" email also signs the viewer in, but they still have to choose the new password
-  const RECOVERING = ARRIVED && /(^#|&)type=recovery(&|$)/.test(location.hash);
+  const RECOVERING = ARRIVED && HASH.get('type') === 'recovery';
+  // links always belong on the account page, the only one that can ask
+  if ((ARRIVED || (ERR && HASH.has('error_description'))) && !HERE) location.replace('/account' + location.hash);
+  function claims(t){ try { return JSON.parse(decodeURIComponent(escape(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))))); } catch(e){ return {}; } }
+  function asked(){ try { const a = JSON.parse(localStorage.getItem(ASK) || 'null'); return a && NOW - a.t < (a.k === 'google' ? 9e5 : 432e4) ? a : null; } catch(e){ return null; } }   // email links live an hour
+  function ask(kind, email){ try { localStorage.setItem(ASK, JSON.stringify({k: kind, e: String(email || '').trim().toLowerCase(), t: Date.now()})); } catch(e){} }
+  let LINK = null, WAITING = false, DEADLINK = null;
+  if (ARRIVED){
+    const c = claims(HASH.get('access_token')), a = asked(), s = saved(), email = String(c.email || '').toLowerCase();
+    if (!HASH.get('refresh_token') || !c.exp || c.exp * 1000 < NOW) DEADLINK = {code: 'otp_expired', kind: '', email: ''};
+    else {
+      LINK = {email, tokens: {access_token: HASH.get('access_token'), refresh_token: HASH.get('refresh_token')}};
+      WAITING = !((a && (a.k === 'google' || (a.e && a.e === email))) || (s && s.user && s.user.id && s.user.id === c.sub));
+    }
+  } else if (ERR){ const a = asked() || {}; DEADLINK = {code: ERR, kind: a.k || '', email: a.e || ''}; }
+  if (HERE && (ARRIVED || ERR)) try { history.replaceState(null, '', location.pathname); } catch(e){}   // no session or old error left in the address bar
+  /* stores the link's session; the server checks it, so a made-up one is refused */
+  async function adopt(sb){
+    const l = LINK; LINK = null; WAITING = false; if (!l) return;
+    let bad = true; try { const {error} = await sb.auth.setSession(l.tokens); bad = !!error; } catch(e){}
+    if (bad) DEADLINK = {code: 'otp_expired', kind: RECOVERING ? 'reset' : '', email: l.email}; else try { localStorage.removeItem(ASK); } catch(e){}
+  }
+  async function accept(){ const s = saved(); if (s && s.user && LINK && (s.user.email || '').toLowerCase() !== LINK.email) await forget(); await adopt(await need()); }
   function client(){
     if (!C.SUPABASE_URL) return Promise.resolve(null);
     if (!sbp) sbp = new Promise((ok, no) => {
       if (window.supabase) return ok();
       const s = document.createElement('script'); s.src = LIB; s.async = true; s.onload = () => ok(); s.onerror = no; document.head.append(s);
-    }).then(() => window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_KEY, {auth: {persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'implicit'}}))
+    }).then(() => window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_KEY, {auth: {persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, flowType: 'implicit'}}))
+      .then(async sb => { if (LINK && !WAITING) await adopt(sb); return sb; })
       .catch(() => null);
     return sbp;
   }
   function saved(){ try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){ return null; } }
   async function token(){
+    if (LINK && !WAITING) await client();   // a link this browser asked for: signed in once it is stored
     const s = saved();
     if (s && s.access_token && s.expires_at * 1000 > Date.now() + 60000) return s.access_token;
     if (!s || !s.refresh_token) return '';
@@ -48,6 +79,7 @@
   }
   async function signIn(email){
     const sb = await client(); if (!sb) throw new Error('Sign-in is not available');
+    ask('magic', email);
     const {error} = await sb.auth.signInWithOtp({email, options: {emailRedirectTo: location.origin + '/account', shouldCreateUser: true}});
     if (error) throw error;
   }
@@ -55,6 +87,7 @@
   async function need(){ const sb = await client(); if (!sb) throw new Error('Sign-in is not available right now. Check your internet and try again.'); return sb; }
   async function signUp(name, email, password){
     const sb = await need();
+    ask('signup', email);
     const {data, error} = await sb.auth.signUp({email, password, options: {emailRedirectTo: BACK(), data: {display_name: name || ''}}});
     if (error) throw error;
     // The server answers a sign-up for an email that already has an account with a user that has no identities
@@ -62,8 +95,8 @@
     return {needsConfirm: !(data && data.session)};
   }
   async function logIn(email, password){ const sb = await need(); const {error} = await sb.auth.signInWithPassword({email, password}); if (error) throw error; }
-  async function google(){ const sb = await need(); const {error} = await sb.auth.signInWithOAuth({provider: 'google', options: {redirectTo: BACK(), queryParams: {prompt: 'select_account'}}}); if (error) throw error; }
-  async function resetPassword(email){ const sb = await need(); const {error} = await sb.auth.resetPasswordForEmail(email, {redirectTo: BACK()}); if (error) throw error; }
+  async function google(){ const sb = await need(); ask('google'); const {error} = await sb.auth.signInWithOAuth({provider: 'google', options: {redirectTo: BACK(), queryParams: {prompt: 'select_account'}}}); if (error) throw error; }
+  async function resetPassword(email){ const sb = await need(); ask('reset', email); const {error} = await sb.auth.resetPasswordForEmail(email, {redirectTo: BACK()}); if (error) throw error; }
   /* A session can end on the server while this device still holds a token that looks fine (signing out "everywhere"
      on another device, a password change, an admin removing it). Reads keep working until the token expires, but
      account changes answer 403 session_not_found. Then forget the session here and ask the viewer to log in again. */
@@ -73,7 +106,7 @@
   /* Everything this device remembers about the viewer. Signing out (or the server ending the session) removes all of it,
      so nothing of theirs (picture, badge, name, email, watch history, offline copies) stays on a shared phone.
      Device settings that say nothing about the person (language, quality, captions, autoplay) stay. */
-  const MINE = ['wotw.tier', 'wotw.lastEmail', 'wotw.pendingName', 'wotw.prog', 'wotw.dirty', 'wotw.claims', 'wotw.offmax', 'wotw.admin.series', 'wotw.owner', 'wotw.next'];
+  const MINE = [ASK, 'wotw.tier', 'wotw.lastEmail', 'wotw.pendingName', 'wotw.prog', 'wotw.dirty', 'wotw.claims', 'wotw.offmax', 'wotw.admin.series', 'wotw.owner', 'wotw.next'];
   function wipeLocal(){
     try { MINE.concat([KEY, KEY + '-code-verifier', KEY + '-user']).forEach(k => localStorage.removeItem(k)); } catch(e){}
     try { Object.keys(localStorage).filter(k => /^sb-.*-auth-token/.test(k)).forEach(k => localStorage.removeItem(k)); } catch(e){}
@@ -115,5 +148,5 @@
   async function onChange(f){ const sb = await client(); if (sb) sb.auth.onAuthStateChange(f); }
   // pages that already loaded the library (account, admin) start the client now so an emailed sign-in link is picked up
   if (window.supabase) client();
-  window.WOTW_AUTH = {client, token, account, signIn, signUp, logIn, google, resetPassword, setPassword, user, settings, setAvatar, signOut, deleteAccount, onChange, check, arrived: () => ARRIVED, recovering: () => RECOVERING};
+  window.WOTW_AUTH = {client, token, account, signIn, signUp, logIn, google, resetPassword, setPassword, user, settings, setAvatar, signOut, deleteAccount, onChange, check, arrived: () => ARRIVED, link: () => WAITING && LINK ? {email: LINK.email, accept} : null, linkError: () => DEADLINK, recovering: () => RECOVERING};
 })();

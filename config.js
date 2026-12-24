@@ -44,24 +44,11 @@ window.WOTW = {
   window.addEventListener('unhandledrejection', function(e){ var r = e.reason; if (r && r.stack) report(r, (r.name || 'Error') + ': ' + r.message, ''); });
 })();
 
-/* Sign-in state shared by every page (no libraries, runs before anything else):
-   1. Domain move: the old address passes a signed-in viewer's session (and resume points)
-      to waysofwise.com in the URL fragment (#...&wotw_handoff=...; a fragment never reaches any server).
-      Here it is stored the way the sign-in library stores it and removed from the address bar, so nobody has to sign in again.
-   2. The account icon in the top bar shows the viewer's initial when signed in, so it matches the Account page. */
+/* Sign-in state shared by every page (no libraries, runs before anything else). The account icon in the top bar shows
+   the viewer's initial when signed in, so it matches the Account page.
+   Never take a session from the address bar here: only auth.js does that, and it asks first (see "Sign-in links" there). */
 (function(){
   var C = window.WOTW, REF = C.SUPABASE_URL.replace(/^https:\/\//, '').split('.')[0], KEY = 'sb-' + REF + '-auth-token';
-  try {
-    var m = location.hash.match(/(?:^#|&)wotw_handoff=([A-Za-z0-9_-]+)/);
-    if (m){
-      var data = JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g, '+').replace(/_/g, '/')))));
-      if (data.s && data.s.refresh_token && !localStorage.getItem(KEY)) localStorage.setItem(KEY, JSON.stringify(data.s));
-      if (data.p && !localStorage.getItem('wotw.prog')) localStorage.setItem('wotw.prog', JSON.stringify(data.p));
-      if (data.e) localStorage.setItem('wotw.hasAccount', '1');
-      var rest = location.hash.replace(/(^#|&)wotw_handoff=[A-Za-z0-9_-]+/, '').replace(/^#?&?/, '');
-      history.replaceState(null, '', location.pathname + location.search + (rest ? '#' + rest : ''));
-    }
-  } catch(e){}
   function session(){ try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); return s && s.refresh_token ? s : null; } catch(e){ return null; } }
   C.session = session;
   /* AVATAR_SECTIONS: written by production/avatars/make_avatars.py (edit CAST/SECTIONS there, then re-run) */
