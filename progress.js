@@ -16,7 +16,8 @@
      .pull()                  merge the server's progress into this browser (signed in only) -> Promise<boolean>
      .recent(n)               newest local entries [{id, ...}]
      .resumeAt(id)            seconds to resume from, or 0 (finished, barely started or near the end)
-     .remove(id) / .clear()   forget locally (history)
+     .hide(id)                remove one episode from history, or everything without an id (resume points stay). Signed in,
+                              the account goes first: rejects when it can't be reached, and then nothing has changed
      .rpc(fn, args, {keepalive}) call a server function as the viewer
      .shareUrl(id, at, code)  short link with link preview: /e/<id>?t=<s>&r=<code>
      .claim()                 record share links opened while signed out, once signed in */
@@ -54,7 +55,7 @@
     lastWrite = now();
     // another tab may have saved since: keep whichever copy of each episode is newer
     const S = load(K), SD = load(KD);
-    for (const id in S) if (!P[id] || (S[id].t || 0) > (P[id].t || 0)) P[id] = S[id];
+    for (const id in S) if (!P[id] || (S[id].t || 0) > (P[id].t || 0)) P[id] = S[id]; else if (S[id].h && S[id].t === P[id].t) P[id].h = 1;   // removed from history in that tab
     for (const id in SD) if (!D[id] && !sentIds.has(id)) D[id] = SD[id];
     trim(); save(K, P); save(KD, D);
   }
@@ -120,10 +121,12 @@
     try {
       await flush();
       const m = await rpc('my_progress'); if (!m || typeof m !== 'object') return false;
-      for (const [id, [p, d, c, t]] of Object.entries(m)){
+      for (const [id, [p, d, c, t, h]] of Object.entries(m)){
         const x = P[id];
         if (!x || (t || 0) > (x.t || 0)) P[id] = {...(x || {n: 0}), p, d: d || (x && x.d) || 0, c: !!c || !!(x && x.c), t: t || 0};
         else if (c && !x.c) x.c = true;
+        // removed from history on any device: hidden here too, unless it was watched here since and that isn't sent yet
+        if (h && !D[id]) P[id].h = 1; else if (h === 0 && (!x || (t || 0) > (x.t || 0))) P[id].h = 0;
       }
       write(true); return true;
     } catch(e){ return false; }
@@ -132,8 +135,11 @@
   function get(id){ return P[id] || null; }
   function recent(n = 20){ return Object.entries(P).filter(([, x]) => x.t && !x.h).sort((a, b) => b[1].t - a[1].t).slice(0, n).map(([id, x]) => ({id, ...x})); }
   function resumeAt(id){ const x = P[id]; if (!x || x.c || !x.p || x.p < 5) return 0; if (x.d && x.p > x.d - 8) return 0; return x.p; }
-  function remove(id){ if (P[id]) { P[id].h = 1; write(true); } }
-  function clear(){ for (const id in P) P[id].h = 1; write(true); }
+  async function hide(id){
+    if (signedIn()){ await flush(); await rpc('hide_history', {episode: id || null}); }   // waiting positions first: they are older than this
+    for (const k of id ? [id] : Object.keys(P)) if (P[k]) P[k].h = 1;
+    write(true);
+  }
 
   function shareUrl(id, at, code){
     const q = []; if (at >= 1) q.push('t=' + Math.floor(at)); if (code) q.push('r=' + code);
@@ -158,5 +164,5 @@
   // sync anything left over from last time (or from before signing in) shortly after the page settles
   setTimeout(() => { flush(); claim(); }, 3000);
 
-  window.WOTW_PROG = {get, tick, played, done, flush, pull, recent, resumeAt, remove, clear, rpc, shareUrl, noteRef, claim, signedIn};
+  window.WOTW_PROG = {get, tick, played, done, flush, pull, recent, resumeAt, hide, rpc, shareUrl, noteRef, claim, signedIn};
 })();
