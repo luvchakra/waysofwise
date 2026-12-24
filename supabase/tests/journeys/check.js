@@ -170,6 +170,21 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); pr
     await p.click('#off .card a'); await p.waitForURL(/#ep07$/); await play(p, 'and the saved one plays', 'ep07'); await p.context().setOffline(false); await p.context().close();
   });
 
+  await story('The numbers for the WonderApps dashboard', async () => {
+    const {generateKeyPairSync, sign} = require('crypto'), pair = () => generateKeyPairSync('ed25519'), k = pair(), now = () => Math.floor(Date.now() / 1000);
+    const ask = async (ts, key = k.privateKey, what = 'GET /api/stats ') => fetch(O + '/api/stats', {headers: ts ? {Authorization: `Bearer ${ts}.${sign(null, Buffer.from(what + ts), key).toString('base64url')}`} : {}});
+    const spki = k.publicKey.export({type: 'spki', format: 'der'}), set = v => { S.vars.WONDERAPPS_STATS_PUBLIC_KEY = v; };
+    ok('everyone is refused until the key is set', (await ask(now())).status === 401); set('not a key'); ok('and with a broken one', (await ask(now())).status === 401);
+    for (const [form, v] of [['raw base64url', spki.subarray(12).toString('base64url')], ['hex', spki.subarray(12).toString('hex')], ['PEM', k.publicKey.export({type: 'spki', format: 'pem'})], ['SPKI base64', spki.toString('base64')]]){ set(v); ok(`the key works as ${form}`, (await ask(now())).status === 200); }
+    ok('no signature: refused', (await ask()).status === 401); ok('another key: refused', (await ask(now(), pair().privateKey)).status === 401); ok('another request\'s signature: refused', (await ask(now(), k.privateKey, 'GET /api/other ')).status === 401);
+    ok('6 minutes old: refused', (await ask(now() - 360)).status === 401); ok('4 minutes old: fine', (await ask(now() - 240)).status === 200); ok('dated ahead: refused', (await ask(now() + 200)).status === 401);
+    const r = await ask(now()), j = await r.json(), whole = v => v === null || Number.isInteger(v), nums = o => Object.values(o).every(v => typeof v === 'object' && v ? nums(v) : typeof v === 'string' || whole(v));
+    ok('never kept by a cache', r.headers.get('cache-control') === 'no-store'); ok('the agreed fields', Object.keys(j).join() === 'asOf,episodes,accounts,activeViewers,episodesWatched,feedback,daily', Object.keys(j)); ok('whole numbers or null', nums(j));
+    ok('8 series, adding up to the totals', j.episodes.series.length === 8 && ['live', 'planned'].every(x => j.episodes[x] > 0 && j.episodes[x] === j.episodes.series.reduce((a, s) => a + s[x], 0)), j.episodes);
+    ok('the same accounts as the database, without admins', j.accounts.total === +S.psql('select count(*) from public.profiles where not is_admin'), j.accounts); ok('the feedback Ravi sent', j.feedback.received === 1 && j.feedback.open === 1, j.feedback);
+    ok('no emails or feedback text', !/@|moon/i.test(JSON.stringify(j)));
+  });
+
   await story('Delete the account', async () => {
     await asha.goto(O + '/account'); await logIn(asha, PEOPLE.asha, 'asha-pass-2'); await soon('Asha logs in with the new password', home(asha), () => at(asha)); await asha.goto(O + '/account'); await asha.click('#del-b'); const [a, b] = (await text(asha, '#dzq')).match(/\d+/g).map(Number);
     await asha.fill('#dza', String(a * b + 1)); await asha.fill('#dzw', 'DELETE'); ok('a wrong sum keeps the button off', await asha.isDisabled('#dzgo')); await asha.fill('#dza', String(a * b)); await asha.click('#dzgo');
