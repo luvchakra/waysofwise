@@ -12,6 +12,7 @@
    window.WOTW_AUTH.deleteAccount()            -> deletes the account and all its data on the server (delete_my_account), then wipes this device
    window.WOTW_AUTH.check()                    -> false (and signed out on this device) when the server has ended the session
    window.WOTW_AUTH.arrived()                  -> true when this page was opened by a sign-in link
+   window.WOTW_AUTH.recovering()               -> true when this page was opened by a "choose a new password" link
    Every sign-in comes back to /account (it must be on the sign-in service's list of redirect addresses). */
 (function(){
   const C = window.WOTW || {}, LIB = '/vendor/supabase.js';
@@ -19,6 +20,8 @@
   let sbp = null;
   // true when this page was opened by a sign-in link (email confirmation, magic link, Google): read before the library clears the address bar
   const ARRIVED = /(^#|&)access_token=/.test(location.hash);
+  // the link in a "forgot password" email also signs the viewer in, but they still have to choose the new password
+  const RECOVERING = ARRIVED && /(^#|&)type=recovery(&|$)/.test(location.hash);
   function client(){
     if (!C.SUPABASE_URL) return Promise.resolve(null);
     if (!sbp) sbp = new Promise((ok, no) => {
@@ -112,5 +115,5 @@
   async function onChange(f){ const sb = await client(); if (sb) sb.auth.onAuthStateChange(f); }
   // pages that already loaded the library (account, admin) start the client now so an emailed sign-in link is picked up
   if (window.supabase) client();
-  window.WOTW_AUTH = {client, token, account, signIn, signUp, logIn, google, resetPassword, setPassword, user, settings, setAvatar, signOut, deleteAccount, onChange, check, arrived: () => ARRIVED};
+  window.WOTW_AUTH = {client, token, account, signIn, signUp, logIn, google, resetPassword, setPassword, user, settings, setAvatar, signOut, deleteAccount, onChange, check, arrived: () => ARRIVED, recovering: () => RECOVERING};
 })();

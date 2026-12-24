@@ -123,9 +123,9 @@ button.out{display:block;margin:22px auto 0;min-height:46px;padding:0 22px;borde
 </style>
 <script src="config.js?v=20261223d"></script>
 <script src="/vendor/supabase.js"></script>
-<script src="auth.js?v=20261217a"></script>
+<script src="auth.js?v=20261224a"></script>
 <script src="freenote.js?v=20261215b"></script>
-<script src="gate.js?v=20261215a"></script>
+<script src="gate.js?v=20261224a"></script>
 <script>if(!(window.WOTW_GATE&&WOTW_GATE.in))document.documentElement.classList.add('out')</script>
 <script src="progress.js?v=20261224a"></script>
 <link rel="manifest" href="/manifest.webmanifest">
@@ -229,7 +229,7 @@ async function show(){
  if (a.signed_in && A.check && !(await A.check())){ a = {signed_in: false}; ENDED = true; }
  $('loading').hidden = true;
  if (RECOVER && a.signed_in) return showRecover();
- WAS_IN = !!a.signed_in;
+ WAS_IN = !!a.signed_in; $('rec').hidden = true;
  $('out').hidden = !!a.signed_in; $('in').hidden = !a.signed_in; document.documentElement.classList.toggle('out', !a.signed_in);
  if (!a.signed_in){
   const last = localStorage.getItem('wotw.lastEmail');
@@ -382,12 +382,12 @@ $('f').addEventListener('submit', async ev => {
  finally { btn.disabled = false; btn.textContent = label; }
 });
 /* coming back from a "choose a new password" email */
-let RECOVER = /type=recovery/.test(location.hash);
-function showRecover(){ RECOVER = true; $('rec').hidden = false; $('out').hidden = true; $('in').hidden = true; $('npw').focus(); }
+let RECOVER = !!(A.recovering && A.recovering());
+function showRecover(){ RECOVER = true; $('loading').hidden = true; $('out').hidden = true; $('in').hidden = true; if ($('rec').hidden){ $('rec').hidden = false; $('npw').focus(); } }
 $('rf').addEventListener('submit', async ev => {
  ev.preventDefault(); const r = $('rmsg');
  if ($('npw').value.length < 8){ r.className = 'msg err'; r.textContent = 'Choose a password with at least 8 letters or numbers.'; return; }
- try { await A.setPassword($('npw').value); r.className = 'msg'; r.textContent = 'Saved! You are signed in.'; RECOVER = false; setTimeout(goHome, 1200); }
+ try { await A.setPassword($('npw').value); r.className = 'msg'; r.textContent = 'Saved! You are signed in.'; setTimeout(goHome, 1200); }
  catch(e){ r.className = 'msg err'; r.textContent = friendly(e); }
 });
 $('tvnote').hidden = !document.documentElement.classList.contains('tv');
