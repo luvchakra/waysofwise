@@ -1,0 +1,24 @@
+# Temporary, read only: listen to the last line of wos12.
+name: Superstitions name check
+on:
+  push:
+    branches: ['claude/project-thread-hdm5rs']
+    paths: ['.github/workflows/tmp-name-check.yml']
+permissions: {contents: read}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      EP: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+    steps:
+      - run: |
+          (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) >/dev/null & pip install -q faster-whisper==1.2.1 'av<14' & 
+          aws --endpoint-url "$EP" --region auto s3 cp --only-show-errors s3://waysofwise-media-apac/science/wos12.mp4 a.mp4; wait
+          for t in 8 12 16 20; do ffmpeg -v error -sseof -$t -i a.mp4 -ac 1 -ar 16000 $t.wav; done
+          python3 -c "
+          from faster_whisper import WhisperModel
+          w=WhisperModel('small.en',compute_type='int8')
+          for t in (8,12,16,20): print('RESULT',t,' '.join(s.text for s in w.transcribe(f'{t}.wav',language='en',condition_on_previous_text=False)[0]),flush=True)"
