@@ -15,6 +15,8 @@
    window.WOTW_AUTH.link()                     -> {email, accept()} when a sign-in link this browser didn't ask for is waiting for the viewer's yes, or null
    window.WOTW_AUTH.linkError()                -> {code, kind, email} when the page was opened by a link that no longer works, or null
    window.WOTW_AUTH.recovering()               -> true when this page was opened by a "choose a new password" link
+   window.WOTW_AUTH.secondStep()               -> {admin, on, ok, codes}: two-step sign-in of an admin (supabase/033_two_step_admin.sql)
+   window.WOTW_AUTH.secondCode(code)           -> finishes it with the 6-digit code, or with a recovery code (which switches it off)
    Every sign-in comes back to /account (it must be on the sign-in service's list of redirect addresses). */
 (function(){
   const C = window.WOTW || {}, LIB = '/vendor/supabase.js';
@@ -80,23 +82,41 @@
   async function signIn(email){
     const sb = await client(); if (!sb) throw new Error('Sign-in is not available');
     ask('magic', email);
-    const {error} = await sb.auth.signInWithOtp({email, options: {emailRedirectTo: location.origin + '/account', shouldCreateUser: true}});
+    const {error} = await sb.auth.signInWithOtp({email, options: {emailRedirectTo: location.origin + '/account', shouldCreateUser: true, captchaToken: await robot()}});
     if (error) throw error;
+  }
+  /* Robot check (Cloudflare Turnstile): on once an admin saves its site key (supabase/034_robot_check.sql). Nothing of it is loaded
+     before the viewer sends the form, and almost everybody passes without seeing it. When it can't load, the form is sent without it
+     and the server decides. */
+  async function robot(){
+    let key = ''; try { const r = await fetch(`${C.SUPABASE_URL}/rest/v1/rpc/robot_key`, {method: 'POST', headers: {apikey: C.SUPABASE_KEY, 'Content-Type': 'application/json'}, body: '{}'}); if (r.ok) key = await r.json(); } catch(e){}
+    if (!key || typeof key !== 'string') return undefined;
+    try {
+      if (!window.turnstile) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.onload = ok; s.onerror = no; setTimeout(no, 10000); document.head.append(s); });
+      const box = document.createElement('div'), at = document.getElementById('robot') || document.body; at.append(box); let id, late;
+      try {
+        return await new Promise((ok, no) => {
+          late = setTimeout(no, 15000);
+          id = window.turnstile.render(box, {sitekey: key, appearance: 'interaction-only', callback: ok, 'error-callback': () => { no(); return true; },
+            'before-interactive-callback': () => { clearTimeout(late); late = setTimeout(no, 120000); box.scrollIntoView({block: 'center'}); }});   // a tap is wanted: give them time
+        });
+      } finally { clearTimeout(late); try { window.turnstile.remove(id); } catch(e){} box.remove(); }
+    } catch(e){ return undefined; }
   }
   const BACK = () => location.origin + '/account';
   async function need(){ const sb = await client(); if (!sb) throw new Error('Sign-in is not available right now. Check your internet and try again.'); return sb; }
   async function signUp(name, email, password){
     const sb = await need();
     ask('signup', email);
-    const {data, error} = await sb.auth.signUp({email, password, options: {emailRedirectTo: BACK(), data: {display_name: name || ''}}});
+    const {data, error} = await sb.auth.signUp({email, password, options: {emailRedirectTo: BACK(), data: {display_name: name || ''}, captchaToken: await robot()}});
     if (error) throw error;
     // The server answers a sign-up for an email that already has an account with a user that has no identities
     if (data && data.user && Array.isArray(data.user.identities) && !data.user.identities.length) throw Object.assign(new Error('already registered'), {code: 'user_already_exists'});
     return {needsConfirm: !(data && data.session)};
   }
-  async function logIn(email, password){ const sb = await need(); const {error} = await sb.auth.signInWithPassword({email, password}); if (error) throw error; }
+  async function logIn(email, password){ const sb = await need(); const {error} = await sb.auth.signInWithPassword({email, password, options: {captchaToken: await robot()}}); if (error) throw error; }
   async function google(){ const sb = await need(); ask('google'); const {error} = await sb.auth.signInWithOAuth({provider: 'google', options: {redirectTo: BACK(), queryParams: {prompt: 'select_account'}}}); if (error) throw error; }
-  async function resetPassword(email){ const sb = await need(); ask('reset', email); const {error} = await sb.auth.resetPasswordForEmail(email, {redirectTo: BACK()}); if (error) throw error; }
+  async function resetPassword(email){ const sb = await need(); ask('reset', email); const {error} = await sb.auth.resetPasswordForEmail(email, {redirectTo: BACK(), captchaToken: await robot()}); if (error) throw error; }
   /* A session can end on the server while this device still holds a token that looks fine (signing out "everywhere"
      on another device, a password change, an admin removing it). Reads keep working until the token expires, but
      account changes answer 403 session_not_found. Then forget the session here and ask the viewer to log in again. */
@@ -118,6 +138,14 @@
   /* true when the server still knows this device's session; false (and signed out here) when it has ended */
   async function check(){ const sb = await client(); if (!sb) return true; try { const {error} = await sb.auth.getUser(); if (DEAD(error)){ await forget(); return false; } } catch(e){} return true; }
   async function setPassword(password){ const sb = await need(); const {error} = await sb.auth.updateUser({password}); if (error) await fail(error); }
+  async function secondStep(){ const sb = await need(); const {data, error} = await sb.rpc('my_second_step'); if (error) throw error; return data || {}; }
+  async function secondCode(code){
+    const sb = await need(), c = String(code || '').replace(/[^0-9a-z]/gi, ''), wrong = () => Object.assign(new Error('That code is not right. Check it and try again.'), {code: 'wrong_code'});
+    if (!/^\d{6}$/.test(c)){ const {data, error} = await sb.rpc('use_recovery_code', {code: c}); if (error) await fail(error); if (!data) throw wrong(); return 'recovery'; }
+    const {data, error} = await sb.auth.mfa.listFactors(); if (error) await fail(error);
+    for (const f of data.totp){ const r = await sb.auth.mfa.challengeAndVerify({factorId: f.id, code: c}); if (!r.error) return 'code'; if (!/invalid|verification_failed/i.test((r.error.code || '') + r.error.message)) await fail(r.error); }
+    throw wrong();
+  }
   /* Profile picture: one of the preset animals in img/avatars/ (kept in the account's user metadata, so it follows the viewer to every device) */
   async function setAvatar(id){ if (!/^[a-z]{2,16}$/.test(id)) throw new Error('bad avatar'); const sb = await need(); const {error} = await sb.auth.updateUser({data: {avatar: id}}); if (error) await fail(error); }
   async function user(){ const sb = await client(); if (!sb) return null; try { const {data} = await sb.auth.getSession(); return (data && data.session && data.session.user) || null; } catch(e){ return null; } }
@@ -148,5 +176,5 @@
   async function onChange(f){ const sb = await client(); if (sb) sb.auth.onAuthStateChange(f); }
   // pages that already loaded the library (account, admin) start the client now so an emailed sign-in link is picked up
   if (window.supabase) client();
-  window.WOTW_AUTH = {client, token, account, signIn, signUp, logIn, google, resetPassword, setPassword, user, settings, setAvatar, signOut, deleteAccount, onChange, check, arrived: () => ARRIVED, link: () => WAITING && LINK ? {email: LINK.email, accept} : null, linkError: () => DEADLINK, recovering: () => RECOVERING};
+  window.WOTW_AUTH = {client, token, account, signIn, signUp, logIn, google, resetPassword, setPassword, secondStep, secondCode, user, settings, setAvatar, signOut, deleteAccount, onChange, check, arrived: () => ARRIVED, link: () => WAITING && LINK ? {email: LINK.email, accept} : null, linkError: () => DEADLINK, recovering: () => RECOVERING};
 })();
