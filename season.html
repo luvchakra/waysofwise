@@ -206,26 +206,11 @@ body:has(#hint:not([style*="opacity"])) .skb,.stage:has(.netoff) .skb,.stage.aon
 .grid button[aria-current=true] .th{box-shadow:0 0 0 3px var(--acc)}
 .grid button:focus-visible{outline:3px solid var(--acc);border-radius:10px}
 .close{position:fixed;top:14px;right:14px}
-/* resume bars on the episode list, share sheet and the end-of-episode share nudge */
+/* resume bars on the episode list and the end-of-episode share nudge */
 .grid .pbar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.25)}
 .grid .pbar i{display:block;height:100%;background:#e0566b}
 .grid em.seen{left:6px;right:auto;background:rgba(47,107,69,.92)}
 .grid em.new{left:6px;top:6px;right:auto;bottom:auto;background:#e50914;color:#fff;font:800 9.5px/1 Inter,sans-serif;font-style:normal;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;padding:3px 5px;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.35)}
-.sheet{position:fixed;z-index:10;inset:0;background:rgba(10,5,12,.6);display:none;align-items:flex-end;justify-content:center}
-.sheet.on{display:flex}
-.sheet>div{width:min(100vw,460px);background:var(--card);border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.5)}
-.sheet h3{margin:0 0 4px;font:400 22px/1.2 'Yatra One',serif}
-.sheet q{display:block;margin:0 0 14px;font:700 16px/1.35 Kalam,cursive;color:#ffe6c0}
-.sheet .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
-.sheet .opts button,.sheet .opts a{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;color:var(--ink);font:600 12px Inter,sans-serif;cursor:pointer;text-decoration:none}
-.sheet .opts i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:22px;background:#3e2d40}
-.sheet .opts .wa i{background:#25d366;color:#fff}
-.sheet label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin-bottom:12px;cursor:pointer}
-.sheet label[hidden]{display:none}
-.sheet input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc)}
-.sheet .link{display:flex;gap:8px}.sheet .link input{flex:1;font:14px Inter,sans-serif;padding:9px 10px;border-radius:10px;border:1.5px solid #5a4558;background:#1d1420;color:var(--ink)}
-.sheet .link button{border:0;border-radius:99px;padding:9px 16px;font:700 14px Inter,sans-serif;background:var(--acc);color:#2b1a1e;cursor:pointer}
-.sheet button:focus-visible,.sheet a:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:10px}
 .nudge{position:absolute;z-index:3;left:50%;top:40%;transform:translateX(-50%);border:0;border-radius:99px;padding:12px 20px;background:var(--acc);color:#2b1a1e;font:700 16px Inter,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45);white-space:nowrap}
 .nudge:focus-visible{outline:3px solid #fff}
 .netoff{position:absolute;z-index:4;top:50%;left:16px;right:76px;margin-inline:auto;width:fit-content;max-width:290px;box-sizing:border-box;transform:translateY(-50%);background:#24151f;border:1.5px solid rgba(240,169,72,.55);box-shadow:0 10px 30px rgba(0,0,0,.55);padding:20px 22px 18px;border-radius:18px;font:500 15px/1.55 Inter,system-ui,sans-serif;text-align:center;text-wrap:balance;color:#fff6ea}
@@ -236,6 +221,7 @@ body:has(#hint:not([style*="opacity"])) .skb,.stage:has(.netoff) .skb,.stage.aon
 .netoff .nb{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .netoff .nb a,.netoff .nb button{border:0;border-radius:99px;padding:10px 16px;font:700 15px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none;background:var(--acc);color:#2b1a1e}
 .netoff .nb .sec{background:transparent;color:#fff6ea;border:1.5px solid rgba(255,246,234,.4)}
+.netoff [aria-disabled]{opacity:.65;cursor:default}
 .netoff :focus-visible{outline:3px solid #fff;outline-offset:2px}
 .nextin{position:absolute;z-index:3;left:50%;top:calc(40% + 58px);transform:translateX(-50%);padding:4px 10px;border-radius:99px;background:rgba(20,10,18,.75);font:600 13px Inter,sans-serif;white-space:nowrap;pointer-events:none}
 .empty{height:var(--ph);display:grid;place-items:center;color:var(--mute)}
@@ -329,7 +315,7 @@ header.top .bk{transition:opacity .3s,visibility .3s}
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ways of Wise">
 <script src="install.js?v=20261215a" defer></script>
-<script src="share.js?v=20261222c" defer></script>
+<script src="share.js?v=20261224a" defer></script>
 <script src="quiz.js?v=20261219b" defer></script>
 <link rel="stylesheet" href="/loader.css">
 </head>
@@ -343,17 +329,6 @@ header.top .bk{transition:opacity .3s,visibility .3s}
 <div class="hint" id="hint"><div class="hz l"><span class="tapf"></span><b>Double-tap</b>10 s back<span class="arr"><i></i><i></i><i></i></span></div><div class="hz r"><span class="tapf"></span><b>Double-tap</b>10 s forward<span class="arr"><i></i><i></i><i></i></span></div><div class="up">&#8593; Swipe up for the next episode</div></div>
 <div class="toast" id="toast" role="status"></div>
 <section class="drawer" id="drawer" aria-label="All episodes"><button class="act close" id="close" aria-label="Close">✕</button><h3>All episodes</h3><div id="grid"></div></section>
-<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Share this episode"><div>
- <h3></h3><q></q>
- <div class="opts">
-  <a class="wa" target="_blank" rel="noopener"><i>&#9990;</i>WhatsApp</a>
-  <a class="tg" target="_blank" rel="noopener"><i>&#10148;</i>Telegram</a>
-  <a class="xx" target="_blank" rel="noopener"><i>&#120143;</i>X</a>
-  <button class="nat" type="button"><i>&#8943;</i>More</button>
- </div>
- <label hidden><input type="checkbox"><span>Start at 0:00</span></label>
- <div class="link"><input readonly aria-label="Link to this episode"><button type="button" class="cp">Copy</button></div>
-</div></section>
 <script>
 {
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -417,7 +392,7 @@ const OFF = window.WOTW_OFFLINE, BADOFF = {}, NOHLS = {};
    back: on the browser's 'online' event, and every 10 s while the box shows in case the browser never tells us. */
 const offNow = () => navigator.onLine === false;
 const netErr = err => !!err && (err.offline || err instanceof TypeError || offNow());   // fetch() fails with a TypeError when there is no connection
-let NET = null;   // {k, again, t}: the episode waiting for the internet and how to carry on
+let NET = null;   // {k, again, t, fail}: the episode waiting for the internet (or, with fail, for Try again) and how to carry on
 const WIFI_OFF = '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 4.2-2.6M10.7 5.1A15 15 0 0 1 22 8.8M5 12.5a10 10 0 0 1 3.4-2.1M15.5 10.6a10 10 0 0 1 3.5 1.9M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/><path d="M3 3l18 18"/></svg>';
 function netGone(st, k, again, mid){
  netHide(); document.getElementById('hint').style.opacity = 0; toastEl.classList.remove('on');
@@ -433,8 +408,24 @@ function netGone(st, k, again, mid){
  if (OFF) OFF.list().then(ms => { const n = ms.filter(m => m.ready).length; if (n && box.isConnected) paint(n); }).catch(() => {});
 }
 function netHide(){ if (NET){ clearInterval(NET.t); NET = null; } feed.querySelectorAll('.netoff').forEach(n => n.remove()); }
-function netBack(){ if (!NET) return; const n = NET; netHide(); if (n.k === cur) n.again(); }
-addEventListener('online', netBack);
+function netBack(tapped){ if (!NET) return; const n = NET; if (n.fail) return failTry(tapped); netHide(); if (n.k === cur) n.again(tapped); }
+addEventListener('online', () => netBack());
+/* The internet is there but the video won't load (the server or the file has a problem, and the quiet repairs in activate()
+   didn't help): the same box, and it stays until the video plays, so nobody is left with a frozen picture. Try again,
+   the play button and a tap on the picture all really load it again, from the same moment. */
+const OOPS = '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 16a4.6 4.6 0 0 1 7 0"/><path d="M8.8 9.6v.2M15.2 9.6v.2" stroke-width="2.6"/></svg>';
+function failGone(st, k, again, mid){
+ netHide(); document.getElementById('hint').style.opacity = 0; toastEl.classList.remove('on'); media()?.pause();
+ NET = {k, again, t: 0, fail: true};
+ st.insertAdjacentHTML('beforeend', `<div class="netoff" role="status">${OOPS}<b>Oops, this story got stuck</b><p>${mid ? 'We kept your place. ' : ''}It's not your fault. Let's try once more.</p>`
+  + `<div class="nb"><button type="button" class="nrt">Try again</button></div><small>Still stuck? Pick another episode and come back to this one later.</small></div>`);
+}
+function failTry(tapped){
+ const n = NET, b = feed.querySelector('.netoff .nrt'); if (n.t || n.k !== cur) return;   // already trying
+ if (b){ b.textContent = 'Trying again…'; b.setAttribute('aria-disabled', 'true'); }
+ n.t = setTimeout(() => { n.t = 0; if (b){ b.textContent = 'Try again'; b.removeAttribute('aria-disabled'); } }, 20000);   // no answer yet: the button works again
+ n.again(tapped);
+}
 async function videoUrl(e, kind, lang = 'en'){
  // an episode kept for offline plays from this device (also online: no data used). The audio element plays the mp4 too
  if (OFF && !BADOFF[e.id + ':' + lang]){ const o = await OFF.url(e.id, lang).catch(() => ''); if (o) return o; }
@@ -674,34 +665,24 @@ sugRow.addEventListener('click', ev => {
 let feedAt = 0;
 feed.addEventListener('scroll', () => { feedAt = Math.round(feed.scrollTop / feed.clientHeight); }, {passive: true});
 new ResizeObserver(() => { if (cur < 0) return; const s = feedAt >= EPS.length ? feed.querySelector('.fin-s') : slide(cur); if (s) feed.scrollTop = s.offsetTop; sugMark(cur); }).observe(feed);
-/* ---------- sharing: our own small sheet (WhatsApp first), the phone's share sheet when it has one ---------- */
-let myCode = '', shareE = null, nextT = 0;
+/* ---------- sharing: the site's one share sheet (share.js), which asks the grown-up check first ---------- */
+let myCode = '', nextT = 0;
 async function shareCode(e){
  if (!PROG || !PROG.signedIn()) return '';
  try { const c = await PROG.rpc('note_share', {episode: e.id}); if (c) myCode = c; } catch(err){}
  return myCode;
 }
-function shareText(e){ return `"${e.nugget}" \u2014 ${e.title}, ${SHOW}`; }
 function openShare(e){
- shareE = e; const m = media(), at = m && !m.ended ? m.currentTime : 0;
- if (!window.WOTW_SHARE){ copyLink(); return; }
+ const m = media(), at = m && !m.ended ? m.currentTime : 0;
+ if (!window.WOTW_SHARE)if (!window.WOTW_SHARE){ toast('Sharing isn\u2019t ready yet. Try again in a moment.'); return; }
  /* the episode stays paused while the share sheet is open (also when the viewer hops to WhatsApp and back);
     userPaused keeps the hidden-tab background audio from starting it. Closing the sheet resumes it if it was playing. */
  const was = !!(m && !m.paused && !m.ended), k = cur; if (m && !m.paused){ userPaused = true; m.pause(); }
  WOTW_SHARE.open({title: e.title, nugget: e.nugget || '', show: SHOW, len: e.len, series: SERIES, poster: e.poster, at,
   urlFor: t => PROG ? PROG.shareUrl(e.id, t, myCode) : location.href,
+  onPass: () => shareCode(e).then(() => WOTW_SHARE.refresh()),   // counted as a share only after the grown-up check
   onClose: () => { const v = media(); if (was && cur === k && v && v.paused){ userPaused = false; v.play().catch(() => {}); } }});
- shareCode(e).then(() => WOTW_SHARE.refresh());
 }
-function shareLink(){ const sh = document.getElementById('sheet'), lab = sh.querySelector('label'), at = !lab.hidden && lab.querySelector('input').checked ? +lab.dataset.at : 0; return PROG ? PROG.shareUrl(shareE.id, at, myCode) : location.href; }
-function fillShare(){
- if (!shareE) return; const sh = document.getElementById('sheet'), u = shareLink(), t = shareText(shareE);
- sh.querySelector('.link input').value = u;
- sh.querySelector('.wa').href = 'https://wa.me/?text=' + encodeURIComponent(t + '\n' + u);
- sh.querySelector('.tg').href = 'https://t.me/share/url?url=' + encodeURIComponent(u) + '&text=' + encodeURIComponent(t);
- sh.querySelector('.xx').href = 'https://x.com/intent/post?text=' + encodeURIComponent(t) + '&url=' + encodeURIComponent(u);
-}
-async function copyLink(){ const u = shareLink(); try { await navigator.clipboard.writeText(u); toast('Link copied. Paste it anywhere.'); } catch(err){ const i = document.querySelector('#sheet .link input'); i.select(); toast('Press copy to copy the link.'); } }
 function seasons(){ return Object.keys(PAGES).map(Number).sort((a, b) => a - b); }
 const goSeason = (x, label) => x === HERE ? `<button data-season="${x}">${label}</button>` : `<a class="btn" href="${esc(PAGES[x])}">${label}</a>`;
 function finHTML(){
@@ -771,7 +752,10 @@ function activate(k, opt = {}){
  // put a source on the element: the HLS copy when there is one (hls.js, or Safari's own player), else the mp4
  const attach = (s, t, want) => {
   dropHls(v);
-  const go = () => { if (want) v.play().catch(() => { if (useAudio) return; v.muted = true; muted = true; syncSound(); v.play().catch(() => {}); }); };
+  const go = () => { if (want) v.play().catch(err => {
+   if (useAudio || err && err.name === 'NotSupportedError') return;   // the file didn't load: onerror deals with it, and the sound stays on
+   if (!err || err.name !== 'AbortError'){ v.muted = true; muted = true; syncSound(); }   // sound not allowed before a tap: start without it
+   v.play().catch(() => {}); }); };
   const seekTo = () => { if (t) v.addEventListener('loadedmetadata', () => { if (Math.abs(v.currentTime - t) > 0.5) v.currentTime = t; }, {once: true}); };
   const mp4 = () => { if (cur !== k || !v.isConnected) return; dropHls(v); delete v.dataset.hls; v._levels = []; v.src = t ? s.url + '#t=' + t.toFixed(2) : s.url; seekTo(); go(); };
   const native = () => {
@@ -796,41 +780,49 @@ function activate(k, opt = {}){
   }).catch(() => NATIVE_HLS ? native() : mp4());
  };
  v.addEventListener('resize', () => paintQ(st, v)); v.addEventListener('loadedmetadata', () => paintQ(st, v));
- const start = () => source().then(s => { if (cur !== k || !v.isConnected) return; attach(s, at, play); }).catch(err => {
+ let wants = play, pos = at, fixes = 0;   // pos: the last moment it played, kept while a broken link makes the player forget it
+ const again = f => tapped => { fixes = 0; if (tapped){ wants = true; userPaused = false; } f(); };
+ // no link came back: say why, and leave a way to carry on
+ const noLink = (err, retry, mid) => {
   if (cur !== k || !v.isConnected) return;
-  if (err && err.status !== 401 && err.status !== 402 && netErr(err)) return netGone(st, k, start);
+  const no = err && err.status;
+  if (no !== 401 && no !== 402 && netErr(err)) return netGone(st, k, again(retry), mid);
   // signed out (or the sign-in ran out): to the log-in page, then straight back here after signing in
-  if (err && err.status === 401 && navigator.onLine !== false){ if (window.WOTW_GATE) window.WOTW_GATE.setNext(location.pathname + location.search + location.hash); toast('Please sign in to watch.'); setTimeout(() => location.replace('/account?mode=login'), 1200); return; }
-  toast(err && err.preparing ? 'The audio of this episode is being prepared. Please try again in a few hours.' : err && err.status === 402 ? lockMsg(e, useAudio) : 'Could not load the video. Reload and try again.');
- });
+  if (no === 401 && navigator.onLine !== false){ netHide(); if (window.WOTW_GATE) window.WOTW_GATE.setNext(location.pathname + location.search + location.hash); toast('Please sign in to watch.'); setTimeout(() => location.replace('/account?mode=login'), 1200); return; }
+  if (err && err.preparing || no === 402){ netHide(); toast(no === 402 ? lockMsg(e, useAudio) : 'The audio of this episode is being prepared. Please try again in a few hours.'); return; }
+  failGone(st, k, again(retry), mid);
+ };
+ const start = () => source().then(s => { if (cur !== k || !v.isConnected) return; attach(s, at, wants); }).catch(err => noLink(err, start));
  start();
  // links to the files are short-lived (a few minutes, so a copied link soon stops working): when one runs out
  // mid-episode the next request fails, so fetch a fresh link and carry on from the same moment.
  // An offline copy that won't play is skipped for this visit; HLS that fails twice falls back to the mp4.
- let fixes = 0;
  const fix = viaHls => {
   if (cur !== k || !v.isConnected) return;
-  if (offNow() && !/^blob:/.test(v.getAttribute('src') || '')){ if (!NET) netGone(st, k, () => { fixes = 0; fix(viaHls); }, v.currentTime > 0); return; }
-  if (fixes++ > 2) return;
+  if (offNow() && !/^blob:/.test(v.getAttribute('src') || '')){ if (!NET || NET.fail) netGone(st, k, again(() => fix(viaHls)), pos > 0); return; }
+  if (v.currentTime > 0) pos = v.currentTime;
+  if (fixes++ > 2) return failGone(st, k, again(() => fix(viaHls)), pos > 0);
   if (/^blob:/.test(v.getAttribute('src') || '') && !v._hls) BADOFF[e.id + ':' + lang] = 1;
   if (viaHls && fixes > 1) NOHLS[e.id] = 1;
-  const t = v.currentTime || at, want = !userPaused && (play || t > 0);
+  const t = pos, want = !userPaused && (wants || t > 0);
   for (const key of Object.keys(vcache)) if (key === e.id || key.startsWith(e.id + ':')) delete vcache[key];
-  source().then(s => { if (cur !== k || !v.isConnected) return; attach(s, t, want); }).catch(err => { if (netErr(err) && err.status !== 401 && err.status !== 402) netGone(st, k, () => { fixes = 0; fix(viaHls); }, t > 0); });
+  source().then(s => { if (cur !== k || !v.isConnected) return; attach(s, t, want); }).catch(err => noLink(err, () => fix(viaHls), t > 0));
  };
  // the picture ran out of loaded video while the connection is gone (an offline copy never needs it)
  v.addEventListener('waiting', () => { if (cur === k && offNow() && !NET && !/^blob:/.test(v.getAttribute('src') || '')){ const was = !userPaused; netGone(st, k, () => { fixes = 0; fix(!!v.dataset.hls); if (was) userPaused = false; }, v.currentTime > 0); } });
  v.onerror = () => { if (v._hls || !v.getAttribute('src')) return; fix(/\/api\/hls\?/.test(v.getAttribute('src'))); };
  v.addEventListener('playing', () => { fixes = 0; }, {once: true});
+ for (const ev of ['loadeddata', 'playing']) v.addEventListener(ev, () => { if (cur === k && NET && NET.fail) netHide(); });
  // ask for the next episode's link now, so swiping up starts it without waiting for the server
  if (EPS[k + 1]) (useAudio ? videoUrl(EPS[k + 1], 'audio', langOf(EPS[k + 1])) : streamOf(EPS[k + 1], langOf(EPS[k + 1]))).catch(() => {});
  if (!useAudio && !NATIVE_HLS) hlsLib().catch(() => {});
  v.ontimeupdate = () => {
+  if (v.currentTime > 0) pos = v.currentTime;
   if (useAudio && SLEEP){ if (SLEEP !== 'end' && Date.now() >= SLEEP){ setSleep(0); userPaused = true; v.pause(); return; } paintAx(); }
   paint(st, v); capAt(st, v.currentTime); posState(v); if (PROG && v.currentTime > 0) PROG.tick(e, v.currentTime, v.duration); };
  if (window.WOTW_QUIZ && e.quiz) WOTW_QUIZ.attach(st, v, e);   // tap-to-answer sums (Numbers), quiz.js
- v.onplay = () => { if (SLEEP && SLEEP !== 'end' && Date.now() >= SLEEP) setSleep(0); st.querySelectorAll('.nudge,.nextin').forEach(n => n.remove()); if (NET && NET.k === k && !offNow()) netHide(); clearInterval(nextT); if (PROG && !counted){ counted = true; PROG.played(e, {l: lang, a: useAudio}); } userPaused = false; ppIcon(st, true); st.classList.add('playing'); document.body.classList.add('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'playing'; };
- v.onpause = () => { if (PROG && !v.ended){ PROG.tick(e, v.currentTime, v.duration); PROG.flush(); } ppIcon(st, false); st.classList.remove('playing'); document.body.classList.remove('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'paused'; };
+ v.onplay = () => { if (SLEEP && SLEEP !== 'end' && Date.now() >= SLEEP) setSleep(0); st.querySelectorAll('.nudge,.nextin').forEach(n => n.remove()); if (NET && NET.k === k && !NET.fail && !offNow()) netHide(); clearInterval(nextT); if (PROG && !counted){ counted = true; PROG.played(e, {l: lang, a: useAudio}); } userPaused = false; ppIcon(st, true); st.classList.add('playing'); document.body.classList.add('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'playing'; };
+ v.onpause = () => { if (PROG && !v.ended){ if (v.currentTime > 0) PROG.tick(e, v.currentTime, v.duration); PROG.flush(); } ppIcon(st, false); st.classList.remove('playing'); document.body.classList.remove('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'paused'; };
  const finish = () => {
   if (PROG) PROG.done(e, v.duration);
   // the moment people most want to pass a lesson on: right after it lands
@@ -1050,6 +1042,7 @@ feed.addEventListener('pointerdown', ev => {
 function toggle(){
  const v = slide(cur)?.querySelector('video,audio'); if (!v) return;
  unlocked = true; document.getElementById('hint').style.opacity = 0;
+ if (NET && NET.fail && !offNow()) return netBack(true);   // play on a stuck story means Try again
  if (v.paused) v.play().catch(() => {}); else { userPaused = true; v.pause(); }
 }
 async function bigScreen(){
@@ -1082,7 +1075,7 @@ feed.addEventListener('click', ev => {
  const s = ev.target.closest('.slide[data-i]'); if (!s) return; const k = +s.dataset.i;
  if (k !== cur) return;
  if (ev.target.closest('.bar')) return;
- if (ev.target.closest('.netoff')){ if (ev.target.closest('.nrt')){ unlocked = true; if (offNow()){ const sm = ev.target.closest('.netoff').querySelector('small'); if (sm) sm.textContent = 'Still no internet. We keep checking and carry on by ourselves.'; } else netBack(); } return; }
+ if (ev.target.closest('.netoff')){ if (ev.target.closest('.nrt')){ unlocked = true; if (offNow()){ const sm = ev.target.closest('.netoff').querySelector('small'); if (sm) sm.textContent = 'Still no internet. We keep checking and carry on by ourselves.'; } else netBack(true); } return; }
  if (ev.target.closest('.tap')) return tapAt(ev);
  if (ev.target.closest('.ppb')) return toggle();
  const sk = ev.target.closest('.skb'); if (sk) return seekBy(+sk.dataset.skb, +sk.dataset.skb < 0 ? 'l' : 'r');
@@ -1122,7 +1115,6 @@ feed.addEventListener('click', ev => {
  if (ev.target.closest('.shb, .nudge')){ unlocked = true; clearInterval(nextT); slide(k).querySelector('.nextin')?.remove(); return openShare(EPS[k]); }
 });
 document.addEventListener('keydown', ev => {
- if (document.getElementById('sheet').classList.contains('on')) return;
  if (drawer.classList.contains('on')){ if (ev.key === 'Escape') drawer.classList.remove('on'); return; }
  if (ev.target.closest('input,textarea,select,[contenteditable]')) return;
  if (ev.key === 'Escape' && appFs){ ev.preventDefault(); bigScreen(); return; }
@@ -1137,17 +1129,6 @@ document.addEventListener('keydown', ev => {
 });
 window.WOTW_PLAYER = {go, toggle, seekBy, media, cur: () => cur, count: () => EPS.length};   // for the TV remote (tv.js)
 document.getElementById('list').addEventListener('click', () => { drawer.classList.add('on'); grid.querySelector('[aria-current=true]')?.focus(); });
-{
- const sh = document.getElementById('sheet'), shut = () => { sh.classList.remove('on'); shareE = null; };
- sh.addEventListener('click', ev => {
-  if (ev.target === sh) return shut();
-  if (ev.target.closest('.cp')) return copyLink();
-  if (ev.target.closest('.nat')){ const u = shareLink(), t = shareText(shareE); navigator.share({title: shareE.title, text: t, url: u}).then(shut).catch(() => {}); return; }
-  if (ev.target.closest('.opts a')) setTimeout(shut, 300);
- });
- sh.querySelector('label input').addEventListener('change', fillShare);
- document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && sh.classList.contains('on')){ ev.stopImmediatePropagation(); shut(); } }, true);
-}
 document.getElementById('close').addEventListener('click', () => drawer.classList.remove('on'));
 grid.addEventListener('click', ev => { const b = ev.target.closest('button[data-id]'); if (!b) return; drawer.classList.remove('on'); unlocked = true; const e = ALL.find(x => x.id === b.dataset.id); openSeason(seasonOf(e), e.id); });
 document.getElementById('seas').addEventListener('click', ev => { const b = ev.target.closest('button[data-season]'); if (b) openSeason(+b.dataset.season); });

@@ -75,6 +75,10 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 - **One round picture per series** (Kunal 2026-12-22): the leads together, `img/home/<page>.webp` from
   `production/home-cards/make_cards.py`, the same faces as on the share card. Used on the home cards, the shelf headings
   and the avatar at the top of the series page. Never an episode poster crop that hides the characters.
+- **A video that won't load never leaves a frozen picture** (2026-12-24). After the quiet repairs, a child-friendly box stays on the
+  player with **Try again**, which really loads it again from the same moment, with sound; play and a tap on the picture do the
+  same, and on a TV the highlight is already on it (`failGone` in `season.html`). Never a short notice that vanishes.
+  `tv_check.js` tests it for phone and TV.
 - **Every home card says its series at the top** (Kunal 2026-12-23: "Just by looking at the card, it is clear what it is
   about"): a band across the top of the card with Whisker, Veda, Superstitions, English, Science, Computer, Maths or Money
   + "Series" (`.pal .ser` in `index.html`). The count / "new" badge sits below the band, never on it. A new series gets one too.
@@ -116,6 +120,9 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   Never size the player with `100dvh`: the installed app on Kunal's phone reports it ~28px too tall, which hid the bottom bar
   under the row. Use the measured `--vh`; `player_guard.js` tests that phone too.
 - **The share message can be edited** before sending (Kunal 2026-12-22), with a pencil icon; the link stays separate.
+- **A grown-up check before every share** (2026-12-24, WISE-18): anything that leads a viewer out to WhatsApp, another app, email or
+  a copied link asks a sum first (`share.js`: `WOTW_SHARE.open`, or `WOTW_SHARE.ask` for one button), every time. Never add a direct
+  share link to a page. The check stores and sends nothing. `supabase/tests/journeys/check.js` tests it on every PR.
 - "Auto next" is on by default: never claim "no autoplay". Never show a badge or certificate the site hasn't earned.
 
 ## Feedback from viewers
