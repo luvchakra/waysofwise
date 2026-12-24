@@ -20,3 +20,4 @@ Read [../episodes.md](../episodes.md) first. Kit: `production/eng/framework/` (`
   - Cost: about 0.5 credit a character, about 1,450 credits for a full episode.
 - Voice filters run at 44.1 kHz (Myna Ma'am whine fix, PR 152).
 - Render: `render/eng-*` → "Series re-render"; publish after OK via `publish/eng-*` → "English publish".
+  The site PR adds `img/eng/<id>.webp` **and** `.jpg` (540x960, from the render's `poster.jpg`); link previews use the `.jpg`.
