@@ -32,6 +32,7 @@ render, re-render, publish and `production/` edits until this session has read t
 6. **Hindi words** come from `production/hindi/lexicon.json` (Devanagari to the voice, Roman letters in captions).
 7. **Music cues play once at a mood change, then silence.** Clean sound: no needless filters, no noise.
 8. **Render on GitHub Actions** where possible, not in the cloud container. **Minimise ElevenLabs credits.**
+   **Never commit a video to git, on any branch**: videos live only in R2 (Kunal, 2026-12-24; [ops.md](docs/rules/ops.md)).
    **New episodes always use ElevenLabs** for voices and music, in every series (Kunal, 2026-12-19). Live episodes
    keep their voices unless Kunal asks.
 9. **Publish straight to the website** (Kunal, 2026-12-19: "from now on directly upload to website unless i say

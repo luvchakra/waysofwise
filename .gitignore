@@ -1,3 +1,12 @@
 node_modules
 __pycache__/
 .rules-check-tmp/
+# Videos and audio never go into git, not even on a work branch: they live in R2 (docs/rules/ops.md, production/tools/r2_links.py)
+*.mp4
+*.m4a
+*.mov
+*.webm
+*.wav
+!production/sci/framework/eleven/intro.mp4
+!production/whisker/framework/series/intro.mp4
+!production/sci/shorts/ref_smile.wav

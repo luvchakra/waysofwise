@@ -41,7 +41,7 @@ Episodes opt in with `Episode(..., rules=True)` (first: ep37, season 4 episode 1
 9. **Captions** at most 2 lines at a time (48-42 px), longer lines paged.
 10. **Length** up to 5:30 (rules.MAX_TOTAL) instead of the 3:00 reel limit.
 11. **Render on GitHub:** push a branch `render/whisker-<anything>`; workflow "Whisker series-rules render" renders the
-    ids in `rules-episodes.txt` and commits `review/<id>.mp4` back to that branch.
+    ids in `rules-episodes.txt` and puts the videos in R2 `rerender/whisker/`; only the poster and timing come back to the branch.
 12. **Admin downloads fit 2:59.** Kunal 2026-12-19: "keep it like that, when i download from admin portal make it 2 min 59 second". The render also makes a Reel copy (WHISKER_REEL=1: no source card, tighter pauses, at most 2:59); "Whisker series-rules publish" (push publish/whisker-*) puts the site video at <id>.mp4 (old one kept at orig/) and the Reel copy at reel/<id>.mp4 + reel/text/<id>.mp4, which /api/video serves for admin downloads.
     A story longer than about 3:30 needs `rules.reel_cut(EP, shots=(...), lines=(...), hold={...})` at the end of its file: it
     names the shots and lines the Reel copy leaves out (keep the cold open, the heart talk and the ending). ElevenLabs lines

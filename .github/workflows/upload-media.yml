@@ -1,12 +1,14 @@
-# Upload episode videos to R2 without putting them in main's history.
+# Makes finished videos that are already in R2 under rerender/ live as NEW episodes, and uploads posters.
+# Videos never go into git, not even on a branch (Kunal, 2026-12-24).
 #
-# 1. Make a branch named media/<anything> from main (e.g. media/s3e03).
-# 2. Commit the files under upload/, laid out like their R2 keys:
-#      upload/vedas/s3e03.mp4        -> R2 vedas/s3e03.mp4
-#      upload/clean/vedas/s3e03.mp4  -> R2 clean/vedas/s3e03.mp4
-# 3. Push the branch. This workflow uploads every file under upload/ (only .mp4, .m4a, .jpg, .webp)
-#    and refuses to overwrite a key that already exists in R2, so a live episode can't be replaced
-#    by accident. Review copies under rerender/ are the exception: they may be replaced. Then delete the media/ branch; never merge it.
+# 1. Put the videos at R2 rerender/<key>. The render workflows do that; a video made in a session goes there with
+#    "R2 links" (production/tools/r2_links.py, "put rerender/vedas/s5e01.mp4").
+# 2. Make a branch named media/<anything> from main with upload/keys.txt, one live key per line:
+#      vedas/s5e01.mp4          copies rerender/vedas/s5e01.mp4       -> vedas/s5e01.mp4
+#      clean/vedas/s5e01.mp4    copies rerender/clean/vedas/s5e01.mp4 -> clean/vedas/s5e01.mp4
+#    Posters (.jpg, .webp) may still be committed under upload/, laid out like their R2 keys.
+# 3. Push the branch. A key that is already live is refused, so an episode can't be replaced by accident (the
+#    "... publish" workflows do replacements). Then delete the media/ branch; never merge it.
 # The keys are the repo's GitHub secrets R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY.
 # Nothing here prints them.
 name: Upload media to R2
@@ -24,6 +26,8 @@ env:
   AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
   AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
   R2_BUCKET: waysofwise-media-apac
+  AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+  AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
 jobs:
   upload:
     runs-on: ubuntu-latest
@@ -40,19 +44,31 @@ jobs:
           set -euo pipefail
           EP="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
           s3() { aws --endpoint-url "$EP" --region auto "$@"; }
+          has() { s3 s3api head-object --bucket "$R2_BUCKET" --key "$1" >/dev/null 2>&1; }
+          size() { s3 s3api head-object --bucket "$R2_BUCKET" --key "$1" --query ContentLength --output text; }
+          if find upload -type f | grep -iE '\.(mp4|m4a|mov|webm)$'; then echo "::error::Videos and audio don't go into git. Put them in R2 rerender/ and list them in upload/keys.txt."; exit 1; fi
+          keys=(); if [ -f upload/keys.txt ]; then mapfile -t keys < <(sed 's/#.*//; s/[[:space:]]//g' upload/keys.txt | grep -v '^$' || true); fi
+          # check everything first, so a mistake stops the run before anything goes live
+          for key in "${keys[@]}"; do
+            if ! [[ "$key" =~ ^[A-Za-z0-9][A-Za-z0-9_./-]*\.(mp4|m4a)$ ]] || [[ "$key" == *..* ]] || [[ "$key" == rerender/* ]]; then echo "::error::unexpected key: $key"; exit 1; fi
+            has "rerender/$key" || { echo "::error::rerender/$key is not in R2"; exit 1; }
+            if has "$key"; then echo "::error::$key is already live. Not overwriting it."; exit 1; fi
+          done
           n=0
+          for key in "${keys[@]}"; do
+            ct=video/mp4; [[ "$key" == *.m4a ]] && ct=audio/mp4
+            s3 s3api copy-object --bucket "$R2_BUCKET" --copy-source "$R2_BUCKET/rerender/$key" --key "$key" --content-type "$ct" --metadata-directive REPLACE >/dev/null
+            [ "$(size "$key")" = "$(size "rerender/$key")" ] || { echo "::error::$key size mismatch after copy"; exit 1; }
+            echo "Live $key ($(size "$key") bytes)"; n=$((n+1))
+          done
           while IFS= read -r -d '' f; do
             key="${f#upload/}"
-            if ! [[ "$key" =~ ^[A-Za-z0-9][A-Za-z0-9_./-]*\.(mp4|m4a|jpg|webp)$ ]] || [[ "$key" == *..* ]]; then
-              echo "::error::Skipping a file with an unexpected name or type: $key"; exit 1; fi
-            case "$key" in *.mp4) ct=video/mp4;; *.m4a) ct=audio/mp4;; *.jpg) ct=image/jpeg;; *.webp) ct=image/webp;; esac
-            if s3 s3api head-object --bucket "$R2_BUCKET" --key "$key" >/dev/null 2>&1; then
-              # rerender/ holds review copies (the live files are elsewhere), so a bad upload there can be replaced
-              if [[ "$key" == rerender/* ]]; then echo "Replacing review copy $key"
-              else echo "::error::$key is already in R2. Not overwriting it."; exit 1; fi; fi
+            if ! [[ "$key" =~ ^[A-Za-z0-9][A-Za-z0-9_./-]*\.(jpg|webp)$ ]] || [[ "$key" == *..* ]]; then
+              echo "::error::Unexpected name or type: $key"; exit 1; fi
+            ct=image/jpeg; [[ "$key" == *.webp ]] && ct=image/webp
+            if has "$key"; then echo "::error::$key is already in R2. Not overwriting it."; exit 1; fi
             s3 s3 cp --only-show-errors --content-type "$ct" "$f" "s3://$R2_BUCKET/$key"
-            size=$(s3 s3api head-object --bucket "$R2_BUCKET" --key "$key" --query ContentLength --output text)
-            [ "$size" = "$(stat -c %s "$f")" ] || { echo "::error::$key size mismatch after upload"; exit 1; }
-            echo "Uploaded $key ($size bytes)"; n=$((n+1))
-          done < <(find upload -type f -print0 | sort -z)
-          echo "Uploaded $n file(s)."
+            [ "$(size "$key")" = "$(stat -c %s "$f")" ] || { echo "::error::$key size mismatch after upload"; exit 1; }
+            echo "Uploaded $key"; n=$((n+1))
+          done < <(find upload -type f ! -name keys.txt -print0 | sort -z)
+          echo "$n file(s) done."

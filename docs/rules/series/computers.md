@@ -19,16 +19,14 @@ Read [../episodes.md](../episodes.md) first. List: `comp.json`, ids `cmp01`..., 
 - Voices: `voices.json` in the Blockpur kit (ElevenLabs, chosen by Kunal). One take per line, cached.
 - Render: workflow `comp-blockpur.yml` runs on a push to a `render/comp-blockpur-*` branch that changes `episodes.txt`
   (one job per id listed there, or run it by hand). Each job fetches any missing voice from the ElevenLabs history,
-  runs `safecheck` and the audio check, renders, makes web copies under 95 MB (`out/<id>_web.mp4`,
-  `out/<id>_clean_web.mp4`) plus `_phone.mp4`, `_poster.jpg`, `_sheet.jpg`, `_len.json`, and commits them to that
-  render branch. A render branch is never merged; delete it once the episode is live.
+  runs `safecheck` and the audio check, renders, makes web copies under 95 MB and puts them in R2 (`rerender/comp/`, `rerender/clean/comp/`, phone copy at
+  `phone/<id>.mp4`). Only the voices, `_poster.jpg`, `_sheet.jpg` and `_len.json` are committed to that render branch. A render branch is never merged; delete it once the episode is live.
 - Voices for new lines: the ElevenLabs connector (`creative_generate_speech`, `eleven_v3`, stability 0.5, one take),
   spoken text = `hindi_say.spoken(text)`, saved as `voices/<id>/<line>.mp3` and committed; never regenerate a cached line.
 - New sets for one episode go in that episode's hook: `S.EXTRA['name'] = fn` (fn returns the same dict as `sets.build`). Publish straight to the site once rendered and checked (Kunal, 2026-12-19: "from now on directly upload to website
-  unless i say otherwise"). A new episode: upload `comp/<id>.mp4` and `clean/comp/<id>.mp4` with a `media/` branch
-  (copy the two web copies out of the render branch with `git show`, then `git push`; the API can't make branches here), add it
-  to `comp.json` with `"added"` and a poster at `img/comp/<id>.webp`/`.jpg`. A remake of a live one: the render puts it at R2 `rerender/...`, then
-  `publish/comp-*` → "Computers publish" (old files kept at `orig/comp/`).
+  unless i say otherwise"). The render puts it at R2 `rerender/...`, then
+  `publish/comp-*` → "Computers publish" makes it live, new or remake (old files kept at `orig/comp/`). Add a new one
+  to `comp.json` with `"added"` and a poster at `img/comp/<id>.webp`/`.jpg`.
 - Live: all 30, Basic (cmp01-10), Intermediate (cmp11-20) and Advanced (cmp21-30), since 2026-12-23. In the last shop scene (with Rafiq Chacha) Mausa-ji sits on the
   desk just right of the PC screen at `(612, 1162, 0.5)` (eps 6, 7, 9, 10; in ep 8 he sits left of it); eps 1, 2, 3 and 5 still have him at `(455, 1162, 0.5)`,
   partly in front of the screen. `safecheck` lets a small character cover part of a prop, so check shop shots by eye too.

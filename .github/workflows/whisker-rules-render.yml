@@ -1,20 +1,21 @@
 # Renders Whisker episodes that follow the series rules (whisker/rules.py, Episode(rules=True)) for review.
 # Push a branch named render/whisker-<anything>. The ids in production/whisker/framework/rules-episodes.txt are rendered
 # with the series' own voices (Kokoro + edge-tts, as published), the recorded cues and the series intro, and each
-# finished video is committed back to the same branch as production/whisker/framework/review/<id>.mp4 (+ poster),
-# with the admin-download Reel copy (WHISKER_REEL=1, 2:59 at most) as review/<id>-reel.mp4.
-# Publish with "Whisker series-rules publish" (push publish/whisker-<anything> carrying the review files).
+# finished video goes to R2 rerender/whisker/<id>.mp4, with the admin-download Reel copy (WHISKER_REEL=1, 2:59 at most)
+# as rerender/whisker/<id>-reel.mp4. Videos are never committed; the poster and timing come back to the same branch as
+# production/whisker/framework/review/<id>.jpg and <id>.json.
+# Publish with "Whisker series-rules publish" (push publish/whisker-<anything> with the same ids).
 # A line "hi ep01" renders the Hindi dub (WHISKER_LANG=hi: same pictures and English text, Hindi voices from
-# hi/season1.txt) as review/hi-ep01.mp4 and review/hi-ep01-reel.mp4.
+# hi/season1.txt) as rerender/whisker/hi-ep01.mp4 and hi-ep01-reel.mp4.
 # A line "ep01 full" renders only the site cut (a first review); "ep01" alone renders both.
 # Episodes with tts='eleven' use the committed ElevenLabs lines in eleven/mp3 (nothing is generated here).
-# Nothing here touches R2 or the live site; publishing is a separate step after a person has checked the video.
+# Nothing here touches the live videos; publishing is a separate step after a person has checked the video.
 name: Whisker series-rules render
 on:
   push:
     branches: ['render/whisker-**']
     paths-ignore: ['production/whisker/framework/review/**']
-permissions: {contents: write, actions: read}
+permissions: {contents: write}
 concurrency:
   group: whisker-rules-${{ github.ref }}
   cancel-in-progress: true
@@ -29,7 +30,7 @@ jobs:
           jobs=$(grep -E '^(hi )?ep[0-9]{2}( full)?$' production/whisker/framework/rules-episodes.txt \
             | jq -Rc '(if startswith("hi ") then "hi" else "" end) as $l | (ltrimstr("hi ") | split(" ")) as $p | (if $p[1] == "full" then ["full"] else ["full", "reel"] end)[]
                 | {id: $p[0], variant: ., lang: $l, out: ((if $l == "" then "" else $l + "-" end) + $p[0])}' | jq -sc .)
-          [ "$jobs" != "[]" ] || grep -q '^run ' production/whisker/framework/rules-episodes.txt || { echo "::error::no ids in rules-episodes.txt"; exit 1; }
+          [ "$jobs" != "[]" ] || { echo "::error::no ids in rules-episodes.txt"; exit 1; }
           echo "jobs=$jobs" >> "$GITHUB_OUTPUT"
   render:
     needs: plan
@@ -40,6 +41,13 @@ jobs:
       fail-fast: false
       matrix:
         include: ${{ fromJson(needs.plan.outputs.jobs) }}
+    env:
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET: waysofwise-media-apac
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
     defaults: {run: {working-directory: production/whisker/framework}}
     steps:
       - uses: actions/checkout@v4
@@ -59,6 +67,15 @@ jobs:
           mkdir -p ../../../result && cp out/${{ matrix.id }}/${{ matrix.id }}.mp4 ../../../result/${{ matrix.out }}$sfx.mp4
           cp out/${{ matrix.id }}/poster.jpg ../../../result/${{ matrix.out }}$sfx.jpg
           cp out/${{ matrix.id }}/timing.json ../../../result/${{ matrix.out }}$sfx.json
+      - name: Upload to R2 for review (live files untouched)
+        working-directory: result
+        run: |
+          set -euo pipefail
+          for f in *.mp4; do   # the run number lets the publish check that the site cut and the Reel belong together
+            aws --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" --region auto s3 cp --only-show-errors --content-type video/mp4 \
+              --metadata "run=$GITHUB_RUN_ID" "$f" "s3://$R2_BUCKET/rerender/whisker/$f"
+            echo "Uploaded rerender/whisker/$f"; rm "$f"
+          done
       - uses: actions/upload-artifact@v4
         with: {name: '${{ matrix.out }}-${{ matrix.variant }}', path: result/*, retention-days: 2}
   commit:
@@ -69,25 +86,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: {path: dl}
-      # A line "run 123456" in rules-episodes.txt also collects the finished videos of that earlier render run, for example
-      # when one of its episodes failed and was rendered again on its own. "run 123456 ep37 ep40" takes only those episodes:
-      # collect at most 5 per branch (the size of one publish), because a push of 24 big videos takes very long.
-      # Later lines win, and this run's own renders win over them.
-      - env: {GH_TOKEN: '${{ github.token }}'}
-        run: |
-          mkdir -p dl/0runs
-          sed -n 's/^run //p' production/whisker/framework/rules-episodes.txt | while read -r r ids; do
-            pat=(); for i in $ids; do pat+=(-p "$i-*"); done
-            gh run download "$r" -R "$GITHUB_REPOSITORY" -D "old/$r" "${pat[@]}" < /dev/null
-            cp old/$r/*/* dl/0runs/
-          done
       - run: |
           set -e
           mkdir -p production/whisker/framework/review
           cp dl/*/* production/whisker/framework/review/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git config core.bigFileThreshold 1m   # videos don't compress: without these the push spent 20+ minutes trying
-          git config core.compression 0
           git add production/whisker/framework/review
           git commit -m "Whisker series-rules review renders [skip ci]" && git pull --rebase && git push || echo "nothing new"
