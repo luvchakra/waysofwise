@@ -28,6 +28,11 @@
   `supabase/NNN_*.sql`, checks it with `supabase/tests/checks.sql`, and deletes it. No keys, nothing hosted, no cost.
   Run it before a PR with `sudo bash supabase/tests/run.sh` (3 seconds). A new SQL file must be safe to run twice,
   turn on row-level security, and revoke new functions from `public, anon`; add a check for what it does.
+- **Main journeys are checked on every PR** (2026-12-24, `.github/workflows/journeys.yml`): `supabase/tests/journeys/check.js`
+  joins, logs in, watches, shares, resets a password, saves offline and deletes an account in a real browser, on a throwaway copy of the site with
+  Supabase's real sign-in server, database API and our own send-email function. Free, no keys, can't reach the live site.
+  When you change one of these journeys, or add one, change or add its check in the same PR. Keep the sign-in version and
+  settings in `stack.js` the same as the live project's. Not covered: Google's own page, real email delivery, real videos.
 - **ElevenLabs**: the container can't reach elevenlabs.io; use the ElevenLabs connector (half price until
   2026-12-31) and download from the `fallback_download_url`. Account on Creator plan. Minimise credits.
   Many lines at once: one text list node per voice (up to 64 lines) into one `eleven_v3` speech node, run with 1 take.

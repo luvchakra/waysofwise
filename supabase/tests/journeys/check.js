@@ -1,0 +1,176 @@
+#!/usr/bin/env node
+/* Main journeys, end to end: joins, logs in, watches, shares and leaves the way a person does, in a real browser, against a
+   throwaway copy of the site with Supabase's real sign-in server (stack.js). Fails when a journey is broken.
+     node supabase/tests/journeys/check.js [--shots DIR]     (needs Docker, ffmpeg, openssl, Node 22.13+ and
+                                                             npm i --no-save --no-package-lock playwright@1.56.1)
+   Not covered, because it needs the real thing: Google's own sign-in page, real email delivery, the real videos in R2,
+   and whether the live project's settings still match stack.js. */
+const fs = require('fs'), path = require('path'), {chromium} = require('playwright'), stack = require('./stack.js');
+const i = process.argv.indexOf('--shots'), SHOTS = i < 0 ? '' : process.argv[i + 1];
+let bad = 0, n = 0, S, B, O; const open = new Set(), faults = [];
+const ok = (what, v, more) => { n++; if (!v) bad++; console.log(v ? `ok   ${what}` : `FAIL ${what}${more === undefined ? '' : ' ' + JSON.stringify(more)}`); return !!v; };
+const at = p => { const u = new URL(p.url()); return u.pathname + u.search + u.hash; };
+/* waits up to 10 s for f to be true, then records it; f runs here, and may look at the page */
+async function soon(what, f, more, ms = 10000){ let v = false; for (const end = Date.now() + ms; ;){ v = await Promise.resolve().then(f).catch(() => false); if (v || Date.now() > end) break; await new Promise(r => setTimeout(r, 100)); } return ok(what, v, v || !more ? undefined : await Promise.resolve().then(more).catch(e => e.message)); }
+/* one journey. Later ones lean on earlier ones, so after 8 failures the rest are left out instead of waiting for each */
+const story = async (what, f) => { console.log(`\n${what}`); if (bad >= 8) return console.log('     left out: too much is broken already'); return f().catch(async e => { ok(`${what}: could be finished`, false, e.message.split('\n').slice(0, 3).join(' ')); if (SHOTS) for (const p of open) await p.screenshot({path: path.join(SHOTS, `stuck-${n}-${p.who}.png`)}).catch(() => {}); }); };
+/* a phone nobody has used before */
+async function phone(who){
+  const c = await B.newContext({viewport: {width: 412, height: 800}}), p = await c.newPage(); c.setDefaultTimeout(10000); p.who = who; open.add(p); c.on('close', () => open.delete(p));
+  c.on('request', r => { const u = new URL(r.url()); if (/^http/.test(u.protocol) && !S.hosts.includes(u.hostname)) S.outside.push(u.hostname); });
+  p.on('pageerror', e => faults.push(`${who} on ${at(p)}: ${e.message}`)); p.on('console', m => { if (/Content Security Policy/.test(m.text())) faults.push(`${who} on ${at(p)}: ${m.text()}`); });
+  return p;
+}
+const text = (p, q) => p.locator(q).first().innerText();
+const session = p => p.evaluate(k => JSON.parse(localStorage.getItem(k) || 'null'), S.storageKey);
+async function logIn(p, email, pw){ await p.goto(O + '/account?mode=login'); await p.fill('#email', email); await p.fill('#pw', pw); await p.click('#sub'); }
+async function join(p, name, email, pw){ await p.click('#t-signup'); await p.fill('#nm', name); await p.fill('#email', email); await p.fill('#pw', pw); await p.click('#sub'); }
+const home = p => () => at(p) === '/' && p.isVisible('#feat');
+const film = (p, id) => p.evaluate(id => { const v = document.querySelector(`#${id} .stage video, #${id} .stage audio`); return v && {t: v.currentTime, on: !v.paused}; }, id);
+async function play(p, what, id){ await p.waitForSelector(`#${id} .stage video`); if (!(await film(p, id)).on) await p.click(`#${id} .tap`, {position: {x: 60, y: 200}}); return soon(what, async () => { const v = await film(p, id); return v.on && v.t > 0.3; }, () => film(p, id)); }
+const history = p => p.locator('#hist .card').count();
+const confirmLink = m => m && m.links.find(l => /\/auth\/v1\/verify\?/.test(l));
+const PEOPLE = {asha: 'asha@example.test', ravi: 'ravi@example.test', boss: 'boss@example.test', gita: 'gita@example.test', pilot: 'pilot@example.test'};
+
+for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); process.exit(1); });
+(async () => {
+  if (SHOTS) fs.mkdirSync(SHOTS, {recursive: true});
+  S = await stack.start(); O = S.site; B = await chromium.launch({...S.browser, executablePath: process.env.CHROMIUM || undefined});
+  S.psql(`delete from public.admin_emails; insert into public.admin_emails values ('${PEOPLE.boss}')`);
+  await S.admin('/admin/users', {email: PEOPLE.boss, password: 'boss-pass-1', email_confirm: true}); S.psql('delete from net.calls');
+
+  await story('Signed out', async () => {
+    const p = await phone('visitor');
+    await p.goto(O + '/'); await soon('the front page shows the welcome, not the stories', async () => await p.isVisible('#landing') && !(await p.isVisible('#feat')));
+    for (const u of ['/library', '/whisker', '/season?s=1#ep03', '/feedback']){ await p.goto(O + u); await soon(`${u} goes to the log-in page`, () => new URL(p.url()).pathname === '/account', () => at(p)); }
+    ok('the video link is refused', await p.evaluate(() => fetch('/api/video?id=ep01').then(r => r.status)) === 401);
+    await p.context().close();
+  });
+
+  const boss = await phone('admin');
+  await story('Admin: log in and connect the mailbox', async () => {
+    await logIn(boss, PEOPLE.boss, 'boss-pass-1'); await soon('an admin logs in and lands on Home', home(boss), () => at(boss));
+    await boss.goto(O + '/admin'); await boss.click('#tabMail');
+    await boss.waitForFunction(() => document.getElementById('tKind').options.length > 3);
+    await boss.fill('#mHost', '127.0.0.1'); await boss.fill('#mPort', String(S.SMTP)); await boss.fill('#mUser', 'hello@example.test'); await boss.fill('#mPass', 'made-up'); await boss.click('#mSave');
+    await soon('the mailbox is saved', async () => /saved/i.test(await text(boss, '#mOut')), () => text(boss, '#mOut'));
+    await boss.fill('#hkSecret', S.HOOK); await boss.click('#hkSave'); await soon('the sign-in email secret is saved', async () => /Secret saved/.test(await text(boss, '#hkState')), () => text(boss, '#hkOut'));
+    await boss.click('#mTest'); ok('the test email arrives', !!(await S.mail(PEOPLE.boss, /test email/i)), await text(boss, '#mOut'));
+  });
+
+  const asha = await phone('Asha');
+  await story('Join with an email and password, from a shared story', async () => {
+    ok('the link has a preview for WhatsApp', /og:image" content="https:\/\/waysofwise\.com\/img\/[^"]+\.jpg/.test(await (await fetch(O + '/e/ep03')).text())); await asha.goto(O + '/e/ep03');
+    await soon('it leads to joining or logging in', () => new URL(asha.url()).pathname === '/account', () => at(asha));
+    await asha.click('#t-signup'); await asha.fill('#email', PEOPLE.asha); await asha.fill('#pw', 'short'); await asha.click('#sub'); await soon('a short password is refused', async () => /at least 8/.test(await text(asha, '#msg')));
+    await join(asha, 'Asha', PEOPLE.asha, 'asha-pass-1'); await soon('the page says to check the email', () => asha.isVisible('#sent'), () => text(asha, '#msg'));
+    const m = await S.mail(PEOPLE.asha, /confirm/i), link = confirmLink(m); if (!ok('one confirmation email arrives, with a link', !!link, m && m.links)) return;
+    const other = await phone('Asha, too early'); await logIn(other, PEOPLE.asha, 'asha-pass-1');
+    await soon('logging in before confirming is refused, with the reason', async () => /confirm your email first/i.test(await text(other, '#msg')), () => text(other, '#msg')); await other.context().close();
+    await asha.goto(link); await soon('the link signs in and opens the shared story', () => /^\/season\?s=1.*#ep03$/.test(at(asha)), () => at(asha));
+    await play(asha, 'and the story plays', 'ep03'); ok('from the video storage', S.played.includes('ep03.mp4'), S.played);
+    const w = await S.mail(PEOPLE.asha, /welcome/i); ok('a welcome email arrives, by name', w && /Asha/.test(w.html), w && w.text.slice(0, 80));
+    const a = await S.mail(PEOPLE.boss, /New user joined/); ok('the admin hears about the new person', a && a.html.includes(PEOPLE.asha));
+    await asha.goto(O + '/account'); await soon('the account page shows the name typed when joining', async () => await text(asha, '#pname') === 'Asha', () => text(asha, '#pname'));
+    const late = await phone('old link'); await late.goto(link); await soon('the same link doesn\'t work twice', async () => !(await session(late)) && await late.isVisible('#out')); await late.context().close();
+    const twice = await phone('Asha again'); await twice.goto(O + '/account?mode=signup'); await join(twice, 'Asha', PEOPLE.asha, 'another-pass-1');
+    await soon('joining again with the same email says there is an account', async () => /already have an account/.test(await text(twice, '#msg')), () => text(twice, '#msg')); await twice.context().close();
+  });
+
+  const tab = await phone('Asha\'s tablet');
+  await story('Watch, then carry on from another device', async () => {
+    await asha.goto(O + '/season?s=1#ep02'); await play(asha, 'a story plays', 'ep02');
+    await asha.evaluate(() => { document.querySelector('#ep02 .stage video').currentTime = 61; }); await soon('skipping ahead works', async () => (await film(asha, 'ep02')).t > 61.5);
+    await asha.goto(O + '/'); await soon('Home offers to carry on', async () => /Carry on from 1:0/.test(await text(asha, '#fb')), () => text(asha, '#fb'));
+    await logIn(tab, PEOPLE.asha, 'wrong-pass-1'); await soon('a wrong password is refused, in plain words', async () => /don't match/.test(await text(tab, '#msg')), () => text(tab, '#msg'));
+    await logIn(tab, PEOPLE.asha, 'asha-pass-1'); await soon('the right one leads to Home', home(tab), () => at(tab));
+    await soon('the other device knows where to carry on', async () => /Carry on from 1:0/.test(await text(tab, '#fb')), () => text(tab, '#fb'));
+    await tab.click('#feat'); await tab.waitForURL(/#ep02$/); await play(tab, 'one tap plays it', 'ep02'); ok('from the same moment', (await film(tab, 'ep02')).t > 60, await film(tab, 'ep02'));
+    await tab.goto(O + '/library'); await soon('both stories are in the history', async () => await history(tab) === 2, () => history(tab));
+  });
+
+  await story('Clear the history', async () => {
+    await tab.click('#clear'); await soon('it is empty at once', async () => await history(tab) === 0 && /Nothing yet/.test(await text(tab, '#hist')));
+    await asha.goto(O + '/library'); await soon('and on the other device', async () => /Signed in as/.test(await text(asha, '#who')) && await history(asha) === 0, () => history(asha));
+    const p = await phone('Asha, third device'); await logIn(p, PEOPLE.asha, 'asha-pass-1'); await soon('a new device logs in', home(p)); await p.goto(O + '/library');
+    await soon('and starts with none of it', async () => /Signed in as/.test(await text(p, '#who')) && await history(p) === 0, () => history(p)); await p.context().close();
+  });
+
+  await story('The sign-in is kept, and renewed', async () => {
+    const was = await session(tab); await tab.evaluate(([k, s]) => { s.expires_at = Math.floor(Date.now() / 1000) - 60; localStorage.setItem(k, JSON.stringify(s)); }, [S.storageKey, was]);
+    await tab.goto(O + '/library'); await soon('an hour later the page still opens, with a new pass', async () => { const s = await session(tab); return s && s.refresh_token !== was.refresh_token && /Signed in as/.test(await text(tab, '#who')); }, () => at(tab));
+  });
+
+  let shareLink = ''; const ravi = await phone('Ravi');
+  await story('Share a story with a friend', async () => {
+    await asha.goto(O + '/season?s=1#ep05'); await asha.waitForSelector('#ep05 .stage video'); await asha.click('#ep05 .rail .shb');
+    await soon('the share sheet has a short link', async () => { shareLink = ((await text(asha, '.ws .ln')).match(/https:\S+/) || [])[0] || ''; return /^https:\/\/waysofwise\.com\/e\/ep05\?r=[a-z0-9]{8}$/.test(shareLink); }, () => shareLink);
+    await ravi.goto(shareLink); await soon('the friend is asked to join', () => new URL(ravi.url()).pathname === '/account', () => at(ravi));
+    await ravi.click('#t-signup'); await ravi.click('#magic'); await ravi.fill('#email', PEOPLE.ravi); await ravi.click('#sub'); await soon('a magic link is sent', () => ravi.isVisible('#sent'), () => text(ravi, '#msg'));
+    const m = await S.mail(PEOPLE.ravi, /confirm|link/i), link = confirmLink(m); if (!ok('it arrives', !!link, m && m.subject)) return;
+    await ravi.goto(link); await soon('it signs in, without a password, and opens that story', () => /^\/season\?.*#ep05$/.test(at(ravi)), () => at(ravi)); await play(ravi, 'which plays', 'ep05');
+    await soon('the site notes who got it', () => S.psql('select count(*) from public.share_opens') === '1');
+    await ravi.goto(O + '/library'); await soon('it is under "Shared with you"', async () => await ravi.locator('#shared .card').count() === 1); ok('without saying who sent it', !/asha/i.test(await text(ravi, 'main')));
+    await soon('only the friend\'s own history is there', async () => await history(ravi) === 1, () => history(ravi));
+    await asha.goto(O + '/library'); await soon('the sender sees it was opened', async () => /opened by 1 friend/.test(await text(asha, '#mine')), () => text(asha, '#mine'));
+  });
+
+  await story('Forgot the password', async () => {
+    const p = await phone('Asha, forgot'); await p.goto(O + '/account?mode=login'); await p.click('#forgot'); await p.fill('#email', PEOPLE.asha); await p.click('#sub'); await soon('a reset link is sent', () => p.isVisible('#sent'), () => text(p, '#msg'));
+    const link = confirmLink(await S.mail(PEOPLE.asha, /password/i)); if (!ok('it arrives', !!link)) return;
+    await p.goto(link); await soon('it asks for a new password', () => p.isVisible('#rec'), () => at(p)); await p.fill('#npw', 'asha-pass-2'); await p.click('#rf .go');
+    await soon('which is saved, and leads to Home', home(p), () => text(p, '#rmsg')); await p.context().close();
+    const q = await phone('Asha, after'); await logIn(q, PEOPLE.asha, 'asha-pass-1'); await soon('the old password no longer works', async () => /don't match/.test(await text(q, '#msg')), () => at(q));
+    await logIn(q, PEOPLE.asha, 'asha-pass-2'); await soon('the new one does', home(q), () => text(q, '#msg')); await q.context().close();
+    await tab.goto(O + '/library'); await soon('devices still signed in with the old one are sent to log in, and told why', async () => /mode=login/.test(at(tab)) && /signed out/i.test(await text(tab, '#msg')), () => at(tab));
+    await tab.fill('#email', PEOPLE.asha); await tab.fill('#pw', 'asha-pass-2'); await tab.click('#sub'); await soon('and can log in again', home(tab), () => at(tab));
+  });
+
+  await story('Sign out, on a shared phone', async () => {
+    await tab.goto(O + '/season?s=1#ep01'); await play(tab, 'Asha watches something', 'ep01'); await tab.goto(O + '/account'); await tab.click('#out-b');
+    await soon('signing out shows the log-in form', () => tab.isVisible('#out')); const left = () => tab.evaluate(() => JSON.stringify(localStorage)), clean = async () => !/asha|ep0\d|access_token/i.test(await left());
+    await soon('nothing of Asha stays on the phone', clean, left); await tab.goto(O + '/library'); await soon('the library is closed', () => new URL(tab.url()).pathname === '/account'); ok('and still nothing of Asha', await clean(), await left());
+    await tab.goto(O + '/account?mode=login'); await soon('the Google button shows', () => tab.isVisible('#g')); await tab.click('#g'); await soon('coming back from Google signs in and lands on Home', home(tab), () => at(tab));
+    await tab.goto(O + '/library'); await soon('the next person sees their own, empty history', async () => (await text(tab, '#who')).includes(PEOPLE.gita) && await history(tab) === 0, () => text(tab, '#who')); await tab.context().close();
+  });
+
+  await story('Members-only stories and Pilot invites', async () => {
+    await ravi.goto(O + '/admin'); await soon('a viewer can\'t open the admin page', async () => /not an admin/.test(await text(ravi, '#msg')) && !(await ravi.isVisible('#panel')), () => text(ravi, '#msg'));
+    await boss.goto(O + '/admin'); await boss.selectOption('#series', 'whisker'); await boss.click('.tg[data-id=ep04][data-kind=video]'); await boss.click('#save'); await soon('an admin locks a video', () => S.psql(`select count(*) from public.paywall where episode_id = 'ep04'`) === '1', () => text(boss, '#dirty'));
+    const got = async (p, id) => p.evaluate(async id => (await fetch('/api/video?id=' + id, {headers: {Authorization: 'Bearer ' + await WOTW_AUTH.token()}})).status, id);
+    await ravi.goto(O + '/season?s=1#ep04'); await soon('a free account is told it is for members', async () => /for members/.test(await text(ravi, '#toast')), () => text(ravi, '#toast')); ok('and gets no link to it', await got(ravi, 'ep04') === 402); ok('other stories stay open', await got(ravi, 'ep06') === 200);
+    await boss.click('#tabOff'); await boss.fill('#invEmail', PEOPLE.pilot); await boss.selectOption('#invDays', '30'); await boss.click('#invForm [data-go=send]');
+    const m = await S.mail(PEOPLE.pilot, /invit/i); if (!ok('a Pilot invite arrives by email', m && m.links.includes(O + '/invite') && /30 days/.test(m.html), m && m.links)) return;
+    const p = await phone('Pilot'); await p.goto(O + '/invite'); await p.click('#go'); await p.waitForURL(/\/account/); await join(p, 'Pia', PEOPLE.pilot, 'pilot-pass-1'); await p.goto(confirmLink(await S.mail(PEOPLE.pilot, /confirm/i)));
+    await soon('the Pilot joins', home(p), () => at(p)); await p.goto(O + '/season?s=1#ep04'); await play(p, 'and the locked story plays', 'ep04');
+    await p.goto(O + '/account'); await soon('the account page says Pilot', async () => /Pilot/.test(await text(p, '#mem')), () => text(p, '#mem'));
+    await boss.evaluate(async e => { await (await WOTW_AUTH.client()).rpc('admin_revoke_invite', {email: e}); }, PEOPLE.pilot); await soon('taking the invite back closes it', async () => await got(p, 'ep04') === 402); await p.context().close();
+  });
+
+  await story('Feedback', async () => {
+    await ravi.goto(O + '/feedback'); await ravi.fill('#t', 'More stories about the moon please'); await ravi.click('#go'); await soon('it is sent, with a thank you', () => ravi.isVisible('#ok'), () => text(ravi, '#m'));
+    await boss.goto(O + '/admin#feedback'); await boss.click('#tabFb'); await soon('the admin reads it', async () => /about the moon/.test(await text(boss, '#fbList')), () => text(boss, '#fbList')); ok('without the sender\'s email', !(await text(boss, '#fbList')).includes(PEOPLE.ravi));
+  });
+
+  await story('Watch without internet', async () => {
+    const p = await phone('Ravi\'s app'); await p.goto(O + '/account?mode=login'); await p.click('#magic'); await p.fill('#email', PEOPLE.ravi); await p.click('#sub'); await p.goto(confirmLink(await S.mail(PEOPLE.ravi, /confirm|link/i))); await soon('Ravi signs in on the app', home(p), () => at(p));
+    await p.evaluate(() => navigator.serviceWorker.ready.then(() => true)); await p.goto(O + '/season?s=1#ep07'); await p.waitForSelector('#ep07 .stage video'); await p.click('#ep07 .rail .qb'); await p.click('.qm [data-off]');
+    await soon('a story is saved', () => p.evaluate(async () => (await WOTW_OFFLINE.list()).some(m => m.id === 'ep07' && m.ready)), () => text(p, '#ep07 .stage'), 20000); await p.goto(O + '/library'); await soon('the library shows it', async () => await p.locator('#off .card').count() === 1);
+    await p.context().setOffline(true); await p.goto(O + '/').catch(() => {}); await soon('with no internet, Home leads to the saved stories', async () => at(p) === '/library#s-off' && await p.locator('#off .card').count() === 1, () => at(p));
+    await p.click('#off .card a'); await p.waitForURL(/#ep07$/); await play(p, 'and the saved one plays', 'ep07'); await p.context().setOffline(false); await p.context().close();
+  });
+
+  await story('Delete the account', async () => {
+    await asha.goto(O + '/account'); await logIn(asha, PEOPLE.asha, 'asha-pass-2'); await soon('Asha logs in with the new password', home(asha), () => at(asha)); await asha.goto(O + '/account'); await asha.click('#del-b'); const [a, b] = (await text(asha, '#dzq')).match(/\d+/g).map(Number);
+    await asha.fill('#dza', String(a * b + 1)); await asha.fill('#dzw', 'DELETE'); ok('a wrong sum keeps the button off', await asha.isDisabled('#dzgo')); await asha.fill('#dza', String(a * b)); await asha.click('#dzgo');
+    await soon('the page says it is deleted', async () => /has been deleted/.test(await text(asha, '#msg')), () => text(asha, '#dzmsg')); ok('the person is gone from the sign-in server and the site', S.psql(`select (select count(*) from auth.users where email = '${PEOPLE.asha}') + (select count(*) from public.profiles where email = '${PEOPLE.asha}')`) === '0');
+    await logIn(asha, PEOPLE.asha, 'asha-pass-2'); await soon('logging in no longer works', async () => /don't match/.test(await text(asha, '#msg')), () => at(asha)); ok('the friend is untouched', S.psql(`select count(*) from public.profiles where email = '${PEOPLE.ravi}'`) === '1');
+  });
+
+  console.log(''); await S.mail('nobody@example.test', /./, 0);
+  const spare = S.mails.map(m => `${m.to}: ${m.subject}`), odd = spare.filter((m, k) => !/welcome|New user joined/i.test(m) || spare.indexOf(m) !== k);   // each check above took its own email out
+  ok('no email is sent twice, or without a reason', !odd.length, odd);
+  ok('no page errors, nothing blocked by the security policy', !faults.length, faults); ok('nothing tried to reach another address', !S.outside.length, [...new Set(S.outside)]);
+})().catch(e => { bad++; console.error(e); }).finally(async () => {
+  if (B) await B.close().catch(() => {}); if (S) S.stop(); console.log(bad ? `\n${bad} of ${n} checks failed` : `\nall ${n} checks passed`); process.exit(bad ? 1 : 0);
+});

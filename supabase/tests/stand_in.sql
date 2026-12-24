@@ -17,7 +17,9 @@ create schema extensions;
 create extension pgcrypto with schema extensions;
 grant usage on schema extensions to public;
 
--- sign-in: only the columns the site's SQL reads
+-- sign-in: only the columns the site's SQL reads. The journeys check (journeys/stack.js) leaves this block out: it runs the
+-- real sign-in server, which makes these itself. Keep the two marker lines.
+-- SIGN-IN BEGIN
 create schema auth;
 create table auth.users (
   id uuid primary key default gen_random_uuid(), email varchar(255), email_confirmed_at timestamptz, last_sign_in_at timestamptz,
@@ -32,6 +34,7 @@ grant usage on schema auth to postgres, anon, authenticated, service_role;
 -- Supabase lets postgres add and drop triggers on these two; owning them is the plain-Postgres way to allow that
 alter table auth.users owner to postgres;
 alter table auth.identities owner to postgres;
+-- SIGN-IN END
 
 -- Vault: same calls, but nothing is encrypted (only made-up secrets are ever stored here)
 create schema vault;
