@@ -29,6 +29,10 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 - Admins' own activity is never counted in Admin → Usage; top 10 episodes show season + episode; only active pilot
   invites count. Edits to `admin_usage`/`admin_planning` start from `supabase/028_usage_without_admins.sql`. (2026-12-19)
 
+- **Cleared history stays cleared on every device** (2026-12-24). Removing from history hides, it doesn't delete: resume points
+  and Watched marks stay. The account is changed first (`progress.js hide()`), so the page never says "cleared" when it
+  wasn't. An episode shows again only when watched after that. Database: `supabase/030_cleared_history.sql`.
+
 ## New episodes on the site
 - Every episode entry needs `"added": "YYYY-MM-DDTHH:MM:SSZ"` (UTC go-live). CI (`added_guard.js`) fails without it.
 - The red **NEW** tag shows for 7 days; only episodes added on/after 2026-12-19 (India) count (`C.NEW_SINCE`). Behind
