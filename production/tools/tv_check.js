@@ -127,5 +127,16 @@ server.listen(0, async () => {
   /* everyone else: nothing of this is loaded */
   const c2 = await b.newContext({serviceWorkers: 'block'}), p2 = await c2.newPage(), seen = []; p2.on('request', r => seen.push(new URL(r.url()).pathname));
   await p2.goto(O + '/'); await p2.goto(O + '/season?s=1#ep01'); ok('phones and computers never load TV mode', !seen.some(x => /^\/tv\./.test(x)) && !(await p2.evaluate(() => document.documentElement.classList.contains('tv'))));
+
+  /* the Language menu on a phone: a captions switch only for a dub with captions of its own */
+  const c3 = await b.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 2, hasTouch: true, isMobile: true, serviceWorkers: 'block'}); c3.setDefaultTimeout(8000);
+  await c3.addInitScript(() => localStorage.setItem('wotw.lang', 'hi'));
+  const menu = async vtt => { const p3 = await c3.newPage();
+    await p3.route('**/episodes.json*', r => { const l = JSON.parse(fs.readFileSync(path.join(ROOT, 'episodes.json'))); l[0].langs = {hi: {name: 'हिंदी', ...(vtt ? {vtt} : {})}}; return r.fulfill({json: l}); });
+    await p3.goto(O + '/season?s=1#ep01'); await p3.click('#ep01 .lgb');
+    await p3.waitForSelector('#ep01 .lgm'); if (SHOTS) await p3.screenshot({path: path.join(SHOTS, `phone-language${vtt ? '-captions' : ''}.png`)});
+    const r = await p3.evaluate(() => { const m = document.querySelector('#ep01 .lgm'), r = m.getBoundingClientRect(); return {sw: !!m.querySelector('[data-dcaps]'), note: !!m.querySelector('.lgn'), inside: r.left >= 0 && r.right <= innerWidth}; }); await p3.close(); return r; };
+  let lm = await menu(''); ok('Hindi without its own captions: no captions switch, and the menu says why', !lm.sw && lm.note && lm.inside, lm);
+  lm = await menu('/x.vtt'); ok('a dub with its own captions keeps the switch', lm.sw && !lm.note, lm);
   await b.close(); server.close(); console.log(`${n - bad} of ${n} checks passed`); process.exit(bad ? 1 : 0);
 });

@@ -49,6 +49,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
 .lgm button{display:flex;width:100%;align-items:center;gap:10px;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:#fff;font:600 16px/1.2 Inter,'Noto Sans Devanagari',system-ui,sans-serif;text-align:left;cursor:pointer}
 .lgm button[aria-checked=true]{background:var(--acc);color:#2b1a1e}
 .lgm button:hover,.lgm button:focus-visible{outline:2px solid var(--acc)}
+.lgm .lgn{padding:4px 10px 6px;max-width:210px;line-height:1.35}
 .lgm hr{border:0;border-top:1px solid rgba(255,255,255,.12);margin:6px 4px}
 /* quality menu (like YouTube's: Auto / Higher picture quality / Data saver / Advanced -> pick a resolution) */
 .qm{min-width:250px;max-width:calc(100% - 86px)}
@@ -928,7 +929,9 @@ function capPlace(st, box, low){
 function langMenu(st, e){
  st.querySelector('.lgm')?.remove();
  const opts = ['en', ...Object.keys(e.langs)], cur_ = langOf(e), name = l => l === 'en' ? 'English' : (e.langs[l].name || LANGS[l] || l);
- st.insertAdjacentHTML('beforeend', `<div class="lgm" role="menu"><small>Listen in</small>${opts.map(l => `<button role="menuitemradio" data-lang="${l}" aria-checked="${l === cur_}">${esc(name(l))}</button>`).join('')}${cur_ !== 'en' ? `<hr><button role="menuitemcheckbox" data-dcaps="1" aria-checked="${DCAPS}">${DCAPS ? 'Captions: on' : 'Captions: off'}</button>` : ''}</div>`);
+ // the captions switch only where it can work: a dub with its own captions (vtt). Otherwise the English words are part of the picture, so say so
+ const caps = cur_ === 'en' ? '' : e.langs[cur_].vtt ? `<hr><button role="menuitemcheckbox" data-dcaps="1" aria-checked="${DCAPS}">${DCAPS ? 'Captions: on' : 'Captions: off'}</button>` : '<hr><small class="lgn">Words on the picture stay in English</small>';
+ st.insertAdjacentHTML('beforeend', `<div class="lgm" role="menu"><small>Listen in</small>${opts.map(l => `<button role="menuitemradio" data-lang="${l}" aria-checked="${l === cur_}">${esc(name(l))}</button>`).join('')}${caps}</div>`);
  const m = st.querySelector('.lgm'); m.querySelector('[aria-checked=true]')?.focus();
  const shut = ev => { if (!m.contains(ev.target) && !ev.target.closest('.lgb')){ m.remove(); document.removeEventListener('pointerdown', shut, true); } };
  document.addEventListener('pointerdown', shut, true);
