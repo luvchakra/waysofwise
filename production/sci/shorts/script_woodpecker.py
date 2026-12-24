@@ -25,6 +25,6 @@ BEATS = [
     ('r1', ["[excited] A *pointy* beak!", "[excited] Grippy *toes!*", "[excited] A tail for a *stool!*", "[excited] And a tongue round the *back!*"], 0.4, 0.4),
     ('r2', ["[excited] And *you* just built a *woodpecker!*"], 0.1, 1.5),
     ('h1', ["[hush] Do you want to know a *secret?*", "[warm] Nobody built her in a *day*.", "[warm] Nature took *millions* and *millions* of years."], 0.4, 0.5),
-    ('h2', ["[warm] Do you see that little round door? She made that *home*, tap by tap.", "[warm] So when something feels too *hard*, little one,", "[warm] give it just *one* more little tap."], 0.2, 4.2),
+    ('h2', ["[warm] See that little round door? She made it *all*, tap by tap.", "[warm] So when something feels too *hard*, little one,", "[warm] give it just *one* more little tap."], 0.2, 4.2),
 ]
 INTRO = 5.5

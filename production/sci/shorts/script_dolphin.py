@@ -23,6 +23,6 @@ BEATS = [
     ('r1', ["[excited] A *swishy* tail!", "[excited] A nose on *top!*", "[excited] Clicks for the *dark!*", "[excited] And *half* a nap!"], 0.4, 0.4),
     ('r2', ["[excited] And *you* just built a *dolphin!*"], 0.1, 1.5),
     ('h1', ["[hush] Do you want to know a *secret?*", "[warm] Nobody built him in a *day*.", "[warm] Nature took *millions* and *millions* of years."], 0.4, 0.5),
-    ('h2', ["[hush] Listen! Every dolphin has its own little *whistle*, just like a *name*.", "[warm] So if you ever feel *lost*, little one, listen.", "[warm] Somebody who *loves* you is calling yours."], 0.2, 4.2),
+    ('h2', ["[hush] Listen! Every dolphin has its own *whistle*, just like a *name*.", "[warm] So if you ever feel *lost*, little one, listen.", "[warm] Somebody who *loves* you is calling yours."], 0.2, 4.2),
 ]
 INTRO = 5.5
