@@ -1,4 +1,5 @@
 # Films for the workflow "Nature render": <name> <id>
-camel sci32
-giraffe sci33
-owl sci34
+penguin sci37
+woodpecker sci38
+spider sci39
+dolphin sci40

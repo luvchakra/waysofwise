@@ -34,7 +34,7 @@ Its seasons are called Basic, Intermediate and Advanced (see [../site.md](../sit
   lengths, and `production/tools/scene_check.py --estimate sci ...` finds covered faces. Fix the pictures and words
   first, because a changed line has to be paid for again.
 
-## How Nature Built It (season 4, `sci31`-`sci35`)
+## How Nature Built It (season 4, `sci31`-`sci40`)
 Short films (about 2 minutes), one animal built problem by problem. Kit and steps: `production/sci/shorts/README.md`. Kunal, 2026-12-23:
 - Name: "How Nature Built It" (more "How ..." seasons may follow). **Only a narrator, no character voices.**
 - **Voice: Heart, acted, with a bit of a smile** ("i like heart, but bring a bit of smile in the voice"): excited, curious, talking
