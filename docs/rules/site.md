@@ -35,6 +35,15 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   and Watched marks stay. The account is changed first (`progress.js hide()`), so the page never says "cleared" when it
   wasn't. An episode shows again only when watched after that. Database: `supabase/030_cleared_history.sql`.
 
+## Members-only locks (Admin → Paywall)
+- Everything is free for now; never lock an episode yourself.
+- **Video and audio lock separately, the same way in every series.** Audio only always asks `/api/video` with `kind=audio`, so
+  the audio lock counts and a video lock doesn't stop free audio. A viewer who may not watch never gets the mp4, not even
+  for its sound: they get an `.m4a` (Whisker has them all; for other series `production/tools/audio_batch.py` makes one only
+  when an episode's video is locked and its audio is free, so no storage is used until then).
+- A signed-out viewer gets 401 and goes to the log-in page. A signed-in free member gets 402 and is told the episode is for
+  members, never to "sign in". `production/tools/paywall_check.js` checks all of this on every PR.
+
 ## New episodes on the site
 - Every episode entry needs `"added": "YYYY-MM-DDTHH:MM:SSZ"` (UTC go-live). CI (`added_guard.js`) fails without it.
 - The red **NEW** tag shows for 7 days; only episodes added on/after 2026-12-19 (India) count (`C.NEW_SINCE`). Behind

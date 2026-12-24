@@ -1,7 +1,10 @@
 /* GET /api/video?id=ep05&kind=video|audio[&lang=hi][&download=1]
    Answers {url, ttl} with a short-lived link. 401 when the viewer is not signed in (signed-out visitors
-   can't play anything), 402 when that episode's video or audio is behind the paywall and the
-   viewer is not a member. Files: <id>.mp4 for video, <id>.m4a for audio. A dubbed language lives under its
+   can't play anything), 402 when that episode's video or audio is behind the paywall and the signed-in
+   viewer is not a member. The two locks are separate in every series. Files: <id>.mp4 for video, <id>.m4a for audio.
+   Only Whisker keeps an .m4a of every episode. In the other series kind=audio answers the mp4 (the player plays its
+   sound) to a viewer who may also watch it. When only the video is locked the mp4 would give the video away, so the
+   answer is <id>.m4a, made by production/tools/audio_batch.py for just those episodes; until it is there: 404 {preparing: true}. A dubbed language lives under its
    code in front of the same name: hi/ep01.mp4, hi/vedas/v01.mp4. Same sign-in and paywall rules as English.
    download=1 is for platform admins only (is_admin, i.e. admin_emails): 403 for anyone else. It answers a link that
    saves the file (Content-Disposition: attachment). Downloads are offered only on the admin page, never in the player.
@@ -58,11 +61,15 @@ module.exports = async (req, res) => {
   if (dl && !(await isAdmin(req))) return res.status(403).json({error: 'downloads are for admins only'});
   let flags = {};
   if (!dl) try { flags = await getPaywall(); } catch(e){ return res.status(503).json({error: 'paywall settings unavailable'}); }
+  const lock = flags[id] || {};
+  let member = null; const isMem = async () => member === null ? (member = await isMember(req)) : member;
   if (dl); // admin download: the paywall doesn't apply
-  else if (flags[id] && flags[id][kind]){ if (!(await isMember(req))) return res.status(402).json({error: 'members only', locked: true, kind}); }
-  else if (!(await signedIn(req))) return res.status(401).json({error: 'join free or sign in to watch', join: true});
+  else if (lock[kind] && await isMem());
+  else if (lock[kind] && await signedIn(req)) return res.status(402).json({error: 'members only', locked: true, kind});
+  else if (lock[kind] || !(await signedIn(req))) return res.status(401).json({error: 'join free or sign in to watch', join: true});
+  const mp4Sound = !dl && kind === 'audio' && !whisker && (!lock.video || await isMem()); // may watch too: the mp4's own sound
   const variant = dl && kind === 'video' && ['clean', 'text'].includes(req.query.variant) ? req.query.variant : '';
-  let key = `${variant ? variant + '/' : ''}${lang ? lang + '/' : ''}${vedas ? 'vedas/' : science ? 'science/' : eng ? 'eng/' : sci ? 'sci/' : comp ? 'comp/' : num ? 'num/' : mon ? 'mon/' : ''}${id}.${kind === 'audio' ? 'm4a' : 'mp4'}`, E = process.env;
+  let key = `${variant ? variant + '/' : ''}${lang ? lang + '/' : ''}${vedas ? 'vedas/' : science ? 'science/' : eng ? 'eng/' : sci ? 'sci/' : comp ? 'comp/' : num ? 'num/' : mon ? 'mon/' : ''}${id}.${kind === 'audio' && !mp4Sound ? 'm4a' : 'mp4'}`, E = process.env;
   if (E.R2_ACCOUNT_ID && E.R2_ACCESS_KEY_ID && E.R2_SECRET_ACCESS_KEY && E.R2_BUCKET){
     const head = k => fetch(presign({accountId: E.R2_ACCOUNT_ID, accessKeyId: E.R2_ACCESS_KEY_ID, secret: E.R2_SECRET_ACCESS_KEY, bucket: E.R2_BUCKET, key: k, expires: 60, method: 'HEAD'}), {method: 'HEAD'}).catch(() => null);
     // Reel copy (Kunal 2026-12-19: "when i download from admin portal make it 2 min 59 second"): an episode that runs
@@ -72,6 +79,8 @@ module.exports = async (req, res) => {
     const name = `waysofwise-${lang ? lang + '-' : ''}${id}${variant === 'clean' ? '-clean' : variant === 'text' ? '-full-text' : dl && kind === 'video' ? '-captions' : ''}${reel ? '-reel' : ''}.${kind === 'audio' ? 'm4a' : 'mp4'}`;
     const url = presign({accountId: E.R2_ACCOUNT_ID, accessKeyId: E.R2_ACCESS_KEY_ID, secret: E.R2_SECRET_ACCESS_KEY, bucket: E.R2_BUCKET, key, expires: TTL,
       disposition: dl ? `attachment; filename="${name}"` : undefined});
+    if (!dl && kind === 'audio' && !whisker && !mp4Sound){ const h = await head(key);
+      if (!h || !h.ok) return res.status(404).json({error: 'the audio of this episode is being prepared', preparing: true}); }
     if (variant && !reel){ const h = await head(key);
       if (!h || h.status === 404) return res.status(404).json({error: `no ${variant === 'text' ? 'full text' : 'clean'} version of this episode yet`}); }
     if (req.query.hls === '1' && kind === 'video' && !dl){
