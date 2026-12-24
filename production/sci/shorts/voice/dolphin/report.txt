@@ -1,0 +1,33 @@
+
+all lines:
+c1_0           excited  words 1.00 happy 0.71 pitch 280 4.01 s | Splish! Look! He's wiggling and wiggling! Oh no, he's not going anywhere! | Splish! Look! He's wiggling and wiggling! Oh no, he's not going anywhere.
+c2_0           curious  words 1.00 happy 0.49 pitch 268 1.79 s | See his friends, far, far away? | See his friends? Far, far away?
+c2_1           warm     words 1.00 happy 0.88 pitch 273 1.27 s | He just can't catch up. | He just can't catch up.
+cliffhanger_0  excited  words 1.00 happy 0.17 pitch 292 2.75 s | Quick! Can you fix him, before they swim out of sight? | Quick, can you fix him before they swim out of sight?
+t1_0           excited  words 1.00 happy 0.81 pitch 299 1.76 s | Ooh, let's build a dolphin! | Ooh, let's build a dolphin.
+f1_0           warm     words 1.00 happy 0.36 pitch 234 3.16 s | Hmm. He is as lumpy as a potato. | Hmm. He is as lumpy as a potato.
+f1_1           curious  words 1.00 happy 0.52 pitch 219 0.79 s | What would you give him? | What would you give him?
+f2_0           excited  words 1.00 happy 0.81 pitch 266 3.16 s | A rubber ring? Uh-oh! Oh no, he's going round in circles! | A rubber ring? Uh oh. Oh no, he's going round in circles!
+f3_0           excited  words 1.00 happy 0.31 pitch 245 2.45 s | So let's make him smooth, with a big, strong tail! | So let's make him smooth with a big strong tail.
+f4_0           warm     words 1.00 happy 0.31 pitch 234 3.46 s | Up, and down. Up, and down! Can you do it with your hand? | Up and down. Up and down. Can you do it with your hand?
+b1_0           excited  words 1.00 happy 0.89 pitch 297 1.8 s | Uh-oh! He needs to breathe! | Uh-oh, he needs to breathe.
+b1_1           warm     words 0.99 happy 0.24 pitch 251 3.5 s | He isn't a fish, you see. He needs air, like you. | He isn't a fish, you see.  He needs air, like you.
+b2_0           curious  words 1.00 happy 0.40 pitch 302 2.07 s | Hmm, where would you put his nose? | Hmm, where would you put his nose?
+b3_0           excited  words 0.98 happy 0.23 pitch 302 2.87 s | On the top of his head! Pfff! In goes the air! | on the top of his head, fuff, in goes the air.
+e1_0           hush     words 1.00 happy 0.22 pitch 251 2.27 s | Shh! It is so dark, down here. | Shh, it is so dark down here.
+e1_1           curious  words 1.00 happy 0.07 pitch 261 2.25 s | He can't see. So how will he find his way? | He can't see, so how will he find his way?
+e2_0           excited  words 1.00 happy 0.69 pitch 299 1.04 s | Let's give him a click! | Let's give him a click.
+e2_1           warm     words 1.00 happy 0.17 pitch 236 2.04 s | The click bounces back, like a ball. | the click bounces back, like a ball.
+e3_0           hush     words 0.98 happy 0.38 pitch 228 2.88 s | Click, click, click. It's a big, big rock! Go round it! | Click, click, click.  It's a big, big rock.  Go round it.
+s1_0           warm     words 1.00 happy 0.21 pitch 236 2.75 s | Now he is sleepy. But who will tell him to breathe? | Now he is sleepy, but who will tell him to breathe?
+s2_0           excited  words 1.00 happy 0.06 pitch 243 1.94 s | So only half of his brain goes to sleep! | so only half of his brain goes to sleep.
+s2_1           warm     words 1.00 happy 0.35 pitch 219 2.11 s | One eye shut, and one eye open. | one eye shut, and one eye open.
+s2_2           curious  words 0.97 happy 0.31 pitch 287 0.97 s | Can you do that? | Can't you do that?
+r1_0           excited  words 1.00 happy 0.17 pitch 280 4.28 s | A swishy tail! A nose on top! Clicks for the dark! And half a nap! | a swishy tail, a nose on top, clicks for the dark, and half a nap.
+r2_0           excited  words 1.00 happy 0.05 pitch 242 1.57 s | And you just built a dolphin! | and you just built a dolphin.
+h1_0           hush     words 1.00 happy 0.60 pitch 254 1.18 s | Do you want to know a secret? | Do you want to know a secret?
+h1_1           warm     words 1.00 happy 0.16 pitch 245 1.27 s | Nobody built him in a day. | Nobody built him in a day.
+h1_2           warm     words 1.00 happy 0.21 pitch 226 2.43 s | Nature took millions and millions of years. | Nature took millions and millions of years.
+h2_0           hush     words 1.00 happy 0.34 pitch 237 3.38 s | Listen! Every dolphin has its own whistle, just like a name. | Listen, every dolphin has its own whistle, just like a name.
+h2_1           warm     words 1.00 happy 0.37 pitch 202 2.56 s | So if you ever feel lost, little one, listen. | So if you ever feel lost, little one, listen.
+h2_2           warm     words 1.00 happy 0.08 pitch 238 1.89 s | Somebody who loves you is calling yours. | Somebody who loves you is calling yours.

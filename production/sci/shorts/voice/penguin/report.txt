@@ -1,0 +1,34 @@
+
+all lines:
+c1_0           excited  words 0.98 happy 0.71 pitch 248 4.07 s | Brrr! Look! He's shivering on the ice! Oh no, his knees are knocking! | Burr, look, he's shivering on the ice.  Oh no, his knees are knocking.
+c2_0           curious  words 0.88 happy 0.89 pitch 302 1.71 s | Can you hear that wind? | Clear! Can you hear that wind?
+c2_1           warm     words 1.00 happy 0.20 pitch 233 2.03 s | It's the coldest place in the whole world. | It's the coldest place in the whole world.
+cliffhanger_0  excited  words 1.00 happy 0.06 pitch 318 2.95 s | Quick! Can you fix him, before he turns into an icicle? | Quick, can you fix him before he turns into an icicle?
+t1_0           excited  words 1.00 happy 0.87 pitch 224 1.79 s | Ooh, let's build a penguin! | Ooh, let's build a penguin.
+f1_0           warm     words 1.00 happy 0.83 pitch 189 1.86 s | Hmm. He has nothing on. | Hmm, he has nothing on.
+f1_1           curious  words 1.00 happy 0.52 pitch 219 0.79 s | What would you give him? | What would you give him?
+f2_0           excited  words 0.98 happy 0.82 pitch 248 3.19 s | A woolly jumper? Uh-oh! Oh no, it's frozen stiff! | A woolly jumper?  Uh-oh.  Oh no, it's frozen stiff.
+f3_0           excited  words 1.00 happy 0.25 pitch 281 2.69 s | So let's give him a coat of tiny, tiny feathers, | So let's give him a coat of tiny, tiny feathers.
+f3_1           warm     words 1.00 happy 0.28 pitch 227 2.29 s | packed so tight, the wind can't get in. | Packed so tight, the wind can't get in.
+f4_0           curious  words 1.00 happy 0.05 pitch 244 1.69 s | Can you give yourself a big, warm hug? | Can you give yourself a big warm hug?
+n1_0           excited  words 1.00 happy 0.32 pitch 243 1.67 s | Listen! His tummy is rumbling. | Listen, his tummy is rumbling.
+n1_1           warm     words 1.00 happy 0.70 pitch 221 1.83 s | The fish are down there, under the ice. | The fish are down there, under the ice.
+n2_0           curious  words 1.00 happy 0.21 pitch 265 1.65 s | Hmm, what would you do? | Hmm, what would you do?
+n3_0           excited  words 0.99 happy 0.52 pitch 283 4.04 s | Let's turn his wings into flippers! One, two, three, splash! | Let's turn his wings into flippers.  One, two, three, splash.
+n4_0           excited  words 1.00 happy 0.48 pitch 268 2.2 s | Look at him go! He's flying, under the water! | Look at him go, he's flying under the water.
+s1_0           warm     words 1.00 happy 0.43 pitch 195 2.68 s | Now it is a long, long way home, | Now it is a long, long way home.
+s1_1           curious  words 1.00 happy 0.78 pitch 203 1.58 s | and his legs are so short. | And his legs are so short.
+s2_0           excited  words 0.93 happy 0.97 pitch 331 2.98 s | So flop on your tummy! Wheeeee! | So flop on your tummy.  Whee!
+g1_0           hush     words 1.00 happy 0.50 pitch 199 2.71 s | Shh! Look what is waiting at home. An egg! | Shh, look what is waiting at home, an egg.
+g1_1           curious  words 1.00 happy 0.27 pitch 268 2.0 s | The ice is too cold. Where can he keep it? | The ice is too cold, where can he keep it?
+g2_0           excited  words 1.00 happy 0.26 pitch 240 1.63 s | On his feet! | On his feet
+g2_1           warm     words 1.00 happy 0.10 pitch 199 2.48 s | With a warm, soft tummy blanket on top. | with a warm, soft tummy blanket on top.
+w1_0           excited  words 1.00 happy 0.84 pitch 253 1.86 s | Crack! Hello, little one! | Crack hello little one
+r1_0           excited  words 1.00 happy 0.43 pitch 268 5.07 s | A coat of feathers! Flippers that fly! And a tummy that is a sledge, and a blanket! | A coat of feathers flippers that fly, and a tummy that is a sledge and a blanket.
+r2_0           excited  words 1.00 happy 0.22 pitch 219 1.83 s | And you just built a penguin! | and you just built a penguin!
+h1_0           hush     words 1.00 happy 0.60 pitch 254 1.18 s | Do you want to know a secret? | Do you want to know a secret?
+h1_1           warm     words 1.00 happy 0.16 pitch 245 1.27 s | Nobody built him in a day. | Nobody built him in a day.
+h1_2           warm     words 1.00 happy 0.21 pitch 226 2.43 s | Nature took millions and millions of years. | Nature took millions and millions of years.
+h2_0           warm     words 1.00 happy 0.51 pitch 275 2.66 s | When the big wind blows, they all stand close together. | When the big wind blows, they all stand close together.
+h2_1           warm     words 1.00 happy 0.67 pitch 236 1.54 s | They take turns in the warm middle. | They take turns in the warm middle.
+h2_2           warm     words 1.00 happy 0.34 pitch 226 2.2 s | Come here, little one. There's always room for you. | Come here little one, there's always room for you.
