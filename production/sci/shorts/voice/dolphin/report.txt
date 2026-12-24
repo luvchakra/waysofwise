@@ -31,3 +31,6 @@ h1_2           warm     words 1.00 happy 0.21 pitch 226 2.43 s | Nature took mil
 h2_0           hush     words 1.00 happy 0.34 pitch 237 3.38 s | Listen! Every dolphin has its own whistle, just like a name. | Listen, every dolphin has its own whistle, just like a name.
 h2_1           warm     words 1.00 happy 0.37 pitch 202 2.56 s | So if you ever feel lost, little one, listen. | So if you ever feel lost, little one, listen.
 h2_2           warm     words 1.00 happy 0.08 pitch 238 1.89 s | Somebody who loves you is calling yours. | Somebody who loves you is calling yours.
+
+all lines:
+s2_0           excited  words 0.99 happy 0.05 pitch 247 4.97 s | So only half of his brain goes to sleep! One eye shut, and one eye open. Can you do that? | So only half of his brain goes to sleep, one eye shut and one eye open.  Can you do that?

@@ -32,3 +32,6 @@ h1_2           warm     words 1.00 happy 0.21 pitch 226 2.43 s | Nature took mil
 h2_0           warm     words 1.00 happy 0.51 pitch 275 2.66 s | When the big wind blows, they all stand close together. | When the big wind blows, they all stand close together.
 h2_1           warm     words 1.00 happy 0.67 pitch 236 1.54 s | They take turns in the warm middle. | They take turns in the warm middle.
 h2_2           warm     words 1.00 happy 0.34 pitch 226 2.2 s | Come here, little one. There's always room for you. | Come here little one, there's always room for you.
+
+all lines:
+c2_0           curious  words 1.00 happy 0.53 pitch 283 3.04 s | Can you hear that wind? It's the coldest place in the whole world. | Can you hear that wind? It's the coldest place in the whole world.

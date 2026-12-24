@@ -31,3 +31,6 @@ h1_2           warm     words 1.00 happy 0.21 pitch 226 2.43 s | Nature took mil
 h2_0           warm     words 1.00 happy 0.10 pitch 245 1.78 s | Sometimes the wind breaks her web. | Sometimes the wind breaks her web.
 h2_1           warm     words 1.00 happy 0.64 pitch 236 2.23 s | She takes a little rest, and she makes a new one. | She takes a little rest and she makes a new one.
 h2_2           warm     words 1.00 happy 0.72 pitch 215 2.02 s | You can always start again, too, little one. | You can always start again too, little one.
+
+all lines:
+f4_0           curious  words 0.99 happy 0.88 pitch 243 4.12 s | Round, and round, and round she goes. Ta-da! A web! | Round and round and round she goes.  Ta-da, a web.

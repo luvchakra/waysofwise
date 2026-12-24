@@ -33,3 +33,6 @@ h1_2           warm     words 1.00 happy 0.21 pitch 226 2.43 s | Nature took mil
 h2_0           warm     words 1.00 happy 0.43 pitch 228 2.91 s | See that little round door? She made it all, tap by tap. | See that little round door? She made it all, tap by tap.
 h2_1           warm     words 1.00 happy 0.35 pitch 288 1.99 s | So when something feels too hard, little one, | So when something feels too hard, little one?
 h2_2           warm     words 1.00 happy 0.09 pitch 250 1.79 s | give it just one more little tap. | Give it just one more little tap.
+
+all lines:
+r2_0           excited  words 1.00 happy 0.14 pitch 294 1.98 s | And you just built a whole woodpecker! | and you just built a whole woodpecker.
