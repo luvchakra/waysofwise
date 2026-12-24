@@ -25,7 +25,8 @@ function catalog(){
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const {flaggedOff} = require('../lib/shared.js');
-module.exports = async (req, res) => {
+const {guard} = require('../lib/alert.js');
+module.exports = guard('e', async (req, res) => {
   const id = String(req.query.id || '').toLowerCase(), c = catalog()[id];
   // an episode behind a feature flag that is still off has no public preview yet (lib/shared.js)
   const e = c && !(await flaggedOff(id)) ? c : null;
@@ -60,4 +61,4 @@ module.exports = async (req, res) => {
 <style>body{margin:0;background:#170f19;color:#f6eadb;font:16px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;text-align:center}a{color:#f29a2e}</style>
 </head><body><p>Opening <a href="${esc(to)}">${esc(e.title)}</a>…</p>
 <script>location.replace(${JSON.stringify(to).replace(/</g, '\\u003c')})</script></body></html>`);
-};
+});

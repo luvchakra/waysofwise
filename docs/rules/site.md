@@ -117,6 +117,13 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 - It is private: never show one viewer's feedback to another. Ask for no personal details; the sender's email reaches the
   admin page only when they tick "You may reply". Database: `supabase/029_feedback.sql`.
 
+## Crash alerts (2026-12-24)
+- When a page or an `/api` function breaks, the admins get an email, from the site's own mailbox. It must stay free: no paid or
+  outside service. `config.js` reports browser errors and `lib/alert.js` `guard()` wraps every file in `api/` (a new one needs
+  it too; `production/tools/crash_check.js` checks on every PR). The send-email function mails it; `supabase/031_error_alerts.sql`
+  holds the limits: each problem once a day, at most 5 a day from browsers and 5 from the server. Switch: Admin → Email.
+- A report never says who the viewer is. No email when the database or the mailbox itself is down: the alert travels through them.
+
 ## Settings and security
 - **Avoid Vercel env vars for config.** Put settings (SMTP, voices, keys) in the admin portal, stored admin-only in
   Supabase, secrets in Vault. (2026-12-13)

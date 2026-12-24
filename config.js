@@ -20,6 +20,30 @@ window.WOTW = {
   SUPABASE_KEY: 'sb_publishable_nd3-B_p48ErIHqVgA9-D6w_Al_xJkoi'
 };
 
+/* Crash alerts: when one of our own scripts breaks on a page, the admins get an email (send-email, kind "site_error";
+   lib/alert.js does the same for the server). Sent: the error, the code line, the page's path and the browser's name.
+   Never who the viewer is. Left out: browser extensions, lost connections, blocked autoplay, and anything that isn't
+   the live site. At most 3 per page; the email service sends each problem once a day. */
+(function(){
+  if (typeof document === 'undefined' || location.hostname !== 'waysofwise.com' || navigator.webdriver) return;
+  var sent = [], OWN = location.origin + '/';
+  function report(err, message, place){
+    try {
+      var stack = String(err && err.stack || ''), name = String(err && err.name || '');
+      message = String(message || '');
+      if (!message || sent.length >= 3 || sent.indexOf(message) >= 0 || navigator.onLine === false) return;
+      if (/-extension:\/\//.test(stack + place) || (place + stack).indexOf(OWN) < 0) return;
+      if (/^(AbortError|NotAllowedError)$/.test(name) || /failed to fetch|load failed|networkerror|network connection|ResizeObserver loop/i.test(message)) return;
+      sent.push(message);
+      fetch(window.WOTW.SUPABASE_URL + '/functions/v1/send-email', {method: 'POST', keepalive: true, headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({kind: 'site_error', source: 'browser', message: message.slice(0, 300), place: place.slice(0, 200),
+          stack: stack.slice(0, 800), page: location.pathname.slice(0, 100), device: navigator.userAgent.slice(0, 200)})}).catch(function(){});
+    } catch(e){}
+  }
+  window.addEventListener('error', function(e){ if (e.message) report(e.error, e.message, (e.filename || '') + ':' + (e.lineno || 0)); });
+  window.addEventListener('unhandledrejection', function(e){ var r = e.reason; if (r && r.stack) report(r, (r.name || 'Error') + ': ' + r.message, ''); });
+})();
+
 /* Sign-in state shared by every page (no libraries, runs before anything else):
    1. Domain move: the old address passes a signed-in viewer's session (and resume points)
       to waysofwise.com in the URL fragment (#...&wotw_handoff=...; a fragment never reaches any server).

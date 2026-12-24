@@ -19,6 +19,9 @@
 // goes to every address in public.admin_emails, in the background, unless switched off in Admin -> Email.
 // Welcome: {"kind": "welcome", "user_id": "<uuid>"} from the trigger in 014_welcome_email.sql when a new user is confirmed
 // (Google: at once; email: after they confirm). public.claim_welcome_email() hands each user out once. Template "welcome".
+// Crash alert: {"kind": "site_error", "source": "browser" | "server", "message", "place", "stack", "page", "device"} from
+// config.js and lib/alert.js (no token: a page can break before anyone signs in). public.claim_error_alert() lets each
+// problem through once a day and at most 5 a day from browsers and 5 from the server, so forged calls can't flood anyone.
 import nodemailer from "npm:nodemailer@6.10.1";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
@@ -207,6 +210,44 @@ async function welcome(body: any) {
   return json({ sent: true }, 202);
 }
 
+// Crash alert to the admins (see the header). Answers at once and sends in the background.
+// Anything that could point at a person or open something is taken out before it is stored or mailed.
+const scrub = (s: unknown, max: number) => String(s ?? "").slice(0, max * 2).replace(/[\u0000-\u0009\u000b-\u001f]/g, " ")
+  .replace(/https?:\/\/(?:www\.)?waysofwise\.com/gi, "").replace(/(?:https?|wss?|ftp):\/\/\S+/gi, "[link]").replace(/\?[^\s:)]*/g, "")
+  .replace(/[^\s@]+@[^\s@]+\.[^\s@]+/g, "[email]").replace(/[A-Za-z0-9_.-]*\d[A-Za-z0-9_-]{31,}/g, "[code]").trim().slice(0, max);
+async function siteError(b: any) {
+  const server = b.source === "server";
+  const e = { message: scrub(b.message, 300), place: scrub(b.place, 200), stack: scrub(b.stack, 800), page: scrub(b.page, 100), device: scrub(b.device, 200) };
+  if (!e.message) return json({ sent: false, error: "no message" }, 400);
+  // the same problem = the same message (whatever the numbers in it) in the same file
+  const key = `${server}|${e.message.replace(/\d+/g, "#")}|${e.place.replace(/:\d+/g, "")}`;
+  const fp = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(key)))].slice(0, 16).map((x) => x.toString(16).padStart(2, "0")).join("");
+  const svc = createClient(Deno.env.get("SUPABASE_URL")!, serviceKey(), { auth: { persistSession: false } });
+  const { data: a, error } = await svc.rpc("claim_error_alert", { fp, src: server ? "server" : "browser", msg: e.message, at_place: e.place });
+  if (error) { console.error("error alert claim failed:", error.message); return json({ sent: false, error: "claim" }, 500); }
+  if (!a || !Array.isArray(a.to) || !a.to.length) return json({ sent: false, skipped: true });
+  const when = (t: string) => new Date(t).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) + " IST";
+  const row = (k: string, v: string) => v ? `<p style="margin:0 0 8px"><span style="color:#7a6a78">${k}:</span> ${esc(v)}</p>` : "";
+  const html = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#2b1d2a;max-width:560px;margin:0 auto;padding:24px">` +
+    `<p style="font-size:18px;margin:0 0 14px">Something broke on The Ways of the Wise${server ? " server" : ", on a viewer's screen"}.</p>` +
+    row("Error", e.message) + row("Page", e.page) + row("Where", e.place) + row("Device", e.device) + row("First seen", when(a.first_at)) + row("Times so far", String(a.times)) +
+    (e.stack ? `<p style="margin:14px 0 4px;color:#7a6a78">Code lines:</p><pre style="white-space:pre-wrap;font-size:12px;background:#fff7ec;padding:12px;border-radius:8px">${esc(e.stack)}</pre>` : "") +
+    `<p style="margin:18px 0 0;font-size:13px;color:#7a6a78">To get it fixed, copy this email into the project chat. The same problem is mailed at most once a day.` +
+    (a.last_today ? " This is the last one of its kind for now: 5 went out in the past 24 hours." : "") + `</p>` +
+    `<p style="margin:10px 0 0;font-size:12px;color:#7a6a78">You get this because you're an admin. Switch these alerts off in Admin, Email, Crash alerts.</p></div>`;
+  const subject = `Site error: ${e.message.replace(/\s+/g, " ").slice(0, 90)}`;
+  const send = (async () => {
+    let cfg: any; try { cfg = await settings(); } catch { console.error("error alert: settings"); return; }
+    for (const to of a.to) {
+      if (!EMAIL.test(String(to))) continue;
+      try { await deliver(cfg, String(to), subject, html); } catch (x) { console.error("error alert not sent:", (x as any).code || "send"); }
+    }
+  })();
+  const rt = (globalThis as any).EdgeRuntime;
+  if (rt?.waitUntil) rt.waitUntil(send); else await send;
+  return json({ sent: true, queued: a.to.length }, 202);
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ sent: false, error: "method" }, 405);
@@ -216,6 +257,10 @@ Deno.serve(async (req) => {
     let b: any = {}; try { b = JSON.parse(raw); } catch { /* */ }
     if (b.kind === "new_user") return newUser(b);
     if (b.kind === "welcome") return welcome(b);
+  }
+  if (raw.length < 6000 && raw.includes('"site_error"')) {
+    let b: any = {}; try { b = JSON.parse(raw); } catch { /* */ }
+    if (b?.kind === "site_error") return siteError(b);
   }
   const auth = req.headers.get("Authorization") || "";
   if (!/^Bearer\s+\S{20,}$/.test(auth)) return json({ sent: false, error: "Sign in first." }, 401);

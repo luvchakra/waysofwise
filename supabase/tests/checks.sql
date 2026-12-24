@@ -58,7 +58,7 @@ select t.is('signed-out visitors can start only the listed functions',
       and p.proname <> all (array['get_paywall', 'feature_flags', 'feature_flags_on_at', 'is_admin', 'is_member', 'my_account',
         'worker_ok', 'worker_voice_key', 'admin_worker_status', 'admin_worker_off'])), null);
 select t.is('signed-in viewers can''t start the server-only functions',
-  (select string_agg(n, ', ') from unnest(array['email_settings_secret()', 'claim_signup_alert(uuid)', 'claim_welcome_email(uuid)', 'usage_is_admin(uuid)', 'new_share_code()']) n
+  (select string_agg(n, ', ') from unnest(array['email_settings_secret()', 'claim_signup_alert(uuid)', 'claim_welcome_email(uuid)', 'claim_error_alert(text,text,text,text)', 'usage_is_admin(uuid)', 'new_share_code()']) n
     where has_function_privilege('authenticated', ('public.' || n)::regprocedure, 'execute')), null);
 
 do $$
@@ -177,6 +177,21 @@ select t.run('asha@example.test', $$select count(public.send_feedback('idea', 'M
 select t.refused('an 11th message in a day', 'asha@example.test', $$select public.send_feedback('idea', 'More cats')$$, 'P0001');
 select t.is('a viewer sees none of another''s feedback', t.run('ravi@example.test', 'select public.my_feedback()::text'), '[]');
 select t.is('admins see an email only when a reply is welcome', (t.run('boss@example.test', 'select public.admin_feedback()::text') ~ 'asha@')::text, 'false');
+
+-- ---------- crash alerts ----------
+create function t.crash(n int, src text default 'browser') returns text language sql as $$
+  select (public.claim_error_alert(md5(src || n), src, 'Error ' || n, '/config.js:1') is not null)::text $$;
+select t.is('a new problem is mailed, the same one again is not', t.crash(1) || t.crash(1), 'truefalse');
+select t.is('the alert goes to the admins', public.claim_error_alert(md5('to'), 'browser', 'x', '')->>'to',
+  (select jsonb_agg(lower(email))::text from public.admin_emails));
+select t.is('browsers get 5 alerts a day', t.crash(2) || t.crash(3) || t.crash(4) || t.crash(5), 'truetruetruefalse');
+select t.is('the server has its own 5', t.crash(1, 'server'), 'true');
+update public.site_errors set emailed_at = now() - interval '25 hours';
+select t.is('a problem that is still there is mailed again the next day', t.crash(1), 'true');
+select t.run('boss@example.test', 'select public.admin_set_error_alerts(false)');
+select t.is('switched off, nothing is mailed', t.crash(6, 'server'), 'false');
+select t.run('boss@example.test', 'select public.admin_set_error_alerts(true)');
+select t.is('switched on again, that problem is mailed', t.crash(6, 'server'), 'true');
 
 -- ---------- the admin page's reports work, and leave admins out ----------
 select t.run('boss@example.test', $$select public.save_progress('[{"id":"ep01","p":50,"d":100}]')$$);
