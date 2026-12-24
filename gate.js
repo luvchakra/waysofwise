@@ -9,7 +9,8 @@
    window.WOTW_GATE.setNext(url)  where to go after the next sign-in (kept for an hour)
    window.WOTW_GATE.pending()     the remembered page, or ''
    window.WOTW_GATE.toLogin(ended) send the viewer to the log-in page now (ended: say their sign-in ended)
-   On /account (load it after auth.js) a fresh sign-in goes on to the remembered page. */
+   On /account (load it after auth.js) a fresh sign-in goes on to the remembered page, except from
+   a "choose a new password" link: that page stays until the password is saved, then account.html moves on. */
 (function(){
   var C = window.WOTW || {}, ref = (C.SUPABASE_URL || '').replace(/^https:\/\//, '').split('.')[0], KEY = 'sb-' + ref + '-auth-token', NK = 'wotw.next', HOUR = 36e5;
   function has(){ try { return C.session ? !!C.session() : !!localStorage.getItem(KEY); } catch(e){ return false; } }
@@ -32,7 +33,8 @@
   // links marked data-next="/page" (Join / Sign in buttons) remember where to come back to
   document.addEventListener('click', function(ev){ var a = ev.target.closest && ev.target.closest('[data-next]'); if (a) setNext(a.getAttribute('data-next')); }, true);
   if (ACCOUNT){
-    if (window.WOTW_AUTH) window.WOTW_AUTH.onChange(function(ev, s){ if (s && (ev === 'SIGNED_IN' || ev === 'INITIAL_SESSION')) goNext(); });
+    var A0 = window.WOTW_AUTH;
+    if (A0 && !(A0.recovering && A0.recovering())) A0.onChange(function(ev, s){ if (s && (ev === 'SIGNED_IN' || ev === 'INITIAL_SESSION')) goNext(); });
     return;
   }
   if (!signed) return;   // a signed-out visitor on the landing page stays there

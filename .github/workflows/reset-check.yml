@@ -1,0 +1,16 @@
+# The "choose a new password" link always shows the new-password form (production/tools/reset_check.js).
+name: Password reset
+on:
+  pull_request:
+    paths: ['account.html', 'auth.js', 'gate.js', 'config.js', 'vendor/supabase.js', 'production/tools/reset_check.js', '.github/workflows/reset-check.yml']
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  reset:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {lfs: false}
+      - run: npm i --no-save --no-package-lock --silent playwright@1.56.1 && npx playwright install --with-deps chromium-headless-shell >/dev/null
+      - run: node production/tools/reset_check.js
