@@ -111,6 +111,9 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   Never size the player with `100dvh`: the installed app on Kunal's phone reports it ~28px too tall, which hid the bottom bar
   under the row. Use the measured `--vh`; `player_guard.js` tests that phone too.
 - **The share message can be edited** before sending (Kunal 2026-12-22), with a pencil icon; the link stays separate.
+- **A grown-up check before every share** (2026-12-24, WISE-18): anything that leads a viewer out to WhatsApp, another app, email or
+  a copied link asks a sum first (`share.js`: `WOTW_SHARE.open`, or `WOTW_SHARE.ask` for one button), every time. Never add a direct
+  share link to a page. The check stores and sends nothing. `supabase/tests/journeys/check.js` tests it on every PR.
 - "Auto next" is on by default: never claim "no autoplay". Never show a badge or certificate the site hasn't earned.
 
 ## Feedback from viewers

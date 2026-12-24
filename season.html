@@ -206,26 +206,11 @@ body:has(#hint:not([style*="opacity"])) .skb,.stage:has(.netoff) .skb,.stage.aon
 .grid button[aria-current=true] .th{box-shadow:0 0 0 3px var(--acc)}
 .grid button:focus-visible{outline:3px solid var(--acc);border-radius:10px}
 .close{position:fixed;top:14px;right:14px}
-/* resume bars on the episode list, share sheet and the end-of-episode share nudge */
+/* resume bars on the episode list and the end-of-episode share nudge */
 .grid .pbar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.25)}
 .grid .pbar i{display:block;height:100%;background:#e0566b}
 .grid em.seen{left:6px;right:auto;background:rgba(47,107,69,.92)}
 .grid em.new{left:6px;top:6px;right:auto;bottom:auto;background:#e50914;color:#fff;font:800 9.5px/1 Inter,sans-serif;font-style:normal;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;padding:3px 5px;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.35)}
-.sheet{position:fixed;z-index:10;inset:0;background:rgba(10,5,12,.6);display:none;align-items:flex-end;justify-content:center}
-.sheet.on{display:flex}
-.sheet>div{width:min(100vw,460px);background:var(--card);border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.5)}
-.sheet h3{margin:0 0 4px;font:400 22px/1.2 'Yatra One',serif}
-.sheet q{display:block;margin:0 0 14px;font:700 16px/1.35 Kalam,cursive;color:#ffe6c0}
-.sheet .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
-.sheet .opts button,.sheet .opts a{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;color:var(--ink);font:600 12px Inter,sans-serif;cursor:pointer;text-decoration:none}
-.sheet .opts i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:22px;background:#3e2d40}
-.sheet .opts .wa i{background:#25d366;color:#fff}
-.sheet label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin-bottom:12px;cursor:pointer}
-.sheet label[hidden]{display:none}
-.sheet input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc)}
-.sheet .link{display:flex;gap:8px}.sheet .link input{flex:1;font:14px Inter,sans-serif;padding:9px 10px;border-radius:10px;border:1.5px solid #5a4558;background:#1d1420;color:var(--ink)}
-.sheet .link button{border:0;border-radius:99px;padding:9px 16px;font:700 14px Inter,sans-serif;background:var(--acc);color:#2b1a1e;cursor:pointer}
-.sheet button:focus-visible,.sheet a:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:10px}
 .nudge{position:absolute;z-index:3;left:50%;top:40%;transform:translateX(-50%);border:0;border-radius:99px;padding:12px 20px;background:var(--acc);color:#2b1a1e;font:700 16px Inter,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45);white-space:nowrap}
 .nudge:focus-visible{outline:3px solid #fff}
 .netoff{position:absolute;z-index:4;top:50%;left:16px;right:76px;margin-inline:auto;width:fit-content;max-width:290px;box-sizing:border-box;transform:translateY(-50%);background:#24151f;border:1.5px solid rgba(240,169,72,.55);box-shadow:0 10px 30px rgba(0,0,0,.55);padding:20px 22px 18px;border-radius:18px;font:500 15px/1.55 Inter,system-ui,sans-serif;text-align:center;text-wrap:balance;color:#fff6ea}
@@ -329,7 +314,7 @@ header.top .bk{transition:opacity .3s,visibility .3s}
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ways of Wise">
 <script src="install.js?v=20261215a" defer></script>
-<script src="share.js?v=20261222c" defer></script>
+<script src="share.js?v=20261224a" defer></script>
 <script src="quiz.js?v=20261219b" defer></script>
 <link rel="stylesheet" href="/loader.css">
 </head>
@@ -343,17 +328,6 @@ header.top .bk{transition:opacity .3s,visibility .3s}
 <div class="hint" id="hint"><div class="hz l"><span class="tapf"></span><b>Double-tap</b>10 s back<span class="arr"><i></i><i></i><i></i></span></div><div class="hz r"><span class="tapf"></span><b>Double-tap</b>10 s forward<span class="arr"><i></i><i></i><i></i></span></div><div class="up">&#8593; Swipe up for the next episode</div></div>
 <div class="toast" id="toast" role="status"></div>
 <section class="drawer" id="drawer" aria-label="All episodes"><button class="act close" id="close" aria-label="Close">✕</button><h3>All episodes</h3><div id="grid"></div></section>
-<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Share this episode"><div>
- <h3></h3><q></q>
- <div class="opts">
-  <a class="wa" target="_blank" rel="noopener"><i>&#9990;</i>WhatsApp</a>
-  <a class="tg" target="_blank" rel="noopener"><i>&#10148;</i>Telegram</a>
-  <a class="xx" target="_blank" rel="noopener"><i>&#120143;</i>X</a>
-  <button class="nat" type="button"><i>&#8943;</i>More</button>
- </div>
- <label hidden><input type="checkbox"><span>Start at 0:00</span></label>
- <div class="link"><input readonly aria-label="Link to this episode"><button type="button" class="cp">Copy</button></div>
-</div></section>
 <script>
 {
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -674,34 +648,24 @@ sugRow.addEventListener('click', ev => {
 let feedAt = 0;
 feed.addEventListener('scroll', () => { feedAt = Math.round(feed.scrollTop / feed.clientHeight); }, {passive: true});
 new ResizeObserver(() => { if (cur < 0) return; const s = feedAt >= EPS.length ? feed.querySelector('.fin-s') : slide(cur); if (s) feed.scrollTop = s.offsetTop; sugMark(cur); }).observe(feed);
-/* ---------- sharing: our own small sheet (WhatsApp first), the phone's share sheet when it has one ---------- */
-let myCode = '', shareE = null, nextT = 0;
+/* ---------- sharing: the site's one share sheet (share.js), which asks the grown-up check first ---------- */
+let myCode = '', nextT = 0;
 async function shareCode(e){
  if (!PROG || !PROG.signedIn()) return '';
  try { const c = await PROG.rpc('note_share', {episode: e.id}); if (c) myCode = c; } catch(err){}
  return myCode;
 }
-function shareText(e){ return `"${e.nugget}" \u2014 ${e.title}, ${SHOW}`; }
 function openShare(e){
- shareE = e; const m = media(), at = m && !m.ended ? m.currentTime : 0;
- if (!window.WOTW_SHARE){ copyLink(); return; }
+ const m = media(), at = m && !m.ended ? m.currentTime : 0;
+ if (!window.WOTW_SHARE)if (!window.WOTW_SHARE){ toast('Sharing isn\u2019t ready yet. Try again in a moment.'); return; }
  /* the episode stays paused while the share sheet is open (also when the viewer hops to WhatsApp and back);
     userPaused keeps the hidden-tab background audio from starting it. Closing the sheet resumes it if it was playing. */
  const was = !!(m && !m.paused && !m.ended), k = cur; if (m && !m.paused){ userPaused = true; m.pause(); }
  WOTW_SHARE.open({title: e.title, nugget: e.nugget || '', show: SHOW, len: e.len, series: SERIES, poster: e.poster, at,
   urlFor: t => PROG ? PROG.shareUrl(e.id, t, myCode) : location.href,
+  onPass: () => shareCode(e).then(() => WOTW_SHARE.refresh()),   // counted as a share only after the grown-up check
   onClose: () => { const v = media(); if (was && cur === k && v && v.paused){ userPaused = false; v.play().catch(() => {}); } }});
- shareCode(e).then(() => WOTW_SHARE.refresh());
 }
-function shareLink(){ const sh = document.getElementById('sheet'), lab = sh.querySelector('label'), at = !lab.hidden && lab.querySelector('input').checked ? +lab.dataset.at : 0; return PROG ? PROG.shareUrl(shareE.id, at, myCode) : location.href; }
-function fillShare(){
- if (!shareE) return; const sh = document.getElementById('sheet'), u = shareLink(), t = shareText(shareE);
- sh.querySelector('.link input').value = u;
- sh.querySelector('.wa').href = 'https://wa.me/?text=' + encodeURIComponent(t + '\n' + u);
- sh.querySelector('.tg').href = 'https://t.me/share/url?url=' + encodeURIComponent(u) + '&text=' + encodeURIComponent(t);
- sh.querySelector('.xx').href = 'https://x.com/intent/post?text=' + encodeURIComponent(t) + '&url=' + encodeURIComponent(u);
-}
-async function copyLink(){ const u = shareLink(); try { await navigator.clipboard.writeText(u); toast('Link copied. Paste it anywhere.'); } catch(err){ const i = document.querySelector('#sheet .link input'); i.select(); toast('Press copy to copy the link.'); } }
 function seasons(){ return Object.keys(PAGES).map(Number).sort((a, b) => a - b); }
 const goSeason = (x, label) => x === HERE ? `<button data-season="${x}">${label}</button>` : `<a class="btn" href="${esc(PAGES[x])}">${label}</a>`;
 function finHTML(){
@@ -1122,7 +1086,6 @@ feed.addEventListener('click', ev => {
  if (ev.target.closest('.shb, .nudge')){ unlocked = true; clearInterval(nextT); slide(k).querySelector('.nextin')?.remove(); return openShare(EPS[k]); }
 });
 document.addEventListener('keydown', ev => {
- if (document.getElementById('sheet').classList.contains('on')) return;
  if (drawer.classList.contains('on')){ if (ev.key === 'Escape') drawer.classList.remove('on'); return; }
  if (ev.target.closest('input,textarea,select,[contenteditable]')) return;
  if (ev.key === 'Escape' && appFs){ ev.preventDefault(); bigScreen(); return; }
@@ -1137,17 +1100,6 @@ document.addEventListener('keydown', ev => {
 });
 window.WOTW_PLAYER = {go, toggle, seekBy, media, cur: () => cur, count: () => EPS.length};   // for the TV remote (tv.js)
 document.getElementById('list').addEventListener('click', () => { drawer.classList.add('on'); grid.querySelector('[aria-current=true]')?.focus(); });
-{
- const sh = document.getElementById('sheet'), shut = () => { sh.classList.remove('on'); shareE = null; };
- sh.addEventListener('click', ev => {
-  if (ev.target === sh) return shut();
-  if (ev.target.closest('.cp')) return copyLink();
-  if (ev.target.closest('.nat')){ const u = shareLink(), t = shareText(shareE); navigator.share({title: shareE.title, text: t, url: u}).then(shut).catch(() => {}); return; }
-  if (ev.target.closest('.opts a')) setTimeout(shut, 300);
- });
- sh.querySelector('label input').addEventListener('change', fillShare);
- document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && sh.classList.contains('on')){ ev.stopImmediatePropagation(); shut(); } }, true);
-}
 document.getElementById('close').addEventListener('click', () => drawer.classList.remove('on'));
 grid.addEventListener('click', ev => { const b = ev.target.closest('button[data-id]'); if (!b) return; drawer.classList.remove('on'); unlocked = true; const e = ALL.find(x => x.id === b.dataset.id); openSeason(seasonOf(e), e.id); });
 document.getElementById('seas').addEventListener('click', ev => { const b = ev.target.closest('button[data-season]'); if (b) openSeason(+b.dataset.season); });
