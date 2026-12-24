@@ -1,0 +1,22 @@
+# One-off, approved by Kunal 2026-12-24: deletes the old branches that held videos, after checking R2. Never merged.
+name: Branch delete
+on:
+  push:
+    branches: ['ops/video-check-**']
+    paths: ['ops/delete/**']
+permissions: {contents: write}
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: ops, filter: 'blob:none'}
+      - name: Every file is safe in R2
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: pip install -q boto3 && python3 ops/delete/check.py
+      - name: Delete the branches
+        run: python3 ops/delete/delete.py
