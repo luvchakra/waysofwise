@@ -1,0 +1,35 @@
+
+all lines:
+c1_0           excited  words 1.00 happy 0.65 pitch 279 3.7 s | Boing! Look! Her beak is all bendy! Oh no, boing again! | Boing! Look! Her beak is all bendy. Oh no, boing again.
+c2_0           curious  words 1.00 happy 0.06 pitch 264 2.21 s | There's a yummy grub, deep inside that tree. | There's a yummy grub deep inside that tree.
+c2_1           warm     words 1.00 happy 0.80 pitch 231 1.2 s | She just can't get in. | She just can't get in.
+cliffhanger_0  excited  words 1.00 happy 0.02 pitch 258 3.08 s | Quick! Can you fix her, before her beak ties itself in a knot? | Quick, can you fix her before her beak ties itself in a knot?
+t1_0           excited  words 1.00 happy 0.88 pitch 283 1.79 s | Ooh, let's build a woodpecker! | Ooh, let's build a woodpecker.
+f1_0           warm     words 1.00 happy 0.29 pitch 288 2.67 s | Hmm. Her beak is as soft as noodles. | Hmm, her beak is as soft as noodles.
+f1_1           curious  words 1.00 happy 0.67 pitch 283 0.89 s | What would you give her? | What would you give her?
+f2_0           excited  words 0.98 happy 0.75 pitch 272 3.23 s | A big hammer? Uh-oh! Oh no, it's much too heavy! | A big hammer?  Uh-oh.  Oh no, it's much too heavy.
+f3_0           excited  words 1.00 happy 0.11 pitch 261 2.33 s | So let's give her a strong, pointy beak! | So let's give her a strong, pointy beak.
+f4_0           excited  words 0.99 happy 0.07 pitch 246 4.17 s | Tap, tap, tap, tap! Can you tap on your knees, just like that? | Tap, tap, tap, tap.  Can you tap on your knees just like that?
+n1_0           excited  words 0.96 happy 0.70 pitch 319 2.72 s | Uh-oh! Every time she taps, she slips! | Oh! Every time she taps, she slips.
+n1_1           warm     words 1.00 happy 0.39 pitch 275 1.01 s | She can't hold on. | She can't hold on.
+n2_0           curious  words 1.00 happy 0.21 pitch 265 1.65 s | Hmm, what would you do? | Hmm, what would you do?
+n3_0           excited  words 1.00 happy 0.07 pitch 253 2.61 s | Let's give her two toes in front, and two toes at the back! | Let's give her two toes in front and two toes at the back.
+n4_0           excited  words 1.00 happy 0.12 pitch 255 2.48 s | And a stiff, strong tail, to lean on. | and a stiff, strong tail to lean on.
+n4_1           warm     words 1.00 happy 0.73 pitch 288 2.06 s | Now she sits on it, like a little stool. | Now she sits on it, like a little stool.
+b1_0           excited  words 1.00 happy 0.01 pitch 253 2.16 s | She can tap thousands of times a day! | She can tap thousands of times a day.
+b1_1           curious  words 1.00 happy 0.55 pitch 247 1.3 s | But wait. Doesn't her head hurt? | But wait, doesn't her head hurt?
+b2_0           excited  words 1.00 happy 0.52 pitch 250 3.46 s | Nope! Her brain is tiny, and as light as a feather. | Nope her brain is tiny and as light as a feather
+b2_1           warm     words 1.00 happy 0.03 pitch 230 2.55 s | But your head is not like hers, so please don't try it! | But your head is not like hers, so please don't try it.
+t1b_0          curious  words 1.00 happy 0.24 pitch 324 3.01 s | Look! There is the grub. But the hole is too deep! | Look, there is the grub, but the hole is too deep.
+t2_0           excited  words 1.00 happy 0.36 pitch 232 2.55 s | So let's give her a long, long tongue! | So let's give her a long, long tongue.
+t2_1           curious  words 1.00 happy 0.54 pitch 270 1.27 s | And where does she keep it? | And where does she keep it?
+t3_0           excited  words 0.99 happy 0.28 pitch 233 1.71 s | All the way round the back of her head! | all the way around the back of her head.
+w1_0           excited  words 0.99 happy 0.59 pitch 236 3.34 s | In it goes, and slurp! Yum! Lunch time! | In it goes, and slurp.  Yum, lunch time.
+r1_0           excited  words 1.00 happy 0.09 pitch 275 5.22 s | A pointy beak! Grippy toes! A tail for a stool! And a tongue round the back! | A pointy beak, grippy toes, a tail for a stool, and a tongue round the back.
+r2_0           excited  words 0.94 happy 0.37 pitch 293 1.39 s | And you just built a woodpecker! | and you just built a windpecker.
+h1_0           hush     words 1.00 happy 0.60 pitch 254 1.18 s | Do you want to know a secret? | Do you want to know a secret?
+h1_1           warm     words 1.00 happy 0.51 pitch 241 1.28 s | Nobody built her in a day. | Nobody built her in a day.
+h1_2           warm     words 1.00 happy 0.21 pitch 226 2.43 s | Nature took millions and millions of years. | Nature took millions and millions of years.
+h2_0           warm     words 1.00 happy 0.43 pitch 228 2.91 s | See that little round door? She made it all, tap by tap. | See that little round door? She made it all, tap by tap.
+h2_1           warm     words 1.00 happy 0.35 pitch 288 1.99 s | So when something feels too hard, little one, | So when something feels too hard, little one?
+h2_2           warm     words 1.00 happy 0.09 pitch 250 1.79 s | give it just one more little tap. | Give it just one more little tap.

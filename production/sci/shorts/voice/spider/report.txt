@@ -1,0 +1,33 @@
+
+all lines:
+c1_0           excited  words 0.99 happy 0.39 pitch 247 3.65 s | Whoops! Look! She's falling off the leaf! Oh no, not again! | Whoops, look, she's falling off the leaf.  Oh no, not again.
+c2_0           curious  words 1.00 happy 0.72 pitch 287 1.79 s | She wants to build a home, right up there. | She wants to build a home, right up there.
+c2_1           warm     words 1.00 happy 0.01 pitch 251 1.74 s | But she has nothing to hold on to. | but she has nothing to hold on to.
+cliffhanger_0  excited  words 1.00 happy 0.16 pitch 221 2.21 s | Quick! Can you fix her, before she goes bump again? | Quick, can you fix her before she goes bump again?
+t1_0           excited  words 1.00 happy 0.94 pitch 312 2.06 s | Ooh, let's build a spider! | Ooh, let's build a spider!
+f1_0           warm     words 1.00 happy 0.19 pitch 217 2.45 s | Hmm. She needs something to climb on. | Hmm she needs something to climb on
+f1_1           curious  words 1.00 happy 0.67 pitch 283 0.89 s | What would you give her? | What would you give her?
+f2_0           excited  words 1.00 happy 0.77 pitch 286 3.43 s | A ball of wool? Uh-oh! Oh no, she's all tangled up! | A ball of wool? Uh oh. Oh no, she's all tangled up!
+f3_0           excited  words 0.99 happy 0.10 pitch 224 2.78 s | So let's give her silk, that comes out of her own tummy! | So let's give her silk.  That comes out of her own tummy.
+f3_1           warm     words 1.00 happy 0.65 pitch 237 3.43 s | It's thinner than your hair, and so, so strong. | It's thinner than your hair and so, so strong.
+f4_0           curious  words 1.00 happy 0.85 pitch 258 2.64 s | Round, and round, and round she goes. | Round, and round, and round she goes.
+f4_1           excited  words 0.80 happy 0.49 pitch 248 1.23 s | Ta-da! A web! | that are a web.
+n1_0           excited  words 0.96 happy 0.93 pitch 337 3.46 s | Uh-oh! The web is sticky. Now she's stuck! | Oh, the web is sticky! Now she's stuck!
+n2_0           curious  words 1.00 happy 0.21 pitch 265 1.65 s | Hmm, what would you do? | Hmm, what would you do?
+n3_0           excited  words 1.00 happy 0.04 pitch 288 2.26 s | Let's give her hairy little feet that don't stick! | Let's give her hairy little feet that don't stick.
+n3_1           curious  words 1.00 happy 0.17 pitch 328 1.48 s | How many feet? Count with me! | How many feet? Count with me.
+n4_0           excited  words 1.00 happy 0.02 pitch 232 4.21 s | One, two, three, four, five, six, seven, eight! | One, two, three, four, five, six, seven, eight.
+v1_0           warm     words 1.00 happy 0.66 pitch 333 2.71 s | She has lots of eyes, too. But she can't see very well. | She has lots of eyes too, but she can't see very well.
+v1_1           curious  words 1.00 happy 0.35 pitch 307 2.21 s | So how will she know when somebody comes? | So how will she know when somebody comes?
+v2_0           hush     words 1.00 happy 0.40 pitch 245 2.19 s | Shh! She feels it, with her toes. | Shh, she feels it with her toes.
+v3_0           hush     words 0.99 happy 0.34 pitch 266 2.53 s | Wiggle, wiggle, wiggle. Somebody is at the door! | Wiggle, wiggle, wiggle.  Somebody is at the door.
+w1_0           curious  words 1.00 happy 0.46 pitch 224 1.09 s | Is it a fly? | Is it a fly?
+w1_1           excited  words 1.00 happy 0.86 pitch 324 3.69 s | No! It's only a little leaf! Hello, leaf! | No! It's only a little leaf. Hello, Leaf!
+r1_0           excited  words 1.00 happy 0.15 pitch 275 4.29 s | Strong, strong silk! Eight tiptoe feet! And a web that is a doorbell! | strong, strong silk, eight tiptoe feet, and a web that is a doorbell.
+r2_0           excited  words 1.00 happy 0.60 pitch 300 1.16 s | And you just built a spider! | And you just built a spider!
+h1_0           hush     words 1.00 happy 0.60 pitch 254 1.18 s | Do you want to know a secret? | Do you want to know a secret?
+h1_1           warm     words 1.00 happy 0.51 pitch 241 1.28 s | Nobody built her in a day. | Nobody built her in a day.
+h1_2           warm     words 1.00 happy 0.21 pitch 226 2.43 s | Nature took millions and millions of years. | Nature took millions and millions of years.
+h2_0           warm     words 1.00 happy 0.10 pitch 245 1.78 s | Sometimes the wind breaks her web. | Sometimes the wind breaks her web.
+h2_1           warm     words 1.00 happy 0.64 pitch 236 2.23 s | She takes a little rest, and she makes a new one. | She takes a little rest and she makes a new one.
+h2_2           warm     words 1.00 happy 0.72 pitch 215 2.02 s | You can always start again, too, little one. | You can always start again too, little one.

@@ -1,0 +1,32 @@
+
+all lines:
+c1_0           excited  words 0.99 happy 0.48 pitch 339 5.23 s | Boom! Look! He is so, so heavy! Ouch! His poor little feet! | Boom, look, he is so, so heavy.  Ouch, his poor little feet.
+c2_0           curious  words 1.00 happy 0.95 pitch 225 1.71 s | See that lovely cool water, over there? | See that lovely cool water over there?
+c2_1           warm     words 1.00 happy 0.27 pitch 277 1.12 s | He just can't walk to it. | He just can't walk to it.
+cliffhanger_0  excited  words 1.00 happy 0.04 pitch 274 2.62 s | Quick! Can you fix him, before he tips right over? | Quick, can you fix him before he tips right over?
+t1_0           excited  words 1.00 happy 0.95 pitch 274 1.84 s | Ooh, let's build an elephant! | Ooh, let's build an elephant!
+f1_0           warm     words 1.00 happy 0.35 pitch 245 2.81 s | Hmm. His feet are hard and flat. | Hmm his feet are hard and flat
+f1_1           curious  words 1.00 happy 0.52 pitch 219 0.79 s | What would you give him? | What would you give him?
+f2_0           excited  words 1.00 happy 0.91 pitch 247 3.19 s | Roller skates? Uh-oh! Oh no, he's rolling away! | Roller skates? Uh oh. Oh no, he's rolling away.
+f3_0           excited  words 1.00 happy 0.64 pitch 211 2.75 s | So let's put a big, soft cushion in every heel. | So let's put a big, soft cushion in every heel.
+f3_1           curious  words 1.00 happy 0.20 pitch 239 2.31 s | And guess what? He's walking on his tiptoes! | And guess what? He's walking on his tiptoes.
+f4_0           warm     words 0.99 happy 0.77 pitch 285 4.48 s | Squish, and hush. Squish, and hush! Can you walk on your tiptoes? | Squish and hush, squish and hush.  Can you walk on your tiptoes?
+e1_0           excited  words 1.00 happy 0.18 pitch 255 2.07 s | Phew! Now he is so hot! | Phew! Now he is so hot!
+e1_1           warm     words 1.00 happy 0.71 pitch 238 2.14 s | He is big and round, like an oven. | He is big and round, like an oven.
+e2_0           curious  words 1.00 happy 0.21 pitch 265 1.65 s | Hmm, what would you do? | Hmm, what would you do?
+e3_0           excited  words 0.99 happy 0.45 pitch 252 3.82 s | Let's give him great, big, floppy ears! Flap, flap, flap! | Let's give him great big floppy ears.  Flap, flap, flap.
+e4_0           warm     words 0.98 happy 0.96 pitch 230 3.24 s | His ears are like two fans. Ahh, nice and cool. | His ears are like two fans.  Ah, nice and cool.
+d1_0           excited  words 1.00 happy 0.75 pitch 302 1.92 s | Look! He made it to the water! | Look! He made it to the water!
+d1_1           excited  words 1.00 happy 0.97 pitch 272 2.35 s | Oh dear! His mouth can't reach it. | Oh dear, his mouth can't reach it.
+d2_0           excited  words 1.00 happy 0.63 pitch 224 4.26 s | So let's give him a long, long, long nose! | So let's give him a long, long, long nose.
+d2_1           curious  words 1.00 happy 0.52 pitch 282 1.1 s | Is it a drinking straw? | Is it a drinking straw?
+d4_0           excited  words 1.00 happy 0.18 pitch 243 2.87 s | Nope! He fills it up, and squirts it into his mouth! | Nope, he fills it up and squirts it into his mouth.
+w1_0           excited  words 1.00 happy 0.80 pitch 233 2.8 s | Uh-oh! Now he is pointing it at us! Splash! | Uh-oh! Now he is pointing it at us. Splash!
+r1_0           excited  words 1.00 happy 0.76 pitch 282 4.55 s | Cushions in his heels! Ears like fans! And a nose that can do everything! | Cushions in his heels, ears like fans, and a nose that can do everything.
+r2_0           excited  words 1.00 happy 0.33 pitch 304 1.57 s | And you just built an elephant! | and you just built an elephant.
+h1_0           hush     words 1.00 happy 0.60 pitch 254 1.18 s | Do you want to know a secret? | Do you want to know a secret?
+h1_1           warm     words 1.00 happy 0.16 pitch 245 1.27 s | Nobody built him in a day. | Nobody built him in a day.
+h1_2           warm     words 1.00 happy 0.21 pitch 226 2.43 s | Nature took millions and millions of years. | Nature took millions and millions of years.
+h2_0           warm     words 1.00 happy 0.84 pitch 247 2.03 s | He is the biggest one of all, little one, | He is the biggest one of all, little one.
+h2_1           warm     words 1.00 happy 0.72 pitch 288 2.25 s | and still, he steps so softly. | And still, he steps so softly.
+h2_2           warm     words 1.00 happy 0.64 pitch 271 2.03 s | You can be strong, and gentle, too. | You can be strong and gentle too.
