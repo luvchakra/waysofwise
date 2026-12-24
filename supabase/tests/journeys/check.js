@@ -104,6 +104,9 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); pr
   let shareLink = ''; const ravi = await phone('Ravi');
   await story('Share a story with a friend', async () => {
     await asha.goto(O + '/season?s=1#ep05'); await asha.waitForSelector('#ep05 .stage video'); await asha.click('#ep05 .rail .shb');
+    ok('a grown-up check comes first, with no way to share yet', await asha.isVisible('.ws .gt') && !await asha.isVisible('.ws .ch') && !await asha.getAttribute('.ws .wa', 'href') && S.psql('select count(*) from public.shares') === '0');
+    await asha.fill('.ws .gt input', '1'); await asha.click('.ws .gt .ok'); ok('a wrong answer is not let through', await asha.isVisible('.ws .gt') && !await asha.isVisible('.ws .ch'));
+    const [a, b] = (await text(asha, '.ws .gt .q')).split('×').map(Number); await asha.fill('.ws .gt input', String(a * b)); await asha.click('.ws .gt .ok');
     await soon('the share sheet has a short link', async () => { shareLink = ((await text(asha, '.ws .ln')).match(/https:\S+/) || [])[0] || ''; return /^https:\/\/waysofwise\.com\/e\/ep05\?r=[a-z0-9]{8}$/.test(shareLink); }, () => shareLink);
     await ravi.goto(shareLink); await soon('the friend is asked to join', () => new URL(ravi.url()).pathname === '/account', () => at(ravi));
     await ravi.click('#t-signup'); await ravi.click('#magic'); await ravi.fill('#email', PEOPLE.ravi); await ravi.click('#sub'); await soon('a magic link is sent', () => ravi.isVisible('#sent'), () => text(ravi, '#msg'));
