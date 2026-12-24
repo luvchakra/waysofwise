@@ -52,4 +52,5 @@ render, re-render, publish and `production/` edits until this session has read t
 - Project status snapshot and open work (handoff to Claude Duet, 2026-12-19): [docs/HANDOFF.md](docs/HANDOFF.md).
 - Production kits: `production/` (start with `production/README.md`). Database: `supabase/NNN_*.sql`.
 - Guards that run on every PR: `.github/workflows/caption-guard.yml` (captions, player title, scene/props, `added`),
-  `hindi-guard.yml` (Hindi words), `database.yml` (the SQL and who can see what, on a throwaway database).
+  `hindi-guard.yml` (Hindi words), `database.yml` (the SQL and who can see what, on a throwaway database),
+  `journeys.yml` (joining, logging in, watching, sharing and the rest, on a throwaway copy of the site).
