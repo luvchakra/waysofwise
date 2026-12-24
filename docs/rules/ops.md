@@ -20,6 +20,11 @@
 - **Supabase**: migrations are numbered `supabase/NNN_*.sql`. Applying one to the live database changes production:
   get Kunal's OK; the route that works is Kunal pasting the SQL in the Supabase SQL editor (or the built-in browser
   pane on his PC). The cloud's Supabase MCP can't see this project.
+- **Tests never touch the live database** (Kunal, 2026-12-24: throwaway test databases "for all the projects"). The
+  "Database" check (`.github/workflows/database.yml`) builds a temporary Postgres from `supabase/setup.sql` and every
+  `supabase/NNN_*.sql`, checks it with `supabase/tests/checks.sql`, and deletes it. No keys, nothing hosted, no cost.
+  Run it before a PR with `sudo bash supabase/tests/run.sh` (3 seconds). A new SQL file must be safe to run twice,
+  turn on row-level security, and revoke new functions from `public, anon`; add a check for what it does.
 - **ElevenLabs**: the container can't reach elevenlabs.io; use the ElevenLabs connector (half price until
   2026-12-31) and download from the `fallback_download_url`. Account on Creator plan. Minimise credits.
   Many lines at once: one text list node per voice (up to 64 lines) into one `eleven_v3` speech node, run with 1 take.

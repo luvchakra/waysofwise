@@ -1,0 +1,20 @@
+# Builds a throwaway database from supabase/*.sql inside this run, checks who can see and do what, and deletes it.
+# It has no keys and never talks to the live Supabase project (supabase/tests/run.sh). Free: nothing is hosted.
+name: Database
+on:
+  pull_request:
+    paths: ['supabase/**', '*.html', '*.js', '*.json', 'api/**', 'lib/**', '.github/workflows/database.yml']
+  push:
+    branches: [main]
+    paths: ['supabase/**', '*.html', '*.js', '*.json', 'api/**', 'lib/**', '.github/workflows/database.yml']
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    container: postgres:17   # the live project's version
+    steps:
+      - uses: actions/checkout@v4
+        with: {lfs: false}
+      - run: bash supabase/tests/run.sh
