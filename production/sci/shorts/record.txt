@@ -1,7 +1,5 @@
 # Lines to record with the workflow "Nature narrator": <episode> all, or <episode> beat,beat
-elephant all
-penguin all
-woodpecker all
-spider all
-dolphin all
-# season 4, second half
+penguin c2
+woodpecker r2
+spider f4
+dolphin s2

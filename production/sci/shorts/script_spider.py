@@ -1,6 +1,6 @@
 """Words and timing of the spider short (same rules as script_gecko.py)."""
 NAME = 'spider'
-JOIN = ('c1', 'cliffhanger', 'f2', 'n4', 'v3', 'r1')
+JOIN = ('c1', 'cliffhanger', 'f2', 'f4', 'n4', 'v3', 'r1')
 TITLE = ["How Nature Built It", 'SPIDER!']
 BEATS = [
     ('c1', ["[excited] Whoops! Look! She's *falling* off the leaf!", "[excited] Oh no, not *again!*"], 0.9, 0.35),

@@ -1,6 +1,6 @@
 """Words and timing of the dolphin short (same rules as script_gecko.py)."""
 NAME = 'dolphin'
-JOIN = ('c1', 'cliffhanger', 'f2', 'f4', 'b3', 'e3', 'r1')
+JOIN = ('c1', 'cliffhanger', 'f2', 'f4', 'b3', 'e3', 's2', 'r1')
 TITLE = ["How Nature Built It", 'DOLPHIN!']
 BEATS = [
     ('c1', ["[excited] *Splish!* Look! He's *wiggling* and wiggling!", "[excited] Oh no, he's not going *anywhere!*"], 0.9, 0.35),

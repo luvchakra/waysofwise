@@ -1,6 +1,6 @@
 """Words and timing of the penguin short (same rules as script_gecko.py)."""
 NAME = 'penguin'
-JOIN = ('c1', 'cliffhanger', 'f2', 'n3', 's2', 'w1', 'r1')
+JOIN = ('c1', 'c2', 'cliffhanger', 'f2', 'n3', 's2', 'w1', 'r1')
 TITLE = ["How Nature Built It", 'PENGUIN!']
 BEATS = [
     ('c1', ["[excited] *Brrr!* Look! He's *shivering* on the ice!", "[excited] Oh no, his *knees* are knocking!"], 0.9, 0.35),
