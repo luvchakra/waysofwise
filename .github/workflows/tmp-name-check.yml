@@ -14,6 +14,8 @@ jobs:
       AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
       EP: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
     steps:
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
       - run: |
           (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) >/dev/null & pip install -q faster-whisper==1.2.1 'av<14' & 
           aws --endpoint-url "$EP" --region auto s3 cp --only-show-errors s3://waysofwise-media-apac/science/wos12.mp4 a.mp4; wait
