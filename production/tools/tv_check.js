@@ -138,5 +138,26 @@ server.listen(0, async () => {
     const r = await p3.evaluate(() => { const m = document.querySelector('#ep01 .lgm'), r = m.getBoundingClientRect(); return {sw: !!m.querySelector('[data-dcaps]'), note: !!m.querySelector('.lgn'), inside: r.left >= 0 && r.right <= innerWidth}; }); await p3.close(); return r; };
   let lm = await menu(''); ok('Hindi without its own captions: no captions switch, and the menu says why', !lm.sw && lm.note && lm.inside, lm);
   lm = await menu('/x.vtt'); ok('a dub with its own captions keeps the switch', lm.sw && !lm.note, lm);
-  await b.close(); server.close(); console.log(`${n - bad} of ${n} checks passed`); process.exit(bad ? 1 : 0);
+
+  /* a video that won't load: a message that stays, and a Try again that really loads it (WISE-19) */
+  const stuck = async (name, ctx, brk, url = '/season?s=1#ep01') => { const q = await ctx.newPage(), qe = []; q.on('pageerror', e => qe.push(e.message)); let broken = true, asked = 0;
+    await q.route(brk, r => { asked++; return broken ? r.fulfill({status: 500, contentType: 'application/json', body: '{}'}) : r.fallback(); });
+    await q.addInitScript(() => sessionStorage.setItem('wotw.play', '1')); await q.goto(O + url);
+    const box = q.locator('.stage .netoff'), btn = box.locator('.nrt'), up = await box.waitFor({timeout: 8000}).then(() => true, () => false);
+    await q.waitForTimeout(4500); ok(`${name}: the message stays`, up && await box.isVisible() && await btn.textContent() === 'Try again');
+    if (SHOTS) await q.screenshot({path: path.join(SHOTS, `stuck-${name.replace(/\W+/g, '-')}.png`)});
+    const press = () => ctx === c ? q.keyboard.press('Enter') : btn.click();
+    if (ctx === c) ok(`${name}: the remote is on Try again`, await q.evaluate(() => document.activeElement.matches('.nrt')));
+    let was = asked; await press(); await q.waitForTimeout(1500); ok(`${name}: Try again asks again, and the message is back if it fails`, asked > was && await btn.isVisible() && await btn.textContent() === 'Try again', {asked, was});
+    broken = false; await press();
+    ok(`${name}: Try again plays it, with sound`, await q.waitForFunction(() => { const v = document.querySelector('.stage video'); return v && !v.paused && !v.muted && v.currentTime > 0.3 && !document.querySelector('.netoff'); }, null, {timeout: 8000}).then(() => true, () => false), await q.evaluate(() => { const v = document.querySelector('.stage video'); return {paused: v.paused, muted: v.muted, t: v.currentTime}; }));
+    ok(`${name}: no script errors`, !qe.length, qe); return q; };
+  await (await stuck('phone, no link', c3, '**/api/video*')).close(); await (await stuck('TV, no link', c, '**/api/video*')).close();
+  const p4 = await stuck('phone, broken file', c3, '**/__video.webm*');
+  // it breaks in the middle: the place is kept, and the play button is a Try again too
+  await p4.evaluate(() => { document.querySelector('.stage video').currentTime = 60; }); await p4.waitForTimeout(700);
+  await p4.unroute('**/__video.webm*'); let cutOff = true; await p4.route('**/__video.webm*', r => cutOff ? r.fulfill({status: 500, body: ''}) : r.fallback());
+  await p4.evaluate(() => { const v = document.querySelector('.stage video'); v.src = v.src.split('#')[0] + '?x'; }); await p4.waitForSelector('.netoff'); cutOff = false; await p4.click('#ep01 .ppb');
+  ok('phone, breaks in the middle: carries on from the same moment', await p4.waitForFunction(() => { const v = document.querySelector('.stage video'); return !v.paused && v.currentTime > 59 && !document.querySelector('.netoff'); }, null, {timeout: 8000}).then(() => true, () => false), await p4.evaluate(() => document.querySelector('.stage video').currentTime));
+  await p4.close(); await b.close(); server.close(); console.log(`${n - bad} of ${n} checks passed`); process.exit(bad ? 1 : 0);
 });

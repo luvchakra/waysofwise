@@ -67,6 +67,10 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 - **One round picture per series** (Kunal 2026-12-22): the leads together, `img/home/<page>.webp` from
   `production/home-cards/make_cards.py`, the same faces as on the share card. Used on the home cards, the shelf headings
   and the avatar at the top of the series page. Never an episode poster crop that hides the characters.
+- **A video that won't load never leaves a frozen picture** (2026-12-24). After the quiet repairs, a child-friendly box stays on the
+  player with **Try again**, which really loads it again from the same moment, with sound; play and a tap on the picture do the
+  same, and on a TV the highlight is already on it (`failGone` in `season.html`). Never a short notice that vanishes.
+  `tv_check.js` tests it for phone and TV.
 - **Every home card says its series at the top** (Kunal 2026-12-23: "Just by looking at the card, it is clear what it is
   about"): a band across the top of the card with Whisker, Veda, Superstitions, English, Science, Computer, Maths or Money
   + "Series" (`.pal .ser` in `index.html`). The count / "new" badge sits below the band, never on it. A new series gets one too.
