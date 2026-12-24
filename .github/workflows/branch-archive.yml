@@ -1,0 +1,22 @@
+# One-off: keeps files that exist only on old branches in private R2 before those branches are deleted. Never merged.
+name: Branch archive
+on:
+  push:
+    branches: ['ops/video-check-**']
+    paths: ['ops/archive/**']
+permissions: {contents: read}
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: {fail-fast: false, matrix: {n: [0, 1, 2, 3, 4, 5, 6, 7]}}
+    env:
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: ops, filter: 'blob:none'}
+      - run: pip install -q boto3 && python3 ops/archive/archive.py ${{ matrix.n }} 8
