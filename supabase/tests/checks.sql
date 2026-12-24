@@ -1,0 +1,181 @@
+-- Checks on the throwaway database that run.sh builds. All people here are made up. Run by run.sh, never on the live project.
+\set QUIET on
+\t on
+\a
+\o /dev/null
+create schema t;
+grant usage on schema t to public;
+
+-- Run a query as a visitor ('anon'), or as the signed-in person with this email, the way the site's requests arrive
+create function t.become(who text) returns void language plpgsql as $$
+begin
+  perform set_config('request.jwt.claims', case when who = 'anon' then '' else
+    (select jsonb_build_object('sub', u.id, 'role', 'authenticated')::text from auth.users u where u.email = who) end, true);
+  if who <> 'anon' and coalesce(current_setting('request.jwt.claims'), '') = '' then raise exception 'no test person %', who; end if;
+  execute 'set local role ' || case when who = 'anon' then 'anon' else 'authenticated' end;
+end $$;
+create function t.run(who text, q text) returns text language plpgsql as $$
+declare r text;
+begin
+  perform t.become(who); execute q into r; reset role; perform set_config('request.jwt.claims', '', true);
+  return r;
+end $$;
+create function t.is(what text, got text, want text) returns void language plpgsql as $$
+begin
+  if got is distinct from want then raise exception 'FAILED: %: expected %, got %', what, coalesce(want, 'nothing'), coalesce(got, 'nothing'); end if;
+  raise notice 'ok   %', what;
+end $$;
+-- the query must be turned away with this error code (42501: not allowed)
+create function t.refused(what text, who text, q text, code text default '42501') returns void language plpgsql as $$
+declare got text := 'no error';
+begin
+  begin perform t.run(who, q); exception when others then got := sqlstate; end;   -- the error also undoes the role change
+  if got <> code then raise exception 'FAILED: %: expected refusal %, got %', what, code, got; end if;
+end $$;
+
+-- ---------- people ----------
+insert into public.admin_emails values ('boss@example.test');
+insert into auth.users (email, email_confirmed_at, raw_app_meta_data) values
+  ('boss@example.test', now(), '{"provider":"email"}'), ('asha@example.test', now(), '{"provider":"google"}'),
+  ('ravi@example.test', now(), '{"provider":"email"}'), ('unconfirmed@example.test', null, '{"provider":"email"}');
+insert into auth.identities (user_id, provider) select id, 'email' from auth.users;
+
+select t.is('joining makes a profile for each person', (select count(*)::text from public.profiles where share_code is not null), '4');
+select t.is('only an address on the admin list becomes an admin', (select string_agg(email, ',') from public.profiles where is_admin), 'boss@example.test');
+select t.is('joining asks for one alert each, and one welcome once confirmed',
+  (select string_agg(k || ' ' || n, ', ' order by k) from (select body->>'kind' k, count(*) n from net.calls group by 1) x), 'new_user 4, welcome 3');
+
+-- ---------- what the site calls exists, and strangers can't call more than they should ----------
+select t.is('every database function the site calls exists',
+  (select string_agg(c, ', ') from regexp_split_to_table(:'calls', '\s+') c
+    where c <> '' and not exists (select 1 from pg_proc where pronamespace = 'public'::regnamespace and proname = c)), null);
+
+-- Functions a signed-out visitor may start. The worker ones need the worker's token or an admin. Adding a name here is
+-- a decision: a new function that shows up in this check probably forgot "revoke execute ... from public, anon".
+select t.is('signed-out visitors can start only the listed functions',
+  (select string_agg(p.proname, ', ' order by p.proname) from pg_proc p
+    where p.pronamespace = 'public'::regnamespace and p.prorettype <> 'trigger'::regtype and has_function_privilege('anon', p.oid, 'execute')
+      and p.proname <> all (array['get_paywall', 'feature_flags', 'feature_flags_on_at', 'is_admin', 'is_member', 'my_account',
+        'worker_ok', 'worker_voice_key', 'admin_worker_status', 'admin_worker_off'])), null);
+select t.is('signed-in viewers can''t start the server-only functions',
+  (select string_agg(n, ', ') from unnest(array['email_settings_secret()', 'claim_signup_alert(uuid)', 'claim_welcome_email(uuid)', 'usage_is_admin(uuid)', 'new_share_code()']) n
+    where has_function_privilege('authenticated', ('public.' || n)::regprocedure, 'execute')), null);
+
+do $$
+declare f record; n int := 0; q text;
+begin
+  for f in select p.proname, (select string_agg('null::' || format_type(a, null), ', ' order by i) from unnest(p.proargtypes::oid[]) with ordinality x(a, i)) args
+    from pg_proc p where p.pronamespace = 'public'::regnamespace and (p.proname like 'admin\_%' or p.proname = 'set_paywall')
+  loop
+    q := format('select public.%I(%s)::text', f.proname, coalesce(f.args, ''));
+    perform t.refused(f.proname || ' for a viewer', 'asha@example.test', q);
+    perform t.refused(f.proname || ' signed out', 'anon', q);
+    n := n + 1;
+  end loop;
+  if n < 23 then raise exception 'FAILED: found only % admin functions', n; end if;
+  raise notice 'ok   all % admin functions turn away viewers and signed-out visitors', n;
+end $$;
+
+-- ---------- tables ----------
+select t.is('row-level security is on for every table',
+  (select string_agg(relname, ', ') from pg_class where relnamespace = 'public'::regnamespace and relkind in ('r', 'p') and not relrowsecurity), null);
+select t.is('no table has an access policy beyond the listed ones',
+  (select string_agg(tablename || ': ' || policyname, ', ') from pg_policies where schemaname = 'public' and tablename || ':' || cmd not in
+    ('entitlements:SELECT', 'paywall:SELECT', 'profiles:SELECT', 'share_opens:SELECT', 'shares:SELECT', 'tiers:SELECT', 'watch_progress:SELECT', 'watch_progress:DELETE')), null);
+
+-- ---------- every published episode works with progress, the paywall and sharing ----------
+\set lists `cat "$WOTW_LISTS"`
+create table t.eps as select distinct e->>'id' id from jsonb_array_elements(:'lists'::jsonb) l, jsonb_array_elements(l) e;
+grant select on t.eps to public;
+select t.is('the episode lists were read', ((select count(*) from t.eps where id is not null) > 200)::text, 'true');
+
+select t.run('asha@example.test', $$select count(public.save_progress(b)) from (select jsonb_agg(jsonb_build_object('id', id, 'p', 10, 'd', 100)) b
+  from (select id, row_number() over (order by id) / 100 g from t.eps) x group by g) y$$);
+select t.is('watching progress saves for every episode of every series',
+  (select string_agg(id, ', ') from t.eps where id not in (select episode_id from public.watch_progress)), null);
+select t.run('boss@example.test', $$select public.set_paywall((select jsonb_object_agg(id, '{"video":true}'::jsonb) from t.eps))$$);
+select t.is('the paywall can lock every episode of every series', (select string_agg(id, ', ') from t.eps where id not in (select episode_id from public.paywall)), null);
+select t.is('signed-out visitors can read which episodes are locked', t.run('anon', $$select (public.get_paywall() -> 'ep05')::text$$), '{"video": true}');
+select t.run('asha@example.test', $$select count(public.note_share(id)) from t.eps$$);
+select t.is('every episode can be shared', (select string_agg(id, ', ') from t.eps where id not in (select episode_id from public.shares)), null);
+select t.run('ravi@example.test', format($$select count(public.claim_share(%L, id, 5)) from t.eps$$, (select share_code from public.profiles where email = 'asha@example.test')));
+select t.is('every shared episode reaches the other viewer', (select string_agg(id, ', ') from t.eps where id not in (select episode_id from public.share_opens)), null);
+
+-- ---------- one viewer never sees or changes another's things ----------
+select t.is('a viewer''s library has their own history only', t.run('ravi@example.test', $$select jsonb_array_length(public.my_library() -> 'history')::text$$), '0');
+select t.is('a shared episode never says who sent it',
+  (t.run('ravi@example.test', $$select public.my_library() ->> 'shared_with_me'$$) ~ 'asha|"from"')::text, 'false');
+select t.is('a viewer reads only their own profile', t.run('ravi@example.test', 'select string_agg(email, '','') from public.profiles'), 'ravi@example.test');
+select t.is('a viewer reads none of another''s progress', t.run('ravi@example.test', 'select count(*)::text from public.watch_progress'), '0');
+select t.is('signed-out visitors read no profiles', t.run('anon', 'select count(*)::text from public.profiles'), '0');
+select t.run('ravi@example.test', 'with x as (delete from public.watch_progress returning 1) select count(*) from x');
+select t.is('a viewer can''t delete another''s progress', ((select count(*) from public.watch_progress) = (select count(*) from t.eps))::text, 'true');
+select t.run('ravi@example.test', $$with x as (update public.profiles set is_admin = true, membership_status = 'active' returning 1) select count(*) from x$$);
+select t.is('a viewer can''t make themselves an admin or a member', t.run('ravi@example.test', 'select (public.is_admin() or public.is_member())::text'), 'false');
+select t.refused('adding an admin email', 'ravi@example.test', $$insert into public.admin_emails values ('ravi@example.test') returning email$$);
+select t.refused('giving yourself a purchase', 'ravi@example.test', $$insert into public.entitlements (user_id, kind, item_id) values (auth.uid(), 'season', 'whisker:1') returning item_id$$);
+select t.refused('inviting yourself', 'ravi@example.test', $$insert into public.invites (email, tier_id) values ('ravi@example.test', 'pilot') returning email$$);
+select t.refused('unlocking an episode', 'ravi@example.test', $$insert into public.paywall (episode_id) values ('ep99') returning episode_id$$);
+select t.refused('saving progress signed out', 'anon', $$select public.save_progress('[]')$$);
+
+-- ---------- who counts as a member ----------
+select t.is('a Pilot invite opens everything', (t.run('boss@example.test', $$select public.admin_invite('Ravi@Example.test', 'pilot', 30)$$) is not null)::text
+  || t.run('ravi@example.test', 'select public.is_member()::text'), 'truetrue');
+select t.run('boss@example.test', $$select public.admin_revoke_invite('ravi@example.test')$$);
+select t.is('taking the invite back closes it at once', t.run('ravi@example.test', 'select public.is_member()::text'), 'false');
+select t.run('boss@example.test', $$select public.admin_invite('ravi@example.test', 'pilot', 30)$$);
+update public.invites set access_until = now() - interval '1 minute' where email = 'ravi@example.test';
+select t.is('an invite past its end date opens nothing', t.run('ravi@example.test', 'select public.is_member()::text'), 'false');
+select t.run('boss@example.test', $$select public.admin_invite('unconfirmed@example.test')$$);
+select t.is('an invite does nothing until the email is confirmed', t.run('unconfirmed@example.test', 'select public.is_member()::text'), 'false');
+update public.profiles set membership_status = 'active', member_until = now() + interval '1 day' where email = 'asha@example.test';
+select t.is('a paid membership counts while it lasts', t.run('asha@example.test', 'select public.is_member()::text'), 'true');
+update public.profiles set member_until = now() - interval '1 minute' where email = 'asha@example.test';
+select t.is('a paid membership stops when it ends', t.run('asha@example.test', 'select public.is_member()::text'), 'false');
+select t.is('signed-out visitors are never members or admins', t.run('anon', 'select (public.is_member() or public.is_admin())::text'), 'false');
+select t.refused('a paid tier can''t be switched on before payments work', 'boss@example.test', $$select public.admin_set_tier('monthly', true)$$, '22023');
+
+-- ---------- secrets, flags, offline, feedback ----------
+select t.run('boss@example.test', $$select public.admin_save_voice_key('made-up-key')$$);
+select t.refused('voice key with a wrong worker token', 'anon', $$select public.worker_voice_key(repeat('x', 40))$$);
+insert into public.worker_tokens (token_hash) values (encode(extensions.digest(repeat('k', 40), 'sha256'), 'hex'));
+select t.is('the worker token opens the voice key', t.run('anon', $$select public.worker_voice_key(repeat('k', 40))$$), 'made-up-key');
+select t.run('boss@example.test', 'select public.admin_worker_off()');
+select t.is('the worker off switch stops that token', t.run('anon', $$select public.worker_ok(repeat('k', 40))::text$$), 'false');
+
+select t.run('boss@example.test', $$select public.admin_set_feature_flag('test-flag', true)$$);
+select t.is('a flag switched on shows for everyone', t.run('anon', $$select public.feature_flags() ->> 'test-flag'$$), 'true');
+
+select t.run('asha@example.test', $$select count(public.offline_claim('device-one', 'ep0' || i)) from generate_series(1, 3) i$$);
+select t.is('offline saves stop at the limit', t.run('asha@example.test', $$select public.offline_claim('device-two', 'ep04') ->> 'reason'$$),
+  case when (select offline_max from public.app_settings) = 3 then 'full' end);
+
+select t.run('asha@example.test', $$select count(public.send_feedback('idea', 'More cats ' || i)) from generate_series(1, 10) i$$);
+select t.refused('an 11th message in a day', 'asha@example.test', $$select public.send_feedback('idea', 'More cats')$$, 'P0001');
+select t.is('a viewer sees none of another''s feedback', t.run('ravi@example.test', 'select public.my_feedback()::text'), '[]');
+select t.is('admins see an email only when a reply is welcome', (t.run('boss@example.test', 'select public.admin_feedback()::text') ~ 'asha@')::text, 'false');
+
+-- ---------- the admin page's reports work, and leave admins out ----------
+select t.run('boss@example.test', $$select public.save_progress('[{"id":"ep01","p":50,"d":100}]')$$);
+select t.is('the usage report counts viewers, not admins', t.run('boss@example.test', $$select public.admin_usage(30) #>> '{totals,viewers}'$$), '1');
+select t.is('every admin report opens', t.run('boss@example.test', $$select (public.admin_planning(30) is not null and public.admin_tiers() is not null and public.admin_invites() is not null
+  and public.admin_email_settings() is not null and public.admin_email_templates() is not null and public.admin_app_settings() is not null and public.admin_voice_settings() is not null)::text$$), 'true');
+
+-- ---------- deleting an account ----------
+select t.refused('an admin deleting themselves', 'boss@example.test', $$select public.delete_my_account('DELETE')$$);
+select t.refused('deleting without typing DELETE', 'asha@example.test', $$select public.delete_my_account('yes')$$, '22023');
+create table t.gone as select id from auth.users where email = 'asha@example.test';
+select t.run('asha@example.test', $$select public.delete_my_account('DELETE')$$);
+-- looks in every table that points at a person, so a new table that keeps a deleted viewer's rows is caught too
+do $$
+declare c record; n bigint;
+begin
+  for c in select conrelid::regclass tab, a.attname col from pg_constraint k join pg_attribute a on a.attrelid = k.conrelid and a.attnum = k.conkey[1]
+    where k.contype = 'f' and k.confrelid = 'auth.users'::regclass union all select 'auth.users'::regclass, 'id'
+  loop
+    execute format('select count(*) from %s where %I in (select id from t.gone)', c.tab, c.col) into n;
+    if n > 0 then raise exception 'FAILED: deleting an account leaves % rows in %', n, c.tab; end if;
+  end loop;
+end $$;
+select t.is('deleting an account removes everything of theirs, and nobody else''s',
+  (select string_agg(split_part(email, '@', 1), ',' order by email) from public.profiles), 'boss,ravi,unconfirmed');
