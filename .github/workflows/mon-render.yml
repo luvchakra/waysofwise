@@ -3,12 +3,10 @@
 # per line). Each id gets three jobs side by side: the captioned video, the clean one (no on-screen text) and the
 # 2:59 Reel copy (MON_REEL=1). Every job runs the safe-zone check and the audio check (make.py does both) and the
 # voices come from the committed cache (eleven/mp3/); a missing line fails the job, so no credits are spent here.
-# Results are committed back to the same branch (never merge a render branch):
-#   production/mon/framework/out/<id>_captions.mp4, <id>_clean.mp4, <id>_reel.mp4 (each ~60 MB, keyframes every 2 s),
-#   <id>_phone.mp4 (~540 px, ~13 MB, for Kunal's phone), <id>_poster.jpg (540x960), <id>_len.json.
-# The three videos also go to R2 rerender/mon/, rerender/clean/mon/ and rerender/reel/mon/ for review; the live files are
-# not touched. For a remake, "Money publish" (a publish/mon-* branch) swaps them in. Publish a new episode with upload-media.yml: a media/<id> branch
-# with upload/mon/<id>.mp4, upload/clean/mon/<id>.mp4 and upload/reel/mon/<id>.mp4, plus a mon.json entry and the
+# out/<id>_poster.jpg (540x960) and <id>_len.json are committed back to the same branch (never merge a render branch).
+# Videos are never committed: the ~540 px, ~13 MB copy for Kunal's phone goes to R2 phone/<id>.mp4, and
+# the three videos go to R2 rerender/mon/, rerender/clean/mon/ and rerender/reel/mon/ for review; the live files are
+# not touched. "Money publish" (a publish/mon-* branch) makes them live, new episodes and remakes alike. A new one also needs a mon.json entry and the
 # poster at img/mon/<id>.webp/.jpg in a PR. Pushing episodes.txt again cancels a running render on that branch.
 name: Money render
 on:
@@ -100,13 +98,15 @@ jobs:
           p=mon; [ "$VARIANT" = clean ] && p=clean/mon; [ "$VARIANT" = reel ] && p=reel/mon
           aws --endpoint-url "$EP" --region auto s3 cp --only-show-errors "s3://$R2_BUCKET/$p/$ID.mp4" /tmp/live.mp4 && echo "Live: $(d /tmp/live.mp4) s   New: $(d res/${ID}_$VARIANT.mp4) s" || echo "No live $p/$ID.mp4 to compare with"
           aws --endpoint-url "$EP" --region auto s3 cp --only-show-errors --content-type video/mp4 "res/${ID}_$VARIANT.mp4" "s3://$R2_BUCKET/rerender/$p/$ID.mp4"
+          if [ "$VARIANT" = captions ]; then aws --endpoint-url "$EP" --region auto s3 cp --only-show-errors --content-type video/mp4 "res/${ID}_phone.mp4" "s3://$R2_BUCKET/phone/$ID.mp4"; fi
+          rm res/*.mp4   # in R2 now, never in git
       - name: Commit the results to this branch
         run: |
-          mkdir -p out && mv res/* out/
+          mkdir -p out && find res -type f -exec mv {} out/ \;
           cd "$GITHUB_WORKSPACE"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f production/mon/framework/out/${ID}_*
+          for f in production/mon/framework/out/${ID}_*; do [ ! -e "$f" ] || git add -f "$f"; done
           git diff --cached --quiet && { echo "nothing new"; exit 0; }
           git commit -q -m "Money render $ID $VARIANT ($GITHUB_RUN_ID)"
           for n in 1 2 3 4 5 6; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep $((5 * n)); done

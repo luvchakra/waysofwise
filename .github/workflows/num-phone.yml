@@ -1,12 +1,13 @@
 # Phone copies of Numbers renders for Kunal to watch (his Android phone can't preview 60 MB files): ~540 px wide,
 # ~13 MB. Push a branch named phone/num-<anything>: for each id in production/num/framework/rerender/episodes.txt it
-# takes rerender/num/<id>.mp4 (and rerender/reel/num/<id>.mp4 when there is one) from R2, shrinks it and commits the
-# copies to that same branch under phone/ ([skip ci]). Live files are not touched. Uses the R2 repo secrets.
+# takes rerender/num/<id>.mp4 (and rerender/reel/num/<id>.mp4 when there is one) from R2, shrinks it and puts
+# the copy in R2 at phone/<name>.mp4. Videos never go into git: fetch them with "R2 links" (production/tools/r2_links.py).
+# Live files are not touched. Uses the R2 repo secrets.
 name: Numbers phone copies
 on:
   push:
     branches: ['phone/num-**']
-permissions: {contents: write}
+permissions: {contents: read}
 concurrency:
   group: num-phone-${{ github.ref }}
   cancel-in-progress: false
@@ -37,10 +38,7 @@ jobs:
               d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 /tmp/in.mp4)
               vb=$(python3 -c "print(max(150, int(13*8*1024/float('$d') - 96)))")
               ffmpeg -loglevel error -y -i /tmp/in.mp4 -vf scale=540:-2 -c:v libx264 -preset medium -b:v ${vb}k -maxrate $((vb*2))k -bufsize $((vb*2))k -c:a aac -b:a 96k -movflags +faststart phone/$name.mp4
-              echo "$name: $(stat -c %s phone/$name.mp4) bytes, $d s"
+              aws --endpoint-url "$EP" --region auto s3 cp --only-show-errors --content-type video/mp4 "phone/$name.mp4" "s3://$R2_BUCKET/phone/$name.mp4"
+              echo "phone/$name.mp4 in R2: $(stat -c %s phone/$name.mp4) bytes, $d s"
             done
           done
-      - run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add phone && git commit -m "Numbers phone copies [skip ci]" && git push || echo "nothing new"

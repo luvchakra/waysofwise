@@ -1,10 +1,10 @@
 name: Rules docs
 on:
   pull_request:
-    paths: ['CLAUDE.md', 'docs/**', '.claude/**', '*.json', '.github/workflows/rules-docs.yml']
+    paths: ['CLAUDE.md', 'docs/**', '.claude/**', '*.json', '.github/workflows/rules-docs.yml', '**.mp4', '**.m4a', '**.mov', '**.webm']
   push:
     branches: [main]
-    paths: ['CLAUDE.md', 'docs/**', '.claude/**', '*.json', '.github/workflows/rules-docs.yml']
+    paths: ['CLAUDE.md', 'docs/**', '.claude/**', '*.json', '.github/workflows/rules-docs.yml', '**.mp4', '**.m4a', '**.mov', '**.webm']
 jobs:
   check:
     runs-on: ubuntu-latest

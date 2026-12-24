@@ -44,10 +44,9 @@ copied from this one should keep both: filters at 44.1 kHz, and the audio check.
 
 ## Upload and replace
 
-- A new episode: push a `media/<id>` branch with `upload/num/<id>.mp4` and `upload/clean/num/<id>.mp4`
-  ("Upload media to R2"). It never overwrites a live file.
-- A fixed episode: upload under `upload/rerender/num/<id>.mp4` and `upload/rerender/clean/num/<id>.mp4` on a
-  `media/` branch, put the id in `production/num/framework/rerender/episodes.txt` and push a `publish/num-<anything>`
+- Videos never go into git. The render workflow puts them in R2 `rerender/mon/` and `rerender/clean/mon/`; a video made in
+  a session gets there with "R2 links" (`production/tools/r2_links.py`).
+- New or fixed episode: put the id in `production/mon/framework/rerender/episodes.txt` and push a `publish/mon-<anything>`
   branch ("Numbers publish", same as English and Science). The old files stay at `orig/num/` and `orig/clean/num/`. Then update `len` in `num.json`
   if the length changed, and run "Adaptive streaming" and "Full text videos" for the id so their copies follow.
 - Never read, type or use the R2 keys: they live only as GitHub secrets.

@@ -6,8 +6,8 @@
 # production/<series>/framework/rerender/episodes.txt. Each episode gets two jobs side by side, the captioned video and
 # the clean one (no on-screen text). Numbers and English also get a third job, the Reel copy of at most 2:59, uploaded to
 # rerender/reel/<series>/<id>.mp4 (NUM_REEL=1: the sums show "Waiting for your answer..." for 10 s; ENG_REEL=1: English
-# from episode 11 on, without the scenes made with kit.more). Captioned and Reel files are
-# kept 7 days as run artifacts, with the quiz.json timings (out/<id>/quiz.json) that go into num.json "quiz".
+# from episode 11 on, without the scenes made with kit.more). Videos go only to R2.
+# The quiz.json timings (out/<id>/quiz.json) that go into num.json "quiz" are printed and kept 2 days as a run artifact.
 # Same pattern as "Superstitions re-render". Uses the R2 repo secrets; nothing here prints them.
 name: Series re-render
 on:
@@ -112,5 +112,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.id }}-${{ matrix.variant }}
-          path: result/*
+          path: result/*.json
+          if-no-files-found: ignore
           retention-days: 2

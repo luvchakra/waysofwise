@@ -4,8 +4,8 @@
 #
 # How to run: push a branch named render/superstitions-<anything>. The episodes rendered are the ids listed in
 # production/science/framework/rerender/episodes.txt (one per line, e.g. wos01). Every episode gets two jobs,
-# the captioned video and the clean (no on-screen text) one, run side by side. The captioned files are also kept
-# for 7 days as this run's artifacts, so they can be watched without touching R2.
+# the captioned video and the clean (no on-screen text) one, run side by side. Videos go only to R2; to watch one,
+# ask "R2 links" for it (production/tools/r2_links.py).
 # Uses the same R2 secrets as "Upload media to R2". Nothing here prints them.
 name: Superstitions re-render
 on:
@@ -84,9 +84,3 @@ jobs:
           key=rerender/science/$ID.mp4; [ "$VARIANT" = clean ] && key=rerender/clean/science/$ID.mp4
           aws --endpoint-url "$EP" --region auto s3 cp --only-show-errors --content-type video/mp4 "../../../result/$ID-$VARIANT.mp4" "s3://$R2_BUCKET/$key"
           echo "Uploaded $key ($(stat -c %s ../../../result/$ID-$VARIANT.mp4) bytes)"
-      - if: matrix.variant == 'captions'
-        uses: actions/upload-artifact@v4
-        with:
-          name: ${{ matrix.id }}
-          path: result/*.mp4
-          retention-days: 2

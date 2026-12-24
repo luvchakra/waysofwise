@@ -1,8 +1,13 @@
 # Servers, storage and access (practical rules)
 
 - **R2** bucket `waysofwise-media-apac` holds every video: `<series>/<id>.mp4`, `clean/<series>/` (no text), `text/`
-  (Full text), `hls/` (360p/540p/full), `reel/` (Reel copies), `orig/` (old copies kept when replaced). Videos never go
-  in git. Storage is past the free 10 GB, so delete render leftovers once published (ask Kunal before bulk deletes).
+  (Full text), `hls/` (360p/540p/full), `reel/` (Reel copies), `orig/` (old copies kept when replaced). **Videos never go in git, not even on a
+  work branch** (Kunal, 2026-12-24): branches had grown to 40 GB, and anyone could download episodes from them. Workflows write
+  videos only to R2 (`rerender/`, then live; phone copies at `phone/`). To move one between R2 and a session, use
+  "R2 links": push a branch `links/<name>` with `links/cert.pem` and `links/request.txt`, and sealed links come back
+  (steps in `production/tools/r2_links.py`). `.gitignore` and `docs/rules/check.py` refuse videos; never `git add -f` one.
+  Files that were only on the old video branches (videos, eps 1-5 Computers voices, posters) are saved at
+  `archive/github-2026-12/<git blob sha>`; `archive/github-2026-12/index.json` lists branch, path and sha. Storage is past the free 10 GB, so delete render leftovers once published (ask Kunal before bulk deletes).
   Whisker `orig/epNN.mp4` must stay (the redraw workflow uses them as markers).
 - **Media audit** (`.github/workflows/media-audit.yml`, `production/tools/media_audit.py`): read-only check that every
   episode's R2 copies and JSON length match its newest mp4. Push a branch `audit/<name>`; the report is committed back

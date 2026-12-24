@@ -142,15 +142,16 @@ publish → phone copy to Kunal → JSON `len` (+ `added`, `flag` if new) → HL
 
 | Series | Render | Publish |
 |---|---|---|
-| Whisker | `whisker-rules-render.yml` (push `render/whisker-<name>`, ids in `framework/rules-episodes.txt`; commits `review/<id>.mp4` back) | `whisker-rules-publish.yml` (push `publish/whisker-<name>`; old file to `orig/`, cuts `<id>.m4a`, Reel copy) |
+| Whisker | `whisker-rules-render.yml` (push `render/whisker-<name>`, ids in `framework/rules-episodes.txt`; videos go to R2 `rerender/whisker/`) | `whisker-rules-publish.yml` (push `publish/whisker-<name>`; old file to `orig/`, cuts `<id>.m4a`, Reel copy) |
 | Science, English, Numbers | `series-rerender.yml` (push `render/sci-*`, `render/eng-*`, `render/num-*` with ids in `episodes.txt`; uploads to R2 `rerender/`) | `sci-publish.yml`, `eng-publish.yml`, `num-publish.yml` (push `publish/<series>-*`) |
 | Superstitions | `superstitions-rerender.yml` (`render/superstitions-*`) | `superstitions-publish.yml` |
-| Computers | `comp-blockpur.yml` on the kit branch (renders ids in `episodes.txt`; `[skip ci]` skips) | new eps: `upload-media.yml` via a `media/` branch; remakes: `comp-publish.yml` (`publish/comp-*`) |
+| Computers | `comp-blockpur.yml` on the kit branch (renders ids in `episodes.txt`; `[skip ci]` skips) | `comp-publish.yml` (`publish/comp-*`), new episodes and remakes |
 | Vedas | Duet's own pipeline (`production/vedas/`) | — |
 | All | `hls.yml` (HLS 360p/540p/full; runs after every publish and every 6 hours, starting machines only when an episode is out of date, or dispatch `only=<ids> force=true`), `fulltext.yml` (admin "Full text" copy), `media-audit.yml` (push `audit/<name>`; report committed back), `caption-guard.yml`, `hindi-guard.yml`, `rules-docs.yml`, `hindi-earcheck.yml`, `num-phone.yml` (phone copies) | |
 
 Gotchas: pushing the trigger file again cancels a running render (cancel-in-progress). A workflow needs to be on
-`main` to be dispatched. Cloud containers can't download Actions artifacts; workflows commit results back to the branch.
+`main` to be dispatched. Cloud containers can't download Actions artifacts; workflows commit small results (posters, timings) back to the
+branch, and videos come from R2 through "R2 links" (`production/tools/r2_links.py`), never through git.
 
 **R2** (private bucket `waysofwise-media-apac`, ~18 GB, past the 10 GB free tier): `<series>/<id>.mp4`, `clean/`
 (no text), `text/` (Full text), `hls/`, `reel/` (≤2:59 admin copies), `orig/` (replaced originals; Whisker
