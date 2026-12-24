@@ -58,7 +58,7 @@ select t.is('signed-out visitors can start only the listed functions',
       and p.proname <> all (array['get_paywall', 'feature_flags', 'feature_flags_on_at', 'is_admin', 'is_member', 'my_account',
         'worker_ok', 'worker_voice_key', 'admin_worker_status', 'admin_worker_off'])), null);
 select t.is('signed-in viewers can''t start the server-only functions',
-  (select string_agg(n, ', ') from unnest(array['email_settings_secret()', 'claim_signup_alert(uuid)', 'claim_welcome_email(uuid)', 'claim_error_alert(text,text,text,text)', 'usage_is_admin(uuid)', 'new_share_code()']) n
+  (select string_agg(n, ', ') from unnest(array['email_settings_secret()', 'claim_signup_alert(uuid)', 'claim_welcome_email(uuid)', 'claim_error_alert(text,text,text,text)', 'usage_is_admin(uuid)', 'site_stats()', 'new_share_code()']) n
     where has_function_privilege('authenticated', ('public.' || n)::regprocedure, 'execute')), null);
 
 do $$
@@ -198,6 +198,19 @@ select t.run('boss@example.test', $$select public.save_progress('[{"id":"ep01","
 select t.is('the usage report counts viewers, not admins', t.run('boss@example.test', $$select public.admin_usage(30) #>> '{totals,viewers}'$$), '1');
 select t.is('every admin report opens', t.run('boss@example.test', $$select (public.admin_planning(30) is not null and public.admin_tiers() is not null and public.admin_invites() is not null
   and public.admin_email_settings() is not null and public.admin_email_templates() is not null and public.admin_app_settings() is not null and public.admin_voice_settings() is not null)::text$$), 'true');
+
+-- ---------- the numbers for the WonderApps dashboard ----------
+create function t.stat(path text) returns text language sql as $$ select public.site_stats() #>> path::text[] $$;
+select t.is('the dashboard counts viewers, not admins', t.stat('{accounts,total}') || t.stat('{activeViewers,d7}') || t.stat('{activeViewers,d30}'), '322');
+select t.is('and their plays only', t.stat('{episodesWatched,total}'), (select sum(plays)::text from public.activity_days a join public.profiles p on p.id = a.user_id where not p.is_admin));
+select t.is('feedback received and open', t.stat('{feedback,received}') || ' ' || t.stat('{feedback,open}'), '10 10');
+select t.is('90 India days, today last', jsonb_array_length(public.site_stats()->'daily') || ' ' || t.stat('{daily,89,day}'), '90 ' || (now() at time zone 'Asia/Kolkata')::date);
+select t.is('today''s row is counted', t.stat('{daily,89,newAccounts}') || t.stat('{daily,89,activeViewers}'), '32');
+select t.is('days before anything was recorded say null, not 0', ((public.site_stats()->'daily'->0) - 'day')::text, '{"newAccounts": null, "activeViewers": null, "episodesWatched": null}');
+insert into public.activity_days (user_id, day, plays) select id, (now() at time zone 'Asia/Kolkata')::date - 40, 7 from auth.users where email = 'asha@example.test';
+select t.is('an old day stays out of the last 30, and a quiet day after it is a real 0', (t.stat('{episodesWatched,last30d}')::int
+  = (select sum(plays) from public.activity_days a join public.profiles p on p.id = a.user_id where not p.is_admin) - 7)::text || t.stat('{daily,60,episodesWatched}'), 'true0');
+select t.is('no names, emails or feedback text', (public.site_stats()::text ~ '@|asha|ravi|cats')::text, 'false');
 
 -- ---------- deleting an account ----------
 select t.refused('an admin deleting themselves', 'boss@example.test', $$select public.delete_my_account('DELETE')$$);
