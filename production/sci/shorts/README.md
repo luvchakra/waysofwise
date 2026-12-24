@@ -1,6 +1,6 @@
 # "How Nature Built It" (a season of short films in The Ways of Science)
 
-About two minutes, one narrator, one animal built problem by problem. Science season 4, ids sci31 to sci35: gecko, camel, giraffe, owl, you.
+About two minutes, one narrator, one animal built problem by problem. Science season 4, ids sci31 to sci40: gecko, camel, giraffe, owl, you, elephant, penguin, woodpecker, spider, dolphin.
 
 - **Voice (Kunal, 2026-12-23): Heart, acted, with a bit of a smile.** One narrator, no character voices, no ElevenLabs credits.
   Kokoro makes Heart but cannot act, so `act.py` lets Chatterbox speak in her sound from a short cheerful clip (`ref_smile.wav`).
