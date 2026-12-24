@@ -1,0 +1,8335 @@
+{
+"hit": {
+"a7692d00b73ab6c7edd8c8eced71c2ebf6ab2f49": [
+"clean/comp/cmp01.mp4",
+"rerender/clean/comp/cmp01.mp4"
+],
+"eed46cc0861f83a61d50917f05665e3cbabb688e": [
+"clean/comp/cmp02.mp4",
+"rerender/clean/comp/cmp02.mp4"
+],
+"b823731c45b794a150696c990006e23e789a050d": [
+"clean/comp/cmp03.mp4",
+"rerender/clean/comp/cmp03.mp4"
+],
+"c3f18699dc0fb6cb8a46101592d977d4bf737208": [
+"clean/comp/cmp04.mp4",
+"rerender/clean/comp/cmp04.mp4"
+],
+"a2fff6b6f6c10b76ac58d6869ecfbea02f65df74": [
+"clean/comp/cmp05.mp4",
+"rerender/clean/comp/cmp05.mp4"
+],
+"21889e9f23a1d8ab951df2c5cee8d2fac6131e8b": [
+"clean/comp/cmp06.mp4",
+"rerender/clean/comp/cmp06.mp4"
+],
+"1fe0b96119d611d3227e15aebaf6b4e1333cc067": [
+"clean/comp/cmp07.mp4",
+"rerender/clean/comp/cmp07.mp4"
+],
+"aa172905a94931f0ddb13545a889aef43f07622e": [
+"clean/comp/cmp08.mp4",
+"rerender/clean/comp/cmp08.mp4"
+],
+"0349f13a2b03c73267946edc4e956ecff122be7d": [
+"clean/comp/cmp09.mp4",
+"rerender/clean/comp/cmp09.mp4"
+],
+"f658877ac9e5256e79cff20af40e567e4acf47a9": [
+"clean/comp/cmp10.mp4",
+"rerender/clean/comp/cmp10.mp4"
+],
+"2e42131cccdd6ba503efb8264d2163f8ed246ac6": [
+"clean/comp/cmp11.mp4",
+"rerender/clean/comp/cmp11.mp4"
+],
+"23fc0634dbf283a3cb4aa3637e4ddd17898820c5": [
+"clean/comp/cmp12.mp4",
+"rerender/clean/comp/cmp12.mp4"
+],
+"41236d44a9b2ab6d5b5e7ec09865fc9cb4699949": [
+"clean/comp/cmp13.mp4",
+"rerender/clean/comp/cmp13.mp4"
+],
+"a1a6fe3ee89d86868d1ba7a4a41a12cd3bedf8ba": [
+"clean/comp/cmp14.mp4",
+"rerender/clean/comp/cmp14.mp4"
+],
+"8767a57016c0c479520476677ce6ddd9a5b6f83f": [
+"clean/comp/cmp15.mp4",
+"rerender/clean/comp/cmp15.mp4"
+],
+"7fdabc663ef3df71e1a7f7fa42ea80d8a4626903": [
+"clean/comp/cmp16.mp4",
+"rerender/clean/comp/cmp16.mp4"
+],
+"9da7a76f9d68ad1371445ae50edb672e3c92a54f": [
+"clean/comp/cmp17.mp4",
+"rerender/clean/comp/cmp17.mp4"
+],
+"bd7f1005f9803ee12674b8c66a09c8295d0f2736": [
+"clean/comp/cmp18.mp4",
+"rerender/clean/comp/cmp18.mp4"
+],
+"755bc0360b1de473f6d9b5e0bb3e9037d7d63299": [
+"clean/comp/cmp19.mp4",
+"rerender/clean/comp/cmp19.mp4"
+],
+"bd673580829a2e94d29aff9a1e9f5f8d5781ee89": [
+"clean/comp/cmp20.mp4",
+"rerender/clean/comp/cmp20.mp4"
+],
+"496a40f86631f17131dab45898d01029f1ee6b27": [
+"clean/comp/cmp21.mp4",
+"rerender/clean/comp/cmp21.mp4"
+],
+"ee61ce35ade43d9ebed7da7516f4afea9620716d": [
+"clean/comp/cmp22.mp4",
+"rerender/clean/comp/cmp22.mp4"
+],
+"0b286e9e7257c632b75c39a78317ae11c292d9f0": [
+"clean/comp/cmp23.mp4",
+"rerender/clean/comp/cmp23.mp4"
+],
+"28f74864ba91647b08ba4b7ef2e789d63e09a2c6": [
+"clean/comp/cmp24.mp4",
+"rerender/clean/comp/cmp24.mp4"
+],
+"64058a509dade8825de04592c1b8977612d14133": [
+"clean/comp/cmp25.mp4",
+"rerender/clean/comp/cmp25.mp4"
+],
+"00edb2498d3922decfe8e7a0b47f8841b9679e86": [
+"clean/comp/cmp26.mp4",
+"rerender/clean/comp/cmp26.mp4"
+],
+"7732904730ed6ba01b127746f079b464c97fc598": [
+"clean/comp/cmp27.mp4",
+"rerender/clean/comp/cmp27.mp4"
+],
+"d5b61c96c9fed7cca5e73839206340c5ccdd1a70": [
+"clean/comp/cmp28.mp4",
+"rerender/clean/comp/cmp28.mp4"
+],
+"502e7ec56b9c6023901adf4456fbd755686dc0d2": [
+"clean/comp/cmp29.mp4",
+"rerender/clean/comp/cmp29.mp4"
+],
+"dd258e0a97e04add8205507ed5848b79ee1fbdb9": [
+"clean/comp/cmp30.mp4",
+"rerender/clean/comp/cmp30.mp4"
+],
+"2f77f4e8495bbd34670d2483d08e23d5de8e113b": [
+"clean/eng/eng02.mp4"
+],
+"7596c127bd5aa4e29b8c8c6ac5100a6e09986412": [
+"clean/mon/mon01.mp4"
+],
+"c4cee8f64c12b4df72666871e24238714904ed0c": [
+"clean/mon/mon02.mp4"
+],
+"e03eed5dd7e9c4b669c609c7db9fd2d705aa0ddd": [
+"clean/mon/mon03.mp4"
+],
+"7d480522291c174dee11f58c75e7c6a4c9743edd": [
+"clean/mon/mon04.mp4"
+],
+"d6ba46640f7f58066feef667b6c1e43ed4cb7be0": [
+"clean/mon/mon05.mp4"
+],
+"d9a5d6e3f59e4953cb127735bee1e8e0d594c90d": [
+"clean/mon/mon06.mp4"
+],
+"71b544debc925ce32505845fd3c27f0a52048198": [
+"clean/mon/mon07.mp4"
+],
+"135337555f73cd7e12bd5fb392bd5eaa5e584389": [
+"clean/mon/mon08.mp4"
+],
+"5f0bb867ac4a826f22eadd1396eac0374a4cb29d": [
+"clean/mon/mon09.mp4"
+],
+"6ce6a6fcc7cf505971a6457a25cb18d52be089df": [
+"clean/mon/mon10.mp4",
+"rerender/clean/mon/mon10.mp4"
+],
+"9662288d035b9f95f9485e167c707ed6dc324918": [
+"clean/mon/mon11.mp4",
+"rerender/clean/mon/mon11.mp4"
+],
+"0e31a28d90e6e9dc51d27b2e4464048bc5d4190c": [
+"clean/mon/mon12.mp4",
+"rerender/clean/mon/mon12.mp4"
+],
+"0e3b27eca61f0383d0011a14365ee7b893551581": [
+"clean/mon/mon13.mp4",
+"rerender/clean/mon/mon13.mp4"
+],
+"c381b7fd03f465554df12ee8740570ebd90aeec7": [
+"clean/mon/mon14.mp4",
+"rerender/clean/mon/mon14.mp4"
+],
+"dca4827e4988a30b1c7871451ca88e08853e5e55": [
+"clean/mon/mon15.mp4",
+"rerender/clean/mon/mon15.mp4"
+],
+"19b6ed9c90e7d97328e7d8ac152b1f9782dd587c": [
+"clean/mon/mon16.mp4",
+"rerender/clean/mon/mon16.mp4"
+],
+"8b77e92999c52d7897349117b691956377f2db89": [
+"clean/mon/mon17.mp4",
+"rerender/clean/mon/mon17.mp4"
+],
+"915e3f2618fe259388efc4ecf154ab718cec251d": [
+"clean/mon/mon18.mp4",
+"rerender/clean/mon/mon18.mp4"
+],
+"e394f7d609619b2a9962d8484629c0fb61777ec7": [
+"clean/mon/mon19.mp4",
+"rerender/clean/mon/mon19.mp4"
+],
+"44f2a9635dcf7c1ad9926957c7c0fb2a07453d86": [
+"clean/mon/mon20.mp4",
+"rerender/clean/mon/mon20.mp4"
+],
+"bf55d014beb98044946e4c3d62bf70fe0fd2742b": [
+"clean/mon/mon21.mp4",
+"rerender/clean/mon/mon21.mp4"
+],
+"fa5275020be04e284d1b41f84e6183c2d24d6179": [
+"clean/mon/mon22.mp4",
+"rerender/clean/mon/mon22.mp4"
+],
+"801989c60234a84df78c5ea5bef16c2be6ca7a75": [
+"clean/mon/mon23.mp4",
+"rerender/clean/mon/mon23.mp4"
+],
+"6423da300d8b18a3364184a617266ffd943991f6": [
+"clean/mon/mon24.mp4",
+"rerender/clean/mon/mon24.mp4"
+],
+"bad114192e5e41b5dfbc754a085e079776ea67c5": [
+"clean/mon/mon25.mp4",
+"rerender/clean/mon/mon25.mp4"
+],
+"50411cb5de0028700a8b399e897e9eb61a527c97": [
+"clean/mon/mon26.mp4",
+"rerender/clean/mon/mon26.mp4"
+],
+"24f49231ef2478a84fd48de7f129a8755cfd7299": [
+"clean/mon/mon27.mp4",
+"rerender/clean/mon/mon27.mp4"
+],
+"87ab6c4fec9a2c2bcdc7f8cbc2372988997a7e06": [
+"clean/mon/mon28.mp4",
+"rerender/clean/mon/mon28.mp4"
+],
+"3836cd3fb34765b0ed468c48a89f5e6664840982": [
+"clean/mon/mon29.mp4",
+"rerender/clean/mon/mon29.mp4"
+],
+"9a605def86aa71ad2cb33147e89d5c71924106e7": [
+"clean/mon/mon30.mp4",
+"rerender/clean/mon/mon30.mp4"
+],
+"6aa8c244512211a9b59be5acc0133913e19a8ba5": [
+"clean/vedas/s3e02.mp4"
+],
+"031bd13fa0c071c89026eaef3955c9afed34fe4a": [
+"clean/vedas/s3e03.mp4"
+],
+"59032c040a50dba84a579b343bcf58af62af2ace": [
+"clean/vedas/s3e04.mp4"
+],
+"b034bd5876def43863e2dda7fcb0b9f8c7522067": [
+"clean/vedas/s3e05.mp4"
+],
+"b7d5f9295d8e8ce47ef8604e837801cebf63835a": [
+"clean/vedas/s3e06.mp4"
+],
+"71202037b9b21d8db0c1541ee8ceefd725a1346d": [
+"clean/vedas/s3e07.mp4"
+],
+"e16737a98329ea5cbfe80f44e834901685d50e0e": [
+"clean/vedas/s3e08.mp4"
+],
+"021924aed6779a8ee290b8989cd7be58aa3d180b": [
+"clean/vedas/s4e01.mp4"
+],
+"becce3e23177aaf1d61b6473b47618683fb3a611": [
+"clean/vedas/s4e02.mp4"
+],
+"a2a1c65a26643b876a507fe6fb1fc6d2f949231d": [
+"clean/vedas/s4e03.mp4"
+],
+"73a72e4be032302402d28830d384989a487f0dfc": [
+"clean/vedas/s4e04.mp4"
+],
+"9f43c4a49c181a092e13f79c32d2ca21d471181e": [
+"clean/vedas/s4e05.mp4"
+],
+"4093fb5a7de97a4ade85fd8eaaaa5cd866f8d98c": [
+"clean/vedas/s4e06.mp4"
+],
+"53bd4833c517e51e67b96b231c00333102e5a5c8": [
+"clean/vedas/s4e07.mp4"
+],
+"95816248d93a0193290b52ca02ab93d48b438db3": [
+"comp/cmp01.mp4",
+"rerender/comp/cmp01.mp4"
+],
+"9b9698509725c18e19e75906b49d116cfddeccff": [
+"comp/cmp02.mp4",
+"rerender/comp/cmp02.mp4"
+],
+"b17dd38a2ea10eb91d1d9992ad0f2226493759ce": [
+"comp/cmp03.mp4",
+"rerender/comp/cmp03.mp4"
+],
+"7a360cfe3bb1f855664b1237aba06f564dee3561": [
+"comp/cmp04.mp4",
+"rerender/comp/cmp04.mp4"
+],
+"7a5691adc4d84200538bd6c81d8ad38eb73cc911": [
+"comp/cmp05.mp4",
+"rerender/comp/cmp05.mp4"
+],
+"6d82b2204ac0aeb4a0893dd3673da52354c32169": [
+"comp/cmp06.mp4",
+"rerender/comp/cmp06.mp4"
+],
+"b561e998d857e9f0ecdd39e2666666d86019c4a3": [
+"comp/cmp07.mp4",
+"rerender/comp/cmp07.mp4"
+],
+"60e0d115039ecc7a0ce42deaa73f80e35ed79461": [
+"comp/cmp08.mp4",
+"rerender/comp/cmp08.mp4"
+],
+"09b38c5f82975fee2ac1d2ed27f1baec5a60194d": [
+"comp/cmp09.mp4",
+"rerender/comp/cmp09.mp4"
+],
+"e1c04c851b941ba7a3d760039aaff1012c20fe8b": [
+"comp/cmp10.mp4",
+"rerender/comp/cmp10.mp4"
+],
+"4cf1cd37ccfe98d229d5b09e658b106ff2794925": [
+"comp/cmp11.mp4",
+"rerender/comp/cmp11.mp4"
+],
+"9d7001f599b008f5e05c85b4a40a0efbfc12d45b": [
+"comp/cmp12.mp4",
+"rerender/comp/cmp12.mp4"
+],
+"bf47d3cbf34947dcfbbb220e9faaea24e0807aa7": [
+"comp/cmp13.mp4",
+"rerender/comp/cmp13.mp4"
+],
+"3003f2710e248b97aeec86c15e15a797985158cd": [
+"comp/cmp14.mp4",
+"rerender/comp/cmp14.mp4"
+],
+"f49b33607e001694a801f3e681029660eeadc72f": [
+"comp/cmp15.mp4",
+"rerender/comp/cmp15.mp4"
+],
+"83c89e3cf78b6016296abbfe4475f7ef75131fbd": [
+"comp/cmp16.mp4",
+"rerender/comp/cmp16.mp4"
+],
+"f6134277f30d68cab62a7b0d24d1d2f8a5411c1a": [
+"comp/cmp17.mp4",
+"rerender/comp/cmp17.mp4"
+],
+"574a15c30aa5ebff6b247d86a5fbb93a2d673462": [
+"comp/cmp18.mp4",
+"rerender/comp/cmp18.mp4"
+],
+"c361b49bac76afc96bb208b1de07a00387d7987e": [
+"comp/cmp19.mp4",
+"rerender/comp/cmp19.mp4"
+],
+"378700b1f18c3f4f0ebf1ea5734e86c7c671a4eb": [
+"comp/cmp20.mp4",
+"rerender/comp/cmp20.mp4"
+],
+"784ae89ea77578d56b377e2a4fd66f3840e53398": [
+"comp/cmp21.mp4",
+"rerender/comp/cmp21.mp4"
+],
+"6ff80b565c1c0b21e9eb51e06afae12132c4ffa0": [
+"comp/cmp22.mp4",
+"rerender/comp/cmp22.mp4"
+],
+"332f69e0adbee9f0f3be4b33e4721dcd5b274258": [
+"comp/cmp23.mp4",
+"rerender/comp/cmp23.mp4"
+],
+"92709b03a4ad9feae2b77e350fc6b9067cbd254b": [
+"comp/cmp24.mp4",
+"rerender/comp/cmp24.mp4"
+],
+"e2c42f8a07c77fb9c19e761beb47c3f536df2a99": [
+"comp/cmp25.mp4",
+"rerender/comp/cmp25.mp4"
+],
+"4fc0d49cff914647205b9cdc722250cdfcfe1f67": [
+"comp/cmp26.mp4",
+"rerender/comp/cmp26.mp4"
+],
+"259d243572ffeb97499111678e79e96e33ac4212": [
+"comp/cmp27.mp4",
+"rerender/comp/cmp27.mp4"
+],
+"f4dc307287aeba4bee48c89a90feeee0df949b0e": [
+"comp/cmp28.mp4",
+"rerender/comp/cmp28.mp4"
+],
+"2caac5627b37e8007e1924ace101d408bb92037a": [
+"comp/cmp29.mp4",
+"rerender/comp/cmp29.mp4"
+],
+"22a50eb8c69626ecbab67e3f9020066af1c24997": [
+"comp/cmp30.mp4",
+"rerender/comp/cmp30.mp4"
+],
+"c4258d10ca747817efc31a9325758f38c413552e": [
+"eng/eng02.mp4"
+],
+"f793d8ba9e4b456ab0899142954f04cbf825d410": [
+"ep01.mp4"
+],
+"a8c669e7b1d91168fc82a82b1f21fe36da5f9523": [
+"ep02.mp4"
+],
+"9c9301f176afe3761debbd13ba66a96531fc5317": [
+"ep03.mp4"
+],
+"67554d36dfe842216304f4ef9f6a19a3a5ad1d9c": [
+"ep04.mp4"
+],
+"8e09cd851f6ba4c8559cca666bae23754105876b": [
+"ep05.mp4"
+],
+"1ec5989e081bb93acb192cf13ca63ebbdd7ee1d1": [
+"ep06.mp4"
+],
+"ea756638fd3da3ad1c0f6c30f9fb2288451cd8a5": [
+"ep07.mp4"
+],
+"dc0ebdcdae816251f33246cc92a18c0b13d48069": [
+"ep08.mp4"
+],
+"14d67ccc582c37b46649f49af46ce257440ab8cc": [
+"ep09.mp4"
+],
+"696785544216c6244ca3063e959e9af85460668b": [
+"ep10.mp4"
+],
+"47d54cb1f6ff787b76c80d64adeee27e5e29cc3a": [
+"ep11.mp4"
+],
+"348cfaff60f9a4beec06db481cc7d7507c74138d": [
+"ep12.mp4"
+],
+"6860869ed2379cc73d3289b3a561731c26adc1b2": [
+"ep13.mp4"
+],
+"af39435dd9d60c3d82928fa60b74c9d84d064e98": [
+"ep14.mp4"
+],
+"6981c4e068e210974aea17cecc22a8a3c0886f8a": [
+"ep15.mp4"
+],
+"db0ec1b83d548e12cffc9b9cf3a123bf45ab4417": [
+"ep16.mp4"
+],
+"4a0fe77890cab77a4747d17c2a1c7f4da29667a9": [
+"ep17.mp4"
+],
+"2cdb99f6b1789f0181cee182575b1b026f95613c": [
+"ep18.mp4"
+],
+"801ae98a1bbf91b84306ac36b6bd025a4574d640": [
+"ep19.mp4"
+],
+"5b28884c5f355061b4f2b478ec8e5c5d94f45ef1": [
+"ep20.mp4"
+],
+"664d9f1207288027cf7525f41720c277abb3704d": [
+"ep21.mp4"
+],
+"4e9e96ef838d93870390a87a6584213a8629cadd": [
+"ep22.mp4"
+],
+"da442b2ec7a459201e68268f8753383ce975f7d9": [
+"ep23.mp4"
+],
+"9cef8998a7455e9cc1d8015463beab628be1449d": [
+"ep24.mp4"
+],
+"d658b6c3c7a1faf1f05114c99c90223252db391e": [
+"ep25.mp4"
+],
+"92248f73fb8b9132785fcf5dc4c06931a496fc41": [
+"ep26.mp4"
+],
+"52435c3513de6e8c4431df8e137770eba23738a0": [
+"ep27.mp4"
+],
+"a1ea0d3d29a30fc9fc1ae64c045d0bf3e80c0740": [
+"ep28.mp4"
+],
+"2a6e915446061e0b97407d689934c3a14c51428a": [
+"ep29.mp4"
+],
+"ba7130f8f20caa5616b6b87e1d43e9f70639dc2f": [
+"ep30.mp4"
+],
+"0b819e9036190ef6518a6134837757d7468f056c": [
+"ep31.mp4"
+],
+"eba371a48bc964c04f8e5a06137e2c74489359d7": [
+"ep32.mp4"
+],
+"3e5a3abd6d75aaa1f70cd5416f00f1797bb76e32": [
+"ep33.mp4"
+],
+"c017ba7de4451abdc930af092a6844e31ad4fd70": [
+"ep34.mp4"
+],
+"9c4393d7acbf8227a9920c5743e48f8d1bd23f7c": [
+"ep35.mp4"
+],
+"e473d2cf8557d2c6c6f4cf8f047534bf82d87e87": [
+"ep36.mp4"
+],
+"14808268c0250e3bd799163f344f303e7fbbca90": [
+"ep37.mp4"
+],
+"7091b37fcd43711314865575e2e80dec9af74352": [
+"ep38.mp4"
+],
+"805c95fea525f32356a4cf07196fb565552b7f60": [
+"ep39.mp4"
+],
+"65ff25e9f96a9821e76145b4ef3c16a6c86cc609": [
+"ep40.mp4"
+],
+"942e7a380ab964d34ac3a3a96824357dd1b34bc2": [
+"ep41.mp4"
+],
+"b9f906e6fbb2272d83722cda48da1f44930a729e": [
+"ep42.mp4"
+],
+"9123a6fa5a199dc5e3782609abdfa7a8ec912293": [
+"ep43.mp4"
+],
+"5fb9e9061f6e7eb96eadb92ca4fc42233fdf7118": [
+"ep44.mp4"
+],
+"300b00da82ad9bb2025aa0bdec7d79cc98c68ad9": [
+"ep45.mp4"
+],
+"2085057e70b8320d4bbba0dbfa583f512d70d0f5": [
+"ep46.mp4"
+],
+"79117e2673e18aabe06f41ce61ba016ee6ddb0d6": [
+"ep47.mp4"
+],
+"f9b4eb6c23c47e62534107138f40e585739ed358": [
+"ep48.mp4"
+],
+"351d3f9d3fea7fd2c9f832538bcae03ef4bf6c96": [
+"hi/ep01.mp4"
+],
+"20c179ef3ec0eeab6f4305a75e8c03137551c7e4": [
+"hi/ep02.mp4"
+],
+"a1bd950366d008a2126a8d0b0fe9402a75101972": [
+"hi/ep03.mp4"
+],
+"d55ed9be2dbd1340fb20f6604312a1d385125bab": [
+"hi/ep04.mp4"
+],
+"259cff6b7db4229308da49f427671c0b3689e499": [
+"hi/ep05.mp4"
+],
+"ff438d007b9959c576630e956a67e60a3a61c783": [
+"hi/ep06.mp4"
+],
+"a4a105952b49f852dc8b3eb6fca745b6c467595f": [
+"hi/ep07.mp4"
+],
+"45d9b99927826951ed5b3cdbb91c463a3afb89b0": [
+"hi/ep08.mp4"
+],
+"4244301d94c94eaa17afadbce581b92798678d1b": [
+"hi/ep09.mp4"
+],
+"0487a99662d5d2660a4453d2b8a60e7deff0cb97": [
+"hi/ep10.mp4"
+],
+"7859f7609cda44a122136b547bfd2a6cad4be69b": [
+"hi/ep11.mp4"
+],
+"ff3e1c6d75b59f5ea96a3a3436102e373be00392": [
+"hi/ep12.mp4"
+],
+"7487799263b83e08ad3c57e3826507ae9ff33a10": [
+"mon/mon01.mp4"
+],
+"b47f4057ae2f62115e16304e93af9b87df68c73a": [
+"mon/mon02.mp4"
+],
+"e02c0e94b9825863dbccdaff3b38db2b73ea5939": [
+"mon/mon03.mp4"
+],
+"81792c02a87027e59dda5a3ed7017838f7d2954c": [
+"mon/mon04.mp4"
+],
+"5a3236c3141aabbd6873142c6d4c4ae04d0b2c30": [
+"mon/mon05.mp4"
+],
+"2f07c3b392de9df031849d9e658cc068954f7d6f": [
+"mon/mon06.mp4"
+],
+"97a53f78af4466266ff5713749806b6902273be6": [
+"mon/mon07.mp4"
+],
+"196ffbb5c9025bd91a66d3309aa75de8693f1d71": [
+"mon/mon08.mp4"
+],
+"913cb07ff80a4bdc254cbbb00643437c2e42ffb3": [
+"mon/mon09.mp4"
+],
+"1cf5a6b49140133014c63fdcc3edb397cf59c7f6": [
+"mon/mon10.mp4",
+"rerender/mon/mon10.mp4"
+],
+"d1288034114f80ecbccc96b33c7bda8f49339b00": [
+"mon/mon11.mp4",
+"rerender/mon/mon11.mp4"
+],
+"f5280344a72948c08c43d0540b1317ad42af5d33": [
+"mon/mon12.mp4",
+"rerender/mon/mon12.mp4"
+],
+"3e77bd531cda03bae7f057377ea4181592bc95e4": [
+"mon/mon13.mp4",
+"rerender/mon/mon13.mp4"
+],
+"f655a35f292674497cb68086aa7b4412151921cd": [
+"mon/mon14.mp4",
+"rerender/mon/mon14.mp4"
+],
+"d64c2eb6e410fa6bd3c30d8488293add800af831": [
+"mon/mon15.mp4",
+"rerender/mon/mon15.mp4"
+],
+"7de7a4633839163bbf300ced363a8110da246007": [
+"mon/mon16.mp4",
+"rerender/mon/mon16.mp4"
+],
+"8b2ae84bb6821800863aa95267a5efac7c47c047": [
+"mon/mon17.mp4",
+"rerender/mon/mon17.mp4"
+],
+"66fcb9dd726b8e19237fea7c62d06506fc63ebc3": [
+"mon/mon18.mp4",
+"rerender/mon/mon18.mp4"
+],
+"d728bbf36d690202a4dfbe0af939e12acc5b1c0e": [
+"mon/mon19.mp4",
+"rerender/mon/mon19.mp4"
+],
+"06eeabf5039c550f37ec72b4f0b2da43c68a2cb8": [
+"mon/mon20.mp4",
+"rerender/mon/mon20.mp4"
+],
+"76f113b202a13b25be18e05d507bee520e2327e7": [
+"mon/mon21.mp4",
+"rerender/mon/mon21.mp4"
+],
+"bbbdcfff100431a21c598c80d43159835c50cea5": [
+"mon/mon22.mp4",
+"rerender/mon/mon22.mp4"
+],
+"641775ce755011e3d6d5b987b567a449044f172d": [
+"mon/mon23.mp4",
+"rerender/mon/mon23.mp4"
+],
+"12e341ff58fdd2c9ae85dd25c37db0181d6ef4a5": [
+"mon/mon24.mp4",
+"rerender/mon/mon24.mp4"
+],
+"d292fd48a427b33dc918d7a9db5d3af952f9bc4e": [
+"mon/mon25.mp4",
+"rerender/mon/mon25.mp4"
+],
+"5bc89128b7ea2f8ef79cea811d390a2889bebb78": [
+"mon/mon26.mp4",
+"rerender/mon/mon26.mp4"
+],
+"d79d9aa8ee4357121e3d325493fb118fe156f26a": [
+"mon/mon27.mp4",
+"rerender/mon/mon27.mp4"
+],
+"1ef8c731f3d73fdc9cf7456cfd67fb95b79ff1b6": [
+"mon/mon28.mp4",
+"rerender/mon/mon28.mp4"
+],
+"88eb23c89110a48bf90973c48c28fbcfafc640ad": [
+"mon/mon29.mp4",
+"rerender/mon/mon29.mp4"
+],
+"794778b26f9aecd7ad3cdf581d0409dbc9e61d91": [
+"mon/mon30.mp4",
+"rerender/mon/mon30.mp4"
+],
+"6af7f6e786a490d91332dbde23a748da768c4f1c": [
+"orig/clean/comp/cmp01.mp4"
+],
+"0d76382c4ef71b82f63c82da7ea53b5905bcff65": [
+"orig/clean/comp/cmp02.mp4"
+],
+"1b2600737783a3b092404e21654a572bfcd27d17": [
+"orig/clean/comp/cmp03.mp4"
+],
+"e9b81c08a02ef68d0bbad8474ccfa73ae14ec402": [
+"orig/clean/comp/cmp04.mp4"
+],
+"9bc19953215686f352f06c532c63e8816a04b75b": [
+"orig/clean/comp/cmp05.mp4"
+],
+"433eee32959497f5ec7199c5c49f3e72d8081ee0": [
+"orig/clean/comp/cmp06.mp4"
+],
+"aedc4106dd5172eb634396dec350ae1857856c96": [
+"orig/clean/comp/cmp07.mp4"
+],
+"d048e3d11e68d6f2aedeaf4c591b0ff43684bfcc": [
+"orig/clean/comp/cmp08.mp4"
+],
+"5c0543c871e24d8d56858d1c2302faa1ca819db2": [
+"orig/clean/comp/cmp09.mp4"
+],
+"127752c6fe0aa2dc4b5ede91450d29df155234d9": [
+"orig/clean/comp/cmp10.mp4"
+],
+"f761d6a8cb78591250918a4d1fdaa9d836bb7753": [
+"orig/clean/mon/mon10.mp4"
+],
+"e0aecb42d81efcff7a0295bf822e33addee65005": [
+"orig/clean/mon/mon25.mp4"
+],
+"25be90833bfbd703c527e96c5ce1aa749184fda5": [
+"orig/comp/cmp01.mp4"
+],
+"b0d100483c73dc6adb695ecfd17cb1651b29cc37": [
+"orig/comp/cmp02.mp4"
+],
+"8a503ca54d85519402c4450c440a09bf709f74f3": [
+"orig/comp/cmp03.mp4"
+],
+"c521c9ce191046d350c13c691bc310ded7167b2c": [
+"orig/comp/cmp04.mp4"
+],
+"b610f94c39f0f1edba1eae4beb0d4b04ef74601e": [
+"orig/comp/cmp05.mp4"
+],
+"1b6e6e787d628a8e78b4ec2c2946631d6abd63ee": [
+"orig/comp/cmp06.mp4"
+],
+"0b109ffa8d0a5ec00ea58f3b84dc8deeb6848762": [
+"orig/comp/cmp07.mp4"
+],
+"11d5601e99581be8c1c300b4b743a43b3bf2e851": [
+"orig/comp/cmp08.mp4"
+],
+"5c10d0c30a1abf975309a9e98b28435902fcadab": [
+"orig/comp/cmp09.mp4"
+],
+"f7b1f4dabd1e6fd27dd2b86f4321d05413cf0bc2": [
+"orig/comp/cmp10.mp4"
+],
+"3427256fcab56864a4cb029c05d97d59cfd47433": [
+"orig/mon/mon10.mp4"
+],
+"b422c31f314f398d59fece46032d92c582fc668a": [
+"orig/mon/mon25.mp4"
+],
+"0c8907895c85703bcc2706b394415fe1ff4962b1": [
+"reel/ep01.mp4"
+],
+"d1338f8046153fd1d087adf12eeca70495f0d149": [
+"reel/ep02.mp4"
+],
+"c1b2657948bceccb4228e6eea43defc550991f91": [
+"reel/ep03.mp4"
+],
+"35f22dffd1863977abdeca989d9cb77dc08fbc0e": [
+"reel/ep04.mp4"
+],
+"d665fd4e72a6c819024ce5ea0ff4a0067f45e9b4": [
+"reel/ep05.mp4"
+],
+"7b550c8a2b1de5e1ec765012f95714a37dd928be": [
+"reel/ep06.mp4"
+],
+"b143e24677bf1fbedd4b1df7ca24310cec360171": [
+"reel/ep07.mp4"
+],
+"1b497ad47f9acda8182e7cd8428b5ac52f0cf54c": [
+"reel/ep08.mp4"
+],
+"6396f5cf78ad72b1595e6054105ea667af504cbf": [
+"reel/ep09.mp4"
+],
+"9598fba4f7f2e1be7c7b2987aa755fb7161e9875": [
+"reel/ep10.mp4"
+],
+"34f1200ec9deee78944936303672a4577b11702c": [
+"reel/ep11.mp4"
+],
+"7a0d36d40823220efdd2efe9a0f0408b124d1081": [
+"reel/ep12.mp4"
+],
+"6c7b968e855c66170dd03d552205cf05cdf8e8ef": [
+"reel/ep13.mp4"
+],
+"ea975c407aa40b26351e2e488df08f276536829c": [
+"reel/ep14.mp4"
+],
+"33cd811a9bd9ef113bfe700e7e61a70957de23c5": [
+"reel/ep15.mp4"
+],
+"e9559c7d1df0060f7c42a9d9beb8ea5815a22d3e": [
+"reel/ep16.mp4"
+],
+"61b11fd3927c936982519732aba82ba238ec2250": [
+"reel/ep17.mp4"
+],
+"6b9a975c46534d4d1ac12604a5624a6b2dc4a13e": [
+"reel/ep18.mp4"
+],
+"3514086364e967dec0ac99fb5bd7f7c729f473a3": [
+"reel/ep19.mp4"
+],
+"da912b579eeefe79773957bdb50dc946529da309": [
+"reel/ep20.mp4"
+],
+"6c23d552b8119d9c8478a34163926a6411e556ad": [
+"reel/ep21.mp4"
+],
+"6155309a4882540ca03b47163c73531ee5f44a40": [
+"reel/ep22.mp4"
+],
+"2f3fa24560aafa96e7b51fd6d90254ebf564f2f2": [
+"reel/ep23.mp4"
+],
+"72c4862697fa168a0501b817b0e3be8d3cf6dfca": [
+"reel/ep24.mp4"
+],
+"8f16a5fa67421381e93721459cc615554c9f515e": [
+"reel/ep25.mp4"
+],
+"7ec2b94ee02f74b4c503b18dfb18df755ed433cc": [
+"reel/ep26.mp4"
+],
+"dd6df7b1bd591b1f2360eb2850b2e31e1394fb55": [
+"reel/ep27.mp4"
+],
+"3907782b4b904aa10e90f81e7b4e250def0b391a": [
+"reel/ep28.mp4"
+],
+"115675a2b7b7bdd0c3823485edca15fb77de73c8": [
+"reel/ep29.mp4"
+],
+"12a8d6509d647bb3f71ce45f6a0e6f2f64912bf6": [
+"reel/ep30.mp4"
+],
+"a727ab87b4593ec0366a1b2780affe0124586dc7": [
+"reel/ep31.mp4"
+],
+"eb45571394426a73b7fa13fcdb442a87786c0ec9": [
+"reel/ep32.mp4"
+],
+"1e0c530c95a39fc75045255d7b6d8e79c229bfe7": [
+"reel/ep33.mp4"
+],
+"d50905004e6161a6354b1b5221aec5deff327f56": [
+"reel/ep34.mp4"
+],
+"466491cef7d95715d458377b6511d902b7294263": [
+"reel/ep35.mp4"
+],
+"a86b25f9158f7f0aa70290f42c2a5edeef23d6f8": [
+"reel/ep36.mp4"
+],
+"54de4983831401becf56c694f7ade2a9d3aea37e": [
+"reel/ep37.mp4"
+],
+"8346c732bf7665b199f5f5030450c1ba013f3c2e": [
+"reel/ep38.mp4"
+],
+"b739d209e3996ed6eed192787ff6ef81ce90682d": [
+"reel/ep39.mp4"
+],
+"d706be189b597797079fffac841efbffe9df991f": [
+"reel/ep40.mp4"
+],
+"49dff31824e388f3ffc238a452fb67cdf705f1d7": [
+"reel/ep41.mp4"
+],
+"ddea65f32c3576148ae107835876a8166281f20c": [
+"reel/ep42.mp4"
+],
+"354c42f1ccf1dac550c36afe237f878e045f9df0": [
+"reel/ep43.mp4"
+],
+"18bc18f5f0e9bc5e87921c602622e82a008978fd": [
+"reel/ep44.mp4"
+],
+"05cfbcec5dcf0ff1fc4dd74f8f5d68e24900a802": [
+"reel/ep45.mp4"
+],
+"233019d85997e0f3312aa4624158495d3a432b7f": [
+"reel/ep46.mp4"
+],
+"9abbcf34708fa77b11a37faf276f26b589a109e0": [
+"reel/ep47.mp4"
+],
+"48292b4bec818ba65669fbc25019f72c47f549bd": [
+"reel/ep48.mp4"
+],
+"b47bd5d464877ee0450fc213e357d9a5dd3ba4a7": [
+"reel/hi/ep01.mp4"
+],
+"bf412df8800c555a356d9427f2ce86427f99b0ed": [
+"reel/hi/ep02.mp4"
+],
+"c035b4ed4be6ba7a78add9e7076fa1fff49a7ff8": [
+"reel/hi/ep03.mp4"
+],
+"c947e948f9449cbdf17915ce8aef712f2c684c9d": [
+"reel/hi/ep04.mp4"
+],
+"388d0895b488ef8d0e56bbf27e1aed1f5e220f0d": [
+"reel/hi/ep05.mp4"
+],
+"9ace0f06a0fc68cb8f28f3c5908110ed865a91f0": [
+"reel/hi/ep06.mp4"
+],
+"ad28fea3baadea47b0a7c40d036fa7317e514c18": [
+"reel/hi/ep07.mp4"
+],
+"1b8457d550b38b79caa219d4dc234036033c5c67": [
+"reel/hi/ep08.mp4"
+],
+"895a68ea09368c48c66f06d69f00bca1cab652c4": [
+"reel/hi/ep09.mp4"
+],
+"cf4b4c24908daad54cd66edb300493b88fcae961": [
+"reel/hi/ep10.mp4"
+],
+"be3f978be77eaefdf6a6440e63bfa65a637d5e54": [
+"reel/hi/ep11.mp4"
+],
+"50f466970e4ed1e370e12234d033a3a27baaa3bd": [
+"reel/hi/ep12.mp4"
+],
+"ab040c5dcd8b18b64f109847508cd51542af535e": [
+"reel/mon/mon02.mp4"
+],
+"3349486fc50521cf5173508fcbf00f972573a49f": [
+"reel/mon/mon03.mp4"
+],
+"c7cff48244e7f3227e95bb8be4140722ca39ebd7": [
+"reel/mon/mon04.mp4"
+],
+"c0490591c826987b8ad4122cc432ae31363a53f8": [
+"reel/mon/mon05.mp4"
+],
+"63659430b60cc00ad441dbb711c1cde26a8c8bab": [
+"reel/mon/mon06.mp4"
+],
+"80ecc1e9f1982b343bb0b27bd303e9518e725890": [
+"reel/mon/mon07.mp4"
+],
+"f13a5488496c4ba1a36de6dc1ffb4c312a6ae22b": [
+"reel/mon/mon08.mp4"
+],
+"d8189b295f1e679f180db86e9d06a0f5ff7b7974": [
+"reel/mon/mon09.mp4"
+],
+"d06a57325c75008920e2997ccc750ca2ffe25f0c": [
+"reel/mon/mon10.mp4",
+"rerender/reel/mon/mon10.mp4"
+],
+"e9920207a0afb603f10793539d8d84ce0c4e8934": [
+"reel/mon/mon11.mp4",
+"rerender/reel/mon/mon11.mp4"
+],
+"4e41a7778c81ad74f8de1477a1e5217b2cce108d": [
+"reel/mon/mon12.mp4",
+"rerender/reel/mon/mon12.mp4"
+],
+"f81e9fbbe90d4006562c946a759068a1bd78ffe4": [
+"reel/mon/mon13.mp4",
+"rerender/reel/mon/mon13.mp4"
+],
+"848dcae396afab25f7d7f54953dd32c262b6dc8f": [
+"reel/mon/mon14.mp4",
+"rerender/reel/mon/mon14.mp4"
+],
+"b54fb93feedcf18f02f2d004aa7c8cb9bf454183": [
+"reel/mon/mon15.mp4",
+"rerender/reel/mon/mon15.mp4"
+],
+"4e1d55e6158c4775aac5a608e151ccf544012ddf": [
+"reel/mon/mon16.mp4",
+"rerender/reel/mon/mon16.mp4"
+],
+"238874834b4fd95d76346e4eeccf1343cf8da8a3": [
+"reel/mon/mon17.mp4",
+"rerender/reel/mon/mon17.mp4"
+],
+"d4d401e760a366aaea57567dfb325e6175bdd75e": [
+"reel/mon/mon18.mp4",
+"rerender/reel/mon/mon18.mp4"
+],
+"0e8dc0bfac6af64b3a3f063ec778327fcd9a59f3": [
+"reel/mon/mon19.mp4",
+"rerender/reel/mon/mon19.mp4"
+],
+"330dbe125a08f59af94828736e6e18c2b9fae61d": [
+"reel/mon/mon20.mp4",
+"rerender/reel/mon/mon20.mp4"
+],
+"2a4da05fd829ccca0829d995fdacc29ad5321cf6": [
+"reel/mon/mon21.mp4",
+"rerender/reel/mon/mon21.mp4"
+],
+"997371d1bceb91a82265e6045749c4c0cb7b15d0": [
+"reel/mon/mon22.mp4",
+"rerender/reel/mon/mon22.mp4"
+],
+"dc7ef724dff53d4628f68650dcbba7ca554ddb1b": [
+"reel/mon/mon23.mp4",
+"rerender/reel/mon/mon23.mp4"
+],
+"4083774468fbaea1ff8c356f6d427cf004a780a5": [
+"reel/mon/mon24.mp4",
+"rerender/reel/mon/mon24.mp4"
+],
+"dc27cea18e1e0751d2f3e1e1c0963b919ae5a834": [
+"reel/mon/mon25.mp4",
+"rerender/reel/mon/mon25.mp4"
+],
+"2fb01033d9119f27b1b5c6ee3cb1832beae81903": [
+"reel/mon/mon26.mp4",
+"rerender/reel/mon/mon26.mp4"
+],
+"400778a69e476a0635824c20124be8a25cd8024f": [
+"reel/mon/mon27.mp4",
+"rerender/reel/mon/mon27.mp4"
+],
+"99373b99168747ae72ec8a94cf77333d5aef3f74": [
+"reel/mon/mon28.mp4",
+"rerender/reel/mon/mon28.mp4"
+],
+"6c435d2bbd4bd319d9e1de0fec2726ef0bb28e2d": [
+"reel/mon/mon29.mp4",
+"rerender/reel/mon/mon29.mp4"
+],
+"96ce26f15fff283d5e034e70c7548311a878c45b": [
+"reel/mon/mon30.mp4",
+"rerender/reel/mon/mon30.mp4"
+],
+"69917a5141a98f507a9c3d6db456572511e63087": [
+"vedas/s3e02.mp4"
+],
+"5c01ec173efc840cfba7239c024d31e8a944a792": [
+"vedas/s3e03.mp4"
+],
+"e894d9a237cb55d5b9e24b27fc06dae60582b3ad": [
+"vedas/s3e04.mp4"
+],
+"8e66d0936bec64d90afe3f14c5294df1bb54ce2a": [
+"vedas/s3e05.mp4"
+],
+"01f4af281252101879aa0160556b1f4514563274": [
+"vedas/s3e06.mp4"
+],
+"e30439efcb4d09482991f512bab1159583717e0a": [
+"vedas/s3e07.mp4"
+],
+"1b1af92f9b0d30123b85930b5184ebe94baf5325": [
+"vedas/s3e08.mp4"
+],
+"e163d9df9cb14b7c4b08c503cfebb1e5fc8dfecb": [
+"vedas/s4e01.mp4"
+],
+"e3fb21960d1a115a6d9ec2c5c813bfbc6e829683": [
+"vedas/s4e02.mp4"
+],
+"d503d00cedd5e6deb358f3fb08448c60a70da751": [
+"vedas/s4e03.mp4"
+],
+"cfdf038a871ad069c7a6e84cdce80649013fb8cf": [
+"vedas/s4e04.mp4"
+],
+"681eadaa16b72475c8bffdb7e7f6bf88bffe0e62": [
+"vedas/s4e05.mp4"
+],
+"b2f00e6e9b0354c0470da0952bc51f28713ba296": [
+"vedas/s4e06.mp4"
+],
+"2f58002277ab7b69b454f0d4affdbf33624acb86": [
+"vedas/s4e07.mp4"
+]
+},
+"r2": {
+"clean/comp/cmp01.mp4": [
+86875388,
+"2026-12-23T07:22:36.288000+00:00"
+],
+"clean/comp/cmp02.mp4": [
+87190564,
+"2026-12-23T07:23:15.556000+00:00"
+],
+"clean/comp/cmp03.mp4": [
+87471738,
+"2026-12-23T07:24:07.354000+00:00"
+],
+"clean/comp/cmp04.mp4": [
+87858493,
+"2026-12-23T07:24:48.052000+00:00"
+],
+"clean/comp/cmp05.mp4": [
+87711671,
+"2026-12-23T07:25:28.105000+00:00"
+],
+"clean/comp/cmp06.mp4": [
+87675580,
+"2026-12-23T07:26:13.098000+00:00"
+],
+"clean/comp/cmp07.mp4": [
+88143119,
+"2026-12-23T07:26:56.705000+00:00"
+],
+"clean/comp/cmp08.mp4": [
+87738028,
+"2026-12-23T07:27:40.563000+00:00"
+],
+"clean/comp/cmp09.mp4": [
+87671261,
+"2026-12-23T07:28:24.697000+00:00"
+],
+"clean/comp/cmp10.mp4": [
+87852916,
+"2026-12-23T07:29:15.664000+00:00"
+],
+"clean/comp/cmp11.mp4": [
+87216856,
+"2026-12-23T13:43:51.213000+00:00"
+],
+"clean/comp/cmp12.mp4": [
+87428967,
+"2026-12-23T13:58:05.716000+00:00"
+],
+"clean/comp/cmp13.mp4": [
+87478234,
+"2026-12-23T14:31:34.254000+00:00"
+],
+"clean/comp/cmp14.mp4": [
+87431843,
+"2026-12-23T13:58:12.045000+00:00"
+],
+"clean/comp/cmp15.mp4": [
+87439742,
+"2026-12-23T13:43:57.693000+00:00"
+],
+"clean/comp/cmp16.mp4": [
+87651338,
+"2026-12-23T14:24:46.939000+00:00"
+],
+"clean/comp/cmp17.mp4": [
+87558731,
+"2026-12-23T13:58:17.797000+00:00"
+],
+"clean/comp/cmp18.mp4": [
+87589220,
+"2026-12-23T14:12:17.329000+00:00"
+],
+"clean/comp/cmp19.mp4": [
+87571422,
+"2026-12-23T13:58:23.014000+00:00"
+],
+"clean/comp/cmp20.mp4": [
+87513486,
+"2026-12-23T13:44:05.523000+00:00"
+],
+"clean/comp/cmp21.mp4": [
+87443724,
+"2026-12-23T13:50:12.211000+00:00"
+],
+"clean/comp/cmp22.mp4": [
+87588264,
+"2026-12-23T13:50:18.683000+00:00"
+],
+"clean/comp/cmp23.mp4": [
+87563675,
+"2026-12-23T13:50:23.626000+00:00"
+],
+"clean/comp/cmp24.mp4": [
+87654269,
+"2026-12-23T13:50:35.575000+00:00"
+],
+"clean/comp/cmp25.mp4": [
+87618261,
+"2026-12-23T13:50:28.446000+00:00"
+],
+"clean/comp/cmp26.mp4": [
+87713364,
+"2026-12-23T13:50:42.275000+00:00"
+],
+"clean/comp/cmp27.mp4": [
+87521862,
+"2026-12-23T14:12:24.019000+00:00"
+],
+"clean/comp/cmp28.mp4": [
+87515019,
+"2026-12-23T14:31:41.500000+00:00"
+],
+"clean/comp/cmp29.mp4": [
+87293116,
+"2026-12-23T13:50:48.343000+00:00"
+],
+"clean/comp/cmp30.mp4": [
+87473619,
+"2026-12-23T14:30:21.298000+00:00"
+],
+"clean/eng/eng01.mp4": [
+59466891,
+"2026-12-15T05:48:04.132000+00:00"
+],
+"clean/eng/eng02.mp4": [
+58827250,
+"2026-12-15T05:58:07.743000+00:00"
+],
+"clean/eng/eng03.mp4": [
+60343229,
+"2026-12-15T06:27:15.027000+00:00"
+],
+"clean/eng/eng04.mp4": [
+59504047,
+"2026-12-15T06:27:36.114000+00:00"
+],
+"clean/eng/eng05.mp4": [
+60236775,
+"2026-12-15T06:27:55.274000+00:00"
+],
+"clean/eng/eng06.mp4": [
+60262630,
+"2026-12-15T06:28:11.443000+00:00"
+],
+"clean/eng/eng07.mp4": [
+60047043,
+"2026-12-15T06:28:30.874000+00:00"
+],
+"clean/eng/eng08.mp4": [
+60886608,
+"2026-12-15T06:28:48.846000+00:00"
+],
+"clean/eng/eng09.mp4": [
+59963845,
+"2026-12-15T06:29:10.101000+00:00"
+],
+"clean/eng/eng10.mp4": [
+59708366,
+"2026-12-23T07:57:18.729000+00:00"
+],
+"clean/eng/eng11.mp4": [
+47260779,
+"2026-12-23T09:32:58.349000+00:00"
+],
+"clean/eng/eng12.mp4": [
+60028246,
+"2026-12-23T09:33:14.514000+00:00"
+],
+"clean/eng/eng13.mp4": [
+58227527,
+"2026-12-23T09:33:32.597000+00:00"
+],
+"clean/eng/eng14.mp4": [
+60655583,
+"2026-12-23T09:33:51.401000+00:00"
+],
+"clean/eng/eng15.mp4": [
+60790516,
+"2026-12-23T09:34:08.898000+00:00"
+],
+"clean/eng/eng16.mp4": [
+59936438,
+"2026-12-23T09:34:25.613000+00:00"
+],
+"clean/eng/eng17.mp4": [
+60547424,
+"2026-12-23T09:34:45.091000+00:00"
+],
+"clean/eng/eng18.mp4": [
+57173580,
+"2026-12-23T09:35:04.316000+00:00"
+],
+"clean/eng/eng19.mp4": [
+58337117,
+"2026-12-23T09:35:23.230000+00:00"
+],
+"clean/eng/eng20.mp4": [
+51634140,
+"2026-12-23T09:35:44.977000+00:00"
+],
+"clean/eng/eng21.mp4": [
+55672457,
+"2026-12-23T09:36:03.212000+00:00"
+],
+"clean/eng/eng22.mp4": [
+60780337,
+"2026-12-23T09:36:23.438000+00:00"
+],
+"clean/eng/eng23.mp4": [
+59943052,
+"2026-12-23T14:07:45.203000+00:00"
+],
+"clean/eng/eng24.mp4": [
+54950495,
+"2026-12-23T14:08:04.314000+00:00"
+],
+"clean/eng/eng25.mp4": [
+57561092,
+"2026-12-23T14:08:23.398000+00:00"
+],
+"clean/eng/eng26.mp4": [
+59986011,
+"2026-12-23T14:08:46.406000+00:00"
+],
+"clean/eng/eng27.mp4": [
+60548230,
+"2026-12-23T14:09:07.321000+00:00"
+],
+"clean/eng/eng28.mp4": [
+60648143,
+"2026-12-23T14:09:29.312000+00:00"
+],
+"clean/eng/eng29.mp4": [
+59231123,
+"2026-12-23T14:09:44.973000+00:00"
+],
+"clean/eng/eng30.mp4": [
+53173201,
+"2026-12-23T14:10:06.588000+00:00"
+],
+"clean/mon/mon01.mp4": [
+58203950,
+"2026-12-15T06:32:01.365000+00:00"
+],
+"clean/mon/mon02.mp4": [
+55441335,
+"2026-12-20T05:18:26.008000+00:00"
+],
+"clean/mon/mon03.mp4": [
+53376153,
+"2026-12-20T05:25:56.853000+00:00"
+],
+"clean/mon/mon04.mp4": [
+56903205,
+"2026-12-20T05:47:47.009000+00:00"
+],
+"clean/mon/mon05.mp4": [
+54485067,
+"2026-12-20T05:37:04.559000+00:00"
+],
+"clean/mon/mon06.mp4": [
+55282372,
+"2026-12-20T05:57:54.036000+00:00"
+],
+"clean/mon/mon07.mp4": [
+61282720,
+"2026-12-20T05:58:06.512000+00:00"
+],
+"clean/mon/mon08.mp4": [
+61107735,
+"2026-12-20T06:07:11.879000+00:00"
+],
+"clean/mon/mon09.mp4": [
+61483934,
+"2026-12-20T06:06:17.924000+00:00"
+],
+"clean/mon/mon10.mp4": [
+60072961,
+"2026-12-23T07:58:21.311000+00:00"
+],
+"clean/mon/mon11.mp4": [
+58192870,
+"2026-12-23T22:01:48.009000+00:00"
+],
+"clean/mon/mon12.mp4": [
+59274493,
+"2026-12-23T22:02:08.280000+00:00"
+],
+"clean/mon/mon13.mp4": [
+60801768,
+"2026-12-23T22:02:25.953000+00:00"
+],
+"clean/mon/mon14.mp4": [
+59291406,
+"2026-12-23T22:02:44.361000+00:00"
+],
+"clean/mon/mon15.mp4": [
+58672593,
+"2026-12-23T22:03:00.545000+00:00"
+],
+"clean/mon/mon16.mp4": [
+60931708,
+"2026-12-23T22:05:01.835000+00:00"
+],
+"clean/mon/mon17.mp4": [
+59991717,
+"2026-12-23T20:00:36.945000+00:00"
+],
+"clean/mon/mon18.mp4": [
+60632860,
+"2026-12-23T22:38:20.267000+00:00"
+],
+"clean/mon/mon19.mp4": [
+60166078,
+"2026-12-23T19:46:36.225000+00:00"
+],
+"clean/mon/mon20.mp4": [
+58732656,
+"2026-12-23T22:05:18.859000+00:00"
+],
+"clean/mon/mon21.mp4": [
+60510671,
+"2026-12-23T22:05:37.295000+00:00"
+],
+"clean/mon/mon22.mp4": [
+59462880,
+"2026-12-23T20:06:05.390000+00:00"
+],
+"clean/mon/mon23.mp4": [
+57436215,
+"2026-12-23T22:38:41.851000+00:00"
+],
+"clean/mon/mon24.mp4": [
+60870255,
+"2026-12-23T22:39:02.023000+00:00"
+],
+"clean/mon/mon25.mp4": [
+61014004,
+"2026-12-23T22:39:37.772000+00:00"
+],
+"clean/mon/mon26.mp4": [
+57579700,
+"2026-12-23T19:46:58.117000+00:00"
+],
+"clean/mon/mon27.mp4": [
+56039438,
+"2026-12-23T19:47:29.829000+00:00"
+],
+"clean/mon/mon28.mp4": [
+55712114,
+"2026-12-23T19:47:52.149000+00:00"
+],
+"clean/mon/mon29.mp4": [
+59908045,
+"2026-12-23T22:05:58.227000+00:00"
+],
+"clean/mon/mon30.mp4": [
+58316711,
+"2026-12-23T20:01:14.869000+00:00"
+],
+"clean/num/num01.mp4": [
+54847036,
+"2026-12-19T16:55:43.524000+00:00"
+],
+"clean/num/num02.mp4": [
+51240582,
+"2026-12-19T16:56:21.118000+00:00"
+],
+"clean/num/num03.mp4": [
+53188760,
+"2026-12-19T16:56:54.949000+00:00"
+],
+"clean/num/num04.mp4": [
+57591537,
+"2026-12-19T16:57:30.115000+00:00"
+],
+"clean/num/num05.mp4": [
+54072936,
+"2026-12-19T16:58:07.235000+00:00"
+],
+"clean/num/num06.mp4": [
+51487655,
+"2026-12-20T05:58:44.202000+00:00"
+],
+"clean/num/num07.mp4": [
+51369542,
+"2026-12-20T05:59:03.676000+00:00"
+],
+"clean/num/num08.mp4": [
+52374369,
+"2026-12-20T05:59:21.302000+00:00"
+],
+"clean/num/num09.mp4": [
+53531443,
+"2026-12-20T05:59:41.444000+00:00"
+],
+"clean/num/num10.mp4": [
+50848681,
+"2026-12-23T07:16:02.301000+00:00"
+],
+"clean/num/num11.mp4": [
+53116300,
+"2026-12-23T10:42:04.948000+00:00"
+],
+"clean/num/num12.mp4": [
+51265025,
+"2026-12-23T10:42:22.078000+00:00"
+],
+"clean/num/num13.mp4": [
+52856270,
+"2026-12-23T10:42:37.531000+00:00"
+],
+"clean/num/num14.mp4": [
+54295210,
+"2026-12-23T10:42:52.940000+00:00"
+],
+"clean/num/num15.mp4": [
+55341806,
+"2026-12-23T10:43:11.990000+00:00"
+],
+"clean/num/num16.mp4": [
+54105341,
+"2026-12-23T10:47:06.688000+00:00"
+],
+"clean/num/num17.mp4": [
+53565306,
+"2026-12-23T11:01:16.516000+00:00"
+],
+"clean/num/num18.mp4": [
+56270395,
+"2026-12-23T10:47:25.071000+00:00"
+],
+"clean/num/num19.mp4": [
+54669345,
+"2026-12-23T10:47:43.032000+00:00"
+],
+"clean/num/num20.mp4": [
+52013590,
+"2026-12-23T10:48:00.713000+00:00"
+],
+"clean/num/num21.mp4": [
+52058960,
+"2026-12-23T10:48:18.825000+00:00"
+],
+"clean/num/num22.mp4": [
+54668907,
+"2026-12-23T10:56:42.981000+00:00"
+],
+"clean/num/num23.mp4": [
+57104620,
+"2026-12-23T10:57:00.244000+00:00"
+],
+"clean/num/num24.mp4": [
+56026493,
+"2026-12-23T10:57:21.046000+00:00"
+],
+"clean/num/num25.mp4": [
+56550168,
+"2026-12-23T10:57:40.902000+00:00"
+],
+"clean/num/num26.mp4": [
+52901663,
+"2026-12-23T11:01:36.089000+00:00"
+],
+"clean/num/num27.mp4": [
+55626682,
+"2026-12-23T10:58:00.121000+00:00"
+],
+"clean/num/num28.mp4": [
+52334053,
+"2026-12-23T11:01:58.475000+00:00"
+],
+"clean/num/num29.mp4": [
+50124774,
+"2026-12-23T11:02:14.890000+00:00"
+],
+"clean/num/num30.mp4": [
+47519054,
+"2026-12-23T11:02:31.451000+00:00"
+],
+"clean/sci/sci01.mp4": [
+93223393,
+"2026-12-19T09:41:02.770000+00:00"
+],
+"clean/sci/sci02.mp4": [
+78568660,
+"2026-12-19T09:41:32.434000+00:00"
+],
+"clean/sci/sci03.mp4": [
+74080097,
+"2026-12-19T09:52:37.422000+00:00"
+],
+"clean/sci/sci04.mp4": [
+78265933,
+"2026-12-19T09:53:15.382000+00:00"
+],
+"clean/sci/sci05.mp4": [
+80185686,
+"2026-12-19T09:48:27.668000+00:00"
+],
+"clean/sci/sci06.mp4": [
+75999771,
+"2026-12-19T09:49:01.737000+00:00"
+],
+"clean/sci/sci07.mp4": [
+73967903,
+"2026-12-19T09:49:56.061000+00:00"
+],
+"clean/sci/sci08.mp4": [
+76256592,
+"2026-12-19T09:50:29.766000+00:00"
+],
+"clean/sci/sci09.mp4": [
+82060361,
+"2026-12-19T09:20:01.510000+00:00"
+],
+"clean/sci/sci10.mp4": [
+63915655,
+"2026-12-23T07:22:21.591000+00:00"
+],
+"clean/sci/sci11.mp4": [
+77469065,
+"2026-12-23T15:04:48.475000+00:00"
+],
+"clean/sci/sci12.mp4": [
+72782883,
+"2026-12-23T15:05:13.340000+00:00"
+],
+"clean/sci/sci13.mp4": [
+76196169,
+"2026-12-23T15:05:36.483000+00:00"
+],
+"clean/sci/sci14.mp4": [
+73452840,
+"2026-12-23T15:05:59.955000+00:00"
+],
+"clean/sci/sci15.mp4": [
+72753874,
+"2026-12-23T15:06:25.724000+00:00"
+],
+"clean/sci/sci16.mp4": [
+72491846,
+"2026-12-23T15:06:48.903000+00:00"
+],
+"clean/sci/sci17.mp4": [
+76438770,
+"2026-12-23T15:07:18.449000+00:00"
+],
+"clean/sci/sci18.mp4": [
+74029406,
+"2026-12-23T15:07:49.388000+00:00"
+],
+"clean/sci/sci19.mp4": [
+59347678,
+"2026-12-23T15:08:11.130000+00:00"
+],
+"clean/sci/sci20.mp4": [
+63931819,
+"2026-12-23T15:08:33.246000+00:00"
+],
+"clean/sci/sci21.mp4": [
+77841135,
+"2026-12-23T16:21:16.988000+00:00"
+],
+"clean/sci/sci22.mp4": [
+76737836,
+"2026-12-23T16:21:41.570000+00:00"
+],
+"clean/sci/sci23.mp4": [
+76252353,
+"2026-12-23T16:22:05.066000+00:00"
+],
+"clean/sci/sci24.mp4": [
+80187793,
+"2026-12-23T16:22:36.542000+00:00"
+],
+"clean/sci/sci25.mp4": [
+80062951,
+"2026-12-23T16:23:01.873000+00:00"
+],
+"clean/sci/sci26.mp4": [
+74964228,
+"2026-12-23T16:23:27.572000+00:00"
+],
+"clean/sci/sci27.mp4": [
+75879430,
+"2026-12-23T16:23:53.396000+00:00"
+],
+"clean/sci/sci28.mp4": [
+71606899,
+"2026-12-23T16:24:13.086000+00:00"
+],
+"clean/sci/sci29.mp4": [
+67991917,
+"2026-12-23T16:24:39.940000+00:00"
+],
+"clean/sci/sci30.mp4": [
+69585431,
+"2026-12-23T16:25:01.101000+00:00"
+],
+"clean/sci/sci31.mp4": [
+24940192,
+"2026-12-23T10:43:13.900000+00:00"
+],
+"clean/sci/sci32.mp4": [
+25517804,
+"2026-12-23T12:07:25.350000+00:00"
+],
+"clean/sci/sci33.mp4": [
+19839506,
+"2026-12-23T12:07:36.800000+00:00"
+],
+"clean/sci/sci34.mp4": [
+27056255,
+"2026-12-23T12:07:48.425000+00:00"
+],
+"clean/sci/sci35.mp4": [
+23313153,
+"2026-12-23T11:21:47.116000+00:00"
+],
+"clean/sci/sci36.mp4": [
+21686355,
+"2026-12-24T05:09:17.696000+00:00"
+],
+"clean/sci/sci37.mp4": [
+34007908,
+"2026-12-24T05:09:30.737000+00:00"
+],
+"clean/sci/sci38.mp4": [
+17219117,
+"2026-12-24T05:09:42.046000+00:00"
+],
+"clean/sci/sci39.mp4": [
+33579975,
+"2026-12-24T05:09:55.907000+00:00"
+],
+"clean/sci/sci40.mp4": [
+23166078,
+"2026-12-24T05:10:08.596000+00:00"
+],
+"clean/science/wos01.mp4": [
+16004144,
+"2026-12-15T06:34:20.733000+00:00"
+],
+"clean/science/wos02.mp4": [
+16518432,
+"2026-12-15T06:34:32.988000+00:00"
+],
+"clean/science/wos03.mp4": [
+18218915,
+"2026-12-15T06:34:45.462000+00:00"
+],
+"clean/science/wos04.mp4": [
+17609023,
+"2026-12-15T06:34:56.852000+00:00"
+],
+"clean/science/wos05.mp4": [
+17305235,
+"2026-12-15T06:35:08.606000+00:00"
+],
+"clean/science/wos06.mp4": [
+15143116,
+"2026-12-15T06:35:23.158000+00:00"
+],
+"clean/science/wos07.mp4": [
+18257792,
+"2026-12-15T06:35:35.210000+00:00"
+],
+"clean/science/wos08.mp4": [
+16018486,
+"2026-12-15T06:35:47.197000+00:00"
+],
+"clean/science/wos09.mp4": [
+17453840,
+"2026-12-13T23:27:33.927000+00:00"
+],
+"clean/science/wos10.mp4": [
+16202814,
+"2026-12-13T23:46:40.804000+00:00"
+],
+"clean/science/wos11.mp4": [
+17713843,
+"2026-12-15T06:35:58.492000+00:00"
+],
+"clean/science/wos12.mp4": [
+17085396,
+"2026-12-15T06:36:12.646000+00:00"
+],
+"clean/science/wos13.mp4": [
+17391635,
+"2026-12-15T06:36:23.479000+00:00"
+],
+"clean/science/wos14.mp4": [
+16590474,
+"2026-12-15T06:36:34.707000+00:00"
+],
+"clean/science/wos15.mp4": [
+15960928,
+"2026-12-15T06:36:46.618000+00:00"
+],
+"clean/science/wos16.mp4": [
+17226290,
+"2026-12-15T06:36:59.390000+00:00"
+],
+"clean/science/wos17.mp4": [
+17655842,
+"2026-12-15T06:37:13.959000+00:00"
+],
+"clean/science/wos18.mp4": [
+16782489,
+"2026-12-15T06:37:28.724000+00:00"
+],
+"clean/science/wos19.mp4": [
+15262738,
+"2026-12-15T06:37:39.851000+00:00"
+],
+"clean/science/wos20.mp4": [
+14082295,
+"2026-12-15T06:37:53.597000+00:00"
+],
+"clean/science/wos21.mp4": [
+18709911,
+"2026-12-15T06:38:09.596000+00:00"
+],
+"clean/science/wos22.mp4": [
+17121126,
+"2026-12-15T06:38:20.528000+00:00"
+],
+"clean/science/wos23.mp4": [
+17187460,
+"2026-12-15T06:38:32.184000+00:00"
+],
+"clean/science/wos24.mp4": [
+17507933,
+"2026-12-15T06:38:44.183000+00:00"
+],
+"clean/science/wos25.mp4": [
+16765438,
+"2026-12-15T06:38:56.381000+00:00"
+],
+"clean/science/wos26.mp4": [
+18312510,
+"2026-12-15T06:39:07.563000+00:00"
+],
+"clean/science/wos27.mp4": [
+16370250,
+"2026-12-15T06:39:20.057000+00:00"
+],
+"clean/science/wos28.mp4": [
+15405978,
+"2026-12-15T06:39:30.617000+00:00"
+],
+"clean/science/wos29.mp4": [
+13730070,
+"2026-12-15T06:39:41.971000+00:00"
+],
+"clean/science/wos30.mp4": [
+14887071,
+"2026-12-15T06:39:54.179000+00:00"
+],
+"clean/vedas/s2e01.mp4": [
+22804290,
+"2026-12-14T02:25:37.232000+00:00"
+],
+"clean/vedas/s2e02.mp4": [
+18615609,
+"2026-12-14T02:25:40.791000+00:00"
+],
+"clean/vedas/s2e03.mp4": [
+18607585,
+"2026-12-14T02:25:42.881000+00:00"
+],
+"clean/vedas/s2e04.mp4": [
+17598493,
+"2026-12-14T02:25:44.573000+00:00"
+],
+"clean/vedas/s2e05.mp4": [
+20716430,
+"2026-12-14T02:25:47.283000+00:00"
+],
+"clean/vedas/s2e06.mp4": [
+20534304,
+"2026-12-14T02:25:51.593000+00:00"
+],
+"clean/vedas/s2e07.mp4": [
+21442007,
+"2026-12-14T02:25:54.446000+00:00"
+],
+"clean/vedas/s2e08.mp4": [
+24321944,
+"2026-12-14T02:25:56.589000+00:00"
+],
+"clean/vedas/s3e01.mp4": [
+25168506,
+"2026-12-14T17:48:02.606000+00:00"
+],
+"clean/vedas/s3e02.mp4": [
+25115679,
+"2026-12-14T21:17:24.481000+00:00"
+],
+"clean/vedas/s3e03.mp4": [
+25112820,
+"2026-12-14T21:39:14.174000+00:00"
+],
+"clean/vedas/s3e04.mp4": [
+21519106,
+"2026-12-14T21:24:06.644000+00:00"
+],
+"clean/vedas/s3e05.mp4": [
+11361639,
+"2026-12-14T21:30:19.796000+00:00"
+],
+"clean/vedas/s3e06.mp4": [
+11477332,
+"2026-12-14T21:24:29.331000+00:00"
+],
+"clean/vedas/s3e07.mp4": [
+20908355,
+"2026-12-14T21:24:28.555000+00:00"
+],
+"clean/vedas/s3e08.mp4": [
+22696014,
+"2026-12-14T21:40:52.620000+00:00"
+],
+"clean/vedas/s4e01.mp4": [
+25029669,
+"2026-12-14T22:42:08.042000+00:00"
+],
+"clean/vedas/s4e02.mp4": [
+24906507,
+"2026-12-14T22:37:09.296000+00:00"
+],
+"clean/vedas/s4e03.mp4": [
+26869688,
+"2026-12-14T22:17:03.502000+00:00"
+],
+"clean/vedas/s4e04.mp4": [
+29963639,
+"2026-12-14T22:14:14.546000+00:00"
+],
+"clean/vedas/s4e05.mp4": [
+27343375,
+"2026-12-14T22:46:43.653000+00:00"
+],
+"clean/vedas/s4e06.mp4": [
+28296790,
+"2026-12-14T22:36:56.819000+00:00"
+],
+"clean/vedas/s4e07.mp4": [
+35802693,
+"2026-12-14T22:33:11.221000+00:00"
+],
+"clean/vedas/v01.mp4": [
+26631618,
+"2026-12-14T02:25:08.005000+00:00"
+],
+"clean/vedas/v02.mp4": [
+22420172,
+"2026-12-14T02:25:10.837000+00:00"
+],
+"clean/vedas/v03.mp4": [
+22800635,
+"2026-12-14T02:25:12.834000+00:00"
+],
+"clean/vedas/v04.mp4": [
+23149290,
+"2026-12-14T02:25:16.790000+00:00"
+],
+"clean/vedas/v05.mp4": [
+19298229,
+"2026-12-14T02:25:19.389000+00:00"
+],
+"clean/vedas/v06.mp4": [
+21682923,
+"2026-12-14T02:25:22.863000+00:00"
+],
+"clean/vedas/v07.mp4": [
+21822218,
+"2026-12-14T02:25:24.560000+00:00"
+],
+"clean/vedas/v08.mp4": [
+24359434,
+"2026-12-14T02:25:26.530000+00:00"
+],
+"clean/vedas/v09.mp4": [
+22660001,
+"2026-12-14T02:25:30.786000+00:00"
+],
+"clean/vedas/v10.mp4": [
+22671603,
+"2026-12-14T02:25:34.051000+00:00"
+],
+"comp/cmp01.mp4": [
+86887519,
+"2026-12-23T07:22:17.899000+00:00"
+],
+"comp/cmp02.mp4": [
+87201307,
+"2026-12-23T07:22:58.898000+00:00"
+],
+"comp/cmp03.mp4": [
+87478303,
+"2026-12-23T07:23:47.192000+00:00"
+],
+"comp/cmp04.mp4": [
+87816215,
+"2026-12-23T07:24:28.706000+00:00"
+],
+"comp/cmp05.mp4": [
+87715419,
+"2026-12-23T07:25:07.317000+00:00"
+],
+"comp/cmp06.mp4": [
+87667489,
+"2026-12-23T07:25:49.655000+00:00"
+],
+"comp/cmp07.mp4": [
+88055897,
+"2026-12-23T07:26:31.608000+00:00"
+],
+"comp/cmp08.mp4": [
+87748147,
+"2026-12-23T07:27:20.452000+00:00"
+],
+"comp/cmp09.mp4": [
+87655627,
+"2026-12-23T07:28:02.732000+00:00"
+],
+"comp/cmp10.mp4": [
+87838334,
+"2026-12-23T07:28:48.323000+00:00"
+],
+"comp/cmp11.mp4": [
+87205519,
+"2026-12-23T13:44:13.829000+00:00"
+],
+"comp/cmp12.mp4": [
+87411165,
+"2026-12-23T13:58:28.944000+00:00"
+],
+"comp/cmp13.mp4": [
+87466807,
+"2026-12-23T14:31:48.363000+00:00"
+],
+"comp/cmp14.mp4": [
+87426240,
+"2026-12-23T13:58:35.594000+00:00"
+],
+"comp/cmp15.mp4": [
+87446255,
+"2026-12-23T13:44:21.585000+00:00"
+],
+"comp/cmp16.mp4": [
+87646305,
+"2026-12-23T14:24:53.588000+00:00"
+],
+"comp/cmp17.mp4": [
+87559556,
+"2026-12-23T13:58:41.321000+00:00"
+],
+"comp/cmp18.mp4": [
+87586367,
+"2026-12-23T14:12:29.316000+00:00"
+],
+"comp/cmp19.mp4": [
+87574758,
+"2026-12-23T13:58:47.059000+00:00"
+],
+"comp/cmp20.mp4": [
+87511781,
+"2026-12-23T13:44:28.252000+00:00"
+],
+"comp/cmp21.mp4": [
+87449074,
+"2026-12-23T13:50:33.756000+00:00"
+],
+"comp/cmp22.mp4": [
+87568806,
+"2026-12-23T13:50:39.043000+00:00"
+],
+"comp/cmp23.mp4": [
+87559075,
+"2026-12-23T13:50:44.146000+00:00"
+],
+"comp/cmp24.mp4": [
+87653275,
+"2026-12-23T13:50:54.996000+00:00"
+],
+"comp/cmp25.mp4": [
+87624129,
+"2026-12-23T13:50:48.765000+00:00"
+],
+"comp/cmp26.mp4": [
+87723682,
+"2026-12-23T13:51:01.392000+00:00"
+],
+"comp/cmp27.mp4": [
+87524021,
+"2026-12-23T14:12:35.771000+00:00"
+],
+"comp/cmp28.mp4": [
+87516363,
+"2026-12-23T14:31:54.895000+00:00"
+],
+"comp/cmp29.mp4": [
+87266460,
+"2026-12-23T13:51:08.927000+00:00"
+],
+"comp/cmp30.mp4": [
+87471116,
+"2026-12-23T14:30:26.756000+00:00"
+],
+"eng/eng01.mp4": [
+59616933,
+"2026-12-15T05:47:53.314000+00:00"
+],
+"eng/eng02.mp4": [
+59154513,
+"2026-12-15T05:58:13.828000+00:00"
+],
+"eng/eng03.mp4": [
+60587821,
+"2026-12-15T06:27:06.784000+00:00"
+],
+"eng/eng04.mp4": [
+59732217,
+"2026-12-15T06:27:27.760000+00:00"
+],
+"eng/eng05.mp4": [
+60372073,
+"2026-12-15T06:27:47.030000+00:00"
+],
+"eng/eng06.mp4": [
+60544387,
+"2026-12-15T06:28:02.462000+00:00"
+],
+"eng/eng07.mp4": [
+60240204,
+"2026-12-15T06:28:19.608000+00:00"
+],
+"eng/eng08.mp4": [
+60932041,
+"2026-12-15T06:28:39.319000+00:00"
+],
+"eng/eng09.mp4": [
+60006093,
+"2026-12-15T06:28:57.977000+00:00"
+],
+"eng/eng10.mp4": [
+60044235,
+"2026-12-23T07:57:02.674000+00:00"
+],
+"eng/eng11.mp4": [
+48674632,
+"2026-12-23T09:32:49.532000+00:00"
+],
+"eng/eng12.mp4": [
+60148974,
+"2026-12-23T09:33:05.455000+00:00"
+],
+"eng/eng13.mp4": [
+58625353,
+"2026-12-23T09:33:23.317000+00:00"
+],
+"eng/eng14.mp4": [
+60713579,
+"2026-12-23T09:33:40.975000+00:00"
+],
+"eng/eng15.mp4": [
+60919976,
+"2026-12-23T09:33:59.661000+00:00"
+],
+"eng/eng16.mp4": [
+60039177,
+"2026-12-23T09:34:16.438000+00:00"
+],
+"eng/eng17.mp4": [
+60615759,
+"2026-12-23T09:34:34.294000+00:00"
+],
+"eng/eng18.mp4": [
+58338448,
+"2026-12-23T09:34:52.543000+00:00"
+],
+"eng/eng19.mp4": [
+58795353,
+"2026-12-23T09:35:12.893000+00:00"
+],
+"eng/eng20.mp4": [
+52399028,
+"2026-12-23T09:35:32.585000+00:00"
+],
+"eng/eng21.mp4": [
+56309124,
+"2026-12-23T09:35:52.798000+00:00"
+],
+"eng/eng22.mp4": [
+60874995,
+"2026-12-23T09:36:14.572000+00:00"
+],
+"eng/eng23.mp4": [
+60003045,
+"2026-12-23T14:07:35.846000+00:00"
+],
+"eng/eng24.mp4": [
+55095743,
+"2026-12-23T14:07:53.167000+00:00"
+],
+"eng/eng25.mp4": [
+58267454,
+"2026-12-23T14:08:14.364000+00:00"
+],
+"eng/eng26.mp4": [
+60108581,
+"2026-12-23T14:08:34.549000+00:00"
+],
+"eng/eng27.mp4": [
+60602255,
+"2026-12-23T14:08:56.398000+00:00"
+],
+"eng/eng28.mp4": [
+60743678,
+"2026-12-23T14:09:17.634000+00:00"
+],
+"eng/eng29.mp4": [
+59465854,
+"2026-12-23T14:09:36.708000+00:00"
+],
+"eng/eng30.mp4": [
+53858155,
+"2026-12-23T14:09:55.410000+00:00"
+],
+"ep01.m4a": [
+5963411,
+"2026-12-22T12:41:12.926000+00:00"
+],
+"ep01.mp4": [
+71748071,
+"2026-12-22T15:36:43.083000+00:00"
+],
+"ep02.m4a": [
+6208253,
+"2026-12-22T12:49:29.725000+00:00"
+],
+"ep02.mp4": [
+65014163,
+"2026-12-22T15:45:12.114000+00:00"
+],
+"ep03.m4a": [
+5118226,
+"2026-12-22T14:13:18.448000+00:00"
+],
+"ep03.mp4": [
+56914430,
+"2026-12-22T15:53:21.814000+00:00"
+],
+"ep04.m4a": [
+4967921,
+"2026-12-22T11:35:16.543000+00:00"
+],
+"ep04.mp4": [
+62489934,
+"2026-12-22T16:00:52.652000+00:00"
+],
+"ep05.m4a": [
+5365099,
+"2026-12-22T14:27:39.617000+00:00"
+],
+"ep05.mp4": [
+61214711,
+"2026-12-22T16:08:20.994000+00:00"
+],
+"ep06.m4a": [
+5517155,
+"2026-12-22T14:34:39.839000+00:00"
+],
+"ep06.mp4": [
+60088893,
+"2026-12-22T16:29:36.583000+00:00"
+],
+"ep07.m4a": [
+4871492,
+"2026-12-22T11:50:50.222000+00:00"
+],
+"ep07.mp4": [
+55871405,
+"2026-12-22T16:37:15.995000+00:00"
+],
+"ep08.m4a": [
+5367149,
+"2026-12-22T14:49:45.524000+00:00"
+],
+"ep08.mp4": [
+68620845,
+"2026-12-22T16:44:08.225000+00:00"
+],
+"ep09.m4a": [
+5168715,
+"2026-12-22T12:04:26.341000+00:00"
+],
+"ep09.mp4": [
+64333344,
+"2026-12-22T16:51:24.077000+00:00"
+],
+"ep10.m4a": [
+5328591,
+"2026-12-22T12:12:06.158000+00:00"
+],
+"ep10.mp4": [
+62955008,
+"2026-12-22T16:58:49.694000+00:00"
+],
+"ep11.m4a": [
+5353098,
+"2026-12-22T12:19:37.688000+00:00"
+],
+"ep11.mp4": [
+61488737,
+"2026-12-22T17:53:22.715000+00:00"
+],
+"ep12.m4a": [
+5500242,
+"2026-12-22T15:10:30.026000+00:00"
+],
+"ep12.mp4": [
+68582102,
+"2026-12-22T18:01:11.343000+00:00"
+],
+"ep13.m4a": [
+6270053,
+"2026-12-22T17:15:36.104000+00:00"
+],
+"ep13.mp4": [
+70914937,
+"2026-12-22T17:15:42.162000+00:00"
+],
+"ep14.m4a": [
+5580437,
+"2026-12-22T17:23:57.902000+00:00"
+],
+"ep14.mp4": [
+61825817,
+"2026-12-22T17:24:02.754000+00:00"
+],
+"ep15.m4a": [
+5460202,
+"2026-12-22T18:11:11.354000+00:00"
+],
+"ep15.mp4": [
+63124133,
+"2026-12-22T18:11:15.242000+00:00"
+],
+"ep16.m4a": [
+5273652,
+"2026-12-22T17:31:27.471000+00:00"
+],
+"ep16.mp4": [
+55617039,
+"2026-12-22T17:31:33.048000+00:00"
+],
+"ep17.m4a": [
+4825671,
+"2026-12-22T17:38:52.191000+00:00"
+],
+"ep17.mp4": [
+59533768,
+"2026-12-22T17:38:56.973000+00:00"
+],
+"ep18.m4a": [
+5481915,
+"2026-12-22T18:17:18.963000+00:00"
+],
+"ep18.mp4": [
+51757513,
+"2026-12-22T18:17:22.964000+00:00"
+],
+"ep19.m4a": [
+4759137,
+"2026-12-22T17:45:49.063000+00:00"
+],
+"ep19.mp4": [
+54474985,
+"2026-12-22T17:45:53.983000+00:00"
+],
+"ep20.m4a": [
+5025883,
+"2026-12-22T18:23:05.329000+00:00"
+],
+"ep20.mp4": [
+57249931,
+"2026-12-22T18:23:08.952000+00:00"
+],
+"ep21.m4a": [
+4748126,
+"2026-12-22T18:28:54.757000+00:00"
+],
+"ep21.mp4": [
+49166926,
+"2026-12-22T18:28:58.289000+00:00"
+],
+"ep22.m4a": [
+5026517,
+"2026-12-22T18:34:20.271000+00:00"
+],
+"ep22.mp4": [
+53083798,
+"2026-12-22T18:34:24.188000+00:00"
+],
+"ep23.m4a": [
+4721851,
+"2026-12-22T18:42:45.917000+00:00"
+],
+"ep23.mp4": [
+56768122,
+"2026-12-22T18:42:51.264000+00:00"
+],
+"ep24.m4a": [
+3994403,
+"2026-12-22T18:47:05.366000+00:00"
+],
+"ep24.mp4": [
+66918933,
+"2026-12-22T18:47:10.148000+00:00"
+],
+"ep25.m4a": [
+5277761,
+"2026-12-23T00:52:07.954000+00:00"
+],
+"ep25.mp4": [
+67658794,
+"2026-12-23T00:52:13.932000+00:00"
+],
+"ep26.m4a": [
+4741725,
+"2026-12-23T00:58:14.835000+00:00"
+],
+"ep26.mp4": [
+59888830,
+"2026-12-23T00:58:20.406000+00:00"
+],
+"ep27.m4a": [
+4673817,
+"2026-12-23T01:03:47.734000+00:00"
+],
+"ep27.mp4": [
+44438813,
+"2026-12-23T01:03:52.517000+00:00"
+],
+"ep28.m4a": [
+4618678,
+"2026-12-23T01:09:16.104000+00:00"
+],
+"ep28.mp4": [
+56081682,
+"2026-12-23T01:09:21.240000+00:00"
+],
+"ep29.m4a": [
+4860723,
+"2026-12-23T01:14:58.316000+00:00"
+],
+"ep29.mp4": [
+67152636,
+"2026-12-23T01:15:03.291000+00:00"
+],
+"ep30.m4a": [
+4617759,
+"2026-12-23T02:52:34.005000+00:00"
+],
+"ep30.mp4": [
+45802960,
+"2026-12-23T02:52:38.644000+00:00"
+],
+"ep31.m4a": [
+5033993,
+"2026-12-23T02:58:34.683000+00:00"
+],
+"ep31.mp4": [
+47194635,
+"2026-12-23T02:58:39.938000+00:00"
+],
+"ep32.m4a": [
+4547610,
+"2026-12-23T01:21:30.580000+00:00"
+],
+"ep32.mp4": [
+54717533,
+"2026-12-23T01:21:35.182000+00:00"
+],
+"ep33.m4a": [
+5051165,
+"2026-12-23T01:28:22.801000+00:00"
+],
+"ep33.mp4": [
+78009819,
+"2026-12-23T01:28:28.126000+00:00"
+],
+"ep34.m4a": [
+4188023,
+"2026-12-23T01:35:41.263000+00:00"
+],
+"ep34.mp4": [
+55007093,
+"2026-12-23T01:35:46.656000+00:00"
+],
+"ep35.m4a": [
+4468814,
+"2026-12-23T01:42:19.222000+00:00"
+],
+"ep35.mp4": [
+54320649,
+"2026-12-23T01:42:24.660000+00:00"
+],
+"ep36.m4a": [
+4406429,
+"2026-12-23T01:49:24.689000+00:00"
+],
+"ep36.mp4": [
+51553493,
+"2026-12-23T01:49:31.427000+00:00"
+],
+"ep37.m4a": [
+4902655,
+"2026-12-23T01:57:26.889000+00:00"
+],
+"ep37.mp4": [
+59031678,
+"2026-12-23T01:57:32.414000+00:00"
+],
+"ep38.m4a": [
+4396939,
+"2026-12-23T03:04:32.858000+00:00"
+],
+"ep38.mp4": [
+66981589,
+"2026-12-23T03:04:38.233000+00:00"
+],
+"ep39.m4a": [
+5447153,
+"2026-12-23T02:21:09.356000+00:00"
+],
+"ep39.mp4": [
+58870611,
+"2026-12-23T02:21:13.639000+00:00"
+],
+"ep40.m4a": [
+4817805,
+"2026-12-23T03:10:21.654000+00:00"
+],
+"ep40.mp4": [
+48992843,
+"2026-12-23T03:10:26.948000+00:00"
+],
+"ep41.m4a": [
+4756702,
+"2026-12-23T02:03:32.973000+00:00"
+],
+"ep41.mp4": [
+55489941,
+"2026-12-23T02:03:38.204000+00:00"
+],
+"ep42.m4a": [
+4686093,
+"2026-12-23T02:08:59.436000+00:00"
+],
+"ep42.mp4": [
+41880982,
+"2026-12-23T02:09:02.871000+00:00"
+],
+"ep43.m4a": [
+4148860,
+"2026-12-23T02:14:21.438000+00:00"
+],
+"ep43.mp4": [
+55900774,
+"2026-12-23T02:14:26.428000+00:00"
+],
+"ep44.m4a": [
+4699659,
+"2026-12-23T02:27:35.040000+00:00"
+],
+"ep44.mp4": [
+65353603,
+"2026-12-23T02:27:39.800000+00:00"
+],
+"ep45.m4a": [
+4871118,
+"2026-12-23T02:33:25.171000+00:00"
+],
+"ep45.mp4": [
+60798602,
+"2026-12-23T02:33:31.543000+00:00"
+],
+"ep46.m4a": [
+5006866,
+"2026-12-23T02:39:19.199000+00:00"
+],
+"ep46.mp4": [
+56150206,
+"2026-12-23T02:39:22.744000+00:00"
+],
+"ep47.m4a": [
+4770189,
+"2026-12-23T02:45:12.072000+00:00"
+],
+"ep47.mp4": [
+60263297,
+"2026-12-23T02:45:15.947000+00:00"
+],
+"ep48.m4a": [
+4912540,
+"2026-12-23T03:16:09.701000+00:00"
+],
+"ep48.mp4": [
+52360288,
+"2026-12-23T03:16:14.877000+00:00"
+],
+"hi/ep01.m4a": [
+5480696,
+"2026-12-23T06:01:24.510000+00:00"
+],
+"hi/ep01.mp4": [
+66968734,
+"2026-12-23T06:01:29.568000+00:00"
+],
+"hi/ep02.m4a": [
+5699869,
+"2026-12-23T06:01:43.626000+00:00"
+],
+"hi/ep02.mp4": [
+62337499,
+"2026-12-23T06:01:50.403000+00:00"
+],
+"hi/ep03.m4a": [
+4859573,
+"2026-12-23T06:02:07.005000+00:00"
+],
+"hi/ep03.mp4": [
+53730872,
+"2026-12-23T06:02:11.954000+00:00"
+],
+"hi/ep04.m4a": [
+4441831,
+"2026-12-23T06:02:26.206000+00:00"
+],
+"hi/ep04.mp4": [
+59384926,
+"2026-12-23T06:02:30.591000+00:00"
+],
+"hi/ep05.m4a": [
+4657358,
+"2026-12-23T06:02:44.562000+00:00"
+],
+"hi/ep05.mp4": [
+57077979,
+"2026-12-23T06:02:50.122000+00:00"
+],
+"hi/ep06.m4a": [
+4976377,
+"2026-12-23T06:05:00.629000+00:00"
+],
+"hi/ep06.mp4": [
+55669558,
+"2026-12-23T06:05:06.149000+00:00"
+],
+"hi/ep07.m4a": [
+4654634,
+"2026-12-23T06:05:23.039000+00:00"
+],
+"hi/ep07.mp4": [
+54432783,
+"2026-12-23T06:05:27.168000+00:00"
+],
+"hi/ep08.m4a": [
+5016703,
+"2026-12-23T06:05:42.963000+00:00"
+],
+"hi/ep08.mp4": [
+64850361,
+"2026-12-23T06:05:47.254000+00:00"
+],
+"hi/ep09.m4a": [
+4586097,
+"2026-12-23T06:06:01.820000+00:00"
+],
+"hi/ep09.mp4": [
+60717190,
+"2026-12-23T06:06:06.029000+00:00"
+],
+"hi/ep10.m4a": [
+4933371,
+"2026-12-23T06:06:21.874000+00:00"
+],
+"hi/ep10.mp4": [
+60495705,
+"2026-12-23T06:06:26.086000+00:00"
+],
+"hi/ep11.m4a": [
+4778940,
+"2026-12-23T08:07:59.562000+00:00"
+],
+"hi/ep11.mp4": [
+57496728,
+"2026-12-23T08:08:04.658000+00:00"
+],
+"hi/ep12.m4a": [
+4962746,
+"2026-12-23T08:08:25.417000+00:00"
+],
+"hi/ep12.mp4": [
+64768050,
+"2026-12-23T08:08:31.683000+00:00"
+],
+"hi/work/b0912.tar": [
+15462912,
+"2026-12-14T02:26:21.436000+00:00"
+],
+"hi/work/bfill.tar": [
+19584000,
+"2026-12-14T02:34:36.654000+00:00"
+],
+"hi/work/ep01/N-priya/l00.wav": [
+271916,
+"2026-12-13T14:46:25.439000+00:00"
+],
+"hi/work/ep01/N-priya/l01.wav": [
+301386,
+"2026-12-13T14:46:26.444000+00:00"
+],
+"hi/work/ep01/N-priya/l11.wav": [
+682950,
+"2026-12-13T14:46:39.370000+00:00"
+],
+"hi/work/ep01/N-priya/l18.wav": [
+648314,
+"2026-12-13T14:46:50.877000+00:00"
+],
+"hi/work/ep01/N-priya/l19.wav": [
+215596,
+"2026-12-13T14:46:50.478000+00:00"
+],
+"hi/work/ep01/N-ritu/l00.wav": [
+234978,
+"2026-12-13T14:46:25.536000+00:00"
+],
+"hi/work/ep01/N-ritu/l01.wav": [
+301484,
+"2026-12-13T14:46:27.362000+00:00"
+],
+"hi/work/ep01/N-ritu/l11.wav": [
+548140,
+"2026-12-13T14:46:39.293000+00:00"
+],
+"hi/work/ep01/N-ritu/l18.wav": [
+555420,
+"2026-12-13T14:46:51.620000+00:00"
+],
+"hi/work/ep01/N-ritu/l19.wav": [
+178066,
+"2026-12-13T14:46:52.069000+00:00"
+],
+"hi/work/ep01/T-kavya/l02.wav": [
+370256,
+"2026-12-13T14:46:29.083000+00:00"
+],
+"hi/work/ep01/T-kavya/l03.wav": [
+129248,
+"2026-12-13T14:46:28.738000+00:00"
+],
+"hi/work/ep01/T-kavya/l05.wav": [
+337722,
+"2026-12-13T14:46:32.279000+00:00"
+],
+"hi/work/ep01/T-kavya/l07.wav": [
+94670,
+"2026-12-13T14:46:33.874000+00:00"
+],
+"hi/work/ep01/T-kavya/l09.wav": [
+47448,
+"2026-12-13T14:46:35.511000+00:00"
+],
+"hi/work/ep01/T-kavya/l12.wav": [
+115050,
+"2026-12-13T14:46:38.245000+00:00"
+],
+"hi/work/ep01/T-kavya/l14.wav": [
+128904,
+"2026-12-13T14:46:42.078000+00:00"
+],
+"hi/work/ep01/T-kavya/l16.wav": [
+568076,
+"2026-12-13T14:46:47.378000+00:00"
+],
+"hi/work/ep01/T-suhani/l02.wav": [
+291012,
+"2026-12-13T14:46:28.655000+00:00"
+],
+"hi/work/ep01/T-suhani/l03.wav": [
+136038,
+"2026-12-13T14:46:29.970000+00:00"
+],
+"hi/work/ep01/T-suhani/l05.wav": [
+379780,
+"2026-12-13T14:46:32.797000+00:00"
+],
+"hi/work/ep01/T-suhani/l07.wav": [
+103268,
+"2026-12-13T14:46:34.192000+00:00"
+],
+"hi/work/ep01/T-suhani/l09.wav": [
+80038,
+"2026-12-13T14:46:36.056000+00:00"
+],
+"hi/work/ep01/T-suhani/l12.wav": [
+111650,
+"2026-12-13T14:46:39.479000+00:00"
+],
+"hi/work/ep01/T-suhani/l14.wav": [
+110320,
+"2026-12-13T14:46:42.131000+00:00"
+],
+"hi/work/ep01/T-suhani/l16.wav": [
+523928,
+"2026-12-13T14:46:47.436000+00:00"
+],
+"hi/work/ep01/W-aditya/l04.wav": [
+105760,
+"2026-12-13T14:46:30.393000+00:00"
+],
+"hi/work/ep01/W-aditya/l06.wav": [
+113158,
+"2026-12-13T14:46:33.018000+00:00"
+],
+"hi/work/ep01/W-aditya/l08.wav": [
+83448,
+"2026-12-13T14:46:34.975000+00:00"
+],
+"hi/work/ep01/W-aditya/l10.wav": [
+95744,
+"2026-12-13T14:46:36.548000+00:00"
+],
+"hi/work/ep01/W-aditya/l13.wav": [
+243714,
+"2026-12-13T14:46:41.036000+00:00"
+],
+"hi/work/ep01/W-aditya/l15.wav": [
+563184,
+"2026-12-13T14:46:45.271000+00:00"
+],
+"hi/work/ep01/W-aditya/l17.wav": [
+267266,
+"2026-12-13T14:46:48.609000+00:00"
+],
+"hi/work/ep01/W-anand/l04.wav": [
+70126,
+"2026-12-13T14:46:30.775000+00:00"
+],
+"hi/work/ep01/W-anand/l06.wav": [
+103572,
+"2026-12-13T14:46:33.601000+00:00"
+],
+"hi/work/ep01/W-anand/l08.wav": [
+79030,
+"2026-12-13T14:46:35.164000+00:00"
+],
+"hi/work/ep01/W-anand/l10.wav": [
+80786,
+"2026-12-13T14:46:37.066000+00:00"
+],
+"hi/work/ep01/W-anand/l13.wav": [
+185878,
+"2026-12-13T14:46:40.887000+00:00"
+],
+"hi/work/ep01/W-anand/l15.wav": [
+473496,
+"2026-12-13T14:46:44.626000+00:00"
+],
+"hi/work/ep01/W-anand/l17.wav": [
+212692,
+"2026-12-13T14:46:48.996000+00:00"
+],
+"hi/work/ep01/W-rohan/l04.wav": [
+74930,
+"2026-12-13T14:46:29.754000+00:00"
+],
+"hi/work/ep01/W-rohan/l06.wav": [
+112582,
+"2026-12-13T14:46:31.897000+00:00"
+],
+"hi/work/ep01/W-rohan/l08.wav": [
+70668,
+"2026-12-13T14:46:34.539000+00:00"
+],
+"hi/work/ep01/W-rohan/l10.wav": [
+85496,
+"2026-12-13T14:46:36.187000+00:00"
+],
+"hi/work/ep01/W-rohan/l13.wav": [
+230362,
+"2026-12-13T14:46:40.962000+00:00"
+],
+"hi/work/ep01/W-rohan/l15.wav": [
+495776,
+"2026-12-13T14:46:43.986000+00:00"
+],
+"hi/work/ep01/W-rohan/l17.wav": [
+221808,
+"2026-12-13T14:46:46.901000+00:00"
+],
+"hi/work/ep02/B-rahul/l19.wav": [
+94252,
+"2026-12-14T02:29:54.472000+00:00"
+],
+"hi/work/ep02/M-simran/l20.wav": [
+65580,
+"2026-12-14T02:29:56.143000+00:00"
+],
+"hi/work/ep02/N-priya/l00.wav": [
+431252,
+"2026-12-13T19:43:29.469000+00:00"
+],
+"hi/work/ep02/N-priya/l01.wav": [
+394796,
+"2026-12-13T19:43:31.599000+00:00"
+],
+"hi/work/ep02/N-priya/l02.wav": [
+167264,
+"2026-12-13T19:43:32.830000+00:00"
+],
+"hi/work/ep02/N-priya/l06.wav": [
+234882,
+"2026-12-13T19:43:39.547000+00:00"
+],
+"hi/work/ep02/N-priya/l15.wav": [
+344724,
+"2026-12-13T19:43:54.203000+00:00"
+],
+"hi/work/ep02/N-priya/l17.wav": [
+840852,
+"2026-12-13T19:43:58.641000+00:00"
+],
+"hi/work/ep02/N-priya/l18.wav": [
+490336,
+"2026-12-14T02:29:52.803000+00:00"
+],
+"hi/work/ep02/N-priya/l24.wav": [
+203616,
+"2026-12-14T02:30:05.691000+00:00"
+],
+"hi/work/ep02/T-kavya/l03.wav": [
+234100,
+"2026-12-13T19:43:34.597000+00:00"
+],
+"hi/work/ep02/T-kavya/l04.wav": [
+292034,
+"2026-12-13T19:43:36.571000+00:00"
+],
+"hi/work/ep02/T-kavya/l05.wav": [
+123700,
+"2026-12-13T19:43:37.760000+00:00"
+],
+"hi/work/ep02/T-kavya/l07.wav": [
+449514,
+"2026-12-13T19:43:42.263000+00:00"
+],
+"hi/work/ep02/T-kavya/l09.wav": [
+74408,
+"2026-12-13T19:43:44.290000+00:00"
+],
+"hi/work/ep02/T-kavya/l11.wav": [
+144182,
+"2026-12-13T19:43:46.590000+00:00"
+],
+"hi/work/ep02/T-kavya/l13.wav": [
+113984,
+"2026-12-13T19:43:50.689000+00:00"
+],
+"hi/work/ep02/T-kavya/l16.wav": [
+40822,
+"2026-12-13T19:43:54.931000+00:00"
+],
+"hi/work/ep02/T-kavya/l21.wav": [
+69732,
+"2026-12-14T02:29:57.747000+00:00"
+],
+"hi/work/ep02/T-kavya/l22.wav": [
+187794,
+"2026-12-14T02:30:01.071000+00:00"
+],
+"hi/work/ep02/W-anand/l08.wav": [
+85502,
+"2026-12-13T19:43:43.384000+00:00"
+],
+"hi/work/ep02/W-anand/l10.wav": [
+126454,
+"2026-12-13T19:43:45.334000+00:00"
+],
+"hi/work/ep02/W-anand/l12.wav": [
+508950,
+"2026-12-13T19:43:49.360000+00:00"
+],
+"hi/work/ep02/W-anand/l14.wav": [
+216482,
+"2026-12-13T19:43:52.375000+00:00"
+],
+"hi/work/ep02/W-anand/l23.wav": [
+62744,
+"2026-12-14T02:30:02.963000+00:00"
+],
+"hi/work/ep03/N-priya/l00.wav": [
+408416,
+"2026-12-13T19:43:29.314000+00:00"
+],
+"hi/work/ep03/N-priya/l01.wav": [
+308372,
+"2026-12-13T19:43:31.099000+00:00"
+],
+"hi/work/ep03/N-priya/l02.wav": [
+167264,
+"2026-12-13T19:43:32.370000+00:00"
+],
+"hi/work/ep03/N-priya/l07.wav": [
+312876,
+"2026-12-13T19:43:40.651000+00:00"
+],
+"hi/work/ep03/N-priya/l08.wav": [
+399302,
+"2026-12-13T19:43:42.812000+00:00"
+],
+"hi/work/ep03/N-priya/l18.wav": [
+422138,
+"2026-12-13T19:43:54.611000+00:00"
+],
+"hi/work/ep03/N-priya/l22.wav": [
+135418,
+"2026-12-14T02:30:25.076000+00:00"
+],
+"hi/work/ep03/N-priya/l25.wav": [
+326496,
+"2026-12-14T02:30:33.304000+00:00"
+],
+"hi/work/ep03/N-priya/l26.wav": [
+449376,
+"2026-12-14T02:30:36.254000+00:00"
+],
+"hi/work/ep03/N-priya/l27.wav": [
+199110,
+"2026-12-14T02:30:38.241000+00:00"
+],
+"hi/work/ep03/T-kavya/l03.wav": [
+390906,
+"2026-12-13T19:43:34.742000+00:00"
+],
+"hi/work/ep03/T-kavya/l05.wav": [
+119036,
+"2026-12-13T19:43:37.847000+00:00"
+],
+"hi/work/ep03/T-kavya/l10.wav": [
+62262,
+"2026-12-13T19:43:44.639000+00:00"
+],
+"hi/work/ep03/T-kavya/l11.wav": [
+85288,
+"2026-12-13T19:43:45.591000+00:00"
+],
+"hi/work/ep03/T-kavya/l12.wav": [
+77624,
+"2026-12-13T19:43:46.654000+00:00"
+],
+"hi/work/ep03/T-kavya/l13.wav": [
+141122,
+"2026-12-13T19:43:47.821000+00:00"
+],
+"hi/work/ep03/T-kavya/l14.wav": [
+40808,
+"2026-12-13T19:43:48.577000+00:00"
+],
+"hi/work/ep03/T-kavya/l16.wav": [
+88344,
+"2026-12-13T19:43:51.273000+00:00"
+],
+"hi/work/ep03/T-kavya/l19.wav": [
+88344,
+"2026-12-13T19:43:56.148000+00:00"
+],
+"hi/work/ep03/T-kavya/l23.wav": [
+247776,
+"2026-12-14T02:30:27.816000+00:00"
+],
+"hi/work/ep03/W-anand/l04.wav": [
+308504,
+"2026-12-13T19:43:36.522000+00:00"
+],
+"hi/work/ep03/W-anand/l06.wav": [
+80946,
+"2026-12-13T19:43:38.835000+00:00"
+],
+"hi/work/ep03/W-anand/l09.wav": [
+80946,
+"2026-12-13T19:43:43.779000+00:00"
+],
+"hi/work/ep03/W-anand/l15.wav": [
+190762,
+"2026-12-13T19:43:50.279000+00:00"
+],
+"hi/work/ep03/W-anand/l17.wav": [
+80946,
+"2026-12-13T19:43:52.470000+00:00"
+],
+"hi/work/ep03/W-anand/l20.wav": [
+52786,
+"2026-12-13T19:43:56.994000+00:00"
+],
+"hi/work/ep03/W-anand/l21.wav": [
+413182,
+"2026-12-14T02:30:23.261000+00:00"
+],
+"hi/work/ep03/W-anand/l24.wav": [
+331778,
+"2026-12-14T02:30:30.274000+00:00"
+],
+"hi/work/ep04/B-rahul/l19.wav": [
+286764,
+"2026-12-13T19:43:56.389000+00:00"
+],
+"hi/work/ep04/M-simran/l18.wav": [
+118828,
+"2026-12-13T19:43:54.686000+00:00"
+],
+"hi/work/ep04/M-simran/l20.wav": [
+241708,
+"2026-12-13T19:43:57.962000+00:00"
+],
+"hi/work/ep04/M-simran/l21.wav": [
+237612,
+"2026-12-14T02:30:45.797000+00:00"
+],
+"hi/work/ep04/N-priya/l00.wav": [
+294784,
+"2026-12-13T19:43:29.200000+00:00"
+],
+"hi/work/ep04/N-priya/l07.wav": [
+276296,
+"2026-12-13T19:43:38.670000+00:00"
+],
+"hi/work/ep04/N-priya/l08.wav": [
+199110,
+"2026-12-13T19:43:40.115000+00:00"
+],
+"hi/work/ep04/N-priya/l12.wav": [
+358444,
+"2026-12-13T19:43:44.553000+00:00"
+],
+"hi/work/ep04/N-priya/l16.wav": [
+353836,
+"2026-12-13T19:43:51.430000+00:00"
+],
+"hi/work/ep04/N-priya/l17.wav": [
+454256,
+"2026-12-13T19:43:53.649000+00:00"
+],
+"hi/work/ep04/N-priya/l22.wav": [
+472212,
+"2026-12-14T02:30:48.754000+00:00"
+],
+"hi/work/ep04/N-priya/l23.wav": [
+202924,
+"2026-12-14T02:30:50.807000+00:00"
+],
+"hi/work/ep04/N-priya/l26.wav": [
+162656,
+"2026-12-14T02:30:57.535000+00:00"
+],
+"hi/work/ep04/T-kavya/l01.wav": [
+84042,
+"2026-12-13T19:43:30.204000+00:00"
+],
+"hi/work/ep04/T-kavya/l03.wav": [
+264198,
+"2026-12-13T19:43:33.016000+00:00"
+],
+"hi/work/ep04/T-kavya/l04.wav": [
+77172,
+"2026-12-13T19:43:33.934000+00:00"
+],
+"hi/work/ep04/T-kavya/l05.wav": [
+214926,
+"2026-12-13T19:43:35.705000+00:00"
+],
+"hi/work/ep04/T-kavya/l06.wav": [
+170266,
+"2026-12-13T19:43:37.064000+00:00"
+],
+"hi/work/ep04/T-kavya/l10.wav": [
+58558,
+"2026-12-13T19:43:41.943000+00:00"
+],
+"hi/work/ep04/T-kavya/l13.wav": [
+69732,
+"2026-12-13T19:43:45.403000+00:00"
+],
+"hi/work/ep04/T-kavya/l24.wav": [
+218806,
+"2026-12-14T02:30:53.005000+00:00"
+],
+"hi/work/ep04/W-anand/l02.wav": [
+31556,
+"2026-12-13T19:43:30.925000+00:00"
+],
+"hi/work/ep04/W-anand/l09.wav": [
+71846,
+"2026-12-13T19:43:41.009000+00:00"
+],
+"hi/work/ep04/W-anand/l11.wav": [
+58458,
+"2026-12-13T19:43:42.711000+00:00"
+],
+"hi/work/ep04/W-anand/l14.wav": [
+586124,
+"2026-12-13T19:43:48.350000+00:00"
+],
+"hi/work/ep04/W-anand/l15.wav": [
+131016,
+"2026-12-13T19:43:49.392000+00:00"
+],
+"hi/work/ep04/W-anand/l25.wav": [
+298656,
+"2026-12-14T02:30:55.708000+00:00"
+],
+"hi/work/ep05/N-priya/l00.wav": [
+581370,
+"2026-12-13T19:43:30.971000+00:00"
+],
+"hi/work/ep05/N-priya/l01.wav": [
+240070,
+"2026-12-13T19:43:32.483000+00:00"
+],
+"hi/work/ep05/N-priya/l02.wav": [
+549524,
+"2026-12-13T19:43:35.213000+00:00"
+],
+"hi/work/ep05/N-priya/l03.wav": [
+153542,
+"2026-12-13T19:43:36.350000+00:00"
+],
+"hi/work/ep05/N-priya/l04.wav": [
+540410,
+"2026-12-13T19:43:39.035000+00:00"
+],
+"hi/work/ep05/N-priya/l06.wav": [
+271916,
+"2026-12-13T19:43:41.901000+00:00"
+],
+"hi/work/ep05/N-priya/l13.wav": [
+413612,
+"2026-12-13T19:43:50.757000+00:00"
+],
+"hi/work/ep05/N-priya/l16.wav": [
+585978,
+"2026-12-13T19:43:55.223000+00:00"
+],
+"hi/work/ep05/N-priya/l19.wav": [
+335262,
+"2026-12-14T02:31:07.582000+00:00"
+],
+"hi/work/ep05/N-priya/l20.wav": [
+385684,
+"2026-12-14T02:31:10.274000+00:00"
+],
+"hi/work/ep05/N-priya/l21.wav": [
+189996,
+"2026-12-14T02:31:12.201000+00:00"
+],
+"hi/work/ep05/T-kavya/l05.wav": [
+141502,
+"2026-12-13T19:43:40.336000+00:00"
+],
+"hi/work/ep05/T-kavya/l08.wav": [
+114396,
+"2026-12-13T19:43:44.205000+00:00"
+],
+"hi/work/ep05/T-kavya/l10.wav": [
+80906,
+"2026-12-13T19:43:45.928000+00:00"
+],
+"hi/work/ep05/T-kavya/l14.wav": [
+73568,
+"2026-12-13T19:43:51.781000+00:00"
+],
+"hi/work/ep05/T-kavya/l17.wav": [
+230812,
+"2026-12-13T19:43:56.867000+00:00"
+],
+"hi/work/ep05/W-anand/l07.wav": [
+148730,
+"2026-12-13T19:43:43.045000+00:00"
+],
+"hi/work/ep05/W-anand/l09.wav": [
+27350,
+"2026-12-13T19:43:44.943000+00:00"
+],
+"hi/work/ep05/W-anand/l11.wav": [
+112806,
+"2026-12-13T19:43:46.870000+00:00"
+],
+"hi/work/ep05/W-anand/l12.wav": [
+244898,
+"2026-12-13T19:43:48.471000+00:00"
+],
+"hi/work/ep05/W-anand/l15.wav": [
+34508,
+"2026-12-13T19:43:52.449000+00:00"
+],
+"hi/work/ep05/W-anand/l18.wav": [
+281200,
+"2026-12-14T02:31:04.268000+00:00"
+],
+"hi/work/ep06/K-suhani/l21.wav": [
+237312,
+"2026-12-14T02:31:29.399000+00:00"
+],
+"hi/work/ep06/N-priya/l00.wav": [
+571772,
+"2026-12-13T19:43:31.786000+00:00"
+],
+"hi/work/ep06/N-priya/l02.wav": [
+322172,
+"2026-12-13T19:43:34.944000+00:00"
+],
+"hi/work/ep06/N-priya/l04.wav": [
+603716,
+"2026-12-13T19:43:40.414000+00:00"
+],
+"hi/work/ep06/N-priya/l11.wav": [
+494944,
+"2026-12-13T19:43:48.969000+00:00"
+],
+"hi/work/ep06/N-priya/l14.wav": [
+472212,
+"2026-12-13T19:43:54.042000+00:00"
+],
+"hi/work/ep06/N-priya/l15.wav": [
+449376,
+"2026-12-13T19:43:56.310000+00:00"
+],
+"hi/work/ep06/N-priya/l16.wav": [
+144532,
+"2026-12-13T19:43:57.406000+00:00"
+],
+"hi/work/ep06/N-priya/l17.wav": [
+317382,
+"2026-12-14T02:31:19.402000+00:00"
+],
+"hi/work/ep06/N-priya/l20.wav": [
+267412,
+"2026-12-14T02:31:27.190000+00:00"
+],
+"hi/work/ep06/N-priya/l23.wav": [
+230956,
+"2026-12-14T02:31:33.214000+00:00"
+],
+"hi/work/ep06/T-kavya/l01.wav": [
+152164,
+"2026-12-13T19:43:33.099000+00:00"
+],
+"hi/work/ep06/T-kavya/l03.wav": [
+427908,
+"2026-12-13T19:43:37.453000+00:00"
+],
+"hi/work/ep06/T-kavya/l06.wav": [
+95784,
+"2026-12-13T19:43:42.252000+00:00"
+],
+"hi/work/ep06/T-kavya/l09.wav": [
+47844,
+"2026-12-13T19:43:45.166000+00:00"
+],
+"hi/work/ep06/T-kavya/l12.wav": [
+107924,
+"2026-12-13T19:43:50.057000+00:00"
+],
+"hi/work/ep06/T-kavya/l18.wav": [
+266172,
+"2026-12-14T02:31:21.942000+00:00"
+],
+"hi/work/ep06/T-kavya/l22.wav": [
+63220,
+"2026-12-14T02:31:31.082000+00:00"
+],
+"hi/work/ep06/W-anand/l05.wav": [
+53644,
+"2026-12-13T19:43:41.200000+00:00"
+],
+"hi/work/ep06/W-anand/l07.wav": [
+103704,
+"2026-12-13T19:43:43.321000+00:00"
+],
+"hi/work/ep06/W-anand/l08.wav": [
+140118,
+"2026-12-13T19:43:44.367000+00:00"
+],
+"hi/work/ep06/W-anand/l10.wav": [
+85502,
+"2026-12-13T19:43:46.605000+00:00"
+],
+"hi/work/ep06/W-anand/l13.wav": [
+231130,
+"2026-12-13T19:43:51.635000+00:00"
+],
+"hi/work/ep06/W-anand/l19.wav": [
+399524,
+"2026-12-14T02:31:24.983000+00:00"
+],
+"hi/work/ep07/M-simran/l13.wav": [
+233516,
+"2026-12-13T19:43:54.316000+00:00"
+],
+"hi/work/ep07/M-simran/l14.wav": [
+348204,
+"2026-12-13T19:43:56.343000+00:00"
+],
+"hi/work/ep07/M-simran/l15.wav": [
+151596,
+"2026-12-13T19:43:57.530000+00:00"
+],
+"hi/work/ep07/N-priya/l00.wav": [
+585978,
+"2026-12-13T19:43:31.675000+00:00"
+],
+"hi/work/ep07/N-priya/l02.wav": [
+271916,
+"2026-12-13T19:43:35.338000+00:00"
+],
+"hi/work/ep07/N-priya/l03.wav": [
+326598,
+"2026-12-13T19:43:37.109000+00:00"
+],
+"hi/work/ep07/N-priya/l04.wav": [
+367456,
+"2026-12-13T19:43:39.017000+00:00"
+],
+"hi/work/ep07/N-priya/l05.wav": [
+394796,
+"2026-12-13T19:43:41.061000+00:00"
+],
+"hi/work/ep07/N-priya/l10.wav": [
+435756,
+"2026-12-13T19:43:48.311000+00:00"
+],
+"hi/work/ep07/N-priya/l11.wav": [
+504058,
+"2026-12-13T19:43:51.191000+00:00"
+],
+"hi/work/ep07/N-priya/l12.wav": [
+275714,
+"2026-12-13T19:43:52.824000+00:00"
+],
+"hi/work/ep07/N-priya/l22.wav": [
+189996,
+"2026-12-14T02:32:02.970000+00:00"
+],
+"hi/work/ep07/T-kavya/l01.wav": [
+302594,
+"2026-12-13T19:43:33.695000+00:00"
+],
+"hi/work/ep07/T-kavya/l06.wav": [
+311758,
+"2026-12-13T19:43:43.219000+00:00"
+],
+"hi/work/ep07/T-kavya/l08.wav": [
+122792,
+"2026-12-13T19:43:45.277000+00:00"
+],
+"hi/work/ep07/T-kavya/l16.wav": [
+95784,
+"2026-12-14T02:31:49.046000+00:00"
+],
+"hi/work/ep07/T-kavya/l18.wav": [
+218664,
+"2026-12-14T02:31:53.744000+00:00"
+],
+"hi/work/ep07/T-kavya/l20.wav": [
+192760,
+"2026-12-14T02:31:59.304000+00:00"
+],
+"hi/work/ep07/W-anand/l07.wav": [
+44540,
+"2026-12-13T19:43:43.950000+00:00"
+],
+"hi/work/ep07/W-anand/l09.wav": [
+31588,
+"2026-12-13T19:43:45.990000+00:00"
+],
+"hi/work/ep07/W-anand/l17.wav": [
+40602,
+"2026-12-14T02:31:50.542000+00:00"
+],
+"hi/work/ep07/W-anand/l19.wav": [
+567920,
+"2026-12-14T02:31:57.093000+00:00"
+],
+"hi/work/ep07/W-anand/l21.wav": [
+108260,
+"2026-12-14T02:32:01.003000+00:00"
+],
+"hi/work/ep08/N-priya/l00.wav": [
+331104,
+"2026-12-13T19:43:31.615000+00:00"
+],
+"hi/work/ep08/N-priya/l01.wav": [
+276750,
+"2026-12-13T19:43:33.233000+00:00"
+],
+"hi/work/ep08/N-priya/l02.wav": [
+390292,
+"2026-12-13T19:43:35.405000+00:00"
+],
+"hi/work/ep08/N-priya/l03.wav": [
+281030,
+"2026-12-13T19:43:37.172000+00:00"
+],
+"hi/work/ep08/N-priya/l06.wav": [
+163338,
+"2026-12-13T19:43:41.146000+00:00"
+],
+"hi/work/ep08/N-priya/l07.wav": [
+271916,
+"2026-12-13T19:43:42.741000+00:00"
+],
+"hi/work/ep08/N-priya/l08.wav": [
+226452,
+"2026-12-13T19:43:44.208000+00:00"
+],
+"hi/work/ep08/N-priya/l09.wav": [
+294650,
+"2026-12-13T19:43:46.050000+00:00"
+],
+"hi/work/ep08/N-priya/l11.wav": [
+262804,
+"2026-12-13T19:43:49.373000+00:00"
+],
+"hi/work/ep08/N-priya/l12.wav": [
+358342,
+"2026-12-13T19:43:51.325000+00:00"
+],
+"hi/work/ep08/N-priya/l17.wav": [
+217338,
+"2026-12-13T19:43:57.998000+00:00"
+],
+"hi/work/ep08/N-priya/l19.wav": [
+267412,
+"2026-12-14T02:32:13.032000+00:00"
+],
+"hi/work/ep08/N-priya/l21.wav": [
+326598,
+"2026-12-14T02:32:17.278000+00:00"
+],
+"hi/work/ep08/N-priya/l22.wav": [
+449376,
+"2026-12-14T02:32:20.253000+00:00"
+],
+"hi/work/ep08/N-priya/l23.wav": [
+217338,
+"2026-12-14T02:32:22.330000+00:00"
+],
+"hi/work/ep08/N-priya/l24.wav": [
+303764,
+"2026-12-14T02:32:24.874000+00:00"
+],
+"hi/work/ep08/T-kavya/l04.wav": [
+195762,
+"2026-12-13T19:43:39.121000+00:00"
+],
+"hi/work/ep08/T-kavya/l13.wav": [
+129304,
+"2026-12-13T19:43:52.547000+00:00"
+],
+"hi/work/ep08/T-kavya/l14.wav": [
+178614,
+"2026-12-13T19:43:53.976000+00:00"
+],
+"hi/work/ep08/T-kavya/l20.wav": [
+88970,
+"2026-12-14T02:32:14.809000+00:00"
+],
+"hi/work/ep08/W-anand/l05.wav": [
+44540,
+"2026-12-13T19:43:39.857000+00:00"
+],
+"hi/work/ep08/W-anand/l10.wav": [
+199280,
+"2026-12-13T19:43:47.749000+00:00"
+],
+"hi/work/ep08/W-anand/l15.wav": [
+176522,
+"2026-12-13T19:43:55.513000+00:00"
+],
+"hi/work/ep08/W-anand/l16.wav": [
+121906,
+"2026-12-13T19:43:56.569000+00:00"
+],
+"hi/work/ep08/W-anand/l18.wav": [
+399524,
+"2026-12-14T02:32:10.437000+00:00"
+],
+"hi/work/ep09/B-rahul/l17.wav": [
+176172,
+"2026-12-13T19:43:56.381000+00:00"
+],
+"hi/work/ep09/N-priya/l00.wav": [
+385786,
+"2026-12-13T19:43:31.965000+00:00"
+],
+"hi/work/ep09/N-priya/l01.wav": [
+422138,
+"2026-12-13T19:43:34.195000+00:00"
+],
+"hi/work/ep09/N-priya/l02.wav": [
+199110,
+"2026-12-13T19:43:35.528000+00:00"
+],
+"hi/work/ep09/N-priya/l03.wav": [
+98964,
+"2026-12-13T19:43:36.619000+00:00"
+],
+"hi/work/ep09/N-priya/l04.wav": [
+281030,
+"2026-12-13T19:43:38.638000+00:00"
+],
+"hi/work/ep09/N-priya/l11.wav": [
+112582,
+"2026-12-13T19:43:47.801000+00:00"
+],
+"hi/work/ep09/N-priya/l12.wav": [
+212730,
+"2026-12-13T19:43:49.256000+00:00"
+],
+"hi/work/ep09/N-priya/l14.wav": [
+203616,
+"2026-12-13T19:43:51.518000+00:00"
+],
+"hi/work/ep09/N-priya/l16.wav": [
+508564,
+"2026-12-13T19:43:55.030000+00:00"
+],
+"hi/work/ep09/N-priya/l19.wav": [
+381178,
+"2026-12-14T02:32:32.303000+00:00"
+],
+"hi/work/ep09/N-priya/l20.wav": [
+258298,
+"2026-12-14T02:32:34.628000+00:00"
+],
+"hi/work/ep09/N-priya/l21.wav": [
+508564,
+"2026-12-14T02:32:37.875000+00:00"
+],
+"hi/work/ep09/N-priya/l24.wav": [
+217338,
+"2026-12-14T02:32:44.496000+00:00"
+],
+"hi/work/ep09/T-kavya/l05.wav": [
+87202,
+"2026-12-13T19:43:39.691000+00:00"
+],
+"hi/work/ep09/T-kavya/l06.wav": [
+36598,
+"2026-12-13T19:43:40.513000+00:00"
+],
+"hi/work/ep09/T-kavya/l09.wav": [
+163756,
+"2026-12-13T19:43:45.233000+00:00"
+],
+"hi/work/ep09/T-kavya/l13.wav": [
+73468,
+"2026-12-13T19:43:50.192000+00:00"
+],
+"hi/work/ep09/T-kavya/l15.wav": [
+112384,
+"2026-12-13T19:43:52.558000+00:00"
+],
+"hi/work/ep09/T-kavya/l18.wav": [
+177704,
+"2026-12-13T19:43:57.842000+00:00"
+],
+"hi/work/ep09/T-kavya/l22.wav": [
+125570,
+"2026-12-14T02:32:39.780000+00:00"
+],
+"hi/work/ep09/W-anand/l07.wav": [
+199280,
+"2026-12-13T19:43:41.798000+00:00"
+],
+"hi/work/ep09/W-anand/l08.wav": [
+340364,
+"2026-12-13T19:43:43.851000+00:00"
+],
+"hi/work/ep09/W-anand/l10.wav": [
+231138,
+"2026-12-13T19:43:46.699000+00:00"
+],
+"hi/work/ep09/W-anand/l23.wav": [
+244788,
+"2026-12-14T02:32:41.966000+00:00"
+],
+"hi/work/ep10/K-suhani/l22.wav": [
+236300,
+"2026-12-14T02:33:08.823000+00:00"
+],
+"hi/work/ep10/N-priya/l00.wav": [
+390560,
+"2026-12-13T19:43:32.648000+00:00"
+],
+"hi/work/ep10/N-priya/l01.wav": [
+362950,
+"2026-12-13T19:43:34.751000+00:00"
+],
+"hi/work/ep10/N-priya/l06.wav": [
+312876,
+"2026-12-13T19:43:40.585000+00:00"
+],
+"hi/work/ep10/N-priya/l09.wav": [
+549524,
+"2026-12-13T19:43:45.753000+00:00"
+],
+"hi/work/ep10/N-priya/l10.wav": [
+308372,
+"2026-12-13T19:43:47.480000+00:00"
+],
+"hi/work/ep10/N-priya/l15.wav": [
+253332,
+"2026-12-13T19:43:53.729000+00:00"
+],
+"hi/work/ep10/N-priya/l16.wav": [
+458490,
+"2026-12-13T19:43:56.004000+00:00"
+],
+"hi/work/ep10/N-priya/l17.wav": [
+140408,
+"2026-12-13T19:43:57.132000+00:00"
+],
+"hi/work/ep10/N-priya/l18.wav": [
+331104,
+"2026-12-14T02:33:00.991000+00:00"
+],
+"hi/work/ep10/N-priya/l19.wav": [
+135418,
+"2026-12-14T02:33:02.770000+00:00"
+],
+"hi/work/ep10/N-priya/l20.wav": [
+89952,
+"2026-12-14T02:33:04.358000+00:00"
+],
+"hi/work/ep10/N-priya/l21.wav": [
+262804,
+"2026-12-14T02:33:06.631000+00:00"
+],
+"hi/work/ep10/N-priya/l23.wav": [
+253690,
+"2026-12-14T02:33:11.192000+00:00"
+],
+"hi/work/ep10/N-priya/l26.wav": [
+127010,
+"2026-12-14T02:33:17.888000+00:00"
+],
+"hi/work/ep10/N-priya/l27.wav": [
+144532,
+"2026-12-14T02:33:19.768000+00:00"
+],
+"hi/work/ep10/N-priya/l28.wav": [
+221844,
+"2026-12-14T02:33:21.918000+00:00"
+],
+"hi/work/ep10/T-kavya/l02.wav": [
+103272,
+"2026-12-13T19:43:35.797000+00:00"
+],
+"hi/work/ep10/T-kavya/l04.wav": [
+100316,
+"2026-12-13T19:43:37.873000+00:00"
+],
+"hi/work/ep10/T-kavya/l07.wav": [
+129998,
+"2026-12-13T19:43:41.782000+00:00"
+],
+"hi/work/ep10/T-kavya/l11.wav": [
+206694,
+"2026-12-13T19:43:49.019000+00:00"
+],
+"hi/work/ep10/T-kavya/l13.wav": [
+66928,
+"2026-12-13T19:43:51.404000+00:00"
+],
+"hi/work/ep10/T-kavya/l24.wav": [
+185992,
+"2026-12-14T02:33:13.835000+00:00"
+],
+"hi/work/ep10/T-kavya/l25.wav": [
+227036,
+"2026-12-14T02:33:16.135000+00:00"
+],
+"hi/work/ep10/W-anand/l03.wav": [
+53644,
+"2026-12-13T19:43:36.696000+00:00"
+],
+"hi/work/ep10/W-anand/l05.wav": [
+94602,
+"2026-12-13T19:43:38.862000+00:00"
+],
+"hi/work/ep10/W-anand/l08.wav": [
+167850,
+"2026-12-13T19:43:43.090000+00:00"
+],
+"hi/work/ep10/W-anand/l12.wav": [
+267544,
+"2026-12-13T19:43:50.519000+00:00"
+],
+"hi/work/ep10/W-anand/l14.wav": [
+53636,
+"2026-12-13T19:43:52.189000+00:00"
+],
+"hi/work/ep11/B-rahul/l07.wav": [
+69676,
+"2026-12-13T19:43:44.788000+00:00"
+],
+"hi/work/ep11/B-rahul/l09.wav": [
+274476,
+"2026-12-13T19:43:48.339000+00:00"
+],
+"hi/work/ep11/N-priya/l00.wav": [
+517676,
+"2026-12-13T19:43:35.331000+00:00"
+],
+"hi/work/ep11/N-priya/l01.wav": [
+526790,
+"2026-12-13T19:43:37.843000+00:00"
+],
+"hi/work/ep11/N-priya/l03.wav": [
+235564,
+"2026-12-13T19:43:40.026000+00:00"
+],
+"hi/work/ep11/N-priya/l05.wav": [
+158150,
+"2026-12-13T19:43:41.902000+00:00"
+],
+"hi/work/ep11/N-priya/l06.wav": [
+367558,
+"2026-12-13T19:43:43.852000+00:00"
+],
+"hi/work/ep11/N-priya/l10.wav": [
+253690,
+"2026-12-13T19:43:49.798000+00:00"
+],
+"hi/work/ep11/N-priya/l19.wav": [
+640556,
+"2026-12-14T02:33:35.542000+00:00"
+],
+"hi/work/ep11/N-priya/l20.wav": [
+326496,
+"2026-12-14T02:33:38.147000+00:00"
+],
+"hi/work/ep11/N-priya/l23.wav": [
+149036,
+"2026-12-14T02:33:44.192000+00:00"
+],
+"hi/work/ep11/T-kavya/l02.wav": [
+47748,
+"2026-12-13T19:43:38.587000+00:00"
+],
+"hi/work/ep11/T-kavya/l08.wav": [
+255920,
+"2026-12-13T19:43:46.564000+00:00"
+],
+"hi/work/ep11/T-kavya/l11.wav": [
+89304,
+"2026-12-13T19:43:50.844000+00:00"
+],
+"hi/work/ep11/T-kavya/l13.wav": [
+219854,
+"2026-12-13T19:43:53.270000+00:00"
+],
+"hi/work/ep11/T-kavya/l15.wav": [
+141458,
+"2026-12-13T19:43:57.070000+00:00"
+],
+"hi/work/ep11/T-kavya/l17.wav": [
+32836,
+"2026-12-14T02:33:30.134000+00:00"
+],
+"hi/work/ep11/T-kavya/l21.wav": [
+77172,
+"2026-12-14T02:33:39.759000+00:00"
+],
+"hi/work/ep11/W-anand/l04.wav": [
+34546,
+"2026-12-13T19:43:40.772000+00:00"
+],
+"hi/work/ep11/W-anand/l12.wav": [
+62744,
+"2026-12-13T19:43:51.680000+00:00"
+],
+"hi/work/ep11/W-anand/l14.wav": [
+394102,
+"2026-12-13T19:43:55.425000+00:00"
+],
+"hi/work/ep11/W-anand/l16.wav": [
+231138,
+"2026-12-14T02:33:28.756000+00:00"
+],
+"hi/work/ep11/W-anand/l18.wav": [
+153764,
+"2026-12-14T02:33:31.928000+00:00"
+],
+"hi/work/ep11/W-anand/l22.wav": [
+340364,
+"2026-12-14T02:33:42.291000+00:00"
+],
+"hi/work/ep12/H-ratan/l10.wav": [
+77868,
+"2026-12-13T19:43:46.493000+00:00"
+],
+"hi/work/ep12/K-suhani/l20.wav": [
+216838,
+"2026-12-14T02:33:56.361000+00:00"
+],
+"hi/work/ep12/M-simran/l07.wav": [
+94252,
+"2026-12-13T19:43:42.078000+00:00"
+],
+"hi/work/ep12/N-priya/l00.wav": [
+189996,
+"2026-12-13T19:43:33.506000+00:00"
+],
+"hi/work/ep12/N-priya/l01.wav": [
+130810,
+"2026-12-13T19:43:34.619000+00:00"
+],
+"hi/work/ep12/N-priya/l02.wav": [
+139924,
+"2026-12-13T19:43:35.769000+00:00"
+],
+"hi/work/ep12/N-priya/l03.wav": [
+167264,
+"2026-12-13T19:43:36.994000+00:00"
+],
+"hi/work/ep12/N-priya/l04.wav": [
+144532,
+"2026-12-13T19:43:38.090000+00:00"
+],
+"hi/work/ep12/N-priya/l06.wav": [
+176378,
+"2026-12-13T19:43:41.068000+00:00"
+],
+"hi/work/ep12/N-priya/l08.wav": [
+321990,
+"2026-12-13T19:43:43.973000+00:00"
+],
+"hi/work/ep12/N-priya/l09.wav": [
+240070,
+"2026-12-13T19:43:45.488000+00:00"
+],
+"hi/work/ep12/N-priya/l11.wav": [
+135418,
+"2026-12-13T19:43:47.685000+00:00"
+],
+"hi/work/ep12/N-priya/l12.wav": [
+240070,
+"2026-12-13T19:43:49.458000+00:00"
+],
+"hi/work/ep12/N-priya/l13.wav": [
+312876,
+"2026-12-13T19:43:51.194000+00:00"
+],
+"hi/work/ep12/N-priya/l14.wav": [
+472464,
+"2026-12-13T19:43:53.515000+00:00"
+],
+"hi/work/ep12/N-priya/l15.wav": [
+335610,
+"2026-12-13T19:43:55.378000+00:00"
+],
+"hi/work/ep12/N-priya/l17.wav": [
+226452,
+"2026-12-13T19:43:57.555000+00:00"
+],
+"hi/work/ep12/N-priya/l18.wav": [
+344724,
+"2026-12-14T02:33:51.696000+00:00"
+],
+"hi/work/ep12/N-priya/l19.wav": [
+363190,
+"2026-12-14T02:33:54.271000+00:00"
+],
+"hi/work/ep12/N-priya/l26.wav": [
+158150,
+"2026-12-14T02:34:10.049000+00:00"
+],
+"hi/work/ep12/T-kavya/l05.wav": [
+244714,
+"2026-12-13T19:43:39.798000+00:00"
+],
+"hi/work/ep12/T-kavya/l16.wav": [
+36822,
+"2026-12-13T19:43:56.084000+00:00"
+],
+"hi/work/ep12/T-kavya/l21.wav": [
+181438,
+"2026-12-14T02:33:58.390000+00:00"
+],
+"hi/work/ep12/T-kavya/l23.wav": [
+289408,
+"2026-12-14T02:34:03.904000+00:00"
+],
+"hi/work/ep12/W-anand/l22.wav": [
+263182,
+"2026-12-14T02:34:00.607000+00:00"
+],
+"hi/work/ep12/W-anand/l24.wav": [
+216560,
+"2026-12-14T02:34:05.979000+00:00"
+],
+"hi/work/ep12/W-anand/l25.wav": [
+272098,
+"2026-12-14T02:34:08.215000+00:00"
+],
+"mon/mon01.mp4": [
+58419381,
+"2026-12-15T06:32:07.666000+00:00"
+],
+"mon/mon02.mp4": [
+55697249,
+"2026-12-20T05:18:30.698000+00:00"
+],
+"mon/mon03.mp4": [
+54111137,
+"2026-12-20T05:26:03.526000+00:00"
+],
+"mon/mon04.mp4": [
+57075864,
+"2026-12-20T05:47:51.976000+00:00"
+],
+"mon/mon05.mp4": [
+54704023,
+"2026-12-20T05:37:09.746000+00:00"
+],
+"mon/mon06.mp4": [
+55549362,
+"2026-12-20T05:57:59.781000+00:00"
+],
+"mon/mon07.mp4": [
+61288544,
+"2026-12-20T05:58:12.215000+00:00"
+],
+"mon/mon08.mp4": [
+61214710,
+"2026-12-20T06:07:18.099000+00:00"
+],
+"mon/mon09.mp4": [
+61488624,
+"2026-12-20T06:06:26.333000+00:00"
+],
+"mon/mon10.mp4": [
+59992510,
+"2026-12-23T07:58:02.259000+00:00"
+],
+"mon/mon11.mp4": [
+57919102,
+"2026-12-23T22:01:38.401000+00:00"
+],
+"mon/mon12.mp4": [
+59061406,
+"2026-12-23T22:01:59.315000+00:00"
+],
+"mon/mon13.mp4": [
+60770920,
+"2026-12-23T22:02:17.142000+00:00"
+],
+"mon/mon14.mp4": [
+59251373,
+"2026-12-23T22:02:35.027000+00:00"
+],
+"mon/mon15.mp4": [
+58409549,
+"2026-12-23T22:02:52.082000+00:00"
+],
+"mon/mon16.mp4": [
+60974485,
+"2026-12-23T22:04:51.618000+00:00"
+],
+"mon/mon17.mp4": [
+60004624,
+"2026-12-23T20:00:25.886000+00:00"
+],
+"mon/mon18.mp4": [
+60593809,
+"2026-12-23T22:38:08.585000+00:00"
+],
+"mon/mon19.mp4": [
+60102178,
+"2026-12-23T19:46:23.907000+00:00"
+],
+"mon/mon20.mp4": [
+58752837,
+"2026-12-23T22:05:10.390000+00:00"
+],
+"mon/mon21.mp4": [
+60371442,
+"2026-12-23T22:05:28.920000+00:00"
+],
+"mon/mon22.mp4": [
+59392436,
+"2026-12-23T20:05:57.906000+00:00"
+],
+"mon/mon23.mp4": [
+57490277,
+"2026-12-23T22:38:30.047000+00:00"
+],
+"mon/mon24.mp4": [
+60835991,
+"2026-12-23T22:38:52.353000+00:00"
+],
+"mon/mon25.mp4": [
+61070102,
+"2026-12-23T22:39:20.622000+00:00"
+],
+"mon/mon26.mp4": [
+57496202,
+"2026-12-23T19:46:47.077000+00:00"
+],
+"mon/mon27.mp4": [
+56180624,
+"2026-12-23T19:47:22.410000+00:00"
+],
+"mon/mon28.mp4": [
+55902786,
+"2026-12-23T19:47:37.459000+00:00"
+],
+"mon/mon29.mp4": [
+59906495,
+"2026-12-23T22:05:47.063000+00:00"
+],
+"mon/mon30.mp4": [
+58408629,
+"2026-12-23T20:01:03.279000+00:00"
+],
+"num/num01.mp4": [
+55297997,
+"2026-12-19T16:55:26.478000+00:00"
+],
+"num/num02.mp4": [
+51464364,
+"2026-12-19T16:56:03.539000+00:00"
+],
+"num/num03.mp4": [
+53205237,
+"2026-12-19T16:56:38.079000+00:00"
+],
+"num/num04.mp4": [
+57464580,
+"2026-12-19T16:57:14.651000+00:00"
+],
+"num/num05.mp4": [
+53941921,
+"2026-12-19T16:57:46.304000+00:00"
+],
+"num/num06.mp4": [
+51422795,
+"2026-12-20T05:58:34.699000+00:00"
+],
+"num/num07.mp4": [
+51269375,
+"2026-12-20T05:58:52.846000+00:00"
+],
+"num/num08.mp4": [
+52396236,
+"2026-12-20T05:59:13.390000+00:00"
+],
+"num/num09.mp4": [
+53550851,
+"2026-12-20T05:59:31.730000+00:00"
+],
+"num/num10.mp4": [
+50641806,
+"2026-12-23T07:15:47.851000+00:00"
+],
+"num/num11.mp4": [
+53324779,
+"2026-12-23T10:41:55.330000+00:00"
+],
+"num/num12.mp4": [
+51323603,
+"2026-12-23T10:42:12.864000+00:00"
+],
+"num/num13.mp4": [
+52997269,
+"2026-12-23T10:42:29.030000+00:00"
+],
+"num/num14.mp4": [
+54208062,
+"2026-12-23T10:42:45.434000+00:00"
+],
+"num/num15.mp4": [
+55351332,
+"2026-12-23T10:43:03.733000+00:00"
+],
+"num/num16.mp4": [
+54113589,
+"2026-12-23T10:46:57.864000+00:00"
+],
+"num/num17.mp4": [
+53661432,
+"2026-12-23T11:01:09.565000+00:00"
+],
+"num/num18.mp4": [
+56243313,
+"2026-12-23T10:47:14.422000+00:00"
+],
+"num/num19.mp4": [
+54663420,
+"2026-12-23T10:47:33.890000+00:00"
+],
+"num/num20.mp4": [
+52022878,
+"2026-12-23T10:47:50.661000+00:00"
+],
+"num/num21.mp4": [
+52149896,
+"2026-12-23T10:48:10.630000+00:00"
+],
+"num/num22.mp4": [
+54710985,
+"2026-12-23T10:56:30.712000+00:00"
+],
+"num/num23.mp4": [
+57074901,
+"2026-12-23T10:56:51.386000+00:00"
+],
+"num/num24.mp4": [
+55907753,
+"2026-12-23T10:57:11.338000+00:00"
+],
+"num/num25.mp4": [
+56571918,
+"2026-12-23T10:57:30.822000+00:00"
+],
+"num/num26.mp4": [
+52872855,
+"2026-12-23T11:01:24.363000+00:00"
+],
+"num/num27.mp4": [
+55637227,
+"2026-12-23T10:57:50.239000+00:00"
+],
+"num/num28.mp4": [
+52472639,
+"2026-12-23T11:01:45.822000+00:00"
+],
+"num/num29.mp4": [
+50175592,
+"2026-12-23T11:02:07.945000+00:00"
+],
+"num/num30.mp4": [
+47759477,
+"2026-12-23T11:02:23.875000+00:00"
+],
+"orig/clean/comp/cmp01.mp4": [
+88892896,
+"2026-12-23T07:22:27.251000+00:00"
+],
+"orig/clean/comp/cmp02.mp4": [
+89361870,
+"2026-12-23T07:23:09.113000+00:00"
+],
+"orig/clean/comp/cmp03.mp4": [
+71519645,
+"2026-12-23T07:23:59.834000+00:00"
+],
+"orig/clean/comp/cmp04.mp4": [
+66041493,
+"2026-12-23T07:24:38.500000+00:00"
+],
+"orig/clean/comp/cmp05.mp4": [
+64890308,
+"2026-12-23T07:25:18.471000+00:00"
+],
+"orig/clean/comp/cmp06.mp4": [
+87674001,
+"2026-12-23T07:26:02.278000+00:00"
+],
+"orig/clean/comp/cmp07.mp4": [
+88146039,
+"2026-12-23T07:26:47.079000+00:00"
+],
+"orig/clean/comp/cmp08.mp4": [
+87738813,
+"2026-12-23T07:27:29.863000+00:00"
+],
+"orig/clean/comp/cmp09.mp4": [
+87670120,
+"2026-12-23T07:28:13.884000+00:00"
+],
+"orig/clean/comp/cmp10.mp4": [
+87858690,
+"2026-12-23T07:29:05.983000+00:00"
+],
+"orig/clean/eng/eng10.mp4": [
+59725485,
+"2026-12-23T07:57:11.791000+00:00"
+],
+"orig/clean/mon/mon10.mp4": [
+60073779,
+"2026-12-23T07:58:14.599000+00:00"
+],
+"orig/clean/mon/mon25.mp4": [
+61022418,
+"2026-12-23T22:39:31.698000+00:00"
+],
+"orig/clean/num/num10.mp4": [
+50851154,
+"2026-12-23T07:15:56.169000+00:00"
+],
+"orig/clean/sci/sci10.mp4": [
+63803770,
+"2026-12-23T07:22:13.311000+00:00"
+],
+"orig/comp/cmp01.mp4": [
+89069328,
+"2026-12-23T07:22:09.933000+00:00"
+],
+"orig/comp/cmp02.mp4": [
+89660162,
+"2026-12-23T07:22:50.856000+00:00"
+],
+"orig/comp/cmp03.mp4": [
+71716296,
+"2026-12-23T07:23:26.581000+00:00"
+],
+"orig/comp/cmp04.mp4": [
+66221169,
+"2026-12-23T07:24:17.901000+00:00"
+],
+"orig/comp/cmp05.mp4": [
+65090869,
+"2026-12-23T07:25:00.339000+00:00"
+],
+"orig/comp/cmp06.mp4": [
+87670255,
+"2026-12-23T07:25:40.152000+00:00"
+],
+"orig/comp/cmp07.mp4": [
+88052725,
+"2026-12-23T07:26:23.405000+00:00"
+],
+"orig/comp/cmp08.mp4": [
+87742871,
+"2026-12-23T07:27:11.204000+00:00"
+],
+"orig/comp/cmp09.mp4": [
+87654498,
+"2026-12-23T07:27:56.331000+00:00"
+],
+"orig/comp/cmp10.mp4": [
+87838224,
+"2026-12-23T07:28:34.774000+00:00"
+],
+"orig/eng/eng10.mp4": [
+60114428,
+"2026-12-23T07:56:56.656000+00:00"
+],
+"orig/ep01.m4a": [
+1877718,
+"2026-12-19T15:32:21.110000+00:00"
+],
+"orig/ep01.mp4": [
+20406521,
+"2026-12-14T08:27:51.687000+00:00"
+],
+"orig/ep02.m4a": [
+2105246,
+"2026-12-19T15:34:00.919000+00:00"
+],
+"orig/ep02.mp4": [
+19630883,
+"2026-12-14T08:29:18.403000+00:00"
+],
+"orig/ep03.m4a": [
+2232299,
+"2026-12-20T02:35:08.122000+00:00"
+],
+"orig/ep03.mp4": [
+20339340,
+"2026-12-14T08:26:57.521000+00:00"
+],
+"orig/ep04.m4a": [
+2159854,
+"2026-12-19T15:58:26.336000+00:00"
+],
+"orig/ep04.mp4": [
+19830813,
+"2026-12-14T08:26:57.349000+00:00"
+],
+"orig/ep05.m4a": [
+1985221,
+"2026-12-20T02:33:00.646000+00:00"
+],
+"orig/ep05.mp4": [
+20245060,
+"2026-12-14T08:20:50.880000+00:00"
+],
+"orig/ep06.m4a": [
+2214499,
+"2026-12-20T02:34:17.860000+00:00"
+],
+"orig/ep06.mp4": [
+20542365,
+"2026-12-14T08:29:17.286000+00:00"
+],
+"orig/ep07.m4a": [
+2156359,
+"2026-12-20T02:33:33.166000+00:00"
+],
+"orig/ep07.mp4": [
+19738389,
+"2026-12-14T08:30:06.054000+00:00"
+],
+"orig/ep08.m4a": [
+2219565,
+"2026-12-20T02:34:12.471000+00:00"
+],
+"orig/ep08.mp4": [
+20333345,
+"2026-12-14T08:28:50.772000+00:00"
+],
+"orig/ep09.m4a": [
+2178670,
+"2026-12-20T02:34:01.287000+00:00"
+],
+"orig/ep09.mp4": [
+20788461,
+"2026-12-14T08:28:15.166000+00:00"
+],
+"orig/ep10.m4a": [
+2152975,
+"2026-12-20T02:36:43.296000+00:00"
+],
+"orig/ep10.mp4": [
+21076453,
+"2026-12-14T08:28:16.625000+00:00"
+],
+"orig/ep11.m4a": [
+2054307,
+"2026-12-20T02:33:25.123000+00:00"
+],
+"orig/ep11.mp4": [
+19843418,
+"2026-12-14T08:26:22.722000+00:00"
+],
+"orig/ep12.m4a": [
+2176261,
+"2026-12-20T02:32:46.529000+00:00"
+],
+"orig/ep12.mp4": [
+21280576,
+"2026-12-14T08:29:46.162000+00:00"
+],
+"orig/ep13.m4a": [
+2203015,
+"2026-12-20T02:36:25.280000+00:00"
+],
+"orig/ep13.mp4": [
+20156442,
+"2026-12-14T08:21:41.982000+00:00"
+],
+"orig/ep14.m4a": [
+2206597,
+"2026-12-20T02:36:34.304000+00:00"
+],
+"orig/ep14.mp4": [
+20477001,
+"2026-12-14T08:22:10.815000+00:00"
+],
+"orig/ep15.m4a": [
+2159570,
+"2026-12-20T02:37:17.289000+00:00"
+],
+"orig/ep15.mp4": [
+20250551,
+"2026-12-14T08:30:33.070000+00:00"
+],
+"orig/ep16.m4a": [
+2215833,
+"2026-12-20T02:44:06.295000+00:00"
+],
+"orig/ep16.mp4": [
+20432727,
+"2026-12-14T08:29:12.096000+00:00"
+],
+"orig/ep17.m4a": [
+2161138,
+"2026-12-20T02:44:39.435000+00:00"
+],
+"orig/ep17.mp4": [
+21053726,
+"2026-12-14T08:46:39.889000+00:00"
+],
+"orig/ep18.m4a": [
+2204525,
+"2026-12-20T02:45:45.886000+00:00"
+],
+"orig/ep18.mp4": [
+19200002,
+"2026-12-14T08:48:51.651000+00:00"
+],
+"orig/ep19.m4a": [
+2199720,
+"2026-12-20T02:46:52.278000+00:00"
+],
+"orig/ep19.mp4": [
+20429618,
+"2026-12-14T08:42:47.872000+00:00"
+],
+"orig/ep20.m4a": [
+2210789,
+"2026-12-20T02:46:29.869000+00:00"
+],
+"orig/ep20.mp4": [
+20710244,
+"2026-12-14T08:41:47.711000+00:00"
+],
+"orig/ep21.m4a": [
+2191518,
+"2026-12-20T02:44:42.548000+00:00"
+],
+"orig/ep21.mp4": [
+20580250,
+"2026-12-14T08:30:41.597000+00:00"
+],
+"orig/ep22.m4a": [
+2205547,
+"2026-12-20T02:46:20.098000+00:00"
+],
+"orig/ep22.mp4": [
+20153052,
+"2026-12-14T08:46:31.059000+00:00"
+],
+"orig/ep23.m4a": [
+2180693,
+"2026-12-20T02:48:33.350000+00:00"
+],
+"orig/ep23.mp4": [
+20192449,
+"2026-12-14T08:47:34.955000+00:00"
+],
+"orig/ep24.m4a": [
+2218512,
+"2026-12-20T02:48:11.872000+00:00"
+],
+"orig/ep24.mp4": [
+22375976,
+"2026-12-14T08:47:07.984000+00:00"
+],
+"orig/ep25.m4a": [
+2205398,
+"2026-12-20T02:47:56.033000+00:00"
+],
+"orig/ep25.mp4": [
+20844881,
+"2026-12-14T08:44:45.570000+00:00"
+],
+"orig/ep26.m4a": [
+2204091,
+"2026-12-20T02:47:50.386000+00:00"
+],
+"orig/ep26.mp4": [
+20830406,
+"2026-12-14T08:46:55.501000+00:00"
+],
+"orig/ep27.m4a": [
+2053266,
+"2026-12-20T02:47:12.209000+00:00"
+],
+"orig/ep27.mp4": [
+17145850,
+"2026-12-14T08:40:13.814000+00:00"
+],
+"orig/ep28.m4a": [
+2160325,
+"2026-12-20T03:12:19.549000+00:00"
+],
+"orig/ep28.mp4": [
+19031227,
+"2026-12-14T09:24:00.985000+00:00"
+],
+"orig/ep29.m4a": [
+2165338,
+"2026-12-20T03:11:32.914000+00:00"
+],
+"orig/ep29.mp4": [
+19894121,
+"2026-12-14T08:32:21.251000+00:00"
+],
+"orig/ep30.m4a": [
+2185567,
+"2026-12-20T03:11:24.569000+00:00"
+],
+"orig/ep30.mp4": [
+18257294,
+"2026-12-14T08:32:03.129000+00:00"
+],
+"orig/ep31.m4a": [
+2173673,
+"2026-12-20T03:13:21.310000+00:00"
+],
+"orig/ep31.mp4": [
+17817049,
+"2026-12-14T08:48:40.698000+00:00"
+],
+"orig/ep32.m4a": [
+2019459,
+"2026-12-20T03:10:25.979000+00:00"
+],
+"orig/ep32.mp4": [
+20293622,
+"2026-12-14T08:42:56.144000+00:00"
+],
+"orig/ep33.m4a": [
+2108695,
+"2026-12-20T02:59:59.392000+00:00"
+],
+"orig/ep33.mp4": [
+20454257,
+"2026-12-14T09:47:38.615000+00:00"
+],
+"orig/ep34.m4a": [
+2189346,
+"2026-12-20T03:12:58.634000+00:00"
+],
+"orig/ep34.mp4": [
+20852679,
+"2026-12-14T09:21:58.530000+00:00"
+],
+"orig/ep35.m4a": [
+2208923,
+"2026-12-20T03:08:37.514000+00:00"
+],
+"orig/ep35.mp4": [
+19831289,
+"2026-12-14T08:58:03.185000+00:00"
+],
+"orig/ep36.m4a": [
+2228297,
+"2026-12-20T03:12:03.207000+00:00"
+],
+"orig/ep36.mp4": [
+18877653,
+"2026-12-14T09:19:29.442000+00:00"
+],
+"orig/ep37.m4a": [
+2128440,
+"2026-12-19T11:41:20.192000+00:00"
+],
+"orig/ep37.mp4": [
+19071821,
+"2026-12-14T09:22:36.717000+00:00"
+],
+"orig/ep38.m4a": [
+2087945,
+"2026-12-20T03:28:38.431000+00:00"
+],
+"orig/ep38.mp4": [
+21064693,
+"2026-12-14T09:23:35.887000+00:00"
+],
+"orig/ep39.m4a": [
+2221965,
+"2026-12-20T03:29:54.047000+00:00"
+],
+"orig/ep39.mp4": [
+20530002,
+"2026-12-14T09:23:53.165000+00:00"
+],
+"orig/ep40.m4a": [
+2126938,
+"2026-12-20T03:10:50.895000+00:00"
+],
+"orig/ep40.mp4": [
+18122610,
+"2026-12-14T09:25:44.147000+00:00"
+],
+"orig/ep41.m4a": [
+2129035,
+"2026-12-20T02:57:39.581000+00:00"
+],
+"orig/ep41.mp4": [
+20191295,
+"2026-12-14T09:23:13.385000+00:00"
+],
+"orig/ep42.m4a": [
+2209916,
+"2026-12-20T03:10:06.678000+00:00"
+],
+"orig/ep42.mp4": [
+17022036,
+"2026-12-14T09:25:56.811000+00:00"
+],
+"orig/ep43.m4a": [
+2055580,
+"2026-12-20T03:11:50.822000+00:00"
+],
+"orig/ep43.mp4": [
+21290465,
+"2026-12-14T09:15:50.623000+00:00"
+],
+"orig/ep44.m4a": [
+2212619,
+"2026-12-20T03:13:40.749000+00:00"
+],
+"orig/ep44.mp4": [
+20916354,
+"2026-12-14T09:19:39.354000+00:00"
+],
+"orig/ep45.m4a": [
+2173370,
+"2026-12-20T02:57:59.939000+00:00"
+],
+"orig/ep45.mp4": [
+21487877,
+"2026-12-14T09:26:17.383000+00:00"
+],
+"orig/ep46.m4a": [
+2202657,
+"2026-12-20T03:21:37.824000+00:00"
+],
+"orig/ep46.mp4": [
+20322125,
+"2026-12-14T09:16:58.877000+00:00"
+],
+"orig/ep47.m4a": [
+2045480,
+"2026-12-20T03:21:06.753000+00:00"
+],
+"orig/ep47.mp4": [
+20673164,
+"2026-12-14T09:24:11.710000+00:00"
+],
+"orig/ep48.m4a": [
+2206735,
+"2026-12-20T02:57:17.213000+00:00"
+],
+"orig/ep48.mp4": [
+18525306,
+"2026-12-14T09:27:56.625000+00:00"
+],
+"orig/hi/ep01.m4a": [
+2505348,
+"2026-12-23T06:01:21.935000+00:00"
+],
+"orig/hi/ep01.mp4": [
+21041033,
+"2026-12-23T05:51:07.952000+00:00"
+],
+"orig/hi/ep02.m4a": [
+2782965,
+"2026-12-23T06:01:40.625000+00:00"
+],
+"orig/hi/ep02.mp4": [
+20324575,
+"2026-12-23T06:01:37.200000+00:00"
+],
+"orig/hi/ep03.m4a": [
+2950234,
+"2026-12-23T06:02:04.432000+00:00"
+],
+"orig/hi/ep03.mp4": [
+21059959,
+"2026-12-23T06:02:00.967000+00:00"
+],
+"orig/hi/ep04.m4a": [
+2856999,
+"2026-12-23T06:02:23.526000+00:00"
+],
+"orig/hi/ep04.mp4": [
+20553298,
+"2026-12-23T06:02:20.420000+00:00"
+],
+"orig/hi/ep05.m4a": [
+2620300,
+"2026-12-23T06:02:42.388000+00:00"
+],
+"orig/hi/ep05.mp4": [
+20889737,
+"2026-12-23T06:02:39.063000+00:00"
+],
+"orig/hi/ep06.m4a": [
+2930732,
+"2026-12-23T06:04:56.002000+00:00"
+],
+"orig/hi/ep06.mp4": [
+21264082,
+"2026-12-23T05:52:07.601000+00:00"
+],
+"orig/hi/ep07.m4a": [
+2860351,
+"2026-12-23T06:05:20.282000+00:00"
+],
+"orig/hi/ep07.mp4": [
+20459346,
+"2026-12-23T06:05:16.700000+00:00"
+],
+"orig/hi/ep08.m4a": [
+2931508,
+"2026-12-23T06:05:40.175000+00:00"
+],
+"orig/hi/ep08.mp4": [
+21053661,
+"2026-12-23T06:05:36.301000+00:00"
+],
+"orig/hi/ep09.m4a": [
+2898496,
+"2026-12-23T06:05:59.265000+00:00"
+],
+"orig/hi/ep09.mp4": [
+21501931,
+"2026-12-23T06:05:55.634000+00:00"
+],
+"orig/hi/ep10.m4a": [
+2840099,
+"2026-12-23T06:06:19.284000+00:00"
+],
+"orig/hi/ep10.mp4": [
+21763042,
+"2026-12-23T06:06:15.437000+00:00"
+],
+"orig/hi/ep11.m4a": [
+2707643,
+"2026-12-23T08:07:56.783000+00:00"
+],
+"orig/hi/ep11.mp4": [
+20507939,
+"2026-12-23T08:07:52.592000+00:00"
+],
+"orig/hi/ep12.m4a": [
+2892099,
+"2026-12-23T08:08:20.626000+00:00"
+],
+"orig/hi/ep12.mp4": [
+22000779,
+"2026-12-23T08:08:16.986000+00:00"
+],
+"orig/mon/mon10.mp4": [
+60003293,
+"2026-12-23T07:57:56.047000+00:00"
+],
+"orig/mon/mon25.mp4": [
+61070800,
+"2026-12-23T22:39:13.226000+00:00"
+],
+"orig/num/num10.mp4": [
+50730967,
+"2026-12-23T07:15:41.079000+00:00"
+],
+"orig/sci/sci10.mp4": [
+64058749,
+"2026-12-23T07:21:55.275000+00:00"
+],
+"reel/eng/eng11.mp4": [
+49801231,
+"2026-12-23T09:36:34.318000+00:00"
+],
+"reel/eng/eng12.mp4": [
+48068466,
+"2026-12-23T09:36:42.025000+00:00"
+],
+"reel/eng/eng13.mp4": [
+48631377,
+"2026-12-23T09:36:49.619000+00:00"
+],
+"reel/eng/eng14.mp4": [
+44982250,
+"2026-12-23T09:36:57.722000+00:00"
+],
+"reel/eng/eng15.mp4": [
+47512361,
+"2026-12-23T09:37:04.658000+00:00"
+],
+"reel/eng/eng16.mp4": [
+44912326,
+"2026-12-23T09:37:11.136000+00:00"
+],
+"reel/eng/eng17.mp4": [
+44021679,
+"2026-12-23T09:37:18.483000+00:00"
+],
+"reel/eng/eng18.mp4": [
+48439146,
+"2026-12-23T09:37:27.911000+00:00"
+],
+"reel/eng/eng19.mp4": [
+41874704,
+"2026-12-23T09:37:33.302000+00:00"
+],
+"reel/eng/eng20.mp4": [
+46080492,
+"2026-12-23T09:37:39.870000+00:00"
+],
+"reel/eng/eng21.mp4": [
+47859051,
+"2026-12-23T09:37:48.115000+00:00"
+],
+"reel/eng/eng22.mp4": [
+41556282,
+"2026-12-23T09:37:56.464000+00:00"
+],
+"reel/eng/eng23.mp4": [
+45845629,
+"2026-12-23T14:10:15.263000+00:00"
+],
+"reel/eng/eng24.mp4": [
+44025389,
+"2026-12-23T14:10:23.592000+00:00"
+],
+"reel/eng/eng25.mp4": [
+46669635,
+"2026-12-23T14:10:30.015000+00:00"
+],
+"reel/eng/eng26.mp4": [
+48553769,
+"2026-12-23T14:10:39.267000+00:00"
+],
+"reel/eng/eng27.mp4": [
+44826282,
+"2026-12-23T14:10:47.217000+00:00"
+],
+"reel/eng/eng28.mp4": [
+45440314,
+"2026-12-23T14:10:54.609000+00:00"
+],
+"reel/eng/eng29.mp4": [
+45368861,
+"2026-12-23T14:11:02.888000+00:00"
+],
+"reel/eng/eng30.mp4": [
+51242588,
+"2026-12-23T14:11:11.417000+00:00"
+],
+"reel/ep01.mp4": [
+49737329,
+"2026-12-22T15:42:06.409000+00:00"
+],
+"reel/ep02.mp4": [
+44091339,
+"2026-12-22T15:50:17.796000+00:00"
+],
+"reel/ep03.mp4": [
+42291659,
+"2026-12-22T15:57:58.802000+00:00"
+],
+"reel/ep04.mp4": [
+49777473,
+"2026-12-22T16:05:18.687000+00:00"
+],
+"reel/ep05.mp4": [
+45598644,
+"2026-12-22T16:12:58.124000+00:00"
+],
+"reel/ep06.mp4": [
+47710164,
+"2026-12-22T16:34:17.552000+00:00"
+],
+"reel/ep07.mp4": [
+44752588,
+"2026-12-22T16:41:13.584000+00:00"
+],
+"reel/ep08.mp4": [
+50499144,
+"2026-12-22T16:48:32.951000+00:00"
+],
+"reel/ep09.mp4": [
+53375173,
+"2026-12-22T16:55:44.136000+00:00"
+],
+"reel/ep10.mp4": [
+48416787,
+"2026-12-22T17:03:22.082000+00:00"
+],
+"reel/ep11.mp4": [
+46644904,
+"2026-12-22T17:58:09.422000+00:00"
+],
+"reel/ep12.mp4": [
+53787618,
+"2026-12-22T18:06:03.012000+00:00"
+],
+"reel/ep13.mp4": [
+48882085,
+"2026-12-22T17:20:57.317000+00:00"
+],
+"reel/ep14.mp4": [
+45375291,
+"2026-12-22T17:28:37.297000+00:00"
+],
+"reel/ep15.mp4": [
+45882332,
+"2026-12-22T18:14:56.868000+00:00"
+],
+"reel/ep16.mp4": [
+42296248,
+"2026-12-22T17:35:52.832000+00:00"
+],
+"reel/ep17.mp4": [
+45934103,
+"2026-12-22T17:43:07.341000+00:00"
+],
+"reel/ep18.mp4": [
+41189425,
+"2026-12-22T18:20:47.480000+00:00"
+],
+"reel/ep19.mp4": [
+42472975,
+"2026-12-22T17:49:50.757000+00:00"
+],
+"reel/ep20.mp4": [
+45345137,
+"2026-12-22T18:26:32.061000+00:00"
+],
+"reel/ep21.mp4": [
+37729373,
+"2026-12-22T18:32:07.637000+00:00"
+],
+"reel/ep22.mp4": [
+42317765,
+"2026-12-22T18:37:39.971000+00:00"
+],
+"reel/ep23.mp4": [
+44110713,
+"2026-12-22T18:45:24.755000+00:00"
+],
+"reel/ep24.mp4": [
+53004013,
+"2026-12-22T18:49:34.225000+00:00"
+],
+"reel/ep25.mp4": [
+50592271,
+"2026-12-23T00:55:50.851000+00:00"
+],
+"reel/ep26.mp4": [
+47999253,
+"2026-12-23T01:01:25.982000+00:00"
+],
+"reel/ep27.mp4": [
+38014408,
+"2026-12-23T01:06:53.573000+00:00"
+],
+"reel/ep28.mp4": [
+46067895,
+"2026-12-23T01:12:38.225000+00:00"
+],
+"reel/ep29.mp4": [
+54934599,
+"2026-12-23T01:18:13.467000+00:00"
+],
+"reel/ep30.mp4": [
+37701982,
+"2026-12-23T02:56:11.087000+00:00"
+],
+"reel/ep31.mp4": [
+39256006,
+"2026-12-23T03:02:09.275000+00:00"
+],
+"reel/ep32.mp4": [
+45673107,
+"2026-12-23T01:25:25.993000+00:00"
+],
+"reel/ep33.mp4": [
+61395428,
+"2026-12-23T01:32:41.695000+00:00"
+],
+"reel/ep34.mp4": [
+47398900,
+"2026-12-23T01:39:26.191000+00:00"
+],
+"reel/ep35.mp4": [
+46363411,
+"2026-12-23T01:46:25.688000+00:00"
+],
+"reel/ep36.mp4": [
+43404754,
+"2026-12-23T01:53:20.858000+00:00"
+],
+"reel/ep37.mp4": [
+46207046,
+"2026-12-23T02:01:04.642000+00:00"
+],
+"reel/ep38.mp4": [
+55106275,
+"2026-12-23T03:07:53.181000+00:00"
+],
+"reel/ep39.mp4": [
+44615930,
+"2026-12-23T02:25:06.191000+00:00"
+],
+"reel/ep40.mp4": [
+39692089,
+"2026-12-23T03:13:43.115000+00:00"
+],
+"reel/ep41.mp4": [
+46304152,
+"2026-12-23T02:06:46.617000+00:00"
+],
+"reel/ep42.mp4": [
+35824429,
+"2026-12-23T02:12:08.909000+00:00"
+],
+"reel/ep43.mp4": [
+46698957,
+"2026-12-23T02:17:15.327000+00:00"
+],
+"reel/ep44.mp4": [
+50455775,
+"2026-12-23T02:31:03.558000+00:00"
+],
+"reel/ep45.mp4": [
+47944739,
+"2026-12-23T02:36:58.466000+00:00"
+],
+"reel/ep46.mp4": [
+43876751,
+"2026-12-23T02:42:53.149000+00:00"
+],
+"reel/ep47.mp4": [
+49106850,
+"2026-12-23T02:48:44.131000+00:00"
+],
+"reel/ep48.mp4": [
+43166068,
+"2026-12-23T03:19:40.224000+00:00"
+],
+"reel/hi/ep01.mp4": [
+48750066,
+"2026-12-23T06:01:33.323000+00:00"
+],
+"reel/hi/ep02.mp4": [
+44586571,
+"2026-12-23T06:01:56.277000+00:00"
+],
+"reel/hi/ep03.mp4": [
+42748393,
+"2026-12-23T06:02:15.333000+00:00"
+],
+"reel/hi/ep04.mp4": [
+49465201,
+"2026-12-23T06:02:34.819000+00:00"
+],
+"reel/hi/ep05.mp4": [
+44630601,
+"2026-12-23T06:02:55.058000+00:00"
+],
+"reel/hi/ep06.mp4": [
+47373851,
+"2026-12-23T06:05:11.254000+00:00"
+],
+"reel/hi/ep07.mp4": [
+46524834,
+"2026-12-23T06:05:31.664000+00:00"
+],
+"reel/hi/ep08.mp4": [
+51579442,
+"2026-12-23T06:05:51.495000+00:00"
+],
+"reel/hi/ep09.mp4": [
+52398902,
+"2026-12-23T06:06:09.965000+00:00"
+],
+"reel/hi/ep10.mp4": [
+48223699,
+"2026-12-23T06:06:31.121000+00:00"
+],
+"reel/hi/ep11.mp4": [
+46947000,
+"2026-12-23T08:08:09.493000+00:00"
+],
+"reel/hi/ep12.mp4": [
+51954247,
+"2026-12-23T08:08:39.273000+00:00"
+],
+"reel/mon/mon02.mp4": [
+60925424,
+"2026-12-20T05:18:35.327000+00:00"
+],
+"reel/mon/mon03.mp4": [
+59233945,
+"2026-12-20T05:26:11.044000+00:00"
+],
+"reel/mon/mon04.mp4": [
+60597933,
+"2026-12-20T05:47:57.188000+00:00"
+],
+"reel/mon/mon05.mp4": [
+60745083,
+"2026-12-20T05:37:15.518000+00:00"
+],
+"reel/mon/mon06.mp4": [
+58067607,
+"2026-12-20T05:58:05.355000+00:00"
+],
+"reel/mon/mon07.mp4": [
+60189542,
+"2026-12-20T05:58:17.761000+00:00"
+],
+"reel/mon/mon08.mp4": [
+56256634,
+"2026-12-20T06:07:24.231000+00:00"
+],
+"reel/mon/mon09.mp4": [
+57606579,
+"2026-12-20T06:06:32.019000+00:00"
+],
+"reel/mon/mon10.mp4": [
+57417626,
+"2026-12-23T07:58:31.586000+00:00"
+],
+"reel/mon/mon11.mp4": [
+61144805,
+"2026-12-23T22:03:09.262000+00:00"
+],
+"reel/mon/mon12.mp4": [
+61002103,
+"2026-12-23T22:03:18.134000+00:00"
+],
+"reel/mon/mon13.mp4": [
+52131757,
+"2026-12-23T22:03:48.167000+00:00"
+],
+"reel/mon/mon14.mp4": [
+61449630,
+"2026-12-23T22:03:55.824000+00:00"
+],
+"reel/mon/mon15.mp4": [
+60838042,
+"2026-12-23T22:04:03.826000+00:00"
+],
+"reel/mon/mon16.mp4": [
+60892954,
+"2026-12-23T22:06:08.686000+00:00"
+],
+"reel/mon/mon17.mp4": [
+58682523,
+"2026-12-23T20:01:22.232000+00:00"
+],
+"reel/mon/mon18.mp4": [
+59365590,
+"2026-12-23T22:39:47.351000+00:00"
+],
+"reel/mon/mon19.mp4": [
+59950728,
+"2026-12-23T19:48:02.567000+00:00"
+],
+"reel/mon/mon20.mp4": [
+57809803,
+"2026-12-23T22:06:16.151000+00:00"
+],
+"reel/mon/mon21.mp4": [
+55022051,
+"2026-12-23T22:06:22.091000+00:00"
+],
+"reel/mon/mon22.mp4": [
+61389534,
+"2026-12-23T20:06:13.289000+00:00"
+],
+"reel/mon/mon23.mp4": [
+52925265,
+"2026-12-23T22:39:54.661000+00:00"
+],
+"reel/mon/mon24.mp4": [
+59883791,
+"2026-12-23T22:40:05.588000+00:00"
+],
+"reel/mon/mon25.mp4": [
+56153433,
+"2026-12-23T22:40:13.589000+00:00"
+],
+"reel/mon/mon26.mp4": [
+60069989,
+"2026-12-23T19:48:12.556000+00:00"
+],
+"reel/mon/mon27.mp4": [
+59979461,
+"2026-12-23T19:48:20.720000+00:00"
+],
+"reel/mon/mon28.mp4": [
+56191850,
+"2026-12-23T19:48:28.474000+00:00"
+],
+"reel/mon/mon29.mp4": [
+56698930,
+"2026-12-23T22:06:31.356000+00:00"
+],
+"reel/mon/mon30.mp4": [
+60399162,
+"2026-12-23T20:01:37.656000+00:00"
+],
+"reel/num/num02.mp4": [
+59784467,
+"2026-12-19T16:58:19.305000+00:00"
+],
+"reel/num/num03.mp4": [
+60351989,
+"2026-12-19T16:58:30.624000+00:00"
+],
+"reel/num/num04.mp4": [
+59963954,
+"2026-12-19T16:58:40.386000+00:00"
+],
+"reel/num/num05.mp4": [
+59974182,
+"2026-12-19T16:58:49.876000+00:00"
+],
+"reel/num/num06.mp4": [
+60940042,
+"2026-12-20T06:00:10.112000+00:00"
+],
+"reel/num/num07.mp4": [
+60871539,
+"2026-12-20T06:00:20.841000+00:00"
+],
+"reel/num/num08.mp4": [
+60241162,
+"2026-12-20T06:00:30.068000+00:00"
+],
+"reel/num/num09.mp4": [
+61638480,
+"2026-12-20T06:00:36.640000+00:00"
+],
+"reel/num/num10.mp4": [
+61116404,
+"2026-12-23T07:16:11.028000+00:00"
+],
+"reel/num/num11.mp4": [
+60244251,
+"2026-12-23T10:43:18.294000+00:00"
+],
+"reel/num/num12.mp4": [
+60425606,
+"2026-12-23T10:43:27.345000+00:00"
+],
+"reel/num/num13.mp4": [
+59175281,
+"2026-12-23T10:43:34.038000+00:00"
+],
+"reel/num/num14.mp4": [
+58981416,
+"2026-12-23T10:43:40.790000+00:00"
+],
+"reel/num/num15.mp4": [
+60443976,
+"2026-12-23T10:43:48.029000+00:00"
+],
+"reel/num/num16.mp4": [
+60549566,
+"2026-12-23T10:48:26.734000+00:00"
+],
+"reel/num/num17.mp4": [
+60151736,
+"2026-12-23T11:02:39.686000+00:00"
+],
+"reel/num/num18.mp4": [
+58706837,
+"2026-12-23T10:48:34.169000+00:00"
+],
+"reel/num/num19.mp4": [
+58566068,
+"2026-12-23T10:48:40.784000+00:00"
+],
+"reel/num/num20.mp4": [
+60030812,
+"2026-12-23T10:48:47.286000+00:00"
+],
+"reel/num/num21.mp4": [
+60134937,
+"2026-12-23T10:48:52.872000+00:00"
+],
+"reel/num/num22.mp4": [
+58761931,
+"2026-12-23T10:58:09.844000+00:00"
+],
+"reel/num/num23.mp4": [
+60615953,
+"2026-12-23T10:58:18.386000+00:00"
+],
+"reel/num/num24.mp4": [
+60494713,
+"2026-12-23T10:58:26.043000+00:00"
+],
+"reel/num/num25.mp4": [
+59468153,
+"2026-12-23T10:58:35.343000+00:00"
+],
+"reel/num/num26.mp4": [
+60088811,
+"2026-12-23T11:02:45.446000+00:00"
+],
+"reel/num/num27.mp4": [
+59404324,
+"2026-12-23T10:58:45.795000+00:00"
+],
+"reel/num/num28.mp4": [
+59955918,
+"2026-12-23T11:02:52.515000+00:00"
+],
+"reel/num/num29.mp4": [
+59729873,
+"2026-12-23T11:02:58.237000+00:00"
+],
+"reel/num/num30.mp4": [
+60660989,
+"2026-12-23T11:03:03.998000+00:00"
+],
+"reel/text/ep01.mp4": [
+37753790,
+"2026-12-22T15:45:04.180000+00:00"
+],
+"reel/text/ep02.mp4": [
+33546244,
+"2026-12-22T15:53:12.831000+00:00"
+],
+"reel/text/ep03.mp4": [
+35793607,
+"2026-12-22T16:00:44.916000+00:00"
+],
+"reel/text/ep04.mp4": [
+38277885,
+"2026-12-22T16:08:12.954000+00:00"
+],
+"reel/text/ep05.mp4": [
+34980667,
+"2026-12-22T16:15:47.480000+00:00"
+],
+"reel/text/ep06.mp4": [
+41198492,
+"2026-12-22T16:37:06.576000+00:00"
+],
+"reel/text/ep07.mp4": [
+37300292,
+"2026-12-22T16:43:58.288000+00:00"
+],
+"reel/text/ep08.mp4": [
+39697148,
+"2026-12-22T16:51:15.709000+00:00"
+],
+"reel/text/ep09.mp4": [
+41646285,
+"2026-12-22T16:58:41.111000+00:00"
+],
+"reel/text/ep10.mp4": [
+37511885,
+"2026-12-22T17:06:08.174000+00:00"
+],
+"reel/text/ep11.mp4": [
+36439223,
+"2026-12-22T18:01:03.944000+00:00"
+],
+"reel/text/ep12.mp4": [
+41292576,
+"2026-12-22T18:09:06.330000+00:00"
+],
+"reel/text/ep13.mp4": [
+37844632,
+"2026-12-22T17:23:50.942000+00:00"
+],
+"reel/text/ep14.mp4": [
+34882612,
+"2026-12-22T17:31:21.985000+00:00"
+],
+"reel/text/ep15.mp4": [
+36033152,
+"2026-12-22T18:17:14.812000+00:00"
+],
+"reel/text/ep16.mp4": [
+36604864,
+"2026-12-22T17:38:46.762000+00:00"
+],
+"reel/text/ep17.mp4": [
+34902072,
+"2026-12-22T17:45:44.501000+00:00"
+],
+"reel/text/ep18.mp4": [
+33164887,
+"2026-12-22T18:23:01.527000+00:00"
+],
+"reel/text/ep19.mp4": [
+35138038,
+"2026-12-22T17:52:23.099000+00:00"
+],
+"reel/text/ep20.mp4": [
+37972924,
+"2026-12-22T18:28:50.625000+00:00"
+],
+"reel/text/ep21.mp4": [
+30218085,
+"2026-12-22T18:34:16.174000+00:00"
+],
+"reel/text/ep22.mp4": [
+32425273,
+"2026-12-22T18:39:53.712000+00:00"
+],
+"reel/text/ep23.mp4": [
+32987381,
+"2026-12-22T18:47:01.692000+00:00"
+],
+"reel/text/ep24.mp4": [
+41095726,
+"2026-12-22T18:51:10.013000+00:00"
+],
+"reel/text/ep25.mp4": [
+40766963,
+"2026-12-23T00:58:10.657000+00:00"
+],
+"reel/text/ep26.mp4": [
+37859433,
+"2026-12-23T01:03:43.307000+00:00"
+],
+"reel/text/ep27.mp4": [
+30052838,
+"2026-12-23T01:09:11.704000+00:00"
+],
+"reel/text/ep28.mp4": [
+34745090,
+"2026-12-23T01:14:54.131000+00:00"
+],
+"reel/text/ep29.mp4": [
+40584497,
+"2026-12-23T01:20:22.981000+00:00"
+],
+"reel/text/ep30.mp4": [
+30658903,
+"2026-12-23T02:58:28.561000+00:00"
+],
+"reel/text/ep31.mp4": [
+33875672,
+"2026-12-23T03:04:27.647000+00:00"
+],
+"reel/text/ep32.mp4": [
+37250173,
+"2026-12-23T01:28:15.573000+00:00"
+],
+"reel/text/ep33.mp4": [
+54212000,
+"2026-12-23T01:35:36.039000+00:00"
+],
+"reel/text/ep34.mp4": [
+35174534,
+"2026-12-23T01:42:13.991000+00:00"
+],
+"reel/text/ep35.mp4": [
+37756397,
+"2026-12-23T01:49:19.340000+00:00"
+],
+"reel/text/ep36.mp4": [
+33965669,
+"2026-12-23T01:56:08.402000+00:00"
+],
+"reel/text/ep37.mp4": [
+37147889,
+"2026-12-23T02:03:28.773000+00:00"
+],
+"reel/text/ep38.mp4": [
+41692209,
+"2026-12-23T03:10:16.363000+00:00"
+],
+"reel/text/ep39.mp4": [
+36577386,
+"2026-12-23T02:27:30.065000+00:00"
+],
+"reel/text/ep40.mp4": [
+32229250,
+"2026-12-23T03:16:04.475000+00:00"
+],
+"reel/text/ep41.mp4": [
+35858353,
+"2026-12-23T02:08:55.218000+00:00"
+],
+"reel/text/ep42.mp4": [
+27864208,
+"2026-12-23T02:14:17.368000+00:00"
+],
+"reel/text/ep43.mp4": [
+35728643,
+"2026-12-23T02:19:22.622000+00:00"
+],
+"reel/text/ep44.mp4": [
+43216379,
+"2026-12-23T02:33:21.418000+00:00"
+],
+"reel/text/ep45.mp4": [
+40011990,
+"2026-12-23T02:39:15.595000+00:00"
+],
+"reel/text/ep46.mp4": [
+35383144,
+"2026-12-23T02:45:08.215000+00:00"
+],
+"reel/text/ep47.mp4": [
+38568184,
+"2026-12-23T02:51:06.067000+00:00"
+],
+"reel/text/ep48.mp4": [
+33464591,
+"2026-12-23T03:22:03.502000+00:00"
+],
+"rerender/clean/comp/cmp01.mp4": [
+86875388,
+"2026-12-23T07:12:46.829000+00:00"
+],
+"rerender/clean/comp/cmp02.mp4": [
+87190564,
+"2026-12-23T07:07:27.612000+00:00"
+],
+"rerender/clean/comp/cmp03.mp4": [
+87471738,
+"2026-12-23T07:06:08.738000+00:00"
+],
+"rerender/clean/comp/cmp04.mp4": [
+87858493,
+"2026-12-23T06:59:06.469000+00:00"
+],
+"rerender/clean/comp/cmp05.mp4": [
+87711671,
+"2026-12-23T06:58:36.952000+00:00"
+],
+"rerender/clean/comp/cmp06.mp4": [
+87675580,
+"2026-12-23T07:07:00.825000+00:00"
+],
+"rerender/clean/comp/cmp07.mp4": [
+88143119,
+"2026-12-23T07:05:20.086000+00:00"
+],
+"rerender/clean/comp/cmp08.mp4": [
+87738028,
+"2026-12-23T07:07:15.426000+00:00"
+],
+"rerender/clean/comp/cmp09.mp4": [
+87671261,
+"2026-12-23T07:06:06.012000+00:00"
+],
+"rerender/clean/comp/cmp10.mp4": [
+87852916,
+"2026-12-23T07:02:42.632000+00:00"
+],
+"rerender/clean/comp/cmp11.mp4": [
+87216856,
+"2026-12-23T13:19:35.484000+00:00"
+],
+"rerender/clean/comp/cmp12.mp4": [
+87428967,
+"2026-12-23T13:07:19.485000+00:00"
+],
+"rerender/clean/comp/cmp13.mp4": [
+87478234,
+"2026-12-23T14:27:08.758000+00:00"
+],
+"rerender/clean/comp/cmp14.mp4": [
+87431843,
+"2026-12-23T13:04:15.554000+00:00"
+],
+"rerender/clean/comp/cmp15.mp4": [
+87439742,
+"2026-12-23T13:31:46.119000+00:00"
+],
+"rerender/clean/comp/cmp16.mp4": [
+87651338,
+"2026-12-23T13:41:43.613000+00:00"
+],
+"rerender/clean/comp/cmp17.mp4": [
+87558731,
+"2026-12-23T12:33:28.268000+00:00"
+],
+"rerender/clean/comp/cmp18.mp4": [
+87589220,
+"2026-12-23T14:05:32.522000+00:00"
+],
+"rerender/clean/comp/cmp19.mp4": [
+87571422,
+"2026-12-23T12:19:31.232000+00:00"
+],
+"rerender/clean/comp/cmp20.mp4": [
+87513486,
+"2026-12-23T13:17:16.657000+00:00"
+],
+"rerender/clean/comp/cmp21.mp4": [
+87443724,
+"2026-12-23T12:54:09.764000+00:00"
+],
+"rerender/clean/comp/cmp22.mp4": [
+87588264,
+"2026-12-23T12:57:09.361000+00:00"
+],
+"rerender/clean/comp/cmp23.mp4": [
+87563675,
+"2026-12-23T12:46:01.916000+00:00"
+],
+"rerender/clean/comp/cmp24.mp4": [
+87654269,
+"2026-12-23T13:05:07.626000+00:00"
+],
+"rerender/clean/comp/cmp25.mp4": [
+87618261,
+"2026-12-23T13:04:40.583000+00:00"
+],
+"rerender/clean/comp/cmp26.mp4": [
+87713364,
+"2026-12-23T12:33:13.933000+00:00"
+],
+"rerender/clean/comp/cmp27.mp4": [
+87521862,
+"2026-12-23T14:02:37.758000+00:00"
+],
+"rerender/clean/comp/cmp28.mp4": [
+87515019,
+"2026-12-23T14:24:24.444000+00:00"
+],
+"rerender/clean/comp/cmp29.mp4": [
+87293116,
+"2026-12-23T13:17:01.559000+00:00"
+],
+"rerender/clean/comp/cmp30.mp4": [
+87473619,
+"2026-12-23T14:17:06.254000+00:00"
+],
+"rerender/clean/eng/eng10.mp4": [
+59708366,
+"2026-12-23T07:13:27.344000+00:00"
+],
+"rerender/clean/eng/eng11.mp4": [
+47260779,
+"2026-12-23T08:28:39.880000+00:00"
+],
+"rerender/clean/eng/eng12.mp4": [
+60028246,
+"2026-12-23T08:24:46.862000+00:00"
+],
+"rerender/clean/eng/eng13.mp4": [
+58227527,
+"2026-12-23T09:19:04.380000+00:00"
+],
+"rerender/clean/eng/eng14.mp4": [
+60655583,
+"2026-12-23T08:40:04.671000+00:00"
+],
+"rerender/clean/eng/eng15.mp4": [
+60790516,
+"2026-12-23T08:39:42.022000+00:00"
+],
+"rerender/clean/eng/eng16.mp4": [
+59936438,
+"2026-12-23T08:57:00.488000+00:00"
+],
+"rerender/clean/eng/eng17.mp4": [
+60547424,
+"2026-12-23T08:31:34.893000+00:00"
+],
+"rerender/clean/eng/eng18.mp4": [
+57173580,
+"2026-12-23T08:49:35.530000+00:00"
+],
+"rerender/clean/eng/eng19.mp4": [
+58337117,
+"2026-12-23T09:08:57.441000+00:00"
+],
+"rerender/clean/eng/eng20.mp4": [
+51634140,
+"2026-12-23T08:52:30.452000+00:00"
+],
+"rerender/clean/eng/eng21.mp4": [
+55672457,
+"2026-12-23T08:58:41.609000+00:00"
+],
+"rerender/clean/eng/eng22.mp4": [
+60780337,
+"2026-12-23T08:51:04.587000+00:00"
+],
+"rerender/clean/eng/eng23.mp4": [
+59943052,
+"2026-12-23T12:30:03.115000+00:00"
+],
+"rerender/clean/eng/eng24.mp4": [
+54950495,
+"2026-12-23T12:17:28.884000+00:00"
+],
+"rerender/clean/eng/eng25.mp4": [
+57561092,
+"2026-12-23T13:11:25.387000+00:00"
+],
+"rerender/clean/eng/eng26.mp4": [
+59986011,
+"2026-12-23T12:31:12.746000+00:00"
+],
+"rerender/clean/eng/eng27.mp4": [
+60548230,
+"2026-12-23T13:28:34.745000+00:00"
+],
+"rerender/clean/eng/eng28.mp4": [
+60648143,
+"2026-12-23T13:19:56.908000+00:00"
+],
+"rerender/clean/eng/eng29.mp4": [
+59231123,
+"2026-12-23T12:16:24.945000+00:00"
+],
+"rerender/clean/eng/eng30.mp4": [
+53173201,
+"2026-12-23T12:42:42.814000+00:00"
+],
+"rerender/clean/mon/mon10.mp4": [
+60072961,
+"2026-12-23T07:45:13.456000+00:00"
+],
+"rerender/clean/mon/mon11.mp4": [
+58192870,
+"2026-12-23T20:43:34.823000+00:00"
+],
+"rerender/clean/mon/mon12.mp4": [
+59274493,
+"2026-12-23T20:08:39.103000+00:00"
+],
+"rerender/clean/mon/mon13.mp4": [
+60801768,
+"2026-12-23T20:08:07.782000+00:00"
+],
+"rerender/clean/mon/mon14.mp4": [
+59291406,
+"2026-12-23T20:46:10.294000+00:00"
+],
+"rerender/clean/mon/mon15.mp4": [
+58672593,
+"2026-12-23T20:41:02.778000+00:00"
+],
+"rerender/clean/mon/mon16.mp4": [
+60931708,
+"2026-12-23T20:10:03.745000+00:00"
+],
+"rerender/clean/mon/mon17.mp4": [
+59991717,
+"2026-12-23T19:36:54.156000+00:00"
+],
+"rerender/clean/mon/mon18.mp4": [
+60632860,
+"2026-12-23T22:28:20.953000+00:00"
+],
+"rerender/clean/mon/mon19.mp4": [
+60166078,
+"2026-12-23T19:15:45.775000+00:00"
+],
+"rerender/clean/mon/mon20.mp4": [
+58732656,
+"2026-12-23T20:29:38.119000+00:00"
+],
+"rerender/clean/mon/mon21.mp4": [
+60510671,
+"2026-12-23T20:40:15.288000+00:00"
+],
+"rerender/clean/mon/mon22.mp4": [
+59462880,
+"2026-12-23T19:59:47.862000+00:00"
+],
+"rerender/clean/mon/mon23.mp4": [
+57436215,
+"2026-12-23T22:26:09.349000+00:00"
+],
+"rerender/clean/mon/mon24.mp4": [
+60870255,
+"2026-12-23T22:26:30.580000+00:00"
+],
+"rerender/clean/mon/mon25.mp4": [
+61014004,
+"2026-12-23T22:25:00.744000+00:00"
+],
+"rerender/clean/mon/mon26.mp4": [
+57579700,
+"2026-12-23T19:25:18.550000+00:00"
+],
+"rerender/clean/mon/mon27.mp4": [
+56039438,
+"2026-12-23T19:23:20.968000+00:00"
+],
+"rerender/clean/mon/mon28.mp4": [
+55712114,
+"2026-12-23T19:22:23.045000+00:00"
+],
+"rerender/clean/mon/mon29.mp4": [
+59908045,
+"2026-12-23T20:32:20.604000+00:00"
+],
+"rerender/clean/mon/mon30.mp4": [
+58316711,
+"2026-12-23T19:34:06.178000+00:00"
+],
+"rerender/clean/num/num10.mp4": [
+50848681,
+"2026-12-23T07:07:38.449000+00:00"
+],
+"rerender/clean/num/num11.mp4": [
+53116300,
+"2026-12-23T10:00:46.898000+00:00"
+],
+"rerender/clean/num/num12.mp4": [
+51265025,
+"2026-12-23T09:16:50.121000+00:00"
+],
+"rerender/clean/num/num13.mp4": [
+52856270,
+"2026-12-23T09:02:59.874000+00:00"
+],
+"rerender/clean/num/num14.mp4": [
+54295210,
+"2026-12-23T10:11:58.867000+00:00"
+],
+"rerender/clean/num/num15.mp4": [
+55341806,
+"2026-12-23T10:20:21.010000+00:00"
+],
+"rerender/clean/num/num16.mp4": [
+54105341,
+"2026-12-23T10:16:07.335000+00:00"
+],
+"rerender/clean/num/num17.mp4": [
+53565306,
+"2026-12-23T10:22:04.189000+00:00"
+],
+"rerender/clean/num/num18.mp4": [
+56270395,
+"2026-12-23T10:03:38.388000+00:00"
+],
+"rerender/clean/num/num19.mp4": [
+54669345,
+"2026-12-23T09:24:42.488000+00:00"
+],
+"rerender/clean/num/num20.mp4": [
+52013590,
+"2026-12-23T10:01:46.056000+00:00"
+],
+"rerender/clean/num/num21.mp4": [
+52058960,
+"2026-12-23T09:59:03.468000+00:00"
+],
+"rerender/clean/num/num22.mp4": [
+54668907,
+"2026-12-23T10:00:52.236000+00:00"
+],
+"rerender/clean/num/num23.mp4": [
+57104620,
+"2026-12-23T09:29:56.167000+00:00"
+],
+"rerender/clean/num/num24.mp4": [
+56026493,
+"2026-12-23T08:54:50.819000+00:00"
+],
+"rerender/clean/num/num25.mp4": [
+56550168,
+"2026-12-23T09:19:24.667000+00:00"
+],
+"rerender/clean/num/num26.mp4": [
+52901663,
+"2026-12-23T10:35:42.076000+00:00"
+],
+"rerender/clean/num/num27.mp4": [
+55626682,
+"2026-12-23T09:32:15.935000+00:00"
+],
+"rerender/clean/num/num28.mp4": [
+52334053,
+"2026-12-23T10:15:50.965000+00:00"
+],
+"rerender/clean/num/num29.mp4": [
+50124774,
+"2026-12-23T09:51:17.005000+00:00"
+],
+"rerender/clean/num/num30.mp4": [
+47519054,
+"2026-12-23T09:50:06.299000+00:00"
+],
+"rerender/clean/sci/sci10.mp4": [
+63915655,
+"2026-12-23T07:15:52.166000+00:00"
+],
+"rerender/clean/sci/sci11.mp4": [
+77469065,
+"2026-12-23T13:48:16.630000+00:00"
+],
+"rerender/clean/sci/sci12.mp4": [
+72782883,
+"2026-12-23T14:08:38.841000+00:00"
+],
+"rerender/clean/sci/sci13.mp4": [
+76196169,
+"2026-12-23T13:59:52.459000+00:00"
+],
+"rerender/clean/sci/sci14.mp4": [
+73452840,
+"2026-12-23T14:33:42.599000+00:00"
+],
+"rerender/clean/sci/sci15.mp4": [
+72753874,
+"2026-12-23T14:03:01.135000+00:00"
+],
+"rerender/clean/sci/sci16.mp4": [
+72491846,
+"2026-12-23T14:19:20.621000+00:00"
+],
+"rerender/clean/sci/sci17.mp4": [
+76438770,
+"2026-12-23T14:35:37.023000+00:00"
+],
+"rerender/clean/sci/sci18.mp4": [
+74029406,
+"2026-12-23T14:00:15.643000+00:00"
+],
+"rerender/clean/sci/sci19.mp4": [
+59347678,
+"2026-12-23T13:53:52.002000+00:00"
+],
+"rerender/clean/sci/sci20.mp4": [
+63931819,
+"2026-12-23T14:31:29.795000+00:00"
+],
+"rerender/clean/sci/sci21.mp4": [
+77841135,
+"2026-12-23T15:08:48.002000+00:00"
+],
+"rerender/clean/sci/sci22.mp4": [
+76737836,
+"2026-12-23T15:07:40.211000+00:00"
+],
+"rerender/clean/sci/sci23.mp4": [
+76252353,
+"2026-12-23T14:11:58.534000+00:00"
+],
+"rerender/clean/sci/sci24.mp4": [
+80187793,
+"2026-12-23T14:37:18.600000+00:00"
+],
+"rerender/clean/sci/sci25.mp4": [
+80062951,
+"2026-12-23T13:46:16.890000+00:00"
+],
+"rerender/clean/sci/sci26.mp4": [
+74964228,
+"2026-12-23T15:58:53.079000+00:00"
+],
+"rerender/clean/sci/sci27.mp4": [
+75879430,
+"2026-12-23T15:53:50.413000+00:00"
+],
+"rerender/clean/sci/sci28.mp4": [
+71606899,
+"2026-12-23T15:46:48.471000+00:00"
+],
+"rerender/clean/sci/sci29.mp4": [
+67991917,
+"2026-12-23T15:32:42.359000+00:00"
+],
+"rerender/clean/sci/sci30.mp4": [
+69585431,
+"2026-12-23T14:23:57.470000+00:00"
+],
+"rerender/clean/sci/sci31.mp4": [
+24940192,
+"2026-12-23T10:16:51.996000+00:00"
+],
+"rerender/clean/sci/sci32.mp4": [
+25517804,
+"2026-12-23T11:42:16.164000+00:00"
+],
+"rerender/clean/sci/sci33.mp4": [
+19839506,
+"2026-12-23T11:50:40.508000+00:00"
+],
+"rerender/clean/sci/sci34.mp4": [
+27056255,
+"2026-12-23T11:45:00.994000+00:00"
+],
+"rerender/clean/sci/sci35.mp4": [
+23313153,
+"2026-12-23T11:13:24.196000+00:00"
+],
+"rerender/clean/sci/sci36.mp4": [
+21686355,
+"2026-12-24T04:57:13.066000+00:00"
+],
+"rerender/clean/sci/sci37.mp4": [
+34007908,
+"2026-12-24T05:07:48.626000+00:00"
+],
+"rerender/clean/sci/sci38.mp4": [
+17219117,
+"2026-12-24T05:07:31.642000+00:00"
+],
+"rerender/clean/sci/sci39.mp4": [
+33579975,
+"2026-12-24T05:07:35.575000+00:00"
+],
+"rerender/clean/sci/sci40.mp4": [
+23166078,
+"2026-12-24T05:07:05.291000+00:00"
+],
+"rerender/comp/cmp01.mp4": [
+86887519,
+"2026-12-23T07:12:43.227000+00:00"
+],
+"rerender/comp/cmp02.mp4": [
+87201307,
+"2026-12-23T07:07:23.669000+00:00"
+],
+"rerender/comp/cmp03.mp4": [
+87478303,
+"2026-12-23T07:06:03.377000+00:00"
+],
+"rerender/comp/cmp04.mp4": [
+87816215,
+"2026-12-23T06:59:00.874000+00:00"
+],
+"rerender/comp/cmp05.mp4": [
+87715419,
+"2026-12-23T06:58:31.157000+00:00"
+],
+"rerender/comp/cmp06.mp4": [
+87667489,
+"2026-12-23T07:06:55.683000+00:00"
+],
+"rerender/comp/cmp07.mp4": [
+88055897,
+"2026-12-23T07:05:13.801000+00:00"
+],
+"rerender/comp/cmp08.mp4": [
+87748147,
+"2026-12-23T07:07:10.822000+00:00"
+],
+"rerender/comp/cmp09.mp4": [
+87655627,
+"2026-12-23T07:06:01.353000+00:00"
+],
+"rerender/comp/cmp10.mp4": [
+87838334,
+"2026-12-23T07:02:38.531000+00:00"
+],
+"rerender/comp/cmp11.mp4": [
+87205519,
+"2026-12-23T13:19:29.327000+00:00"
+],
+"rerender/comp/cmp12.mp4": [
+87411165,
+"2026-12-23T13:07:15.835000+00:00"
+],
+"rerender/comp/cmp13.mp4": [
+87466807,
+"2026-12-23T14:27:03.929000+00:00"
+],
+"rerender/comp/cmp14.mp4": [
+87426240,
+"2026-12-23T13:04:12.194000+00:00"
+],
+"rerender/comp/cmp15.mp4": [
+87446255,
+"2026-12-23T13:31:41.494000+00:00"
+],
+"rerender/comp/cmp16.mp4": [
+87646305,
+"2026-12-23T13:41:39.997000+00:00"
+],
+"rerender/comp/cmp17.mp4": [
+87559556,
+"2026-12-23T12:33:23.456000+00:00"
+],
+"rerender/comp/cmp18.mp4": [
+87586367,
+"2026-12-23T14:05:27.992000+00:00"
+],
+"rerender/comp/cmp19.mp4": [
+87574758,
+"2026-12-23T12:19:25.840000+00:00"
+],
+"rerender/comp/cmp20.mp4": [
+87511781,
+"2026-12-23T13:17:11.946000+00:00"
+],
+"rerender/comp/cmp21.mp4": [
+87449074,
+"2026-12-23T12:54:04.740000+00:00"
+],
+"rerender/comp/cmp22.mp4": [
+87568806,
+"2026-12-23T12:57:05.437000+00:00"
+],
+"rerender/comp/cmp23.mp4": [
+87559075,
+"2026-12-23T12:45:57.514000+00:00"
+],
+"rerender/comp/cmp24.mp4": [
+87653275,
+"2026-12-23T13:05:04.110000+00:00"
+],
+"rerender/comp/cmp25.mp4": [
+87624129,
+"2026-12-23T13:04:36.725000+00:00"
+],
+"rerender/comp/cmp26.mp4": [
+87723682,
+"2026-12-23T12:33:08.925000+00:00"
+],
+"rerender/comp/cmp27.mp4": [
+87524021,
+"2026-12-23T14:02:30.338000+00:00"
+],
+"rerender/comp/cmp28.mp4": [
+87516363,
+"2026-12-23T14:24:19.679000+00:00"
+],
+"rerender/comp/cmp29.mp4": [
+87266460,
+"2026-12-23T13:16:57.346000+00:00"
+],
+"rerender/comp/cmp30.mp4": [
+87471116,
+"2026-12-23T14:16:59.927000+00:00"
+],
+"rerender/eng/eng10.mp4": [
+60044235,
+"2026-12-23T07:18:09.750000+00:00"
+],
+"rerender/eng/eng11.mp4": [
+48674632,
+"2026-12-23T08:40:26.888000+00:00"
+],
+"rerender/eng/eng12.mp4": [
+60148974,
+"2026-12-23T08:42:04.447000+00:00"
+],
+"rerender/eng/eng13.mp4": [
+58625353,
+"2026-12-23T09:21:37.931000+00:00"
+],
+"rerender/eng/eng14.mp4": [
+60713579,
+"2026-12-23T08:36:12.065000+00:00"
+],
+"rerender/eng/eng15.mp4": [
+60919976,
+"2026-12-23T08:58:42.641000+00:00"
+],
+"rerender/eng/eng16.mp4": [
+60039177,
+"2026-12-23T08:40:57.086000+00:00"
+],
+"rerender/eng/eng17.mp4": [
+60615759,
+"2026-12-23T08:28:42.236000+00:00"
+],
+"rerender/eng/eng18.mp4": [
+58338448,
+"2026-12-23T08:46:40.229000+00:00"
+],
+"rerender/eng/eng19.mp4": [
+58795353,
+"2026-12-23T09:07:41.822000+00:00"
+],
+"rerender/eng/eng20.mp4": [
+52399028,
+"2026-12-23T09:04:19.711000+00:00"
+],
+"rerender/eng/eng21.mp4": [
+56309124,
+"2026-12-23T09:02:54.322000+00:00"
+],
+"rerender/eng/eng22.mp4": [
+60874995,
+"2026-12-23T08:47:59.915000+00:00"
+],
+"rerender/eng/eng23.mp4": [
+60003045,
+"2026-12-23T12:49:12.632000+00:00"
+],
+"rerender/eng/eng24.mp4": [
+55095743,
+"2026-12-23T13:04:24.141000+00:00"
+],
+"rerender/eng/eng25.mp4": [
+58267454,
+"2026-12-23T13:18:51.614000+00:00"
+],
+"rerender/eng/eng26.mp4": [
+60108581,
+"2026-12-23T13:33:27.351000+00:00"
+],
+"rerender/eng/eng27.mp4": [
+60602255,
+"2026-12-23T12:07:51.624000+00:00"
+],
+"rerender/eng/eng28.mp4": [
+60743678,
+"2026-12-23T13:30:16.965000+00:00"
+],
+"rerender/eng/eng29.mp4": [
+59465854,
+"2026-12-23T12:20:45.395000+00:00"
+],
+"rerender/eng/eng30.mp4": [
+53858155,
+"2026-12-23T12:08:22.352000+00:00"
+],
+"rerender/mon/mon10.mp4": [
+59992510,
+"2026-12-23T07:46:42.494000+00:00"
+],
+"rerender/mon/mon11.mp4": [
+57919102,
+"2026-12-23T20:53:32.515000+00:00"
+],
+"rerender/mon/mon12.mp4": [
+59061406,
+"2026-12-23T20:21:49.812000+00:00"
+],
+"rerender/mon/mon13.mp4": [
+60770920,
+"2026-12-23T20:07:21.786000+00:00"
+],
+"rerender/mon/mon14.mp4": [
+59251373,
+"2026-12-23T21:02:50.285000+00:00"
+],
+"rerender/mon/mon15.mp4": [
+58409549,
+"2026-12-23T20:52:44.175000+00:00"
+],
+"rerender/mon/mon16.mp4": [
+60974485,
+"2026-12-23T19:56:58.408000+00:00"
+],
+"rerender/mon/mon17.mp4": [
+60004624,
+"2026-12-23T19:51:32.550000+00:00"
+],
+"rerender/mon/mon18.mp4": [
+60593809,
+"2026-12-23T22:25:15.966000+00:00"
+],
+"rerender/mon/mon19.mp4": [
+60102178,
+"2026-12-23T19:22:43.159000+00:00"
+],
+"rerender/mon/mon20.mp4": [
+58752837,
+"2026-12-23T20:29:18.821000+00:00"
+],
+"rerender/mon/mon21.mp4": [
+60371442,
+"2026-12-23T20:43:31.963000+00:00"
+],
+"rerender/mon/mon22.mp4": [
+59392436,
+"2026-12-23T19:40:37.655000+00:00"
+],
+"rerender/mon/mon23.mp4": [
+57490277,
+"2026-12-23T22:25:50.380000+00:00"
+],
+"rerender/mon/mon24.mp4": [
+60835991,
+"2026-12-23T22:23:38.477000+00:00"
+],
+"rerender/mon/mon25.mp4": [
+61070102,
+"2026-12-23T22:26:16.320000+00:00"
+],
+"rerender/mon/mon26.mp4": [
+57496202,
+"2026-12-23T19:25:31.758000+00:00"
+],
+"rerender/mon/mon27.mp4": [
+56180624,
+"2026-12-23T19:24:01.005000+00:00"
+],
+"rerender/mon/mon28.mp4": [
+55902786,
+"2026-12-23T19:31:01.156000+00:00"
+],
+"rerender/mon/mon29.mp4": [
+59906495,
+"2026-12-23T20:30:14.953000+00:00"
+],
+"rerender/mon/mon30.mp4": [
+58408629,
+"2026-12-23T19:47:50.096000+00:00"
+],
+"rerender/num/num10.mp4": [
+50641806,
+"2026-12-23T07:12:58.340000+00:00"
+],
+"rerender/num/num11.mp4": [
+53324779,
+"2026-12-23T09:34:35.076000+00:00"
+],
+"rerender/num/num12.mp4": [
+51323603,
+"2026-12-23T10:03:29.578000+00:00"
+],
+"rerender/num/num13.mp4": [
+52997269,
+"2026-12-23T09:50:36.628000+00:00"
+],
+"rerender/num/num14.mp4": [
+54208062,
+"2026-12-23T09:45:51.780000+00:00"
+],
+"rerender/num/num15.mp4": [
+55351332,
+"2026-12-23T09:47:10.673000+00:00"
+],
+"rerender/num/num16.mp4": [
+54113589,
+"2026-12-23T09:33:48.033000+00:00"
+],
+"rerender/num/num17.mp4": [
+53661432,
+"2026-12-23T10:41:47.384000+00:00"
+],
+"rerender/num/num18.mp4": [
+56243313,
+"2026-12-23T09:41:01.997000+00:00"
+],
+"rerender/num/num19.mp4": [
+54663420,
+"2026-12-23T09:56:45.241000+00:00"
+],
+"rerender/num/num20.mp4": [
+52022878,
+"2026-12-23T09:46:37.263000+00:00"
+],
+"rerender/num/num21.mp4": [
+52149896,
+"2026-12-23T09:44:37.243000+00:00"
+],
+"rerender/num/num22.mp4": [
+54710985,
+"2026-12-23T09:52:51.152000+00:00"
+],
+"rerender/num/num23.mp4": [
+57074901,
+"2026-12-23T09:44:32.914000+00:00"
+],
+"rerender/num/num24.mp4": [
+55907753,
+"2026-12-23T08:52:32.188000+00:00"
+],
+"rerender/num/num25.mp4": [
+56571918,
+"2026-12-23T09:19:40.237000+00:00"
+],
+"rerender/num/num26.mp4": [
+52872855,
+"2026-12-23T10:46:13.833000+00:00"
+],
+"rerender/num/num27.mp4": [
+55637227,
+"2026-12-23T09:47:39.349000+00:00"
+],
+"rerender/num/num28.mp4": [
+52472639,
+"2026-12-23T10:02:11.264000+00:00"
+],
+"rerender/num/num29.mp4": [
+50175592,
+"2026-12-23T09:29:37.593000+00:00"
+],
+"rerender/num/num30.mp4": [
+47759477,
+"2026-12-23T09:47:58.145000+00:00"
+],
+"rerender/reel/eng/eng11.mp4": [
+49801231,
+"2026-12-23T08:33:55.345000+00:00"
+],
+"rerender/reel/eng/eng12.mp4": [
+48068466,
+"2026-12-23T08:21:12.308000+00:00"
+],
+"rerender/reel/eng/eng13.mp4": [
+48631377,
+"2026-12-23T09:15:57.897000+00:00"
+],
+"rerender/reel/eng/eng14.mp4": [
+44982250,
+"2026-12-23T08:39:20.249000+00:00"
+],
+"rerender/reel/eng/eng15.mp4": [
+47512361,
+"2026-12-23T08:21:55.552000+00:00"
+],
+"rerender/reel/eng/eng16.mp4": [
+44912326,
+"2026-12-23T08:22:30+00:00"
+],
+"rerender/reel/eng/eng17.mp4": [
+44021679,
+"2026-12-23T08:39:51.735000+00:00"
+],
+"rerender/reel/eng/eng18.mp4": [
+48439146,
+"2026-12-23T08:52:29.410000+00:00"
+],
+"rerender/reel/eng/eng19.mp4": [
+41874704,
+"2026-12-23T09:11:15.802000+00:00"
+],
+"rerender/reel/eng/eng20.mp4": [
+46080492,
+"2026-12-23T08:39:58.542000+00:00"
+],
+"rerender/reel/eng/eng21.mp4": [
+47859051,
+"2026-12-23T09:08:12.500000+00:00"
+],
+"rerender/reel/eng/eng22.mp4": [
+41556282,
+"2026-12-23T08:37:48.534000+00:00"
+],
+"rerender/reel/eng/eng23.mp4": [
+45845629,
+"2026-12-23T12:15:22.898000+00:00"
+],
+"rerender/reel/eng/eng24.mp4": [
+44025389,
+"2026-12-23T13:23:33.436000+00:00"
+],
+"rerender/reel/eng/eng25.mp4": [
+46669635,
+"2026-12-23T13:23:22.764000+00:00"
+],
+"rerender/reel/eng/eng26.mp4": [
+48553769,
+"2026-12-23T12:18:07.434000+00:00"
+],
+"rerender/reel/eng/eng27.mp4": [
+44826282,
+"2026-12-23T12:43:17.519000+00:00"
+],
+"rerender/reel/eng/eng28.mp4": [
+45440314,
+"2026-12-23T12:17:57.279000+00:00"
+],
+"rerender/reel/eng/eng29.mp4": [
+45368861,
+"2026-12-23T13:09:40.185000+00:00"
+],
+"rerender/reel/eng/eng30.mp4": [
+51242588,
+"2026-12-23T13:02:34.068000+00:00"
+],
+"rerender/reel/mon/mon10.mp4": [
+57417626,
+"2026-12-23T07:38:45.772000+00:00"
+],
+"rerender/reel/mon/mon11.mp4": [
+61144805,
+"2026-12-23T20:32:06.824000+00:00"
+],
+"rerender/reel/mon/mon12.mp4": [
+61002103,
+"2026-12-23T20:03:44.629000+00:00"
+],
+"rerender/reel/mon/mon13.mp4": [
+52131757,
+"2026-12-23T20:18:22.421000+00:00"
+],
+"rerender/reel/mon/mon14.mp4": [
+61449630,
+"2026-12-23T20:37:48.782000+00:00"
+],
+"rerender/reel/mon/mon15.mp4": [
+60838042,
+"2026-12-23T20:33:42.201000+00:00"
+],
+"rerender/reel/mon/mon16.mp4": [
+60892954,
+"2026-12-23T19:46:20.896000+00:00"
+],
+"rerender/reel/mon/mon17.mp4": [
+58682523,
+"2026-12-23T19:38:15.352000+00:00"
+],
+"rerender/reel/mon/mon18.mp4": [
+59365590,
+"2026-12-23T22:10:20.454000+00:00"
+],
+"rerender/reel/mon/mon19.mp4": [
+59950728,
+"2026-12-23T19:12:16.670000+00:00"
+],
+"rerender/reel/mon/mon20.mp4": [
+57809803,
+"2026-12-23T20:31:06.436000+00:00"
+],
+"rerender/reel/mon/mon21.mp4": [
+55022051,
+"2026-12-23T20:38:57.769000+00:00"
+],
+"rerender/reel/mon/mon22.mp4": [
+61389534,
+"2026-12-23T19:25:10.975000+00:00"
+],
+"rerender/reel/mon/mon23.mp4": [
+52925265,
+"2026-12-23T22:12:32.005000+00:00"
+],
+"rerender/reel/mon/mon24.mp4": [
+59883791,
+"2026-12-23T22:13:13.417000+00:00"
+],
+"rerender/reel/mon/mon25.mp4": [
+56153433,
+"2026-12-23T22:12:10.966000+00:00"
+],
+"rerender/reel/mon/mon26.mp4": [
+60069989,
+"2026-12-23T19:18:23.341000+00:00"
+],
+"rerender/reel/mon/mon27.mp4": [
+59979461,
+"2026-12-23T19:14:36.575000+00:00"
+],
+"rerender/reel/mon/mon28.mp4": [
+56191850,
+"2026-12-23T19:09:22.828000+00:00"
+],
+"rerender/reel/mon/mon29.mp4": [
+56698930,
+"2026-12-23T20:16:19.635000+00:00"
+],
+"rerender/reel/mon/mon30.mp4": [
+60399162,
+"2026-12-23T19:24:52.120000+00:00"
+],
+"rerender/reel/num/num10.mp4": [
+61116404,
+"2026-12-23T07:04:00.919000+00:00"
+],
+"rerender/reel/num/num11.mp4": [
+60244251,
+"2026-12-23T09:55:35.238000+00:00"
+],
+"rerender/reel/num/num12.mp4": [
+60425606,
+"2026-12-23T09:37:54.994000+00:00"
+],
+"rerender/reel/num/num13.mp4": [
+59175281,
+"2026-12-23T09:25:09.257000+00:00"
+],
+"rerender/reel/num/num14.mp4": [
+58981416,
+"2026-12-23T10:07:57.445000+00:00"
+],
+"rerender/reel/num/num15.mp4": [
+60443976,
+"2026-12-23T09:40:25.902000+00:00"
+],
+"rerender/reel/num/num16.mp4": [
+60549566,
+"2026-12-23T10:06:57.314000+00:00"
+],
+"rerender/reel/num/num17.mp4": [
+60151736,
+"2026-12-23T10:33:25.597000+00:00"
+],
+"rerender/reel/num/num18.mp4": [
+58706837,
+"2026-12-23T09:20:46.540000+00:00"
+],
+"rerender/reel/num/num19.mp4": [
+58566068,
+"2026-12-23T09:52:57.301000+00:00"
+],
+"rerender/reel/num/num20.mp4": [
+60030812,
+"2026-12-23T10:06:55.036000+00:00"
+],
+"rerender/reel/num/num21.mp4": [
+60134937,
+"2026-12-23T10:11:41.939000+00:00"
+],
+"rerender/reel/num/num22.mp4": [
+58761931,
+"2026-12-23T10:04:40.416000+00:00"
+],
+"rerender/reel/num/num23.mp4": [
+60615953,
+"2026-12-23T09:32:33.328000+00:00"
+],
+"rerender/reel/num/num24.mp4": [
+60494713,
+"2026-12-23T09:17:25.804000+00:00"
+],
+"rerender/reel/num/num25.mp4": [
+59468153,
+"2026-12-23T09:31:13.481000+00:00"
+],
+"rerender/reel/num/num26.mp4": [
+60088811,
+"2026-12-23T10:24:21.834000+00:00"
+],
+"rerender/reel/num/num27.mp4": [
+59404324,
+"2026-12-23T09:18:30.058000+00:00"
+],
+"rerender/reel/num/num28.mp4": [
+59955918,
+"2026-12-23T10:08:50.711000+00:00"
+],
+"rerender/reel/num/num29.mp4": [
+59729873,
+"2026-12-23T09:31:51.194000+00:00"
+],
+"rerender/reel/num/num30.mp4": [
+60660989,
+"2026-12-23T09:33:09.067000+00:00"
+],
+"rerender/sci/sci10.mp4": [
+64044511,
+"2026-12-23T07:07:43.556000+00:00"
+],
+"rerender/sci/sci11.mp4": [
+78671501,
+"2026-12-23T14:50:26.271000+00:00"
+],
+"rerender/sci/sci12.mp4": [
+73615549,
+"2026-12-23T14:39:43.142000+00:00"
+],
+"rerender/sci/sci13.mp4": [
+76984494,
+"2026-12-23T14:57:31.564000+00:00"
+],
+"rerender/sci/sci14.mp4": [
+75005337,
+"2026-12-23T14:24:22.496000+00:00"
+],
+"rerender/sci/sci15.mp4": [
+73799571,
+"2026-12-23T14:44:42.327000+00:00"
+],
+"rerender/sci/sci16.mp4": [
+73818615,
+"2026-12-23T15:02:18.590000+00:00"
+],
+"rerender/sci/sci17.mp4": [
+77249789,
+"2026-12-23T14:06:41.705000+00:00"
+],
+"rerender/sci/sci18.mp4": [
+75109092,
+"2026-12-23T13:59:01.989000+00:00"
+],
+"rerender/sci/sci19.mp4": [
+59945244,
+"2026-12-23T14:04:37.466000+00:00"
+],
+"rerender/sci/sci20.mp4": [
+65092954,
+"2026-12-23T14:30:18.867000+00:00"
+],
+"rerender/sci/sci21.mp4": [
+78779522,
+"2026-12-23T14:37:43.272000+00:00"
+],
+"rerender/sci/sci22.mp4": [
+77019547,
+"2026-12-23T15:02:38.160000+00:00"
+],
+"rerender/sci/sci23.mp4": [
+77595630,
+"2026-12-23T14:33:16.731000+00:00"
+],
+"rerender/sci/sci24.mp4": [
+81180006,
+"2026-12-23T14:36:21.216000+00:00"
+],
+"rerender/sci/sci25.mp4": [
+81140009,
+"2026-12-23T14:24:40.001000+00:00"
+],
+"rerender/sci/sci26.mp4": [
+75987765,
+"2026-12-23T16:00:41.652000+00:00"
+],
+"rerender/sci/sci27.mp4": [
+77515869,
+"2026-12-23T15:54:35.276000+00:00"
+],
+"rerender/sci/sci28.mp4": [
+72633634,
+"2026-12-23T16:02:00.905000+00:00"
+],
+"rerender/sci/sci29.mp4": [
+68189172,
+"2026-12-23T15:34:25.315000+00:00"
+],
+"rerender/sci/sci30.mp4": [
+70417475,
+"2026-12-23T14:55:07.364000+00:00"
+],
+"rerender/sci/sci31.mp4": [
+26299969,
+"2026-12-23T10:16:48.669000+00:00"
+],
+"rerender/sci/sci32.mp4": [
+26782123,
+"2026-12-23T11:42:10.488000+00:00"
+],
+"rerender/sci/sci33.mp4": [
+21085899,
+"2026-12-23T11:50:36.898000+00:00"
+],
+"rerender/sci/sci34.mp4": [
+28578504,
+"2026-12-23T11:44:57.448000+00:00"
+],
+"rerender/sci/sci35.mp4": [
+24484888,
+"2026-12-23T11:13:19.056000+00:00"
+],
+"rerender/sci/sci36.mp4": [
+22863775,
+"2026-12-24T04:57:09.778000+00:00"
+],
+"rerender/sci/sci37.mp4": [
+34828580,
+"2026-12-24T05:07:44.403000+00:00"
+],
+"rerender/sci/sci38.mp4": [
+18608836,
+"2026-12-24T05:07:28.010000+00:00"
+],
+"rerender/sci/sci39.mp4": [
+34738295,
+"2026-12-24T05:07:28.517000+00:00"
+],
+"rerender/sci/sci40.mp4": [
+24325406,
+"2026-12-24T05:07:00.207000+00:00"
+],
+"sci/sci01.mp4": [
+93049354,
+"2026-12-19T09:40:47.053000+00:00"
+],
+"sci/sci02.mp4": [
+78104890,
+"2026-12-19T09:41:16.572000+00:00"
+],
+"sci/sci03.mp4": [
+75416971,
+"2026-12-19T09:52:14.876000+00:00"
+],
+"sci/sci04.mp4": [
+79108702,
+"2026-12-19T09:52:58.718000+00:00"
+],
+"sci/sci05.mp4": [
+80413518,
+"2026-12-19T09:48:07.743000+00:00"
+],
+"sci/sci06.mp4": [
+76809043,
+"2026-12-19T09:48:46.759000+00:00"
+],
+"sci/sci07.mp4": [
+74673284,
+"2026-12-19T09:49:36.624000+00:00"
+],
+"sci/sci08.mp4": [
+76449627,
+"2026-12-19T09:50:10.991000+00:00"
+],
+"sci/sci09.mp4": [
+82210251,
+"2026-12-19T09:19:42.100000+00:00"
+],
+"sci/sci10.mp4": [
+64044511,
+"2026-12-23T07:22:02.219000+00:00"
+],
+"sci/sci11.mp4": [
+78671501,
+"2026-12-23T15:04:33.914000+00:00"
+],
+"sci/sci12.mp4": [
+73615549,
+"2026-12-23T15:05:02.015000+00:00"
+],
+"sci/sci13.mp4": [
+76984494,
+"2026-12-23T15:05:24.170000+00:00"
+],
+"sci/sci14.mp4": [
+75005337,
+"2026-12-23T15:05:48.714000+00:00"
+],
+"sci/sci15.mp4": [
+73799571,
+"2026-12-23T15:06:12.823000+00:00"
+],
+"sci/sci16.mp4": [
+73818615,
+"2026-12-23T15:06:36.897000+00:00"
+],
+"sci/sci17.mp4": [
+77249789,
+"2026-12-23T15:07:04.081000+00:00"
+],
+"sci/sci18.mp4": [
+75109092,
+"2026-12-23T15:07:34.397000+00:00"
+],
+"sci/sci19.mp4": [
+59945244,
+"2026-12-23T15:07:58.483000+00:00"
+],
+"sci/sci20.mp4": [
+65092954,
+"2026-12-23T15:08:21.053000+00:00"
+],
+"sci/sci21.mp4": [
+78779522,
+"2026-12-23T16:21:02.189000+00:00"
+],
+"sci/sci22.mp4": [
+77019547,
+"2026-12-23T16:21:28.724000+00:00"
+],
+"sci/sci23.mp4": [
+77595630,
+"2026-12-23T16:21:52.643000+00:00"
+],
+"sci/sci24.mp4": [
+81180006,
+"2026-12-23T16:22:21.490000+00:00"
+],
+"sci/sci25.mp4": [
+81140009,
+"2026-12-23T16:22:47.770000+00:00"
+],
+"sci/sci26.mp4": [
+75987765,
+"2026-12-23T16:23:11.031000+00:00"
+],
+"sci/sci27.mp4": [
+77515869,
+"2026-12-23T16:23:43.182000+00:00"
+],
+"sci/sci28.mp4": [
+72633634,
+"2026-12-23T16:24:02.470000+00:00"
+],
+"sci/sci29.mp4": [
+68189172,
+"2026-12-23T16:24:25.304000+00:00"
+],
+"sci/sci30.mp4": [
+70417475,
+"2026-12-23T16:24:52.144000+00:00"
+],
+"sci/sci31.mp4": [
+26299969,
+"2026-12-23T10:43:04.857000+00:00"
+],
+"sci/sci32.mp4": [
+26782123,
+"2026-12-23T12:07:18.254000+00:00"
+],
+"sci/sci33.mp4": [
+21085899,
+"2026-12-23T12:07:30.961000+00:00"
+],
+"sci/sci34.mp4": [
+28578504,
+"2026-12-23T12:07:42.798000+00:00"
+],
+"sci/sci35.mp4": [
+24484888,
+"2026-12-23T11:21:38.929000+00:00"
+],
+"sci/sci36.mp4": [
+22863775,
+"2026-12-24T05:09:11.389000+00:00"
+],
+"sci/sci37.mp4": [
+34828580,
+"2026-12-24T05:09:24.576000+00:00"
+],
+"sci/sci38.mp4": [
+18608836,
+"2026-12-24T05:09:36.052000+00:00"
+],
+"sci/sci39.mp4": [
+34738295,
+"2026-12-24T05:09:49.062000+00:00"
+],
+"sci/sci40.mp4": [
+24325406,
+"2026-12-24T05:10:02.849000+00:00"
+],
+"science/wos01.mp4": [
+16453897,
+"2026-12-15T06:34:15.623000+00:00"
+],
+"science/wos02.mp4": [
+17036864,
+"2026-12-15T06:34:27.647000+00:00"
+],
+"science/wos03.mp4": [
+18608850,
+"2026-12-15T06:34:38.927000+00:00"
+],
+"science/wos04.mp4": [
+17880507,
+"2026-12-15T06:34:51.308000+00:00"
+],
+"science/wos05.mp4": [
+17668049,
+"2026-12-15T06:35:02.383000+00:00"
+],
+"science/wos06.mp4": [
+15861452,
+"2026-12-15T06:35:14.051000+00:00"
+],
+"science/wos07.mp4": [
+18729591,
+"2026-12-15T06:35:28.963000+00:00"
+],
+"science/wos08.mp4": [
+16706936,
+"2026-12-15T06:35:41.242000+00:00"
+],
+"science/wos09.mp4": [
+18253428,
+"2026-12-13T23:27:29.687000+00:00"
+],
+"science/wos10.mp4": [
+17261415,
+"2026-12-13T23:46:39.205000+00:00"
+],
+"science/wos11.mp4": [
+18310282,
+"2026-12-15T06:35:52.920000+00:00"
+],
+"science/wos12.mp4": [
+17760855,
+"2026-12-15T06:36:04.910000+00:00"
+],
+"science/wos13.mp4": [
+17703581,
+"2026-12-15T06:36:18.392000+00:00"
+],
+"science/wos14.mp4": [
+17198083,
+"2026-12-15T06:36:29.762000+00:00"
+],
+"science/wos15.mp4": [
+16553364,
+"2026-12-15T06:36:39.979000+00:00"
+],
+"science/wos16.mp4": [
+17750344,
+"2026-12-15T06:36:51.840000+00:00"
+],
+"science/wos17.mp4": [
+18047273,
+"2026-12-15T06:37:06.299000+00:00"
+],
+"science/wos18.mp4": [
+17236094,
+"2026-12-15T06:37:22.765000+00:00"
+],
+"science/wos19.mp4": [
+15758776,
+"2026-12-15T06:37:33.976000+00:00"
+],
+"science/wos20.mp4": [
+14940921,
+"2026-12-15T06:37:47.204000+00:00"
+],
+"science/wos21.mp4": [
+18966582,
+"2026-12-15T06:38:00.712000+00:00"
+],
+"science/wos22.mp4": [
+17547073,
+"2026-12-15T06:38:15.032000+00:00"
+],
+"science/wos23.mp4": [
+17453403,
+"2026-12-15T06:38:26.416000+00:00"
+],
+"science/wos24.mp4": [
+17849315,
+"2026-12-15T06:38:37.652000+00:00"
+],
+"science/wos25.mp4": [
+17302753,
+"2026-12-15T06:38:51.069000+00:00"
+],
+"science/wos26.mp4": [
+18606743,
+"2026-12-15T06:39:01.776000+00:00"
+],
+"science/wos27.mp4": [
+16855052,
+"2026-12-15T06:39:14.526000+00:00"
+],
+"science/wos28.mp4": [
+15812079,
+"2026-12-15T06:39:24.981000+00:00"
+],
+"science/wos29.mp4": [
+14582671,
+"2026-12-15T06:39:36.249000+00:00"
+],
+"science/wos30.mp4": [
+15739803,
+"2026-12-15T06:39:48.707000+00:00"
+],
+"text/comp/cmp01.mp4": [
+60630607,
+"2026-12-23T07:34:18.305000+00:00"
+],
+"text/comp/cmp02.mp4": [
+57368136,
+"2026-12-23T07:33:00.925000+00:00"
+],
+"text/comp/cmp03.mp4": [
+42462114,
+"2026-12-23T07:30:58.758000+00:00"
+],
+"text/comp/cmp04.mp4": [
+42202564,
+"2026-12-23T07:41:52.564000+00:00"
+],
+"text/comp/cmp05.mp4": [
+34840245,
+"2026-12-23T07:41:00.915000+00:00"
+],
+"text/comp/cmp06.mp4": [
+44312346,
+"2026-12-23T07:40:15.763000+00:00"
+],
+"text/comp/cmp07.mp4": [
+37394764,
+"2026-12-23T07:39:40.006000+00:00"
+],
+"text/comp/cmp08.mp4": [
+34978495,
+"2026-12-23T07:41:36.213000+00:00"
+],
+"text/comp/cmp09.mp4": [
+43669160,
+"2026-12-23T07:40:11.583000+00:00"
+],
+"text/comp/cmp10.mp4": [
+38396519,
+"2026-12-23T07:41:17.218000+00:00"
+],
+"text/comp/cmp11.mp4": [
+40867511,
+"2026-12-23T16:00:05.082000+00:00"
+],
+"text/comp/cmp12.mp4": [
+42358384,
+"2026-12-23T15:58:56.641000+00:00"
+],
+"text/comp/cmp13.mp4": [
+38803048,
+"2026-12-23T15:56:16.570000+00:00"
+],
+"text/comp/cmp14.mp4": [
+37650118,
+"2026-12-23T15:56:30.281000+00:00"
+],
+"text/comp/cmp15.mp4": [
+38951829,
+"2026-12-23T15:56:27.240000+00:00"
+],
+"text/comp/cmp16.mp4": [
+36787860,
+"2026-12-23T15:55:58.576000+00:00"
+],
+"text/comp/cmp17.mp4": [
+36077296,
+"2026-12-23T15:56:05.363000+00:00"
+],
+"text/comp/cmp18.mp4": [
+34933315,
+"2026-12-23T15:55:42.924000+00:00"
+],
+"text/comp/cmp19.mp4": [
+38699561,
+"2026-12-23T16:07:30.535000+00:00"
+],
+"text/comp/cmp20.mp4": [
+36883785,
+"2026-12-23T16:03:34.172000+00:00"
+],
+"text/comp/cmp21.mp4": [
+41024690,
+"2026-12-23T16:00:57.212000+00:00"
+],
+"text/comp/cmp22.mp4": [
+41293797,
+"2026-12-23T16:00:30.922000+00:00"
+],
+"text/comp/cmp23.mp4": [
+40627686,
+"2026-12-23T16:00:59.622000+00:00"
+],
+"text/comp/cmp24.mp4": [
+39371754,
+"2026-12-23T15:59:44.069000+00:00"
+],
+"text/comp/cmp25.mp4": [
+37197995,
+"2026-12-23T16:00:45.245000+00:00"
+],
+"text/comp/cmp26.mp4": [
+43934805,
+"2026-12-23T15:59:08.217000+00:00"
+],
+"text/comp/cmp27.mp4": [
+33652254,
+"2026-12-23T16:12:05.794000+00:00"
+],
+"text/comp/cmp28.mp4": [
+38879063,
+"2026-12-23T16:08:25.029000+00:00"
+],
+"text/comp/cmp29.mp4": [
+33526061,
+"2026-12-23T16:05:25.236000+00:00"
+],
+"text/comp/cmp30.mp4": [
+43838992,
+"2026-12-23T16:04:49.096000+00:00"
+],
+"text/eng/eng01.mp4": [
+83209717,
+"2026-12-23T08:05:06.144000+00:00"
+],
+"text/eng/eng02.mp4": [
+77741928,
+"2026-12-23T08:06:04.518000+00:00"
+],
+"text/eng/eng03.mp4": [
+82990320,
+"2026-12-23T08:03:22.917000+00:00"
+],
+"text/eng/eng04.mp4": [
+74631952,
+"2026-12-23T08:04:52.199000+00:00"
+],
+"text/eng/eng05.mp4": [
+79572735,
+"2026-12-23T08:03:53.355000+00:00"
+],
+"text/eng/eng06.mp4": [
+88637472,
+"2026-12-23T08:02:35.977000+00:00"
+],
+"text/eng/eng07.mp4": [
+89045949,
+"2026-12-23T08:05:29.801000+00:00"
+],
+"text/eng/eng08.mp4": [
+79964962,
+"2026-12-23T08:04:33.381000+00:00"
+],
+"text/eng/eng09.mp4": [
+76488936,
+"2026-12-23T08:09:24.979000+00:00"
+],
+"text/eng/eng10.mp4": [
+82088014,
+"2026-12-23T08:37:08.630000+00:00"
+],
+"text/eng/eng11.mp4": [
+40114268,
+"2026-12-23T10:10:16.506000+00:00"
+],
+"text/eng/eng12.mp4": [
+49010229,
+"2026-12-23T09:56:01.521000+00:00"
+],
+"text/eng/eng13.mp4": [
+49953185,
+"2026-12-23T10:04:47.700000+00:00"
+],
+"text/eng/eng14.mp4": [
+49001291,
+"2026-12-23T10:13:56.713000+00:00"
+],
+"text/eng/eng15.mp4": [
+52169777,
+"2026-12-23T10:13:46.033000+00:00"
+],
+"text/eng/eng16.mp4": [
+48494806,
+"2026-12-23T09:56:43.025000+00:00"
+],
+"text/eng/eng17.mp4": [
+49950859,
+"2026-12-23T10:13:27.048000+00:00"
+],
+"text/eng/eng18.mp4": [
+46587764,
+"2026-12-23T10:14:58.686000+00:00"
+],
+"text/eng/eng19.mp4": [
+54719955,
+"2026-12-23T10:15:00.975000+00:00"
+],
+"text/eng/eng20.mp4": [
+42795924,
+"2026-12-23T09:59:19.170000+00:00"
+],
+"text/eng/eng21.mp4": [
+53813672,
+"2026-12-23T10:08:48.648000+00:00"
+],
+"text/eng/eng22.mp4": [
+50399368,
+"2026-12-23T10:18:37.617000+00:00"
+],
+"text/eng/eng23.mp4": [
+61884942,
+"2026-12-23T14:48:40.184000+00:00"
+],
+"text/eng/eng24.mp4": [
+40850733,
+"2026-12-23T14:39:45.092000+00:00"
+],
+"text/eng/eng25.mp4": [
+45556661,
+"2026-12-23T14:48:34.714000+00:00"
+],
+"text/eng/eng26.mp4": [
+47345689,
+"2026-12-23T14:35:07.331000+00:00"
+],
+"text/eng/eng27.mp4": [
+49437619,
+"2026-12-23T14:35:22.235000+00:00"
+],
+"text/eng/eng28.mp4": [
+48917603,
+"2026-12-23T14:47:04.076000+00:00"
+],
+"text/eng/eng29.mp4": [
+47056601,
+"2026-12-23T15:49:33.069000+00:00"
+],
+"text/eng/eng30.mp4": [
+43142641,
+"2026-12-23T14:35:18.770000+00:00"
+],
+"text/ep01.mp4": [
+57908889,
+"2026-12-22T15:42:02.073000+00:00"
+],
+"text/ep02.mp4": [
+52152267,
+"2026-12-22T15:50:12.010000+00:00"
+],
+"text/ep03.mp4": [
+48643797,
+"2026-12-22T16:01:10.053000+00:00"
+],
+"text/ep04.mp4": [
+49665538,
+"2026-12-22T16:05:13.306000+00:00"
+],
+"text/ep05.mp4": [
+49568377,
+"2026-12-22T16:12:53.313000+00:00"
+],
+"text/ep06.mp4": [
+55819374,
+"2026-12-22T16:34:12.542000+00:00"
+],
+"text/ep07.mp4": [
+47430533,
+"2026-12-22T16:41:08.425000+00:00"
+],
+"text/ep08.mp4": [
+55135084,
+"2026-12-22T16:48:23.812000+00:00"
+],
+"text/ep09.mp4": [
+51210048,
+"2026-12-22T16:55:39.367000+00:00"
+],
+"text/ep10.mp4": [
+50574008,
+"2026-12-22T17:03:12.458000+00:00"
+],
+"text/ep11.mp4": [
+49814827,
+"2026-12-22T17:58:05.622000+00:00"
+],
+"text/ep12.mp4": [
+54805915,
+"2026-12-22T18:05:58.939000+00:00"
+],
+"text/ep13.mp4": [
+57766100,
+"2026-12-22T17:20:52.037000+00:00"
+],
+"text/ep14.mp4": [
+51105765,
+"2026-12-22T17:28:31.107000+00:00"
+],
+"text/ep15.mp4": [
+52085222,
+"2026-12-22T18:14:53.002000+00:00"
+],
+"text/ep16.mp4": [
+50484816,
+"2026-12-22T17:35:47.582000+00:00"
+],
+"text/ep17.mp4": [
+48054256,
+"2026-12-22T17:43:02.035000+00:00"
+],
+"text/ep18.mp4": [
+44563352,
+"2026-12-22T18:20:43.986000+00:00"
+],
+"text/ep19.mp4": [
+47352293,
+"2026-12-22T17:49:46.263000+00:00"
+],
+"text/ep20.mp4": [
+50556569,
+"2026-12-22T18:26:27.350000+00:00"
+],
+"text/ep21.mp4": [
+42810873,
+"2026-12-22T18:32:04.180000+00:00"
+],
+"text/ep22.mp4": [
+43996142,
+"2026-12-22T18:37:35.671000+00:00"
+],
+"text/ep23.mp4": [
+46144595,
+"2026-12-22T18:45:19.906000+00:00"
+],
+"text/ep24.mp4": [
+53409997,
+"2026-12-22T18:51:35.839000+00:00"
+],
+"text/ep25.mp4": [
+56162198,
+"2026-12-23T00:55:46.187000+00:00"
+],
+"text/ep26.mp4": [
+48740284,
+"2026-12-23T01:01:21.557000+00:00"
+],
+"text/ep27.mp4": [
+36787260,
+"2026-12-23T01:06:47.869000+00:00"
+],
+"text/ep28.mp4": [
+45813442,
+"2026-12-23T01:12:33.909000+00:00"
+],
+"text/ep29.mp4": [
+52040267,
+"2026-12-23T01:18:08.427000+00:00"
+],
+"text/ep30.mp4": [
+39000563,
+"2026-12-23T02:56:30.759000+00:00"
+],
+"text/ep31.mp4": [
+43035317,
+"2026-12-23T03:02:02.678000+00:00"
+],
+"text/ep32.mp4": [
+46147613,
+"2026-12-23T01:25:21.303000+00:00"
+],
+"text/ep33.mp4": [
+68962456,
+"2026-12-23T01:32:33.669000+00:00"
+],
+"text/ep34.mp4": [
+42848421,
+"2026-12-23T01:39:20.240000+00:00"
+],
+"text/ep35.mp4": [
+46082254,
+"2026-12-23T01:46:18.145000+00:00"
+],
+"text/ep36.mp4": [
+41502294,
+"2026-12-23T01:53:14.922000+00:00"
+],
+"text/ep37.mp4": [
+50293253,
+"2026-12-23T02:01:00.198000+00:00"
+],
+"text/ep38.mp4": [
+50892538,
+"2026-12-23T03:07:48.241000+00:00"
+],
+"text/ep39.mp4": [
+52572529,
+"2026-12-23T02:24:59.925000+00:00"
+],
+"text/ep40.mp4": [
+41777265,
+"2026-12-23T03:13:38.010000+00:00"
+],
+"text/ep41.mp4": [
+44274261,
+"2026-12-23T02:06:42.942000+00:00"
+],
+"text/ep42.mp4": [
+34498784,
+"2026-12-23T02:12:05.260000+00:00"
+],
+"text/ep43.mp4": [
+43930261,
+"2026-12-23T02:17:09.801000+00:00"
+],
+"text/ep44.mp4": [
+57964857,
+"2026-12-23T02:33:25.236000+00:00"
+],
+"text/ep45.mp4": [
+53839379,
+"2026-12-23T02:36:54.181000+00:00"
+],
+"text/ep46.mp4": [
+47283150,
+"2026-12-23T02:42:49.613000+00:00"
+],
+"text/ep47.mp4": [
+48808841,
+"2026-12-23T02:48:40.028000+00:00"
+],
+"text/ep48.mp4": [
+43636197,
+"2026-12-23T03:21:44.070000+00:00"
+],
+"text/mon/mon01.mp4": [
+63425201,
+"2026-12-23T08:19:58.454000+00:00"
+],
+"text/mon/mon02.mp4": [
+53700908,
+"2026-12-23T08:15:44.927000+00:00"
+],
+"text/mon/mon03.mp4": [
+57184221,
+"2026-12-23T08:11:51.474000+00:00"
+],
+"text/mon/mon04.mp4": [
+56345806,
+"2026-12-23T08:19:26.771000+00:00"
+],
+"text/mon/mon05.mp4": [
+51042250,
+"2026-12-23T08:15:15.865000+00:00"
+],
+"text/mon/mon06.mp4": [
+49135873,
+"2026-12-23T08:21:31.104000+00:00"
+],
+"text/mon/mon07.mp4": [
+45814331,
+"2026-12-23T08:25:17.828000+00:00"
+],
+"text/mon/mon08.mp4": [
+40773881,
+"2026-12-23T08:15:37.113000+00:00"
+],
+"text/mon/mon09.mp4": [
+40729964,
+"2026-12-23T08:24:00.191000+00:00"
+],
+"text/mon/mon10.mp4": [
+44475975,
+"2026-12-23T08:41:36.871000+00:00"
+],
+"text/mon/mon11.mp4": [
+44579752,
+"2026-12-23T22:33:46.108000+00:00"
+],
+"text/mon/mon12.mp4": [
+44989780,
+"2026-12-23T22:22:42.817000+00:00"
+],
+"text/mon/mon13.mp4": [
+41564257,
+"2026-12-23T22:23:13.883000+00:00"
+],
+"text/mon/mon14.mp4": [
+45726051,
+"2026-12-23T22:23:19.774000+00:00"
+],
+"text/mon/mon15.mp4": [
+44685278,
+"2026-12-23T22:31:40.938000+00:00"
+],
+"text/mon/mon16.mp4": [
+43560029,
+"2026-12-23T22:24:46.744000+00:00"
+],
+"text/mon/mon17.mp4": [
+42993186,
+"2026-12-23T21:59:53.335000+00:00"
+],
+"text/mon/mon18.mp4": [
+47593966,
+"2026-12-23T22:56:26.914000+00:00"
+],
+"text/mon/mon19.mp4": [
+44114219,
+"2026-12-23T20:21:15.294000+00:00"
+],
+"text/mon/mon20.mp4": [
+47761246,
+"2026-12-23T22:23:26.492000+00:00"
+],
+"text/mon/mon21.mp4": [
+44463921,
+"2026-12-23T22:35:35.358000+00:00"
+],
+"text/mon/mon22.mp4": [
+44308956,
+"2026-12-23T22:00:51.175000+00:00"
+],
+"text/mon/mon23.mp4": [
+45455777,
+"2026-12-23T22:56:28.857000+00:00"
+],
+"text/mon/mon24.mp4": [
+45495673,
+"2026-12-23T22:56:29.029000+00:00"
+],
+"text/mon/mon25.mp4": [
+44127586,
+"2026-12-23T22:46:05.133000+00:00"
+],
+"text/mon/mon26.mp4": [
+45269606,
+"2026-12-23T20:17:19.622000+00:00"
+],
+"text/mon/mon27.mp4": [
+46328377,
+"2026-12-23T20:16:47.412000+00:00"
+],
+"text/mon/mon28.mp4": [
+46273423,
+"2026-12-23T20:16:13.599000+00:00"
+],
+"text/mon/mon29.mp4": [
+43910140,
+"2026-12-23T22:36:33.970000+00:00"
+],
+"text/mon/mon30.mp4": [
+48240056,
+"2026-12-23T22:00:16.251000+00:00"
+],
+"text/num/num01.mp4": [
+64204130,
+"2026-12-23T08:09:58.475000+00:00"
+],
+"text/num/num02.mp4": [
+52803302,
+"2026-12-23T08:14:47.425000+00:00"
+],
+"text/num/num03.mp4": [
+49382612,
+"2026-12-23T08:11:34.253000+00:00"
+],
+"text/num/num04.mp4": [
+44835319,
+"2026-12-23T08:08:33.568000+00:00"
+],
+"text/num/num05.mp4": [
+47382714,
+"2026-12-23T08:14:42.518000+00:00"
+],
+"text/num/num06.mp4": [
+47591119,
+"2026-12-23T08:11:31.401000+00:00"
+],
+"text/num/num07.mp4": [
+47598822,
+"2026-12-23T08:17:25.282000+00:00"
+],
+"text/num/num08.mp4": [
+45129078,
+"2026-12-23T08:21:08.653000+00:00"
+],
+"text/num/num09.mp4": [
+43935599,
+"2026-12-23T08:12:59.032000+00:00"
+],
+"text/num/num10.mp4": [
+45726259,
+"2026-12-23T07:22:41.955000+00:00"
+],
+"text/num/num11.mp4": [
+48782281,
+"2026-12-23T11:48:57.057000+00:00"
+],
+"text/num/num12.mp4": [
+43739692,
+"2026-12-23T11:51:08.898000+00:00"
+],
+"text/num/num13.mp4": [
+46760880,
+"2026-12-23T11:47:31.536000+00:00"
+],
+"text/num/num14.mp4": [
+49184436,
+"2026-12-23T12:02:52.136000+00:00"
+],
+"text/num/num15.mp4": [
+46466914,
+"2026-12-23T12:00:53.039000+00:00"
+],
+"text/num/num16.mp4": [
+44644735,
+"2026-12-23T12:01:17.833000+00:00"
+],
+"text/num/num17.mp4": [
+47013956,
+"2026-12-23T11:46:33.101000+00:00"
+],
+"text/num/num18.mp4": [
+47677177,
+"2026-12-23T11:55:58.960000+00:00"
+],
+"text/num/num19.mp4": [
+46336446,
+"2026-12-23T11:52:40.652000+00:00"
+],
+"text/num/num20.mp4": [
+47576500,
+"2026-12-23T11:56:02.681000+00:00"
+],
+"text/num/num21.mp4": [
+46726320,
+"2026-12-23T11:51:15.627000+00:00"
+],
+"text/num/num22.mp4": [
+47484848,
+"2026-12-23T12:06:39.189000+00:00"
+],
+"text/num/num23.mp4": [
+43794022,
+"2026-12-23T12:05:25.687000+00:00"
+],
+"text/num/num24.mp4": [
+43220560,
+"2026-12-23T12:04:56.691000+00:00"
+],
+"text/num/num25.mp4": [
+44743079,
+"2026-12-23T11:51:15.665000+00:00"
+],
+"text/num/num26.mp4": [
+43975849,
+"2026-12-23T11:59:10.449000+00:00"
+],
+"text/num/num27.mp4": [
+43085093,
+"2026-12-23T11:56:20.699000+00:00"
+],
+"text/num/num28.mp4": [
+45293396,
+"2026-12-23T12:00:45.199000+00:00"
+],
+"text/num/num29.mp4": [
+43888397,
+"2026-12-23T11:55:03.582000+00:00"
+],
+"text/num/num30.mp4": [
+43802120,
+"2026-12-23T12:10:28.929000+00:00"
+],
+"text/sci/sci01.mp4": [
+65055020,
+"2026-12-23T08:11:50.269000+00:00"
+],
+"text/sci/sci02.mp4": [
+54005844,
+"2026-12-23T08:06:26.510000+00:00"
+],
+"text/sci/sci03.mp4": [
+51979977,
+"2026-12-23T08:09:36.329000+00:00"
+],
+"text/sci/sci04.mp4": [
+51771236,
+"2026-12-23T08:07:56.081000+00:00"
+],
+"text/sci/sci05.mp4": [
+54723628,
+"2026-12-23T08:05:42.214000+00:00"
+],
+"text/sci/sci06.mp4": [
+49661565,
+"2026-12-23T08:10:24.738000+00:00"
+],
+"text/sci/sci07.mp4": [
+53183226,
+"2026-12-23T08:07:46.530000+00:00"
+],
+"text/sci/sci08.mp4": [
+48928389,
+"2026-12-23T08:13:30.805000+00:00"
+],
+"text/sci/sci09.mp4": [
+57799518,
+"2026-12-23T08:16:33.675000+00:00"
+],
+"text/sci/sci10.mp4": [
+43181089,
+"2026-12-23T07:29:36.231000+00:00"
+],
+"text/sci/sci11.mp4": [
+50763621,
+"2026-12-23T16:32:51.507000+00:00"
+],
+"text/sci/sci12.mp4": [
+49248179,
+"2026-12-23T16:31:33.220000+00:00"
+],
+"text/sci/sci13.mp4": [
+51692432,
+"2026-12-23T16:32:08.452000+00:00"
+],
+"text/sci/sci14.mp4": [
+45976033,
+"2026-12-23T16:31:46.987000+00:00"
+],
+"text/sci/sci15.mp4": [
+47379469,
+"2026-12-23T16:32:18.191000+00:00"
+],
+"text/sci/sci16.mp4": [
+47300274,
+"2026-12-23T16:31:27.827000+00:00"
+],
+"text/sci/sci17.mp4": [
+50166735,
+"2026-12-23T16:31:22.849000+00:00"
+],
+"text/sci/sci18.mp4": [
+47470161,
+"2026-12-23T16:32:23.607000+00:00"
+],
+"text/sci/sci19.mp4": [
+40406589,
+"2026-12-23T16:38:12.149000+00:00"
+],
+"text/sci/sci20.mp4": [
+43475742,
+"2026-12-23T16:35:29.144000+00:00"
+],
+"text/sci/sci21.mp4": [
+49859122,
+"2026-12-23T16:46:22.821000+00:00"
+],
+"text/sci/sci22.mp4": [
+50922160,
+"2026-12-23T16:46:35.075000+00:00"
+],
+"text/sci/sci23.mp4": [
+48355170,
+"2026-12-23T16:46:08.735000+00:00"
+],
+"text/sci/sci24.mp4": [
+52041818,
+"2026-12-23T16:46:40.834000+00:00"
+],
+"text/sci/sci25.mp4": [
+52442590,
+"2026-12-23T16:46:29.206000+00:00"
+],
+"text/sci/sci26.mp4": [
+48676018,
+"2026-12-23T17:04:59.566000+00:00"
+],
+"text/sci/sci27.mp4": [
+48204658,
+"2026-12-23T16:46:35.487000+00:00"
+],
+"text/sci/sci28.mp4": [
+45380014,
+"2026-12-23T16:47:07.484000+00:00"
+],
+"text/sci/sci29.mp4": [
+43516480,
+"2026-12-23T16:50:20.163000+00:00"
+],
+"text/sci/sci30.mp4": [
+46410970,
+"2026-12-23T16:51:19.892000+00:00"
+],
+"text/sci/sci31.mp4": [
+19285561,
+"2026-12-23T10:55:56.183000+00:00"
+],
+"text/sci/sci32.mp4": [
+19059318,
+"2026-12-23T13:27:08.148000+00:00"
+],
+"text/sci/sci33.mp4": [
+16101296,
+"2026-12-23T13:33:44.225000+00:00"
+],
+"text/sci/sci34.mp4": [
+21957062,
+"2026-12-23T13:32:04.105000+00:00"
+],
+"text/sci/sci35.mp4": [
+18222222,
+"2026-12-23T13:30:24.714000+00:00"
+],
+"text/sci/sci36.mp4": [
+17266747,
+"2026-12-24T05:23:35.968000+00:00"
+],
+"text/sci/sci37.mp4": [
+23619104,
+"2026-12-24T05:23:06.865000+00:00"
+],
+"text/sci/sci38.mp4": [
+14437621,
+"2026-12-24T05:24:09.303000+00:00"
+],
+"text/sci/sci39.mp4": [
+21534630,
+"2026-12-24T05:23:50.932000+00:00"
+],
+"text/sci/sci40.mp4": [
+19086171,
+"2026-12-24T05:23:29.284000+00:00"
+],
+"text/science/wos01.mp4": [
+28495815,
+"2026-12-15T07:29:02.351000+00:00"
+],
+"text/science/wos02.mp4": [
+22774084,
+"2026-12-15T07:29:37.059000+00:00"
+],
+"text/science/wos03.mp4": [
+28908870,
+"2026-12-15T07:26:34.135000+00:00"
+],
+"text/science/wos04.mp4": [
+25902307,
+"2026-12-15T07:26:19.161000+00:00"
+],
+"text/science/wos05.mp4": [
+28170316,
+"2026-12-15T07:27:00.857000+00:00"
+],
+"text/science/wos06.mp4": [
+22290680,
+"2026-12-15T07:25:44.281000+00:00"
+],
+"text/science/wos07.mp4": [
+21885304,
+"2026-12-15T07:28:38.965000+00:00"
+],
+"text/science/wos08.mp4": [
+25579519,
+"2026-12-15T07:29:46.733000+00:00"
+],
+"text/science/wos11.mp4": [
+24539861,
+"2026-12-15T07:30:59.543000+00:00"
+],
+"text/science/wos12.mp4": [
+23341577,
+"2026-12-15T07:31:09.764000+00:00"
+],
+"text/science/wos13.mp4": [
+22202788,
+"2026-12-15T07:28:40.948000+00:00"
+],
+"text/science/wos14.mp4": [
+22688626,
+"2026-12-15T07:28:11.584000+00:00"
+],
+"text/science/wos15.mp4": [
+26106440,
+"2026-12-15T07:29:46.659000+00:00"
+],
+"text/science/wos16.mp4": [
+23937134,
+"2026-12-15T07:27:13.825000+00:00"
+],
+"text/science/wos17.mp4": [
+22848686,
+"2026-12-15T07:30:24.337000+00:00"
+],
+"text/science/wos18.mp4": [
+20552795,
+"2026-12-15T07:31:56.854000+00:00"
+],
+"text/science/wos19.mp4": [
+23113627,
+"2026-12-15T07:32:50.522000+00:00"
+],
+"text/science/wos20.mp4": [
+21187080,
+"2026-12-15T07:33:03.618000+00:00"
+],
+"text/science/wos21.mp4": [
+32561168,
+"2026-12-15T07:31:04.684000+00:00"
+],
+"text/science/wos22.mp4": [
+22609020,
+"2026-12-15T07:30:00.564000+00:00"
+],
+"text/science/wos23.mp4": [
+24937898,
+"2026-12-15T07:32:08.770000+00:00"
+],
+"text/science/wos24.mp4": [
+24945291,
+"2026-12-15T07:28:33.833000+00:00"
+],
+"text/science/wos25.mp4": [
+27640926,
+"2026-12-15T07:32:34.951000+00:00"
+],
+"text/science/wos26.mp4": [
+23963555,
+"2026-12-15T07:34:11.914000+00:00"
+],
+"text/science/wos27.mp4": [
+23574655,
+"2026-12-15T07:34:47.485000+00:00"
+],
+"text/science/wos28.mp4": [
+21711683,
+"2026-12-15T07:34:47.720000+00:00"
+],
+"text/science/wos29.mp4": [
+21125500,
+"2026-12-15T07:33:32.315000+00:00"
+],
+"text/science/wos30.mp4": [
+21835303,
+"2026-12-15T07:32:09.228000+00:00"
+],
+"text/vedas/s2e01.mp4": [
+25962852,
+"2026-12-14T06:33:11.224000+00:00"
+],
+"text/vedas/s2e02.mp4": [
+20638419,
+"2026-12-14T06:32:51.393000+00:00"
+],
+"text/vedas/s2e03.mp4": [
+20048616,
+"2026-12-14T06:24:47.332000+00:00"
+],
+"text/vedas/s2e04.mp4": [
+18832732,
+"2026-12-14T06:33:10.597000+00:00"
+],
+"text/vedas/s2e05.mp4": [
+21901064,
+"2026-12-14T06:32:30.926000+00:00"
+],
+"text/vedas/s2e06.mp4": [
+24088732,
+"2026-12-14T06:33:43.975000+00:00"
+],
+"text/vedas/s2e07.mp4": [
+22650432,
+"2026-12-14T06:31:36.056000+00:00"
+],
+"text/vedas/s2e08.mp4": [
+26107959,
+"2026-12-14T06:35:54.958000+00:00"
+],
+"text/vedas/s3e01.mp4": [
+27900875,
+"2026-12-15T05:56:34.850000+00:00"
+],
+"text/vedas/s3e02.mp4": [
+27045172,
+"2026-12-15T05:45:22.211000+00:00"
+],
+"text/vedas/s3e03.mp4": [
+25162963,
+"2026-12-15T05:48:21.438000+00:00"
+],
+"text/vedas/s3e04.mp4": [
+24191056,
+"2026-12-15T05:51:50.777000+00:00"
+],
+"text/vedas/s3e05.mp4": [
+19244924,
+"2026-12-15T06:00:42.067000+00:00"
+],
+"text/vedas/s3e06.mp4": [
+19204769,
+"2026-12-15T05:42:46.834000+00:00"
+],
+"text/vedas/s3e07.mp4": [
+22097268,
+"2026-12-15T05:49:48.279000+00:00"
+],
+"text/vedas/s3e08.mp4": [
+25362452,
+"2026-12-15T05:42:43.919000+00:00"
+],
+"text/vedas/s4e01.mp4": [
+26767307,
+"2026-12-15T05:58:39.221000+00:00"
+],
+"text/vedas/s4e02.mp4": [
+26042294,
+"2026-12-15T05:47:09.209000+00:00"
+],
+"text/vedas/s4e03.mp4": [
+28311792,
+"2026-12-15T05:50:24.591000+00:00"
+],
+"text/vedas/s4e04.mp4": [
+31788722,
+"2026-12-15T05:54:36.193000+00:00"
+],
+"text/vedas/s4e05.mp4": [
+29231635,
+"2026-12-15T06:03:34.084000+00:00"
+],
+"text/vedas/s4e06.mp4": [
+30791791,
+"2026-12-15T05:44:58.119000+00:00"
+],
+"text/vedas/s4e07.mp4": [
+32898093,
+"2026-12-15T05:52:20.584000+00:00"
+],
+"text/vedas/v01.mp4": [
+25622269,
+"2026-12-14T06:27:50.556000+00:00"
+],
+"text/vedas/v02.mp4": [
+23916022,
+"2026-12-14T06:30:52.439000+00:00"
+],
+"text/vedas/v03.mp4": [
+24575808,
+"2026-12-14T06:30:40.451000+00:00"
+],
+"text/vedas/v04.mp4": [
+25204154,
+"2026-12-14T06:30:42.565000+00:00"
+],
+"text/vedas/v05.mp4": [
+19338244,
+"2026-12-14T06:23:27.636000+00:00"
+],
+"text/vedas/v06.mp4": [
+22089379,
+"2026-12-14T06:31:09.259000+00:00"
+],
+"text/vedas/v07.mp4": [
+22385889,
+"2026-12-14T06:30:22.547000+00:00"
+],
+"text/vedas/v08.mp4": [
+26386984,
+"2026-12-14T06:31:21.806000+00:00"
+],
+"text/vedas/v09.mp4": [
+25289016,
+"2026-12-14T06:29:43.499000+00:00"
+],
+"text/vedas/v10.mp4": [
+24470405,
+"2026-12-14T06:33:27.220000+00:00"
+],
+"vedas/s2e01.mp4": [
+26749803,
+"2026-12-14T02:24:40.960000+00:00"
+],
+"vedas/s2e02.mp4": [
+22193581,
+"2026-12-14T02:24:44.910000+00:00"
+],
+"vedas/s2e03.mp4": [
+21720201,
+"2026-12-14T02:24:47.851000+00:00"
+],
+"vedas/s2e04.mp4": [
+20643528,
+"2026-12-14T02:24:50.304000+00:00"
+],
+"vedas/s2e05.mp4": [
+24084147,
+"2026-12-14T02:24:54.916000+00:00"
+],
+"vedas/s2e06.mp4": [
+24255593,
+"2026-12-14T02:24:57.184000+00:00"
+],
+"vedas/s2e07.mp4": [
+25086107,
+"2026-12-14T02:25:00.355000+00:00"
+],
+"vedas/s2e08.mp4": [
+28341005,
+"2026-12-14T02:25:02.961000+00:00"
+],
+"vedas/s3e01.mp4": [
+29291658,
+"2026-12-14T17:47:59.888000+00:00"
+],
+"vedas/s3e02.mp4": [
+29018811,
+"2026-12-14T21:17:30.727000+00:00"
+],
+"vedas/s3e03.mp4": [
+29339599,
+"2026-12-14T21:39:19.465000+00:00"
+],
+"vedas/s3e04.mp4": [
+25267250,
+"2026-12-14T21:24:12.735000+00:00"
+],
+"vedas/s3e05.mp4": [
+12952362,
+"2026-12-14T21:30:25.885000+00:00"
+],
+"vedas/s3e06.mp4": [
+12974488,
+"2026-12-14T21:24:34.998000+00:00"
+],
+"vedas/s3e07.mp4": [
+24439623,
+"2026-12-14T21:24:32.408000+00:00"
+],
+"vedas/s3e08.mp4": [
+26897781,
+"2026-12-14T21:40:58.634000+00:00"
+],
+"vedas/s4e01.mp4": [
+29030885,
+"2026-12-14T22:42:14.177000+00:00"
+],
+"vedas/s4e02.mp4": [
+29085118,
+"2026-12-14T22:37:14.683000+00:00"
+],
+"vedas/s4e03.mp4": [
+31306458,
+"2026-12-14T22:17:08.796000+00:00"
+],
+"vedas/s4e04.mp4": [
+34114086,
+"2026-12-14T22:14:21.481000+00:00"
+],
+"vedas/s4e05.mp4": [
+31473834,
+"2026-12-14T22:46:48.741000+00:00"
+],
+"vedas/s4e06.mp4": [
+32864457,
+"2026-12-14T22:37:02.408000+00:00"
+],
+"vedas/s4e07.mp4": [
+40187437,
+"2026-12-14T22:33:18.005000+00:00"
+],
+"vedas/v01.mp4": [
+28383278,
+"2026-12-14T02:24:07.345000+00:00"
+],
+"vedas/v02.mp4": [
+25104379,
+"2026-12-14T02:24:13.400000+00:00"
+],
+"vedas/v03.mp4": [
+25716622,
+"2026-12-14T02:24:16.639000+00:00"
+],
+"vedas/v04.mp4": [
+25900662,
+"2026-12-14T02:24:19.684000+00:00"
+],
+"vedas/v05.mp4": [
+21970643,
+"2026-12-14T02:24:23.228000+00:00"
+],
+"vedas/v06.mp4": [
+24475557,
+"2026-12-14T02:24:26.486000+00:00"
+],
+"vedas/v07.mp4": [
+25328145,
+"2026-12-14T02:24:30.072000+00:00"
+],
+"vedas/v08.mp4": [
+27663113,
+"2026-12-14T02:24:32.180000+00:00"
+],
+"vedas/v09.mp4": [
+26410329,
+"2026-12-14T02:24:34.868000+00:00"
+],
+"vedas/v10.mp4": [
+25937564,
+"2026-12-14T02:24:38.373000+00:00"
+]
+},
+"bytes": 84748709422
+}
