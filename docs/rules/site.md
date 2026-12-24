@@ -35,6 +35,8 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 
 ## New episodes on the site
 - Every episode entry needs `"added": "YYYY-MM-DDTHH:MM:SSZ"` (UTC go-live). CI (`added_guard.js`) fails without it.
+- Every episode poster needs a `.jpg` beside its `.webp` (540x960, same name): link previews and the lock screen use the
+  `.jpg`. The same CI check fails without it.
 - The red **NEW** tag shows for 7 days; only episodes added on/after 2026-12-19 (India) count (`C.NEW_SINCE`). Behind
   a flag, the 7 days start when the flag goes on.
 - **Feature flags: no flag on new episodes** (Kunal, 2026-12-19 15:53 UTC: "no need for feature flag for the new
