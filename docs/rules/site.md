@@ -13,6 +13,11 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 - **A link never signs anyone in by surprise** (2026-12-24). An emailed or crafted sign-in link works by itself only in the browser that
   asked for it; anywhere else `/account` shows whose account it is and waits for a yes (`auth.js`, "Sign-in links"). No other
   script may take a session from the address bar. An expired or used link says so and offers a new one.
+- **Admins have two-step sign-in** (2026-12-24), each switching it on in Admin → Settings; nobody is forced before that. The database decides:
+  `is_admin()` wants the code once it is on (`supabase/033_two_step_admin.sql`), so check admins with `is_admin()`, never
+  `profiles.is_admin`, for anything an admin may do. Recovery codes always come before the switch.
+- **Robot check** (Cloudflare Turnstile, free) on joining, logging in and sign-in emails: site key in Admin → Settings, secret key in
+  Supabase. Every new sign-in call needs `captchaToken: await robot()` (`auth.js`), or it fails once the check is on.
 - **After sign-out nothing of the user remains** (`auth.js wipeLocal()`); a new account never sees old history; watch
   progress is per account. Device prefs (language, quality, auto next, audio) may stay. (2026-12-15)
 - **Episodes are always presented as from the platform.** Never show an individual's name (no "from <name>" on

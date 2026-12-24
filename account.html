@@ -123,7 +123,7 @@ button.out{display:block;margin:22px auto 0;min-height:46px;padding:0 22px;borde
 </style>
 <script src="config.js?v=20261224b"></script>
 <script src="/vendor/supabase.js"></script>
-<script src="auth.js?v=20261224b"></script>
+<script src="auth.js?v=20261224c"></script>
 <script src="freenote.js?v=20261215b"></script>
 <script src="gate.js?v=20261224b"></script>
 <script>if(!(window.WOTW_GATE&&WOTW_GATE.in))document.documentElement.classList.add('out')</script>
@@ -161,6 +161,7 @@ button.out{display:block;margin:22px auto 0;min-height:46px;padding:0 22px;borde
     <label class="fld" id="f-pw">Password<span class="pw"><input type="password" id="pw" minlength="8" autocomplete="new-password" placeholder="At least 8 letters or numbers"><button type="button" class="eye" id="eye" aria-label="Show password" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
     <button class="go big" id="sub">Create my account</button>
    </form>
+   <div id="robot" style="display:grid;justify-content:center;margin-top:10px"></div>
    <p class="msg" id="msg" role="status" aria-live="polite"></p>
    <div class="alt" id="alt"><button type="button" class="lnk" id="magic">Email me a magic link instead</button><button type="button" class="lnk" id="forgot">Forgot password?</button></div>
    <p class="tvnote" id="tvnote" hidden>New here, or do you sign in with Google? On your phone, open <b>waysofwise.com</b> to join, or tap <b>Log in</b>, then <b>Forgot password?</b> to choose a password. Then log in here with your email and that password.</p>
@@ -186,7 +187,7 @@ button.out{display:block;margin:22px auto 0;min-height:46px;padding:0 22px;borde
  <section class="hello" id="rec" hidden>
   <h2>Choose a new password</h2>
   <p>Pick something you will remember, at least 8 letters or numbers.</p>
-  <form id="rf"><label class="fld">New password<span class="pw"><input type="password" id="npw" minlength="8" autocomplete="new-password" required><button type="button" class="eye" id="eye2" aria-label="Show password" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label><button class="go big">Save my new password</button></form>
+  <form id="rf"><label class="fld">New password<span class="pw"><input type="password" id="npw" minlength="8" autocomplete="new-password" required><button type="button" class="eye" id="eye2" aria-label="Show password" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label><label class="fld" id="rcl" hidden>Code from your authenticator app, or a recovery code<input id="rc" autocomplete="one-time-code" maxlength="24" autocapitalize="none" spellcheck="false"></label><button class="go big">Save my new password</button></form>
   <p class="msg" id="rmsg" role="status"></p>
  </section>
  <div id="in" hidden>
@@ -339,6 +340,7 @@ const TXT = {
 };
 function friendly(e){
  const m = String((e && (e.code || e.message)) || e || '').toLowerCase();
+ if (/captcha/.test(m)) return 'We could not check that you are not a robot. Please try again. If it keeps happening, try another browser or switch off your ad blocker for this page.';
  if (/already|exists|registered/.test(m)) return 'You already have an account with this email. Tap Log in instead.';
  if (/invalid login|invalid_credentials|invalid grant/.test(m)) return "That email and password don't match. Tap \u201cForgot password?\u201d to choose a new one, or get a magic link.";
  if (/not confirmed|email_not_confirmed/.test(m)) return 'Please confirm your email first: tap the link we sent you. Or get a magic link.';
@@ -415,8 +417,12 @@ function showRecover(){ RECOVER = true; $('loading').hidden = true; $('out').hid
 $('rf').addEventListener('submit', async ev => {
  ev.preventDefault(); const r = $('rmsg');
  if ($('npw').value.length < 8){ r.className = 'msg err'; r.textContent = 'Choose a password with at least 8 letters or numbers.'; return; }
- try { await A.setPassword($('npw').value); r.className = 'msg'; r.textContent = 'Saved! You are signed in.'; setTimeout(goHome, 1200); }
- catch(e){ r.className = 'msg err'; r.textContent = friendly(e); }
+ try { if (!$('rcl').hidden) await A.secondCode($('rc').value); await A.setPassword($('npw').value); r.className = 'msg'; r.textContent = 'Saved! You are signed in.'; setTimeout(goHome, 1200); }
+ catch(e){   // an admin with two-step sign-in also needs the code to change the password
+  r.className = 'msg err';
+  if (e && e.code === 'insufficient_aal'){ $('rcl').hidden = false; $('rc').focus(); r.textContent = 'This account has two-step sign-in. Type the code too, then save.'; }
+  else r.textContent = e && e.code === 'wrong_code' ? e.message : friendly(e);
+ }
 });
 $('tvnote').hidden = !document.documentElement.classList.contains('tv');
 setMode(/[?&]mode=signup/.test(location.search) ? 'signup' : /[?&]mode=login/.test(location.search) || localStorage.getItem('wotw.hasAccount') ? 'login' : 'signup');

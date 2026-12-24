@@ -55,10 +55,10 @@ select t.is('every database function the site calls exists',
 select t.is('signed-out visitors can start only the listed functions',
   (select string_agg(p.proname, ', ' order by p.proname) from pg_proc p
     where p.pronamespace = 'public'::regnamespace and p.prorettype <> 'trigger'::regtype and has_function_privilege('anon', p.oid, 'execute')
-      and p.proname <> all (array['get_paywall', 'feature_flags', 'feature_flags_on_at', 'is_admin', 'is_member', 'my_account',
+      and p.proname <> all (array['get_paywall', 'feature_flags', 'feature_flags_on_at', 'is_admin', 'is_member', 'my_account', 'robot_key',
         'worker_ok', 'worker_voice_key', 'admin_worker_status', 'admin_worker_off'])), null);
 select t.is('signed-in viewers can''t start the server-only functions',
-  (select string_agg(n, ', ') from unnest(array['email_settings_secret()', 'claim_signup_alert(uuid)', 'claim_welcome_email(uuid)', 'claim_error_alert(text,text,text,text)', 'usage_is_admin(uuid)', 'site_stats()', 'new_share_code()']) n
+  (select string_agg(n, ', ') from unnest(array['email_settings_secret()', 'claim_signup_alert(uuid)', 'claim_welcome_email(uuid)', 'claim_error_alert(text,text,text,text)', 'usage_is_admin(uuid)', 'site_stats()', 'second_step_ok()', 'new_share_code()']) n
     where has_function_privilege('authenticated', ('public.' || n)::regprocedure, 'execute')), null);
 
 do $$
@@ -211,6 +211,36 @@ insert into public.activity_days (user_id, day, plays) select id, (now() at time
 select t.is('an old day stays out of the last 30, and a quiet day after it is a real 0', (t.stat('{episodesWatched,last30d}')::int
   = (select sum(plays) from public.activity_days a join public.profiles p on p.id = a.user_id where not p.is_admin) - 7)::text || t.stat('{daily,60,episodesWatched}'), 'true0');
 select t.is('no names, emails or feedback text', (public.site_stats()::text ~ '@|asha|ravi|cats')::text, 'false');
+
+-- ---------- robot check ----------
+select t.is('the robot check starts switched off', t.run('anon', 'select public.robot_key()'), '');
+select t.refused('a robot check key that isn''t one', 'boss@example.test', $$select public.admin_set_robot_key('hello')$$, '22023');
+select t.run('boss@example.test', $$select public.admin_set_robot_key('0xAAAAtestkey_1')$$);
+select t.is('the log-in page can read the key', t.run('anon', 'select public.robot_key()'), '0xAAAAtestkey_1');
+
+-- ---------- two-step sign-in for admins ----------
+create function t.step2(q text) returns text language plpgsql as $$   -- the admin, after typing the code from the authenticator app
+declare r text;
+begin
+  perform t.become('boss@example.test'); perform set_config('request.jwt.claims', (current_setting('request.jwt.claims')::jsonb || '{"aal":"aal2"}')::text, true);
+  execute q into r; reset role; perform set_config('request.jwt.claims', '', true); return r;
+end $$;
+select t.is('an admin without two-step sign-in works as before', t.run('boss@example.test', 'select public.is_admin()::text'), 'true');
+create table t.codes as select jsonb_array_elements_text(t.run('boss@example.test', 'select public.admin_new_recovery_codes()')::jsonb) c;
+select t.is('8 recovery codes, none kept readable', (select count(distinct c) || ' ' || (select count(*) from public.admin_recovery_codes r join t.codes x on r.code_hash in (x.c, replace(x.c, '-', ''))) from t.codes), '8 0');
+insert into auth.mfa_factors (user_id, status) select id, 'unverified' from auth.users where email = 'boss@example.test';
+select t.is('a half-finished set-up locks nobody out', t.run('boss@example.test', 'select public.is_admin()::text'), 'true');
+update auth.mfa_factors set status = 'verified';
+select t.is('once on, a password alone is not enough', t.run('boss@example.test', 'select public.is_admin()::text'), 'false');
+select t.refused('the admin reports with only a password', 'boss@example.test', 'select public.admin_usage(30)');
+select t.refused('new recovery codes with only a password', 'boss@example.test', 'select public.admin_new_recovery_codes()');
+select t.refused('deleting the admin account with only a password', 'boss@example.test', $$select public.delete_my_account('DELETE')$$);
+select t.is('with the second step it is', t.step2('select public.is_admin()::text'), 'true');
+select t.is('a wrong recovery code does nothing', t.run('boss@example.test', $$select public.use_recovery_code('0000-0000-0000-0000')::text$$) || t.run('boss@example.test', 'select public.is_admin()::text'), 'falsefalse');
+select t.refused('a viewer using an admin''s recovery code', 'ravi@example.test', format('select public.use_recovery_code(%L)', (select c from t.codes limit 1)));
+select t.is('a recovery code lets a locked-out admin back in', t.run('boss@example.test', format('select public.use_recovery_code(%L)::text', (select upper(c) from t.codes limit 1)))
+  || t.run('boss@example.test', 'select public.is_admin()::text'), 'truetrue');
+select t.is('and works once', t.run('boss@example.test', format('select public.use_recovery_code(%L)::text', (select c from t.codes limit 1))), 'false');
 
 -- ---------- deleting an account ----------
 select t.refused('an admin deleting themselves', 'boss@example.test', $$select public.delete_my_account('DELETE')$$);

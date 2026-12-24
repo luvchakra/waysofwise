@@ -27,6 +27,8 @@ create table auth.users (
 create table auth.identities (
   id uuid primary key default gen_random_uuid(), user_id uuid not null references auth.users(id) on delete cascade,
   provider text not null, created_at timestamptz default now());
+create table auth.mfa_factors (
+  id uuid primary key default gen_random_uuid(), user_id uuid not null references auth.users(id) on delete cascade, status text not null);
 create function auth.uid() returns uuid language sql stable as $$
   select nullif(nullif(current_setting('request.jwt.claims', true), '')::jsonb->>'sub', '')::uuid
 $$;
@@ -34,6 +36,7 @@ grant usage on schema auth to postgres, anon, authenticated, service_role;
 -- Supabase lets postgres add and drop triggers on these two; owning them is the plain-Postgres way to allow that
 alter table auth.users owner to postgres;
 alter table auth.identities owner to postgres;
+grant select, delete on auth.mfa_factors to postgres;
 -- SIGN-IN END
 
 -- Vault: same calls, but nothing is encrypted (only made-up secrets are ever stored here)

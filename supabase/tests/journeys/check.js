@@ -30,6 +30,11 @@ const film = (p, id) => p.evaluate(id => { const v = document.querySelector(`#${
 async function play(p, what, id){ await p.waitForSelector(`#${id} .stage video`); if (!(await film(p, id)).on) await p.click(`#${id} .tap`, {position: {x: 60, y: 200}}); return soon(what, async () => { const v = await film(p, id); return v.on && v.t > 0.3; }, () => film(p, id)); }
 const history = p => p.locator('#hist .card').count();
 const confirmLink = m => m && m.links.find(l => /\/auth\/v1\/verify\?/.test(l));
+/* the 6-digit code an authenticator app shows for this key (RFC 6238) */
+function totp(key){
+  const bits = [...key.replace(/\s|=/g, '')].map(c => 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'.indexOf(c).toString(2).padStart(5, '0')).join(''), k = Buffer.from(bits.match(/.{8}/g).map(b => parseInt(b, 2))), t = Buffer.alloc(8);
+  t.writeBigUInt64BE(BigInt(Math.floor(Date.now() / 30000))); const h = require('crypto').createHmac('sha1', k).update(t).digest(), o = h[19] & 15; return String((h.readUInt32BE(o) & 0x7fffffff) % 1e6).padStart(6, '0');
+}
 const PEOPLE = {asha: 'asha@example.test', ravi: 'ravi@example.test', boss: 'boss@example.test', gita: 'gita@example.test', pilot: 'pilot@example.test'};
 
 for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); process.exit(1); });
@@ -183,6 +188,37 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); pr
     ok('8 series, adding up to the totals', j.episodes.series.length === 8 && ['live', 'planned'].every(x => j.episodes[x] > 0 && j.episodes[x] === j.episodes.series.reduce((a, s) => a + s[x], 0)), j.episodes);
     ok('the same accounts as the database, without admins', j.accounts.total === +S.psql('select count(*) from public.profiles where not is_admin'), j.accounts); ok('the feedback Ravi sent', j.feedback.received === 1 && j.feedback.open === 1, j.feedback);
     ok('no emails or feedback text', !/@|moon/i.test(JSON.stringify(j)));
+  });
+
+  await story('Robot check', async () => {
+    await boss.goto(O + '/admin#settings'); await boss.reload(); await soon('the settings open', () => boss.isVisible('#rkForm')); await boss.fill('#rkKey', '0xAAAAtestkey_1'); await boss.click('#rkSave'); await soon('an admin saves the site key', async () => /^Saved/.test(await text(boss, '#rkOut')), () => text(boss, '#rkOut'));
+    // Cloudflare's script is pretend here: it hands out a pass at once
+    const p = await phone('Ravi, checked'), sent = []; let loaded = 0; await p.route('https://challenges.cloudflare.com/**', r => { loaded++; return r.fulfill({contentType: 'text/javascript', body: `window.turnstile = {render(b, o){ setTimeout(() => o.callback('pass-for-' + o.sitekey), 20); return 1; }, remove(){}}`}); });
+    p.on('request', r => { if (/\/auth\/v1\/(otp|token|signup|recover)/.test(r.url())) sent.push([/v1\/(\w+)/.exec(r.url())[1], ((r.postDataJSON() || {}).gotrue_meta_security || {}).captcha_token]); });
+    await p.goto(O + '/account?mode=login'); await soon('the form shows', () => p.isVisible('#f')); ok('nothing of Cloudflare is loaded before the form is sent', !loaded);
+    await logIn(p, PEOPLE.ravi, 'not-it-at-all'); await soon('logging in', async () => /don't match/.test(await text(p, '#msg'))); await p.click('#forgot'); await p.click('#sub'); await soon('a new password', () => p.isVisible('#sent'));
+    await p.goto(O + '/account?mode=login'); await p.click('#magic'); await p.fill('#email', PEOPLE.ravi); await p.click('#sub'); await soon('a magic link', () => p.isVisible('#sent')); await p.goto(O + '/account?mode=signup'); await join(p, 'R', PEOPLE.ravi, 'some-pass-12'); await soon('and joining', async () => /already have/.test(await text(p, '#msg')));
+    ok('each carry the pass to the sign-in server', ['token', 'recover', 'otp', 'signup'].every(k => sent.some(s => s[0] === k)) && sent.every(s => s[1] === 'pass-for-0xAAAAtestkey_1'), sent);
+    await p.unroute('https://challenges.cloudflare.com/**'); await p.route('https://challenges.cloudflare.com/**', r => r.abort()); await logIn(p, PEOPLE.ravi, 'not-it-at-all'); await soon('a blocked check doesn\'t freeze the form', async () => /don't match/.test(await text(p, '#msg')), () => text(p, '#msg')); await p.context().close();
+    await boss.fill('#rkKey', ''); await boss.click('#rkSave'); await soon('emptying the key stops it', async () => await text(boss, '#rkState') === 'Off'); ok('both emails arrive', !!(await S.mail(PEOPLE.ravi, /password/i)) && !!(await S.mail(PEOPLE.ravi, /link/i))); S.outside = S.outside.filter(h => h !== 'challenges.cloudflare.com');
+  });
+
+  await story('Two-step sign-in for admins', async () => {
+    const other = await phone('admin\'s phone'); await logIn(other, PEOPLE.boss, 'boss-pass-1'); await soon('the admin is signed in on two devices', home(other));
+    await boss.goto(O + '/admin#settings'); await boss.reload(); await boss.click('#tsOn'); await soon('recovery codes come first', async () => (await text(boss, '#tsList')).trim().split(/\s+/).length === 8 && !(await boss.isVisible('#tsForm')), () => text(boss, '#tsOut'));
+    if (SHOTS) await boss.screenshot({path: path.join(SHOTS, 'codes.png')});
+    const codes = (await text(boss, '#tsList')).trim().split(/\s+/); await boss.reload(); await soon('leaving half way locks nobody out', () => boss.isVisible('#tsOn')); await boss.click('#tsOn'); await soon('starting again gives new codes', async () => (await boss.isVisible('#tsCodes')) && !(await text(boss, '#tsList')).includes(codes[0]));
+    const mine = (await text(boss, '#tsList')).trim().split(/\s+/); await boss.check('#tsSaved'); await soon('then the picture to scan', () => boss.evaluate(() => { const i = document.getElementById('tsQr'); return i.complete && i.naturalWidth > 0; }));
+    if (SHOTS) await boss.screenshot({path: path.join(SHOTS, 'scan.png')});
+    const key = await text(boss, '#tsKey'); await boss.fill('#tsCode', '000000'); await boss.click('#tsGo'); await soon('a wrong code doesn\'t switch it on', async () => /not right/.test(await text(boss, '#tsOut'))); await boss.fill('#tsCode', totp(key)); await boss.click('#tsGo');
+    await soon('the right one does', async () => /^On · 8/.test(await text(boss, '#tsState')), () => text(boss, '#tsOut')); await boss.reload(); await soon('this device stays in', () => boss.isVisible('#atabs'));
+    await other.goto(O + '/library'); await soon('the other device has to log in again', () => /mode=login/.test(at(other)), () => at(other)); await logIn(other, PEOPLE.boss, 'boss-pass-1'); await soon('which works, for watching', home(other), () => text(other, '#msg'));
+    ok('but not for admin work', await other.evaluate(async () => (await (await WOTW_AUTH.client()).rpc('admin_usage', {days: 30})).error.code) === '42501' && await other.evaluate(async () => (await fetch('/api/paywall?check=1', {headers: {Authorization: 'Bearer ' + await WOTW_AUTH.token()}})).status) !== 200);
+    await other.goto(O + '/admin'); await soon('the admin page asks for the code', async () => await other.isVisible('#step2') && !(await other.isVisible('#atabs'))); if (SHOTS) await other.screenshot({path: path.join(SHOTS, 'step2.png')});
+    await other.fill('#s2c', '000000'); await other.click('#s2b'); await soon('a wrong one is refused', async () => /not right/.test(await text(other, '#s2o'))); await other.fill('#s2c', totp(key)); await other.click('#s2b'); await soon('the right one opens it', () => other.isVisible('#atabs'), () => text(other, '#s2o'));
+    await other.context().close(); const p = await phone('admin, lost phone'); await p.goto(O + '/account?mode=login'); await p.click('#forgot'); await p.fill('#email', PEOPLE.boss); await p.click('#sub'); await p.goto(confirmLink(await S.mail(PEOPLE.boss, /password/i))); await soon('a reset link opens the form', () => p.isVisible('#rec'));
+    await p.fill('#npw', 'boss-pass-2'); await p.click('#rf .go'); await soon('changing the password needs the code too', () => p.isVisible('#rcl'), () => text(p, '#rmsg')); await p.fill('#rc', codes[0]); await p.click('#rf .go'); await soon('an old recovery code is refused', async () => /not right/.test(await text(p, '#rmsg')), () => text(p, '#rmsg'));
+    await p.fill('#rc', mine[0].toUpperCase()); await p.click('#rf .go'); await soon('a current one works, and the password is saved', home(p), () => text(p, '#rmsg')); await p.goto(O + '/admin'); await soon('and the admin portal opens, with two-step sign-in off', () => p.isVisible('#atabs')); await p.click('#tabSet'); await soon('ready to be set up again', () => p.isVisible('#tsOn')); await p.context().close();
   });
 
   await story('Delete the account', async () => {
