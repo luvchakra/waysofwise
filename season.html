@@ -438,11 +438,11 @@ async function videoUrl(e, kind, lang = 'en'){
  // an episode kept for offline plays from this device (also online: no data used). The audio element plays the mp4 too
  if (OFF && !BADOFF[e.id + ':' + lang]){ const o = await OFF.url(e.id, lang).catch(() => ''); if (o) return o; }
  if (VAPI && offNow()) throw {offline: true};
- const aud = kind === 'audio' && !!e.audio, key = e.id + (aud ? ':a' : '') + (lang !== 'en' ? ':' + lang : '');
- if (!VAPI) return VBASE + (lang !== 'en' ? lang + '/' : '') + (aud ? e.audio : e.video);
+ const aud = kind === 'audio', key = e.id + (aud ? ':a' : '') + (lang !== 'en' ? ':' + lang : '');
+ if (!VAPI) return VBASE + (lang !== 'en' ? lang + '/' : '') + (aud && e.audio || e.video);
  const c = vcache[key]; if (c && c.exp > Date.now()) return c.url;
- const r = await fetch(VAPI + (VAPI.includes('?') ? '&' : '?') + 'id=' + encodeURIComponent(e.id) + (aud ? '&kind=audio' : '') + (lang !== 'en' ? '&lang=' + lang : ''), {headers: await authHeader()});
- if (!r.ok) throw {code: 'locked', status: r.status};
+ const r = await fetch(VAPI + (VAPI.includes('?') ? '&' : '?') + 'id=' + encodeURIComponent(e.id) + (aud ? '&kind=audio' : '') + (lang !== 'en' ? '&lang=' + lang : ''), {headers: await authHeader()});   // every series asks for sound as sound, so an audio lock counts and a video lock doesn't stop it
+ if (!r.ok) throw {code: 'locked', status: r.status, preparing: !!(await r.json().catch(() => ({}))).preparing};
  const j = await r.json(); vcache[key] = {url: j.url, exp: Date.now() + ((j.ttl || 300) - 30) * 1000}; return j.url;
 }
 /* Adaptive streaming (HLS): each episode also comes in 2-3 quality levels (360p, 540p, full size) cut into 4-second
@@ -800,7 +800,7 @@ function activate(k, opt = {}){
   if (err && err.status !== 401 && err.status !== 402 && netErr(err)) return netGone(st, k, start);
   // signed out (or the sign-in ran out): to the log-in page, then straight back here after signing in
   if (err && err.status === 401 && navigator.onLine !== false){ if (window.WOTW_GATE) window.WOTW_GATE.setNext(location.pathname + location.search + location.hash); toast('Please sign in to watch.'); setTimeout(() => location.replace('/account?mode=login'), 1200); return; }
-  toast(err && err.status === 402 ? lockMsg(e, useAudio) : 'Could not load the video. Reload and try again.');
+  toast(err && err.preparing ? 'The audio of this episode is being prepared. Please try again in a few hours.' : err && err.status === 402 ? lockMsg(e, useAudio) : 'Could not load the video. Reload and try again.');
  });
  start();
  // links to the files are short-lived (a few minutes, so a copied link soon stops working): when one runs out
@@ -879,10 +879,11 @@ async function offTap(k){
 if (OFF) OFF.onChange(() => { if (cur >= 0) paintOff(cur); });
 if (OFF && OFF.onProgress){ let t = 0; OFF.onProgress(() => { if (cur >= 0 && Date.now() - t > 500){ t = Date.now(); paintOff(cur); } }); }
 /* ---------- audio only, lock screen and background play ---------- */
+/* shown only to viewers who are signed in but not members (signed-out viewers get a 401 and go to the log-in page), so never say "sign in" here */
 function lockMsg(e, a){
- const f = LOCK[e.id] || {};
- if (a) return f.video ? 'This episode is for members. Sign in on the Account page (top of the screen) to listen.' : 'The audio of this episode is for members. The video is free: turn off Audio only to watch.';
- return f.audio ? 'This episode is for members. Sign in on the Account page (top of the screen) to watch.' : 'The video of this episode is for members. Its audio is free: tap the headphones to listen.';
+ const f = LOCK[e.id] || {}, both = 'This episode is for members, and your account is not a member yet.';
+ if (a) return f.video ? both : 'The audio of this episode is for members. The video is free: turn off Audio only to watch.';
+ return f.audio ? both : 'The video of this episode is for members. Its audio is free: tap the headphones to listen.';
 }
 function lockChip(e){
  const f = LOCK[e.id]; if (!f || !(f.video || f.audio)) return '';

@@ -52,6 +52,19 @@ jobs:
           if aws --endpoint-url "$EP" --region auto s3api get-bucket-cors --bucket "$R2_BUCKET" 2>/dev/null | grep -q waysofwise.com; then echo "CORS already set"; exit 0; fi
           aws --endpoint-url "$EP" --region auto s3api put-bucket-cors --bucket "$R2_BUCKET" --cors-configuration file://cors.json \
             && echo "CORS set" || echo "::warning::Could not set CORS on the bucket (token lacks bucket settings access). Pieces go through /r2/ on the site."
+  # The sound on its own, only for episodes (not Whisker) whose video is for members while their audio is free
+  # (production/tools/audio_batch.py). Does nothing while no episode is locked that way.
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        run: |
+          ids=$(python3 production/tools/audio_batch.py --plan)
+          echo "to make: ${ids:-nothing}"; echo "ids=$ids" >> "$GITHUB_OUTPUT"
+      - if: steps.plan.outputs.ids != ''
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && python3 production/tools/audio_batch.py
   encode:
     needs: plan
     if: needs.plan.outputs.shards != '[]'

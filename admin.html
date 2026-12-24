@@ -223,6 +223,7 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
   <label class="pick"><span>Series</span><select id="series" aria-label="Series"><option value="all">All series</option><option value="whisker">The Ways of Whisker</option><option value="vedas">The Way of Vedas</option><option value="science">The Ways of Superstitions</option><option value="eng">The Ways of English</option><option value="sci">The Ways of Science</option><option value="comp">The Ways of Computers</option><option value="num">The Ways of Numbers</option><option value="mon">The Ways of Money</option></select></label>
   <div class="sum"><div><b id="nv">0</b><small>videos for members</small></div><div><b id="na">0</b><small>audios for members</small></div><div><b id="nf">0</b><small>episodes fully free</small></div></div>
   <p class="all" id="all"></p>
+  <p class="all">If you lock only the video, viewers can still listen for free. Outside Whisker, that free audio can take a few hours to be ready.</p>
   <div class="filt"><button type="button" data-f="all" aria-pressed="true">All episodes</button><button type="button" data-f="locked" aria-pressed="false">Members only</button><span class="sp"></span><button type="button" class="ghost" id="allFree">Make this series free</button><button type="button" class="ghost" id="allPaid">Make this series paid</button></div>
   <div id="list"></div>
  </section>
@@ -997,7 +998,6 @@ function render(){
  const y = scrollY;
  const seasons = [...new Set(EPS.map(e => e.g))], open = OPEN[SER];
  const tg = (e, kind, label) => {
-  if (kind === 'audio' && !e.audio) return '';
   const on = !!(flags[e.id] || {})[kind], was = !!(saved[e.id] || {})[kind];
   return `<button type="button" class="tg${on !== was ? ' chg' : ''}" data-id="${esc(e.id)}" data-kind="${kind}" aria-pressed="${on}" aria-label="${label} of ${esc(e.title)}: ${on ? 'members only' : 'free'}">${label}: ${on ? 'Members' : 'Free'}</button>`; };
  /* downloads live only here, on the admin page; /api/video?download=1 refuses anyone who is not an admin */
@@ -1010,11 +1010,11 @@ function render(){
   return `<div class="upl">${e.langs && e.langs.hi ? `<div class="lg">${[['en', 'English'], ['hi', 'हिंदी']].map(([k, n]) => `<button type="button" data-uplang="${k}" data-id="${esc(e.id)}" aria-pressed="${lang === k}">${n}</button>`).join('')}</div>` : ''}`
    + WOTW_UPLOAD.parts(e, lang).map(x => `<div class="up"><span>${esc(x.label)}<small${x.text.length > x.max ? ' class="over"' : ''}>${x.text.length}/${x.max}</small></span><button type="button" class="cp">Copy</button><pre>${esc(x.text)}</pre></div>`).join('') + '</div>'; };
  $('list').innerHTML = seasons.map(s => {
-  const eps = EPS.filter(e => e.g === s), [sk, sn] = s.split(':'), lk = eps.filter(isLocked).length, hasAudio = eps.some(e => e.audio);
+  const eps = EPS.filter(e => e.g === s), [sk, sn] = s.split(':'), lk = eps.filter(isLocked).length;
   const shown = FILTER === 'locked' ? eps.filter(isLocked) : eps;
   if (FILTER === 'locked' && !shown.length) return '';
   return `<details class="sea" data-s="${s}"${open.has(s) || FILTER === 'locked' ? ' open' : ''}><summary><span><b>${SER === 'all' ? SNAME[sk] + ' · ' : ''}${window.WOTW.seasonName(sk, +sn)}</b><br><small>${eps.length} episode${eps.length > 1 ? 's' : ''}</small></span><span class="lk${lk ? '' : ' zero'}">${lk ? lk + ' for members' : 'All free'}</span></summary>
-   <div class="bulk"><button type="button" data-bulk="video" data-s="${s}">Members: all videos</button>${hasAudio ? `<button type="button" data-bulk="audio" data-s="${s}">Members: all audio</button>` : ''}<button type="button" data-bulk="free" data-s="${s}">${window.WOTW.LEVELS[sk] ? 'Level' : 'Season'} free</button></div>`
+   <div class="bulk"><button type="button" data-bulk="video" data-s="${s}">Members: all videos</button><button type="button" data-bulk="audio" data-s="${s}">Members: all audio</button><button type="button" data-bulk="free" data-s="${s}">${window.WOTW.LEVELS[sk] ? 'Level' : 'Season'} free</button></div>`
    + shown.map(e => `<div class="ep"><img src="${esc(e.poster)}" alt="" loading="lazy"><b>${esc(e.title)}<small>Episode ${e.ep}${e.len ? ' · ' + esc(e.len) : ''}</small></b><div class="sws">${tg(e, 'video', 'Video')}${tg(e, 'audio', 'Audio')}${dlx(e)}</div>${upl(e)}</div>`).join('') + '</details>';
  }).join('') || (SER === 'all' ? `<div class="note">No episodes are for members right now. Everything is free.</div>` : `<div class="note">No ${esc($('series').selectedOptions[0].textContent.replace(/ \(\d+\)$/, ''))} episodes are for members right now. Everything in this series is free.</div>`);
  status();
@@ -1059,14 +1059,14 @@ $('list').addEventListener('click', ev => {
   const d = t.closest('details.sea'), lk = d && EPS.filter(x => x.g === d.dataset.s && isLocked(x)).length, b = d && d.querySelector('.lk');
   if (b){ b.textContent = lk ? lk + ' for members' : 'All free'; b.classList.toggle('zero', !lk); }
   status(); return; }
- if (b){ const s = b.dataset.s; for (const e of EPS.filter(e => e.g === s)){ const f = flags[e.id] = flags[e.id] || {}; if (b.dataset.bulk === 'free'){ f.video = false; f.audio = false; } else if (b.dataset.bulk === 'video' || e.audio) f[b.dataset.bulk] = true; } render(); }
+ if (b){ const s = b.dataset.s; for (const e of EPS.filter(e => e.g === s)){ const f = flags[e.id] = flags[e.id] || {}; if (b.dataset.bulk === 'free'){ f.video = false; f.audio = false; } else f[b.dataset.bulk] = true; } render(); }
 });
 document.querySelector('.filt').addEventListener('click', ev => { const b = ev.target.closest('button[data-f]'); if (!b) return; FILTER = b.dataset.f; document.querySelectorAll('.filt [data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); });
 $('series').addEventListener('change', () => { SER = $('series').value; EPS = ALL[SER] || []; bulkLabel(); try { localStorage.setItem('wotw.admin.series', SER); } catch(e){} render(); });
 $('allPaid').addEventListener('click', () => {
  const b = $('allPaid');
  if (SER === 'all' && !b.dataset.armed){ b.dataset.armed = 1; b.textContent = 'Tap again: every episode paid'; setTimeout(() => { if (b.dataset.armed) bulkLabel(); }, 4000); return; }
- for (const e of EPS) flags[e.id] = {video: true, audio: !!e.audio}; bulkLabel(); render();
+ for (const e of EPS) flags[e.id] = {video: true, audio: true}; bulkLabel(); render();
 });
 $('allFree').addEventListener('click', () => {
  const b = $('allFree');
