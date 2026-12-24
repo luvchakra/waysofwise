@@ -326,7 +326,7 @@ def frame(t):
                 top.append(lambda a=hitat, i=i: arcs(img, cam, nx, ny, 0.02, a, t, hitx - nx, col='#7fe9ff', n=3 if i < 2 else 2, d=0.9 if i < 2 else 0.6, back=True))
                 lit = max(lit, 0.75 * hit(t, hitat - 0.25, 1.3))
         lit = max(lit, ramp(t, e3b - 0.15, 0.3))
-        glow = [(*cam.pt(g['x'] + 40, g['y']), 330 * cam.z)] + ([(*cam.pt(ROCK[0], ROCK[1] - 30), 480 * cam.z * lit)] if lit > 0.05 else [])
+        glow = [(*cam.pt(g['x'] + 40, g['y']), 330 * cam.z)] + ([(*cam.pt(lerp(hitx, ROCK[0], lit), lerp(DY, ROCK[1] - 30, lit)), 480 * cam.z * lit)] if lit > 0.05 else [])
         top.append(lambda: qmark(img, cam, DX + 420, DY - 270, t - E_('e1', 1) + 0.5))
         top.append(lambda: burst(img, cam, ROCK[0], ROCK[1] - 100, (t - e3b) / 0.7, 14, 430, 15))
     elif t < S('s2'):                                                # ---- sleepy
@@ -371,7 +371,7 @@ def frame(t):
         cam = Cam(*keys(t, [(S('h1'), (LEAP + 30, 830, 1.05)), (h2 - 0.3, (LEAP + 30, 830, 1.08)), (h2 + 1.0, (LEAP + 60, 830, 1.0)), (h2b + 1.0, (LEAP + 80, 830, 0.92)), (h2c + 1.0, (LEAP + 60, 850, 0.95)), (TOTAL - 1.4, (LEAP + 110, 860, 0.98))]), 540, 1080)
         dusk = ramp(t, h1 - 0.2, 2.2)
         dl = ramp(t, h2 + 0.9, 0.3) * (1 - ramp(t, h2b - 0.3, 0.3))
-        call = ramp(t, h2b + 0.6 * (E_('h2', 1) - h2b), 0.4) * (1 - ramp(t, h2c + 1.6, 0.5))
+        call = ramp(t, h2b + 0.6 * (E_('h2', 1) - h2b), 0.4) * (1 - ramp(t, h2c + 0.1, 0.5))
         come = ramp(t, h2c - 0.4, 2.0)
         lost = ramp(t, h2b, 0.4) * (1 - ramp(t, h2c - 0.6, 0.4))
         near = ramp(t, h2c + 1.3, 0.8)

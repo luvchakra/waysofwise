@@ -83,12 +83,12 @@ def spider(cl, **kw):
     if g['wool'] > 0.02:                                   # all tangled up
         def yarn(c):
             pts = []
-            for i in range(int(112 * min(1, g['wool']))):
+            for i in range(int(150 * min(1, g['wool']))):
                 a, b = i * 0.3, i * 0.1
                 x, y = 138 * math.cos(a), 74 * math.sin(a)
                 pts.append((x * math.cos(b) - y * math.sin(b), -26 + x * math.sin(b) + y * math.cos(b)))
             if len(pts) > 2:
-                stroke(c, pts, 11, '#ff5d73', curve=True)
+                stroke(c, pts, 14, '#ff5d73', curve=True)
         cl.add(up(yarn), 6)
 
     def face(c):

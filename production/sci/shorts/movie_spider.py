@@ -247,12 +247,12 @@ def frame(t):
         f1, q, f2, f2b, f2c = A('f1'), A('f1', 1), A('f2'), A('f2', 1), A('f2', 2)
         cam = Cam(*keys(t, [(S('f1'), (540, 1010, 1.05)), (f1 + 0.8, (540, 1000, 1.2)), (S('f3'), (540, 1000, 1.2))]), 540, 1070)
         reach = ramp(t, f1 + 0.4, 0.4) * (1 - ramp(t, q, 0.4))
-        tang = ramp(t, f2 + 0.7, 1.0) * (1 - ramp(t, S('f3') - 0.3, 0.25))
+        tang = ramp(t, f2 + 0.55, 0.6) * (1 - ramp(t, S('f3') - 0.3, 0.25))
         g.update(look=(0, -0.9 * reach), wave=max(0.6 * reach, 0.7 * tang * (1 - ramp(t, f2c + 0.4, 0.4))), wool=tang, curl=0.45 * tang, ang=0.10 * math.sin(t * 6) * tang, worry=max(0.6 * (1 - ramp(t, f2 - 0.2, 0.2)), ramp(t, f2b - 0.1, 0.2)), smile=-0.7 if t > f2b - 0.1 else 0.0 if t < f2 else 1.0,
                  open=max(0.7 * hit(t, f2b, 0.7), 0.4 * hit(t, f2, 0.8)), blink=max(hit(t, f1 + 1.6, 0.25), hit(t, f2c + 1.2, 0.25)))
-        u = after(t, f2 - 0.05, 0.4) * (1 - ramp(t, f2 + 0.7, 0.9))
+        u = after(t, f2 - 0.05, 0.4) * (1 - ramp(t, f2 + 0.6, 0.6))
         if u > 0.02:
-            top.append(lambda: wool(img, cam, lerp(860, 600, ramp(t, f2 + 0.4, 0.7)), 1010 - 100 * hit(t, f2 + 0.4, 0.7), min(1.05, u), t))
+            top.append(lambda: wool(img, cam, lerp(860, 600, ramp(t, f2 + 0.3, 0.5)), 1010 - 100 * hit(t, f2 + 0.4, 0.7), min(1.05, u), t))
         top.append(lambda: qmark(img, cam, 840, 760, t - q))
     elif t < S('n1'):                                                # ---- silk; round and round
         f3, f3b = A('f3'), A('f3', 1)
