@@ -1,0 +1,24 @@
+# Read-only comparison of the videos on git branches with R2. Lives only on ops/video-check-* branches.
+name: Video check
+on:
+  push:
+    branches: ['ops/video-check-**']
+    paths: ['ops/video-check/check.py', 'ops/video-check/git-videos.json']
+permissions: {contents: write}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: ops, filter: 'blob:none'}
+      - run: pip install -q boto3 && python3 ops/video-check/check.py
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ops/video-check/result.json && git commit -q -m "Video check result [skip ci]" && git push -q
