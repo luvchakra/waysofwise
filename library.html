@@ -58,7 +58,7 @@ h3{font:600 14px Inter,sans-serif;color:var(--mute);margin:18px 0 10px;text-tran
 <script src="config.js?v=20261223d"></script>
 <script src="gate.js?v=20261215a" data-guard></script>
 <script src="auth.js?v=20261215a"></script>
-<script src="progress.js?v=20261215a"></script>
+<script src="progress.js?v=20261224a"></script>
 <script src="offline.js?v=20261223a"></script>
 <link rel="manifest" href="/manifest.webmanifest">
 <script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e});</script>
@@ -201,7 +201,7 @@ async function load(){
  if (navigator.onLine === false){ $('who').textContent = 'No internet right now. Only your saved videos play.'; return; }
  try {
   await P.flush(); await P.claim();
-  const lib = await P.rpc('my_library');
+  const [lib] = await Promise.all([P.rpc('my_library'), P.pull()]);   // pull: what was removed from history on another device goes here too
   const a = lib && lib.account || {};
   $('who').textContent = a.email ? 'Signed in as ' + (a.display_name || a.email) : '';
   const s = window.WOTW.session && window.WOTW.session(), av = s && s.user && window.WOTW.avatarSrc((s.user.user_metadata || {}).avatar);
@@ -219,10 +219,12 @@ document.addEventListener('click', async ev => {
  const o = ev.target.closest('[data-offrm]');
  if (o){ await OFF.remove(o.dataset.offrm, o.dataset.lang); toast('Removed from offline.'); return; }
  const b = ev.target.closest('[data-rm]');
- if (b){ const id = b.dataset.rm; P.remove(id); HIST = HIST.filter(x => x.id !== id); b.closest('.card').remove(); toast('Removed from history.');
-  if (signed) P.rpc('hide_history', {episode: id}).catch(() => {}); return; }
+ if (b){ const id = b.dataset.rm; b.disabled = true;
+  try { await P.hide(id); } catch(e){ b.disabled = false; toast('Could not remove it just now. Check your internet.'); return; }
+  toast('Removed from history.'); load(); return; }
  if (ev.target.closest('#clear')){
-  P.clear(); if (signed) await P.rpc('hide_history', {episode: null}).catch(() => {});
+  const c = $('clear'); c.disabled = true;
+  try { await P.hide(); } catch(e){ toast('Could not clear your history just now. Check your internet.'); return; } finally { c.disabled = false; }
   toast("History cleared. Resume points are kept."); load();
  }
 });

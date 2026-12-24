@@ -118,6 +118,29 @@ select t.refused('inviting yourself', 'ravi@example.test', $$insert into public.
 select t.refused('unlocking an episode', 'ravi@example.test', $$insert into public.paywall (episode_id) values ('ep99') returning episode_id$$);
 select t.refused('saving progress signed out', 'anon', $$select public.save_progress('[]')$$);
 
+-- ---------- cleared history stays cleared, on every device ----------
+create function t.saw(p int, mins int) returns text language sql as $$   -- Ravi watched ep01 up to p seconds, this many minutes from now
+  select t.run('ravi@example.test', format('select public.save_progress(%L)::text',
+    jsonb_build_array(jsonb_build_object('id', 'ep01', 'p', p, 'd', 100, 't', (extract(epoch from now()) * 1000)::bigint + mins * 60000)))) $$;
+create function t.hist() returns text language sql as $$
+  select t.run('ravi@example.test', $q$select jsonb_array_length(public.my_library() -> 'history') || ' shown, removed ' || (public.my_progress() #>> '{ep01,4}')
+    || ', at ' || (public.my_progress() #>> '{ep01,0}')$q$) $$;
+select t.saw(10, -30);
+select t.is('a watched episode is in the history', t.hist(), '1 shown, removed 0, at 10');
+select t.run('ravi@example.test', 'select public.hide_history()::text');
+select t.is('clearing the history hides it for every device and keeps the resume point', t.hist(), '0 shown, removed 1, at 10');
+select t.is('clearing touches nobody else''s history', ((select count(*) from public.watch_progress where hidden and user_id <>
+  (select id from auth.users where email = 'ravi@example.test')))::text, '0');
+select t.saw(20, -5);
+select t.is('an older position arriving late doesn''t bring it back', t.hist(), '0 shown, removed 1, at 20');
+update public.watch_progress set hidden_at = null where hidden;
+select t.saw(5, -20);
+select t.is('nor for history cleared before the time was kept', t.hist(), '0 shown, removed 1, at 20');
+update public.watch_progress set hidden_at = now() - interval '1 minute' where hidden;
+select t.saw(30, 0);
+select t.is('watching it again shows it again', t.hist(), '1 shown, removed 0, at 30');
+delete from public.watch_progress where user_id = (select id from auth.users where email = 'ravi@example.test');
+
 -- ---------- who counts as a member ----------
 select t.is('a Pilot invite opens everything', (t.run('boss@example.test', $$select public.admin_invite('Ravi@Example.test', 'pilot', 30)$$) is not null)::text
   || t.run('ravi@example.test', 'select public.is_member()::text'), 'truetrue');
