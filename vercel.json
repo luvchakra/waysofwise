@@ -11,26 +11,15 @@
   "cleanUrls": true,
   "redirects": [
     {
-      "source": "/:path((?:e|api|img)/.*|.*\\.(?:svg|png|jpg|jpeg|webp|ico|js|css|json|webmanifest|txt|xml|mp4|m4a))",
+      "source": "/:path*",
       "has": [
         {
           "type": "host",
           "value": "waysofwise.vercel.app"
         }
       ],
-      "destination": "https://waysofwise.com/:path",
+      "destination": "https://waysofwise.com/:path*",
       "permanent": true
-    },
-    {
-      "source": "/:path((?!handoff(?:\\.html)?$).*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "waysofwise.vercel.app"
-        }
-      ],
-      "destination": "/handoff?to=/:path",
-      "permanent": false
     }
   ],
   "rewrites": [

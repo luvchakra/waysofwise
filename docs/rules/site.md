@@ -10,6 +10,9 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 - **Every sign-in lands on Home**, never Account or Library (the return-to-episode link is kept). (2026-12-15)
   The one exception is the "choose a new password" email link: it always shows the new-password form first, and moves on only
   once the password is saved. `production/tools/reset_check.js` tests it on every PR that touches sign-in.
+- **A link never signs anyone in by surprise** (2026-12-24). An emailed or crafted sign-in link works by itself only in the browser that
+  asked for it; anywhere else `/account` shows whose account it is and waits for a yes (`auth.js`, "Sign-in links"). No other
+  script may take a session from the address bar. An expired or used link says so and offers a new one.
 - **After sign-out nothing of the user remains** (`auth.js wipeLocal()`); a new account never sees old history; watch
   progress is per account. Device prefs (language, quality, auto next, audio) may stay. (2026-12-15)
 - **Episodes are always presented as from the platform.** Never show an individual's name (no "from <name>" on

@@ -101,9 +101,9 @@ The videos are not in this repository. `config.js` decides where they come from:
 - Every sign-in returns to `/account`. The name typed on the Join form, or the one Google gives, becomes the profile name on the first visit.
 - Supabase settings this needs: Authentication -> URL Configuration -> Site URL `https://waysofwise.com` and Redirect URLs `https://waysofwise.com/**` (plus `https://*-ways-of-wise.vercel.app/**` for previews). For Google, see the steps in PR 33.
 
-## Moving sign-ins to waysofwise.com
+## The old address
 
-Browsers keep sign-ins per web address. `waysofwise.vercel.app` now sends pages through `/handoff` (a temporary redirect, see `vercel.json`), which carries a signed-in viewer's session and resume points to `waysofwise.com` in the URL fragment. `config.js` stores them there and cleans the address bar. Share links (`/e/`) and `/api/` still redirect straight to waysofwise.com.
+`waysofwise.vercel.app` redirects to the same page on `waysofwise.com`. Until 2026-12-24 it also carried sign-ins across in the link; that was removed because a crafted link could sign a visitor into someone else's account. Anyone still signed in only at the old address logs in once more.
 
 ## Profile pictures
 

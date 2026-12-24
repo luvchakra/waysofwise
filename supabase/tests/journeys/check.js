@@ -72,7 +72,8 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); pr
     const w = await S.mail(PEOPLE.asha, /welcome/i); ok('a welcome email arrives, by name', w && /Asha/.test(w.html), w && w.text.slice(0, 80));
     const a = await S.mail(PEOPLE.boss, /New user joined/); ok('the admin hears about the new person', a && a.html.includes(PEOPLE.asha));
     await asha.goto(O + '/account'); await soon('the account page shows the name typed when joining', async () => await text(asha, '#pname') === 'Asha', () => text(asha, '#pname'));
-    const late = await phone('old link'); await late.goto(link); await soon('the same link doesn\'t work twice', async () => !(await session(late)) && await late.isVisible('#out')); await late.context().close();
+    const late = await phone('old link'); await late.goto(link); await soon('the same link doesn\'t work twice, and the page says why', async () => !(await session(late)) && /no longer works/.test(await text(late, '#ah')), () => text(late, '#ah'));
+    await late.fill('#email', PEOPLE.asha); await late.click('#sub'); const again = confirmLink(await S.mail(PEOPLE.asha, /link/i)); if (ok('a new link is one tap away', !!again)){ await late.goto(again); await soon('and it signs in', home(late), () => at(late)); } await late.context().close();
     const twice = await phone('Asha again'); await twice.goto(O + '/account?mode=signup'); await join(twice, 'Asha', PEOPLE.asha, 'another-pass-1');
     await soon('joining again with the same email says there is an account', async () => /already have an account/.test(await text(twice, '#msg')), () => text(twice, '#msg')); await twice.context().close();
   });
@@ -94,6 +95,15 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); pr
     await asha.goto(O + '/library'); await soon('and on the other device', async () => /Signed in as/.test(await text(asha, '#who')) && await history(asha) === 0, () => history(asha));
     const p = await phone('Asha, third device'); await logIn(p, PEOPLE.asha, 'asha-pass-1'); await soon('a new device logs in', home(p)); await p.goto(O + '/library');
     await soon('and starts with none of it', async () => /Signed in as/.test(await text(p, '#who')) && await history(p) === 0, () => history(p)); await p.context().close();
+  });
+
+  await story('A sign-in link sent by a stranger', async () => {
+    const fresh = async () => (await (await S.admin('/admin/generate_link', {type: 'magiclink', email: PEOPLE.boss, redirect_to: O + '/account'})).json()).action_link.replace(/^https?:\/\/[^/]+(\/auth\/v1)?/, `https://${S.hosts[1]}/auth/v1`);
+    const p = await phone('visitor with a strange link'); await p.goto(await fresh()); await soon('the page says whose account it is and waits', async () => (await text(p, '#lnkwho')) === PEOPLE.boss, () => at(p)); ok('nobody is signed in', !(await session(p)));
+    ok('and the address bar holds no pass', !/access_token/.test(p.url())); await p.click('#lnkn'); await soon('No leads to the normal page', async () => await p.isVisible('#out') && !(await p.isVisible('#lnk'))); ok('still nobody is signed in', !(await session(p)));
+    const s = await session(tab), pass = Buffer.from(JSON.stringify({s, e: 1})).toString('base64url'); await p.goto(O + '/#wotw_handoff=' + pass); await soon('the old move-over link does nothing', () => p.isVisible('#landing')); ok('nobody is signed in by it', !(await session(p))); await p.goto('about:blank');
+    await p.goto(O + `/#access_token=${s.access_token}&refresh_token=${s.refresh_token}&token_type=bearer`); await soon('a pass in a link to any page also waits for a yes', async () => (await text(p, '#lnkwho')) === PEOPLE.asha, () => at(p)); ok('and signs nobody in', !(await session(p))); await p.context().close();
+    await tab.goto(await fresh()); await soon('someone already signed in is asked before switching', async () => (await text(tab, '#lnkold')) === PEOPLE.asha, () => at(tab)); await tab.click('#lnkn'); await soon('and No keeps their account', async () => (await session(tab)).user.email === PEOPLE.asha && await tab.isVisible('#in'));
   });
 
   await story('The sign-in is kept, and renewed', async () => {
