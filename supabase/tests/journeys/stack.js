@@ -96,12 +96,13 @@ async function start(){
 
     /* ---- the send-email function, from its own file: only its two imports are pointed at this machine's copies ---- */
     const vars = {SUPABASE_URL: `https://${SB}`, SUPABASE_SERVICE_ROLE_KEY: SERVICE, SUPABASE_ANON_KEY: ANON}, req = createRequire(path.join(ROOT, 'x.js'));
-    let edge = null; global.Deno = {env: {get: k => vars[k]}, serve: f => { edge = f; }}; global.EdgeRuntime = {waitUntil: p => { p.catch(e => console.error('send-email:', e)); }};
+    const edge = {}; let loading = ''; global.Deno = {env: {get: k => vars[k]}, serve: f => { edge[loading] = f; }}; global.EdgeRuntime = {waitUntil: p => { p.catch(e => console.error('send-email:', e)); }};
     global.supabaseLibrary = new Function(read('vendor/supabase.js') + ';return supabase')();
     let src = stripTypeScriptTypes(read('supabase/functions/send-email/index.ts'));
     src = src.replace(/"npm:nodemailer@[^"]+"/, () => JSON.stringify(pathToFileURL(req.resolve('nodemailer')).href)).replace(/import \{ createClient \} from "jsr:@supabase\/supabase-js@2";/, 'const { createClient } = globalThis.supabaseLibrary;');
     if (/from\s+"(npm|jsr|https?):/.test(src)) throw new Error('send-email has a new import: point it at a local copy in stack.js');
     fs.writeFileSync(path.join(tmp, 'send-email.mjs'), src);
+    fs.writeFileSync(path.join(tmp, 'stats.mjs'), stripTypeScriptTypes(read('supabase/functions/stats/index.ts')));   // no imports
 
     /* ---- video storage: the same short film for every episode ---- */
     const film = path.join(tmp, 'film.webm'), played = [];
@@ -141,8 +142,8 @@ async function start(){
       const say = (c, j) => { r.writeHead(c, {...CORS, 'Content-Type': 'application/json'}); r.end(JSON.stringify(j)); }, m = /^\/(auth|rest|functions)\/v1(\/.*)$/.exec(u.pathname); if (!m) return say(404, {});
       const raw = await body(q), headers = {...q.headers};
       if (m[1] === 'functions'){
-        if (m[2] !== '/send-email') return say(404, {});
-        const a = await edge(new Request(`https://${SB}${u.pathname}`, {method: q.method, headers: Object.entries(headers).filter(([k]) => !/^(host|connection|content-length|transfer-encoding|expect)$/.test(k)), body: raw}));
+        const f = edge[m[2].slice(1)]; if (!f) return say(404, {});
+        const a = await f(new Request(`https://${SB}${u.pathname}`, {method: q.method, headers: Object.entries(headers).filter(([k]) => !/^(host|connection|content-length|transfer-encoding|expect)$/.test(k)), body: raw.length ? raw : undefined}));
         r.writeHead(a.status, {...CORS, 'Content-Type': 'application/json'}); return r.end(await a.text());
       }
       // Google's own page can't be part of this: "Google" says yes at once, as a person called Gita, and comes back the same way
@@ -172,7 +173,7 @@ async function start(){
     // everything the api/ functions and send-email fetch goes to the server above, whatever its address
     global.fetch = (x, opt) => { const q = new Request(x, opt), u = new URL(q.url), h = new Headers(q.headers); h.set('x-test-host', u.hostname); return realFetch(new Request(`http://127.0.0.1:${PLAIN}${u.pathname}${u.search}`, new Request(q, {headers: h}))); };
     Object.assign(process.env, {R2_ACCOUNT_ID: 'test', R2_ACCESS_KEY_ID: 'k', R2_SECRET_ACCESS_KEY: 's', R2_BUCKET: 'videos'}); for (const k of ['SUPABASE_URL', 'SUPABASE_KEY', 'SMTP_HOST', 'SMTP_USER', 'SMTP_PASSWORD', 'PUBLIC_VIDEO_BASE']) delete process.env[k];
-    await import(pathToFileURL(path.join(tmp, 'send-email.mjs')).href);
+    for (loading of ['send-email', 'stats']) await import(pathToFileURL(path.join(tmp, loading + '.mjs')).href);
 
     /* the database asks send-email for the welcome and new-user emails through pg_net; here those calls are written down
        (stand_in.sql) and handed over by this */
@@ -185,7 +186,7 @@ async function start(){
         await pump(); const i = mails.findIndex(m => m.to.includes(to) && subject.test(m.subject)); if (i >= 0) return mails.splice(i, 1)[0]; if (Date.now() > end) return null;
       }
     }
-    return {stop, psql, admin, mail, mails, outside, hosts: [SITE, SB, R2], played, HOOK, SMTP, site: `https://${SITE}`, storageKey: `sb-${SB.split('.')[0]}-auth-token`,
+    return {stop, psql, admin, vars, mail, mails, outside, hosts: [SITE, SB, R2], played, HOOK, SMTP, site: `https://${SITE}`, storageKey: `sb-${SB.split('.')[0]}-auth-token`,
       browser: {args: [`--host-resolver-rules=MAP * 127.0.0.1:${TLS}`, '--ignore-certificate-errors', '--no-proxy-server', '--autoplay-policy=no-user-gesture-required']}};
   }
 }

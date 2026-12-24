@@ -124,6 +124,13 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   holds the limits: each problem once a day, at most 5 a day from browsers and 5 from the server. Switch: Admin → Email.
 - A report never says who the viewer is. No email when the database or the mailbox itself is down: the alert travels through them.
 
+## Numbers for the WonderApps dashboard (2026-12-24)
+- `GET /api/stats` gives WonderApps' dashboard counts only: never a name, email, id or feedback text. Admins are left out, as in Usage.
+  `null` means "can't be counted", never 0. An episode watched is one play. "Planned" is episodes still to come: each series page's
+  `SEASONS` minus what is live, so keep `SEASONS` right, one season per line. A new series also goes in `api/stats.js` and `vercel.json`.
+- Every request is signed (Ed25519, 5 minutes at most). The Supabase function `supabase/functions/stats` checks it against its secret
+  `WONDERAPPS_STATS_PUBLIC_KEY` and reads the counts (`supabase/032_site_stats.sql`); with no key set, everyone gets 401.
+
 ## Settings and security
 - **Avoid Vercel env vars for config.** Put settings (SMTP, voices, keys) in the admin portal, stored admin-only in
   Supabase, secrets in Vault. (2026-12-13)
