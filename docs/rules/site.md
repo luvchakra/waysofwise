@@ -79,6 +79,9 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   Sound, Language (dubbed episodes), Audio only, Share and Settings (gear), in that order: Share sits just above the gear. **Full screen** sits at the right end of the
   bottom bar, after the length, and its icon changes while full screen is on, as on YouTube. **Quality, Auto next and Watch
   offline live inside the gear** (`settingsMenu` in `season.html`). A new player option goes in the gear, not on the rail.
+- **No captions switch where it can't work** (2026-12-24). The Language menu shows "Captions: on/off" only for a dub that has its
+  own captions (`vtt` in `langs`). Otherwise the English words are part of the picture, and the menu says "Words on the picture
+  stay in English" instead. `tv_check.js` tests this.
 - **Audio only is its own screen**, like an audiobook app but in our own style (Kunal 2026-12-22: "all the information
   about the episode is given along with the ... controls"): cover (the poster's lower part, no caption), season and
   episode, title, nugget, blurb, and big controls with previous, 10 s back, play, 10 s forward, next, speed, sleep timer,
@@ -113,6 +116,13 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   from Account, the end of Home and the player's gear (which attaches the episode). Admins read it in Admin → Feedback.
 - It is private: never show one viewer's feedback to another. Ask for no personal details; the sender's email reaches the
   admin page only when they tick "You may reply". Database: `supabase/029_feedback.sql`.
+
+## Crash alerts (2026-12-24)
+- When a page or an `/api` function breaks, the admins get an email, from the site's own mailbox. It must stay free: no paid or
+  outside service. `config.js` reports browser errors and `lib/alert.js` `guard()` wraps every file in `api/` (a new one needs
+  it too; `production/tools/crash_check.js` checks on every PR). The send-email function mails it; `supabase/031_error_alerts.sql`
+  holds the limits: each problem once a day, at most 5 a day from browsers and 5 from the server. Switch: Admin → Email.
+- A report never says who the viewer is. No email when the database or the mailbox itself is down: the alert travels through them.
 
 ## Settings and security
 - **Avoid Vercel env vars for config.** Put settings (SMTP, voices, keys) in the admin portal, stored admin-only in

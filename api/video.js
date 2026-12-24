@@ -22,6 +22,7 @@
    An episode with "flag" in its series list answers 404 to everyone but platform admins until that feature flag is
    switched on (supabase/026_feature_flags.sql, admin page Settings). */
 const {getPaywall, isMember, isAdmin, signedIn, presign, flaggedOff} = require('../lib/shared.js');
+const {guard} = require('../lib/alert.js');
 const HLS = require('../lib/hls.js');
 const TTL = 180; // short-lived: a copied link stops working within minutes; the player fetches a fresh one when needed
 
@@ -38,7 +39,7 @@ async function variantIds(c, pre){
   return ids;
 }
 
-module.exports = async (req, res) => {
+module.exports = guard('video', async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.query.list === 'clean' || req.query.list === 'text'){
     if (!(await isAdmin(req))) return res.status(403).json({error: 'admins only'});
@@ -92,4 +93,4 @@ module.exports = async (req, res) => {
   if (dl) return res.status(503).json({error: 'downloads need R2 storage'});
   if (E.PUBLIC_VIDEO_BASE) return res.status(200).json({url: E.PUBLIC_VIDEO_BASE.replace(/\/?$/, '/') + key, ttl: TTL});
   return res.status(503).json({error: 'video storage not configured'});
-};
+});

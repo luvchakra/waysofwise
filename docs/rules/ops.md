@@ -17,9 +17,12 @@
   the trigger file again cancels a running render.
 - **Vercel**: only `main` deploys; 100 deploys/day. The cloud container's proxy blocks waysofwise.com: verify live
   pages with the Vercel MCP `web_fetch_vercel_url` or the deploy status on the commit.
-- **Supabase**: migrations are numbered `supabase/NNN_*.sql`. Applying one to the live database changes production:
-  get Kunal's OK; the route that works is Kunal pasting the SQL in the Supabase SQL editor (or the built-in browser
-  pane on his PC). The cloud's Supabase MCP can't see this project.
+- **Supabase**: migrations are numbered `supabase/NNN_*.sql`. **Apply it to the live database without
+  asking** (Kunal, 2026-12-24: the site has no real users yet; "till then, you can do it without asking"). This ends when he
+  says the site is going live. Test it on the throwaway database first, count rows before and after, and tell him what changed.
+  Still no spending and no new databases. Route: `curl` to the Supabase API with no Authorization header
+  (`POST https://api.supabase.com/v1/projects/uunbndrocnohsicgiqdm/database/query`, body `{"query": "..."}`; add
+  `/read-only` to the path to only look).
 - **Tests never touch the live database** (Kunal, 2026-12-24: throwaway test databases "for all the projects"). The
   "Database" check (`.github/workflows/database.yml`) builds a temporary Postgres from `supabase/setup.sql` and every
   `supabase/NNN_*.sql`, checks it with `supabase/tests/checks.sql`, and deletes it. No keys, nothing hosted, no cost.

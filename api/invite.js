@@ -9,6 +9,7 @@
      WhatsApp, the admin's own email app and a copyable link, so an invite never depends on this.
    Answers {invite, link, email: {sent, via, error}}. */
 const {rpc, bearer, SB_URL, SB_KEY} = require('../lib/shared.js');
+const {guard} = require('../lib/alert.js');
 const mail = require('../lib/mail.js');
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -65,7 +66,7 @@ async function viaSupabase(to, origin){
   }
 }
 
-module.exports = async (req, res) => {
+module.exports = guard('invite', async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({error: 'method'});
   const token = bearer(req); if (!token) return res.status(401).json({error: 'sign in first'});
@@ -96,4 +97,4 @@ module.exports = async (req, res) => {
     } catch(e){ out.email = {sent: false, via: mail.ready() ? 'smtp' : 'supabase', error: e.message}; }
   }
   return res.status(200).json(out);
-};
+});
