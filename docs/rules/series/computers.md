@@ -2,7 +2,7 @@
 
 Read [../episodes.md](../episodes.md) first. List: `comp.json`, ids `cmp01`..., R2 `comp/<id>.mp4`. Old kit:
 `production/comp/framework/`. Blockpur kit: `production/comp/blockpur/` on `main` (copied from the finished branch
-`claude/project-thread-bxmao1` on 2026-12-20; its `out/` and eps 1-5 voices were left there).
+`claude/project-thread-bxmao1` on 2026-12-20; its eps 1-5 voices are saved in R2, see `archive/` in [../ops.md](../ops.md)).
 
 ## Rules (Kunal, 2026-12-19)
 - **Blockpur** (a blocky world inside the Fix-It Point computer) is the look of the whole series.
