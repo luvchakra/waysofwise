@@ -176,7 +176,7 @@ match by prefix; check each mp3 for long silence. `python3 eleven_manifest.py <i
 if a line is missing rather than paying full price. Voice choices are in each kit's `voices.json`. Voice Design refuses
 child-voice prompts.
 
-**Supabase**: migrations `supabase/NNN_*.sql` (latest 028). Applying one changes production: get Kunal's OK. The cloud
+**Supabase**: migrations `supabase/NNN_*.sql` (latest 028). Applying one: see docs/rules/ops.md. The cloud
 Supabase MCP can't see this project, and approval prompts time out when he's away. The route that works: Kunal pastes
 the SQL into the Supabase SQL editor (or a session drives the built-in browser pane on his PC, where he's signed in).
 Edits to `admin_usage`/`admin_planning` start from 028. Settings (SMTP, keys) live in the admin portal / Vault, never
