@@ -117,7 +117,7 @@ server.listen(0, async () => {
   await p.keyboard.type('moon'); await is('typing finds stories', () => !!document.querySelector('#out .ep')); await key('ArrowDown'); ok('down reaches the ages', !!(await p.evaluate(() => document.activeElement.closest('#ages'))), await at());
   await key('ArrowUp'); ok('up goes back to the box', (await at()).id === 'q', await at()); await key('Enter'); ok('OK goes to the first story', (await at()).cls === 'ep' && (await at()).inside, await at()); await shot('search-found');
   await key('Enter'); await is('OK opens it', () => location.pathname === '/season'); await p.waitForSelector('.stage video'); await p.evaluate(() => wotwBack()); if (new URL(p.url()).pathname === '/season') await p.evaluate(() => wotwBack()).catch(() => {});
-  await is('Back returns to the search, still filled in', () => location.pathname === '/search' && document.querySelector('#q').value === 'moon' && !!document.querySelector('#out .ep'));
+  await is('Back returns to the search, still filled in', () => location.pathname === '/search' && document.querySelector('#q')?.value === 'moon' && !!document.querySelector('#out .ep'));
   await p.goto(O + '/feedback'); await is('/feedback starts with a highlight', () => document.activeElement !== document.body); await shot('feedback');
   await p.locator('[name=kind]').first().focus(); await key('ArrowRight'); await key('Enter'); ok('OK picks "A problem"', await p.evaluate(() => document.querySelector('[name=kind]:checked').value) === 'issue', await at());
   for (let i = 0; i < 8 && (await at()).id !== 't'; i++) await key('ArrowDown'); ok('down reaches the message', (await at()).id === 't', await at());
