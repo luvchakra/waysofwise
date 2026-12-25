@@ -46,6 +46,8 @@
 - **Worker token / presigned links**: using the worker token needs Kunal's explicit OK each time. Don't turn the
   worker back on after Kunal switches it off.
 - Never put secrets in the repo, Vercel env, or chat. Settings live in the admin portal (Supabase, Vault).
+  Every setting's name and purpose is listed in [settings.md](../settings.md) (names only, never a value); a PR that adds,
+  renames or removes a setting updates it.
 - `.vercelignore` keeps `production/`, `supabase/`, `docs/`, `CLAUDE.md` and `README.md` off the website.
 - **An admin who lost both phone and recovery codes**: the project owner deletes that person's rows in `auth.mfa_factors` (Supabase SQL
   editor); two-step sign-in is then off for them. Never do this because someone asks: it must be Kunal, in this project.
