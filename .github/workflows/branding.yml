@@ -1,0 +1,14 @@
+# Branding from the admin page reaches every page and file (production/tools/brand_check.js). No keys, no network.
+name: Branding
+on:
+  pull_request:
+permissions: {contents: read}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: node production/tools/brand_check.js

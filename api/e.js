@@ -25,6 +25,7 @@ function catalog(){
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const {flaggedOff} = require('../lib/shared.js');
+const {brand} = require('../lib/brand.js');
 const {guard} = require('../lib/alert.js');
 module.exports = guard('e', async (req, res) => {
   const id = String(req.query.id || '').toLowerCase(), c = catalog()[id];
@@ -39,7 +40,7 @@ module.exports = guard('e', async (req, res) => {
   const img = origin + '/' + String(e.poster || 'img/ep01-v2.webp').replace(/\.webp$/, '.jpg');
   const mm = Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
   const title = `${e.title} · ${e.show}`, desc = `\u201C${e.nugget || ''}\u201D ${e.len ? '· a ' + e.len + ' story' : ''}${t ? ' · starts at ' + mm : ''}`.trim();
-  const self = `${origin}/e/${e.id}`;
+  const self = `${origin}/e/${e.id}`, B = await brand(), K = B.colors;
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=86400, stale-while-revalidate=604800');
   res.status(200).end(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
@@ -48,7 +49,7 @@ module.exports = guard('e', async (req, res) => {
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(self)}">
 <meta property="og:type" content="video.episode">
-<meta property="og:site_name" content="The Ways of the Wise">
+<meta property="og:site_name" content="${esc(B.name)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${esc(self)}">
@@ -58,7 +59,7 @@ module.exports = guard('e', async (req, res) => {
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${esc(img)}">
 <meta http-equiv="refresh" content="0;url=${esc(to)}">
-<style>body{margin:0;background:#170f19;color:#f6eadb;font:16px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;text-align:center}a{color:#f29a2e}</style>
+<style>body{margin:0;background:${K.bg};color:${K.text};font:16px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;text-align:center}a{color:${K.accent}}</style>
 </head><body><p>Opening <a href="${esc(to)}">${esc(e.title)}</a>…</p>
 <script>location.replace(${JSON.stringify(to).replace(/</g, '\\u003c')})</script></body></html>`);
 });

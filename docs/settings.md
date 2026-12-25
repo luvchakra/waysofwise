@@ -48,6 +48,8 @@ Saved in the Supabase database. Secrets are encrypted in Supabase Vault and neve
 | Robot check site key | Cloudflare Turnstile on joining and logging in. Its secret half is in section 3 | `app_settings.robot_key` | No |
 | Watch offline | How many episodes an account may keep offline | `app_settings.offline_max` | No |
 | Feature flags | Hide episodes from everyone but admins until switched on | `feature_flags` | No |
+| Branding | The site's name, words, logo, app icon, share picture, colours and fonts (`brand.js` has the starting ones) | `branding`, `branding_files` | No |
+| Deploy address | Starts a new deploy when the branding is saved. It is a Vercel deploy hook for `main` (Project → Settings → Git); not on the admin page | Vault: `waysofwise_deploy_hook` | Yes |
 | Paywall | Which episodes' video or audio is for members | `paywall` | No |
 
 The `admin_emails` table, which is not on the admin page, holds the admins' email addresses. Alerts go to them, and an

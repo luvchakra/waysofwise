@@ -55,10 +55,10 @@ select t.is('every database function the site calls exists',
 select t.is('signed-out visitors can start only the listed functions',
   (select string_agg(p.proname, ', ' order by p.proname) from pg_proc p
     where p.pronamespace = 'public'::regnamespace and p.prorettype <> 'trigger'::regtype and has_function_privilege('anon', p.oid, 'execute')
-      and p.proname <> all (array['get_paywall', 'feature_flags', 'feature_flags_on_at', 'is_admin', 'is_member', 'my_account', 'robot_key',
+      and p.proname <> all (array['get_paywall', 'feature_flags', 'feature_flags_on_at', 'branding', 'branding_file', 'is_admin', 'is_member', 'my_account', 'robot_key',
         'worker_ok', 'worker_voice_key', 'admin_worker_status', 'admin_worker_off'])), null);
 select t.is('signed-in viewers can''t start the server-only functions',
-  (select string_agg(n, ', ') from unnest(array['email_settings_secret()', 'claim_signup_alert(uuid)', 'claim_welcome_email(uuid)', 'claim_error_alert(text,text,text,text)', 'usage_is_admin(uuid)', 'site_stats()', 'second_step_ok()', 'new_share_code()']) n
+  (select string_agg(n, ', ') from unnest(array['email_settings_secret()', 'claim_signup_alert(uuid)', 'claim_welcome_email(uuid)', 'claim_error_alert(text,text,text,text)', 'check_branding(jsonb)', 'start_deploy()', 'usage_is_admin(uuid)', 'site_stats()', 'second_step_ok()', 'new_share_code()']) n
     where has_function_privilege('authenticated', ('public.' || n)::regprocedure, 'execute')), null);
 
 do $$
@@ -215,7 +215,7 @@ select t.is('no names, emails or feedback text', (public.site_stats()::text ~ '@
 -- ---------- emails load nothing from the web ----------
 select t.is('no email template loads anything, saved or default', (select coalesce(string_agg(kind, ','), 'none') from public.email_templates
   where public.email_loads_something(html) or public.email_loads_something(default_html)), 'none');
-select t.is('every template with a dark card names the site on it', (select count(*)::text from public.email_templates where html like '%>The Ways of the Wise</p>%'), '7');
+select t.is('every template with a dark card names the site on it', (select count(*)::text from public.email_templates where html like '%>{{ .Logo }}{{ .SiteName }}</p>%'), '7');
 select t.refused('a template with a picture', 'boss@example.test', format('select public.admin_save_email_template(%L, %L, %L)', 'welcome', 'Hi', h), '22023')
   from unnest(array['<img src="https://x.test/a.png">', '<IMG SRC=//x.test/a.png>', '<td background="https://x.test/a.png">', '<p style="background:url(https://x.test/a.png)">', '<style>@import "https://x.test/a.css"</style>']) h;
 select t.is('a template with links and colours is fine', t.run('boss@example.test', $$select (public.admin_save_email_template('welcome', 'Hi', '<p style="background:#fff"><a href="https://waysofwise.com">Go</a></p>') is not null)::text$$), 'true');
@@ -226,6 +226,30 @@ select t.is('the robot check starts switched off', t.run('anon', 'select public.
 select t.refused('a robot check key that isn''t one', 'boss@example.test', $$select public.admin_set_robot_key('hello')$$, '22023');
 select t.run('boss@example.test', $$select public.admin_set_robot_key('0xAAAAtestkey_1')$$);
 select t.is('the log-in page can read the key', t.run('anon', 'select public.robot_key()'), '0xAAAAtestkey_1');
+
+-- ---------- branding ----------
+select t.is('everyone can read the branding, which starts empty', t.run('anon', $$select public.branding()::text$$), '{"files": {}, "version": 0, "settings": {}}');
+select t.is('the templates carry the name as a placeholder', (select string_agg(kind, ', ') from public.email_templates
+  where concat(subject, html, default_subject, default_html) ~ 'The Ways of the Wise' or html !~ '\{\{ \.SiteName \}\}'), null);
+create function t.brand(s text, f text default '{}') returns text language sql as $$
+  select t.run('boss@example.test', format('select public.admin_save_branding(%L::jsonb, %L::jsonb)::text', s, f)) $$;
+select t.is('saving without the deploy address still saves', t.brand('{"name":"Tom & Co’s Tales","colors":{"bg":"#101820"}}', '{"logo":"iVBORw0KGgoAAAA="}')::jsonb ->> 'publishing', 'false');
+select t.is('everyone sees the new name and logo', t.run('anon', $$select (public.branding() #>> '{settings,name}') || ' ' || public.branding_file('logo')$$), 'Tom & Co’s Tales iVBORw0KGgoAAAA=');
+select t.is('the email service gets it', public.email_settings_secret() #>> '{brand,name}', 'Tom & Co’s Tales');
+select vault.create_secret('https://api.vercel.com/v1/integrations/deploy/made/up', 'waysofwise_deploy_hook');
+select t.is('with the address, saving starts a deploy', t.brand('{}', '{"logo":null}')::jsonb ->> 'publishing', 'true');
+select t.is('just one', (select count(*)::text from net.calls where url like '%/deploy/made/up'), '1');
+select t.is('a picture can be taken away', public.branding() ->> 'files', '{}');
+do $$
+declare b text;
+begin
+  foreach b in array array['{"name":"<b>x</b>"}', '{"name":"It''s"}', '{"name":"a\"b"}', '{"name":"${x}"}', '{"name":"a\nb"}', '{"name":"x"}', '{"name":5}', '{"nmae":"Typo"}', '{"colors":{"bg":"red"}}',
+    '{"colors":{"bg":null}}', '{"colors":{"other":"#000000"}}', '{"fonts":{"name":"Comic Sans"}}', '{"support_email":"me@here"}', '{"email_logo":"yes"}', '[]']
+  loop perform t.refused('branding ' || b, 'boss@example.test', format('select public.admin_save_branding(%L::jsonb)', b), '22023'); end loop;
+  foreach b in array array['{"logo":"PHN2Zz4="}', '{"other":"iVBORw0KGgoAAAA="}', '{"share":"iVBORw0KGgoAAAA="}']
+  loop perform t.refused('picture ' || b, 'boss@example.test', format('select public.admin_save_branding(''{}'', %L::jsonb)', b), '23514'); end loop;
+  raise notice 'ok   settings that could break a page, and files that aren''t PNG or JPEG, are refused';
+end $$;
 
 -- ---------- two-step sign-in for admins ----------
 create function t.step2(q text) returns text language plpgsql as $$   -- the admin, after typing the code from the authenticator app
