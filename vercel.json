@@ -8,6 +8,8 @@
       "main": true
     }
   },
+  "buildCommand": "node lib/brand-build.js",
+  "outputDirectory": "public",
   "crons": [
     {
       "path": "/api/paywall?fresh=1",

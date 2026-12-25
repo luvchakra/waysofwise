@@ -11,6 +11,7 @@
 const {rpc, bearer, SB_URL, SB_KEY} = require('../lib/shared.js');
 const {guard} = require('../lib/alert.js');
 const mail = require('../lib/mail.js');
+const {brand} = require('../lib/brand.js'), {emailColors} = require('../brand.js');
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -21,26 +22,28 @@ function accessText(days){
   return `free for ${days} days, until ${until}`;
 }
 
-function emailHtml(link, email, access){
-  return `<!DOCTYPE html><html><body style="margin:0;background:#fff7ec;font-family:Arial,Helvetica,sans-serif;color:#2b1a2e">
+function emailHtml(link, email, access, b){
+  const name = esc(b.name);
+  return emailColors(`<!DOCTYPE html><html><body style="margin:0;background:#fff7ec;font-family:Arial,Helvetica,sans-serif;color:#2b1a2e">
 <div style="max-width:520px;margin:0 auto;padding:28px 20px">
  <div style="background:#2a1b2e;border-radius:24px;padding:28px 24px;color:#f6eadb">
-  <p style="margin:0;font-size:15px;line-height:1.3;font-weight:bold;color:#f6eadb">The Ways of the Wise</p>
+  <p style="margin:0;font-size:15px;line-height:1.3;font-weight:bold;color:#f6eadb">${name}</p>
   <h1 style="margin:12px 0 6px;font-size:28px;line-height:1.15;color:#ffd166">You're invited to be a Pilot</h1>
-  <p style="margin:0 0 14px;font-size:16px;line-height:1.5">The Ways of the Wise is a home for short animated stories with big little lessons. As a Pilot, every video and every audio story in every series is open for you to try.</p>
+  <p style="margin:0 0 14px;font-size:16px;line-height:1.5">${name} is a home for short animated stories with big little lessons. As a Pilot, every video and every audio story in every series is open for you to try.</p>
   <p style="margin:0 0 14px;font-size:16px;line-height:1.5">Your Pilot access is <b>${esc(access)}</b>.</p>
   <p style="margin:0 0 20px;font-size:16px;line-height:1.5">Sign in with <b>${esc(email)}</b> to start.</p>
   <a href="${esc(link)}" style="display:inline-block;background:#ffd166;color:#3a2400;text-decoration:none;font-weight:bold;font-size:18px;padding:14px 26px;border-radius:999px">Start watching</a>
  </div>
- <p style="margin:16px 4px 0;font-size:13px;color:#7a6a78">You got this because the team at The Ways of the Wise invited this address. Not expecting it? You can ignore this email.</p>
+ <p style="margin:16px 4px 0;font-size:13px;color:#7a6a78">You got this because the team at ${name} invited this address. Not expecting it? You can ignore this email.</p>
  <!--wotw-footer-->
- <p style="margin:22px 4px 0;font-size:13px;line-height:1.5;color:#7a6a78">The Ways of the Wise: short animated stories for kids and families, from old wisdom to school lessons.<br><a href="https://waysofwise.com" style="color:#c2410c;text-decoration:none">waysofwise.com</a></p>
-</div></body></html>`;
+ <p style="margin:22px 4px 0;font-size:13px;line-height:1.5;color:#7a6a78">${name}. ${esc(b.tagline)}<br><a href="https://waysofwise.com" style="color:#c2410c;text-decoration:none">waysofwise.com</a></p>
+</div></body></html>`, b);
 }
 
 async function viaSmtp(to, link, access){
-  await mail.send({to, subject: "Your invitation to The Ways of the Wise", html: emailHtml(link, to, access),
-    text: `You're invited to be a Pilot of The Ways of the Wise. Every video and audio story is open for you, ${access}. Sign in with ${to} here: ${link}`});
+  const b = await brand();
+  await mail.send({to, name: b.name, subject: `Your invitation to ${b.name}`, html: emailHtml(link, to, access, b),
+    text: `You're invited to be a Pilot of ${b.name}. Every video and audio story is open for you, ${access}. Sign in with ${to} here: ${link}`});
 }
 
 async function viaEdge(token, to, link, access){

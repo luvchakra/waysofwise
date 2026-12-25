@@ -253,6 +253,24 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); pr
     await boss.fill('#rkKey', ''); await boss.click('#rkSave'); await soon('the check is off again', async () => await text(boss, '#rkState') === 'Off'); S.outside = S.outside.filter(h => h !== 'challenges.cloudflare.com'); await p.context().close();
   });
 
+  await story('Admin: branding', async () => {
+    const fs2 = require('fs'), out = fs2.mkdtempSync(path.join(require('os').tmpdir(), 'wotw-brand-')), built = f => fs2.readFileSync(path.join(out, f), 'utf8'), {build} = require('../../../lib/brand-build.js');
+    await boss.goto(O + '/admin#branding'); await boss.reload(); await soon('the branding opens with today\'s name', async () => await boss.inputValue('#brName') === 'The Ways of the Wise' && await text(boss, '#brState') === 'Saved', () => text(boss, '#brOut'));
+    if (SHOTS) await boss.screenshot({path: path.join(SHOTS, 'branding-before.png'), fullPage: true});
+    await boss.fill('#brName', 'Tom & Co\'s Tales'); await boss.fill('#brTag', 'Tales for everyone.'); await boss.fill('#brMail', 'hi@example.test'); await boss.fill('#brC_button', '#66e0ff'); await boss.selectOption('#brF_name', 'Fredoka');
+    await boss.setInputFiles('#brLogo', {name: 'logo.svg', mimeType: 'image/svg+xml', buffer: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100"><rect width="200" height="100" rx="20" fill="#0a8"/></svg>')});
+    await soon('the preview follows', async () => await text(boss, '#brTopName') === 'Tom & Co’s Tales' && /^data:/.test(await boss.getAttribute('#brTopLogo', 'src')) && /^data:image\/jpeg/.test(await boss.getAttribute('#brShareNow', 'src'))); if (SHOTS) await boss.screenshot({path: path.join(SHOTS, 'branding.png'), fullPage: true});
+    await boss.fill('#brC_bg', '#ffffff'); await boss.click('#brSave'); await soon('a white background is refused', async () => /must be dark/.test(await text(boss, '#brOut'))); await boss.fill('#brC_bg', '#101a2c');
+    await boss.click('#brSave'); await soon('it is saved', async () => /^Saved/.test(await text(boss, '#brOut')), () => text(boss, '#brOut')); const pics = JSON.parse(S.psql('select public.branding()')).files; ok('with every picture made', ['logo', 'icon-512', 'icon-192', 'icon-180', 'icon-48', 'maskable-512', 'email-logo', 'share'].every(n => pics[n]), pics);
+    await build(out); ok('the next build puts it on the pages', /<title>Tom &amp; Co’s Tales<\/title>/.test(built('index.html')) && !/Ways of the Wise/.test(built('index.html')) && /--bg:#101a2c/.test(built('site.css')) && JSON.parse(built('manifest.webmanifest')).short_name === 'Tom & Co’s Tales' && built('index.html').includes('/img/brand/logo-'));
+    await boss.click('#tabMail'); await soon('the email preview has it', async () => /Tom &amp; Co’s Tales/.test(await boss.getAttribute('#tPrev', 'srcdoc')) && /#66e0ff/.test(await boss.getAttribute('#tPrev', 'srcdoc'))); await boss.selectOption('#tKind', 'recovery'); await boss.click('#tTest');
+    const m = await S.mail(PEOPLE.boss, /password for Tom & Co’s Tales/); ok('emails use the new name, colour and logo at once', m && /Tom &amp; Co’s Tales/.test(m.html) && /#66e0ff/.test(m.html) && /src="cid:logo"/.test(m.html) && m.pictures === 1 && !/Ways of the Wise/.test(m.html), m && m.html.slice(0, 700));
+    await boss.click('#tabBrand'); await boss.uncheck('#brMailLogo'); await boss.click('#brSave'); await soon('the logo can be left out of emails', async () => S.psql(`select settings ->> 'email_logo' from public.branding`) === 'false'); await soon('saved', async () => /^Saved/.test(await text(boss, '#brOut')));
+    await boss.click('#tabMail'); await boss.click('#tTest'); const n = await S.mail(PEOPLE.boss, /password for Tom/); ok('then none is sent', n && !/cid:/.test(n.html) && n.pictures === 0);
+    await boss.click('#tabBrand'); await boss.click('#brReset'); await boss.click('#brReset'); await soon('one button brings the original back', async () => S.psql(`select settings::text || (select count(*) from public.branding_files) from public.branding`) === '{}0', () => text(boss, '#brOut'));
+    await soon('on the page too', async () => await boss.inputValue('#brName') === 'The Ways of the Wise' && await text(boss, '#brState') === 'Saved'); await build(out); ok('and in the build', built('index.html') === fs2.readFileSync(path.join(__dirname, '../../../index.html'), 'utf8')); fs2.rmSync(out, {recursive: true, force: true});
+  });
+
   await story('Two-step sign-in for admins', async () => {
     const other = await phone('admin\'s phone'); await logIn(other, PEOPLE.boss, 'boss-pass-1'); await soon('the admin is signed in on two devices', home(other));
     await boss.goto(O + '/admin#settings'); await boss.reload(); await soon('the settings say where the recovery codes come from', async () => /8 recovery codes/.test(await text(boss, '#tsHow'))); await boss.click('#tsOn'); await soon('recovery codes come first, in view', async () => (await boss.evaluate(() => { const r = document.getElementById('tsList').getBoundingClientRect(), h = document.querySelector('#tsCodes h2').getBoundingClientRect(); return h.top >= 56 && r.bottom <= innerHeight; })) && (await text(boss, '#tsList')).trim().split(/\s+/).length === 8 && !(await boss.isVisible('#tsForm')), () => text(boss, '#tsOut'));
@@ -283,7 +301,7 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); pr
   console.log(''); await S.mail('nobody@example.test', /./, 0);
   const spare = S.mails.map(m => `${m.to}: ${m.subject}`), odd = spare.filter((m, k) => !/welcome|New user joined/i.test(m) || spare.indexOf(m) !== k);   // each check above took its own email out
   ok('no email is sent twice, or without a reason', !odd.length, odd);
-  const loads = S.every.filter(m => !m.html || /<\s*(img|image|link|script|iframe|video|audio|source|object|embed)\b|\b(src|srcset|background|poster)\s*=|\burl\s*\(|@import|display:\s*none/i.test(m.html)).map(m => m.subject);
+  const loads = S.every.filter(m => !m.html || /<\s*(img|image|link|script|iframe|video|audio|source|object|embed)\b|\b(src|srcset|background|poster)\s*=|\burl\s*\(|@import|display:\s*none/i.test(m.html.replace(/<img src="cid:logo"[^>]*>/, ''))).map(m => m.subject);
   ok(`none of the ${S.every.length} emails loads anything from the web or hides text`, S.every.length > 10 && !loads.length, [...new Set(loads)]);
   ok('no page errors, nothing blocked by the security policy', !faults.length, faults); ok('nothing tried to reach another address', !S.outside.length, [...new Set(S.outside)]);
 })().catch(e => { bad++; console.error(e); }).finally(async () => {

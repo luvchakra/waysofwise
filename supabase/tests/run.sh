@@ -31,7 +31,7 @@ echo "ok   every file in supabase/ applies in order, twice"
 
 # Emails written in code load nothing from the web and hide nothing (the templates in the database are checked in checks.sql)
 if grep -niE '<(img|image|link|script|iframe|video|audio|source|object|embed)\b|\b(src|srcset|background|poster)=|[:,] *url\(|@import|display: *none' \
-  supabase/email-templates/*.html supabase/functions/send-email/index.ts api/invite.js lib/mail.js; then
+  supabase/email-templates/*.html supabase/functions/send-email/index.ts api/invite.js lib/mail.js | grep -v 'src="cid:logo"'; then   # cid: the logo inside the email itself
   echo "::error::an email must not load anything from the web or hide text: mail apps then show a warning"; exit 1
 fi
 echo "ok   emails written in code load nothing"

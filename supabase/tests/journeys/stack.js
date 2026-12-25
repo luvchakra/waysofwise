@@ -194,8 +194,10 @@ function parseMail(raw){
   const cut = s => { const i = s.indexOf('\r\n\r\n'); return [s.slice(0, i).replace(/\r\n[ \t]+/g, ' '), s.slice(i + 4)]; }, h = (t, k) => (new RegExp(`^${k}:\\s*(.*)$`, 'im').exec(t) || [])[1] || '';
   const word = s => s.replace(/=\?utf-8\?([BQ])\?([^?]*)\?=\s?/gi, (_, e, t) => Buffer.from(e.toUpperCase() === 'B' ? Buffer.from(t, 'base64') : Buffer.from(t.replace(/_/g, ' ').replace(/=([0-9A-F]{2})/gi, (_, x) => String.fromCharCode(parseInt(x, 16))), 'latin1')).toString('utf8'));
   const text = (t, b) => { const e = h(t, 'Content-Transfer-Encoding').toLowerCase(); return (e === 'base64' ? Buffer.from(b, 'base64') : Buffer.from(e === 'quoted-printable' ? b.replace(/=\r\n/g, '').replace(/=([0-9A-F]{2})/gi, (_, x) => String.fromCharCode(parseInt(x, 16))) : b, 'latin1')).toString('utf8'); };
-  const [top, rest] = cut(raw), edge = (/boundary="?([^";]+)"?/i.exec(h(top, 'Content-Type')) || [])[1], out = {subject: word(h(top, 'Subject')), html: '', text: ''};
-  for (const part of edge ? rest.split('--' + edge).slice(1, -1) : [raw]){ const [t, b] = cut(part.replace(/^\r\n/, '')); if (/text\/html/i.test(t)) out.html = text(t, b); else if (/text\/plain/i.test(t)) out.text = text(t, b); }
+  const [top, rest] = cut(raw), edge = (/boundary="?([^";]+)"?/i.exec(h(top, 'Content-Type')) || [])[1], out = {subject: word(h(top, 'Subject')), html: '', text: '', pictures: 0};
+  const parts = (rest, edge) => { for (const part of rest.split('--' + edge).slice(1, -1)) take(part.replace(/^\r\n/, '')); };   // an email with the logo inside has parts within parts
+  const take = part => { const [t, b] = cut(part), type = h(t, 'Content-Type'), inner = (/boundary="?([^";]+)"?/i.exec(type) || [])[1]; if (inner) parts(b, inner); else if (/text\/html/i.test(t)) out.html = text(t, b); else if (/text\/plain/i.test(t)) out.text = text(t, b); else if (/image\//i.test(t)) out.pictures++; };
+  if (edge) parts(rest, edge); else take(raw);
   out.links = [...out.html.matchAll(/href="([^"]+)"/g)].map(m => m[1].replace(/&amp;/g, '&')); return out;
 }
 module.exports = {start};

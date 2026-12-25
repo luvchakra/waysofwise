@@ -10,3 +10,6 @@ __pycache__/
 !production/sci/framework/eleven/intro.mp4
 !production/whisker/framework/series/intro.mp4
 !production/sci/shorts/ref_smile.wav
+
+# made by lib/brand-build.js on every deploy
+/public/

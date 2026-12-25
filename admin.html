@@ -92,7 +92,7 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
 .atabs::-webkit-scrollbar{display:none}
 .atabs button{flex:0 0 auto;white-space:nowrap;border:0;border-radius:99px;min-height:38px;padding:0 16px;background:transparent;color:var(--mute);font:800 15px/1.05 'Baloo 2',sans-serif;cursor:pointer}
 .atabs button:hover{color:var(--ink)}
-/* phones: seven tabs don't fit in one row, so they keep a readable size and the row scrolls sideways; Feedback (with its count) stays in view */
+/* phones: eight tabs don't fit in one row, so they keep a readable size and the row scrolls sideways; Feedback (with its count) stays in view */
 @media(max-width:640px){.atabs{width:100%}.atabs button{padding:0 11px;font-size:14px}}
 .pw{display:flex;gap:8px}.pw input{flex:1}
 .saved{font:700 12.5px/1.3 Inter,sans-serif;color:#9fe0b4}
@@ -153,6 +153,21 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
 .inv textarea:focus{outline:none;border-color:#ffd166}
 .prev{width:100%;height:420px;border:0;border-radius:16px;background:#fff7ec;margin-top:10px}
 .ph{color:var(--mute);font-size:12.5px;line-height:1.5}.ph code{background:var(--bg);padding:1px 5px;border-radius:6px;color:var(--ink)}
+/* branding */
+#brForm>.card{display:grid;gap:12px}#brForm>.card>p{margin:0}
+.brcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.inv .brc{flex-direction:row;align-items:center;gap:10px;min-height:48px;padding:6px 10px;border-radius:14px;background:var(--bg);color:var(--ink)}
+.inv .brc input{flex:none;width:36px;height:36px;min-height:0;padding:0;border:0;border-radius:10px;background:none;cursor:pointer}
+.brpic{display:grid;grid-template-columns:72px 1fr;gap:6px 14px;align-items:center}
+.brpic img{width:72px;height:72px;object-fit:contain;border-radius:16px;background:rgba(255,255,255,.05)}
+.brpic.wide{grid-template-columns:1fr}.brpic.wide img{width:100%;max-width:420px;height:auto;aspect-ratio:1200/630;object-fit:cover}
+.brpic input[type=file]{min-height:0!important;padding:10px 12px!important;font:500 14px/1.2 Inter,sans-serif!important}
+.brpic button{justify-self:start;grid-column:1/-1;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:8px 13px;min-height:36px;font:600 13px/1 Inter,sans-serif;cursor:pointer}
+.inv .brk{flex-direction:row;align-items:center;gap:10px;color:var(--ink);font-size:14.5px;line-height:1.3}.inv .brk input{flex:none;width:22px;height:22px;min-height:0}
+#brTop{border-radius:18px;padding:14px 16px 18px;border:1px solid var(--line)}
+#brTop .bar1{display:flex;align-items:center;gap:9px;font-size:20px;line-height:1.1;margin-bottom:16px;overflow-wrap:anywhere}#brTop .bar1 img{width:32px;height:32px}
+#brLead{margin:8px 0 14px;font-size:14.5px}#brBtn{display:inline-block;padding:12px 22px;border-radius:99px;font-weight:800;font-size:17px;line-height:1}#brLink{margin-left:14px;font-weight:600;font-size:14.5px}
+#brCard{margin-top:14px;border-radius:14px;padding:12px 14px;font-weight:700;font-size:16px}
 /* offers & pilots */
 .card{border-radius:22px;padding:16px;background:var(--card);margin-bottom:14px}
 .card h2{margin:0 0 2px;font:800 22px/1.15 'Baloo 2',sans-serif}
@@ -209,6 +224,8 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
 <script src="/vendor/supabase.js"></script>
 <script src="auth.js?v=20261225b"></script>
 <script src="admin-upload.js?v=20261225a"></script>
+<script src="brand.js"></script>
+<script src="admin-brand.js"></script>
 <link rel="stylesheet" href="/loader.css">
 </head>
 <body>
@@ -225,7 +242,7 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
   <div class="out" id="s2o" role="status" hidden></div>
  </div>
  <div class="msg" id="msg" role="status"></div>
- <nav class="atabs" id="atabs" role="tablist" aria-label="Admin sections" hidden><button type="button" role="tab" id="tabPay" aria-selected="true" aria-controls="panel">Paywall</button><button type="button" role="tab" id="tabOff" aria-selected="false" aria-controls="offers">Offers</button><button type="button" role="tab" id="tabUse" aria-selected="false" aria-controls="usage">Usage</button><button type="button" role="tab" id="tabFb" aria-selected="false" aria-controls="feedback">Feedback<span class="nb" id="fbN" hidden></span></button><button type="button" role="tab" id="tabMail" aria-selected="false" aria-controls="email">Email</button><button type="button" role="tab" id="tabVoice" aria-selected="false" aria-controls="voices">Voices</button><button type="button" role="tab" id="tabSet" aria-selected="false" aria-controls="settings">Settings</button></nav>
+ <nav class="atabs" id="atabs" role="tablist" aria-label="Admin sections" hidden><button type="button" role="tab" id="tabPay" aria-selected="true" aria-controls="panel">Paywall</button><button type="button" role="tab" id="tabOff" aria-selected="false" aria-controls="offers">Offers</button><button type="button" role="tab" id="tabUse" aria-selected="false" aria-controls="usage">Usage</button><button type="button" role="tab" id="tabFb" aria-selected="false" aria-controls="feedback">Feedback<span class="nb" id="fbN" hidden></span></button><button type="button" role="tab" id="tabMail" aria-selected="false" aria-controls="email">Email</button><button type="button" role="tab" id="tabBrand" aria-selected="false" aria-controls="branding">Branding</button><button type="button" role="tab" id="tabVoice" aria-selected="false" aria-controls="voices">Voices</button><button type="button" role="tab" id="tabSet" aria-selected="false" aria-controls="settings">Settings</button></nav>
  <section id="panel" hidden>
   <label class="pick"><span>Series</span><select id="series" aria-label="Series"><option value="all">All series</option><option value="whisker">The Ways of Whisker</option><option value="vedas">The Way of Vedas</option><option value="science">The Ways of Superstitions</option><option value="eng">The Ways of English</option><option value="sci">The Ways of Science</option><option value="comp">The Ways of Computers</option><option value="num">The Ways of Numbers</option><option value="mon">The Ways of Money</option></select></label>
   <div class="sum"><div><b id="nv">0</b><small>videos for members</small></div><div><b id="na">0</b><small>audios for members</small></div><div><b id="nf">0</b><small>episodes fully free</small></div></div>
@@ -320,7 +337,7 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
     <label>Mailbox (login)<input type="email" id="mUser" inputmode="email" placeholder="hello@yourdomain.com" autocomplete="off"></label>
     <label>Password <span class="saved" id="mSaved" hidden>Saved &bull;&bull;&bull;&bull; (leave empty to keep it)</span><input type="password" id="mPass" autocomplete="new-password" placeholder="Mailbox password"></label>
     <div class="two">
-     <label>Sender name<input type="text" id="mName" maxlength="80" placeholder="The Ways of the Wise"></label>
+     <label>Sender name (empty: the site's name)<input type="text" id="mName" maxlength="80" placeholder="The Ways of the Wise"></label>
      <label>Sender address (optional)<input type="email" id="mFrom" placeholder="Same as mailbox"></label>
     </div>
     <label>Send the test to (optional)<input type="email" id="mTo" placeholder="Your own email"></label>
@@ -355,18 +372,60 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
   </div>
   <div class="card">
    <h2>Email templates</h2>
-   <p>Edit what each email says. The preview shows it with sample details. Text only: pictures make mail apps show a warning.</p>
+   <p>Edit what each email says. The preview shows it with sample details, in the colours from the Branding tab. No pictures from the web: they make mail apps show a warning.</p>
    <form class="inv" autocomplete="off" novalidate>
     <label>Template<select id="tKind"></select></label>
     <label>Subject<input type="text" id="tSubj" maxlength="200"></label>
     <label>Body (HTML)<textarea id="tHtml" spellcheck="false"></textarea></label>
-    <p class="ph">Placeholders: <code>{{ .ConfirmationURL }}</code> the button link, <code>{{ .Token }}</code> the 6-digit code, <code>{{ .Email }}</code>, <code>{{ .NewEmail }}</code>, <code>{{ .SiteURL }}</code>, <code>{{ .Access }}</code> how long a Pilot's free access lasts (Pilot invite only), <code>{{ .Name }}</code> the new user's first name, or "there" (Welcome only).</p>
+    <p class="ph">Placeholders: <code>{{ .SiteName }}</code>, <code>{{ .Tagline }}</code> and <code>{{ .Logo }}</code> from the Branding tab, <code>{{ .ConfirmationURL }}</code> the button link, <code>{{ .Token }}</code> the 6-digit code, <code>{{ .Email }}</code>, <code>{{ .NewEmail }}</code>, <code>{{ .SiteURL }}</code>, <code>{{ .Access }}</code> how long a Pilot's free access lasts (Pilot invite only), <code>{{ .Name }}</code> the new user's first name, or "there" (Welcome only).</p>
     <div class="row2"><button type="button" class="sv" id="tSave">Save template</button><button type="button" class="ts" id="tTest">Send me a test</button></div>
     <div class="row2"><button type="button" id="tReset" style="background:transparent;border:2px solid var(--line);color:var(--ink)">Reset to default</button></div>
    </form>
    <div class="out" id="tOut" role="status" hidden></div>
    <iframe class="prev" id="tPrev" title="Email preview" sandbox=""></iframe>
   </div>
+ </section>
+ <section id="branding" hidden>
+  <form class="inv" id="brForm" autocomplete="off" novalidate style="gap:0">
+  <div class="card">
+   <div><h2>How it looks</h2><span class="hk" id="brState">Loading…</span></div>
+   <div id="brTop" aria-label="Preview"><div class="bar1"><img id="brTopLogo" src="/img/logo/mark.svg" alt=""><span id="brTopName"></span></div><div id="brHero"></div><p id="brLead"></p><span id="brBtn">Join free</span><span id="brLink">A link</span><div id="brCard">A small note on a card</div></div>
+   <p class="out err" id="brWarn" role="status" hidden></p>
+  </div>
+  <div class="card">
+   <h2>Name and words</h2>
+   <p>A new name replaces the old one on every page, in the installed app, in link previews and in every email.</p>
+   <label>Site name<input type="text" id="brName"></label>
+   <div class="two"><label>Short name (under the app icon)<input type="text" id="brShort"></label><label>Name in the terms and privacy pages<input type="text" id="brLegal"></label></div>
+   <div class="two"><label>Welcome headline<input type="text" id="brHead"></label><label>Its second half, in colour<input type="text" id="brHead2"></label></div>
+   <label>Tagline (page footer, emails, share picture)<input type="text" id="brTag"></label>
+   <label>Description (for Google and link previews)<textarea id="brDesc" class="bl" style="min-height:110px"></textarea></label>
+   <label>Support email (on the pages, and where replies go)<input type="email" id="brMail" inputmode="email"></label>
+   <p class="tip" style="margin:0">Make sure the support address exists before you change it. The mailbox that sends the emails is on the Email tab.</p>
+  </div>
+  <div class="card">
+   <h2>Logo and pictures</h2>
+   <p>A square PNG or SVG with a see-through background works best. Every size is made from it.</p>
+   <div class="brpic"><img id="brLogoNow" src="/img/logo/mark.svg" alt="Logo now"><label>Logo<input type="file" id="brLogo" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label><button type="button" id="brLogoOff" hidden>Use the original logo</button></div>
+   <div class="brpic"><img id="brIconNow" src="/img/app/icon-192.png" alt="App icon now"><label><span>App and browser tab icon (optional), shown as <b id="brAppName"></b></span><input type="file" id="brIcon" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label><button type="button" id="brIconOff" hidden>Make the icon from the logo</button></div>
+   <label class="brk"><input type="checkbox" id="brMailLogo" checked>Show the logo in emails. It travels inside the email, so nobody is asked to "show images".</label>
+   <div class="brpic wide"><img id="brShareNow" src="/img/og-brief.jpg" alt="Share picture now"><label>Share picture: what WhatsApp shows for a link to the site. It is drawn from the name, logo and colours, or choose your own (1200 × 630)<input type="file" id="brShare" accept="image/png,image/jpeg,image/webp"></label><button type="button" id="brShareOff" hidden>Draw it for me</button></div>
+  </div>
+  <div class="card">
+   <h2>Colours</h2>
+   <p>Each series keeps its own colour, and so do badges and warnings.</p>
+   <div class="brcs" id="brColors"></div>
+  </div>
+  <div class="card">
+   <h2>Fonts</h2>
+   <div class="brcs" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))" id="brFonts"></div>
+  </div>
+  <div class="card">
+   <div class="row2" style="margin:0"><button type="button" class="sv" id="brSave" disabled>Save and put it live</button><button type="button" id="brUndo" style="background:transparent;border:2px solid var(--line);color:var(--ink)">Undo changes</button><button type="button" id="brReset" style="background:transparent;border:2px solid var(--line);color:var(--ink)">Back to the original</button></div>
+   <div class="out" id="brOut" role="status" style="margin:0" hidden></div>
+   <p class="tip" style="margin:0">Not changed from here: names and logos drawn inside the videos, the web address, the Android TV app's own icon and name, and the name Google shows when someone continues with Google.</p>
+  </div>
+  </form>
  </section>
  <section id="feedback" hidden>
   <div class="card">
@@ -475,8 +534,8 @@ async function call(fn, args){
 }
 const SUB = {paywall: 'Choose which episodes need a membership, for video and audio separately. Everything is free unless you switch it on.',
  offers: 'Invite pilots to test every episode, and manage the offers people can join.', feedback: 'Ideas, problems and comments that viewers send from the app.', usage: 'How people are using the site: who watches, what, and how much. Admins are not counted.', email: 'Set up the mailbox the site sends from, and what each email says.', voices: 'The voice service for dubbed episodes (Hindi and more), and the voice-making jobs.',
- settings: 'Site-wide settings, such as how many episodes each account can keep for offline viewing.'};
-let mailLoaded = false, useLoaded = false, voiceLoaded = false, setLoaded = false, DAYS = 30;
+ branding: 'The name, logo, colours and fonts of the whole site, its app and its emails.', settings: 'Site-wide settings, such as how many episodes each account can keep for offline viewing.'};
+let mailLoaded = false, useLoaded = false, voiceLoaded = false, setLoaded = false, brandLoaded = false, DAYS = 30;
 /* Voices tab: the Sarvam key (Vault, via admin_save_voice_key) and dub jobs from dubs/<job>.json run through /api/dub */
 const DUB_JOBS = ['ep01-hi', 'ep02-hi', 'ep03-hi', 'ep04-hi', 'ep05-hi', 'ep06-hi', 'ep07-hi', 'ep08-hi', 'ep09-hi', 'ep10-hi', 'ep11-hi', 'ep12-hi'];
 const vout = (id, t, k) => { const o = $(id); o.hidden = !t; o.textContent = t; o.className = 'out' + (k ? ' ' + k : ''); };
@@ -618,6 +677,7 @@ async function loadUsage(d){
 }
 
 function tab(which){
+ $('tabBrand').setAttribute('aria-selected', which === 'branding'); $('branding').hidden = which !== 'branding'; if (which === 'branding' && !brandLoaded){ brandLoaded = true; window.WOTW_ADMIN_BRAND.load(call); }
  $('tabFb').setAttribute('aria-selected', which === 'feedback'); $('feedback').hidden = which !== 'feedback'; if (which === 'feedback') loadFb();
  $('tabPay').setAttribute('aria-selected', which === 'paywall'); $('tabOff').setAttribute('aria-selected', which === 'offers'); $('tabMail').setAttribute('aria-selected', which === 'email'); $('tabUse').setAttribute('aria-selected', which === 'usage'); $('usage').hidden = which !== 'usage'; $('tabVoice').setAttribute('aria-selected', which === 'voices'); $('tabSet').setAttribute('aria-selected', which === 'settings'); $('settings').hidden = which !== 'settings'; if (which === 'settings' && !setLoaded){ setLoaded = true; loadOffline(); loadFlags(); loadStep(); loadRobot(); } $('voices').hidden = which !== 'voices'; if (which === 'voices' && !voiceLoaded){ voiceLoaded = true; loadVoices(); }
  $('panel').hidden = which !== 'paywall'; $('offers').hidden = which !== 'offers'; $('email').hidden = which !== 'email'; $('bar').hidden = which !== 'paywall';
@@ -645,7 +705,17 @@ let TPLS = [];
 const tout = (t, k) => { const o = $('tOut'); o.hidden = !t; o.textContent = t; o.className = 'out' + (k ? ' ' + k : ''); };
 const hout = (t, k) => { const o = $('hkOut'); o.hidden = !t; o.textContent = t; o.className = 'out' + (k ? ' ' + k : ''); };
 const SAMPLE = {ConfirmationURL: 'https://waysofwise.com/account.html#sample-link', Token: '123456', Email: 'friend@example.com', NewEmail: 'new@example.com', SiteURL: 'https://waysofwise.com', TokenHash: 'sample', RedirectTo: 'https://waysofwise.com/account.html', Access: 'free for 30 days, until 12 January 2027', Name: 'Asha'};
-const fillT = (t, html) => String(t || '').replace(/\{\{\s*\.(\w+)\s*\}\}/g, (m, k) => k in SAMPLE ? (html ? esc(SAMPLE[k]) : SAMPLE[k]) : '');
+const fillT = (t, html) => String(t || '').replace(/\{\{\s*\.(\w+)\s*\}\}/g, (m, k) => k === 'Logo' && html ? LOGO : k in SAMPLE ? (html ? esc(SAMPLE[k]) : SAMPLE[k]) : '');
+/* the saved branding, as send-email uses it (Admin -> Branding) */
+let BR = window.WOTW_BRAND.merge({}), LOGO = '';
+async function loadBrand(){
+ try {
+  const r = await call('branding'), d = r.files['email-logo'] ? 'data:image/png;base64,' + await call('branding_file', {name: 'email-logo'}) : '/img/logo/mark.svg';
+  BR = window.WOTW_BRAND.merge(r.settings); LOGO = BR.email_logo ? `<img src="${d}" alt="" width="40" height="40" style="${window.WOTW_BRAND.LOGO_STYLE}">` : '';
+ } catch(e){}
+ SAMPLE.SiteName = BR.name; SAMPLE.Tagline = BR.tagline; $('mName').placeholder = BR.name;
+}
+window.addEventListener('wotw:branding', async () => { await loadBrand(); if (mailLoaded) preview(); });
 function alertState(c){
  c = c || {}; const on = c.signup_alerts !== false;
  $('alState').textContent = on ? 'On' : 'Off'; $('alState').className = 'hk' + (on ? ' on' : '');
@@ -675,9 +745,9 @@ function showTpl(){
  const t = TPLS.find(x => x.kind === $('tKind').value); if (!t) return;
  $('tSubj').value = t.subject; $('tHtml').value = t.html; preview();
 }
-function preview(){ $('tPrev').srcdoc = '<!DOCTYPE html><meta charset="utf-8"><body style="margin:0">' + fillT($('tHtml').value, true); }
+function preview(){ $('tPrev').srcdoc = '<!DOCTYPE html><meta charset="utf-8"><body style="margin:0">' + window.WOTW_BRAND.emailColors(fillT($('tHtml').value, true), BR); }
 async function loadTpls(){
- try { TPLS = await call('admin_email_templates') || []; }
+ try { await loadBrand(); TPLS = await call('admin_email_templates') || []; }
  catch(e){ tout('Could not load templates: ' + e.message + '. The database may still need its update for templates.', 'err'); return; }
  const cur = $('tKind').value;
  $('tKind').innerHTML = TPLS.map(t => `<option value="${esc(t.kind)}">${esc(t.name)}${t.edited ? ' (edited)' : ''}</option>`).join('');
@@ -718,6 +788,7 @@ $('hkSave').addEventListener('click', async () => {
  $('hkSave').disabled = false;
 });
 $('tabMail').addEventListener('click', () => tab('email'));
+$('tabBrand').addEventListener('click', () => tab('branding'));
 $('tabVoice').addEventListener('click', () => tab('voices'));
 $('tabSet').addEventListener('click', () => tab('settings'));
 $('tabUse').addEventListener('click', () => tab('usage'));
@@ -1056,7 +1127,7 @@ $('bulkOut').addEventListener('click', ev => {
  const b = ev.target.closest('button[data-bwa]'); if (!b) return;
  const r = BULK[+b.dataset.bwa]; if (r) whatsapp(r.email, r.phone, null, $('bulkOut').dataset.acc || access(+$('bulkDays').value || 0));
 });
-window.WOTW_OFFERS = {ready(k){ KEY = k; if (location.hash === '#offers') tab('offers'); if (location.hash === '#email') tab('email'); if (location.hash === '#usage') tab('usage'); if (location.hash === '#feedback') tab('feedback'); else loadFb(true); if (location.hash === '#voices') tab('voices'); if (location.hash === '#settings') tab('settings'); }};
+window.WOTW_OFFERS = {ready(k){ KEY = k; if (location.hash === '#offers') tab('offers'); if (location.hash === '#email') tab('email'); if (location.hash === '#usage') tab('usage'); if (location.hash === '#branding') tab('branding'); if (location.hash === '#feedback') tab('feedback'); else loadFb(true); if (location.hash === '#voices') tab('voices'); if (location.hash === '#settings') tab('settings'); }};
 }
 </script>
 <script>

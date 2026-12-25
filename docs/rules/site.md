@@ -170,6 +170,20 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 - Every request is signed (Ed25519, 5 minutes at most). The Supabase function `supabase/functions/stats` checks it against its secret
   `WONDERAPPS_STATS_PUBLIC_KEY` and reads the counts (`supabase/032_site_stats.sql`); with no key set, everyone gets 401.
 
+## Branding (Admin → Branding, 2026-12-25)
+- Kunal: "I should be able to just enter the name in that branding section, and all the places should replace" the old one; logo, colours
+  and "any other specification" too, for "the entire application, emails, etc.". The name, short and legal name, headline, tagline,
+  description, support email, logo, app icon, share picture, colours and fonts are all set there. Never add a second place for one.
+- **Write pages as usual**, with the starting name, address, logo and colours in them (`brand.js` `DEFAULTS`). The build
+  (`lib/brand-build.js`, run by Vercel on every deploy) writes the saved ones in; saving starts a deploy, about a minute. With nothing
+  changed in the admin page, the live files are exactly the ones in the repository. The live site is the `public/` folder that build makes.
+- A colour that carries a meaning stays: write a series' colour as `--c:#...`, and badge or chart colours as quoted strings in a script.
+- Server code asks `lib/brand.js`; emails use `{{ .SiteName }}`, `{{ .Tagline }}` and `{{ .Logo }}`, filled in by send-email at each send.
+- `production/tools/brand_check.js` fails a PR when a page keeps an old name, logo or colour, or when the starting words on a page
+  and in `brand.js` differ. Changing one of those words? Change both.
+- Not covered, because they are made elsewhere: names drawn inside videos, the web address, the Android TV app's icon and name
+  (`tv-app/`, Google Play), Google's sign-in page.
+
 ## Settings and security
 - **Avoid Vercel env vars for config.** Put settings (SMTP, voices, keys) in the admin portal, stored admin-only in
   Supabase, secrets in Vault. (2026-12-13)
@@ -177,7 +191,8 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 - The Supabase Send Email hook must answer at once (5 s limit); never make it wait on SMTP.
 - Emails: slim one-line footer, plain personal tone, no List-Unsubscribe; pilot invite is a plain letter.
 - **No email loads anything from the web** (Kunal, 2026-12-25: "none of the emails face this issue"), so no mail app shows a "Show images"
-  warning. The site's name is styled text, not the logo picture, and there is no hidden preview text. The admin page refuses a template
+  warning. The logo beside the site's name travels inside the email itself (`cid:logo`, switched off in Admin → Branding), and there is no
+  hidden preview text. The admin page refuses a template
   with a picture (`supabase/035_emails_load_nothing.sql`); the Database and Main journeys checks fail on one.
 - Update `/privacy` and `/terms` when payments go live or new data/providers are added. DPDP work is on hold.
 - New series: add its cast to `production/avatars/make_avatars.py`. Never rename or remove an avatar id in use.
