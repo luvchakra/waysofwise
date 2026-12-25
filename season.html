@@ -299,7 +299,7 @@ header.top .bk{transition:opacity .3s,visibility .3s}
  .sug a{height:96px}
 }
 </style>
-<script src="config.js?v=20261224b"></script>
+<script src="config.js?v=20261225a"></script>
 <script src="auth.js?v=20261224c"></script>
 <script src="progress.js?v=20261224a"></script>
 <script src="offline.js?v=20261223a"></script>
@@ -544,6 +544,8 @@ function setQ(p){
 document.title = `${SHOW} · ${window.WOTW.seasonName(SERIES, HERE)}`;
 document.querySelector('header.top h1').textContent = SHOW;
 document.getElementById('bk').href = '/' + (MON ? 'money' : NUM ? 'numbers' : COMP ? 'computers' : ENG ? 'english' : SCI ? 'science' : SCIENCE ? 'superstitions' : VEDAS ? 'vedas' : 'whisker') + '#s' + HERE;
+const ageOf = e => window.WOTW.ageFrom(SERIES, seasonOf(e));   // the age guide: 6 means made for about 6 and up (config.js AGES)
+const ageTag = e => ageOf(e) ? ` · <span aria-label="Ages ${ageOf(e)} and up">${ageOf(e)}+</span>` : '';
 const sName = n => window.WOTW.seasonName(SERIES, n);   // 'Season 1', or 'Basic' (config.js LEVELS)
 const PER = 12, seasonOf = e => VEDAS ? (e.season || 1) : Math.ceil(e.n / PER), epIn = e => VEDAS ? e.n : e.n - (seasonOf(e) - 1) * PER;
 let ALL = [], EPS = [], SEASON = HERE, io = null, cur = -1, muted = false, unlocked = false, tt;
@@ -572,7 +574,7 @@ function slideHTML(e, k){
   <img src="${esc(e.poster)}" alt="" loading="${k < 2 ? 'eager' : 'lazy'}">
   <button class="tap" aria-label="Play or pause ${esc(e.title)}"></button>
   <div class="shade"></div>
-  <div class="meta"><small>${sName(seasonOf(e))} · Episode ${epIn(e)} · <span data-len>${esc(tr(e, 'len'))}</span></small>${lockChip(e)}${e.langs ? `<button class="lgchip" aria-label="Change language">${chipText(e)}</button>` : ''}<h2>${esc(tr(e, 'title'))}</h2><p>${esc(tr(e, 'nugget'))}</p></div>${e.langs ? '<div class="dcap" aria-live="polite"></div>' : ''}
+  <div class="meta"><small>${sName(seasonOf(e))} · Episode ${epIn(e)} · <span data-len>${esc(tr(e, 'len'))}</span>${ageTag(e)}</small>${lockChip(e)}${e.langs ? `<button class="lgchip" aria-label="Change language">${chipText(e)}</button>` : ''}<h2>${esc(tr(e, 'title'))}</h2><p>${esc(tr(e, 'nugget'))}</p></div>${e.langs ? '<div class="dcap" aria-live="polite"></div>' : ''}
   <div class="rail">
    <button class="act snd" aria-label="Sound on or off">${muted ? I.mute : I.snd}<span>${muted ? 'Sound off' : 'Sound on'}</span></button>
    ${e.langs ? `<button class="act lgb" aria-label="Language" aria-haspopup="true" aria-pressed="${langOf(e) !== 'en'}"><b>${langOf(e) === 'en' ? 'अ' : 'A'}</b><span>Language: ${esc(LANGS[langOf(e)] || langOf(e))}</span></button>` : ''}
@@ -586,7 +588,7 @@ const SPEEDS = [0.75, 1, 1.25, 1.5]; let SPEED = 1; try { SPEED = SPEEDS.include
 let SLEEP = 0;   // 0 off, 'end' = when this episode ends, else the time (ms) to stop at
 function audHTML(e){
  return `<div class="aud"><img class="abg" src="${esc(e.poster)}" alt="" loading="lazy"><div class="cov"><img src="${esc(e.poster)}" alt="" loading="lazy"></div>`
-  + `<small><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>${sName(seasonOf(e))} · Episode ${epIn(e)}</small>${lockChip(e)}<h2>${esc(tr(e, 'title'))}</h2><p class="nug">${esc(tr(e, 'nugget'))}</p>`
+  + `<small><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>${sName(seasonOf(e))} · Episode ${epIn(e)}${ageTag(e)}</small>${lockChip(e)}<h2>${esc(tr(e, 'title'))}</h2><p class="nug">${esc(tr(e, 'nugget'))}</p>`
   + (e.langs ? `<button class="lgchip" aria-label="Change language">${chipText(e)}</button>` : '')
   + (e.blurb ? `<button class="blu" aria-expanded="false" aria-label="About this episode: ${esc(e.blurb)}">${esc(e.blurb)}</button>` : '') + `</div>`;
 }

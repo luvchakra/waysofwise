@@ -135,6 +135,14 @@ window.WOTW = {
   C.LEVELS = {sci: BIA.concat('How Nature Built It'), eng: BIA, comp: BIA, num: BIA, mon: BIA};
   C.seasonName = function(series, n){ return (C.LEVELS[series] || [])[n - 1] || 'Season ' + n; };
   C.epTag = function(series, s, ep){ return ((C.LEVELS[series] || [])[s - 1] || 'S' + s) + ' E' + ep; };
+  /* Age guide (2026-12-25): the age a story is made for, and up, per season or level; a season not listed takes the last one.
+     School levels: the lowest class on the series page + 5 (Class 1 = age 6). The others go by how hard the story is to follow
+     and the feelings in it: Whisker's later seasons touch on loss and growing old. It is our own advice, not an official rating.
+     Explained to parents on /parents#ages. AGE_BANDS are the buttons on /search: each story sits in exactly one, by its starting age. */
+  C.AGES = {whisker: [2, 4], vedas: [7], science: [7], eng: [6, 11, 14], sci: [8, 11, 14, 4], comp: [6, 11, 14], num: [6, 11, 14], mon: [6, 11, 14]};
+  C.AGE_BANDS = [[2, 5, '2 to 5'], [6, 10, '6 to 10'], [11, 13, '11 to 13'], [14, 99, '14 and up']];
+  C.ageFrom = function(series, n){ var a = C.AGES[series] || []; return a[(n || 1) - 1] || a[a.length - 1] || 0; };
+  C.ageLabel = function(series, n){ var a = C.ageFrom(series, n); return a ? 'Ages ' + a + '+' : ''; };
   C.isAdminViewer = function(){ var t = session() && C.tier(); return !!(t && t.k === 'admin'); };
   C.shown = function(list){
     list = Array.isArray(list) ? list : [];
@@ -219,7 +227,7 @@ window.WOTW = {
    alone: it plays saved episodes, and pauses and carries on by itself for the others. Not on a TV (nothing is saved there). */
 (function(){
   if (typeof document === 'undefined' || document.documentElement.classList.contains('tv')) return;
-  if (!/^\/(index|whisker|vedas|superstitions|science|english|computers|numbers|money)?(\.html)?$/.test(location.pathname)) return;
+  if (!/^\/(index|whisker|vedas|superstitions|science|english|computers|numbers|money|search)?(\.html)?$/.test(location.pathname)) return;
   var busy = false;
   function check(){
     if (busy || navigator.onLine !== false || document.visibilityState === 'hidden' || !window.WOTW.session()) return;

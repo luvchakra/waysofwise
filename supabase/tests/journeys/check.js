@@ -47,7 +47,7 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); pr
   await story('Signed out', async () => {
     const p = await phone('visitor');
     await p.goto(O + '/'); await soon('the front page shows the welcome, not the stories', async () => await p.isVisible('#landing') && !(await p.isVisible('#feat')));
-    for (const u of ['/library', '/whisker', '/season?s=1#ep03', '/feedback']){ await p.goto(O + u); await soon(`${u} goes to the log-in page`, () => new URL(p.url()).pathname === '/account', () => at(p)); }
+    for (const u of ['/library', '/whisker', '/search', '/season?s=1#ep03', '/feedback']){ await p.goto(O + u); await soon(`${u} goes to the log-in page`, () => new URL(p.url()).pathname === '/account', () => at(p)); }
     ok('the video link is refused', await p.evaluate(() => fetch('/api/video?id=ep01').then(r => r.status)) === 401);
     await p.context().close();
   });
