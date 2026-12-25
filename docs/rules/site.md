@@ -10,6 +10,9 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 - **Every sign-in lands on Home**, never Account or Library (the return-to-episode link is kept). (2026-12-15)
   The one exception is the "choose a new password" email link: it always shows the new-password form first, and moves on only
   once the password is saved. `production/tools/reset_check.js` tests it on every PR that touches sign-in.
+- **Change password** (Kunal, 2026-12-25, HUB-18) is on `/account`. It always asks for the current password and checks it before the new one is
+  saved (`auth.js changePassword()`), and other devices are signed out. Someone without a password (Google, magic link) gets the
+  "choose a new password" email from the same place. `journeys.yml` tests it with the robot check off and on, and with two-step sign-in.
 - **A link never signs anyone in by surprise** (2026-12-24). An emailed or crafted sign-in link works by itself only in the browser that
   asked for it; anywhere else `/account` shows whose account it is and waits for a yes (`auth.js`, "Sign-in links"). No other
   script may take a session from the address bar. An expired or used link says so and offers a new one.
@@ -17,7 +20,8 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   `is_admin()` wants the code once it is on (`supabase/033_two_step_admin.sql`), so check admins with `is_admin()`, never
   `profiles.is_admin`, for anything an admin may do. Recovery codes always come before the switch.
 - **Robot check** (Cloudflare Turnstile, free) on joining, logging in and sign-in emails: site key in Admin → Settings, secret key in
-  Supabase. Every new sign-in call needs `captchaToken: await robot()` (`auth.js`), or it fails once the check is on.
+  Supabase. Every new sign-in call needs `captchaToken: await robot()` (`auth.js`), or it fails once the check is on; its form
+  needs an empty `.robot` box, where Cloudflare's question shows if it has one.
 - **After sign-out nothing of the user remains** (`auth.js wipeLocal()`); a new account never sees old history; watch
   progress is per account. Device prefs (language, quality, auto next, audio) may stay. (2026-12-15)
   It also works on a connection that hangs: no step waits more than 3 s for the server. `journeys.yml` tests signing out as a family and

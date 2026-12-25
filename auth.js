@@ -6,6 +6,7 @@
    window.WOTW_AUTH.signIn(email)              -> emails a magic sign-in link
    window.WOTW_AUTH.signUp(name, email, pw)    -> {needsConfirm}  (needsConfirm: a confirmation email was sent)
    window.WOTW_AUTH.logIn(email, pw), .google(), .resetPassword(email), .setPassword(pw)
+   window.WOTW_AUTH.changePassword(now, pw, code) -> a new password for someone signed in, only when `now` is their current one
    window.WOTW_AUTH.settings()                 -> {google, signup, autoconfirm} from the server (which sign-in ways are switched on)
    window.WOTW_AUTH.user()                     -> the signed-in user (with user_metadata), or null
    window.WOTW_AUTH.signOut(), .onChange(fn)
@@ -93,7 +94,8 @@
     if (!key || typeof key !== 'string') return undefined;
     try {
       if (!window.turnstile) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.onload = ok; s.onerror = no; setTimeout(no, 10000); document.head.append(s); });
-      const box = document.createElement('div'), at = document.getElementById('robot') || document.body; at.append(box); let id, late;
+      const box = document.createElement('div'), at = [...document.querySelectorAll('.robot')].find(e => e.offsetParent) || document.body;   // the form in view
+       at.append(box); let id, late;
       try {
         return await new Promise((ok, no) => {
           late = setTimeout(no, 15000);
@@ -141,6 +143,19 @@
   /* true when the server still knows this device's session; false (and signed out here) when it has ended */
   async function check(){ const sb = await client(); if (!sb) return true; try { const {error} = await sb.auth.getUser(); if (DEAD(error)){ await forget(); return false; } } catch(e){} return true; }
   async function setPassword(password){ const sb = await need(); const {error} = await sb.auth.updateUser({password}); if (error) await fail(error); }
+  /* Change password while signed in. The current password is checked by logging in with it on the side (that sign-in is never kept on
+     this device), so an unlocked phone is not enough to take over the account. The server then ends the sign-in on every other
+     device, the one made for the check included. code: only for an admin with two-step sign-in. */
+  async function changePassword(now, password, code){
+    const sb = await need(), me = await user(); if (!me || !me.email) await fail({code: 'session_not_found'});
+    const post = (path, body, t) => fetch(`${C.SUPABASE_URL}/auth/v1/${path}`, {method: 'POST', headers: {apikey: C.SUPABASE_KEY, 'Content-Type': 'application/json', ...(t ? {Authorization: 'Bearer ' + t} : {})}, body: JSON.stringify(body)});
+    const r = await post('token?grant_type=password', {email: me.email, password: now, gotrue_meta_security: {captcha_token: await robot()}}), j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.user || j.user.id !== me.id){ const c = j.error_code || j.code || ''; throw Object.assign(new Error(j.msg || j.message || 'server error'), {code: c === 'invalid_credentials' ? 'wrong_password' : c}); }
+    try {
+      if (code) await secondCode(code);
+      const {error} = await sb.auth.updateUser({password, current_password: now}); if (error) await fail(error);
+    } catch(e){ within(() => post('logout?scope=local', {}, j.access_token)); throw e; }
+  }
   async function secondStep(){ const sb = await need(); const {data, error} = await sb.rpc('my_second_step'); if (error) throw error; return data || {}; }
   async function secondCode(code){
     const sb = await need(), c = String(code || '').replace(/[^0-9a-z]/gi, ''), wrong = () => Object.assign(new Error('That code is not right. Check it and try again.'), {code: 'wrong_code'});
@@ -177,5 +192,5 @@
   async function onChange(f){ const sb = await client(); if (sb) sb.auth.onAuthStateChange(f); }
   // pages that already loaded the library (account, admin) start the client now so an emailed sign-in link is picked up
   if (window.supabase) client();
-  window.WOTW_AUTH = {client, token, account, signIn, signUp, logIn, google, resetPassword, setPassword, secondStep, secondCode, user, settings, setAvatar, signOut, deleteAccount, onChange, check, arrived: () => ARRIVED, link: () => WAITING && LINK ? {email: LINK.email, accept} : null, linkError: () => DEADLINK, recovering: () => RECOVERING};
+  window.WOTW_AUTH = {client, token, account, signIn, signUp, logIn, google, resetPassword, setPassword, changePassword, secondStep, secondCode, user, settings, setAvatar, signOut, deleteAccount, onChange, check, arrived: () => ARRIVED, link: () => WAITING && LINK ? {email: LINK.email, accept} : null, linkError: () => DEADLINK, recovering: () => RECOVERING};
 })();
