@@ -53,4 +53,5 @@ render, re-render, publish and `production/` edits until this session has read t
 - Production kits: `production/` (start with `production/README.md`). Database: `supabase/NNN_*.sql`.
 - Guards that run on every PR: `.github/workflows/caption-guard.yml` (captions, player title, scene/props, `added`),
   `hindi-guard.yml` (Hindi words), `database.yml` (the SQL and who can see what, on a throwaway database),
+  `search.yml` (every episode has an age and is found by its title),
   `journeys.yml` (joining, logging in, watching, sharing and the rest, on a throwaway copy of the site).

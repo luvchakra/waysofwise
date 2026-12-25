@@ -14,10 +14,13 @@ const SZ = JSON.parse(fs.readFileSync(path.join(ROOT, 'production', 'safe-zones.
 const CAP_Y0 = SZ.caption_slots[0].y0, CAP_Y1 = SZ.text_area.captions_y1, CAP_X1 = SZ.text_area.captions_x1;
 const html = fs.readFileSync(path.join(ROOT, 'season.html'), 'utf8');
 const css = html.match(/<style>([\s\S]*?)<\/style>/)[1];
+// season names and ages as the player shows them (config.js, from LEVELS to ageLabel)
+const CFG = {}, KEY = {'episodes.json': 'whisker', 'vedas.json': 'vedas', 'science.json': 'science', 'eng.json': 'eng', 'sci.json': 'sci', 'num.json': 'num', 'comp.json': 'comp', 'mon.json': 'mon'};
+const cfg = fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8'); require('vm').runInNewContext(cfg.slice(cfg.indexOf('  var BIA'), cfg.indexOf('  C.isAdminViewer')), {C: CFG});
 const eps = [];
 for (const f of ['episodes.json', 'vedas.json', 'science.json', 'eng.json', 'sci.json', 'num.json', 'comp.json', 'mon.json']) {
   const p = path.join(ROOT, f); if (!fs.existsSync(p)) continue;
-  for (const e of JSON.parse(fs.readFileSync(p, 'utf8'))) if (e && e.video) eps.push({id: f.replace('.json', '') + '/' + e.id, title: e.title || '', nugget: e.nugget || '', len: e.len || '', langs: !!e.langs});
+  for (const e of JSON.parse(fs.readFileSync(p, 'utf8'))) if (e && e.video) eps.push({id: f.replace('.json', '') + '/' + e.id, title: e.title || '', nugget: e.nugget || '', len: e.len || '', langs: !!e.langs, top: `${CFG.seasonName(KEY[f], e.season || 1)} · Episode ${e.n} · ${e.len || ''} · ${CFG.ageFrom(KEY[f], e.season || 1)}+`});
 }
 const fonts = 'file://' + path.join(ROOT, 'fonts', 'fonts.css');
 const page = `<!doctype html><html><head><meta name=viewport content="width=device-width"><link rel="stylesheet" href="${fonts}"><style>${css}</style></head><body>
@@ -44,7 +47,7 @@ const SCREENS = [['Pixel 7', devices['Pixel 7']], ['iPhone 14 Pro Max', devices[
       const W = st.clientWidth, H = st.clientHeight, vh = Math.min(H, W * 16 / 9), vw = vh * 9 / 16, top = (H - vh) / 2, left = (W - vw) / 2;
       let worst = [9, ''];
       for (const e of eps) {
-        m.querySelector('small').textContent = 'Season 1 · Episode 1 · ' + e.len; m.querySelector('h2').textContent = e.title;
+        m.querySelector('small').textContent = e.top; m.querySelector('h2').textContent = e.title;
         m.querySelector('p').textContent = e.nugget; m.querySelector('.lgchip').style.display = e.langs ? '' : 'none';
         const y = (m.offsetTop - top) / vh; if (y < worst[0]) worst = [y, e.id];
       }
