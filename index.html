@@ -25,7 +25,7 @@
 <script src="auth.js?v=20261225b"></script>
 <script src="progress.js?v=20261225a"></script>
 <script src="browse.js?v=20261225a"></script>
-<script src="freenote.js?v=20261215b" defer></script>
+<script src="freenote.js?v=20261226a" defer></script>
 <style>
 /* Home, for children and families: a friendly hello, three big character tiles, a bright "keep watching" card,
    then one colourful shelf per series. Rounded Baloo 2 headings, big tap targets, no extra libraries. */
@@ -207,6 +207,7 @@ html.out body{padding-bottom:0}
 <main class="page app-only">
  <section class="hi"><h1 id="hello">Hello! <span>It&#39;s story time.</span></h1><p>Which friend's story shall we watch today?<span data-tier-chip hidden></span></p>
   <a class="find" href="/search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16 16"/></svg><span>Find a story, or pick an age</span></a></section>
+ <aside class="freeday" data-free aria-label="Free for everyone" style="margin:14px var(--pad)"><i aria-hidden="true">&#127873;</i><div><b>Free for everyone until 31 March 2027</b>Watch, enjoy, and <a href="/feedback">tell us what you think</a>. Any payment plans will be published after that date.</div></aside>
  <nav class="pals" aria-label="Series">
   <a class="pal w" href="/whisker"><span class="ser">Whisker Series</span><span class="face" style="--x:50%;--y:50%;--z:1"><img src="img/home/whisker.webp" alt=""></span><span class="t"><b>Whisker</b><small>the calm alley cat</small><span class="age" data-age="whisker"></span></span><i id="nw">48</i></a>
   <a class="pal v" href="/vedas"><span class="ser">Veda Series</span><span class="face" style="--x:50%;--y:50%;--z:1"><img src="img/home/vedas.webp" alt=""></span><span class="t"><b>Baba &amp; Baby</b><small>stories from the Vedas</small><span class="age" data-age="vedas"></span></span><i id="nv">18</i></a>
@@ -227,12 +228,13 @@ html.out body{padding-bottom:0}
 <main class="lp lp-only" id="landing">
  <section class="hero2">
   <div>
-   <span class="pill">FREE TO JOIN · NO ADS</span>
+   <span class="pill"><span data-free>FREE UNTIL 31 MARCH 2027 · </span>NO ADS</span>
    <h1>Little stories. <span>Big wisdom.</span></h1>
    <p class="lead">Calm, short animated stories that leave children with one small lesson to keep: patience, kindness, courage and the joy of asking &ldquo;how do we know?&rdquo;</p>
    <p class="ages">&#127880; For ages 2 to 16, and grown-ups too</p>
    <p class="sent" id="sent" hidden>&#128140; Someone sent you a story. Join free or sign in, and it will open right away.</p>
    <div class="cta"><a class="jn" href="/account?mode=signup" data-next="/">Join free</a><a class="si" href="/account?mode=login" data-next="/">I have an account</a></div>
+   <aside class="freeday" data-free aria-label="Free for everyone"><i aria-hidden="true">&#127873;</i><div><b>Free for everyone until 31 March 2027</b>Every story in every series. Enjoy them, and tell us what you think. Any payment plans will be published after that date.</div></aside>
    <ul class="trust"><li>Short episodes</li><li>Safe and ad-free</li><li>Phone, tablet or TV</li><li><span id="lcount">90+</span> stories and growing</li></ul>
   </div>
   <div class="fan" aria-hidden="true">
@@ -301,7 +303,7 @@ html.out body{padding-bottom:0}
    <div class="ft"><span class="ic" style="--t:#e0566b">&#9654;</span><b>Resume anywhere</b><p>Pick up where you left off, on any device.</p></div>
    <div class="ft"><span class="ic" style="--t:#5b6cff">&#127911;</span><b>Audio for bedtime</b><p>Turn on audio only and let the story play with the screen off.</p></div>
    <div class="ft"><span class="ic" style="--t:#ff8a3d">&#128242;</span><b>Install as an app</b><p>Add it to your home screen in one tap. No app store.</p></div>
-   <div class="ft"><span class="ic" style="--t:#c9971f">&#127873;</span><b>Free to join</b><p>Make a free account with your email and start watching.</p></div>
+   <div class="ft"><span class="ic" style="--t:#c9971f">&#127873;</span><b>Free to join</b><p>Make a free account with your email and start watching.<span data-free> Everything is free until 31 March 2027.</span></p></div>
   </div>
  </section>
 
@@ -316,7 +318,7 @@ html.out body{padding-bottom:0}
 
  <section class="final" aria-labelledby="h-go">
   <h2 id="h-go">Story time starts here</h2>
-  <p>Join free and watch every story, on every device.</p>
+  <p>Join free and watch every story, on every device.<span data-free> Free for everyone until 31 March 2027.</span></p>
   <div class="cta"><a class="jn" href="/account?mode=signup" data-next="/">Join free</a><a class="si" href="/account?mode=login" data-next="/">Sign in</a></div>
  </section>
 </main>
@@ -326,7 +328,7 @@ html.out body{padding-bottom:0}
    <p>Short animated stories for children, from old wisdom to school lessons. Calm, ad-free, and free to join. Every story is made by The Ways of the Wise.</p></div>
   <div><h4>Stories</h4><ul><li>Whisker, the calm alley cat</li><li>Baba &amp; Baby, stories from the Vedas</li><li>Kaalu &amp; Tara, myth busters</li><li>Rumi &amp; Bittu, school English as stories</li><li>Mili &amp; Gappu, school science as stories</li><li>Kabir &amp; Chutki, computers as stories</li><li>Noor &amp; Babloo, school maths as stories</li><li>Ira &amp; Monty, money as stories</li><li>New stories every week</li></ul></div>
   <div><h4>For children</h4><ul><li>One lesson in every story</li><li>Patience, kindness, courage</li><li>Curiosity and simple science</li><li>A calm bedtime wind-down</li></ul></div>
-  <div><h4>For parents</h4><ul><li><a href="/parents">Our promises to parents</a></li><li>Safe and ad-free</li><li>Short episodes</li><li>Resume on any device</li><li>Audio-only mode</li><li><button type="button" class="lnk" data-install data-install-box hidden>Install the app</button></li></ul></div>
+  <div><h4>For parents</h4><ul><li><a href="/parents">Our promises to parents</a></li><li><a href="/parents#cost">What it costs</a></li><li>Safe and ad-free</li><li>Short episodes</li><li>Resume on any device</li><li>Audio-only mode</li><li><button type="button" class="lnk" data-install data-install-box hidden>Install the app</button></li></ul></div>
   <div><h4>Account</h4><ul><li><a href="/account?mode=signup" data-next="/">Join free</a></li><li><a href="/account?mode=login" data-next="/">Sign in</a></li><li><a href="/account?mode=login" data-next="/">Forgot password?</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms of Service</a></li></ul></div>
  </div>
  <div class="base"><span>&copy; 2026 The Ways of the Wise</span><span><a href="/parents">For parents</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="mailto:hello@waysofwise.com">hello@waysofwise.com</a></span></div>
