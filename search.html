@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="site.css">
-<script src="config.js?v=20261225a"></script>
+<script src="config.js?v=20261225b"></script>
 <script src="gate.js?v=20261224b" data-guard></script>
 <script src="auth.js?v=20261225b"></script>
 <script src="progress.js?v=20261225a"></script>
@@ -78,7 +78,7 @@ function draw(){
   $('out').innerHTML = l.length ? grid(l) : more ? '<p class="empty"><button type="button" class="btn acc" data-all>Show all ages</button></p>' : shows();
  } else if (band){
   const l = ALL.filter(fits);
-  $('note').textContent = `${n1(l.length)} for ages ${band[2]}. Ages 6+ means made for about 6 and up.`;
+  $('note').textContent = `${n1(l.length)} for ages ${band[2]}. Ages 4+ means made for about 4 and up.`;
   $('out').innerHTML = LISTS.map((x, i) => [...new Set(x.filter(fits).map(e => e.s))].map(s => `<section class="sec"><h2>${esc(B.SERIES[KEYS[i]].name)} · ${esc(C.seasonName(KEYS[i], s))}<span class="age">${C.ageLabel(KEYS[i], s)}</span></h2><div class="grid">${x.filter(e => e.s === s).map(e => B.card(e, `Episode ${e.ep}`)).join('')}</div></section>`).join('')).join('');
  } else {
   $('note').textContent = `Type a word or pick an age. ${n1(ALL.length)} to choose from.`;

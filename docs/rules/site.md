@@ -95,7 +95,7 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   about"): a band across the top of the card with Whisker, Veda, Superstitions, English, Science, Computer, Maths or Money
   + "Series" (`.pal .ser` in `index.html`). The count / "new" badge sits below the band, never on it. A new series gets one too.
 - **Every story has an age guide and can be found by search** (2026-12-25, WISE-23). The ages are in one place, `config.js` `AGES`, per season or
-  level: "Ages 6+" means made for about 6 and up. School levels are the lowest class + 5; the others go by how hard the story is and the
+  level: "Ages 4+" means made for about 4 and up. School levels are the lowest class + 3 (Kunal, 2026-12-25: "age shown could be lower"); the others go by how hard the story is and the
   feelings in it. A new series or season gets its age there, and `/parents#ages` must say the same. It is our own guide: never call it a rating
   or certificate. Shown on Home, series pages, search and the player (as "6+", which keeps the line short).
 - **Search** (`/search`, `search.js`) runs on the device over the episode lists: what a viewer types or picks is never sent or put in the address,
