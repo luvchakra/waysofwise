@@ -26,6 +26,11 @@
   Still no spending and no new databases. Route: `curl` to the Supabase API with no Authorization header
   (`POST https://api.supabase.com/v1/projects/uunbndrocnohsicgiqdm/database/query`, body `{"query": "..."}`; add
   `/read-only` to the path to only look).
+- **Keeping the site awake** (WISE-24, 2026-12-25): Supabase pauses a free project after a quiet week. Three daily calls in
+  `vercel.json` (`crons`, to `/api/paywall?fresh=1`) and the daily "Site awake" job (`.github/workflows/awake.yml`,
+  `production/tools/awake_check.js`) read from the live database, so it always has some use. The job also opens a GitHub issue for Kunal
+  when the site, the database or sign-in is down, and closes it when all is well. Free. Don't remove one because the other exists: GitHub
+  stops schedules after 60 days without repository activity, and Vercel sends no alerts. Vercel's free plan allows each call once a day only.
 - **Tests never touch the live database** (Kunal, 2026-12-24: throwaway test databases "for all the projects"). The
   "Database" check (`.github/workflows/database.yml`) builds a temporary Postgres from `supabase/setup.sql` and every
   `supabase/NNN_*.sql`, checks it with `supabase/tests/checks.sql`, and deletes it. No keys, nothing hosted, no cost.
