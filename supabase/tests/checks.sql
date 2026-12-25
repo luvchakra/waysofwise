@@ -212,6 +212,15 @@ select t.is('an old day stays out of the last 30, and a quiet day after it is a 
   = (select sum(plays) from public.activity_days a join public.profiles p on p.id = a.user_id where not p.is_admin) - 7)::text || t.stat('{daily,60,episodesWatched}'), 'true0');
 select t.is('no names, emails or feedback text', (public.site_stats()::text ~ '@|asha|ravi|cats')::text, 'false');
 
+-- ---------- emails load nothing from the web ----------
+select t.is('no email template loads anything, saved or default', (select coalesce(string_agg(kind, ','), 'none') from public.email_templates
+  where public.email_loads_something(html) or public.email_loads_something(default_html)), 'none');
+select t.is('every template with a dark card names the site on it', (select count(*)::text from public.email_templates where html like '%>The Ways of the Wise</p>%'), '7');
+select t.refused('a template with a picture', 'boss@example.test', format('select public.admin_save_email_template(%L, %L, %L)', 'welcome', 'Hi', h), '22023')
+  from unnest(array['<img src="https://x.test/a.png">', '<IMG SRC=//x.test/a.png>', '<td background="https://x.test/a.png">', '<p style="background:url(https://x.test/a.png)">', '<style>@import "https://x.test/a.css"</style>']) h;
+select t.is('a template with links and colours is fine', t.run('boss@example.test', $$select (public.admin_save_email_template('welcome', 'Hi', '<p style="background:#fff"><a href="https://waysofwise.com">Go</a></p>') is not null)::text$$), 'true');
+select t.run('boss@example.test', $$select public.admin_save_email_template('welcome', reset => true)$$);
+
 -- ---------- robot check ----------
 select t.is('the robot check starts switched off', t.run('anon', 'select public.robot_key()'), '');
 select t.refused('a robot check key that isn''t one', 'boss@example.test', $$select public.admin_set_robot_key('hello')$$, '22023');

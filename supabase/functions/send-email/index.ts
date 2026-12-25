@@ -82,14 +82,14 @@ async function settings() {
   return data || {};
 }
 // Spam filters score bare HTML fragments, missing plain text and unusual headers, so every email goes out as a
-// full HTML document with a plain-text part, a preheader and Reply-To. No List-Unsubscribe: these are one-to-one
-// service emails, and that header makes Gmail file them under Promotions.
+// full HTML document with a plain-text part and Reply-To. No hidden preview text (a spam sign), and nothing that loads
+// from the web: mail apps hide such pictures behind a "Show images" warning (supabase/035_emails_load_nothing.sql).
+// No List-Unsubscribe: these are one-to-one service emails, and that header makes Gmail file them under Promotions.
 function documentOf(html: string, subject: string) {
   if (/^\s*(<!doctype|<html)/i.test(html)) return html;
-  const pre = textOf(html).split("\n").map((l) => l.trim()).filter((l) => l && !/^(https?:|The Ways of the Wise$)/.test(l)).slice(0, 2).join(" ").slice(0, 140);
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">` +
     `<meta name="color-scheme" content="light"><title>${esc(subject)}</title></head><body style="margin:0;padding:0;background:#fff7ec">` +
-    `<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#fff7ec;font-size:1px;line-height:1px">${esc(pre)}</div>${html}</body></html>`;
+    `${html}</body></html>`;
 }
 async function deliver(cfg: any, to: string, subject: string, html: string) {
   if (!cfg.host || !cfg.username || !cfg.password) throw Object.assign(new Error("Email is not set up yet. Fill in Email settings on the admin page."), { status: 409, code: "not_configured" });

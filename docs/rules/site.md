@@ -167,6 +167,9 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 - Any new external host (script, font, API, media) must be added to the CSP in `vercel.json` or browsers block it.
 - The Supabase Send Email hook must answer at once (5 s limit); never make it wait on SMTP.
 - Emails: slim one-line footer, plain personal tone, no List-Unsubscribe; pilot invite is a plain letter.
+- **No email loads anything from the web** (Kunal, 2026-12-25: "none of the emails face this issue"), so no mail app shows a "Show images"
+  warning. The site's name is styled text, not the logo picture, and there is no hidden preview text. The admin page refuses a template
+  with a picture (`supabase/035_emails_load_nothing.sql`); the Database and Main journeys checks fail on one.
 - Update `/privacy` and `/terms` when payments go live or new data/providers are added. DPDP work is on hold.
 - New series: add its cast to `production/avatars/make_avatars.py`. Never rename or remove an avatar id in use.
 
