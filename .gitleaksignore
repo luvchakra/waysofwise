@@ -1,0 +1,3 @@
+# False alarms of the "Leaked keys" check, one exact line of one commit each. Never add a real secret here: replace it instead.
+# The test site's Supabase publishable key: public by design, every page of the test site shows it (like the one in config.js).
+589057af6ae14036708393ce726c42accd1375af:production/tools/test_site.py:generic-api-key:21

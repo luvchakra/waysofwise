@@ -89,6 +89,11 @@ tool expects. They are the same keys, not extra ones. `R2_BUCKET` is written in 
 public key, safe in a page) and one switch per series that shows or hides it (`VEDAS_ON_SITE`, `SCIENCE_ON_SITE` for
 Superstitions, `SCI_ON_SITE` for Science, `ENG_ON_SITE`, `COMP_ON_SITE`, `NUM_ON_SITE`, `MON_ON_SITE`).
 
+## 6. The test site
+
+Its own Vercel and Supabase projects ([test-site.md](test-site.md)). `PUBLIC_VIDEO_BASE` (not secret) is its only Vercel setting and points at the
+test film. Its mail settings and Send Email hook secret are made up by `production/tools/test_site.py`. No live value belongs there.
+
 ## Not in this list
 
 Switches for a single render, such as `NUM_REEL` or `SCI_CLEAN`, are not settings of the site. They are explained in

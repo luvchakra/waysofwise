@@ -1,0 +1,14 @@
+# Can this change still be turned into the test copy of the site, with nothing in it that points at the live one? (docs/test-site.md)
+# Only builds the copy on this machine: no network, no keys. The test site itself is updated from a Claude session.
+name: Test site
+on:
+  pull_request:
+    paths: ['*.html', '*.js', '*.json', 'manifest.webmanifest', '.well-known/**', 'api/**', 'lib/**', 'supabase/**', 'production/tools/test_site.py', 'production/tools/test_site/**', '.github/workflows/test-site.yml']
+permissions: {contents: read}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 production/tools/test_site.py selftest
