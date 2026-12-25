@@ -13,7 +13,8 @@
      .played(e, {l, a})       count one play (call when an episode starts playing; l language, a audio only)
      .done(e, dur)            mark finished
      .flush({keepalive})      send changes now
-     .pull()                  merge the server's progress into this browser (signed in only) -> Promise<boolean>
+     .pull()                  merge the server's progress into this browser (signed in only) -> Promise<boolean>.
+                              The player waits for it before a story starts, so a new device starts at the saved place
      .recent(n)               newest local entries [{id, ...}]
      .resumeAt(id)            seconds to resume from, or 0 (finished, barely started or near the end)
      .hide(id)                remove one episode from history, or everything without an id (resume points stay). Signed in,
@@ -43,6 +44,9 @@
   }
   let P = {}, D = {}, lastWrite = 0, timer = 0;
   own(); P = load(K); D = load(KD);
+  /* An episode only just opened here (under 5 s) is not sent until the account has said where the viewer was: on a new device it
+     would otherwise replace the saved place with "0:00". pull() then puts the account's place in. */
+  let asked = false; const bare = x => !!x && !x.c && !(x.p >= 5);
   const sentIds = new Set();   // episodes in a save call right now (so another tab's queue copy isn't re-added)
 
   function trim(){
@@ -101,7 +105,7 @@
   let sending = null;
   async function flush(opt = {}){
     clearTimeout(timer); timer = 0; if (own()) return; write(true);
-    const ids = Object.keys(D); if (!ids.length || !signedIn()) return;
+    const ids = Object.keys(D).filter(id => asked || !bare(P[id])); if (!ids.length || !signedIn()) return;
     if (sending && !opt.keepalive) return sending;
     const batch = ids.sort((a, b) => ((P[b] || {}).t || 0) - ((P[a] || {}).t || 0)).slice(0, 100);
     const items = batch.filter(id => P[id]).map(id => { const x = P[id]; const it = {id, p: x.p, d: x.d || null, c: !!x.c, n: D[id].n || 0, t: x.t || now()}; if (x.l) { it.l = x.l; it.a = !!x.a; } return it; });
@@ -124,11 +128,12 @@
       for (const [id, [p, d, c, t, h]] of Object.entries(m)){
         const x = P[id];
         if (!x || (t || 0) > (x.t || 0)) P[id] = {...(x || {n: 0}), p, d: d || (x && x.d) || 0, c: !!c || !!(x && x.c), t: t || 0};
+        else if (D[id] && bare(x) && p >= 5) Object.assign(x, {p, d: d || x.d || 0, c: !!c});   // only just opened here: the account's place counts
         else if (c && !x.c) x.c = true;
         // removed from history on any device: hidden here too, unless it was watched here since and that isn't sent yet
         if (h && !D[id]) P[id].h = 1; else if (h === 0 && (!x || (t || 0) > (x.t || 0))) P[id].h = 0;
       }
-      write(true); return true;
+      asked = true; write(true); if (Object.keys(D).length) arm(); return true;
     } catch(e){ return false; }
   }
 

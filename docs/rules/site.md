@@ -45,6 +45,10 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   and Watched marks stay. The account is changed first (`progress.js hide()`), so the page never says "cleared" when it
   wasn't. An episode shows again only when watched after that. Database: `supabase/030_cleared_history.sql`.
 
+- **A story starts at the viewer's saved place on every device** (2026-12-25). The player asks the account for it as the page opens and
+  waits for the answer (4 s at most) before the first story starts (`SYNCED` in `season.html`). A story only just opened is not
+  sent to the account before that answer, so "0:00" never replaces the saved place (`progress.js`). `journeys.yml` tests both.
+
 ## Members-only locks (Admin → Paywall)
 - Everything is free for now; never lock an episode yourself.
 - **Video and audio lock separately, the same way in every series.** Audio only always asks `/api/video` with `kind=audio`, so

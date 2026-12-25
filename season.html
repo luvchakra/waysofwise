@@ -301,7 +301,7 @@ header.top .bk{transition:opacity .3s,visibility .3s}
 </style>
 <script src="config.js?v=20261225a"></script>
 <script src="auth.js?v=20261224c"></script>
-<script src="progress.js?v=20261224a"></script>
+<script src="progress.js?v=20261225a"></script>
 <script src="offline.js?v=20261223a"></script>
 <script src="gate.js?v=20261224b" data-guard></script>
 <link rel="manifest" href="/manifest.webmanifest">
@@ -619,6 +619,10 @@ function setAudio(on){
 /* ---------- watch progress (progress.js keeps it in the browser and syncs it for signed-in viewers) ---------- */
 const PROG = window.WOTW_PROG, PARAM_T = Math.max(0, parseFloat(QS.get('t')) || 0), PARAM_R = (QS.get('r') || '').toLowerCase();
 let startAt = PARAM_T, startId = '';
+/* The account's saved places, asked for as soon as the page opens. The first story waits for them once its video link is there (4 s at
+   most, less for an offline copy), so on a new phone it starts where the viewer left off, not at 0:00. */
+const SYNCED = PROG && PROG.signedIn() ? PROG.pull().then(ok => ok || PROG.pull()) : Promise.resolve(false);
+const placeKnown = off => navigator.onLine === false ? Promise.resolve() : Promise.race([SYNCED, new Promise(r => setTimeout(r, off ? 1500 : 4000))]);
 const CLEAN = location.pathname + location.search.replace(/[?&](t|r)=[^&]*/g, '').replace(/^&/, '?');   // drop ?t= and ?r= once used
 function pbar(e){
  const x = PROG && PROG.get(e.id); if (!x || !x.t) return '';
@@ -745,9 +749,10 @@ function activate(k, opt = {}){
  if (floating) v.addEventListener('loadedmetadata', () => {
   v.requestPictureInPicture().then(() => { if (play && cur === k && !userPaused) v.play().catch(() => {}); }, () => { if (document.hidden && cur === k && play) toBgAudio(); }).finally(() => floating.remove());
  }, {once: true});
- let at = opt.at || 0;
+ let at = opt.at || 0, saved = false;   // saved: start at the viewer's saved place (looked up in start())
+ v._tap = false;
  if (!opt.at && startAt && startId === e.id){ at = startAt; startAt = 0; }          // a shared link with ?t=
- else if (!opt.at && !opt.restart && PROG){ at = PROG.resumeAt(e.id); if (at) toast(`Picking up where you left off, at ${mmss(at)}. Drag the bar to start over.`); }
+ else if (!opt.at && !opt.restart && PROG) saved = true;
  let counted = false;
  const lang = langOf(e);
  dubCaps(st, e, lang);
@@ -755,7 +760,7 @@ function activate(k, opt = {}){
  // put a source on the element: the HLS copy when there is one (hls.js, or Safari's own player), else the mp4
  const attach = (s, t, want) => {
   dropHls(v);
-  const go = () => { if (want) v.play().catch(err => {
+  const go = () => { const tap = v._tap; v._tap = false; if (want || tap) v.play().catch(err => {
    if (useAudio || err && err.name === 'NotSupportedError') return;   // the file didn't load: onerror deals with it, and the sound stays on
    if (!err || err.name !== 'AbortError'){ v.muted = true; muted = true; syncSound(); }   // sound not allowed before a tap: start without it
    v.play().catch(() => {}); }); };
@@ -795,7 +800,11 @@ function activate(k, opt = {}){
   if (err && err.preparing || no === 402){ netHide(); toast(no === 402 ? lockMsg(e, useAudio) : 'The audio of this episode is being prepared. Please try again in a few hours.'); return; }
   failGone(st, k, again(retry), mid);
  };
- const start = () => source().then(s => { if (cur !== k || !v.isConnected) return; attach(s, at, wants); }).catch(err => noLink(err, start));
+ const start = () => source().then(async s => {
+  if (saved) await placeKnown(s.off);
+  if (cur !== k || !v.isConnected) return;
+  if (saved){ pos = at = PROG.resumeAt(e.id); if (at) toast(`Picking up where you left off, at ${mmss(at)}. Drag the bar to start over.`); }
+  attach(s, at, wants); }).catch(err => noLink(err, start));
  start();
  // links to the files are short-lived (a few minutes, so a copied link soon stops working): when one runs out
  // mid-episode the next request fails, so fetch a fresh link and carry on from the same moment.
@@ -1046,6 +1055,7 @@ function toggle(){
  const v = slide(cur)?.querySelector('video,audio'); if (!v) return;
  unlocked = true; document.getElementById('hint').style.opacity = 0;
  if (NET && NET.fail && !offNow()) return netBack(true);   // play on a stuck story means Try again
+ if (!v.getAttribute('src')) v._tap = v.paused;   // tapped before the video was there: it starts as soon as it is
  if (v.paused) v.play().catch(() => {}); else { userPaused = true; v.pause(); }
 }
 async function bigScreen(){
@@ -1138,7 +1148,7 @@ document.getElementById('seas').addEventListener('click', ev => { const b = ev.t
 try { if (localStorage.getItem('wotw.dtap') === '1') document.getElementById('hint').classList.add('known'); } catch(e){}   // they already double-tap: only the swipe hint
 if (audioMode){ document.body.classList.add('audm'); document.getElementById('hint').style.opacity = 0; }   // the hint is about the video's gestures
 setTimeout(() => document.getElementById('hint').style.opacity = 0, 6000);
-Promise.all([fetch(DATA).then(r => r.json()).then(l => window.WOTW && window.WOTW.shown ? window.WOTW.shown(l) : l), VAPI ? fetch('/api/paywall').then(r => r.ok ? r.json() : {}).catch(() => ({})) : {}]).then(([list, lock]) => { LOCK = lock || {}; ALL = list.filter(e => e && e.video).map(e => ({...e, src: VAPI ? '' : VBASE + e.video})).sort((a, b) => a.n - b.n); for (const e of ALL) PAGES[seasonOf(e)] = '/season?s=' + seasonOf(e) + QSER; if (!PAGES[HERE]) PAGES[HERE] = '/season?s=' + HERE + QSER; const h = ALL.find(e => '#' + e.id === location.hash); SEASON = HERE; if (h) startId = h.id; if (h && PROG && PARAM_R) PROG.noteRef(h.id, PARAM_R, PARAM_T); render(); if (h) openSeason(SEASON, h.id); if (PROG) PROG.pull().then(ok => ok && paintBars()); })
+Promise.all([fetch(DATA).then(r => r.json()).then(l => window.WOTW && window.WOTW.shown ? window.WOTW.shown(l) : l), VAPI ? fetch('/api/paywall').then(r => r.ok ? r.json() : {}).catch(() => ({})) : {}]).then(([list, lock]) => { LOCK = lock || {}; ALL = list.filter(e => e && e.video).map(e => ({...e, src: VAPI ? '' : VBASE + e.video})).sort((a, b) => a.n - b.n); for (const e of ALL) PAGES[seasonOf(e)] = '/season?s=' + seasonOf(e) + QSER; if (!PAGES[HERE]) PAGES[HERE] = '/season?s=' + HERE + QSER; const h = ALL.find(e => '#' + e.id === location.hash); SEASON = HERE; if (h) startId = h.id; if (h && PROG && PARAM_R) PROG.noteRef(h.id, PARAM_R, PARAM_T); render(); if (h) openSeason(SEASON, h.id); SYNCED.then(ok => ok && paintBars()); })
  .catch(() => { feed.innerHTML = '<div class="empty">Could not load the episode list. Reload the page.</div>'; });
 }
 </script>
