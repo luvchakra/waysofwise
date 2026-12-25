@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test mailbox</title><link rel="stylesheet" href="/site.css"><script src="/config.js"></script>
+<style>main{max-width:760px;margin:0 auto;padding:24px 16px}details{background:#fff;color:#2b1a2e;border-radius:12px;margin:0 0 10px;padding:12px 14px}summary{cursor:pointer;font:600 15px/1.4 Inter,sans-serif;overflow-wrap:anywhere}iframe{width:100%;height:520px;border:0;margin-top:10px;background:#fff}</style></head>
+<body><main><h1>Test mailbox</h1><p>The test site never sends an email. Every email it would have sent is kept here, newest first.</p><p id="note">Loading...</p><div id="list"></div></main>
+<script>
+(async function(){
+  var C = window.WOTW, s = C.session(), note = document.getElementById('note');
+  if (!s){ note.innerHTML = 'Please <a href="/account">log in</a> with the test admin account first.'; return; }
+  try {
+    var r = await fetch(C.SUPABASE_URL + '/rest/v1/rpc/admin_test_mailbox', {method: 'POST', cache: 'no-store', headers: {apikey: C.SUPABASE_KEY, Authorization: 'Bearer ' + s.access_token, 'Content-Type': 'application/json'}, body: '{}'});
+    if (!r.ok) throw new Error(r.status === 403 ? 'Only the test admin account can read this.' : 'Please open Home once and come back (your sign-in needs a refresh).');
+    var list = await r.json(); note.textContent = list.length ? '' : 'No emails yet.';
+    list.forEach(function(m){
+      var d = document.createElement('details'), t = document.createElement('summary'), f = document.createElement('iframe');
+      t.textContent = new Date(m.at).toLocaleString() + ' · ' + m.to_email + ' · ' + m.subject;
+      /* links open in a new tab; nothing inside an email can run a script */
+      f.setAttribute('sandbox', 'allow-popups allow-popups-to-escape-sandbox'); f.srcdoc = '<base target="_blank">' + m.html;
+      d.append(t, f); document.getElementById('list').appendChild(d);
+    });
+  } catch(e){ note.textContent = e.message; }
+})();
+</script></body></html>
