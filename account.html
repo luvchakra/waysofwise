@@ -100,11 +100,17 @@ html.out .tabbar,html.out .toplinks{display:none!important}html.out body{padding
 .tile{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:22px;background:var(--card);color:var(--ink);text-decoration:none;border:2px solid rgba(255,255,255,.06)}
 .tile:hover{border-color:rgba(255,255,255,.2)}
 .tile i{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:#8e7dff;color:#fff;font-style:normal}
+button.tile{width:100%;text-align:left;font:inherit;cursor:pointer}.tile.key i{background:#f7882f}
 .tile.adm i{background:#22b8a9}.tile.fb i{background:#ef5d8a}
 .tile b{display:block;font:800 19px/1.15 'Baloo 2',sans-serif}
 .tile small{display:block;color:var(--mute);font-size:13.5px;line-height:1.3}
 .tile .ar{margin-left:auto;color:var(--mute);font-size:22px}
 button.out{display:block;margin:22px auto 0;min-height:46px;padding:0 22px;border-radius:99px;border:2px solid rgba(255,255,255,.18);background:transparent;color:var(--ink);font:700 15px Inter,sans-serif;cursor:pointer}
+/* Change password: opens under the shortcuts and asks for the current password first */
+.cp{margin:10px 0 0;padding:18px 16px;border-radius:22px;background:var(--card);border:2px solid rgba(247,136,47,.5)}
+.cp h2{margin:0 0 6px;font:800 22px/1.15 'Baloo 2',sans-serif}
+.cp p{margin:0;font-size:14.5px;line-height:1.45;color:var(--mute)}.cp p.err{color:#ff9aa8}
+.cp form{display:grid;gap:12px;margin-top:14px}
 /* Delete account: tucked under Sign out as small grey text. Opening it shows what goes, a grown-up sum and a word to type,
    so a child tapping around can't delete the account by accident. "Keep my account" is the big, bright button. */
 .del{display:block;margin:34px auto 0;border:0;background:none;padding:8px;color:var(--mute);font:600 12.5px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:.75}
@@ -123,7 +129,7 @@ button.out{display:block;margin:22px auto 0;min-height:46px;padding:0 22px;borde
 </style>
 <script src="config.js?v=20261225a"></script>
 <script src="/vendor/supabase.js"></script>
-<script src="auth.js?v=20261225a"></script>
+<script src="auth.js?v=20261225b"></script>
 <script src="freenote.js?v=20261215b"></script>
 <script src="gate.js?v=20261224b"></script>
 <script>if(!(window.WOTW_GATE&&WOTW_GATE.in))document.documentElement.classList.add('out')</script>
@@ -161,7 +167,7 @@ button.out{display:block;margin:22px auto 0;min-height:46px;padding:0 22px;borde
     <label class="fld" id="f-pw">Password<span class="pw"><input type="password" id="pw" minlength="8" autocomplete="new-password" placeholder="At least 8 letters or numbers"><button type="button" class="eye" id="eye" aria-label="Show password" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
     <button class="go big" id="sub">Create my account</button>
    </form>
-   <div id="robot" style="display:grid;justify-content:center;margin-top:10px"></div>
+   <div class="robot" style="display:grid;justify-content:center;margin-top:10px"></div>
    <p class="msg" id="msg" role="status" aria-live="polite"></p>
    <div class="alt" id="alt"><button type="button" class="lnk" id="magic">Email me a magic link instead</button><button type="button" class="lnk" id="forgot">Forgot password?</button></div>
    <p class="tvnote" id="tvnote" hidden>New here, or do you sign in with Google? On your phone, open <b>waysofwise.com</b> to join, or tap <b>Log in</b>, then <b>Forgot password?</b> to choose a password. Then log in here with your email and that password.</p>
@@ -208,8 +214,22 @@ button.out{display:block;margin:22px auto 0;min-height:46px;padding:0 22px;borde
   <nav class="tiles" aria-label="Shortcuts">
    <a class="tile" href="/library"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M20 7v10"/><path d="M8 9.5l4.5 2.5L8 14.5z" fill="currentColor"/></svg></i><span><b>Your library</b><small>History, resume points and episodes shared with you</small></span><span class="ar">&rsaquo;</span></a>
    <a class="tile fb" href="/feedback"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 01-8 8H4l2-3.2A8 8 0 1121 12z"/><path d="M9 10.5h8M9 14h5"/></svg></i><span><b>Send feedback</b><small>Share an idea, a problem or a comment with us</small></span><span class="ar">&rsaquo;</span></a>
+   <button type="button" class="tile key" id="cp-b" aria-expanded="false" aria-controls="cp"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/><path d="M12 15v1.5"/></svg></i><span><b>Change password</b><small>You need your current one to choose a new one</small></span><span class="ar">&rsaquo;</span></button>
    <a class="tile adm" id="adm" href="/admin" hidden><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i><span><b>Admin portal</b><small>Paywall, offers and pilot invites</small></span><span class="ar">&rsaquo;</span></a>
   </nav>
+  <section class="cp" id="cp" hidden aria-labelledby="cph">
+   <h2 id="cph">Change your password</h2>
+   <p>Your other devices will be signed out, and can log in again with the new password.</p>
+   <form id="cpf" novalidate><input type="email" id="cpu" autocomplete="username" hidden>
+    <label class="fld">Current password<span class="pw"><input type="password" id="cpo" autocomplete="current-password" required><button type="button" class="eye" id="eye3" aria-label="Show password" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+    <label class="fld">New password<span class="pw"><input type="password" id="cpn" autocomplete="new-password" placeholder="At least 8 letters or numbers" required><button type="button" class="eye" id="eye4" aria-label="Show password" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+    <label class="fld" id="cpcl" hidden>Code from your authenticator app, or a recovery code<input id="cpc" autocomplete="one-time-code" maxlength="24" autocapitalize="none" spellcheck="false"></label>
+    <button class="go big" id="cpgo">Save my new password</button>
+    <div class="robot" style="display:grid;justify-content:center"></div>
+   </form>
+   <p class="msg" id="cpmsg" role="status" aria-live="polite"></p>
+   <div class="alt"><button type="button" class="lnk" id="cpmail">Forgot it, or never made one? Email me a link</button></div>
+  </section>
   <button class="out" id="out-b" type="button">Sign out</button>
   <button class="del" id="del-b" type="button" aria-expanded="false" aria-controls="dz">Delete my account</button>
   <section class="dz" id="dz" hidden aria-labelledby="dzh">
@@ -371,7 +391,7 @@ $('again').addEventListener('click', () => { $('sent').hidden = true; document.q
 document.querySelector('.tabs').addEventListener('click', ev => { const b = ev.target.closest('[data-mode]'); if (b) setMode(b.dataset.mode); });
 $('magic').addEventListener('click', () => setMode(MODE === 'magic' ? 'login' : 'magic'));
 $('forgot').addEventListener('click', () => setMode('forgot'));
-for (const [eye, inp] of [['eye', 'pw'], ['eye2', 'npw']]) $(eye).addEventListener('click', () => { const on = $(inp).type === 'password'; $(inp).type = on ? 'text' : 'password'; $(eye).setAttribute('aria-pressed', on); $(eye).setAttribute('aria-label', on ? 'Hide password' : 'Show password'); });
+for (const [eye, inp] of [['eye', 'pw'], ['eye2', 'npw'], ['eye3', 'cpo'], ['eye4', 'cpn']]) $(eye).addEventListener('click', () => { const on = $(inp).type === 'password'; $(inp).type = on ? 'text' : 'password'; $(eye).setAttribute('aria-pressed', on); $(eye).setAttribute('aria-label', on ? 'Hide password' : 'Show password'); });
 $('g').addEventListener('click', async () => {
  $('g').disabled = true; msg('Opening Google…');
  try { if ($('nm').value.trim()) localStorage.setItem('wotw.pendingName', $('nm').value.trim()); await A.google(); }
@@ -423,6 +443,30 @@ $('rf').addEventListener('submit', async ev => {
   if (e && e.code === 'insufficient_aal'){ $('rcl').hidden = false; $('rc').focus(); r.textContent = 'This account has two-step sign-in. Type the code too, then save.'; }
   else r.textContent = e && e.code === 'wrong_code' ? e.message : friendly(e);
  }
+});
+/* Change password, for someone signed in: the current one is checked first (WOTW_AUTH.changePassword). People who join with Google or a
+   magic link have no password they know, so the same emailed link as "Forgot password?" lets them choose one. */
+const cpSay = (t, err) => { $('cpmsg').textContent = t; $('cpmsg').className = 'msg' + (err ? ' err' : ''); };
+function cpReset(){ for (const i of ['cpo', 'cpn', 'cpc']) $(i).value = ''; for (const [e, i] of [['eye3', 'cpo'], ['eye4', 'cpn']]) if ($(i).type === 'text') $(e).click(); $('cpcl').hidden = true; }
+$('cp-b').addEventListener('click', () => { const open = $('cp').hidden; cpReset(); cpSay(''); $('cpf').hidden = $('cpmail').hidden = false; $('cp').hidden = !open; $('cp-b').setAttribute('aria-expanded', open); if (open){ $('cpu').value = $('who').textContent; $('cp').scrollIntoView({block: 'center'}); $('cpo').focus({preventScroll: true}); } });
+$('cpf').addEventListener('submit', async ev => {
+ ev.preventDefault(); const now = $('cpo').value, pw = $('cpn').value, b = $('cpgo'), label = b.textContent; if (b.disabled) return;
+ if (!now){ cpSay('Type your current password first.', true); $('cpo').focus(); return; }
+ if (pw.length < 8){ cpSay('Choose a new password with at least 8 letters or numbers.', true); $('cpn').focus(); return; }
+ if (pw === now){ cpSay('That is the password you have now. Choose a different one.', true); $('cpn').focus(); return; }
+ b.disabled = $('cpmail').disabled = true; b.textContent = 'One moment\u2026'; cpSay('');
+ try { await A.changePassword(now, pw, $('cpcl').hidden ? '' : $('cpc').value); cpReset(); $('cpf').hidden = $('cpmail').hidden = true; cpSay('Your password is changed. Use the new one next time you log in.'); }
+ catch(e){
+  if (e && e.code === 'signed_out'){ cpReset(); $('cp').hidden = true; $('cp-b').setAttribute('aria-expanded', 'false'); ENDED = true; return show(); }
+  if (e && e.code === 'insufficient_aal'){ $('cpcl').hidden = false; $('cpc').focus(); cpSay('This account has two-step sign-in. Type the code too, then save.', true); }
+  else if (e && e.code === 'wrong_password'){ cpSay('That is not your current password. Try again, or ask for a link by email below.', true); $('cpo').focus(); }
+  else cpSay(e && e.code === 'wrong_code' ? e.message : friendly(e), true);
+ } finally { b.disabled = $('cpmail').disabled = false; b.textContent = label; }
+});
+$('cpmail').addEventListener('click', async () => {
+ const to = $('who').textContent; $('cpgo').disabled = $('cpmail').disabled = true; cpSay('One moment\u2026');
+ try { await A.resetPassword(to); cpReset(); $('cpf').hidden = $('cpmail').hidden = true; cpSay('We sent a link to ' + to + '. Tap it to choose a new password. Can\'t find it? Look in Spam or Promotions.'); }
+ catch(e){ cpSay(/hook|smtp|unexpected_failure/.test(String(e && e.code)) ? 'We could not send the email just now. Wait a minute, then try again.' : friendly(e), true); } finally { $('cpgo').disabled = $('cpmail').disabled = false; }
 });
 $('tvnote').hidden = !document.documentElement.classList.contains('tv');
 setMode(/[?&]mode=signup/.test(location.search) ? 'signup' : /[?&]mode=login/.test(location.search) || localStorage.getItem('wotw.hasAccount') ? 'login' : 'signup');

@@ -57,7 +57,7 @@ li span{color:var(--mute);font-size:14px}
  <p class="fine">Already signed in? <a href="/account">Check your account</a> to see your Pilot badge.</p>
 </main>
 <script src="config.js?v=20261225a"></script>
-<script src="auth.js?v=20261225a"></script>
+<script src="auth.js?v=20261225b"></script>
 <script>
 /* already signed in: the button goes straight to the stories */
 window.WOTW_AUTH && window.WOTW_AUTH.token().then(t => { if (t){ const g = document.getElementById('go'); g.textContent = 'Start watching'; g.href = '/'; } }).catch(() => {});
