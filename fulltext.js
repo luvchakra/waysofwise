@@ -67,7 +67,7 @@ async function make(blob, o, onShare = () => {}){
   const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const c = cv.getContext('2d', {alpha: false});
   const output = new M.Output({format: new M.Mp4OutputFormat({fastStart: 'in-memory'}), target: new M.BufferTarget()});
   const job = await M.Conversion.init({input, output, showWarnings: false,
-    video: {codec: 'avc', bitrate: Math.round(3.6e6 * Math.max(0.5, w * h / (W * H))), keyFrameInterval: 2, forceTranscode: true, processedWidth: w, processedHeight: h,
+    video: {codec: 'avc', bitrate: Math.round(2.6e6 * Math.max(0.5, w * h / (W * H))), keyFrameInterval: 2, forceTranscode: true, processedWidth: w, processedHeight: h,
       process: s => { s.draw(c, 0, 0, w, h); const k = strength(s.timestamp, spans); if (k > 0){ c.globalAlpha = k; c.drawImage(b.cv, 0, b.from, w, h - b.from, 0, b.from, w, h - b.from); c.globalAlpha = 1; } return cv; }}});
   const lost = job.discardedTracks.filter(d => d.track.type === 'video' || d.track.type === 'audio');
   if (!job.isValid || lost.length) throw lost.some(d => /codec|encod|decod/.test(d.reason)) || !lost.length ? no() : new Error('the video could not be read');

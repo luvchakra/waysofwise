@@ -10,17 +10,18 @@ let bad = 0; const ok = (what, yes, got) => { console.log((yes ? 'ok   ' : 'FAIL
   const src = film || path.join(T, 'in.mp4'), out = keep || path.join(T, 'out.mp4');
   if (!film) run('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'color=c=0x3060a0:s=1080x1920:r=30:d=8', '-f', 'lavfi', '-i', 'sine=440:d=8', '-c:v', 'libx264', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-shortest', src]);
   const low = lowFile ? JSON.parse(fs.readFileSync(lowFile)).low : [[3, 5, 0.75], [6, 7, 0.3]];   // the second one is high up: the block stays
-  const b = await chromium.launch({executablePath: process.env.CHROME || '/usr/bin/google-chrome', headless: true});
-  const p = await b.newPage(); p.on('pageerror', e => ok('no page error', false, e.message));
-  await p.route('**/*', r => { const u = new URL(r.request().url()).pathname;
+  const web = require('http').createServer((q, r) => { r.writeHead(200, {'Content-Type': 'video/mp4', 'Content-Length': fs.statSync(src).size, 'Access-Control-Allow-Origin': '*'}); fs.createReadStream(src).pipe(r); }); await new Promise(z => web.listen(0, '127.0.0.1', z));
+  const b = await chromium.launch({executablePath: process.env.CHROME || '/usr/bin/google-chrome', headless: true, args: ['--allow-running-insecure-content', '--disable-web-security']});
+  const p = await b.newPage(); p.on('crash', () => ok('the page survives', false, 'crashed')); p.on('pageerror', e => ok('no page error', false, e.message));
+  await p.route('**/*', r => { if (r.request().url().includes('127.0.0.1')) return r.continue(); const u = new URL(r.request().url()).pathname;
     if (u === '/') return r.fulfill({contentType: 'text/html', body: '<!doctype html><link rel="stylesheet" href="/fonts/fonts.css"><script src="/fulltext.js"></script>'});
-    const f = u === '/in.mp4' ? src : path.join(ROOT, path.normalize(u)); return fs.existsSync(f) ? r.fulfill({contentType: TYPES[f.split('.').pop()] || 'text/plain', body: fs.readFileSync(f)}) : r.fulfill({status: 404}); });
+    const f = path.join(ROOT, path.normalize(u)); return fs.existsSync(f) ? r.fulfill({contentType: TYPES[f.split('.').pop()] || 'text/plain', headers: {'Access-Control-Allow-Origin': '*'}, body: fs.readFileSync(f)}) : r.fulfill({status: 404}); });
   await p.goto('https://waysofwise.com/');
-  const t0 = Date.now(), dl = p.waitForEvent('download', {timeout: 1500000});
-  const res = await p.evaluate(async low => { const seen = [];
-    try { const blob = await WOTW_FULLTEXT.make(await (await fetch('/in.mp4')).blob(), {show: 'The Ways of Science', where: 'Basic · Episode 1', title: 'Why Does the Sky Turn Orange at Sunset?', nugget: 'Light travels a long way, and only the patient colours arrive.', low}, x => seen.push(x));
+  const t0 = Date.now(), dl = p.waitForEvent('download', {timeout: 1500000}); dl.catch(() => {});
+  const res = await p.evaluate(async ([low, film]) => { const seen = [];
+    try { const blob = await WOTW_FULLTEXT.make(await (await fetch(film)).blob(), {show: 'The Ways of Science', where: 'Basic · Episode 1', title: 'Why Does the Sky Turn Orange at Sunset?', nugget: 'Light travels a long way, and only the patient colours arrive.', low}, x => seen.push(x));
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'o.mp4'; document.body.append(a); a.click(); return {size: blob.size, steps: seen.length, last: seen.pop()}; }
-    catch(e){ return {error: e.message, code: e.code}; } }, low);
+    catch(e){ return {error: e.message, code: e.code}; } }, [low, `http://127.0.0.1:${web.address().port}/in.mp4`]);
   ok('the video is made', !res.error, res); if (res.error){ await b.close(); process.exit(1); }
   await (await dl).saveAs(out); await b.close(); console.log(`${(res.size / 1e6).toFixed(1)} MB in ${((Date.now() - t0) / 1000).toFixed(0)} s, ${res.steps} progress steps`);
   const probe = f => JSON.parse(run('ffprobe', ['-v', 'error', '-show_entries', 'stream=codec_name,width,height,nb_frames:format=duration', '-of', 'json', f]));
