@@ -50,7 +50,8 @@ Saved in the Supabase database. Secrets are encrypted in Supabase Vault and neve
 | Feature flags | Hide episodes from everyone but admins until switched on | `feature_flags` | No |
 | Paywall | Which episodes' video or audio is for members | `paywall` | No |
 
-The `admin_emails` table, which is not on the admin page, lists whose accounts are admins.
+The `admin_emails` table, which is not on the admin page, holds the admins' email addresses. Alerts go to them, and an
+account that joins with one of them becomes an admin. Adding an address later does not change an account that already exists.
 
 ## 3. Supabase dashboard
 
