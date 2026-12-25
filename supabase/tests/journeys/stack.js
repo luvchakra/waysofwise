@@ -78,13 +78,13 @@ async function start(){
     await waitFor('rest', async () => (await realFetch(`http://127.0.0.1:${REST}/rpc/feature_flags`, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: '{}'})).ok);
 
     /* ---- mailbox ---- */
-    const mails = [];
+    const mails = [], every = [];   // waiting to be read; all that ever arrived
     const smtp = net.createServer(s => {
       let buf = '', data = false, m = {to: []}, login = 0; const say = t => s.write(t + '\r\n'); say('220 test mailbox');
       s.on('error', () => {}); s.on('data', x => {
         buf += x.toString('latin1');
         for (;;){
-          if (data){ const i = buf.indexOf('\r\n.\r\n'); if (i < 0) return; mails.push({...m, ...parseMail(buf.slice(0, i).replace(/^\.\./gm, '.'))}); buf = buf.slice(i + 5); data = false; m = {to: []}; say('250 kept'); continue; }
+          if (data){ const i = buf.indexOf('\r\n.\r\n'); if (i < 0) return; m = {...m, ...parseMail(buf.slice(0, i).replace(/^\.\./gm, '.'))}; mails.push(m); every.push(m); buf = buf.slice(i + 5); data = false; m = {to: []}; say('250 kept'); continue; }
           const i = buf.indexOf('\r\n'); if (i < 0) return; const l = buf.slice(0, i); buf = buf.slice(i + 2);
           if (login){ say(--login ? '334 UGFzc3dvcmQ6' : '235 ok'); continue; }
           if (/^EHLO/i.test(l)) say('250-test\r\n250 AUTH PLAIN LOGIN'); else if (/^AUTH PLAIN/i.test(l)) say('235 ok'); else if (/^AUTH LOGIN/i.test(l)){ login = 2; say('334 VXNlcm5hbWU6'); }
@@ -186,7 +186,7 @@ async function start(){
         await pump(); const i = mails.findIndex(m => m.to.includes(to) && subject.test(m.subject)); if (i >= 0) return mails.splice(i, 1)[0]; if (Date.now() > end) return null;
       }
     }
-    return {stop, psql, admin, vars, mail, mails, outside, hosts: [SITE, SB, R2], played, HOOK, SMTP, site: `https://${SITE}`, storageKey: `sb-${SB.split('.')[0]}-auth-token`,
+    return {stop, psql, admin, vars, mail, mails, every, outside, hosts: [SITE, SB, R2], played, HOOK, SMTP, site: `https://${SITE}`, storageKey: `sb-${SB.split('.')[0]}-auth-token`,
       browser: {args: [`--host-resolver-rules=MAP * 127.0.0.1:${TLS}`, '--ignore-certificate-errors', '--no-proxy-server', '--autoplay-policy=no-user-gesture-required']}};
   }
 }

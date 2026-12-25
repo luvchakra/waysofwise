@@ -29,6 +29,13 @@ for f in supabase/setup.sql supabase/[0-9][0-9][0-9]_*.sql; do
 done
 echo "ok   every file in supabase/ applies in order, twice"
 
+# Emails written in code load nothing from the web and hide nothing (the templates in the database are checked in checks.sql)
+if grep -niE '<(img|image|link|script|iframe|video|audio|source|object|embed)\b|\b(src|srcset|background|poster)=|[:,] *url\(|@import|display: *none' \
+  supabase/email-templates/*.html supabase/functions/send-email/index.ts api/invite.js lib/mail.js; then
+  echo "::error::an email must not load anything from the web or hide text: mail apps then show a warning"; exit 1
+fi
+echo "ok   emails written in code load nothing"
+
 # The database functions the site calls, read from its code
 grep -hoE "\b(rpc|call)\(\s*['\"][a-z_]+['\"]" ./*.html ./*.js api/*.js lib/*.js supabase/functions/*/*.ts |
   grep -oE "['\"][a-z_]+['\"]" | tr -d "'\"" | sort -u > "$tmp/calls"

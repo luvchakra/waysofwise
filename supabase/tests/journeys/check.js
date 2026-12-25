@@ -282,6 +282,8 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); pr
   console.log(''); await S.mail('nobody@example.test', /./, 0);
   const spare = S.mails.map(m => `${m.to}: ${m.subject}`), odd = spare.filter((m, k) => !/welcome|New user joined/i.test(m) || spare.indexOf(m) !== k);   // each check above took its own email out
   ok('no email is sent twice, or without a reason', !odd.length, odd);
+  const loads = S.every.filter(m => !m.html || /<\s*(img|image|link|script|iframe|video|audio|source|object|embed)\b|\b(src|srcset|background|poster)\s*=|\burl\s*\(|@import|display:\s*none/i.test(m.html)).map(m => m.subject);
+  ok(`none of the ${S.every.length} emails loads anything from the web or hides text`, S.every.length > 10 && !loads.length, [...new Set(loads)]);
   ok('no page errors, nothing blocked by the security policy', !faults.length, faults); ok('nothing tried to reach another address', !S.outside.length, [...new Set(S.outside)]);
 })().catch(e => { bad++; console.error(e); }).finally(async () => {
   if (B) await B.close().catch(() => {}); if (S) S.stop(); console.log(bad ? `\n${bad} of ${n} checks failed` : `\nall ${n} checks passed`); process.exit(bad ? 1 : 0);
