@@ -3,11 +3,11 @@
 The "Full text" download (admin page, fulltext.js) draws a block of words at the bottom of the picture and fades it out
 while a caption is in the same place. To know when, the captioned video is compared once with the caption-free render,
 and only the times are kept: R2 times/<key>.json, a few hundred bytes instead of a 50 MB video:
-    {"low": [[t0, t1, y], ...]}    from t0 to t1 seconds a caption reaches down to y (0 = top of the picture, 1 = bottom)
+    {"low": [[t0, t1, y], ...], "of": "<etag of the video compared>"}    from t0 to t1 seconds a caption reaches down to y (0 = top of the picture, 1 = bottom)
 
   python3 production/tools/caption_times.py publish <key> [...]     used by the "... publish" workflows after the new
         video is live: compares it with rerender/clean/<key>, writes times/<key>.json and deletes rerender/clean/<key>.
-        Without a caption-free render the old times are removed (they no longer fit) and the block simply stays on.
+        Without a caption-free render, times made for another video are removed (they no longer fit) and the block stays on.
   python3 production/tools/caption_times.py files captioned.mp4 clean.mp4      prints the JSON
 
 Whisker needs none: its captions always sit at the top. Needs ffmpeg, numpy, the aws CLI and the R2 env variables."""
@@ -46,7 +46,11 @@ def aws(*args, check=True):
     return subprocess.run(['aws', '--endpoint-url', f"https://{os.environ['R2_ACCOUNT_ID']}.r2.cloudflarestorage.com", '--region', 'auto', *args], check=check, capture_output=True, text=True)
 
 
-def has(key): return aws('s3api', 'head-object', '--bucket', os.environ['R2_BUCKET'], '--key', key, check=False).returncode == 0
+def etag(key):
+    """The file's etag, '' when it isn't there."""
+    r = aws('s3api', 'head-object', '--bucket', os.environ['R2_BUCKET'], '--key', key, '--query', 'ETag', '--output', 'text', check=False)
+    if r.returncode and '404' not in r.stderr: raise RuntimeError(r.stderr)
+    return r.stdout.strip().strip('"')
 
 
 def store(key, clean_key):
@@ -54,7 +58,7 @@ def store(key, clean_key):
     B = os.environ['R2_BUCKET']
     with tempfile.TemporaryDirectory() as d:
         aws('s3', 'cp', f's3://{B}/{key}', f'{d}/a.mp4'); aws('s3', 'cp', f's3://{B}/{clean_key}', f'{d}/b.mp4')
-        r = low(f'{d}/a.mp4', f'{d}/b.mp4')
+        r = {**low(f'{d}/a.mp4', f'{d}/b.mp4'), 'of': etag(key)}
         json.dump(r, open(f'{d}/t.json', 'w'), separators=(',', ':'))
         aws('s3', 'cp', f'{d}/t.json', f's3://{B}/times/{key[:-4]}.json', '--content-type', 'application/json')
     return r
@@ -62,9 +66,12 @@ def store(key, clean_key):
 
 def publish(key):
     B = os.environ['R2_BUCKET']; clean = f'rerender/clean/{key}'
-    if has(clean):
+    if etag(clean):
         r = store(key, clean); aws('s3api', 'delete-object', '--bucket', B, '--key', clean)
         print(f'{key}: {len(r["low"])} caption times kept, caption-free render removed')
+        return
+    old = aws('s3', 'cp', f's3://{B}/times/{key[:-4]}.json', '-', check=False)
+    if old.returncode == 0 and json.loads(old.stdout).get('of') == etag(key): print(f'{key}: same video as before, its caption times still fit')
     else:
         aws('s3api', 'delete-object', '--bucket', B, '--key', f'times/{key[:-4]}.json')
         print(f'::warning::{key}: no caption-free render, so the Full text block will not step aside for low captions')

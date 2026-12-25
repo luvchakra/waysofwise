@@ -4,11 +4,11 @@
 --plan makes nothing: it prints the shards that have an episode to make, as JSON on the last line ("[]" = all up to date).
 
 For each episode video in R2 (<key> = ep01.mp4, vedas/v01.mp4, science/wos01.mp4, eng/eng01.mp4, sci/sci01.mp4, comp/cmp01.mp4, num/num01.mp4, mon/mon01.mp4, and dubs such as hi/ep01.mp4) it
-makes 2 or 3 quality levels, cut into 4-second pieces, so the player can switch between them as the connection
+makes 2 quality levels, cut into 4-second pieces, so the player can switch between them as the connection
 changes (no buffering on slow networks):
     0  360 x 640    the smallest: slow networks, Data Saver, and what "Watch offline" keeps
-    1  540 x 960
     2  the source size (1080 x 1920 for Whisker and Science, 720 x 1280 for Vedas)
+(1 was 540 x 960, dropped to save storage: Kunal, 2026-12-25. The top level keeps the name 2.)
 Layout in R2 (base = <key> without .mp4):
     hls/<base>/master.m3u8              the list of levels (uploaded last: its presence means "ready")
     hls/<base>/<n>/index.m3u8           one level's list of pieces
@@ -17,18 +17,19 @@ The playlists are never served as they are: api/hls.js reads them and swaps ever
 link, after the same sign-in and paywall checks as the mp4 (api/video.js). The mp4 stays as the fallback.
 Skips an episode whose master.m3u8 is newer than its mp4 (so a replaced video, e.g. a Whisker redraw, is re-made on
 the next run), unless --force. Needs ffmpeg, the aws CLI and env R2_ACCOUNT_ID, AWS_ACCESS_KEY_ID,
-AWS_SECRET_ACCESS_KEY, R2_BUCKET. About 2 minutes per episode on 4 cores; storage about 1.8x the mp4."""
+AWS_SECRET_ACCESS_KEY, R2_BUCKET. About 2 minutes per episode on 4 cores; storage about 1.3x the mp4."""
 import os, sys, json, subprocess, argparse, tempfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 SERIES = [('episodes.json', ''), ('vedas.json', 'vedas/'), ('science.json', 'science/'), ('eng.json', 'eng/'), ('sci.json', 'sci/'), ('comp.json', 'comp/'), ('num.json', 'num/'), ('mon.json', 'mon/')]
 SEG = 4
+NAMES = ('0', '2')   # folder of each level, smallest first
 
 def ladder(h):
     """(height, video maxrate kbps, audio kbps) per level, from the source height. CRF 25-27 under a cap: the
     cartoons compress well, so most pieces come in well under the cap."""
     top = (h, 800 if h >= 1600 else 650, 128)
-    return [(640, 230, 64), (960, 450, 96)] + ([top] if h > 960 else [])
+    return [(640, 230, 64)] + ([top] if h > 640 else [])
 
 def encode(src, out):
     h = int(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=height', '-of', 'csv=p=0', src],
@@ -41,10 +42,10 @@ def encode(src, out):
     cmd += ['-c:v', 'libx264', '-preset', 'medium', '-profile:v', 'main', '-pix_fmt', 'yuv420p',
             '-force_key_frames', f'expr:gte(t,n_forced*{SEG})', '-sc_threshold', '0', '-c:a', 'aac', '-ac', '2']
     for i, (lh, vk, ak) in enumerate(L):
-        cmd += [f'-crf:v:{i}', '27' if i == n - 1 and n == 3 else '25', f'-maxrate:v:{i}', f'{vk}k', f'-bufsize:v:{i}', f'{vk * 2}k', f'-b:a:{i}', f'{ak}k']
+        cmd += [f'-crf:v:{i}', '27' if lh > 960 else '25', f'-maxrate:v:{i}', f'{vk}k', f'-bufsize:v:{i}', f'{vk * 2}k', f'-b:a:{i}', f'{ak}k']
     cmd += ['-f', 'hls', '-hls_time', str(SEG), '-hls_playlist_type', 'vod', '-hls_segment_type', 'fmp4',
             '-hls_fmp4_init_filename', 'init.mp4', '-hls_segment_filename', os.path.join(out, '%v', 's%03d.m4s'),
-            '-master_pl_name', 'master.m3u8', '-var_stream_map', ' '.join(f'v:{i},a:{i}' for i in range(n)),
+            '-master_pl_name', 'master.m3u8', '-var_stream_map', ' '.join(f'v:{i},a:{i},name:{NAMES[i]}' for i in range(n)),
             os.path.join(out, '%v', 'index.m3u8')]
     subprocess.run(cmd, check=True, capture_output=True, text=True)
     return [f'{lh * 9 // 16}p' for lh, _, _ in L]
@@ -103,6 +104,11 @@ def main():
                     if os.path.isdir(os.path.join(out, n)):
                         aws('s3', 'cp', os.path.join(out, n, 'index.m3u8'), f's3://{B}/hls/{base}/{n}/index.m3u8', '--content-type', 'application/vnd.apple.mpegurl')
                 aws('s3', 'cp', os.path.join(out, 'master.m3u8'), f's3://{B}/{mk}', '--content-type', 'application/vnd.apple.mpegurl')
+                # pieces left over from the copy this one replaced (a longer video, or the old 540p level)
+                new = {f'hls/{base}/{os.path.relpath(os.path.join(r, f), out)}' for r, _, fs in os.walk(out) for f in fs}
+                old = [k for k in listing(f'hls/{base}/') if k not in new]
+                for i in range(0, len(old), 500):
+                    aws('s3api', 'delete-objects', '--bucket', B, '--delete', json.dumps({'Objects': [{'Key': k} for k in old[i:i + 500]], 'Quiet': True}))
                 size = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(out) for f in fs)
                 print('done', jid, ' '.join(levels), f'{size / 1048576:.1f} MB', flush=True); done.append(jid)
         except Exception as x:

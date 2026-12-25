@@ -27,7 +27,7 @@ INTRO = os.path.join(SERIES, 'intro.mp4')
 MAX_TOTAL = 330.0
 # Kunal 2026-12-19 (ep37 at 3:39): "keep it like that, when i download from admin portal make it 2 min 59 second".
 # WHISKER_REEL=1 renders the admin-download Reel copy: no closing source card and tighter pauses until it fits 2:59.
-# It goes to R2 reel/<key> (+ reel/text/<key>); /api/video serves it for admin downloads when it exists.
+# It goes to R2 reel/<key>; /api/video serves it for admin downloads when it exists.
 REEL_MAX = 179.0
 INTRO_DUR = 5.5
 

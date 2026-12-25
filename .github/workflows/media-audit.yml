@@ -1,4 +1,4 @@
-# Checks that every episode serves its newest render: mp4, clean, Full text, HLS, Reel, m4a and poster times and
+# Checks that every episode serves its newest render: mp4, caption times, HLS, Reel, m4a and poster times and
 # lengths against the series JSON (production/tools/media_audit.py). Read-only on R2.
 # Push a branch named audit/<anything> to run it there: the report is committed back to that branch as
 # media-audit.md / media-audit.json (the container can't download run artifacts). Or run it from the Actions tab.

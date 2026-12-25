@@ -1,10 +1,12 @@
 # Swaps re-rendered Science (Dabba) episodes in for the live ones (same steps as "Superstitions publish").
 # For each id in production/sci/framework/rerender/episodes.txt:
-#   1. keeps the current live files once, at orig/sci/<id>.mp4 and orig/clean/sci/<id>.mp4 (never overwritten),
-#   2. copies rerender/sci/<id>.mp4 -> sci/<id>.mp4 and rerender/clean/sci/<id>.mp4 -> clean/sci/<id>.mp4.
+#   1. keeps the current live file once, at orig/sci/<id>.mp4 (never overwritten),
+#   2. copies rerender/sci/<id>.mp4 -> sci/<id>.mp4.
 # Put the new files at rerender/... first with the upload-media workflow (a media/ branch). Then push a branch named
-# publish/sci-<anything>. The site plays the new files straight away; "Adaptive streaming" and "Full text videos"
-# re-make their copies on their next run because the mp4s are newer. To undo, copy orig/ back the same way.
+# publish/sci-<anything>. The site plays the new files straight away; "Adaptive streaming"
+# re-makes its copy on its next run because the mp4 is newer. To undo, copy orig/ back the same way.
+# The caption-free render (rerender/clean/sci/<id>.mp4) is not kept: caption_times.py notes from it when captions sit low
+# (times/sci/<id>.json, for the admin "Full text" download) and then deletes it (Kunal, 2026-12-25).
 name: Science publish
 on:
   push:
@@ -21,7 +23,7 @@ env:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - name: Swap in the fixed files
@@ -36,11 +38,11 @@ jobs:
           ids=$(grep -E '^sci[0-9]{2,3}$' production/sci/framework/rerender/episodes.txt)
           [ -n "$ids" ] || { echo "::error::no episode ids in production/sci/framework/rerender/episodes.txt"; exit 1; }
           # check everything first, so a missing file stops the run before anything changes
-          for id in $ids; do for p in sci clean/sci; do
+          for id in $ids; do for p in sci; do
             has "rerender/$p/$id.mp4" || { echo "::error::rerender/$p/$id.mp4 is missing; upload it first"; exit 1; }
           done; done
           n=0
-          for id in $ids; do for p in sci clean/sci; do
+          for id in $ids; do for p in sci; do
             live="$p/$id.mp4"
             if has "$live" && ! has "orig/$live"; then cpy "$live" "orig/$live"; echo "Kept old $live at orig/$live"; fi
             cpy "rerender/$live" "$live"
@@ -48,3 +50,8 @@ jobs:
             echo "Live $live replaced ($(size "$live") bytes)"; n=$((n+1))
           done; done
           echo "Replaced $n file(s)."
+      - name: Note where the captions sit, then drop the caption-free render
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q numpy
+          python3 production/tools/caption_times.py publish $(grep -E '^sci[0-9]{2,3}$' production/sci/framework/rerender/episodes.txt | sed 's#.*#sci/&.mp4#')

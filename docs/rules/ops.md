@@ -1,18 +1,20 @@
 # Servers, storage and access (practical rules)
 
-- **R2** bucket `waysofwise-media-apac` holds every video: `<series>/<id>.mp4`, `clean/<series>/` (no text), `text/`
-  (Full text), `hls/` (360p/540p/full), `reel/` (Reel copies), `orig/` (old copies kept when replaced). **Videos never go in git, not even on a
+- **R2** bucket `waysofwise-media-apac` holds every video: `<series>/<id>.mp4`, `hls/` (360p and full),
+  `reel/` (Reel copies), `times/` (when captions sit low), `orig/` (old copies kept when replaced). **Store as little as possible**
+  (Kunal, 2026-12-25): no ready-made Full text copies (the admin page makes them on request), no copies without captions once
+  `caption_times.py` has read them, and no 540p streaming level. **Videos never go in git, not even on a
   work branch** (Kunal, 2026-12-24): branches had grown to 40 GB, and anyone could download episodes from them. Workflows write
   videos only to R2 (`rerender/`, then live; phone copies at `phone/`). To move one between R2 and a session, use
   "R2 links": push a branch `links/<name>` with `links/cert.pem` and `links/request.txt`, and sealed links come back
   (steps in `production/tools/r2_links.py`). `.gitignore` and `docs/rules/check.py` refuse videos; never `git add -f` one.
-  Files that were only on the old video branches (videos, eps 1-5 Computers voices, posters) are saved at
-  `archive/github-2026-12/<git blob sha>`; `archive/github-2026-12/index.json` lists branch, path and sha. Storage is past the free 10 GB, so delete render leftovers once published (ask Kunal before bulk deletes).
+  Small files that were only on the old video branches (eps 1-5 Computers voices, posters, scripts) are saved at
+  `archive/github-2026-12/<git blob sha>`; `archive/github-2026-12/index.json` lists branch, path and sha (the videos in it were deleted 2026-12-25: old renders of live episodes). Storage is past the free 10 GB, so delete render leftovers once published (ask Kunal before bulk deletes).
   Whisker `orig/epNN.mp4` must stay (the redraw workflow uses them as markers).
 - **Media audit** (`.github/workflows/media-audit.yml`, `production/tools/media_audit.py`): read-only check that every
   episode's R2 copies and JSON length match its newest mp4. Push a branch `audit/<name>`; the report is committed back
   to that branch (`media-audit.md`, flagged rows first). Run it after any publish.
-- **GitHub Actions** has the R2 secrets; the render / publish / HLS / Full text workflows are in `.github/workflows/`.
+- **GitHub Actions** has the R2 secrets; the render / publish / HLS workflows are in `.github/workflows/`.
   Workflows triggered by a branch push need the workflow file on `main` for dispatch. Cancel-in-progress: pushing
   the trigger file again cancels a running render.
 - **Vercel**: only `main` deploys; 100 deploys/day. The cloud container's proxy blocks waysofwise.com: verify live

@@ -155,6 +155,8 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); pr
   await story('Members-only stories and Pilot invites', async () => {
     await ravi.goto(O + '/admin'); await soon('a viewer can\'t open the admin page', async () => /not an admin/.test(await text(ravi, '#msg')) && !(await ravi.isVisible('#panel')), () => text(ravi, '#msg'));
     await boss.goto(O + '/admin'); await boss.selectOption('#series', 'whisker'); await boss.click('.tg[data-id=ep04][data-kind=video]'); await boss.click('#save'); await soon('an admin locks a video', () => S.psql(`select count(*) from public.paywall where episode_id = 'ep04'`) === '1', () => text(boss, '#dirty'));
+    // this test browser can't write mp4, so the video itself is made in production/tools/fulltext_check.js
+    await boss.click('button[data-full][data-id=ep01]'); await soon('Full text is made on the page, from the stored video', async () => /Full text video saved|up-to-date Chrome/.test(await text(boss, '#msg')), () => text(boss, '#msg')); ok('and the button is ready again', await boss.isEnabled('button[data-full][data-id=ep01]'));
     const got = async (p, id) => p.evaluate(async id => (await fetch('/api/video?id=' + id, {headers: {Authorization: 'Bearer ' + await WOTW_AUTH.token()}})).status, id);
     await ravi.goto(O + '/season?s=1#ep04'); await soon('a free account is told it is for members', async () => /for members/.test(await text(ravi, '#toast')), () => text(ravi, '#toast')); ok('and gets no link to it', await got(ravi, 'ep04') === 402); ok('other stories stay open', await got(ravi, 'ep06') === 200);
     await boss.click('#tabOff'); await boss.fill('#invEmail', PEOPLE.pilot); await boss.selectOption('#invDays', '30'); await boss.click('#invForm [data-go=send]');
