@@ -27,7 +27,8 @@ async function logIn(p, email, pw){ await p.goto(O + '/account?mode=login'); awa
 async function join(p, name, email, pw){ await p.click('#t-signup'); await p.fill('#nm', name); await p.fill('#email', email); await p.fill('#pw', pw); await p.click('#sub'); }
 const home = p => () => at(p) === '/' && p.isVisible('#feat');
 const film = (p, id) => p.evaluate(id => { const v = document.querySelector(`#${id} .stage video, #${id} .stage audio`); return v && {t: v.currentTime, on: !v.paused}; }, id);
-async function play(p, what, id){ await p.waitForSelector(`#${id} .stage video`); if (!(await film(p, id)).on) await p.click(`#${id} .tap`, {position: {x: 60, y: 200}}); return soon(what, async () => { const v = await film(p, id); return v.on && v.t > 0.3; }, () => film(p, id)); }
+/* a story starts by itself when its page opens */
+async function play(p, what, id){ await p.waitForSelector(`#${id} .stage video`); return soon(what, async () => { const v = await film(p, id); return v.on && v.t > 0.3; }, () => film(p, id)); }
 const history = p => p.locator('#hist .card').count();
 const confirmLink = m => m && m.links.find(l => /\/auth\/v1\/verify\?/.test(l));
 /* the 6-digit code an authenticator app shows for this key (RFC 6238) */
@@ -97,7 +98,7 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); pr
     const saved = () => +S.psql(`select position_s from public.watch_progress where episode_id = 'ep02' and user_id = (select id from auth.users where email = '${PEOPLE.asha}')`);
     const slow = ms => p.route(/rpc\/my_progress/, async r => { await new Promise(f => setTimeout(f, ms)); await r.continue().catch(() => {}); });
     const forget = async () => { await p.goto(O + '/terms'); await p.evaluate(() => { localStorage.removeItem('wotw.prog'); localStorage.removeItem('wotw.dirty'); }); };
-    await forget(); await slow(8000); await p.goto(O + '/season?s=1#ep02'); await p.waitForSelector('#ep02 .stage video'); await p.click('#ep02 .tap', {position: {x: 60, y: 200}}); await p.waitForTimeout(500); await p.goto(O + '/terms'); await p.waitForTimeout(1500);
+    await forget(); await slow(8000); await p.goto(O + '/season?s=1#ep02'); await p.waitForSelector('#ep02 .stage video'); await p.waitForTimeout(500); await p.goto(O + '/terms'); await p.waitForTimeout(1500);
     ok('opening it and leaving at once keeps the saved place', saved() > 60, saved());
     await p.unroute(/rpc\/my_progress/); await forget(); await slow(1500); await p.goto(O + '/season?s=1#ep02'); await p.waitForSelector('#ep02 .stage video'); await p.click('#ep02 .tap', {position: {x: 60, y: 200}});
     await soon('one early tap is enough to play it', async () => { const v = await film(p, 'ep02'); return v.on && v.t > 0.3; }, () => film(p, 'ep02')); ok('from the saved place, not from the start', (await film(p, 'ep02')).t > 60, await film(p, 'ep02')); await p.context().close();
