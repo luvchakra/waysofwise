@@ -2,7 +2,7 @@
 # ~13 MB. Push a branch named phone/eng-<anything>: for each id in production/eng/framework/rerender/episodes.txt it
 # takes rerender/eng/<id>.mp4 from R2, shrinks it and puts
 # the copy in R2 at phone/<name>.mp4. Videos never go into git: fetch them with "R2 links" (production/tools/r2_links.py).
-# Live files are not touched. Uses the R2 repo secrets.
+# A render that is live already is deleted from rerender/, so then the live file is used. Live files are not touched. Uses the R2 repo secrets.
 name: English phone copies
 on:
   push:
@@ -34,7 +34,7 @@ jobs:
           for id in $(grep -E '^eng[0-9]{2,3}$' production/eng/framework/rerender/episodes.txt); do
             for k in "rerender/eng/$id.mp4:$id"; do
               key=${k%%:*}; name=${k##*:}
-              aws --endpoint-url "$EP" --region auto s3 cp --only-show-errors "s3://$R2_BUCKET/$key" /tmp/in.mp4 || { echo "no $key"; continue; }
+              aws --endpoint-url "$EP" --region auto s3 cp --only-show-errors "s3://$R2_BUCKET/$key" /tmp/in.mp4 2>/dev/null || aws --endpoint-url "$EP" --region auto s3 cp --only-show-errors "s3://$R2_BUCKET/${key#rerender/}" /tmp/in.mp4 || { echo "no $key"; continue; }
               d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 /tmp/in.mp4)
               vb=$(python3 -c "print(max(150, int(13*8*1024/float('$d') - 96)))")
               ffmpeg -loglevel error -y -i /tmp/in.mp4 -vf scale=540:-2 -c:v libx264 -preset medium -b:v ${vb}k -maxrate $((vb*2))k -bufsize $((vb*2))k -c:a aac -b:a 96k -movflags +faststart phone/$name.mp4

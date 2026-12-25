@@ -9,7 +9,8 @@
   "R2 links": push a branch `links/<name>` with `links/cert.pem` and `links/request.txt`, and sealed links come back
   (steps in `production/tools/r2_links.py`). `.gitignore` and `docs/rules/check.py` refuse videos; never `git add -f` one.
   Small files that were only on the old video branches (eps 1-5 Computers voices, posters, scripts) are saved at
-  `archive/github-2026-12/<git blob sha>`; `archive/github-2026-12/index.json` lists branch, path and sha (the videos in it were deleted 2026-12-25: old renders of live episodes). Storage is past the free 10 GB, so delete render leftovers once published (ask Kunal before bulk deletes).
+  `archive/github-2026-12/<git blob sha>`; `archive/github-2026-12/index.json` lists branch, path and sha (the videos in it were deleted 2026-12-25: old renders of live episodes). Storage is past the free 10 GB, so every publish workflow ends by
+  deleting the renders it made live (`production/tools/tidy_rerender.py`; Kunal, 2026-12-25). Ask Kunal before other bulk deletes.
   Whisker `orig/epNN.mp4` must stay (the redraw workflow uses them as markers).
 - **Media audit** (`.github/workflows/media-audit.yml`, `production/tools/media_audit.py`): read-only check that every
   episode's R2 copies and JSON length match its newest mp4. Push a branch `audit/<name>`; the report is committed back

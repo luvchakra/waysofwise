@@ -54,3 +54,5 @@ jobs:
           set -euo pipefail
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q numpy
           python3 production/tools/caption_times.py publish $(grep -E '^wos[0-9]{2,3}$' production/science/framework/rerender/episodes.txt | sed 's#.*#science/&.mp4#')
+      - name: Delete the renders that are live now
+        run: python3 production/tools/tidy_rerender.py $(grep -E '^wos[0-9]{2,3}$' production/science/framework/rerender/episodes.txt | sed 's#.*#science/&.mp4 reel/science/&.mp4#')
