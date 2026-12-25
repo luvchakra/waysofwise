@@ -133,7 +133,10 @@
     try { sessionStorage.clear(); } catch(e){}
     try { C.paintIcon && C.paintIcon(); } catch(e){}
   }
-  async function forget(){ await dropOffline(); const sb = await client(); if (sb) try { await sb.auth.signOut({scope: 'local'}); } catch(e){} wipeLocal(); }
+  /* Signing out never waits long for the internet: on a connection that hangs, each step gets 3 s, and then this device forgets anyway */
+  const within = (f, ms = 3000) => Promise.race([Promise.resolve().then(f).catch(() => {}), new Promise(ok => setTimeout(ok, ms))]);
+  const endSession = () => within(async () => { const sb = await client(); if (sb) await sb.auth.signOut({scope: 'local'}); });
+  async function forget(){ await within(dropOffline); await endSession(); wipeLocal(); }
   async function fail(error){ if (DEAD(error)){ await forget(); throw Object.assign(new Error('Your sign-in ended. Please log in again.'), {code: 'signed_out'}); } throw error; }
   /* true when the server still knows this device's session; false (and signed out here) when it has ended */
   async function check(){ const sb = await client(); if (!sb) return true; try { const {error} = await sb.auth.getUser(); if (DEAD(error)){ await forget(); return false; } } catch(e){} return true; }
@@ -159,10 +162,8 @@
   }
   // signs out this device only, so signing out on one phone never ends the session on another
   async function signOut(){
-    try { if (window.WOTW_PROG) await window.WOTW_PROG.flush(); } catch(e){}   // send up the last positions while the token still works
-    await dropOffline();
-    const sb = await client(); if (sb) try { await sb.auth.signOut({scope: 'local'}); } catch(e){}
-    wipeLocal();
+    await within(() => window.WOTW_PROG && window.WOTW_PROG.flush());   // send up the last positions while the token still works
+    await forget();
   }
   /* Deletes the signed-in account for good (removes the auth user, and every table of
      theirs goes with it). Then this device forgets everything, exactly as on sign out, plus the "has an account" hints. */
