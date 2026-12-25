@@ -106,6 +106,11 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 - **No Message button** (Kunal 2026-12-22: "remove that feature completely because now the videos are better"; the ending
   of the MP4 he was sent "should be good enough"). It replaces his 2026-12-19 Message toggle: every video in every series
   plays to its own end, and the player ignores `storyEnd` in `episodes.json`.
+- **A story plays by itself when its page opens** (Kunal, 2026-12-25: "by default it should play, and if user wants, they can click and
+  pause"), with sound, on every device and in every series. Where the browser refuses sound before a tap (iPhones, links opened from
+  another app), it starts without it and a **Tap for sound** button takes the nugget's place, clear of the captions, until the sound is
+  on; any tap or key brings the sound back. A tab opened in the background waits until it is looked at. A story paused, or Share opened,
+  while it is still loading stays paused. `production/tools/play_check.js` tests it on phone, computer and TV on every PR.
 - **Few buttons on the video** (Kunal 2026-12-22: "so that there are less buttons on the screen"). The rail holds only
   Sound, Language (dubbed episodes), Audio only, Share and Settings (gear), in that order: Share sits just above the gear. **Full screen** sits at the right end of the
   bottom bar, after the length, and its icon changes while full screen is on, as on YouTube. **Quality, Auto next and Watch

@@ -66,12 +66,12 @@
   })();
  }
  D.addEventListener('focusin', ev => { if (!PLAYER && !layer()){ const m = mark(ev.target); if (m) store(SPOT, m); } });
- // a story picked with the remote starts at once, and the player remembers which page to go back to
+ // the player remembers which page to go back to
  D.addEventListener('click', ev => {
   const a = ev.target.closest && ev.target.closest('a[href]'); if (!a) return;
   const h = a.getAttribute('href'), to = !PLAYER && /^#s\d+$/.test(h) && $(h + ' .ep');   // a season chip: straight to that season's first episode
   if (to){ ev.preventDefault(); focus(to); return; }
-  if (/^\/season\b/.test(new URL(a.href, location.href).pathname)){ store('wotw.play', '1'); if (!PLAYER) store('wotw.tv.from', location.pathname); }
+  if (/^\/season\b/.test(new URL(a.href, location.href).pathname) && !PLAYER) store('wotw.tv.from', location.pathname);
  }, true);
 
  /* ---------- the player ---------- */
@@ -82,7 +82,7 @@
  const sums = () => { const q = slideNow()?.querySelector('.qz:not([hidden])'); return q && q.querySelector('button') ? q : null; };
  const inUi = () => { const a = D.activeElement; return !!a && a !== D.body && !a.matches('.tap') && seen(a); };
  let hideT = 0;
- function hide(){ if (layer() || sums() || atEnd()) return arm(); if (D.activeElement && D.activeElement !== D.body) D.activeElement.blur(); B().classList.remove('tvui'); }
+ function hide(){ if (B().classList.contains('asnd') || layer() || sums() || atEnd()) return arm(); if (D.activeElement && D.activeElement !== D.body) D.activeElement.blur(); B().classList.remove('tvui'); }
  function arm(){ clearTimeout(hideT); if (playing()) hideT = setTimeout(hide, 5000); }
  function show(){ B().classList.add('tvui'); arm(); }
  const left = () => spots(slideNow()?.querySelector('.rail')), bottom = () => slideNow()?.querySelector('.ppb');

@@ -25,7 +25,7 @@ for (const f of ['episodes.json', 'vedas.json', 'science.json', 'eng.json', 'sci
 const fonts = 'file://' + path.join(ROOT, 'fonts', 'fonts.css');
 const page = `<!doctype html><html><head><meta name=viewport content="width=device-width"><link rel="stylesheet" href="${fonts}"><style>${css}</style></head><body>
 <header class="top"><div><a class="act bk"></a><div class="ttl"><h1>The Ways of Superstitions</h1><nav class="seas"><button>Season 1</button><button>Season 2</button><button>Season 3</button></nav></div><button class="act"></button></div></header>
-<main class="feed"><div class="slide"><div class="stage"><div class="meta"><small></small><button class="lgchip">Watch in Hindi</button><h2></h2><p></p></div>
+<main class="feed"><div class="slide"><div class="stage"><div class="meta"><small></small><button class="lgchip">Watch in Hindi</button><h2></h2><p></p><button class="tsnd"><svg width="22" height="22"></svg>Tap for sound</button></div>
 <div class="rail">${'<button class="act"></button>'.repeat(5)}</div><div class="ctl"><button class="ppb"></button><button class="fsb"></button></div></div></div></main><nav class="sug"><div class="row"></div></nav></body></html>`;
 const file = path.join(os.tmpdir(), 'player_guard.html'); fs.writeFileSync(file, page);
 const SCREENS = [['Pixel 7', devices['Pixel 7']], ['iPhone 14 Pro Max', devices['iPhone 14 Pro Max']], ['iPhone 13 mini', devices['iPhone 13 Mini']],
@@ -46,11 +46,13 @@ const SCREENS = [['Pixel 7', devices['Pixel 7']], ['iPhone 14 Pro Max', devices[
       const st = document.querySelector('.stage'), m = st.querySelector('.meta'), rail = st.querySelector('.rail');
       const W = st.clientWidth, H = st.clientHeight, vh = Math.min(H, W * 16 / 9), vw = vh * 9 / 16, top = (H - vh) / 2, left = (W - vw) / 2;
       let worst = [9, ''];
-      for (const e of eps) {
+      // twice: as usual, and with "Tap for sound" in the nugget's place
+      for (const quiet of [false, true]) { document.body.classList.toggle('asnd', quiet); for (const e of eps) {
         m.querySelector('small').textContent = e.top; m.querySelector('h2').textContent = e.title;
         m.querySelector('p').textContent = e.nugget; m.querySelector('.lgchip').style.display = e.langs ? '' : 'none';
-        const y = (m.offsetTop - top) / vh; if (y < worst[0]) worst = [y, e.id];
-      }
+        const y = (m.offsetTop - top) / vh; if (y < worst[0]) worst = [y, e.id + (quiet ? ', Tap for sound' : '')];
+      } }
+      document.body.classList.remove('asnd');
       // the top bar's buttons, series name and season chips (not its fade) must end above the captions' top
       const hb = Math.max(...[...document.querySelectorAll('header.top .act, header.top h1, header.top .seas')].map(n => n.getBoundingClientRect().bottom));
       const sg = document.querySelector('.sug').getBoundingClientRect(), under = sg.width && sg.left <= 0 ? sg.top : innerHeight, ctl = st.querySelector('.ctl').getBoundingClientRect().bottom;

@@ -3,7 +3,7 @@
    can't be reached or doesn't answer. Uses a small copy of the site on this machine: a pretend sign-in and one short
    test video for every episode, so it needs no account, no internet and never touches the live site.
    node production/tools/tv_check.js [--shots DIR]   run the checks (needs Playwright with Chromium, and ffmpeg)
-   node production/tools/tv_check.js --serve 8000    only serve that copy (the Android app's emulator test uses it) */
+   node production/tools/tv_check.js --serve 8000    only serve that copy (the Android app's emulator test and play_check.js use it) */
 const fs = require('fs'), path = require('path'), os = require('os'), http = require('http'), {execFileSync} = require('child_process');
 const ROOT = path.join(__dirname, '..', '..'), arg = k => { const i = process.argv.indexOf(k); return i < 0 ? '' : process.argv[i + 1]; };
 const TYPES = {html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', svg: 'image/svg+xml', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', woff2: 'font/woff2', webm: 'video/webm', webmanifest: 'application/manifest+json'};
@@ -92,7 +92,7 @@ server.listen(0, async () => {
   await key('Escape'); await is('Back goes up to Home', () => location.pathname === '/');
 
   /* the very last page of a season, and every tile that has a language choice */
-  await p.evaluate(() => { sessionStorage.setItem('wotw.play', '1'); location.href = '/season?s=1#ep12'; }); await is('the last episode plays', () => location.hash === '#ep12' && document.querySelector('.stage video')?.currentTime > 0.2);
+  await p.evaluate(() => { location.href = '/season?s=1#ep12'; }); await is('the last episode plays', () => location.hash === '#ep12' && document.querySelector('.stage video')?.currentTime > 0.2);
   await key('ArrowDown'); await key('ArrowUp', 2); ok('the Language button can be reached', /lgb/.test((await at()).cls), await at()); await key('Enter'); await shot('player-language'); await key('Escape');
   await p.evaluate(() => wotwRemote('next')); await is('Next after the last episode shows the season page, ready for OK', () => !!document.activeElement.closest('.fin-s')); await p.waitForTimeout(700); await shot('player-season-end');
   await key('ArrowUp'); await is('up goes back to the episode', () => { const f = document.getElementById('feed'); return Math.round(f.scrollTop / f.clientHeight) === 11; });
@@ -100,7 +100,7 @@ server.listen(0, async () => {
   /* sums to answer (Numbers) */
   const q = JSON.parse(fs.readFileSync(path.join(ROOT, 'num.json'))).find(e => e.quiz && e.video && e.quiz[0].t0 < 100);
   if (q) {
-    await p.evaluate(u => { sessionStorage.setItem('wotw.play', '1'); location.href = u; }, `/season?series=num&s=${q.season || 1}#${q.id}`); await p.waitForFunction(() => document.querySelector('.stage video')?.currentTime > 0.2, null, {timeout: 8000}).catch(() => {});
+    await p.evaluate(u => { location.href = u; }, `/season?series=num&s=${q.season || 1}#${q.id}`); await p.waitForFunction(() => document.querySelector('.stage video')?.currentTime > 0.2, null, {timeout: 8000}).catch(() => {});
     await p.evaluate(t => { document.querySelector('.stage video').currentTime = t; }, q.quiz[0].t0 + 0.5);
     await is('a sum puts the highlight on its answers', () => !!document.activeElement.closest('.qz')); await shot('player-sum');
     await key('ArrowDown', q.quiz[0].ans); await key('Enter'); await is('OK answers it', () => !!document.querySelector('.qzf.ok'));
@@ -161,7 +161,7 @@ server.listen(0, async () => {
   /* a video that won't load: a message that stays, and a Try again that really loads it (WISE-19) */
   const stuck = async (name, ctx, brk, url = '/season?s=1#ep01') => { const q = await ctx.newPage(), qe = []; q.on('pageerror', e => qe.push(e.message)); let broken = true, asked = 0;
     await q.route(brk, r => { asked++; return broken ? r.fulfill({status: 500, contentType: 'application/json', body: '{}'}) : r.fallback(); });
-    await q.addInitScript(() => sessionStorage.setItem('wotw.play', '1')); await q.goto(O + url);
+    await q.goto(O + url);
     const box = q.locator('.stage .netoff'), btn = box.locator('.nrt'), up = await box.waitFor({timeout: 8000}).then(() => true, () => false);
     await q.waitForTimeout(4500); ok(`${name}: the message stays`, up && await box.isVisible() && await btn.textContent() === 'Try again');
     if (SHOTS) await q.screenshot({path: path.join(SHOTS, `stuck-${name.replace(/\W+/g, '-')}.png`)});
@@ -178,5 +178,6 @@ server.listen(0, async () => {
   await p4.unroute('**/__video.webm*'); let cutOff = true; await p4.route('**/__video.webm*', r => cutOff ? r.fulfill({status: 500, body: ''}) : r.fallback());
   await p4.evaluate(() => { const v = document.querySelector('.stage video'); v.src = v.src.split('#')[0] + '?x'; }); await p4.waitForSelector('.netoff'); cutOff = false; await p4.click('#ep01 .ppb');
   ok('phone, breaks in the middle: carries on from the same moment', await p4.waitForFunction(() => { const v = document.querySelector('.stage video'); return !v.paused && v.currentTime > 59 && !document.querySelector('.netoff'); }, null, {timeout: 8000}).then(() => true, () => false), await p4.evaluate(() => document.querySelector('.stage video').currentTime));
-  await p4.close(); await b.close(); server.close(); console.log(`${n - bad} of ${n} checks passed`); process.exit(bad ? 1 : 0);
+  await p4.close();
+  await b.close(); server.close(); console.log(`${n - bad} of ${n} checks passed`); process.exit(bad ? 1 : 0);
 });
