@@ -382,14 +382,21 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
   <div class="card" id="tsCard">
    <h2>Two-step sign-in</h2><span class="hk" id="tsState">Checking…</span>
    <p style="margin-top:8px">Your password or Google opens your account. The admin portal then also asks for a 6-digit code from an app on your phone, so a stolen password isn't enough. It is asked once per device, after each sign-in.</p>
-   <div class="row2" id="tsBtns"><button type="button" class="ts" id="tsOn" hidden>Set it up</button><button type="button" class="ts" id="tsNew" hidden>New recovery codes</button><button type="button" class="ts" id="tsOff" hidden>Switch it off</button></div>
-   <div id="tsCodes" hidden>
-    <p><b>Your recovery codes.</b> Each one lets you in once if you lose your phone. They are shown only now, so save them somewhere that isn't your phone.</p>
-    <pre id="tsList" style="font:600 16px/1.7 ui-monospace,Menlo,monospace;user-select:all"></pre>
-    <div class="row2"><button type="button" class="ts" id="tsCopy">Copy the codes</button></div>
-    <label style="display:flex;gap:10px;align-items:center;margin:14px 0;font-weight:700"><input type="checkbox" id="tsSaved" style="width:22px;height:22px"> I have saved these codes</label>
+   <div id="tsHow" hidden>
+    <p style="margin:0 0 6px"><b>It is off. Setting it up takes 3 minutes:</b></p>
+    <ol style="margin:0 0 14px;padding-left:22px;line-height:1.6"><li>Press the button below. Your <b>8 recovery codes</b> appear right here. They don't exist before that.</li><li>Save them somewhere that isn't your phone.</li><li>Scan a picture with an authenticator app and type its code.</li></ol>
    </div>
-   <form class="inv" id="tsForm" autocomplete="off" novalidate hidden>
+   <p class="tip" id="tsLost" style="margin:0 0 10px" hidden>Can't find your recovery codes? Press <b>New recovery codes</b>: 8 new ones appear here and the old ones stop working.</p>
+   <div class="row2" id="tsBtns"><button type="button" class="sv" id="tsOn" hidden>Set it up: show my 8 recovery codes</button><button type="button" class="ts" id="tsNew" hidden>New recovery codes</button><button type="button" class="ts" id="tsOff" hidden>Switch it off</button></div>
+   <div id="tsCodes" tabindex="-1" style="scroll-margin-top:72px;margin-top:14px;padding:16px;border:3px solid #ffd166;border-radius:18px;background:rgba(255,209,102,.08);outline:none" hidden>
+    <h2 style="color:#ffd166">Save your 8 recovery codes</h2>
+    <p style="margin:6px 0 0">If you lose your phone, one of these lets you in. Each works once. <b>They are shown only now</b>, so save them somewhere that isn't your phone.</p>
+    <pre id="tsList" style="margin:14px 0;font:700 18px/1.8 ui-monospace,Menlo,monospace;white-space:pre-wrap;user-select:all"></pre>
+    <div class="row2"><button type="button" class="ts" id="tsCopy">Copy the codes</button><button type="button" class="ts" id="tsFile">Download as a file</button></div>
+    <div class="row2" style="margin-top:10px"><button type="button" class="sv" id="tsSaved">I have saved them</button></div>
+   </div>
+   <form class="inv" id="tsForm" autocomplete="off" novalidate style="margin-top:16px" hidden>
+    <h2>Now add it to your phone</h2>
     <p style="margin:0">In an authenticator app (Google Authenticator, Microsoft Authenticator and others, all free), add an account and scan this picture. On this same phone, tap <a id="tsLink" style="color:#ffd166">open in my app</a> instead, or type the key <b id="tsKey" style="word-break:break-all"></b></p>
     <img id="tsQr" alt="Picture to scan with your authenticator app" width="200" height="200" style="background:#fff;padding:10px;border-radius:14px">
     <label>The 6-digit code the app shows<input id="tsCode" inputmode="numeric" autocomplete="one-time-code" maxlength="7"></label>
@@ -815,32 +822,36 @@ async function dropFactors(all){ const m = await mfa(), {data, error} = await m.
 async function loadStep(){
  try {
   const s = await window.WOTW_AUTH.secondStep(); $('tsState').textContent = s.on ? `On · ${s.codes} recovery codes left` : 'Off'; $('tsState').className = 'hk' + (s.on ? ' on' : '');
-  $('tsOn').hidden = s.on; $('tsNew').hidden = $('tsOff').hidden = !s.on; $('tsForm').hidden = true;
+  $('tsOn').hidden = $('tsHow').hidden = s.on; $('tsLost').hidden = !s.on; $('tsNew').hidden = $('tsOff').hidden = !s.on; $('tsForm').hidden = true;
  } catch(e){ $('tsState').textContent = 'Could not check'; say('tsOut', e.message, 'err'); }
 }
-async function showCodes(){ $('tsList').textContent = (await call('admin_new_recovery_codes')).join('\n'); $('tsSaved').checked = false; $('tsCodes').hidden = false; }
+async function showCodes(){ $('tsList').textContent = (await call('admin_new_recovery_codes')).join('\n'); $('tsSaved').hidden = false; $('tsCodes').hidden = false; $('tsCodes').scrollIntoView({block: 'start'}); $('tsCodes').focus({preventScroll: true}); }
+function hideCodes(){ $('tsCodes').hidden = true; $('tsList').textContent = ''; }
 $('tsOn').addEventListener('click', async () => {
  $('tsOn').disabled = true; say('tsOut', '');
  try {
   await dropFactors(false); const {data, error} = await (await mfa()).enroll({factorType: 'totp', issuer: 'The Ways of the Wise'}); if (error) throw error;
   FACTOR = data.id; $('tsQr').src = data.totp.qr_code; $('tsKey').textContent = data.totp.secret; $('tsLink').href = data.totp.uri;
-  await showCodes(); $('tsOn').hidden = true; say('tsOut', 'Save the codes and tick the box. Then the picture to scan appears.');
- } catch(e){ say('tsOut', 'Could not start: ' + e.message, 'err'); }
+  $('tsOn').hidden = $('tsHow').hidden = true; await showCodes();
+ } catch(e){ $('tsOn').hidden = $('tsHow').hidden = false; say('tsOut', 'Could not start: ' + e.message, 'err'); }
  $('tsOn').disabled = false;
 });
-$('tsSaved').addEventListener('change', () => { if (!$('tsSaved').checked) return; $('tsCodes').hidden = true; $('tsList').textContent = ''; say('tsOut', ''); if (FACTOR){ $('tsForm').hidden = false; $('tsForm').scrollIntoView({block: 'center'}); } });
-$('tsCopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText('The Ways of the Wise, admin recovery codes\n' + $('tsList').textContent); $('tsCopy').textContent = 'Copied'; } catch(e){ $('tsCopy').textContent = 'Hold the codes to copy them'; } setTimeout(() => { $('tsCopy').textContent = 'Copy the codes'; }, 3000); });
+// while setting up, the codes stay on the page until two-step sign-in is on, so a quick tap here loses nothing
+$('tsSaved').addEventListener('click', () => { say('tsOut', ''); if (!FACTOR) return hideCodes(); $('tsSaved').hidden = true; $('tsForm').hidden = false; $('tsForm').scrollIntoView({block: 'center'}); });
+const codeText = () => 'The Ways of the Wise, admin recovery codes\r\nEach works once, at waysofwise.com/admin\r\n\r\n' + $('tsList').textContent.replace(/\n/g, '\r\n') + '\r\n';
+$('tsFile').addEventListener('click', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([codeText()], {type: 'text/plain'})); a.download = 'ways-of-the-wise-recovery-codes.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000); });
+$('tsCopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(codeText()); $('tsCopy').textContent = 'Copied'; } catch(e){ $('tsCopy').textContent = 'Hold the codes to copy them'; } setTimeout(() => { $('tsCopy').textContent = 'Copy the codes'; }, 3000); });
 $('tsForm').addEventListener('submit', async ev => {
  ev.preventDefault(); $('tsGo').disabled = true;
  const {error} = await (await mfa()).challengeAndVerify({factorId: FACTOR, code: $('tsCode').value.replace(/\D/g, '')}).catch(e => ({error: e}));
  if (error) say('tsOut', 'Not switched on yet: that code is not right. Wait for the next one in the app and try again.', 'err');
- else { FACTOR = ''; $('tsCode').value = ''; $('tsQr').removeAttribute('src'); $('tsKey').textContent = ''; await loadStep(); say('tsOut', 'Two-step sign-in is on. Your other devices were signed out and will ask for a code in the admin portal.', 'ok'); }
+ else { FACTOR = ''; hideCodes(); $('tsCode').value = ''; $('tsQr').removeAttribute('src'); $('tsKey').textContent = ''; await loadStep(); say('tsOut', 'Two-step sign-in is on. Your other devices were signed out and will ask for a code in the admin portal.', 'ok'); }
  $('tsGo').disabled = false;
 });
-$('tsNew').addEventListener('click', async () => { try { await showCodes(); await loadStep(); say('tsOut', 'The old codes no longer work.', 'ok'); } catch(e){ say('tsOut', 'Not changed: ' + e.message, 'err'); } });
+$('tsNew').addEventListener('click', async () => { try { await showCodes(); await loadStep(); say('tsOut', 'These are your new codes. The old ones no longer work.', 'ok'); } catch(e){ say('tsOut', 'Not changed: ' + e.message, 'err'); } });
 $('tsOff').addEventListener('click', async () => {
  const b = $('tsOff'); if (!b.dataset.armed){ b.dataset.armed = 1; b.textContent = 'Tap again to switch off'; setTimeout(() => { delete b.dataset.armed; b.textContent = 'Switch it off'; }, 4000); return; }
- try { await dropFactors(true); await loadStep(); say('tsOut', 'Two-step sign-in is off.', 'ok'); } catch(e){ say('tsOut', 'Not changed: ' + e.message, 'err'); }
+ try { await dropFactors(true); hideCodes(); await loadStep(); say('tsOut', 'Two-step sign-in is off.', 'ok'); } catch(e){ say('tsOut', 'Not changed: ' + e.message, 'err'); }
 });
 /* Robot check: the public site key (supabase/034_robot_check.sql); auth.js uses it on the log-in page */
 const rkFill = k => { $('rkKey').value = k || ''; $('rkState').textContent = k ? 'Site key saved' : 'Off'; $('rkState').className = 'hk' + (k ? ' on' : ''); };
