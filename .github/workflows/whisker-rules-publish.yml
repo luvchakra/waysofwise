@@ -60,6 +60,7 @@ jobs:
             up /tmp/$id.m4a $id.m4a audio/mp4
             up $R/$id.mp4 $id.mp4
             up $R/$id-reel.mp4 reel/$id.mp4
+            python3 production/tools/tidy_rerender.py $id.mp4 reel/$id.mp4
           done
       - name: Publish Hindi dubs
         run: |
@@ -87,6 +88,7 @@ jobs:
             up /tmp/hi-$id.m4a hi/$id.m4a audio/mp4
             up $R/hi-$id.mp4 hi/$id.mp4
             up $R/hi-$id-reel.mp4 reel/hi/$id.mp4
+            python3 production/tools/tidy_rerender.py hi/$id.mp4 reel/hi/$id.mp4
             made+=("$id:hi")
           done
           [ ${#made[@]} = 0 ] || python3 production/tools/hls_batch.py --only "$(IFS=,; echo "${made[*]}")"

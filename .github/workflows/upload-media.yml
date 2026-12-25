@@ -65,6 +65,7 @@ jobs:
           # not Whisker (its captions always sit at the top) and not dubs: episodes in a series folder
           low=(); for key in "${keys[@]}"; do [[ "$key" =~ ^(vedas|science|eng|sci|comp|num|mon)/[^/]+\.mp4$ ]] && low+=("$key"); done
           if [ ${#low[@]} -gt 0 ]; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q numpy; python3 production/tools/caption_times.py publish "${low[@]}"; fi
+          if [ ${#keys[@]} -gt 0 ]; then python3 production/tools/tidy_rerender.py "${keys[@]}"; fi   # the renders are live now
           while IFS= read -r -d '' f; do
             key="${f#upload/}"
             if ! [[ "$key" =~ ^[A-Za-z0-9][A-Za-z0-9_./-]*\.(jpg|webp)$ ]] || [[ "$key" == *..* ]]; then

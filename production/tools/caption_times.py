@@ -13,6 +13,8 @@ and only the times are kept: R2 times/<key>.json, a few hundred bytes instead of
 Whisker needs none: its captions always sit at the top. Needs ffmpeg, numpy, the aws CLI and the R2 env variables."""
 import json, os, subprocess, sys, tempfile
 import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from r2_aws import aws
 
 SW, SH, FPS = 135, 240, 5
 FROM = 0.45      # only captions reaching the lower part matter
@@ -40,10 +42,6 @@ def low(captioned, clean):
         else: spans.append([t, t, y])
     if n < FPS * 5: raise RuntimeError('too few frames compared')
     return {'low': [[round(max(0, a - 0.35), 2), round(b + 0.55, 2), round(y, 3)] for a, b, y in spans]}
-
-
-def aws(*args, check=True):
-    return subprocess.run(['aws', '--endpoint-url', f"https://{os.environ['R2_ACCOUNT_ID']}.r2.cloudflarestorage.com", '--region', 'auto', *args], check=check, capture_output=True, text=True)
 
 
 def etag(key):

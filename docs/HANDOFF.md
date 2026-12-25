@@ -155,8 +155,8 @@ branch, and videos come from R2 through "R2 links" (`production/tools/r2_links.p
 
 **R2** (private bucket `waysofwise-media-apac`, past the 10 GB free tier): `<series>/<id>.mp4`, `hls/`,
 `times/` (when captions sit low), `reel/` (≤2:59 admin copies), `orig/` (replaced originals; Whisker
-`orig/epNN.mp4` must stay), `hi/` (Whisker Hindi). Videos never go in git. Delete render leftovers once published,
-but ask Kunal before bulk deletes. GitHub Actions holds the R2 secrets.
+`orig/epNN.mp4` must stay), `hi/` (Whisker Hindi). Videos never go in git. Publishing deletes its own render leftovers;
+ask Kunal before other bulk deletes. GitHub Actions holds the R2 secrets.
 
 **Site serving**: `/api/video` checks sign-in, paywall and flags, then signs R2 links (180 s); `?hls=1` adds
 `/api/hls` (HMAC-signed playlists, pieces load straight from R2 via bucket CORS). Player `season.html` uses hls.js
