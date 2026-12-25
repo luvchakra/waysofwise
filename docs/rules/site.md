@@ -28,6 +28,8 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   `quiz.js` QUIZ_BOX must match `production/num/framework/num/quiz.py` OPT_BOX.
 - **Downloads only for platform admins, only in the admin portal.** Never add a download button to the player.
   Admin downloads per episode: "With captions" and "Full text" (captions + series, season/episode, title, moral).
+  **Full text is made on request, on the admin's own device** (`fulltext.js`), and no copy is stored (Kunal, 2026-12-25: "Just make
+  them on request"). `production/tools/fulltext_check.js` makes a real one in Chrome on every PR that touches it.
   Where a Reel copy exists (R2 `reel/<key>`), admin downloads give it: **Reel copy must be 2:59 or less**, while the
   website keeps the full-length episode. (2026-12-13, 2026-12-14, 2026-12-19)
 - **Watch offline** keeps videos encrypted inside the app only, "under no circumstances" a download to the device;
@@ -42,6 +44,10 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 - **Cleared history stays cleared on every device** (2026-12-24). Removing from history hides, it doesn't delete: resume points
   and Watched marks stay. The account is changed first (`progress.js hide()`), so the page never says "cleared" when it
   wasn't. An episode shows again only when watched after that. Database: `supabase/030_cleared_history.sql`.
+
+- **A story starts at the viewer's saved place on every device** (2026-12-25). The player asks the account for it as the page opens and
+  waits for the answer (4 s at most) before the first story starts (`SYNCED` in `season.html`). A story only just opened is not
+  sent to the account before that answer, so "0:00" never replaces the saved place (`progress.js`). `journeys.yml` tests both.
 
 ## Members-only locks (Admin → Paywall)
 - Everything is free for now; never lock an episode yourself.
@@ -70,7 +76,7 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 - **Basic, Intermediate and Advanced, not Season 1, 2 and 3** (Kunal 2026-12-23), in the series that follow the school
   classes: Science, English, Computers, Numbers and Money. Everywhere people see them: site, player, admin, Instagram and
   YouTube text, Full text downloads and the closing card. The names live in `config.js` `LEVELS`,
-  `production/tools/fulltext.py` and each kit's `engine.py`. Links, ids and `"season"` in the lists stay numbers. New
+  `admin.html` (Full text) and each kit's `engine.py`. Links, ids and `"season"` in the lists stay numbers. New
   stories and blurbs in these series don't say "Season 1". Science has a fourth one, the short films "How Nature Built It". Whisker, Vedas and Superstitions keep Season N.
 - **One round picture per series** (Kunal 2026-12-22): the leads together, `img/home/<page>.webp` from
   `production/home-cards/make_cards.py`, the same faces as on the share card. Used on the home cards, the shelf headings
@@ -82,6 +88,13 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 - **Every home card says its series at the top** (Kunal 2026-12-23: "Just by looking at the card, it is clear what it is
   about"): a band across the top of the card with Whisker, Veda, Superstitions, English, Science, Computer, Maths or Money
   + "Series" (`.pal .ser` in `index.html`). The count / "new" badge sits below the band, never on it. A new series gets one too.
+- **Every story has an age guide and can be found by search** (2026-12-25, WISE-23). The ages are in one place, `config.js` `AGES`, per season or
+  level: "Ages 6+" means made for about 6 and up. School levels are the lowest class + 5; the others go by how hard the story is and the
+  feelings in it. A new series or season gets its age there, and `/parents#ages` must say the same. It is our own guide: never call it a rating
+  or certificate. Shown on Home, series pages, search and the player (as "6+", which keeps the line short).
+- **Search** (`/search`, `search.js`) runs on the device over the episode lists: what a viewer types or picks is never sent or put in the address,
+  and we never ask a child's age. It opens from the magnifying glass on every browsing page, and a new page gets one too.
+  `production/tools/search_check.js` checks on every PR that each episode has an age and is found by its title.
 - Link preview card: brief and genuine ("Ages 2 to 16 · Free · No ads"). Don't add query tags to share links. When
   the card changes, use a new image filename so WhatsApp refetches.
 - **No Message button** (Kunal 2026-12-22: "remove that feature completely because now the videos are better"; the ending

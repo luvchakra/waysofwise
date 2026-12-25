@@ -204,11 +204,11 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
 .bprog{margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--ink);font-size:14px}
 .bprog button{border:1.5px solid rgba(224,86,107,.5);background:transparent;color:#ffb3bf;border-radius:99px;padding:6px 12px;min-height:34px;font:600 13px/1 Inter,sans-serif;cursor:pointer}
 </style>
-<script src="config.js?v=20261224b"></script>
+<script src="config.js?v=20261225a"></script>
 <script src="gate.js?v=20261224b" data-guard></script>
 <script src="/vendor/supabase.js"></script>
 <script src="auth.js?v=20261224c"></script>
-<script src="admin-upload.js?v=20261223a"></script>
+<script src="admin-upload.js?v=20261225a"></script>
 <link rel="stylesheet" href="/loader.css">
 </head>
 <body>
@@ -1055,7 +1055,8 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const PER = 12;
 let KEY = '', EPS = [], ALL = {}, SER = 'all', saved = {}, flags = {};
 let UPOPEN = new Map(); // episode id -> language of its open Insta / YT panel
-let FULL = new Set(); // episodes with a "Full text" file (text/<key>), from /api/video?list=text
+let MADE = null; // the last "Full text" video made here: {id, blob, name}, so a second tap saves it again without making it again
+let MAKING = null; // {id, label} while one is being made
 const msg = (t, err) => { $('msg').textContent = t; $('msg').className = 'msg' + (err ? ' err' : ''); };
 /* every request gives up after 15 s, so no button or message can hang */
 const timed = (url, opt = {}) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 15000); return fetch(url, {...opt, signal: c.signal}).finally(() => clearTimeout(t)); };
@@ -1086,7 +1087,6 @@ async function open(){
  try { const k = localStorage.getItem('wotw.admin.series'); if (ALL[k]) SER = k; } catch(e){}
  $('series').value = SER; EPS = ALL[SER]; bulkLabel();
  saved = norm(pw); flags = clone(saved);
- api('/api/video?list=text', {cache: 'no-store'}).then(r => r.ok ? r.json() : {ids: []}).then(j => { FULL = new Set(j.ids || []); if (FULL.size) render(); }).catch(() => {});
  $('login').hidden = true; $('panel').hidden = false; $('bar').hidden = false; $('atabs').hidden = false; msg(''); render();
  window.WOTW_OFFERS && window.WOTW_OFFERS.ready(KEY);
 }
@@ -1102,9 +1102,10 @@ function render(){
   return `<button type="button" class="tg${on !== was ? ' chg' : ''}" data-id="${esc(e.id)}" data-kind="${kind}" aria-pressed="${on}" aria-label="${label} of ${esc(e.title)}: ${on ? 'members only' : 'free'}">${label}: ${on ? 'Members' : 'Free'}</button>`; };
  /* downloads live only here, on the admin page; /api/video?download=1 refuses anyone who is not an admin */
  /* Two downloads per episode : "With captions" (the video as it plays) and "Full text"
-    (captions plus series, season and episode, title and moral burned in). No audio-only or caption-free downloads here. */
+    (captions plus series, season and episode, title and moral burned in), made on this device when asked for
+    (fulltext.js); no copy of it is stored. No audio-only or caption-free downloads here. */
  const dlx = e => `<button type="button" class="dlx" data-dl="video" data-id="${esc(e.id)}" aria-label="Download ${esc(e.title)} with captions">&#8595; With captions</button>`
-  + (FULL.has(e.id) ? `<button type="button" class="dlx" data-dl="video" data-v="text" data-id="${esc(e.id)}" aria-label="Download ${esc(e.title)} with full text: captions, title and moral">&#8595; Full text</button>` : '')
+  + `<button type="button" class="dlx" data-full data-id="${esc(e.id)}"${MAKING ? ' disabled' : ''} aria-label="Make and download ${esc(e.title)} with full text: captions, title and moral">${MAKING && MAKING.id === e.id ? esc(MAKING.label) : '&#8595; Full text'}</button>`
   + (window.WOTW_UPLOAD ? `<button type="button" class="dlx" data-up="${esc(e.id)}" aria-expanded="${UPOPEN.has(e.id)}" aria-label="Instagram and YouTube text for ${esc(e.title)}">Insta / YT</button>` : '');
  const upl = e => { if (!UPOPEN.has(e.id) || !window.WOTW_UPLOAD) return ''; const lang = UPOPEN.get(e.id);
   return `<div class="upl">${e.langs && e.langs.hi ? `<div class="lg">${[['en', 'English'], ['hi', 'हिंदी']].map(([k, n]) => `<button type="button" data-uplang="${k}" data-id="${esc(e.id)}" aria-pressed="${lang === k}">${n}</button>`).join('')}</div>` : ''}`
@@ -1123,13 +1124,33 @@ function render(){
 async function download(btn){
  if (btn.disabled) return; const was = btn.innerHTML; btn.disabled = true; btn.textContent = '…';
  try {
-  const r = await api(`/api/video?id=${encodeURIComponent(btn.dataset.id)}&kind=${btn.dataset.dl}&download=1${btn.dataset.v ? '&variant=' + btn.dataset.v : ''}`, {cache: 'no-store'});
+  const r = await api(`/api/video?id=${encodeURIComponent(btn.dataset.id)}&kind=${btn.dataset.dl}&download=1`, {cache: 'no-store'});
   const j = await r.json().catch(() => ({}));
   if (!r.ok || !j.url) throw new Error(j.error || 'error ' + r.status);
   const a = document.createElement('a'); a.href = j.url; a.rel = 'noopener'; document.body.append(a); a.click(); a.remove();
  } catch(e){ msg('Download failed: ' + e.message, true); }
  finally { btn.disabled = false; btn.innerHTML = was; }
 }
+/* "Full text": fetch the episode, draw the words onto it here, save it. About as long as the episode or less; the page must stay open. */
+function fullBtn(label){ MAKING.label = label; document.querySelectorAll(`button[data-full]`).forEach(b => { b.disabled = true; if (b.dataset.id === MAKING.id) b.textContent = label; }); }
+function saveBlob(m){ const u = URL.createObjectURL(m.blob), a = document.createElement('a'); a.href = u; a.download = m.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); }
+async function fullText(id){
+ if (MAKING) return; if (MADE && MADE.id === id) return saveBlob(MADE);
+ const e = ALL.all.find(x => x.id === id); if (!e) return;
+ MAKING = {id, label: ''}; MADE = null; fullBtn('0%'); msg('Making the Full text video on this device. Keep this page open.');
+ try {
+  if (!window.WOTW_FULLTEXT) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'fulltext.js?v=20261225b'; s.onload = ok; s.onerror = () => no(new Error('could not load the video maker')); document.head.append(s); });
+  const r = await api(`/api/video?id=${encodeURIComponent(id)}&kind=video&download=1&variant=text`, {cache: 'no-store'}), j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.url) throw new Error(j.error || 'error ' + r.status);
+  const v = await fetch(j.url); if (!v.ok) throw new Error('the video could not be fetched');
+  const size = +v.headers.get('content-length') || 0, parts = []; let got = 0;
+  for (const rd = v.body.getReader();;){ const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length; if (size) fullBtn(Math.floor(got / size * 20) + '%'); }
+  const blob = await WOTW_FULLTEXT.make(new Blob(parts, {type: 'video/mp4'}), {show: WOTW_UPLOAD.SHOW[e.series], where: `${WOTW.seasonName(e.series, e.s)} · Episode ${e.ep}`, title: e.title, nugget: e.nugget || '', low: j.low}, p => fullBtn(20 + Math.floor(p * 79) + '%'));
+  MADE = {id, blob, name: j.name}; saveBlob(MADE); msg('Full text video saved: ' + e.title);
+ } catch(x){ msg('Full text failed: ' + x.message, true); }
+ finally { MAKING = null; render(); }
+}
+addEventListener('beforeunload', ev => { if (MAKING) ev.preventDefault(); });
 function status(){
  const f = id => (flags[id] || {});
  $('nv').textContent = EPS.filter(e => f(e.id).video).length; $('na').textContent = EPS.filter(e => f(e.id).audio).length; $('nf').textContent = EPS.filter(e => !isLocked(e)).length;
@@ -1148,6 +1169,8 @@ $('list').addEventListener('click', ev => {
  if (ul){ UPOPEN.set(ul.dataset.id, ul.dataset.uplang); render(); return; }
  const up = ev.target.closest('button[data-up]');
  if (up){ const id = up.dataset.up; UPOPEN.has(id) ? UPOPEN.delete(id) : UPOPEN.set(id, 'en'); render(); return; }
+ const fu = ev.target.closest('button[data-full]');
+ if (fu){ fullText(fu.dataset.id); return; }
  const dl = ev.target.closest('button.dlx');
  if (dl){ download(dl); return; }
  const t = ev.target.closest('button.tg'), b = ev.target.closest('button[data-bulk]');

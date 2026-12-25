@@ -1,8 +1,7 @@
 # The Ways of Money (Chavanni the 25-paise coin, Ira and Monty)
 
 Read [../episodes.md](../episodes.md) first. Kit: `production/mon/framework/` (copied from Numbers; keep its audio
-check and 44.1 kHz filters). List: `mon.json`, ids `mon01`..., R2 `mon/<id>.mp4`, `clean/mon/<id>.mp4`,
-`reel/mon/<id>.mp4`. Money and personal finance as stories (finance Olympiads, school books); Chavanni lives in
+check and 44.1 kHz filters). List: `mon.json`, ids `mon01`..., R2 `mon/<id>.mp4`, `reel/mon/<id>.mp4`. Money and personal finance as stories (finance Olympiads, school books); Chavanni lives in
 Nani's gullak. Season 1 (Classes 1 to 5) titles are in `money.html` (`plan`); keep them in step with `mon.json`.
 
 ## Rules
@@ -51,6 +50,6 @@ Nani's gullak. Season 1 (Classes 1 to 5) titles are in `money.html` (`plan`); ke
 - Remake of a live episode: push `publish/mon-*` (ids in
   `rerender/episodes.txt`) → "Money publish" (old files kept at `orig/mon/`), then update `mon.json` `len`.
 - A whole batch of new episodes: "Money publish" works for them too (at most 5 ids a branch), then the `mon.json` PR, then
-  start `hls.yml` and `fulltext.yml` with `only=<ids>`.
+  start `hls.yml` with `only=<ids>`.
 - Publish a new episode: the same `publish/mon-*` branch, then
   a PR with the `mon.json` entry (`added`, no `flag`) and `img/mon/<id>.webp` + `.jpg` (540x960, from `_poster.jpg`).

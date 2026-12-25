@@ -1,0 +1,16 @@
+# The admin page's "Full text" download is made on the device that asks for it (fulltext.js). This makes a real one in
+# Chrome and checks it (production/tools/fulltext_check.js). No keys, no network.
+name: Full text maker
+on:
+  pull_request:
+    paths: ['fulltext.js', 'admin.html', 'vendor/mediabunny*', 'fonts/**', 'production/tools/fulltext_check.js', '.github/workflows/fulltext-check.yml']
+permissions: {contents: read}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: npm i --no-save --no-package-lock --silent playwright@1.56.1
+      - run: node production/tools/fulltext_check.js

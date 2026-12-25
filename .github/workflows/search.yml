@@ -1,0 +1,17 @@
+# Story search and age guide: every published episode is found by its title and has an age (production/tools/search_check.js).
+name: Search and ages
+on:
+  pull_request:
+    paths: ['*.json', 'search.js', 'browse.js', 'config.js', 'production/tools/search_check.js', '.github/workflows/search.yml']
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {lfs: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - run: node production/tools/search_check.js

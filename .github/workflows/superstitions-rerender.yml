@@ -68,7 +68,7 @@ jobs:
       - name: Compare with the live video
         run: |
           EP="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
-          live=science/$ID.mp4; [ "$VARIANT" = clean ] && live=clean/science/$ID.mp4
+          live=science/$ID.mp4;
           d() { ffprobe -v error -show_entries format=duration -of csv=p=0 "$1"; }
           if aws --endpoint-url "$EP" --region auto s3 cp --only-show-errors "s3://$R2_BUCKET/$live" /tmp/live.mp4; then
             echo "Live $live: $(d /tmp/live.mp4) s   New: $(d ../../../result/$ID-$VARIANT.mp4) s"

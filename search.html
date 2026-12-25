@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search stories · The Ways of the Wise</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="site.css">
+<script src="config.js?v=20261225a"></script>
+<script src="gate.js?v=20261224b" data-guard></script>
+<script src="auth.js?v=20261224c"></script>
+<script src="progress.js?v=20261225a"></script>
+<script src="browse.js?v=20261225a"></script>
+<script src="search.js?v=20261225a"></script>
+<style>
+/* Search page: one big box, age buttons, then the stories. Nothing typed or picked here leaves the device. */
+.sbox{display:flex;align-items:center;gap:8px;margin:16px var(--pad) 0;padding:0 6px 0 18px;min-height:54px;border-radius:99px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
+.sbox:focus-within{box-shadow:inset 0 0 0 2px #ffd166}
+.sbox input{flex:1;min-height:50px;border:0;outline:0;background:none;color:var(--ink);font:600 18px/1.2 Inter,sans-serif;-webkit-appearance:none;appearance:none}
+html.tv .sbox input:focus{outline:0!important}html.tv .sbox:focus-within{box-shadow:0 0 0 4px var(--hl)}html.tv .sbox .go:focus{outline-offset:-2px!important}
+.sbox input::placeholder{color:var(--mute);opacity:1}.sbox input::-webkit-search-cancel-button{display:none}
+.sbox button{flex:none;width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;background:none;color:var(--ink);cursor:pointer}
+.sbox .go{background:#ffd166;color:#3a2400}
+.chips button{border-radius:99px;min-height:40px;padding:8px 15px}
+.chips [aria-pressed=true]{background:#ffd166;color:#3a2400}
+.chips b{font:700 14px/1 Inter,sans-serif;color:var(--mute);flex:none}
+.note{margin:0 var(--pad) 14px;color:var(--mute);font-size:14px}
+.sec{margin-top:22px}.sec h2{margin:0 var(--pad) 10px;font:800 20px/1.2 'Baloo 2',sans-serif;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}.sec h2 .age{margin:0}
+.shows{display:grid;gap:10px;padding:0 var(--pad)}@media(min-width:700px){.shows{grid-template-columns:1fr 1fr}}
+.shows a{display:flex;gap:14px;align-items:center;padding:12px;border-radius:20px;background:var(--card);color:inherit;text-decoration:none}.shows a:hover{background:var(--card2)}
+.shows img{flex:none;width:60px;height:60px;border-radius:50%}
+.shows b{display:block;margin-bottom:5px;font:800 18px/1.15 'Baloo 2',sans-serif}
+</style>
+<link rel="manifest" href="/manifest.webmanifest">
+<script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e});</script>
+
+<meta name="theme-color" content="#1a1020">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/img/app/apple-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/app/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ways of Wise">
+<script src="install.js?v=20261215a" defer></script>
+<link rel="stylesheet" href="/loader.css">
+</head>
+<body>
+<header class="appbar"><a class="back" href="/" aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a class="brand" href="/" aria-label="The Ways of the Wise, home"><img src="/img/logo/mark.svg" alt="" width="30" height="30"><span>Search</span></a><nav class="toplinks" aria-label="Site"><a href="/">Home</a><a href="/whisker">Whisker</a><a href="/vedas">Vedas</a><a href="/superstitions">Superstitions</a><a href="/english">English</a><a href="/science">Science</a><a href="/computers">Computers</a><a href="/numbers">Numbers</a><a href="/money">Money</a><a href="/library">Library</a></nav><a class="icon" href="/account" aria-label="Account"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a></header>
+<main class="page" id="top">
+ <form class="sbox" id="f" role="search"><input id="q" type="search" name="q" maxlength="60" placeholder="Moon, ghosts, money&hellip;" aria-label="Search stories" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" id="x" aria-label="Clear" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button class="go" aria-label="Search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16 16"/></svg></button></form>
+ <div class="chips" id="ages" role="group" aria-label="Age"></div>
+ <p class="note" id="note" role="status"></p>
+ <div id="out"><div class="wl" role="status" aria-label="Loading"><img src="/img/logo/mark.svg" alt="" width="60" height="60"></div></div>
+</main>
+<nav class="tabbar" aria-label="Site"><a href="/"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="/whisker"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l4 4h8l4-4v9a8 7 0 01-16 0z"/><circle cx="9" cy="12.5" r="1" fill="currentColor"/><circle cx="15" cy="12.5" r="1" fill="currentColor"/></svg><span>Whisker</span></a><a href="/vedas"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1 6.5-1 9 1 2.5-2 6-2 9-1v13c-3-1-6.5-1-9 1-2.5-2-6-2-9-1z"/><path d="M12 6.5v13"/></svg><span>Vedas</span></a><a href="/superstitions"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.4 9.3A1.8 1.8 0 006.2 21h11.6a1.8 1.8 0 001.6-2.7L14 9V3"/><path d="M7.5 15h9"/></svg><span>Superstitions</span></a><a href="/english"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l4.5-13h1L13 19"/><path d="M4.8 14.5h6.4"/><path d="M15 12.5a3 3 0 106 0v-1a3 3 0 00-6 0zM21 9.5V19"/></svg><span>English</span></a><a href="/science"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><span>Science</span></a><a href="/computers"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Computers</span></a><a href="/numbers"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v6M4 7h6M14 7h6M5 15l4 4M9 15l-4 4M14 16h6M14 19h6"/></svg><span>Numbers</span></a><a href="/money"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 7.5h7M8.5 10.5h7M10 7.5c3.5 0 3.5 6-1.5 6l5 4"/></svg><span>Money</span></a><a href="/library"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M20 7v10"/><path d="M8 9.5l4.5 2.5L8 14.5z" fill="currentColor"/></svg><span>Library</span></a></nav>
+<script>
+{
+const B = window.WOTW_BROWSE, C = window.WOTW, esc = B.esc, $ = id => document.getElementById(id);
+const KEYS = Object.keys(B.SERIES).filter(k => B.SERIES[k].on);
+/* the last search is kept for this tab only, so coming back from a story shows the same list; signing out clears it */
+let S = {q: '', age: 0}; try { S = {...S, ...JSON.parse(sessionStorage.getItem('wotw.search') || '{}')}; } catch(e){}
+const keep = () => { try { sessionStorage.setItem('wotw.search', JSON.stringify(S)); } catch(e){} };
+const n1 = n => `${n} ${n === 1 ? 'story' : 'stories'}`;
+let ALL = null, LISTS = [], find = null;
+$('q').value = S.q;
+$('ages').innerHTML = '<b aria-hidden="true">Age</b>' + [[0, 0, 'All']].concat(C.AGE_BANDS).map(([a, , t]) => `<button type="button" data-a="${a}"${a ? '' : ' aria-label="All ages"'}>${t}</button>`).join('');
+function draw(){
+ const q = $('q').value.trim(), band = C.AGE_BANDS.find(b => b[0] === S.age), fits = e => !band || (e.age >= band[0] && e.age <= band[1]);
+ S.q = q; keep(); $('x').hidden = !$('q').value;
+ for (const b of $('ages').querySelectorAll('button')) b.setAttribute('aria-pressed', +b.dataset.a === (band ? S.age : 0));
+ if (!ALL) return;
+ const grid = l => `<div class="grid">${l.map(e => B.card(e, C.ageLabel(e.series, e.s), {tag: B.tag(e)})).join('')}</div>`;
+ if (q){
+  const r = find(q), l = r.list.filter(fits), more = r.list.length - l.length;
+  $('note').textContent = l.length ? (r.close ? 'Nothing has all of those words. These are close: ' : r.like ? `Showing \u201c${r.like}\u201d: ` : '') + n1(l.length) + (band ? ` for ages ${band[2]}` : '')
+   : more ? `Nothing for ages ${band[2]}, but ${n1(more)} for other ages.` : 'No story found. Try another word, such as moon, cat or money.';
+  $('out').innerHTML = l.length ? grid(l) : more ? '<p class="empty"><button type="button" class="btn acc" data-all>Show all ages</button></p>' : shows();
+ } else if (band){
+  const l = ALL.filter(fits);
+  $('note').textContent = `${n1(l.length)} for ages ${band[2]}. Ages 6+ means made for about 6 and up.`;
+  $('out').innerHTML = LISTS.map((x, i) => [...new Set(x.filter(fits).map(e => e.s))].map(s => `<section class="sec"><h2>${esc(B.SERIES[KEYS[i]].name)} · ${esc(C.seasonName(KEYS[i], s))}<span class="age">${C.ageLabel(KEYS[i], s)}</span></h2><div class="grid">${x.filter(e => e.s === s).map(e => B.card(e, `Episode ${e.ep}`)).join('')}</div></section>`).join('')).join('');
+ } else {
+  $('note').textContent = `Type a word or pick an age. ${n1(ALL.length)} to choose from.`;
+  $('out').innerHTML = shows();
+ }
+}
+const shows = () => `<div class="shows">${KEYS.filter((k, i) => LISTS[i].length).map(k => `<a href="${B.SERIES[k].page}"><img src="${esc(B.SERIES[k].face)}" alt=""><span><b>${esc(B.SERIES[k].name)}</b><span class="age">${C.ageLabel(k)}</span></span></a>`).join('')}</div>`;
+let t; $('q').oninput = () => { clearTimeout(t); t = setTimeout(draw, 120); };
+$('f').onsubmit = ev => { ev.preventDefault(); clearTimeout(t); draw(); const c = $('out').querySelector('.ep'); if (c) c.focus(); else $('q').blur(); };   // closes the phone's keyboard, and moves a TV remote to the first story
+$('x').onclick = () => { $('q').value = ''; draw(); $('q').focus(); };
+$('ages').onclick = ev => { const b = ev.target.closest('button'); if (b){ S.age = +b.dataset.a; draw(); } };
+$('out').onclick = ev => { if (ev.target.closest('[data-all]')){ S.age = 0; draw(); } };
+draw(); if (!S.q && !S.age) $('q').focus({preventScroll: true});
+Promise.all(KEYS.map(B.load)).then(ls => {
+ LISTS = ls; const l = ls.flat().map(e => ({...e, age: C.ageFrom(e.series, e.s)}));
+ LISTS = KEYS.map(k => l.filter(e => e.series === k));
+ if (!l.length){ $('note').textContent = ''; $('out').innerHTML = '<p class="empty">Could not load the stories. Reload the page.</p>'; return; }
+ find = window.WOTW_SEARCH(l, C); ALL = l; draw();
+});
+}
+</script>
+</body>
+</html>

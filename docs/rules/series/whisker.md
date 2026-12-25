@@ -51,8 +51,8 @@ Hindi for Season 1 lives at R2 `hi/` (rule below).
 - Render: push branch `render/whisker-<name>` → workflow "Whisker series-rules render" renders ids in
   `framework/rules-episodes.txt`, puts the videos in R2 `rerender/whisker/` and commits only the poster and timing back.
 - Publish straight after the render (no review step unless Kunal asks): push `publish/whisker-*` with the same ids
-  (a commit without `[skip ci]` on top) → `whisker-rules-publish.yml` (old file kept at `orig/`, `text/`
-  and Reel copies made). Update `episodes.json` `len`.
+  (a commit without `[skip ci]` on top) → `whisker-rules-publish.yml` (old file kept at `orig/`,
+  Reel copy made). Update `episodes.json` `len`.
 - A publish run takes about 8 minutes per episode and stops at 60, so push **at most 5 episodes per publish branch** (two
   branches queue one after the other). Merge the `episodes.json` change (`len`, no `langs`) as the publish starts.
 - **Hindi**: lines `hi ep01` in `rules-episodes.txt` render and publish the Hindi copy (the publish branch must carry `episodes.json` with their `langs`) (R2 `rerender/whisker/hi-ep01.mp4`, then `hi/`, `reel/hi/`

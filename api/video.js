@@ -8,14 +8,11 @@
    code in front of the same name: hi/ep01.mp4, hi/vedas/v01.mp4. Same sign-in and paywall rules as English.
    download=1 is for platform admins only (is_admin, i.e. admin_emails): 403 for anyone else. It answers a link that
    saves the file (Content-Disposition: attachment). Downloads are offered only on the admin page, never in the player.
-   &variant=clean (with download=1) gives the version with no on-screen text, kept under clean/ in front of the same
-   name: clean/ep01.mp4, clean/vedas/v01.mp4, clean/science/wos01.mp4, clean/eng/eng01.mp4, clean/sci/sci01.mp4, clean/comp/cmp01.mp4, clean/num/num01.mp4, clean/mon/mon01.mp4. Answers 404 when there is no clean file yet.
-   &variant=text (with download=1) gives the "Full text" version: the captioned video with the player's words burned in
-   (series, season and episode, title, moral; production/tools/fulltext.py), kept under text/ in front of the same name:
-   text/ep01.mp4, text/vedas/v01.mp4, text/science/wos01.mp4, text/eng/eng01.mp4, text/sci/sci01.mp4, text/comp/cmp01.mp4, text/num/num01.mp4, text/mon/mon01.mp4. 404 when it hasn't been made yet.
-   Admin downloads of an episode that has a Reel copy (R2 reel/<key> and reel/text/<key>, at most 2:59; Whisker
-   series-rules episodes, production/whisker/framework/SERIES-RULES.md) get that copy, named ...-reel.mp4.
-   GET /api/video?list=clean|text (admins only) answers {ids: [...]}: the episodes that have that file.
+   Admin downloads of an episode that has a Reel copy (R2 reel/<key>, at most 2:59) get that copy, named ...-reel.mp4.
+   &variant=text (with download=1) is for the "Full text" download. No such copy is stored (Kunal, 2026-12-25): the admin
+   page makes it on the spot (fulltext.js) from the plain video link answered here: {url, ttl, name, low}. low holds the
+   moments a caption sits low in the picture (R2 times/<key>.json, production/tools/caption_times.py). It starts from the
+   Reel copy for Whisker, whose captions always sit at the top; other series from the full-length video low was made for.
    &hls=1 (video, not downloads): when the episode's adaptive-streaming copy is ready (R2 hls/<base>/, made by the
    "Adaptive streaming" workflow) the answer also has {hls: "/api/hls?..."}, a 30-minute signed link to its playlist
    (lib/hls.js). The player prefers it and keeps {url}, the mp4, as the fallback.
@@ -27,25 +24,9 @@ const HLS = require('../lib/hls.js');
 const TTL = 180; // short-lived: a copied link stops working within minutes; the player fetches a fresh one when needed
 
 const r2 = () => { const E = process.env; return E.R2_ACCOUNT_ID && E.R2_ACCESS_KEY_ID && E.R2_SECRET_ACCESS_KEY && E.R2_BUCKET ? {accountId: E.R2_ACCOUNT_ID, accessKeyId: E.R2_ACCESS_KEY_ID, secret: E.R2_SECRET_ACCESS_KEY, bucket: E.R2_BUCKET} : null; };
-async function variantIds(c, pre){
-  const ids = []; let token = '';
-  for (let page = 0; page < 10; page++){
-    const query = {'list-type': '2', prefix: pre + '/'}; if (token) query['continuation-token'] = token;
-    const r = await fetch(presign({...c, key: '', expires: 60, query})); if (!r.ok) throw new Error('list ' + r.status);
-    const x = await r.text();
-    for (const m of x.matchAll(new RegExp(`<Key>${pre}/(?:vedas/|science/|eng/|sci/|comp/|num/|mon/)?([a-z0-9]+)\\.mp4</Key>`, 'g'))) ids.push(m[1]);
-    const t = /<NextContinuationToken>([^<]+)</.exec(x); if (!t || !/<IsTruncated>true/.test(x)) break; token = t[1].replace(/&amp;/g, '&');
-  }
-  return ids;
-}
 
 module.exports = guard('video', async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
-  if (req.query.list === 'clean' || req.query.list === 'text'){
-    if (!(await isAdmin(req))) return res.status(403).json({error: 'admins only'});
-    const c = r2(); if (!c) return res.status(200).json({ids: []});
-    try { return res.status(200).json({ids: await variantIds(c, req.query.list)}); } catch(e){ return res.status(502).json({error: 'could not list ' + req.query.list + ' files'}); }
-  }
   // only the site's own pages may ask for links: browsers mark cross-site requests, so other sites can't embed or scrape it
   const sfs = req.headers['sec-fetch-site'];
   if (sfs && sfs !== 'same-origin' && sfs !== 'none') return res.status(403).json({error: 'not allowed'});
@@ -69,21 +50,23 @@ module.exports = guard('video', async (req, res) => {
   else if (lock[kind] && await signedIn(req)) return res.status(402).json({error: 'members only', locked: true, kind});
   else if (lock[kind] || !(await signedIn(req))) return res.status(401).json({error: 'join free or sign in to watch', join: true});
   const mp4Sound = !dl && kind === 'audio' && !whisker && (!lock.video || await isMem()); // may watch too: the mp4's own sound
-  const variant = dl && kind === 'video' && ['clean', 'text'].includes(req.query.variant) ? req.query.variant : '';
-  let key = `${variant ? variant + '/' : ''}${lang ? lang + '/' : ''}${vedas ? 'vedas/' : science ? 'science/' : eng ? 'eng/' : sci ? 'sci/' : comp ? 'comp/' : num ? 'num/' : mon ? 'mon/' : ''}${id}.${kind === 'audio' && !mp4Sound ? 'm4a' : 'mp4'}`, E = process.env;
+  const text = dl && kind === 'video' && req.query.variant === 'text';
+  let key = `${lang ? lang + '/' : ''}${vedas ? 'vedas/' : science ? 'science/' : eng ? 'eng/' : sci ? 'sci/' : comp ? 'comp/' : num ? 'num/' : mon ? 'mon/' : ''}${id}.${kind === 'audio' && !mp4Sound ? 'm4a' : 'mp4'}`, E = process.env;
   if (E.R2_ACCOUNT_ID && E.R2_ACCESS_KEY_ID && E.R2_SECRET_ACCESS_KEY && E.R2_BUCKET){
     const head = k => fetch(presign({accountId: E.R2_ACCOUNT_ID, accessKeyId: E.R2_ACCESS_KEY_ID, secret: E.R2_SECRET_ACCESS_KEY, bucket: E.R2_BUCKET, key: k, expires: 60, method: 'HEAD'}), {method: 'HEAD'}).catch(() => null);
     // Reel copy (Kunal 2026-12-19: "when i download from admin portal make it 2 min 59 second"): an episode that runs
-    // past 2:59 on the site can have reel/<key> (and reel/text/<key>), cut to 2:59; admin downloads get that one.
+    // past 2:59 on the site can have reel/<key>, cut to 2:59; admin downloads get that one.
     let reel = false;
-    if (dl && kind === 'video' && variant !== 'clean'){ const h = await head('reel/' + key); if (h && h.status === 200){ key = 'reel/' + key; reel = true; } }
-    const name = `waysofwise-${lang ? lang + '-' : ''}${id}${variant === 'clean' ? '-clean' : variant === 'text' ? '-full-text' : dl && kind === 'video' ? '-captions' : ''}${reel ? '-reel' : ''}.${kind === 'audio' ? 'm4a' : 'mp4'}`;
+    if (dl && kind === 'video' && !(text && !whisker)){ const h = await head('reel/' + key); if (h && h.status === 200){ key = 'reel/' + key; reel = true; } }
+    const name = `waysofwise-${lang ? lang + '-' : ''}${id}${text ? '-full-text' : dl && kind === 'video' ? '-captions' : ''}${reel ? '-reel' : ''}.${kind === 'audio' ? 'm4a' : 'mp4'}`;
     const url = presign({accountId: E.R2_ACCOUNT_ID, accessKeyId: E.R2_ACCESS_KEY_ID, secret: E.R2_SECRET_ACCESS_KEY, bucket: E.R2_BUCKET, key, expires: TTL,
-      disposition: dl ? `attachment; filename="${name}"` : undefined});
+      disposition: dl && !text ? `attachment; filename="${name}"` : undefined});
     if (!dl && kind === 'audio' && !whisker && !mp4Sound){ const h = await head(key);
       if (!h || !h.ok) return res.status(404).json({error: 'the audio of this episode is being prepared', preparing: true}); }
-    if (variant && !reel){ const h = await head(key);
-      if (!h || h.status === 404) return res.status(404).json({error: `no ${variant === 'text' ? 'full text' : 'clean'} version of this episode yet`}); }
+    if (text){
+      let low = []; try { const r = await fetch(presign({...r2(), key: `times/${key.slice(0, -4)}.json`, expires: 60})); if (r.ok) low = (await r.json()).low || []; } catch(e){}
+      return res.status(200).json({url, ttl: TTL, name, low});
+    }
     if (req.query.hls === '1' && kind === 'video' && !dl){
       const base = key.slice(0, -4);
       if (await HLS.ready(base)) return res.status(200).json({url, ttl: TTL, hls: HLS.link(base)});

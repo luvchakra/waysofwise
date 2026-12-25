@@ -45,6 +45,10 @@ img{display:block}
  .toplinks a[aria-current=page]{background:var(--ink);color:var(--bg)}
 }
 
+/* ten links and the search icon on a small computer or a tablet on its side */
+@media(min-width:900px) and (max-width:1199px){.toplinks{gap:0;margin-right:0;flex:none}.toplinks a{padding:8px 7px;font-size:13px}}
+@media(min-width:900px) and (max-width:1023px){html:not(.tv) .appbar .brand span{display:none}}
+
 /* page body */
 .page{max-width:1240px;margin:auto;padding:0 0 32px}
 .wrap{padding:0 var(--pad)}
@@ -100,6 +104,8 @@ img{display:block}
 .btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:99px;padding:10px 18px;font:700 14px/1 Inter,sans-serif;background:var(--ink);color:var(--bg);text-decoration:none;cursor:pointer}
 .btn.acc{background:var(--acc);color:#2b1a1e}
 .btn.ghost{background:rgba(255,255,255,.1);color:var(--ink)}
+/* age guide pill, "Ages 6+" (config.js AGES) */
+.age{display:inline-block;padding:5px 9px;margin-right:8px;border-radius:99px;background:rgba(95,211,166,.16);color:#bff0dc;font:700 12px/1 Inter,sans-serif;white-space:nowrap}
 .empty{color:var(--mute);font-size:15px;padding:0 var(--pad)}
 
 @media(prefers-reduced-motion:reduce){.ep .th img{transition:none}.ep:hover .th img{transform:none}}

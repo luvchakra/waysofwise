@@ -75,8 +75,8 @@ Captions must stay inside the Instagram safe area and off the main picture. The 
 
 ## Clean master (no on-screen text)
 `WOS_CLEAN=1 python3 make.py stories/<ep>.py reel 4` renders the same reel with no titles, captions or cards into
-`out/<id>-clean/<id>.mp4`. Signs and chalk drawn into the art stay. Upload it to R2 `clean/science/<id>.mp4`; the
-admin page then offers "MP4 clean". Upload the captioned one to `science/<id>.mp4`.
+`out/<id>-clean/<id>.mp4`. Signs and chalk drawn into the art stay. It goes to R2
+`rerender/clean/science/<id>.mp4`; publishing reads from it when captions sit low and then deletes it. The captioned one goes live at `science/<id>.mp4`.
 
 ## Re-captioning finished episodes (splice.py)
 `python3 splice.py stories/epNN_x.py finished.mp4 out_dir 4` redraws only the frames that show text, once each, and writes

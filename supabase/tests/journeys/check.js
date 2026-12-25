@@ -47,7 +47,7 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); pr
   await story('Signed out', async () => {
     const p = await phone('visitor');
     await p.goto(O + '/'); await soon('the front page shows the welcome, not the stories', async () => await p.isVisible('#landing') && !(await p.isVisible('#feat')));
-    for (const u of ['/library', '/whisker', '/season?s=1#ep03', '/feedback']){ await p.goto(O + u); await soon(`${u} goes to the log-in page`, () => new URL(p.url()).pathname === '/account', () => at(p)); }
+    for (const u of ['/library', '/whisker', '/search', '/season?s=1#ep03', '/feedback']){ await p.goto(O + u); await soon(`${u} goes to the log-in page`, () => new URL(p.url()).pathname === '/account', () => at(p)); }
     ok('the video link is refused', await p.evaluate(() => fetch('/api/video?id=ep01').then(r => r.status)) === 401);
     await p.context().close();
   });
@@ -92,6 +92,15 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); pr
     await logIn(tab, PEOPLE.asha, 'asha-pass-1'); await soon('the right one leads to Home', home(tab), () => at(tab));
     await soon('the other device knows where to carry on', async () => /Carry on from 1:0/.test(await text(tab, '#fb')), () => text(tab, '#fb'));
     await tab.click('#feat'); await tab.waitForURL(/#ep02$/); await play(tab, 'one tap plays it', 'ep02'); ok('from the same moment', (await film(tab, 'ep02')).t > 60, await film(tab, 'ep02'));
+    // a phone that has never seen the story opens it directly, while the account is slow to answer
+    const p = await phone('Asha, new phone'); await logIn(p, PEOPLE.asha, 'asha-pass-1'); await soon('a new phone logs in', home(p));
+    const saved = () => +S.psql(`select position_s from public.watch_progress where episode_id = 'ep02' and user_id = (select id from auth.users where email = '${PEOPLE.asha}')`);
+    const slow = ms => p.route(/rpc\/my_progress/, async r => { await new Promise(f => setTimeout(f, ms)); await r.continue().catch(() => {}); });
+    const forget = async () => { await p.goto(O + '/terms'); await p.evaluate(() => { localStorage.removeItem('wotw.prog'); localStorage.removeItem('wotw.dirty'); }); };
+    await forget(); await slow(8000); await p.goto(O + '/season?s=1#ep02'); await p.waitForSelector('#ep02 .stage video'); await p.click('#ep02 .tap', {position: {x: 60, y: 200}}); await p.waitForTimeout(500); await p.goto(O + '/terms'); await p.waitForTimeout(1500);
+    ok('opening it and leaving at once keeps the saved place', saved() > 60, saved());
+    await p.unroute(/rpc\/my_progress/); await forget(); await slow(1500); await p.goto(O + '/season?s=1#ep02'); await p.waitForSelector('#ep02 .stage video'); await p.click('#ep02 .tap', {position: {x: 60, y: 200}});
+    await soon('one early tap is enough to play it', async () => { const v = await film(p, 'ep02'); return v.on && v.t > 0.3; }, () => film(p, 'ep02')); ok('from the saved place, not from the start', (await film(p, 'ep02')).t > 60, await film(p, 'ep02')); await p.context().close();
     await tab.goto(O + '/library'); await soon('both stories are in the history', async () => await history(tab) === 2, () => history(tab));
   });
 
@@ -155,6 +164,8 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); pr
   await story('Members-only stories and Pilot invites', async () => {
     await ravi.goto(O + '/admin'); await soon('a viewer can\'t open the admin page', async () => /not an admin/.test(await text(ravi, '#msg')) && !(await ravi.isVisible('#panel')), () => text(ravi, '#msg'));
     await boss.goto(O + '/admin'); await boss.selectOption('#series', 'whisker'); await boss.click('.tg[data-id=ep04][data-kind=video]'); await boss.click('#save'); await soon('an admin locks a video', () => S.psql(`select count(*) from public.paywall where episode_id = 'ep04'`) === '1', () => text(boss, '#dirty'));
+    // this test browser can't write mp4, so the video itself is made in production/tools/fulltext_check.js
+    await boss.click('button[data-full][data-id=ep01]'); await soon('Full text is made on the page, from the stored video', async () => /Full text video saved|up-to-date Chrome/.test(await text(boss, '#msg')), () => text(boss, '#msg')); ok('and the button is ready again', await boss.isEnabled('button[data-full][data-id=ep01]'));
     const got = async (p, id) => p.evaluate(async id => (await fetch('/api/video?id=' + id, {headers: {Authorization: 'Bearer ' + await WOTW_AUTH.token()}})).status, id);
     await ravi.goto(O + '/season?s=1#ep04'); await soon('a free account is told it is for members', async () => /for members/.test(await text(ravi, '#toast')), () => text(ravi, '#toast')); ok('and gets no link to it', await got(ravi, 'ep04') === 402); ok('other stories stay open', await got(ravi, 'ep06') === 200);
     await boss.click('#tabOff'); await boss.fill('#invEmail', PEOPLE.pilot); await boss.selectOption('#invDays', '30'); await boss.click('#invForm [data-go=send]');
