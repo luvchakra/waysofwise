@@ -92,6 +92,15 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); pr
     await logIn(tab, PEOPLE.asha, 'asha-pass-1'); await soon('the right one leads to Home', home(tab), () => at(tab));
     await soon('the other device knows where to carry on', async () => /Carry on from 1:0/.test(await text(tab, '#fb')), () => text(tab, '#fb'));
     await tab.click('#feat'); await tab.waitForURL(/#ep02$/); await play(tab, 'one tap plays it', 'ep02'); ok('from the same moment', (await film(tab, 'ep02')).t > 60, await film(tab, 'ep02'));
+    // a phone that has never seen the story opens it directly, while the account is slow to answer
+    const p = await phone('Asha, new phone'); await logIn(p, PEOPLE.asha, 'asha-pass-1'); await soon('a new phone logs in', home(p));
+    const saved = () => +S.psql(`select position_s from public.watch_progress where episode_id = 'ep02' and user_id = (select id from auth.users where email = '${PEOPLE.asha}')`);
+    const slow = ms => p.route(/rpc\/my_progress/, async r => { await new Promise(f => setTimeout(f, ms)); await r.continue().catch(() => {}); });
+    const forget = async () => { await p.goto(O + '/terms'); await p.evaluate(() => { localStorage.removeItem('wotw.prog'); localStorage.removeItem('wotw.dirty'); }); };
+    await forget(); await slow(8000); await p.goto(O + '/season?s=1#ep02'); await p.waitForSelector('#ep02 .stage video'); await p.click('#ep02 .tap', {position: {x: 60, y: 200}}); await p.waitForTimeout(500); await p.goto(O + '/terms'); await p.waitForTimeout(1500);
+    ok('opening it and leaving at once keeps the saved place', saved() > 60, saved());
+    await p.unroute(/rpc\/my_progress/); await forget(); await slow(1500); await p.goto(O + '/season?s=1#ep02'); await p.waitForSelector('#ep02 .stage video'); await p.click('#ep02 .tap', {position: {x: 60, y: 200}});
+    await soon('one early tap is enough to play it', async () => { const v = await film(p, 'ep02'); return v.on && v.t > 0.3; }, () => film(p, 'ep02')); ok('from the saved place, not from the start', (await film(p, 'ep02')).t > 60, await film(p, 'ep02')); await p.context().close();
     await tab.goto(O + '/library'); await soon('both stories are in the history', async () => await history(tab) === 2, () => history(tab));
   });
 
