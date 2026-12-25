@@ -111,6 +111,9 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   another app), it starts without it and a **Tap for sound** button takes the nugget's place, clear of the captions, until the sound is
   on; any tap or key brings the sound back. A tab opened in the background waits until it is looked at. A story paused, or Share opened,
   while it is still loading stays paused. `production/tools/play_check.js` tests it on phone, computer and TV on every PR.
+- **Sound is on when a video opens** (Kunal, 2026-12-25), unless the viewer switched it off: that choice is kept on the device for every
+  video in every series until they switch it on again (`wotw.mute`). A start without sound that the browser forced (a page that was
+  reloaded, or opened from a link outside the site) is never kept as a choice: the next video tries with sound again.
 - **Few buttons on the video** (Kunal 2026-12-22: "so that there are less buttons on the screen"). The rail holds only
   Sound, Language (dubbed episodes), Audio only, Share and Settings (gear), in that order: Share sits just above the gear. **Full screen** sits at the right end of the
   bottom bar, after the length, and its icon changes while full screen is on, as on YouTube. **Quality, Auto next and Watch
