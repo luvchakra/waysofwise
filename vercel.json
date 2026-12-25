@@ -8,6 +8,20 @@
       "main": true
     }
   },
+  "crons": [
+    {
+      "path": "/api/paywall?fresh=1",
+      "schedule": "10 0 * * *"
+    },
+    {
+      "path": "/api/paywall?fresh=1",
+      "schedule": "10 8 * * *"
+    },
+    {
+      "path": "/api/paywall?fresh=1",
+      "schedule": "10 16 * * *"
+    }
+  ],
   "cleanUrls": true,
   "redirects": [
     {
@@ -16,6 +30,13 @@
         {
           "type": "host",
           "value": "waysofwise.vercel.app"
+        }
+      ],
+      "missing": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "vercel-cron/1.0"
         }
       ],
       "destination": "https://waysofwise.com/:path*",
