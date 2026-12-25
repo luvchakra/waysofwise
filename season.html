@@ -257,8 +257,24 @@ body.fs.calm,body.fs.calm .tap{cursor:none}
 .seas button[aria-pressed=true]{background:var(--ink)!important;color:var(--bg)!important}
 a.act{text-decoration:none;pointer-events:auto;flex:none}
 .top .act{width:44px;height:44px}
-header.top .bk{transition:opacity .3s,visibility .3s}
-/* back arrow always shows, also while a video plays (on a PC there is no swipe back) */
+/* the ways out always show, also while a video plays (on a PC there is no swipe back): Home, bright with a house on it, and all the
+   stories of this series. Wide screens: two big buttons with words in the empty space on the left. Else (and in full screen): two round ones in the bar. */
+.top .gob{flex:none;width:auto;padding:0;gap:8px;justify-content:flex-start;display:flex;pointer-events:auto}
+.gob a{display:flex;align-items:center;justify-content:center;gap:9px;width:44px;height:44px;border-radius:99px;background:rgba(20,10,18,.7);color:#fff;text-decoration:none;font:700 16px/1 Inter,system-ui,sans-serif;white-space:nowrap}
+.gob a svg{flex:none}.gob a span{display:none}
+.gob .hm{background:var(--acc);color:#2b1a1e}
+.gob a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(hover:hover){.gob a:hover{background:#4a3550}.gob .hm:hover{background:#ffb454}}
+@media(max-width:500px){.top>div{gap:8px}.top .gob{gap:6px}.top h1{font-size:17px!important;line-height:1.12!important;white-space:normal;text-wrap:balance}}   /* phones: a long series name takes two lines */
+@media(min-aspect-ratio:6/5){
+ body:not(.fs) .top .gob{position:fixed;left:calc(16px + env(safe-area-inset-left));top:calc(16px + env(safe-area-inset-top));flex-direction:column;align-items:flex-start;gap:12px;max-width:calc((100vw - var(--ph)*.5625)/2 - 28px)}
+ body:not(.fs) .gob a{width:auto;max-width:100%;height:48px;padding:0 20px 0 14px}body:not(.fs) .gob a span{display:block;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+ body:not(.fs) .gob .hm{height:54px;font-size:19px;padding:0 24px 0 16px}
+ body:not(.fs) .gob .bk{background:#342536;border:1.5px solid rgba(246,234,219,.35)}
+}
+@media(min-aspect-ratio:6/5) and (max-height:480px){ /* a phone held sideways: the audio screen takes the whole width, so the round ones again */
+ body.audm:not(.fs) .top .gob{position:static;flex-direction:row;gap:8px;max-width:none}body.audm:not(.fs) .gob a{width:44px;height:44px;padding:0}body.audm:not(.fs) .gob a span{display:none}
+}
 
 /* suggested videos (related episodes at the bottom).
    Upright screens: a row under the player, which gives up at most the empty band a tall phone has below the picture anyway.
@@ -324,7 +340,7 @@ header.top .bk{transition:opacity .3s,visibility .3s}
 <link rel="stylesheet" href="/loader.css">
 </head>
 <body>
-<header class="top"><div><a class="act bk" id="bk" href="/whisker" aria-label="Back to the series"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a><div class="ttl"><h1>The Ways of Whisker</h1><nav class="seas" id="seas" aria-label="Seasons"></nav></div>
+<header class="top"><div><nav class="gob" aria-label="Go back"><a class="hm" href="/" aria-label="Home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a class="bk" id="bk" href="/whisker" aria-label="Back to the series"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>All stories</span></a></nav><div class="ttl"><h1>The Ways of Whisker</h1><nav class="seas" id="seas" aria-label="Seasons"></nav></div>
  <button class="act" id="list" aria-label="All episodes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="4" width="6" height="7" rx="1"/><rect x="14" y="4" width="6" height="7" rx="1"/><rect x="4" y="14" width="6" height="7" rx="1"/><rect x="14" y="14" width="6" height="7" rx="1"/></svg></button></div></header>
 <main class="feed" id="feed"><div class="empty"><div class="wl" role="status" aria-label="Loading"><img src="/img/logo/mark.svg" alt="" width="60" height="60"></div></div></main>
 <i class="vp" id="vp"></i>

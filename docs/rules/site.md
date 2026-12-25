@@ -116,6 +116,11 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   another app), it starts without it and a **Tap for sound** button takes the nugget's place, clear of the captions, until the sound is
   on; any tap or key brings the sound back. A tab opened in the background waits until it is looked at. A story paused, or Share opened,
   while it is still loading stays paused. `production/tools/play_check.js` tests it on phone, computer and TV on every PR.
+- **The way Home is easy to find on every page** (Kunal, 2026-12-25: "very easy to identify, locate, and click ... change it everywhere"): a bright
+  orange button with a house and the word **Home**, first in the top left corner (`.homeb` in `site.css`). On phones the word is dropped only
+  where the bottom tabs already say Home. A new page gets it too. In the player (`.hm`) it always shows, also while a story plays, with
+  **All stories** (the series page) next to it: on wide screens big, with words, in the empty space left of the video; on phones and in full
+  screen two round buttons in the top bar. Not on a TV, whose remote has Back. `play_check.js` and `player_guard.js` test it on every PR.
 - **Sound is on when a video opens** (Kunal, 2026-12-25), unless the viewer switched it off: that choice is kept on the device for every
   video in every series until they switch it on again (`wotw.mute`). A start without sound that the browser forced (a page that was
   reloaded, or opened from a link outside the site) is never kept as a choice: the next video tries with sound again.

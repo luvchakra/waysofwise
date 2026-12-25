@@ -16,7 +16,7 @@ html.tv *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html.tv .hero .bg,html.tv .feat .bg{display:none}
 
 /* browsing pages */
-html.tv .tabbar,html.tv .toplinks,html.tv .back,html.tv .tell,html.tv .getapp,html.tv .foot,html.tv #adm,html.tv #freeNote{display:none!important}
+html.tv .tabbar,html.tv .toplinks,html.tv .back,html.tv .homeb,html.tv .tell,html.tv .getapp,html.tv .foot,html.tv #adm,html.tv #freeNote{display:none!important}
 html.tv .appbar{position:static;height:auto;padding:27px var(--pad) 6px;background:none;border:0}
 html.tv .page{max-width:none}
 html.tv .hi{padding-top:0}
@@ -43,7 +43,7 @@ html.tv #g,html.tv #or,html.tv #magic,html.tv #forgot,html.tv #device,html.tv .a
    Everything but the video fades while it plays (tv.js puts tvui on the body) */
 html.tv .stage{width:100vw;aspect-ratio:auto}
 html.tv .feed,html.tv .stage{background:#000}
-html.tv .shade,html.tv .hint,html.tv .clock,html.tv .skb,html.tv .nudge,html.tv .fsb,html.tv .bk,html.tv .top #list,html.tv .seas,html.tv .lgchip,
+html.tv .shade,html.tv .hint,html.tv .clock,html.tv .skb,html.tv .nudge,html.tv .fsb,html.tv .gob,html.tv .top #list,html.tv .seas,html.tv .lgchip,
 html.tv .rail .snd,html.tv .rail .audb,html.tv .rail .shb,html.tv .qm [data-pip],html.tv .qm [data-off]{display:none!important}
 html.tv .meta,html.tv .rail,html.tv .ctl,html.tv header.top,html.tv .sug{transition:opacity .25s,visibility .25s}
 html.tv body:not(.tvui) .meta,html.tv body:not(.tvui) .rail,html.tv body:not(.tvui) .ctl,html.tv body:not(.tvui) header.top,html.tv body:not(.tvui) .sug{opacity:0!important;visibility:hidden!important}
