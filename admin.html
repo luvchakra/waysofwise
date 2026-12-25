@@ -832,8 +832,8 @@ $('tsOn').addEventListener('click', async () => {
  try {
   await dropFactors(false); const {data, error} = await (await mfa()).enroll({factorType: 'totp', issuer: 'The Ways of the Wise'}); if (error) throw error;
   FACTOR = data.id; $('tsQr').src = data.totp.qr_code; $('tsKey').textContent = data.totp.secret; $('tsLink').href = data.totp.uri;
-  await showCodes(); $('tsOn').hidden = $('tsHow').hidden = true;
- } catch(e){ say('tsOut', 'Could not start: ' + e.message, 'err'); }
+  $('tsOn').hidden = $('tsHow').hidden = true; await showCodes();
+ } catch(e){ $('tsOn').hidden = $('tsHow').hidden = false; say('tsOut', 'Could not start: ' + e.message, 'err'); }
  $('tsOn').disabled = false;
 });
 // while setting up, the codes stay on the page until two-step sign-in is on, so a quick tap here loses nothing
