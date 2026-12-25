@@ -1,0 +1,30 @@
+# One-off (2026-12-25, storage cut): lists the bucket and commits the list to this branch. Never merged to main.
+name: R2 ops 1225
+on:
+  push:
+    branches: ['claude/project-thread-sb4yys']
+    paths: ['ops/r2-1225/request.txt']
+permissions: {contents: write}
+concurrency: {group: r2-ops-1225, cancel-in-progress: false}
+env:
+  R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+  AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+  AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+  B: waysofwise-media-apac
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: List (read-only)
+        run: |
+          set -euo pipefail
+          aws --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" --region auto s3api list-objects-v2 --bucket $B --output json > /tmp/l.json
+          jq -r '.Contents[]? | [.Key,.Size,.LastModified,.ETag] | @tsv' /tmp/l.json | gzip -9 > ops/r2-1225/list.tsv.gz
+          zcat ops/r2-1225/list.tsv.gz | wc -l
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ops/r2-1225 && git commit -qm "R2 list [skip ci]" && git push -q origin "HEAD:$GITHUB_REF_NAME"
