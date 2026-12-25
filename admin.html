@@ -1139,7 +1139,7 @@ async function fullText(id){
  const e = ALL.all.find(x => x.id === id); if (!e) return;
  MAKING = {id, label: ''}; MADE = null; fullBtn('0%'); msg('Making the Full text video on this device. Keep this page open.');
  try {
-  if (!window.WOTW_FULLTEXT) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'fulltext.js?v=20261225a'; s.onload = ok; s.onerror = () => no(new Error('could not load the video maker')); document.head.append(s); });
+  if (!window.WOTW_FULLTEXT) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'fulltext.js?v=20261225b'; s.onload = ok; s.onerror = () => no(new Error('could not load the video maker')); document.head.append(s); });
   const r = await api(`/api/video?id=${encodeURIComponent(id)}&kind=video&download=1&variant=text`, {cache: 'no-store'}), j = await r.json().catch(() => ({}));
   if (!r.ok || !j.url) throw new Error(j.error || 'error ' + r.status);
   const v = await fetch(j.url); if (!v.ok) throw new Error('the video could not be fetched');
