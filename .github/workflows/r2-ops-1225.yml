@@ -1,0 +1,42 @@
+# One-off (2026-12-25, storage cut). Never merged to main.
+name: R2 ops 1225
+on:
+  push:
+    branches: ['claude/project-thread-sb4yys']
+    paths: ['ops/r2-1225/request.txt']
+permissions: {contents: write}
+concurrency: {group: r2-ops-1225, cancel-in-progress: false}
+env:
+  R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+  AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+  AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+  B: waysofwise-media-apac
+  AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+  AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+jobs:
+  real:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && npm i --no-save --no-package-lock --silent playwright@1.56.1
+      - name: Make one real Full text
+        run: |
+          set -euo pipefail
+          s3() { aws --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" --region auto s3 cp --only-show-errors "$@"; }
+          for k in sci/sci05 mon/mon15; do n=$(basename $k)
+            s3 s3://$B/$k.mp4 /tmp/$n.mp4; s3 s3://$B/times/$k.json /tmp/$n.json; s3 s3://$B/text/$k.mp4 /tmp/$n-old.mp4; cat /tmp/$n.json; echo
+            node production/tools/fulltext_check.js /tmp/$n.mp4 /tmp/$n.json /tmp/$n-new.mp4
+            for v in old new; do ffmpeg -v error -y -i /tmp/$n-$v.mp4 -vf "fps=1/20,scale=216:-2,tile=12x1" -frames:v 1 ops/r2-1225/$n-$v.jpg; done
+          done
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ops/r2-1225/*.jpg && git commit -qm "Test pictures [skip ci]" && git push -q origin "HEAD:$GITHUB_REF_NAME"
+  cut:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -c 'import numpy' || pip install -q numpy
+      - run: python3 ops/r2-1225/run.py stamp
+      - run: python3 ops/r2-1225/run.py cut $(grep -q '^delete' ops/r2-1225/request.txt && echo 1 || echo 0)
