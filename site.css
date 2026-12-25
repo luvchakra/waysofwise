@@ -19,9 +19,16 @@ img{display:block}
 .brand{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;font:400 20px/1 'Yatra One',serif;white-space:nowrap;margin-right:auto}
 .brand{min-width:0;overflow:hidden}.brand span{overflow:hidden;text-overflow:ellipsis}
 .brand img{flex:none;width:32px;height:32px;filter:drop-shadow(0 2px 6px rgba(242,133,42,.3))}
-.back{flex:none;width:44px;height:44px;margin-left:-10px;border-radius:50%;display:grid;place-items:center;color:var(--ink)}
+/* the way Home: a bright button with the house and the word, first in the top bar of every page but Home itself. Same look in the player (.hm in season.html) */
+.homeb{flex:none;display:inline-flex;align-items:center;gap:7px;height:44px;margin-left:-6px;padding:0 16px 0 12px;border-radius:99px;background:var(--acc);color:#2b1a1e;text-decoration:none;font:700 16px/1 Inter,system-ui,sans-serif}
+.homeb+.brand{margin-left:4px}
+@media(max-width:560px){.homeb{gap:5px;padding:0 12px 0 9px;font-size:15px}.homeb~.brand img{display:none}
+ .homeb:has(~.toplinks){width:44px;padding:0;justify-content:center}.homeb:has(~.toplinks) span{display:none}} /* pages with the tab bar: Home is written there too, and the page's name needs the room */
+/* one step back, where that isn't Home (feedback, admin) */
+.back{flex:none;display:inline-flex;align-items:center;gap:2px;height:44px;padding:0 14px 0 8px;border-radius:99px;border:1.5px solid rgba(246,234,219,.35);color:var(--ink);text-decoration:none;font:600 15px/1 Inter,system-ui,sans-serif}
 .icon{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink);text-decoration:none}
 .icon:hover,.back:hover{background:rgba(255,255,255,.08)}
+@media(hover:hover){.homeb:hover{background:#ffb454}}
 .toplinks{display:none}
 
 /* bottom tabs (phones) */

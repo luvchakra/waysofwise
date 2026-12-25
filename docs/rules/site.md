@@ -111,6 +111,11 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   another app), it starts without it and a **Tap for sound** button takes the nugget's place, clear of the captions, until the sound is
   on; any tap or key brings the sound back. A tab opened in the background waits until it is looked at. A story paused, or Share opened,
   while it is still loading stays paused. `production/tools/play_check.js` tests it on phone, computer and TV on every PR.
+- **The way Home is easy to find on every page** (Kunal, 2026-12-25: "very easy to identify, locate, and click ... change it everywhere"): a bright
+  orange button with a house and the word **Home**, first in the top left corner (`.homeb` in `site.css`). On phones the word is dropped only
+  where the bottom tabs already say Home. A new page gets it too. In the player (`.hm`) it always shows, also while a story plays, with
+  **All stories** (the series page) next to it: on wide screens big, with words, in the empty space left of the video; on phones and in full
+  screen two round buttons in the top bar. Not on a TV, whose remote has Back. `play_check.js` and `player_guard.js` test it on every PR.
 - **Few buttons on the video** (Kunal 2026-12-22: "so that there are less buttons on the screen"). The rail holds only
   Sound, Language (dubbed episodes), Audio only, Share and Settings (gear), in that order: Share sits just above the gear. **Full screen** sits at the right end of the
   bottom bar, after the length, and its icon changes while full screen is on, as on YouTube. **Quality, Auto next and Watch
