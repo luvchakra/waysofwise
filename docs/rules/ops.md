@@ -23,7 +23,7 @@
 - **Supabase**: migrations are numbered `supabase/NNN_*.sql`. **Apply it to the live database without
   asking** (Kunal, 2026-12-24: the site has no real users yet; "till then, you can do it without asking"). This ends when he
   says the site is going live. Test it on the throwaway database first, count rows before and after, and tell him what changed.
-  Still no spending and no new databases. Route: `curl` to the Supabase API with no Authorization header
+  Still no spending and no new databases (the test site's one is the only exception). Route: `curl` to the Supabase API with no Authorization header
   (`POST https://api.supabase.com/v1/projects/uunbndrocnohsicgiqdm/database/query`, body `{"query": "..."}`; add
   `/read-only` to the path to only look).
 - **Keeping the site awake** (WISE-24, 2026-12-25): Supabase pauses a free project after a quiet week. Three daily calls in
@@ -36,6 +36,9 @@
   `supabase/NNN_*.sql`, checks it with `supabase/tests/checks.sql`, and deletes it. No keys, nothing hosted, no cost.
   Run it before a PR with `sudo bash supabase/tests/run.sh` (3 seconds). A new SQL file must be safe to run twice,
   turn on row-level security, and revoke new functions from `public, anon`; add a check for what it does.
+- **Test site** (Kunal, 2026-12-25): https://waysofwise-test.vercel.app, with its own database, made-up people, and no way to send an
+  email. Ready, but not a required step: changes still go straight to live until Kunal says otherwise. How to use it:
+  [test-site.md](../test-site.md). Never give it live data or a live key.
 - **Main journeys are checked on every PR** (2026-12-24, `.github/workflows/journeys.yml`): `supabase/tests/journeys/check.js`
   joins, logs in, watches, shares, resets a password, saves offline and deletes an account in a real browser, on a throwaway copy of the site with
   Supabase's real sign-in server, database API and our own send-email function. Free, no keys, can't reach the live site.
