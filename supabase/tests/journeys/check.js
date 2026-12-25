@@ -161,6 +161,20 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); pr
     await tab.goto(O + '/library'); await soon('the next person sees their own, empty history', async () => (await text(tab, '#who')).includes(PEOPLE.gita) && await history(tab) === 0, () => text(tab, '#who')); await tab.context().close();
   });
 
+  await story('Sign out, wherever and whoever', async () => {
+    const wide = {width: 1366, height: 768}, small = {width: 320, height: 568}, closed = p => new URL(p.url()).pathname === '/account';
+    const alive = (p, s) => p.evaluate(async t => (await fetch(WOTW.SUPABASE_URL + '/auth/v1/user', {headers: {apikey: WOTW.SUPABASE_KEY, Authorization: 'Bearer ' + t}})).status, s.access_token);
+    for (const [who, email, pw, size, from, pages] of [['a family on a computer', PEOPLE.asha, 'asha-pass-2', wide, '/library', ['/library', '/whisker', '/feedback']], ['a family on a small phone', PEOPLE.asha, 'asha-pass-2', small, '/whisker', ['/library', '/season?s=1#ep01']], ['an admin on a computer', PEOPLE.boss, 'boss-pass-1', wide, '/admin', ['/admin', '/library']], ['an admin on a phone', PEOPLE.boss, 'boss-pass-1', null, '/admin', ['/admin', '/library']]]){
+      const p = await phone(who); if (size) await p.setViewportSize(size); await logIn(p, email, pw); await soon(`${who} logs in`, home(p), () => at(p)); await p.goto(O + from); const s = await session(p), tab2 = await p.context().newPage(); await tab2.goto(O + '/library');
+      await p.click('a[href$="/account"]:visible'); await p.click('#out-b'); await soon('one tap on Sign out shows the log-in form, and nothing of theirs stays', async () => closed(p) && await p.isVisible('#out') && !(await p.inputValue('#email')) && !(await p.evaluate(() => JSON.stringify(localStorage))).includes(email), () => at(p));
+      await soon('the server ended the sign-in too', async () => await alive(p, s) === 403, () => alive(p, s)); await soon('another open tab closes as well', () => closed(tab2), () => at(tab2));
+      for (const u of pages){ await p.goto(O + u); await soon(`${u} asks to log in`, () => closed(p), () => at(p)); } await p.context().close();
+    }
+    const p = await phone('Asha, bad internet'); await logIn(p, PEOPLE.asha, 'asha-pass-2'); await soon('on a connection that hangs', home(p), () => at(p)); await p.goto(O + '/account'); await p.waitForSelector('#out-b');
+    await p.evaluate(() => { WOTW_PROG.tick({id: 'ep01'}, 5, 90); }); await p.route(/\/auth\/v1\/logout|rpc\/save_progress/, () => {}); await p.click('#out-b');
+    await soon('signing out still clears the phone', async () => !(await p.evaluate(() => JSON.stringify(localStorage))).includes(PEOPLE.asha) && await p.isVisible('#out') && !(await p.inputValue('#email')), () => p.evaluate(() => Object.keys(localStorage)), 15000); await p.goto(O + '/library'); await soon('and the library asks to log in', () => closed(p), () => at(p)); await p.context().close();
+  });
+
   await story('Members-only stories and Pilot invites', async () => {
     await ravi.goto(O + '/admin'); await soon('a viewer can\'t open the admin page', async () => /not an admin/.test(await text(ravi, '#msg')) && !(await ravi.isVisible('#panel')), () => text(ravi, '#msg'));
     await boss.goto(O + '/admin'); await boss.selectOption('#series', 'whisker'); await boss.click('.tg[data-id=ep04][data-kind=video]'); await boss.click('#save'); await soon('an admin locks a video', () => S.psql(`select count(*) from public.paywall where episode_id = 'ep04'`) === '1', () => text(boss, '#dirty'));

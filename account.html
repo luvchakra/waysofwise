@@ -123,7 +123,7 @@ button.out{display:block;margin:22px auto 0;min-height:46px;padding:0 22px;borde
 </style>
 <script src="config.js?v=20261225a"></script>
 <script src="/vendor/supabase.js"></script>
-<script src="auth.js?v=20261224c"></script>
+<script src="auth.js?v=20261225a"></script>
 <script src="freenote.js?v=20261215b"></script>
 <script src="gate.js?v=20261224b"></script>
 <script>if(!(window.WOTW_GATE&&WOTW_GATE.in))document.documentElement.classList.add('out')</script>
@@ -428,7 +428,7 @@ $('tvnote').hidden = !document.documentElement.classList.contains('tv');
 setMode(/[?&]mode=signup/.test(location.search) ? 'signup' : /[?&]mode=login/.test(location.search) || localStorage.getItem('wotw.hasAccount') ? 'login' : 'signup');
 A.settings().then(st => { $('g').hidden = !st.google; $('or').hidden = !st.google; if (!st.signup){ $('t-signup').hidden = true; setMode('login'); } });
 // after signing out, load the page afresh so nothing of the viewer is left in this page's memory either
-$('out-b').addEventListener('click', async () => { $('out-b').disabled = true; await A.signOut(); location.replace('/account'); });
+$('out-b').addEventListener('click', async () => { $('out-b').disabled = true; $('out-b').textContent = 'Signing out\u2026'; await A.signOut(); location.replace('/account'); });
 /* Delete my account. Kid-proof on purpose: a small grey link under Sign out opens a panel that says what is removed,
    asks a grown-up sum (a two-digit number times a single digit) and wants DELETE typed. Only then does the red button
    wake up. The server refuses anything but delete_my_account('DELETE') from the signed-in viewer (025_delete_account.sql). */
