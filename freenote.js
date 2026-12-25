@@ -2,27 +2,35 @@
    Calm on the account page all along; on the home page only in the last 7 days and for a while after it ends,
    and it can be closed (it comes back once for the last day). Uses my_account(): tier_name is set while the
    invite is active, tier_until is its end date (kept after it passes, so an ended Pilot can be told too).
-   Payments aren't connected yet, so it only says memberships open soon. */
+   Payments aren't connected yet, so it promises no prices or dates.
+   Everyone is free until 31 March 2027 (Kunal, 2026-12-25): until END no Pilot is told that their free access ends sooner,
+   and every [data-free] element (the notice on Home, the landing page and Account) shows; after it they go by themselves. */
 (function(){
-  const DAY = 864e5;
+  const DAY = 864e5, END = new Date('2027-03-31T18:30:00Z');   // the end of 31 March 2027 in India
+  const now = () => Date.now() < +END;
+  if (!now()){
+    const gone = () => document.querySelectorAll('[data-free]').forEach(e => { e.hidden = true; });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', gone); else gone();
+  }
   const fmt = d => new Date(d).toLocaleDateString(undefined, {day: 'numeric', month: 'long'});
   const PERKS = 'Members get every story in every series, to watch or just listen, new stories as they come out, and never any ads.';
   function info(a){
     if (!a || !a.signed_in || a.is_admin || !a.tier_until) return null;
     const paid = a.membership_status === 'active' && (!a.member_until || new Date(a.member_until) > new Date());
     if (paid) return null;
+    if (now() && new Date(a.tier_until) <= END) return null;
     const until = new Date(a.tier_until), left = Math.ceil((until - Date.now()) / DAY);
     if (a.tier_name && left > 0){
       const stage = left <= 1 ? 'last' : left <= 7 ? 'week' : 'later';
       const title = stage === 'last' ? (until - Date.now() < 12 * 36e5 ? 'Today is your last free day' : 'Your free access ends tomorrow')
         : stage === 'week' ? `Your free access ends in ${left} days` : `Free until ${fmt(until)}`;
-      const body = stage === 'later' ? `Enjoy every story as a Pilot. ${PERKS} Memberships open soon.`
-        : `On ${fmt(until)}, members-only episodes lock again. ${PERKS} Memberships open soon, and we'll let you know.`;
+      const body = stage === 'later' ? `Enjoy every story as a Pilot. ${PERKS}`
+        : `On ${fmt(until)}, members-only episodes lock again. ${PERKS}`;
       return {stage, until: until.toISOString(), title, body};
     }
     if (!a.tier_name && left <= 0 && left > -30)
       return {stage: 'ended', until: until.toISOString(), title: `Your free access ended on ${fmt(until)}`,
-        body: `Thank you for being a Pilot! The free episodes are still here for you. ${PERKS} Memberships open soon, and we'll let you know.`};
+        body: `Thank you for being a Pilot! The free episodes are still here for you. ${PERKS}`};
     return null;
   }
   function css(){
@@ -55,7 +63,7 @@
   }
   /* account page: always, not closable */
   function card(slot, a){ if (!slot) return; slot.innerHTML = ''; const n = info(a); if (!n) return; css(); const d = el(n, false); d.classList.add('oncard'); slot.appendChild(d); }
-  window.WOTW_FREE = {info, banner, card};
+  window.WOTW_FREE = {END, now, info, banner, card};
   // home page: under the greeting, for signed-in viewers
   const hi = document.querySelector('main.page .hi');
   if (hi && window.WOTW_GATE && window.WOTW_GATE.in) banner(hi);

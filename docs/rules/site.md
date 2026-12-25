@@ -56,7 +56,12 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   sent to the account before that answer, so "0:00" never replaces the saved place (`progress.js`). `journeys.yml` tests both.
 
 ## Members-only locks (Admin → Paywall)
-- Everything is free for now; never lock an episode yourself.
+- **Free for everyone until 31 March 2027** (Kunal, 2026-12-25: "Mention clearly that the application is free for use till 31st March 2027, and
+  after that ... any payment plans will be published. So till then we are expecting people to use the applications and enjoy and provide
+  feedback"). Said on the landing page, Home, joining and logging in, Account, Library, the invite page, feedback, `/parents#cost` and `/terms`.
+  Never write a price, "memberships open soon" or an earlier end date. Notices marked `data-free` go away by themselves after that day (`freenote.js`
+  `END`); the plain sentences on the other pages need an edit then. `journeys.yml` tests the notice.
+- Never lock an episode yourself.
 - **Video and audio lock separately, the same way in every series.** Audio only always asks `/api/video` with `kind=audio`, so
   the audio lock counts and a video lock doesn't stop free audio. A viewer who may not watch never gets the mp4, not even
   for its sound: they get an `.m4a` (Whisker has them all; for other series `production/tools/audio_batch.py` makes one only
@@ -116,6 +121,9 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   where the bottom tabs already say Home. A new page gets it too. In the player (`.hm`) it always shows, also while a story plays, with
   **All stories** (the series page) next to it: on wide screens big, with words, in the empty space left of the video; on phones and in full
   screen two round buttons in the top bar. Not on a TV, whose remote has Back. `play_check.js` and `player_guard.js` test it on every PR.
+- **Sound is on when a video opens** (Kunal, 2026-12-25), unless the viewer switched it off: that choice is kept on the device for every
+  video in every series until they switch it on again (`wotw.mute`). A start without sound that the browser forced (a page that was
+  reloaded, or opened from a link outside the site) is never kept as a choice: the next video tries with sound again.
 - **Few buttons on the video** (Kunal 2026-12-22: "so that there are less buttons on the screen"). The rail holds only
   Sound, Language (dubbed episodes), Audio only, Share and Settings (gear), in that order: Share sits just above the gear. **Full screen** sits at the right end of the
   bottom bar, after the length, and its icon changes while full screen is on, as on YouTube. **Quality, Auto next and Watch

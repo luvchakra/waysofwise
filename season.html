@@ -568,7 +568,11 @@ const ageOf = e => window.WOTW.ageFrom(SERIES, seasonOf(e));   // the age guide:
 const ageTag = e => ageOf(e) ? ` · <span aria-label="Ages ${ageOf(e)} and up">${ageOf(e)}+</span>` : '';
 const sName = n => window.WOTW.seasonName(SERIES, n);   // 'Season 1', or 'Basic' (config.js LEVELS)
 const PER = 12, seasonOf = e => VEDAS ? (e.season || 1) : Math.ceil(e.n / PER), epIn = e => VEDAS ? e.n : e.n - (seasonOf(e) - 1) * PER;
-let ALL = [], EPS = [], SEASON = HERE, io = null, cur = -1, muted = false, tt;
+let ALL = [], EPS = [], SEASON = HERE, io = null, cur = -1, tt;
+/* sound is on, unless the viewer switched it off: that choice is kept for every video, until they switch it on again (Kunal, 2026-12-25).
+   A story the browser made start without sound (body.asnd) is not a choice, and is never kept */
+let muted = false; try { muted = localStorage.getItem('wotw.mute') === '1'; } catch(e){}
+const keepSound = () => { try { localStorage.setItem('wotw.mute', muted ? '1' : '0'); } catch(e){} };
 /* A story plays by itself, with sound, as soon as its page opens (Kunal, 2026-12-25); a tap pauses it. Until the first one really
    plays (opening), a page nobody is looking at stays quiet: a tab opened in the background waits until it is looked at. */
 let opening = true;
@@ -636,7 +640,7 @@ const sleepMenu = st => audMenu(st, 'Sleep timer', [[0, 'Off'], [5, '5 minutes']
 /* audio only on or off, for every slide, so the next episode already shows the right screen while swiping */
 function setAudio(on){
  audioMode = on; bgAudio = false; try { localStorage.setItem('wotw.audio', on ? '1' : '0'); } catch(e){}
- if (on){ muted = false; syncSound(); document.getElementById('hint').style.opacity = 0; } else SLEEP = 0;
+ if (on){ muted = false; keepSound(); syncSound(); document.getElementById('hint').style.opacity = 0; } else SLEEP = 0;
  paintAx(); syncAudio(); reopen(); (slide(cur)?.querySelector(on ? '.ppb' : '.audb'))?.focus({preventScroll: true});
 }
 /* ---------- watch progress (progress.js keeps it in the browser and syncs it for signed-in viewers) ---------- */
@@ -765,6 +769,7 @@ function activate(k, opt = {}){
   v = document.createElement('video'); v.poster = e.poster; v.playsInline = true; v.autoPictureInPicture = true;   // Safari floats it by itself when the viewer leaves
   v.setAttribute('controlslist', 'nodownload nofullscreen noremoteplayback'); v.disableRemotePlayback = true; v.draggable = false; // picture-in-picture stays allowed: it shows just the 9:16 video, no page or black sides
  }
+ if (document.body.classList.contains('asnd')){ muted = false; syncSound(); }   // the last one had to start without sound: this one tries with sound again
  v.preload = 'auto'; v.muted = muted;
  st.classList.toggle('aonly', useAudio);
  st.insertBefore(v, st.querySelector('.tap'));
@@ -1140,7 +1145,7 @@ feed.addEventListener('click', ev => {
   if (a === 'sleep') return sleepMenu(st);
   return st.querySelector('.qm[aria-label=Settings]') ? st.querySelector('.qm').remove() : settingsMenu(st); }
  const blu = ev.target.closest('.blu'); if (blu){ blu.setAttribute('aria-expanded', blu.parentNode.classList.toggle('open')); return; }
- if (ev.target.closest('.snd')){ muted = !muted; const v = slide(cur).querySelector('video,audio'); if (v) v.muted = muted; syncSound(); if (v && v.paused) v.play().catch(()=>{}); return; }
+ if (ev.target.closest('.snd')){ muted = !muted; keepSound(); const v = slide(cur).querySelector('video,audio'); if (v) v.muted = muted; syncSound(); if (v && v.paused) v.play().catch(()=>{}); return; }
  const lb = ev.target.closest('.lgm:not(.qm) button');
  if (lb){ const st = slide(k).querySelector('.stage'), e = EPS[k]; st.querySelector('.lgm')?.remove();
   if (lb.dataset.dcaps){ DCAPS = !DCAPS; try { localStorage.setItem('wotw.dcaps', DCAPS ? '1' : '0'); } catch(err){} dubCaps(st, e, langOf(e)); toast(DCAPS ? 'Captions on.' : 'Captions off.'); return; }

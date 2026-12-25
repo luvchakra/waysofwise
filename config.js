@@ -64,7 +64,7 @@ window.WOTW = {
     pilot:  {e: '\u{1F680}', label: 'Pilot',  c: '#a594ff', about: 'You are one of our first testers. Every episode is open for you.'},
     member: {e: '\u2B50',    label: 'Member', c: '#f6a540', about: 'Thank you for being a member. Every episode is open.'},
     family: {e: '\u{1F3E1}', label: 'Family', c: '#ff8fb1', about: 'Your family membership opens every episode.'},
-    free:   {e: '\u{1F331}', label: 'Free',   c: '#6fd3c4', about: 'Free episodes are open for you. Memberships open soon.'}
+    free:   {e: '\u{1F331}', label: 'Free',   c: '#6fd3c4', about: 'Free episodes are open for you.'}
   };
   C.tierKey = function(a){
     if (!a || !a.signed_in) return '';
