@@ -101,9 +101,10 @@ unless Kunal asks for that episode.
 audio clean, length. 6. **Publish straight to the website** (Kunal, 2026-12-19: "from now on directly upload to website
 unless i say otherwise"); hold back only if he asks for a review first. 7. Share the phone copy with Kunal so he can
 watch it. Keep the old file at R2 `orig/`. 8. New episode: series JSON entry with
-`"added"` and no `"flag"` (Kunal 2026-12-19: no feature flag on new episodes unless he asks). 9. After replacing any mp4, the HLS and Full text copies must
-rebuild (their workflows run after every publish workflow; dispatch with `only=<ids> force=true` if not), and
+`"added"` and no `"flag"` (Kunal 2026-12-19: no feature flag on new episodes unless he asks). 9. After replacing any mp4, the HLS copy must
+rebuild (its workflow runs after every publish workflow; dispatch with `only=<ids> force=true` if not), and
 Whisker's audio-only `<id>.m4a` must be cut from the new video. Update the series JSON `"len"` to the new video.
 Then run the **Media audit** (push a branch `audit/<name>`; report lands on that branch as `media-audit.md`): every
-copy (mp4, clean, Full text, HLS, Reel, m4a) must match the newest mp4 and the JSON length.
+copy (mp4, HLS, Reel, m4a, caption times) must match the newest mp4 and the JSON length.
+The render without captions is still made: publishing reads from it when captions sit low, then deletes it.
 10. Every fix to one episode goes into the series framework so future episodes get it.

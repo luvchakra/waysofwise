@@ -5,7 +5,8 @@
 #    "R2 links" (production/tools/r2_links.py, "put rerender/vedas/s5e01.mp4").
 # 2. Make a branch named media/<anything> from main with upload/keys.txt, one live key per line:
 #      vedas/s5e01.mp4          copies rerender/vedas/s5e01.mp4       -> vedas/s5e01.mp4
-#      clean/vedas/s5e01.mp4    copies rerender/clean/vedas/s5e01.mp4 -> clean/vedas/s5e01.mp4
+#    Don't list clean/ keys: the caption-free render stays at rerender/clean/<key> and is used once, to note when captions
+#    sit low (times/<key>.json, production/tools/caption_times.py), and then deleted.
 #    Posters (.jpg, .webp) may still be committed under upload/, laid out like their R2 keys.
 # 3. Push the branch. A key that is already live is refused, so an episode can't be replaced by accident (the
 #    "... publish" workflows do replacements). Then delete the media/ branch; never merge it.
@@ -50,7 +51,7 @@ jobs:
           keys=(); if [ -f upload/keys.txt ]; then mapfile -t keys < <(sed 's/#.*//; s/[[:space:]]//g' upload/keys.txt | grep -v '^$' || true); fi
           # check everything first, so a mistake stops the run before anything goes live
           for key in "${keys[@]}"; do
-            if ! [[ "$key" =~ ^[A-Za-z0-9][A-Za-z0-9_./-]*\.(mp4|m4a)$ ]] || [[ "$key" == *..* ]] || [[ "$key" == rerender/* ]]; then echo "::error::unexpected key: $key"; exit 1; fi
+            if ! [[ "$key" =~ ^[A-Za-z0-9][A-Za-z0-9_./-]*\.(mp4|m4a)$ ]] || [[ "$key" == *..* ]] || [[ "$key" == rerender/* ]] || [[ "$key" == clean/* ]]; then echo "::error::unexpected key: $key"; exit 1; fi
             has "rerender/$key" || { echo "::error::rerender/$key is not in R2"; exit 1; }
             if has "$key"; then echo "::error::$key is already live. Not overwriting it."; exit 1; fi
           done
@@ -61,6 +62,9 @@ jobs:
             [ "$(size "$key")" = "$(size "rerender/$key")" ] || { echo "::error::$key size mismatch after copy"; exit 1; }
             echo "Live $key ($(size "$key") bytes)"; n=$((n+1))
           done
+          # not Whisker (its captions always sit at the top) and not dubs: episodes in a series folder
+          low=(); for key in "${keys[@]}"; do [[ "$key" =~ ^(vedas|science|eng|sci|comp|num|mon)/[^/]+\.mp4$ ]] && low+=("$key"); done
+          if [ ${#low[@]} -gt 0 ]; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q numpy; python3 production/tools/caption_times.py publish "${low[@]}"; fi
           while IFS= read -r -d '' f; do
             key="${f#upload/}"
             if ! [[ "$key" =~ ^[A-Za-z0-9][A-Za-z0-9_./-]*\.(jpg|webp)$ ]] || [[ "$key" == *..* ]]; then

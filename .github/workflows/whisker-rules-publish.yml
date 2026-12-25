@@ -2,13 +2,12 @@
 # Push a branch named publish/whisker-<anything> with the ids in rules-episodes.txt. The videos come from R2
 # rerender/whisker/<id>.mp4 and <id>-reel.mp4 (put there by "Whisker series-rules render"), never from git. For each id with both files:
 #   - the live R2 <id>.mp4 is kept once at orig/<id>.mp4, then replaced by the new video (the site plays it)
-#   - text/<id>.mp4 ("Full text" download) is made again from it
-#   - reel/<id>.mp4 and reel/text/<id>.mp4 get the 2:59 Reel copy; /api/video serves reel/ for admin downloads
+#   - reel/<id>.mp4 gets the 2:59 Reel copy; /api/video serves reel/ for admin downloads (the admin page makes "Full text" from it on request)
 #   - <id>.m4a (the player's audio-only mode) is cut from the new video; the old one is kept once at orig/<id>.m4a
 # (s3api copy-object, not s3 cp: R2 has no object tags, and s3 cp asks for them when it copies inside R2.)
 # A file already in R2 with the same size is not uploaded again, so re-pushing a publish branch only fills gaps.
 # "hi ep01" lines publish the Hindi dub (rerender/whisker/hi-ep01.mp4 + -reel.mp4) to hi/<id>.mp4, hi/<id>.m4a and reel/hi/<id>.mp4,
-# and make its HLS copy in the same run (dubs have no Full text copies). Merge its "langs" entry in episodes.json to main
+# and make its HLS copy in the same run. Merge its "langs" entry in episodes.json to main
 # only after this run is green: that entry is what shows the language button, and older Hindi files may sit in R2.
 # The HLS copy is re-made by "Adaptive streaming", which runs after this workflow.
 # Kunal 2026-12-19: "keep it like that, when i download from admin portal make it 2 min 59 second".
@@ -31,7 +30,7 @@ jobs:
       AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q pillow numpy
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Publish
         run: |
           set -euo pipefail
@@ -60,15 +59,7 @@ jobs:
             ffmpeg -v error -y -i $R/$id.mp4 -vn -c:a copy -movflags +faststart /tmp/$id.m4a
             up /tmp/$id.m4a $id.m4a audio/mp4
             up $R/$id.mp4 $id.mp4
-            # Full text copies: made again only when missing or older than the video they come from
-            mt() { aws --endpoint-url "$EP" --region auto s3api head-object --bucket "$R2_BUCKET" --key "$1" --query LastModified --output text 2>/dev/null | xargs -I{} date -d {} +%s || echo 0; }
-            if [ "$(mt text/$id.mp4)" -le "$(mt $id.mp4)" ]; then
-              python3 production/tools/fulltext.py $id $R/$id.mp4 /tmp/$id-text.mp4; up /tmp/$id-text.mp4 text/$id.mp4
-            else echo "text/$id.mp4 already newer than the video"; fi
             up $R/$id-reel.mp4 reel/$id.mp4
-            if [ "$(mt reel/text/$id.mp4)" -le "$(mt reel/$id.mp4)" ]; then
-              python3 production/tools/fulltext.py $id $R/$id-reel.mp4 /tmp/$id-reel-text.mp4; up /tmp/$id-reel-text.mp4 reel/text/$id.mp4
-            else echo "reel/text/$id.mp4 already newer than the Reel"; fi
           done
       - name: Publish Hindi dubs
         run: |

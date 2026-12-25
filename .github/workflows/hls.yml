@@ -1,7 +1,7 @@
-# Makes the adaptive-streaming (HLS) copy of every episode (360p / 540p / full size, 4-second pieces) and puts it in
+# Makes the adaptive-streaming (HLS) copy of every episode (360p and full size, 4-second pieces) and puts it in
 # R2 hls/<base>/ (production/tools/hls_batch.py). The player (season.html) switches to it on its own once an
 # episode's master.m3u8 is there; until then, and as a fallback, it plays the mp4.
-# Uses the same R2 secrets as "Full text videos". Each run re-makes only episodes whose mp4 is newer than their HLS
+# Each run re-makes only episodes whose mp4 is newer than their HLS
 # copy, so replaced episodes (e.g. a Whisker redraw) catch up on their own. "force" re-makes regardless.
 # The "plan" job looks for out-of-date episodes first; the encoding machines start only for the shards that have one.
 # Its "cors" step lets the site's own pages read from the bucket (GET/HEAD with Range, origin waysofwise.com only), so

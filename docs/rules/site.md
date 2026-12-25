@@ -28,6 +28,8 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   `quiz.js` QUIZ_BOX must match `production/num/framework/num/quiz.py` OPT_BOX.
 - **Downloads only for platform admins, only in the admin portal.** Never add a download button to the player.
   Admin downloads per episode: "With captions" and "Full text" (captions + series, season/episode, title, moral).
+  **Full text is made on request, on the admin's own device** (`fulltext.js`), and no copy is stored (Kunal, 2026-12-25: "Just make
+  them on request"). `production/tools/fulltext_check.js` makes a real one in Chrome on every PR that touches it.
   Where a Reel copy exists (R2 `reel/<key>`), admin downloads give it: **Reel copy must be 2:59 or less**, while the
   website keeps the full-length episode. (2026-12-13, 2026-12-14, 2026-12-19)
 - **Watch offline** keeps videos encrypted inside the app only, "under no circumstances" a download to the device;
@@ -70,7 +72,7 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 - **Basic, Intermediate and Advanced, not Season 1, 2 and 3** (Kunal 2026-12-23), in the series that follow the school
   classes: Science, English, Computers, Numbers and Money. Everywhere people see them: site, player, admin, Instagram and
   YouTube text, Full text downloads and the closing card. The names live in `config.js` `LEVELS`,
-  `production/tools/fulltext.py` and each kit's `engine.py`. Links, ids and `"season"` in the lists stay numbers. New
+  `admin.html` (Full text) and each kit's `engine.py`. Links, ids and `"season"` in the lists stay numbers. New
   stories and blurbs in these series don't say "Season 1". Science has a fourth one, the short films "How Nature Built It". Whisker, Vedas and Superstitions keep Season N.
 - **One round picture per series** (Kunal 2026-12-22): the leads together, `img/home/<page>.webp` from
   `production/home-cards/make_cards.py`, the same faces as on the share card. Used on the home cards, the shelf headings

@@ -4,12 +4,12 @@
 const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..', '..');
 Object.assign(process.env, {R2_ACCOUNT_ID: 'acc', R2_ACCESS_KEY_ID: 'k', R2_SECRET_ACCESS_KEY: 's', R2_BUCKET: 'b'});
 const shared = require(path.join(root, 'lib/shared.js'));
-let locks = {}, who = 'out', haveM4a = true;
+let locks = {}, who = 'out', haveM4a = true, boss = false;
 shared.getPaywall = async () => locks; shared.signedIn = async () => who !== 'out'; shared.isMember = async () => who === 'member';
-shared.isAdmin = async () => false; shared.flaggedOff = async () => false;
-global.fetch = async u => { const ok = !/\.m4a\?/.test(String(u)) || haveM4a; return {ok, status: ok ? 200 : 404}; };
+shared.isAdmin = async () => boss; shared.flaggedOff = async () => false;
+global.fetch = async u => { if (/\/times\//.test(String(u))) return {ok: true, status: 200, json: async () => ({low: [[1, 2, 0.7]]})}; const ok = !/\.m4a\?/.test(String(u)) || haveM4a; return {ok, status: ok ? 200 : 404}; };
 const api = require(path.join(root, 'api/video.js'));
-const ask = (id, kind) => new Promise((ok, no) => { const r = {setHeader(){}, status(c){ this.c = c; return this; }, json(j){ ok({status: this.c, ...j}); }}; Promise.resolve(api({query: {id, kind}, headers: {}}, r)).catch(no); });
+const ask = (id, kind, more = {}) => new Promise((ok, no) => { const r = {setHeader(){}, status(c){ this.c = c; return this; }, json(j){ ok({status: this.c, ...j}); }}; Promise.resolve(api({query: {id, kind, ...more}, headers: {}}, r)).catch(no); });
 
 let bad = 0, n = 0; const is = (what, got, want) => { n++; if (got !== want){ bad++; console.error(`FAIL ${what}: got ${got}, want ${want}`); } };
 const file = r => r.status === 200 ? r.url.split('?')[0].split('.').pop() : r.preparing ? 'preparing' : String(r.status);
@@ -25,6 +25,12 @@ const file = r => r.status === 200 ? r.url.split('?')[0].split('.').pop() : r.pr
     }
     if (!W){ locks = {[id]: {video: true}}; who = 'free'; haveM4a = false; is(`${id}, free audio not made yet`, file(await ask(id, 'audio')), 'preparing'); haveM4a = true; }
   }
+  // "Full text" is made on the admin's device: the plain video (the Reel for Whisker) and when captions sit low
+  locks = {}; who = 'member'; const T = {download: '1', variant: 'text'};
+  is('full text, not an admin', (await ask('num01', 'video', T)).status, 403); boss = true;
+  const x = await ask('num01', 'video', T), y = await ask('ep01', 'video', T), key = r => r.url.split('?')[0].split('/b/')[1];
+  is('full text starts from the full video', key(x), 'num/num01.mp4'); is('with the caption times', JSON.stringify(x.low), '[[1,2,0.7]]'); is('and its file name', x.name, 'waysofwise-num01-full-text.mp4');
+  is('Whisker from its Reel copy', key(y), 'reel/ep01.mp4'); is('With captions is the Reel copy', key(await ask('num01', 'video', {download: '1'})), 'reel/num/num01.mp4'); boss = false;
   const season = fs.readFileSync(path.join(root, 'season.html'), 'utf8'), admin = fs.readFileSync(path.join(root, 'admin.html'), 'utf8');
   const cut = (a, b) => { const i = season.indexOf(a); return season.slice(i, season.indexOf(b, i)); };
   // the player's own videoUrl and lockMsg, for an episode that has no "audio" field

@@ -16,7 +16,7 @@ const IMAGES = {
   auth: ['supabase/gotrue:v2.200.0', 'public.ecr.aws/supabase/gotrue:v2.200.0'],
   rest: ['postgrest/postgrest:v14.1', 'public.ecr.aws/supabase/postgrest:v14.1']
 };
-const TYPES = {html: 'text/html; charset=utf-8', js: 'text/javascript', css: 'text/css', json: 'application/json', svg: 'image/svg+xml', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', ico: 'image/x-icon', woff2: 'font/woff2', webm: 'video/webm', webmanifest: 'application/manifest+json'};
+const TYPES = {html: 'text/html; charset=utf-8', js: 'text/javascript', mjs: 'text/javascript', css: 'text/css', json: 'application/json', svg: 'image/svg+xml', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', ico: 'image/x-icon', woff2: 'font/woff2', webm: 'video/webm', webmanifest: 'application/manifest+json'};
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const freePort = () => new Promise(ok => { const s = net.createServer().listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => ok(p)); }); });
 const docker = (args, input) => execFileSync('docker', args, {input, encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'], maxBuffer: 1e8});

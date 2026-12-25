@@ -437,7 +437,7 @@ async function videoUrl(e, kind, lang = 'en'){
  if (!r.ok) throw {code: 'locked', status: r.status, preparing: !!(await r.json().catch(() => ({}))).preparing};
  const j = await r.json(); vcache[key] = {url: j.url, exp: Date.now() + ((j.ttl || 300) - 30) * 1000}; return j.url;
 }
-/* Adaptive streaming (HLS): each episode also comes in 2-3 quality levels (360p, 540p, full size) cut into 4-second
+/* Adaptive streaming (HLS): each episode also comes in 2 quality levels (360p and full size) cut into 4-second
    pieces, and the player moves between them as the connection changes, so slow networks don't stall. /api/video?hls=1
    answers {url (the mp4), hls (a signed playlist link)}; hls is missing until the episode's copy has been made.
    Safari (iPhone, iPad, Mac) plays HLS itself; elsewhere the small hls.js library (vendor/hls.light.min.js, loaded
@@ -464,9 +464,10 @@ async function streamOf(e, lang = 'en'){
 function dropHls(m){ if (m && m._hls){ try { m._hls.destroy(); } catch(err){} m._hls = null; } }
 /* Quality, as on YouTube: Auto (recommended: follows the connection and the screen size), Higher picture quality
    (the largest level), Data saver (360p), or Advanced (a fixed resolution). Remembered on this device (wotw.quality:
-   auto | high | saver | 360 | 540 | 720 | 1080). Safari plays Auto itself; a fixed pick there uses hls.js when the
-   browser supports it. Levels are named by the picture's short side (portrait 540 x 960 is "540p"). */
+   auto | high | saver | 360 | 720 | 1080). Safari plays Auto itself; a fixed pick there uses hls.js when the
+   browser supports it. Levels are named by the picture's short side (portrait 1080 x 1920 is "1080p"). */
 let QPREF = 'auto'; try { QPREF = localStorage.getItem('wotw.quality') || 'auto'; } catch(e){}
+if (QPREF === '540') QPREF = 'auto'; // that level is gone (Kunal, 2026-12-25)
 const QNAMES = {auto: 'Auto', high: 'Higher picture quality', saver: 'Data saver'};
 const qPrefName = () => QNAMES[QPREF] || QPREF + 'p';
 const qSide = l => Math.min(l.width || l.height || 0, l.height || l.width || 0);

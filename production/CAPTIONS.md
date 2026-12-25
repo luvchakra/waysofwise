@@ -82,8 +82,8 @@ Run it on every new or re-rendered episode before upload.
 ## "Full text" copies (admin download)
 
 The admin page offers two downloads per episode: **With captions** (`<key>`, the video as it plays) and
-**Full text** (`text/<key>`): the captioned video with the player's words burned in: series name,
+**Full text**, made on the spot by the admin's own device (`fulltext.js`, nothing stored): the captioned video with the player's words burned in: series name,
 "Season N · Episode N", title (Yatra One) and moral (Kalam Bold), bottom-left on a dark fade, inside the
-text area (ends at 78%, words within tall_phone x). Made by `production/tools/fulltext.py <id> captioned.mp4 out.mp4
-[--clean clean.mp4]`; with the clean copy it fades the block out whenever a caption sits in the low slots.
-The "Full text videos" workflow runs every 2 hours and re-makes any episode whose captioned or clean video in R2 is newer than its Full text copy.
+text area (ends at 78%, words within tall_phone x). The block fades out whenever a caption sits in
+the low slots. The times come from R2 `times/<key>.json`, which publishing makes from the caption-free render
+(`production/tools/caption_times.py`) before deleting that render.

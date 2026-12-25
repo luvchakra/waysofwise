@@ -136,7 +136,7 @@ Behind flags right now: none that are off (Science's `sci-season1` is on; `num-s
 
 **Pipeline per episode** (`docs/rules/episodes.md` §7): read rules → write story + narration → make missing voice lines
 (ElevenLabs) → render on GitHub Actions → checks (scene check 0, caption guard, safe zones, audio check, length) →
-publish → phone copy to Kunal → JSON `len` (+ `added`, `flag` if new) → HLS + Full text rebuild → media audit.
+publish → phone copy to Kunal → JSON `len` (+ `added`, `flag` if new) → HLS rebuild → media audit.
 
 **Workflows** (`.github/workflows/`, all on `main`):
 
@@ -147,14 +147,14 @@ publish → phone copy to Kunal → JSON `len` (+ `added`, `flag` if new) → HL
 | Superstitions | `superstitions-rerender.yml` (`render/superstitions-*`) | `superstitions-publish.yml` |
 | Computers | `comp-blockpur.yml` on the kit branch (renders ids in `episodes.txt`; `[skip ci]` skips) | `comp-publish.yml` (`publish/comp-*`), new episodes and remakes |
 | Vedas | Duet's own pipeline (`production/vedas/`) | — |
-| All | `hls.yml` (HLS 360p/540p/full; runs after every publish and every 6 hours, starting machines only when an episode is out of date, or dispatch `only=<ids> force=true`), `fulltext.yml` (admin "Full text" copy), `media-audit.yml` (push `audit/<name>`; report committed back), `caption-guard.yml`, `hindi-guard.yml`, `rules-docs.yml`, `hindi-earcheck.yml`, `num-phone.yml` (phone copies) | |
+| All | `hls.yml` (HLS 360p and full; runs after every publish and every 6 hours, starting machines only when an episode is out of date, or dispatch `only=<ids> force=true`), `media-audit.yml` (push `audit/<name>`; report committed back), `caption-guard.yml`, `hindi-guard.yml`, `rules-docs.yml`, `hindi-earcheck.yml`, `num-phone.yml` (phone copies) | |
 
 Gotchas: pushing the trigger file again cancels a running render (cancel-in-progress). A workflow needs to be on
 `main` to be dispatched. Cloud containers can't download Actions artifacts; workflows commit small results (posters, timings) back to the
 branch, and videos come from R2 through "R2 links" (`production/tools/r2_links.py`), never through git.
 
-**R2** (private bucket `waysofwise-media-apac`, ~18 GB, past the 10 GB free tier): `<series>/<id>.mp4`, `clean/`
-(no text), `text/` (Full text), `hls/`, `reel/` (≤2:59 admin copies), `orig/` (replaced originals; Whisker
+**R2** (private bucket `waysofwise-media-apac`, past the 10 GB free tier): `<series>/<id>.mp4`, `hls/`,
+`times/` (when captions sit low), `reel/` (≤2:59 admin copies), `orig/` (replaced originals; Whisker
 `orig/epNN.mp4` must stay), `hi/` (Whisker Hindi). Videos never go in git. Delete render leftovers once published,
 but ask Kunal before bulk deletes. GitHub Actions holds the R2 secrets.
 
