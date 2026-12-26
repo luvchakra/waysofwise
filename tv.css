@@ -18,6 +18,7 @@ html.tv .hero .bg,html.tv .feat .bg{display:none}
 /* browsing pages */
 html.tv .tabbar,html.tv .toplinks,html.tv .back,html.tv .homeb,html.tv .tell,html.tv .getapp,html.tv .foot,html.tv #adm,html.tv #freeNote{display:none!important}
 html.tv .appbar{position:static;height:auto;padding:27px var(--pad) 6px;background:none;border:0}
+html.tv .fbk{position:static;height:44px;font-size:16px;padding:0 18px 0 14px;margin-right:8px;box-shadow:none}
 html.tv .page{max-width:none}
 html.tv .hi{padding-top:0}
 html.tv .hi h1{font-size:30px}html.tv .hi p{font-size:16px;margin:0}

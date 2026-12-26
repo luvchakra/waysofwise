@@ -199,6 +199,11 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); pr
   await story('Feedback', async () => {
     await ravi.goto(O + '/feedback'); await ravi.fill('#t', 'More stories about the moon please'); await ravi.click('#go'); await soon('it is sent, with a thank you', () => ravi.isVisible('#ok'), () => text(ravi, '#m'));
     await boss.goto(O + '/admin#feedback'); await boss.click('#tabFb'); await soon('the admin reads it', async () => /about the moon/.test(await text(boss, '#fbList')), () => text(boss, '#fbList')); ok('without the sender\'s email', !(await text(boss, '#fbList')).includes(PEOPLE.ravi));
+    const shown = () => ravi.locator('.fbk:visible').count(), asked = async u => { const r = ravi.waitForResponse(/rpc\/feedback_button/); await ravi.goto(O + u); await (await r).finished(); };
+    await asked('/library'); ok('the bright Feedback button is on the page', await shown() === 1); await asked('/account'); await soon('on Account too', async () => await shown() === 1); await ravi.click('.fbk'); await soon('and opens the feedback page', () => at(ravi) === '/feedback', () => at(ravi));
+    const flip = async want => { await boss.click('#fbtBtn'); await soon(`an admin switches it ${want}`, async () => (await text(boss, '#fbtState')) === want && /Saved/.test(await text(boss, '#fbtOut')), () => text(boss, '#fbtOut')); };
+    await flip('Off'); await asked('/whisker'); await soon('the button is gone', async () => await shown() === 0); await asked('/'); ok('and stays gone, with the quiet link still there', await shown() === 0 && await ravi.locator('.bye a[href="/feedback"]').count() === 1);
+    await flip('On'); await asked('/whisker'); await soon('and it is back', async () => await shown() === 1);
   });
 
   await story('Watch without internet', async () => {

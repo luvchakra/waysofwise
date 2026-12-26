@@ -55,7 +55,7 @@ select t.is('every database function the site calls exists',
 select t.is('signed-out visitors can start only the listed functions',
   (select string_agg(p.proname, ', ' order by p.proname) from pg_proc p
     where p.pronamespace = 'public'::regnamespace and p.prorettype <> 'trigger'::regtype and has_function_privilege('anon', p.oid, 'execute')
-      and p.proname <> all (array['get_paywall', 'feature_flags', 'feature_flags_on_at', 'branding', 'branding_file', 'is_admin', 'is_member', 'my_account', 'robot_key',
+      and p.proname <> all (array['get_paywall', 'feature_flags', 'feature_flags_on_at', 'branding', 'branding_file', 'is_admin', 'is_member', 'my_account', 'robot_key', 'feedback_button',
         'worker_ok', 'worker_voice_key', 'admin_worker_status', 'admin_worker_off'])), null);
 select t.is('signed-in viewers can''t start the server-only functions',
   (select string_agg(n, ', ') from unnest(array['email_settings_secret()', 'claim_signup_alert(uuid)', 'claim_welcome_email(uuid)', 'claim_error_alert(text,text,text,text)', 'check_branding(jsonb)', 'start_deploy()', 'usage_is_admin(uuid)', 'site_stats()', 'second_step_ok()', 'new_share_code()']) n
@@ -226,6 +226,12 @@ select t.is('the robot check starts switched off', t.run('anon', 'select public.
 select t.refused('a robot check key that isn''t one', 'boss@example.test', $$select public.admin_set_robot_key('hello')$$, '22023');
 select t.run('boss@example.test', $$select public.admin_set_robot_key('0xAAAAtestkey_1')$$);
 select t.is('the log-in page can read the key', t.run('anon', 'select public.robot_key()'), '0xAAAAtestkey_1');
+
+-- ---------- feedback button ----------
+select t.is('the feedback button starts switched on', t.run('anon', 'select public.feedback_button()::text'), 'true');
+select t.is('an admin can switch it off', t.run('boss@example.test', 'select public.admin_set_feedback_button(false)::text'), 'false');
+select t.is('and every page hears it', t.run('asha@example.test', 'select public.feedback_button()::text'), 'false');
+select t.run('boss@example.test', 'select public.admin_set_feedback_button(true)::text');
 
 -- ---------- branding ----------
 select t.is('everyone can read the branding, which starts empty', t.run('anon', $$select public.branding()::text$$), '{"files": {}, "version": 0, "settings": {}}');

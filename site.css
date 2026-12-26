@@ -28,8 +28,11 @@ img{display:block}
 .back{flex:none;display:inline-flex;align-items:center;gap:2px;height:44px;padding:0 14px 0 8px;border-radius:99px;border:1.5px solid rgba(246,234,219,.35);color:var(--ink);text-decoration:none;font:600 15px/1 Inter,system-ui,sans-serif}
 .icon{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink);text-decoration:none}
 .icon:hover,.back:hover{background:rgba(255,255,255,.08)}
-@media(hover:hover){.homeb:hover{background:#ffb454}}
+@media(hover:hover){.homeb:hover{background:#ffb454}.fbk:hover{filter:brightness(1.08)}}
 .toplinks{display:none}
+/* the bright Feedback button (config.js paintFeedback): bottom right, above the tabs on phones; in the top bar on a TV (tv.css) */
+.fbk{position:fixed;z-index:19;right:calc(14px + env(safe-area-inset-right));bottom:calc(var(--tabs) + 14px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 18px 0 14px;border-radius:99px;background:#ffd166;color:#3a2400;text-decoration:none;font:800 16px/1 Inter,system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+body:has(>.fbk){padding-bottom:calc(var(--tabs) + 76px + env(safe-area-inset-bottom))} /* the end of the page can always be scrolled clear of it */
 
 /* bottom tabs (phones) */
 .tabbar{position:fixed;z-index:20;left:0;right:0;bottom:0;height:calc(var(--tabs) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);
@@ -45,6 +48,8 @@ img{display:block}
 
 @media(min-width:900px){
  body{padding-bottom:0}
+ body:has(>.fbk){padding-bottom:76px}
+ .fbk{right:24px;bottom:24px;height:52px;font-size:17px;padding:0 22px 0 17px}
  .tabbar{display:none}
  .toplinks{display:flex;gap:4px;margin-right:8px}
  .toplinks a{padding:8px 14px;border-radius:99px;color:var(--mute);text-decoration:none;font:600 14px/1 Inter,sans-serif}
