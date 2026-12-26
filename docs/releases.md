@@ -1,7 +1,7 @@
 # Releases: from a pull request to waysofwise.com
 
 Kunal, 2026-12-26: all six apps join WonderApps' automatic release pipeline. A merge goes live by itself as soon as it is built,
-unless it needs Kunal's answer. Its change request (`CHG-12`) in the private WonderApps portal (`/dashboard/cicd`) has the tickets,
+unless it could lose stored data ([below](#when-kunal-is-asked)). Its change request (`CHG-12`) in the private WonderApps portal (`/dashboard/cicd`) has the tickets,
 version number, test results and history. The full guide is `docs/releases.md` in `luvchakra/wonder-apps`.
 
 | Stage | What happens here | Where |
@@ -26,14 +26,22 @@ A docs-only or video-only merge goes through too.
 ## What a pull request says
 
 - `Fixes WISE-12` closes the ticket once live. `Refs WISE-12` only comments on it.
-- `Founder check:` followed by steps, one per line, holds the change until Kunal answers in the portal.
-  **Only for a change that could delete data or can't be undone** (Kunal, 2026-12-27: "remove all these dependencies on me, unless it can
-  destroy the website"). Everything else goes live by itself. Spending money and messaging people are still asked first, before the work.
+- `Founder check:` followed by steps, one per line, shows them on the change request as "Worth a look". It holds nothing.
 - Ticket numbers only, never ticket text: the repository and its logs are public.
 
-It also waits for Kunal when a new SQL file removes or changes stored data. After his Approve it goes live at the next look of
-`release-approved.yml`; GitHub can start that hours late, so run the workflow by hand if it is urgent. There is no one-click rollback:
-it needs a hosting key Kunal hasn't approved.
+## When Kunal is asked
+
+Only when a rollback can't undo it (Kunal, 2026-12-27: "remove all these dependencies on me, unless it can destroy the website"): a new
+SQL file that can lose or break stored data (drop, truncate, delete, rename, change of type, `set not null`). Everything else goes live by
+itself. Spending money and messaging people are still asked first, before the work.
+
+- **It is asked before the merge.** Open the pull request first. Its check "Stored data" (`release-checks.yml`) is red until Kunal says yes
+  in the portal; it then runs again by itself. **Until it is green, don't merge and don't run that SQL on the live database, by hand
+  either.** Main has no branch protection, so nothing but this rule stops you.
+- The yes covers those very files: editing one asks again.
+- SQL that only adds needs no answer.
+
+There is no one-click rollback: it needs a hosting key Kunal hasn't approved.
 
 ## Not switched on yet
 
@@ -50,12 +58,11 @@ it needs a hosting key Kunal hasn't approved.
 
 ## How it is built
 
-- `scripts/release.mjs` is WonderApps' file with one change, named at its top: it also finds pull requests merged with a merge commit, as here.
-  Without that a release would miss its tickets and its founder check. Take over fixes made there. It reports with the identity
+- `scripts/release.mjs` is WonderApps' file, unedited. Take over fixes made there. It reports with the identity
   GitHub signs for each run; there is no shared secret.
 - Vercel must send events to GitHub (`gitProviderOptions.disableRepositoryDispatchEvents: false` on `waysofwise`) and hold builds back
-  with the deployment check "Release gate" (production only). It must also record deployments on GitHub (`createDeployments: enabled`):
-  `release-start.yml` reads there where a version was built. Events of the test site's project are ignored.
+  with the deployment check "Release gate" (production only). `release-start.yml` sees that a held version is
+  built from Vercel's status on the commit ("Waiting for checks to complete"). Events of the test site's project are ignored.
 - Vercel keeps new builds behind its sign-in. One Trusted Sources rule on `waysofwise` (Kunal, 2026-12-27) lets in this repository's
   `release.yml` on `main`, to production builds only, with a pass GitHub signs for each run (`scripts/smoke/entry.js`); no key is stored. `release-tests.yml`
   isn't in the rule because it opens only waysofwise.com. The final check also proves that a visitor without it is refused. If the rule ever breaks, `FINAL_CHECK: copy` in `release.yml` checks a

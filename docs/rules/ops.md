@@ -27,7 +27,8 @@
   (`POST https://api.supabase.com/v1/projects/uunbndrocnohsicgiqdm/database/query`, body `{"query": "..."}`; add
   `/read-only` to the path to only look).
   **Add first, remove later** (release pipeline, 2026-12-26): the old and the new version of the site must both work with the database.
-  Run a new SQL file on the test database (`test_site.py db`) and the live one before merging the PR that needs it; remove an old column or
+  Run a new SQL file on the test database (`test_site.py db`) and the live one before merging the PR that needs it, but on the live one only
+  after the PR's check "Stored data" is green; remove an old column or
   function in a later release, once nothing reads it.
 - **Keeping the site awake** (WISE-24, 2026-12-25): Supabase pauses a free project after a quiet week. Three daily calls in
   `vercel.json` (`crons`, to `/api/paywall?fresh=1`) and the daily "Site awake" job (`.github/workflows/awake.yml`,
