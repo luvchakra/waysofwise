@@ -85,7 +85,7 @@ module.exports = guard('invite', async (req, res) => {
   }
   const host = String(req.headers['x-forwarded-host'] || req.headers.host || 'waysofwise.com').replace(/[^a-z0-9.:-]/gi, '');
   const origin = `${req.headers['x-forwarded-proto'] === 'http' ? 'http' : 'https'}://${host}`;
-  const link = `${origin}/invite`;
+  const link = `${origin}/invite?utm_source=email&utm_medium=invite&utm_campaign=${tier.replace(/_/g, '-')}`;   // tags: docs/rules/site.md, "Where new members come from"
   const out = {invite, link, email: {sent: false, via: null}};
   if (b.send){
     try {

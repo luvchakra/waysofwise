@@ -7,6 +7,7 @@ create role authenticated nologin;
 create role service_role nologin bypassrls;
 create role postgres login createdb createrole bypassrls;   -- like Supabase's: runs the SQL files, not a superuser
 grant anon, authenticated, service_role to postgres;
+do $$ begin execute format('grant create on database %I to postgres', current_database()); end $$;   -- as on Supabase
 alter schema public owner to postgres;
 grant usage on schema public to anon, authenticated, service_role;
 alter default privileges for role postgres in schema public grant all on tables to anon, authenticated, service_role;

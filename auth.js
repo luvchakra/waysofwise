@@ -49,11 +49,17 @@
   if (HERE && (ARRIVED || ERR)) try { history.replaceState(null, '', location.pathname); } catch(e){}   // no session or old error left in the address bar
   /* stores the link's session; the server checks it, so a made-up one is refused */
   async function adopt(sb){
-    const l = LINK; LINK = null; WAITING = false; if (!l) return;
+    const l = LINK, google = (asked() || {}).k === 'google', j = from().join_source; LINK = null; WAITING = false; if (!l) return;
     let bad = true; try { const {error} = await sb.auth.setSession(l.tokens); bad = !!error; } catch(e){}
     if (bad) DEADLINK = {code: 'otp_expired', kind: RECOVERING ? 'reset' : '', email: l.email}; else try { localStorage.removeItem(ASK); } catch(e){}
+    if (!bad && google && j){ sent(); rpc('save_member_source', j, l.tokens.access_token); }   // nobody waits for it; the server keeps only a new account's first one
   }
   async function accept(){ const s = saved(); if (s && s.user && LINK && (s.user.email || '').toLowerCase() !== LINK.email) await forget(); await adopt(await need()); }
+  /* Where a new member came from (source.js keeps it in this tab): goes with the sign-up, once, and is then forgotten here */
+  const FROM = 'wotw.from';
+  function from(){ try { const j = JSON.parse(sessionStorage.getItem(FROM) || 'null'); return j ? {join_source: j} : {}; } catch(e){ return {}; } }
+  function sent(){ try { sessionStorage.removeItem(FROM); } catch(e){} }
+  const rpc = (f, body, t) => fetch(`${C.SUPABASE_URL}/rest/v1/rpc/${f}`, {method: 'POST', keepalive: true, headers: {apikey: C.SUPABASE_KEY, Authorization: 'Bearer ' + t, 'Content-Type': 'application/json'}, body: JSON.stringify(body)}).catch(() => {});
   function client(){
     if (!C.SUPABASE_URL) return Promise.resolve(null);
     if (!sbp) sbp = new Promise((ok, no) => {
@@ -84,8 +90,9 @@
   async function signIn(email){
     const sb = await client(); if (!sb) throw new Error('Sign-in is not available');
     ask('magic', email);
-    const {error} = await sb.auth.signInWithOtp({email, options: {emailRedirectTo: location.origin + '/account', shouldCreateUser: true, captchaToken: await robot()}});
+    const {error} = await sb.auth.signInWithOtp({email, options: {emailRedirectTo: location.origin + '/account', shouldCreateUser: true, data: from(), captchaToken: await robot()}});
     if (error) throw error;
+    sent();
   }
   /* Robot check (Cloudflare Turnstile): on once an admin saves its site key (supabase/034_robot_check.sql). Nothing of it is loaded
      before the viewer sends the form, and almost everybody passes without seeing it. When it can't load, the form is sent without it
@@ -111,8 +118,9 @@
   async function signUp(name, email, password){
     const sb = await need();
     ask('signup', email);
-    const {data, error} = await sb.auth.signUp({email, password, options: {emailRedirectTo: BACK(), data: {display_name: name || ''}, captchaToken: await robot()}});
+    const {data, error} = await sb.auth.signUp({email, password, options: {emailRedirectTo: BACK(), data: {display_name: name || '', ...from()}, captchaToken: await robot()}});
     if (error) throw error;
+    sent();
     // The server answers a sign-up for an email that already has an account with a user that has no identities
     if (data && data.user && Array.isArray(data.user.identities) && !data.user.identities.length) throw Object.assign(new Error('already registered'), {code: 'user_already_exists'});
     return {needsConfirm: !(data && data.session)};
