@@ -27,8 +27,8 @@ async function logIn(p, email, pw){ await p.goto(O + '/account?mode=login'); awa
 async function join(p, name, email, pw){ await p.click('#t-signup'); await p.fill('#nm', name); await p.fill('#email', email); await p.fill('#pw', pw); await p.click('#sub'); }
 const home = p => () => at(p) === '/' && p.isVisible('#feat');
 const film = (p, id) => p.evaluate(id => { const v = document.querySelector(`#${id} .stage video, #${id} .stage audio`); return v && {t: v.currentTime, on: !v.paused}; }, id);
-/* a story starts by itself when its page opens */
-async function play(p, what, id){ await p.waitForSelector(`#${id} .stage video`); return soon(what, async () => { const v = await film(p, id); return v.on && v.t > 0.3; }, () => film(p, id)); }
+/* a story starts by itself when its page opens; after a tap on a story it is in the frame on top of that page (config.js) */
+async function play(page, what, id){ const f = await page.$('.playerf'), p = f ? await f.contentFrame() : page; await p.waitForSelector(`#${id} .stage video`); return soon(what, async () => { const v = await film(p, id); return v.on && v.t > 0.3; }, () => film(p, id)); }
 const history = p => p.locator('#hist .card').count();
 const confirmLink = m => m && m.links.find(l => /\/auth\/v1\/verify\?/.test(l));
 /* the 6-digit code an authenticator app shows for this key (RFC 6238) */
@@ -96,7 +96,7 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); pr
     await logIn(tab, PEOPLE.asha, 'wrong-pass-1'); await soon('a wrong password is refused, in plain words', async () => /don't match/.test(await text(tab, '#msg')), () => text(tab, '#msg'));
     await logIn(tab, PEOPLE.asha, 'asha-pass-1'); await soon('the right one leads to Home', home(tab), () => at(tab));
     await soon('the other device knows where to carry on', async () => /Carry on from 1:0/.test(await text(tab, '#fb')), () => text(tab, '#fb'));
-    await tab.click('#feat'); await tab.waitForURL(/#ep02$/); await play(tab, 'one tap plays it', 'ep02'); ok('from the same moment', (await film(tab, 'ep02')).t > 60, await film(tab, 'ep02'));
+    await tab.click('#feat'); await tab.waitForURL(/#ep02$/); await play(tab, 'one tap plays it', 'ep02'); const shown = await (await tab.$('.playerf')).contentFrame(); ok('from the same moment', (await film(shown, 'ep02')).t > 60, await film(shown, 'ep02'));
     // a phone that has never seen the story opens it directly, while the account is slow to answer
     const p = await phone('Asha, new phone'); await logIn(p, PEOPLE.asha, 'asha-pass-1'); await soon('a new phone logs in', home(p));
     const saved = () => +S.psql(`select position_s from public.watch_progress where episode_id = 'ep02' and user_id = (select id from auth.users where email = '${PEOPLE.asha}')`);
