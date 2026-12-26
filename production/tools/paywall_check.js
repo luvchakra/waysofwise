@@ -1,5 +1,5 @@
 /* Checks the members-only locks for every series: who gets which file from /api/video for each mix of locks, and what the
-   player and the admin page do with it. Runs on every PR (.github/workflows/paywall.yml); needs no keys and no network.
+   player and the admin page do with it. Runs on every PR (.github/workflows/release-checks.yml); needs no keys and no network.
      node production/tools/paywall_check.js */
 const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..', '..');
 Object.assign(process.env, {R2_ACCOUNT_ID: 'acc', R2_ACCESS_KEY_ID: 'k', R2_SECRET_ACCESS_KEY: 's', R2_BUCKET: 'b'});

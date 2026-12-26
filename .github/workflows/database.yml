@@ -4,9 +4,6 @@ name: Database
 on:
   pull_request:
     paths: ['supabase/**', '*.html', '*.js', '*.json', 'api/**', 'lib/**', '.github/workflows/database.yml']
-  push:
-    branches: [main]
-    paths: ['supabase/**', '*.html', '*.js', '*.json', 'api/**', 'lib/**', '.github/workflows/database.yml']
   workflow_dispatch:
 permissions: {contents: read}
 jobs:

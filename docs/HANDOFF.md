@@ -42,7 +42,7 @@ This is a snapshot. Where it disagrees with the repo (`CLAUDE.md`, `docs/rules/`
 | `docs/rules/series/*.md` | One per series: whisker, vedas, superstitions, science, english, computers, numbers, money. |
 | `docs/rules/ops.md` | R2, Vercel, Supabase, GitHub Actions, ElevenLabs. |
 | `.claude/hooks/rules_gate.py` | Blocks render/publish commands and `production/` edits until episodes.md + the series file are read. |
-| `docs/rules/check.py` | CI "Rules docs": links, series coverage, hook wiring. A new series JSON fails CI until it has a rules file. |
+| `docs/rules/check.py` | CI "Quick checks": links, series coverage, hook wiring. A new series JSON fails CI until it has a rules file. |
 
 ### Standing rules, short form (all from Kunal; full text in the files above)
 1. Merge your own PRs to `main` once checks pass, without asking, then verify on waysofwise.com.

@@ -54,6 +54,5 @@ render, re-render, publish and `production/` edits until this session has read t
 - Test site (own database, no real emails): [docs/test-site.md](docs/test-site.md).
 - Production kits: `production/` (start with `production/README.md`). Database: `supabase/NNN_*.sql`.
 - Guards that run on every PR: `.github/workflows/caption-guard.yml` (captions, player title, scene/props, `added`),
-  `hindi-guard.yml` (Hindi words), `database.yml` (the SQL and who can see what, on a throwaway database),
-  `search.yml` (every episode has an age and is found by its title),
+  `release-checks.yml` (all quick checks on one machine: Hindi words, search and ages, rule files, leaked keys, locks, branding), `database.yml` (the SQL and who can see what, on a throwaway database),
   `journeys.yml` (joining, logging in, watching, sharing and the rest, on a throwaway copy of the site).
