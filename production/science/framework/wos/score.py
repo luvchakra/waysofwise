@@ -421,6 +421,15 @@ class Mix:
         sf.write(path, st, SR)
 
 
+def limit(st, gain, top=0.89):
+    """Plays st at `gain` and holds the rare peak at `top` (10 ms ahead, so no click and no distortion)."""
+    from scipy.ndimage import minimum_filter1d, uniform_filter1d
+    st = st * gain
+    w = int(0.01 * SR) | 1
+    hold = np.minimum(1, top / np.maximum(np.abs(st).max(1), 1e-9))
+    return st * uniform_filter1d(minimum_filter1d(hold, 2 * w + 1), w)[:, None]
+
+
 def synth_score(m, ep):
     """The old score, the same in every episode: tanpura drone and one synth piece per mood."""
     m.tanpura(0, ep.total - 1.0)
