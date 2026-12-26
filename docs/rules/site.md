@@ -231,6 +231,9 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   warning. The logo beside the site's name travels inside the email itself (`cid:logo`, switched off in Admin → Branding), and there is no
   hidden preview text. The admin page refuses a template
   with a picture (`supabase/035_emails_load_nothing.sql`); the Database and Main journeys checks fail on one.
+- **An email someone can ask for again has its time in the subject** (2026-12-26, HUB-35): confirm, reset, magic link, email change. With the same
+  subject Gmail joins them in one conversation and hides the button of the newer one behind "...". `send-email` adds it (`stamped`).
+- **The logo is an inline part of the email** (HUB-36): `cid:logo` with `contentDisposition: "inline"`, next to the HTML, never an ordinary attachment.
 - **Deleting an account sends one last email** saying it is done (Kunal, 2026-12-26). The address is forgotten the moment it is sent
   (`supabase/038_goodbye_email.sql`, template "Account deleted"). `journeys.yml` tests it.
 - Update `/privacy` and `/terms` when payments go live or new data/providers are added. DPDP work is on hold.
