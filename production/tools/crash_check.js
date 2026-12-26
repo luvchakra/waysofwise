@@ -1,5 +1,5 @@
 /* Checks the crash alerts (config.js in the browser, lib/alert.js on the server): real problems are reported, everyday
-   noise isn't, and a report never changes what the viewer gets. Runs on every PR (.github/workflows/crash.yml); no network.
+   noise isn't, and a report never changes what the viewer gets. Runs on every PR (.github/workflows/release-checks.yml); no network.
      node production/tools/crash_check.js */
 const fs = require('fs'), path = require('path'), vm = require('vm'), root = path.join(__dirname, '..', '..');
 let bad = 0, n = 0; const is = (what, got, want) => { n++; if (got !== want){ bad++; console.error(`FAIL ${what}: got ${got}, want ${want}`); } };

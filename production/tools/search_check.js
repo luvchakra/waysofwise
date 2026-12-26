@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Checks the story search (search.js) and the age guide (config.js AGES) against the real episode lists: a new episode or series
-   must be findable by its own title and have an age. Runs on every PR (.github/workflows/search.yml); no network.
+   must be findable by its own title and have an age. Runs on every PR (.github/workflows/release-checks.yml); no network.
      node production/tools/search_check.js */
 const fs = require('fs'), path = require('path'), vm = require('vm'), root = path.join(__dirname, '..', '..');
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');

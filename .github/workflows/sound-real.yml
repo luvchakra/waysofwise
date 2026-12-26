@@ -10,6 +10,12 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: | # no check opens the voice recordings, 850 of this repository's 930 MB
+            /*
+            !*.mp3
+            !*.flac
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
       - run: npm i --no-save --no-package-lock --silent playwright@1.56.1 && npx playwright install --with-deps firefox >/dev/null
       - run: node production/tools/tv_check.js --serve 8000 & sleep 8; node production/tools/sound_real.js

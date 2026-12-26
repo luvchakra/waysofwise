@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Keeps Kunal's rule files and the rules gate in place (runs in the "Rules docs" workflow).
+"""Keeps Kunal's rule files and the rules gate in place (runs in release-checks.yml).
 
 Fails when: a link in CLAUDE.md or docs/rules/*.md points at a missing file; a series list (*.json at the root)
 has no rules file; the Claude hook is not wired in .claude/settings.json; or the gate stops blocking a render.
