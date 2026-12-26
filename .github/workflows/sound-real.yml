@@ -1,0 +1,15 @@
+# Whether stories opened by a tap start with sound in real Firefox, the strictest browser about it (production/tools/sound_real.js).
+name: Sound in Firefox
+on:
+  pull_request: {paths: [season.html, config.js, gate.js, vercel.json, production/tools/sound_real.js, production/tools/tv_check.js, .github/workflows/sound-real.yml]}
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  firefox:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: npm i --no-save --no-package-lock --silent playwright@1.56.1 && npx playwright install --with-deps firefox >/dev/null
+      - run: node production/tools/tv_check.js --serve 8000 & sleep 8; node production/tools/sound_real.js

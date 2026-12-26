@@ -134,6 +134,11 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 - **The player works with a keyboard.** An open menu takes the up and down arrows, and Escape closes the menu before it leaves the player.
   Space presses a button reached with Tab; otherwise it plays and pauses. A new menu uses `openMenu` in `season.html`, which gives it all
   this. Checked by `play_check.js`.
+- **The player opens on top of the page that was tapped**, in a frame (`config.js`, "The player opens on top"), never by replacing the page
+  (Kunal, 2026-12-26: a video "should always open automatically in unmuted state"). Browsers allow sound only after a tap, and Firefox
+  forgets the tap when the page changes, so every story there opened silent. Link to a story with a plain `<a href="/season?...">`; don't
+  set `location` to one. In the player, leave with `top.location`. A page refreshed, or opened from a link outside the site, can't start
+  with sound in any browser; nor can an iPhone. The Firefox check (`sound-real.yml`) opens stories in real Firefox on every player change.
 - **Few buttons on the video** (Kunal 2026-12-22: "so that there are less buttons on the screen"). The rail holds only
   Sound, Language (dubbed episodes), Audio only, Share and Settings (gear), in that order: Share sits just above the gear. **Full screen** sits at the right end of the
   bottom bar, after the length, and its icon changes while full screen is on, as on YouTube. **Quality, Auto next and Watch
