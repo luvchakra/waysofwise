@@ -11,7 +11,7 @@ says that new things are tested here first.
 | Address | waysofwise.com | waysofwise-test.vercel.app (hidden from search engines; a pink TEST label on every page) |
 | Vercel project | `waysofwise`, deploys `main` by itself | `waysofwise-test`, not connected to GitHub: updated only by the command below |
 | Database | Supabase `waysofwise` | Supabase `waysofwise-test` (`ditneatukwvhcfbwaqag`) |
-| People | real | made up, all `@example.com` |
+| People | real | made up, all `@example.com`, plus admin accounts Kunal asks for |
 | Videos | the episodes, in R2 | one short test pattern in place of every episode |
 | Emails | sent | **never sent**: kept in a test mailbox, `/test-mail`, for the test admin |
 
@@ -20,7 +20,9 @@ person or touch live data. **Keep it that way:** never copy live data to it, nev
 
 ## Logins
 
-They are in the project's files, `test-site/logins.md`, never in this repository. `seed` makes new passwords.
+They are in the project's files, `test-site/logins.md`, never in this repository. `seed` makes new passwords for
+the made-up people only. `admin <email>` adds an admin of Kunal's (password on standard input, never on the command line or in this
+repository) and `seed` leaves that account alone.
 
 ## Using it (from a Claude session)
 

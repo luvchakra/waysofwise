@@ -7,6 +7,7 @@ no episode video, and it can't send an email, so nothing done there reaches the 
   python3 production/tools/test_site.py db       SQL files the test database doesn't have yet (or that changed)
   python3 production/tools/test_site.py server   sign-in settings, the send-email and stats functions, the test film
   python3 production/tools/test_site.py seed F   made-up accounts and activity; new passwords are saved to file F
+  python3 production/tools/test_site.py admin E  makes E an admin here, with an account; a password on standard input is set, else none
   python3 production/tools/test_site.py deploy   put the files of this checkout (any branch) on the test site
   python3 production/tools/test_site.py check    is it up, separate from the live site, and unable to send email?
   python3 production/tools/test_site.py selftest builds the test copy only, no network (runs on PRs)
@@ -140,7 +141,7 @@ PEOPLE = [(ADMIN, 'Test Admin'), ('test-parent@example.com', 'Asha Test'), ('tes
 def seed(out):
     if os.path.realpath(out).startswith(os.path.realpath(ROOT) + os.sep): raise SystemExit('the passwords must not be saved inside the repository')
     k = secret_key(); h = {'apikey': k, 'Authorization': 'Bearer ' + k}
-    sql(f"insert into public.admin_emails values ({lit(ADMIN)}) on conflict do nothing; delete from public.admin_emails where email <> {lit(ADMIN)};")
+    sql(f"insert into public.admin_emails values ({lit(ADMIN)}) on conflict do nothing;")
     sql("insert into public.invites (email, tier_id, note) select 'test-pilot@example.com', 'pilot', 'made up' where not exists (select 1 from public.invites where email = 'test-pilot@example.com')")
     ids, lines = {}, []
     have = {r['email']: r['id'] for r in sql('select id, email from auth.users')}
@@ -161,6 +162,20 @@ def seed(out):
         f.write(f'# Logins for the test site\n\nOnly for {SITE}. They open nothing on the live site. Everyone here is made up.\n\n| Who | Email | Password |\n|---|---|---|\n' + '\n'.join(lines) +
                 f'\n\n- Test Admin opens {SITE}/admin and the test mailbox, {SITE}/test-mail.\n- Asha is a free viewer with some history. Ravi is a member. Meera is a pilot. Whisker episode 5 is locked for members.\n')
     print(f'{len(PEOPLE)} made-up accounts; passwords in {out}')
+
+
+def admin(mail):
+    """One more admin, for the owner's own use. The address and password are never written down: this repository is public."""
+    mail = mail.strip().lower(); pw = '' if sys.stdin.isatty() else sys.stdin.read().strip('\r\n')
+    if not re.fullmatch(r'[^@\s<>]+@[^@\s<>]+\.[^@\s<>]+', mail): raise SystemExit('that is not an email address')
+    k = secret_key(); h = {'apikey': k, 'Authorization': 'Bearer ' + k}
+    sql(f'insert into public.admin_emails values ({lit(mail)}) on conflict do nothing')
+    have = sql(f'select id from auth.users where email = {lit(mail)}')
+    body = {'email': mail, 'email_confirm': True, **({'password': pw} if pw else {})}
+    if not have: http('POST', DB + '/auth/v1/admin/users', body, h)
+    elif pw: http('PUT', f"{DB}/auth/v1/admin/users/{have[0]['id']}", body, h)
+    sql(f'update public.profiles set is_admin = true where lower(email) = {lit(mail)}')
+    print('admin on the test site,', 'password set' if pw else 'no password set by this run')
 
 
 # ---------------------------------------------------------------- the site itself
@@ -233,7 +248,8 @@ def check():
     want('send-email cannot send', b'test_mailbox' in fn and b'npm:nodemailer' not in fn) if isinstance(fn, bytes) and b'claim_welcome' in fn else print('--   send-email: packed, not readable here')
     a = http('GET', API + '/config/auth')
     want("Supabase's own mail is off", a['hook_send_email_enabled'] is True and REF in a['hook_send_email_uri'] and not a.get('smtp_host'))
-    want('only made-up accounts are admins', sql(f'select count(*)::int n from public.admin_emails where email <> {lit(ADMIN)}')[0]['n'] == 0)
+    live = re.search(r"insert into public\.admin_emails values \('([^']+)'", read('supabase', 'setup.sql')).group(1)
+    want('the live admin list was not copied', sql(f'select count(*)::int n from public.admin_emails where email = {lit(live)}')[0]['n'] == 0)
     if bad: raise SystemExit(1)
 
 
@@ -246,5 +262,6 @@ def selftest():
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else ''
     if cmd == 'seed' and len(sys.argv) == 3: seed(sys.argv[2])
+    elif cmd == 'admin' and len(sys.argv) == 3: admin(sys.argv[2])
     elif cmd in ('db', 'server', 'deploy', 'check', 'selftest'): globals()[cmd]()
     else: raise SystemExit(__doc__)
