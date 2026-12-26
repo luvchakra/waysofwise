@@ -6,7 +6,7 @@
 Rebuilds the episode's sound with the recorded music (wos/cuesheet.py) and puts it under the picture of live.mp4, which is
 copied untouched. It refuses when that could go wrong:
   - the story's length is not the video's length (mouths and captions would drift);
-  - a line made here does not sound like the same line in the live video (wos/live.py lays every phrase where it is there);
+  - a line made here does not sound like the same line in the live video (wos/live.py looks for every line where it is there);
   - a funny sting would cover a spoken line, the music is too loud under speech, or the sound clips or hisses.
 """
 import importlib.util, os, subprocess, sys
@@ -17,7 +17,7 @@ os.environ['WOS_HINDI'] = 'kit'      # the live episodes were voiced before the 
 from wos import score
 from wos.live import place
 from wos.engine import FPS
-SAME = 0.85     # the live sound has its old music under the voices, so the same line gives about 0.9 to 0.99
+SAME = 0.88     # the live sound has its old music under the voices, so the same line gives a little under 1
 
 
 def load(path):
@@ -75,7 +75,7 @@ def main(story, live, out):
           f'peak {np.abs(new).max():.2f}, voices turned {-level:+.1f} dB to stay as loud as before')
     if same < SAME:
         problems.append(f'{ep.id}: the voices made here differ from the live video ({same:.3f}, line {worst})')
-    if far > 0.4:
+    if far > 0.05:
         problems.append(f'{ep.id}: a line had to move {far:.2f} s to fit the live video')
     ends = sorted((l['at'], l['at'] + l['dur']) for l in ep.L.values())
     if any(b[0] < a[1] - 0.05 for a, b in zip(ends, ends[1:])):
@@ -85,7 +85,7 @@ def main(story, live, out):
     if hiss > 3 or np.abs(new).max() > 0.99:
         problems.append(f'{ep.id}: hiss {hiss:.1f}% or clipping')
     print('  least alike or most moved:', {i: (round(like, 2), round(move, 2)) for i, (like, move) in fit.items()
-                                            if like < 0.92 or move > 0.15})
+                                            if like < 0.95 or abs(move) > 0.02})
     if problems:
         sys.exit('\n'.join(problems))
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', live, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
