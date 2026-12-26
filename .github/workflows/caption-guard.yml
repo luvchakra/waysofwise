@@ -18,7 +18,7 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-        with: {lfs: false}
+        with: {lfs: false, fetch-depth: 2} # the commit before, to see which files changed
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - name: Caption font and libraries
@@ -30,8 +30,17 @@ jobs:
         run: node production/tools/added_guard.js
       - name: Every caption of every story stays in the safe zone
         run: python3 production/tools/caption_guard.py
+      # Only the series whose files changed, and all of them when a shared file did (affected() in scene_check.py). On a
+      # push, everything since the push before; if that can't be told, all of them.
       - name: Characters and key props stay in the safe zones, unblocked (timings guessed, no voices)
-        run: python3 production/tools/scene_check.py --estimate all
+        env: {BEFORE: "${{ github.event_name == 'pull_request' && 'HEAD^1' || github.event.before }}"}
+        run: |
+          [ "$BEFORE" = 'HEAD^1' ] || git fetch -q --depth=1 origin "$BEFORE" || true
+          if files=$(git diff --name-only --no-renames "$BEFORE" HEAD); then
+            python3 production/tools/scene_check.py --estimate changed <<< "$files"
+          else
+            python3 production/tools/scene_check.py --estimate all
+          fi
       - uses: actions/setup-node@v4
         with: {node-version: '20'}
       - name: The player's title, top bar and buttons stay clear of the caption area
