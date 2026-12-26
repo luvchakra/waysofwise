@@ -321,11 +321,11 @@ a.act{text-decoration:none;pointer-events:auto;flex:none}
  .sug a{height:96px}
 }
 </style>
-<script src="config.js?v=20261226b"></script>
+<script src="config.js?v=20261226c"></script>
 <script src="auth.js?v=20261225b"></script>
 <script src="progress.js?v=20261225a"></script>
 <script src="offline.js?v=20261223a"></script>
-<script src="gate.js?v=20261224b" data-guard></script>
+<script src="gate.js?v=20261226c" data-guard></script>
 <link rel="manifest" href="/manifest.webmanifest">
 <script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e});</script>
 
@@ -592,12 +592,15 @@ const fsChanged = () => { const on = isFs(); feed.querySelectorAll('.fsb').forEa
 document.addEventListener('fullscreenchange', fsChanged);
 function setAppFs(on){
  if (appFs === on) return; appFs = on;
- document.querySelector('meta[name=theme-color]').content = on ? '#000000' : '#1a1020';   // the phone's status bar turns black with the video
+ for (const d of new Set([document, top.document])) d.querySelector('meta[name=theme-color]').content = on ? '#000000' : '#1a1020';   // the phone's status bar turns black with the video
  fsChanged();
 }
 // the phone's Back leaves full screen first, and only then the player
 function enterAppFs(){ try { history.scrollRestoration = 'manual'; history.pushState({fs: 1}, '', location.href); history.scrollRestoration = 'manual'; } catch(e){} setAppFs(true); }
-addEventListener('popstate', () => { if (!appFs) return; try { history.replaceState(null, '', CLEAN + '#' + EPS[cur].id); } catch(e){} setAppFs(false); });
+// the address names the episode on screen, also on the page this player is open on top of (config.js)
+function setAddress(state){ const u = CLEAN + '#' + EPS[cur].id; try { history.replaceState(state, '', u); if (top !== window) top.WOTW.storyAt?.(window, u); } catch(e){} }
+document.addEventListener('wotw:player', () => { userPaused = true; const m = media(); if (m){ m._stop = true; m.pause(); } });   // this player closes, or another season opens on top of it
+addEventListener('popstate', () => { if (!appFs) return; setAddress(null); setAppFs(false); });
 function slideHTML(e, k){
  return `<section class="slide" data-k="${ALL.indexOf(e)}" data-i="${k}" id="${esc(e.id)}"><div class="stage${audioMode ? ' aonly' : ''}">
   <img src="${esc(e.poster)}" alt="" loading="${k < 2 ? 'eager' : 'lazy'}">
@@ -763,7 +766,7 @@ function activate(k, opt = {}){
  if (cur >= 0){ const old = slide(cur); const m = old && old.querySelector('video,audio'); if (m){ if (PROG && m.currentTime > 0 && EPS[cur]) PROG.tick(EPS[cur], m.currentTime, m.duration); m.pause(); dropHls(m); if (m !== floating) m.remove(); } old && old.querySelectorAll('.nudge,.nextin,.qz,.qzf,.qzc,.lgm').forEach(n => n.remove()); netHide(); clearInterval(nextT); old && old.querySelector('.stage').classList.remove('playing'); if (!audioMode) old && old.querySelector('.stage').classList.remove('aonly'); }
  cur = k; sugMark(k);
  grid.querySelectorAll('button[data-id]').forEach(b => b.setAttribute('aria-current', b.dataset.id === EPS[k].id ? 'true' : 'false'));
- try { history.replaceState(history.state, '', CLEAN + '#' + EPS[k].id); } catch(e){}
+ setAddress(history.state);
  const st = slide(k).querySelector('.stage'), e = EPS[k], useAudio = audioMode || bgAudio;
  let v;
  if (useAudio){ v = AUD; v.removeAttribute('src'); }
@@ -833,7 +836,7 @@ function activate(k, opt = {}){
   const no = err && err.status;
   if (no !== 401 && no !== 402 && netErr(err)) return netGone(st, k, again(retry), mid);
   // signed out (or the sign-in ran out): to the log-in page, then straight back here after signing in
-  if (no === 401 && navigator.onLine !== false){ netHide(); if (window.WOTW_GATE) window.WOTW_GATE.setNext(location.pathname + location.search + location.hash); toast('Please sign in to watch.'); setTimeout(() => location.replace('/account?mode=login'), 1200); return; }
+  if (no === 401 && navigator.onLine !== false){ netHide(); if (window.WOTW_GATE) window.WOTW_GATE.setNext(location.pathname + location.search + location.hash); toast('Please sign in to watch.'); setTimeout(() => top.location.replace('/account?mode=login'), 1200); return; }
   if (err && err.preparing || no === 402){ netHide(); toast(no === 402 ? lockMsg(e, useAudio) : 'The audio of this episode is being prepared. Please try again in a few hours.'); return; }
   failGone(st, k, again(retry), mid);
  };
@@ -1164,7 +1167,7 @@ feed.addEventListener('click', ev => {
   if (qq.dataset.qhome) return settingsMenu(st);
   if (qq.dataset.auto){ auto = !auto; try { localStorage.setItem('wotw.autonext', auto ? '1' : '0'); } catch(e){} qq.setAttribute('aria-checked', auto); qq.innerHTML = autoRow(); return; }
   if (qq.dataset.pip){ st.querySelector('.qm')?.remove(); return floatWindow(); }
-  if (qq.dataset.fb){ location.href = '/feedback?ep=' + encodeURIComponent(EPS[k].id); return; }
+  if (qq.dataset.fb){ top.location.href = '/feedback?ep=' + encodeURIComponent(EPS[k].id); return; }
   if (qq.dataset.off) return offTap(k);
   if (qq.dataset.qadv) return qualityAdvanced(st);
   if (qq.dataset.qback) return qualityMenu(st);
@@ -1197,7 +1200,7 @@ document.addEventListener('keydown', ev => {
  if (ev.target.closest('input,textarea,select,[contenteditable]')) return;
  if (menuKey(ev) || buttonKey(ev)) return;
  if (ev.key === 'Escape' && appFs){ ev.preventDefault(); bigScreen(); return; }
- if ((ev.key === 'Escape' || ev.key === 'Backspace') && !document.fullscreenElement && !document.body.classList.contains('fs')){ ev.preventDefault(); location.href = document.getElementById('bk').href; return; }
+ if ((ev.key === 'Escape' || ev.key === 'Backspace') && !document.fullscreenElement && !document.body.classList.contains('fs')){ ev.preventDefault(); top.location.href = document.getElementById('bk').href; return; }
  if (['ArrowDown', 'PageDown', 'j'].includes(ev.key)){ ev.preventDefault(); go(cur + 1); }
  else if (['ArrowUp', 'PageUp', 'k'].includes(ev.key)){ ev.preventDefault(); go(cur - 1); }
  else if (ev.key === ' '){ ev.preventDefault(); toggle(); }
