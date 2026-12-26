@@ -21,7 +21,8 @@ async function entry(){
    nothing of ours. So a checked page that redirects ends at Vercel's sign-in and fails its check. */
 async function send(route){
   const headers = {...route.request().headers(), ...await entry()};
-  await route.fulfill({response: await route.fetch({headers, maxRedirects: 0})});
+  try { await route.fulfill({response: await route.fetch({headers, maxRedirects: 0})}); }
+  catch(e){ await route.abort().catch(() => {}); }   // the page has moved on or closed, or the address didn't answer: then the page's own check fails
 }
 
 exports.closed = closed;
@@ -30,6 +31,7 @@ exports.test = base.test.extend({
   context: async ({context}, use) => {
     if (closed) await context.route(u => u.origin === site, send);
     await use(context);
+    await context.unrouteAll({behavior: 'ignoreErrors'});   // pictures and fonts may still be on their way when a check is done
   },
   /* a request to the checked site, by path; redirects are not followed */
   ask: async ({playwright}, use) => {
