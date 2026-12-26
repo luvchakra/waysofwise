@@ -40,7 +40,7 @@
   Run it before a PR with `sudo bash supabase/tests/run.sh` (3 seconds). A new SQL file must be safe to run twice,
   turn on row-level security, and revoke new functions from `public, anon`; add a check for what it does.
 - **Test site** (Kunal, 2026-12-25): https://waysofwise-test.vercel.app, with its own database, made-up people, and no way to send an
-  email. Part of every release ([releases.md](../releases.md)). How to use it:
+  email. Part of a release when tests can stop it ([releases.md](../releases.md)). How to use it:
   [test-site.md](../test-site.md). Never give it live data or a live key.
 - **Main journeys are checked on every PR** (2026-12-24, `.github/workflows/journeys.yml`): `supabase/tests/journeys/check.js`
   joins, logs in, watches, shares, resets a password, saves offline and deletes an account in a real browser, on a throwaway copy of the site with

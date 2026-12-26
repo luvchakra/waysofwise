@@ -1,10 +1,10 @@
 /* node --test scripts/release.test.mjs   (what this repository changed or relies on in release.mjs) */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { dataChange, founderCheck, jobSuite, merged, readSuite, ticketsIn } from "./release.mjs";
+import { dataChange, founderCheck, jobSuite, pullsIn, readSuite, ticketsIn } from "./release.mjs";
 
 test("pull requests are found whether they were squashed or merged", () => {
-  assert.deepEqual(merged("Merge pull request #353 from luvchakra/claude/a\nEmail subjects (HUB-35)\nStart videos with sound (#345)\nMerge pull request #353 from luvchakra/claude/a\nMerge branch 'main' into claude/b\nSee #12"), [353, 345]);
+  assert.deepEqual(pullsIn("Merge pull request #353 from luvchakra/claude/a\nEmail subjects (HUB-35)\nStart videos with sound (#345)\nMerge pull request #353 from luvchakra/claude/a\nMerge branch 'main' into claude/b\nSee #12"), [353, 345]);
 });
 
 test("tickets and founder checks in a pull request", () => {

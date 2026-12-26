@@ -1,18 +1,27 @@
 # Releases: from a pull request to waysofwise.com
 
-Kunal, 2026-12-26: all six apps join WonderApps' automatic release pipeline. Every change goes through five stages and goes live
-by itself when they pass. Each has a change request (`CHG-12`) in the private WonderApps portal (`/dashboard/cicd`), with its
-tickets, version number, test results and history. The full guide is `docs/releases.md` in `luvchakra/wonder-apps`.
+Kunal, 2026-12-26: all six apps join WonderApps' automatic release pipeline. A merge goes live by itself as soon as it is built,
+unless it needs Kunal's answer. Its change request (`CHG-12`) in the private WonderApps portal (`/dashboard/cicd`) has the tickets,
+version number, test results and history. The full guide is `docs/releases.md` in `luvchakra/wonder-apps`.
 
 | Stage | What happens here | Where |
 |---|---|---|
-| Checks | The pull request's own checks; their results are copied to the change request | `release-checks.yml`, `scripts/pr-checks.mjs` |
-| Test site | The main journeys on a throwaway copy, then the version is put on [the test site](test-site.md) and checked there | `release.yml`, `scripts/to-test-site.sh` |
-| Final check | The read-only checks in `scripts/smoke/` on the version that will go live, before visitors can reach it | `release.yml` |
-| Go live | The commit status "Release gate" turns green and Vercel switches waysofwise.com | `release.yml` |
-| Live check | The same read-only checks on waysofwise.com; then the tickets are closed | `release.yml` |
+| Checks | The pull request's own checks, always before a merge; their results are copied to the change request | `release-checks.yml`, `scripts/pr-checks.mjs` |
+| Test site | Only when tests can stop a release: the main journeys on a throwaway copy, then [the test site](test-site.md) | `release.yml`, `scripts/to-test-site.sh` |
+| Final check | Only when tests can stop a release: the read-only checks in `scripts/smoke/` on the version that will go live | `release.yml` |
+| Go live | The commit status "Release gate" turns green, Vercel switches waysofwise.com, and the version gets its number | `release.yml` |
+| Live check | Beside the live version, holding nothing: the same read-only checks on waysofwise.com | `release-tests.yml` |
 
-A failure stops the change, and before "Go live" the live site is untouched. A docs-only or video-only merge goes through too.
+**The switches** are per app on the portal's CI/CD page, for Kunal to change; they apply from the next release:
+
+| Switch | Default | On |
+|---|---|---|
+| Run automatic tests | off | The main journeys run for a release, beside it in `release-tests.yml` |
+| Tests can stop a release | off | They run first instead, in `release.yml`, with the test site and the final check; a failure stops the release |
+| Check the live site | on | The live check runs after each release |
+
+A build that fails always stops the change, and the live site is untouched. A failure beside a live version undoes nothing: Kunal is told.
+A docs-only or video-only merge goes through too.
 
 ## What a pull request says
 
@@ -31,20 +40,23 @@ it needs a hosting key Kunal hasn't approved.
 ## When something is stuck
 
 - **A new version isn't live.** The commit status "Release gate" says why. Pending: tests are running, or it waits for an answer.
-  Missing: `release.yml` didn't start. Run it by hand with the commit and the address Vercel gave the build.
+  Missing: Vercel's signal didn't come. `release-start.yml` starts the release 12 minutes after the merge; or run `release.yml` by
+  hand with the commit and the address Vercel gave the build.
 - **The test database lacks an SQL file.** Run `python3 production/tools/test_site.py db`, then run the release again.
-- **Several merges at once** are tested one at a time; if more wait, only the newest runs and carries the others.
+- **Several merges at once** are released one at a time; if more wait, only the newest runs and carries the others.
 - **The portal is down.** Vercel → `waysofwise` → Deployments → the version → Promote. It skips the gate: for emergencies only.
 
 ## How it is built
 
-- `scripts/release.mjs` is WonderApps' file with one change, named at its top. Take over fixes made there. It reports with the identity
+- `scripts/release.mjs` is WonderApps' file with one change, named at its top: it also finds pull requests merged with a merge commit, as here.
+  Without that a release would miss its tickets and its founder check. Take over fixes made there. It reports with the identity
   GitHub signs for each run; there is no shared secret.
 - Vercel must send events to GitHub (`gitProviderOptions.disableRepositoryDispatchEvents: false` on `waysofwise`) and hold builds back
-  with the deployment check "Release gate" (production only). Events of the test site's project are ignored.
+  with the deployment check "Release gate" (production only). It must also record deployments on GitHub (`createDeployments: enabled`):
+  `release-start.yml` reads there where a version was built. Events of the test site's project are ignored.
 - Vercel keeps new builds behind its sign-in. One Trusted Sources rule on `waysofwise` (Kunal, 2026-12-27) lets in this repository's
-  `release.yml` on `main`, to production builds only, with a pass GitHub signs for each run (`scripts/smoke/entry.js`); no key is stored. The
-  final check also proves that a visitor without it is refused. If the rule ever breaks, `FINAL_CHECK: copy` in `release.yml` checks a
+  `release.yml` on `main`, to production builds only, with a pass GitHub signs for each run (`scripts/smoke/entry.js`); no key is stored. `release-tests.yml`
+  isn't in the rule because it opens only waysofwise.com. The final check also proves that a visitor without it is refused. If the rule ever breaks, `FINAL_CHECK: copy` in `release.yml` checks a
   temporary copy made by the same build step instead (`scripts/smoke/serve.js`).
 - `/api/version` says which commit answers. `scripts/smoke/test-only.spec.js` tries things, so it runs on the test site alone; everything
   else in `scripts/smoke/` must stay safe on the live site: no signing in, sending or saving.
