@@ -52,7 +52,7 @@ jobs:
       - uses: actions/cache@v4
         with: {path: production/science/framework/models, key: kokoro-model-files-v1.0}
       - run: |
-          pip install -q kokoro-onnx edge-tts soundfile pycairo scipy pillow numpy praat-parselmouth rapidocr_onnxruntime
+          pip install -q kokoro-onnx==0.4.7 edge-tts soundfile pycairo scipy pillow numpy praat-parselmouth rapidocr_onnxruntime
           bash setup.sh
           cp make.py.txt make.py
       - name: Render
