@@ -14,7 +14,9 @@ Kunal's standing rules for how work is done. Dates are when he said it.
   publish any video.
 
 - In a PR: `Fixes WISE-12` closes the ticket once it is live, `Refs WISE-12` only comments, and `Founder check:` with steps, one per
-  line, holds it for Kunal's answer. Ticket numbers only: never put a ticket's text in the repository or a PR, both are public.
+  line, holds it for Kunal's answer. **Hold a release for Kunal only when it could delete data or can't be undone** (Kunal, 2026-12-27:
+  "remove all these dependencies on me, unless it can destroy the website"). Spending money and messaging people still go to them first.
+  A database change that can lose stored data needs their yes before the PR is merged; one that only adds doesn't. Ticket numbers only: never put a ticket's text in the repository or a PR, both are public.
 
 ## Branches (several sessions work at once, including Claude Duet)
 Kunal, 2026-12-14 (via Claude Duet, which works on Vedas Season 3 on its own branches). Every session must:
