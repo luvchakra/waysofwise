@@ -19,6 +19,8 @@
 // goes to every address in public.admin_emails, in the background, unless switched off in Admin -> Email.
 // Welcome: {"kind": "welcome", "user_id": "<uuid>"} from the trigger in 014_welcome_email.sql when a new user is confirmed
 // (Google: at once; email: after they confirm). public.claim_welcome_email() hands each user out once. Template "welcome".
+// Goodbye: {"kind": "goodbye", "id": "<uuid>"} from delete_my_account() in 038_goodbye_email.sql once an account is deleted.
+// public.claim_goodbye_email() gives the address once and forgets it. Template "account_deleted".
 // Crash alert: {"kind": "site_error", "source": "browser" | "server", "message", "place", "stack", "page", "device"} from
 // config.js and lib/alert.js (no token: a page can break before anyone signs in). public.claim_error_alert() lets each
 // problem through once a day and at most 5 a day from browsers and 5 from the server, so forged calls can't flood anyone.
@@ -225,6 +227,25 @@ async function welcome(body: any) {
   return json({ sent: true }, 202);
 }
 
+// The last email, after someone deleted their account (see the header). Answers at once and sends in the background.
+async function goodbye(body: any) {
+  const id = String(body.id || "");
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return json({ sent: false, error: "bad id" }, 400);
+  const svc = createClient(Deno.env.get("SUPABASE_URL")!, serviceKey(), { auth: { persistSession: false } });
+  const { data: to, error } = await svc.rpc("claim_goodbye_email", { gid: id });
+  if (error) { console.error("goodbye claim failed:", error.message); return json({ sent: false, error: "claim" }, 500); }
+  if (!EMAIL.test(String(to || ""))) return json({ sent: false, skipped: true });
+  const send = (async () => {
+    try {
+      const cfg = await settings(), m = render(cfg, "account_deleted", { Email: to, SiteURL: "https://waysofwise.com" });
+      await deliver(cfg, to, m.subject, m.html);
+    } catch (e) { console.error("goodbye not sent:", (e as any).code || "send"); }
+  })();
+  const rt = (globalThis as any).EdgeRuntime;
+  if (rt?.waitUntil) rt.waitUntil(send); else await send;
+  return json({ sent: true }, 202);
+}
+
 // Crash alert to the admins (see the header). Answers at once and sends in the background.
 // Anything that could point at a person or open something is taken out before it is stored or mailed.
 const scrub = (s: unknown, max: number) => String(s ?? "").slice(0, max * 2).replace(/[\u0000-\u0009\u000b-\u001f]/g, " ")
@@ -268,10 +289,11 @@ Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ sent: false, error: "method" }, 405);
   const raw = await req.text();
   if (req.headers.get("webhook-signature")) return hook(req, raw);
-  if (raw.length < 300 && /"(new_user|welcome)"/.test(raw)) {
+  if (raw.length < 300 && /"(new_user|welcome|goodbye)"/.test(raw)) {
     let b: any = {}; try { b = JSON.parse(raw); } catch { /* */ }
     if (b.kind === "new_user") return newUser(b);
     if (b.kind === "welcome") return welcome(b);
+    if (b.kind === "goodbye") return goodbye(b);
   }
   if (raw.length < 6000 && raw.includes('"site_error"')) {
     let b: any = {}; try { b = JSON.parse(raw); } catch { /* */ }

@@ -305,6 +305,7 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); pr
     await asha.goto(O + '/account'); await logIn(asha, PEOPLE.asha, 'asha-pass-2'); await soon('Asha logs in with the new password', home(asha), () => at(asha)); await asha.goto(O + '/account'); await asha.click('#del-b'); const [a, b] = (await text(asha, '#dzq')).match(/\d+/g).map(Number);
     await asha.fill('#dza', String(a * b + 1)); await asha.fill('#dzw', 'DELETE'); ok('a wrong sum keeps the button off', await asha.isDisabled('#dzgo')); await asha.fill('#dza', String(a * b)); await asha.click('#dzgo');
     await soon('the page says it is deleted', async () => /has been deleted/.test(await text(asha, '#msg')), () => text(asha, '#dzmsg')); ok('the person is gone from the sign-in server and the site', S.psql(`select (select count(*) from auth.users where email = '${PEOPLE.asha}') + (select count(*) from public.profiles where email = '${PEOPLE.asha}')`) === '0');
+    const bye = await S.mail(PEOPLE.asha, /is deleted/); ok('one last email says so', bye && bye.html.includes(PEOPLE.asha) && !/\{\{/.test(bye.html), bye && bye.subject); ok('and the address is forgotten', S.psql('select count(*) from public.goodbye_emails') === '0');
     await logIn(asha, PEOPLE.asha, 'asha-pass-2'); await soon('logging in no longer works', async () => /don't match/.test(await text(asha, '#msg')), () => at(asha)); ok('the friend is untouched', S.psql(`select count(*) from public.profiles where email = '${PEOPLE.ravi}'`) === '1');
   });
 
