@@ -33,7 +33,8 @@
     if (q.get('utm_content') === 'link_in_bio'){ m = 'profile'; c = 'bio'; }
     if (s) s = CODES.indexOf(s) >= 0 ? s : 'other';
     else if (page === '/e' && /^[a-z0-9]{8}$/.test(q.get('r') || '')){ s = 'share'; m = 'member'; c = (/^\/e\/([a-z0-9-]{1,40})$/.exec(location.pathname) || [])[1] || ''; }   // which story, never who
-    else if (from){ s = 'other'; for (var n = 0; n < SITES.length; n++) if (SITES[n][0].test(from)){ s = SITES[n][1]; break; } }
+    else if (from){ s = 'other'; for (var n = 0; n < SITES.length; n++) if (SITES[n][0].test(from)){ s = SITES[n][1]; break; }
+      if (s === 'wonderapps'){ m = /^(www\.)?wonderapps\.biz$/.test(from) ? 'ad' : ''; c = ''; } }   // its links to us carry no tags
     else s = 'direct';
     sessionStorage.setItem(K, JSON.stringify({source: s, medium: m, campaign: c, landing: own || PAGES.indexOf(page) < 0 ? 'other' : page}));
   } catch(e){}   // storage is blocked: nothing is known, nothing breaks
