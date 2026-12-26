@@ -58,7 +58,7 @@ select t.is('signed-out visitors can start only the listed functions',
       and p.proname <> all (array['get_paywall', 'feature_flags', 'feature_flags_on_at', 'branding', 'branding_file', 'is_admin', 'is_member', 'my_account', 'robot_key', 'feedback_button',
         'worker_ok', 'worker_voice_key', 'admin_worker_status', 'admin_worker_off'])), null);
 select t.is('signed-in viewers can''t start the server-only functions',
-  (select string_agg(n, ', ') from unnest(array['email_settings_secret()', 'claim_signup_alert(uuid)', 'claim_welcome_email(uuid)', 'claim_goodbye_email(uuid)', 'claim_error_alert(text,text,text,text)', 'check_branding(jsonb)', 'start_deploy()', 'usage_is_admin(uuid)', 'site_stats()', 'second_step_ok()', 'new_share_code()']) n
+  (select string_agg(n, ', ') from unnest(array['email_settings_secret()', 'claim_signup_alert(uuid)', 'claim_welcome_email(uuid)', 'claim_goodbye_email(uuid)', 'claim_error_alert(text,text,text,text)', 'claim_feedback_alert(bigint)', 'check_branding(jsonb)', 'start_deploy()', 'usage_is_admin(uuid)', 'site_stats()', 'second_step_ok()', 'new_share_code()']) n
     where has_function_privilege('authenticated', ('public.' || n)::regprocedure, 'execute')), null);
 
 do $$
@@ -177,6 +177,19 @@ select t.run('asha@example.test', $$select count(public.send_feedback('idea', 'M
 select t.refused('an 11th message in a day', 'asha@example.test', $$select public.send_feedback('idea', 'More cats')$$, 'P0001');
 select t.is('a viewer sees none of another''s feedback', t.run('ravi@example.test', 'select public.my_feedback()::text'), '[]');
 select t.is('admins see an email only when a reply is welcome', (t.run('boss@example.test', 'select public.admin_feedback()::text') ~ 'asha@')::text, 'false');
+
+select t.is('each message asks for one alert', (select count(*)::text from net.calls where body->>'kind' = 'new_feedback'), '10');
+create function t.fb(n int) returns bigint language sql as $$ select id from public.feedback order by id offset n - 1 limit 1 $$;
+select t.is('the alert goes to the admins, without the message or its writer', (select (x->'to' ? 'boss@example.test')::text || ' ' || (x::text ~ 'cats|asha')::text from public.claim_feedback_alert(t.fb(1)) x), 'true false');
+select t.is('and only once', public.claim_feedback_alert(t.fb(1))::text, null);
+select t.is('a made-up message sends nothing', public.claim_feedback_alert(999999)::text, null);
+select t.refused('a viewer at the alert switch', 'asha@example.test', 'select public.admin_feedback_alerts(false)', '42501');
+select t.is('an admin can switch the alerts off', t.run('boss@example.test', 'select public.admin_feedback_alerts(false)::text'), 'false');
+select t.is('then none goes out', public.claim_feedback_alert(t.fb(2))::text, null);
+select t.is('and on again', t.run('boss@example.test', 'select public.admin_feedback_alerts(true)::text'), 'true');
+insert into public.feedback (user_id, kind, message, alerted_at) select user_id, 'idea', 'filler', now() from public.feedback, generate_series(1, 2) limit 19;
+select t.is('at most 20 a day', public.claim_feedback_alert(t.fb(2))::text, null);
+delete from public.feedback where message = 'filler';
 
 -- ---------- crash alerts ----------
 create function t.crash(n int, src text default 'browser') returns text language sql as $$

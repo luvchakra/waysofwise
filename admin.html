@@ -435,6 +435,12 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
    <div class="out" id="fbtOut" role="status" hidden></div>
   </div>
   <div class="card">
+   <h2>New feedback alerts <span class="hk" id="fbaState">Checking…</span></h2>
+   <p>An email to the admins when a viewer sends feedback, at most 20 a day. It says there is a message, not what it says: read it here.</p>
+   <div class="row2"><button type="button" class="sv" id="fbaBtn" disabled>Turn alerts off</button></div>
+   <div class="out" id="fbaOut" role="status" hidden></div>
+  </div>
+  <div class="card">
    <h2>What viewers tell us</h2>
    <p>Only admins see this. The sender sees the status you pick: Received, Planned, Done or Read.</p>
    <div class="pf" id="fbS" role="group" aria-label="Status"></div>
@@ -825,8 +831,20 @@ $('fbtBtn').addEventListener('click', async () => {
  try { fbtDraw(await call('admin_set_feedback_button', {show_it: !FBT})); say('fbtOut', FBT ? 'Saved. Viewers see the button on the next page they open.' : 'Saved. The button is gone from the next page each viewer opens.', 'ok'); }
  catch(e){ $('fbtBtn').disabled = false; say('fbtOut', 'Not saved: ' + e.message, 'err'); }
 });
+/* the email to the admins for each new message (supabase/039_feedback_alerts.sql) */
+let FBA = null;
+function fbaDraw(on){
+ FBA = on; $('fbaState').textContent = on ? 'On' : 'Off'; $('fbaState').className = 'hk' + (on ? ' on' : '');
+ $('fbaBtn').textContent = on ? 'Turn alerts off' : 'Turn alerts on'; $('fbaBtn').disabled = false;
+}
+async function loadFba(){ try { fbaDraw(await call('admin_feedback_alerts')); } catch(e){ $('fbaState').textContent = 'Not known'; say('fbaOut', 'Could not load the switch: ' + e.message, 'err'); } }
+$('fbaBtn').addEventListener('click', async () => {
+ $('fbaBtn').disabled = true;
+ try { fbaDraw(await call('admin_feedback_alerts', {enabled: !FBA})); say('fbaOut', FBA ? 'Alerts are on. You will get an email for new feedback.' : 'Alerts are off.', 'ok'); }
+ catch(e){ $('fbaBtn').disabled = false; say('fbaOut', 'Not changed: ' + e.message, 'err'); }
+});
 async function loadFb(quiet){
- if (!quiet) loadFbt();
+ if (!quiet){ loadFbt(); loadFba(); }
  try { FB = await call('admin_feedback'); fbout(''); fbDraw(); }
  catch(e){ if (!quiet){ $('fbList').innerHTML = ''; fbout('Could not load feedback: ' + e.message + '. The database may still need its update (029_feedback.sql).', 'err'); } }
 }

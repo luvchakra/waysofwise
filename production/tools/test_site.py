@@ -118,7 +118,7 @@ def server():
     end $$;''')
     # the live project's sign-in settings; no Google (it needs a Google client of its own), no text messages
     http('PATCH', API + '/config/auth', {'site_url': SITE, 'uri_allow_list': SITE + '/**', 'external_email_enabled': True, 'mailer_autoconfirm': False,
-        'mailer_otp_exp': 3600, 'mailer_otp_length': 8, 'mailer_secure_email_change_enabled': True, 'jwt_exp': 3600, 'rate_limit_email_sent': 100,
+        'mailer_otp_exp': 3600, 'mailer_otp_length': 8, 'password_min_length': 8, 'mailer_secure_email_change_enabled': True, 'jwt_exp': 3600, 'rate_limit_email_sent': 100,
         'mfa_totp_enroll_enabled': True, 'mfa_totp_verify_enabled': True, 'mfa_max_enrolled_factors': 10,
         'hook_send_email_enabled': True, 'hook_send_email_uri': DB + '/functions/v1/send-email', 'hook_send_email_secrets': hook})
     print('sign-in settings')

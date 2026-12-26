@@ -223,7 +223,9 @@ document.addEventListener('click', async ev => {
   try { await P.hide(id); } catch(e){ b.disabled = false; toast('Could not remove it just now. Check your internet.'); return; }
   toast('Removed from history.'); load(); return; }
  if (ev.target.closest('#clear')){
-  const c = $('clear'); c.disabled = true;
+  const c = $('clear');
+  if (!c.dataset.armed){ c.dataset.armed = 1; c.textContent = 'Tap again to clear it all'; setTimeout(() => { delete c.dataset.armed; c.textContent = 'Clear all history'; }, 4000); return; }   // a slip of the finger clears nothing
+  c.disabled = true;
   try { await P.hide(); } catch(e){ toast('Could not clear your history just now. Check your internet.'); return; } finally { c.disabled = false; }
   toast("History cleared. Resume points are kept."); load();
  }

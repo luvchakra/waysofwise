@@ -24,6 +24,8 @@
 // Crash alert: {"kind": "site_error", "source": "browser" | "server", "message", "place", "stack", "page", "device"} from
 // config.js and lib/alert.js (no token: a page can break before anyone signs in). public.claim_error_alert() lets each
 // problem through once a day and at most 5 a day from browsers and 5 from the server, so forged calls can't flood anyone.
+// Feedback alert: {"kind": "new_feedback", "id": 12} from the trigger in 039_feedback_alerts.sql when a viewer sends feedback.
+// public.claim_feedback_alert() hands each message out once, at most 20 a day. The email doesn't hold the message itself.
 import nodemailer from "npm:nodemailer@6.10.1";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { Buffer } from "node:buffer";
@@ -284,16 +286,47 @@ async function siteError(b: any) {
   return json({ sent: true, queued: a.to.length }, 202);
 }
 
+// Feedback alert to the admins (see the header). Answers at once and sends in the background.
+const FB_KIND: Record<string, string> = { idea: "an idea", issue: "a problem", feature: "a note about a feature", comment: "a comment" };
+const FB_AREA: Record<string, string> = { stories: "Stories", player: "Video player", account: "Account", app: "App and offline", other: "Something else" };
+async function newFeedback(body: any) {
+  if (!Number.isSafeInteger(body.id) || body.id < 1) return json({ sent: false, error: "bad id" }, 400);
+  const svc = createClient(Deno.env.get("SUPABASE_URL")!, serviceKey(), { auth: { persistSession: false } });
+  const { data: a, error } = await svc.rpc("claim_feedback_alert", { feedback_id: body.id });
+  if (error) { console.error("feedback alert claim failed:", error.message); return json({ sent: false, error: "claim" }, 500); }
+  if (!a || !Array.isArray(a.to) || !a.to.length) return json({ sent: false, skipped: true });
+  const when = new Date(a.created_at).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+  const what = FB_KIND[a.kind] || "feedback";
+  const html = (cfg: any) => `<div style="font-family:Arial,sans-serif;font-size:15px;color:#2b1d2a;max-width:520px;margin:0 auto;padding:24px">` +
+    `<p style="font-size:18px;margin:0 0 14px">A viewer of ${esc(siteName(cfg))} sent ${what}.</p>` +
+    `<p style="margin:0 0 8px"><span style="color:#7a6a78">About:</span> ${esc(FB_AREA[a.area] || a.area)}${a.episode ? `, episode ${esc(a.episode)}` : ""}</p>` +
+    `<p style="margin:0 0 8px"><span style="color:#7a6a78">Sent:</span> ${esc(when)} IST</p>` +
+    `<p style="margin:0 0 8px"><span style="color:#7a6a78">New messages waiting:</span> ${esc(a.waiting)}</p>` +
+    `<p style="margin:20px 0 0"><a href="https://waysofwise.com/admin#feedback" style="color:#c2410c">Read it in the admin portal</a></p>` +
+    `<p style="margin:18px 0 0;font-size:12px;color:#7a6a78">You get this because you're an admin. Switch these alerts off in Admin, Feedback.</p></div>`;
+  const send = (async () => {
+    let cfg: any; try { cfg = await settings(); } catch { console.error("feedback alert: settings"); return; }
+    for (const to of a.to) {
+      if (!EMAIL.test(String(to))) continue;
+      try { await deliver(cfg, String(to), `New feedback: ${what}`, html(cfg)); } catch (e) { console.error("feedback alert not sent:", (e as any).code || "send"); }
+    }
+  })();
+  const rt = (globalThis as any).EdgeRuntime;
+  if (rt?.waitUntil) rt.waitUntil(send); else await send;
+  return json({ sent: true, queued: a.to.length }, 202);
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ sent: false, error: "method" }, 405);
   const raw = await req.text();
   if (req.headers.get("webhook-signature")) return hook(req, raw);
-  if (raw.length < 300 && /"(new_user|welcome|goodbye)"/.test(raw)) {
+  if (raw.length < 300 && /"(new_user|welcome|goodbye|new_feedback)"/.test(raw)) {
     let b: any = {}; try { b = JSON.parse(raw); } catch { /* */ }
     if (b.kind === "new_user") return newUser(b);
     if (b.kind === "welcome") return welcome(b);
     if (b.kind === "goodbye") return goodbye(b);
+    if (b.kind === "new_feedback") return newFeedback(b);
   }
   if (raw.length < 6000 && raw.includes('"site_error"')) {
     let b: any = {}; try { b = JSON.parse(raw); } catch { /* */ }

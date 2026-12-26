@@ -110,7 +110,7 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); pr
   });
 
   await story('Clear the history', async () => {
-    await tab.click('#clear'); await soon('it is empty at once', async () => await history(tab) === 0 && /Nothing yet/.test(await text(tab, '#hist')));
+    await tab.click('#clear'); await soon('one tap only asks', async () => await history(tab) > 0 && /Tap again/.test(await text(tab, '#clear'))); await tab.click('#clear'); await soon('it is empty at once', async () => await history(tab) === 0 && /Nothing yet/.test(await text(tab, '#hist')));
     await asha.goto(O + '/library'); await soon('and on the other device', async () => /Signed in as/.test(await text(asha, '#who')) && await history(asha) === 0, () => history(asha));
     const p = await phone('Asha, third device'); await logIn(p, PEOPLE.asha, 'asha-pass-1'); await soon('a new device logs in', home(p)); await p.goto(O + '/library');
     await soon('and starts with none of it', async () => /Signed in as/.test(await text(p, '#who')) && await history(p) === 0, () => history(p)); await p.context().close();
@@ -204,6 +204,7 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); pr
 
   await story('Feedback', async () => {
     await ravi.goto(O + '/feedback'); await ravi.fill('#t', 'More stories about the moon please'); await ravi.click('#go'); await soon('it is sent, with a thank you', () => ravi.isVisible('#ok'), () => text(ravi, '#m'));
+    const fm = await S.mail(PEOPLE.boss, /^New feedback: an idea$/); ok('the admins get an email about it, without the message or its writer', !!fm && /admin#feedback/.test(fm.html) && !/moon/.test(fm.html) && !fm.html.includes(PEOPLE.ravi), fm);
     await boss.goto(O + '/admin#feedback'); await boss.click('#tabFb'); await soon('the admin reads it', async () => /about the moon/.test(await text(boss, '#fbList')), () => text(boss, '#fbList')); ok('without the sender\'s email', !(await text(boss, '#fbList')).includes(PEOPLE.ravi));
     const shown = () => ravi.locator('.fbk:visible').count(), asked = async u => { const r = ravi.waitForResponse(/rpc\/feedback_button/); await ravi.goto(O + u); await (await r).finished(); };
     await asked('/library'); ok('the bright Feedback button is on the page', await shown() === 1); await asked('/account'); await soon('on Account too', async () => await shown() === 1); await ravi.click('.fbk'); await soon('and opens the feedback page', () => at(ravi) === '/feedback', () => at(ravi));

@@ -45,6 +45,7 @@ Saved in the Supabase database. Secrets are encrypted in Supabase Vault and neve
 | Crash alerts | Email the admins when the site breaks | `email_settings.error_alerts` | No |
 | Sarvam API key | Makes Hindi and other voices in Voices | Vault: `waysofwise_tts_key` | Yes |
 | Assistant's worker access | Lets a Claude session run voice and video jobs. Only a fingerprint of each token is kept. The admin portal can only switch it off | `worker_access`, `worker_tokens` | Yes (the token) |
+| New feedback alerts | Email the admins when a viewer sends feedback (Admin → Feedback) | `email_settings.feedback_alerts` | No |
 | Feedback button | The bright Feedback button on every page, on or off (Admin → Feedback) | `app_settings.feedback_button` | No |
 | Robot check site key | Cloudflare Turnstile on joining and logging in. Its secret half is in section 3 | `app_settings.robot_key` | No |
 | Watch offline | How many episodes an account may keep offline | `app_settings.offline_max` | No |
@@ -64,7 +65,8 @@ account that joins with one of them becomes an admin. Adding an address later do
 | Google client ID | Authentication → Sign In / Providers → Google | The "Continue with Google" button | No |
 | Google client secret | The same page | The same button | Yes |
 | Send Email hook: address and secret | Authentication → Hooks | Hands sign-in emails to our `send-email` function. The secret must match the one in section 2 | Yes (the secret) |
-| Turnstile secret key | Authentication → Attack Protection | The secret half of the robot check. **Not set yet.** Save the site key in the admin portal first, or nobody can log in | Yes |
+| Minimum password length | Authentication → Sign In / Providers → Email | 8, the same as the site asks for | No |
+| Turnstile secret key | Authentication → Attack Protection | The secret half of the robot check (on since 2026-12-25). Save the site key in the admin portal first, or nobody can log in | Yes |
 | `WONDERAPPS_STATS_PUBLIC_KEY` | Edge Functions → Secrets | Checks that a request for `/api/stats` came from WonderApps. **Not set yet**, so every request is refused | No (a public key) |
 
 Supabase fills these in for our functions by itself; nobody sets them:
