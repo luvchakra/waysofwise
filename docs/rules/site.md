@@ -24,7 +24,7 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   needs an empty `.robot` box, where Cloudflare's question shows if it has one.
 - **After sign-out nothing of the user remains** (`auth.js wipeLocal()`); a new account never sees old history; watch
   progress is per account. Device prefs (language, quality, auto next, audio) may stay. (2026-12-15)
-  It also works on a connection that hangs: no step waits more than 3 s for the server. `journeys.yml` tests signing out as a family and
+  It also works on a connection that hangs: no step waits more than 3 s for the server. A page still loading when Sign out is tapped writes nothing back (2026-12-26). `journeys.yml` tests signing out as a family and
   as an admin, on phone and computer sizes; a new Sign out button gets a test there too (Kunal, 2026-12-25).
 - **Episodes are always presented as from the platform.** Never show an individual's name (no "from <name>" on
   shares). The platform takes no external uploads. A user's own Account page may show their own name. (2026-12-13)

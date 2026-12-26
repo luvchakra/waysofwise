@@ -129,7 +129,7 @@ button.out{display:block;margin:22px auto 0;min-height:46px;padding:0 22px;borde
 </style>
 <script src="config.js?v=20261226c"></script>
 <script src="/vendor/supabase.js"></script>
-<script src="auth.js?v=20261225b"></script>
+<script src="auth.js?v=20261226a"></script>
 <script src="freenote.js?v=20261226b"></script>
 <script src="gate.js?v=20261226c"></script>
 <script>if(!(window.WOTW_GATE&&WOTW_GATE.in))document.documentElement.classList.add('out')</script>
@@ -259,6 +259,7 @@ async function show(){
  const had = !!(window.WOTW.session && window.WOTW.session());
  let a = await A.account();
  if (a.signed_in && A.check && !(await A.check())){ a = {signed_in: false}; ENDED = true; }
+ if (a.signed_in && !window.WOTW.session()) a = {signed_in: false};   // Sign out was tapped while this was loading: write nothing of theirs back
  $('loading').hidden = true;
  if (RECOVER && a.signed_in) return showRecover();
  WAS_IN = !!a.signed_in; $('rec').hidden = true;

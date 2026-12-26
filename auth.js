@@ -77,6 +77,7 @@
     const t = await token(); if (!t) return {signed_in: false};
     const sb = await client(); if (!sb) return {signed_in: true};
     const {data, error} = await sb.rpc('my_account'); if (error) return {signed_in: true, error: error.message};
+    if (!saved()) return {signed_in: false};   // signed out while the answer was on its way: keep nothing from it
     if (data && C.setTier) C.setTier(data);   // keeps the membership badge on the picture up to date
     return data || {signed_in: true};
   }

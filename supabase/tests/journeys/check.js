@@ -175,6 +175,12 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); pr
       await soon('the server ended the sign-in too', async () => await alive(p, s) === 403, () => alive(p, s)); await soon('another open tab closes as well', () => closed(tab2), () => at(tab2));
       for (const u of pages){ await p.goto(O + u); await soon(`${u} asks to log in`, () => closed(p), () => at(p)); } await p.context().close();
     }
+    const q = await phone('Asha, quick tap'); await logIn(q, PEOPLE.asha, 'asha-pass-2'); await soon('signing out while the account page still loads', home(q), () => at(q));
+    // the page asks the server twice whether the sign-in is still good; the second answer comes after the clean-up, while the fresh page is on its way
+    let asks = 0, me = '', late = false; await q.route('**/auth/v1/user', async r => { if (r.request().method() !== 'GET' || !me || !asks++) return r.continue(); await q.waitForTimeout(1500).catch(() => {}); await r.fulfill({json: me, headers: {'access-control-allow-origin': '*'}}).catch(() => {}); });
+    me = await q.evaluate(async () => (await (await WOTW_AUTH.client()).auth.getUser()).data.user); await q.route(u => u.pathname === '/account', async r => { if (late) await q.waitForTimeout(3000).catch(() => {}); await r.continue().catch(() => {}); });
+    await q.goto(O + '/account'); await q.waitForSelector('#out-b'); late = true; await q.click('#out-b', {noWaitAfter: true}); await q.waitForTimeout(5500);
+    await soon('leaves nothing of theirs behind', async () => await q.isVisible('#out') && !(await q.inputValue('#email')) && !(await q.evaluate(() => JSON.stringify(localStorage))).includes(PEOPLE.asha), () => q.evaluate(() => JSON.stringify(localStorage))); await q.context().close();
     const p = await phone('Asha, bad internet'); await logIn(p, PEOPLE.asha, 'asha-pass-2'); await soon('on a connection that hangs', home(p), () => at(p)); await p.goto(O + '/account'); await p.waitForSelector('#out-b');
     await p.evaluate(() => { WOTW_PROG.tick({id: 'ep01'}, 5, 90); }); await p.route(/\/auth\/v1\/logout|rpc\/save_progress/, () => {}); await p.click('#out-b');
     await soon('signing out still clears the phone', async () => !(await p.evaluate(() => JSON.stringify(localStorage))).includes(PEOPLE.asha) && await p.isVisible('#out') && !(await p.inputValue('#email')), () => p.evaluate(() => Object.keys(localStorage)), 15000); await p.goto(O + '/library'); await soon('and the library asks to log in', () => closed(p), () => at(p)); await p.context().close();
