@@ -21,8 +21,13 @@ permissions:
   contents: read
 
 # One at a time. If several versions wait, only the newest runs; it carries the others' changes.
+# An event of the test site's project gets a group of its own, so it can't push a waiting release out of the queue.
 concurrency:
-  group: release
+  group: >-
+    ${{ (github.event_name == 'workflow_dispatch' ||
+    (github.event.client_payload.project.id == 'prj_JFxjKOiHxKLgjuPBPsnqX5oMDwAw' &&
+    github.event.client_payload.environment == 'production' && github.event.client_payload.git.ref == 'main'))
+    && 'release' || format('not-a-release-{0}', github.run_id) }}
   cancel-in-progress: false
 
 jobs:

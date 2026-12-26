@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: release-approved
+  group: ${{ (github.event_name != 'repository_dispatch' || github.event.client_payload.project.id == 'prj_JFxjKOiHxKLgjuPBPsnqX5oMDwAw') && 'release-approved' || format('not-ours-{0}', github.run_id) }}
   cancel-in-progress: false
 
 jobs:
