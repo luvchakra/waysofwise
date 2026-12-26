@@ -279,13 +279,13 @@ window.WOTW = {
    In the frame, a link to another season or series opens a new frame here and all others leave it. Not on a TV (its app allows sound), nor on an
    iPhone or iPad (a tap counts there only for the video that was tapped). Checked by production/tools/play_check.js. */
 (function(){
-  if (typeof document === 'undefined' || !document.documentElement) return;
+  if (typeof document === 'undefined' || !window.top) return;   // no window: a check that only reads the settings
   var H = document.documentElement, UA = navigator.userAgent, frame = null, shown, before;
   function story(u){ return u.origin === location.origin && /^\/season(\.html)?$/.test(u.pathname); }
   function link(e){ var a = e.target.closest && e.target.closest('a[href]'); return a && !a.target && !a.hasAttribute('download') ? a : null; }
   function plain(e){ return !e.button && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey; }
   function same(u){ return u.pathname === location.pathname && u.search === location.search; }
-  if (window !== top){
+  if (window !== window.top){
     window.addEventListener('click', function(e){
       var a = link(e), u = a && new URL(a.href);
       if (!u || a.getAttribute('href').charAt(0) === '#') return;
