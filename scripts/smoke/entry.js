@@ -17,16 +17,12 @@ async function entry(){
   return {'x-vercel-trusted-oidc-idp-token': pass};
 }
 
-/* Sends a page's request with the pass. The browser repeats added headers after a redirect, so when one leads to another
-   address (a sign-in page, say) the browser is sent there with nothing of ours. */
+/* Sends a page's request with the pass, and never follows a redirect with it: the browser gets the redirect and goes on with
+   nothing of ours. So a checked page that redirects ends at Vercel's sign-in and fails its check. */
 async function send(route){
-  const headers = {...route.request().headers(), ...await entry()}; let url = route.request().url(), hops = 0;
-  for (;;){
-    const r = await route.fetch({url, headers, maxRedirects: 0}), to = r.status() >= 300 && r.status() < 400 && r.headers().location;
-    if (!to) return hops ? route.continue({headers}) : route.fulfill({response: r});
-    url = new URL(to, url).href;
-    if (new URL(url).origin !== site || ++hops > 5) return route.fulfill({status: 302, headers: {location: url}});
-  }
+  const headers = {...route.request().headers(), ...await entry()};
+  try { await route.fulfill({response: await route.fetch({headers, maxRedirects: 0})}); }
+  catch(e){ await route.abort().catch(() => {}); }   // the page has moved on or closed, or the address didn't answer: then the page's own check fails
 }
 
 exports.closed = closed;
@@ -35,6 +31,7 @@ exports.test = base.test.extend({
   context: async ({context}, use) => {
     if (closed) await context.route(u => u.origin === site, send);
     await use(context);
+    await context.unrouteAll({behavior: 'ignoreErrors'});   // pictures and fonts may still be on their way when a check is done
   },
   /* a request to the checked site, by path; redirects are not followed */
   ask: async ({playwright}, use) => {
