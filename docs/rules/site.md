@@ -131,6 +131,9 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 - **Sound is on when a video opens** (Kunal, 2026-12-25), unless the viewer switched it off: that choice is kept on the device for every
   video in every series until they switch it on again (`wotw.mute`). A start without sound that the browser forced (a page that was
   reloaded, or opened from a link outside the site) is never kept as a choice: the next video tries with sound again.
+- **The player works with a keyboard.** An open menu takes the up and down arrows, and Escape closes the menu before it leaves the player.
+  Space presses a button reached with Tab; otherwise it plays and pauses. A new menu uses `openMenu` in `season.html`, which gives it all
+  this. Checked by `play_check.js`.
 - **Few buttons on the video** (Kunal 2026-12-22: "so that there are less buttons on the screen"). The rail holds only
   Sound, Language (dubbed episodes), Audio only, Share and Settings (gear), in that order: Share sits just above the gear. **Full screen** sits at the right end of the
   bottom bar, after the length, and its icon changes while full screen is on, as on YouTube. **Quality, Auto next and Watch

@@ -710,7 +710,7 @@ async function shareCode(e){
 }
 function openShare(e){
  const m = media(), at = m && !m.ended ? m.currentTime : 0;
- if (!window.WOTW_SHARE)if (!window.WOTW_SHARE){ toast('Sharing isn\u2019t ready yet. Try again in a moment.'); return; }
+ if (!window.WOTW_SHARE){ toast('Sharing isn\u2019t ready yet. Try again in a moment.'); return; }
  /* the episode stays paused while the share sheet is open (also when the viewer hops to WhatsApp and back);
     userPaused keeps the hidden-tab background audio from starting it. Closing the sheet resumes it if it was playing. */
  const was = !!(m && !m.ended && (!m.paused || m._go && !m._stop)), k = cur; if (was){ userPaused = m._stop = true; m.pause(); }   // _go: still loading, about to start
@@ -1174,9 +1174,28 @@ feed.addEventListener('click', ev => {
  if (ev.target.closest('.fsb')) return bigScreen();
  if (ev.target.closest('.shb, .nudge')){ clearInterval(nextT); slide(k).querySelector('.nextin')?.remove(); return openShare(EPS[k]); }
 });
+/* Keyboard: an open menu (Settings, Quality, Language, Speed, Sleep) takes the up and down arrows, and Escape closes only the menu.
+   Space presses the button that was reached with Tab; after a click or tap it plays and pauses, as everywhere else. */
+let tabbed = false;
+document.addEventListener('pointerdown', () => { tabbed = false; }, true);
+document.addEventListener('keydown', ev => { if (ev.key === 'Tab') tabbed = true; }, true);
+function menuKey(ev){
+ const st = slide(cur)?.querySelector('.stage'), m = st?.querySelector('.lgm'); if (!m) return false;
+ if (ev.key === 'Escape' || ev.key === 'Backspace'){
+  const from = {'Speed': '[data-ax=speed]', 'Sleep timer': '[data-ax=sleep]'}[m.getAttribute('aria-label')] || (m.matches('.qm') ? '.qb,[data-ax=set]' : '.lgb,.lgchip');
+  ev.preventDefault(); m.remove(); [...st.querySelectorAll(from)].find(b => b.checkVisibility())?.focus(); return true;
+ }
+ if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp'){
+  const l = [...m.querySelectorAll('button:not([disabled])')], i = l.indexOf(document.activeElement), d = ev.key === 'ArrowDown' ? 1 : -1;
+  ev.preventDefault(); l[i < 0 ? (d > 0 ? 0 : l.length - 1) : (i + d + l.length) % l.length]?.focus(); return true;
+ }
+ return ev.key === ' ' && m.contains(document.activeElement);
+}
+const buttonKey = ev => ev.key === ' ' && tabbed && !!ev.target.closest('button:not(.tap),a[href],[role=slider]');
 document.addEventListener('keydown', ev => {
  if (drawer.classList.contains('on')){ if (ev.key === 'Escape') drawer.classList.remove('on'); return; }
  if (ev.target.closest('input,textarea,select,[contenteditable]')) return;
+ if (menuKey(ev) || buttonKey(ev)) return;
  if (ev.key === 'Escape' && appFs){ ev.preventDefault(); bigScreen(); return; }
  if ((ev.key === 'Escape' || ev.key === 'Backspace') && !document.fullscreenElement && !document.body.classList.contains('fs')){ ev.preventDefault(); location.href = document.getElementById('bk').href; return; }
  if (['ArrowDown', 'PageDown', 'j'].includes(ev.key)){ ev.preventDefault(); go(cur + 1); }
