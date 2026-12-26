@@ -46,11 +46,12 @@ render, re-render, publish and `production/` edits until this session has read t
 
 ## Where things are
 
-- Site: static pages at the repo root + Vercel functions in `api/` + `lib/`. Only `main` deploys (no previews).
+- Site: static pages at the repo root + Vercel functions in `api/` + `lib/`. Only `main` deploys (no previews),
+  through the release pipeline: [docs/releases.md](docs/releases.md).
 - Episode lists: `episodes.json` (Whisker), `vedas.json`, `science.json` (Superstitions, ids `wos..`), `sci.json`
   (Science), `eng.json`, `comp.json`, `num.json`, `mon.json`.
 - Project status snapshot and open work (handoff to Claude Duet, 2026-12-19): [docs/HANDOFF.md](docs/HANDOFF.md).
-- Test site (own database, no real emails; ready, not yet part of the flow): [docs/test-site.md](docs/test-site.md).
+- Test site (own database, no real emails): [docs/test-site.md](docs/test-site.md).
 - Production kits: `production/` (start with `production/README.md`). Database: `supabase/NNN_*.sql`.
 - Guards that run on every PR: `.github/workflows/caption-guard.yml` (captions, player title, scene/props, `added`),
   `hindi-guard.yml` (Hindi words), `database.yml` (the SQL and who can see what, on a throwaway database),

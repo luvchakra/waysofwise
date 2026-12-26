@@ -30,7 +30,8 @@ The code also reads these. They are **not set** on the live site, and it works w
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_FROM` | A mailbox for invite emails, used instead of the one saved in the admin portal | No |
 | `SMTP_PASSWORD` | That mailbox's password | Yes |
 
-`VERCEL_ENV` is filled in by Vercel. Crash emails go out only when it says production.
+`VERCEL_ENV` is filled in by Vercel. Crash emails go out only when it says production. So is `VERCEL_GIT_COMMIT_SHA`, which
+`/api/version` shows.
 
 ## 2. Admin portal (waysofwise.com/admin)
 

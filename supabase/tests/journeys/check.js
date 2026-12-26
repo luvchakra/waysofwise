@@ -1,14 +1,16 @@
 #!/usr/bin/env node
 /* Main journeys, end to end: joins, logs in, watches, shares and leaves the way a person does, in a real browser, against a
    throwaway copy of the site with Supabase's real sign-in server (stack.js). Fails when a journey is broken.
-     node supabase/tests/journeys/check.js [--shots DIR]     (needs Docker, ffmpeg, openssl, Node 22.13+ and
+     node supabase/tests/journeys/check.js [--shots DIR] [--junit FILE]     (needs Docker, ffmpeg, openssl, Node 22.13+ and
                                                              npm i --no-save --no-package-lock playwright@1.56.1)
    Not covered, because it needs the real thing: Google's own sign-in page, real email delivery, the real videos in R2,
    and whether the live project's settings still match stack.js. */
 const fs = require('fs'), path = require('path'), {chromium} = require('playwright'), stack = require('./stack.js');
-const i = process.argv.indexOf('--shots'), SHOTS = i < 0 ? '' : process.argv[i + 1];
+const i = process.argv.indexOf('--shots'), SHOTS = i < 0 ? '' : process.argv[i + 1], j = process.argv.indexOf('--junit'), JUNIT = j < 0 ? '' : process.argv[j + 1], results = [];
 let bad = 0, n = 0, S, B, O; const open = new Set(), faults = [];
-const ok = (what, v, more) => { n++; if (!v) bad++; console.log(v ? `ok   ${what}` : `FAIL ${what}${more === undefined ? '' : ' ' + JSON.stringify(more)}`); return !!v; };
+const ok = (what, v, more) => { n++; if (!v) bad++; results.push([what, v, more]); console.log(v ? `ok   ${what}` : `FAIL ${what}${more === undefined ? '' : ' ' + JSON.stringify(more)}`); return !!v; };
+/* the results as a JUnit file, which the release pipeline reads (docs/releases.md) */
+const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), junit = () => `<testsuites>\n${results.map(([w, v, m]) => `<testcase name="${esc(w)}">${v ? '' : `<failure message="${esc(m === undefined ? 'It did not happen.' : JSON.stringify(m))}"/>`}</testcase>`).join('\n')}\n</testsuites>\n`;
 const at = p => { const u = new URL(p.url()); return u.pathname + u.search + u.hash; };
 /* waits up to 10 s for f to be true, then records it; f runs here, and may look at the page */
 async function soon(what, f, more, ms = 10000){ let v = false; for (const end = Date.now() + ms; ;){ v = await Promise.resolve().then(f).catch(() => false); if (v || Date.now() > end) break; await new Promise(r => setTimeout(r, 100)); } return ok(what, v, v || !more ? undefined : await Promise.resolve().then(more).catch(e => e.message)); }
@@ -323,6 +325,6 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); pr
   const loads = S.every.filter(m => !m.html || /<\s*(img|image|link|script|iframe|video|audio|source|object|embed)\b|\b(src|srcset|background|poster)\s*=|\burl\s*\(|@import|display:\s*none/i.test(m.html.replace(/<img src="cid:logo"[^>]*>/, ''))).map(m => m.subject);
   ok(`none of the ${S.every.length} emails loads anything from the web or hides text`, S.every.length > 10 && !loads.length, [...new Set(loads)]);
   ok('no page errors, nothing blocked by the security policy', !faults.length, faults); ok('nothing tried to reach another address', !S.outside.length, [...new Set(S.outside)]);
-})().catch(e => { bad++; console.error(e); }).finally(async () => {
-  if (B) await B.close().catch(() => {}); if (S) S.stop(); console.log(bad ? `\n${bad} of ${n} checks failed` : `\nall ${n} checks passed`); process.exit(bad ? 1 : 0);
+})().catch(e => { bad++; results.push(['the run could be finished', false, e.message]); console.error(e); }).finally(async () => {
+  if (B) await B.close().catch(() => {}); if (S) S.stop(); if (JUNIT) fs.writeFileSync(JUNIT, junit()); console.log(bad ? `\n${bad} of ${n} checks failed` : `\nall ${n} checks passed`); process.exit(bad ? 1 : 0);
 });

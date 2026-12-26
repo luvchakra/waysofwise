@@ -22,3 +22,11 @@ begin
 end $$;
 revoke execute on function public.admin_test_mailbox() from public, anon;
 grant execute on function public.admin_test_mailbox() to authenticated;
+
+-- which SQL files this database has, so the release pipeline can tell without a key (test_site.py applied). The files are public anyway.
+create or replace function public.test_site_files() returns jsonb
+language sql stable security definer set search_path = '' as $$
+  select coalesce(jsonb_object_agg(a.file, a.sha), '{}'::jsonb) from test_site.applied a;
+$$;
+revoke execute on function public.test_site_files() from public;
+grant execute on function public.test_site_files() to anon, authenticated;
