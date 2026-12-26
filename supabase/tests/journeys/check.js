@@ -149,7 +149,8 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); pr
 
   await story('Forgot the password', async () => {
     const p = await phone('Asha, forgot'); await p.goto(O + '/account?mode=login'); await p.click('#forgot'); await p.fill('#email', PEOPLE.asha); await p.click('#sub'); await soon('a reset link is sent', () => p.isVisible('#sent'), () => text(p, '#msg'));
-    const link = confirmLink(await S.mail(PEOPLE.asha, /password/i)); if (!ok('it arrives', !!link)) return;
+    const m = await S.mail(PEOPLE.asha, /password/i), link = confirmLink(m); if (!ok('it arrives', !!link)) return;
+    ok('its subject names the site and carries the time, so Gmail never folds a second one away', /for The Ways of the Wise \(\d{1,2} \w+, \d{1,2}:\d\d\s[ap]m IST\)$/i.test(m.subject), m.subject);
     await p.goto(link); await soon('it asks for a new password', () => p.isVisible('#rec'), () => at(p)); await p.fill('#npw', 'asha-pass-2'); await p.click('#rf .go');
     await soon('which is saved, and leads to Home', home(p), () => text(p, '#rmsg')); await p.context().close();
     const q = await phone('Asha, after'); await logIn(q, PEOPLE.asha, 'asha-pass-1'); await soon('the old password no longer works', async () => /don't match/.test(await text(q, '#msg')), () => at(q));

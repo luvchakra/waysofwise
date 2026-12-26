@@ -135,6 +135,10 @@ function render(cfg: any, kind: string, v: Record<string, string>) {
   return { subject: fill(t.subject, all, false), html: fill(t.html, all, true) };
 }
 
+// Gmail puts emails with the same subject in one conversation and folds away what they repeat ("..."), the button included. So an
+// email someone can ask for again carries its time (Supabase sends one person at most one a minute).
+const stamped = (subject: string) => `${subject} (${new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })} IST)`;
+
 // Supabase Auth Send Email hook
 async function hook(req: Request, body: string) {
   const fail = (status: number, message: string) => new Response(JSON.stringify({ error: { http_code: status, message } }), { status, headers: { "Content-Type": "application/json" } });
@@ -162,7 +166,7 @@ async function hook(req: Request, body: string) {
     for (const j of jobs) {
       if (!j.to) continue;
       const m = render(cfg, kind, { ConfirmationURL: link(j.hash, vtype), Token: j.token || "", TokenHash: j.hash || "", Email: user.email || "", NewEmail: user.new_email || "", SiteURL: site, RedirectTo: back });
-      out.push({ to: j.to, ...m });
+      out.push({ to: j.to, html: m.html, subject: stamped(m.subject) });
     }
   } catch (e) { return fail(500, (e as Error).message); }
   const send = (async () => {
