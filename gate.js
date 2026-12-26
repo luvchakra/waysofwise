@@ -24,10 +24,14 @@
   var gone = false;
   function toLogin(ended){
     if (gone) return; gone = true;
-    setNext(location.pathname + location.search + location.hash);
+    /* a link's own tags (utm_...) go along to the log-in page, where source.js reads them; nothing is read or kept on a page with stories */
+    var q = new URLSearchParams(location.search), tags = '';
+    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function(k){ var v = q.get(k); if (v !== null){ q.delete(k); if (/^[a-z0-9-]{1,40}$/.test(v)) tags += '&' + k + '=' + v; } });
+    if (q.get('utm_content') === 'link_in_bio') tags += '&utm_content=link_in_bio'; q.delete('utm_content');
+    setNext(location.pathname + (/[?&]utm_/.test(location.search) ? (String(q) ? '?' + q : '') : location.search) + location.hash);
     var had = false; try { had = ended || !!localStorage.getItem('wotw.hasAccount'); } catch(e){}
     document.documentElement.style.visibility = 'hidden';
-    top.location.replace('/account' + (had ? '?mode=login' + (ended ? '&ended=1' : '') : ''));
+    top.location.replace('/account' + ((had ? '&mode=login' + (ended ? '&ended=1' : '') : '') + tags).replace('&', '?'));
   }
   window.WOTW_GATE = {in: signed, setNext: setNext, pending: pending, toLogin: toLogin};
   if (guard && !signed){ toLogin(false); return; }

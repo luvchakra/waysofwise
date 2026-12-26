@@ -38,6 +38,7 @@ function totp(key){
   const bits = [...key.replace(/\s|=/g, '')].map(c => 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'.indexOf(c).toString(2).padStart(5, '0')).join(''), k = Buffer.from(bits.match(/.{8}/g).map(b => parseInt(b, 2))), t = Buffer.alloc(8);
   t.writeBigUInt64BE(BigInt(Math.floor(Date.now() / 30000))); const h = require('crypto').createHmac('sha1', k).update(t).digest(), o = h[19] & 15; return String((h.readUInt32BE(o) & 0x7fffffff) % 1e6).padStart(6, '0');
 }
+const cameFrom = email => S.psql(`select concat_ws('|', source, medium, campaign, landing) from public.member_sources where user_id = (select id from auth.users where email = '${email}')`);
 const PEOPLE = {asha: 'asha@example.test', ravi: 'ravi@example.test', boss: 'boss@example.test', gita: 'gita@example.test', pilot: 'pilot@example.test'};
 
 for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); process.exit(1); });
@@ -142,11 +143,35 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); pr
     await ravi.goto(shareLink); await soon('the friend is asked to join', () => new URL(ravi.url()).pathname === '/account', () => at(ravi));
     await ravi.click('#t-signup'); await ravi.click('#magic'); await ravi.fill('#email', PEOPLE.ravi); await ravi.click('#sub'); await soon('a magic link is sent', () => ravi.isVisible('#sent'), () => text(ravi, '#msg'));
     const m = await S.mail(PEOPLE.ravi, /confirm|link/i), link = confirmLink(m); if (!ok('it arrives', !!link, m && m.subject)) return;
-    await ravi.goto(link); await soon('it signs in, without a password, and opens that story', () => /^\/season\?.*#ep05$/.test(at(ravi)), () => at(ravi)); await play(ravi, 'which plays', 'ep05');
+    await ravi.goto(link); await soon('it signs in, without a password, and opens that story', () => /^\/season\?.*#ep05$/.test(at(ravi)), () => at(ravi)); await play(ravi, 'which plays', 'ep05'); ok('the friend counts as shared by a member', cameFrom(PEOPLE.ravi) === 'share|member|ep05|/e', cameFrom(PEOPLE.ravi));
     await soon('the site notes who got it', () => S.psql('select count(*) from public.share_opens') === '1');
     await ravi.goto(O + '/library'); await soon('it is under "Shared with you"', async () => await ravi.locator('#shared .card').count() === 1); ok('without saying who sent it', !/asha/i.test(await text(ravi, 'main')));
     await soon('only the friend\'s own history is there', async () => await history(ravi) === 1, () => history(ravi));
     await asha.goto(O + '/library'); await soon('the sender sees it was opened', async () => /opened by 1 friend/.test(await text(asha, '#mine')), () => text(asha, '#mine'));
+  });
+
+  await story('Where new members come from', async () => {
+    const kept = p => p.evaluate(() => { const j = JSON.parse(sessionStorage.getItem('wotw.from') || 'null'); return j && [j.source, j.medium, j.campaign, j.landing].join('|'); });
+    const visit = async (url, referer) => { const p = await phone('new visitor'); await p.goto(url[0] === '/' ? O + url : url, referer ? {referer} : {}); return p; };
+    const reads = async (what, url, referer, want) => { const p = await visit(url, referer); await soon(what, async () => await kept(p) === want, () => kept(p)); await p.context().close(); };
+    await reads('a typed address is direct', '/', '', 'direct|||/'); await reads('a Google search is google', '/parents', 'https://www.google.com/', 'google|||/parents'); await reads('Gmail is email', '/', 'https://mail.google.com/', 'email|||/');
+    await reads('WonderApps\' own site is its ad', '/', 'https://www.wonderapps.biz/', 'wonderapps|ad||/'); await reads('one of its apps is not', '/?utm_medium=post', 'https://portal.wonderapps.biz/', 'wonderapps|||/');
+    await reads('another website is other', '/', 'https://blog.example.test/post?id=7', 'other|||/'); await reads('ChatGPT is ai', '/', 'https://chatgpt.com/', 'ai|||/'); await reads('coming back from signing in is not a place', '/', 'https://accounts.google.com/', 'direct|||/');
+    await reads('Instagram\'s own tag is instagram', '/?utm_source=ig&utm_medium=social', 'https://l.instagram.com/', 'instagram|social||/'); await reads('and Facebook\'s, from a link in the bio', '/whisker?utm_source=fb&utm_content=link_in_bio', '', 'facebook|profile|bio|other'); await reads('an unfamiliar tag is other', '/?utm_source=tiktok', '', 'other|||/');
+    await reads('tags with capitals, a space, an email or 100 letters are ignored', `/?utm_source=YouTube&utm_medium=a%20b&utm_campaign=me@example.test`, '', 'direct|||/'); await reads('100 letters too', `/?utm_campaign=${'a'.repeat(100)}`, 'https://www.bing.com/', 'search|||/');
+    await reads('a tagged link to a page with stories keeps its tags, not the page', '/whisker?utm_source=facebook&utm_medium=post&utm_campaign=p1', '', 'facebook|post|p1|other');
+    const w = await visit('/whisker?utm_source=facebook&x=1'); await soon('and the page comes back without them', async () => await w.evaluate(() => JSON.parse(localStorage.getItem('wotw.next')).u) === '/whisker?x=1'); await w.goto(O + '/?utm_source=reddit'); ok('the first page of the visit counts', /^facebook/.test(await kept(w))); ok('no cookie is set', !(await w.context().cookies()).length); ok('and nothing about it outlives the tab', !/facebook/.test(await w.evaluate(() => JSON.stringify(localStorage)))); await w.context().close();
+    // by email, confirmed on another device
+    const a = await visit('/?utm_source=youtube&utm_medium=video&utm_campaign=ep-12'), who = 'nila@made-up.local'; await a.goto(O + '/account?mode=signup'); await join(a, 'Nila', who, 'nila-pass-1'); await soon('someone joins from a tagged link', () => a.isVisible('#sent'), () => text(a, '#msg')); ok('the tab forgets it', !(await kept(a)));
+    const b = await phone('Nila, other device'), link = confirmLink(await S.mail(who, /confirm/i)); await b.goto(link); await b.click('#lnky'); await soon('and confirms on another device', home(b), () => at(b)); ok('the link is remembered', cameFrom(who) === 'youtube|video|ep-12|/', cameFrom(who));
+    ok('only there, not in the sign-in data', S.psql(`select count(*) from auth.users where raw_user_meta_data ? 'join_source'`) === '0'); await a.context().close(); await b.context().close();
+    const again = await visit('/?utm_source=reddit'); await again.goto(O + '/account?mode=login'); await again.click('#magic'); await again.fill('#email', who); await again.click('#sub'); await again.goto(confirmLink(await S.mail(who, /link/i))); await soon('she signs in again from another link', home(again), () => at(again)); ok('which changes nothing', cameFrom(who) === 'youtube|video|ep-12|/' && S.psql(`select count(*) from auth.users where raw_user_meta_data ? 'join_source'`) === '0', cameFrom(who)); await again.context().close();
+    // Google
+    const g = await visit('/?utm_source=linkedin&utm_medium=post&utm_campaign=launch', 'https://www.linkedin.com/'); await g.goto(O + '/account?mode=signup'); await g.click('#g'); await soon('someone joins with Google', home(g), () => at(g)); await soon('and counts under the link, not under Google', () => cameFrom(PEOPLE.gita) === 'linkedin|post|launch|/', () => cameFrom(PEOPLE.gita)); await g.context().close();
+    // the saving itself is broken
+    S.psql('alter table public.member_sources rename to member_sources_off'); const z = await visit('/'), zed = 'zed@example.test'; await z.goto(O + '/account?mode=signup'); await join(z, 'Zed', zed, 'zed-pass-12'); await soon('with the saving broken, joining still works', () => z.isVisible('#sent'), () => text(z, '#msg')); S.psql('alter table public.member_sources_off rename to member_sources');
+    await z.goto(confirmLink(await S.mail(zed, /confirm/i))); await soon('all the way', home(z), () => at(z)); await z.context().close();
+    ok('the portal counts her, and nobody at a test address', S.psql(`select string_agg(concat_ws('|', source, medium, campaign, landing, members), ',') from wonderapps_dashboard.new_members_by_source`) === 'youtube|video|ep-12|/|1');
   });
 
   await story('Forgot the password', async () => {
@@ -197,9 +222,9 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); pr
     const got = async (p, id) => p.evaluate(async id => (await fetch('/api/video?id=' + id, {headers: {Authorization: 'Bearer ' + await WOTW_AUTH.token()}})).status, id);
     await ravi.goto(O + '/season?s=1#ep04'); await soon('a free account is told it is for members', async () => /for members/.test(await text(ravi, '#toast')), () => text(ravi, '#toast')); ok('and gets no link to it', await got(ravi, 'ep04') === 402); ok('other stories stay open', await got(ravi, 'ep06') === 200);
     await boss.click('#tabOff'); await boss.fill('#invEmail', PEOPLE.pilot); await boss.selectOption('#invDays', '30'); await boss.click('#invForm [data-go=send]');
-    const m = await S.mail(PEOPLE.pilot, /invit/i); if (!ok('a Pilot invite arrives by email', m && m.links.includes(O + '/invite') && /30 days/.test(m.html), m && m.links)) return;
-    const p = await phone('Pilot'); await p.goto(O + '/invite'); await p.click('#go'); await p.waitForURL(/\/account/); await join(p, 'Pia', PEOPLE.pilot, 'pilot-pass-1'); await p.goto(confirmLink(await S.mail(PEOPLE.pilot, /confirm/i)));
-    await soon('the Pilot joins', home(p), () => at(p)); await p.goto(O + '/season?s=1#ep04'); await play(p, 'and the locked story plays', 'ep04');
+    const m = await S.mail(PEOPLE.pilot, /invit/i); if (!ok('a Pilot invite arrives by email', m && m.links.includes(O + '/invite?utm_source=email&utm_medium=invite&utm_campaign=pilot') && /30 days/.test(m.html), m && m.links)) return;
+    const p = await phone('Pilot'); await p.goto(m.links.find(l => /\/invite/.test(l))); await p.click('#go'); await p.waitForURL(/\/account/); await join(p, 'Pia', PEOPLE.pilot, 'pilot-pass-1'); await p.goto(confirmLink(await S.mail(PEOPLE.pilot, /confirm/i)));
+    await soon('the Pilot joins', home(p), () => at(p)); ok('and counts as invited by email', cameFrom(PEOPLE.pilot) === 'email|invite|pilot|/invite', cameFrom(PEOPLE.pilot)); await p.goto(O + '/season?s=1#ep04'); await play(p, 'and the locked story plays', 'ep04');
     await p.goto(O + '/account'); await soon('the account page says Pilot', async () => /Pilot/.test(await text(p, '#mem')), () => text(p, '#mem'));
     ok('and never that free access ends before 31 March 2027', !(await p.isVisible('#memnote')) && !(await p.locator('.fnote').count()));
     await boss.evaluate(async e => { await (await WOTW_AUTH.client()).rpc('admin_revoke_invite', {email: e}); }, PEOPLE.pilot); await soon('taking the invite back closes it', async () => await got(p, 'ep04') === 402); await p.context().close();

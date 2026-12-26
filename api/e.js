@@ -24,6 +24,9 @@ function catalog(){
 }
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+/* where a visitor came from, kept in their tab until they join (source.js): inside the page, so the link opens as fast as before */
+let FROM = ''; try { FROM = fs.readFileSync(path.join(ROOT, 'source.js'), 'utf8').replace(/<\//g, '<\\/'); } catch(e){}
+
 const {flaggedOff} = require('../lib/shared.js');
 const {brand} = require('../lib/brand.js');
 const {guard} = require('../lib/alert.js');
@@ -61,5 +64,6 @@ module.exports = guard('e', async (req, res) => {
 <meta http-equiv="refresh" content="0;url=${esc(to)}">
 <style>body{margin:0;background:${K.bg};color:${K.text};font:16px/1.5 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;text-align:center}a{color:${K.accent}}</style>
 </head><body><p>Opening <a href="${esc(to)}">${esc(e.title)}</a>…</p>
+<script>${FROM}</script>
 <script>location.replace(${JSON.stringify(to).replace(/</g, '\\u003c')})</script></body></html>`);
 });

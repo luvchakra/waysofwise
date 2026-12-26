@@ -207,6 +207,20 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 - Every request is signed (Ed25519, 5 minutes at most). The Supabase function `supabase/functions/stats` checks it against its secret
   `WONDERAPPS_STATS_PUBLIC_KEY` and reads the counts (`supabase/032_site_stats.sql`); with no key set, everyone gets 401.
 
+## Where new members come from (WISE-56, 2026-12-27)
+- One record per account, saved once at joining: the kind of place (`google`, `youtube`, `share`, `direct`...), the link's tags and the first
+  public page opened. Never anything about a child, a full address, a search or an IP address. `/privacy` says exactly this: change
+  the two together. A grown-up who asks for a copy of their information gets this record too (`public.member_sources`).
+- `source.js` decides it, in the visitor's tab, on the public pages and share links only. **Never load it on a page with stories.** `gate.js`
+  passes a link's tags on to the log-in page. `auth.js` sends it with the sign-up; `supabase/040_member_sources.sql` checks it again. It
+  may never stop or slow a sign-up. No record means unknown: don't guess.
+- Links we place ourselves carry `utm_source`, `utm_medium` and `utm_campaign` (lower case, a-z 0-9 -, at most 40 characters, never a person or
+  code): invites `email/invite/pilot`, a video's description `youtube/video/<episode id>`, a profile `instagram/profile/bio`. Share links
+  stay clean ("Look and feel"): `/e/...?r=` counts as `share/member/<episode id>` by itself. A new public page goes in the lists in `source.js` and the SQL.
+- WonderApps' portal reads totals only, `wonderapps_dashboard.new_members_by_source`, with the role `wonderapps_dashboard`, which can read
+  nothing else. Its password is set straight in the database, never in a file or a chat. Keep the names; only add columns. Test accounts
+  to leave out go in `wonderapps_dashboard.excluded_accounts` (ids, never an email).
+
 ## Branding (Admin → Branding, 2026-12-25)
 - Kunal: "I should be able to just enter the name in that branding section, and all the places should replace" the old one; logo, colours
   and "any other specification" too, for "the entire application, emails, etc.". The name, short and legal name, headline, tagline,

@@ -220,9 +220,9 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
 .bprog button{border:1.5px solid rgba(224,86,107,.5);background:transparent;color:#ffb3bf;border-radius:99px;padding:6px 12px;min-height:34px;font:600 13px/1 Inter,sans-serif;cursor:pointer}
 </style>
 <script src="config.js?v=20261226c"></script>
-<script src="gate.js?v=20261226c" data-guard></script>
+<script src="gate.js?v=20261227a" data-guard></script>
 <script src="/vendor/supabase.js"></script>
-<script src="auth.js?v=20261226a"></script>
+<script src="auth.js?v=20261227a"></script>
 <script src="admin-upload.js?v=20261225a"></script>
 <script src="brand.js"></script>
 <script src="admin-brand.js"></script>
@@ -532,11 +532,11 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let KEY = '', TIERS = [], PILOTS = [], PF = 'active', loaded = false;
-const LINK = location.origin + '/invite';
+const LINK = from => `${location.origin}/invite?utm_source=${from}&utm_medium=invite&utm_campaign=pilot`;
 const longDay = d => new Date(d).toLocaleDateString('en-IN', {day: 'numeric', month: 'long', year: 'numeric'});
 /* how long the free Pilot access lasts: from a number of days (new invite) or an end date (existing pilot) */
 const access = (days, until) => days ? `free for ${days} days, until ${longDay(Date.now() + days * 864e5)}` : until ? `free until ${longDay(until)}` : 'free, with no end date';
-const text = (email, acc) => `Hello,\n\nYou've been invited to try The Ways of the Wise as a Pilot: short animated stories with big little lessons, for kids and families.\n\nAs a Pilot you can watch and listen to every story in every series. Your access is ${acc || access(0)}.\n\nSign in with ${email} here and everything is open for you:\n${LINK}`;
+const text = (email, acc, from) => `Hello,\n\nYou've been invited to try The Ways of the Wise as a Pilot: short animated stories with big little lessons, for kids and families.\n\nAs a Pilot you can watch and listen to every story in every series. Your access is ${acc || access(0)}.\n\nSign in with ${email} here and everything is open for you:\n${LINK(from)}`;
 const day = d => d ? new Date(d).toLocaleDateString(undefined, {day: 'numeric', month: 'short', year: 'numeric'}) : '';
 const out = (t, kind) => { const o = $('invOut'); o.hidden = !t; o.textContent = t; o.className = 'out' + (kind ? ' ' + kind : ''); };
 const timed = (url, opt = {}) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 15000); return fetch(url, {...opt, signal: c.signal}).finally(() => clearTimeout(t)); };
@@ -1047,11 +1047,11 @@ function waNumber(phone){
 }
 function whatsapp(email, phone, win, acc){
  const n = waNumber(phone);
- const url = `https://wa.me/${n}?text=${encodeURIComponent(text(email, acc))}`;
+ const url = `https://wa.me/${n}?text=${encodeURIComponent(text(email, acc, 'whatsapp'))}`;
  if (win) win.location.href = url; else window.open(url, '_blank', 'noopener');
 }
 function mailApp(email, acc){
- location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent("Your invitation to The Ways of the Wise")}&body=${encodeURIComponent(text(email, acc))}`;
+ location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent("Your invitation to The Ways of the Wise")}&body=${encodeURIComponent(text(email, acc, 'email'))}`;
 }
 async function save(send, o){
  o = o || {email: $('invEmail').value.trim(), days: +$('invDays').value || null, note: $('invNote').value.trim() || null};
@@ -1076,7 +1076,7 @@ document.querySelector('#invForm .go').addEventListener('click', async ev => {
   if (go === 'send') out(j.email && j.email.sent ? `Invite saved and a sign-in email is on its way to ${email}. Once they sign in, everything is open for them.` : `Invite saved, but the email could not be sent (${(j.email && j.email.error) || 'email not set up'}). Send it by WhatsApp or your email app instead.`, j.email && j.email.sent ? 'ok' : 'err');
   if (go === 'wa'){ whatsapp(email, $('invPhone').value, win, acc); out(`Invite saved. WhatsApp is open with the message for ${email}.`, 'ok'); }
   if (go === 'mail'){ mailApp(email, acc); out(`Invite saved. Your email app has the message ready for ${email}.`, 'ok'); }
-  if (go === 'copy'){ try { await navigator.clipboard.writeText(text(email, acc)); out('Invite saved and the message is copied. Paste it anywhere.', 'ok'); } catch(e){ out('Invite saved. Copy this message:\n\n' + text(email, acc), 'ok'); } }
+  if (go === 'copy'){ try { await navigator.clipboard.writeText(text(email, acc, 'share')); out('Invite saved and the message is copied. Paste it anywhere.', 'ok'); } catch(e){ out('Invite saved. Copy this message:\n\n' + text(email, acc, 'share'), 'ok'); } }
   PILOTS = await call('admin_invites').catch(() => PILOTS); TIERS = await call('admin_tiers').catch(() => TIERS); drawPilots(); drawTiers();
  } catch(e){
   if (win) win.close();

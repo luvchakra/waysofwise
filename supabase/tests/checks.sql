@@ -58,7 +58,7 @@ select t.is('signed-out visitors can start only the listed functions',
       and p.proname <> all (array['get_paywall', 'feature_flags', 'feature_flags_on_at', 'branding', 'branding_file', 'is_admin', 'is_member', 'my_account', 'robot_key', 'feedback_button',
         'worker_ok', 'worker_voice_key', 'admin_worker_status', 'admin_worker_off'])), null);
 select t.is('signed-in viewers can''t start the server-only functions',
-  (select string_agg(n, ', ') from unnest(array['email_settings_secret()', 'claim_signup_alert(uuid)', 'claim_welcome_email(uuid)', 'claim_goodbye_email(uuid)', 'claim_error_alert(text,text,text,text)', 'claim_feedback_alert(bigint)', 'check_branding(jsonb)', 'start_deploy()', 'usage_is_admin(uuid)', 'site_stats()', 'second_step_ok()', 'new_share_code()']) n
+  (select string_agg(n, ', ') from unnest(array['email_settings_secret()', 'claim_signup_alert(uuid)', 'claim_welcome_email(uuid)', 'claim_goodbye_email(uuid)', 'claim_error_alert(text,text,text,text)', 'claim_feedback_alert(bigint)', 'check_branding(jsonb)', 'start_deploy()', 'usage_is_admin(uuid)', 'site_stats()', 'second_step_ok()', 'new_share_code()', 'keep_member_source(uuid,jsonb)', 'take_member_source()']) n
     where has_function_privilege('authenticated', ('public.' || n)::regprocedure, 'execute')), null);
 
 do $$
@@ -224,6 +224,58 @@ insert into public.activity_days (user_id, day, plays) select id, (now() at time
 select t.is('an old day stays out of the last 30, and a quiet day after it is a real 0', (t.stat('{episodesWatched,last30d}')::int
   = (select sum(plays) from public.activity_days a join public.profiles p on p.id = a.user_id where not p.is_admin) - 7)::text || t.stat('{daily,60,episodesWatched}'), 'true0');
 select t.is('no names, emails or feedback text', (public.site_stats()::text ~ '@|asha|ravi|cats')::text, 'false');
+
+-- ---------- where new members come from ----------
+create function t.src(who text) returns text language sql as $$ select concat_ws('|', s.source, s.medium, s.campaign, s.landing) from public.member_sources s join auth.users u on u.id = s.user_id where u.email = who $$;
+create function t.came(who text, j jsonb, ok boolean default true) returns text language plpgsql as $$   -- joins by email with this; is the person there?
+begin
+  insert into auth.users (email, email_confirmed_at, raw_app_meta_data, raw_user_meta_data) values (who, case when ok then now() end, '{"provider":"email"}', jsonb_build_object('display_name', 'N', 'join_source', j));
+  return coalesce(t.src(who), 'nothing');
+end $$;
+select t.is('an email sign-up keeps where it came from', t.came('s1@made-up.local', '{"source":"youtube","medium":"video","campaign":"ep-12","landing":"/"}'), 'youtube|video|ep-12|/');
+select t.is('and leaves no copy in the sign-in data', (select raw_user_meta_data::text from auth.users where email = 's1@made-up.local'), '{"display_name": "N"}');
+update auth.users set raw_user_meta_data = raw_user_meta_data || '{"join_source":{"source":"x"}}' where email = 's1@made-up.local';
+select t.is('not even when it is written again', (select raw_user_meta_data::text from auth.users where email = 's1@made-up.local') || t.src('s1@made-up.local'), '{"display_name": "N"}youtube|video|ep-12|/');
+select t.is('tags with capitals, spaces or an email, and unknown pages, are not kept', t.came('s2@made-up.local', '{"source":"email","medium":"Big News","campaign":"a@b.test","landing":"/season?s=1"}'), 'email|||other');
+select t.is('nor one of 100 characters', t.came('s3@made-up.local', jsonb_build_object('source', 'direct', 'medium', repeat('a', 100), 'landing', '/')), 'direct|||/');
+select t.is('an unknown source saves nothing, and the person still joins', t.came('s4@made-up.local', '{"source":"tiktok","landing":"/"}'), 'nothing');
+select t.is('nor does nonsense stop anyone', t.came('s5@made-up.local', '["x"]'), 'nothing');
+select t.is('someone not confirmed yet has a record', t.came('s6@made-up.local', '{"source":"reddit","landing":"/"}', false), 'reddit|||/');
+select t.run('s1@made-up.local', $$select public.save_member_source('x', '', '', '/')$$);
+select t.is('a later visit never changes it', t.src('s1@made-up.local'), 'youtube|video|ep-12|/');
+select t.run('s4@made-up.local', $$select public.save_member_source('google', '', '', '/parents')$$);
+select t.is('a new Google member is saved after signing in', t.src('s4@made-up.local'), 'google|||/parents');
+update auth.users set created_at = now() - interval '25 hours' where email = 's5@made-up.local';
+select t.run('s5@made-up.local', $$select public.save_member_source('google', '', '', '/')$$);
+select t.is('but not an account older than a day', t.src('s5@made-up.local'), null);
+select t.refused('saving a source signed out', 'anon', $$select public.save_member_source('google', '', '', '/')$$);
+select t.refused('a viewer reading the sources', 's1@made-up.local', 'select count(*) from public.member_sources');
+select t.refused('a viewer reading the portal''s view', 's1@made-up.local', 'select count(*) from wonderapps_dashboard.new_members_by_source');
+alter table public.member_sources rename to gone_for_a_test;
+insert into auth.users (email, email_confirmed_at, raw_user_meta_data) values ('s7@made-up.local', now(), '{"join_source":{"source":"google","landing":"/"}}');
+alter table public.gone_for_a_test rename to member_sources;
+select t.is('with the table broken, joining still works', (select count(*)::text from public.profiles where email = 's7@made-up.local'), '1');
+
+create function t.portal(q text) returns text language plpgsql as $$
+declare r text; begin set local role wonderapps_dashboard; execute q into r; reset role; return r; exception when others then return sqlstate; end $$;
+select t.is('the portal''s role reads the totals', t.portal('select members::text from wonderapps_dashboard.new_members_by_source where source = ''youtube'''), '1');
+select t.is('which add up to the confirmed members, without admins and test addresses', t.portal('select sum(members)::text from wonderapps_dashboard.new_members_by_source'),
+  (select count(*)::text from public.profiles p join auth.users u on u.id = p.id where not p.is_admin and u.email_confirmed_at is not null and u.email like '%.local'));
+select t.is('members from before are "unknown"', (t.portal('select sum(members)::text from wonderapps_dashboard.new_members_by_source where source = ''unknown'''))::int::text,
+  (select count(*)::text from public.profiles p join auth.users u on u.id = p.id left join public.member_sources s on s.user_id = p.id where s.user_id is null and not p.is_admin and u.email_confirmed_at is not null and u.email like '%.local'));
+update auth.users set email_confirmed_at = '2026-12-20 20:00+00' where email = 's1@made-up.local';
+select t.is('the day is the India day the account became usable', t.portal('select day::text from wonderapps_dashboard.new_members_by_source where source = ''youtube'''), '2026-12-21');
+insert into wonderapps_dashboard.excluded_accounts (account_id, note) select id::text, 'test' from auth.users where email = 's1@made-up.local';
+select t.is('an account on the leave-out list is not counted', t.portal('select count(*)::text from wonderapps_dashboard.new_members_by_source where source = ''youtube'''), '0');
+select t.is('and the portal''s role can''t read that list', t.portal('select count(*)::text from wonderapps_dashboard.excluded_accounts'), '42501');
+delete from wonderapps_dashboard.excluded_accounts;
+select t.is('the agreed columns', (select string_agg(column_name || ' ' || data_type, ', ' order by ordinal_position) from information_schema.columns where table_schema = 'wonderapps_dashboard' and table_name = 'new_members_by_source'),
+  'day date, source text, medium text, campaign text, landing text, members integer');
+select t.is('and is refused on the records themselves', t.portal('select count(*)::text from public.member_sources'), '42501');
+select t.is('and on every other table and view', (select string_agg(c.oid::regclass::text, ', ') from pg_class c join pg_namespace n on n.oid = c.relnamespace where c.relkind in ('r', 'v', 'm', 'p')
+  and n.nspname in ('public', 'auth', 'vault', 'wonderapps_dashboard') and c.relname <> 'new_members_by_source' and has_table_privilege('wonderapps_dashboard', c.oid, 'select')), null);
+delete from auth.users where email like 's_@made-up.local';
+select t.is('a deleted account takes its record with it', (select count(*)::text from public.member_sources), '0');
 
 -- ---------- emails load nothing from the web ----------
 select t.is('no email template loads anything, saved or default', (select coalesce(string_agg(kind, ','), 'none') from public.email_templates

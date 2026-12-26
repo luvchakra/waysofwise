@@ -57,7 +57,7 @@
   ],
   "functions": {
     "api/e.js": {
-      "includeFiles": "{config.js,episodes.json,science.json,vedas.json,eng.json,sci.json,comp.json,num.json,mon.json}"
+      "includeFiles": "{config.js,source.js,episodes.json,science.json,vedas.json,eng.json,sci.json,comp.json,num.json,mon.json}"
     },
     "api/stats.js": {
       "includeFiles": "{episodes.json,science.json,vedas.json,eng.json,sci.json,comp.json,num.json,mon.json,whisker.html,vedas.html,superstitions.html,science.html,english.html,computers.html,numbers.html,money.html}"
