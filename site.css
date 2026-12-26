@@ -3,7 +3,7 @@
    a slim top bar, a bottom tab bar on phones (top links on wide screens),
    shelves you swipe sideways, and 9:16 episode cards with resume bars. */
 :root{color-scheme:dark;--bg:#170f19;--ink:#f6eadb;--mute:#c7b3a8;--acc:#f29a2e;--sup:#6fbdb5;--card:#2a1d2c;--card2:#342536;--line:#3e2d40;--red:#e0566b;
- --bar:56px;--tabs:60px;--pad:16px}
+ --bar:56px;--tabs:66px;--pad:16px}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;min-height:100dvh;
@@ -34,17 +34,31 @@ img{display:block}
 .fbk{position:fixed;z-index:19;right:calc(14px + env(safe-area-inset-right));bottom:calc(var(--tabs) + 14px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 18px 0 14px;border-radius:99px;background:#ffd166;color:#3a2400;text-decoration:none;font:800 16px/1 Inter,system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.45)}
 body:has(>.fbk){padding-bottom:calc(var(--tabs) + 76px + env(safe-area-inset-bottom))} /* the end of the page can always be scrolled clear of it */
 
-/* bottom tabs (phones) */
-.tabbar{position:fixed;z-index:20;left:0;right:0;bottom:0;height:calc(var(--tabs) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);
- display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:rgba(23,15,25,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,.07)}
-.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--mute);text-decoration:none;font:600 11px/1 Inter,sans-serif}
-.tabbar a svg{width:24px;height:24px}
-.tabbar a[aria-current=page]{color:var(--ink)}
-.tabbar a[aria-current=page] svg{color:var(--acc)}
-/* ten tabs: labels stay on one line (a very narrow phone shortens the longest with ...) */
-.tabbar a span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media (max-width:420px){.tabbar a{font-size:10px;letter-spacing:-.3px}}
-@media (max-width:370px){.tabbar a{font-size:9.5px}}
+/* bottom tabs (phones): four, so every word is written out in full. The tab you are on has its picture in a bright pill.
+   Series opens a sheet with all eight (config.js, "Series sheet"); on a series page the tab shows that series' face and name. */
+.tabbar{position:fixed;z-index:20;left:0;right:0;bottom:0;height:calc(var(--tabs) + env(safe-area-inset-bottom));padding:0 6px env(safe-area-inset-bottom);
+ display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:#24182a;border-radius:20px 20px 0 0;box-shadow:0 -6px 20px rgba(0,0,0,.35)}
+.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--mute);text-decoration:none;font:600 12.5px/1.1 Inter,sans-serif;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.tabbar i{display:flex;align-items:center;justify-content:center;gap:4px;width:60px;height:32px;border-radius:99px;transition:background .15s}
+.tabbar a:active i{background:rgba(255,255,255,.12)}
+.tabbar a[aria-current=page]{color:var(--ink);font-weight:700}
+.tabbar a[aria-current=page] i{background:var(--acc);color:#2b1a1e}
+.tabbar i img{width:28px;height:28px;margin-left:-4px;border-radius:50%;object-fit:cover}
+@media(max-width:350px){.tabbar a{font-size:11.5px}}
+@media(max-width:899px){body:has(.tabbar) .appbar .icon[href="/search"]{display:none}} /* Search is a tab there */
+
+/* the sheet with all the series, from the Series tab */
+.sersh{position:fixed;inset:auto 0 0;width:100%;max-width:560px;max-height:88dvh;margin:0 auto;padding:10px 14px calc(18px + env(safe-area-inset-bottom));overflow-y:auto;border:0;border-radius:26px 26px 0 0;background:#24182a;color:var(--ink);box-shadow:0 -12px 40px rgba(0,0,0,.5)}
+.sersh[open]{animation:sersh .22s ease-out}.sersh::backdrop{background:rgba(10,5,12,.65)}
+@keyframes sersh{from{transform:translateY(40%);opacity:.4}}
+.sersh header{display:flex;align-items:center;justify-content:space-between;padding:0 0 8px 6px}
+.sersh h2{margin:0;font:800 22px/1.2 'Baloo 2',sans-serif}
+.sersh button{width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.sersh nav{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sersh nav a{display:flex;align-items:center;gap:clamp(6px,2.4vw,10px);min-height:68px;padding:8px;border-radius:20px;background:color-mix(in srgb,var(--c) 34%,#24182a);color:#fff;text-decoration:none;font:800 clamp(13px,4.1vw,18px)/1.1 'Baloo 2',sans-serif}
+.sersh nav img{flex:none;width:clamp(36px,12.5vw,52px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2.5px var(--c)}
+.sersh nav a[aria-current=page]{box-shadow:inset 0 0 0 2.5px #fff}
+@media(prefers-reduced-motion:reduce){.sersh[open]{animation:none}}
 
 @media(min-width:900px){
  body{padding-bottom:0}
