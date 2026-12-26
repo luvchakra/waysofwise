@@ -1,0 +1,71 @@
+# Gives Superstitions episodes a new soundtrack (recorded situational music and funny stings, wos/cuesheet.py) without
+# rendering the picture again: the live video's frames and the voices stay exactly the same (Kunal, 2026-12-26).
+# The live videos are NOT touched: the new files go to rerender/science/<id>.mp4, and "Superstitions publish" swaps them in.
+# The sound that is live now is kept once at orig/science/<id>.before-music.m4a (a few MB), so it can be put back.
+#
+# How to run: push a branch named music/superstitions-<anything>. It does the ids in
+# production/science/framework/rerender/episodes.txt. production/science/framework/remix.py stops an episode when its length
+# or voices don't match the live video, a sting covers a word, or the music is too loud. Nothing here prints the R2 secrets.
+name: Superstitions music
+on:
+  push:
+    branches: ['music/superstitions-**']
+permissions: {contents: read}
+concurrency:
+  group: superstitions-music-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      ids: ${{ steps.ids.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: ids
+        run: |
+          ids=$(grep -E '^wos[0-9]{2,3}$' production/science/framework/rerender/episodes.txt | jq -R . | jq -sc .)
+          echo "Episodes: $ids"; echo "ids=$ids" >> "$GITHUB_OUTPUT"
+  music:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        id: ${{ fromJson(needs.plan.outputs.ids) }}
+    env:
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET: waysofwise-media-apac
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+      ID: ${{ matrix.id }}
+    defaults: {run: {working-directory: production/science/framework}}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter libcairo2-dev pkg-config
+      - uses: actions/cache@v4
+        with: {path: production/science/framework/models, key: kokoro-model-files-v1.0}
+      - run: |
+          pip install -q kokoro-onnx edge-tts soundfile pycairo scipy pillow numpy praat-parselmouth
+          bash setup.sh
+      - name: New soundtrack under the live picture
+        run: |
+          set -euo pipefail
+          EP="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+          s3() { aws --endpoint-url "$EP" --region auto "$@"; }
+          story=$(grep -l "id='$ID'" stories/ep*.py | head -1)
+          [ -n "$story" ] || { echo "::error::No story file for $ID"; exit 1; }
+          s3 s3 cp --only-show-errors "s3://$R2_BUCKET/science/$ID.mp4" /tmp/live.mp4
+          python3 remix.py "$story" /tmp/live.mp4 "/tmp/$ID.mp4"
+          keep="orig/science/$ID.before-music.m4a"
+          if ! s3 s3api head-object --bucket "$R2_BUCKET" --key "$keep" >/dev/null 2>&1; then
+            ffmpeg -y -loglevel error -i /tmp/live.mp4 -vn -c:a copy /tmp/old.m4a
+            s3 s3 cp --only-show-errors --content-type audio/mp4 /tmp/old.m4a "s3://$R2_BUCKET/$keep"; echo "Kept the old sound at $keep"
+          fi
+          s3 s3 cp --only-show-errors --content-type video/mp4 "/tmp/$ID.mp4" "s3://$R2_BUCKET/rerender/science/$ID.mp4"
+          ffmpeg -y -loglevel error -i "/tmp/$ID.mp4" -vf scale=540:-2 -c:v libx264 -preset veryfast -b:v 480k -c:a copy -movflags +faststart /tmp/phone.mp4
+          s3 s3 cp --only-show-errors --content-type video/mp4 /tmp/phone.mp4 "s3://$R2_BUCKET/phone/$ID.mp4"
+          echo "Uploaded rerender/science/$ID.mp4 ($(stat -c %s "/tmp/$ID.mp4") bytes) and phone/$ID.mp4"

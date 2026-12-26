@@ -6,6 +6,7 @@
   python3 make.py stories/ep02.py video [jobs]     # full render: out/<id>/<id>_1080.mp4, <id>_720.mp4, poster.jpg
   python3 make.py stories/ep02.py reel [jobs]      # FAST: one 1080p ~22 MB file encoded while frames render
                                                    # (gallery + Instagram copy, no master, no re-encode): out/<id>/<id>.mp4
+  python3 make.py stories/ep02.py music            # checks the cue sheet (wos/cuesheet.py) and writes out/<id>/mix.wav, no picture
 """
 import sys, os, subprocess, importlib.util
 from multiprocessing import Process
@@ -75,6 +76,14 @@ def main():
     print(f'{ep.id}: {len(ep.shots)} shots, {ep.total:.1f}s')
     for s in ep.shots:
         print(f'  {s.start:6.2f} {s.dur:5.2f}  {s.name}')
+    if mode in ('reel', 'video', 'music'):   # no funny sting on top of a spoken line
+        from wos.score import build_audio, check_sheet
+        bad = check_sheet(ep)
+        if bad:
+            sys.exit('\n'.join(bad))
+        if mode == 'music':
+            build_audio(ep, f'{out}/mix.wav')
+            return print(f'{out}/mix.wav')
     if mode == 'stills':
         for t in map(float, sys.argv[3:]):
             Image.fromarray(render_frame(ep, int(t * FPS))).save(f'{out}/still_{t:06.2f}.jpg', quality=88)

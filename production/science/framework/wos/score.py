@@ -5,6 +5,7 @@ Moods (set per shot with music='...', lasting until the next change):
 SFX names (per shot sfx=[(t_local, name), ...]):
   splash, crow, footsteps, whoosh, tap, drips, meow, thud, bell
 """
+import os
 import numpy as np, soundfile as sf
 from scipy.signal import lfilter, fftconvolve, resample_poly
 
@@ -29,6 +30,77 @@ def adsr(n, a, d, s, r):
 
 
 VO_RMS = 0.2        # speech level of every line before the final normalise
+# Recorded, situational music (Kunal, 2026-12-26: "something fun and situational and with funny cues ... instead of having this
+# common background score"). wos/cuesheet.py says which cue and sting goes where; WOS_MUSIC=synth gives the old synth score.
+MUSIC_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'music')
+RECORDED = os.environ.get('WOS_MUSIC', 'files') != 'synth'
+CUE_RMS = 0.075     # music level before ducking (speech is VO_RMS)
+CUE_DUCK = 0.6      # music falls to 40% under speech
+STING_RMS = 0.085   # funny stings: a little above the music, well under a voice
+STING_DUCK = 0.5
+CUE_IN = {'dadi': 8.5}      # seconds to skip: this take opens with a long near-silent swell
+MOOD_CUE = {'intro': 'morning', 'calm': 'dadi', 'tension': 'ticking', 'reveal': 'question', 'playful': 'lab_funk', 'sad': 'heart',
+            'wise': 'sunset', 'finale': 'bhangra'}   # for an episode that has no cue sheet yet
+
+
+def load_music(name, rms):
+    """A cue or sting as mono 44.1 kHz at a set loudness (RMS of its louder parts)."""
+    a, sr = sf.read(os.path.join(MUSIC_DIR, name + '.mp3'))
+    if a.ndim > 1:
+        a = a.mean(1)
+    if sr != SR:
+        a = resample_poly(a, SR, sr)
+    a = a[int(CUE_IN.get(name, 0) * SR):]
+    if not name.startswith('stings/'):   # even out a cue: its quiet bars come up and its loud ones down, by half in dB
+        slow = np.sqrt(lp(lp(a ** 2, 0.5), 0.5)[::-1])   # smoothed level, then once more backwards so it doesn't lag
+        slow = np.sqrt(lp(slow ** 2, 0.5))[::-1]
+        a = a * np.clip((np.median(slow) + 1e-6) / (slow + 1e-6), 0.1, 10) ** 0.5
+    fr = a[:len(a) // 1024 * 1024].reshape(-1, 1024)
+    r = np.sqrt((fr ** 2).mean(1))
+    a = a * rms / (np.sqrt(np.mean(r[r > r.max() * 0.05] ** 2)) + 1e-9)
+    return np.tanh(a / (rms * 7)) * rms * 7   # a stray drum hit doesn't stick out
+
+
+def plan_music(ep):
+    """The episode's cue sheet as times: ([(cue, t0, t1)], [(sting, t)]). Stops on a name that doesn't exist."""
+    from .cuesheet import SHEET
+    music, stings = SHEET.get(ep.id) or ({s.name: MOOD_CUE.get(s.music, s.music) for s in ep.shots if s.music}, [])
+    shots = {s.name: s for s in ep.shots}
+    for n in music:
+        if n not in shots:
+            raise KeyError(f'{ep.id} cue sheet: no shot named {n}')
+    marks = [(s.start, music[s.name]) for s in ep.shots if s.name in music]
+    cues = [(c, t, marks[k + 1][0] if k + 1 < len(marks) else ep.total) for k, (t, c) in enumerate(marks) if c != 'none']
+    out = []
+    for item in stings:
+        where, name = item.split()
+        where, plus = (where.split('+') + ['0'])[:2]
+        if where[0] == '@':
+            t = shots[where[1:]].start
+        elif where[0] == '<':
+            t = ep.L[where[1:]]['at'] - sf.info(os.path.join(MUSIC_DIR, 'stings', name + '.mp3')).duration * 0.75
+        else:
+            t = ep.L[where]['at'] + ep.L[where]['dur'] + 0.06
+        out.append((name, max(0.0, t + float(plus))))
+    return cues, out
+
+
+def check_sheet(ep):
+    """Stings that would still be sounding clearly when somebody speaks. Returns the problems as text."""
+    bad = []
+    for name, t in plan_music(ep)[1]:
+        a = load_music('stings/' + name, STING_RMS)
+        k = 441
+        e = np.sqrt((a[:len(a) // k * k].reshape(-1, k) ** 2).mean(1))
+        loud = np.nonzero(e > e.max() * 0.35)[0]
+        b0, b1 = t + loud[0] * k / SR, t + loud[-1] * k / SR
+        for i, l in ep.L.items():
+            over = min(b1, l['at'] + l['dur']) - max(b0, l['at'])
+            if over > 0.35:
+                bad.append(f'{ep.id}: {name} at {t:.1f}s covers {over:.2f}s of line {i}')
+    return bad
+
+
 MUSIC_DUCK = 0.68   # music falls to 32% under speech
 SFX_DUCK = 0.5      # rain and effects fall to 50% under speech
 
@@ -41,6 +113,8 @@ class Mix:
         self.sfx = np.zeros(self.N)
         self.vo = np.zeros(self.N)
         self.act = np.zeros(self.N)
+        self.cues = np.zeros(self.N)     # recorded music
+        self.stings = np.zeros(self.N)   # recorded funny stings
         self.rng = np.random.default_rng(seed)
 
     def add(self, buf, t, sig, g=1.0):
@@ -302,6 +376,22 @@ class Mix:
         self.add(self.vo, t, a)
         self.add(self.act, t - 0.15, np.ones(len(a) + int(0.4 * SR)))
 
+    def cue(self, name, t0, t1):
+        """A recorded cue from t0: plays once, faded out if the next cue comes first."""
+        a = load_music(name, CUE_RMS)
+        n = min(len(a), int((t1 - t0 + 0.5) * SR))
+        a = a[:n].copy()
+        fi, fo = min(int(0.03 * SR), n // 4), min(int((0.9 if n < int((t1 - t0) * SR) else 0.7) * SR), n // 2)
+        a[:fi] *= np.linspace(0, 1, fi)
+        a[-fo:] *= np.linspace(1, 0, fo) ** 1.5
+        self.add(self.cues, t0, a)
+
+    def sting(self, name, t):
+        a = load_music('stings/' + name, STING_RMS)
+        f = min(int(0.05 * SR), len(a) // 4)
+        a[-f:] *= np.linspace(1, 0, f)
+        self.add(self.stings, t, a)
+
     def reverb(self, x, secs, wet):
         n = int(secs * SR)
         t = np.arange(n) / SR
@@ -315,6 +405,9 @@ class Mix:
         # under speech, and the rain/ambience bed is ducked too so nothing hisses behind the words.
         act = lp(np.clip(self.act, 0, 1), 3.0)
         mus = self.reverb(self.mus, 3.0, 0.4) * (1 - MUSIC_DUCK * act)
+        # recorded music is already mixed: no added room. It steps back for a sting, then returns.
+        hit = lp(np.clip(np.abs(self.stings) * 40, 0, 1), 4.0)
+        mus = mus + self.cues * (1 - CUE_DUCK * act) * (1 - 0.6 * np.clip(hit * 1.5, 0, 1)) + self.stings * (1 - STING_DUCK * act)
         sfx = self.reverb(self.sfx, 1.4, 0.2) * (1 - SFX_DUCK * act)
         vo = np.tanh(self.vo / 0.95) * 0.95   # soft ceiling for the rare peak
         dl = int(0.012 * SR)
@@ -323,16 +416,14 @@ class Mix:
         st = np.stack([L, R], 1)
         t = np.arange(self.N) / SR
         st *= (np.clip((self.total - t) / 2.0, 0, 1) * np.clip(t / 0.5, 0, 1))[:, None]
-        st = st / np.max(np.abs(st)) * 0.89
+        self.gain = 0.89 / np.max(np.abs(st))
+        st = st * self.gain
         sf.write(path, st, SR)
 
 
-def build_audio(ep, path):
-    from .engine import CAST
-    from .voices import VOICES
-    m = Mix(ep.total, ep.seed)
+def synth_score(m, ep):
+    """The old score, the same in every episode: tanpura drone and one synth piece per mood."""
     m.tanpura(0, ep.total - 1.0)
-    # mood segments
     segs, cur, t0 = [], 'intro', 0.0
     for s in ep.shots:
         if s.music and s.music != cur:
@@ -341,6 +432,20 @@ def build_audio(ep, path):
     segs.append((cur, t0, ep.total))
     for name, a, b in segs:
         m.mood(name, a, b)
+
+
+def build_audio(ep, path):
+    from .engine import CAST
+    from .voices import VOICES
+    m = Mix(ep.total, ep.seed)
+    if RECORDED:
+        cues, stings = plan_music(ep)
+        for name, a, b in cues:
+            m.cue(name, a, b)
+        for name, t in stings:
+            m.sting(name, t)
+    else:
+        synth_score(m, ep)
     # rain mask
     mask = np.zeros(m.N)
     for s in ep.shots:
@@ -357,3 +462,4 @@ def build_audio(ep, path):
     for i, l in ep.L.items():
         m.voice(l['at'], l['path'], VOICES[CAST[l['spk']]['voice']].get('gain_db', 0))
     m.master(path)
+    return m
