@@ -17,16 +17,11 @@ async function entry(){
   return {'x-vercel-trusted-oidc-idp-token': pass};
 }
 
-/* Sends a page's request with the pass. The browser repeats added headers after a redirect, so when one leads to another
-   address (a sign-in page, say) the browser is sent there with nothing of ours. */
+/* Sends a page's request with the pass, and never follows a redirect with it: the browser gets the redirect and goes on with
+   nothing of ours. So a checked page that redirects ends at Vercel's sign-in and fails its check. */
 async function send(route){
-  const headers = {...route.request().headers(), ...await entry()}; let url = route.request().url(), hops = 0;
-  for (;;){
-    const r = await route.fetch({url, headers, maxRedirects: 0}), to = r.status() >= 300 && r.status() < 400 && r.headers().location;
-    if (!to) return hops ? route.continue({headers}) : route.fulfill({response: r});
-    url = new URL(to, url).href;
-    if (new URL(url).origin !== site || ++hops > 5) return route.fulfill({status: 302, headers: {location: url}});
-  }
+  const headers = {...route.request().headers(), ...await entry()};
+  await route.fulfill({response: await route.fetch({headers, maxRedirects: 0})});
 }
 
 exports.closed = closed;

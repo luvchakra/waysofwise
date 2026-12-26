@@ -43,7 +43,7 @@ it needs a hosting key Kunal hasn't approved.
 - Vercel must send events to GitHub (`gitProviderOptions.disableRepositoryDispatchEvents: false` on `waysofwise`) and hold builds back
   with the deployment check "Release gate" (production only). Events of the test site's project are ignored.
 - Vercel keeps new builds behind its sign-in. One Trusted Sources rule on `waysofwise` (Kunal, 2026-12-27) lets in this repository's
-  workflows on `main`, to production builds only, with a pass GitHub signs for each run (`scripts/smoke/entry.js`); no key is stored. The
+  `release.yml` on `main`, to production builds only, with a pass GitHub signs for each run (`scripts/smoke/entry.js`); no key is stored. The
   final check also proves that a visitor without it is refused. If the rule ever breaks, `FINAL_CHECK: copy` in `release.yml` checks a
   temporary copy made by the same build step instead (`scripts/smoke/serve.js`).
 - `/api/version` says which commit answers. `scripts/smoke/test-only.spec.js` tries things, so it runs on the test site alone; everything
