@@ -49,6 +49,8 @@ GitHub holds no Vercel key, so the pipeline writes the test copy to the branch `
 2. Production branch `test-site` (Settings → Environments → Production). The project ignores every other branch, so `main`, which
    points at the live database, can never be built there.
 3. `TEST_SITE: "on"` in `.github/workflows/release.yml`.
+4. Vercel then names its statuses per project ("Vercel – waysofwise"): look at a commit on main and put the exact name in `VERCEL_STATUS`
+   in `release.yml`, `release-start.yml` and `release-approved.yml`.
 
 A release stops when the test database lacks one of its SQL files (`test_site.py applied`): run `test_site.py db` before merging.
 

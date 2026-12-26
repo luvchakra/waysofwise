@@ -1,6 +1,7 @@
 # Releases: from a pull request to waysofwise.com
 
-Kunal, 2026-12-26: all six apps join WonderApps' automatic release pipeline. A merge goes live by itself as soon as it is built,
+Kunal, 2026-12-26: all six apps join WonderApps' automatic release pipeline. The release starts at the merge, beside
+Vercel's build, and the merge goes live by itself as soon as it is built,
 unless it could lose stored data ([below](#when-kunal-is-asked)). Its change request (`CHG-12`) in the private WonderApps portal (`/dashboard/cicd`) has the tickets,
 version number, test results and history. The full guide is `docs/releases.md` in `luvchakra/wonder-apps`.
 
@@ -39,7 +40,9 @@ itself. Spending money and messaging people are still asked first, before the wo
   in the portal; it then runs again by itself. **Until it is green, don't merge and don't run that SQL on the live database, by hand
   either.** Main has no branch protection, so nothing but this rule stops you.
 - The yes covers those very files: editing one asks again.
-- SQL that only adds needs no answer.
+- SQL that only adds needs no answer. Rights and function names don't count; `do $$ … $$` blocks and an `update` that overwrites values do.
+- **The check doesn't see an upsert** (`insert … on conflict do update`) that overwrites stored values. Look for those yourself, and if
+  there is one, say so in the PR and ask Kunal first.
 
 There is no one-click rollback: it needs a hosting key Kunal hasn't approved.
 
@@ -50,8 +53,8 @@ There is no one-click rollback: it needs a hosting key Kunal hasn't approved.
 ## When something is stuck
 
 - **A new version isn't live.** The commit status "Release gate" says why. Pending: tests are running, or it waits for an answer.
-  Missing: Vercel's signal didn't come. `release-start.yml` starts the release 12 minutes after the merge; or run `release.yml` by
-  hand with the commit and the address Vercel gave the build.
+  Missing: `release.yml` didn't start at the merge. Vercel's "ready" signal then starts it (`release-start.yml`), and if that is missed
+  too Kunal is told; or run `release.yml` by hand with the commit.
 - **The test database lacks an SQL file.** Run `python3 production/tools/test_site.py db`, then run the release again.
 - **Several merges at once** are released one at a time; if more wait, only the newest runs and carries the others.
 - **The portal is down.** Vercel → `waysofwise` → Deployments → the version → Promote. It skips the gate: for emergencies only.
