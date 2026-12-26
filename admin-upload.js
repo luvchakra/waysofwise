@@ -38,5 +38,5 @@ function parts(e, lang){
   return [{label: 'Instagram caption', text: insta, max: 2200}, {label: 'YouTube title', text: ytTitle, max: 100},
     {label: 'YouTube description', text: ytDesc, max: 5000}, {label: 'YouTube tags', text: ytTags, max: 500}];
 }
-window.WOTW_UPLOAD = {parts};
+window.WOTW_UPLOAD = {parts, SHOW};
 })();

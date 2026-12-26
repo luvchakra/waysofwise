@@ -1282,6 +1282,26 @@
    "say": "CHAAY"
   },
   "_other": "Money, Numbers, English and other series (2026-12-19)",
+  "meena": {
+   "hi": "मीना",
+   "say": "MEE-naa",
+   "edge": "Meenaa"
+  },
+  "salma": {
+   "hi": "सलमा",
+   "say": "SUL-maa",
+   "edge": "Sulmaa"
+  },
+  "chutney": {
+   "hi": "चटनी",
+   "say": "CHUT-nee",
+   "edge": "chutnee"
+  },
+  "bachcho": {
+   "hi": "बच्चों",
+   "say": "BUCH-cho",
+   "edge": "buchcho"
+  },
   "haat": {
    "hi": "हाट",
    "say": "HAAT: hard t"

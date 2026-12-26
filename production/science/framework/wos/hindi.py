@@ -11,6 +11,7 @@ Edge voices (Tara) can't take sounds, so for them a Hindi word is respelled the 
 To add a word: put its Roman spelling (lower case) and its Devanagari in WORDS, and, if an edge character
 says it, an English respelling in EDGE.
 """
+import os
 import re
 
 WORDS = {
@@ -125,7 +126,7 @@ def indian(p):
     return re.sub('ɾ+', 'ɾ', p)
 
 
-def phonemes(text, tok, accent=None):
+def phonemes(text, tok, accent=None, voice=None):
     """English text with Hindi words -> Kokoro phonemes. English runs keep English rules (and their
     punctuation, which carries the intonation); Hindi words get Hindi sounds."""
     out, run = [], ''
@@ -156,7 +157,7 @@ def phonemes(text, tok, accent=None):
     return re.sub(r'\s+', ' ', s).strip()
 
 
-def edge_text(text):
+def edge_text(text, voice=None):
     def sub(m):
         w = m.group(0)
         r = EDGE.get(w.lower())
@@ -179,4 +180,7 @@ def _load_shared():
     m.install(globals())
 
 
-_load_shared()
+# WOS_HINDI=kit: the words exactly as said before 2026-12-19. Only remix.py uses it, to say the lines of the live
+# episodes the way they are said there.
+if os.environ.get('WOS_HINDI') != 'kit':
+    _load_shared()

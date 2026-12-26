@@ -15,7 +15,7 @@ self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Pr
 const kept = async (r, o) => (await (await caches.open(C)).match(r, o)) || caches.match(r, o);
 /* the browsing pages have nothing that plays without internet: with saved episodes on this device they lead to them (Kunal,
    2026-12-23). With none saved the page itself is shown, and config.js decides. Signing out deletes every saved episode. */
-const BROWSE = /^\/(index|whisker|vedas|superstitions|science|english|computers|numbers|money)?(\.html)?$/;
+const BROWSE = /^\/(index|whisker|vedas|superstitions|science|english|computers|numbers|money|search)?(\.html)?$/;
 async function anySaved(){
   try { const d = await odb(); try { return (await oreq(d.transaction('meta').objectStore('meta').getAll())).some(m => m.ready); } finally { d.close(); } } catch(e){ return false; }
 }

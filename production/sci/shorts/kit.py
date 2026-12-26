@@ -48,6 +48,54 @@ def keys(t, ks):
     return ks[-1][1]
 
 
+def hit(t, a, d=0.5):
+    """0 -> 1 -> 0 once, from time a."""
+    return math.sin(clamp((t - a) / d) * math.pi) if t > a else 0.0
+
+
+def after(t, a, d):
+    """0 before time a, then pops up to 1."""
+    return pop((t - a) / d) if t > a else 0.0
+
+
+class Backdrop:
+    """A painted place, drawn once and then moved with the camera. draw(c) uses world coordinates."""
+
+    def __init__(self, x, y, w, h, draw):
+        self.x, self.y, self.w, self.h, self.draw, self.pic = x, y, w, h, draw, None
+
+    def onto(self, img, cam):
+        if self.pic is None:
+            buf = np.zeros((self.h, self.w, 4), np.uint8)
+            s = cairo.ImageSurface.create_for_data(buf, cairo.FORMAT_ARGB32, self.w, self.h)
+            c = cairo.Context(s)
+            c.translate(-self.x, -self.y)
+            self.draw(c)
+            s.flush()
+            self.pic = buf[:, :, :3].copy()
+        z = cam.z
+        m = np.float32([[z, 0, cam.sx + (self.x - cam.x) * z], [0, z, cam.sy + (self.y - cam.y) * z]])
+        cv2.warpAffine(self.pic, m, (W, H), dst=img, flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+
+
+def cheer(t, r2, end):
+    """How the finished animal jumps for joy after "you just built": the character's settings, and how strong the rays are."""
+    if t < r2:
+        return {}, 0.0
+    return (dict(open=0.7 * ramp(t, r2, 0.2) * (1 - ramp(t, r2 + 2.4, 0.4)), squash=0.9 * math.sin((t - r2) * 9) * math.exp(-(t - r2) * 2.4),
+                 hop=-60 * abs(math.sin((t - r2 - 0.5) * 6)) * (1 - ramp(t, r2 + 1.8, 0.4)) if t > r2 + 0.5 else 0.0),
+            ramp(t, r2 - 0.1, 0.5) * (1 - ramp(t, end - 0.4, 0.4)))
+
+
+def stars(img, t, u, y1=820, seed=9):
+    """Stars that come out as it gets dark (u 0..1)."""
+    with Flat(img) as c:
+        q = random.Random(seed)
+        for i in range(60):
+            a = 0.5 + 0.5 * math.sin(t * q.uniform(0.8, 2.4) + i)
+            star(c, q.uniform(20, W - 20), q.uniform(20, y1), q.uniform(4, 11), '#fff6df', (0.35 + 0.6 * a) * u, i)
+
+
 # ------------------------------------------------------------------ words
 def font(c, size):
     c.select_font_face('Baloo 2', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)

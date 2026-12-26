@@ -42,6 +42,10 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
 .meta small{display:block;color:var(--acc);font-weight:600;font-size:13px}
 .meta h2{font:400 clamp(24px,3.4vh,32px)/1.1 'Yatra One',serif;margin:4px 0 6px;text-wrap:balance}
 .meta p{margin:0;font:700 17px/1.3 Kalam,cursive;color:#ffe6c0}
+/* the browser let the story start only without its sound (iPhones, mostly): this takes the nugget's place until the sound is on,
+   so it never covers a caption (production/tools/player_guard.js measures it) */
+.tsnd{display:none;align-items:center;gap:8px;min-height:44px;margin-top:2px;padding:0 18px 0 13px;border:0;border-radius:99px;background:var(--acc);color:#2b1a1e;font:700 16px/1 Inter,system-ui,sans-serif;white-space:nowrap;cursor:pointer;pointer-events:auto;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.asnd .tsnd{display:inline-flex}.asnd .meta p{display:none}.tsnd:focus-visible{outline:3px solid #fff}
 /* languages: rail button + chooser, and dubbed captions drawn on a frosted band over the burned-in English ones */
 .lgb b{font:700 15px/1 Inter,system-ui,sans-serif;letter-spacing:-.5px}.lgb[aria-pressed=true]{background:var(--acc);color:#2b1a1e}
 .lgm{position:absolute;z-index:4;right:66px;bottom:calc(68px + var(--sab));min-width:190px;padding:8px;border-radius:14px;background:rgba(28,16,26,.94);box-shadow:0 8px 30px rgba(0,0,0,.5);backdrop-filter:blur(8px)}
@@ -49,6 +53,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
 .lgm button{display:flex;width:100%;align-items:center;gap:10px;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:#fff;font:600 16px/1.2 Inter,'Noto Sans Devanagari',system-ui,sans-serif;text-align:left;cursor:pointer}
 .lgm button[aria-checked=true]{background:var(--acc);color:#2b1a1e}
 .lgm button:hover,.lgm button:focus-visible{outline:2px solid var(--acc)}
+.lgm .lgn{padding:4px 10px 6px;max-width:210px;line-height:1.35}
 .lgm hr{border:0;border-top:1px solid rgba(255,255,255,.12);margin:6px 4px}
 /* quality menu (like YouTube's: Auto / Higher picture quality / Data saver / Advanced -> pick a resolution) */
 .qm{min-width:250px;max-width:calc(100% - 86px)}
@@ -205,26 +210,11 @@ body:has(#hint:not([style*="opacity"])) .skb,.stage:has(.netoff) .skb,.stage.aon
 .grid button[aria-current=true] .th{box-shadow:0 0 0 3px var(--acc)}
 .grid button:focus-visible{outline:3px solid var(--acc);border-radius:10px}
 .close{position:fixed;top:14px;right:14px}
-/* resume bars on the episode list, share sheet and the end-of-episode share nudge */
+/* resume bars on the episode list and the end-of-episode share nudge */
 .grid .pbar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.25)}
 .grid .pbar i{display:block;height:100%;background:#e0566b}
 .grid em.seen{left:6px;right:auto;background:rgba(47,107,69,.92)}
 .grid em.new{left:6px;top:6px;right:auto;bottom:auto;background:#e50914;color:#fff;font:800 9.5px/1 Inter,sans-serif;font-style:normal;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;padding:3px 5px;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.35)}
-.sheet{position:fixed;z-index:10;inset:0;background:rgba(10,5,12,.6);display:none;align-items:flex-end;justify-content:center}
-.sheet.on{display:flex}
-.sheet>div{width:min(100vw,460px);background:var(--card);border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.5)}
-.sheet h3{margin:0 0 4px;font:400 22px/1.2 'Yatra One',serif}
-.sheet q{display:block;margin:0 0 14px;font:700 16px/1.35 Kalam,cursive;color:#ffe6c0}
-.sheet .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
-.sheet .opts button,.sheet .opts a{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;color:var(--ink);font:600 12px Inter,sans-serif;cursor:pointer;text-decoration:none}
-.sheet .opts i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:22px;background:#3e2d40}
-.sheet .opts .wa i{background:#25d366;color:#fff}
-.sheet label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin-bottom:12px;cursor:pointer}
-.sheet label[hidden]{display:none}
-.sheet input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc)}
-.sheet .link{display:flex;gap:8px}.sheet .link input{flex:1;font:14px Inter,sans-serif;padding:9px 10px;border-radius:10px;border:1.5px solid #5a4558;background:#1d1420;color:var(--ink)}
-.sheet .link button{border:0;border-radius:99px;padding:9px 16px;font:700 14px Inter,sans-serif;background:var(--acc);color:#2b1a1e;cursor:pointer}
-.sheet button:focus-visible,.sheet a:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:10px}
 .nudge{position:absolute;z-index:3;left:50%;top:40%;transform:translateX(-50%);border:0;border-radius:99px;padding:12px 20px;background:var(--acc);color:#2b1a1e;font:700 16px Inter,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45);white-space:nowrap}
 .nudge:focus-visible{outline:3px solid #fff}
 .netoff{position:absolute;z-index:4;top:50%;left:16px;right:76px;margin-inline:auto;width:fit-content;max-width:290px;box-sizing:border-box;transform:translateY(-50%);background:#24151f;border:1.5px solid rgba(240,169,72,.55);box-shadow:0 10px 30px rgba(0,0,0,.55);padding:20px 22px 18px;border-radius:18px;font:500 15px/1.55 Inter,system-ui,sans-serif;text-align:center;text-wrap:balance;color:#fff6ea}
@@ -235,6 +225,7 @@ body:has(#hint:not([style*="opacity"])) .skb,.stage:has(.netoff) .skb,.stage.aon
 .netoff .nb{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .netoff .nb a,.netoff .nb button{border:0;border-radius:99px;padding:10px 16px;font:700 15px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none;background:var(--acc);color:#2b1a1e}
 .netoff .nb .sec{background:transparent;color:#fff6ea;border:1.5px solid rgba(255,246,234,.4)}
+.netoff [aria-disabled]{opacity:.65;cursor:default}
 .netoff :focus-visible{outline:3px solid #fff;outline-offset:2px}
 .nextin{position:absolute;z-index:3;left:50%;top:calc(40% + 58px);transform:translateX(-50%);padding:4px 10px;border-radius:99px;background:rgba(20,10,18,.75);font:600 13px Inter,sans-serif;white-space:nowrap;pointer-events:none}
 .empty{height:var(--ph);display:grid;place-items:center;color:var(--mute)}
@@ -266,8 +257,26 @@ body.fs.calm,body.fs.calm .tap{cursor:none}
 .seas button[aria-pressed=true]{background:var(--ink)!important;color:var(--bg)!important}
 a.act{text-decoration:none;pointer-events:auto;flex:none}
 .top .act{width:44px;height:44px}
-header.top .bk{transition:opacity .3s,visibility .3s}
-/* back arrow always shows, also while a video plays (on a PC there is no swipe back) */
+/* the ways out always show, also while a video plays (on a PC there is no swipe back): Home, bright with a house on it, and all the
+   stories of this series. Wide screens: two big buttons with words in the empty space on the left. Else (and in full screen): two round ones in the bar. */
+.top .gob{flex:none;width:auto;padding:0;gap:8px;justify-content:flex-start;display:flex;pointer-events:auto}
+.gob a{display:flex;align-items:center;justify-content:center;gap:9px;width:44px;height:44px;border-radius:99px;background:rgba(20,10,18,.7);color:#fff;text-decoration:none;font:700 16px/1 Inter,system-ui,sans-serif;white-space:nowrap}
+.gob a svg{flex:none}.gob a span{display:none}
+.gob .hm{background:var(--acc);color:#2b1a1e}
+.gob .fbk{display:none} /* Feedback (config.js): only where there is empty space beside the video; elsewhere it is in the gear */
+.gob a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(hover:hover){.gob a:hover{background:#4a3550}.gob .hm:hover{background:#ffb454}}
+@media(max-width:500px){.top>div{gap:8px}.top .gob{gap:6px}.top h1{font-size:17px!important;line-height:1.12!important;white-space:normal;text-wrap:balance}}   /* phones: a long series name takes two lines */
+@media(min-aspect-ratio:6/5){
+ body:not(.fs) .top .gob{position:fixed;left:calc(16px + env(safe-area-inset-left));top:calc(16px + env(safe-area-inset-top));flex-direction:column;align-items:flex-start;gap:12px;max-width:calc((100vw - var(--ph)*.5625)/2 - 28px)}
+ body:not(.fs) .gob a{width:auto;max-width:100%;height:48px;padding:0 20px 0 14px}body:not(.fs) .gob a span{display:block;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+ body:not(.fs) .gob .hm{height:54px;font-size:19px;padding:0 24px 0 16px}
+ body:not(.fs) .gob .fbk{display:flex;background:#ffd166;color:#3a2400}
+ body:not(.fs) .gob .bk{background:#342536;border:1.5px solid rgba(246,234,219,.35)}
+}
+@media(min-aspect-ratio:6/5) and (max-height:480px){ /* a phone held sideways: the audio screen takes the whole width, so the round ones again */
+ body.audm:not(.fs) .top .gob{position:static;flex-direction:row;gap:8px;max-width:none}body.audm:not(.fs) .gob a{width:44px;height:44px;padding:0}body.audm:not(.fs) .gob a span,body.audm:not(.fs) .gob .fbk{display:none}
+}
 
 /* suggested videos (related episodes at the bottom).
    Upright screens: a row under the player, which gives up at most the empty band a tall phone has below the picture anyway.
@@ -312,11 +321,11 @@ header.top .bk{transition:opacity .3s,visibility .3s}
  .sug a{height:96px}
 }
 </style>
-<script src="config.js?v=20261223d"></script>
-<script src="auth.js?v=20261215a"></script>
-<script src="progress.js?v=20261215a"></script>
+<script src="config.js?v=20261226c"></script>
+<script src="auth.js?v=20261227a"></script>
+<script src="progress.js?v=20261225a"></script>
 <script src="offline.js?v=20261223a"></script>
-<script src="gate.js?v=20261215a" data-guard></script>
+<script src="gate.js?v=20261227a" data-guard></script>
 <link rel="manifest" href="/manifest.webmanifest">
 <script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e});</script>
 
@@ -328,12 +337,12 @@ header.top .bk{transition:opacity .3s,visibility .3s}
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ways of Wise">
 <script src="install.js?v=20261215a" defer></script>
-<script src="share.js?v=20261222c" defer></script>
+<script src="share.js?v=20261224a" defer></script>
 <script src="quiz.js?v=20261219b" defer></script>
 <link rel="stylesheet" href="/loader.css">
 </head>
 <body>
-<header class="top"><div><a class="act bk" id="bk" href="/whisker" aria-label="Back to the series"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a><div class="ttl"><h1>The Ways of Whisker</h1><nav class="seas" id="seas" aria-label="Seasons"></nav></div>
+<header class="top"><div><nav class="gob" aria-label="Go back"><a class="hm" href="/" aria-label="Home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a class="bk" id="bk" href="/whisker" aria-label="Back to the series"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>All stories</span></a></nav><div class="ttl"><h1>The Ways of Whisker</h1><nav class="seas" id="seas" aria-label="Seasons"></nav></div>
  <button class="act" id="list" aria-label="All episodes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="4" width="6" height="7" rx="1"/><rect x="14" y="4" width="6" height="7" rx="1"/><rect x="4" y="14" width="6" height="7" rx="1"/><rect x="14" y="14" width="6" height="7" rx="1"/></svg></button></div></header>
 <main class="feed" id="feed"><div class="empty"><div class="wl" role="status" aria-label="Loading"><img src="/img/logo/mark.svg" alt="" width="60" height="60"></div></div></main>
 <i class="vp" id="vp"></i>
@@ -342,17 +351,6 @@ header.top .bk{transition:opacity .3s,visibility .3s}
 <div class="hint" id="hint"><div class="hz l"><span class="tapf"></span><b>Double-tap</b>10 s back<span class="arr"><i></i><i></i><i></i></span></div><div class="hz r"><span class="tapf"></span><b>Double-tap</b>10 s forward<span class="arr"><i></i><i></i><i></i></span></div><div class="up">&#8593; Swipe up for the next episode</div></div>
 <div class="toast" id="toast" role="status"></div>
 <section class="drawer" id="drawer" aria-label="All episodes"><button class="act close" id="close" aria-label="Close">✕</button><h3>All episodes</h3><div id="grid"></div></section>
-<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Share this episode"><div>
- <h3></h3><q></q>
- <div class="opts">
-  <a class="wa" target="_blank" rel="noopener"><i>&#9990;</i>WhatsApp</a>
-  <a class="tg" target="_blank" rel="noopener"><i>&#10148;</i>Telegram</a>
-  <a class="xx" target="_blank" rel="noopener"><i>&#120143;</i>X</a>
-  <button class="nat" type="button"><i>&#8943;</i>More</button>
- </div>
- <label hidden><input type="checkbox"><span>Start at 0:00</span></label>
- <div class="link"><input readonly aria-label="Link to this episode"><button type="button" class="cp">Copy</button></div>
-</div></section>
 <script>
 {
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -416,7 +414,7 @@ const OFF = window.WOTW_OFFLINE, BADOFF = {}, NOHLS = {};
    back: on the browser's 'online' event, and every 10 s while the box shows in case the browser never tells us. */
 const offNow = () => navigator.onLine === false;
 const netErr = err => !!err && (err.offline || err instanceof TypeError || offNow());   // fetch() fails with a TypeError when there is no connection
-let NET = null;   // {k, again, t}: the episode waiting for the internet and how to carry on
+let NET = null;   // {k, again, t, fail}: the episode waiting for the internet (or, with fail, for Try again) and how to carry on
 const WIFI_OFF = '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 4.2-2.6M10.7 5.1A15 15 0 0 1 22 8.8M5 12.5a10 10 0 0 1 3.4-2.1M15.5 10.6a10 10 0 0 1 3.5 1.9M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/><path d="M3 3l18 18"/></svg>';
 function netGone(st, k, again, mid){
  netHide(); document.getElementById('hint').style.opacity = 0; toastEl.classList.remove('on');
@@ -432,20 +430,36 @@ function netGone(st, k, again, mid){
  if (OFF) OFF.list().then(ms => { const n = ms.filter(m => m.ready).length; if (n && box.isConnected) paint(n); }).catch(() => {});
 }
 function netHide(){ if (NET){ clearInterval(NET.t); NET = null; } feed.querySelectorAll('.netoff').forEach(n => n.remove()); }
-function netBack(){ if (!NET) return; const n = NET; netHide(); if (n.k === cur) n.again(); }
-addEventListener('online', netBack);
+function netBack(tapped){ if (!NET) return; const n = NET; if (n.fail) return failTry(tapped); netHide(); if (n.k === cur) n.again(tapped); }
+addEventListener('online', () => netBack());
+/* The internet is there but the video won't load (the server or the file has a problem, and the quiet repairs in activate()
+   didn't help): the same box, and it stays until the video plays, so nobody is left with a frozen picture. Try again,
+   the play button and a tap on the picture all really load it again, from the same moment. */
+const OOPS = '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 16a4.6 4.6 0 0 1 7 0"/><path d="M8.8 9.6v.2M15.2 9.6v.2" stroke-width="2.6"/></svg>';
+function failGone(st, k, again, mid){
+ netHide(); document.getElementById('hint').style.opacity = 0; toastEl.classList.remove('on'); media()?.pause();
+ NET = {k, again, t: 0, fail: true};
+ st.insertAdjacentHTML('beforeend', `<div class="netoff" role="status">${OOPS}<b>Oops, this story got stuck</b><p>${mid ? 'We kept your place. ' : ''}It's not your fault. Let's try once more.</p>`
+  + `<div class="nb"><button type="button" class="nrt">Try again</button></div><small>Still stuck? Pick another episode and come back to this one later.</small></div>`);
+}
+function failTry(tapped){
+ const n = NET, b = feed.querySelector('.netoff .nrt'); if (n.t || n.k !== cur) return;   // already trying
+ if (b){ b.textContent = 'Trying again…'; b.setAttribute('aria-disabled', 'true'); }
+ n.t = setTimeout(() => { n.t = 0; if (b){ b.textContent = 'Try again'; b.removeAttribute('aria-disabled'); } }, 20000);   // no answer yet: the button works again
+ n.again(tapped);
+}
 async function videoUrl(e, kind, lang = 'en'){
  // an episode kept for offline plays from this device (also online: no data used). The audio element plays the mp4 too
  if (OFF && !BADOFF[e.id + ':' + lang]){ const o = await OFF.url(e.id, lang).catch(() => ''); if (o) return o; }
  if (VAPI && offNow()) throw {offline: true};
- const aud = kind === 'audio' && !!e.audio, key = e.id + (aud ? ':a' : '') + (lang !== 'en' ? ':' + lang : '');
- if (!VAPI) return VBASE + (lang !== 'en' ? lang + '/' : '') + (aud ? e.audio : e.video);
+ const aud = kind === 'audio', key = e.id + (aud ? ':a' : '') + (lang !== 'en' ? ':' + lang : '');
+ if (!VAPI) return VBASE + (lang !== 'en' ? lang + '/' : '') + (aud && e.audio || e.video);
  const c = vcache[key]; if (c && c.exp > Date.now()) return c.url;
- const r = await fetch(VAPI + (VAPI.includes('?') ? '&' : '?') + 'id=' + encodeURIComponent(e.id) + (aud ? '&kind=audio' : '') + (lang !== 'en' ? '&lang=' + lang : ''), {headers: await authHeader()});
- if (!r.ok) throw {code: 'locked', status: r.status};
+ const r = await fetch(VAPI + (VAPI.includes('?') ? '&' : '?') + 'id=' + encodeURIComponent(e.id) + (aud ? '&kind=audio' : '') + (lang !== 'en' ? '&lang=' + lang : ''), {headers: await authHeader()});   // every series asks for sound as sound, so an audio lock counts and a video lock doesn't stop it
+ if (!r.ok) throw {code: 'locked', status: r.status, preparing: !!(await r.json().catch(() => ({}))).preparing};
  const j = await r.json(); vcache[key] = {url: j.url, exp: Date.now() + ((j.ttl || 300) - 30) * 1000}; return j.url;
 }
-/* Adaptive streaming (HLS): each episode also comes in 2-3 quality levels (360p, 540p, full size) cut into 4-second
+/* Adaptive streaming (HLS): each episode also comes in 2 quality levels (360p and full size) cut into 4-second
    pieces, and the player moves between them as the connection changes, so slow networks don't stall. /api/video?hls=1
    answers {url (the mp4), hls (a signed playlist link)}; hls is missing until the episode's copy has been made.
    Safari (iPhone, iPad, Mac) plays HLS itself; elsewhere the small hls.js library (vendor/hls.light.min.js, loaded
@@ -472,9 +486,10 @@ async function streamOf(e, lang = 'en'){
 function dropHls(m){ if (m && m._hls){ try { m._hls.destroy(); } catch(err){} m._hls = null; } }
 /* Quality, as on YouTube: Auto (recommended: follows the connection and the screen size), Higher picture quality
    (the largest level), Data saver (360p), or Advanced (a fixed resolution). Remembered on this device (wotw.quality:
-   auto | high | saver | 360 | 540 | 720 | 1080). Safari plays Auto itself; a fixed pick there uses hls.js when the
-   browser supports it. Levels are named by the picture's short side (portrait 540 x 960 is "540p"). */
+   auto | high | saver | 360 | 720 | 1080). Safari plays Auto itself; a fixed pick there uses hls.js when the
+   browser supports it. Levels are named by the picture's short side (portrait 1080 x 1920 is "1080p"). */
 let QPREF = 'auto'; try { QPREF = localStorage.getItem('wotw.quality') || 'auto'; } catch(e){}
+if (QPREF === '540') QPREF = 'auto'; // that level is gone (Kunal, 2026-12-25)
 const QNAMES = {auto: 'Auto', high: 'Higher picture quality', saver: 'Data saver'};
 const qPrefName = () => QNAMES[QPREF] || QPREF + 'p';
 const qSide = l => Math.min(l.width || l.height || 0, l.height || l.width || 0);
@@ -551,10 +566,19 @@ function setQ(p){
 document.title = `${SHOW} · ${window.WOTW.seasonName(SERIES, HERE)}`;
 document.querySelector('header.top h1').textContent = SHOW;
 document.getElementById('bk').href = '/' + (MON ? 'money' : NUM ? 'numbers' : COMP ? 'computers' : ENG ? 'english' : SCI ? 'science' : SCIENCE ? 'superstitions' : VEDAS ? 'vedas' : 'whisker') + '#s' + HERE;
+const ageOf = e => window.WOTW.ageFrom(SERIES, seasonOf(e));   // the age guide: 6 means made for about 6 and up (config.js AGES)
+const ageTag = e => ageOf(e) ? ` · <span aria-label="Ages ${ageOf(e)} and up">${ageOf(e)}+</span>` : '';
 const sName = n => window.WOTW.seasonName(SERIES, n);   // 'Season 1', or 'Basic' (config.js LEVELS)
 const PER = 12, seasonOf = e => VEDAS ? (e.season || 1) : Math.ceil(e.n / PER), epIn = e => VEDAS ? e.n : e.n - (seasonOf(e) - 1) * PER;
-let ALL = [], EPS = [], SEASON = HERE, io = null, cur = -1, muted = false, unlocked = false, tt;
-try { if (sessionStorage.getItem('wotw.play')){ sessionStorage.removeItem('wotw.play'); unlocked = true; } } catch(e){}   // picked from the suggestions of another season or series: start playing at once
+let ALL = [], EPS = [], SEASON = HERE, io = null, cur = -1, tt;
+/* sound is on, unless the viewer switched it off: that choice is kept for every video, until they switch it on again (Kunal, 2026-12-25).
+   A story the browser made start without sound (body.asnd) is not a choice, and is never kept */
+let muted = false; try { muted = localStorage.getItem('wotw.mute') === '1'; } catch(e){}
+const keepSound = () => { try { localStorage.setItem('wotw.mute', muted ? '1' : '0'); } catch(e){} };
+/* A story plays by itself, with sound, as soon as its page opens (Kunal, 2026-12-25); a tap pauses it. Until the first one really
+   plays (opening), a page nobody is looking at stays quiet: a tab opened in the background waits until it is looked at. */
+let opening = true;
+const TV = document.documentElement.classList.contains('tv');
 const toast = t => { document.getElementById('hint').style.opacity = 0; toastEl.textContent = t; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('on'), 3200); };
 
 /* full screen sits at the right end of the bottom bar, as on YouTube, and its icon shows what a tap will do */
@@ -568,18 +592,21 @@ const fsChanged = () => { const on = isFs(); feed.querySelectorAll('.fsb').forEa
 document.addEventListener('fullscreenchange', fsChanged);
 function setAppFs(on){
  if (appFs === on) return; appFs = on;
- document.querySelector('meta[name=theme-color]').content = on ? '#000000' : '#1a1020';   // the phone's status bar turns black with the video
+ for (const d of new Set([document, top.document])) d.querySelector('meta[name=theme-color]').content = on ? '#000000' : '#1a1020';   // the phone's status bar turns black with the video
  fsChanged();
 }
 // the phone's Back leaves full screen first, and only then the player
 function enterAppFs(){ try { history.scrollRestoration = 'manual'; history.pushState({fs: 1}, '', location.href); history.scrollRestoration = 'manual'; } catch(e){} setAppFs(true); }
-addEventListener('popstate', () => { if (!appFs) return; try { history.replaceState(null, '', CLEAN + '#' + EPS[cur].id); } catch(e){} setAppFs(false); });
+// the address names the episode on screen, also on the page this player is open on top of (config.js)
+function setAddress(state){ const u = CLEAN + '#' + EPS[cur].id; try { history.replaceState(state, '', u); if (top !== window) top.WOTW.storyAt?.(window, u); } catch(e){} }
+document.addEventListener('wotw:player', () => { userPaused = true; const m = media(); if (m){ m._stop = true; m.pause(); } });   // this player closes, or another season opens on top of it
+addEventListener('popstate', () => { if (!appFs) return; setAddress(null); setAppFs(false); });
 function slideHTML(e, k){
  return `<section class="slide" data-k="${ALL.indexOf(e)}" data-i="${k}" id="${esc(e.id)}"><div class="stage${audioMode ? ' aonly' : ''}">
   <img src="${esc(e.poster)}" alt="" loading="${k < 2 ? 'eager' : 'lazy'}">
   <button class="tap" aria-label="Play or pause ${esc(e.title)}"></button>
   <div class="shade"></div>
-  <div class="meta"><small>${sName(seasonOf(e))} · Episode ${epIn(e)} · <span data-len>${esc(tr(e, 'len'))}</span></small>${lockChip(e)}${e.langs ? `<button class="lgchip" aria-label="Change language">${chipText(e)}</button>` : ''}<h2>${esc(tr(e, 'title'))}</h2><p>${esc(tr(e, 'nugget'))}</p></div>${e.langs ? '<div class="dcap" aria-live="polite"></div>' : ''}
+  <div class="meta"><small>${sName(seasonOf(e))} · Episode ${epIn(e)} · <span data-len>${esc(tr(e, 'len'))}</span>${ageTag(e)}</small>${lockChip(e)}${e.langs ? `<button class="lgchip" aria-label="Change language">${chipText(e)}</button>` : ''}<h2>${esc(tr(e, 'title'))}</h2><p>${esc(tr(e, 'nugget'))}</p><button class="tsnd">${I.mute}${TV ? 'Press OK' : 'Tap'} for sound</button></div>${e.langs ? '<div class="dcap" aria-live="polite"></div>' : ''}
   <div class="rail">
    <button class="act snd" aria-label="Sound on or off">${muted ? I.mute : I.snd}<span>${muted ? 'Sound off' : 'Sound on'}</span></button>
    ${e.langs ? `<button class="act lgb" aria-label="Language" aria-haspopup="true" aria-pressed="${langOf(e) !== 'en'}"><b>${langOf(e) === 'en' ? 'अ' : 'A'}</b><span>Language: ${esc(LANGS[langOf(e)] || langOf(e))}</span></button>` : ''}
@@ -593,7 +620,7 @@ const SPEEDS = [0.75, 1, 1.25, 1.5]; let SPEED = 1; try { SPEED = SPEEDS.include
 let SLEEP = 0;   // 0 off, 'end' = when this episode ends, else the time (ms) to stop at
 function audHTML(e){
  return `<div class="aud"><img class="abg" src="${esc(e.poster)}" alt="" loading="lazy"><div class="cov"><img src="${esc(e.poster)}" alt="" loading="lazy"></div>`
-  + `<small><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>${sName(seasonOf(e))} · Episode ${epIn(e)}</small>${lockChip(e)}<h2>${esc(tr(e, 'title'))}</h2><p class="nug">${esc(tr(e, 'nugget'))}</p>`
+  + `<small><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>${sName(seasonOf(e))} · Episode ${epIn(e)}${ageTag(e)}</small>${lockChip(e)}<h2>${esc(tr(e, 'title'))}</h2><p class="nug">${esc(tr(e, 'nugget'))}</p>`
   + (e.langs ? `<button class="lgchip" aria-label="Change language">${chipText(e)}</button>` : '')
   + (e.blurb ? `<button class="blu" aria-expanded="false" aria-label="About this episode: ${esc(e.blurb)}">${esc(e.blurb)}</button>` : '') + `</div>`;
 }
@@ -618,12 +645,16 @@ const sleepMenu = st => audMenu(st, 'Sleep timer', [[0, 'Off'], [5, '5 minutes']
 /* audio only on or off, for every slide, so the next episode already shows the right screen while swiping */
 function setAudio(on){
  audioMode = on; bgAudio = false; try { localStorage.setItem('wotw.audio', on ? '1' : '0'); } catch(e){}
- unlocked = true; if (on){ muted = false; syncSound(); document.getElementById('hint').style.opacity = 0; } else SLEEP = 0;
+ if (on){ muted = false; keepSound(); syncSound(); document.getElementById('hint').style.opacity = 0; } else SLEEP = 0;
  paintAx(); syncAudio(); reopen(); (slide(cur)?.querySelector(on ? '.ppb' : '.audb'))?.focus({preventScroll: true});
 }
 /* ---------- watch progress (progress.js keeps it in the browser and syncs it for signed-in viewers) ---------- */
 const PROG = window.WOTW_PROG, PARAM_T = Math.max(0, parseFloat(QS.get('t')) || 0), PARAM_R = (QS.get('r') || '').toLowerCase();
 let startAt = PARAM_T, startId = '';
+/* The account's saved places, asked for as soon as the page opens. The first story waits for them once its video link is there (4 s at
+   most, less for an offline copy), so on a new phone it starts where the viewer left off, not at 0:00. */
+const SYNCED = PROG && PROG.signedIn() ? PROG.pull().then(ok => ok || PROG.pull()) : Promise.resolve(false);
+const placeKnown = off => navigator.onLine === false ? Promise.resolve() : Promise.race([SYNCED, new Promise(r => setTimeout(r, off ? 1500 : 4000))]);
 const CLEAN = location.pathname + location.search.replace(/[?&](t|r)=[^&]*/g, '').replace(/^&/, '?');   // drop ?t= and ?r= once used
 function pbar(e){
  const x = PROG && PROG.get(e.id); if (!x || !x.t) return '';
@@ -666,41 +697,31 @@ function sugMark(k){
 sugRow.addEventListener('click', ev => {
  const a = ev.target.closest('a'); if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
  const k = EPS.findIndex(e => e.id === a.dataset.id);
- if (k < 0){ try { sessionStorage.setItem('wotw.play', '1'); } catch(e){} return; }   // another season or series: its own page, which starts playing
- ev.preventDefault(); a.blur(); unlocked = true; userPaused = false; document.getElementById('hint').style.opacity = 0; openSeason(HERE, EPS[k].id);
+ if (k < 0) return;   // another season or series: its own page
+ ev.preventDefault(); a.blur(); userPaused = false; document.getElementById('hint').style.opacity = 0; openSeason(HERE, EPS[k].id);
 });
 // the row comes and goes with full screen and the audio screen: keep the same episode in view while the slides change height
 let feedAt = 0;
 feed.addEventListener('scroll', () => { feedAt = Math.round(feed.scrollTop / feed.clientHeight); }, {passive: true});
 new ResizeObserver(() => { if (cur < 0) return; const s = feedAt >= EPS.length ? feed.querySelector('.fin-s') : slide(cur); if (s) feed.scrollTop = s.offsetTop; sugMark(cur); }).observe(feed);
-/* ---------- sharing: our own small sheet (WhatsApp first), the phone's share sheet when it has one ---------- */
-let myCode = '', shareE = null, nextT = 0;
+/* ---------- sharing: the site's one share sheet (share.js), which asks the grown-up check first ---------- */
+let myCode = '', nextT = 0;
 async function shareCode(e){
  if (!PROG || !PROG.signedIn()) return '';
  try { const c = await PROG.rpc('note_share', {episode: e.id}); if (c) myCode = c; } catch(err){}
  return myCode;
 }
-function shareText(e){ return `"${e.nugget}" \u2014 ${e.title}, ${SHOW}`; }
 function openShare(e){
- shareE = e; const m = media(), at = m && !m.ended ? m.currentTime : 0;
- if (!window.WOTW_SHARE){ copyLink(); return; }
+ const m = media(), at = m && !m.ended ? m.currentTime : 0;
+ if (!window.WOTW_SHARE){ toast('Sharing isn\u2019t ready yet. Try again in a moment.'); return; }
  /* the episode stays paused while the share sheet is open (also when the viewer hops to WhatsApp and back);
     userPaused keeps the hidden-tab background audio from starting it. Closing the sheet resumes it if it was playing. */
- const was = !!(m && !m.paused && !m.ended), k = cur; if (m && !m.paused){ userPaused = true; m.pause(); }
+ const was = !!(m && !m.ended && (!m.paused || m._go && !m._stop)), k = cur; if (was){ userPaused = m._stop = true; m.pause(); }   // _go: still loading, about to start
  WOTW_SHARE.open({title: e.title, nugget: e.nugget || '', show: SHOW, len: e.len, series: SERIES, poster: e.poster, at,
   urlFor: t => PROG ? PROG.shareUrl(e.id, t, myCode) : location.href,
-  onClose: () => { const v = media(); if (was && cur === k && v && v.paused){ userPaused = false; v.play().catch(() => {}); } }});
- shareCode(e).then(() => WOTW_SHARE.refresh());
+  onPass: () => shareCode(e).then(() => WOTW_SHARE.refresh()),   // counted as a share only after the grown-up check
+  onClose: () => { const v = media(); if (was && cur === k && v && v.paused){ userPaused = v._stop = false; if (!v.getAttribute('src')) v._tap = true; v.play().catch(() => {}); } }});
 }
-function shareLink(){ const sh = document.getElementById('sheet'), lab = sh.querySelector('label'), at = !lab.hidden && lab.querySelector('input').checked ? +lab.dataset.at : 0; return PROG ? PROG.shareUrl(shareE.id, at, myCode) : location.href; }
-function fillShare(){
- if (!shareE) return; const sh = document.getElementById('sheet'), u = shareLink(), t = shareText(shareE);
- sh.querySelector('.link input').value = u;
- sh.querySelector('.wa').href = 'https://wa.me/?text=' + encodeURIComponent(t + '\n' + u);
- sh.querySelector('.tg').href = 'https://t.me/share/url?url=' + encodeURIComponent(u) + '&text=' + encodeURIComponent(t);
- sh.querySelector('.xx').href = 'https://x.com/intent/post?text=' + encodeURIComponent(t) + '&url=' + encodeURIComponent(u);
-}
-async function copyLink(){ const u = shareLink(); try { await navigator.clipboard.writeText(u); toast('Link copied. Paste it anywhere.'); } catch(err){ const i = document.querySelector('#sheet .link input'); i.select(); toast('Press copy to copy the link.'); } }
 function seasons(){ return Object.keys(PAGES).map(Number).sort((a, b) => a - b); }
 const goSeason = (x, label) => x === HERE ? `<button data-season="${x}">${label}</button>` : `<a class="btn" href="${esc(PAGES[x])}">${label}</a>`;
 function finHTML(){
@@ -745,7 +766,7 @@ function activate(k, opt = {}){
  if (cur >= 0){ const old = slide(cur); const m = old && old.querySelector('video,audio'); if (m){ if (PROG && m.currentTime > 0 && EPS[cur]) PROG.tick(EPS[cur], m.currentTime, m.duration); m.pause(); dropHls(m); if (m !== floating) m.remove(); } old && old.querySelectorAll('.nudge,.nextin,.qz,.qzf,.qzc,.lgm').forEach(n => n.remove()); netHide(); clearInterval(nextT); old && old.querySelector('.stage').classList.remove('playing'); if (!audioMode) old && old.querySelector('.stage').classList.remove('aonly'); }
  cur = k; sugMark(k);
  grid.querySelectorAll('button[data-id]').forEach(b => b.setAttribute('aria-current', b.dataset.id === EPS[k].id ? 'true' : 'false'));
- try { history.replaceState(history.state, '', CLEAN + '#' + EPS[k].id); } catch(e){}
+ setAddress(history.state);
  const st = slide(k).querySelector('.stage'), e = EPS[k], useAudio = audioMode || bgAudio;
  let v;
  if (useAudio){ v = AUD; v.removeAttribute('src'); }
@@ -753,16 +774,18 @@ function activate(k, opt = {}){
   v = document.createElement('video'); v.poster = e.poster; v.playsInline = true; v.autoPictureInPicture = true;   // Safari floats it by itself when the viewer leaves
   v.setAttribute('controlslist', 'nodownload nofullscreen noremoteplayback'); v.disableRemotePlayback = true; v.draggable = false; // picture-in-picture stays allowed: it shows just the 9:16 video, no page or black sides
  }
+ if (document.body.classList.contains('asnd')){ muted = false; syncSound(); }   // the last one had to start without sound: this one tries with sound again
  v.preload = 'auto'; v.muted = muted;
  st.classList.toggle('aonly', useAudio);
  st.insertBefore(v, st.querySelector('.tap'));
- const play = opt.play ?? unlocked;
+ const play = opt.play ?? true;
  if (floating) v.addEventListener('loadedmetadata', () => {
   v.requestPictureInPicture().then(() => { if (play && cur === k && !userPaused) v.play().catch(() => {}); }, () => { if (document.hidden && cur === k && play) toBgAudio(); }).finally(() => floating.remove());
  }, {once: true});
- let at = opt.at || 0;
+ let at = opt.at || 0, saved = false;   // saved: start at the viewer's saved place (looked up in start())
+ v._tap = v._stop = false; v._go = play;   // _stop: paused by the viewer before it could start
  if (!opt.at && startAt && startId === e.id){ at = startAt; startAt = 0; }          // a shared link with ?t=
- else if (!opt.at && !opt.restart && PROG){ at = PROG.resumeAt(e.id); if (at) toast(`Picking up where you left off, at ${mmss(at)}. Drag the bar to start over.`); }
+ else if (!opt.at && !opt.restart && PROG) saved = true;
  let counted = false;
  const lang = langOf(e);
  dubCaps(st, e, lang);
@@ -770,7 +793,17 @@ function activate(k, opt = {}){
  // put a source on the element: the HLS copy when there is one (hls.js, or Safari's own player), else the mp4
  const attach = (s, t, want) => {
   dropHls(v);
-  const go = () => { if (want) v.play().catch(() => { if (useAudio) return; v.muted = true; muted = true; syncSound(); v.play().catch(() => {}); }); };
+  const begin = again => v.play().catch(err => {
+   if (cur !== k || !v.isConnected || v._stop || useAudio || err && err.name === 'NotSupportedError') return;   // NotSupported: the file didn't load, onerror deals with it and the sound stays on
+   if (err && err.name === 'AbortError'){ if (!again) begin(true); return; }
+   // sound not allowed before a tap: start without it, and offer "Tap for sound"
+   const was = muted; muted = v.muted = true; document.body.classList.toggle('asnd', !was); syncSound();
+   v.play().catch(() => { if (cur === k && !was && v.paused) soundOn(); });   // not even that (an iPhone saving battery): it waits for a tap, which plays it with sound
+  });
+  const go = () => {
+   if (opening && document.hidden){ document.addEventListener('visibilitychange', () => { if (cur === k && v.isConnected) go(); }, {once: true}); return; }
+   const tap = v._tap; v._tap = v._go = false; if ((want || tap) && !v._stop) begin();
+  };
   const seekTo = () => { if (t) v.addEventListener('loadedmetadata', () => { if (Math.abs(v.currentTime - t) > 0.5) v.currentTime = t; }, {once: true}); };
   const mp4 = () => { if (cur !== k || !v.isConnected) return; dropHls(v); delete v.dataset.hls; v._levels = []; v.src = t ? s.url + '#t=' + t.toFixed(2) : s.url; seekTo(); go(); };
   const native = () => {
@@ -795,41 +828,53 @@ function activate(k, opt = {}){
   }).catch(() => NATIVE_HLS ? native() : mp4());
  };
  v.addEventListener('resize', () => paintQ(st, v)); v.addEventListener('loadedmetadata', () => paintQ(st, v));
- const start = () => source().then(s => { if (cur !== k || !v.isConnected) return; attach(s, at, play); }).catch(err => {
+ let wants = play, pos = at, fixes = 0;   // pos: the last moment it played, kept while a broken link makes the player forget it
+ const again = f => tapped => { fixes = 0; if (tapped){ wants = true; userPaused = false; } f(); };
+ // no link came back: say why, and leave a way to carry on
+ const noLink = (err, retry, mid) => {
   if (cur !== k || !v.isConnected) return;
-  if (err && err.status !== 401 && err.status !== 402 && netErr(err)) return netGone(st, k, start);
+  const no = err && err.status;
+  if (no !== 401 && no !== 402 && netErr(err)) return netGone(st, k, again(retry), mid);
   // signed out (or the sign-in ran out): to the log-in page, then straight back here after signing in
-  if (err && err.status === 401 && navigator.onLine !== false){ if (window.WOTW_GATE) window.WOTW_GATE.setNext(location.pathname + location.search + location.hash); toast('Please sign in to watch.'); setTimeout(() => location.replace('/account?mode=login'), 1200); return; }
-  toast(err && err.status === 402 ? lockMsg(e, useAudio) : 'Could not load the video. Reload and try again.');
- });
+  if (no === 401 && navigator.onLine !== false){ netHide(); if (window.WOTW_GATE) window.WOTW_GATE.setNext(location.pathname + location.search + location.hash); toast('Please sign in to watch.'); setTimeout(() => top.location.replace('/account?mode=login'), 1200); return; }
+  if (err && err.preparing || no === 402){ netHide(); toast(no === 402 ? lockMsg(e, useAudio) : 'The audio of this episode is being prepared. Please try again in a few hours.'); return; }
+  failGone(st, k, again(retry), mid);
+ };
+ const start = () => source().then(async s => {
+  if (saved) await placeKnown(s.off);
+  if (cur !== k || !v.isConnected) return;
+  if (saved){ pos = at = PROG.resumeAt(e.id); if (at) toast(`Picking up where you left off, at ${mmss(at)}. Drag the bar to start over.`); }
+  attach(s, at, wants); }).catch(err => noLink(err, start));
  start();
  // links to the files are short-lived (a few minutes, so a copied link soon stops working): when one runs out
  // mid-episode the next request fails, so fetch a fresh link and carry on from the same moment.
  // An offline copy that won't play is skipped for this visit; HLS that fails twice falls back to the mp4.
- let fixes = 0;
  const fix = viaHls => {
   if (cur !== k || !v.isConnected) return;
-  if (offNow() && !/^blob:/.test(v.getAttribute('src') || '')){ if (!NET) netGone(st, k, () => { fixes = 0; fix(viaHls); }, v.currentTime > 0); return; }
-  if (fixes++ > 2) return;
+  if (offNow() && !/^blob:/.test(v.getAttribute('src') || '')){ if (!NET || NET.fail) netGone(st, k, again(() => fix(viaHls)), pos > 0); return; }
+  if (v.currentTime > 0) pos = v.currentTime;
+  if (fixes++ > 2) return failGone(st, k, again(() => fix(viaHls)), pos > 0);
   if (/^blob:/.test(v.getAttribute('src') || '') && !v._hls) BADOFF[e.id + ':' + lang] = 1;
   if (viaHls && fixes > 1) NOHLS[e.id] = 1;
-  const t = v.currentTime || at, want = !userPaused && (play || t > 0);
+  const t = pos, want = !userPaused && (wants || t > 0);
   for (const key of Object.keys(vcache)) if (key === e.id || key.startsWith(e.id + ':')) delete vcache[key];
-  source().then(s => { if (cur !== k || !v.isConnected) return; attach(s, t, want); }).catch(err => { if (netErr(err) && err.status !== 401 && err.status !== 402) netGone(st, k, () => { fixes = 0; fix(viaHls); }, t > 0); });
+  source().then(s => { if (cur !== k || !v.isConnected) return; attach(s, t, want); }).catch(err => noLink(err, () => fix(viaHls), t > 0));
  };
  // the picture ran out of loaded video while the connection is gone (an offline copy never needs it)
  v.addEventListener('waiting', () => { if (cur === k && offNow() && !NET && !/^blob:/.test(v.getAttribute('src') || '')){ const was = !userPaused; netGone(st, k, () => { fixes = 0; fix(!!v.dataset.hls); if (was) userPaused = false; }, v.currentTime > 0); } });
  v.onerror = () => { if (v._hls || !v.getAttribute('src')) return; fix(/\/api\/hls\?/.test(v.getAttribute('src'))); };
- v.addEventListener('playing', () => { fixes = 0; }, {once: true});
+ v.addEventListener('playing', () => { fixes = 0; opening = false; }, {once: true});
+ for (const ev of ['loadeddata', 'playing']) v.addEventListener(ev, () => { if (cur === k && NET && NET.fail) netHide(); });
  // ask for the next episode's link now, so swiping up starts it without waiting for the server
  if (EPS[k + 1]) (useAudio ? videoUrl(EPS[k + 1], 'audio', langOf(EPS[k + 1])) : streamOf(EPS[k + 1], langOf(EPS[k + 1]))).catch(() => {});
  if (!useAudio && !NATIVE_HLS) hlsLib().catch(() => {});
  v.ontimeupdate = () => {
+  if (v.currentTime > 0) pos = v.currentTime;
   if (useAudio && SLEEP){ if (SLEEP !== 'end' && Date.now() >= SLEEP){ setSleep(0); userPaused = true; v.pause(); return; } paintAx(); }
   paint(st, v); capAt(st, v.currentTime); posState(v); if (PROG && v.currentTime > 0) PROG.tick(e, v.currentTime, v.duration); };
  if (window.WOTW_QUIZ && e.quiz) WOTW_QUIZ.attach(st, v, e);   // tap-to-answer sums (Numbers), quiz.js
- v.onplay = () => { if (SLEEP && SLEEP !== 'end' && Date.now() >= SLEEP) setSleep(0); st.querySelectorAll('.nudge,.nextin').forEach(n => n.remove()); if (NET && NET.k === k && !offNow()) netHide(); clearInterval(nextT); if (PROG && !counted){ counted = true; PROG.played(e, {l: lang, a: useAudio}); } userPaused = false; ppIcon(st, true); st.classList.add('playing'); document.body.classList.add('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'playing'; };
- v.onpause = () => { if (PROG && !v.ended){ PROG.tick(e, v.currentTime, v.duration); PROG.flush(); } ppIcon(st, false); st.classList.remove('playing'); document.body.classList.remove('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'paused'; };
+ v.onplay = () => { v._stop = false; if (SLEEP && SLEEP !== 'end' && Date.now() >= SLEEP) setSleep(0); st.querySelectorAll('.nudge,.nextin').forEach(n => n.remove()); if (NET && NET.k === k && !NET.fail && !offNow()) netHide(); clearInterval(nextT); if (PROG && !counted){ counted = true; PROG.played(e, {l: lang, a: useAudio}); } userPaused = false; ppIcon(st, true); st.classList.add('playing'); document.body.classList.add('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'playing'; };
+ v.onpause = () => { if (PROG && !v.ended){ if (v.currentTime > 0) PROG.tick(e, v.currentTime, v.duration); PROG.flush(); } ppIcon(st, false); st.classList.remove('playing'); document.body.classList.remove('vplay'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'paused'; };
  const finish = () => {
   if (PROG) PROG.done(e, v.duration);
   // the moment people most want to pass a lesson on: right after it lands
@@ -879,10 +924,11 @@ async function offTap(k){
 if (OFF) OFF.onChange(() => { if (cur >= 0) paintOff(cur); });
 if (OFF && OFF.onProgress){ let t = 0; OFF.onProgress(() => { if (cur >= 0 && Date.now() - t > 500){ t = Date.now(); paintOff(cur); } }); }
 /* ---------- audio only, lock screen and background play ---------- */
+/* shown only to viewers who are signed in but not members (signed-out viewers get a 401 and go to the log-in page), so never say "sign in" here */
 function lockMsg(e, a){
- const f = LOCK[e.id] || {};
- if (a) return f.video ? 'This episode is for members. Sign in on the Account page (top of the screen) to listen.' : 'The audio of this episode is for members. The video is free: turn off Audio only to watch.';
- return f.audio ? 'This episode is for members. Sign in on the Account page (top of the screen) to watch.' : 'The video of this episode is for members. Its audio is free: tap the headphones to listen.';
+ const f = LOCK[e.id] || {}, both = 'This episode is for members, and your account is not a member yet.';
+ if (a) return f.video ? both : 'The audio of this episode is for members. The video is free: turn off Audio only to watch.';
+ return f.audio ? both : 'The video of this episode is for members. Its audio is free: tap the headphones to listen.';
 }
 function lockChip(e){
  const f = LOCK[e.id]; if (!f || !(f.video || f.audio)) return '';
@@ -928,7 +974,9 @@ function capPlace(st, box, low){
 function langMenu(st, e){
  st.querySelector('.lgm')?.remove();
  const opts = ['en', ...Object.keys(e.langs)], cur_ = langOf(e), name = l => l === 'en' ? 'English' : (e.langs[l].name || LANGS[l] || l);
- st.insertAdjacentHTML('beforeend', `<div class="lgm" role="menu"><small>Listen in</small>${opts.map(l => `<button role="menuitemradio" data-lang="${l}" aria-checked="${l === cur_}">${esc(name(l))}</button>`).join('')}${cur_ !== 'en' ? `<hr><button role="menuitemcheckbox" data-dcaps="1" aria-checked="${DCAPS}">${DCAPS ? 'Captions: on' : 'Captions: off'}</button>` : ''}</div>`);
+ // the captions switch only where it can work: a dub with its own captions (vtt). Otherwise the English words are part of the picture, so say so
+ const caps = cur_ === 'en' ? '' : e.langs[cur_].vtt ? `<hr><button role="menuitemcheckbox" data-dcaps="1" aria-checked="${DCAPS}">${DCAPS ? 'Captions: on' : 'Captions: off'}</button>` : '<hr><small class="lgn">Words on the picture stay in English</small>';
+ st.insertAdjacentHTML('beforeend', `<div class="lgm" role="menu"><small>Listen in</small>${opts.map(l => `<button role="menuitemradio" data-lang="${l}" aria-checked="${l === cur_}">${esc(name(l))}</button>`).join('')}${caps}</div>`);
  const m = st.querySelector('.lgm'); m.querySelector('[aria-checked=true]')?.focus();
  const shut = ev => { if (!m.contains(ev.target) && !ev.target.closest('.lgb')){ m.remove(); document.removeEventListener('pointerdown', shut, true); } };
  document.addEventListener('pointerdown', shut, true);
@@ -943,10 +991,10 @@ function setLang(l, e){
   s.querySelectorAll('[data-len]').forEach(c => { c.textContent = tr(x, 'len'); });   // a dub can be shorter or longer
   const b = s.querySelector('.lgb'); if (b){ const on = langOf(x) !== 'en'; b.setAttribute('aria-pressed', on); b.querySelector('b').textContent = on ? 'A' : 'अ'; b.querySelector('span').textContent = 'Language: ' + (LANGS[langOf(x)] || langOf(x)); }
  });
- unlocked = true; reopen();
+ reopen();
  toast(l === 'en' ? 'Playing in English.' : `Now playing in ${e.langs[l].name || LANGS[l]}. Episodes without it play in English.`);
 }
-function reopen(opt){ const m = media(), at = m ? m.currentTime : 0, playing = m ? (!m.paused || !userPaused) && unlocked : false; activate(cur, {force: true, at, play: playing, ...opt}); }
+function reopen(opt){ const m = media(), at = m ? m.currentTime : 0, playing = m ? !m.paused || !userPaused : false; activate(cur, {force: true, at, play: playing, ...opt}); }
 function setMeta(e){
  if (!('mediaSession' in navigator)) return;
  try {
@@ -960,8 +1008,8 @@ function posState(v){
 }
 if ('mediaSession' in navigator){
  const h = (a, f) => { try { navigator.mediaSession.setActionHandler(a, f); } catch(err){} };
- const jump = n => { if (n < 0 || n >= EPS.length) return; if (document.hidden){ activate(n, {play: true}); slide(n).scrollIntoView(); } else { unlocked = true; go(n); } };
- h('play', () => { unlocked = true; media()?.play().catch(() => {}); });
+ const jump = n => { if (n < 0 || n >= EPS.length) return; if (document.hidden){ activate(n, {play: true}); slide(n).scrollIntoView(); } else go(n); };
+ h('play', () => media()?.play().catch(() => {}));
  h('pause', () => { userPaused = true; media()?.pause(); });
  h('seekbackward', () => seekBy(-10));
  h('seekforward', () => seekBy(10));
@@ -978,7 +1026,7 @@ async function floatWindow(){
  const m = media(); if (!m || m.tagName !== 'VIDEO') return;
  try {
   if (document.pictureInPictureElement) return void await document.exitPictureInPicture();
-  unlocked = true; await m.requestPictureInPicture(); if (m.paused) m.play().catch(() => {});
+  await m.requestPictureInPicture(); if (m.paused) m.play().catch(() => {});
  } catch(err){ toast(m.readyState ? 'The floating window is not allowed here. Check picture-in-picture for this browser in your phone settings.' : 'The video is still loading. Try again in a moment.'); }
 }
 /* Leaving the app. Best first: (1) the video floats: our own window, or on Android full screen + Home, where Chrome shrinks
@@ -989,7 +1037,7 @@ function toBgAudio(){ if (bgAudio || audioMode) return; bgAudio = true; reopen({
 let leaveT = 0;
 function leaving(){
  const m = media(); clearInterval(leaveT);
- if (!m || m.tagName !== 'VIDEO' || !unlocked || userPaused || document.pictureInPictureElement) return;
+ if (!m || m.tagName !== 'VIDEO' || opening || userPaused || document.pictureInPictureElement) return;
  if (document.documentElement.classList.contains('tv')){ userPaused = true; m.pause(); return; }   // on a TV a story pauses when the viewer goes to another app (Google Play rule TV-NP)
  if (m.ended) return;   // paused is not a reason to stop here: the browser may already have paused the hidden video (userPaused is the viewer's own pause)
  if (!(/Android/i.test(navigator.userAgent) && document.pictureInPictureEnabled)) return toBgAudio();
@@ -1008,7 +1056,14 @@ document.addEventListener('visibilitychange', () => {
 });
 function syncAudio(){ document.body.classList.toggle('audm', audioMode); feed.querySelectorAll('.slide[data-i] .stage').forEach(s => s.classList.toggle('aonly', audioMode)); feed.querySelectorAll('.audb').forEach(b => { b.setAttribute('aria-pressed', audioMode); b.querySelector('span').textContent = audioMode ? 'Audio only: on' : 'Audio only: off'; }); }
 function go(k){ if (k >= EPS.length){ feed.querySelector('.fin-s')?.scrollIntoView({behavior: 'smooth'}); return; } k = Math.max(0, k); slide(k).scrollIntoView({behavior: 'smooth'}); }
-function syncSound(){ feed.querySelectorAll('.snd').forEach(b => b.innerHTML = (muted ? I.mute : I.snd) + `<span>${muted ? 'Sound off' : 'Sound on'}</span>`); }
+function soundOn(){ muted = false; const v = media(); if (v) v.muted = false; syncSound(); }
+/* while a story runs without sound only because the browser wanted a tap first, whatever the viewer taps or presses next brings the
+   sound back too. A first tap on the picture (tapAt), or OK on a TV (toggle), only does that and the story plays on: the next one
+   pauses. The sound button does it by itself */
+const wantsSound = ev => ev.isTrusted && document.body.classList.contains('asnd') && !ev.target.closest?.('.snd, .tap');
+addEventListener('click', ev => { if (wantsSound(ev)) soundOn(); }, true);
+addEventListener('keydown', ev => { if (wantsSound(ev) && !TV && [' ', 'Enter', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'f'].includes(ev.key)) soundOn(); }, true);
+function syncSound(){ if (!muted) document.body.classList.remove('asnd'); feed.querySelectorAll('.snd').forEach(b => b.innerHTML = (muted ? I.mute : I.snd) + `<span>${muted ? 'Sound off' : 'Sound on'}</span>`); }
 const mmss = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
 function paint(st, v){
  const p = v.duration ? v.currentTime / v.duration * 100 : 0, b = st.querySelector('.bar');
@@ -1029,8 +1084,9 @@ function tapAt(ev){
  const r = ev.target.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, side = x < 0.33 ? 'l' : x > 0.67 ? 'r' : '';
  const now = Date.now(), dbl = side === lastSide && now - lastTap < 320, quick = side && dbl;
  lastTap = now; lastSide = side;
- if (dbl && !side){ lastTap = 0; toggle(); unlocked = true; return bigScreen(); } // double tap in the middle: undo the pause, full screen on/off
- if (quick){ if (!skipping) toggle(); skipping = true; unlocked = true; try { localStorage.setItem('wotw.dtap', '1'); } catch(e){} return seekBy(side === 'l' ? -10 : 10, side); } // double tap: undo the pause, skip 10 s
+ if (document.body.classList.contains('asnd')){ skipping = true; return soundOn(); }   // no pause to undo if this becomes a double tap
+ if (dbl && !side){ lastTap = 0; if (!skipping) toggle(); return bigScreen(); } // double tap in the middle: undo the pause, full screen on/off
+ if (quick){ if (!skipping) toggle(); skipping = true; try { localStorage.setItem('wotw.dtap', '1'); } catch(e){} return seekBy(side === 'l' ? -10 : 10, side); } // double tap: undo the pause, skip 10 s
  skipping = false; toggle();
 }
 feed.addEventListener('pointerdown', ev => {
@@ -1045,8 +1101,11 @@ feed.addEventListener('pointerdown', ev => {
 });
 function toggle(){
  const v = slide(cur)?.querySelector('video,audio'); if (!v) return;
- unlocked = true; document.getElementById('hint').style.opacity = 0;
- if (v.paused) v.play().catch(() => {}); else { userPaused = true; v.pause(); }
+ document.getElementById('hint').style.opacity = 0;
+ if (TV && document.body.classList.contains('asnd')) return soundOn();
+ if (NET && NET.fail && !offNow()) return netBack(true);   // play on a stuck story means Try again
+ if (!v.getAttribute('src')) v._tap = v.paused;   // tapped before the video was there: it starts as soon as it is
+ if (v.paused){ v._stop = false; v.play().catch(() => {}); } else { userPaused = v._stop = true; v.pause(); }
 }
 async function bigScreen(){
  if (appFs){ if (history.state?.fs) history.back(); else setAppFs(false); return; }
@@ -1074,11 +1133,12 @@ feed.addEventListener('click', ev => { if (held && ev.target.closest('.rail .act
 feed.addEventListener('contextmenu', ev => { if (ev.target.closest('.stage')) ev.preventDefault(); });
 feed.addEventListener('dragstart', ev => { if (ev.target.closest('.stage')) ev.preventDefault(); });
 feed.addEventListener('click', ev => {
- const sb = ev.target.closest('button[data-season]'); if (sb){ unlocked = true; return openSeason(+sb.dataset.season); }
+ const sb = ev.target.closest('button[data-season]'); if (sb) return openSeason(+sb.dataset.season);
  const s = ev.target.closest('.slide[data-i]'); if (!s) return; const k = +s.dataset.i;
  if (k !== cur) return;
  if (ev.target.closest('.bar')) return;
- if (ev.target.closest('.netoff')){ if (ev.target.closest('.nrt')){ unlocked = true; if (offNow()){ const sm = ev.target.closest('.netoff').querySelector('small'); if (sm) sm.textContent = 'Still no internet. We keep checking and carry on by ourselves.'; } else netBack(); } return; }
+ if (ev.target.closest('.netoff')){ if (ev.target.closest('.nrt')){ if (offNow()){ const sm = ev.target.closest('.netoff').querySelector('small'); if (sm) sm.textContent = 'Still no internet. We keep checking and carry on by ourselves.'; } else netBack(true); } return; }
+ if (ev.target.closest('.tsnd')) return soundOn();
  if (ev.target.closest('.tap')) return tapAt(ev);
  if (ev.target.closest('.ppb')) return toggle();
  const sk = ev.target.closest('.skb'); if (sk) return seekBy(+sk.dataset.skb, +sk.dataset.skb < 0 ? 'l' : 'r');
@@ -1087,12 +1147,12 @@ feed.addEventListener('click', ev => {
  if (ax){ const st = slide(k).querySelector('.stage'), a = ax.dataset.ax;
   if (a === 'video') return setAudio(false);
   if (a === 'back' || a === 'fwd') return seekBy(a === 'back' ? -10 : 10);
-  if (a === 'prev' || a === 'next'){ unlocked = true; return go(a === 'prev' ? k - 1 : k + 1); }
+  if (a === 'prev' || a === 'next') return go(a === 'prev' ? k - 1 : k + 1);
   if (a === 'speed') return speedMenu(st);
   if (a === 'sleep') return sleepMenu(st);
   return st.querySelector('.qm[aria-label=Settings]') ? st.querySelector('.qm').remove() : settingsMenu(st); }
  const blu = ev.target.closest('.blu'); if (blu){ blu.setAttribute('aria-expanded', blu.parentNode.classList.toggle('open')); return; }
- if (ev.target.closest('.snd')){ muted = !muted; const v = slide(cur).querySelector('video,audio'); if (v) v.muted = muted; unlocked = true; syncSound(); if (v && v.paused) v.play().catch(()=>{}); return; }
+ if (ev.target.closest('.snd')){ muted = !muted; keepSound(); const v = slide(cur).querySelector('video,audio'); if (v) v.muted = muted; syncSound(); if (v && v.paused) v.play().catch(()=>{}); return; }
  const lb = ev.target.closest('.lgm:not(.qm) button');
  if (lb){ const st = slide(k).querySelector('.stage'), e = EPS[k]; st.querySelector('.lgm')?.remove();
   if (lb.dataset.dcaps){ DCAPS = !DCAPS; try { localStorage.setItem('wotw.dcaps', DCAPS ? '1' : '0'); } catch(err){} dubCaps(st, e, langOf(e)); toast(DCAPS ? 'Captions on.' : 'Captions off.'); return; }
@@ -1107,22 +1167,40 @@ feed.addEventListener('click', ev => {
   if (qq.dataset.qhome) return settingsMenu(st);
   if (qq.dataset.auto){ auto = !auto; try { localStorage.setItem('wotw.autonext', auto ? '1' : '0'); } catch(e){} qq.setAttribute('aria-checked', auto); qq.innerHTML = autoRow(); return; }
   if (qq.dataset.pip){ st.querySelector('.qm')?.remove(); return floatWindow(); }
-  if (qq.dataset.fb){ location.href = '/feedback?ep=' + encodeURIComponent(EPS[k].id); return; }
-  if (qq.dataset.off){ unlocked = true; return offTap(k); }
+  if (qq.dataset.fb){ top.location.href = '/feedback?ep=' + encodeURIComponent(EPS[k].id); return; }
+  if (qq.dataset.off) return offTap(k);
   if (qq.dataset.qadv) return qualityAdvanced(st);
   if (qq.dataset.qback) return qualityMenu(st);
   if (qq.dataset.q){ st.querySelector('.qm')?.remove(); if (qq.dataset.q !== QPREF) setQ(qq.dataset.q); }
   return; }
  if (ev.target.closest('.qb')){ const st = slide(k).querySelector('.stage'); return st.querySelector('.qm') ? st.querySelector('.qm').remove() : settingsMenu(st); }
  if (ev.target.closest('.fsb')) return bigScreen();
- if (ev.target.closest('.shb, .nudge')){ unlocked = true; clearInterval(nextT); slide(k).querySelector('.nextin')?.remove(); return openShare(EPS[k]); }
+ if (ev.target.closest('.shb, .nudge')){ clearInterval(nextT); slide(k).querySelector('.nextin')?.remove(); return openShare(EPS[k]); }
 });
+/* Keyboard: an open menu (Settings, Quality, Language, Speed, Sleep) takes the up and down arrows, and Escape closes only the menu.
+   Space presses the button that was reached with Tab; after a click or tap it plays and pauses, as everywhere else. */
+let tabbed = false;
+document.addEventListener('pointerdown', () => { tabbed = false; }, true);
+document.addEventListener('keydown', ev => { if (ev.key === 'Tab') tabbed = true; }, true);
+function menuKey(ev){
+ const st = slide(cur)?.querySelector('.stage'), m = st?.querySelector('.lgm'); if (!m) return false;
+ if (ev.key === 'Escape' || ev.key === 'Backspace'){
+  const from = {'Speed': '[data-ax=speed]', 'Sleep timer': '[data-ax=sleep]'}[m.getAttribute('aria-label')] || (m.matches('.qm') ? '.qb,[data-ax=set]' : '.lgb,.lgchip');
+  ev.preventDefault(); m.remove(); [...st.querySelectorAll(from)].find(b => b.checkVisibility())?.focus(); return true;
+ }
+ if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp'){
+  const l = [...m.querySelectorAll('button:not([disabled])')], i = l.indexOf(document.activeElement), d = ev.key === 'ArrowDown' ? 1 : -1;
+  ev.preventDefault(); l[i < 0 ? (d > 0 ? 0 : l.length - 1) : (i + d + l.length) % l.length]?.focus(); return true;
+ }
+ return ev.key === ' ' && m.contains(document.activeElement);
+}
+const buttonKey = ev => ev.key === ' ' && tabbed && !!ev.target.closest('button:not(.tap),a[href],[role=slider]');
 document.addEventListener('keydown', ev => {
- if (document.getElementById('sheet').classList.contains('on')) return;
  if (drawer.classList.contains('on')){ if (ev.key === 'Escape') drawer.classList.remove('on'); return; }
  if (ev.target.closest('input,textarea,select,[contenteditable]')) return;
+ if (menuKey(ev) || buttonKey(ev)) return;
  if (ev.key === 'Escape' && appFs){ ev.preventDefault(); bigScreen(); return; }
- if ((ev.key === 'Escape' || ev.key === 'Backspace') && !document.fullscreenElement && !document.body.classList.contains('fs')){ ev.preventDefault(); location.href = document.getElementById('bk').href; return; }
+ if ((ev.key === 'Escape' || ev.key === 'Backspace') && !document.fullscreenElement && !document.body.classList.contains('fs')){ ev.preventDefault(); top.location.href = document.getElementById('bk').href; return; }
  if (['ArrowDown', 'PageDown', 'j'].includes(ev.key)){ ev.preventDefault(); go(cur + 1); }
  else if (['ArrowUp', 'PageUp', 'k'].includes(ev.key)){ ev.preventDefault(); go(cur - 1); }
  else if (ev.key === ' '){ ev.preventDefault(); toggle(); }
@@ -1133,31 +1211,20 @@ document.addEventListener('keydown', ev => {
 });
 window.WOTW_PLAYER = {go, toggle, seekBy, media, cur: () => cur, count: () => EPS.length};   // for the TV remote (tv.js)
 document.getElementById('list').addEventListener('click', () => { drawer.classList.add('on'); grid.querySelector('[aria-current=true]')?.focus(); });
-{
- const sh = document.getElementById('sheet'), shut = () => { sh.classList.remove('on'); shareE = null; };
- sh.addEventListener('click', ev => {
-  if (ev.target === sh) return shut();
-  if (ev.target.closest('.cp')) return copyLink();
-  if (ev.target.closest('.nat')){ const u = shareLink(), t = shareText(shareE); navigator.share({title: shareE.title, text: t, url: u}).then(shut).catch(() => {}); return; }
-  if (ev.target.closest('.opts a')) setTimeout(shut, 300);
- });
- sh.querySelector('label input').addEventListener('change', fillShare);
- document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && sh.classList.contains('on')){ ev.stopImmediatePropagation(); shut(); } }, true);
-}
 document.getElementById('close').addEventListener('click', () => drawer.classList.remove('on'));
-grid.addEventListener('click', ev => { const b = ev.target.closest('button[data-id]'); if (!b) return; drawer.classList.remove('on'); unlocked = true; const e = ALL.find(x => x.id === b.dataset.id); openSeason(seasonOf(e), e.id); });
+grid.addEventListener('click', ev => { const b = ev.target.closest('button[data-id]'); if (!b) return; drawer.classList.remove('on'); const e = ALL.find(x => x.id === b.dataset.id); openSeason(seasonOf(e), e.id); });
 document.getElementById('seas').addEventListener('click', ev => { const b = ev.target.closest('button[data-season]'); if (b) openSeason(+b.dataset.season); });
 try { if (localStorage.getItem('wotw.dtap') === '1') document.getElementById('hint').classList.add('known'); } catch(e){}   // they already double-tap: only the swipe hint
 if (audioMode){ document.body.classList.add('audm'); document.getElementById('hint').style.opacity = 0; }   // the hint is about the video's gestures
 setTimeout(() => document.getElementById('hint').style.opacity = 0, 6000);
-Promise.all([fetch(DATA).then(r => r.json()).then(l => window.WOTW && window.WOTW.shown ? window.WOTW.shown(l) : l), VAPI ? fetch('/api/paywall').then(r => r.ok ? r.json() : {}).catch(() => ({})) : {}]).then(([list, lock]) => { LOCK = lock || {}; ALL = list.filter(e => e && e.video).map(e => ({...e, src: VAPI ? '' : VBASE + e.video})).sort((a, b) => a.n - b.n); for (const e of ALL) PAGES[seasonOf(e)] = '/season?s=' + seasonOf(e) + QSER; if (!PAGES[HERE]) PAGES[HERE] = '/season?s=' + HERE + QSER; const h = ALL.find(e => '#' + e.id === location.hash); SEASON = HERE; if (h) startId = h.id; if (h && PROG && PARAM_R) PROG.noteRef(h.id, PARAM_R, PARAM_T); render(); if (h) openSeason(SEASON, h.id); if (PROG) PROG.pull().then(ok => ok && paintBars()); })
+Promise.all([fetch(DATA).then(r => r.json()).then(l => window.WOTW && window.WOTW.shown ? window.WOTW.shown(l) : l), VAPI ? fetch('/api/paywall').then(r => r.ok ? r.json() : {}).catch(() => ({})) : {}]).then(([list, lock]) => { LOCK = lock || {}; ALL = list.filter(e => e && e.video).map(e => ({...e, src: VAPI ? '' : VBASE + e.video})).sort((a, b) => a.n - b.n); for (const e of ALL) PAGES[seasonOf(e)] = '/season?s=' + seasonOf(e) + QSER; if (!PAGES[HERE]) PAGES[HERE] = '/season?s=' + HERE + QSER; const h = ALL.find(e => '#' + e.id === location.hash); SEASON = HERE; if (h) startId = h.id; if (h && PROG && PARAM_R) PROG.noteRef(h.id, PARAM_R, PARAM_T); render(); if (h) openSeason(SEASON, h.id); SYNCED.then(ok => ok && paintBars()); })
  .catch(() => { feed.innerHTML = '<div class="empty">Could not load the episode list. Reload the page.</div>'; });
 }
 </script>
 <script>
 { // full screen calm mode
  const B = document.body, IDLE = 2500; let t;
- const busy = () => document.querySelector('.drawer.on, .igd.on, .bar.drag');
+ const busy = () => document.querySelector('.drawer.on, .igd.on, .bar.drag, body.asnd');
  // only while a video plays (body.vplay): a paused video keeps all its text, captions and controls on screen
  const playing = () => B.classList.contains('vplay');
  const calm = () => { if (!B.classList.contains('fs') || B.classList.contains('audm') || !playing()) return; if (!busy()) B.classList.add('calm'); else arm(); };

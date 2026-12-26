@@ -1,0 +1,108 @@
+# The quick checks of a pull request, all on one machine, because the account shares 20 machines and most of a short check
+# used to be waiting for one and downloading the repository. The long browser and database tests have workflows of their own.
+# It then waits for those and shows all results on the pull request's change request in the portal (docs/releases.md).
+# No keys, and nothing here talks to the live site.
+name: Release checks
+on:
+  pull_request:
+permissions: {contents: read}
+concurrency:
+  group: release-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+env:
+  MIGRATIONS_DIR: ":(glob)supabase/*.sql"
+jobs:
+  checks:
+    name: Quick checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    permissions:
+      contents: read
+      actions: read # the other checks' results
+      id-token: write # proves to the portal which repository this is
+    steps:
+      - uses: actions/checkout@v4
+        timeout-minutes: 5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: | # 850 of this repository's 930 MB are voice recordings, which no check opens
+            /*
+            !*.mp3
+            !*.flac
+      - uses: actions/setup-node@v4
+        with: {node-version: "24"}
+      - run: node scripts/release.mjs checks running
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        continue-on-error: true
+
+      # Each runs even when one before it failed, so one push shows every problem.
+      - name: No leaked keys in the new commits
+        env: {BASE: "${{ github.event.pull_request.base.sha }}"}
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/gitleaks.tgz" https://github.com/gitleaks/gitleaks/releases/download/v8.28.0/gitleaks_8.28.0_linux_x64.tar.gz
+          echo "a65b5253807a68ac0cafa4414031fd740aeb55f54fb7e55f386acb52e6a840eb  $RUNNER_TEMP/gitleaks.tgz" | sha256sum -c -
+          tar xzf "$RUNNER_TEMP/gitleaks.tgz" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git --no-banner --redact --log-opts="$BASE..HEAD" .
+      - name: Crash alerts report real problems and nothing else
+        if: ${{ !cancelled() }}
+        run: node production/tools/crash_check.js
+      - name: Branding from the admin page reaches every page and file
+        if: ${{ !cancelled() }}
+        run: node production/tools/brand_check.js
+      - name: The members-only locks work the same in every series
+        if: ${{ !cancelled() }}
+        run: node production/tools/paywall_check.js
+      - name: Every published episode is found by its title and has an age
+        if: ${{ !cancelled() }}
+        run: node production/tools/search_check.js
+      - name: The rule files and the rules gate are in place, and no video is in git
+        if: ${{ !cancelled() }}
+        run: python3 docs/rules/check.py
+      - name: The site can be turned into its test copy, with nothing in it that points at the live one (docs/test-site.md)
+        if: ${{ !cancelled() }}
+        run: python3 production/tools/test_site.py selftest
+      # Kunal, 2026-12-19: no word may reach the voices with a Hindi word read by English rules. Fix: add the word to
+      # production/hindi/lexicon.json (Hindi, with Devanagari) or production/hindi/not_hindi.txt.
+      - name: Every Hindi word in every story is in the shared lexicon
+        if: ${{ !cancelled() }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/py" && "$RUNNER_TEMP/py/bin/pip" install -q wordfreq
+          "$RUNNER_TEMP/py/bin/python" production/tools/hindi_guard.py
+      - name: The release pipeline's own files
+        if: ${{ !cancelled() }}
+        run: |
+          node --test scripts/release.test.mjs
+          bash -n scripts/to-test-site.sh
+          curl -sSfL -o "$RUNNER_TEMP/actionlint.tgz" https://github.com/rhysd/actionlint/releases/download/v1.7.7/actionlint_1.7.7_linux_amd64.tar.gz
+          echo "023070a287cd8cccd71515fedc843f1985bf96c436b7effaecce67290e7e0757  $RUNNER_TEMP/actionlint.tgz" | sha256sum -c -
+          tar xzf "$RUNNER_TEMP/actionlint.tgz" -C "$RUNNER_TEMP" actionlint
+          "$RUNNER_TEMP/actionlint" -color .github/workflows/release*.yml
+
+      # Reporting never fails the pull request. Forks get no identity token, so they don't report.
+      - name: Wait for the longer checks
+        id: others
+        if: ${{ !cancelled() && github.event.pull_request.head.repo.full_name == github.repository }}
+        continue-on-error: true
+        env: {GITHUB_TOKEN: "${{ github.token }}", QUICK: "${{ job.status }}"}
+        run: node scripts/pr-checks.mjs
+      - name: Show the results in the portal
+        if: ${{ !cancelled() && steps.others.outcome == 'success' }}
+        continue-on-error: true
+        run: node scripts/release.mjs checks finished
+
+  # Red while the pull request has a database change that can lose stored data and Kunal hasn't approved it in the portal.
+  # Never merge past it, and never run that SQL on the live database before it is green: we run SQL by hand before merging.
+  stored-data:
+    name: Stored data
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0, sparse-checkout: scripts, persist-credentials: false}
+      - run: node scripts/release.mjs data

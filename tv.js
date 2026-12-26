@@ -66,12 +66,12 @@
   })();
  }
  D.addEventListener('focusin', ev => { if (!PLAYER && !layer()){ const m = mark(ev.target); if (m) store(SPOT, m); } });
- // a story picked with the remote starts at once, and the player remembers which page to go back to
+ // the player remembers which page to go back to
  D.addEventListener('click', ev => {
   const a = ev.target.closest && ev.target.closest('a[href]'); if (!a) return;
   const h = a.getAttribute('href'), to = !PLAYER && /^#s\d+$/.test(h) && $(h + ' .ep');   // a season chip: straight to that season's first episode
   if (to){ ev.preventDefault(); focus(to); return; }
-  if (/^\/season\b/.test(new URL(a.href, location.href).pathname)){ store('wotw.play', '1'); if (!PLAYER) store('wotw.tv.from', location.pathname); }
+  if (/^\/season\b/.test(new URL(a.href, location.href).pathname) && !PLAYER) store('wotw.tv.from', location.pathname);
  }, true);
 
  /* ---------- the player ---------- */
@@ -82,7 +82,7 @@
  const sums = () => { const q = slideNow()?.querySelector('.qz:not([hidden])'); return q && q.querySelector('button') ? q : null; };
  const inUi = () => { const a = D.activeElement; return !!a && a !== D.body && !a.matches('.tap') && seen(a); };
  let hideT = 0;
- function hide(){ if (layer() || sums() || atEnd()) return arm(); if (D.activeElement && D.activeElement !== D.body) D.activeElement.blur(); B().classList.remove('tvui'); }
+ function hide(){ if (B().classList.contains('asnd') || layer() || sums() || atEnd()) return arm(); if (D.activeElement && D.activeElement !== D.body) D.activeElement.blur(); B().classList.remove('tvui'); }
  function arm(){ clearTimeout(hideT); if (playing()) hideT = setTimeout(hide, 5000); }
  function show(){ B().classList.add('tvui'); arm(); }
  const left = () => spots(slideNow()?.querySelector('.rail')), bottom = () => slideNow()?.querySelector('.ppb');
@@ -120,6 +120,7 @@
   } else {   // the play button and the seek bar
    if (k === 'left' || k === 'right') p.seekBy(k === 'left' ? -10 : 10, k === 'left' ? 'l' : 'r');
    else if (k === 'up') focus(L[L.length - 1] || nextStory());
+   else if (at.closest('.netoff')) focus(bottom());
   }
  }
  function remote(name){
@@ -135,7 +136,7 @@
  function playerStart(){
   B().classList.add('tvui');
   $('header.top .ttl').insertAdjacentHTML('beforeend', '<p class="tvkeys"><b>OK</b> play or pause <b>&#9664; &#9654;</b> 10 seconds <b>&#9650;</b> more stories</p>');
-  let was = false, menu = false, quiz = null;
+  let was = false, menu = false, quiz = null, stuck = null;
   new MutationObserver(() => {
    const now = playing(), open = !!$('#feed .lgm'), q = sums();
    if (now !== was){ was = now; if (APP && APP.playing) APP.playing(now); show(); }
@@ -143,6 +144,7 @@
    menu = open;
    if (q && q !== quiz) focus(q.querySelector('button'), true); else if (!q && quiz && !inUi()) D.activeElement?.blur?.();
    quiz = q;
+   const nr = $('#feed .netoff .nrt'); if (nr && nr !== stuck){ show(); focus(nr, true); } stuck = nr;   // a story that won't load: Try again is ready for OK
   }).observe(B(), {subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden']});
   // the last page (season complete): its button is ready for OK
   $('#feed').addEventListener('scroll', () => { if (atEnd()){ const b = spots($('.fin-s'))[0]; if (b && D.activeElement !== b) b.focus({preventScroll: true}); } }, {passive: true});

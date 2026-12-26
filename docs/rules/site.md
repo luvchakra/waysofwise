@@ -5,11 +5,28 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 ## Who sees what
 - **Signed-out visitors can't play any video**, shared `/e/` links included. They see only the landing page (info in
   the footer). Public pages: `/`, `/parents`, `/privacy`, `/terms`, `/account`. (2026-12-13)
+  A new public page also goes in `sitemap.xml`. `404.html` is shown for an address that doesn't exist.
 - **No active session → automatic redirect to the log-in page** (`/account`, `?mode=login&ended=1` when a session
   dies mid-use), returning to the page after login. `gate.js data-guard` on every gated page. (2026-12-14)
 - **Every sign-in lands on Home**, never Account or Library (the return-to-episode link is kept). (2026-12-15)
+  The one exception is the "choose a new password" email link: it always shows the new-password form first, and moves on only
+  once the password is saved. `production/tools/reset_check.js` tests it on every PR that touches sign-in.
+- **Change password** (Kunal, 2026-12-25, HUB-18) is on `/account`. It always asks for the current password and checks it before the new one is
+  saved (`auth.js changePassword()`), and other devices are signed out. Someone without a password (Google, magic link) gets the
+  "choose a new password" email from the same place. `journeys.yml` tests it with the robot check off and on, and with two-step sign-in.
+- **A link never signs anyone in by surprise** (2026-12-24). An emailed or crafted sign-in link works by itself only in the browser that
+  asked for it; anywhere else `/account` shows whose account it is and waits for a yes (`auth.js`, "Sign-in links"). No other
+  script may take a session from the address bar. An expired or used link says so and offers a new one.
+- **Admins have two-step sign-in** (2026-12-24), each switching it on in Admin → Settings; nobody is forced before that. The database decides:
+  `is_admin()` wants the code once it is on (`supabase/033_two_step_admin.sql`), so check admins with `is_admin()`, never
+  `profiles.is_admin`, for anything an admin may do. Recovery codes always come before the switch.
+- **Robot check** (Cloudflare Turnstile, free) on joining, logging in and sign-in emails: site key in Admin → Settings, secret key in
+  Supabase. Every new sign-in call needs `captchaToken: await robot()` (`auth.js`), or it fails once the check is on; its form
+  needs an empty `.robot` box, where Cloudflare's question shows if it has one.
 - **After sign-out nothing of the user remains** (`auth.js wipeLocal()`); a new account never sees old history; watch
   progress is per account. Device prefs (language, quality, auto next, audio) may stay. (2026-12-15)
+  It also works on a connection that hangs: no step waits more than 3 s for the server. A page still loading when Sign out is tapped writes nothing back (2026-12-26). `journeys.yml` tests signing out as a family and
+  as an admin, on phone and computer sizes; a new Sign out button gets a test there too (Kunal, 2026-12-25).
 - **Episodes are always presented as from the platform.** Never show an individual's name (no "from <name>" on
   shares). The platform takes no external uploads. A user's own Account page may show their own name. (2026-12-13)
 - **Tap-to-answer sums** (Numbers, Kunal 2026-12-19): an episode with a `"quiz"` list gets tap targets over the sum
@@ -18,6 +35,8 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   `quiz.js` QUIZ_BOX must match `production/num/framework/num/quiz.py` OPT_BOX.
 - **Downloads only for platform admins, only in the admin portal.** Never add a download button to the player.
   Admin downloads per episode: "With captions" and "Full text" (captions + series, season/episode, title, moral).
+  **Full text is made on request, on the admin's own device** (`fulltext.js`), and no copy is stored (Kunal, 2026-12-25: "Just make
+  them on request"). `production/tools/fulltext_check.js` makes a real one in Chrome on every PR that touches it.
   Where a Reel copy exists (R2 `reel/<key>`), admin downloads give it: **Reel copy must be 2:59 or less**, while the
   website keeps the full-length episode. (2026-12-13, 2026-12-14, 2026-12-19)
 - **Watch offline** keeps videos encrypted inside the app only, "under no circumstances" a download to the device;
@@ -29,8 +48,34 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 - Admins' own activity is never counted in Admin → Usage; top 10 episodes show season + episode; only active pilot
   invites count. Edits to `admin_usage`/`admin_planning` start from `supabase/028_usage_without_admins.sql`. (2026-12-19)
 
+- **Cleared history stays cleared on every device** (2026-12-24). Removing from history hides, it doesn't delete: resume points
+  and Watched marks stay. The account is changed first (`progress.js hide()`), so the page never says "cleared" when it
+  wasn't. An episode shows again only when watched after that. Database: `supabase/030_cleared_history.sql`.
+
+- **A story starts at the viewer's saved place on every device** (2026-12-25). The player asks the account for it as the page opens and
+  waits for the answer (4 s at most) before the first story starts (`SYNCED` in `season.html`). A story only just opened is not
+  sent to the account before that answer, so "0:00" never replaces the saved place (`progress.js`). `journeys.yml` tests both.
+
+## Members-only locks (Admin → Paywall)
+- **Free for everyone until 31 March 2027** (Kunal, 2026-12-25: "Mention clearly that the application is free for use till 31st March 2027, and
+  after that ... any payment plans will be published. So till then we are expecting people to use the applications and enjoy and provide
+  feedback"). **Keep it subtle** (Kunal, 2026-12-26: "keep this free message subtle not in middle of pages"): one small grey line at the very
+  bottom (`.freeline`) of the landing page, Home, Account, the invite page and feedback, plus a plain section in `/parents#cost` and `/terms`.
+  Never a box, banner or badge in the page content.
+  Never write a price, "memberships open soon" or an earlier end date. Notices marked `data-free` go away by themselves after that day (`freenote.js`
+  `END`); the sentences in `/parents` and `/terms` need an edit then. `journeys.yml` tests the notice.
+- Never lock an episode yourself.
+- **Video and audio lock separately, the same way in every series.** Audio only always asks `/api/video` with `kind=audio`, so
+  the audio lock counts and a video lock doesn't stop free audio. A viewer who may not watch never gets the mp4, not even
+  for its sound: they get an `.m4a` (Whisker has them all; for other series `production/tools/audio_batch.py` makes one only
+  when an episode's video is locked and its audio is free, so no storage is used until then).
+- A signed-out viewer gets 401 and goes to the log-in page. A signed-in free member gets 402 and is told the episode is for
+  members, never to "sign in". `production/tools/paywall_check.js` checks all of this on every PR.
+
 ## New episodes on the site
 - Every episode entry needs `"added": "YYYY-MM-DDTHH:MM:SSZ"` (UTC go-live). CI (`added_guard.js`) fails without it.
+- Every episode poster needs a `.jpg` beside its `.webp` (540x960, same name): link previews and the lock screen use the
+  `.jpg`. The same CI check fails without it.
 - The red **NEW** tag shows for 7 days; only episodes added on/after 2026-12-19 (India) count (`C.NEW_SINCE`). Behind
   a flag, the 7 days start when the flag goes on.
 - **Feature flags: no flag on new episodes** (Kunal, 2026-12-19 15:53 UTC: "no need for feature flag for the new
@@ -45,23 +90,63 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 - **Basic, Intermediate and Advanced, not Season 1, 2 and 3** (Kunal 2026-12-23), in the series that follow the school
   classes: Science, English, Computers, Numbers and Money. Everywhere people see them: site, player, admin, Instagram and
   YouTube text, Full text downloads and the closing card. The names live in `config.js` `LEVELS`,
-  `production/tools/fulltext.py` and each kit's `engine.py`. Links, ids and `"season"` in the lists stay numbers. New
+  `admin.html` (Full text) and each kit's `engine.py`. Links, ids and `"season"` in the lists stay numbers. New
   stories and blurbs in these series don't say "Season 1". Science has a fourth one, the short films "How Nature Built It". Whisker, Vedas and Superstitions keep Season N.
 - **One round picture per series** (Kunal 2026-12-22): the leads together, `img/home/<page>.webp` from
   `production/home-cards/make_cards.py`, the same faces as on the share card. Used on the home cards, the shelf headings
   and the avatar at the top of the series page. Never an episode poster crop that hides the characters.
+- **A video that won't load never leaves a frozen picture** (2026-12-24). After the quiet repairs, a child-friendly box stays on the
+  player with **Try again**, which really loads it again from the same moment, with sound; play and a tap on the picture do the
+  same, and on a TV the highlight is already on it (`failGone` in `season.html`). Never a short notice that vanishes.
+  `tv_check.js` tests it for phone and TV.
 - **Every home card says its series at the top** (Kunal 2026-12-23: "Just by looking at the card, it is clear what it is
   about"): a band across the top of the card with Whisker, Veda, Superstitions, English, Science, Computer, Maths or Money
   + "Series" (`.pal .ser` in `index.html`). The count / "new" badge sits below the band, never on it. A new series gets one too.
+- **Every story has an age guide and can be found by search** (2026-12-25, WISE-23). The ages are in one place, `config.js` `AGES`, per season or
+  level: "Ages 4+" means made for about 4 and up. School levels are the lowest class + 3 (Kunal, 2026-12-25: "age shown could be lower"); the others go by how hard the story is and the
+  feelings in it. A new series or season gets its age there, and `/parents#ages` must say the same. It is our own guide: never call it a rating
+  or certificate. Shown on Home, series pages, search and the player (as "6+", which keeps the line short).
+- **Search** (`/search`, `search.js`) runs on the device over the episode lists: what a viewer types or picks is never sent or put in the address,
+  and we never ask a child's age. It opens from the magnifying glass on every browsing page (on phones, the Search tab), and a new page gets one too.
+  `production/tools/search_check.js` checks on every PR that each episode has an age and is found by its title.
 - Link preview card: brief and genuine ("Ages 2 to 16 · Free · No ads"). Don't add query tags to share links. When
   the card changes, use a new image filename so WhatsApp refetches.
 - **No Message button** (Kunal 2026-12-22: "remove that feature completely because now the videos are better"; the ending
   of the MP4 he was sent "should be good enough"). It replaces his 2026-12-19 Message toggle: every video in every series
   plays to its own end, and the player ignores `storyEnd` in `episodes.json`.
+- **A story plays by itself when its page opens** (Kunal, 2026-12-25: "by default it should play, and if user wants, they can click and
+  pause"), with sound, on every device and in every series. Where the browser refuses sound before a tap (iPhones, links opened from
+  another app), it starts without it and a **Tap for sound** button takes the nugget's place, clear of the captions, until the sound is
+  on. The first tap anywhere on the picture brings the sound and the story plays on; the next tap pauses (Kunal, 2026-12-26: it
+  "should open unmute by default", and this is the closest a browser allows). A tab opened in the background waits until it is looked at. A story paused, or Share opened,
+  while it is still loading stays paused. `production/tools/play_check.js` tests it on phone, computer and TV on every PR.
+- **Four tabs at the bottom of a phone, never ten** (Kunal, 2026-12-26, about ten squeezed tabs with cut-off names: "doesn't look good, think of
+  better ways"): Home, Series, Search, Library, each word in full, the open one in an orange pill. **Series** opens a sheet with all the series
+  and their faces (`config.js` "Series sheet", `.sersh` in `site.css`); on a series page that tab shows its own face and name. A new series
+  goes in the sheet, never as a tab. Search is a tab there, so its top-bar icon shows only on computers. `tv_check.js` tests it on every PR.
+- **The way Home is easy to find on every page** (Kunal, 2026-12-25: "very easy to identify, locate, and click ... change it everywhere"): a bright
+  orange button with a house and the word **Home**, first in the top left corner (`.homeb` in `site.css`). On phones the word is dropped only
+  where the bottom tabs already say Home. A new page gets it too. In the player (`.hm`) it always shows, also while a story plays, with
+  **All stories** (the series page) next to it: on wide screens big, with words, in the empty space left of the video; on phones and in full
+  screen two round buttons in the top bar. Not on a TV, whose remote has Back. `play_check.js` and `player_guard.js` test it on every PR.
+- **Sound is on when a video opens** (Kunal, 2026-12-25), unless the viewer switched it off: that choice is kept on the device for every
+  video in every series until they switch it on again (`wotw.mute`). A start without sound that the browser forced (a page that was
+  reloaded, or opened from a link outside the site) is never kept as a choice: the next video tries with sound again.
+- **The player works with a keyboard.** An open menu takes the up and down arrows, and Escape closes the menu before it leaves the player.
+  Space presses a button reached with Tab; otherwise it plays and pauses. A new menu uses `openMenu` in `season.html`, which gives it all
+  this. Checked by `play_check.js`.
+- **The player opens on top of the page that was tapped**, in a frame (`config.js`, "The player opens on top"), never by replacing the page
+  (Kunal, 2026-12-26: a video "should always open automatically in unmuted state"). Browsers allow sound only after a tap, and Firefox
+  forgets the tap when the page changes, so every story there opened silent. Link to a story with a plain `<a href="/season?...">`; don't
+  set `location` to one. In the player, leave with `top.location`. A page refreshed, or opened from a link outside the site, can't start
+  with sound in any browser; nor can an iPhone. The Firefox check (`sound-real.yml`) opens stories in real Firefox on every player change.
 - **Few buttons on the video** (Kunal 2026-12-22: "so that there are less buttons on the screen"). The rail holds only
   Sound, Language (dubbed episodes), Audio only, Share and Settings (gear), in that order: Share sits just above the gear. **Full screen** sits at the right end of the
   bottom bar, after the length, and its icon changes while full screen is on, as on YouTube. **Quality, Auto next and Watch
   offline live inside the gear** (`settingsMenu` in `season.html`). A new player option goes in the gear, not on the rail.
+- **No captions switch where it can't work** (2026-12-24). The Language menu shows "Captions: on/off" only for a dub that has its
+  own captions (`vtt` in `langs`). Otherwise the English words are part of the picture, and the menu says "Words on the picture
+  stay in English" instead. `tv_check.js` tests this.
 - **Audio only is its own screen**, like an audiobook app but in our own style (Kunal 2026-12-22: "all the information
   about the episode is given along with the ... controls"): cover (the poster's lower part, no caption), season and
   episode, title, nugget, blurb, and big controls with previous, 10 s back, play, 10 s forward, next, speed, sleep timer,
@@ -88,6 +173,9 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   Never size the player with `100dvh`: the installed app on Kunal's phone reports it ~28px too tall, which hid the bottom bar
   under the row. Use the measured `--vh`; `player_guard.js` tests that phone too.
 - **The share message can be edited** before sending (Kunal 2026-12-22), with a pencil icon; the link stays separate.
+- **A grown-up check before every share** (2026-12-24, WISE-18): anything that leads a viewer out to WhatsApp, another app, email or
+  a copied link asks a sum first (`share.js`: `WOTW_SHARE.open`, or `WOTW_SHARE.ask` for one button), every time. Never add a direct
+  share link to a page. The check stores and sends nothing. `supabase/tests/journeys/check.js` tests it on every PR.
 - "Auto next" is on by default: never claim "no autoplay". Never show a badge or certificate the site hasn't earned.
 
 ## Feedback from viewers
@@ -96,6 +184,56 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   from Account, the end of Home and the player's gear (which attaches the episode). Admins read it in Admin → Feedback.
 - It is private: never show one viewer's feedback to another. Ask for no personal details; the sender's email reaches the
   admin page only when they tick "You may reply". Database: `supabase/029_feedback.sql`.
+- The admins get an email for each new message, at most 20 a day, with a switch in Admin → Feedback (Kunal, 2026-12-26). It never holds
+  the message or its sender, so deleting an account still removes the feedback everywhere (`supabase/039_feedback_alerts.sql`).
+- **A bright Feedback button on every page, with an off switch** (Kunal, 2026-12-26, WISE-26: "the prominent feedback option, with an off
+  switch"). Yellow, with the word, for signed-in viewers: bottom right above the tabs on phones, bottom right on computers, in the top
+  bar on a TV, and in the player beside the video on wide screens (it attaches the story). On a phone the player keeps it in the gear,
+  because of "few buttons on the video". `config.js` (`paintFeedback`) adds it, so a new page with the top bar and `config.js` gets it by
+  itself. The switch is in Admin → Feedback (`supabase/037_feedback_button.sql`); off hides only this button, never the page or its
+  other links. `play_check.js`, `tv_check.js`, `player_guard.js` and `journeys.yml` test it on every PR.
+
+## Crash alerts (2026-12-24)
+- When a page or an `/api` function breaks, the admins get an email, from the site's own mailbox. It must stay free: no paid or
+  outside service. `config.js` reports browser errors and `lib/alert.js` `guard()` wraps every file in `api/` (a new one needs
+  it too; `production/tools/crash_check.js` checks on every PR). The send-email function mails it; `supabase/031_error_alerts.sql`
+  holds the limits: each problem once a day, at most 5 a day from browsers and 5 from the server. Switch: Admin → Email.
+- A report never says who the viewer is. No email when the database or the mailbox itself is down: the alert travels through them.
+
+## Numbers for the WonderApps dashboard (2026-12-24)
+- `GET /api/stats` gives WonderApps' dashboard counts only: never a name, email, id or feedback text. Admins are left out, as in Usage.
+  `null` means "can't be counted", never 0. An episode watched is one play. "Planned" is episodes still to come: each series page's
+  `SEASONS` minus what is live, so keep `SEASONS` right, one season per line. A new series also goes in `api/stats.js` and `vercel.json`.
+- Every request is signed (Ed25519, 5 minutes at most). The Supabase function `supabase/functions/stats` checks it against its secret
+  `WONDERAPPS_STATS_PUBLIC_KEY` and reads the counts (`supabase/032_site_stats.sql`); with no key set, everyone gets 401.
+
+## Where new members come from (WISE-56, 2026-12-27)
+- One record per account, saved once at joining: the kind of place (`google`, `youtube`, `share`, `direct`...), the link's tags and the first
+  public page opened. Never anything about a child, a full address, a search or an IP address. `/privacy` says exactly this: change
+  the two together. A grown-up who asks for a copy of their information gets this record too (`public.member_sources`).
+- `source.js` decides it, in the visitor's tab, on the public pages and share links only. **Never load it on a page with stories.** `gate.js`
+  passes a link's tags on to the log-in page. `auth.js` sends it with the sign-up; `supabase/040_member_sources.sql` checks it again. It
+  may never stop or slow a sign-up. No record means unknown: don't guess.
+- Links we place ourselves carry `utm_source`, `utm_medium` and `utm_campaign` (lower case, a-z 0-9 -, at most 40 characters, never a person or
+  code): invites `email/invite/pilot`, a video's description `youtube/video/<episode id>`, a profile `instagram/profile/bio`. Share links
+  stay clean ("Look and feel"): `/e/...?r=` counts as `share/member/<episode id>` by itself. A new public page goes in the lists in `source.js` and the SQL.
+- WonderApps' portal reads totals only, `wonderapps_dashboard.new_members_by_source`, with the role `wonderapps_dashboard`, which can read
+  nothing else. Its password is set straight in the database, never in a file or a chat. Keep the names; only add columns. Test accounts
+  to leave out go in `wonderapps_dashboard.excluded_accounts` (ids, never an email).
+
+## Branding (Admin → Branding, 2026-12-25)
+- Kunal: "I should be able to just enter the name in that branding section, and all the places should replace" the old one; logo, colours
+  and "any other specification" too, for "the entire application, emails, etc.". The name, short and legal name, headline, tagline,
+  description, support email, logo, app icon, share picture, colours and fonts are all set there. Never add a second place for one.
+- **Write pages as usual**, with the starting name, address, logo and colours in them (`brand.js` `DEFAULTS`). The build
+  (`lib/brand-build.js`, run by Vercel on every deploy) writes the saved ones in; saving starts a deploy, about a minute. With nothing
+  changed in the admin page, the live files are exactly the ones in the repository. The live site is the `public/` folder that build makes.
+- A colour that carries a meaning stays: write a series' colour as `--c:#...`, and badge or chart colours as quoted strings in a script.
+- Server code asks `lib/brand.js`; emails use `{{ .SiteName }}`, `{{ .Tagline }}` and `{{ .Logo }}`, filled in by send-email at each send.
+- `production/tools/brand_check.js` fails a PR when a page keeps an old name, logo or colour, or when the starting words on a page
+  and in `brand.js` differ. Changing one of those words? Change both.
+- Not covered, because they are made elsewhere: names drawn inside videos, the web address, the Android TV app's icon and name
+  (`tv-app/`, Google Play), Google's sign-in page.
 
 ## Settings and security
 - **Avoid Vercel env vars for config.** Put settings (SMTP, voices, keys) in the admin portal, stored admin-only in
@@ -103,6 +241,15 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 - Any new external host (script, font, API, media) must be added to the CSP in `vercel.json` or browsers block it.
 - The Supabase Send Email hook must answer at once (5 s limit); never make it wait on SMTP.
 - Emails: slim one-line footer, plain personal tone, no List-Unsubscribe; pilot invite is a plain letter.
+- **No email loads anything from the web** (Kunal, 2026-12-25: "none of the emails face this issue"), so no mail app shows a "Show images"
+  warning. The logo beside the site's name travels inside the email itself (`cid:logo`, switched off in Admin → Branding), and there is no
+  hidden preview text. The admin page refuses a template
+  with a picture (`supabase/035_emails_load_nothing.sql`); the Database and Main journeys checks fail on one.
+- **An email someone can ask for again has its time, to the second, in the subject** (2026-12-26, HUB-35): confirm, reset, magic link, email change. With the same
+  subject Gmail joins them in one conversation and hides the button of the newer one behind "...". `send-email` adds it (`stamped`).
+- **The logo is an inline part of the email** (HUB-36): `cid:logo` with `contentDisposition: "inline"`, next to the HTML, never an ordinary attachment.
+- **Deleting an account sends one last email** saying it is done (Kunal, 2026-12-26). The address is forgotten the moment it is sent
+  (`supabase/038_goodbye_email.sql`, template "Account deleted"). `journeys.yml` tests it.
 - Update `/privacy` and `/terms` when payments go live or new data/providers are added. DPDP work is on hold.
 - New series: add its cast to `production/avatars/make_avatars.py`. Never rename or remove an avatar id in use.
 

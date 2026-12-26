@@ -3,7 +3,7 @@
    can't be reached or doesn't answer. Uses a small copy of the site on this machine: a pretend sign-in and one short
    test video for every episode, so it needs no account, no internet and never touches the live site.
    node production/tools/tv_check.js [--shots DIR]   run the checks (needs Playwright with Chromium, and ffmpeg)
-   node production/tools/tv_check.js --serve 8000    only serve that copy (the Android app's emulator test uses it) */
+   node production/tools/tv_check.js --serve 8000    only serve that copy (the Android app's emulator test and play_check.js use it) */
 const fs = require('fs'), path = require('path'), os = require('os'), http = require('http'), {execFileSync} = require('child_process');
 const ROOT = path.join(__dirname, '..', '..'), arg = k => { const i = process.argv.indexOf(k); return i < 0 ? '' : process.argv[i + 1]; };
 const TYPES = {html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json', svg: 'image/svg+xml', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', woff2: 'font/woff2', webm: 'video/webm', webmanifest: 'application/manifest+json'};
@@ -54,6 +54,8 @@ server.listen(0, async () => {
   ok('Home starts on the big Play card', (await at()).id === 'feat', await at()); await shot('home');
   await key('ArrowDown'); ok('down reaches the series tiles', /pal/.test((await at()).cls), await at());
   await key('ArrowRight'); ok('right moves one tile', (await at()).href === '/vedas' || (await at()).href === '/superstitions', await at()); await p.waitForTimeout(500); await shot('home-tiles');
+  await p.locator('#feat').focus(); for (let i = 0; i < 4 && !/fbk|icon/.test((await at()).cls); i++) await key('ArrowUp'); for (let i = 0; i < 3 && (await at()).cls !== 'fbk'; i++) await key(i ? 'ArrowLeft' : 'ArrowRight');
+  ok('the Feedback button in the top bar can be reached', (await at()).cls === 'fbk' && (await at()).inside, await at()); await shot('home-feedback');
   const got = new Set(); await p.evaluate(() => scrollTo(0, 0)); await p.locator('.pal').first().focus();
   for (let i = 0; i < 8; i++) { got.add((await at()).href); if (i === 3) { await key('ArrowDown'); await key('ArrowLeft', 4); } else await key('ArrowRight'); }
   ok('all eight series can be reached', got.size === 8, [...got]);
@@ -92,7 +94,7 @@ server.listen(0, async () => {
   await key('Escape'); await is('Back goes up to Home', () => location.pathname === '/');
 
   /* the very last page of a season, and every tile that has a language choice */
-  await p.evaluate(() => { sessionStorage.setItem('wotw.play', '1'); location.href = '/season?s=1#ep12'; }); await is('the last episode plays', () => location.hash === '#ep12' && document.querySelector('.stage video')?.currentTime > 0.2);
+  await p.evaluate(() => { location.href = '/season?s=1#ep12'; }); await is('the last episode plays', () => location.hash === '#ep12' && document.querySelector('.stage video')?.currentTime > 0.2);
   await key('ArrowDown'); await key('ArrowUp', 2); ok('the Language button can be reached', /lgb/.test((await at()).cls), await at()); await key('Enter'); await shot('player-language'); await key('Escape');
   await p.evaluate(() => wotwRemote('next')); await is('Next after the last episode shows the season page, ready for OK', () => !!document.activeElement.closest('.fin-s')); await p.waitForTimeout(700); await shot('player-season-end');
   await key('ArrowUp'); await is('up goes back to the episode', () => { const f = document.getElementById('feed'); return Math.round(f.scrollTop / f.clientHeight) === 11; });
@@ -100,7 +102,7 @@ server.listen(0, async () => {
   /* sums to answer (Numbers) */
   const q = JSON.parse(fs.readFileSync(path.join(ROOT, 'num.json'))).find(e => e.quiz && e.video && e.quiz[0].t0 < 100);
   if (q) {
-    await p.evaluate(u => { sessionStorage.setItem('wotw.play', '1'); location.href = u; }, `/season?series=num&s=${q.season || 1}#${q.id}`); await p.waitForFunction(() => document.querySelector('.stage video')?.currentTime > 0.2, null, {timeout: 8000}).catch(() => {});
+    await p.evaluate(u => { location.href = u; }, `/season?series=num&s=${q.season || 1}#${q.id}`); await p.waitForFunction(() => document.querySelector('.stage video')?.currentTime > 0.2, null, {timeout: 8000}).catch(() => {});
     await p.evaluate(t => { document.querySelector('.stage video').currentTime = t; }, q.quiz[0].t0 + 0.5);
     await is('a sum puts the highlight on its answers', () => !!document.activeElement.closest('.qz')); await shot('player-sum');
     await key('ArrowDown', q.quiz[0].ans); await key('Enter'); await is('OK answers it', () => !!document.querySelector('.qzf.ok'));
@@ -112,6 +114,12 @@ server.listen(0, async () => {
 
   /* the other pages, and signed out */
   for (const u of ['/library', '/vedas', '/superstitions', '/english', '/science', '/computers', '/numbers', '/money']) { await p.goto(O + u); await is(`${u} starts with a highlight`, () => document.activeElement !== document.body); if (u === '/library' || u === '/science') await shot(u.slice(1)); }
+  /* story search: type, OK goes to the first story, Back from the story returns to the same list */
+  await p.goto(O + '/search'); await is('/search starts on the search box', () => document.activeElement.id === 'q'); await shot('search');
+  await p.keyboard.type('moon'); await is('typing finds stories', () => !!document.querySelector('#out .ep')); await key('ArrowDown'); ok('down reaches the ages', !!(await p.evaluate(() => document.activeElement.closest('#ages'))), await at());
+  await key('ArrowUp'); ok('up goes back to the box', (await at()).id === 'q', await at()); await key('Enter'); ok('OK goes to the first story', (await at()).cls === 'ep' && (await at()).inside, await at()); await shot('search-found');
+  await key('Enter'); await is('OK opens it', () => location.pathname === '/season'); await p.waitForSelector('.stage video'); await p.evaluate(() => wotwBack()); if (new URL(p.url()).pathname === '/season') await p.evaluate(() => wotwBack()).catch(() => {});
+  await is('Back returns to the search, still filled in', () => location.pathname === '/search' && document.querySelector('#q')?.value === 'moon' && !!document.querySelector('#out .ep'));
   await p.goto(O + '/feedback'); await is('/feedback starts with a highlight', () => document.activeElement !== document.body); await shot('feedback');
   await p.locator('[name=kind]').first().focus(); await key('ArrowRight'); await key('Enter'); ok('OK picks "A problem"', await p.evaluate(() => document.querySelector('[name=kind]:checked').value) === 'issue', await at());
   for (let i = 0; i < 8 && (await at()).id !== 't'; i++) await key('ArrowDown'); ok('down reaches the message', (await at()).id === 't', await at());
@@ -127,5 +135,56 @@ server.listen(0, async () => {
   /* everyone else: nothing of this is loaded */
   const c2 = await b.newContext({serviceWorkers: 'block'}), p2 = await c2.newPage(), seen = []; p2.on('request', r => seen.push(new URL(r.url()).pathname));
   await p2.goto(O + '/'); await p2.goto(O + '/season?s=1#ep01'); ok('phones and computers never load TV mode', !seen.some(x => /^\/tv\./.test(x)) && !(await p2.evaluate(() => document.documentElement.classList.contains('tv'))));
+
+  /* story search and the age guide on a phone and a computer: nothing typed leaves the device */
+  for (const [what, view] of [['phone', {width: 360, height: 740}], ['computer', {width: 1280, height: 800}], ['small computer', {width: 910, height: 700}]]) {
+    const cs = await b.newContext({viewport: view, serviceWorkers: 'block'}), q = await cs.newPage(), qe = [], sent = []; cs.setDefaultTimeout(8000); q.on('pageerror', e => qe.push(e.message)); q.on('request', r => sent.push(r.url() + (r.postData() || '')));
+    const pic = async x => { if (SHOTS) { await q.waitForTimeout(400); await q.screenshot({path: path.join(SHOTS, `${what.replace(' ', '-')}-${x}.png`)}); } }, wide = () => q.evaluate(() => document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('.appbar .icon')].filter(i => i.checkVisibility()).every(i => { const r = i.getBoundingClientRect(); return r.width >= 40 && r.right <= innerWidth; }) && [...document.querySelectorAll('.toplinks a')].every(a => a.scrollWidth <= a.clientWidth));
+    await q.goto(O + '/'); await q.waitForSelector('#sh-mon .ep'); ok(`${what}: every series on Home says its age`, await q.evaluate(() => [...document.querySelectorAll('.pal .age')].filter(a => /^Ages \d+\+$/.test(a.textContent)).length) === 8); ok(`${what}: Home fits`, await wide()); await pic('home');
+    await q.goto(O + '/science'); await q.waitForSelector('.sea .age'); ok(`${what}: every level says its age`, (await q.locator('.sea .age').allInnerTexts()).join() === 'Ages 6+,Ages 9+,Ages 12+,Ages 3+'); ok(`${what}: Science fits`, await wide()); await pic('science');
+    if (what === 'phone'){ /* the bottom tabs: every word in full, and the Series tab opens all eight */
+      const cut = () => q.evaluate(() => [...document.querySelectorAll('.tabbar a, .sersh nav a')].filter(a => { const r = a.getBoundingClientRect(); return a.scrollWidth > a.clientWidth || r.height < 44 || r.left < 0 || r.right > innerWidth || r.bottom > innerHeight; }).map(a => a.innerText)), tabs = q.locator('.tabbar a');
+      ok('phone: four tabs, and Series says which one is open', (await tabs.allInnerTexts()).join() === 'Home,Science,Search,Library' && await q.locator('.tabbar [aria-current]').innerText() === 'Science', await tabs.allInnerTexts());
+      for (const width of [320, 360, 412]){ await q.setViewportSize({width, height: 740}); await q.click('.tabbar .ser'); await q.waitForTimeout(350); ok(`phone ${width}: no tab or series name is cut`, await q.locator('.sersh nav a').count() === 8 && !(await cut()).length, await cut()); if (width === 360) await pic('series'); await q.keyboard.press('Escape'); ok(`phone ${width}: and it closes`, !await q.locator('.sersh').isVisible()); }
+      await q.setViewportSize(view); await q.click('.tabbar .ser'); await q.click('.sersh a[href="/money"]'); await q.waitForURL(/\/money$/); ok('phone: one tap goes to a series', await q.locator('.tabbar .ser').innerText() === 'Money'); }
+    await q.click('.appbar a[href="/search"]:visible, .tabbar a:not(.ser)[href="/search"]:visible'); await q.waitForSelector('.shows a'); ok(`${what}: Search fits`, await wide()); await pic('search');
+    await q.fill('#q', 'elefant'); await q.waitForSelector('#out a[href*="sci36"]'); ok(`${what}: a misspelt word finds the story`, /elephant/.test(await q.innerText('#note')), await q.innerText('#note')); await pic('search-found');
+    await q.click('#ages [data-a="12"]'); ok(`${what}: another age says so`, /1 story for other ages/.test(await q.innerText('#note')), await q.innerText('#note')); await q.click('[data-all]'); ok(`${what}: and one tap shows it`, await q.locator('#out .ep').count() === 1);
+    await q.click('#x'); await q.click('#ages [data-a="9"]'); await q.waitForSelector('#out .sec'); ok(`${what}: an age alone lists only stories that start there`, (await q.locator('#out .sec .age').allInnerTexts()).every(a => a === 'Ages 9+')); await pic('search-age');
+    ok(`${what}: nothing typed was sent`, !sent.some(u => /elefant/i.test(u))); ok(`${what}: no script errors`, !qe.length, qe); await cs.close();
+  }
+
+  /* the Language menu on a phone: a captions switch only for a dub with captions of its own */
+  const c3 = await b.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 2, hasTouch: true, isMobile: true, serviceWorkers: 'block'}); c3.setDefaultTimeout(8000);
+  await c3.addInitScript(() => localStorage.setItem('wotw.lang', 'hi'));
+  const menu = async vtt => { const p3 = await c3.newPage();
+    await p3.route('**/episodes.json*', r => { const l = JSON.parse(fs.readFileSync(path.join(ROOT, 'episodes.json'))); l[0].langs = {hi: {name: 'हिंदी', ...(vtt ? {vtt} : {})}}; return r.fulfill({json: l}); });
+    await p3.goto(O + '/season?s=1#ep01'); await p3.click('#ep01 .lgb');
+    await p3.waitForSelector('#ep01 .lgm'); if (SHOTS) await p3.screenshot({path: path.join(SHOTS, `phone-language${vtt ? '-captions' : ''}.png`)});
+    const r = await p3.evaluate(() => { const m = document.querySelector('#ep01 .lgm'), r = m.getBoundingClientRect(); return {sw: !!m.querySelector('[data-dcaps]'), note: !!m.querySelector('.lgn'), inside: r.left >= 0 && r.right <= innerWidth}; }); await p3.close(); return r; };
+  let lm = await menu(''); ok('Hindi without its own captions: no captions switch, and the menu says why', !lm.sw && lm.note && lm.inside, lm);
+  lm = await menu('/x.vtt'); ok('a dub with its own captions keeps the switch', lm.sw && !lm.note, lm);
+
+  /* a video that won't load: a message that stays, and a Try again that really loads it (WISE-19) */
+  const stuck = async (name, ctx, brk, url = '/season?s=1#ep01') => { const q = await ctx.newPage(), qe = []; q.on('pageerror', e => qe.push(e.message)); let broken = true, asked = 0;
+    await q.route(brk, r => { asked++; return broken ? r.fulfill({status: 500, contentType: 'application/json', body: '{}'}) : r.fallback(); });
+    await q.goto(O + url);
+    const box = q.locator('.stage .netoff'), btn = box.locator('.nrt'), up = await box.waitFor({timeout: 8000}).then(() => true, () => false);
+    await q.waitForTimeout(4500); ok(`${name}: the message stays`, up && await box.isVisible() && await btn.textContent() === 'Try again');
+    if (SHOTS) await q.screenshot({path: path.join(SHOTS, `stuck-${name.replace(/\W+/g, '-')}.png`)});
+    const press = () => ctx === c ? q.keyboard.press('Enter') : btn.click();
+    if (ctx === c) ok(`${name}: the remote is on Try again`, await q.evaluate(() => document.activeElement.matches('.nrt')));
+    let was = asked; await press(); await q.waitForTimeout(1500); ok(`${name}: Try again asks again, and the message is back if it fails`, asked > was && await btn.isVisible() && await btn.textContent() === 'Try again', {asked, was});
+    broken = false; await press();
+    ok(`${name}: Try again plays it, with sound`, await q.waitForFunction(() => { const v = document.querySelector('.stage video'); return v && !v.paused && !v.muted && v.currentTime > 0.3 && !document.querySelector('.netoff'); }, null, {timeout: 8000}).then(() => true, () => false), await q.evaluate(() => { const v = document.querySelector('.stage video'); return {paused: v.paused, muted: v.muted, t: v.currentTime}; }));
+    ok(`${name}: no script errors`, !qe.length, qe); return q; };
+  await (await stuck('phone, no link', c3, '**/api/video*')).close(); await (await stuck('TV, no link', c, '**/api/video*')).close();
+  const p4 = await stuck('phone, broken file', c3, '**/__video.webm*');
+  // it breaks in the middle: the place is kept, and the play button is a Try again too
+  await p4.evaluate(() => { document.querySelector('.stage video').currentTime = 60; }); await p4.waitForTimeout(700);
+  await p4.unroute('**/__video.webm*'); let cutOff = true; await p4.route('**/__video.webm*', r => cutOff ? r.fulfill({status: 500, body: ''}) : r.fallback());
+  await p4.evaluate(() => { const v = document.querySelector('.stage video'); v.src = v.src.split('#')[0] + '?x'; }); await p4.waitForSelector('.netoff'); cutOff = false; await p4.click('#ep01 .ppb');
+  ok('phone, breaks in the middle: carries on from the same moment', await p4.waitForFunction(() => { const v = document.querySelector('.stage video'); return !v.paused && v.currentTime > 59 && !document.querySelector('.netoff'); }, null, {timeout: 8000}).then(() => true, () => false), await p4.evaluate(() => document.querySelector('.stage video').currentTime));
+  await p4.close();
   await b.close(); server.close(); console.log(`${n - bad} of ${n} checks passed`); process.exit(bad ? 1 : 0);
 });

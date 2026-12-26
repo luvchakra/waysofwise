@@ -4,8 +4,7 @@
 
 For every episode in the series JSON files it reads, from R2:
     <key>                 the captioned video the player plays (mp4 fallback)
-    clean/<key>           the no-text copy (admin download)
-    text/<key>            the Full text copy (admin download)
+    times/<base>.json     when captions sit low (for the Full text download, which the admin page makes on request)
     hls/<base>/master.m3u8 + its smallest level, the adaptive-streaming copy the player prefers
     reel/<key>            the Reel copy (admin download), where there is one
     <id>.m4a              Whisker's audio-only copy
@@ -69,28 +68,25 @@ def main():
     def one(t):
         f, e, key = t; base = key[:-4]
         row = {'file': f, 'id': e['id'], 'len': e.get('len', ''), 'flag': e.get('flag', ''), 'key': key, 'issues': []}
-        for name, k in (('mp4', key), ('clean', 'clean/' + key), ('text', 'text/' + key), ('reel', 'reel/' + key), ('hls', f'hls/{base}/master.m3u8')):
+        for name, k in (('mp4', key), ('times', f'times/{base}.json'), ('reel', 'reel/' + key), ('hls', f'hls/{base}/master.m3u8')):
             row[name + '_t'] = objs.get(k, ('', 0))[0]
         if f == 'episodes.json' and ':' not in e['id']: row['m4a_t'] = objs.get(f"{e['id']}.m4a", ('', 0))[0]
         if not row['mp4_t']: row['issues'].append('NO mp4 in R2'); return row
         row['mp4_s'] = probe(key)
-        row['clean_s'] = probe('clean/' + key) if row['clean_t'] else None
-        row['text_s'] = probe('text/' + key) if row['text_t'] else None
         row['reel_s'] = probe('reel/' + key) if row['reel_t'] else None
         row['hls_s'] = hls_len(base) if row['hls_t'] else None
         if row.get('m4a_t'): row['m4a_s'] = probe(f"{e['id']}.m4a")
         m = row['mp4_s'] or 0
         dub = ':' in e['id']
-        for name in ('clean', 'text', 'hls', 'm4a'):
+        for name in ('times', 'hls', 'm4a'):
             t = row.get(name + '_t')
             if t is None: continue
-            # Whisker has no clean copies, and dubs have neither clean nor Full text copies (by design)
+            # Whisker's captions always sit at the top, and dubs have no Full text download: no caption times for those
             if not t:
-                if not (name == 'clean' and f == 'episodes.json') and not (dub and name in ('clean', 'text')): row['issues'].append(f'no {name}')
+                if not (name == 'times' and (dub or f == 'episodes.json')): row['issues'].append(f'no {name}')
                 continue
-            # clean is uploaded with the mp4 (seconds apart); Whisker m4a audio outlives redraws of the picture, so
-            # for those two only the length counts
-            if name not in ('clean', 'm4a') and t < row['mp4_t']: row['issues'].append(f'{name} older than mp4')
+            # Whisker m4a audio outlives redraws of the picture, so only its length counts
+            if name != 'm4a' and t < row['mp4_t']: row['issues'].append(f'{name} older than mp4')
             s = row.get(name + '_s')
             if s and m and abs(s - m) > 2: row['issues'].append(f'{name} {mmss(s)} vs mp4 {mmss(m)}')
         if row['len'] and m and abs((secs(row['len']) or 0) - m) > 2: row['issues'].append(f'len {row["len"]} vs mp4 {mmss(m)}')
@@ -104,11 +100,11 @@ def main():
 
     with ThreadPoolExecutor(16) as ex: rows = list(ex.map(one, eps))
     out = ['# Media audit', '', f'{len(rows)} episodes (dubs included). Times are UTC from R2. Flagged rows first.', '',
-           '| file | id | flag | len | mp4 | mp4 time | clean | text | hls | reel | m4a | poster time | issues |', '|' + '---|' * 13]
+           '| file | id | flag | len | mp4 | mp4 time | times | hls | reel | m4a | poster time | issues |', '|' + '---|' * 12]
     rows.sort(key=lambda r: (not r['issues'], r['file'], r['id']))
     for r in rows:
         out.append('| ' + ' | '.join([r['file'], r['id'], r['flag'], r['len'], mmss(r.get('mp4_s')), r['mp4_t'],
-            f"{mmss(r.get('clean_s'))} {r.get('clean_t', '')}", f"{mmss(r.get('text_s'))} {r.get('text_t', '')}",
+            r.get('times_t', ''),
             f"{mmss(r.get('hls_s'))} {r.get('hls_t', '')}", f"{mmss(r.get('reel_s'))} {r.get('reel_t', '')}",
             f"{mmss(r.get('m4a_s'))} {r.get('m4a_t', '')}" if 'm4a_t' in r else '', r.get('poster_t', ''), '; '.join(r['issues'])]) + ' |')
     open(a.out, 'w').write('\n'.join(out) + '\n')

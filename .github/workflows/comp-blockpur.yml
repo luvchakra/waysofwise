@@ -7,12 +7,12 @@
 #      (fetch_voices.py, spends NO credits; needs the ELEVENLABS_API_KEY secret). A line that is not there fails the job.
 #   2. safe zones + blocking check (render.py safecheck, must be 0), render (captions, clean, phone, poster, sheet),
 #      audio check (no whine, no shrill air, no clipping).
-#   3. web copies under 95 MB (GitHub's file limit), keyframes every 2 s for HLS: out/<id>_web.mp4, out/<id>_clean_web.mp4.
-#   4. commits voices/<id>/ and out/<id>_* back to the same render branch (never merge a render branch).
+#   3. web copies under 95 MB, keyframes every 2 s for HLS: out/<id>_web.mp4, out/<id>_clean_web.mp4.
+#   4. commits voices/<id>/, the poster, the sheet and the length back to the same render branch (never merge a render
+#      branch). Videos are not committed: they go only to R2 (the phone copy to phone/<id>.mp4).
 #   5. uploads the web copies to R2 rerender/comp/ and rerender/clean/comp/ for review. The live files are not touched:
 #      for a remake, "Computers publish" (a publish/comp-* branch) swaps them in.
-# Nothing on the site changes. Publish a new episode with upload-media.yml (a media/
-# branch whose upload/comp/<id>.mp4 and upload/clean/comp/<id>.mp4 are the web copies) and a comp.json entry.
+# Nothing on the site changes. Publish a new episode with "Computers publish" too, then a comp.json entry.
 # Pushing episodes.txt again cancels a running render on that branch (cancel-in-progress).
 name: Computers Blockpur render
 on:
@@ -101,6 +101,8 @@ jobs:
           aws --endpoint-url "$EP" --region auto s3 cp --only-show-errors "s3://$R2_BUCKET/comp/$ID.mp4" /tmp/live.mp4 && echo "Live: $(d /tmp/live.mp4) s   New: $(d out/${ID}_web.mp4) s" || echo "No live comp/$ID.mp4 to compare with"
           aws --endpoint-url "$EP" --region auto s3 cp --only-show-errors --content-type video/mp4 out/${ID}_web.mp4 "s3://$R2_BUCKET/rerender/comp/$ID.mp4"
           aws --endpoint-url "$EP" --region auto s3 cp --only-show-errors --content-type video/mp4 out/${ID}_clean_web.mp4 "s3://$R2_BUCKET/rerender/clean/comp/$ID.mp4"
+          aws --endpoint-url "$EP" --region auto s3 cp --only-show-errors --content-type video/mp4 out/${ID}_phone.mp4 "s3://$R2_BUCKET/phone/$ID.mp4"
+          rm out/${ID}_*.mp4   # in R2 now, never in git
       - name: Commit the results to this branch
         run: |
           cd "$GITHUB_WORKSPACE"

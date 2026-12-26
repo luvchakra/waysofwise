@@ -16,12 +16,14 @@ are skipped while they move, and so are sets that don't draw the shot's characte
 Usage (from anywhere):
   python3 production/tools/scene_check.py <series> <story.py> [...]     # real voice timings (run after voicing)
   python3 production/tools/scene_check.py --estimate <series> [story.py ...]   # no voices: timings guessed from text
-  python3 production/tools/scene_check.py --estimate all       # every story of every series (the pull request check)
+  python3 production/tools/scene_check.py --estimate all       # every story of every series
+  git diff --name-only A B | python3 production/tools/scene_check.py --estimate changed   # (the pull request check) every
+                                                               # story of the series those files can change
   python3 make.py <story> scene                                 # in a series framework; reel/video/part run it first
 Exit 1 when an episode has a problem and its id is not in scene_baseline.json (episodes that were already made
 before this check; they are reported but don't fail, so a re-render of an old episode is not blocked).
 """
-import glob, importlib, importlib.util, json, os, re, sys
+import contextlib, glob, importlib, importlib.util, io, json, multiprocessing, os, re, sys
 
 PROD = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(PROD, 'tools'))
@@ -197,7 +199,61 @@ def guard(ep, label=''):
              f'the lines talk about. Rules: production/safe-zones.json key_content.')
 
 
+def affected(files):
+    """The series whose result these changed files can alter. A series reads its own folder and the shared files under
+    production/ (safe-zones.json, hindi/, tools/scene_*.py), so any change under production/ or fonts/ that isn't inside one
+    series' folder means every series; so does a change of the workflow. Other folders are the website: no series."""
+    own = {f'production/{rel.split("/")[0]}/': n for n, (rel, _) in SERIES.items()}
+    out = set()
+    for f in files:
+        n = next((n for d, n in own.items() if f.startswith(d)), None)
+        if n:
+            out.add(n)
+        elif f.startswith(('production/', 'fonts/')) or f == '.github/workflows/caption-guard.yml':
+            return list(SERIES)
+    return [n for n in SERIES if n in out]
+
+
+def check_story(E, base, path):
+    """(id or None, problem samples, failed) for one story; prints its result."""
+    path = os.path.abspath(path)
+    spec = importlib.util.spec_from_file_location('story_' + os.path.basename(path)[:-3], path)
+    mod = importlib.util.module_from_spec(spec)
+    try:
+        spec.loader.exec_module(mod)
+    except Exception as e:
+        if 'EP.lines(' in open(path, encoding='utf-8').read():
+            print(f'  {os.path.basename(path)}: could not load: {type(e).__name__}: {e}')
+        return None, 0, False
+    ep = getattr(mod, 'EP', None)
+    if ep is None or not getattr(ep, 'L', None):
+        return None, 0, False
+    try:
+        ep = ep.build()
+    except Exception as e:
+        print(f'  {ep.id}: could not build: {type(e).__name__}: {e}')
+        return None, 0, False
+    probs = check_episode(E, ep)
+    if not probs:
+        print(f'  ok   {ep.id}')
+        return ep.id, 0, False
+    old = ep.id in base
+    print(f'  {"old " if old else "FAIL"} {ep.id}: {len(probs)} problem samples' + (' (made before this check: not failing)' if old else ''))
+    if not old:
+        print('\n'.join(summary(probs, 40)))
+    return ep.id, len(probs), not old
+
+
+def _in_worker(path):
+    """One story in a process of its own; what it printed comes back too, so the log keeps its order."""
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        result = check_story(*_SHARED, path)
+    return result, out.getvalue()
+
+
 def run_series(series, stories, estimate):
+    global _SHARED
     rel, pkg = SERIES[series]
     root = os.path.join(PROD, rel)
     stories = [os.path.abspath(x) for x in stories]
@@ -206,36 +262,19 @@ def run_series(series, stories, estimate):
     E = importlib.import_module(pkg + '.engine')
     if estimate:
         _fake_voices(E)
-    base = set(json.load(open(BASELINE))) if os.path.exists(BASELINE) else set()
+    _SHARED = E, set(json.load(open(BASELINE))) if os.path.exists(BASELINE) else set()
     report, fails = {}, 0
-    for path in stories:
-        path = os.path.abspath(path)
-        spec = importlib.util.spec_from_file_location('story_' + os.path.basename(path)[:-3], path)
-        mod = importlib.util.module_from_spec(spec)
-        try:
-            spec.loader.exec_module(mod)
-        except Exception as e:
-            if 'EP.lines(' in open(path, encoding='utf-8').read():
-                print(f'  {os.path.basename(path)}: could not load: {type(e).__name__}: {e}')
-            continue
-        ep = getattr(mod, 'EP', None)
-        if ep is None or not getattr(ep, 'L', None):
-            continue
-        try:
-            ep = ep.build()
-        except Exception as e:
-            print(f'  {ep.id}: could not build: {type(e).__name__}: {e}')
-            continue
-        probs = check_episode(E, ep)
-        report[ep.id] = len(probs)
-        if not probs:
-            print(f'  ok   {ep.id}')
-            continue
-        old = ep.id in base
-        fails += not old
-        print(f'  {"old " if old else "FAIL"} {ep.id}: {len(probs)} problem samples' + (' (made before this check: not failing)' if old else ''))
-        if not old:
-            print('\n'.join(summary(probs, 40)))
+    # One story per core, each forked from this process, so the engine loads once and a story can't change the shared
+    # characters for the ones after it (some Whisker stories do), as in a render.
+    with multiprocessing.get_context('fork').Pool(min(os.cpu_count() or 1, max(1, len(stories))), maxtasksperchild=1) as pool:
+        results = pool.imap(_in_worker, stories, chunksize=1)
+        for _ in stories:
+            # an exception in a story ends the check here, and so does a story whose process died (it never answers)
+            (eid, n, failed), text = results.next(timeout=300)
+            print(text, end='', flush=True)
+            if eid is not None:
+                report[eid] = n
+                fails += failed
     return fails, report
 
 
@@ -251,10 +290,12 @@ def main(argv):
         print(__doc__)
         return 2
     series, stories = argv[0], argv[1:]
-    if series == 'all':   # every series, each in its own process (their packages don't mix)
+    if series in ('all', 'changed'):   # each series in its own process (their packages don't mix)
         import subprocess
+        names = list(SERIES) if series == 'all' else affected(sys.stdin.read().split('\n'))
+        print('series to check: ' + (', '.join(names) or 'none, no file changed that a story is drawn from'), flush=True)
         bad = 0
-        for n in SERIES:
+        for n in names:
             r = subprocess.run([sys.executable, os.path.abspath(__file__), *(['--estimate'] if estimate else []), n])
             print(f'{"ok  " if r.returncode == 0 else "FAIL"} {n}')
             bad += r.returncode != 0
@@ -264,6 +305,9 @@ def main(argv):
         return 2
     if not stories:
         stories = sorted(glob.glob(os.path.join(PROD, SERIES[series][0], 'stories', '*.py')))
+    if not stories:
+        print(f'{series}: no stories found')
+        return 1
     fails, report = run_series(series, stories, estimate)
     if out_json:
         json.dump(report, open(out_json, 'w'), indent=1)

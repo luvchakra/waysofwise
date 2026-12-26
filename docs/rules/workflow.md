@@ -6,10 +6,18 @@ Kunal's standing rules for how work is done. Dates are when he said it.
 - **Merge PRs to `main` automatically once checks pass, without asking, then verify the change on the live site
   (waysofwise.com).** (2026-12-13, repeated in the project instructions.)
 - Only `main` deploys (`vercel.json` `git.deploymentEnabled`); work branches get no Vercel preview. Test locally,
-  then merge; the merge is the deploy. Vercel's free plan allows 100 deploys a day: if a merge's deploy says
+  then merge. **The merge starts the release** (2026-12-26, [releases.md](../releases.md)): live by itself as soon as it is built,
+  with a change request (`CHG-…`) in the WonderApps portal. Automatic tests of a release are off until Kunal switches them on there, so the
+  pull request's own checks must be green before you merge. "Verify on the live site" means: wait for its live check. Vercel's free plan allows 100 deploys a day: if a merge's deploy says
   "rate limited", it goes live with the next successful `main` deploy. Check before saying something is live.
 - A PR that changes only the video framework (not the site) can merge as soon as checks pass; it does **not**
   publish any video.
+
+- In a PR: `Fixes WISE-12` closes the ticket once it is live, `Refs WISE-12` only comments, and `Founder check:` with steps, one per
+  line, is a note for Kunal that holds nothing. **Only a database change that can lose stored data waits for Kunal** (2026-12-27: "remove
+  all these dependencies on me, unless it can destroy the website"): open the PR first, and neither merge it nor run its SQL on the live
+  database until its check "Stored data" is green ([releases.md](../releases.md#when-kunal-is-asked)). Spending money and messaging people
+  still go to them first. Ticket numbers only: never put a ticket's text in the repository or a PR, both are public.
 
 ## Branches (several sessions work at once, including Claude Duet)
 Kunal, 2026-12-14 (via Claude Duet, which works on Vedas Season 3 on its own branches). Every session must:
@@ -30,7 +38,7 @@ Kunal, 2026-12-14 (via Claude Duet, which works on Vedas Season 3 on its own bra
 - **Publish straight to the website, unless Kunal says otherwise** (2026-12-19 10:11: "from now on directly upload
   to website unless i say otherwise"; earlier the same day for Science re-renders). No review step before publishing:
   render, run the checks, publish, then share a ~540 px, ~13 MB phone copy (Kunal watches on an Android phone that
-  can't preview 60 MB files). Hold a video back only when Kunal asks for a review first.
+  can't preview 60 MB files). The copy comes from R2 `phone/` through "R2 links" ([ops.md](ops.md)), never through a branch. Hold a video back only when Kunal asks for a review first.
 - Keep the old file when replacing a live video (R2 `orig/...`).
 - **Minimise ElevenLabs credits**: cache every line, never re-generate a line that exists, one take
   (`generations_count 1`), never retry a generation call (it charges again).

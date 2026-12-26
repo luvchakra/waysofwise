@@ -1,0 +1,1696 @@
+[
+ {
+  "name": "adv_narrator1",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "ep": "mon21",
+    "id": "a1",
+    "text": "[warmly] मोंटी had a favourite hundred rupee note. Its number ended in two five, two five. He called it Lucky.",
+    "file": "eleven/mp3/narrator_7e59bfda872d765d.mp3"
+   },
+   {
+    "ep": "mon21",
+    "id": "a4",
+    "text": "That was at ten in the morning. At seven in the evening, मम्मा opened her purse, and gave मोंटी his pocket money.",
+    "file": "eleven/mp3/narrator_ef90f684e3d35901.mp3"
+   },
+   {
+    "ep": "mon21",
+    "id": "a6",
+    "text": "[mysterious] He'd spent it nine hours ago, on the other side of the हाट. So how did it find its way home?",
+    "file": "eleven/mp3/narrator_ae748f6fcf85df03.mp3"
+   },
+   {
+    "ep": "mon21",
+    "id": "n1",
+    "text": "[happy] The next Sunday, मोंटी took Lucky back to the हाट. This time, he was smiling.",
+    "file": "eleven/mp3/narrator_dc5c5d14c3d6fd04.mp3"
+   },
+   {
+    "ep": "mon21",
+    "id": "h1",
+    "text": "[warmly] Little one, when you buy a clay lamp from an old potter, you aren't only buying a lamp. You're cooking his dinner, and he's paying for somebody's school bag. We're all holding the same note, one after another.",
+    "file": "eleven/mp3/narrator_1b924c6cbab363de.mp3"
+   },
+   {
+    "ep": "mon22",
+    "id": "a1",
+    "text": "[warmly] On Monday, मोंटी put a thousand rupees in भरोसा Bank. He waved goodbye to it. Then he waited outside, just to be sure.",
+    "file": "eleven/mp3/narrator_63ef2d8a00a07d20.mp3"
+   },
+   {
+    "ep": "mon22",
+    "id": "a5",
+    "text": "[mysterious] The bank had given his money away! And मोंटी needed it back on Friday, for the school trip. Would there be anything left?",
+    "file": "eleven/mp3/narrator_6789e105d1270236.mp3"
+   },
+   {
+    "ep": "mon22",
+    "id": "n1",
+    "text": "[mysterious] But on Thursday, a silly rumour ran through the colony. भरोसा Bank is empty! By noon, there was a long, long line.",
+    "file": "eleven/mp3/narrator_c11818f1f32d20ec.mp3"
+   },
+   {
+    "ep": "mon22",
+    "id": "n2",
+    "text": "[happy] The manager paid every person who asked. Soon the line got bored, and went home. And on Friday, मोंटी got his thousand rupees.",
+    "file": "eleven/mp3/narrator_0a737354ecfcd2b4.mp3"
+   },
+   {
+    "ep": "mon22",
+    "id": "h1",
+    "text": "[warmly] Little one, the name on that bank is भरोसा. It means trust. A bank is really a big room full of people trusting each other, even though they've never met. Isn't that something?",
+    "file": "eleven/mp3/narrator_9a283412d3893916.mp3"
+   },
+   {
+    "ep": "mon23",
+    "id": "a1",
+    "text": "[happy] मोंटी had solved every problem in the world. He'd done it with crayons.",
+    "file": "eleven/mp3/narrator_a672aefcbb603615.mp3"
+   },
+   {
+    "ep": "mon23",
+    "id": "a5",
+    "text": "[mysterious] Five children. Five लड्डू. And one big bag of crayon money. What could possibly go wrong?",
+    "file": "eleven/mp3/narrator_3fa834589c2e5153.mp3"
+   },
+   {
+    "ep": "mon23",
+    "id": "n1",
+    "text": "Round one. Each child gets ten मोंटी-money. The लड्डू are sold to whoever pays the most.",
+    "file": "eleven/mp3/narrator_e9b44202e34e0e8c.mp3"
+   },
+   {
+    "ep": "mon23",
+    "id": "n2",
+    "text": "[excited] Twenty! Shouted one. Fifty! Shouted another. Ninety! A hundred!",
+    "file": "eleven/mp3/narrator_31916f38f5029e1e.mp3"
+   }
+  ],
+  "prompt": "[warmly] मोंटी had a favourite hundred rupee note. Its number ended in two five, two five. He called it Lucky.\n\nThat was at ten in the morning. At seven in the evening, मम्मा opened her purse, and gave मोंटी his pocket money.\n\n[mysterious] He'd spent it nine hours ago, on the other side of the हाट. So how did it find its way home?\n\n[happy] The next Sunday, मोंटी took Lucky back to the हाट. This time, he was smiling.\n\n[warmly] Little one, when you buy a clay lamp from an old potter, you aren't only buying a lamp. You're cooking his dinner, and he's paying for somebody's school bag. We're all holding the same note, one after another.\n\n[warmly] On Monday, मोंटी put a thousand rupees in भरोसा Bank. He waved goodbye to it. Then he waited outside, just to be sure.\n\n[mysterious] The bank had given his money away! And मोंटी needed it back on Friday, for the school trip. Would there be anything left?\n\n[mysterious] But on Thursday, a silly rumour ran through the colony. भरोसा Bank is empty! By noon, there was a long, long line.\n\n[happy] The manager paid every person who asked. Soon the line got bored, and went home. And on Friday, मोंटी got his thousand rupees.\n\n[warmly] Little one, the name on that bank is भरोसा. It means trust. A bank is really a big room full of people trusting each other, even though they've never met. Isn't that something?\n\n[happy] मोंटी had solved every problem in the world. He'd done it with crayons.\n\n[mysterious] Five children. Five लड्डू. And one big bag of crayon money. What could possibly go wrong?\n\nRound one. Each child gets ten मोंटी-money. The लड्डू are sold to whoever pays the most.\n\n[excited] Twenty! Shouted one. Fifty! Shouted another. Ninety! A hundred!"
+ },
+ {
+  "name": "adv_narrator2",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "ep": "mon23",
+    "id": "n3",
+    "text": "[happy] So for round three, मोंटी didn't bring any money at all. He brought मम्मा, a big bowl, and a lot of flour.",
+    "file": "eleven/mp3/narrator_235aaaec0db97e42.mp3"
+   },
+   {
+    "ep": "mon23",
+    "id": "h1",
+    "text": "[warmly] Little one, a drawing of a mango won't fill your tummy, and a pile of paper won't either. What makes a home rich is what the hands in it can make. Yours are learning, every day.",
+    "file": "eleven/mp3/narrator_cc28e2ffdb368abc.mp3"
+   },
+   {
+    "ep": "mon24",
+    "id": "a1",
+    "text": "[warmly] गोपाल भैया had a dream. It had three wheels, a bell, and a little roof to keep the mangoes cool.",
+    "file": "eleven/mp3/narrator_e8770413e88022f0.mp3"
+   },
+   {
+    "ep": "mon24",
+    "id": "a3",
+    "text": "A man in a silk shirt had the money ready. No forms, he said. No waiting. Only five rupees interest on a hundred!",
+    "file": "eleven/mp3/narrator_2e998bb61f655238.mp3"
+   },
+   {
+    "ep": "mon24",
+    "id": "a6",
+    "text": "[mysterious] His thumb was on the ink. The paper was on the table. What did the tiny word say?",
+    "file": "eleven/mp3/narrator_a39dca8c28d40151.mp3"
+   },
+   {
+    "ep": "mon24",
+    "id": "n1",
+    "text": "[happy] Two weeks later, a bell rang in the lane. Tring, tring! It had three wheels, and a little roof.",
+    "file": "eleven/mp3/narrator_e1aac443a208f1bf.mp3"
+   },
+   {
+    "ep": "mon24",
+    "id": "h1",
+    "text": "[warmly] Little one, borrowing isn't bad. It's a promise your future self has to keep. So be kind to that future you. Read every line, even the tiny ones, and sign only when you're sure.",
+    "file": "eleven/mp3/narrator_cbf3eba255d35947.mp3"
+   },
+   {
+    "ep": "mon25",
+    "id": "a1",
+    "text": "[warmly] On the first Sunday of every month, मम्मा took a hundred rupees and a red notebook, and went to the park. She never said why.",
+    "file": "eleven/mp3/narrator_bd7b1b8ab48dc8da.mp3"
+   },
+   {
+    "ep": "mon25",
+    "id": "a5",
+    "text": "[mysterious] Why would ten women give all their savings to one? And what if मीना Aunty never came back?",
+    "file": "eleven/mp3/narrator_3ef0c3cca7ea4ebb.mp3"
+   },
+   {
+    "ep": "mon25",
+    "id": "n1",
+    "text": "[happy] Tak, tak, tak, tak! All that winter, the sewing machine sang in मीना Aunty's window. Before the mangoes came, she'd paid back every rupee.",
+    "file": "eleven/mp3/narrator_4309e3dddd1a53c0.mp3"
+   },
+   {
+    "ep": "mon25",
+    "id": "h1",
+    "text": "[warmly] Little one, one stick breaks easily. Ten sticks tied together don't. When you save with friends, you're not only keeping money. You're keeping each other.",
+    "file": "eleven/mp3/narrator_8f135faf7e1cb2e2.mp3"
+   },
+   {
+    "ep": "mon26",
+    "id": "a1",
+    "text": "[happy] Papa has two cards in his wallet. A blue one, and a purple one. To मोंटी, they were both magic.",
+    "file": "eleven/mp3/narrator_bafec39817bb0b9e.mp3"
+   },
+   {
+    "ep": "mon26",
+    "id": "a5",
+    "text": "[mysterious] But somewhere, a quiet little computer had written down every rupee. And it had also written down a date.",
+    "file": "eleven/mp3/narrator_7bfb729f2beedda0.mp3"
+   }
+  ],
+  "prompt": "[happy] So for round three, मोंटी didn't bring any money at all. He brought मम्मा, a big bowl, and a lot of flour.\n\n[warmly] Little one, a drawing of a mango won't fill your tummy, and a pile of paper won't either. What makes a home rich is what the hands in it can make. Yours are learning, every day.\n\n[warmly] गोपाल भैया had a dream. It had three wheels, a bell, and a little roof to keep the mangoes cool.\n\nA man in a silk shirt had the money ready. No forms, he said. No waiting. Only five rupees interest on a hundred!\n\n[mysterious] His thumb was on the ink. The paper was on the table. What did the tiny word say?\n\n[happy] Two weeks later, a bell rang in the lane. Tring, tring! It had three wheels, and a little roof.\n\n[warmly] Little one, borrowing isn't bad. It's a promise your future self has to keep. So be kind to that future you. Read every line, even the tiny ones, and sign only when you're sure.\n\n[warmly] On the first Sunday of every month, मम्मा took a hundred rupees and a red notebook, and went to the park. She never said why.\n\n[mysterious] Why would ten women give all their savings to one? And what if मीना Aunty never came back?\n\n[happy] Tak, tak, tak, tak! All that winter, the sewing machine sang in मीना Aunty's window. Before the mangoes came, she'd paid back every rupee.\n\n[warmly] Little one, one stick breaks easily. Ten sticks tied together don't. When you save with friends, you're not only keeping money. You're keeping each other.\n\n[happy] Papa has two cards in his wallet. A blue one, and a purple one. To मोंटी, they were both magic.\n\n[mysterious] But somewhere, a quiet little computer had written down every rupee. And it had also written down a date."
+ },
+ {
+  "name": "adv_narrator3",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "ep": "mon26",
+    "id": "n1",
+    "text": "[happy] That evening, मोंटी made something for the fridge. A big red circle, around the tenth of the month.",
+    "file": "eleven/mp3/narrator_5bbd8339000c7227.mp3"
+   },
+   {
+    "ep": "mon26",
+    "id": "h1",
+    "text": "[warmly] Little one, when something feels free, stop and ask, who is paying, and when? Things you've already paid for are so light to carry. You can run in them all day long.",
+    "file": "eleven/mp3/narrator_867d05f1fa11c1e2.mp3"
+   },
+   {
+    "ep": "mon27",
+    "id": "a1",
+    "text": "[happy] Monty's torch was the best torch in the world. It was red. It had three lights. It lasted exactly one night.",
+    "file": "eleven/mp3/narrator_fa5f0cecbab14823.mp3"
+   },
+   {
+    "ep": "mon27",
+    "id": "a3",
+    "text": "Back at the shop, the shopkeeper didn't even look up. Sold is sold, he said. No return.",
+    "file": "eleven/mp3/narrator_d67582dda0875430.mp3"
+   },
+   {
+    "ep": "mon27",
+    "id": "a5",
+    "text": "[mysterious] He was big, and they were small. He had a whole shop, and they had one dead torch. Who would ever listen to two children?",
+    "file": "eleven/mp3/narrator_0c2744ccf3c8bab3.mp3"
+   },
+   {
+    "ep": "mon27",
+    "id": "n1",
+    "text": "[mysterious] So back they went. मम्मा came too, but she only stood behind them. इरा put the bill on the counter. She didn't shout.",
+    "file": "eleven/mp3/narrator_a8a1f66f4b5a3de5.mp3"
+   },
+   {
+    "ep": "mon27",
+    "id": "n2",
+    "text": "The shopkeeper looked at the bill. He looked at the bottle. He began to say, sold is sold...",
+    "file": "eleven/mp3/narrator_26209b1e91b02701.mp3"
+   },
+   {
+    "ep": "mon27",
+    "id": "n3",
+    "text": "[happy] And do you know what happened? A new torch came out of the box. And five rupees came out of the drawer.",
+    "file": "eleven/mp3/narrator_ed42af9ccefd6331.mp3"
+   },
+   {
+    "ep": "mon27",
+    "id": "h1",
+    "text": "[warmly] Little one, you don't have to be big to be right. You don't have to be loud either. Know what's fair, keep your proof, and say it kindly. A quiet voice with the truth in it goes a long way.",
+    "file": "eleven/mp3/narrator_1291bcff030d3fc4.mp3"
+   },
+   {
+    "ep": "mon28",
+    "id": "a1",
+    "text": "[happy] The colony had never been so quiet. Everyone was in the park, looking at one steel tin. In it were a hundred gold coins, cut out of card.",
+    "file": "eleven/mp3/narrator_2b69aaec68473a64.mp3"
+   },
+   {
+    "ep": "mon28",
+    "id": "a5",
+    "text": "[mysterious] Forty, and thirty, and forty. मोंटी counted on his fingers. Then he counted again. And the whole park was waiting for him.",
+    "file": "eleven/mp3/narrator_3aebef477bb4a9d2.mp3"
+   },
+   {
+    "ep": "mon28",
+    "id": "n1",
+    "text": "[warmly] मोंटी looked around. At the back stood an old aunty with a bandage on her hand. Last week, she'd fallen in the dark. She hadn't asked for anything.",
+    "file": "eleven/mp3/narrator_c0d94ff844ce5fee.mp3"
+   },
+   {
+    "ep": "mon28",
+    "id": "n2",
+    "text": "[happy] For a moment, nobody spoke. Then the old aunty began to clap. And then the whole park did.",
+    "file": "eleven/mp3/narrator_5e9bdba89d0a70e9.mp3"
+   }
+  ],
+  "prompt": "[happy] That evening, मोंटी made something for the fridge. A big red circle, around the tenth of the month.\n\n[warmly] Little one, when something feels free, stop and ask, who is paying, and when? Things you've already paid for are so light to carry. You can run in them all day long.\n\n[happy] Monty's torch was the best torch in the world. It was red. It had three lights. It lasted exactly one night.\n\nBack at the shop, the shopkeeper didn't even look up. Sold is sold, he said. No return.\n\n[mysterious] He was big, and they were small. He had a whole shop, and they had one dead torch. Who would ever listen to two children?\n\n[mysterious] So back they went. मम्मा came too, but she only stood behind them. इरा put the bill on the counter. She didn't shout.\n\nThe shopkeeper looked at the bill. He looked at the bottle. He began to say, sold is sold...\n\n[happy] And do you know what happened? A new torch came out of the box. And five rupees came out of the drawer.\n\n[warmly] Little one, you don't have to be big to be right. You don't have to be loud either. Know what's fair, keep your proof, and say it kindly. A quiet voice with the truth in it goes a long way.\n\n[happy] The colony had never been so quiet. Everyone was in the park, looking at one steel tin. In it were a hundred gold coins, cut out of card.\n\n[mysterious] Forty, and thirty, and forty. मोंटी counted on his fingers. Then he counted again. And the whole park was waiting for him.\n\n[warmly] मोंटी looked around. At the back stood an old aunty with a bandage on her hand. Last week, she'd fallen in the dark. She hadn't asked for anything.\n\n[happy] For a moment, nobody spoke. Then the old aunty began to clap. And then the whole park did."
+ },
+ {
+  "name": "adv_narrator4",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "ep": "mon28",
+    "id": "h1",
+    "text": "[warmly] Little one, choosing is hard, because every yes has a small no hiding behind it. When it's your turn to choose for others, look at the back of the crowd first. That's where the quiet ones stand.",
+    "file": "eleven/mp3/narrator_494ddb56ddea9ea6.mp3"
+   },
+   {
+    "ep": "mon29",
+    "id": "a1",
+    "text": "[warmly] Eight tiffins had become twenty. Twenty had become forty. There were tiffins on the chairs. There was a tiffin in Papa's shoe.",
+    "file": "eleven/mp3/narrator_15078cf62ac5fe90.mp3"
+   },
+   {
+    "ep": "mon29",
+    "id": "a5",
+    "text": "[mysterious] A piece of the kitchen? Which piece? The stove? The window? मम्मा put down her spoon. If she said yes, it would never be only hers again.",
+    "file": "eleven/mp3/narrator_2e861f3b73b6e416.mp3"
+   },
+   {
+    "ep": "mon29",
+    "id": "n1",
+    "text": "[happy] The shop opened on a Monday. In the first week, it rained and rained, and hardly anyone came. मम्मा was worried. But गोपाल wasn't.",
+    "file": "eleven/mp3/narrator_d39b53aca2cc457a.mp3"
+   },
+   {
+    "ep": "mon29",
+    "id": "h1",
+    "text": "[warmly] Little one, some dreams are too big for one pair of hands. It's all right to share them. Choose someone who will stay when it rains, and you'll have a partner, and a friend.",
+    "file": "eleven/mp3/narrator_7eaaaed561d1c231.mp3"
+   },
+   {
+    "ep": "mon30",
+    "id": "a1",
+    "text": "[warmly] One morning, मोंटी dropped a coin into Nani's old clay गुल्लक. It didn't go ting. It went... tup.",
+    "file": "eleven/mp3/narrator_fde08cc043412148.mp3"
+   },
+   {
+    "ep": "mon30",
+    "id": "a5",
+    "text": "[mysterious] A clay गुल्लक opens only once. You have to break it. But it was Chavanni's home. Where would she go?",
+    "file": "eleven/mp3/narrator_797f0cb0e1da7862.mp3"
+   },
+   {
+    "ep": "mon30",
+    "id": "n1",
+    "text": "[in awe] Crack! And out came a river. Ones and twos, fives and tens, all over the floor, shining in the sun.",
+    "file": "eleven/mp3/narrator_f4c02205d35f5562.mp3"
+   },
+   {
+    "ep": "mon30",
+    "id": "n2",
+    "text": "[happy] इरा held out both her hands. In them was a new गुल्लक. It was a bit crooked, because she'd made it herself. It was painted yellow, and it was quite empty.",
+    "file": "eleven/mp3/narrator_cb0344822877e2fe.mp3"
+   },
+   {
+    "ep": "mon30",
+    "id": "n3",
+    "text": "[warmly] Ting! It was the smallest coin in the house, and the loveliest sound in the world.",
+    "file": "eleven/mp3/narrator_47a2614f191d4cde.mp3"
+   },
+   {
+    "ep": "mon30",
+    "id": "h1",
+    "text": "[warmly] Little one, one day you'll have more money than fits in a गुल्लक. Remember these small things then. What you save, what you spend, and what you share. That's how the world will know your heart. And somewhere, on some shelf, an old coin will be very proud of you.",
+    "file": "eleven/mp3/narrator_61793e5f9e7b46bc.mp3"
+   }
+  ],
+  "prompt": "[warmly] Little one, choosing is hard, because every yes has a small no hiding behind it. When it's your turn to choose for others, look at the back of the crowd first. That's where the quiet ones stand.\n\n[warmly] Eight tiffins had become twenty. Twenty had become forty. There were tiffins on the chairs. There was a tiffin in Papa's shoe.\n\n[mysterious] A piece of the kitchen? Which piece? The stove? The window? मम्मा put down her spoon. If she said yes, it would never be only hers again.\n\n[happy] The shop opened on a Monday. In the first week, it rained and rained, and hardly anyone came. मम्मा was worried. But गोपाल wasn't.\n\n[warmly] Little one, some dreams are too big for one pair of hands. It's all right to share them. Choose someone who will stay when it rains, and you'll have a partner, and a friend.\n\n[warmly] One morning, मोंटी dropped a coin into Nani's old clay गुल्लक. It didn't go ting. It went... tup.\n\n[mysterious] A clay गुल्लक opens only once. You have to break it. But it was Chavanni's home. Where would she go?\n\n[in awe] Crack! And out came a river. Ones and twos, fives and tens, all over the floor, shining in the sun.\n\n[happy] इरा held out both her hands. In them was a new गुल्लक. It was a bit crooked, because she'd made it herself. It was painted yellow, and it was quite empty.\n\n[warmly] Ting! It was the smallest coin in the house, and the loveliest sound in the world.\n\n[warmly] Little one, one day you'll have more money than fits in a गुल्लक. Remember these small things then. What you save, what you spend, and what you share. That's how the world will know your heart. And somewhere, on some shelf, an old coin will be very proud of you."
+ },
+ {
+  "name": "adv_monty1",
+  "role": "monty",
+  "voice_id": "pe9sWdzrBDt7ta7LatPr",
+  "lines": [
+   {
+    "ep": "mon21",
+    "id": "a2",
+    "text": "[sad] Goodbye, Lucky. I need a mango कुल्फ़ी party for my team.",
+    "file": "eleven/mp3/monty_0e1423148b5217ed.mp3"
+   },
+   {
+    "ep": "mon21",
+    "id": "a5",
+    "text": "[shocked] Two five, two five! It's Lucky! मम्मा, how did you get my note?",
+    "file": "eleven/mp3/monty_ae8f765df7379772.mp3"
+   },
+   {
+    "ep": "mon21",
+    "id": "b2",
+    "text": "So one note did three hundred rupees of work?",
+    "file": "eleven/mp3/monty_971bf87ab05b6e9a.mp3"
+   },
+   {
+    "ep": "mon21",
+    "id": "b3",
+    "text": "[worried] What if I had kept Lucky under my pillow?",
+    "file": "eleven/mp3/monty_dc21bdfa627af716.mp3"
+   },
+   {
+    "ep": "mon21",
+    "id": "b5",
+    "text": "[happy] Go on, Lucky! Help three more people. And come home for dinner!",
+    "file": "eleven/mp3/monty_d43ffa39f086ea68.mp3"
+   },
+   {
+    "ep": "mon22",
+    "id": "a3",
+    "text": "[shocked] Ten thousand? But... my thousand is in there! भैया, is that my money in your hand?",
+    "file": "eleven/mp3/monty_bfd0f4bcdf64d830.mp3"
+   },
+   {
+    "ep": "mon22",
+    "id": "b1",
+    "text": "No. I need mine on Friday. Papa needs his at दिवाली.",
+    "file": "eleven/mp3/monty_c4ba0f01bc49bb19.mp3"
+   },
+   {
+    "ep": "mon22",
+    "id": "b3",
+    "text": "[surprised] So I'm helping भैया buy a freezer, and I get paid for it?",
+    "file": "eleven/mp3/monty_dec89e06764bc273.mp3"
+   },
+   {
+    "ep": "mon22",
+    "id": "b4",
+    "text": "[nervous] Everybody wants their money today! What if it runs out?",
+    "file": "eleven/mp3/monty_d60f02078b654abb.mp3"
+   },
+   {
+    "ep": "mon22",
+    "id": "b6",
+    "text": "[happy] Trip money! Thank you, bank. And भैया, one कुल्फ़ी, please. A very, very cold one!",
+    "file": "eleven/mp3/monty_d07f19c8e37bcd36.mp3"
+   },
+   {
+    "ep": "mon23",
+    "id": "a2",
+    "text": "[excited] मोंटी-money! I made it myself! If everybody had more money, nobody would be poor. Why doesn't the government just print more?",
+    "file": "eleven/mp3/monty_91b6a54cf9d61ba0.mp3"
+   },
+   {
+    "ep": "mon23",
+    "id": "a4",
+    "text": "[proudly] I'll prove it! Tomorrow, every child in the park gets मोंटी-money. Lots and lots!",
+    "file": "eleven/mp3/monty_85ad354d5870ec8b.mp3"
+   },
+   {
+    "ep": "mon23",
+    "id": "b2",
+    "text": "[excited] Round two! A hundred each! Now we're all ten times richer!",
+    "file": "eleven/mp3/monty_306babda16daffa1.mp3"
+   },
+   {
+    "ep": "mon23",
+    "id": "b4",
+    "text": "[shocked] But we had ten times more money!",
+    "file": "eleven/mp3/monty_ff649b0da9eedc0b.mp3"
+   },
+   {
+    "ep": "mon23",
+    "id": "b5",
+    "text": "[in awe] A hundred trillion! And you couldn't even buy a bicycle?",
+    "file": "eleven/mp3/monty_79f72770038c2c49.mp3"
+   },
+   {
+    "ep": "mon23",
+    "id": "b7",
+    "text": "[proudly] I made more of the right thing this time.",
+    "file": "eleven/mp3/monty_9022a23851646b82.mp3"
+   },
+   {
+    "ep": "mon24",
+    "id": "b2",
+    "text": "Is that bad?",
+    "file": "eleven/mp3/monty_70c86c4878a3f392.mp3"
+   },
+   {
+    "ep": "mon24",
+    "id": "b4",
+    "text": "Eleven hundred every month! Can he do it?",
+    "file": "eleven/mp3/monty_f9e9b94d5123588f.mp3"
+   },
+   {
+    "ep": "mon24",
+    "id": "b5",
+    "text": "[happy] Mangoes at the door! भैया, can I ring the bell?",
+    "file": "eleven/mp3/monty_86d61dc767143e3e.mp3"
+   },
+   {
+    "ep": "mon25",
+    "id": "a2",
+    "text": "[curious] Ten aunties. Under the नीम tree. Whispering! It's a secret club.",
+    "file": "eleven/mp3/monty_8897666ae9695be1.mp3"
+   },
+   {
+    "ep": "mon25",
+    "id": "a4",
+    "text": "[shocked] All of it? Five thousand rupees? Mumma's giving our money away!",
+    "file": "eleven/mp3/monty_2609bf541ec2bfa2.mp3"
+   },
+   {
+    "ep": "mon25",
+    "id": "b2",
+    "text": "So the tin is her bank!",
+    "file": "eleven/mp3/monty_a54897ae10588fc4.mp3"
+   },
+   {
+    "ep": "mon25",
+    "id": "b4",
+    "text": "[worried] But what if someone doesn't pay?",
+    "file": "eleven/mp3/monty_14d57ebab801e5c0.mp3"
+   },
+   {
+    "ep": "mon25",
+    "id": "b6",
+    "text": "[excited] I'm starting one too! Five friends, ten rupees each, every Sunday. First, a football. For everybody!",
+    "file": "eleven/mp3/monty_e1cb834c4925ce6c.mp3"
+   }
+  ],
+  "prompt": "[sad] Goodbye, Lucky. I need a mango कुल्फ़ी party for my team.\n\n[shocked] Two five, two five! It's Lucky! मम्मा, how did you get my note?\n\nSo one note did three hundred rupees of work?\n\n[worried] What if I had kept Lucky under my pillow?\n\n[happy] Go on, Lucky! Help three more people. And come home for dinner!\n\n[shocked] Ten thousand? But... my thousand is in there! भैया, is that my money in your hand?\n\nNo. I need mine on Friday. Papa needs his at दिवाली.\n\n[surprised] So I'm helping भैया buy a freezer, and I get paid for it?\n\n[nervous] Everybody wants their money today! What if it runs out?\n\n[happy] Trip money! Thank you, bank. And भैया, one कुल्फ़ी, please. A very, very cold one!\n\n[excited] मोंटी-money! I made it myself! If everybody had more money, nobody would be poor. Why doesn't the government just print more?\n\n[proudly] I'll prove it! Tomorrow, every child in the park gets मोंटी-money. Lots and lots!\n\n[excited] Round two! A hundred each! Now we're all ten times richer!\n\n[shocked] But we had ten times more money!\n\n[in awe] A hundred trillion! And you couldn't even buy a bicycle?\n\n[proudly] I made more of the right thing this time.\n\nIs that bad?\n\nEleven hundred every month! Can he do it?\n\n[happy] Mangoes at the door! भैया, can I ring the bell?\n\n[curious] Ten aunties. Under the नीम tree. Whispering! It's a secret club.\n\n[shocked] All of it? Five thousand rupees? Mumma's giving our money away!\n\nSo the tin is her bank!\n\n[worried] But what if someone doesn't pay?\n\n[excited] I'm starting one too! Five friends, ten rupees each, every Sunday. First, a football. For everybody!"
+ },
+ {
+  "name": "adv_monty2",
+  "role": "monty",
+  "voice_id": "pe9sWdzrBDt7ta7LatPr",
+  "lines": [
+   {
+    "ep": "mon26",
+    "id": "a2",
+    "text": "[excited] Papa tapped the purple one, beep, and we got shoes! No money went out at all!",
+    "file": "eleven/mp3/monty_6a423910ce921ddd.mp3"
+   },
+   {
+    "ep": "mon26",
+    "id": "a4",
+    "text": "[happy] Free shoes! Let's go back. I want a skateboard, a robot, and a drum!",
+    "file": "eleven/mp3/monty_8ae27ed51abcb471.mp3"
+   },
+   {
+    "ep": "mon26",
+    "id": "b1",
+    "text": "[surprised] A loan? We took a loan for shoes?",
+    "file": "eleven/mp3/monty_c7d9f878e96fa1ec.mp3"
+   },
+   {
+    "ep": "mon26",
+    "id": "b4",
+    "text": "And by then, my feet will be too big for them!",
+    "file": "eleven/mp3/monty_fc57c1ef814445e0.mp3"
+   },
+   {
+    "ep": "mon26",
+    "id": "b6",
+    "text": "[proudly] Bill day! I'm the captain of bill day. Nobody forgets when I'm around.",
+    "file": "eleven/mp3/monty_af9c94c8810cd464.mp3"
+   },
+   {
+    "ep": "mon26",
+    "id": "b7",
+    "text": "[warmly] Then, Papa... I don't need the drum. But can we have one small कुल्फ़ी? In cash.",
+    "file": "eleven/mp3/monty_f7985d63dda675cf.mp3"
+   },
+   {
+    "ep": "mon27",
+    "id": "a2",
+    "text": "[sad] Click. Click, click. It's dead! I saved for four weeks for this!",
+    "file": "eleven/mp3/monty_e2d22d2fa93a77c9.mp3"
+   },
+   {
+    "ep": "mon27",
+    "id": "b2",
+    "text": "And these tiny numbers?",
+    "file": "eleven/mp3/monty_c4cc96eb1143d426.mp3"
+   },
+   {
+    "ep": "mon27",
+    "id": "b3",
+    "text": "[worried] But my torch doesn't have a best before.",
+    "file": "eleven/mp3/monty_06c3afd9c00728cc.mp3"
+   },
+   {
+    "ep": "mon27",
+    "id": "b6",
+    "text": "[happy] Three lights! It works! And Uncle, thank you. We'll come again.",
+    "file": "eleven/mp3/monty_5e15c05489713531.mp3"
+   },
+   {
+    "ep": "mon28",
+    "id": "a3",
+    "text": "[happy] Me? Then it's easy. A playground! Forty coins. Everybody say yes!",
+    "file": "eleven/mp3/monty_5a0948b91a9a3696.mp3"
+   },
+   {
+    "ep": "mon28",
+    "id": "b1",
+    "text": "[worried] I'm ten coins short! Can I just say, everybody gets everything?",
+    "file": "eleven/mp3/monty_9965df9bd19b9365.mp3"
+   },
+   {
+    "ep": "mon28",
+    "id": "b3",
+    "text": "So next year, some coins are already gone before I start?",
+    "file": "eleven/mp3/monty_82c093f6e5a5e463.mp3"
+   },
+   {
+    "ep": "mon28",
+    "id": "b5",
+    "text": "[confidently] Lights first. Thirty coins. Then the drain, because it makes babies sick. Forty.",
+    "file": "eleven/mp3/monty_310afe17ddd062a2.mp3"
+   },
+   {
+    "ep": "mon28",
+    "id": "b7",
+    "text": "[excited] Then a smaller playground! One swing, one slide. And we paint the wall ourselves!",
+    "file": "eleven/mp3/monty_2aaa4fed537f6b1e.mp3"
+   },
+   {
+    "ep": "mon29",
+    "id": "b2",
+    "text": "So he gets a quarter of the parathas?",
+    "file": "eleven/mp3/monty_7b8b436a5a4a5ee6.mp3"
+   },
+   {
+    "ep": "mon29",
+    "id": "b3",
+    "text": "[excited] Two thousand! And six for मम्मा!",
+    "file": "eleven/mp3/monty_c68063ca54f6f71b.mp3"
+   },
+   {
+    "ep": "mon29",
+    "id": "b5",
+    "text": "[curious] Do big companies do this?",
+    "file": "eleven/mp3/monty_93d172bc0541e9b2.mp3"
+   },
+   {
+    "ep": "mon30",
+    "id": "a2",
+    "text": "[surprised] It's full! इरा, it's full to the very top!",
+    "file": "eleven/mp3/monty_9495ee93fb64dac0.mp3"
+   },
+   {
+    "ep": "mon30",
+    "id": "a4",
+    "text": "[worried] How? There's no door. There's no lid. There's only... a hammer.",
+    "file": "eleven/mp3/monty_023c6500c414313f.mp3"
+   },
+   {
+    "ep": "mon30",
+    "id": "b1",
+    "text": "[sad] But it's your house! We won't break it. We'll just stop saving.",
+    "file": "eleven/mp3/monty_b144b420d2a9e4fc.mp3"
+   },
+   {
+    "ep": "mon30",
+    "id": "b4",
+    "text": "[excited] A thousand for a bicycle! An old one. I already asked the price in three shops, and I'll keep the bill!",
+    "file": "eleven/mp3/monty_9712c7f25f46ea5c.mp3"
+   },
+   {
+    "ep": "mon30",
+    "id": "b6",
+    "text": "[quietly] But चवन्नी... where will you live now?",
+    "file": "eleven/mp3/monty_fdbd504eeaec2a62.mp3"
+   },
+   {
+    "ep": "mon30",
+    "id": "b8",
+    "text": "[confidently] You're not for buying. You're for starting.",
+    "file": "eleven/mp3/monty_0e18f40479b70ef7.mp3"
+   }
+  ],
+  "prompt": "[excited] Papa tapped the purple one, beep, and we got shoes! No money went out at all!\n\n[happy] Free shoes! Let's go back. I want a skateboard, a robot, and a drum!\n\n[surprised] A loan? We took a loan for shoes?\n\nAnd by then, my feet will be too big for them!\n\n[proudly] Bill day! I'm the captain of bill day. Nobody forgets when I'm around.\n\n[warmly] Then, Papa... I don't need the drum. But can we have one small कुल्फ़ी? In cash.\n\n[sad] Click. Click, click. It's dead! I saved for four weeks for this!\n\nAnd these tiny numbers?\n\n[worried] But my torch doesn't have a best before.\n\n[happy] Three lights! It works! And Uncle, thank you. We'll come again.\n\n[happy] Me? Then it's easy. A playground! Forty coins. Everybody say yes!\n\n[worried] I'm ten coins short! Can I just say, everybody gets everything?\n\nSo next year, some coins are already gone before I start?\n\n[confidently] Lights first. Thirty coins. Then the drain, because it makes babies sick. Forty.\n\n[excited] Then a smaller playground! One swing, one slide. And we paint the wall ourselves!\n\nSo he gets a quarter of the parathas?\n\n[excited] Two thousand! And six for मम्मा!\n\n[curious] Do big companies do this?\n\n[surprised] It's full! इरा, it's full to the very top!\n\n[worried] How? There's no door. There's no lid. There's only... a hammer.\n\n[sad] But it's your house! We won't break it. We'll just stop saving.\n\n[excited] A thousand for a bicycle! An old one. I already asked the price in three shops, and I'll keep the bill!\n\n[quietly] But चवन्नी... where will you live now?\n\n[confidently] You're not for buying. You're for starting."
+ },
+ {
+  "name": "adv_kulfi1",
+  "role": "kulfi",
+  "voice_id": "1htfrMbB2wb5mE8rbDPD",
+  "lines": [
+   {
+    "ep": "mon21",
+    "id": "a3",
+    "text": "[happy] Five small kulfis! Thank you, मोंटी.",
+    "file": "eleven/mp3/kulfi_f1ab32f9f1de9ae4.mp3"
+   },
+   {
+    "ep": "mon21",
+    "id": "k1",
+    "text": "Mangoes! I went straight to Gopal's cart.",
+    "file": "eleven/mp3/kulfi_ca66ed9ce4a0dec2.mp3"
+   },
+   {
+    "ep": "mon22",
+    "id": "a2",
+    "text": "[happy] मोंटी! Look! The bank gave me ten thousand rupees!",
+    "file": "eleven/mp3/kulfi_05a912de373f7882.mp3"
+   },
+   {
+    "ep": "mon22",
+    "id": "a4",
+    "text": "Hmm. Maybe a little bit of it is.",
+    "file": "eleven/mp3/kulfi_695d524cce754255.mp3"
+   },
+   {
+    "ep": "mon22",
+    "id": "k1",
+    "text": "[proudly] I'm buying a freezer! No more melted kulfis in May.",
+    "file": "eleven/mp3/kulfi_178b6361e9f60782.mp3"
+   }
+  ],
+  "prompt": "[happy] Five small kulfis! Thank you, मोंटी.\n\nMangoes! I went straight to Gopal's cart.\n\n[happy] मोंटी! Look! The bank gave me ten thousand rupees!\n\nHmm. Maybe a little bit of it is.\n\n[proudly] I'm buying a freezer! No more melted kulfis in May."
+ },
+ {
+  "name": "adv_ira1",
+  "role": "ira",
+  "voice_id": "8dRG2ER7ThdAWJwK71hG",
+  "lines": [
+   {
+    "ep": "mon21",
+    "id": "i1",
+    "text": "[curious] Today's riddle. A hundred rupee note went out in the morning and came home at night. How many people did it help on the way?",
+    "file": "eleven/mp3/ira_7e0ad5331a2f7b07.mp3"
+   },
+   {
+    "ep": "mon21",
+    "id": "b1",
+    "text": "[surprised] And मम्मा gave it to मोंटी. It went all the way round!",
+    "file": "eleven/mp3/ira_aced351752011219.mp3"
+   },
+   {
+    "ep": "mon21",
+    "id": "b4",
+    "text": "Then should we never save?",
+    "file": "eleven/mp3/ira_453cd88fdba952b8.mp3"
+   },
+   {
+    "ep": "mon21",
+    "id": "t1",
+    "text": "[excited] Pick one thing you bought this week. Draw a circle, and write who got paid, and what they might buy next. How far can you go?",
+    "file": "eleven/mp3/ira_77f827ef59144764.mp3"
+   },
+   {
+    "ep": "mon22",
+    "id": "i1",
+    "text": "[curious] Today's riddle. The bank gives your money to someone else. And still, you can take it back any day. How?",
+    "file": "eleven/mp3/ira_c7d09fd8a7806219.mp3"
+   },
+   {
+    "ep": "mon22",
+    "id": "b2",
+    "text": "And what does the bank get?",
+    "file": "eleven/mp3/ira_f13cc934d0cb0dc0.mp3"
+   },
+   {
+    "ep": "mon22",
+    "id": "b5",
+    "text": "So it's only a problem if everyone gets scared at the same time.",
+    "file": "eleven/mp3/ira_a388c5e3d7a82a56.mp3"
+   },
+   {
+    "ep": "mon22",
+    "id": "t1",
+    "text": "[excited] Play bank at home! Collect ten buttons from your family. Lend seven, keep three ready. What happens if everyone wants theirs back?",
+    "file": "eleven/mp3/ira_2ab1534a27251b56.mp3"
+   },
+   {
+    "ep": "mon23",
+    "id": "a3",
+    "text": "That's... actually a very good question.",
+    "file": "eleven/mp3/ira_34ad21c0d3c4d8a6.mp3"
+   },
+   {
+    "ep": "mon23",
+    "id": "i1",
+    "text": "[curious] Today's riddle. There are five लड्डू. Everyone gets ten times more money. How many लड्डू are there now?",
+    "file": "eleven/mp3/ira_30c2afce00403ecc.mp3"
+   },
+   {
+    "ep": "mon23",
+    "id": "b1",
+    "text": "Everyone paid ten. One लड्डू each. Easy!",
+    "file": "eleven/mp3/ira_4317271b4040f1fe.mp3"
+   },
+   {
+    "ep": "mon23",
+    "id": "b3",
+    "text": "A hundred मोंटी-money for one लड्डू. And everybody still got just one.",
+    "file": "eleven/mp3/ira_3c730ef1ac3fa9fb.mp3"
+   },
+   {
+    "ep": "mon23",
+    "id": "b6",
+    "text": "So to be richer, we don't need more notes. We need more लड्डू!",
+    "file": "eleven/mp3/ira_96112195d3ae130e.mp3"
+   },
+   {
+    "ep": "mon23",
+    "id": "t1",
+    "text": "[excited] Play the लड्डू game with friends and paper money. Play once with ten each, and once with a hundred each. What happens to the price?",
+    "file": "eleven/mp3/ira_d69e34f217657bb6.mp3"
+   },
+   {
+    "ep": "mon24",
+    "id": "a5",
+    "text": "[worried] भैया, wait! There's a tiny word at the end of the line.",
+    "file": "eleven/mp3/ira_241454e5e4236b27.mp3"
+   },
+   {
+    "ep": "mon24",
+    "id": "i1",
+    "text": "[curious] Today's riddle. One man wants five rupees on every hundred. The bank wants ten. Which one costs more?",
+    "file": "eleven/mp3/ira_682da91b269b2d77.mp3"
+   },
+   {
+    "ep": "mon24",
+    "id": "b1",
+    "text": "[shocked] It says... per month!",
+    "file": "eleven/mp3/ira_c35e54c3d3c0df4e.mp3"
+   },
+   {
+    "ep": "mon24",
+    "id": "b3",
+    "text": "Twelve months. Seven thousand, two hundred rupees, just in interest!",
+    "file": "eleven/mp3/ira_1fcf49eb984b37c7.mp3"
+   },
+   {
+    "ep": "mon24",
+    "id": "t1",
+    "text": "[excited] Be a loan detective! Two on a hundred every month, or fifteen on a hundred every year. Which is cheaper? Work it out!",
+    "file": "eleven/mp3/ira_785142b191790cef.mp3"
+   }
+  ],
+  "prompt": "[curious] Today's riddle. A hundred rupee note went out in the morning and came home at night. How many people did it help on the way?\n\n[surprised] And मम्मा gave it to मोंटी. It went all the way round!\n\nThen should we never save?\n\n[excited] Pick one thing you bought this week. Draw a circle, and write who got paid, and what they might buy next. How far can you go?\n\n[curious] Today's riddle. The bank gives your money to someone else. And still, you can take it back any day. How?\n\nAnd what does the bank get?\n\nSo it's only a problem if everyone gets scared at the same time.\n\n[excited] Play bank at home! Collect ten buttons from your family. Lend seven, keep three ready. What happens if everyone wants theirs back?\n\nThat's... actually a very good question.\n\n[curious] Today's riddle. There are five लड्डू. Everyone gets ten times more money. How many लड्डू are there now?\n\nEveryone paid ten. One लड्डू each. Easy!\n\nA hundred मोंटी-money for one लड्डू. And everybody still got just one.\n\nSo to be richer, we don't need more notes. We need more लड्डू!\n\n[excited] Play the लड्डू game with friends and paper money. Play once with ten each, and once with a hundred each. What happens to the price?\n\n[worried] भैया, wait! There's a tiny word at the end of the line.\n\n[curious] Today's riddle. One man wants five rupees on every hundred. The bank wants ten. Which one costs more?\n\n[shocked] It says... per month!\n\nTwelve months. Seven thousand, two hundred rupees, just in interest!\n\n[excited] Be a loan detective! Two on a hundred every month, or fifteen on a hundred every year. Which is cheaper? Work it out!"
+ },
+ {
+  "name": "adv_ira2",
+  "role": "ira",
+  "voice_id": "8dRG2ER7ThdAWJwK71hG",
+  "lines": [
+   {
+    "ep": "mon25",
+    "id": "a3",
+    "text": "Look, they're all putting money in a tin. And now मम्मा is giving the whole tin to मीना Aunty!",
+    "file": "eleven/mp3/ira_40ec5c45df2de688.mp3"
+   },
+   {
+    "ep": "mon25",
+    "id": "i1",
+    "text": "[curious] Today's riddle. Ten friends save a hundred rupees each, every month. How much do they have after six months?",
+    "file": "eleven/mp3/ira_4d1dd135221e5b39.mp3"
+   },
+   {
+    "ep": "mon25",
+    "id": "b1",
+    "text": "Six months. Six thousand rupees!",
+    "file": "eleven/mp3/ira_6bee0c65df4767c3.mp3"
+   },
+   {
+    "ep": "mon25",
+    "id": "b3",
+    "text": "[surprised] It goes back in the tin. So they pay it to themselves!",
+    "file": "eleven/mp3/ira_1988990415b02940.mp3"
+   },
+   {
+    "ep": "mon25",
+    "id": "b5",
+    "text": "[happy] One tin. Ten dreams!",
+    "file": "eleven/mp3/ira_c57de23754df26c5.mp3"
+   },
+   {
+    "ep": "mon25",
+    "id": "t1",
+    "text": "[excited] Start a tin with your family. Everyone puts in the same small amount each week. After a month, vote on one good thing to do with it.",
+    "file": "eleven/mp3/ira_27e393eadf517ac8.mp3"
+   },
+   {
+    "ep": "mon26",
+    "id": "a3",
+    "text": "[curious] Papa, your bank message didn't come. Did they forget to take the money?",
+    "file": "eleven/mp3/ira_a552de54353d2a79.mp3"
+   },
+   {
+    "ep": "mon26",
+    "id": "i1",
+    "text": "[curious] Today's riddle. Two cards look just the same. One spends your own money. One spends somebody else's. Which is which?",
+    "file": "eleven/mp3/ira_e6dc4c587d793f9a.mp3"
+   },
+   {
+    "ep": "mon26",
+    "id": "b2",
+    "text": "And if you forget?",
+    "file": "eleven/mp3/ira_831e07f15c0ccfee.mp3"
+   },
+   {
+    "ep": "mon26",
+    "id": "b3",
+    "text": "[shocked] The shoes were two thousand. After one year, they'd cost almost two thousand, eight hundred and fifty!",
+    "file": "eleven/mp3/ira_20eddd76415a98fe.mp3"
+   },
+   {
+    "ep": "mon26",
+    "id": "b5",
+    "text": "So the small number is there to make you feel safe.",
+    "file": "eleven/mp3/ira_4792aae16165cc2b.mp3"
+   },
+   {
+    "ep": "mon26",
+    "id": "t1",
+    "text": "[excited] Ask a grown up to show you a bill. Can you find the due date? And can you find the total? Never share the card number with anyone!",
+    "file": "eleven/mp3/ira_0ee1da5ec2eadaf5.mp3"
+   },
+   {
+    "ep": "mon27",
+    "id": "a4",
+    "text": "[upset] And he took twenty-five rupees for this water. It says twenty, right here!",
+    "file": "eleven/mp3/ira_567c73e71641a0b3.mp3"
+   },
+   {
+    "ep": "mon27",
+    "id": "i1",
+    "text": "[curious] Today's riddle. It's thin as a leaf, and people throw it away. But it can make a big shopkeeper listen. What is it?",
+    "file": "eleven/mp3/ira_7d318ceb18f24cb9.mp3"
+   },
+   {
+    "ep": "mon27",
+    "id": "b1",
+    "text": "Maximum retail price. The most he can ask!",
+    "file": "eleven/mp3/ira_18e8b3f3e777bf07.mp3"
+   },
+   {
+    "ep": "mon27",
+    "id": "b4",
+    "text": "[happy] The bill! It says, six months warranty!",
+    "file": "eleven/mp3/ira_e946e5d7b62adc58.mp3"
+   },
+   {
+    "ep": "mon27",
+    "id": "b5",
+    "text": "[confidently] Uncle, this torch has a six month warranty. Please repair it, or change it. And the water is twenty rupees, not twenty-five.",
+    "file": "eleven/mp3/ira_8b3a2bbaa386b5a4.mp3"
+   },
+   {
+    "ep": "mon27",
+    "id": "t1",
+    "text": "[excited] Be a label detective! Pick three packets at home. Find the M, R, P, and the best before date on each. Is anything too old?",
+    "file": "eleven/mp3/ira_fb213447264c077d.mp3"
+   }
+  ],
+  "prompt": "Look, they're all putting money in a tin. And now मम्मा is giving the whole tin to मीना Aunty!\n\n[curious] Today's riddle. Ten friends save a hundred rupees each, every month. How much do they have after six months?\n\nSix months. Six thousand rupees!\n\n[surprised] It goes back in the tin. So they pay it to themselves!\n\n[happy] One tin. Ten dreams!\n\n[excited] Start a tin with your family. Everyone puts in the same small amount each week. After a month, vote on one good thing to do with it.\n\n[curious] Papa, your bank message didn't come. Did they forget to take the money?\n\n[curious] Today's riddle. Two cards look just the same. One spends your own money. One spends somebody else's. Which is which?\n\nAnd if you forget?\n\n[shocked] The shoes were two thousand. After one year, they'd cost almost two thousand, eight hundred and fifty!\n\nSo the small number is there to make you feel safe.\n\n[excited] Ask a grown up to show you a bill. Can you find the due date? And can you find the total? Never share the card number with anyone!\n\n[upset] And he took twenty-five rupees for this water. It says twenty, right here!\n\n[curious] Today's riddle. It's thin as a leaf, and people throw it away. But it can make a big shopkeeper listen. What is it?\n\nMaximum retail price. The most he can ask!\n\n[happy] The bill! It says, six months warranty!\n\n[confidently] Uncle, this torch has a six month warranty. Please repair it, or change it. And the water is twenty rupees, not twenty-five.\n\n[excited] Be a label detective! Pick three packets at home. Find the M, R, P, and the best before date on each. Is anything too old?"
+ },
+ {
+  "name": "adv_ira3",
+  "role": "ira",
+  "voice_id": "8dRG2ER7ThdAWJwK71hG",
+  "lines": [
+   {
+    "ep": "mon28",
+    "id": "a4",
+    "text": "[worried] But the street lights are broken. That's thirty. And the drain smells. That's forty more.",
+    "file": "eleven/mp3/ira_ec69e1f8b61c8099.mp3"
+   },
+   {
+    "ep": "mon28",
+    "id": "i1",
+    "text": "[curious] Today's riddle. You have a hundred coins, and a hundred and ten coins of wishes. What would you do?",
+    "file": "eleven/mp3/ira_ea8d001b908bedb6.mp3"
+   },
+   {
+    "ep": "mon28",
+    "id": "b2",
+    "text": "Does the real government borrow too?",
+    "file": "eleven/mp3/ira_5cd132da710ea895.mp3"
+   },
+   {
+    "ep": "mon28",
+    "id": "b4",
+    "text": "Like a road, or a school. Not like a party.",
+    "file": "eleven/mp3/ira_10489dec56d3dafb.mp3"
+   },
+   {
+    "ep": "mon28",
+    "id": "b6",
+    "text": "Thirty coins left. The playground needs forty.",
+    "file": "eleven/mp3/ira_08c9fbcc511b2879.mp3"
+   },
+   {
+    "ep": "mon28",
+    "id": "t1",
+    "text": "[excited] Take twenty buttons and be the minister of your home. Food, school, fun, savings. How many buttons for each? Ask everyone to vote!",
+    "file": "eleven/mp3/ira_4ee3667977b7df06.mp3"
+   },
+   {
+    "ep": "mon29",
+    "id": "i1",
+    "text": "[curious] Today's riddle. The shop needs forty thousand. गोपाल भैया gives ten. What part of the shop is his?",
+    "file": "eleven/mp3/ira_d089c0f0fce47c00.mp3"
+   },
+   {
+    "ep": "mon29",
+    "id": "b1",
+    "text": "Ten out of forty. That's one part in four. A quarter!",
+    "file": "eleven/mp3/ira_c02bfa1ec5c4fba5.mp3"
+   },
+   {
+    "ep": "mon29",
+    "id": "b4",
+    "text": "Then he gets only one thousand. And if there's no profit, nothing at all.",
+    "file": "eleven/mp3/ira_71229e66c1bec479.mp3"
+   },
+   {
+    "ep": "mon29",
+    "id": "b6",
+    "text": "[happy] Look at the line! It goes all the way to the bus stop!",
+    "file": "eleven/mp3/ira_c5bfec03be4f8cb5.mp3"
+   },
+   {
+    "ep": "mon29",
+    "id": "t1",
+    "text": "[excited] Plan a stall with a friend. Who puts in how much? Draw it as a pizza, and cut the profit the same way. Fair?",
+    "file": "eleven/mp3/ira_c7bd5d732122320b.mp3"
+   },
+   {
+    "ep": "mon30",
+    "id": "a3",
+    "text": "[happy] Two years of coins! Now we can open it!",
+    "file": "eleven/mp3/ira_d453c62d6188b3d0.mp3"
+   },
+   {
+    "ep": "mon30",
+    "id": "i1",
+    "text": "[curious] The last riddle. I'm born empty, and I eat all my life. The day I break is my happiest day. Who am I?",
+    "file": "eleven/mp3/ira_f7e6d4c4dd21886c.mp3"
+   },
+   {
+    "ep": "mon30",
+    "id": "b2",
+    "text": "[proudly] Three thousand rupees. We counted it three times!",
+    "file": "eleven/mp3/ira_a57d60a5017f140a.mp3"
+   },
+   {
+    "ep": "mon30",
+    "id": "b3",
+    "text": "Half goes to भरोसा Bank. Fifteen hundred, for the slow snail to grow.",
+    "file": "eleven/mp3/ira_5e75133df5dfaff4.mp3"
+   },
+   {
+    "ep": "mon30",
+    "id": "b5",
+    "text": "And five hundred to share. मीना Aunty's group is buying books for the little ones.",
+    "file": "eleven/mp3/ira_1d1b1fa0219214bd.mp3"
+   },
+   {
+    "ep": "mon30",
+    "id": "b7",
+    "text": "[warmly] It needs a first coin. We thought... it should be you.",
+    "file": "eleven/mp3/ira_25b3af12d645dc10.mp3"
+   },
+   {
+    "ep": "mon30",
+    "id": "t1",
+    "text": "[excited] Start your own गुल्लक today. A jar, a tin, anything! And give the first coin a name. What will you call yours?",
+    "file": "eleven/mp3/ira_ebe46c77daa43255.mp3"
+   }
+  ],
+  "prompt": "[worried] But the street lights are broken. That's thirty. And the drain smells. That's forty more.\n\n[curious] Today's riddle. You have a hundred coins, and a hundred and ten coins of wishes. What would you do?\n\nDoes the real government borrow too?\n\nLike a road, or a school. Not like a party.\n\nThirty coins left. The playground needs forty.\n\n[excited] Take twenty buttons and be the minister of your home. Food, school, fun, savings. How many buttons for each? Ask everyone to vote!\n\n[curious] Today's riddle. The shop needs forty thousand. गोपाल भैया gives ten. What part of the shop is his?\n\nTen out of forty. That's one part in four. A quarter!\n\nThen he gets only one thousand. And if there's no profit, nothing at all.\n\n[happy] Look at the line! It goes all the way to the bus stop!\n\n[excited] Plan a stall with a friend. Who puts in how much? Draw it as a pizza, and cut the profit the same way. Fair?\n\n[happy] Two years of coins! Now we can open it!\n\n[curious] The last riddle. I'm born empty, and I eat all my life. The day I break is my happiest day. Who am I?\n\n[proudly] Three thousand rupees. We counted it three times!\n\nHalf goes to भरोसा Bank. Fifteen hundred, for the slow snail to grow.\n\nAnd five hundred to share. मीना Aunty's group is buying books for the little ones.\n\n[warmly] It needs a first coin. We thought... it should be you.\n\n[excited] Start your own गुल्लक today. A jar, a tin, anything! And give the first coin a name. What will you call yours?"
+ },
+ {
+  "name": "adv_chavanni1",
+  "role": "chavanni",
+  "voice_id": "CoRX18vLH4ECCar4SylJ",
+  "lines": [
+   {
+    "ep": "mon21",
+    "id": "c1",
+    "text": "[happy] A travelling note! Oh, I miss those days. I once crossed the whole city in one afternoon. Come, let's follow Lucky!",
+    "file": "eleven/mp3/chavanni_f02106cf3d5fd381.mp3"
+   },
+   {
+    "ep": "mon21",
+    "id": "c2",
+    "text": "You gave it to कुल्फ़ी वाला भैया. And what did he need, to make more कुल्फ़ी?",
+    "file": "eleven/mp3/chavanni_491501058b8a376c.mp3"
+   },
+   {
+    "ep": "mon21",
+    "id": "c3",
+    "text": "Every time it moved, somebody got paid, and somebody got what they needed. What you spend is what another person earns.",
+    "file": "eleven/mp3/chavanni_95f992bbb13429fd.mp3"
+   },
+   {
+    "ep": "mon21",
+    "id": "c4",
+    "text": "[proudly] In one day! That's why the whole country counts money as it moves. All the things made and sold in a year. It's called G, D, P.",
+    "file": "eleven/mp3/chavanni_8e767d207a98af32.mp3"
+   },
+   {
+    "ep": "mon21",
+    "id": "c5",
+    "text": "Then no कुल्फ़ी for your team. No mangoes sold. No lunch for गोपाल. When everyone stops spending at once, everyone earns less.",
+    "file": "eleven/mp3/chavanni_8c68306427162aea.mp3"
+   },
+   {
+    "ep": "mon21",
+    "id": "c6",
+    "text": "Save, of course! But save in a bank, not under a pillow. The bank lends it out, and it keeps on moving.",
+    "file": "eleven/mp3/chavanni_a11452952c6945d9.mp3"
+   },
+   {
+    "ep": "mon21",
+    "id": "w1",
+    "text": "Money Words! Income: money you earn. Spending: money that becomes someone's income. G, D, P: everything a country makes in a year.",
+    "file": "eleven/mp3/chavanni_32810ee8f7241563.mp3"
+   },
+   {
+    "ep": "mon21",
+    "id": "z1",
+    "text": "Money is like a river. It helps the most when it flows.",
+    "file": "eleven/mp3/chavanni_cd60971f32ace600.mp3"
+   },
+   {
+    "ep": "mon22",
+    "id": "c1",
+    "text": "[smugly] You thought your thousand was sleeping in a drawer? With a tiny blanket? Oh, मोंटी. Your money has a job!",
+    "file": "eleven/mp3/chavanni_b6035359eea8c20a.mp3"
+   },
+   {
+    "ep": "mon22",
+    "id": "c2",
+    "text": "Ten people each put in a thousand rupees. That's ten thousand. Will all ten come to take it out on the very same day?",
+    "file": "eleven/mp3/chavanni_234cef3b3abdffb3.mp3"
+   },
+   {
+    "ep": "mon22",
+    "id": "c3",
+    "text": "So the bank keeps some ready, for whoever comes. The rest, it lends to people who have a good plan.",
+    "file": "eleven/mp3/chavanni_e3d3c758e1652136.mp3"
+   },
+   {
+    "ep": "mon22",
+    "id": "c4",
+    "text": "He pays the bank, say, ten rupees on every hundred. The bank pays you about four. The six in the middle pay for the guard, the lights, and the lady at the counter.",
+    "file": "eleven/mp3/chavanni_da6469e3bfca9fbb.mp3"
+   },
+   {
+    "ep": "mon22",
+    "id": "c5",
+    "text": "Exactly! And you didn't even have to get up.",
+    "file": "eleven/mp3/chavanni_fa40574c3a9997ac.mp3"
+   },
+   {
+    "ep": "mon22",
+    "id": "w1",
+    "text": "Money Words! Loan: money you borrow and pay back. Reserve: money kept ready. Reserve Bank: the bank that looks after all the banks.",
+    "file": "eleven/mp3/chavanni_5d72bc877c26e90f.mp3"
+   }
+  ],
+  "prompt": "[happy] A travelling note! Oh, I miss those days. I once crossed the whole city in one afternoon. Come, let's follow Lucky!\n\nYou gave it to कुल्फ़ी वाला भैया. And what did he need, to make more कुल्फ़ी?\n\nEvery time it moved, somebody got paid, and somebody got what they needed. What you spend is what another person earns.\n\n[proudly] In one day! That's why the whole country counts money as it moves. All the things made and sold in a year. It's called G, D, P.\n\nThen no कुल्फ़ी for your team. No mangoes sold. No lunch for गोपाल. When everyone stops spending at once, everyone earns less.\n\nSave, of course! But save in a bank, not under a pillow. The bank lends it out, and it keeps on moving.\n\nMoney Words! Income: money you earn. Spending: money that becomes someone's income. G, D, P: everything a country makes in a year.\n\nMoney is like a river. It helps the most when it flows.\n\n[smugly] You thought your thousand was sleeping in a drawer? With a tiny blanket? Oh, मोंटी. Your money has a job!\n\nTen people each put in a thousand rupees. That's ten thousand. Will all ten come to take it out on the very same day?\n\nSo the bank keeps some ready, for whoever comes. The rest, it lends to people who have a good plan.\n\nHe pays the bank, say, ten rupees on every hundred. The bank pays you about four. The six in the middle pay for the guard, the lights, and the lady at the counter.\n\nExactly! And you didn't even have to get up.\n\nMoney Words! Loan: money you borrow and pay back. Reserve: money kept ready. Reserve Bank: the bank that looks after all the banks."
+ },
+ {
+  "name": "adv_chavanni2",
+  "role": "chavanni",
+  "voice_id": "CoRX18vLH4ECCar4SylJ",
+  "lines": [
+   {
+    "ep": "mon22",
+    "id": "z1",
+    "text": "Your savings don't sleep. They go to work, and come home.",
+    "file": "eleven/mp3/chavanni_e495f9f19e79a3bb.mp3"
+   },
+   {
+    "ep": "mon23",
+    "id": "c1",
+    "text": "[happy] Print more! Kings tried it. Whole countries tried it. Now मोंटी will try it. Quick, somebody bring me a good seat!",
+    "file": "eleven/mp3/chavanni_635f350c98afd200.mp3"
+   },
+   {
+    "ep": "mon23",
+    "id": "c2",
+    "text": "And the very same five लड्डू. When there's more money, but not more things, prices simply climb up to meet it.",
+    "file": "eleven/mp3/chavanni_637a7b791683312c.mp3"
+   },
+   {
+    "ep": "mon23",
+    "id": "c3",
+    "text": "It really happened. In Zimbabwe, they printed so much that they made a note for one hundred trillion dollars. It could hardly buy a week's bus rides.",
+    "file": "eleven/mp3/chavanni_df9835f249fcd78f.mp3"
+   },
+   {
+    "ep": "mon23",
+    "id": "c4",
+    "text": "That's why our Reserve Bank is so careful. It tries to have enough new money for the new things we make. Not much more, and not much less.",
+    "file": "eleven/mp3/chavanni_32fc0d10e5faaf96.mp3"
+   },
+   {
+    "ep": "mon23",
+    "id": "c5",
+    "text": "[happy] More लड्डू, more schools, more doctors, more bicycles. That's real wealth, इरा. Money only helps us share it.",
+    "file": "eleven/mp3/chavanni_457f9eca2ed7bc6d.mp3"
+   },
+   {
+    "ep": "mon23",
+    "id": "w1",
+    "text": "Money Words! Central bank: the bank that makes a country's notes. Hyperinflation: prices rising terribly fast. Wealth: the useful things we have and make.",
+    "file": "eleven/mp3/chavanni_8add035266aae348.mp3"
+   },
+   {
+    "ep": "mon23",
+    "id": "z1",
+    "text": "Don't print more notes. Make more लड्डू.",
+    "file": "eleven/mp3/chavanni_5359e0c41b11a019.mp3"
+   },
+   {
+    "ep": "mon24",
+    "id": "c1",
+    "text": "[upset] I know that silk shirt! He tried that on Nani's brother in nineteen eighty-eight. Read him the tiny word, इरा. Loudly!",
+    "file": "eleven/mp3/chavanni_9ac33c83eec9b9d4.mp3"
+   },
+   {
+    "ep": "mon24",
+    "id": "c2",
+    "text": "Let's see. Five on a hundred, on twelve thousand, is six hundred rupees. Every single month.",
+    "file": "eleven/mp3/chavanni_0b1c517e860daab8.mp3"
+   },
+   {
+    "ep": "mon24",
+    "id": "c3",
+    "text": "And the bank? Ten on a hundred, for the whole year. That's one thousand two hundred.",
+    "file": "eleven/mp3/chavanni_158e8f7090f97545.mp3"
+   },
+   {
+    "ep": "mon24",
+    "id": "c4",
+    "text": "Thirteen thousand two hundred, in twelve parts. About eleven hundred a month. That's called an instalment. A real bank's sum is a little different, but close.",
+    "file": "eleven/mp3/chavanni_a39b35701f45cd38.mp3"
+   },
+   {
+    "ep": "mon24",
+    "id": "c5",
+    "text": "That's a good loan. It helps you earn more than it costs. A loan just to show off only eats.",
+    "file": "eleven/mp3/chavanni_4dbeaa290d298ffe.mp3"
+   }
+  ],
+  "prompt": "Your savings don't sleep. They go to work, and come home.\n\n[happy] Print more! Kings tried it. Whole countries tried it. Now मोंटी will try it. Quick, somebody bring me a good seat!\n\nAnd the very same five लड्डू. When there's more money, but not more things, prices simply climb up to meet it.\n\nIt really happened. In Zimbabwe, they printed so much that they made a note for one hundred trillion dollars. It could hardly buy a week's bus rides.\n\nThat's why our Reserve Bank is so careful. It tries to have enough new money for the new things we make. Not much more, and not much less.\n\n[happy] More लड्डू, more schools, more doctors, more bicycles. That's real wealth, इरा. Money only helps us share it.\n\nMoney Words! Central bank: the bank that makes a country's notes. Hyperinflation: prices rising terribly fast. Wealth: the useful things we have and make.\n\nDon't print more notes. Make more लड्डू.\n\n[upset] I know that silk shirt! He tried that on Nani's brother in nineteen eighty-eight. Read him the tiny word, इरा. Loudly!\n\nLet's see. Five on a hundred, on twelve thousand, is six hundred rupees. Every single month.\n\nAnd the bank? Ten on a hundred, for the whole year. That's one thousand two hundred.\n\nThirteen thousand two hundred, in twelve parts. About eleven hundred a month. That's called an instalment. A real bank's sum is a little different, but close.\n\nThat's a good loan. It helps you earn more than it costs. A loan just to show off only eats."
+ },
+ {
+  "name": "adv_chavanni3",
+  "role": "chavanni",
+  "voice_id": "CoRX18vLH4ECCar4SylJ",
+  "lines": [
+   {
+    "ep": "mon24",
+    "id": "w1",
+    "text": "Money Words! Interest rate: the price of borrowing. Instalment: a part you pay every month. Collateral: something you promise in case you can't pay.",
+    "file": "eleven/mp3/chavanni_b95290432a6eba64.mp3"
+   },
+   {
+    "ep": "mon24",
+    "id": "z1",
+    "text": "Read the tiny line. It has the biggest teeth.",
+    "file": "eleven/mp3/chavanni_2c2ccb9dd7267c3e.mp3"
+   },
+   {
+    "ep": "mon25",
+    "id": "c1",
+    "text": "[happy] A tin full of coins, under a tree? That's my kind of party! Don't spy on them, मोंटी. Sit down, and count with me.",
+    "file": "eleven/mp3/chavanni_6551e06ba9b8d9e9.mp3"
+   },
+   {
+    "ep": "mon25",
+    "id": "c2",
+    "text": "Ten women, a hundred rupees each. That's a thousand a month.",
+    "file": "eleven/mp3/chavanni_6a9b6dfe21c89132.mp3"
+   },
+   {
+    "ep": "mon25",
+    "id": "c3",
+    "text": "With a small interest too. One rupee on every hundred, each month. And guess who gets that interest?",
+    "file": "eleven/mp3/chavanni_71955407d537158b.mp3"
+   },
+   {
+    "ep": "mon25",
+    "id": "w1",
+    "text": "Money Words! Self help group: friends who save and lend together. Credit: money you can use now and pay back later. Trust: the reason it works.",
+    "file": "eleven/mp3/chavanni_1522a0a9e8ed4edf.mp3"
+   },
+   {
+    "ep": "mon25",
+    "id": "z1",
+    "text": "Small coins, held together, can do big things.",
+    "file": "eleven/mp3/chavanni_82d85f3cbdc71781.mp3"
+   },
+   {
+    "ep": "mon26",
+    "id": "c1",
+    "text": "[smugly] Free shoes? Oh ho ho! In my whole long life, I have never met a free shoe. Bring me those two cards!",
+    "file": "eleven/mp3/chavanni_92ff1a95d5b420fa.mp3"
+   },
+   {
+    "ep": "mon26",
+    "id": "c2",
+    "text": "The blue one says debit. It's like a tiny door to Papa's own savings. Tap, and his money leaves, right now.",
+    "file": "eleven/mp3/chavanni_776a44909203e6b2.mp3"
+   },
+   {
+    "ep": "mon26",
+    "id": "c3",
+    "text": "The purple one says credit. Tap, and the bank pays for you. It's a loan, dressed up as a card!",
+    "file": "eleven/mp3/chavanni_34e91c085c65a229.mp3"
+   },
+   {
+    "ep": "mon26",
+    "id": "c4",
+    "text": "[upset] Then the purple card shows its teeth! Three rupees on every hundred. Every month. And interest on the interest, too.",
+    "file": "eleven/mp3/chavanni_079d64b442a883b2.mp3"
+   },
+   {
+    "ep": "mon26",
+    "id": "c5",
+    "text": "Smart girl. Cash is easy to feel. When it leaves your hand, your heart says, ouch! A card never says ouch. So you must.",
+    "file": "eleven/mp3/chavanni_19fd6931c284daf4.mp3"
+   },
+   {
+    "ep": "mon26",
+    "id": "w1",
+    "text": "Money Words! Debit card: spends your own money now. Credit card: borrows from the bank until bill day. Due date: the last day to pay.",
+    "file": "eleven/mp3/chavanni_23457a75426e9a89.mp3"
+   },
+   {
+    "ep": "mon26",
+    "id": "z1",
+    "text": "Tap with your finger. But first, tap with your head.",
+    "file": "eleven/mp3/chavanni_bad5e8eca1e88cf1.mp3"
+   },
+   {
+    "ep": "mon27",
+    "id": "c1",
+    "text": "[proudly] Sold is sold? Ha! I've heard that one since before your Papa was born. Children, you have something stronger than a loud voice. You have rights!",
+    "file": "eleven/mp3/chavanni_605cb0bf1278e35d.mp3"
+   }
+  ],
+  "prompt": "Money Words! Interest rate: the price of borrowing. Instalment: a part you pay every month. Collateral: something you promise in case you can't pay.\n\nRead the tiny line. It has the biggest teeth.\n\n[happy] A tin full of coins, under a tree? That's my kind of party! Don't spy on them, मोंटी. Sit down, and count with me.\n\nTen women, a hundred rupees each. That's a thousand a month.\n\nWith a small interest too. One rupee on every hundred, each month. And guess who gets that interest?\n\nMoney Words! Self help group: friends who save and lend together. Credit: money you can use now and pay back later. Trust: the reason it works.\n\nSmall coins, held together, can do big things.\n\n[smugly] Free shoes? Oh ho ho! In my whole long life, I have never met a free shoe. Bring me those two cards!\n\nThe blue one says debit. It's like a tiny door to Papa's own savings. Tap, and his money leaves, right now.\n\nThe purple one says credit. Tap, and the bank pays for you. It's a loan, dressed up as a card!\n\n[upset] Then the purple card shows its teeth! Three rupees on every hundred. Every month. And interest on the interest, too.\n\nSmart girl. Cash is easy to feel. When it leaves your hand, your heart says, ouch! A card never says ouch. So you must.\n\nMoney Words! Debit card: spends your own money now. Credit card: borrows from the bank until bill day. Due date: the last day to pay.\n\nTap with your finger. But first, tap with your head.\n\n[proudly] Sold is sold? Ha! I've heard that one since before your Papa was born. Children, you have something stronger than a loud voice. You have rights!"
+ },
+ {
+  "name": "adv_chavanni4",
+  "role": "chavanni",
+  "voice_id": "CoRX18vLH4ECCar4SylJ",
+  "lines": [
+   {
+    "ep": "mon27",
+    "id": "c2",
+    "text": "First, turn the bottle around. See the letters? M, R, P.",
+    "file": "eleven/mp3/chavanni_687e2c18b7845ae7.mp3"
+   },
+   {
+    "ep": "mon27",
+    "id": "c3",
+    "text": "Less, he may ask. More, he may not. That's the law, for every packed thing in India.",
+    "file": "eleven/mp3/chavanni_5d2c23394c9d4b17.mp3"
+   },
+   {
+    "ep": "mon27",
+    "id": "c4",
+    "text": "The date. Best before! Always look, for milk, for medicine, for biscuits. Old things can make you sick.",
+    "file": "eleven/mp3/chavanni_68010b63deaa4cc9.mp3"
+   },
+   {
+    "ep": "mon27",
+    "id": "c5",
+    "text": "No. It has something better. What did he give you with it?",
+    "file": "eleven/mp3/chavanni_1824585f456ae1f1.mp3"
+   },
+   {
+    "ep": "mon27",
+    "id": "c6",
+    "text": "A bill is a shop's promise on paper. Without it, it's your word against his. With it, he has to listen.",
+    "file": "eleven/mp3/chavanni_6c255ff70eb6de4d.mp3"
+   },
+   {
+    "ep": "mon27",
+    "id": "w1",
+    "text": "Money Words! M, R, P: the most a shop can charge. Warranty: a promise to repair or replace. Consumer: anyone who buys. That's you!",
+    "file": "eleven/mp3/chavanni_15a188baf6a04c71.mp3"
+   },
+   {
+    "ep": "mon27",
+    "id": "z1",
+    "text": "Keep the bill. It's small, but it remembers.",
+    "file": "eleven/mp3/chavanni_a0ad809c0c3112ae.mp3"
+   },
+   {
+    "ep": "mon28",
+    "id": "c1",
+    "text": "[happy] Minister मोंटी! Oh, I like the sound of that. Sit up straight, sir. The real minister does this for the whole country, on the first of February!",
+    "file": "eleven/mp3/chavanni_353cd4e2aa873392.mp3"
+   },
+   {
+    "ep": "mon28",
+    "id": "c2",
+    "text": "You can say it. But the tin won't. You have three roads, minister. Drop something, make it smaller, or borrow.",
+    "file": "eleven/mp3/chavanni_442f6a97f7924bcc.mp3"
+   },
+   {
+    "ep": "mon28",
+    "id": "c3",
+    "text": "Almost every year. When it spends more than it earns, the gap is called a deficit. It borrows to fill it, and pays interest on it.",
+    "file": "eleven/mp3/chavanni_cfe040cc41ae7607.mp3"
+   },
+   {
+    "ep": "mon28",
+    "id": "c4",
+    "text": "Yes. A big part of the country's money goes to pay interest on old loans. So a wise minister borrows for things that help for many years.",
+    "file": "eleven/mp3/chavanni_7e2890b62e6ada2a.mp3"
+   },
+   {
+    "ep": "mon28",
+    "id": "c5",
+    "text": "Exactly. Now, minister. Who needs your help the most? Don't look at who shouts the loudest. Look for who's quiet.",
+    "file": "eleven/mp3/chavanni_2207831def139c7f.mp3"
+   },
+   {
+    "ep": "mon28",
+    "id": "w1",
+    "text": "Money Words! Revenue: money the government gets. Deficit: spending more than you get. Public goods: things everyone can use, like street lights.",
+    "file": "eleven/mp3/chavanni_1d541f991eeaa268.mp3"
+   },
+   {
+    "ep": "mon28",
+    "id": "z1",
+    "text": "A budget shows what you care about. In numbers.",
+    "file": "eleven/mp3/chavanni_49afcc1736b29a8f.mp3"
+   },
+   {
+    "ep": "mon29",
+    "id": "c1",
+    "text": "[happy] A shop! With a window! I was there when you were cooking eight tiffins, and burning two. Sit, sit. Let's cut this kitchen like a pizza.",
+    "file": "eleven/mp3/chavanni_04cd54b9141c2c89.mp3"
+   }
+  ],
+  "prompt": "First, turn the bottle around. See the letters? M, R, P.\n\nLess, he may ask. More, he may not. That's the law, for every packed thing in India.\n\nThe date. Best before! Always look, for milk, for medicine, for biscuits. Old things can make you sick.\n\nNo. It has something better. What did he give you with it?\n\nA bill is a shop's promise on paper. Without it, it's your word against his. With it, he has to listen.\n\nMoney Words! M, R, P: the most a shop can charge. Warranty: a promise to repair or replace. Consumer: anyone who buys. That's you!\n\nKeep the bill. It's small, but it remembers.\n\n[happy] Minister मोंटी! Oh, I like the sound of that. Sit up straight, sir. The real minister does this for the whole country, on the first of February!\n\nYou can say it. But the tin won't. You have three roads, minister. Drop something, make it smaller, or borrow.\n\nAlmost every year. When it spends more than it earns, the gap is called a deficit. It borrows to fill it, and pays interest on it.\n\nYes. A big part of the country's money goes to pay interest on old loans. So a wise minister borrows for things that help for many years.\n\nExactly. Now, minister. Who needs your help the most? Don't look at who shouts the loudest. Look for who's quiet.\n\nMoney Words! Revenue: money the government gets. Deficit: spending more than you get. Public goods: things everyone can use, like street lights.\n\nA budget shows what you care about. In numbers.\n\n[happy] A shop! With a window! I was there when you were cooking eight tiffins, and burning two. Sit, sit. Let's cut this kitchen like a pizza."
+ },
+ {
+  "name": "adv_chavanni5",
+  "role": "chavanni",
+  "voice_id": "CoRX18vLH4ECCar4SylJ",
+  "lines": [
+   {
+    "ep": "mon29",
+    "id": "c2",
+    "text": "So मम्मा owns three parts, and गोपाल owns one. That part is called a share. He's a partner now.",
+    "file": "eleven/mp3/chavanni_583dc0d5b8283e89.mp3"
+   },
+   {
+    "ep": "mon29",
+    "id": "c3",
+    "text": "A quarter of the profit! If the shop makes eight thousand in a month, how much is his?",
+    "file": "eleven/mp3/chavanni_ccb8b433b337e955.mp3"
+   },
+   {
+    "ep": "mon29",
+    "id": "c4",
+    "text": "And in a bad month, with only four thousand?",
+    "file": "eleven/mp3/chavanni_6208c817d3446a5f.mp3"
+   },
+   {
+    "ep": "mon29",
+    "id": "c5",
+    "text": "That's the difference. A loan must be paid back, rain or shine. A partner shares the sunshine, and the rain too.",
+    "file": "eleven/mp3/chavanni_acfcee9efb48d18d.mp3"
+   },
+   {
+    "ep": "mon29",
+    "id": "c6",
+    "text": "[in awe] They cut themselves into crores of tiny shares! People buy and sell them in the share market. Prices go up, and prices go down. Nobody can promise which.",
+    "file": "eleven/mp3/chavanni_7cb6fc9556e2f80e.mp3"
+   },
+   {
+    "ep": "mon29",
+    "id": "w1",
+    "text": "Money Words! Share: a part of a business you own. Partner: someone who shares profit and loss. Capital: money to start or grow a business.",
+    "file": "eleven/mp3/chavanni_d6f3d02e0f2f958c.mp3"
+   },
+   {
+    "ep": "mon29",
+    "id": "z1",
+    "text": "Share the work, share the risk, share the लड्डू.",
+    "file": "eleven/mp3/chavanni_b9677004df3e2ef7.mp3"
+   },
+   {
+    "ep": "mon30",
+    "id": "c1",
+    "text": "[happy] A गुल्लक, of course! Why such long faces? I've been waiting for this day since the first ting.",
+    "file": "eleven/mp3/chavanni_044f6722fffaca13.mp3"
+   },
+   {
+    "ep": "mon30",
+    "id": "c2",
+    "text": "[warmly] मोंटी, मोंटी. A गुल्लक isn't made to be kept. It's made to become something. Go on. Together. One, two, three!",
+    "file": "eleven/mp3/chavanni_736152e5253b02c3.mp3"
+   },
+   {
+    "ep": "mon30",
+    "id": "c3",
+    "text": "And now, my students, the last lesson. What will you do with it? I won't say a word. You tell me.",
+    "file": "eleven/mp3/chavanni_77821cf88359a723.mp3"
+   },
+   {
+    "ep": "mon30",
+    "id": "c4",
+    "text": "[proudly] Save, spend, share. You waited. You compared. You read the tiny line. Oh, I'm so shiny with pride, I could light up the street!",
+    "file": "eleven/mp3/chavanni_0315da8df10378b8.mp3"
+   },
+   {
+    "ep": "mon30",
+    "id": "c5",
+    "text": "[quietly] Me? I'm only twenty-five पैसे. I haven't bought anything since two thousand and eleven.",
+    "file": "eleven/mp3/chavanni_c4058023e822706b.mp3"
+   },
+   {
+    "ep": "mon30",
+    "id": "w1",
+    "text": "The last Money Words! Save, for tomorrow. Spend, for today. Share, for each other.",
+    "file": "eleven/mp3/chavanni_3b9dd32f32f01fa4.mp3"
+   },
+   {
+    "ep": "mon30",
+    "id": "z1",
+    "text": "[happy] मैं चलती नहीं, but you do. So go, little ones. Go and do good things.",
+    "file": "eleven/mp3/chavanni_6780d2b69a3aa7fd.mp3"
+   }
+  ],
+  "prompt": "So मम्मा owns three parts, and गोपाल owns one. That part is called a share. He's a partner now.\n\nA quarter of the profit! If the shop makes eight thousand in a month, how much is his?\n\nAnd in a bad month, with only four thousand?\n\nThat's the difference. A loan must be paid back, rain or shine. A partner shares the sunshine, and the rain too.\n\n[in awe] They cut themselves into crores of tiny shares! People buy and sell them in the share market. Prices go up, and prices go down. Nobody can promise which.\n\nMoney Words! Share: a part of a business you own. Partner: someone who shares profit and loss. Capital: money to start or grow a business.\n\nShare the work, share the risk, share the लड्डू.\n\n[happy] A गुल्लक, of course! Why such long faces? I've been waiting for this day since the first ting.\n\n[warmly] मोंटी, मोंटी. A गुल्लक isn't made to be kept. It's made to become something. Go on. Together. One, two, three!\n\nAnd now, my students, the last lesson. What will you do with it? I won't say a word. You tell me.\n\n[proudly] Save, spend, share. You waited. You compared. You read the tiny line. Oh, I'm so shiny with pride, I could light up the street!\n\n[quietly] Me? I'm only twenty-five पैसे. I haven't bought anything since two thousand and eleven.\n\nThe last Money Words! Save, for tomorrow. Spend, for today. Share, for each other.\n\n[happy] मैं चलती नहीं, but you do. So go, little ones. Go and do good things."
+ },
+ {
+  "name": "adv_gopal1",
+  "role": "gopal",
+  "voice_id": "zlvqxeu0WzePzGSt6rzn",
+  "lines": [
+   {
+    "ep": "mon21",
+    "id": "g1",
+    "text": "And I was hungry! I bought my lunch from your mother's kitchen.",
+    "file": "eleven/mp3/gopal_82a7e9c3f6655956.mp3"
+   },
+   {
+    "ep": "mon24",
+    "id": "a2",
+    "text": "[happy] A cycle cart! I could sell in four colonies, not just one. But it costs twelve thousand rupees.",
+    "file": "eleven/mp3/gopal_9ee792b231ae6fb6.mp3"
+   },
+   {
+    "ep": "mon24",
+    "id": "a4",
+    "text": "[excited] Only five! And the bank wants ten! Where do I sign?",
+    "file": "eleven/mp3/gopal_5ee5c0774dd97c62.mp3"
+   },
+   {
+    "ep": "mon24",
+    "id": "g1",
+    "text": "[shocked] Six times less! And I almost gave him my thumb!",
+    "file": "eleven/mp3/gopal_432ab3dd8f7ca599.mp3"
+   },
+   {
+    "ep": "mon24",
+    "id": "g2",
+    "text": "[proudly] With four colonies, I'll earn two thousand more each month. I can pay the bank, and still keep nine hundred.",
+    "file": "eleven/mp3/gopal_2896218dee48ab5b.mp3"
+   },
+   {
+    "ep": "mon24",
+    "id": "g3",
+    "text": "[happy] Ring it, मोंटी! And इरा, for you, one mango. Interest free!",
+    "file": "eleven/mp3/gopal_fb2923f1b1993823.mp3"
+   },
+   {
+    "ep": "mon29",
+    "id": "a4",
+    "text": "[happy] दीदी, I have ten thousand. Take it. I don't want interest. I want... a piece of the kitchen!",
+    "file": "eleven/mp3/gopal_7a4b098d665570c9.mp3"
+   },
+   {
+    "ep": "mon29",
+    "id": "g1",
+    "text": "[proudly] It's my kitchen too, दीदी! I told everyone at the हाट. A tiffin with every kilo of mangoes!",
+    "file": "eleven/mp3/gopal_b344411a957b6f19.mp3"
+   }
+  ],
+  "prompt": "And I was hungry! I bought my lunch from your mother's kitchen.\n\n[happy] A cycle cart! I could sell in four colonies, not just one. But it costs twelve thousand rupees.\n\n[excited] Only five! And the bank wants ten! Where do I sign?\n\n[shocked] Six times less! And I almost gave him my thumb!\n\n[proudly] With four colonies, I'll earn two thousand more each month. I can pay the bank, and still keep nine hundred.\n\n[happy] Ring it, मोंटी! And इरा, for you, one mango. Interest free!\n\n[happy] दीदी, I have ten thousand. Take it. I don't want interest. I want... a piece of the kitchen!\n\n[proudly] It's my kitchen too, दीदी! I told everyone at the हाट. A tiffin with every kilo of mangoes!"
+ },
+ {
+  "name": "adv_mumma1",
+  "role": "mumma",
+  "voice_id": "k7VpLNbNlTind1DBkWwD",
+  "lines": [
+   {
+    "ep": "mon22",
+    "id": "m1",
+    "text": "[warmly] Breathe, मोंटी. The Reserve Bank watches over all the banks, and can help them with cash. And our savings are insured by law, up to a limit.",
+    "file": "eleven/mp3/mumma_106a5123a0cd8273.mp3"
+   },
+   {
+    "ep": "mon23",
+    "id": "m1",
+    "text": "[happy] Twenty लड्डू! Who's hungry?",
+    "file": "eleven/mp3/mumma_8ea6883813843d21.mp3"
+   },
+   {
+    "ep": "mon25",
+    "id": "m1",
+    "text": "[surprised] And who are these two spies behind the tree? Come, come. It's no secret. This is our savings group.",
+    "file": "eleven/mp3/mumma_15dc03cda02c12bd.mp3"
+   },
+   {
+    "ep": "mon25",
+    "id": "m2",
+    "text": "[warmly] मीना stitches beautiful blouses, all by hand. With a sewing machine, she could stitch five times as many. But a big loan needs papers and land. She has neither.",
+    "file": "eleven/mp3/mumma_1dc841881004e35e.mp3"
+   },
+   {
+    "ep": "mon25",
+    "id": "m3",
+    "text": "Yes. We all know her. We all sign the notebook. She takes five thousand, and pays it back bit by bit.",
+    "file": "eleven/mp3/mumma_7a69806f4e95dad7.mp3"
+   },
+   {
+    "ep": "mon25",
+    "id": "m4",
+    "text": "Then nine friends come home, with tea, and ask what's wrong. It's very hard to run away from nine friends.",
+    "file": "eleven/mp3/mumma_1d279f290115c49c.mp3"
+   },
+   {
+    "ep": "mon25",
+    "id": "m5",
+    "text": "[proudly] And now भरोसा Bank has seen our notebook. They want to lend to the whole group! Next, Salma's pickles.",
+    "file": "eleven/mp3/mumma_d89efaa949106388.mp3"
+   },
+   {
+    "ep": "mon27",
+    "id": "m1",
+    "text": "[warmly] There's also a helpline, भैया. One, nine, one, five. The National Consumer Helpline. They're very polite. Shall we ask them together?",
+    "file": "eleven/mp3/mumma_22b979396b8507df.mp3"
+   },
+   {
+    "ep": "mon29",
+    "id": "a3",
+    "text": "[excited] It's time. There's a small shop on the corner. Two stoves, a big window. I need forty thousand rupees. I've saved thirty.",
+    "file": "eleven/mp3/mumma_85c762fcaaecb102.mp3"
+   },
+   {
+    "ep": "mon29",
+    "id": "m1",
+    "text": "[warmly] गोपाल, we'll write it all on paper. Who gives what, who gets what, and what we'll do if we disagree. Friends should write things down. That's how they stay friends.",
+    "file": "eleven/mp3/mumma_37c8e13089aef4b2.mp3"
+   },
+   {
+    "ep": "mon29",
+    "id": "m2",
+    "text": "[happy] Papa! Put your shoes on, and come and help. And check them first!",
+    "file": "eleven/mp3/mumma_f650d30a2cf5f801.mp3"
+   }
+  ],
+  "prompt": "[warmly] Breathe, मोंटी. The Reserve Bank watches over all the banks, and can help them with cash. And our savings are insured by law, up to a limit.\n\n[happy] Twenty लड्डू! Who's hungry?\n\n[surprised] And who are these two spies behind the tree? Come, come. It's no secret. This is our savings group.\n\n[warmly] मीना stitches beautiful blouses, all by hand. With a sewing machine, she could stitch five times as many. But a big loan needs papers and land. She has neither.\n\nYes. We all know her. We all sign the notebook. She takes five thousand, and pays it back bit by bit.\n\nThen nine friends come home, with tea, and ask what's wrong. It's very hard to run away from nine friends.\n\n[proudly] And now भरोसा Bank has seen our notebook. They want to lend to the whole group! Next, Salma's pickles.\n\n[warmly] There's also a helpline, भैया. One, nine, one, five. The National Consumer Helpline. They're very polite. Shall we ask them together?\n\n[excited] It's time. There's a small shop on the corner. Two stoves, a big window. I need forty thousand rupees. I've saved thirty.\n\n[warmly] गोपाल, we'll write it all on paper. Who gives what, who gets what, and what we'll do if we disagree. Friends should write things down. That's how they stay friends.\n\n[happy] Papa! Put your shoes on, and come and help. And check them first!"
+ },
+ {
+  "name": "adv_papa1",
+  "role": "papa",
+  "voice_id": "saTgIn2FL2JUSdmi9YzN",
+  "lines": [
+   {
+    "ep": "mon24",
+    "id": "p1",
+    "text": "[warmly] Come, गोपाल. I'll help you with the bank's form. They'll ask what the loan is for, and how you'll pay it back.",
+    "file": "eleven/mp3/papa_3143b3bed7c6f9be.mp3"
+   },
+   {
+    "ep": "mon26",
+    "id": "p1",
+    "text": "[happy] A very short one. The bill comes once a month, with a last date on it. I pay all of it before that day, and it costs nothing extra.",
+    "file": "eleven/mp3/papa_bdd85b038e6b17c8.mp3"
+   },
+   {
+    "ep": "mon26",
+    "id": "p2",
+    "text": "There's a trick on the bill, too. It says, minimum due, only a hundred rupees. If I pay just that, the rest keeps growing.",
+    "file": "eleven/mp3/papa_4681943bd0ffc5fa.mp3"
+   },
+   {
+    "ep": "mon26",
+    "id": "p3",
+    "text": "[happy] Paid, captain! Every rupee, and two days early.",
+    "file": "eleven/mp3/papa_6c5f96ee6cc757a3.mp3"
+   },
+   {
+    "ep": "mon28",
+    "id": "a2",
+    "text": "[excited] Today, our colony plays government! These hundred coins are our taxes. And our minister of money is... मोंटी!",
+    "file": "eleven/mp3/papa_4a9fdbe8a00facb2.mp3"
+   },
+   {
+    "ep": "mon28",
+    "id": "p1",
+    "text": "[proudly] One hundred in. One hundred out. Minister, your budget has passed!",
+    "file": "eleven/mp3/papa_f8ed79a332789c82.mp3"
+   },
+   {
+    "ep": "mon29",
+    "id": "a2",
+    "text": "[shocked] I put my foot in the दाल!",
+    "file": "eleven/mp3/papa_1ad64664ac9ba3a0.mp3"
+   }
+  ],
+  "prompt": "[warmly] Come, गोपाल. I'll help you with the bank's form. They'll ask what the loan is for, and how you'll pay it back.\n\n[happy] A very short one. The bill comes once a month, with a last date on it. I pay all of it before that day, and it costs nothing extra.\n\nThere's a trick on the bill, too. It says, minimum due, only a hundred rupees. If I pay just that, the rest keeps growing.\n\n[happy] Paid, captain! Every rupee, and two days early.\n\n[excited] Today, our colony plays government! These hundred coins are our taxes. And our minister of money is... मोंटी!\n\n[proudly] One hundred in. One hundred out. Minister, your budget has passed!\n\n[shocked] I put my foot in the दाल!"
+ },
+ {
+  "name": "adv_dheeru1",
+  "role": "dheeru",
+  "voice_id": "i7oCeRHIZbW2A6cmVWY9",
+  "lines": [
+   {
+    "ep": "mon30",
+    "id": "d1",
+    "text": "[warmly] They... were... slow... and... they... got... there.",
+    "file": "eleven/mp3/dheeru_9a0fc5c1f86a1072.mp3"
+   }
+  ],
+  "prompt": "[warmly] They... were... slow... and... they... got... there."
+ }
+]

@@ -13,10 +13,12 @@
      .played(e, {l, a})       count one play (call when an episode starts playing; l language, a audio only)
      .done(e, dur)            mark finished
      .flush({keepalive})      send changes now
-     .pull()                  merge the server's progress into this browser (signed in only) -> Promise<boolean>
+     .pull()                  merge the server's progress into this browser (signed in only) -> Promise<boolean>.
+                              The player waits for it before a story starts, so a new device starts at the saved place
      .recent(n)               newest local entries [{id, ...}]
      .resumeAt(id)            seconds to resume from, or 0 (finished, barely started or near the end)
-     .remove(id) / .clear()   forget locally (history)
+     .hide(id)                remove one episode from history, or everything without an id (resume points stay). Signed in,
+                              the account goes first: rejects when it can't be reached, and then nothing has changed
      .rpc(fn, args, {keepalive}) call a server function as the viewer
      .shareUrl(id, at, code)  short link with link preview: /e/<id>?t=<s>&r=<code>
      .claim()                 record share links opened while signed out, once signed in */
@@ -42,6 +44,9 @@
   }
   let P = {}, D = {}, lastWrite = 0, timer = 0;
   own(); P = load(K); D = load(KD);
+  /* An episode only just opened here (under 5 s) is not sent until the account has said where the viewer was: on a new device it
+     would otherwise replace the saved place with "0:00". pull() then puts the account's place in. */
+  let asked = false; const bare = x => !!x && !x.c && !(x.p >= 5);
   const sentIds = new Set();   // episodes in a save call right now (so another tab's queue copy isn't re-added)
 
   function trim(){
@@ -54,7 +59,7 @@
     lastWrite = now();
     // another tab may have saved since: keep whichever copy of each episode is newer
     const S = load(K), SD = load(KD);
-    for (const id in S) if (!P[id] || (S[id].t || 0) > (P[id].t || 0)) P[id] = S[id];
+    for (const id in S) if (!P[id] || (S[id].t || 0) > (P[id].t || 0)) P[id] = S[id]; else if (S[id].h && S[id].t === P[id].t) P[id].h = 1;   // removed from history in that tab
     for (const id in SD) if (!D[id] && !sentIds.has(id)) D[id] = SD[id];
     trim(); save(K, P); save(KD, D);
   }
@@ -100,7 +105,7 @@
   let sending = null;
   async function flush(opt = {}){
     clearTimeout(timer); timer = 0; if (own()) return; write(true);
-    const ids = Object.keys(D); if (!ids.length || !signedIn()) return;
+    const ids = Object.keys(D).filter(id => asked || !bare(P[id])); if (!ids.length || !signedIn()) return;
     if (sending && !opt.keepalive) return sending;
     const batch = ids.sort((a, b) => ((P[b] || {}).t || 0) - ((P[a] || {}).t || 0)).slice(0, 100);
     const items = batch.filter(id => P[id]).map(id => { const x = P[id]; const it = {id, p: x.p, d: x.d || null, c: !!x.c, n: D[id].n || 0, t: x.t || now()}; if (x.l) { it.l = x.l; it.a = !!x.a; } return it; });
@@ -120,20 +125,26 @@
     try {
       await flush();
       const m = await rpc('my_progress'); if (!m || typeof m !== 'object') return false;
-      for (const [id, [p, d, c, t]] of Object.entries(m)){
+      for (const [id, [p, d, c, t, h]] of Object.entries(m)){
         const x = P[id];
         if (!x || (t || 0) > (x.t || 0)) P[id] = {...(x || {n: 0}), p, d: d || (x && x.d) || 0, c: !!c || !!(x && x.c), t: t || 0};
+        else if (D[id] && bare(x) && p >= 5) Object.assign(x, {p, d: d || x.d || 0, c: !!c});   // only just opened here: the account's place counts
         else if (c && !x.c) x.c = true;
+        // removed from history on any device: hidden here too, unless it was watched here since and that isn't sent yet
+        if (h && !D[id]) P[id].h = 1; else if (h === 0 && (!x || (t || 0) > (x.t || 0))) P[id].h = 0;
       }
-      write(true); return true;
+      asked = true; write(true); if (Object.keys(D).length) arm(); return true;
     } catch(e){ return false; }
   }
 
   function get(id){ return P[id] || null; }
   function recent(n = 20){ return Object.entries(P).filter(([, x]) => x.t && !x.h).sort((a, b) => b[1].t - a[1].t).slice(0, n).map(([id, x]) => ({id, ...x})); }
   function resumeAt(id){ const x = P[id]; if (!x || x.c || !x.p || x.p < 5) return 0; if (x.d && x.p > x.d - 8) return 0; return x.p; }
-  function remove(id){ if (P[id]) { P[id].h = 1; write(true); } }
-  function clear(){ for (const id in P) P[id].h = 1; write(true); }
+  async function hide(id){
+    if (signedIn()){ await flush(); await rpc('hide_history', {episode: id || null}); }   // waiting positions first: they are older than this
+    for (const k of id ? [id] : Object.keys(P)) if (P[k]) P[k].h = 1;
+    write(true);
+  }
 
   function shareUrl(id, at, code){
     const q = []; if (at >= 1) q.push('t=' + Math.floor(at)); if (code) q.push('r=' + code);
@@ -158,5 +169,5 @@
   // sync anything left over from last time (or from before signing in) shortly after the page settles
   setTimeout(() => { flush(); claim(); }, 3000);
 
-  window.WOTW_PROG = {get, tick, played, done, flush, pull, recent, resumeAt, remove, clear, rpc, shareUrl, noteRef, claim, signedIn};
+  window.WOTW_PROG = {get, tick, played, done, flush, pull, recent, resumeAt, hide, rpc, shareUrl, noteRef, claim, signedIn};
 })();

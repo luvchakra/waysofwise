@@ -1,6 +1,6 @@
 # Google Play: store page and form answers
 
-Checked against Google's help pages on 2026-12-23. Update this file when the app, the site or the privacy policy changes.
+Checked against Google's help pages on 2026-12-23, and against our privacy policy of 2026-12-27. Update this file when the app, the site or the privacy policy changes.
 
 ## Store page
 - **App name** (30 at most): The Ways of the Wise TV
@@ -30,10 +30,11 @@ A free account is needed to watch. A grown-up can create one at waysofwise.com o
 | App access | All or some functions are restricted: give the reviewers' test email and password |
 | Target audience | Includes children; the site says ages 2 to 16. The Families policy applies |
 | Content rating | Education/reference; answer each question from the episodes (cartoon stories; no violence, gambling, or chat between users) |
-| Data safety: collected | Name (display name), email address, app interactions (what was watched and how far), messages sent through feedback. For running the app and accounts. Encrypted in transit; people can ask for deletion |
-| Data safety: shared | None sold or used for ads. Service providers only (hosting, database, video storage, email) |
+| Data safety: collected | Name (display name), email address, app interactions (what was watched and how far), messages sent through feedback, crash reports (they don't say who the person is), and how a new member found us. For running the app and accounts. Encrypted in transit; people can ask for deletion |
+| Data safety: shared | None sold or used for ads. Service providers only (hosting, database, video storage, email, and Cloudflare's robot check when someone joins or logs in) |
 | Account deletion link | https://waysofwise.com/privacy (section 6: Account, "Delete my account", or by email) |
 | Advertising ID | Not used |
+| Payments | None: free until 31 March 2027. Before any paid plan can be seen or bought in the TV app, check Google Play's payments policy |
 | Government, financial, health, news app | No |
 
 ## Order of work in Play Console

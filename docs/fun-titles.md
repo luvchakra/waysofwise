@@ -93,6 +93,11 @@ them curious. It should be fun and not very serious." Titles that were already f
 | sci32 | What's Inside a Camel's Hump? | It isn't water! Can you guess? |  | new |
 | sci33 | Who Made the Giraffe So Tall? | Stretch! Your neck has a giraffe secret too. |  | new |
 | sci34 | Why Does an Owl Twist Its Head? | Shhh... tip, tap. Who's under the leaves? |  | new |
+| sci36 | Who Gave the Elephant Such a Big Nose? | Swish, swoosh, splash! What can your nose do? |  | new |
+| sci37 | Where Does a Penguin Hide Its Egg? | Waddle, waddle, wheee! Look down by his feet. |  | new |
+| sci38 | Why Doesn't a Woodpecker Get a Headache? | Tap, tap, tap, tap! Try it on your knees. |  | new |
+| sci39 | Why Doesn't a Spider Get Stuck? | Wiggle, wiggle... somebody is at the door! |  | new |
+| sci40 | Can a Dolphin Sleep With One Eye Open? | One eye shut, one eye open. Can you do it? |  | new |
 
 ## The Ways of English
 

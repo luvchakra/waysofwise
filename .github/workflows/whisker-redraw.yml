@@ -2,7 +2,7 @@
 # keeping each episode's published soundtrack. The old file is kept at orig/epNN.mp4 the first time.
 # Run it from the Actions tab (Whisker redraw > Run workflow). Episodes that already have orig/ are skipped
 # unless "force". "review" uploads to redraw/epNN.mp4 and leaves the live files alone.
-# Uses the same R2 secrets as "Full text videos", which then re-makes the Full text copies on its next run.
+# Uses the repository's R2 secrets.
 name: Whisker redraw
 on:
   workflow_dispatch:

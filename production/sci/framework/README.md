@@ -9,8 +9,7 @@ Mili, Gappu, Chipku the gecko and Dabba the cardboard robot. Episodes are Python
     python3 make.py stories/sci01_dabba.py part 0,1,2,3 4   # render 4 pieces in parallel, with and without text
     python3 make.py stories/sci01_dabba.py join 4      # out/sci01/sci01.mp4, out/sci01-clean/sci01.mp4, poster
 
-Upload with `.github/workflows/upload-media.yml` (upload/sci/<id>.mp4 and upload/clean/sci/<id>.mp4 on a media/<id> branch),
-then list the episode in `sci.json` with its poster in `img/sci/`.
+Render on GitHub ("Series re-render") and publish with "Science publish"; videos go to R2, never into git. Then list the episode in `sci.json` with its poster in `img/sci/`.
 
 ## Season 1 (episodes 2 to 10)
 

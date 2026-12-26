@@ -92,7 +92,7 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
 .atabs::-webkit-scrollbar{display:none}
 .atabs button{flex:0 0 auto;white-space:nowrap;border:0;border-radius:99px;min-height:38px;padding:0 16px;background:transparent;color:var(--mute);font:800 15px/1.05 'Baloo 2',sans-serif;cursor:pointer}
 .atabs button:hover{color:var(--ink)}
-/* phones: seven tabs don't fit in one row, so they keep a readable size and the row scrolls sideways; Feedback (with its count) stays in view */
+/* phones: eight tabs don't fit in one row, so they keep a readable size and the row scrolls sideways; Feedback (with its count) stays in view */
 @media(max-width:640px){.atabs{width:100%}.atabs button{padding:0 11px;font-size:14px}}
 .pw{display:flex;gap:8px}.pw input{flex:1}
 .saved{font:700 12.5px/1.3 Inter,sans-serif;color:#9fe0b4}
@@ -153,6 +153,21 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
 .inv textarea:focus{outline:none;border-color:#ffd166}
 .prev{width:100%;height:420px;border:0;border-radius:16px;background:#fff7ec;margin-top:10px}
 .ph{color:var(--mute);font-size:12.5px;line-height:1.5}.ph code{background:var(--bg);padding:1px 5px;border-radius:6px;color:var(--ink)}
+/* branding */
+#brForm>.card{display:grid;gap:12px}#brForm>.card>p{margin:0}
+.brcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.inv .brc{flex-direction:row;align-items:center;gap:10px;min-height:48px;padding:6px 10px;border-radius:14px;background:var(--bg);color:var(--ink)}
+.inv .brc input{flex:none;width:36px;height:36px;min-height:0;padding:0;border:0;border-radius:10px;background:none;cursor:pointer}
+.brpic{display:grid;grid-template-columns:72px 1fr;gap:6px 14px;align-items:center}
+.brpic img{width:72px;height:72px;object-fit:contain;border-radius:16px;background:rgba(255,255,255,.05)}
+.brpic.wide{grid-template-columns:1fr}.brpic.wide img{width:100%;max-width:420px;height:auto;aspect-ratio:1200/630;object-fit:cover}
+.brpic input[type=file]{min-height:0!important;padding:10px 12px!important;font:500 14px/1.2 Inter,sans-serif!important}
+.brpic button{justify-self:start;grid-column:1/-1;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:8px 13px;min-height:36px;font:600 13px/1 Inter,sans-serif;cursor:pointer}
+.inv .brk{flex-direction:row;align-items:center;gap:10px;color:var(--ink);font-size:14.5px;line-height:1.3}.inv .brk input{flex:none;width:22px;height:22px;min-height:0}
+#brTop{border-radius:18px;padding:14px 16px 18px;border:1px solid var(--line)}
+#brTop .bar1{display:flex;align-items:center;gap:9px;font-size:20px;line-height:1.1;margin-bottom:16px;overflow-wrap:anywhere}#brTop .bar1 img{width:32px;height:32px}
+#brLead{margin:8px 0 14px;font-size:14.5px}#brBtn{display:inline-block;padding:12px 22px;border-radius:99px;font-weight:800;font-size:17px;line-height:1}#brLink{margin-left:14px;font-weight:600;font-size:14.5px}
+#brCard{margin-top:14px;border-radius:14px;padding:12px 14px;font-weight:700;font-size:16px}
 /* offers & pilots */
 .card{border-radius:22px;padding:16px;background:var(--card);margin-bottom:14px}
 .card h2{margin:0 0 2px;font:800 22px/1.15 'Baloo 2',sans-serif}
@@ -204,25 +219,35 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
 .bprog{margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--ink);font-size:14px}
 .bprog button{border:1.5px solid rgba(224,86,107,.5);background:transparent;color:#ffb3bf;border-radius:99px;padding:6px 12px;min-height:34px;font:600 13px/1 Inter,sans-serif;cursor:pointer}
 </style>
-<script src="config.js?v=20261223d"></script>
-<script src="gate.js?v=20261215a" data-guard></script>
+<script src="config.js?v=20261226c"></script>
+<script src="gate.js?v=20261227a" data-guard></script>
 <script src="/vendor/supabase.js"></script>
-<script src="auth.js?v=20261215a"></script>
-<script src="admin-upload.js?v=20261223a"></script>
+<script src="auth.js?v=20261227a"></script>
+<script src="admin-upload.js?v=20261225a"></script>
+<script src="brand.js"></script>
+<script src="admin-brand.js"></script>
 <link rel="stylesheet" href="/loader.css">
 </head>
 <body>
-<header class="appbar"><a class="back" href="/account" aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a class="brand" href="/" aria-label="The Ways of the Wise, home"><img src="/img/logo/mark.svg" alt="" width="30" height="30"><span>The Ways of the Wise</span></a><nav class="toplinks" aria-label="Site"><a href="/">Home</a><a href="/whisker">Whisker</a><a href="/vedas">Vedas</a><a href="/superstitions">Superstitions</a><a href="/english">English</a><a href="/science">Science</a><a href="/computers">Computers</a><a href="/numbers">Numbers</a><a href="/money">Money</a><a href="/library">Library</a></nav><a class="icon" href="/account" aria-label="Account" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a></header>
+<header class="appbar"><a class="homeb" href="/" aria-label="Home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a class="back" href="/account" aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span></a><a class="brand" href="/" aria-label="The Ways of the Wise, home"><img src="/img/logo/mark.svg" alt="" width="30" height="30"><span>The Ways of the Wise</span></a><nav class="toplinks" aria-label="Site"><a href="/whisker">Whisker</a><a href="/vedas">Vedas</a><a href="/superstitions">Superstitions</a><a href="/english">English</a><a href="/science">Science</a><a href="/computers">Computers</a><a href="/numbers">Numbers</a><a href="/money">Money</a><a href="/library">Library</a></nav><a class="icon" href="/account" aria-label="Account" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a></header>
 <main>
  <h1>Admin portal</h1>
  <p class="sub">Choose which episodes need a membership, for video and audio separately. Everything is free unless you switch it on.</p>
  <div class="login" id="login">Sign in with your admin email on the <a href="/account">account page</a>, then come back here.</div>
+ <div class="card" id="step2" hidden>
+  <h2>One more step</h2>
+  <p>Open your authenticator app and type the 6-digit code for The Ways of the Wise.</p>
+  <form class="inv" id="s2f" autocomplete="off" novalidate><label>Code<input id="s2c" autocomplete="one-time-code" maxlength="24" autocapitalize="none" spellcheck="false"></label><div class="go" style="grid-template-columns:1fr"><button class="em" id="s2b">Open the admin portal</button></div></form>
+  <p class="tip">Lost your phone? Type one of your recovery codes instead. That switches two-step sign-in off, so you can set it up again on the new phone.</p>
+  <div class="out" id="s2o" role="status" hidden></div>
+ </div>
  <div class="msg" id="msg" role="status"></div>
- <nav class="atabs" id="atabs" role="tablist" aria-label="Admin sections" hidden><button type="button" role="tab" id="tabPay" aria-selected="true" aria-controls="panel">Paywall</button><button type="button" role="tab" id="tabOff" aria-selected="false" aria-controls="offers">Offers</button><button type="button" role="tab" id="tabUse" aria-selected="false" aria-controls="usage">Usage</button><button type="button" role="tab" id="tabFb" aria-selected="false" aria-controls="feedback">Feedback<span class="nb" id="fbN" hidden></span></button><button type="button" role="tab" id="tabMail" aria-selected="false" aria-controls="email">Email</button><button type="button" role="tab" id="tabVoice" aria-selected="false" aria-controls="voices">Voices</button><button type="button" role="tab" id="tabSet" aria-selected="false" aria-controls="settings">Settings</button></nav>
+ <nav class="atabs" id="atabs" role="tablist" aria-label="Admin sections" hidden><button type="button" role="tab" id="tabPay" aria-selected="true" aria-controls="panel">Paywall</button><button type="button" role="tab" id="tabOff" aria-selected="false" aria-controls="offers">Offers</button><button type="button" role="tab" id="tabUse" aria-selected="false" aria-controls="usage">Usage</button><button type="button" role="tab" id="tabFb" aria-selected="false" aria-controls="feedback">Feedback<span class="nb" id="fbN" hidden></span></button><button type="button" role="tab" id="tabMail" aria-selected="false" aria-controls="email">Email</button><button type="button" role="tab" id="tabBrand" aria-selected="false" aria-controls="branding">Branding</button><button type="button" role="tab" id="tabVoice" aria-selected="false" aria-controls="voices">Voices</button><button type="button" role="tab" id="tabSet" aria-selected="false" aria-controls="settings">Settings</button></nav>
  <section id="panel" hidden>
   <label class="pick"><span>Series</span><select id="series" aria-label="Series"><option value="all">All series</option><option value="whisker">The Ways of Whisker</option><option value="vedas">The Way of Vedas</option><option value="science">The Ways of Superstitions</option><option value="eng">The Ways of English</option><option value="sci">The Ways of Science</option><option value="comp">The Ways of Computers</option><option value="num">The Ways of Numbers</option><option value="mon">The Ways of Money</option></select></label>
   <div class="sum"><div><b id="nv">0</b><small>videos for members</small></div><div><b id="na">0</b><small>audios for members</small></div><div><b id="nf">0</b><small>episodes fully free</small></div></div>
   <p class="all" id="all"></p>
+  <p class="all">If you lock only the video, viewers can still listen for free. Outside Whisker, that free audio can take a few hours to be ready.</p>
   <div class="filt"><button type="button" data-f="all" aria-pressed="true">All episodes</button><button type="button" data-f="locked" aria-pressed="false">Members only</button><span class="sp"></span><button type="button" class="ghost" id="allFree">Make this series free</button><button type="button" class="ghost" id="allPaid">Make this series paid</button></div>
   <div id="list"></div>
  </section>
@@ -312,7 +337,7 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
     <label>Mailbox (login)<input type="email" id="mUser" inputmode="email" placeholder="hello@yourdomain.com" autocomplete="off"></label>
     <label>Password <span class="saved" id="mSaved" hidden>Saved &bull;&bull;&bull;&bull; (leave empty to keep it)</span><input type="password" id="mPass" autocomplete="new-password" placeholder="Mailbox password"></label>
     <div class="two">
-     <label>Sender name<input type="text" id="mName" maxlength="80" placeholder="The Ways of the Wise"></label>
+     <label>Sender name (empty: the site's name)<input type="text" id="mName" maxlength="80" placeholder="The Ways of the Wise"></label>
      <label>Sender address (optional)<input type="email" id="mFrom" placeholder="Same as mailbox"></label>
     </div>
     <label>Send the test to (optional)<input type="email" id="mTo" placeholder="Your own email"></label>
@@ -326,6 +351,12 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
    <p>Get an email every time someone new joins the site: their email, how they joined, and how many users you have now. It goes to <b id="alTo">the admin emails</b>, from the mailbox above.</p>
    <div class="row2"><button type="button" class="sv" id="alBtn">Turn alerts off</button></div>
    <div class="out" id="alOut" role="status" hidden></div>
+  </div>
+  <div class="card" id="erCard" hidden>
+   <h2>Crash alerts <span class="hk" id="erState">On</span></h2>
+   <p>Get an email when something breaks on the site or its server. It goes to the same admin emails. Each problem is mailed at most once a day, and never says who the viewer was.</p>
+   <div class="row2"><button type="button" class="sv" id="erBtn">Turn alerts off</button></div>
+   <div class="out" id="erOut" role="status" hidden></div>
   </div>
   <div class="card">
    <h2>Sign-in emails <span class="hk" id="hkState">Not connected</span></h2>
@@ -341,12 +372,12 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
   </div>
   <div class="card">
    <h2>Email templates</h2>
-   <p>Edit what each email says. The preview shows it with sample details.</p>
+   <p>Edit what each email says. The preview shows it with sample details, in the colours from the Branding tab. No pictures from the web: they make mail apps show a warning.</p>
    <form class="inv" autocomplete="off" novalidate>
     <label>Template<select id="tKind"></select></label>
     <label>Subject<input type="text" id="tSubj" maxlength="200"></label>
     <label>Body (HTML)<textarea id="tHtml" spellcheck="false"></textarea></label>
-    <p class="ph">Placeholders: <code>{{ .ConfirmationURL }}</code> the button link, <code>{{ .Token }}</code> the 6-digit code, <code>{{ .Email }}</code>, <code>{{ .NewEmail }}</code>, <code>{{ .SiteURL }}</code>, <code>{{ .Access }}</code> how long a Pilot's free access lasts (Pilot invite only), <code>{{ .Name }}</code> the new user's first name, or "there" (Welcome only).</p>
+    <p class="ph">Placeholders: <code>{{ .SiteName }}</code>, <code>{{ .Tagline }}</code> and <code>{{ .Logo }}</code> from the Branding tab, <code>{{ .ConfirmationURL }}</code> the button link, <code>{{ .Token }}</code> the 6-digit code, <code>{{ .Email }}</code>, <code>{{ .NewEmail }}</code>, <code>{{ .SiteURL }}</code>, <code>{{ .Access }}</code> how long a Pilot's free access lasts (Pilot invite only), <code>{{ .Name }}</code> the new user's first name, or "there" (Welcome only).</p>
     <div class="row2"><button type="button" class="sv" id="tSave">Save template</button><button type="button" class="ts" id="tTest">Send me a test</button></div>
     <div class="row2"><button type="button" id="tReset" style="background:transparent;border:2px solid var(--line);color:var(--ink)">Reset to default</button></div>
    </form>
@@ -354,7 +385,61 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
    <iframe class="prev" id="tPrev" title="Email preview" sandbox=""></iframe>
   </div>
  </section>
+ <section id="branding" hidden>
+  <form class="inv" id="brForm" autocomplete="off" novalidate style="gap:0">
+  <div class="card">
+   <div><h2>How it looks</h2><span class="hk" id="brState">Loading…</span></div>
+   <div id="brTop" aria-label="Preview"><div class="bar1"><img id="brTopLogo" src="/img/logo/mark.svg" alt=""><span id="brTopName"></span></div><div id="brHero"></div><p id="brLead"></p><span id="brBtn">Join free</span><span id="brLink">A link</span><div id="brCard">A small note on a card</div></div>
+   <p class="out err" id="brWarn" role="status" hidden></p>
+  </div>
+  <div class="card">
+   <h2>Name and words</h2>
+   <p>A new name replaces the old one on every page, in the installed app, in link previews and in every email.</p>
+   <label>Site name<input type="text" id="brName"></label>
+   <div class="two"><label>Short name (under the app icon)<input type="text" id="brShort"></label><label>Name in the terms and privacy pages<input type="text" id="brLegal"></label></div>
+   <div class="two"><label>Welcome headline<input type="text" id="brHead"></label><label>Its second half, in colour<input type="text" id="brHead2"></label></div>
+   <label>Tagline (page footer, emails, share picture)<input type="text" id="brTag"></label>
+   <label>Description (for Google and link previews)<textarea id="brDesc" class="bl" style="min-height:110px"></textarea></label>
+   <label>Support email (on the pages, and where replies go)<input type="email" id="brMail" inputmode="email"></label>
+   <p class="tip" style="margin:0">Make sure the support address exists before you change it. The mailbox that sends the emails is on the Email tab.</p>
+  </div>
+  <div class="card">
+   <h2>Logo and pictures</h2>
+   <p>A square PNG or SVG with a see-through background works best. Every size is made from it.</p>
+   <div class="brpic"><img id="brLogoNow" src="/img/logo/mark.svg" alt="Logo now"><label>Logo<input type="file" id="brLogo" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label><button type="button" id="brLogoOff" hidden>Use the original logo</button></div>
+   <div class="brpic"><img id="brIconNow" src="/img/app/icon-192.png" alt="App icon now"><label><span>App and browser tab icon (optional), shown as <b id="brAppName"></b></span><input type="file" id="brIcon" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label><button type="button" id="brIconOff" hidden>Make the icon from the logo</button></div>
+   <label class="brk"><input type="checkbox" id="brMailLogo" checked>Show the logo in emails. It travels inside the email, so nobody is asked to "show images".</label>
+   <div class="brpic wide"><img id="brShareNow" src="/img/og-brief.jpg" alt="Share picture now"><label>Share picture: what WhatsApp shows for a link to the site. It is drawn from the name, logo and colours, or choose your own (1200 × 630)<input type="file" id="brShare" accept="image/png,image/jpeg,image/webp"></label><button type="button" id="brShareOff" hidden>Draw it for me</button></div>
+  </div>
+  <div class="card">
+   <h2>Colours</h2>
+   <p>Each series keeps its own colour, and so do badges and warnings.</p>
+   <div class="brcs" id="brColors"></div>
+  </div>
+  <div class="card">
+   <h2>Fonts</h2>
+   <div class="brcs" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))" id="brFonts"></div>
+  </div>
+  <div class="card">
+   <div class="row2" style="margin:0"><button type="button" class="sv" id="brSave" disabled>Save and put it live</button><button type="button" id="brUndo" style="background:transparent;border:2px solid var(--line);color:var(--ink)">Undo changes</button><button type="button" id="brReset" style="background:transparent;border:2px solid var(--line);color:var(--ink)">Back to the original</button></div>
+   <div class="out" id="brOut" role="status" style="margin:0" hidden></div>
+   <p class="tip" style="margin:0">Not changed from here: names and logos drawn inside the videos, the web address, the Android TV app's own icon and name, and the name Google shows when someone continues with Google.</p>
+  </div>
+  </form>
+ </section>
  <section id="feedback" hidden>
+  <div class="card">
+   <h2>Feedback button <span class="hk" id="fbtState">Checking…</span></h2>
+   <p>A bright button on every page, on phones, computers and TVs, that opens the feedback page. Switched off, viewers can still send feedback from Account, the end of Home and the gear in the player.</p>
+   <div class="row2"><button type="button" class="sv" id="fbtBtn" disabled>Turn the button off</button></div>
+   <div class="out" id="fbtOut" role="status" hidden></div>
+  </div>
+  <div class="card">
+   <h2>New feedback alerts <span class="hk" id="fbaState">Checking…</span></h2>
+   <p>An email to the admins when a viewer sends feedback, at most 20 a day. It says there is a message, not what it says: read it here.</p>
+   <div class="row2"><button type="button" class="sv" id="fbaBtn" disabled>Turn alerts off</button></div>
+   <div class="out" id="fbaOut" role="status" hidden></div>
+  </div>
   <div class="card">
    <h2>What viewers tell us</h2>
    <p>Only admins see this. The sender sees the status you pick: Received, Planned, Done or Read.</p>
@@ -365,6 +450,38 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
   </div>
  </section>
  <section id="settings" hidden>
+  <div class="card" id="tsCard">
+   <h2>Two-step sign-in</h2><span class="hk" id="tsState">Checking…</span>
+   <p style="margin-top:8px">Your password or Google opens your account. The admin portal then also asks for a 6-digit code from an app on your phone, so a stolen password isn't enough. It is asked once per device, after each sign-in.</p>
+   <div id="tsHow" hidden>
+    <p style="margin:0 0 6px"><b>It is off. Setting it up takes 3 minutes:</b></p>
+    <ol style="margin:0 0 14px;padding-left:22px;line-height:1.6"><li>Press the button below. Your <b>8 recovery codes</b> appear right here. They don't exist before that.</li><li>Save them somewhere that isn't your phone.</li><li>Scan a picture with an authenticator app and type its code.</li></ol>
+   </div>
+   <p class="tip" id="tsLost" style="margin:0 0 10px" hidden>Can't find your recovery codes? Press <b>New recovery codes</b>: 8 new ones appear here and the old ones stop working.</p>
+   <div class="row2" id="tsBtns"><button type="button" class="sv" id="tsOn" hidden>Set it up: show my 8 recovery codes</button><button type="button" class="ts" id="tsNew" hidden>New recovery codes</button><button type="button" class="ts" id="tsOff" hidden>Switch it off</button></div>
+   <div id="tsCodes" tabindex="-1" style="scroll-margin-top:72px;margin-top:14px;padding:16px;border:3px solid #ffd166;border-radius:18px;background:rgba(255,209,102,.08);outline:none" hidden>
+    <h2 style="color:#ffd166">Save your 8 recovery codes</h2>
+    <p style="margin:6px 0 0">If you lose your phone, one of these lets you in. Each works once. <b>They are shown only now</b>, so save them somewhere that isn't your phone.</p>
+    <pre id="tsList" style="margin:14px 0;font:700 18px/1.8 ui-monospace,Menlo,monospace;white-space:pre-wrap;user-select:all"></pre>
+    <div class="row2"><button type="button" class="ts" id="tsCopy">Copy the codes</button><button type="button" class="ts" id="tsFile">Download as a file</button></div>
+    <div class="row2" style="margin-top:10px"><button type="button" class="sv" id="tsSaved">I have saved them</button></div>
+   </div>
+   <form class="inv" id="tsForm" autocomplete="off" novalidate style="margin-top:16px" hidden>
+    <h2>Now add it to your phone</h2>
+    <p style="margin:0">In an authenticator app (Google Authenticator, Microsoft Authenticator and others, all free), add an account and scan this picture. On this same phone, tap <a id="tsLink" style="color:#ffd166">open in my app</a> instead, or type the key <b id="tsKey" style="word-break:break-all"></b></p>
+    <img id="tsQr" alt="Picture to scan with your authenticator app" width="200" height="200" style="background:#fff;padding:10px;border-radius:14px">
+    <label>The 6-digit code the app shows<input id="tsCode" inputmode="numeric" autocomplete="one-time-code" maxlength="7"></label>
+    <div class="go" style="grid-template-columns:1fr"><button class="em" id="tsGo">Switch it on</button></div>
+   </form>
+   <div class="out" id="tsOut" role="status" hidden></div>
+  </div>
+  <div class="card">
+   <h2>Robot check</h2><span class="hk" id="rkState">Off</span>
+   <p style="margin-top:8px">Stops robots from using up the sign-in emails. It is Cloudflare Turnstile, which is free. Save the <b>site key</b> here first. Then put the <b>secret key</b> into Supabase, under Authentication, Attack Protection. Never put the secret key here.</p>
+   <form class="inv" id="rkForm" autocomplete="off" novalidate><label>Site key (starts with 0x)<input id="rkKey" maxlength="100" autocapitalize="none" spellcheck="false"></label><div class="go" style="grid-template-columns:1fr"><button class="em" id="rkSave">Save</button></div></form>
+   <p class="tip">To stop using it, switch it off in Supabase first, then empty this box and save.</p>
+   <div class="out" id="rkOut" role="status" hidden></div>
+  </div>
   <div class="card">
    <h2>Feature flags</h2>
    <p>New episodes can wait behind a flag. While a flag is off, its episodes show and play only for admins (you). Switch it on and every viewer sees them straight away.</p>
@@ -415,11 +532,11 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let KEY = '', TIERS = [], PILOTS = [], PF = 'active', loaded = false;
-const LINK = location.origin + '/invite';
+const LINK = from => `${location.origin}/invite?utm_source=${from}&utm_medium=invite&utm_campaign=pilot`;
 const longDay = d => new Date(d).toLocaleDateString('en-IN', {day: 'numeric', month: 'long', year: 'numeric'});
 /* how long the free Pilot access lasts: from a number of days (new invite) or an end date (existing pilot) */
 const access = (days, until) => days ? `free for ${days} days, until ${longDay(Date.now() + days * 864e5)}` : until ? `free until ${longDay(until)}` : 'free, with no end date';
-const text = (email, acc) => `Hello,\n\nYou've been invited to try The Ways of the Wise as a Pilot: short animated stories with big little lessons, for kids and families.\n\nAs a Pilot you can watch and listen to every story in every series. Your access is ${acc || access(0)}.\n\nSign in with ${email} here and everything is open for you:\n${LINK}`;
+const text = (email, acc, from) => `Hello,\n\nYou've been invited to try The Ways of the Wise as a Pilot: short animated stories with big little lessons, for kids and families.\n\nAs a Pilot you can watch and listen to every story in every series. Your access is ${acc || access(0)}.\n\nSign in with ${email} here and everything is open for you:\n${LINK(from)}`;
 const day = d => d ? new Date(d).toLocaleDateString(undefined, {day: 'numeric', month: 'short', year: 'numeric'}) : '';
 const out = (t, kind) => { const o = $('invOut'); o.hidden = !t; o.textContent = t; o.className = 'out' + (kind ? ' ' + kind : ''); };
 const timed = (url, opt = {}) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 15000); return fetch(url, {...opt, signal: c.signal}).finally(() => clearTimeout(t)); };
@@ -429,8 +546,8 @@ async function call(fn, args){
 }
 const SUB = {paywall: 'Choose which episodes need a membership, for video and audio separately. Everything is free unless you switch it on.',
  offers: 'Invite pilots to test every episode, and manage the offers people can join.', feedback: 'Ideas, problems and comments that viewers send from the app.', usage: 'How people are using the site: who watches, what, and how much. Admins are not counted.', email: 'Set up the mailbox the site sends from, and what each email says.', voices: 'The voice service for dubbed episodes (Hindi and more), and the voice-making jobs.',
- settings: 'Site-wide settings, such as how many episodes each account can keep for offline viewing.'};
-let mailLoaded = false, useLoaded = false, voiceLoaded = false, setLoaded = false, DAYS = 30;
+ branding: 'The name, logo, colours and fonts of the whole site, its app and its emails.', settings: 'Site-wide settings, such as how many episodes each account can keep for offline viewing.'};
+let mailLoaded = false, useLoaded = false, voiceLoaded = false, setLoaded = false, brandLoaded = false, DAYS = 30;
 /* Voices tab: the Sarvam key (Vault, via admin_save_voice_key) and dub jobs from dubs/<job>.json run through /api/dub */
 const DUB_JOBS = ['ep01-hi', 'ep02-hi', 'ep03-hi', 'ep04-hi', 'ep05-hi', 'ep06-hi', 'ep07-hi', 'ep08-hi', 'ep09-hi', 'ep10-hi', 'ep11-hi', 'ep12-hi'];
 const vout = (id, t, k) => { const o = $(id); o.hidden = !t; o.textContent = t; o.className = 'out' + (k ? ' ' + k : ''); };
@@ -572,8 +689,9 @@ async function loadUsage(d){
 }
 
 function tab(which){
+ $('tabBrand').setAttribute('aria-selected', which === 'branding'); $('branding').hidden = which !== 'branding'; if (which === 'branding' && !brandLoaded){ brandLoaded = true; window.WOTW_ADMIN_BRAND.load(call); }
  $('tabFb').setAttribute('aria-selected', which === 'feedback'); $('feedback').hidden = which !== 'feedback'; if (which === 'feedback') loadFb();
- $('tabPay').setAttribute('aria-selected', which === 'paywall'); $('tabOff').setAttribute('aria-selected', which === 'offers'); $('tabMail').setAttribute('aria-selected', which === 'email'); $('tabUse').setAttribute('aria-selected', which === 'usage'); $('usage').hidden = which !== 'usage'; $('tabVoice').setAttribute('aria-selected', which === 'voices'); $('tabSet').setAttribute('aria-selected', which === 'settings'); $('settings').hidden = which !== 'settings'; if (which === 'settings' && !setLoaded){ setLoaded = true; loadOffline(); loadFlags(); } $('voices').hidden = which !== 'voices'; if (which === 'voices' && !voiceLoaded){ voiceLoaded = true; loadVoices(); }
+ $('tabPay').setAttribute('aria-selected', which === 'paywall'); $('tabOff').setAttribute('aria-selected', which === 'offers'); $('tabMail').setAttribute('aria-selected', which === 'email'); $('tabUse').setAttribute('aria-selected', which === 'usage'); $('usage').hidden = which !== 'usage'; $('tabVoice').setAttribute('aria-selected', which === 'voices'); $('tabSet').setAttribute('aria-selected', which === 'settings'); $('settings').hidden = which !== 'settings'; if (which === 'settings' && !setLoaded){ setLoaded = true; loadOffline(); loadFlags(); loadStep(); loadRobot(); } $('voices').hidden = which !== 'voices'; if (which === 'voices' && !voiceLoaded){ voiceLoaded = true; loadVoices(); }
  $('panel').hidden = which !== 'paywall'; $('offers').hidden = which !== 'offers'; $('email').hidden = which !== 'email'; $('bar').hidden = which !== 'paywall';
  document.querySelector('p.sub').textContent = SUB[which];
  if (history.replaceState) history.replaceState(null, '', which === 'paywall' ? location.pathname + location.search : '#' + which);
@@ -590,7 +708,7 @@ function fillMail(c){
 }
 async function loadMail(){
  loadTpls();
- try { const c = await call('admin_email_settings'); fillMail(c); hookState(c); alertState(c); }
+ try { const c = await call('admin_email_settings'); fillMail(c); hookState(c); alertState(c); errorState(c); }
  catch(e){ mout('Could not load the email settings: ' + e.message + '. The database may still need its update for email.', 'err'); }
 }
 
@@ -599,7 +717,17 @@ let TPLS = [];
 const tout = (t, k) => { const o = $('tOut'); o.hidden = !t; o.textContent = t; o.className = 'out' + (k ? ' ' + k : ''); };
 const hout = (t, k) => { const o = $('hkOut'); o.hidden = !t; o.textContent = t; o.className = 'out' + (k ? ' ' + k : ''); };
 const SAMPLE = {ConfirmationURL: 'https://waysofwise.com/account.html#sample-link', Token: '123456', Email: 'friend@example.com', NewEmail: 'new@example.com', SiteURL: 'https://waysofwise.com', TokenHash: 'sample', RedirectTo: 'https://waysofwise.com/account.html', Access: 'free for 30 days, until 12 January 2027', Name: 'Asha'};
-const fillT = (t, html) => String(t || '').replace(/\{\{\s*\.(\w+)\s*\}\}/g, (m, k) => k in SAMPLE ? (html ? esc(SAMPLE[k]) : SAMPLE[k]) : '');
+const fillT = (t, html) => String(t || '').replace(/\{\{\s*\.(\w+)\s*\}\}/g, (m, k) => k === 'Logo' && html ? LOGO : k in SAMPLE ? (html ? esc(SAMPLE[k]) : SAMPLE[k]) : '');
+/* the saved branding, as send-email uses it (Admin -> Branding) */
+let BR = window.WOTW_BRAND.merge({}), LOGO = '';
+async function loadBrand(){
+ try {
+  const r = await call('branding'), d = r.files['email-logo'] ? 'data:image/png;base64,' + await call('branding_file', {name: 'email-logo'}) : '/img/logo/mark.svg';
+  BR = window.WOTW_BRAND.merge(r.settings); LOGO = BR.email_logo ? `<img src="${d}" alt="" width="40" height="40" style="${window.WOTW_BRAND.LOGO_STYLE}">` : '';
+ } catch(e){}
+ SAMPLE.SiteName = BR.name; SAMPLE.Tagline = BR.tagline; $('mName').placeholder = BR.name;
+}
+window.addEventListener('wotw:branding', async () => { await loadBrand(); if (mailLoaded) preview(); });
 function alertState(c){
  c = c || {}; const on = c.signup_alerts !== false;
  $('alState').textContent = on ? 'On' : 'Off'; $('alState').className = 'hk' + (on ? ' on' : '');
@@ -613,14 +741,25 @@ $('alBtn').addEventListener('click', async () => {
  catch(e){ o.hidden = false; o.className = 'out err'; o.textContent = 'Not changed: ' + e.message; }
  $('alBtn').disabled = false;
 });
+function errorState(c){
+ $('erCard').hidden = typeof c.error_alerts !== 'boolean'; const on = c.error_alerts !== false; // hidden until supabase/031 is in the database
+ $('erState').textContent = on ? 'On' : 'Off'; $('erState').className = 'hk' + (on ? ' on' : '');
+ $('erBtn').textContent = on ? 'Turn alerts off' : 'Turn alerts on'; $('erBtn').dataset.on = on ? '1' : '';
+}
+$('erBtn').addEventListener('click', async () => {
+ const want = !$('erBtn').dataset.on, o = $('erOut'); $('erBtn').disabled = true;
+ try { errorState(await call('admin_set_error_alerts', {enabled: want})); o.hidden = false; o.className = 'out ok'; o.textContent = want ? 'Alerts are on. You will get an email when something breaks.' : 'Alerts are off.'; }
+ catch(e){ o.hidden = false; o.className = 'out err'; o.textContent = 'Not changed: ' + e.message; }
+ $('erBtn').disabled = false;
+});
 function hookState(c){ const on = !!(c && c.has_hook_secret); $('hkState').textContent = on ? 'Secret saved' : 'Not connected'; $('hkState').className = 'hk' + (on ? ' on' : ''); }
 function showTpl(){
  const t = TPLS.find(x => x.kind === $('tKind').value); if (!t) return;
  $('tSubj').value = t.subject; $('tHtml').value = t.html; preview();
 }
-function preview(){ $('tPrev').srcdoc = '<!DOCTYPE html><meta charset="utf-8"><body style="margin:0">' + fillT($('tHtml').value, true); }
+function preview(){ $('tPrev').srcdoc = '<!DOCTYPE html><meta charset="utf-8"><body style="margin:0">' + window.WOTW_BRAND.emailColors(fillT($('tHtml').value, true), BR); }
 async function loadTpls(){
- try { TPLS = await call('admin_email_templates') || []; }
+ try { await loadBrand(); TPLS = await call('admin_email_templates') || []; }
  catch(e){ tout('Could not load templates: ' + e.message + '. The database may still need its update for templates.', 'err'); return; }
  const cur = $('tKind').value;
  $('tKind').innerHTML = TPLS.map(t => `<option value="${esc(t.kind)}">${esc(t.name)}${t.edited ? ' (edited)' : ''}</option>`).join('');
@@ -661,6 +800,7 @@ $('hkSave').addEventListener('click', async () => {
  $('hkSave').disabled = false;
 });
 $('tabMail').addEventListener('click', () => tab('email'));
+$('tabBrand').addEventListener('click', () => tab('branding'));
 $('tabVoice').addEventListener('click', () => tab('voices'));
 $('tabSet').addEventListener('click', () => tab('settings'));
 $('tabUse').addEventListener('click', () => tab('usage'));
@@ -677,9 +817,34 @@ function fbDraw(){
  $('fbS').innerHTML = Object.keys(FB_ST).map(s => chip('s', s, `${FB_ST[s]} ${n[s] || 0}`, FBS === s)).join('') + chip('s', 'all', `All ${all}`, FBS === 'all');
  $('fbK').innerHTML = chip('k', 'all', 'Every type', FBK === 'all') + Object.keys(FB_KIND).map(k => chip('k', k, FB_KIND[k], FBK === k)).join('');
  const l = (FB.items || []).filter(x => (FBS === 'all' || x.status === FBS) && (FBK === 'all' || x.kind === FBK));
- $('fbList').innerHTML = l.length ? l.map(x => `<div class="fb"><div class="h"><span>${FB_KIND[x.kind]} \u00b7 ${FB_AREA[x.area] || ''}</span><span>${new Date(x.created_at).toLocaleString(undefined, {day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit'})}</span></div><p>${esc(x.message)}</p><small>${x.episode ? `Watching: ${esc(epName(x.episode))} \u00b7 ` : ''}${esc(x.device)}</small><div class="acts">${Object.keys(FB_ST).map(s => `<button type="button" data-id="${x.id}" data-to="${s}" aria-pressed="${x.status === s}">${FB_ST[s]}</button>`).join('')}${x.email ? `<a href="mailto:${esc(encodeURIComponent(x.email).replace('%40', '@'))}?subject=${encodeURIComponent('Your feedback to The Ways of the Wise')}">Reply by email</a>` : ''}</div></div>`).join('') : `<div class="empty">${all ? 'Nothing here with these filters.' : 'No feedback yet. Viewers send it from Account, Home or the gear in the player.'}</div>`;
+ $('fbList').innerHTML = l.length ? l.map(x => `<div class="fb"><div class="h"><span>${FB_KIND[x.kind]} \u00b7 ${FB_AREA[x.area] || ''}</span><span>${new Date(x.created_at).toLocaleString(undefined, {day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit'})}</span></div><p>${esc(x.message)}</p><small>${x.episode ? `Watching: ${esc(epName(x.episode))} \u00b7 ` : ''}${esc(x.device)}</small><div class="acts">${Object.keys(FB_ST).map(s => `<button type="button" data-id="${x.id}" data-to="${s}" aria-pressed="${x.status === s}">${FB_ST[s]}</button>`).join('')}${x.email ? `<a href="mailto:${esc(encodeURIComponent(x.email).replace('%40', '@'))}?subject=${encodeURIComponent('Your feedback to The Ways of the Wise')}">Reply by email</a>` : ''}</div></div>`).join('') : `<div class="empty">${all ? 'Nothing here with these filters.' : 'No feedback yet. Viewers send it with the Feedback button, or from Account, Home or the gear in the player.'}</div>`;
 }
+/* the bright Feedback button on every page (supabase/037_feedback_button.sql; drawn by config.js) */
+let FBT = null;
+function fbtDraw(on){
+ FBT = on; $('fbtState').textContent = on ? 'On' : 'Off'; $('fbtState').className = 'hk' + (on ? ' on' : '');
+ $('fbtBtn').textContent = on ? 'Turn the button off' : 'Turn the button on'; $('fbtBtn').disabled = false;
+}
+async function loadFbt(){ try { fbtDraw(await call('feedback_button')); } catch(e){ $('fbtState').textContent = 'Not known'; say('fbtOut', 'Could not load the switch: ' + e.message, 'err'); } }
+$('fbtBtn').addEventListener('click', async () => {
+ $('fbtBtn').disabled = true;
+ try { fbtDraw(await call('admin_set_feedback_button', {show_it: !FBT})); say('fbtOut', FBT ? 'Saved. Viewers see the button on the next page they open.' : 'Saved. The button is gone from the next page each viewer opens.', 'ok'); }
+ catch(e){ $('fbtBtn').disabled = false; say('fbtOut', 'Not saved: ' + e.message, 'err'); }
+});
+/* the email to the admins for each new message (supabase/039_feedback_alerts.sql) */
+let FBA = null;
+function fbaDraw(on){
+ FBA = on; $('fbaState').textContent = on ? 'On' : 'Off'; $('fbaState').className = 'hk' + (on ? ' on' : '');
+ $('fbaBtn').textContent = on ? 'Turn alerts off' : 'Turn alerts on'; $('fbaBtn').disabled = false;
+}
+async function loadFba(){ try { fbaDraw(await call('admin_feedback_alerts')); } catch(e){ $('fbaState').textContent = 'Not known'; say('fbaOut', 'Could not load the switch: ' + e.message, 'err'); } }
+$('fbaBtn').addEventListener('click', async () => {
+ $('fbaBtn').disabled = true;
+ try { fbaDraw(await call('admin_feedback_alerts', {enabled: !FBA})); say('fbaOut', FBA ? 'Alerts are on. You will get an email for new feedback.' : 'Alerts are off.', 'ok'); }
+ catch(e){ $('fbaBtn').disabled = false; say('fbaOut', 'Not changed: ' + e.message, 'err'); }
+});
 async function loadFb(quiet){
+ if (!quiet){ loadFbt(); loadFba(); }
  try { FB = await call('admin_feedback'); fbout(''); fbDraw(); }
  catch(e){ if (!quiet){ $('fbList').innerHTML = ''; fbout('Could not load feedback: ' + e.message + '. The database may still need its update (029_feedback.sql).', 'err'); } }
 }
@@ -756,6 +921,54 @@ $('ffList').addEventListener('click', async ev => {
  catch(e){ ffout('Not changed: ' + e.message, 'err'); b.disabled = false; }
 });
 
+/* Two-step sign-in (Supabase's authenticator-app codes; what it guards: supabase/033_two_step_admin.sql). The recovery codes come
+   before the switch, so an admin can't end up with it on and no way back. */
+const say = (id, t, k) => { const o = $(id); o.hidden = !t; o.textContent = t; o.className = 'out' + (k ? ' ' + k : ''); };
+let FACTOR = '';
+const mfa = async () => (await window.WOTW_AUTH.client()).auth.mfa;
+async function dropFactors(all){ const m = await mfa(), {data, error} = await m.listFactors(); if (error) throw error; for (const f of data.all) if (all || f.status !== 'verified'){ const r = await m.unenroll({factorId: f.id}); if (r.error) throw r.error; } }
+async function loadStep(){
+ try {
+  const s = await window.WOTW_AUTH.secondStep(); $('tsState').textContent = s.on ? `On · ${s.codes} recovery codes left` : 'Off'; $('tsState').className = 'hk' + (s.on ? ' on' : '');
+  $('tsOn').hidden = $('tsHow').hidden = s.on; $('tsLost').hidden = !s.on; $('tsNew').hidden = $('tsOff').hidden = !s.on; $('tsForm').hidden = true;
+ } catch(e){ $('tsState').textContent = 'Could not check'; say('tsOut', e.message, 'err'); }
+}
+async function showCodes(){ $('tsList').textContent = (await call('admin_new_recovery_codes')).join('\n'); $('tsSaved').hidden = false; $('tsCodes').hidden = false; $('tsCodes').scrollIntoView({block: 'start'}); $('tsCodes').focus({preventScroll: true}); }
+function hideCodes(){ $('tsCodes').hidden = true; $('tsList').textContent = ''; }
+$('tsOn').addEventListener('click', async () => {
+ $('tsOn').disabled = true; say('tsOut', '');
+ try {
+  await dropFactors(false); const {data, error} = await (await mfa()).enroll({factorType: 'totp', issuer: 'The Ways of the Wise'}); if (error) throw error;
+  FACTOR = data.id; $('tsQr').src = data.totp.qr_code; $('tsKey').textContent = data.totp.secret; $('tsLink').href = data.totp.uri;
+  $('tsOn').hidden = $('tsHow').hidden = true; await showCodes();
+ } catch(e){ $('tsOn').hidden = $('tsHow').hidden = false; say('tsOut', 'Could not start: ' + e.message, 'err'); }
+ $('tsOn').disabled = false;
+});
+// while setting up, the codes stay on the page until two-step sign-in is on, so a quick tap here loses nothing
+$('tsSaved').addEventListener('click', () => { say('tsOut', ''); if (!FACTOR) return hideCodes(); $('tsSaved').hidden = true; $('tsForm').hidden = false; $('tsForm').scrollIntoView({block: 'center'}); });
+const codeText = () => 'The Ways of the Wise, admin recovery codes\r\nEach works once, at waysofwise.com/admin\r\n\r\n' + $('tsList').textContent.replace(/\n/g, '\r\n') + '\r\n';
+$('tsFile').addEventListener('click', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([codeText()], {type: 'text/plain'})); a.download = 'ways-of-the-wise-recovery-codes.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000); });
+$('tsCopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(codeText()); $('tsCopy').textContent = 'Copied'; } catch(e){ $('tsCopy').textContent = 'Hold the codes to copy them'; } setTimeout(() => { $('tsCopy').textContent = 'Copy the codes'; }, 3000); });
+$('tsForm').addEventListener('submit', async ev => {
+ ev.preventDefault(); $('tsGo').disabled = true;
+ const {error} = await (await mfa()).challengeAndVerify({factorId: FACTOR, code: $('tsCode').value.replace(/\D/g, '')}).catch(e => ({error: e}));
+ if (error) say('tsOut', 'Not switched on yet: that code is not right. Wait for the next one in the app and try again.', 'err');
+ else { FACTOR = ''; hideCodes(); $('tsCode').value = ''; $('tsQr').removeAttribute('src'); $('tsKey').textContent = ''; await loadStep(); say('tsOut', 'Two-step sign-in is on. Your other devices were signed out and will ask for a code in the admin portal.', 'ok'); }
+ $('tsGo').disabled = false;
+});
+$('tsNew').addEventListener('click', async () => { try { await showCodes(); await loadStep(); say('tsOut', 'These are your new codes. The old ones no longer work.', 'ok'); } catch(e){ say('tsOut', 'Not changed: ' + e.message, 'err'); } });
+$('tsOff').addEventListener('click', async () => {
+ const b = $('tsOff'); if (!b.dataset.armed){ b.dataset.armed = 1; b.textContent = 'Tap again to switch off'; setTimeout(() => { delete b.dataset.armed; b.textContent = 'Switch it off'; }, 4000); return; }
+ try { await dropFactors(true); hideCodes(); await loadStep(); say('tsOut', 'Two-step sign-in is off.', 'ok'); } catch(e){ say('tsOut', 'Not changed: ' + e.message, 'err'); }
+});
+/* Robot check: the public site key (supabase/034_robot_check.sql); auth.js uses it on the log-in page */
+const rkFill = k => { $('rkKey').value = k || ''; $('rkState').textContent = k ? 'Site key saved' : 'Off'; $('rkState').className = 'hk' + (k ? ' on' : ''); };
+async function loadRobot(){ try { rkFill(await call('robot_key')); } catch(e){ say('rkOut', 'Could not load the key: ' + e.message, 'err'); } }
+$('rkForm').addEventListener('submit', async ev => {
+ ev.preventDefault();
+ try { rkFill(await call('admin_set_robot_key', {site_key: $('rkKey').value.trim()})); say('rkOut', $('rkKey').value ? 'Saved. Now put the secret key into Supabase.' : 'Saved. The site no longer sends the check.', 'ok'); }
+ catch(e){ say('rkOut', 'Not saved: ' + e.message, 'err'); }
+});
 /* Watch offline limit (app_settings.offline_max, checked by offline_claim before each save) */
 const oout = (t, kind) => { const o = $('offOut'); o.hidden = !t; o.textContent = t; o.className = 'out' + (kind ? ' ' + kind : ''); };
 function offFill(c){ if (!c) return; $('offMax').value = c.offline_max; $('offUse').textContent = c.offline_viewers ? `In use now: ${c.offline_in_use} episode${c.offline_in_use === 1 ? '' : 's'} kept by ${c.offline_viewers} viewer${c.offline_viewers === 1 ? '' : 's'}.` : 'Nobody keeps episodes offline yet.'; }
@@ -834,11 +1047,11 @@ function waNumber(phone){
 }
 function whatsapp(email, phone, win, acc){
  const n = waNumber(phone);
- const url = `https://wa.me/${n}?text=${encodeURIComponent(text(email, acc))}`;
+ const url = `https://wa.me/${n}?text=${encodeURIComponent(text(email, acc, 'whatsapp'))}`;
  if (win) win.location.href = url; else window.open(url, '_blank', 'noopener');
 }
 function mailApp(email, acc){
- location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent("Your invitation to The Ways of the Wise")}&body=${encodeURIComponent(text(email, acc))}`;
+ location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent("Your invitation to The Ways of the Wise")}&body=${encodeURIComponent(text(email, acc, 'email'))}`;
 }
 async function save(send, o){
  o = o || {email: $('invEmail').value.trim(), days: +$('invDays').value || null, note: $('invNote').value.trim() || null};
@@ -849,7 +1062,7 @@ async function save(send, o){
  if (!r.ok) throw new Error(j.error || 'could not save the invite (' + r.status + ')');
  return j;
 }
-document.querySelector('.go').addEventListener('click', async ev => {
+document.querySelector('#invForm .go').addEventListener('click', async ev => {
  const b = ev.target.closest('button[data-go]'); if (!b) return;
  const email = $('invEmail').value.trim().toLowerCase();
  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ out('Type the email address they will sign in with.', 'err'); $('invEmail').focus(); return; }
@@ -863,7 +1076,7 @@ document.querySelector('.go').addEventListener('click', async ev => {
   if (go === 'send') out(j.email && j.email.sent ? `Invite saved and a sign-in email is on its way to ${email}. Once they sign in, everything is open for them.` : `Invite saved, but the email could not be sent (${(j.email && j.email.error) || 'email not set up'}). Send it by WhatsApp or your email app instead.`, j.email && j.email.sent ? 'ok' : 'err');
   if (go === 'wa'){ whatsapp(email, $('invPhone').value, win, acc); out(`Invite saved. WhatsApp is open with the message for ${email}.`, 'ok'); }
   if (go === 'mail'){ mailApp(email, acc); out(`Invite saved. Your email app has the message ready for ${email}.`, 'ok'); }
-  if (go === 'copy'){ try { await navigator.clipboard.writeText(text(email, acc)); out('Invite saved and the message is copied. Paste it anywhere.', 'ok'); } catch(e){ out('Invite saved. Copy this message:\n\n' + text(email, acc), 'ok'); } }
+  if (go === 'copy'){ try { await navigator.clipboard.writeText(text(email, acc, 'share')); out('Invite saved and the message is copied. Paste it anywhere.', 'ok'); } catch(e){ out('Invite saved. Copy this message:\n\n' + text(email, acc, 'share'), 'ok'); } }
   PILOTS = await call('admin_invites').catch(() => PILOTS); TIERS = await call('admin_tiers').catch(() => TIERS); drawPilots(); drawTiers();
  } catch(e){
   if (win) win.close();
@@ -951,7 +1164,7 @@ $('bulkOut').addEventListener('click', ev => {
  const b = ev.target.closest('button[data-bwa]'); if (!b) return;
  const r = BULK[+b.dataset.bwa]; if (r) whatsapp(r.email, r.phone, null, $('bulkOut').dataset.acc || access(+$('bulkDays').value || 0));
 });
-window.WOTW_OFFERS = {ready(k){ KEY = k; if (location.hash === '#offers') tab('offers'); if (location.hash === '#email') tab('email'); if (location.hash === '#usage') tab('usage'); if (location.hash === '#feedback') tab('feedback'); else loadFb(true); if (location.hash === '#voices') tab('voices'); if (location.hash === '#settings') tab('settings'); }};
+window.WOTW_OFFERS = {ready(k){ KEY = k; if (location.hash === '#offers') tab('offers'); if (location.hash === '#email') tab('email'); if (location.hash === '#usage') tab('usage'); if (location.hash === '#branding') tab('branding'); if (location.hash === '#feedback') tab('feedback'); else loadFb(true); if (location.hash === '#voices') tab('voices'); if (location.hash === '#settings') tab('settings'); }};
 }
 </script>
 <script>
@@ -961,7 +1174,8 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const PER = 12;
 let KEY = '', EPS = [], ALL = {}, SER = 'all', saved = {}, flags = {};
 let UPOPEN = new Map(); // episode id -> language of its open Insta / YT panel
-let FULL = new Set(); // episodes with a "Full text" file (text/<key>), from /api/video?list=text
+let MADE = null; // the last "Full text" video made here: {id, blob, name}, so a second tap saves it again without making it again
+let MAKING = null; // {id, label} while one is being made
 const msg = (t, err) => { $('msg').textContent = t; $('msg').className = 'msg' + (err ? ' err' : ''); };
 /* every request gives up after 15 s, so no button or message can hang */
 const timed = (url, opt = {}) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 15000); return fetch(url, {...opt, signal: c.signal}).finally(() => clearTimeout(t)); };
@@ -970,10 +1184,17 @@ const clone = o => JSON.parse(JSON.stringify(o));
 const same = (a, b) => JSON.stringify(norm(a)) === JSON.stringify(norm(b));
 function norm(m){ const o = {}; for (const k of Object.keys(m).sort()){ const v = m[k] || {}; if (v.video || v.audio) o[k] = {video: !!v.video, audio: !!v.audio}; } return o; }
 
+$('s2f').addEventListener('submit', async ev => {
+ ev.preventDefault(); const o = $('s2o'); $('s2b').disabled = true; o.hidden = true;
+ try { const how = await window.WOTW_AUTH.secondCode($('s2c').value); location.hash = how === 'recovery' ? 'settings' : location.hash; location.reload(); }
+ catch(e){ o.hidden = false; o.className = 'out err'; o.textContent = e.message; $('s2b').disabled = false; }
+});
 async function open(){
  msg('Checking…');
  KEY = await window.WOTW_AUTH.token();
  if (!KEY){ msg(''); return; }
+ const two = await window.WOTW_AUTH.secondStep().catch(() => ({}));
+ if (two.admin && two.on && !two.ok){ msg(''); $('login').hidden = true; $('step2').hidden = false; $('s2c').focus(); return; }
  const r = await api('/api/paywall?check=1').catch(() => null);
  if (!r || r.status !== 200){ msg(r && r.status === 401 ? 'This account is not an admin.' : 'The admin service is not reachable.', true); return; }
  const get = f => timed(f).then(r => r.ok ? r.json() : Promise.reject('episode list ' + r.status));
@@ -985,7 +1206,6 @@ async function open(){
  try { const k = localStorage.getItem('wotw.admin.series'); if (ALL[k]) SER = k; } catch(e){}
  $('series').value = SER; EPS = ALL[SER]; bulkLabel();
  saved = norm(pw); flags = clone(saved);
- api('/api/video?list=text', {cache: 'no-store'}).then(r => r.ok ? r.json() : {ids: []}).then(j => { FULL = new Set(j.ids || []); if (FULL.size) render(); }).catch(() => {});
  $('login').hidden = true; $('panel').hidden = false; $('bar').hidden = false; $('atabs').hidden = false; msg(''); render();
  window.WOTW_OFFERS && window.WOTW_OFFERS.ready(KEY);
 }
@@ -997,24 +1217,24 @@ function render(){
  const y = scrollY;
  const seasons = [...new Set(EPS.map(e => e.g))], open = OPEN[SER];
  const tg = (e, kind, label) => {
-  if (kind === 'audio' && !e.audio) return '';
   const on = !!(flags[e.id] || {})[kind], was = !!(saved[e.id] || {})[kind];
   return `<button type="button" class="tg${on !== was ? ' chg' : ''}" data-id="${esc(e.id)}" data-kind="${kind}" aria-pressed="${on}" aria-label="${label} of ${esc(e.title)}: ${on ? 'members only' : 'free'}">${label}: ${on ? 'Members' : 'Free'}</button>`; };
  /* downloads live only here, on the admin page; /api/video?download=1 refuses anyone who is not an admin */
  /* Two downloads per episode : "With captions" (the video as it plays) and "Full text"
-    (captions plus series, season and episode, title and moral burned in). No audio-only or caption-free downloads here. */
+    (captions plus series, season and episode, title and moral burned in), made on this device when asked for
+    (fulltext.js); no copy of it is stored. No audio-only or caption-free downloads here. */
  const dlx = e => `<button type="button" class="dlx" data-dl="video" data-id="${esc(e.id)}" aria-label="Download ${esc(e.title)} with captions">&#8595; With captions</button>`
-  + (FULL.has(e.id) ? `<button type="button" class="dlx" data-dl="video" data-v="text" data-id="${esc(e.id)}" aria-label="Download ${esc(e.title)} with full text: captions, title and moral">&#8595; Full text</button>` : '')
+  + `<button type="button" class="dlx" data-full data-id="${esc(e.id)}"${MAKING ? ' disabled' : ''} aria-label="Make and download ${esc(e.title)} with full text: captions, title and moral">${MAKING && MAKING.id === e.id ? esc(MAKING.label) : '&#8595; Full text'}</button>`
   + (window.WOTW_UPLOAD ? `<button type="button" class="dlx" data-up="${esc(e.id)}" aria-expanded="${UPOPEN.has(e.id)}" aria-label="Instagram and YouTube text for ${esc(e.title)}">Insta / YT</button>` : '');
  const upl = e => { if (!UPOPEN.has(e.id) || !window.WOTW_UPLOAD) return ''; const lang = UPOPEN.get(e.id);
   return `<div class="upl">${e.langs && e.langs.hi ? `<div class="lg">${[['en', 'English'], ['hi', 'हिंदी']].map(([k, n]) => `<button type="button" data-uplang="${k}" data-id="${esc(e.id)}" aria-pressed="${lang === k}">${n}</button>`).join('')}</div>` : ''}`
    + WOTW_UPLOAD.parts(e, lang).map(x => `<div class="up"><span>${esc(x.label)}<small${x.text.length > x.max ? ' class="over"' : ''}>${x.text.length}/${x.max}</small></span><button type="button" class="cp">Copy</button><pre>${esc(x.text)}</pre></div>`).join('') + '</div>'; };
  $('list').innerHTML = seasons.map(s => {
-  const eps = EPS.filter(e => e.g === s), [sk, sn] = s.split(':'), lk = eps.filter(isLocked).length, hasAudio = eps.some(e => e.audio);
+  const eps = EPS.filter(e => e.g === s), [sk, sn] = s.split(':'), lk = eps.filter(isLocked).length;
   const shown = FILTER === 'locked' ? eps.filter(isLocked) : eps;
   if (FILTER === 'locked' && !shown.length) return '';
   return `<details class="sea" data-s="${s}"${open.has(s) || FILTER === 'locked' ? ' open' : ''}><summary><span><b>${SER === 'all' ? SNAME[sk] + ' · ' : ''}${window.WOTW.seasonName(sk, +sn)}</b><br><small>${eps.length} episode${eps.length > 1 ? 's' : ''}</small></span><span class="lk${lk ? '' : ' zero'}">${lk ? lk + ' for members' : 'All free'}</span></summary>
-   <div class="bulk"><button type="button" data-bulk="video" data-s="${s}">Members: all videos</button>${hasAudio ? `<button type="button" data-bulk="audio" data-s="${s}">Members: all audio</button>` : ''}<button type="button" data-bulk="free" data-s="${s}">${window.WOTW.LEVELS[sk] ? 'Level' : 'Season'} free</button></div>`
+   <div class="bulk"><button type="button" data-bulk="video" data-s="${s}">Members: all videos</button><button type="button" data-bulk="audio" data-s="${s}">Members: all audio</button><button type="button" data-bulk="free" data-s="${s}">${window.WOTW.LEVELS[sk] ? 'Level' : 'Season'} free</button></div>`
    + shown.map(e => `<div class="ep"><img src="${esc(e.poster)}" alt="" loading="lazy"><b>${esc(e.title)}<small>Episode ${e.ep}${e.len ? ' · ' + esc(e.len) : ''}</small></b><div class="sws">${tg(e, 'video', 'Video')}${tg(e, 'audio', 'Audio')}${dlx(e)}</div>${upl(e)}</div>`).join('') + '</details>';
  }).join('') || (SER === 'all' ? `<div class="note">No episodes are for members right now. Everything is free.</div>` : `<div class="note">No ${esc($('series').selectedOptions[0].textContent.replace(/ \(\d+\)$/, ''))} episodes are for members right now. Everything in this series is free.</div>`);
  status();
@@ -1023,13 +1243,33 @@ function render(){
 async function download(btn){
  if (btn.disabled) return; const was = btn.innerHTML; btn.disabled = true; btn.textContent = '…';
  try {
-  const r = await api(`/api/video?id=${encodeURIComponent(btn.dataset.id)}&kind=${btn.dataset.dl}&download=1${btn.dataset.v ? '&variant=' + btn.dataset.v : ''}`, {cache: 'no-store'});
+  const r = await api(`/api/video?id=${encodeURIComponent(btn.dataset.id)}&kind=${btn.dataset.dl}&download=1`, {cache: 'no-store'});
   const j = await r.json().catch(() => ({}));
   if (!r.ok || !j.url) throw new Error(j.error || 'error ' + r.status);
   const a = document.createElement('a'); a.href = j.url; a.rel = 'noopener'; document.body.append(a); a.click(); a.remove();
  } catch(e){ msg('Download failed: ' + e.message, true); }
  finally { btn.disabled = false; btn.innerHTML = was; }
 }
+/* "Full text": fetch the episode, draw the words onto it here, save it. About as long as the episode or less; the page must stay open. */
+function fullBtn(label){ MAKING.label = label; document.querySelectorAll(`button[data-full]`).forEach(b => { b.disabled = true; if (b.dataset.id === MAKING.id) b.textContent = label; }); }
+function saveBlob(m){ const u = URL.createObjectURL(m.blob), a = document.createElement('a'); a.href = u; a.download = m.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); }
+async function fullText(id){
+ if (MAKING) return; if (MADE && MADE.id === id) return saveBlob(MADE);
+ const e = ALL.all.find(x => x.id === id); if (!e) return;
+ MAKING = {id, label: ''}; MADE = null; fullBtn('0%'); msg('Making the Full text video on this device. Keep this page open.');
+ try {
+  if (!window.WOTW_FULLTEXT) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'fulltext.js?v=20261225b'; s.onload = ok; s.onerror = () => no(new Error('could not load the video maker')); document.head.append(s); });
+  const r = await api(`/api/video?id=${encodeURIComponent(id)}&kind=video&download=1&variant=text`, {cache: 'no-store'}), j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.url) throw new Error(j.error || 'error ' + r.status);
+  const v = await fetch(j.url); if (!v.ok) throw new Error('the video could not be fetched');
+  const size = +v.headers.get('content-length') || 0, parts = []; let got = 0;
+  for (const rd = v.body.getReader();;){ const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length; if (size) fullBtn(Math.floor(got / size * 20) + '%'); }
+  const blob = await WOTW_FULLTEXT.make(new Blob(parts, {type: 'video/mp4'}), {show: WOTW_UPLOAD.SHOW[e.series], where: `${WOTW.seasonName(e.series, e.s)} · Episode ${e.ep}`, title: e.title, nugget: e.nugget || '', low: j.low}, p => fullBtn(20 + Math.floor(p * 79) + '%'));
+  MADE = {id, blob, name: j.name}; saveBlob(MADE); msg('Full text video saved: ' + e.title);
+ } catch(x){ msg('Full text failed: ' + x.message, true); }
+ finally { MAKING = null; render(); }
+}
+addEventListener('beforeunload', ev => { if (MAKING) ev.preventDefault(); });
 function status(){
  const f = id => (flags[id] || {});
  $('nv').textContent = EPS.filter(e => f(e.id).video).length; $('na').textContent = EPS.filter(e => f(e.id).audio).length; $('nf').textContent = EPS.filter(e => !isLocked(e)).length;
@@ -1048,6 +1288,8 @@ $('list').addEventListener('click', ev => {
  if (ul){ UPOPEN.set(ul.dataset.id, ul.dataset.uplang); render(); return; }
  const up = ev.target.closest('button[data-up]');
  if (up){ const id = up.dataset.up; UPOPEN.has(id) ? UPOPEN.delete(id) : UPOPEN.set(id, 'en'); render(); return; }
+ const fu = ev.target.closest('button[data-full]');
+ if (fu){ fullText(fu.dataset.id); return; }
  const dl = ev.target.closest('button.dlx');
  if (dl){ download(dl); return; }
  const t = ev.target.closest('button.tg'), b = ev.target.closest('button[data-bulk]');
@@ -1059,14 +1301,14 @@ $('list').addEventListener('click', ev => {
   const d = t.closest('details.sea'), lk = d && EPS.filter(x => x.g === d.dataset.s && isLocked(x)).length, b = d && d.querySelector('.lk');
   if (b){ b.textContent = lk ? lk + ' for members' : 'All free'; b.classList.toggle('zero', !lk); }
   status(); return; }
- if (b){ const s = b.dataset.s; for (const e of EPS.filter(e => e.g === s)){ const f = flags[e.id] = flags[e.id] || {}; if (b.dataset.bulk === 'free'){ f.video = false; f.audio = false; } else if (b.dataset.bulk === 'video' || e.audio) f[b.dataset.bulk] = true; } render(); }
+ if (b){ const s = b.dataset.s; for (const e of EPS.filter(e => e.g === s)){ const f = flags[e.id] = flags[e.id] || {}; if (b.dataset.bulk === 'free'){ f.video = false; f.audio = false; } else f[b.dataset.bulk] = true; } render(); }
 });
 document.querySelector('.filt').addEventListener('click', ev => { const b = ev.target.closest('button[data-f]'); if (!b) return; FILTER = b.dataset.f; document.querySelectorAll('.filt [data-f]').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); });
 $('series').addEventListener('change', () => { SER = $('series').value; EPS = ALL[SER] || []; bulkLabel(); try { localStorage.setItem('wotw.admin.series', SER); } catch(e){} render(); });
 $('allPaid').addEventListener('click', () => {
  const b = $('allPaid');
  if (SER === 'all' && !b.dataset.armed){ b.dataset.armed = 1; b.textContent = 'Tap again: every episode paid'; setTimeout(() => { if (b.dataset.armed) bulkLabel(); }, 4000); return; }
- for (const e of EPS) flags[e.id] = {video: true, audio: !!e.audio}; bulkLabel(); render();
+ for (const e of EPS) flags[e.id] = {video: true, audio: true}; bulkLabel(); render();
 });
 $('allFree').addEventListener('click', () => {
  const b = $('allFree');

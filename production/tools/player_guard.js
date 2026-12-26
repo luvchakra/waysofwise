@@ -14,15 +14,18 @@ const SZ = JSON.parse(fs.readFileSync(path.join(ROOT, 'production', 'safe-zones.
 const CAP_Y0 = SZ.caption_slots[0].y0, CAP_Y1 = SZ.text_area.captions_y1, CAP_X1 = SZ.text_area.captions_x1;
 const html = fs.readFileSync(path.join(ROOT, 'season.html'), 'utf8');
 const css = html.match(/<style>([\s\S]*?)<\/style>/)[1];
+// season names and ages as the player shows them (config.js, from LEVELS to ageLabel)
+const CFG = {}, KEY = {'episodes.json': 'whisker', 'vedas.json': 'vedas', 'science.json': 'science', 'eng.json': 'eng', 'sci.json': 'sci', 'num.json': 'num', 'comp.json': 'comp', 'mon.json': 'mon'};
+const cfg = fs.readFileSync(path.join(ROOT, 'config.js'), 'utf8'); require('vm').runInNewContext(cfg.slice(cfg.indexOf('  var BIA'), cfg.indexOf('  C.isAdminViewer')), {C: CFG});
 const eps = [];
 for (const f of ['episodes.json', 'vedas.json', 'science.json', 'eng.json', 'sci.json', 'num.json', 'comp.json', 'mon.json']) {
   const p = path.join(ROOT, f); if (!fs.existsSync(p)) continue;
-  for (const e of JSON.parse(fs.readFileSync(p, 'utf8'))) if (e && e.video) eps.push({id: f.replace('.json', '') + '/' + e.id, title: e.title || '', nugget: e.nugget || '', len: e.len || '', langs: !!e.langs});
+  for (const e of JSON.parse(fs.readFileSync(p, 'utf8'))) if (e && e.video) eps.push({id: f.replace('.json', '') + '/' + e.id, title: e.title || '', nugget: e.nugget || '', len: e.len || '', langs: !!e.langs, top: `${CFG.seasonName(KEY[f], e.season || 1)} · Episode ${e.n} · ${e.len || ''} · ${CFG.ageFrom(KEY[f], e.season || 1)}+`});
 }
 const fonts = 'file://' + path.join(ROOT, 'fonts', 'fonts.css');
 const page = `<!doctype html><html><head><meta name=viewport content="width=device-width"><link rel="stylesheet" href="${fonts}"><style>${css}</style></head><body>
-<header class="top"><div><a class="act bk"></a><div class="ttl"><h1>The Ways of Superstitions</h1><nav class="seas"><button>Season 1</button><button>Season 2</button><button>Season 3</button></nav></div><button class="act"></button></div></header>
-<main class="feed"><div class="slide"><div class="stage"><div class="meta"><small></small><button class="lgchip">Watch in Hindi</button><h2></h2><p></p></div>
+<header class="top"><div><nav class="gob"><a class="hm"><svg width="22" height="22"></svg><span>Home</span></a><a class="bk"><svg width="22" height="22"></svg><span>All stories</span></a><a class="fbk"><svg width="22" height="22"></svg><span>Feedback</span></a></nav><div class="ttl"><h1>The Ways of Superstitions</h1><nav class="seas"><button>Season 1</button><button>Season 2</button><button>Season 3</button></nav></div><button class="act"></button></div></header>
+<main class="feed"><div class="slide"><div class="stage"><div class="meta"><small></small><button class="lgchip">Watch in Hindi</button><h2></h2><p></p><button class="tsnd"><svg width="22" height="22"></svg>Tap for sound</button></div>
 <div class="rail">${'<button class="act"></button>'.repeat(5)}</div><div class="ctl"><button class="ppb"></button><button class="fsb"></button></div></div></div></main><nav class="sug"><div class="row"></div></nav></body></html>`;
 const file = path.join(os.tmpdir(), 'player_guard.html'); fs.writeFileSync(file, page);
 const SCREENS = [['Pixel 7', devices['Pixel 7']], ['iPhone 14 Pro Max', devices['iPhone 14 Pro Max']], ['iPhone 13 mini', devices['iPhone 13 Mini']],
@@ -43,19 +46,25 @@ const SCREENS = [['Pixel 7', devices['Pixel 7']], ['iPhone 14 Pro Max', devices[
       const st = document.querySelector('.stage'), m = st.querySelector('.meta'), rail = st.querySelector('.rail');
       const W = st.clientWidth, H = st.clientHeight, vh = Math.min(H, W * 16 / 9), vw = vh * 9 / 16, top = (H - vh) / 2, left = (W - vw) / 2;
       let worst = [9, ''];
-      for (const e of eps) {
-        m.querySelector('small').textContent = 'Season 1 · Episode 1 · ' + e.len; m.querySelector('h2').textContent = e.title;
+      // twice: as usual, and with "Tap for sound" in the nugget's place
+      for (const quiet of [false, true]) { document.body.classList.toggle('asnd', quiet); for (const e of eps) {
+        m.querySelector('small').textContent = e.top; m.querySelector('h2').textContent = e.title;
         m.querySelector('p').textContent = e.nugget; m.querySelector('.lgchip').style.display = e.langs ? '' : 'none';
-        const y = (m.offsetTop - top) / vh; if (y < worst[0]) worst = [y, e.id];
-      }
+        const y = (m.offsetTop - top) / vh; if (y < worst[0]) worst = [y, e.id + (quiet ? ', Tap for sound' : '')];
+      } }
+      document.body.classList.remove('asnd');
       // the top bar's buttons, series name and season chips (not its fade) must end above the captions' top
-      const hb = Math.max(...[...document.querySelectorAll('header.top .act, header.top h1, header.top .seas')].map(n => n.getBoundingClientRect().bottom));
+      const box = q => [...document.querySelectorAll(q)].map(n => n.getBoundingClientRect()), pic = st.getBoundingClientRect(), gob = box('.gob a').filter(g => g.width);
+      const hb = Math.max(...[...box('header.top .act, header.top h1, header.top .seas'), ...gob.filter(g => g.right > pic.left)].map(g => g.bottom));
+      // Home and All stories (and Feedback, on a wide screen only): whole, at least 44 px; on a wide screen beside the picture, never on it, with their words
+      const side = innerWidth / innerHeight >= 1.2 && !document.body.classList.contains('fs');
+      const out = gob.length === (side ? 3 : 2) && gob.every(g => g.left >= 0 && g.width >= 44 && g.height >= 44 && (!side || (g.right <= pic.left && g.width > 90)));
       const sg = document.querySelector('.sug').getBoundingClientRect(), under = sg.width && sg.left <= 0 ? sg.top : innerHeight, ctl = st.querySelector('.ctl').getBoundingClientRect().bottom;
-      return {over: Math.round(ctl - under), meta: worst, rail: (rail.offsetLeft - left) / vw, head: (hb - st.getBoundingClientRect().top - top) / vh};
+      return {out, over: Math.round(ctl - under), meta: worst, rail: (rail.offsetLeft - left) / vw, head: (hb - st.getBoundingClientRect().top - top) / vh};
     }, eps);
-    const ok = r.meta[0] >= CAP_Y1 - 0.002 && r.rail >= CAP_X1 - 0.002 && r.head <= CAP_Y0 + 0.002 && r.over <= 0;   // over: px of the bottom bar hidden under the suggestions or off the screen
+    const ok = r.meta[0] >= CAP_Y1 - 0.002 && r.rail >= CAP_X1 - 0.002 && r.head <= CAP_Y0 + 0.002 && r.over <= 0 && r.out;   // over: px of the bottom bar hidden under the suggestions or off the screen
     const pc = v => (v * 100).toFixed(1) + '%';
-    console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}: top bar to ${pc(r.head)} (captions from ${pc(CAP_Y0)}); title block from ${pc(r.meta[0])} (${r.meta[1]}; captions end ${pc(CAP_Y1)}); rail from ${pc(r.rail)} (captions end ${pc(CAP_X1)})${r.over > 0 ? `; bottom bar cut off by ${r.over}px` : ''}`);
+    console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}: top bar to ${pc(r.head)} (captions from ${pc(CAP_Y0)}); title block from ${pc(r.meta[0])} (${r.meta[1]}; captions end ${pc(CAP_Y1)}); rail from ${pc(r.rail)} (captions end ${pc(CAP_X1)})${r.over > 0 ? `; bottom bar cut off by ${r.over}px` : ''}${r.out ? '' : '; Home, All stories or Feedback is missing, too small, cut off or on the picture'}`);
     bad += !ok; await c.close();
   }
   await b.close(); console.log(`${eps.length} episodes checked`); process.exit(bad ? 1 : 0);

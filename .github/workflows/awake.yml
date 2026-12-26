@@ -1,0 +1,68 @@
+# Every day: is the live site up, and is its database awake? (production/tools/awake_check.js, WISE-24)
+# The check's own database calls are part of what keeps the free Supabase project from being paused; the daily calls in
+# vercel.json ("crons") do the same without GitHub, which switches schedules off after 60 days without repository activity.
+# When something is down it opens one GitHub issue for the owner (GitHub emails him), adds a comment each day it stays
+# down, and closes the issue by itself once all is well. It can't use the site's own emails: those need the database.
+# "test_alert" sends a test alert; the next normal run closes it. Pull requests only test the script, off the live site.
+name: Site awake
+on:
+  schedule:
+    - cron: '23 4 * * *' # 9:53 am in India; GitHub may start it late
+  workflow_dispatch:
+    inputs:
+      test_alert: {description: 'Send a test alert (nothing is wrong)', type: boolean, default: false}
+  pull_request:
+    paths: ['production/tools/awake_check.js', 'lib/shared.js', '.github/workflows/awake.yml']
+permissions: {contents: read}
+concurrency: {group: 'awake-${{ github.event_name }}-${{ github.ref }}', cancel-in-progress: false}
+jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node production/tools/awake_check.js --selftest
+  check:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {contents: read, issues: write}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      OWNER: ${{ github.repository_owner }}
+      # this job's own open issues; "gh issue list --author" missed one it had just opened (2026-12-25)
+      OPEN: 'repos/${{ github.repository }}/issues?state=open&per_page=100&creator=github-actions%5Bbot%5D'
+      TITLE: 'The Ways of the Wise is not working'
+      REPORT: ${{ github.workspace }}/report.md
+      RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      TEST: ${{ inputs.test_alert }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the live site
+        run: |
+          code=0; node production/tools/awake_check.js || code=$?
+          cat "$REPORT" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$TEST" = true ]; then echo "Test alert asked for"; exit 1; fi
+          exit $code
+      - name: Alert the owner
+        if: failure()
+        run: |
+          {
+            if [ "$TEST" = true ]; then echo "@$OWNER **This is only a test.** It shows what an alert looks like. Nothing to do."
+            else echo "@$OWNER the daily check found a problem on https://waysofwise.com."; fi
+            echo; cat "$REPORT" 2>/dev/null || echo "- The check itself could not run."
+            echo
+            echo "If the database lines are red, Supabase may have paused the project: open https://supabase.com/dashboard, choose waysofwise and press Restore. It takes a few minutes and nothing is lost."
+            echo; echo "[Details]($RUN). This closes by itself once the check passes."
+          } > body.md
+          n=$(gh api "$OPEN" --jq "[.[]|select(.title==\"$TITLE\")][0].number // empty")
+          if [ -n "$n" ]; then gh issue comment "$n" --body-file body.md
+          else gh issue create --title "$TITLE" --body-file body.md --assignee "$OWNER"; fi
+      - name: All well again
+        if: success()
+        run: |
+          for n in $(gh api "$OPEN" --jq ".[]|select(.title==\"$TITLE\").number"); do
+            gh issue close "$n" --comment "Everything works again. [Details]($RUN)"
+          done

@@ -19,8 +19,16 @@
 // goes to every address in public.admin_emails, in the background, unless switched off in Admin -> Email.
 // Welcome: {"kind": "welcome", "user_id": "<uuid>"} from the trigger in 014_welcome_email.sql when a new user is confirmed
 // (Google: at once; email: after they confirm). public.claim_welcome_email() hands each user out once. Template "welcome".
+// Goodbye: {"kind": "goodbye", "id": "<uuid>"} from delete_my_account() in 038_goodbye_email.sql once an account is deleted.
+// public.claim_goodbye_email() gives the address once and forgets it. Template "account_deleted".
+// Crash alert: {"kind": "site_error", "source": "browser" | "server", "message", "place", "stack", "page", "device"} from
+// config.js and lib/alert.js (no token: a page can break before anyone signs in). public.claim_error_alert() lets each
+// problem through once a day and at most 5 a day from browsers and 5 from the server, so forged calls can't flood anyone.
+// Feedback alert: {"kind": "new_feedback", "id": 12} from the trigger in 039_feedback_alerts.sql when a viewer sends feedback.
+// public.claim_feedback_alert() hands each message out once, at most 20 a day. The email doesn't hold the message itself.
 import nodemailer from "npm:nodemailer@6.10.1";
 import { createClient } from "jsr:@supabase/supabase-js@2";
+import { Buffer } from "node:buffer";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -42,15 +50,27 @@ function anonKey(): string {
   try { const m = JSON.parse(Deno.env.get("SUPABASE_PUBLISHABLE_KEYS") || "{}"); return m.default || Object.values(m)[0] as string || ""; } catch { return ""; }
 }
 
-// Supabase-style placeholders: {{ .ConfirmationURL }} {{ .Token }} {{ .Email }} {{ .NewEmail }} {{ .SiteURL }} {{ .TokenHash }} {{ .RedirectTo }}
+// Branding (Admin -> Branding, supabase/036_branding.sql): the name, tagline, colours and logo of every email, read at each send.
+// The starting values are the ones in brand.js. The logo travels inside the email as an attachment (cid:), so nothing is
+// loaded from the web and no mail app asks to "show images" (Kunal, 2026-12-25); it can be switched off there.
+const NAME = "The Ways of the Wise", TAGLINE = "Short animated stories for kids and families, from old wisdom to school lessons.";
+const LOGO = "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";
+const COLOR: Record<string, string> = { "#fff7ec": "email_bg", "#c2410c": "email_link", "#2a1b2e": "card", "#f6eadb": "text", "#ffd166": "button", "#3a2400": "button_ink" };
+const paint = (cfg: any, html: string) => html.replace(/#[0-9a-f]{6}\b/gi, (h) => (cfg.brand?.colors || {})[COLOR[h.toLowerCase()]] || h);
+const siteName = (cfg: any) => String(cfg.brand?.name || NAME);
+const supportEmail = (cfg: any) => String(cfg.brand?.support_email || "");
+const LOGO_TAG = '<img src="cid:logo" alt="" width="40" height="40" style="width:40px;height:40px;border:0;vertical-align:middle;margin:0 10px 0 0">';
+
+// Supabase-style placeholders: {{ .SiteName }} {{ .Tagline }} {{ .Logo }} and {{ .ConfirmationURL }} {{ .Token }} {{ .Email }} {{ .NewEmail }} {{ .SiteURL }} {{ .TokenHash }} {{ .RedirectTo }}
 function fill(tpl: string, v: Record<string, string>, html: boolean) {
-  return String(tpl || "").replace(/\{\{\s*\.(\w+)\s*\}\}/g, (_m, k) => (k in v ? (html ? esc(v[k]) : v[k]) : ""));
+  return String(tpl || "").replace(/\{\{\s*\.(\w+)\s*\}\}/g, (_m, k) => (k === "Logo" && html ? v[k] || "" : k in v ? (html ? esc(v[k]) : v[k]) : ""));
 }
 function textOf(html: string) {
   return html.replace(/<style[\s\S]*?<\/style>/gi, "").replace(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, "$2: $1")
     .replace(/<br\s*\/?>|<\/(p|div|h1|h2|li)>/gi, "\n").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&#\d+;/g, "").replace(/[ \t]+/g, " ").replace(/\n\s*\n+/g, "\n\n").trim();
 }
+const b64bytes = (s: string) => Buffer.from(s, "base64");
 const b64 = (u8: Uint8Array) => btoa(String.fromCharCode(...u8));
 // Standard Webhooks signature, as Supabase Auth hooks send it
 async function verifyHook(req: Request, body: string, secret: string) {
@@ -79,28 +99,29 @@ async function settings() {
   return data || {};
 }
 // Spam filters score bare HTML fragments, missing plain text and unusual headers, so every email goes out as a
-// full HTML document with a plain-text part, a preheader and Reply-To. No List-Unsubscribe: these are one-to-one
-// service emails, and that header makes Gmail file them under Promotions.
+// full HTML document with a plain-text part and Reply-To. No hidden preview text (a spam sign), and nothing that loads
+// from the web: mail apps hide such pictures behind a "Show images" warning (supabase/035_emails_load_nothing.sql).
+// No List-Unsubscribe: these are one-to-one service emails, and that header makes Gmail file them under Promotions.
 function documentOf(html: string, subject: string) {
   if (/^\s*(<!doctype|<html)/i.test(html)) return html;
-  const pre = textOf(html).split("\n").map((l) => l.trim()).filter((l) => l && !/^(https?:|The Ways of the Wise$)/.test(l)).slice(0, 2).join(" ").slice(0, 140);
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">` +
     `<meta name="color-scheme" content="light"><title>${esc(subject)}</title></head><body style="margin:0;padding:0;background:#fff7ec">` +
-    `<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#fff7ec;font-size:1px;line-height:1px">${esc(pre)}</div>${html}</body></html>`;
+    `${html}</body></html>`;
 }
 async function deliver(cfg: any, to: string, subject: string, html: string) {
   if (!cfg.host || !cfg.username || !cfg.password) throw Object.assign(new Error("Email is not set up yet. Fill in Email settings on the admin page."), { status: 409, code: "not_configured" });
   const port = Number(cfg.port) || 465;
   if (port === 25 || port === 587) throw Object.assign(new Error(`Port ${port} is blocked here. Use port 465 (SSL).`), { status: 400, code: "port" });
   const fromAddr = cfg.from_email || cfg.username;
-  const from = `"${String(cfg.from_name || "The Ways of the Wise").replace(/["\\\r\n]/g, "")}" <${fromAddr}>`;
+  const from = `"${String(cfg.from_name || siteName(cfg)).replace(/["\\\r\n]/g, "")}" <${fromAddr}>`;
   const t = nodemailer.createTransport({
     host: cfg.host, port, secure: port === 465, auth: { user: cfg.username, pass: cfg.password },
     connectionTimeout: 10000, greetingTimeout: 10000, socketTimeout: 15000, disableFileAccess: true, disableUrlAccess: true,
   });
   const subj = subject.replace(/[\r\n]+/g, " ");
   const headers: Record<string, string> = { "Auto-Submitted": "auto-generated" };
-  try { await t.sendMail({ from, to, replyTo: fromAddr, subject: subj, html: documentOf(html, subj), text: textOf(html), headers }); }
+  const attachments = html.includes("cid:logo") ? [{ filename: "logo.png", content: b64bytes(cfg.brand_logo || LOGO), contentType: "image/png", cid: "logo", contentDisposition: "inline" }] : [];
+  try { await t.sendMail({ from, to, replyTo: supportEmail(cfg) || fromAddr, subject: subj, html: paint(cfg, documentOf(html, subj)), text: textOf(html), headers, attachments }); }
   catch (e) {
     const [code, error] = reason(e);
     console.error("send-email failed:", code, String((e as any)?.code || ""), String((e as any)?.responseCode || ""));
@@ -110,8 +131,13 @@ async function deliver(cfg: any, to: string, subject: string, html: string) {
 function render(cfg: any, kind: string, v: Record<string, string>) {
   const t = (cfg.templates || {})[kind];
   if (!t) throw Object.assign(new Error("No template for " + kind), { status: 500, code: "template" });
-  return { subject: fill(t.subject, v, false), html: fill(t.html, v, true) };
+  const all = { ...v, SiteName: siteName(cfg), Tagline: String(cfg.brand?.tagline || TAGLINE), Logo: cfg.brand?.email_logo === false ? "" : LOGO_TAG };
+  return { subject: fill(t.subject, all, false), html: fill(t.html, all, true) };
 }
+
+// Gmail puts emails with the same subject in one conversation and folds away what they repeat ("..."), the button included. So an
+// email someone can ask for again carries its time, to the second.
+const stamped = (subject: string) => `${subject} (${new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit", second: "2-digit" })} IST)`;
 
 // Supabase Auth Send Email hook
 async function hook(req: Request, body: string) {
@@ -140,7 +166,7 @@ async function hook(req: Request, body: string) {
     for (const j of jobs) {
       if (!j.to) continue;
       const m = render(cfg, kind, { ConfirmationURL: link(j.hash, vtype), Token: j.token || "", TokenHash: j.hash || "", Email: user.email || "", NewEmail: user.new_email || "", SiteURL: site, RedirectTo: back });
-      out.push({ to: j.to, ...m });
+      out.push({ to: j.to, html: m.html, subject: stamped(m.subject) });
     }
   } catch (e) { return fail(500, (e as Error).message); }
   const send = (async () => {
@@ -166,8 +192,8 @@ async function newUser(body: any) {
   const when = new Date(a.created_at).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
   const how = PROVIDER[a.provider] || esc(a.provider);
   const row = (k: string, v: string) => `<tr><td style="padding:6px 14px 6px 0;color:#7a6a78">${k}</td><td style="padding:6px 0"><b>${v}</b></td></tr>`;
-  const html = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#2b1d2a;max-width:520px;margin:0 auto;padding:24px">` +
-    `<p style="font-size:18px;margin:0 0 14px">&#127881; A new user just joined The Ways of the Wise.</p><table style="border-collapse:collapse;font-size:15px">` +
+  const html = (cfg: any) => `<div style="font-family:Arial,sans-serif;font-size:15px;color:#2b1d2a;max-width:520px;margin:0 auto;padding:24px">` +
+    `<p style="font-size:18px;margin:0 0 14px">&#127881; A new user just joined ${esc(siteName(cfg))}.</p><table style="border-collapse:collapse;font-size:15px">` +
     row("Email", esc(a.email)) + (a.name ? row("Name", esc(a.name)) : "") + row("Joined with", how) + row("When", esc(when) + " IST") +
     row("Email confirmed", a.confirmed ? "Yes" : "Not yet") + (a.invited ? row("Pilot invite", "Yes") : "") +
     row("Joined today", String(a.today)) + row("Users in total", String(a.total)) + `</table>` +
@@ -178,7 +204,7 @@ async function newUser(body: any) {
     let cfg: any; try { cfg = await settings(); } catch { console.error("signup alert: settings"); return; }
     for (const to of a.to) {
       if (!EMAIL.test(String(to))) continue;
-      try { await deliver(cfg, String(to), subject, html); } catch (e) { console.error("signup alert not sent:", (e as any).code || "send"); }
+      try { await deliver(cfg, String(to), subject, html(cfg)); } catch (e) { console.error("signup alert not sent:", (e as any).code || "send"); }
     }
   })();
   const rt = (globalThis as any).EdgeRuntime;
@@ -207,15 +233,108 @@ async function welcome(body: any) {
   return json({ sent: true }, 202);
 }
 
+// The last email, after someone deleted their account (see the header). Answers at once and sends in the background.
+async function goodbye(body: any) {
+  const id = String(body.id || "");
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return json({ sent: false, error: "bad id" }, 400);
+  const svc = createClient(Deno.env.get("SUPABASE_URL")!, serviceKey(), { auth: { persistSession: false } });
+  const { data: to, error } = await svc.rpc("claim_goodbye_email", { gid: id });
+  if (error) { console.error("goodbye claim failed:", error.message); return json({ sent: false, error: "claim" }, 500); }
+  if (!EMAIL.test(String(to || ""))) return json({ sent: false, skipped: true });
+  const send = (async () => {
+    try {
+      const cfg = await settings(), m = render(cfg, "account_deleted", { Email: to, SiteURL: "https://waysofwise.com" });
+      await deliver(cfg, to, m.subject, m.html);
+    } catch (e) { console.error("goodbye not sent:", (e as any).code || "send"); }
+  })();
+  const rt = (globalThis as any).EdgeRuntime;
+  if (rt?.waitUntil) rt.waitUntil(send); else await send;
+  return json({ sent: true }, 202);
+}
+
+// Crash alert to the admins (see the header). Answers at once and sends in the background.
+// Anything that could point at a person or open something is taken out before it is stored or mailed.
+const scrub = (s: unknown, max: number) => String(s ?? "").slice(0, max * 2).replace(/[\u0000-\u0009\u000b-\u001f]/g, " ")
+  .replace(/https?:\/\/(?:www\.)?waysofwise\.com/gi, "").replace(/(?:https?|wss?|ftp):\/\/\S+/gi, "[link]").replace(/\?[^\s:)]*/g, "")
+  .replace(/[^\s@]+@[^\s@]+\.[^\s@]+/g, "[email]").replace(/[A-Za-z0-9_.-]*\d[A-Za-z0-9_-]{31,}/g, "[code]").trim().slice(0, max);
+async function siteError(b: any) {
+  const server = b.source === "server";
+  const e = { message: scrub(b.message, 300), place: scrub(b.place, 200), stack: scrub(b.stack, 800), page: scrub(b.page, 100), device: scrub(b.device, 200) };
+  if (!e.message) return json({ sent: false, error: "no message" }, 400);
+  // the same problem = the same message (whatever the numbers in it) in the same file
+  const key = `${server}|${e.message.replace(/\d+/g, "#")}|${e.place.replace(/:\d+/g, "")}`;
+  const fp = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(key)))].slice(0, 16).map((x) => x.toString(16).padStart(2, "0")).join("");
+  const svc = createClient(Deno.env.get("SUPABASE_URL")!, serviceKey(), { auth: { persistSession: false } });
+  const { data: a, error } = await svc.rpc("claim_error_alert", { fp, src: server ? "server" : "browser", msg: e.message, at_place: e.place });
+  if (error) { console.error("error alert claim failed:", error.message); return json({ sent: false, error: "claim" }, 500); }
+  if (!a || !Array.isArray(a.to) || !a.to.length) return json({ sent: false, skipped: true });
+  const when = (t: string) => new Date(t).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) + " IST";
+  const row = (k: string, v: string) => v ? `<p style="margin:0 0 8px"><span style="color:#7a6a78">${k}:</span> ${esc(v)}</p>` : "";
+  const html = (cfg: any) => `<div style="font-family:Arial,sans-serif;font-size:15px;color:#2b1d2a;max-width:560px;margin:0 auto;padding:24px">` +
+    `<p style="font-size:18px;margin:0 0 14px">Something broke on ${esc(siteName(cfg))}${server ? " server" : ", on a viewer's screen"}.</p>` +
+    row("Error", e.message) + row("Page", e.page) + row("Where", e.place) + row("Device", e.device) + row("First seen", when(a.first_at)) + row("Times so far", String(a.times)) +
+    (e.stack ? `<p style="margin:14px 0 4px;color:#7a6a78">Code lines:</p><pre style="white-space:pre-wrap;font-size:12px;background:#fff7ec;padding:12px;border-radius:8px">${esc(e.stack)}</pre>` : "") +
+    `<p style="margin:18px 0 0;font-size:13px;color:#7a6a78">To get it fixed, copy this email into the project chat. The same problem is mailed at most once a day.` +
+    (a.last_today ? " This is the last one of its kind for now: 5 went out in the past 24 hours." : "") + `</p>` +
+    `<p style="margin:10px 0 0;font-size:12px;color:#7a6a78">You get this because you're an admin. Switch these alerts off in Admin, Email, Crash alerts.</p></div>`;
+  const subject = `Site error: ${e.message.replace(/\s+/g, " ").slice(0, 90)}`;
+  const send = (async () => {
+    let cfg: any; try { cfg = await settings(); } catch { console.error("error alert: settings"); return; }
+    for (const to of a.to) {
+      if (!EMAIL.test(String(to))) continue;
+      try { await deliver(cfg, String(to), subject, html(cfg)); } catch (x) { console.error("error alert not sent:", (x as any).code || "send"); }
+    }
+  })();
+  const rt = (globalThis as any).EdgeRuntime;
+  if (rt?.waitUntil) rt.waitUntil(send); else await send;
+  return json({ sent: true, queued: a.to.length }, 202);
+}
+
+// Feedback alert to the admins (see the header). Answers at once and sends in the background.
+const FB_KIND: Record<string, string> = { idea: "an idea", issue: "a problem", feature: "a note about a feature", comment: "a comment" };
+const FB_AREA: Record<string, string> = { stories: "Stories", player: "Video player", account: "Account", app: "App and offline", other: "Something else" };
+async function newFeedback(body: any) {
+  if (!Number.isSafeInteger(body.id) || body.id < 1) return json({ sent: false, error: "bad id" }, 400);
+  const svc = createClient(Deno.env.get("SUPABASE_URL")!, serviceKey(), { auth: { persistSession: false } });
+  const { data: a, error } = await svc.rpc("claim_feedback_alert", { feedback_id: body.id });
+  if (error) { console.error("feedback alert claim failed:", error.message); return json({ sent: false, error: "claim" }, 500); }
+  if (!a || !Array.isArray(a.to) || !a.to.length) return json({ sent: false, skipped: true });
+  const when = new Date(a.created_at).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+  const what = FB_KIND[a.kind] || "feedback";
+  const html = (cfg: any) => `<div style="font-family:Arial,sans-serif;font-size:15px;color:#2b1d2a;max-width:520px;margin:0 auto;padding:24px">` +
+    `<p style="font-size:18px;margin:0 0 14px">A viewer of ${esc(siteName(cfg))} sent ${what}.</p>` +
+    `<p style="margin:0 0 8px"><span style="color:#7a6a78">About:</span> ${esc(FB_AREA[a.area] || a.area)}${a.episode ? `, episode ${esc(a.episode)}` : ""}</p>` +
+    `<p style="margin:0 0 8px"><span style="color:#7a6a78">Sent:</span> ${esc(when)} IST</p>` +
+    `<p style="margin:0 0 8px"><span style="color:#7a6a78">New messages waiting:</span> ${esc(a.waiting)}</p>` +
+    `<p style="margin:20px 0 0"><a href="https://waysofwise.com/admin#feedback" style="color:#c2410c">Read it in the admin portal</a></p>` +
+    `<p style="margin:18px 0 0;font-size:12px;color:#7a6a78">You get this because you're an admin. Switch these alerts off in Admin, Feedback.</p></div>`;
+  const send = (async () => {
+    let cfg: any; try { cfg = await settings(); } catch { console.error("feedback alert: settings"); return; }
+    for (const to of a.to) {
+      if (!EMAIL.test(String(to))) continue;
+      try { await deliver(cfg, String(to), `New feedback: ${what}`, html(cfg)); } catch (e) { console.error("feedback alert not sent:", (e as any).code || "send"); }
+    }
+  })();
+  const rt = (globalThis as any).EdgeRuntime;
+  if (rt?.waitUntil) rt.waitUntil(send); else await send;
+  return json({ sent: true, queued: a.to.length }, 202);
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ sent: false, error: "method" }, 405);
   const raw = await req.text();
   if (req.headers.get("webhook-signature")) return hook(req, raw);
-  if (raw.length < 300 && /"(new_user|welcome)"/.test(raw)) {
+  if (raw.length < 300 && /"(new_user|welcome|goodbye|new_feedback)"/.test(raw)) {
     let b: any = {}; try { b = JSON.parse(raw); } catch { /* */ }
     if (b.kind === "new_user") return newUser(b);
     if (b.kind === "welcome") return welcome(b);
+    if (b.kind === "goodbye") return goodbye(b);
+    if (b.kind === "new_feedback") return newFeedback(b);
+  }
+  if (raw.length < 6000 && raw.includes('"site_error"')) {
+    let b: any = {}; try { b = JSON.parse(raw); } catch { /* */ }
+    if (b?.kind === "site_error") return siteError(b);
   }
   const auth = req.headers.get("Authorization") || "";
   if (!/^Bearer\s+\S{20,}$/.test(auth)) return json({ sent: false, error: "Sign in first." }, 401);
@@ -242,7 +361,7 @@ Deno.serve(async (req) => {
       const tk = String(body.template || "");
       m = render(cfg, tk, { ConfirmationURL: "https://waysofwise.com/account.html#sample-link", Token: "123456", TokenHash: "sample", Email: to, NewEmail: to, SiteURL: "https://waysofwise.com", RedirectTo: "https://waysofwise.com/account.html", Access: "free for 30 days, until 12 January 2027", Name: "Asha" });
       m.subject = "[Test] " + m.subject;
-    } else m = { subject: "Test email from The Ways of the Wise", html: `<p style="font-family:Arial,sans-serif;font-size:16px">&#127775; Your email settings work. Emails will be sent from <b>${esc(fromAddr)}</b>.</p>` };
+    } else m = { subject: `Test email from ${siteName(cfg)}`, html: `<p style="font-family:Arial,sans-serif;font-size:16px">&#127775; Your email settings work. Emails will be sent from <b>${esc(fromAddr)}</b>.</p>` };
     await deliver(cfg, to, m.subject, m.html);
     return json({ sent: true, to });
   } catch (e) {

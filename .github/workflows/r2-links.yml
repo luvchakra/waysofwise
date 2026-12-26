@@ -1,0 +1,27 @@
+# Gives a cloud session sealed 12-hour links to files in R2, so videos never travel through git.
+# Push a branch links/<anything> with links/cert.pem and links/request.txt; links/links.cms comes back on that branch.
+# Steps and limits: production/tools/r2_links.py. The links are encrypted to the session's own key.
+name: R2 links
+on:
+  push:
+    branches: ['links/**']
+    paths: ['links/request.txt', 'links/cert.pem']
+permissions: {contents: write}
+concurrency: {group: 'r2-links-${{ github.ref }}', cancel-in-progress: false}
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET: waysofwise-media-apac
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "links\nproduction/tools", filter: 'blob:none'}
+      - run: python3 production/tools/r2_links.py make links/cert.pem links/request.txt links/links.cms
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add links/links.cms && git commit -q -m "Sealed links [skip ci]" && git push -q

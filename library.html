@@ -55,10 +55,10 @@ h3{font:600 14px Inter,sans-serif;color:var(--mute);margin:18px 0 10px;text-tran
 .toast.on{opacity:1}
 [hidden]{display:none!important}
 </style>
-<script src="config.js?v=20261223d"></script>
-<script src="gate.js?v=20261215a" data-guard></script>
-<script src="auth.js?v=20261215a"></script>
-<script src="progress.js?v=20261215a"></script>
+<script src="config.js?v=20261226c"></script>
+<script src="gate.js?v=20261227a" data-guard></script>
+<script src="auth.js?v=20261227a"></script>
+<script src="progress.js?v=20261225a"></script>
 <script src="offline.js?v=20261223a"></script>
 <link rel="manifest" href="/manifest.webmanifest">
 <script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e});</script>
@@ -74,7 +74,7 @@ h3{font:600 14px Inter,sans-serif;color:var(--mute);margin:18px 0 10px;text-tran
 <link rel="stylesheet" href="/loader.css">
 </head>
 <body>
-<header class="appbar"><a class="brand" href="/" aria-label="The Ways of the Wise, home"><img src="/img/logo/mark.svg" alt="" width="30" height="30"><span>The Ways of the Wise</span></a><nav class="toplinks" aria-label="Site"><a href="/">Home</a><a href="/whisker">Whisker</a><a href="/vedas">Vedas</a><a href="/superstitions">Superstitions</a><a href="/english">English</a><a href="/science">Science</a><a href="/computers">Computers</a><a href="/numbers">Numbers</a><a href="/money">Money</a><a href="/library" aria-current="page">Library</a></nav><a class="icon" href="/account" aria-label="Account"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a></header>
+<header class="appbar"><a class="homeb" href="/" aria-label="Home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a class="brand" href="/" aria-label="The Ways of the Wise, home"><img src="/img/logo/mark.svg" alt="" width="30" height="30"><span>The Ways of the Wise</span></a><nav class="toplinks" aria-label="Site"><a href="/whisker">Whisker</a><a href="/vedas">Vedas</a><a href="/superstitions">Superstitions</a><a href="/english">English</a><a href="/science">Science</a><a href="/computers">Computers</a><a href="/numbers">Numbers</a><a href="/money">Money</a><a href="/library" aria-current="page">Library</a></nav><a class="icon" href="/search" aria-label="Search stories"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16 16"/></svg></a><a class="icon" href="/account" aria-label="Account"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a></header>
 <main>
  <h1>Your library</h1>
  <p class="who" id="who"></p>
@@ -150,7 +150,7 @@ function paint(lib){
  $('buy').innerHTML = !signed ? '<p class="empty">Sign in to see what you have bought.</p>'
   : (a.is_member ? `<div class="plist"><div><b>${a.is_admin ? 'Admin: every episode open' : 'Membership: active'}</b><br><small>${a.member_until ? 'Open until ' + new Date(a.member_until).toLocaleDateString() : 'All members-only episodes are open to you.'}</small></div></div>` : '')
    + (buys.length ? '<div class="plist">' + buys.map(b => `<div><b>${esc(b.title || b.item)}</b><br><small>${esc(b.kind)} · ${b.source === 'gift' ? 'a gift' : 'bought'} ${new Date(b.at).toLocaleDateString()}${b.until ? ' · until ' + new Date(b.until).toLocaleDateString() : ''}</small></div>`).join('') + '</div>'
-     : a.is_member ? '' : '<p class="empty">Nothing bought yet. Free episodes play for everyone; memberships open soon.</p>');
+     : a.is_member ? '' : '<p class="empty">Nothing bought yet.</p>');
 }
 /* ---------- watch offline (offline.js) ---------- */
 const OFF = window.WOTW_OFFLINE, mb = n => n ? (n / 1048576).toFixed(n > 1e8 ? 0 : 1) + ' MB' : '';
@@ -201,7 +201,7 @@ async function load(){
  if (navigator.onLine === false){ $('who').textContent = 'No internet right now. Only your saved videos play.'; return; }
  try {
   await P.flush(); await P.claim();
-  const lib = await P.rpc('my_library');
+  const [lib] = await Promise.all([P.rpc('my_library'), P.pull()]);   // pull: what was removed from history on another device goes here too
   const a = lib && lib.account || {};
   $('who').textContent = a.email ? 'Signed in as ' + (a.display_name || a.email) : '';
   const s = window.WOTW.session && window.WOTW.session(), av = s && s.user && window.WOTW.avatarSrc((s.user.user_metadata || {}).avatar);
@@ -219,10 +219,14 @@ document.addEventListener('click', async ev => {
  const o = ev.target.closest('[data-offrm]');
  if (o){ await OFF.remove(o.dataset.offrm, o.dataset.lang); toast('Removed from offline.'); return; }
  const b = ev.target.closest('[data-rm]');
- if (b){ const id = b.dataset.rm; P.remove(id); HIST = HIST.filter(x => x.id !== id); b.closest('.card').remove(); toast('Removed from history.');
-  if (signed) P.rpc('hide_history', {episode: id}).catch(() => {}); return; }
+ if (b){ const id = b.dataset.rm; b.disabled = true;
+  try { await P.hide(id); } catch(e){ b.disabled = false; toast('Could not remove it just now. Check your internet.'); return; }
+  toast('Removed from history.'); load(); return; }
  if (ev.target.closest('#clear')){
-  P.clear(); if (signed) await P.rpc('hide_history', {episode: null}).catch(() => {});
+  const c = $('clear');
+  if (!c.dataset.armed){ c.dataset.armed = 1; c.textContent = 'Tap again to clear it all'; setTimeout(() => { delete c.dataset.armed; c.textContent = 'Clear all history'; }, 4000); return; }   // a slip of the finger clears nothing
+  c.disabled = true;
+  try { await P.hide(); } catch(e){ toast('Could not clear your history just now. Check your internet.'); return; } finally { c.disabled = false; }
   toast("History cleared. Resume points are kept."); load();
  }
 });
@@ -231,6 +235,6 @@ addEventListener('offline', () => load());
 load();
 }
 </script>
-<nav class="tabbar" aria-label="Site"><a href="/"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="/whisker"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l4 4h8l4-4v9a8 7 0 01-16 0z"/><circle cx="9" cy="12.5" r="1" fill="currentColor"/><circle cx="15" cy="12.5" r="1" fill="currentColor"/></svg><span>Whisker</span></a><a href="/vedas"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1 6.5-1 9 1 2.5-2 6-2 9-1v13c-3-1-6.5-1-9 1-2.5-2-6-2-9-1z"/><path d="M12 6.5v13"/></svg><span>Vedas</span></a><a href="/superstitions"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.4 9.3A1.8 1.8 0 006.2 21h11.6a1.8 1.8 0 001.6-2.7L14 9V3"/><path d="M7.5 15h9"/></svg><span>Superstitions</span></a><a href="/english"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l4.5-13h1L13 19"/><path d="M4.8 14.5h6.4"/><path d="M15 12.5a3 3 0 106 0v-1a3 3 0 00-6 0zM21 9.5V19"/></svg><span>English</span></a><a href="/science"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><span>Science</span></a><a href="/computers"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Computers</span></a><a href="/numbers"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v6M4 7h6M14 7h6M5 15l4 4M9 15l-4 4M14 16h6M14 19h6"/></svg><span>Numbers</span></a><a href="/money"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 7.5h7M8.5 10.5h7M10 7.5c3.5 0 3.5 6-1.5 6l5 4"/></svg><span>Money</span></a><a href="/library" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M20 7v10"/><path d="M8 9.5l4.5 2.5L8 14.5z" fill="currentColor"/></svg><span>Library</span></a></nav>
+<nav class="tabbar" aria-label="Site"><a href="/"><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></i><span>Home</span></a><a class="ser" href="/search" aria-haspopup="dialog"><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg></i><span>Series</span></a><a href="/search"><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16 16"/></svg></i><span>Search</span></a><a href="/library" aria-current="page"><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M20 7v10"/><path d="M8 9.5l4.5 2.5L8 14.5z" fill="currentColor"/></svg></i><span>Library</span></a></nav>
 </body>
 </html>

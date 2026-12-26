@@ -55,5 +55,8 @@
   const tag = e => `${SERIES[e.series].short} · ${C.epTag(e.series, e.s, e.ep)}`;
   /* how many of a series' episodes carry the New episode badge right now */
   const newCount = l => C.isNew ? l.filter(e => C.isNew(e)).length : 0;
+  /* <span data-age="whisker"></span> shows the age guide of that series' first season (config.js AGES) */
+  const ages = () => document.querySelectorAll('[data-age]').forEach(n => { n.textContent = C.ageLabel(n.dataset.age); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ages); else ages();
   window.WOTW_BROWSE = {SERIES, load, card, esc, mmss, tag, newCount};
 })();

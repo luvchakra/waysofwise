@@ -32,6 +32,7 @@ render, re-render, publish and `production/` edits until this session has read t
 6. **Hindi words** come from `production/hindi/lexicon.json` (Devanagari to the voice, Roman letters in captions).
 7. **Music cues play once at a mood change, then silence.** Clean sound: no needless filters, no noise.
 8. **Render on GitHub Actions** where possible, not in the cloud container. **Minimise ElevenLabs credits.**
+   **Never commit a video to git, on any branch**: videos live only in R2 (Kunal, 2026-12-24; [ops.md](docs/rules/ops.md)).
    **New episodes always use ElevenLabs** for voices and music, in every series (Kunal, 2026-12-19). Live episodes
    keep their voices unless Kunal asks.
 9. **Publish straight to the website** (Kunal, 2026-12-19: "from now on directly upload to website unless i say
@@ -45,10 +46,13 @@ render, re-render, publish and `production/` edits until this session has read t
 
 ## Where things are
 
-- Site: static pages at the repo root + Vercel functions in `api/` + `lib/`. Only `main` deploys (no previews).
+- Site: static pages at the repo root + Vercel functions in `api/` + `lib/`. Only `main` deploys (no previews),
+  through the release pipeline: [docs/releases.md](docs/releases.md).
 - Episode lists: `episodes.json` (Whisker), `vedas.json`, `science.json` (Superstitions, ids `wos..`), `sci.json`
   (Science), `eng.json`, `comp.json`, `num.json`, `mon.json`.
 - Project status snapshot and open work (handoff to Claude Duet, 2026-12-19): [docs/HANDOFF.md](docs/HANDOFF.md).
+- Test site (own database, no real emails): [docs/test-site.md](docs/test-site.md).
 - Production kits: `production/` (start with `production/README.md`). Database: `supabase/NNN_*.sql`.
 - Guards that run on every PR: `.github/workflows/caption-guard.yml` (captions, player title, scene/props, `added`),
-  `hindi-guard.yml` (Hindi words).
+  `release-checks.yml` (all quick checks on one machine: Hindi words, search and ages, rule files, leaked keys, locks, branding), `database.yml` (the SQL and who can see what, on a throwaway database),
+  `journeys.yml` (joining, logging in, watching, sharing and the rest, on a throwaway copy of the site).

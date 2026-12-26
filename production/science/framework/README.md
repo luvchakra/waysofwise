@@ -27,7 +27,10 @@ Everything is free and runs in the container: art is drawn by code (pycairo), vo
   - Mouths move automatically when that character's line plays.
 - Props: `props_back=[...]` / `props_front=[...]` on alley shots, each `(name, x, y, scale)` (x/y/scale can be `ease`). Names: cooler, bowl, biscuit, dough, feather, pigeon, drum, dustbin, fish, crate. Spot COOLER is the broken water cooler.
 - Animate any value with `ease(a, b)` or `ease(a, b, t0, t1)`, or a `lambda tl, d: ...`.
-- Music moods (they last until the next change): `intro`, `calm`, `tension`, `reveal`, `playful`, `sad`, `wise`, `finale`, `none`.
+- **Superstitions music** (Kunal, 2026-12-26): recorded situational cues and funny stings, placed per episode in `wos/cuesheet.py` from the
+  files in `music/` (list in `music/CUES.md`). `python3 make.py stories/epNN_x.py music` checks the sheet and writes only the sound.
+  `remix.py` puts new sound under a finished video without drawing it again. `WOS_MUSIC=synth` gives the old score.
+- Old synth music moods (they last until the next change): `intro`, `calm`, `tension`, `reveal`, `playful`, `sad`, `wise`, `finale`, `none`.
 - SFX: `splash`, `crow`, `footsteps`, `whoosh`, `tap`, `drips`, `meow`, `thud`, `bell`. Rain ambience follows `rain`.
 
 ## Voices (whisker/voices.py)

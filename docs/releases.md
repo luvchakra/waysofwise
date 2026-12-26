@@ -1,0 +1,76 @@
+# Releases: from a pull request to waysofwise.com
+
+Kunal, 2026-12-26: all six apps join WonderApps' automatic release pipeline. The release starts at the merge, beside
+Vercel's build, and the merge goes live by itself as soon as it is built,
+unless it could lose stored data ([below](#when-kunal-is-asked)). Its change request (`CHG-12`) in the private WonderApps portal (`/dashboard/cicd`) has the tickets,
+version number, test results and history. The full guide is `docs/releases.md` in `luvchakra/wonder-apps`.
+
+| Stage | What happens here | Where |
+|---|---|---|
+| Checks | The pull request's own checks, always before a merge; their results are copied to the change request | `release-checks.yml`, `scripts/pr-checks.mjs` |
+| Test site | Only when tests can stop a release: the main journeys on a throwaway copy, then [the test site](test-site.md) | `release.yml`, `scripts/to-test-site.sh` |
+| Final check | Only when tests can stop a release: the read-only checks in `scripts/smoke/` on the version that will go live | `release.yml` |
+| Go live | The commit status "Release gate" turns green, Vercel switches waysofwise.com, and the version gets its number | `release.yml` |
+| Live check | Beside the live version, holding nothing: the same read-only checks on waysofwise.com | `release-tests.yml` |
+
+**The switches** are per app on the portal's CI/CD page, for Kunal to change; they apply from the next release:
+
+| Switch | Default | On |
+|---|---|---|
+| Run automatic tests | off | The main journeys run for a release, beside it in `release-tests.yml` |
+| Tests can stop a release | off | They run first instead, in `release.yml`, with the test site and the final check; a failure stops the release |
+| Check the live site | on | The live check runs after each release |
+
+A build that fails always stops the change, and the live site is untouched. A failure beside a live version undoes nothing: Kunal is told.
+A docs-only or video-only merge goes through too.
+
+## What a pull request says
+
+- `Fixes WISE-12` closes the ticket once live. `Refs WISE-12` only comments on it.
+- `Founder check:` followed by steps, one per line, shows them on the change request as "Worth a look". It holds nothing.
+- Ticket numbers only, never ticket text: the repository and its logs are public.
+
+## When Kunal is asked
+
+Only when a rollback can't undo it (Kunal, 2026-12-27: "remove all these dependencies on me, unless it can destroy the website"): a new
+SQL file that can lose or break stored data (drop, truncate, delete, rename, change of type, `set not null`). Everything else goes live by
+itself. Spending money and messaging people are still asked first, before the work.
+
+- **It is asked before the merge.** Open the pull request first. Its check "Stored data" (`release-checks.yml`) is red until Kunal says yes
+  in the portal; it then runs again by itself. **Until it is green, don't merge and don't run that SQL on the live database, by hand
+  either.** Main has no branch protection, so nothing but this rule stops you.
+- The yes covers those very files: editing one asks again.
+- SQL that only adds needs no answer. Rights and function names don't count; `do $$ … $$` blocks and an `update` that overwrites values do.
+- **The check doesn't see an upsert** (`insert … on conflict do update`) that overwrites stored values. Look for those yourself, and if
+  there is one, say so in the PR and ask Kunal first.
+
+There is no one-click rollback: it needs a hosting key Kunal hasn't approved.
+
+## Not switched on yet
+
+- **`TEST_SITE: "off"`** in `release.yml`: the test site's Vercel project still has to be connected ([test-site.md](test-site.md)).
+
+## When something is stuck
+
+- **A new version isn't live.** The commit status "Release gate" says why. Pending: tests are running, or it waits for an answer.
+  Missing: `release.yml` didn't start at the merge. Vercel's "ready" signal then starts it (`release-start.yml`), and if that is missed
+  too Kunal is told; or run `release.yml` by hand with the commit.
+- **The test database lacks an SQL file.** Run `python3 production/tools/test_site.py db`, then run the release again.
+- **Several merges at once** are released one at a time; if more wait, only the newest runs and carries the others.
+- **The portal is down.** Vercel → `waysofwise` → Deployments → the version → Promote. It skips the gate: for emergencies only.
+
+## How it is built
+
+- `scripts/release.mjs` is WonderApps' file, unedited. Take over fixes made there. It reports with the identity
+  GitHub signs for each run; there is no shared secret.
+- Vercel must send events to GitHub (`gitProviderOptions.disableRepositoryDispatchEvents: false` on `waysofwise`) and hold builds back
+  with the deployment check "Release gate" (production only). `release-start.yml` sees that a held version is
+  built from Vercel's status on the commit ("Waiting for checks to complete"). Events of the test site's project are ignored.
+- Vercel keeps new builds behind its sign-in. One Trusted Sources rule on `waysofwise` (Kunal, 2026-12-27) lets in this repository's
+  `release.yml` on `main`, to production builds only, with a pass GitHub signs for each run (`scripts/smoke/entry.js`); no key is stored. `release-tests.yml`
+  isn't in the rule because it opens only waysofwise.com. The final check also proves that a visitor without it is refused. If the rule ever breaks, `FINAL_CHECK: copy` in `release.yml` checks a
+  temporary copy made by the same build step instead (`scripts/smoke/serve.js`).
+- The release jobs download only `scripts/` and the files at the root (`sparse-checkout`): all of this repository is about 860 MB, which took a
+  minute and sometimes hung. A job that needs the rest runs `git sparse-checkout disable` first.
+- `/api/version` says which commit answers. `scripts/smoke/test-only.spec.js` tries things, so it runs on the test site alone; everything
+  else in `scripts/smoke/` must stay safe on the live site: no signing in, sending or saving.

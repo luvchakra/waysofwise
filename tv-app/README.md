@@ -8,7 +8,7 @@ this folder changes. Rules: `docs/rules/site.md`, "TV mode and the Android TV ap
 |---|---|
 | Try TV mode on a computer | open `https://waysofwise.com/?tv=1`, use the arrow keys, Enter and Esc; `/?tv=0` turns it off |
 | Check the pages | `node production/tools/tv_check.js --shots /tmp/tv` |
-| Build | the **TV** workflow on GitHub; its `tv-app` artifact holds `app-debug.apk` (for trying on a TV) and `app-release.aab` (unsigned, for the Play Store) |
+| Build | the **TV app** workflow on GitHub; its `tv-app` artifact holds `app-debug.apk` (for trying on a TV) and `app-release.aab` (unsigned, for the Play Store) |
 | Test on an emulator | the same workflow, `emulator_test.js` |
 | Redraw the banner and icons | `node tv-app/make_art.js` |
 

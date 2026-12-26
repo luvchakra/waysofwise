@@ -11,6 +11,7 @@
    GET is there because Claude's sessions can only reach the site through a fetch tool that sends plain GETs.
    Kunal can turn this off in Admin > Voices. */
 const {rpc, presign} = require('../lib/shared.js');
+const {guard} = require('../lib/alert.js');
 const dub = require('./dub.js');
 const okKey = k => typeof k === 'string' && /^[A-Za-z0-9][A-Za-z0-9_.\/-]{0,200}$/.test(k) && !k.includes('..') && !k.includes('//');
 
@@ -55,7 +56,7 @@ async function fill(b, t, res){
     await new Promise(z => setTimeout(z, 700)); }
   return res.status(200).json({made, left, errors}); }
 
-module.exports = async (req, res) => {
+module.exports = guard('worker', async (req, res) => {
   res.setHeader('Cache-Control', 'no-store'); res.setHeader('X-Robots-Tag', 'noindex');
   if (req.method !== 'POST' && req.method !== 'GET') return res.status(405).end();
   const q = req.query || {}, b = req.method === 'GET' ? q : (typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {}));
@@ -76,4 +77,4 @@ module.exports = async (req, res) => {
   if (b.compact){ const u = new URL(urls[0]); u.searchParams.delete('X-Amz-Date'); u.searchParams.delete('X-Amz-Signature'); u.pathname = u.pathname.slice(0, u.pathname.length - keys[0].length);
     return res.status(200).json({base: u.origin + u.pathname, query: u.search.slice(1), sigs: urls.map(x => { const q = new URL(x).searchParams; return [q.get('X-Amz-Date'), q.get('X-Amz-Signature')]; })}); }
   return res.status(200).json({urls});
-};
+});

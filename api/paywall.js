@@ -2,8 +2,9 @@
    GET  /api/paywall?check=1    -> 200 when the signed-in viewer (Authorization: Bearer <Supabase token>) is an admin, else 401
    POST /api/paywall            -> admin only; body {"flags": {...}} replaces all paywall settings */
 const {getPaywall, setPaywall, isAdmin} = require('../lib/shared.js');
+const {guard} = require('../lib/alert.js');
 
-module.exports = async (req, res) => {
+module.exports = guard('paywall', async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method === 'GET'){
     if (req.query.check) return (await isAdmin(req)) ? res.status(200).json({ok: true}) : res.status(401).json({error: 'not an admin'});
@@ -22,4 +23,4 @@ module.exports = async (req, res) => {
   let saved;
   try { saved = await setPaywall(out, req); } catch(e){ return res.status(e.status || 502).json({error: e.message}); }
   return res.status(200).json(saved || out);
-};
+});

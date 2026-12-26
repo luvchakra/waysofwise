@@ -42,7 +42,7 @@ This is a snapshot. Where it disagrees with the repo (`CLAUDE.md`, `docs/rules/`
 | `docs/rules/series/*.md` | One per series: whisker, vedas, superstitions, science, english, computers, numbers, money. |
 | `docs/rules/ops.md` | R2, Vercel, Supabase, GitHub Actions, ElevenLabs. |
 | `.claude/hooks/rules_gate.py` | Blocks render/publish commands and `production/` edits until episodes.md + the series file are read. |
-| `docs/rules/check.py` | CI "Rules docs": links, series coverage, hook wiring. A new series JSON fails CI until it has a rules file. |
+| `docs/rules/check.py` | CI "Quick checks": links, series coverage, hook wiring. A new series JSON fails CI until it has a rules file. |
 
 ### Standing rules, short form (all from Kunal; full text in the files above)
 1. Merge your own PRs to `main` once checks pass, without asking, then verify on waysofwise.com.
@@ -80,17 +80,17 @@ Published = entries in the series JSON. Planned = `const SEASONS` in the series 
 |---|---|---|---|
 | The Ways of Whisker (`episodes.json`, `ep01`..) | 48 (S1-S4, 12 each) | 60 (S5 = 12 not started) | S4E1 (ep37) remade with the new rules, live v8 (5:18, Reel 2:57, Message toggle). Story-only ending rolled out to ep01, ep02 (live, storyEnd set); the other 45 are Duet's (item 1). Hindi audio for S1 at R2 `hi/`. |
 | The Way of Vedas (`vedas.json`, `v01`.., `s2e01`..) | 33 (S1 10, S2 8, S3 8, S4 7) | 96 (S5-S10 not started) | Duet's series. Narration scripts written (PR 184), not voiced. |
-| The Ways of Superstitions (`science.json`, `wos01`..) | 28 (S1 8, S2 10, S3 10) | 100 (S4-S10 not started) | `wos09`/`wos10` have story files but were never published (no record why). Videos made before the rename still say "Ways of Science". |
-| The Ways of Science (`sci.json`, `sci01`..) | 35 (all three levels complete, plus How Nature Built It 5) | 35 | All 10 remade with the ElevenLabs framework and live. Flag `sci-season1` (eps 2-10) switched ON 2026-12-19 11:20 UTC. Intermediate (sci11-20) live 2026-12-23, no flag, full length (5:18 to 5:30). Advanced (sci21-30) live 2026-12-23, no flag, full length (5:13 to 5:26). |
+| The Ways of Superstitions (`science.json`, `wos01`..) | 28 (S1 8, S2 10, S3 10) | 100 (S4-S10 not started) | `wos09`/`wos10` have story files but were never published (no record why). All 28 videos show and say the new name (published 2026-12-15, checked 2026-12-24). |
+| The Ways of Science (`sci.json`, `sci01`..) | 40 (all three levels complete, plus How Nature Built It 10) | 40 | All 10 remade with the ElevenLabs framework and live. Flag `sci-season1` (eps 2-10) switched ON 2026-12-19 11:20 UTC. Intermediate (sci11-20) live 2026-12-23, no flag, full length (5:18 to 5:30). Advanced (sci21-30) live 2026-12-23, no flag, full length (5:13 to 5:26). |
 | The Ways of English (`eng.json`, `eng01`..) | 30 (Basic, Intermediate and Advanced complete) | 30 | All 30 made and live: eng11-22 and eng23-30 on 2026-12-23, full length (5:03 to 5:29), ElevenLabs voices (every line committed in `production/eng/framework/eleven/mp3/`, never regenerate). |
 | The Ways of Computers (`comp.json`, `cmp01`..) | 30 (all three levels complete) | 30 | Finished 2026-12-23. cmp01-10 Basic, cmp11-20 Intermediate, cmp21-30 Advanced: all public, no flags, 5:02 to 9:56 each. The new levels are staged from data (`story_<id>.py`, `stage.py`); voices are long ElevenLabs takes cut into lines (never order them again), see `docs/rules/series/computers.md`. |
 | The Ways of Numbers (`num.json`, `num01`..) | 30 (all three levels complete) | 30 | Finished 2026-12-23. num01-10 Basic, num11-20 Intermediate, num21-30 Advanced: all public, no flags, series intro and sums with tap-to-answer (four sums in num11-30). The older levels use `num/lesson.py` and `num/figs.py`; voices are long ElevenLabs takes cut into lines (about 19,700 credits, never order them again), see `docs/rules/series/numbers.md`. |
-| The Ways of Money (`mon.json`, `mon01`..) | 10 (Season 1 complete) | 30 | Eps 2-10 made and live 2026-12-20 (PRs 232, 233, 235, 236 and this one): new kit parts, `mon-render.yml`, new ElevenLabs voices for the cast (~12,900 credits for the nine; mon01 keeps its voices), no flags. Shunya from Numbers visits in ep 6. Publish via `media/<id>` + `mon.json`, see `docs/rules/series/money.md`. Season 2 not started. mon01 narration script (PR 183) not voiced. |
-| **Total** | **244** | **411** | |
+| The Ways of Money (`mon.json`, `mon01`..) | 30 (all three levels complete) | 30 | Finished 2026-12-23. mon01-10 Basic, mon11-20 Intermediate, mon21-30 Advanced: all public, no flags, the older levels 4:11 to 5:02. They use `mon/lesson.py`, `mon/figs.py` and `mon/town.py`; voices are long ElevenLabs takes cut into lines (about 24,500 credits, never order them again), see `docs/rules/series/money.md`. mon01 narration script (PR 183) not voiced. |
+| **Total** | **269** | **416** | |
 
 Nothing new was published or merged between 2026-12-19 17:05 UTC and this refresh.
 
-Behind flags right now: none that are off (Science's `sci-season1` is on; `num-sums` was removed). So all 244 are visible to everyone.
+Behind flags right now: none that are off (Science's `sci-season1` is on; `num-sums` was removed). So all 264 are visible to everyone.
 
 ---
 
@@ -126,7 +126,7 @@ Behind flags right now: none that are off (Science's `sci-season1` is on; `num-s
 | 8 | **Admin usage stats refresh** (blocked since 12-15) | The 3 test pilot invites were revoked by Kunal on 2026-12-19 with SQL 028. Probably done. | Confirm with Kunal that Pilot activity looks right, then close. |
 | 9 | **Instagram one-click publish** (blocked since 12-14) | Waiting for Kunal to sign in to Instagram/Facebook in the desktop app's browser pane. | Ask if he still wants it. |
 | 10 | **Science intro sign-off / sci01 "Kyun"** | Science intro is in every remade episode now; sci01 remade (says "Why"). | Nothing unless Kunal raises it. |
-| 11 | **Superstitions re-render** to say "Superstitions" not "Ways of Science"; `wos09`/`wos10` unpublished | Waiting on Kunal. | Ask when convenient. |
+| 11 | `wos09`/`wos10` (Superstitions) unpublished | Waiting on Kunal. The rename re-render is done (live since 2026-12-15). | Ask when convenient. |
 | 12 | **Payments** (Razorpay/Stripe) | Not wired; account page says "Memberships open soon". Privacy/Terms must update when they go live. | Only when Kunal asks. |
 | 13 | **Leftover branches** to delete (the cloud proxy couldn't): `render/sci-season1`, `review/sci-season1`, `posters/sci-season1`, `publish/sci-season1`, `media/cmp02-cmp03`, `publish/whisker-ep37-audio`, `rollout/whisker-batch1`, `rollout/whisker-batch2`, `claude/whisker-ending-rollout-1797693538`, `claude/project-thread-xvn5bw` (merged), `audit/num-sums-2`, `audit/site-media-1219`, old PR 23 `science-ep17-poster` (stale since 12-14). The Blockpur kit is copied (item 3), so `claude/project-thread-bxmao1` can go too, with `render/comp-blockpur-cmp06`, `render/comp-blockpur-cmp07-10`, `media/cmp06`, `media/cmp08` and `media/cmp07-09-10` (Computers eps 6-10, all live). | Housekeeping. | Ask Kunal before deleting; never delete another live session's branch. |
 
@@ -136,26 +136,27 @@ Behind flags right now: none that are off (Science's `sci-season1` is on; `num-s
 
 **Pipeline per episode** (`docs/rules/episodes.md` §7): read rules → write story + narration → make missing voice lines
 (ElevenLabs) → render on GitHub Actions → checks (scene check 0, caption guard, safe zones, audio check, length) →
-publish → phone copy to Kunal → JSON `len` (+ `added`, `flag` if new) → HLS + Full text rebuild → media audit.
+publish → phone copy to Kunal → JSON `len` (+ `added`, `flag` if new) → HLS rebuild → media audit.
 
 **Workflows** (`.github/workflows/`, all on `main`):
 
 | Series | Render | Publish |
 |---|---|---|
-| Whisker | `whisker-rules-render.yml` (push `render/whisker-<name>`, ids in `framework/rules-episodes.txt`; commits `review/<id>.mp4` back) | `whisker-rules-publish.yml` (push `publish/whisker-<name>`; old file to `orig/`, cuts `<id>.m4a`, Reel copy) |
+| Whisker | `whisker-rules-render.yml` (push `render/whisker-<name>`, ids in `framework/rules-episodes.txt`; videos go to R2 `rerender/whisker/`) | `whisker-rules-publish.yml` (push `publish/whisker-<name>`; old file to `orig/`, cuts `<id>.m4a`, Reel copy) |
 | Science, English, Numbers | `series-rerender.yml` (push `render/sci-*`, `render/eng-*`, `render/num-*` with ids in `episodes.txt`; uploads to R2 `rerender/`) | `sci-publish.yml`, `eng-publish.yml`, `num-publish.yml` (push `publish/<series>-*`) |
 | Superstitions | `superstitions-rerender.yml` (`render/superstitions-*`) | `superstitions-publish.yml` |
-| Computers | `comp-blockpur.yml` on the kit branch (renders ids in `episodes.txt`; `[skip ci]` skips) | new eps: `upload-media.yml` via a `media/` branch; remakes: `comp-publish.yml` (`publish/comp-*`) |
+| Computers | `comp-blockpur.yml` on the kit branch (renders ids in `episodes.txt`; `[skip ci]` skips) | `comp-publish.yml` (`publish/comp-*`), new episodes and remakes |
 | Vedas | Duet's own pipeline (`production/vedas/`) | — |
-| All | `hls.yml` (HLS 360p/540p/full; runs after every publish and every 6 hours, starting machines only when an episode is out of date, or dispatch `only=<ids> force=true`), `fulltext.yml` (admin "Full text" copy), `media-audit.yml` (push `audit/<name>`; report committed back), `caption-guard.yml`, `hindi-guard.yml`, `rules-docs.yml`, `hindi-earcheck.yml`, `num-phone.yml` (phone copies) | |
+| All | `hls.yml` (HLS 360p and full; runs after every publish and every 6 hours, starting machines only when an episode is out of date, or dispatch `only=<ids> force=true`), `media-audit.yml` (push `audit/<name>`; report committed back), `caption-guard.yml`, `hindi-guard.yml`, `rules-docs.yml`, `hindi-earcheck.yml`, `num-phone.yml` (phone copies) | |
 
 Gotchas: pushing the trigger file again cancels a running render (cancel-in-progress). A workflow needs to be on
-`main` to be dispatched. Cloud containers can't download Actions artifacts; workflows commit results back to the branch.
+`main` to be dispatched. Cloud containers can't download Actions artifacts; workflows commit small results (posters, timings) back to the
+branch, and videos come from R2 through "R2 links" (`production/tools/r2_links.py`), never through git.
 
-**R2** (private bucket `waysofwise-media-apac`, ~18 GB, past the 10 GB free tier): `<series>/<id>.mp4`, `clean/`
-(no text), `text/` (Full text), `hls/`, `reel/` (≤2:59 admin copies), `orig/` (replaced originals; Whisker
-`orig/epNN.mp4` must stay), `hi/` (Whisker Hindi). Videos never go in git. Delete render leftovers once published,
-but ask Kunal before bulk deletes. GitHub Actions holds the R2 secrets.
+**R2** (private bucket `waysofwise-media-apac`, past the 10 GB free tier): `<series>/<id>.mp4`, `hls/`,
+`times/` (when captions sit low), `reel/` (≤2:59 admin copies), `orig/` (replaced originals; Whisker
+`orig/epNN.mp4` must stay), `hi/` (Whisker Hindi). Videos never go in git. Publishing deletes its own render leftovers;
+ask Kunal before other bulk deletes. GitHub Actions holds the R2 secrets.
 
 **Site serving**: `/api/video` checks sign-in, paywall and flags, then signs R2 links (180 s); `?hls=1` adds
 `/api/hls` (HMAC-signed playlists, pieces load straight from R2 via bucket CORS). Player `season.html` uses hls.js
@@ -175,7 +176,7 @@ match by prefix; check each mp3 for long silence. `python3 eleven_manifest.py <i
 if a line is missing rather than paying full price. Voice choices are in each kit's `voices.json`. Voice Design refuses
 child-voice prompts.
 
-**Supabase**: migrations `supabase/NNN_*.sql` (latest 028). Applying one changes production: get Kunal's OK. The cloud
+**Supabase**: migrations `supabase/NNN_*.sql` (latest 028). Applying one: see docs/rules/ops.md. The cloud
 Supabase MCP can't see this project, and approval prompts time out when he's away. The route that works: Kunal pastes
 the SQL into the Supabase SQL editor (or a session drives the built-in browser pane on his PC, where he's signed in).
 Edits to `admin_usage`/`admin_planning` start from 028. Settings (SMTP, keys) live in the admin portal / Vault, never

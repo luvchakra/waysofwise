@@ -33,14 +33,16 @@ li i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;f
 li:nth-child(2) i{background:#22b8a9}li:nth-child(3) i{background:#f29a2e}
 li b{display:block;font:800 18px/1.15 'Baloo 2',sans-serif}
 li span{color:var(--mute);font-size:14px}
-.series{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.series{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:18px}
 .series a{display:block;padding:12px 8px;border-radius:18px;text-align:center;text-decoration:none;color:var(--ink);font:800 15px/1.15 'Baloo 2',sans-serif;background:color-mix(in srgb,var(--c) 22%,var(--card));border:2px solid color-mix(in srgb,var(--c) 45%,transparent)}
-.series a:nth-child(1){--c:#f29a2e}.series a:nth-child(2){--c:#8e7dff}.series a:nth-child(3){--c:#22b8a9}
+.series a:nth-child(1){--c:#f29a2e}.series a:nth-child(2){--c:#8e7dff}.series a:nth-child(3){--c:#22b8a9}.series a:nth-child(4){--c:#e5533d}.series a:nth-child(5){--c:#3fb950}.series a:nth-child(6){--c:#e85d9a}.series a:nth-child(7){--c:#3b82f6}.series a:nth-child(8){--c:#c99a2e}
+@media(min-width:560px){.series{grid-template-columns:repeat(4,1fr)}}
 .fine{margin:18px 4px 0;color:var(--mute);font-size:13px;text-align:center}
 </style>
+<script src="/freenote.js?v=20261226b" defer></script>
 </head>
 <body>
-<header class="appbar"><a class="brand" href="/" aria-label="The Ways of the Wise, home"><img src="/img/logo/mark.svg" alt="" width="30" height="30"><span>The Ways of the Wise</span></a></header>
+<header class="appbar"><a class="homeb" href="/" aria-label="Home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a class="brand" href="/" aria-label="The Ways of the Wise, home"><img src="/img/logo/mark.svg" alt="" width="30" height="30"><span>The Ways of the Wise</span></a></header>
 <main>
  <section class="hero">
   <img class="star" src="/img/logo/mark.svg" alt="" width="84" height="84">
@@ -55,9 +57,11 @@ li span{color:var(--mute);font-size:14px}
  </ol>
  <nav class="series" aria-label="Series"><a href="/whisker">Whisker</a><a href="/vedas">Vedas</a><a href="/superstitions">Superstitions</a><a href="/english">English</a><a href="/science">Science</a><a href="/computers">Computers</a><a href="/numbers">Numbers</a><a href="/money">Money</a></nav>
  <p class="fine">Already signed in? <a href="/account">Check your account</a> to see your Pilot badge.</p>
+ <p class="freeline" data-free>Free for everyone until 31 March 2027. Any payment plans will be published after that. Feedback is welcome.</p>
 </main>
-<script src="config.js?v=20261223d"></script>
-<script src="auth.js?v=20261215a"></script>
+<script src="/source.js?v=20261227a"></script>
+<script src="config.js?v=20261226c"></script>
+<script src="auth.js?v=20261227a"></script>
 <script>
 /* already signed in: the button goes straight to the stories */
 window.WOTW_AUTH && window.WOTW_AUTH.token().then(t => { if (t){ const g = document.getElementById('go'); g.textContent = 'Start watching'; g.href = '/'; } }).catch(() => {});

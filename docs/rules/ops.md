@@ -1,20 +1,53 @@
 # Servers, storage and access (practical rules)
 
-- **R2** bucket `waysofwise-media-apac` holds every video: `<series>/<id>.mp4`, `clean/<series>/` (no text), `text/`
-  (Full text), `hls/` (360p/540p/full), `reel/` (Reel copies), `orig/` (old copies kept when replaced). Videos never go
-  in git. Storage is past the free 10 GB, so delete render leftovers once published (ask Kunal before bulk deletes).
+- **R2** bucket `waysofwise-media-apac` holds every video: `<series>/<id>.mp4`, `hls/` (360p and full),
+  `reel/` (Reel copies), `times/` (when captions sit low), `orig/` (old copies kept when replaced). **Store as little as possible**
+  (Kunal, 2026-12-25): no ready-made Full text copies (the admin page makes them on request), no copies without captions once
+  `caption_times.py` has read them, and no 540p streaming level. **Videos never go in git, not even on a
+  work branch** (Kunal, 2026-12-24): branches had grown to 40 GB, and anyone could download episodes from them. Workflows write
+  videos only to R2 (`rerender/`, then live; phone copies at `phone/`). To move one between R2 and a session, use
+  "R2 links": push a branch `links/<name>` with `links/cert.pem` and `links/request.txt`, and sealed links come back
+  (steps in `production/tools/r2_links.py`). `.gitignore` and `docs/rules/check.py` refuse videos; never `git add -f` one.
+  Small files that were only on the old video branches (eps 1-5 Computers voices, posters, scripts) are saved at
+  `archive/github-2026-12/<git blob sha>`; `archive/github-2026-12/index.json` lists branch, path and sha (the videos in it were deleted 2026-12-25: old renders of live episodes). Storage is past the free 10 GB, so every publish workflow ends by
+  deleting the renders it made live (`production/tools/tidy_rerender.py`; Kunal, 2026-12-25). Ask Kunal before other bulk deletes.
   Whisker `orig/epNN.mp4` must stay (the redraw workflow uses them as markers).
 - **Media audit** (`.github/workflows/media-audit.yml`, `production/tools/media_audit.py`): read-only check that every
   episode's R2 copies and JSON length match its newest mp4. Push a branch `audit/<name>`; the report is committed back
   to that branch (`media-audit.md`, flagged rows first). Run it after any publish.
-- **GitHub Actions** has the R2 secrets; the render / publish / HLS / Full text workflows are in `.github/workflows/`.
+- **GitHub Actions** has the R2 secrets; the render / publish / HLS workflows are in `.github/workflows/`.
   Workflows triggered by a branch push need the workflow file on `main` for dispatch. Cancel-in-progress: pushing
   the trigger file again cancels a running render.
 - **Vercel**: only `main` deploys; 100 deploys/day. The cloud container's proxy blocks waysofwise.com: verify live
   pages with the Vercel MCP `web_fetch_vercel_url` or the deploy status on the commit.
-- **Supabase**: migrations are numbered `supabase/NNN_*.sql`. Applying one to the live database changes production:
-  get Kunal's OK; the route that works is Kunal pasting the SQL in the Supabase SQL editor (or the built-in browser
-  pane on his PC). The cloud's Supabase MCP can't see this project.
+- **Supabase**: migrations are numbered `supabase/NNN_*.sql`. **Apply it to the live database without
+  asking** (Kunal, 2026-12-24: the site has no real users yet; "till then, you can do it without asking"). This ends when he
+  says the site is going live. Test it on the throwaway database first, count rows before and after, and tell him what changed.
+  Still no spending and no new databases (the test site's one is the only exception). Route: `curl` to the Supabase API with no Authorization header
+  (`POST https://api.supabase.com/v1/projects/uunbndrocnohsicgiqdm/database/query`, body `{"query": "..."}`; add
+  `/read-only` to the path to only look).
+  **Add first, remove later** (release pipeline, 2026-12-26): the old and the new version of the site must both work with the database.
+  Run a new SQL file on the test database (`test_site.py db`) and the live one before merging the PR that needs it, but on the live one only
+  after the PR's check "Stored data" is green; remove an old column or
+  function in a later release, once nothing reads it.
+- **Keeping the site awake** (WISE-24, 2026-12-25): Supabase pauses a free project after a quiet week. Three daily calls in
+  `vercel.json` (`crons`, to `/api/paywall?fresh=1`) and the daily "Site awake" job (`.github/workflows/awake.yml`,
+  `production/tools/awake_check.js`) read from the live database, so it always has some use. The job also opens a GitHub issue for Kunal
+  when the site, the database or sign-in is down, and closes it when all is well. Free. Don't remove one because the other exists: GitHub
+  stops schedules after 60 days without repository activity, and Vercel sends no alerts. Vercel's free plan allows each call once a day only.
+- **Tests never touch the live database** (Kunal, 2026-12-24: throwaway test databases "for all the projects"). The
+  "Database" check (`.github/workflows/database.yml`) builds a temporary Postgres from `supabase/setup.sql` and every
+  `supabase/NNN_*.sql`, checks it with `supabase/tests/checks.sql`, and deletes it. No keys, nothing hosted, no cost.
+  Run it before a PR with `sudo bash supabase/tests/run.sh` (3 seconds). A new SQL file must be safe to run twice,
+  turn on row-level security, and revoke new functions from `public, anon`; add a check for what it does.
+- **Test site** (Kunal, 2026-12-25): https://waysofwise-test.vercel.app, with its own database, made-up people, and no way to send an
+  email. Part of a release when tests can stop it ([releases.md](../releases.md)). How to use it:
+  [test-site.md](../test-site.md). Never give it live data or a live key.
+- **Main journeys are checked on every PR** (2026-12-24, `.github/workflows/journeys.yml`): `supabase/tests/journeys/check.js`
+  joins, logs in, watches, shares, resets a password, saves offline and deletes an account in a real browser, on a throwaway copy of the site with
+  Supabase's real sign-in server, database API and our own send-email function. Free, no keys, can't reach the live site.
+  When you change one of these journeys, or add one, change or add its check in the same PR. Keep the sign-in version and
+  settings in `stack.js` the same as the live project's. Not covered: Google's own page, real email delivery, real videos.
 - **ElevenLabs**: the container can't reach elevenlabs.io; use the ElevenLabs connector (half price until
   2026-12-31) and download from the `fallback_download_url`. Account on Creator plan. Minimise credits.
   Many lines at once: one text list node per voice (up to 64 lines) into one `eleven_v3` speech node, run with 1 take.
@@ -25,4 +58,8 @@
 - **Worker token / presigned links**: using the worker token needs Kunal's explicit OK each time. Don't turn the
   worker back on after Kunal switches it off.
 - Never put secrets in the repo, Vercel env, or chat. Settings live in the admin portal (Supabase, Vault).
+  Every setting's name and purpose is listed in [settings.md](../settings.md) (names only, never a value); a PR that adds,
+  renames or removes a setting updates it.
 - `.vercelignore` keeps `production/`, `supabase/`, `docs/`, `CLAUDE.md` and `README.md` off the website.
+- **An admin who lost both phone and recovery codes**: the project owner deletes that person's rows in `auth.mfa_factors` (Supabase SQL
+  editor); two-step sign-in is then off for them. Never do this because someone asks: it must be Kunal, in this project.

@@ -7,9 +7,6 @@ name: Caption guard
 on:
   pull_request:
     paths: ['production/**', 'season.html', '*.json', 'site.css', 'fonts/**', '.github/workflows/caption-guard.yml']
-  push:
-    branches: [main]
-    paths: ['production/**', 'season.html', '*.json', 'site.css', 'fonts/**', '.github/workflows/caption-guard.yml']
   workflow_dispatch:
 permissions: {contents: read}
 jobs:
@@ -18,7 +15,13 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-        with: {lfs: false}
+        with:
+          fetch-depth: 2 # the commit before, to see which files changed
+          sparse-checkout-cone-mode: false
+          sparse-checkout: | # no check opens the voice recordings, 850 of this repository's 930 MB
+            /*
+            !*.mp3
+            !*.flac
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - name: Caption font and libraries
@@ -26,12 +29,20 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq fonts-inter libcairo2-dev pkg-config >/dev/null
           fc-list | grep -q 'Inter' || { echo "::error::Inter font missing: caption sizes would be measured wrong"; exit 1; }
           pip install -q pycairo numpy pillow scipy soundfile
-      - name: Every published episode says when it went live (for the New episode badge)
+      - name: Every published episode says when it went live (New episode badge) and has a share picture
         run: node production/tools/added_guard.js
       - name: Every caption of every story stays in the safe zone
         run: python3 production/tools/caption_guard.py
+      # Only the series whose files changed, and all of them when a shared file did (affected() in scene_check.py), or
+      # when this is started by hand.
       - name: Characters and key props stay in the safe zones, unblocked (timings guessed, no voices)
-        run: python3 production/tools/scene_check.py --estimate all
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            files=$(git diff --name-only --no-renames HEAD^1 HEAD)
+            python3 production/tools/scene_check.py --estimate changed <<< "$files"
+          else
+            python3 production/tools/scene_check.py --estimate all
+          fi
       - uses: actions/setup-node@v4
         with: {node-version: '20'}
       - name: The player's title, top bar and buttons stay clear of the caption area

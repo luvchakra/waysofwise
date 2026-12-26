@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Keeps Kunal's rule files and the rules gate in place (runs in the "Rules docs" workflow).
+"""Keeps Kunal's rule files and the rules gate in place (runs in release-checks.yml).
 
 Fails when: a link in CLAUDE.md or docs/rules/*.md points at a missing file; a series list (*.json at the root)
 has no rules file; the Claude hook is not wired in .claude/settings.json; or the gate stops blocking a render.
@@ -57,6 +57,14 @@ for f in ('docs/rules/episodes.md', 'docs/rules/series/science.md'):
     run({'hook_event_name': 'PostToolUse', 'session_id': sid, 'tool_name': 'Read', 'tool_input': {'file_path': f}})
 if 'deny' in run(push):
     errors.append('rules_gate.py still blocks after the rules were read')
+
+# videos live in R2, never in git (Kunal, 2026-12-24); these small kit clips are the only exceptions
+CLIPS = {'production/sci/framework/eleven/intro.mp4', 'production/whisker/framework/series/intro.mp4',
+         'production/science/rnd-3d/kaalu3d_test.mp4'}
+tracked = subprocess.run(['git', 'ls-files', '-z'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split('\0')
+for f in tracked:
+    if re.search(r'\.(mp4|m4a|mov|webm)$', f, re.I) and f not in CLIPS:
+        errors.append(f'{f}: videos and audio tracks do not go in git; put it in R2 (docs/rules/ops.md)')
 
 for e in errors:
     print('ERROR', e)
