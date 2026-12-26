@@ -56,13 +56,13 @@ h2.past{margin:28px 0 10px;font:800 21px/1.1 'Baloo 2',sans-serif}
 <meta name="theme-color" content="#1a1020">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/img/app/apple-180.png">
+<script src="/freenote.js?v=20261226b" defer></script>
 </head>
 <body>
 <header class="appbar"><a class="homeb" href="/" aria-label="Home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a class="back" href="/account" id="bk" aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span></a><a class="brand" href="/" aria-label="The Ways of the Wise, home"><img src="/img/logo/mark.svg" alt="" width="30" height="30"><span>The Ways of the Wise</span></a><nav class="toplinks" aria-label="Site"><a href="/whisker">Whisker</a><a href="/vedas">Vedas</a><a href="/superstitions">Superstitions</a><a href="/english">English</a><a href="/science">Science</a><a href="/computers">Computers</a><a href="/numbers">Numbers</a><a href="/money">Money</a><a href="/library">Library</a></nav><a class="icon" href="/account" aria-label="Account"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a></header>
 <main>
  <h1>Send feedback</h1>
  <p class="sub">Tell us what you love, what's broken, or what you wish we had. Only our team reads it.</p>
- <p class="sub">The app is free for everyone until 31 March 2027. Enjoy it, and help us make it better.</p>
  <form class="card" id="f" novalidate>
   <fieldset><legend>What is it?</legend><div class="kinds">
    <label><input type="radio" name="kind" value="idea" checked><i aria-hidden="true">&#128161;</i>An idea</label>
@@ -87,6 +87,7 @@ h2.past{margin:28px 0 10px;font:800 21px/1.1 'Baloo 2',sans-serif}
  </form>
  <section class="card thanks" id="ok" hidden tabindex="-1"><div class="em" aria-hidden="true">&#128155;</div><h2>Thank you!</h2><p>We got your message. You can follow it below.</p><button type="button" class="go" id="more">Send another</button></section>
  <section id="past" hidden><h2 class="past">What you've sent</h2><div id="list"></div></section>
+ <p class="freeline" data-free>Free for everyone until 31 March 2027. Any payment plans will be published after that.</p>
 </main>
 <nav class="tabbar" aria-label="Site"><a href="/"><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></i><span>Home</span></a><a class="ser" href="/search" aria-haspopup="dialog"><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg></i><span>Series</span></a><a href="/search"><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16 16"/></svg></i><span>Search</span></a><a href="/library"><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M20 7v10"/><path d="M8 9.5l4.5 2.5L8 14.5z" fill="currentColor"/></svg></i><span>Library</span></a></nav>
 <script>

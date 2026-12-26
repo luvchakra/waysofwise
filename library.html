@@ -150,7 +150,7 @@ function paint(lib){
  $('buy').innerHTML = !signed ? '<p class="empty">Sign in to see what you have bought.</p>'
   : (a.is_member ? `<div class="plist"><div><b>${a.is_admin ? 'Admin: every episode open' : 'Membership: active'}</b><br><small>${a.member_until ? 'Open until ' + new Date(a.member_until).toLocaleDateString() : 'All members-only episodes are open to you.'}</small></div></div>` : '')
    + (buys.length ? '<div class="plist">' + buys.map(b => `<div><b>${esc(b.title || b.item)}</b><br><small>${esc(b.kind)} · ${b.source === 'gift' ? 'a gift' : 'bought'} ${new Date(b.at).toLocaleDateString()}${b.until ? ' · until ' + new Date(b.until).toLocaleDateString() : ''}</small></div>`).join('') + '</div>'
-     : a.is_member ? '' : '<p class="empty">Nothing bought yet, and nothing to buy: every story is free for everyone until 31 March 2027. Any payment plans will be published after that date.</p>');
+     : a.is_member ? '' : '<p class="empty">Nothing bought yet.</p>');
 }
 /* ---------- watch offline (offline.js) ---------- */
 const OFF = window.WOTW_OFFLINE, mb = n => n ? (n / 1048576).toFixed(n > 1e8 ? 0 : 1) + ' MB' : '';
