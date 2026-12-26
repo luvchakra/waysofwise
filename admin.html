@@ -831,7 +831,7 @@ $('fbtBtn').addEventListener('click', async () => {
  try { fbtDraw(await call('admin_set_feedback_button', {show_it: !FBT})); say('fbtOut', FBT ? 'Saved. Viewers see the button on the next page they open.' : 'Saved. The button is gone from the next page each viewer opens.', 'ok'); }
  catch(e){ $('fbtBtn').disabled = false; say('fbtOut', 'Not saved: ' + e.message, 'err'); }
 });
-/* the email to the admins for each new message (supabase/038_feedback_alerts.sql) */
+/* the email to the admins for each new message (supabase/039_feedback_alerts.sql) */
 let FBA = null;
 function fbaDraw(on){
  FBA = on; $('fbaState').textContent = on ? 'On' : 'Off'; $('fbaState').className = 'hk' + (on ? ' on' : '');

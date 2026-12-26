@@ -266,7 +266,7 @@ async function show(){
  if (!a.signed_in){
   const last = localStorage.getItem('wotw.lastEmail');
   if (last && !$('email').value) $('email').value = last;
-  if (GONE){ GONE = false; setMode('signup'); msg('Your account and everything in it has been deleted. Thank you for watching with us.'); return; }
+  if (GONE){ GONE = false; setMode('signup'); msg('Your account and everything in it has been deleted. One last email confirms it. Thank you for watching with us.'); return; }
   const D = A.linkError && A.linkError(); if (D && !DSAID){ DSAID = true; return deadLink(D); }
   if (had || ENDED){ setMode('login'); msg(ENDED ? 'You were signed out (maybe from another device). Please log in again.' : 'Your sign-in ran out on this device. Please log in again.', true); ENDED = false; }
   return;

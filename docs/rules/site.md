@@ -185,7 +185,7 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 - It is private: never show one viewer's feedback to another. Ask for no personal details; the sender's email reaches the
   admin page only when they tick "You may reply". Database: `supabase/029_feedback.sql`.
 - The admins get an email for each new message, at most 20 a day, with a switch in Admin → Feedback (Kunal, 2026-12-26). It never holds
-  the message or its sender, so deleting an account still removes the feedback everywhere (`supabase/038_feedback_alerts.sql`).
+  the message or its sender, so deleting an account still removes the feedback everywhere (`supabase/039_feedback_alerts.sql`).
 - **A bright Feedback button on every page, with an off switch** (Kunal, 2026-12-26, WISE-26: "the prominent feedback option, with an off
   switch"). Yellow, with the word, for signed-in viewers: bottom right above the tabs on phones, bottom right on computers, in the top
   bar on a TV, and in the player beside the video on wide screens (it attaches the story). On a phone the player keeps it in the gear,
@@ -231,6 +231,8 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   warning. The logo beside the site's name travels inside the email itself (`cid:logo`, switched off in Admin → Branding), and there is no
   hidden preview text. The admin page refuses a template
   with a picture (`supabase/035_emails_load_nothing.sql`); the Database and Main journeys checks fail on one.
+- **Deleting an account sends one last email** saying it is done (Kunal, 2026-12-26). The address is forgotten the moment it is sent
+  (`supabase/038_goodbye_email.sql`, template "Account deleted"). `journeys.yml` tests it.
 - Update `/privacy` and `/terms` when payments go live or new data/providers are added. DPDP work is on hold.
 - New series: add its cast to `production/avatars/make_avatars.py`. Never rename or remove an avatar id in use.
 

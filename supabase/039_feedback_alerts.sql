@@ -1,4 +1,4 @@
--- 038: email the admins when a viewer sends feedback (Kunal, 2026-12-26). Safe to run more than once.
+-- 039: email the admins when a viewer sends feedback (Kunal, 2026-12-26). Safe to run more than once.
 -- * A trigger on public.feedback pings the send-email Edge Function (pg_net, async), as 013_signup_alerts.sql does, so sending
 --   feedback never waits on the mailbox and never fails because of it.
 -- * send-email claims the message with claim_feedback_alert() (service role only), once. At most 20 emails in 24 hours; the rest wait in
