@@ -27,6 +27,8 @@ A docs-only or video-only merge goes through too.
 
 - `Fixes WISE-12` closes the ticket once live. `Refs WISE-12` only comments on it.
 - `Founder check:` followed by steps, one per line, holds the change until Kunal answers in the portal.
+  **Only for a change that could delete data or can't be undone** (Kunal, 2026-12-27: "remove all these dependencies on me, unless it can
+  destroy the website"). Everything else goes live by itself. Spending money and messaging people are still asked first, before the work.
 - Ticket numbers only, never ticket text: the repository and its logs are public.
 
 It also waits for Kunal when a new SQL file removes or changes stored data. After his Approve it goes live at the next look of
