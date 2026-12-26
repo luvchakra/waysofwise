@@ -14,6 +14,10 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+            .github
       - uses: actions/setup-node@v4
         with: {node-version: "24"}
       - run: node --test scripts/release.test.mjs
@@ -39,7 +43,7 @@ jobs:
       MIGRATIONS_DIR: ":(glob)supabase/*.sql"
     steps:
       - uses: actions/checkout@v4
-        with: {fetch-depth: 0, persist-credentials: false}
+        with: {fetch-depth: 0, sparse-checkout: scripts, persist-credentials: false}
       - run: node scripts/release.mjs data
 
   report:
@@ -54,7 +58,7 @@ jobs:
       MIGRATIONS_DIR: ":(glob)supabase/*.sql"
     steps:
       - uses: actions/checkout@v4
-        with: {fetch-depth: 0, persist-credentials: false}
+        with: {fetch-depth: 0, sparse-checkout: scripts, persist-credentials: false}
       - run: node scripts/release.mjs checks running
         continue-on-error: true
       - env: {GITHUB_TOKEN: "${{ github.token }}"}
