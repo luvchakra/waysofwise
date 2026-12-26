@@ -58,7 +58,7 @@ select t.is('signed-out visitors can start only the listed functions',
       and p.proname <> all (array['get_paywall', 'feature_flags', 'feature_flags_on_at', 'branding', 'branding_file', 'is_admin', 'is_member', 'my_account', 'robot_key', 'feedback_button',
         'worker_ok', 'worker_voice_key', 'admin_worker_status', 'admin_worker_off'])), null);
 select t.is('signed-in viewers can''t start the server-only functions',
-  (select string_agg(n, ', ') from unnest(array['email_settings_secret()', 'claim_signup_alert(uuid)', 'claim_welcome_email(uuid)', 'claim_error_alert(text,text,text,text)', 'check_branding(jsonb)', 'start_deploy()', 'usage_is_admin(uuid)', 'site_stats()', 'second_step_ok()', 'new_share_code()']) n
+  (select string_agg(n, ', ') from unnest(array['email_settings_secret()', 'claim_signup_alert(uuid)', 'claim_welcome_email(uuid)', 'claim_goodbye_email(uuid)', 'claim_error_alert(text,text,text,text)', 'check_branding(jsonb)', 'start_deploy()', 'usage_is_admin(uuid)', 'site_stats()', 'second_step_ok()', 'new_share_code()']) n
     where has_function_privilege('authenticated', ('public.' || n)::regprocedure, 'execute')), null);
 
 do $$
@@ -215,7 +215,7 @@ select t.is('no names, emails or feedback text', (public.site_stats()::text ~ '@
 -- ---------- emails load nothing from the web ----------
 select t.is('no email template loads anything, saved or default', (select coalesce(string_agg(kind, ','), 'none') from public.email_templates
   where public.email_loads_something(html) or public.email_loads_something(default_html)), 'none');
-select t.is('every template with a dark card names the site on it', (select count(*)::text from public.email_templates where html like '%>{{ .Logo }}{{ .SiteName }}</p>%'), '7');
+select t.is('every template with a dark card names the site on it', (select count(*)::text from public.email_templates where html like '%>{{ .Logo }}{{ .SiteName }}</p>%'), '8');
 select t.refused('a template with a picture', 'boss@example.test', format('select public.admin_save_email_template(%L, %L, %L)', 'welcome', 'Hi', h), '22023')
   from unnest(array['<img src="https://x.test/a.png">', '<IMG SRC=//x.test/a.png>', '<td background="https://x.test/a.png">', '<p style="background:url(https://x.test/a.png)">', '<style>@import "https://x.test/a.css"</style>']) h;
 select t.is('a template with links and colours is fine', t.run('boss@example.test', $$select (public.admin_save_email_template('welcome', 'Hi', '<p style="background:#fff"><a href="https://waysofwise.com">Go</a></p>') is not null)::text$$), 'true');
@@ -286,6 +286,9 @@ select t.refused('an admin deleting themselves', 'boss@example.test', $$select p
 select t.refused('deleting without typing DELETE', 'asha@example.test', $$select public.delete_my_account('yes')$$, '22023');
 create table t.gone as select id from auth.users where email = 'asha@example.test';
 select t.run('asha@example.test', $$select public.delete_my_account('DELETE')$$);
+select t.is('it asks for one goodbye email', (select count(*)::text from net.calls where body->>'kind' = 'goodbye'), '1');
+select t.is('the address is handed out once', concat_ws(',', public.claim_goodbye_email((select id from public.goodbye_emails)), public.claim_goodbye_email(gen_random_uuid())), 'asha@example.test');
+select t.is('and then forgotten', (select count(*)::text from public.goodbye_emails), '0');
 -- looks in every table that points at a person, so a new table that keeps a deleted viewer's rows is caught too
 do $$
 declare c record; n bigint;
