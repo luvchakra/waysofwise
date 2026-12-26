@@ -114,7 +114,8 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 - **A story plays by itself when its page opens** (Kunal, 2026-12-25: "by default it should play, and if user wants, they can click and
   pause"), with sound, on every device and in every series. Where the browser refuses sound before a tap (iPhones, links opened from
   another app), it starts without it and a **Tap for sound** button takes the nugget's place, clear of the captions, until the sound is
-  on; any tap or key brings the sound back. A tab opened in the background waits until it is looked at. A story paused, or Share opened,
+  on. The first tap anywhere on the picture brings the sound and the story plays on; the next tap pauses (Kunal, 2026-12-26: it
+  "should open unmute by default", and this is the closest a browser allows). A tab opened in the background waits until it is looked at. A story paused, or Share opened,
   while it is still loading stays paused. `production/tools/play_check.js` tests it on phone, computer and TV on every PR.
 - **The way Home is easy to find on every page** (Kunal, 2026-12-25: "very easy to identify, locate, and click ... change it everywhere"): a bright
   orange button with a house and the word **Home**, first in the top left corner (`.homeb` in `site.css`). On phones the word is dropped only
