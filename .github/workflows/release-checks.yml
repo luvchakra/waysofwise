@@ -1,5 +1,6 @@
 # Stage 1 of the release pipeline (docs/releases.md): shows a pull request's checks on its change request in the portal, and
-# tests the pipeline's own files. Reporting never blocks a merge. Forks get no identity token, so they don't report.
+# tests the pipeline's own files. Reporting never blocks a merge; a red "Stored data" does. Forks get no identity token, so they
+# don't report.
 name: Release checks
 on:
   pull_request:
@@ -23,6 +24,23 @@ jobs:
           echo "023070a287cd8cccd71515fedc843f1985bf96c436b7effaecce67290e7e0757  /tmp/actionlint.tgz" | sha256sum -c -
           tar xzf /tmp/actionlint.tgz -C /tmp actionlint
           /tmp/actionlint -color .github/workflows/release*.yml
+
+  # Red while the pull request has a database change that can lose stored data and Kunal hasn't approved it in the portal.
+  # Never merge past it, and never run that SQL on the live database before it is green: we run SQL by hand before merging.
+  stored-data:
+    name: Stored data
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      MIGRATIONS_DIR: ":(glob)supabase/*.sql"
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0, persist-credentials: false}
+      - run: node scripts/release.mjs data
 
   report:
     if: github.event.pull_request.head.repo.full_name == github.repository
