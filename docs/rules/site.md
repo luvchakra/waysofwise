@@ -5,6 +5,7 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 ## Who sees what
 - **Signed-out visitors can't play any video**, shared `/e/` links included. They see only the landing page (info in
   the footer). Public pages: `/`, `/parents`, `/privacy`, `/terms`, `/account`. (2026-12-13)
+  A new public page also goes in `sitemap.xml`. `404.html` is shown for an address that doesn't exist.
 - **No active session → automatic redirect to the log-in page** (`/account`, `?mode=login&ended=1` when a session
   dies mid-use), returning to the page after login. `gate.js data-guard` on every gated page. (2026-12-14)
 - **Every sign-in lands on Home**, never Account or Library (the return-to-episode link is kept). (2026-12-15)
@@ -178,6 +179,8 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   from Account, the end of Home and the player's gear (which attaches the episode). Admins read it in Admin → Feedback.
 - It is private: never show one viewer's feedback to another. Ask for no personal details; the sender's email reaches the
   admin page only when they tick "You may reply". Database: `supabase/029_feedback.sql`.
+- The admins get an email for each new message, at most 20 a day, with a switch in Admin → Feedback (Kunal, 2026-12-26). It never holds
+  the message or its sender, so deleting an account still removes the feedback everywhere (`supabase/038_feedback_alerts.sql`).
 - **A bright Feedback button on every page, with an off switch** (Kunal, 2026-12-26, WISE-26: "the prominent feedback option, with an off
   switch"). Yellow, with the word, for signed-in viewers: bottom right above the tabs on phones, bottom right on computers, in the top
   bar on a TV, and in the player beside the video on wide screens (it attaches the story). On a phone the player keeps it in the gear,

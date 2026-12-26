@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The pages anyone can read without signing in (docs/rules/site.md) -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://waysofwise.com/</loc></url>
+<url><loc>https://waysofwise.com/parents</loc></url>
+<url><loc>https://waysofwise.com/privacy</loc></url>
+<url><loc>https://waysofwise.com/terms</loc></url>
+</urlset>
