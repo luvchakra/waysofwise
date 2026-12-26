@@ -27,9 +27,6 @@ it needs a hosting key Kunal hasn't approved.
 ## Not switched on yet
 
 - **`TEST_SITE: "off"`** in `release.yml`: the test site's Vercel project still has to be connected ([test-site.md](test-site.md)).
-- **`FINAL_CHECK: copy`**: Vercel keeps new builds behind its sign-in, so the final check runs on a temporary copy made by the same build
-  step (`scripts/smoke/serve.js`). `build` opens the real build with a pass GitHub signs for the run (`scripts/smoke/entry.js`); it needs a
-  Trusted Sources rule on the Vercel project `waysofwise`, which waits for Kunal's yes. Then `serve.js` can go.
 
 ## When something is stuck
 
@@ -45,5 +42,9 @@ it needs a hosting key Kunal hasn't approved.
   GitHub signs for each run; there is no shared secret.
 - Vercel must send events to GitHub (`gitProviderOptions.disableRepositoryDispatchEvents: false` on `waysofwise`) and hold builds back
   with the deployment check "Release gate" (production only). Events of the test site's project are ignored.
+- Vercel keeps new builds behind its sign-in. One Trusted Sources rule on `waysofwise` (Kunal, 2026-12-27) lets in this repository's
+  workflows on `main`, to production builds only, with a pass GitHub signs for each run (`scripts/smoke/entry.js`); no key is stored. The
+  final check also proves that a visitor without it is refused. If the rule ever breaks, `FINAL_CHECK: copy` in `release.yml` checks a
+  temporary copy made by the same build step instead (`scripts/smoke/serve.js`).
 - `/api/version` says which commit answers. `scripts/smoke/test-only.spec.js` tries things, so it runs on the test site alone; everything
   else in `scripts/smoke/` must stay safe on the live site: no signing in, sending or saving.

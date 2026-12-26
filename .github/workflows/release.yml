@@ -49,8 +49,8 @@ jobs:
       # "on" once the Vercel project waysofwise-test is connected to this repository's branch test-site; until then the test
       # stage is the main journeys on the throwaway copy
       TEST_SITE: "off"
-      # "build": the final check opens the build itself, which needs a Trusted Sources rule in Vercel. "copy": a temporary copy
-      FINAL_CHECK: copy
+      # "build": the final check opens the build itself, let in by a Trusted Sources rule in Vercel. "copy": a temporary copy
+      FINAL_CHECK: build
       MIGRATIONS_DIR: ":(glob)supabase/*.sql"
     steps:
       - uses: actions/checkout@v4
