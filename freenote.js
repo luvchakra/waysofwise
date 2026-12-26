@@ -4,7 +4,7 @@
    invite is active, tier_until is its end date (kept after it passes, so an ended Pilot can be told too).
    Payments aren't connected yet, so it promises no prices or dates.
    Everyone is free until 31 March 2027 (Kunal, 2026-12-25): until END no Pilot is told that their free access ends sooner,
-   and every [data-free] element (the notice on Home, the landing page and Account) shows; after it they go by themselves. */
+   and every [data-free] element (the small line at the bottom of pages) shows; after it they go by themselves. */
 (function(){
   const DAY = 864e5, END = new Date('2027-03-31T18:30:00Z');   // the end of 31 March 2027 in India
   const now = () => Date.now() < +END;

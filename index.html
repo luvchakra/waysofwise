@@ -25,7 +25,7 @@
 <script src="auth.js?v=20261225b"></script>
 <script src="progress.js?v=20261225a"></script>
 <script src="browse.js?v=20261225a"></script>
-<script src="freenote.js?v=20261226a" defer></script>
+<script src="freenote.js?v=20261226b" defer></script>
 <style>
 /* Home, for children and families: a friendly hello, three big character tiles, a bright "keep watching" card,
    then one colourful shelf per series. Rounded Baloo 2 headings, big tap targets, no extra libraries. */
@@ -207,7 +207,6 @@ html.out body{padding-bottom:0}
 <main class="page app-only">
  <section class="hi"><h1 id="hello">Hello! <span>It&#39;s story time.</span></h1><p>Which friend's story shall we watch today?<span data-tier-chip hidden></span></p>
   <a class="find" href="/search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16 16"/></svg><span>Find a story, or pick an age</span></a></section>
- <aside class="freeday" data-free aria-label="Free for everyone" style="margin:14px var(--pad)"><i aria-hidden="true">&#127873;</i><div><b>Free for everyone until 31 March 2027</b>Watch, enjoy, and <a href="/feedback">tell us what you think</a>. Any payment plans will be published after that date.</div></aside>
  <nav class="pals" aria-label="Series">
   <a class="pal w" href="/whisker"><span class="ser">Whisker Series</span><span class="face" style="--x:50%;--y:50%;--z:1"><img src="img/home/whisker.webp" alt=""></span><span class="t"><b>Whisker</b><small>the calm alley cat</small><span class="age" data-age="whisker"></span></span><i id="nw">48</i></a>
   <a class="pal v" href="/vedas"><span class="ser">Veda Series</span><span class="face" style="--x:50%;--y:50%;--z:1"><img src="img/home/vedas.webp" alt=""></span><span class="t"><b>Baba &amp; Baby</b><small>stories from the Vedas</small><span class="age" data-age="vedas"></span></span><i id="nv">18</i></a>
@@ -224,17 +223,17 @@ html.out body{padding-bottom:0}
  <section class="getapp" data-install-box hidden aria-label="Get the app"><img src="img/app/icon-192.png" alt="" width="64" height="64"><div><h2>Get the app</h2><p>Put Whisker and friends on your home screen. One tap, no app store.</p><button type="button" class="ib" data-install>Install app</button></div></section>
  <div id="shelves"></div>
  <p class="bye">New stories arrive every week. Come back soon!<br><a href="/feedback">Got an idea or a problem? Tell us</a></p>
+ <p class="freeline" data-free>Free for everyone until 31 March 2027. Any payment plans will be published after that. <a href="/feedback">Feedback is welcome</a>.</p>
 </main>
 <main class="lp lp-only" id="landing">
  <section class="hero2">
   <div>
-   <span class="pill"><span data-free>FREE UNTIL 31 MARCH 2027 · </span>NO ADS</span>
+   <span class="pill">FREE TO JOIN · NO ADS</span>
    <h1>Little stories. <span>Big wisdom.</span></h1>
    <p class="lead">Calm, short animated stories that leave children with one small lesson to keep: patience, kindness, courage and the joy of asking &ldquo;how do we know?&rdquo;</p>
    <p class="ages">&#127880; For ages 2 to 16, and grown-ups too</p>
    <p class="sent" id="sent" hidden>&#128140; Someone sent you a story. Join free or sign in, and it will open right away.</p>
    <div class="cta"><a class="jn" href="/account?mode=signup" data-next="/">Join free</a><a class="si" href="/account?mode=login" data-next="/">I have an account</a></div>
-   <aside class="freeday" data-free aria-label="Free for everyone"><i aria-hidden="true">&#127873;</i><div><b>Free for everyone until 31 March 2027</b>Every story in every series. Enjoy them, and tell us what you think. Any payment plans will be published after that date.</div></aside>
    <ul class="trust"><li>Short episodes</li><li>Safe and ad-free</li><li>Phone, tablet or TV</li><li><span id="lcount">90+</span> stories and growing</li></ul>
   </div>
   <div class="fan" aria-hidden="true">
@@ -303,7 +302,7 @@ html.out body{padding-bottom:0}
    <div class="ft"><span class="ic" style="--t:#e0566b">&#9654;</span><b>Resume anywhere</b><p>Pick up where you left off, on any device.</p></div>
    <div class="ft"><span class="ic" style="--t:#5b6cff">&#127911;</span><b>Audio for bedtime</b><p>Turn on audio only and let the story play with the screen off.</p></div>
    <div class="ft"><span class="ic" style="--t:#ff8a3d">&#128242;</span><b>Install as an app</b><p>Add it to your home screen in one tap. No app store.</p></div>
-   <div class="ft"><span class="ic" style="--t:#c9971f">&#127873;</span><b>Free to join</b><p>Make a free account with your email and start watching.<span data-free> Everything is free until 31 March 2027.</span></p></div>
+   <div class="ft"><span class="ic" style="--t:#c9971f">&#127873;</span><b>Free to join</b><p>Make a free account with your email and start watching.</p></div>
   </div>
  </section>
 
@@ -318,7 +317,7 @@ html.out body{padding-bottom:0}
 
  <section class="final" aria-labelledby="h-go">
   <h2 id="h-go">Story time starts here</h2>
-  <p>Join free and watch every story, on every device.<span data-free> Free for everyone until 31 March 2027.</span></p>
+  <p>Join free and watch every story, on every device.</p>
   <div class="cta"><a class="jn" href="/account?mode=signup" data-next="/">Join free</a><a class="si" href="/account?mode=login" data-next="/">Sign in</a></div>
  </section>
 </main>
@@ -332,6 +331,7 @@ html.out body{padding-bottom:0}
   <div><h4>Account</h4><ul><li><a href="/account?mode=signup" data-next="/">Join free</a></li><li><a href="/account?mode=login" data-next="/">Sign in</a></li><li><a href="/account?mode=login" data-next="/">Forgot password?</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms of Service</a></li></ul></div>
  </div>
  <div class="base"><span>&copy; 2026 The Ways of the Wise</span><span><a href="/parents">For parents</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="mailto:hello@waysofwise.com">hello@waysofwise.com</a></span></div>
+ <p class="freeline" data-free>Free for everyone until 31 March 2027. Any payment plans will be published after that. Feedback is welcome.</p>
 </footer>
 <nav class="tabbar app-only" aria-label="Site"><a href="/" aria-current="page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="/whisker"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l4 4h8l4-4v9a8 7 0 01-16 0z"/><circle cx="9" cy="12.5" r="1" fill="currentColor"/><circle cx="15" cy="12.5" r="1" fill="currentColor"/></svg><span>Whisker</span></a><a href="/vedas"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1 6.5-1 9 1 2.5-2 6-2 9-1v13c-3-1-6.5-1-9 1-2.5-2-6-2-9-1z"/><path d="M12 6.5v13"/></svg><span>Vedas</span></a><a href="/superstitions"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.4 9.3A1.8 1.8 0 006.2 21h11.6a1.8 1.8 0 001.6-2.7L14 9V3"/><path d="M7.5 15h9"/></svg><span>Superstitions</span></a><a href="/english"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l4.5-13h1L13 19"/><path d="M4.8 14.5h6.4"/><path d="M15 12.5a3 3 0 106 0v-1a3 3 0 00-6 0zM21 9.5V19"/></svg><span>English</span></a><a href="/science"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><span>Science</span></a><a href="/computers"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Computers</span></a><a href="/numbers"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v6M4 7h6M14 7h6M5 15l4 4M9 15l-4 4M14 16h6M14 19h6"/></svg><span>Numbers</span></a><a href="/money"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 7.5h7M8.5 10.5h7M10 7.5c3.5 0 3.5 6-1.5 6l5 4"/></svg><span>Money</span></a><a href="/library"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M20 7v10"/><path d="M8 9.5l4.5 2.5L8 14.5z" fill="currentColor"/></svg><span>Library</span></a></nav>
 <script>

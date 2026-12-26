@@ -58,9 +58,11 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 ## Members-only locks (Admin → Paywall)
 - **Free for everyone until 31 March 2027** (Kunal, 2026-12-25: "Mention clearly that the application is free for use till 31st March 2027, and
   after that ... any payment plans will be published. So till then we are expecting people to use the applications and enjoy and provide
-  feedback"). Said on the landing page, Home, joining and logging in, Account, Library, the invite page, feedback, `/parents#cost` and `/terms`.
+  feedback"). **Keep it subtle** (Kunal, 2026-12-26: "keep this free message subtle not in middle of pages"): one small grey line at the very
+  bottom (`.freeline`) of the landing page, Home, Account, the invite page and feedback, plus a plain section in `/parents#cost` and `/terms`.
+  Never a box, banner or badge in the page content.
   Never write a price, "memberships open soon" or an earlier end date. Notices marked `data-free` go away by themselves after that day (`freenote.js`
-  `END`); the plain sentences on the other pages need an edit then. `journeys.yml` tests the notice.
+  `END`); the sentences in `/parents` and `/terms` need an edit then. `journeys.yml` tests the notice.
 - Never lock an episode yourself.
 - **Video and audio lock separately, the same way in every series.** Audio only always asks `/api/video` with `kind=audio`, so
   the audio lock counts and a video lock doesn't stop free audio. A viewer who may not watch never gets the mp4, not even

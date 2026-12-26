@@ -130,7 +130,7 @@ button.out{display:block;margin:22px auto 0;min-height:46px;padding:0 22px;borde
 <script src="config.js?v=20261225b"></script>
 <script src="/vendor/supabase.js"></script>
 <script src="auth.js?v=20261225b"></script>
-<script src="freenote.js?v=20261226a"></script>
+<script src="freenote.js?v=20261226b"></script>
 <script src="gate.js?v=20261224b"></script>
 <script>if(!(window.WOTW_GATE&&WOTW_GATE.in))document.documentElement.classList.add('out')</script>
 <script src="progress.js?v=20261225a"></script>
@@ -159,7 +159,6 @@ button.out{display:block;margin:22px auto 0;min-height:46px;padding:0 22px;borde
    <img class="amark" src="/img/logo/mark.svg" alt="" width="60" height="60">
    <h2 id="ah">Join The Ways of the Wise</h2>
    <p id="ap">Make a free account to keep your place in every story, on every device.</p>
-   <aside class="freeday" data-free aria-label="Free for everyone"><i aria-hidden="true">&#127873;</i><div><b>Free for everyone until 31 March 2027</b>Enjoy every story and tell us what you think. Any payment plans will be published after that date.</div></aside>
    <button type="button" class="gbtn" id="g" hidden><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Continue with Google</span></button>
    <div class="or" id="or" hidden><span>or use your email</span></div>
    <form id="f" novalidate>
@@ -207,7 +206,6 @@ button.out{display:block;margin:22px auto 0;min-height:46px;padding:0 22px;borde
    <form class="edit" id="nf" hidden><input id="dn" maxlength="40" placeholder="Your name" aria-label="Your name" autocomplete="name"><button class="go">Save</button><button class="x" type="button" id="nx" aria-label="Cancel">&#10005;</button></form>
    <p class="msg" id="nmsg" role="status" hidden style="color:#fff"></p>
    <div class="badges"><span class="badge" id="mem"></span><span class="badge free" id="memnote" hidden></span></div>
-   <aside class="freeday" data-free aria-label="Free for everyone"><i aria-hidden="true">&#127873;</i><div><b>Free for everyone until 31 March 2027</b>Watch, enjoy, and <a href="/feedback">tell us what you think</a>. Any payment plans will be published after that date.</div></aside>
    <div id="freeNote"></div>
    <p class="priv">Only you can see this page. Episodes you share always come from The Ways of the Wise.</p>
   </section>
@@ -246,6 +244,7 @@ button.out{display:block;margin:22px auto 0;min-height:46px;padding:0 22px;borde
    <p class="msg" id="dzmsg" role="status" aria-live="polite"></p>
   </section>
  </div>
+ <p class="freeline" data-free>Free for everyone until 31 March 2027. Any payment plans will be published after that. Feedback is welcome.</p>
 </main>
 <nav class="tabbar" aria-label="Site"><a href="/"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a href="/whisker"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l4 4h8l4-4v9a8 7 0 01-16 0z"/><circle cx="9" cy="12.5" r="1" fill="currentColor"/><circle cx="15" cy="12.5" r="1" fill="currentColor"/></svg><span>Whisker</span></a><a href="/vedas"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5c3-1 6.5-1 9 1 2.5-2 6-2 9-1v13c-3-1-6.5-1-9 1-2.5-2-6-2-9-1z"/><path d="M12 6.5v13"/></svg><span>Vedas</span></a><a href="/superstitions"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.4 9.3A1.8 1.8 0 006.2 21h11.6a1.8 1.8 0 001.6-2.7L14 9V3"/><path d="M7.5 15h9"/></svg><span>Superstitions</span></a><a href="/english"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19l4.5-13h1L13 19"/><path d="M4.8 14.5h6.4"/><path d="M15 12.5a3 3 0 106 0v-1a3 3 0 00-6 0zM21 9.5V19"/></svg><span>English</span></a><a href="/science"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><span>Science</span></a><a href="/computers"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Computers</span></a><a href="/numbers"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v6M4 7h6M14 7h6M5 15l4 4M9 15l-4 4M14 16h6M14 19h6"/></svg><span>Numbers</span></a><a href="/money"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 7.5h7M8.5 10.5h7M10 7.5c3.5 0 3.5 6-1.5 6l5 4"/></svg><span>Money</span></a><a href="/library"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M20 7v10"/><path d="M8 9.5l4.5 2.5L8 14.5z" fill="currentColor"/></svg><span>Library</span></a></nav>
 <script>
@@ -285,7 +284,7 @@ async function show(){
  if (TT){ $('mem').title = TT.about; $('mem').style.boxShadow = '0 0 0 2px ' + TT.c; }
  paintAv();
  $('mem').className = 'badge' + (a.is_admin ? ' adm' : '');
- const free = window.WOTW_FREE && window.WOTW_FREE.now(), until = pilot ? a.tier_until : a.member_until, note = free && !(until && new Date(until) > window.WOTW_FREE.END) ? 'Free until 31 March 2027' : m ? (until ? 'Open until ' + new Date(until).toLocaleDateString() : pilot ? 'Thanks for testing with us!' : '') : '';
+ const free = window.WOTW_FREE && window.WOTW_FREE.now(), until = pilot ? a.tier_until : a.member_until, note = free && !(until && new Date(until) > window.WOTW_FREE.END) ? '' : m ? (until ? 'Open until ' + new Date(until).toLocaleDateString() : pilot ? 'Thanks for testing with us!' : '') : '';
  $('memnote').textContent = note; $('memnote').hidden = !note || a.is_admin;
  $('adm').hidden = !a.is_admin;
  $('del-b').hidden = !!a.is_admin; $('dzwho').textContent = a.email || '';   // admins can't delete themselves here (the server refuses too)

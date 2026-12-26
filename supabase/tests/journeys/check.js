@@ -50,7 +50,7 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); pr
     await p.goto(O + '/'); await soon('the front page shows the welcome, not the stories', async () => await p.isVisible('#landing') && !(await p.isVisible('#feat')));
     const free = () => p.locator('[data-free]:visible').filter({hasText: /until 31 March 2027/}).count();
     ok('it says the app is free until 31 March 2027', await free() > 0); await p.goto(O + '/account?mode=signup'); await soon('and so does the joining page', async () => await free() > 0);
-    await p.clock.setFixedTime(new Date('2027-04-01T00:00:00+05:30')); for (const u of ['/', '/account?mode=signup']){ await p.goto(O + u); await soon(`${u} drops the notice after that day`, async () => await p.locator('.freeday').count() > 0 && await p.locator('[data-free]:visible').count() === 0); }
+    await p.clock.setFixedTime(new Date('2027-04-01T00:00:00+05:30')); for (const u of ['/', '/account?mode=signup']){ await p.goto(O + u); await soon(`${u} drops the notice after that day`, async () => await p.locator('.freeline').count() > 0 && await p.locator('[data-free]:visible').count() === 0); }
     await p.clock.setFixedTime(new Date());
     for (const u of ['/library', '/whisker', '/search', '/season?s=1#ep03', '/feedback']){ await p.goto(O + u); await soon(`${u} goes to the log-in page`, () => new URL(p.url()).pathname === '/account', () => at(p)); }
     ok('the video link is refused', await p.evaluate(() => fetch('/api/video?id=ep01').then(r => r.status)) === 401);
@@ -192,7 +192,7 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); pr
     const p = await phone('Pilot'); await p.goto(O + '/invite'); await p.click('#go'); await p.waitForURL(/\/account/); await join(p, 'Pia', PEOPLE.pilot, 'pilot-pass-1'); await p.goto(confirmLink(await S.mail(PEOPLE.pilot, /confirm/i)));
     await soon('the Pilot joins', home(p), () => at(p)); await p.goto(O + '/season?s=1#ep04'); await play(p, 'and the locked story plays', 'ep04');
     await p.goto(O + '/account'); await soon('the account page says Pilot', async () => /Pilot/.test(await text(p, '#mem')), () => text(p, '#mem'));
-    ok('and never that free access ends before 31 March 2027', /Free until 31 March 2027/.test(await text(p, '#memnote')) && !(await p.locator('.fnote').count()), await text(p, '#memnote'));
+    ok('and never that free access ends before 31 March 2027', !(await p.isVisible('#memnote')) && !(await p.locator('.fnote').count()));
     await boss.evaluate(async e => { await (await WOTW_AUTH.client()).rpc('admin_revoke_invite', {email: e}); }, PEOPLE.pilot); await soon('taking the invite back closes it', async () => await got(p, 'ep04') === 402); await p.context().close();
   });
 
