@@ -237,6 +237,30 @@ window.WOTW = {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
 
+/* Series sheet: the Series tab at the bottom of a phone opens all eight series, with their faces (site.css .sersh). A <dialog>, so
+   the phone's Back button and Esc close it. Without it (a very old browser) the tab's own link opens /search, which lists them too.
+   A new series gets a line here. */
+(function(){
+  if (typeof document === 'undefined') return;
+  var ALL = [['whisker', 'Whisker', '#f7882f'], ['vedas', 'Vedas', '#7b61ff'], ['superstitions', 'Superstitions', '#14a89a'], ['english', 'English', '#e5533d'],
+    ['science', 'Science', '#2ea043'], ['computers', 'Computers', '#e85d9a'], ['numbers', 'Numbers', '#3b82f6'], ['money', 'Money', '#c99a2e']], d;
+  function build(){
+    var here = location.pathname.replace(/^\/|\.html$/g, '');
+    d = document.createElement('dialog'); d.className = 'sersh'; d.setAttribute('aria-label', 'All series');
+    d.innerHTML = '<header><h2>Pick a series</h2><button type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><nav aria-label="Series">' +
+      ALL.map(function(s){ return '<a href="/' + s[0] + '" style="--c:' + s[2] + '"' + (s[0] === here ? ' aria-current="page"' : '') + '><img src="/img/home/' + s[0] + '.webp" alt="" width="52" height="52">' + s[1] + '</a>'; }).join('') + '</nav>';
+    d.addEventListener('click', function(e){ if (e.target === d || e.target.closest('button')) d.close(); }); /* the dark part around it, or the cross */
+    document.body.appendChild(d);
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('.tabbar .ser');
+    if (!a || !window.HTMLDialogElement || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); if (!d) build(); if (!d.open) d.showModal();
+  });
+  /* coming back to a page the browser kept: not with the sheet still open */
+  window.addEventListener('pageshow', function(e){ if (e.persisted && d && d.open) d.close(); });
+})();
+
 /* TV mode (tv.js, tv.css): the site driven by a TV remote. On inside the Android TV app (tv-app/, which adds
    "WaysOfWiseTV" to its browser name), or on any browser after opening /?tv=1 (/?tv=0 turns it off). Nobody else
    downloads those two files. document.write keeps them ahead of the page, so it never flashes the phone layout. */

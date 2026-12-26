@@ -104,7 +104,7 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   feelings in it. A new series or season gets its age there, and `/parents#ages` must say the same. It is our own guide: never call it a rating
   or certificate. Shown on Home, series pages, search and the player (as "6+", which keeps the line short).
 - **Search** (`/search`, `search.js`) runs on the device over the episode lists: what a viewer types or picks is never sent or put in the address,
-  and we never ask a child's age. It opens from the magnifying glass on every browsing page, and a new page gets one too.
+  and we never ask a child's age. It opens from the magnifying glass on every browsing page (on phones, the Search tab), and a new page gets one too.
   `production/tools/search_check.js` checks on every PR that each episode has an age and is found by its title.
 - Link preview card: brief and genuine ("Ages 2 to 16 · Free · No ads"). Don't add query tags to share links. When
   the card changes, use a new image filename so WhatsApp refetches.
@@ -116,6 +116,10 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   another app), it starts without it and a **Tap for sound** button takes the nugget's place, clear of the captions, until the sound is
   on; any tap or key brings the sound back. A tab opened in the background waits until it is looked at. A story paused, or Share opened,
   while it is still loading stays paused. `production/tools/play_check.js` tests it on phone, computer and TV on every PR.
+- **Four tabs at the bottom of a phone, never ten** (Kunal, 2026-12-26, about ten squeezed tabs with cut-off names: "doesn't look good, think of
+  better ways"): Home, Series, Search, Library, each word in full, the open one in an orange pill. **Series** opens a sheet with all the series
+  and their faces (`config.js` "Series sheet", `.sersh` in `site.css`); on a series page that tab shows its own face and name. A new series
+  goes in the sheet, never as a tab. Search is a tab there, so its top-bar icon shows only on computers. `tv_check.js` tests it on every PR.
 - **The way Home is easy to find on every page** (Kunal, 2026-12-25: "very easy to identify, locate, and click ... change it everywhere"): a bright
   orange button with a house and the word **Home**, first in the top left corner (`.homeb` in `site.css`). On phones the word is dropped only
   where the bottom tabs already say Home. A new page gets it too. In the player (`.hm`) it always shows, also while a story plays, with
