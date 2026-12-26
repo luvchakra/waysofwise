@@ -12,11 +12,14 @@ this folder changes. Rules: `docs/rules/site.md`, "TV mode and the Android TV ap
 | Test on an emulator | the same workflow, `emulator_test.js` |
 | Redraw the banner and icons | `node tv-app/make_art.js` |
 
-## Before it can go on Google Play (needs Kunal)
-1. A Google Play Console account.
-2. An upload key to sign `app-release.aab`. Never put it in this repo.
-3. The store page: `store/` has the icon and TV banner; screenshots come from the workflow. Also the content rating, data
-   safety and target audience forms (children: Google's Families policy applies), and the Android TV form factor switched on.
-4. A test login for Google's reviewers, because the stories need a sign-in.
+## Google Play (Kunal said yes, 2026-12-23)
+- **Signing**: `tv-app/sign.sh app-release.aab out.aab KEY_DIR` signs the workflow's bundle with the upload key. The key is not in this
+  repo and must never be: it lives in the project's files, `tv-app/signing/`, and Kunal keeps a copy. Google holds the real app key
+  (Play App Signing), so a lost upload key can be reset in Play Console.
+- **Store page**: words and form answers in `store/listing.md`; pictures in `store/` (`make_art.js`) and TV screenshots from
+  `store_shots.js`.
+- **Children's policy risk**: Google's Families policy says an app for children must not "merely provide a webview of a website"
+  without the website owner's permission. We own the site, but a reviewer may still refuse; the answer then is native screens and player.
+- Reviewers need a test login, because the stories need a sign-in. Never write it in this repo.
 
 The package name `com.waysofwise.tv` can never change after the first upload. Raise `versionCode` with every upload.
