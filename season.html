@@ -1055,8 +1055,9 @@ function syncAudio(){ document.body.classList.toggle('audm', audioMode); feed.qu
 function go(k){ if (k >= EPS.length){ feed.querySelector('.fin-s')?.scrollIntoView({behavior: 'smooth'}); return; } k = Math.max(0, k); slide(k).scrollIntoView({behavior: 'smooth'}); }
 function soundOn(){ muted = false; const v = media(); if (v) v.muted = false; syncSound(); }
 /* while a story runs without sound only because the browser wanted a tap first, whatever the viewer taps or presses next brings the
-   sound back too. The sound button does it by itself; on a TV, OK only turns the sound on (toggle) */
-const wantsSound = ev => ev.isTrusted && document.body.classList.contains('asnd') && !ev.target.closest?.('.snd');
+   sound back too. A first tap on the picture (tapAt), or OK on a TV (toggle), only does that and the story plays on: the next one
+   pauses. The sound button does it by itself */
+const wantsSound = ev => ev.isTrusted && document.body.classList.contains('asnd') && !ev.target.closest?.('.snd, .tap');
 addEventListener('click', ev => { if (wantsSound(ev)) soundOn(); }, true);
 addEventListener('keydown', ev => { if (wantsSound(ev) && !TV && [' ', 'Enter', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'f'].includes(ev.key)) soundOn(); }, true);
 function syncSound(){ if (!muted) document.body.classList.remove('asnd'); feed.querySelectorAll('.snd').forEach(b => b.innerHTML = (muted ? I.mute : I.snd) + `<span>${muted ? 'Sound off' : 'Sound on'}</span>`); }
@@ -1080,7 +1081,8 @@ function tapAt(ev){
  const r = ev.target.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, side = x < 0.33 ? 'l' : x > 0.67 ? 'r' : '';
  const now = Date.now(), dbl = side === lastSide && now - lastTap < 320, quick = side && dbl;
  lastTap = now; lastSide = side;
- if (dbl && !side){ lastTap = 0; toggle(); return bigScreen(); } // double tap in the middle: undo the pause, full screen on/off
+ if (document.body.classList.contains('asnd')){ skipping = true; return soundOn(); }   // no pause to undo if this becomes a double tap
+ if (dbl && !side){ lastTap = 0; if (!skipping) toggle(); return bigScreen(); } // double tap in the middle: undo the pause, full screen on/off
  if (quick){ if (!skipping) toggle(); skipping = true; try { localStorage.setItem('wotw.dtap', '1'); } catch(e){} return seekBy(side === 'l' ? -10 : 10, side); } // double tap: undo the pause, skip 10 s
  skipping = false; toggle();
 }
