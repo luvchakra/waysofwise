@@ -136,8 +136,8 @@ function render(cfg: any, kind: string, v: Record<string, string>) {
 }
 
 // Gmail puts emails with the same subject in one conversation and folds away what they repeat ("..."), the button included. So an
-// email someone can ask for again carries its time (Supabase sends one person at most one a minute).
-const stamped = (subject: string) => `${subject} (${new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })} IST)`;
+// email someone can ask for again carries its time, to the second.
+const stamped = (subject: string) => `${subject} (${new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit", second: "2-digit" })} IST)`;
 
 // Supabase Auth Send Email hook
 async function hook(req: Request, body: string) {
