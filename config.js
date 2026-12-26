@@ -273,6 +273,67 @@ window.WOTW = {
   document.write('<link rel="stylesheet" href="/tv.css"><script src="/tv.js"><\/script>');
 })();
 
+/* The player opens on top of the page that was tapped, in a frame, instead of replacing it (Kunal, 2026-12-26: a video "should
+   always open automatically in unmuted state"). A browser allows sound only after a tap, and Firefox forgets the tap when the
+   page changes, so there every story opened silent. The address, Back, Forward and refresh work as for a page of its own.
+   In the frame, a link to another season or series opens a new frame here and all others leave it. Not on a TV (its app allows sound), nor on an
+   iPhone or iPad (a tap counts there only for the video that was tapped). Checked by production/tools/play_check.js. */
+(function(){
+  if (typeof document === 'undefined' || !document.documentElement) return;
+  var H = document.documentElement, UA = navigator.userAgent, frame = null, shown, before;
+  function story(u){ return u.origin === location.origin && /^\/season(\.html)?$/.test(u.pathname); }
+  function link(e){ var a = e.target.closest && e.target.closest('a[href]'); return a && !a.target && !a.hasAttribute('download') ? a : null; }
+  function plain(e){ return !e.button && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey; }
+  function same(u){ return u.pathname === location.pathname && u.search === location.search; }
+  if (window !== top){
+    window.addEventListener('click', function(e){
+      var a = link(e), u = a && new URL(a.href);
+      if (!u || a.getAttribute('href').charAt(0) === '#') return;
+      if (!story(u) || !top.WOTW.openStory) a.target = '_top'; else if (plain(e) && !same(u)){ e.preventDefault(); top.WOTW.openStory(u.href); }
+    }, true);
+    return;
+  }
+  if (H.classList.contains('tv') || /iP(hone|ad|od)/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1)) return;
+  /* a refreshed player is a page of its own, not one on top of another */
+  if (story(location) && history.state && history.state.player) history.replaceState(null, '', location.href);
+  var css = document.createElement('style');
+  css.textContent = '.playerf{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:9999;background:#170f19}html.playing{overflow:hidden}html.playing body>:not(.playerf){visibility:hidden!important}';
+  document.head.appendChild(css);
+  /* the player pauses first: it must not carry on as sound alone, or change this page's address on its way out */
+  function drop(){ var f = frame; frame = null; try { f.contentDocument.dispatchEvent(new CustomEvent('wotw:player')); } catch(e){} f.remove(); }
+  function open(){
+    var color = document.querySelector('meta[name=theme-color]');
+    if (frame) drop(); else before = {title: document.title, color: color && color.content};
+    document.querySelectorAll('dialog[open]').forEach(function(d){ d.close(); });
+    document.dispatchEvent(new CustomEvent('wotw:player'));   // a story already playing on this page pauses
+    frame = document.createElement('iframe'); frame.className = 'playerf'; frame.title = 'Video player';
+    frame.allow = 'autoplay; fullscreen; picture-in-picture; web-share; clipboard-write; screen-wake-lock'; frame.allowFullscreen = true;
+    frame.addEventListener('load', function(){
+      if (this !== frame) return;
+      var w = frame.contentWindow, here;
+      try { here = w.location; if (here.href === 'about:blank') return; if (!story(here)) return location.replace(here.href); document.title = w.document.title; } catch(e){ return; }   // signed out, or offline: that page takes over
+      w.focus();
+    });
+    shown = history.state.player; frame.src = location.href; H.classList.add('playing'); document.body.appendChild(frame); frame.focus();
+  }
+  function close(){
+    if (!frame) return;
+    var color = document.querySelector('meta[name=theme-color]');
+    drop(); H.classList.remove('playing'); document.title = before.title; if (color) color.content = before.color;
+  }
+  window.addEventListener('click', function(e){
+    var a = link(e), u;
+    if (!a || e.defaultPrevented || !plain(e)) return;
+    u = new URL(a.href); if (!story(u) || same(u)) return;
+    e.preventDefault(); window.WOTW.openStory(u.href);
+  });
+  window.WOTW.openStory = function(url){ history.pushState({player: Date.now()}, '', url); open(); };
+  /* the player moved on to another episode: this page's address follows */
+  window.WOTW.storyAt = function(w, url){ if (frame && w === frame.contentWindow) history.replaceState(history.state, '', url); };
+  /* Back out of full screen in the frame may arrive here too: that player stays */
+  window.addEventListener('popstate', function(e){ var id = e.state && e.state.player; if (!id) close(); else if (!frame || id !== shown) open(); });
+})();
+
 /* No internet: the browsing pages (Home and the series pages) have nothing that plays, so a signed-in viewer goes straight
    to the saved videos in Library (Kunal, 2026-12-23). Checked when such a page opens, when the app comes back to the front,
    and when the connection drops while it is open. sw.js does the same when a page can't be fetched at all. The player is left
@@ -282,7 +343,7 @@ window.WOTW = {
   if (!/^\/(index|whisker|vedas|superstitions|science|english|computers|numbers|money|search)?(\.html)?$/.test(location.pathname)) return;
   var busy = false;
   function check(){
-    if (busy || navigator.onLine !== false || document.visibilityState === 'hidden' || !window.WOTW.session()) return;
+    if (busy || document.documentElement.classList.contains('playing') || navigator.onLine !== false || document.visibilityState === 'hidden' || !window.WOTW.session()) return;
     busy = true;
     /* some computers say "offline" while the internet works: make sure with one tiny request (HEAD never comes from a cache here) */
     fetch('/favicon.svg', {method: 'HEAD', cache: 'no-store'}).then(function(){ busy = false; }, function(){
@@ -290,6 +351,7 @@ window.WOTW = {
     });
   }
   check();
+  addEventListener('popstate', check);   // the player that was open on top is closed
   addEventListener('offline', function(){ setTimeout(check, 2000); });   // a blip of a second or two moves nobody
   addEventListener('pageshow', function(e){ if (e.persisted) check(); });
   document.addEventListener('visibilitychange', check);

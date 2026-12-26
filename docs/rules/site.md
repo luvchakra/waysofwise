@@ -131,6 +131,11 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 - **Sound is on when a video opens** (Kunal, 2026-12-25), unless the viewer switched it off: that choice is kept on the device for every
   video in every series until they switch it on again (`wotw.mute`). A start without sound that the browser forced (a page that was
   reloaded, or opened from a link outside the site) is never kept as a choice: the next video tries with sound again.
+- **The player opens on top of the page that was tapped**, in a frame (`config.js`, "The player opens on top"), never by replacing the page
+  (Kunal, 2026-12-26: a video "should always open automatically in unmuted state"). Browsers allow sound only after a tap, and Firefox
+  forgets the tap when the page changes, so every story there opened silent. Link to a story with a plain `<a href="/season?...">`; don't
+  set `location` to one. In the player, leave with `top.location`. A page refreshed, or opened from a link outside the site, can't start
+  with sound in any browser; nor can an iPhone. The Firefox check (`sound-real.yml`) opens stories in real Firefox on every player change.
 - **Few buttons on the video** (Kunal 2026-12-22: "so that there are less buttons on the screen"). The rail holds only
   Sound, Language (dubbed episodes), Audio only, Share and Settings (gear), in that order: Share sits just above the gear. **Full screen** sits at the right end of the
   bottom bar, after the length, and its icon changes while full screen is on, as on YouTube. **Quality, Auto next and Watch

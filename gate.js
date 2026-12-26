@@ -27,7 +27,7 @@
     setNext(location.pathname + location.search + location.hash);
     var had = false; try { had = ended || !!localStorage.getItem('wotw.hasAccount'); } catch(e){}
     document.documentElement.style.visibility = 'hidden';
-    location.replace('/account' + (had ? '?mode=login' + (ended ? '&ended=1' : '') : ''));
+    top.location.replace('/account' + (had ? '?mode=login' + (ended ? '&ended=1' : '') : ''));
   }
   window.WOTW_GATE = {in: signed, setNext: setNext, pending: pending, toLogin: toLogin};
   if (guard && !signed){ toLogin(false); return; }
