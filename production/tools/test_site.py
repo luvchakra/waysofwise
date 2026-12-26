@@ -9,6 +9,8 @@ no episode video, and it can't send an email, so nothing done there reaches the 
   python3 production/tools/test_site.py seed F   made-up accounts and activity; new passwords are saved to file F
   python3 production/tools/test_site.py admin E  makes E an admin here, with an account; a password on standard input is set, else none
   python3 production/tools/test_site.py deploy   put the files of this checkout (any branch) on the test site
+  python3 production/tools/test_site.py copy D   write those files to folder D instead (the release pipeline puts them on the branch test-site)
+  python3 production/tools/test_site.py applied  does the test database have every SQL file of this checkout? (needs no key)
   python3 production/tools/test_site.py check    is it up, separate from the live site, and unable to send email?
   python3 production/tools/test_site.py selftest builds the test copy only, no network (runs on PRs)
 
@@ -22,6 +24,7 @@ REF = 'ditneatukwvhcfbwaqag'                                    # Supabase proje
 KEY = 'sb_publishable_Ed738d8H4NqVvER1Swwn0Q_LfnI61bb'  # public, like the one in config.js
 SITE = 'https://waysofwise-test.vercel.app'
 TEAM, PROJECT = 'team_VubEyPTC32h0Yn4CFdiGT4SZ', 'waysofwise-test'
+BRANCH = 'test-site'                                            # the test copy of main, written by .github/workflows/release.yml
 LIVE = 'https://waysofwise.com'
 LIVE_REF, LIVE_KEY = 'uunbndrocnohsicgiqdm', 'sb_publishable_nd3-B_p48ErIHqVgA9-D6w_Al_xJkoi'
 ADMIN = 'test-admin@example.com'                                # example.com belongs to nobody and receives no mail
@@ -192,17 +195,43 @@ def build():
     v = json.loads(out['vercel.json'])
     v['redirects'] = [r for r in v['redirects'] if not any(h.get('value') == 'waysofwise.vercel.app' for h in r.get('has', []))]
     v['rewrites'] = [r for r in v['rewrites'] if not r['source'].startswith('/r2/')] + [{'source': '/film/:path*', 'destination': f'{DB}/storage/v1/object/public/film/film.mp4'}]
+    v['git'] = {'deploymentEnabled': {'**': False, BRANCH: True}}
     v['headers'][0]['headers'].append({'key': 'X-Robots-Tag', 'value': 'noindex, nofollow'})
     out['vercel.json'] = json.dumps(v, indent=2).encode()
     m = json.loads(out['manifest.webmanifest']); m['name'], m['short_name'] = 'TEST ' + m['name'], 'TEST Wise'
     out['manifest.webmanifest'] = json.dumps(m, indent=2).encode()
     out['config.js'] += read('production/tools/test_site/badge.js').encode()
+    commit = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+    ver = out['api/version.js'].decode()
+    if ver.count('process.env.VERCEL_GIT_COMMIT_SHA') != 1: raise SystemExit('api/version.js changed how it knows its commit: update build()')
+    out['api/version.js'] = ver.replace('process.env.VERCEL_GIT_COMMIT_SHA', repr(commit)).encode()
     out['test-mail.html'] = read('production/tools/test_site/test-mail.html').encode()
     for n, d in out.items():
         if any(x.encode() in d for x in (LIVE_REF, LIVE_KEY, LIVE + '/', LIVE + "'", LIVE + '"')): raise SystemExit(f'{n} still points at the live site')
     for n in ('config.js', 'lib/shared.js', 'vercel.json'):
         if REF.encode() not in out[n]: raise SystemExit(f'{n} does not point at the test database')
     return out
+
+
+def copy(to):
+    """The folder is made the test copy: files that are no longer part of it go, .git stays."""
+    files = build(); to = os.path.realpath(to)
+    if to == os.path.realpath(ROOT): raise SystemExit('that is this checkout itself')
+    for d, dirs, names in os.walk(to):
+        dirs[:] = [x for x in dirs if x != '.git']
+        for n in names:
+            if n != '.git' and os.path.relpath(os.path.join(d, n), to) not in files: os.remove(os.path.join(d, n))
+    for n, data in files.items():
+        f = os.path.join(to, n); os.makedirs(os.path.dirname(f), exist_ok=True)
+        with open(f, 'wb') as o: o.write(data)
+    print(f'{len(files)} files in {to}')
+
+
+def applied():
+    have = http('POST', DB + '/rest/v1/rpc/test_site_files', {}, {'apikey': KEY})
+    late = [n for n, t in db_files() if have.get(n) != hashlib.sha256(t.encode()).hexdigest()]
+    if late: raise SystemExit('the test database does not have ' + ', '.join(late) + ' as in this version. From a Claude session: python3 production/tools/test_site.py db')
+    print('the test database has every SQL file of this version')
 
 
 def vercel(method, path, body=None, headers=None):
@@ -255,6 +284,9 @@ def check():
 
 def selftest():
     f = build(); send_email_source(); s = db_files()
+    with tempfile.TemporaryDirectory() as d:
+        open(os.path.join(d, 'gone.html'), 'w').close(); copy(d)
+        assert not os.path.exists(os.path.join(d, 'gone.html')) and os.path.isfile(os.path.join(d, 'api/version.js'))
     assert not any(LIVE_REF in t or 'luvchakra' in t for _, t in s)
     print(f'test_site: {len(f)} files, {len(s)} SQL files and send-email all point at the test site')
 
@@ -263,5 +295,6 @@ if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else ''
     if cmd == 'seed' and len(sys.argv) == 3: seed(sys.argv[2])
     elif cmd == 'admin' and len(sys.argv) == 3: admin(sys.argv[2])
-    elif cmd in ('db', 'server', 'deploy', 'check', 'selftest'): globals()[cmd]()
+    elif cmd == 'copy' and len(sys.argv) == 3: copy(sys.argv[2])
+    elif cmd in ('db', 'server', 'deploy', 'applied', 'check', 'selftest'): globals()[cmd]()
     else: raise SystemExit(__doc__)

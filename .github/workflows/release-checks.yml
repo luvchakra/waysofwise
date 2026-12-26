@@ -1,0 +1,45 @@
+# Stage 1 of the release pipeline (docs/releases.md): shows a pull request's checks on its change request in the portal, and
+# tests the pipeline's own files. Reporting never blocks a merge. Forks get no identity token, so they don't report.
+name: Release checks
+on:
+  pull_request:
+permissions: {contents: read}
+concurrency:
+  group: release-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "24"}
+      - run: node --test scripts/release.test.mjs
+      - run: bash -n scripts/to-test-site.sh
+      - name: actionlint (the release workflows)
+        run: |
+          curl -sSfL -o /tmp/actionlint.tgz https://github.com/rhysd/actionlint/releases/download/v1.7.7/actionlint_1.7.7_linux_amd64.tar.gz
+          echo "023070a287cd8cccd71515fedc843f1985bf96c436b7effaecce67290e7e0757  /tmp/actionlint.tgz" | sha256sum -c -
+          tar xzf /tmp/actionlint.tgz -C /tmp actionlint
+          /tmp/actionlint -color .github/workflows/release*.yml
+
+  report:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    permissions:
+      contents: read
+      actions: read # the other checks' results
+      id-token: write
+    env:
+      MIGRATIONS_DIR: ":(glob)supabase/*.sql"
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0, persist-credentials: false}
+      - run: node scripts/release.mjs checks running
+        continue-on-error: true
+      - env: {GITHUB_TOKEN: "${{ github.token }}"}
+        run: node scripts/pr-checks.mjs
+      - run: node scripts/release.mjs checks finished
+        continue-on-error: true

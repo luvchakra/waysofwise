@@ -26,6 +26,9 @@
   Still no spending and no new databases (the test site's one is the only exception). Route: `curl` to the Supabase API with no Authorization header
   (`POST https://api.supabase.com/v1/projects/uunbndrocnohsicgiqdm/database/query`, body `{"query": "..."}`; add
   `/read-only` to the path to only look).
+  **Add first, remove later** (release pipeline, 2026-12-26): the old and the new version of the site must both work with the database.
+  Run a new SQL file on the test database (`test_site.py db`) and the live one before merging the PR that needs it; remove an old column or
+  function in a later release, once nothing reads it.
 - **Keeping the site awake** (WISE-24, 2026-12-25): Supabase pauses a free project after a quiet week. Three daily calls in
   `vercel.json` (`crons`, to `/api/paywall?fresh=1`) and the daily "Site awake" job (`.github/workflows/awake.yml`,
   `production/tools/awake_check.js`) read from the live database, so it always has some use. The job also opens a GitHub issue for Kunal
@@ -37,7 +40,7 @@
   Run it before a PR with `sudo bash supabase/tests/run.sh` (3 seconds). A new SQL file must be safe to run twice,
   turn on row-level security, and revoke new functions from `public, anon`; add a check for what it does.
 - **Test site** (Kunal, 2026-12-25): https://waysofwise-test.vercel.app, with its own database, made-up people, and no way to send an
-  email. Ready, but not a required step: changes still go straight to live until Kunal says otherwise. How to use it:
+  email. Part of every release ([releases.md](../releases.md)). How to use it:
   [test-site.md](../test-site.md). Never give it live data or a live key.
 - **Main journeys are checked on every PR** (2026-12-24, `.github/workflows/journeys.yml`): `supabase/tests/journeys/check.js`
   joins, logs in, watches, shares, resets a password, saves offline and deletes an account in a real browser, on a throwaway copy of the site with

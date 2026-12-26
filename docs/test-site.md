@@ -3,13 +3,14 @@
 **https://waysofwise-test.vercel.app**: a full copy of the site to try things on, completely separate from the live one
 (WISE-02; Kunal, 2026-12-25: "set it up now and keep it ready").
 
-**It is ready but not part of the flow yet.** Changes still go straight to live ([rules/workflow.md](rules/workflow.md)) until Kunal
-says that new things are tested here first.
+**It is becoming part of every release** (Kunal, 2026-12-26: join the automatic release pipeline, [releases.md](releases.md)). Each
+new version of `main` is put here and checked before it can go live, once the Vercel project is connected (below). A session may
+still try its own branch here; the next release replaces it.
 
 | | Live | Test |
 |---|---|---|
 | Address | waysofwise.com | waysofwise-test.vercel.app (hidden from search engines; a pink TEST label on every page) |
-| Vercel project | `waysofwise`, deploys `main` by itself | `waysofwise-test`, not connected to GitHub: updated only by the command below |
+| Vercel project | `waysofwise`, deploys `main` by itself | `waysofwise-test`, built from the machine-made branch `test-site`, or updated by the command below |
 | Database | Supabase `waysofwise` | Supabase `waysofwise-test` (`ditneatukwvhcfbwaqag`) |
 | People | real | made up, all `@example.com`, plus admin accounts Kunal asks for |
 | Videos | the episodes, in R2 | one short test pattern in place of every episode |
@@ -38,6 +39,17 @@ there at a time, so put `main` back afterwards. `server` sets it up again (run i
 
 The tool swaps every live address and key for the test one and stops if one is left. A PR that adds a new place with a live address or
 changes how email is sent may need a line in the tool; the "Test site" check on the PR says so.
+
+## Connecting it to releases (once)
+
+GitHub holds no Vercel key, so the pipeline writes the test copy to the branch `test-site` and Vercel builds that. It needs:
+
+1. Vercel → `waysofwise-test` → Settings → Git → connect `luvchakra/waysofwise` (only a person with GitHub connected to Vercel can).
+2. Production branch `test-site` (Settings → Environments → Production). The project ignores every other branch, so `main`, which
+   points at the live database, can never be built there.
+3. `TEST_SITE: "on"` in `.github/workflows/release.yml`.
+
+A release stops when the test database lacks one of its SQL files (`test_site.py applied`): run `test_site.py db` before merging.
 
 ## What it can't test
 
