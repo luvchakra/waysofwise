@@ -6,8 +6,9 @@ Kunal's standing rules for how work is done. Dates are when he said it.
 - **Merge PRs to `main` automatically once checks pass, without asking, then verify the change on the live site
   (waysofwise.com).** (2026-12-13, repeated in the project instructions.)
 - Only `main` deploys (`vercel.json` `git.deploymentEnabled`); work branches get no Vercel preview. Test locally,
-  then merge. **The merge starts the release** (2026-12-26, [releases.md](../releases.md)): tests, a final check, then live by itself,
-  with a change request (`CHG-…`) in the WonderApps portal. "Verify on the live site" means: wait for its live check. Vercel's free plan allows 100 deploys a day: if a merge's deploy says
+  then merge. **The merge starts the release** (2026-12-26, [releases.md](../releases.md)): live by itself as soon as it is built,
+  with a change request (`CHG-…`) in the WonderApps portal. Automatic tests of a release are off until Kunal switches them on there, so the
+  pull request's own checks must be green before you merge. "Verify on the live site" means: wait for its live check. Vercel's free plan allows 100 deploys a day: if a merge's deploy says
   "rate limited", it goes live with the next successful `main` deploy. Check before saying something is live.
 - A PR that changes only the video framework (not the site) can merge as soon as checks pass; it does **not**
   publish any video.

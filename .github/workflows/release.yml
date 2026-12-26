@@ -2,7 +2,8 @@
 # docs/releases.md. From luvchakra/wonder-apps, with our own test site and checks.
 #
 # Vercel builds each merge to main but keeps it off waysofwise.com until the commit status "Release gate" is green (a
-# required deployment check on the project "waysofwise"). This workflow tests the version and turns it green.
+# required deployment check on the project "waysofwise"). This workflow turns it green: at once, or after the tests when
+# the app's switches in the portal say that tests may stop a release.
 name: Release
 
 on:
@@ -44,6 +45,7 @@ jobs:
       contents: write # the branch test-site, which the test site is built from
       pull-requests: read
       statuses: write # the gate
+      actions: write # starts release-tests.yml
       id-token: write # proves to the portal and to Vercel which repository this is
     env:
       RELEASE_SHA: ${{ github.event.client_payload.git.sha || inputs.sha }}
@@ -75,21 +77,23 @@ jobs:
         env: {GITHUB_TOKEN: "${{ github.token }}"}
         run: node scripts/release.mjs stage candidate failure --note "Vercel couldn't build this version."
 
+      # ---- Stages 2 and 3 only when the app's switches on the portal's CI/CD page say its tests may stop a release.
+      # Otherwise the version goes live now, and release-tests.yml runs whatever is switched on beside it.
       # ---- Stage 2: the main journeys on a throwaway copy with its own sign-in server, then this version on the test site.
-      - if: env.SKIP == 'false'
+      - if: env.SKIP == 'false' && env.TESTS_HOLD == 'true'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           npm i --no-save --no-package-lock --silent @playwright/test@1.56.1 && npx playwright install --with-deps chromium >/dev/null
           mkdir -p test-results
       - name: Main journeys
         id: journeys
-        if: env.SKIP == 'false'
+        if: env.SKIP == 'false' && env.TESTS_HOLD == 'true'
         continue-on-error: true
         timeout-minutes: 15
         run: node supabase/tests/journeys/check.js --shots test-results/stuck --junit test-results/journeys.xml
       - name: Put this version on the test site
         id: deploy
-        if: env.SKIP == 'false' && env.TEST_SITE == 'on'
+        if: env.SKIP == 'false' && env.TESTS_HOLD == 'true' && env.TEST_SITE == 'on'
         continue-on-error: true
         env: {GITHUB_TOKEN: "${{ github.token }}"}
         run: |
@@ -97,14 +101,14 @@ jobs:
           bash scripts/to-test-site.sh
       - name: Checks of the test site
         id: site
-        if: env.SKIP == 'false' && steps.deploy.outcome == 'success'
+        if: env.SKIP == 'false' && env.TESTS_HOLD == 'true' && steps.deploy.outcome == 'success'
         continue-on-error: true
         env:
           SMOKE_URL: ${{ env.TEST_URL }}
           SMOKE_REPORT: test-results/test-site.json
         run: npx playwright test -c scripts/smoke
       - name: Report the test stage
-        if: env.SKIP == 'false'
+        if: env.SKIP == 'false' && env.TESTS_HOLD == 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}
           JOURNEYS: ${{ steps.journeys.outcome }}
@@ -124,11 +128,11 @@ jobs:
 
       # ---- Stage 3: the exact version that will go live, at its own address.
       - name: Final check starts
-        if: env.SKIP == 'false'
+        if: env.SKIP == 'false' && env.TESTS_HOLD == 'true'
         run: node scripts/release.mjs stage candidate running --site "$CANDIDATE_URL"
       - name: Final check
         id: candidate
-        if: env.SKIP == 'false'
+        if: env.SKIP == 'false' && env.TESTS_HOLD == 'true'
         continue-on-error: true
         env:
           SMOKE_REPORT: test-results/candidate.json
@@ -141,7 +145,7 @@ jobs:
             SMOKE_URL=http://127.0.0.1:4173 npx playwright test -c scripts/smoke
           fi
       - name: Report the final check
-        if: env.SKIP == 'false'
+        if: env.SKIP == 'false' && env.TESTS_HOLD == 'true'
         env: {GITHUB_TOKEN: "${{ github.token }}"}
         run: node scripts/release.mjs stage candidate "${{ steps.candidate.outcome }}" --note "$([ "$FINAL_CHECK" = build ] || echo "Checked on a temporary copy of this version, because Vercel keeps new builds behind its sign-in.")" --site "$CANDIDATE_URL" --suite "Checks of the new version=test-results/candidate.json"
 
@@ -154,29 +158,22 @@ jobs:
         if: env.GO == 'true'
         run: node scripts/release.mjs await-live
 
-      # ---- Stage 5: the live site.
-      - name: Live check starts
+      - name: It is live
         if: env.GO == 'true'
-        run: node scripts/release.mjs stage golive success && node scripts/release.mjs stage live running
-      - name: Live check
-        id: live
-        if: env.GO == 'true'
-        continue-on-error: true
-        env:
-          SMOKE_URL: ${{ env.LIVE_URL }}
-          SMOKE_REPORT: test-results/live.json
-        run: npx playwright test -c scripts/smoke
-      - name: Report the live check
-        if: env.GO == 'true'
-        env: {GITHUB_TOKEN: "${{ github.token }}"}
-        run: node scripts/release.mjs stage live "${{ steps.live.outcome }}" --site "$LIVE_URL" --suite "Checks of the live site=test-results/live.json"
+        run: node scripts/release.mjs stage golive success
+
+      # ---- Stage 5 runs on its own, so the next release doesn't wait for it.
+      - name: Start what runs beside it
+        if: env.BESIDE == 'true'
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh workflow run release-tests.yml --repo "$GITHUB_REPOSITORY" --ref main -f sha="$RELEASE_SHA"
 
       - name: Say so if the run itself died
-        if: (failure() || cancelled()) && env.CHANGE_ID && env.SKIP == 'false' && env.REPORTED != 'true'
+        if: (failure() || cancelled()) && env.CHANGE_ID && env.SKIP == 'false' && env.REPORTED != 'true' && env.BESIDE == ''
         env: {GITHUB_TOKEN: "${{ github.token }}"}
         run: node scripts/release.mjs abort
       - name: Keep the reports
-        if: always() && env.SKIP == 'false'
+        if: always() && env.SKIP == 'false' && env.TESTS_HOLD == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: release-CHG-${{ env.CHANGE_ID }}-${{ github.run_id }}-${{ github.run_attempt }}

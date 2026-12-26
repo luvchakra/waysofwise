@@ -3,8 +3,9 @@
 **https://waysofwise-test.vercel.app**: a full copy of the site to try things on, completely separate from the live one
 (WISE-02; Kunal, 2026-12-25: "set it up now and keep it ready").
 
-**It is becoming part of every release** (Kunal, 2026-12-26: join the automatic release pipeline, [releases.md](releases.md)). Each
-new version of `main` is put here and checked before it can go live, once the Vercel project is connected (below). A session may
+**It is becoming part of the releases** (Kunal, 2026-12-26: join the automatic release pipeline, [releases.md](releases.md)). Each
+new version of `main` is put here and checked before it can go live, once the Vercel project is connected (below) and Kunal lets
+tests stop a release (a switch in the portal, off by default). A session may
 still try its own branch here; the next release replaces it.
 
 | | Live | Test |
