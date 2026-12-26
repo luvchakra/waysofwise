@@ -52,7 +52,8 @@ hands them to `scene_guard.check`. A prop is a key prop in a shot when a word of
 (prop `jar` while someone says "the jar"). Where it runs:
 
 - `make.py <story> reel | video | part` checks first and stops before rendering; `make.py <story> scene` only checks;
-- the Caption guard workflow runs `scene_check.py --estimate all` on every pull request (timings guessed from
+- the Caption guard workflow runs `scene_check.py --estimate changed` on every pull request: every story of each series with
+  a changed file, or of all series when a shared file changed, one story per core (timings guessed from
   the text, no voices needed).
 
 Episodes made before the check are listed in `production/tools/scene_baseline.json`: their problems are
