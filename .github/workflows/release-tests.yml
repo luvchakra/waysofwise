@@ -42,7 +42,7 @@ jobs:
       LIVE_URL: https://waysofwise.com
     steps:
       - uses: actions/checkout@v4 # main, because an older version's script may not know the question
-        with: {persist-credentials: false}
+        with: {sparse-checkout: scripts, persist-credentials: false}
       - uses: actions/setup-node@v4
         with: {node-version: "24"}
       - name: What should run?
@@ -52,6 +52,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: ${{ env.RELEASE_SHA }}
+          sparse-checkout: scripts
           persist-credentials: false
       - if: env.RUN_TESTS == 'true' || env.RUN_LIVE == 'true'
         run: |
@@ -77,6 +78,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 20
         run: |
+          git sparse-checkout disable # the journeys need the whole site
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           node supabase/tests/journeys/check.js --shots test-results/stuck --junit test-results/journeys.xml
       - name: Report the tests

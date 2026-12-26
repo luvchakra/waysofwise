@@ -67,5 +67,7 @@ There is no one-click rollback: it needs a hosting key Kunal hasn't approved.
   `release.yml` on `main`, to production builds only, with a pass GitHub signs for each run (`scripts/smoke/entry.js`); no key is stored. `release-tests.yml`
   isn't in the rule because it opens only waysofwise.com. The final check also proves that a visitor without it is refused. If the rule ever breaks, `FINAL_CHECK: copy` in `release.yml` checks a
   temporary copy made by the same build step instead (`scripts/smoke/serve.js`).
+- The release jobs download only `scripts/` and the files at the root (`sparse-checkout`): all of this repository is about 860 MB, which took a
+  minute and sometimes hung. A job that needs the rest runs `git sparse-checkout disable` first.
 - `/api/version` says which commit answers. `scripts/smoke/test-only.spec.js` tries things, so it runs on the test site alone; everything
   else in `scripts/smoke/` must stay safe on the live site: no signing in, sending or saving.

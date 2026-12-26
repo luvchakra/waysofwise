@@ -32,6 +32,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          sparse-checkout: scripts # all of this repository is about 860 MB
           persist-credentials: false
       - id: next
         env:
@@ -59,6 +60,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          sparse-checkout: scripts # all of this repository is about 860 MB
           persist-credentials: false
       - name: Open the gate and wait for the live address to switch
         env:
