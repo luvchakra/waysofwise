@@ -54,6 +54,8 @@ server.listen(0, async () => {
   ok('Home starts on the big Play card', (await at()).id === 'feat', await at()); await shot('home');
   await key('ArrowDown'); ok('down reaches the series tiles', /pal/.test((await at()).cls), await at());
   await key('ArrowRight'); ok('right moves one tile', (await at()).href === '/vedas' || (await at()).href === '/superstitions', await at()); await p.waitForTimeout(500); await shot('home-tiles');
+  await p.locator('#feat').focus(); for (let i = 0; i < 4 && !/fbk|icon/.test((await at()).cls); i++) await key('ArrowUp'); for (let i = 0; i < 3 && (await at()).cls !== 'fbk'; i++) await key(i ? 'ArrowLeft' : 'ArrowRight');
+  ok('the Feedback button in the top bar can be reached', (await at()).cls === 'fbk' && (await at()).inside, await at()); await shot('home-feedback');
   const got = new Set(); await p.evaluate(() => scrollTo(0, 0)); await p.locator('.pal').first().focus();
   for (let i = 0; i < 8; i++) { got.add((await at()).href); if (i === 3) { await key('ArrowDown'); await key('ArrowLeft', 4); } else await key('ArrowRight'); }
   ok('all eight series can be reached', got.size === 8, [...got]);

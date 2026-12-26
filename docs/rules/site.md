@@ -168,6 +168,12 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   from Account, the end of Home and the player's gear (which attaches the episode). Admins read it in Admin → Feedback.
 - It is private: never show one viewer's feedback to another. Ask for no personal details; the sender's email reaches the
   admin page only when they tick "You may reply". Database: `supabase/029_feedback.sql`.
+- **A bright Feedback button on every page, with an off switch** (Kunal, 2026-12-26, WISE-26: "the prominent feedback option, with an off
+  switch"). Yellow, with the word, for signed-in viewers: bottom right above the tabs on phones, bottom right on computers, in the top
+  bar on a TV, and in the player beside the video on wide screens (it attaches the story). On a phone the player keeps it in the gear,
+  because of "few buttons on the video". `config.js` (`paintFeedback`) adds it, so a new page with the top bar and `config.js` gets it by
+  itself. The switch is in Admin → Feedback (`supabase/037_feedback_button.sql`); off hides only this button, never the page or its
+  other links. `play_check.js`, `tv_check.js`, `player_guard.js` and `journeys.yml` test it on every PR.
 
 ## Crash alerts (2026-12-24)
 - When a page or an `/api` function breaks, the admins get an email, from the site's own mailbox. It must stay free: no paid or

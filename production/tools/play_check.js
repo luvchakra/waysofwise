@@ -51,6 +51,13 @@ const site = spawn(process.execPath, [path.join(__dirname, 'tv_check.js'), '--se
     p.errs = p.errs.filter(e => !/sandboxed/.test(e));   // Playwright's own service worker block, inside the admin page's sandboxed email preview
     ok(`${what}: every page has the Home button`, !miss.length, miss); await p.goto(O + '/season?s=1#ep01'); await runs(p, false); ok(`${what}: the player too, while a story plays`, await home(p)); if (SHOTS) await p.screenshot({path: path.join(SHOTS, `home-${what}.png`)});
     await p.click('.hm'); ok(`${what}: one click leads Home`, await p.waitForURL(O + '/').then(() => true, () => false), p.url()); await shut(p, `${what}, Home button`); });
+  // the bright Feedback button (Kunal, 2026-12-26): whole, on top and clear of the tab bar on every browsing page; in the player beside the video on a computer, in the gear on a phone
+  for (const [what, view] of [['computer', PC], ['phone', PHONE], ['small phone', {...PHONE, viewport: {width: 320, height: 568}}]]) checks.push(async () => { const p = await page(view), miss = [];
+    const seen = () => p.waitForSelector('.fbk', {timeout: 3000}).then(() => p.evaluate(() => { const a = document.querySelector('.fbk'), r = a.getBoundingClientRect(); return r.height >= 44 && r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight && a.innerText.trim() === 'Feedback' && a.contains(document.elementFromPoint(r.left + r.width / 2, r.bottom - 4)); }), () => false);
+    for (const u of ['/', '/whisker', '/money', '/library', '/search']){ await p.goto(O + u); if (!await seen()) miss.push(u); if (SHOTS && u !== '/money') await p.screenshot({path: path.join(SHOTS, `feedback-${what}${u.replace('/', '-')}.png`)}); }
+    ok(`${what}: the Feedback button is on every browsing page`, !miss.length, miss); await p.goto(O + '/feedback'); ok(`${what}: not on the feedback page itself`, !await p.locator('.fbk').count());
+    await p.goto(O + '/season?s=1#ep01'); await runs(p, false); if (what === 'computer'){ ok('computer: beside the video too', await seen()); if (SHOTS) await p.screenshot({path: path.join(SHOTS, 'feedback-player.png')}); await p.click('.fbk'); ok('computer: and it attaches the story', await p.waitForURL(/\/feedback\?ep=ep01$/).then(() => true, () => false), p.url()); }
+    else ok(`${what}: no extra button on the video`, !await p.locator('.fbk').isVisible()); await shut(p, `${what}, Feedback button`); });
   // three at a time
   await Promise.all([0, 1, 2].map(async () => { while (checks.length) await checks.shift()(); }));
   await b.close(); console.log(`${n - bad} of ${n} checks passed`);

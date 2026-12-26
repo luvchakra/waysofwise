@@ -429,6 +429,12 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
  </section>
  <section id="feedback" hidden>
   <div class="card">
+   <h2>Feedback button <span class="hk" id="fbtState">Checking…</span></h2>
+   <p>A bright button on every page, on phones, computers and TVs, that opens the feedback page. Switched off, viewers can still send feedback from Account, the end of Home and the gear in the player.</p>
+   <div class="row2"><button type="button" class="sv" id="fbtBtn" disabled>Turn the button off</button></div>
+   <div class="out" id="fbtOut" role="status" hidden></div>
+  </div>
+  <div class="card">
    <h2>What viewers tell us</h2>
    <p>Only admins see this. The sender sees the status you pick: Received, Planned, Done or Read.</p>
    <div class="pf" id="fbS" role="group" aria-label="Status"></div>
@@ -805,9 +811,22 @@ function fbDraw(){
  $('fbS').innerHTML = Object.keys(FB_ST).map(s => chip('s', s, `${FB_ST[s]} ${n[s] || 0}`, FBS === s)).join('') + chip('s', 'all', `All ${all}`, FBS === 'all');
  $('fbK').innerHTML = chip('k', 'all', 'Every type', FBK === 'all') + Object.keys(FB_KIND).map(k => chip('k', k, FB_KIND[k], FBK === k)).join('');
  const l = (FB.items || []).filter(x => (FBS === 'all' || x.status === FBS) && (FBK === 'all' || x.kind === FBK));
- $('fbList').innerHTML = l.length ? l.map(x => `<div class="fb"><div class="h"><span>${FB_KIND[x.kind]} \u00b7 ${FB_AREA[x.area] || ''}</span><span>${new Date(x.created_at).toLocaleString(undefined, {day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit'})}</span></div><p>${esc(x.message)}</p><small>${x.episode ? `Watching: ${esc(epName(x.episode))} \u00b7 ` : ''}${esc(x.device)}</small><div class="acts">${Object.keys(FB_ST).map(s => `<button type="button" data-id="${x.id}" data-to="${s}" aria-pressed="${x.status === s}">${FB_ST[s]}</button>`).join('')}${x.email ? `<a href="mailto:${esc(encodeURIComponent(x.email).replace('%40', '@'))}?subject=${encodeURIComponent('Your feedback to The Ways of the Wise')}">Reply by email</a>` : ''}</div></div>`).join('') : `<div class="empty">${all ? 'Nothing here with these filters.' : 'No feedback yet. Viewers send it from Account, Home or the gear in the player.'}</div>`;
+ $('fbList').innerHTML = l.length ? l.map(x => `<div class="fb"><div class="h"><span>${FB_KIND[x.kind]} \u00b7 ${FB_AREA[x.area] || ''}</span><span>${new Date(x.created_at).toLocaleString(undefined, {day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit'})}</span></div><p>${esc(x.message)}</p><small>${x.episode ? `Watching: ${esc(epName(x.episode))} \u00b7 ` : ''}${esc(x.device)}</small><div class="acts">${Object.keys(FB_ST).map(s => `<button type="button" data-id="${x.id}" data-to="${s}" aria-pressed="${x.status === s}">${FB_ST[s]}</button>`).join('')}${x.email ? `<a href="mailto:${esc(encodeURIComponent(x.email).replace('%40', '@'))}?subject=${encodeURIComponent('Your feedback to The Ways of the Wise')}">Reply by email</a>` : ''}</div></div>`).join('') : `<div class="empty">${all ? 'Nothing here with these filters.' : 'No feedback yet. Viewers send it with the Feedback button, or from Account, Home or the gear in the player.'}</div>`;
 }
+/* the bright Feedback button on every page (supabase/037_feedback_button.sql; drawn by config.js) */
+let FBT = null;
+function fbtDraw(on){
+ FBT = on; $('fbtState').textContent = on ? 'On' : 'Off'; $('fbtState').className = 'hk' + (on ? ' on' : '');
+ $('fbtBtn').textContent = on ? 'Turn the button off' : 'Turn the button on'; $('fbtBtn').disabled = false;
+}
+async function loadFbt(){ try { fbtDraw(await call('feedback_button')); } catch(e){ $('fbtState').textContent = 'Not known'; say('fbtOut', 'Could not load the switch: ' + e.message, 'err'); } }
+$('fbtBtn').addEventListener('click', async () => {
+ $('fbtBtn').disabled = true;
+ try { fbtDraw(await call('admin_set_feedback_button', {show_it: !FBT})); say('fbtOut', FBT ? 'Saved. Viewers see the button on the next page they open.' : 'Saved. The button is gone from the next page each viewer opens.', 'ok'); }
+ catch(e){ $('fbtBtn').disabled = false; say('fbtOut', 'Not saved: ' + e.message, 'err'); }
+});
 async function loadFb(quiet){
+ if (!quiet) loadFbt();
  try { FB = await call('admin_feedback'); fbout(''); fbDraw(); }
  catch(e){ if (!quiet){ $('fbList').innerHTML = ''; fbout('Could not load feedback: ' + e.message + '. The database may still need its update (029_feedback.sql).', 'err'); } }
 }
