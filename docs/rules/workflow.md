@@ -59,6 +59,9 @@ Kunal, 2026-12-14 (via Claude Duet, which works on Vedas Season 3 on its own bra
 - **Keep 5 to 6 finished videos ready, not more** (Kunal, 2026-12-27: "always keep 5-6 videos in your bank which can be uploaded when schedule
   comes"; not more, so that videos are recent when they go up): each checked, with sound, cover and caption. The 37 made before this rule go up
   first; once about 6 are left, make one new video for each one posted.
+- **New reels have a Hindi voiceover** (Kunal, 2026-12-27: "going further make the reels in Hindi voiceover"). This is for every reel made after
+  that day; the 37 finished ones go up in English, and the episodes on the website don't change. Only Whisker Season 1 has Hindi voices so far. Ask
+  Kunal before using ElevenLabs credits for the others.
 - "Instagram reels" ends with `production/tools/insta_pack.py` (copy under 10 MB, the most Chrome's upload takes, with cover and caption). AI label on.
 - **Never mute the preview while uploading**: Instagram then publishes the reel without sound. Pause it instead, and check that each new post has sound.
 - **No WonderApps free-tools videos on our channels** (Kunal, 2026-12-27: "Don't post the tools related reels on the Ways of the Wise channels").
