@@ -1,1 +1,1 @@
-put phone/posting/pack-e.tar
+get phone/posting/pack-e.tar
