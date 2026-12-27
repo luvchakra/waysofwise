@@ -66,6 +66,7 @@ async function main([id, src, out, times]){
   if (got > 179.6) throw new Error(`${id} is ${got} s, over 2:59`);
   // the post's text, next to the video; an opening part says where the rest is
   fs.writeFileSync(out.replace(/\.mp4$/, '.txt'), cut ? o.caption.replace('More stories at', 'This is the opening. Watch the whole story at') : o.caption);
+  fs.writeFileSync(out.replace(/\.mp4$/, '.gaps.json'), JSON.stringify({gaps, end}));   // when the words are away, for insta_pack.py
   fs.rmSync(dir, {recursive: true}); console.log(id, `${got.toFixed(1)} s`, cut ? `opening part, cut at ${cut.toFixed(1)} s` : 'whole', `${(fs.statSync(out).size / 1e6).toFixed(1)} MB`, `${gaps.length} caption gap(s)`);
 }
 main(process.argv.slice(2)).catch(e => { console.error(e.message || e); process.exit(1); });
