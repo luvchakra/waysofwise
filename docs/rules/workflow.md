@@ -60,6 +60,9 @@ Kunal, 2026-12-14 (via Claude Duet, which works on Vedas Season 3 on its own bra
   comes"; not more, so that videos are recent when they go up): each checked, with sound, cover and caption. The 37 made before this rule go up
   first; once about 6 are left, make one new video for each one posted.
 - Reels stay in English: "for ways of wise no need to create Hindi version" (Kunal, 2026-12-27).
+- **Google Drive**: finished reels and marketing videos also go in Kunal's private Drive folder "The Ways of the Wise", in "Live" or "Not live yet"
+  (Kunal, 2026-12-27: "use different folders for live vs not live", "once live, keep move to correct folder"). Moving a video to "Live", with where
+  it is posted in its description, is the last step of every posting. Don't share the folder.
 - "Instagram reels" ends with `production/tools/insta_pack.py` (copy under 10 MB, the most Chrome's upload takes, with cover and caption). AI label on.
 - **Never mute the preview while uploading**: Instagram then publishes the reel without sound. Pause it instead, and check that each new post has sound.
 - **No WonderApps free-tools videos on our channels** (Kunal, 2026-12-27: "Don't post the tools related reels on the Ways of the Wise channels").
