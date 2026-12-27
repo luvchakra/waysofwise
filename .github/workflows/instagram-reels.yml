@@ -1,7 +1,8 @@
 # Makes the Instagram copies for some days of production/instagram/plan.json (production/tools/insta_reel.js): at most 2:59,
 # series, season, episode, title and moral on the picture. Push a branch instagram/<anything> whose production/instagram/batch.txt
-# lists day numbers. The videos and their post texts land in R2 at phone/instagram/<day>-<episode>-<id>.mp4 / .json; the copies
-# of an earlier batch are deleted first, so storage never holds more than one batch. It posts nothing.
+# lists day numbers (at most 4). One file lands in R2, phone/instagram/pack.tar: a folder <day>-<episode>-<id> for each post with
+# video.mp4 (under 10 MB, the most Chrome's upload tool takes), cover.jpg and caption.txt (production/tools/insta_pack.py), and
+# covers.jpg with all the covers. The earlier batch is deleted first, so storage never holds more than one. It posts nothing.
 name: Instagram reels
 on:
   push:
@@ -46,8 +47,12 @@ jobs:
             r2 cp "s3://$R2_BUCKET/$key" /tmp/in.mp4 </dev/null
             t=; if [ "$times" != - ]; then r2 cp "s3://$R2_BUCKET/$times" /tmp/times.json </dev/null; t=/tmp/times.json; fi
             node production/tools/insta_reel.js "$id" /tmp/in.mp4 "out/$name.mp4" $t </dev/null
-            python3 -c "import json,sys; json.dump({'caption': open(sys.argv[1]).read()}, open(sys.argv[2], 'w'), ensure_ascii=False)" "out/$name.txt" "out/$name.json"
           done < /tmp/list
+          mkdir -p pack
+          ls out/*.mp4 | xargs -P 3 -I{} python3 production/tools/insta_pack.py {} pack
+          ffmpeg -v error -y -pattern_type glob -i 'pack/*/cover.jpg' -vf scale=270:-2,tile=12x1 -frames:v 1 pack/covers.jpg
+          tar cf pack.tar -C pack .; md5sum pack.tar
           r2 rm --recursive "s3://$R2_BUCKET/phone/instagram/"
-          for f in out/*.mp4; do r2 cp --content-type video/mp4 "$f" "s3://$R2_BUCKET/phone/instagram/$(basename "$f")"; r2 cp --content-type application/json "${f%.mp4}.json" "s3://$R2_BUCKET/phone/instagram/$(basename "${f%.mp4}").json"; done
+          r2 cp pack.tar "s3://$R2_BUCKET/phone/instagram/pack.tar"
+          r2 cp --content-type image/jpeg pack/covers.jpg "s3://$R2_BUCKET/phone/instagram/covers.jpg"
           cat /tmp/list

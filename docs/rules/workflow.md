@@ -52,6 +52,9 @@ Kunal, 2026-12-14 (via Claude Duet, which works on Vedas Season 3 on its own bra
 - **The words stay on the picture** ("so that it acts as an advertisement in itself"): series, season or level, episode number, title and
   moral, for the whole video. `production/tools/insta_reel.js` makes the copy, "Instagram reels" (`instagram-reels.yml`) runs it. At most
   2:59, because longer Reels are not shown to people who don't follow us. At most 5 hashtags (Instagram's limit).
+- **Bank first** (Kunal, 2026-12-27): "keep uploading videos till you create a good substantial bank", then the posting calendar (India time).
+  Posts go up from Kunal's PC with Chrome's normal file upload, which takes at most 10 MB, so "Instagram reels" ends with
+  `production/tools/insta_pack.py` (small copy, cover, caption). About 12 minutes between posts, AI label on, stop at any warning.
 - YouTube is https://www.youtube.com/@waysofwise, Instagram is https://www.instagram.com/thewaysofwise/. A new account goes on the site at once and
   WonderApps is told ([site.md](site.md#our-social-accounts-kunal-2026-12-27)). **Keep both accounts completely separate from WonderWorks**: no link, no mention. No individual's name.
 
