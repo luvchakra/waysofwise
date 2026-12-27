@@ -30,6 +30,8 @@ exports.expect = base.expect;
 exports.test = base.test.extend({
   context: async ({context}, use) => {
     if (closed) await context.route(u => u.origin === site, send);
+    // no check looks at a picture or a font, and each one counts towards the hosting's free monthly requests
+    await context.route(u => u.origin === site && /^\/(img|fonts)\/.*\.(webp|png|jpe?g|svg|woff2)$/.test(u.pathname), r => r.abort());
     await use(context);
     await context.unrouteAll({behavior: 'ignoreErrors'});   // pictures and fonts may still be on their way when a check is done
   },

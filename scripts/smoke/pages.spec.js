@@ -2,7 +2,7 @@ const {test, expect} = require('./entry.js');
 
 /* The pages a parent opens first, signed out. */
 for (const path of ['/', '/account?mode=login', '/account?mode=signup', '/parents', '/privacy', '/terms'])
-  test(`${path} opens, with a heading and no script error`, async ({page}) => {
+  test(`${path} opens, with a heading and no script error${path === '/' || path === '/account?mode=login' ? ' @phone' : ''}`, async ({page}) => {
     const faults = [];
     page.on('pageerror', e => faults.push(e.message)); page.on('console', m => { if (/Content Security Policy/.test(m.text())) faults.push(m.text()); });
     const r = await page.goto(path);

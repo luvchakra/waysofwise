@@ -90,7 +90,7 @@ Published = entries in the series JSON. Planned = `const SEASONS` in the series 
 
 Nothing new was published or merged between 2026-12-19 17:05 UTC and this refresh.
 
-Behind flags right now: none that are off (Science's `sci-season1` is on; `num-sums` was removed). So all 264 are visible to everyone.
+Behind flags right now: none that are off (`sci-season1` and `num-sums` were switched on, then removed). So all 264 are visible to everyone.
 
 ---
 
@@ -147,7 +147,7 @@ publish → phone copy to Kunal → JSON `len` (+ `added`, `flag` if new) → HL
 | Superstitions | `superstitions-rerender.yml` (`render/superstitions-*`) | `superstitions-publish.yml` |
 | Computers | `comp-blockpur.yml` on the kit branch (renders ids in `episodes.txt`; `[skip ci]` skips) | `comp-publish.yml` (`publish/comp-*`), new episodes and remakes |
 | Vedas | Duet's own pipeline (`production/vedas/`) | — |
-| All | `hls.yml` (HLS 360p and full; runs after every publish and every 6 hours, starting machines only when an episode is out of date, or dispatch `only=<ids> force=true`), `media-audit.yml` (push `audit/<name>`; report committed back), `caption-guard.yml`, `hindi-guard.yml`, `rules-docs.yml`, `hindi-earcheck.yml`, `num-phone.yml` (phone copies) | |
+| All | `hls.yml` (HLS 360p and full; runs after every publish and once a day, starting machines only when an episode is out of date, or dispatch `only=<ids> force=true`), `media-audit.yml` (push `audit/<name>`; report committed back), `caption-guard.yml`, `hindi-guard.yml`, `rules-docs.yml`, `hindi-earcheck.yml`, `num-phone.yml` (phone copies) | |
 
 Gotchas: pushing the trigger file again cancels a running render (cancel-in-progress). A workflow needs to be on
 `main` to be dispatched. Cloud containers can't download Actions artifacts; workflows commit small results (posters, timings) back to the

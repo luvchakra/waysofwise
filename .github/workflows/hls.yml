@@ -10,7 +10,7 @@
 name: Adaptive streaming
 on:
   schedule:
-    - cron: '47 */6 * * *'
+    - cron: '47 20 * * *'   # once a day: every publish starts it anyway, this only catches one that was missed
   # GitHub's schedule is best-effort and skipped runs for hours on 2026-12-14/15, so a published video kept its old
   # copy. Also run right after any publish/upload finishes (only out-of-date episodes are re-made).
   workflow_run:
