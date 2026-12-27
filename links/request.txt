@@ -1,3 +1,3 @@
-put phone/instagram-small/01-01-ep01.mp4
-put phone/instagram-small/01-02-ep02.mp4
-put phone/instagram-small/01-10-ep10.mp4
+get phone/instagram-small/01-01-ep01.mp4
+get phone/instagram-small/01-02-ep02.mp4
+get phone/instagram-small/01-10-ep10.mp4
