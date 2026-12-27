@@ -7,7 +7,7 @@
      at: 0, urlFor: at => url,                  // optional "start at" switch for episodes
      onPass, onClose                            // after the grown-up check is answered; when the sheet closes
    })
-   WOTW_SHARE.ask(then)                         // only the grown-up check, then runs then()
+   WOTW_SHARE.ask(then, why)                    // only the grown-up check, then runs then(); why: a line instead of WHY
 
    Grown-up check (WISE-18): sharing leads out of the site, to WhatsApp and other apps, so every share asks a sum first,
    the same kind as "Delete my account" (account.html). Each time, never remembered: the next tap may be a child's.
@@ -21,6 +21,7 @@
   const siteMsg = () => `We've been enjoying The Ways of the Wise with the kids: short animated stories, each ending with one small lesson worth keeping. Thought you'd like it too. It's free to watch 🌱`;
   const epMsg = x => `Thought your little ones would enjoy this short story: "${x.title}"` + (x.nugget ? ` ${x.nugget}` : '') + ' 🌱';
 
+  const WHY = 'Sharing opens other apps, so a grown-up needs to do this part.';
   let X = null, box = null, SUM = 0;
   const link = () => { const sw = box.querySelector('.ws-at input'); return X.urlFor ? X.urlFor(sw && sw.checked ? X.at : 0) : (X.url || SITE); };
   const isEp = () => !!X.title;
@@ -64,7 +65,7 @@
     box = document.createElement('section'); box.className = 'ws'; box.hidden = true;
     box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Share');
     box.innerHTML = `<div><div class="hd"><b></b><button type="button" class="x" aria-label="Close">✕</button></div>
-      <form class="gt" novalidate autocomplete="off"><p>Sharing opens other apps, so a grown-up needs to do this part.</p>
+      <form class="gt" novalidate autocomplete="off"><p></p>
         <label>Grown-up check: what is <span class="q"></span>?<input inputmode="numeric" autocomplete="off" maxlength="4"></label>
         <div class="er" role="status" aria-live="polite"></div><button class="ok">Continue</button></form>
       <div class="bd"><div class="mw"><textarea class="m" rows="3" maxlength="1000" aria-label="Your message. You can edit it"></textarea><button type="button" class="ed" aria-label="Edit the message"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4a2.100 2.100 0 013 3L8.500 19z"/><path d="M14.500 6l3 3"/></svg></button></div><div class="ln"></div>
@@ -114,7 +115,7 @@
     X = opts || {};
     box.classList.add('gate'); box.querySelector('.gt').hidden = false; box.querySelector('.bd').hidden = true;
     for (const c of ['.wa', '.em']) box.querySelector(c).removeAttribute('href');
-    box.querySelector('.hd b').textContent = 'Ask a grown-up'; box.querySelector('.er').textContent = '';
+    box.querySelector('.hd b').textContent = 'Ask a grown-up'; box.querySelector('.er').textContent = ''; box.querySelector('.gt p').textContent = X.why || WHY;
     newSum(); box.hidden = false; box.querySelector('.gt input').focus();
   }
   function answer(){
@@ -134,5 +135,5 @@
     links(); grow(); box.querySelector('.x').focus();
   }
   function close(){ if (box) box.hidden = true; if (X && X.onClose) X.onClose(); }
-  window.WOTW_SHARE = {open, close, ask: then => open({then}), refresh: () => { if (box && !box.hidden && !gated()) links(); }, message: siteMsg};
+  window.WOTW_SHARE = {open, close, ask: (then, why) => open({then, why}), refresh: () => { if (box && !box.hidden && !gated()) links(); }, message: siteMsg};
 })();

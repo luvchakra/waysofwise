@@ -71,6 +71,18 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); pr
     await boss.click('#mTest'); ok('the test email arrives', !!(await S.mail(PEOPLE.boss, /test email/i)), await text(boss, '#mOut'));
   });
 
+  await story('Our social accounts, for grown-ups', async () => {
+    const p = await phone('a visitor'); await p.addInitScript(() => { window.went = []; window.open = u => { window.went.push(u); return null; }; });
+    for (const page of ['/', '/parents', '/privacy', '/terms']){
+      await p.goto(O + page); const links = await p.locator('[data-social] a').evaluateAll(as => as.filter(a => a.offsetHeight >= 44).map(a => a.href));
+      ok(`${page} links to Instagram and YouTube`, links.includes('https://www.instagram.com/thewaysofwise/') && links.includes('https://www.youtube.com/@waysofwise'), links);
+      await p.click('[data-social] a[href*="instagram"]'); await soon('a tap asks a grown-up first', () => p.isVisible('.ws .gt')); ok('and opens nothing yet', !(await p.evaluate(() => window.went)).length && p.context().pages().length === 1);
+      const [a, b] = (await text(p, '.ws .q')).match(/\d+/g); await p.fill('.ws .gt input', String(a * b)); await p.click('.ws .gt .ok'); ok('then the account opens', (await p.evaluate(() => window.went)).join() === 'https://www.instagram.com/thewaysofwise/');
+    }
+    const stories = fs.readdirSync(path.join(__dirname, '../../..')).filter(f => /^(season|library|search|whisker|vedas|superstitions|science|english|computers|numbers|money)\.html$/.test(f) && /social\.js/.test(fs.readFileSync(path.join(__dirname, '../../..', f), 'utf8')));
+    ok('no page with stories has them', !stories.length, stories); await p.context().close();
+  });
+
   const asha = await phone('Asha');
   await story('Join with an email and password, from a shared story', async () => {
     ok('the link has a preview for WhatsApp', /og:image" content="https:\/\/waysofwise\.com\/img\/[^"]+\.jpg/.test(await (await fetch(O + '/e/ep03')).text())); await asha.goto(O + '/e/ep03');
