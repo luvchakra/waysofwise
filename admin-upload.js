@@ -28,7 +28,7 @@ function parts(e, lang){
   const tags = [...(TAGS[e.series] || []), ...TAGS.all, ...(hi ? HI_TAGS : [])];
   const hash = n => tags.slice(0, n).map(t => '#' + t.replace(/\s+/g, '')).join(' ');
   const more = hi ? `और कहानियाँ: ${SITE}` : `More stories at ${SITE} (link in bio)`;
-  const insta = [`${title} ✨`, moral, hi ? '' : (e.blurb || ''), where, more, hash(15)].filter(Boolean).join('\n\n');
+  const insta = [`${title} ✨`, moral, hi ? '' : (e.blurb || ''), where, more, hash(5)]/* Instagram takes at most 5 */.filter(Boolean).join('\n\n');
   const ytTitle = cut(`${title} | ${show} #Shorts`, 100);
   const ytDesc = [moral, hi ? '' : (e.blurb || ''), e.source ? (hi ? `प्रेरणा: ${e.source}` : `Inspired by: ${e.source}`) : '',
     hi ? `${where}. बच्चों और परिवारों के लिए छोटी एनिमेटेड कहानियाँ।` : `${where}. Short animated stories for curious kids and their families.`,
