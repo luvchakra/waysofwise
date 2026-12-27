@@ -62,4 +62,5 @@ A release stops when the test database lacks one of its SQL files (`test_site.py
 
 Supabase pauses a free project after a quiet week. The three daily calls in `vercel.json` also run on the test site and keep it awake.
 If it is paused all the same: Supabase → `waysofwise-test` → Restore.
+The test site is always built: its copy of `vercel.json` has no `ignoreCommand`.
 The automatic checks on PRs don't use this site; they build their own throwaway copy ([rules/ops.md](rules/ops.md)).

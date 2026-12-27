@@ -8,6 +8,7 @@
       "main": true
     }
   },
+  "ignoreCommand": "node scripts/branding-changed.mjs && node scripts/site-changed.mjs production/ tv-app/ scripts/smoke/ scripts/pr-checks.mjs scripts/release.test.mjs scripts/to-test-site.sh",
   "buildCommand": "node lib/brand-build.js",
   "outputDirectory": "public",
   "crons": [

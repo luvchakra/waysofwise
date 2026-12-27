@@ -1,6 +1,12 @@
 /* node --test scripts/release.test.mjs   (what this repository relies on in release.mjs, a copy of wonder-apps' file) */
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
 import { test } from "node:test";
+import { whyBuild as branding } from "./branding-changed.mjs";
+import { siteFiles, whyBuild } from "./site-changed.mjs";
 import { buildState, dataChange, founderCheck, jobSuite, pullsIn, readSuite, ticketsIn } from "./release.mjs";
 
 test("pull requests are found whether they were squashed or merged", () => {
@@ -37,4 +43,39 @@ test("the main journeys' report is read, with the failures", () => {
 test("the checks of a pull request become one result", () => {
   const s = jobSuite({ Database: { result: "success" }, "Main journeys": { result: "failure" }, "Search and ages": { result: "skipped" } });
   assert.deepEqual([s.passed, s.failed], [1, 1]);
+});
+
+const rule = JSON.parse(readFileSync(new URL("../vercel.json", import.meta.url), "utf8")).ignoreCommand;
+const ours = rule.split("site-changed.mjs ")[1].split(" ");
+
+test("a merge is built only when it changes the site", () => {
+  assert.ok(rule.length <= 256 && rule.startsWith("node scripts/branding-changed.mjs && "));
+  assert.deepEqual(siteFiles(["docs/rules/ops.md", "CLAUDE.md", "production/tools/x.py", "tv-app/a.kt", ".github/workflows/hls.yml", "scripts/smoke/pages.spec.js", "scripts/release.mjs"], ours), []);
+  const site = ["index.html", "sci.json", "img/a.webp", "api/video.js", "lib/hls.js", "dubs/a.json", "captions/a.vtt", "supabase/042_x.sql", "vercel.json", ".vercelignore", "scripts/site-changed.mjs", "scripts/branding-changed.mjs", "new/a.txt"];
+  assert.deepEqual(siteFiles(site, ours), site);
+  // Vercel deletes these before it asks, so a script it needs must not be among them.
+  assert.ok(!/^\/?scripts/m.test(readFileSync(new URL("../.vercelignore", import.meta.url), "utf8")));
+});
+
+test("it compares with the version built last, and any doubt builds", () => {
+  const cwd = mkdtempSync(join(tmpdir(), "site-"));
+  const git = (...a) => execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false", ...a], { cwd, encoding: "utf8" }).trim();
+  const commit = (file) => { mkdirSync(dirname(join(cwd, file)), { recursive: true }); writeFileSync(join(cwd, file), file); git("add", "-A"); git("commit", "-qm", file); return git("rev-parse", "HEAD"); };
+  const why = (before, now) => whyBuild({ VERCEL_GIT_PREVIOUS_SHA: before }, ours, cwd, now);
+  git("init", "-q");
+  const built = commit("index.html"), docs = commit("docs/a.md");
+  assert.equal(why(built), "");
+  for (const doubt of ["", "f".repeat(40), docs]) assert.notEqual(why(doubt), "");
+  assert.notEqual(why(built, Date.now() + 3600_000), "", "a deploy hook on an older commit");
+  commit("sci.json"); commit("docs/b.md");
+  assert.equal(why(built), "sci.json", "a site change whose build was dropped");
+});
+
+test("saved branding that isn't live yet is built, and so is any doubt about it", async () => {
+  const config = readFileSync(new URL("../config.js", import.meta.url), "utf8");
+  const asked = [];
+  const answers = (saved, live) => async (url) => { asked.push(url); const v = url.endsWith("/brand.json") ? live : saved; if (v === "down") throw new Error("down"); return { ok: v !== 500, status: 200, json: async () => ({ version: v }) }; };
+  assert.equal(await branding(config, answers(3, 3)), "");
+  assert.match(asked[0], /^https:\/\/\w+\.supabase\.co\/rest\/v1\/rpc\/branding$/);
+  for (const [saved, live] of [[4, 3], [3, 4], ["down", 3], [3, "down"], [500, 3], [3, undefined], [undefined, undefined]]) assert.notEqual(await branding(config, answers(saved, live)), "", `${saved} ${live}`);
 });

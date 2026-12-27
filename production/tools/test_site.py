@@ -184,7 +184,7 @@ def admin(mail):
 # ---------------------------------------------------------------- the site itself
 def build():
     """{path: bytes}: the files the live site would get, turned into the test copy."""
-    skip = tuple(l.strip() for l in read('.vercelignore').splitlines() if l.strip())
+    skip = ('scripts/', *(l.strip() for l in read('.vercelignore').splitlines() if l.strip()))
     names = subprocess.run(['git', 'ls-files', '-z'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split('\0')
     out = {}
     for n in names:
@@ -196,6 +196,7 @@ def build():
     v['redirects'] = [r for r in v['redirects'] if not any(h.get('value') == 'waysofwise.vercel.app' for h in r.get('has', []))]
     v['rewrites'] = [r for r in v['rewrites'] if not r['source'].startswith('/r2/')] + [{'source': '/film/:path*', 'destination': f'{DB}/storage/v1/object/public/film/film.mp4'}]
     v['git'] = {'deploymentEnabled': {'**': False, BRANCH: True}}
+    del v['ignoreCommand']   # each copy put there is meant to be built, and its scripts/ are left out
     v['headers'][0]['headers'].append({'key': 'X-Robots-Tag', 'value': 'noindex, nofollow'})
     out['vercel.json'] = json.dumps(v, indent=2).encode()
     m = json.loads(out['manifest.webmanifest']); m['name'], m['short_name'] = 'TEST ' + m['name'], 'TEST Wise'
