@@ -1,4 +1,9 @@
-get phone/instagram/17-03-eng03.mp4
-get phone/instagram/20-02-cmp02.mp4
-get phone/instagram/22-01-s2e01.mp4
-get phone/instagram/19-07-v07.mp4
+get phone/instagram/01-01-ep01.mp4
+get phone/instagram/01-02-ep02.mp4
+get phone/instagram/01-10-ep10.mp4
+get phone/instagram/02-01-wos01.mp4
+get phone/instagram/02-02-wos02.mp4
+get phone/instagram/02-08-wos08.mp4
+get phone/instagram/03-01-ep13.mp4
+get phone/instagram/03-06-ep18.mp4
+get phone/instagram/03-10-ep22.mp4
