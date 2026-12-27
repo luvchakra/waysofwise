@@ -67,6 +67,9 @@ Kunal, 2026-12-14 (via Claude Duet, which works on Vedas Season 3 on its own bra
 - **Never mute the preview while uploading**: Instagram then publishes the reel without sound. Pause it instead, and check that each new post has sound.
 - **No WonderApps free-tools videos on our channels** (Kunal, 2026-12-27: "Don't post the tools related reels on the Ways of the Wise channels").
   Only episodes and our own series videos go up.
+- **Episode reels also go on YouTube, as Shorts** (Kunal, 2026-12-27, chose "Yes, as Shorts"): the same upright cuts as on Instagram, at most 2:59
+  because a Short can't be longer than 3:00. Full episodes and wide versions of them stay off YouTube. Each description links to waysofwise.com. If
+  YouTube shows a copyright claim, stop: a Short over one minute with a claim can be blocked.
 - YouTube is https://www.youtube.com/@waysofwise, Instagram is https://www.instagram.com/thewaysofwise/. A new account goes on the site at once and
   WonderApps is told ([site.md](site.md#our-social-accounts-kunal-2026-12-27)). **Keep both accounts completely separate from WonderWorks**: no link, no mention. No individual's name.
 
