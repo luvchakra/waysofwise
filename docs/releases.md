@@ -40,9 +40,8 @@ itself. Spending money and messaging people are still asked first, before the wo
   in the portal; it then runs again by itself. **Until it is green, don't merge and don't run that SQL on the live database, by hand
   either.** Main has no branch protection, so nothing but this rule stops you.
 - The yes covers those very files: editing one asks again.
-- SQL that only adds needs no answer. Rights and function names don't count; `do $$ … $$` blocks and an `update` that overwrites values do.
-- **The check doesn't see an upsert** (`insert … on conflict do update`) that overwrites stored values. Look for those yourself, and if
-  there is one, say so in the PR and ask Kunal first.
+- SQL that only adds needs no answer. Rights and function names don't count. These do: `do $$ … $$` blocks, an `update` of a column the same
+  file didn't add, and an insert that overwrites rows already there (`on conflict do update`).
 
 There is no one-click rollback: it needs a hosting key Kunal hasn't approved.
 
@@ -53,8 +52,8 @@ There is no one-click rollback: it needs a hosting key Kunal hasn't approved.
 ## When something is stuck
 
 - **A new version isn't live.** The commit status "Release gate" says why. Pending: tests are running, or it waits for an answer.
-  Missing: `release.yml` didn't start at the merge. Vercel's "ready" signal then starts it (`release-start.yml`), and if that is missed
-  too Kunal is told; or run `release.yml` by hand with the commit.
+  Missing: `release.yml` didn't start at the merge. Vercel's "ready" signal then starts it (`release-start.yml`), and after that the clock of
+  `release-approved.yml`; if all fail Kunal is told. Or run `release.yml` by hand with the commit.
 - **The test database lacks an SQL file.** Run `python3 production/tools/test_site.py db`, then run the release again.
 - **Several merges at once** are released one at a time; if more wait, only the newest runs and carries the others.
 - **The portal is down.** Vercel → `waysofwise` → Deployments → the version → Promote. It skips the gate: for emergencies only.
