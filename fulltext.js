@@ -40,7 +40,7 @@ async function block(o, w, h){   // o.big: a larger season and episode line, for
   const t = fit(c, o.title, 400, YATRA, [72, 66, 60, 56], 2);
   let n = o.nugget ? fit(c, o.nugget, 700, KALAM, [46, 44], 2) : {l: [], s: 44};
   if (n.l.length > 2) n = fit(c, o.nugget, 700, KALAM, [44, 40], 3);
-  const rows = [[o.show, `400 42px ${YATRA}`, INK, 42 * 1.15, 6], [o.where, `${o.big ? 700 : 600} ${o.big || 34}px ${INTER}`, ACC, (o.big || 34) * 1.3, 8],
+  const rows = [[o.show, `400 42px ${YATRA}`, INK, 42 * 1.15, 6], [o.where, `${o.big ? 700 : 600} ${o.big || 34}px ${INTER}`, o.big ? 'rgb(255,196,84)' : ACC, (o.big || 34) * 1.3, 8],
     ...t.l.map((l, i) => [l, `400 ${t.s}px ${YATRA}`, INK, t.s * 1.08, i === t.l.length - 1 ? 10 : 0]), ...n.l.map(l => [l, `700 ${n.s}px ${KALAM}`, CREAM, n.s * 1.3, 0])];
   const top = Y1 - rows.reduce((a, r) => a + r[3] + r[4], 0), f0 = Math.max(0, top - 260);
   const g = c.createLinearGradient(0, f0, 0, Y1); for (let i = 0; i <= 12; i++) g.addColorStop(i / 12, `rgba(10,4,10,${(0.8 * (i / 12) ** 1.3).toFixed(3)})`);
@@ -49,6 +49,7 @@ async function block(o, w, h){   // o.big: a larger season and episode line, for
   let y = top;
   for (const [text, font, col, lh, gap] of rows){
     c.font = font; c.fillStyle = col; const m = c.measureText(text), a = m.fontBoundingBoxAscent, d = m.fontBoundingBoxDescent;
+    if (o.big){ c.lineJoin = 'round'; c.lineWidth = 9; c.strokeStyle = 'rgba(20,8,18,.9)'; c.strokeText(text, X0, y + (lh - a - d) / 2 + a); }   // a dark edge: reads on any picture
     c.fillText(text, X0, y + (lh - a - d) / 2 + a); y += lh + gap;
   }
   return {cv, top, from: Math.floor(f0 * h / H)};
