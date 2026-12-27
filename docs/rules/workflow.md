@@ -52,9 +52,11 @@ Kunal, 2026-12-14 (via Claude Duet, which works on Vedas Season 3 on its own bra
 - **The words stay on the picture** ("so that it acts as an advertisement in itself"): series, season or level, episode number, title and
   moral, for the whole video. `production/tools/insta_reel.js` makes the copy, "Instagram reels" (`instagram-reels.yml`) runs it. At most
   2:59, because longer Reels are not shown to people who don't follow us. At most 5 hashtags (Instagram's limit).
-- **Bank first** (Kunal, 2026-12-27): "keep uploading videos till you create a good substantial bank", then the posting calendar (India time).
-  Posts go up from Kunal's PC with Chrome's normal file upload, which takes at most 10 MB, so "Instagram reels" ends with
-  `production/tools/insta_pack.py` (small copy, cover, caption). About 12 minutes between posts, AI label on, stop at any warning.
+- **Instagram: one reel a day** (agreed by Kunal, 2026-12-27), from Instagram's own app or Meta's scheduler, **never by driving the browser**. On
+  27 December nine reels went up in four hours through the browser, and Instagram locked the new account until Kunal passed a human check. That ends
+  "bank first" for Instagram; YouTube still fills up within its daily limit. Stop at any warning, on any channel.
+- "Instagram reels" ends with `production/tools/insta_pack.py` (copy under 10 MB, cover, caption). AI label on.
+- **Never mute the preview while uploading**: Instagram then publishes the reel without sound. Pause it instead, and check that each new post has sound.
 - **No WonderApps free-tools videos on our channels** (Kunal, 2026-12-27: "Don't post the tools related reels on the Ways of the Wise channels").
   Only episodes and our own series videos go up.
 - YouTube is https://www.youtube.com/@waysofwise, Instagram is https://www.instagram.com/thewaysofwise/. A new account goes on the site at once and
