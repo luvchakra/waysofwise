@@ -1,1 +1,1 @@
-put phone/posting/yt-shorts-texts.tar
+get phone/posting/yt-shorts-texts.tar
