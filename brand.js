@@ -8,9 +8,9 @@
 (function(root, make){ if (typeof module === 'object' && module.exports) module.exports = make(); else root.WOTW_BRAND = make(); })(typeof self !== 'undefined' ? self : this, function(){
   const DEFAULTS = {
     name: 'The Ways of the Wise', short_name: 'Ways of Wise', legal_name: 'The Ways of the Wise',
-    headline: 'Little stories.', headline2: 'Big wisdom.',
+    headline: 'Learning as fun', headline2: 'as cartoons.',
     tagline: 'Short animated stories for kids and families, from old wisdom to school lessons.',
-    description: 'Short animated stories for ages 2 to 16: wisdom from the Tao and the Vedas, superstitions put to the test, and school English, science, computers, maths and money told as stories.',
+    description: 'Animated cartoon stories that help children learn science, maths, English, computers, money and good values. For ages 2 to 16, free and with no ads.',
     support_email: 'hello@waysofwise.com', email_logo: true, share_own: false,
     colors: {bg: '#170f19', card: '#2a1d2c', text: '#f6eadb', muted: '#c7b3a8', accent: '#f29a2e', button: '#ffd166', button_ink: '#3a2400', second: '#8e7dff',
       email_bg: '#fff7ec', email_link: '#c2410c'},

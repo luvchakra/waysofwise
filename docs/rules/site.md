@@ -178,6 +178,13 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   share link to a page. The check stores and sends nothing. `supabase/tests/journeys/check.js` tests it on every PR.
 - "Auto next" is on by default: never claim "no autoplay". Never show a badge or certificate the site hasn't earned.
 
+## The landing page (Kunal, 2026-12-27)
+- What a signed-out visitor sees at `/` (`#landing` in `index.html`): "very up to date, compact", "don't make it too technical", "don't make it very
+  pitchy", "tell how the features or the application is valuable for the end customer and user. That should be the main focus."
+- It leads with his theme: cartoons are an engaging way to learn science, maths, computers, English and more, instead of endless scrolling.
+- Say each thing once, and what it does for the family, not how it works. Claim only what works on the live site today; the story count is read
+  from the episode lists. A new series gets a card there. The headline and description are also in `brand.js` (`brand_check.js` compares them).
+
 ## Our social accounts (Kunal, 2026-12-27)
 - "Every time a new social handle is created, automatically go and update the landing page": **in the same piece of work that makes a new Ways of
   the Wise account (or renames or closes one), without being asked**, change `LIST` in `social.js`, the only place on the site that holds
