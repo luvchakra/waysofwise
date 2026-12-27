@@ -1,1 +1,2 @@
-get phone/posting/pack-f.tar
+put phone/posting/drive-a.tar
+put phone/posting/drive-b.tar
