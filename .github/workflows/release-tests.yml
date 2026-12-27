@@ -45,7 +45,7 @@ jobs:
           persist-credentials: false
       - if: env.RUN_TESTS == 'true' || env.RUN_LIVE == 'true'
         run: |
-          npm i --no-save --no-package-lock --silent @playwright/test@1.56.1 && npx playwright install --with-deps chromium >/dev/null
+          npm i --no-save --no-package-lock --silent @playwright/test@1.56.1
           mkdir -p test-results
 
       - name: Live check
@@ -54,6 +54,7 @@ jobs:
         continue-on-error: true
         env:
           SMOKE_URL: ${{ env.LIVE_URL }}
+          SMOKE_CHANNEL: chrome # already on the machine, so no browser is downloaded
           SMOKE_REPORT: test-results/live.json
         run: npx playwright test -c scripts/smoke
       - name: Report the live check
@@ -69,6 +70,7 @@ jobs:
         run: |
           git sparse-checkout disable # the journeys need the whole site
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
           node supabase/tests/journeys/check.js --shots test-results/stuck --junit test-results/journeys.xml
       - name: Report the tests
         if: always() && env.RUN_TESTS == 'true'

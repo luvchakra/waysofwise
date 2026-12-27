@@ -41,7 +41,10 @@ itself. Spending money and messaging people are still asked first, before the wo
   either.** Main has no branch protection, so nothing but this rule stops you.
 - The yes covers those very files: editing one asks again.
 - SQL that only adds needs no answer. Rights and function names don't count. These do: `do $$ … $$` blocks, an `update` of a column the same
-  file didn't add, and an insert that overwrites rows already there (`on conflict do update`).
+  file didn't add, and an insert that overwrites rows already there (`on conflict do update`), also inside a function
+  that the same file creates and runs. Email templates are such inserts, so a file that changes one asks.
+- **The check can't see what a function already in the database does.** When a new SQL file calls one that could change or remove stored
+  rows, say so in the PR and wait for Kunal's yes before running it.
 
 There is no one-click rollback: it needs a hosting key Kunal hasn't approved.
 

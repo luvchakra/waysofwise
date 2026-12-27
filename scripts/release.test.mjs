@@ -19,6 +19,7 @@ test("a database change that can lose data is found", () => {
   assert.equal(dataChange("update profiles set role = 'x';").length, 1);
   assert.equal(dataChange("insert into a (id, b) values (1, 2) on conflict (id) do update set b = excluded.b;").length, 1);
   assert.equal(dataChange("insert into a (id, b) values (1, 2) on conflict do nothing;").length, 0);
+  assert.equal(dataChange("alter table a drop b;").length, 1);
   assert.equal(dataChange("do $$ begin delete from a; end $$;").length, 1);
   assert.equal(dataChange("revoke truncate on a from anon; create or replace function delete_mine() returns void as $$ delete from a $$ language sql;").length, 0);
 });
