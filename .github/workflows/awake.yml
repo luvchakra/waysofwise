@@ -46,6 +46,13 @@ jobs:
           cat "$REPORT" >> "$GITHUB_STEP_SUMMARY"
           if [ "$TEST" = true ]; then echo "Test alert asked for"; exit 1; fi
           exit $code
+      # Tells the WonderApps portal which emails the site sends its owner (send-email, "email_list"). Never fails the check.
+      - name: Send the list of owner emails to the portal
+        if: always()
+        continue-on-error: true
+        run: |
+          url=$(node -p "require('./lib/shared.js').SB_URL")
+          curl -sS -m 30 -X POST "$url/functions/v1/send-email" -H 'Content-Type: application/json' -d '{"kind":"email_list"}'
       - name: Alert the owner
         if: failure()
         run: |

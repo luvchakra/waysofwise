@@ -253,6 +253,24 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); pr
     await flip('On'); await asked('/whisker'); await soon('and it is back', async () => await shown() === 1);
   });
 
+  await story('Who gets the owner\'s emails, set in the WonderApps portal', async () => {
+    const P = S.portal, NEW = 'owner-new@example.test', FN = 'https://' + S.hosts[1] + '/functions/v1/send-email', call = b => fetch(FN, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(b)}); let nr = 0;
+    const crash = async () => { S.psql('delete from public.site_errors'); await call({kind: 'site_error', source: 'server', message: 'Portal test ' + 'abcdefghij'[nr++], place: '/api/x'}); }, SUBJ = /^Site error: Portal test/;
+    const sends = () => P.calls.filter(c => c.send).length, quiet = async () => !(await S.mail(PEOPLE.boss, SUBJ, 1500)) && !S.mails.some(m => SUBJ.test(m.subject));
+    P.answer = () => [200, {ok: true, to: [NEW]}]; await crash(); ok('without the key the portal isn\'t asked, and the admins get it', !!(await S.mail(PEOPLE.boss, SUBJ)) && !P.calls.length, P.calls);
+    S.vars.PORTAL_EMAIL_KEY = 'made-up-key'; await crash(); ok('the address in the portal gets it, the admins don\'t', !!(await S.mail(NEW, SUBJ)) && await quiet());
+    ok('asked once, by the agreed name, with the key', P.calls.length === 1 && P.calls[0].send === 'crash-alert' && P.calls[0].path === '/api/app-emails' && P.calls[0].key === 'Bearer made-up-key', P.calls);
+    P.answer = () => [200, {ok: true, to: []}]; await crash(); await soon('switched off in the portal', () => sends() === 2); ok('nobody gets it', await quiet());
+    for (const [what, a] of [['an error', [500, {}]], ['a refusal', [401, {ok: false}]], ['nonsense', [200, {ok: true, to: ['not an address']}]], ['no answer in 4 seconds', null]]){ P.answer = () => a; await crash(); ok(`${what}: the admins get it, as before`, !!(await S.mail(PEOPLE.boss, SUBJ))); }
+    P.answer = () => [200, {ok: true, to: [NEW]}]; let before = sends(); await ravi.goto(O + '/feedback'); await ravi.fill('#t', 'More stories about the sea please'); await ravi.click('#go'); ok('feedback alerts ask too', !!(await S.mail(NEW, /^New feedback/)) && sends() === before + 1 && P.calls.at(-1).send === 'new-feedback', P.calls.at(-1));
+    before = sends(); const p = await phone('forgot again'); await p.goto(O + '/account?mode=login'); await p.click('#forgot'); await p.fill('#email', PEOPLE.ravi); await p.click('#sub'); ok('an email to a member never asks', !!(await S.mail(PEOPLE.ravi, /password/i)) && sends() === before); await p.context().close();
+    ok('and the portal made nobody an admin', S.psql(`select count(*) from public.admin_emails where email = '${NEW}'`) === '0');
+    P.calls.length = 0; P.answer = () => [200, {ok: true}]; ok('the list goes to the portal', (await (await call({kind: 'email_list'})).json()).listed === true); const l = P.calls[0].emails;
+    ok('with the admins as the starting addresses, and account emails fixed', l.filter(e => !e.fixed).every(e => e.to.includes(PEOPLE.boss)) && l.filter(e => e.fixed).every(e => !e.to) && l.map(e => e.id).join() === 'new-signup,crash-alert,new-feedback,test-email,account-emails', l);
+    ok('once an hour at most', (await (await call({kind: 'email_list'})).json()).skipped === true && P.calls.length === 1);
+    delete S.vars.PORTAL_EMAIL_KEY; P.answer = null; S.psql(`delete from public.site_errors; delete from public.feedback where message like '%the sea%'`);
+  });
+
   await story('Watch without internet', async () => {
     const p = await phone('Ravi\'s app'); await p.goto(O + '/account?mode=login'); await p.click('#magic'); await p.fill('#email', PEOPLE.ravi); await p.click('#sub'); await p.goto(confirmLink(await S.mail(PEOPLE.ravi, /confirm|link/i))); await soon('Ravi signs in on the app', home(p), () => at(p));
     await p.evaluate(() => navigator.serviceWorker.ready.then(() => true)); await p.goto(O + '/season?s=1#ep07'); await p.waitForSelector('#ep07 .stage video'); await p.click('#ep07 .rail .qb'); await p.click('.qm [data-off]');

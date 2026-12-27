@@ -160,9 +160,15 @@ async function start(){
       }); up.on('error', () => say(502, {})); up.end(raw);
     }
     const admin = (p, j, method = 'POST') => realFetch(`http://127.0.0.1:${AUTH}${p}`, {method, headers: {Authorization: 'Bearer ' + SERVICE, 'Content-Type': 'application/json'}, body: j && JSON.stringify(j)});
+    /* ---- the WonderApps portal, which says who gets the owner's emails ---- */
+    const portal = {calls: [], answer: null};   // answer(message) -> [status, body], or null for no answer at all
+    async function wonderapps(q, r, u){
+      const j = JSON.parse(await body(q)); portal.calls.push({path: u.pathname, key: q.headers.authorization, ...j});
+      const a = portal.answer(j); if (a){ r.writeHead(a[0], {'Content-Type': 'application/json'}); r.end(JSON.stringify(a[1])); }
+    }
     const answer = (q, r) => {
       const host = q.headers['x-test-host'] || (q.headers.host || '').split(':')[0], u = new URL(q.url, 'https://' + host); q.headers.host = host;
-      const f = host === SITE ? site : host === SB || host === '127.0.0.1' ? supabase : host === R2 ? storage : null;
+      const f = host === SITE ? site : host === SB || host === '127.0.0.1' ? supabase : host === R2 ? storage : host === 'wonderapps.biz' && portal.answer ? wonderapps : null;
       if (!f){ if (q.headers['x-test-host']) outside.push(host);   // the browser itself also tries Google for its own updates: check.js looks at what the pages ask for
         r.writeHead(502); return r.end(); }
       Promise.resolve(f(q, r, u)).catch(e => { console.error(`${q.method} ${u.pathname}:`, e); if (!r.headersSent) r.writeHead(500); r.end(); });
@@ -186,7 +192,7 @@ async function start(){
         await pump(); const i = mails.findIndex(m => m.to.includes(to) && subject.test(m.subject)); if (i >= 0) return mails.splice(i, 1)[0]; if (Date.now() > end) return null;
       }
     }
-    return {stop, psql, admin, vars, mail, mails, every, outside, hosts: [SITE, SB, R2], played, HOOK, SMTP, site: `https://${SITE}`, storageKey: `sb-${SB.split('.')[0]}-auth-token`,
+    return {stop, psql, admin, vars, portal, mail, mails, every, outside, hosts: [SITE, SB, R2], played, HOOK, SMTP, site: `https://${SITE}`, storageKey: `sb-${SB.split('.')[0]}-auth-token`,
       browser: {args: [`--host-resolver-rules=MAP * 127.0.0.1:${TLS}`, '--ignore-certificate-errors', '--no-proxy-server', '--autoplay-policy=no-user-gesture-required']}};
   }
 }
