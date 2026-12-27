@@ -52,7 +52,7 @@ Kunal, 2026-12-14 (via Claude Duet, which works on Vedas Season 3 on its own bra
 - **The words stay on the picture** ("so that it acts as an advertisement in itself"): series, season or level, episode number, title and
   moral, for the whole video. `production/tools/insta_reel.js` makes the copy, "Instagram reels" (`instagram-reels.yml`) runs it. At most
   2:59, because longer Reels are not shown to people who don't follow us. At most 5 hashtags (Instagram's limit).
-- **Instagram: one reel a day** (agreed by Kunal, 2026-12-27), from Instagram's own app or Meta's scheduler, **never by driving the browser**. On
+- **Instagram: two reels a day at most** (Kunal, 2026-12-27: "make it 2 reels a day"), from Instagram's own app or Meta's scheduler, **never by driving the browser**. On
   27 December nine reels went up in four hours through the browser, and Instagram locked the new account until Kunal passed a human check. That ends
   "bank first" for Instagram; YouTube still fills up within its daily limit. Stop at any warning, on any channel.
 - "Instagram reels" ends with `production/tools/insta_pack.py` (copy under 10 MB, cover, caption). AI label on.
