@@ -70,6 +70,8 @@ Kunal, 2026-12-14 (via Claude Duet, which works on Vedas Season 3 on its own bra
 - **Episode reels also go on YouTube, as Shorts** (Kunal, 2026-12-27, chose "Yes, as Shorts"): the same upright cuts as on Instagram, at most 2:59
   because a Short can't be longer than 3:00. Full episodes and wide versions of them stay off YouTube. Each description links to waysofwise.com. If
   YouTube shows a copyright claim, stop: a Short over one minute with a claim can be blocked.
+- **YouTube audience**: episode Shorts are "made for kids" (Kunal, 2026-12-27, chose "Yes, made for kids"), because they are stories for children.
+  Series and parent videos speak to parents, so they are "not made for kids".
 - YouTube is https://www.youtube.com/@waysofwise, Instagram is https://www.instagram.com/thewaysofwise/. A new account goes on the site at once and
   WonderApps is told ([site.md](site.md#our-social-accounts-kunal-2026-12-27)). **Keep both accounts completely separate from WonderWorks**: no link, no mention. No individual's name.
 
