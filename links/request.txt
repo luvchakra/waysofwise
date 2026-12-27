@@ -1,5 +1,4 @@
-get eng/eng01.mp4
-get eng/eng10.mp4
-get vedas/v01.mp4
-get comp/cmp01.mp4
-get vedas/s2e01.mp4
+get phone/instagram/17-03-eng03.mp4
+get phone/instagram/20-02-cmp02.mp4
+get phone/instagram/22-01-s2e01.mp4
+get phone/instagram/19-07-v07.mp4
