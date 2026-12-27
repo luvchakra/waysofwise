@@ -22,7 +22,12 @@ version number, test results and history. The full guide is `docs/releases.md` i
 | Check the live site | on | The live check runs after each release |
 
 A build that fails always stops the change, and the live site is untouched. A failure beside a live version undoes nothing: Kunal is told.
-A docs-only or video-only merge goes through too.
+**A merge that changes nothing on the site isn't built** (2026-12-27, to keep hosting use low): it gets no release and no live check, and its
+tickets go out with the next merge that is built. `ignoreCommand` in `vercel.json` decides: `scripts/site-changed.mjs` (WonderApps' file) skips the
+build when only `docs/`, `production/`, `tv-app/`, `.github/`, `.claude/`, root Markdown files or the pipeline's own scripts changed since the
+version built last. Any doubt builds, and so do an SQL file, an episode list and a redeploy. `scripts/branding-changed.mjs` runs first and builds
+when Admin → Branding was saved and isn't live yet. Hosting then says "Canceled by Ignored Build Step". `scripts/` isn't in `.vercelignore`,
+because Vercel deletes what is listed there before it asks; `lib/brand-build.js` keeps it off the site.
 
 ## What a pull request says
 

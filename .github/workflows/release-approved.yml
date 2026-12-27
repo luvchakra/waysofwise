@@ -1,10 +1,10 @@
-# Picks up an approval the portal couldn't carry out itself (no hosting key): lets the version through, and runs the
+# Picks up an approval the portal couldn't carry out itself (no hosting key, or the switch failed): lets the version through, and runs the
 # "Stored data" check of an approved pull request again. It also notices a release, or a test beside one, that went quiet. See docs/releases.md.
 name: Release approved
 
 on:
   schedule:
-    - cron: "*/10 * * * *" # a backstop only: GitHub can start scheduled runs hours late
+    - cron: "23 * * * *" # a backstop only, off the busy full hour: GitHub starts scheduled runs late
   workflow_dispatch:
 
 permissions:
