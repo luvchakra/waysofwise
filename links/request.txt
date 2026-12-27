@@ -1,2 +1,2 @@
-put phone/posting/drive-a.tar
-put phone/posting/drive-b.tar
+get phone/posting/drive-a.tar
+get phone/posting/drive-b.tar
