@@ -56,12 +56,13 @@ def main():
     p.add_argument('--plan', action='store_true'); a = p.parse_args()
     EP = f"https://{os.environ['R2_ACCOUNT_ID']}.r2.cloudflarestorage.com"; B = os.environ['R2_BUCKET']
     def aws(*args, check=True): return subprocess.run(['aws', '--endpoint-url', EP, '--region', 'auto', *args], check=check, capture_output=True, text=True)
+    size = {}   # every file seen, for the storage line
     def listing(prefix, delim=False):
         out, tok = {}, None
         while True:
             args = ['s3api', 'list-objects-v2', '--bucket', B, '--prefix', prefix, '--output', 'json'] + (['--delimiter', '/'] if delim else []) + (['--continuation-token', tok] if tok else [])
             j = json.loads(aws(*args).stdout or '{}')
-            for o in j.get('Contents', []): out[o['Key']] = o['LastModified']
+            for o in j.get('Contents', []): out[o['Key']] = o['LastModified']; size[o['Key']] = o['Size']
             tok = j.get('NextContinuationToken')
             if not tok: return out
 
@@ -79,6 +80,10 @@ def main():
     every = jobs
     if not a.plan: jobs = [j for n, j in enumerate(jobs) if n % a.shards == a.shard]
     langs = sorted({k.split('/')[0] for _, k in jobs if k.count('/') and k.split('/')[0] not in ('vedas', 'science', 'eng', 'sci', 'comp', 'num', 'mon')})
+    if a.plan and not a.only:   # everything in one go, which also gives the size of the bucket (usage_check.py reads this line)
+        files = listing('')
+        print(f'R2 storage: {sum(size.values()) / 1e9:.1f} GB in {len(size)} files')
+        listing = lambda prefix, delim=False: {k: v for k, v in files.items() if k.startswith(prefix)}
     mod = {**listing('', True), **listing('vedas/'), **listing('science/'), **listing('eng/'), **listing('sci/'), **listing('comp/'), **listing('num/'), **listing('mon/'), **{k: v for l in langs for k, v in listing(l + '/').items()}}
     masters = {k: v for k, v in listing('hls/').items() if k.endswith('/master.m3u8')}
     def fresh(key): return not a.force and masters.get(f'hls/{key[:-4]}/master.m3u8', '') > mod[key]

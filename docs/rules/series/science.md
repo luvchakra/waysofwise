@@ -20,7 +20,7 @@ Its seasons are called Basic, Intermediate and Advanced (see [../site.md](../sit
 - **Big lists on boards** (`EP.board`). "Why Diary" with "Why ..." questions (not "Kyun"). 
 - Hindi words to ElevenLabs in Devanagari (`sci/eleven.py` hindi_say), Roman captions.
 - `sci/autoframe.py` keeps characters in the safe zone and below boards. Max 5:30; voices speed to 1.1x if longer.
-- S1 E2-E10 carry flag `sci-season1` (switched ON 2026-12-19). New episodes get no flag unless Kunal asks (2026-12-19).
+- S1 E2-E10 are public. Their flag `sci-season1` was on from 2026-12-19 and left the list on 2026-12-27: each page asked the database about it. New episodes get no flag unless Kunal asks (2026-12-19).
 - Re-renders of existing Science episodes may go straight to the site (2026-12-19 08:42).
 
 - **From Intermediate on, build stories with `sci/kit2.py`** (short shot helpers on top of `kit.py`, plus props in

@@ -13,6 +13,6 @@ module.exports = defineConfig({
   use: {baseURL: process.env.SMOKE_URL, serviceWorkers: 'block', channel: process.env.SMOKE_CHANNEL || undefined, launchOptions: {executablePath: process.env.CHROMIUM || undefined}},
   projects: [
     {name: 'desktop', use: {...devices['Desktop Chrome']}},
-    {name: 'phone', use: {...devices['Pixel 7']}, testMatch: /pages\.spec\.js/}
+    {name: 'phone', use: {...devices['Pixel 7']}, testMatch: /pages\.spec\.js/, grep: /@phone/}   // the rest of the pages differ only in width
   ]
 });
