@@ -178,6 +178,14 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   share link to a page. The check stores and sends nothing. `supabase/tests/journeys/check.js` tests it on every PR.
 - "Auto next" is on by default: never claim "no autoplay". Never show a badge or certificate the site hasn't earned.
 
+## Our social accounts (Kunal, 2026-12-27)
+- "Every time a new social handle is created, automatically go and update the landing page": **in the same piece of work that makes a new Ways of
+  the Wise account (or renames or closes one), without being asked**, change `LIST` in `social.js`, the only place on the site that holds
+  them, raise its `?v=` on the pages, check the live landing page, and **tell WonderApps the name and address** for its own landing and tools pages.
+- They show on the pages for grown-ups: the landing page's footer, `/parents#follow`, `/privacy`, `/terms` and the "not found" page (an empty
+  `<div data-social></div>` plus the script). **Never on a page with stories, in the player or on a TV.**
+- Each link leads out of the site, so it asks the grown-up check first, like Share. Add only accounts that exist, and none of another WonderApps app.
+
 ## Feedback from viewers
 - Signed-in viewers can send an idea, a problem, a note about a feature or a comment (Kunal 2026-12-23: "create option for users
   to provide feedback on the features, functionalities, idea, issues, comments of the application"). Page `/feedback`, reached
