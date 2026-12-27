@@ -28,6 +28,7 @@ build when only `docs/`, `production/`, `tv-app/`, `.github/`, `.claude/`, root 
 version built last. Any doubt builds, and so do an SQL file, an episode list and a redeploy. `scripts/branding-changed.mjs` runs first and builds
 when Admin → Branding was saved and isn't live yet. Hosting then says "Canceled by Ignored Build Step". `scripts/` isn't in `.vercelignore`,
 because Vercel deletes what is listed there before it asks; `lib/brand-build.js` keeps it off the site.
+After such a merge `/api/version` keeps showing the older commit. That is right: don't wait for it, and don't redeploy.
 
 ## What a pull request says
 
