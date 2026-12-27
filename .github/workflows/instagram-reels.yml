@@ -1,0 +1,53 @@
+# Makes the Instagram copies for some days of production/instagram/plan.json (production/tools/insta_reel.js): at most 2:59,
+# series, season, episode, title and moral on the picture. Push a branch instagram/<anything> whose production/instagram/batch.txt
+# lists day numbers. The videos and their post texts land in R2 at phone/instagram/<day>-<episode>-<id>.mp4 / .json; the copies
+# of an earlier batch are deleted first, so storage never holds more than one batch. It posts nothing.
+name: Instagram reels
+on:
+  push:
+    branches: ['instagram/**']
+    paths: ['production/instagram/batch.txt']
+permissions: {contents: read}
+concurrency: {group: instagram-reels, cancel-in-progress: false}
+jobs:
+  reels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET: waysofwise-media-apac
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+      CHROME: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !*.mp3
+            !*.flac
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: npm i --no-save --no-package-lock --silent playwright@1.56.1
+      - name: Make them
+        run: |
+          set -euo pipefail
+          r2() { aws --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" --region auto s3 "$@" --only-show-errors; }
+          python3 - > /tmp/list <<'P'
+          import json
+          days = {int(x) for x in open('production/instagram/batch.txt').read().split()}
+          for p in json.load(open('production/instagram/plan.json')):
+              if p['day'] in days: print(p['id'], p['r2'], p['times'] or '-', f"{p['day']:02d}-{p['episode']:02d}-{p['id']}")
+          P
+          test -s /tmp/list; mkdir -p out
+          while read -r id key times name; do
+            r2 cp "s3://$R2_BUCKET/$key" /tmp/in.mp4 </dev/null
+            t=; if [ "$times" != - ]; then r2 cp "s3://$R2_BUCKET/$times" /tmp/times.json </dev/null; t=/tmp/times.json; fi
+            node production/tools/insta_reel.js "$id" /tmp/in.mp4 "out/$name.mp4" $t </dev/null
+            python3 -c "import json,sys; json.dump({'caption': open(sys.argv[1]).read()}, open(sys.argv[2], 'w'), ensure_ascii=False)" "out/$name.txt" "out/$name.json"
+          done < /tmp/list
+          r2 rm --recursive "s3://$R2_BUCKET/phone/instagram/"
+          for f in out/*.mp4; do r2 cp --content-type video/mp4 "$f" "s3://$R2_BUCKET/phone/instagram/$(basename "$f")"; r2 cp --content-type application/json "${f%.mp4}.json" "s3://$R2_BUCKET/phone/instagram/$(basename "${f%.mp4}").json"; done
+          cat /tmp/list

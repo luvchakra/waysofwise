@@ -33,14 +33,14 @@ function fit(c, text, weight, family, sizes, max){
   const s = sizes[sizes.length - 1]; return {l: wrap(c, text, X1 - X0, 9) || [text], s};
 }
 /* the block as one transparent picture, w wide; top = where its words start (of 1920) */
-async function block(o, w, h){
+async function block(o, w, h){   // o.big: a larger season and episode line, for Instagram (production/tools/insta_reel.js)
   await Promise.all([`400 72px ${YATRA}`, `700 46px ${KALAM}`, `600 34px ${INTER}`].map(f => document.fonts.load(f, o.title + o.nugget + o.show + o.where)));
   const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
   const c = cv.getContext('2d'); c.scale(w / W, h / H);
   const t = fit(c, o.title, 400, YATRA, [72, 66, 60, 56], 2);
   let n = o.nugget ? fit(c, o.nugget, 700, KALAM, [46, 44], 2) : {l: [], s: 44};
   if (n.l.length > 2) n = fit(c, o.nugget, 700, KALAM, [44, 40], 3);
-  const rows = [[o.show, `400 42px ${YATRA}`, INK, 42 * 1.15, 6], [o.where, `600 34px ${INTER}`, ACC, 34 * 1.3, 8],
+  const rows = [[o.show, `400 42px ${YATRA}`, INK, 42 * 1.15, 6], [o.where, `${o.big ? 700 : 600} ${o.big || 34}px ${INTER}`, ACC, (o.big || 34) * 1.3, 8],
     ...t.l.map((l, i) => [l, `400 ${t.s}px ${YATRA}`, INK, t.s * 1.08, i === t.l.length - 1 ? 10 : 0]), ...n.l.map(l => [l, `700 ${n.s}px ${KALAM}`, CREAM, n.s * 1.3, 0])];
   const top = Y1 - rows.reduce((a, r) => a + r[3] + r[4], 0), f0 = Math.max(0, top - 260);
   const g = c.createLinearGradient(0, f0, 0, Y1); for (let i = 0; i <= 12; i++) g.addColorStop(i / 12, `rgba(10,4,10,${(0.8 * (i / 12) ** 1.3).toFixed(3)})`);

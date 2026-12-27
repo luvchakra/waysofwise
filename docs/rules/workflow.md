@@ -46,6 +46,14 @@ Kunal, 2026-12-14 (via Claude Duet, which works on Vedas Season 3 on its own bra
   episode follows it (2026-12-13).
 - A new rule from Kunal goes into these docs in the same PR that applies it.
 
+## Instagram and YouTube (Kunal, 2026-12-27)
+- **Instagram gets three episodes of every season of every series**: the first one and two random ones, "just to build that interest
+  and curiosity for that season". The list and its order are `production/instagram/plan.json` (`production/tools/insta_plan.py`): one season a day.
+- **The words stay on the picture** ("so that it acts as an advertisement in itself"): series, season or level, episode number, title and
+  moral, for the whole video. `production/tools/insta_reel.js` makes the copy, "Instagram reels" (`instagram-reels.yml`) runs it. At most
+  2:59, because longer Reels are not shown to people who don't follow us. At most 5 hashtags (Instagram's limit).
+- YouTube is https://www.youtube.com/@waysofwise. **Keep both accounts completely separate from WonderWorks**: no link, no mention. No individual's name.
+
 ## Talking to Kunal
 - Plain, short, full sentences; lead with the result or the question. Times in India time when you know it.
 - Updates: when Kunal asks for hourly updates, give them every hour until the work is done (he has asked for this
