@@ -55,6 +55,8 @@ Kunal, 2026-12-14 (via Claude Duet, which works on Vedas Season 3 on its own bra
 - **Bank first** (Kunal, 2026-12-27): "keep uploading videos till you create a good substantial bank", then the posting calendar (India time).
   Posts go up from Kunal's PC with Chrome's normal file upload, which takes at most 10 MB, so "Instagram reels" ends with
   `production/tools/insta_pack.py` (small copy, cover, caption). About 12 minutes between posts, AI label on, stop at any warning.
+- **No WonderApps free-tools videos on our channels** (Kunal, 2026-12-27: "Don't post the tools related reels on the Ways of the Wise channels").
+  Only episodes and our own series videos go up.
 - YouTube is https://www.youtube.com/@waysofwise, Instagram is https://www.instagram.com/thewaysofwise/. A new account goes on the site at once and
   WonderApps is told ([site.md](site.md#our-social-accounts-kunal-2026-12-27)). **Keep both accounts completely separate from WonderWorks**: no link, no mention. No individual's name.
 
