@@ -215,6 +215,13 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   holds the limits: each problem once a day, at most 5 a day from browsers and 5 from the server. Switch: Admin → Email.
 - A report never says who the viewer is. No email when the database or the mailbox itself is down: the alert travels through them.
 
+## Who gets the owner's emails (2026-12-27)
+- Kunal: "if I update the email address there, the recipient should change". New user, crash and feedback alerts go to the addresses set in the
+  WonderApps portal, under Email. `send-email` asks it just before each one (`recipients()`); an empty list means switched off there. On an error, or no
+  answer in 4 seconds, they go to `admin_emails`, so an alert never depends on the portal.
+- The portal never decides who is an admin, and emails to members never ask it. A new kind of email to the owner goes in `OWNER_EMAILS` in
+  `send-email` and through `recipients()`. "Site awake" sends that list to the portal every day (`supabase/041_email_list.sql`).
+
 ## Numbers for the WonderApps dashboard (2026-12-24)
 - `GET /api/stats` gives WonderApps' dashboard counts only: never a name, email, id or feedback text. Admins are left out, as in Usage.
   `null` means "can't be counted", never 0. An episode watched is one play. "Planned" is episodes still to come: each series page's

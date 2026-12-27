@@ -55,7 +55,7 @@ Saved in the Supabase database. Secrets are encrypted in Supabase Vault and neve
 | Deploy address | Starts a new deploy when the branding is saved. It is a Vercel deploy hook for `main` (Project → Settings → Git); not on the admin page | Vault: `waysofwise_deploy_hook` | Yes |
 | Paywall | Which episodes' video or audio is for members | `paywall` | No |
 
-The `admin_emails` table, which is not on the admin page, holds the admins' email addresses. Alerts go to them, and an
+The `admin_emails` table, which is not on the admin page, holds the admins' email addresses. Alerts go to them when the WonderApps portal doesn't say who gets them, and an
 account that joins with one of them becomes an admin. Adding an address later does not change an account that already exists.
 
 ## 3. Supabase dashboard
@@ -68,6 +68,7 @@ account that joins with one of them becomes an admin. Adding an address later do
 | Send Email hook: address and secret | Authentication → Hooks | Hands sign-in emails to our `send-email` function. The secret must match the one in section 2 | Yes (the secret) |
 | Minimum password length | Authentication → Sign In / Providers → Email | 8, the same as the site asks for | No |
 | Turnstile secret key | Authentication → Attack Protection | The secret half of the robot check (on since 2026-12-25). Save the site key in the admin portal first, or nobody can log in | Yes |
+| `PORTAL_EMAIL_KEY` | Edge Functions → Secrets | Lets `send-email` ask the WonderApps portal who gets the owner's emails. The portal keeps only its SHA-256. Without it the alerts go to `admin_emails` | Yes |
 | `WONDERAPPS_STATS_PUBLIC_KEY` | Edge Functions → Secrets | Checks that a request for `/api/stats` came from WonderApps. **Not set yet**, so every request is refused | No (a public key) |
 
 Supabase fills these in for our functions by itself; nobody sets them:

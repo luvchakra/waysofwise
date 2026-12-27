@@ -58,7 +58,7 @@ select t.is('signed-out visitors can start only the listed functions',
       and p.proname <> all (array['get_paywall', 'feature_flags', 'feature_flags_on_at', 'branding', 'branding_file', 'is_admin', 'is_member', 'my_account', 'robot_key', 'feedback_button',
         'worker_ok', 'worker_voice_key', 'admin_worker_status', 'admin_worker_off'])), null);
 select t.is('signed-in viewers can''t start the server-only functions',
-  (select string_agg(n, ', ') from unnest(array['email_settings_secret()', 'claim_signup_alert(uuid)', 'claim_welcome_email(uuid)', 'claim_goodbye_email(uuid)', 'claim_error_alert(text,text,text,text)', 'claim_feedback_alert(bigint)', 'check_branding(jsonb)', 'start_deploy()', 'usage_is_admin(uuid)', 'site_stats()', 'second_step_ok()', 'new_share_code()', 'keep_member_source(uuid,jsonb)', 'take_member_source()']) n
+  (select string_agg(n, ', ') from unnest(array['email_settings_secret()', 'claim_signup_alert(uuid)', 'claim_welcome_email(uuid)', 'claim_goodbye_email(uuid)', 'claim_error_alert(text,text,text,text)', 'claim_feedback_alert(bigint)', 'claim_email_list()', 'check_branding(jsonb)', 'start_deploy()', 'usage_is_admin(uuid)', 'site_stats()', 'second_step_ok()', 'new_share_code()', 'keep_member_source(uuid,jsonb)', 'take_member_source()']) n
     where has_function_privilege('authenticated', ('public.' || n)::regprocedure, 'execute')), null);
 
 do $$
@@ -190,6 +190,12 @@ select t.is('and on again', t.run('boss@example.test', 'select public.admin_feed
 insert into public.feedback (user_id, kind, message, alerted_at) select user_id, 'idea', 'filler', now() from public.feedback, generate_series(1, 2) limit 19;
 select t.is('at most 20 a day', public.claim_feedback_alert(t.fb(2))::text, null);
 delete from public.feedback where message = 'filler';
+
+-- ---------- the list of owner emails for the WonderApps portal ----------
+select t.is('the list starts with the admins'' addresses', public.claim_email_list()::text, (select jsonb_agg(lower(email) order by email)::text from public.admin_emails));
+select t.is('once an hour', public.claim_email_list()::text, null);
+update public.email_settings set email_list_at = now() - interval '61 minutes';
+select t.is('and again after that', (public.claim_email_list() is not null)::text, 'true');
 
 -- ---------- crash alerts ----------
 create function t.crash(n int, src text default 'browser') returns text language sql as $$

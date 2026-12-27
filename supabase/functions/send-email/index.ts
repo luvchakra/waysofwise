@@ -16,7 +16,7 @@
 //
 // New user alert: {"kind": "new_user", "user_id": "<uuid>"} comes from the database trigger in 013_signup_alerts.sql
 // (no token). public.claim_signup_alert() hands out each new user once, so a forged call can't spam anyone. The email
-// goes to every address in public.admin_emails, in the background, unless switched off in Admin -> Email.
+// goes to the addresses recipients() gives, in the background, unless switched off in Admin -> Email.
 // Welcome: {"kind": "welcome", "user_id": "<uuid>"} from the trigger in 014_welcome_email.sql when a new user is confirmed
 // (Google: at once; email: after they confirm). public.claim_welcome_email() hands each user out once. Template "welcome".
 // Goodbye: {"kind": "goodbye", "id": "<uuid>"} from delete_my_account() in 038_goodbye_email.sql once an account is deleted.
@@ -26,6 +26,11 @@
 // problem through once a day and at most 5 a day from browsers and 5 from the server, so forged calls can't flood anyone.
 // Feedback alert: {"kind": "new_feedback", "id": 12} from the trigger in 039_feedback_alerts.sql when a viewer sends feedback.
 // public.claim_feedback_alert() hands each message out once, at most 20 a day. The email doesn't hold the message itself.
+// Who gets the owner's emails (new user, crash, feedback): the WonderApps portal says, just before each one (recipients()), so Kunal
+// can change the address or switch the email off there. No answer, no key or an error: public.admin_emails, as before. The portal
+// never decides who is an admin, and emails to members never ask it.
+// Email list: {"kind": "email_list"} from the daily "Site awake" job tells the portal which emails there are (OWNER_EMAILS).
+// public.claim_email_list() (041_email_list.sql) lets it through once an hour, so a forged call does nothing.
 import nodemailer from "npm:nodemailer@6.10.1";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { Buffer } from "node:buffer";
@@ -139,6 +144,42 @@ function render(cfg: any, kind: string, v: Record<string, string>) {
 // email someone can ask for again carries its time, to the second.
 const stamped = (subject: string) => `${subject} (${new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit", second: "2-digit" })} IST)`;
 
+// The owner's emails and the WonderApps portal (see the header). PORTAL_EMAIL_KEY is an Edge Function secret (docs/settings.md).
+const PORTAL = "https://wonderapps.biz/api/app-emails";
+const OWNER_EMAILS = [
+  { id: "new-signup", category: "accounts", name: "New user", subject: "New user joined: their email address", about: "Someone made an account on the site.", often: "Each time someone joins" },
+  { id: "crash-alert", category: "alerts", name: "Crash alert", subject: "Site error: what went wrong", about: "A page or the server broke.", often: "Each problem at most once a day, at most 5 a day from pages and 5 from the server" },
+  { id: "new-feedback", category: "messages", name: "New feedback", subject: "New feedback: an idea, a problem or a comment", about: "A viewer sent feedback. The email doesn't hold the message itself.", often: "Each time someone sends feedback, at most 20 a day" },
+];
+const FIXED_EMAILS = [
+  { id: "test-email", category: "copies", name: "Test email", subject: "Test email, or [Test] and the subject of a template", about: "A test sent from the admin page.", often: "Each time an admin asks for one", fixed: "Goes to the address typed on the admin page" },
+  { id: "account-emails", category: "signin", name: "Account emails", subject: "Confirm your email, sign-in link, new password, welcome, account deleted", about: "Emails about a person's own account.", often: "Each time an account needs one", fixed: "Goes to the address of the account" },
+];
+async function portal(body: unknown): Promise<any> {
+  const key = Deno.env.get("PORTAL_EMAIL_KEY");
+  if (!key) return null;
+  try {
+    const r = await fetch(PORTAL, { method: "POST", redirect: "error", signal: AbortSignal.timeout(4000), headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const j = r.ok ? await r.json() : null;
+    if (j?.ok === true) return j;
+    console.error("portal:", r.status);
+  } catch (e) { console.error("portal:", (e as Error).name); }
+  return null;
+}
+async function recipients(id: string, own: string[]): Promise<string[]> {
+  const j = await portal({ send: id });
+  if (!Array.isArray(j?.to)) return own;
+  const to = [...new Set<string>(j.to.map((x: unknown) => String(x).trim().toLowerCase()))].filter((x) => EMAIL.test(x) && x.length <= 200);
+  return to.length || !j.to.length ? to : own; // an empty list: switched off in the portal
+}
+async function emailList() {
+  const svc = createClient(Deno.env.get("SUPABASE_URL")!, serviceKey(), { auth: { persistSession: false } });
+  const { data: to, error } = await svc.rpc("claim_email_list");
+  if (error) { console.error("email list claim failed:", error.message); return json({ listed: false, error: "claim" }, 500); }
+  if (!Array.isArray(to)) return json({ listed: false, skipped: true });
+  return json({ listed: !!(await portal({ emails: [...OWNER_EMAILS.map((e) => ({ ...e, to })), ...FIXED_EMAILS] })) });
+}
+
 // Supabase Auth Send Email hook
 async function hook(req: Request, body: string) {
   const fail = (status: number, message: string) => new Response(JSON.stringify({ error: { http_code: status, message } }), { status, headers: { "Content-Type": "application/json" } });
@@ -198,18 +239,18 @@ async function newUser(body: any) {
     row("Email confirmed", a.confirmed ? "Yes" : "Not yet") + (a.invited ? row("Pilot invite", "Yes") : "") +
     row("Joined today", String(a.today)) + row("Users in total", String(a.total)) + `</table>` +
     `<p style="margin:20px 0 0"><a href="https://waysofwise.com/admin#usage" style="color:#c2410c">Open the admin portal</a></p>` +
-    `<p style="margin:18px 0 0;font-size:12px;color:#7a6a78">You get this because you're an admin. Switch these alerts off in Admin, Email, New user alerts.</p></div>`;
+    `<p style="margin:18px 0 0;font-size:12px;color:#7a6a78">You get this because you look after the site. Change who gets it in the WonderApps portal, under Email, or switch it off in Admin, Email, New user alerts.</p></div>`;
   const subject = `New user joined: ${String(a.email || "").replace(/[\r\n]+/g, " ")}`;
   const send = (async () => {
     let cfg: any; try { cfg = await settings(); } catch { console.error("signup alert: settings"); return; }
-    for (const to of a.to) {
+    for (const to of await recipients("new-signup", a.to)) {
       if (!EMAIL.test(String(to))) continue;
       try { await deliver(cfg, String(to), subject, html(cfg)); } catch (e) { console.error("signup alert not sent:", (e as any).code || "send"); }
     }
   })();
   const rt = (globalThis as any).EdgeRuntime;
   if (rt?.waitUntil) rt.waitUntil(send); else await send;
-  return json({ sent: true, queued: a.to.length }, 202);
+  return json({ sent: true }, 202);
 }
 
 // Welcome email to a new user (see the header). Answers at once and sends in the background.
@@ -276,18 +317,18 @@ async function siteError(b: any) {
     (e.stack ? `<p style="margin:14px 0 4px;color:#7a6a78">Code lines:</p><pre style="white-space:pre-wrap;font-size:12px;background:#fff7ec;padding:12px;border-radius:8px">${esc(e.stack)}</pre>` : "") +
     `<p style="margin:18px 0 0;font-size:13px;color:#7a6a78">To get it fixed, copy this email into the project chat. The same problem is mailed at most once a day.` +
     (a.last_today ? " This is the last one of its kind for now: 5 went out in the past 24 hours." : "") + `</p>` +
-    `<p style="margin:10px 0 0;font-size:12px;color:#7a6a78">You get this because you're an admin. Switch these alerts off in Admin, Email, Crash alerts.</p></div>`;
+    `<p style="margin:10px 0 0;font-size:12px;color:#7a6a78">You get this because you look after the site. Change who gets it in the WonderApps portal, under Email, or switch it off in Admin, Email, Crash alerts.</p></div>`;
   const subject = `Site error: ${e.message.replace(/\s+/g, " ").slice(0, 90)}`;
   const send = (async () => {
     let cfg: any; try { cfg = await settings(); } catch { console.error("error alert: settings"); return; }
-    for (const to of a.to) {
+    for (const to of await recipients("crash-alert", a.to)) {
       if (!EMAIL.test(String(to))) continue;
       try { await deliver(cfg, String(to), subject, html(cfg)); } catch (x) { console.error("error alert not sent:", (x as any).code || "send"); }
     }
   })();
   const rt = (globalThis as any).EdgeRuntime;
   if (rt?.waitUntil) rt.waitUntil(send); else await send;
-  return json({ sent: true, queued: a.to.length }, 202);
+  return json({ sent: true }, 202);
 }
 
 // Feedback alert to the admins (see the header). Answers at once and sends in the background.
@@ -307,17 +348,17 @@ async function newFeedback(body: any) {
     `<p style="margin:0 0 8px"><span style="color:#7a6a78">Sent:</span> ${esc(when)} IST</p>` +
     `<p style="margin:0 0 8px"><span style="color:#7a6a78">New messages waiting:</span> ${esc(a.waiting)}</p>` +
     `<p style="margin:20px 0 0"><a href="https://waysofwise.com/admin#feedback" style="color:#c2410c">Read it in the admin portal</a></p>` +
-    `<p style="margin:18px 0 0;font-size:12px;color:#7a6a78">You get this because you're an admin. Switch these alerts off in Admin, Feedback.</p></div>`;
+    `<p style="margin:18px 0 0;font-size:12px;color:#7a6a78">You get this because you look after the site. Change who gets it in the WonderApps portal, under Email, or switch it off in Admin, Feedback.</p></div>`;
   const send = (async () => {
     let cfg: any; try { cfg = await settings(); } catch { console.error("feedback alert: settings"); return; }
-    for (const to of a.to) {
+    for (const to of await recipients("new-feedback", a.to)) {
       if (!EMAIL.test(String(to))) continue;
       try { await deliver(cfg, String(to), `New feedback: ${what}`, html(cfg)); } catch (e) { console.error("feedback alert not sent:", (e as any).code || "send"); }
     }
   })();
   const rt = (globalThis as any).EdgeRuntime;
   if (rt?.waitUntil) rt.waitUntil(send); else await send;
-  return json({ sent: true, queued: a.to.length }, 202);
+  return json({ sent: true }, 202);
 }
 
 Deno.serve(async (req) => {
@@ -325,12 +366,13 @@ Deno.serve(async (req) => {
   if (req.method !== "POST") return json({ sent: false, error: "method" }, 405);
   const raw = await req.text();
   if (req.headers.get("webhook-signature")) return hook(req, raw);
-  if (raw.length < 300 && /"(new_user|welcome|goodbye|new_feedback)"/.test(raw)) {
+  if (raw.length < 300 && /"(new_user|welcome|goodbye|new_feedback|email_list)"/.test(raw)) {
     let b: any = {}; try { b = JSON.parse(raw); } catch { /* */ }
     if (b.kind === "new_user") return newUser(b);
     if (b.kind === "welcome") return welcome(b);
     if (b.kind === "goodbye") return goodbye(b);
     if (b.kind === "new_feedback") return newFeedback(b);
+    if (b.kind === "email_list") return emailList();
   }
   if (raw.length < 6000 && raw.includes('"site_error"')) {
     let b: any = {}; try { b = JSON.parse(raw); } catch { /* */ }
