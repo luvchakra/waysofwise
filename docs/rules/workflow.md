@@ -56,6 +56,8 @@ Kunal, 2026-12-14 (via Claude Duet, which works on Vedas Season 3 on its own bra
   posting through my browser"). On 27 December nine reels went up in four hours, and Instagram locked the new account until Kunal passed a human
   check. That ends "bank first" for Instagram; YouTube still fills up within its daily limit. Stop at any warning or check, on any channel, and
   leave it to Kunal.
+- **Keep at least 6 finished videos ready** (Kunal, 2026-12-27: "always keep 5-6 videos in your bank which can be uploaded when schedule comes"):
+  each checked, with sound, cover and caption. Make the next batch before the number drops below 6.
 - "Instagram reels" ends with `production/tools/insta_pack.py` (copy under 10 MB, the most Chrome's upload takes, with cover and caption). AI label on.
 - **Never mute the preview while uploading**: Instagram then publishes the reel without sound. Pause it instead, and check that each new post has sound.
 - **No WonderApps free-tools videos on our channels** (Kunal, 2026-12-27: "Don't post the tools related reels on the Ways of the Wise channels").
