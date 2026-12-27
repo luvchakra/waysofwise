@@ -37,10 +37,11 @@
   stops schedules after 60 days without repository activity, and Vercel sends no alerts. Vercel's free plan allows each call once a day only.
 - **Keep server use to a minimum** (Kunal, 2026-12-27: "bring it down, control it, and let's keep it to minimum"). Free plans only; Vercel pauses
   the site at 100% of a monthly allowance (1,000,000 requests, 4 hours of CPU). Our own checks are most of the traffic, not visitors. So:
-  test on a local copy (`node scripts/smoke/serve.js 4173`) or the throwaway journeys, and open waysofwise.com only for a last look; group small
+  test on a local copy (`node scripts/smoke/serve.js 4173`) or the throwaway journeys, and open waysofwise.com or the
+  test site (same allowance: one afternoon of tests there made 8,000 requests) only for a last look; group small
   changes, above all docs, into one merge; no new schedule more often than daily, and no page that keeps asking Vercel, without a reason written
   beside it; anything that is the same for everyone gets a cache time, anything about a signed-in person stays `no-store`; take a feature flag out of
-  the episode list once it is on for good. `python3 production/tools/usage_check.py` shows the use and what climbs; run it once a week.
+  the episode list once it is on for good. `python3 production/tools/usage_check.py` says "LOOK" at half of an allowance or when one would run out within 30 days; it is run once a day.
 - **Tests never touch the live database** (Kunal, 2026-12-24: throwaway test databases "for all the projects"). The
   "Database" check (`.github/workflows/database.yml`) builds a temporary Postgres from `supabase/setup.sql` and every
   `supabase/NNN_*.sql`, checks it with `supabase/tests/checks.sql`, and deletes it. No keys, nothing hosted, no cost.
