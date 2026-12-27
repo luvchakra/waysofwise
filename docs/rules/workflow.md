@@ -52,10 +52,11 @@ Kunal, 2026-12-14 (via Claude Duet, which works on Vedas Season 3 on its own bra
 - **The words stay on the picture** ("so that it acts as an advertisement in itself"): series, season or level, episode number, title and
   moral, for the whole video. `production/tools/insta_reel.js` makes the copy, "Instagram reels" (`instagram-reels.yml`) runs it. At most
   2:59, because longer Reels are not shown to people who don't follow us. At most 5 hashtags (Instagram's limit).
-- **Instagram: two reels a day at most** (Kunal, 2026-12-27: "make it 2 reels a day"), from Instagram's own app or Meta's scheduler, **never by driving the browser**. On
-  27 December nine reels went up in four hours through the browser, and Instagram locked the new account until Kunal passed a human check. That ends
-  "bank first" for Instagram; YouTube still fills up within its daily limit. Stop at any warning, on any channel.
-- "Instagram reels" ends with `production/tools/insta_pack.py` (copy under 10 MB, cover, caption). AI label on.
+- **Instagram: two reels a day at most, hours apart**, from 30 December 2026 (Kunal, 2026-12-27: "make it 2 reels a day", "you can continue
+  posting through my browser"). On 27 December nine reels went up in four hours, and Instagram locked the new account until Kunal passed a human
+  check. That ends "bank first" for Instagram; YouTube still fills up within its daily limit. Stop at any warning or check, on any channel, and
+  leave it to Kunal.
+- "Instagram reels" ends with `production/tools/insta_pack.py` (copy under 10 MB, the most Chrome's upload takes, with cover and caption). AI label on.
 - **Never mute the preview while uploading**: Instagram then publishes the reel without sound. Pause it instead, and check that each new post has sound.
 - **No WonderApps free-tools videos on our channels** (Kunal, 2026-12-27: "Don't post the tools related reels on the Ways of the Wise channels").
   Only episodes and our own series videos go up.
