@@ -5,7 +5,7 @@
    times.json (R2 times/<key>.json): the block steps aside for low captions; only fits the full-length video, not reel/ copies.
    A video longer than 2:59 gets its opening part: it stops in a pause between two lines, then a 5 s card says where to watch
    the rest. Give it the Reel copy (R2 reel/<key>) where there is one. Needs ffmpeg and playwright. */
-const fs = require('fs'), os = require('os'), path = require('path'), {execFileSync, spawnSync} = require('child_process'), {chromium} = require('playwright');
+const fs = require('fs'), os = require('os'), path = require('path'), {execFileSync} = require('child_process'), {chromium} = require('playwright');
 const ROOT = path.join(__dirname, '..', '..'), MAX = 179, CARD = 5, FPS = 24;
 const FILES = {whisker: 'episodes', vedas: 'vedas', science: 'science', sci: 'sci', eng: 'eng', comp: 'comp', num: 'num', mon: 'mon'};
 const TYPES = {js: 'text/javascript; charset=utf-8', css: 'text/css', woff2: 'font/woff2', svg: 'image/svg+xml'};
@@ -17,11 +17,14 @@ function episode(id){
   }
   throw new Error('no episode ' + id);
 }
-/* the last pause between two lines that still leaves room for the card */
+/* the quietest moment of the voices in the last 35 s that still leave room for the card, so no word is cut in half.
+   Music goes on under the voices in many episodes, so real silence can't be relied on. */
 function cutAt(file){
-  const end = MAX - CARD, log = spawnSync('ffmpeg', ['-hide_banner', '-t', String(end), '-i', file, '-vn', '-af', 'silencedetect=n=-32dB:d=0.35', '-f', 'null', '-'], {encoding: 'utf8'}).stderr;
-  const starts = [...log.matchAll(/silence_start: ([\d.]+)/g)].map(m => +m[1] + 0.3).filter(t => t > 120 && t < end);
-  return starts.length ? starts.pop() : end;
+  const end = MAX - CARD, from = end - 35, R = 8000, N = R / 20;   // 50 ms steps
+  const x = execFileSync('ffmpeg', ['-v', 'error', '-ss', String(from), '-t', '35', '-i', file, '-vn', '-af', 'highpass=f=250,lowpass=f=3400', '-ac', '1', '-ar', String(R), '-f', 's16le', '-'], {maxBuffer: 1e8});
+  const lev = []; for (let i = 0; i + N <= x.length / 2; i += N){ let e = 0; for (let j = i; j < i + N; j++) e += x.readInt16LE(j * 2) ** 2; lev.push(Math.sqrt(e / N)); }
+  let best = [Infinity, lev.length - 5]; for (let i = 5; i < lev.length - 5; i++){ let e = 0; for (let j = i - 5; j <= i + 5; j++) e += lev[j]; if (e < best[0]) best = [e, i]; }
+  return +(from + best[1] / 20).toFixed(2);
 }
 async function pictures(e, dir){
   const b = await chromium.launch(process.env.CHROME ? {executablePath: process.env.CHROME} : {}), p = await b.newPage({viewport: {width: 1080, height: 1920}});
@@ -53,7 +56,7 @@ async function main([id, src, out, times]){
   const gaps = []; for (const [a, b] of low.map(x => [x[0], x[1]]).sort((x, y) => x[0] - y[0])){ const g = gaps[gaps.length - 1]; if (g && a - g[1] < 1) g[1] = Math.max(g[1], b); else gaps.push([a, b]); }
   const fades = gaps.map(([a, b]) => { const s = Math.max(0, a - 0.3); return `,fade=t=out:alpha=1:st=${s}:d=0.3:enable='between(t,${s},${b})',fade=t=in:alpha=1:st=${b}:d=0.3:enable='between(t,${b + 0.001},${b + 0.3})'`; }).join('');
   const top = Math.max(0, Math.floor((o.top - 262) / 2) * 2), args = ['-v', 'error', '-y', ...(cut ? ['-t', String(cut)] : []), '-i', src, '-loop', '1', '-framerate', String(FPS), '-i', path.join(dir, 'block.png')];
-  let f = `[1:v]crop=1080:${1920 - top}:0:${top},format=rgba${fades}[w];[0:v]fps=${FPS}[v0];[v0][w]overlay=0:${top}:shortest=1,format=yuv420p`;
+  let f = `[1:v]crop=1080:${1920 - top}:0:${top},format=rgba${fades}[w];[0:v]scale=1080:1920,setsar=1,fps=${FPS}[v0];[v0][w]overlay=0:${top}:shortest=1,format=yuv420p`;
   if (cut){
     args.push('-loop', '1', '-framerate', String(FPS), '-t', String(CARD), '-i', path.join(dir, 'card.png'), '-f', 'lavfi', '-t', String(CARD), '-i', 'anullsrc=r=44100:cl=stereo');
     f += `,fade=t=out:st=${cut - 0.4}:d=0.4,setsar=1[a];[2:v]format=yuv420p,setsar=1,fade=t=in:d=0.4[c];[0:a]aresample=44100,aformat=channel_layouts=stereo,afade=t=out:st=${cut - 0.4}:d=0.4[s];[a][s][c][3:a]concat=n=2:v=1:a=1[v][au]`;
