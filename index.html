@@ -354,9 +354,10 @@ $('shr2').onclick = grown(() => WOTW_SHARE.open({url}));
 </script>
 <script>
 if (!window.WOTW_GATE.in) {
- /* landing page: a friendly note when a shared story brought them here, and the real story count */
+ /* landing page: a friendly note when a shared story brought them here, and the real story count
+    (without browse.js the page keeps the count written in it) */
  if (/#/.test(window.WOTW_GATE.pending())) document.getElementById('sent').hidden = false;
- Promise.all(['whisker', 'vedas', 'science', 'eng', 'sci', 'comp', 'num', 'mon'].map(window.WOTW_BROWSE.load)).then(l => { const n = l.reduce((a, x) => a + x.length, 0); if (n) document.getElementById('lcount').textContent = n; });
+ if (window.WOTW_BROWSE) Promise.all(['whisker', 'vedas', 'science', 'eng', 'sci', 'comp', 'num', 'mon'].map(window.WOTW_BROWSE.load)).then(l => { const n = l.reduce((a, x) => a + x.length, 0); if (n) document.getElementById('lcount').textContent = n; });
  /* the Join / Sign in buttons keep a remembered episode instead of replacing it with the home page */
  const p = window.WOTW_GATE.pending(); if (p) document.querySelectorAll('[data-next="/"]').forEach(a => a.setAttribute('data-next', p));
 }
