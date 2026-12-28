@@ -627,7 +627,7 @@ def both(*fs):
 # ------------------------------------------------------------------ the episode
 EP = Episode(
     id='wos09', title="Don't Call Him Ullu", subtitle='The Ways of Superstitions · Episode 9',
-    nugget="A superstition isn't harmless if someone else pays the price.",
+    nugget="Hoo-hoo! Who is the smartest one on this roof?",
     nugget_sub="Kaalu's Rule #9. Every owl in India is protected by law.",
     source='', tod='night', rain=False, seed=19,
     quotes=[("One barn owl can eat around 1,000 rats and mice a year.", "Barn owl diet studies; Audubon"),
