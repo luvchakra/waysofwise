@@ -76,6 +76,11 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 - Every episode entry needs `"added": "YYYY-MM-DDTHH:MM:SSZ"` (UTC go-live). CI (`added_guard.js`) fails without it.
 - Every episode poster needs a `.jpg` beside its `.webp` (540x960, same name): link previews and the lock screen use the
   `.jpg`. The same CI check fails without it.
+- **New stories come out on Sundays at 10 AM India time, in every series that has one ready** (Kunal, 2026-12-28: "make it every Sunday morning
+  10 am for each series"). Give a finished episode a free Sunday: `"added": "<Sunday>T04:30:00Z"`, one per series per Sunday. Merge any time
+  before, with its video already in R2: it stays hidden (lists, `/api/video`, share page; admins see it marked) and appears by itself at
+  that moment. The line at the bottom of Home names the next Sunday and its series only when a story is waiting; otherwise it promises
+  nothing, and never write "every week" by hand. Episodes already out are not pulled back. `added_guard.js` and `sunday_check.js` test it.
 - The red **NEW** tag shows for 7 days; only episodes added on/after 2026-12-19 (India) count (`C.NEW_SINCE`). Behind
   a flag, the 7 days start when the flag goes on.
 - **Feature flags: no flag on new episodes** (Kunal, 2026-12-19 15:53 UTC: "no need for feature flag for the new

@@ -2,7 +2,7 @@
    Authorization: Bearer <unix seconds>.<base64url Ed25519 signature of "GET /api/stats <unix seconds>">, 5 minutes at most.
    The signature is checked by the Supabase function supabase/functions/stats, which holds the public key and reads the
    database; this file adds the episode counts. 401 for everyone else. null means "can't be counted", never 0.
-     live     episodes a viewer can open now (an episode behind a feature flag that is off is not live)
+     live     episodes a viewer can open now (an episode behind a feature flag that is off, or waiting for its Sunday, is not live)
      planned  episodes still to come: the seasons on the series page (its SEASONS list) minus the live ones */
 const fs = require('fs'), path = require('path');
 const {rpc, SB_URL, SB_KEY} = require('../lib/shared.js');
@@ -30,7 +30,7 @@ function seasons(html){
 function count([id, name, file, page], flags){
   let l = null; try { l = JSON.parse(read(file)); } catch(e){}
   if (!Array.isArray(l)) return {id, name, live: null, planned: null};
-  const live = l.filter(e => e && e.video && (!e.flag || flags[e.flag] === true)), by = {}, S = seasons(read(page));
+  const live = l.filter(e => e && e.video && !(Date.parse(e.added) > Date.now()) && (!e.flag || flags[e.flag] === true)), by = {}, S = seasons(read(page));
   for (const e of live){ const s = id === 'whisker' ? Math.ceil(e.n / 12) : e.season || 1; by[s] = (by[s] || 0) + 1; }
   return {id, name, live: live.length, planned: S && sum(Object.keys(S).map(s => Math.max(0, S[s] - (by[s] || 0))))};
 }

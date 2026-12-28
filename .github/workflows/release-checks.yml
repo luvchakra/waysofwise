@@ -57,6 +57,9 @@ jobs:
       - name: Every published episode is found by its title and has an age
         if: ${{ !cancelled() }}
         run: node production/tools/search_check.js
+      - name: A story given a Sunday stays hidden until 10 AM India time that day, then appears by itself
+        if: ${{ !cancelled() }}
+        run: node production/tools/sunday_check.js
       - name: The rule files and the rules gate are in place, and no video is in git
         if: ${{ !cancelled() }}
         run: python3 docs/rules/check.py

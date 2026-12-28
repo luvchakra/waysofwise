@@ -32,10 +32,20 @@
     if (S.on) return okSite(key, e.src) ? e.src : `/season?series=${S.slug || key}&s=${season(key, e)}#${e.id}`;
     return '';
   }
+  /* the next release of a series: the earliest "added" time still to come (0: nothing is waiting) */
+  const nextOf = l => C.dueAt && Array.isArray(l) ? l.reduce((a, e) => { const t = e && e.video && !e.flag ? C.dueAt(e) : 0; return t && (!a || t < a) ? t : a; }, 0) : 0;
+  /* the line under the shelves on Home, once the lists are loaded. It names a day only when a finished story is waiting for it. */
+  const india = (t, o) => new Intl.DateTimeFormat('en-GB', {timeZone: 'Asia/Kolkata', ...o}).format(t);
+  const when = t => `${india(t, {weekday: 'long'})} ${india(t, {day: 'numeric', month: 'long'})}, ${india(t, {hour: 'numeric', minute: '2-digit', hour12: true}).replace(':00', '').toUpperCase()}`;
+  function nextLine(){
+    const l = Object.values(SERIES).filter(S => S.on && S.next), t = Math.min(...l.map(S => S.next)), who = l.filter(S => S.next === t).map(S => S.short);
+    if (!who.length) return '';
+    return `New ${who.length > 1 ? 'stories' : 'story'} on ${when(t)} India time: ${who.length > 1 ? who.slice(0, -1).join(', ') + ' and ' + who[who.length - 1] : who[0]}.`;
+  }
   const cache = {};
   function load(key){
     const S = SERIES[key];
-    return cache[key] || (cache[key] = fetch(S.file).then(r => r.json()).then(l => C.shown ? C.shown(l) : l).then(l => l.filter(e => e && e.video)
+    return cache[key] || (cache[key] = fetch(S.file).then(r => r.json()).then(l => { S.next = nextOf(l); return l; }).then(l => C.shown ? C.shown(l) : l).then(l => l.filter(e => e && e.video)
       .map(e => ({...e, series: key, s: season(key, e), ep: key === 'whisker' ? e.n - (season(key, e) - 1) * 12 : e.n, url: url(key, e)}))
       .sort((a, b) => a.s - b.s || a.n - b.n)).catch(() => []));
   }
@@ -49,7 +59,7 @@
     return `<a class="ep" href="${esc(href)}"${ext}><span class="th"><img src="${esc(e.poster)}" alt="" loading="${opt.eager ? 'eager' : 'lazy'}" decoding="async">`
       + (x && x.c ? '<em class="seen">Watched</em>' : C.isNew && C.isNew(e) ? '<em class="new">New</em>' : '') + (e.len ? `<em>${esc(e.len)}</em>` : '')
       + (pct ? `<span class="pb"><i style="width:${pct.toFixed(1)}%"></i></span>` : '')
-      + `</span><b>${esc(e.title)}</b>${e.flagOff ? '<i class="tag" style="color:#c9bfff">Hidden · only admins see this</i>' : ''}${opt.tag ? `<i class="tag">${esc(opt.tag)}</i>` : ''}${sub ? `<small>${esc(sub)}</small>` : ''}</a>`;
+      + `</span><b>${esc(e.title)}</b>${e.flagOff ? `<i class="tag" style="color:#c9bfff">${e.dueAt ? 'Out ' + esc(when(e.dueAt)) : 'Hidden'} · only admins see this</i>` : ''}${opt.tag ? `<i class="tag">${esc(opt.tag)}</i>` : ''}${sub ? `<small>${esc(sub)}</small>` : ''}</a>`;
   }
   /* "Superstitions · S2 E4": the short label shown on Continue watching and History cards */
   const tag = e => `${SERIES[e.series].short} · ${C.epTag(e.series, e.s, e.ep)}`;
@@ -58,5 +68,5 @@
   /* <span data-age="whisker"></span> shows the age guide of that series' first season (config.js AGES) */
   const ages = () => document.querySelectorAll('[data-age]').forEach(n => { n.textContent = C.ageLabel(n.dataset.age); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ages); else ages();
-  window.WOTW_BROWSE = {SERIES, load, card, esc, mmss, tag, newCount};
+  window.WOTW_BROWSE = {SERIES, load, card, esc, mmss, tag, newCount, nextLine};
 })();
