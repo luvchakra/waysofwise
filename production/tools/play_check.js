@@ -84,6 +84,12 @@ const site = spawn(process.execPath, [path.join(__dirname, 'tv_check.js'), '--se
     [p, f] = await fromCard(PC); await p.keyboard.press(' '); await soon(p); ok('on top: the space bar pauses', !(await state(f)).on); await f.evaluate(() => { location.replace('/account?mode=login'); }); ok('on top: the log-in page takes the whole window', await p.waitForURL(/\/account/).then(() => true, () => false) && !await framed(p), p.url()); await shut(p, 'on top, log-in'); });
   checks.push(async () => { const p = await page(PC, refuse); await p.goto(O + '/season?s=1#ep01'); await runs(p, true); const a = p.locator('#sug a[href*="series="]').first(); await a.evaluate(x => x.scrollIntoView()); await a.click(); const f = await inner(p); ok('opened from a link, then a suggestion: with sound, and the first one pauses', await loud(f) && !(await state(p)).on, [await state(f), await state(p)]);
     await p.goBack(); await soon(p); ok('and Back shows the first one, paused', !await framed(p) && path_(p) === '/season?s=1#ep01' && !(await state(p)).on, path_(p)); await shut(p, 'suggestion from a link'); });
+  // a file lost on the way (28 December 2026: a visitor's gate.js never came, and Home stayed empty): Home asks once more, and without gate.js it still works
+  for (const [file, times] of [['config.js', 1], ['gate.js', 1], ['gate.js', 9], ['browse.js', 1]]) for (const signed of [true, false]) checks.push(async () => { const p = await page(PHONE); let lost = 0;
+    await p.route(u => u.pathname === '/' + file, r => lost < times ? (lost++, r.fulfill({status: 403, body: ''})) : r.fallback()); await p.goto(O + (signed ? '/' : '/?out=1'));
+    const there = await p.waitForFunction(s => { const seen = q => [...document.querySelectorAll(q)].some(e => e.offsetHeight > 0); return s ? seen('#shelves a.ep') && !seen('.lp-only') : seen('main.lp-only') && !seen('.app-only'); }, signed).then(() => true, () => false);
+    if (file === 'config.js') p.errs = p.errs.filter(e => !/ageLabel/.test(e));   // browse.js, before config.js came the second time
+    ok(`Home, ${signed ? 'signed in' : 'signed out'}, ${file} lost ${times === 1 ? 'once' : 'for good'}: it shows as always`, there && lost > 0, {lost}); await shut(p, `Home without ${file}`); });
   // three at a time
   await Promise.all([0, 1, 2].map(async () => { while (checks.length) await checks.shift()(); }));
   await b.close(); console.log(`${n - bad} of ${n} checks passed`);
