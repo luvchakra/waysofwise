@@ -287,10 +287,13 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); pr
     for (const [form, v] of [['raw base64url', spki.subarray(12).toString('base64url')], ['hex', spki.subarray(12).toString('hex')], ['PEM', k.publicKey.export({type: 'spki', format: 'pem'})], ['SPKI base64', spki.toString('base64')]]){ set(v); ok(`the key works as ${form}`, (await ask(now())).status === 200); }
     ok('no signature: refused', (await ask()).status === 401); ok('another key: refused', (await ask(now(), pair().privateKey)).status === 401); ok('another request\'s signature: refused', (await ask(now(), k.privateKey, 'GET /api/other ')).status === 401);
     ok('6 minutes old: refused', (await ask(now() - 360)).status === 401); ok('4 minutes old: fine', (await ask(now() - 240)).status === 200); ok('dated ahead: refused', (await ask(now() + 200)).status === 401);
-    const r = await ask(now()), j = await r.json(), whole = v => v === null || Number.isInteger(v), nums = o => Object.values(o).every(v => typeof v === 'object' && v ? nums(v) : typeof v === 'string' || whole(v));
+    // addresses that can't be real are not counted, so these people get a made-up one for this one request
+    const move = (a, b) => S.psql(`update auth.users set email = replace(email, '@${a}', '@${b}') where email like '%@${a}' and email <> '${PEOPLE.boss}'`);
+    ok('test addresses are not counted', (await (await ask(now())).json()).accounts.total === +S.psql("select count(*) from public.profiles p join auth.users u on u.id = p.id where not p.is_admin and u.email_confirmed_at is not null and u.email not like '%.test'"));
+    move('example.test', 'made-up.local'); const r = await ask(now()); move('made-up.local', 'example.test'); const j = await r.json(), whole = v => v === null || Number.isInteger(v), nums = o => Object.values(o).every(v => typeof v === 'object' && v ? nums(v) : typeof v === 'string' || whole(v));
     ok('never kept by a cache', r.headers.get('cache-control') === 'no-store'); ok('the agreed fields', Object.keys(j).join() === 'asOf,episodes,accounts,activeViewers,episodesWatched,feedback,daily', Object.keys(j)); ok('whole numbers or null', nums(j));
     ok('8 series, adding up to the totals', j.episodes.series.length === 8 && ['live', 'planned'].every(x => j.episodes[x] > 0 && j.episodes[x] === j.episodes.series.reduce((a, s) => a + s[x], 0)), j.episodes);
-    ok('the same accounts as the database, without admins', j.accounts.total === +S.psql('select count(*) from public.profiles where not is_admin'), j.accounts); ok('the feedback Ravi sent', j.feedback.received === 1 && j.feedback.open === 1, j.feedback);
+    ok('the same accounts as the database: confirmed, without admins', j.accounts.total === +S.psql('select count(*) from public.profiles p join auth.users u on u.id = p.id where not p.is_admin and u.email_confirmed_at is not null') && j.accounts.total > 1, j.accounts); ok('the feedback Ravi sent', j.feedback.received === 1 && j.feedback.open === 1, j.feedback);
     ok('no emails or feedback text', !/@|moon/i.test(JSON.stringify(j)));
   });
 

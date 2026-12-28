@@ -20,14 +20,20 @@ alter table wonderapps_dashboard.excluded_emails enable row level security;  -- 
 revoke all on wonderapps_dashboard.excluded_emails from public, anon, authenticated, wonderapps_dashboard;
 
 -- ---------- who counts (the rules are explained in 040) ----------
+-- left_out: admins, addresses that can't be real, and our own accounts. Ids, so the portal's role can't read it.
+create or replace view wonderapps_dashboard.left_out as
+  select u.id as account_id from auth.users u left join public.profiles p on p.id = u.id
+  where coalesce(p.is_admin, false)
+    or exists (select 1 from public.admin_emails a where lower(a.email) = lower(u.email))
+    or coalesce(u.email, '') ~* '(@|\.)example\.(com|org|net)$|(@|\.)(example|test|invalid|localhost)$'
+    or exists (select 1 from wonderapps_dashboard.excluded_accounts x where x.account_id = u.id::text)
+    or exists (select 1 from wonderapps_dashboard.excluded_emails x where lower(u.email) ~ ('^(' || x.pattern || ')$'));
+revoke all on wonderapps_dashboard.left_out from public, anon, authenticated, wonderapps_dashboard;
+
 create or replace view wonderapps_dashboard.counted_members as
   select p.id, lower(u.email) as email, (u.email_confirmed_at at time zone 'Asia/Kolkata')::date as joined
   from public.profiles p join auth.users u on u.id = p.id
-  where u.email_confirmed_at is not null and not p.is_admin
-    and not exists (select 1 from public.admin_emails a where lower(a.email) = lower(u.email))
-    and coalesce(u.email, '') !~* '(@|\.)example\.(com|org|net)$|(@|\.)(example|test|invalid|localhost)$'
-    and not exists (select 1 from wonderapps_dashboard.excluded_accounts x where x.account_id = u.id::text)
-    and not exists (select 1 from wonderapps_dashboard.excluded_emails x where lower(u.email) ~ ('^(' || x.pattern || ')$'));
+  where u.email_confirmed_at is not null and not exists (select 1 from wonderapps_dashboard.left_out x where x.account_id = p.id);
 revoke all on wonderapps_dashboard.counted_members from public, anon, authenticated, wonderapps_dashboard;
 
 -- One row per counted member and episode. Minutes are the furthest point reached, so an estimate.
