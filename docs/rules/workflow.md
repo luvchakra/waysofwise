@@ -76,6 +76,15 @@ Kunal, 2026-12-14 (via Claude Duet, which works on Vedas Season 3 on its own bra
 - YouTube is https://www.youtube.com/@waysofwise, Instagram is https://www.instagram.com/thewaysofwise/. A new account goes on the site at once and
   WonderApps is told ([site.md](site.md#our-social-accounts-kunal-2026-12-27)). **Keep both accounts completely separate from WonderWorks**: no link, no mention. No individual's name.
 
+## Finished files go to Google Drive at once (Kunal, 2026-12-28)
+"Always save these in Google Drive as well as soon as the artifacts are generated." This holds for every session and every finished file:
+plans, guides, pictures, logos, listing texts and videos.
+- Save it in the private folder "The Ways of the Wise" as soon as it is made. Logos go in "3 Brand"; videos stay in their own folders
+  ("Live" and "Not live yet", see above). The folder's link is in project memory, not here, because this repository is public.
+- Search the folder first and replace the older file, so that there is only one copy.
+- Never put passwords, keys, test logins or any data about children or families there. Don't share the folder or any file in it.
+- Drive is a second copy. The file still goes where it belongs (R2, the project files, the repository), and videos never go in git.
+
 ## Talking to Kunal
 - Plain, short, full sentences; lead with the result or the question. Times in India time when you know it.
 - Updates: when Kunal asks for hourly updates, give them every hour until the work is done (he has asked for this
