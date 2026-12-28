@@ -5,7 +5,7 @@ from wos import extra10 as X
 
 EP = Episode(
     id='wos10', title='The Miracle Baba of Gully No. 7', subtitle='The Ways of Superstitions · Episode 10 · Season finale',
-    nugget='Ask "How do we know?" It\'s your superpower.',
+    nugget="Ta-da! Is it magic, or Dadi's kitchen?",
     nugget_sub="Kaalu's Rule #10. Don't just believe. Don't just disbelieve. Test.",
     source='', tod='night', rain=False, seed=10,
     quotes=[("Curcumin in turmeric is yellow in acid and turns red in alkaline lime (chuna).", "Curcumin, a natural pH indicator"),
