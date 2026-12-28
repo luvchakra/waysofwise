@@ -30,6 +30,28 @@ test("a database change that can lose data is found", () => {
   assert.equal(dataChange("revoke truncate on a from anon; create or replace function delete_mine() returns void as $$ delete from a $$ language sql;").length, 0);
 });
 
+test("only the wording of our emails may change without asking Kunal", () => {
+  const wording = JSON.parse(readFileSync(new URL("wording.json", import.meta.url), "utf8"));
+  // A new entry needs Kunal's yes.
+  assert.deepEqual(wording, ["subject", "html", "default_subject", "default_html"].map((c) => `email_templates.${c}`));
+  const asks = (sql) => dataChange(sql, wording).length > 0;
+  for (const sql of [
+    "update public.email_templates set html = replace(html, 'a', 'b'), default_html = replace(default_html, 'a', 'b') where kind = 'welcome';",
+    "insert into public.email_templates as t (kind, name, subject) values ('welcome', 'W', 'Please update; delete from x') on conflict (kind) do update set subject = excluded.subject, html = excluded.html;",
+  ]) assert.equal(asks(sql), false, sql);
+  for (const sql of [
+    "update public.email_templates set kind = 'x';",
+    "update public.email_templates set html = '', updated_by = null;",
+    "update public.email_settings set host = 'x';",
+    "update public.profiles set html = 'x';",
+    "delete from public.email_templates;",
+    "alter table public.email_templates drop column html;",
+    "update public.email_templates set html = ''; update public.profiles set role = 'x';",
+    "with t as (update public.email_templates set html = '' returning 1) update public.profiles set role = 'x';",
+    "with t as (delete from public.profiles returning 1) update public.email_templates set html = '';",
+  ]) assert.equal(asks(sql), true, sql);
+});
+
 test("a build is noticed while the gate still holds it", () => {
   const s = (state, description) => [{ context: "Vercel", state, description }];
   assert.deepEqual([buildState(s("pending", "Waiting for checks to complete")), buildState(s("success", "Deployment has completed")), buildState(s("pending", "Vercel is deploying your app"))], ["built", "built", "building"]);
