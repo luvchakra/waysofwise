@@ -22,10 +22,26 @@
 <script src="/source.js?v=20261227a"></script>
 <script src="config.js?v=20261226c"></script>
 <script src="gate.js?v=20261227a"></script>
-<script>if (!window.WOTW_GATE.in) document.documentElement.classList.add('out');</script>
 <script src="auth.js?v=20261227a"></script>
 <script src="progress.js?v=20261225a"></script>
 <script src="browse.js?v=20261225a"></script>
+<script>
+/* One of the files above can get lost on the way (a weak connection, a blocked request), and the page can't draw without them.
+   Ask once more for each missing one; without config.js the others started wrong, so then for all of them. document.write
+   keeps the order and holds the page until they are in. */
+(function(){
+  var need = {'config.js': 'WOTW', 'gate.js': 'WOTW_GATE', 'auth.js': 'WOTW_AUTH', 'progress.js': 'WOTW_PROG', 'browse.js': 'WOTW_BROWSE'}, all = !window.WOTW;
+  document.querySelectorAll('head script[src]').forEach(function(t){
+    var src = t.getAttribute('src'), name = need[src.split('?')[0]];
+    if (name && (all || !window[name])) document.write('<script src="' + src + '&again=1"><\/script>');
+  });
+})();
+</script>
+<script>
+/* still no gate.js: the page works all the same, only the way back to a remembered story is lost */
+if (!window.WOTW_GATE) window.WOTW_GATE = {in: !!(window.WOTW && WOTW.session && WOTW.session()), setNext: function(){}, pending: function(){ return ''; }, toLogin: function(){}};
+if (!window.WOTW_GATE.in) document.documentElement.classList.add('out');
+</script>
 <script src="freenote.js?v=20261226b" defer></script>
 <style>
 /* Home, for children and families: a friendly hello, three big character tiles, a bright "keep watching" card,
