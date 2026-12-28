@@ -90,6 +90,12 @@ const site = spawn(process.execPath, [path.join(__dirname, 'tv_check.js'), '--se
     const there = await p.waitForFunction(s => { const seen = q => [...document.querySelectorAll(q)].some(e => e.offsetHeight > 0); return s ? seen('#shelves a.ep') && !seen('.lp-only') : seen('main.lp-only') && !seen('.app-only'); }, signed).then(() => true, () => false);
     if (file === 'config.js') p.errs = p.errs.filter(e => !/ageLabel/.test(e));   // browse.js, before config.js came the second time
     ok(`Home, ${signed ? 'signed in' : 'signed out'}, ${file} lost ${times === 1 ? 'once' : 'for good'}: it shows as always`, there && lost > 0, {lost}); await shut(p, `Home without ${file}`); });
+  // the same on Search and every series page; a signed-out visitor whose gate.js comes the second time still goes to the log-in page
+  for (const [u, sel] of ['whisker', 'vedas', 'superstitions', 'science', 'english', 'computers', 'numbers', 'money'].map(x => ['/' + x, 'a.ep']).concat([['/search', '.chips button']])) checks.push(async () => { const p = await page(PHONE), lost = {};
+    await p.route(x => /^\/(gate|browse|search)\.js$/.test(x.pathname), r => { const f = new URL(r.request().url()).pathname; return lost[f] ? r.fallback() : (lost[f] = 1, r.fulfill({status: 403, body: ''})); }); await p.goto(O + u);
+    ok(`${u}, its scripts lost once: it shows as always`, await p.waitForSelector(sel).then(() => true, () => false) && lost['/browse.js'] && lost['/gate.js'], lost); await shut(p, `${u} with lost scripts`); });
+  checks.push(async () => { const p = await page(PHONE); let lost = 0; await p.route(x => x.pathname === '/gate.js', r => lost++ ? r.fallback() : r.fulfill({status: 403, body: ''})); await p.goto(O + '/whisker?out=1').catch(() => {});
+    ok('signed out, gate.js lost once: a series page still leads to the log-in page', await p.waitForURL(/\/account/).then(() => true, () => false), p.url()); await p.context().close(); });
   // three at a time
   await Promise.all([0, 1, 2].map(async () => { while (checks.length) await checks.shift()(); }));
   await b.close(); console.log(`${n - bad} of ${n} checks passed`);

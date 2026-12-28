@@ -219,8 +219,9 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   it too; `production/tools/crash_check.js` checks on every PR). The send-email function mails it; `supabase/031_error_alerts.sql`
   holds the limits: each problem once a day, at most 5 a day from browsers and 5 from the server. Switch: Admin → Email.
 - A report never says who the viewer is. No email when the database or the mailbox itself is down: the alert travels through them.
-- **A file lost on the way must not break Home** (2026-12-28, the first real alert: `gate.js` never arrived). `index.html` asks once more for each
-  shared script that is missing, and works without `gate.js`. A new shared script that Home can't draw without goes in that list; `play_check.js` tests it.
+- **A file lost on the way must not break a page** (2026-12-28, the first real alert: `gate.js` never arrived). Home, Search and every series
+  page ask once more for each shared script that is missing (the same lines in each, a new series page too), and Home works without `gate.js`. A new
+  shared script these pages can't draw without goes in that list; `play_check.js` tests it.
 
 ## Who gets the owner's emails (2026-12-27)
 - Kunal: "if I update the email address there, the recipient should change". New user, crash and feedback alerts go to the addresses set in the
