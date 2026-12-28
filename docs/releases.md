@@ -48,7 +48,11 @@ itself. Spending money and messaging people are still asked first, before the wo
 - The yes covers those very files: editing one asks again.
 - SQL that only adds needs no answer. Rights and function names don't count. These do: `do $$ … $$` blocks, an `update` of a column the same
   file didn't add, and an insert that overwrites rows already there (`on conflict do update`), also inside a function
-  that the same file creates and runs. Email templates are such inserts, so a file that changes one asks.
+  that the same file creates and runs.
+- **Changing only the wording of our emails needs no yes** (Kunal, 2026-12-28, in the WonderApps chat). Keep such a change in an SQL
+  file of its own; anything else in the file that can lose stored data still asks. The check doesn't know this yet: email templates are
+  inserts that overwrite, so it still goes red and asks. WonderApps is changing it. Until that reaches us, a red check still holds the
+  file: don't merge it, run it by hand or word the SQL to get past the check.
 - **The check can't see what a function already in the database does.** When a new SQL file calls one that could change or remove stored
   rows, say so in the PR and wait for Kunal's yes before running it.
 
