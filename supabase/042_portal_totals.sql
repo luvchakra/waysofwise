@@ -1,6 +1,6 @@
 -- 042: the totals the WonderApps portal shows for this site (Kunal, 2026-12-28). Safe to run more than once.
--- * Totals only, India days, nothing about one account or a child. The portal's role reads the five views below and
---   new_members_by_source (040). What was never recorded is left out or null, never 0; a day without a row had none.
+-- * Totals only, India days, nothing about one account or a child. The portal's role reads the five views below,
+--   new_members_by_source (040) and left_out_check. What was never recorded is left out or null, never 0; a day without a row had none.
 -- * counted_members says who counts, once, for these views and for GET /api/stats (site_stats, first in 032).
 -- * Its login and password are set straight in the database, never here.
 alter role wonderapps_dashboard set default_transaction_read_only = on;
@@ -11,29 +11,30 @@ alter role wonderapps_dashboard connection limit 5;
 revoke execute on function public.my_account(), public.is_member(), public.is_admin() from public;
 grant execute on function public.my_account(), public.is_member(), public.is_admin() to anon, authenticated, service_role;
 
--- Our own accounts to leave out, as patterns that match the whole email, so a later "+something" account is left out too.
+-- Our own addresses to leave out, as LIKE patterns in lower case, so a later "+something" account is left out too.
 -- Filled in straight in the database, never in a file. Nobody but the owner can read it.
-create table if not exists wonderapps_dashboard.excluded_emails (
-  pattern text primary key, note text, added_at timestamptz not null default now()
-);
-alter table wonderapps_dashboard.excluded_emails enable row level security;  -- no policies on purpose
-revoke all on wonderapps_dashboard.excluded_emails from public, anon, authenticated, wonderapps_dashboard;
+create table if not exists wonderapps_dashboard.own_addresses (pattern text primary key);
+alter table wonderapps_dashboard.own_addresses enable row level security;  -- no policies on purpose
+revoke all on wonderapps_dashboard.own_addresses from public, anon, authenticated, wonderapps_dashboard;
 
 -- ---------- who counts (the rules are explained in 040) ----------
--- left_out: admins, addresses that can't be real, and our own accounts. Ids, so the portal's role can't read it.
+-- left_out: one row per account that is an admin, has an address that can't be real, or is our own (the same names in all of
+-- WonderApps' apps). It holds ids, so the portal's role can't read it. Every view starts from the accounts not in it.
 create or replace view wonderapps_dashboard.left_out as
-  select u.id as account_id from auth.users u left join public.profiles p on p.id = u.id
-  where coalesce(p.is_admin, false)
-    or exists (select 1 from public.admin_emails a where lower(a.email) = lower(u.email))
-    or coalesce(u.email, '') ~* '(@|\.)example\.(com|org|net)$|(@|\.)(example|test|invalid|localhost)$'
-    or exists (select 1 from wonderapps_dashboard.excluded_accounts x where x.account_id = u.id::text)
-    or exists (select 1 from wonderapps_dashboard.excluded_emails x where lower(u.email) ~ ('^(' || x.pattern || ')$'));
+  select x.id, x.kind from (
+    select u.id::text as id, case
+      when coalesce(p.is_admin, false) or exists (select 1 from public.admin_emails a where lower(a.email) = lower(u.email)) then 'admin'
+      when u.email ~* '(@|\.)example\.(com|org|net)$|(@|\.)(example|test|invalid|localhost)$' then 'test address'
+      when exists (select 1 from wonderapps_dashboard.own_addresses o where lower(u.email) like o.pattern) then 'own address'
+      when exists (select 1 from wonderapps_dashboard.excluded_accounts e where e.account_id = u.id::text) then 'on the list' end as kind
+    from auth.users u left join public.profiles p on p.id = u.id) x
+  where x.kind is not null;
 revoke all on wonderapps_dashboard.left_out from public, anon, authenticated, wonderapps_dashboard;
 
 create or replace view wonderapps_dashboard.counted_members as
   select p.id, lower(u.email) as email, (u.email_confirmed_at at time zone 'Asia/Kolkata')::date as joined
   from public.profiles p join auth.users u on u.id = p.id
-  where u.email_confirmed_at is not null and not exists (select 1 from wonderapps_dashboard.left_out x where x.account_id = p.id);
+  where u.email_confirmed_at is not null and not exists (select 1 from wonderapps_dashboard.left_out x where x.id = p.id::text);
 revoke all on wonderapps_dashboard.counted_members from public, anon, authenticated, wonderapps_dashboard;
 
 -- One row per counted member and episode. Minutes are the furthest point reached, so an estimate.
@@ -124,6 +125,16 @@ revoke all on wonderapps_dashboard.new_members_by_source, wonderapps_dashboard.d
   wonderapps_dashboard.totals_now, wonderapps_dashboard.weekly_retention, wonderapps_dashboard.signup_steps from public, anon, authenticated;
 grant select on wonderapps_dashboard.new_members_by_source, wonderapps_dashboard.daily_totals, wonderapps_dashboard.active_accounts,
   wonderapps_dashboard.totals_now, wonderapps_dashboard.weekly_retention, wonderapps_dashboard.signup_steps to wonderapps_dashboard;
+
+-- The portal says "Includes test accounts" unless this is there and empty: it names tables the portal's role reads directly with no
+-- account left out. Ours reads finished views only.
+create or replace view wonderapps_dashboard.left_out_check as
+  select format('%I.%I', n.nspname, c.relname) as table_name
+  from pg_catalog.pg_policy p join pg_catalog.pg_class c on c.oid = p.polrelid join pg_catalog.pg_namespace n on n.oid = c.relnamespace
+  where p.polname = 'wonderapps_dashboard_read' and pg_catalog.pg_get_expr(p.polqual, p.polrelid) = 'true'
+    and coalesce(pg_catalog.obj_description(p.oid, 'pg_policy'), '') <> 'no accounts here';
+revoke all on wonderapps_dashboard.left_out_check from public, anon, authenticated;
+grant select on wonderapps_dashboard.left_out_check to wonderapps_dashboard;
 
 -- ---------- GET /api/stats: as in 032, now with the same people ----------
 create or replace function public.site_stats() returns jsonb

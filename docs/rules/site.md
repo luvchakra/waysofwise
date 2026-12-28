@@ -246,8 +246,8 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   schema `wonderapps_dashboard`: `daily_totals`, `active_accounts`, `totals_now`, `weekly_retention`, `signup_steps`. Totals and India days
   only, never one account or a child. Something we don't record is left out or null, never 0.
 - `counted_members` says who counts, for these views and `/api/stats`: a confirmed account that isn't an admin, a test address or one of our
-  own (all three: `left_out`). Our own go in `excluded_accounts` (ids) or `excluded_emails` (patterns), straight in the database, never in a file. A new series also goes in `counted_watching`.
-- The portal's role `wonderapps_dashboard` can read those six views and none of our tables. Its login and password are set straight in the
+  own (all three: `left_out`). Our own go in `excluded_accounts` (ids) or `own_addresses` (LIKE patterns), straight in the database, never in a file. A new series also goes in `counted_watching`.
+- The portal's role `wonderapps_dashboard` can read those six views, `left_out_check` (must stay empty) and none of our tables. Its login and password are set straight in the
   database, never in a file or a chat. A new function a visitor may start needs `revoke ... from public`, or that role can start it too.
 - Known limit: Supabase opens its own `net` schema (two tables, 12 functions that send web requests) to every role, and we can't close it.
 

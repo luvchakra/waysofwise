@@ -232,9 +232,9 @@ insert into public.activity_days (user_id, day, plays) select id, (now() at time
 select t.is('an old day stays out of the last 30, and a quiet day after it is a real 0', (t.stat('{episodesWatched,last30d}')::int
   = (select sum(plays) from public.activity_days a join public.profiles p on p.id = a.user_id where not p.is_admin) - 7)::text || t.stat('{daily,60,episodesWatched}'), 'true0');
 select t.is('no names, emails or feedback text', (public.site_stats()::text ~ '@|asha|ravi|cats')::text, 'false');
-insert into wonderapps_dashboard.excluded_emails (pattern) values ('ravi(\+[^@]*)?@made-up\.local');
+insert into wonderapps_dashboard.own_addresses values ('ravi@made-up.local'), ('ravi+%@made-up.local');
 select t.is('an account on our own list is not counted', t.stat('{accounts,total}'), '1');
-delete from wonderapps_dashboard.excluded_emails;
+delete from wonderapps_dashboard.own_addresses;
 update auth.users set email = replace(email, 'made-up.local', 'example.test') where email like '%@made-up.local';
 
 -- ---------- where new members come from ----------
@@ -285,7 +285,7 @@ select t.is('the agreed columns', (select string_agg(column_name || ' ' || data_
   'day date, source text, medium text, campaign text, landing text, members integer');
 select t.is('and is refused on the records themselves', t.portal('select count(*)::text from public.member_sources'), '42501');
 select t.is('and on every other table and view', (select string_agg(c.oid::regclass::text, ', ') from pg_class c join pg_namespace n on n.oid = c.relnamespace where c.relkind in ('r', 'v', 'm', 'p')
-  and n.nspname in ('public', 'auth', 'vault', 'wonderapps_dashboard') and c.relname <> all (array['new_members_by_source', 'daily_totals', 'active_accounts', 'totals_now', 'weekly_retention', 'signup_steps']) and has_table_privilege('wonderapps_dashboard', c.oid, 'select')), null);
+  and n.nspname in ('public', 'auth', 'vault', 'wonderapps_dashboard') and c.relname <> all (array['new_members_by_source', 'daily_totals', 'active_accounts', 'totals_now', 'weekly_retention', 'signup_steps', 'left_out_check']) and has_table_privilege('wonderapps_dashboard', c.oid, 'select')), null);
 select t.is('it can''t ask who an account is, and starts only what every visitor may see', (select string_agg(p.proname, ', ' order by p.proname) from pg_proc p where p.pronamespace = 'public'::regnamespace
   and p.prorettype <> 'trigger'::regtype and has_function_privilege('wonderapps_dashboard', p.oid, 'execute')), 'feedback_button, get_paywall, robot_key');
 select t.is('read-only unless asked, 8 seconds, 5 connections', (select array_to_string(rolconfig, ' ') || ' ' || rolconnlimit from pg_roles where rolname = 'wonderapps_dashboard'), 'default_transaction_read_only=on statement_timeout=8s 5');
@@ -297,7 +297,7 @@ select t.is('a deleted account takes its record with it', (select count(*)::text
 create function t.day(n int) returns date language sql as $$ select date_trunc('week', now() at time zone 'Asia/Kolkata')::date - 14 + n $$;
 create function t.noon(n int) returns timestamptz language sql as $$ select (t.day(n) + time '12:00') at time zone 'Asia/Kolkata' $$;
 insert into auth.users (email, email_confirmed_at, raw_app_meta_data) select e, t.noon(0), '{"provider":"email"}' from unnest(array['p1@made-up.local', 'p2@made-up.local', 'own+x@made-up.local']) e;
-insert into wonderapps_dashboard.excluded_emails (pattern) values ('own(\+[^@]*)?@made-up\.local');
+insert into wonderapps_dashboard.own_addresses values ('own+%@made-up.local');
 insert into public.watch_progress (user_id, episode_id, position_s, duration_s, completed, plays, first_watched_at, last_watched_at)
   select u.id, x.ep, 60, 120, x.done, 1, t.noon(x.n), t.noon(x.n) from auth.users u, (values ('ep01', true, 0), ('sci02', false, 7)) x(ep, done, n) where u.email like any (array['p1@%', 'own+x@%']);
 insert into public.activity_days (user_id, day, plays, hi_plays) select u.id, t.day(n), 2, 1 from auth.users u, unnest(array[0, 7]) n where u.email like any (array['p1@%', 'own+x@%']);
@@ -310,9 +310,12 @@ select t.is('totals now', t.portal('select string_agg(concat_ws('' '', metric, n
   'accounts 2, episodes_finished science 0, episodes_finished whisker 1, episodes_started science 1, episodes_started whisker 1, open_feedback 0, plan free 2, watch_minutes science 1, watch_minutes whisker 2');
 select t.is('who came back, by week of joining', t.portal('select string_agg(week || '' '' || active || ''/'' || size, '', '' order by week) from wonderapps_dashboard.weekly_retention'), '0 1/2, 1 1/2, 2 0/2');
 select t.is('steps after joining', t.portal('select string_agg(step || '' '' || value, '', '' order by step) from wonderapps_dashboard.signup_steps'), '1 2, 2 1, 3 1, 4 1');
+select t.is('who is left out, and why', (select string_agg(u.email || ' ' || l.kind, ', ' order by u.email) from wonderapps_dashboard.left_out l join auth.users u on u.id::text = l.id where u.email ~ '^(boss|own|gita)'), 'boss@example.test admin, own+x@made-up.local own address');
+select t.is('the portal finds no table read without leaving them out', t.portal('select count(*)::text from wonderapps_dashboard.left_out_check'), '0');
+select t.is('and can''t read who they are', t.portal('select count(*)::text from wonderapps_dashboard.left_out') || t.portal('select count(*)::text from wonderapps_dashboard.own_addresses'), '4250142501');
 select t.is('all six say nothing of who', (select string_agg(table_name || '.' || column_name, ', ') from information_schema.columns where table_schema = 'wonderapps_dashboard'
   and table_name in ('new_members_by_source', 'daily_totals', 'active_accounts', 'totals_now', 'weekly_retention', 'signup_steps') and column_name ~ 'id$|email|name|account'), null);
-delete from wonderapps_dashboard.excluded_emails;
+delete from wonderapps_dashboard.own_addresses;
 delete from auth.users where email like '%@made-up.local';
 
 -- ---------- emails load nothing from the web ----------
