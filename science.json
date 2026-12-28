@@ -120,6 +120,36 @@
   "video": "wos08.mp4"
  },
  {
+  "id": "wos09",
+  "added": "2027-01-03T04:30:00Z",
+  "n": 9,
+  "title": "Don't Call Him Ullu",
+  "len": "2:53",
+  "src": "/season?series=superstitions&s=1#wos09",
+  "poster": "img/science/ep09.webp",
+  "blurb": "An owl lands on the roof and Pappu Chacha calls it a bad omen. Then Lallan comes up the stairs with a net. Kaalu's Lab shows how an owl hears in the dark, and Tara finds out who pays when people believe a scary story.",
+  "nugget": "Hoo-hoo! Who is the smartest one on this roof?",
+  "source": "Barn owl hearing and diet studies; Audubon; Wildlife (Protection) Act, 1972; TRAFFIC India on the illegal owl trade",
+  "season": 1,
+  "page": "/season?series=superstitions&s=1",
+  "video": "wos09.mp4"
+ },
+ {
+  "id": "wos10",
+  "added": "2027-01-10T04:30:00Z",
+  "n": 10,
+  "title": "The Miracle Baba of Gully No. 7",
+  "len": "2:58",
+  "src": "/season?series=superstitions&s=1#wos10",
+  "poster": "img/science/ep10.webp",
+  "blurb": "A baba in orange robes makes a lemon bleed and walks on fire, and the gully reaches for its savings. Tara opens Dadi's kitchen cupboard and holds a Science Mela of her own.",
+  "nugget": "Ta-da! Is it magic, or Dadi's kitchen?",
+  "source": "Curcumin as a natural pH indicator; the physics of firewalking; Article 51A(h), Constitution of India; Jawaharlal Nehru, The Discovery of India (1946)",
+  "season": 1,
+  "page": "/season?series=superstitions&s=1",
+  "video": "wos10.mp4"
+ },
+ {
   "id": "wos11",
   "added": "2026-12-12T18:07:56Z",
   "n": 1,

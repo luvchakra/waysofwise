@@ -53,6 +53,8 @@ them curious. It should be fun and not very serious." Titles that were already f
 | wos06 | Don't Sleep Facing North | Your bed is not a compass. Snore any way you like! |  | Science-y words don't make a claim science. Ask for the measurement. |
 | wos07 | The Crow Who Ordered Samosas | Caw! Did somebody say samosas? |  | With enough chances, coincidences are guaranteed. |
 | wos08 | The Great Eclipse Lockdown | Special glasses on your eyes. Pickles are fine! |  | Fear the real risk, not the imaginary one. |
+| wos09 | Don't Call Him Ullu | Hoo-hoo! Who is the smartest one on this roof? |  | A superstition isn't harmless if someone else pays the price. |
+| wos10 | The Miracle Baba of Gully No. 7 | Ta-da! Is it magic, or Dadi's kitchen? |  | Ask "How do we know?" It's your superpower. |
 | wos11 | Seven Years for One Mirror | Crash! Fetch the broom, not the bad luck. |  | Keep the useful advice. Drop the scary story. |
 | wos12 | The Left Eye Alert | Twitch, twitch. How many cups of chai was that? |  | Check the boring explanation first. |
 | wos13 | Pair Mat Hilao | Jiggle, jiggle! Look, the money is still here. |  | Good manners don't need scary stories. |
