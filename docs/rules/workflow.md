@@ -16,7 +16,8 @@ Kunal's standing rules for how work is done. Dates are when he said it.
 - In a PR: `Fixes WISE-12` closes the ticket once it is live, `Refs WISE-12` only comments, and `Founder check:` with steps, one per
   line, is a note for Kunal that holds nothing. **Only a database change that can lose stored data waits for Kunal** (2026-12-27: "remove
   all these dependencies on me, unless it can destroy the website"): open the PR first, and neither merge it nor run its SQL on the live
-  database until its check "Stored data" is green ([releases.md](../releases.md#when-kunal-is-asked)). Spending money and messaging people
+  database until its check "Stored data" is green ([releases.md](../releases.md#when-kunal-is-asked)). Changing only the
+  wording of our emails needs no yes (Kunal, 2026-12-28), but until WonderApps updates that check it still stops them, and a red check holds. Spending money and messaging people
   still go to them first. Ticket numbers only: never put a ticket's text in the repository or a PR, both are public.
 
 ## Branches (several sessions work at once, including Claude Duet)
