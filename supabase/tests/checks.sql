@@ -219,17 +219,23 @@ select t.is('every admin report opens', t.run('boss@example.test', $$select (pub
   and public.admin_email_settings() is not null and public.admin_email_templates() is not null and public.admin_app_settings() is not null and public.admin_voice_settings() is not null)::text$$), 'true');
 
 -- ---------- the numbers for the WonderApps dashboard ----------
+-- (addresses that can't be real are not counted, so asha and ravi get a made-up one while these run)
+update auth.users set email = replace(email, 'example.test', 'made-up.local') where email like any (array['asha@%', 'ravi@%', 'unconfirmed@%']);
 create function t.stat(path text) returns text language sql as $$ select public.site_stats() #>> path::text[] $$;
-select t.is('the dashboard counts viewers, not admins', t.stat('{accounts,total}') || t.stat('{activeViewers,d7}') || t.stat('{activeViewers,d30}'), '322');
+select t.is('the dashboard counts confirmed viewers, not admins', t.stat('{accounts,total}') || t.stat('{activeViewers,d7}') || t.stat('{activeViewers,d30}'), '222');
 select t.is('and their plays only', t.stat('{episodesWatched,total}'), (select sum(plays)::text from public.activity_days a join public.profiles p on p.id = a.user_id where not p.is_admin));
 select t.is('feedback received and open', t.stat('{feedback,received}') || ' ' || t.stat('{feedback,open}'), '10 10');
 select t.is('90 India days, today last', jsonb_array_length(public.site_stats()->'daily') || ' ' || t.stat('{daily,89,day}'), '90 ' || (now() at time zone 'Asia/Kolkata')::date);
-select t.is('today''s row is counted', t.stat('{daily,89,newAccounts}') || t.stat('{daily,89,activeViewers}'), '32');
+select t.is('today''s row is counted', t.stat('{daily,89,newAccounts}') || t.stat('{daily,89,activeViewers}'), '22');
 select t.is('days before anything was recorded say null, not 0', ((public.site_stats()->'daily'->0) - 'day')::text, '{"newAccounts": null, "activeViewers": null, "episodesWatched": null}');
-insert into public.activity_days (user_id, day, plays) select id, (now() at time zone 'Asia/Kolkata')::date - 40, 7 from auth.users where email = 'asha@example.test';
+insert into public.activity_days (user_id, day, plays) select id, (now() at time zone 'Asia/Kolkata')::date - 40, 7 from auth.users where email = 'asha@made-up.local';
 select t.is('an old day stays out of the last 30, and a quiet day after it is a real 0', (t.stat('{episodesWatched,last30d}')::int
   = (select sum(plays) from public.activity_days a join public.profiles p on p.id = a.user_id where not p.is_admin) - 7)::text || t.stat('{daily,60,episodesWatched}'), 'true0');
 select t.is('no names, emails or feedback text', (public.site_stats()::text ~ '@|asha|ravi|cats')::text, 'false');
+insert into wonderapps_dashboard.excluded_emails (pattern) values ('ravi(\+[^@]*)?@made-up\.local');
+select t.is('an account on our own list is not counted', t.stat('{accounts,total}'), '1');
+delete from wonderapps_dashboard.excluded_emails;
+update auth.users set email = replace(email, 'made-up.local', 'example.test') where email like '%@made-up.local';
 
 -- ---------- where new members come from ----------
 create function t.src(who text) returns text language sql as $$ select concat_ws('|', s.source, s.medium, s.campaign, s.landing) from public.member_sources s join auth.users u on u.id = s.user_id where u.email = who $$;
@@ -279,9 +285,35 @@ select t.is('the agreed columns', (select string_agg(column_name || ' ' || data_
   'day date, source text, medium text, campaign text, landing text, members integer');
 select t.is('and is refused on the records themselves', t.portal('select count(*)::text from public.member_sources'), '42501');
 select t.is('and on every other table and view', (select string_agg(c.oid::regclass::text, ', ') from pg_class c join pg_namespace n on n.oid = c.relnamespace where c.relkind in ('r', 'v', 'm', 'p')
-  and n.nspname in ('public', 'auth', 'vault', 'wonderapps_dashboard') and c.relname <> 'new_members_by_source' and has_table_privilege('wonderapps_dashboard', c.oid, 'select')), null);
+  and n.nspname in ('public', 'auth', 'vault', 'wonderapps_dashboard') and c.relname <> all (array['new_members_by_source', 'daily_totals', 'active_accounts', 'totals_now', 'weekly_retention', 'signup_steps']) and has_table_privilege('wonderapps_dashboard', c.oid, 'select')), null);
+select t.is('it can''t ask who an account is, and starts only what every visitor may see', (select string_agg(p.proname, ', ' order by p.proname) from pg_proc p where p.pronamespace = 'public'::regnamespace
+  and p.prorettype <> 'trigger'::regtype and has_function_privilege('wonderapps_dashboard', p.oid, 'execute')), 'feedback_button, get_paywall, robot_key');
+select t.is('read-only unless asked, 8 seconds, 5 connections', (select array_to_string(rolconfig, ' ') || ' ' || rolconnlimit from pg_roles where rolname = 'wonderapps_dashboard'), 'default_transaction_read_only=on statement_timeout=8s 5');
 delete from auth.users where email like 's_@made-up.local';
 select t.is('a deleted account takes its record with it', (select count(*)::text from public.member_sources), '0');
+
+-- ---------- the other totals for the portal ----------
+-- p1 joined two Mondays ago, watched then and again a week later; p2 joined that day and only looked; own+x is one of ours
+create function t.day(n int) returns date language sql as $$ select date_trunc('week', now() at time zone 'Asia/Kolkata')::date - 14 + n $$;
+create function t.noon(n int) returns timestamptz language sql as $$ select (t.day(n) + time '12:00') at time zone 'Asia/Kolkata' $$;
+insert into auth.users (email, email_confirmed_at, raw_app_meta_data) select e, t.noon(0), '{"provider":"email"}' from unnest(array['p1@made-up.local', 'p2@made-up.local', 'own+x@made-up.local']) e;
+insert into wonderapps_dashboard.excluded_emails (pattern) values ('own(\+[^@]*)?@made-up\.local');
+insert into public.watch_progress (user_id, episode_id, position_s, duration_s, completed, plays, first_watched_at, last_watched_at)
+  select u.id, x.ep, 60, 120, x.done, 1, t.noon(x.n), t.noon(x.n) from auth.users u, (values ('ep01', true, 0), ('sci02', false, 7)) x(ep, done, n) where u.email like any (array['p1@%', 'own+x@%']);
+insert into public.activity_days (user_id, day, plays, hi_plays) select u.id, t.day(n), 2, 1 from auth.users u, unnest(array[0, 7]) n where u.email like any (array['p1@%', 'own+x@%']);
+select t.is('totals by day', t.portal('select string_agg(concat_ws('' '', day - (select min(day) from wonderapps_dashboard.daily_totals), metric, nullif(series, ''''), value), '', '' order by day, metric) from wonderapps_dashboard.daily_totals where metric not in (''feedback'')'),
+  '0 episodes_started whisker 1, 0 plays 2, 0 plays_hindi 1, 0 signups 2, 7 episodes_started science 1, 7 plays 2, 7 plays_hindi 1');
+select t.is('200 days of active accounts, today last', t.portal('select count(*) || '' '' || max(day) from wonderapps_dashboard.active_accounts'), '200 ' || (now() at time zone 'Asia/Kolkata')::date);
+select t.is('active in 1, 7 and 30 days', t.portal(format('select string_agg(d1 || '' '' || d7 || '' '' || d30, '', '' order by day) from wonderapps_dashboard.active_accounts where day in (%L, %L, %L)', t.day(6), t.day(7), t.day(13))), '0 1 1, 1 1 1, 0 1 1');
+select t.is('the first day with a number is the first recorded day', (select min(day)::text from wonderapps_dashboard.active_accounts where d7 is not null), (select min(day)::text from public.activity_days));
+select t.is('totals now', t.portal('select string_agg(concat_ws('' '', metric, nullif(label, ''''), value::float), '', '' order by metric, label) from wonderapps_dashboard.totals_now where metric <> ''site_errors_7d'''),
+  'accounts 2, episodes_finished science 0, episodes_finished whisker 1, episodes_started science 1, episodes_started whisker 1, open_feedback 0, plan free 2, watch_minutes science 1, watch_minutes whisker 2');
+select t.is('who came back, by week of joining', t.portal('select string_agg(week || '' '' || active || ''/'' || size, '', '' order by week) from wonderapps_dashboard.weekly_retention'), '0 1/2, 1 1/2, 2 0/2');
+select t.is('steps after joining', t.portal('select string_agg(step || '' '' || value, '', '' order by step) from wonderapps_dashboard.signup_steps'), '1 2, 2 1, 3 1, 4 1');
+select t.is('all six say nothing of who', (select string_agg(table_name || '.' || column_name, ', ') from information_schema.columns where table_schema = 'wonderapps_dashboard'
+  and table_name in ('new_members_by_source', 'daily_totals', 'active_accounts', 'totals_now', 'weekly_retention', 'signup_steps') and column_name ~ 'id$|email|name|account'), null);
+delete from wonderapps_dashboard.excluded_emails;
+delete from auth.users where email like '%@made-up.local';
 
 -- ---------- emails load nothing from the web ----------
 select t.is('no email template loads anything, saved or default', (select coalesce(string_agg(kind, ','), 'none') from public.email_templates
