@@ -20,11 +20,11 @@
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="site.css">
 <script src="/source.js?v=20261227a"></script>
-<script src="config.js?v=20261226c"></script>
+<script src="config.js?v=20261228a"></script>
 <script src="gate.js?v=20261227a"></script>
 <script src="auth.js?v=20261227a"></script>
 <script src="progress.js?v=20261225a"></script>
-<script src="browse.js?v=20261225a"></script>
+<script src="browse.js?v=20261228a"></script>
 <script>
 /* One of the files above can get lost on the way (a weak connection, a blocked request), and the page can't draw without them.
    Ask once more for each missing one; without config.js the others started wrong, so then for all of them. document.write
@@ -224,7 +224,7 @@ html.out body{padding-bottom:0}
 <section class="tell" aria-label="Share with a friend"><span class="em" aria-hidden="true">💌</span><div><h2>Share with a friend</h2><p>Know a family who'd enjoy these stories? Send them a quick note.</p><div class="sb"><button type="button" class="go1" id="shr2">✨ Share</button><button type="button" class="wa" id="wa">WhatsApp</button><button type="button" class="cp" id="cp">Copy link</button></div></div></section>
  <section class="getapp" data-install-box hidden aria-label="Get the app"><img src="img/app/icon-192.png" alt="" width="64" height="64"><div><h2>Get the app</h2><p>Put Whisker and friends on your home screen. One tap, no app store.</p><button type="button" class="ib" data-install>Install app</button></div></section>
  <div id="shelves"></div>
- <p class="bye">New stories arrive every week. Come back soon!<br><a href="/feedback">Got an idea or a problem? Tell us</a></p>
+ <p class="bye"><span id="next">Come back soon!</span><br><a href="/feedback">Got an idea or a problem? Tell us</a></p>
  <p class="freeline" data-free>Free for everyone until 31 March 2027. Any payment plans will be published after that. <a href="/feedback">Feedback is welcome</a>.</p>
 </main>
 <main class="lp lp-only" id="landing">
@@ -308,6 +308,7 @@ const TITLE = {whisker: "Whisker's stories", vedas: "Baba & Baby's stories", sci
 /* placeholders keep the page from jumping while the lists load */
 $('shelves').innerHTML = KEYS.map(k => `<section class="shelf ${CL[k]}" id="sh-${k}"><a class="shead" href="${B.SERIES[k].page}"><span class="av"></span><span><h2>${esc(TITLE[k])}</h2><small>&nbsp;</small></span><span class="more">See all</span></a><div class="row">${'<span class="ep"><span class="th"></span></span>'.repeat(6)}</div></section>`).join('');
 const draw = lists => {
+ const nx = B.nextLine(); if (nx) $('next').textContent = nx;   // only when a finished story is waiting for its Sunday
  const all = {}; lists.forEach(l => l.forEach(e => all[e.id] = e));
  lists.forEach((l, i) => {
   const k = KEYS[i], S = B.SERIES[k], el = $('sh-' + k);

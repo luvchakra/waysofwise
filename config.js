@@ -100,7 +100,9 @@ window.WOTW = {
   /* Feature flags (switched on the admin page, Settings tab). An episode with
      "flag": "<key>" in its series list is shown only to admins until that flag is on; a flag the database doesn't
      know, or can't be asked about, counts as off. /api/video applies the same rule, so this only decides the lists.
-     C.shown(list) -> Promise of the episodes this viewer may see; admins get every one, flagged-off ones marked flagOff. */
+     C.shown(list) -> Promise of the episodes this viewer may see; admins get every one, flagged-off ones marked flagOff.
+     An episode whose "added" time is still to come is hidden the same way until that moment (Sunday releases: Kunal,
+     2026-12-28, "every Sunday morning 10 am"); it needs no flag, and admins see it marked flagOff and dueAt. */
   var FLAGS = null;
   C.flags = function(){
     return FLAGS || (FLAGS = fetch(C.SUPABASE_URL + '/rest/v1/rpc/feature_flags', {method: 'POST', cache: 'no-store',
@@ -145,8 +147,15 @@ window.WOTW = {
   C.ageFrom = function(series, n){ var a = C.AGES[series] || []; return a[(n || 1) - 1] || a[a.length - 1] || 0; };
   C.ageLabel = function(series, n){ var a = C.ageFrom(series, n); return a ? 'Ages ' + a + '+' : ''; };
   C.isAdminViewer = function(){ var t = session() && C.tier(); return !!(t && t.k === 'admin'); };
+  C.dueAt = function(e, now){ var t = Date.parse(e && e.added || ''); return t > (now || Date.now()) ? t : 0; };
   C.shown = function(list){
     list = Array.isArray(list) ? list : [];
+    var boss = C.isAdminViewer();
+    list = list.map(function(e){
+      var t = C.dueAt(e); if (!t) return e;
+      if (!boss) return null;
+      var d = {}; for (var k in e) d[k] = e[k]; delete d.flag; d.flagOff = true; d.dueAt = t; return d;
+    }).filter(Boolean);
     if (!list.some(function(e){ return e && e.flag; })) return Promise.resolve(list);
     return Promise.all([C.flags(), C.flagsOnAt()]).then(function(r){
       var F = r[0], ON = r[1], adm = C.isAdminViewer(), out = [];
