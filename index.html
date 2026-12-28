@@ -28,12 +28,12 @@
 <script>
 /* One of the files above can get lost on the way (a weak connection, a blocked request), and the page can't draw without them.
    Ask once more for each missing one; without config.js the others started wrong, so then for all of them. document.write
-   keeps the order and holds the page until they are in. */
+   keeps the order and holds the page until they are in. The same lines are on Home, Search and every series page. */
 (function(){
-  var need = {'config.js': 'WOTW', 'gate.js': 'WOTW_GATE', 'auth.js': 'WOTW_AUTH', 'progress.js': 'WOTW_PROG', 'browse.js': 'WOTW_BROWSE'}, all = !window.WOTW;
+  var need = {'config.js': 'WOTW', 'gate.js': 'WOTW_GATE', 'auth.js': 'WOTW_AUTH', 'progress.js': 'WOTW_PROG', 'browse.js': 'WOTW_BROWSE', 'search.js': 'WOTW_SEARCH'}, all = !window.WOTW;
   document.querySelectorAll('head script[src]').forEach(function(t){
     var src = t.getAttribute('src'), name = need[src.split('?')[0]];
-    if (name && (all || !window[name])) document.write('<script src="' + src + '&again=1"><\/script>');
+    if (name && (all || !window[name])) document.write('<script src="' + src + '&again=1"' + (t.hasAttribute('data-guard') ? ' data-guard' : '') + '><\/script>');
   });
 })();
 </script>
