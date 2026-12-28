@@ -56,8 +56,9 @@ itself. Spending money and messaging people are still asked first, before the wo
 - **The check can't see what a function already in the database does.** When a new SQL file calls one that could change or remove stored
   rows, say so in the PR and wait for Kunal's yes before running it.
 
-**Rolling back:** the WonderApps portal has a Roll back button. Kunal approved the hosting key it needs; it was made on 2026-12-27, works for
-the live Vercel project only, and the portal accepted it. The button needs two versions listed in the portal. **It hasn't been tested yet**,
+**Rolling back:** the WonderApps portal has a Roll back button. Kunal approved the hosting key it needs; it works for the live
+Vercel project only, and the portal has it. **The key runs out on 2027-12-28** (Kunal, 2026-12-28: one-year keys, not keys that never end),
+and the button stops working then unless WonderApps has a new one. The button needs two versions listed in the portal. **It hasn't been tested yet**,
 because pressing it changes the live site. A rollback brings back the site's files, not the database.
 
 ## Not switched on yet
