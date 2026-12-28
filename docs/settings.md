@@ -19,7 +19,6 @@ A change here takes effect at the next deploy.
 | `R2_ACCESS_KEY_ID` | Name of the storage key that signs the short-lived video links | Yes | No video plays |
 | `R2_SECRET_ACCESS_KEY` | The storage key itself | Yes | No video plays |
 | `R2_BUCKET` | Name of the storage bucket | No | No video plays |
-| `UPLOAD_KEY` | **Left over.** No code uses it | Yes | Nothing changes |
 
 The code also reads these. They are **not set** on the live site, and it works without them:
 
