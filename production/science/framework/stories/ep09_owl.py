@@ -687,14 +687,15 @@ EP.shot('title', dur=7.4, set='roofnight', tod='night', tint=NIGHT, cam=move((54
 
 # ---- cold open: the owl slowly turns its head to Pappu; Pappu screams and hides behind Dadi
 EP.shot('roof', lines=['p1', 'k1'], pre=1.6, post=0.6, set='roofnight', tod='night', tint=NIGHT, music='playful',
+        sub='lower_mid',   # captions on the tank, under the owl they talk about
         props_back=SKY, card='USTAD · Barn owl · Night shift',
         cam=move((540, 980, 0.92), (520, 1040, 1.0), shake=lambda tl, d: 0.6 if 1.5 < tl < 2.3 else 0),
         sfx=[(0.6, 'screech_owl'), (1.5, 'boing')],
         fx=owl_at(lambda tl, d: OWL_PERCH, turn=lambda tl, d: -smooth(tl / 1.4) * 0.9, look=(-0.6, 0.3)),
-        actors=[Actor('pappu', 'stand', at=(640, 1880), scale=1.0, arms='cover_eyes', expr='shock', sweat=1.0,
+        actors=[Actor('pappu', 'stand', at=(640, 1880), scale=0.85, arms='cover_eyes', expr='shock', sweat=1.0,
                       jump=lambda tl, d: 0.4 if 1.5 < tl < 1.9 else 0, shake=lambda tl, d: 0.4 if tl < d - 2 else 0,
                       look=(-0.3, -0.6), turn=-0.2),
-                Actor('dadi', 'stand', at=(440, 1900), scale=0.97, arms='hips', expr=lambda tl, d: 'smug' if tl > 2.5 else 'neutral',
+                Actor('dadi', 'stand', at=(440, 1900), scale=0.83, arms='hips', expr=lambda tl, d: 'smug' if tl > 2.5 else 'neutral',
                       look=(0.3, -0.6), turn=0.2),
                 Actor('kaalu', 'sit', at=(890, 1760), scale=0.8, eye=0.7, smile=0.4, look=(-0.6, -0.2))])
 
