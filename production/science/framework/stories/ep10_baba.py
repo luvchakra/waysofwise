@@ -86,9 +86,9 @@ shot('title', dur=6.6, set='tent', cam=move((540, 1080, 1.0), (540, 1130, 1.07))
 
 # ---- cold open: the lemon "bleeds"
 shot('lemon', lines=['b1', 'b2', 'k1'], pre=0.4, post=0.6, set='tent', music='playful',
-     cam=FnCam(lambda tl, d: (lerp(600, 680, smooth(tl / d)), 1330, lerp(1.0, 1.12, smooth(tl / d)))),
+     cam=FnCam(lambda tl, d: (lerp(546, 602, smooth(tl / d)), 1330, lerp(1.02, 1.14, smooth(tl / d)))),   # the set ends at x 1080
      props_front=[('crowd', 830, 2000, 0.85, {'n': 3, 'seed': 4, 'jump': ramp('lemon', 'b2', 0.4, 0.3)})],
-     actors=[Actor('baba', 'stand', at=(800, 1650), scale=0.72,
+     actors=[Actor('baba', 'stand', at=(705, 1650), scale=0.72,
                    arms=lambda tl, d: 'up' if tl < LT('lemon', 'b2', -0.6) else 'book_point',
                    expr=lambda tl, d: 'smug' if tl < LT('lemon', 'b2') else 'joy',
                    prop=lambda tl, d: X.lemon(red=ramp('lemon', 'b2', -0.2, 0.5)(tl, d), drip=ramp('lemon', 'b2', 0.1, 1.5)(tl, d),
@@ -103,7 +103,7 @@ shot('lemon', lines=['b1', 'b2', 'k1'], pre=0.4, post=0.6, set='tent', music='pl
 
 # ---- the fire walk
 shot('fire', lines=['b3', 'p1', 't1'], pre=0.4, post=0.8, set='tent', music='tension',
-     cam=FnCam(lambda tl, d: (lambda k: (lerp(540, 700, k), lerp(1330, 1480, k), lerp(1.0, 1.35, k)))(
+     cam=FnCam(lambda tl, d: (lambda k: (lerp(540, 626, k), lerp(1330, 1380, k), lerp(1.0, 1.2, k)))(
          smooth((tl - LT('fire', 't1', -0.8)) / 0.9))),
      sfx=[(1.5, 'sizzle'), (4.0, 'sizzle')],
      props_back=[('coals', 540, 1800, 1.0, {'heat': 1.0})],
