@@ -82,6 +82,7 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
 .nb{display:inline-block;margin-left:5px;min-width:18px;padding:3px 5px;border-radius:99px;background:#e0566b;color:#fff;font:800 11px/1 Inter,sans-serif;text-align:center}
 .fb{padding:14px 2px;border-top:1px solid rgba(255,255,255,.07)}
 .fb .h{display:flex;justify-content:space-between;gap:10px;font:700 13.5px/1.3 Inter,sans-serif}.fb .h span:last-child{flex:none;color:var(--mute);font-weight:600}
+.fb.at{outline:2px solid #ffd166;outline-offset:6px;border-radius:8px}
 .fb .cp{display:inline-block;padding:3px 9px;border-radius:99px;background:#ff9aa8;color:#3a0a14;font-weight:800}
 .fb p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.45}
 .fb small{display:block;color:var(--mute);font-size:12.5px;line-height:1.4;overflow-wrap:anywhere}
@@ -807,7 +808,7 @@ $('tabSet').addEventListener('click', () => tab('settings'));
 $('tabUse').addEventListener('click', () => tab('usage'));
 /* Feedback tab: what viewers send from /feedback (supabase/029_feedback.sql) */
 $('tabFb').addEventListener('click', () => tab('feedback'));
-let FB = {counts: {}, items: []}, FBS = 'new', FBK = 'all';
+let FB = {counts: {}, items: []}, FBS = 'new', FBK = 'all', FBAT = (/^#feedback=([0-9a-f-]{36})$/.exec(location.hash) || [])[1];   // FBAT: the message a customer ticket links to
 const FB_ST = {new: 'New', planned: 'Planned', done: 'Done', closed: 'Read'}, FB_KIND = {idea: 'Idea', issue: 'Problem', complaint: 'Complaint', feature: 'Feature', comment: 'Comment'};
 const FB_AREA = {stories: 'Stories', player: 'Video player', account: 'Account', app: 'App and offline', other: 'Something else'};
 const fbout = (t, k) => { const o = $('fbOut'); o.hidden = !t; o.textContent = t; o.className = 'out' + (k ? ' ' + k : ''); };
@@ -818,7 +819,7 @@ function fbDraw(){
  $('fbS').innerHTML = Object.keys(FB_ST).map(s => chip('s', s, `${FB_ST[s]} ${n[s] || 0}`, FBS === s)).join('') + chip('s', 'all', `All ${all}`, FBS === 'all');
  $('fbK').innerHTML = chip('k', 'all', 'Every type', FBK === 'all') + Object.keys(FB_KIND).map(k => chip('k', k, FB_KIND[k], FBK === k)).join('');
  const l = (FB.items || []).filter(x => (FBS === 'all' || x.status === FBS) && (FBK === 'all' || x.kind === FBK));
- $('fbList').innerHTML = l.length ? l.map(x => `<div class="fb"><div class="h"><span>${x.kind === 'complaint' ? '<b class="cp">Complaint</b>' : FB_KIND[x.kind]} \u00b7 ${FB_AREA[x.area] || ''}</span><span>${new Date(x.created_at).toLocaleString(undefined, {day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit'})}</span></div><p>${esc(x.message)}</p><small>${x.episode ? `Watching: ${esc(epName(x.episode))} \u00b7 ` : ''}${esc(x.device)}</small><div class="acts">${Object.keys(FB_ST).map(s => `<button type="button" data-id="${x.id}" data-to="${s}" aria-pressed="${x.status === s}">${FB_ST[s]}</button>`).join('')}${x.email ? `<a href="mailto:${esc(encodeURIComponent(x.email).replace('%40', '@'))}?subject=${encodeURIComponent('Your feedback to The Ways of the Wise')}">Reply by email</a>` : ''}</div></div>`).join('') : `<div class="empty">${all ? 'Nothing here with these filters.' : 'Nothing yet. Viewers write with the Feedback / complaints button, or from Account, Home or the gear in the player.'}</div>`;
+ $('fbList').innerHTML = l.length ? l.map(x => `<div class="fb" id="fb-${x.ref}"><div class="h"><span>${x.kind === 'complaint' ? '<b class="cp">Complaint</b>' : FB_KIND[x.kind]} \u00b7 ${FB_AREA[x.area] || ''}</span><span>${new Date(x.created_at).toLocaleString(undefined, {day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit'})}</span></div><p>${esc(x.message)}</p><small>${x.ticket ? `Ticket ${esc(x.ticket)} \u00b7 ` : ''}${x.episode ? `Watching: ${esc(epName(x.episode))} \u00b7 ` : ''}${esc(x.device)}</small><div class="acts">${Object.keys(FB_ST).map(s => `<button type="button" data-id="${x.id}" data-to="${s}" aria-pressed="${x.status === s}">${FB_ST[s]}</button>`).join('')}${x.email ? `<a href="mailto:${esc(encodeURIComponent(x.email).replace('%40', '@'))}?subject=${encodeURIComponent('Your feedback to The Ways of the Wise')}">Reply by email</a>` : ''}</div></div>`).join('') : `<div class="empty">${all ? 'Nothing here with these filters.' : 'Nothing yet. Viewers write with the Feedback / complaints button, or from Account, Home or the gear in the player.'}</div>`;
 }
 /* the bright Feedback button on every page (supabase/037_feedback_button.sql; drawn by config.js) */
 let FBT = null;
@@ -846,7 +847,9 @@ $('fbaBtn').addEventListener('click', async () => {
 });
 async function loadFb(quiet){
  if (!quiet){ loadFbt(); loadFba(); }
- try { FB = await call('admin_feedback'); fbout(''); fbDraw(); }
+ try { FB = await call('admin_feedback'); fbout('');
+  if (FBAT){ FBS = FBK = 'all'; if (!FB.items.some(x => x.ref === FBAT)) fbout('That message is gone: its account was deleted, or it is older than the newest 300.', 'err'); }
+  fbDraw(); const at = FBAT && $('fb-' + FBAT); FBAT = ''; if (at){ at.classList.add('at'); at.scrollIntoView({block: 'center'}); } }
  catch(e){ if (!quiet){ $('fbList').innerHTML = ''; fbout('Could not load the messages: ' + e.message + '. The database may still need its update (029_feedback.sql).', 'err'); } }
 }
 $('feedback').addEventListener('click', async ev => {
@@ -1165,7 +1168,7 @@ $('bulkOut').addEventListener('click', ev => {
  const b = ev.target.closest('button[data-bwa]'); if (!b) return;
  const r = BULK[+b.dataset.bwa]; if (r) whatsapp(r.email, r.phone, null, $('bulkOut').dataset.acc || access(+$('bulkDays').value || 0));
 });
-window.WOTW_OFFERS = {ready(k){ KEY = k; if (location.hash === '#offers') tab('offers'); if (location.hash === '#email') tab('email'); if (location.hash === '#usage') tab('usage'); if (location.hash === '#branding') tab('branding'); if (location.hash === '#feedback') tab('feedback'); else loadFb(true); if (location.hash === '#voices') tab('voices'); if (location.hash === '#settings') tab('settings'); }};
+window.WOTW_OFFERS = {ready(k){ KEY = k; if (location.hash === '#offers') tab('offers'); if (location.hash === '#email') tab('email'); if (location.hash === '#usage') tab('usage'); if (location.hash === '#branding') tab('branding'); if (/^#feedback(=|$)/.test(location.hash)) tab('feedback'); else loadFb(true); if (location.hash === '#voices') tab('voices'); if (location.hash === '#settings') tab('settings'); }};
 }
 </script>
 <script>
