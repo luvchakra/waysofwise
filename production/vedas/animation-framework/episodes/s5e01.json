@@ -3,6 +3,73 @@
  "title": "The Partridge Problem",
  "shots": [
   {
+   "bg": "s5e01_ashram",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 0.6,
+   "cap_box": true,
+   "cold": "open",
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Long, long ago, a teacher shouted at his very best student. Give back everything I taught you!",
+     "mood": "mystery",
+     "sfx": "gong"
+    },
+    {
+     "who": "narr",
+     "say": "So the boy opened his mouth. And out fell every single lesson. Plop. All over the ground.",
+     "mood": "tease",
+     "sfx": "boing",
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "bg": "s5e01_partridges",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cap_box": true,
+   "cold": "cliffhanger",
+   "beats": [
+    {
+     "who": "narr",
+     "say": "And then came a funny little sound. Peck. Peck. Peck.",
+     "mood": "whisper",
+     "pause": 0.4
+    },
+    {
+     "who": "baby",
+     "say": "Are those birds eating the homework?!",
+     "mood": "shocked",
+     "sfx": "sting",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
    "bg": "s5e01_sunhorse",
    "music": "mystic",
    "cam": [
@@ -841,6 +908,13 @@
      "say": "A very small fish. Who grows.",
      "mood": "tease",
      "pause": 1.4
+    },
+    {
+     "who": "narr",
+     "say": "And you, little one? If your way is different from your friend's way, that's all right. There's room for both.",
+     "mood": "warm",
+     "heart": true,
+     "pause": 1.6
     }
    ]
   }
@@ -918,7 +992,7 @@
   {
    "kind": "title",
    "kicker": "BABA & BABY",
-   "title": "Next: The Fish That Grew",
+   "title": "Next: Who Let a Fish in the Bathtub?",
    "sub": "Season 5 · Ep 2",
    "dur": 6,
    "music": "fun"

@@ -21,3 +21,10 @@ tell Kunal about any overlap (2026-12-14).
 - Continuity callbacks (Prinsep Ghat, the frogs, the rooftop, Grandpa's trunk); short "Sources" card before "Next".
 - Captions in the safe zone via `bbanim/safecap.py` (max 2 lines paged, clean copy with every render).
 - Never overwrite or delete an older render; re-renders get `-v2`, `-v3` (Kunal reviews first).
+
+## New episodes (from 2026-12-29)
+- **Free voices, not ElevenLabs** (the founder, 2026-12-29: "yes free voices"): the cast in `bbanim/voice.py`, unchanged. One new story each Sunday.
+- S5E1-9 and S6E1-6 had scripts and scenes but no cold open: `episodes/cold_opens.py` adds the cold open, the cliffhanger, the
+  storyteller's last words to the child and the fun titles. Add a new episode there, then `python3 -m bbanim.check episodes/<id>.json`.
+- Render: ids in `animation-framework/render.txt`, push `render/vedas-<name>` ("Vedas render"; contact sheet and the words heard are in the run's
+  artifact). Make live: a `media/<name>` branch with `upload/keys.txt` ("Upload media to R2"), then "Adaptive streaming" by hand with `only=<ids>`.

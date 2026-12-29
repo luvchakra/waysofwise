@@ -71,3 +71,9 @@ closing cards. Seasons 3 and 4 story files still have the old words: copy the ne
 | 10 | **What's in Sultan's Little Bag?** | Hey, little bag! Who's the boss here? | Tiger's Silly Tricks / The Bag on a String | Let It Go, or Be Dragged |
 | 11 | **The Rat as Big as a Goat** | Shhh... keep your eye on the quiet cat! | Kesar's Tallest Tale / Who Will Catch the Real Rat? | Those Who Know Do Not Speak |
 | 12 | **The Secret That Flew Away** | Poof! Secrets are fluffier than they look. | Catch That Fluff! / Psst! Can You Keep a Secret? | To Speak Little Is Natural |
+
+## Season 5
+
+| Ep | Title | Line under it | Other options | Old title |
+|---|---|---|---|---|
+| 1 | **Who Switched Off the Firefly?** | Shh! One just landed on your nose. | The Star Under the Glass / Blink! Where Did She Go? | new |

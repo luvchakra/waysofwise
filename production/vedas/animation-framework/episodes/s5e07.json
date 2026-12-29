@@ -1,7 +1,73 @@
 {
  "id": "s5e07",
- "title": "The Cow Prize Debate",
+ "title": "Who Won a Thousand Cows?",
  "shots": [
+  {
+   "bg": "s5e07_cows",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 0.6,
+   "cap_box": true,
+   "cold": "open",
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Once, a king tied gold to the horns of a thousand cows. Then he said: whoever is the wisest, take them all home.",
+     "mood": "wonder",
+     "sfx": "twinkle",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "Nobody moved. Not one person.",
+     "mood": "whisper",
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "bg": "s5e07_arrows",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cap_box": true,
+   "cold": "cliffhanger",
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Except for a man who wanted cows. And a woman with two questions as sharp as arrows.",
+     "mood": "mystery",
+     "sfx": "gong"
+    },
+    {
+     "who": "baby",
+     "say": "Ooh. Who won?",
+     "mood": "curious",
+     "pause": 1.0
+    }
+   ]
+  },
   {
    "bg": "s5e07_quizhall",
    "music": "mystic",
@@ -29,8 +95,8 @@
     },
     {
      "who": "narr",
-     "say": "Episode 7: The Cow Prize Debate",
-     "tts": "Episode seven: The Cow Prize Debate.",
+     "say": "Episode 7: Who Won a Thousand Cows?",
+     "tts": "Episode seven: Who Won a Thousand Cows?",
      "mood": "wonder",
      "pause": 1.2
     }
@@ -948,6 +1014,13 @@
       }
      },
      "pause": 1.4
+    },
+    {
+     "who": "narr",
+     "say": "What do you wonder about, little one? Ask it out loud. Even if nobody knows the answer. Those are the best ones.",
+     "mood": "warm",
+     "heart": true,
+     "pause": 1.6
     }
    ]
   }
@@ -1048,7 +1121,7 @@
   {
    "kind": "title",
    "kicker": "BABA & BABY",
-   "title": "Next: Da Da Da",
+   "title": "Next: What Did the Thunder Say?",
    "sub": "Season 5 · Ep 8",
    "dur": 6,
    "music": "fun"

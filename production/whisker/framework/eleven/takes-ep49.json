@@ -1,0 +1,187 @@
+[
+ {
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "id": "co1",
+    "text": "[whispers] One dark, dark night, a tiny light came down the lane. [playfully] Blink! All by itself.",
+    "file": "eleven/mp3/narrator_1fe2fbddd3bdfb50.mp3"
+   },
+   {
+    "id": "co2",
+    "text": "[amused] Tiger caught it, and put it under a glass. [softly] And he sat down to look at it for ever and ever.",
+    "file": "eleven/mp3/narrator_78804c040cf40e0a.mp3"
+   },
+   {
+    "id": "co3",
+    "text": "[whispers] And then... the little light went out.",
+    "file": "eleven/mp3/narrator_15d5f7fe10d3f25f.mp3"
+   },
+   {
+    "id": "n1",
+    "text": "[warmly] It had been a hot, sleepy day. [softly] And now the whole lane was dark, and Tiger was wide awake.",
+    "file": "eleven/mp3/narrator_cf6d82dd265e1726.mp3"
+   },
+   {
+    "id": "n2",
+    "text": "[playfully] Blink! Something came over the wall. Blink! Past the blue drum.",
+    "file": "eleven/mp3/narrator_0d277b9eb1d51f6e.mp3"
+   },
+   {
+    "id": "n3",
+    "text": "[playfully] Tiger jumped. He missed. He jumped again. He missed again! [amused] And then... clink!",
+    "file": "eleven/mp3/narrator_e88d7358f11ba700.mp3"
+   },
+   {
+    "id": "n4",
+    "text": "[softly] But her light was getting smaller. And slower. [whispers] And then it stopped.",
+    "file": "eleven/mp3/narrator_cda1bc9e861722a0.mp3"
+   },
+   {
+    "id": "n5",
+    "text": "[amused] He brought her a flower. He brought her a bit of his fish. [laughs] He even did a dance! [softly] She didn't blink. Not once.",
+    "file": "eleven/mp3/narrator_12be4a1d7be4a938.mp3"
+   },
+   {
+    "id": "n7",
+    "text": "[softly] Whisker came, and sat down on the other side of the glass.",
+    "file": "eleven/mp3/narrator_04db0f3422d0e318.mp3"
+   },
+   {
+    "id": "n8",
+    "text": "[softly] Tiger looked at the glass for a long, long time. [whispers] And then, very slowly, he pushed it over.",
+    "file": "eleven/mp3/narrator_9f9db22f52e1bf4b.mp3"
+   },
+   {
+    "id": "n10",
+    "text": "[softly] She sat there. She opened her wings. [whispers] And she flew over the wall, into the dark.",
+    "file": "eleven/mp3/narrator_96a31ea01824ed8e.mp3"
+   },
+   {
+    "id": "n11",
+    "text": "[gently] Tiger's eyes went all wet. Whisker didn't say, don't cry. He just moved a little bit closer.",
+    "file": "eleven/mp3/narrator_b2f7662701ff89dd.mp3"
+   },
+   {
+    "id": "n12",
+    "text": "[whispers] And then... blink.",
+    "file": "eleven/mp3/narrator_d7833ec07471d828.mp3"
+   },
+   {
+    "id": "n13",
+    "text": "[excited] Blink, blink! Two. Ten. A hundred! [laughs] The whole lane was full of little lights!",
+    "file": "eleven/mp3/narrator_efa77714ef01d081.mp3"
+   },
+   {
+    "id": "n14",
+    "text": "[whispers] And one of them came down, and sat on Tiger's nose.",
+    "file": "eleven/mp3/narrator_340112ee71283250.mp3"
+   }
+  ],
+  "prompt": "[whispers] One dark, dark night, a tiny light came down the lane. [playfully] Blink! All by itself.\n\n[amused] Tiger caught it, and put it under a glass. [softly] And he sat down to look at it for ever and ever.\n\n[whispers] And then... the little light went out.\n\n[warmly] It had been a hot, sleepy day. [softly] And now the whole lane was dark, and Tiger was wide awake.\n\n[playfully] Blink! Something came over the wall. Blink! Past the blue drum.\n\n[playfully] Tiger jumped. He missed. He jumped again. He missed again! [amused] And then... clink!\n\n[softly] But her light was getting smaller. And slower. [whispers] And then it stopped.\n\n[amused] He brought her a flower. He brought her a bit of his fish. [laughs] He even did a dance! [softly] She didn't blink. Not once.\n\n[softly] Whisker came, and sat down on the other side of the glass.\n\n[softly] Tiger looked at the glass for a long, long time. [whispers] And then, very slowly, he pushed it over.\n\n[softly] She sat there. She opened her wings. [whispers] And she flew over the wall, into the dark.\n\n[gently] Tiger's eyes went all wet. Whisker didn't say, don't cry. He just moved a little bit closer.\n\n[whispers] And then... blink.\n\n[excited] Blink, blink! Two. Ten. A hundred! [laughs] The whole lane was full of little lights!\n\n[whispers] And one of them came down, and sat on Tiger's nose."
+ },
+ {
+  "role": "tiger",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "lines": [
+   {
+    "id": "t1",
+    "text": "[excited] A star! [laughs] A star fell down!",
+    "file": "eleven/mp3/tiger_ff6cbcc12df008dd.mp3"
+   },
+   {
+    "id": "t2",
+    "text": "[happily] Got you! You're my star now. [whispers] I'm going to look at you every single night.",
+    "file": "eleven/mp3/tiger_31dbf40fcd856f9b.mp3"
+   },
+   {
+    "id": "t3",
+    "text": "[worried] Hey. Where did you go? Blink! Please blink!",
+    "file": "eleven/mp3/tiger_c15a055865dfcc9c.mp3"
+   },
+   {
+    "id": "t4",
+    "text": "[small voice] She isn't broken. [sadly] I think she's sad.",
+    "file": "eleven/mp3/tiger_3b9203456a4a5e1e.mp3"
+   },
+   {
+    "id": "t5",
+    "text": "[small voice] If I open it, she'll go away. [sadly] And then I won't have her any more.",
+    "file": "eleven/mp3/tiger_a9c59c5e0a956141.mp3"
+   },
+   {
+    "id": "t6",
+    "text": "[surprised] On my tail? What did I do?",
+    "file": "eleven/mp3/tiger_227c2b306986bc30.mp3"
+   },
+   {
+    "id": "t7",
+    "text": "[whispers] Go on, then. Bye bye.",
+    "file": "eleven/mp3/tiger_4ca14867360706d9.mp3"
+   },
+   {
+    "id": "t8",
+    "text": "[whispers] Whisker! Don't move. [giggles] It tickles!",
+    "file": "eleven/mp3/tiger_d90110a164d86142.mp3"
+   },
+   {
+    "id": "t9",
+    "text": "[whispers] Did you ever want to keep something for ever and ever? Me too. [softly] But look! Nobody's holding her. And she's still here.",
+    "file": "eleven/mp3/tiger_f4ad35fe22d798fb.mp3"
+   },
+   {
+    "id": "t10",
+    "text": "[sleepily] I know. [giggles] Good night.",
+    "file": "eleven/mp3/tiger_98f718859acbe2a6.mp3"
+   }
+  ],
+  "prompt": "[excited] A star! [laughs] A star fell down!\n\n[happily] Got you! You're my star now. [whispers] I'm going to look at you every single night.\n\n[worried] Hey. Where did you go? Blink! Please blink!\n\n[small voice] She isn't broken. [sadly] I think she's sad.\n\n[small voice] If I open it, she'll go away. [sadly] And then I won't have her any more.\n\n[surprised] On my tail? What did I do?\n\n[whispers] Go on, then. Bye bye.\n\n[whispers] Whisker! Don't move. [giggles] It tickles!\n\n[whispers] Did you ever want to keep something for ever and ever? Me too. [softly] But look! Nobody's holding her. And she's still here.\n\n[sleepily] I know. [giggles] Good night."
+ },
+ {
+  "role": "megh",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "lines": [
+   {
+    "id": "m1",
+    "text": "[giggles] That's not a star, Tiger. That's a firefly!",
+    "file": "eleven/mp3/megh_b4b770fe3613fc32.mp3"
+   }
+  ],
+  "prompt": "[giggles] That's not a star, Tiger. That's a firefly!"
+ },
+ {
+  "role": "bruno",
+  "voice_id": "HL5gV63zyFQqj0CXhajI",
+  "lines": [
+   {
+    "id": "b1",
+    "text": "[gruffly] Hmph. It's broken.",
+    "file": "eleven/mp3/bruno_007debd1e3b9d2e6.mp3"
+   }
+  ],
+  "prompt": "[gruffly] Hmph. It's broken."
+ },
+ {
+  "role": "whisker",
+  "voice_id": "mnlHLlgagNmPlvf52KvT",
+  "lines": [
+   {
+    "id": "w2",
+    "text": "[softly] I know. [warmly] When you were very small, I was so scared of losing you, I kept my paw on your tail. All day long.",
+    "file": "eleven/mp3/whisker_91bfc0e30033bf89.mp3"
+   },
+   {
+    "id": "w3",
+    "text": "[chuckles] You cried. [gently] So I lifted my paw. [amused] And you ran away, right round the drum. [softly] And then you came back, and fell asleep on my tail.",
+    "file": "eleven/mp3/whisker_fa9acda057af7eee.mp3"
+   },
+   {
+    "id": "w4",
+    "text": "[amused] Tiger? You're sitting on my tail.",
+    "file": "eleven/mp3/whisker_fe826216882ccc86.mp3"
+   }
+  ],
+  "prompt": "[softly] I know. [warmly] When you were very small, I was so scared of losing you, I kept my paw on your tail. All day long.\n\n[chuckles] You cried. [gently] So I lifted my paw. [amused] And you ran away, right round the drum. [softly] And then you came back, and fell asleep on my tail.\n\n[amused] Tiger? You're sitting on my tail."
+ }
+]

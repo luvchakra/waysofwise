@@ -51,3 +51,7 @@ ids `num01`..., R2 `num/<id>.mp4`. School maths at Dadi's Ek Number Kirana Store
 - Each episode has four sums (three in the Reel copy) and names its school-book chapter on the last card. Advanced goes up to Class 11 ideas
   (sine, limits, infinity), always told as a story in the lane.
 - Ananta (the infinity sign, Shunya's big sister) appears only in num30, the last episode of the series.
+
+## Sunday Stories (num31 on, from 2026-12-29)
+- The founder, 2026-12-29: one new episode a week in each series. The three levels are complete, so new Numbers stories go in a fourth one,
+  "Sunday Stories" (`"season": 4`; the name is Claude's pick). Same kit, length and four sums as Intermediate; ages 4 and up.

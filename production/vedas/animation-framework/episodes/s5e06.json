@@ -1,7 +1,81 @@
 {
  "id": "s5e06",
- "title": "Lead Me From Fake to Real",
+ "title": "Did Bhulu Bite Somebody?",
  "shots": [
+  {
+   "bg": "s5e06_chat",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 0.6,
+   "cap_box": true,
+   "cold": "open",
+   "beats": [
+    {
+     "who": "narr",
+     "say": "One evening, every phone in the building buzzed. Look at this! A dog has bitten somebody!",
+     "mood": "mystery",
+     "sfx": "pop"
+    },
+    {
+     "who": "narr",
+     "say": "It was a brown dog. And everybody knew a brown dog.",
+     "mood": "whisper",
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "bg": "stairs",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "bhulu": {
+     "x": 0.5,
+     "s": 1.0,
+     "expr": "neutral"
+    }
+   },
+   "cap_box": true,
+   "cold": "cliffhanger",
+   "beats": [
+    {
+     "who": "narr",
+     "say": "This is Bhulu. He was asleep.",
+     "mood": "tease",
+     "sfx": "boing",
+     "pause": 0.6
+    },
+    {
+     "who": "baby",
+     "say": "It was not him! And I can prove it!",
+     "mood": "upset",
+     "sfx": "sting",
+     "pause": 1.0
+    }
+   ]
+  },
   {
    "bg": "bedroom",
    "music": "mystic",
@@ -29,8 +103,8 @@
     },
     {
      "who": "narr",
-     "say": "Episode 6: Lead Me From Fake to Real",
-     "tts": "Episode six: Lead Me From Fake to Real.",
+     "say": "Episode 6: Did Bhulu Bite Somebody?",
+     "tts": "Episode six: Did Bhulu Bite Somebody?",
      "mood": "wonder",
      "pause": 1.2
     }
@@ -953,6 +1027,13 @@
      },
      "hop": true,
      "pause": 1.2
+    },
+    {
+     "who": "narr",
+     "say": "And little one, when somebody tells you something bad about a friend, stop. Look twice. Your friend would do it for you.",
+     "mood": "warm",
+     "heart": true,
+     "pause": 1.6
     }
    ]
   }
@@ -1021,7 +1102,7 @@
   {
    "kind": "title",
    "kicker": "BABA & BABY",
-   "title": "Next: The Cow Prize Debate",
+   "title": "Next: Who Won a Thousand Cows?",
    "sub": "Season 5 · Ep 7",
    "dur": 6,
    "music": "fun"

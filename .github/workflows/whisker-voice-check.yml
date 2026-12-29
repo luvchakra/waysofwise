@@ -17,7 +17,7 @@ jobs:
     strategy:   # 48 episodes one after another take close to an hour
       fail-fast: false
       matrix:
-        first: [1, 7, 13, 19, 25, 31, 37, 43]
+        first: [1, 7, 13, 19, 25, 31, 37, 43, 49]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

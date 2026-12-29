@@ -1,7 +1,80 @@
 {
  "id": "s5e02",
- "title": "The Fish That Grew",
+ "title": "Who Let a Fish in the Bathtub?",
  "shots": [
+  {
+   "bg": "s5e02_bath",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 0.6,
+   "cap_box": true,
+   "cold": "open",
+   "beats": [
+    {
+     "who": "narr",
+     "say": "One evening, Ma went in to wash her hair. And somebody was already in the bathtub.",
+     "mood": "mystery",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "Somebody with fins.",
+     "mood": "whisper",
+     "sfx": "sting",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "bedroom",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 1.1,
+     "expr": "shock"
+    }
+   },
+   "cap_box": true,
+   "cold": "cliffhanger",
+   "beats": [
+    {
+     "who": "baby",
+     "say": "But he was this small on Monday!",
+     "mood": "whine",
+     "sfx": "boing"
+    },
+    {
+     "who": "narr",
+     "say": "And he was still growing. Where do you put a fish who just won't stop?",
+     "mood": "mystery",
+     "pause": 1.0
+    }
+   ]
+  },
   {
    "bg": "s5e02_jars",
    "music": "mystic",
@@ -29,8 +102,8 @@
     },
     {
      "who": "narr",
-     "say": "Episode 2: The Fish That Grew",
-     "tts": "Episode two: The Fish That Grew.",
+     "say": "Episode 2: Who Let a Fish in the Bathtub?",
+     "tts": "Episode two: Who Let a Fish in the Bathtub?",
      "mood": "wonder",
      "pause": 1.2
     }
@@ -901,6 +974,13 @@
      "say": "Greed. We'll see.",
      "mood": "tease",
      "pause": 1.4
+    },
+    {
+     "who": "narr",
+     "say": "Is there somebody small near you, little one? Be kind to them today. They'll remember.",
+     "mood": "warm",
+     "heart": true,
+     "pause": 1.6
     }
    ]
   }

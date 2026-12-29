@@ -665,7 +665,25 @@ def words(ctx, k, rows=(), size=64, cols=None):
         label(ctx, t, CX, CY + (i - (n - 1) / 2) * h, s, (cols or (CREAM,) * n)[i], a)
 
 
-FIGS = dict(numline=numline, tracks=tracks, grid=grid, cups=cups, strips=strips, bars=bars, stairs=stairs, garden=garden,
+def magic(ctx, k, cells='', hide='', ring=(), total=None, size=None):
+    """A 3 x 3 number square. cells: nine digits, row by row ('0' = an empty place). hide: digits shown as '?'.
+    ring: the places (0..8) of the line being added up, lit one after another by k; total: written beside the square."""
+    s = size or 150
+    x0, y0 = CX - s * 1.5 - (55 if total else 0), CY - s * 1.5
+    _rr(ctx, x0 - 20, y0 - 20, 3 * s + 40, 3 * s + 40, 24)
+    fill_stroke(ctx, '#8a5a32', 7, LINE)
+    for i, c in enumerate(cells):
+        x, y = x0 + (i % 3 + 0.5) * s, y0 + (i // 3 + 0.5) * s
+        lit = i in ring and k * len(ring) * 1.2 > list(ring).index(i)
+        _rr(ctx, x - s / 2 + 7, y - s / 2 + 7, s - 14, s - 14, 16)
+        fill_stroke(ctx, ('#c08a35' if lit else '#5b3a1f') if c == '0' else ('#ffd34a' if lit else '#fff3d6'), 5, LINE)
+        if c != '0':
+            _text(ctx, '?' if c in hide else c, x, y, s * 0.56, '#c0392b' if c in hide else '#4a2a12', 1, font='Kalam', bold=True)
+    if total:
+        label(ctx, total, x0 + 3 * s + 88, CY, 76, GOLD, smooth(k * 2 - 1))
+
+
+FIGS = dict(numline=numline, magic=magic, tracks=tracks, grid=grid, cups=cups, strips=strips, bars=bars, stairs=stairs, garden=garden,
             angle=angle, triangle=triangle, right_tri=right_tri, square=square, halves=halves, chess=chess,
             balance=balance, coins=coins, plane=plane, sight=sight, wheel=wheel, words=words)
 
@@ -1042,11 +1060,42 @@ def pickles(ctx, x, y, s=1.0, t=0.0):
     ctx.restore()
 
 
+def tilebox(ctx, x, y, s=1.0, t=0.0, cells='000000000', lid=0.0):
+    """Dadi's old wooden box on a stool: nine places for number tiles on its front. lid 0..1 opens it, and light comes out.
+    (x, y) = the ground under the stool."""
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.scale(s, s)
+    for sx in (-120, 104):   # the stool
+        ctx.rectangle(sx, -150, 18, 150)
+        fill_stroke(ctx, '#6e4526', 5, LINE)
+    _rr(ctx, -165, -175, 330, 32, 10)
+    fill_stroke(ctx, '#8a5a32', 5, LINE)
+    if lid > 0.01:
+        ctx.set_source(rad_grad(0, -470, 10, 260, [(0, (1, 0.91, 0.63, 0.85 * lid)), (1, (1, 0.91, 0.63, 0))]))
+        ctx.rectangle(-270, -740, 540, 540)
+        ctx.fill()
+    ctx.save()   # the lid turns up on its back edge
+    ctx.translate(0, -465 - 46 * lid)
+    _rr(ctx, -150, -34 - 30 * lid, 300, 40 + 34 * lid, 14)
+    fill_stroke(ctx, '#a86c3a', 6, LINE)
+    ctx.restore()
+    _rr(ctx, -140, -465, 280, 292, 14)
+    fill_stroke(ctx, '#8a5a32', 6, LINE)
+    for i, c in enumerate(cells):
+        cx, cy = -82 + (i % 3) * 82, -402 + (i // 3) * 84
+        _rr(ctx, cx - 36, cy - 37, 72, 74, 9)
+        fill_stroke(ctx, '#4a2d18' if c == '0' else '#fff3d6', 4, LINE)
+        if c != '0':
+            _text(ctx, c, cx, cy, 48, '#4a2a12', 1, font='Kalam', bold=True)
+    ctx.restore()
+
+
 def _prop(fn):
     return lambda ctx, x, y, sc, t=0.0, **kw: fn(ctx, x, y, sc, t, **kw)
 
 
-PROPS.update(van=_prop(van), kite=_prop(kite), sale=_prop(sale), freezer=_prop(freezer), mysterybox=_prop(bigbox),
+PROPS.update(tilebox=_prop(tilebox), van=_prop(van), kite=_prop(kite), sale=_prop(sale), freezer=_prop(freezer), mysterybox=_prop(bigbox),
              riceheap=_prop(rice), patch=_prop(patch), goat=_prop(goat), window=_prop(window), auto=_prop(auto), pickles=_prop(pickles), bigwheel=_prop(bigwheel),
              cricketball=lambda ctx, x, y, sc, t=0.0: cricket_ball(ctx, x, y, sc))
 

@@ -3,6 +3,84 @@
  "title": "Don't Be Greedy, Bro",
  "shots": [
   {
+   "bg": "s5e03_lobby",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 0.6,
+   "cast": {
+    "tublu": {
+     "x": 0.3,
+     "s": 0.85,
+     "expr": "grin"
+    }
+   },
+   "cap_box": true,
+   "cold": "open",
+   "beats": [
+    {
+     "who": "narr",
+     "say": "On a table in the lobby stood three big trays of sweets. And one little sign. Take some.",
+     "mood": "warm"
+    },
+    {
+     "who": "tublu",
+     "say": "This is some.",
+     "mood": "sure",
+     "sfx": "pop"
+    },
+    {
+     "who": "narr",
+     "say": "It was eleven.",
+     "mood": "tease",
+     "sfx": "boing",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s5e03_lobby_empty",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cap_box": true,
+   "cold": "cliffhanger",
+   "beats": [
+    {
+     "who": "twins",
+     "say": "Oh. There's none left.",
+     "mood": "small",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "Have you ever come last, when everything was gone? So had somebody else. And tonight was Diwali.",
+     "mood": "warm",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
    "bg": "s5e03_roof",
    "music": "mystic",
    "cam": [
@@ -841,6 +919,13 @@
       }
      },
      "pause": 1.2
+    },
+    {
+     "who": "narr",
+     "say": "And little one, when something lovely comes to you, enjoy it. And then see whose face you can light up with it.",
+     "mood": "warm",
+     "heart": true,
+     "pause": 1.6
     }
    ]
   }
@@ -901,7 +986,7 @@
   {
    "kind": "title",
    "kicker": "BABA & BABY",
-   "title": "Next: Graduation Day",
+   "title": "Next: Uh-Oh! Baby Has to Give a Speech",
    "sub": "Season 5 · Ep 4",
    "dur": 6,
    "music": "fun"

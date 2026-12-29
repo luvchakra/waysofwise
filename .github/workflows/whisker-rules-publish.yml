@@ -47,7 +47,7 @@ jobs:
             fetch $id || { echo "skip $id (no finished render in R2)"; continue; }
             rl=$(d $R/$id-reel.mp4); echo "$id: site $(d $R/$id.mp4) s, reel $rl s"
             python3 -c "import sys; sys.exit(0 if float('$rl') <= 179.4 else 1)" || { echo "::error::$id reel copy is over 2:59"; exit 1; }
-            if ! s3 ls "s3://$R2_BUCKET/orig/$id.mp4" >/dev/null 2>&1; then
+            if ! s3 ls "s3://$R2_BUCKET/orig/$id.mp4" >/dev/null 2>&1 && s3 ls "s3://$R2_BUCKET/$id.mp4" >/dev/null 2>&1; then   # a new episode has no old file
               aws --endpoint-url "$EP" --region auto s3api copy-object --bucket "$R2_BUCKET" --copy-source "$R2_BUCKET/$id.mp4" --key "orig/$id.mp4" >/dev/null; echo "kept old $id at orig/"
             fi
             if ! s3 ls "s3://$R2_BUCKET/orig/$id.m4a" >/dev/null 2>&1 && s3 ls "s3://$R2_BUCKET/$id.m4a" >/dev/null 2>&1; then

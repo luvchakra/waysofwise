@@ -1,0 +1,236 @@
+[
+ {
+  "name": "sunday1_narrator1",
+  "role": "narrator",
+  "voice_id": "zJrRUu1KEcKH8qdpNaPJ",
+  "lines": [
+   {
+    "ep": "num31",
+    "id": "a1",
+    "text": "On top of Dadi's cupboard sat an old wooden box. Nobody had ever seen it open.",
+    "file": "eleven/mp3/narrator_2054f47654280f3b.mp3"
+   },
+   {
+    "ep": "num31",
+    "id": "q1",
+    "text": "One to nine add up to forty five. Share that between three rows. What does each row make?",
+    "file": "eleven/mp3/narrator_4a96d06297e99a1c.mp3"
+   },
+   {
+    "ep": "num31",
+    "id": "q2",
+    "text": "Two, and seven, and one more tile make fifteen. Which tile is it?",
+    "file": "eleven/mp3/narrator_0a517f947bc69064.mp3"
+   },
+   {
+    "ep": "num31",
+    "id": "q3",
+    "text": "Corner to corner we have four and six. Which number sits in the middle?",
+    "file": "eleven/mp3/narrator_04377fafb9c558b8.mp3"
+   },
+   {
+    "ep": "num31",
+    "id": "e1",
+    "text": "Click. The lid went up. Inside lay a paper bird, and a tiny letter.",
+    "file": "eleven/mp3/narrator_bbb4bb2a82fc1a92.mp3"
+   },
+   {
+    "ep": "num31",
+    "id": "h",
+    "text": "Little one, some boxes take a long time to open. You can stop, and rest, and ask a friend. Then try one more tile.",
+    "file": "eleven/mp3/narrator_94c9de657ee8ed05.mp3"
+   },
+   {
+    "ep": "num31",
+    "id": "w5",
+    "text": "Then the nine slid in, and the one, and the three.",
+    "file": "eleven/mp3/narrator_dc3ded5a9c262fe4.mp3"
+   },
+   {
+    "ep": "num31",
+    "id": "q4",
+    "text": "One place is left. The last column has six and one. Which tile is missing?",
+    "file": "eleven/mp3/narrator_98d78a7b14166122.mp3"
+   }
+  ],
+  "prompt": "On top of Dadi's cupboard sat an old wooden box. Nobody had ever seen it open.\n\nOne to nine add up to forty five. Share that between three rows. What does each row make?\n\nTwo, and seven, and one more tile make fifteen. Which tile is it?\n\nCorner to corner we have four and six. Which number sits in the middle?\n\nClick. The lid went up. Inside lay a paper bird, and a tiny letter.\n\nLittle one, some boxes take a long time to open. You can stop, and rest, and ask a friend. Then try one more tile.\n\nThen the nine slid in, and the one, and the three.\n\nOne place is left. The last column has six and one. Which tile is missing?"
+ },
+ {
+  "name": "sunday1_dadi_n1",
+  "role": "dadi_n",
+  "voice_id": "mQJ1qmU7GLkqK1RNbM4L",
+  "lines": [
+   {
+    "ep": "num31",
+    "id": "a2",
+    "text": "My father made it for me. I lost the trick of it when I was small.",
+    "file": "eleven/mp3/dadi_n_37e8ee2fba2af207.mp3"
+   },
+   {
+    "ep": "num31",
+    "id": "e2",
+    "text": "[sad] It says, I knew you wouldn't give up. Oh, बाबा. It took me sixty years.",
+    "file": "eleven/mp3/dadi_n_d5b531fabc8aef8d.mp3"
+   },
+   {
+    "ep": "num31",
+    "id": "d2",
+    "text": "I tried until I cried, बेटा. Then I put it up high, where I couldn't see it.",
+    "file": "eleven/mp3/dadi_n_9fa92a451790798e.mp3"
+   }
+  ],
+  "prompt": "My father made it for me. I lost the trick of it when I was small.\n\n[sad] It says, I knew you wouldn't give up. Oh, बाबा. It took me sixty years.\n\nI tried until I cried, बेटा. Then I put it up high, where I couldn't see it."
+ },
+ {
+  "name": "sunday1_noor1",
+  "role": "noor",
+  "voice_id": "e3FEEanj39p8QCSMe8iV",
+  "lines": [
+   {
+    "ep": "num31",
+    "id": "a3",
+    "text": "Nine places, and nine tiles. One to nine!",
+    "file": "eleven/mp3/noor_4be236e4524a13d6.mp3"
+   },
+   {
+    "ep": "num31",
+    "id": "w1",
+    "text": "Fifteen! Every line has to make fifteen.",
+    "file": "eleven/mp3/noor_06ae5bf934e5e85b.mp3"
+   },
+   {
+    "ep": "num31",
+    "id": "w3",
+    "text": "Five! Four and five and six. That's fifteen again.",
+    "file": "eleven/mp3/noor_2b3fa36caaf3426e.mp3"
+   },
+   {
+    "ep": "num31",
+    "id": "e3",
+    "text": "You didn't give up, दादी. You just waited for us.",
+    "file": "eleven/mp3/noor_61dc189b860779ba.mp3"
+   },
+   {
+    "ep": "num31",
+    "id": "d1",
+    "text": "Didn't you try to open it, दादी?",
+    "file": "eleven/mp3/noor_c6c1a55a5ddecf8c.mp3"
+   },
+   {
+    "ep": "num31",
+    "id": "n2",
+    "text": "You haven't spoiled it. Now we know one place where nine doesn't live.",
+    "file": "eleven/mp3/noor_b45c33631841f4b7.mp3"
+   },
+   {
+    "ep": "num31",
+    "id": "n4",
+    "text": "The best kind. Come on, slide it out.",
+    "file": "eleven/mp3/noor_283eb4cdf72b71b1.mp3"
+   }
+  ],
+  "prompt": "Nine places, and nine tiles. One to nine!\n\nFifteen! Every line has to make fifteen.\n\nFive! Four and five and six. That's fifteen again.\n\nYou didn't give up, दादी. You just waited for us.\n\nDidn't you try to open it, दादी?\n\nYou haven't spoiled it. Now we know one place where nine doesn't live.\n\nThe best kind. Come on, slide it out."
+ },
+ {
+  "name": "sunday1_babloo1",
+  "role": "babloo",
+  "voice_id": "EeQEodFZVtBkjtgK3HBc",
+  "lines": [
+   {
+    "ep": "num31",
+    "id": "c1",
+    "text": "[excited] दादी has gone to the temple. Can we open it before she comes home?",
+    "file": "eleven/mp3/babloo_b23c8d9d3193f34b.mp3"
+   },
+   {
+    "ep": "num31",
+    "id": "t2",
+    "text": "Look, two tiles are still in the top row. A two and a seven.",
+    "file": "eleven/mp3/babloo_21d1d8473de825c8.mp3"
+   },
+   {
+    "ep": "num31",
+    "id": "w2",
+    "text": "Six! Two and seven is nine, and six more is fifteen.",
+    "file": "eleven/mp3/babloo_5d748ff170685149.mp3"
+   },
+   {
+    "ep": "num31",
+    "id": "n1",
+    "text": "I put the nine in the corner, and now nothing works. I've spoiled it!",
+    "file": "eleven/mp3/babloo_0bc4bf7e7baf835c.mp3"
+   },
+   {
+    "ep": "num31",
+    "id": "n3",
+    "text": "So a wrong try is a clue?",
+    "file": "eleven/mp3/babloo_0a21c7ae08037fdd.mp3"
+   },
+   {
+    "ep": "num31",
+    "id": "w4",
+    "text": "[happy] Eight! Six and one is seven, and eight makes fifteen. That's the last tile!",
+    "file": "eleven/mp3/babloo_0b2618359055d706.mp3"
+   }
+  ],
+  "prompt": "[excited] दादी has gone to the temple. Can we open it before she comes home?\n\nLook, two tiles are still in the top row. A two and a seven.\n\nSix! Two and seven is nine, and six more is fifteen.\n\nI put the nine in the corner, and now nothing works. I've spoiled it!\n\nSo a wrong try is a clue?\n\n[happy] Eight! Six and one is seven, and eight makes fifteen. That's the last tile!"
+ },
+ {
+  "name": "sunday1_shunya1",
+  "role": "shunya",
+  "voice_id": "0RYOTApHtSPe49LXeVRt",
+  "lines": [
+   {
+    "ep": "num31",
+    "id": "t1",
+    "text": "There's a note under it. Every row, every column, and corner to corner. All the same!",
+    "file": "eleven/mp3/shunya_cb51b708a8ec6483.mp3"
+   },
+   {
+    "ep": "num31",
+    "id": "z",
+    "text": "Every way you look, fifteen!",
+    "file": "eleven/mp3/shunya_0b7cb8938d74ca35.mp3"
+   },
+   {
+    "ep": "num31",
+    "id": "m1",
+    "text": "One to nine? And where is zero? Nobody made a tile for me!",
+    "file": "eleven/mp3/shunya_55062089d84d679f.mp3"
+   },
+   {
+    "ep": "num31",
+    "id": "m3",
+    "text": "Hmm. The lamp is a very important job.",
+    "file": "eleven/mp3/shunya_04ea137485238e29.mp3"
+   }
+  ],
+  "prompt": "There's a note under it. Every row, every column, and corner to corner. All the same!\n\nEvery way you look, fifteen!\n\nOne to nine? And where is zero? Nobody made a tile for me!\n\nHmm. The lamp is a very important job."
+ },
+ {
+  "name": "sunday1_gilli1",
+  "role": "gilli",
+  "voice_id": "XvLoeRMiL61xTijlXYxl",
+  "lines": [
+   {
+    "ep": "num31",
+    "id": "t3",
+    "text": "The middle one is in the most lines. It must be a very friendly number.",
+    "file": "eleven/mp3/gilli_2ed790b8a45e2068.mp3"
+   },
+   {
+    "ep": "num31",
+    "id": "m2",
+    "text": "You can hold the lamp, शून्य. We can't see a thing without you.",
+    "file": "eleven/mp3/gilli_b0b0cfabfb81eaff.mp3"
+   },
+   {
+    "ep": "num31",
+    "id": "r1",
+    "text": "I can hear her sandals. Quick, quick!",
+    "file": "eleven/mp3/gilli_04c06d18cd33f454.mp3"
+   }
+  ],
+  "prompt": "The middle one is in the most lines. It must be a very friendly number.\n\nYou can hold the lamp, शून्य. We can't see a thing without you.\n\nI can hear her sandals. Quick, quick!"
+ }
+]
