@@ -82,6 +82,7 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
 .nb{display:inline-block;margin-left:5px;min-width:18px;padding:3px 5px;border-radius:99px;background:#e0566b;color:#fff;font:800 11px/1 Inter,sans-serif;text-align:center}
 .fb{padding:14px 2px;border-top:1px solid rgba(255,255,255,.07)}
 .fb .h{display:flex;justify-content:space-between;gap:10px;font:700 13.5px/1.3 Inter,sans-serif}.fb .h span:last-child{flex:none;color:var(--mute);font-weight:600}
+.fb .cp{display:inline-block;padding:3px 9px;border-radius:99px;background:#ff9aa8;color:#3a0a14;font-weight:800}
 .fb p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.45}
 .fb small{display:block;color:var(--mute);font-size:12.5px;line-height:1.4;overflow-wrap:anywhere}
 .fb .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
@@ -242,7 +243,7 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
   <div class="out" id="s2o" role="status" hidden></div>
  </div>
  <div class="msg" id="msg" role="status"></div>
- <nav class="atabs" id="atabs" role="tablist" aria-label="Admin sections" hidden><button type="button" role="tab" id="tabPay" aria-selected="true" aria-controls="panel">Paywall</button><button type="button" role="tab" id="tabOff" aria-selected="false" aria-controls="offers">Offers</button><button type="button" role="tab" id="tabUse" aria-selected="false" aria-controls="usage">Usage</button><button type="button" role="tab" id="tabFb" aria-selected="false" aria-controls="feedback">Feedback<span class="nb" id="fbN" hidden></span></button><button type="button" role="tab" id="tabMail" aria-selected="false" aria-controls="email">Email</button><button type="button" role="tab" id="tabBrand" aria-selected="false" aria-controls="branding">Branding</button><button type="button" role="tab" id="tabVoice" aria-selected="false" aria-controls="voices">Voices</button><button type="button" role="tab" id="tabSet" aria-selected="false" aria-controls="settings">Settings</button></nav>
+ <nav class="atabs" id="atabs" role="tablist" aria-label="Admin sections" hidden><button type="button" role="tab" id="tabPay" aria-selected="true" aria-controls="panel">Paywall</button><button type="button" role="tab" id="tabOff" aria-selected="false" aria-controls="offers">Offers</button><button type="button" role="tab" id="tabUse" aria-selected="false" aria-controls="usage">Usage</button><button type="button" role="tab" id="tabFb" aria-selected="false" aria-controls="feedback">Feedback / complaints<span class="nb" id="fbN" hidden></span></button><button type="button" role="tab" id="tabMail" aria-selected="false" aria-controls="email">Email</button><button type="button" role="tab" id="tabBrand" aria-selected="false" aria-controls="branding">Branding</button><button type="button" role="tab" id="tabVoice" aria-selected="false" aria-controls="voices">Voices</button><button type="button" role="tab" id="tabSet" aria-selected="false" aria-controls="settings">Settings</button></nav>
  <section id="panel" hidden>
   <label class="pick"><span>Series</span><select id="series" aria-label="Series"><option value="all">All series</option><option value="whisker">The Ways of Whisker</option><option value="vedas">The Way of Vedas</option><option value="science">The Ways of Superstitions</option><option value="eng">The Ways of English</option><option value="sci">The Ways of Science</option><option value="comp">The Ways of Computers</option><option value="num">The Ways of Numbers</option><option value="mon">The Ways of Money</option></select></label>
   <div class="sum"><div><b id="nv">0</b><small>videos for members</small></div><div><b id="na">0</b><small>audios for members</small></div><div><b id="nf">0</b><small>episodes fully free</small></div></div>
@@ -429,14 +430,14 @@ summary .lk.zero{background:rgba(47,107,69,.25);color:#9fe0b4}
  </section>
  <section id="feedback" hidden>
   <div class="card">
-   <h2>Feedback button <span class="hk" id="fbtState">Checking…</span></h2>
-   <p>A bright button on every page, on phones, computers and TVs, that opens the feedback page. Switched off, viewers can still send feedback from Account, the end of Home and the gear in the player.</p>
+   <h2>Feedback / complaints button <span class="hk" id="fbtState">Checking…</span></h2>
+   <p>A bright button on every page, on phones, computers and TVs, that opens the feedback page. Switched off, viewers can still write to us from Account, the end of Home and the gear in the player.</p>
    <div class="row2"><button type="button" class="sv" id="fbtBtn" disabled>Turn the button off</button></div>
    <div class="out" id="fbtOut" role="status" hidden></div>
   </div>
   <div class="card">
-   <h2>New feedback alerts <span class="hk" id="fbaState">Checking…</span></h2>
-   <p>An email when a viewer sends feedback, at most 20 a day. Who gets it is set in the WonderApps portal, under Email. It says there is a message, not what it says: read it here.</p>
+   <h2>New feedback and complaint alerts <span class="hk" id="fbaState">Checking…</span></h2>
+   <p>An email when a viewer sends feedback or a complaint, at most 20 a day. The subject says when it is a complaint. Who gets it is set in the WonderApps portal, under Email. It says there is a message, not what it says: read it here.</p>
    <div class="row2"><button type="button" class="sv" id="fbaBtn" disabled>Turn alerts off</button></div>
    <div class="out" id="fbaOut" role="status" hidden></div>
   </div>
@@ -545,7 +546,7 @@ async function call(fn, args){
  const {data, error} = await sb.rpc(fn, args || {}); if (error) throw new Error(error.message); return data;
 }
 const SUB = {paywall: 'Choose which episodes need a membership, for video and audio separately. Everything is free unless you switch it on.',
- offers: 'Invite pilots to test every episode, and manage the offers people can join.', feedback: 'Ideas, problems and comments that viewers send from the app.', usage: 'How people are using the site: who watches, what, and how much. Admins are not counted.', email: 'Set up the mailbox the site sends from, and what each email says.', voices: 'The voice service for dubbed episodes (Hindi and more), and the voice-making jobs.',
+ offers: 'Invite pilots to test every episode, and manage the offers people can join.', feedback: 'Ideas, problems, complaints and comments that viewers send from the app.', usage: 'How people are using the site: who watches, what, and how much. Admins are not counted.', email: 'Set up the mailbox the site sends from, and what each email says.', voices: 'The voice service for dubbed episodes (Hindi and more), and the voice-making jobs.',
  branding: 'The name, logo, colours and fonts of the whole site, its app and its emails.', settings: 'Site-wide settings, such as how many episodes each account can keep for offline viewing.'};
 let mailLoaded = false, useLoaded = false, voiceLoaded = false, setLoaded = false, brandLoaded = false, DAYS = 30;
 /* Voices tab: the Sarvam key (Vault, via admin_save_voice_key) and dub jobs from dubs/<job>.json run through /api/dub */
@@ -807,7 +808,7 @@ $('tabUse').addEventListener('click', () => tab('usage'));
 /* Feedback tab: what viewers send from /feedback (supabase/029_feedback.sql) */
 $('tabFb').addEventListener('click', () => tab('feedback'));
 let FB = {counts: {}, items: []}, FBS = 'new', FBK = 'all';
-const FB_ST = {new: 'New', planned: 'Planned', done: 'Done', closed: 'Read'}, FB_KIND = {idea: 'Idea', issue: 'Problem', feature: 'Feature', comment: 'Comment'};
+const FB_ST = {new: 'New', planned: 'Planned', done: 'Done', closed: 'Read'}, FB_KIND = {idea: 'Idea', issue: 'Problem', complaint: 'Complaint', feature: 'Feature', comment: 'Comment'};
 const FB_AREA = {stories: 'Stories', player: 'Video player', account: 'Account', app: 'App and offline', other: 'Something else'};
 const fbout = (t, k) => { const o = $('fbOut'); o.hidden = !t; o.textContent = t; o.className = 'out' + (k ? ' ' + k : ''); };
 function fbDraw(){
@@ -817,7 +818,7 @@ function fbDraw(){
  $('fbS').innerHTML = Object.keys(FB_ST).map(s => chip('s', s, `${FB_ST[s]} ${n[s] || 0}`, FBS === s)).join('') + chip('s', 'all', `All ${all}`, FBS === 'all');
  $('fbK').innerHTML = chip('k', 'all', 'Every type', FBK === 'all') + Object.keys(FB_KIND).map(k => chip('k', k, FB_KIND[k], FBK === k)).join('');
  const l = (FB.items || []).filter(x => (FBS === 'all' || x.status === FBS) && (FBK === 'all' || x.kind === FBK));
- $('fbList').innerHTML = l.length ? l.map(x => `<div class="fb"><div class="h"><span>${FB_KIND[x.kind]} \u00b7 ${FB_AREA[x.area] || ''}</span><span>${new Date(x.created_at).toLocaleString(undefined, {day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit'})}</span></div><p>${esc(x.message)}</p><small>${x.episode ? `Watching: ${esc(epName(x.episode))} \u00b7 ` : ''}${esc(x.device)}</small><div class="acts">${Object.keys(FB_ST).map(s => `<button type="button" data-id="${x.id}" data-to="${s}" aria-pressed="${x.status === s}">${FB_ST[s]}</button>`).join('')}${x.email ? `<a href="mailto:${esc(encodeURIComponent(x.email).replace('%40', '@'))}?subject=${encodeURIComponent('Your feedback to The Ways of the Wise')}">Reply by email</a>` : ''}</div></div>`).join('') : `<div class="empty">${all ? 'Nothing here with these filters.' : 'No feedback yet. Viewers send it with the Feedback button, or from Account, Home or the gear in the player.'}</div>`;
+ $('fbList').innerHTML = l.length ? l.map(x => `<div class="fb"><div class="h"><span>${x.kind === 'complaint' ? '<b class="cp">Complaint</b>' : FB_KIND[x.kind]} \u00b7 ${FB_AREA[x.area] || ''}</span><span>${new Date(x.created_at).toLocaleString(undefined, {day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit'})}</span></div><p>${esc(x.message)}</p><small>${x.episode ? `Watching: ${esc(epName(x.episode))} \u00b7 ` : ''}${esc(x.device)}</small><div class="acts">${Object.keys(FB_ST).map(s => `<button type="button" data-id="${x.id}" data-to="${s}" aria-pressed="${x.status === s}">${FB_ST[s]}</button>`).join('')}${x.email ? `<a href="mailto:${esc(encodeURIComponent(x.email).replace('%40', '@'))}?subject=${encodeURIComponent('Your feedback to The Ways of the Wise')}">Reply by email</a>` : ''}</div></div>`).join('') : `<div class="empty">${all ? 'Nothing here with these filters.' : 'Nothing yet. Viewers write with the Feedback / complaints button, or from Account, Home or the gear in the player.'}</div>`;
 }
 /* the bright Feedback button on every page (supabase/037_feedback_button.sql; drawn by config.js) */
 let FBT = null;
@@ -840,13 +841,13 @@ function fbaDraw(on){
 async function loadFba(){ try { fbaDraw(await call('admin_feedback_alerts')); } catch(e){ $('fbaState').textContent = 'Not known'; say('fbaOut', 'Could not load the switch: ' + e.message, 'err'); } }
 $('fbaBtn').addEventListener('click', async () => {
  $('fbaBtn').disabled = true;
- try { fbaDraw(await call('admin_feedback_alerts', {enabled: !FBA})); say('fbaOut', FBA ? 'Alerts are on. You will get an email for new feedback.' : 'Alerts are off.', 'ok'); }
+ try { fbaDraw(await call('admin_feedback_alerts', {enabled: !FBA})); say('fbaOut', FBA ? 'Alerts are on. You will get an email for each new message.' : 'Alerts are off.', 'ok'); }
  catch(e){ $('fbaBtn').disabled = false; say('fbaOut', 'Not changed: ' + e.message, 'err'); }
 });
 async function loadFb(quiet){
  if (!quiet){ loadFbt(); loadFba(); }
  try { FB = await call('admin_feedback'); fbout(''); fbDraw(); }
- catch(e){ if (!quiet){ $('fbList').innerHTML = ''; fbout('Could not load feedback: ' + e.message + '. The database may still need its update (029_feedback.sql).', 'err'); } }
+ catch(e){ if (!quiet){ $('fbList').innerHTML = ''; fbout('Could not load the messages: ' + e.message + '. The database may still need its update (029_feedback.sql).', 'err'); } }
 }
 $('feedback').addEventListener('click', async ev => {
  const b = ev.target.closest('button'); if (!b) return;

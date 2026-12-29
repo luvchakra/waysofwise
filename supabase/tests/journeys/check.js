@@ -246,6 +246,10 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); pr
     await ravi.goto(O + '/feedback'); await ravi.fill('#t', 'More stories about the moon please'); await ravi.click('#go'); await soon('it is sent, with a thank you', () => ravi.isVisible('#ok'), () => text(ravi, '#m'));
     const fm = await S.mail(PEOPLE.boss, /^New feedback: an idea$/); ok('the admins get an email about it, without the message or its writer', !!fm && /admin#feedback/.test(fm.html) && !/moon/.test(fm.html) && !fm.html.includes(PEOPLE.ravi), fm);
     await boss.goto(O + '/admin#feedback'); await boss.click('#tabFb'); await soon('the admin reads it', async () => /about the moon/.test(await text(boss, '#fbList')), () => text(boss, '#fbList')); ok('without the sender\'s email', !(await text(boss, '#fbList')).includes(PEOPLE.ravi));
+    await ravi.goto(O + '/feedback'); await ravi.check('[name=kind][value=complaint]'); await ravi.fill('#t', 'The sound stops in the river story'); await ravi.click('#go'); await soon('a complaint is sent too, and its sender sees it as one', async () => /Complaint/.test(await text(ravi, '#list')), () => text(ravi, '#m'));
+    const cm = await S.mail(PEOPLE.boss, /^New complaint$/); ok('its email says it is a complaint, and nothing it says', !!cm && /sent a complaint/.test(cm.html) && !/river/.test(cm.html), cm);
+    await boss.reload(); await boss.click('#tabFb'); await soon('the admin sees it marked as a complaint', async () => await boss.locator('#fbList .cp').count() === 1); await boss.click('#fbK [data-k=complaint]'); ok('and can list complaints alone', await boss.locator('#fbList .fb').count() === 1);
+    S.psql(`delete from public.feedback where kind = 'complaint'`);
     const shown = () => ravi.locator('.fbk:visible').count(), asked = async u => { const r = ravi.waitForResponse(/rpc\/feedback_button/); await ravi.goto(O + u); await (await r).finished(); };
     await asked('/library'); ok('the bright Feedback button is on the page', await shown() === 1); await asked('/account'); await soon('on Account too', async () => await shown() === 1); await ravi.click('.fbk'); await soon('and opens the feedback page', () => at(ravi) === '/feedback', () => at(ravi));
     const flip = async want => { await boss.click('#fbtBtn'); await soon(`an admin switches it ${want}`, async () => (await text(boss, '#fbtState')) === want && /Saved/.test(await text(boss, '#fbtOut')), () => text(boss, '#fbtOut')); };
@@ -367,6 +371,20 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); pr
     await other.context().close(); const p = await phone('admin, lost phone'); await p.goto(O + '/account?mode=login'); await p.click('#forgot'); await p.fill('#email', PEOPLE.boss); await p.click('#sub'); await p.goto(confirmLink(await S.mail(PEOPLE.boss, /password/i))); await soon('a reset link opens the form', () => p.isVisible('#rec'));
     await p.fill('#npw', 'boss-pass-2'); await p.click('#rf .go'); await soon('changing the password needs the code too', () => p.isVisible('#rcl'), () => text(p, '#rmsg')); await p.fill('#rc', codes[0]); await p.click('#rf .go'); await soon('an old recovery code is refused', async () => /not right/.test(await text(p, '#rmsg')), () => text(p, '#rmsg'));
     await p.fill('#rc', mine[0].toUpperCase()); await p.click('#rf .go'); await soon('a current one works, and the password is saved', home(p), () => text(p, '#rmsg')); await p.goto(O + '/admin'); await soon('and the admin portal opens, with two-step sign-in off', () => p.isVisible('#atabs')); await p.click('#tabSet'); await soon('ready to be set up again', () => p.isVisible('#tsOn')); await p.context().close();
+  });
+
+  await story('The updated privacy page', async () => {
+    const listed = () => S.psql(`select concat_ws('|', name, email) from wonderapps_dashboard.users_list where sign_in_method = 'Google'`), move = (a, b) => S.psql(`update auth.users set email = replace(email, '@${a}', '@${b}') where email = '${PEOPLE.gita.split('@')[0]}@${a}'`);
+    const sum = async p => { await p.waitForSelector('.gt input'); const [x, y] = (await text(p, '.gt .q')).match(/\d+/g).map(Number); await p.locator('.gt input').first().fill(String(x * y)); await p.keyboard.press('Enter'); };
+    // the pretend Google makes an account by email link, so give it the kind of sign-in the real one leaves
+    S.psql(`delete from auth.identities where user_id = (select id from auth.users where email = '${PEOPLE.gita}'); insert into auth.identities (provider_id, user_id, identity_data, provider, created_at, updated_at) select 'g-1', id, '{"sub":"g-1"}', 'google', now(), now() from auth.users where email = '${PEOPLE.gita}'`);
+    const p = await phone('Gita'); await p.goto(O + '/account?mode=login'); await p.click('#g'); await soon('a Google member is asked on Home', () => p.isVisible('.pask [data-agree=yes]')); if (SHOTS) await p.screenshot({path: path.join(SHOTS, 'privacy-ask.png')});
+    move('example.test', 'made-up.local'); ok('until then the list has no name or email', listed() === '', listed());
+    await p.click('.pask [data-agree=no]'); await sum(p); await soon('no is saved', async () => /Our team will not see/.test(await text(p, '.pask'))); ok('and keeps them out', listed() === '', listed());
+    move('made-up.local', 'example.test'); await p.goto(O + '/'); await p.waitForTimeout(1500); ok('nobody is asked twice', !await p.isVisible('.pask'));
+    await p.goto(O + '/account'); await soon('Account shows the answer', async () => /can't see/.test(await text(p, '#privAsk'))); await p.click('#privAsk [data-agree=yes]'); await sum(p); await soon('and can change it', async () => /You agreed/.test(await text(p, '#privAsk')));
+    move('example.test', 'made-up.local'); ok('then the list has the email', /gita@/.test(listed()), listed()); move('made-up.local', 'example.test'); await p.context().close();
+    const r = await phone('Ravi, told'); await logIn(r, PEOPLE.ravi, 'ravi-pass-3'); await soon('someone with an email is told', () => r.isVisible('.pask [data-ok]')); await r.click('.pask [data-ok]'); await r.waitForTimeout(800); await r.goto(O + '/'); await r.waitForTimeout(1500); ok('once', !await r.isVisible('.pask')); await r.context().close();
   });
 
   await story('Delete the account', async () => {

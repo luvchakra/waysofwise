@@ -200,7 +200,9 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   `<div data-social></div>` plus the script). **Never on a page with stories, in the player or on a TV.**
 - Each link leads out of the site, so it asks the grown-up check first, like Share. Add only accounts that exist, and none of another WonderApps app.
 
-## Feedback from viewers
+## Feedback and complaints from viewers
+- **It is called "Feedback / complaints" wherever people see it, and Complaint is one of the choices** (Kunal, 2026-12-29: "make it feedback/complaints").
+  A complaint has a red label in the admin tab, and its alert email has the subject "New complaint" (`supabase/045_complaints.sql`).
 - Signed-in viewers can send an idea, a problem, a note about a feature or a comment (Kunal 2026-12-23: "create option for users
   to provide feedback on the features, functionalities, idea, issues, comments of the application"). Page `/feedback`, reached
   from Account, the end of Home and the player's gear (which attaches the episode). Admins read it in Admin → Feedback.
@@ -208,8 +210,8 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   admin page only when they tick "You may reply". Database: `supabase/029_feedback.sql`.
 - The admins get an email for each new message, at most 20 a day, with a switch in Admin → Feedback (Kunal, 2026-12-26). It never holds
   the message or its sender, so deleting an account still removes the feedback everywhere (`supabase/039_feedback_alerts.sql`).
-- **A bright Feedback button on every page, with an off switch** (Kunal, 2026-12-26, WISE-26: "the prominent feedback option, with an off
-  switch"). Yellow, with the word, for signed-in viewers: bottom right above the tabs on phones, bottom right on computers, in the top
+- **A bright "Feedback / complaints" button on every page, with an off switch** (Kunal, 2026-12-26, WISE-26: "the prominent feedback option, with an off
+  switch"). Yellow, with the words, for signed-in viewers: bottom right above the tabs on phones, bottom right on computers, in the top
   bar on a TV, and in the player beside the video on wide screens (it attaches the story). On a phone the player keeps it in the gear,
   because of "few buttons on the video". `config.js` (`paintFeedback`) adds it, so a new page with the top bar and `config.js` gets it by
   itself. The switch is in Admin → Feedback (`supabase/037_feedback_button.sql`); off hides only this button, never the page or its
@@ -233,7 +235,7 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   `send-email` and through `recipients()`. "Site awake" sends that list to the portal every day (`supabase/041_email_list.sql`).
 
 ## Numbers for the WonderApps dashboard (2026-12-24)
-- `GET /api/stats` gives WonderApps' dashboard counts only: never a name, email, id or feedback text. The people counted are the same as in the portal's totals below.
+- `GET /api/stats` gives WonderApps' dashboard counts only: never a name, email, id or feedback text. The people counted are the same as in the portal's views below.
   `null` means "can't be counted", never 0. An episode watched is one play. "Planned" is episodes still to come: each series page's
   `SEASONS` minus what is live, so keep `SEASONS` right, one season per line. A new series also goes in `api/stats.js` and `vercel.json`.
 - Every request is signed (Ed25519, 5 minutes at most). The Supabase function `supabase/functions/stats` checks it against its secret
@@ -249,15 +251,22 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 - Links we place ourselves carry `utm_source`, `utm_medium` and `utm_campaign` (lower case, a-z 0-9 -, at most 40 characters, never a person or
   code): invites `email/invite/pilot`, a video's description `youtube/video/<episode id>`, a profile `instagram/profile/bio`. Share links
   stay clean ("Look and feel"): `/e/...?r=` counts as `share/member/<episode id>` by itself. A new public page goes in the lists in `source.js` and the SQL.
-- WonderApps' portal reads totals only: `wonderapps_dashboard.new_members_by_source` and the views below. Keep the names; only add columns.
+- WonderApps' portal reads `wonderapps_dashboard.new_members_by_source` and the views below. Keep the names; only add columns.
 
-## Totals the WonderApps portal reads (2026-12-28)
+## What the WonderApps portal reads (2026-12-28, the list of accounts 2026-12-29)
 - Kunal: "connect the users numbers and all other data required, similar to other apps". `supabase/042_portal_totals.sql` has the views, in the
   schema `wonderapps_dashboard`: `daily_totals`, `active_accounts`, `totals_now`, `weekly_retention`, `signup_steps`. Totals and India days
-  only, never one account or a child. Something we don't record is left out or null, never 0.
+  only. Something we don't record is left out or null, never 0.
+- Kunal: "I want actually list of users with all the possible metadata". `users_list` (`supabase/043_portal_users.sql`) has one row per grown-up's account: name,
+  email, joining, last seen, plan and counts. **Never in it**: passwords, codes, links, IP addresses, what someone wrote, or anything about a child,
+  such as which stories were watched. Name and email stay empty for accounts that joined with Google only until that member agrees:
+  Google allows only the uses `/privacy` names, and a new use needs a yes first.
+- Kunal, 2026-12-29: "Update privacy notice with minimum words required". `privacyask.js` asks Google members on Home (behind the grown-up sum) and Account can
+  change the answer; others who joined before are told once. `supabase/044_privacy_answers.sql` saves the answer, the date and the page's date. Saying no
+  changes nothing else. When `/privacy` changes so that members must be asked again, change its date and `privacy_page()` together. No email goes out for this.
 - `counted_members` says who counts, for these views and `/api/stats`: a confirmed account that isn't an admin, a test address or one of our
   own (all three: `left_out`). Our own go in `excluded_accounts` (ids) or `own_addresses` (LIKE patterns), straight in the database, never in a file. A new series also goes in `counted_watching`.
-- The portal's role `wonderapps_dashboard` can read those six views, `left_out_check` (must stay empty) and none of our tables. Its login and password are set straight in the
+- The portal's role `wonderapps_dashboard` can read those seven views, `left_out_check` (must stay empty) and none of our tables. Its login and password are set straight in the
   database, never in a file or a chat. A new function a visitor may start needs `revoke ... from public`, or that role can start it too.
 - Known limit: Supabase opens its own `net` schema (two tables, 12 functions that send web requests) to every role, and we can't close it.
 

@@ -58,7 +58,7 @@ select t.is('signed-out visitors can start only the listed functions',
       and p.proname <> all (array['get_paywall', 'feature_flags', 'feature_flags_on_at', 'branding', 'branding_file', 'is_admin', 'is_member', 'my_account', 'robot_key', 'feedback_button',
         'worker_ok', 'worker_voice_key', 'admin_worker_status', 'admin_worker_off'])), null);
 select t.is('signed-in viewers can''t start the server-only functions',
-  (select string_agg(n, ', ') from unnest(array['email_settings_secret()', 'claim_signup_alert(uuid)', 'claim_welcome_email(uuid)', 'claim_goodbye_email(uuid)', 'claim_error_alert(text,text,text,text)', 'claim_feedback_alert(bigint)', 'claim_email_list()', 'check_branding(jsonb)', 'start_deploy()', 'usage_is_admin(uuid)', 'site_stats()', 'second_step_ok()', 'new_share_code()', 'keep_member_source(uuid,jsonb)', 'take_member_source()']) n
+  (select string_agg(n, ', ') from unnest(array['email_settings_secret()', 'claim_signup_alert(uuid)', 'claim_welcome_email(uuid)', 'claim_goodbye_email(uuid)', 'claim_error_alert(text,text,text,text)', 'claim_feedback_alert(bigint)', 'claim_email_list()', 'check_branding(jsonb)', 'start_deploy()', 'usage_is_admin(uuid)', 'site_stats()', 'privacy_page()', 'joined_with_google_only(uuid)', 'second_step_ok()', 'new_share_code()', 'keep_member_source(uuid,jsonb)', 'take_member_source()']) n
     where has_function_privilege('authenticated', ('public.' || n)::regprocedure, 'execute')), null);
 
 do $$
@@ -175,12 +175,14 @@ select t.is('offline saves stop at the limit', t.run('asha@example.test', $$sele
 
 select t.run('asha@example.test', $$select count(public.send_feedback('idea', 'More cats ' || i)) from generate_series(1, 10) i$$);
 select t.refused('an 11th message in a day', 'asha@example.test', $$select public.send_feedback('idea', 'More cats')$$, 'P0001');
+update public.feedback set kind = 'complaint' where id = (select max(id) from public.feedback);   -- the table takes a complaint
 select t.is('a viewer sees none of another''s feedback', t.run('ravi@example.test', 'select public.my_feedback()::text'), '[]');
 select t.is('admins see an email only when a reply is welcome', (t.run('boss@example.test', 'select public.admin_feedback()::text') ~ 'asha@')::text, 'false');
 
 select t.is('each message asks for one alert', (select count(*)::text from net.calls where body->>'kind' = 'new_feedback'), '10');
 create function t.fb(n int) returns bigint language sql as $$ select id from public.feedback order by id offset n - 1 limit 1 $$;
 select t.is('the alert goes to the admins, without the message or its writer', (select (x->'to' ? 'boss@example.test')::text || ' ' || (x::text ~ 'cats|asha')::text from public.claim_feedback_alert(t.fb(1)) x), 'true false');
+select t.is('a complaint''s alert says so', public.claim_feedback_alert(t.fb(10))->>'kind', 'complaint');
 select t.is('and only once', public.claim_feedback_alert(t.fb(1))::text, null);
 select t.is('a made-up message sends nothing', public.claim_feedback_alert(999999)::text, null);
 select t.refused('a viewer at the alert switch', 'asha@example.test', 'select public.admin_feedback_alerts(false)', '42501');
@@ -285,7 +287,7 @@ select t.is('the agreed columns', (select string_agg(column_name || ' ' || data_
   'day date, source text, medium text, campaign text, landing text, members integer');
 select t.is('and is refused on the records themselves', t.portal('select count(*)::text from public.member_sources'), '42501');
 select t.is('and on every other table and view', (select string_agg(c.oid::regclass::text, ', ') from pg_class c join pg_namespace n on n.oid = c.relnamespace where c.relkind in ('r', 'v', 'm', 'p')
-  and n.nspname in ('public', 'auth', 'vault', 'wonderapps_dashboard') and c.relname <> all (array['new_members_by_source', 'daily_totals', 'active_accounts', 'totals_now', 'weekly_retention', 'signup_steps', 'left_out_check']) and has_table_privilege('wonderapps_dashboard', c.oid, 'select')), null);
+  and n.nspname in ('public', 'auth', 'vault', 'wonderapps_dashboard') and c.relname <> all (array['new_members_by_source', 'daily_totals', 'active_accounts', 'totals_now', 'weekly_retention', 'signup_steps', 'left_out_check', 'users_list']) and has_table_privilege('wonderapps_dashboard', c.oid, 'select')), null);
 select t.is('it can''t ask who an account is, and starts only what every visitor may see', (select string_agg(p.proname, ', ' order by p.proname) from pg_proc p where p.pronamespace = 'public'::regnamespace
   and p.prorettype <> 'trigger'::regtype and has_function_privilege('wonderapps_dashboard', p.oid, 'execute')), 'feedback_button, get_paywall, robot_key');
 select t.is('read-only unless asked, 8 seconds, 5 connections', (select array_to_string(rolconfig, ' ') || ' ' || rolconnlimit from pg_roles where rolname = 'wonderapps_dashboard'), 'default_transaction_read_only=on statement_timeout=8s 5');
@@ -315,6 +317,37 @@ select t.is('the portal finds no table read without leaving them out', t.portal(
 select t.is('and can''t read who they are', t.portal('select count(*)::text from wonderapps_dashboard.left_out') || t.portal('select count(*)::text from wonderapps_dashboard.own_addresses'), '4250142501');
 select t.is('all six say nothing of who', (select string_agg(table_name || '.' || column_name, ', ') from information_schema.columns where table_schema = 'wonderapps_dashboard'
   and table_name in ('new_members_by_source', 'daily_totals', 'active_accounts', 'totals_now', 'weekly_retention', 'signup_steps') and column_name ~ 'id$|email|name|account'), null);
+-- the list of accounts
+update public.profiles set display_name = 'Pia' where email = 'p1@made-up.local';
+insert into auth.identities (user_id, provider) select u.id, k from auth.users u, unnest(array['email', 'google']) k where u.email = 'p1@made-up.local';
+insert into auth.identities (user_id, provider) select id, 'google' from auth.users where email = 'p2@made-up.local';
+update public.profiles set display_name = 'Gopal' where email = 'p2@made-up.local';
+select t.is('the list has the accounts that count, once each', t.portal('select count(*) || '' '' || count(distinct id) || '' '' || string_agg(email, '','') from wonderapps_dashboard.users_list'), '2 2 p1@made-up.local');
+select t.is('its ten columns', (select string_agg(column_name || ' ' || data_type, ', ' order by ordinal_position) from information_schema.columns where table_schema = 'wonderapps_dashboard' and table_name = 'users_list'),
+  'id text, name text, email text, joined_at timestamp with time zone, last_seen_at timestamp with time zone, sign_in_method text, source text, plan text, status text, details jsonb');
+select t.is('one account', t.portal('select concat_ws(''|'', name, joined_at = ' || quote_literal(t.noon(0)) || ', last_seen_at = ' || quote_literal(t.noon(7)) || ', sign_in_method, source, plan, status) from wonderapps_dashboard.users_list where email = ''p1@made-up.local'''),
+  'Pia|t|t|Email and Google|unknown|free|active');
+select t.is('no name or email of someone who joined with Google only', t.portal('select string_agg(concat_ws(''|'', name is null, email is null, last_seen_at is null, u::text !~* ''gopal|p2@''), '','') from wonderapps_dashboard.users_list u where sign_in_method = ''Google'''), 't|t|t|t');
+create function t.acct(who text) returns text language sql as $$ select t.run(who, 'select public.my_account()->>''privacy''') $$;
+create function t.shown() returns text language sql as $$ select t.portal('select concat_ws(''|'', name, email) from wonderapps_dashboard.users_list where sign_in_method = ''Google''') $$;
+select t.is('a Google member is asked, someone with an email is told, an admin neither', concat_ws(' ', t.acct('p2@made-up.local'), t.acct('p1@made-up.local'), coalesce(t.acct('boss@example.test'), '-')), 'ask tell -');
+select t.run('p2@made-up.local', 'select public.answer_privacy(false)');
+select t.is('"no" keeps name and email out', t.acct('p2@made-up.local') || t.shown(), 'no');
+select t.run('p2@made-up.local', 'select public.answer_privacy(true)');
+select t.is('"yes" shows them', t.acct('p2@made-up.local') || ' ' || t.shown(), 'yes Gopal|p2@made-up.local');
+update public.privacy_answers set page = page - 1;
+select t.is('a yes to an older page is asked again', t.acct('p2@made-up.local'), 'ask');
+select t.run('p2@made-up.local', 'select public.answer_privacy(false)');
+select t.is('and can be taken back', t.shown(), '');
+select t.run('p1@made-up.local', 'select public.answer_privacy(true)');
+select t.is('told once', t.acct('p1@made-up.local'), null);
+select t.refused('answering signed out', 'anon', 'select public.answer_privacy(true)');
+select t.refused('reading the answers', 'p1@made-up.local', 'select count(*) from public.privacy_answers');
+select t.is('the labels, all with simple values', t.portal('select string_agg(distinct k, '', '' order by k) || '' '' || bool_and(jsonb_typeof(v) in (''string'', ''number'')) from wonderapps_dashboard.users_list, jsonb_each(details) e(k, v)'),
+  'Days active, Email confirmed, Episodes finished, Episodes shared, Episodes started, Feedback sent, Minutes watched (estimate) true');
+select t.refused('a visitor reading the list', 'anon', 'select count(*) from wonderapps_dashboard.users_list');
+select t.refused('a viewer reading the list', 'p1@made-up.local', 'select count(*) from wonderapps_dashboard.users_list');
+select t.is('nor may the server''s own key', has_table_privilege('service_role', 'wonderapps_dashboard.users_list', 'select')::text, 'false');
 delete from wonderapps_dashboard.own_addresses;
 delete from auth.users where email like '%@made-up.local';
 

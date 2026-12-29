@@ -24,7 +24,7 @@
 // Crash alert: {"kind": "site_error", "source": "browser" | "server", "message", "place", "stack", "page", "device"} from
 // config.js and lib/alert.js (no token: a page can break before anyone signs in). public.claim_error_alert() lets each
 // problem through once a day and at most 5 a day from browsers and 5 from the server, so forged calls can't flood anyone.
-// Feedback alert: {"kind": "new_feedback", "id": 12} from the trigger in 039_feedback_alerts.sql when a viewer sends feedback.
+// Feedback alert: {"kind": "new_feedback", "id": 12} from the trigger in 039_feedback_alerts.sql when a viewer sends feedback or a complaint.
 // public.claim_feedback_alert() hands each message out once, at most 20 a day. The email doesn't hold the message itself.
 // Who gets the owner's emails (new user, crash, feedback): the WonderApps portal says, just before each one (recipients()), so Kunal
 // can change the address or switch the email off there. No answer, no key or an error: public.admin_emails, as before. The portal
@@ -149,7 +149,7 @@ const PORTAL = "https://wonderapps.biz/api/app-emails";
 const OWNER_EMAILS = [
   { id: "new-signup", category: "accounts", name: "New user", subject: "New user joined: their email address", about: "Someone made an account on the site.", often: "Each time someone joins" },
   { id: "crash-alert", category: "alerts", name: "Crash alert", subject: "Site error: what went wrong", about: "A page or the server broke.", often: "Each problem at most once a day, at most 5 a day from pages and 5 from the server" },
-  { id: "new-feedback", category: "messages", name: "New feedback", subject: "New feedback: an idea, a problem or a comment", about: "A viewer sent feedback. The email doesn't hold the message itself.", often: "Each time someone sends feedback, at most 20 a day" },
+  { id: "new-feedback", category: "messages", name: "New feedback or complaint", subject: "New complaint, or New feedback: an idea, a problem or a comment", about: "A viewer sent feedback or a complaint. The email doesn't hold the message itself.", often: "Each time someone sends one, at most 20 a day" },
 ];
 const FIXED_EMAILS = [
   { id: "test-email", category: "copies", name: "Test email", subject: "Test email, or [Test] and the subject of a template", about: "A test sent from the admin page.", often: "Each time an admin asks for one", fixed: "Goes to the address typed on the admin page" },
@@ -332,7 +332,7 @@ async function siteError(b: any) {
 }
 
 // Feedback alert to the admins (see the header). Answers at once and sends in the background.
-const FB_KIND: Record<string, string> = { idea: "an idea", issue: "a problem", feature: "a note about a feature", comment: "a comment" };
+const FB_KIND: Record<string, string> = { idea: "an idea", issue: "a problem", complaint: "a complaint", feature: "a note about a feature", comment: "a comment" };
 const FB_AREA: Record<string, string> = { stories: "Stories", player: "Video player", account: "Account", app: "App and offline", other: "Something else" };
 async function newFeedback(body: any) {
   if (!Number.isSafeInteger(body.id) || body.id < 1) return json({ sent: false, error: "bad id" }, 400);
@@ -353,7 +353,7 @@ async function newFeedback(body: any) {
     let cfg: any; try { cfg = await settings(); } catch { console.error("feedback alert: settings"); return; }
     for (const to of await recipients("new-feedback", a.to)) {
       if (!EMAIL.test(String(to))) continue;
-      try { await deliver(cfg, String(to), `New feedback: ${what}`, html(cfg)); } catch (e) { console.error("feedback alert not sent:", (e as any).code || "send"); }
+      try { await deliver(cfg, String(to), a.kind === "complaint" ? "New complaint" : `New feedback: ${what}`, html(cfg)); } catch (e) { console.error("feedback alert not sent:", (e as any).code || "send"); }
     }
   })();
   const rt = (globalThis as any).EdgeRuntime;

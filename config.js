@@ -213,7 +213,7 @@ window.WOTW = {
       els[i].style.cssText = 'display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:3px 10px;border-radius:99px;vertical-align:middle;font:700 12.5px/1.3 Inter,sans-serif;color:' + T.c + ';background:rgba(255,255,255,.06);border:1px solid ' + T.c + '55';
     }
   }
-  /* The bright Feedback button (Kunal, 2026-12-26), for signed-in viewers: floating at the bottom right of every browsing page, in the
+  /* The bright "Feedback / complaints" button (Kunal, 2026-12-26 and 29), for signed-in viewers: floating at the bottom right of every browsing page, in the
      top bar on a TV, and beside the video on a wide screen (there it attaches the story). Admin -> Feedback switches it off for everyone.
      The last answer is kept on the device, so the button doesn't jump in or out; only a clear "no" hides it. */
   var FB_KEY = 'wotw.fbtn', FB_ICON = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 01-8 8H4l2-3.2A8 8 0 1121 12z"/><path d="M9 10.5h8M9 14h5"/></svg>';
@@ -225,7 +225,7 @@ window.WOTW = {
     tv = document.documentElement.classList.contains('tv');
     var bar = document.querySelector('.appbar'), gob = document.querySelector('header.top .gob');
     if (!bar && (!gob || tv)) return;
-    b = document.createElement('a'); b.className = 'fbk'; b.href = '/feedback'; b.innerHTML = FB_ICON + '<span>Feedback</span>';
+    b = document.createElement('a'); b.className = 'fbk'; b.href = '/feedback'; b.innerHTML = FB_ICON + '<span>Feedback / complaints</span>';
     if (gob){ b.addEventListener('click', function(){ var id = location.hash.slice(1); b.href = '/feedback' + (/^[a-z0-9]{2,16}$/.test(id) ? '?ep=' + id : ''); }); gob.appendChild(b); }
     else if (tv) bar.insertBefore(b, bar.querySelector('a.icon'));
     else document.body.appendChild(b);

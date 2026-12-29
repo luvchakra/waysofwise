@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Send feedback · The Ways of the Wise</title>
+<title>Feedback / complaints · The Ways of the Wise</title>
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="site.css">
 <style>
-/* Feedback: a signed-in viewer sends an idea, a problem, a note about a feature, or a comment to the team, and sees what
-   became of earlier ones. Private: only admins read it (Admin portal -> Feedback). Database: supabase/029_feedback.sql.
+/* Feedback / complaints: a signed-in viewer sends an idea, a problem, a complaint, a note about a feature, or a comment to the team, and sees what
+   became of earlier ones. Private: only admins read it (Admin portal -> Feedback). Database: supabase/029_feedback.sql, 045_complaints.sql.
    /feedback?ep=<id> (from the player's gear) attaches the episode that was playing. */
 body{background:radial-gradient(90% 45% at 0% 0%,rgba(34,184,169,.18),transparent 60%),radial-gradient(80% 40% at 100% 10%,rgba(142,125,255,.2),transparent 60%),var(--bg) fixed}
 main{max-width:620px;margin:auto;padding:18px var(--pad) 40px}
@@ -20,6 +20,7 @@ fieldset{margin:0 0 18px;padding:0;border:0}
 legend,.lb{display:block;margin:0 0 8px;padding:0;font:800 17px/1.2 'Baloo 2',sans-serif}
 .kinds{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .kinds label{position:relative;display:flex;align-items:center;gap:10px;min-height:64px;padding:10px 12px;border-radius:18px;background:rgba(255,255,255,.06);border:2px solid transparent;font:800 16px/1.15 'Baloo 2',sans-serif;cursor:pointer}
+.kinds label:last-child{grid-column:1/-1}
 .kinds i{flex:none;font-style:normal;font-size:24px;line-height:1}
 .kinds input,.areas input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .kinds label:has(:checked){background:rgba(255,209,102,.16);border-color:#ffd166}
@@ -56,17 +57,18 @@ h2.past{margin:28px 0 10px;font:800 21px/1.1 'Baloo 2',sans-serif}
 <meta name="theme-color" content="#1a1020">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/img/app/apple-180.png">
-<script src="/freenote.js?v=20261226b" defer></script>
+<script src="/freenote.js?v=20261229a" defer></script>
 </head>
 <body>
 <header class="appbar"><a class="homeb" href="/" aria-label="Home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home</span></a><a class="back" href="/account" id="bk" aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span></a><a class="brand" href="/" aria-label="The Ways of the Wise, home"><img src="/img/logo/mark.svg" alt="" width="30" height="30"><span>The Ways of the Wise</span></a><nav class="toplinks" aria-label="Site"><a href="/whisker">Whisker</a><a href="/vedas">Vedas</a><a href="/superstitions">Superstitions</a><a href="/english">English</a><a href="/science">Science</a><a href="/computers">Computers</a><a href="/numbers">Numbers</a><a href="/money">Money</a><a href="/library">Library</a></nav><a class="icon" href="/account" aria-label="Account"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a></header>
 <main>
- <h1>Send feedback</h1>
- <p class="sub">Tell us what you love, what's broken, or what you wish we had. Only our team reads it.</p>
+ <h1>Feedback / complaints</h1>
+ <p class="sub">Tell us what you love, what's broken, what you're unhappy with, or what you wish we had. Only our team reads it.</p>
  <form class="card" id="f" novalidate>
   <fieldset><legend>What is it?</legend><div class="kinds">
    <label><input type="radio" name="kind" value="idea" checked><i aria-hidden="true">&#128161;</i>An idea</label>
    <label><input type="radio" name="kind" value="issue"><i aria-hidden="true">&#128736;&#65039;</i>A problem</label>
+   <label><input type="radio" name="kind" value="complaint"><i aria-hidden="true">&#128227;</i>A complaint</label>
    <label><input type="radio" name="kind" value="feature"><i aria-hidden="true">&#127899;&#65039;</i>About a feature</label>
    <label><input type="radio" name="kind" value="comment"><i aria-hidden="true">&#128172;</i>A comment</label>
   </div></fieldset>
@@ -82,7 +84,7 @@ h2.past{margin:28px 0 10px;font:800 21px/1.1 'Baloo 2',sans-serif}
   <div class="under"><span id="hint">Please leave out phone numbers, addresses and school names.</span><span id="n">0 / 2000</span></div>
   <label class="ck" id="epw" hidden><input type="checkbox" id="epc" checked><span>Include the story I was watching: <b id="epn"></b></span></label>
   <label class="ck"><input type="checkbox" id="rep"><span>You may reply to my account email</span></label>
-  <button class="go" id="go">Send feedback</button>
+  <button class="go" id="go">Send</button>
   <p class="msg" id="m" role="status" aria-live="polite"></p>
  </form>
  <section class="card thanks" id="ok" hidden tabindex="-1"><div class="em" aria-hidden="true">&#128155;</div><h2>Thank you!</h2><p>We got your message. You can follow it below.</p><button type="button" class="go" id="more">Send another</button></section>
@@ -94,9 +96,9 @@ h2.past{margin:28px 0 10px;font:800 21px/1.1 'Baloo 2',sans-serif}
 {
 const $ = id => document.getElementById(id), A = window.WOTW_AUTH, W = window.WOTW;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-const KIND = {idea: '\u{1F4A1} Idea', issue: '\u{1F6E0}\uFE0F Problem', feature: '\u{1F39B}\uFE0F Feature', comment: '\u{1F4AC} Comment'};
+const KIND = {idea: '\u{1F4A1} Idea', issue: '\u{1F6E0}\uFE0F Problem', complaint: '\u{1F4E3} Complaint', feature: '\u{1F39B}\uFE0F Feature', comment: '\u{1F4AC} Comment'};
 const ST = {new: 'Received', planned: 'Planned', done: 'Done', closed: 'Read'};
-const PH = {idea: 'I wish the app could\u2026', issue: 'What happened, and what were you doing just before?', feature: 'Which feature, and what would make it better?', comment: 'Tell us anything\u2026'};
+const PH = {idea: 'I wish the app could\u2026', issue: 'What happened, and what were you doing just before?', complaint: 'What went wrong, and what would put it right?', feature: 'Which feature, and what would make it better?', comment: 'Tell us anything\u2026'};
 const FILES = ['episodes', 'vedas', 'science', 'eng', 'sci', 'comp', 'num', 'mon'];
 const q = new URLSearchParams(location.search).get('ep') || '';
 let EP = '';
@@ -115,7 +117,7 @@ function draw(l){
 }
 async function rpc(fn, args){ const sb = await A.client(); if (!sb) throw new Error('offline'); const {data, error} = await sb.rpc(fn, args || {}); if (error) throw error; return data; }
 function why(e){
- if (e.code === 'PGRST202') return 'Feedback opens very soon. Until then, please write to hello@waysofwise.com.';
+ if (e.code === 'PGRST202') return 'This page opens very soon. Until then, please write to hello@waysofwise.com.';
  if (/too many/.test(e.message || '')) return 'You have sent 10 messages today. Thank you! Please send the rest tomorrow.';
  return 'Could not send it. Your message is still here: check your internet and try again.';
 }
@@ -130,7 +132,7 @@ $('f').addEventListener('submit', async ev => {
   const l = await rpc('send_feedback', {kind: pick('kind'), message: t, area: pick('area'), episode: EP && $('epc').checked ? EP : null, device: device(), reply_ok: $('rep').checked});
   $('t').value = ''; $('n').textContent = '0 / 2000'; $('f').hidden = true; $('ok').hidden = false; $('ok').focus(); draw(l);
  } catch(e){ msg(why(e), true); }
- $('go').disabled = false; $('go').textContent = 'Send feedback';
+ $('go').disabled = false; $('go').textContent = 'Send';
 });
 $('more').addEventListener('click', () => { $('ok').hidden = true; $('f').hidden = false; $('t').focus(); });
 rpc('my_feedback').then(draw).catch(e => { if (e.code === 'PGRST202') msg(why(e), true); });
