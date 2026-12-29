@@ -51,10 +51,12 @@ jobs:
           ffmpeg -hide_banner -i out/$ID.mp4 -af ebur128=peak=true -f null - 2>&1 | grep -E '^ +(I|Peak):' | tee -a out/length.txt
           vb=$(python3 -c "print(max(150, int(13*8*1024/float('$d') - 96)))")
           ffmpeg -v error -y -i out/$ID.mp4 -vf scale=540:-2 -c:v libx264 -preset medium -b:v ${vb}k -maxrate $((vb*2))k -bufsize $((vb*2))k -c:a aac -b:a 96k -movflags +faststart out/$ID-phone.mp4
+          ffmpeg -v error -y -i out/$ID.mp4 -ac 1 -ar 16000 -f f32le /tmp/a.f32
           python3 - <<'EOF'
-          import os
+          import numpy as np
           from faster_whisper import WhisperModel
-          segs, _ = WhisperModel('small.en', compute_type='int8').transcribe(f"out/{os.environ['ID']}.mp4", vad_filter=True)
+          x = np.fromfile('/tmp/a.f32', np.float32)      # its own file reader breaks with newer versions of av
+          segs, _ = WhisperModel('small.en', compute_type='int8').transcribe(x, vad_filter=True)
           open('out/heard.txt', 'w').write('\n'.join(f'{s.start:6.1f} {s.text.strip()}' for s in segs))
           EOF
       - uses: actions/upload-artifact@v4

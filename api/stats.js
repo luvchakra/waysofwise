@@ -24,7 +24,7 @@ const sum = l => l.some(x => x === null) ? null : l.reduce((a, b) => a + b, 0);
 function seasons(html){
   const list = (/const SEASONS = \[([\s\S]*?)\];\s*\n/.exec(html) || [])[1]; if (!list) return null;
   const rows = list.split('\n').filter(l => l.trim()), out = {};
-  for (const l of rows){ const m = /^\s*\{n: (\d+),.*\beps: (\d+)\b/.exec(l); if (!m) return null; out[m[1]] = +m[2]; }
+  for (const l of rows){ const m = /^\s*\{n: (\d+),(?:.*\beps: (\d+)\b)?/.exec(l); if (!m) return null; out[m[1]] = +m[2] || 0; }   // no eps: an open-ended season, nothing to count as planned
   return Object.keys(out).length ? out : null;
 }
 function count([id, name, file, page], flags){
