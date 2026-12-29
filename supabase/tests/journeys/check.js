@@ -380,7 +380,7 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); pr
     move('made-up.local', 'example.test'); await p.goto(O + '/'); await p.waitForTimeout(1500); ok('nobody is asked twice', !await p.isVisible('.pask'));
     await p.goto(O + '/account'); await soon('Account shows the answer', async () => /can't see/.test(await text(p, '#privAsk'))); await p.click('#privAsk [data-agree=yes]'); await sum(p); await soon('and can change it', async () => /You agreed/.test(await text(p, '#privAsk')));
     move('example.test', 'made-up.local'); ok('then the list has the email', /gita@/.test(listed()), listed()); move('made-up.local', 'example.test'); await p.context().close();
-    const r = await phone('Ravi, told'); await logIn(r, PEOPLE.ravi, 'ravi-pass-2'); await soon('someone with an email is told', () => r.isVisible('.pask [data-ok]')); await r.click('.pask [data-ok]'); await r.waitForTimeout(800); await r.goto(O + '/'); await r.waitForTimeout(1500); ok('once', !await r.isVisible('.pask')); await r.context().close();
+    const r = await phone('Ravi, told'); await logIn(r, PEOPLE.ravi, 'ravi-pass-3'); await soon('someone with an email is told', () => r.isVisible('.pask [data-ok]')); await r.click('.pask [data-ok]'); await r.waitForTimeout(800); await r.goto(O + '/'); await r.waitForTimeout(1500); ok('once', !await r.isVisible('.pask')); await r.context().close();
   });
 
   await story('Delete the account', async () => {
