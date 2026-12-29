@@ -198,7 +198,9 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   `<div data-social></div>` plus the script). **Never on a page with stories, in the player or on a TV.**
 - Each link leads out of the site, so it asks the grown-up check first, like Share. Add only accounts that exist, and none of another WonderApps app.
 
-## Feedback from viewers
+## Feedback and complaints from viewers
+- **It is called "Feedback / complaints" wherever people see it, and Complaint is one of the choices** (Kunal, 2026-12-29: "make it feedback/complaints").
+  A complaint has a red label in the admin tab, and its alert email has the subject "New complaint" (`supabase/045_complaints.sql`).
 - Signed-in viewers can send an idea, a problem, a note about a feature or a comment (Kunal 2026-12-23: "create option for users
   to provide feedback on the features, functionalities, idea, issues, comments of the application"). Page `/feedback`, reached
   from Account, the end of Home and the player's gear (which attaches the episode). Admins read it in Admin → Feedback.
@@ -206,8 +208,8 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   admin page only when they tick "You may reply". Database: `supabase/029_feedback.sql`.
 - The admins get an email for each new message, at most 20 a day, with a switch in Admin → Feedback (Kunal, 2026-12-26). It never holds
   the message or its sender, so deleting an account still removes the feedback everywhere (`supabase/039_feedback_alerts.sql`).
-- **A bright Feedback button on every page, with an off switch** (Kunal, 2026-12-26, WISE-26: "the prominent feedback option, with an off
-  switch"). Yellow, with the word, for signed-in viewers: bottom right above the tabs on phones, bottom right on computers, in the top
+- **A bright "Feedback / complaints" button on every page, with an off switch** (Kunal, 2026-12-26, WISE-26: "the prominent feedback option, with an off
+  switch"). Yellow, with the words, for signed-in viewers: bottom right above the tabs on phones, bottom right on computers, in the top
   bar on a TV, and in the player beside the video on wide screens (it attaches the story). On a phone the player keeps it in the gear,
   because of "few buttons on the video". `config.js` (`paintFeedback`) adds it, so a new page with the top bar and `config.js` gets it by
   itself. The switch is in Admin → Feedback (`supabase/037_feedback_button.sql`); off hides only this button, never the page or its

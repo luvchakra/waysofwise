@@ -175,12 +175,14 @@ select t.is('offline saves stop at the limit', t.run('asha@example.test', $$sele
 
 select t.run('asha@example.test', $$select count(public.send_feedback('idea', 'More cats ' || i)) from generate_series(1, 10) i$$);
 select t.refused('an 11th message in a day', 'asha@example.test', $$select public.send_feedback('idea', 'More cats')$$, 'P0001');
+update public.feedback set kind = 'complaint' where id = (select max(id) from public.feedback);   -- the table takes a complaint
 select t.is('a viewer sees none of another''s feedback', t.run('ravi@example.test', 'select public.my_feedback()::text'), '[]');
 select t.is('admins see an email only when a reply is welcome', (t.run('boss@example.test', 'select public.admin_feedback()::text') ~ 'asha@')::text, 'false');
 
 select t.is('each message asks for one alert', (select count(*)::text from net.calls where body->>'kind' = 'new_feedback'), '10');
 create function t.fb(n int) returns bigint language sql as $$ select id from public.feedback order by id offset n - 1 limit 1 $$;
 select t.is('the alert goes to the admins, without the message or its writer', (select (x->'to' ? 'boss@example.test')::text || ' ' || (x::text ~ 'cats|asha')::text from public.claim_feedback_alert(t.fb(1)) x), 'true false');
+select t.is('a complaint''s alert says so', public.claim_feedback_alert(t.fb(10))->>'kind', 'complaint');
 select t.is('and only once', public.claim_feedback_alert(t.fb(1))::text, null);
 select t.is('a made-up message sends nothing', public.claim_feedback_alert(999999)::text, null);
 select t.refused('a viewer at the alert switch', 'asha@example.test', 'select public.admin_feedback_alerts(false)', '42501');
