@@ -165,7 +165,7 @@ jobs:
         env: {GITHUB_TOKEN: "${{ github.token }}"}
         run: node scripts/release.mjs stage candidate "${{ steps.candidate.outcome }}" --note "$([ "$FINAL_CHECK" = build ] || echo "Checked on a temporary copy of this version, because Vercel keeps new builds behind its sign-in.")" --site "$CANDIDATE_URL" --suite "Checks of the new version=test-results/candidate.json"
 
-      # ---- Stage 4: it goes live by itself, or waits for Kunal's answer (release-approved.yml goes on from there).
+      # ---- Stage 4: it goes live by itself, or waits for the founder's answer (release-approved.yml goes on from there).
       - name: May it go live?
         if: env.SKIP == 'false'
         env: {GITHUB_TOKEN: "${{ github.token }}"}

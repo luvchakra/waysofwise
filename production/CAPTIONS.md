@@ -15,7 +15,7 @@ Every renderer, caption tool and dub overlay reads `production/safe-zones.json` 
 | Player rail | right of 80% | No captions or card words (our player's buttons on phones down to 320 px wide) |
 
 Captions go in one of four slots: `top` 14-25%, `upper_mid` 25-36%, `lower_mid` 36-47%, `low` 47-58%, words within x 14.8-80%.
-Kunal, 2026-12-15: the player's title and the line under it stay as they are; voiceover captions must never overlap
+The founder, 2026-12-15: the player's title and the line under it stay as they are; voiceover captions must never overlap
 them or anything else, so captions end at `text_area.captions_y1` (58%), not at 78%.
 
 ## Placement rule
@@ -37,7 +37,7 @@ them or anything else, so captions end at `text_area.captions_y1` (58%), not at 
 
 ## Characters and key props (scene check)
 
-Kunal 2026-12-19: every new video must keep to the Instagram safe zones, and characters must not cover the
+The founder 2026-12-19: every new video must keep to the Instagram safe zones, and characters must not cover the
 props being talked about. `safe-zones.json` → `key_content` holds the rule; `production/tools/scene_guard.py`
 checks one frame:
 

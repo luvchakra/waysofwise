@@ -21,14 +21,14 @@ def kokoro():
 # pitch: rubberband ratio (1.26 = +4 semitones). formant 'shifted' moves formants with pitch
 # (smaller/bigger vocal tract), 'preserved' keeps them.
 # eq: ffmpeg filter chain appended after pitch shift. gain_db: loudness offset in the mix.
-# Global pacing: every voice speaks at this fraction of its listed speed (Kunal: slower, calmer delivery).
+# Global pacing: every voice speaks at this fraction of its listed speed (the founder: slower, calmer delivery).
 PACE = 0.9
-# Clean voices (Kunal, 2026-12-11: no echo, no phasey "bathroom" sound, clear and loud).
+# Clean voices (the founder, 2026-12-11: no echo, no phasey "bathroom" sound, clear and loud).
 # A 'shifted' voice is NOT run through a phase vocoder any more: Kokoro speaks slower/faster by the pitch
 # ratio and the result is simply resampled (asetrate), which gives the same pitch+formant shift with no
 # artifacts. Rubberband is only used for formant='preserved' voices whose pitch is not 1.0.
 RB = 'transients=smooth:window=long:smoothing=on:pitchq=quality:phase=laminar'
-# Money kit (Kunal, 2026-12-15, noise and echo): Praat's overlap-add resynthesis left a hiss under edge voices
+# Money kit (the founder, 2026-12-15, noise and echo): Praat's overlap-add resynthesis left a hiss under edge voices
 # (their silence went from digital silence to about -65 dB) and can double a syllable when it misreads the pitch.
 # Edge voices already get their moods from the request's rate and pitch, so here they skip it, as in Vedas.
 EDGE_INTONATE = False
@@ -42,18 +42,18 @@ VOICES = {
     'whisker': dict(voice='bm_lewis', speed=0.84, pitch=0.93, formant='shifted',
                     eq='highpass=f=55,equalizer=f=140:t=q:w=1:g=4,equalizer=f=3200:t=q:w=1.2:g=3,'
                        'acompressor=threshold=0.1:ratio=3:attack=10:release=200', gain_db=3),
-    # Tiger (Kunal, 2026-12-11: a real child, not "a lady speaking through him", and no echo).
+    # Tiger (the founder, 2026-12-11: a real child, not "a lady speaking through him", and no echo).
     # af_heart is the driest, cleanest Kokoro voice (af_bella has a breathy, roomy tail); a little af_sky
     # makes it lighter. Raised 1.32x by plain resampling = child pitch (about 275 Hz) and a small vocal tract.
     # The gate closes the gaps between words so no tail hangs after them.
-    # Round 3 (Kunal, 2026-12-12): a real recorded child voice. Microsoft "Ana" (en-US-AnaNeural) via the
+    # Round 3 (the founder, 2026-12-12): a real recorded child voice. Microsoft "Ana" (en-US-AnaNeural) via the
     # free edge-tts service (needs speech.platform.bing.com reachable). Recorded dry, no pitch shifting.
     # Moods become per-phrase prosody (rate/pitch) instead of resampling.
     'tiger': dict(engine='edge', voice='en-US-AnaNeural', speed=1.0, pitch=1.0, formant='preserved',
                   eq='highpass=f=110,equalizer=f=3000:t=q:w=1.4:g=1.5,lowpass=f=11000', gain_db=0.5),
     'bruno': dict(voice='am_fenrir', speed=0.95, pitch=0.82, formant='shifted',
                   eq='highpass=f=60,equalizer=f=250:t=q:w=1:g=3', gain_db=1),
-    # Child characters (Kunal, 2026-12-12): every child gets a real recorded-child voice, each one distinct.
+    # Child characters (the founder, 2026-12-12): every child gets a real recorded-child voice, each one distinct.
     # Only two English child voices exist (Ana, US; Maisie, UK), so each character also gets its own pitch (Hz) and pace (%).
     'megh': dict(engine='edge', voice='en-GB-MaisieNeural', hz=-28, rate=-8, speed=1.0, pitch=1.0, formant='preserved',
                  eq='highpass=f=100,equalizer=f=3000:t=q:w=1.4:g=1.5,lowpass=f=11000', gain_db=0.5),   # quieter boy
@@ -135,7 +135,7 @@ MOODS = {   # speed multiplier, pitch multiplier, gain dB, pause after the phras
     'wonder': (0.84, 1.03, -1.0, 0.34),
     'thinking': (0.92, 0.99, -0.5, 0.3),
     'sure': (0.97, 1.0, 0.5, 0.24),
-    # 2026-12-12 (Kunal: exclamations, surprise, questions, disappointment, like real conversation)
+    # 2026-12-12 (the founder: exclamations, surprise, questions, disappointment, like real conversation)
     'shock': (1.12, 1.08, 2.0, 0.14),
     'surprised': (1.0, 1.06, 1.0, 0.2),
     'question': (0.97, 1.02, 0, 0.24),
@@ -318,7 +318,7 @@ def _edge_online(text, v, mood, mp3):
 def _safe_eq(eq, sr=44100):
     """Keep every filter frequency below 0.48x the rate the filter runs at. An ffmpeg lowpass at the Nyquist
     frequency (sr/2) rings as a loud whine there: Gilli's lowpass=f=12000 on 24 kHz edge audio screeched through
-    num01 (Kunal, 2026-12-15). Filters now run at 44.1 kHz, so this only guards against a future slip."""
+    num01 (the founder, 2026-12-15). Filters now run at 44.1 kHz, so this only guards against a future slip."""
     if not eq:
         return eq
     lim = int(sr * 0.48)
@@ -486,8 +486,8 @@ def envelope(path, fps=24):
 
 
 # The Ways of Money (2026-12-15): Kamal Vihar colony. Voices kept apart from the other series.
-# Round 2 (Kunal, 2026-12-15: "the Hindi accent of the character chavanni is not up to the mark", "there is noise
-# and echo in the voice"): every voice is a real recorded Microsoft neural voice, as in Kunal's Vedas series
+# Round 2 (the founder, 2026-12-15: "the Hindi accent of the character chavanni is not up to the mark", "there is noise
+# and echo in the voice"): every voice is a real recorded Microsoft neural voice, as in the founder's Vedas series
 # (Ma = Neerja Expressive, Baba = Prabhat). Kokoro voices carry a breathy noise floor about 50 dB down and a
 # slightly roomy tail, and the American Kokoro voice could only fake Indian sounds. The adults are now real
 # Indian voices (en-IN and hi-IN), which say Hindi words the way they're said in Indian homes. Edge voices
@@ -500,7 +500,7 @@ VOICES.update({
     # Ira (10): bright, quick and sure. UK Maisie, lower than Noor and Mili.
     'ira': dict(engine='edge', voice='en-GB-MaisieNeural', hz=-16, rate=6, speed=1.0, pitch=1.0, formant='preserved',
                 eq='highpass=f=110,equalizer=f=3000:t=q:w=1.4:g=1.5,lowpass=f=11000', gain_db=0.5),
-    # Monty (7): small, loud, fast and sincere. Round 3 (Kunal, 2026-12-15: "Make the accent of Monty and Mumma
+    # Monty (7): small, loud, fast and sincere. Round 3 (the founder, 2026-12-15: "Make the accent of Monty and Mumma
     # also better in terms of Hindi accent. The voice is okay"): Swara, the Hindi voice, so his English is Indian
     # and his Hindi words are read from Devanagari, made a child by a small resample (young=1.12: pitch and
     # vocal tract up 12%, about 320 Hz like the US Ana voice he had) with no phase vocoder.

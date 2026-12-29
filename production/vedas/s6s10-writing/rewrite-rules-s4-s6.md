@@ -1,6 +1,6 @@
 # Rewriting Seasons 4 to 6 (writing thread, 2026-12-14)
 
-Kunal (2026-12-14): "bring more humour and useful info in the stories" and "you can rewrite the script for season 4
+The founder (2026-12-14): "bring more humour and useful info in the stories" and "you can rewrite the script for season 4
 onwards wherever required". Season 4 renders next, from these versions; Seasons 5 and 6 follow later.
 
 ## What changes in each story (stories/<id>-*.md)

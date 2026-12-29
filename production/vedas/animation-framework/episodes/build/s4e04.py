@@ -1,6 +1,6 @@
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
 from episodes.build.dsl import *
-# Rewrite 2026-12-14 (Kunal: more humour, one real-life useful bit). Jokes stay away from Aditya's family: Baby can't spell
+# Rewrite 2026-12-14 (the founder: more humour, one real-life useful bit). Jokes stay away from Aditya's family: Baby can't spell
 # "Engineer" (payoff: Aditya spells "nurse" first time, "Show-off."), Baba's upside-down newspaper (payoff: right way up,
 # "Progress."), the one-question admission form / firewood entrance exam, 400 to 1,000 cows = 150 percent growth, a report
 # card signed by a duck. Useful bit: write "Not applicable" (N/A) on a form, never invent; ask the teacher quietly; since

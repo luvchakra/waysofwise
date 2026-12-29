@@ -12,7 +12,7 @@
 import sys, os, subprocess, importlib.util
 from multiprocessing import Process
 ROOT = os.path.dirname(os.path.abspath(__file__))
-# The series sound (Kunal, 2026-12-19): ElevenLabs voices (eleven/voices.json, lines cached in eleven/mp3) and the recorded
+# The series sound (the founder, 2026-12-19): ElevenLabs voices (eleven/voices.json, lines cached in eleven/mp3) and the recorded
 # music cues in eleven/music. SCI_TTS=kokoro SCI_MUSIC=synth gives the old stand-in voices and synth music.
 os.environ.setdefault('SCI_TTS', 'eleven')
 os.environ.setdefault('SCI_MUSIC', 'files')

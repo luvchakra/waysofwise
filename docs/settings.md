@@ -46,7 +46,7 @@ Saved in the Supabase database. Secrets are encrypted in Supabase Vault and neve
 | Sarvam API key | Makes Hindi and other voices in Voices | Vault: `waysofwise_tts_key` | Yes |
 | Assistant's worker access | Lets a Claude session run voice and video jobs. Only a fingerprint of each token is kept. The admin portal can only switch it off | `worker_access`, `worker_tokens` | Yes (the token) |
 | New feedback and complaint alerts | Email the admins when a viewer sends feedback or a complaint (Admin → Feedback / complaints) | `email_settings.feedback_alerts` | No |
-| Customer tickets | Hands each new message to the WonderApps portal as a customer ticket. Kunal agreed to its wording on `/privacy` on 2026-12-29. No switch on a page: set it in SQL | `app_settings.customer_tickets` | No |
+| Customer tickets | Hands each new message to the WonderApps portal as a customer ticket. The founder agreed to its wording on `/privacy` on 2026-12-29. No switch on a page: set it in SQL | `app_settings.customer_tickets` | No |
 | Feedback / complaints button | The bright button on every page, on or off (Admin → Feedback / complaints) | `app_settings.feedback_button` | No |
 | Robot check site key | Cloudflare Turnstile on joining and logging in. Its secret half is in section 3 | `app_settings.robot_key` | No |
 | Watch offline | How many episodes an account may keep offline | `app_settings.offline_max` | No |

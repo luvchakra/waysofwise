@@ -1,6 +1,6 @@
 """Storybook narration for The Ways of Superstitions, episodes 1-30 (scripts only, not voiced yet).
 
-Kunal, 2026-12-19: "write narration scripts for all the episodes" ... "ensure this give a child story feel,
+The founder, 2026-12-19: "write narration scripts for all the episodes" ... "ensure this give a child story feel,
 heart to heart talk with children". Same pattern as Ways of Science ep02 (sci02_plate.py): a separate
 'narrator' (storybook voice, not Kaalu) with a few short lines through the episode, plus a cold open that
 ends on a cliffhanger line (c0) before the 5.5 s intro.

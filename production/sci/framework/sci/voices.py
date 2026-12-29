@@ -21,9 +21,9 @@ def kokoro():
 # pitch: rubberband ratio (1.26 = +4 semitones). formant 'shifted' moves formants with pitch
 # (smaller/bigger vocal tract), 'preserved' keeps them.
 # eq: ffmpeg filter chain appended after pitch shift. gain_db: loudness offset in the mix.
-# Global pacing: every voice speaks at this fraction of its listed speed (Kunal: slower, calmer delivery).
+# Global pacing: every voice speaks at this fraction of its listed speed (the founder: slower, calmer delivery).
 PACE = 0.9
-# Clean voices (Kunal, 2026-12-11: no echo, no phasey "bathroom" sound, clear and loud).
+# Clean voices (the founder, 2026-12-11: no echo, no phasey "bathroom" sound, clear and loud).
 # A 'shifted' voice is NOT run through a phase vocoder any more: Kokoro speaks slower/faster by the pitch
 # ratio and the result is simply resampled (asetrate), which gives the same pitch+formant shift with no
 # artifacts. Rubberband is only used for formant='preserved' voices whose pitch is not 1.0.
@@ -38,18 +38,18 @@ VOICES = {
     'whisker': dict(voice='bm_lewis', speed=0.84, pitch=0.93, formant='shifted',
                     eq='highpass=f=55,equalizer=f=140:t=q:w=1:g=4,equalizer=f=3200:t=q:w=1.2:g=3,'
                        'acompressor=threshold=0.1:ratio=3:attack=10:release=200', gain_db=3),
-    # Tiger (Kunal, 2026-12-11: a real child, not "a lady speaking through him", and no echo).
+    # Tiger (the founder, 2026-12-11: a real child, not "a lady speaking through him", and no echo).
     # af_heart is the driest, cleanest Kokoro voice (af_bella has a breathy, roomy tail); a little af_sky
     # makes it lighter. Raised 1.32x by plain resampling = child pitch (about 275 Hz) and a small vocal tract.
     # The gate closes the gaps between words so no tail hangs after them.
-    # Round 3 (Kunal, 2026-12-12): a real recorded child voice. Microsoft "Ana" (en-US-AnaNeural) via the
+    # Round 3 (the founder, 2026-12-12): a real recorded child voice. Microsoft "Ana" (en-US-AnaNeural) via the
     # free edge-tts service (needs speech.platform.bing.com reachable). Recorded dry, no pitch shifting.
     # Moods become per-phrase prosody (rate/pitch) instead of resampling.
     'tiger': dict(engine='edge', voice='en-US-AnaNeural', speed=1.0, pitch=1.0, formant='preserved',
                   eq='highpass=f=110,equalizer=f=3000:t=q:w=1.4:g=1.5,lowpass=f=11000', gain_db=0.5),
     'bruno': dict(voice='am_fenrir', speed=0.95, pitch=0.82, formant='shifted',
                   eq='highpass=f=60,equalizer=f=250:t=q:w=1:g=3', gain_db=1),
-    # Child characters (Kunal, 2026-12-12): every child gets a real recorded-child voice, each one distinct.
+    # Child characters (the founder, 2026-12-12): every child gets a real recorded-child voice, each one distinct.
     # Only two English child voices exist (Ana, US; Maisie, UK), so each character also gets its own pitch (Hz) and pace (%).
     'megh': dict(engine='edge', voice='en-GB-MaisieNeural', hz=-28, rate=-8, speed=1.0, pitch=1.0, formant='preserved',
                  eq='highpass=f=100,equalizer=f=3000:t=q:w=1.4:g=1.5,lowpass=f=11000', gain_db=0.5),   # quieter boy
@@ -112,7 +112,7 @@ MOODS = {   # speed multiplier, pitch multiplier, gain dB, pause after the phras
     'wonder': (0.84, 1.03, -1.0, 0.34),
     'thinking': (0.92, 0.99, -0.5, 0.3),
     'sure': (0.97, 1.0, 0.5, 0.24),
-    # 2026-12-12 (Kunal: exclamations, surprise, questions, disappointment, like real conversation)
+    # 2026-12-12 (the founder: exclamations, surprise, questions, disappointment, like real conversation)
     'shock': (1.12, 1.08, 2.0, 0.14),
     'surprised': (1.0, 1.06, 1.0, 0.2),
     'question': (0.97, 1.02, 0, 0.24),
@@ -397,7 +397,7 @@ def synth(text, vkey, out_path=None):
 
 # ElevenLabs trial (sci/eleven.py, only when SCI_TTS=eleven): the whole line in one take, the moods as v3 audio
 # tags. Only a highpass and the shared LEVEL chain are added.
-ELEVEN_EQ = {}   # Dabba's computer voice (Kunal picked dabba-b-3, 2026-12-19) is used as heard, no extra robot buzz
+ELEVEN_EQ = {}   # Dabba's computer voice (the founder picked dabba-b-3, 2026-12-19) is used as heard, no extra robot buzz
 
 
 ELEVEN_TEMPO = 1.0   # Episode.build raises it (up to 1.1, pitch kept) when an episode would run past MAX_TOTAL

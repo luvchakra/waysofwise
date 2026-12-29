@@ -27,7 +27,7 @@ lines(EP, [
     ('h', 'narrator', 'kind', "Little one, a fence keeps your garden safe. But the best gardens always have a little extra to share."),
     ('z', 'shunya', 'sure', "Around is perimeter. Inside is area."),
 ])
-# the longer website story (Kunal, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
+# the longer website story (the founder, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
 lines(EP, [
     ('m1', 'babloo', 'tense', "The goat is coming closer. One step. Now two."),
     ('m2', 'gilli', 'worried', "Don't look at it! Goats know when you look at them."),

@@ -1,4 +1,4 @@
-"""Episode 1: Waiting for the Mud to Settle. Remade 2026-12-22 (Kunal: "Whisker is more like a big brother figure to
+"""Episode 1: Waiting for the Mud to Settle. Remade 2026-12-22 (the founder: "Whisker is more like a big brother figure to
 Tiger ... they are able to talk heart to heart ... not a preachy, message-oriented video, but a story that is able to
 make a connection with the children"). Nobody gives advice: Whisker asks, listens, tells his own story and stays.
 Both of them turn to the children and talk to them (shots 'tiger_asks', 'whisker_too', 'end': looking at the camera).
@@ -100,7 +100,7 @@ EP.shot('runs_in', lines=['t1'], pre=0.3, post=0.2, cam=move((410, 1560, 1.45), 
         actors=[W_CURL(eye_open_r=ease(0, 0.8, 0.4, 0.9)),
                 Actor('tiger', 'run', at=(1000, 1640), to=(640, 1740), move=(0, 1.3), then='sit', look=TO_W, mood='alert',
                       brows=1, fur_spiky=1)])
-# Kunal 2026-12-22 (at 1:06): "the scene seems to be abruptly cut". One unbroken shot: Whisker gets up on "Oh no", Tiger
+# The founder 2026-12-22 (at 1:06): "the scene seems to be abruptly cut". One unbroken shot: Whisker gets up on "Oh no", Tiger
 # walks over to him on "Come here, little one" and sits down beside him.
 EP.shot('come_here', lines=['w1'], pre=0.9, post=0.7, mud=0.85, cam=move((483, 1590, 1.44), two().a, 0.8, 3.4),
         actors=[Actor('whisker', 'curl', at=S['CARD'], to=W_AT, rise=(0.35, 1.0), eye=0.9, head_lift=0.35, look=TO_T, brows=-0.5),

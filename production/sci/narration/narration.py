@@ -45,7 +45,7 @@ N['sci02'] = [
     ('n8', 'narrator', "[curious]Gappu rubbed a chip on the paper, and held it up to the window.", 'rub', None),
     ('n9', 'narrator', "[thinking]Everyone stared at the shiny patch, and thought very hard.", 'cooked', None),
     ('n10', 'narrator', "[kind]That afternoon, the kitchen became a little science lab.", 'try', None),
-    # NEW (not voiced yet), for Kunal's "heart to heart" ask:
+    # NEW (not voiced yet), for the founder's "heart to heart" ask:
     ('n11', 'narrator', "[kind]You know, food is how we look after ourselves. And it's how the people who love us look after us too. So the next time Aai makes dal, maybe say thank you.", 'end', None),
 ]
 

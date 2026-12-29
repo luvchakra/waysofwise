@@ -1,4 +1,4 @@
-"""Hindi words guard (Kunal, 2026-12-19: every Hindi word in every new episode must be pronounced right).
+"""Hindi words guard (the founder, 2026-12-19: every Hindi word in every new episode must be pronounced right).
 
 Every series voices Hindi words from one list, production/hindi/lexicon.json. A word that is not in it is read with
 English rules ("gulab jamun", "tikki" and "-pur" names came out wrong). This check reads the story and narration

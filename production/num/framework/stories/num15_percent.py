@@ -28,7 +28,7 @@ lines(EP, [
     ('h', 'narrator', 'kind', "Little one, when something sounds too good to be true, stop and do the sum. Then decide."),
     ('z', 'shunya', 'sure', "Always ask: percent of what?"),
 ])
-# the longer website story (Kunal, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
+# the longer website story (the founder, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
 lines(EP, [
     ('m1', 'babloo', 'small', "But the sign said fifty and fifty. I'm sure I added it right."),
     ('m2', 'shunya', 'kind', "You did. But they weren't fifty of the same thing. The first was half of two hundred. The second was half of one hundred."),

@@ -1,6 +1,6 @@
 """Scene guard: keeps characters and key props inside the Instagram / web-player safe area and unblocked.
 
-Kunal 2026-12-19: "ensure [the Instagram safe zones] rule is followed for every new video on the website" and
+The founder 2026-12-19: "ensure [the Instagram safe zones] rule is followed for every new video on the website" and
 "characters are sometimes covering the key props being mentioned in dialogues".
 
 A renderer records, for sampled frames, what it drew (after its camera):

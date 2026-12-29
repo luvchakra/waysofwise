@@ -1,6 +1,6 @@
 """Music and funny stings for every Superstitions episode, chosen from its script.
 
-Kunal, 2026-12-26: "change the background music ... with something fun and situational and with funny cues at some places
+The founder, 2026-12-26: "change the background music ... with something fun and situational and with funny cues at some places
 where required as per the script instead of having this common background score". Voices and picture stay as they are.
 
 SHEET[id] = (music, stings)

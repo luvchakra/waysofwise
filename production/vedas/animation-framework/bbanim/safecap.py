@@ -1,4 +1,4 @@
-"""Safe-zone captions for Vedas (Kunal, 2026-12-13): every caption sits in one of the shared Instagram Reels
+"""Safe-zone captions for Vedas (the founder, 2026-12-13): every caption sits in one of the shared Instagram Reels
 caption slots (production/safe-zones.json, rules in production/CAPTIONS.md), off the shot's main content.
 
 - Per shot, the slot is chosen once: the first slot (top, upper_mid, lower_mid, low) whose caption box covers

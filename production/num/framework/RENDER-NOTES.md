@@ -30,7 +30,7 @@ never for an upload.
 
 ### Why (2026-12-15)
 
-Episode 1 went live with a loud whine near 12 kHz on every Gilli line, which Kunal heard as a screech in the
+Episode 1 went live with a loud whine near 12 kHz on every Gilli line, which the founder heard as a screech in the
 background that came and went. Gilli's voice ends its filter chain with `lowpass=f=12000`, and the filters ran on the
 edge-tts MP3 at its own 24 kHz rate, where 12 kHz is the very top. A lowpass at that point is unstable and filled each
 line with a full-level 12 kHz tone (up to a third of the soundtrack's energy in those scenes). Every filter now runs

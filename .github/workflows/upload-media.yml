@@ -1,5 +1,5 @@
 # Makes finished videos that are already in R2 under rerender/ live as NEW episodes, and uploads posters.
-# Videos never go into git, not even on a branch (Kunal, 2026-12-24).
+# Videos never go into git, not even on a branch (the founder, 2026-12-24).
 #
 # 1. Put the videos at R2 rerender/<key>. The render workflows do that; a video made in a session goes there with
 #    "R2 links" (production/tools/r2_links.py, "put rerender/vedas/s5e01.mp4").

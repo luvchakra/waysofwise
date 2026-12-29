@@ -28,7 +28,7 @@ lines(EP, [
     ('h', 'narrator', 'kind', "Little one, some things can't be finished, like stars to count, or questions to ask. That's what makes them wonderful."),
     ('z', 'shunya', 'sure', "Some numbers never end."),
 ])
-# the longer website story (Kunal, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
+# the longer website story (the founder, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
 lines(EP, [
     ('m1', 'noor', 'curious', "Maybe my scissors are wrong. Or maybe Dadi's ruler is wrong."),
     ('m2', 'dadi_n', 'smug', "My ruler is older than you, beta, and it has never been wrong."),

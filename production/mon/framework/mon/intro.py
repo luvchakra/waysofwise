@@ -1,6 +1,6 @@
 """The Ways of Money: the series intro, the same in every episode from episode 2 on (2026-12-20).
 
-Same rule as The Ways of Numbers (Kunal, 2026-12-19: "add an intro with proper cliffhanger before the intro, in intro
+Same rule as The Ways of Numbers (the founder, 2026-12-19: "add an intro with proper cliffhanger before the intro, in intro
 keep all the main characters, once intro is decided use it for all ... episodes"; docs/rules/episodes.md: cold open,
 then a good cliffhanger, then the series intro, then the story).
 

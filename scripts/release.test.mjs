@@ -30,9 +30,9 @@ test("a database change that can lose data is found", () => {
   assert.equal(dataChange("revoke truncate on a from anon; create or replace function delete_mine() returns void as $$ delete from a $$ language sql;").length, 0);
 });
 
-test("only the wording of our emails may change without asking Kunal", () => {
+test("only the wording of our emails may change without asking the founder", () => {
   const wording = JSON.parse(readFileSync(new URL("wording.json", import.meta.url), "utf8"));
-  // A new entry needs Kunal's yes.
+  // A new entry needs the founder's yes.
   assert.deepEqual(wording, ["subject", "html", "default_subject", "default_html"].map((c) => `email_templates.${c}`));
   const asks = (sql) => dataChange(sql, wording).length > 0;
   for (const sql of [

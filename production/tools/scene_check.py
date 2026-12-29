@@ -3,7 +3,7 @@
 and nobody hiding a prop that the dialogue is talking about. Rules: production/safe-zones.json "key_content",
 checked by scene_guard.py (the same check the Computers / Blockpur renderer runs).
 
-Kunal 2026-12-19: "ensure [the Instagram safe zones] rule is followed for every new video on the website" and
+The founder 2026-12-19: "ensure [the Instagram safe zones] rule is followed for every new video on the website" and
 "the characters are sometimes covering the key props being mentioned in dialogues".
 
 How it looks at a frame: every sampled moment (each 0.75 s of each shot), each character and each prop of the shot

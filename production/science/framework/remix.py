@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""New soundtrack for a finished episode, without drawing a single frame again (Kunal, 2026-12-26: new music, same voices).
+"""New soundtrack for a finished episode, without drawing a single frame again (the founder, 2026-12-26: new music, same voices).
 
   python3 remix.py stories/ep01_cat.py live.mp4 out.mp4
 

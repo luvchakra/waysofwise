@@ -1,5 +1,5 @@
 """Spoken text for ElevenLabs: Hindi words written in Devanagari so the voices say them the Hindi way
-(Kunal 2026-12-19: "identify all the Hindi words and correct the pronunciation every place").
+(the founder 2026-12-19: "identify all the Hindi words and correct the pronunciation every place").
 Captions keep the Latin spelling from lines_cmp01.py; only the audio prompt changes.
 Words come from production/hindi/lexicon.json (shared by every series) plus EXTRA below."""
 import json, os, re

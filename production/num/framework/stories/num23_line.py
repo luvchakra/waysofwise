@@ -27,7 +27,7 @@ lines(EP, [
     ('h', 'narrator', 'kind', "Little one, a plan is a line you draw before you go. And don't forget to draw the way back home."),
     ('z', 'shunya', 'sure', "Start, then add the same each time."),
 ])
-# the longer website story (Kunal, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
+# the longer website story (the founder, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
 lines(EP, [
     ('m1', 'babloo', 'smug', "I'll just ask him the fare at every corner."),
     ('m2', 'noor', 'worried', "And if he says a hundred and ten, in the middle of the road?"),

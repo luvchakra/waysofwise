@@ -1,4 +1,4 @@
-"""Remember where an episode's captions sit, so its caption-free copy doesn't have to be stored (Kunal, 2026-12-25).
+"""Remember where an episode's captions sit, so its caption-free copy doesn't have to be stored (the founder, 2026-12-25).
 
 The "Full text" download (admin page, fulltext.js) draws a block of words at the bottom of the picture and fades it out
 while a caption is in the same place. To know when, the captioned video is compared once with the caption-free render,

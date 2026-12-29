@@ -9,7 +9,7 @@ Nani's gullak. Season 1 (Classes 1 to 5) titles are in `money.html` (`plan`); ke
   (Ira's riddle on the fridge), the gullak rattles and Chavanni rolls out, "sikka uchhalo", Chavanni's picture
   board, the twist, heart to heart (storybook narrator), Money Words, Try it at home, end card at the haat.
   The helpers for these are in `mon/staging.py`.
-- Kid friendly, school-book topics only (Kunal, 2026-12-15). Round example numbers, checked on the day and said
+- Kid friendly, school-book topics only (the founder, 2026-12-15). Round example numbers, checked on the day and said
   with "about" when they move (the dollar rate in mon07).
 - End card: "Find this in your Olympiad and school books", one or two Olympiad lines and a school line where there
   is one (`quotes=` in the story).
@@ -18,7 +18,7 @@ Nani's gullak. Season 1 (Classes 1 to 5) titles are in `money.html` (`plan`); ke
 - Crossovers are introduced by the narrator (mon06: Shunya from The Ways of Numbers).
 
 ## Intermediate and Advanced (mon11 to mon30, made 2026-12-23)
-- Full length, as long as Basic (Kunal: "don't compromise on episodes length"): 4:10 to 5:02. Titles are the plan in `money.html`.
+- Full length, as long as Basic (the founder: "don't compromise on episodes length"): 4:10 to 5:02. Titles are the plan in `money.html`.
 - A story file is mostly story: `mon/lesson.py` (lines with a mood each, `scene`, `cliffhanger`, `paheli`, `wakes`, `teach`,
   `finish`) works out who looks where, faces, arms and places. `mon/figs.py` draws the money boards (bars, bills, cards,
   dots, flows); `mon/town.py` has the road, toy shop, park, shop front and more things to hold.

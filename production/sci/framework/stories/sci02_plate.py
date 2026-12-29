@@ -14,7 +14,7 @@ school(EP, ("Class 6 Science · Curiosity", "Chapter 3: Mindful Eating: A Path t
 EP.poster_t = 6.0
 
 EP.lines([
-    # storybook narration (Kunal, 2026-12-19: "add a narration throughout which makes it sound like a story")
+    # storybook narration (the founder, 2026-12-19: "add a narration throughout which makes it sound like a story")
     ('n1', 'narrator', "[kind]Sunday morning in Gulmohar Society. The kitchen smelled of ghee and sugar, and Gappu had a very big plan."),
     ('n2', 'narrator', "[curious]High up on the kitchen wall, behind the old tube light, somebody was listening."),
     ('n3', 'narrator', "[kind]So, one team at a time, the plate began to fill."),
@@ -29,7 +29,7 @@ EP.lines([
     ('g1', 'gappu', "[excited]Aai! Today I want laddoo for breakfast, laddoo for lunch, and laddoo for dinner!"),
     ('a1', 'aai', "[kind]And what will your body do with all those laddoos, Gappu?"),
     ('g2', 'gappu', "[sure]Be happy!"),
-    # cold-open cliffhanger (Kunal, 2026-12-19: a sitcom-style setup that ends on a small cliffhanger, then the intro)
+    # cold-open cliffhanger (the founder, 2026-12-19: a sitcom-style setup that ends on a small cliffhanger, then the intro)
     ('d0', 'dabba', "[excited]Ding ding ding! Warning! Warning! Laddoo overload detected!"),
     ('g0', 'gappu', "[surprised]Laddoo... overload? Didi, what is going to happen to me?"),
     # 2 why

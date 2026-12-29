@@ -651,7 +651,7 @@ def twosides():
     for x, t in ((470, "Rig Veda"), (585, "Upanishads"), (690, "Puranas")): b.append(f'<text x="{x}" y="640" {F} font-size="16" fill="#2e5a8a">{t}</text>')
     b.append('<circle cx="560" cy="760" r="60" fill="#cfe8ff" opacity=".6" stroke="#2b1f24" stroke-width="10"/><path d="M604 804 L660 860" stroke="#2b1f24" stroke-width="18" stroke-linecap="round"/>')
     b.append(f'<text x="575" y="930" {F} font-size="24" fill="#2b1f24">Language, places,</text><text x="575" y="962" {F} font-size="24" fill="#2b1f24">evidence, debate.</text>')
-    # poster sits lower (Kunal's safe zone + captions at the top must not cover THE TRADITION / THE HISTORIANS)
+    # poster sits lower (the founder's safe zone + captions at the top must not cover THE TRADITION / THE HISTORIANS)
     return _wrap(b[0] + '<g transform="translate(0,130)">' + "".join(b[1:]) + '</g>')
 
 def vyasa():

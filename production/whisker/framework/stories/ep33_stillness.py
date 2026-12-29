@@ -1481,7 +1481,7 @@ def build_noise(m):
     return buf
 
 
-NOISE = 0.5     # how loud the lane is: a joke in the background, never over a voice (Kunal: clean sound)
+NOISE = 0.5     # how loud the lane is: a joke in the background, never over a voice (the founder: clean sound)
 _orig_master = _score.Mix.master_clean
 
 

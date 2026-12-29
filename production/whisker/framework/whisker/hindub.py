@@ -1,4 +1,4 @@
-"""The Hindi dub of a remade episode (Kunal, 2026-12-23: "re-record the Hindi narration and Hindi voiceovers only for season
+"""The Hindi dub of a remade episode (the founder, 2026-12-23: "re-record the Hindi narration and Hindi voiceovers only for season
 one ... no need to change the actual fonts or the text on the screen. It can remain English").
 
 WHISKER_LANG=hi makes the same episode with Hindi voices: only what is SAID changes. Captions, title and cards stay

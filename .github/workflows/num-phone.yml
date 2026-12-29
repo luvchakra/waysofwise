@@ -1,4 +1,4 @@
-# Phone copies of Numbers renders for Kunal to watch (his Android phone can't preview 60 MB files): ~540 px wide,
+# Phone copies of Numbers renders for the founder to watch (his Android phone can't preview 60 MB files): ~540 px wide,
 # ~13 MB. Push a branch named phone/num-<anything>: for each id in production/num/framework/rerender/episodes.txt it
 # takes rerender/num/<id>.mp4 (and rerender/reel/num/<id>.mp4 when there is one) from R2, shrinks it and puts
 # the copy in R2 at phone/<name>.mp4. Videos never go into git: fetch them with "R2 links" (production/tools/r2_links.py).

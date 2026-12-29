@@ -28,7 +28,7 @@ lines(EP, [
     ('h', 'narrator', 'kind', "Little one, some days you're at the top, and some days at the bottom. The wheel keeps turning. Hold on, and enjoy the view."),
     ('z', 'shunya', 'sure', "Round and round makes a wave."),
 ])
-# the longer website story (Kunal, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
+# the longer website story (the founder, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
 lines(EP, [
     ('m1', 'gilli', 'scared', "I can see my house! I don't want to see my house. I want to be in my house!"),
     ('m2', 'babloo', 'kind', "Hold on, Gilli! Close your eyes and count peanuts!"),

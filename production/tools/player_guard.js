@@ -30,7 +30,7 @@ const page = `<!doctype html><html><head><meta name=viewport content="width=devi
 const file = path.join(os.tmpdir(), 'player_guard.html'); fs.writeFileSync(file, page);
 const SCREENS = [['Pixel 7', devices['Pixel 7']], ['iPhone 14 Pro Max', devices['iPhone 14 Pro Max']], ['iPhone 13 mini', devices['iPhone 13 Mini']],
   ['Galaxy S9+', devices['Galaxy S9+']], ['Galaxy S8 (360x740)', devices['Galaxy S8']], ['iPad Mini', devices['iPad Mini']],
-  // Kunal's phone, installed app (2026-12-22): 100dvh is ~28px taller than the page, so the bottom bar slid under the suggestions
+  // The founder's phone, installed app (2026-12-22): 100dvh is ~28px taller than the page, so the bottom bar slid under the suggestions
   ['Android app 388x804, dvh 28px too tall', {viewport: {width: 388, height: 804}, dvh: 28}],
   ['Laptop 1280x720', {viewport: {width: 1280, height: 720}}], ['Desktop 1920x1080', {viewport: {width: 1920, height: 1080}}]];
 (async () => {

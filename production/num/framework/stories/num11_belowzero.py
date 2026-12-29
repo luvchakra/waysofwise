@@ -29,7 +29,7 @@ lines(EP, [
     ('h', 'narrator', 'kind', "Little one, some days feel below zero. But zero is a door, and you can always hop back to the right."),
     ('z', 'shunya', 'sure', "Left is smaller, right is bigger."),
 ])
-# the longer website story (Kunal, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
+# the longer website story (the founder, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
 lines(EP, [
     ('m1', 'babloo', 'curious', "Shunya, does anything else live down there, on your left?"),
     ('m2', 'shunya', 'wonder', "Lots! Snowy mountain towns. The floors under a lift. Even the deep sea, counted down from the top of the water."),

@@ -1,6 +1,6 @@
 # Next 20 episodes: S4 Eps 3-7, S5 Eps 1-9, S6 Eps 1-6 (handoff, 2026-12-12)
 
-Kunal: "create next 20 episodes in parallel threads, upload to website once done". One thread per episode. His request is
+The founder: "create next 20 episodes in parallel threads, upload to website once done". One thread per episode. His request is
 the approval to write, render and publish these (no extra review gate before publishing), but every video must pass the
 audio check first.
 
@@ -54,4 +54,4 @@ G. Publish (re-read the live version right before each publish; patch mode; 409 
    4. Admin: append the ig-episodes.json row (caption = hook line + exactly 5 hashtags, first #BabaAndBaby) and
       posters/<id>.jpg. Keep the admin page's declaration; re-read before publishing.
 H. Save a one-line note to memory season5-6-production.md (create it if missing): id, length, live time, any lesson.
-I. Tell Kunal in your thread with the page link (#<id>). Keep any older files as archive; never delete without Kunal.
+I. Tell the founder in your thread with the page link (#<id>). Keep any older files as archive; never delete without the founder.

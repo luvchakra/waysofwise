@@ -1,5 +1,5 @@
 """The Ways of Money, Season 1, Episode 1: The Great Kulfi Swap (barter, and why money works).
-Script: /mnt/project-files/waysofwise-money/s1e01-the-great-kulfi-swap.md (Kunal asked for it to be made, 2026-12-15)."""
+Script: /mnt/project-files/waysofwise-money/s1e01-the-great-kulfi-swap.md (the founder asked for it to be made, 2026-12-15)."""
 import math
 from mon.engine import *
 

@@ -1,4 +1,4 @@
-"""Episode 3: The Moon in Every Puddle (jealousy). Remade 2026-12-22 like ep01/ep02 (Kunal: Whisker as a big brother,
+"""Episode 3: The Moon in Every Puddle (jealousy). Remade 2026-12-22 like ep01/ep02 (the founder: Whisker as a big brother,
 heart to heart, talking to the children, a story and not a message). Whisker hears the 'pinch' first and tells his own
 silly story; Tiger sees Sultan's side for himself and makes a friend. Voices: ElevenLabs (tts='eleven').
 

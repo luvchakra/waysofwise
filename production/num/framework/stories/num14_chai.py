@@ -27,7 +27,7 @@ lines(EP, [
     ('h', 'narrator', 'kind', "Little one, when you make more of something good, keep every part in balance. Ask to stir the pot at home today!"),
     ('z', 'shunya', 'sure', "Grow both together, and it stays the same."),
 ])
-# the longer website story (Kunal, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
+# the longer website story (the founder, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
 lines(EP, [
     ('m1', 'narrator', 'kind', "This time Babloo poured very slowly, one cup at a time, with his tongue between his teeth."),
     ('m2', 'noor', 'happy', "It's turning brown already. It smells like a rainy evening at home!"),

@@ -66,7 +66,7 @@ jobs:
       - name: The site can be turned into its test copy, with nothing in it that points at the live one (docs/test-site.md)
         if: ${{ !cancelled() }}
         run: python3 production/tools/test_site.py selftest
-      # Kunal, 2026-12-19: no word may reach the voices with a Hindi word read by English rules. Fix: add the word to
+      # The founder, 2026-12-19: no word may reach the voices with a Hindi word read by English rules. Fix: add the word to
       # production/hindi/lexicon.json (Hindi, with Devanagari) or production/hindi/not_hindi.txt.
       - name: Every Hindi word in every story is in the shared lexicon
         if: ${{ !cancelled() }}
@@ -95,7 +95,7 @@ jobs:
         continue-on-error: true
         run: node scripts/release.mjs checks finished
 
-  # Red while the pull request has a database change that can lose stored data and Kunal hasn't approved it in the portal.
+  # Red while the pull request has a database change that can lose stored data and the founder hasn't approved it in the portal.
   # Never merge past it, and never run that SQL on the live database before it is green: we run SQL by hand before merging.
   stored-data:
     name: Stored data

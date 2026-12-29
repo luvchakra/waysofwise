@@ -1,5 +1,5 @@
 """The Ways of Science, Season 1, Episode 1: Is Dabba Alive? (living and non-living things).
-Script: /mnt/project-files/waysofwise-science/s1e01-is-dabba-alive.md (Kunal, 2026-12-14)."""
+Script: /mnt/project-files/waysofwise-science/s1e01-is-dabba-alive.md (the founder, 2026-12-14)."""
 import math
 from sci.engine import *
 
@@ -15,7 +15,7 @@ EP.syllabus = True
 EP.poster_t = 8.0          # Mili, Gappu and a smiling Dabba in the kitchen
 
 EP.lines([
-    # storybook narration (production/sci/narration/narration.py, Kunal 2026-12-19: "child story feel")
+    # storybook narration (production/sci/narration/narration.py, the founder 2026-12-19: "child story feel")
     ('n1', 'narrator', "[kind]Shall I tell you a story? All week, Mili had been building something secret."),
     ('n2', 'narrator', "[curious]High up on the wall, behind the tube light, somebody had heard every word."),
     ('n3', 'narrator', "[kind]So the great test began. Seven signs of life, and one cardboard robot."),

@@ -27,7 +27,7 @@ lines(EP, [
     ('h', 'narrator', 'kind', "Little one, if you ever feel you don't fit in the rows, remember the primes. Every other number is built from them."),
     ('z', 'shunya', 'sure', "Only one and itself? That's a prime."),
 ])
-# the longer website story (Kunal, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
+# the longer website story (the founder, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
 lines(EP, [
     ('m1', 'gilli', 'proud', "So twelve is a friendly number. It lets everybody stand in rows."),
     ('m2', 'babloo', 'curious', "How many factors does it have, all together?"),

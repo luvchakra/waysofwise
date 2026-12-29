@@ -1,4 +1,4 @@
-"""The Ways of Numbers: sums for the children to solve (Kunal, 2026-12-19).
+"""The Ways of Numbers: sums for the children to solve (the founder, 2026-12-19).
 
 "give contextual sums for students to solve, wait for 10 secs for them to respond then move on as usual. at the time
 of reel download it should appear as waiting for an answer. on website, as soon as child clicks on an option video can

@@ -7,7 +7,7 @@
 # publish/num-<anything>. The site plays the new files straight away; "Adaptive streaming"
 # re-makes its copy on its next run because the mp4 is newer. To undo, copy orig/ back the same way.
 # The caption-free render (rerender/clean/num/<id>.mp4) is not kept: caption_times.py notes from it when captions sit low
-# (times/num/<id>.json, for the admin "Full text" download) and then deletes it (Kunal, 2026-12-25).
+# (times/num/<id>.json, for the admin "Full text" download) and then deletes it (the founder, 2026-12-25).
 name: Numbers publish
 on:
   push:

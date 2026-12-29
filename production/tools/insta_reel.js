@@ -1,5 +1,5 @@
 /* Makes the Instagram copy of an episode: at most 2:59, with the series, season (or level), episode, title and moral on
-   the picture for the whole video, so each post is its own advertisement (Kunal, 2026-12-27).
+   the picture for the whole video, so each post is its own advertisement (the founder, 2026-12-27).
      node production/tools/insta_reel.js <id> <in.mp4> <out.mp4> [times.json]
    The words are the "Full text" block of fulltext.js, so place, size and fonts are the same as the admin download.
    times.json (R2 times/<key>.json): the block steps aside for low captions; only fits the full-length video, not reel/ copies.

@@ -6,7 +6,7 @@
 # next run because the mp4 is newer. Run it only after the re-rendered videos have been checked and approved:
 # push a branch named publish/superstitions-<anything>. To undo, copy orig/ back the same way.
 # The caption-free render (rerender/clean/science/<id>.mp4) is not kept: caption_times.py notes from it when captions sit low
-# (times/science/<id>.json, for the admin "Full text" download) and then deletes it (Kunal, 2026-12-25).
+# (times/science/<id>.json, for the admin "Full text" download) and then deletes it (the founder, 2026-12-25).
 name: Superstitions publish
 on:
   push:

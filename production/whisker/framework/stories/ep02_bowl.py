@@ -1,5 +1,5 @@
 """Episode 2: The Emptiness of the Bowl (friendship). Megh is called Raakh until she says her name.
-Remade 2026-12-22 (Kunal: Whisker as a big brother, heart to heart, talking to the children, not preachy). Whisker
+Remade 2026-12-22 (the founder: Whisker as a big brother, heart to heart, talking to the children, not preachy). Whisker
 gives no lesson: he remembers how Tiger himself came to the alley, and Tiger finds the answer in the empty bowl.
 Voices: ElevenLabs (tts='eleven')."""
 from whisker import rules

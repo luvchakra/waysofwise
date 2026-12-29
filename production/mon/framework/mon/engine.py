@@ -20,19 +20,19 @@ from . import quiz as _quiz   # sums for the children: the 'quiz' set and quiz()
 from . import kamal    # The Ways of Money: Kamal Vihar, Chavanni, Dheeru, their sets (registers itself)
 
 FPS = 24
-# Pacing defaults (Kunal: more pauses). Every shot gets these on top of its own pre/gap/post.
+# Pacing defaults (the founder: more pauses). Every shot gets these on top of its own pre/gap/post.
 EXTRA_PRE, EXTRA_GAP, EXTRA_POST = 0.3, 0.45, 0.5
 END_HOLD = 13.0   # minimum length of the final lesson card, so it can be read fully
 TITLE_HOLD = 4.5  # seconds the opening title (and subtitle) stay fully visible; set Episode(title_hold=...) to override
-MAX_TOTAL = 330.0   # The Ways of Science episodes run about 5 minutes (Kunal, 2026-12-14); build() tightens pauses past 5:30
-# MON_REEL=1: the Reel copy for admin downloads (Kunal, 2026-12-19: 2:59 or less). Same story, tighter pauses, no
+MAX_TOTAL = 330.0   # The Ways of Science episodes run about 5 minutes (the founder, 2026-12-14); build() tightens pauses past 5:30
+# MON_REEL=1: the Reel copy for admin downloads (the founder, 2026-12-19: 2:59 or less). Same story, tighter pauses, no
 # closing source card, a shorter lesson card. The 10 s answer waits stay 10 s (they are fixed-length shots).
 REEL = os.environ.get('MON_REEL') == '1'
 if REEL:
     MAX_TOTAL = 178.5
-SEASON_LEN = 10     # episodes per season (Kunal, 2026-12-11); the last episode of a season gets a closing card
+SEASON_LEN = 10     # episodes per season (the founder, 2026-12-11); the last episode of a season gets a closing card
 SEASON_HOLD = 7.0
-LEVELS = ['Basic', 'Intermediate', 'Advanced']   # what seasons 1, 2 and 3 are called (Kunal, 2026-12-23)
+LEVELS = ['Basic', 'Intermediate', 'Advanced']   # what seasons 1, 2 and 3 are called (the founder, 2026-12-23)
 SOURCE_HOLD = 7.0      # closing source card (Tao Te Ching / Zen quote + reference), auto-added after 'end' when Episode(quotes=...) is set
 END_HOLD_SRC = 10.0    # lesson card minimum when a source card follows (the source moves to its own card)
 TITLE_IN, TITLE_OUT = 1.2, 0.7   # title fades in over the first 1.2 s (subtitle included) and out over the last 0.7 s

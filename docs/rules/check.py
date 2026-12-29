@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Keeps Kunal's rule files and the rules gate in place (runs in release-checks.yml).
+"""Keeps the founder's rule files and the rules gate in place (runs in release-checks.yml).
 
 Fails when: a link in CLAUDE.md or docs/rules/*.md points at a missing file; a series list (*.json at the root)
 has no rules file; the Claude hook is not wired in .claude/settings.json; or the gate stops blocking a render.
@@ -58,7 +58,7 @@ for f in ('docs/rules/episodes.md', 'docs/rules/series/science.md'):
 if 'deny' in run(push):
     errors.append('rules_gate.py still blocks after the rules were read')
 
-# videos live in R2, never in git (Kunal, 2026-12-24); these small kit clips are the only exceptions
+# videos live in R2, never in git (the founder, 2026-12-24); these small kit clips are the only exceptions
 CLIPS = {'production/sci/framework/eleven/intro.mp4', 'production/whisker/framework/series/intro.mp4',
          'production/science/rnd-3d/kaalu3d_test.mp4'}
 tracked = subprocess.run(['git', 'ls-files', '-z'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split('\0')

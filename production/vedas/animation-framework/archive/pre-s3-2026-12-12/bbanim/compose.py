@@ -15,10 +15,10 @@ FONTS = os.path.join(ROOT, "assets", "fonts")
 FW, FH, FPS = 720, 1280, 24
 COL = {"baby": (199, 184, 255), "baba": (255, 196, 107), "ma": (255, 143, 160), "narr": (255, 242, 214), "rohan": (126, 214, 160), "rhea": (120, 220, 200), "tublu": (130, 170, 255), "mishti": (240, 200, 160), "bonny": (255, 215, 90), "mrssen": (190, 230, 200), "clerk": (230, 210, 160)}
 NAME = {"baby": "BABY", "baba": "BABA", "ma": "MA", "rohan": "ROHAN", "rhea": "RHEA", "tublu": "TUBLU", "mishti": "MISHTI", "bonny": "BONNY"}
-# Instagram Reels safe zone (Kunal, 2026-12-11): all on-screen words stay clear of the top bar, the bottom caption/buttons
+# Instagram Reels safe zone (the founder, 2026-12-11): all on-screen words stay clear of the top bar, the bottom caption/buttons
 # area and the right-hand button column. Scaled from the 1080x1920 guide (top 250, bottom 420, sides 60 / 150).
 SAFE_T, SAFE_B, SAFE_L, SAFE_R = 170, 1000, 44, 616
-# Captions start no higher than CAP_T (Kunal, 2026-12-12): the gallery and Instagram overlay the episode title over the
+# Captions start no higher than CAP_T (the founder, 2026-12-12): the gallery and Instagram overlay the episode title over the
 # top ~230 px in full screen, which hid the speaker tag. Still inside the Instagram safe zone.
 CAP_T, CAP_DEFAULT = 300, 320
 SAFE_W, SAFE_CX = SAFE_R - SAFE_L, (SAFE_L + SAFE_R) // 2
@@ -308,11 +308,11 @@ def build_audio(ep, segs, total):
                 if VOICE_ON and b.get("say") and not b.get("silent"):
                     A.add(voc, V.line(b.get("who", "narr"), V.spoken(b)), bt + VDELAY)
         if kind == "card" and pl.get("sfx"): A.add(sfx, A.sfx(pl["sfx"]), start + 0.2)
-    # Duck music under dialogue (Kunal, 2026-12-11: S2 music drowned the voices in places; keep it clearly UNDER the voice).
+    # Duck music under dialogue (the founder, 2026-12-11: S2 music drowned the voices in places; keep it clearly UNDER the voice).
     # Sidechain-style: wherever anyone is speaking (incl. short gaps between words), music drops to DUCK (-14 dB),
     # with a fast attack (starts ~0.15 s before the line) and a slow release; between lines it returns to the S1 level.
     mix = mus * duck_gain(voc) + sfx * 0.8 + voc * 1.0
-    # Clean master (Kunal, 2026-12-12: "cracking noise"): the old tanh soft-clip distorted every loud syllable once the
+    # Clean master (the founder, 2026-12-12: "cracking noise"): the old tanh soft-clip distorted every loud syllable once the
     # emotional moods made lines louder. Now a look-ahead peak limiter (no waveshaping) keeps peaks at -1.5 dBFS so the
     # AAC encode doesn't clip either.
     mix = limit(mix, 0.84)

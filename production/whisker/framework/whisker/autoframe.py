@@ -1,6 +1,6 @@
 """Whisker copy of The Ways of Science auto-framing (sci/autoframe.py), used by episodes with Episode(rules=True).
 
-Auto-framing: keep every character inside the Instagram/web-player safe zones (Kunal, 2026-12-19: "ensure [the
+Auto-framing: keep every character inside the Instagram/web-player safe zones (the founder, 2026-12-19: "ensure [the
 Instagram safe zones] rule is followed for every new video"). Rules: production/safe-zones.json key_content, the same
 ones production/tools/scene_check.py checks: each character inside x0..x1, its top below y0, its face (top face_frac
 of its height) above face_y1.

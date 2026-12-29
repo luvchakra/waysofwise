@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Many lines in few ElevenLabs takes, for a batch of episodes (Kunal, 2026-12-23: optimise the credits).
+"""Many lines in few ElevenLabs takes, for a batch of episodes (the founder, 2026-12-23: optimise the credits).
 
     python3 eleven_takes.py <batch name> num11 num12 ...   -> eleven/takes-<batch>.json
 
