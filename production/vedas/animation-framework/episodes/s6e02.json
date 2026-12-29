@@ -1,7 +1,80 @@
 {
  "id": "s6e02",
- "title": "Family Group Chat Peace Treaty",
+ "title": "Who Started the Fish Fight?",
  "shots": [
+  {
+   "bg": "s6e02_chat",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 0.6,
+   "cap_box": true,
+   "cold": "open",
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Somebody said fish. Somebody said goat. And then two hundred and twelve messages came.",
+     "mood": "tease",
+     "sfx": "boing"
+    },
+    {
+     "who": "narr",
+     "say": "Then came the quietest message of all. Grandma has left the group.",
+     "mood": "small",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s6e02_wall",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 1.0,
+     "expr": "think"
+    }
+   },
+   "cap_box": true,
+   "cold": "cliffhanger",
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Somebody started this. And I will find out who.",
+     "mood": "sure",
+     "sfx": "sting",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "She had red wool, a torch, and one clumsy helper.",
+     "mood": "tease",
+     "pause": 1.0
+    }
+   ]
+  },
   {
    "bg": "living",
    "music": "mystic",
@@ -29,8 +102,8 @@
     },
     {
      "who": "narr",
-     "say": "Episode 2: Family Group Chat Peace Treaty",
-     "tts": "Episode two: Family Group Chat Peace Treaty.",
+     "say": "Episode 2: Who Started the Fish Fight?",
+     "tts": "Episode two: Who Started the Fish Fight?",
      "mood": "wonder",
      "pause": 1.2
     }
@@ -694,6 +767,13 @@
      },
      "sfx": "sting",
      "pause": 1.2
+    },
+    {
+     "who": "narr",
+     "say": "Is there somebody you're cross with, little one? You can go first. Just say: come and sit next to me.",
+     "mood": "warm",
+     "heart": true,
+     "pause": 1.6
     }
    ]
   }
@@ -770,7 +850,7 @@
   {
    "kind": "title",
    "kicker": "BABA & BABY",
-   "title": "Next: Varuna Is the Third Person in the Room",
+   "title": "Next: Who Broke Ma's Money Plant?",
    "sub": "Season 6 · Ep 3",
    "dur": 6,
    "music": "fun"

@@ -1,7 +1,98 @@
 {
  "id": "s6e03",
- "title": "Varuna Is the Third Person in the Room",
+ "title": "Who Broke Ma's Money Plant?",
  "shots": [
+  {
+   "bg": "s6e03_landing",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 0.6,
+   "cast": {
+    "twins": {
+     "x": 0.5,
+     "s": 1.0,
+     "expr": "shock"
+    }
+   },
+   "cap_box": true,
+   "cold": "open",
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Thwack. Bonk.",
+     "mood": "whisper",
+     "pause": 0.2
+    },
+    {
+     "who": "narr",
+     "say": "Crash!",
+     "mood": "shocked",
+     "sfx": "sting",
+     "pause": 0.6
+    },
+    {
+     "who": "twins",
+     "say": "Nobody saw. Nobody will ever know.",
+     "mood": "whisper"
+    }
+   ]
+  },
+  {
+   "bg": "stairs",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "twins": {
+     "x": 0.3,
+     "s": 0.9,
+     "expr": "scared"
+    },
+    "bhulu": {
+     "x": 0.72,
+     "s": 0.9,
+     "expr": "neutral"
+    }
+   },
+   "cap_box": true,
+   "cold": "cliffhanger",
+   "beats": [
+    {
+     "who": "narr",
+     "say": "There were two of them on the stairs. And yet, somebody else was there too. Somebody you can not see.",
+     "mood": "mystery",
+     "sfx": "gong",
+     "pause": 0.4
+    },
+    {
+     "who": "twins",
+     "say": "Is it... Bhulu?",
+     "mood": "small",
+     "pause": 1.0
+    }
+   ]
+  },
   {
    "bg": "stairs",
    "music": "mystic",
@@ -29,8 +120,8 @@
     },
     {
      "who": "narr",
-     "say": "Episode 3: Varuna Is the Third Person in the Room",
-     "tts": "Episode three: Varuna Is the Third Person in the Room.",
+     "say": "Episode 3: Who Broke Ma's Money Plant?",
+     "tts": "Episode three: Who Broke Ma's Money Plant?",
      "mood": "wonder",
      "pause": 1.2
     }
@@ -825,6 +916,13 @@
       }
      },
      "pause": 1.2
+    },
+    {
+     "who": "narr",
+     "say": "If your tummy feels weird about a secret, little one, tell somebody who loves you. It gets lighter straight away.",
+     "mood": "warm",
+     "heart": true,
+     "pause": 1.6
     }
    ]
   }
@@ -885,7 +983,7 @@
   {
    "kind": "title",
    "kicker": "BABA & BABY",
-   "title": "Next: The Plant Doctors",
+   "title": "Next: Achoo! Call the Plant Doctor",
    "sub": "Season 6 · Ep 4",
    "dur": 6,
    "music": "fun"

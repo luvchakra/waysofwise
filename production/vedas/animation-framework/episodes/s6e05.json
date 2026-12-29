@@ -1,7 +1,75 @@
 {
  "id": "s6e05",
- "title": "What Is Time?",
+ "title": "Can I Have Five More Minutes?",
  "shots": [
+  {
+   "bg": "bedroom",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 0.6,
+   "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 1.1,
+     "expr": "think"
+    }
+   },
+   "cap_box": true,
+   "cold": "open",
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Five more minutes? Please?",
+     "mood": "whine",
+     "pause": 0.3
+    },
+    {
+     "who": "narr",
+     "say": "Have you ever said that? Baby said it to Ma. She said it to Baba. She even said it to her phone.",
+     "mood": "warm",
+     "sfx": "boing",
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "bg": "s6e05_kala",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cap_box": true,
+   "cold": "cliffhanger",
+   "beats": [
+    {
+     "who": "narr",
+     "say": "But who really has the minutes? Somebody with seven reins, a thousand eyes... and no pause button.",
+     "mood": "mystery",
+     "sfx": "gong",
+     "pause": 1.0
+    }
+   ]
+  },
   {
    "bg": "s6e05_market",
    "music": "mystic",
@@ -29,8 +97,8 @@
     },
     {
      "who": "narr",
-     "say": "Episode 5: What Is Time?",
-     "tts": "Episode five: What Is Time?",
+     "say": "Episode 5: Can I Have Five More Minutes?",
+     "tts": "Episode five: Can I Have Five More Minutes?",
      "mood": "wonder",
      "pause": 1.2
     }
@@ -873,6 +941,13 @@
       }
      },
      "pause": 1.2
+    },
+    {
+     "who": "narr",
+     "say": "And little one, thank you for spending these minutes with me. I will remember them.",
+     "mood": "warm",
+     "heart": true,
+     "pause": 1.6
     }
    ]
   }
@@ -949,7 +1024,7 @@
   {
    "kind": "title",
    "kicker": "BABA & BABY",
-   "title": "Next: Truth Alone Wins",
+   "title": "Next: Crash! Who Hit the Window?",
    "sub": "Season 6 · Ep 6",
    "dur": 6,
    "music": "fun"

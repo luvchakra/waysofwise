@@ -1,7 +1,81 @@
 {
  "id": "s6e04",
- "title": "The Plant Doctors",
+ "title": "Achoo! Call the Plant Doctor",
  "shots": [
+  {
+   "bg": "lane_flood",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 0.6,
+   "cap_box": true,
+   "cold": "open",
+   "beats": [
+    {
+     "who": "narr",
+     "say": "It had rained for nine days. And the whole building went...",
+     "mood": "tease",
+     "pause": 0.3
+    },
+    {
+     "who": "narr",
+     "say": "Ah... ah... choo!",
+     "mood": "laugh",
+     "sfx": "boing",
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "bg": "stairs",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 1.1,
+     "expr": "grin"
+    }
+   },
+   "cap_box": true,
+   "cold": "cliffhanger",
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Don't worry, everybody. I'm a plant doctor!",
+     "mood": "proud",
+     "sfx": "pop",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "There was only one problem. She did not have any plants.",
+     "mood": "tease",
+     "pause": 1.0
+    }
+   ]
+  },
   {
    "bg": "s6e04_herbs",
    "music": "mystic",
@@ -29,8 +103,8 @@
     },
     {
      "who": "narr",
-     "say": "Episode 4: The Plant Doctors",
-     "tts": "Episode four: The Plant Doctors.",
+     "say": "Episode 4: Achoo! Call the Plant Doctor",
+     "tts": "Episode four: Achoo! Call the Plant Doctor.",
      "mood": "wonder",
      "pause": 1.2
     }
@@ -942,6 +1016,13 @@
      "say": "The phone did not care. It was not a plant.",
      "mood": "laugh",
      "pause": 1.2
+    },
+    {
+     "who": "narr",
+     "say": "When you are poorly, little one, let people look after you. That's a medicine too.",
+     "mood": "warm",
+     "heart": true,
+     "pause": 1.6
     }
    ]
   }
@@ -1018,7 +1099,7 @@
   {
    "kind": "title",
    "kicker": "BABA & BABY",
-   "title": "Next: What Is Time?",
+   "title": "Next: Can I Have Five More Minutes?",
    "sub": "Season 6 · Ep 5",
    "dur": 6,
    "music": "fun"

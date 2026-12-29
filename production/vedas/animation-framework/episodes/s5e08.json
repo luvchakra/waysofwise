@@ -1,7 +1,81 @@
 {
  "id": "s5e08",
- "title": "Da Da Da",
+ "title": "What Did the Thunder Say?",
  "shots": [
+  {
+   "bg": "s5e08_storm",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 0.6,
+   "cap_box": true,
+   "cold": "open",
+   "beats": [
+    {
+     "who": "narr",
+     "say": "The sky went dark. The wind took a bedsheet. And then, a very big voice spoke over the city.",
+     "mood": "mystery",
+     "pause": 0.3
+    },
+    {
+     "who": "narr",
+     "say": "Da. Da. Da.",
+     "mood": "whisper",
+     "sfx": "gong",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s5e08_stairs",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 1.1,
+     "expr": "scared"
+    }
+   },
+   "cap_box": true,
+   "cold": "cliffhanger",
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Baba? Did the thunder just say something?",
+     "mood": "small",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "It did. And everybody who heard it, heard something different. What did you hear?",
+     "mood": "whisper",
+     "sfx": "twinkle",
+     "pause": 1.2
+    }
+   ]
+  },
   {
    "bg": "s5e08_storm",
    "music": "mystic",
@@ -29,8 +103,8 @@
     },
     {
      "who": "narr",
-     "say": "Episode 8: Da Da Da",
-     "tts": "Episode eight: Da, Da, Da.",
+     "say": "Episode 8: What Did the Thunder Say?",
+     "tts": "Episode eight: What Did the Thunder Say?",
      "mood": "wonder",
      "pause": 1.2
     }
@@ -935,6 +1009,13 @@
      "say": "The next morning, Bhulu's food bowl by the gate was still full.",
      "mood": "sad",
      "pause": 1.6
+    },
+    {
+     "who": "narr",
+     "say": "Are you a little bit scared of thunder, little one? So is Baby. Come inside, sit close to somebody, and count the rasgullas.",
+     "mood": "warm",
+     "heart": true,
+     "pause": 1.6
     }
    ]
   }
@@ -1011,7 +1092,7 @@
   {
    "kind": "title",
    "kicker": "BABA & BABY",
-   "title": "Next: The Boy Who Argued With Death",
+   "title": "Next: Where Is Bhulu?",
    "sub": "Season 5 · Ep 9 · Finale",
    "dur": 6,
    "music": "fun"

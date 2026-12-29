@@ -1,7 +1,94 @@
 {
  "id": "s6e06",
- "title": "Truth Alone Wins",
+ "title": "Crash! Who Hit the Window?",
  "shots": [
+  {
+   "bg": "s6e06_court_cricket",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 0.6,
+   "cast": {
+    "baby": {
+     "x": 0.3,
+     "s": 0.95,
+     "expr": "grin"
+    },
+    "rohan": {
+     "x": 0.73,
+     "s": 0.95,
+     "expr": "smile"
+    }
+   },
+   "cap_box": true,
+   "cold": "open",
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Last ball. Baby swung with everything she had. Up it went. High. Far. And then...",
+     "mood": "excited",
+     "sfx": "whoosh",
+     "pause": 0.3
+    },
+    {
+     "who": "narr",
+     "say": "Crash!",
+     "mood": "shocked",
+     "sfx": "sting",
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "bg": "s6e06_court_broken",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 1.0,
+     "expr": "scared"
+    }
+   },
+   "cap_box": true,
+   "cold": "cliffhanger",
+   "beats": [
+    {
+     "who": "rohan",
+     "say": "Nobody saw.",
+     "mood": "whisper",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "Baby put her hand in her pocket. And there, on a tiny coin, were three words.",
+     "mood": "mystery",
+     "sfx": "twinkle",
+     "pause": 1.0
+    }
+   ]
+  },
   {
    "bg": "s6e06_court",
    "music": "mystic",
@@ -29,8 +116,8 @@
     },
     {
      "who": "narr",
-     "say": "Episode 6: Truth Alone Wins",
-     "tts": "Episode six: Truth Alone Wins.",
+     "say": "Episode 6: Crash! Who Hit the Window?",
+     "tts": "Episode six: Crash! Who Hit the Window?",
      "mood": "wonder",
      "pause": 1.2
     }
@@ -877,6 +964,13 @@
       }
      },
      "pause": 1.4
+    },
+    {
+     "who": "narr",
+     "say": "Everybody breaks something one day, little one. Go and knock on the door. I'll be right behind you.",
+     "mood": "warm",
+     "heart": true,
+     "pause": 1.6
     }
    ]
   }

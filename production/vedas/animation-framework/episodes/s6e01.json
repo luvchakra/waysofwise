@@ -3,6 +3,79 @@
  "title": "Mother Earth's Biggest Fan",
  "shots": [
   {
+   "bg": "s6e01_mud",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 0.6,
+   "cap_box": true,
+   "cold": "open",
+   "beats": [
+    {
+     "who": "narr",
+     "say": "In a forest where the trees breathe through straws, there was a line of footprints in the mud.",
+     "mood": "mystery",
+     "sfx": "twinkle"
+    },
+    {
+     "who": "narr",
+     "say": "Round ones. Bigger than your hand. And very, very new.",
+     "mood": "whisper",
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "bg": "s6e01_boat",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 1.0,
+     "expr": "surprised"
+    }
+   },
+   "cap_box": true,
+   "cold": "cliffhanger",
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Um. Whose house is this?",
+     "mood": "small",
+     "sfx": "sting",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "Somebody was home. And somebody had left a mess on the floor.",
+     "mood": "tease",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
    "bg": "s6e01_boat",
    "music": "mystic",
    "cam": [
@@ -798,6 +871,13 @@
       }
      },
      "pause": 1.2
+    },
+    {
+     "who": "narr",
+     "say": "Put your hand on the ground, little one. Hello, Earth. She has been holding you up all day.",
+     "mood": "warm",
+     "heart": true,
+     "pause": 1.6
     }
    ]
   }
@@ -874,7 +954,7 @@
   {
    "kind": "title",
    "kicker": "BABA & BABY",
-   "title": "Next: Family Group Chat Peace Treaty",
+   "title": "Next: Who Started the Fish Fight?",
    "sub": "Season 6 · Ep 2",
    "dur": 6,
    "music": "fun"

@@ -1,7 +1,79 @@
 {
  "id": "s5e09",
- "title": "The Boy Who Argued With Death",
+ "title": "Where Is Bhulu?",
  "shots": [
+  {
+   "bg": "s5e09_gate_day",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 0.6,
+   "cap_box": true,
+   "cold": "open",
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Every evening, Bhulu the dog waited at the gate for his dinner. One ear up, one ear down.",
+     "mood": "warm",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "But this evening, his bowl was still full.",
+     "mood": "small",
+     "pause": 0.8
+    }
+   ]
+  },
+  {
+   "bg": "s5e09_gate",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 1.0,
+     "expr": "sad"
+    }
+   },
+   "cap_box": true,
+   "cold": "cliffhanger",
+   "beats": [
+    {
+     "who": "baby",
+     "say": "Bhulu? Biscuits!",
+     "mood": "sad",
+     "pause": 0.8
+    },
+    {
+     "who": "narr",
+     "say": "Nobody came. So Baby sat down at the gate, to wait. And to ask a very big question.",
+     "mood": "warm",
+     "pause": 1.0
+    }
+   ]
+  },
   {
    "bg": "s5e09_gate",
    "music": "mystic",
@@ -29,8 +101,8 @@
     },
     {
      "who": "narr",
-     "say": "Episode 9: The Boy Who Argued With Death",
-     "tts": "Episode nine: The Boy Who Argued With Death.",
+     "say": "Episode 9: Where Is Bhulu?",
+     "tts": "Episode nine: Where Is Bhulu?",
      "mood": "wonder",
      "pause": 1.2
     }
@@ -763,6 +835,13 @@
      },
      "sfx": "twinkle",
      "pause": 1.4
+    },
+    {
+     "who": "narr",
+     "say": "When you miss somebody, little one, say it out loud. I miss you. It makes a little more room inside.",
+     "mood": "warm",
+     "heart": true,
+     "pause": 1.6
     }
    ]
   }
