@@ -271,7 +271,7 @@ a.act{text-decoration:none;pointer-events:auto;flex:none}
  body:not(.fs) .top .gob{position:fixed;left:calc(16px + env(safe-area-inset-left));top:calc(16px + env(safe-area-inset-top));flex-direction:column;align-items:flex-start;gap:12px;max-width:calc((100vw - var(--ph)*.5625)/2 - 28px)}
  body:not(.fs) .gob a{width:auto;max-width:100%;height:48px;padding:0 20px 0 14px}body:not(.fs) .gob a span{display:block;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
  body:not(.fs) .gob .hm{height:54px;font-size:19px;padding:0 24px 0 16px}
- body:not(.fs) .gob .fbk{display:flex;background:#ffd166;color:#3a2400}
+ body:not(.fs) .gob .fbk{display:flex;height:auto;min-height:48px;padding-block:4px;white-space:normal;background:#ffd166;color:#3a2400}   /* its long name takes two lines where the space is narrow */
  body:not(.fs) .gob .bk{background:#342536;border:1.5px solid rgba(246,234,219,.35)}
 }
 @media(min-aspect-ratio:6/5) and (max-height:480px){ /* a phone held sideways: the audio screen takes the whole width, so the round ones again */
@@ -321,7 +321,7 @@ a.act{text-decoration:none;pointer-events:auto;flex:none}
  .sug a{height:96px}
 }
 </style>
-<script src="config.js?v=20261228a"></script>
+<script src="config.js?v=20261229a"></script>
 <script src="auth.js?v=20261227a"></script>
 <script src="progress.js?v=20261225a"></script>
 <script src="offline.js?v=20261223a"></script>
@@ -526,7 +526,7 @@ function settingsMenu(st){
   + `<button class="ic" role="menuitemcheckbox" data-auto="1" aria-checked="${auto}">${autoRow()}</button>`
   + (audioMode || !document.pictureInPictureEnabled ? '' : `<button class="ic" role="menuitem" data-pip="1">${I.pip}<b>Floating window</b><em>Keep watching in a small window over other apps</em></button>`)
   + (OFF ? `<button class="ic" role="menuitem" data-off="1">${I.off}<b>Watch offline</b></button>` : '')
-  + `<button class="ic" role="menuitem" data-fb="1">${I.fb}<b>Send feedback</b></button>`);
+  + `<button class="ic" role="menuitem" data-fb="1">${I.fb}<b>Feedback / complaints</b></button>`);
  paintOff(cur);
 }
 function qualityMenu(st){

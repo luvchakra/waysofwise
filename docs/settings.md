@@ -45,8 +45,8 @@ Saved in the Supabase database. Secrets are encrypted in Supabase Vault and neve
 | Crash alerts | Email the admins when the site breaks | `email_settings.error_alerts` | No |
 | Sarvam API key | Makes Hindi and other voices in Voices | Vault: `waysofwise_tts_key` | Yes |
 | Assistant's worker access | Lets a Claude session run voice and video jobs. Only a fingerprint of each token is kept. The admin portal can only switch it off | `worker_access`, `worker_tokens` | Yes (the token) |
-| New feedback alerts | Email the admins when a viewer sends feedback (Admin → Feedback) | `email_settings.feedback_alerts` | No |
-| Feedback button | The bright Feedback button on every page, on or off (Admin → Feedback) | `app_settings.feedback_button` | No |
+| New feedback and complaint alerts | Email the admins when a viewer sends feedback or a complaint (Admin → Feedback / complaints) | `email_settings.feedback_alerts` | No |
+| Feedback / complaints button | The bright button on every page, on or off (Admin → Feedback / complaints) | `app_settings.feedback_button` | No |
 | Robot check site key | Cloudflare Turnstile on joining and logging in. Its secret half is in section 3 | `app_settings.robot_key` | No |
 | Watch offline | How many episodes an account may keep offline | `app_settings.offline_max` | No |
 | Feature flags | Hide episodes from everyone but admins until switched on | `feature_flags` | No |
