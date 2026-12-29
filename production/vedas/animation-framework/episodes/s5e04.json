@@ -1,7 +1,75 @@
 {
  "id": "s5e04",
- "title": "Graduation Day",
+ "title": "Uh-Oh! Baby Has to Give a Speech",
  "shots": [
+  {
+   "bg": "s5e04_hall",
+   "music": "fun",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 0.6,
+   "cap_box": true,
+   "cold": "open",
+   "beats": [
+    {
+     "who": "narr",
+     "say": "The whole school was waiting. The microphone was on. And Baby had a piece of paper with nothing on it.",
+     "mood": "mystery",
+     "sfx": "sting",
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "bg": "rooftop_eve",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cast": {
+    "baby": {
+     "x": 0.5,
+     "s": 1.1,
+     "expr": "scared"
+    }
+   },
+   "cap_box": true,
+   "cold": "cliffhanger",
+   "beats": [
+    {
+     "who": "baby",
+     "say": "What do I even say?",
+     "mood": "small",
+     "pause": 0.4
+    },
+    {
+     "who": "narr",
+     "say": "She did not know it yet, but somebody had already written her speech. More than two thousand years ago.",
+     "mood": "whisper",
+     "sfx": "twinkle",
+     "pause": 1.0
+    }
+   ]
+  },
   {
    "bg": "s5e04_hall",
    "music": "mystic",
@@ -29,8 +97,8 @@
     },
     {
      "who": "narr",
-     "say": "Episode 4: Graduation Day",
-     "tts": "Episode four: Graduation Day.",
+     "say": "Episode 4: Uh-Oh! Baby Has to Give a Speech",
+     "tts": "Episode four: Uh-Oh! Baby Has to Give a Speech.",
      "mood": "wonder",
      "pause": 1.2
     }
@@ -725,6 +793,13 @@
       }
      },
      "pause": 1.2
+    },
+    {
+     "who": "narr",
+     "say": "Who taught you something good, little one? Tell them tonight. They'll keep it for a long, long time.",
+     "mood": "warm",
+     "heart": true,
+     "pause": 1.6
     }
    ]
   }

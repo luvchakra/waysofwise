@@ -12,6 +12,89 @@
      0.5
     ],
     [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "lead": 0.6,
+   "cast": {
+    "baby": {
+     "x": 0.29,
+     "s": 0.92,
+     "expr": "sad"
+    },
+    "ma": {
+     "x": 0.73,
+     "s": 0.95,
+     "expr": "smile"
+    }
+   },
+   "cap_box": true,
+   "cold": "open",
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Baby was hot, and sad, and very, very bored. Then Ma came in, with a tower of five steel boxes.",
+     "mood": "warm",
+     "sfx": "pop"
+    },
+    {
+     "who": "ma",
+     "say": "This tiffin is you.",
+     "mood": "tease"
+    },
+    {
+     "who": "baby",
+     "say": "I'm a... lunch box?",
+     "mood": "curious",
+     "sfx": "boing",
+     "set": {
+      "baby": {
+       "expr": "confused"
+      }
+     },
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "bg": "s5e05_tiffin5",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
+     1.05,
+     0.5,
+     0.52
+    ]
+   ],
+   "cap_box": true,
+   "cold": "cliffhanger",
+   "beats": [
+    {
+     "who": "narr",
+     "say": "Box one had soup in it. But the last box, the very last one, was empty. Or was it?",
+     "mood": "whisper",
+     "sfx": "twinkle",
+     "pause": 1.0
+    }
+   ]
+  },
+  {
+   "bg": "s5e05_sickroom",
+   "music": "mystic",
+   "cam": [
+    [
+     1.0,
+     0.5,
+     0.5
+    ],
+    [
      1.06,
      0.5,
      0.52
@@ -844,6 +927,13 @@
       }
      },
      "pause": 1.2
+    },
+    {
+     "who": "narr",
+     "say": "And little one, on a day when you feel like nothing, let somebody hug you. You're all still in there.",
+     "mood": "warm",
+     "heart": true,
+     "pause": 1.6
     }
    ]
   }

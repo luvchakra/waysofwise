@@ -85,7 +85,9 @@ _EQF = "highpass=f=90,equalizer=f=3000:t=q:w=1.2:g=1.5"
 PICKS = {
     "baba":   KOKORO_ADULTS["baba"],                                                          # 1: Kokoro bm_lewis, Whisker settings + Indian accent
     "ma":     dict(engine="edge", voice="en-IN-NeerjaExpressiveNeural", hz=-2, rate=-6, eq=_EQF, gain_db=0),   # 2
-    "baby":   dict(voice="af_bella", speed=1.0, pitch=1.24, eq=_EQK, gain_db=0),               # 5: af_bella pitched up 1.24x (clean resample)
+    # Kunal, 2026-12-13: a raw blend, no pitch shift, EQ or compressor (he heard noise in the processed one, af_bella x1.24).
+    # All live episodes carry it; "raw" keeps the moods' pace, pauses and loudness but never their pitch.
+    "baby":   dict(voice={"af_heart": 0.6, "hf_alpha": 0.4}, speed=1.0, pitch=1.0, eq=None, gain_db=0, raw=True),
     "narr":   VOICES["narr"],                                                                  # 1: bm_fable
     "rohan":  dict(voice="am_echo", speed=1.0, pitch=1.2, eq=_EQB, gain_db=0),                 # 3: am_echo pitched up 1.2x
     "rhea":   VOICES["rhea"],                                                                  # 1: Maisie +10 Hz
@@ -405,18 +407,19 @@ def _sentences(seg):
 def _phrase(text, who, v, mood, mod=PUNCT["."]):
     (ms, mp, mg, _), _e = MOODS.get(mood, MOODS["neutral"])
     ms, mp, mg = ms * mod[0], mp * mod[1], mg + mod[2]
-    filt = ",".join(x for x in (v.get("eq"), LEVEL) if x)
+    filt = "anull" if v.get("raw") else ",".join(x for x in (v.get("eq"), LEVEL) if x)
     if v.get("engine") == "edge":
         mp3 = _edge_raw(text, v, mood, mod)
         try: b = _ff(["-i", mp3], filt)
         finally: os.remove(mp3)
     else:
-        pitch = v.get("pitch", 1.0) * mp
+        pitch = 1.0 if v.get("raw") else v.get("pitch", 1.0) * mp
         spd = v.get("speed", 1.0) * SPEED * ms / pitch            # speak faster/slower by the pitch ratio, then resample
         ind = who in INDIAN
         ph = phonemes(prep(text), "en-gb" if ind else "en-us", indian=ind, who=who)
         k = _kokoro()
-        s, sr = k.create(ph, voice=v["voice"], speed=min(max(spd, 0.5), 2.0), is_phonemes=True)
+        voice = v["voice"] if isinstance(v["voice"], str) else sum(k.get_voice_style(n) * w for n, w in v["voice"].items())
+        s, sr = k.create(ph, voice=voice, speed=min(max(spd, 0.5), 2.0), is_phonemes=True)
         pre = f"asetrate={int(round(sr * pitch))},aresample={A.SR}:resampler=soxr," if abs(pitch - 1) > 1e-3 else ""
         b = _ff(["-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-"], pre + filt, np.asarray(s, np.float32).tobytes())
     return _finish(b, mg)

@@ -135,7 +135,7 @@ The voice system lives in `voice.py`. Kunal chose a voice for each character on 
 | --- | --- |
 | Baba | Kokoro bm_lewis with Whisker's settings (speed 0.84, pitch 0.93 by resample, bass + 3.2 kHz, +3 dB), Indian-English phonemes |
 | Ma | edge-tts en-IN-NeerjaExpressiveNeural, -2 Hz, -6% (a real Indian-English woman) |
-| Baby | Kokoro af_bella at pitch 1.24 by clean resample |
+| Baby | Kokoro blend af_heart 0.6 + hf_alpha 0.4, raw: no pitch shift, EQ or compressor (Kunal, 2026-12-13) |
 | Narrator | Kokoro bm_fable at speed 0.92 |
 | Rohan | Kokoro am_echo at pitch 1.2 |
 | Rhea | edge Maisie +10 Hz |

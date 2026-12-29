@@ -33,7 +33,7 @@ render, re-render, publish and `production/` edits until this session has read t
 7. **Music cues play once at a mood change, then silence.** Clean sound: no needless filters, no noise.
 8. **Render on GitHub Actions** where possible, not in the cloud container. **Minimise ElevenLabs credits.**
    **Never commit a video to git, on any branch**: videos live only in R2 (Kunal, 2026-12-24; [ops.md](docs/rules/ops.md)).
-   **New episodes always use ElevenLabs** for voices and music, in every series (Kunal, 2026-12-19). Live episodes
+   **New episodes always use ElevenLabs** for voices and music, in every series (Kunal, 2026-12-19), except Vedas and Science's "How Nature Built It", which keep their free voices (Kunal, 2026-12-29 and 2026-12-23). Live episodes
    keep their voices unless Kunal asks.
 9. **Publish straight to the website** (Kunal, 2026-12-19: "from now on directly upload to website unless i say
    otherwise"). No waiting for a review OK: render, check, publish, then share the phone copy so he can watch it.

@@ -52,7 +52,8 @@ unless Kunal asks for that episode.
   (2026-12-19, Whisker: "you don't need to redo the voiceover").
 - **New episodes always use ElevenLabs** (Kunal 2026-12-19: "for [new] episodes always use eleven labs"): voices from
   ElevenLabs, music from ElevenLabs cues (played once at a mood change, then silence). Every series, every new episode.
-  One exception: Science's "How Nature Built It" uses its own free acted voice (Kunal, 2026-12-23; `series/science.md`).
+  Two exceptions: Science's "How Nature Built It" uses its own free acted voice (Kunal, 2026-12-23; `series/science.md`), and
+  new **Vedas** episodes keep the free voices the series has (Kunal, 2026-12-29: "yes free voices"; `series/vedas.md`).
   Episodes already live keep their voices unless Kunal asks. Kits: Science `production/sci/framework/eleven/`,
   Numbers `production/num/framework/eleven/` (`EP.tts = 'eleven'`).
 - **ElevenLabs credits: minimise.** Lines are cached by hash; a render that misses a line stops instead of paying full
