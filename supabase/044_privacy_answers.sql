@@ -1,4 +1,4 @@
--- 044: members answer the updated privacy page (Kunal, 2026-12-29: "ok update privacy page"). Safe to run more than once.
+-- 044: members answer the updated privacy page (the founder, 2026-12-29: "ok update privacy page"). Safe to run more than once.
 -- * Someone who joined with Google only is asked on the site whether their name and email may show in our team's list of accounts
 --   (users_list). Until they say yes both stay empty; "no" or no answer changes nothing else, and Account can change it any time.
 -- * Everyone else who joined before the change is told once. Answers are saved with the date of the page they were given to.

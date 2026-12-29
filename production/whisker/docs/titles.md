@@ -1,6 +1,6 @@
 # Whisker titles: the fun ones
 
-Kunal, 2026-12-22: the old titles were "very preachy"; make them fun, child friendly and curious. `episodes.json` is what
+The founder, 2026-12-22: the old titles were "very preachy"; make them fun, child friendly and curious. `episodes.json` is what
 the site shows. A story file (`title=`, `nugget=`) must carry the same words, because the video draws them on its title and
 closing cards. Seasons 3 and 4 story files still have the old words: copy the new ones in when an episode is remade.
 

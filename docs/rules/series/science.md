@@ -10,7 +10,7 @@ again at 1 in each level and `season` is 1, 2 or 3. Class 7's Adolescence chapte
 
 Its seasons are called Basic, Intermediate and Advanced (see [../site.md](../site.md)).
 
-## Rules (Kunal, 2026-12-19, built into the engine)
+## Rules (the founder, 2026-12-19, built into the engine)
 - **Cold open → cliffhanger → 5.5 s series intro** (`eleven/intro.mp4`) → story. `intro_slot` must follow a shot
   named `cliffhanger` with lines; the build refuses anything else.
 - **ElevenLabs voices** (`eleven/voices.json`): Mili = Gudiya, Gappu = Piku, Aai = option 3 clone, Dabba = B3,
@@ -20,14 +20,14 @@ Its seasons are called Basic, Intermediate and Advanced (see [../site.md](../sit
 - **Big lists on boards** (`EP.board`). "Why Diary" with "Why ..." questions (not "Kyun"). 
 - Hindi words to ElevenLabs in Devanagari (`sci/eleven.py` hindi_say), Roman captions.
 - `sci/autoframe.py` keeps characters in the safe zone and below boards. Max 5:30; voices speed to 1.1x if longer.
-- S1 E2-E10 are public. Their flag `sci-season1` was on from 2026-12-19 and left the list on 2026-12-27: each page asked the database about it. New episodes get no flag unless Kunal asks (2026-12-19).
+- S1 E2-E10 are public. Their flag `sci-season1` was on from 2026-12-19 and left the list on 2026-12-27: each page asked the database about it. New episodes get no flag unless the founder asks (2026-12-19).
 - Re-renders of existing Science episodes may go straight to the site (2026-12-19 08:42).
 
 - **From Intermediate on, build stories with `sci/kit2.py`** (short shot helpers on top of `kit.py`, plus props in
   `sci/props2.py`, `props3.py` and `props4.py`). Every episode uses the same recorded
   catchphrases (`kit2.COMMON`: "Wonder Words!", "Ding. Fact loaded.", "Try it at home!", Chipku's sign-off), so they are
   paid for once. Reuse the recorded music; don't buy new cues.
-- **Full length only** (Kunal, 2026-12-23: "don't shrink the episodes", "don't compromise on episodes length"). Every
+- **Full length only** (the founder, 2026-12-23: "don't shrink the episodes", "don't compromise on episodes length"). Every
   episode is as long as Basic, 5:20 to 5:30, about 3,000 characters of speech. Never shorten a story to save credits and
   never publish a short version: wait for credits instead. Check with `python3 tools/length.py stories/sciNN_*.py`.
 - Look before you voice: `python3 tools/preview.py stories/sciNN_*.py out.jpg` draws a contact sheet with guessed voice
@@ -35,7 +35,7 @@ Its seasons are called Basic, Intermediate and Advanced (see [../site.md](../sit
   first, because a changed line has to be paid for again.
 
 ## How Nature Built It (season 4, `sci31` on)
-Short films (about 2 minutes), one animal built problem by problem. Kit and steps: `production/sci/shorts/README.md`. Kunal, 2026-12-23:
+Short films (about 2 minutes), one animal built problem by problem. Kit and steps: `production/sci/shorts/README.md`. The founder, 2026-12-23:
 - Name: "How Nature Built It" (more "How ..." seasons may follow). **Only a narrator, no character voices.**
 - **Voice: Heart, acted, with a bit of a smile** ("i like heart, but bring a bit of smile in the voice"): excited, curious, talking
   to the child who is watching. Made free on GitHub Actions, **not ElevenLabs**. Plain Kokoro was turned down, because it can't act.

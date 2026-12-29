@@ -132,7 +132,7 @@ body:has(>.fbk){padding-bottom:calc(var(--tabs) + 76px + env(safe-area-inset-bot
 .btn.ghost{background:rgba(255,255,255,.1);color:var(--ink)}
 /* age guide pill, "Ages 6+" (config.js AGES) */
 .age{display:inline-block;padding:5px 9px;margin-right:8px;border-radius:99px;background:rgba(95,211,166,.16);color:#bff0dc;font:700 12px/1 Inter,sans-serif;white-space:nowrap}
-/* "Free for everyone until 31 March 2027": one small line at the very bottom of a page, never in its content (Kunal, 2026-12-26).
+/* "Free for everyone until 31 March 2027": one small line at the very bottom of a page, never in its content (the founder, 2026-12-26).
    freenote.js takes [data-free] away after that day */
 .freeline{margin:18px auto 8px;padding:0 var(--pad);max-width:640px;text-align:center;color:var(--mute);font:400 12.5px/1.5 Inter,sans-serif;text-wrap:balance}
 .freeline a{color:inherit}

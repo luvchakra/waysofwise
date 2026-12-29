@@ -9,7 +9,7 @@
    fill:    GET ?op=fill&job=ep05-hi  -> makes every line of the job whose file is not in R2 yet (first voice
             of each role), slowly, for up to ~45 s; answers {made, left, errors}. Call again until left is 0.
    GET is there because Claude's sessions can only reach the site through a fetch tool that sends plain GETs.
-   Kunal can turn this off in Admin > Voices. */
+   The founder can turn this off in Admin > Voices. */
 const {rpc, presign} = require('../lib/shared.js');
 const {guard} = require('../lib/alert.js');
 const dub = require('./dub.js');

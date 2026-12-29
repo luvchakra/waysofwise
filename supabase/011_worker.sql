@@ -2,7 +2,7 @@
 -- get short-lived R2 links to upload or fetch media) without an admin's browser.
 -- * Only a SHA-256 hash of the worker token is stored. Claude sets it (for example through the Supabase
 --   connector), keeps the token in its own session, and can rotate it any time; nothing else can read it back.
--- * Kunal can see whether it is on, and turn it off, in Admin > Voices (admin_worker_status / admin_worker_off).
+-- * The founder can see whether it is on, and turn it off, in Admin > Voices (admin_worker_status / admin_worker_off).
 -- * worker_ok() and worker_voice_key() are callable by the server with the public key; both answer only when
 --   given the token itself.
 -- Safe to run more than once.

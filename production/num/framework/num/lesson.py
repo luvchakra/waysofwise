@@ -12,7 +12,7 @@ cliffhanger, series_intro, three sums (teach -> quiz -> teach), the ending, a he
     sum_(EP, 1, 'q1', 'question on the card', ['A', 'B', 'C'], 0, pic=[...])
     finish(EP, ['e1', 'e2'], heart='h1', last='z1', who='noor babloo dadi')
 
-Credits (Kunal, 2026-12-23: "try and optimize 11 labs credit consumption"): a mood is sent to ElevenLabs only when it
+Credits (the founder, 2026-12-23: "try and optimize 11 labs credit consumption"): a mood is sent to ElevenLabs only when it
 starts with '!' (the tag is charged by the letter); the choices are never read out, one shared line ("Is it A, B, or
 C?") is used by every sum of every episode; the Reel copy uses the same lines, no shorter second readings."""
 import math
