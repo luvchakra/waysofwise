@@ -13,7 +13,7 @@ self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Pr
    /browse.js?v=... -> /browse.js as the offline shell keeps it), else home. The newest copies (C) go before the shell's,
    which date from when the first episode was saved. */
 const kept = async (r, o) => (await (await caches.open(C)).match(r, o)) || caches.match(r, o);
-/* the browsing pages have nothing that plays without internet: with saved episodes on this device they lead to them (Kunal,
+/* the browsing pages have nothing that plays without internet: with saved episodes on this device they lead to them (the founder,
    2026-12-23). With none saved the page itself is shown, and config.js decides. Signing out deletes every saved episode. */
 const BROWSE = /^\/(index|whisker|vedas|superstitions|science|english|computers|numbers|money|search)?(\.html)?$/;
 async function anySaved(){

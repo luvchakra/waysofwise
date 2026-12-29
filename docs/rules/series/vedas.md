@@ -4,9 +4,9 @@ Read [../episodes.md](../episodes.md) first. Kit: `production/vedas/` (`animatio
 house rules; `bbanim/check.py` warns before every render). List: `vedas.json` (ids `v01`-`v10`, `s2e01`...).
 
 **Claude Duet works on Vedas Season 3 on its own branches.** Other sessions: don't touch Duet's branches/PRs;
-tell Kunal about any overlap (2026-12-14).
+tell the founder about any overlap (2026-12-14).
 
-## Rules (from the house rules, Kunal 2026-12-11 onward)
+## Rules (from the house rules, the founder 2026-12-11 onward)
 - Cold open → cliffhanger → intro → story (all series rule, 2026-12-19). Narration scripts:
   `production/vedas/narration/vedas-narration.json` (placed by shot number; "replaces" takes over an existing beat).
 - **Verified verses only**: check every Sanskrit line against sacred-texts.com (rvsan) or wisdomlib. Never invent one.
@@ -15,12 +15,12 @@ tell Kunal about any overlap (2026-12-14).
 - **Ma knows as much as Baba** and shares her own knowledge warmly; she no longer catches Baba's mistakes (Season 2+).
 - Indian words spoken from Devanagari via `voice.INDIC` (+ shared `production/hindi/lexicon.json`); Sanskrit -a
   endings kept (Veda, not Ved). Slang phonemes in `voice.WORD_PH`.
-- **Baby's voice**: Kokoro blend af_heart 0.6 + hf_alpha 0.4, raw, **no pitch shift, EQ or compressor** (Kunal heard
+- **Baby's voice**: Kokoro blend af_heart 0.6 + hf_alpha 0.4, raw, **no pitch shift, EQ or compressor** (the founder heard
   noise when processed, 2026-12-13). Baba: `bm_lewis` like Whisker, Indian accent layer.
 - Music never competes with voices: ducked to -14 dB under speech (about 18-20 dB under).
 - Continuity callbacks (Prinsep Ghat, the frogs, the rooftop, Grandpa's trunk); short "Sources" card before "Next".
 - Captions in the safe zone via `bbanim/safecap.py` (max 2 lines paged, clean copy with every render).
-- Never overwrite or delete an older render; re-renders get `-v2`, `-v3` (Kunal reviews first).
+- Never overwrite or delete an older render; re-renders get `-v2`, `-v3` (the founder reviews first).
 
 ## New episodes (from 2026-12-29)
 - **Free voices, not ElevenLabs** (the founder, 2026-12-29: "yes free voices"): the cast in `bbanim/voice.py`, unchanged. One new story each Sunday.

@@ -10,7 +10,7 @@
 # and make its HLS copy in the same run. Merge its "langs" entry in episodes.json to main
 # only after this run is green: that entry is what shows the language button, and older Hindi files may sit in R2.
 # The HLS copy is re-made by "Adaptive streaming", which runs after this workflow.
-# Kunal 2026-12-19: "keep it like that, when i download from admin portal make it 2 min 59 second".
+# The founder 2026-12-19: "keep it like that, when i download from admin portal make it 2 min 59 second".
 name: Whisker series-rules publish
 on:
   push:

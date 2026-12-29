@@ -1,4 +1,4 @@
--- 046: each feedback message or complaint becomes a customer ticket in the WonderApps portal (Kunal, 2026-12-29). Safe to run more than once.
+-- 046: each feedback message or complaint becomes a customer ticket in the WonderApps portal (the founder, 2026-12-29). Safe to run more than once.
 -- * Off until app_settings.customer_tickets is true (switched on by hand once /privacy says it). Only messages sent after that are handed over, never older ones.
 -- * The message is saved and its sender thanked first; send-email (handOver) then sends it, with the portal's key. What leaves is
 --   a random reference, the kind, the text, the time and a link to our own admin page: never who wrote it.
@@ -20,7 +20,7 @@ create table if not exists public.feedback_forgets (
 alter table public.feedback_forgets enable row level security;  -- no policies on purpose
 revoke all on public.feedback_forgets from anon, authenticated;
 
--- Members from before /privacy said so (2026-12-29) see one short note on Home, with nothing to agree to (Kunal, 2026-12-29)
+-- Members from before /privacy said so (2026-12-29) see one short note on Home, with nothing to agree to (the founder, 2026-12-29)
 alter table public.profiles add column if not exists tickets_told_at timestamptz;
 create or replace function public.tickets_told() returns void
 language sql volatile security definer set search_path = '' as $$ update public.profiles p set tickets_told_at = now() where p.id = auth.uid() $$;

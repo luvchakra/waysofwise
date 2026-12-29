@@ -1,6 +1,6 @@
 # Fun titles and lines, every series except Whisker
 
-Kunal, 2026-12-22: "check all different series to ensure that the titles and the text, everything is child friendly, which makes
+The founder, 2026-12-22: "check all different series to ensure that the titles and the text, everything is child friendly, which makes
 them curious. It should be fun and not very serious." Titles that were already fun stay. (Whisker: `production/whisker/docs/titles.md`.)
 
 ## The Way of Vedas

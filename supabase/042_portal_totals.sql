@@ -1,4 +1,4 @@
--- 042: the totals the WonderApps portal shows for this site (Kunal, 2026-12-28). Safe to run more than once.
+-- 042: the totals the WonderApps portal shows for this site (the founder, 2026-12-28). Safe to run more than once.
 -- * Totals only, India days, nothing about one account or a child. The portal's role reads the five views below,
 --   new_members_by_source (040) and left_out_check. What was never recorded is left out or null, never 0; a day without a row had none.
 -- * counted_members says who counts, once, for these views and for GET /api/stats (site_stats, first in 032).

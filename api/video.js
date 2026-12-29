@@ -9,7 +9,7 @@
    download=1 is for platform admins only (is_admin, i.e. admin_emails): 403 for anyone else. It answers a link that
    saves the file (Content-Disposition: attachment). Downloads are offered only on the admin page, never in the player.
    Admin downloads of an episode that has a Reel copy (R2 reel/<key>, at most 2:59) get that copy, named ...-reel.mp4.
-   &variant=text (with download=1) is for the "Full text" download. No such copy is stored (Kunal, 2026-12-25): the admin
+   &variant=text (with download=1) is for the "Full text" download. No such copy is stored (the founder, 2026-12-25): the admin
    page makes it on the spot (fulltext.js) from the plain video link answered here: {url, ttl, name, low}. low holds the
    moments a caption sits low in the picture (R2 times/<key>.json, production/tools/caption_times.py). It starts from the
    Reel copy for Whisker, whose captions always sit at the top; other series from the full-length video low was made for.
@@ -54,7 +54,7 @@ module.exports = guard('video', async (req, res) => {
   let key = `${lang ? lang + '/' : ''}${vedas ? 'vedas/' : science ? 'science/' : eng ? 'eng/' : sci ? 'sci/' : comp ? 'comp/' : num ? 'num/' : mon ? 'mon/' : ''}${id}.${kind === 'audio' && !mp4Sound ? 'm4a' : 'mp4'}`, E = process.env;
   if (E.R2_ACCOUNT_ID && E.R2_ACCESS_KEY_ID && E.R2_SECRET_ACCESS_KEY && E.R2_BUCKET){
     const head = k => fetch(presign({accountId: E.R2_ACCOUNT_ID, accessKeyId: E.R2_ACCESS_KEY_ID, secret: E.R2_SECRET_ACCESS_KEY, bucket: E.R2_BUCKET, key: k, expires: 60, method: 'HEAD'}), {method: 'HEAD'}).catch(() => null);
-    // Reel copy (Kunal 2026-12-19: "when i download from admin portal make it 2 min 59 second"): an episode that runs
+    // Reel copy (the founder 2026-12-19: "when i download from admin portal make it 2 min 59 second"): an episode that runs
     // past 2:59 on the site can have reel/<key>, cut to 2:59; admin downloads get that one.
     let reel = false;
     if (dl && kind === 'video' && !(text && !whisker)){ const h = await head('reel/' + key); if (h && h.status === 200){ key = 'reel/' + key; reel = true; } }
