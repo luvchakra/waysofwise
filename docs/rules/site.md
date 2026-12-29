@@ -255,8 +255,11 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   only. Something we don't record is left out or null, never 0.
 - Kunal: "I want actually list of users with all the possible metadata". `users_list` (`supabase/043_portal_users.sql`) has one row per grown-up's account: name,
   email, joining, last seen, plan and counts. **Never in it**: passwords, codes, links, IP addresses, what someone wrote, or anything about a child,
-  such as which stories were watched. Name and email stay empty for accounts that joined with Google only: Google allows only
-  the uses `/privacy` names, and Kunal wants that page unchanged (2026-12-29). Fill them in only once the page says so and those members agreed.
+  such as which stories were watched. Name and email stay empty for accounts that joined with Google only until that member agrees:
+  Google allows only the uses `/privacy` names, and a new use needs a yes first.
+- Kunal, 2026-12-29: "Update privacy notice with minimum words required". `privacyask.js` asks Google members on Home (behind the grown-up sum) and Account can
+  change the answer; others who joined before are told once. `supabase/044_privacy_answers.sql` saves the answer, the date and the page's date. Saying no
+  changes nothing else. When `/privacy` changes so that members must be asked again, change its date and `privacy_page()` together. No email goes out for this.
 - `counted_members` says who counts, for these views and `/api/stats`: a confirmed account that isn't an admin, a test address or one of our
   own (all three: `left_out`). Our own go in `excluded_accounts` (ids) or `own_addresses` (LIKE patterns), straight in the database, never in a file. A new series also goes in `counted_watching`.
 - The portal's role `wonderapps_dashboard` can read those seven views, `left_out_check` (must stay empty) and none of our tables. Its login and password are set straight in the
