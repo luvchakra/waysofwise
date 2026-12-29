@@ -206,8 +206,8 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   from Account, the end of Home and the player's gear (which attaches the episode). Admins read it in Admin → Feedback.
 - It is private: never show one viewer's feedback to another. Ask for no personal details; the sender's email reaches the
   admin page only when they tick "You may reply". Database: `supabase/029_feedback.sql`.
-- **Each new message also becomes a customer ticket in the WonderApps portal** (Kunal, 2026-12-29), once `app_settings.customer_tickets` is on. Never
-  switch it on before `/privacy` says so. The person is thanked first and never waits for the portal. Only `send-email` (`handOver`) sends it, with
+- **Each new message also becomes a customer ticket in the WonderApps portal** (Kunal, 2026-12-29), while `app_settings.customer_tickets` is on.
+  Kunal agreed to its wording on `/privacy` that day; members from before see one note on Home (`tickets_note`). The person is thanked first and never waits for the portal. Only `send-email` (`handOver`) sends it, with
   a random reference, the kind, the text, the time and a link to our admin page: never a name, email or user id. What fails is tried again with the next
   message or the daily "Site awake" job, for 7 days, then the admins get an alert. A deleted message or account sends "forget", which is
   never given up (`supabase/046_customer_tickets.sql`). `journeys.yml` tests all of this.

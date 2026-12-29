@@ -179,7 +179,8 @@ async function emailList() {
   const { data: to, error } = await svc.rpc("claim_email_list");
   if (error) { console.error("email list claim failed:", error.message); return json({ listed: false, error: "claim" }, 500); }
   if (!Array.isArray(to)) return json({ listed: false, skipped: true });
-  return json({ listed: !!(await portal({ emails: [...OWNER_EMAILS.map((e) => ({ ...e, to })), ...FIXED_EMAILS] })) });
+  const key = Deno.env.get("PORTAL_EMAIL_KEY"), ping = key ? (await ticketCall(key, { ping: true })).status : 0;   // is the tickets address there, and our key good?
+  return json({ listed: !!(await portal({ emails: [...OWNER_EMAILS.map((e) => ({ ...e, to })), ...FIXED_EMAILS] })), tickets: ping });
 }
 
 // Customer tickets in the WonderApps portal (see the header). Runs in the background: whoever sent the message never waits for it.

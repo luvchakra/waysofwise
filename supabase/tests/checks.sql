@@ -330,6 +330,7 @@ select t.is('one account', t.portal('select concat_ws(''|'', name, joined_at = '
 select t.is('no name or email of someone who joined with Google only', t.portal('select string_agg(concat_ws(''|'', name is null, email is null, last_seen_at is null, u::text !~* ''gopal|p2@''), '','') from wonderapps_dashboard.users_list u where sign_in_method = ''Google'''), 't|t|t|t');
 create function t.acct(who text) returns text language sql as $$ select t.run(who, 'select public.my_account()->>''privacy''') $$;
 create function t.shown() returns text language sql as $$ select t.portal('select concat_ws(''|'', name, email) from wonderapps_dashboard.users_list where sign_in_method = ''Google''') $$;
+update public.profiles set created_at = '2026-12-01' where email in ('p1@made-up.local', 'p2@made-up.local', 'boss@example.test');   -- members from before the change, whatever today is
 select t.is('a Google member is asked, someone with an email is told, an admin neither', concat_ws(' ', t.acct('p2@made-up.local'), t.acct('p1@made-up.local'), coalesce(t.acct('boss@example.test'), '-')), 'ask tell -');
 select t.run('p2@made-up.local', 'select public.answer_privacy(false)');
 select t.is('"no" keeps name and email out', t.acct('p2@made-up.local') || t.shown(), 'no');
@@ -341,6 +342,10 @@ select t.run('p2@made-up.local', 'select public.answer_privacy(false)');
 select t.is('and can be taken back', t.shown(), '');
 select t.run('p1@made-up.local', 'select public.answer_privacy(true)');
 select t.is('told once', t.acct('p1@made-up.local'), null);
+create function t.note(who text) returns text language sql as $$ select t.run(who, 'select public.my_account()->>''tickets_note''') $$;
+select t.run('p1@made-up.local', 'select public.tickets_told()::text');
+update public.profiles set created_at = '2027-01-05' where email = 'ravi@example.test';
+select t.is('the note about tickets: once, for members from before, not for admins', concat_ws(' ', t.note('p1@made-up.local'), t.note('p2@made-up.local'), t.note('boss@example.test'), t.note('ravi@example.test')), 'false true false false');
 select t.refused('answering signed out', 'anon', 'select public.answer_privacy(true)');
 select t.refused('reading the answers', 'p1@made-up.local', 'select count(*) from public.privacy_answers');
 select t.is('the labels, all with simple values', t.portal('select string_agg(distinct k, '', '' order by k) || '' '' || bool_and(jsonb_typeof(v) in (''string'', ''number'')) from wonderapps_dashboard.users_list, jsonb_each(details) e(k, v)'),

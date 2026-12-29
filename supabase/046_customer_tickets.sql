@@ -1,5 +1,5 @@
 -- 046: each feedback message or complaint becomes a customer ticket in the WonderApps portal (Kunal, 2026-12-29). Safe to run more than once.
--- * SWITCHED OFF until app_settings.customer_tickets is true. Only messages sent after that are handed over, never older ones.
+-- * Off until app_settings.customer_tickets is true (switched on by hand once /privacy says it). Only messages sent after that are handed over, never older ones.
 -- * The message is saved and its sender thanked first; send-email (handOver) then sends it, with the portal's key. What leaves is
 --   a random reference, the kind, the text, the time and a link to our own admin page: never who wrote it.
 -- * claim_customer_tickets() gives out what is due and puts it off for an hour, so a failed try waits for the next run: the next
@@ -19,6 +19,31 @@ create table if not exists public.feedback_forgets (
 );
 alter table public.feedback_forgets enable row level security;  -- no policies on purpose
 revoke all on public.feedback_forgets from anon, authenticated;
+
+-- Members from before /privacy said so (2026-12-29) see one short note on Home, with nothing to agree to (Kunal, 2026-12-29)
+alter table public.profiles add column if not exists tickets_told_at timestamptz;
+create or replace function public.tickets_told() returns void
+language sql volatile security definer set search_path = '' as $$ update public.profiles p set tickets_told_at = now() where p.id = auth.uid() $$;
+revoke execute on function public.tickets_told() from public, anon;
+grant execute on function public.tickets_told() to authenticated;
+
+-- as in 044, plus "tickets_note": show that note
+create or replace function public.my_account() returns jsonb
+language sql stable security definer set search_path = '' as $$
+  select jsonb_build_object('signed_in', auth.uid() is not null, 'email', p.email, 'is_admin', coalesce(p.is_admin,false),
+    'is_member', public.is_member(), 'membership_status', coalesce(p.membership_status,'none'), 'member_until', p.member_until,
+    'tier', case when coalesce(p.is_admin,false) then 'admin' when it.id is not null then it.id
+                 when p.membership_status = 'active' then coalesce(p.membership_plan, 'member') else 'free' end,
+    'tier_name', it.name,
+    'tier_until', (select i.access_until from public.invites i where i.email = lower(p.email) and i.revoked_at is null),
+    'privacy', case when p.id is null or p.is_admin then null
+      when public.joined_with_google_only(p.id) then case when a.page is distinct from public.privacy_page() then 'ask' when a.agreed then 'yes' else 'no' end
+      when a.page is distinct from public.privacy_page() and (p.created_at at time zone 'Asia/Kolkata')::date <= public.privacy_page() then 'tell' end,
+    'tickets_note', p.id is not null and not coalesce(p.is_admin, false) and p.tickets_told_at is null and p.created_at < timestamptz '2026-12-29 06:00+00')
+  from (select 1) x left join public.profiles p on p.id = auth.uid()
+  left join public.privacy_answers a on a.user_id = p.id
+  left join public.tiers it on it.id = public.my_invite_tier()
+$$;
 
 create or replace function public.feedback_ticket_due() returns trigger
 language plpgsql security definer set search_path = '' as $$
