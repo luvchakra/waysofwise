@@ -31,6 +31,8 @@
 // never decides who is an admin, and emails to members never ask it.
 // Email list: {"kind": "email_list"} from the daily "Site awake" job tells the portal which emails there are (OWNER_EMAILS).
 // public.claim_email_list() (041_email_list.sql) lets it through once an hour, so a forged call does nothing.
+// Customer tickets (046_customer_tickets.sql): each new_feedback, goodbye and email_list call also hands waiting messages to the WonderApps
+// portal, and asks it to forget deleted ones (handOver()). Off until app_settings.customer_tickets is true; without the key nothing is sent.
 import nodemailer from "npm:nodemailer@6.10.1";
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { Buffer } from "node:buffer";
@@ -178,6 +180,44 @@ async function emailList() {
   if (error) { console.error("email list claim failed:", error.message); return json({ listed: false, error: "claim" }, 500); }
   if (!Array.isArray(to)) return json({ listed: false, skipped: true });
   return json({ listed: !!(await portal({ emails: [...OWNER_EMAILS.map((e) => ({ ...e, to })), ...FIXED_EMAILS] })) });
+}
+
+// Customer tickets in the WonderApps portal (see the header). Runs in the background: whoever sent the message never waits for it.
+const TICKETS = "https://wonderapps.biz/api/customer-tickets";
+const TICKET_KIND: Record<string, string> = { idea: "idea", issue: "problem", complaint: "complaint", feature: "feedback", comment: "feedback" };
+async function ticketCall(key: string, body: unknown): Promise<{ status: number; wait: number; data: any }> {
+  try {
+    const r = await fetch(TICKETS, { method: "POST", redirect: "error", signal: AbortSignal.timeout(8000), headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    return { status: r.status, wait: Number(r.headers.get("Retry-After")) || 3600, data: await r.json().catch(() => null) };
+  } catch { return { status: 0, wait: 3600, data: null }; }
+}
+async function handOver() {
+  const key = Deno.env.get("PORTAL_EMAIL_KEY");
+  if (!key) return;
+  const svc = createClient(Deno.env.get("SUPABASE_URL")!, serviceKey(), { auth: { persistSession: false } });
+  const { data: due, error } = await svc.rpc("claim_customer_tickets");
+  if (error || !due) { console.error("customer tickets claim failed:", error?.message); return; }
+  const tell = (message: string) => siteError({ source: "server", message, place: "send-email, customer tickets" });
+  if (due.late) await tell("Some feedback could not be handed to the WonderApps portal for 7 days");
+  // false: the portal can't take anything now, so the rest waits for the next run
+  const goesOn = async (status: number, ref: string) => {
+    if (status === 400 || status === 413) { console.error("customer ticket refused:", status, ref); await tell("The WonderApps portal refused a feedback message as wrongly made"); return true; }
+    console.error("customer tickets:", status || "no answer");
+    if (status === 401) await tell("The WonderApps portal doesn't accept our key for customer tickets");
+    return false;
+  };
+  for (const ref of due.forget) {
+    const r = await ticketCall(key, { forget: ref });
+    if (r.status === 200 && r.data?.ok === true) await svc.rpc("customer_ticket_forgotten", { message_ref: ref });
+    else if (!(await goesOn(r.status, ref))) return;
+  }
+  for (const m of due.send) {
+    const r = await ticketCall(key, { ref: m.ref, kind: TICKET_KIND[m.kind] || "other", text: m.text, at: m.at, link: `https://waysofwise.com/admin#feedback=${m.ref}` });
+    if (r.status === 200 && r.data?.ok === true && r.data.ticket) { await svc.rpc("customer_ticket_done", { message_ref: m.ref, ticket_no: String(r.data.ticket) }); continue; }
+    const refused = r.status === 400 || r.status === 413;
+    await svc.rpc("customer_ticket_done", { message_ref: m.ref, wait: refused ? null : Math.ceil(r.wait) });
+    if (!(await goesOn(r.status, m.ref))) return;
+  }
 }
 
 // Supabase Auth Send Email hook
@@ -368,6 +408,10 @@ Deno.serve(async (req) => {
   if (req.headers.get("webhook-signature")) return hook(req, raw);
   if (raw.length < 300 && /"(new_user|welcome|goodbye|new_feedback|email_list)"/.test(raw)) {
     let b: any = {}; try { b = JSON.parse(raw); } catch { /* */ }
+    if (["new_feedback", "goodbye", "email_list"].includes(b.kind)) {
+      const run = handOver().catch((e) => console.error("customer tickets:", (e as Error).name)), rt = (globalThis as any).EdgeRuntime;
+      if (rt?.waitUntil) rt.waitUntil(run); else await run;
+    }
     if (b.kind === "new_user") return newUser(b);
     if (b.kind === "welcome") return welcome(b);
     if (b.kind === "goodbye") return goodbye(b);

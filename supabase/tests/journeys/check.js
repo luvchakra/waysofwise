@@ -275,6 +275,24 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); pr
     delete S.vars.PORTAL_EMAIL_KEY; P.answer = null; S.psql(`delete from public.site_errors; delete from public.feedback where message like '%the sea%'`);
   });
 
+  await story('Customer tickets in the WonderApps portal', async () => {
+    const sleep = ms => new Promise(ok => setTimeout(ok, ms)), P = S.portal, FN = 'https://' + S.hosts[1] + '/functions/v1/send-email', run = () => fetch(FN, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: '{"kind":"email_list"}'});
+    const got = () => P.calls.filter(c => c.path === '/api/customer-tickets'), row = q => S.psql(`select ${q} from public.feedback where message like 'The bus story%'`), later = () => S.psql(`update public.feedback set ticket_due = now() where ticket_due is not null; update public.feedback_forgets set due = now()`);
+    const write = async t => { await ravi.goto(O + '/feedback'); await ravi.check('[name=kind][value=complaint]'); await ravi.fill('#t', t); await ravi.click('#go'); await soon('the person is thanked', () => ravi.isVisible('#ok'), () => text(ravi, '#m')); await S.mail(PEOPLE.boss, /^New complaint$/); };
+    let ans = [404, {}]; P.calls.length = 0; P.answer = j => j.ref || j.forget ? ans : [200, {ok: true, to: [PEOPLE.boss]}]; S.vars.PORTAL_EMAIL_KEY = 'made-up-key';
+    await write('The lamp story is too loud'); S.psql('update public.app_settings set customer_tickets = true where id = 1'); await run(); ok('switched off, nothing leaves, and it stays here afterwards', !got().length, got());
+    delete S.vars.PORTAL_EMAIL_KEY; await write('The bus story stops halfway'); ok('a site without the key (the test site) sends nothing', !got().length && row('ticket_tried_at is null') === 't', got());
+    S.vars.PORTAL_EMAIL_KEY = 'made-up-key'; await run(); await soon('with the portal down it is tried, and kept for later', () => got().length === 1 && row('ticket is null and ticket_due > now()') === 't', () => got());
+    ok('an ordinary day of the portal being down alerts nobody', !(await S.mail(PEOPLE.boss, /^Site error/, 800))); await run(); await sleep(400); ok('not tried again before it is due', got().length === 1);
+    ans = [200, {ok: true, ticket: 'WISE-901', created: true}]; later(); await run(); await soon('the next run hands it over', () => row('ticket') === 'WISE-901', () => got());
+    const {path: _, key, ...b} = got()[1]; ok('the same reference both times, with the key', got()[0].ref === b.ref && key === 'Bearer made-up-key'); ok('only the agreed fields, and nothing about the writer', Object.keys(b).sort().join() === 'at,kind,link,ref,text' && b.kind === 'complaint' && b.text === 'The bus story stops halfway' && !JSON.stringify(b).includes('ravi') && !JSON.stringify(b).includes(row('user_id')), b);
+    await boss.goto(b.link.replace('https://waysofwise.com', O)); await boss.reload(); await soon('the ticket\'s link opens that message, with its number', async () => /bus story[^]*WISE-901/.test(await text(boss, '#fbList .fb.at')), () => text(boss, '#fbList'));
+    S.psql(`delete from public.feedback where message like 'The bus story%'`); ans = [503, {}]; later(); await run(); await soon('deleted here: the portal is asked to forget it', () => got().at(-1).forget === b.ref, () => got().at(-1)); await sleep(200); ok('and again until it has', S.psql('select count(*) from public.feedback_forgets') === '1');
+    ans = [200, {ok: true, found: true}]; later(); await run(); await soon('then nothing of it is left', () => S.psql('select count(*) from public.feedback_forgets') === '0');
+    ans = [400, {ok: false}]; await write('The bus story is a wrongly made one'); await soon('a refused one is not sent again', () => row('ticket_due is null and ticket_tried_at is not null') === 't'); ok('and the admins hear of it', !!(await S.mail(PEOPLE.boss, /^Site error: The WonderApps portal refused/)));
+    S.psql(`update public.app_settings set customer_tickets = false where id = 1; delete from public.feedback where kind = 'complaint'; delete from public.feedback_forgets; delete from public.site_errors`); delete S.vars.PORTAL_EMAIL_KEY; P.answer = null;
+  });
+
   await story('Watch without internet', async () => {
     const p = await phone('Ravi\'s app'); await p.goto(O + '/account?mode=login'); await p.click('#magic'); await p.fill('#email', PEOPLE.ravi); await p.click('#sub'); await p.goto(confirmLink(await S.mail(PEOPLE.ravi, /confirm|link/i))); await soon('Ravi signs in on the app', home(p), () => at(p));
     await p.evaluate(() => navigator.serviceWorker.ready.then(() => true)); await p.goto(O + '/season?s=1#ep07'); await p.waitForSelector('#ep07 .stage video'); await p.click('#ep07 .rail .qb'); await p.click('.qm [data-off]');

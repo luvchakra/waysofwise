@@ -46,6 +46,7 @@ Saved in the Supabase database. Secrets are encrypted in Supabase Vault and neve
 | Sarvam API key | Makes Hindi and other voices in Voices | Vault: `waysofwise_tts_key` | Yes |
 | Assistant's worker access | Lets a Claude session run voice and video jobs. Only a fingerprint of each token is kept. The admin portal can only switch it off | `worker_access`, `worker_tokens` | Yes (the token) |
 | New feedback and complaint alerts | Email the admins when a viewer sends feedback or a complaint (Admin → Feedback / complaints) | `email_settings.feedback_alerts` | No |
+| Customer tickets | Hands each new message to the WonderApps portal as a customer ticket. Off until Kunal agrees to the wording on `/privacy` and the portal is live. No switch on a page: set it in SQL | `app_settings.customer_tickets` | No |
 | Feedback / complaints button | The bright button on every page, on or off (Admin → Feedback / complaints) | `app_settings.feedback_button` | No |
 | Robot check site key | Cloudflare Turnstile on joining and logging in. Its secret half is in section 3 | `app_settings.robot_key` | No |
 | Watch offline | How many episodes an account may keep offline | `app_settings.offline_max` | No |
@@ -67,7 +68,7 @@ account that joins with one of them becomes an admin. Adding an address later do
 | Send Email hook: address and secret | Authentication → Hooks | Hands sign-in emails to our `send-email` function. The secret must match the one in section 2 | Yes (the secret) |
 | Minimum password length | Authentication → Sign In / Providers → Email | 8, the same as the site asks for | No |
 | Turnstile secret key | Authentication → Attack Protection | The secret half of the robot check (on since 2026-12-25). Save the site key in the admin portal first, or nobody can log in | Yes |
-| `PORTAL_EMAIL_KEY` | Edge Functions → Secrets | Lets `send-email` ask the WonderApps portal who gets the owner's emails. The portal keeps only its SHA-256. Without it the alerts go to `admin_emails` | Yes |
+| `PORTAL_EMAIL_KEY` | Edge Functions → Secrets | Lets `send-email` ask the WonderApps portal who gets the owner's emails, and hand it customer tickets. Live only, never on the test site. The portal keeps only its SHA-256. Without it the alerts go to `admin_emails` | Yes |
 | `WONDERAPPS_STATS_PUBLIC_KEY` | Edge Functions → Secrets | Checks that a request for `/api/stats` came from WonderApps. **Not set yet**, so every request is refused | No (a public key) |
 
 Supabase fills these in for our functions by itself; nobody sets them:

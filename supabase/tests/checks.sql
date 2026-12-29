@@ -58,7 +58,7 @@ select t.is('signed-out visitors can start only the listed functions',
       and p.proname <> all (array['get_paywall', 'feature_flags', 'feature_flags_on_at', 'branding', 'branding_file', 'is_admin', 'is_member', 'my_account', 'robot_key', 'feedback_button',
         'worker_ok', 'worker_voice_key', 'admin_worker_status', 'admin_worker_off'])), null);
 select t.is('signed-in viewers can''t start the server-only functions',
-  (select string_agg(n, ', ') from unnest(array['email_settings_secret()', 'claim_signup_alert(uuid)', 'claim_welcome_email(uuid)', 'claim_goodbye_email(uuid)', 'claim_error_alert(text,text,text,text)', 'claim_feedback_alert(bigint)', 'claim_email_list()', 'check_branding(jsonb)', 'start_deploy()', 'usage_is_admin(uuid)', 'site_stats()', 'privacy_page()', 'joined_with_google_only(uuid)', 'second_step_ok()', 'new_share_code()', 'keep_member_source(uuid,jsonb)', 'take_member_source()']) n
+  (select string_agg(n, ', ') from unnest(array['email_settings_secret()', 'claim_signup_alert(uuid)', 'claim_welcome_email(uuid)', 'claim_goodbye_email(uuid)', 'claim_error_alert(text,text,text,text)', 'claim_feedback_alert(bigint)', 'claim_email_list()', 'claim_customer_tickets()', 'customer_ticket_done(uuid,text,integer)', 'customer_ticket_forgotten(uuid)', 'check_branding(jsonb)', 'start_deploy()', 'usage_is_admin(uuid)', 'site_stats()', 'privacy_page()', 'joined_with_google_only(uuid)', 'second_step_ok()', 'new_share_code()', 'keep_member_source(uuid,jsonb)', 'take_member_source()']) n
     where has_function_privilege('authenticated', ('public.' || n)::regprocedure, 'execute')), null);
 
 do $$
@@ -365,6 +365,25 @@ select t.is('the robot check starts switched off', t.run('anon', 'select public.
 select t.refused('a robot check key that isn''t one', 'boss@example.test', $$select public.admin_set_robot_key('hello')$$, '22023');
 select t.run('boss@example.test', $$select public.admin_set_robot_key('0xAAAAtestkey_1')$$);
 select t.is('the log-in page can read the key', t.run('anon', 'select public.robot_key()'), '0xAAAAtestkey_1');
+
+-- ---------- customer tickets ----------
+select t.is('switched off, no message waits for the portal', public.claim_customer_tickets()::text, '{"late": 0, "send": [], "forget": []}');
+update public.app_settings set customer_tickets = true where id = 1;
+select t.is('switched on, older messages stay here', public.claim_customer_tickets()::text, '{"late": 0, "send": [], "forget": []}');
+insert into public.feedback (user_id, kind, message) select id, 'complaint', 'Ticket one' from auth.users where email = 'ravi@example.test';
+select t.is('a new one is given out once, with nothing about its writer', (select string_agg(k, ',' order by k) from jsonb_object_keys(public.claim_customer_tickets()->'send'->0) k) || jsonb_array_length(public.claim_customer_tickets()->'send'), 'at,kind,ref,text0');
+update public.feedback set ticket_due = now() - interval '1 minute' where message = 'Ticket one';
+select t.is('and again when its next try is due', public.claim_customer_tickets()->'send'->0->>'text', 'Ticket one');
+select public.customer_ticket_done((select ref from public.feedback where message = 'Ticket one'), 'WISE-1');
+select t.is('done: a number, and nothing more to send', (select ticket || coalesce(ticket_due::text, '') from public.feedback where message = 'Ticket one'), 'WISE-1');
+insert into public.feedback (user_id, kind, message, created_at) select id, 'idea', 'Ticket two', now() - interval '8 days' from auth.users where email = 'ravi@example.test';
+select t.is('after 7 days it stops, and says so once', (public.claim_customer_tickets()->>'late') || (public.claim_customer_tickets()->>'late'), '10');
+delete from public.feedback where message in ('Ticket one', 'Ticket two');
+select t.is('only what was handed over has to be forgotten', (select count(*)::text from public.feedback_forgets), '1');
+select t.is('not in the first minute after its last try', jsonb_array_length(public.claim_customer_tickets()->'forget')::text, '0');
+update public.feedback_forgets set due = now();
+select t.is('then it is', jsonb_array_length(public.claim_customer_tickets()->'forget')::text, '1');
+delete from public.feedback_forgets; update public.app_settings set customer_tickets = false where id = 1;
 
 -- ---------- feedback button ----------
 select t.is('the feedback button starts switched on', t.run('anon', 'select public.feedback_button()::text'), 'true');
