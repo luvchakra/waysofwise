@@ -85,7 +85,7 @@ _EQF = "highpass=f=90,equalizer=f=3000:t=q:w=1.2:g=1.5"
 PICKS = {
     "baba":   KOKORO_ADULTS["baba"],                                                          # 1: Kokoro bm_lewis, Whisker settings + Indian accent
     "ma":     dict(engine="edge", voice="en-IN-NeerjaExpressiveNeural", hz=-2, rate=-6, eq=_EQF, gain_db=0),   # 2
-    # Kunal, 2026-12-13: a raw blend, no pitch shift, EQ or compressor (he heard noise in the processed one, af_bella x1.24).
+    # the founder, 2026-12-13: a raw blend, no pitch shift, EQ or compressor (he heard noise in the processed one, af_bella x1.24).
     # All live episodes carry it; "raw" keeps the moods' pace, pauses and loudness but never their pitch.
     "baby":   dict(voice={"af_heart": 0.6, "hf_alpha": 0.4}, speed=1.0, pitch=1.0, eq=None, gain_db=0, raw=True),
     "narr":   VOICES["narr"],                                                                  # 1: bm_fable

@@ -1,7 +1,7 @@
 # Renders new "The Way of Vedas" episodes (production/vedas/animation-framework) on GitHub and puts them in R2:
 #   rerender/vedas/<id>.mp4 (captions), rerender/clean/vedas/<id>.mp4 (no captions), phone/<id>.mp4 (small, to watch on a phone).
 # Push a branch named render/vedas-<anything>; render.txt in that folder names the episodes. Free voices (Kokoro and Microsoft's
-# online voices, the ones the series has always had; Kunal, 2026-12-29: "yes free voices"), so no key and no credits.
+# online voices, the ones the series has always had; the founder, 2026-12-29: "yes free voices"), so no key and no credits.
 # Each run keeps a contact sheet and the words heard as an artifact. "Upload media to R2" (a media/ branch) then makes them live.
 name: Vedas render
 on:

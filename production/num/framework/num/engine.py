@@ -31,7 +31,7 @@ if REEL:
     MAX_TOTAL = 178.5
 SEASON_LEN = 10     # episodes per season (Kunal, 2026-12-11); the last episode of a season gets a closing card
 SEASON_HOLD = 7.0
-LEVELS = ['Basic', 'Intermediate', 'Advanced', 'Sunday Stories']   # one new story a week from num31 (Kunal, 2026-12-29); what seasons 1, 2 and 3 are called (Kunal, 2026-12-23)
+LEVELS = ['Basic', 'Intermediate', 'Advanced', 'Sunday Stories']   # one new story a week from num31 (the founder, 2026-12-29); what seasons 1, 2 and 3 are called (Kunal, 2026-12-23)
 SOURCE_HOLD = 7.0      # closing source card (Tao Te Ching / Zen quote + reference), auto-added after 'end' when Episode(quotes=...) is set
 END_HOLD_SRC = 10.0    # lesson card minimum when a source card follows (the source moves to its own card)
 TITLE_IN, TITLE_OUT = 1.2, 0.7   # title fades in over the first 1.2 s (subtitle included) and out over the last 0.7 s

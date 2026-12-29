@@ -52,8 +52,8 @@ unless Kunal asks for that episode.
   (2026-12-19, Whisker: "you don't need to redo the voiceover").
 - **New episodes always use ElevenLabs** (Kunal 2026-12-19: "for [new] episodes always use eleven labs"): voices from
   ElevenLabs, music from ElevenLabs cues (played once at a mood change, then silence). Every series, every new episode.
-  Two exceptions: Science's "How Nature Built It" uses its own free acted voice (Kunal, 2026-12-23; `series/science.md`), and
-  new **Vedas** episodes keep the free voices the series has (Kunal, 2026-12-29: "yes free voices"; `series/vedas.md`).
+  Two exceptions: Science's "How Nature Built It" uses its own free acted voice (the founder, 2026-12-23; `series/science.md`), and
+  new **Vedas** episodes keep the free voices the series has (the founder, 2026-12-29: "yes free voices"; `series/vedas.md`).
   Episodes already live keep their voices unless Kunal asks. Kits: Science `production/sci/framework/eleven/`,
   Numbers `production/num/framework/eleven/` (`EP.tts = 'eleven'`).
 - **ElevenLabs credits: minimise.** Lines are cached by hash; a render that misses a line stops instead of paying full
@@ -102,7 +102,7 @@ unless Kunal asks for that episode.
 audio clean, length. 6. **Publish straight to the website** (Kunal, 2026-12-19: "from now on directly upload to website
 unless i say otherwise"); hold back only if he asks for a review first. 7. Share the phone copy with Kunal so he can
 watch it. Keep the old file at R2 `orig/`. 8. New episode: series JSON entry with
-`"added"` set to its series' next free Sunday, 10 AM India time (`T04:30:00Z`; Kunal, 2026-12-28, [site.md](site.md)), and no `"flag"` (Kunal 2026-12-19: no feature flag on new episodes unless he asks). Goal: one new episode a week in each series (Kunal, 2026-12-29). 9. After replacing any mp4, the HLS copy must
+`"added"` set to its series' next free Sunday, 10 AM India time (`T04:30:00Z`; Kunal, 2026-12-28, [site.md](site.md)), and no `"flag"` (Kunal 2026-12-19: no feature flag on new episodes unless he asks). Goal: one new episode a week in each series (the founder, 2026-12-29). 9. After replacing any mp4, the HLS copy must
 rebuild (its workflow runs after every publish workflow; dispatch with `only=<ids> force=true` if not), and
 Whisker's audio-only `<id>.m4a` must be cut from the new video. Update the series JSON `"len"` to the new video.
 Then run the **Media audit** (push a branch `audit/<name>`; report lands on that branch as `media-audit.md`): every

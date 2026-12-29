@@ -1,5 +1,5 @@
 """Cold open, cliffhanger and the storyteller's last words for the Vedas episodes written before those rules
-(Kunal, 2026-12-19: "always give a good cliffhanger before intro drops in"; a heart-to-heart line to end on).
+(the founder, 2026-12-19: "always give a good cliffhanger before intro drops in"; a heart-to-heart line to end on).
   python3 episodes/cold_opens.py            puts them into episodes/<id>.json (safe to run again)
 Every place and prop here is one the episode already has. TITLES are the fun titles (docs/fun-titles.md)."""
 import json, os, re

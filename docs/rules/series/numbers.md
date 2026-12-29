@@ -53,5 +53,5 @@ ids `num01`..., R2 `num/<id>.mp4`. School maths at Dadi's Ek Number Kirana Store
 - Ananta (the infinity sign, Shunya's big sister) appears only in num30, the last episode of the series.
 
 ## Sunday Stories (num31 on, from 2026-12-29)
-- Kunal, 2026-12-29: one new episode a week in each series. The three levels are complete, so new Numbers stories go in a fourth one,
+- The founder, 2026-12-29: one new episode a week in each series. The three levels are complete, so new Numbers stories go in a fourth one,
   "Sunday Stories" (`"season": 4`; the name is Claude's pick). Same kit, length and four sums as Intermediate; ages 4 and up.
