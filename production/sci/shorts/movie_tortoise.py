@@ -227,7 +227,7 @@ def frame(t):
                  neck=0.6 * ramp(t, f2c, 0.4), open=0.5 * hit(t, f2b, 0.8), blink=hit(t, q + 1.2, 0.25))
         if on > 0.02:
             shake = 0.12 * math.sin(t * 24) * ramp(t, f2b - 0.2, 0.2)
-            top.insert(0, lambda: umbrella(img, cam, X0 - 30 + 420 * fly ** 1.4, GY - 455 - 620 * fly ** 1.7, 1.15 * on, shake + 1.5 * fly, t))
+            top.insert(0, lambda: umbrella(img, cam, X0 - 30 + 250 * fly ** 1.4, GY - 455 - 330 * fly ** 1.7, 1.15 * on, shake + 1.5 * fly, t))
         top.append(lambda: qmark(img, cam, X0 - 60, 780, t - q))
     elif t < S('n1'):                                                # ---- the shell, the bones, the knock
         f3, f3b, f4, f4b = A('f3'), A('f3', 1), A('f4'), A('f4', 1)
