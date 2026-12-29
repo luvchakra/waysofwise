@@ -317,13 +317,15 @@ select t.is('all six say nothing of who', (select string_agg(table_name || '.' |
   and table_name in ('new_members_by_source', 'daily_totals', 'active_accounts', 'totals_now', 'weekly_retention', 'signup_steps') and column_name ~ 'id$|email|name|account'), null);
 -- the list of accounts
 update public.profiles set display_name = 'Pia' where email = 'p1@made-up.local';
-insert into auth.identities (user_id, provider) select u.id, k from auth.users u, unnest(array['email', 'google']) k where u.email = 'p1@made-up.local' on conflict do nothing;
-select t.is('the list has the accounts that count, once each', t.portal('select count(*) || '' '' || count(distinct id) || '' '' || string_agg(email, '','' order by email) from wonderapps_dashboard.users_list'), '2 2 p1@made-up.local,p2@made-up.local');
+insert into auth.identities (user_id, provider) select u.id, k from auth.users u, unnest(array['email', 'google']) k where u.email = 'p1@made-up.local';
+insert into auth.identities (user_id, provider) select id, 'google' from auth.users where email = 'p2@made-up.local';
+update public.profiles set display_name = 'Gopal' where email = 'p2@made-up.local';
+select t.is('the list has the accounts that count, once each', t.portal('select count(*) || '' '' || count(distinct id) || '' '' || string_agg(email, '','') from wonderapps_dashboard.users_list'), '2 2 p1@made-up.local');
 select t.is('its ten columns', (select string_agg(column_name || ' ' || data_type, ', ' order by ordinal_position) from information_schema.columns where table_schema = 'wonderapps_dashboard' and table_name = 'users_list'),
   'id text, name text, email text, joined_at timestamp with time zone, last_seen_at timestamp with time zone, sign_in_method text, source text, plan text, status text, details jsonb');
 select t.is('one account', t.portal('select concat_ws(''|'', name, joined_at = ' || quote_literal(t.noon(0)) || ', last_seen_at = ' || quote_literal(t.noon(7)) || ', sign_in_method, source, plan, status) from wonderapps_dashboard.users_list where email = ''p1@made-up.local'''),
   'Pia|t|t|Email and Google|unknown|free|active');
-select t.is('what is not stored is empty', t.portal('select (name is null and last_seen_at is null)::text from wonderapps_dashboard.users_list where email = ''p2@made-up.local'''), 'true');
+select t.is('no name or email of someone who joined with Google only', t.portal('select string_agg(concat_ws(''|'', name is null, email is null, last_seen_at is null, u::text !~* ''gopal|p2@''), '','') from wonderapps_dashboard.users_list u where sign_in_method = ''Google'''), 't|t|t|t');
 select t.is('the labels, all with simple values', t.portal('select string_agg(distinct k, '', '' order by k) || '' '' || bool_and(jsonb_typeof(v) in (''string'', ''number'')) from wonderapps_dashboard.users_list, jsonb_each(details) e(k, v)'),
   'Days active, Email confirmed, Episodes finished, Episodes shared, Episodes started, Feedback sent, Minutes watched (estimate) true');
 select t.refused('a visitor reading the list', 'anon', 'select count(*) from wonderapps_dashboard.users_list');

@@ -2,9 +2,11 @@
 -- * One row per grown-up's account, the same accounts as the totals (counted_members in 042). Read live; the portal keeps no copy.
 -- * Never here: passwords, codes, links, IP addresses, what someone wrote, or anything about a child, such as which stories were watched.
 --   Not stored is null, or no label in details.
--- * /privacy says who sees this: change the two together. Only the portal's role may read it.
+-- * Name and email are null for an account that joined with Google only: Google's rules allow only the uses /privacy names, and it
+--   doesn't name this one. Don't fill them in before /privacy says so and those members have agreed.
+-- * Only the portal's role may read it.
 create or replace view wonderapps_dashboard.users_list as
-  select m.id::text as id, nullif(btrim(p.display_name), '') as name, u.email::text as email, u.email_confirmed_at as joined_at,
+  select m.id::text as id, case when i.by_email then nullif(btrim(p.display_name), '') end as name, case when i.by_email then u.email::text end as email, u.email_confirmed_at as joined_at,
     greatest(w.last_at, u.last_sign_in_at) as last_seen_at, i.methods as sign_in_method, coalesce(s.source, 'unknown') as source, x.plan,
     case when u.banned_until > now() then 'blocked' else 'active' end as status,
     jsonb_strip_nulls(jsonb_build_object(
@@ -17,7 +19,7 @@ create or replace view wonderapps_dashboard.users_list as
       'Access until', to_char(x.until at time zone 'Asia/Kolkata', 'YYYY-MM-DD'))) as details
   from wonderapps_dashboard.counted_members m join public.profiles p on p.id = m.id join auth.users u on u.id = m.id
   left join public.member_sources s on s.user_id = m.id
-  left join lateral (select string_agg(distinct initcap(d.provider), ' and ') as methods from auth.identities d where d.user_id = m.id) i on true
+  left join lateral (select string_agg(distinct initcap(d.provider), ' and ') as methods, bool_or(d.provider = 'email') as by_email from auth.identities d where d.user_id = m.id) i on true
   left join lateral (select max(y.last_watched_at) as last_at, count(*) as started, count(*) filter (where y.completed) as finished,
       round(sum(case when y.completed then coalesce(y.duration_s, y.position_s) else y.position_s end) / 60)::integer as minutes
     from public.watch_progress y where y.user_id = m.id) w on true
