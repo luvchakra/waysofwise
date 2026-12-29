@@ -285,7 +285,7 @@ select t.is('the agreed columns', (select string_agg(column_name || ' ' || data_
   'day date, source text, medium text, campaign text, landing text, members integer');
 select t.is('and is refused on the records themselves', t.portal('select count(*)::text from public.member_sources'), '42501');
 select t.is('and on every other table and view', (select string_agg(c.oid::regclass::text, ', ') from pg_class c join pg_namespace n on n.oid = c.relnamespace where c.relkind in ('r', 'v', 'm', 'p')
-  and n.nspname in ('public', 'auth', 'vault', 'wonderapps_dashboard') and c.relname <> all (array['new_members_by_source', 'daily_totals', 'active_accounts', 'totals_now', 'weekly_retention', 'signup_steps', 'left_out_check']) and has_table_privilege('wonderapps_dashboard', c.oid, 'select')), null);
+  and n.nspname in ('public', 'auth', 'vault', 'wonderapps_dashboard') and c.relname <> all (array['new_members_by_source', 'daily_totals', 'active_accounts', 'totals_now', 'weekly_retention', 'signup_steps', 'left_out_check', 'users_list']) and has_table_privilege('wonderapps_dashboard', c.oid, 'select')), null);
 select t.is('it can''t ask who an account is, and starts only what every visitor may see', (select string_agg(p.proname, ', ' order by p.proname) from pg_proc p where p.pronamespace = 'public'::regnamespace
   and p.prorettype <> 'trigger'::regtype and has_function_privilege('wonderapps_dashboard', p.oid, 'execute')), 'feedback_button, get_paywall, robot_key');
 select t.is('read-only unless asked, 8 seconds, 5 connections', (select array_to_string(rolconfig, ' ') || ' ' || rolconnlimit from pg_roles where rolname = 'wonderapps_dashboard'), 'default_transaction_read_only=on statement_timeout=8s 5');
@@ -315,6 +315,22 @@ select t.is('the portal finds no table read without leaving them out', t.portal(
 select t.is('and can''t read who they are', t.portal('select count(*)::text from wonderapps_dashboard.left_out') || t.portal('select count(*)::text from wonderapps_dashboard.own_addresses'), '4250142501');
 select t.is('all six say nothing of who', (select string_agg(table_name || '.' || column_name, ', ') from information_schema.columns where table_schema = 'wonderapps_dashboard'
   and table_name in ('new_members_by_source', 'daily_totals', 'active_accounts', 'totals_now', 'weekly_retention', 'signup_steps') and column_name ~ 'id$|email|name|account'), null);
+-- the list of accounts
+update public.profiles set display_name = 'Pia' where email = 'p1@made-up.local';
+insert into auth.identities (user_id, provider) select u.id, k from auth.users u, unnest(array['email', 'google']) k where u.email = 'p1@made-up.local';
+insert into auth.identities (user_id, provider) select id, 'google' from auth.users where email = 'p2@made-up.local';
+update public.profiles set display_name = 'Gopal' where email = 'p2@made-up.local';
+select t.is('the list has the accounts that count, once each', t.portal('select count(*) || '' '' || count(distinct id) || '' '' || string_agg(email, '','') from wonderapps_dashboard.users_list'), '2 2 p1@made-up.local');
+select t.is('its ten columns', (select string_agg(column_name || ' ' || data_type, ', ' order by ordinal_position) from information_schema.columns where table_schema = 'wonderapps_dashboard' and table_name = 'users_list'),
+  'id text, name text, email text, joined_at timestamp with time zone, last_seen_at timestamp with time zone, sign_in_method text, source text, plan text, status text, details jsonb');
+select t.is('one account', t.portal('select concat_ws(''|'', name, joined_at = ' || quote_literal(t.noon(0)) || ', last_seen_at = ' || quote_literal(t.noon(7)) || ', sign_in_method, source, plan, status) from wonderapps_dashboard.users_list where email = ''p1@made-up.local'''),
+  'Pia|t|t|Email and Google|unknown|free|active');
+select t.is('no name or email of someone who joined with Google only', t.portal('select string_agg(concat_ws(''|'', name is null, email is null, last_seen_at is null, u::text !~* ''gopal|p2@''), '','') from wonderapps_dashboard.users_list u where sign_in_method = ''Google'''), 't|t|t|t');
+select t.is('the labels, all with simple values', t.portal('select string_agg(distinct k, '', '' order by k) || '' '' || bool_and(jsonb_typeof(v) in (''string'', ''number'')) from wonderapps_dashboard.users_list, jsonb_each(details) e(k, v)'),
+  'Days active, Email confirmed, Episodes finished, Episodes shared, Episodes started, Feedback sent, Minutes watched (estimate) true');
+select t.refused('a visitor reading the list', 'anon', 'select count(*) from wonderapps_dashboard.users_list');
+select t.refused('a viewer reading the list', 'p1@made-up.local', 'select count(*) from wonderapps_dashboard.users_list');
+select t.is('nor may the server''s own key', has_table_privilege('service_role', 'wonderapps_dashboard.users_list', 'select')::text, 'false');
 delete from wonderapps_dashboard.own_addresses;
 delete from auth.users where email like '%@made-up.local';
 

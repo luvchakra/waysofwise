@@ -23,7 +23,7 @@ grant usage on schema extensions to public;
 -- SIGN-IN BEGIN
 create schema auth;
 create table auth.users (
-  id uuid primary key default gen_random_uuid(), email varchar(255), email_confirmed_at timestamptz, last_sign_in_at timestamptz,
+  id uuid primary key default gen_random_uuid(), email varchar(255), email_confirmed_at timestamptz, banned_until timestamptz, last_sign_in_at timestamptz,
   raw_app_meta_data jsonb, raw_user_meta_data jsonb, created_at timestamptz default now(), updated_at timestamptz default now());
 create table auth.identities (
   id uuid primary key default gen_random_uuid(), user_id uuid not null references auth.users(id) on delete cascade,
