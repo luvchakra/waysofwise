@@ -166,6 +166,8 @@ def shot_caption_top(seg, shot_dur):
     if not hs: return None
     box_h = max(hs)
     if sh.get("art"): seg["_slot"] = ("top", SC.SLOTS[0][1] + 4, 0.0); return SC.SLOTS[0][1] + 4
+    if sh.get("cap"):       # "cap": a slot name from safe-zones.json, to keep something off limits (2026-12-29: never over the Indian flag)
+        top = {n: y0 for n, y0, _ in SC.SLOTS}[sh["cap"]] + 4; seg["_slot"] = (sh["cap"], top, 0.0); return top
     t = shot_dur * 0.5
     full = render_shot_frame(seg, t, shot_dur, captions=False, edge_dip=False)
     bare = render_shot_frame(dict(seg, nochars=True), t, shot_dur, captions=False, edge_dip=False)
