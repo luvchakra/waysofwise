@@ -29,7 +29,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo \"The Ways of the Wise: Kunal's standing rules are in CLAUDE.md and docs/rules/. Before any video is made or updated, read docs/rules/episodes.md and the series file in docs/rules/series/ (a hook blocks render/publish/production edits until you do).\""
+            "command": "echo \"The Ways of the Wise: the founder's standing rules are in CLAUDE.md and docs/rules/. Before any video is made or updated, read docs/rules/episodes.md and the series file in docs/rules/series/ (a hook blocks render/publish/production edits until you do).\""
           }
         ]
       }

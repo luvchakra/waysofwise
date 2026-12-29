@@ -16,7 +16,7 @@ EP.season_next = 'Stay curious. See you in {n}.'
 EP.poster_t = 14.0
 
 EP.lines([
-    # storybook narration (production/sci/narration/narration.py, Kunal 2026-12-19)
+    # storybook narration (production/sci/narration/narration.py, the founder 2026-12-19)
     ('n1', 'narrator', "[kind]This is the last story of the season, so come and sit close. It was a warm night in Gulmohar Society. The fans were whirring, the TV was on, and then... click."),
     ('n2', 'narrator', "[kind]Up on the terrace, the air was cool, and the sky was dark and wide. And there, above the water tank, was the Moon."),
     ('n3', 'narrator', "[curious]From the edge of the water tank, a familiar little voice called out."),

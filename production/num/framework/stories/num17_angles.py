@@ -28,7 +28,7 @@ lines(EP, [
     ('h', 'narrator', 'kind', "Little one, when something you made keeps falling, don't throw it away. Look closely. It may only need one small turn."),
     ('z', 'shunya', 'sure', "Three angles, one straight line."),
 ])
-# the longer website story (Kunal, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
+# the longer website story (the founder, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
 lines(EP, [
     ('m1', 'noor', 'curious', "Put the folded corner on the sticks. It should fit exactly twice."),
     ('m2', 'babloo', 'sad', "It doesn't fit. And I cut these sticks myself. I was so proud."),

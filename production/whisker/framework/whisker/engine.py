@@ -15,13 +15,13 @@ from .sets import *
 from . import hindub, voices
 
 FPS = 24
-# Pacing defaults (Kunal: more pauses). Every shot gets these on top of its own pre/gap/post.
+# Pacing defaults (the founder: more pauses). Every shot gets these on top of its own pre/gap/post.
 EXTRA_PRE, EXTRA_GAP, EXTRA_POST = 0.3, 0.45, 0.5
 END_HOLD = 13.0   # minimum length of the final lesson card, so it can be read fully
 TITLE_HOLD = 4.5  # seconds the opening title (and subtitle) stay fully visible; set Episode(title_hold=...) to override
 STORY_HOLD = 3.5   # seconds of music, no speech, after the last story shot (the story-only ending)
 MAX_TOTAL = 178.5   # Instagram reels must stay under 3:00; build() tightens pauses until the reel fits
-SEASON_LEN = 12     # episodes per season (Kunal, 2026-12-11); the last episode of a season gets a closing card
+SEASON_LEN = 12     # episodes per season (the founder, 2026-12-11); the last episode of a season gets a closing card
 SEASON_HOLD = 7.0
 SOURCE_HOLD = 7.0      # closing source card (Tao Te Ching / Zen quote + reference), auto-added after 'end' when Episode(quotes=...) is set
 END_HOLD_SRC = 10.0    # lesson card minimum when a source card follows (the source moves to its own card)
@@ -244,11 +244,11 @@ class Episode:
             from .quotes import QUOTES
             quotes = QUOTES.get(id, ())
         self.quotes = [tuple(q) for q in quotes]
-        # Story end (Kunal 2026-12-19): the story ends where the closing message ('end' shot: moral card + wise line)
+        # Story end (the founder 2026-12-19): the story ends where the closing message ('end' shot: moral card + wise line)
         # begins. The shot before it holds story_hold seconds longer with no speech, so the music carries a smooth
         # ending; the player's Message toggle (off by default) stops there. ep37-style stories set story_end_after.
         self.story_hold = story_hold
-        # clean: the clean voice + mix chain (voices.CLEAR, score master_clean) for every re-render; Kunal 2026-12-19
+        # clean: the clean voice + mix chain (voices.CLEAR, score master_clean) for every re-render; the founder 2026-12-19
         # "clean up the sound properly", "the voice is not clear". clean=False keeps the old chain.
         self.clean = clean
         if clean:

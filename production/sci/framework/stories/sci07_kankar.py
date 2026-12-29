@@ -14,7 +14,7 @@ school(EP, ("Class 6 Science · Curiosity", "Chapter 9: Methods of Separation in
 EP.poster_t = 22.0
 
 EP.lines([
-    # storybook narration (production/sci/narration/narration.py, Kunal 2026-12-19: child story feel, heart to heart)
+    # storybook narration (production/sci/narration/narration.py, the founder 2026-12-19: child story feel, heart to heart)
     ('n1', 'narrator', "[kind]It was lunchtime in Gulmohar Society. Hot dal, hot rice, and a very hungry Gappu took a very big bite."),
     ('n2', 'narrator', "[curious]Up on the kitchen wall, Chipku had been watching Aai cook all morning."),
     ('n3', 'narrator', "[kind]Aai poured a heap of uncooked dal onto a big steel plate. Can you spot the stones?"),
@@ -25,7 +25,7 @@ EP.lines([
     ('n8', 'narrator', "[kind]The plate sat in the hot sun, all day long. What do you think was left behind?"),
     ('n9', 'narrator', "[kind]Every grandmother you know is a little bit of a scientist. Next time you're in the kitchen, watch closely. And say thank you."),
     ('n10', 'narrator', "[joy]Now, little scientist, shall we make some muddy water? Just to watch, not to drink!"),
-    # cold-open cliffhanger (Kunal rule: setup -> GOOD cliffhanger -> intro). Chipku unseen behind the tube light.
+    # cold-open cliffhanger (the founder rule: setup -> GOOD cliffhanger -> intro). Chipku unseen behind the tube light.
     ('c0', 'chipku', "[curious]One tiny stone, hiding in a whole pot of dal? [small]Hmm... where there is one kankar, there are always more."),
     ('g0', 'gappu', "[shock]More stones?! [scared]Aai... how many more are hiding in my dal?"),
     # 1 cold open

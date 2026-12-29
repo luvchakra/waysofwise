@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Moves video files between R2 and a cloud session without putting them in git (Kunal, 2026-12-24).
+"""Moves video files between R2 and a cloud session without putting them in git (the founder, 2026-12-24).
 
 The R2 keys live only in GitHub Actions. A session asks for links by pushing a branch links/<name> with
   links/cert.pem      made by "keygen" (public half only; the private key stays in the session)

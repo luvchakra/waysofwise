@@ -345,7 +345,7 @@ class Mix:
         self.cues[i0 + n:] = 0
 
     def master_clean(self, path):
-        """Series rules (Kunal, 2026-12-19: "lot of noise in overall sound, clean up the sound properly, remove any
+        """Series rules (the founder, 2026-12-19: "lot of noise in overall sound, clean up the sound properly, remove any
         unnecessary code or filters"). The old master pushed the voices through a tanh soft clipper (voice peaks reached
         ~2x full scale, so loud words distorted) and added reverb to music and effects. Here: no clipper, no reverb, no
         fake stereo delay. Voices, cues and effects are summed, ducked under speech, set so speech peaks sit
@@ -373,7 +373,7 @@ class Mix:
         os.remove(raw)
 
     def master(self, path):
-        # Voices are DRY: no reverb or room on speech (Kunal, 2026-12-11). Music and effects drop well
+        # Voices are DRY: no reverb or room on speech (the founder, 2026-12-11). Music and effects drop well
         # under speech, and the rain/ambience bed is ducked too so nothing hisses behind the words.
         act = lp(np.clip(self.act, 0, 1), 3.0)
         mus = self.reverb(self.mus, 3.0, 0.4) * (1 - MUSIC_DUCK * act)
@@ -396,7 +396,7 @@ CUE_DUCK = 0.6      # recorded music falls to 40% under speech
 SWELL_GAIN = 2.4    # a story-end swell is the only sound in its last seconds: it sits near speech level
 CUE_MIN = 18.0      # a cue plays at least this long before another cue may replace it (no choppy restarts)
 FUN = ('slide_up', 'slide_down', 'wahwah', 'sparkle', 'tada', 'tiptoe')
-# Kunal 2026-12-19: "lot of noise in overall sound": series-rules episodes keep only tonal effects (no noise bursts)
+# The founder 2026-12-19: "lot of noise in overall sound": series-rules episodes keep only tonal effects (no noise bursts)
 RULES_SFX = FUN + ('bell', 'chirp', 'meow', 'plop', 'drips')
 
 
@@ -433,7 +433,7 @@ def build_audio(ep, path):
         if not rules:
             m.mood(name, a, b)
         elif name != 'none' and b - a >= 0.3:
-            # Kunal 2026-12-19 "music is choppy": a cue is not restarted for a mood change that comes before it has
+            # The founder 2026-12-19 "music is choppy": a cue is not restarted for a mood change that comes before it has
             # played out (CUE_MIN s); the running cue carries on, so music never stops and starts every few seconds.
             if last_cue is not None and a - last_cue[0] < CUE_MIN and name != 'finale':
                 # the closing cards must not run out in silence: their cue waits for CUE_MIN instead of being dropped
@@ -447,7 +447,7 @@ def build_audio(ep, path):
                 last_cue = (a, m.cue(f, a, ep.total if rules else b))
             else:
                 m.mood(name, a, b)
-    # the story-only ending for episodes without the series rules (Kunal 2026-12-19): over the musical hold before the
+    # the story-only ending for episodes without the series rules (the founder 2026-12-19): over the musical hold before the
     # 'end' shot a recorded cue swells (SWELL_GAIN) while the synthesised bed steps aside; the bed returns for the message.
     end = next((x for x in ep.shots if x.name == 'end'), None)
     if not rules and getattr(ep, 'clean', False) and getattr(ep, 'story_hold', 0) and end is not None:

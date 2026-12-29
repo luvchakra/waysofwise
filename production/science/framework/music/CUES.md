@@ -1,4 +1,4 @@
-# Music for The Ways of Superstitions (Kunal, 2026-12-26)
+# Music for The Ways of Superstitions (the founder, 2026-12-26)
 
 "Something fun and situational and with funny cues at some places where required as per the script." 28 cues and 15 stings,
 made with ElevenLabs Music v2.5 and Sound Effects v3 on 2026-12-26 (one take each, about 4,400 credits). Never regenerate a file

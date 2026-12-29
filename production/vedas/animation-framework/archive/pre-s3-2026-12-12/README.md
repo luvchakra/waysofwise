@@ -5,7 +5,7 @@ This framework makes vertical 9:16 story reels for Instagram and YouTube Shorts,
 A new episode is one JSON file. `python3 -m bbanim.compose episodes/epNN.json out/epNN.mp4` builds it in about 3 minutes on 4 cores.
 
 ## House rules
-Kunal set these rules on 2026-12-11. They are built into the code, and `bbanim/check.py` warns before every render.
+The founder set these rules on 2026-12-11. They are built into the code, and `bbanim/check.py` warns before every render.
 
 | Rule | How the framework handles it |
 | --- | --- |
@@ -17,12 +17,12 @@ Kunal set these rules on 2026-12-11. They are built into the code, and `bbanim/c
 | **Sanskrit refs in speech** | Say "Book 10, Hymn 34, verse 7". Mandala, Sukta and Rik appear only on the silent Veda Drop cards. Use `"tts"` when the spoken words should differ from the caption. |
 | **Slang pronounced right** | `voice.WORD_PH` gives exact phonemes for bruh, aura, rizz, skibidi, sus, ick and more. Add new slang there. `check.py` lists slang that has none. |
 | **Instagram safe zone** | Captions and card text stay inside x 44-616 and y 170-1000 (`SAFE_*` in `compose.py`). `cap_y` is clamped automatically, and text wraps by pixel width. |
-| **Ma knows as much as Baba** | Whenever Ma appears, she shares her own knowledge warmly: the other half of a verse, a related verse, a memory of learning it, or the clue. Since Season 2 (Kunal, 2026-12-11) she does NOT catch Baba's mistakes ("your Baba always forgets" is retired). `check.py` warns if Ma has no Veda line or uses the old jab. |
+| **Ma knows as much as Baba** | Whenever Ma appears, she shares her own knowledge warmly: the other half of a verse, a related verse, a memory of learning it, or the clue. Since Season 2 (the founder, 2026-12-11) she does NOT catch Baba's mistakes ("your Baba always forgets" is retired). `check.py` warns if Ma has no Veda line or uses the old jab. |
 | **Verses, then the Veda Drop** | In the story, verses are told in plain English. At the end, each card shows Devanagari, IAST and the meaning, for about 13 s. Use **one half-verse per card**, at most 2 lines of 40 characters or fewer. |
 | **Music** | `mystic` (tanpura, bansuri in raag Bhupali, bells) for the calm and verse parts, `fun` (marimba, pizzicato) for comedy. Music drops in volume under speech. |
 | **Continuity** | Season 2 onward: callbacks to earlier episodes (Prinsep Ghat, the frogs, the rooftop, Grandpa's trunk and palm-leaf bundle). Each episode ends with a short "Sources" card before "Next". |
-| **Indian words** (Kunal, 2026-12-11) | Every Hindi/Sanskrit/Bengali word is spoken from its Devanagari spelling through espeak-ng's Hindi G2P (Kokoro's own Hindi front end) via `voice.INDIC`, spliced into the English line. Write real spellings in `say`/`tts` (Samhita, not "Sum-hitaa"); add new words to `INDIC` (Devanagari, or `/ipa/` for an exact override, e.g. mantras where Hindi would drop a vowel). Sanskrit words ending in -a keep the final vowel (Veda, not Ved). |
-| **Music level** (Kunal, 2026-12-11) | Music must never compete with voices. `compose.duck_gain` drops music to -14 dB whenever anyone speaks (60 ms attack, 500 ms release, bridges short pauses); between lines it plays at the Season 1 level. Target: music about 18-20 dB under speech. |
+| **Indian words** (the founder, 2026-12-11) | Every Hindi/Sanskrit/Bengali word is spoken from its Devanagari spelling through espeak-ng's Hindi G2P (Kokoro's own Hindi front end) via `voice.INDIC`, spliced into the English line. Write real spellings in `say`/`tts` (Samhita, not "Sum-hitaa"); add new words to `INDIC` (Devanagari, or `/ipa/` for an exact override, e.g. mantras where Hindi would drop a vowel). Sanskrit words ending in -a keep the final vowel (Veda, not Ved). |
+| **Music level** (the founder, 2026-12-11) | Music must never compete with voices. `compose.duck_gain` drops music to -14 dB whenever anyone speaks (60 ms attack, 500 ms release, bridges short pauses); between lines it plays at the Season 1 level. Target: music about 18-20 dB under speech. |
 | **Humour** | Running jokes are the cabbage hat, Feluda/Topshe and "Ma is the final boss" (Season 1 only: "your Baba always forgets"). |
 | **Verified verses only** | Check every Sanskrit line against sacred-texts.com (rvsan) or wisdomlib. Never invent one. |
 
@@ -109,8 +109,8 @@ Also copy the MP4 to `/mnt/project-files/baba-and-baby/videos/`.
 - Props: Baba book/redbook/bundle/phone_web/phone_pin; Baby notebook/letter/bundle; Ma bundle/tea.
 - Beat flag `"teach": true` lets a line say Mandala/Sukta/Rik aloud on purpose (they are in `voice.INDIC` now), for the episode that teaches those words.
 
-## Voices (ported from Whisker, tuned with Kunal, 2026-12-12). These apply to every episode by default.
-The voice system lives in `voice.py`. Kunal chose a voice for each character on the admin page (artifact "Baba and Baby admin", Voice casting tab). His picks are stored in its db collection "picks" and copied into `voice.PICKS`.
+## Voices (ported from Whisker, tuned with the founder, 2026-12-12). These apply to every episode by default.
+The voice system lives in `voice.py`. The founder chose a voice for each character on the admin page (artifact "Baba and Baby admin", Voice casting tab). His picks are stored in its db collection "picks" and copied into `voice.PICKS`.
 
 **Casting (`voice.PICKS`).** Every Kokoro voice has a 45% Indian-accent blend (`HINDI_BLEND`, see below).
 | Character | Voice |
@@ -129,22 +129,22 @@ The voice system lives in `voice.py`. Kunal chose a voice for each character on 
 
 For a new character, add a key to `VOICES`/`PICKS` with a voice of the right gender and age, and its own pitch and pace so it stays distinct. Add it to the admin page's casting too: the generator is `/mnt/project-files/baba-and-baby/admin/voice_casting_gen.py`. Everything is free: Kokoro runs offline, and edge-tts needs speech.platform.bing.com.
 
-**Hindi and Indian words: say them the everyday way** (Kunal, 2026-12-12). English Kokoro voices blur Hindi sounds: Veda came out as "Vader" and Kolkata as "call cutter". The fix is tested pronunciations on the clean voices.
+**Hindi and Indian words: say them the everyday way** (the founder, 2026-12-12). English Kokoro voices blur Hindi sounds: Veda came out as "Vader" and Kolkata as "call cutter". The fix is tested pronunciations on the clean voices.
 - `INDIC` has everyday forms: Rig Veda `ɾˈɪɡ vˈeːdaː`, Veda `vˈeːdaː`, Baba `bˈaːbaː`, Kolkata `kˈoʊlkɑːtɑː`, Ma `mˈɑː`. Other words use the Hindi G2P (write them in Devanagari, or as `/ipa/`).
 - English Kokoro voices (`ENGLISH_KOKORO`: Baba, Baby, narrator, Rohan) say the Hindi ʋ as plain v, which tested better.
 - `INDIC_BY` holds per-voice winners: Baba says Rig Veda `ɹˈɪɡvˌeɪdɑː`, the narrator `ɹˈɪɡ vˈɛdɑː`, and Baby says Veda `vˈeːdə`.
 - They were picked by synthesising every option in English carrier sentences and scoring them with Whisper small speech recognition in English and Hindi (scripts in `/mnt/project-files/baba-and-baby/admin/pron-tests/`). Test any new Indian word the same way.
-- **Do not use voice blending or denoising.** Mixing a Hindi voice style into an English voice was tried, and so was afftdn: both added hiss or crackle that Kunal heard.
+- **Do not use voice blending or denoising.** Mixing a Hindi voice style into an English voice was tried, and so was afftdn: both added hiss or crackle that the founder heard.
 - edge voices only read Latin script. The en-IN voices say Indian words natively, and the US/UK kids get `EDGE_SAY` respellings.
 
 **Emotion: every line must sound the way people really talk.**
 - Tag moods in `tts` as `[mood]text`, or set `"mood"` on a beat for the whole line. Captions never show tags.
 - Moods (in `MOODS`, which sets speed, pitch, gain and pause for Kokoro, and rate and pitch for edge): neutral, excited, upset, angry, whine, small, sad, wonder, thinking, sure, wail, warm, mystery, tease, whisper, proud, curious, **surprised, shocked, disappointed, laugh**.
 - `PUNCT` shades every sentence by how it ends, on top of its mood. "?" rises, "!" adds energy and volume, "?!" adds more, and "..." trails off softer and slower with a longer pause.
-- **Auto-tagging a whole episode:** `python3 bbanim/tagmoods.py episodes/epNN.json` writes moods into every untagged line, sentence by sentence, using the rules Kunal approved in Ep 1. Screams wail; "Wait/Whoa/What" and "?!" are surprised; bad news is disappointed; teasing lines tease; parents default to warm; verse lines are mystery. It was used for S1 eps 2-10 and S2 eps 1-8 (2026-12-12). Then fix any line that reads wrong.
+- **Auto-tagging a whole episode:** `python3 bbanim/tagmoods.py episodes/epNN.json` writes moods into every untagged line, sentence by sentence, using the rules the founder approved in Ep 1. Screams wail; "Wait/Whoa/What" and "?!" are surprised; bad news is disappointed; teasing lines tease; parents default to warm; verse lines are mystery. It was used for S1 eps 2-10 and S2 eps 1-8 (2026-12-12). Then fix any line that reads wrong.
 - Untagged lines also get moods at render time from `auto_moods()`. Still, hand-tag every line from the script, and split mixed lines into phrases, e.g. `[surprised]Wait. [excited]The Rig Veda has a Big Bang episode?!`. Use Ep 1 as the model.
 - Typical moods: a shock or scream is `shocked`/`wail`; bad news to a kid is `disappointed`; "Ma, you know this?!" is `surprised`; a verse is `mystery`/`wonder`; a parent being gentle is `warm`; jokes are `tease`/`laugh`.
 
 **Captions:** they never start above `CAP_T` = 300 px (default `cap_y` 320), because full-screen players lay the episode title over the top ~230 px. They stay inside the Instagram safe zone.
 
-**Clean mix** (Kunal 2026-12-12: "cracking noise", so keep the chain minimal). Voices are dry, with no reverb, no phase vocoder, no denoise and no blend. Each phrase goes through EQ, a compressor and a limiter, gets a 5 ms fade-in and fade-out at joins, and is levelled by speech RMS. Each line is levelled to `VO_RMS` 0.2 with a linear peak cap. There is no tanh waveshaping anywhere: the master uses `compose.limit()`, a look-ahead peak limiter at 0.84. Music ducks 14 dB under speech, at the Season 1 levels. Episodes land at about -16 LUFS.
+**Clean mix** (the founder 2026-12-12: "cracking noise", so keep the chain minimal). Voices are dry, with no reverb, no phase vocoder, no denoise and no blend. Each phrase goes through EQ, a compressor and a limiter, gets a 5 ms fade-in and fade-out at joins, and is levelled by speech RMS. Each line is levelled to `VO_RMS` 0.2 with a linear peak cap. There is no tanh waveshaping anywhere: the master uses `compose.limit()`, a look-ahead peak limiter at 0.84. Music ducks 14 dB under speech, at the Season 1 levels. Episodes land at about -16 LUFS.

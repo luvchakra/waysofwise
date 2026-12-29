@@ -45,7 +45,7 @@ parts. This page lists what is new.
 | Tara (11) | edge en-US-AnaNeural | +4% | -10 Hz | real child voice, a bit older than Tiger |
 The voice chain is the same as Whisker's: dry, compressor and limiter, line levelling, [mood] tags, about -12.5 LUFS.
 
-## Hindi pronunciation and emotion (2026-12-12, Kunal's episode 1 feedback)
+## Hindi pronunciation and emotion (2026-12-12, the founder's episode 1 feedback)
 - wos/hindi.py: Hindi words in Roman letters (Nahi, Chacha, Arre, Dadi, ji...) are looked up in WORDS (Devanagari),
   sounded with espeak-ng's Hindi rules and spliced into Kokoro's phonemes. Edge voices (Tara) use EDGE respellings.
   Add new words there for each episode.
@@ -57,7 +57,7 @@ The voice chain is the same as Whisker's: dry, compressor and limiter, line leve
 - Needs: pip install praat-parselmouth (free) for the intonation step; without it lines are voiced without reshaping.
 - The 3D (Blender) look was tried and paused for speed; archive in ..\rnd-3d (README.md there).
 
-## Captions: Instagram Reels safe zones (Kunal, 2026-12-13)
+## Captions: Instagram Reels safe zones (the founder, 2026-12-13)
 Captions must stay inside the Instagram safe area and off the main picture. The rule is shared by every series and lives in
 `production/safe-zones.json` (see `production/CAPTIONS.md`); `wos/safezone.py` reads it, so change margins or slots there, not here.
 - Text area: y 269-1498 (1080x1920); nothing in the top 14%, the bottom 22%, the left 6% or the right 13% (button rail).

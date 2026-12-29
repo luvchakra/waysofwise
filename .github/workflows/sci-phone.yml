@@ -1,4 +1,4 @@
-# Phone copies of Science renders for Kunal to watch (his Android phone can't preview 60 MB files): ~540 px wide,
+# Phone copies of Science renders for the founder to watch (his Android phone can't preview 60 MB files): ~540 px wide,
 # ~13 MB. Push a branch named phone/sci-<anything>: for each id in production/sci/framework/rerender/episodes.txt it
 # takes rerender/sci/<id>.mp4 from R2, shrinks it and puts
 # the copy in R2 at phone/<name>.mp4. Videos never go into git: fetch them with "R2 links" (production/tools/r2_links.py).

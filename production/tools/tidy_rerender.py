@@ -1,4 +1,4 @@
-"""Delete finished renders from R2 once they are live, so nothing is stored twice (Kunal, 2026-12-25).
+"""Delete finished renders from R2 once they are live, so nothing is stored twice (the founder, 2026-12-25).
 
   python3 production/tools/tidy_rerender.py <live key> [...]      sci/sci05.mp4, reel/num/num12.mp4, ep01.mp4, hi/ep01.mp4 ...
 

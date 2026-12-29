@@ -1,6 +1,6 @@
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
 from episodes.build.dsl import *
-# Rewrite 2026-12-14 (Kunal: more humour, one real-life useful bit). Running gags: Baby's goat-Sa ("Good."), Baba "carrying
+# Rewrite 2026-12-14 (the founder: more humour, one real-life useful bit). Running gags: Baby's goat-Sa ("Good."), Baba "carrying
 # the snacks" (the box empties; payoff "On the inside."). Physical: Tublu leans on the harmonium (HONK, "Ni. Slightly flat.").
 # Ancient-modern: Brahma's fifth Veda = "the first streaming platform, rated U". Useful bit: Sa Re Ga = Do Re Mi, Do Re Mi
 # came from a hymn (Guido of Arezzo), find your own Sa, white keys from C.

@@ -1,6 +1,6 @@
 # Whisker and Tiger: storybook narration (scripts only)
 
-Asked by Kunal on 2026-12-19: narration scripts for every episode, with a child-story, heart-to-heart feel.
+Asked by the founder on 2026-12-19: narration scripts for every episode, with a child-story, heart-to-heart feel.
 Nothing here is voiced or rendered yet. The story files in `framework/stories/` are untouched.
 
 - `scripts.txt`: the source. Per episode, a cold open (new narrator lines plus one re-used story line, `=id`) that ends on a

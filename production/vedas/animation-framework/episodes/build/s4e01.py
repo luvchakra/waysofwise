@@ -1,6 +1,6 @@
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
 from episodes.build.dsl import *
-# Rewrite 2026-12-14 (Kunal: more humour, one real-life useful bit). Running gag: the app's automatic "BWAAAMP" beat drop
+# Rewrite 2026-12-14 (the founder: more humour, one real-life useful bit). Running gag: the app's automatic "BWAAAMP" beat drop
 # (silent caption + powerup sfx). Physical: Bonny knocks Baba's tea; Baby runs out of breath on a Sama vowel.
 # Useful bit: copyright in plain words (life + 60 years, recordings separate, Tagore free since 2002) and how to credit.
 # Twist: Tagore's farewell song is set to Auld Lang Syne. Payoff: "Remixing. With drums. And credit." + one last BWAAAMP.

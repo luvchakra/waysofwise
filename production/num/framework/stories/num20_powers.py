@@ -29,7 +29,7 @@ lines(EP, [
     ('h', 'narrator', 'kind', "Little one, small things grow big when they double. One kind word, passed on to two, then four. Will you start it today?"),
     ('z', 'shunya', 'sure', "Double, and double, and double again."),
 ])
-# the longer website story (Kunal, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
+# the longer website story (the founder, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
 lines(EP, [
     ('n1', 'noor', 'thinking', "How much rice have we used so far? One, two, four and eight."),
     ('q4', 'narrator', 'curious', "One and two and four and eight. How many grains is that all together?"),

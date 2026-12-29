@@ -1,5 +1,5 @@
 # The Ways of Computers in the blocky Blockpur look (production/comp/blockpur/; original voxel art, no Mojang assets).
-# Kunal 2026-12-19: Computers in a blocky visual style, ElevenLabs voices, cold open -> cliffhanger -> intro -> story.
+# The founder 2026-12-19: Computers in a blocky visual style, ElevenLabs voices, cold open -> cliffhanger -> intro -> story.
 #
 # Push a branch named render/comp-blockpur-<name> whose production/comp/blockpur/episodes.txt lists the ids (one per
 # line). One job per episode:

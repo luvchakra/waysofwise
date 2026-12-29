@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The test site: https://waysofwise-test.vercel.app (docs/test-site.md; WISE-02, Kunal 2026-12-25).
+"""The test site: https://waysofwise-test.vercel.app (docs/test-site.md; WISE-02, the founder 2026-12-25).
 
 A full copy of the site with its own Supabase project and its own Vercel project. It holds no live key, no live data and
 no episode video, and it can't send an email, so nothing done there reaches the live site or a real person.

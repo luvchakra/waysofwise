@@ -1,5 +1,5 @@
 """The Ways of English, Season 1, Episode 1: All Aboard the Sentence Express (what makes a sentence).
-Script: /mnt/project-files/waysofwise-english/s1e01-all-aboard-the-sentence-express.md (Kunal: "render episode 1", 2026-12-14)."""
+Script: /mnt/project-files/waysofwise-english/s1e01-all-aboard-the-sentence-express.md (the founder: "render episode 1", 2026-12-14)."""
 import math
 from eng.engine import *
 

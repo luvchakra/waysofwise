@@ -4,7 +4,7 @@ Read [../episodes.md](../episodes.md) first. List: `comp.json`, ids `cmp01`..., 
 `production/comp/framework/`. Blockpur kit: `production/comp/blockpur/` on `main` (copied from the finished branch
 `claude/project-thread-bxmao1` on 2026-12-20; its eps 1-5 voices are saved in R2, see `archive/` in [../ops.md](../ops.md)).
 
-## Rules (Kunal, 2026-12-19)
+## Rules (the founder, 2026-12-19)
 - **Blockpur** (a blocky world inside the Fix-It Point computer) is the look of the whole series.
 - **No Mojang/Minecraft IP**: no Steve, Alex, Creeper, Enderman, villagers, golems, redstone, Nether, crafting table,
   name, logo, font or sounds. Original cast only: Kabir, Chutki, Mausa-ji, Pixel (glowing cube), Jeebo (builder-bot,
@@ -13,17 +13,17 @@ Read [../episodes.md](../episodes.md) first. List: `comp.json`, ids `cmp01`..., 
 - Cliffhanger before the intro; music cues once at mood changes (gain 0.22) with silences; narrator audible and
   carrying the story; Hindi words to ElevenLabs in Devanagari (`hindi_say.py`), Roman captions.
 - Safe zones + characters never cover props: `render.py safecheck <id>` must be 0 (runs in CI).
-- **Kabir (and everyone) stays clear of the PC screen in the real shop** (Kunal, 2026-12-19). Layout: Mausa-ji on the
+- **Kabir (and everyone) stays clear of the PC screen in the real shop** (the founder, 2026-12-19). Layout: Mausa-ji on the
   desk left of the screen, Chutki (short) under it, Kabir to its right; Rafiq Chacha far left. The screen is a key prop
   in every real-shop shot, so `safecheck` fails if anyone covers it.
-- Voices: `voices.json` in the Blockpur kit (ElevenLabs, chosen by Kunal). One take per line, cached.
+- Voices: `voices.json` in the Blockpur kit (ElevenLabs, chosen by the founder). One take per line, cached.
 - Render: workflow `comp-blockpur.yml` runs on a push to a `render/comp-blockpur-*` branch that changes `episodes.txt`
   (one job per id listed there, or run it by hand). Each job fetches any missing voice from the ElevenLabs history,
   runs `safecheck` and the audio check, renders, makes web copies under 95 MB and puts them in R2 (`rerender/comp/`, `rerender/clean/comp/`, phone copy at
   `phone/<id>.mp4`). Only the voices, `_poster.jpg`, `_sheet.jpg` and `_len.json` are committed to that render branch. A render branch is never merged; delete it once the episode is live.
 - Voices for new lines: the ElevenLabs connector (`creative_generate_speech`, `eleven_v3`, stability 0.5, one take),
   spoken text = `hindi_say.spoken(text)`, saved as `voices/<id>/<line>.mp3` and committed; never regenerate a cached line.
-- New sets for one episode go in that episode's hook: `S.EXTRA['name'] = fn` (fn returns the same dict as `sets.build`). Publish straight to the site once rendered and checked (Kunal, 2026-12-19: "from now on directly upload to website
+- New sets for one episode go in that episode's hook: `S.EXTRA['name'] = fn` (fn returns the same dict as `sets.build`). Publish straight to the site once rendered and checked (the founder, 2026-12-19: "from now on directly upload to website
   unless i say otherwise"). The render puts it at R2 `rerender/...`, then
   `publish/comp-*` → "Computers publish" makes it live, new or remake (old files kept at `orig/comp/`). Add a new one
   to `comp.json` with `"added"` and a poster at `img/comp/<id>.webp`/`.jpg`.
@@ -33,7 +33,7 @@ Read [../episodes.md](../episodes.md) first. List: `comp.json`, ids `cmp01`..., 
 - Per-episode hooks: `ep_<id>.py` in the kit (props, gags, sounds, poster frame).
 
 ## How Intermediate and Advanced are made (started 2026-12-23)
-- **Full length, like Basic: 5 to 6 minutes. Never shorten an episode to save credits** (Kunal, 2026-12-23: "don't shrink the
+- **Full length, like Basic: 5 to 6 minutes. Never shorten an episode to save credits** (the founder, 2026-12-23: "don't shrink the
   episodes", "don't compromise on episodes length"). A first 2-minute version was made and never published.
 - Order: cold open, cliffhanger, 5.5 s intro, title, story, a "how it works" part (`x1`..`x4`), spoken Tech Words, a
   "Now you try" game, heart-to-heart (`nh`), sign-off. Lines `e01`.. are the ones added for full length;
@@ -49,7 +49,7 @@ Read [../episodes.md](../episodes.md) first. List: `comp.json`, ids `cmp01`..., 
   `cut_takes.py` cuts them into lines (about 1,600 credits an episode instead of about 2,500). Raw takes are in the project files,
   `comp-blockpur/takes/`; never generate them again. "Tech Words!" and the
   sign-off are shared (`voices/common/`); intro and music are reused. All takes are recorded (2026-12-23; the longer ones are in
-  `comp-blockpur/takes-long/`). The narrator's later takes start with `[warmly, smiling]` (Kunal: "a bit of smile in the voice").
+  `comp-blockpur/takes-long/`). The narrator's later takes start with `[warmly, smiling]` (the founder: "a bit of smile in the voice").
 - **Measure the length with the real voices before rendering** (`render.Ep(id).total`): estimates ran up to 20 seconds long, and
   seven episodes needed a few more lines (`f1`..) to stay over 5 minutes.
 - **Cut by word times, not by guessing pauses** (guessing was wrong for about a third of the lines): "Computers take timings"

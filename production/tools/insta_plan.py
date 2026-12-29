@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes production/instagram/plan.json: what goes on Instagram, in posting order (Kunal, 2026-12-27: from every season
+"""Writes production/instagram/plan.json: what goes on Instagram, in posting order (the founder, 2026-12-27: from every season
 of every series the first episode and two random ones, nothing more).
 
   python3 production/tools/insta_plan.py <media-audit.json>     from the last Media audit (it knows which Reel copies exist)

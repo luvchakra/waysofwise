@@ -27,7 +27,7 @@ lines(EP, [
     ('h', 'narrator', 'kind', "Little one, nobody is only their best day, or only their worst. Keep playing. All your days count."),
     ('z', 'shunya', 'sure', "Add them all, then share equally."),
 ])
-# the longer website story (Kunal, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
+# the longer website story (the founder, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
 lines(EP, [
     ('m1', 'babloo', 'sad', "So I'm not really a fifty batter. I'm a fourteen batter."),
     ('m2', 'noor', 'kind', "You're both, Babloo. The average knows about most days. It doesn't know how your big day felt."),

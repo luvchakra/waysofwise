@@ -1,5 +1,5 @@
 """The Ways of Numbers, Season 1, Episode 1: Shunya Is Not Nothing (place value and zero).
-Script: /mnt/project-files/waysofwise-maths/s1e01-shunya-is-not-nothing.md (Kunal approved, 2026-12-15)."""
+Script: /mnt/project-files/waysofwise-maths/s1e01-shunya-is-not-nothing.md (the founder approved, 2026-12-15)."""
 import math
 from num.engine import *
 from num.intro import series_intro

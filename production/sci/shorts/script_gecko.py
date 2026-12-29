@@ -1,7 +1,7 @@
 """Words and timing of the gecko short. One narrator (Heart, American).
 
 Each beat: (id, [(sentence, speed)], gap before the beat, gap after). *stars* mark the yellow words in the captions."""
-NAME = 'gecko'                                   # voice/gecko/: Heart (Kunal's pick, 2026-12-23), acted with a smile by act.py
+NAME = 'gecko'                                   # voice/gecko/: Heart (the founder's pick, 2026-12-23), acted with a smile by act.py
 JOIN = ('cliffhanger', 'f2', 'f4', 'f6', 'd3', 'w1', 'w2', 'r1')   # beats said in one breath
 TITLE = ["How Nature Built It", 'GECKO!']        # the title card
 # [mood] before a line: how she says it (MOODS in act.py). She talks to the child who is watching.

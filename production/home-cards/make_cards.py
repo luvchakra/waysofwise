@@ -2,7 +2,7 @@
 """Home page series cards: one square picture per series with its main characters clearly in frame.
 
 The round picture on each home page card (index.html, `.pal .face` and the "Meet the friends" rows) used to be a
-zoomed crop of Episode 1's poster, which cut the leads off or showed only one of them (Kunal, 2026-12-15:
+zoomed crop of Episode 1's poster, which cut the leads off or showed only one of them (the founder, 2026-12-15:
 "Ensure the main characters properly shown for that series"). These pictures are drawn with each series' own
 render kit, so the characters look exactly as they do in the episodes: the leads standing together on their usual
 set, cropped square around their faces.
@@ -13,7 +13,7 @@ set, cropped square around their faces.
 Writes img/home/<key>.webp (600x600). Needs the kits' own packages (pillow, numpy, pycairo).
 Vedas and Money are square crops of their Episode 1 poster, which already shows both leads side by side.
 The same file is the series' picture everywhere: home page card, "Meet the friends", the shelf heading (`face` in
-browse.js, built from the series' page name) and the round avatar at the top of the series page (Kunal, 2026-12-22).
+browse.js, built from the series' page name) and the round avatar at the top of the series page (the founder, 2026-12-22).
 ADDING A SERIES: write a function that returns a square RGBA/RGB image with the leads in the middle (faces in the
 middle third, so the round crop keeps them), add it to CARDS, run the script and point the card's <img> at the file
 with style="--x:50%;--y:50%;--z:1", and the series page's `.hero .av` <img> too. Name the file after the series' page (/money -> money.webp).

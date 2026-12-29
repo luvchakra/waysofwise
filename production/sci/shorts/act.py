@@ -1,6 +1,6 @@
 """The narrator's lines, acted (run by .github/workflows/nature-voices.yml, free, no keys).
 
-Heart is Kokoro's voice, which Kunal picked, but Kokoro cannot act. So Chatterbox (open model, MIT) speaks the lines in Heart's
+Heart is Kokoro's voice, which the founder picked, but Kokoro cannot act. So Chatterbox (open model, MIT) speaks the lines in Heart's
 sound, copying a short cheerful clip of her (ref_*.wav). Every line gets several takes; a listener checks the words and
 a mood model scores how happy each take sounds. The best take is kept.
 

@@ -28,7 +28,7 @@ lines(EP, [
     ('h', 'narrator', 'kind', "Little one, old things often hold clever secrets. Ask someone older at home to share one with you tonight."),
     ('z', 'shunya', 'sure', "Two small squares fill the big one."),
 ])
-# the longer website story (Kunal, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
+# the longer website story (the founder, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
 lines(EP, [
     ('m1', 'babloo', 'surprised', "So any rope with twelve equal parts can do this?"),
     ('m2', 'dadi_n', 'kind', "Any rope at all. Peg it at three, at four and at five, and pull."),

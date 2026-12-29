@@ -28,7 +28,7 @@ lines(EP, [
     ('h', 'narrator', 'kind', "Little one, this moment, right now, is very small. But you're in it. Look around. Who's sitting beside you?"),
     ('z', 'shunya', 'sure', "Closer, and closer, and closer."),
 ])
-# the longer website story (Kunal, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
+# the longer website story (the founder, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
 lines(EP, [
     ('m1', 'gilli', 'surprised', "Standing still? But I can see it moving!"),
     ('m2', 'babloo', 'thinking', "In a photo it's standing still. But the ball isn't."),

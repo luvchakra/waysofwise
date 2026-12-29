@@ -17,7 +17,7 @@ or `ext/` file was changed; every background, prop and cast name already existed
   had bracketed tts text passed as a mood, which is fixed.
 
 ## Crossover cameos added to Seasons 7 to 10 (2026-12-14)
-Kunal (via the Ways of Wise channel): "feel free to sometimes bring characters from other series and let them interact
+The founder (via the Ways of Wise channel): "feel free to sometimes bring characters from other series and let them interact
 ... do it sometimes only though, not too much", and "during crossover instances give some introduction of the character,
 incase user has not seen the other series, it can be in voiceover, dialog, captions etc". Three episodes got one each;
 every visitor is introduced by the narrator in a few lines.

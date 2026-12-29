@@ -1,6 +1,6 @@
 """The Ways of Money, Season 1, Episode 6: The Missing Ten Rupees (Indian notes and coins, the rupee sign, adding prices,
 giving change by counting up; count your change at the shop). Crossover: Shunya, the talking zero from The Ways of
-Numbers, introduced by the narrator (Kunal, 2026-12-15: introduce crossover characters).
+Numbers, introduced by the narrator (the founder, 2026-12-15: introduce crossover characters).
 Plan: the Money channel's 01-series-plan.md, S1E6, with the storybook narrator, a cold open cliffhanger and the
 series intro (docs/rules/episodes.md). ElevenLabs voices.
 Sums: bananas 40 + apples 30 = 70; paid 100; change 100 - 70 = 30 (counting up 70, 80, 90, 100)."""

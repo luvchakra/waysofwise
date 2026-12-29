@@ -1,4 +1,4 @@
-"""ElevenLabs voices for The Ways of Science: a TRIAL (Kunal, 2026-12-19: "try elevenlabs for voiceover for
+"""ElevenLabs voices for The Ways of Science: a TRIAL (the founder, 2026-12-19: "try elevenlabs for voiceover for
 episode 2, just as a trial").
 
 Off unless SCI_TTS=eleven is set. Then every line of a character listed in ROLES is spoken by ElevenLabs instead of
@@ -63,7 +63,7 @@ def handles(vkey):
     return on() and (vkey in ROLES or bool(load_voices().get(vkey)))
 
 
-# Hindi words are sent to ElevenLabs in Devanagari (Kunal, 2026-12-19: Hindi words were not pronounced properly;
+# Hindi words are sent to ElevenLabs in Devanagari (the founder, 2026-12-19: Hindi words were not pronounced properly;
 # "identify all the Hindi words and correct the pronunciation every place"). The word list is the shared one:
 # production/hindi/lexicon.json + sci/hindi.py WORDS. Captions keep the Roman spelling; only lines with Hindi words
 # change, so only those are made again. Words in lexicon only_next_to_hindi (main, par, se...) count only beside

@@ -2,7 +2,7 @@
 /* Episode dates guard: every published episode (one with "video") in a series list must carry "added", the UTC time it
    reached the site, as "YYYY-MM-DDTHH:MM:SSZ". The site shows a Netflix-style "New episode" badge for 7 days after it
    (config.js WOTW.isNew); an episode behind a feature flag counts from when the flag goes on instead.
-   A time still to come keeps the episode hidden until then: that is how a story is given its Sunday (Kunal, 2026-12-28,
+   A time still to come keeps the episode hidden until then: that is how a story is given its Sunday (the founder, 2026-12-28,
    "every Sunday morning 10 am"), so it must be a Sunday at 10:00 India time, 04:30 UTC. Its video must be in R2 before the merge.
    Its poster also needs a .jpg beside the .webp: link previews (/e/<id>, api/e.js) and the lock screen show the .jpg.
    When you add an episode, set "added" to the time you publish it, e.g. `date -u +%Y-%m-%dT%H:%M:%SZ`.

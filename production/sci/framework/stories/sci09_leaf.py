@@ -14,7 +14,7 @@ school(EP, ("Class 6 Science · Curiosity", "Chapter 2: Diversity in the Living 
 EP.poster_t = 4.0
 
 EP.lines([
-    # storybook narration (production/sci/narration/narration.py, Kunal 2026-12-19)
+    # storybook narration (production/sci/narration/narration.py, the founder 2026-12-19)
     ('n1', 'narrator', "[kind]Have you ever looked closely at a garden? The Gulmohar Society garden was full of green. Green bushes, green grass, green trees. And Mili had a clipboard."),
     ('n2', 'narrator', "[curious]High in the branches of the old gulmohar tree, somebody was on holiday."),
     ('n3', 'narrator', "[kind]Chipku scampered down the trunk, and led them along the garden path."),

@@ -1,4 +1,4 @@
-"""ElevenLabs voices for The Ways of Money, copied from The Ways of Numbers (Kunal, 2026-12-19: "for new episodes always use eleven labs").
+"""ElevenLabs voices for The Ways of Money, copied from The Ways of Numbers (the founder, 2026-12-19: "for new episodes always use eleven labs").
 
 An episode made with Episode(..., tts='eleven') (every episode from mon02 on) is voiced by ElevenLabs; mon01 keeps its
 approved edge voices. Same method as The Ways of Science (production/sci/framework/eleven/README.md):

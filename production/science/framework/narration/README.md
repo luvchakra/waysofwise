@@ -1,6 +1,6 @@
 # Storybook narration: The Ways of Superstitions (scripts only)
 
-Kunal, 2026-12-19: narration scripts for every episode, with "a child story feel, heart to heart talk with children".
+The founder, 2026-12-19: narration scripts for every episode, with "a child story feel, heart to heart talk with children".
 Nothing here is voiced or rendered yet.
 
 - `scripts.py`: the source. For each episode (wos01 to wos30): `cold_open` (shots that play before the intro), `c0`

@@ -61,7 +61,7 @@ def soften(a, limit=0.015):
     return np.fft.irfft(A * (1 - (1 - g) * ramp), len(a)).astype(np.float32)
 
 
-# Safe-zone / blocking check (Kunal 2026-12-19): while LAYOUT is a list, every actor and key prop drawn in a frame
+# Safe-zone / blocking check (the founder 2026-12-19): while LAYOUT is a list, every actor and key prop drawn in a frame
 # is recorded here so safe_check() can test it against production/safe-zones.json.
 LAYOUT = None
 
@@ -405,7 +405,7 @@ def place(ep, s, who, t):
     return x, y, k, a
 
 
-# Blocky-world staging (Kunal 2026-12-19, Instagram safe zones): characters are drawn a little smaller, lifted so
+# Blocky-world staging (the founder 2026-12-19, Instagram safe zones): characters are drawn a little smaller, lifted so
 # their faces stay above the Reels caption band, and each shot's line-up is squeezed into the safe width.
 WORLD_K = 0.78
 SCROLL_UP = 300
@@ -1299,7 +1299,7 @@ def real_scene(ep, s, t, text):
     img = info['bg'].copy()
     ev = ep.event_at(s, t)
     if info.get('screen') and name != 'pull':
-        rec('prop', 'screen', info['screen'])     # the PC screen: nobody may stand in front of it (Kunal, 2026-12-19)
+        rec('prop', 'screen', info['screen'])     # the PC screen: nobody may stand in front of it (the founder, 2026-12-19)
     if ep.hook is not None:
         ep.hook.real_back(ep, s, t, img, info)
         for who in sorted(s['cast'], key=lambda w_: s['cast'][w_][1]):
@@ -1651,7 +1651,7 @@ def soundtrack(ep, path):
         p = int(tm * SR)
         if 0 <= p < n:
             fx[p:p + len(c)] += c[:n - p]
-    # music (Kunal 2026-12-19: too loud, non-stop): a cue plays ONCE when its shot starts, quietly, then
+    # music (the founder 2026-12-19: too loud, non-stop): a cue plays ONCE when its shot starts, quietly, then
     # fades out; the next cue (or the cue running out) leaves silence. Shots with cue=None add nothing.
     MUS_GAIN, XF = 0.22, 1.5
     trig = [(s['t0'], s['cue']) for s in ep.shots if s['cue']]

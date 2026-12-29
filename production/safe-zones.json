@@ -13,7 +13,7 @@
     "right": 0.13
   },
   "text_area": {
-    "_doc": "Where captions, titles and cards may be drawn: inside the Reels safe area. bottom_soft: keep the lowest caption line above it unless no other slot is free. captions_y1: voiceover captions end here, higher than y1, because our web player draws the season line, episode title and nugget over the bottom of the picture (production/tools/player_guard.js measures it; Kunal 2026-12-15: captions must never overlap that text). Cards and the Full text block may still use down to y1. captions_x1: words (captions and cards) end here on the right, clear of the web player's button rail on phones down to 320 px wide.",
+    "_doc": "Where captions, titles and cards may be drawn: inside the Reels safe area. bottom_soft: keep the lowest caption line above it unless no other slot is free. captions_y1: voiceover captions end here, higher than y1, because our web player draws the season line, episode title and nugget over the bottom of the picture (production/tools/player_guard.js measures it; the founder 2026-12-15: captions must never overlap that text). Cards and the Full text block may still use down to y1. captions_x1: words (captions and cards) end here on the right, clear of the web player's button rail on phones down to 320 px wide.",
     "x0": 0.06,
     "x1": 0.87,
     "y0": 0.14,
@@ -72,7 +72,7 @@
     "captions_clear_of_title": true
   },
   "key_content": {
-    "_doc": "Characters and key props (Kunal 2026-12-19: Instagram safe zones for every new video; characters must not cover the props being talked about). Checked by production/tools/scene_guard.py. x0/x1: every character stays inside (clear of the edge and the Reels/player button rail). y0: below the top bar. face_y1: the top face_frac of each character stays above the Reels caption. max_cover_*: share of a character / key prop that may be hidden by characters in front.",
+    "_doc": "Characters and key props (the founder 2026-12-19: Instagram safe zones for every new video; characters must not cover the props being talked about). Checked by production/tools/scene_guard.py. x0/x1: every character stays inside (clear of the edge and the Reels/player button rail). y0: below the top bar. face_y1: the top face_frac of each character stays above the Reels caption. max_cover_*: share of a character / key prop that may be hidden by characters in front.",
     "x0": 0.06,
     "x1": 0.87,
     "y0": 0.14,

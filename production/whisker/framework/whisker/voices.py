@@ -21,9 +21,9 @@ def kokoro():
 # pitch: rubberband ratio (1.26 = +4 semitones). formant 'shifted' moves formants with pitch
 # (smaller/bigger vocal tract), 'preserved' keeps them.
 # eq: ffmpeg filter chain appended after pitch shift. gain_db: loudness offset in the mix.
-# Global pacing: every voice speaks at this fraction of its listed speed (Kunal: slower, calmer delivery).
+# Global pacing: every voice speaks at this fraction of its listed speed (the founder: slower, calmer delivery).
 PACE = 0.9
-# Clean voices (Kunal, 2026-12-11: no echo, no phasey "bathroom" sound, clear and loud).
+# Clean voices (the founder, 2026-12-11: no echo, no phasey "bathroom" sound, clear and loud).
 # A 'shifted' voice is NOT run through a phase vocoder any more: Kokoro speaks slower/faster by the pitch
 # ratio and the result is simply resampled (asetrate), which gives the same pitch+formant shift with no
 # artifacts. Rubberband is only used for formant='preserved' voices whose pitch is not 1.0.
@@ -31,14 +31,14 @@ RB = 'transients=smooth:window=long:smoothing=on:pitchq=quality:phase=laminar'
 CLEAN = 4   # bump to invalidate the voice cache
 # Applied to every voice after its own EQ: even out level so quiet words stay audible, then catch peaks.
 LEVEL = 'acompressor=threshold=-20dB:ratio=2.5:attack=6:release=140:makeup=2,alimiter=limit=0.9:attack=3:release=60'
-# Series-rules episodes (whisker/rules.py; Kunal 2026-12-19: "clean up the sound properly, remove any unnecessary code
+# Series-rules episodes (whisker/rules.py; the founder 2026-12-19: "clean up the sound properly, remove any unnecessary code
 # or filters" and "make the pace of the video slower"): the same voices, but plain. No per-voice EQ boosts, no
 # compressors or limiters (they lifted the noise between words); only a 70 Hz high-pass. Everyone speaks slower.
 # Episode(rules=True) switches this on.
 PLAIN = False
 SLOW = 0.9          # speed factor for Kokoro voices when PLAIN (0.9 = 10% slower)
 EDGE_SLOW = -10     # extra rate % for edge voices when PLAIN
-# Clear Kokoro voices for series-rules episodes (Kunal 2026-12-19: "narrator voice is not clear. clean it properly, seems
+# Clear Kokoro voices for series-rules episodes (the founder 2026-12-19: "narrator voice is not clear. clean it properly, seems
 # choppy and noisy"). Kokoro breaks up when asked to speak much slower than its natural speed (PACE x mood speeds took
 # the narrator down to ~0.7x), and the compressor's make-up gain lifted the noise floor between words. CLEAR keeps
 # Kokoro near its natural speed (moods change pace only a little), drops compressors and limiters, and resamples with
@@ -53,18 +53,18 @@ VOICES = {
     'whisker': dict(voice='bm_lewis', speed=0.84, pitch=0.93, formant='shifted',
                     eq='highpass=f=55,equalizer=f=140:t=q:w=1:g=4,equalizer=f=3200:t=q:w=1.2:g=3,'
                        'acompressor=threshold=0.1:ratio=3:attack=10:release=200', gain_db=3),
-    # Tiger (Kunal, 2026-12-11: a real child, not "a lady speaking through him", and no echo).
+    # Tiger (the founder, 2026-12-11: a real child, not "a lady speaking through him", and no echo).
     # af_heart is the driest, cleanest Kokoro voice (af_bella has a breathy, roomy tail); a little af_sky
     # makes it lighter. Raised 1.32x by plain resampling = child pitch (about 275 Hz) and a small vocal tract.
     # The gate closes the gaps between words so no tail hangs after them.
-    # Round 3 (Kunal, 2026-12-12): a real recorded child voice. Microsoft "Ana" (en-US-AnaNeural) via the
+    # Round 3 (the founder, 2026-12-12): a real recorded child voice. Microsoft "Ana" (en-US-AnaNeural) via the
     # free edge-tts service (needs speech.platform.bing.com reachable). Recorded dry, no pitch shifting.
     # Moods become per-phrase prosody (rate/pitch) instead of resampling.
     'tiger': dict(engine='edge', voice='en-US-AnaNeural', speed=1.0, pitch=1.0, formant='preserved',
                   eq='highpass=f=110,equalizer=f=3000:t=q:w=1.4:g=1.5,lowpass=f=11000', gain_db=0.5),
     'bruno': dict(voice='am_fenrir', speed=0.95, pitch=0.82, formant='shifted',
                   eq='highpass=f=60,equalizer=f=250:t=q:w=1:g=3', gain_db=1),
-    # Child characters (Kunal, 2026-12-12): every child gets a real recorded-child voice, each one distinct.
+    # Child characters (the founder, 2026-12-12): every child gets a real recorded-child voice, each one distinct.
     # Only two English child voices exist (Ana, US; Maisie, UK), so each character also gets its own pitch (Hz) and pace (%).
     'megh': dict(engine='edge', voice='en-GB-MaisieNeural', hz=-28, rate=-8, speed=1.0, pitch=1.0, formant='preserved',
                  eq='highpass=f=100,equalizer=f=3000:t=q:w=1.4:g=1.5,lowpass=f=11000', gain_db=0.5),   # quieter boy

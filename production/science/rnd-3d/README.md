@@ -1,6 +1,6 @@
 # The Ways of Superstitions: 3D R&D archive (paused 2026-12-12)
 
-Kunal paused the Pixar-style 3D look because episodes need to be produced quickly. Episodes continue in the 2D engine.
+The founder paused the Pixar-style 3D look because episodes need to be produced quickly. Episodes continue in the 2D engine.
 Everything needed to resume is here.
 
 - Research doc: https://claude.ai/artifact/Qn14WWtnNKeLmRWW9K91wB
