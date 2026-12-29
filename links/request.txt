@@ -1,3 +1,8 @@
-get rerender/science/wos09.mp4
-get rerender/science/wos10.mp4
-
+get vedas/s5e01.mp4
+get rerender/vedas/s5e01.mp4
+get vedas/s5e09.mp4
+get rerender/vedas/s5e09.mp4
+get vedas/s6e06.mp4
+get rerender/vedas/s6e06.mp4
+get vedas/s4e07.mp4
+get rerender/vedas/s4e07.mp4
