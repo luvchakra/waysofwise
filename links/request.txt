@@ -1,3 +1,2 @@
-get ep49.mp4
+get sci/sci41.mp4
 get phone/num31.mp4
-get phone/num31-reel.mp4
