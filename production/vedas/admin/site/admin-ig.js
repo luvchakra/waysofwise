@@ -1,5 +1,5 @@
 /* Admin page: section tabs + Instagram posting for The Way of Vedas.
-   Posts each episode straight to Instagram through the "wotw-instagram" helper on Kunal's
+   Posts each episode straight to Instagram through the "wotw-instagram" helper on the founder's
    computer (reached through the Claude desktop app). Videos are sent from the full-quality
    masters in the project's files, so nothing large is stored in this page. */
 {

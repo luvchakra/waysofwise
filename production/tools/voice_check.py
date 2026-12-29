@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Listens to every ElevenLabs line of the Whisker episodes and compares it with its script line (= the caption).
 
-Kunal, 2026-12-22 (ep01 at 1:14): "what Tiger said didn't match the caption". The long take had been cut at the wrong
+The founder, 2026-12-22 (ep01 at 1:14): "what Tiger said didn't match the caption". The long take had been cut at the wrong
 pause, so the last words of one line had landed at the start of the next. A speech recogniser hears that at once.
 Runs in "Whisker voice check" (GitHub); needs faster-whisper. Usage: voice_check.py [ep01 ep02 ...] (default: all)
 Lines marked CHECK have extra or missing words at the start or end, or little in common with the script. The recogniser

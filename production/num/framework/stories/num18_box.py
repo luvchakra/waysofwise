@@ -28,7 +28,7 @@ lines(EP, [
     ('h', 'narrator', 'kind', "Little one, not knowing isn't scary. Give it a name, keep things balanced, and find it one step at a time."),
     ('z', 'shunya', 'sure', "Same thing, both sides."),
 ])
-# the longer website story (Kunal, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
+# the longer website story (the founder, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
 lines(EP, [
     ('m1', 'gilli', 'curious', "But why did you take two kilos off both sides? Why not just one?"),
     ('m2', 'shunya', 'kind', "Then it would tip over. A balance likes to be fair. Whatever you do on one side, you do on the other."),

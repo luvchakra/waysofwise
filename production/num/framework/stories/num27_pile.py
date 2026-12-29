@@ -28,7 +28,7 @@ lines(EP, [
     ('h', 'narrator', 'kind', "Little one, big things don't need a big start. Do a little today, and a little more tomorrow. You'll be amazed."),
     ('z', 'shunya', 'sure', "Pair the first with the last."),
 ])
-# the longer website story (Kunal, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
+# the longer website story (the founder, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
 lines(EP, [
     ('m1', 'narrator', 'kind', "By day four Gilli's paws were sore, and the pile still looked very small."),
     ('m2', 'babloo', 'kind', "Can I carry some for you?"),

@@ -1,9 +1,9 @@
 # Hindi names and words for every series
 
-Kunal (2026-12-15): "the characters should pronounce the Hindi names properly, like they are actually pronounced
+The founder (2026-12-15): "the characters should pronounce the Hindi names properly, like they are actually pronounced
 in Hindi conversations."
 
-`lexicon.json` is the one list every series uses. Since 2026-12-19 (Kunal: "every Hindi word in every new episode"
+`lexicon.json` is the one list every series uses. Since 2026-12-19 (the founder: "every Hindi word in every new episode"
 said right) that is every series:
 
 | Series | Where it plugs in |
@@ -65,7 +65,7 @@ only: `"edge": {"en-US-AnaNeural": "Shubdpuhr", "*": "Shubdpoor"}`.
 
 ## English ear-check (2026-12-19)
 
-Kunal: "identify all the Hindi words and correct pronunciation ... every place" (new episodes; live ones stay).
+The founder: "identify all the Hindi words and correct pronunciation ... every place" (new episodes; live ones stay).
 165 English lines have Hindi words. Fixed after the ear-check: Shabdpur in Rumi's voice ("sharp pour" -> "Shabtpa"),
 chalo in Myna Ma'am's ("Tulo" -> "Chalo"), paratha in Bittu's ("Para Atta" -> "Paratha"), Kaalu in the US voice
 ("Kawo" -> "Kalu"), Tara (no longer "Terra"), idli ("Italy" -> "idly"), roti in Rumi's ("Roachie" -> "Roti"),

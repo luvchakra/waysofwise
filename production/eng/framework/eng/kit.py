@@ -15,7 +15,7 @@ Views: 'say' = the whole platform, cast standing in front, captions in the top s
 (Flippy, a paper, or a picture from eng/pics.py) with the cast small below it, captions in the low slot between them.
 {mood} or {mood_arms} in a line is the acting: a face from people.EXPR and arms from people.ARMS. [tag] goes to the
 voice (it costs characters: use few). Panels: flip(...), paper(...), pic('name', ...); each (i, panel) appears at line i.
-Length (Kunal, 2026-12-23: "don't shrink the episodes"): the website video is full length, about 5 to 5½ minutes. Scenes
+Length (the founder, 2026-12-23: "don't shrink the episodes"): the website video is full length, about 5 to 5½ minutes. Scenes
 made with more(...) are only in that version; ENG_REEL=1 leaves them out, which gives the download copy of at most 2:59.
 So the scenes made with scene(...) must tell a whole story by themselves.
 """

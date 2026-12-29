@@ -12,9 +12,9 @@ this folder changes. Rules: `docs/rules/site.md`, "TV mode and the Android TV ap
 | Test on an emulator | the same workflow, `emulator_test.js` |
 | Redraw the banner and icons | `node tv-app/make_art.js` |
 
-## Google Play (Kunal said yes, 2026-12-23)
+## Google Play (the founder said yes, 2026-12-23)
 - **Signing**: `tv-app/sign.sh app-release.aab out.aab KEY_DIR` signs the workflow's bundle with the upload key. The key is not in this
-  repo and must never be: it lives in the project's files, `tv-app/signing/`, and Kunal keeps a copy. Google holds the real app key
+  repo and must never be: it lives in the project's files, `tv-app/signing/`, and the founder keeps a copy. Google holds the real app key
   (Play App Signing), so a lost upload key can be reset in Play Console.
 - **Store page**: words and form answers in `store/listing.md`; pictures in `store/` (`make_art.js`) and TV screenshots from
   `store_shots.js`.

@@ -1,6 +1,6 @@
 """The Ways of Numbers, Season 1, Episode 10: Gilli's Peanut Problem (data handling: tally marks, reading a table).
 Season 1 finale (the engine adds the End of Season 1 card). Interactive: three sums for the children, each with a
-10 s wait for their answer (num/quiz.py; Kunal, 2026-12-19)."""
+10 s wait for their answer (num/quiz.py; the founder, 2026-12-19)."""
 import math
 from num.engine import *
 from num.staging import *

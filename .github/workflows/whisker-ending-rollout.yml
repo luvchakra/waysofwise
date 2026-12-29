@@ -1,5 +1,5 @@
 # Re-renders older Whisker episodes with the smooth story-only ending and publishes them straight to the site.
-# Kunal 2026-12-19: the video can end when the story ends; the closing message plays only with the player's Message
+# The founder 2026-12-19: the video can end when the story ends; the closing message plays only with the player's Message
 # toggle on (off by default), "this needs to be done for all episodes". He asked for direct publishing.
 # Push a branch named rollout/whisker-<anything>. Every id in production/whisker/framework/ending-episodes.txt is
 # rendered with its own voices (no ElevenLabs), the clean voice/mix chain and a musical hold before the 'end' shot,

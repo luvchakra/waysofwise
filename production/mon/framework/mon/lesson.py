@@ -14,7 +14,7 @@ home, the end card.
     teach(EP, 't1', ['c2'], [('c2', 0.1, ('row', dict(items=[...])), '2 + 3 = 5')])
     finish(EP, heart='h1', words=('w1', [('WORD', 'meaning')] * 3), tryit='t1', last='z1')
 
-Credits (Kunal, 2026-12-23: "try and optimize 11 labs credit consumption"): a mood is sent to ElevenLabs only when it
+Credits (the founder, 2026-12-23: "try and optimize 11 labs credit consumption"): a mood is sent to ElevenLabs only when it
 starts with '!' (the tag is charged by the letter); the rattle, "sikka uchhalo" and the sign-off are the recordings
 every episode shares."""
 import math

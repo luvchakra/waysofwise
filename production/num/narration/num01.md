@@ -1,7 +1,7 @@
 # The Ways of Numbers · Season 1, Episode 1: Shunya Is Not Nothing
 ## Narration script (storybook voice)
 
-Written 2026-12-19 for Kunal's ask: storybook narration through every episode, a child-story feel, a narrator who
+Written 2026-12-19 for the founder's ask: storybook narration through every episode, a child-story feel, a narrator who
 talks heart to heart with the children watching. Same shape as Ways of Science episode 2: about ten short narrator
 lines, plus a short cold open that ends on a small cliffhanger just before the series intro.
 

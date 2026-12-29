@@ -90,7 +90,7 @@ def chipku(at=CH, scale=0.62, **kw):
 
 
 # kids at the counter close-up: big, feet below the picture, but the whole of each kid inside the safe zone
-# (Kunal 2026-12-19: Instagram safe zones on every video; they used to be cut by the frame edges)
+# (the founder 2026-12-19: Instagram safe zones on every video; they used to be cut by the frame edges)
 def mili_t(arms='down', expr='curious', look=(0.6, -0.1), **kw):
     kw.setdefault('turn', 0.35)
     return mili(arms, expr, look, at=kw.pop('at', (330, 2240)), scale=kw.pop('scale', 1.4), **kw)
@@ -142,7 +142,7 @@ def words(line, wonder, music='playful'):
 
 
 def series_intro():
-    """The Ways of Science intro (eleven/intro.mp4, 5.5 s), spliced in by splice_intro.py after the render. RULE (Kunal,
+    """The Ways of Science intro (eleven/intro.mp4, 5.5 s), spliced in by splice_intro.py after the render. RULE (the founder,
     2026-12-19): sitcom style, every episode opens with a short setup that ends on a GOOD cliffhanger, then the intro
     drops in, then the title and the story. The shot just before it must be named 'cliffhanger' and carry lines;
     Episode.build() refuses a story that breaks this."""

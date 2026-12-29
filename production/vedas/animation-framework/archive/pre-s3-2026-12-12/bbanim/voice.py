@@ -10,7 +10,7 @@ CACHE = os.path.join(ROOT, "cache", "voice")
 MODELS = os.environ.get("BB_MODELS", os.path.join(ROOT, "models"))
 SPEED = 0.9   # calmer delivery for children
 
-# Indian English accent (Kunal, 2026-12-11): Kokoro has no Indian-English voice, so for these speakers the English text is
+# Indian English accent (the founder, 2026-12-11): Kokoro has no Indian-English voice, so for these speakers the English text is
 # phonemised as British English and then reshaped the way Indian English sounds (retroflex t/d, dental th, v/w -> v,
 # tapped r, pure e:/o: vowels), and spoken by Kokoro's Hindi voices, which know these sounds.
 INDIAN = {"baba", "ma", "mrssen", "clerk"}
@@ -24,7 +24,7 @@ def indian_phonemes(ph):
     for a, b in _IN_RULES: ph = ph.replace(a, b)  # then th -> dental t/d, which stay plain
     return ph
 
-# ---------------- Voice casting (Kunal, 2026-12-12: ported from the Whisker voice upgrade) ----------------
+# ---------------- Voice casting (the founder, 2026-12-12: ported from the Whisker voice upgrade) ----------------
 # Every character has a distinct voice that fits their gender and age. Two free engines, as in Whisker:
 #   edge  = Microsoft neural voices via edge-tts (needs speech.platform.bing.com). Real recorded voices: real children
 #           (Ana, Maisie) and real Indian-English adults (Prabhat, Neerja), so no pitch-shifting of adult voices into kids.
@@ -61,7 +61,7 @@ VOICES = {
     # Narrator: storyteller (same as Whisker), Kokoro
     "narr": dict(voice="bm_fable", speed=0.92, pitch=1.0, eq="highpass=f=70,equalizer=f=3000:t=q:w=1.2:g=2", gain_db=-1.0),
 }
-# Adults on Kokoro, as in Whisker (Kunal, 2026-12-12): each with its own speed, pitch and EQ, dry and levelled.
+# Adults on Kokoro, as in Whisker (the founder, 2026-12-12): each with its own speed, pitch and EQ, dry and levelled.
 # Baba = Whisker's own voice settings (bm_lewis, speed 0.84, pitch 0.93 by resampling, bass + 3.2 kHz, +3 dB).
 KOKORO_ADULTS = {
     "baba": dict(voice="bm_lewis", speed=0.84, pitch=0.93,
@@ -76,7 +76,7 @@ ADULTS = os.environ.get("BB_ADULTS", "kokoro")
 if ADULTS == "kokoro": VOICES.update(KOKORO_ADULTS)
 INDIAN = {k for k in KOKORO_ADULTS if ADULTS == "kokoro"}   # Kokoro adults get the Indian-English phoneme reshaping
 
-# ---------------- Kunal's picks (admin page "Voice casting", 2026-12-12) ----------------
+# ---------------- The founder's picks (admin page "Voice casting", 2026-12-12) ----------------
 # These are the voices in use. Settings match the samples he heard on the admin page exactly.
 _EQK = "highpass=f=110,equalizer=f=3000:t=q:w=1.4:g=1.5,lowpass=f=11000"
 _EQB = "highpass=f=100,equalizer=f=250:t=q:w=1:g=1.5,lowpass=f=11000"
@@ -96,7 +96,7 @@ PICKS = {
     "clerk":  dict(engine="edge", voice="en-IN-PrabhatNeural", hz=10, rate=4, eq=_EQM, gain_db=0),  # 2: Prabhat, brisk
 }
 # An "Indian accent blend" (mixing a Kokoro Hindi voice's style into each English voice) was tried on 2026-12-12 and
-# REMOVED: it raised the background hiss by up to 17 dB and Kunal heard noise/crackle. Indian words are handled only by
+# REMOVED: it raised the background hiss by up to 17 dB and the founder heard noise/crackle. Indian words are handled only by
 # the tested INDIC pronunciations below, on the clean voices.
 if os.environ.get("BB_PICKS", "1") == "1":
     VOICES.update(PICKS)
@@ -111,7 +111,7 @@ LEVEL = "acompressor=threshold=-20dB:ratio=2.5:attack=6:release=140:makeup=2,ali
 # Captions never show tags. Untagged lines get a mood per sentence from auto_moods().
 #        kokoro: speed x, pitch x, gain dB, pause after (s)   edge: rate %, pitch Hz
 MOODS = {
-    # Kunal, 2026-12-12 (Ep 1 v3 review): feelings must come through clearly, so moves are bigger than Whisker's.
+    # The founder, 2026-12-12 (Ep 1 v3 review): feelings must come through clearly, so moves are bigger than Whisker's.
     "neutral":  ((1.0, 1.0, 0.0, 0.22),  (0, 0)),
     "excited":  ((1.14, 1.08, 2.0, 0.16), (12, 18)),
     "upset":    ((1.14, 1.08, 2.0, 0.14), (12, 18)),
@@ -169,13 +169,13 @@ SAY = [
     (r"\bNOOOO!?", "Nooooo!"), (r"\bAAAH!?", "Aaaah!"), (r"\bLOT\b", "lot"), (r"\bWHO\b", "who"), (r"9:14 at night", "nine fourteen at night"), (r"10:02 p\.m\.", "ten oh two P M"), (r"\b[Pp]huchka\b", "foochka"), (r"\b[Pp]ani puri\b", "paani poori"), (r"\b[Gg]olgappa\b", "gol guppa"), (r"\bUNESCO\b", "you-ness-co"), (r"\bGWAAK\b", "gwaak"), (r"o'er", "over"), (r"\bThakurda\b", "Grandpa"), (r"\bngl\b", "not gonna lie"), (r"&", "and"),
 ]
 
-# Slang the phonemiser gets wrong (Kunal, 2026-12-11: "bruh" came out as "brew"). Exact phonemes, US English base;
+# Slang the phonemiser gets wrong (the founder, 2026-12-11: "bruh" came out as "brew"). Exact phonemes, US English base;
 # Indian speakers get indian_phonemes() applied on top. Add new slang here.
 WORD_PH = {
     "bruh": "bɹˈʌ", "bruhh": "bɹˈʌ", "aura": "ˈɔːɹə", "rizz": "ɹˈɪz", "sigma": "sˈɪɡmə", "skibidi": "skˈɪbɪdi",
     "gyatt": "ɡjˈat", "ick": "ˈɪk", "mid": "mˈɪd", "slay": "slˈeɪ", "yeet": "jˈiːt", "sus": "sˈʌs", "ohio": "oʊhˈaɪoʊ",
 }
-# Hindi and Sanskrit words (Kunal, 2026-12-11: "most of the Hindi words are pronounced wrong").
+# Hindi and Sanskrit words (the founder, 2026-12-11: "most of the Hindi words are pronounced wrong").
 # English respellings ("Gungaa", "Sum-hitaa") went through the ENGLISH phonemiser, so they came out anglicised.
 # Now every Indian word is written in Devanagari here and phonemised with espeak-ng's Hindi G2P (Kokoro's own Hindi
 # front end, lang "hi"), then spliced into the English phoneme stream. This gives real Indian sounds: dental t/d,
@@ -313,7 +313,7 @@ def _ff(args_in, chain, inp=None):
                        input=inp, capture_output=True, check=True)
     return np.frombuffer(p.stdout, np.float32).astype(np.float64)
 
-# Punctuation shading (Kunal, 2026-12-12): on top of the mood, every sentence is shaded by how it ends, the way people
+# Punctuation shading (the founder, 2026-12-12): on top of the mood, every sentence is shaded by how it ends, the way people
 # talk: "?" lifts the pitch (questions rise), "!" and "?!" add energy and loudness, "..." trails off softer and slower.
 # Each entry: speed x, pitch x, gain dB, edge rate %, extra pause (s).
 PUNCT = {"?!": (1.04, 1.06, 2.0, 6, 0.0), "!": (1.04, 1.03, 1.5, 4, 0.0), "?": (1.0, 1.05, 0.5, 0, 0.0),

@@ -29,7 +29,7 @@ lines(EP, [
     ('h', 'narrator', 'kind', "Little one, waiting is easier when you can count it. What are you counting the days to?"),
     ('z', 'shunya', 'sure', "Find the first number they share."),
 ])
-# the longer website story (Kunal, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
+# the longer website story (the founder, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
 lines(EP, [
     ('m1', 'babloo', 'curious', "Why don't we just ask the drivers?"),
     ('m2', 'dadi_n', 'smug', "I did. Each one said, Dadi, I only know my own days."),

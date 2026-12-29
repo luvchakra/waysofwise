@@ -8,7 +8,7 @@ makes 2 quality levels, cut into 4-second pieces, so the player can switch betwe
 changes (no buffering on slow networks):
     0  360 x 640    the smallest: slow networks, Data Saver, and what "Watch offline" keeps
     2  the source size (1080 x 1920 for Whisker and Science, 720 x 1280 for Vedas)
-(1 was 540 x 960, dropped to save storage: Kunal, 2026-12-25. The top level keeps the name 2.)
+(1 was 540 x 960, dropped to save storage: the founder, 2026-12-25. The top level keeps the name 2.)
 Layout in R2 (base = <key> without .mp4):
     hls/<base>/master.m3u8              the list of levels (uploaded last: its presence means "ready")
     hls/<base>/<n>/index.m3u8           one level's list of pieces

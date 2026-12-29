@@ -28,7 +28,7 @@ lines(EP, [
     ('h', 'narrator', 'kind', "Little one, whatever goes up will slow down and turn. It's all right to come down. That's how the next ball begins."),
     ('z', 'shunya', 'sure', "Up and down, the same on both sides."),
 ])
-# the longer website story (Kunal, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
+# the longer website story (the founder, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
 lines(EP, [
     ('m1', 'gilli', 'scared', "Dadi's mango pickle! It took her the whole summer!"),
     ('m2', 'babloo', 'tense', "I'll catch it. I just need to know how long I've got!"),

@@ -14,7 +14,7 @@ school(EP, ("Class 6 Science · Curiosity", "Chapter 8: A Journey through States
 EP.poster_t = 3.0
 
 EP.lines([
-    # storybook narration (production/sci/narration/narration.py, Kunal 2026-12-19: child story feel, heart to heart)
+    # storybook narration (production/sci/narration/narration.py, the founder 2026-12-19: child story feel, heart to heart)
     ('n1', 'narrator', "[kind]Have you ever jumped in a puddle after the rain? The rain had just stopped in Gulmohar Society, and it had left behind a perfect one."),
     ('n2', 'narrator', "[curious]Gappu ran home to fix his boat's paper sail. But when he came back, after lunch..."),
     ('n3', 'narrator', "[curious]On the warm wall above the gate, a lizard was sunbathing. And he looked very, very innocent."),

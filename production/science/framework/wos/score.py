@@ -30,7 +30,7 @@ def adsr(n, a, d, s, r):
 
 
 VO_RMS = 0.2        # speech level of every line before the final normalise
-# Recorded, situational music (Kunal, 2026-12-26: "something fun and situational and with funny cues ... instead of having this
+# Recorded, situational music (the founder, 2026-12-26: "something fun and situational and with funny cues ... instead of having this
 # common background score"). wos/cuesheet.py says which cue and sting goes where; WOS_MUSIC=synth gives the old synth score.
 MUSIC_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'music')
 RECORDED = os.environ.get('WOS_MUSIC', 'files') != 'synth'
@@ -401,7 +401,7 @@ class Mix:
         return x * (1 - wet) + fftconvolve(x, ir)[:len(x)] * wet * 0.9
 
     def master(self, path):
-        # Voices are DRY: no reverb or room on speech (Kunal, 2026-12-11). Music and effects drop well
+        # Voices are DRY: no reverb or room on speech (the founder, 2026-12-11). Music and effects drop well
         # under speech, and the rain/ambience bed is ducked too so nothing hisses behind the words.
         act = lp(np.clip(self.act, 0, 1), 3.0)
         mus = self.reverb(self.mus, 3.0, 0.4) * (1 - MUSIC_DUCK * act)

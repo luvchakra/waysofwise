@@ -1,4 +1,4 @@
-"""Pre-render checks for an episode JSON: Kunal's house rules. compose.py runs these first and prints warnings.
+"""Pre-render checks for an episode JSON: the founder's house rules. compose.py runs these first and prints warnings.
 Run alone: python3 -m bbanim.check episodes/epNN.json"""
 import json, re, sys
 from . import voice as V
@@ -33,7 +33,7 @@ def check(ep):
                 ma_seen = True
                 if VERSE_WORDS.search(say): ma_knows = True
                 if re.search(r"always forgets|you forgot|you missed", say, re.I):
-                    warn.append(f"shot {si}: Ma should share knowledge warmly, not catch Baba's mistakes (Kunal, 2026-12-11): {say!r}")
+                    warn.append(f"shot {si}: Ma should share knowledge warmly, not catch Baba's mistakes (the founder, 2026-12-11): {say!r}")
     if ma_seen and not ma_knows:
         warn.append("Ma appears but never shows her knowledge of the Vedas (rule: she knows as much as Baba).")
     for c in ep.get("cards", []):

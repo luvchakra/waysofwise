@@ -12,7 +12,7 @@ from wos import scisets, voices, hindi, people, score
 from wos.scisets import ctext, chalk_line, _rng, rooftop, CHALK
 from wos.people import body_metrics
 
-# ------------------------------------------------------------------ new Hindi words (Kunal: say them the everyday way)
+# ------------------------------------------------------------------ new Hindi words (the founder: say them the everyday way)
 hindi.WORDS.update({'ustad': 'उस्ताद', 'ullu': 'उल्लू', 'lakshmi': 'लक्ष्मी', 'maa': 'माँ', 'vahana': 'वाहन',
                     'diwali': 'दिवाली', 'jaao': 'जाओ', 'lallan': 'लल्लन', 'babas': 'बाबा', 'psst': None})
 hindi.WORDS = {k: v for k, v in hindi.WORDS.items() if v}

@@ -6,7 +6,7 @@
 # publish/comp-<anything>. The site plays the new files straight away; "Adaptive streaming"
 # re-makes its copy on its next run because the mp4 is newer. To undo, copy orig/ back the same way.
 # The caption-free render (rerender/clean/comp/<id>.mp4) is not kept: caption_times.py notes from it when captions sit low
-# (times/comp/<id>.json, for the admin "Full text" download) and then deletes it (Kunal, 2026-12-25).
+# (times/comp/<id>.json, for the admin "Full text" download) and then deletes it (the founder, 2026-12-25).
 name: Computers publish
 on:
   push:

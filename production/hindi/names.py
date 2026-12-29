@@ -1,4 +1,4 @@
-"""One shared list of Hindi names and words for every series kit (Kunal, 2026-12-15: "the characters should
+"""One shared list of Hindi names and words for every series kit (the founder, 2026-12-15: "the characters should
 pronounce the Hindi names properly, like they are actually pronounced in Hindi conversations").
 
 The words live in lexicon.json next to this file. Each kit's hindi.py calls install(globals()) at its end, so a

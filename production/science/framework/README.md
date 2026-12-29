@@ -27,7 +27,7 @@ Everything is free and runs in the container: art is drawn by code (pycairo), vo
   - Mouths move automatically when that character's line plays.
 - Props: `props_back=[...]` / `props_front=[...]` on alley shots, each `(name, x, y, scale)` (x/y/scale can be `ease`). Names: cooler, bowl, biscuit, dough, feather, pigeon, drum, dustbin, fish, crate. Spot COOLER is the broken water cooler.
 - Animate any value with `ease(a, b)` or `ease(a, b, t0, t1)`, or a `lambda tl, d: ...`.
-- **Superstitions music** (Kunal, 2026-12-26): recorded situational cues and funny stings, placed per episode in `wos/cuesheet.py` from the
+- **Superstitions music** (the founder, 2026-12-26): recorded situational cues and funny stings, placed per episode in `wos/cuesheet.py` from the
   files in `music/` (list in `music/CUES.md`). `python3 make.py stories/epNN_x.py music` checks the sheet and writes only the sound.
   `remix.py` puts new sound under a finished video without drawing it again. `WOS_MUSIC=synth` gives the old score.
 - Old synth music moods (they last until the next change): `intro`, `calm`, `tension`, `reveal`, `playful`, `sad`, `wise`, `finale`, `none`.
@@ -35,7 +35,7 @@ Everything is free and runs in the container: art is drawn by code (pycairo), vo
 
 ## Voices (whisker/voices.py)
 - Narrator bm_fable; Whisker bm_lewis (deep, +3 dB); Bruno am_fenrir; Sultan bm_daniel (Kokoro, clean dry chain: no reverb, no phase vocoder, levelled).
-- CHILD voices (Kunal approved 2026-12-12) are real recorded-child voices from free edge-tts (needs a cloud environment that can reach speech.platform.bing.com; the proxy CA is patched in automatically):
+- CHILD voices (the founder approved 2026-12-12) are real recorded-child voices from free edge-tts (needs a cloud environment that can reach speech.platform.bing.com; the proxy CA is patched in automatically):
   tiger = en-US-AnaNeural; kitten (Mithu) = Maisie +22 Hz; megh = Maisie -28 Hz, slower; naya (ep22) = Ana +26 Hz; boy (tea boy ep36) = Ana -45 Hz; girl (ep42) = Maisie.
   Use one of these keys for any new child character, or add a new key with its own voice/hz/rate so it stays distinct.
 - Emotion: write `[upset]`, `[small]`, `[sad]`, `[wonder]`, `[excited]`, `[whine]`, `[angry]`, `[thinking]`, `[sure]` inside a line. Child lines with no tags get moods automatically per sentence (voices.auto_moods).
@@ -47,9 +47,9 @@ Everything is free and runs in the container: art is drawn by code (pycairo), vo
 - The last episode of each season (every 12th) automatically gets a 7 s "End of Season N" card after the source card (ep48 draws its own).
 
 ## Pacing
-In engine.py, every shot gets EXTRA_PRE 0.3 s, EXTRA_GAP 0.45 s and EXTRA_POST 0.5 s on top of its own values. The end card lasts at least END_HOLD (13 s). The opening `title` shot lasts at least 6.4 s: the title fades in by 0.8 s, the subtitle by 1.2 s, then both stay fully visible for TITLE_HOLD (4.5 s) before a 0.7 s fade (Kunal's ask, 2026-12-10). A shorter `dur=` on the title shot is stretched automatically; pass `Episode(..., title_hold=5.0)` to change it per episode. This adds about 2 s to a reel, so trim narration or pauses elsewhere to stay under 3:00. In voices.py, PACE 0.9 slows every voice.
+In engine.py, every shot gets EXTRA_PRE 0.3 s, EXTRA_GAP 0.45 s and EXTRA_POST 0.5 s on top of its own values. The end card lasts at least END_HOLD (13 s). The opening `title` shot lasts at least 6.4 s: the title fades in by 0.8 s, the subtitle by 1.2 s, then both stay fully visible for TITLE_HOLD (4.5 s) before a 0.7 s fade (the founder's ask, 2026-12-10). A shorter `dur=` on the title shot is stretched automatically; pass `Episode(..., title_hold=5.0)` to change it per episode. This adds about 2 s to a reel, so trim narration or pauses elsewhere to stay under 3:00. In voices.py, PACE 0.9 slows every voice.
 
-Source card (Kunal's ask, 2026-12-11): every episode ends with a 7 s card (SOURCE_HOLD) after the lesson card, showing the Tao Te Ching chapter and/or Zen saying the story comes from, as quote plus reference. Pass `Episode(..., quotes=[('quote text', 'Tao Te Ching, chapter 15'), ('Zen line', 'Zen master Dogen')])` (one or two short quotes). Episodes 1-35 are already listed in whisker/quotes.py, which Episode falls back to by id; add new ones there or pass quotes. The engine adds the `source` shot itself after `end` (same scene, frozen camera, darker veil), and the lesson card then lasts at least END_HOLD_SRC (10 s) instead of 13 s, so the reel grows by about 4 s. Keep the total under 3:00.
+Source card (the founder's ask, 2026-12-11): every episode ends with a 7 s card (SOURCE_HOLD) after the lesson card, showing the Tao Te Ching chapter and/or Zen saying the story comes from, as quote plus reference. Pass `Episode(..., quotes=[('quote text', 'Tao Te Ching, chapter 15'), ('Zen line', 'Zen master Dogen')])` (one or two short quotes). Episodes 1-35 are already listed in whisker/quotes.py, which Episode falls back to by id; add new ones there or pass quotes. The engine adds the `source` shot itself after `end` (same scene, frozen camera, darker veil), and the lesson card then lasts at least END_HOLD_SRC (10 s) instead of 13 s, so the reel grows by about 4 s. Keep the total under 3:00.
 
 ## Captions
 Captions sit at the top by default, inside the Instagram safe zone (x 70 to 930, y 260 to 1480), clear of the top bar, the right-hand buttons and the bottom caption area.

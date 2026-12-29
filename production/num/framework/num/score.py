@@ -32,7 +32,7 @@ def adsr(n, a, d, s, r):
 
 VO_RMS = 0.2        # speech level of every line before the final normalise
 MUSIC_DUCK = 0.68   # music falls to 32% under speech
-# Recorded ElevenLabs music cues for episodes with tts='eleven' (Kunal, 2026-12-19: "for new episodes always use
+# Recorded ElevenLabs music cues for episodes with tts='eleven' (the founder, 2026-12-19: "for new episodes always use
 # eleven labs"). They are the shared children's-score cues already made for The Ways of Science
 # (production/sci/framework/eleven/music, prompts in CUES.md), so no new credits. A shot's music= starts its cue, which
 # plays ONCE and then leaves silence (episodes.md: cues once at a mood change); 'none' is silence.
@@ -381,7 +381,7 @@ class Mix:
         self.add(self.cues, max(0.0, t0 - 0.2), out)
 
     def master(self, path):
-        # Voices are DRY: no reverb or room on speech (Kunal, 2026-12-11). Music and effects drop well
+        # Voices are DRY: no reverb or room on speech (the founder, 2026-12-11). Music and effects drop well
         # under speech, and the rain/ambience bed is ducked too so nothing hisses behind the words.
         act = lp(np.clip(self.act, 0, 1), 3.0)
         mus = self.reverb(self.mus, 3.0, 0.4) * (1 - MUSIC_DUCK * act)

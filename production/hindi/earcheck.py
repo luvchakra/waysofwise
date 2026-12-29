@@ -1,4 +1,4 @@
-"""Ear-check the Hindi words of one series (Kunal, 2026-12-19: "identify all the Hindi words and correct the
+"""Ear-check the Hindi words of one series (the founder, 2026-12-19: "identify all the Hindi words and correct the
 pronunciation every place").
 
 Finds every line in the series' story files (and narration/*.json) that has a word from the Hindi lists, then for

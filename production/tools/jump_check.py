@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Lists continuity jumps in Whisker stories: two shots in a row, in the same place and time of day, where a character
-is suddenly somewhere else or in another pose and nobody saw it move. (Kunal, 2026-12-22, ep01 at 1:06: "the scene seems
+is suddenly somewhere else or in another pose and nobody saw it move. (The founder, 2026-12-22, ep01 at 1:06: "the scene seems
 to be abruptly cut ... few scenes seem to have been skipped".)
 
 A jump is mended by drawing the movement: whisker/engine.py shot with Actor('tiger', 'run', at=..., to=..., then='sit').

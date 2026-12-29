@@ -28,7 +28,7 @@ lines(EP, [
     ('h', 'narrator', 'kind', "Little one, even the tallest ones need to lean on somebody sometimes. That's not weak. That's how they stay standing."),
     ('z', 'shunya', 'sure', "Ask the shadow, or ask the angle."),
 ])
-# the longer website story (Kunal, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
+# the longer website story (the founder, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
 lines(EP, [
     ('m1', 'gilli', 'scared', "My house is in that tree! My whole peanut room is up there!"),
     ('m2', 'noor', 'kind', "We'll save it, Gilli. But first we have to know how far the tree can fall."),

@@ -110,7 +110,7 @@ def main():
             if got_s > 179.4:
                 sys.exit(f'Reel copy is {got_s:.1f}s, over 2:59: trim the story')
         # where the story ends and the closing message begins (the player's "Message" toggle, off by default,
-        # stops the video here: Kunal 2026-12-19). Goes into the episode list as "storyEnd".
+        # stops the video here: the founder 2026-12-19). Goes into the episode list as "storyEnd".
         se, after = None, getattr(ep, 'story_end_after', None)   # story file: EP.story_end_after = '<last story line id>'
         if after and 'at' in ep.L.get(after, {}):
             # the end of the shot that holds the last story line (its musical hold included)

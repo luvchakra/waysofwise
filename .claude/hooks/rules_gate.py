@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Rules gate for Claude sessions in this repo (Claude Code, Claude Duet, project threads).
 
-Kunal, 2026-12-19: "before any new video is created or existing video updated, those rules are called upon first".
+The founder, 2026-12-19: "before any new video is created or existing video updated, those rules are called upon first".
 
 - PostToolUse (Read, or a Bash cat/sed/head of a docs/rules file): remembers which rule files this session read.
 - PreToolUse (Bash, Edit, Write, MultiEdit, NotebookEdit): when the call makes, renders, re-renders or publishes a
@@ -112,7 +112,7 @@ def main():
     if not missing:
         return
     paths = ['docs/rules/' + (n if n == REQUIRED else 'series/' + n) for n in missing]
-    reason = ("Kunal's rule: read the production rules before any video is made or updated. "
+    reason = ("The founder's rule: read the production rules before any video is made or updated. "
               'Read these files with the Read tool first, follow them, then retry: ' + ', '.join(paths) +
               '. (CLAUDE.md lists all rule files.)')
     print(json.dumps({'hookSpecificOutput': {

@@ -1,4 +1,4 @@
-# Hindi script of Whisker season 1 (Kunal, 2026-12-23): narration and voices in Hindi, all on-screen text stays English.
+# Hindi script of Whisker season 1 (the founder, 2026-12-23): narration and voices in Hindi, all on-screen text stays English.
 # One line per story line: id | Hindi. The ids are those of stories/epNN_*.py; whisker/hindub.py reads this file.
 # Spoken Hindi for small children: short everyday words, told the way a didi tells it, not translated word for word.
 

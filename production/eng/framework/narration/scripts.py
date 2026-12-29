@@ -1,6 +1,6 @@
 """Storybook narration for The Ways of English, Season 1 (scripts only: nothing voiced or rendered yet).
 
-Kunal, 2026-12-19: "write narration scripts for all the episodes in each series" and "ensure this give a child
+The founder, 2026-12-19: "write narration scripts for all the episodes in each series" and "ensure this give a child
 story feel, heart to heart talk with children". Same shape as Ways of Science ep 2 (sci02_plate.py): about ten
 short storyteller lines through the episode, plus a cold open that ends on a small cliffhanger before the series
 intro. Here the cliffhanger is Myna Ma'am, heard but not yet seen (she lands in the very next scene).

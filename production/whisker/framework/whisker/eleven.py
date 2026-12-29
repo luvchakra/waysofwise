@@ -1,4 +1,4 @@
-"""ElevenLabs voices for Whisker remakes (Kunal, 2026-12-22: "the voiceover and the sound is not very good. It has a lot
+"""ElevenLabs voices for Whisker remakes (the founder, 2026-12-22: "the voiceover and the sound is not very good. It has a lot
 of noise and feels like people are speaking from very far"). An episode opts in with Episode(..., rules=True,
 tts='eleven'); every other episode keeps its Kokoro/edge voices. Same method as the other series (num/eleven.py):
 - eleven/voices.json maps role -> voice id.

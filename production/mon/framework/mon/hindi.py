@@ -1,4 +1,4 @@
-"""Everyday Hindi pronunciation for English-speaking voices (Kunal, 2026-12-12: "Hindi words should be
+"""Everyday Hindi pronunciation for English-speaking voices (the founder, 2026-12-12: "Hindi words should be
 pronounced the way we say them in day-to-day life").
 
 Kokoro reads Hindi words in Roman letters with English rules: "Nahi" became nah-HIGH, "Chacha" chat-cha,
@@ -35,7 +35,7 @@ EDGE = {'chacha': 'Chah-chah', 'shaadi': 'Shah-dee', 'haaye': 'Hai', 'jeete': 'J
 # espeak's Hindi sounds -> sounds every Kokoro voice knows (Indian English says ch/j for च/ज)
 _MAP = [('cʰ', 'tʃʰ'), ('c', 'tʃ'), ('ɟʰ', 'dʒʰ'), ('ɟ', 'dʒ'), ('aː', 'ɑː')]
 _cache = {}
-# hand-tuned sounds that beat the automatic ones (Kunal, 2026-12-12: "Chacha" still not everyday Hindi):
+# hand-tuned sounds that beat the automatic ones (the founder, 2026-12-12: "Chacha" still not everyday Hindi):
 # both syllables long and full, stress on the first, the second keeps a light stress so it isn't swallowed.
 # Added from season 1 episodes 3-10 (2026-12-12)
 WORDS.update({

@@ -1,4 +1,4 @@
-"""Hindi names and words for Whisker's voices (Kunal, 2026-12-19: every Hindi word in every new episode said the way
+"""Hindi names and words for Whisker's voices (the founder, 2026-12-19: every Hindi word in every new episode said the way
 it is said in Hindi). Until now Whisker read names like Mithu, Megh, Kesar, Sheru and Amma with English rules.
 
 The words come from the shared list, production/hindi/lexicon.json (one list for every series). For Kokoro voices a
@@ -94,7 +94,7 @@ def edge_text(text):
 
 
 # The shared list of Hindi names and words for every series (production/hindi/lexicon.json; Superstitions joined
-# it 2026-12-19, Kunal: every Hindi word in every new episode said right). It adds its words to the lists above,
+# it 2026-12-19, the founder: every Hindi word in every new episode said right). It adds its words to the lists above,
 # wins where both have a word, and makes has_hindi, phonemes and edge_text know which voice speaks.
 # Add new words there, not here.
 def _load_shared():

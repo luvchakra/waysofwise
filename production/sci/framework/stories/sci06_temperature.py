@@ -14,7 +14,7 @@ school(EP, ("Class 6 Science · Curiosity", "Chapter 7: Temperature and its Meas
 EP.poster_t = 5.0
 
 EP.lines([
-    # storybook narration (production/sci/narration/narration.py, Kunal 2026-12-19: child story feel, heart to heart)
+    # storybook narration (production/sci/narration/narration.py, the founder 2026-12-19: child story feel, heart to heart)
     ('n1', 'narrator', "[kind]Do you like bath time? Gappu didn't. The bucket was full, the water was nice and warm, and Gappu was not happy at all."),
     ('n2', 'narrator', "[curious]From his warm spot by the tube light, Chipku had heard every word."),
     ('n3', 'narrator', "[excited]Out came three steel bowls, a jug of warm water, and the ice tray."),

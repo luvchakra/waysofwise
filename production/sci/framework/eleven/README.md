@@ -1,11 +1,11 @@
 # The Ways of Science: series sound, intro and staging rules
 
-Everything here is the series default (Kunal, 2026-12-19). `make.py` sets `SCI_TTS=eleven` and `SCI_MUSIC=files`
+Everything here is the series default (the founder, 2026-12-19). `make.py` sets `SCI_TTS=eleven` and `SCI_MUSIC=files`
 unless you set them (`SCI_TTS=kokoro SCI_MUSIC=synth` gives the old stand-in voices and synth music).
 
 ## Voices (ElevenLabs)
 - `voices.json` maps role -> voice id. Mili = Gudiya (library), Gappu = Piku (library), Aai = option 3 (clone),
-  Dabba = B3, Chipku = D1, narrator = Niharika (library). Picked by Kunal 2026-12-19.
+  Dabba = B3, Chipku = D1, narrator = Niharika (library). Picked by the founder 2026-12-19.
 - **Never change an id in `voices.json`**: recorded files are named from it. After the account switch (2026-12-23) Aai,
   Chipku and Dabba have new ids; `production/elevenlabs-voice-map.json` maps old to new, and the manifest lists the new id
   to record with next to the unchanged file path.

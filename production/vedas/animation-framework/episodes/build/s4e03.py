@@ -1,7 +1,7 @@
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
 from episodes.build.dsl import *
 from bbanim import ext; ext.load("s4e03")
-# Rewrite 2026-12-14 (Kunal: more humour, one real-life useful bit). Running gag: Bhulu joins the choir and "aroooos" at
+# Rewrite 2026-12-14 (the founder: more humour, one real-life useful bit). Running gag: Bhulu joins the choir and "aroooos" at
 # the high note (silent caption). Physical: Tublu drops a sandesh, lunges at Bhulu, FREEZES on one leg; four kids "be a tree".
 # Ancient-modern: "The Vedas had a conga line." Payoff: Mr Dutta's "song or train announcement?" comes back as "Now THAT
 # was a song." Useful bit: dog safety (CHOP "act like a tree"; WHO: wash a bite or scratch 15 minutes with soap and

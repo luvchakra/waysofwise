@@ -30,7 +30,7 @@ lines(EP, [
     ('h', 'narrator', 'kind', "Little one, you began with zero, with nothing at all. And look how much you know now. Keep counting. There's no last number, and no last wonder."),
     ('z', 'shunya', 'sure', "Always one more."),
 ])
-# the longer website story (Kunal, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
+# the longer website story (the founder, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
 lines(EP, [
     ('m1', 'babloo', 'wonder', "So if I count for my whole life, I'll never finish?"),
     ('m2', 'ananta', 'kind', "Never. And isn't that lovely? Nobody can ever use up all the numbers."),

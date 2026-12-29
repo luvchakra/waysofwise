@@ -14,7 +14,7 @@ school(EP, ("Class 6 Science · Curiosity", "Chapter 4: Exploring Magnets"))
 EP.poster_t = 4.0
 
 EP.lines([
-    # storybook narration (production/sci/narration/narration.py, Kunal 2026-12-19: child story feel, heart to heart)
+    # storybook narration (production/sci/narration/narration.py, the founder 2026-12-19: child story feel, heart to heart)
     ('n1', 'narrator', "[kind]Shall I tell you about the day Gappu tried to stick a magnet on a robot? It was a Saturday morning, and the fridge magnet gave him a brand new idea."),
     ('n2', 'narrator', "[curious]Up on the wall, a pair of clever little toes began to tap."),
     ('n3', 'narrator', "[excited]And so, the great magnet hunt began. What do you think will stick?"),

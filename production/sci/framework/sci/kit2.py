@@ -6,7 +6,7 @@
 
 COMMON holds the catchphrases every episode shares ('zw' Wonder Words, 'zf'/'zg' fact loaded, 'zt' Try it at home,
 'zc' Chipku's sign-off). The text is the same in every episode, so ElevenLabs is paid for them only once
-(Kunal, 2026-12-23: "Try and optimize 11 labs credit consumption").
+(the founder, 2026-12-23: "Try and optimize 11 labs credit consumption").
 """
 from .kit import *
 from .kit import _EP

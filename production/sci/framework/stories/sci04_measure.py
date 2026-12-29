@@ -14,7 +14,7 @@ school(EP, ("Class 6 Science · Curiosity", "Chapter 5: Measurement of Length an
 EP.poster_t = 9.0
 
 EP.lines([
-    # storybook narration (production/sci/narration/narration.py, Kunal 2026-12-19: child story feel, heart to heart)
+    # storybook narration (production/sci/narration/narration.py, the founder 2026-12-19: child story feel, heart to heart)
     ('n1', 'narrator', "[kind]Do you know that feeling, when you are sure you've grown taller? Gappu knew it. On the first day of the month, he stood very, very straight."),
     ('n2', 'narrator', "[curious]On the wall, someone with a very long tail had been counting too."),
     ('n3', 'narrator', "[thinking]Two hands. Two answers. So who was right? Maybe... nobody."),

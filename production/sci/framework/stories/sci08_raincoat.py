@@ -14,7 +14,7 @@ school(EP, ("Class 6 Science · Curiosity", "Chapter 6: Materials Around Us"))
 EP.poster_t = 4.0
 
 EP.lines([
-    # storybook narration (production/sci/narration/narration.py, Kunal 2026-12-19: child story feel, heart to heart)
+    # storybook narration (production/sci/narration/narration.py, the founder 2026-12-19: child story feel, heart to heart)
     ('n1', 'narrator', "[kind]Do you love the first rain of the year? It was the first week of the monsoon in Gulmohar Society. Dark clouds rolled over the rooftops, and Dabba was out in the garden."),
     ('n2', 'narrator', "[curious]Up on the dry kitchen wall, Chipku shook a raindrop off his tail."),
     ('n3', 'narrator', "[excited]Soon the floor was covered with things. Newspaper, a cotton cloth, a plastic sheet, a piece of foil, and some butter paper. Which one would you choose?"),
@@ -23,7 +23,7 @@ EP.lines([
     ('n6', 'narrator', "[thinking]Dabba twirled in his new raincoat. But Gappu was thinking very hard."),
     ('n7', 'narrator', "[kind]You know, people are a bit like materials. Everybody is good at something. Maybe you're good at drawing, or running, or making friends laugh. That's your special job."),
     ('n8', 'narrator', "[kind]Outside, the rain kept falling. And inside, a robot in a raincoat watched it, warm and dry."),
-    # cold-open cliffhanger (Kunal rule: setup -> GOOD cliffhanger -> intro)
+    # cold-open cliffhanger (the founder rule: setup -> GOOD cliffhanger -> intro)
     ('d0', 'dabba', "[scared]Mili... the clouds are coming back. If it rains again tomorrow... will there be any Dabba left?"),
     ('c0', 'chipku', "[curious]A cardboard robot, in the monsoon? [small]Hmm... somebody had better find him a raincoat. Fast."),
     # 1 cold open

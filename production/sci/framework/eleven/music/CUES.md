@@ -1,4 +1,4 @@
-# Music cues for The Ways of Science, episode 2 (Kunal, 2026-12-19)
+# Music cues for The Ways of Science, episode 2 (the founder, 2026-12-19)
 
 Make each cue with Eleven Music, instrumental only, and save it as `eleven/music/<name>.mp3` on this branch.
 The renderer (SCI_MUSIC=files, sci/score.py) loops a cue under its scene with crossfades and ducks it under speech,

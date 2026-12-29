@@ -1,4 +1,4 @@
-"""The Ways of Numbers: the series intro, the same in every episode (Kunal, 2026-12-19).
+"""The Ways of Numbers: the series intro, the same in every episode (the founder, 2026-12-19).
 
 "for numbers episodes add an intro with proper cliffhanger before the intro, in intro keep all the main characters,
 once intro is decided use it for all numbers episodes"

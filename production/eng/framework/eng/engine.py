@@ -18,16 +18,16 @@ from . import scisets
 from . import shabd   # The Ways of English: Shabdpur Junction cast and sets (registers itself)
 
 FPS = 24
-# Pacing defaults (Kunal: more pauses). Every shot gets these on top of its own pre/gap/post.
+# Pacing defaults (the founder: more pauses). Every shot gets these on top of its own pre/gap/post.
 EXTRA_PRE, EXTRA_GAP, EXTRA_POST = 0.3, 0.45, 0.5
 END_HOLD = 13.0   # minimum length of the final lesson card, so it can be read fully
 TITLE_HOLD = 4.5  # seconds the opening title (and subtitle) stay fully visible; set Episode(title_hold=...) to override
 MAX_TOTAL = 345.0   # The Ways of English episodes run about 5 minutes (same plan as The Ways of Science); build() tightens pauses past 5:30
 REEL = os.environ.get('ENG_REEL') == '1'   # ENG_REEL=1 renders the download copy of an episode from 11 on: at most
 SHORT_TOTAL = 178.0                        # 2:59, without the scenes made with kit.more(); the website gets the full length
-SEASON_LEN = 10     # episodes per season (Kunal, 2026-12-11); the last episode of a season gets a closing card
+SEASON_LEN = 10     # episodes per season (the founder, 2026-12-11); the last episode of a season gets a closing card
 SEASON_HOLD = 7.0
-LEVELS = ['Basic', 'Intermediate', 'Advanced']   # what seasons 1, 2 and 3 are called (Kunal, 2026-12-23)
+LEVELS = ['Basic', 'Intermediate', 'Advanced']   # what seasons 1, 2 and 3 are called (the founder, 2026-12-23)
 SOURCE_HOLD = 7.0      # closing source card (Tao Te Ching / Zen quote + reference), auto-added after 'end' when Episode(quotes=...) is set
 END_HOLD_SRC = 10.0    # lesson card minimum when a source card follows (the source moves to its own card)
 TITLE_IN, TITLE_OUT = 1.2, 0.7   # title fades in over the first 1.2 s (subtitle included) and out over the last 0.7 s
@@ -305,7 +305,7 @@ class Episode:
             l['path'], l['dur'] = path, dur
             l['env'] = voices.envelope(path, FPS)
         # full-length ElevenLabs episodes breathe a little more, to stay near the 5:35 of episodes 1-10
-        # (Kunal, 2026-12-23: "don't shrink the episodes")
+        # (the founder, 2026-12-23: "don't shrink the episodes")
         relaxed = (1.25,) if self.tts == 'eleven' and not REEL else ()
         for self.pad in relaxed + (1.0, 0.85, 0.7, 0.55, 0.4, 0.3):
             self._timing()

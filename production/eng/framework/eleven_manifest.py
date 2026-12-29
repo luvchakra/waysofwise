@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The ElevenLabs takes a batch of episodes still needs: ONE take per role over the whole batch, the cheapest way
-(Kunal, 2026-12-23: "Try and optimize 11 labs credit consumption"; a take costs about 0.5 credit per character).
+(the founder, 2026-12-23: "Try and optimize 11 labs credit consumption"; a take costs about 0.5 credit per character).
 
     python3 eleven_manifest.py inter-a eng11 eng12 eng13      -> eleven/takes-inter-a.json, and the characters per role
     python3 eleven_manifest.py --count eng11 eng12            only counts, writes nothing

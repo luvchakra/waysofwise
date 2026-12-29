@@ -21,9 +21,9 @@ def kokoro():
 # pitch: rubberband ratio (1.26 = +4 semitones). formant 'shifted' moves formants with pitch
 # (smaller/bigger vocal tract), 'preserved' keeps them.
 # eq: ffmpeg filter chain appended after pitch shift. gain_db: loudness offset in the mix.
-# Global pacing: every voice speaks at this fraction of its listed speed (Kunal: slower, calmer delivery).
+# Global pacing: every voice speaks at this fraction of its listed speed (the founder: slower, calmer delivery).
 PACE = 0.9
-# Clean voices (Kunal, 2026-12-11: no echo, no phasey "bathroom" sound, clear and loud).
+# Clean voices (the founder, 2026-12-11: no echo, no phasey "bathroom" sound, clear and loud).
 # A 'shifted' voice is NOT run through a phase vocoder any more: Kokoro speaks slower/faster by the pitch
 # ratio and the result is simply resampled (asetrate), which gives the same pitch+formant shift with no
 # artifacts. Rubberband is only used for formant='preserved' voices whose pitch is not 1.0.
@@ -69,7 +69,7 @@ MOODS = {   # speed multiplier, pitch multiplier, gain dB, pause after the phras
     'wonder': (0.84, 1.03, -1.0, 0.34),
     'thinking': (0.92, 0.99, -0.5, 0.3),
     'sure': (0.97, 1.0, 0.5, 0.24),
-    # 2026-12-12 (Kunal: exclamations, surprise, questions, disappointment, like real conversation)
+    # 2026-12-12 (the founder: exclamations, surprise, questions, disappointment, like real conversation)
     'shock': (1.12, 1.08, 2.0, 0.14),
     'surprised': (1.0, 1.06, 1.0, 0.2),
     'question': (0.97, 1.02, 0, 0.24),

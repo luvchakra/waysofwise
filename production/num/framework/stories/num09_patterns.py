@@ -1,5 +1,5 @@
 """The Ways of Numbers, Season 1, Episode 9: The Rangoli Code (patterns that repeat and grow; symmetry).
-Interactive: three sums for the children, each with a 10 s wait for their answer (num/quiz.py; Kunal, 2026-12-19)."""
+Interactive: three sums for the children, each with a 10 s wait for their answer (num/quiz.py; the founder, 2026-12-19)."""
 import math
 from num.engine import *
 from num.staging import *

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Put the series intro (series/intro.mp4, 5.5 s) into a rendered episode at its 'intro_slot' shot, sitcom style:
-cold open -> intro -> episode (Kunal, 2026-12-19).
+cold open -> intro -> episode (the founder, 2026-12-19).
 Usage: python3 splice_intro.py stories/ep37_body.py out/ep37/ep37.mp4 series/intro.mp4 result.mp4
 The slot's own frames and sound are replaced by the intro's. Copies the input unchanged if the story has no slot."""
 import sys, os, shutil, subprocess

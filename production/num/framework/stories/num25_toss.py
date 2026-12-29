@@ -28,7 +28,7 @@ lines(EP, [
     ('h', 'narrator', 'kind', "Little one, luck has no memory. A bad day doesn't mean tomorrow will be bad. Every new day is a fresh toss."),
     ('z', 'shunya', 'sure', "The coin doesn't remember."),
 ])
-# the longer website story (Kunal, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
+# the longer website story (the founder, 2026-12-23: "don't shrink the episodes"); the 2:59 Reel copy leaves these shots out
 lines(EP, [
     ('m1', 'babloo', 'curious', "Only half? But my hand was feeling so lucky."),
     ('m2', 'noor', 'kind', "Your hand hits sixes, Babloo. But the coin has never met your hand."),

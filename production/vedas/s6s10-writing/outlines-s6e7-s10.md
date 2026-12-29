@@ -1,6 +1,6 @@
 # Seasons 6 (Eps 7-8) to 10: episode outlines (writing thread, 2026-12-14)
 
-Kunal (2026-12-14): "plan and write the seasons not completed yet", "bring more humour and useful info in the stories".
+The founder (2026-12-14): "plan and write the seasons not completed yet", "bring more humour and useful info in the stories".
 This file fixes, for every remaining episode, the situation, the teaching, the references, the useful real-life bit,
 the callback and the tease, so each season hangs together. Jokes, scenes and dialogue are the writer's.
 
@@ -9,11 +9,11 @@ the callback and the tease, so each season hangs together. Jokes, scenes and dia
   in. Baba never lectures; Baby investigates (Feluda mode, Baba as Topshe). Baby talks Gen Alpha; Baba sometimes answers
   in it. Ma, whenever she appears, shares her own knowledge warmly (a verse, a lovely detail, "your Grandpa taught me
   that"). She never "catches" Baba's mistakes.
-- **More humour (new, Kunal 2026-12-14).** At least four real laughs per story, of different kinds: a running gag, a
+- **More humour (new, the founder 2026-12-14).** At least four real laughs per story, of different kinds: a running gag, a
   physical-comedy moment, a line that turns an ancient detail into a modern one ("the Vedas have ad-libs"), and a payoff
   at the end that calls back a joke from the start. Jokes never at the expense of the scripture, a god or a real group
   of people; laugh with the characters.
-- **More useful info (new, Kunal 2026-12-14).** Every story carries one practical, true, kid-sized thing a child can use
+- **More useful info (new, the founder 2026-12-14).** Every story carries one practical, true, kid-sized thing a child can use
   or check in real life (a how-to, a safety tip, a science or history fact, a money or study skill). It belongs to the
   story, not a lecture: Baby discovers it, tests it or needs it. Put it in the header line **Real-life useful bit:** with
   its source, and give it one Explore with Baby activity.

@@ -1,10 +1,10 @@
-"""ElevenLabs voices for The Ways of English, episode 11 on (Kunal, 2026-12-19: new episodes always use ElevenLabs).
+"""ElevenLabs voices for The Ways of English, episode 11 on (the founder, 2026-12-19: new episodes always use ElevenLabs).
 
 Used by an episode made with Episode(..., tts='eleven') (eng/kit.py does it); episodes 1-10 keep their voices.
 - eleven/voices.json maps role -> voice id.
 - Every line is cached as eleven/mp3/<role>_<hash>.mp3 (hash of voice id + exact text + model eleven_v3 + stability
   0.5). A render that finds the file spends nothing; one that doesn't STOPS (no surprise credits).
-- New lines, the cheap way (Kunal, 2026-12-23: optimise credits): python3 eleven_manifest.py <batch> eng11 eng12 ...
+- New lines, the cheap way (the founder, 2026-12-23: optimise credits): python3 eleven_manifest.py <batch> eng11 eng12 ...
   lists ONE take per role over several episodes; make each take once, cut it with eleven_cut.py.
 - [tag] is a voice tag sent to Eleven v3 as it is written (it costs characters, so use few); {mood} or {mood_arms}
   is the acting for the drawing (eng/kit.py) and is never sent. Hindi words go in Devanagari.

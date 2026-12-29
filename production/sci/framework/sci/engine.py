@@ -22,14 +22,14 @@ from . import props3  # Advanced (episodes 21-30): the same
 from . import props4  # more Intermediate props (full-length parts)
 
 FPS = 24
-# Pacing defaults (Kunal: more pauses). Every shot gets these on top of its own pre/gap/post.
+# Pacing defaults (the founder: more pauses). Every shot gets these on top of its own pre/gap/post.
 EXTRA_PRE, EXTRA_GAP, EXTRA_POST = 0.3, 0.45, 0.5
 END_HOLD = 13.0   # minimum length of the final lesson card, so it can be read fully
 TITLE_HOLD = 4.5  # seconds the opening title (and subtitle) stay fully visible; set Episode(title_hold=...) to override
-MAX_TOTAL = 330.0   # The Ways of Science episodes run about 5 minutes (Kunal, 2026-12-14); build() tightens pauses past 5:30
-SEASON_LEN = 10     # episodes per season (Kunal, 2026-12-11); the last episode of a season gets a closing card
+MAX_TOTAL = 330.0   # The Ways of Science episodes run about 5 minutes (the founder, 2026-12-14); build() tightens pauses past 5:30
+SEASON_LEN = 10     # episodes per season (the founder, 2026-12-11); the last episode of a season gets a closing card
 SEASON_HOLD = 7.0
-LEVELS = ['Basic', 'Intermediate', 'Advanced']   # what Science calls seasons 1, 2 and 3 (Kunal, 2026-12-23)
+LEVELS = ['Basic', 'Intermediate', 'Advanced']   # what Science calls seasons 1, 2 and 3 (the founder, 2026-12-23)
 SOURCE_HOLD = 7.0      # closing source card (Tao Te Ching / Zen quote + reference), auto-added after 'end' when Episode(quotes=...) is set
 END_HOLD_SRC = 10.0    # lesson card minimum when a source card follows (the source moves to its own card)
 SPARE_LINES = ('zf', 'zg')   # kit2.COMMON's "Fact loaded" lines: an episode may leave them out
@@ -259,7 +259,7 @@ class Episode:
         self.shots = []
 
     def board(self, shots, title, items):
-        """A big on-screen list for kids to read (Kunal, 2026-12-19: "each nutrient should be listed on screen list wise
+        """A big on-screen list for kids to read (the founder, 2026-12-19: "each nutrient should be listed on screen list wise
         as and when spoken ... large enough for kids to read and it should stay on screen").
         shots: the shot names it stays up for. items: (line_id, keyword, text): the row appears when the keyword is
         spoken in that line (estimated from its place in the line) and stays until the board's last shot ends."""
@@ -305,7 +305,7 @@ class Episode:
                 self.shots.insert(self.shots.index(src) + 1, sea)
                 self.season_end = num // SEASON_LEN
         names = [s.name for s in self.shots]
-        if 'intro_slot' in names:   # Kunal 2026-12-19: "always give a good cliffhanger before intro drops in"
+        if 'intro_slot' in names:   # the founder 2026-12-19: "always give a good cliffhanger before intro drops in"
             k = names.index('intro_slot')
             if k == 0 or names[k - 1] != 'cliffhanger' or not self.shots[k - 1].line_ids:
                 raise ValueError(f"{self.id}: the shot before the series intro must be the 'cliffhanger' shot, with lines")

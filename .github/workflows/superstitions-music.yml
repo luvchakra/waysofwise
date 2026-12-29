@@ -1,5 +1,5 @@
 # Gives Superstitions episodes a new soundtrack (recorded situational music and funny stings, wos/cuesheet.py) without
-# rendering the picture again: the live video's frames and the voices stay exactly the same (Kunal, 2026-12-26).
+# rendering the picture again: the live video's frames and the voices stay exactly the same (the founder, 2026-12-26).
 # The live videos are NOT touched: the new files go to rerender/science/<id>.mp4, and "Superstitions publish" swaps them in.
 # The sound that is live now is kept once at orig/science/<id>.before-music.m4a (a few MB), so it can be put back.
 #

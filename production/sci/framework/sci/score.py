@@ -31,7 +31,7 @@ def adsr(n, a, d, s, r):
 
 
 VO_RMS = 0.2        # speech level of every line before the final normalise
-# Recorded music cues (Kunal, 2026-12-19: "change the background music with something more appropriate, add situation
+# Recorded music cues (the founder, 2026-12-19: "change the background music with something more appropriate, add situation
 # specific music pieces"). With SCI_MUSIC=files a mood/cue name whose file eleven/music/<name>.mp3 exists is played
 # from that file (looped with crossfades) instead of the synth score; names with no file fall back to the synth.
 MUSIC_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'eleven', 'music')
@@ -354,7 +354,7 @@ class Mix:
         self.add(self.act, t - 0.15, np.ones(len(a) + int(0.4 * SR)))
 
     def fun(self, t, name):
-        """Comic music stings for funny moments (Kunal, 2026-12-19: "add some fun cue music, children love them")."""
+        """Comic music stings for funny moments (the founder, 2026-12-19: "add some fun cue music, children love them")."""
         def glide(f0, f1, d, vib=6.0, g=0.10):
             m = int(d * SR); tm = np.arange(m) / SR
             f = f0 * (f1 / f0) ** (tm / d) * (1 + 0.015 * np.sin(2 * np.pi * vib * tm))
@@ -392,7 +392,7 @@ class Mix:
                 self.add(self.sfx, t + k * 0.22, self.pluck(hz(sw, 0), 0.25, 0.4), 0.07)
 
     def cue(self, f, t0, t1):
-        """A recorded cue from t0: played ONCE (Kunal, 2026-12-19: music was non-stop, leave silences), cut with a fade
+        """A recorded cue from t0: played ONCE (the founder, 2026-12-19: music was non-stop, leave silences), cut with a fade
         if the scene ends first. Set CUE_LOOP=1 for the old looped bed."""
         a = load_cue(f)
         n = int((t1 - t0 + 1.0) * SR)
@@ -419,7 +419,7 @@ class Mix:
         return x * (1 - wet) + fftconvolve(x, ir)[:len(x)] * wet * 0.9
 
     def master(self, path):
-        # Voices are DRY: no reverb or room on speech (Kunal, 2026-12-11). Music and effects drop well
+        # Voices are DRY: no reverb or room on speech (the founder, 2026-12-11). Music and effects drop well
         # under speech, and the rain/ambience bed is ducked too so nothing hisses behind the words.
         act = lp(np.clip(self.act, 0, 1), 3.0)
         mus = self.reverb(self.mus, 3.0, 0.4) * (1 - MUSIC_DUCK * act)

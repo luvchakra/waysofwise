@@ -1,4 +1,4 @@
-"""ElevenLabs voices for The Ways of Numbers (Kunal, 2026-12-19: "for new episodes always use eleven labs").
+"""ElevenLabs voices for The Ways of Numbers (the founder, 2026-12-19: "for new episodes always use eleven labs").
 
 An episode made with Episode(..., tts='eleven') (every episode from num02 on) is voiced by ElevenLabs; num01 keeps its
 approved Kokoro/edge voices. Same method as The Ways of Science (production/sci/framework/eleven/README.md):

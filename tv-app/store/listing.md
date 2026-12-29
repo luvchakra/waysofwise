@@ -23,7 +23,7 @@ A free account is needed to watch. A grown-up can create one at waysofwise.com o
 ## Pictures
 `icon-512.png`, `feature-graphic-1024x500.png`, `tv-banner-1280x720.png`, and the 1920x1080 TV screenshots from `store_shots.js`.
 
-## App content forms (drafts: Kunal reads and submits them, because they are his declarations to Google)
+## App content forms (drafts: the founder reads and submits them, because they are his declarations to Google)
 | Form | Answer |
 |---|---|
 | Ads | No ads |

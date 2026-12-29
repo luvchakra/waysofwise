@@ -22,7 +22,7 @@ Everything used to make the Baba and Baby / Way of Vedas episodes, copied from t
 - The request named Season 1 and 2 scripts. Seasons 3-6 scripts are included too because they live in the same framework and are part of the same kit.
 - Music and sound effects are generated in code (`bbanim/audio.py`), and character and scene art is drawn in code (`bbanim/characters.py`, `bbanim/backgrounds.py`), so there are no separate music or art files.
 - Voices are synthesized at render time (Kokoro models are downloaded by `setup.sh`; Edge voices are fetched online), so there are no voice clip folders beyond the auditions above.
-- Not included: Python caches (`__pycache__`), and four screenshots Kunal uploaded to the project chat (reference images, not production assets).
+- Not included: Python caches (`__pycache__`), and four screenshots the founder uploaded to the project chat (reference images, not production assets).
 - Secrets: the files were scanned for API keys, tokens, passwords and credential files. None were found, so nothing was redacted. Cloudflare and Buffer credentials were never stored in the project files.
 
 ## Skipped files

@@ -1,6 +1,6 @@
 # What runs beside a version that has just gone live: the read-only check of waysofwise.com, and the main journeys when
 # automatic tests are switched on but may not stop a release. The switches are on the portal's CI/CD page. It never holds
-# anything up; a failure is recorded on the change request and Kunal is told. See docs/releases.md.
+# anything up; a failure is recorded on the change request and the founder is told. See docs/releases.md.
 name: Release tests
 
 on:
