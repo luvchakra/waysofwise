@@ -33,6 +33,12 @@
      "mood": "whisper",
      "pause": 0.6
     }
+   ],
+   "art": [
+    0.2,
+    0.13,
+    0.8,
+    0.7
    ]
   },
   {
@@ -151,6 +157,12 @@
      "sfx": "pop",
      "pause": 0.8
     }
+   ],
+   "art": [
+    0.2,
+    0.13,
+    0.8,
+    0.7
    ]
   },
   {
@@ -314,6 +326,12 @@
      "tts": "[surprised]The fourteenth of July. [excited]It's December, Topshe! [sure]This happened in the monsoon.",
      "pause": 0.8
     }
+   ],
+   "art": [
+    0.12,
+    0.15,
+    0.88,
+    0.68
    ]
   },
   {
@@ -356,6 +374,12 @@
      "sfx": "pop",
      "pause": 0.6
     }
+   ],
+   "art": [
+    0.12,
+    0.15,
+    0.88,
+    0.68
    ]
   },
   {
@@ -381,6 +405,12 @@
      "say": "Clue three. The collar. It's blue. And both ears straight up.",
      "tts": "[sure]Clue three. The collar. [surprised]It's blue. [curious]And both ears straight up."
     }
+   ],
+   "art": [
+    0.12,
+    0.15,
+    0.88,
+    0.68
    ]
   },
   {
@@ -413,6 +443,12 @@
      "mood": "laugh",
      "pause": 0.8
     }
+   ],
+   "art": [
+    0.1,
+    0.15,
+    0.9,
+    0.62
    ]
   },
   {
@@ -523,6 +559,12 @@
      "tts": "[sure]Better coverage, zero. Original, another city. [wonder]Not our Bhulu.",
      "pause": 1.0
     }
+   ],
+   "art": [
+    0.1,
+    0.15,
+    0.9,
+    0.62
    ]
   },
   {
@@ -598,6 +640,12 @@
      "tts": "[neutral]Mr Ghosh wrote: [small]sorry, everyone. I just forwarded it.",
      "pause": 0.6
     }
+   ],
+   "art": [
+    0.2,
+    0.13,
+    0.8,
+    0.7
    ]
   },
   {
@@ -785,6 +833,12 @@
      "mood": "warm",
      "pause": 0.8
     }
+   ],
+   "art": [
+    0,
+    0.4,
+    1,
+    1
    ]
   },
   {
@@ -946,6 +1000,12 @@
      "mood": "tease",
      "pause": 1.0
     }
+   ],
+   "art": [
+    0.1,
+    0.17,
+    0.9,
+    0.69
    ]
   },
   {

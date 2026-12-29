@@ -28,3 +28,6 @@ tell the founder about any overlap (2026-12-14).
   storyteller's last words to the child and the fun titles. Add a new episode there, then `python3 -m bbanim.check episodes/<id>.json`.
 - Render: ids in `animation-framework/render.txt`, push `render/vedas-<name>` ("Vedas render"; contact sheet and the words heard are in the run's
   artifact). Make live: a `media/<name>` branch with `upload/keys.txt` ("Upload media to R2"), then "Adaptive streaming" by hand with `only=<ids>`.
+- **A chart, phone or sign with words of its own**: put `"art": true` on the shot (or `[x0, y0, x1, y1]` for part of the drawing). It is shown whole,
+  as a card below the captions. `"cap": "upper_mid"` moves a shot's captions; use it so they are never over the Indian flag.
+- S5E1-9 and S6E1-6 come out one a week from 3 January to 11 April 2027 (`"added"` in `vedas.json`).

@@ -107,6 +107,12 @@
      "mood": "wonder",
      "pause": 1.2
     }
+   ],
+   "art": [
+    0,
+    0.17,
+    1,
+    1
    ]
   },
   {
@@ -553,6 +559,12 @@
      "sfx": "pop",
      "pause": 0.8
     }
+   ],
+   "art": [
+    0,
+    0.17,
+    1,
+    1
    ]
   },
   {
@@ -599,7 +611,8 @@
      "tts": "[tease]In this story, yes. [wonder]And it pulled the ship to the northern mountain.",
      "pause": 0.6
     }
-   ]
+   ],
+   "art": true
   },
   {
    "bg": "s5e02_mountain",
@@ -634,7 +647,8 @@
      "mood": "proud",
      "pause": 0.8
     }
-   ]
+   ],
+   "art": true
   },
   {
    "bg": "lane_flood",

@@ -10,6 +10,7 @@ from .. import audio as A
 
 INK = B.INK
 W, H = B.W, B.H
+from bbanim.ext.s6e06 import _deva
 F8 = 'font-family="Baloo 2" font-weight="800" text-anchor="middle"'
 KAL = 'font-family="Kalam" font-weight="700" text-anchor="middle"'
 DEV = 'font-family="Tiro Devanagari Sanskrit" text-anchor="middle"'
@@ -105,8 +106,7 @@ def prajapati():
              f'<path d="M372 432 l16 0 M422 432 l16 0" stroke="{INK}" stroke-width="5"/>'
              f'<path d="M365 392 L372 350 L390 380 L405 340 L420 380 L438 350 L445 392 Z" fill="#ffd84a" stroke="{INK}" stroke-width="4"/>')
     # the syllable
-    b.append('<circle cx="640" cy="330" r="92" fill="#ffd76a" opacity=".3"/>'
-             f'<text x="640" y="372" {DEV} font-size="128" fill="#ffe7a0" stroke="#c97a10" stroke-width="3">द</text>')
+    b.append('<circle cx="640" cy="330" r="92" fill="#ffd76a" opacity=".3"/>' + _deva("द", 640, 330, 128, (255, 231, 160)))
     for k in range(3):
         b.append(f'<path d="M{480+k*22} {420-k*16} q30 -20 60 -10" stroke="#ffe7a0" stroke-width="4" fill="none" opacity=".7"/>')
     # ground of cloud + three groups
@@ -115,7 +115,7 @@ def prajapati():
         for j, dx in enumerate((-50, 50, 0)):
             b.append(_figure(x + dx, 1180 + (j == 2) * 60, 0.9 if j < 2 else 1.0, body, skin, kind))
         lab = ("GODS", "HUMANS", "ASURAS")[i]
-        b.append(f'<text x="{x}" y="1330" {F8} font-size="34" fill="#fff6d8" stroke="#2b1f24" stroke-width="2">{lab}</text>')
+        b.append(f'<text x="{x}" y="1330" {F8} font-size="34" fill="#2b1f24">{lab}</text>')
     return B._wrap("".join(b), defs)
 
 

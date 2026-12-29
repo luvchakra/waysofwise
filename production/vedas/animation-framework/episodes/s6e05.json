@@ -782,7 +782,8 @@
      "tts": "[sure]Most important line. [wonder]Nobody climbs on the horse if they're too busy to look at it.",
      "pause": 1.0
     }
-   ]
+   ],
+   "art": true
   },
   {
    "bg": "rooftop_eve",

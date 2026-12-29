@@ -24,6 +24,7 @@ jobs:
     timeout-minutes: 90
     strategy:
       fail-fast: false
+      max-parallel: 8     # leaves machines free for the site's own checks and releases
       matrix: {id: '${{ fromJson(needs.plan.outputs.ids) }}'}
     env: {ID: '${{ matrix.id }}'}
     defaults: {run: {working-directory: production/vedas/animation-framework}}
@@ -37,7 +38,7 @@ jobs:
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 espeak-ng >/dev/null
           pip install -q cairosvg numpy scipy pillow kokoro-onnx==0.4.7 soundfile edge-tts certifi faster-whisper
-          mkdir -p models out
+          mkdir -p models out ~/.fonts && cp assets/fonts/*.ttf ~/.fonts/ && fc-cache -f     # signs and labels in the drawings
           for f in kokoro-v1.0.onnx voices-v1.0.bin; do [ -f models/$f ] || curl -sfL -o models/$f https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f; done
       - name: Render
         run: |

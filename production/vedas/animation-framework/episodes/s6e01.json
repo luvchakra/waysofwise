@@ -543,7 +543,8 @@
      "sfx": "twinkle",
      "pause": 1.4
     }
-   ]
+   ],
+   "art": true
   },
   {
    "bg": "s6e01_boat",

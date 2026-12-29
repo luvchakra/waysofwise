@@ -651,7 +651,8 @@
      "mood": "warm",
      "pause": 1.0
     }
-   ]
+   ],
+   "art": true
   },
   {
    "bg": "rooftop_day",

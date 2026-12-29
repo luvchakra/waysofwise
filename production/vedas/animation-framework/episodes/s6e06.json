@@ -47,7 +47,8 @@
      "sfx": "sting",
      "pause": 0.6
     }
-   ]
+   ],
+   "cap": "upper_mid"
   },
   {
    "bg": "s6e06_court_broken",
@@ -87,7 +88,8 @@
      "sfx": "twinkle",
      "pause": 1.0
     }
-   ]
+   ],
+   "cap": "upper_mid"
   },
   {
    "bg": "s6e06_court",
@@ -121,7 +123,8 @@
      "mood": "wonder",
      "pause": 1.2
     }
-   ]
+   ],
+   "cap": "upper_mid"
   },
   {
    "bg": "s6e06_court",
@@ -224,7 +227,8 @@
      "sfx": "boing",
      "pause": 1.0
     }
-   ]
+   ],
+   "cap": "upper_mid"
   },
   {
    "bg": "s6e06_court",
@@ -298,7 +302,8 @@
      "tts": "[warm]A grown-up puts them away quietly, with respect. [tease]Not in the bin with the jalebi plates.",
      "pause": 1.0
     }
-   ]
+   ],
+   "cap": "upper_mid"
   },
   {
    "bg": "s6e06_court",
@@ -365,7 +370,8 @@
       }
      }
     }
-   ]
+   ],
+   "cap": "upper_mid"
   },
   {
    "bg": "s6e06_sarnath",
@@ -554,7 +560,8 @@
      "sfx": "pop",
      "pause": 1.0
     }
-   ]
+   ],
+   "cap": "upper_mid"
   },
   {
    "bg": "s6e06_court_cricket",
@@ -665,7 +672,8 @@
      "sfx": "boing",
      "pause": 1.0
     }
-   ]
+   ],
+   "cap": "upper_mid"
   },
   {
    "bg": "s6e06_court_broken",
@@ -732,7 +740,8 @@
      },
      "pause": 1.0
     }
-   ]
+   ],
+   "cap": "upper_mid"
   },
   {
    "bg": "s6e06_room",
