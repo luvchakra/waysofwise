@@ -1,5 +1,5 @@
-/* The updated privacy page (the founder, 2026-12-29: "a single line", the link and the options; "a pop-up when the user opens the page",
-   "without a question mark"). One pop-up on Home, never two, a <dialog> so the phone's Back button and Esc close it.
+/* The updated privacy page (the founder, 2026-12-29: "a single line", the link and the options; "without a question mark";
+   "at the bottom of the page, similar to how the cookies pop-up appear"). One bar at the bottom of Home, never two; the page behind it stays usable.
    my_account() says what to show (supabase/044_privacy_answers.sql, 046_customer_tickets.sql):
      privacy ask    joined with Google only: do they agree to the updated page? Until yes, name and email stay out of the owner's list (users_list)
      privacy tell   joined before the change with an email: told once
@@ -7,7 +7,7 @@
      privacy yes/no already answered: Account shows the answer in full and can change it
    The line for Google members links to the sentence on /privacy that says how a Google member's name and email are used (#google-use): the line
    itself doesn't, so keep that sentence plain. An answer goes through the grown-up sum in share.js, because children use the
-   account too. Only the agree button is a yes: closing the pop-up puts it off until the next visit. Nothing on the site depends on the answer. */
+   account too. Only the agree button is a yes: closing the bar puts it off until the next visit. Nothing on the site depends on the answer. */
 (function(){
   const LATER = 'wotw.privacyask', WHY = 'This is about your account, so a grown-up needs to answer.';
   const LINK = '<a href="/privacy#google-use">Read the privacy page</a>';
@@ -25,19 +25,20 @@
       '.pask .bs{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.pask .bs button{min-height:46px;padding:8px 20px;border:2px solid #6fd3c4;border-radius:99px;background:transparent;color:#fff;font:700 15px/1.2 Inter,system-ui,sans-serif;cursor:pointer}' +
       '.pask .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:inherit;font-size:18px;cursor:pointer}' +
       '.pask.acct{margin:14px 0}' +
-      '.pask.pop{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(500px,calc(100% - 32px));height:fit-content;max-height:88vh;overflow:auto;padding:26px 22px 22px;border-radius:26px;background:#24182a;box-shadow:0 12px 48px rgba(0,0,0,.55)}.pask.pop:focus{outline:0}.pask.pop::backdrop{background:rgba(10,5,12,.65)}' +
-      '.pask.pop .one{font-size:18px;line-height:1.45}.pask.pop a{white-space:nowrap}.pask.pop .bs{margin-top:20px}.pask.pop .bs button{flex:1 1 140px}.pask.pop .er:empty{display:none}';
+      /* the bar: its lower part is behind the tabs of a phone; --pask, its height above them, lifts the Feedback button and the end of the page clear of it */
+      '.pask.bar{position:fixed;z-index:19;left:0;right:0;bottom:0;margin:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 28px;padding:14px 56px calc(14px + var(--tabs) + env(safe-area-inset-bottom)) 16px;border:0;border-top:1px solid rgba(111,211,196,.4);border-radius:0;background:#33233a;box-shadow:0 -8px 28px rgba(0,0,0,.45)}' +
+      '.pask.bar .one{padding:0}.pask.bar .bs{margin:0}.pask.bar .bs button{min-height:44px}.pask.bar .er{flex-basis:100%;margin:0;text-align:center}.pask.bar .er:empty{display:none}' +
+      '@media(max-width:700px){.pask.bar{justify-content:flex-start;padding-right:16px}.pask.bar .one{flex:1 0 100%;padding-right:40px}.pask.bar .bs{flex:1 0 100%}.pask.bar .bs button{flex:1 1 130px;padding:8px 12px}}' +
+      'body.pasked .fbk{bottom:calc(var(--tabs) + 14px + env(safe-area-inset-bottom) + var(--pask,0px))}body.pasked{padding-bottom:calc(var(--tabs) + 76px + env(safe-area-inset-bottom) + var(--pask,0px))!important}' +
+      '@media(min-width:900px){.pask.bar{padding-bottom:14px;padding-left:56px}.pask.bar .x{top:calc(50% - 22px);right:16px}body.pasked .fbk{bottom:calc(24px + var(--pask,0px))}}';   // no tabs there
     document.head.append(s);
   }
-  function card(html, tag){ css(); const d = document.createElement(tag || 'section'); d.className = 'pask'; d.setAttribute('aria-label', 'Our privacy page'); d.innerHTML = html; return d; }
-  /* opens the pop-up; a TV remote needs a button to start from, and it is never the agree one */
-  function pop(d){
-    if (!d.isConnected) return; if (!d.open) d.showModal();
-    (document.documentElement.classList.contains('tv') ? d.querySelector('.bs button:last-child') : d).focus();
-  }
-  /* asks the sum, saves the answer, then says so in the card. A pop-up covers everything, so it steps aside for the sum and comes back after it */
+  function card(html){ css(); const d = document.createElement('section'); d.className = 'pask'; d.setAttribute('aria-label', 'Our privacy page'); d.innerHTML = html; return d; }
+  /* on a TV the remote starts on a button, never the agree one, and stays in the bar until it is closed (tv.js) */
+  const tv = d => { if (d.isConnected && document.documentElement.classList.contains('tv')) d.querySelector('.bs button:last-child').focus(); };
+  /* asks the sum, saves the answer, then says so in the card */
   function answers(d, done){
-    d.querySelectorAll('[data-agree]').forEach(b => b.addEventListener('click', () => sum().then(() => { if (d.open) d.close(); window.WOTW_SHARE.open({why: WHY, onClose: () => { if (d.showModal) setTimeout(pop, 0, d); }, then: async () => {
+    d.querySelectorAll('[data-agree]').forEach(b => b.addEventListener('click', () => sum().then(() => { window.WOTW_SHARE.open({why: WHY, onClose: () => { if (d.matches('.bar')) setTimeout(tv, 0, d); }, then: async () => {
       const er = d.querySelector('.er');
       try { const v = await save(b.dataset.agree === 'yes'); done(v); } catch(e){ er.textContent = 'That did not save. Please try again.'; }
     }}); }, () => { d.querySelector('.er').textContent = 'That did not open. Please try again.'; })));
@@ -46,22 +47,23 @@
 
   function home(a){
     const what = a && a.privacy, ask = what === 'ask', note = !!(a && a.tickets_note), told = () => { if (note) window.WOTW_PROG.rpc('tickets_told').catch(() => {}); };
-    if (!ask && what !== 'tell' && !note || !window.HTMLDialogElement) return;
+    if (!ask && what !== 'tell' && !note) return;
     try { if (sessionStorage.getItem(LATER)) return; } catch(e){}
     const OK = '<div class="bs"><button type="button" data-ok>OK</button></div>';
     const d = card((ask ? `<p class="one">Please agree to our updated <a href="/privacy#google-use">privacy page</a>.</p>${BUTTONS}`
       : `<p class="one">We've updated our <a href="/privacy">privacy page</a>.</p>${OK}`)
-      + '<button type="button" class="x" aria-label="Not now">\u2715</button>', 'dialog');
-    const outside = e => { const r = d.getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; };
+      + '<button type="button" class="x" aria-label="Not now">\u2715</button>');
     let done = false;   // answered, so closing it is no longer "not now"
-    const later = () => { d.remove(); if (!done) try { sessionStorage.setItem(LATER, '1'); } catch(e){} };
-    d.classList.add('pop'); d.tabIndex = -1; d.addEventListener('cancel', later);
+    const B = document.body, fit = new ResizeObserver(() => { const c = getComputedStyle(d); B.style.setProperty('--pask', d.offsetHeight - parseFloat(c.paddingBottom) + parseFloat(c.paddingTop) + 'px'); });
+    const gone = () => { fit.disconnect(); d.remove(); B.classList.remove('pasked'); };
+    const later = () => { gone(); if (!done) try { sessionStorage.setItem(LATER, '1'); } catch(e){} };
+    d.classList.add('bar');
     d.addEventListener('click', e => {
-      if (e.target.closest('[data-ok]')){ d.remove(); if (done) return; if (what === 'tell') save(true).catch(() => {}); told(); }
-      else if (e.target.closest('.x') || e.target === d && outside(e)) later();   // the cross, or the dark part around it
+      if (e.target.closest('[data-ok]')){ gone(); if (done) return; if (what === 'tell') save(true).catch(() => {}); told(); }
+      else if (e.target.closest('.x')) later();
     });
-    answers(d, () => { done = true; told(); d.innerHTML = `<p class="one" role="status">Saved. You can change this on your <a href="/account">Account page</a>.</p>${OK}`; pop(d); });
-    document.body.append(d); pop(d);
+    answers(d, () => { done = true; told(); d.innerHTML = `<p class="one" role="status">Saved. You can change this on your <a href="/account">Account page</a>.</p>${OK}`; tv(d); });
+    B.append(d); B.classList.add('pasked'); fit.observe(d); tv(d);
   }
   /* Account: always there for someone who joined with Google, so an answer is as easy to take back as to give */
   function account(slot, a){
