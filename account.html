@@ -131,7 +131,8 @@ button.out{display:block;margin:22px auto 0;min-height:46px;padding:0 22px;borde
 <script src="config.js?v=20261228a"></script>
 <script src="/vendor/supabase.js"></script>
 <script src="auth.js?v=20261227a"></script>
-<script src="freenote.js?v=20261226b"></script>
+<script src="freenote.js?v=20261229a"></script>
+<script src="privacyask.js?v=20261229a"></script>
 <script src="gate.js?v=20261227a"></script>
 <script>if(!(window.WOTW_GATE&&WOTW_GATE.in))document.documentElement.classList.add('out')</script>
 <script src="progress.js?v=20261225a"></script>
@@ -231,6 +232,7 @@ button.out{display:block;margin:22px auto 0;min-height:46px;padding:0 22px;borde
    <p class="msg" id="cpmsg" role="status" aria-live="polite"></p>
    <div class="alt"><button type="button" class="lnk" id="cpmail">Forgot it, or never made one? Email me a link</button></div>
   </section>
+  <div id="privAsk"></div>
   <button class="out" id="out-b" type="button">Sign out</button>
   <button class="del" id="del-b" type="button" aria-expanded="false" aria-controls="dz">Delete my account</button>
   <section class="dz" id="dz" hidden aria-labelledby="dzh">
@@ -291,6 +293,7 @@ async function show(){
  $('adm').hidden = !a.is_admin;
  $('del-b').hidden = !!a.is_admin; $('dzwho').textContent = a.email || '';   // admins can't delete themselves here (the server refuses too)
  window.WOTW_FREE && window.WOTW_FREE.card($('freeNote'), a);
+ window.WOTW_PRIVACY && window.WOTW_PRIVACY.account($('privAsk'), a);
  // after signing in: send up any history from before, and record share links opened while signed out
  const P = window.WOTW_PROG;
  if (P){ P.flush(); P.claim(); }

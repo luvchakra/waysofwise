@@ -369,6 +369,20 @@ for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { if (S) S.stop(); pr
     await p.fill('#rc', mine[0].toUpperCase()); await p.click('#rf .go'); await soon('a current one works, and the password is saved', home(p), () => text(p, '#rmsg')); await p.goto(O + '/admin'); await soon('and the admin portal opens, with two-step sign-in off', () => p.isVisible('#atabs')); await p.click('#tabSet'); await soon('ready to be set up again', () => p.isVisible('#tsOn')); await p.context().close();
   });
 
+  await story('The updated privacy page', async () => {
+    const listed = () => S.psql(`select concat_ws('|', name, email) from wonderapps_dashboard.users_list where sign_in_method = 'Google'`), move = (a, b) => S.psql(`update auth.users set email = replace(email, '@${a}', '@${b}') where email = '${PEOPLE.gita.split('@')[0]}@${a}'`);
+    const sum = async p => { await p.waitForSelector('.gt input'); const [x, y] = (await text(p, '.gt .q')).match(/\d+/g).map(Number); await p.locator('.gt input').first().fill(String(x * y)); await p.keyboard.press('Enter'); };
+    // the pretend Google makes an account by email link, so give it the kind of sign-in the real one leaves
+    S.psql(`delete from auth.identities where user_id = (select id from auth.users where email = '${PEOPLE.gita}'); insert into auth.identities (provider_id, user_id, identity_data, provider, created_at, updated_at) select 'g-1', id, '{"sub":"g-1"}', 'google', now(), now() from auth.users where email = '${PEOPLE.gita}'`);
+    const p = await phone('Gita'); await p.goto(O + '/account?mode=login'); await p.click('#g'); await soon('a Google member is asked on Home', () => p.isVisible('.pask [data-agree=yes]')); if (SHOTS) await p.screenshot({path: path.join(SHOTS, 'privacy-ask.png')});
+    move('example.test', 'made-up.local'); ok('until then the list has no name or email', listed() === '', listed());
+    await p.click('.pask [data-agree=no]'); await sum(p); await soon('no is saved', async () => /Our team will not see/.test(await text(p, '.pask'))); ok('and keeps them out', listed() === '', listed());
+    move('made-up.local', 'example.test'); await p.goto(O + '/'); await p.waitForTimeout(1500); ok('nobody is asked twice', !await p.isVisible('.pask'));
+    await p.goto(O + '/account'); await soon('Account shows the answer', async () => /can't see/.test(await text(p, '#privAsk'))); await p.click('#privAsk [data-agree=yes]'); await sum(p); await soon('and can change it', async () => /You agreed/.test(await text(p, '#privAsk')));
+    move('example.test', 'made-up.local'); ok('then the list has the email', /gita@/.test(listed()), listed()); move('made-up.local', 'example.test'); await p.context().close();
+    const r = await phone('Ravi, told'); await logIn(r, PEOPLE.ravi, 'ravi-pass-2'); await soon('someone with an email is told', () => r.isVisible('.pask [data-ok]')); await r.click('.pask [data-ok]'); await r.waitForTimeout(800); await r.goto(O + '/'); await r.waitForTimeout(1500); ok('once', !await r.isVisible('.pask')); await r.context().close();
+  });
+
   await story('Delete the account', async () => {
     await asha.goto(O + '/account'); await logIn(asha, PEOPLE.asha, 'asha-pass-2'); await soon('Asha logs in with the new password', home(asha), () => at(asha)); await asha.goto(O + '/account'); await asha.click('#del-b'); const [a, b] = (await text(asha, '#dzq')).match(/\d+/g).map(Number);
     await asha.fill('#dza', String(a * b + 1)); await asha.fill('#dzw', 'DELETE'); ok('a wrong sum keeps the button off', await asha.isDisabled('#dzgo')); await asha.fill('#dza', String(a * b)); await asha.click('#dzgo');

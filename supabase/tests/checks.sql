@@ -58,7 +58,7 @@ select t.is('signed-out visitors can start only the listed functions',
       and p.proname <> all (array['get_paywall', 'feature_flags', 'feature_flags_on_at', 'branding', 'branding_file', 'is_admin', 'is_member', 'my_account', 'robot_key', 'feedback_button',
         'worker_ok', 'worker_voice_key', 'admin_worker_status', 'admin_worker_off'])), null);
 select t.is('signed-in viewers can''t start the server-only functions',
-  (select string_agg(n, ', ') from unnest(array['email_settings_secret()', 'claim_signup_alert(uuid)', 'claim_welcome_email(uuid)', 'claim_goodbye_email(uuid)', 'claim_error_alert(text,text,text,text)', 'claim_feedback_alert(bigint)', 'claim_email_list()', 'check_branding(jsonb)', 'start_deploy()', 'usage_is_admin(uuid)', 'site_stats()', 'second_step_ok()', 'new_share_code()', 'keep_member_source(uuid,jsonb)', 'take_member_source()']) n
+  (select string_agg(n, ', ') from unnest(array['email_settings_secret()', 'claim_signup_alert(uuid)', 'claim_welcome_email(uuid)', 'claim_goodbye_email(uuid)', 'claim_error_alert(text,text,text,text)', 'claim_feedback_alert(bigint)', 'claim_email_list()', 'check_branding(jsonb)', 'start_deploy()', 'usage_is_admin(uuid)', 'site_stats()', 'privacy_page()', 'joined_with_google_only(uuid)', 'second_step_ok()', 'new_share_code()', 'keep_member_source(uuid,jsonb)', 'take_member_source()']) n
     where has_function_privilege('authenticated', ('public.' || n)::regprocedure, 'execute')), null);
 
 do $$
@@ -326,6 +326,21 @@ select t.is('its ten columns', (select string_agg(column_name || ' ' || data_typ
 select t.is('one account', t.portal('select concat_ws(''|'', name, joined_at = ' || quote_literal(t.noon(0)) || ', last_seen_at = ' || quote_literal(t.noon(7)) || ', sign_in_method, source, plan, status) from wonderapps_dashboard.users_list where email = ''p1@made-up.local'''),
   'Pia|t|t|Email and Google|unknown|free|active');
 select t.is('no name or email of someone who joined with Google only', t.portal('select string_agg(concat_ws(''|'', name is null, email is null, last_seen_at is null, u::text !~* ''gopal|p2@''), '','') from wonderapps_dashboard.users_list u where sign_in_method = ''Google'''), 't|t|t|t');
+create function t.acct(who text) returns text language sql as $$ select t.run(who, 'select public.my_account()->>''privacy''') $$;
+create function t.shown() returns text language sql as $$ select t.portal('select concat_ws(''|'', name, email) from wonderapps_dashboard.users_list where sign_in_method = ''Google''') $$;
+select t.is('a Google member is asked, someone with an email is told, an admin neither', concat_ws(' ', t.acct('p2@made-up.local'), t.acct('p1@made-up.local'), coalesce(t.acct('boss@example.test'), '-')), 'ask tell -');
+select t.run('p2@made-up.local', 'select public.answer_privacy(false)');
+select t.is('"no" keeps name and email out', t.acct('p2@made-up.local') || t.shown(), 'no');
+select t.run('p2@made-up.local', 'select public.answer_privacy(true)');
+select t.is('"yes" shows them', t.acct('p2@made-up.local') || ' ' || t.shown(), 'yes Gopal|p2@made-up.local');
+update public.privacy_answers set page = page - 1;
+select t.is('a yes to an older page is asked again', t.acct('p2@made-up.local'), 'ask');
+select t.run('p2@made-up.local', 'select public.answer_privacy(false)');
+select t.is('and can be taken back', t.shown(), '');
+select t.run('p1@made-up.local', 'select public.answer_privacy(true)');
+select t.is('told once', t.acct('p1@made-up.local'), null);
+select t.refused('answering signed out', 'anon', 'select public.answer_privacy(true)');
+select t.refused('reading the answers', 'p1@made-up.local', 'select count(*) from public.privacy_answers');
 select t.is('the labels, all with simple values', t.portal('select string_agg(distinct k, '', '' order by k) || '' '' || bool_and(jsonb_typeof(v) in (''string'', ''number'')) from wonderapps_dashboard.users_list, jsonb_each(details) e(k, v)'),
   'Days active, Email confirmed, Episodes finished, Episodes shared, Episodes started, Feedback sent, Minutes watched (estimate) true');
 select t.refused('a visitor reading the list', 'anon', 'select count(*) from wonderapps_dashboard.users_list');

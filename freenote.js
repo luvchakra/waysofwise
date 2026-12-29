@@ -55,7 +55,8 @@
   /* home and other pages: last 7 days and after it ends, closable (a closed note stays closed for that stage) */
   async function banner(after){
     const A = window.WOTW_AUTH; if (!A || !after) return;
-    const n = info(await A.account().catch(() => null)); if (!n || n.stage === 'later') return;
+    const me = window.WOTW_FREE.me = A.account().catch(() => null);   // privacyask.js uses the same answer
+    const n = info(await me); if (!n || n.stage === 'later') return;
     const key = 'wotw.freenote.' + n.until.slice(0, 10) + '.' + n.stage;
     try { if (localStorage.getItem(key)) return; } catch(e){}
     css(); const d = el(n, true); after.insertAdjacentElement('afterend', d);
