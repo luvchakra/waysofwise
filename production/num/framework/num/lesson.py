@@ -208,6 +208,8 @@ def teach(EP, name, ids, steps, who='shunya', music='playful', pre=0.3, post=0.5
     """A maths picture explained. steps: [(line id, share of the line 0..1, (figure, {params}) or None, 'working' or
     None)]: at that moment the picture and/or the line of working change. A figure keeps drawing its newest part."""
     def at_(st):
+        if isinstance(st[0], (int, float)):   # a picture show without a voice: plain seconds
+            return float(st[0])
         return EP.F(st[0], st[1]) if st[0] else 0.0
 
     def state(tl):

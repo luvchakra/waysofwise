@@ -65,4 +65,8 @@ teach(EP, 'w5s', ['w5'], [('w5', 0.0, MG('276050400'), None), ('w5', 0.3, MG('27
 scene(EP, 'sandals', ['r1'], 'gilli babloo', 'shop', at={'gilli': 220, 'babloo': 480}, props=BOX('276951430'), reel=False)
 sum_(EP, 0, 'q4', '6 + 1 + ? = 15. Which is the last tile?', ['7', '8', '9'], 1, pic=['6', '+', '1', '+', '?'], reel=False)
 teach(EP, 'w4s', ['w4'], [('w4', 0.0, MG('276951438', ring=(2, 5, 8), total='15'), '6 + 1 + 8 = 15')], 'babloo noor', reel=False)
+# the pay-off, with no voice: all eight lines light up, one after another
+LINES = [(0, 1, 2), (3, 4, 5), (6, 7, 8), (0, 3, 6), (1, 4, 7), (2, 5, 8), (0, 4, 8), (2, 4, 6)]
+teach(EP, 'eight', [], [(0.4 + 2.5 * i, 0, MG('276951438', ring=r, total='15'), ' + '.join('276951438'[c] for c in r) + ' = 15') for i, r in enumerate(LINES)],
+      'babloo noor', dur=21.5, reel=False)
 finish(EP, ['e1', 'e2', 'e3'], 'h', 'z', 'noor dadi', 'shop', at={'noor': 210, 'dadi': 490}, props=BOX('276951438', lid=1.0))
