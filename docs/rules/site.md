@@ -209,7 +209,7 @@ The founder's rules for waysofwise.com. Keep them when changing any page, API or
 - It is private: never show one viewer's feedback to another. Ask for no personal details; the sender's email reaches the
   admin page only when they tick "You may reply". Database: `supabase/029_feedback.sql`.
 - **Each new message also becomes a customer ticket in the WonderApps portal** (the founder, 2026-12-29), while `app_settings.customer_tickets` is on.
-  The founder agreed to its wording on `/privacy` that day; members from before are told by the one line on Home (`tickets_note`). The person is thanked first and never waits for the portal. Only `send-email` (`handOver`) sends it, with
+  The founder agreed to its wording on `/privacy` that day; members from before are told by the one-line bar on Home (`tickets_note`). The person is thanked first and never waits for the portal. Only `send-email` (`handOver`) sends it, with
   a random reference, the kind, the text, the time and a link to our admin page: never a name, email or user id. What fails is tried again with the next
   message or the daily "Site awake" job, for 7 days, then the admins get an alert. A deleted message or account sends "forget", which is
   never given up (`supabase/046_customer_tickets.sql`). `journeys.yml` tests all of this.
@@ -267,8 +267,10 @@ The founder's rules for waysofwise.com. Keep them when changing any page, API or
   such as which stories were watched. Name and email stay empty for accounts that joined with Google only until that member agrees:
   Google allows only the uses `/privacy` names, and a new use needs a yes first.
 - The founder, 2026-12-29: "Update privacy notice with minimum words required". **Every privacy note to members is one short line with the link**, now and later (the founder, 2026-12-29: "Keep the short
-  version only"); details go on `/privacy`. `privacyask.js` shows one card on Home, one line, never two. It asks Google members (behind the grown-up sum) and Account can
-  change the answer; others who joined before are told once. The question links to `/privacy#google-use`, the sentence on how their name and email are used: the line doesn't say it, so keep that sentence plain. `supabase/044_privacy_answers.sql` saves the answer, the date and the page's date. Saying no
+  version only"); details go on `/privacy`. `privacyask.js` shows it as **a bar at the bottom of Home that looks like a cookie notice, worded as a statement, not a question**
+  (the founder, 2026-12-29: "show this pop-up at the bottom of the page, similar to how the cookies pop-up appear", "without a question mark"): "Please agree to our updated privacy page.", or "We've updated our privacy page." with OK. Never two. It never darkens or blocks the page, and sits above a phone's tabs.
+  Only the agree button is a yes: closing the bar, or "No, thank you", isn't, and the stories stay open either way. It asks Google members (behind the grown-up sum) and Account can
+  change the answer; others who joined before are told once. The line for Google members links to `/privacy#google-use`, the sentence on how their name and email are used: the line doesn't say it, so keep that sentence plain. `supabase/044_privacy_answers.sql` saves the answer, the date and the page's date. Saying no
   changes nothing else. When `/privacy` changes so that members must be asked again, change its date and `privacy_page()` together. No email goes out for this.
 - `counted_members` says who counts, for these views and `/api/stats`: a confirmed account that isn't an admin, a test address or one of our
   own (all three: `left_out`). Our own go in `excluded_accounts` (ids) or `own_addresses` (LIKE patterns), straight in the database, never in a file. A new series also goes in `counted_watching`.

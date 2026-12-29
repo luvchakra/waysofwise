@@ -124,6 +124,10 @@ server.listen(0, async () => {
   await p.locator('[name=kind]').first().focus(); await key('ArrowRight'); await key('Enter'); ok('OK picks "A problem"', await p.evaluate(() => document.querySelector('[name=kind]:checked').value) === 'issue', await at());
   for (let i = 0; i < 8 && (await at()).id !== 't'; i++) await key('ArrowDown'); ok('down reaches the message', (await at()).id === 't', await at());
   for (let i = 0; i < 4 && (await at()).id !== 'go'; i++) await key('ArrowDown'); ok('and then Send', (await at()).id === 'go', await at()); await shot('feedback-send');
+  /* the bar about the privacy page (privacyask.js) keeps the highlight inside it */
+  await p.route('**/sb/**my_account', r => r.fulfill({json: {signed_in: true, privacy: 'ask'}})); await p.goto(O + '/'); await is('the privacy bar starts on "No, thank you"', () => document.activeElement.dataset.agree === 'no'); await shot('privacy');
+  await key('ArrowLeft'); ok('left reaches "Yes, I agree"', await p.evaluate(() => document.activeElement.dataset.agree) === 'yes', await at()); await key('Enter'); await is('OK asks the grown-up sum', () => !!document.activeElement.closest('.gt'));
+  for (let i = 0; i < 2; i++) await p.evaluate(() => wotwBack()); await is('Back returns to the bar', () => !!document.activeElement.closest('.pask button')); await p.evaluate(() => wotwBack()); await is('and Back again closes it, still on Home', () => !document.querySelector('.pask') && location.pathname === '/'); await p.unroute('**/sb/**my_account');
   await p.goto(O + '/?out=1'); await is('signed out: the highlight starts on "I have an account"', () => document.activeElement.classList.contains('si')); await shot('welcome');
   await key('Enter'); await is('OK opens the log-in page on the email box', () => location.pathname === '/account' && document.activeElement.id === 'email'); await shot('login');
   await p.keyboard.type('a@b.co'); await key('ArrowDown'); ok('down goes on to the password', (await at()).id === 'pw', await at());

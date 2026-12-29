@@ -25,7 +25,9 @@ for (const path of ['/api/video?id=ep01', '/api/paywall?check=1', '/api/stats'])
 test('every episode list can be read, and a newest episode has a page to share', async ({ask}) => {
   for (const list of ['episodes', 'vedas', 'science', 'sci', 'eng', 'comp', 'num', 'mon']){
     const r = await ask(`/${list}.json`); expect(r.status(), list).toBe(200);
-    const live = (await r.json()).filter(e => e.video); expect(live.length, list).toBeGreaterThan(0);
+    const all = (await r.json()).filter(e => e.video), out = e => !e.added || Date.parse(e.added) <= Date.now();   // later ones wait for their Sunday
+    const live = all.filter(out), later = all.find(e => !out(e) && Date.parse(e.added) > Date.now() + 36e5); expect(live.length, list).toBeGreaterThan(0);
+    if (later) expect((await ask('/e/' + later.id)).status(), later.id + ' is not out yet').not.toBe(200);
     if (list !== 'episodes' && list !== 'mon') continue;   // one page makes them all: the first and the last list are enough
     const e = await ask('/e/' + live.at(-1).id); expect(e.status(), list).toBe(200); expect(await e.text(), list).toContain('og:image');
   }
