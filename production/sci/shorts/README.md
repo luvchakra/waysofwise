@@ -2,7 +2,7 @@
 
 About two minutes, one narrator, one animal built problem by problem. Science season 4, ids sci31 on: gecko, camel, giraffe, owl, you, elephant, penguin, woodpecker, spider, dolphin, tortoise.
 
-- **Voice (Kunal, 2026-12-23): Heart, acted, with a bit of a smile.** One narrator, no character voices, no ElevenLabs credits.
+- **Voice (the founder, 2026-12-23): Heart, acted, with a bit of a smile.** One narrator, no character voices, no ElevenLabs credits.
   Kokoro makes Heart but cannot act, so `act.py` lets Chatterbox speak in her sound from a short cheerful clip (`ref_smile.wav`).
 - **Tone:** excited and curious, talking to the child who is watching. Each line starts with a mood (`[excited]`, `[curious]`,
   `[warm]`, `[hush]`). Ask the child questions and leave a pause to answer.

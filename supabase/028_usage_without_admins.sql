@@ -1,5 +1,5 @@
 -- The Ways of the Wise: leave admins out of Admin -> Usage (and its Planning numbers). Safe to run more than once.
--- Kunal 2026-12-19: "in this analysis, don't include activities from admin emails".
+-- The founder 2026-12-19: "in this analysis, don't include activities from admin emails".
 -- An admin is a profile with is_admin = true (the same rule as public.is_admin()). Every table the two reports read
 -- (watch_progress, activity_days, shares, share_opens, profiles, entitlements, auth.users, auth.identities) is read
 -- through a filter that drops rows belonging to an admin, so viewers, minutes, plays, finished episodes, new accounts,

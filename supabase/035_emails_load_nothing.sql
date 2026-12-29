@@ -1,5 +1,5 @@
 -- The Ways of the Wise: emails load nothing from the web, so no mail app hides pictures behind a "Show images" warning
--- (Kunal, 2026-12-25). The logo picture in every template becomes the name in styled text, in the defaults and in saved
+-- (the founder, 2026-12-25). The logo picture in every template becomes the name in styled text, in the defaults and in saved
 -- templates, and a template that would load something can't be saved. Safe to run more than once.
 
 create or replace function pg_temp.wotw_no_pictures(h text) returns text language sql immutable as $f$

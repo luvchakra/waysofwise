@@ -1,4 +1,4 @@
--- 041: the list of emails the site sends its owner, for the WonderApps portal (Kunal, 2026-12-27). Safe to run more than once.
+-- 041: the list of emails the site sends its owner, for the WonderApps portal (the founder, 2026-12-27). Safe to run more than once.
 -- * Who gets those emails is set in the portal; send-email asks it before each one and falls back to public.admin_emails.
 -- * Once a day the "Site awake" job asks send-email to tell the portal which emails there are. claim_email_list() (service role only)
 --   gives the starting addresses, once an hour at most, so forged calls can't flood the portal.

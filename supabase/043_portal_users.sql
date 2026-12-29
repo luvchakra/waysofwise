@@ -1,4 +1,4 @@
--- 043: the list of accounts the WonderApps portal shows its owner (Kunal, 2026-12-29). Safe to run more than once.
+-- 043: the list of accounts the WonderApps portal shows its owner (the founder, 2026-12-29). Safe to run more than once.
 -- * One row per grown-up's account, the same accounts as the totals (counted_members in 042). Read live; the portal keeps no copy.
 -- * Never here: passwords, codes, links, IP addresses, what someone wrote, or anything about a child, such as which stories were watched.
 --   Not stored is null, or no label in details.

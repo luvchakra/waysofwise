@@ -1,6 +1,6 @@
 -- More than one worker token at a time: each Claude session that runs media jobs can add its own token
 -- (hash only) without replacing the token another session is still using. worker_access (011) keeps working.
--- Kunal's off switch (Admin > Voices, admin_worker_off) now clears every token. Safe to run more than once.
+-- The founder's off switch (Admin > Voices, admin_worker_off) now clears every token. Safe to run more than once.
 
 create table if not exists public.worker_tokens (
   token_hash text primary key,

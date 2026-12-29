@@ -1,4 +1,4 @@
-/* The "Full text" download, made on request (Kunal, 2026-12-25: "Don't have those copies ready-made for the admin. Just make
+/* The "Full text" download, made on request (the founder, 2026-12-25: "Don't have those copies ready-made for the admin. Just make
    them on request"). Admin page only. The device that asks makes it: the episode is fetched once, the player's words (series,
    season and episode, title, moral) are drawn onto every frame, and the result is saved. Nothing is stored in R2, and the sound
    is copied as it is.

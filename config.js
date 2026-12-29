@@ -101,7 +101,7 @@ window.WOTW = {
      "flag": "<key>" in its series list is shown only to admins until that flag is on; a flag the database doesn't
      know, or can't be asked about, counts as off. /api/video applies the same rule, so this only decides the lists.
      C.shown(list) -> Promise of the episodes this viewer may see; admins get every one, flagged-off ones marked flagOff.
-     An episode whose "added" time is still to come is hidden the same way until that moment (Sunday releases: Kunal,
+     An episode whose "added" time is still to come is hidden the same way until that moment (Sunday releases: the founder,
      2026-12-28, "every Sunday morning 10 am"); it needs no flag, and admins see it marked flagOff and dueAt. */
   var FLAGS = null;
   C.flags = function(){
@@ -131,7 +131,7 @@ window.WOTW = {
     return age >= -36e5 && age < C.NEW_DAYS * 864e5;
   };
   /* What a season is called on the site. The series that follow the school classes call theirs Basic, Intermediate and Advanced
-     (Kunal, 2026-12-23); the others say "Season 1". Links, ids and the "season" field in the lists stay numbers.
+     (the founder, 2026-12-23); the others say "Season 1". Links, ids and the "season" field in the lists stay numbers.
      C.epTag is the short form on small labels: "S1 E4", or "Basic E4". */
   var BIA = ['Basic', 'Intermediate', 'Advanced'];
   C.LEVELS = {sci: BIA.concat('How Nature Built It'), eng: BIA, comp: BIA, num: BIA.concat('Sunday Stories'), mon: BIA};
@@ -139,7 +139,7 @@ window.WOTW = {
   C.epTag = function(series, s, ep){ return ((C.LEVELS[series] || [])[s - 1] || 'S' + s) + ' E' + ep; };
   /* Age guide (2026-12-25): the age a story is made for, and up, per season or level; a season not listed takes the last one.
      School levels: the lowest class on the series page + 3, two years ahead of the class itself (Class 1 = age 6), because a
-     story is easier than the lesson (Kunal, 2026-12-25: "age shown could be lower"). The others go by how hard the story is to follow
+     story is easier than the lesson (the founder, 2026-12-25: "age shown could be lower"). The others go by how hard the story is to follow
      and the feelings in it: Whisker's later seasons touch on loss and growing old. It is our own advice, not an official rating.
      Explained to parents on /parents#ages. AGE_BANDS are the buttons on /search: each story sits in exactly one, by its starting age. */
   C.AGES = {whisker: [2, 3], vedas: [5], science: [5], eng: [4, 9, 12], sci: [6, 9, 12, 3], comp: [4, 9, 12], num: [4, 9, 12, 4], mon: [4, 9, 12]};
@@ -213,7 +213,7 @@ window.WOTW = {
       els[i].style.cssText = 'display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:3px 10px;border-radius:99px;vertical-align:middle;font:700 12.5px/1.3 Inter,sans-serif;color:' + T.c + ';background:rgba(255,255,255,.06);border:1px solid ' + T.c + '55';
     }
   }
-  /* The bright "Feedback / complaints" button (Kunal, 2026-12-26 and 29), for signed-in viewers: floating at the bottom right of every browsing page, in the
+  /* The bright "Feedback / complaints" button (the founder, 2026-12-26 and 29), for signed-in viewers: floating at the bottom right of every browsing page, in the
      top bar on a TV, and beside the video on a wide screen (there it attaches the story). Admin -> Feedback switches it off for everyone.
      The last answer is kept on the device, so the button doesn't jump in or out; only a clear "no" hides it. */
   var FB_KEY = 'wotw.fbtn', FB_ICON = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 01-8 8H4l2-3.2A8 8 0 1121 12z"/><path d="M9 10.5h8M9 14h5"/></svg>';
@@ -282,7 +282,7 @@ window.WOTW = {
   document.write('<link rel="stylesheet" href="/tv.css"><script src="/tv.js"><\/script>');
 })();
 
-/* The player opens on top of the page that was tapped, in a frame, instead of replacing it (Kunal, 2026-12-26: a video "should
+/* The player opens on top of the page that was tapped, in a frame, instead of replacing it (the founder, 2026-12-26: a video "should
    always open automatically in unmuted state"). A browser allows sound only after a tap, and Firefox forgets the tap when the
    page changes, so there every story opened silent. The address, Back, Forward and refresh work as for a page of its own.
    In the frame, a link to another season or series opens a new frame here and all others leave it. Not on a TV (its app allows sound), nor on an
@@ -344,7 +344,7 @@ window.WOTW = {
 })();
 
 /* No internet: the browsing pages (Home and the series pages) have nothing that plays, so a signed-in viewer goes straight
-   to the saved videos in Library (Kunal, 2026-12-23). Checked when such a page opens, when the app comes back to the front,
+   to the saved videos in Library (the founder, 2026-12-23). Checked when such a page opens, when the app comes back to the front,
    and when the connection drops while it is open. sw.js does the same when a page can't be fetched at all. The player is left
    alone: it plays saved episodes, and pauses and carries on by itself for the others. Not on a TV (nothing is saved there). */
 (function(){

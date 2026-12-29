@@ -1,4 +1,4 @@
--- The Ways of the Wise: email the admins when something breaks on the site (Kunal, 2026-12-24). Safe to run more than once.
+-- The Ways of the Wise: email the admins when something breaks on the site (the founder, 2026-12-24). Safe to run more than once.
 -- * The pages (config.js) and the server functions (lib/alert.js) tell the send-email Edge Function, which asks
 --   claim_error_alert() whether to mail it. Each problem goes out at most once in 24 hours, and at most 5 different
 --   ones from browsers and 5 from the server, so nobody can flood the mailbox with made-up errors.
