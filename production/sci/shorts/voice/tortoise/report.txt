@@ -1,0 +1,31 @@
+
+all lines:
+c1_0           excited  words 1.00 happy 0.25 pitch 293 4.41 s | Bonk! Look! A mango fell on his head! Oh no, he's as soft as dough! | Bonk! Look! A mango fell on his head. Oh no, he's as soft as dough!
+c2_0           curious  words 1.00 happy 0.67 pitch 304 1.23 s | Can you see who is coming? | Can you see who is coming?
+c2_1           warm     words 1.00 happy 0.26 pitch 255 2.05 s | It's a very, very hungry fox. | It's a very, very hungry fox.
+cliffhanger_0  excited  words 1.00 happy 0.20 pitch 263 2.34 s | Quick! Can you fix him, before the fox gets here? | Quick, can you fix him before the fox gets here?
+t1_0           excited  words 1.00 happy 0.97 pitch 275 1.81 s | Ooh, let's build a tortoise! | Ooh, let's build a tortoise!
+f1_0           warm     words 1.00 happy 0.30 pitch 253 1.88 s | Hmm. He has nowhere to hide. | Hmm, he has nowhere to hide.
+f1_1           curious  words 1.00 happy 0.52 pitch 219 0.79 s | What would you give him? | What would you give him?
+f2_0           excited  words 0.97 happy 0.87 pitch 272 3.15 s | An umbrella? Uh-oh! Oh no, it's flying away! | An umbrella?  Uh oh.  Oh no, it's flying away!
+f3_0           excited  words 1.00 happy 0.63 pitch 306 2.4 s | So let's give him a shell, as strong as a roof! | So let's give him a shell, as strong as a roof.
+f3_1           warm     words 1.00 happy 0.36 pitch 266 2.49 s | And guess what? It's made from his own bones. | And guess what? It's made from his own bones.
+f4_0           excited  words 1.00 happy 0.02 pitch 285 2.21 s | Knock, knock, knock! Can you knock on the floor? | Knock, knock, knock. Can you knock on the floor?
+n1_0           hush     words 0.99 happy 0.27 pitch 308 4.32 s | Shh! The fox is here. But his nose is still outside! What would you do? | Shh, the fox is here, but his nose is still outside.  What would you do?
+n3_0           excited  words 1.00 happy 0.39 pitch 282 3.18 s | Pull in your head! Pull in your legs! And shut the door! | Pull in your head, pull in your legs, and shut the door.
+n4_0           warm     words 0.99 happy 0.67 pitch 243 3.06 s | Sniff, sniff. Nobody home. Bye bye, fox! | Sniff, sniff, nobody home.  Bye-bye, Fox.
+q1_0           curious  words 1.00 happy 0.37 pitch 236 1.89 s | Can he take his shell off, like a coat? | Can he take his shell off, like a coat?
+q1_1           warm     words 1.00 happy 0.43 pitch 243 2.65 s | No! It grows with him, all his life. | No, it grows with him all his life.
+s1_0           warm     words 1.00 happy 0.03 pitch 253 2.43 s | Now he is hungry. But he has no teeth! | Now he is hungry, but he has no teeth.
+s2_0           excited  words 0.99 happy 0.46 pitch 268 2.22 s | So let's give him a beak! Snip, snip, snip! | So let's give him a beak.  Snip, snip, snip.
+g1_0           excited  words 1.00 happy 0.87 pitch 297 1.65 s | Uh-oh! He's upside down! | Uh oh, he's upside down.
+g1_1           curious  words 1.00 happy 0.42 pitch 266 1.16 s | How can he get up again? | How can he get up again?
+g2_0           excited  words 1.00 happy 0.23 pitch 261 3.57 s | Stretch your neck, and push! Rock, and rock, and flop! | Stretch your neck and push, rock and rock and flop.
+r1_0           excited  words 1.00 happy 0.28 pitch 247 5.49 s | A shell like a roof! A head that hides! A beak that goes snip! And a neck that pushes! | a shell like a roof, a head that hides, a beak that goes snip, and a neck that pushes.
+r2_0           excited  words 1.00 happy 0.20 pitch 295 1.63 s | And you just built a tortoise! | and you just built a tortoise.
+h1_0           hush     words 1.00 happy 0.60 pitch 254 1.18 s | Do you want to know a secret? | Do you want to know a secret?
+h1_1           warm     words 1.00 happy 0.16 pitch 245 1.27 s | Nobody built him in a day. | Nobody built him in a day.
+h1_2           warm     words 1.00 happy 0.21 pitch 226 2.43 s | Nature took millions and millions of years. | Nature took millions and millions of years.
+h2_0           warm     words 1.00 happy 0.16 pitch 245 2.72 s | When it's all too loud, he goes inside for a little while. | When it's all too loud, he goes inside for a little while.
+h2_1           warm     words 1.00 happy 0.37 pitch 263 1.03 s | You can do that, too. | You can do that too.
+h2_2           warm     words 1.00 happy 0.57 pitch 233 2.41 s | And when you peep out, little one, I'll be right here. | And when you peep out little one, I'll be right here.
