@@ -40,6 +40,21 @@ them curious. It should be fun and not very serious." Titles that were already f
 | s4e05 | The Man Under the Cart | Shhh... the cleverest man in town is under there! |  | The wisest man in the land was under a cart, and he couldn't be bought. Wisdom hides in unexpected places; ask humbly, and listen. |
 | s4e06 | **Where Did the Salt Go?** | You can't see it. Now take a tiny sip! | The Magic Glass of Water | The Salt in the Water · You can't see the salt, but it's in every drop. You can't see the seed's essence, but a whole banyan stands on it. Tat tvam asi: you are that. |
 | s4e07 | The Mystery Spirit | Huff, puff! Who can burn one blade of grass? |  | Agni couldn't burn one blade of grass on his own. Every power comes from somewhere, so say thank you to everyone who made it happen. |
+| s5e01 | The Partridge Problem | Peck, peck, peck! Who picked up the lesson? |  | new |
+| s5e02 | Who Let a Fish in the Bathtub? | Glug! Would he fit in your bathtub? |  | The Fish That Grew |
+| s5e03 | Don't Be Greedy, Bro | Eleven sweets. Is that just 'some'? |  | new |
+| s5e04 | Uh-Oh! Baby Has to Give a Speech | Psst! Homework, even on the last day? |  | Graduation Day |
+| s5e05 | Five Layers of Baby | One box is empty. Or is it? |  | new |
+| s5e06 | Did Bhulu Bite Somebody? | Look at his ears! One up, one down. |  | Lead Me From Fake to Real |
+| s5e07 | Who Won a Thousand Cows? | Moo! What would you ask to win them? |  | The Cow Prize Debate |
+| s5e08 | What Did the Thunder Say? | Da... da... da... What did you hear? |  | Da Da Da |
+| s5e09 | Where Is Bhulu? | Biscuits, Bhulu! Biscuits! |  | The Boy Who Argued With Death |
+| s6e01 | Mother Earth's Biggest Fan | Shh! Whose big footprints are these? |  | new |
+| s6e02 | Who Started the Fish Fight? | Fish or goat? Uh-oh, don't say it out loud! |  | Family Group Chat Peace Treaty |
+| s6e03 | Who Broke Ma's Money Plant? | Is your tummy telling you something? |  | Varuna Is the Third Person in the Room |
+| s6e04 | Achoo! Call the Plant Doctor | Ah... ah... choo! Who's got a leaf for that? |  | The Plant Doctors |
+| s6e05 | Can I Have Five More Minutes? | Tick, tock! Can a pigeon eat your cake? |  | What Is Time? |
+| s6e06 | Crash! Who Hit the Window? | Knock, knock. It was me. |  | Truth Alone Wins |
 
 ## The Ways of Superstitions
 
