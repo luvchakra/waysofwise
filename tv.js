@@ -17,7 +17,7 @@
  const seen = el => { const r = el.getBoundingClientRect(); return r.width > 1 && r.height > 1 && (!el.checkVisibility || el.checkVisibility({visibilityProperty: true})); };
  const typing = el => !!el && el.matches('input:not([type=checkbox]):not([type=radio]),textarea');
  // an open menu, sheet or dialog keeps the highlight inside it
- const LAYERS = '.lgm,.sheet.on,.drawer.on,#wotw-hint,.pask.pop,.ws:not([hidden])';
+ const LAYERS = '.lgm,.sheet.on,.drawer.on,#wotw-hint,.pask.bar,.ws:not([hidden])';
  const layer = () => [...D.querySelectorAll(LAYERS)].filter(seen).pop();
  const spots = root => [...(root || D).querySelectorAll(FOCUS)].filter(seen);
 
