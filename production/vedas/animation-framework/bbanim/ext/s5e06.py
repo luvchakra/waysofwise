@@ -46,7 +46,7 @@ def video(mark=None):
     """A CCTV frame: sunny street, a gate, the dog jumping at a man's ankle. Timestamp bottom-left.
     mark: None | 'date' | 'shadow' | 'collar' draws a yellow detective circle on that clue."""
     o = [f'<rect width="{W}" height="{H}" fill="#151320"/>',
-         f'<text x="405" y="560" {F8} font-size="34" fill="#ff6b6b">● FORWARDED MANY TIMES</text>',
+         f'<text x="405" y="560" {F8} font-size="34" fill="#ff6b6b">FORWARDED MANY TIMES</text>',
          # the video frame
          f'<rect x="60" y="600" width="690" height="560" rx="10" fill="#cfe7f5" stroke="#0d0b12" stroke-width="8"/>',
          f'<rect x="64" y="900" width="682" height="256" fill="#c8b89a"/>',

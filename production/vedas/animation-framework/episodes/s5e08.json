@@ -579,7 +579,8 @@
      "tts": "[mystery]The asuras heard dayadhvam. Be kind. [sad]Because they were cruel. [warm]And each time, Prajapati said: Om. You have understood.",
      "pause": 0.8
     }
-   ]
+   ],
+   "art": true
   },
   {
    "bg": "s5e08_three",
@@ -627,6 +628,12 @@
      "mood": "whisper",
      "pause": 0.8
     }
+   ],
+   "art": [
+    0,
+    0.1,
+    1,
+    0.8
    ]
   },
   {

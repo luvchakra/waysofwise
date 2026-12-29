@@ -33,7 +33,8 @@
      "mood": "small",
      "pause": 0.8
     }
-   ]
+   ],
+   "art": true
   },
   {
    "bg": "s6e02_wall",
@@ -203,7 +204,8 @@
      "sfx": "sting",
      "pause": 1.0
     }
-   ]
+   ],
+   "art": true
   },
   {
    "bg": "living",
@@ -615,7 +617,8 @@
      "sfx": "twinkle",
      "pause": 1.0
     }
-   ]
+   ],
+   "art": true
   },
   {
    "bg": "s6e02_lunch",

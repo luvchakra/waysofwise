@@ -75,6 +75,26 @@ def bg_image(name):
     png = cairosvg.svg2png(bytestring=B.SCENES[name]().encode())
     return Image.open(io.BytesIO(png)).convert("RGB")
 
+ART_TOP, ART_W, ART_H = 0.285, 0.86, 0.68     # card: top, widest, tallest (parts of the frame)
+@functools.lru_cache(maxsize=None)
+def art_image(name, part=(0, 0, 1, 1)):
+    """"art": true on a shot (2026-12-29): a chart, phone or sign with words of its own. The whole drawing is shown as a
+    card BELOW the caption band, so captions never cover its heading and nothing is cut off at the sides.
+    "art": [x0, y0, x1, y1] shows only that part of the drawing, larger (for a small picture on an empty background)."""
+    im = bg_image(name); W, H = im.size
+    vw, vh = W / 1.125, H / 1.125; ox, oy = (W - vw) / 2, (H - vh) / 2          # what the camera shows at zoom 1
+    back = ImageEnhance.Brightness(im.filter(ImageFilter.GaussianBlur(W * 0.05))).enhance(0.55)
+    px = [int(part[0] * W), int(part[1] * H), int(part[2] * W), int(part[3] * H)]; im = im.crop(px)
+    k = min(vw * ART_W / im.width, vh * ART_H / im.height); w, h = int(im.width * k), int(im.height * k); x, y = int(ox + (vw - w) / 2), int(oy + vh * ART_TOP)
+    r, b = int(W * 0.03), max(3, int(W * 0.007))
+    d = ImageDraw.Draw(back); d.rounded_rectangle([x - b, y - b, x + w + b, y + h + b], r + b, fill=(246, 238, 224))
+    m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).rounded_rectangle([0, 0, w - 1, h - 1], r, fill=255)
+    back.paste(im.resize((w, h), Image.LANCZOS), (x, y), m)
+    return back
+def shot_bg(sh, name):
+    a = sh.get("art")
+    return bg_image(name) if not a else art_image(name) if a is True else art_image(name, tuple(a))
+
 @functools.lru_cache(maxsize=512)
 def sprite(who, expr, talk, blink, prop, scale):
     svg = C.CHARS[who](expr, talk=talk, blink=blink, prop=prop)
@@ -145,6 +165,7 @@ def shot_caption_top(seg, shot_dur):
     hs = [im.height for (bt, d, b) in seg["beats"] if b.get("say") for im, _, _ in caption_pages(b.get("who", "narr"), b["say"])]
     if not hs: return None
     box_h = max(hs)
+    if sh.get("art"): seg["_slot"] = ("top", SC.SLOTS[0][1] + 4, 0.0); return SC.SLOTS[0][1] + 4
     t = shot_dur * 0.5
     full = render_shot_frame(seg, t, shot_dur, captions=False, edge_dip=False)
     bare = render_shot_frame(dict(seg, nochars=True), t, shot_dur, captions=False, edge_dip=False)
@@ -238,10 +259,10 @@ def render_shot_frame(seg, t, shot_dur, captions=True, edge_dip=True, both=False
     if seg.get("nochars"): cast = {}
     p = t / max(shot_dur, 0.01)
     # background (+ cross-fade to lit variant if lights_on fx)
-    bg = bg_image(sh["bg"]).copy()
+    bg = shot_bg(sh, sh["bg"]).copy()
     if "swap_bg" in fx:
         name, at = fx["swap_bg"]; a = max(0, min(1, (t - at) / 1.2))
-        if a > 0: bg = Image.blend(bg, bg_image(name), a)
+        if a > 0: bg = Image.blend(bg, shot_bg(sh, name), a)
     dark = float(sh.get("dark", 0))
     if "dark" in fx:
         v, at = fx["dark"]; k = max(0, min(1, (t - at) / 0.25)); dark = dark + (v - dark) * k
@@ -262,6 +283,7 @@ def render_shot_frame(seg, t, shot_dur, captions=True, edge_dip=True, both=False
                 d.line([(x0, y0), (x0 + 70, y0 - 36)], fill=(255, 255, 255, int(200 * (1 - k))), width=3)
     # camera (zoom, cx, cy) interpolated with ease
     c0, c1 = sh.get("cam", [[1, .5, .5], [1.04, .5, .5]])
+    if sh.get("art"): c0, c1 = [1, .5, .5], [1.015, .5, .5]      # no big zoom: the card stays below the captions, whole
     e = 0.5 - 0.5 * math.cos(math.pi * p)
     z, cx, cy = [a + (b - a) * e for a, b in zip(c0, c1)]
     cw, ch = B.W / (z * 1.125), B.H / (z * 1.125)
@@ -422,6 +444,21 @@ def main(ep_path, out, workers=4, only=None):
     for L_, o_ in ((lst, out), (lstc, clean_out)):
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", L_] + ain + amap +
                        ["-shortest", "-movflags", "+faststart", o_], check=True)
+    # A rare AAC spike can pop up above full scale although the mix is limited (S5E4, 2026-12-29: +3.6 dB). Measure the
+    # finished file and, if it does, encode the sound again a little differently (picture untouched).
+    def peak(f):
+        e = subprocess.run(["ffmpeg", "-hide_banner", "-i", f, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
+        return float(e.rsplit("Peak:", 1)[1].split()[0])
+    if not ext_audio:
+        for vol, rate in (("0.97", "192k"), ("0.9", "192k"), ("0.8", "224k")):
+            pk = peak(out)
+            if pk <= -0.2: break
+            print(f"true peak {pk} dB: sound encoded again at volume {vol}")
+            for o_ in (out, clean_out):
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", o_, "-i", ain[1], "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                                "-af", f"volume={vol}", "-c:a", "aac", "-b:a", rate, "-shortest", "-movflags", "+faststart", o_ + ".tmp.mp4"], check=True)
+                os.replace(o_ + ".tmp.mp4", o_)
+        print("true peak", peak(out), "dB")
     print("wrote", out, "and", clean_out)
     from .audiocheck import audiocheck      # 2026-12-12: catch silent stretches (S3E4 bug) before anything is published
     bad = audiocheck(out)

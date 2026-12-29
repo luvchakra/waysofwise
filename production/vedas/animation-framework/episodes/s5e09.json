@@ -278,7 +278,8 @@
      "sfx": "sting",
      "pause": 1.0
     }
-   ]
+   ],
+   "art": true
   },
   {
    "bg": "s5e09_gate",
@@ -454,7 +455,8 @@
      "tts": "[wonder]He said no to elephants. [proud]Aura.",
      "pause": 0.8
     }
-   ]
+   ],
+   "art": true
   },
   {
    "bg": "s5e09_ratha",
@@ -496,6 +498,12 @@
      "tts": "[laugh]That's the point. Five Bhulus, all pulling different ways. [sure]Loose reins, and the chariot ends up in a ditch.",
      "pause": 0.8
     }
+   ],
+   "art": [
+    0,
+    0.3,
+    1,
+    1
    ]
   },
   {

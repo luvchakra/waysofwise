@@ -420,7 +420,8 @@
      "mood": "tease",
      "pause": 1.0
     }
-   ]
+   ],
+   "art": true
   },
   {
    "bg": "s6e04_herbs",
