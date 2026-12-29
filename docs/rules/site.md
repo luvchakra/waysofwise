@@ -231,7 +231,7 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   `send-email` and through `recipients()`. "Site awake" sends that list to the portal every day (`supabase/041_email_list.sql`).
 
 ## Numbers for the WonderApps dashboard (2026-12-24)
-- `GET /api/stats` gives WonderApps' dashboard counts only: never a name, email, id or feedback text. The people counted are the same as in the portal's totals below.
+- `GET /api/stats` gives WonderApps' dashboard counts only: never a name, email, id or feedback text. The people counted are the same as in the portal's views below.
   `null` means "can't be counted", never 0. An episode watched is one play. "Planned" is episodes still to come: each series page's
   `SEASONS` minus what is live, so keep `SEASONS` right, one season per line. A new series also goes in `api/stats.js` and `vercel.json`.
 - Every request is signed (Ed25519, 5 minutes at most). The Supabase function `supabase/functions/stats` checks it against its secret
@@ -247,15 +247,18 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
 - Links we place ourselves carry `utm_source`, `utm_medium` and `utm_campaign` (lower case, a-z 0-9 -, at most 40 characters, never a person or
   code): invites `email/invite/pilot`, a video's description `youtube/video/<episode id>`, a profile `instagram/profile/bio`. Share links
   stay clean ("Look and feel"): `/e/...?r=` counts as `share/member/<episode id>` by itself. A new public page goes in the lists in `source.js` and the SQL.
-- WonderApps' portal reads totals only: `wonderapps_dashboard.new_members_by_source` and the views below. Keep the names; only add columns.
+- WonderApps' portal reads `wonderapps_dashboard.new_members_by_source` and the views below. Keep the names; only add columns.
 
-## Totals the WonderApps portal reads (2026-12-28)
+## What the WonderApps portal reads (2026-12-28, the list of accounts 2026-12-29)
 - Kunal: "connect the users numbers and all other data required, similar to other apps". `supabase/042_portal_totals.sql` has the views, in the
   schema `wonderapps_dashboard`: `daily_totals`, `active_accounts`, `totals_now`, `weekly_retention`, `signup_steps`. Totals and India days
-  only, never one account or a child. Something we don't record is left out or null, never 0.
+  only. Something we don't record is left out or null, never 0.
+- Kunal: "I want actually list of users with all the possible metadata". `users_list` (`supabase/043_portal_users.sql`) has one row per grown-up's account: name,
+  email, joining, last seen, plan and counts. **Never in it**: passwords, codes, links, IP addresses, what someone wrote, or anything about a child,
+  such as which stories were watched. `/privacy` says who sees it: change the two together.
 - `counted_members` says who counts, for these views and `/api/stats`: a confirmed account that isn't an admin, a test address or one of our
   own (all three: `left_out`). Our own go in `excluded_accounts` (ids) or `own_addresses` (LIKE patterns), straight in the database, never in a file. A new series also goes in `counted_watching`.
-- The portal's role `wonderapps_dashboard` can read those six views, `left_out_check` (must stay empty) and none of our tables. Its login and password are set straight in the
+- The portal's role `wonderapps_dashboard` can read those seven views, `left_out_check` (must stay empty) and none of our tables. Its login and password are set straight in the
   database, never in a file or a chat. A new function a visitor may start needs `revoke ... from public`, or that role can start it too.
 - Known limit: Supabase opens its own `net` schema (two tables, 12 functions that send web requests) to every role, and we can't close it.
 
