@@ -1,14 +1,15 @@
-/* The updated privacy page (Kunal, 2026-12-29). my_account().privacy says what to show (supabase/044_privacy_answers.sql):
-     ask    joined with Google only: may their name and email show in the owner's dashboard (users_list)? Until yes they stay out
-     tell   joined before the change with an email: told once, on Home
-     yes/no already answered: Account shows the answer and can change it
-   and tickets_note (supabase/046_customer_tickets.sql): one short note, with nothing to agree to, that feedback is shared with WonderApps.
-   Every answer goes through the grown-up sum in share.js, because children use the account too. Closing the card only puts
-   it off until the next visit. Nothing on the site depends on the answer. */
+/* The updated privacy page (the founder, 2026-12-29: "a single line", the link and the options). One card on Home, never two.
+   my_account() says what to show (supabase/044_privacy_answers.sql, 046_customer_tickets.sql):
+     privacy ask    joined with Google only: do they agree to the updated page? Until yes, name and email stay out of the owner's list (users_list)
+     privacy tell   joined before the change with an email: told once
+     tickets_note   hasn't been told yet that the page says feedback is shared with WonderApps: told once
+     privacy yes/no already answered: Account shows the answer in full and can change it
+   The question links to the sentence on /privacy that says how a Google member's name and email are used (#google-use): the line
+   itself doesn't, so keep that sentence plain. An answer goes through the grown-up sum in share.js, because children use the
+   account too. Closing the card only puts it off until the next visit. Nothing on the site depends on the answer. */
 (function(){
   const LATER = 'wotw.privacyask', WHY = 'This is about your account, so a grown-up needs to answer.';
-  const TICKETS = 'What you send in Feedback / complaints is now shared, without your name or email address, with WonderApps, who run this site.';
-  const LINK = '<a href="/privacy">Read the privacy page</a>';
+  const LINK = '<a href="/privacy#google-use">Read the privacy page</a>';
   let asked;
   const sum = () => window.WOTW_SHARE ? Promise.resolve() : asked = asked || new Promise((ok, no) => {
     const s = document.createElement('script'); s.src = '/share.js?v=20261227a'; s.onload = ok;
@@ -19,7 +20,7 @@
     if (document.getElementById('pa-css')) return;
     const s = document.createElement('style'); s.id = 'pa-css';
     s.textContent = '.pask{position:relative;margin:14px var(--pad,16px);padding:18px 18px 16px;border-radius:18px;background:rgba(111,211,196,.12);border:1px solid rgba(111,211,196,.4);color:var(--ink,#f6eadb);text-align:left}' +
-      '.pask b{display:block;padding-right:36px;font:800 19px/1.25 "Baloo 2",Inter,sans-serif}.pask p{margin:6px 0 0;font-size:15px;line-height:1.5}.pask a{color:#8fe3d6}' +
+      '.pask b{display:block;padding-right:36px;font:800 19px/1.25 "Baloo 2",Inter,sans-serif}.pask p{margin:6px 0 0;font-size:15px;line-height:1.5}.pask .one{margin:0;padding-right:36px;font-weight:600;font-size:16px}.pask a{color:#8fe3d6}' +
       '.pask .bs{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.pask .bs button{min-height:46px;padding:8px 20px;border:2px solid #6fd3c4;border-radius:99px;background:transparent;color:#fff;font:700 15px/1.2 Inter,system-ui,sans-serif;cursor:pointer}' +
       '.pask .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:inherit;font-size:18px;cursor:pointer}' +
       '.pask.acct{margin:14px 0}';
@@ -36,21 +37,16 @@
   const BUTTONS = '<div class="bs"><button type="button" data-agree="yes">Yes, I agree</button><button type="button" data-agree="no">No, thank you</button></div><p class="er" role="alert"></p>';
 
   function home(after, a){
-    const what = a && a.privacy, note = !!(a && a.tickets_note), told = () => { if (note) window.WOTW_PROG.rpc('tickets_told').catch(() => {}); };
-    if (note && what !== 'tell'){   // on its own, also under the question to Google members: that one asks something, this one doesn't
-      const n = card(`<b>A change to our privacy page</b><p>${TICKETS} ${LINK}</p><div class="bs"><button type="button">OK</button></div>`);
-      after.insertAdjacentElement('afterend', n); n.querySelector('button').addEventListener('click', () => { n.remove(); told(); });
-    }
-    if (what !== 'ask' && what !== 'tell') return;
+    const what = a && a.privacy, ask = what === 'ask', note = !!(a && a.tickets_note), told = () => { if (note) window.WOTW_PROG.rpc('tickets_told').catch(() => {}); };
+    if (!ask && what !== 'tell' && !note) return;
     try { if (sessionStorage.getItem(LATER)) return; } catch(e){}
-    const d = card((what === 'ask'
-      ? `<b>We have updated our privacy page</b><p>Do you agree to it, and to our team seeing your name and email address from Google in our private dashboard? The stories work the same either way. ${LINK}</p>${BUTTONS}`
-      : `<b>We have updated our privacy page</b><p>Our team can see each account's name, email address and activity totals in our private dashboard. ${note ? TICKETS + ' ' : ''}${LINK}</p><div class="bs"><button type="button" data-ok>OK</button></div>`)
+    const d = card((ask ? `<p class="one">We've updated our <a href="/privacy#google-use">privacy page</a>. Do you agree to it?</p>${BUTTONS}`
+      : '<p class="one">We\'ve updated our <a href="/privacy">privacy page</a>.</p><div class="bs"><button type="button" data-ok>OK</button></div>')
       + '<button type="button" class="x" aria-label="Ask me later">\u2715</button>');
     after.insertAdjacentElement('afterend', d);
     d.querySelector('.x').addEventListener('click', () => { d.remove(); try { sessionStorage.setItem(LATER, '1'); } catch(e){} });
-    const ok = d.querySelector('[data-ok]'); if (ok) ok.addEventListener('click', () => { d.remove(); save(true).catch(() => {}); told(); });
-    answers(d, v => { d.innerHTML = `<b>Thank you</b><p role="status">${v === 'yes' ? 'Your answer is saved.' : 'Our team will not see your name and email address there.'} You can change this any time on your <a href="/account">Account page</a>.</p>`; });
+    const ok = d.querySelector('[data-ok]'); if (ok) ok.addEventListener('click', () => { d.remove(); if (what === 'tell') save(true).catch(() => {}); told(); });
+    answers(d, () => { told(); d.innerHTML = '<p class="one" role="status">Saved. You can change this on your <a href="/account">Account page</a>.</p>'; });
   }
   /* Account: always there for someone who joined with Google, so an answer is as easy to take back as to give */
   function account(slot, a){
