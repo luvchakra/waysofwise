@@ -66,6 +66,7 @@ COVERS = {
     'ep46': (24, 40, 60, 1000, 1),         # Sultan dangles the bag
     'ep47': (8, 0, 60, 1000, 1),           # a rat as big as a goat
     'ep48': (138, 260, 380, 800, 1),       # the cushion bursts on the roof
+    'ep49': (11, 170, 330, 720, 0.8),       # a tiny light under the glass
 }
 
 

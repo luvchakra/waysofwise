@@ -81,6 +81,8 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   before, with its video already in R2: it stays hidden (lists, `/api/video`, share page; admins see it marked) and appears by itself at
   that moment. The line at the bottom of Home names the next Sunday and its series only when a story is waiting; otherwise it promises
   nothing, and never write "every week" by hand. Episodes already out are not pulled back. `added_guard.js` and `sunday_check.js` test it.
+- **One new episode a week in each series** (Kunal, 2026-12-29: "one per series"), about eight a week, within the ElevenLabs credits the plan
+  already has: buy nothing and keep 3,000 credits aside. When the credits don't reach, a series waits; never fill the gap with a shorter episode.
 - The red **NEW** tag shows for 7 days; only episodes added on/after 2026-12-19 (India) count (`C.NEW_SINCE`). Behind
   a flag, the 7 days start when the flag goes on.
 - **Feature flags: no flag on new episodes** (Kunal, 2026-12-19 15:53 UTC: "no need for feature flag for the new
@@ -96,7 +98,7 @@ Kunal's rules for waysofwise.com. Keep them when changing any page, API or datab
   classes: Science, English, Computers, Numbers and Money. Everywhere people see them: site, player, admin, Instagram and
   YouTube text, Full text downloads and the closing card. The names live in `config.js` `LEVELS`,
   `admin.html` (Full text) and each kit's `engine.py`. Links, ids and `"season"` in the lists stay numbers. New
-  stories and blurbs in these series don't say "Season 1". Science has a fourth one, the short films "How Nature Built It". Whisker, Vedas and Superstitions keep Season N.
+  stories and blurbs in these series don't say "Season 1". Science has a fourth one, the short films "How Nature Built It", and Numbers has a fourth one, "Sunday Stories" (`num31` on). Neither has a fixed number of episodes. Whisker, Vedas and Superstitions keep Season N.
 - **One round picture per series** (Kunal 2026-12-22): the leads together, `img/home/<page>.webp` from
   `production/home-cards/make_cards.py`, the same faces as on the share card. Used on the home cards, the shelf headings
   and the avatar at the top of the series page. Never an episode poster crop that hides the characters.

@@ -134,7 +134,7 @@ window.WOTW = {
      (Kunal, 2026-12-23); the others say "Season 1". Links, ids and the "season" field in the lists stay numbers.
      C.epTag is the short form on small labels: "S1 E4", or "Basic E4". */
   var BIA = ['Basic', 'Intermediate', 'Advanced'];
-  C.LEVELS = {sci: BIA.concat('How Nature Built It'), eng: BIA, comp: BIA, num: BIA, mon: BIA};
+  C.LEVELS = {sci: BIA.concat('How Nature Built It'), eng: BIA, comp: BIA, num: BIA.concat('Sunday Stories'), mon: BIA};
   C.seasonName = function(series, n){ return (C.LEVELS[series] || [])[n - 1] || 'Season ' + n; };
   C.epTag = function(series, s, ep){ return ((C.LEVELS[series] || [])[s - 1] || 'S' + s) + ' E' + ep; };
   /* Age guide (2026-12-25): the age a story is made for, and up, per season or level; a season not listed takes the last one.
@@ -142,7 +142,7 @@ window.WOTW = {
      story is easier than the lesson (Kunal, 2026-12-25: "age shown could be lower"). The others go by how hard the story is to follow
      and the feelings in it: Whisker's later seasons touch on loss and growing old. It is our own advice, not an official rating.
      Explained to parents on /parents#ages. AGE_BANDS are the buttons on /search: each story sits in exactly one, by its starting age. */
-  C.AGES = {whisker: [2, 3], vedas: [5], science: [5], eng: [4, 9, 12], sci: [6, 9, 12, 3], comp: [4, 9, 12], num: [4, 9, 12], mon: [4, 9, 12]};
+  C.AGES = {whisker: [2, 3], vedas: [5], science: [5], eng: [4, 9, 12], sci: [6, 9, 12, 3], comp: [4, 9, 12], num: [4, 9, 12, 4], mon: [4, 9, 12]};
   C.AGE_BANDS = [[2, 3, '2 to 3'], [4, 8, '4 to 8'], [9, 11, '9 to 11'], [12, 99, '12 and up']];
   C.ageFrom = function(series, n){ var a = C.AGES[series] || []; return a[(n || 1) - 1] || a[a.length - 1] || 0; };
   C.ageLabel = function(series, n){ var a = C.ageFrom(series, n); return a ? 'Ages ' + a + '+' : ''; };

@@ -100,6 +100,7 @@ them curious. It should be fun and not very serious." Titles that were already f
 | sci38 | Why Doesn't a Woodpecker Get a Headache? | Tap, tap, tap, tap! Try it on your knees. |  | new |
 | sci39 | Why Doesn't a Spider Get Stuck? | Wiggle, wiggle... somebody is at the door! |  | new |
 | sci40 | Can a Dolphin Sleep With One Eye Open? | One eye shut, one eye open. Can you do it? |  | new |
+| sci41 | Who Knocked on the Tortoise? | Knock, knock! Is anybody home? |  | new |
 
 ## The Ways of English
 
@@ -205,6 +206,7 @@ them curious. It should be fun and not very serious." Titles that were already f
 | num28 | **Round and Round with Aryabhata** | Gilli is stuck on the giant wheel. How high is she? |  | Planned as: Aryabhata's Wheel |
 | num29 | How Fast Is the Ball Right Now? | In no time at all, a ball goes nowhere. So is it standing still? |  |  |
 | num30 | Shunya Meets Ananta | What is the biggest number of all? |  |  |
+| num31 | Who Can Open Dadi's Box? | Psst! It only opens if you say fifteen. |  | new |
 
 ## The Ways of Money
 

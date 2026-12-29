@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="site.css">
-<script src="config.js?v=20261228a"></script>
+<script src="config.js?v=20261229a"></script>
 <script src="gate.js?v=20261227a" data-guard></script>
 <script src="auth.js?v=20261227a"></script>
 <script src="progress.js?v=20261225a"></script>
@@ -98,7 +98,7 @@ const SEASONS = [
  {n: 1, name: "Basic", theme: "Classes 3 to 6", eps: 10, plan: ["Is Dabba Alive?", "Gappu's Rainbow Plate", "Dabba and the Magnet", "How Long Is a Gappu?", "Where Did the Puddle Go?", "Hot Hand, Cold Hand", "Crunch! Who Put a Stone in the Dal?", "A Raincoat for Dabba", "What Can a Leaf Tell You?", "Is the Moon Following Us?"]},
  {n: 2, name: "Intermediate", theme: "Classes 6 to 9", eps: 10, plan: ["The City Inside a Leaf", "The Slippery Floor Olympics", "The Torch That Wouldn't Light", "Haldi Turns Red!", "The Bucket Echo", "The Dahi Factory", "The Hot Spoon Mystery", "Gappu's Heart Drum", "The Broken Pencil Trick", "Who Made the Sky Grey?"]},
  {n: 3, name: "Advanced", theme: "Classes 9 to 12", eps: 10, plan: ["Who Lives in the Dahi?", "Why Does a Vaccine Go Ouch?", "Can a Nail Become a Magnet?", "Why Can't Gappu Stop Sliding?", "Who Pushed the Umbrella?", "How Did the Smell Get Here?", "Where Did the Sugar Hide?", "Why Is Gappu Upside Down?", "Why Does Diwali Keep Moving?", "What If the Bees Went on Holiday?"]},
- {n: 4, name: "How Nature Built It", theme: "Short films", eps: 10, plan: ["Why Doesn't a Gecko Fall Down?", "What's Inside a Camel's Hump?", "Who Made the Giraffe So Tall?", "Why Does an Owl Twist Its Head?", "Who Is This Wobbly Somebody?", "Who Gave the Elephant Such a Big Nose?", "Where Does a Penguin Hide Its Egg?", "Why Doesn't a Woodpecker Get a Headache?", "Why Doesn't a Spider Get Stuck?", "Can a Dolphin Sleep With One Eye Open?"]}];
+ {n: 4, name: "How Nature Built It", theme: "Short films", plan: ["Why Doesn't a Gecko Fall Down?", "What's Inside a Camel's Hump?", "Who Made the Giraffe So Tall?", "Why Does an Owl Twist Its Head?", "Who Is This Wobbly Somebody?", "Who Gave the Elephant Such a Big Nose?", "Where Does a Penguin Hide Its Egg?", "Why Doesn't a Woodpecker Get a Headache?", "Why Doesn't a Spider Get Stuck?", "Can a Dolphin Sleep With One Eye Open?"]}];   // season 4 has no "eps": new films keep coming
 const B = window.WOTW_BROWSE, P = window.WOTW_PROG, esc = B.esc, $ = id => document.getElementById(id);
 B.load(KEY).then(l => {
  if (!l.length){ $('list').innerHTML = '<p class="empty">Could not load the episodes. Reload the page.</p>'; return; }
@@ -110,8 +110,8 @@ B.load(KEY).then(l => {
   const eps = by(s.n), out = new Set(eps.map(e => e.ep));
   /* planned titles not out yet, numbered as in the plan */
   const todo = (s.plan || []).map((t, i) => [t, i]).filter(([, i]) => !out.has(i + 1));
-  return `<section class="sea" id="s${s.n}"><h2><span>${s.theme}</span>${s.name}</h2><p><span class="age">${window.WOTW.ageLabel(KEY, s.n)}</span>${eps.length} of ${s.eps} episodes</p><div class="grid">${eps.map(e => B.card(e, `Episode ${e.ep}`)).join('')}</div>${todo.length ? `<div class="next"><h3>Coming next</h3><ol>${todo.map(([t, i]) => `<li value="${i + 1}">${esc(t)}</li>`).join('')}</ol></div>` : ''}</section>`;
- }).join('') + (soon.length ? `<section class="later"><h2>On the way</h2>${soon.map(s => `<div class="soon" id="s${s.n}"><span>${s.theme} · ${s.eps} episodes planned</span><h3>${s.name}</h3>${s.plan ? `<ol>${s.plan.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}</div>`).join('')}</section>` : '');
+  return `<section class="sea" id="s${s.n}"><h2><span>${s.theme}</span>${s.name}</h2><p><span class="age">${window.WOTW.ageLabel(KEY, s.n)}</span>${s.eps ? `${eps.length} of ${s.eps} episodes` : `${eps.length} episode${eps.length > 1 ? 's' : ''}`}</p><div class="grid">${eps.map(e => B.card(e, `Episode ${e.ep}`)).join('')}</div>${todo.length ? `<div class="next"><h3>Coming next</h3><ol>${todo.map(([t, i]) => `<li value="${i + 1}">${esc(t)}</li>`).join('')}</ol></div>` : ''}</section>`;
+ }).join('') + (soon.length ? `<section class="later"><h2>On the way</h2>${soon.map(s => `<div class="soon" id="s${s.n}"><span>${s.theme}${s.eps ? ` · ${s.eps} episodes planned` : ''}</span><h3>${s.name}</h3>${s.plan ? `<ol>${s.plan.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}</div>`).join('')}</section>` : '');
  /* Play: the episode this viewer is part-way through, else the first one not finished */
  const g = id => P && P.get(id), mid = l.find(e => g(e.id) && !g(e.id).c && g(e.id).p > 5), next = mid || l.find(e => !(g(e.id) && g(e.id).c)) || l[0];
  const pl = $('play'); pl.href = next.url; if (/^https:/.test(next.url)){ pl.target = '_blank'; pl.rel = 'noopener'; }
