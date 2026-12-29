@@ -1683,5 +1683,66 @@
     ]
    }
   ]
+ },
+ {
+  "id": "num31",
+  "added": "2027-01-24T04:30:00Z",
+  "n": 1,
+  "title": "Who Can Open Dadi's Box?",
+  "len": "5:21",
+  "src": "/season?series=num&s=4#num31",
+  "poster": "img/num/num31.webp",
+  "blurb": "Dadi's old wooden box has nine places, nine number tiles and a secret note: every row, every column and corner to corner, all the same. Can Babloo and Noor open it before Dadi comes home? Four sums for you to solve.",
+  "nugget": "Psst! It only opens if you say fifteen.",
+  "source": "Class 7 Maths (NCERT Ganita Prakash): Number Play, magic squares",
+  "season": 4,
+  "page": "/season?series=num&s=4",
+  "video": "num31.mp4",
+  "quiz": [
+   {
+    "t0": 83.3,
+    "t1": 94.56,
+    "ans": 1,
+    "q": "1 to 9 add up to 45. Share it by 3 rows. What does each row make?",
+    "opts": [
+     "12",
+     "15",
+     "45"
+    ]
+   },
+   {
+    "t0": 120.22,
+    "t1": 131.49,
+    "ans": 1,
+    "q": "2 + 7 + ? = 15. Which tile is missing?",
+    "opts": [
+     "5",
+     "6",
+     "9"
+    ]
+   },
+   {
+    "t0": 181.08,
+    "t1": 192.35,
+    "ans": 1,
+    "q": "4 + ? + 6 = 15. Which number sits in the middle?",
+    "opts": [
+     "3",
+     "5",
+     "8"
+    ]
+   },
+   {
+    "t0": 224.42,
+    "t1": 235.68,
+    "ans": 1,
+    "q": "6 + 1 + ? = 15. Which is the last tile?",
+    "opts": [
+     "7",
+     "8",
+     "9"
+    ]
+   }
+  ]
  }
 ]

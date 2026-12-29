@@ -765,5 +765,20 @@
   "season": 4,
   "video": "ep48.mp4",
   "audio": "ep48.m4a"
+ },
+ {
+  "id": "ep49",
+  "added": "2027-01-17T04:30:00Z",
+  "n": 49,
+  "title": "Who Switched Off the Firefly?",
+  "len": "4:11",
+  "storyEnd": 237.51,
+  "blurb": "Tiger catches a tiny light under a tea glass, so he can look at it for ever and ever. Then the light goes out. Whisker tells him about a tail he once held too tight, and Tiger has something very hard to do.",
+  "nugget": "Shh! One just landed on your nose.",
+  "source": "Tao Te Ching, chapter 29",
+  "poster": "img/ep49-v2.webp",
+  "season": 5,
+  "video": "ep49.mp4",
+  "audio": "ep49.m4a"
  }
 ]
